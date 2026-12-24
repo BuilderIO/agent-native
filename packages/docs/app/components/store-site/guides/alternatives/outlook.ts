@@ -2,9 +2,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const outlookAlternatives: AlternativesGuide = {
   slug: "outlook",
-  lead: "MailCraft brings back the folders, reading pane and ribbon of classic Outlook. **Can you use it for your work mail and your old Outlook archives?**",
+  lead: "Thunderbird is a free mail and calendar app for several accounts at once. MailCraft brings back the folders, reading pane and ribbon of classic Outlook. **Can Thunderbird or MailCraft handle your work mail and your old Outlook archives?**",
   overview:
-    "**For your own mail, download MailCraft’s desktop app.** It imports .pst files and connects to Microsoft 365 work accounts. The Agent-Native version opens a sample inbox and can’t do either. Keep Outlook if you depend on Quick Steps or your employer won’t approve another mail app.",
+    "**For your own mail, download Thunderbird first, or MailCraft’s desktop app.** You can set up Gmail, Outlook.com and Microsoft 365 work accounts in Thunderbird, and it can show Google calendars. Check that a work account can send mail before you rely on it. MailCraft imports .pst files and connects to Microsoft 365 work accounts. The Agent-Native version of MailCraft opens a sample inbox, so it can’t connect your mail or import a .pst file. Keep Outlook if you depend on Quick Steps or your employer won’t approve another mail app.",
   original: {
     intro:
       "Outlook is Microsoft’s mail and calendar app, with contacts and tasks in the same place.",
@@ -26,7 +26,7 @@ export const outlookAlternatives: AlternativesGuide = {
       good: [
         "**Mail and calendar live together.** An invitation arrives, you see what else is on that day, and you answer it. One person moved their phone over for just that reason and wouldn’t go back.",
         "**You can separate important mail from the rest.** Focused Inbox puts messages in two groups, Focused and Other. Check both while you get used to the split.",
-        "**One click can do several jobs.** Outlook’s Quick Steps let you group actions you repeat. MailCraft doesn’t have an equivalent.",
+        "**One click can do several jobs.** Outlook’s Quick Steps let you group actions you repeat. MailCraft and Thunderbird don’t have a one-click version of that.",
       ],
       bad: [
         "**Important mail can be out of sight.** If you use Focused Inbox and can’t find a message, look in Other before you assume it never arrived.",
@@ -66,6 +66,66 @@ export const outlookAlternatives: AlternativesGuide = {
     },
   },
   apps: {
+    thunderbird: {
+      intro:
+        "Thunderbird is a free, open-source mail and calendar app for Windows, Mac and Linux. Its calendar can show Google Calendar and calendars from other services.",
+      slides: [
+        {
+          src: "/store-preview/guides/outlook/mail-thunderbird.webp",
+          alt: "Thunderbird with folders on the left, a list of orders in the middle and one order open on the right",
+          caption:
+            "Folders, messages and the open order side by side in Thunderbird on Linux. The studio and its mail are made up.",
+        },
+        {
+          src: "/store-preview/guides/outlook/calendar-thunderbird.webp",
+          alt: "A working week in Thunderbird’s calendar with events from three calendars in three colors",
+          caption:
+            "Three calendars share one week, each in its own color. The events are made up.",
+        },
+        {
+          src: "/store-preview/guides/outlook/filter-thunderbird.webp",
+          alt: "Thunderbird’s Filter Rules window, set to move messages about orders to a folder and tag them",
+          caption:
+            "Thunderbird can file mail for you. This rule moves messages with “order” in the subject to a folder and tags them.",
+        },
+      ],
+      review: {
+        intro:
+          "Thunderbird puts folders, a message list and a reading pane together, with a calendar and address book built in. Its makers release a new desktop version most months.",
+        good: [
+          "**One list can hold several accounts.** Unified Folders can show every inbox in one list, including Gmail and work mail.",
+          "**Calendar invitations work by email.** Thunderbird can email guests when you make an event, and save invitations people send you to a synced calendar.",
+          "**It costs nothing and needs no new account.** The app is free. You only need the mail and calendar accounts you already have.",
+        ],
+        bad: [
+          "**An old .pst file is not enough.** Thunderbird imports Outlook mail only through Outlook itself, on the same Windows computer. Keep the original file until you have checked the copy.",
+          "**Sorting mail is up to you.** Thunderbird has filters you set yourself. We found no automatic Focused Inbox like Outlook’s, and we found no snooze for a message.",
+          "**Your phone still needs help.** Thunderbird has an Android app, but its iPhone app is still being built. Keep phone calendar alerts set up in another app too.",
+        ],
+        questions: [
+          {
+            q: "Can I keep my Google Calendar in Thunderbird?",
+            a: "Yes. Sign in with your Google account, and Thunderbird can show and change your events. They stay in Google Calendar.",
+            sources: [
+              [
+                "Thunderbird’s code for Google calendars",
+                "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/calendar/providers/caldav/CalDavProvider.sys.mjs#L267-L300",
+              ],
+            ],
+          },
+          {
+            q: "Do I need a Thunderbird account?",
+            a: "No. The desktop app works without one. The makers’ Appointment service, which makes booking pages, does ask you to sign in.",
+            sources: [
+              [
+                "Thunderbird Appointment",
+                "https://github.com/thunderbird/appointment/blob/9b8db54306ae63fd7c094e958f59db4f6b3db216/README.md",
+              ],
+            ],
+          },
+        ],
+      },
+    },
     mailcraft: {
       intro:
         "MailCraft is a free, open-source mail and calendar app for Windows, Mac and Linux. You can explore its classic Outlook layout in Apps & Mods. To connect your own mailbox, download the desktop app from MailCraft.",
@@ -168,4 +228,13 @@ export const outlookAlternatives: AlternativesGuide = {
       },
     },
   },
+  outside: [
+    {
+      id: "thunderbird",
+      name: "Thunderbird",
+      icon: "thunderbird.png",
+      href: "https://www.thunderbird.net/",
+      action: "Visit Thunderbird",
+    },
+  ],
 };

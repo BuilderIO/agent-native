@@ -1,7 +1,7 @@
 ---
-title: "الوكلاء الخارجيون: Claude، ChatGPT، Codex، المؤشر، العمل المشترك، Grok"
+title: "الوكلاء الخارجيون: Claude، ChatGPT، Codex، Cursor، Cowork، Grok"
 description: "قم بتوصيل Claude، أو ChatGPT، أو Codex، أو Cursor، أو Claude Cowork، أو Grok، أو أي مضيف متوافق مع MCP بتطبيق وكيل مستضاف - ثم إرجاع العناصر ذهابًا وإيابًا إلى UI قيد التشغيل باستخدام تطبيقات MCP والروابط العميقة."
-search: "Claude Anthropic ChatGPT OpenAI Claude الكود Codex المؤشر Claude Cowork Grok xAI MCP وكيل التطبيقات الأصلي، توصيل أدوات الوكيل المحلي، الوكلاء الخارجيون"
+search: "Claude Anthropic ChatGPT OpenAI Claude Code Codex Cursor Claude Cowork Grok xAI MCP agent-native توصيل أدوات الوكيل المحلي، الوكلاء الخارجيون"
 ---
 
 # الوكلاء الخارجيون
@@ -15,7 +15,7 @@ search: "Claude Anthropic ChatGPT OpenAI Claude الكود Codex المؤشر Cl
 | إنشاء UI المضمنة التي يتم عرضها في Claude/ChatGPT                   | [MCP Apps](/docs/mcp-apps)         |
 | مرجع خادم MCP ذو المستوى الأدنى (المصادقة، الأدوات، التثبيت المخصص) | [MCP Protocol](/docs/mcp-protocol) |
 
-يمكن الوصول إلى تطبيق الوكيل الأصلي بواسطة أي مضيف متوافق مع MCP — Claude، Claude Desktop، Claude Code، ChatGPT تطبيقات MCP المخصصة، Codex، Cursor، Claude Cowork، VS Code GitHub Copilot، Goose، Postman، MCPJam، والعملاء المستقبليين الذين ينفذون المعيار. يعد الوكلاء الخارجيون رائعين في إنتاج العناصر (مسودة، أو حدث، أو لوحة معلومات) لكنهم غالبًا ما يعيشون في محطة طرفية أو تطبيق آخر. بدون جسر، يحصل المستخدم على جدار JSON وعليه البحث عن الشيء.
+يمكن الوصول إلى تطبيق Agent-Native بواسطة أي مضيف متوافق مع MCP — Claude، Claude Desktop، Claude Code، ChatGPT تطبيقات MCP المخصصة، Codex، Cursor، Claude Cowork، VS Code GitHub Copilot، Goose، Postman، MCPJam، والعملاء المستقبليين الذين ينفذون المعيار. يعد الوكلاء الخارجيون رائعين في إنتاج العناصر (مسودة، أو حدث، أو لوحة معلومات) لكنهم غالبًا ما يعيشون في محطة طرفية أو تطبيق آخر. بدون جسر، يحصل المستخدم على جدار JSON وعليه البحث عن الشيء.
 
 يقوم جسر الوكيل الخارجي بإغلاق الحلقة. أولاً، تقوم بتوصيل الوكيل الخاص بك بتطبيق **مستضاف** — إما عن طريق لصق MCP URL الخاص بالتطبيق في مضيف دردشة مثل Claude أو ChatGPT، أو عن طريق تشغيل تدفق المطور CLI لوكلاء الترميز المحليين. ثم يقوم الوكيل بالعمل على MCP ويسلم المستخدم إما **MCP App** UI المضمن في المضيفين المتوافقين أو رابط **"فتح في &lt;app&gt; →"** واحد يفتح التطبيق الحقيقي الذي يركز على ما تم إنتاجه بالضبط. إنها تعيد استخدام عقد `navigate` / `application_state` الحالي الذي يستنزف UI بالفعل كل ثانيتين (انظر [Context Awareness](/docs/context-awareness)) - لا توجد آلية تنقل ثانية.
 
@@ -85,11 +85,11 @@ search: "Claude Anthropic ChatGPT OpenAI Claude الكود Codex المؤشر Cl
 
 ## ما هو مسار الوكيل الذي تحتاجه؟ {#which-agent-path}
 
-- **مضيف MCP الخارجي:** استخدم هذه الصفحة عندما يقوم Claude أو ChatGPT أو Codex أو Cursor أو OpenCode أو GitHub Copilot / VS Code أو مضيف آخر متوافق مع MCP باستدعاء التطبيق الأصلي للوكيل المستضاف.
+- **مضيف MCP الخارجي:** استخدم هذه الصفحة عندما يقوم Claude أو ChatGPT أو Codex أو Cursor أو OpenCode أو GitHub Copilot / VS Code أو مضيف آخر متوافق مع MCP باستدعاء التطبيق Agent-Native المستضاف.
 - **وقت التشغيل الخاص بك خلف دردشة Agent-Native:** راجع [Agent Surfaces](/docs/agent-surfaces#byo-agent) و[Native واجهة الدردشة](/docs/native-chat-ui#byo-agent-runtimes) عندما يقوم وكيل تم إنشاؤه باستخدام إطار عمل آخر بتشغيل `<AssistantChat runtime={...}>`.
-- **تطبيقك الذي يستهلك أدوات MCP:** راجع [MCP Clients](/docs/mcp-clients) عندما يحتاج تطبيق وكيل أصلي إلى استدعاء الأدوات التي كشفها خادم MCP آخر.
-- **تطبيق أو وكيل آخر عبر A2A:** استخدم [Agent Mentions](/docs/agent-mentions) و[A2A](/docs/a2a-protocol) عندما يتعين على التطبيقات الأصلية للوكيل اكتشاف وتفويض بعضها البعض.
-- **الوكلاء الفرعيون المحليون المخصصون:** استخدم [موارد الوكيل](/docs/agent-resources) عندما تريد ملفات تعريف الوكيل المخصصة داخل مساحة العمل الأصلية للوكيل نفسها.
+- **تطبيقك الذي يستهلك أدوات MCP:** راجع [MCP Clients](/docs/mcp-clients) عندما يحتاج تطبيق Agent-Native إلى استدعاء الأدوات التي كشفها خادم MCP آخر.
+- **تطبيق أو وكيل آخر عبر A2A:** استخدم [Agent Mentions](/docs/agent-mentions) و[A2A](/docs/a2a-protocol) عندما يتعين على التطبيقات Agent-Native اكتشاف وتفويض بعضها البعض.
+- **الوكلاء الفرعيون المحليون المخصصون:** استخدم [موارد الوكيل](/docs/agent-resources) عندما تريد ملفات تعريف الوكيل المخصصة داخل مساحة العمل Agent-Native نفسها.
 
 ## سهولة الإعداد {#easy-setup}
 
@@ -220,7 +220,7 @@ Use Agent-Native Mail to draft a short follow-up email to me, but do not send it
 
 ## الإعداد المتقدم: الوكلاء المحليون {#connect}
 
-استخدم هذا التدفق لعملاء الوكلاء المحليين على جهازك — رمز Claude، ورمز Claude CLI، وCodex، وClaude Cowork، وCursor، وOpenCode، وGitHub Copilot / VS Code. يمكن للمؤشر وغيره من عملاء OAuth الأصليين أيضًا استخدام تدفق اللصق URL أعلاه عندما يدعم UI MCP OAuth عن بعد.
+استخدم هذا التدفق لعملاء الوكلاء المحليين على جهازك — Claude Code، وClaude Code CLI، وCodex، وClaude Cowork، وCursor، وOpenCode، وGitHub Copilot / VS Code. يمكن لـ Cursor وغيره من عملاء OAuth الأصليين أيضًا استخدام تدفق اللصق URL أعلاه عندما يدعم UI MCP OAuth عن بعد.
 
 قم بتشغيل أمر الاتصال من خلال npm:
 
@@ -230,22 +230,22 @@ npx @agent-native/core@latest connect https://dispatch.agent-native.com
 
 يسأل الأمر عن عملاء الوكيل المحليين الذين يجب أن يتلقوا تكوين MCP. يتم اختيار جميع العملاء مسبقًا في المرة الأولى؛ بعد الاختيار، يتم حفظ التحديد في `~/.agent-native/connect.json` بحيث يمكن إعادة استخدامه في التشغيل التالي باستخدام Enter، أو يمكنك تحرير العناصر المحددة.
 
-بالنسبة لرمز Claude، ورمز Claude، وCLI، وCursor، وOpenCode، وGitHub Copilot / VS Code، يكتب `connect` إدخال HTTP MCP قياسي عن بعد بدون رؤوس ثابتة. أعد تشغيل العميل وقم بالمصادقة من MCP UI عند المطالبة بذلك. بالنسبة إلى Codex وClaude Cowork، يستخدم `connect` تدفق كود جهاز التوافق: فهو يفتح المتصفح الخاص بك في التطبيق، ثم تنقر فوق **Authorize** مرة واحدة، ويكتب الأمر إدخال رمز حامل مميز محدد النطاق. إذا اخترت مزيجًا من العملاء، فسيتم تنفيذ الأمرين معًا.
+بالنسبة لـ Claude Code وClaude Code CLI، وCursor، وOpenCode، وGitHub Copilot / VS Code، يكتب `connect` إدخال HTTP MCP قياسي عن بعد بدون رؤوس ثابتة. أعد تشغيل العميل وقم بالمصادقة من MCP UI عند المطالبة بذلك. بالنسبة إلى Codex وClaude Cowork، يستخدم `connect` تدفق كود جهاز التوافق: فهو يفتح المتصفح الخاص بك في التطبيق، ثم تنقر فوق **Authorize** مرة واحدة، ويكتب الأمر إدخال رمز حامل مميز محدد النطاق. إذا اخترت مزيجًا من العملاء، فسيتم تنفيذ الأمرين معًا.
 
 استمر في تشغيل الأمر `connect` حتى تكتمل الموافقة على المتصفح. إذا كان
 تم إيقاف عملية الانتظار مبكرًا، ويمكن أن تنجح الموافقة في المتصفح ولكن
 لن يتلقى تكوين العميل المحلي الرمز المميز.
 
-إذا كنت قد قمت مسبقًا بتوصيل رمز Claude من خلال تدفق الرمز المميز القديم لحامله، فما عليك سوى تشغيل نفس أمر `npx @agent-native/core@latest connect ... --client claude-code` مرة أخرى. يستبدل CLI رؤوس `Authorization` القديمة بإدخال URL فقط OAuth ويطلب منك إعادة المصادقة من `/mcp`.
+إذا كنت قد قمت مسبقًا بتوصيل Claude Code من خلال تدفق الرمز المميز القديم لحامله، فما عليك سوى تشغيل نفس أمر `npx @agent-native/core@latest connect ... --client claude-code` مرة أخرى. يستبدل CLI رؤوس `Authorization` القديمة بإدخال URL فقط OAuth ويطلب منك إعادة المصادقة من `/mcp`.
 
-| العميل المحلي                | تم كتابة التكوين بواسطة `connect`                       | تدفق المصادقة                                                    |
-| ---------------------------- | ------------------------------------------------------- | ---------------------------------------------------------------- |
-| رمز Claude / رمز Claude CLI  | `.mcp.json` أو `~/.claude.json`، اعتمادًا على `--scope` | جهاز التحكم عن بعد القياسي MCP OAuth في Claude `/mcp` UI         |
-| المؤشر                       | `.cursor/mcp.json` أو `~/.cursor/mcp.json`              | جهاز التحكم عن بعد القياسي MCP OAuth في MCP UI الخاص بالمؤشر     |
-| الرمز المفتوح                | `opencode.json` أو `~/.config/opencode/opencode.json`   | جهاز التحكم عن بعد القياسي MCP OAuth في MCP UI الخاص بـ OpenCode |
-| GitHub مساعد الطيار / رمز VS | تكوين مستخدم `.vscode/mcp.json` أو VS Code MCP          | جهاز التحكم عن بعد القياسي MCP OAuth في MCP UI الخاص بـ VS Code  |
-| Codex                        | `$CODEX_HOME/config.toml` أو `~/.codex/config.toml`     | الاحتياطي للحامل المعتمد للمتصفح                                 |
-| Claude العمل الجماعي         | `~/.cowork/mcp.json` باستخدام الشكل Claude الرمز MCP    | الاحتياطي للحامل المعتمد للمتصفح                                 |
+| العميل المحلي                 | تم كتابة التكوين بواسطة `connect`                       | تدفق المصادقة                                         |
+| ----------------------------- | ------------------------------------------------------- | ----------------------------------------------------- |
+| Claude Code / Claude Code CLI | `.mcp.json` أو `~/.claude.json`، اعتمادًا على `--scope` | MCP OAuth القياسي عن بُعد في Claude `/mcp` UI         |
+| Cursor                        | `.cursor/mcp.json` أو `~/.cursor/mcp.json`              | MCP OAuth القياسي عن بُعد في MCP UI الخاص بـ Cursor   |
+| OpenCode                      | `opencode.json` أو `~/.config/opencode/opencode.json`   | MCP OAuth القياسي عن بُعد في MCP UI الخاص بـ OpenCode |
+| GitHub Copilot / VS Code      | تكوين مستخدم `.vscode/mcp.json` أو VS Code MCP          | MCP OAuth القياسي عن بُعد في MCP UI الخاص بـ VS Code  |
+| Codex                         | `$CODEX_HOME/config.toml` أو `~/.codex/config.toml`     | الاحتياطي للحامل المعتمد للمتصفح                      |
+| Claude Cowork                 | `~/.cowork/mcp.json` باستخدام الشكل Claude Code MCP     | الاحتياطي للحامل المعتمد للمتصفح                      |
 
 أعد تشغيل العميل الوكيل بعد الاتصال حتى يلتقط خادم MCP الجديد؛ قد يطالبك عملاء OAuth الأصليون بعد ذلك بالمصادقة من MCP UI.
 
@@ -327,7 +327,7 @@ npx -y @agent-native/core@latest reconnect https://plan.agent-native.com --clien
 
 استخدم كتلة الحامل اليدوية هذه لعملاء MCP الذين لا يمكنهم إكمال تدفق MCP OAuth القياسي عن بعد، أو لتصحيح الأخطاء لمرة واحدة عندما تريد لصق رمز مميز بشكل صريح.
 
-### جهاز التحكم عن بعد القياسي MCP OAuth {#standard-oauth}
+### MCP OAuth القياسي عن بُعد {#standard-oauth}
 
 تدعم التطبيقات المحلية للوكيل المستضاف أيضًا تدفق MCP OAuth القياسي عن بعد. بالنسبة للعملاء الذين يقومون بتطبيق MCP OAuth، أضف خادم HTTP البعيد URL بدون رؤوس ثابتة:
 
@@ -336,7 +336,7 @@ claude mcp add --transport http agent-native \
   https://dispatch.agent-native.com/mcp
 ```
 
-هذا هو نفس الإدخال URL فقط الذي يكتبه لك `npx @agent-native/core@latest connect https://dispatch.agent-native.com --client claude-code`. ثم قم بتشغيل `/mcp` في رمز Claude واختر **Authenticate**. يكتشف العميل المصادقة من تحدي `401 WWW-Authenticate` الخاص بخادم MCP، ويجلب `/.well-known/oauth-protected-resource` و`/.well-known/oauth-authorization-server`، ويسجل عميل OAuth العام ديناميكيًا، ويفتح صفحة ترخيص التطبيق، ويخزن الرمز المميز الناتج بشكل آمن. تستخدم موصلات وضع المطور ChatGPT نفس الخادم URL:
+هذا هو نفس الإدخال URL فقط الذي يكتبه لك `npx @agent-native/core@latest connect https://dispatch.agent-native.com --client claude-code`. ثم قم بتشغيل `/mcp` في Claude Code واختر **Authenticate**. يكتشف العميل المصادقة من تحدي `401 WWW-Authenticate` الخاص بخادم MCP، ويجلب `/.well-known/oauth-protected-resource` و`/.well-known/oauth-authorization-server`، ويسجل عميل OAuth العام ديناميكيًا، ويفتح صفحة ترخيص التطبيق، ويخزن الرمز المميز الناتج بشكل آمن. تستخدم موصلات وضع المطور ChatGPT نفس الخادم URL:
 
 ```text
 https://dispatch.agent-native.com/mcp
@@ -539,7 +539,7 @@ Claude Code calls: manage-draft(to: "john@example.com", subject: "Q3 Report", bo
 
 ### توافق تطبيقات MCP {#mcp-apps-compatibility}
 
-تتحدث التطبيقات الأصلية للوكيل أيضًا بامتداد MCP Apps الرسمي. عند القيام بأي إجراء
+تتحدث التطبيقات Agent-Native أيضًا بامتداد MCP Apps الرسمي. عند القيام بأي إجراء
 يعلن `mcpApp`، يعلن الخادم
 `extensions["io.modelcontextprotocol/ui"]`، يتضمن `_meta.ui.resourceUri` /
 `_meta["ui/resourceUri"]` في `tools/list`، ويخدم HTML UI حتى
@@ -551,7 +551,7 @@ Claude Code calls: manage-draft(to: "john@example.com", subject: "Q3 Report", bo
 
 يؤدي ذلك إلى جعل سطح التطبيق نفسه متاحًا لكل مضيف متوافق بدلاً من إنشاء حشوات لكل عميل. المضيفون الذين يعرضون تطبيقات MCP مضمّنة (ومشكلة ذاكرة التخزين المؤقت للموصل بعد تغييرات البيانات التعريفية) يعيشون في [MCP Apps → Client support and caching](/docs/mcp-apps#client-support) - تلك الصفحة هي الصفحة الرئيسية الوحيدة لمصفوفة العميل.
 
-في الممارسة العملية، يجب تأليف كل تطبيق أصلي للوكيل باستخدام كل من: MCP Apps للمراجعة/التحرير المضمن في الأجهزة المضيفة القادرة، و`link` للرجوع الشامل إلى التطبيق الكامل. عملاء CLI/محرر التعليمات البرمجية الذين لا يعرضون إطار iframe يتراجعون إلى الرابط العميق. يمكن لأدوات التحديد البشري إضافة خطوة لصق إلى هذا الإجراء الاحتياطي: على سبيل المثال، يفتح منتقي الأصول من الرابط الاحتياطي، ويتيح للمستخدم اختيار الوسائط في المتصفح، ثم ينسخ ملخص التسليم الذي يلصقه المستخدم مرة أخرى في الدردشة.
+في الممارسة العملية، يجب تأليف كل تطبيق Agent-Native باستخدام كل من: MCP Apps للمراجعة/التحرير المضمن في الأجهزة المضيفة القادرة، و`link` للرجوع الشامل إلى التطبيق الكامل. عملاء CLI/محرر التعليمات البرمجية الذين لا يعرضون إطار iframe يتراجعون إلى الرابط العميق. يمكن لأدوات التحديد البشري إضافة خطوة لصق إلى هذا الإجراء الاحتياطي: على سبيل المثال، يفتح منتقي الأصول من الرابط الاحتياطي، ويتيح للمستخدم اختيار الوسائط في المتصفح، ثم ينسخ ملخص التسليم الذي يلصقه المستخدم مرة أخرى في الدردشة.
 
 يحصل الوكلاء الخارجيون على أدوات الإنشاء/التحديث الحقيقية الخاصة بالتطبيق — نفس الإجراءات المسمّاة التي يستدعيها الوكيل داخل التطبيق — لذا عندما يطلب المستخدم محتوى جديدًا (تصميمًا، أو عرضًا تقديميًا، أو نموذجًا، أو مستندًا)، يجب تأليفه مباشرة وحفظه بتلك الأدوات بدلاً من تفويض العمل عبر `ask_app`. الإجراءات المُعلَّمة بـ `endsTurn: true`، مثل نموذج أسئلة داخل التطبيق ينتظر إجابة المستخدم في محادثة ذلك التطبيق نفسه، تكون مخفية عن MCP وWebMCP وA2A ما لم يُضبط `mcpTool: true` — راجع [endsTurn في تعريف Actions](/docs/actions-defining). تحمل مدخلات ونتائج الأدوات حتى 500,000 حرف على WebMCP، بحيث تتسع شاشة أو عرض تقديمي أو مستند كامل في عملية كتابة واحدة — راجع [WebMCP](/docs/webmcp). تحمل استدعاءات WebMCP المحلية للصفحة أيضًا معرّف علامة تبويب المتصفح (نفس قيمة `getBrowserTabId()` التي تستخدمها الواجهة — راجع [الوعي بالسياق](/docs/context-awareness))، بحيث يُحلّ التنقل والتحديد الخاصان بكل علامة تبويب إلى علامة التبويب التي يقودها الوكيل، حتى عندما تكون مخفية.
 
@@ -755,7 +755,7 @@ npx @agent-native/core@latest mcp install --client claude-code|claude-code-cli|c
 يقوم بتوفير رمز مميز (`ACCESS_TOKEN` عشوائي في مساحة العمل `.env` للتطوير المحلي، أو JWT موقع إذا اكتشف أصلًا مستضافًا) ويكتب إدخال خادم stdio غير فعال:
 
 - **claude-code / claude-code-cli** — إدخال `mcpServers` في `.mcp.json` (نطاق المشروع، الافتراضي) أو `~/.claude.json` (`--scope user`).
-- **العمل المشترك** — نفس شكل الرمز Claude JSON في `~/.cowork/mcp.json`.
+- **cowork** — شكل JSON نفسه المستخدم في Claude Code في `~/.cowork/mcp.json`.
 - **codex** — كتلة `[mcp_servers.<name>]` في `~/.codex/config.toml`.
 
 يعمل الإدخال على تشغيل `npx @agent-native/core@latest mcp serve --app <id>`، وهو افتراضيًا **وكيل stdio رفيع** إلى `/mcp` للتطبيق المحلي قيد التشغيل - لذا يظل سجل الإجراء المباشر، HMR، والروابط العميقة الصحيحة المصدر الوحيد للحقيقة. قم بتمرير `--standalone` لإنشاء التسجيل قيد التشغيل بدلاً من ذلك. عندما يكتشف `npx @agent-native/core@latest mcp install` أصلًا مستضافًا (مضيف غير محلي `APP_URL` / `BETTER_AUTH_URL` / `AGENT_NATIVE_MCP_URL` في مساحة العمل `.env`)، فإنه يكتب إدخال عميل `http` يشير إلى `<origin>/mcp` باستخدام `Bearer` JWT بدلاً من إدخال stdio.

@@ -211,10 +211,10 @@ const enUS = {
         alt: "An Excalidraw flowchart of a photo upload with the Receive photo box and every box below it selected as one branch.",
       },
       "excalidraw-dark": {
-        task: "Look over a lighthouse trip board at night",
+        task: "Look over a coast trip board at night",
         workflow:
-          "Switch Desktop to its dark theme and open your board. The canvas turns black and the writing turns light, while the photos of Point Montara, Point Arena and Heceta Head keep their natural colors. The note boxes show as dark blue, green and brown. Your saved colors stay the same, and switching Desktop back to light returns the light board.",
-        alt: "A black Excalidraw board for a lighthouse road trip: three numbered coast photos in natural color above dark blue, green and brown note boxes.",
+          "Switch Desktop to its dark theme and open your board. The canvas turns true black and the writing turns light, while the photo of Point Montara keeps its natural colors. The pale sky turns deep navy, and the red, blue and green notes turn a richer shade. Your saved colors stay the same, and switching Desktop back to light returns the light board.",
+        alt: "A black Excalidraw board titled The lighthouse coast: a drawn lighthouse at night beside a photo of Point Montara in natural color, with red, blue and green notes for Friday, Saturday and Sunday.",
       },
       "excalidraw-insert-equation": {
         task: "Put the standard deviation formula on a board",
@@ -319,6 +319,12 @@ const enUS = {
         alt: "The words before Friday 14 May highlighted in yellow in a note below three lighthouse photos.",
         link: "Why Excalidraw users wanted word-level highlighting",
       },
+      "excalidraw-run-diagram": {
+        task: "Follow a photo upload through a pipeline",
+        workflow:
+          "Click Originals and press the play button that appears beside it. A pulse runs along the arrows, splits at Upload topic and reaches Gallery and Photo index. Drag the tip of the Gallery arrow to Review and press play again. This time it reaches Review instead of Gallery. Press Escape to stop a run early.",
+        alt: "In Excalidraw, a photo upload diagram plays step by step. An arrow is dragged from Gallery to Review, and the diagram runs again along the new path.",
+      },
       "excalidraw-paste-table": {
         task: "Spreadsheet cells as an editable table",
         workflow:
@@ -351,7 +357,7 @@ const enUS = {
       "figcraft-simulate-colorblindness": {
         task: "Check whether chart colors stay distinguishable",
         workflow:
-          "Open View → Color vision and choose Deuteranopia. Compare the bars on the left with the bars on the right. If they look too similar, add a pattern or a direct label. Switch back to Normal to check the original palette.",
+          "Open View → Color vision and choose Deuteranopia. Compare the four panels. If they look too similar, add a pattern or a direct label. Switch back to Normal to check the original palette.",
         alt: "A daily revenue chart under the Deuteranopia preview, with the green bars turned gray.",
         beforeAlt:
           "The original daily revenue chart in Normal mode, with gray bars before and green bars after.",
@@ -363,6 +369,17 @@ const enUS = {
           "Select a frame and choose Text → Stress test text. A temporary copy appears beside the original with labels about 35% longer. Compare the two order buttons and look for clipped letters or a second line before deciding how much space to leave.",
         alt: "A coffee order screen beside a longer accented version whose title and button text no longer fit.",
         link: "How design teams check layouts across languages",
+      },
+      "ghostty-tag-agent": {
+        requires:
+          "Apple silicon Mac only. Needs Xcode 26 with the Metal toolchain, Zig 0.17.0, gettext, Node.js 22.18 or newer, 3 GB free, and Claude Code or Codex signed in.",
+        task: "Change a suggested command",
+        workflow:
+          "At an empty prompt, type @claude or @codex and ask about the error. The agent explains it and puts one command at the prompt. Press Command-R to ask for a change. Nothing runs until you press Return.",
+        beforeAlt:
+          "A terminal shows that port 3000 is reserved. Claude has put PORT=3001 npm run dev at the prompt, with a short explanation below.",
+        alt: "After a follow-up, PORT=3002 npm run dev has run and the server is ready on port 3002.",
+        clipNote: "Typing and waiting are sped up.",
       },
       "ghostty-toggle-tabs": {
         task: "Jump back to the last active terminal tab",
@@ -406,6 +423,24 @@ const enUS = {
         beforeAlt:
           "The Color vision menu beside a monthly orders chart with red and green series.",
         link: "A discussion of color vision previews in design work",
+      },
+      "vscode-agent-workbench": {
+        intro:
+          "Keep chat beside your code and browse agent sessions in their own window. The look is made for dark themes. In light and high contrast themes, you see VS Code’s standard look.",
+        requires:
+          "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, Git and 12 GB free. Chat needs your own agent, and most need you to sign in. Known problem: a running chat in the Agents window shows its permission and agent mode buttons only with the mod’s look off. Commit your work before you use Start Over or edit an earlier message: VS Code can undo the agent’s file changes, along with anything you changed in those files afterwards.",
+        task: "Ask about the code you’re reading",
+        workflow:
+          "Press Command-I to open chat. Select code and press Command-L to attach it. Press Command-E to switch between the editor and the Agents window. The project shown is made up.",
+        alt: "The editor in a compact dark layout with a made-up project called tide-clock. Files are on the left, tide.ts is in the middle and an empty chat is on the right.",
+      },
+      "vscode-canvas": {
+        requires:
+          "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, Git and 12 GB free. The first install takes about 5 minutes.",
+        task: "Follow an import between open files",
+        workflow:
+          "Press Control-Command-M. Follow a line to the imported file and edit it on its card. Press the same shortcut to return to tabs.",
+        alt: "In VS Code, three lighthouse posters and three code files sit on one canvas. Lines join index.html to the two files it loads. The view zooms in on the Heceta Head poster and back out.",
       },
       "openpencil-spacing-guides": {
         task: "Measure the gaps between pricing cards",
@@ -530,6 +565,17 @@ const enUS = {
         alt: "A travel article with choices for tomorrow, next week or a custom time and a Wake now action.",
         link: "A Zen user’s approach to snoozing tabs",
       },
+      "vscode-live-component": {
+        intro:
+          "See your React component right below its line of code. Drag a number and it changes live.",
+        requires:
+          "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, Git and 12 GB free. The first install takes about 5 minutes. Works with React projects that use Vite.",
+        task: "Adjust a value in a JSX tag",
+        workflow:
+          "Start the component server in your trusted Vite project. Place the caret inside a JSX tag and choose Toggle Live Component. Hold Command and drag a number left or right. Undo once to reverse the whole drag.",
+        beforeAlt: "A JSX tag with a numeric value in the editor.",
+        alt: "The rendered React component just below the tag.",
+      },
       "code-server-vertical-tabs": {
         task: "Find an open editor in a vertical tab list",
         workflow:
@@ -576,8 +622,11 @@ const enUS = {
       },
     },
     modNames: {
+      "excalidraw-run-diagram": "Run diagram",
       "drawdb-copy-join": "Copy join",
       "drawdb-find-unindexed-keys": "Find unindexed keys",
+      "actual-budget-check-balances": "Check balances",
+      "actual-budget-find-repeats": "Find possible duplicates",
       "stackedit-paste-table": "Paste table",
       "stackedit-check-anchors": "Check anchors",
       "mermaid-rename-node": "Preview rename",
@@ -602,15 +651,19 @@ const enUS = {
       "jspaint-mirror-brush": "Mirror brush",
       "jspaint-tile-preview": "Tile preview",
       "deckcraft-estimate-pacing": "Estimate pacing",
+      "vscode-canvas": "Canvas",
       "deckcraft-flag-overflow": "Flag overflow",
       "wordcraft-find-repeats": "Find repeats",
       "wordcraft-check-acronyms": "Check acronyms",
+      "vscode-live-component": "Live Component",
+      "vscode-agent-workbench": "Agent Workbench",
       "designcraft-size-cover": "Size cover",
       "designcraft-weigh-copies": "Weigh copies",
       "cadcraft-total-paths": "Total paths",
       "cadcraft-group-circles": "Group circles",
       "filmcraft-copy-chapters": "Copy chapters",
       "filmcraft-zoom-clicks": "Zoom clicks",
+      "ghostty-tag-agent": "Tag your agent",
       "soundcraft-select-alternates": "Select alternates",
       "soundcraft-strum-chords": "Strum chords",
       "materialcraft-find-dead-ends": "Find dead ends",
@@ -644,6 +697,8 @@ const enUS = {
       "audacity-tame-sibilance": "Tame sibilance",
     },
     modSummaries: {
+      "excalidraw-run-diagram":
+        "Press play to follow a pulse along the arrows in a diagram.",
       "mailspring-check-recipients":
         "For existing Mailspring installs. Catch a reply headed to the whole group and switch to the sender before sending.",
       "mailspring-palette":
@@ -655,6 +710,10 @@ const enUS = {
       "drawdb-copy-join": "Copy the shortest SQL join between two tables.",
       "drawdb-find-unindexed-keys":
         "Find foreign keys without a matching index.",
+      "actual-budget-check-balances":
+        "Compare the balances in a YNAB file with its transactions before you import it.",
+      "actual-budget-find-repeats":
+        "List transactions with the same account, payee, date and amount.",
       "stackedit-paste-table":
         "Paste a range of spreadsheet cells into the editor to make a Markdown table.",
       "stackedit-check-anchors":
@@ -703,12 +762,17 @@ const enUS = {
         "Preview seamless patterns in a live 3x3 grid while painting the center tile.",
       "deckcraft-estimate-pacing":
         "Spot slides whose speaker notes take longer to read than the time you set.",
+      "vscode-canvas": "Edit open files on cards connected by their imports.",
       "deckcraft-flag-overflow":
         "Jump to text boxes that still spill past their edges after auto-fit.",
       "wordcraft-find-repeats":
         "Jump between copies of the same paragraph in your document.",
       "wordcraft-check-acronyms":
         "Find acronyms used before you spell them out.",
+      "vscode-live-component":
+        "Drag a number in React code and watch the component change just below it.",
+      "vscode-agent-workbench":
+        "Keep chat beside your code and switch to a separate Agents window in a compact dark layout.",
       "designcraft-size-cover":
         "Calculate the spine, folds and full cover size for a perfect-bound book.",
       "designcraft-weigh-copies":
@@ -721,6 +785,8 @@ const enUS = {
         "Preview timeline markers as YouTube chapters and copy the timestamps.",
       "filmcraft-zoom-clicks":
         "Turn recorded clicks into editable zoom keyframes on a video clip.",
+      "ghostty-tag-agent":
+        "Ask @claude or @codex about a terminal error, then follow up to change the suggested command.",
       "soundcraft-select-alternates":
         "Select every other hit of each MIDI pitch to adjust its velocity.",
       "soundcraft-strum-chords":
@@ -911,7 +977,7 @@ const enUS = {
       "photocraft-darkroom": "Edit edge to edge in PhotoCraft.",
       "photocraft-agent-mentions": "Tag Claude or Codex in a photo comment.",
       "brave-ask-my-tabs":
-        "Check the sources and wording before sharing a question.",
+        "Put the tabs you choose into one question, and check the sources and wording before you share it.",
       "compositor-compare-edits":
         "Drag a divider across two saved projects or images from the menu bar.",
       "helio-arpeggio-patterns":
@@ -925,7 +991,7 @@ const enUS = {
       "squoosh-crop-freely":
         "Drag a crop around the part you want to keep and compare both encoders on that exact image.",
       "squoosh-limit-size":
-        "Fit a JPEG under 200 KB without guessing at the quality slider.",
+        "Fit a JPEG under a size limit, such as 50 KB, without guessing at the quality slider.",
       "squoosh-presets":
         "Pick a recipe for web images, avatars or social posts, then fine-tune the quality.",
       "zen-agent-split-view":
@@ -992,7 +1058,7 @@ const enUS = {
       "opencode-diff-bookmarks":
         "Pin diff hunks to revisit and track reviewed files across your workspace.",
       "zed-agent-tasks":
-        "Save selected code with its file name and line number from Zed’s task runner.",
+        "Save selected code with its file name and line number, so you can ask an assistant about it.",
       "code-server-ask-selection":
         "Copy selected code and its file name for chat.",
       "code-server-modern-workbench":
@@ -1141,7 +1207,7 @@ const enUS = {
       photocraft: "Edit photos, masks and layered PSD files.",
       vectorcraft: "Draw vector illustrations and refine paths.",
       filmcraft: "Cut video and adjust color and sound.",
-      lightcraft: "Develop raw photos and adjust light and color.",
+      lightcraft: "Edit photos and adjust light and color.",
       pdfcraft: "Read, organize and protect PDFs.",
       effectcraft: "Compose motion graphics and visual effects.",
       designcraft: "Lay out pages for print and publishing.",
@@ -1154,7 +1220,7 @@ const enUS = {
       materialcraft: "Build procedural materials for 3D surfaces.",
       solidcraft: "Model 3D parts with parametric constraints.",
       notecraft:
-        "Import OneNote files. Edits last only while this tab stays open.",
+        "Take notes and sketch. Edits last only while this tab stays open.",
       mailcraft: "Explore a sample inbox, calendars and contacts offline.",
       artcraft: "Create images and video with AI.",
       anicraft: "Animate 2D vector artwork.",
@@ -1167,6 +1233,7 @@ const enUS = {
       mermaid: "Turn text into flowcharts and sequence diagrams.",
       squoosh: "Compress images and compare quality side by side.",
       jsoncrack: "Explore JSON as an interactive graph.",
+      "actual-budget": "Plan a monthly budget that stays on your computer.",
       stackedit: "Write Markdown with a live preview.",
       svgedit: "Draw vector icons and edit SVG files.",
       jspaint: "Paint with pixel brushes and a classic toolbox.",
@@ -4141,7 +4208,7 @@ const enUS = {
     appsBody: "Sketch a design, edit photos, write code or browse the web.",
     subscriptionTitle: "Use your existing subscription",
     subscriptionBody:
-      "Use your ChatGPT plan with Codex or your Claude plan with Claude Code. Agent-Native also works with Antigravity, Muse Code, Cursor, OpenCode, and more.",
+      "Use your ChatGPT plan with Codex or your Claude plan with Claude Code. Agent-Native also works with Antigravity, Muse Code, Grok Build, OpenCode, and more.",
     changeTitle: "Ask your agent for a change",
     changeBody:
       "Describe what you want in plain language. Your agent makes the change right in the app.",

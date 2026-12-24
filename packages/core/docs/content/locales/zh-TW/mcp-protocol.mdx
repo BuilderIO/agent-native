@@ -1,6 +1,6 @@
 ---
 title: "MCP 協議"
-description: "將您的 Agent-Native 應用公開為遠端 MCP 伺服器，以便 Claude、ChatGPT、Claude 程式碼、游標和其他 AI 工具可以直接呼叫您應用的 actions。"
+description: "將您的 Agent-Native 應用公開為遠端 MCP 伺服器，以便 Claude、ChatGPT、Claude Code、Cursor 和其他 AI 工具可以直接呼叫您應用的 actions。"
 ---
 
 # MCP 協議
@@ -98,7 +98,7 @@ MCP 是用於將 AI 工具連線到外部功能的標準協議。當您部署 Ag
 | **支援**     | Claude、ChatGPT、Claude Code、Cursor、Codex、Cowork 和其他 MCP 主機 | 其他 Agent-Native 應用                 |
 | **執行**     | 直接工具呼叫（無需額外的 LLM）                                      | 完整代理迴圈（LLM 推理）               |
 
-您還可以使用 `ask-agent` MCP 工具來獲得兩全其美的效果 - 從 Claude 程式碼中呼叫它，並讓您的應用的代理透過複雜的工作進行推理。
+您還可以使用 `ask-agent` MCP 工具來獲得兩全其美的效果 - 從 Claude Code 中呼叫它，並讓您的應用的代理透過複雜的工作進行推理。
 
 ## 手動 MCP 用戶端設定 {#manual-config}
 
@@ -122,7 +122,7 @@ claude mcp add --transport http mail https://mail.example.com/mcp
 }
 ```
 
-然後在 Claude 程式碼中執行`/mcp`並選取**驗證**。對於無法執行遠端 MCP OAuth 的用戶端，請使用“連線”頁面或帶有 `headers.Authorization` 的靜態承載權杖條目。經過驗證後，您可以自然地使用應用程式的工具：
+然後在 Claude Code 中執行`/mcp`並選取**驗證**。對於無法執行遠端 MCP OAuth 的用戶端，請使用“連線”頁面或帶有 `headers.Authorization` 的靜態承載權杖條目。經過驗證後，您可以自然地使用應用程式的工具：
 
 ```
 > draft an email to John about the Q3 report
@@ -348,7 +348,7 @@ WWW-Authenticate: Bearer resource_metadata="https://dispatch.agent-native.com/.w
 | `mcp:write` | 突變 actions 和 `ask-agent`       |
 | `mcp:apps`  | MCP 應用資源（`ui://` HTML 資源） |
 
-重新整理權杖僅儲存為雜湊值，且不會輪換：重新整理時會傳回同一個權杖，且重新整理授權沒有固定有效期限。每次請求和每次重新整理都會重新檢查使用者是否仍屬於權杖所屬的組織，因此被移除的成員會在下一次請求時失去 MCP 存取權。預設情況下，`npx @agent-native/core@latest connect` 為 Claude 程式碼用戶端寫入僅 URL 的 OAuth 條目；保留連線頁面、`npx @agent-native/core@latest connect --token <token>` 和靜態承載設定以用於本機 stdio 代理、舊用戶端和緊急/偵錯流程。
+重新整理權杖僅儲存為雜湊值，且不會輪換：重新整理時會傳回同一個權杖，且重新整理授權沒有固定有效期限。每次請求和每次重新整理都會重新檢查使用者是否仍屬於權杖所屬的組織，因此被移除的成員會在下一次請求時失去 MCP 存取權。預設情況下，`npx @agent-native/core@latest connect` 為 Claude Code 用戶端寫入僅 URL 的 OAuth 條目；保留連線頁面、`npx @agent-native/core@latest connect --token <token>` 和靜態承載設定以用於本機 stdio 代理、舊用戶端和緊急/偵錯流程。
 
 新的授權碼和重新整理權杖保留簽發時的擁有者繫結。未繫結擁有者的舊授權和擁有者不符的授權會傳回 `invalid_grant`。續期已撤銷或已刪除的授權時，即使更新沒有影響任何資料列，也會傳回 `invalid_grant`。續期寫入失敗時，會傳回可重試的 HTTP 503 和 `Retry-After: 5`。這兩種失敗都不會簽發存取權杖。
 
@@ -381,9 +381,9 @@ export default defineNitroPlugin(async (nitro) => {
 });
 ```
 
-## 範例：來自 Claude 程式碼的分析 {#example}
+## 範例：來自 Claude Code 的分析 {#example}
 
-您在 `analytics.example.com` 部署了分析應用程式。來自 Claude 程式碼：
+您在 `analytics.example.com` 部署了分析應用程式。來自 Claude Code：
 
 ```bash
 claude mcp add --transport http analytics https://analytics.example.com/mcp
@@ -403,7 +403,7 @@ claude mcp add --transport http analytics https://analytics.example.com/mcp
 }
 ```
 
-現在在 Claude 程式碼中：
+現在在 Claude Code 中：
 
 ```
 > How many signups did we get last week?

@@ -3504,6 +3504,8 @@ export default {
     banner: {
       starting: "Démarrage de votre app…",
       buildFailed: "Impossible de créer votre app",
+      buildTimedOut:
+        "Pas de réponse de l'app. Elle pourrait encore appliquer les changements ; vérifiez le cadre en direct avant de relancer le build",
       retry: "Réessayer",
     },
     setup: {

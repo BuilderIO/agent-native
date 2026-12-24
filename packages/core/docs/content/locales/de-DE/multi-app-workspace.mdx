@@ -15,7 +15,7 @@ Wenn die Vibe-Codierung eines internen Tools einen Nachmittag in Anspruch nimmt,
 
 Zu diesem Zeitpunkt hat jede App ihr eigenes `AGENTS.md`, ihr eigenes Authentifizierungs-Plugin, ihre eigene kopierte und eingefügte Layoutkomponente, ihr eigenes fest codiertes Slack-Token und ihre eigene Vorstellung davon, was eine „Organisation“ ist. Eine Änderung der Compliance-Regeln bedeutet zehn PRs. Das Rotieren eines API-Schlüssels bedeutet zehn Neubereitstellungen. Eine Markenaktualisierung bedeutet, dass zehn verschiedene Header nicht mehr synchron sind. Was es einfach gemacht hat, sie zu erstellen, macht es jetzt schwierig, sie zu verwalten.
 
-Mit dem **Multi-App-Arbeitsbereich**-Muster löst Agent-nativ dieses Problem. Sie hosten alle Ihre Apps in einem Monorepo zusammen mit einem privaten `packages/shared`-Paket. Das Framework besitzt die allgemeinen Standardeinstellungen; `packages/shared` gilt nur für Code, Anweisungen, skills, Komponenten oder Plugin-Überschreibungen, die wirklich an Ihren Arbeitsbereich angepasst sind. Jede App ist auf eine Handvoll Bildschirme und actions reduziert, die sie einzigartig machen.
+Mit dem **Multi-App-Arbeitsbereich**-Muster löst Agent-Native dieses Problem. Sie hosten alle Ihre Apps in einem Monorepo zusammen mit einem privaten `packages/shared`-Paket. Das Framework besitzt die allgemeinen Standardeinstellungen; `packages/shared` gilt nur für Code, Anweisungen, skills, Komponenten oder Plugin-Überschreibungen, die wirklich an Ihren Arbeitsbereich angepasst sind. Jede App ist auf eine Handvoll Bildschirme und actions reduziert, die sie einzigartig machen.
 
 ## Was geteilt wird {#what-gets-shared}
 

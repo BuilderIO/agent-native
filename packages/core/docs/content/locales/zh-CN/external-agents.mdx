@@ -1,12 +1,12 @@
 ---
-title: "外部代理：Claude、ChatGPT、Codex、光标、Cowork、Grok"
-description: "将 Claude、ChatGPT、Codex、Cursor、Claude Cowork、Grok 或任何 MCP 兼容主机连接到托管代理本机应用程序，然后使用 MCP 应用程序和深层链接将往返工件返回到正在运行的 UI。"
-search: "Claude Anthropic ChatGPT OpenAI Claude 代码 Codex 光标 Claude Cowork Grok xAI MCP 应用程序代理-本地连接本地代理工具外部代理"
+title: "外部代理：Claude、ChatGPT、Codex、Cursor、Cowork、Grok"
+description: "将 Claude、ChatGPT、Codex、Cursor、Claude Cowork、Grok 或任何 MCP 兼容主机连接到托管 Agent-Native 应用程序，然后使用 MCP 应用程序和深层链接将往返工件返回到正在运行的 UI。"
+search: "Claude Anthropic ChatGPT OpenAI Claude Code Codex Cursor Claude Cowork Grok xAI MCP 应用程序 agent-native 连接 本地代理工具外部代理"
 ---
 
 # 外部代理
 
-**此页面：将外部代理或 MCP 主机连接到您的应用。** 当 Claude、ChatGPT、Codex、Cursor、Claude Cowork 或其他 MCP 兼容主机应驱动托管代理本机应用并将结果往返返回到正在运行的 UI 时，请使用它。
+**此页面：将外部代理或 MCP 主机连接到您的应用。** 当 Claude、ChatGPT、Codex、Cursor、Claude Cowork 或其他 MCP 兼容主机应驱动托管 Agent-Native 应用并将结果往返返回到正在运行的 UI 时，请使用它。
 
 | 如果你想……                                              | 阅读                               |
 | ------------------------------------------------------- | ---------------------------------- |
@@ -15,7 +15,7 @@ search: "Claude Anthropic ChatGPT OpenAI Claude 代码 Codex 光标 Claude Cowor
 | 构建在 Claude/ChatGPT 中渲染的内联 UI                   | [MCP Apps](/docs/mcp-apps)         |
 | 较低级别的 MCP 服务器参考（身份验证、工具、自定义挂载） | [MCP Protocol](/docs/mcp-protocol) |
 
-任何 MCP 兼容主机都可以访问代理本机应用程序 - Claude、Claude 桌面、Claude Code、ChatGPT 自定义 MCP 应用程序、Codex、Cursor、Claude Cowork、VS Code GitHub Copilot、Goose、Postman、 MCPJam，以及实施该标准的未来客户。外部代理非常擅长生成工件（草稿、事件、仪表板），但它们通常位于终端或其他应用程序中。如果没有桥，用户就会得到一堵 JSON 的墙，并且必须去找那个东西。
+任何 MCP 兼容主机都可以访问 Agent-Native 应用程序 - Claude、Claude Desktop、Claude Code、ChatGPT 自定义 MCP 应用程序、Codex、Cursor、Claude Cowork、VS Code GitHub Copilot、Goose、Postman、 MCPJam，以及实施该标准的未来客户。外部代理非常擅长生成工件（草稿、事件、仪表板），但它们通常位于终端或其他应用程序中。如果没有桥，用户就会得到一堵 JSON 的墙，并且必须去找那个东西。
 
 外部代理网桥关闭环路。首先，您将自己的代理连接到**托管**应用程序 - 通过将应用程序的远程 MCP URL 粘贴到 Claude 或 ChatGPT 等聊天主机中，或者通过运行本地编码代理的开发人员 CLI 流程。然后，代理通过 MCP 完成工作，并向用户提供兼容主机中的内联 **MCP 应用程序** UI 或单个 **“在 &lt;app&gt; 中打开 →”** 链接，该链接打开真正的应用程序，重点关注所生成的内容。它重用了现有的 `navigate` / `application_state` 合约，UI 已经每 2 秒耗尽一次（参见 [Context Awareness](/docs/context-awareness)）——没有第二个导航机制。
 
@@ -85,11 +85,11 @@ search: "Claude Anthropic ChatGPT OpenAI Claude 代码 Codex 光标 Claude Cowor
 
 ## 您需要哪个代理路径？ {#which-agent-path}
 
-- **外部 MCP 主机**：当 Claude、ChatGPT、Codex、Cursor、OpenCode、GitHub Copilot / VS Code 或其他 MCP 兼容主机应调用您的托管代理本机应用程序时，请使用此页面。
+- **外部 MCP 主机**：当 Claude、ChatGPT、Codex、Cursor、OpenCode、GitHub Copilot / VS Code 或其他 MCP 兼容主机应调用您的托管 Agent-Native 应用程序时，请使用此页面。
 - **Agent-Native 聊天背后您自己的运行时**：当使用另一个框架构建的代理应该为 `<AssistantChat runtime={...}>` 提供支持时，请参阅 [Agent Surfaces](/docs/agent-surfaces#byo-agent) 和 [Native 聊天界面](/docs/native-chat-ui#byo-agent-runtimes)。
-- **您的应用使用 MCP 工具**：当代理本机应用需要调用另一个 MCP 服务器公开的工具时，请参阅 [MCP Clients](/docs/mcp-clients)。
-- **通过 A2A 的另一个应用程序或代理**：当代理本机应用程序应发现并委托给彼此时，使用 [Agent Mentions](/docs/agent-mentions) 和 [A2A](/docs/a2a-protocol)。
-- **本地自定义子代理**：当您希望在代理本机工作区本身内部自定义代理配置文件时，请使用 [代理资源](/docs/agent-resources)。
+- **您的应用使用 MCP 工具**：当 Agent-Native 应用需要调用另一个 MCP 服务器公开的工具时，请参阅 [MCP Clients](/docs/mcp-clients)。
+- **通过 A2A 的另一个应用程序或代理**：当 Agent-Native 应用程序应发现并委托给彼此时，使用 [Agent Mentions](/docs/agent-mentions) 和 [A2A](/docs/a2a-protocol)。
+- **本地自定义子代理**：当您希望在 Agent-Native 工作区本身内部自定义代理配置文件时，请使用 [代理资源](/docs/agent-resources)。
 
 ## 轻松设置 {#easy-setup}
 
@@ -225,16 +225,16 @@ npx @agent-native/core@latest connect https://dispatch.agent-native.com
 等待过程提前停止，浏览器中可以成功批准，但是
 本地客户端配置将不会收到令牌。
 
-如果您之前通过旧的不记名令牌流程连接了 Claude 代码，只需再次运行相同的 `npx @agent-native/core@latest connect ... --client claude-code` 命令即可。 CLI 将旧版 `Authorization` 标头替换为仅包含 URL 的 OAuth 条目，并告诉您从 `/mcp` 重新进行身份验证。
+如果您之前通过旧的不记名令牌流程连接了 Claude Code，只需再次运行相同的 `npx @agent-native/core@latest connect ... --client claude-code` 命令即可。 CLI 将旧版 `Authorization` 标头替换为仅包含 URL 的 OAuth 条目，并告诉您从 `/mcp` 重新进行身份验证。
 
-| 本地客户端               | `connect`编写的配置                                   | 身份验证流程                              |
-| ------------------------ | ----------------------------------------------------- | ----------------------------------------- |
-| Claude代码/Claude代码CLI | `.mcp.json` 或 `~/.claude.json`，取决于 `--scope`     | Claude的`/mcp` UI中的标准遥控器MCP OAuth  |
-| 光标                     | `.cursor/mcp.json` 或 `~/.cursor/mcp.json`            | 光标的MCP UI中的标准遥控器MCP OAuth       |
-| 开放代码                 | `opencode.json` 或 `~/.config/opencode/opencode.json` | OpenCode 的 MCP UI 中的标准远程 MCP OAuth |
-| GitHub 副驾驶 / VS 代码  | `.vscode/mcp.json` 或 VS Code 用户 MCP 配置           | VS Code 中的标准远程 MCP OAuth MCP UI     |
-| Codex                    | `$CODEX_HOME/config.toml`或`~/.codex/config.toml`     | 浏览器授权的承载回退                      |
-| Claude协同办公           | 使用 Claude 代码 MCP 形状的 `~/.cowork/mcp.json`      | 浏览器授权的承载回退                      |
+| 本地客户端                  | `connect`编写的配置                                   | 身份验证流程                              |
+| --------------------------- | ----------------------------------------------------- | ----------------------------------------- |
+| Claude Code/Claude Code CLI | `.mcp.json` 或 `~/.claude.json`，取决于 `--scope`     | Claude的`/mcp` UI中的标准远程 MCP OAuth   |
+| Cursor                      | `.cursor/mcp.json` 或 `~/.cursor/mcp.json`            | Cursor 的MCP UI中的标准远程 MCP OAuth     |
+| OpenCode                    | `opencode.json` 或 `~/.config/opencode/opencode.json` | OpenCode 的 MCP UI 中的标准远程 MCP OAuth |
+| GitHub Copilot / VS Code    | `.vscode/mcp.json` 或 VS Code 用户 MCP 配置           | VS Code 中的标准远程 MCP OAuth MCP UI     |
+| Codex                       | `$CODEX_HOME/config.toml`或`~/.codex/config.toml`     | 浏览器授权的承载回退                      |
+| Claude Cowork               | 使用 Claude Code MCP 形状的 `~/.cowork/mcp.json`      | 浏览器授权的承载回退                      |
 
 连接后重新启动代理客户端，以便它获取新的 MCP 服务器；然后，OAuth 本地客户端可能会提示您从其 MCP UI 进行身份验证。
 
@@ -291,7 +291,7 @@ npx -y @agent-native/core@latest reconnect https://plan.agent-native.com --clien
 
 `reconnect` 查找给定主机和选定客户端的 URL 以 `/mcp` 结尾的任何 MCP 配置条目（通过 URL 进行匹配，无论连接器名称如何），然后刷新或替换身份验证材料，而无需触及已安装的 skills 或重新运行完整安装流程。传递基本应用程序 URL（例如 `https://plan.agent-native.com`） - 推断出 `/mcp` 后缀。身份验证和工具加载是针对每个客户端的，因此之后重新启动/重新加载该客户端； Codex 在新加载的工具出现之前需要一个新会话。
 
-在Claude代码中，等效的UI路径是：运行`/mcp`并为相关连接器选择**身份验证**（或**重新连接**）。
+在 Claude Code 中，等效的UI路径是：运行`/mcp`并为相关连接器选择**身份验证**（或**重新连接**）。
 
 永远不要为了修复 401 问题而从头开始重新安装技能 - `reconnect` 是正确的工具。
 
@@ -316,16 +316,16 @@ npx -y @agent-native/core@latest reconnect https://plan.agent-native.com --clien
 
 对于无法完成标准远程 MCP OAuth 流程的 MCP 客户端，或者当您明确想要粘贴令牌时进行一次性调试，请使用此手动承载块。
 
-### 标准遥控器MCP OAuth {#standard-oauth}
+### 标准远程 MCP OAuth {#standard-oauth}
 
-托管代理本机应用程序还支持标准远程 MCP OAuth 流。对于实现 MCP OAuth 的客户端，添加不带静态标头的远程 HTTP 服务器 URL：
+托管 Agent-Native 应用程序还支持标准远程 MCP OAuth 流。对于实现 MCP OAuth 的客户端，添加不带静态标头的远程 HTTP 服务器 URL：
 
 ```bash
 claude mcp add --transport http agent-native \
   https://dispatch.agent-native.com/mcp
 ```
 
-这与 `npx @agent-native/core@latest connect https://dispatch.agent-native.com --client claude-code` 为您编写的仅 URL 条目相同。然后在Claude代码中运行`/mcp`并选择**验证**。客户端从 MCP 服务器的 `401 WWW-Authenticate` 挑战中发现身份验证，获取 `/.well-known/oauth-protected-resource` 和 `/.well-known/oauth-authorization-server`，动态注册公共 OAuth 客户端，打开应用程序的授权页面，并安全地存储生成的令牌。 ChatGPT 开发者模式连接器使用相同的服务器 URL：
+这与 `npx @agent-native/core@latest connect https://dispatch.agent-native.com --client claude-code` 为您编写的仅 URL 条目相同。然后在 Claude Code 中运行`/mcp`并选择**验证**。客户端从 MCP 服务器的 `401 WWW-Authenticate` 挑战中发现身份验证，获取 `/.well-known/oauth-protected-resource` 和 `/.well-known/oauth-authorization-server`，动态注册公共 OAuth 客户端，打开应用程序的授权页面，并安全地存储生成的令牌。 ChatGPT 开发者模式连接器使用相同的服务器 URL：
 
 ```text
 https://dispatch.agent-native.com/mcp
@@ -527,7 +527,7 @@ Claude Code calls: manage-draft(to: "john@example.com", subject: "Q3 Report", bo
 
 ### MCP 应用兼容性 {#mcp-apps-compatibility}
 
-代理本机应用程序也使用官方 MCP 应用程序扩展。当任何动作
+Agent-Native 应用程序也使用官方 MCP 应用程序扩展。当任何动作
 声明`mcpApp`，服务器通告
 `extensions["io.modelcontextprotocol/ui"]`，包括`_meta.ui.resourceUri` /
 `_meta["ui/resourceUri"]`位于`tools/list`中，并通过
@@ -539,7 +539,7 @@ CSP 和沙箱权限等安全元数据存在于资源中
 
 这使得相同的应用程序界面可用于每个兼容的主机，而不是构建每个客户端的垫片。哪些主机内联渲染 MCP 应用程序（以及元数据更改后的连接器缓存问题）位于 [MCP Apps → Client support and caching](/docs/mcp-apps#client-support) 中 — 该页面是客户端矩阵的唯一主页。
 
-实际上，每个代理本机应用程序都应使用以下两种方式编写：用于在有能力的主机中进行内联审查/编辑的 MCP 应用程序，以及用于通用往返返回完整应用程序的 `link` 应用程序。不渲染 iframe 的 CLI/代码编辑器客户端会回退到深层链接。人工选择工具可以向回退添加粘贴步骤：例如，资产选择器从回退链接打开，让用户在浏览器中选择媒体，然后复制用户粘贴回聊天中的交接摘要。
+实际上，每个 Agent-Native 应用程序都应使用以下两种方式编写：用于在有能力的主机中进行内联审查/编辑的 MCP 应用程序，以及用于通用往返返回完整应用程序的 `link` 应用程序。不渲染 iframe 的 CLI/代码编辑器客户端会回退到深层链接。人工选择工具可以向回退添加粘贴步骤：例如，资产选择器从回退链接打开，让用户在浏览器中选择媒体，然后复制用户粘贴回聊天中的交接摘要。
 
 外部代理可以使用应用真正的创建/更新工具——与应用内代理调用的是同一批命名操作——因此当用户要求新内容(设计、幻灯片、表单、文档)时,应直接撰写并用这些工具保存,而不是把工作委托给 `ask_app`。标记为 `endsTurn: true` 的操作(例如在该应用自身聊天中等待用户回答的应用内提问表单),除非设置 `mcpTool: true`,否则会对 MCP、WebMCP 和 A2A 隐藏——见[定义 Actions 中的 endsTurn](/docs/actions-defining)。工具的输入和结果在 WebMCP 上最多可携带 500,000 个字符,因此整个界面、幻灯片或文档可以一次写入——见[WebMCP](/docs/webmcp)。页面本地的 WebMCP 调用还会携带浏览器标签页 ID(与 UI 使用的是同一个 `getBrowserTabId()` 值——见[情境意识](/docs/context-awareness)),因此按标签页划分的导航与选择会解析到代理正在操作的那个标签页,即便它被隐藏。
 
@@ -742,7 +742,7 @@ npx @agent-native/core@latest mcp install --client claude-code|claude-code-cli|c
 它提供一个令牌（一个随机的 `ACCESS_TOKEN` 到本地开发的工作区 `.env` 中，或者如果检测到托管源，则提供一个签名的 JWT）并写入一个幂等的 stdio 服务器条目：
 
 - **claude-code / claude-code-cli** — `.mcp.json`（项目范围，默认）或 `~/.claude.json` (`--scope user`) 中的 `mcpServers` 条目。
-- **cowork** — `~/.cowork/mcp.json` 中相同的 Claude 代码 JSON 形状。
+- **cowork** — `~/.cowork/mcp.json` 中相同的 Claude Code JSON 形状。
 - **codex** — `~/.codex/config.toml` 中的 `[mcp_servers.<name>]` 区块。
 
 该条目运行 `npx @agent-native/core@latest mcp serve --app <id>`，默认情况下，它是正在运行的本地应用程序的 `/mcp` 的 **瘦 stdio 代理** - 因此，实时操作注册表、HMR 和正确的深层链接仍然是单一事实来源。通过 `--standalone` 来在进程中构建注册表。当 `npx @agent-native/core@latest mcp install` 检测到托管源（工作区 `.env` 中的非本地主机 `APP_URL` / `BETTER_AUTH_URL` / `AGENT_NATIVE_MCP_URL`）时，它会写入指向 `<origin>/mcp` 的 `http` 客户端条目，并使用 `Bearer` JWT 而不是 stdio 条目。

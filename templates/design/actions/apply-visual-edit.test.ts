@@ -34,6 +34,7 @@ const mocks = vi.hoisted(() => {
   const db = {
     select: vi.fn(() => fileSelectChain),
     update: vi.fn(() => updateChain),
+    insert: vi.fn(() => ({ values: vi.fn().mockResolvedValue(undefined) })),
     execute: vi.fn().mockResolvedValue({ rows: [] }),
     transaction: vi.fn(async (callback) => callback(db)),
   };
@@ -150,6 +151,7 @@ vi.mock("../server/db/index.js", () => ({
       updatedAt: "designFiles.updatedAt",
     },
     designs: { id: "designs.id" },
+    designFrameElementEdits: {},
     designShares: {},
   },
 }));

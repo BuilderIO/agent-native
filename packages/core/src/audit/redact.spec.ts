@@ -185,6 +185,44 @@ describe("redactArgsToJson", () => {
     });
   });
 
+  it("keeps item IDs for a reviewer, and still hides everything else", () => {
+    const id = "sql-dashboard-123e4567-e89b-12d3-a456-426614174000";
+    const opaque = "x".repeat(40);
+    const read = (redactGenericOpaqueStrings?: "except-ids") =>
+      JSON.parse(
+        redactArgsToJson(
+          {
+            resourceId: id,
+            ids: [id],
+            secretId: id,
+            pageIdOrUrl: id,
+            note: opaque,
+            PHPSESSID: opaque,
+            sessionId: opaque,
+            clientId: `ghp_${opaque}`,
+            ownerId: { note: opaque },
+          },
+          { redactGenericOpaqueStrings },
+        ) ?? "null",
+      );
+
+    expect(read("except-ids")).toEqual({
+      resourceId: id,
+      ids: [id],
+      secretId: id,
+      pageIdOrUrl: id,
+      note: "[redacted]",
+      PHPSESSID: "[redacted]",
+      sessionId: "[redacted]",
+      clientId: "[redacted]",
+      ownerId: { note: "[redacted]" },
+    });
+    expect(read()).toMatchObject({
+      resourceId: "[redacted]",
+      secretId: "[redacted]",
+    });
+  });
+
   it("redacts embedded credentials before truncating oversized strings", () => {
     const googleApiKey = ["AI", "za", "Sy"].join("") + "x".repeat(33);
     const text = `request failed with ${googleApiKey}; ${"safe output ".repeat(80)}`;

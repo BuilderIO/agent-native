@@ -1,13 +1,17 @@
 // i18n-raw-literal-disable-file: Picture credits for English guides.
 import { publisherScreens } from "../store-interface-sources";
 
-type Credit = {
+type Source = {
   maker: string;
   href?: string;
   prefix: string;
   suffix?: string;
+};
+type Credit = Source & {
   suffixKey?: "store.resizedPreview";
   lightBackground?: boolean;
+  /** Further sources, shown after the first. */
+  more?: Source[];
 };
 
 // The same file can appear in an opening window, a gallery and a comparison.
@@ -273,6 +277,13 @@ for (const picture of [
     suffix: ".",
   });
 }
+credits.set("/store-preview/mods/vscode-canvas.webp", {
+  prefix: "Photos: Point Montara, Heceta Head and Point Arena lighthouses. ",
+  maker:
+    "Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division",
+  href: "https://www.loc.gov/item/2011630340/",
+  suffix: ". Cropped, darkened and lettered.",
+});
 // Translated guides use Store pictures in the heading and beside each app.
 credit(
   "CADCraft contributors",
@@ -468,6 +479,32 @@ credits.set("/store-preview/guides/designcraft/coastal-light.png", {
   suffix: ". Cropped.",
 });
 
+const heceta = {
+  maker: "Heceta Head Lighthouse",
+  href: "https://www.loc.gov/item/2011630340/",
+};
+const montara = {
+  maker: "Point Montara Lighthouse",
+  href: "https://www.loc.gov/item/2011630359/",
+};
+const arena = {
+  maker: "Point Arena Lighthouse",
+  href: "https://www.loc.gov/item/2013632217/",
+};
+const flowers = {
+  maker: "flowers at the Desert Botanical Garden",
+  href: "https://www.loc.gov/item/2011634320/",
+};
+const sunset = {
+  maker: "desert sunset in Yuma County",
+  href: "https://www.loc.gov/item/2018701505/",
+};
+const matterhorn = {
+  maker: "Matterhorn",
+  href: "https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw",
+};
+const highsmith =
+  ", Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division";
 // Samples shown in Store clips, filed under each clip's MP4.
 credits.set("/store-preview/mods/openpencil-simulate-colorblindness.mp4", {
   prefix: "Poster drawn by us. Lettering: ",
@@ -522,12 +559,19 @@ for (const clip of [
     suffix: ", Prints and Photographs Division. Cropped.",
   });
 }
-// These mod pages show a still, not a clip.
-credits.set("/store-preview/mods/excalidraw-dark.webp", {
-  prefix: "Photos: ",
-  maker: "Carol M. Highsmith Archive, Library of Congress",
-  suffix: ", Prints and Photographs Division.",
-});
+for (const file of [
+  "excalidraw-dark.mp4",
+  "excalidraw-dark.webp",
+  "excalidraw-dark-result.webp",
+]) {
+  credits.set(`/store-preview/mods/${file}`, {
+    prefix: "Photo: Point Montara Lighthouse, Montara, California. ",
+    maker: "Carol M. Highsmith Archive, Library of Congress",
+    href: "https://www.loc.gov/item/2011630359/",
+    suffix: ", Prints and Photographs Division.",
+  });
+}
+// This mod page shows a still, not a clip.
 credits.set("/store-preview/mods/excalidraw-slides.webp", {
   prefix: "Photo: ",
   maker: "Carol M. Highsmith Archive, Library of Congress",
@@ -546,11 +590,19 @@ credits.set("/store-preview/mods/squoosh-crop-freely.mp4", {
   suffix: ". Cropped.",
 });
 credits.set("/store-preview/mods/squoosh-batch-compression.mp4", {
-  prefix: "Photos: snapdragons, ",
-  maker: "Carol M. Highsmith Archive, Library of Congress",
-  href: "https://www.loc.gov/item/2011634320/",
-  suffix:
-    ", Prints and Photographs Division; mountain by Tingwei Zhang on Unsplash. Both cropped. Butterfly drawn by us.",
+  prefix: "Photos: ",
+  ...flowers,
+  maker: "snapdragons",
+  suffix: highsmith,
+  more: [
+    {
+      prefix: "; ",
+      ...matterhorn,
+      maker: "mountain",
+      suffix:
+        " by Tingwei Zhang on Unsplash. Both cropped. Butterfly drawn by us.",
+    },
+  ],
 });
 credits.set("/store-preview/apps/filmcraft-clip.mp4", {
   prefix: "",
@@ -565,6 +617,20 @@ credits.set("/store-preview/apps/figcraft-clip.mp4", {
   suffix:
     ". Copyright (c) 2026 ArtCraft Team and the FigCraft contributors, MIT License.",
 });
+credits.set("/store-preview/apps/hyperframes-clip.mp4", {
+  prefix: "Footage: ",
+  maker: "Aerial imagery of fjords and rivers in Arctic Norway",
+  href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+  suffix: " by anotherview, ",
+  more: [
+    {
+      prefix: "",
+      maker: "CC BY 3.0",
+      href: "https://creativecommons.org/licenses/by/3.0/",
+      suffix: ". Shortened, darkened, with titles and a chart added by us.",
+    },
+  ],
+});
 credits.set("/store-preview/apps/photocraft-clip.mp4", {
   prefix:
     "Katsushika Hokusai, Under the Wave off Kanagawa. Public domain, Metropolitan Museum of Art reproduction via ",
@@ -576,7 +642,8 @@ credits.set("/store-preview/apps/lightcraft-clip.mp4", {
   prefix: "Photo by ",
   maker: "Tingwei Zhang on Unsplash",
   href: "https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw",
-  suffix: ". Cropped.",
+  suffix:
+    ". Cropped. Small demo pictures included with LightCraft, MIT or Apache-2.0.",
 });
 credits.set("/store-preview/guides/photocraft/photocraft-hue-clip.mp4", {
   prefix: "Photo: Flowers at the Desert Botanical Garden, Phoenix, Arizona. ",
@@ -585,12 +652,17 @@ credits.set("/store-preview/guides/photocraft/photocraft-hue-clip.mp4", {
   suffix: ", Prints and Photographs Division. Cropped.",
 });
 credits.set("/store-preview/guides/lightroom/lightcraft-grid-clip.mp4", {
-  prefix:
-    "Photos: Flowers at the Desert Botanical Garden, Phoenix, Arizona, and Heceta Head Lighthouse, Yachats, Oregon. ",
-  maker: "Carol M. Highsmith Archive, Library of Congress",
-  href: "https://www.loc.gov/item/2011634320/",
-  suffix:
-    ", Prints and Photographs Division. Matterhorn photo by Tingwei Zhang on Unsplash. Cropped. Small demo pictures included with LightCraft, MIT or Apache-2.0.",
+  prefix: "Photos: ",
+  ...flowers,
+  more: [
+    { prefix: " and ", ...heceta, suffix: highsmith },
+    {
+      prefix: "; ",
+      ...matterhorn,
+      suffix:
+        " by Tingwei Zhang on Unsplash. All cropped. Small demo pictures included with LightCraft, MIT or Apache-2.0.",
+    },
+  ],
 });
 credits.set("/store-preview/apps/designcraft-clip.mp4", {
   prefix: "Photo: Point Montara Lighthouse, Montara, California. ",
@@ -611,6 +683,11 @@ credits.set("/store-preview/mods/photocraft-check-fringes.mp4", {
   suffix:
     ", Prints and Photographs Division. Cropped. Shown slightly faster than recorded.",
 });
+credits.set("/store-preview/mods/vscode-agent-workbench.mp4", {
+  prefix: "",
+  maker:
+    "Agent Workbench in VS Code’s Agents window. The project is made up, and the conversation was prepared for this clip.",
+});
 credits.set("/store-preview/mods/vectorcraft-compare-gaps.mp4", {
   prefix: "",
   maker: "Icons by Phosphor Icons, MIT License. Arrangement by us.",
@@ -620,11 +697,10 @@ credits.set("/store-preview/apps/soundcraft-clip.mp4", {
   maker: "Music tracks generated by us. Cropped. Pause at the end shortened.",
 });
 credits.set("/store-preview/guides/photocraft/photocraft-blend-clip.mp4", {
-  prefix: "Photos: Matterhorn by ",
-  maker: "Tingwei Zhang on Unsplash",
-  href: "https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw",
-  suffix:
-    ". Heceta Head Lighthouse, Yachats, Oregon, Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Both cropped.",
+  prefix: "Photos: ",
+  ...matterhorn,
+  suffix: " by Tingwei Zhang on Unsplash; ",
+  more: [{ prefix: "", ...heceta, suffix: highsmith + ". Both cropped." }],
 });
 credits.set("/store-preview/guides/lightroom/lightcraft-temp-clip.mp4", {
   prefix: "Photo: Horses at the Cannon Quarter Horse Ranch near Venus, Texas. ",
@@ -633,15 +709,35 @@ credits.set("/store-preview/guides/lightroom/lightcraft-temp-clip.mp4", {
   suffix:
     ", Prints and Photographs Division. Small demo pictures included with LightCraft, MIT or Apache-2.0.",
 });
-for (const app of ["deckcraft", "pdfcraft"]) {
-  credits.set(`/store-preview/apps/${app}-clip.mp4`, {
-    prefix: "Photos: ",
-    maker: "Carol M. Highsmith Archive, Library of Congress",
-    href: "https://www.loc.gov/item/2011630340/",
-    suffix:
-      ", Prints and Photographs Division; Matterhorn by Tingwei Zhang on Unsplash. All cropped.",
-  });
-}
+credits.set("/store-preview/apps/deckcraft-clip.mp4", {
+  prefix: "Photos: ",
+  ...heceta,
+  more: [
+    { prefix: ", ", ...montara },
+    { prefix: ", ", ...arena },
+    { prefix: " and ", ...flowers, suffix: highsmith },
+    {
+      prefix: "; ",
+      ...matterhorn,
+      suffix: " by Tingwei Zhang on Unsplash. All cropped.",
+    },
+  ],
+});
+credits.set("/store-preview/apps/pdfcraft-clip.mp4", {
+  prefix: "Photos: ",
+  ...heceta,
+  more: [
+    { prefix: ", ", ...montara },
+    { prefix: ", ", ...arena },
+    { prefix: ", ", ...flowers },
+    { prefix: " and ", ...sunset, suffix: highsmith },
+    {
+      prefix: "; ",
+      ...matterhorn,
+      suffix: " by Tingwei Zhang on Unsplash. All cropped.",
+    },
+  ],
+});
 credits.set("/store-preview/apps/effectcraft-clip.mp4", {
   prefix: "Sample project: EffectCraft Intro, included with ",
   maker: "EffectCraft",
@@ -660,11 +756,117 @@ credits.set("/store-preview/mods/openpencil-remap-fonts.mp4", {
   href: "https://clevelandart.org/art/1940.1002",
   suffix: ", CC0 (1940.1002). Cropped.",
 });
+credits.set("/store-preview/mods/pdfcraft-find-blanks.mp4", {
+  prefix: "Photos: ",
+  ...heceta,
+  more: [
+    {
+      prefix: ", ",
+      maker: "saguaro in the Sonoran Desert",
+      href: "https://www.loc.gov/item/2018703803/",
+    },
+    {
+      prefix: " and ",
+      maker: "horses near Venus, Texas",
+      href: "https://www.loc.gov/item/2015630916/",
+      suffix: highsmith,
+    },
+    {
+      prefix:
+        ". Painting: Frederic Edwin Church, Twilight in the Wilderness, 1860. ",
+      maker: "Cleveland Museum of Art",
+      href: "https://clevelandart.org/art/1965.233",
+      suffix: ", CC0 (1965.233). All cropped.",
+    },
+  ],
+});
 credits.set("/store-preview/mods/lightcraft-blink-compare.mp4", {
   prefix: "Photo by ",
   maker: "Tingwei Zhang on Unsplash",
   href: "https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw",
   suffix: ". Cropped. Black-and-white version by us.",
 });
+credits.set("/store-preview/guides/illustrator/vectorcraft-sail-clip.mp4", {
+  prefix: "",
+  maker: "Artwork by us.",
+});
+credits.set(
+  "/store-preview/guides/photocraft/photocraft-black-white-clip.mp4",
+  {
+    prefix: "Photo: Flowers at the Desert Botanical Garden, Phoenix, Arizona. ",
+    maker: "Carol M. Highsmith Archive, Library of Congress",
+    href: "https://www.loc.gov/item/2011634320/",
+    suffix: ", Prints and Photographs Division. Cropped.",
+  },
+);
+credits.set("/store-preview/guides/word/wordcraft-report-clip.mp4", {
+  prefix: "Photo: Yosemite Valley, California. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011634720/",
+  suffix: ", Prints and Photographs Division. Cropped.",
+});
+credits.set("/store-preview/guides/figma-alternatives/figcraft-sun-clip.mp4", {
+  prefix: "",
+  maker: "Artwork by us.",
+});
+credits.set("/store-preview/guides/figcraft/figcraft-resize-clip.mp4", {
+  prefix: "Painting: Frederic Edwin Church, Twilight in the Wilderness, 1860. ",
+  maker: "Cleveland Museum of Art",
+  href: "https://clevelandart.org/art/1965.233",
+  suffix: ", CC0 (1965.233). Cropped.",
+});
+credits.set("/store-preview/guides/indesign/designcraft-sun-clip.mp4", {
+  prefix: "Print: Katsushika Hokusai, South Wind, Clear Sky, early 1830s. ",
+  maker: "Cleveland Museum of Art",
+  href: "https://clevelandart.org/art/1930.189",
+  suffix: ", CC0 (1930.189). Cropped. We added the red sun.",
+});
+credits.set(
+  "/store-preview/guides/designcraft/designcraft-text-wrap-clip.mp4",
+  {
+    prefix: "Painting: Emilie Preyer, Still Life with Fruit, 1873. ",
+    maker: "Cleveland Museum of Art",
+    href: "https://clevelandart.org/art/1915.723",
+    suffix: ", CC0 (1915.723).",
+  },
+);
+credits.set("/store-preview/apps/compositor-clip.mp4", {
+  prefix: "Photo: Heceta Head Lighthouse, Yachats, Oregon. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011630340/",
+  suffix: ", Prints and Photographs Division. Cropped.",
+});
+credits.set("/store-preview/apps/drawdb-clip.mp4", {
+  prefix: "",
+  maker: "Sample database made up by us.",
+});
+credits.set("/store-preview/apps/squoosh-clip.mp4", {
+  prefix: "Photo: butterfly at the Sophia M. Sachs Butterfly House, Missouri. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2020742760/",
+  suffix: ", Prints and Photographs Division. Cropped.",
+});
+credits.set("/store-preview/guides/lightroom/lightcraft-light-clip.mp4", {
+  prefix: "Painting: Emilie Preyer, Still Life with Fruit, 1873. ",
+  maker: "Cleveland Museum of Art",
+  href: "https://clevelandart.org/art/1915.723",
+  suffix: ", CC0 (1915.723). Cropped.",
+});
+credits.set("/store-preview/guides/lightroom/lightcraft-nightfall-clip.mp4", {
+  prefix: "Photo: Point Montara Lighthouse, Montara, California. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011630359/",
+  suffix: ", Prints and Photographs Division. Cropped.",
+});
 
 export const pictureCredit = (src: string) => credits.get(src);
+
+/** Whether a clip's license asks for a credit. Public domain and our own work don't. */
+export function needsCredit(src: string) {
+  const credit = credits.get(src.split("?")[0] ?? src);
+  if (!credit) return false;
+  return [credit, ...(credit.more ?? [])].some(
+    ({ prefix, maker, suffix = "" }) =>
+      /\b(MIT|Apache|BSD|GPL|CC BY)\b/.test(prefix + maker + suffix),
+  );
+}

@@ -1,5 +1,37 @@
 # an-mod
 
+## 0.2.4
+
+### Patch Changes
+
+- 8d0be81: Adding a mod by GitHub folder or URL now works with published Store mod folders, including their assets and previous directories.
+- f73a54c: Describe Crop freely for any photo, not only portraits
+- 4183e0e: Fix Fixed Dark Mode's color picker for short hex codes, hex with alpha and color names
+- 3e8a571: Let the `excalidraw-run-diagram` mod work together with Select branch and Agent mentions.
+- 4c81d9d: Fix the `figcraft-explode-layers` mod so Agent-Native Desktop can install it.
+- b1c859c: Add Shift+U to `figcraft-explode-layers` for keyboard layouts where Shift+3 types a symbol with its own shortcut.
+- 8028790: Run `npx an-mod@latest ghostty ghostty-tag-agent` on an Apple silicon Mac to build Ghostty Tag. Ask Claude or Codex about a terminal error, follow up with ⌘R and check the suggested command before you run it.
+- Release all public npm packages with a patch version bump.
+- 46b2717: Show real scores, recordings and icon sheets in MuseScore Studio, Audacity and VectorCraft mod previews.
+- 996b1d7: Make the Run diagram and Darkroom theme mods findable by what they do
+- 50ad4d5: Show the Canvas and Live Component mods for VS Code in motion with short clips and new Canvas pictures.
+- Updated dependencies [8d0be81]
+- Updated dependencies [f73a54c]
+- Updated dependencies [4183e0e]
+- Updated dependencies [50ad4d5]
+- Updated dependencies [3e8a571]
+- Updated dependencies [4c81d9d]
+- Updated dependencies [b1c859c]
+- Updated dependencies [8028790]
+- Updated dependencies
+- Updated dependencies [46b2717]
+- Updated dependencies [04fbaa8]
+- Updated dependencies [04fbaa8]
+- Updated dependencies [04fbaa8]
+- Updated dependencies [996b1d7]
+- Updated dependencies [50ad4d5]
+  - @agent-native/mod@0.2.4
+
 ## 0.2.3
 
 ### Patch Changes

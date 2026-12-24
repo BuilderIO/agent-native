@@ -13,7 +13,7 @@ import { detectPlanTextDirection } from "./planTextDirection";
 
 type PlanMarkdownReaderProps = {
   markdown: string;
-  className?: string;
+  className?: string | undefined;
   blockId?: string;
 };
 

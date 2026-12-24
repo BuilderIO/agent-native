@@ -1,11 +1,11 @@
 ---
 title: "MCP客户端"
-description: "将您的代理本机应用程序连接到本地 MCP 服务器（claude-in-chrome、文件系统、剧作家等），以便代理获得其工具。"
+description: "将您的 Agent-Native 应用程序连接到本地 MCP 服务器（claude-in-chrome、文件系统、Playwright 等），以便代理获得其工具。"
 ---
 
 # MCP客户端
 
-**此页面：为您的代理提供更多工具。** 将代理本机应用程序指向 MCP 服务器（本地或远程），以便他们的工具显示在代理聊天中。这是 _client_ 方向，[MCP Protocol](/docs/mcp-protocol) 的镜像（这使您的应用成为 MCP _server_）。
+**此页面：为您的代理提供更多工具。** 将 Agent-Native 应用程序指向 MCP 服务器（本地或远程），以便他们的工具显示在代理聊天中。这是 _client_ 方向，[MCP Protocol](/docs/mcp-protocol) 的镜像（这使您的应用成为 MCP _server_）。
 
 | 如果你想……                                              | 阅读                                     |
 | ------------------------------------------------------- | ---------------------------------------- |
@@ -14,7 +14,7 @@ description: "将您的代理本机应用程序连接到本地 MCP 服务器（c
 | 构建在 Claude/ChatGPT 中渲染的内联 UI                   | [MCP Apps](/docs/mcp-apps)               |
 | 较低级别的 MCP 服务器参考（身份验证、工具、自定义挂载） | [MCP Protocol](/docs/mcp-protocol)       |
 
-通过一个配置文件，工作区中的每个代理本机应用都可以访问计算机上的 MCP 服务器提供的工具：用于浏览器自动化的 `claude-in-chrome`、用于读取文件的 `@modelcontextprotocol/server-filesystem`、用于浏览器测试的 `@playwright/mcp` 以及任何使用 MCP 的其他工具。
+通过一个配置文件，工作区中的每个 Agent-Native 应用都可以访问计算机上的 MCP 服务器提供的工具：用于浏览器自动化的 `claude-in-chrome`、用于读取文件的 `@modelcontextprotocol/server-filesystem`、用于浏览器测试的 `@playwright/mcp` 以及任何使用 MCP 的其他工具。
 
 您还可以 [connect remote (HTTP) MCP servers at runtime](#remote-via-ui)（个人用户或整个组织），而无需编辑配置文件。
 
@@ -106,11 +106,11 @@ Agent-Native 包括常见 stdio MCP 服务器的本地开发切换。
 即使旧设置行存在，这些内置函数和工作区资源
 树不会将它们显示为默认的 `mcp-servers/*.json` 资源。
 
-| 能力            | 服务器 ID         | 命令                                                                    |
-| --------------- | ----------------- | ----------------------------------------------------------------------- |
-| Chrome 开发工具 | `chrome-devtools` | `npx -y chrome-devtools-mcp@latest --autoConnect --no-usage-statistics` |
-| 剧作家浏览器    | `playwright`      | `npx -y @playwright/mcp@latest`                                         |
-| 计算机使用      | `computer-use`    | `npx -y computer-use-mcp@latest`                                        |
+| 能力              | 服务器 ID         | 命令                                                                    |
+| ----------------- | ----------------- | ----------------------------------------------------------------------- |
+| Chrome 开发工具   | `chrome-devtools` | `npx -y chrome-devtools-mcp@latest --autoConnect --no-usage-statistics` |
+| Playwright 浏览器 | `playwright`      | `npx -y @playwright/mcp@latest`                                         |
+| 计算机使用        | `computer-use`    | `npx -y computer-use-mcp@latest`                                        |
 
 一次只能在一个范围内启用一种浏览器功能。启用 Chrome DevTools 会禁用同一用户或组织的 Playwright，启用 Playwright 会禁用 Chrome DevTools。
 
@@ -239,7 +239,7 @@ MCP 工具仅在 Node 运行时激活 - Cloudflare Workers 和其他边缘
 
 如果您**没有** `mcp.config.json` 并且 `claude-in-chrome-mcp` 二进制文件位于 `PATH`（或众所周知的安装位置 `~/.claude-in-chrome/bin/claude-in-chrome-mcp`）上，则本机代理会将其自动注册为默认 MCP 服务器。将 `AGENT_NATIVE_DISABLE_MCP_AUTODETECT=1` 设置为选择退出。
 
-这意味着安装了 claude-in-chrome 扩展程序的用户无需更改配置即可获得对他们打开的每个代理本机应用程序的浏览器控制。
+这意味着安装了 claude-in-chrome 扩展程序的用户无需更改配置即可获得对他们打开的每个 Agent-Native 应用程序的浏览器控制。
 
 ## 通过设置 UI 远程 MCP 服务器 {#remote-via-ui}
 
@@ -289,7 +289,7 @@ Atlassian 的交互式 OAuth 同意流程。当 Atlassian 要求交互式 OAuth 
 - **个人** — 只有登录用户才能获得工具。存储为用户范围设置。
 - **团队** — 活跃组织中的每个人都可以获得工具。所有者和管理员可以添加；成员只能看到该列表。存储为组织范围设置。
 
-在正在运行的 MCP 管理器中添加和删除热重载 — 无需重新启动进程，也无需重新启动服务器。新的 `mcp__<scope>-<name>__*` 工具将在下一条消息中向客服人员显示，并且可通过 `tool-search` 进行搜索。
+在正在运行的 MCP 管理器中添加和删除热重载 — 无需重新启动进程，也无需重新启动服务器。新的 `mcp__<scope>-<name>__*` 工具将在下一条消息中向代理显示，并且可通过 `tool-search` 进行搜索。
 
 HTTPS URL 在任何地方都被接受； plain `http://` 在开发过程中仅允许用于 `localhost`。可选的身份验证作为不记名令牌在每个请求上通过 `Authorization: Bearer …` 发送。仅支持 OAuth 的提供商（包括 Atlassian Rovo MCP）必须使用提供商的 OAuth 流程，而不能使用静态标头。
 
@@ -309,7 +309,7 @@ Stdio 服务器在 Node 运行时之外仍然是无操作的，但远程 HTTP MC
 
 ## 通过集线器共享 MCP 服务器 {#hub}
 
-如果您的工作区运行多个代理本机应用程序（例如调度+邮件+剪辑），您可以将**一个**应用程序配置为中心，并让其他应用程序自动拉取其组织范围的MCP服务器。没有每个应用程序复制粘贴 URL 和不记名令牌。请参阅 [Multi-App Workspace](/docs/multi-app-workspace) 了解使用 Dispatch 工作区 MCP 资源的规范方法。
+如果您的工作区运行多个 Agent-Native 应用程序（例如调度+邮件+剪辑），您可以将**一个**应用程序配置为中心，并让其他应用程序自动拉取其组织范围的MCP服务器。没有每个应用程序复制粘贴 URL 和不记名令牌。请参阅 [Multi-App Workspace](/docs/multi-app-workspace) 了解使用 Dispatch 工作区 MCP 资源的规范方法。
 
 Dispatch 是传统的中心 - 它已经跨应用进行协调。
 
@@ -488,7 +488,7 @@ Reports which configured servers connected, the total live tool count, the merge
 - `node_modules` 中缺少 MCP SDK → 所有 MCP 功能都会被跳过并出现警告；代理聊天可以使用零 MCP 工具继续工作。
 - 在边缘运行时中运行 → MCP 客户端是无操作的。
 
-代理本机将始终启动；损坏的 MCP 配置仅意味着工具更少。
+Agent-Native 将始终启动；损坏的 MCP 配置仅意味着工具更少。
 
 ## 安全 {#security}
 

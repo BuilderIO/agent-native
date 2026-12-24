@@ -6,33 +6,13 @@ export const loom: GuideData = {
     apps: ["Loom", "Agent-Native Clips"],
     rows: [
       {
-        id: "storage",
-        name: "Storage for your videos",
-        values: ["verified", "partial"],
-        note: "Loom keeps your videos for you. In Agent-Native Clips you connect Builder.io, which has a free tier, or storage of your own.",
+        id: "record",
+        name: "Record your screen and camera",
+        values: ["verified", "verified"],
+        note: "Clips can show your webcam picture over the screen you’re recording.",
         sources: [
           "https://www.loom.com/pricing",
-          "https://www.agent-native.com/docs/template-clips-developers",
-        ],
-      },
-      {
-        id: "phone",
-        name: "Phone app",
-        values: ["verified", "missing"],
-        note: "Loom has iPhone and Android apps. Clips’ release notes mention an Agent-Native phone app that records camera videos, but we couldn’t find one to install.",
-        sources: [
-          "https://support.atlassian.com/loom/docs/the-loom-recording-platforms/",
-          "https://github.com/BuilderIO/agent-native/blob/main/templates/clips/changelog/2026-07-17-capture-dictation-background-meeting-audio-and-camera-videos.md",
-        ],
-      },
-      {
-        id: "length",
-        name: "More than 25 videos, or longer than five minutes",
-        values: ["partial", "verified"],
-        note: "Loom’s free plan stops at 25 videos, with screen recordings of up to five minutes. Clips’ release notes mention recordings longer than five minutes, and we found no limit on how many you can keep once you connect storage. That storage may have its own. We haven’t tried a long recording.",
-        sources: [
-          "https://www.loom.com/pricing",
-          "https://github.com/BuilderIO/agent-native/blob/main/templates/clips/changelog/2026-11-04-a-pause-or-long-recording-no-longer-loses-minutes-when-saving.md",
+          "https://www.agent-native.com/docs/template-clips-features",
         ],
       },
       {
@@ -43,53 +23,6 @@ export const loom: GuideData = {
         sources: [
           "https://www.loom.com/pricing",
           "https://www.agent-native.com/docs/template-clips-features#non-destructive-editing",
-        ],
-      },
-      {
-        id: "join",
-        name: "Join videos together",
-        values: ["partial", "unknown"],
-        note: "Loom needs its Business plan. Agent-Native Clips has a join tool. We couldn’t confirm that it works with longer recordings.",
-        sources: ["https://www.loom.com/pricing", ""],
-      },
-      {
-        id: "hide",
-        name: "Blur private details",
-        values: ["partial", "partial"],
-        note: "Loom blurs websites before or while you record, on a paid plan and in Chrome. It doesn’t work on Google Docs, Notion or Figma. In Clips you draw a box over the area after recording. Nothing is hidden until you choose Burn in, which deletes the original for good.",
-        sources: [
-          "https://support.atlassian.com/loom/docs/blur-sensitive-information/",
-          "https://www.agent-native.com/docs/template-clips-features",
-        ],
-      },
-      {
-        id: "download",
-        name: "Download a video",
-        values: ["partial", "partial"],
-        note: "Loom’s free Starter plan doesn’t include downloads. Clips exports an MP4 in your browser. If the edited video runs longer than ten minutes, the browser may run out of memory.",
-        sources: [
-          "https://support.atlassian.com/loom/docs/download-your-loom-video/",
-          "https://github.com/BuilderIO/agent-native/blob/main/templates/clips/.agents/skills/video-editing/SKILL.md#export",
-        ],
-      },
-      {
-        id: "password",
-        name: "Put a password on a video",
-        values: ["partial", "verified"],
-        note: "Loom needs its Business plan. In Agent-Native Clips you add one when you share.",
-        sources: [
-          "https://www.loom.com/pricing",
-          "https://www.agent-native.com/docs/template-clips-features",
-        ],
-      },
-      {
-        id: "record",
-        name: "Record your screen and camera",
-        values: ["verified", "verified"],
-        note: "Clips can show your webcam picture over the screen you’re recording.",
-        sources: [
-          "https://www.loom.com/pricing",
-          "https://www.agent-native.com/docs/template-clips-features",
         ],
       },
       {
@@ -107,16 +40,6 @@ export const loom: GuideData = {
         name: "Automatic titles, summaries and chapters",
         values: ["partial", "partial"],
         note: "Loom writes titles on every plan, but summaries and chapters need Business + AI. Clips can make a basic title from the transcript without AI credits. Its AI titles, summaries and chapters use credits by default. Builder.io includes some for free.",
-        sources: [
-          "https://www.loom.com/pricing",
-          "https://www.agent-native.com/docs/template-clips-features",
-        ],
-      },
-      {
-        id: "cleanup",
-        name: "Cut silences and filler words",
-        values: ["partial", "partial"],
-        note: "Loom needs its Business + AI plan. In Agent-Native Clips an AI assistant does it, so you need an AI account.",
         sources: [
           "https://www.loom.com/pricing",
           "https://www.agent-native.com/docs/template-clips-features",
@@ -143,6 +66,73 @@ export const loom: GuideData = {
         ],
       },
       {
+        id: "download",
+        name: "Download a video",
+        values: ["partial", "partial"],
+        note: "Loom’s free Starter plan doesn’t include downloads. Clips exports an MP4 in your browser. If the edited video runs longer than ten minutes, the browser may run out of memory.",
+        sources: [
+          "https://support.atlassian.com/loom/docs/download-your-loom-video/",
+          "https://github.com/BuilderIO/agent-native/blob/main/templates/clips/.agents/skills/video-editing/SKILL.md#export",
+        ],
+      },
+      {
+        id: "join",
+        name: "Join videos together",
+        values: ["partial", "unknown"],
+        note: "Loom needs its Business plan. Agent-Native Clips has a join tool. We couldn’t confirm that it works with longer recordings.",
+        sources: ["https://www.loom.com/pricing", ""],
+      },
+      {
+        id: "cleanup",
+        name: "Cut silences and filler words",
+        values: ["partial", "partial"],
+        note: "Loom needs its Business + AI plan. In Agent-Native Clips an AI assistant does it, so you need an AI account.",
+        sources: [
+          "https://www.loom.com/pricing",
+          "https://www.agent-native.com/docs/template-clips-features",
+        ],
+      },
+      {
+        id: "hide",
+        name: "Blur private details",
+        values: ["partial", "partial"],
+        note: "Loom blurs websites before or while you record, on a paid plan and in Chrome. It doesn’t work on Google Docs, Notion or Figma. In Clips you draw a box over the area after recording. Nothing is hidden until you choose Burn in, which deletes the original for good.",
+        sources: [
+          "https://support.atlassian.com/loom/docs/blur-sensitive-information/",
+          "https://www.agent-native.com/docs/template-clips-features",
+        ],
+      },
+      {
+        id: "password",
+        name: "Put a password on a video",
+        values: ["partial", "verified"],
+        note: "Loom needs its Business plan. In Agent-Native Clips you add one when you share.",
+        sources: [
+          "https://www.loom.com/pricing",
+          "https://www.agent-native.com/docs/template-clips-features",
+        ],
+      },
+      {
+        id: "storage",
+        name: "Storage for your videos",
+        values: ["verified", "partial"],
+        note: "Loom keeps your videos for you. In Agent-Native Clips you connect Builder.io, which has a free tier, or storage of your own.",
+        sources: [
+          "https://www.loom.com/pricing",
+          "https://www.agent-native.com/docs/template-clips-developers",
+        ],
+      },
+      {
+        id: "length",
+        name: "More than 25 videos, or longer than five minutes",
+        values: ["partial", "verified"],
+        note: "Loom’s free plan stops at 25 videos, with screen recordings of up to five minutes. Clips’ release notes mention recordings longer than five minutes, and we found no limit on how many you can keep once you connect storage. That storage may have its own. We haven’t tried a long recording.",
+        sources: [
+          "https://www.loom.com/pricing",
+          "https://github.com/BuilderIO/agent-native/blob/main/templates/clips/changelog/2026-11-04-a-pause-or-long-recording-no-longer-loses-minutes-when-saving.md",
+        ],
+      },
+      {
         id: "logs",
         name: "Attach browser logs to a bug report",
         values: ["partial", "verified"],
@@ -150,6 +140,16 @@ export const loom: GuideData = {
         sources: [
           "https://support.atlassian.com/loom/docs/capture-console-and-network-logs/",
           "https://www.agent-native.com/docs/template-clips-features",
+        ],
+      },
+      {
+        id: "phone",
+        name: "Phone app",
+        values: ["verified", "missing"],
+        note: "Loom has iPhone and Android apps. Clips’ release notes mention an Agent-Native phone app that records camera videos, but we couldn’t find one to install.",
+        sources: [
+          "https://support.atlassian.com/loom/docs/the-loom-recording-platforms/",
+          "https://github.com/BuilderIO/agent-native/blob/main/templates/clips/changelog/2026-07-17-capture-dictation-background-meeting-audio-and-camera-videos.md",
         ],
       },
       {

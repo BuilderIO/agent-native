@@ -129,6 +129,8 @@ export type GuideSlide = {
   /** Pixel size, for close-ups that aren’t 8:5. */
   width?: number;
   height?: number;
+  /** Plays in place of the picture. `src` is then its poster. */
+  clip?: StudyClip;
 };
 
 /** How each app did with the same test files. */
@@ -264,6 +266,8 @@ export type ProductSection = {
   bad?: string;
   /** Replaces the gallery from the app’s review or listing. */
   slides?: GuideSlide[];
+  /** The page says what this window shows, so the app's loop doesn't replace it. */
+  keepsWindow?: boolean;
   /** Replaces `unique`, `good` and `bad`, and draws the review layout. */
   review?: AppReviewText;
 };

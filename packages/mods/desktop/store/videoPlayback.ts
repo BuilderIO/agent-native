@@ -11,6 +11,8 @@ export function attachVideo(
   src: string | (() => Promise<string>),
   control: HTMLButtonElement,
   update: (paused: boolean) => void,
+  /** The browser wants a tap first. The clip's address is in `video.src`. */
+  refused?: () => void,
 ) {
   if (!("IntersectionObserver" in window) || !("matchMedia" in window)) return;
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -23,9 +25,24 @@ export function attachVideo(
   let failed = false;
   let disposed = false;
   let loadingSource = false;
+  let retry: number | undefined;
+  let retried = false;
+  // With reduced motion or data saving on, nothing loads until someone presses
+  // play, so the control stays on show.
+  let limited = false;
+  let chosen = false;
+  // An iPhone or iPad in Low Power Mode plays nothing until someone touches the
+  // page. The first tap or key press anywhere then starts the clips in view.
+  const gestures = ["touchend", "click", "keydown"];
+  const resume = ({ target }: Event) => {
+    if (!(target instanceof Node && control.contains(target))) sync();
+  };
+  function ready() {
+    for (const type of gestures) document.removeEventListener(type, resume);
+  }
 
   function clear() {
-    control.hidden = true;
+    control.hidden = failed || !limited;
     video.removeAttribute("data-playing");
     if (video.hasAttribute("src")) {
       video.pause();
@@ -34,8 +51,8 @@ export function attachVideo(
     }
   }
   function sync() {
-    if (disposed || failed) return;
-    if (motion.matches || data.matches || connection?.saveData) {
+    if (disposed || failed || retry !== undefined) return;
+    if (limited && !chosen) {
       stopped = true;
       clear();
       return;
@@ -50,14 +67,7 @@ export function attachVideo(
         loadingSource = true;
         void src().then((url) => {
           loadingSource = false;
-          if (
-            disposed ||
-            failed ||
-            motion.matches ||
-            data.matches ||
-            connection?.saveData
-          )
-            return;
+          if (disposed || failed || (limited && !chosen)) return;
           video.src = url;
           control.hidden = false;
           sync();
@@ -69,8 +79,14 @@ export function attachVideo(
       return;
     }
     if (video.paused) {
-      void video.play().catch(() => {
-        if (!disposed && video.paused) update(true);
+      void video.play().catch((reason: unknown) => {
+        if (disposed || !video.paused) return;
+        update(true);
+        // Scrolling a clip away before it starts rejects too, as an AbortError.
+        if (!(reason instanceof DOMException)) return;
+        if (reason.name !== "NotAllowedError") return;
+        refused?.();
+        for (const type of gestures) document.addEventListener(type, resume);
       });
     }
   }
@@ -92,33 +108,55 @@ export function attachVideo(
     event.preventDefault();
     event.stopPropagation();
     stopped = !video.paused;
+    if (!stopped) chosen = true;
     sync();
   };
   const show = () => {
     if (video.paused || !video.hasAttribute("src")) return;
+    ready();
     video.setAttribute("data-playing", "");
     update(false);
   };
   const pause = () => update(true);
   const error = () => {
-    failed = true;
+    if (disposed || failed || retry !== undefined) return;
+    loadingSource = false;
+    failed = retried;
     clear();
+    if (failed) return;
+    retried = true;
+    retry = window.setTimeout(() => {
+      retry = undefined;
+      sync();
+    }, 1000);
+  };
+  const limit = () => {
+    const next = motion.matches || data.matches || !!connection?.saveData;
+    // A connection reports every change of network, not only data saving.
+    if (next !== limited) {
+      limited = next;
+      chosen = false;
+      control.toggleAttribute("data-limited", limited);
+    }
+    sync();
   };
   const changes = [motion, data, connection];
-  for (const source of changes) source?.addEventListener("change", sync);
+  for (const source of changes) source?.addEventListener("change", limit);
   document.addEventListener("visibilitychange", sync);
   control.addEventListener("click", toggle);
   video.addEventListener("playing", show);
   video.addEventListener("pause", pause);
   video.addEventListener("error", error);
+  limit();
   loading.observe(video);
   playing.observe(video);
-  sync();
   return () => {
     disposed = true;
+    ready();
+    window.clearTimeout(retry);
     loading.disconnect();
     playing.disconnect();
-    for (const source of changes) source?.removeEventListener("change", sync);
+    for (const source of changes) source?.removeEventListener("change", limit);
     document.removeEventListener("visibilitychange", sync);
     control.removeEventListener("click", toggle);
     video.removeEventListener("playing", show);

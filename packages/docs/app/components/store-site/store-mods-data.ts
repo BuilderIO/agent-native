@@ -4,8 +4,11 @@ import {
   type AppGroupId,
   apps,
   canPromote,
+  isListed,
+  isReleased,
   groupForApp,
 } from "./store-content";
+import { unlistedHosts } from "./store-mod-hosts";
 
 /**
  * A clip with `alone` plays by itself on its mod page in place of the before
@@ -23,6 +26,15 @@ const siteClips: Record<string, ModClip> = {
       poster:
         "/store-preview/mods/excalidraw-code-window-result.webp?v=7c0572676f",
       alt: "Oregon coast trip board in Excalidraw. A dark code window opens, its sample code is replaced with a short TypeScript trip list, and then the window is removed.",
+    },
+  },
+  "excalidraw-dark": {
+    src: "/store-preview/mods/excalidraw-dark.mp4?v=87fb791157",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster: "/store-preview/mods/excalidraw-dark-result.webp?v=f55d5250fe",
+      alt: "An Excalidraw board for a lighthouse coast trip switches from dark to light and back. In dark mode the canvas is true black, and the photo of Point Montara keeps its colors in both.",
     },
   },
   "excalidraw-highlight-words": {
@@ -218,6 +230,26 @@ const siteClips: Record<string, ModClip> = {
       alt: "LightCraft showing the Matterhorn side by side in black and white and in color. Blink Compare alternates the two at full size in the same spot, then returns to side by side.",
     },
   },
+  "pdfcraft-find-blanks": {
+    src: "/store-preview/mods/pdfcraft-find-blanks.mp4?v=5dc700228f",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/pdfcraft-find-blanks-result.webp?v=ca49042ed8",
+      alt: "A PDF of landscape pictures in PdfCraft. Find blank pages in the Edit menu selects two blank pages, and page 3 gets a blue frame in the thumbnails. Then the first page is selected again.",
+    },
+  },
+  "vscode-agent-workbench": {
+    src: "/store-preview/mods/vscode-agent-workbench.mp4?v=4d29896a09",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/vscode-agent-workbench-result.webp?v=b03cecc2b5",
+      alt: "Agent Workbench: a finished agent session opens, then the changes it made to a file, in one dark window. Then the first session opens again.",
+    },
+  },
 };
 
 export function modVideo(mod: Mod): ModClip | undefined {
@@ -368,6 +400,14 @@ export const mods = [
     width: 2880,
     height: 1800,
   },
+  { id: "vscode-canvas", app: "vscode", width: 2400, height: 1500 },
+  {
+    id: "vscode-live-component",
+    app: "vscode",
+    width: 1656,
+    height: 1570,
+  },
+  { id: "vscode-agent-workbench", app: "vscode", width: 1440, height: 900 },
   { id: "figcraft-explode-layers", app: "figcraft", width: 2720, height: 1700 },
   {
     id: "figcraft-stress-test-text",
@@ -397,6 +437,7 @@ export const mods = [
     height: 960,
     openApp: true,
   },
+  { id: "ghostty-tag-agent", app: "ghostty", width: 1600, height: 1000 },
   {
     id: "ghostty-toggle-tabs",
     app: "ghostty",
@@ -667,6 +708,12 @@ export const mods = [
   { id: "comfyui-compare-workflows", app: "comfyui", width: 1280, height: 800 },
   { id: "comfyui-trace-inputs", app: "comfyui", width: 1280, height: 800 },
   {
+    id: "excalidraw-run-diagram",
+    app: "excalidraw",
+    width: 2560,
+    height: 1520,
+  },
+  {
     id: "excalidraw-select-branch",
     app: "excalidraw",
     width: 2880,
@@ -735,6 +782,18 @@ export const mods = [
   { id: "immich-rank-sharpness", app: "immich", width: 1408, height: 880 },
   { id: "posthog-pin-baseline", app: "posthog", width: 1600, height: 1000 },
   { id: "univer-keep-latest", app: "univer", width: 2880, height: 1800 },
+  {
+    id: "actual-budget-check-balances",
+    app: "actual-budget",
+    width: 2880,
+    height: 1800,
+  },
+  {
+    id: "actual-budget-find-repeats",
+    app: "actual-budget",
+    width: 2880,
+    height: 1800,
+  },
   { id: "clips-copy-chapters", app: "clips", width: 1184, height: 740 },
   { id: "clips-loop-selection", app: "clips", width: 1216, height: 760 },
   { id: "design-check-tap-zones", app: "design", width: 1056, height: 660 },
@@ -1016,9 +1075,8 @@ export const mods = [
 ] as const;
 export type Mod = (typeof mods)[number];
 
-// Listed here before a Desktop release includes them. Remove an ID once it ships.
-const unreleasedMods = new Set<string>(["figcraft-explode-layers"]);
-export const isReleasedMod = (mod: Mod) => !unreleasedMods.has(mod.id);
+export const isReleasedMod = (mod: Mod) =>
+  isReleased(mod.id) && isReleased(mod.app);
 export type ModAppId = Mod["app"];
 
 // Replaced pictures keep their paths. The start of the file hash refreshes caches.
@@ -1026,7 +1084,7 @@ export const pictureRevisions: Record<string, string> = {
   "audacity-detect-plosives": "9ee3e362ff",
   "audacity-tame-sibilance": "73ad9d3980",
   "excalidraw-code-window": "2b126e2582",
-  "excalidraw-dark": "2a0914e976",
+  "excalidraw-dark": "54384f867c",
   "excalidraw-export-grid": "10dedf9868",
   "excalidraw-highlight-words": "82b83dbe9c",
   "excalidraw-paste-table": "5ec2bb5eeb",
@@ -1109,6 +1167,10 @@ export function modCardPoster(mod: Mod) {
 }
 
 export const illustratedMods = [
+  "vscode-canvas",
+  "vscode-live-component",
+  "vscode-agent-workbench",
+  "ghostty-tag-agent",
   "photocraft-darkroom",
   "figcraft-explode-layers",
   "pdfcraft-find-blanks",
@@ -1147,7 +1209,7 @@ export const illustratedMods = [
   "figcraft-classic-tools",
   "figcraft-compare-gaps",
   "figcraft-stress-test-text",
-  "excalidraw-dark",
+  "excalidraw-tidy-diagram",
   "excalidraw-code-window",
   "simple-sidebar",
   "browser-element-picker",
@@ -1212,6 +1274,8 @@ export const illustratedMods = [
   "soundcraft-select-alternates",
   "soundcraft-strum-chords",
   "squoosh-batch-compression",
+  "actual-budget-check-balances",
+  "actual-budget-find-repeats",
   "stackedit-check-anchors",
   "stackedit-paste-table",
   "svgedit-merge-shades",
@@ -1235,14 +1299,14 @@ export const illustratedMods = [
 ].flatMap((id) => mods.find((mod) => mod.id === id) ?? []);
 
 export const featuredMods = illustratedMods.filter(
-  (mod) => canPromote(mod.app) && modImage(mod),
+  (mod) => isListed(mod.app) && canPromote(mod.app) && modImage(mod),
 );
 
 // Lead each shelf with a mod that makes sense without knowing the app's field.
 export const everydayMods = [
   "excalidraw-tidy-diagram",
   "figcraft-classic-tools",
-  "excalidraw-dark",
+  "excalidraw-code-window",
   "simple-sidebar",
   "browser-element-picker",
   "zed-open-workspace",
@@ -1272,7 +1336,10 @@ export const modAppIds = [...new Set(mods.map((mod) => mod.app))];
 export const modsForApp = (app: string) =>
   mods.filter((mod) => mod.app === app);
 
-const groups = new Map(apps.map((app) => [app.id, groupForApp(app)]));
+const groups = new Map([
+  ...apps.map((app) => [app.id, groupForApp(app)] as const),
+  ...unlistedHosts.map((host) => [host.id, host.group] as const),
+]);
 export const modsInGroup = (id: AppGroupId) =>
   mods.filter((mod) => groups.get(mod.app) === id);
 

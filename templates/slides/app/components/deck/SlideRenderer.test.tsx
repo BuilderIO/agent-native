@@ -974,6 +974,25 @@ describe("SlideInner autofit", () => {
     expect(canvas?.querySelectorAll(".slide-content")).toHaveLength(2);
   });
 
+  it("keeps the same inline HTML in a Markdown slide as in an HTML slide", () => {
+    const slide: Slide = {
+      id: "markdown-inline-html",
+      layout: "content",
+      notes: "",
+      content:
+        '# Title\n\n<iframe title="Frame"></iframe>\n\n<p class="lead" data-note="n" foo="bar">Body **copy**</p>',
+    };
+
+    render(<SlideInner slide={slide} />);
+
+    const canvas = document.querySelector(`[data-slide-canvas="${slide.id}"]`);
+    expect(canvas?.querySelector("iframe")).toBeNull();
+    const body = canvas?.querySelector("p.lead");
+    expect(body?.textContent).toContain("Body");
+    expect(body?.getAttribute("data-note")).toBe("n");
+    expect(body?.hasAttribute("foo")).toBe(false);
+  });
+
   it.each([
     ['<div style="color:#292524">x</div>', true],
     ["<div style='COLOR: red'>x</div>", true],

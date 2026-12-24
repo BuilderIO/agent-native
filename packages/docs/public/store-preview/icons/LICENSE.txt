@@ -132,8 +132,40 @@ SOFTWARE.
 For the unmodified hosted icons for Super Productivity, Pixelorama, Readest,
 marimo, drawDB, DBeaver, Memos, Syncthing, OpenClaw, Open WebUI and ComfyUI, see ../apps/CREDITS.txt for sources and license terms. The Syncthing icon is original Agent-Native artwork.
 
+lilypond.png
+GPL-2.0 (Frescobaldi repository LICENSE at v4.0.8; no separate icon license found), resized. Identifies LilyPond and Frescobaldi in our comparison.
+https://github.com/frescobaldi/frescobaldi/blob/4f4bb82a4197a536315ff8672be8ebae8c56f249/frescobaldi/icons/org.frescobaldi.Frescobaldi.svg
+
+scribus.png
+Scribus’s own icon, resized. Its project names no separate license for the icon. Identifies Scribus in our comparison.
+https://github.com/scribusproject/scribus/blob/ee8a92217bca87f25f70949d93923df0b59c0365/OSX-package/inputs/scribus-icon2.svg
+
+nextcloud.png
+GPL-2.0-or-later, resized. Identifies Nextcloud in our comparison.
+https://github.com/nextcloud/desktop/blob/a101630b0672497c97dd21c8ae4b88f50f4687e8/theme/colored/AppIcon.icon/Assets/Nextcloud-logo-white.svg
+
 zettlr.png is not covered by the MIT license above. Zettlr is a registered
 trademark and its icon is all rights reserved. The unmodified icon identifies
 Zettlr in our comparison, which its usage terms allow:
 https://www.zettlr.com/press#usage-rights
 https://github.com/Zettlr/Zettlr/blob/661e6292c85dc60fe6ad73b0b10a9d9fdf08d6aa/resources/icons/png/256x256.png
+
+dbgate.png
+GPL-3.0, resized. Identifies DbGate in our comparison.
+https://github.com/dbgate/dbgate/blob/v7.4.0/app/icon512.png
+
+chartdb.png
+GNU Affero General Public License v3.0 (repo LICENSE, at ee95448d154cfdcf65264c45745f440c0480ef84), resized. Identifies ChartDB in our comparison.
+src/assets/logo.png
+
+darktable.png
+GPL-3.0, resized. Identifies darktable in our comparison.
+https://github.com/darktable-org/darktable/blob/f3d053079ad7634bb614d9fa5f51ea6f181600a2/data/pixmaps/256x256/darktable.png
+
+umami.png
+MIT, resized. Identifies Umami in our comparison.
+https://github.com/umami-software/umami/blob/v3.5.1/public/apple-touch-icon.png
+
+thunderbird.png
+Mozilla Public License 2.0 (mail/branding/thunderbird/LICENSE at 79386e4eb5f7e185cb58f6f158041a1fe05714d4; that LICENSE grants no trademark rights in the Thunderbird name or logo), resized. Identifies Thunderbird in our comparison.
+https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/branding/thunderbird/default256.png

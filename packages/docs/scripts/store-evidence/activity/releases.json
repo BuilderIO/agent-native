@@ -120,6 +120,11 @@
     "released": 0,
     "unknown": 12
   },
+  "ChartDB": {
+    "source": "https://github.com/chartdb/chartdb/releases",
+    "counted": 12,
+    "released": 4
+  },
   "ChatGPT": {
     "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
     "counted": 12,
@@ -158,6 +163,11 @@
     "released": 7,
     "unknown": 5
   },
+  "darktable": {
+    "source": "https://github.com/darktable-org/darktable/releases",
+    "counted": 12,
+    "released": 5
+  },
   "DataGrip": {
     "source": "https://www.jetbrains.com/datagrip/download/other.html",
     "counted": 12,
@@ -170,6 +180,11 @@
   },
   "DBeaver": {
     "source": "https://github.com/dbeaver/dbeaver/releases",
+    "counted": 12,
+    "released": 12
+  },
+  "DbGate": {
+    "source": "https://github.com/dbgate/dbgate/releases",
     "counted": 12,
     "released": 12
   },
@@ -352,6 +367,12 @@
     "counted": 1,
     "released": 1
   },
+  "LilyPond and Frescobaldi": {
+    "source": "https://github.com/lilypond/lilypond/releases",
+    "secondSource": "https://github.com/frescobaldi/frescobaldi/releases",
+    "counted": 12,
+    "released": 3
+  },
   "Loom": {
     "source": "https://loomreleases.atlassian.com/",
     "counted": 12,
@@ -443,6 +464,11 @@
     "source": "https://github.com/musescore/MuseScore/releases",
     "counted": 12,
     "released": 7
+  },
+  "Nextcloud": {
+    "source": "https://github.com/nextcloud/server/releases",
+    "counted": 12,
+    "released": 12
   },
   "NoteCraft": {
     "source": "https://github.com/AlienTechSoftware/notecraft/releases",
@@ -549,6 +575,11 @@
     "counted": 0,
     "released": 0
   },
+  "Scribus": {
+    "source": "https://github.com/scribusproject/scribus/blob/ee8a92217bca87f25f70949d93923df0b59c0365/ChangeLog",
+    "counted": 12,
+    "released": 3
+  },
   "Shotcut": {
     "source": "https://github.com/mltframework/shotcut/releases",
     "counted": 12,
@@ -636,6 +667,11 @@
     "counted": 1,
     "released": 1
   },
+  "Thunderbird": {
+    "source": "https://github.com/thunderbird/thunderbird-desktop/releases",
+    "counted": 12,
+    "released": 12
+  },
   "TinyPNG": {
     "source": "https://tinypng.com/blog",
     "counted": 12,
@@ -658,6 +694,11 @@
     "counted": 12,
     "released": 2,
     "unknown": 10
+  },
+  "Umami": {
+    "source": "https://github.com/umami-software/umami/releases",
+    "counted": 12,
+    "released": 7
   },
   "Univer Sheets": {
     "source": "https://github.com/dream-num/univer/releases",

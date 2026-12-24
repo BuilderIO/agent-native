@@ -42,7 +42,7 @@ const messages = {
       pitch: "用 React 製作一張互動投影片，在簡報螢幕上試播。",
       typora: "編輯 Markdown 表格和程式碼區塊，檢查即時預覽。",
       "google-chrome": "啟用追蹤器封鎖後，檢查登入與結帳流程。",
-      onenote: "請匯入副本。關閉分頁後，NoteCraft 的編輯內容會遺失。",
+      onenote: "關閉分頁後，NoteCraft 的編輯內容會遺失。",
       "google-sheets":
         "測試公式與篩選器。此版 Univer 無法匯入或匯出 Excel 檔案。",
       "vs-code":
@@ -166,10 +166,10 @@ const messages = {
         alt: "照片上傳的 Excalidraw 流程圖，Receive photo 方塊及其下方的所有方塊作為一個分支被選取。",
       },
       "excalidraw-dark": {
-        task: "在夜裡查看燈塔之旅畫板",
+        task: "在夜裡查看海岸之旅畫板",
         workflow:
-          "將 Desktop 切換為深色主題並開啟畫板。畫布變成黑色，文字變成淺色，而 Point Montara、Point Arena 和 Heceta Head 的照片保持自然色彩。便條方塊顯示為深藍色、綠色和棕色。儲存的顏色維持不變，將 Desktop 切回淺色主題，畫板也會恢復淺色。",
-        alt: "一張黑色的燈塔公路旅行 Excalidraw 畫板：三張編號的海岸照片呈現自然色彩，下方是深藍、綠色和棕色的便條方塊。",
+          "將 Desktop 切換為深色主題並開啟畫板。畫布變成純黑色，文字變成淺色，而 Point Montara 的照片保持自然色彩。淺藍的天空變成深藏青色，紅色、藍色和綠色便條的顏色變得更濃。儲存的顏色維持不變，將 Desktop 切回淺色主題，畫板也會恢復淺色。",
+        alt: "一張標題為 The lighthouse coast 的黑色 Excalidraw 畫板：夜色中的手繪燈塔旁是一張色彩自然的 Point Montara 照片，還有週五、週六和週日的紅色、藍色、綠色便條。",
       },
       "excalidraw-insert-equation": {
         task: "把標準差公式放到畫板上",
@@ -274,6 +274,12 @@ const messages = {
         alt: "三張燈塔照片下方的便條中，before Friday 14 May 以黃色高亮顯示。",
         link: "想要詞級高亮的 Excalidraw 使用者",
       },
+      "excalidraw-run-diagram": {
+        task: "逐步查看照片上傳流程",
+        workflow:
+          "點一下 Originals，再按旁邊出現的播放按鈕。光點會沿著箭頭移動，在 Upload topic 分開，到達 Gallery 和 Photo index。把指向 Gallery 的箭頭尖端拖到 Review，再按一次播放按鈕。這次光點會到達 Review。按 Escape 可提前停止。",
+        alt: "在 Excalidraw 中，一張照片上傳流程圖逐步播放。箭頭從 Gallery 拖到 Review 後，流程圖會沿著新路徑再播放一次。",
+      },
       "excalidraw-paste-table": {
         task: "把試算表儲存格貼為表格",
         workflow:
@@ -306,7 +312,7 @@ const messages = {
       "figcraft-simulate-colorblindness": {
         task: "檢查圖表顏色是否仍可區分",
         workflow:
-          "打開 View → Color vision 並選擇 Deuteranopia。對比左側和右側的長條。如果看起來太相似，就加上圖案或直接標籤。切回 Normal 檢查原始配色。",
+          "打開 View → Color vision 並選擇 Deuteranopia。對比四個面板。如果看起來太相似，就加上圖案或直接標籤。切回 Normal 檢查原始配色。",
         alt: "Deuteranopia 預覽下的每日營收圖表，綠色長條看起來變成了灰色。",
         beforeAlt:
           "Normal 模式下的原始每日營收圖表，前半段是灰色長條，後半段是綠色長條。",
@@ -318,6 +324,17 @@ const messages = {
           "選擇一個框架，選擇 Text → Stress test text。旁邊會出現約長 35% 的臨時副本。對比兩個下單按鈕，檢查是否有截斷文字或第二行，再決定留多少空間。",
         alt: "咖啡點單畫面旁是更長的重音版本，標題和按鈕文字已放不下。",
         link: "談論如何跨語言檢查版式的設計團隊",
+      },
+      "ghostty-tag-agent": {
+        requires:
+          "僅適用於搭載 Apple 晶片的 Mac。需要 Xcode 26（含 Metal 工具鏈）、Zig 0.17.0、gettext、Node.js 22.18 或更新版本、3 GB 可用空間，以及已登入的 Claude Code 或 Codex。",
+        task: "修改建議的指令",
+        workflow:
+          "在空白命令列輸入 @claude 或 @codex，詢問錯誤原因。代理程式會解釋錯誤，並在提示字元後填入一個指令。按下 Command-R 即可要求修改。在你按下 Return 鍵之前，不會執行任何指令。",
+        beforeAlt:
+          "終端機顯示連接埠 3000 已被保留。Claude 在提示字元後填入 PORT=3001 npm run dev，下方有簡短說明。",
+        alt: "提出修改後，PORT=3002 npm run dev 已執行，伺服器已在連接埠 3002 上就緒。",
+        clipNote: "輸入和等待過程已加速。",
       },
       "ghostty-toggle-tabs": {
         task: "跳回上一個活動終端分頁",
@@ -358,6 +375,24 @@ const messages = {
         alt: "模擬綠色盲時，表示每月訂單量的兩條線顏色幾乎相同。",
         beforeAlt: "月度訂單圖表旁的 Color vision 選單，帶紅色和綠色系列。",
         link: "設計工作中色覺預覽的討論",
+      },
+      "vscode-agent-workbench": {
+        intro:
+          "在程式碼旁聊天，並在獨立視窗中瀏覽代理程式的工作階段。這套外觀專為深色主題設計。使用淺色或高對比主題時，會顯示 VS Code 的標準外觀。",
+        requires:
+          "僅支援 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更新版本、Git 和 12 GB 可用空間。聊天需要使用你自己的代理程式，其中大多數需要登入。已知問題：在 Agents 視窗中，只有關閉此模組的外觀後，進行中的聊天才會顯示權限和代理程式模式按鈕。使用 Start Over 或編輯先前的訊息前，請先用 Git 提交你的工作：VS Code 可能會復原代理程式對檔案的變更，你之後在這些檔案中所做的變更也會一併遺失。",
+        task: "詢問正在閱讀的程式碼",
+        workflow:
+          "按 Command-I 開啟聊天。選取程式碼後按 Command-L，即可附加到聊天中。按 Command-E 可在編輯器和 Agents 視窗之間切換。畫面中的專案是虛構的。",
+        alt: "編輯器採用精簡的深色配置，開啟了名為 tide-clock 的虛構專案。左側是檔案清單，中間是 tide.ts，右側是空白聊天。",
+      },
+      "vscode-canvas": {
+        requires:
+          "僅支援 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更新版本、Git 和 12 GB 可用空間。首次安裝約需 5 分鐘。",
+        task: "沿著連線找到匯入的檔案",
+        workflow:
+          "按 Control-Command-M。沿著連線找到匯入的檔案，直接在卡片上編輯。再按一次相同的快速鍵即可回到分頁。",
+        alt: "在 VS Code 中，三張燈塔海報和三個程式碼檔案排列在同一塊畫布上。連線將 index.html 與它載入的兩個檔案連在一起。畫面放大到 Heceta Head 海報，然後再縮小。",
       },
       "openpencil-spacing-guides": {
         task: "檢查定價方案的間距",
@@ -479,6 +514,16 @@ const messages = {
         alt: "旅行文章，帶明天和下週和自訂時間和 Wake now 操作的選擇。",
         link: "一位 Zen 使用者延期分頁的做法",
       },
+      "vscode-live-component": {
+        intro: "在程式碼行正下方查看 React 元件。拖曳數字，元件就會即時變化。",
+        requires:
+          "僅支援 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更新版本、Git 和 12 GB 可用空間。首次安裝約需 5 分鐘。適用於使用 Vite 的 React 專案。",
+        task: "調整 JSX 標籤中的值",
+        workflow:
+          "在信任的 Vite 專案中啟動元件伺服器。將游標移到 JSX 標籤內，選擇「Toggle Live Component」。按住 Command 鍵左右拖曳數字。復原一次就能回到拖曳前的值。",
+        beforeAlt: "編輯器中含有數值的 JSX 標籤。",
+        alt: "JSX 標籤正下方顯示算繪出的 React 元件。",
+      },
       "code-server-vertical-tabs": {
         task: "在垂直分頁清單中找已開啟的編輯器",
         workflow:
@@ -524,8 +569,11 @@ const messages = {
       },
     },
     modNames: {
+      "excalidraw-run-diagram": "播放圖表",
       "drawdb-copy-join": "複製 JOIN",
       "drawdb-find-unindexed-keys": "查找未建索引的鍵",
+      "actual-budget-check-balances": "核對餘額",
+      "actual-budget-find-repeats": "尋找可能重複的交易",
       "stackedit-paste-table": "貼上表格",
       "stackedit-check-anchors": "檢查錨點",
       "mermaid-rename-node": "預覽重命名",
@@ -550,15 +598,19 @@ const messages = {
       "jspaint-mirror-brush": "鏡像畫筆",
       "jspaint-tile-preview": "平鋪預覽",
       "deckcraft-estimate-pacing": "估算講解時間",
+      "vscode-canvas": "畫布",
       "deckcraft-flag-overflow": "標記溢出",
       "wordcraft-find-repeats": "查找重復段落",
       "wordcraft-check-acronyms": "檢查縮寫",
+      "vscode-live-component": "即時元件",
+      "vscode-agent-workbench": "代理程式工作區",
       "designcraft-size-cover": "計算封面尺寸",
       "designcraft-weigh-copies": "估算印刷重量",
       "cadcraft-total-paths": "匯總路徑長度",
       "cadcraft-group-circles": "分組圓形",
       "filmcraft-copy-chapters": "複製章節",
       "filmcraft-zoom-clicks": "點選縮放",
+      "ghostty-tag-agent": "標註代理程式",
       "soundcraft-select-alternates": "隔一個音符選擇一次",
       "soundcraft-strum-chords": "和弦掃弦",
       "materialcraft-find-dead-ends": "查找斷路",
@@ -592,6 +644,7 @@ const messages = {
       "audacity-tame-sibilance": "抑制齒音",
     },
     modSummaries: {
+      "excalidraw-run-diagram": "按下播放按鈕，觀察光點沿著圖中的箭頭移動。",
       "mailspring-check-recipients":
         "適用於已安裝 Mailspring 的使用者。寄出前確認是否會回覆所有人，並可改為只回覆寄件者。",
       "mailspring-palette":
@@ -602,6 +655,10 @@ const messages = {
         "適用於已安裝 Mailspring 的使用者。專心查看與他人的往來郵件，將電子報留在獨立的檢視畫面中稍後閱讀。",
       "drawdb-copy-join": "複製兩個表之間最短的 SQL JOIN。",
       "drawdb-find-unindexed-keys": "查找沒有匹配索引的外鍵。",
+      "actual-budget-check-balances":
+        "匯入前，將 YNAB 檔案中的餘額與交易總額進行比較。",
+      "actual-budget-find-repeats":
+        "列出帳戶、收款人、日期和金額都相同的交易。",
       "stackedit-paste-table":
         "將電子錶格中的單元格區域貼上到編輯器中，生成 Markdown 表格。",
       "stackedit-check-anchors":
@@ -644,9 +701,15 @@ const messages = {
         "在繪制中心圖塊的同時，在實時 3x3 網格中預覽無縫圖案。",
       "deckcraft-estimate-pacing":
         "找出朗讀演講者備注所需時間超過設定時長的投影片。",
+      "vscode-canvas":
+        "在卡片上編輯已開啟的檔案，透過連線查看檔案間的匯入關係。",
       "deckcraft-flag-overflow": "跳轉到自動調整後文字仍超出邊框的文字框。",
       "wordcraft-find-repeats": "在文檔中內容相同的段落之間跳轉。",
       "wordcraft-check-acronyms": "找出在寫明全稱之前就已使用的縮寫。",
+      "vscode-live-component":
+        "拖曳 React 程式碼中的數字，就能在下方看到元件的變化。",
+      "vscode-agent-workbench":
+        "在程式碼旁聊天，並在精簡的深色配置中切換到獨立的 Agents 視窗。",
       "designcraft-size-cover":
         "計算膠裝書的書脊寬度、折線位置和完整封面尺寸。",
       "designcraft-weigh-copies": "估算單本或整批印刷品的紙張重量。",
@@ -656,6 +719,8 @@ const messages = {
         "將時間線標記預覽為 YouTube 章節並複製時間戳。",
       "filmcraft-zoom-clicks":
         "將錄制的點選轉換為影片片段上可編輯的縮放關鍵幀。",
+      "ghostty-tag-agent":
+        "向 @claude 或 @codex 詢問終端機錯誤，還可以繼續要求修改建議的指令。",
       "soundcraft-select-alternates":
         "按音高選中每隔一次的 MIDI 音符，以便調整力度。",
       "soundcraft-strum-chords":
@@ -823,7 +888,8 @@ const messages = {
       "super-productivity-freshstart": "將錯過的計畫一起改期，不更動截止日期。",
       "photocraft-darkroom": "在 PhotoCraft 中進行邊到邊的全幅編輯。",
       "photocraft-agent-mentions": "在照片留言中標記 Claude 或 Codex。",
-      "brave-ask-my-tabs": "分享問題前，先檢查來源與用語。",
+      "brave-ask-my-tabs":
+        "將選取的分頁彙整成一個問題，分享前先檢查來源與用語。",
       "compositor-compare-edits":
         "透過選單列比較兩個已儲存的專案或圖片，拖曳分隔線即可對照檢視。",
       "helio-arpeggio-patterns": "在選取的和弦上試用五種琶音模式。",
@@ -836,7 +902,7 @@ const messages = {
       "squoosh-crop-freely":
         "拖曳裁剪框圍住要保留的部分，並用這張裁剪後的圖片比較兩種編碼器。",
       "squoosh-limit-size":
-        "不必反覆試調品質滑桿，即可將 JPEG 控制在 200 KB 以下。",
+        "不必反覆試調品質滑桿，即可將 JPEG 控制在指定大小以內，例如 50 KB。",
       "squoosh-presets": "為網頁圖片、頭像或社群貼文選擇配方，然後微調品質。",
       "zen-agent-split-view": "將 Zen 並排在完整的 Agent-Native 聊天視窗旁邊。",
       "zen-ask-my-tabs": "選擇頁面，並精確編輯送給助理的內容。",
@@ -891,7 +957,7 @@ const messages = {
       "opencode-diff-bookmarks":
         "釘選 diff 區塊以便稍後查看，並追蹤整個工作區中已檢閱的檔案。",
       "zed-agent-tasks":
-        "透過 Zed 的工作執行器，將選取的程式碼連同檔案名稱和行號一起儲存。",
+        "將選取的程式碼連同檔案名稱和行號一起儲存，方便向助理提問。",
       "code-server-ask-selection":
         "複製選取的程式碼及其檔案名稱，用於聊天提問。",
       "code-server-modern-workbench":
@@ -983,7 +1049,7 @@ const messages = {
       "透過 Agent-Native 框架，讓人與代理共用工具和資料，一起自訂應用程式。",
     download: "下載 macOS 版",
     apps: "應用程式",
-    intro: "探索免費開源應用程式。",
+    intro: "探索免費開源應用程式，任何部分都能自訂。",
     search: "搜尋應用程式",
     results: "結果",
     more: "更多應用程式",
@@ -1039,7 +1105,7 @@ const messages = {
       photocraft: "編輯相片、遮色片和 PSD 圖層。",
       vectorcraft: "繪製向量圖並調整路徑。",
       filmcraft: "剪輯影片並調整顏色和聲音。",
-      lightcraft: "處理 RAW 相片並調整光線和色彩。",
+      lightcraft: "處理相片並調整光線和色彩。",
       pdfcraft: "閱讀、整理和保護 PDF。",
       effectcraft: "製作動態圖形和視覺特效。",
       designcraft: "為印刷出版排版。",
@@ -1051,7 +1117,7 @@ const messages = {
       texturecraft: "在 3D 模型上繪製紋理。",
       materialcraft: "建立程序化 3D 材質。",
       solidcraft: "建立參數化 3D 零件。",
-      notecraft: "匯入 OneNote 檔案。關閉分頁後變更會遺失。",
+      notecraft: "記筆記，畫草圖。關閉分頁後變更會遺失。",
       mailcraft: "離線瀏覽範例收件匣、行事曆和聯絡人。",
       artcraft: "用 AI 產生圖片和影片。",
       anicraft: "製作二維向量動畫。",
@@ -1064,6 +1130,7 @@ const messages = {
       mermaid: "將文字轉換成流程圖和循序圖。",
       squoosh: "壓縮圖片並比較畫質。",
       jsoncrack: "以互動圖形式檢視 JSON。",
+      "actual-budget": "規劃每月預算，資料只留在你的電腦上。",
       stackedit: "撰寫 Markdown 並即時預覽。",
       svgedit: "繪製圖示並編輯 SVG。",
       jspaint: "用經典像素筆刷繪圖。",
@@ -1516,7 +1583,7 @@ const messages = {
       a2aHandoffs: "A2A 切換",
       humanHandoff: "人工切換",
       agentContext: "代理脈絡",
-      durableResume: "持久的簡歷",
+      durableResume: "持久恢復",
       extensions: "擴充功能",
       sharingPrivacy: "分享與隱私",
       realTimeCollaboration: "即時協作",
@@ -3955,7 +4022,7 @@ const messages = {
     appsBody: "繪製設計草圖、編輯相片、撰寫程式碼或瀏覽網頁。",
     subscriptionTitle: "使用你現有的訂閱",
     subscriptionBody:
-      "透過 ChatGPT 訂閱使用 Codex，或透過 Claude 訂閱使用 Claude Code。Agent-Native 也支援 Antigravity、Muse Code、Cursor、OpenCode 等。",
+      "透過 ChatGPT 訂閱使用 Codex，或透過 Claude 訂閱使用 Claude Code。Agent-Native 也支援 Antigravity、Muse Code、Grok Build、OpenCode 等。",
     changeTitle: "請代理幫你修改",
     changeBody: "用自己的話描述需求，代理就會直接在應用程式中完成修改。",
     changeVideo: "代理依照對話請求修改 {{app}}",

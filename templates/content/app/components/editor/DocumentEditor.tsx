@@ -4122,6 +4122,7 @@ function PageEditorSessionBody({
   const remoteSaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const convergedSaveAttemptRef = useRef<string | null>(null);
   const collabAwarenessRef = useRef<Awareness | null>(null);
+  const collabFromLocalCopyRef = useRef(false);
   const collabClientIdRef = useRef<number | null>(null);
   const bodyWritesThroughLiveCopyRef = useRef(false);
   const leaveLiveCopyRef = useRef<() => void>(() => {});
@@ -4639,6 +4640,7 @@ function PageEditorSessionBody({
     }
   }, [bodyUpdatesRefused, t]);
   collabAwarenessRef.current = awareness;
+  collabFromLocalCopyRef.current = collabFromLocalCopy;
   collabClientIdRef.current = ydoc?.clientID ?? null;
   const bodyHydrationPending = documentBodyHydrationIsPending(document);
   const bodyHydrationError =
@@ -9379,11 +9381,16 @@ function PageEditorSessionBody({
   const handleRemoteSnapshotChange = useCallback(
     (content: string) => {
       liveMarkdownRef.current = content;
-      if (remoteSaveTimerRef.current) clearTimeout(remoteSaveTimerRef.current);
-      remoteSaveTimerRef.current = setTimeout(
-        () => saveConvergedRemoteContentRef.current(),
-        REMOTE_SAVE_SETTLE_MS,
-      );
+      // A page opened from this browser's saved copy catching up with the
+      // server is no one's change; whoever typed what it brings saves it.
+      if (!collabFromLocalCopyRef.current) {
+        if (remoteSaveTimerRef.current)
+          clearTimeout(remoteSaveTimerRef.current);
+        remoteSaveTimerRef.current = setTimeout(
+          () => saveConvergedRemoteContentRef.current(),
+          REMOTE_SAVE_SETTLE_MS,
+        );
+      }
       authoredContentBaseRef.current.observed(
         content,
         lastSavedContentRef.current,
@@ -13437,6 +13444,9 @@ function PageEditorSessionBody({
                                 replacesStoredBody={replacesStoredBody}
                                 collabSynced={
                                   collabEditorEnabled ? collabReady : true
+                                }
+                                collabFromLocalCopy={
+                                  collabEditorEnabled && collabFromLocalCopy
                                 }
                                 awareness={
                                   collabEditorEnabled ? awareness : null

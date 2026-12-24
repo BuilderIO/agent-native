@@ -17,46 +17,6 @@ export const chatgpt: GuideData = {
         ],
       },
       {
-        id: "make-images",
-        name: "Make images",
-        values: ["verified", "partial"],
-        note: "ChatGPT limits images on the free plan. Open WebUI makes images after you connect an image service.",
-        sources: [
-          "https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview",
-          "https://docs.openwebui.com/features/images/",
-        ],
-      },
-      {
-        id: "reusable-assistant",
-        name: "Build a reusable assistant",
-        values: ["partial", "verified"],
-        note: "OpenAI retired custom GPTs on standard plans on December 11, 2026, and points people to plugins. Open WebUI lets you save a model with its own prompt, files and tools.",
-        sources: [
-          "https://help.openai.com/en/articles/8554397-creating-a-gpt",
-          "https://docs.openwebui.com/features/models/",
-        ],
-      },
-      {
-        id: "phone",
-        name: "Use it on your phone",
-        values: ["verified", "partial"],
-        note: "Open WebUI opens in the phone’s browser, if the phone can reach your server.",
-        sources: [
-          "https://chatgpt.com/pricing/",
-          "https://docs.openwebui.com/features/chat/",
-        ],
-      },
-      {
-        id: "local-model",
-        name: "Run a model on your own computer",
-        values: ["missing", "verified"],
-        note: "ChatGPT only runs OpenAI’s hosted models.",
-        sources: [
-          "https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview",
-          "https://docs.openwebui.com/getting-started/quick-start/",
-        ],
-      },
-      {
         id: "ask-about-picture",
         name: "Ask about a picture",
         values: ["verified", "verified"],
@@ -77,13 +37,13 @@ export const chatgpt: GuideData = {
         ],
       },
       {
-        id: "run-python",
-        name: "Run Python on your data",
-        values: ["verified", "verified"],
-        note: "Open WebUI runs Python in the browser, with a fixed set of packages.",
+        id: "make-images",
+        name: "Make images",
+        values: ["verified", "partial"],
+        note: "ChatGPT limits images on the free plan. Open WebUI makes images after you connect an image service.",
         sources: [
-          "https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt",
-          "https://docs.openwebui.com/features/chat/code-execution/",
+          "https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview",
+          "https://docs.openwebui.com/features/images/",
         ],
       },
       {
@@ -94,6 +54,16 @@ export const chatgpt: GuideData = {
         sources: [
           "https://help.openai.com/en/articles/20001274-chatgpt-voice",
           "https://docs.openwebui.com/features/voice/voice-mode/",
+        ],
+      },
+      {
+        id: "phone",
+        name: "Use it on your phone",
+        values: ["verified", "partial"],
+        note: "Open WebUI opens in the phone’s browser, if the phone can reach your server.",
+        sources: [
+          "https://chatgpt.com/pricing/",
+          "https://docs.openwebui.com/features/chat/",
         ],
       },
       {
@@ -117,6 +87,26 @@ export const chatgpt: GuideData = {
         ],
       },
       {
+        id: "run-python",
+        name: "Run Python on your data",
+        values: ["verified", "verified"],
+        note: "Open WebUI runs Python in the browser, with a fixed set of packages.",
+        sources: [
+          "https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt",
+          "https://docs.openwebui.com/features/chat/code-execution/",
+        ],
+      },
+      {
+        id: "reusable-assistant",
+        name: "Build a reusable assistant",
+        values: ["partial", "verified"],
+        note: "OpenAI retired custom GPTs on standard plans on December 11, 2026, and points people to plugins. Open WebUI lets you save a model with its own prompt, files and tools.",
+        sources: [
+          "https://help.openai.com/en/articles/8554397-creating-a-gpt",
+          "https://docs.openwebui.com/features/models/",
+        ],
+      },
+      {
         id: "scheduled-prompts",
         name: "Run a prompt on a schedule",
         values: ["verified", "verified"],
@@ -124,6 +114,16 @@ export const chatgpt: GuideData = {
         sources: [
           "https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt",
           "https://docs.openwebui.com/features/automations/",
+        ],
+      },
+      {
+        id: "local-model",
+        name: "Run a model on your own computer",
+        values: ["missing", "verified"],
+        note: "ChatGPT only runs OpenAI’s hosted models.",
+        sources: [
+          "https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview",
+          "https://docs.openwebui.com/getting-started/quick-start/",
         ],
       },
     ],

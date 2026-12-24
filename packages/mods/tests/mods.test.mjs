@@ -681,7 +681,8 @@ test("the public catalog distinguishes aliases, source mods and Desktop listings
     listing(data, "excalidraw-code"),
     listing(data, "excalidraw-code-window"),
   );
-  assert.equal(data.mods.find((m) => m.app === "ghostty").status, "desktop");
+  assert.equal(listing(data, "ghostty-fix-this-error").status, "desktop");
+  assert.equal(listing(data, "ghostty-tag-agent").status, "source");
   assert.throws(() =>
     catalogData({ ...data, mods: [...data.mods, data.mods[0]] }),
   );
@@ -756,6 +757,71 @@ test("unsafe patch formats fail closed", () => {
       ),
     );
 });
+test("add accepts a published Store folder, and publishing keeps the stricter rule", (t) => {
+  const { home, call, mod, repo } = setup(t);
+  const folder = mod("dark");
+  const app = join(home, "app");
+  git(home, "clone", "-q", repo, app);
+  const origin = "https://github.com/excalidraw/excalidraw.git";
+  git(app, "remote", "set-url", "origin", origin);
+
+  // The Store shape: schema 1, no target, listing media and older patches.
+  const { target, ...manifest } = JSON.parse(
+    readFileSync(join(folder, "mod.json"), "utf8"),
+  );
+  writeFileSync(
+    join(folder, "mod.json"),
+    JSON.stringify({ ...manifest, schemaVersion: 1, app: "excalidraw" }),
+  );
+  const digest = hash(
+    JSON.stringify(
+      ["mod.json", "README.md", "changes.patch"].map((file) =>
+        readFileSync(join(folder, file), "utf8"),
+      ),
+    ),
+  );
+  for (const name of ["assets", "previous"]) {
+    mkdirSync(join(folder, name));
+    writeFileSync(join(folder, name, "extra.txt"), "never applied\n");
+  }
+  cpSync(folder, join(repo, "mods/dark"), { recursive: true });
+  git(repo, "add", "mods");
+  git(
+    repo,
+    "-c",
+    "user.email=test@example.invalid",
+    "-c",
+    "user.name=Fixture",
+    "commit",
+    "-qm",
+    "Store folder",
+  );
+  git(repo, "push", "-q", join(home, "fixture.git"), "HEAD:main");
+
+  assert.equal(call(["info", folder]).mod.source, "local:" + digest);
+  const added = call(["add", "example/fixture/mods/dark", "--repo", app]);
+  assert.equal(git(app, "show", added.branch + ":item.txt"), "dark");
+  assert.doesNotMatch(
+    git(app, "ls-tree", "-r", "--name-only", added.branch),
+    /assets|previous/,
+  );
+  const removed = call(["remove", "dark", "--repo", app]);
+  assert.equal(git(app, "show", removed.branch + ":item.txt"), "original");
+
+  for (const args of [
+    ["validate", folder],
+    ["publish", folder, "--to", "example/fixture/mods/other", "--dry-run"],
+  ])
+    assert.match(call(args, 2).error, /"assets", "previous"/);
+
+  writeFileSync(join(folder, "mod.js"), "");
+  assert.match(call(["info", folder], 2).error, /folder: "mod\.js"\. /);
+  rmSync(join(folder, "mod.js"));
+  renameSync(join(folder, "assets"), join(home, "elsewhere"));
+  symlinkSync(join(home, "elsewhere"), join(folder, "assets"), "junction");
+  assert.match(call(["info", folder], 2).error, /folder: "assets"\. /);
+});
+
 test("publish refuses piped approval and JSON without --yes", (t) => {
   const { home, env, mod, call } = setup(t);
   const args = [
@@ -2552,6 +2618,7 @@ set -eu
 if [ "$1" = --version ]; then echo 12.26.0; exit; fi
 [ "$HOME" = "$TEST_ROOT/.agent-native/apps/vscode/.git/agent-native/vscode/home" ] || exit 3
 [ "$GIT_CONFIG_GLOBAL" = /dev/null ] || exit 4
+[ "$PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD" = 1 ] || exit 5
 echo "$*" >> "$TEST_ROOT/steps"
 case "$*" in
   'install --frozen-lockfile')
@@ -2624,12 +2691,103 @@ esac
   assert.match(call(args, 2).error, /different name or bundle ID/);
 });
 
-test("desktop VS Code keeps native catalog targets separate from host-only mods", (t) => {
+test("Ghostty Tag starts with its own settings file and never the person's", (t) => {
+  if (process.platform !== "darwin" || process.arch !== "arm64")
+    return t.skip("Apple silicon bundle fixture");
+  const { home, env, call, repo } = setup(t);
+  const project = join(repo, "macos/Ghostty.xcodeproj");
+  mkdirSync(project, { recursive: true });
+  writeFileSync(
+    join(project, "project.pbxproj"),
+    "PRODUCT_BUNDLE_IDENTIFIER = com.agentnative.ghosttytag;\n",
+  );
+  git(repo, "add", ".");
+  execFileSync("git", ["commit", "-qm", "Tag"], { cwd: repo, env });
+  git(home, "clone", "-q", "--bare", repo, "ghostty.git");
+  env.GIT_CONFIG_VALUE_0 = "https://github.com/ghostty-org/";
+  const app = call([
+    "install",
+    "ghostty-org/ghostty@" + git(repo, "rev-parse", "HEAD"),
+  ]);
+  const args = ["open", "ghostty", "--foreground"];
+  env.PATH = home + ":" + env.PATH;
+  const tool = (name, script) =>
+    writeFileSync(join(home, name), "#!/bin/sh\n" + script + "\n", {
+      mode: 0o755,
+    });
+  // A new Mac gets the whole list before anything is built.
+  for (const name of ["xcodebuild", "xcrun", "msgfmt"]) tool(name, "exit 1");
+  tool("zig", "echo 0.16.0");
+  const missing = () =>
+    [...call(args, 2).error.matchAll(/^- ([\w']+)/gm)].map((m) => m[1]);
+  assert.deepEqual(missing(), ["Xcode", "Zig", "gettext"]);
+  tool("xcodebuild", "echo 'Xcode 16.4'");
+  assert.deepEqual(missing(), ["Xcode", "Zig", "gettext"]);
+  tool("xcodebuild", "echo 'Xcode 26.0'; echo 'Build version 17A1'");
+  assert.deepEqual(missing(), ["Apple's", "Zig", "gettext"]);
+  for (const name of ["xcrun", "msgfmt"]) tool(name, "exit 0");
+  assert.deepEqual(missing(), ["Zig"]);
+  // Stop in the first build step, then stand in for the finished build.
+  tool("zig", '[ "$1" = version ] && echo 0.17.0');
+  assert.match(call(args, 1).error, /GhosttyKit with Zig 0\.17\.0 failed/);
+  const profile = join(app.root, ".git/agent-native/ghostty");
+  const commit = git(app.root, "rev-parse", "HEAD");
+  const bundle = join(
+    app.root,
+    ".git/agent-native/launch",
+    commit,
+    "macos/build/ReleaseLocal/GhosttyTag.app/Contents",
+  );
+  mkdirSync(join(bundle, "MacOS"), { recursive: true });
+  mkdirSync(join(profile, "built"), { recursive: true });
+  writeFileSync(join(profile, "built", commit), "true");
+  const plist = {
+    CFBundleIdentifier: "com.agentnative.ghosttytag",
+    CFBundleName: "GhosttyTag",
+    CFBundleDisplayName: "Ghostty Tag",
+    CFBundleExecutable: "ghostty",
+  };
+  writeFileSync(join(bundle, "Info.plist"), JSON.stringify(plist));
+  env.TEST_ROOT = home;
+  env.GHOSTTY_CONFIG_PATH = join(home, "personal");
+  env.GHOSTTY_RESOURCES_DIR = join(home, "personal");
+  writeFileSync(
+    join(bundle, "MacOS/ghostty"),
+    `#!/bin/sh
+env | grep '^GHOSTTY_' > "$TEST_ROOT/ghostty-env"
+printf '%s\\n' "$@" > "$TEST_ROOT/args"
+`,
+    { mode: 0o755 },
+  );
+  const config = join(profile, "config.ghostty");
+  for (const text of ["", "font-size = 22\n"]) {
+    if (text) writeFileSync(config, text);
+    assert.equal(call(args).state, "closed");
+    assert.deepEqual(
+      readFileSync(join(home, "args"), "utf8").trim().split("\n").slice(0, 2),
+      ["--config-default-files=false", "--config-file=" + config],
+    );
+    assert.equal(readFileSync(join(home, "ghostty-env"), "utf8"), "");
+    assert.equal(readFileSync(config, "utf8"), text);
+  }
+  writeFileSync(
+    join(bundle, "Info.plist"),
+    JSON.stringify({ ...plist, CFBundleIdentifier: "com.mitchellh.ghostty" }),
+  );
+  assert.match(call(args, 2).error, /different Ghostty app/);
+});
+
+test("native catalog targets stay separate from host-only mods", (t) => {
   const { call, home } = setup(t);
   const data = catalogData(
     JSON.parse(readFileSync("../docs/public/mods/index.json", "utf8")),
   );
   for (const [id, repo, base] of [
+    [
+      "ghostty",
+      "ghostty-org/ghostty",
+      "83fb95624b0439ee660c2679b43b38c8b63769cd",
+    ],
     ["vscode", "microsoft/vscode", "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d"],
   ]) {
     const app = data.apps.find((a) => a.id === id);
@@ -2637,6 +2795,7 @@ test("desktop VS Code keeps native catalog targets separate from host-only mods"
     assert.equal(app.base, base);
   }
   for (const [app, id] of [
+    ["ghostty", "ghostty-fix-this-error"],
     ["code-server", "code-server-route-comments"],
     ["vscode", "code-server-route-comments"],
   ]) {
@@ -2682,7 +2841,7 @@ test("one-command source plans require each listing's own pinned app revision", 
   const data = JSON.parse(
     readFileSync("../docs/public/mods/index.json", "utf8"),
   );
-  for (const id of ["vscode"]) {
+  for (const id of ["vscode", "ghostty"]) {
     const app = data.apps.find((a) => a.id === id);
     assert.ok(app.base);
     const text = JSON.stringify({
@@ -2732,11 +2891,14 @@ test("one-command source plans require each listing's own pinned app revision", 
     row.source.base = "0".repeat(40);
     assert.match(plan().error, /matching app release/);
     app.base = row.source.base;
-    assert.match(plan().error, /npx an-mod@latest vscode custom/);
+    assert.match(
+      plan().error,
+      new RegExp("npx an-mod@latest " + id + " custom"),
+    );
   }
 });
 
-void test("bundled Excalidraw, VS Code and FigCraft mods plan offline against their pinned sources", (t) => {
+void test("bundled Excalidraw, Ghostty, VS Code and FigCraft mods plan offline against their pinned sources", (t) => {
   const { home, call } = setup(t);
   const data = catalogData(
     JSON.parse(readFileSync("../docs/public/mods/index.json", "utf8")),
@@ -2745,6 +2907,8 @@ void test("bundled Excalidraw, VS Code and FigCraft mods plan offline against th
   mkdirSync(objects, { recursive: true });
   for (const [app, id, repo] of [
     ["excalidraw", "excalidraw-run-diagram", "excalidraw/excalidraw"],
+    ["ghostty", "ghostty-tag-agent", "ghostty-org/ghostty"],
+    ["vscode", "vscode-agent-workbench", "microsoft/vscode"],
     ["vscode", "vscode-canvas", "microsoft/vscode"],
     ["vscode", "vscode-live-component", "microsoft/vscode"],
     ["figcraft", "figcraft-compare-gaps", "storytold/figcraft"],
@@ -2761,6 +2925,7 @@ void test("bundled Excalidraw, VS Code and FigCraft mods plan offline against th
       writeFileSync(join(objects, digest), bytes);
     }
     const plan = call([app, id, "--plan"]);
+    assert.equal(plan.app, app);
     assert.equal(plan.mod.id, id);
     assert.equal(plan.mod.base, source.base);
     assert.equal(plan.repo, repo);

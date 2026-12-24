@@ -7,36 +7,6 @@ export const claudeCode: GuideData = {
     apps: ["Claude Code", "OpenCode"],
     rows: [
       {
-        id: "model-choice",
-        name: "Use other companies’ models",
-        values: ["partial", "verified"],
-        note: "Claude Code can reach other models through a gateway, but Anthropic doesn’t support it. OpenCode works with more than 200 providers and with models on your own computer.",
-        sources: [
-          "https://code.claude.com/docs/en/llm-gateway",
-          "https://opencode.ai/docs/providers/",
-        ],
-      },
-      {
-        id: "undo",
-        name: "Undo edits",
-        values: ["partial", "partial"],
-        note: "Claude Code can’t undo a file that only a shell command changed, or most edits by helper agents. OpenCode needs a Git project, and skips ignored files and new files over 2 MB.",
-        sources: [
-          "https://code.claude.com/docs/en/checkpointing",
-          "https://opencode.ai/docs/snapshots/",
-        ],
-      },
-      {
-        id: "scheduled-cloud",
-        name: "Scheduled jobs with your computer off",
-        values: ["verified", "partial"],
-        note: "Cloud scheduled tasks run on Anthropic’s infrastructure while your computer is off. Desktop schedules and /loop require your machine. Anthropic calls the cloud tasks a research preview. In OpenCode, scheduled jobs can run while your computer is off if you set up and maintain a separate always-on OpenCode server.",
-        sources: [
-          "https://code.claude.com/docs/en/routines",
-          "https://opencode.ai/docs/cli/web/",
-        ],
-      },
-      {
         id: "project-instructions",
         name: "Project instructions",
         values: ["verified", "verified"],
@@ -54,6 +24,26 @@ export const claudeCode: GuideData = {
         sources: [
           "https://code.claude.com/docs/en/permissions",
           "https://opencode.ai/docs/permissions/",
+        ],
+      },
+      {
+        id: "undo",
+        name: "Undo edits",
+        values: ["partial", "partial"],
+        note: "Claude Code can’t undo a file that only a shell command changed, or most edits by helper agents. OpenCode needs a Git project, and skips ignored files and new files over 2 MB.",
+        sources: [
+          "https://code.claude.com/docs/en/checkpointing",
+          "https://opencode.ai/docs/snapshots/",
+        ],
+      },
+      {
+        id: "model-choice",
+        name: "Use other companies’ models",
+        values: ["partial", "verified"],
+        note: "Claude Code can reach other models through a gateway, but Anthropic doesn’t support it. OpenCode works with more than 200 providers and with models on your own computer.",
+        sources: [
+          "https://code.claude.com/docs/en/llm-gateway",
+          "https://opencode.ai/docs/providers/",
         ],
       },
       {
@@ -94,6 +84,16 @@ export const claudeCode: GuideData = {
         sources: [
           "https://code.claude.com/docs/en/hooks-guide",
           "https://opencode.ai/docs/plugins/",
+        ],
+      },
+      {
+        id: "scheduled-cloud",
+        name: "Scheduled jobs with your computer off",
+        values: ["verified", "partial"],
+        note: "Cloud scheduled tasks run on Anthropic’s infrastructure while your computer is off. Desktop schedules and /loop require your machine. Anthropic calls the cloud tasks a research preview. In OpenCode, scheduled jobs can run while your computer is off if you set up and maintain a separate always-on OpenCode server.",
+        sources: [
+          "https://code.claude.com/docs/en/routines",
+          "https://opencode.ai/docs/cli/web/",
         ],
       },
       {

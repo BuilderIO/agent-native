@@ -2,8 +2,8 @@
 
 Press **Control-Command-M** on Mac or **Ctrl+Alt+Space** elsewhere to spread your open files across a zoomable canvas. Follow an import to another editor, change the code there, then press the shortcut again to return to tabs. The cards use the same editors, so unsaved changes and undo history travel with you.
 
-![Before opening Canvas, the files share a tab bar](assets/preview-1.png)
-![After opening Canvas, import lines connect editable files](assets/preview-2.png)
+![Open files as cards on one canvas, joined by their import lines](assets/preview-1.webp)
+![The view zoomed in on one of the cards](assets/preview-2.webp)
 
 ## Install on macOS
 
@@ -13,7 +13,7 @@ Have **12 GB of free disk space**. The first install takes about **5 minutes** a
 npx an-mod@latest vscode vscode-canvas
 ```
 
-Choose the default location for a separate checkout. The app opens as **My Code** with private settings and extensions. Run `npx an-mod open vscode` to reuse the completed build. Extension availability can differ from Microsoft's VS Code distribution.
+Choose the default location for a separate checkout. The app opens as **My Code** with private settings and extensions. Run `npx an-mod@latest open vscode` to reuse the completed build. Extension availability can differ from Microsoft's VS Code distribution.
 
 ## Use the canvas
 
@@ -37,7 +37,7 @@ Install Canvas only once. Agents and PR Map already include a version of Canvas 
 
 ## Remove
 
-To remove Canvas, save your files, close My Code and run `npx an-mod remove vscode-canvas --repo vscode` for a managed install. Reopen the app to build the resulting branch. Your private profile stays on disk.
+To remove Canvas, save your files, close My Code and run `npx an-mod@latest remove vscode-canvas --repo vscode` for a managed install. Reopen the app to build the resulting branch. Your private profile stays on disk.
 
 ## Files and complete removal
 

@@ -5,14 +5,15 @@ import {
   type DocsLocale,
 } from "../docs-locale";
 import { reviewFor } from "./guides";
+import { creditText } from "./guides/markdown";
 import { alternativesForApp } from "./store-alternatives-data";
 import { appDescriptions, appHighlights } from "./store-app-descriptions";
 import {
-  type App,
   apps,
   appGroups,
   appsInGroup,
   isLinuxOnly,
+  isReleased,
   storeApps,
 } from "./store-content";
 import { storeDownloadHash } from "./store-destination";
@@ -24,6 +25,12 @@ import {
   modDetail,
 } from "./store-mod-details";
 import { exerciseSample, modExample, stepsSample } from "./store-mod-examples";
+import {
+  type HostApp,
+  installCommand,
+  publicHost,
+  unlistedHosts,
+} from "./store-mod-hosts";
 import { modName, modSummary } from "./store-mods-copy";
 import { isReleasedMod, mods, modsForApp, type Mod } from "./store-mods-data";
 import { reviewCopy } from "./store-review-data";
@@ -52,7 +59,7 @@ export function storeModPath(mod: Mod) {
 }
 
 export function storeModPage(mod: Mod, copy = enUS.store) {
-  const app = storeApps.find((entry) => entry.id === mod.app);
+  const app = publicHost(mod.app);
   const detail = modDetail(mod, copy);
   if (!app || !detail)
     throw new Error("Missing Store mod detail for " + mod.id);
@@ -109,6 +116,11 @@ function modMarkdown(
   const sample = stepsSample(mod.id);
   const exercise = example && exerciseSample(example);
   const path = (href: string) => sitePathForLocale(href, locale);
+  const command = installCommand(mod);
+  const intro = ("id" in detail && detail.intro) || example?.intro;
+  const host = storeApps.some((entry) => entry.id === app.id)
+    ? `[${app.name}](${path(storeAppPage(app).path)})`
+    : app.name;
   const sister = "id" in detail ? detail.sister : undefined;
   const sibling = sister && storeApps.find((entry) => entry.id === sister.app);
   const summaries: Partial<Record<Mod["id"], string>> =
@@ -118,16 +130,13 @@ function modMarkdown(
   return [
     "# " + name,
     "",
-    messages.store.modDetail.host.replace(
-      "{{app}}",
-      `[${app.name}](${path(storeAppPage(app).path)})`,
-    ),
+    messages.store.modDetail.host.replace("{{app}}", host),
     "",
     "## " +
       ("id" in detail
         ? detail.task
         : (summaries[mod.id] ?? modSummary(mod.id))),
-    ...(example ? ["", example.intro] : []),
+    ...(intro ? ["", intro] : []),
     "",
     detail.workflow,
     ...(sample ? ["", "~~~" + (example?.language ?? ""), sample, "~~~"] : []),
@@ -152,12 +161,20 @@ function modMarkdown(
           "",
         ]
       : []),
-    ...(isReleasedMod(mod)
+    ...(command
       ? [
-          `[${messages.store.modDetail.get}](${path("/download/") + storeDownloadHash({ type: "mod", id: mod.id })})`,
+          "~~~sh\n" +
+            command +
+            "\n~~~" +
+            ("id" in detail && detail.requires ? "\n\n" + detail.requires : ""),
           "",
         ]
-      : []),
+      : isReleasedMod(mod)
+        ? [
+            `[${messages.store.modDetail.get}](${path("/download/") + storeDownloadHash({ type: "mod", id: mod.id })})`,
+            "",
+          ]
+        : []),
     ...("id" in detail && detail.before
       ? [`![${detail.before.alt}](${detail.before.screenshot})`, ""]
       : []),
@@ -167,7 +184,8 @@ function modMarkdown(
           "",
         ]
       : []),
-    `![${alt}](${detail.screenshot})`,
+    `![${alt}](${detail.screenshot})` +
+      creditText(detail.screenshot.split("?")[0] ?? ""),
     ...("id" in detail && detail.secondary
       ? ["", `![${detail.secondary.alt}](${detail.secondary.screenshot})`]
       : []),
@@ -181,7 +199,7 @@ function modMarkdown(
         ]
       : []),
     "",
-    `[${app.name}](${path(storeAppPage(app).path)}) · [${messages.store.seeAllMods}](${path(modsHub.path)})`,
+    `${host} · [${messages.store.seeAllMods}](${path(modsHub.path)})`,
     "",
   ].join("\n");
 }
@@ -217,7 +235,10 @@ export function storeSharePath(url: URL) {
   return filters.size ? hub + "?" + filters : hub;
 }
 
-export function storeAppPage(app: App, copy = enUS.store) {
+export function storeAppPage(
+  app: Pick<HostApp, "id" | "name">,
+  copy = enUS.store,
+) {
   const { comparison, description } = listingText(app.id, copy);
   return {
     path: sitePathForLocale("/apps/store/" + app.id),
@@ -334,7 +355,11 @@ export function buildStorePages(storeFlag: string | undefined) {
             ),
         ),
         ...(app.source ? [`- [${enUS.store.source}](${app.source})`] : []),
-        `- [${isLinuxOnly(app.id) ? enUS.downloadPage.platforms.linux.primary : enUS.store.download}](/download/${storeDownloadHash({ type: "app", id: app.id })})`,
+        ...(isReleased(app.id)
+          ? [
+              `- [${isLinuxOnly(app.id) ? enUS.downloadPage.platforms.linux.primary : enUS.store.download}](/download/${storeDownloadHash({ type: "app", id: app.id })})`,
+            ]
+          : []),
         `- [${enUS.store.all}](/apps/)`,
         "",
       ].join("\n"),
@@ -355,11 +380,14 @@ export function buildStorePages(storeFlag: string | undefined) {
           enUS.store.modsWhat.guide +
           "](/docs/mods/)",
         "",
-        ...apps.flatMap((app) => {
+        ...[...apps, ...unlistedHosts].flatMap((app) => {
           const list = modsForApp(app.id);
           if (!list.length) return [];
           return [
-            "## [" + app.name + "](" + storeAppPage(app).path + ")",
+            "## " +
+              (unlistedHosts.some((host) => host.id === app.id)
+                ? app.name
+                : "[" + app.name + "](" + storeAppPage(app).path + ")"),
             "",
             ...list.map(modBullet),
             "",

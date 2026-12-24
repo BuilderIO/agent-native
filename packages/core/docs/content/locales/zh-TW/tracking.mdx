@@ -80,12 +80,12 @@ track(
 
 設定環境變數，提供者會在伺服器啟動時自動註冊。無需更改程式碼。
 
-| 提供者   | 環境變數                                                                             |
-| -------- | ------------------------------------------------------------------------------------ |
-| PostHog  | `POSTHOG_API_KEY`（必填）、`POSTHOG_HOST`（可選，預設為`https://us.i.posthog.com`）  |
-| 混合面板 | `MIXPANEL_TOKEN`                                                                     |
-| 振幅     | `AMPLITUDE_API_KEY`                                                                  |
-| Webhook  | `TRACKING_WEBHOOK_URL`（必需）、`TRACKING_WEBHOOK_AUTH`（可選 `Authorization` 標頭） |
+| 提供者    | 環境變數                                                                             |
+| --------- | ------------------------------------------------------------------------------------ |
+| PostHog   | `POSTHOG_API_KEY`（必填）、`POSTHOG_HOST`（可選，預設為`https://us.i.posthog.com`）  |
+| Mixpanel  | `MIXPANEL_TOKEN`                                                                     |
+| Amplitude | `AMPLITUDE_API_KEY`                                                                  |
+| Webhook   | `TRACKING_WEBHOOK_URL`（必需）、`TRACKING_WEBHOOK_AUTH`（可選 `Authorization` 標頭） |
 
 多個提供者可以同時處於活動狀態。每個事件都會發生在他們所有人身上。
 

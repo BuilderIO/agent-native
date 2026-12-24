@@ -62,6 +62,10 @@ export default defineAction({
   outputSchema: z.object({
     sentCount: z.number(),
     batchId: z.string().optional(),
+    outcome: z
+      .enum(["finished", "timed_out", "failed"])
+      .optional()
+      .describe("How the build ended. Absent when there was nothing to build."),
     changedFiles: z.array(z.string()).nullable(),
     message: z.string(),
   }),
@@ -193,17 +197,19 @@ export default defineAction({
           ? "Builder did not finish applying these changes"
           : "Send failed");
       await markBatch(batchId, unconfirmed ? "unconfirmed" : "error", reason);
-      fail(
-        unconfirmed
-          ? `${reason}. Builder may still be applying them: check the app before building again.`
-          : reason,
-        {
-          errorCode: unconfirmed
-            ? "build_unconfirmed"
-            : "build_dispatch_failed",
-          statusCode: unconfirmed ? 504 : 502,
-        },
-      );
+      if (result.errorCode) {
+        fail(reason, { errorCode: result.errorCode });
+      }
+      // The agent's reply names the ending, so a timeout is a result, not an error.
+      return {
+        sentCount: unconfirmed || result.sent ? changes.length : 0,
+        batchId,
+        outcome: unconfirmed ? ("timed_out" as const) : ("failed" as const),
+        changedFiles: null,
+        message: unconfirmed
+          ? `Build not confirmed: ${reason}. Builder may still be applying these changes: check the app before building again.`
+          : `Build failed: ${reason}.`,
+      };
     }
 
     await markBatch(batchId, "sent");
@@ -223,6 +229,7 @@ export default defineAction({
     return {
       sentCount: changes.length,
       batchId,
+      outcome: "finished" as const,
       changedFiles,
       message:
         (changedFiles === null

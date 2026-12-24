@@ -51,8 +51,7 @@ const esES = {
         "Edita una tabla Markdown y un bloque de código mientras revisas la vista previa.",
       "google-chrome":
         "Prueba el inicio de sesión y el pago con el bloqueo de rastreadores activo.",
-      onenote:
-        "Importa una copia. Los cambios en NoteCraft se pierden al cerrar la pestaña.",
+      onenote: "Los cambios en NoteCraft se pierden al cerrar la pestaña.",
       "google-sheets":
         "Prueba fórmulas y filtros. Esta versión de Univer no importa ni exporta archivos de Excel.",
       "vs-code":
@@ -211,10 +210,10 @@ const esES = {
         alt: "Un diagrama de flujo de Excalidraw sobre la subida de una foto, con la caja Receive photo y todas las cajas inferiores seleccionadas como una sola rama.",
       },
       "excalidraw-dark": {
-        task: "Repasa de noche la pizarra de un viaje entre faros",
+        task: "Repasa de noche la pizarra de un viaje por la costa",
         workflow:
-          "Cambia Desktop a su tema oscuro y abre tu pizarra. El lienzo se vuelve negro y la escritura se vuelve clara, mientras las fotos de Point Montara, Point Arena y Heceta Head conservan sus colores naturales. Las cajas de notas se ven en azul oscuro, verde y marrón. Los colores guardados no cambian, y al volver Desktop al tema claro regresa la pizarra clara.",
-        alt: "Una pizarra negra de Excalidraw sobre un viaje por carretera entre faros: tres fotos numeradas de la costa en color natural sobre cajas de notas en azul oscuro, verde y marrón.",
+          "Cambia Desktop a su tema oscuro y abre tu pizarra. El lienzo se vuelve negro puro y la escritura se vuelve clara, mientras la foto de Point Montara conserva sus colores naturales. El cielo claro pasa a azul marino profundo y las notas roja, azul y verde toman un tono más intenso. Los colores guardados no cambian, y al volver Desktop al tema claro regresa la pizarra clara.",
+        alt: "Una pizarra negra de Excalidraw titulada The lighthouse coast: un faro dibujado de noche junto a una foto de Point Montara en color natural, con notas roja, azul y verde para viernes, sábado y domingo.",
       },
       "excalidraw-insert-equation": {
         task: "Pon la fórmula de la desviación estándar en una pizarra",
@@ -319,6 +318,12 @@ const esES = {
         alt: "Las palabras before Friday 14 May resaltadas en amarillo en una nota bajo tres fotos de faros.",
         link: "Por qué los usuarios de Excalidraw querían un resaltado por palabra",
       },
+      "excalidraw-run-diagram": {
+        task: "Seguir la subida de una foto paso a paso",
+        workflow:
+          "Haz clic en Originals y pulsa el botón de reproducción que aparece al lado. Un pulso recorre las flechas, se divide en Upload topic y llega a Gallery y Photo index. Arrastra la punta de la flecha de Gallery a Review y vuelve a pulsar el botón. Esta vez el pulso llega a Review en lugar de a Gallery. Pulsa Escape para detenerlo antes.",
+        alt: "En Excalidraw, un diagrama de subida de fotos se reproduce paso a paso. Se arrastra una flecha de Gallery a Review y el diagrama vuelve a reproducirse por el nuevo camino.",
+      },
       "excalidraw-paste-table": {
         task: "Pega celdas de una hoja de cálculo como tabla",
         workflow:
@@ -351,7 +356,7 @@ const esES = {
       "figcraft-simulate-colorblindness": {
         task: "Comprueba si los colores del gráfico se distinguen",
         workflow:
-          "Abre View → Color vision y elige Deuteranopia. Compara las barras de la izquierda con las de la derecha. Si se parecen demasiado, añade un patrón o una etiqueta directa. Vuelve a Normal para comprobar la paleta original.",
+          "Abre View → Color vision y elige Deuteranopia. Compara los cuatro paneles. Si se parecen demasiado, añade un patrón o una etiqueta directa. Vuelve a Normal para comprobar la paleta original.",
         alt: "Un gráfico de ingresos diarios con la vista previa Deuteranopia, donde las barras verdes se ven grises.",
         beforeAlt:
           "El gráfico original de ingresos diarios en modo Normal, con barras grises antes y verdes después.",
@@ -363,6 +368,17 @@ const esES = {
           "Selecciona un marco y elige Text → Stress test text. Aparece una copia temporal junto al original con etiquetas aproximadamente un 35% más largas. Compara los dos botones de pedido y busca letras cortadas o una segunda línea antes de decidir cuánto espacio dejar.",
         alt: "Una pantalla de pedido de café junto a una versión más larga con acentos cuyo título y texto del botón ya no caben.",
         link: "Cómo los equipos de diseño comprueban diseños en varios idiomas",
+      },
+      "ghostty-tag-agent": {
+        requires:
+          "Solo para Mac con chip de Apple. Necesita Xcode 26 con la toolchain de Metal, Zig 0.17.0, gettext, Node.js 22.18 o posterior, 3 GB libres y Claude Code o Codex con la sesión iniciada.",
+        task: "Cambiar un comando sugerido",
+        workflow:
+          "Con la línea de comandos vacía, escribe @claude o @codex y pregunta por el error. El agente te lo explica y deja un comando escrito. Pulsa Comando-R para pedir un cambio. No se ejecuta nada hasta que pulses Intro.",
+        beforeAlt:
+          "El terminal indica que el puerto 3000 está reservado. Claude ha escrito PORT=3001 npm run dev en la línea de comandos, con una breve explicación debajo.",
+        alt: "Tras pedir un cambio, se ha ejecutado PORT=3002 npm run dev y el servidor está listo en el puerto 3002.",
+        clipNote: "La escritura y la espera están aceleradas.",
       },
       "ghostty-toggle-tabs": {
         task: "Vuelve a la última pestaña activa del terminal",
@@ -406,6 +422,24 @@ const esES = {
         beforeAlt:
           "El menú Color vision junto a un gráfico mensual de pedidos con series rojas y verdes.",
         link: "Un debate sobre vistas previas de visión del color en diseño",
+      },
+      "vscode-agent-workbench": {
+        intro:
+          "Ten el chat junto al código y consulta las sesiones de tus agentes en su propia ventana. El aspecto está pensado para temas oscuros. Con temas claros o de alto contraste, verás el aspecto estándar de VS Code.",
+        requires:
+          "Solo para Mac. Requiere Xcode Command Line Tools, Node.js 22.18 o posterior, Git y 12 GB libres. Para el chat necesitas tu propio agente y, en la mayoría de los casos, iniciar sesión. Problema conocido: un chat en curso en la ventana Agents solo muestra los botones de permisos y de modo del agente con el aspecto del mod desactivado. Antes de usar Start Over o editar un mensaje anterior, haz un commit de tu trabajo: VS Code puede deshacer los cambios del agente en los archivos y, con ellos, todo lo que hayas cambiado después en esos archivos.",
+        task: "Preguntar por el código que estás leyendo",
+        workflow:
+          "Pulsa Comando-I para abrir el chat. Selecciona código y pulsa Comando-L para adjuntarlo. Pulsa Comando-E para cambiar entre el editor y la ventana Agents. El proyecto que se muestra es inventado.",
+        alt: "El editor con un diseño oscuro y compacto y un proyecto inventado llamado tide-clock. Los archivos están a la izquierda, tide.ts en el centro y un chat vacío a la derecha.",
+      },
+      "vscode-canvas": {
+        requires:
+          "Solo para Mac. Requiere Xcode Command Line Tools, Node.js 22.18 o posterior, Git y 12 GB libres. La primera instalación tarda unos 5 minutos.",
+        task: "Seguir una importación entre archivos abiertos",
+        workflow:
+          "Pulsa Control-Comando-M. Sigue la línea hasta el archivo importado y edítalo en su tarjeta. Vuelve a pulsar el mismo atajo para regresar a las pestañas.",
+        alt: "En VS Code, tres carteles de faros y tres archivos de código comparten un lienzo. Unas líneas unen index.html con los dos archivos que carga. La vista se acerca al cartel de Heceta Head y vuelve a alejarse.",
       },
       "openpencil-spacing-guides": {
         task: "Comprueba el espaciado entre planes de precios",
@@ -530,6 +564,17 @@ const esES = {
         alt: "Un artículo de viajes con opciones para mañana, la próxima semana o una hora personalizada y una acción Wake now.",
         link: "El enfoque de un usuario de Zen para posponer pestañas",
       },
+      "vscode-live-component": {
+        intro:
+          "Mira tu componente de React justo debajo de su línea de código. Arrastra un número y cambia al instante.",
+        requires:
+          "Solo para Mac. Requiere Xcode Command Line Tools, Node.js 22.18 o posterior, Git y 12 GB libres. La primera instalación tarda unos 5 minutos. Funciona con proyectos de React que usan Vite.",
+        task: "Ajustar un valor en una etiqueta JSX",
+        workflow:
+          "Inicia el servidor de componentes en un proyecto de Vite de confianza. Coloca el cursor en una etiqueta JSX y elige Toggle Live Component. Mantén pulsada la tecla Comando y arrastra un número hacia un lado. Basta con deshacer una vez para recuperar el valor inicial.",
+        beforeAlt: "Una etiqueta JSX con un valor numérico en el editor.",
+        alt: "El componente de React se muestra justo debajo de la etiqueta.",
+      },
       "code-server-vertical-tabs": {
         task: "Encuentra un editor abierto en una lista vertical de pestañas",
         workflow:
@@ -576,8 +621,11 @@ const esES = {
       },
     },
     modNames: {
+      "excalidraw-run-diagram": "Reproducir diagrama",
       "drawdb-copy-join": "Copiar JOIN",
       "drawdb-find-unindexed-keys": "Buscar claves sin índice",
+      "actual-budget-check-balances": "Comprobar saldos",
+      "actual-budget-find-repeats": "Buscar posibles duplicados",
       "stackedit-paste-table": "Pegar tabla",
       "stackedit-check-anchors": "Revisar anclas",
       "mermaid-rename-node": "Vista previa del cambio",
@@ -602,15 +650,19 @@ const esES = {
       "jspaint-mirror-brush": "Pincel espejo",
       "jspaint-tile-preview": "Vista en mosaico",
       "deckcraft-estimate-pacing": "Estimar duración",
+      "vscode-canvas": "Lienzo",
       "deckcraft-flag-overflow": "Marcar desbordes",
       "wordcraft-find-repeats": "Buscar repeticiones",
       "wordcraft-check-acronyms": "Revisar siglas",
+      "vscode-live-component": "Componente en vivo",
+      "vscode-agent-workbench": "Espacio de trabajo de agentes",
       "designcraft-size-cover": "Calcular cubierta",
       "designcraft-weigh-copies": "Pesar ejemplares",
       "cadcraft-total-paths": "Sumar trazados",
       "cadcraft-group-circles": "Agrupar círculos",
       "filmcraft-copy-chapters": "Copiar capítulos",
       "filmcraft-zoom-clicks": "Acercar clics",
+      "ghostty-tag-agent": "Menciona a tu agente",
       "soundcraft-select-alternates": "Seleccionar notas alternas",
       "soundcraft-strum-chords": "Rasguear acordes",
       "materialcraft-find-dead-ends": "Buscar ramas sin salida",
@@ -644,6 +696,8 @@ const esES = {
       "audacity-tame-sibilance": "Domar la sibilancia",
     },
     modSummaries: {
+      "excalidraw-run-diagram":
+        "Pulsa el botón de reproducción y sigue un pulso por las flechas del diagrama.",
       "mailspring-check-recipients":
         "Para quienes ya tienen Mailspring instalado. Detecta si vas a responder a todo el grupo y cambia al remitente antes de enviar.",
       "mailspring-palette":
@@ -655,6 +709,10 @@ const esES = {
       "drawdb-copy-join": "Copia el JOIN SQL más corto entre dos tablas.",
       "drawdb-find-unindexed-keys":
         "Encuentra claves externas sin un índice que coincida.",
+      "actual-budget-check-balances":
+        "Compara los saldos de un archivo de YNAB con sus movimientos antes de importarlo.",
+      "actual-budget-find-repeats":
+        "Muestra movimientos con la misma cuenta, beneficiario, fecha e importe.",
       "stackedit-paste-table":
         "Pega un rango de celdas en el editor para crear una tabla Markdown.",
       "stackedit-check-anchors":
@@ -703,12 +761,18 @@ const esES = {
         "Previsualiza patrones continuos en una cuadrícula 3x3 en vivo mientras pintas el mosaico central.",
       "deckcraft-estimate-pacing":
         "Detecta las diapositivas cuyas notas del orador tardan más en leerse que el tiempo asignado.",
+      "vscode-canvas":
+        "Edita los archivos abiertos en tarjetas conectadas por sus importaciones.",
       "deckcraft-flag-overflow":
         "Ve a los cuadros de texto que siguen desbordándose después del ajuste automático.",
       "wordcraft-find-repeats":
         "Salta entre las copias de un mismo párrafo del documento.",
       "wordcraft-check-acronyms":
         "Encuentra siglas que usas antes de explicar su significado.",
+      "vscode-live-component":
+        "Arrastra un número en el código de React y observa cómo cambia el componente justo debajo.",
+      "vscode-agent-workbench":
+        "Ten el chat junto al código y cambia a la ventana independiente Agents con un diseño oscuro y compacto.",
       "designcraft-size-cover":
         "Calcula el lomo, los pliegues y el tamaño total de la cubierta para un libro encuadernado con cola.",
       "designcraft-weigh-copies":
@@ -721,6 +785,8 @@ const esES = {
         "Previsualiza los marcadores de la línea de tiempo como capítulos de YouTube y copia las marcas de tiempo.",
       "filmcraft-zoom-clicks":
         "Convierte los clics grabados en fotogramas clave de zoom editables en un clip de vídeo.",
+      "ghostty-tag-agent":
+        "Pregunta a @claude o @codex por un error del terminal y pide cambios en el comando sugerido.",
       "soundcraft-select-alternates":
         "Selecciona las notas alternas de cada tono MIDI para ajustar su velocidad.",
       "soundcraft-strum-chords":
@@ -923,7 +989,7 @@ const esES = {
       "photocraft-agent-mentions":
         "Etiqueta a Claude o Codex en un comentario de foto.",
       "brave-ask-my-tabs":
-        "Revisa las fuentes y la redacción antes de compartir una pregunta.",
+        "Reúne en una sola pregunta las pestañas que elijas y revisa las fuentes y la redacción antes de compartirla.",
       "compositor-compare-edits":
         "Compara desde la barra de menús dos proyectos o imágenes guardados arrastrando un separador.",
       "helio-arpeggio-patterns":
@@ -937,7 +1003,7 @@ const esES = {
       "squoosh-crop-freely":
         "Dibuja un recorte alrededor de la parte que quieres conservar y compara ambos codificadores con esa misma imagen.",
       "squoosh-limit-size":
-        "Deja un JPEG por debajo de 200 KB sin ir probando con el control deslizante de calidad.",
+        "Ajusta un JPEG a un límite de tamaño, como 50 KB, sin ir probando con el control deslizante de calidad.",
       "squoosh-presets":
         "Elige una receta para imágenes web, avatares o publicaciones en redes sociales y ajusta después la calidad.",
       "zen-agent-split-view":
@@ -1008,7 +1074,7 @@ const esES = {
       "opencode-diff-bookmarks":
         "Fija fragmentos de diff para volver a ellos y lleva la cuenta de los archivos revisados en todo tu espacio de trabajo.",
       "zed-agent-tasks":
-        "Guarda el código seleccionado con su nombre de archivo y número de línea desde el ejecutor de tareas de Zed.",
+        "Guarda el código seleccionado con su nombre de archivo y número de línea para poder preguntar por él a un asistente.",
       "code-server-ask-selection":
         "Copia el código seleccionado con su nombre de archivo para el chat.",
       "code-server-modern-workbench":
@@ -1102,7 +1168,8 @@ const esES = {
       "Con el framework de Agent-Native, personas y agentes usan las mismas herramientas y datos para personalizar la aplicación juntos.",
     download: "Descargar para macOS",
     apps: "Aplicaciones",
-    intro: "Explora apps gratuitas de código abierto.",
+    intro:
+      "Explora apps gratuitas y de código abierto en las que puedes personalizar cualquier parte.",
     search: "Buscar aplicaciones",
     results: "Resultados",
     more: "Más aplicaciones",
@@ -1162,7 +1229,7 @@ const esES = {
       photocraft: "Edita fotos, máscaras y archivos PSD con capas.",
       vectorcraft: "Dibuja vectores y ajusta trazados.",
       filmcraft: "Monta vídeos y ajusta color y sonido.",
-      lightcraft: "Revela fotos RAW y ajusta luz y color.",
+      lightcraft: "Edita fotos y ajusta luz y color.",
       pdfcraft: "Lee, organiza y protege PDF.",
       effectcraft: "Crea gráficos animados y efectos visuales.",
       designcraft: "Maqueta páginas para impresión.",
@@ -1175,7 +1242,7 @@ const esES = {
       materialcraft: "Crea materiales procedurales en 3D.",
       solidcraft: "Modela piezas 3D paramétricas.",
       notecraft:
-        "Importa OneNote. Los cambios se pierden al cerrar la pestaña.",
+        "Escribe y dibuja notas. Los cambios se pierden al cerrar la pestaña.",
       mailcraft:
         "Explora correo, calendarios y contactos de muestra sin conexión.",
       artcraft: "Crea imágenes y vídeos con IA.",
@@ -1190,6 +1257,7 @@ const esES = {
       mermaid: "Convierte texto en diagramas de flujo y secuencia.",
       squoosh: "Comprime imágenes y compara la calidad.",
       jsoncrack: "Explora JSON como gráfico interactivo.",
+      "actual-budget": "Planifica tu presupuesto mensual en tu ordenador.",
       stackedit: "Escribe Markdown con vista previa en vivo.",
       svgedit: "Dibuja iconos y edita SVG.",
       jspaint: "Pinta con pinceles de píxeles clásicos.",
@@ -1668,7 +1736,7 @@ const esES = {
       a2aHandoffs: "A2A traspasos",
       humanHandoff: "Traspaso humano",
       agentContext: "Contexto del agente",
-      durableResume: "currículum duradero",
+      durableResume: "Reanudación duradera",
       extensions: "Extensiones",
       sharingPrivacy: "Compartir y privacidad",
       realTimeCollaboration: "Colaboración en tiempo real",
@@ -1716,7 +1784,7 @@ const esES = {
   common: {
     copied: "copiado",
     copyFailed: "No se pudo copiar",
-    copyCommand: "comando copiar",
+    copyCommand: "Copiar comando",
     copyCode: "Copiar código",
     tryIt: "Probar",
     customizeIt: "Personalizar",
@@ -4214,7 +4282,7 @@ const esES = {
       "Boceta un diseño, edita fotos, escribe código o navega por la web.",
     subscriptionTitle: "Usa tu suscripción actual",
     subscriptionBody:
-      "Usa tu plan de ChatGPT con Codex o el de Claude con Claude Code. Agent-Native también funciona con Antigravity, Muse Code, Cursor, OpenCode y más.",
+      "Usa tu plan de ChatGPT con Codex o el de Claude con Claude Code. Agent-Native también funciona con Antigravity, Muse Code, Grok Build, OpenCode y más.",
     changeTitle: "Pide un cambio a tu agente",
     changeBody:
       "Describe lo que quieres con tus propias palabras. Tu agente hace el cambio en la propia app.",

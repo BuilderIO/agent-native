@@ -715,7 +715,7 @@ describe("mountA2A auth", () => {
       ownerEmail: "owner@example.com",
       orgId: "org-1",
       tool: "send-email",
-      input: { to: "recipient@example.com" },
+      input: { draftId: "draft-123e4567-e89b-12d3-a456-426614174000" },
       status: "pending",
       result: null,
       expiresAt: Date.now() + 10_000,
@@ -729,6 +729,7 @@ describe("mountA2A auth", () => {
     });
 
     expect(response).toContain("Approve and run");
+    expect(response).toContain("draft-123e4567-e89b-12d3-a456-426614174000");
     expect(setResponseHeaderMock).toHaveBeenCalledWith(
       expect.anything(),
       "x-frame-options",

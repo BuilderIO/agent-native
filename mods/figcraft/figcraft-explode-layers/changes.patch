@@ -38,14 +38,14 @@ index 762494c..2681c47 100644
          spec!("view.snapObjects", "Snap to objects", "{on?}", false, |s, p| toggle(s, p, "view.snapObjects")),
          spec!("view.snapPixel", "Snap to pixel grid", "{on?}", false, |s, p| toggle(s, p, "view.snapPixel")),
 diff --git a/crates/engine/src/keymap.rs b/crates/engine/src/keymap.rs
-index 4028cac..177c570 100644
+index 4028cac..81eede5 100644
 --- a/crates/engine/src/keymap.rs
 +++ b/crates/engine/src/keymap.rs
 @@ -235,6 +235,7 @@ pub static KEYS: &[Binding] = &[
      k(View, "view.prototype", &["Alt+9"]).label("Prototype panel"),
      k(View, "view.designPrototype", &["Shift+E"]),
      k(View, "view.devMode", &["Shift+D"]).label("Developer Mode on/off"),
-+    k(View, "view.explodeLayers", &["Shift+3"]),
++    k(View, "view.explodeLayers", &["Shift+3", "Shift+U"]),
      k(View, "view.minimize", &["Shift+Cmd+\\"]),
      k(View, "pref.liveDrag", &["Shift+Cmd+D"]),
      k(View, "view.nextRegion", &["F6"]).win(&["F6", "Ctrl+F6"]).label("Focus the next region (toolbar, layers, canvas, properties)").both(),
@@ -58,14 +58,14 @@ index 4028cac..177c570 100644
          "\"" => shifted("'"),
          "_" => shifted("-"),
 diff --git a/crates/engine/src/shortcut_parity_tests.rs b/crates/engine/src/shortcut_parity_tests.rs
-index 3cd0c5b..5dd802e 100644
+index 3cd0c5b..7733f03 100644
 --- a/crates/engine/src/shortcut_parity_tests.rs
 +++ b/crates/engine/src/shortcut_parity_tests.rs
 @@ -159,6 +159,7 @@ static ROWS: &[Row] = &[
      doc(View, "Move the keyboard to the toolbar (then the next region)", &["F6"], &["Ctrl+F6"], Bound("view.nextRegion"),
          "F6 works on Windows and Linux too; F6 and F8 need Fn on many Mac keyboards").reserved("browsers move to the address bar on F6 (web build)"),
      doc(View, "Move along the toolbar and the layer rows", &["ArrowRight"], &[], Gesture("Move along the toolbar or the layer rows"), ""),
-+    pin(View, "view.explodeLayers", &["Shift+3"], &[]),
++    pin(View, "view.explodeLayers", &["Shift+3", "Shift+U"], &[]),
      pin(View, "view.rulers", &["Shift+R"], &[]),
      pin(View, "pref.liveDrag", &["Shift+Cmd+D"], &[]),
      pin(View, "view.comments", &["Shift+C"], &[]),
@@ -2948,3 +2948,34 @@ index e79020e..7a21675 100644
          }
          return true;
      }
+diff --git a/crates/ui-egui/src/shortcuts_tests.rs b/crates/ui-egui/src/shortcuts_tests.rs
+index 87b44eb..e8da4d6 100644
+--- a/crates/ui-egui/src/shortcuts_tests.rs
++++ b/crates/ui-egui/src/shortcuts_tests.rs
+@@ -125,6 +125,26 @@ fn shift_digits_zoom() {
+     assert!(zoom(&u) > out, "+ zooms in");
+ }
+ 
++/// Some layouts type a symbol with Shift+3 (`+` Hungarian, `/` Canadian French, `!` Polish, `?`
++/// Dvorak left-handed). The symbol keeps its own command and Shift+U opens Explode layers.
++#[test]
++fn explode_layers_has_a_key_where_shift_3_types_a_symbol() {
++    let on_3 = |key| crate::shortcuts::lookup(keymap::Context::Canvas, key, Some(Key::Num3), Modifiers::SHIFT).map(|b| b.id);
++    assert_eq!(on_3(Key::Num3), Some("view.explodeLayers"));
++    assert_eq!(on_3(Key::Plus), Some("view.zoomIn"));
++    assert_eq!(on_3(Key::Slash), Some("collab.cursorChat"));
++    assert_eq!(on_3(Key::Exclamationmark), Some("view.zoomFit"));
++    assert_eq!(on_3(Key::Questionmark), Some("object.removeStroke"));
++    let (mut u, _, _) = setup();
++    let exploded = |u: &Ui| u.app.session.ds().unwrap().view.explode_layers;
++    for key in [Key::U, Key::Num3] {
++        press(&mut u, key, Modifiers::SHIFT);
++        assert!(exploded(&u), "Shift+{} opens it", key.name());
++        press(&mut u, key, Modifiers::SHIFT);
++        assert!(!exploded(&u), "and closes it");
++    }
++}
++
+ #[test]
+ fn alignment_keys() {
+     let (mut u, a, b) = setup();

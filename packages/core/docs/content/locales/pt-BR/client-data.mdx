@@ -21,9 +21,9 @@ No exemplo abaixo, um ticket é atribuído ao usuário atual manualmente atravé
 
 ## Buscar e mutar dados {#fetching-mutating}
 
-Um aplicativo típico constrói sua própria camada de API e a chama com solicitações `fetch` escritas manualmente. Um aplicativo nativo do agente pula essa camada: `app/` chama as mesmas actions que o agente já tem como ferramentas, através dos ganchos abaixo.
+Um aplicativo típico constrói sua própria camada de API e a chama com solicitações `fetch` escritas manualmente. Um aplicativo Agent-Native pula essa camada: `app/` chama as mesmas actions que o agente já tem como ferramentas, através dos ganchos abaixo.
 
-<Diagram id="doc-block-client-data-fm-1" title="Fetch típico vs. um gancho de action" summary="Um componente típico chama uma rota que só ele pode acessar. Um componente nativo do agente chama uma action que o agente também pode chamar.">
+<Diagram id="doc-block-client-data-fm-1" title="Fetch típico vs. um gancho de action" summary="Um componente típico chama uma rota que só ele pode acessar. Um componente Agent-Native chama uma action que o agente também pode chamar.">
 
 ```html
 <div class="diagram-fmcmp">

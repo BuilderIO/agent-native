@@ -16,8 +16,9 @@ import {
   alternatives,
   alternativesForApp,
 } from "./store-alternatives-data";
+import { appClip } from "./store-app-clips";
 import { feedbackMarkdown } from "./store-community-data";
-import { appScreenshots, storeApps } from "./store-content";
+import { appScreenshots, isReleased, storeApps } from "./store-content";
 import { hasGuideTimings } from "./store-fieldwork";
 import { guideScore } from "./store-file-results";
 import { listingCopy } from "./store-listing-copy";
@@ -86,6 +87,8 @@ it("keeps app links and visible switching advice in the generated guides", async
       ),
     );
   expect(hero).toContain('loading="eager"');
+  // The note under the pictures says they come from the Mac app.
+  expect(html.split('id="interface"')[0]).not.toContain("<video");
   expect(html).toContain("lake-compositor.webp");
   expect(html).toContain("photoshop-color-off.webp");
   // oracle-change: A three-way comparison offers both reviews without a single-app hero.
@@ -213,7 +216,11 @@ it("keeps app links and visible switching advice in the generated guides", async
       sources: [{ label: "Reddit", counts: [count, 0, 0], href: "" }],
     });
   for (const n of [1, 2, 19]) {
-    expect(reports(n)).not.toMatch(/\d+ reports?/);
+    // oracle-change: The text now names the 40 reports a grade needs. No other number may show.
+    expect(reports(n).replace("A grade needs 40 reports.", "")).not.toMatch(
+      /\d+ reports?/,
+    );
+    expect(reports(n)).toContain("A grade needs 40 reports.");
     expect(reports(n)).toContain("Not yet graded");
   }
   expect(reports(20)).toContain(" · 20 reports · ");
@@ -490,7 +497,9 @@ it("names guide destinations and keeps app badges off directory links", async ()
   );
   expect(page.items).toHaveLength(alternatives.length);
   for (const guide of alternatives) {
-    const card = html.split('href="' + guide.path + '"')[1]?.split("</a>")[0];
+    // oracle-change: A card with a clip has its logo after the title's link, so
+    // read on to the next link.
+    const card = html.split('href="' + guide.path + '"')[1]?.split('href="')[0];
     const name: string | undefined = page.items.find(
       ({ path }) => path === guide.path,
     )?.name;
@@ -774,7 +783,9 @@ it("gives every English comparison a table and sourced questions that start clos
         .split(`id="option-${id}"`)[1]
         ?.split('id="option-')[0]
         ?.split('id="matrix"')[0];
-      expect(section).toContain("Get " + name);
+      // oracle-change: A held app has no Get button until its fix ships.
+      expect(section).toContain(name);
+      expect([section].join("").includes("Get " + name)).toBe(isReleased(id));
     }
     expect(html).toContain('id="prices"');
     expect(html.includes("position in all six trials")).toBe(slug === "miro");
@@ -788,14 +799,13 @@ it("gives every English comparison a table and sourced questions that start clos
     for (const match of html.matchAll(/href="#([^"]+)"/g)) {
       expect(html).toContain('id="' + match[1] + '"');
     }
-    const noActivity = ["superhuman", "gmail", "google-calendar"];
     // oracle-change: User feedback now sits inside each app's section, before the matrix.
     const ids = [
       "interface",
       ...(html.includes('id="reports"') ? ["reports"] : []),
       "matrix",
-      // oracle-change: No product in these guides has public activity since Agent-Native Mail and Calendar no longer count the templates.
-      ...(noActivity.includes(slug) ? [] : ["development"]),
+      // oracle-change: Every guide has public activity again, since Thunderbird joined the mail and calendar pages.
+      "development",
       "customization",
       ...(html.includes('id="editor-mods"') ? ["editor-mods"] : []),
       "recommendation",
@@ -864,7 +874,8 @@ it.each(["tinypng", "lucidchart", "miro", "outlook"])(
     );
     // oracle-change: Mermaid opens the Miro guide. Mermaid and drawDB open the Lucidchart guide.
     // oracle-change: Neither TinyPNG nor Squoosh has a cleared opening picture.
-    const count = { tinypng: 0, lucidchart: 2, miro: 1, outlook: 2 }[slug];
+    // oracle-change: Thunderbird adds a third screenshot to the Outlook guide.
+    const count = { tinypng: 0, lucidchart: 2, miro: 1, outlook: 3 }[slug];
     expect(screenshots).toHaveLength(count ?? 0);
     expect(Boolean(screenshots[0]?.includes("/mermaid-review/"))).toBe(
       slug === "miro" || slug === "lucidchart",
@@ -942,3 +953,28 @@ it("says which edition of Pixelmator Pro has the grade", async () => {
   expect(html.split('id="option-original"')[0]).toContain(edition);
   expect(markdown).toContain(edition);
 });
+
+it.each([
+  ["photoshop", "photocraft"],
+  ["premiere-pro", "filmcraft"],
+  ["final-cut-pro", "filmcraft"],
+  ["capcut", "filmcraft"],
+  ["powerpoint", "deckcraft"],
+])(
+  "keeps the %s guide’s %s window, which its text describes",
+  async (slug, id) => {
+    const request = new Request(siteUrl + "/apps/alternatives/" + slug + "/");
+    const page = await loader({ params: { slug }, request });
+    if (!("title" in page)) throw new Error("Expected a comparison");
+    const html = renderToStaticMarkup(
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <MemoryRouter>
+          <StoreAlternatives page={page} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+    const poster = appClip({ id })?.poster;
+    assert.isDefined(poster);
+    expect(html).not.toContain(poster);
+  },
+);

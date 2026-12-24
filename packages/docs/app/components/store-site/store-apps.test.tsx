@@ -105,6 +105,16 @@ it("shows each app once and accepts a localized category in search", () => {
   }
 });
 
+it("finds a mod for an app that has no listing of its own", () => {
+  const { container } = render(<StorePages at="/apps/?tab=apps&q=VS%20Code" />);
+  const hrefs = Array.from(container.querySelectorAll("a[href]"), (a) =>
+    a.getAttribute("href"),
+  );
+  expect(hrefs).toContain("/fr-fr/apps/store/code-server/");
+  expect(hrefs).toContain("/fr-fr/apps/mods/vscode-canvas/");
+  expect(hrefs).not.toContain("/fr-fr/apps/store/vscode/");
+});
+
 const appLinks = (root: Element) =>
   Array.from(
     root.querySelectorAll<HTMLAnchorElement>('a[href*="/apps/"]'),
@@ -466,11 +476,9 @@ it("leads Discover with apps and links directly into a category", () => {
   );
   for (const section of categories) {
     const images = section.querySelectorAll('img[src^="/store-preview/apps/"]');
-    // oracle-change: Communication and Productivity have one eligible app each, so they show plain rows.
-    const heading = section.getAttribute("aria-labelledby");
+    // oracle-change: Communication has one eligible app, so it shows plain rows.
     const single =
-      heading === "category-communication" ||
-      heading === "category-productivity";
+      section.getAttribute("aria-labelledby") === "category-communication";
     expect(images).toHaveLength(single ? 0 : 2);
     for (const image of images)
       expect(image.getAttribute("src")).not.toMatch(

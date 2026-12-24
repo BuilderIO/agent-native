@@ -1553,6 +1553,21 @@ export const migrations = runMigrations(
       name: "search-vectors-1024",
     }),
     viewerCopyMigration,
+    {
+      version: 122,
+      name: "clips-brain-export-discovery",
+      // Clips can boot before core creates application_state. Keep this
+      // migration pending until the index can actually be built.
+      run: async (exec) => {
+        const { rows } = await exec.execute(
+          "SELECT to_regclass('application_state') IS NOT NULL AS ready",
+        );
+        if (!rows[0]?.ready) return deferMigration();
+      },
+      sql: `CREATE INDEX IF NOT EXISTS clips_brain_export_discovery_idx
+        ON application_state (updated_at, key, session_id)
+        WHERE key LIKE 'clips-brain-export-%'`,
+    },
   ]),
   { table: "clips_migrations" },
 );

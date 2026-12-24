@@ -8,7 +8,7 @@ A charcoal theme with rounded floating panels, a slim tool rail and pink accents
 
 ## Source and verification
 
-Apply `changes.patch` to the pinned LightCraft `v0.22.0` revision (`84fad67b66816941bd8b35adf86f60ec5155413c`). Build the web app with `cargo xtask web --dev`, confirm the first launch opens in Darkroom, switch to Charcoal, reload and confirm Charcoal stays. The patch applies on its own and together with Focus peaking and Blink compare.
+Apply `changes.patch` to the pinned LightCraft `v0.23.0` revision (`4ddea79fae78d10b3d2b86ac108a26fa9ed01581`). Build the web app with `cargo xtask web --dev`, confirm the first launch opens in Darkroom, switch to Charcoal, reload and confirm Charcoal stays. The patch applies on its own and together with Focus peaking and Blink compare.
 
 ## Credits
 

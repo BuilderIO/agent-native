@@ -1,13 +1,18 @@
 import { IconArrowDown } from "@tabler/icons-react";
 import { Fragment, type ReactNode } from "react";
 
-import { options, prices } from "./store-comparison-sources";
+import {
+  customizationGrades,
+  options,
+  priceGrade,
+  prices,
+} from "./store-comparison-sources";
 import type { App } from "./store-content";
 import { development } from "./store-development";
 import { appIcon, EvenIcon } from "./store-even-icon";
 import type { Fieldwork } from "./store-fieldwork";
 import { guideScore } from "./store-file-results";
-import { Grade } from "./store-grade";
+import { Grade, gradeColors } from "./store-grade";
 import { GradeLink, type gradePanels } from "./store-grade-preview";
 import { validSeries } from "./store-performance-reading";
 import { GuideQuestion } from "./store-question-columns";
@@ -28,7 +33,8 @@ import {
 const copy = {
   app: "App",
   table: "Grades for each app",
-  reasons: "Why some grades are missing",
+  about: "About these grades",
+  ungraded: "Not graded",
   method: "How we grade",
   columns: [...gradeColumns, "Price", "Customization"],
   levels: {
@@ -136,15 +142,17 @@ export function GradeTable({
   /** Adds a panel to every grade of a product. */
   panels?: ((product: GradedProduct) => GradePanels) | undefined;
 }) {
-  const { shown, files, note, reasons } = gradeCoverage(products);
-  const explanations = reasons.map(({ label, sentence }) => (
-    <p
-      key={sentence}
-      className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]"
-    >
-      <strong className="font-medium">{label}:</strong> {sentence}
-    </p>
-  ));
+  const { shown, files, details, note, reasons } = gradeCoverage(products);
+  const lines = (notes: typeof reasons) =>
+    notes.map(({ label, sentence }) => (
+      <p
+        key={label + sentence}
+        className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]"
+      >
+        <strong className="font-medium">{label}:</strong> {sentence}
+      </p>
+    ));
+  const about = details.length + files.length + reasons.length > 0 || note;
   const labels = copy.columns.filter((_, i) => shown[i] ?? true);
   return (
     <div>
@@ -155,8 +163,10 @@ export function GradeTable({
         className="overflow-x-auto rounded-xl border border-[var(--b-border-subtle)]"
       >
         <table
-          className="my-0 w-full border-separate border-spacing-0 text-sm"
-          style={{ minWidth: 204 + 102 * labels.length }}
+          className="my-0 w-full border-separate border-spacing-0 text-sm min-[360px]:max-[400px]:[--narrower:40px]"
+          style={{
+            minWidth: `calc(${204 + 102 * labels.length}px - var(--narrower, 0px))`,
+          }}
         >
           <thead>
             <tr className="text-xs text-[var(--b-text-secondary)]">
@@ -166,7 +176,7 @@ export function GradeTable({
                   scope="col"
                   className={
                     "py-3 text-start font-medium " +
-                    (i ? "px-3" : "px-4 " + first) +
+                    (i ? "px-3" : first) +
                     (i > 1 ? line : "") +
                     (phoneWidths[i] ?? "")
                   }
@@ -188,50 +198,63 @@ export function GradeTable({
           </tbody>
         </table>
       </div>
-      {files.map((text) => (
-        <p
-          key={text}
-          className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]"
-        >
-          {text}
-        </p>
-      ))}
-      {reasons.length > 4 ? (
-        <GuideQuestion question={copy.reasons}>
-          <div className="pb-6">{explanations}</div>
+      {about && (
+        <GuideQuestion question={copy.about}>
+          <div className="pb-6">
+            {lines(details)}
+            {files.map((text) => (
+              <p
+                key={text}
+                className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]"
+              >
+                {text}
+              </p>
+            ))}
+            {lines(reasons)}
+            {note && (
+              <p className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]">
+                {note}
+              </p>
+            )}
+          </div>
         </GuideQuestion>
-      ) : (
-        explanations
-      )}
-      {note && (
-        <p className="mt-3 mb-6 text-sm text-[var(--b-text-secondary)]">
-          {note}
-        </p>
       )}
     </div>
   );
 }
 
 // On a phone the app and its overall grade fit side by side, and the rest scrolls.
-const phoneWidths = [" max-sm:w-[200px]", " max-sm:w-[102px]"];
+// From 360px to 400px the app column and the table are 40px narrower, so the widest grades fit beside it.
+const phoneWidths = [
+  " max-sm:w-[200px] min-[360px]:max-[400px]:w-[160px]",
+  " max-sm:w-[102px]",
+];
 // Below 360px there is no room beside it, so the app column scrolls along.
 const first =
-  "min-[360px]:sticky start-0 z-10 bg-[var(--b-bg-page)] max-sm:border-e max-sm:border-e-[var(--b-border-subtle)] ";
+  "px-4 min-[360px]:max-[400px]:px-3 min-[360px]:sticky start-0 z-10 bg-[var(--b-bg-page)] max-sm:border-e max-sm:border-e-[var(--b-border-subtle)] ";
 const line = " border-s border-s-[var(--b-border-subtle)]";
 const above = " border-t border-t-[var(--b-border-subtle)]";
 
-/** Wraps between words only. Browsers would also break “$9.99/mo” after the slash. */
+/** Wraps between words and after hyphens, but never inside a price such as “$9.99/mo”. */
 function Price({ label }: { label: string }) {
   return (
     <span>
       {label.split(" ").map((word, i) => (
         <Fragment key={i}>
           {i > 0 && " "}
-          <span className="whitespace-nowrap">{word}</span>
+          {pieces(word).map((piece, at) => (
+            <span key={at} className="whitespace-nowrap">
+              {piece}
+            </span>
+          ))}
         </Fragment>
       ))}
     </span>
   );
+}
+
+function pieces(word: string) {
+  return /\d/.test(word) ? [word] : (word.match(/[^-]*-|[^-]+/g) ?? []);
 }
 
 function Row({
@@ -246,17 +269,23 @@ function Row({
   const { id, name, listed, icon, href, pending, cells } = product;
   const price = prices[listed];
   const custom = options[listed]?.level;
-  const label = "flex w-fit items-center gap-3 sm:whitespace-nowrap";
+  const label =
+    "flex w-fit items-center gap-3 min-[360px]:max-[400px]:gap-2 sm:whitespace-nowrap";
   const extras = [
-    [price && <Price label={price.label} />, "#prices"],
-    [custom && copy.levels[custom], "#customization"],
+    [
+      price && <Price label={price.label} />,
+      "#prices",
+      price && priceGrade(price.label),
+    ],
+    [
+      custom && copy.levels[custom],
+      "#customization",
+      custom && customizationGrades[custom],
+    ],
   ] as const;
   return (
     <tr id={id && "score-" + id} className="scroll-mt-32">
-      <th
-        scope="row"
-        className={"px-4 text-start font-medium " + first + above}
-      >
+      <th scope="row" className={"text-start font-medium " + first + above}>
         {href ? (
           <a href={href} className={label + " group/app no-underline!"}>
             {icon}
@@ -266,7 +295,7 @@ function Row({
             <IconArrowDown
               size={15}
               aria-hidden
-              className="-ms-1.5 shrink-0 text-[var(--b-text-secondary)] group-hover/app:text-[var(--b-text-primary)]"
+              className="-ms-1.5 shrink-0 min-[360px]:max-[400px]:hidden text-[var(--b-text-secondary)] group-hover/app:text-[var(--b-text-primary)]"
             />
           </a>
         ) : (
@@ -280,12 +309,17 @@ function Row({
         (item, i) => {
           if (!shown[i]) return [];
           const { value, href, soFar } = item;
-          // This A has no number, and a score “so far” isn’t finished, so both
+          // This A has no number, and an unfinished score can change, so both
           // always come with their reason.
           const reason =
             item.standard ??
             (soFar && pending ? pendingText(pending, name) : undefined);
-          const text = gradeText(item);
+          // How many reports are positive and a borderline score’s range are
+          // under the table.
+          const text =
+            item.count && !item.reason && value == null
+              ? copy.ungraded
+              : gradeText({ ...item, count: undefined, range: undefined });
           const column = copy.columns[i] ?? "";
           const panel =
             panels?.find((entry) => entry.label === column) ??
@@ -299,25 +333,12 @@ function Row({
                 </p>
               ),
             });
-          const mark =
+          const grade =
             value == null ? (
               <span className={plain}>{text}</span>
             ) : (
-              <Grade
-                value={value}
-                standard={Boolean(item.standard)}
-                range={item.range}
-                soFar={soFar}
-              />
+              <Grade value={value} standard={Boolean(item.standard)} bare />
             );
-          const grade = item.sourceNote ? (
-            <span className="flex flex-col items-start gap-1">
-              {mark}
-              <span className={plain}>{item.sourceNote}</span>
-            </span>
-          ) : (
-            mark
-          );
           return (
             <td
               key={copy.columns[i]}
@@ -342,9 +363,7 @@ function Row({
                 <a
                   href={item.performanceHref ?? "#" + href}
                   className={cell}
-                  aria-label={[name, copy.columns[i], text, item.sourceNote]
-                    .filter(Boolean)
-                    .join(" · ")}
+                  aria-label={[name, copy.columns[i], text].join(" · ")}
                 >
                   {grade}
                 </a>
@@ -353,10 +372,20 @@ function Row({
           );
         },
       )}
-      {extras.map(([text, target]) => (
+      {extras.map(([text, target, grade]) => (
         <td key={target} className={"p-0" + above + line}>
           {text && (
-            <a href={target} className={cell + " " + plain}>
+            <a
+              href={target}
+              className={
+                cell +
+                " " +
+                (grade
+                  ? "text-sm leading-snug font-medium whitespace-normal wrap-anywhere " +
+                    gradeColors[grade]
+                  : plain)
+              }
+            >
               {text}
             </a>
           )}

@@ -1,7 +1,8 @@
 import type { Mod } from "./store-mods-data";
 
 export type ModExample = {
-  intro: string;
+  /** English only. A translated one belongs in the mod's guide texts. */
+  intro?: string;
   heading: string;
   example: string;
   sample?: string;
@@ -11,12 +12,36 @@ export type ModExample = {
 };
 
 const examples: Partial<Record<Mod["id"], ModExample>> = {
+  "actual-budget-check-balances": {
+    intro:
+      "See which accounts in a YNAB export don’t add up before you bring them into Actual Budget.",
+    heading: "Find the account that’s off", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Choose Import my budget, then nYNAB, then Check balances without importing, and pick your YNAB export. In the picture, Everyday Card reports -2,138.67, but its transactions add up to -2,106.67. Totals include future entries, so an account can differ just because of the export date.",
+  },
+  "actual-budget-find-repeats": {
+    intro:
+      "Filter an account down to payments and deposits that may have been entered twice.",
+    heading: "Decide which entry to keep", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Open an account, clear any search or filters, and choose Find possible duplicates in its menu. Two cinema payments of 32.00 on the same day could be a repeat or two real visits, and the notes can help you tell. The mod never merges or deletes anything. Remove the filter to see the whole account again.",
+  },
   "appflowy-export-markdown": {
     intro:
       "Export a page, space or workspace as editable Markdown files that preserve the nesting of your notes.",
     heading: "Give a teammate a release plan they can edit", // i18n-ignore: English exercise, gated by modExample.
     example:
       "Export a release plan with a page for each milestone. Your teammate can edit the checklists in any text editor, and your original pages stay in AppFlowy.",
+  },
+  "vscode-live-component": {
+    heading: "Try a different corner radius", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Drag the number in a button’s border radius until the corners look right. Press Escape during the drag to keep the original value.",
+  },
+  "vscode-agent-workbench": {
+    heading: "Turn the look off", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "In Settings, search for @id:workbench.agentWorkbench and clear Workbench: Agent Workbench. VS Code’s standard look and settings come back without a rebuild. Pane sizes, open panes and the current chat’s agent can stay as they are.",
   },
   "code-server-modern-workbench": {
     intro:
@@ -47,10 +72,10 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
   },
   "excalidraw-dark": {
     intro:
-      "Fixed Dark Mode follows Desktop’s theme with a true black canvas, keeps photos true to color and matches six-digit hex colors in the picker.",
+      "Fixed Dark Mode follows Desktop’s theme with a true black canvas, keeps photos true to color and shows matching color codes in the picker.",
     heading: "Check a color before you share the board", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Open the menu, find Canvas background and click the current color. In dark mode, the Hex code field shows the color as it looks in the dark, so a white canvas should read 000000. If you pick a new color, use all six digits, then switch Desktop to light and check the board there too.",
+      "Open the menu, find Canvas background and click the current color. In dark mode, the Hex code field shows the color as it looks in the dark, so a white canvas should read 000000. You can also type a short code such as f00 or a name such as red. Very bright colors come out a little deeper in the dark, and the field shows that once you leave it. Then switch Desktop to light and check the board there too.",
   },
   "excalidraw-export-grid": {
     intro:
@@ -83,6 +108,13 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Paste the table beside your roadmap. If Mobile search slips to May 12, edit the date directly on the canvas. If you don’t see Table when you paste, use a rectangular range with at most 1,000 cells.",
     sample:
       "Workstream\tOwner\tMilestone\tStatus\nOnboarding\tMina\tMay 06\tIn review\nMobile search\tLeon\tMay 09\tIn progress\nReporting\tAri\tMay 14\tReady\nHelp center\tNoor\tMay 21\tPlanned",
+  },
+  "excalidraw-run-diagram": {
+    intro:
+      "Run diagram sends a pulse along your arrows, so you can see which steps a request reaches and where its path splits.",
+    heading: "Follow a retry loop", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Draw a decision with one arrow to the next step and another back to an earlier one. Select the first shape and press play. The pulse takes both arrows, but each shape passes it on only once, so the run ends instead of circling. An arrow whose tip isn’t attached to a shape ends in a spark.",
   },
   "excalidraw-select-branch": {
     intro:
@@ -154,6 +186,12 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "Longer translations of “Continue to payment” can crowd the Back button. Press Escape to dismiss the temporary copy, then try stacking the buttons in the original layout.",
   },
+  "ghostty-tag-agent": {
+    intro: "Ask about a terminal error without leaving the prompt.",
+    heading: "Read the command before running it", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Your dev server can’t use port 3000. Ask @claude to change the port, then press Command-R and ask for 3002 instead. Check the new command before you press Return.",
+  },
   "figcraft-swatch-pinning": {
     intro:
       "Pin the colors you keep reaching for, and they lead the color picker’s swatch grid in every file you open.",
@@ -223,6 +261,13 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     heading: "Check a calendar without relying on color", // i18n-ignore: English exercise, gated by modExample.
     example:
       "In a booking calendar, make available dates blue and selected dates yellow. Try Tritanopia. Can you find the selected date at a glance? Add a ring around that date and try again in Achromatopsia to see whether the ring alone makes the selection clear.",
+  },
+  "vscode-canvas": {
+    intro:
+      "Canvas spreads your open tabs across a zoomable workspace. Each card is an editor.",
+    heading: "Change a shared style", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Open a component and the stylesheet it imports. Follow the line to the stylesheet and edit a rule. Return to tabs with the same unsaved edits and undo history.",
   },
   "openpencil-spacing-guides": {
     intro:

@@ -18,10 +18,11 @@ import { highlightsFor } from "./guides/highlights";
 import { inlineMarkdown, studyMarkdown } from "./guides/markdown";
 import { GuideStudies, InlineText } from "./guides/studies";
 import type { Inline } from "./guides/types";
+import { appClip } from "./store-app-clips";
 import { feedbackFor } from "./store-community-data";
 import { questionsFor } from "./store-comparison-questions";
 import { prices } from "./store-comparison-sources";
-import { storeApps } from "./store-content";
+import { isReleased, storeApps } from "./store-content";
 import { Prices } from "./store-guide-parts";
 import { listingGuides } from "./store-pages";
 import { StoreReview } from "./store-review";
@@ -69,13 +70,19 @@ it.each(reviews)(
     ])
       expect(html).toContain('id="' + id + '"');
     const listed = storeApps.some(({ id }) => id === review.id);
+    // oracle-change: A held app has no download link until its fix ships.
     expect(html.includes('href="/download/#store=app/' + review.id + '"')).toBe(
-      listed,
+      listed && isReleased(review.id),
     );
     // oracle-change: A review can bring its own matched pair of windows.
     const pair = review.pairs?.windows ?? [review.window, original.window];
     // oracle-change: The other app's window never stands alone, because one picture has no name under it.
-    const windows = pair[0] ? pair.flatMap((shot) => shot?.src ?? []) : [];
+    // oracle-change: An app's loop starts on its own first frame, in the place of its window.
+    // oracle-change: Every review with a window plays its app's loop there.
+    const clip = appClip(review);
+    const windows = pair[0]
+      ? pair.flatMap((shot, i) => (!i && clip?.poster) || (shot?.src ?? []))
+      : [];
     const header = html.split("</header>").at(0);
     // oracle-change: A review can have no picture we may show, and then its heading has none.
     expect(header?.includes("aspect-[8/5]")).toBe(windows.length > 0);
@@ -256,8 +263,8 @@ it.each(reviews)(
     expect(html).toContain("creativecommons.org/licenses/by/4.0/");
     const photo = review.id === "photocraft";
     for (const output of [html, md])
-      // oracle-change: Without a file grade, Overall is “so far”, or held when the count would move it too far.
-      expect(output?.includes("Scores marked “so far”")).toBe(true);
+      // oracle-change: Without a file grade, Overall can still change, or it’s held when the count would move it too far.
+      expect(output).toContain("score can still change");
     // oracle-change: The teaser leads into paired workspaces, then one expandable speed chart before the verdict.
     expect(html).toContain(
       photo ? "photoshop-brush.webp" : "riviera-photoshop.webp",

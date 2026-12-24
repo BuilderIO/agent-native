@@ -3480,6 +3480,8 @@ export default {
     banner: {
       starting: "Iniciando seu app…",
       buildFailed: "Não foi possível criar seu app",
+      buildTimedOut:
+        "Sem resposta do app. Ele ainda pode aplicar as mudanças; confira o frame ao vivo antes de criar de novo",
       retry: "Tentar novamente",
     },
     setup: {

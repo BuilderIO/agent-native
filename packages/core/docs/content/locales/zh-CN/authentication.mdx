@@ -5,14 +5,14 @@ description: "与电子邮件/密码、社交提供商、组织和 MCP 持有者
 
 # 身份验证
 
-代理本机应用程序使用 [Better Auth](https://better-auth.com) 进行帐户优先设计的身份验证。用户在第一次访问时创建一个帐户，并从第一天起就获得真实身份。
+Agent-Native 应用程序使用 [Better Auth](https://better-auth.com) 进行帐户优先设计的身份验证。用户在第一次访问时创建一个帐户，并从第一天起就获得真实身份。
 
 ## 概述 {#overview}
 
 Auth 是通过 auth 服务器插件中的 `autoMountAuth(app)` 自动配置的。共有三种模式：
 
 - **默认**：当外发电子邮件已准备就绪时，Better Auth 优先使用 magic link，并以电子邮件/密码作为备用方式，同时支持社交提供商。设置 `AUTH_MAGIC_LINK=0` 可强制使用备用方式。
-- **远程 MCP OAuth：** 适用于 MCP 主机的标准 OAuth 2.1，例如 Claude 代码和 ChatGPT 连接器。
+- **远程 MCP OAuth：** 适用于 MCP 主机的标准 OAuth 2.1，例如 Claude Code 和 ChatGPT 连接器。
 - **自定义**：通过 `getSession` 回调带来您自己的身份验证。
 
 <Diagram id="doc-block-146mbx9" title={"三种方式，一次会议"} summary={"浏览器访问者、MCP 主机和自定义提供程序都解析为下游作用域读取的同一 AuthSession。"}>

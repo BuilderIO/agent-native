@@ -3436,6 +3436,8 @@ export default {
     banner: {
       starting: "アプリを起動しています…",
       buildFailed: "アプリをビルドできませんでした",
+      buildTimedOut:
+        "アプリから応答がありません。変更はまだ反映される可能性があります。再度ビルドする前にライブフレームを確認してください",
       retry: "再試行",
     },
     setup: {

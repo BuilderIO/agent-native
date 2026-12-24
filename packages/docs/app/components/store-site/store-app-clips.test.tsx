@@ -1,6 +1,12 @@
 // @vitest-environment jsdom
 
-import { act, cleanup, fireEvent, render } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+} from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, expect, it, onTestFinished, vi } from "vitest";
 
@@ -8,6 +14,7 @@ import { pictureCredit } from "./guides/picture-credits";
 import type { AppClip } from "./store-app-clips";
 import { AppDetail } from "./store-apps";
 import { apps, appScreenshots, featuredApps } from "./store-content";
+import { EditorWindows } from "./store-editor-windows";
 import { featuredTiles } from "./store-palettes";
 import { PromoTile } from "./store-tiles";
 import { StoreVideo } from "./store-video";
@@ -101,10 +108,12 @@ it("shows the credit for each app clip’s sample under the pictures", async () 
         <AppDetail app={app} />
       </MemoryRouter>,
     );
-    const link = [...container.querySelectorAll("a")].find(
-      (anchor) => anchor.textContent === credit.maker,
-    );
-    expect([app.id, link?.getAttribute("href")]).toEqual([app.id, credit.href]);
+    for (const { maker, href } of [credit, ...(credit.more ?? [])]) {
+      const link = [...container.querySelectorAll("a")].find(
+        (anchor) => anchor.textContent === maker,
+      );
+      expect([app.id, link?.getAttribute("href")]).toEqual([app.id, href]);
+    }
     cleanup();
   }
 });
@@ -146,19 +155,51 @@ it("keeps the pictures of an app without a clip", () => {
   }
 });
 
-it("plays the clip in ordinary tiles and leaves the large Featured card still", () => {
-  appClip.mockReturnValue(clip);
-  const tile = renderTile(false);
-  expect(tile.querySelector("video")).not.toBeNull();
-  expect(tile.querySelector("img")?.getAttribute("src")).toBe(clip.poster);
-  // The pause button can’t sit inside a link.
-  expect(tile.querySelector("a button")).toBeNull();
-  cleanup();
+// oracle-change: The large Featured card plays the clip too, in the place of its still.
+it.each([false, true])(
+  "plays the clip in place of the tile’s still (Featured: %s)",
+  (hero) => {
+    appClip.mockReturnValue(clip);
+    const tile = renderTile(hero);
+    expect(tile.querySelectorAll("video")).toHaveLength(1);
+    expect(tile.querySelectorAll("img")).toHaveLength(1);
+    expect(tile.querySelector("img")?.getAttribute("src")).toBe(clip.poster);
+    // The pause button can’t sit inside a link.
+    expect(tile.querySelector("a button")).toBeNull();
+    const links = tile.querySelectorAll("a");
+    expect(links).toHaveLength(1);
+    expect(links[0]?.textContent).toBe("PhotoCraft");
+  },
+);
+
+it("keeps the Featured card of an app without a clip still", () => {
   const card = renderTile(true);
   expect(card.querySelector("video")).toBeNull();
   expect(card.querySelector("img")?.getAttribute("src")).toBe(
     photocraft().shots[0]?.src,
   );
+});
+
+it("plays the front window’s clip and keeps the switch and other stills", () => {
+  const still = { src: "/other.webp", width: 1600, height: 1000 };
+  const { container } = render(
+    <EditorWindows
+      windows={[
+        { name: "One", icon: "/one.svg", shot: still, alt: clip.alt, clip },
+        { name: "Two", icon: "/two.svg", shot: still, alt: "Two" },
+      ]}
+    />,
+  );
+  const video = () => container.querySelector("video");
+  expect(video()).not.toBeNull();
+  expect(container.querySelector(`img[src="${still.src}"]`)).not.toBeNull();
+  expect(container.querySelector("a button")).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Two" }));
+  // Behind the other window it is a still again.
+  expect(video()).toBeNull();
+  expect(container.querySelector(`img[src="${clip.poster}"]`)).not.toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "One" }));
+  expect(video()).not.toBeNull();
 });
 
 it("hides the still only while a playing clip covers it", () => {
@@ -215,4 +256,163 @@ it("hides the still only while a playing clip covers it", () => {
   motion.matches = true;
   motion.dispatchEvent(new Event("change"));
   expect(hidden()).toBe(false);
+});
+
+/** Every clip is on screen, and downloads and settings are up to the test. */
+function startPlayer({ reduced = false } = {}) {
+  vi.useFakeTimers();
+  onTestFinished(() => {
+    vi.useRealTimers();
+  });
+  vi.stubGlobal(
+    "IntersectionObserver",
+    class {
+      constructor(private report: (entries: object[]) => void) {}
+      observe() {
+        this.report([{ isIntersecting: true, intersectionRatio: 1 }]);
+      }
+      disconnect() {}
+    },
+  );
+  const motion = Object.assign(new EventTarget(), { matches: reduced });
+  const off = Object.assign(new EventTarget(), { matches: false });
+  vi.stubGlobal("matchMedia", (query: string) =>
+    query.includes("reduced-motion") ? motion : off,
+  );
+  const connection = Object.assign(new EventTarget(), { saveData: false });
+  vi.stubGlobal("navigator", { connection });
+  const download = vi.fn<() => Promise<Response>>(() =>
+    Promise.resolve(new Response("clip")),
+  );
+  vi.stubGlobal("fetch", download);
+  URL.createObjectURL = () => "blob:clip";
+  URL.revokeObjectURL = () => {};
+  const media = HTMLMediaElement.prototype;
+  const playing = new WeakSet<HTMLMediaElement>();
+  vi.spyOn(media, "load").mockReturnValue();
+  vi.spyOn(media, "paused", "get").mockImplementation(
+    function (this: HTMLMediaElement) {
+      return !playing.has(this);
+    },
+  );
+  vi.spyOn(media, "play").mockImplementation(function (this: HTMLMediaElement) {
+    playing.add(this);
+    this.dispatchEvent(new Event("playing"));
+    return Promise.resolve();
+  });
+  vi.spyOn(media, "pause").mockImplementation(
+    function (this: HTMLMediaElement) {
+      if (playing.delete(this)) this.dispatchEvent(new Event("pause"));
+    },
+  );
+  const settle = (ms = 0) =>
+    act(async () => {
+      await vi.advanceTimersByTimeAsync(ms);
+    });
+  const show = (count = 1) => {
+    const { container } = render(
+      Array.from({ length: count }, (_, i) => (
+        <StoreVideo key={i} clip={clip} poster={clip.poster} alt="" tile />
+      )),
+    );
+    const videos = [...container.querySelectorAll("video")];
+    const button = container.querySelector("button");
+    if (!button) throw new Error("Missing playback button");
+    return { videos, button };
+  };
+  const moving = (videos: HTMLVideoElement[]) =>
+    videos.map((video) => !video.paused);
+  return { connection, download, motion, moving, settle, show };
+}
+
+it("offers a play button and downloads nothing until it is pressed", async () => {
+  const { connection, download, moving, settle, show } = startPlayer({
+    reduced: true,
+  });
+  const { videos, button } = show();
+  await settle();
+  expect(download).not.toHaveBeenCalled();
+  expect(button.hidden).toBe(false);
+  // A tile's button otherwise waits for the pointer.
+  expect(button.hasAttribute("data-limited")).toBe(true);
+  expect(button.getAttribute("aria-label")).toBe("desktopHome.playFilm");
+  fireEvent.click(button);
+  await settle();
+  expect(download).toHaveBeenCalledTimes(1);
+  expect(moving(videos)).toEqual([true]);
+  expect(button.getAttribute("aria-label")).toBe("desktopHome.pauseFilm");
+  // Moving to another network reports a change with the same setting.
+  connection.dispatchEvent(new Event("change"));
+  expect(moving(videos)).toEqual([true]);
+  fireEvent.click(button);
+  expect(moving(videos)).toEqual([false]);
+});
+
+it("stops a clip when data saving is turned on", async () => {
+  const { connection, moving, settle, show } = startPlayer();
+  const { videos, button } = show();
+  await settle();
+  expect(moving(videos)).toEqual([true]);
+  connection.saveData = true;
+  act(() => {
+    connection.dispatchEvent(new Event("change"));
+  });
+  expect(moving(videos)).toEqual([false]);
+  expect(videos[0]?.hasAttribute("src")).toBe(false);
+  expect(button.hidden).toBe(false);
+});
+
+it("starts clips the browser refused on the first tap anywhere", async () => {
+  const { moving, settle, show } = startPlayer();
+  const refused = new DOMException("Not allowed", "NotAllowedError");
+  vi.spyOn(HTMLMediaElement.prototype, "play")
+    .mockRejectedValueOnce(refused)
+    .mockRejectedValueOnce(refused);
+  const { videos, button } = show(2);
+  const pictures = () => document.querySelectorAll('img[src="blob:clip"]');
+  await settle();
+  expect(moving(videos)).toEqual([false, false]);
+  // Until then Safari can show the same file as a moving picture.
+  expect(pictures()).toHaveLength(2);
+  fireEvent.click(document.body);
+  await settle();
+  expect(moving(videos)).toEqual([true, true]);
+  // A clip someone pauses stays paused and doesn't move as a picture either.
+  fireEvent.click(button);
+  expect(pictures()).toHaveLength(1);
+  fireEvent.click(document.body);
+  expect(moving(videos)).toEqual([false, true]);
+});
+
+it("downloads a failed clip once more, for every place that shows it", async () => {
+  const { download, moving, settle, show } = startPlayer();
+  download.mockRejectedValueOnce(new TypeError("Failed to fetch"));
+  const { videos } = show(2);
+  await settle();
+  expect(download).toHaveBeenCalledTimes(1);
+  expect(moving(videos)).toEqual([false, false]);
+  await settle(1000);
+  expect(download).toHaveBeenCalledTimes(2);
+  expect(moving(videos)).toEqual([true, true]);
+});
+
+it("keeps the still after a second failure", async () => {
+  const { download, moving, settle, show } = startPlayer();
+  download.mockRejectedValue(new TypeError("Failed to fetch"));
+  const { videos, button } = show();
+  await settle(60_000);
+  expect(download).toHaveBeenCalledTimes(2);
+  expect(moving(videos)).toEqual([false]);
+  expect(button.hidden).toBe(true);
+});
+
+it("keeps the button on show while a clip someone asked for is tried again", async () => {
+  const { download, moving, settle, show } = startPlayer({ reduced: true });
+  download.mockRejectedValueOnce(new TypeError("Failed to fetch"));
+  const { videos, button } = show();
+  fireEvent.click(button);
+  await settle();
+  expect(button.hidden).toBe(false);
+  await settle(1000);
+  expect(moving(videos)).toEqual([true]);
 });

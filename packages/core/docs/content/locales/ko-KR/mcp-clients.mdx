@@ -1,11 +1,11 @@
 ---
 title: "MCP 클라이언트"
-description: "에이전트 네이티브 앱을 로컬 MCP 서버(claude-in-chrome, 파일 시스템, 극작가 등)에 연결하면 에이전트가 도구를 얻을 수 있습니다."
+description: "에이전트 네이티브 앱을 로컬 MCP 서버(claude-in-chrome, 파일 시스템, Playwright 등)에 연결하면 에이전트가 도구를 얻을 수 있습니다."
 ---
 
 # MCP 클라이언트
 
-**이 페이지: 상담원에게 더 많은 도구를 제공하세요.** MCP 서버(로컬 또는 원격)에 상담원 기본 앱을 지정하면 해당 도구가 상담원 채팅에 표시됩니다. 이는 _클라이언트_ 방향, 즉 [MCP Protocol](/docs/mcp-protocol)의 미러 이미지입니다(앱을 MCP *서버*로 만듭니다).
+**이 페이지: 에이전트에게 더 많은 도구를 제공하세요.** MCP 서버(로컬 또는 원격)에 에이전트 기본 앱을 지정하면 해당 도구가 에이전트 채팅에 표시됩니다. 이는 _클라이언트_ 방향, 즉 [MCP Protocol](/docs/mcp-protocol)의 미러 이미지입니다(앱을 MCP *서버*로 만듭니다).
 
 | 원한다면...                                             | 읽기                                     |
 | ------------------------------------------------------- | ---------------------------------------- |
@@ -14,7 +14,7 @@ description: "에이전트 네이티브 앱을 로컬 MCP 서버(claude-in-chrom
 | Claude/ChatGPT에서 렌더링되는 인라인 UI 빌드            | [MCP Apps](/docs/mcp-apps)               |
 | 하위 수준 MCP 서버 참조(인증, 도구, 사용자 정의 마운트) | [MCP Protocol](/docs/mcp-protocol)       |
 
-하나의 구성 파일을 사용하면 작업 영역의 모든 에이전트 기반 앱이 컴퓨터의 MCP 서버에서 제공하는 도구(브라우저 자동화용 `claude-in-chrome`, 파일 읽기용 `@modelcontextprotocol/server-filesystem`, 브라우저 테스트용 `@playwright/mcp` 및 MCP를 말하는 기타 모든 도구)에 액세스할 수 있습니다.
+하나의 구성 파일을 사용하면 작업 영역의 모든 Agent-Native 앱이 컴퓨터의 MCP 서버에서 제공하는 도구(브라우저 자동화용 `claude-in-chrome`, 파일 읽기용 `@modelcontextprotocol/server-filesystem`, 브라우저 테스트용 `@playwright/mcp` 및 MCP를 말하는 기타 모든 도구)에 액세스할 수 있습니다.
 
 구성 파일을 편집하지 않고도 개별 사용자 또는 전체 조직인 [connect remote (HTTP) MCP servers at runtime](#remote-via-ui)를 사용할 수도 있습니다.
 
@@ -106,11 +106,11 @@ description: "에이전트 네이티브 앱을 로컬 MCP 서버(claude-in-chrom
 이전 설정 행이 존재하더라도 이러한 내장 기능과 작업 공간 리소스
 트리에는 기본 `mcp-servers/*.json` 리소스로 표시되지 않습니다.
 
-| 능력             | 서버 ID           | 명령                                                                    |
-| ---------------- | ----------------- | ----------------------------------------------------------------------- |
-| 크롬 개발자 도구 | `chrome-devtools` | `npx -y chrome-devtools-mcp@latest --autoConnect --no-usage-statistics` |
-| 극작가 브라우저  | `playwright`      | `npx -y @playwright/mcp@latest`                                         |
-| 컴퓨터 사용      | `computer-use`    | `npx -y computer-use-mcp@latest`                                        |
+| 능력                | 서버 ID           | 명령                                                                    |
+| ------------------- | ----------------- | ----------------------------------------------------------------------- |
+| 크롬 개발자 도구    | `chrome-devtools` | `npx -y chrome-devtools-mcp@latest --autoConnect --no-usage-statistics` |
+| Playwright 브라우저 | `playwright`      | `npx -y @playwright/mcp@latest`                                         |
+| 컴퓨터 사용         | `computer-use`    | `npx -y computer-use-mcp@latest`                                        |
 
 한 범위에서는 한 번에 하나의 브라우저 기능만 활성화할 수 있습니다. Chrome DevTools를 활성화하면 동일한 사용자 또는 조직에 대해 Playwright가 비활성화되고, Playwright를 활성화하면 Chrome DevTools가 비활성화됩니다.
 
@@ -239,7 +239,7 @@ MCP 도구는 노드 런타임(Cloudflare 작업자 및 기타 에지)에서만 
 
 `mcp.config.json`가 **아니요** 있고 `claude-in-chrome-mcp` 바이너리가 `PATH`(또는 잘 알려진 설치 위치 `~/.claude-in-chrome/bin/claude-in-chrome-mcp`)에 있는 경우 에이전트 네이티브는 이를 기본 MCP 서버로 자동 등록합니다. 선택 해제하려면 `AGENT_NATIVE_DISABLE_MCP_AUTODETECT=1`를 설정하세요.
 
-즉, clude-in-chrome 확장 프로그램을 설치한 사용자는 구성 변경 없이 자신이 여는 모든 에이전트 기반 앱에서 브라우저 제어권을 갖게 됩니다.
+즉, claude-in-chrome 확장 프로그램을 설치한 사용자는 구성 변경 없이 자신이 여는 모든 Agent-Native 앱에서 브라우저 제어권을 갖게 됩니다.
 
 ## UI 설정을 통한 원격 MCP 서버 {#remote-via-ui}
 
@@ -295,7 +295,7 @@ MCP 클라이언트 또는 런타임을 사용하세요. 공급자 또는 런타
 - **개인** — 로그인한 사용자만 도구를 얻을 수 있습니다. 사용자 범위 설정으로 저장됩니다.
 - **팀** — 활동 중인 조직의 모든 사람이 도구를 받습니다. 소유자와 관리자가 추가할 수 있습니다. 구성원은 목록을 읽기 전용으로 볼 수 있습니다. 조직 범위 설정으로 저장됩니다.
 
-실행 중인 MCP 관리자에 핫 리로드를 추가 및 제거합니다. 프로세스를 다시 시작하지 않고 서버를 다시 시작하지 않습니다. 새로운 `mcp__<scope>-<name>__*` 도구는 다음 메시지에서 상담원에게 나타나며 `tool-search`를 통해 검색할 수 있습니다.
+실행 중인 MCP 관리자에 핫 리로드를 추가 및 제거합니다. 프로세스를 다시 시작하지 않고 서버를 다시 시작하지 않습니다. 새로운 `mcp__<scope>-<name>__*` 도구는 다음 메시지에서 에이전트에게 나타나며 `tool-search`를 통해 검색할 수 있습니다.
 
 HTTPS URL는 모든 곳에서 허용됩니다. 일반 `http://`는 개발 중에 `localhost`에만 허용됩니다. 선택적 인증은 모든 요청에서 `Authorization: Bearer …`를 통해 전송되는 Bearer 토큰으로 들어갑니다. Atlassian Rovo MCP를 포함한 OAuth 전용 공급자는 정적 헤더 대신 공급자의 OAuth 흐름을 사용해야 합니다.
 
@@ -315,7 +315,7 @@ Stdio 서버는 여전히 노드 런타임 외부에서는 작동하지 않지�
 
 ## 허브를 통한 공유 MCP 서버 {#hub}
 
-작업 영역에서 여러 에이전트 기본 앱(예: 발송 + 메일 + 클립)을 실행하는 경우 **한 앱**을 허브로 구성하고 나머지 앱은 조직 범위 MCP 서버를 자동으로 가져오도록 할 수 있습니다. URL 및 전달자 토큰을 앱별로 복사하여 붙여넣을 수 없습니다. Dispatch 작업 공간 MCP 리소스를 사용하는 표준 접근 방식은 [Multi-App Workspace](/docs/multi-app-workspace)를 참조하세요.
+작업 영역에서 여러 Agent-Native 앱(예: 발송 + 메일 + 클립)을 실행하는 경우 **한 앱**을 허브로 구성하고 나머지 앱은 조직 범위 MCP 서버를 자동으로 가져오도록 할 수 있습니다. URL 및 전달자 토큰을 앱별로 복사하여 붙여넣을 수 없습니다. Dispatch 작업 공간 MCP 리소스를 사용하는 표준 접근 방식은 [Multi-App Workspace](/docs/multi-app-workspace)를 참조하세요.
 
 Dispatch는 기존의 허브로 이미 앱 전체를 조정하고 있습니다.
 
@@ -494,8 +494,8 @@ Reports which configured servers connected, the total live tool count, the merge
 - MCP SDK는 `node_modules`에서 누락되었습니다. → 모든 MCP 기능은 경고와 함께 건너뛰었습니다. 에이전트 채팅은 MCP 도구 없이도 계속 작동합니다.
 - 에지 런타임에서 실행 → MCP 클라이언트는 작동하지 않습니다.
 
-에이전트 기본은 항상 부팅됩니다. 손상된 MCP 구성은 도구 수가 적다는 것을 의미합니다.
+Agent-Native는 항상 부팅됩니다. 손상된 MCP 구성은 도구 수가 적다는 것을 의미합니다.
 
 ## 보안 {#security}
 
-MCP 도구는 생성된 프로세스에 있는 모든 권한을 사용하여 컴퓨터에서 실행됩니다. `mcp.config.json`를 에이전트가 구동하도록 허용할 다른 실행 파일 목록처럼 취급하십시오. MCP 서버의 도구는 템플릿의 자체 actions와 마찬가지로 상담원의 도구 사용 루프에 표시되므로 구성하는 모든 서버를 신뢰할 수 있는지 확인하세요.
+MCP 도구는 생성된 프로세스에 있는 모든 권한을 사용하여 컴퓨터에서 실행됩니다. `mcp.config.json`를 에이전트가 구동하도록 허용할 다른 실행 파일 목록처럼 취급하십시오. MCP 서버의 도구는 템플릿의 자체 actions와 마찬가지로 에이전트의 도구 사용 루프에 표시되므로 구성하는 모든 서버를 신뢰할 수 있는지 확인하세요.

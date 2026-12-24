@@ -348,3 +348,15 @@ describe("filesOutsideSelection", () => {
     expect(filesOutsideSelection(["src/Card.tsx"], "src/Card.tsx")).toEqual([]);
   });
 });
+
+describe("style rule changes", () => {
+  it("lists a changed style rule", () => {
+    const withRule = (color: string) =>
+      `<html><head><style>.a { color: ${color}; }</style></head><body><p data-agent-native-node-id="a" class="a">x</p></body></html>`;
+    const changes = diffFrameAgainstCapture(
+      { id: "f", html: withRule("blue") },
+      { html: withRule("red"), elements: {} },
+    );
+    expect(changes.some((c) => c.rule && c.property === "color")).toBe(true);
+  });
+});

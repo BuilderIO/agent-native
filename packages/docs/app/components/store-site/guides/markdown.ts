@@ -50,17 +50,23 @@ export function pointsMarkdown({ good, bad }: Verdict, level: string) {
 
 export const creditText = (src: string) => {
   const credit = pictureCredit(src);
-  return credit
-    ? " · " +
-        credit.prefix +
-        (credit.href ? link(credit.maker, credit.href) : credit.maker) +
-        (credit.suffix ?? "")
-    : "";
+  if (!credit) return "";
+  const sources = [credit, ...(credit.more ?? [])].map(
+    ({ prefix, maker, href, suffix = "" }) =>
+      prefix + (href ? link(maker, href) : maker) + suffix,
+  );
+  return " · " + sources.join("");
 };
 
 export function galleryMarkdown(
   pictures: (
-    | { src: string; alt: string; caption?: string; credit?: Credit }
+    | {
+        src: string;
+        alt: string;
+        caption?: string;
+        credit?: Credit;
+        clip?: StudyClip;
+      }
     | undefined
   )[],
 ) {
@@ -68,7 +74,11 @@ export function galleryMarkdown(
   const entries = new Map<string, string>();
   for (const picture of pictures) {
     if (!picture) continue;
-    const { src, alt, caption, credit } = picture;
+    const { src, alt, caption, credit, clip } = picture;
+    if (clip) {
+      entries.set(src, clipMarkdown(clip));
+      continue;
+    }
     const maker = pictureCredit(src);
     if (!maker) continue;
     let line = link(caption || alt, src);

@@ -258,6 +258,14 @@ export const apps: App[] = [
     icon: "super-productivity.png",
   },
   {
+    id: "actual-budget",
+    name: "Actual Budget", // i18n-ignore: upstream product name
+    category: "Finance",
+    source: "https://github.com/actualbudget/actual",
+    url: "https://actualbudget.org/",
+    icon: "actual-budget.png",
+  },
+  {
     id: "readest",
     name: "Readest",
     category: "Reading",
@@ -734,6 +742,7 @@ export const apps: App[] = [
 // Replaced images keep their public paths. A content revision refreshes CDN and browser caches.
 type Shot = readonly [width: number, height: number, revision?: string];
 const shotSizes: Partial<Record<string, readonly Shot[]>> = {
+  "actual-budget": [[2880, 1800]],
   anicraft: [
     [1600, 940],
     [1600, 940],
@@ -758,6 +767,7 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [1280, 800],
     [1440, 900],
   ],
+  "code-server": [[2880, 1800]],
   codeedit: [
     [1280, 800],
     [1440, 900],
@@ -1103,7 +1113,10 @@ export const appGroups = [
     ids: ["zen", "brave", "rustyfiles", "syncthing", "open-webui"],
   },
   { id: "communication", ids: ["mail", "mailcraft", "clips"] },
-  { id: "productivity", ids: ["calendar", "super-productivity"] },
+  {
+    id: "productivity",
+    ids: ["calendar", "super-productivity", "actual-budget"],
+  },
 ] as const;
 export type AppGroupId = (typeof appGroups)[number]["id"];
 function appsById(ids: readonly string[]) {
@@ -1131,6 +1144,19 @@ export function supportsLargeCards(appId: string) {
   return !compactOnly.has(appId);
 }
 
+// Listed here before a Desktop or an-mod release includes them. An app ID also holds
+// its mods. Remove an ID to bring Get back.
+const unreleased = new Set([
+  "excalidraw-run-diagram",
+  "figcraft-explode-layers",
+  "notecraft",
+]);
+// Only Get and mod installs pause while a fix is on its way. Cards, pages and pictures
+// stay. Remove an ID once a Desktop release installs the fixed version.
+const paused = new Set(["lightcraft"]);
+export const isListed = (id: string) => !unreleased.has(id);
+export const isReleased = (id: string) => isListed(id) && !paused.has(id);
+
 // Never drawn for a large or featured card. Its own page keeps its pictures.
 const rowOnly = new Set(["jspaint"]);
 
@@ -1143,7 +1169,9 @@ export function canPromote(appId: string) {
   );
 }
 export function eligibleApp(app: App) {
-  return canPromote(app.id) && appScreenshots(app).length > 0;
+  return (
+    isListed(app.id) && canPromote(app.id) && appScreenshots(app).length > 0
+  );
 }
 
 // Keep compact rows and related links in editorial order, independent of

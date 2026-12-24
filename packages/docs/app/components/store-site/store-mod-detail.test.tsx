@@ -7,7 +7,9 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, assert, expect, it, onTestFinished, vi } from "vitest";
 
+import { SnackbarProvider } from "../website-redesign/ds/snackbar";
 import { pictureCredit } from "./guides/picture-credits";
+import { InstallCommand } from "./store-command";
 import { StoreModDetail } from "./store-mod-detail";
 import {
   hasModDetail,
@@ -16,7 +18,14 @@ import {
   modDetail,
 } from "./store-mod-details";
 import { modExample } from "./store-mod-examples";
-import { ModPromoGrid, ModRows, ModsBrowser, ReviewMods } from "./store-mods";
+import { installCommand } from "./store-mod-hosts";
+import {
+  ModHost,
+  ModPromoGrid,
+  ModRows,
+  ModsBrowser,
+  ReviewMods,
+} from "./store-mods";
 import {
   isReleasedMod,
   modCardPoster,
@@ -52,7 +61,7 @@ function missingFiles(images: string[]) {
   );
 }
 
-it.each(mods.filter(hasModDetail))(
+it.each(mods.filter((mod) => hasModDetail(mod) && !installCommand(mod)))(
   "links $id to its host and exact Desktop entry",
   (mod) => {
     const { container } = render(
@@ -114,6 +123,114 @@ it.each(mods.filter(hasModDetail))(
   },
 );
 
+it.each(mods.filter((mod) => installCommand(mod)))(
+  "gives $id a command to copy and no way into Desktop, on phones too",
+  async (mod) => {
+    const command = "npx an-mod@latest " + mod.app + " " + mod.id;
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    const original = Object.getOwnPropertyDescriptor(navigator, "clipboard");
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+    const agent = vi
+      .spyOn(navigator, "userAgent", "get")
+      .mockReturnValue("iPhone Mobile");
+    try {
+      const { container } = render(
+        <SnackbarProvider>
+          <MemoryRouter>
+            <StoreModDetail mod={mod} />
+            <ModHost mod={mod} />
+          </MemoryRouter>
+        </SnackbarProvider>,
+      );
+      expect(container.querySelector("header code")?.textContent).toBe(
+        "$ " + command,
+      );
+      fireEvent.click(screen.getByRole("button", { name: "common.copyCode" }));
+      await screen.findByText("common.copied");
+      expect(writeText).toHaveBeenCalledWith(command);
+      expect(
+        container.querySelector(
+          'a[href^="agentnative-app:"], a[href*="/download"]',
+        ),
+      ).toBeNull();
+      expect(screen.queryByText("store.modDetail.get")).toBeNull();
+      expect(screen.queryByText("downloadPage.makeMod")).toBeNull();
+    } finally {
+      agent.mockRestore();
+      if (original) Object.defineProperty(navigator, "clipboard", original);
+      else Reflect.deleteProperty(navigator, "clipboard");
+    }
+  },
+);
+
+it("says what a mod needs under its command and nothing when it has no such line", () => {
+  const line =
+    "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, Git and 12 GB free. The first install takes about 5 minutes.";
+  for (const id of ["vscode-canvas", "vscode-live-component"]) {
+    const { container, unmount } = render(
+      <SnackbarProvider>
+        <MemoryRouter>
+          <StoreModDetail mod={findMod(id)} />
+        </MemoryRouter>
+      </SnackbarProvider>,
+    );
+    expect(
+      container.querySelector('header [role="group"] + p')?.textContent,
+    ).toBe(
+      id === "vscode-canvas"
+        ? line
+        : line + " Works with React projects that use Vite.",
+    );
+    unmount();
+  }
+  const workbench = render(
+    <SnackbarProvider>
+      <MemoryRouter>
+        <StoreModDetail mod={findMod("vscode-agent-workbench")} />
+      </MemoryRouter>
+    </SnackbarProvider>,
+  );
+  expect(
+    workbench.container.querySelector('header [role="group"] + p')?.textContent,
+  ).toContain("Chat needs your own agent, and most need you to sign in.");
+  workbench.unmount();
+  const bare = render(
+    <SnackbarProvider>
+      <InstallCommand command="npx an-mod@latest ghostty example" />
+    </SnackbarProvider>,
+  );
+  expect(bare.container.querySelector("code")).toBeTruthy();
+  expect(bare.container.querySelector("p")).toBeNull();
+  bare.unmount();
+  const desktop = render(
+    <MemoryRouter>
+      <StoreModDetail mod={findMod("ghostty-toggle-tabs")} />
+    </MemoryRouter>,
+  );
+  expect(desktop.container.querySelector("header")?.textContent).not.toContain(
+    "Mac only",
+  );
+});
+
+it("names VS Code as Canvas's app without linking to VS Code (OSS) and credits its photographs", () => {
+  const { container } = render(
+    <SnackbarProvider>
+      <MemoryRouter>
+        <StoreModDetail mod={findMod("vscode-canvas")} />
+      </MemoryRouter>
+    </SnackbarProvider>,
+  );
+  expect(container.querySelector("header")?.textContent).toContain("VS Code");
+  expect(container.querySelector("header a")).toBeNull();
+  expect(container.innerHTML).not.toContain("/apps/store/");
+  expect(container.textContent).toContain(
+    "Photos: Point Montara, Heceta Head and Point Arena lighthouses. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped, darkened and lettered.",
+  );
+});
+
 it("offers View mod for Explode layers and Get mod for FigCraft's other mods", () => {
   render(
     <MemoryRouter>
@@ -126,6 +243,17 @@ it("offers View mod for Explode layers and Get mod for FigCraft's other mods", (
   expect(screen.getAllByText("Get mod")).toHaveLength(
     modsForApp("figcraft").length - 1,
   );
+});
+
+it("shows NoteCraft's mods without Get buttons or an invitation to install", () => {
+  render(
+    <MemoryRouter>
+      <ReviewMods appId="notecraft" />
+    </MemoryRouter>,
+  );
+  expect(screen.getAllByText("View mod")).toHaveLength(2);
+  expect(screen.queryByText("Get mod")).toBeNull();
+  expect(screen.queryByRole("link", { name: "make your own" })).toBeNull();
 });
 
 it("plays Darkroom in the main image slot and keeps its poster link separate from pause", () => {
@@ -158,6 +286,20 @@ it("plays Darkroom in the main image slot and keeps its poster link separate fro
   );
   expect(tile.container.querySelector(poster)?.getAttribute("loading")).toBe(
     "lazy",
+  );
+});
+
+it("says under the Tag your agent clip that it is sped up", () => {
+  const { container } = render(
+    <SnackbarProvider>
+      <MemoryRouter>
+        <StoreModDetail mod={findMod("ghostty-tag-agent")} />
+      </MemoryRouter>
+    </SnackbarProvider>,
+  );
+  const note = screen.getByText("Typing and waiting are sped up.");
+  expect(note.parentElement?.querySelector("video")).toBe(
+    container.querySelector("article video"),
   );
 });
 
@@ -327,11 +469,6 @@ it.each([
     "Photo: Carol M. Highsmith Archive, Library of Congress",
     "https://www.loc.gov/item/2011630359/",
   ],
-  [
-    "excalidraw-dark",
-    "Photos: Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division.",
-    undefined,
-  ],
 ])("credits the photos under the still picture of %s", (id, text, link) => {
   const mod = findMod(id);
   const { container } = render(
@@ -345,6 +482,29 @@ it.each([
   expect(credit?.querySelector("a")?.getAttribute("href")).toBe(link);
 });
 
+const credited = mods.flatMap((mod) => {
+  const picture = modDetail(mod)?.screenshot.split("?")[0] ?? "";
+  const credit = pictureCredit(picture);
+  return credit && !modVideo(mod)?.alone ? [{ id: mod.id, credit }] : [];
+});
+
+it("covers the credit under a clip and under a still", () => {
+  expect(credited.map(({ id }) => id)).toEqual(
+    expect.arrayContaining(["vscode-canvas", "excalidraw-slides"]),
+  );
+});
+
+it.each(credited)("shows the photo credit of $id once", ({ id, credit }) => {
+  const { container } = render(
+    <SnackbarProvider>
+      <MemoryRouter>
+        <StoreModDetail mod={findMod(id)} />
+      </MemoryRouter>
+    </SnackbarProvider>,
+  );
+  expect(container.textContent.split(credit.maker)).toHaveLength(2);
+});
+
 // These two mods have no page of their own, so the list is the only place for a credit.
 it.each([
   [
@@ -356,6 +516,23 @@ it.each([
   renderListing(id);
   const credit = screen.getByRole("article").querySelector("bdi");
   expect(credit?.textContent).toBe(text);
+});
+
+it("credits the photo under the excalidraw-dark clip", () => {
+  render(
+    <MemoryRouter>
+      <StoreModDetail mod={findMod("excalidraw-dark")} />
+    </MemoryRouter>,
+  );
+  const link = screen.getByRole("link", {
+    name: "Carol M. Highsmith Archive, Library of Congress",
+  });
+  expect(link.getAttribute("href")).toBe(
+    "https://www.loc.gov/item/2011630359/",
+  );
+  expect(link.parentElement?.textContent).toContain(
+    "Photo: Point Montara Lighthouse, Montara, California.",
+  );
 });
 
 it("frames feature close-ups within the original Store captures", () => {
@@ -406,13 +583,20 @@ it.each(withPage.map((mod) => mod.id))(
     const clip = modVideo(mod);
     if (!detail || !("id" in detail) || !clip?.alone) throw new Error(id);
     const { container } = render(
-      <MemoryRouter>
-        <StoreModDetail mod={mod} />
-      </MemoryRouter>,
+      <SnackbarProvider>
+        <MemoryRouter>
+          <StoreModDetail mod={mod} />
+        </MemoryRouter>
+      </SnackbarProvider>,
     );
     expect(container.querySelectorAll("article video")).toHaveLength(1);
     expect(container.querySelector("figcaption")).toBeNull();
-    expect(container.querySelector('[role="group"]')).toBeNull();
+    // oracle-change: a mod installed by command has its install box in the header, which is a group too.
+    expect(
+      [...container.querySelectorAll('[role="group"]')].filter(
+        (group) => !group.closest("header"),
+      ),
+    ).toEqual([]);
     const pictures = [detail.before, detail.secondary, detail].flatMap(
       (frame) => (frame ? [frame.screenshot] : []),
     );

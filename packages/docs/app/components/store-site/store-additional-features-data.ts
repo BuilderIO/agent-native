@@ -1157,7 +1157,7 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
       {
         feature: "Spoken-word search",
         status: "partial",
-        note: "Search works on existing approved transcripts. Creating a transcript from a recording requires the desktop app.",
+        note: "Search works on existing approved transcripts. Creating a transcript from a recording requires NoteCraft’s own desktop app.",
         url: "https://github.com/AlienTechSoftware/notecraft/blob/f3b267d4c2e13ea82058001ad140839b9d851b0e/crates/ui-egui/src/app.rs#L13946-L13955",
         originalUrl:
           "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/search-notes-in-onenote",

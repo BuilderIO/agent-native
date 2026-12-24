@@ -18,11 +18,6 @@ export const superhuman: OriginalGuide = {
       "https://mimestream.com/",
       "for a fast Gmail app made for the Mac",
     ],
-    [
-      "Thunderbird",
-      "https://www.thunderbird.net/",
-      "for free desktop mail with a combined inbox",
-    ],
   ],
   guideLink: "See free Superhuman alternatives",
   studies: [],

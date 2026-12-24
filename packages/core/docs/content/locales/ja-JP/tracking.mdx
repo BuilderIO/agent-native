@@ -80,12 +80,12 @@ track(
 
 環境変数を設定すると、サーバーの起動時にプロバイダーが自動登録されます。コードの変更は必要ありません。
 
-| プロバイダ     | 環境変数                                                                                       |
-| -------------- | ---------------------------------------------------------------------------------------------- |
-| ポストホッグ   | `POSTHOG_API_KEY` (必須)、`POSTHOG_HOST` (オプション、デフォルトは `https://us.i.posthog.com`) |
-| ミックスパネル | `MIXPANEL_TOKEN`                                                                               |
-| 振幅           | `AMPLITUDE_API_KEY`                                                                            |
-| Webhook        | `TRACKING_WEBHOOK_URL` (必須)、`TRACKING_WEBHOOK_AUTH` (オプションの `Authorization` ヘッダー) |
+| プロバイダ | 環境変数                                                                                       |
+| ---------- | ---------------------------------------------------------------------------------------------- |
+| PostHog    | `POSTHOG_API_KEY` (必須)、`POSTHOG_HOST` (オプション、デフォルトは `https://us.i.posthog.com`) |
+| Mixpanel   | `MIXPANEL_TOKEN`                                                                               |
+| Amplitude  | `AMPLITUDE_API_KEY`                                                                            |
+| Webhook    | `TRACKING_WEBHOOK_URL` (必須)、`TRACKING_WEBHOOK_AUTH` (オプションの `Authorization` ヘッダー) |
 
 複数のプロバイダーを同時にアクティブにすることができます。すべての出来事は彼ら全員に行きます。
 

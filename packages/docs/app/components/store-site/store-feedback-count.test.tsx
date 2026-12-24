@@ -118,11 +118,16 @@ it("shows the column, cell and reason on a page where no app has a letter", () =
   const item = reports(true, [12, 2, 6]);
   const { container } = render(<GradeTable products={[product(item)]} />);
   expect(container.textContent).toContain("User feedback");
-  expect(container.textContent).toContain("12 of 20 positive");
-  // A count isn’t a grade, so it has no letter and no color.
-  const cell = [...container.querySelectorAll("td")].find((td) =>
-    td.textContent.includes("of 20"),
+  // oracle-change: The count is under the table, and the cell says only that there’s no grade.
+  expect(container.querySelector("details")?.textContent).toContain(
+    "User feedback: 12 of 20 positive.",
   );
+  expect(container.querySelector("table")?.textContent).not.toContain("of 20");
+  // It isn’t a grade, so it has no letter and no color.
+  const cell = [...container.querySelectorAll("td")].find((td) =>
+    td.textContent.includes("Too few reports"),
+  );
+  expect(cell).toBeDefined();
   expect(cell?.querySelector("strong")).toBeNull();
   expect(cell?.innerHTML).not.toMatch(/emerald|amber|rose/);
   cleanup();

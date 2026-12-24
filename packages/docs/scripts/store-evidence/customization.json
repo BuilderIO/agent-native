@@ -284,6 +284,11 @@
     "note": "Modify the raw processing code to change how exposure and shadow adjustments affect photos.",
     "url": "https://github.com/storytold/lightcraft"
   },
+  "LilyPond and Frescobaldi": {
+    "level": "source",
+    "note": "The code of both is public, so you can change it and build your own copy. LilyPond can also be extended with small scripts.",
+    "url": "https://github.com/lilypond/lilypond/blob/v2.26.0/README.md"
+  },
   "Loom": {
     "level": "extensions",
     "note": "Connect Loom’s recording SDK to a button on your website so visitors can record without leaving the page.",
@@ -363,6 +368,11 @@
     "level": "source",
     "note": "Modify the desktop editor’s source to change how it lays out musical notation.",
     "url": "https://github.com/musescore/MuseScore"
+  },
+  "Nextcloud": {
+    "level": "source",
+    "note": "Change the open-source server or desktop code, or add apps from the Nextcloud app store.",
+    "url": "https://github.com/nextcloud/server"
   },
   "NoteCraft": {
     "level": "source",
@@ -448,6 +458,11 @@
     "level": "source",
     "note": "Edit the file manager’s source to customize folder navigation or file previews.",
     "url": "https://github.com/gelenmedya/rustyfiles"
+  },
+  "Scribus": {
+    "level": "source",
+    "note": "Scribus’s code is public under the GPL, so you can change it and build your own copy. It also has Python scripting.",
+    "url": "https://github.com/scribusproject/scribus/tree/ee8a92217bca87f25f70949d93923df0b59c0365"
   },
   "Shotcut": {
     "level": "source",
@@ -653,5 +668,30 @@
     "level": "source",
     "note": "Concat’s code is public, so you can change it and build your own copy.",
     "url": "https://github.com/jub0t/Concat"
+  },
+  "DbGate": {
+    "level": "source",
+    "note": "Install DbGate plug-ins for more database drivers and file formats, or modify the GPL-3.0 source.",
+    "url": "https://github.com/dbgate/dbgate/blob/v7.4.0/README.md"
+  },
+  "ChartDB": {
+    "level": "source",
+    "note": "ChartDB’s code is public, so you can change it and run your own copy.",
+    "url": "https://github.com/chartdb/chartdb"
+  },
+  "darktable": {
+    "level": "source",
+    "note": "darktable’s code is public, so you can change it and build your own copy. You can also add small tools with scripts.",
+    "url": "https://github.com/darktable-org/darktable"
+  },
+  "Umami": {
+    "level": "source",
+    "note": "Umami’s code is public, so you can change it and run your own copy.",
+    "url": "https://github.com/umami-software/umami"
+  },
+  "Thunderbird": {
+    "level": "source",
+    "note": "Thunderbird’s code is public, so you can change it and build your own copy. Add-ons can add features without that.",
+    "url": "https://github.com/thunderbird/thunderbird-desktop"
   }
 }

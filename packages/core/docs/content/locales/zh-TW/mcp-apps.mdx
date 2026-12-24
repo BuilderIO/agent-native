@@ -151,7 +151,7 @@ MCP 伺服器通告擴充功能 `io.modelcontextprotocol/ui`，將 `_meta.ui.res
 
 `embedApp()` 在資源 CSP 中包含 MCP 請求來源，以便啟動程式可以取得並在明確請求時建置已簽名的第一方應用程式路由。 Dispatch 將授予的應用程式的確切來源新增到其 `open_app` 資源中，以便單一 Dispatch 連線器可以行內郵件、行事曆、幻燈片和其他內容，而無需允許每個 HTTPS 來源。僅為真正嵌入第三方播放器或載入第三方資源的自訂 MCP 應用傳遞額外的框架或資源域。
 
-在這些 `embedApp()` 路由中，`sendToAgentChat()` 是嵌入感知的。自動提交的提示會以 `ui/update-model-context` 加 `ui/message` 的形式中繼到 MCP 主機，因此嵌入式應用程式中的按鈕可以有意從所選應用程式狀態繼續 Claude/ChatGPT 對話。隱藏脈絡作為模型脈絡傳送；可見的使用者轉向僅保留應用程式的提示，這避免了圍繞內部應用程式狀態檔案路徑的可怕的主機同意。 `submit: false` 保留本機預填充/審核行為。
+在這些 `embedApp()` 路由中，`sendToAgentChat()` 是嵌入感知的。自動提交的提示會以 `ui/update-model-context` 加 `ui/message` 的形式中繼到 MCP 主機，因此嵌入式應用程式中的按鈕可以有意從所選應用程式狀態繼續 Claude/ChatGPT 對話。隱藏脈絡作為模型脈絡傳送；可見的使用者回合僅保留應用程式的提示，這避免了圍繞內部應用程式狀態檔案路徑的可怕的主機同意。 `submit: false` 保留本機預填充/審核行為。
 
 ### 無需登入的檢視 {#result-views}
 

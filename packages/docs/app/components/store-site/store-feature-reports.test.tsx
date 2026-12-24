@@ -179,7 +179,8 @@ it.each(products.filter((name) => totalFor(name) < 20))(
     expect(within(card).queryByRole("img")).toBeNull();
     expect(
       // oracle-change: Below 20 reports we show neither a total nor a bar.
-      within(card).getByText("Still collecting reports"),
+      // oracle-change: The card now says how many reports a grade needs.
+      within(card).getByText("A grade needs 40 reports."),
     ).toBeTruthy();
   },
 );
@@ -533,7 +534,8 @@ it("lists the apps in the section menu and marks the one being read", async () =
   }
 });
 
-it("shows an unfinished score in the section menu without a letter", async () => {
+// oracle-change: An unfinished score has its letter here too.
+it("shows an unfinished score in the section menu like any other", async () => {
   const { SectionNav } = await import("./store-guide-parts");
   const view = render(
     <SectionNav
@@ -550,7 +552,7 @@ it("shows an unfinished score in the section menu without a letter", async () =>
     />,
   );
   expect(view.container.querySelector("[popover] a")?.textContent).toBe(
-    "Kdenlive84 so far",
+    "KdenliveB84",
   );
 });
 
@@ -789,13 +791,14 @@ it.each(["lightroom", "illustrator", "tldraw"])(
     const { ComparisonQuestions } =
       await import("./store-comparison-questions");
     const view = render(<ComparisonQuestions slug={slug} />);
-    // oracle-change: Each of these guides has five sourced questions.
-    expect(view.container.querySelectorAll("details")).toHaveLength(5);
+    // oracle-change: Each of these guides has at least five sourced questions, and a new app can add one.
+    const total = view.container.querySelectorAll("details").length;
+    expect(total).toBeGreaterThanOrEqual(5);
     // Two columns, so an open answer only moves the questions under it.
     const columns = [
       ...view.container.querySelectorAll("#questions > div > div"),
     ].map((column) => column.querySelectorAll("details").length);
-    expect(columns).toEqual([3, 2]);
+    expect(columns).toEqual([Math.ceil(total / 2), Math.floor(total / 2)]);
     expect(view.container.querySelector("details[open]")).toBeNull();
   },
 );

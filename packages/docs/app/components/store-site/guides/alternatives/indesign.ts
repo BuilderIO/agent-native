@@ -1,11 +1,12 @@
+import { clipSlide } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const indesignAlternatives: AlternativesGuide = {
   slug: "indesign",
-  lead: "Your menu needs a new price, but your InDesign subscription has expired. **Can you open the old layout in DesignCraft for free and still send it to the printer?**",
+  lead: "Your menu needs a new price, but your InDesign subscription has expired. **Scribus** and **DesignCraft** are both free. Which one can open your old layout, and can either still send the job to the printer?",
   overview:
-    "**DesignCraft suits a menu or newsletter you finish yourself.** It can open InDesign files, but a heading can disappear if the original font is missing. Keep InDesign if a client needs an editable .indd file back.",
+    "**Scribus suits new print work.** Its makers recommend the stable version for almost all production work, while DesignCraft’s makers still call theirs pre-alpha. Scribus can’t open .indd files. **DesignCraft suits a menu or newsletter you already made.** It can open InDesign files, but a heading can disappear if the original font is missing. Keep InDesign if a client needs an editable .indd file back.",
   original: {
     intro:
       "The professional standard for books, magazines, catalogs and anything else with many pages going to print.",
@@ -88,18 +89,98 @@ export const indesignAlternatives: AlternativesGuide = {
     },
   },
   apps: {
+    scribus: {
+      intro:
+        "Scribus is a free, open-source page layout program for Mac, Windows and Linux with more than twenty years of print work behind it.",
+      slides: [
+        {
+          src: "/store-preview/guides/indesign/page-scribus.webp",
+          alt: "A two-page newsletter called The Heath Post in Scribus, with photos of heather and an owl, arrows between the text frames, and lists of page objects and text styles on the right",
+          caption:
+            "The arrows show how a story runs from frame to frame in Scribus. This is version 1.6.3, not the newest.",
+          credit: {
+            text: "Eagle owl: indygnome, CC BY 2.0. Heath: Kees, CC0",
+            href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
+            license: "https://creativecommons.org/licenses/by/2.0/",
+          },
+        },
+      ],
+      review: {
+        intro:
+          "Scribus gives you pages, frames and styles in a traditional desktop window. Its makers recommend the stable version for almost all production work. **We’ve only made the newsletter in the picture with it. The rest comes from its makers’ manual and feature list.**",
+        good: [
+          "**It’s free, and so is its code.** Its files are plain text too, so your layouts aren’t locked in.",
+          "**It’s built for the printer.** Its makers list the three common PDF types for printers (PDF/X-1a, PDF/X-3 and PDF/X-4) and a check for problems before you export. Collect for Output gathers the layout, linked pictures and fonts in one folder.",
+          "**The everyday layout tools are there.** Its feature list has pages you design once and reuse, text styles, tables with merged cells, text that flows from frame to frame and a table of contents.",
+        ],
+        bad: [
+          "**It can’t open your .indd files.** Export IDML from InDesign first. Its makers call their IDML import basic, so check every page.",
+          "**It can’t save a layout for InDesign.** It has its own .sla format and can’t save IDML either. If a client needs an editable InDesign file back, don’t switch for that job.",
+          "**Sharing means sending files.** Its feature list has no review links or online teamwork. Send a PDF for comments.",
+        ],
+        questions: [
+          {
+            q: "Can Scribus open my InDesign files?",
+            a: "Not .indd files. In InDesign, export the layout as IDML, open that in Scribus, and compare it with a PDF from InDesign before you change anything.",
+            sources: [
+              [
+                "Scribus’s manual on InDesign files",
+                "https://github.com/scribusproject/scribus/blob/ee8a92217bca87f25f70949d93923df0b59c0365/doc/en/readme.html",
+              ],
+            ],
+          },
+          {
+            q: "Is Scribus ready for paid print work?",
+            a: "Its makers recommend the stable version for almost all production work. Ask your printer which kind of PDF/X they take, and check a printed proof.",
+            sources: [
+              ["Scribus’s download page", "https://www.scribus.net/downloads/"],
+              [
+                "Scribus’s Collect for Output manual",
+                "https://github.com/scribusproject/scribus/blob/ee8a92217bca87f25f70949d93923df0b59c0365/doc/en/collect4output.html",
+              ],
+              [
+                "Scribus’s 1.6.x data sheet",
+                "https://github.com/scribusproject/scribus/blob/ee8a92217bca87f25f70949d93923df0b59c0365/doc/en/specs.html",
+              ],
+            ],
+          },
+          {
+            q: "Does Scribus cost anything, or need an account?",
+            a: "No. It’s free and works with files on your own computer. When we made our newsletter, it didn’t ask for an account.",
+            sources: [
+              [
+                "Scribus’s license file",
+                "https://github.com/scribusproject/scribus/blob/ee8a92217bca87f25f70949d93923df0b59c0365/COPYING",
+              ],
+            ],
+          },
+          {
+            q: "Can Scribus make an ebook?",
+            a: "Not an EPUB. Its export list has PDF, PostScript and XPS. Use a separate app for the ebook.",
+            sources: [
+              [
+                "Scribus’s 1.6.x data sheet",
+                "https://github.com/scribusproject/scribus/blob/ee8a92217bca87f25f70949d93923df0b59c0365/doc/en/specs.html",
+              ],
+            ],
+          },
+        ],
+      },
+    },
     designcraft: {
       intro:
         "A free page layout app for Mac, Windows, Linux and the browser that follows InDesign closely.",
       slides: [
-        {
-          src: "/store-preview/guides/designcraft/coastal-light.png",
-          width: 1440,
-          height: 900,
-          alt: "A lighthouse photo on the left page of Coastal light and two columns of text on the right, with one text frame selected in DesignCraft",
+        clipSlide({
+          src: "/store-preview/guides/indesign/designcraft-sun-clip.mp4?v=b4ad0f01fe",
+          poster:
+            "/store-preview/guides/indesign/designcraft-sun-clip.webp?v=8acbd43e7b",
+          width: 1280,
+          height: 800,
+          alt: "DesignCraft with a magazine spread called First light, a Japanese print of Mount Fuji. The pointer drags a red sun up from behind the mountain and back down.",
           caption:
-            "Our sample spread in DesignCraft 0.22.0 on the web. The type settings for the column under “The tower” appear on the right.",
-        },
+            "Drag the sun up from behind the mountain in DesignCraft 0.22.0 on the web.",
+        }),
       ],
       review: {
         intro:
@@ -173,6 +254,15 @@ export const indesignAlternatives: AlternativesGuide = {
       },
     },
   },
+  outside: [
+    {
+      id: "scribus",
+      name: "Scribus",
+      icon: "scribus.png",
+      href: "https://www.scribus.net/",
+      action: "Visit Scribus",
+    },
+  ],
   compatibility: {
     heading: "Will your InDesign files open?",
     body: "**5 of 16 layouts passed.** Of the eleven that failed, three shifted colors, two lost front pages, two broke lines differently, one moved a frame or picture, one brought italic words back upright, one lost the space between paragraphs, and one crashed InDesign both times we opened the file DesignCraft saved.\n\nInDesign had opened its own exchange copy of that last layout normally just before the second crash. We couldn’t compare the pages.\n\nIn the three layouts where colors shifted, the color values in the files did not change, but the returned files are missing their color profile. We didn’t test whether that causes the shift.\n\nFour of the five layouts that passed come from the same project. None of the five layouts that passed had linked pictures, and all nine judged layouts with linked pictures failed, not always because of the pictures.\n\nLinked pictures show as missing at first. Choose their folder once in the Links panel to bring them back. They’re then saved inside the file instead of linked to your picture files. EPS pictures stayed missing in our test.\n\nWe tested DesignCraft 0.22.0, the web edition Get installs. The desktop app is not part of this count.\n\nOf the 20 layouts in the set, 16 are in the count. Three are not judged because InDesign’s own reference copy leaves out over half of a page or over half of the text, and we left one out before the test because we may not take pictures of it.\n\n**Keep a PDF from InDesign beside the layout.** When we used DesignCraft’s command-line tool to open a flyer without its fonts, text no longer fit in 24 places. A leaflet lost three headings. Install the original fonts before you open the file.\n\n**Check the end of each text frame.** If the last few words are missing, enlarge the frame or shorten the text before exporting a PDF.\n\n**Endnotes disappear.** DesignCraft’s importer skips them in .indd and IDML files without warning. Keep work that depends on endnotes in InDesign.\n\n**DesignCraft can’t save .indd.** To send an editable layout back, export IDML and ask your colleague to check it in InDesign before you commit to the job.",

@@ -31,6 +31,7 @@ import figcraftStressTestText from "../../../mods/figcraft/figcraft-stress-test-
 import figcraftSwatchPinning from "../../../mods/figcraft/figcraft-swatch-pinning/mod.json" with { type: "json" };
 import filmcraftCopyChapters from "../../../mods/filmcraft/filmcraft-copy-chapters/mod.json" with { type: "json" };
 import filmcraftZoomClicks from "../../../mods/filmcraft/filmcraft-zoom-clicks/mod.json" with { type: "json" };
+import ghosttyTagAgent from "../../../mods/ghostty/ghostty-tag-agent/mod.json" with { type: "json" };
 import gridcraftCompareSheets from "../../../mods/gridcraft/gridcraft-compare-sheets/mod.json" with { type: "json" };
 import gridcraftUnpivotColumns from "../../../mods/gridcraft/gridcraft-unpivot-columns/mod.json" with { type: "json" };
 import hyperframesCopyChapters from "../../../mods/hyperframes/hyperframes-copy-chapters/mod.json" with { type: "json" };
@@ -113,6 +114,7 @@ import univerSplitRows from "../../../mods/univer/univer-split-rows/mod.json" wi
 import univerUnpivotColumns from "../../../mods/univer/univer-unpivot-columns/mod.json" with { type: "json" };
 import vectorcraftCompareGaps from "../../../mods/vectorcraft/vectorcraft-compare-gaps/mod.json" with { type: "json" };
 import vectorcraftFlagFractionalEdges from "../../../mods/vectorcraft/vectorcraft-flag-fractional-edges/mod.json" with { type: "json" };
+import vscodeAgentWorkbench from "../../../mods/vscode/vscode-agent-workbench/mod.json" with { type: "json" };
 import vscodeCanvas from "../../../mods/vscode/vscode-canvas/mod.json" with { type: "json" };
 import vscodeLiveComponent from "../../../mods/vscode/vscode-live-component/mod.json" with { type: "json" };
 import wordcraftCheckAcronyms from "../../../mods/wordcraft/wordcraft-check-acronyms/mod.json" with { type: "json" };
@@ -120,6 +122,14 @@ import wordcraftFindRepeats from "../../../mods/wordcraft/wordcraft-find-repeats
 
 // The installed identity remains SHA-256(base + patch) for T3 and SHA-256(patch) for editors.
 export const sourcePackages = {
+  "ghostty-tag-agent": {
+    manifest: ghosttyTagAgent,
+    patchId: "baf53ede01434592c859e251c59b18e065313e3cff10930097e3c565f5388baf",
+  },
+  "vscode-agent-workbench": {
+    manifest: vscodeAgentWorkbench,
+    patchId: "68cbad176d0675f9b3d8430eca798a484c39e05f08d6469d61a0e1f7dbff9658",
+  },
   "vscode-canvas": {
     manifest: vscodeCanvas,
     patchId: "aebcdefdc82df5db44e7402f9f51a46afcf865e7949ea1877db6a2a525a08ad5",
@@ -362,7 +372,10 @@ export const sourcePackages = {
   },
   "figcraft-explode-layers": {
     manifest: figcraftExplodeLayers,
-    patchId: "b3ab3d1f67b85da63e7c78400423de361c9b6c6c9e89d55d7f68e9e443b89195",
+    patchId: "cc1b34878972090434a999fa88304bc94316cf8502a6aedf788ce04767f24915",
+    previousPatchIds: [
+      "b3ab3d1f67b85da63e7c78400423de361c9b6c6c9e89d55d7f68e9e443b89195",
+    ],
   },
   "photocraft-history": {
     manifest: photocraftHistory,
@@ -523,15 +536,24 @@ export const sourcePackages = {
   },
   "lightcraft-focus-peaking": {
     manifest: lightcraftFocusPeaking,
-    patchId: "5490a578300b71b280a6384ccfc5a199dbd8b10ca4131952bedbe45cc6241b7e",
+    patchId: "25c4b68285ae700af86ebee9c923cee50ba77e74fbf9b5041996dec647053359",
+    previousPatchIds: [
+      "5490a578300b71b280a6384ccfc5a199dbd8b10ca4131952bedbe45cc6241b7e",
+    ],
   },
   "lightcraft-blink-compare": {
     manifest: lightcraftBlinkCompare,
-    patchId: "6c59f6b81c89948ec8aef6a83b0b8e6f4ad43c13f15d2cd37a57c2f3498c927c",
+    patchId: "8468ede18f8fffe7d7dfc4d05112c5932576c48a32ebf8a01d9b084cb16eb0ef",
+    previousPatchIds: [
+      "6c59f6b81c89948ec8aef6a83b0b8e6f4ad43c13f15d2cd37a57c2f3498c927c",
+    ],
   },
   "lightcraft-darkroom": {
     manifest: lightcraftDarkroom,
-    patchId: "ec62da5ec94d18179fc66c7dc495918126063efd34a1d63fb6e74eaa77189223",
+    patchId: "e17c116190e321a257ec9eda1aaa97d510ecf1ce4e1ac3f8e57603ad1014da5c",
+    previousPatchIds: [
+      "ec62da5ec94d18179fc66c7dc495918126063efd34a1d63fb6e74eaa77189223",
+    ],
   },
   "solidcraft-check-bed-fit": {
     manifest: solidcraftCheckBedFit,
@@ -630,7 +652,10 @@ export const sourcePackages = {
   },
   "excalidraw-dark": {
     manifest: excalidrawDark,
-    patchId: "cf3d62a9ebd63572aa89f46911ba4369303957108a446e9b73776e65179ecd86",
+    patchId: "b41138a4398e7904fe046198081206ef8bf283778857c623873f660c69b6bc05",
+    previousPatchIds: [
+      "cf3d62a9ebd63572aa89f46911ba4369303957108a446e9b73776e65179ecd86",
+    ],
   },
   "excalidraw-slides": {
     manifest: excalidrawSlides,

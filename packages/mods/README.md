@@ -40,22 +40,35 @@ PhotoCraft needs Rust and Cargo to build from source. The CLI waits for the buil
 
 To undo the last change, use `npx an-mod rollback --repo <clone>` for a custom path or `npx an-mod rollback --repo t3` for a managed T3 Code install.
 
-### Install Canvas or Live Component for VS Code on macOS
+### Tag your agent in Ghostty on macOS
+
+On an Apple silicon Mac with Xcode 26 or later, Zig 0.17.0 and gettext, run:
+
+```sh
+npx an-mod@latest ghostty ghostty-tag-agent
+```
+
+The CLI builds **Ghostty Tag** as a separate app with its own settings. At an empty prompt, type `@claude fix this` or `@codex fix this` with a signed-in CLI. Press ⌘R to follow up. [Setup steps and what gets shared](../../mods/ghostty/ghostty-tag-agent/README.md). Reopen it with `npx an-mod@latest open ghostty`.
+
+### Install Agent Workbench, Canvas or Live Component for VS Code on macOS
 
 The first build takes about 5 minutes. Each command fetches the pinned Code - OSS source, applies the selected mod and runs the build scripts. Add `--plan` to inspect the package first.
 
 ```sh
-npx an-mod vscode vscode-canvas
-npx an-mod vscode vscode-live-component
+npx an-mod@latest vscode vscode-agent-workbench
+npx an-mod@latest vscode vscode-canvas
+npx an-mod@latest vscode vscode-live-component
 ```
+
+[Agent Workbench](../../mods/vscode/vscode-agent-workbench/README.md) puts chat beside the code in a compact dark layout. Press **Command+E** to switch between the editor and Agents windows. Turn off `workbench.agentWorkbench` to go back to VS Code's standard look.
 
 [Live Component](../../mods/vscode/vscode-live-component/README.md) renders React components inside the editor. Paste the server command printed by the installer into a terminal at the root of a trusted Vite project. Open a JSX or TSX file, run **Toggle Live Component**, then Command-drag a number to update the preview.
 
 [Canvas](../../mods/vscode/vscode-canvas/README.md) turns tabs into editable cards. Press **Control-Command-M** on Mac or **Ctrl+Alt+Space** elsewhere to open or close the map.
 
-You can also supply a trusted local package path or a GitHub package path such as `owner/repo/path@commit`. Repeat the command to reuse a completed build. For a managed install, `npx an-mod open vscode` reopens the current mod stack without fetching the package again.
+You can also supply a trusted local package path or a GitHub package path such as `owner/repo/path@commit`. Repeat the command to reuse a completed build. For a managed install, `npx an-mod@latest open vscode` reopens the current mod stack without fetching the package again.
 
-For a Store mod ID, `npx an-mod vscode <mod>` follows the listing. A desktop VS Code source mod targets `microsoft/vscode`. A code-server listing stays with `coder/code-server`. Listings that require Desktop print their Store link. Search with `--repo vscode` to see both, or narrow the results with `--repo microsoft/vscode` or `--repo code-server`.
+For a Store mod ID, `npx an-mod@latest vscode <mod>` follows the listing. A desktop VS Code source mod targets `microsoft/vscode`. A code-server listing stays with `coder/code-server`. Listings that require Desktop print their Store link. Search with `--repo vscode` to see both, or narrow the results with `--repo microsoft/vscode` or `--repo code-server`.
 
 **VS Code 1.151.1** compiles from source. Have 12 GB free. The first install takes about 5 minutes and uses about 7 GB. It uses Node 24 and the exact pnpm release in its package.json. The CLI checks PATH first and uses npm to cache missing tools. Install the Xcode Command Line Tools for native dependencies. If GitHub limits extension downloads, the editor can still build, but some debuggers may be unavailable.
 
@@ -128,6 +141,8 @@ npx an-mod add https://github.com/owner/repo/tree/main/mods/my-mod
 - `https://github.com/owner/repo/blob/<ref>/<path>/mod.json` and the matching `raw.githubusercontent.com` link name the same folder.
 - `github:owner/repo/path[@ref]` and `owner/repo/path[@ref]` are shorthand.
 
+Published Store folders such as `BuilderIO/agent-native/mods/excalidraw/excalidraw-dark` work too. Their `assets` and `previous` directories are never read or applied. Any other extra file or folder is refused by name.
+
 `info` shows the manifest, touched files with line counts, patch digest and pinned commit without changing anything. A branch or tag resolves to a commit and the lock receipt records `owner/repo/path@commit`. The same plan, apply, resolve and rollback pipeline as Store mods applies the patch. The fetch uses Git, so private repositories work with your own Git credentials. Only install mods from authors you trust and read the plan first.
 
 ### Links published by Desktop
@@ -146,7 +161,7 @@ Run `pnpm catalog` here to regenerate the index from [the public mod sources](..
 
 ## Author a package
 
-Run `init my-mod` after editing tracked files. Review `diff --base HEAD`, finish the manifest and README in `.agent-native/mods/my-mod`, and run `validate <folder>`. Version 2 packages contain exactly mod.json, README.md and changes.patch. Set an immutable base, target repository, subdirectory, intent and optional file checks in the generated fields. Checks are data such as `{"file":"src/menu.ts","includes":"Paste table"}`. Git diff omits untracked files. Use regular text additions and edits. Deletions, symlinks and changes to Git metadata are refused.
+Run `init my-mod` after editing tracked files. Review `diff --base HEAD`, finish the manifest and README in `.agent-native/mods/my-mod`, and run `validate <folder>`. `validate` and `publish` require version 2 packages with exactly mod.json, README.md and changes.patch. Set an immutable base, target repository, subdirectory, intent and optional file checks in the generated fields. Checks are data such as `{"file":"src/menu.ts","includes":"Paste table"}`. Git diff omits untracked files. Use regular text additions and edits. Deletions, symlinks and changes to Git metadata are refused.
 
 `publish <folder> --to owner/repo/path --dry-run` shows the branch, files, digest, commit message and the Git names and emails. Check the repository's visibility and review each file for private data. In a public repository anyone can see all of it.
 

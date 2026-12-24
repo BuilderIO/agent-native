@@ -53,10 +53,6 @@ const sizes = new Map<string, { width: number; height: number }>([
     { width: 2000, height: 1289 },
   ],
   [
-    "/store-preview/guides/word/report-wordcraft.webp",
-    { width: 2000, height: 1289 },
-  ],
-  [
     "/store-preview/guides/wordcraft/letter-wordcraft.webp",
     { width: 2000, height: 1289 },
   ],

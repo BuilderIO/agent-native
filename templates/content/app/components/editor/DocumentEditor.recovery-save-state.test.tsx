@@ -95,6 +95,7 @@ const fixture = vi.hoisted(() => ({
     | ((event: { source: string; key: string }) => void)
     | null,
   awareness: null as Awareness | null,
+  fromLocalCopy: false,
   editor: null as ComponentProps<typeof VisualEditor> | null,
   pickIcon: null as ((icon: string | null) => Promise<void>) | null,
   blocksCanEdit: undefined as boolean | undefined,
@@ -230,7 +231,8 @@ vi.mock("@agent-native/core/client/collab", async (importOriginal) => ({
     return {
       ydoc: fixture.awareness?.doc ?? null,
       awareness: fixture.awareness,
-      isSynced: true,
+      isSynced: !fixture.fromLocalCopy,
+      fromLocalCopy: fixture.fromLocalCopy,
       initialization: fixture.collabInitialization,
       activeUsers: [],
       requestSync: vi.fn(),
@@ -595,6 +597,7 @@ beforeEach(() => {
   fixture.compareAppState.mockReset().mockResolvedValue(true);
   fixture.onSyncEvent = null;
   fixture.recovery = null;
+  fixture.fromLocalCopy = false;
   ydoc = new Y.Doc();
   fixture.awareness = new Awareness(ydoc);
   fixture.awareness.setLocalState({ user: { email: "writer@example.test" } });
@@ -2198,6 +2201,42 @@ it("republishes a newer acknowledged save when an obsolete retry is consumed", a
   });
   expect(publish).toHaveBeenCalledOnce();
   publish.mockRestore();
+});
+
+describe("a page another tab is still saving, opened from this browser's saved copy", () => {
+  const theirs = "Saved body, typed in another tab";
+
+  async function open() {
+    const block = new Y.XmlElement("paragraph");
+    block.insert(0, [new Y.XmlText("Saved body")]);
+    ydoc.getXmlFragment("default").insert(0, [block]);
+    fixture.fromLocalCopy = true;
+    acknowledgeCurrentSaves();
+    await act(async () => renderEditor());
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+  }
+
+  async function synced() {
+    fixture.fromLocalCopy = false;
+    await act(async () => renderEditor());
+  }
+
+  it("saves nothing when it catches up with the server", async () => {
+    await open();
+    act(() => mounted(mounted(fixture.editor).onRemoteSnapshotChange)(theirs));
+    await synced();
+    await act(async () => vi.advanceTimersByTimeAsync(10_000));
+    expect(fixture.save).not.toHaveBeenCalled();
+  });
+
+  it("still saves what the editors converge on after that", async () => {
+    await open();
+    await synced();
+    act(() => mounted(mounted(fixture.editor).onRemoteSnapshotChange)(theirs));
+    await act(async () => vi.advanceTimersByTimeAsync(10_000));
+    expect(fixture.save).toHaveBeenCalledOnce();
+    expect(fixture.save.mock.calls[0]?.[0]).toMatchObject({ content: theirs });
+  });
 });
 
 describe("a retried save whose edit a peer's save already stored", () => {

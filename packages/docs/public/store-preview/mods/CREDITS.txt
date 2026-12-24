@@ -130,6 +130,14 @@ photocraft-darkroom-after.webp
 excalidraw-tidy-diagram.mp4
   Excalidraw with Tidy diagram on our own sample release diagram.
 
+excalidraw-dark.mp4
+excalidraw-dark.webp
+excalidraw-dark-result.webp
+excalidraw-dark-result-800.webp
+  Excalidraw with Fixed Dark Mode on our own drawing of a coast trip. The stills match the first frame of the clip.
+  Photo: Point Montara Lighthouse, Montara, California. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division.
+  https://www.loc.gov/item/2011630359/
+
 excalidraw-code-window.mp4
 excalidraw-code-window-result.webp
   Excalidraw with Code window on our own coast trip board. The code in the window is made up. The poster is the finished result from the clip.
@@ -162,6 +170,13 @@ openpencil-remap-fonts-result.webp
   OpenPencil with Remap fonts on our own poster. The poster is the finished result from the clip.
   Mountain image: Katsushika Hokusai, Rain Below the Mountain, early 1830s. Cleveland Museum of Art, CC0 (1940.1002). Cropped.
   https://clevelandart.org/art/1940.1002
+
+excalidraw-run-diagram.mp4
+excalidraw-run-diagram.webp
+  Excalidraw with Run diagram on our own photo upload diagram. The picture is the first frame of the clip.
+  Symbols from Excalidraw Libraries, MIT: Software Architecture by Youri Tjang and System Design Components by Rohan Pithadiya. Resized, recolored and regrouped.
+  https://github.com/excalidraw/excalidraw-libraries
+  Lettering: Nunito and Assistant, SIL Open Font License 1.1. https://github.com/googlefonts/nunito https://github.com/hafontia/Assistant
 
 openpencil-preview-breakpoints.mp4
 openpencil-preview-breakpoints-result.webp
@@ -206,6 +221,18 @@ super-productivity-focus3.mp4
 super-productivity-focus3-result.webp
   Super Productivity with Today three. The poster is the clip's first frame.
   Sample tasks made up by us.
+
+pdfcraft-find-blanks.mp4
+pdfcraft-find-blanks-result.webp
+  PdfCraft with Find blank pages on a PDF made by us. The poster is the finished result from the clip.
+  Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011630340/
+  Photo: Saguaro cactus in the Sonoran Desert near Marana, Arizona. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2018703803/
+  Photo: Horses at the Cannon Quarter Horse Ranch near Venus, Texas. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2015630916/
+  Painting: Frederic Edwin Church, Twilight in the Wilderness, 1860. Cleveland Museum of Art, CC0 (1965.233). Cropped.
+  https://clevelandart.org/art/1965.233
 
 lightcraft-blink-compare.mp4
 lightcraft-blink-compare-result.webp
@@ -354,7 +381,7 @@ selection and fictional route logs. Agent-Native’s Ghostty terminal rendered
 the shell output, including the generated task label, keybindings and saved
 fields inspected with jq. Neither example contacted an assistant.
 
-Excalidraw · Fixed Dark Mode, Highlight words, Paste table and Slides
+Excalidraw · Highlight words, Paste table and Slides
 https://github.com/excalidraw/excalidraw
 A made-up road trip with photographs from the Carol M. Highsmith Archive,
 Library of Congress, Prints and Photographs Division, no known restrictions:
@@ -387,6 +414,9 @@ Conservatory of Flowers https://www.loc.gov/item/2013630075/
 
 Graphviz, Mermaid and StackEdit pictures show our own diagrams and texts.
 
+actual-budget-check-balances.webp and actual-budget-find-repeats.webp
+Local Actual Budget build with a made-up household.
+
 jspaint-tile-preview.webp and jspaint-mirror-brush.webp
 Strawberry Thief, designed by William Morris, about 1936 print
 The Cleveland Museum of Art, 1937.696, CC0, https://clevelandart.org/art/1937.696
@@ -397,3 +427,24 @@ poster show the same fictional Riptide film festival design. The surfing
 photograph by Jess Loiterton is used under the Pexels License.
 https://www.pexels.com/photo/man-creating-waves-wile-surfi-5232570/
 https://www.pexels.com/license/
+
+VS Code · Canvas
+Three posters by us with photographs from the Carol M. Highsmith Archive,
+Library of Congress, Prints and Photographs Division, no known restrictions.
+Cropped, darkened and lettered:
+Point Montara https://www.loc.gov/item/2011630359/
+Point Arena https://www.loc.gov/item/2013632217/
+Heceta Head https://www.loc.gov/item/2011630340/
+
+VS Code · Live Component
+Recorded in My Code with the Live Component mod. The rounded corners of the
+window are filled with dark grey. The pointer jumps where the clip repeats.
+
+Ghostty · Tag your agent
+Recorded in Ghostty Tag with the Tag your agent mod and real answers from
+Claude Code. Harbor is our own small demo project. Typing runs 2.6 times faster
+and the wait for Claude 3 times faster. One frame with a drawing fault that is
+now fixed was removed. The clip fades back to its first picture. The window
+sits on a blue background that we added.
+Ghostty is by Mitchell Hashimoto and contributors, MIT License.
+https://github.com/ghostty-org/ghostty/blob/v1.4.0/LICENSE

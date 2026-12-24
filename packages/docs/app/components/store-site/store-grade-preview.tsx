@@ -33,7 +33,6 @@ import {
   notCountedText,
   gradeText,
   type GradeValue,
-  overallValue,
   pendingText,
   type RankingRows,
 } from "./store-scoring";
@@ -63,13 +62,13 @@ const copy = {
   noTimes: "{{app}} has no speed grade.",
   times: "How long each task took",
   faster: "Lower is faster.",
-  fewReports: "We’re still collecting reports. We grade once we have 40.",
+  fewReports: countReasons.few,
   held: "We’re still checking how we sorted these reports, so there’s no grade yet.",
   oneSource: "The reports we counted come from {{source}}.",
   reports: "What people say about {{app}}",
   overall: "How {{app}}’s overall grade adds up",
   weight: "{{n}}% of the grade",
-  soFar: "How {{app}}’s score adds up so far",
+  soFar: "How {{app}}’s score adds up for now",
   weightSoFar: "{{n}}% of the score",
   gone: "{{app}} is no longer available, so it has no overall score.",
   method: "How we grade",
@@ -691,7 +690,6 @@ export function gradePanels({
       range: undefined,
       note: undefined,
       count: undefined,
-      soFar: overallValue(product).soFar,
       href: "#scoring",
       go: go.Overall ?? "",
       panel: <OverallPanel product={product} grades={grades} />,
@@ -722,7 +720,6 @@ export function gradePanels({
           note,
           count,
           reason,
-          soFar: undefined,
           href: performanceHref ?? "#" + target,
           go: (target === "scoring" ? copy.method : go[label]) ?? "",
           panel: (
@@ -770,16 +767,7 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
     <div>
       <div className="flex flex-wrap gap-x-9 gap-y-4">
         {graded.map(
-          ({
-            label,
-            value,
-            standard,
-            range,
-            count,
-            soFar,
-            reason,
-            ...rest
-          }) => (
+          ({ label, value, standard, range, count, reason, ...rest }) => (
             <GradeLink
               key={label}
               name={props.product.name}
@@ -800,7 +788,6 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
                     value={value}
                     standard={Boolean(standard)}
                     range={range}
-                    soFar={soFar}
                   />
                 )}
               </span>

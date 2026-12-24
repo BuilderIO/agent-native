@@ -220,7 +220,7 @@ async function syncSelection(selection: unknown | null) {
 
 1. 读取`window.getSelection()`
 2. 将 `{ text, capturedAt }` 写入 `pending-selection-context`
-3. 聚焦客服人员聊天
+3. 聚焦代理聊天
 
 生产代理将该密钥作为立即选择上下文注入下一回合，并在其过时后忽略它。这是使“选择文本，按 Cmd+I，询问‘使其更加有力’”工作的路径，而无需用户将选择内容复制到提示中。
 
@@ -242,11 +242,11 @@ await setClientAppState(
 
 ## 查看屏幕操作 {#view-screen-action}
 
-每个模板都应该有一个 `view-screen` 操作。它读取导航和选择状态，获取相关数据，并返回用户所看到内容的快照。这是特工的眼睛。
+每个模板都应该有一个 `view-screen` 操作。它读取导航和选择状态，获取相关数据，并返回用户所看到内容的快照。这是代理的眼睛。
 
 <AnnotatedCode
   id="doc-block-1lxelj5"
-  title={"查看屏幕 — 特工的眼睛"}
+  title={"查看屏幕 — 代理的眼睛"}
   filename="actions/view-screen.ts"
   language="ts"
   code={

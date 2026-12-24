@@ -48,8 +48,7 @@ const jaJP = {
         "Markdownの表とコードブロックを編集しながらプレビューを確認しましょう。",
       "google-chrome":
         "トラッカーをブロックした状態でログインや決済画面を確認しましょう。",
-      onenote:
-        "コピーを読み込んでください。NoteCraftの編集内容はタブを閉じると失われます。",
+      onenote: "NoteCraftの編集内容はタブを閉じると失われます。",
       "google-sheets":
         "数式とフィルターを試しましょう。この版のUniverはExcelの入出力に対応していません。",
       "vs-code":
@@ -202,10 +201,10 @@ const jaJP = {
         alt: "写真アップロードの Excalidraw のフローチャートで、Receive photo の箱とその下のすべての箱が 1 つの分岐として選択されています。",
       },
       "excalidraw-dark": {
-        task: "夜に灯台めぐりのボードを見直す",
+        task: "夜に海岸旅行のボードを見直す",
         workflow:
-          "Desktop をダークテーマに切り替えて、ボードを開きます。キャンバスは黒に、文字は明るい色になり、Point Montara、Point Arena、Heceta Head の写真は自然な色のままです。メモの箱は濃い青、緑、茶色で表示されます。保存されている色は変わらず、Desktop をライトに戻すと明るいボードに戻ります。",
-        alt: "灯台めぐりのロードトリップを描いた黒い Excalidraw のボードです。番号の付いた海岸の写真 3 枚が自然な色で並び、その下に濃い青、緑、茶色のメモの箱があります。",
+          "Desktop をダークテーマに切り替えて、ボードを開きます。キャンバスは真っ黒に、文字は明るい色になり、Point Montara の写真は自然な色のままです。淡い空は深い紺色に、赤、青、緑のメモは濃い色合いになります。保存されている色は変わらず、Desktop をライトに戻すと明るいボードに戻ります。",
+        alt: "The lighthouse coast という題の黒い Excalidraw のボードです。夜の灯台の絵の横に自然な色の Point Montara の写真があり、金曜、土曜、日曜の赤、青、緑のメモが並びます。",
       },
       "excalidraw-insert-equation": {
         task: "標準偏差の式をボードに載せる",
@@ -310,6 +309,12 @@ const jaJP = {
         alt: "3枚の灯台の写真の下にあるメモで、before Friday 14 May の部分が黄色くハイライトされています。",
         link: "単語レベルのハイライトを求めた Excalidraw ユーザーの声",
       },
+      "excalidraw-run-diagram": {
+        task: "写真アップロードの流れをたどる",
+        workflow:
+          "Originals をクリックし、横に表示される再生ボタンを押します。光の点が矢印に沿って進み、Upload topic で分かれて Gallery と Photo index に届きます。Gallery に向かう矢印の先を Review までドラッグし、もう一度再生します。今度は Review に届きます。途中で止めるには Escape キーを押します。",
+        alt: "Excalidraw で写真アップロードの図が順を追って再生されます。矢印の先を Gallery から Review へドラッグすると、図が新しい経路でもう一度再生されます。",
+      },
       "excalidraw-paste-table": {
         task: "スプレッドシートのセルを表として貼り付ける",
         workflow:
@@ -342,7 +347,7 @@ const jaJP = {
       "figcraft-simulate-colorblindness": {
         task: "グラフの色が区別できるか確認する",
         workflow:
-          "View → Color vision を開いて Deuteranopia を選びます。左側の棒と右側の棒を比べます。似すぎて見える場合は、模様や直接ラベルを加えます。元の配色を確認するには Normal に戻します。",
+          "View → Color vision を開いて Deuteranopia を選びます。4つのパネルを比べます。似すぎて見える場合は、模様や直接ラベルを加えます。元の配色を確認するには Normal に戻します。",
         alt: "Deuteranopia プレビューで緑の棒が灰色に見える日別売上グラフ。",
         beforeAlt:
           "Normal モードの元の日別売上グラフ。前半は灰色、後半は緑の棒です。",
@@ -354,6 +359,17 @@ const jaJP = {
           "フレームを選んで Text → Stress test text を選びます。元のラベルの約 35% 長い一時コピーが横に現れます。2つの注文ボタンを比べて、切り取られた文字や2行目がないか確認して、余白を決めます。",
         alt: "コーヒーの注文画面と、タイトルとボタンの文字が収まらなくなった長いアクセント付きバージョン。",
         link: "言語ごとにレイアウトを確認する方法を語るデザインチーム",
+      },
+      "ghostty-tag-agent": {
+        requires:
+          "Appleシリコン搭載Mac専用です。Xcode 26（Metalツールチェーンを含む）、Zig 0.17.0、gettext、Node.js 22.18以降、3 GBの空き容量と、サインイン済みのClaude CodeまたはCodexが必要です。",
+        task: "提案されたコマンドを変更する",
+        workflow:
+          "空のプロンプトに @claude または @codex と入力して、エラーについて質問します。エージェントが説明し、プロンプトにコマンドを 1 つ入力します。変更を頼むには Command＋R を押します。Return キーを押すまで何も実行されません。",
+        beforeAlt:
+          "ターミナルに、ポート 3000 が予約済みだと表示されています。Claude がプロンプトに PORT=3001 npm run dev を入力し、その下に短い説明があります。",
+        alt: "変更を頼んだあと PORT=3002 npm run dev が実行され、サーバーがポート 3002 で待機しています。",
+        clipNote: "入力と待ち時間は早送りしています。",
       },
       "ghostty-toggle-tabs": {
         task: "最後に使ったターミナルタブに戻る",
@@ -397,6 +413,24 @@ const jaJP = {
         beforeAlt:
           "月次注文グラフの横にある Color vision メニューと、赤と緑の系列。",
         link: "デザイン作業での色覚プレビューについての議論",
+      },
+      "vscode-agent-workbench": {
+        intro:
+          "コードの横でチャットし、エージェントのセッションは専用のウィンドウで確認できます。この表示はダークテーマ向けです。ライトテーマとハイコントラストテーマでは、VS Codeの標準の表示になります。",
+        requires:
+          "Mac専用です。Xcode Command Line Tools、Node.js 22.18以降、Git、12 GBの空き容量が必要です。チャットにはご自分のエージェントが必要です。ほとんどのエージェントではサインインが必要です。既知の問題：Agentsウィンドウで進行中のチャットに権限とエージェントモードのボタンが表示されるのは、このModの表示をオフにしているときだけです。Start Overを使う前や以前のメッセージを編集する前に、作業内容をコミットしてください。VS Codeがエージェントによるファイルの変更を取り消し、その後にご自分で同じファイルに加えた変更も失われることがあります。",
+        task: "読んでいるコードについて質問する",
+        workflow:
+          "Command＋I を押してチャットを開きます。コードを選択して Command＋L を押すと、チャットに添付できます。Command＋E でエディターとAgentsウィンドウを切り替えます。表示されているのは架空のプロジェクトです。",
+        alt: "コンパクトなダーク表示のエディターで、tide-clockという架空のプロジェクトを開いています。左にファイル一覧、中央にtide.ts、右に空のチャットがあります。",
+      },
+      "vscode-canvas": {
+        requires:
+          "Mac専用です。Xcode Command Line Tools、Node.js 22.18以降、Git、12 GBの空き容量が必要です。初回のインストールには約5分かかります。",
+        task: "インポート先のファイルをたどる",
+        workflow:
+          "Control＋Command＋M を押します。線をたどってインポート先のカードでファイルを編集します。同じショートカットでタブ表示に戻ります。",
+        alt: "VS Codeで、灯台のポスター3枚とコードファイル3つが1つのキャンバスに並んでいます。index.htmlと、そこから読み込まれる2つのファイルが線で結ばれています。Heceta Headのポスターにズームインし、また元の表示に戻ります。",
       },
       "openpencil-spacing-guides": {
         task: "料金プラン全体で間隔を確認する",
@@ -521,6 +555,17 @@ const jaJP = {
         alt: "明日と来週とカスタム時刻の選択肢と Wake now アクションがある旅行記事。",
         link: "タブのスヌーズへの Zen ユーザーのアプローチ",
       },
+      "vscode-live-component": {
+        intro:
+          "Reactコンポーネントをコード行のすぐ下に表示します。数値をドラッグすると、その場で変化します。",
+        requires:
+          "Mac専用です。Xcode Command Line Tools、Node.js 22.18以降、Git、12 GBの空き容量が必要です。初回のインストールには約5分かかります。Viteを使うReactプロジェクトに対応しています。",
+        task: "JSX タグ内の値を調整する",
+        workflow:
+          "信頼できる Vite プロジェクトでコンポーネントサーバーを起動します。JSX タグにカーソルを置き、「Toggle Live Component」を選びます。Command キーを押しながら数値を左右にドラッグします。「元に戻す」1 回でドラッグ前の値に戻ります。",
+        beforeAlt: "エディター内の数値を含む JSX タグ。",
+        alt: "タグのすぐ下に描画された React コンポーネント。",
+      },
       "code-server-vertical-tabs": {
         task: "縦タブ一覧で開いているエディターを見つける",
         workflow:
@@ -567,8 +612,11 @@ const jaJP = {
       },
     },
     modNames: {
+      "excalidraw-run-diagram": "図を再生",
       "drawdb-copy-join": "JOIN をコピー",
       "drawdb-find-unindexed-keys": "インデックスのないキーを検索",
+      "actual-budget-check-balances": "残高を確認",
+      "actual-budget-find-repeats": "重複の候補を検索",
       "stackedit-paste-table": "表を貼り付け",
       "stackedit-check-anchors": "アンカーを確認",
       "mermaid-rename-node": "名前の変更をプレビュー",
@@ -593,15 +641,19 @@ const jaJP = {
       "jspaint-mirror-brush": "ミラーブラシ",
       "jspaint-tile-preview": "タイルプレビュー",
       "deckcraft-estimate-pacing": "発表時間を見積もる",
+      "vscode-canvas": "キャンバス",
       "deckcraft-flag-overflow": "はみ出しを検出",
       "wordcraft-find-repeats": "重複を検索",
       "wordcraft-check-acronyms": "略語を確認",
+      "vscode-live-component": "ライブコンポーネント",
+      "vscode-agent-workbench": "エージェント用ワークスペース",
       "designcraft-size-cover": "表紙サイズを計算",
       "designcraft-weigh-copies": "用紙の重さを計算",
       "cadcraft-total-paths": "パスの長さを集計",
       "cadcraft-group-circles": "円をグループ化",
       "filmcraft-copy-chapters": "チャプターをコピー",
       "filmcraft-zoom-clicks": "クリックを拡大",
+      "ghostty-tag-agent": "エージェントを呼び出す",
       "soundcraft-select-alternates": "1つおきに選択",
       "soundcraft-strum-chords": "コードをストラム",
       "materialcraft-find-dead-ends": "行き止まりを検索",
@@ -635,6 +687,8 @@ const jaJP = {
       "audacity-tame-sibilance": "歯擦音を抑える",
     },
     modSummaries: {
+      "excalidraw-run-diagram":
+        "再生ボタンを押すと、光の点が図の矢印に沿って進みます。",
       "mailspring-check-recipients":
         "Mailspring をインストール済みの方へ。全員への返信になっていることに気づいたら、送信前に宛先を差出人だけに変更できます。",
       "mailspring-palette":
@@ -646,6 +700,10 @@ const jaJP = {
       "drawdb-copy-join": "2 つのテーブル間の最短の SQL JOIN をコピーします。",
       "drawdb-find-unindexed-keys":
         "一致するインデックスがない外部キーを見つけます。",
+      "actual-budget-check-balances":
+        "読み込む前に、YNAB ファイルの残高と取引の合計を比べます。",
+      "actual-budget-find-repeats":
+        "口座、支払先、日付、金額が同じ取引を一覧表示します。",
       "stackedit-paste-table":
         "表計算シートのセル範囲をエディターに貼り付けて Markdown の表を作成します。",
       "stackedit-check-anchors":
@@ -694,11 +752,17 @@ const jaJP = {
         "中央のタイルを描きながら、つなぎ目のないパターンを3x3グリッドでリアルタイムに確認します。",
       "deckcraft-estimate-pacing":
         "発表者ノートを読み上げると設定時間を超えるスライドを見つけます。",
+      "vscode-canvas":
+        "開いているファイルを、インポート関係を線で結んだカード上で編集できます。",
       "deckcraft-flag-overflow":
         "自動調整後も文字が枠からはみ出しているテキストボックスに移動します。",
       "wordcraft-find-repeats": "文書内で同じ内容の段落を順に移動します。",
       "wordcraft-check-acronyms":
         "正式名称を示す前に使われている略語を見つけます。",
+      "vscode-live-component":
+        "React のコード内で数値をドラッグすると、すぐ下のコンポーネントが変化します。",
+      "vscode-agent-workbench":
+        "コードの横でチャットし、コンパクトなダーク表示のまま専用のAgentsウィンドウに切り替えられます。",
       "designcraft-size-cover":
         "無線とじの本の背幅、折り位置、表紙全体のサイズを計算します。",
       "designcraft-weigh-copies":
@@ -711,6 +775,8 @@ const jaJP = {
         "タイムラインのマーカーを YouTube のチャプターとしてプレビューし、タイムスタンプをコピーします。",
       "filmcraft-zoom-clicks":
         "記録したクリックを動画クリップ上の編集可能なズームキーフレームに変換します。",
+      "ghostty-tag-agent":
+        "ターミナルのエラーを @claude や @codex に質問し、提案されたコマンドの変更も頼めます。",
       "soundcraft-select-alternates":
         "MIDI ノートを音程ごとに 1 つおきに選択してベロシティを調整します。",
       "soundcraft-strum-chords":
@@ -904,7 +970,8 @@ const jaJP = {
       "photocraft-darkroom": "PhotoCraft で画面端まで使って編集できます。",
       "photocraft-agent-mentions":
         "写真へのコメントで Claude や Codex をメンションします。",
-      "brave-ask-my-tabs": "質問を共有する前に、出典と表現を確認します。",
+      "brave-ask-my-tabs":
+        "選んだタブを1つの質問にまとめ、共有する前に出典と表現を確認します。",
       "compositor-compare-edits":
         "メニューバーから、保存済みの2つのプロジェクトや画像を、仕切りをドラッグして比較します。",
       "helio-arpeggio-patterns":
@@ -918,7 +985,7 @@ const jaJP = {
       "squoosh-crop-freely":
         "残したい部分の周りに切り取り枠をドラッグし、切り取った画像そのもので両方のエンコーダーを比較します。",
       "squoosh-limit-size":
-        "画質スライダーを手探りで動かさずに、JPEG を 200 KB 未満に収めます。",
+        "画質スライダーを手探りで動かさずに、JPEG を 50 KB などの上限サイズに収めます。",
       "squoosh-presets":
         "Web 画像、アバター、SNS 投稿向けのレシピを選んでから画質を微調整します。",
       "zen-agent-split-view":
@@ -987,7 +1054,7 @@ const jaJP = {
       "opencode-diff-bookmarks":
         "後で見返したい diff ハンクを固定し、ワークスペース全体でレビュー済みのファイルを把握できます。",
       "zed-agent-tasks":
-        "Zed のタスクランナーから、選択したコードをファイル名と行番号付きで保存します。",
+        "選択したコードをファイル名と行番号付きで保存し、アシスタントに質問できるようにします。",
       "code-server-ask-selection":
         "選択したコードをファイル名と一緒にコピーして、チャットで質問できます。",
       "code-server-modern-workbench":
@@ -1080,7 +1147,8 @@ const jaJP = {
       "Agent-Native フレームワークなら、人とエージェントが同じツールとデータを使って一緒にアプリをカスタマイズできます。",
     download: "macOS版をダウンロード",
     apps: "アプリ",
-    intro: "無料のオープンソースアプリを探しましょう。",
+    intro:
+      "どの部分もカスタマイズできる、無料のオープンソースアプリを見つけましょう。",
     search: "アプリを検索",
     results: "検索結果",
     more: "その他のアプリ",
@@ -1138,7 +1206,7 @@ const jaJP = {
       photocraft: "写真、マスク、PSDレイヤーを編集。",
       vectorcraft: "ベクターを描いてパスを調整。",
       filmcraft: "動画を編集して色と音を調整。",
-      lightcraft: "RAW写真を現像して光と色を調整。",
+      lightcraft: "写真を現像して光と色を調整。",
       pdfcraft: "PDFの閲覧、整理、保護。",
       effectcraft: "モーショングラフィックスと映像効果を制作。",
       designcraft: "印刷用ページをレイアウト。",
@@ -1150,7 +1218,8 @@ const jaJP = {
       texturecraft: "3Dモデルにテクスチャを描画。",
       materialcraft: "3D用のプロシージャル素材を作成。",
       solidcraft: "パラメトリックな3D部品を設計。",
-      notecraft: "OneNoteを読み込み。タブを閉じると変更は失われます。",
+      notecraft:
+        "ノートを書いて、スケッチも描けます。タブを閉じると変更は失われます。",
       mailcraft: "サンプルのメール、予定、連絡先をオフラインで確認。",
       artcraft: "AIで画像と動画を生成。",
       anicraft: "2Dベクターをアニメーション化。",
@@ -1163,6 +1232,7 @@ const jaJP = {
       mermaid: "文章をフローチャートやシーケンス図に変換。",
       squoosh: "画像を圧縮して画質を比較。",
       jsoncrack: "JSONをグラフで操作。",
+      "actual-budget": "毎月の予算をパソコン上だけで管理。",
       stackedit: "プレビューしながらMarkdownを執筆。",
       svgedit: "アイコンを描いてSVGを編集。",
       jspaint: "昔ながらのドット絵を描画。",
@@ -1633,7 +1703,7 @@ const jaJP = {
       a2aHandoffs: "A2A ハンドオフ",
       humanHandoff: "人間による引き継ぎ",
       agentContext: "エージェントのコンテキスト",
-      durableResume: "耐久性のある履歴書",
+      durableResume: "永続的な再開",
       extensions: "拡張機能",
       sharingPrivacy: "共有とプライバシー",
       realTimeCollaboration: "リアルタイムのコラボレーション",
@@ -1681,7 +1751,7 @@ const jaJP = {
   common: {
     copied: "コピーされました",
     copyFailed: "コピーできませんでした",
-    copyCommand: "コピーコマンド",
+    copyCommand: "コマンドをコピー",
     copyCode: "コードをコピーする",
     tryIt: "試す",
     customizeIt: "カスタマイズ",
@@ -4156,7 +4226,7 @@ const jaJP = {
     appsBody: "デザインの下書きから写真編集、コーディング、ウェブ閲覧まで。",
     subscriptionTitle: "今のサブスクリプションをそのまま使う",
     subscriptionBody:
-      "ChatGPT のプランで Codex を、Claude のプランで Claude Code を使えます。Agent-Native は Antigravity、Muse Code、Cursor、OpenCode などにも対応しています。",
+      "ChatGPT のプランで Codex を、Claude のプランで Claude Code を使えます。Agent-Native は Antigravity、Muse Code、Grok Build、OpenCode などにも対応しています。",
     changeTitle: "エージェントに変更を頼む",
     changeBody:
       "やりたいことを自分の言葉で伝えると、エージェントがアプリを直接変更します。",

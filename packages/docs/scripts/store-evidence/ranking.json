@@ -4,6 +4,8 @@
     "brave": "google-chrome",
     "compositor": "photoshop",
     "dbeaver": "datagrip",
+    "dbgate": "datagrip",
+    "deckcraft": "powerpoint",
     "excalidraw": "tldraw",
     "filmcraft": "premiere-pro",
     "genoffice-docs": "word",
@@ -16,6 +18,7 @@
     "openslide": "pitch",
     "photocraft": "photoshop",
     "shotcut": "premiere-pro",
+    "thunderbird": "gmail",
     "univer": "google-sheets",
     "code-server": "vs-code",
     "wordcraft": "word",
@@ -89,6 +92,8 @@
     "claude-code",
     "google-chrome",
     "arc",
-    "warp"
+    "warp",
+    "datagrip",
+    "tableplus"
   ]
 }

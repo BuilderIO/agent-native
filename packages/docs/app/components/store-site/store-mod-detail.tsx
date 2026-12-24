@@ -15,6 +15,7 @@ import {
   stepsSample,
   type ModExample,
 } from "./store-mod-examples";
+import { type HostApp, hostApp, installCommand } from "./store-mod-hosts";
 import { useModCopy } from "./store-mods-copy";
 import { modIcon, modImage, modVideo, type Mod } from "./store-mods-data";
 import { StoreActions } from "./store-open";
@@ -59,6 +60,9 @@ export function ModCloseUp({
   );
 }
 
+const hostStyle =
+  "mt-1 inline-flex items-center gap-1.5 text-sm text-[var(--b-text-secondary)]";
+
 export function StoreModDetail({ mod }: { mod: Mod }) {
   const t = useT();
   const path = useStorePath();
@@ -67,12 +71,24 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
   const example = modExample(mod.id, locale);
   const sample = stepsSample(mod.id);
   const detail = modDetail(mod);
-  const app = apps.find((entry) => entry.id === mod.app);
+  const app = hostApp(mod.app);
   if (!detail || !app) return null;
 
   const name = copy.name(mod.id);
+  const listed = apps.some((entry) => entry.id === app.id);
+  const host = (
+    <>
+      <AppIcon app={app} size={18} />
+      {app.name}
+    </>
+  );
   const video = modVideo(mod);
 
+  const intro =
+    "id" in detail &&
+    (detail.intro
+      ? t(`store.modGuides.${detail.id}.intro`, { defaultValue: detail.intro })
+      : example?.intro);
   const secondary = "id" in detail ? detail.secondary : undefined;
   const singleFrame = "id" in detail && !detail.before && !secondary;
   const frames =
@@ -96,7 +112,12 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
   const sibling = sister && apps.find((entry) => entry.id === sister.app);
   return (
     <article className="flex min-w-0 flex-col gap-6">
-      <header className="flex flex-wrap items-center justify-between gap-5">
+      <header
+        className={
+          "flex flex-wrap justify-between gap-5 " +
+          (installCommand(mod) ? "items-start" : "items-center")
+        }
+      >
         <div className="flex min-w-0 items-center gap-4">
           <img
             src={modIcon(mod)}
@@ -111,13 +132,16 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
             <h1 className="m-0 text-balance text-[length:var(--b-t-heading-3)] font-medium leading-tight tracking-[-0.035em]">
               {name}
             </h1>
-            <Link
-              className="mt-1 inline-flex items-center gap-1.5 text-sm text-[var(--b-text-secondary)] underline-offset-4 hover:underline"
-              to={path(`/apps/store/${app.id}`)}
-            >
-              <AppIcon app={app} size={18} />
-              {app.name}
-            </Link>
+            {listed ? (
+              <Link
+                className={hostStyle + " underline-offset-4 hover:underline"}
+                to={path(`/apps/store/${app.id}`)}
+              >
+                {host}
+              </Link>
+            ) : (
+              <span className={hostStyle}>{host}</span>
+            )}
           </div>
         </div>
         <div className="flex min-w-0 flex-col items-start gap-2 sm:ms-auto sm:items-end">
@@ -129,8 +153,8 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
           )}
         </div>
       </header>
-      {"id" in detail && example && (
-        <p className="m-0 max-w-3xl text-lg leading-relaxed">{example.intro}</p>
+      {intro && (
+        <p className="m-0 max-w-3xl text-lg leading-relaxed">{intro}</p>
       )}
       {video && !singleFrame && !video.alone && (
         <div className="mx-auto w-full max-w-4xl rounded-xl">
@@ -139,6 +163,13 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
             poster={modImage(mod) ?? detail.screenshot}
             alt={name}
           />
+          {"id" in detail && detail.clipNote && (
+            <p className="m-0 mt-2 text-sm text-[var(--b-text-secondary)]">
+              {t(`store.modGuides.${detail.id}.clipNote`, {
+                defaultValue: detail.clipNote,
+              })}
+            </p>
+          )}
         </div>
       )}
       {"id" in detail ? (
@@ -173,6 +204,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
                           defaultValue: detail.alt,
                         })}
                       />
+                      <ClipCredit src={detail.screenshot} className="mt-2" />
                     </div>
                   );
                 const frame = before
@@ -206,7 +238,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
             </ModGallery>
           )}
           <section className="mt-2 flex min-w-0 max-w-3xl flex-col items-start gap-3">
-            <h2 className="m-0 text-balance text-2xl font-medium leading-tight">
+            <h2 className="m-0 text-balance text-2xl font-medium leading-tight [&:lang(ja)]:[word-break:auto-phrase]">
               {t(`store.modGuides.${detail.id}.task`, {
                 defaultValue: detail.task,
               })}
@@ -256,7 +288,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
         </>
       ) : (
         <>
-          <h2 className="m-0 max-w-prose text-balance text-2xl font-medium leading-tight">
+          <h2 className="m-0 max-w-prose text-balance text-2xl font-medium leading-tight [&:lang(ja)]:[word-break:auto-phrase]">
             {copy.summary(mod.id)}
           </h2>
           <ModComparison key={mod.id} detail={detail} name={name} app={app} />
@@ -427,7 +459,7 @@ function ModComparison({
 }: {
   detail: ModComparisonDetail;
   name: string;
-  app: (typeof apps)[number];
+  app: HostApp;
 }) {
   const t = useT();
   return (

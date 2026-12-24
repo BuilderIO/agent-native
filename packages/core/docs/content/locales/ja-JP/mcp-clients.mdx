@@ -1,6 +1,6 @@
 ---
 title: "MCP クライアント"
-description: "エージェント ネイティブ アプリをローカル MCP サーバー (クロードインクローム、ファイルシステム、プレイライトなど) に接続して、エージェントがツールを入手できるようにします。"
+description: "エージェント ネイティブ アプリをローカル MCP サーバー (claude-in-chrome、ファイルシステム、Playwright など) に接続して、エージェントがツールを入手できるようにします。"
 ---
 
 # MCP クライアント
@@ -110,7 +110,7 @@ description: "エージェント ネイティブ アプリをローカル MCP �
 | 能力                      | サーバー ID       | コマンド                                                                |
 | ------------------------- | ----------------- | ----------------------------------------------------------------------- |
 | Chrome デベロッパーツール | `chrome-devtools` | `npx -y chrome-devtools-mcp@latest --autoConnect --no-usage-statistics` |
-| 劇作家ブラウザ            | `playwright`      | `npx -y @playwright/mcp@latest`                                         |
+| Playwright ブラウザ       | `playwright`      | `npx -y @playwright/mcp@latest`                                         |
 | コンピュータの使用        | `computer-use`    | `npx -y computer-use-mcp@latest`                                        |
 
 スコープ内で一度に有効にできるブラウザ機能は 1 つだけです。 Chrome DevTools を有効にすると、同じユーザーまたは組織の Playwright が無効になり、Playwright を有効にすると Chrome DevTools が無効になります。

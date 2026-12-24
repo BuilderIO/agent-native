@@ -33,6 +33,17 @@
 - An invalid Clips library response shows an error instead of an empty
   library.
 
+## 0.1.238
+
+### Patch Changes
+
+- Updated dependencies [0ee32f2]
+- Updated dependencies [fef2dd5]
+- Updated dependencies
+- Updated dependencies [d7e95a7]
+  - @agent-native/core@0.246.2
+  - @agent-native/agentkit@0.246.2
+
 ## 0.1.237
 
 ### Patch Changes
@@ -3008,54 +3019,5 @@
 - Updated dependencies [865cac6]
 - Updated dependencies [1cab0d0]
   - @agent-native/core@0.184.0
-
-## 0.1.139
-
-### Patch Changes
-
-- Updated dependencies [8896610]
-- Updated dependencies [7123aff]
-- Updated dependencies [93d3a58]
-- Updated dependencies [5773315]
-- Updated dependencies [d956241]
-- Updated dependencies [3aff346]
-- Updated dependencies [e89db81]
-- Updated dependencies [58ab3d6]
-- Updated dependencies [03a95c4]
-- Updated dependencies [183547e]
-- Updated dependencies [1c19d3b]
-- Updated dependencies [3e27c13]
-- Updated dependencies [8057255]
-- Updated dependencies [6fbbdc3]
-- Updated dependencies [8b48456]
-- Updated dependencies [2655b30]
-- Updated dependencies [6c59bb1]
-- Updated dependencies [1aaaa25]
-- Updated dependencies [aae373c]
-- Updated dependencies [01f4ecb]
-- Updated dependencies [4167cef]
-- Updated dependencies [49172c7]
-- Updated dependencies
-- Updated dependencies [2655b30]
-- Updated dependencies [694d6b4]
-- Updated dependencies [5adca82]
-- Updated dependencies [301be50]
-- Updated dependencies [85c432a]
-- Updated dependencies [f8969ca]
-- Updated dependencies [a1e550b]
-- Updated dependencies [9aa4fec]
-- Updated dependencies [15ec2fb]
-- Updated dependencies [49172c7]
-- Updated dependencies [a40f522]
-- Updated dependencies [93d3a58]
-- Updated dependencies [1f4c3eb]
-- Updated dependencies [f1de62e]
-- Updated dependencies [8d2276f]
-- Updated dependencies [22b54e6]
-- Updated dependencies [e0745b9]
-- Updated dependencies [62816b1]
-- Updated dependencies [80429c7]
-- Updated dependencies [412dbf5]
-  - @agent-native/core@0.183.0
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

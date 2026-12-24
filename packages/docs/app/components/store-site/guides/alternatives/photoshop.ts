@@ -4,7 +4,7 @@ import type { AlternativesGuide } from "../types";
 export const photoshopAlternatives: AlternativesGuide = {
   slug: "photoshop",
   heroNote:
-    "Get installs PhotoCraft’s web edition, while our editing examples come from the Mac app.",
+    "Get installs PhotoCraft’s web edition, while most of our editing examples come from the Mac app.",
   lead: "A Photoshop file can look right and still leave you with a headline you can’t edit. We tried **PhotoCraft** and **Compositor** to see what you can change for free and what a teammate gets back in Photoshop.",
   overview:
     "**PhotoCraft is the closer fit if you trade PSDs.** We changed a city name in the Mac app and could still edit the text in Photoshop. **Try Compositor on a recent Mac** if you make your own posters and share finished images. Keep Photoshop if you rely on plug-ins or need clean cutouts of hair and feathers.",
@@ -100,6 +100,7 @@ export const photoshopAlternatives: AlternativesGuide = {
   },
   apps: {
     photocraft: {
+      keepsWindow: true,
       intro:
         "PhotoCraft will feel familiar if you spend your day in Photoshop. Its tools, shortcuts and layer controls cover much of the same ground.",
       review: {
@@ -212,6 +213,7 @@ export const photoshopAlternatives: AlternativesGuide = {
       },
     },
     compositor: {
+      keepsWindow: true,
       intro:
         "Compositor takes a more Mac-like approach, with less to learn around the canvas. You'll need Apple silicon and macOS 26 or later.",
       review: {

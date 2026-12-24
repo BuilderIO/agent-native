@@ -14,7 +14,7 @@ description: "実際のアプリ ルート、埋め込みブリッジ、およ�
 | Claude/ChatGPT でレンダリングするインライン UI を構築する                    | **このページ** — MCP アプリ              |
 | 下位レベルの MCP サーバー参照 (認証、ツール、カスタム マウント)              | [MCP Protocol](/docs/mcp-protocol)       |
 
-MCP アプリは、互換性のあるホスト (Claude、Claude デスクトップ、ChatGPT、VS Code GitHub Copilot、Goose、Postman、MCPJam、および Cursor) がチャット内でインタラクティブな UI をレンダリングできるようにする公式 `io.modelcontextprotocol/ui` 拡張機能です。エージェント ネイティブ アプリでは、すべての MCP アプリは **実際の React ルート**であり、個別のプレーン HTML ウィジェットではありません。
+MCP アプリは、互換性のあるホスト (Claude、Claude Desktop、ChatGPT、VS Code GitHub Copilot、Goose、Postman、MCPJam、および Cursor) がチャット内でインタラクティブな UI をレンダリングできるようにする公式 `io.modelcontextprotocol/ui` 拡張機能です。エージェント ネイティブ アプリでは、すべての MCP アプリは **実際の React ルート**であり、個別のプレーン HTML ウィジェットではありません。
 
 Agent-Native アプリ独自のチャット内では、表、グラフ、入力された結果、承認アフォーダンスなどのファーストパーティ ウィジェットには [native chat renderers](/docs/native-chat-ui) を優先します。 Claude、ChatGPT、Copilot、Cursor、およびその他の互換性のあるホストの外部/クロスホスト インライン UI には MCP アプリを使用し、ユニバーサル ディープリンク フォールバックとしてアクション `link` を使用します。
 
@@ -228,7 +228,7 @@ export default function PageView() {
 
 MCP アプリの埋め込みはルートの埋め込みであり、個別のミニ製品ではありません。 `embedApp()` は、アクションの `link` ターゲットから開始され、短期間の埋め込みセッションを作成し、署名されたアプリ ルートを起動します。標準 MCP アプリ ホストは、ホストがルートを直接ハイドレートできる場合、MCP アプリ フレーム自体をナビゲートできます。
 
-<Diagram id="doc-block-16zmvo8" title={"2 つのホスト ブリッジ パス、1 つの署名済みルート"} summary={"クロードは水和ルートを移植し、直接 ui/_bridge を使用します。 ChatGPT は、window.openai 経由で制御された iframe を取得し、postMessage 経由でホスト アクションを中継します。どちらも同じ署名済みアプリ ルートを指します。"}>
+<Diagram id="doc-block-16zmvo8" title={"2 つのホスト ブリッジ パス、1 つの署名済みルート"} summary={"Claude は水和ルートを移植し、直接 ui/_bridge を使用します。 ChatGPT は、window.openai 経由で制御された iframe を取得し、postMessage 経由でホスト アクションを中継します。どちらも同じ署名済みアプリ ルートを指します。"}>
 
 ```html
 <div class="diagram-bridge">

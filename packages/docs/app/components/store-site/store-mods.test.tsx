@@ -3,11 +3,12 @@
 import { cleanup, render } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { MemoryRouter } from "react-router";
-import { afterEach, expect, it, onTestFinished, vi } from "vitest";
+import { afterEach, assert, expect, it, onTestFinished, vi } from "vitest";
 
 import { ShellSettledProvider } from "../../shell-ready";
-import { appGroups, apps } from "./store-content";
+import { appGroups } from "./store-content";
 import { hasModDetail } from "./store-mod-details";
+import { hostApp } from "./store-mod-hosts";
 import { ModsBrowser, ReviewMods, StoreMods } from "./store-mods";
 import { modName } from "./store-mods-copy";
 import {
@@ -102,8 +103,9 @@ it("shelves every mod once under its app's Store category", () => {
     );
     for (const row of rows) {
       const mod = list.find((item) => row.id === "mod-" + item.id);
-      const app = apps.find((item) => item.id === mod?.app);
-      expect(row.textContent).toContain(app?.name + " · ");
+      const app = mod && hostApp(mod.app);
+      assert(app);
+      expect(row.textContent).toContain(app.name + " · ");
     }
   }
 });

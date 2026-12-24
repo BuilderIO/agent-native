@@ -53,7 +53,7 @@ export const workspaceMods: Readonly<Record<string, readonly string[]>> = {
     "Cursor mode: Style Zed in matte Cursor Dark Midnight and Light with VS Code and Cursor keybindings.",
     "Compare syntax: See the one expression that changed inside a file full of formatting edits.",
     "Open workspace: Open a VS Code workspace file in Zed.",
-    "Ask from Zed: Save selected code with its file name and line number from Zed’s task runner.",
+    "Ask from Zed: Save selected code with its file name and line number, so you can ask an assistant about it.",
   ],
   ghostty: [
     "Suggest commands: natural-language-terminal opens AI chat for shell commands with ⌘I. ⌘K still clears the terminal.",
@@ -66,12 +66,12 @@ export const workspaceMods: Readonly<Record<string, readonly string[]>> = {
     "Ask across tabs: Choose pages and edit exactly what goes to your assistant.",
     "Site reading styles: Save a type size and contrast setting for one site.",
     "Archive idle tabs: Close duplicate and idle tabs in one pass and restore them later.",
-    "Find a past visit: Search a site within a date range from your keyboard.",
+    "Find a past visit: Search your history for one site within a date range, from the keyboard.",
     "Snooze tabs: Send a research tab away until tomorrow morning and have it reopen in its workspace.",
     "Link scrolling: Scroll two versions of a document together in split view.",
   ],
   brave: [
-    "Compare selected tabs: Check the sources and wording before sharing a question.",
+    "Compare selected tabs: Put the tabs you choose into one question, and check the sources and wording before you share it.",
   ],
   univer: [
     "Ask about selection: Ask your agent about the cells you selected. You see exactly what is shared before it is sent.",

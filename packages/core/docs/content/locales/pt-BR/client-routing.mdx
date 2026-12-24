@@ -1,11 +1,11 @@
 ---
 title: "Roteamento"
-description: "Roteamento baseado em arquivo para aplicativos nativos do agente com React Router v8: páginas, parâmetros dinâmicos e navegação."
+description: "Roteamento baseado em arquivo para aplicativos Agent-Native com React Router v8: páginas, parâmetros dinâmicos e navegação."
 ---
 
 # Roteamento
 
-Aplicativos nativos do agente usam **React Router v8** com roteamento baseado em arquivo via `flatRoutes()` de `@react-router/fs-routes`. Todo arquivo em `app/routes/` se torna uma URL. Templates usam a convenção de notação por ponto. Pontos separam segmentos de URL dentro de um único nome de arquivo.
+Aplicativos Agent-Native usam **React Router v8** com roteamento baseado em arquivo via `flatRoutes()` de `@react-router/fs-routes`. Todo arquivo em `app/routes/` se torna uma URL. Templates usam a convenção de notação por ponto. Pontos separam segmentos de URL dentro de um único nome de arquivo.
 
 Esta página cobre as rotas de cliente, as páginas renderizadas no navegador a partir de `app/routes/`. Rotas de servidor são um sistema separado: rotas de arquivo Nitro sob `server/routes/`, além dos próprios endpoints `/_agent-native/*` da estrutura. Elas vivem na página [Rotas](/docs/server-routes). Os dois não compartilham um diretório, uma convenção de nomenclatura, ou um roteador, então um arquivo em `server/routes/` nunca se torna uma página aqui e um arquivo em `app/routes/` nunca se torna um endpoint de servidor.
 

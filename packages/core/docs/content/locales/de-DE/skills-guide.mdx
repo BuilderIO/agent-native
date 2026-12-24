@@ -1,6 +1,6 @@
 ---
 title: "Skills-Anleitung"
-description: "So funktioniert skills in Agent-nativ: Framework skills, Domäne skills und Erstellen eines benutzerdefinierten skills."
+description: "So funktioniert skills in Agent-Native: Framework skills, Domäne skills und Erstellen eines benutzerdefinierten skills."
 ---
 
 # Skills-Anleitung
@@ -208,7 +208,7 @@ Ein optionales `scope`-Frontmatter-Feld steuert, für welchen Agenten ein Skill 
 | --------- | ---------------------------- | -------------------------------------------------------------------------------------------------------- |
 | `both`    | Ja (Standard)                | Skills nützlich für den In-App-Agenten. Dies ist die Standardeinstellung, wenn `scope` weggelassen wird. |
 | `runtime` | Ja                           | Skills nur für den In-App-Laufzeitagenten gedacht.                                                       |
-| `dev`     | Nein                         | Skills ist nur für den Kodierungsagenten des Menschen gedacht (z. B. Claude-Code).                       |
+| `dev`     | Nein                         | Skills ist nur für den Kodierungsagenten des Menschen gedacht (z. B. Claude Code).                       |
 
 ```markdown
 ---
@@ -258,12 +258,12 @@ Boolesche Werte akzeptieren `true`/`false`, `yes`/`no`, `on`/`off` oder `1`/`0`.
 
 ### Stellen Sie Ihrem Codierungsagenten eine Nur-Entwickler-Fähigkeit zur Verfügung {#dev-only-skills}
 
-Die agentennative Laufzeit liest skills von `.agents/skills/`. Der Claude-Code liest skills unabhängig von `.claude/skills/`. So machen Sie einen Skill für Ihren Codierungsagenten verfügbar, aber vor dem Laufzeitagenten verborgen:
+Die agentennative Laufzeit liest skills von `.agents/skills/`. Claude Code liest skills unabhängig von `.claude/skills/`. So machen Sie einen Skill für Ihren Codierungsagenten verfügbar, aber vor dem Laufzeitagenten verborgen:
 
 - Markieren Sie es als `scope: dev` in `.agents/skills/<name>/SKILL.md`, damit der Laufzeitagent es nie lädt, und/oder
-- Platzieren oder spiegeln Sie den Skill unter `.claude/skills/<name>/SKILL.md`, sodass der Claude-Code ihn aufnimmt.
+- Platzieren oder spiegeln Sie den Skill unter `.claude/skills/<name>/SKILL.md`, sodass Claude Code ihn aufnimmt.
 
-Dies ersetzt den alten Trick, sich darauf zu verlassen, dass Claude-Code nur `.claude/skills` liest – `scope: dev` macht die Aufteilung zwischen Entwickler und Laufzeit zu einer erstklassigen, expliziten Wahl.
+Dies ersetzt den alten Trick, sich darauf zu verlassen, dass Claude Code nur `.claude/skills` liest – `scope: dev` macht die Aufteilung zwischen Entwickler und Laufzeit zu einer erstklassigen, expliziten Wahl.
 
 <Diagram id="doc-block-a4spsw" title={"Welcher Agent lädt welchen Skill?"} summary={"Der Bereich entscheidet, ob der In-App-Laufzeitagent einen Skill sieht. Dev-Skills sind nur für Ihren Codierungsagenten sichtbar."}>
 
@@ -439,7 +439,7 @@ Plugin-Verzeichnis mit `skills/<name>/SKILL.md` und `.mcp.json`. In Claude
 Code, Marktplatz hinzufügen, `agent-native-assets@agent-native-apps` installieren
 Laden Sie die Plugins neu und authentifizieren Sie dann den Nur-URL-Connector MCP von `/mcp`.
 
-Generierte Plugin-Manifeste sind für die automatische Aktualisierung eingerichtet: der Claude-Code
+Generierte Plugin-Manifeste sind für die automatische Aktualisierung eingerichtet: Claude Code
 Marktplatzeintragssätze `autoUpdate: true` (mit Commit-SHA-Versionierung) und
 Das Codex-Plugin `version` bettet einen Inhalts-Hash der gebündelten skills und MCP ein
 Endpunkt, sodass installierte Plugins Skill-Änderungen übernehmen, ohne sie neu zu packen. Die
@@ -471,7 +471,7 @@ npx @agent-native/core@latest skills update scaffold --project
 ```
 
 `AGENTS.md` und `.agents/skills` bleiben kanonisch. Der Update-Befehl repariert auch
-Claude-Kompatibilitätslinks (`CLAUDE.md` und `.claude/skills`), damit Claude-Code angezeigt wird
+Claude-Kompatibilitätslinks (`CLAUDE.md` und `.claude/skills`), damit Claude Code sie sieht
 die gleichen Anweisungen, ohne eine zweite Kopie zu behalten.
 
 ## Wie geht es weiter? {#whats-next}

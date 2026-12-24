@@ -17,7 +17,7 @@ import {
   withoutPictures,
 } from "./guides";
 import { guideData, sharedEntry } from "./guides/comparisons";
-import { pictureCredit } from "./guides/picture-credits";
+import { needsCredit, pictureCredit } from "./guides/picture-credits";
 import { GuideStudies } from "./guides/studies";
 import {
   alternatives,
@@ -26,6 +26,7 @@ import {
   guideApps,
   type Comparison,
 } from "./store-alternatives-data";
+import { appClip } from "./store-app-clips";
 import { AppReview } from "./store-app-review";
 import type { RankingRows } from "./store-benchmark-ranking";
 import { editorChoice } from "./store-choices";
@@ -39,6 +40,8 @@ import {
   appGroups,
   canPromote,
   groupForApp,
+  isListed,
+  isReleased,
 } from "./store-content";
 import { Customization } from "./store-customization";
 import { compositorSlides } from "./store-design-comparisons";
@@ -111,7 +114,13 @@ import {
   type OriginalScores,
 } from "./store-scoring";
 import { useStorePath } from "./store-site-flag";
-import { FeatureCard, Shelf, StoreScreenshot, rowGrid } from "./store-tiles";
+import {
+  FeatureCard,
+  rowGrid,
+  Shelf,
+  smallerCopies,
+  StoreScreenshot,
+} from "./store-tiles";
 import { comparisonTrial } from "./store-trial-data";
 import { StoreTrial } from "./store-trials";
 type Page = ReturnType<typeof comparisonPage> & {
@@ -193,7 +202,7 @@ export function GuideLinks({ list }: { list: Comparison[] }) {
         <Link key={guide.slug} className={resourceRow} to={path(guide.path)}>
           <GuideIcon guide={guide} />
           <span className="min-w-0 flex-1">
-            <span className="block text-[15px] font-semibold">
+            <span className="block text-[15px] font-semibold [&:lang(ja)]:[word-break:auto-phrase] [&:lang(ja)]:[overflow-wrap:anywhere]">
               {titleFor(guide)}
             </span>
             <span className="block text-sm text-[var(--b-text-secondary)]">
@@ -224,27 +233,32 @@ function GuideCards({
   const promos = list.map((guide) => ({ id: guide.cover.id, ...guide }));
   return (
     <div className="grid gap-5 md:grid-cols-2">
-      {themedTiles(promos).map(({ item, theme }) => (
-        <FeatureCard
-          key={item.slug}
-          name={titleFor(item)}
-          badge={<GuideIcon guide={item} />}
-          theme={theme}
-          action={t("alternatives.compare")}
-          image={item.shot.src}
-          dimensions={item.shot}
-          eager={eager}
-          summary={item.apps.map((app) => app.name).join(", ")}
-          to={path(item.path)}
-        />
-      ))}
+      {themedTiles(promos).map(({ item, theme }) => {
+        const clip = appClip(item.cover);
+        return (
+          <FeatureCard
+            key={item.slug}
+            name={titleFor(item)}
+            badge={<GuideIcon guide={item} />}
+            theme={theme}
+            action={t("alternatives.compare")}
+            image={clip?.poster ?? item.shot.src}
+            video={clip}
+            dimensions={item.shot}
+            srcSet={clip && smallerCopies(clip.poster, clip.width)}
+            eager={eager}
+            summary={item.apps.map((app) => app.name).join(", ")}
+            to={path(item.path)}
+          />
+        );
+      })}
     </div>
   );
 }
 
 // A card shows its first Store app, so a guide without one stays in the rows.
 const canFeature = ({ apps, cover }: Comparison) =>
-  apps.length > 0 && canPromote(cover.id);
+  apps.length > 0 && isListed(cover.id) && canPromote(cover.id);
 
 function Hub({ page }: { page: Page }) {
   const path = useStorePath();
@@ -691,11 +705,14 @@ function heroWindows({
 }): ComponentProps<typeof EditorWindows> {
   const { decision } = page;
   const words = page.locale === "en-US" ? alternativesGuide(slug) : undefined;
+  const loop = (app: { id: string }) =>
+    words?.apps[app.id]?.keepsWindow ? undefined : appClip(app);
   if (words && (words.outside || guideData(slug))) {
     const tour = [
       ...inPageOrder(slug, [...apps, ...(words.outside ?? [])]).map((app) => ({
         name: app.name,
         icon: appIcon(app),
+        clip: loop(app),
         slide: withoutPictures(app.id)
           ? undefined
           : (reviewFor(app.id)?.window ?? words.apps[app.id]?.slides?.[0]),
@@ -703,6 +720,7 @@ function heroWindows({
       {
         name: originalName,
         icon: brandIcon(slug),
+        clip: undefined,
         slide: originalGuide(slug)?.window ?? words.original.slides?.[0],
       },
     ];
@@ -714,7 +732,7 @@ function heroWindows({
               {
                 ...item,
                 shot: { width: 1600, height: 1000, ...slide },
-                alt: slide.alt,
+                alt: item.clip?.alt ?? slide.alt,
               },
             ]
           : [],
@@ -725,15 +743,21 @@ function heroWindows({
   const windows = apps
     .flatMap((app, i) => {
       const image = heroImage(page, slug, app, i);
-      return image
-        ? [
-            {
-              name: app.name,
-              icon: appIcon(app),
-              ...image,
-            },
-          ]
-        : [];
+      if (!image) return [];
+      // A caption describes its own picture, so that picture stays.
+      const clip = image.caption ? undefined : loop(app);
+      return [
+        {
+          name: app.name,
+          icon: appIcon(app),
+          ...image,
+          ...(clip && {
+            clip,
+            creditsClip: needsCredit(clip.src),
+            alt: page.locale === "en-US" ? clip.alt : app.name,
+          }),
+        },
+      ];
     })
     .slice(0, 4);
   if (decision) {
@@ -1681,14 +1705,19 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                 >
                   {modGuide.name}
                 </Link>
-                {modGuide.intro}
-                <Link
-                  className="text-[var(--b-text-primary)] underline! underline-offset-4"
-                  to={path(modGuide.path) + modGuide.hash}
-                >
-                  {modGuide.action}
-                </Link>
-                {modGuide.end}
+                {modGuide.lead}
+                {isReleased(app.id) && (
+                  <>
+                    {modGuide.intro}
+                    <Link
+                      className="text-[var(--b-text-primary)] underline! underline-offset-4"
+                      to={path(modGuide.path) + modGuide.hash}
+                    >
+                      {modGuide.action}
+                    </Link>
+                    {modGuide.end}
+                  </>
+                )}
                 {decision && prompt && (
                   <>
                     {" "}

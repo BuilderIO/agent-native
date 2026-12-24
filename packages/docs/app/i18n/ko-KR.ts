@@ -47,8 +47,7 @@ const koKR = {
       typora: "마크다운 표와 코드 블록을 편집하면서 미리보기를 확인하세요.",
       "google-chrome":
         "추적기 차단을 켠 상태에서 로그인과 결제 화면을 확인하세요.",
-      onenote:
-        "사본을 가져오세요. NoteCraft에서 편집한 내용은 탭을 닫으면 사라집니다.",
+      onenote: "NoteCraft에서 편집한 내용은 탭을 닫으면 사라집니다.",
       "google-sheets":
         "수식과 필터를 시험하세요. 이 버전의 Univer는 Excel 파일을 가져오거나 내보낼 수 없습니다.",
       "vs-code":
@@ -201,10 +200,10 @@ const koKR = {
         alt: "사진 업로드를 그린 Excalidraw 순서도에서 Receive photo 상자와 그 아래의 모든 상자가 하나의 분기로 선택되어 있습니다.",
       },
       "excalidraw-dark": {
-        task: "밤에 등대 여행 보드 살펴보기",
+        task: "밤에 해안 여행 보드 살펴보기",
         workflow:
-          "Desktop을 어두운 테마로 전환하고 보드를 엽니다. 캔버스는 검은색, 글씨는 밝은색으로 바뀌고, Point Montara, Point Arena, Heceta Head 사진은 자연스러운 색을 유지합니다. 메모 상자는 어두운 파란색, 녹색, 갈색으로 보입니다. 저장된 색상은 그대로이며, Desktop을 다시 밝은 테마로 바꾸면 밝은 보드로 돌아옵니다.",
-        alt: "등대 자동차 여행을 담은 검은색 Excalidraw 보드입니다. 번호가 붙은 해안 사진 세 장이 자연스러운 색으로 놓여 있고, 그 아래에 어두운 파란색, 녹색, 갈색 메모 상자가 있습니다.",
+          "Desktop을 어두운 테마로 전환하고 보드를 엽니다. 캔버스는 완전한 검은색, 글씨는 밝은색으로 바뀌고, Point Montara 사진은 자연스러운 색을 유지합니다. 옅은 하늘은 짙은 남색이 되고, 빨간색, 파란색, 녹색 메모는 더 진해집니다. 저장된 색상은 그대로이며, Desktop을 다시 밝은 테마로 바꾸면 밝은 보드로 돌아옵니다.",
+        alt: "The lighthouse coast라는 제목의 검은색 Excalidraw 보드입니다. 밤의 등대 그림 옆에 자연스러운 색의 Point Montara 사진이 있고, 금요일, 토요일, 일요일의 빨간색, 파란색, 녹색 메모가 있습니다.",
       },
       "excalidraw-insert-equation": {
         task: "보드에 표준편차 공식 넣기",
@@ -309,6 +308,12 @@ const koKR = {
         alt: "등대 사진 세 장 아래의 메모에서 before Friday 14 May 부분이 노란색으로 강조되어 있습니다.",
         link: "단어 수준 강조를 원한 Excalidraw 사용자의 글",
       },
+      "excalidraw-run-diagram": {
+        task: "사진 업로드 과정을 단계별로 따라가기",
+        workflow:
+          "Originals를 클릭하고 옆에 나타나는 재생 버튼을 누르세요. 빛이 화살표를 따라 이동하다가 Upload topic에서 나뉘어 Gallery와 Photo index에 도착합니다. Gallery로 가는 화살표 끝을 Review로 드래그하고 다시 재생하세요. 이번에는 빛이 Gallery 대신 Review에 도착합니다. 중간에 멈추려면 Escape를 누르세요.",
+        alt: "Excalidraw에서 사진 업로드 다이어그램이 단계별로 재생됩니다. 화살표를 Gallery에서 Review로 드래그하자 다이어그램이 새 경로로 다시 재생됩니다.",
+      },
       "excalidraw-paste-table": {
         task: "스프레드시트 셀을 표로 붙여넣기",
         workflow:
@@ -341,7 +346,7 @@ const koKR = {
       "figcraft-simulate-colorblindness": {
         task: "차트 색상을 여전히 구분할 수 있는지 확인하기",
         workflow:
-          "View → Color vision을 열고 Deuteranopia를 선택합니다. 왼쪽 막대와 오른쪽 막대를 비교합니다. 너무 비슷해 보이면 무늬나 직접 라벨을 추가합니다. 원래 팔레트를 확인하려면 Normal로 돌아갑니다.",
+          "View → Color vision을 열고 Deuteranopia를 선택합니다. 네 패널을 비교합니다. 너무 비슷해 보이면 무늬나 직접 라벨을 추가합니다. 원래 팔레트를 확인하려면 Normal로 돌아갑니다.",
         alt: "Deuteranopia 미리보기에서 초록색 막대가 회색으로 보이는 일일 매출 차트.",
         beforeAlt:
           "Normal 모드의 원래 일일 매출 차트. 앞쪽은 회색 막대, 뒤쪽은 초록색 막대입니다.",
@@ -353,6 +358,17 @@ const koKR = {
           "프레임을 선택하고 Text → Stress test text를 선택합니다. 약 35% 더 긴 임시 복사본이 원본 옆에 나타납니다. 두 주문 버튼을 비교하고 잘린 글자나 두 번째 줄이 있는지 살펴본 뒤 여유 공간을 결정합니다.",
         alt: "커피 주문 화면과 제목과 버튼 텍스트가 더 이상 맞지 않는 더 긴 악센트 버전.",
         link: "언어별 레이아웃을 확인하는 방법을 이야기하는 디자인 팀",
+      },
+      "ghostty-tag-agent": {
+        requires:
+          "Apple Silicon Mac 전용입니다. Metal 툴체인이 포함된 Xcode 26, Zig 0.17.0, gettext, Node.js 22.18 이상, 3GB의 여유 공간과 로그인된 Claude Code 또는 Codex가 필요합니다.",
+        task: "제안된 명령어 바꾸기",
+        workflow:
+          "빈 프롬프트에 @claude 또는 @codex를 입력하고 오류에 관해 물어보세요. 에이전트가 오류를 설명하고 프롬프트에 명령어 하나를 입력합니다. 바꾸고 싶으면 Command-R을 누르고 요청하세요. Return 키를 누르기 전에는 아무것도 실행되지 않습니다.",
+        beforeAlt:
+          "터미널에 포트 3000이 예약되어 있다는 오류가 보입니다. Claude가 프롬프트에 PORT=3001 npm run dev를 입력했고 그 아래에 짧은 설명이 있습니다.",
+        alt: "변경을 요청한 뒤 PORT=3002 npm run dev가 실행되었고 서버가 포트 3002에서 준비되었습니다.",
+        clipNote: "입력과 대기 시간은 빠르게 재생됩니다.",
       },
       "ghostty-toggle-tabs": {
         task: "마지막으로 사용한 터미널 탭으로 돌아가기",
@@ -395,6 +411,24 @@ const koKR = {
         beforeAlt:
           "빨간색과 녹색 시리즈가 있는 월간 주문 차트 옆 Color vision 메뉴.",
         link: "디자인 작업의 색각 미리보기에 대한 논의",
+      },
+      "vscode-agent-workbench": {
+        intro:
+          "코드 옆에 채팅을 두고 에이전트 세션은 별도 창에서 살펴보세요. 이 디자인은 어두운 테마용입니다. 밝은 테마와 고대비 테마에서는 VS Code의 기본 디자인이 표시됩니다.",
+        requires:
+          "Mac 전용입니다. Xcode Command Line Tools, Node.js 22.18 이상, Git, 12GB의 여유 공간이 필요합니다. 채팅하려면 사용할 에이전트를 직접 준비해야 하며, 대부분 로그인이 필요합니다. 알려진 문제: Agents 창에서 진행 중인 채팅의 권한 및 에이전트 모드 버튼은 Agent Workbench 디자인을 꺼야만 표시됩니다. Start Over를 사용하거나 이전 메시지를 편집하기 전에 작업 내용을 커밋하세요. VS Code가 에이전트의 파일 변경 사항을 되돌리면서 그 후 같은 파일에서 직접 변경한 내용까지 없앨 수 있습니다.",
+        task: "읽고 있는 코드에 관해 질문하기",
+        workflow:
+          "Command-I를 눌러 채팅을 여세요. 코드를 선택하고 Command-L을 누르면 채팅에 첨부됩니다. Command-E를 누르면 편집기와 Agents 창 사이를 전환합니다. 화면에 보이는 프로젝트는 가상의 예시입니다.",
+        alt: "어둡고 간결한 레이아웃의 편집기에 tide-clock이라는 가상의 프로젝트가 열려 있습니다. 왼쪽에 파일 목록, 가운데에 tide.ts, 오른쪽에 빈 채팅이 있습니다.",
+      },
+      "vscode-canvas": {
+        requires:
+          "Mac 전용입니다. Xcode Command Line Tools, Node.js 22.18 이상, Git, 12GB의 여유 공간이 필요합니다. 첫 설치에는 약 5분이 걸립니다.",
+        task: "연결선을 따라 가져온 파일 찾기",
+        workflow:
+          "Control-Command-M을 누르세요. 선을 따라 가져온 파일로 이동해 카드에서 편집하세요. 같은 단축키를 다시 누르면 탭으로 돌아갑니다.",
+        alt: "VS Code에서 등대 포스터 세 장과 코드 파일 세 개가 하나의 캔버스에 놓여 있습니다. index.html과 이 파일이 불러오는 두 파일이 선으로 연결되어 있습니다. 화면이 Heceta Head 포스터로 확대되었다가 다시 축소됩니다.",
       },
       "openpencil-spacing-guides": {
         task: "가격 플랜 전체에서 간격 확인하기",
@@ -518,6 +552,17 @@ const koKR = {
         alt: "내일과 다음 주와 사용자 지정 시간 선택지와 Wake now 동작이 있는 여행 기사.",
         link: "탭 스누즈에 대한 Zen 사용자의 방식",
       },
+      "vscode-live-component": {
+        intro:
+          "React 컴포넌트를 해당 코드 줄 바로 아래에서 확인하세요. 숫자를 드래그하면 실시간으로 바뀝니다.",
+        requires:
+          "Mac 전용입니다. Xcode Command Line Tools, Node.js 22.18 이상, Git, 12GB의 여유 공간이 필요합니다. 첫 설치에는 약 5분이 걸립니다. Vite를 사용하는 React 프로젝트에서 작동합니다.",
+        task: "JSX 태그 안에서 값 조정하기",
+        workflow:
+          "신뢰할 수 있는 Vite 프로젝트에서 컴포넌트 서버를 시작하세요. JSX 태그 안에 커서를 놓고 Toggle Live Component를 선택하세요. Command를 누른 채 숫자를 좌우로 드래그하세요. 실행 취소를 한 번 하면 드래그 전 값으로 돌아갑니다.",
+        beforeAlt: "편집기에서 숫자가 들어 있는 JSX 태그가 보입니다.",
+        alt: "태그 바로 아래에 React 컴포넌트가 렌더링됩니다.",
+      },
       "code-server-vertical-tabs": {
         task: "수직 탭 목록에서 열린 편집기 찾기",
         workflow:
@@ -564,8 +609,11 @@ const koKR = {
       },
     },
     modNames: {
+      "excalidraw-run-diagram": "다이어그램 실행",
       "drawdb-copy-join": "JOIN 복사",
       "drawdb-find-unindexed-keys": "인덱스 없는 키 찾기",
+      "actual-budget-check-balances": "잔액 확인",
+      "actual-budget-find-repeats": "중복 의심 거래 찾기",
       "stackedit-paste-table": "표 붙여넣기",
       "stackedit-check-anchors": "앵커 확인",
       "mermaid-rename-node": "이름 변경 미리 보기",
@@ -590,15 +638,19 @@ const koKR = {
       "jspaint-mirror-brush": "미러 브러시",
       "jspaint-tile-preview": "타일 미리보기",
       "deckcraft-estimate-pacing": "발표 시간 예상",
+      "vscode-canvas": "캔버스",
       "deckcraft-flag-overflow": "넘친 텍스트 표시",
       "wordcraft-find-repeats": "중복 단락 찾기",
       "wordcraft-check-acronyms": "약어 확인",
+      "vscode-live-component": "실시간 컴포넌트",
+      "vscode-agent-workbench": "에이전트 작업 공간",
       "designcraft-size-cover": "표지 크기 계산",
       "designcraft-weigh-copies": "인쇄물 무게 계산",
       "cadcraft-total-paths": "경로 길이 합산",
       "cadcraft-group-circles": "원 그룹화",
       "filmcraft-copy-chapters": "챕터 복사",
       "filmcraft-zoom-clicks": "클릭 위치 확대",
+      "ghostty-tag-agent": "에이전트 호출",
       "soundcraft-select-alternates": "한 음씩 건너뛰어 선택",
       "soundcraft-strum-chords": "코드 스트럼",
       "materialcraft-find-dead-ends": "막힌 분기 찾기",
@@ -632,6 +684,8 @@ const koKR = {
       "audacity-tame-sibilance": "치찰음 줄이기",
     },
     modSummaries: {
+      "excalidraw-run-diagram":
+        "재생 버튼을 눌러 화살표를 따라 움직이는 빛을 확인하세요.",
       "mailspring-check-recipients":
         "Mailspring이 이미 설치된 경우에 사용할 수 있습니다. 전체 답장인지 확인하고 보내기 전에 받는 사람을 원래 보낸 사람으로만 변경하세요.",
       "mailspring-palette":
@@ -643,6 +697,10 @@ const koKR = {
       "drawdb-copy-join": "두 테이블 사이의 가장 짧은 SQL JOIN을 복사하세요.",
       "drawdb-find-unindexed-keys":
         "일치하는 인덱스가 없는 외래 키를 찾으세요.",
+      "actual-budget-check-balances":
+        "YNAB 파일을 가져오기 전에 잔액과 거래 합계를 비교하세요.",
+      "actual-budget-find-repeats":
+        "계좌, 거래처, 날짜, 금액이 같은 거래를 모아 보세요.",
       "stackedit-paste-table":
         "스프레드시트의 셀 범위를 편집기에 붙여넣어 마크다운 표를 만드세요.",
       "stackedit-check-anchors":
@@ -691,11 +749,17 @@ const koKR = {
         "가운데 타일을 그리면서 매끄러운 패턴을 실시간 3x3 그리드로 미리 봅니다.",
       "deckcraft-estimate-pacing":
         "발표자 노트를 읽는 데 설정한 시간보다 오래 걸리는 슬라이드를 찾습니다.",
+      "vscode-canvas":
+        "열린 파일을 카드에서 편집하고 가져오기 관계를 연결선으로 확인하세요.",
       "deckcraft-flag-overflow":
         "자동 맞춤 후에도 글자가 테두리를 벗어나는 텍스트 상자로 이동합니다.",
       "wordcraft-find-repeats": "문서에서 내용이 같은 단락 사이를 이동합니다.",
       "wordcraft-check-acronyms":
         "전체 명칭을 설명하기 전에 사용한 약어를 찾습니다.",
+      "vscode-live-component":
+        "React 코드에서 숫자를 드래그하면 바로 아래에서 컴포넌트가 바뀝니다.",
+      "vscode-agent-workbench":
+        "코드 옆에 채팅을 두고, 어둡고 간결한 레이아웃 그대로 별도의 Agents 창으로 전환하세요.",
       "designcraft-size-cover":
         "무선 제본 책의 책등 너비, 접는 위치와 표지 전체 크기를 계산합니다.",
       "designcraft-weigh-copies":
@@ -708,6 +772,8 @@ const koKR = {
         "타임라인 마커를 YouTube 챕터로 미리 보고 타임스탬프를 복사하세요.",
       "filmcraft-zoom-clicks":
         "기록한 클릭을 동영상 클립에서 편집할 수 있는 줌 키프레임으로 변환하세요.",
+      "ghostty-tag-agent":
+        "터미널 오류를 @claude 또는 @codex에게 물어보고 제안된 명령어를 바꿔 달라고 요청하세요.",
       "soundcraft-select-alternates":
         "음높이별로 MIDI 노트를 하나씩 건너뛰며 선택해 벨로시티를 조절하세요.",
       "soundcraft-strum-chords":
@@ -900,7 +966,8 @@ const koKR = {
         "PhotoCraft에서 화면 끝에서 끝까지 채워 편집하세요.",
       "photocraft-agent-mentions":
         "사진 댓글에서 Claude 또는 Codex를 태그하세요.",
-      "brave-ask-my-tabs": "질문을 공유하기 전에 출처와 표현을 확인하세요.",
+      "brave-ask-my-tabs":
+        "선택한 탭을 하나의 질문으로 모으고, 공유하기 전에 출처와 표현을 확인하세요.",
       "compositor-compare-edits":
         "메뉴 막대에서 저장된 프로젝트나 이미지 두 개를 구분선을 드래그하며 비교하세요.",
       "helio-arpeggio-patterns":
@@ -914,7 +981,7 @@ const koKR = {
       "squoosh-crop-freely":
         "유지할 부분에 맞춰 자르기 영역을 드래그하고, 잘라낸 바로 그 이미지로 두 인코더를 비교하세요.",
       "squoosh-limit-size":
-        "품질 슬라이더를 이리저리 맞춰 보지 않고도 JPEG를 200KB 미만으로 줄이세요.",
+        "품질 슬라이더를 이리저리 맞춰 보지 않고도 JPEG를 50KB 같은 크기 제한에 맞추세요.",
       "squoosh-presets":
         "웹 이미지, 아바타 또는 소셜 게시물용 레시피를 선택한 뒤 품질을 미세 조정하세요.",
       "zen-agent-split-view":
@@ -983,7 +1050,7 @@ const koKR = {
       "opencode-diff-bookmarks":
         "나중에 다시 볼 diff 조각을 고정하고 워크스페이스 전체에서 검토한 파일을 추적하세요.",
       "zed-agent-tasks":
-        "Zed의 작업 실행기에서 선택한 코드를 파일 이름과 줄 번호와 함께 저장하세요.",
+        "선택한 코드를 파일 이름과 줄 번호와 함께 저장해 어시스턴트에게 물어보세요.",
       "code-server-ask-selection":
         "선택한 코드와 파일 이름을 복사해 채팅에 사용하세요.",
       "code-server-modern-workbench":
@@ -1076,7 +1143,7 @@ const koKR = {
       "Agent-Native 프레임워크로 사람과 에이전트가 같은 도구와 데이터를 사용해 함께 앱을 맞춤 설정합니다.",
     download: "macOS용 다운로드",
     apps: "앱",
-    intro: "무료 오픈 소스 앱을 둘러보세요.",
+    intro: "어느 부분이든 맞춤 설정할 수 있는 무료 오픈 소스 앱을 둘러보세요.",
     search: "앱 검색",
     results: "검색 결과",
     more: "다른 앱",
@@ -1133,7 +1200,7 @@ const koKR = {
       photocraft: "사진과 마스크, PSD 레이어 편집.",
       vectorcraft: "벡터 그리기와 경로 조정.",
       filmcraft: "영상 편집과 색상 및 음향 조정.",
-      lightcraft: "RAW 사진 현상과 빛 및 색상 조정.",
+      lightcraft: "사진 현상과 빛 및 색상 조정.",
       pdfcraft: "PDF 읽기, 정리 및 보호.",
       effectcraft: "모션 그래픽과 시각 효과 제작.",
       designcraft: "인쇄용 페이지 구성.",
@@ -1145,7 +1212,8 @@ const koKR = {
       texturecraft: "3D 모델에 텍스처 그리기.",
       materialcraft: "절차적 3D 재질 제작.",
       solidcraft: "파라메트릭 3D 부품 설계.",
-      notecraft: "OneNote 가져오기. 탭을 닫으면 변경 사항이 사라집니다.",
+      notecraft:
+        "노트를 쓰고 스케치하세요. 탭을 닫으면 변경 사항이 사라집니다.",
       mailcraft: "오프라인에서 예제 메일과 일정 및 연락처 탐색.",
       artcraft: "AI로 이미지와 동영상 생성.",
       anicraft: "2D 벡터 애니메이션 제작.",
@@ -1158,6 +1226,7 @@ const koKR = {
       mermaid: "텍스트로 순서도와 시퀀스 다이어그램 만들기.",
       squoosh: "이미지 압축과 화질 비교.",
       jsoncrack: "대화형 그래프로 JSON 탐색.",
+      "actual-budget": "내 컴퓨터에만 저장되는 월 예산 관리.",
       stackedit: "실시간 미리보기로 Markdown 작성.",
       svgedit: "아이콘 그리기와 SVG 편집.",
       jspaint: "클래식 픽셀 브러시로 그리기.",
@@ -1618,7 +1687,7 @@ const koKR = {
       a2aHandoffs: "A2A 핸드오프",
       humanHandoff: "인간 핸드오프",
       agentContext: "상담원 컨텍스트",
-      durableResume: "튼튼한 이력서",
+      durableResume: "내구성 있는 재개",
       extensions: "확장",
       sharingPrivacy: "공유 및 개인정보 보호",
       realTimeCollaboration: "실시간 협업",
@@ -4116,7 +4185,7 @@ const koKR = {
       "디자인을 스케치하고, 사진을 편집하고, 코드를 작성하거나 웹을 탐색하세요.",
     subscriptionTitle: "기존 구독을 그대로 사용하세요",
     subscriptionBody:
-      "ChatGPT 구독으로 Codex를, Claude 구독으로 Claude Code를 사용할 수 있습니다. Agent-Native는 Antigravity, Muse Code, Cursor, OpenCode 등도 지원합니다.",
+      "ChatGPT 구독으로 Codex를, Claude 구독으로 Claude Code를 사용할 수 있습니다. Agent-Native는 Antigravity, Muse Code, Grok Build, OpenCode 등도 지원합니다.",
     changeTitle: "에이전트에게 변경을 요청하세요",
     changeBody:
       "원하는 내용을 일상적인 말로 설명하세요. 에이전트가 앱에서 바로 변경합니다.",

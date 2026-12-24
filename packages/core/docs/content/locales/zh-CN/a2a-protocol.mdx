@@ -16,11 +16,11 @@ A2A 是此框架中跨应用程序委派的基础 - 最显着的是 [Dispatch](/
 关键概念：
 
 - **代理卡** — `/.well-known/agent-card.json` 上描述 skills 和功能的公共元数据
-- **JSON-RPC** — 代理本机应用程序使用 `POST /_agent-native/a2a`；外部/遗留节点可以使用 `POST /a2a`
+- **JSON-RPC** — Agent-Native 应用程序使用 `POST /_agent-native/a2a`；外部/遗留节点可以使用 `POST /a2a`
 - **任务** - 每条消息都会创建一个具有生命周期的任务（已提交、正在工作、已完成、失败、已取消）
 - **JWT 承载身份验证** - 生产 A2A 需要 `A2A_SECRET` 或显式遗留 `apiKeyEnv`
 
-<Diagram id="doc-block-gtq7z8" title={"一名代理人将工作交给另一名代理人"} summary={"邮件代理发现分析代理的卡，发送 JSON-RPC 消息，并返回已完成的任务。"}>
+<Diagram id="doc-block-gtq7z8" title={"一个代理人将工作交给另一个代理人"} summary={"邮件代理发现分析代理的卡，发送 JSON-RPC 消息，并返回已完成的任务。"}>
 
 ```html
 <div class="diagram-handoff">
@@ -99,10 +99,10 @@ export default defineNitroPlugin((nitro) => {
 此安装座：
 
 - `GET /.well-known/agent-card.json` — 公共发现元数据。
-- `POST /_agent-native/a2a` — 主要代理本机 JSON-RPC 端点。
+- `POST /_agent-native/a2a` — 主要 Agent-Native JSON-RPC 端点。
 - `POST /_agent-native/a2a/_process-task` — 内部异步处理器路由，使用 `A2A_SECRET` 签名。
 
-对于公开传统/简单路径的外部代理，客户端还回退到 `/a2a`。生产代理本机部署应设置 `A2A_SECRET`；如果没有它，托管运行时将无法关闭，而不是接受未经身份验证的远程工作。
+对于公开传统/简单路径的外部代理，客户端还回退到 `/a2a`。生产 Agent-Native 部署应设置 `A2A_SECRET`；如果没有它，托管运行时将无法关闭，而不是接受未经身份验证的远程工作。
 
 ## 代理卡 {#agent-card}
 
@@ -470,7 +470,7 @@ const handler = createAnthropicManagedAgentsHandler({
 
 ## 编程工作区调用 {#programmatic-invoke}
 
-对于代理本机工作区，在代码或 a 时更喜欢 `agentNative` 帮助器
+对于 Agent-Native 工作区，在代码或 a 时更喜欢 `agentNative` 帮助器
 无头应用程序需要发现同级应用程序并通过 ID、名称或调用它们
 URL。它使用与
 `agent-native agents` 和 `agent-native invoke` CLI 命令。
@@ -491,7 +491,7 @@ console.log(`Called ${result.target.name}: ${result.responseText}`);
 
 将此用于可组合的迷你应用程序：调度或协调器应用程序发现
 工作空间同级，然后调用拥有提供程序的专业应用程序，
-数据集或工作流程。在生产代理本机应用程序中，在每个中设置 `A2A_SECRET`
+数据集或工作流程。在生产 Agent-Native 应用程序中，在每个中设置 `A2A_SECRET`
 应用程序环境并传递呼叫者身份（`userEmail`），因此出站呼叫
 签名为 JWT 不记名代币。仅将 `apiKeyEnv` 用于旧版外部对等点
 需要静态不记名令牌。使用本地actions而不是自己调用。
@@ -570,7 +570,7 @@ Agent-Native 对等端可以在任务状态消息中附加可选的 `data` 部�
 
 ## 安全 {#security}
 
-在每个调用或接收 A2A 流量的生产应用上设置 `A2A_SECRET`。代理本地呼叫者使用此秘密签署 JWT 不记名令牌，以便接收者可以在代理循环开始之前验证呼叫者身份。
+在每个调用或接收 A2A 流量的生产应用上设置 `A2A_SECRET`。Agent-Native 调用方使用此秘密签署 JWT 不记名令牌，以便接收者可以在代理循环开始之前验证呼叫者身份。
 
 对于仍然使用共享静态令牌的外部对等点，请将配置中的 `apiKeyEnv` 设置为包含预期持有者令牌的环境变量的名称：
 
@@ -662,7 +662,7 @@ A2A 异步调度和 [integration webhook queue](/docs/messaging) 使用的框架
 
 ## 代理提及 {#agent-mentions}
 
-您可以在聊天编辑器中直接提及客服人员 `@`。连接代理使用 A2A：当您提及连接代理时，服务器会对该代理进行 A2A 调用，并将响应编织到您的对话上下文中。
+您可以在聊天编辑器中直接提及代理 `@`。连接代理使用 A2A：当您提及连接代理时，服务器会对该代理进行 A2A 调用，并将响应编织到您的对话上下文中。
 
 自定义工作区代理有所不同：它们在当前应用/运行时本地运行，而不是通过 A2A 运行。
 
@@ -670,7 +670,7 @@ A2A 异步调度和 [integration webhook queue](/docs/messaging) 使用的框架
 
 ## 消息传递集成 {#messaging-integrations}
 
-还可以通过 Slack、电子邮件、Telegram 和 WhatsApp 等外部消息平台联系客服人员。用户在这些平台上发送消息，代理在同一线程中使用与网络聊天相同的工具和 actions 进行响应。
+还可以通过 Slack、电子邮件、Telegram 和 WhatsApp 等外部消息平台联系代理。用户在这些平台上发送消息，代理在同一线程中使用与网络聊天相同的工具和 actions 进行响应。
 
 有关每个平台的设置详细信息，请参阅 [Messaging](/docs/messaging)。
 

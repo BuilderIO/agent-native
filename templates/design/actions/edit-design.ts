@@ -17,6 +17,12 @@ import { getDb, schema } from "../server/db/index.js";
 import { trackDesign } from "../server/lib/design-tracking.js";
 import { snapshotDesignBeforeAgentEdit } from "../server/lib/design-versions.js";
 import {
+  agentWriteWindowStart,
+  isAgentWrite,
+  markActionCaller,
+  type SkippedAgentTarget,
+} from "../server/lib/frame-element-edits.js";
+import {
   readLiveSourceFile,
   SourceWorkspaceEditConflictError,
   writeInlineSourceFile,
@@ -419,6 +425,7 @@ export default defineAction({
     context,
   ) => {
     await assertAccess("design", designId, "editor");
+    markActionCaller(context);
     const db = getDb();
     const requestedFileId = fileId?.trim();
     const targetFilename = requestedFileId
@@ -471,6 +478,8 @@ export default defineAction({
     let applied = 0;
     let changed = false;
     let checkpointed = false;
+    let turnStart: string | undefined;
+    let skipped: SkippedAgentTarget[] = [];
 
     for (let attempt = 0; ; attempt += 1) {
       const currentContent =
@@ -554,7 +563,8 @@ export default defineAction({
       }
 
       if (!checkpointed) {
-        await snapshotDesignBeforeAgentEdit(designId, context);
+        turnStart = (await snapshotDesignBeforeAgentEdit(designId, context))
+          ?.createdAt;
         checkpointed = true;
       }
 
@@ -566,12 +576,17 @@ export default defineAction({
       });
 
       try {
-        await writeInlineSourceFile({
+        const write = await writeInlineSourceFile({
           designId: file.designId,
-          file: workspaceFile,
+          file: { ...workspaceFile, content: base },
           content: nextContent,
           expectedVersionHash: live.versionHash,
+          ...(isAgentWrite()
+            ? { agentTurnStart: agentWriteWindowStart(turnStart) }
+            : {}),
         });
+        skipped = write.skipped;
+        changed = write.changed;
       } catch (error) {
         if (
           error instanceof SourceWorkspaceEditConflictError &&
@@ -611,6 +626,7 @@ export default defineAction({
         : {}),
       bytesBefore: base.length,
       bytesAfter: nextContent.length,
+      ...(skipped.length ? { skipped } : {}),
     };
   },
 });

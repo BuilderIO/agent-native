@@ -206,7 +206,7 @@ const providers = [
   ["Claude", "claude-ai-icon"],
   ["Antigravity", "antigravity"],
   ["Muse Code", null],
-  ["Cursor", "cursor_light"],
+  ["Grok Build", "cursor_light"],
   ["OpenCode", "opencode-dark"],
 ] as const;
 

@@ -87,7 +87,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
   apps: {
     opendaw: {
       intro:
-        "openDAW puts a timeline, mixer and instruments in a browser tab. **You can launch a group of clips together.** For microphone or MIDI keyboard input, use the website. The Agent-Native version blocks both.",
+        "openDAW puts a timeline, mixer and instruments in a browser tab. **You can launch a group of clips together.** For microphone or MIDI keyboard input, use the website. The Agent-Native version blocks both. openDAW gets a D overall because it can’t open Ableton Live Sets.",
       unique:
         "**Two people can work on the same song.** The openDAW manual describes live rooms on the website. The Agent-Native version keeps projects on your computer and leaves out live rooms.",
       good: "openDAW gives you a proper timeline, a mixer, a generous set of instruments and effects, loop launching and automation that reaches even the tempo. You can **save a finished mix as audio**.",
@@ -237,7 +237,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
   },
   compatibility: {
     heading: "Can I finish my Live projects in another app?",
-    body: "**Keep the Live Set.** Neither openDAW nor Helio opens an .als file. For a synth part you want to rewrite, export the clip from Live as MIDI. For a sound you want to keep in openDAW, export the track as audio. Start every audio export at the same bar so the parts line up. You’ll still need Live to change the original instruments, effects and scenes.",
+    body: "**Keep the Live Set.** openDAW can’t open an .als file. We haven’t confirmed whether Helio can. For a synth part you want to rewrite, export the clip from Live as MIDI. For a sound you want to keep in openDAW, export the track as audio. Start every audio export at the same bar so the parts line up. You’ll still need Live to change the original instruments, effects and scenes.",
     evidence: {
       label: "Exporting from Ableton Live",
       href: "https://www.ableton.com/en/manual/managing-files-and-sets/",

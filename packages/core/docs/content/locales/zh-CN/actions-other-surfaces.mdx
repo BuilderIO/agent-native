@@ -110,7 +110,7 @@ pnpm action reply-to-email --emailId thread-123 --body "Thanks!" --approved
 
 ## 从另一个代理调用它(A2A) {#a2a}
 
-如果你的应用是一个 [A2A](/docs/a2a-protocol) 对等端,其他代理本机应用会自动发现你的 action,并能按名称调用它们。同源部署会跳过 JWT 签名。跨源部署则使用一个共享的 `A2A_SECRET`。
+如果你的应用是一个 [A2A](/docs/a2a-protocol) 对等端,其他 Agent-Native 应用会自动发现你的 action,并能按名称调用它们。同源部署会跳过 JWT 签名。跨源部署则使用一个共享的 `A2A_SECRET`。
 
 ## 通过 MCP 暴露它 {#mcp}
 

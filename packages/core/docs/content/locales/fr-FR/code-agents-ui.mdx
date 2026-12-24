@@ -1,6 +1,6 @@
 ---
 title: "Code Agent-Native UI"
-description: "Créez et personnalisez les surfaces de code Agent-Native avec le package UI partagé, le pont hôte de bureau et le magasin d'exécution CLI."
+description: "Créez et personnalisez les surfaces de Agent-Native Code avec le package UI partagé, le pont hôte de bureau et le magasin d'exécution CLI."
 ---
 
 # Code Agent-Native UI
@@ -94,7 +94,7 @@ Il y a trois couches :
 
 </Diagram>
 
-La division actuelle converge intentionnellement : la barre latérale de l'agent standard et les équipes d'agents s'exécutent sur le cycle de vie principal de `run-manager`, tandis que le code Agent-Native utilise des sessions locales de longue durée soutenues par le magasin d'exécution de code basé sur des fichiers et le vocabulaire partagé du contrôleur d'exécution en arrière-plan.
+La division actuelle converge intentionnellement : la barre latérale de l'agent standard et les équipes d'agents s'exécutent sur le cycle de vie principal de `run-manager`, tandis que Agent-Native Code utilise des sessions locales de longue durée soutenues par le magasin d'exécution de code basé sur des fichiers et le vocabulaire partagé du contrôleur d'exécution en arrière-plan.
 
 Le UI partagé est piloté par l'hôte. Il ne sait pas s'il s'exécute dans Electron, dans un modèle de navigateur ou dans un futur shell hébergé. Les hôtes fournissent une implémentation `CodeAgentsHost`.
 
@@ -122,7 +122,7 @@ export function CodeSurface() {
 }
 ```
 
-Les hôtes peuvent mélanger les sources d’exécution dans la même liste. Sessions de code Agent-Native locales
+Les hôtes peuvent mélanger les sources d’exécution dans la même liste. Sessions de Agent-Native Code locales
 peut apparaître à côté des équipes d'agents ou d'autres adaptateurs exécutés en arrière-plan à condition que chacun
 l'entrée est normalisée à `CodeAgentRun`. Lorsqu'un hôte fournit `sourceLabel`,
 `source`, ou `kind`, le hub affiche une petite étiquette source telle que "Code local"
@@ -145,7 +145,7 @@ Cette séparation est importante. Le UI peut être réutilisé par des modèles,
 
 ## Codex CLI Authentification {#codex-cli-auth}
 
-Le code Agent-Native peut utiliser une connexion locale Codex CLI au lieu d'une clé OpenAI API.
+Agent-Native Code peut utiliser une connexion locale Codex CLI au lieu d'une clé OpenAI API.
 Installez le Codex CLI sur votre `PATH`, connectez-vous une fois, puis redémarrez Desktop ou le
 Coder UI s'il était déjà ouvert :
 
@@ -191,7 +191,7 @@ magasin d'exécution sauvegardé sur fichier et exécuteur utilisé par le CLI.
 
 ## Contrôles d'exécution CLI
 
-Le CLI de niveau supérieur se comporte comme le code Claude ou Codex :
+Le CLI de niveau supérieur se comporte comme Claude Code ou Codex :
 
 ```bash
 npx @agent-native/core@latest
@@ -239,7 +239,7 @@ Les modes d'exécution rendent la politique de modification explicite par sessio
 | **Mode forfait**     | `--plan`    | Inspectez, planifiez et expliquez sans écrire de fichiers ni exécuter de mutations.                                                                                              |
 | **Mode automatique** | `--auto`    | Modifiez les fichiers, exécutez des vérifications et mettez en pause uniquement les opérations véritablement destructrices sur les fichiers, git, la publication ou les données. |
 
-Le mode Auto est le mode par défaut pour les sessions de code Agent-Native locales. Utiliser le mode Plan pour
+Le mode Auto est le mode par défaut pour les sessions de Agent-Native Code locales. Utiliser le mode Plan pour
 évaluation, architecture, révision ou toute tâche pour laquelle vous souhaitez une proposition avant
 modifications.
 
@@ -309,7 +309,7 @@ Les hôtes du navigateur devraient renvoyer une erreur `openTerminal` gracieuse 
 
 ## Compositeur partagé
 
-Le code Agent-Native utilise le même `AgentComposerFrame` + `PromptComposer` /
+Agent-Native Code utilise le même `AgentComposerFrame` + `PromptComposer` /
 Pile `TiptapComposer` exportée depuis `@agent-native/toolkit/app/chat/composer` en tant que
 barre latérale de l'agent Framework. Ne créez pas de fichier séparé
 zone de texte, sélecteur d'outil de codage, sélecteur de téléchargement, bouton vocal, sélecteur de modèle ou Entrée pour soumettre
@@ -323,7 +323,7 @@ est propriétaire de la création des analyses, des transcriptions et de la livr
 
 ## Outils de codage partagés
 
-L'agent de développement de la barre latérale et le code Agent-Native utilisent tous deux le même minimum
+L'agent de développement de la barre latérale et Agent-Native Code utilisent tous deux le même minimum
 profil d'outil de codage : `bash`, `read`, `edit` et `write`. `bash` est la valeur par défaut
 pour répertorier/rechercher des fichiers, exécuter des tests et appeler des projets CLI ; `read`
 affiche les tranches de fichier numérotées par ligne ; `edit` applique des remplacements de texte exacts ; et
@@ -399,31 +399,31 @@ reste de Agent-Native :
 - Utilisez `agent-teams` / `spawnTask()` lorsque le UI délègue du travail à un
   sous-agent en arrière-plan d'une discussion d'application normale.
 
-N'ajoutez pas d'agent d'exécution d'arrière-plan parallèle simplement parce qu'une nouvelle surface a besoin d'un
-mise en page différente. Construisez un adaptateur hôte ou un emplacement UI au-dessus du partage
-fondation run-manager à la place.
+N'ajoutez pas un exécuteur d'agents d'arrière-plan parallèle simplement parce qu'une nouvelle interface a besoin d'une
+mise en page différente. Construisez plutôt un adaptateur hôte ou un emplacement UI au-dessus de la
+base run-manager partagée.
 
 ## Suivi
 
 Les suivis des exécutions actives prennent en charge deux modes de diffusion :
 
-- Appuyer sur Entrée ou cliquer sur Envoyer enregistre une invite de direction immédiate que le
-  Le coureur actif s'applique au prochain point de continuation sûr.
-- Appuyer sur Cmd+Entrée sur macOS ou Ctrl+Entrée ailleurs met en file d'attente l'invite à exécuter
+- Appuyer sur Entrée ou cliquer sur Envoyer enregistre une invite de pilotage immédiate que
+  l'exécuteur actif applique au prochain point de continuation sûr.
+- Appuyer sur Cmd+Entrée sur macOS ou Ctrl+Entrée ailleurs met l'invite en file d'attente ; elle s'exécute
   après la fin du tour en cours.
 
 Les exécutions inactives conservent le comportement compatible : le suivi est ajouté et l'exécution reprend immédiatement.
 
-Cela donne à Code la même forme de messagerie bidirectionnelle destinée à l'utilisateur que les équipes d'agents :
-l'utilisateur peut continuer à parler du travail actif, mais l'exécution ne consomme que cela
-message à un point de continuation sûr. Si un coureur ne peut pas diriger immédiatement, il
-doit conserver le suivi en tant que travail en file d'attente plutôt que de l'abandonner ou de le précipiter.
+Cela donne à Code la même forme de messagerie bidirectionnelle qu'Agent Teams :
+l'utilisateur peut continuer à parler au travail en cours, mais l'exécution ne prend en compte ce
+message qu'à un point de continuation sûr. Si un exécuteur ne peut pas être piloté immédiatement, il
+doit conserver le suivi comme travail en file d'attente plutôt que de l'abandonner ou d'entrer en concurrence avec lui.
 
-## Envoi à distance
+## Dispatch à distance
 
-Le bureau peut exposer le programme d'exécution de l'agent de code local à un relais de répartition déployé afin qu'un
-Le chat par téléphone ou Telegram peut démarrer, surveiller et poursuivre les sessions pendant que
-l'ordinateur est réveillé.
+L'application de bureau peut exposer l'exécuteur local de Code Agent à un relais Dispatch déployé, afin qu'un
+téléphone ou une discussion Telegram puisse démarrer, surveiller et poursuivre des sessions tant que
+l'ordinateur est actif.
 
 La connexion est sortante uniquement depuis Desktop :
 

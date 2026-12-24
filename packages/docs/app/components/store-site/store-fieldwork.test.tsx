@@ -28,7 +28,8 @@ it("gives an app with only bug reports no bar and no grade", () => {
   );
   // oracle-change: Bug reports no longer count as user feedback, so the block says so.
   // oracle-change: Our search missed real posts, so we no longer say an app has too few reports.
-  expect(v.getByText("Still collecting reports")).toBeTruthy();
+  // oracle-change: The block now says how many reports a grade needs.
+  expect(v.getByText("A grade needs 40 reports.")).toBeTruthy();
   // oracle-change: Support totals stay hidden until the feedback bar appears.
   expect(v.queryByText(/bug reports on GitHub/)).toBeNull();
   expect(v.queryByRole("img")).toBeNull();
@@ -201,8 +202,15 @@ it("keeps sources and feature cells aligned with the products in each English gu
         // oracle-change: A guide with its own file leaves a source empty where it has none, but every row needs one.
         // oracle-change: CapCut cites our own checks: the page's scoring section, or a picture we took.
         // oracle-change: The Premiere Pro and Final Cut Pro guides cite the scoring section for our own FilmCraft checks.
+        // oracle-change: The Apple Notes, PowerPoint and Finder guides cite it for features we tried in those apps.
         else if (
-          ["premiere-pro", "final-cut-pro"].includes(guide.slug) &&
+          [
+            "premiere-pro",
+            "final-cut-pro",
+            "apple-notes",
+            "powerpoint",
+            "finder",
+          ].includes(guide.slug) &&
           url.startsWith("#")
         )
           assert.equal(url, "#scoring");

@@ -253,7 +253,13 @@ export function FeatureReport({
                     <th
                       key={name}
                       scope="col"
-                      className="px-0.5 py-3 text-center align-top text-[11px] font-medium sm:align-middle sm:text-sm md:text-base [&>a>span]:max-sm:flex-col [&>span]:max-sm:flex-col [&>*]:max-w-full"
+                      className={
+                        "px-0.5 py-3 text-center align-top text-[11px] font-medium max-[360px]:text-[10px] sm:text-sm [&>*]:max-w-full " +
+                        // Four or more names only fit beside their icons on a wide screen.
+                        (apps.length > 3
+                          ? "lg:align-middle lg:text-base [&>a>span]:max-lg:flex-col [&>span]:max-lg:flex-col"
+                          : "sm:align-middle md:text-base [&>a>span]:max-sm:flex-col [&>span]:max-sm:flex-col")
+                      }
                     >
                       {href ? (
                         <a
@@ -299,7 +305,7 @@ export function FeatureReport({
                           aria-controls={key + "-notes"}
                           aria-expanded={open}
                           onClick={toggle}
-                          className="flex min-h-12 w-full cursor-pointer items-center gap-1 py-2 pe-1 text-left text-xs [overflow-wrap:anywhere] sm:gap-2 sm:pe-2 sm:text-sm md:text-base"
+                          className="flex min-h-12 w-full cursor-pointer items-center gap-1 py-2 pe-1 text-left text-xs [overflow-wrap:anywhere] max-sm:hyphens-auto max-sm:[hyphenate-limit-chars:10_4_4] max-sm:[-webkit-hyphenate-limit-before:4] max-sm:[-webkit-hyphenate-limit-after:4] sm:gap-2 sm:pe-2 sm:text-sm md:text-base"
                         >
                           <IconChevronDown
                             aria-hidden
@@ -320,7 +326,7 @@ export function FeatureReport({
                           {status === "mod" ? (
                             <a
                               href={sources[i]}
-                              className="inline-flex min-h-11 max-w-full flex-col items-center justify-center gap-1 py-1 text-xs [overflow-wrap:anywhere] text-lime-300 light:text-lime-800! sm:flex-row sm:text-sm hover:underline"
+                              className="inline-flex min-h-11 max-w-full flex-col items-center justify-center gap-1 py-1 text-xs [overflow-wrap:anywhere] max-sm:hyphens-auto max-sm:[hyphenate-limit-chars:10_4_4] max-sm:[-webkit-hyphenate-limit-before:4] max-sm:[-webkit-hyphenate-limit-after:4] text-lime-300 light:text-lime-800! sm:flex-row sm:text-sm hover:underline"
                             >
                               <Mark status={status} />
                               {apps[i] === "Compositor" ? "Compare edits" : mod}

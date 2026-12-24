@@ -22,13 +22,15 @@ import {
 } from "../scripts/social-cards";
 import { DOCS_LOCALES, sitePathForLocale } from "./components/docs-locale";
 import { reviewFor } from "./components/store-site/guides";
+import { pictureCredit } from "./components/store-site/guides/picture-credits";
 import { alternatives } from "./components/store-site/store-alternatives-data";
 import {
   appDescriptions,
   appHighlights,
 } from "./components/store-site/store-app-descriptions";
-import { storeApps } from "./components/store-site/store-content";
+import { isReleased, storeApps } from "./components/store-site/store-content";
 import { listingCopy } from "./components/store-site/store-listing-copy";
+import { unlistedHosts } from "./components/store-site/store-mod-hosts";
 import { modSummary } from "./components/store-site/store-mods-copy";
 import { mods } from "./components/store-site/store-mods-data";
 import { buildStorePages } from "./components/store-site/store-pages";
@@ -162,11 +164,11 @@ describe("docs agent web generation", () => {
       assert.isDefined(scores);
       // oracle-change: A line is left out while no product on the page has that grade.
       expect(/- Overall · [A-D] · /.test(scores)).toBe(
-        // oracle-change: A letter needs every grade that counts, and an unfinished score says “so far”.
-        guideScore(row).complete,
+        // oracle-change: Every score has a letter, and an unfinished one says what’s missing.
+        guideScore(row).score !== null,
       );
       const { score, complete } = guideScore(row);
-      expect(/- Overall · [\d.]+\/100 so far\. /.test(scores)).toBe(
+      expect(/- Overall · [A-D] · [\d.]+\/100\. /.test(scores)).toBe(
         score !== null && !complete,
       );
       expect(/- Performance · [A-D] · /.test(scores)).toBe(
@@ -177,18 +179,21 @@ describe("docs agent web generation", () => {
     const rows = index
       ?.split("\n")
       .filter((line) => / compared with /.test(line));
-    // oracle-change: Excel, InDesign and PowerPoint results moved apps out of the hold, and Memos went on it, leaving 52 ranked apps and 15 waiting for file grades.
-    expect(rows).toHaveLength(67);
-    // oracle-change: Two Excel apps have a speed grade, too few to show the field.
-    expect(benchmarkRows().some((row) => row.performance !== null)).toBe(true);
+    // oracle-change: Comparison pages keep adding apps, so the index must list exactly the ranked and waiting ones.
+    const { ranked, testing } = rankApps(benchmarkRows().map(guideScore));
+    expect(ranked).not.toHaveLength(0);
+    expect(testing).not.toHaveLength(0);
+    expect(rows).toHaveLength(ranked.length + testing.length);
+    // oracle-change: Every ranked app shows the field once ten of them have a speed grade. Before that, none does.
+    const timed = ranked.filter(({ performance }) => performance !== null);
+    expect(timed).not.toHaveLength(0);
     expect(
       rows?.filter((line) => line.includes("; Performance · ")),
-    ).toHaveLength(0);
+    ).toHaveLength(timed.length < 10 ? 0 : ranked.length);
     const held = rows?.filter((line) =>
       line.includes("Waiting for a file grade"),
     );
-    // oracle-change: Memos is on hold until its file check is finished.
-    expect(held).toHaveLength(15);
+    expect(held).toHaveLength(testing.length);
     expect(held?.join()).not.toMatch(
       /; (Performance|User feedback|Compatibility) · /,
     );
@@ -217,8 +222,8 @@ describe("docs agent web generation", () => {
       // oracle-change: Both editors have fewer than six full months, so Development drops out of Overall.
       expect(review).toContain(
         editor === "photocraft"
-          ? "- Overall · 72.2/100 so far"
-          : "- Overall · 38.9/100 so far",
+          ? "- Overall · C · 72.2/100. "
+          : "- Overall · D · 38.9/100. ",
       );
     }
     const pilot = "/apps/alternatives/conductor/";
@@ -316,11 +321,32 @@ describe("docs agent web generation", () => {
           "link" in guide ? "[" + guide.link + "](https://" : undefined;
         const sources =
           page?.markdown?.match(/\[[^\]\n]+\]\(https:\/\//g) ?? [];
-        expect(sources).toEqual(discussion ? [discussion] : []);
+        // oracle-change: Pictures with photographs by others name their source.
+        const credit = pictureCredit("/store-preview/mods/" + id + ".webp");
+        expect(page?.markdown).toContain(credit?.maker ?? "");
+        expect(sources).toEqual([
+          ...(credit?.href ? ["[" + credit.maker + "](https://"] : []),
+          ...(discussion ? [discussion] : []),
+        ]);
         expect(page?.markdown).toContain(
           "](" + sitePathForLocale("/apps/mods/", locale) + ")",
         );
       }
+      const extras = Object.entries(published).map(([id, guide]) => ({
+        path: sitePathForLocale("/apps/mods/" + id + "/", locale),
+        intro: "intro" in guide ? guide.intro : undefined,
+        // oracle-change: the requirements appear together with the command.
+        requires:
+          "requires" in guide && isReleased(id) ? guide.requires : undefined,
+      }));
+      const introduced = extras.filter(({ intro }) => intro);
+      const demanding = extras.filter(({ requires }) => requires);
+      expect(introduced).not.toHaveLength(0);
+      expect(demanding).not.toHaveLength(0);
+      for (const { path, intro } of introduced)
+        expect(byPath.get(path)?.markdown).toContain(intro);
+      for (const { path, requires } of demanding)
+        expect(byPath.get(path)?.markdown).toContain(requires);
     }
   });
 
@@ -352,7 +378,11 @@ describe("docs agent web generation", () => {
       const hub = pages.find((page) => page.path === "/apps/mods/");
       for (const mod of mods) {
         expect(hub?.markdown).toContain(modSummary(mod.id));
-        expect(hub?.markdown).toContain("/apps/store/" + mod.app + "/");
+        // oracle-change: Hosts without a listing appear by name only.
+        const host = unlistedHosts.find((app) => app.id === mod.app);
+        expect(hub?.markdown).toContain(
+          host ? "## " + host.name + "\n" : "/apps/store/" + mod.app + "/",
+        );
       }
       for (const app of storeApps) {
         const detail = pages.find(

@@ -267,6 +267,7 @@ export const premiereProAlternatives: AlternativesGuide = {
       },
     },
     filmcraft: {
+      keepsWindow: true,
       intro:
         "FilmCraft is a free editor with a Premiere-style timeline and mixer. Get installs the web edition, and our pictures show FilmCraft 0.21.1 for Mac.",
       slides: [
