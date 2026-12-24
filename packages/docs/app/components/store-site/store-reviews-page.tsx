@@ -29,14 +29,10 @@ export function StoreReviewsPage() {
             {reviews.map((review, index) => {
               const listed = storeApps.find((entry) => entry.id === review.id);
               const clip = listed ? appClip(listed) : undefined;
-              const own = review.pairs?.windows[0] ?? review.window;
-              const slide = review.slides.at(0);
-              const extra =
-                clip || own || slide
-                  ? undefined
-                  : reviewCardPictures[review.id];
-              const shot = own ?? extra;
-              const image = clip?.poster ?? shot?.src ?? slide?.src;
+              const chosen = clip ? undefined : reviewCardPictures[review.id];
+              const shot = chosen ?? review.pairs?.windows[0] ?? review.window;
+              const image =
+                clip?.poster ?? shot?.src ?? review.slides.at(0)?.src;
               return (
                 <FeatureCard
                   key={review.id}
@@ -45,8 +41,8 @@ export function StoreReviewsPage() {
                   summary={review.choice}
                   action={reviewLinkLabel(review.name)}
                   image={image}
-                  imageAlt={extra?.alt}
-                  note={extra?.note}
+                  imageAlt={chosen?.alt}
+                  note={chosen?.note}
                   icon={listed && <AppIcon app={listed} size={96} />}
                   video={clip}
                   {...(shot && { dimensions: shot })}

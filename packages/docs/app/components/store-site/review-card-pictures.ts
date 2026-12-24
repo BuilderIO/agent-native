@@ -8,8 +8,13 @@ type CardPicture = {
   note?: { text: string; href?: string };
 };
 
-/** Pictures for the cards of reviews that have none of their own, by review. */
+/** Pictures for cards on the reviews page, in place of the review's own. */
 export const reviewCardPictures: Partial<Record<string, CardPicture>> = {
+  clips: {
+    src: "/store-preview/guides/loom-alternatives/clips-recording.png",
+    width: 2880,
+    height: 1800,
+  },
   gridcraft: {
     src: "/store-preview/interfaces/local-gridcraft.webp",
     width: 1440,

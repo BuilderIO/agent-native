@@ -89,25 +89,28 @@ it("shows each app icon at its own size, never stretched over the picture area",
   }
 });
 
-it("fills the cards of reviews without a picture, each with its note", () => {
+it("shows each chosen picture on its own app's card, with its note", () => {
   const { container } = wrap(<StoreReviewsPage />);
-  for (const [id, picture] of Object.entries(reviewCardPictures)) {
-    const review = reviewFor(id);
-    ok(review && picture);
-    expect(review.window ?? review.pairs).toBeUndefined();
-    expect(review.slides).toEqual([]);
-    const image = container.querySelector(`img[src="${picture.src}"]`);
-    ok(image);
-    const card = image.closest(".group");
-    ok(card);
-    expect(card.querySelector("h3")?.textContent.trim()).toBe(review.name);
-    if (picture.note) expect(card.textContent).toContain(picture.note.text);
-    if (picture.note?.href) {
-      const credit = card.querySelector(`a[href="${picture.note.href}"]`);
-      ok(credit);
-      expect(credit.parentElement?.closest("a")).toBeNull();
-    }
-  }
+  const chosen = Object.entries(reviewCardPictures);
+  expect(chosen.length).toBeGreaterThan(0);
+  const cards = chosen.map(([, picture]) => {
+    const card = container
+      .querySelector('img[src="' + (picture?.src ?? "") + '"]')
+      ?.closest(".group");
+    return {
+      name: card?.querySelector("h3")?.textContent.trim(),
+      note: card?.textContent.includes(picture?.note?.text ?? ""),
+      link: card?.querySelector('a[href^="https://"]')?.getAttribute("href"),
+    };
+  });
+  expect(cards).toEqual(
+    chosen.map(([id, picture]) => ({
+      name: reviewFor(id)?.name,
+      note: true,
+      link: picture?.note?.href,
+    })),
+  );
+  expect(container.querySelector("a a")).toBeNull();
 });
 
 it.each(["figcraft", "zen"])(
