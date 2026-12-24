@@ -454,6 +454,11 @@
     "note": "The MIT-licensed desktop file manager is free.",
     "url": "https://github.com/gelenmedya/rustyfiles"
   },
+  "Scribus": {
+    "label": "Free",
+    "note": "Scribus is free and open source under the GPL.",
+    "url": "https://www.scribus.net/downloads/"
+  },
   "Shotcut": {
     "label": "Free",
     "note": "The open-source video editor is free.",

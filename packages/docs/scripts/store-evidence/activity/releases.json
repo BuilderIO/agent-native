@@ -569,6 +569,11 @@
     "counted": 0,
     "released": 0
   },
+  "Scribus": {
+    "source": "https://github.com/scribusproject/scribus/blob/ee8a92217bca87f25f70949d93923df0b59c0365/ChangeLog",
+    "counted": 12,
+    "released": 3
+  },
   "Shotcut": {
     "source": "https://github.com/mltframework/shotcut/releases",
     "counted": 12,

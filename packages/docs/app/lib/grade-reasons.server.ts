@@ -1302,6 +1302,23 @@ export const gradeReasons: Partial<
         status: "Too few reports",
       },
     },
+    Scribus: {
+      Compatibility: {
+        sentence:
+          "We added Scribus on December 24, 2026, and haven’t opened any layouts in it yet.",
+        status: "Not tested",
+      },
+      Performance: {
+        sentence:
+          "We added Scribus on December 24, 2026, and haven’t timed it yet.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Scribus.",
+        status: "Too few reports",
+      },
+    },
   },
   "alternatives/lightroom": {
     "Adobe Lightroom": {

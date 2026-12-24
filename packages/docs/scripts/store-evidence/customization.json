@@ -454,6 +454,11 @@
     "note": "Edit the file manager’s source to customize folder navigation or file previews.",
     "url": "https://github.com/gelenmedya/rustyfiles"
   },
+  "Scribus": {
+    "level": "source",
+    "note": "Scribus’s code is public under the GPL, so you can change it and build your own copy. It also has Python scripting.",
+    "url": "https://github.com/scribusproject/scribus/tree/ee8a92217bca87f25f70949d93923df0b59c0365"
+  },
   "Shotcut": {
     "level": "source",
     "note": "Shotcut’s code is public, so you can change it and build your own copy.",
