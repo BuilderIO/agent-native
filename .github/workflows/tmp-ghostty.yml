@@ -79,6 +79,15 @@ jobs:
           exec > "$RUNNER_TEMP/proof.log" 2>&1
           swiftc .github/tmp-ghostty/window.swift -o "$RUNNER_TEMP/window"
           node .github/tmp-ghostty/check.ts
+      - name: Show why the README's commands failed
+        if: failure() && steps.proof.outcome == 'failure'
+        run: |
+          # This Mac is signed out and builds public source. Only error lines and the end of the log, without home paths.
+          clean() { sed -E "s#$RUNNER_TEMP#TMP#g; s#$HOME#HOME#g; s#https?://[^ ]*#URL#g" | cut -c1-300; }
+          echo "== error lines"
+          grep -aE 'error:|fatal:|HTTP|\b(401|403|429|5[0-9][0-9])\b|BUILD FAILED|Could not|cannot|No such|timed out' "$RUNNER_TEMP/proof.log" | clean | awk '!seen[$0]++' | head -40 || true
+          echo "== last lines"
+          tail -25 "$RUNNER_TEMP/proof.log" | clean
       - name: Run the app's Swift and terminal tests on the installed source
         id: tests
         # Only after a proven app and a clean stop. See check.ts.
