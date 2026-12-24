@@ -62,73 +62,145 @@ function readings(edit: Edit, lines: readonly string[]) {
   return found;
 }
 
-// The kinds of addition that mean the same with another one beside them. Each names what
-// it adds, so two of the same name are never joined. Everything else stays refused.
 const script = /\.(?:[cm]?[jt]s|[jt]sx)$/;
-const kinds: { files: RegExp; starts: RegExp; ends: RegExp }[] = [
-  {
-    files: script,
-    starts: /^import (?:type )?(?:.+ from )?(["'].+["']);?$/,
-    ends: /["'];?$/,
-  },
-  {
-    files: script,
-    starts:
-      /^(?:export )?(?:const|let|(?:async )?function|class|interface|type) (\w+)/,
-    ends: /[;})\]\w"'`]$/,
-  },
-  {
-    files: /\.[jt]sx$/,
-    starts: /^(<\w.*|\{.+)$/,
-    ends: /(?:\/>|<\/[\w.]+>|\)\})$/,
-  },
-  {
-    files: /\.rs$/,
-    starts:
-      /^(?:pub(?:\([\w: ]+\))? )?(?:mod|(?:async )?fn|struct|enum|const|static) (\w+)/,
-    ends: /[;}]$/,
-  },
-  { files: /\.rs$/, starts: /^(?:pub )?use (.+);$/, ends: /;$/ },
-  { files: /\.s?css$/, starts: /^([.#:]\S.*) \{$/, ends: /^\}$/ },
-];
-// One entry of a list or object. The comma keeps it apart from the next one.
-const entry = /^(?:(["']?[\w$.-]+["']?)(?::.*|\(.*|!\(.*)?|([{[].*)),?$/;
+const words = (text: string) => text.match(/[\w$]+/g) ?? [];
 
-/** What `added` puts between two lines, or nothing when it could need or change what is around it. */
-function names(path: string, added: readonly string[], before: string) {
+/** The text without what is in strings and comments, so brackets and commas can be counted. */
+function bare(path: string, text: string) {
+  const skipped = path.endsWith(".rs")
+    ? /\/\/.*|\/\*[^]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])'/g
+    : /\/\/.*|\/\*[^]*?\*\/|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`/g;
+  return text.replace(skipped, (part) => (part.startsWith("/") ? "" : '""'));
+}
+
+function nesting(text: string) {
+  let depth = 0;
+  let top = "";
+  for (const char of text) {
+    if (")]}".includes(char)) depth--;
+    if (depth < 0) return;
+    if (!depth) top += char;
+    if ("([{".includes(char)) depth++;
+  }
+  return { depth, top };
+}
+
+/** Whether a new entry fits here: a list or an object, not arguments or a pattern read by position. */
+function takesEntries(path: string, before: string, after: string) {
+  const text = bare(path, before).trimEnd();
+  if (!/[,[{]$/.test(text) || /(?:\/\/|\/\*).*$/.test(before.trimEnd()))
+    return false;
+  let depth = 0;
+  for (let at = text.length - 1; at >= 0; at--) {
+    const char = text[at] ?? "";
+    if (")]}".includes(char)) depth++;
+    if (!"([{".includes(char) || depth-- > 0) continue;
+    if (char !== "[") return char === "{";
+    const rest = bare(path, after);
+    let open = 1;
+    let end = 0;
+    while (end < rest.length && open) {
+      if ("([{".includes(rest[end] ?? "")) open++;
+      if (")]}".includes(rest[end] ?? "")) open--;
+      end++;
+    }
+    return (
+      !open &&
+      /(?:[=:([,?]|=>|\breturn|\bdefault)$|^$/.test(
+        text.slice(0, at).trimEnd(),
+      ) &&
+      !/^\s*(?:=(?!=)|(?::[^,;]*)?[,\s\w}\])]*\)\s*(?::[^=]*)?=>|\sof\b)/.test(
+        rest.slice(end),
+      )
+    );
+  }
+  return false;
+}
+
+/**
+ * The names one complete piece of code introduces. Only kinds that mean the same with
+ * another one beside them are known. Everything else gives nothing, and stays refused.
+ */
+function introduces(path: string, piece: string, isEntry: boolean) {
+  const top = nesting(bare(path, piece))?.top;
+  if (top === undefined) return;
+  if (script.test(path)) {
+    const from =
+      /^import (?:type )?(?:([^"']+) from )?(["'])([^"']+)\2;?$/.exec(
+        piece.replace(/\s+/g, " "),
+      );
+    if (from)
+      return [
+        "from " + from[3],
+        ...words(from[1] ?? "").filter((w) => !["as", "type"].includes(w)),
+      ];
+    const declared =
+      /^(?:export )?(const|let|(?:async )?function|class|interface|type) ([\w$]+)/.exec(
+        piece,
+      );
+    if (declared?.[2])
+      return /[;})\]\w"'`]$/.test(piece) &&
+        !(/^(?:const|let)$/.test(declared[1] ?? "") && top.includes(","))
+        ? [declared[2]]
+        : undefined;
+  }
+  if (
+    /\.[jt]sx$/.test(path) &&
+    !piece.endsWith(",") &&
+    (/^<([\w.]+)(?:\s[^<]*)?\/>$/.test(piece) ||
+      /^<([\w.]+)(?:\s[^<>]*)?>[^<]*<\/\1>$/.test(piece) ||
+      /^\{[^]+&& (?:\([^]+\)|<[^]+>)\}$/.test(piece))
+  )
+    return [piece];
+  if (path.endsWith(".rs")) {
+    const use = /^(?:pub )?use ([^;]+);$/.exec(piece);
+    // `a::{B, c::D}` brings in B and D.
+    const leaves = use?.[1]?.match(/\w+(?!\w|\s*::)/g);
+    if (leaves && !use?.[1]?.includes("*")) return leaves;
+    const item =
+      /^(?:pub(?:\([\w: ]+\))? )?(?:mod|(?:async )?fn|struct|enum|const|static) (\w+)/.exec(
+        piece,
+      );
+    if (item?.[1]) return /[;}]$/.test(piece) ? [item[1]] : undefined;
+  }
+  if (/\.s?css$/.test(path)) {
+    const rule = /^([.#:][^{};]*) \{[^]*\}$/.exec(piece);
+    return rule?.[1] ? [rule[1]] : undefined;
+  }
+  // One entry of a list or object. The comma keeps it apart from the next one.
+  if (isEntry && /^[^,]*,$/.test(top)) {
+    const key = /^["']?([\w$.-]+)["']?(?=[:(!,]|$)/.exec(piece)?.[1];
+    if (key) return [key];
+    if (/^[{["']/.test(piece)) return [piece];
+  }
+  return;
+}
+
+/** What an addition introduces, and how deep it sits, when all of it is complete pieces. */
+function pieces(
+  path: string,
+  added: readonly string[],
+  before: string,
+  after: string,
+) {
   const found: string[] = [];
   const indents = new Set<number>();
-  let depth = 0;
-  let first = "";
+  const isEntry = takesEntries(path, before, after);
+  let piece = "";
   for (const raw of added) {
     const line = raw.trim();
     if (!line) continue;
-    if (!depth) {
-      first = line;
-      indents.add(raw.length - raw.trimStart().length);
-    }
-    for (const char of line)
-      if ("([{".includes(char)) depth++;
-      else if (")]}".includes(char) && --depth < 0) return;
-    // A tag can span lines without a bracket.
-    if (depth || (/^<\w/.test(first) && !/(?:\/>|<\/[\w.]+>)$/.test(line)))
-      continue;
-    const kind = kinds.find(
-      ({ files, starts, ends }) =>
-        files.test(path) && starts.test(first) && ends.test(line),
-    );
-    const name =
-      kind?.starts.exec(first)?.[1] ??
-      (line.endsWith(",") &&
-      /(?:^|[^/]\s*)[,[{(]$/.test(before) &&
-      !/\/[/*]/.test(before + first + line)
-        ? entry.exec(first)?.slice(1).find(Boolean)
-        : undefined);
-    if (!name) return;
-    found.push(name);
-    first = "";
+    if (!piece) indents.add(raw.length - raw.trimStart().length);
+    piece += (piece && "\n") + line;
+    const depth = nesting(bare(path, piece))?.depth;
+    if (depth === undefined) return;
+    if (depth) continue;
+    const names = introduces(path, piece, isEntry);
+    if (!names) return;
+    found.push(...names);
+    piece = "";
   }
-  if (depth || first || indents.size !== 1) return;
+  if (piece || indents.size !== 1) return;
   return { found, indent: [...indents][0] };
 }
 
@@ -181,9 +253,10 @@ export function shareAPlace(
       continue;
     }
     const joined = pairs(shared).find(([a, b]) => {
-      const before = lines.slice(0, a.at).findLast((line) => line.trim());
-      const one = names(path, a.added, before?.trim() ?? "");
-      const two = names(path, b.added, before?.trim() ?? "");
+      const around = [lines.slice(0, a.at), lines.slice(a.at)] as const;
+      const [before, after] = around.map((part) => part.join("\n"));
+      const one = pieces(path, a.added, before ?? "", after ?? "");
+      const two = pieces(path, b.added, before ?? "", after ?? "");
       return (
         one &&
         two &&

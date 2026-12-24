@@ -3,7 +3,7 @@
 export function patchMismatch(cause: unknown) {
   if (
     cause instanceof Error &&
-    /patch does not apply|applied patch .* with conflicts|^U .+|already exists in (?:the )?index|does not exist in (?:the )?index|does not match index/im.test(
+    /patch does not apply|applied patch .* with conflicts|^U .+|already exists in (?:the )?index|does not exist in (?:the )?index|does not match index|appears as both a file and as a directory/im.test(
       cause.message,
     )
   )

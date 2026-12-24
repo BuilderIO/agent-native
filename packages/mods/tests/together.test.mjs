@@ -115,7 +115,7 @@ async function editor(t, files) {
     changed: conflict,
     failure: (_kind, message, options) => new Error(message, options),
   });
-  const run = async (state, operation, mod) => {
+  const run = async (state, operation, mod, adapted) => {
     let live = state.saved?.tree ?? base;
     let next = state;
     const repo = {
@@ -136,6 +136,7 @@ async function editor(t, files) {
       live,
       state.saved?.mods ?? [],
       { operation, patches: [mod], signal: new AbortController().signal },
+      adapted,
     );
     await commit(state, repo, change, {
       build: async (built) => ({ tree: built, mods }),
@@ -391,6 +392,61 @@ describe("Sharing a place", { concurrency: 6 }, () => {
       );
   }
 
+  it("A mod an agent adapted comes off completely", async (t) => {
+    const { base, run, treeOf, save, mod } = await editor(t, { "a.ts": menu });
+    const add = (line, more = "") =>
+      menu.replace("  save,\n", `  save,\n  ${line},\n`) + more;
+    const print = await mod("print", { "a.ts": add("print") });
+    const adapted = await mod("print", { "a.ts": add("print", "extra();\n") });
+    const copy = await mod("copy", { "a.ts": add("copy") });
+    const first = await run({}, "install", print, adapted);
+    assert.equal(
+      treeOf(first),
+      await save({ "a.ts": add("print", "extra();\n") }),
+    );
+    await assert.rejects(
+      run(first, "install", copy),
+      /conflicts with existing/,
+    );
+    assert.equal(treeOf(await run(first, "remove", print)), base);
+
+    const second = await run({}, "install", copy);
+    assert.equal(treeOf(await run(second, "remove", copy)), base);
+  });
+
+  it("An edit a person and a mod both made stays the person's", async (t) => {
+    const start = "one\nskip\nlist\nthree\nfour\nfive\nfive\nsix\n";
+    const { run, save, read, treeOf, mod } = await editor(t, {
+      "a.txt": start,
+    });
+    const own = await save({ "a.txt": start.replace("skip\n", "") });
+    const both = await mod("both", {
+      "a.txt": start.replace("skip\nlist\n", "list\nnew\n"),
+    });
+    const other = await mod("other", {
+      "a.txt": start.replace("five\nfive\n", "five\nfunction\n"),
+    });
+    let state = { saved: { tree: own, mods: [] } };
+    for (const item of [both, other]) state = await run(state, "install", item);
+    for (const item of [other, both]) state = await run(state, "remove", item);
+    assert.equal(treeOf(state), own, await read(state, "a.txt"));
+  });
+
+  it("Joined mods stay together with a person's own edits", async (t) => {
+    const { run, save, read, treeOf, mod } = await editor(t, { "a.ts": menu });
+    const add = (line) => menu.replace("  save,\n", `  save,\n  ${line},\n`);
+    const mods = [];
+    for (const line of ["print", "copy", "zoom"])
+      mods.push(await mod(line, { "a.ts": add(line) }));
+    const text = menu + "mine();\n";
+    const own = await save({ "a.ts": text });
+    let state = { saved: { tree: own, mods: [] } };
+    for (const item of mods) state = await run(state, "install", item);
+    assert.match(await read(state, "a.ts"), /mine\(\);\n$/);
+    for (const item of mods) state = await run(state, "remove", item);
+    assert.equal(treeOf(state), own);
+  });
+
   it("Additions that need each other's context are refused", async (t) => {
     const { run, mod } = await editor(t, { "a.ts": menu });
     const add = (id, text) =>
@@ -440,6 +496,51 @@ describe("Sharing a place", { concurrency: 6 }, () => {
         'import { a } from "m";\n',
         'import { a, b } from "m";\n',
       ],
+      // The same name in two kinds of code, or behind another one.
+      ["a.rs", "use a;\n", "go();\n", "use x::{A, B};\n", "use y::{B, C};\n"],
+      [
+        "a.rs",
+        "use a;\n",
+        "go();\n",
+        "use std::fmt::Result;\n",
+        "use std::io::Result;\n",
+      ],
+      [
+        "a.ts",
+        'import "x";\n',
+        "b();\n",
+        'import { cn } from "./a";\n',
+        'import { cn } from "./b";\n',
+      ],
+      [
+        "a.ts",
+        'import "x";\n',
+        "b();\n",
+        'import a from "m";\n',
+        "import b from 'm';\n",
+      ],
+      [
+        "a.ts",
+        'import "x";\n',
+        "b();\n",
+        'import { size } from "./a";\n',
+        "const size = 1;\n",
+      ],
+      [
+        "a.ts",
+        "a();\n",
+        "b();\n",
+        "const a1 = 1, size = 2;\n",
+        "const size = 3;\n",
+      ],
+      ["a.ts", "x = {\n", "};\n", "  size: 1,\n", '  "size": 2,\n'],
+      ["a.ts", "x = {\n", "};\n", "  a: 1, size: 1,\n", "  size: 2,\n"],
+      // Read by position, so the second one would get another meaning.
+      ["a.ts", "open(\n  file,\n", ");\n", "  readOnly,\n", "  callback,\n"],
+      ["a.ts", "const [\n  a,\n", "] = load();\n", "  b,\n", "  c,\n"],
+      ["a.ts", "run(([\n  a,\n", "]) => a);\n", "  b,\n", "  c,\n"],
+      // One would land inside the other's tag.
+      ["a.tsx", "<A />\n", "<B />\n", "<Wrap>\n<P />\n</Wrap>\n", "<Q />\n"],
       // Only one of them can run.
       [
         "a.ts",

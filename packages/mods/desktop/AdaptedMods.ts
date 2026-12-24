@@ -196,12 +196,20 @@ async function onBase(
   return mergeChange(repo, base, current, await applyTo(repo, base, patch));
 }
 
+/** What a patch adds and removes, without its surroundings or line numbers. */
+const editedLines = (patch: string) =>
+  patch
+    .split("\n")
+    .filter((line) => /^(?:[+-]|diff |Binary |literal |delta )/.test(line))
+    .join("\n");
+
 /**
  * The original source with a set of published mods. It depends only on the set, so every
  * order of adding and removing them gives the same files. Undefined when they can't be combined.
  */
 function publishedMods(repo: Index, base: string) {
   const known = new Map<string, Promise<string | undefined>>();
+  const single = new Map<string, Promise<string | undefined>>();
   const plain = (args: string[]) =>
     repo.indexed(["--literal-pathspecs", ...args]);
   const diff = (from: string, to: string, how: string[], path?: string) =>
@@ -286,7 +294,11 @@ function publishedMods(repo: Index, base: string) {
       (async () => {
         const rest = await together(ordered);
         if (!rest) return;
-        const alone = await applyTo(repo, base, source).catch(patchMismatch);
+        const applied =
+          single.get(source) ??
+          applyTo(repo, base, source).catch(patchMismatch);
+        single.set(source, applied);
+        const alone = await applied;
         if (!alone || rest === base) return alone;
         const both = await join(rest, alone);
         // A mod that is already part of another one couldn't be removed again.
@@ -339,6 +351,24 @@ export function createModComposer<App extends string>({
       list.some((mod) => mod.draftPatch)
         ? Promise.resolve(undefined)
         : together(list.map((mod) => mod.standalone ?? mod.patch));
+    // Whether a mod is in there exactly as published. An adapted one, or one that shares an
+    // edit with the person, must come off by its own receipt.
+    const isPublished = async (
+      list: readonly AdaptedMod[],
+      mod: AdaptedMod,
+    ) => {
+      const all = await published(list);
+      const rest = await published(list.filter((other) => other !== mod));
+      return (
+        all !== undefined &&
+        rest !== undefined &&
+        editedLines(await repo.patch(rest, all)) === editedLines(mod.patch)
+      );
+    };
+    const allPublished = async (list: readonly AdaptedMod[]) => {
+      for (const mod of list) if (!(await isPublished(list, mod))) return false;
+      return true;
+    };
     let before = saved;
     for (const item of change.patches) {
       change.signal.throwIfAborted();
@@ -349,6 +379,7 @@ export function createModComposer<App extends string>({
       const updating = change.operation === "update";
       const source = item.replacement?.patch ?? item.patch;
       try {
+        const present = [...mods];
         const others = mods.filter((mod) => mod !== old);
         const incoming = removing ? [] : [{ id, patch: source }];
         const rest = addition ? undefined : await published(others);
@@ -357,7 +388,8 @@ export function createModComposer<App extends string>({
         const exact =
           next &&
           (removing || updating) === Boolean(old) &&
-          (await published(mods)) === before
+          (await published(mods)) === before &&
+          (!old || (await isPublished(mods, old)))
             ? next
             : undefined;
         const without =
@@ -378,6 +410,7 @@ export function createModComposer<App extends string>({
                     // Bring in only what this mod adds to the others. Git still refuses
                     // when that touches anything the person changed.
                     if (!rest || !next || updating) throw cause;
+                    if (!(await allPublished(present))) throw cause;
                     return applyTo(
                       repo,
                       before,
@@ -407,7 +440,7 @@ export function createModComposer<App extends string>({
               ...others.filter((other) => other !== mod),
               ...incoming,
             ]));
-          if (exact && left) {
+          if (exact && left && (await isPublished(present, mod))) {
             mods[index] = {
               ...mod,
               patch: await repo.patch(left, after),
@@ -419,7 +452,7 @@ export function createModComposer<App extends string>({
           let without = await mergeChange(repo, before, after, absent).catch(
             patchMismatch,
           );
-          if (!without && next && left)
+          if (!without && next && left && (await allPublished(present)))
             without = await applyTo(
               repo,
               after,
