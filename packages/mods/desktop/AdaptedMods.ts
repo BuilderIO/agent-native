@@ -4,6 +4,7 @@ import * as NodeCrypto from "node:crypto";
 import * as NodeFSP from "node:fs/promises";
 import * as NodePath from "node:path";
 
+import { isOwnPlace, placesOf, unclearPlace } from "./place.ts";
 import { sourceModKey, type SourceModPackage } from "./SourceModPackage.ts";
 import { patchMismatch, type ReviewedChange } from "./transaction.ts";
 // Never substitute model output for a catalog payload in the trust check. A receipt
@@ -17,6 +18,8 @@ export interface AdaptedMod {
   standalone?: string;
   version?: string;
   members?: AdaptedMod[];
+  /** Where an agent put the lines, when that isn't where the published patch has them. */
+  places?: string[];
 }
 export async function readAdapted(dir?: string): Promise<AdaptedMod[]> {
   if (!dir) return [];
@@ -252,6 +255,34 @@ export function createModComposer<App extends string>({
             : await onBase(repo, base, without, source);
         const delta = await repo.patch(before, after);
         if (!delta) throw reviewedBlock("no-change");
+        if (removing || updating) {
+          // Only the person's own edits, with this mod and without it.
+          let own = { before, after: without };
+          for (const mod of mods.toReversed()) {
+            if (mod === old) continue;
+            const off = (tree: string) =>
+              applyTo(repo, tree, mod.patch, true).catch(patchMismatch);
+            const less = {
+              before: await off(own.before),
+              after: await off(own.after),
+            };
+            if (less.before && less.after)
+              own = { before: less.before, after: less.after };
+          }
+          const shipped = old?.standalone ?? old?.patch ?? item.patch;
+          const alone =
+            !old?.places &&
+            (await applyTo(repo, base, shipped).catch(patchMismatch));
+          const places =
+            old?.places ??
+            (alone ? await placesOf(repo, base, alone) : undefined);
+          if (!(await isOwnPlace(repo, { base, ...own }, places)))
+            throw conflict({
+              modId: id,
+              message: unclearPlace(name, removing ? "remove" : "update"),
+              cause: undefined,
+            });
+        }
         if (updating && /^deleted file mode /m.test(delta))
           throw reviewedBlock("deletion-prevented");
         for (const [index, mod] of mods.entries()) {
@@ -292,13 +323,21 @@ export function createModComposer<App extends string>({
         if (!removing) {
           const patch =
             without === before ? delta : await repo.patch(without, after);
-          if (addition?.members) mods.push(...addition.members);
+          if (addition?.members)
+            for (const mod of addition.members) {
+              const absent = await applyTo(repo, after, mod.patch, true);
+              const places = await placesOf(repo, absent, after);
+              mods.push({ ...mod, places });
+            }
           else
             mods.push({
               id,
               patch,
               ...(addition?.draftPatch
                 ? { draftPatch: addition.draftPatch }
+                : {}),
+              ...(addition
+                ? { places: await placesOf(repo, without, after) }
                 : {}),
               ...(patch !== source ? { standalone: source } : {}),
               version: NodeCrypto.hash("sha256", source),
@@ -324,6 +363,7 @@ export function createModComposer<App extends string>({
       mods,
       change: {
         ...change,
+        exact: true,
         operation:
           change.operation === "update"
             ? ("install" as const)
