@@ -48,7 +48,7 @@ export const notecraft: AppGuide = {
   body: "**NoteCraft puts notebooks, sections and pages down the side, with pens, tags and checklists in the ribbon.** On a Mac, click beside a picture to add a label, then drag the label wherever it fits. You can start without a NoteCraft account.",
   result:
     "NoteCraft’s own Mac app keeps each page in a folder with its pictures.",
-  snag: "In the Agent-Native version, clicking File stops the app, and anything you type after that is lost. You also can’t export a notebook, so keep a second copy of anything important.",
+  snag: "In the Agent-Native version, clicking File stops the app, and anything you type after that is lost. You also can’t export a notebook, so keep a second copy of anything important. In our tests with NoteCraft 0.0.34 in Agent-Native Desktop 0.2.2099, we could delete a notebook, but deleting a page or section gave a recycle bin error.",
   comparison: "Features",
   tradeoff:
     "NoteCraft’s own Mac app gives you OneNote’s layout in files you control. NoteCraft can’t merge simultaneous edits and has no iPhone or iPad app.",
