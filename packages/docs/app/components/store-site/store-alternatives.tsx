@@ -73,6 +73,7 @@ import { Grade } from "./store-grade";
 import { PreviewGrades } from "./store-grade-preview";
 import {
   appGrades,
+  columnTextKeys,
   GradeTable,
   originalGrades,
   type GradedProduct,
@@ -922,6 +923,7 @@ function Grades({
   product: GradedProduct;
   shown: boolean[];
 }) {
+  const t = useT();
   const grades = [0, 4, 2].flatMap((i) =>
     shown[i + 1] && product.cells[i]?.value != null
       ? [[gradeColumns[i + 1], product.cells[i].value] as const]
@@ -932,7 +934,9 @@ function Grades({
     <dl className="m-0 flex flex-wrap gap-x-6 gap-y-3 text-sm">
       {grades.map(([label, value]) => (
         <div key={label} className="flex items-center gap-2">
-          <dt className="text-[var(--b-text-secondary)]">{label}</dt>
+          <dt className="text-[var(--b-text-secondary)]">
+            {t(columnTextKeys[label] ?? label)}
+          </dt>
           <dd className="m-0">
             <Grade value={value} />
           </dd>
@@ -1021,11 +1025,9 @@ function AppSections({
     })),
     ...originalSection(guide, page, screens),
   ];
-  const firstFeedback =
-    english &&
-    products.find(({ name }) =>
-      feedbackFor(page.fieldwork, name, displayName(name)),
-    )?.name;
+  const firstFeedback = products.find(({ name }) =>
+    feedbackFor(page.fieldwork, name, displayName(name)),
+  )?.name;
   const overview = words?.overview ?? decision?.overview;
   const { trial, additionalTrials = [] } = page.fieldwork ?? {};
   const trials = [...(trial ? [trial] : []), ...additionalTrials];
@@ -1149,9 +1151,7 @@ function AppSections({
             )}
           </>
         );
-        const gradeRow = english && graded && (
-          <Grades product={graded} shown={shown} />
-        );
+        const gradeRow = graded && <Grades product={graded} shown={shown} />;
         return (
           <section
             key={id}
@@ -1188,7 +1188,7 @@ function AppSections({
                 <IconArrowUpRight size={15} aria-hidden />
               </a>
             )}
-            {english && name === firstFeedback && (
+            {name === firstFeedback && (
               <span id="reports" className="block scroll-mt-32" />
             )}
             {text?.review ? (
@@ -1282,7 +1282,7 @@ function AppSections({
                 </div>
               </div>
             )}
-            {english && reports && !text?.review && (
+            {reports && !text?.review && (
               <div className="mt-8">
                 <UserFeedback
                   id={"reports-" + id}
@@ -1369,10 +1369,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const products = [graded, ...options];
   const titleFor = useGuideTitle();
   const [modHost, setModHost] = useState("");
-  const scoreGrid =
-    page.locale === "en-US"
-      ? (page.fieldwork?.grid ?? featureReport(guide.slug))
-      : undefined;
+  const scoreGrid = page.fieldwork?.grid ?? featureReport(guide.slug);
   // An app outside the feature table can still have a price, releases and options.
   const named = [
     ...(scoreGrid?.apps ?? []),
@@ -1436,21 +1433,22 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           <EditorWindows key={guide.slug} {...hero} />
         )}
       </div>
-      {page.locale === "en-US" && scores.length > 0 && (
-        <GradeTable products={products} />
-      )}
-      {page.locale === "en-US" && (
+      {scores.length > 0 && <GradeTable products={products} />}
+      {scores.length > 0 && (
         <SectionNav
           apps={[...options, graded]}
           sections={{
             interface: true,
-            matrix: true,
+            matrix: english,
             [files ?? "file-compatibility"]: Boolean(files),
             performance: desktopEditors || hasPrimary || Boolean(extra),
-            prices: true,
-            development: Boolean(scoreGrid) && named.some(development),
-            customization: true,
-            "editor-mods": modApps.length > 0,
+            prices: Boolean(scoreGrid),
+            development:
+              english && Boolean(scoreGrid) && named.some(development),
+            customization: english && Boolean(scoreGrid),
+            "editor-mods": english && modApps.length > 0,
+            recommendation: Boolean(verdict),
+            questions: english,
           }}
         />
       )}
@@ -1572,42 +1570,6 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       {group && guide.slug === "miro" && !guideData(guide.slug) && (
         <DiagramTiming />
       )}
-      {page.locale !== "en-US" &&
-        !group &&
-        !page.choice &&
-        !page.reading?.comparison &&
-        apps.length > 1 && (
-          <section>
-            <h2 className="mb-5 text-2xl font-medium tracking-tight">
-              {page.hub}
-            </h2>
-            <div
-              className={
-                apps.length === 3
-                  ? "grid gap-x-8 md:grid-cols-3"
-                  : "grid gap-x-8 sm:grid-cols-2"
-              }
-            >
-              {apps.map((app, i) => (
-                <a
-                  key={app.id}
-                  href={"#option-" + app.id}
-                  className="group flex gap-4 border-t border-[var(--b-border-subtle)] py-5 no-underline hover:no-underline"
-                >
-                  <EvenIcon src={appIcon(app)} size={36} />
-                  <span className="min-w-0">
-                    <span className="block font-medium text-[var(--b-text-primary)] group-hover:underline underline-offset-4">
-                      {app.name} ↓
-                    </span>
-                    <span className="mt-1 block leading-relaxed text-[var(--b-text-secondary)]">
-                      {page.items[i]?.description}
-                    </span>
-                  </span>
-                </a>
-              ))}
-            </div>
-          </section>
-        )}
       {scoreGrid && (
         <Prices
           names={named.filter(
@@ -1616,7 +1578,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           plans={original?.plans}
         />
       )}
-      {desktop && scoreGrid && (
+      {english && desktop && scoreGrid && (
         <section className="border-t border-[var(--b-border-subtle)] pt-8">
           <h2 className="m-0 text-2xl font-medium tracking-tight">
             {article.desktop}
@@ -1644,8 +1606,8 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           </div>
         </section>
       )}
-      {scoreGrid && <Development names={named} />}
-      {scoreGrid && (
+      {english && scoreGrid && <Development names={named} />}
+      {english && scoreGrid && (
         <Customization
           names={named}
           modLinks={

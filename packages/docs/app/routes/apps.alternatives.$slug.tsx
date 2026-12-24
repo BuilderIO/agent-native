@@ -36,11 +36,14 @@ export async function loader({
     return data(null, { status: 404 });
   const messages = await loadDocsMessages(locale);
   if (!messages) throw new Error("Missing catalog for " + locale);
-  const report = guide && locale === "en-US" ? guideScores(guide) : undefined;
+  const report = guide ? guideScores(guide) : undefined;
   return {
     card: socialCard(guide?.path ?? alternativesPath),
     ...comparisonPage(locale, messages, guide),
-    fieldwork: report?.fieldwork,
+    fieldwork:
+      report?.fieldwork && locale !== "en-US"
+        ? { ...report.fieldwork, trial: undefined, additionalTrials: [] }
+        : report?.fieldwork,
     scores: report?.rows,
     originalScores: report?.originalScores,
   };

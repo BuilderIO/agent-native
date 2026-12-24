@@ -1,11 +1,18 @@
 // @vitest-environment jsdom
-import { cleanup, render, within } from "@testing-library/react";
+import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
+import {
+  cleanup,
+  render as testingRender,
+  within,
+} from "@testing-library/react";
+import type { ReactNode } from "react";
 import { afterEach, assert, expect, it, vi } from "vitest";
 
+import { docsI18nCatalog } from "../../i18n";
 import { benchmarkRows, guideScores } from "../../lib/store-report.server";
 import { reviewReport } from "../../lib/store-review.server";
 import { methodologyMarkdown } from "./benchmark-methodology";
-import { reviews } from "./guides";
+import { inPageOrder, reviews } from "./guides";
 import { comparedFiles, standardFor } from "./guides/formats";
 import { alternatives } from "./store-alternatives-data";
 import { priceGrade, prices } from "./store-comparison-sources";
@@ -39,6 +46,14 @@ import {
   waitingFor,
   weightsText,
 } from "./store-scoring";
+
+function render(ui: ReactNode, locale: "en-US" | "fr-FR" = "en-US") {
+  return testingRender(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale={locale}>
+      {ui}
+    </AgentNativeI18nProvider>,
+  );
+}
 
 afterEach(cleanup);
 
@@ -1470,3 +1485,38 @@ it.each([
     expect(text).not.toContain("has no speed grade");
   },
 );
+
+it("shows localized grade labels with the original first", async () => {
+  const guide = alternatives.find((entry) => entry.slug === "lightroom");
+  assert.isDefined(guide);
+  const scores = guideScores(guide);
+  const products = [
+    originalGrades(
+      guide.name,
+      guide.name,
+      "",
+      scores.originalScores,
+      "reports-original",
+    ),
+    ...inPageOrder("lightroom", guide.apps).map((app) =>
+      appGrades(
+        app,
+        app.name,
+        scores.rows.find((row) => row.id === app.id),
+        scores.fieldwork,
+        "reports-" + app.id,
+        "#option-" + app.id,
+      ),
+    ),
+  ];
+  const view = render(<GradeTable products={products} />, "fr-FR");
+  await view.findByLabelText("Notes pour chaque application");
+  const table = view.container.querySelector("table");
+  assert.isDefined(table);
+  expect(table!.textContent).toContain("Fonctionnalités");
+  expect(table!.textContent).toContain("Personnalisation");
+  expect(table!.textContent).not.toContain("Overall");
+  const rows = table!.querySelectorAll("tbody tr");
+  expect(rows[0]?.textContent).toContain("Lightroom");
+  expect(rows[0]?.textContent).not.toContain(products[1]?.name ?? "");
+});
