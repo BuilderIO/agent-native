@@ -1,0 +1,268 @@
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { once } from "node:events";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+
+import { compare as foldCompare, foldRepo } from "./fold.mjs";
+import { out, run, sleep, start, tmp, windowTool } from "./lib.mjs";
+import { compare as moveCompare, moveRepo } from "./move.mjs";
+
+export async function film(mod, app) {
+  const isFold = mod === "vscode-fold-repeats";
+  const folder = isFold ? foldRepo() : moveRepo();
+  const s = await start({
+    ...app,
+    name: "film-" + mod,
+    folder,
+    settings: {
+      "security.workspace.trust.enabled": false,
+      "window.title": isFold
+        ? "VS Code: new SDK name"
+        : "VS Code: session list",
+      "window.zoomLevel": 1,
+      "workbench.activityBar.location": "hidden",
+      "workbench.statusBar.visible": false,
+      "workbench.layoutControl.enabled": false,
+      "breadcrumbs.enabled": false,
+      "editor.fontSize": 14,
+      "editor.minimap.enabled": false,
+      "editor.hover.enabled": "off",
+      "editor.lightbulb.enabled": "off",
+      "editor.cursorBlinking": "solid",
+      "diffEditor.renderSideBySide": false,
+    },
+  });
+  const { page, bounds } = s;
+  for (const [part, key] of [
+    ["sidebar", "Meta+b"],
+    ["auxiliarybar", "Meta+Alt+b"],
+    ["panel", "Meta+j"],
+  ]) {
+    if (await page.locator(`.part.${part}:visible`).count()) {
+      await page.keyboard.press(key);
+      await sleep(400);
+    }
+  }
+  const pid = s.app.process().pid;
+  const id = run(tmp, windowTool, "window", String(pid));
+  const still = (name) =>
+    run(tmp, "screencapture", "-x", "-o", "-l", id, join(out, name + ".png"));
+
+  // The drawn pointer follows the pointer that the page gets, at the same places.
+  const inner = await page.evaluate(() => [
+    innerWidth,
+    innerHeight,
+    devicePixelRatio,
+  ]);
+  const factor = bounds.width / inner[0];
+  const top = bounds.y + bounds.height - inner[1] * factor;
+  const pointer = spawn(windowTool, ["cursor"], {
+    stdio: ["pipe", "ignore", "inherit"],
+  });
+  let at = { x: 700, y: 660 };
+  const put = async (x, y) => {
+    at = { x, y };
+    pointer.stdin.write(`${bounds.x + x * factor} ${top + y * factor}\n`);
+    await page.mouse.move(x, y);
+  };
+  /** Speeds up and slows down on a slightly bent path, like a hand. */
+  async function move(x, y, ms) {
+    const from = at;
+    const begin = performance.now();
+    const bend = Math.min(24, Math.hypot(x - from.x, y - from.y) * 0.08);
+    for (;;) {
+      const t = Math.min(1, (performance.now() - begin) / ms);
+      const e = t * t * t * (t * (6 * t - 15) + 10);
+      await put(
+        from.x + (x - from.x) * e,
+        from.y + (y - from.y) * e - Math.sin(Math.PI * e) * bend,
+      );
+      if (t === 1) return;
+      await sleep(8);
+    }
+  }
+  const press = async () => {
+    await page.mouse.down();
+    await sleep(70);
+    await page.mouse.up();
+  };
+  const center = async (locator) => {
+    const b = await locator.boundingBox();
+    return [b.x + b.width / 2, b.y + b.height / 2];
+  };
+  console.log(
+    "window",
+    JSON.stringify(bounds),
+    "page",
+    inner.join(" "),
+    "factor",
+    factor,
+  );
+
+  const rest = [900, 560];
+  const play = isFold ? await foldScene() : await moveScene();
+  await put(...rest);
+  await sleep(1200);
+  still("preview-1");
+  // One take for practice, so that everything it loads is ready, then the takes to choose from.
+  await play();
+  for (const take of [1, 2, 3]) {
+    const ready = join(tmp, "ready-" + take);
+    const child = spawn(
+      join(tmp, "record"),
+      [id, join(out, `take-${take}.mp4`), ready, "13", String(pid)],
+      { stdio: "inherit" },
+    );
+    const done = once(child, "close");
+    for (
+      let i = 0;
+      i < 400 && !existsSync(ready) && child.exitCode === null;
+      i++
+    )
+      await sleep(50);
+    assert(existsSync(ready), "The recorder did not start");
+    await sleep(700);
+    const begin = performance.now();
+    await play();
+    console.log(
+      "take",
+      take,
+      ((performance.now() - begin) / 1000).toFixed(2),
+      "s",
+    );
+    assert.equal((await done)[0], 0);
+  }
+  pointer.stdin.end();
+  await s.close();
+
+  /** Turns the wheel in small steps, like two fingers on a trackpad. */
+  async function scroll(distance, ms) {
+    const begin = performance.now();
+    let done = 0;
+    for (;;) {
+      const t = Math.min(1, (performance.now() - begin) / ms);
+      const next = Math.round(distance * t * t * t * (t * (6 * t - 15) + 10));
+      if (next !== done) await page.mouse.wheel(0, next - done);
+      done = next;
+      if (t === 1) return;
+      await sleep(8);
+    }
+  }
+  /** Brings a line of code to a height in the window. */
+  async function bring(text, y) {
+    const find = () =>
+      page.evaluate((text) => {
+        for (const line of document.querySelectorAll(
+          ".multiDiffEntry .view-line, .multiDiffEntry .line-delete > div",
+        ))
+          if (
+            line.textContent.replaceAll("\u00a0", " ").includes(text) &&
+            line.getBoundingClientRect().height
+          )
+            return line.getBoundingClientRect().y;
+      }, text);
+    for (let i = 0; i < 400; i++) {
+      const now = await find();
+      if (now !== undefined && Math.abs(now - y) < 6) return;
+      await page.mouse.wheel(0, now === undefined ? 320 : Math.round(now - y));
+      await sleep(90);
+    }
+    throw Error("Not found: " + text);
+  }
+
+  async function foldScene() {
+    await s.compare(foldCompare, "before", "after");
+    const button = page
+      .locator(
+        '.editor-actions [aria-label*="Fold the Boring Changes"]:visible',
+      )
+      .first();
+    await button.waitFor({ timeout: 90000 });
+    await page.mouse.move(...rest);
+    await bring("@microsoft/copilot-sdk-darwin-arm64", 300);
+    await sleep(800);
+    const row = page.locator(
+      ".multi-diff-editor-with-file-list-editor > .repeated-edits .repeated-row",
+    );
+    // The list for the second picture.
+    await button.click();
+    await row.waitFor();
+    await sleep(900);
+    still("folded");
+    await row.locator(".repeated-edit").click();
+    await s.quick.waitFor();
+    await page.keyboard.type("agent", { delay: 60 });
+    await sleep(900);
+    still("preview-2");
+    await page.keyboard.press("Escape");
+    await row.locator(".repeat-unfold").click();
+    await row.waitFor({ state: "detached" });
+    await sleep(900);
+    await bring("@microsoft/copilot-sdk-darwin-arm64", 300);
+    return async () => {
+      await sleep(300);
+      await move(...(await center(button)), 800);
+      await press();
+      await row.waitFor();
+      await sleep(500);
+      await move(...rest, 750);
+      await sleep(900);
+      await move(...(await center(row.locator(".repeat-unfold"))), 800);
+      await sleep(150);
+      await press();
+      await row.waitFor({ state: "detached" });
+      await move(...rest, 800);
+      await sleep(900);
+    };
+  }
+
+  async function moveScene() {
+    await s.compare(moveCompare, "before", "after");
+    const button = page
+      .locator('.editor-actions [aria-label*="Watch Code Move"]:visible')
+      .first();
+    await button.waitFor({ timeout: 90000 });
+    await page.mouse.move(...rest);
+    const landed = page.locator(".code-move-row.destination:visible").first();
+    const gone = async () => {
+      await page
+        .locator(".code-move-row")
+        .first()
+        .waitFor({ state: "detached" });
+      await sleep(700);
+    };
+    await s.command("Show Moved Code Side by Side");
+    await page.locator(".code-move-motion").waitFor();
+    await sleep(900);
+    still("pair");
+    await page.keyboard.press("Escape");
+    await gone();
+    await bring("export class SessionsFlatList", 300);
+    still("diff");
+    await button.click();
+    await page.locator(".code-move-motion").waitFor();
+    await page.locator(".code-move-motion").waitFor({ state: "detached" });
+    await landed.waitFor();
+    await sleep(700);
+    still("folded");
+    await button.click();
+    await gone();
+    still("back");
+    await bring("export class SessionsFlatList", 300);
+    return async () => {
+      await sleep(400);
+      await move(...(await center(button)), 700);
+      await press();
+      await move(...rest, 900);
+      await page.locator(".code-move-motion").waitFor({ state: "detached" });
+      await sleep(1300);
+      await move(...(await center(button)), 700);
+      await press();
+      await move(...rest, 700);
+      await sleep(900);
+      await bring("export class SessionsFlatList", 300);
+      await sleep(500);
+    };
+  }
+}

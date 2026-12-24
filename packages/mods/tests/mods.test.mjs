@@ -2910,6 +2910,8 @@ void test("bundled Excalidraw, Ghostty, VS Code and FigCraft mods plan offline a
     ["ghostty", "ghostty-tag-agent", "ghostty-org/ghostty"],
     ["vscode", "vscode-agent-workbench", "microsoft/vscode"],
     ["vscode", "vscode-canvas", "microsoft/vscode"],
+    ["vscode", "vscode-code-move", "microsoft/vscode"],
+    ["vscode", "vscode-fold-repeats", "microsoft/vscode"],
     ["vscode", "vscode-live-component", "microsoft/vscode"],
     ["figcraft", "figcraft-compare-gaps", "storytold/figcraft"],
     ["figcraft", "figcraft-explode-layers", "storytold/figcraft"],
