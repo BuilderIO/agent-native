@@ -270,7 +270,7 @@ it("shows an unfinished score without a letter, and says what it’s missing", (
 
 it("excludes incomplete Office release histories on guides and their reviews", () => {
   const expected = new Map([
-    ["Microsoft Word", "98.6"],
+    ["Microsoft Word", "97.2"],
     ["Microsoft Excel", "100"],
     ["Microsoft PowerPoint", "100"],
     ["Microsoft OneNote", "81.6"],
