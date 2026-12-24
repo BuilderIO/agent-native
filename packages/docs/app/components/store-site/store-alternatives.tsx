@@ -201,7 +201,7 @@ export function GuideLinks({ list }: { list: Comparison[] }) {
         <Link key={guide.slug} className={resourceRow} to={path(guide.path)}>
           <GuideIcon guide={guide} />
           <span className="min-w-0 flex-1">
-            <span className="block text-[15px] font-semibold">
+            <span className="block text-[15px] font-semibold [&:lang(ja)]:[word-break:auto-phrase] [&:lang(ja)]:[overflow-wrap:anywhere]">
               {titleFor(guide)}
             </span>
             <span className="block text-sm text-[var(--b-text-secondary)]">
