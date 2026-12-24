@@ -1,10 +1,6 @@
 import type en from "../../i18n/en-US";
 import type { DocsLocale } from "../docs-locale";
-import {
-  alternativesGuide,
-  type PageOrders,
-  withoutPictures,
-} from "./guides";
+import { alternativesGuide, type PageOrders, withoutPictures } from "./guides";
 import { guideData } from "./guides/comparisons";
 import { searchDescriptions } from "./guides/search-descriptions";
 import { alternativeGuide } from "./store-alternative-guides";
