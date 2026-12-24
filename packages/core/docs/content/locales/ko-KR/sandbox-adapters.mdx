@@ -1,7 +1,7 @@
 ---
 title: "어댑터"
 description: "프레임워크의 두 어댑터 이음새: 샌드박스 어댑터는 에이전트의 실행 코드 도구를 실행하는 백엔드를 교환하고 CLI 어댑터는 에이전트에 명령줄 도구에 대한 구조화된 액세스를 제공합니다."
-search: "어댑터 샌드박스 어댑터 cli 어댑터 실행 코드 SandboxAdapter CliAdapter ShellCliAdapter 내구성 러너 원격 샌드박스 에지 서버리스 child_process"
+search: "어댑터 샌드박스 어댑터 cli 어댑터 실행 코드 SandboxAdapter CliAdapter ShellCliAdapter 내구성 실행기 원격 샌드박스 에지 서버리스 child_process"
 ---
 
 # 어댑터
@@ -26,13 +26,13 @@ Agent-Native에는 좁은 뒤에 있는 문제를 고려하는 두 개의 어댑
 | 당신이 원하는 것은...                                                    | 사용                                         |
 | ------------------------------------------------------------------------ | -------------------------------------------- |
 | 에이전트의 **`run-code` 도구**를 실행하는 백엔드 교체                    | **샌드박스 어댑터**(이 페이지)               |
-| 상담원이 통화할 수 있도록 CLI 도구(`gh`, `ffmpeg`)를 래핑합니다.         | **CLI 어댑터** (이 페이지)                   |
+| 에이전트가 호출할 수 있도록 CLI 도구(`gh`, `ffmpeg`)를 래핑합니다.       | **CLI 어댑터** (이 페이지)                   |
 | Claude-Code/Codex 스타일 **코딩 작업 공간 UI** 렌더링                    | [Agent-Native Code UI](/docs/code-agents-ui) |
 | 자체 루프 + 도구를 사용하여 Claude Code / Codex / Pi **에이전트**로 실행 | [Harness Agents](/docs/harness-agents)       |
 
 # 샌드박스 어댑터
 
-`run-code` 도구는 격리된 환경에서 에이전트 제공 JavaScript를 실행합니다. **샌드박스 어댑터**는 에이전트 루프, `run-code.ts`, 로컬 호스트 브리지, 환경 스크럽 또는 출력 형식을 건드리지 않고도 백엔드(기본적으로 로컬 하위 프로세스 또는 Docker/원격/내구성 러너)를 교체할 수 있도록 해당 도구에서 _실행_ 문제를 고려하지 않습니다.
+`run-code` 도구는 격리된 환경에서 에이전트 제공 JavaScript를 실행합니다. **샌드박스 어댑터**는 에이전트 루프, `run-code.ts`, 로컬 호스트 브리지, 환경 스크럽 또는 출력 형식을 건드리지 않고도 백엔드(기본적으로 로컬 하위 프로세스 또는 Docker/원격/내구성 실행기)를 교체할 수 있도록 해당 도구에서 _실행_ 문제를 고려하지 않습니다.
 
 ## 이음새가 있는 이유 {#why}
 
@@ -218,7 +218,7 @@ registerSandboxAdapter(new RemoteSandboxAdapter());
 // Pass `null` to clear the override and fall back to env-var / default resolution.
 ```
 
-## 튼튼한 러너를 위한 솔기 {#durable}
+## 내구성 있는 실행기를 위한 확장 지점 {#durable}
 
 내장 `background` 어댑터는 이미 내구성 큐와 새로운 실행 예산을 제공하지만 실제 실행은 계속 non-queued adapter 또는 로컬 child-process fallback을 사용합니다. 별도로 등록한 원격 또는 격리 어댑터(Docker나 Vercel-Sandbox 스타일 실행기)는 다른 실행 경계를 제공하고 호출별 백그라운드 작업도 실행할 수 있습니다.
 

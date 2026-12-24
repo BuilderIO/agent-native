@@ -399,31 +399,31 @@ Rest von Agent-Native:
 - Verwenden Sie `agent-teams` / `spawnTask()`, wenn der UI Arbeit an a delegiert
   Hintergrund-Subagent aus einem normalen App-Chat.
 
-Fügen Sie keinen parallelen Hintergrundagenten-Läufer hinzu, nur weil eine neue Oberfläche einen benötigt
-anderes Layout. Bauen Sie einen Host-Adapter oder einen UI-Steckplatz auf dem gemeinsam genutzten
-Run-Manager Foundation stattdessen.
+Fügen Sie keinen parallelen Hintergrundagenten-Runner hinzu, nur weil eine neue Oberfläche ein
+anderes Layout benötigt. Bauen Sie stattdessen einen Host-Adapter oder einen UI-Slot auf der gemeinsamen
+Run-Manager-Grundlage.
 
 ## Follow-ups
 
 Follow-ups zu aktiven Läufen unterstützen zwei Bereitstellungsmodi:
 
-- Durch Drücken der Eingabetaste oder Klicken auf „Senden“ wird eine sofortige Steuerungsaufforderung aufgezeichnet, die
-  aktiver Läufer wendet sich am nächsten sicheren Fortsetzungspunkt an.
-- Durch Drücken von Cmd+Enter unter macOS oder Strg+Enter an anderer Stelle wird die Eingabeaufforderung zur Ausführung in die Warteschlange gestellt
-  nachdem die aktuelle Runde beendet ist.
+- Durch Drücken der Eingabetaste oder Klicken auf „Senden“ wird ein sofortiger Steuerungs-Prompt aufgezeichnet, den der
+  aktive Runner am nächsten sicheren Fortsetzungspunkt anwendet.
+- Durch Drücken von Cmd+Enter unter macOS oder Strg+Enter auf anderen Systemen wird der Prompt in die Warteschlange gestellt
+  und nach dem Ende der aktuellen Runde ausgeführt.
 
 Inaktive Läufe behalten das kompatible Verhalten bei: Das Follow-up wird angehängt und der Lauf wird sofort fortgesetzt.
 
-Dadurch erhält Code die gleiche benutzerorientierte bidirektionale Nachrichtenform wie Agent Teams:
-Der Benutzer kann weiterhin mit der aktiven Arbeit kommunizieren, aber die Ausführung verbraucht nur diese
-Nachricht an einem sicheren Fortsetzungspunkt. Wenn ein Läufer nicht sofort steuern kann, dann
-Die Nachverfolgung muss als Arbeit in der Warteschlange bestehen bleiben, anstatt sie zu verwerfen oder zu beschleunigen.
+Dadurch erhält Code dieselbe bidirektionale Nachrichtenform wie Agent Teams:
+Der Benutzer kann weiter mit der laufenden Arbeit sprechen, aber die Ausführung übernimmt diese
+Nachricht nur an einem sicheren Fortsetzungspunkt. Wenn ein Runner nicht sofort umsteuern kann, muss er
+das Follow-up als Arbeit in der Warteschlange speichern, statt es zu verwerfen oder mit ihm zu konkurrieren.
 
-## Fernversand
+## Dispatch aus der Ferne
 
-Desktop kann den lokalen Code-Agent-Läufer einem bereitgestellten Dispatch-Relay zur Verfügung stellen
-Telefon- oder Telegram-Chat kann währenddessen Sitzungen starten, überwachen und fortsetzen
-Computer ist wach.
+Die Desktop-App kann den lokalen Code-Agent-Runner für ein bereitgestelltes Dispatch-Relay freigeben, sodass
+Sitzungen per Telefon oder Telegram-Chat gestartet, überwacht und fortgesetzt werden können, solange
+der Computer wach ist.
 
 Die Verbindung ist nur ausgehend vom Desktop:
 

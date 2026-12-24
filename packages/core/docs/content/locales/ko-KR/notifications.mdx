@@ -7,7 +7,7 @@ description: "플러그인 가능한 채널이 포함된 인앱 알림(받은 �
 
 하나의 기능, 다양한 목적지. 서버측 코드(액션, 자동화, 플러그인)에서 `notify()`를 호출하면 이벤트가 사용자의 인앱 받은 편지함에 도착하고 등록된 모든 채널로 전달됩니다. 호스트 템플릿이 헤더에 드롭되는 벨 앤 드롭다운 UI 구성 요소와 함께 제공됩니다.
 
-알림은 앱의 벨 받은 편지함에 대한 단방향 경고입니다(웹후크 팬아웃 포함). Slack/email/Telegram/WhatsApp에서 상담원과 *대화*하려면 [Messaging](/docs/messaging)를 참조하세요.
+알림은 앱의 벨 받은 편지함에 대한 단방향 경고입니다(웹후크 팬아웃 포함). Slack/email/Telegram/WhatsApp에서 에이전트와 *대화*하려면 [Messaging](/docs/messaging)를 참조하세요.
 
 ```ts
 import { notify } from "@agent-native/core/notifications";
@@ -18,7 +18,7 @@ await notify(
 );
 ```
 
-<Diagram id="doc-block-1kr0pmm" title={"한 번의 통화, 다양한 목적지"} summary={"통지()는 항상 소유자 범위의 받은 편지함 행을 작성하고 등록된 모든 채널에 병렬로(최선의 노력) 팬아웃한 다음 이벤트 버스에 통지를 내보냅니다."}>
+<Diagram id="doc-block-1kr0pmm" title={"한 번의 호출, 다양한 목적지"} summary={"통지()는 항상 소유자 범위의 받은 편지함 행을 작성하고 등록된 모든 채널에 병렬로(최선의 노력) 팬아웃한 다음 이벤트 버스에 통지를 내보냅니다."}>
 
 ```html
 <div class="diagram-notify">

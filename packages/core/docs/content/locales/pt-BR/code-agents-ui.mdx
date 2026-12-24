@@ -342,7 +342,7 @@ atalhos e semântica de envio.
 
 A transcrição voltada para o usuário deve permanecer coloquial. Hosts de código normalizam brutos
 transcrição/status/eventos de ferramenta no renderizador de conversa compartilhada: assistente
-o texto se aglutina em uma volta, o ruído do ciclo de vida do sinal baixo fica fora do principal
+o texto se aglutina em um turno, o ruído do ciclo de vida do sinal baixo fica fora do principal
 superfícies e atividades de ferramentas são renderizadas como resumos in-line compactos com detalhes
 disponível quando necessário.
 
@@ -397,31 +397,31 @@ resto de Agent-Native:
 - Use `agent-teams` / `spawnTask()` quando o UI estiver delegando trabalho a um
   subagente em segundo plano de um bate-papo normal do aplicativo.
 
-Não adicione um executor de agente de segundo plano paralelo só porque uma nova superfície precisa de um
-layout diferente. Construa um adaptador host ou slot UI sobre o compartilhado
-base run-manager.
+Não adicione um executor paralelo de agentes em segundo plano só porque uma nova superfície precisa de um
+layout diferente. Em vez disso, construa um adaptador de host ou slot de UI sobre a base compartilhada
+run-manager.
 
 ## Acompanhamentos
 
 Acompanhamentos em execuções ativas suportam dois modos de entrega:
 
-- Pressionar Enter ou clicar em enviar registra um prompt de direção imediato que o
-  o executor ativo é aplicado no próximo ponto de continuação seguro.
-- Pressionar Cmd+Enter no macOS ou Ctrl+Enter em outro lugar coloca o prompt para execução
-  após o término do turno atual.
+- Pressionar Enter ou clicar em enviar registra um prompt de direcionamento imediato que o
+  executor ativo aplica no próximo ponto de continuação seguro.
+- Pressionar Cmd+Enter no macOS ou Ctrl+Enter em outros sistemas coloca o prompt na fila para ser executado
+  depois que o turno atual terminar.
 
 As execuções inativas mantêm o comportamento compatível: o acompanhamento é anexado e a execução é retomada imediatamente.
 
-Isso dá ao Code o mesmo formato de mensagem bidirecional voltado para o usuário que as equipes de agentes:
-o usuário pode continuar conversando com o trabalho ativo, mas a execução só consome isso
-mensagem em um ponto de continuação seguro. Se um corredor não puder dirigir imediatamente,
-deve persistir o acompanhamento como trabalho na fila, em vez de abandoná-lo ou acelerá-lo.
+Isso dá ao Code o mesmo formato de mensagens bidirecionais do Agent Teams:
+o usuário pode continuar conversando com o trabalho ativo, mas a execução só consome essa
+mensagem em um ponto de continuação seguro. Se um executor não puder mudar de direção imediatamente,
+ele deve guardar o acompanhamento como trabalho na fila, em vez de descartá-lo ou competir com ele.
 
-## Envio remoto
+## Dispatch remoto
 
-O Desktop pode expor o executor local do Code Agent a uma retransmissão de Dispatch implantada para que
-o bate-papo por telefone ou Telegram pode iniciar, monitorar e continuar sessões enquanto o
-o computador está ativado.
+O aplicativo para desktop pode expor o executor local do Code Agent a um relay do Dispatch implantado, para que
+um telefone ou um chat do Telegram possa iniciar, monitorar e continuar sessões enquanto
+o computador estiver ativo.
 
 A conexão é somente de saída do Desktop:
 

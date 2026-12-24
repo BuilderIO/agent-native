@@ -225,7 +225,7 @@ Google API 범위 또는 배포가 분할되지 않은 경우 레거시 대체
 - 활성 조직 전환
 - `org_id` 열을 통한 조직별 데이터 범위 지정
 
-활성 조직은 세션에서 `session.orgId`로 추적되며, 조직을 전환하면 사용자와 상담원이 보는 데이터가 변경됩니다. Data scoping itself happens further down the stack — see [Security & Data Scoping](/docs/security#data-scoping) for the full `session.orgId → AGENT_ORG_ID → SQL` pipeline and the access guards. The [Multi-Tenancy](/docs/multi-tenancy) docs cover the org-management surface.
+활성 조직은 세션에서 `session.orgId`로 추적되며, 조직을 전환하면 사용자와 에이전트가 보는 데이터가 변경됩니다. Data scoping itself happens further down the stack — see [Security & Data Scoping](/docs/security#data-scoping) for the full `session.orgId → AGENT_ORG_ID → SQL` pipeline and the access guards. The [Multi-Tenancy](/docs/multi-tenancy) docs cover the org-management surface.
 
 ## 정적 MCP 전달자 토큰 {#access-tokens}
 

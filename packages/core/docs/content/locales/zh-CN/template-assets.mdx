@@ -154,7 +154,7 @@ Assets 是一个代理原生工作区，用于创建和管理品牌一致的媒�
 3. **选择。** 在内联主机（ChatGPT、Claude.ai、Claude Desktop 主聊天）中，选择器直接在聊天中呈现 - 单击候选人，选择会自动返回。在 CLI/仅链接主机（Codex、Claude Code、Claude Desktop 的“Code”选项卡）上，您会获得 **“在资产中打开 →”** 链接；打开它，在浏览器中进行选择，然后将复制的交接摘要粘贴回聊天中 - 或者只是说“使用图像 A”。
 
    ```text
-   将此选择粘贴回您的聊天中，以便客服人员可以使用它。
+   将此选择粘贴回您的聊天中，以便代理可以使用它。
 
    为下一步选择的资产图像：<label>
    媒体URL：<url>
@@ -479,7 +479,7 @@ import { EmbeddedApp } from "@agent-native/embedding";
 
 Codex、Claude Code 和 Claude Desktop Code 应被视为链接输出主机
 对于此流程。他们可能不会内联渲染 MCP 应用程序和远程 CDN markdown
-图像可能无法在聊天记录中可靠显示。代理商应保留
+图像可能无法在聊天记录中可靠显示。代理应保留
 资产链接作为事实来源；当需要可见的内嵌预览时
 代码编辑器聊天，下载选中的`previewUrl`/`downloadUrl`到本地
 图像文件并嵌入该绝对本地路径。

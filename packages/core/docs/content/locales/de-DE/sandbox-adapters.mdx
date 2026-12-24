@@ -1,7 +1,7 @@
 ---
 title: "Adapter"
 description: "Die beiden Adapter-Seams des Frameworks: Sandbox-Adapter tauschen das Backend aus, das das Run-Code-Tool des Agenten ausführt, und CLI-Adapter ermöglichen dem Agenten strukturierten Zugriff auf Befehlszeilentools."
-search: "Adapter, Sandbox-Adapter, CLI-Adapter, Run-Code, SandboxAdapter, CliAdapter, ShellCliAdapter, dauerhafter Läufer, Remote-Sandbox-Edge, serverloser untergeordneter_Prozess"
+search: "Adapter, Sandbox-Adapter, CLI-Adapter, Run-Code, SandboxAdapter, CliAdapter, ShellCliAdapter, dauerhafter Runner, Remote-Sandbox-Edge, serverloser untergeordneter_Prozess"
 ---
 
 # Adapter
@@ -220,7 +220,7 @@ registerSandboxAdapter(new RemoteSandboxAdapter());
 // Pass `null` to clear the override and fall back to env-var / default resolution.
 ```
 
-## Die Naht für einen langlebigen Läufer {#durable}
+## Der Erweiterungspunkt für einen dauerhaften Runner {#durable}
 
 Der integrierte Adapter `background` bietet bereits dauerhafte Einreihung und ein neues Ausführungsbudget, während die eigentliche Ausführung weiterhin einen nicht warteschlangenbasierten Adapter oder den lokalen Child-Prozess als Fallback verwendet. Ein separat registrierter Remote- oder isolierter Adapter (Docker oder ein Vercel-Sandbox-artiger Runner) kann eine andere Ausführungsgrenze bereitstellen und auch Hintergrundarbeit pro Aufruf ausführen.
 
