@@ -266,6 +266,14 @@
       "source-code": {
         "english": "Read the source code",
         "name": "Leer el código fuente"
+      },
+      "user-activity": {
+        "english": "Look up one person’s activity",
+        "name": "Ver la actividad de una persona"
+      },
+      "export-data": {
+        "english": "Export chart data",
+        "name": "Exportar datos del gráfico"
       }
     },
     "apple-notes": {
@@ -480,6 +488,14 @@
       "tracker:OMF export": {
         "english": "OMF export",
         "name": "Exportación OMF"
+      },
+      "fades": {
+        "english": "Fades and crossfades",
+        "name": "Fundidos de entrada y salida y fundidos cruzados"
+      },
+      "loudness": {
+        "english": "Match loudness or peak level across clips",
+        "name": "Igualar la sonoridad o el nivel de pico entre clips"
       }
     },
     "autocad": {
@@ -1400,6 +1416,54 @@
       "tracker:Office Scripts": {
         "english": "Office Scripts",
         "name": "Office Scripts"
+      },
+      "format-cells": {
+        "english": "Format numbers and cells",
+        "name": "Formatear números y celdas"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "Inmovilizar filas y columnas"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "Trabajar con varias hojas"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "Colorear celdas según su valor"
+      },
+      "print-sheet": {
+        "english": "Print a sheet",
+        "name": "Imprimir una hoja"
+      },
+      "lookups": {
+        "english": "Look up a value in another list",
+        "name": "Buscar un valor en otra lista"
+      },
+      "conditional-totals": {
+        "english": "Add up only matching rows",
+        "name": "Sumar solo filas coincidentes"
+      },
+      "csv": {
+        "english": "Open a CSV file",
+        "name": "Abrir un archivo CSV"
+      },
+      "tables": {
+        "english": "Tables with a total row",
+        "name": "Tablas con fila de totales"
+      },
+      "split-column": {
+        "english": "Split a column in two",
+        "name": "Dividir una columna en dos"
+      },
+      "dropdowns": {
+        "english": "Drop-down lists in cells",
+        "name": "Listas desplegables en celdas"
+      },
+      "named-ranges": {
+        "english": "Name cells and use the names",
+        "name": "Nombrar celdas y usar sus nombres"
       }
     },
     "figma": {
@@ -1880,6 +1944,18 @@
       "built-in-ai-assistant": {
         "english": "Built-in AI assistant",
         "name": "Asistente de IA integrado"
+      },
+      "translate": {
+        "english": "Translate a page",
+        "name": "Traducir una página"
+      },
+      "profiles": {
+        "english": "Keep people or work apart",
+        "name": "Mantener separados el perfil personal y el laboral"
+      },
+      "reading-list": {
+        "english": "Save a page to read later",
+        "name": "Guardar una página para leerla después"
       }
     },
     "google-docs": {
@@ -2154,6 +2230,18 @@
       "phone-app": {
         "english": "An app for your phone",
         "name": "Una app para tu teléfono"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "Congelar filas y columnas"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "Trabajar con varias hojas"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "Colorear celdas según su valor"
       }
     },
     "illustrator": {
@@ -3208,6 +3296,18 @@
       "own-agent": {
         "english": "Build decks from Claude or ChatGPT",
         "name": "Crear presentaciones desde Claude o ChatGPT"
+      },
+      "themes": {
+        "english": "Give a whole deck one look",
+        "name": "Dar un mismo estilo a toda la presentación"
+      },
+      "share-link": {
+        "english": "Share a deck with a link",
+        "name": "Compartir una presentación con un enlace"
+      },
+      "tables-and-charts": {
+        "english": "Add tables and charts",
+        "name": "Añadir tablas y gráficos"
       }
     },
     "pixelmator": {
@@ -3424,6 +3524,18 @@
       "tracker:Password protection": {
         "english": "Password protection",
         "name": "Protección con contraseña"
+      },
+      "themes": {
+        "english": "Give a whole deck one look",
+        "name": "Dar un mismo estilo a toda la presentación"
+      },
+      "shapes": {
+        "english": "Draw and line up shapes",
+        "name": "Dibujar y alinear formas"
+      },
+      "tables": {
+        "english": "Add tables",
+        "name": "Añadir tablas"
       }
     },
     "premiere-pro": {
@@ -3584,6 +3696,22 @@
       "linux": {
         "english": "Runs on Linux",
         "name": "Funciona en Linux"
+      },
+      "chords-and-lyrics": {
+        "english": "Chord symbols and lyrics",
+        "name": "Símbolos de acordes y letra"
+      },
+      "playing-marks": {
+        "english": "Dynamics, slurs and articulations",
+        "name": "Dinámicas, ligaduras y articulaciones"
+      },
+      "repeats": {
+        "english": "Repeats and rehearsal marks",
+        "name": "Repeticiones y marcas de ensayo"
+      },
+      "transpose": {
+        "english": "Transpose a score or part",
+        "name": "Transponer una partitura o una parte"
       }
     },
     "solidworks": {
@@ -5180,6 +5308,14 @@
       "source-code": {
         "english": "Read the source code",
         "name": "Lire le code source"
+      },
+      "user-activity": {
+        "english": "Look up one person’s activity",
+        "name": "Rechercher l'activité d'une personne"
+      },
+      "export-data": {
+        "english": "Export chart data",
+        "name": "Exporter les données du graphique"
       }
     },
     "apple-notes": {
@@ -5394,6 +5530,14 @@
       "tracker:OMF export": {
         "english": "OMF export",
         "name": "Export OMF"
+      },
+      "fades": {
+        "english": "Fades and crossfades",
+        "name": "Fondus progressifs et fondus enchaînés"
+      },
+      "loudness": {
+        "english": "Match loudness or peak level across clips",
+        "name": "Égaliser le niveau sonore perçu ou le niveau de crête entre clips"
       }
     },
     "autocad": {
@@ -6314,6 +6458,54 @@
       "tracker:Office Scripts": {
         "english": "Office Scripts",
         "name": "Office Scripts"
+      },
+      "format-cells": {
+        "english": "Format numbers and cells",
+        "name": "Formater nombres et cellules"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "Figer lignes et colonnes"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "Travailler sur plusieurs feuilles"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "Colorer les cellules selon leur valeur"
+      },
+      "print-sheet": {
+        "english": "Print a sheet",
+        "name": "Imprimer une feuille"
+      },
+      "lookups": {
+        "english": "Look up a value in another list",
+        "name": "Rechercher une valeur dans une autre liste"
+      },
+      "conditional-totals": {
+        "english": "Add up only matching rows",
+        "name": "Totaliser uniquement les lignes correspondantes"
+      },
+      "csv": {
+        "english": "Open a CSV file",
+        "name": "Ouvrir un fichier CSV"
+      },
+      "tables": {
+        "english": "Tables with a total row",
+        "name": "Tableaux avec une ligne de total"
+      },
+      "split-column": {
+        "english": "Split a column in two",
+        "name": "Diviser une colonne en deux"
+      },
+      "dropdowns": {
+        "english": "Drop-down lists in cells",
+        "name": "Listes déroulantes dans les cellules"
+      },
+      "named-ranges": {
+        "english": "Name cells and use the names",
+        "name": "Nommer les cellules et utiliser les noms"
       }
     },
     "figma": {
@@ -6794,6 +6986,18 @@
       "built-in-ai-assistant": {
         "english": "Built-in AI assistant",
         "name": "Assistant IA intégré"
+      },
+      "translate": {
+        "english": "Translate a page",
+        "name": "Traduire une page"
+      },
+      "profiles": {
+        "english": "Keep people or work apart",
+        "name": "Séparer les personnes et le travail"
+      },
+      "reading-list": {
+        "english": "Save a page to read later",
+        "name": "Enregistrer une page à lire plus tard"
       }
     },
     "google-docs": {
@@ -7068,6 +7272,18 @@
       "phone-app": {
         "english": "An app for your phone",
         "name": "Une application pour votre téléphone"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "Figer lignes et colonnes"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "Travailler sur plusieurs feuilles"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "Colorer les cellules selon leur valeur"
       }
     },
     "illustrator": {
@@ -8154,6 +8370,18 @@
       "own-agent": {
         "english": "Build decks from Claude or ChatGPT",
         "name": "Créer des présentations depuis Claude ou ChatGPT"
+      },
+      "themes": {
+        "english": "Give a whole deck one look",
+        "name": "Donner une apparence uniforme à toute la présentation"
+      },
+      "share-link": {
+        "english": "Share a deck with a link",
+        "name": "Partager une présentation par lien"
+      },
+      "tables-and-charts": {
+        "english": "Add tables and charts",
+        "name": "Ajouter tableaux et graphiques"
       }
     },
     "pixelmator": {
@@ -8370,6 +8598,18 @@
       "tracker:Password protection": {
         "english": "Password protection",
         "name": "Protection par mot de passe"
+      },
+      "themes": {
+        "english": "Give a whole deck one look",
+        "name": "Donner une apparence uniforme à toute la présentation"
+      },
+      "shapes": {
+        "english": "Draw and line up shapes",
+        "name": "Dessiner et aligner des formes"
+      },
+      "tables": {
+        "english": "Add tables",
+        "name": "Ajouter des tableaux"
       }
     },
     "premiere-pro": {
@@ -8534,6 +8774,22 @@
       "pdf-parts": {
         "english": "Printing parts as PDF",
         "name": "Imprimer les parties en PDF"
+      },
+      "chords-and-lyrics": {
+        "english": "Chord symbols and lyrics",
+        "name": "Symboles d'accords et paroles"
+      },
+      "playing-marks": {
+        "english": "Dynamics, slurs and articulations",
+        "name": "Nuances, liaisons et articulations"
+      },
+      "repeats": {
+        "english": "Repeats and rehearsal marks",
+        "name": "Reprises et repères de répétition"
+      },
+      "transpose": {
+        "english": "Transpose a score or part",
+        "name": "Transposer une partition ou une partie"
       }
     },
     "solidworks": {
@@ -10154,6 +10410,14 @@
       "source-code": {
         "english": "Read the source code",
         "name": "Quellcode lesen"
+      },
+      "user-activity": {
+        "english": "Look up one person’s activity",
+        "name": "Aktivität einer Person anzeigen"
+      },
+      "export-data": {
+        "english": "Export chart data",
+        "name": "Diagrammdaten exportieren"
       }
     },
     "apple-notes": {
@@ -10368,6 +10632,14 @@
       "tracker:OMF export": {
         "english": "OMF export",
         "name": "OMF-Export"
+      },
+      "fades": {
+        "english": "Fades and crossfades",
+        "name": "Fades und Überblendungen"
+      },
+      "loudness": {
+        "english": "Match loudness or peak level across clips",
+        "name": "Lautheit oder Spitzenpegel angleichen"
       }
     },
     "autocad": {
@@ -11288,6 +11560,54 @@
       "tracker:Office Scripts": {
         "english": "Office Scripts",
         "name": "Office Scripts"
+      },
+      "format-cells": {
+        "english": "Format numbers and cells",
+        "name": "Zahlen und Zellen formatieren"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "Zeilen und Spalten fixieren"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "Mit mehreren Tabellenblättern arbeiten"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "Zellen nach ihrem Wert einfärben"
+      },
+      "print-sheet": {
+        "english": "Print a sheet",
+        "name": "Blatt drucken"
+      },
+      "lookups": {
+        "english": "Look up a value in another list",
+        "name": "Wert in einer anderen Liste suchen"
+      },
+      "conditional-totals": {
+        "english": "Add up only matching rows",
+        "name": "Nur passende Zeilen summieren"
+      },
+      "csv": {
+        "english": "Open a CSV file",
+        "name": "CSV-Datei öffnen"
+      },
+      "tables": {
+        "english": "Tables with a total row",
+        "name": "Tabellen mit Ergebniszeile"
+      },
+      "split-column": {
+        "english": "Split a column in two",
+        "name": "Spalte in zwei Spalten teilen"
+      },
+      "dropdowns": {
+        "english": "Drop-down lists in cells",
+        "name": "Dropdown-Listen in Zellen"
+      },
+      "named-ranges": {
+        "english": "Name cells and use the names",
+        "name": "Zellen benennen und Namen verwenden"
       }
     },
     "figma": {
@@ -11768,6 +12088,18 @@
       "built-in-ai-assistant": {
         "english": "Built-in AI assistant",
         "name": "Eingebauter KI-Assistent"
+      },
+      "translate": {
+        "english": "Translate a page",
+        "name": "Seite übersetzen"
+      },
+      "profiles": {
+        "english": "Keep people or work apart",
+        "name": "Personen- und Arbeitsprofile getrennt halten"
+      },
+      "reading-list": {
+        "english": "Save a page to read later",
+        "name": "Seite zum späteren Lesen speichern"
       }
     },
     "google-docs": {
@@ -12042,6 +12374,18 @@
       "phone-app": {
         "english": "An app for your phone",
         "name": "App für Ihr Handy"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "Zeilen und Spalten einfrieren"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "Mit mehreren Tabellenblättern arbeiten"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "Zellen nach ihrem Wert einfärben"
       }
     },
     "illustrator": {
@@ -13128,6 +13472,18 @@
       "own-agent": {
         "english": "Build decks from Claude or ChatGPT",
         "name": "Decks aus Claude oder ChatGPT erstellen"
+      },
+      "themes": {
+        "english": "Give a whole deck one look",
+        "name": "Gesamtes Deck einheitlich gestalten"
+      },
+      "share-link": {
+        "english": "Share a deck with a link",
+        "name": "Deck per Link teilen"
+      },
+      "tables-and-charts": {
+        "english": "Add tables and charts",
+        "name": "Tabellen und Diagramme hinzufügen"
       }
     },
     "pixelmator": {
@@ -13344,6 +13700,18 @@
       "tracker:Password protection": {
         "english": "Password protection",
         "name": "Passwortschutz"
+      },
+      "themes": {
+        "english": "Give a whole deck one look",
+        "name": "Gesamtes Deck einheitlich gestalten"
+      },
+      "shapes": {
+        "english": "Draw and line up shapes",
+        "name": "Formen zeichnen und ausrichten"
+      },
+      "tables": {
+        "english": "Add tables",
+        "name": "Tabellen hinzufügen"
       }
     },
     "premiere-pro": {
@@ -13504,6 +13872,22 @@
       "linux": {
         "english": "Runs on Linux",
         "name": "Läuft unter Linux"
+      },
+      "chords-and-lyrics": {
+        "english": "Chord symbols and lyrics",
+        "name": "Akkordsymbole und Liedtext"
+      },
+      "playing-marks": {
+        "english": "Dynamics, slurs and articulations",
+        "name": "Dynamik, Bögen und Artikulation"
+      },
+      "repeats": {
+        "english": "Repeats and rehearsal marks",
+        "name": "Wiederholungen und Probemarken"
+      },
+      "transpose": {
+        "english": "Transpose a score or part",
+        "name": "Partitur oder Stimme transponieren"
       }
     },
     "solidworks": {
@@ -15124,6 +15508,14 @@
       "source-code": {
         "english": "Read the source code",
         "name": "Ler o código-fonte"
+      },
+      "user-activity": {
+        "english": "Look up one person’s activity",
+        "name": "Consultar a atividade de uma pessoa"
+      },
+      "export-data": {
+        "english": "Export chart data",
+        "name": "Exportar dados do gráfico"
       }
     },
     "apple-notes": {
@@ -15338,6 +15730,14 @@
       "tracker:OMF export": {
         "english": "OMF export",
         "name": "Exportação em OMF"
+      },
+      "fades": {
+        "english": "Fades and crossfades",
+        "name": "Fade e crossfade"
+      },
+      "loudness": {
+        "english": "Match loudness or peak level across clips",
+        "name": "Igualar loudness ou nível de pico entre clipes"
       }
     },
     "autocad": {
@@ -16258,6 +16658,54 @@
       "tracker:Office Scripts": {
         "english": "Office Scripts",
         "name": "Office Scripts"
+      },
+      "format-cells": {
+        "english": "Format numbers and cells",
+        "name": "Formatar números e células"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "Congelar linhas e colunas"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "Trabalhar com várias planilhas"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "Colorir células pelo valor"
+      },
+      "print-sheet": {
+        "english": "Print a sheet",
+        "name": "Imprimir uma planilha"
+      },
+      "lookups": {
+        "english": "Look up a value in another list",
+        "name": "Procurar um valor em outra lista"
+      },
+      "conditional-totals": {
+        "english": "Add up only matching rows",
+        "name": "Somar apenas linhas correspondentes"
+      },
+      "csv": {
+        "english": "Open a CSV file",
+        "name": "Abrir um arquivo CSV"
+      },
+      "tables": {
+        "english": "Tables with a total row",
+        "name": "Tabelas com linha de total"
+      },
+      "split-column": {
+        "english": "Split a column in two",
+        "name": "Dividir uma coluna em duas"
+      },
+      "dropdowns": {
+        "english": "Drop-down lists in cells",
+        "name": "Listas suspensas em células"
+      },
+      "named-ranges": {
+        "english": "Name cells and use the names",
+        "name": "Nomear células e usar os nomes"
       }
     },
     "figma": {
@@ -16738,6 +17186,18 @@
       "built-in-ai-assistant": {
         "english": "Built-in AI assistant",
         "name": "Assistente de IA integrado"
+      },
+      "translate": {
+        "english": "Translate a page",
+        "name": "Traduzir uma página"
+      },
+      "profiles": {
+        "english": "Keep people or work apart",
+        "name": "Separar perfis pessoais e de trabalho"
+      },
+      "reading-list": {
+        "english": "Save a page to read later",
+        "name": "Salvar uma página para ler depois"
       }
     },
     "google-docs": {
@@ -17012,6 +17472,18 @@
       "phone-app": {
         "english": "An app for your phone",
         "name": "Um app para o seu celular"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "Congelar linhas e colunas"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "Trabalhar com várias planilhas"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "Colorir células pelo valor"
       }
     },
     "illustrator": {
@@ -18066,6 +18538,18 @@
       "own-agent": {
         "english": "Build decks from Claude or ChatGPT",
         "name": "Criar apresentações a partir do Claude ou do ChatGPT"
+      },
+      "themes": {
+        "english": "Give a whole deck one look",
+        "name": "Usar um visual único em toda a apresentação"
+      },
+      "share-link": {
+        "english": "Share a deck with a link",
+        "name": "Compartilhar a apresentação por link"
+      },
+      "tables-and-charts": {
+        "english": "Add tables and charts",
+        "name": "Adicionar tabelas e gráficos"
       }
     },
     "pixelmator": {
@@ -18282,6 +18766,18 @@
       "tracker:Password protection": {
         "english": "Password protection",
         "name": "Proteção por senha"
+      },
+      "themes": {
+        "english": "Give a whole deck one look",
+        "name": "Usar um visual único em toda a apresentação"
+      },
+      "shapes": {
+        "english": "Draw and line up shapes",
+        "name": "Desenhar e alinhar formas"
+      },
+      "tables": {
+        "english": "Add tables",
+        "name": "Adicionar tabelas"
       }
     },
     "premiere-pro": {
@@ -18442,6 +18938,22 @@
       "linux": {
         "english": "Runs on Linux",
         "name": "Roda no Linux"
+      },
+      "chords-and-lyrics": {
+        "english": "Chord symbols and lyrics",
+        "name": "Cifras e letras de música"
+      },
+      "playing-marks": {
+        "english": "Dynamics, slurs and articulations",
+        "name": "Dinâmicas, ligaduras e articulações"
+      },
+      "repeats": {
+        "english": "Repeats and rehearsal marks",
+        "name": "Repetições e marcas de ensaio"
+      },
+      "transpose": {
+        "english": "Transpose a score or part",
+        "name": "Transpor uma partitura ou parte"
       }
     },
     "solidworks": {
@@ -20034,6 +20546,14 @@
       "source-code": {
         "english": "Read the source code",
         "name": "查看源代码"
+      },
+      "user-activity": {
+        "english": "Look up one person’s activity",
+        "name": "查询某个人的活动"
+      },
+      "export-data": {
+        "english": "Export chart data",
+        "name": "导出图表数据"
       }
     },
     "apple-notes": {
@@ -20248,6 +20768,14 @@
       "tracker:OMF export": {
         "english": "OMF export",
         "name": "OMF 导出"
+      },
+      "fades": {
+        "english": "Fades and crossfades",
+        "name": "淡入淡出和交叉淡化"
+      },
+      "loudness": {
+        "english": "Match loudness or peak level across clips",
+        "name": "匹配各片段响度或峰值电平"
       }
     },
     "autocad": {
@@ -21168,6 +21696,54 @@
       "tracker:Office Scripts": {
         "english": "Office Scripts",
         "name": "Office Scripts"
+      },
+      "format-cells": {
+        "english": "Format numbers and cells",
+        "name": "设置数字和单元格格式"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "冻结行和列"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "跨多个工作表操作"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "按值给单元格着色"
+      },
+      "print-sheet": {
+        "english": "Print a sheet",
+        "name": "打印工作表"
+      },
+      "lookups": {
+        "english": "Look up a value in another list",
+        "name": "在另一个列表中查找值"
+      },
+      "conditional-totals": {
+        "english": "Add up only matching rows",
+        "name": "只汇总匹配的行"
+      },
+      "csv": {
+        "english": "Open a CSV file",
+        "name": "打开 CSV 文件"
+      },
+      "tables": {
+        "english": "Tables with a total row",
+        "name": "带合计行的表格"
+      },
+      "split-column": {
+        "english": "Split a column in two",
+        "name": "将一列分成两列"
+      },
+      "dropdowns": {
+        "english": "Drop-down lists in cells",
+        "name": "单元格下拉列表"
+      },
+      "named-ranges": {
+        "english": "Name cells and use the names",
+        "name": "命名单元格并使用名称"
       }
     },
     "figma": {
@@ -21648,6 +22224,18 @@
       "built-in-ai-assistant": {
         "english": "Built-in AI assistant",
         "name": "内置 AI 助手"
+      },
+      "translate": {
+        "english": "Translate a page",
+        "name": "翻译页面"
+      },
+      "profiles": {
+        "english": "Keep people or work apart",
+        "name": "分开使用个人和工作配置文件"
+      },
+      "reading-list": {
+        "english": "Save a page to read later",
+        "name": "保存页面以便稍后阅读"
       }
     },
     "google-docs": {
@@ -21922,6 +22510,18 @@
       "phone-app": {
         "english": "An app for your phone",
         "name": "手机应用"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "冻结行和列"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "跨多个工作表操作"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "按值给单元格着色"
       }
     },
     "illustrator": {
@@ -23008,6 +23608,18 @@
       "own-agent": {
         "english": "Build decks from Claude or ChatGPT",
         "name": "从 Claude 或 ChatGPT 生成演示"
+      },
+      "themes": {
+        "english": "Give a whole deck one look",
+        "name": "让整个演示文稿风格统一"
+      },
+      "share-link": {
+        "english": "Share a deck with a link",
+        "name": "通过链接分享演示文稿"
+      },
+      "tables-and-charts": {
+        "english": "Add tables and charts",
+        "name": "添加表格和图表"
       }
     },
     "pixelmator": {
@@ -23224,6 +23836,18 @@
       "tracker:Password protection": {
         "english": "Password protection",
         "name": "密码保护"
+      },
+      "themes": {
+        "english": "Give a whole deck one look",
+        "name": "让整个演示文稿风格统一"
+      },
+      "shapes": {
+        "english": "Draw and line up shapes",
+        "name": "绘制并对齐形状"
+      },
+      "tables": {
+        "english": "Add tables",
+        "name": "添加表格"
       }
     },
     "premiere-pro": {
@@ -23384,6 +24008,22 @@
       "linux": {
         "english": "Runs on Linux",
         "name": "支持 Linux"
+      },
+      "chords-and-lyrics": {
+        "english": "Chord symbols and lyrics",
+        "name": "和弦符号和歌词"
+      },
+      "playing-marks": {
+        "english": "Dynamics, slurs and articulations",
+        "name": "力度、连音线和演奏记号"
+      },
+      "repeats": {
+        "english": "Repeats and rehearsal marks",
+        "name": "反复记号和排练记号"
+      },
+      "transpose": {
+        "english": "Transpose a score or part",
+        "name": "移调乐谱或声部"
       }
     },
     "solidworks": {
@@ -24984,6 +25624,14 @@
       "source-code": {
         "english": "Read the source code",
         "name": "閱讀原始碼"
+      },
+      "user-activity": {
+        "english": "Look up one person’s activity",
+        "name": "查看個別使用者的活動"
+      },
+      "export-data": {
+        "english": "Export chart data",
+        "name": "匯出圖表資料"
       }
     },
     "apple-notes": {
@@ -25218,6 +25866,14 @@
       "tracker:After Effects plug-ins": {
         "english": "After Effects plug-ins",
         "name": "After Effects 外掛"
+      },
+      "fades": {
+        "english": "Fades and crossfades",
+        "name": "淡入淡出與交叉淡化"
+      },
+      "loudness": {
+        "english": "Match loudness or peak level across clips",
+        "name": "跨片段匹配響度或峰值電平"
       }
     },
     "autocad": {
@@ -26222,6 +26878,54 @@
       "tracker:Image sequence export": {
         "english": "Image sequence export",
         "name": "影像序列匯出"
+      },
+      "format-cells": {
+        "english": "Format numbers and cells",
+        "name": "設定數字與儲存格格式"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "凍結列與欄"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "跨多個工作表作業"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "依數值為儲存格著色"
+      },
+      "print-sheet": {
+        "english": "Print a sheet",
+        "name": "列印工作表"
+      },
+      "lookups": {
+        "english": "Look up a value in another list",
+        "name": "在另一個清單中尋找值"
+      },
+      "conditional-totals": {
+        "english": "Add up only matching rows",
+        "name": "只加總符合條件的列"
+      },
+      "csv": {
+        "english": "Open a CSV file",
+        "name": "開啟 CSV 檔案"
+      },
+      "tables": {
+        "english": "Tables with a total row",
+        "name": "含總計列的表格"
+      },
+      "split-column": {
+        "english": "Split a column in two",
+        "name": "將一欄拆成兩欄"
+      },
+      "dropdowns": {
+        "english": "Drop-down lists in cells",
+        "name": "儲存格下拉式清單"
+      },
+      "named-ranges": {
+        "english": "Name cells and use the names",
+        "name": "為儲存格命名並使用名稱"
       }
     },
     "figma": {
@@ -26654,6 +27358,18 @@
       "built-in-ai-assistant": {
         "english": "Built-in AI assistant",
         "name": "內建 AI 助手"
+      },
+      "translate": {
+        "english": "Translate a page",
+        "name": "翻譯網頁"
+      },
+      "profiles": {
+        "english": "Keep people or work apart",
+        "name": "區分不同使用者與工作設定檔"
+      },
+      "reading-list": {
+        "english": "Save a page to read later",
+        "name": "儲存網頁稍後閱讀"
       }
     },
     "google-docs": {
@@ -26880,6 +27596,18 @@
       "phone-app": {
         "english": "An app for your phone",
         "name": "手機應用程式"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "凍結列與欄"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "跨多個工作表作業"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "依數值為儲存格著色"
       }
     },
     "illustrator": {
@@ -27934,6 +28662,18 @@
       "own-agent": {
         "english": "Build decks from Claude or ChatGPT",
         "name": "以 Claude 或 ChatGPT 建立簡報"
+      },
+      "themes": {
+        "english": "Give a whole deck one look",
+        "name": "為整份簡報設定統一風格"
+      },
+      "share-link": {
+        "english": "Share a deck with a link",
+        "name": "用連結分享簡報"
+      },
+      "tables-and-charts": {
+        "english": "Add tables and charts",
+        "name": "新增表格與圖表"
       }
     },
     "pixelmator": {
@@ -28150,6 +28890,18 @@
       "tracker:Password protection": {
         "english": "Password protection",
         "name": "密碼保護"
+      },
+      "themes": {
+        "english": "Give a whole deck one look",
+        "name": "為整份簡報設定統一風格"
+      },
+      "shapes": {
+        "english": "Draw and line up shapes",
+        "name": "繪製並對齊形狀"
+      },
+      "tables": {
+        "english": "Add tables",
+        "name": "新增表格"
       }
     },
     "premiere-pro": {
@@ -28262,6 +29014,22 @@
       "linux": {
         "english": "Runs on Linux",
         "name": "在 Linux 上執行"
+      },
+      "chords-and-lyrics": {
+        "english": "Chord symbols and lyrics",
+        "name": "和弦符號與歌詞"
+      },
+      "playing-marks": {
+        "english": "Dynamics, slurs and articulations",
+        "name": "力度、連音線與演奏記號"
+      },
+      "repeats": {
+        "english": "Repeats and rehearsal marks",
+        "name": "反覆記號與排練記號"
+      },
+      "transpose": {
+        "english": "Transpose a score or part",
+        "name": "將總譜或分譜移調"
       }
     },
     "solidworks": {
@@ -29894,6 +30662,14 @@
       "source-code": {
         "english": "Read the source code",
         "name": "ソースコードを読む"
+      },
+      "user-activity": {
+        "english": "Look up one person’s activity",
+        "name": "特定の人のアクティビティを検索"
+      },
+      "export-data": {
+        "english": "Export chart data",
+        "name": "チャートデータをエクスポート"
       }
     },
     "apple-notes": {
@@ -30108,6 +30884,14 @@
       "tracker:OMF export": {
         "english": "OMF export",
         "name": "OMFエクスポート"
+      },
+      "fades": {
+        "english": "Fades and crossfades",
+        "name": "フェードとクロスフェード"
+      },
+      "loudness": {
+        "english": "Match loudness or peak level across clips",
+        "name": "クリップ間でラウドネスまたはピークレベルを揃える"
       }
     },
     "autocad": {
@@ -31028,6 +31812,54 @@
       "tracker:Office Scripts": {
         "english": "Office Scripts",
         "name": "Office Scripts"
+      },
+      "format-cells": {
+        "english": "Format numbers and cells",
+        "name": "数値とセルの書式"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "行と列を固定"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "複数のシートで作業"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "値に応じてセルの色を変える"
+      },
+      "print-sheet": {
+        "english": "Print a sheet",
+        "name": "シートを印刷"
+      },
+      "lookups": {
+        "english": "Look up a value in another list",
+        "name": "別のリストで値を検索"
+      },
+      "conditional-totals": {
+        "english": "Add up only matching rows",
+        "name": "条件に一致する行のみ合計"
+      },
+      "csv": {
+        "english": "Open a CSV file",
+        "name": "CSVファイルを開く"
+      },
+      "tables": {
+        "english": "Tables with a total row",
+        "name": "合計行付きテーブル"
+      },
+      "split-column": {
+        "english": "Split a column in two",
+        "name": "列を2つに分割"
+      },
+      "dropdowns": {
+        "english": "Drop-down lists in cells",
+        "name": "セル内のドロップダウンリスト"
+      },
+      "named-ranges": {
+        "english": "Name cells and use the names",
+        "name": "セルに名前を付けて使用"
       }
     },
     "figma": {
@@ -31508,6 +32340,18 @@
       "built-in-ai-assistant": {
         "english": "Built-in AI assistant",
         "name": "標準搭載のAIアシスタント"
+      },
+      "translate": {
+        "english": "Translate a page",
+        "name": "ページを翻訳"
+      },
+      "profiles": {
+        "english": "Keep people or work apart",
+        "name": "人や仕事ごとに分ける"
+      },
+      "reading-list": {
+        "english": "Save a page to read later",
+        "name": "後で読むページを保存"
       }
     },
     "google-docs": {
@@ -31782,6 +32626,18 @@
       "phone-app": {
         "english": "An app for your phone",
         "name": "スマホ用アプリ"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "行と列を固定"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "複数のシートで作業"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "値に応じてセルの色を変える"
       }
     },
     "illustrator": {
@@ -32836,6 +33692,18 @@
       "own-agent": {
         "english": "Build decks from Claude or ChatGPT",
         "name": "Claude/ChatGPTからデッキを作成"
+      },
+      "themes": {
+        "english": "Give a whole deck one look",
+        "name": "資料全体を統一したテーマにする"
+      },
+      "share-link": {
+        "english": "Share a deck with a link",
+        "name": "リンクで資料を共有"
+      },
+      "tables-and-charts": {
+        "english": "Add tables and charts",
+        "name": "表とグラフを追加"
       }
     },
     "pixelmator": {
@@ -33052,6 +33920,18 @@
       "tracker:Password protection": {
         "english": "Password protection",
         "name": "パスワード保護"
+      },
+      "themes": {
+        "english": "Give a whole deck one look",
+        "name": "資料全体を統一したテーマにする"
+      },
+      "shapes": {
+        "english": "Draw and line up shapes",
+        "name": "図形を描いて配置をそろえる"
+      },
+      "tables": {
+        "english": "Add tables",
+        "name": "表を追加"
       }
     },
     "premiere-pro": {
@@ -33212,6 +34092,22 @@
       "linux": {
         "english": "Runs on Linux",
         "name": "Linuxで実行"
+      },
+      "chords-and-lyrics": {
+        "english": "Chord symbols and lyrics",
+        "name": "コード記号と歌詞"
+      },
+      "playing-marks": {
+        "english": "Dynamics, slurs and articulations",
+        "name": "強弱、スラー、アーティキュレーション"
+      },
+      "repeats": {
+        "english": "Repeats and rehearsal marks",
+        "name": "リピート記号とリハーサル記号"
+      },
+      "transpose": {
+        "english": "Transpose a score or part",
+        "name": "楽譜やパートを移調"
       }
     },
     "solidworks": {
@@ -34804,6 +35700,14 @@
       "source-code": {
         "english": "Read the source code",
         "name": "소스 코드 읽기"
+      },
+      "user-activity": {
+        "english": "Look up one person’s activity",
+        "name": "한 사람의 활동 조회"
+      },
+      "export-data": {
+        "english": "Export chart data",
+        "name": "차트 데이터 내보내기"
       }
     },
     "apple-notes": {
@@ -35018,6 +35922,14 @@
       "tracker:OMF export": {
         "english": "OMF export",
         "name": "OMF 내보내기"
+      },
+      "fades": {
+        "english": "Fades and crossfades",
+        "name": "페이드와 크로스페이드"
+      },
+      "loudness": {
+        "english": "Match loudness or peak level across clips",
+        "name": "클립 간 라우드니스 또는 피크 레벨 일치"
       }
     },
     "autocad": {
@@ -35938,6 +36850,54 @@
       "tracker:Office Scripts": {
         "english": "Office Scripts",
         "name": "Office Scripts"
+      },
+      "format-cells": {
+        "english": "Format numbers and cells",
+        "name": "숫자와 셀 서식"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "행과 열 고정"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "여러 시트에서 작업"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "값에 따라 셀 색상 지정"
+      },
+      "print-sheet": {
+        "english": "Print a sheet",
+        "name": "시트 인쇄"
+      },
+      "lookups": {
+        "english": "Look up a value in another list",
+        "name": "다른 목록에서 값 찾기"
+      },
+      "conditional-totals": {
+        "english": "Add up only matching rows",
+        "name": "일치하는 행만 합산하기"
+      },
+      "csv": {
+        "english": "Open a CSV file",
+        "name": "CSV 파일 열기"
+      },
+      "tables": {
+        "english": "Tables with a total row",
+        "name": "합계 행이 있는 표"
+      },
+      "split-column": {
+        "english": "Split a column in two",
+        "name": "열을 두 개로 나누기"
+      },
+      "dropdowns": {
+        "english": "Drop-down lists in cells",
+        "name": "셀 내 드롭다운 목록"
+      },
+      "named-ranges": {
+        "english": "Name cells and use the names",
+        "name": "셀에 이름을 지정하고 그 이름을 사용하기"
       }
     },
     "figma": {
@@ -36418,6 +37378,18 @@
       "built-in-ai-assistant": {
         "english": "Built-in AI assistant",
         "name": "내장 AI 어시스턴트"
+      },
+      "translate": {
+        "english": "Translate a page",
+        "name": "페이지 번역"
+      },
+      "profiles": {
+        "english": "Keep people or work apart",
+        "name": "개인과 업무 프로필 분리"
+      },
+      "reading-list": {
+        "english": "Save a page to read later",
+        "name": "나중에 읽을 페이지 저장"
       }
     },
     "google-docs": {
@@ -36692,6 +37664,18 @@
       "phone-app": {
         "english": "An app for your phone",
         "name": "휴대폰용 앱"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "행과 열 고정"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "여러 시트에서 작업"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "값에 따라 셀 색상 지정"
       }
     },
     "illustrator": {
@@ -37746,6 +38730,18 @@
       "own-agent": {
         "english": "Build decks from Claude or ChatGPT",
         "name": "Claude나 ChatGPT로 덱 만들기"
+      },
+      "themes": {
+        "english": "Give a whole deck one look",
+        "name": "덱 전체에 통일된 테마 적용"
+      },
+      "share-link": {
+        "english": "Share a deck with a link",
+        "name": "링크로 덱 공유"
+      },
+      "tables-and-charts": {
+        "english": "Add tables and charts",
+        "name": "표와 차트 추가"
       }
     },
     "pixelmator": {
@@ -37962,6 +38958,18 @@
       "tracker:Password protection": {
         "english": "Password protection",
         "name": "비밀번호 보호"
+      },
+      "themes": {
+        "english": "Give a whole deck one look",
+        "name": "덱 전체에 통일된 테마 적용"
+      },
+      "shapes": {
+        "english": "Draw and line up shapes",
+        "name": "도형 그리기와 정렬"
+      },
+      "tables": {
+        "english": "Add tables",
+        "name": "표 추가"
       }
     },
     "premiere-pro": {
@@ -38122,6 +39130,22 @@
       "linux": {
         "english": "Runs on Linux",
         "name": "Linux에서 실행"
+      },
+      "chords-and-lyrics": {
+        "english": "Chord symbols and lyrics",
+        "name": "코드 기호와 가사"
+      },
+      "playing-marks": {
+        "english": "Dynamics, slurs and articulations",
+        "name": "셈여림, 슬러와 아티큘레이션"
+      },
+      "repeats": {
+        "english": "Repeats and rehearsal marks",
+        "name": "반복 부호와 리허설 표시"
+      },
+      "transpose": {
+        "english": "Transpose a score or part",
+        "name": "악보나 파트 조옮김"
       }
     },
     "solidworks": {
@@ -39718,6 +40742,14 @@
       "source-code": {
         "english": "Read the source code",
         "name": "सोर्स कोड पढ़ना"
+      },
+      "user-activity": {
+        "english": "Look up one person’s activity",
+        "name": "किसी व्यक्ति की गतिविधि देखें"
+      },
+      "export-data": {
+        "english": "Export chart data",
+        "name": "चार्ट डेटा निर्यात करें"
       }
     },
     "apple-notes": {
@@ -39932,6 +40964,14 @@
       "tracker:OMF export": {
         "english": "OMF export",
         "name": "OMF निर्यात"
+      },
+      "fades": {
+        "english": "Fades and crossfades",
+        "name": "फ़ेड और क्रॉसफ़ेड"
+      },
+      "loudness": {
+        "english": "Match loudness or peak level across clips",
+        "name": "क्लिपों में ध्वनि-प्रबलता या शिखर स्तर का मिलान करें"
       }
     },
     "autocad": {
@@ -40852,6 +41892,54 @@
       "tracker:Office Scripts": {
         "english": "Office Scripts",
         "name": "Office Scripts"
+      },
+      "format-cells": {
+        "english": "Format numbers and cells",
+        "name": "संख्याएँ और सेल फ़ॉर्मेट करें"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "पंक्तियाँ और स्तंभ फ़्रीज़ करें"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "कई शीटों के साथ काम करें"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "मान के अनुसार सेल रंगें"
+      },
+      "print-sheet": {
+        "english": "Print a sheet",
+        "name": "शीट प्रिंट करें"
+      },
+      "lookups": {
+        "english": "Look up a value in another list",
+        "name": "दूसरी सूची में मान खोजें"
+      },
+      "conditional-totals": {
+        "english": "Add up only matching rows",
+        "name": "केवल मेल खाने वाली पंक्तियों का योग करें"
+      },
+      "csv": {
+        "english": "Open a CSV file",
+        "name": "CSV फ़ाइल खोलें"
+      },
+      "tables": {
+        "english": "Tables with a total row",
+        "name": "योग पंक्ति वाली तालिकाएँ"
+      },
+      "split-column": {
+        "english": "Split a column in two",
+        "name": "स्तंभ को दो भागों में विभाजित करें"
+      },
+      "dropdowns": {
+        "english": "Drop-down lists in cells",
+        "name": "सेल में ड्रॉप-डाउन सूचियाँ"
+      },
+      "named-ranges": {
+        "english": "Name cells and use the names",
+        "name": "सेल को नाम दें और नामों का उपयोग करें"
       }
     },
     "figma": {
@@ -41332,6 +42420,18 @@
       "built-in-ai-assistant": {
         "english": "Built-in AI assistant",
         "name": "अंतर्निहित AI सहायक"
+      },
+      "translate": {
+        "english": "Translate a page",
+        "name": "पेज का अनुवाद करें"
+      },
+      "profiles": {
+        "english": "Keep people or work apart",
+        "name": "लोगों या काम को अलग रखें"
+      },
+      "reading-list": {
+        "english": "Save a page to read later",
+        "name": "बाद में पढ़ने के लिए पेज सहेजें"
       }
     },
     "google-docs": {
@@ -41606,6 +42706,18 @@
       "phone-app": {
         "english": "An app for your phone",
         "name": "आपके फ़ोन के लिए ऐप"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "पंक्तियाँ और स्तंभ फ़्रीज़ करें"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "कई शीटों के साथ काम करें"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "मान के अनुसार सेल रंगें"
       }
     },
     "illustrator": {
@@ -42692,6 +43804,18 @@
       "own-agent": {
         "english": "Build decks from Claude or ChatGPT",
         "name": "Claude या ChatGPT से डेक बनाना"
+      },
+      "themes": {
+        "english": "Give a whole deck one look",
+        "name": "पूरे डेक को एक जैसा लुक दें"
+      },
+      "share-link": {
+        "english": "Share a deck with a link",
+        "name": "लिंक से डेक साझा करें"
+      },
+      "tables-and-charts": {
+        "english": "Add tables and charts",
+        "name": "तालिकाएँ और चार्ट जोड़ें"
       }
     },
     "pixelmator": {
@@ -42908,6 +44032,18 @@
       "tracker:Password protection": {
         "english": "Password protection",
         "name": "पासवर्ड सुरक्षा"
+      },
+      "themes": {
+        "english": "Give a whole deck one look",
+        "name": "पूरे डेक को एक जैसा लुक दें"
+      },
+      "shapes": {
+        "english": "Draw and line up shapes",
+        "name": "आकृतियाँ बनाएँ और संरेखित करें"
+      },
+      "tables": {
+        "english": "Add tables",
+        "name": "तालिकाएँ जोड़ें"
       }
     },
     "premiere-pro": {
@@ -43068,6 +44204,22 @@
       "linux": {
         "english": "Runs on Linux",
         "name": "Linux पर चलता है"
+      },
+      "chords-and-lyrics": {
+        "english": "Chord symbols and lyrics",
+        "name": "कॉर्ड चिन्ह और गीत के बोल"
+      },
+      "playing-marks": {
+        "english": "Dynamics, slurs and articulations",
+        "name": "डायनामिक्स, स्लर और आर्टिकुलेशन"
+      },
+      "repeats": {
+        "english": "Repeats and rehearsal marks",
+        "name": "दोहराव और रिहर्सल चिन्ह"
+      },
+      "transpose": {
+        "english": "Transpose a score or part",
+        "name": "स्कोर या पार्ट ट्रांसपोज़ करें"
       }
     },
     "solidworks": {
@@ -44692,6 +45844,14 @@
       "source-code": {
         "english": "Read the source code",
         "name": "قراءة الشيفرة المصدرية"
+      },
+      "user-activity": {
+        "english": "Look up one person’s activity",
+        "name": "البحث عن نشاط شخص واحد"
+      },
+      "export-data": {
+        "english": "Export chart data",
+        "name": "تصدير بيانات المخطط"
       }
     },
     "apple-notes": {
@@ -44906,6 +46066,14 @@
       "tracker:OMF export": {
         "english": "OMF export",
         "name": "تصدير OMF"
+      },
+      "fades": {
+        "english": "Fades and crossfades",
+        "name": "التلاشي والتلاشي المتقاطع"
+      },
+      "loudness": {
+        "english": "Match loudness or peak level across clips",
+        "name": "مطابقة جهارة الصوت أو مستوى الذروة عبر المقاطع"
       }
     },
     "autocad": {
@@ -45826,6 +46994,54 @@
       "tracker:Office Scripts": {
         "english": "Office Scripts",
         "name": "Office Scripts"
+      },
+      "format-cells": {
+        "english": "Format numbers and cells",
+        "name": "تنسيق الأرقام والخلايا"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "تجميد الصفوف والأعمدة"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "العمل عبر عدة أوراق"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "تلوين الخلايا حسب قيمتها"
+      },
+      "print-sheet": {
+        "english": "Print a sheet",
+        "name": "طباعة ورقة"
+      },
+      "lookups": {
+        "english": "Look up a value in another list",
+        "name": "البحث عن قيمة في قائمة أخرى"
+      },
+      "conditional-totals": {
+        "english": "Add up only matching rows",
+        "name": "جمع الصفوف المطابقة فقط"
+      },
+      "csv": {
+        "english": "Open a CSV file",
+        "name": "فتح ملف CSV"
+      },
+      "tables": {
+        "english": "Tables with a total row",
+        "name": "جداول تتضمن صف الإجمالي"
+      },
+      "split-column": {
+        "english": "Split a column in two",
+        "name": "تقسيم عمود إلى عمودين"
+      },
+      "dropdowns": {
+        "english": "Drop-down lists in cells",
+        "name": "قوائم منسدلة في الخلايا"
+      },
+      "named-ranges": {
+        "english": "Name cells and use the names",
+        "name": "تسمية الخلايا واستخدام الأسماء"
       }
     },
     "figma": {
@@ -46306,6 +47522,18 @@
       "built-in-ai-assistant": {
         "english": "Built-in AI assistant",
         "name": "مساعد ذكاء اصطناعي مدمج"
+      },
+      "translate": {
+        "english": "Translate a page",
+        "name": "ترجمة صفحة"
+      },
+      "profiles": {
+        "english": "Keep people or work apart",
+        "name": "إبقاء حسابات الأشخاص والعمل منفصلة"
+      },
+      "reading-list": {
+        "english": "Save a page to read later",
+        "name": "حفظ صفحة لقراءتها لاحقًا"
       }
     },
     "google-docs": {
@@ -46580,6 +47808,18 @@
       "phone-app": {
         "english": "An app for your phone",
         "name": "تطبيق لهاتفك"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "تجميد الصفوف والأعمدة"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "العمل عبر عدة أوراق"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "تلوين الخلايا حسب قيمتها"
       }
     },
     "illustrator": {
@@ -47666,6 +48906,18 @@
       "own-agent": {
         "english": "Build decks from Claude or ChatGPT",
         "name": "بناء العروض التقديمية من Claude أو ChatGPT"
+      },
+      "themes": {
+        "english": "Give a whole deck one look",
+        "name": "إعطاء العرض بالكامل مظهرًا موحدًا"
+      },
+      "share-link": {
+        "english": "Share a deck with a link",
+        "name": "مشاركة عرض عبر رابط"
+      },
+      "tables-and-charts": {
+        "english": "Add tables and charts",
+        "name": "إضافة جداول ومخططات"
       }
     },
     "pixelmator": {
@@ -47882,6 +49134,18 @@
       "tracker:Password protection": {
         "english": "Password protection",
         "name": "الحماية بكلمة مرور"
+      },
+      "themes": {
+        "english": "Give a whole deck one look",
+        "name": "إعطاء العرض بالكامل مظهرًا موحدًا"
+      },
+      "shapes": {
+        "english": "Draw and line up shapes",
+        "name": "رسم الأشكال ومحاذاتها"
+      },
+      "tables": {
+        "english": "Add tables",
+        "name": "إضافة جداول"
       }
     },
     "premiere-pro": {
@@ -48042,6 +49306,22 @@
       "linux": {
         "english": "Runs on Linux",
         "name": "يعمل على Linux"
+      },
+      "chords-and-lyrics": {
+        "english": "Chord symbols and lyrics",
+        "name": "رموز الأوتار والكلمات"
+      },
+      "playing-marks": {
+        "english": "Dynamics, slurs and articulations",
+        "name": "علامات الديناميكية وأقواس الربط وعلامات الأداء"
+      },
+      "repeats": {
+        "english": "Repeats and rehearsal marks",
+        "name": "التكرارات وعلامات البروفة"
+      },
+      "transpose": {
+        "english": "Transpose a score or part",
+        "name": "تحويل مقام مقطوعة أو جزء منها"
       }
     },
     "solidworks": {

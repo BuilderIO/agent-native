@@ -38,6 +38,7 @@ import { ComparisonQuestions } from "./store-comparison-questions";
 import { desktopSuites, prices } from "./store-comparison-sources";
 import {
   appScreenshots,
+  listingCopies,
   appGroups,
   canPromote,
   groupForApp,
@@ -104,13 +105,12 @@ import { modImage } from "./store-mods-data";
 import { modName } from "./store-mods-text";
 import { MakeModAction, StoreActions } from "./store-open";
 import { modHref, modsHub } from "./store-pages";
-import { themedTiles } from "./store-palettes";
 import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
 import { type FeatureGrid, featureReport } from "./store-photo-report-data";
 import { PictureCredit } from "./store-picture-credit";
 import { recommendationFor } from "./store-recommendations";
-import { reviewCopy } from "./store-review-data";
+import { reviewCopy, reviewLinkLabel } from "./store-review-data";
 import {
   gradeColumns,
   gradeCoverage,
@@ -132,6 +132,10 @@ type Page = ReturnType<typeof comparisonPage> & {
   originalScores?: OriginalScores | undefined;
   featureNames?: string[] | undefined;
   appendixNames?: string[] | undefined;
+  separateTests?:
+    | { shared: string; other: string; extra: string; sentence: string }
+    | null
+    | undefined;
 };
 const panel =
   "flex flex-col gap-10 md:gap-14 px-[var(--b-hero-px)] py-[var(--spacing-12)]";
@@ -245,17 +249,15 @@ function GuideCards({
   const t = useT();
   const titleFor = useGuideTitle();
   const { locale } = useLocale();
-  const promos = list.map((guide) => ({ id: guide.cover.id, ...guide }));
   return (
     <div className="grid gap-5 md:grid-cols-2">
-      {themedTiles(promos).map(({ item, theme }) => {
+      {list.map((item) => {
         const clip = appClip(item.cover);
         return (
           <FeatureCard
             key={item.slug}
             name={titleFor(item)}
             badge={<GuideIcon guide={item} />}
-            theme={theme}
             action={t("alternatives.compare")}
             image={clip?.poster ?? item.shot.src}
             video={clip}
@@ -747,6 +749,7 @@ function heroWindows({
           icon: appIcon(app),
           clip: loop(app) ?? slide?.clip,
           slide: opening ?? slide,
+          caption: opening?.caption,
         };
       }),
       {
@@ -754,15 +757,19 @@ function heroWindows({
         icon: brandIcon(slug),
         clip: undefined,
         slide: originalGuide(slug)?.window ?? words.original.slides?.[0],
+        caption: undefined,
       },
     ];
     return {
       note: words.heroNote,
-      windows: tour.flatMap(({ slide, ...item }) =>
+      windows: tour.flatMap(({ slide, caption, ...item }) =>
         slide
           ? [
               {
                 ...item,
+                // A caption describes the still, so a clip leaves it out.
+                caption: item.clip ? undefined : caption,
+                creditsClip: item.clip && needsCredit(item.clip.src),
                 shot: { width: 1600, height: 1000, ...slide },
                 alt: item.clip?.alt ?? slide.alt,
               },
@@ -811,7 +818,7 @@ function heroWindows({
         width: reference.width,
         height: reference.height,
       },
-      alt: reference.caption,
+      alt: reference.alt,
     });
   }
   return { windows, note: words?.heroNote };
@@ -824,7 +831,7 @@ export function guideScreens(
 ) {
   const captures = new Map<
     string,
-    { src: string; alt: string; caption: string }[]
+    { src: string; alt: string; caption?: string | undefined }[]
   >();
   const { decision } = page;
   const primary = apps.find(({ id }) => id === page.primaryId);
@@ -880,7 +887,7 @@ export function guideScreens(
     captures.set(publisher.app, [
       {
         src: publisher.src,
-        alt: publisher.caption,
+        alt: publisher.alt,
         caption: publisher.caption,
       },
     ]);
@@ -895,7 +902,7 @@ export function guideScreens(
     if (roster.length && !roster.includes(name)) continue;
     const slides = captures.get(name) ?? [];
     if (slides.some((item) => item.src === shot.src)) continue;
-    slides.push({ src: shot.src, alt: shot.caption, caption: shot.caption });
+    slides.push({ src: shot.src, alt: shot.alt, caption: shot.caption });
     captures.set(name, slides);
   }
   if (guide.slug === "figma" && page.locale === "en-US")
@@ -910,13 +917,19 @@ export function guideScreens(
       continue;
     }
     const shot = appScreenshots(app).at(0);
-    if (shot && !slides.some((item) => item.src === shot.src)) {
-      const caption =
+    const copy = listingCopies[app.id];
+    if (
+      shot &&
+      !slides.some(
+        ({ src }) => src === shot.src || (copy && src.endsWith("/" + copy)),
+      )
+    ) {
+      const description =
         heroDescriptions[app.id] ??
         page.reading?.options[app.id]?.fit ??
         page.items.find((item) => item.name === app.name)?.description ??
         app.name;
-      slides.push({ src: shot.src, alt: app.name + " · " + caption, caption });
+      slides.push({ src: shot.src, alt: app.name + " · " + description });
     }
     if (slides.length) captures.set(name, slides);
   }
@@ -935,7 +948,6 @@ const sectionCopy = {
   unique: "What’s unique about ",
   good: "The good",
   bad: "The bad",
-  full: "See our full {{app}} breakdown",
   further: "Further reading",
 };
 
@@ -1137,7 +1149,7 @@ function AppSections({
             )}
             {found && (
               <Link to={found.path} className={outlined}>
-                {sectionCopy.full.replace("{{app}}", name)}
+                {reviewLinkLabel(name)}
                 <IconArrowRight size={16} aria-hidden />
               </Link>
             )}
@@ -1467,6 +1479,15 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           products={products}
           {...(page.featureNames ? { matrixLive: true } : {})}
         />
+      )}
+      {page.separateTests && (
+        <p className="mt-4 max-w-[74ch] text-sm font-medium">
+          {t("speed.separateTests", {
+            shared: page.separateTests.shared,
+            other: page.separateTests.other,
+            extra: page.separateTests.extra,
+          })}
+        </p>
       )}
       {(english || scores.length > 0) && (
         <SectionNav
@@ -1928,6 +1949,17 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                 {t("downloadPage.findApp", { app: app.name })}
               </Link>
             ))}
+            {english &&
+              (guideData(guide.slug)?.links ?? []).map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {item.label}
+                </a>
+              ))}
           </nav>
           {english &&
             (guideData(guide.slug)?.method ?? page.originalScores?.standard)

@@ -58,10 +58,11 @@ it.each([390, 1440])(
       event.preventDefault();
     });
     for (const [bar, row, href] of [
+      // oracle-change: Brave has no bar or row now; PostHog is in the top twelve with a review.
       [
-        /^Brave · /,
-        /^Brave Compared with Google Chrome$/,
-        "/apps/reviews/brave/",
+        /^PostHog · /,
+        /^PostHog Compared with Amplitude$/,
+        "/apps/reviews/posthog/",
       ],
       [
         // oracle-change: LibreOffice Writer waits for its file test, and every app with a bar now has a review, so the example without one has only a row.
@@ -195,8 +196,9 @@ it("says what a Development grade measures under the ranking", () => {
     view
       .getByRole("link", { name: new RegExp("^" + app + " Compared") })
       .closest("tr")?.textContent;
-  expect(line("Brave")).toContain("A100");
-  expect(line("Brave")).not.toContain("months");
+  // oracle-change: Brave is no longer ranked; PostHog’s Development grade is also A 100.
+  expect(line("PostHog")).toContain("A100");
+  expect(line("PostHog")).not.toContain("months");
   expect(view.container.textContent).toContain(
     "Development is the share of recent months with a release.",
   );
@@ -263,8 +265,8 @@ it("says a file count without a letter is not part of the Overall", () => {
 // oracle-change: These 19 apps had no place before December 24, 2026. Steve approved showing every app with a grade that counts.
 it("ranks the apps whose scores were on hold", () => {
   const { ranked, ungraded } = rankApps(benchmarkRows().map(guideScore));
-  // oracle-change: Development alone doesn’t make an Overall.
-  expect(ungraded).toEqual(["VS Code (OSS)"]);
+  // oracle-change: Development alone doesn’t make an Overall. Brave and Umami joined VS Code (OSS) when their Features grades were withdrawn.
+  expect(ungraded).toEqual(["Brave", "Umami", "VS Code (OSS)"]);
   expect(ranked.map(({ app }) => app)).toEqual(
     expect.arrayContaining([
       "AFFiNE",
@@ -584,10 +586,14 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     // oracle-change: DBeaver has been timed against DataGrip.
     ["DBeaver", "61.9"],
     ["Brave", "49.3"],
+    // oracle-change: RustyFiles was timed against Finder on December 24.
+    ["RustyFiles", "70.3"],
     ["Zen", "100.0"],
     // oracle-change: Opening the workbook no longer counts, because each app used its own window size.
     ["GridCraft", "29.0"],
     ["LibreOffice Calc", "77.0"],
+    // oracle-change: DbGate was timed against DataGrip on December 24, in its own test.
+    ["DbGate", "100.0"],
   ]);
   const view = show(<StoreBenchmarks rows={rows} />);
   const weights = () =>
@@ -605,7 +611,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   // oracle-change: Performance no longer counts toward Overall, so the other weights grow in proportion.
   expect(weights()).toEqual([57, 29, 14]);
   // oracle-change: SoundCraft’s record is too short for Development to count. Its other two grades keep their relative weights. It gained a yes for cutting clips.
-  expect(find("SoundCraft")?.score).toBe("C74.4");
+  // oracle-change: The new everyday rows raised its Features grade.
+  expect(find("SoundCraft")?.score).toBe("B77.8");
   // oracle-change: Neither has a weight to adjust while it doesn’t count.
   for (const name of ["Performance", "User feedback"])
     expect(view.queryByRole("slider", { name })).toBeNull();
@@ -613,7 +620,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(weights()).toEqual([0, 0, 100]);
   // oracle-change: Only apps with six full months on record can rank on Development alone.
   expect(find("SoundCraft")?.score).toBe("No score");
-  expect(value("Brave")).toBe(development("Brave")?.score);
+  // oracle-change: Brave has no Overall now, so PostHog checks the value.
+  expect(value("PostHog")).toBe(development("PostHog")?.score);
   slide("Compatibility");
   expect(weights()).toEqual([0, 100, 0]);
   // oracle-change: Apps without a file grade have no rank at this weight.
@@ -627,7 +635,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(value("SoundCraft")).toBeCloseTo(100, 0);
   // oracle-change: With all the weight on a grade it doesn’t have, an app goes last without a rank or a score.
   // oracle-change: FilmCraft is on hold now, so VectorCraft stands in for it.
-  for (const app of ["FigCraft", "VectorCraft", "Brave"])
+  // oracle-change: Brave isn’t listed now, so PostHog stands in for it.
+  for (const app of ["FigCraft", "VectorCraft", "PostHog"])
     expect(find(app)).toEqual({ rank: "—", app, score: "No score" });
   // oracle-change: Compatibility alone ranks GridCraft by its Excel result.
   expect(value("GridCraft")).toBeCloseTo(30, 0);
@@ -639,10 +648,11 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   fireEvent.click(view.getByRole("button", { name: "Reset" }));
   expect(weights()).toEqual([57, 29, 14]);
   // oracle-change: SoundCraft’s record is too short for Development to count. Its other two grades keep their relative weights. It gained a yes for cutting clips.
-  expect(find("SoundCraft")?.score).toBe("C74.4");
+  // oracle-change: The new everyday rows raised its Features grade.
+  expect(find("SoundCraft")?.score).toBe("B77.8");
 });
 
-it("switches AppFlowy screenshots, captions and full-size links together", async () => {
+it("switches AppFlowy screenshots and full-size links together, with no words that repeat the picture", async () => {
   // oracle-change: The Figma guide has no FigCraft gallery now. AppFlowy’s gallery on the Notion guide has three or more pictures.
   const slides = alternativesGuide("notion")?.apps.appflowy?.slides ?? [];
   const next = slides.at(1);
@@ -659,7 +669,9 @@ it("switches AppFlowy screenshots, captions and full-size links together", async
   expect(button.getAttribute("aria-pressed")).toBe("true");
   expect(gallery.querySelector("a")?.getAttribute("href")).toBe(next.src);
   expect(gallery.querySelector("a img")?.getAttribute("alt")).toBe(next.alt);
-  expect(gallery.querySelector("figcaption")?.textContent).toContain(
-    next.caption,
+  // oracle-change: Captions that only describe the picture are gone. The alt text still does.
+  expect(next.caption).toBeUndefined();
+  expect(gallery.querySelector("figcaption")?.textContent ?? "").not.toContain(
+    next.alt,
   );
 });

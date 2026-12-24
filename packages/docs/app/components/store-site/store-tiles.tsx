@@ -8,7 +8,6 @@ import { appClip } from "./store-app-clips";
 import { type App, appScreenshots, homeCatalog } from "./store-content";
 import { iconEdge } from "./store-even-icon";
 import { listingText } from "./store-listing-copy";
-import type { TileTheme } from "./store-palettes";
 import { Rail } from "./store-rail";
 import { useFeaturedShelf } from "./store-shelf";
 import { useStorePath } from "./store-site-flag";
@@ -81,10 +80,10 @@ export function CornerBadge({ children }: { children: ReactNode }) {
 
 export function FeatureCard({
   to,
-  theme,
   name,
   summary,
   image,
+  icon,
   imageAlt = "",
   video,
   dimensions,
@@ -92,13 +91,15 @@ export function FeatureCard({
   eager = false,
   hero = false,
   badge,
+  badgeEnd = false,
   action,
 }: {
   to: string;
-  theme: TileTheme;
   name: string;
   summary: string;
-  image: string;
+  image?: string | undefined;
+  /** Shown at its own size on a neutral background when there is no picture. */
+  icon?: ReactNode;
   imageAlt?: string;
   video?: StoreClip | undefined;
   dimensions?: { width: number; height: number };
@@ -106,6 +107,7 @@ export function FeatureCard({
   eager?: boolean;
   hero?: boolean;
   badge?: ReactNode;
+  badgeEnd?: boolean;
   action: string;
 }) {
   // The playback button can't sit inside a link, so a card with a clip is
@@ -121,11 +123,7 @@ export function FeatureCard({
   ) : (
     name
   );
-  const art = {
-    "data-art": theme.finish,
-    style: theme.style,
-  };
-  const clip = video && (
+  const clip = video && image && (
     <StoreVideo
       clip={video}
       poster={image}
@@ -137,7 +135,7 @@ export function FeatureCard({
       sizes={srcSet && (hero ? heroSizes : cardSizes)}
     />
   );
-  const still = !video && (
+  const still = !video && image && (
     <StoreScreenshot
       hero={eager}
       fetchPriority={hero && eager ? "high" : undefined}
@@ -150,30 +148,41 @@ export function FeatureCard({
       className="block h-auto w-full rounded-[inherit]"
     />
   );
+  const plain = !video && !image && icon && (
+    <div className="flex aspect-[16/10] items-center justify-center rounded-[inherit] bg-[color-mix(in_srgb,currentColor_6%,transparent)]">
+      {icon}
+    </div>
+  );
   // Pictures keep their own shape, with no color around them.
   const content = (
     <div className={hero ? "store-hero" : "flex h-full flex-col"}>
       <div
         className={`relative shrink-0 ${hero ? "store-hero-picture" : "rounded-t-2xl"} ${video ? "pointer-events-none" : ""}`}
       >
+        {plain}
         {clip}
         {still}
-        {badge && <div className="absolute -bottom-3 start-4">{badge}</div>}
+        {badge && (
+          <div
+            className={`absolute -bottom-3 ${badgeEnd ? "end-4" : "start-4"}`}
+          >
+            {badge}
+          </div>
+        )}
       </div>
       <div
-        {...art}
-        className={`store-poster flex flex-1 flex-col items-start gap-2.5 ${hero ? "store-hero-text" : "rounded-b-2xl p-5 pt-6"}`}
+        className={`store-poster flex flex-1 flex-col items-start gap-2.5 ${hero ? "store-hero-text" : "rounded-b-2xl border-t-0! p-5 pt-6"}`}
       >
         <h3
           className={`m-0 font-bold leading-[1.1] tracking-[-0.035em] [overflow-wrap:anywhere] [&:lang(ja)]:[word-break:auto-phrase] ${hero ? "text-[clamp(20px,3.4cqw,40px)]" : "text-[clamp(20px,4.6cqw,28px)]"}`}
         >
           {title}
         </h3>
-        <p className="m-0 text-pretty text-base leading-snug [&:lang(ja)]:[word-break:auto-phrase] [&:lang(ja)]:[overflow-wrap:anywhere]">
+        <p className="m-0 text-pretty text-base leading-snug text-[var(--b-text-secondary)] [&:lang(ja)]:[word-break:auto-phrase] [&:lang(ja)]:[overflow-wrap:anywhere]">
           {summary}
         </p>
         <span
-          className={`max-w-full rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-inherit ${hero ? "mt-1" : "mt-auto"}`}
+          className={`max-w-full rounded-full bg-[color-mix(in_srgb,currentColor_9%,transparent)] px-4 py-1.5 text-sm font-semibold ${hero ? "mt-1" : "mt-auto"}`}
         >
           {action}
         </span>
@@ -193,12 +202,10 @@ export function FeatureCard({
 }
 export function PromoTile({
   app,
-  theme,
   eager,
   hero,
 }: {
   app: App;
-  theme: TileTheme;
   eager?: boolean;
   hero?: boolean;
 }) {
@@ -209,7 +216,6 @@ export function PromoTile({
   return (
     <FeatureCard
       to={path("/apps/store/" + app.id)}
-      theme={theme}
       name={app.name}
       summary={listingText(app.id, t).tagline}
       image={clip?.poster ?? shot?.src ?? asset + app.icon}
@@ -289,14 +295,13 @@ export const rowGrid = "grid gap-x-4 gap-y-1 sm:grid-cols-2 lg:grid-cols-3";
 
 export function FeaturedApps({ action }: { action?: ReactNode }) {
   const { key } = useLocation();
-  const { tiles, rows } = useFeaturedShelf();
+  const { picks, rows } = useFeaturedShelf();
   const t = useT();
   const id = useId();
-  const cards = tiles.map(({ item: app, theme }, index) => (
+  const cards = picks.map((app, index) => (
     <PromoTile
       key={app.id}
       app={app}
-      theme={theme}
       hero={!!action}
       eager={!!action && index === 0}
     />

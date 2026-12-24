@@ -38,19 +38,15 @@ export const mermaid: AppGuide = {
     {
       src: "/store-preview/guides/mermaid-review/board-mermaid.webp",
       alt: "The late flight plan in Mermaid Live Editor, with its text on the left and a lane each for operations, crew and passengers on the right",
-      caption:
-        "Mermaid Live Editor gives each team a lane when you ask for one.",
     },
     {
       src: "/store-preview/guides/mermaid-review/database-mermaid.webp",
       alt: "Airports, flights, bookings and tickets as linked tables in Mermaid Live Editor",
-      caption:
-        "Links between tables in Mermaid Live Editor can carry plain phrases. The data is Postgres Professional’s Airlines demo.",
+      caption: "The data is Postgres Professional’s Airlines demo.",
     },
     {
       src: "/store-preview/guides/mermaid-review/export-mermaid.webp",
       alt: "Mermaid Live Editor’s buttons for saving a diagram as a picture or text",
-      caption: "The export menu lists PNG, SVG and Mermaid text.",
     },
   ],
   headline: "How does Mermaid Live Editor feel after Lucidchart?",

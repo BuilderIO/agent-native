@@ -15,7 +15,6 @@ export const arcAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/arc/arc-library.webp",
         alt: "Arc’s Library with Downloads selected and Easels, Spaces and Boosts in the sidebar",
-        caption: "Arc’s Library with Downloads selected.",
         source: "https://arc.net/",
         width: 2568,
         height: 1824,
@@ -96,7 +95,19 @@ export const arcAlternatives: AlternativesGuide = {
         "An open source browser built on Firefox, with a sidebar, spaces and link previews that Arc users will recognize.",
       good: "**Your projects can keep their spaces.** Zen says it imports Arc’s spaces, pinned tabs, folders and tab names. You can give each space its own sign-ins and open a link over the page you’re reading.",
       bad: "**Your Chrome extensions stay behind.** Zen uses Firefox add-ons and has no phone app. Zen says protected video such as Netflix won’t play in the Mac and Windows release we reviewed.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/apps/zen.webp",
+          alt: "Two pages side by side in Zen, one with a photo of the whole Earth and one with the Earth above the Moon, and the tabs in a sidebar on the left",
+          caption: "Both pages in this picture of Zen 1.27b are made up.",
+          width: 2176,
+          height: 1360,
+          credit: {
+            text: "Photos: The Blue Marble, NASA/Apollo 17 crew. Earthrise, NASA/Bill Anders. Public domain",
+            href: "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg",
+          },
+        },
+      ],
       review: {
         intro:
           "Open Zen and much of it is where Arc left it: tabs in a sidebar, a space for each project, a link you can peek at without leaving the page. Underneath it’s Firefox, so your Chrome extensions and a few websites won’t carry over as neatly as your habits.",

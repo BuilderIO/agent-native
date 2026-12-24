@@ -15,7 +15,7 @@ export const lightroomAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/lightroom/edit-lightroom.webp",
         alt: "A misty purple heath at sunrise in Lightroom with light and color sliders on the right",
         caption:
-          "Lightroom keeps the sliders on the right and the rest of the shoot below. **This heath began as a RAW file.** Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
+          "**This heath began as a RAW file.** Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
         credit: {
           text: "Photo: Kees, CC0",
           href: "https://discuss.pixls.us/t/13804",
@@ -24,8 +24,6 @@ export const lightroomAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/lightroom/compare-lightroom.webp",
         alt: "Two sunrise photos of a heath side by side in Lightroom",
-        caption:
-          "Two shots from the same morning, side by side in Lightroom. **Rate each one without leaving the view.**",
         credit: {
           text: "Photo: Kees, CC0",
           href: "https://discuss.pixls.us/t/13804",
@@ -34,8 +32,6 @@ export const lightroomAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/lightroom/mask-lightroom.webp",
         alt: "The heath photo in Lightroom with a red overlay across the sky and a list of masks",
-        caption:
-          "The red shows the part Lightroom will darken. **It fades out before the flowers,** so they keep their light.",
         credit: {
           text: "Photo: Kees, CC0",
           href: "https://discuss.pixls.us/t/13804",
@@ -44,16 +40,12 @@ export const lightroomAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/lightroom/culling-lightroom.webp",
         alt: "A grid of studio portraits in Lightroom beside the Assisted Culling controls",
-        caption:
-          "Assisted Culling in Lightroom looks for blurry shots and closed eyes, **so you have fewer photos to go through**.",
         source:
           "https://apps.apple.com/us/app/adobe-lightroom/id1451544217?mt=12",
       },
       {
         src: "/store-preview/guides/lightroom/anywhere-lightroom.webp",
         alt: "The same photo of a shell open in Lightroom on a desktop, a tablet and a phone",
-        caption:
-          "Adobe shows the same Lightroom photo on a computer, tablet and phone. **You can pick up an edit on another device.**",
         source:
           "https://apps.apple.com/us/app/adobe-lightroom/id1451544217?mt=12",
         width: 2000,
@@ -139,8 +131,6 @@ export const lightroomAlternatives: AlternativesGuide = {
             width: 1280,
             height: 800,
             alt: "A misty heath at sunrise in darktable. A dividing line glides across the photo and back, with a darker version on its left and a brighter one on its right.",
-            caption:
-              "darktable can show two versions of an edit side by side. **Drag the line to compare them.**",
           }),
           credit: {
             text: "Photo: Kees, CC0",
@@ -151,7 +141,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/lightroom/mask-darktable.webp",
           alt: "The heath photo in darktable with a yellow overlay across the sky and a mask panel on the right",
           caption:
-            "Yellow shows the part darktable will darken, fading out before the flowers. Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
+            "Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
           credit: {
             text: "Photo: Kees, CC0",
             href: "https://discuss.pixls.us/t/13804",
@@ -161,7 +151,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/lightroom/grid-darktable.webp",
           alt: "Seven photos in darktable’s grid with star ratings under each one",
           caption:
-            "Rate your photos with stars in darktable’s grid, then filter by rating along the top. Photos: Kees, indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
+            "Photos: Kees, indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
           credit: {
             text: "Photo: Kees, CC0",
             href: "https://discuss.pixls.us/t/13804",
@@ -243,13 +233,13 @@ export const lightroomAlternatives: AlternativesGuide = {
     },
     lightcraft: {
       intro:
-        "LightCraft is a free photo editor and organizer. **Agent-Native Desktop has the 0.22.0 web edition. Our clips show the web edition, and our pictures show LightCraft 0.23.0 for Mac.** In our tests, LightCraft’s web edition, the one in Agent-Native Desktop, crashed every time we used RAW photos, even a single one from a Nikon, Sony or Canon camera. That was version 0.22.0. JPEGs worked. LightCraft’s Mac app, version 0.23.0, opened our Canon RAW photos. We’ve paused Get for LightCraft until the crash is fixed.",
+        "LightCraft is a free photo editor and organizer. **Our clips show web edition 0.22.0, and our pictures show LightCraft 0.23.0 for Mac.** In the web edition, version 0.23.0, we edited one RAW photo at a time from nine Canon, Nikon, Sony and Fujifilm cameras. All five photos up to 42 megapixels exported at full size individually. In our test, LightCraft 0.23.0 exported batches of 12 and 20 RAW photos of up to 30 megapixels. Batches with a 42-megapixel photo crashed in 6 of 8 tries, and a single photo of 45 megapixels or more crashed every time. Our edits were still there when we opened it again. LightCraft’s Mac app, version 0.23.0, opened our Canon RAW photos. We’ve paused Get for LightCraft until the crash is fixed.",
       slides: [
         {
           src: "/store-preview/guides/lightroom/edit-lightcraft.webp",
           alt: "The same misty heath in LightCraft with light and color sliders on the right",
           caption:
-            "LightCraft for Mac shows **light and color sliders on the right and the rest of the shoot below**. Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
+            "LightCraft for Mac. Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
           credit: {
             text: "Photo: Kees, CC0",
             href: "https://discuss.pixls.us/t/13804",
@@ -258,8 +248,7 @@ export const lightroomAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/lightroom/compare-lightcraft.webp",
           alt: "Two sunrise photos of a heath side by side in LightCraft with stars under each",
-          caption:
-            "The same pair in LightCraft for Mac. **Zoom into one and the other follows,** so you can check focus on both.",
+          caption: "LightCraft for Mac.",
           credit: {
             text: "Photo: Kees, CC0",
             href: "https://discuss.pixls.us/t/13804",
@@ -271,12 +260,12 @@ export const lightroomAlternatives: AlternativesGuide = {
         intro:
           "In LightCraft for Mac, you can go from comparing two shots to adjusting the light without leaving the app. Look closely at the colors before you move a whole library.",
         good: [
-          "**The desktop app can import a Classic catalog.** LightCraft’s makers say it imports ratings, flags, collections and many edits. In our web test, no file picker appeared when we chose either the catalog or the preset import command.",
+          "**The desktop app can import a Classic catalog.** LightCraft’s makers say it imports ratings, flags, collections and many edits. The web edition has no catalog import, and no file picker appeared when we chose its preset import.",
           "**You keep the originals.** LightCraft’s makers say the desktop app saves changes separately on your computer.",
           "**Sorting feels familiar.** In LightCraft for Mac, we compared two shots side by side, rated photos and flagged favorites.",
         ],
         bad: [
-          "**Use the Mac app for RAW files.** The web edition in Agent-Native Desktop crashed every time we used them.",
+          "**Exporting RAW photos can crash the web edition.** It happened in 6 of 8 batches with a 42-megapixel photo and every time we exported one photo of 45 megapixels or more.",
           "**Check the color of your RAW files.** PHLEARN and Manuel Rossi both found that older versions of LightCraft gave their photos a flatter look than Lightroom. Compare a few of your own pictures before switching.",
           "**Check the edges of automatic masks.** On a lake photo in the web edition, Sky selected part of the mountains too. For more control, draw a gradient by hand.",
           "**Keep a backup.** LightCraft’s makers call it alpha software. It doesn’t keep a second copy of your library online.",
@@ -288,8 +277,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           width: 1280,
           height: 800,
           alt: "LightCraft photo editor showing four horses in a Texas field. The Temp slider moves from cool blue to warm and back.",
-          caption:
-            "In LightCraft’s web edition, dragging Temp to the right turns a cool blue photo warm. Dragging it back brings back the blue.",
+          caption: "This is LightCraft’s web edition.",
         },
         quotes: [
           {
@@ -302,7 +290,7 @@ export const lightroomAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Does LightCraft work with my camera?",
-            a: "**Check the edition, the camera model and the file format.** The web edition in Agent-Native Desktop, version 0.22.0, crashed every time we used RAW photos. LightCraft for Mac opened our Canon ones. LightCraft’s camera list says Nikon High Efficiency files, uncompressed files from a few Nikon models, and compressed Olympus and OM System files open only as previews. Try a few RAW files from your camera before moving a whole shoot.",
+            a: "**Check the edition, the camera model and the file format.** In LightCraft’s 0.23.0 web edition, 6 of 8 batches with a 42-megapixel RAW photo crashed. So did every export of a single RAW photo of 45 megapixels or more. We exported five smaller ones, up to 42 megapixels, one at a time, and those worked. LightCraft for Mac opened our Canon ones. LightCraft’s camera list says Nikon High Efficiency files, uncompressed files from a few Nikon models, and compressed Olympus and OM System files open only as previews. Try a few RAW files from your camera before moving a whole shoot.",
             sources: [
               [
                 "LightCraft’s camera notes",

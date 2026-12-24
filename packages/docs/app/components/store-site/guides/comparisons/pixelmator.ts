@@ -350,7 +350,7 @@ export const pixelmator: GuideData = {
     ],
     [
       "What if I mostly edit RAW photos?",
-      "**Look at LightCraft’s Mac app instead.** It's a free app for sorting and developing whole shoots, while the editors here are built for working on single pictures. The web edition in Agent-Native Desktop, version 0.22.0, crashed every time we used RAW photos.",
+      "**Look at LightCraft’s Mac app instead.** It's a free app for sorting and editing photos, while the editors here are built for working on single pictures. In LightCraft’s 0.23.0 web edition, 6 of 8 batches with a 42-megapixel RAW photo crashed. So did every export of a single RAW photo of 45 megapixels or more.",
       "Compare free Lightroom alternatives",
       "https://www.agent-native.com/apps/alternatives/lightroom/",
     ],

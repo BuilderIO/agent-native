@@ -13,7 +13,6 @@ export const gmailAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/gmail-alternatives/gmail-compose-by-google.webp",
         alt: "Google’s illustration of the Gmail compose window with a message being written",
-        caption: "Writing a message in Gmail.",
         source: "https://workspace.google.com/products/gmail/",
       },
     ],
@@ -70,14 +69,11 @@ export const gmailAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/gmail/mail-thunderbird.webp",
           alt: "Thunderbird with folders on the left, a list of orders in the middle and one order open on the right",
-          caption:
-            "Folders, messages and the open order side by side in Thunderbird on Linux. The studio and its mail are made up.",
+          caption: "The studio and its mail are made up.",
         },
         {
           src: "/store-preview/guides/gmail/filter-thunderbird.webp",
           alt: "Thunderbird’s Filter Rules window, set to move messages about orders to a folder and tag them",
-          caption:
-            "Thunderbird can file mail for you. This rule moves messages with “order” in the subject to a folder and tags them.",
         },
       ],
       review: {
@@ -134,8 +130,7 @@ export const gmailAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/gmail-alternatives/mail-priority-inbox.webp",
           alt: "Agent-Native Mail showing an inbox split into tabs for All, Important, Other and Project Updates",
-          caption:
-            "Agent-Native Mail with its inbox split into tabs. The Priority Inbox mod is added here.",
+          caption: "The Priority Inbox mod is added here.",
         },
         {
           src: "/store-preview/guides/gmail-alternatives/mail-unanswered-questions.webp",

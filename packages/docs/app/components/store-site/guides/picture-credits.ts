@@ -870,6 +870,13 @@ credits.set("/store-preview/guides/lightroom/lightcraft-nightfall-clip.mp4", {
   suffix: ", Prints and Photographs Division. Cropped.",
 });
 
+credits.set("/store-preview/apps/dbeaver.webp?v=0d06dbc19cd9", {
+  prefix: "Data: ",
+  maker: "Airlines demo database by Postgres Professional",
+  href: "https://postgrespro.com/community/demodb",
+  suffix: ", MIT",
+});
+
 export const pictureCredit = (src: string) => credits.get(src);
 
 /** Whether a clip's license asks for a credit. Public domain and our own work don't. */

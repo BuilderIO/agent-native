@@ -29,6 +29,17 @@ export const amplitude: GuideData = {
         ],
       },
       {
+        id: "user-activity",
+        name: "Look up one person’s activity",
+        values: ["verified", "verified", "verified"],
+        note: "All three open one person and list their events. Amplitude groups them by session, newest first. PostHog also lets you search and filter them.",
+        sources: [
+          "https://amplitude.com/docs/analytics/user-data-lookup",
+          "https://github.com/PostHog/posthog.com/blob/9bd16eba5da7ec64812c5ddefbab5299a548cf25/contents/docs/data/persons.mdx#L115",
+          "https://docs.umami.is/docs/sessions",
+        ],
+      },
+      {
         id: "conversion-funnels",
         name: "Conversion funnels",
         values: ["verified", "verified", "verified"],
@@ -48,6 +59,17 @@ export const amplitude: GuideData = {
           "https://amplitude.com/docs/analytics/product-analytics",
           "https://posthog.com/docs/product-analytics/retention",
           "https://docs.umami.is/docs/retention",
+        ],
+      },
+      {
+        id: "export-data",
+        name: "Export chart data",
+        values: ["verified", "verified", "unknown"],
+        note: "Amplitude and PostHog export a chart’s numbers as a CSV file. Umami Cloud exports a site’s raw data. We haven’t confirmed an export of the numbers behind one chart.",
+        sources: [
+          "https://amplitude.com/docs/analytics/charts/review-chart-data",
+          "https://posthog.com/docs/getting-started/data-import-export",
+          "https://docs.umami.is/docs/cloud/export-data",
         ],
       },
       {
@@ -222,5 +244,5 @@ export const amplitude: GuideData = {
   takeaway:
     "**Stay with Amplitude** if product managers and marketers do most of the digging, if you fit in the free plan, or if your team already trusts its charts. Rebuilding that trust takes longer than moving the data.\n\n**Choose PostHog** if engineers will run it, if you want an error tracker beside your charts, or if you need feature flags. For most teams leaving Amplitude, PostHog is the closer match: its cohorts and retention charts are more flexible, and it has flags. **Set a billing limit on the first day.**\n\n**Choose Umami** if you want a lighter tool on your own server, with funnels, simple cohorts, error issues and recordings and no event bill. Its retention charts only count daily returns after a first visit, and it has no feature flags, so pair it with a separate flags tool if you need them.\n\n**If you’re leaving only because of price,** estimate Amplitude’s and PostHog’s bills with last month’s event count first. The answer may surprise you.",
   method:
-    "Features, limits and prices come from each company’s own documentation and pricing page. We haven’t loaded the same events into the apps.\n\nWe count Hacker News reports for PostHog. Support posts and bug reports don’t count toward a grade. The bill at 5 million events uses Amplitude’s and PostHog’s published rates. Umami’s rows come from its own documentation, pricing page and code at version 3.5.1. For the pictures, we ran version 3.5.1 ourselves and filled it with made-up visits. We haven’t tried its error collection or recordings.",
+    "Features, limits and prices come from each company’s own documentation and pricing page. We haven’t loaded the same events into the apps.\n\nWe count Hacker News reports for PostHog. Support posts and bug reports don’t count toward a grade. The bill at 5 million events uses Amplitude’s and PostHog’s published rates. Umami’s rows come from its own documentation, pricing page and code at version 3.5.1. For Umami’s pictures, we ran version 3.5.1 ourselves and filled it with made-up visits. We haven’t tried its error collection or recordings. PostHog’s pictures show a December 2026 build that we ran on our own server on December 23, 2026, with the demo data it comes with. The guide describes PostHog Cloud, which our Store’s version connects to.",
 };

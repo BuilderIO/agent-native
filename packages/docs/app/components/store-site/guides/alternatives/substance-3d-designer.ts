@@ -15,8 +15,6 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/substance-3d-designer/stone-designer.webp",
         alt: "A stone material in Substance 3D Designer, shown as connected blocks, on a cylinder and as a flat image",
-        caption:
-          "A stone wall in Substance 3D Designer: the blocks that build it, the result on a model, and the flat image.",
         source:
           "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/home",
       },
@@ -75,7 +73,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/substance-3d-designer/medieval-wall-material-maker.webp",
           alt: "A brick and timber wall in Material Maker, with connected blocks in the middle, the pattern as a flat image and the finished wall on a cube",
           caption:
-            "A timbered brick wall in Material Maker 1.8. It’s one of the sample materials that come with the app.",
+            "This is one of the sample materials that come with Material Maker 1.8.",
         },
       ],
       review: {
@@ -139,14 +137,12 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp",
           alt: "A glazed green tile in MaterialCraft, with its connected blocks at the top, the tile on a rounded cube and one of its images below",
-          caption:
-            "A glazed tile in MaterialCraft 0.5.0 on Mac, with its connected blocks at the top.",
+          caption: "This is MaterialCraft 0.5.0 on Mac.",
         },
         {
           src: "/store-preview/guides/substance-3d-designer/tile-render-materialcraft.webp",
           alt: "A glazed green tile material on a preview ball, rendered in MaterialCraft",
-          caption:
-            "A glazed tile rendered with MaterialCraft’s command-line tool on a Mac.",
+          caption: "Rendered with MaterialCraft’s command-line tool on a Mac.",
         },
       ],
       review: {

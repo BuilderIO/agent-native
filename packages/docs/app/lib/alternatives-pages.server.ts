@@ -19,6 +19,7 @@ import {
   sharedEntry,
 } from "../components/store-site/guides/comparisons";
 import {
+  captioned,
   clipMarkdown,
   creditText,
   fileTableMarkdown,
@@ -62,6 +63,7 @@ import {
   hasGuideTimings,
   trialNames,
   matchedTasks,
+  separateTests,
   type Feedback,
   type Trial,
 } from "../components/store-site/store-fieldwork";
@@ -96,7 +98,10 @@ import {
   labels,
 } from "../components/store-site/store-photo-report-data";
 import { recommendationFor } from "../components/store-site/store-recommendations";
-import { reviewCopy } from "../components/store-site/store-review-data";
+import {
+  reviewCopy,
+  reviewLinkLabel,
+} from "../components/store-site/store-review-data";
 import {
   appValues,
   featuresText,
@@ -178,7 +183,16 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
         "",
       );
     lines.push(...separate);
-    const missing = missingTimings(names, trial);
+    const timedInGradedExtras = new Set(
+      alternatives.flatMap((guide) =>
+        (guideData(guide.slug)?.additionalTrials ?? [])
+          .filter((t) => t.graded)
+          .flatMap((t) => t.runs.map((r) => r.app)),
+      ),
+    );
+    const missing = missingTimings(names, trial).filter(
+      (name) => !timedInGradedExtras.has(name),
+    );
     if (missing.length)
       lines.push("", "No timing available for " + missing.join(", ") + ".");
     methods.push(
@@ -466,6 +480,15 @@ export function buildAlternativesPages(
                   ];
                 }),
                 gradeNotesMarkdown(coverage),
+                ...(() => {
+                  const found = fieldwork?.trial
+                    ? separateTests(
+                        fieldwork.trial,
+                        fieldwork.additionalTrials ?? [],
+                      )
+                    : null;
+                  return found ? [found.sentence, ""] : [];
+                })(),
                 "",
                 link(
                   benchmarkMethodology.title,
@@ -525,6 +548,9 @@ export function buildAlternativesPages(
                       ]
                     : []),
                   ...(text?.review ? reviewMarkdown(text.review) : []),
+                  ...(review
+                    ? [link(reviewLinkLabel(review.name), url(review.path)), ""]
+                    : []),
                 ];
               })
             : []),
@@ -577,30 +603,40 @@ export function buildAlternativesPages(
                       "",
                       ...(shot
                         ? [
-                            capture(
+                            captioned(
+                              capture(
+                                decision.galleryPair?.app.alt ?? decision.alt,
+                                decision.galleryPair?.app.src ?? shot.src,
+                              ),
                               decision.canvas,
-                              decision.galleryPair?.app.src ?? shot.src,
                             ),
                             "",
                           ]
                         : []),
-                      capture(
+                      captioned(
+                        capture(
+                          (decision.galleryPair?.original ?? decision.editor)
+                            .alt,
+                          (decision.galleryPair?.original ?? decision.editor)
+                            .src,
+                        ),
                         decision.originalCanvas,
-                        decision.galleryPair?.original.src ??
-                          decision.editor.src,
                       ),
                       "",
                       link(decision.reference.name, decision.reference.url) +
                         " · " +
-                        decision.reference.caption,
+                        decision.reference.alt,
                       "",
                     ]
                   : [
                       ...(publisher
                         ? [
-                            capture(
-                              publisher.app + " · " + publisher.caption,
-                              publisher.src,
+                            captioned(
+                              capture(
+                                publisher.app + " · " + publisher.alt,
+                                publisher.src,
+                              ),
+                              publisher.caption,
                             ),
                             "",
                           ]
@@ -613,7 +649,10 @@ export function buildAlternativesPages(
                           (image) => image.app && image.app !== "PDF output",
                         )
                         .flatMap((image) => [
-                          capture(image.app + " · " + image.caption, image.src),
+                          captioned(
+                            capture(image.app + " · " + image.alt, image.src),
+                            image.caption,
+                          ),
                           "",
                         ]) ?? []),
                       ...items
@@ -625,9 +664,10 @@ export function buildAlternativesPages(
                             ),
                         )
                         .flatMap((item) => [
-                          capture(item.name, item.image) +
-                            " · " +
-                            item.description,
+                          capture(
+                            item.name + " · " + item.description,
+                            item.image,
+                          ),
                           "",
                         ]),
                     ]),
@@ -986,6 +1026,11 @@ export function buildAlternativesPages(
             : []),
           ...(slug && results.length && method
             ? ["## " + reviewCopy.methodology, "", method, ""]
+            : []),
+          ...(slug
+            ? (guideData(slug)?.links ?? []).map(
+                ({ label, href }) => "- " + link(label, href),
+              )
             : []),
           ...(words?.credits
             ? [

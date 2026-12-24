@@ -13,22 +13,16 @@ export const cursorAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/cursor/c-cur-main.webp",
         alt: "Cursor with a list of agents, a chat and the changed files.",
-        caption:
-          "Your agents on the left, the chat in the middle, and what changed on the right.",
         source: "https://cursor.com/changelog/3-0",
       },
       {
         src: "/store-preview/guides/cursor/c-cur-editor.webp",
         alt: "A code file open in Cursor.",
-        caption:
-          "It’s still a full editor when you want to type the code yourself.",
         source: "https://cursor.com/changelog/2-3",
       },
       {
         src: "/store-preview/guides/cursor/c-cur-changes.webp",
         alt: "Reviewing an agent’s changes in Cursor.",
-        caption:
-          "Cursor lists the changed files below the Commit & Push button.",
         source: "https://cursor.com/blog/cursor-3",
       },
     ],
@@ -189,24 +183,19 @@ export const cursorAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/cursor/d-zed-main.webp",
           alt: "Zed with a project open.",
-          caption: "Mostly just your code, with the file tree on the right.",
         },
         {
           src: "/store-preview/guides/cursor/c-zed-agent.webp",
           alt: "Zed with several agents, a chat and a code file.",
-          caption: "Zed can run several agents too, each in its own thread.",
           source: "https://zed.dev/blog/parallel-agents",
         },
         {
           src: "/store-preview/guides/cursor/d-zed-git.webp",
           alt: "Reviewing changes in Zed.",
-          caption:
-            "Zed shows changes to the README and the code together, one file below the other.",
         },
         {
           src: "/store-preview/guides/cursor/d-zed-conflict.webp",
           alt: "A merge conflict in Zed.",
-          caption: "Pick a side, or keep both, right in the file.",
         },
       ],
       review: {

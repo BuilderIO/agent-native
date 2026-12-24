@@ -13,8 +13,6 @@ export const claudeCodeAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/claude-code/claude-code-editor.webp",
         alt: "VS Code with a TypeScript file in the middle and a Claude Code conversation on the right that has written a test file",
-        caption:
-          "Claude Code writes a test for the currency function open in VS Code.",
         source: "https://code.claude.com/docs/en/vs-code",
         width: 2440,
         height: 1236,
@@ -22,8 +20,6 @@ export const claudeCodeAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/claude-code/claude-code-sessions.webp",
         alt: "Claude Code in a terminal with one session needing input, one working and two completed",
-        caption:
-          "Claude Code puts a question about a failed request above the jobs that can carry on without you.",
         source: "https://code.claude.com/docs/en/agent-view",
         width: 1872,
         height: 680,
@@ -115,16 +111,12 @@ export const claudeCodeAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/claude-code/opencode-session.webp",
           alt: "OpenCode in a terminal with added lines in green, a removed line in red and passing tests below",
-          caption:
-            "OpenCode shows the new discount calculation in green and the old one in red. The test results sit just below.",
           source:
             "https://github.com/anomalyco/opencode/tree/dev/services/site/public/brand/screenshots",
         },
         {
           src: "/store-preview/guides/claude-code/opencode-desktop.webp",
           alt: "OpenCode desktop app with a finished dark mode request on the left and the new code on the right",
-          caption:
-            "OpenCode’s desktop app shows which files changed to add dark mode and whether the tests passed.",
           source:
             "https://github.com/anomalyco/opencode/tree/dev/services/site/public/brand/screenshots",
           width: 1540,
@@ -216,6 +208,14 @@ export const claudeCodeAlternatives: AlternativesGuide = {
             "Codex CLI wrote and ran eight tests with a small AI model on the same Mac. Earlier tries failed, and one broke the shop’s code. The shop is made up.",
           width: 1920,
           height: 948,
+        },
+        {
+          src: "/store-preview/guides/claude-code/codex-change.webp",
+          alt: "Codex CLI in a terminal with one removed and one added line in a price function, and a question with three answers about making the edit",
+          caption:
+            "We started Codex CLI in read-only mode, so it asks before it changes a file. **It already says “Edited”, but we didn’t apply the change.** A small AI model on the same Mac wrote it with help from our instructions. The shop is made up.",
+          width: 1617,
+          height: 797,
         },
       ],
       review: {

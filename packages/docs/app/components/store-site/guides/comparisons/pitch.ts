@@ -3,6 +3,12 @@ import type { GuideData } from "./types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const pitch: GuideData = {
   slug: "pitch",
+  links: [
+    {
+      label: "Pitch: edit chart data",
+      href: "https://help.pitch.com/en/articles/4156757-create-and-edit-charts",
+    },
+  ],
   grid: {
     apps: ["Pitch", "Open Slide", "DeckCraft"],
     rows: [
@@ -29,6 +35,28 @@ export const pitch: GuideData = {
         ],
       },
       {
+        id: "themes",
+        name: "Give a whole deck one look",
+        values: ["verified", "partial", "verified"],
+        note: "Pitch and DeckCraft give a whole deck one look with themes or slide styles that set colors and fonts. In Open Slide’s terminal version, name a theme and the agent uses its fonts and colors throughout the deck.",
+        sources: [
+          "https://help.pitch.com/en/articles/4059534-create-your-own-slide-style",
+          "https://open-slide.dev/docs/core-feature/themes",
+          "https://github.com/storytold/deckcraft/blob/v0.20.0/README.md",
+        ],
+      },
+      {
+        id: "share-link",
+        name: "Share a deck with a link",
+        values: ["verified", "partial", "partial"],
+        note: "Pitch’s free plan includes basic sharing links. Some links ask for an email address or passcode. DeckCraft exports files. Open Slide’s terminal version can build a site you host yourself.",
+        sources: [
+          "https://pitch.com/pricing",
+          "https://github.com/open-slide/open-slide#readme",
+          "https://github.com/storytold/deckcraft/blob/v0.20.0/README.md",
+        ],
+      },
+      {
         id: "speaker-view",
         name: "Speaker view",
         values: ["verified", "verified", "partial"],
@@ -50,6 +78,17 @@ export const pitch: GuideData = {
           "https://github.com/storytold/deckcraft/blob/v0.20.0/README.md",
         ],
         tested: [0],
+      },
+      {
+        id: "tables-and-charts",
+        name: "Add tables and charts",
+        values: ["verified", "unknown", "partial"],
+        note: "Pitch adds an editable table and an editable chart whose numbers you type in. DeckCraft inserts tables and charts, but editing chart data is limited. We haven’t confirmed editable tables or charts in Open Slide.",
+        sources: [
+          "https://help.pitch.com/en/articles/4156744-create-and-edit-tables",
+          "https://github.com/open-slide/open-slide#readme",
+          "https://github.com/storytold/deckcraft/blob/v0.20.0/docs/parity-checklist.md",
+        ],
       },
       {
         id: "pdf-export",

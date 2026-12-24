@@ -3,6 +3,24 @@ import type { GuideData } from "./types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const sibelius: GuideData = {
   slug: "sibelius",
+  links: [
+    {
+      label: "LilyPond: vocal music typesetting",
+      href: "https://github.com/lilypond/lilypond/blob/v2.26.0/Documentation/en/notation/vocal.itely",
+    },
+    {
+      label: "MuseScore Studio: lyrics handbook",
+      href: "https://handbook.musescore.org/text/lyrics",
+    },
+    {
+      label: "Sibelius: chord symbols guide",
+      href: "https://sibaccess.github.io/Part-III-Writing-for-Keyboard-Guitar-and-Drums/",
+    },
+    {
+      label: "Sibelius: slurs guide",
+      href: "https://sibaccess.github.io/Part-II-Creating-a-Score-and-Parts/",
+    },
+  ],
   grid: {
     apps: ["Sibelius", "MuseScore Studio", "LilyPond and Frescobaldi"],
     rows: [
@@ -29,6 +47,28 @@ export const sibelius: GuideData = {
         ],
       },
       {
+        id: "chords-and-lyrics",
+        name: "Chord symbols and lyrics",
+        values: ["verified", "verified", "verified"],
+        note: "All three add chord symbols and lyrics that stay with the notes. LilyPond writes them in code, MuseScore Studio and Sibelius attach them to the notes you select.",
+        sources: [
+          "https://sibaccess.github.io/Part-I-Opening-and-Editing-a-Score/",
+          "https://handbook.musescore.org/text/chord-symbols",
+          "https://github.com/lilypond/lilypond/blob/v2.26.0/Documentation/en/notation/chords.itely",
+        ],
+      },
+      {
+        id: "playing-marks",
+        name: "Dynamics, slurs and articulations",
+        values: ["verified", "verified", "verified"],
+        note: "All three add dynamics, slurs and articulations to notes. LilyPond writes them as commands after notes. In Sibelius you can select a note and use text styles, shortcuts or the keypad.",
+        sources: [
+          "https://sibaccess.github.io/Part-I-Opening-and-Editing-a-Score/",
+          "https://handbook.musescore.org/notation/expressive-markings/dynamics-and-hairpins",
+          "https://github.com/lilypond/lilypond/blob/v2.26.0/Documentation/en/notation/expressive.itely",
+        ],
+      },
+      {
         id: "breaks",
         name: "Choosing page and line breaks",
         values: ["verified", "verified", "verified"],
@@ -40,6 +80,17 @@ export const sibelius: GuideData = {
         ],
       },
       {
+        id: "repeats",
+        name: "Repeats and rehearsal marks",
+        values: ["verified", "verified", "verified"],
+        note: "All three add repeat bars, first and second endings and rehearsal marks.",
+        sources: [
+          "https://online.berklee.edu/courses/music-notation-and-score-preparation-using-sibelius-ultimate",
+          "https://handbook.musescore.org/notation/repeats/repeat-signs",
+          "https://github.com/lilypond/lilypond/blob/v2.26.0/Documentation/en/notation/repeats.itely",
+        ],
+      },
+      {
         id: "pdf-parts",
         name: "Printing parts as PDF",
         values: ["verified", "verified", "verified"],
@@ -48,6 +99,17 @@ export const sibelius: GuideData = {
           "https://resources.avid.com/SupportFiles/Sibelius/2024.3/Sibelius_Reference.pdf#page=16",
           "https://handbook.musescore.org/en_gb/basics/parts",
           "https://github.com/lilypond/lilypond/blob/v2.26.0/Documentation/en/notation/input.itely",
+        ],
+      },
+      {
+        id: "transpose",
+        name: "Transpose a score or part",
+        values: ["unknown", "verified", "verified"],
+        note: "LilyPond transposes music by an interval in code. MuseScore Studio transposes a selection, or the whole score if nothing is selected.",
+        sources: [
+          "",
+          "https://handbook.musescore.org/notation/pitch/transposition",
+          "https://github.com/lilypond/lilypond/blob/v2.26.0/Documentation/en/notation/pitches.itely",
         ],
       },
       {
@@ -219,5 +281,5 @@ export const sibelius: GuideData = {
   takeaway:
     "**Choose MuseScore Studio** if you teach, arrange for a school or community group, or write for more than eight staves and don’t want to pay for it. Starting a new piece there is the easy way in.\n\n**Choose LilyPond with Frescobaldi** if you are happy to type your music as text, revise one file many times, and care most about how the printed score and parts look. It is a real change from clicking notes in Sibelius, not a lookalike. It suits new scores better than old ones, because most of the scores we moved into it needed repairs.\n\n**Stay with Sibelius** if a publisher, copyist or ensemble expects Sibelius files, or your parts are already approved and in rehearsal.\n\n**Keep Sibelius for a while** if you have a shelf of old scores. Export each one to MusicXML while you still have a paid edition, and to PDF too if your edition can.",
   method:
-    "Sibelius sets the standard for its own files, so we didn’t measure its A for compatibility.\n\nSibelius, MuseScore Studio and LilyPond were compared on what each can do, what people say about them, what they cost and how actively the two free choices are developed. LilyPond and Frescobaldi share one row, so a month counts when either of them had a release. Feature marks come from using MuseScore Studio, from its source code and from both makers’ help pages. Apart from the MusicXML test described below, the LilyPond and Frescobaldi marks were read from their manuals, guides and source. For the picture, we opened a Bach chorale in Frescobaldi on Linux. We haven’t tried the other rows ourselves, so no row is marked as tested for them. We leave out App Store reviews of Sibelius’s iPhone and iPad app. Complaints that are only about musescore.com, a separate site, aren’t counted against MuseScore Studio.\n\nIn a command-line check, MuseScore Studio kept the transposed notes when it reopened its own short MusicXML score.\n\nWe put 20 MusicXML scores through LilyPond 2.24.4 on Linux, Debian’s package, not the newest version, and its converter, musicxml2ly. MuseScore Studio 4.7.8 had written the MusicXML files, not Sibelius. We compared bars, parts, notes, keys, time signatures, words and dynamics with each MusicXML file by script, then looked at up to eight pages of each score that gave any. One came out right. Fifteen had mistakes, and four gave no page because the converter stopped or wrote text LilyPond couldn’t read. In three scores, dashed lines after words such as “cresc.” or “ritard.” were printed as trills. This tests moving a score in, not scores written in LilyPond.",
+    "Sibelius sets the standard for its own files, so we didn’t measure its A for compatibility.\n\nSibelius, MuseScore Studio and LilyPond were compared on what each can do, what people say about them, what they cost and how actively the two free choices are developed. LilyPond and Frescobaldi share one row, so a month counts when either of them had a release. Feature marks come from using MuseScore Studio, from its source code and from both makers’ help pages. Apart from the MusicXML test described below, the LilyPond and Frescobaldi marks were read from their manuals, guides and source. For the pictures, we opened a Bach chorale and a Chopin prelude in Frescobaldi on Linux. We haven’t tried the other rows ourselves, so no row is marked as tested for them. We leave out App Store reviews of Sibelius’s iPhone and iPad app. Complaints that are only about musescore.com, a separate site, aren’t counted against MuseScore Studio.\n\nIn a command-line check, MuseScore Studio kept the transposed notes when it reopened its own short MusicXML score.\n\nWe put 20 MusicXML scores through LilyPond 2.24.4 on Linux, Debian’s package, not the newest version, and its converter, musicxml2ly. MuseScore Studio 4.7.8 had written the MusicXML files, not Sibelius. We compared bars, parts, notes, keys, time signatures, words and dynamics with each MusicXML file by script, then looked at up to eight pages of each score that gave any. One came out right. Fifteen had mistakes, and four gave no page because the converter stopped or wrote text LilyPond couldn’t read. In three scores, dashed lines after words such as “cresc.” or “ritard.” were printed as trills. This tests moving a score in, not scores written in LilyPond.",
 };

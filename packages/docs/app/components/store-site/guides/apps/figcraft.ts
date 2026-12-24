@@ -1,4 +1,4 @@
-import { clipSlide } from "../clips";
+import { clipSlide, figcraftResize } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -32,18 +32,7 @@ export const figcraft: AppGuide = {
   choice: "A free, open-source design app for Mac, Windows and Linux",
   reason:
     "FigCraft’s guides cover drawing a screen, linking it to the next one and handing measurements and code to a developer. You can design offline.",
-  slides: [
-    clipSlide({
-      src: "/store-preview/guides/figcraft/figcraft-resize-clip.mp4?v=5ac47b5c8b",
-      poster:
-        "/store-preview/guides/figcraft/figcraft-resize-clip.webp?v=ff5a0aab64",
-      width: 1280,
-      height: 800,
-      alt: "FigCraft with a dark red page called Red hour and a painting of a red evening sky over a river. The pointer pulls a corner of the painting until it sits behind the headline, then pulls it back.",
-      caption:
-        "Pull one corner in FigCraft, and the painting grows until it sits behind the headline. This is our own build with mods in it, not an untouched download.",
-    }),
-  ],
+  slides: [clipSlide(figcraftResize)],
   headline: "How does FigCraft feel next to Figma?",
   body: "One reviewer kept finding familiar tools where Figma puts them. **The bigger change comes when you share work.** You can keep a design on your own computer, but the Agent-Native version can’t connect to a team server.",
   result:

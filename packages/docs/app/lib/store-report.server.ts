@@ -247,6 +247,11 @@ function sharedSpeed(slug: string, name: string) {
   // MySQL grades TablePlus only. Keep its local times and note beside DBeaver.
   if (slug === "tableplus" && name === "DBeaver" && speedGraded.has(slug))
     return { source: "datagrip" };
+  if (slug === "tableplus" && name === "DbGate")
+    return {
+      source: "datagrip",
+      note: "DbGate got its speed letter in our test with DataGrip. TablePlus wasn’t in that test.",
+    };
 }
 
 function sourceSpeed(slug: string, name: string) {

@@ -1391,7 +1391,8 @@ https://commons.wikimedia.org/wiki/File:Blender_shader_node_editor_showcasing_a_
 https://creativecommons.org/licenses/by-sa/4.0/
 
 DBeaver (screenshot converted to WebP)
-Captured from DBeaver Community 26.3.0 (Apache-2.0) running locally with a synthetic SQLite database created for the screenshot.
+Captured from DBeaver Community 26.3.1 (Apache-2.0) running locally with the Airlines demo database by Postgres Professional
+(MIT, https://postgrespro.com/community/demodb), whose passengers are invented. Same picture as guides/datagrip/query-dbeaver.webp.
 
 Plannotator, annotate and guided-review from https://github.com/backnotprop/plannotator/tree/ce32bf3046a9ce0f835013e313f39c86193eb368/.github/assets
 MIT License
@@ -2324,8 +2325,6 @@ The app and mod icons are original Agent-Native artwork.
 MuseScore Studio 4.7.8, https://github.com/musescore/MuseScore (GPL-3.0-only)
 musescore.webp: Captured from the verified official Apple silicon MuseScore 4.app
   with the Prelude in C major, BWV 846, by Johann Sebastian Bach, written out by us.
-musescore-2.webp: Captured from MuseScore 4.app rendering a synthetic MusicXML/MSCZ
-  piano etude fixture inside an isolated Agent-Native profile.
 MuseScore Studio icon extracted at 256px from Contents/Resources/AppIcon.icns of
   MuseScore-Studio-4.7.8.261202124.dmg.
 

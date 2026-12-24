@@ -28,6 +28,7 @@ export const clips: AppGuide = {
     width: 1184,
     height: 740,
     alt: "The Copy chapters mod in Agent-Native Clips showing a list of chapter times and names",
+    caption: "Shown with the Copy chapters mod.",
   },
   slides: [
     {

@@ -6,7 +6,8 @@ import { expect, it } from "vitest";
 import { alternativesGuide, reviews, reviewSections } from "./guides";
 import { alternatives } from "./store-alternatives-data";
 import { appClip } from "./store-app-clips";
-import { apps } from "./store-content";
+import { appPictures } from "./store-app-pictures";
+import { apps, isListed } from "./store-content";
 import { mods, modVideo } from "./store-mods-data";
 
 function missingFiles(files: string[]) {
@@ -95,6 +96,10 @@ it("gives every clip's still the clip's own shape", () => {
       return clip?.alone ? [{ clip, still: clip.alone.poster }] : [];
     }),
     ...guideClips.map((clip) => ({ clip, still: clip.poster })),
+    ...apps.flatMap(appPictures).map(({ src, width = 0, height = 0 }) => ({
+      clip: { width, height },
+      still: src,
+    })),
   ];
   expect(stills.length).toBeGreaterThan(0);
   const misshapen = stills.filter(({ clip, still }) => {
@@ -104,4 +109,13 @@ it("gives every clip's still the clip's own shape", () => {
     );
   });
   expect(misshapen.map(({ still }) => still)).toEqual([]);
+});
+
+it("says the Store installs the web edition only for apps it installs", () => {
+  const wrong = apps.filter(
+    (app) =>
+      !isListed(app.id) &&
+      appPictures(app).some(({ note }) => note === "macApp"),
+  );
+  expect(wrong.map(({ id }) => id)).toEqual([]);
 });

@@ -15,16 +15,12 @@ export const appleNotesAlternatives: AlternativesGuide = {
         width: 2032,
         height: 1072,
         alt: "Apple Notes on a Mac showing a checklist with two items ticked above a lighthouse photo",
-        caption:
-          "Our weekend checklist in Apple Notes on a Mac, with a photo below the list.",
       },
       {
         src: "/store-preview/guides/apple-notes/notes-tags-photo.webp",
         width: 2032,
         height: 1072,
         alt: "Apple Notes with #coast and #packing selected and two matching notes, Friday at the shore and Saturday picnic",
-        caption:
-          "Choosing both #coast and #packing narrows our four notes to the two that have both tags.",
       },
     ],
     review: {
@@ -77,8 +73,19 @@ export const appleNotesAlternatives: AlternativesGuide = {
           width: 1920,
           height: 959,
           alt: "A board called Spring launch plan in AFFiNE, with three colored notes, a checklist, a photo of an old bus and three boxes joined by arrows",
+          caption: "The launch plan is made up.",
+          credit: {
+            text: "Photo: Pablo Garcia Saldaña, CC0",
+            href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
+          },
+        },
+        {
+          src: "/store-preview/guides/notion/page-affine.webp",
+          width: 1300,
+          height: 959,
+          alt: "A page called Spring catalogue plan in AFFiNE, with a checklist, a small price table and a photo of an old bus",
           caption:
-            "AFFiNE’s board spreads a plan out with notes, a checklist and a photo. The launch plan is made up.",
+            "We made up this catalogue plan, including the suppliers and prices.",
           credit: {
             text: "Photo: Pablo Garcia Saldaña, CC0",
             href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",

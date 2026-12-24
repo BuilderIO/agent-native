@@ -25,7 +25,7 @@ export const soundcraft: AppGuide = {
       src: "/store-preview/guides/audition/soundcraft-mixer.webp",
       alt: "The SoundCraft mixer with EQ, compressor and maximizer windows open",
       caption:
-        "The episode in SoundCraft’s mixer on a Mac. The voice has its own EQ, de-esser and compressor, and a maximizer sets the loudness of the whole show. Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+        "SoundCraft on a Mac. Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
     },
   ],
   headline: "Can SoundCraft replace Audition?",

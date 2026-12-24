@@ -68,7 +68,7 @@ checkout craft-fonts "$fonts"
 export CRAFT_FONTS_DIR="$work/craft-fonts" CRAFT_FONTS_REQUIRED=1
 cd "$work/$app"
 if [[ "$app" == gridcraft ]]; then
-  # Build the unmodified v0.20.0 web editor under its MIT license.
+  # Verify the pinned v0.20.0 license before applying local patches under MIT.
   echo 'a87109bbb1ad43ca3920a5d7ff3806863b7e8470a73f4ded97a1447ac93333f5  LICENSE-MIT' | sha256sum -c -
   cargo metadata --locked --no-deps --format-version 1 |
     jq -e '.packages[] | select(.name == "gridcraft-web") | .version == "0.20.0" and .license == "MIT OR Apache-2.0"'
@@ -77,10 +77,12 @@ elif [[ "$app" == lightcraft ]]; then
   echo '1470a5d44a88a9d385d9530763ea411ca199670d07f561a61d54256323972b92  LICENSE-MIT' | sha256sum -c -
   cargo metadata --locked --no-deps --format-version 1 |
     jq -e '.packages[] | select(.name == "lightcraft-web") | .version == "0.23.0" and .license == "MIT OR Apache-2.0"'
-  git apply "$mods/$app/"*.patch
-else
-  git apply "$mods/$app/"*.patch
 fi
+for patch in "$mods/$app/"*.patch; do
+  IFS= read -r first < "$patch"
+  [[ "$first" == "diff --git "* ]]
+done
+git apply "$mods/$app/"*.patch
 if [[ -n "${bindgen_version:-}" ]]; then
   if [[ "$app" != lightcraft ]]; then
     # Catch transitive feature changes that would re-enable native threads on WASM.

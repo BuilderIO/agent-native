@@ -84,3 +84,72 @@ export const datagripPerformance = {
     "List 5,000 tables": "List 5,000 tables",
   },
 };
+
+const dbgateTimes =
+  "Loading 50,000 rows took DataGrip 3.2 seconds and DbGate 1.4. Exporting 2,000,000 rows took DataGrip 22.2 seconds and DbGate 9.0. The join took DataGrip 4.5 seconds and DbGate 3.6, and listing 5,000 tables 4.2 and 2.6.";
+// These go right at the result.
+const dbgateTested =
+  "We timed four jobs on the same PostgreSQL 16.4 database: running a join, loading 50,000 rows, exporting 2,000,000 rows to CSV and listing 5,000 tables. We didn’t time starting the apps, typing queries, editing data or other databases.";
+const dbgateMethod =
+  "DataGrip 2026.3.2 and DbGate Community 7.4.0 ran on a MacBook Pro with M2 Pro, 16 GB, macOS 26.5.2. Three rounds, taking turns to go first. Each time runs from our click or key press until the result is on screen, and for the export until the file is complete.";
+const dbgateLimits =
+  'DataGrip’s grade comes from our test with DBeaver. We ran DataGrip again here only to compare it with DbGate. DataGrip loaded 500 rows at first in the join. DbGate’s status bar showed 2,880. Listing the tables includes connecting to the database, in both apps. DataGrip listed the 5,000 tables of one schema and DbGate all 5,006 tables of the database. DbGate shows the first names while it’s still loading. We timed both until the list was complete. Choosing export options and typing the file name aren’t in the times. That left out about 8 seconds per export in DataGrip and about 4 in DbGate, including our own checks. The export ends when the file is complete, not when the app shows its message. DataGrip’s file was about 7% larger. Both had the right 2,000,000 rows. DbGate asks before it loads all rows. We ticked "Don’t ask again" once before the test, just as we set DataGrip to 50,000 rows. DataGrip’s bundled AI plugin, and DbGate’s updates and usage statistics, were turned off. Our timer ignores color differences of one level out of 255. About a second after its last visible change, DbGate’s picture shifts by one level at the end of two jobs, the 50,000 rows and the table list. Counting that last shift would add about a second to each. DbGate would keep its A, and it would still have the shorter time in all four jobs. Before the counted rounds, we threw out a first practice, because our picture reader took DbGate’s first table names for the finished list. We made the question clearer for both apps and repeated the practice.';
+
+export const dbgateTrial: Trial = {
+  graded: true,
+  summary: dbgateTimes,
+  method:
+    "December 24, 2026 · " +
+    dbgateTested +
+    " " +
+    dbgateMethod +
+    " " +
+    dbgateLimits,
+  source:
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/datagrip-dbgate/README.md",
+  runs: [
+    {
+      app: "DataGrip",
+      tasks: [
+        { task: "Run a join", ms: [4513.1, 4504.7, 4505.4], rounds: [1, 2, 3] },
+        {
+          task: "Load 50,000 rows",
+          ms: [3189.6, 3275.0, 3231.8],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Export to CSV",
+          ms: [22187.7, 22681.5, 21270.1],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "List 5,000 tables",
+          ms: [4362.3, 4233.6, 4174.2],
+          rounds: [1, 2, 3],
+        },
+      ],
+    },
+    {
+      app: "DbGate",
+      tasks: [
+        { task: "Run a join", ms: [3553.0, 3564.3, 3566.9], rounds: [1, 2, 3] },
+        {
+          task: "Load 50,000 rows",
+          ms: [1419.8, 1419.3, 1445.7],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Export to CSV",
+          ms: [8958.2, 8919.4, 9005.4],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "List 5,000 tables",
+          ms: [2595.2, 2594.4, 2585.1],
+          rounds: [1, 2, 3],
+        },
+      ],
+    },
+  ],
+  images: [],
+};

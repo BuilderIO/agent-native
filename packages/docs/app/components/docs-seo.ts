@@ -15,6 +15,25 @@ export const CANONICAL_ALIASES: Record<string, string> = {
   "/docs/index": "/docs",
 };
 
+/**
+ * Translated pages that aren't a doc, article or guide. Pages whose translation
+ * is marked noindex or still shows English text don't belong here.
+ */
+const TRANSLATED_PAGES: readonly string[] = [
+  "/",
+  "/about/",
+  "/apps/clips/",
+  "/apps/design/",
+  "/apps/plan/",
+  "/apps/slides/",
+  "/brand/",
+  "/contact/",
+  "/download/",
+  "/framework/",
+  "/legal/",
+  "/skills/",
+];
+
 export interface DocsAlternateLink {
   hrefLang: string;
   path: string;
@@ -94,4 +113,19 @@ export function docsAlternateLinksForPath(
   });
 
   return links;
+}
+
+/** The hreflang links for a page: each language version links to all of them, and English is the default. */
+export function alternateLinksForPath(pathname: string): DocsAlternateLink[] {
+  const english = sitePathForLocale(pathname);
+  if (!TRANSLATED_PAGES.includes(english)) {
+    return docsAlternateLinksForPath(pathname);
+  }
+  return [
+    ...DOCS_LOCALES.map((locale) => ({
+      hrefLang: locale,
+      path: sitePathForLocale(english, locale),
+    })),
+    { hrefLang: "x-default", path: english },
+  ];
 }

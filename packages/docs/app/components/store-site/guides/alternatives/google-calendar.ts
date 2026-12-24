@@ -13,15 +13,13 @@ export const googleCalendarAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/google-calendar-alternatives/google-calendar-booking-setup-by-google.webp",
         alt: "Google’s illustration of setting bookable hours in Google Calendar",
-        caption: "Setting bookable hours in Google Calendar.",
         source:
           "https://workspace.google.com/resources/appointment-scheduling/",
       },
       {
         src: "/store-preview/guides/google-calendar-alternatives/google-calendar-conflict-check-by-google.webp",
         alt: "Google’s illustration of choosing which calendars block a booking in Google Calendar",
-        caption:
-          "Choosing which calendars block a booking in Google Calendar, on a paid plan.",
+        caption: "This needs a paid plan.",
         source:
           "https://workspace.google.com/resources/appointment-scheduling/",
       },
@@ -88,14 +86,12 @@ export const googleCalendarAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/google-calendar/calendar-thunderbird.webp",
           alt: "A working week in Thunderbird’s calendar with events from three calendars in three colors",
-          caption:
-            "Three calendars share one week, each in its own color. The events are made up.",
+          caption: "The events are made up.",
         },
         {
           src: "/store-preview/guides/google-calendar/mail-thunderbird.webp",
           alt: "Thunderbird with folders on the left, a list of orders in the middle and one order open on the right",
-          caption:
-            "Folders, messages and the open order side by side in Thunderbird on Linux. The studio and its mail are made up.",
+          caption: "The studio and its mail are made up.",
         },
       ],
       review: {
