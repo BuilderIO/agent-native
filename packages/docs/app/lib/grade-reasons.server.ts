@@ -1586,7 +1586,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed Notion, AppFlowy or AFFiNE, because we haven’t yet shown that Notion can finish three test jobs without waiting for its servers.",
+          "We haven’t timed AFFiNE against Notion, because we don’t have a Notion test account signed in on a Mac we can use for timing.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1603,7 +1603,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed Notion, AppFlowy or AFFiNE, because we haven’t yet shown that Notion can finish three test jobs without waiting for its servers.",
+          "We haven’t timed Notion or AppFlowy, because we don’t have a Notion test account signed in on a Mac we can use for timing.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1620,7 +1620,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed Notion, AppFlowy or AFFiNE, because we haven’t yet shown that Notion can finish three test jobs without waiting for its servers.",
+          "We haven’t timed Notion or AppFlowy, because we don’t have a Notion test account signed in on a Mac we can use for timing.",
         status: "Not tested",
       },
     },
@@ -1867,8 +1867,8 @@ export const gradeReasons: Partial<
     Compositor: {
       Compatibility: {
         sentence:
-          "We haven't yet tested whether layered Photoshop files exported from Pixelmator Pro stay editable when they return.",
-        status: "Not tested",
+          "We haven’t graded this. We didn’t make the set of Pixelmator Pro files we’d need to test it.",
+        status: "Not graded",
       },
       Development: {
         sentence:
@@ -1888,8 +1888,8 @@ export const gradeReasons: Partial<
     PhotoCraft: {
       Compatibility: {
         sentence:
-          "We haven't yet tested whether layered Photoshop files exported from Pixelmator Pro stay editable when they return.",
-        status: "Not tested",
+          "We haven’t graded this. We didn’t make the set of Pixelmator Pro files we’d need to test it.",
+        status: "Not graded",
       },
       Development: {
         sentence:
@@ -2604,7 +2604,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed Notion or AppFlowy, because we haven’t yet shown that Notion can finish three test jobs without waiting for its servers.",
+          "We haven’t timed Notion or AppFlowy, because we don’t have a Notion test account signed in on a Mac we can use for timing.",
         status: "Not tested",
       },
       "User feedback": {
@@ -2621,7 +2621,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed Notion or AppFlowy, because we haven’t yet shown that Notion can finish three test jobs without waiting for its servers.",
+          "We haven’t timed Notion or AppFlowy, because we don’t have a Notion test account signed in on a Mac we can use for timing.",
         status: "Not tested",
       },
     },
