@@ -117,7 +117,7 @@ function buildCode(cwd: string, env: NodeJS.ProcessEnv) {
       version +
       ". Check npm access and try again.",
   );
-  // Only VS Code's own web tests use this 171 MB browser, and its download
+  // The app never uses these test browsers (over 250 MB), and their download
   // is refused in some places.
   const buildEnv = {
     ...env,
