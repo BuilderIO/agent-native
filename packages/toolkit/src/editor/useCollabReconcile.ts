@@ -847,6 +847,20 @@ export function useCollabReconcile({
         )
       );
     };
+    // Whether that body answers this editor's own save, sent without the text.
+    // The server then merged the text in from the body just before it.
+    const answersSaveWithout = (): boolean => {
+      const save = mergedLocalSaveRef.current;
+      const { serverHoldsLiveChanges: holds, getMarkdown: read } =
+        reconcileCallbacksRef.current;
+      return (
+        !!save &&
+        !!holds &&
+        save.revision === contentRevision &&
+        save.value === value &&
+        !holds(read(editor), save.sent, value)
+      );
+    };
     // Tells the peers which body this editor waits to hear of. An editor whose
     // person put the text back has it, so it doesn't wait.
     const tellMissingText = (revision: string | null) => {
@@ -859,6 +873,16 @@ export function useCollabReconcile({
         ([client, state]) =>
           client !== ydoc?.clientID && state.missingTextOf === contentRevision,
       );
+    // Whether this body directly follows this editor's base. With a save in
+    // between, someone may have put deleted text back in that one.
+    const followsBase = (): boolean => {
+      const base = authoritativeBaseRef.current;
+      return (
+        !!base &&
+        !!contentRevision &&
+        compareContentRevisions?.(contentRevision, base.revision) === 1
+      );
+    };
     // Whether the live doc lacks text that both this body and its base have:
     // that text was deleted since the base.
     const lacksBaseText = (): boolean => {
@@ -1167,7 +1191,9 @@ export function useCollabReconcile({
         peerWait.deletedTextDeadline ??= Date.now() + DELETED_TEXT_WAIT_MS;
         const remaining = peerWait.deletedTextDeadline - Date.now();
         if (remaining > 0) {
-          tellMissingText(contentRevision ?? null);
+          tellMissingText(
+            answersSaveWithout() ? (contentRevision ?? null) : null,
+          );
           // The answer to this editor's own save can end the wait.
           retry = setTimeout(
             () => apply(deferred),
@@ -1189,7 +1215,7 @@ export function useCollabReconcile({
         }
         peerWait.leadDeadline ??= Date.now() + LEAD_FAILOVER_MS;
         const deletedForPeer =
-          peerMissesText() && lacksBaseText() && holdsRest();
+          peerMissesText() && followsBase() && lacksBaseText() && holdsRest();
         const leadRemaining = peerWait.leadDeadline - Date.now();
         if (leadRemaining > 0) {
           retry = setTimeout(() => apply(deferred), leadRemaining);
@@ -1198,10 +1224,15 @@ export function useCollabReconcile({
         // A live doc that moved on since the last snapshot holds typing the
         // snapshot predates (a peer's save lags the Yjs state); adopting it
         // would delete that text for every peer. SQL catches up on the next save.
-        // Where a peer misses text that this editor's base has, that text was
-        // deleted since, and the peer waits for this editor to say so.
+        // Where a peer's own save, written without some text, came right after
+        // this editor's base, which has it, the text was deleted since, and the
+        // peer waits for this editor to say so.
         if (!editorUnchangedSinceApply && !deletedForPeer) {
-          if (leadRemaining > -DELETED_TEXT_WAIT_MS && lacksBaseText()) {
+          if (
+            leadRemaining > -DELETED_TEXT_WAIT_MS &&
+            followsBase() &&
+            lacksBaseText()
+          ) {
             retry = setTimeout(() => apply(deferred), DELETED_TEXT_CHECK_MS);
             return;
           }

@@ -108,10 +108,10 @@ function makeTabs(
   });
   awareness.forEach((state) =>
     state.on("change", (_changes: unknown, origin: unknown) => {
-      if (origin !== "local") return;
+      const local = state.getLocalState();
+      if (origin !== "local" || !local) return;
       for (const peer of awareness)
-        if (peer !== state)
-          peer.getStates().set(state.clientID, state.getLocalState()!);
+        if (peer !== state) peer.getStates().set(state.clientID, local);
     }),
   );
 
@@ -1103,9 +1103,9 @@ describe("useCollabReconcile — snapshot adoption", () => {
     });
 
     // Two tabs that save what they type; each hears of saved bodies on its own.
-    const pair = async (first = SEED) => {
+    const pair = async (first = SEED, count = 2) => {
       vi.useFakeTimers();
-      const tabs = makeTabs(2, {
+      const tabs = makeTabs(count, {
         visible: true,
         adoption: "server",
         seed: SEED,
@@ -1115,6 +1115,8 @@ describe("useCollabReconcile — snapshot adoption", () => {
       tabs.setOptions({
         isEditorFocused: () => false,
         normalizeValue: tight,
+        compareContentRevisions: (one, other) =>
+          Number(one.split("-")[1]) - Number(other.split("-")[1]),
         serverHoldsLiveChanges: (base, holder, other) =>
           holds(tight(base), holder, tight(other)),
       });
@@ -1246,12 +1248,18 @@ describe("useCollabReconcile — snapshot adoption", () => {
       }
     });
 
+    // Without its live change the other tab can't tell its own word from the
+    // saved one, and has both.
     it.each([
-      ["its live change is late", 5],
-      ["its live change never arrives", null],
+      ["its live change is late", 5, ANSWER],
+      [
+        "its live change never arrives",
+        null,
+        ANSWER.replace(" WORD", " WORD WORD"),
+      ],
     ])(
       "keeps the word when the other tab undoes a saved deletion and %s",
-      async (_when, livesAfter) => {
+      async (_when, livesAfter, other) => {
         const { tabs, saved, seconds } = await pair();
         try {
           tabs.type(1, " WORD", 17);
@@ -1268,12 +1276,60 @@ describe("useCollabReconcile — snapshot adoption", () => {
           tabs.type(1, " WORD", 17);
           tabs.render(saved(ANSWER, 4));
           await seconds(livesAfter ?? 45);
-          if (livesAfter !== null) {
-            tabs.push(1);
-            await seconds(20);
-            expect(tabs.markdown()).toEqual([ANSWER, ANSWER]);
-            expect(tabs.serverMarkdown()).toBe(ANSWER);
+          if (livesAfter !== null) tabs.push(1);
+          await seconds(20);
+          expect(tabs.markdown()).toEqual([ANSWER, other]);
+          expect(tabs.serverMarkdown()).toBe(ANSWER);
+        } finally {
+          tabs.dispose();
+        }
+      },
+    );
+
+    // The first tab deletes the word and saves, the third puts it back and
+    // saves, and the second has read neither save and hears nothing live.
+    it.each([
+      ["only read the save with the undo", false],
+      ["saved again on top of the undo", true],
+    ])(
+      "keeps a third tab's undo when the deleting tab %s",
+      async (_what, savesAgain) => {
+        const { tabs, saved, seconds } = await pair(SEED, 3);
+        try {
+          tabs.type(1, " WORD", 17);
+          tabs.push(1);
+          const sent = saved(WORD, 2);
+          tabs.render(sent);
+          await seconds(4);
+          tabs.deleteRange(0, 17, 22);
+          tabs.type(0, " more", 55);
+          tabs.push(0);
+          const deletion = saved(DELETED, 3);
+          tabs.renderEach([deletion, sent, deletion]);
+          await seconds(4);
+          expect(tabs.markdown()).toEqual([DELETED, DELETED, DELETED]);
+
+          tabs.type(2, " WORD", 17);
+          const undo = saved(ANSWER, 4);
+          if (savesAgain) {
+            tabs.renderEach([deletion, sent, undo]);
+            await seconds(1);
+            const answer = saved(ANSWER, 5);
+            tabs.setTabOptions(0, {
+              mergedLocalSave: {
+                sent: DELETED,
+                value: ANSWER,
+                revision: answer.revision,
+              },
+            });
+            tabs.render(answer);
+          } else {
+            tabs.render(undo);
           }
+          await seconds(60);
+          expect(
+            tabs.reconciled.map((result) => result.baseRevision),
+          ).not.toContain("revision-2");
           for (const text of tabs.markdown()) expect(text).toContain("WORD");
           expect(tabs.serverMarkdown()).toContain("WORD");
         } finally {
