@@ -23,15 +23,6 @@ const ID_KEY = /^(?:id|ID)s?$|(?:Id|[a-z\d]ID|_(?:id|ID))s?$|IdOrUrl$/;
 // does: a field of the same name inside a free-form body can hold anything.
 const SECRET_ROW_KEY = /^secretIds?$/;
 
-// The parts of an API path that name a resource or an item: a short lower-case
-// word or ID, a method such as `batchDelete` or `conversations.archive`, and
-// Gmail's draft and label IDs. A token mixes cases with digits or is longer.
-const PATH_WORDS = /^[a-z]+(?:[A-Z][a-z]+)*$/;
-const PATH_ITEM = /^(?:[a-z\d_-]{1,19}|r-?\d+|Label_\d+)$/;
-// What follows one of these in a path can be a secret, however short it is.
-const SECRET_PATH_SEGMENT =
-  /^(?:services|workflows|keys?|join|totp|auth|bot.*)$|hook|invit|verif|confirm|magic|reset/i;
-
 const REDACTED = "[redacted]";
 // What a cut leaves behind. `redactedArgsWereCut` reads these back.
 const DEPTH_CUT = "[…]";
@@ -67,32 +58,6 @@ function looksSecret(value: string): boolean {
     looksCredential(value) ||
     (value.length >= 32 && /^[A-Za-z0-9_\-+/=.]+$/.test(value))
   );
-}
-
-function readablePathSegment(segment: string): boolean {
-  return (
-    !looksCredential(segment) &&
-    (PATH_ITEM.test(segment) ||
-      segment
-        .split(".")
-        .every((part) => part.length < 32 && PATH_WORDS.test(part)))
-  );
-}
-
-/** An API path with every part hidden that could be a secret. */
-function redactApiPath(value: string): string {
-  if (!value.startsWith("/")) return REDACTED;
-  let afterSecretName = false;
-  return value
-    .split("/")
-    .map((segment) => {
-      if (segment === "") return segment;
-      if (afterSecretName || !readablePathSegment(segment)) return REDACTED;
-      afterSecretName =
-        SECRET_PATH_SEGMENT.test(segment) || SENSITIVE_KEY.test(segment);
-      return segment;
-    })
-    .join("/");
 }
 
 function redactString(
@@ -234,15 +199,6 @@ function redact(
         SENSITIVE_KEY.test(k) && !isSecretRow
           ? REDACTED
           : redact(v, depth + 1, isItem ? idLimits : limits);
-      if (
-        depth === 0 &&
-        k === "path" &&
-        typeof v === "string" &&
-        out[k] === REDACTED &&
-        limits.redactGenericOpaqueStrings === "except-ids"
-      ) {
-        out[k] = redactApiPath(v);
-      }
     }
     return out;
   }
@@ -262,9 +218,8 @@ export interface RedactLimits {
   redactEmbeddedSecrets?: boolean;
   /**
    * Whether long opaque strings are hidden even when nothing marks them as a
-   * secret. "except-ids" keeps the ones in ID fields and the readable parts of
-   * an API `path`, for a person who has to see which item they approve. Known
-   * credential formats are always hidden.
+   * secret. "except-ids" keeps the ones in ID fields, for a person who has to
+   * see which item they approve. Known credential formats are always hidden.
    */
   redactGenericOpaqueStrings?: boolean | "except-ids";
 }
