@@ -50,10 +50,11 @@ export const amplitude: GuideData = {
         id: "self-hosting",
         name: "Run it on your own servers",
         values: ["missing", "partial"],
-        note: "PostHog has a free version to run yourself, without support. It suggests moving to its hosted service above about 100,000 events a month.",
+        note: "PostHog has a free version to run yourself, without support. It recommends its hosted service for most companies.",
         sources: [
           "https://amplitude.com/terms",
           "https://github.com/PostHog/posthog#readme",
+          "https://posthog.com/docs/self-host/open-source/disclaimer",
         ],
       },
       {
@@ -170,9 +171,9 @@ export const amplitude: GuideData = {
     ],
     [
       "Can I host PostHog myself?",
-      "**Yes, for free, but without support.** PostHog recommends its hosted service above about 100,000 events a month.",
-      "PostHog on GitHub",
-      "https://github.com/PostHog/posthog#readme",
+      "**Yes, for free, but without support.** PostHog recommends its hosted service for most companies.",
+      "What to know before hosting PostHog",
+      "https://posthog.com/docs/self-host/open-source/disclaimer",
     ],
     [
       "Can either one record private information?",

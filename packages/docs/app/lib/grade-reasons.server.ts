@@ -1347,7 +1347,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Adding a table can mean editing text or drawing shapes, so the apps wouldn’t be doing the same job.",
+          "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn't be doing the same job.",
         status: "Can't test yet",
       },
     },
@@ -1413,7 +1413,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Adding a table can mean editing text or drawing shapes, so the apps wouldn’t be doing the same job.",
+          "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn't be doing the same job.",
         status: "Can't test yet",
       },
       "User feedback": {
