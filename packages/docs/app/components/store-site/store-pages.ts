@@ -34,7 +34,7 @@ import {
 } from "./store-mod-hosts";
 import { modName, modSummary } from "./store-mods-copy";
 import { isReleasedMod, mods, modsForApp, type Mod } from "./store-mods-data";
-import { reviewCopy } from "./store-review-data";
+import { reviewLinkLabel } from "./store-review-data";
 import type { useStorePath } from "./store-site-flag";
 
 export const modsIntroId = "what-are-mods";
@@ -330,7 +330,9 @@ export function buildStorePages(storeFlag: string | undefined) {
         ...(readingPath
           ? [
               "[" +
-                (review ? reviewCopy.link : enUS.store.fullComparison) +
+                (review
+                  ? reviewLinkLabel(app.name)
+                  : enUS.store.fullComparison) +
                 "](" +
                 readingPath +
                 ")",

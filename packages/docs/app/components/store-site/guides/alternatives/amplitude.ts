@@ -165,22 +165,19 @@ export const amplitudeAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/amplitude/dashboard-umami.webp",
           alt: "A week of visitors and page views in Umami for an invented furniture shop",
-          caption:
-            "One page shows a week of visitors and views. The shop and its numbers are made up.",
+          caption: "The shop and its numbers are made up.",
         },
         {
           src: "/store-preview/guides/amplitude/funnel-umami.webp",
           alt: "A three-step signup funnel in Umami, from 794 visitors down to 249",
-          caption:
-            "See the step where people give up. In this made-up shop, most people who start signing up don’t finish.",
+          caption: "The shop is made up.",
         },
         {
           src: "/store-preview/guides/amplitude/sources-umami.webp",
           width: 1600,
           height: 821,
           alt: "Two lists in Umami, with the most visited pages on the left and the sites visitors came from on the right",
-          caption:
-            "See which pages people open and which sites send them. The visits are made up.",
+          caption: "The visits are made up.",
         },
       ],
       review: {

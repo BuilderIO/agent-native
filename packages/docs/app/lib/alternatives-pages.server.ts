@@ -19,6 +19,7 @@ import {
   sharedEntry,
 } from "../components/store-site/guides/comparisons";
 import {
+  captioned,
   clipMarkdown,
   creditText,
   fileTableMarkdown,
@@ -97,7 +98,10 @@ import {
   labels,
 } from "../components/store-site/store-photo-report-data";
 import { recommendationFor } from "../components/store-site/store-recommendations";
-import { reviewCopy } from "../components/store-site/store-review-data";
+import {
+  reviewCopy,
+  reviewLinkLabel,
+} from "../components/store-site/store-review-data";
 import {
   appValues,
   featuresText,
@@ -526,6 +530,9 @@ export function buildAlternativesPages(
                       ]
                     : []),
                   ...(text?.review ? reviewMarkdown(text.review) : []),
+                  ...(review
+                    ? [link(reviewLinkLabel(review.name), url(review.path)), ""]
+                    : []),
                 ];
               })
             : []),
@@ -578,30 +585,40 @@ export function buildAlternativesPages(
                       "",
                       ...(shot
                         ? [
-                            capture(
+                            captioned(
+                              capture(
+                                decision.galleryPair?.app.alt ?? decision.alt,
+                                decision.galleryPair?.app.src ?? shot.src,
+                              ),
                               decision.canvas,
-                              decision.galleryPair?.app.src ?? shot.src,
                             ),
                             "",
                           ]
                         : []),
-                      capture(
+                      captioned(
+                        capture(
+                          (decision.galleryPair?.original ?? decision.editor)
+                            .alt,
+                          (decision.galleryPair?.original ?? decision.editor)
+                            .src,
+                        ),
                         decision.originalCanvas,
-                        decision.galleryPair?.original.src ??
-                          decision.editor.src,
                       ),
                       "",
                       link(decision.reference.name, decision.reference.url) +
                         " · " +
-                        decision.reference.caption,
+                        decision.reference.alt,
                       "",
                     ]
                   : [
                       ...(publisher
                         ? [
-                            capture(
-                              publisher.app + " · " + publisher.caption,
-                              publisher.src,
+                            captioned(
+                              capture(
+                                publisher.app + " · " + publisher.alt,
+                                publisher.src,
+                              ),
+                              publisher.caption,
                             ),
                             "",
                           ]
@@ -614,7 +631,10 @@ export function buildAlternativesPages(
                           (image) => image.app && image.app !== "PDF output",
                         )
                         .flatMap((image) => [
-                          capture(image.app + " · " + image.caption, image.src),
+                          captioned(
+                            capture(image.app + " · " + image.alt, image.src),
+                            image.caption,
+                          ),
                           "",
                         ]) ?? []),
                       ...items
@@ -626,9 +646,10 @@ export function buildAlternativesPages(
                             ),
                         )
                         .flatMap((item) => [
-                          capture(item.name, item.image) +
-                            " · " +
-                            item.description,
+                          capture(
+                            item.name + " · " + item.description,
+                            item.image,
+                          ),
                           "",
                         ]),
                     ]),

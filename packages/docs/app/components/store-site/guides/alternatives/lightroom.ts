@@ -15,7 +15,7 @@ export const lightroomAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/lightroom/edit-lightroom.webp",
         alt: "A misty purple heath at sunrise in Lightroom with light and color sliders on the right",
         caption:
-          "Lightroom keeps the sliders on the right and the rest of the shoot below. **This heath began as a RAW file.** Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
+          "**This heath began as a RAW file.** Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
         credit: {
           text: "Photo: Kees, CC0",
           href: "https://discuss.pixls.us/t/13804",
@@ -24,8 +24,6 @@ export const lightroomAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/lightroom/compare-lightroom.webp",
         alt: "Two sunrise photos of a heath side by side in Lightroom",
-        caption:
-          "Two shots from the same morning, side by side in Lightroom. **Rate each one without leaving the view.**",
         credit: {
           text: "Photo: Kees, CC0",
           href: "https://discuss.pixls.us/t/13804",
@@ -34,8 +32,6 @@ export const lightroomAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/lightroom/mask-lightroom.webp",
         alt: "The heath photo in Lightroom with a red overlay across the sky and a list of masks",
-        caption:
-          "The red shows the part Lightroom will darken. **It fades out before the flowers,** so they keep their light.",
         credit: {
           text: "Photo: Kees, CC0",
           href: "https://discuss.pixls.us/t/13804",
@@ -44,16 +40,12 @@ export const lightroomAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/lightroom/culling-lightroom.webp",
         alt: "A grid of studio portraits in Lightroom beside the Assisted Culling controls",
-        caption:
-          "Assisted Culling in Lightroom looks for blurry shots and closed eyes, **so you have fewer photos to go through**.",
         source:
           "https://apps.apple.com/us/app/adobe-lightroom/id1451544217?mt=12",
       },
       {
         src: "/store-preview/guides/lightroom/anywhere-lightroom.webp",
         alt: "The same photo of a shell open in Lightroom on a desktop, a tablet and a phone",
-        caption:
-          "Adobe shows the same Lightroom photo on a computer, tablet and phone. **You can pick up an edit on another device.**",
         source:
           "https://apps.apple.com/us/app/adobe-lightroom/id1451544217?mt=12",
         width: 2000,
@@ -139,8 +131,6 @@ export const lightroomAlternatives: AlternativesGuide = {
             width: 1280,
             height: 800,
             alt: "A misty heath at sunrise in darktable. A dividing line glides across the photo and back, with a darker version on its left and a brighter one on its right.",
-            caption:
-              "darktable can show two versions of an edit side by side. **Drag the line to compare them.**",
           }),
           credit: {
             text: "Photo: Kees, CC0",
@@ -151,7 +141,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/lightroom/mask-darktable.webp",
           alt: "The heath photo in darktable with a yellow overlay across the sky and a mask panel on the right",
           caption:
-            "Yellow shows the part darktable will darken, fading out before the flowers. Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
+            "Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
           credit: {
             text: "Photo: Kees, CC0",
             href: "https://discuss.pixls.us/t/13804",
@@ -161,7 +151,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/lightroom/grid-darktable.webp",
           alt: "Seven photos in darktable’s grid with star ratings under each one",
           caption:
-            "Rate your photos with stars in darktable’s grid, then filter by rating along the top. Photos: Kees, indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
+            "Photos: Kees, indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
           credit: {
             text: "Photo: Kees, CC0",
             href: "https://discuss.pixls.us/t/13804",
@@ -249,7 +239,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/lightroom/edit-lightcraft.webp",
           alt: "The same misty heath in LightCraft with light and color sliders on the right",
           caption:
-            "LightCraft for Mac shows **light and color sliders on the right and the rest of the shoot below**. Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
+            "LightCraft for Mac. Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
           credit: {
             text: "Photo: Kees, CC0",
             href: "https://discuss.pixls.us/t/13804",
@@ -258,8 +248,7 @@ export const lightroomAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/lightroom/compare-lightcraft.webp",
           alt: "Two sunrise photos of a heath side by side in LightCraft with stars under each",
-          caption:
-            "The same pair in LightCraft for Mac. **Zoom into one and the other follows,** so you can check focus on both.",
+          caption: "LightCraft for Mac.",
           credit: {
             text: "Photo: Kees, CC0",
             href: "https://discuss.pixls.us/t/13804",
@@ -288,8 +277,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           width: 1280,
           height: 800,
           alt: "LightCraft photo editor showing four horses in a Texas field. The Temp slider moves from cool blue to warm and back.",
-          caption:
-            "In LightCraft’s web edition, dragging Temp to the right turns a cool blue photo warm. Dragging it back brings back the blue.",
+          caption: "This is LightCraft’s web edition.",
         },
         quotes: [
           {

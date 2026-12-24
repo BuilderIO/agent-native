@@ -1,3 +1,4 @@
+import { clipSlide, squooshColors } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -65,8 +66,6 @@ export const tinypngAlternatives: AlternativesGuide = {
           width: 1440,
           height: 1006,
           alt: "Five finished photos in MAZANOKE, each with its new file size, the percentage saved and a Download button, and Download all above them",
-          caption:
-            "Five photos after one run in MAZANOKE, with the new size and the saving beside each one.",
           credit: {
             text: "Eagle owl: indygnome, CC BY 2.0. Both heath photos: Kees, CC0. Fox: Jonatan Pie, CC0. Bus: Pablo Garcia Saldaña, CC0",
             href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
@@ -78,8 +77,6 @@ export const tinypngAlternatives: AlternativesGuide = {
           width: 1600,
           height: 933,
           alt: "MAZANOKE’s settings, with a quality slider at 80%, a choice to keep or limit the dimensions, and JPG, PNG, WebP and ICO to convert to",
-          caption:
-            "MAZANOKE’s settings: choose the quality, limit the size in pixels, or convert to another format.",
         },
       ],
       review: {
@@ -140,6 +137,7 @@ export const tinypngAlternatives: AlternativesGuide = {
     squoosh: {
       intro:
         "A free web app that shrinks one picture on your own computer while you compare before and after.",
+      slides: [clipSlide(squooshColors)],
       review: {
         intro:
           "Squoosh lets you **compare two versions of a picture** before you save. Try a lower quality setting and look closely at fine details.",

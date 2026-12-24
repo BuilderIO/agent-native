@@ -1,3 +1,4 @@
+import { clipSlide, excalidrawPlan } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -13,21 +14,16 @@ export const omnigraffleAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/omnigraffle-alternatives/process-omnigraffle.webp",
         alt: "A large, color-coded process diagram in OmniGraffle, with rulers along the edges",
-        caption: "A large process diagram in OmniGraffle, lined up in columns.",
         source: "https://www.omnigroup.com/omnigraffle",
       },
       {
         src: "/store-preview/guides/omnigraffle-alternatives/wireframe-omnigraffle.webp",
         alt: "Three phone screens drawn in OmniGraffle, with a list of canvases and layers on the left",
-        caption:
-          "One OmniGraffle file can hold several canvases, each with its own layers.",
         source: "https://www.omnigroup.com/omnigraffle",
       },
       {
         src: "/store-preview/guides/omnigraffle-alternatives/inspector-omnigraffle.webp",
         alt: "OmniGraffle’s side panel with units, scale, grid and automatic layout settings beside a logo",
-        caption:
-          "OmniGraffle’s side panel sets the units, the scale and the automatic layout.",
         source: "https://www.omnigroup.com/omnigraffle",
       },
     ],
@@ -114,7 +110,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
     excalidraw: {
       intro:
         "Excalidraw is a free browser whiteboard for drawing with colleagues on other computers. It gets a D overall because we found no way to open OmniGraffle files in it.",
-      slides: [],
+      slides: [clipSlide(excalidrawPlan)],
       review: {
         intro:
           "Excalidraw opens with one short row of tools across the top. **Most of the window belongs to the drawing.** Select a box and the choices for its lines, fill and lettering appear beside it.",
@@ -197,19 +193,15 @@ export const omnigraffleAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/omnigraffle-alternatives/circle-graphviz.webp",
           alt: "Eighteen airports placed in a circle in Graphviz Online, with lines for the airline routes between them",
-          caption:
-            "Graphviz Online arranges 18 airports in a circle. Routes from Postgres Professional’s Airlines demo.",
+          caption: "Routes from Postgres Professional’s Airlines demo.",
         },
         {
           src: "/store-preview/guides/omnigraffle-alternatives/network-graphviz.webp",
           alt: "The same airports in Graphviz Online as a loose network, with linked airports close together",
-          caption: "The same list in Graphviz Online as a network.",
         },
         {
           src: "/store-preview/guides/omnigraffle-alternatives/spread-graphviz.webp",
           alt: "The same airports in Graphviz Online, spaced out so that no two circles touch",
-          caption:
-            "Graphviz Online can also space things out so labels are easy to read.",
         },
         {
           src: "/store-preview/guides/omnigraffle-alternatives/flowchart-graphviz.webp",

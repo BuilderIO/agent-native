@@ -179,7 +179,19 @@ export const googleChromeAlternatives: AlternativesGuide = {
         "An open source browser built on Firefox, with your tabs down the side and a separate workspace for each project.",
       good: "**Each project gets its own set of tabs.** You can put up to four pages in one window or peek at a link without losing your place.",
       bad: "**Check your extensions and streaming sites first.** Zen needs Firefox add-ons and has no phone app. Zen says Netflix and Prime Video won’t play in the Mac and Windows release we reviewed.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/apps/zen.webp",
+          alt: "Two pages side by side in Zen, one with a photo of the whole Earth and one with the Earth above the Moon, and the tabs in a sidebar on the left",
+          caption: "Both pages in this picture of Zen 1.27b are made up.",
+          width: 2176,
+          height: 1360,
+          credit: {
+            text: "Photos: The Blue Marble, NASA/Apollo 17 crew. Earthrise, NASA/Bill Anders. Public domain",
+            href: "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg",
+          },
+        },
+      ],
       review: {
         intro:
           "Zen puts your tabs in a sidebar and gives each project its own workspace. You can switch from work to home without picking through a row of tiny tabs, but you’ll need Firefox versions of the extensions you rely on.",

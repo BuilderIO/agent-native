@@ -122,6 +122,8 @@ const zhCN = {
     cliSetup: "阅读技能和 CLI 指南",
     cliTerminal: "终端",
     cliSkills: "智能体技能",
+    macApp: "图中为 Mac 版 {{app}}。商店安装的是网页版。",
+    ownBuild: "这是我们自行构建并加入模组的 {{app}}，并非未经修改的下载版本。",
     fullComparison: "查看完整对比",
     modsIntro: "你可以通过模组添加功能，或改变应用的外观和操作方式。",
     modsDescription:
@@ -1053,7 +1055,7 @@ const zhCN = {
     utilities: "浏览器和实用工具",
     develop: "开发工具",
     modsShelf: "免费模组",
-    title: "用你的 AI 智能体定制开源应用。",
+    title: "适应每个人的应用。",
     tagline:
       "免费开源应用，打造成你自己的样子。告诉你的 AI 智能体要改什么，或安装社区模组。可用你现有的 Claude 或 ChatGPT 套餐。",
     demo: "安装两个 FigCraft 模组，然后让 Claude 添加只编辑文字的工具。",
@@ -1762,7 +1764,7 @@ const zhCN = {
       body: "Agent 和 UI 共享相同的能力。使用你自己的 LLM，并随处部署。",
     },
     footer: {
-      tagline: "你的应用应当适应你。",
+      tagline: "适应每个人的应用。",
       framework: "框架",
       resources: "资源",
       community: "社区",
@@ -4033,7 +4035,7 @@ const zhCN = {
     relatedLinks: "相关链接",
   },
   desktopHome: {
-    title: "你的应用应当{{word}}你。",
+    title: "{{word}}每个人的应用。",
     word: "适应",
     intro: "安装免费的开源应用，再用你自己的 AI 智能体或社区模组修改它们。",
     explore: "探索应用",

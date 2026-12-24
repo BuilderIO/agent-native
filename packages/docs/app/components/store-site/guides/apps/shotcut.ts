@@ -24,7 +24,6 @@ export const shotcut: AppGuide = {
     {
       src: "/store-preview/guides/capcut/color-shotcut.webp",
       alt: "Shotcut with its color tools beside a frozen waterfall",
-      caption: "Shotcut. Color controls and scopes beside the shot.",
       credit: {
         text: "Footage by anotherview, CC BY 3.0",
         href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",

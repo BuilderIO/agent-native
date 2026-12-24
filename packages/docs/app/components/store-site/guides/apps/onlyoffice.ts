@@ -37,8 +37,7 @@ export const onlyoffice: AppGuide = {
     {
       src: "/store-preview/guides/onlyoffice/letter-onlyoffice.webp",
       alt: "A newsletter with a wide nebula photo in ONLYOFFICE.",
-      caption:
-        "ONLYOFFICE keeps margins, columns and spacing together on its Layout tab. Photo by NASA, ESA, CSA and STScI.",
+      caption: "Photo by NASA, ESA, CSA and STScI.",
     },
   ],
   originalLead: "/store-preview/guides/word/comments-microsoft-word.webp",

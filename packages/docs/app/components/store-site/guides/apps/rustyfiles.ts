@@ -22,28 +22,24 @@ export const rustyfiles: AppGuide = {
     {
       src: "/store-preview/guides/finder/rustyfiles-dual.webp",
       alt: "RustyFiles, a folder of photographs beside the whole project",
-      caption:
-        "RustyFiles keeps the photos in view while you choose a destination. Photos by NASA.",
+      caption: "Photos by NASA.",
     },
     {
       src: "/store-preview/guides/finder/rustyfiles-gallery.webp",
       alt: "RustyFiles, a folder of NASA photographs as large pictures",
-      caption: "RustyFiles shows the NASA photos as a grid of thumbnails.",
+      caption: "Photos by NASA.",
     },
     {
       src: "/store-preview/guides/finder/rustyfiles-zip.webp",
       alt: "RustyFiles, inside a ZIP without unpacking it",
-      caption: "RustyFiles lets you select just one photo inside the ZIP.",
     },
     {
       src: "/store-preview/guides/finder/rustyfiles-rename.webp",
       alt: "RustyFiles, every new name before anything changes",
-      caption: "RustyFiles shows the proposed names beside the originals.",
     },
     {
       src: "/store-preview/guides/finder/rustyfiles-usage.webp",
       alt: "RustyFiles, what takes up the most space",
-      caption: "Larger blocks in RustyFiles show what takes up more space.",
     },
   ],
   headline: "Does it feel at home on a Mac?",

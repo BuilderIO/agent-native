@@ -23,8 +23,7 @@ export const wordcraft: AppGuide = {
     {
       src: "/store-preview/guides/wordcraft/letter-wordcraft.webp",
       alt: "A newsletter in WordCraft with a wide photo and two columns of text.",
-      caption:
-        "WordCraft sets a newsletter in two columns under a wide photo. Photo by NASA, ESA, CSA and STScI.",
+      caption: "Photo by NASA, ESA, CSA and STScI.",
     },
   ],
   verdict: {

@@ -153,6 +153,10 @@ const jaJP = {
     cliSetup: "スキルと CLI のガイドを読む",
     cliTerminal: "ターミナル",
     cliSkills: "エージェントスキル",
+    macApp:
+      "これは Mac 版の {{app}} です。ストアからインストールされるのはウェブ版です。",
+    ownBuild:
+      "これは Mod を加えた当社独自ビルドの {{app}} で、配布されているそのままのものではありません。",
     fullComparison: "詳しい比較を見る",
     modsIntro:
       "Mod を使うと、機能を追加したり、アプリの見た目や動作を変えたりできます。",
@@ -1167,7 +1171,7 @@ const jaJP = {
     utilities: "ブラウザとユーティリティ",
     develop: "開発ツール",
     modsShelf: "無料のMod",
-    title: "AI エージェントでオープンソースアプリをカスタマイズ。",
+    title: "一人ひとりに合わせて変わるアプリ。",
     tagline:
       "自分仕様にできる、無料のオープンソースアプリ。AI エージェントに変更を頼むか、コミュニティの Mod を入れるだけ。お使いの Claude または ChatGPT のプランで使えます。",
     demo: "FigCraft に Mod を2つ入れ、Claude に文字だけを編集するツールを頼みます。",
@@ -1903,7 +1907,7 @@ const jaJP = {
       body: "エージェントと UI は同じ機能を共有します。好きな LLM を持ち込み、どこにでもデプロイできます。",
     },
     footer: {
-      tagline: "アプリは、あなたに合わせるべきだ。",
+      tagline: "一人ひとりに合わせて変わるアプリ。",
       framework: "フレームワーク",
       resources: "リソース",
       community: "コミュニティ",
@@ -4254,8 +4258,8 @@ const jaJP = {
     relatedLinks: "関連リンク",
   },
   desktopHome: {
-    title: "アプリは、あなたに{{word}}べきだ。",
-    word: "合わせる",
+    title: "一人ひとりに{{word}}アプリ。",
+    word: "合わせて変わる",
     intro:
       "無料のオープンソースアプリをインストールして、自分の AI エージェントやコミュニティの Mod で変えられます。",
     explore: "アプリを見る",

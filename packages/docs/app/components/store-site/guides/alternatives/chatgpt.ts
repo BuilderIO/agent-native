@@ -13,7 +13,6 @@ export const chatgptAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/chatgpt/chatgpt-photo.webp",
         alt: "A ChatGPT conversation with a photo of a Spanish menu, a request to translate it, and the first dishes in English",
-        caption: "ChatGPT translates a photo of a Spanish menu into English.",
         source: "https://apps.apple.com/us/app/chatgpt/id6448311069",
         width: 1498,
         height: 1125,
@@ -21,8 +20,6 @@ export const chatgptAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/chatgpt/chatgpt-images.webp",
         alt: "A ChatGPT conversation with a generated alien landscape and, below it, a tropical beach made from a second request",
-        caption:
-          "ChatGPT generates an alien landscape, then a beach when asked to return to Earth.",
         source: "https://apps.apple.com/us/app/chatgpt/id6448311069",
         width: 1498,
         height: 1463,
@@ -106,7 +103,16 @@ export const chatgptAlternatives: AlternativesGuide = {
     "open-webui": {
       intro:
         "Open WebUI is a chat app you run yourself, with a model on your computer or one you pay a provider to run.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/apps/open-webui.webp",
+          alt: "A chat in Open WebUI with a question about Python and an answer with two blocks of code, and earlier chats listed on the left",
+          caption:
+            "We wrote this sample chat in Open WebUI 0.14.0. It isn’t an answer from a model.",
+          width: 2176,
+          height: 1360,
+        },
+      ],
       review: {
         intro:
           "Open WebUI’s guide shows how to change models halfway through a chat. If you switch to a hosted model, the messages you send it go to its provider.",
@@ -181,6 +187,13 @@ export const chatgptAlternatives: AlternativesGuide = {
           alt: "A Jan chat that asks what to pack for a three-day spring walk, with a list of ten items below it",
           caption:
             "Jan’s own model writes a packing list on a Mac mini, with its thinking step turned off.",
+        },
+        {
+          src: "/store-preview/guides/chatgpt/models-jan.webp",
+          width: 1552,
+          height: 1013,
+          alt: "Jan’s Hub with three of its own models to download, their sizes, and one of them opened out to more versions",
+          caption: "“Fits” is Jan’s own mark for our Mac with 16 GB of memory.",
         },
       ],
       review: {

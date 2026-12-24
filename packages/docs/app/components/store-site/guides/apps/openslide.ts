@@ -16,8 +16,7 @@ export const openslide: AppGuide = {
     {
       src: "/store-preview/guides/openslide-review/agent-openslide.webp",
       alt: "Open Slide’s Agent panel, where a request to make the cover feel warmer is being carried out by Claude Code",
-      caption:
-        "The Agent panel in an earlier version of Open Slide’s terminal edition.",
+      caption: "This is an earlier version of Open Slide’s terminal edition.",
       width: 2000,
       height: 1268,
     },

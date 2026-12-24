@@ -22,8 +22,6 @@ export const svgedit: AppGuide = {
     {
       src: "/store-preview/apps/svgedit.webp",
       alt: "A poster of a sailboat at sunset in SVG-Edit",
-      caption:
-        "SVG-Edit puts the drawing tools on the left and the colors along the bottom.",
       width: 2560,
       height: 1600,
       credit: {

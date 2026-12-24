@@ -79,7 +79,23 @@ export const todoistAlternatives: AlternativesGuide = {
     "super-productivity": {
       intro:
         "Super Productivity is a free task list with a timer on every task and a plan for each day.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/apps/super-productivity.webp",
+          alt: "Today’s tasks in Super Productivity, each with a project and a time estimate, and the estimate for the whole day above them",
+          caption:
+            "The tasks in this picture of Super Productivity 20.3.2 are made up.",
+          width: 2880,
+          height: 1800,
+        },
+        {
+          src: "/store-preview/apps/super-productivity-2.webp",
+          alt: "Super Productivity’s planner with three days side by side and the planned and available hours for each day",
+          caption: "These tasks are made up, too.",
+          width: 2880,
+          height: 1800,
+        },
+      ],
       review: {
         intro:
           "Super Productivity is a to-do list with a stopwatch in it. You guess how long each task will take, start the timer when you begin, and it keeps count while you work. By the end of the day you have a record of where your hours went as well as a list of what’s done.",
@@ -152,22 +168,18 @@ export const todoistAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/todoist/board-vikunja.webp",
           alt: "Vikunja with the exhibition tasks as cards on a board",
-          caption: "Vikunja, the exhibition tasks on a board.",
         },
         {
           src: "/store-preview/guides/todoist/list-vikunja.webp",
           alt: "Vikunja with the exhibition tasks as a list",
-          caption: "Vikunja, the same tasks as a list.",
         },
         {
           src: "/store-preview/guides/todoist/timeline-vikunja.webp",
           alt: "Vikunja with ten exhibition tasks as bars on a timeline from December 21 to 30",
-          caption: "Vikunja, the same tasks on a timeline.",
         },
         {
           src: "/store-preview/guides/todoist/table-vikunja.webp",
           alt: "Vikunja with the exhibition tasks in a table",
-          caption: "Vikunja, the same tasks in a table.",
         },
       ],
       review: {
