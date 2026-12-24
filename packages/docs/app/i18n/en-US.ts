@@ -425,9 +425,9 @@ const enUS = {
       },
       "vscode-agent-workbench": {
         intro:
-          "Keep chat beside your code and browse agent sessions in their own window. The look is made for dark themes. In light and high contrast themes, you see VS Code’s standard look. Known problem: with the look on, a running chat in the Agents window doesn’t show its permission and agent mode buttons, so turn the look off to see or change them.",
+          "Keep chat beside your code and browse agent sessions in their own window. The look is made for dark themes. In light and high contrast themes, you see VS Code’s standard look.",
         requires:
-          "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, Git and 12 GB free. The first install takes about 5 minutes. Chat needs your own agent, and most need you to sign in. Before you use Start Over or edit an earlier message, commit your work: VS Code can undo the agent’s file changes, along with anything you changed in those files afterwards.",
+          "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, Git and 12 GB free. Chat needs your own agent, and most need you to sign in. Known problem: a running chat in the Agents window shows its permission and agent mode buttons only with the mod’s look off. Commit your work before you use Start Over or edit an earlier message: VS Code can undo the agent’s file changes, along with anything you changed in those files afterwards.",
         task: "Ask about the code you’re reading",
         workflow:
           "Press Command-I to open chat. Select code and press Command-L to attach it. Press Command-E to switch between the editor and the Agents window. The project shown is made up.",

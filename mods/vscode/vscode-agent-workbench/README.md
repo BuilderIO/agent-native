@@ -21,16 +21,16 @@ To stay compact, the look hides some standard buttons and rows. Most stay availa
 
 The look is made for dark themes. In light and high contrast themes, both windows show VS Code's standard look and shortcuts, so shortcuts change with the theme too. Only Automations and workspaces stay on in the Agents window, and pane sizes can stay as they are. The look comes back with the next dark theme. With a light theme from an extension, the look can show briefly on the very first start. Explicit settings can override defaults. Chat and agent features require a compatible provider and may require sign-in. The mod does not supply an account, credits or a model. Available extensions may differ from Microsoft's distribution.
 
-## Before you work with an agent
+## Known problems
 
-With the look on, the Agents window has two known problems:
+In the Agents window with the look on:
 
 - **Permissions.** A running chat doesn't show its permission and agent mode buttons, so you can't see or change there what the agent may do. Turn the look off to bring them back.
 - **Earlier messages.** Clicking an earlier message to edit it opens the box without a text field. Send a new message instead, or commit your work and turn the look off to edit the old one.
 
-Commit or copy your work before you edit an earlier message or use **Start Over**. VS Code can put the files the agent changed back to how they were, and you lose anything you changed in those files afterwards.
+Commit or copy your work before you edit an earlier message or use **Start Over**. VS Code can put the files the agent changed back to how they were, and you lose anything you changed in those files afterwards. VS Code does this without the mod too.
 
-- **Edited messages.** In the Agents window with the look off, sending an edited message puts those files back without asking. VS Code does this without the mod too.
+- **Edited messages.** In the Agents window with the look off, sending an edited message puts those files back without asking.
 - **Start Over.** With the look on or off, VS Code asks once. It then puts those files back and deletes the files the agent created. Your other files stay as they are.
 
 ## What goes to the agent
