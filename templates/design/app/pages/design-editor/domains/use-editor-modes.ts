@@ -662,12 +662,19 @@ export function useEditorModes({
     setLiveRoutePath: handleLiveRoutePathChange,
     focusScreen: focusOverviewScreen,
   });
+  const liveFrameIds = useMemo(
+    () =>
+      new Set(
+        overviewScreens
+          .filter((screen) => isLiveAppFrame(screenMetadata[screen.id]))
+          .map((screen) => screen.id),
+      ),
+    [overviewScreens, screenMetadata],
+  );
   const appScreenId = useMemo(
     () =>
-      overviewScreens.find((screen) =>
-        isLiveAppFrame(screenMetadata[screen.id]),
-      )?.id ?? null,
-    [overviewScreens, screenMetadata],
+      overviewScreens.find((screen) => liveFrameIds.has(screen.id))?.id ?? null,
+    [overviewScreens, liveFrameIds],
   );
   const openAppFrameInInteract = useCallback(
     (frameId: string) => {
@@ -1651,6 +1658,7 @@ export function useEditorModes({
     appFrameLabels,
     capturedFrames,
     appScreenId,
+    liveFrameIds,
     suppressOverviewPopForExplicitZoomRef,
     handleModeChange,
     handleOverviewFrameAction,

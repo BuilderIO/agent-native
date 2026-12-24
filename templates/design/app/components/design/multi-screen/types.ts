@@ -198,7 +198,7 @@ export interface MultiScreenCanvasProps {
   onReviewPendingScreen?: (screenId: string) => void;
   appFrameLabels?: Record<string, AppFrameLabel>;
   liveBuilding?: boolean;
-  liveFrameId?: string | null;
+  liveFrameIds?: ReadonlySet<string>;
   onEditLiveFrame?: () => void;
   interactMode?: boolean;
   interactScreenId?: string | null;

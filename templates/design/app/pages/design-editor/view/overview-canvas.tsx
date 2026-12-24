@@ -339,7 +339,7 @@ export function renderOverviewCanvas({
           appFramePreview,
         )}
         liveBuilding={editorModes.liveBuilding}
-        liveFrameId={editorModes.appScreenId}
+        liveFrameIds={editorModes.liveFrameIds}
         onEditLiveFrame={editorModes.editLiveFrame}
         pixelGridEnabled={pixelGrid}
         snapToPixelGrid={snapToPixelGrid}
