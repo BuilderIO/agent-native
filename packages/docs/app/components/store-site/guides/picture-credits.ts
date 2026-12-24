@@ -666,5 +666,18 @@ credits.set("/store-preview/mods/lightcraft-blink-compare.mp4", {
   href: "https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw",
   suffix: ". Cropped. Black-and-white version by us.",
 });
+credits.set("/store-preview/guides/illustrator/vectorcraft-sail-clip.mp4", {
+  prefix: "",
+  maker: "Artwork by us.",
+});
+credits.set(
+  "/store-preview/guides/photocraft/photocraft-black-white-clip.mp4",
+  {
+    prefix: "Photo: Flowers at the Desert Botanical Garden, Phoenix, Arizona. ",
+    maker: "Carol M. Highsmith Archive, Library of Congress",
+    href: "https://www.loc.gov/item/2011634320/",
+    suffix: ", Prints and Photographs Division. Cropped.",
+  },
+);
 
 export const pictureCredit = (src: string) => credits.get(src);

@@ -220,18 +220,26 @@ const first =
 const line = " border-s border-s-[var(--b-border-subtle)]";
 const above = " border-t border-t-[var(--b-border-subtle)]";
 
-/** Wraps between words only. Browsers would also break “$9.99/mo” after the slash. */
+/** Wraps between words and after hyphens, but never inside a price such as “$9.99/mo”. */
 function Price({ label }: { label: string }) {
   return (
     <span>
       {label.split(" ").map((word, i) => (
         <Fragment key={i}>
           {i > 0 && " "}
-          <span className="whitespace-nowrap">{word}</span>
+          {pieces(word).map((piece, at) => (
+            <span key={at} className="whitespace-nowrap">
+              {piece}
+            </span>
+          ))}
         </Fragment>
       ))}
     </span>
   );
+}
+
+function pieces(word: string) {
+  return /\d/.test(word) ? [word] : (word.match(/[^-]*-|[^-]+/g) ?? []);
 }
 
 function Row({

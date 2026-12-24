@@ -201,7 +201,7 @@ export const solidworksAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Ask for STEP before giving up SOLIDWORKS.** FreeCAD on Linux rejected the SLDPRT part we tried.",
-          "**Sheet metal took extra setup.** SheetMetal is a free add-on, and on Linux we had to install it by hand. FreeCAD’s Addon Manager couldn’t load its catalog, and we also needed a separate Python package.",
+          "**Sheet metal took extra setup.** SheetMetal is a free add-on, and on Linux we had to install it separately. FreeCAD’s Addon Manager couldn’t load its catalog, and we also needed a separate Python package.",
           "**Check the shape after a change.** When we edited a motor mount in FreeCAD on Linux, it kept the new measurement but lost the reference for a rounded edge. Another FreeCAD file failed during migration, before an edit.",
         ],
         quotes: [
@@ -266,7 +266,7 @@ export const solidworksAlternatives: AlternativesGuide = {
   ],
   compatibility: {
     heading: "Can a teammate still edit my SOLIDWORKS part?",
-    body: "**Ask what the next person needs to change.** A supplier can work with the shape in a STEP copy. To edit the sketch that placed a hole or the mates that hold an assembly together, keep the SOLIDWORKS files. SolidCraft’s file guide lists no native SOLIDWORKS reader. FreeCAD on Linux rejected the SLDPRT part we tried.\n\n**Check the import before you start work.** FreeCAD on a Mac showed the named parts of a robotic hand. Open CASCADE wrote that STEP file, so it doesn’t tell us how a SOLIDWORKS export would open. In FreeCAD on Linux, two other STEP parts lost colors when we rounded their edges by hand.",
+    body: "**Ask what the next person needs to change.** A supplier can work with the shape in a STEP copy. To edit the sketch that placed a hole or the mates that hold an assembly together, keep the SOLIDWORKS files. SolidCraft’s file guide lists no native SOLIDWORKS reader. FreeCAD on Linux rejected the SLDPRT part we tried.\n\n**Check the import before you start work.** FreeCAD on a Mac showed the named parts of a robotic hand. Open CASCADE wrote that STEP file, so it doesn’t tell us how a SOLIDWORKS export would open. In FreeCAD on Linux, two other STEP parts lost colors when we rounded their edges.",
     evidence: {
       label: "What SolidCraft keeps from a STEP file",
       href: "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",
