@@ -438,7 +438,7 @@ const ptBR = {
         intro:
           "Deixe o chat ao lado do código e veja as sessões dos agentes em uma janela própria. O visual foi feito para temas escuros. Em temas claros e de alto contraste, aparece o visual padrão do VS Code.",
         requires:
-          "Somente para Mac. Requer Xcode Command Line Tools, Node.js 22.18 ou mais recente, Git e 12 GB livres. Para usar o chat, você precisa do seu próprio agente, e a maioria exige login. Problema conhecido: um chat em andamento na janela Agents só mostra os botões de permissões e de modo do agente com o visual do mod desativado. Antes de usar Start Over ou editar uma mensagem anterior, faça commit do seu trabalho: o VS Code pode desfazer as alterações do agente nos arquivos, junto com tudo o que você mudou neles depois.",
+          "Somente para Mac. Requer Xcode Command Line Tools, Node.js 22.18 ou mais recente, Git e 12 GB livres. Para usar o chat, você precisa do seu próprio agente, e a maioria exige login. Antes de usar Start Over ou editar uma mensagem anterior, faça commit do seu trabalho: o VS Code pode desfazer as alterações do agente nos arquivos, junto com tudo o que você mudou neles depois. Para atualizar, feche o My Code, execute npx an-mod@latest remove vscode-agent-workbench --repo vscode e depois execute o comando de instalação de novo.",
         task: "Perguntar sobre o código que você está lendo",
         workflow:
           "Pressione Command-I para abrir o chat. Selecione um trecho de código e pressione Command-L para anexá-lo. Pressione Command-E para alternar entre o editor e a janela Agents. O projeto mostrado é fictício.",
