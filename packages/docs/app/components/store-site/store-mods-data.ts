@@ -415,6 +415,7 @@ export const mods = [
     height: 960,
     openApp: true,
   },
+  { id: "ghostty-tag-agent", app: "ghostty", width: 1600, height: 1000 },
   {
     id: "ghostty-toggle-tabs",
     app: "ghostty",
@@ -1134,6 +1135,7 @@ export function modCardPoster(mod: Mod) {
 export const illustratedMods = [
   "vscode-canvas",
   "vscode-live-component",
+  "ghostty-tag-agent",
   "photocraft-darkroom",
   "figcraft-explode-layers",
   "pdfcraft-find-blanks",

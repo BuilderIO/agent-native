@@ -370,6 +370,16 @@ const enUS = {
         alt: "A coffee order screen beside a longer accented version whose title and button text no longer fit.",
         link: "How design teams check layouts across languages",
       },
+      "ghostty-tag-agent": {
+        requires:
+          "Apple silicon Mac only. Needs Xcode 26, Zig 0.17.0, gettext, Node.js 22.18 or newer, and Claude Code or Codex signed in.",
+        task: "Change a suggested command",
+        workflow:
+          "At an empty prompt, type @claude or @codex and ask about the error. The agent explains it and puts one command at the prompt. Press Command-R to ask for a change. Nothing runs until you press Return.",
+        beforeAlt:
+          "A terminal shows that port 3000 is reserved. Claude has put PORT=3001 npm run dev at the prompt, with a short explanation below.",
+        alt: "After a follow-up, PORT=3002 npm run dev has run and the server is ready on port 3002.",
+      },
       "ghostty-toggle-tabs": {
         task: "Jump back to the last active terminal tab",
         workflow:
@@ -639,6 +649,7 @@ const enUS = {
       "cadcraft-group-circles": "Group circles",
       "filmcraft-copy-chapters": "Copy chapters",
       "filmcraft-zoom-clicks": "Zoom clicks",
+      "ghostty-tag-agent": "Tag your agent",
       "soundcraft-select-alternates": "Select alternates",
       "soundcraft-strum-chords": "Strum chords",
       "materialcraft-find-dead-ends": "Find dead ends",
@@ -754,6 +765,8 @@ const enUS = {
         "Preview timeline markers as YouTube chapters and copy the timestamps.",
       "filmcraft-zoom-clicks":
         "Turn recorded clicks into editable zoom keyframes on a video clip.",
+      "ghostty-tag-agent":
+        "Ask @claude or @codex about a terminal error, then follow up to change the suggested command.",
       "soundcraft-select-alternates":
         "Select every other hit of each MIDI pitch to adjust its velocity.",
       "soundcraft-strum-chords":

@@ -359,6 +359,16 @@ const koKR = {
         alt: "커피 주문 화면과 제목과 버튼 텍스트가 더 이상 맞지 않는 더 긴 악센트 버전.",
         link: "언어별 레이아웃을 확인하는 방법을 이야기하는 디자인 팀",
       },
+      "ghostty-tag-agent": {
+        requires:
+          "Apple Silicon Mac 전용입니다. Xcode 26, Zig 0.17.0, gettext, Node.js 22.18 이상과 로그인된 Claude Code 또는 Codex가 필요합니다.",
+        task: "제안된 명령어 바꾸기",
+        workflow:
+          "빈 프롬프트에 @claude 또는 @codex를 입력하고 오류에 관해 물어보세요. 에이전트가 오류를 설명하고 프롬프트에 명령어 하나를 입력합니다. 바꾸고 싶으면 Command-R을 누르고 요청하세요. Return 키를 누르기 전에는 아무것도 실행되지 않습니다.",
+        beforeAlt:
+          "터미널에 포트 3000이 예약되어 있다는 오류가 보입니다. Claude가 프롬프트에 PORT=3001 npm run dev를 입력했고 그 아래에 짧은 설명이 있습니다.",
+        alt: "변경을 요청한 뒤 PORT=3002 npm run dev가 실행되었고 서버가 포트 3002에서 준비되었습니다.",
+      },
       "ghostty-toggle-tabs": {
         task: "마지막으로 사용한 터미널 탭으로 돌아가기",
         workflow:
@@ -626,6 +636,7 @@ const koKR = {
       "cadcraft-group-circles": "원 그룹화",
       "filmcraft-copy-chapters": "챕터 복사",
       "filmcraft-zoom-clicks": "클릭 위치 확대",
+      "ghostty-tag-agent": "에이전트 호출",
       "soundcraft-select-alternates": "한 음씩 건너뛰어 선택",
       "soundcraft-strum-chords": "코드 스트럼",
       "materialcraft-find-dead-ends": "막힌 분기 찾기",
@@ -741,6 +752,8 @@ const koKR = {
         "타임라인 마커를 YouTube 챕터로 미리 보고 타임스탬프를 복사하세요.",
       "filmcraft-zoom-clicks":
         "기록한 클릭을 동영상 클립에서 편집할 수 있는 줌 키프레임으로 변환하세요.",
+      "ghostty-tag-agent":
+        "터미널 오류를 @claude 또는 @codex에게 물어보고 제안된 명령어를 바꿔 달라고 요청하세요.",
       "soundcraft-select-alternates":
         "음높이별로 MIDI 노트를 하나씩 건너뛰며 선택해 벨로시티를 조절하세요.",
       "soundcraft-strum-chords":

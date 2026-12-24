@@ -325,6 +325,16 @@ const zhCN = {
         alt: "咖啡点单界面旁是更长的重音版本，标题和按钮文字已放不下。",
         link: "谈论如何跨语言检查版式的设计团队",
       },
+      "ghostty-tag-agent": {
+        requires:
+          "仅适用于搭载 Apple 芯片的 Mac。需要 Xcode 26、Zig 0.17.0、gettext、Node.js 22.18 或更高版本，以及已登录的 Claude Code 或 Codex。",
+        task: "修改建议的命令",
+        workflow:
+          "在空白命令行中输入 @claude 或 @codex，询问报错原因。智能体会解释错误，并在提示符后填入一条命令。按 Command-R 可要求修改。在你按下回车键之前，不会执行任何命令。",
+        beforeAlt:
+          "终端显示端口 3000 已被保留。Claude 在提示符后填入了 PORT=3001 npm run dev，下方有简短说明。",
+        alt: "提出修改后，PORT=3002 npm run dev 已执行，服务器已在端口 3002 上就绪。",
+      },
       "ghostty-toggle-tabs": {
         task: "跳回上一个活动终端标签",
         workflow:
@@ -582,6 +592,7 @@ const zhCN = {
       "cadcraft-group-circles": "分组圆形",
       "filmcraft-copy-chapters": "复制章节",
       "filmcraft-zoom-clicks": "点击缩放",
+      "ghostty-tag-agent": "提及智能体",
       "soundcraft-select-alternates": "隔一个音符选择一次",
       "soundcraft-strum-chords": "和弦扫弦",
       "materialcraft-find-dead-ends": "查找断路",
@@ -683,6 +694,8 @@ const zhCN = {
         "将时间线标记预览为 YouTube 章节并复制时间戳。",
       "filmcraft-zoom-clicks":
         "将录制的点击转换为视频片段上可编辑的缩放关键帧。",
+      "ghostty-tag-agent":
+        "向 @claude 或 @codex 询问终端报错，还可以继续要求修改建议的命令。",
       "soundcraft-select-alternates":
         "按音高选中每隔一次的 MIDI 音符，以便调整力度。",
       "soundcraft-strum-chords":

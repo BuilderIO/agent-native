@@ -369,6 +369,16 @@ const esES = {
         alt: "Una pantalla de pedido de café junto a una versión más larga con acentos cuyo título y texto del botón ya no caben.",
         link: "Cómo los equipos de diseño comprueban diseños en varios idiomas",
       },
+      "ghostty-tag-agent": {
+        requires:
+          "Solo para Mac con chip de Apple. Necesita Xcode 26, Zig 0.17.0, gettext, Node.js 22.18 o posterior y Claude Code o Codex con la sesión iniciada.",
+        task: "Cambiar un comando sugerido",
+        workflow:
+          "Con la línea de comandos vacía, escribe @claude o @codex y pregunta por el error. El agente te lo explica y deja un comando escrito. Pulsa Comando-R para pedir un cambio. No se ejecuta nada hasta que pulses Intro.",
+        beforeAlt:
+          "El terminal indica que el puerto 3000 está reservado. Claude ha escrito PORT=3001 npm run dev en la línea de comandos, con una breve explicación debajo.",
+        alt: "Tras pedir un cambio, se ha ejecutado PORT=3002 npm run dev y el servidor está listo en el puerto 3002.",
+      },
       "ghostty-toggle-tabs": {
         task: "Vuelve a la última pestaña activa del terminal",
         workflow:
@@ -638,6 +648,7 @@ const esES = {
       "cadcraft-group-circles": "Agrupar círculos",
       "filmcraft-copy-chapters": "Copiar capítulos",
       "filmcraft-zoom-clicks": "Acercar clics",
+      "ghostty-tag-agent": "Menciona a tu agente",
       "soundcraft-select-alternates": "Seleccionar notas alternas",
       "soundcraft-strum-chords": "Rasguear acordes",
       "materialcraft-find-dead-ends": "Buscar ramas sin salida",
@@ -754,6 +765,8 @@ const esES = {
         "Previsualiza los marcadores de la línea de tiempo como capítulos de YouTube y copia las marcas de tiempo.",
       "filmcraft-zoom-clicks":
         "Convierte los clics grabados en fotogramas clave de zoom editables en un clip de vídeo.",
+      "ghostty-tag-agent":
+        "Pregunta a @claude o @codex por un error del terminal y pide cambios en el comando sugerido.",
       "soundcraft-select-alternates":
         "Selecciona las notas alternas de cada tono MIDI para ajustar su velocidad.",
       "soundcraft-strum-chords":

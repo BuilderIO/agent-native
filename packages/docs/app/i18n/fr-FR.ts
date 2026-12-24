@@ -373,6 +373,16 @@ const frFR = {
         alt: "Un écran de commande de café à côté d'une version plus longue avec accents dont le titre et le texte du bouton ne tiennent plus.",
         link: "Comment les équipes design vérifient les mises en page dans plusieurs langues",
       },
+      "ghostty-tag-agent": {
+        requires:
+          "Uniquement pour les Mac avec puce Apple. Nécessite Xcode 26, Zig 0.17.0, gettext, Node.js 22.18 ou version ultérieure, et Claude Code ou Codex avec une session ouverte.",
+        task: "Modifier une commande proposée",
+        workflow:
+          "Sur une ligne de commande vide, tapez @claude ou @codex et posez une question sur l’erreur. L’agent l’explique et saisit une commande à l’invite. Appuyez sur Commande-R pour demander une modification. Rien ne s’exécute tant que vous n’appuyez pas sur Entrée.",
+        beforeAlt:
+          "Le terminal indique que le port 3000 est réservé. Claude a saisi PORT=3001 npm run dev à l’invite, avec une courte explication en dessous.",
+        alt: "Après une demande de modification, PORT=3002 npm run dev a été exécutée et le serveur est prêt sur le port 3002.",
+      },
       "ghostty-toggle-tabs": {
         task: "Reviens au dernier onglet de terminal actif",
         workflow:
@@ -642,6 +652,7 @@ const frFR = {
       "cadcraft-group-circles": "Grouper les cercles",
       "filmcraft-copy-chapters": "Copier les chapitres",
       "filmcraft-zoom-clicks": "Zoom sur les clics",
+      "ghostty-tag-agent": "Interpeller son agent",
       "soundcraft-select-alternates": "Sélectionner une note sur deux",
       "soundcraft-strum-chords": "Gratter les accords",
       "materialcraft-find-dead-ends": "Repérer les impasses",
@@ -759,6 +770,8 @@ const frFR = {
         "Affichez les marqueurs de la timeline sous forme de chapitres YouTube et copiez les horodatages.",
       "filmcraft-zoom-clicks":
         "Transformez les clics enregistrés en images clés de zoom modifiables sur un clip vidéo.",
+      "ghostty-tag-agent":
+        "Interrogez @claude ou @codex sur une erreur du terminal, puis demandez une autre commande si besoin.",
       "soundcraft-select-alternates":
         "Sélectionnez une note MIDI sur deux pour chaque hauteur afin de régler sa vélocité.",
       "soundcraft-strum-chords":

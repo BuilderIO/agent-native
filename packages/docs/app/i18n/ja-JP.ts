@@ -360,6 +360,16 @@ const jaJP = {
         alt: "コーヒーの注文画面と、タイトルとボタンの文字が収まらなくなった長いアクセント付きバージョン。",
         link: "言語ごとにレイアウトを確認する方法を語るデザインチーム",
       },
+      "ghostty-tag-agent": {
+        requires:
+          "Appleシリコン搭載Mac専用です。Xcode 26、Zig 0.17.0、gettext、Node.js 22.18以降と、サインイン済みのClaude CodeまたはCodexが必要です。",
+        task: "提案されたコマンドを変更する",
+        workflow:
+          "空のプロンプトに @claude または @codex と入力して、エラーについて質問します。エージェントが説明し、プロンプトにコマンドを 1 つ入力します。変更を頼むには Command＋R を押します。Return キーを押すまで何も実行されません。",
+        beforeAlt:
+          "ターミナルに、ポート 3000 が予約済みだと表示されています。Claude がプロンプトに PORT=3001 npm run dev を入力し、その下に短い説明があります。",
+        alt: "変更を頼んだあと PORT=3002 npm run dev が実行され、サーバーがポート 3002 で待機しています。",
+      },
       "ghostty-toggle-tabs": {
         task: "最後に使ったターミナルタブに戻る",
         workflow:
@@ -629,6 +639,7 @@ const jaJP = {
       "cadcraft-group-circles": "円をグループ化",
       "filmcraft-copy-chapters": "チャプターをコピー",
       "filmcraft-zoom-clicks": "クリックを拡大",
+      "ghostty-tag-agent": "エージェントを呼び出す",
       "soundcraft-select-alternates": "1つおきに選択",
       "soundcraft-strum-chords": "コードをストラム",
       "materialcraft-find-dead-ends": "行き止まりを検索",
@@ -744,6 +755,8 @@ const jaJP = {
         "タイムラインのマーカーを YouTube のチャプターとしてプレビューし、タイムスタンプをコピーします。",
       "filmcraft-zoom-clicks":
         "記録したクリックを動画クリップ上の編集可能なズームキーフレームに変換します。",
+      "ghostty-tag-agent":
+        "ターミナルのエラーを @claude や @codex に質問し、提案されたコマンドの変更も頼めます。",
       "soundcraft-select-alternates":
         "MIDI ノートを音程ごとに 1 つおきに選択してベロシティを調整します。",
       "soundcraft-strum-chords":

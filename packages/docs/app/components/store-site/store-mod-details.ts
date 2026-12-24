@@ -208,6 +208,12 @@ const comparisons: Partial<
     height: 800,
     verifiedInApp: true,
   },
+  "ghostty-tag-agent": {
+    step: "after",
+    width: 1600,
+    height: 1000,
+    verifiedInApp: true,
+  },
   "ghostty-toggle-tabs": {
     step: "after",
     width: 2560,

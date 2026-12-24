@@ -368,6 +368,16 @@ const ptBR = {
         alt: "Uma tela de pedido de café ao lado de uma versão mais longa com acentos cujo título e texto do botão não cabem mais.",
         link: "Como equipes de design verificam layouts em vários idiomas",
       },
+      "ghostty-tag-agent": {
+        requires:
+          "Somente para Mac com chip da Apple. Requer Xcode 26, Zig 0.17.0, gettext, Node.js 22.18 ou mais recente e Claude Code ou Codex com login feito.",
+        task: "Mudar um comando sugerido",
+        workflow:
+          "Na linha de comando vazia, digite @claude ou @codex e pergunte sobre o erro. O agente explica o que aconteceu e deixa um comando na linha. Pressione Command-R para pedir uma mudança. Nada é executado até você pressionar Return.",
+        beforeAlt:
+          "O terminal mostra que a porta 3000 está reservada. O Claude colocou PORT=3001 npm run dev na linha de comando, com uma breve explicação abaixo.",
+        alt: "Depois de um pedido de mudança, PORT=3002 npm run dev foi executado e o servidor está pronto na porta 3002.",
+      },
       "ghostty-toggle-tabs": {
         task: "Volte para a última guia ativa do terminal",
         workflow:
@@ -637,6 +647,7 @@ const ptBR = {
       "cadcraft-group-circles": "Agrupar círculos",
       "filmcraft-copy-chapters": "Copiar capítulos",
       "filmcraft-zoom-clicks": "Zoom nos cliques",
+      "ghostty-tag-agent": "Mencione seu agente",
       "soundcraft-select-alternates": "Selecionar notas alternadas",
       "soundcraft-strum-chords": "Dedilhar acordes",
       "materialcraft-find-dead-ends": "Encontrar ramificações sem saída",
@@ -753,6 +764,8 @@ const ptBR = {
         "Visualize os marcadores da linha do tempo como capítulos do YouTube e copie os tempos.",
       "filmcraft-zoom-clicks":
         "Transforme cliques gravados em quadros-chave de zoom editáveis em um clipe de vídeo.",
+      "ghostty-tag-agent":
+        "Pergunte ao @claude ou ao @codex sobre um erro no terminal e peça mudanças no comando sugerido.",
       "soundcraft-select-alternates":
         "Selecione notas alternadas de cada altura MIDI para ajustar a intensidade.",
       "soundcraft-strum-chords":

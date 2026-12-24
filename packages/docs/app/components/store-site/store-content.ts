@@ -1131,11 +1131,12 @@ export function supportsLargeCards(appId: string) {
   return !compactOnly.has(appId);
 }
 
-// Listed here before a Desktop release includes them, or while Get waits for a
+// Listed here before a Desktop or an-mod release includes them, or while Get waits for a
 // fix. An app ID also holds its mods. Remove an ID to bring Get back.
 const unreleased = new Set([
   "excalidraw-run-diagram",
   "figcraft-explode-layers",
+  "ghostty-tag-agent",
   "notecraft",
 ]);
 export const isReleased = (id: string) => !unreleased.has(id);

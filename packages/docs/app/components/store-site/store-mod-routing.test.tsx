@@ -16,7 +16,7 @@ import { agentNativeSocialImageUrl } from "../../seo";
 import { canonicalPathForPath } from "../docs-seo";
 import { SnackbarProvider } from "../website-redesign/ds/snackbar";
 import commandMods from "./store-command-mods.json" with { type: "json" };
-import { storeApps } from "./store-content";
+import { isReleased, storeApps } from "./store-content";
 import { storeModMeta } from "./store-meta";
 import * as eligibility from "./store-mod-details";
 import { installCommand, publicHost } from "./store-mod-hosts";
@@ -218,7 +218,10 @@ it("lists every source mod of a native app as installed by command", () => {
   const pages = buildStorePages(undefined);
   for (const id of commandMods) {
     const page = pages.find((entry) => entry.path === "/apps/mods/" + id + "/");
-    expect(page?.markdown).toContain("~~~sh\nnpx an-mod@latest ");
+    // oracle-change: a page shows its command once a release includes the mod.
+    expect(page?.markdown.includes("~~~sh\nnpx an-mod@latest ")).toBe(
+      isReleased(id),
+    );
     expect(page?.markdown).not.toContain("/download/");
     expect(index.mods.find((mod) => mod.id === id)?.url).toBe(
       site + "/apps/mods/" + id + "/",

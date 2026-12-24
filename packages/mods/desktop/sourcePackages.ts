@@ -31,6 +31,7 @@ import figcraftStressTestText from "../../../mods/figcraft/figcraft-stress-test-
 import figcraftSwatchPinning from "../../../mods/figcraft/figcraft-swatch-pinning/mod.json" with { type: "json" };
 import filmcraftCopyChapters from "../../../mods/filmcraft/filmcraft-copy-chapters/mod.json" with { type: "json" };
 import filmcraftZoomClicks from "../../../mods/filmcraft/filmcraft-zoom-clicks/mod.json" with { type: "json" };
+import ghosttyTagAgent from "../../../mods/ghostty/ghostty-tag-agent/mod.json" with { type: "json" };
 import gridcraftCompareSheets from "../../../mods/gridcraft/gridcraft-compare-sheets/mod.json" with { type: "json" };
 import gridcraftUnpivotColumns from "../../../mods/gridcraft/gridcraft-unpivot-columns/mod.json" with { type: "json" };
 import hyperframesCopyChapters from "../../../mods/hyperframes/hyperframes-copy-chapters/mod.json" with { type: "json" };
@@ -120,6 +121,10 @@ import wordcraftFindRepeats from "../../../mods/wordcraft/wordcraft-find-repeats
 
 // The installed identity remains SHA-256(base + patch) for T3 and SHA-256(patch) for editors.
 export const sourcePackages = {
+  "ghostty-tag-agent": {
+    manifest: ghosttyTagAgent,
+    patchId: "baf53ede01434592c859e251c59b18e065313e3cff10930097e3c565f5388baf",
+  },
   "vscode-canvas": {
     manifest: vscodeCanvas,
     patchId: "aebcdefdc82df5db44e7402f9f51a46afcf865e7949ea1877db6a2a525a08ad5",

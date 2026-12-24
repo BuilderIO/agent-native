@@ -424,3 +424,12 @@ Heceta Head https://www.loc.gov/item/2011630340/
 VS Code · Live Component
 Recorded in My Code with the Live Component mod. The rounded corners of the
 window are filled with dark grey. The pointer jumps where the clip repeats.
+
+Ghostty · Tag your agent
+Recorded in Ghostty Tag with the Tag your agent mod and real answers from
+Claude Code. Harbor is our own small demo project. Typing runs 2.6 times faster
+and the wait for Claude 3 times faster. One frame with a drawing fault that is
+now fixed was removed. The clip fades back to its first picture. The window
+sits on a blue background that we added.
+Ghostty is by Mitchell Hashimoto and contributors, MIT License.
+https://github.com/ghostty-org/ghostty/blob/v1.4.0/LICENSE

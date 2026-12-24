@@ -343,6 +343,16 @@ const hiIN = {
         alt: "कॉफ़ी ऑर्डर स्क्रीन और उसके बगल में मात्राओं वाला लंबा संस्करण, जिसका शीर्षक और बटन टेक्स्ट अब फिट नहीं होता।",
         link: "डिज़ाइन टीमें भाषाओं के अनुसार लेआउट कैसे जांचती हैं",
       },
+      "ghostty-tag-agent": {
+        requires:
+          "सिर्फ़ Apple silicon वाले Mac के लिए। Xcode 26, Zig 0.17.0, gettext, Node.js 22.18 या नया वर्शन और साइन इन किया हुआ Claude Code या Codex ज़रूरी है।",
+        task: "सुझाई गई कमांड बदलवाएँ",
+        workflow:
+          "खाली प्रॉम्प्ट पर @claude या @codex लिखें और गड़बड़ी के बारे में पूछें। एजेंट वजह समझाता है और प्रॉम्प्ट पर एक कमांड लिख देता है। बदलाव के लिए Command-R दबाएँ और बताएँ कि क्या बदलना है। जब तक आप Return नहीं दबाते, कुछ नहीं चलता।",
+        beforeAlt:
+          "टर्मिनल दिखाता है कि पोर्ट 3000 आरक्षित है। Claude ने प्रॉम्प्ट पर PORT=3001 npm run dev लिखा है और उसके नीचे छोटी-सी वजह दी है।",
+        alt: "बदलाव माँगने के बाद PORT=3002 npm run dev चल चुकी है और सर्वर पोर्ट 3002 पर तैयार है।",
+      },
       "ghostty-toggle-tabs": {
         task: "अंतिम सक्रिय टर्मिनल टैब पर वापस जाएं",
         workflow:
@@ -611,6 +621,7 @@ const hiIN = {
       "cadcraft-group-circles": "वृत्त समूहित करें",
       "filmcraft-copy-chapters": "अध्याय कॉपी करें",
       "filmcraft-zoom-clicks": "क्लिक पर ज़ूम करें",
+      "ghostty-tag-agent": "अपने एजेंट को टैग करें",
       "soundcraft-select-alternates": "एक छोड़कर चुनें",
       "soundcraft-strum-chords": "कॉर्ड झंकारें",
       "materialcraft-find-dead-ends": "बंद शाखाएँ खोजें",
@@ -722,6 +733,8 @@ const hiIN = {
         "टाइमलाइन मार्कर को YouTube अध्यायों के रूप में देखें और टाइमस्टैम्प कॉपी करें।",
       "filmcraft-zoom-clicks":
         "रिकॉर्ड किए गए क्लिक को वीडियो क्लिप में संपादन योग्य ज़ूम कीफ़्रेम में बदलें।",
+      "ghostty-tag-agent":
+        "टर्मिनल की गड़बड़ी के बारे में @claude या @codex से पूछें और सुझाई गई कमांड में बदलाव करवाएँ।",
       "soundcraft-select-alternates":
         "हर MIDI सुर की हर दूसरी बीट चुनकर उसकी वेलोसिटी बदलें।",
       "soundcraft-strum-chords":

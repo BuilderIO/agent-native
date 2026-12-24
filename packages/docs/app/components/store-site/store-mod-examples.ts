@@ -167,6 +167,12 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "Longer translations of “Continue to payment” can crowd the Back button. Press Escape to dismiss the temporary copy, then try stacking the buttons in the original layout.",
   },
+  "ghostty-tag-agent": {
+    intro: "Ask about a terminal error without leaving the prompt.",
+    heading: "Read the command before running it", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Your dev server can’t use port 3000. Ask @claude to change the port, then press Command-R and ask for 3002 instead. Check the new command before you press Return.",
+  },
   "figcraft-swatch-pinning": {
     intro:
       "Pin the colors you keep reaching for, and they lead the color picker’s swatch grid in every file you open.",

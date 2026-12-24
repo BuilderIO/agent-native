@@ -371,6 +371,16 @@ const deDE = {
         alt: "Ein Bestellbildschirm für Kaffee neben einer längeren, akzentuierten Fassung, deren Titel und Schaltflächentext nicht mehr passen.",
         link: "Wie Designteams Layouts für mehrere Sprachen prüfen",
       },
+      "ghostty-tag-agent": {
+        requires:
+          "Nur für Macs mit Apple-Chip. Benötigt Xcode 26, Zig 0.17.0, gettext, Node.js 22.18 oder neuer und ein angemeldetes Claude Code oder Codex.",
+        task: "Einen vorgeschlagenen Befehl ändern",
+        workflow:
+          "Gib an der leeren Eingabeaufforderung @claude oder @codex ein und frag nach dem Fehler. Der Agent erklärt ihn und trägt einen Befehl ein. Mit Command-R bittest du um eine Änderung. Nichts wird ausgeführt, bis du die Eingabetaste drückst.",
+        beforeAlt:
+          "Das Terminal meldet, dass Port 3000 reserviert ist. Claude hat PORT=3001 npm run dev eingetragen, darunter steht eine kurze Erklärung.",
+        alt: "Nach einer Rückfrage wurde PORT=3002 npm run dev ausgeführt und der Server ist auf Port 3002 bereit.",
+      },
       "ghostty-toggle-tabs": {
         task: "Zurück zum zuletzt aktiven Terminal-Tab springen",
         workflow:
@@ -640,6 +650,7 @@ const deDE = {
       "cadcraft-group-circles": "Kreise gruppieren",
       "filmcraft-copy-chapters": "Kapitel kopieren",
       "filmcraft-zoom-clicks": "Klicks heranzoomen",
+      "ghostty-tag-agent": "Agenten ansprechen",
       "soundcraft-select-alternates": "Jede n-te Note auswählen",
       "soundcraft-strum-chords": "Akkorde anschlagen",
       "materialcraft-find-dead-ends": "Sackgassen finden",
@@ -757,6 +768,8 @@ const deDE = {
         "Sieh dir die Zeitachsenmarken als YouTube-Kapitel an und kopiere die Zeitstempel.",
       "filmcraft-zoom-clicks":
         "Erstelle aus aufgezeichneten Klicks bearbeitbare Zoom-Keyframes für einen Videoclip.",
+      "ghostty-tag-agent":
+        "Frag @claude oder @codex nach einem Fehler im Terminal und lass den vorgeschlagenen Befehl bei Bedarf ändern.",
       "soundcraft-select-alternates":
         "Wähle bei jeder MIDI-Tonhöhe jeden zweiten Anschlag aus, um seine Stärke anzupassen.",
       "soundcraft-strum-chords":

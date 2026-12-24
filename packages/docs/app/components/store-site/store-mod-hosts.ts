@@ -1,6 +1,12 @@
 import { nativeApps } from "../../../../mods/src/native-apps";
 import commandMods from "./store-command-mods.json";
-import { apps, storeApps, type App, type AppGroupId } from "./store-content";
+import {
+  apps,
+  isReleased,
+  storeApps,
+  type App,
+  type AppGroupId,
+} from "./store-content";
 
 export type HostApp = Pick<App, "id" | "name" | "icon" | "aliases">;
 
@@ -24,7 +30,7 @@ export function publicHost(id: string): HostApp | undefined {
 
 /** The terminal command for a mod that Desktop can't install. */
 export function installCommand(mod: { id: string; app: string }) {
-  return commandMods.includes(mod.id)
+  return commandMods.includes(mod.id) && isReleased(mod.id)
     ? `npx an-mod@latest ${mod.app} ${mod.id}`
     : undefined;
 }

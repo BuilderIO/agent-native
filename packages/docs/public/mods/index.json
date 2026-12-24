@@ -509,7 +509,9 @@
     {
       "id": "ghostty",
       "name": "Ghostty",
-      "repo": "ghostty-org/ghostty"
+      "repo": "ghostty-org/ghostty",
+      "base": "83fb95624b0439ee660c2679b43b38c8b63769cd",
+      "recipe": []
     },
     {
       "id": "openclaw",
@@ -1232,6 +1234,22 @@
       "summary": "Press ⌘I to describe what you want and ask Agent-Native for a shell command.",
       "url": "https://www.agent-native.com/apps/?tab=mods&mod=ghostty-natural-language-terminal",
       "status": "desktop"
+    },
+    {
+      "id": "ghostty-tag-agent",
+      "app": "ghostty",
+      "title": "Tag your agent",
+      "summary": "Ask @claude or @codex about a terminal error, then follow up to change the suggested command.",
+      "url": "https://www.agent-native.com/apps/mods/ghostty-tag-agent/",
+      "status": "source",
+      "source": {
+        "id": "ghostty-tag-agent",
+        "version": 1,
+        "base": "83fb95624b0439ee660c2679b43b38c8b63769cd",
+        "manifest": "f48191e8f2c37c5379fac1c5be4fa062a2934faf3ece2887d6beb10926ce870f",
+        "patch": "baf53ede01434592c859e251c59b18e065313e3cff10930097e3c565f5388baf",
+        "identity": "baf53ede01434592c859e251c59b18e065313e3cff10930097e3c565f5388baf"
+      }
     },
     {
       "id": "ghostty-toggle-tabs",

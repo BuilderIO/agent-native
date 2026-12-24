@@ -350,6 +350,16 @@ const arSA = {
         alt: "شاشة طلب قهوة بجانب نسخة أطول بحروف مشكولة لم يعد عنوانها ونص زرها يتسعان.",
         link: "كيف تتحقق فرق التصميم من التخطيطات عبر اللغات",
       },
+      "ghostty-tag-agent": {
+        requires:
+          "لأجهزة Mac المزوّدة بشريحة Apple فقط. يتطلب Xcode 26 وZig 0.17.0 وgettext وNode.js 22.18 أو أحدث، مع تسجيل الدخول إلى Claude Code أو Codex.",
+        task: "تغيير أمر مقترح",
+        workflow:
+          "اكتب @claude أو @codex في سطر أوامر فارغ واسأل عن الخطأ. يشرح الوكيل الخطأ ويضع أمرًا واحدًا في السطر. اضغط Command-R لطلب تغيير. لا يُنفَّذ أي شيء حتى تضغط Return.",
+        beforeAlt:
+          "تعرض الطرفية أن المنفذ 3000 محجوز. وضع Claude الأمر PORT=3001 npm run dev في السطر مع شرح قصير أسفله.",
+        alt: "بعد طلب التغيير نُفِّذ الأمر PORT=3002 npm run dev وأصبح الخادم جاهزًا على المنفذ 3002.",
+      },
       "ghostty-toggle-tabs": {
         task: "العودة إلى آخر علامة تبويب طرفية نشطة",
         workflow:
@@ -617,6 +627,7 @@ const arSA = {
       "cadcraft-group-circles": "تجميع الدوائر",
       "filmcraft-copy-chapters": "نسخ الفصول",
       "filmcraft-zoom-clicks": "تكبير مواضع النقر",
+      "ghostty-tag-agent": "اذكر وكيلك",
       "soundcraft-select-alternates": "تحديد بالتناوب",
       "soundcraft-strum-chords": "عزف التآلفات بالتتابع",
       "materialcraft-find-dead-ends": "العثور على الفروع المسدودة",
@@ -732,6 +743,8 @@ const arSA = {
         "عاين علامات الخط الزمني كفصول على YouTube وانسخ التوقيتات.",
       "filmcraft-zoom-clicks":
         "حوّل النقرات المسجّلة إلى إطارات مفتاحية قابلة للتعديل لتكبير الفيديو.",
+      "ghostty-tag-agent":
+        "اسأل @claude أو @codex عن خطأ في الطرفية، ثم اطلب تغيير الأمر المقترح.",
       "soundcraft-select-alternates":
         "حدّد ضربة من كل ضربتين لكل نغمة MIDI لتعديل شدتها.",
       "soundcraft-strum-chords":

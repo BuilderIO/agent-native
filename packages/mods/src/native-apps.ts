@@ -3,6 +3,12 @@
 // keep it free of Node imports.
 export const nativeApps = [
   {
+    id: "ghostty",
+    name: "Ghostty",
+    repo: "ghostty-org/ghostty",
+    base: "83fb95624b0439ee660c2679b43b38c8b63769cd",
+  },
+  {
     id: "vscode",
     name: "VS Code",
     aliases: ["VS Code", "Visual Studio Code"],
