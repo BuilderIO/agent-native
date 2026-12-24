@@ -661,6 +661,23 @@ export const gradeReasons: Partial<
         status: "Too few reports",
       },
     },
+    ChartDB: {
+      Compatibility: {
+        sentence:
+          "We added ChartDB on December 24, 2026, and haven’t tested moving a dbdiagram.io file into it yet.",
+        status: "Not tested",
+      },
+      Performance: {
+        sentence:
+          "We added ChartDB on December 24, 2026, and haven’t timed it yet.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for ChartDB.",
+        status: "Too few reports",
+      },
+    },
   },
   "alternatives/dropbox": {
     Dropbox: {

@@ -653,5 +653,10 @@
     "label": "Free",
     "note": "The open-source desktop editor is free. It’s an early release.",
     "url": "https://github.com/jub0t/Concat"
+  },
+  "ChartDB": {
+    "label": "Free",
+    "note": "The hosted free plan covers one database with up to 10 tables. Pro costs $25 a month for one person. Team costs $59 a month. Running your own copy with Docker is free.",
+    "url": "https://chartdb.io/pricing"
   }
 }
