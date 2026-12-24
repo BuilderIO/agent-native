@@ -68,6 +68,3 @@ export function emailApprovalNotice(
     ...(left > 0 ? [`And ${left} more, not shown here.`] : []),
   ].join("\n\n");
 }
-
-export const EMAIL_NOT_READABLE =
-  "This email couldn't be read, so its subject and recipients can't be shown.";

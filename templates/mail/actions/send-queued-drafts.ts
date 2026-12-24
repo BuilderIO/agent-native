@@ -4,7 +4,6 @@ import { z } from "zod";
 
 import { requiresEmailSendApproval } from "../server/lib/automation-settings.js";
 import {
-  EMAIL_NOT_READABLE,
   emailApprovalNotice,
   mayShowEmail,
 } from "../server/lib/email-approval-notice.js";
@@ -122,10 +121,9 @@ export default defineAction({
         drafts,
       );
     }
-    const found = id ? await requireQueuedDraft(id).catch(() => null) : null;
-    return found
-      ? emailApprovalNotice("Sends this queued draft:", [found.draft])
-      : EMAIL_NOT_READABLE;
+    if (!id) return undefined;
+    const { draft } = await requireQueuedDraft(id);
+    return emailApprovalNotice("Sends this queued draft:", [draft]);
   },
   mcpTool: "search",
   run: async (args, ctx) => {

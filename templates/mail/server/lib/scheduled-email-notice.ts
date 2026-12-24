@@ -1,15 +1,14 @@
 import type { ActionApprovalNoticeContext } from "@agent-native/core/action";
 
-import {
-  EMAIL_NOT_READABLE,
-  emailApprovalNotice,
-  mayShowEmail,
-} from "./email-approval-notice.js";
+import { emailApprovalNotice, mayShowEmail } from "./email-approval-notice.js";
 import {
   listPendingJobs,
   type SendLaterPayload,
   type SnoozeJobPayload,
 } from "./jobs.js";
+
+const EMAIL_NOT_READABLE =
+  "This email couldn't be read, so its subject and recipients can't be shown.";
 
 /** Which of the person's scheduled emails an approval is about. */
 export async function scheduledEmailNotice(
