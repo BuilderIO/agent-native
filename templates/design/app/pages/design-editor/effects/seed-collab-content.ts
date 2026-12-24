@@ -36,6 +36,7 @@ export interface SeedCollabContentArgs {
   setCollabContent: Dispatch<SetStateAction<string | null>>;
   setCollabContentFileId: Dispatch<SetStateAction<string | null>>;
   setContentRenderRevision: Dispatch<SetStateAction<number>>;
+  setOutOfDateFileId: Dispatch<SetStateAction<string | null>>;
   ydoc: Y.Doc | null;
 }
 
@@ -54,6 +55,7 @@ export function runSeedCollabContent({
   setCollabContent,
   setCollabContentFileId,
   setContentRenderRevision,
+  setOutOfDateFileId,
   ydoc,
 }: SeedCollabContentArgs) {
   if (!ydoc || !isSynced || !activeFileId) return;
@@ -115,6 +117,8 @@ export function runSeedCollabContent({
   ) {
     return;
   }
+  const clearOutOfDate = () =>
+    setOutOfDateFileId((current) => (current === fileId ? null : current));
   if (text.length > 0) {
     const storedSourceContent = activeFile?.content ?? "";
     const storedContent = prepareCanonicalSourceContent(storedSourceContent, {
@@ -135,6 +139,7 @@ export function runSeedCollabContent({
         storedSourceContent,
         activeFile?.fileType,
       );
+      clearOutOfDate();
       setCollabContent(acceptedStoredContent);
       setCollabContentFileId(fileId);
       lastLocalContentRef.current = acceptedStoredContent;
@@ -171,6 +176,7 @@ export function runSeedCollabContent({
         text,
         activeFile?.fileType,
       );
+      if (shouldRefreshPreview) clearOutOfDate();
       setCollabContent(canonical);
       setCollabContentFileId(fileId);
       latestActiveContentRef.current = canonical;

@@ -269,6 +269,7 @@ export function useEditorLiveEditsAndPresence({
       setCollabContent,
       setCollabContentFileId,
       setContentRenderRevision,
+      setOutOfDateFileId,
       ydoc,
     });
   }, [
@@ -428,6 +429,7 @@ export function useEditorLiveEditsAndPresence({
       setCollabContent,
       setCollabContentFileId,
       setContentRenderRevision,
+      setOutOfDateFileId,
       staleAgentCollabRecoveryTimerRef,
     });
   }, [

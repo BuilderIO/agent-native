@@ -40,6 +40,7 @@ export interface AdoptDbFileContentArgs {
   setCollabContent: Dispatch<SetStateAction<string | null>>;
   setCollabContentFileId: Dispatch<SetStateAction<string | null>>;
   setContentRenderRevision: Dispatch<SetStateAction<number>>;
+  setOutOfDateFileId: Dispatch<SetStateAction<string | null>>;
   staleAgentCollabRecoveryTimerRef: RefObject<number | null>;
 }
 
@@ -64,6 +65,7 @@ export function runAdoptDbFileContent({
   setCollabContent,
   setCollabContentFileId,
   setContentRenderRevision,
+  setOutOfDateFileId,
   staleAgentCollabRecoveryTimerRef,
 }: AdoptDbFileContentArgs) {
   if (!activeFile || !isSynced) return;
@@ -79,6 +81,11 @@ export function runAdoptDbFileContent({
       activeFile.fileType,
     );
   const dbUpdatedAt = activeFile.updatedAt ?? null;
+  // Drawing the stored source leaves no newer version held back.
+  const clearOutOfDate = () =>
+    setOutOfDateFileId((current) =>
+      current === activeFile.id ? null : current,
+    );
   const activeScopedCollabContent =
     collabContentFileId === activeFile.id ? collabContent : null;
   if (
@@ -91,6 +98,7 @@ export function runAdoptDbFileContent({
   ) {
     clearStaleAgentCollabRecovery();
     publishDbSource();
+    clearOutOfDate();
     setCollabContent(dbContent);
     setCollabContentFileId(activeFile.id);
     lastLocalContentRef.current = dbContent;
@@ -165,6 +173,7 @@ export function runAdoptDbFileContent({
             expectedSourceContent,
             activeFile.fileType,
           );
+          clearOutOfDate();
           setCollabContent(expectedContent);
           setCollabContentFileId(expectedFileId);
           lastLocalContentRef.current = expectedContent;
@@ -202,6 +211,7 @@ export function runAdoptDbFileContent({
     });
   }
 
+  clearOutOfDate();
   setCollabContent(dbContent);
   setCollabContentFileId(activeFile.id);
   lastLocalContentRef.current = dbContent;

@@ -217,6 +217,9 @@ it.each([
       runSeedCollabContent(args);
     }
     expect(painted).toBe(next);
+    expect(args.setOutOfDateFileId.mock.calls.length > 0).toBe(
+      path !== "pending seed",
+    );
     cleanup?.();
     Y.applyUpdate(client, serverUpdate, "remote");
     for (const update of clientUpdates) Y.applyUpdate(server, update, "remote");
