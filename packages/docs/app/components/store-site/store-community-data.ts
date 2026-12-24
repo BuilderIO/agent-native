@@ -206,7 +206,7 @@ export function feedbackSummary({ sources, bugReports }: Reports) {
   if (total < minimumVisibleReports)
     return {
       counts: undefined,
-      text: "Still collecting reports", // i18n-ignore: English editorial edition only.
+      text: countReasons.few,
       plus: undefined,
       phoneNote: undefined,
     };
