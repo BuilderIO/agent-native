@@ -920,14 +920,14 @@ export const mods = [
   {
     id: "vectorcraft-compare-gaps",
     app: "vectorcraft",
-    width: 1280,
-    height: 800,
+    width: 2880,
+    height: 1800,
   },
   {
     id: "vectorcraft-flag-fractional-edges",
     app: "vectorcraft",
-    width: 1280,
-    height: 800,
+    width: 2880,
+    height: 1800,
   },
   {
     id: "lightcraft-focus-peaking",
@@ -1003,8 +1003,8 @@ export const mods = [
   {
     id: "musescore-check-page-turns",
     app: "musescore",
-    width: 1600,
-    height: 1000,
+    width: 1920,
+    height: 960,
     openApp: true,
   },
   {
@@ -1017,8 +1017,8 @@ export const mods = [
   {
     id: "audacity-tame-sibilance",
     app: "audacity",
-    width: 1344,
-    height: 840,
+    width: 1920,
+    height: 960,
     openApp: true,
   },
 ] as const;
@@ -1032,6 +1032,7 @@ export type ModAppId = Mod["app"];
 // Replaced pictures keep their paths. The start of the file hash refreshes caches.
 export const pictureRevisions: Record<string, string> = {
   "audacity-detect-plosives": "9ee3e362ff",
+  "audacity-tame-sibilance": "73ad9d3980",
   "excalidraw-code-window": "2b126e2582",
   "excalidraw-dark": "2a0914e976",
   "excalidraw-export-grid": "10dedf9868",
@@ -1057,6 +1058,7 @@ export const pictureRevisions: Record<string, string> = {
   "jspaint-tile-preview": "8847d6c6ca",
   "mermaid-number-edges": "20d32fe235",
   "mermaid-rename-node": "e0632d44ee",
+  "musescore-check-page-turns": "3eb62763dd",
   "opendaw-strip-silence": "409be65642",
   "openslide-loop-slides": "cec0c91b7b",
   "openslide-print-handouts": "b93e83da6b",
@@ -1073,6 +1075,8 @@ export const pictureRevisions: Record<string, string> = {
   "svgedit-merge-shades": "e4bef10ce9",
   "svgedit-select-matching-paint": "894589ae45",
   "univer-keep-latest": "840f7ff892",
+  "vectorcraft-compare-gaps": "15c4840271",
+  "vectorcraft-flag-fractional-edges": "41d151e55d",
   "wordcraft-check-acronyms": "15656729a3",
   "wordcraft-find-repeats": "ea407ac482",
 };
