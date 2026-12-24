@@ -124,6 +124,8 @@ async function editor(t, files) {
       );
       return { saved: { tree: next, mods } };
     },
+    undo: (state) =>
+      run(state, "undo", { id: "zoom", name: "Zoom", patch: "" }),
     treeOf: (state) => state.saved?.tree ?? base,
     read: (state) => git(["show", `${state.saved?.tree ?? base}:a.ts`]),
     async patch(from, to) {
@@ -178,9 +180,13 @@ const layouts = {
 for (const composed of [true, false])
   describe(composed ? "Composed" : "Direct", { concurrency: 4 }, () => {
     const setUp = async (t, file = functions, one = list) => {
-      const original = file(one("menu", items));
+      return start(
+        t,
+        [items, added, updated].map((now) => file(one("menu", now))),
+      );
+    };
+    const start = async (t, [original, ...texts]) => {
       const app = await editor(t, { "a.ts": original });
-      const texts = [added, updated].map((now) => file(one("menu", now)));
       const patches = [
         await app.patch(original, texts[0]),
         await app.patch(original, texts[1]),
@@ -227,17 +233,32 @@ for (const composed of [true, false])
       assert.equal(await read(await change(state, "update")), mine(texts[1]));
     });
 
-    it("A comment above a file that is one block changes nothing", async (t) => {
-      const file = (first) => "{\n" + first + "}\n";
-      const one = (_name, now) => now.map((item) => `  "${item}",\n`).join("");
-      const { edit, read, original, texts, change, installed } = await setUp(
-        t,
-        file,
-        one,
-      );
-      const state = await edit(installed, { "a.ts": "// mine\n" + texts[0] });
-      const after = await read(await change(state, "remove"));
-      assert.equal(after, "// mine\n" + original);
+    it("Imports and whole blocks of a mod stay clear beside a person's own", async (t) => {
+      const text = (imports, zoom, now) =>
+        `${lines(5, "// Notes")}import a from "a";\n${imports}\n${list("menu", now)}\n${zoom}${list("last", items)}`;
+      const mod = 'import zoom from "zoom";\n';
+      const texts = [
+        text("", "", items),
+        text(mod, list("zoomIn", ["x"]) + "\n", added),
+        text(mod, list("zoomIn", ["x", "y"]) + "\n", updated),
+      ];
+      const { edit, read, change, installed } = await start(t, texts);
+      const mine = (now) =>
+        'import mine from "mine";\n' + now + list("mine", ["z"]);
+      const state = await edit(installed, { "a.ts": mine(texts[1]) });
+      assert.equal(await read(await change(state, "remove")), mine(texts[0]));
+      assert.equal(await read(await change(state, "update")), mine(texts[2]));
+    });
+
+    it("A removed or updated mod can be put back", async (t) => {
+      const { edit, read, undo, change, installed, texts } = await setUp(t);
+      const mine = texts[0] + list("mine", ["x"]);
+      const state = await edit(installed, { "a.ts": mine });
+      for (const operation of ["remove", "update"])
+        assert.equal(
+          await read(await undo(await change(state, operation))),
+          mine,
+        );
     });
 
     const unclear = {
@@ -254,6 +275,35 @@ for (const composed of [true, false])
         list("menu", ["a", "zoom2", "g"]),
       ),
     };
+    const refuses = async (t, texts, text, operation) => {
+      const { edit, read, change, installed } = await start(t, texts);
+      const state = await edit(installed, { "a.ts": text });
+      await assert.rejects(change(state, operation), {
+        message:
+          /It's unclear which lines Zoom added.*so nothing was changed\. Ask in a chat/,
+        unclearPlace: true,
+      });
+      assert.equal(await read(state), text);
+    };
+    const versions = (text) => [items, added, updated].map((now) => text(now));
+
+    // The new version also changes a second function.
+    it("Nothing changes when an update's new edit has an unclear place", async (t) => {
+      const text = (now, second, after = "") =>
+        functions(list("menu", now) + list("second", second), after);
+      const newer = items.with(3, "newD");
+      const mine =
+        functions(list("menu", added) + list("mine", items)) +
+        list("second", ["a", "d2", "g"]);
+      await refuses(
+        t,
+        [text(items, items), text(added, items), text(updated, newer)],
+        mine,
+        "update",
+      );
+    });
+
+    const flat = (text) => text.replace(/^ +/gm, "");
     for (const operation of ["remove", "update"]) {
       for (const [name, text] of Object.entries(unclear))
         it(`Nothing changes on ${operation} with ${name}`, async (t) => {
@@ -265,6 +315,50 @@ for (const composed of [true, false])
             unclearPlace: true,
           });
           assert.equal(await read(state), text);
+        });
+
+      it(`Nothing changes on ${operation} with entries told apart by a later line`, async (t) => {
+        const entry = (id, now) =>
+          `    {\n      "type": "menu",\n      "id": "${id}",\n      "items": [\n${now.map((item) => `        "${item}",\n`).join("")}      ]\n    },\n`;
+        const text = (first, last = "") =>
+          `{\n  "menus": [\n${first}${lines(30, "    other")}${last}  ]\n}\n`;
+        await refuses(
+          t,
+          versions((now) => text(entry("menu", now))),
+          text(entry("mine", added), entry("menu", ["a", "zoom2", "g"])),
+          operation,
+        );
+      });
+
+      it(`Nothing changes on ${operation} with the same call twice in a function`, async (t) => {
+        const show = (now) =>
+          `  show([\n${now.map((item) => `    ${item},\n`).join("")}  ]);\n`;
+        const text = (first, last = "") =>
+          `function menu() {\n${first}${lines(30, "  other")}${last}}\n`;
+        await refuses(
+          t,
+          versions((now) => text(show(now))),
+          text(show(added), show(added.with(4, "zoom2"))),
+          operation,
+        );
+      });
+
+      const page = (name, now) =>
+        `# ${name}\n\n${now.map((item) => `- ${item}\n`).join("")}\n`;
+      const section = (name, now) =>
+        `<section id="${name}">\n<ul>\n${now.map((item) => `<li>${item}</li>\n`).join("")}</ul>\n</section>\n`;
+      for (const [name, one] of Object.entries({
+        "without indentation": (id, now) => flat(list(id, now)),
+        "of Markdown": page,
+        "of HTML": section,
+      }))
+        it(`Nothing changes on ${operation} in an edited file ${name}`, async (t) => {
+          await refuses(
+            t,
+            versions((now) => functions(one("menu", now))),
+            functions(one("mine", added), one("menu", ["a", "zoom2", "g"])),
+            operation,
+          );
         });
 
       for (const [name, [file, one]] of Object.entries(layouts))
