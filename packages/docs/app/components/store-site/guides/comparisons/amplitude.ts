@@ -29,6 +29,17 @@ export const amplitude: GuideData = {
         ],
       },
       {
+        id: "user-activity",
+        name: "Look up one person’s activity",
+        values: ["verified", "verified", "verified"],
+        note: "All three open one person and list their events. Amplitude groups them by session, newest first. PostHog also lets you search and filter them.",
+        sources: [
+          "https://amplitude.com/docs/analytics/user-data-lookup",
+          "https://github.com/PostHog/posthog.com/blob/9bd16eba5da7ec64812c5ddefbab5299a548cf25/contents/docs/data/persons.mdx#L115",
+          "https://docs.umami.is/docs/sessions",
+        ],
+      },
+      {
         id: "conversion-funnels",
         name: "Conversion funnels",
         values: ["verified", "verified", "verified"],
@@ -48,6 +59,17 @@ export const amplitude: GuideData = {
           "https://amplitude.com/docs/analytics/product-analytics",
           "https://posthog.com/docs/product-analytics/retention",
           "https://docs.umami.is/docs/retention",
+        ],
+      },
+      {
+        id: "export-data",
+        name: "Export chart data",
+        values: ["verified", "verified", "unknown"],
+        note: "Amplitude and PostHog export a chart’s numbers as a CSV file. Umami Cloud exports a site’s raw data. We haven’t confirmed an export of the numbers behind one chart.",
+        sources: [
+          "https://amplitude.com/docs/analytics/charts/review-chart-data",
+          "https://posthog.com/docs/getting-started/data-import-export",
+          "https://docs.umami.is/docs/cloud/export-data",
         ],
       },
       {
