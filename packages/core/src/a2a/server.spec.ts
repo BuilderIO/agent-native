@@ -796,7 +796,7 @@ describe("mountA2A auth", () => {
     expect(unread).toContain(
       "Details about this action couldn&#39;t be loaded.",
     );
-    expect(unread).toContain("Approve and run");
+    expect(unread).toContain('<button id="approve" disabled>');
     expect(unread).not.toContain("Lunch");
   });
 
@@ -825,11 +825,14 @@ describe("mountA2A auth", () => {
       status: "completed" as const,
       output: "Sent",
     }));
-    let recipient = "bob@example.com";
+    let recipient: string | undefined = "bob@example.com";
     const handler = await mountedA2AApprovalHandler({
       ...config,
       executeApproval,
-      approvalNotice: async () => `To: ${recipient}`,
+      approvalNotice: async () => {
+        if (!recipient) throw new Error("unreadable");
+        return `To: ${recipient}`;
+      },
     });
     const request = {
       path: "/approval-1",
@@ -845,8 +848,14 @@ describe("mountA2A auth", () => {
 
     recipient = "other@example.com";
     const refused = { ...approve };
-    await expect(handler(refused)).resolves.toMatchObject({ changed: true });
+    await expect(handler(refused)).resolves.toMatchObject({ reload: true });
     expect(refused).toMatchObject({ _status: 409 });
+
+    // Unreadable details don't use the approval up; it works after a reload.
+    recipient = undefined;
+    const unread = { ...approve, body: { noticeId: "" } };
+    await expect(handler(unread)).resolves.toMatchObject({ reload: true });
+    expect(unread).toMatchObject({ _status: 409 });
     expect(claimApprovalMock).not.toHaveBeenCalled();
 
     recipient = "bob@example.com";

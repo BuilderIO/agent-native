@@ -1699,7 +1699,8 @@ interface DefineActionWithSchema<
    * The approval page of a paused A2A task shows it too. There it is computed
    * each time the signed-in owner opens the page and stored nowhere, so it may
    * show content they can already open, such as an email's subject. When it
-   * throws or takes too long, the page says the details couldn't be loaded.
+   * throws or takes too long, the page says the details couldn't be loaded and
+   * the action can't be approved until they can.
    * It is computed again when they approve, and a different text asks them to
    * look again, so leave out anything that changes by itself. An action that
    * acts on data which can still change checks `matchesApprovedNotice` when it

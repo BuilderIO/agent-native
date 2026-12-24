@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+
 import { defineAction, fail } from "@agent-native/core/action";
 import type { ActionRunContext } from "@agent-native/core/action";
 import { matchesApprovedNotice } from "@agent-native/core/server/request-context";
@@ -56,8 +58,17 @@ async function readDrafts(args: {
   return args.id ? [(await requireQueuedDraft(args.id)).draft] : [];
 }
 
-// The last change stands for everything the notice doesn't show: the body, the
-// sending account, and the drafts of a long list that don't fit.
+/** Which drafts, each in which state: a long list doesn't show all of them. */
+function draftsVersion(drafts: QueuedEmailDraft[]): string {
+  const states = drafts.map(({ id, updatedAt }) => `${id}:${updatedAt}`).sort();
+  return createHash("sha256")
+    .update(states.join("\n"))
+    .digest("hex")
+    .slice(0, 12);
+}
+
+// The last change stands for what the notice doesn't show of a draft: its body
+// and the sending account.
 function draftsNotice(all: boolean, drafts: QueuedEmailDraft[]): string {
   const first = drafts.at(0);
   const inactive =
@@ -71,7 +82,8 @@ function draftsNotice(all: boolean, drafts: QueuedEmailDraft[]): string {
   if (!first) return notice;
   const changed = Math.max(...drafts.map((draft) => draft.updatedAt));
   const time = new Date(changed).toISOString().replace(/T(.*)Z/, " $1 UTC");
-  return `${notice}\n\nLast changed: ${time}`;
+  const version = all ? ` (version ${draftsVersion(drafts)})` : "";
+  return `${notice}\n\nLast changed: ${time}${version}`;
 }
 
 async function sendOne(

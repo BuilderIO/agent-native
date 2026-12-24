@@ -77,15 +77,25 @@ describe("send-queued-drafts action", () => {
         networkProtocol: "a2a",
         askedAt: 0,
       });
-    mocks.listQueuedDrafts.mockResolvedValue(
-      Array.from({ length: 40 }, (_, index) => queuedDraft(`draft-${index}`)),
+    const drafts = Array.from({ length: 40 }, (_, index) =>
+      queuedDraft(`draft-${index}`),
     );
+    mocks.listQueuedDrafts.mockResolvedValue(drafts);
     const all = await notice({ all: true });
     expect(all).toContain("(40 now):");
     expect(all).toContain("To: draft-0@example.com");
     const shown = all?.match(/^To: /gm)?.length ?? 0;
     expect(all).toMatch(new RegExp(`And ${40 - shown} more, not shown here`));
-    expect(all).toMatch(/Last changed: 1970-01-01 00:00:01\.000 UTC$/);
+    expect(all).toMatch(
+      /Last changed: 1970-01-01 00:00:01\.000 UTC \(version \w+\)$/,
+    );
+
+    // Another draft took the place of one that isn't shown.
+    mocks.listQueuedDrafts.mockResolvedValue([
+      ...drafts.slice(0, -1),
+      queuedDraft("draft-40"),
+    ]);
+    expect(await notice({ all: true })).not.toBe(all);
 
     mocks.requireQueuedDraft.mockRejectedValue(new Error("no access"));
     await expect(notice({ id: "draft-1" })).rejects.toThrow("no access");
