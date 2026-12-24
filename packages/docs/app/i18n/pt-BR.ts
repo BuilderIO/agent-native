@@ -4242,7 +4242,7 @@ const ptBR = {
       "Esboce um design, edite fotos, escreva código ou navegue na web.",
     subscriptionTitle: "Use sua assinatura atual",
     subscriptionBody:
-      "Use seu plano do ChatGPT com o Codex ou o do Claude com o Claude Code. O Agent-Native também funciona com Antigravity, Muse Code, Cursor, OpenCode e outros.",
+      "Use seu plano do ChatGPT com o Codex ou o do Claude com o Claude Code. O Agent-Native também funciona com Antigravity, Muse Code, Grok Build, OpenCode e outros.",
     changeTitle: "Peça uma mudança ao seu agente",
     changeBody:
       "Descreva o que você quer com suas próprias palavras. Seu agente faz a alteração direto no app.",

@@ -4288,7 +4288,7 @@ const frFR = {
       "Esquissez une maquette, retouchez des photos, codez ou naviguez sur le Web.",
     subscriptionTitle: "Utilisez votre abonnement actuel",
     subscriptionBody:
-      "Utilisez votre abonnement ChatGPT avec Codex ou Claude avec Claude Code. Agent-Native fonctionne aussi avec Antigravity, Muse Code, Cursor, OpenCode et bien d’autres.",
+      "Utilisez votre abonnement ChatGPT avec Codex ou Claude avec Claude Code. Agent-Native fonctionne aussi avec Antigravity, Muse Code, Grok Build, OpenCode et bien d’autres.",
     changeTitle: "Demandez une modification à votre agent",
     changeBody:
       "Décrivez ce que vous voulez avec vos mots. Votre agent effectue la modification directement dans l’appli.",

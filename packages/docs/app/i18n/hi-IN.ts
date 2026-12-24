@@ -4131,7 +4131,7 @@ const hiIN = {
     appsBody: "डिज़ाइन का स्केच बनाएँ, फ़ोटो एडिट करें, कोड लिखें या वेब ब्राउज़ करें।",
     subscriptionTitle: "अपना मौजूदा सब्सक्रिप्शन इस्तेमाल करें",
     subscriptionBody:
-      "अपने ChatGPT प्लान से Codex या Claude प्लान से Claude Code इस्तेमाल करें। Agent-Native, Antigravity, Muse Code, Cursor, OpenCode और कई अन्य टूल के साथ भी काम करता है।",
+      "अपने ChatGPT प्लान से Codex या Claude प्लान से Claude Code इस्तेमाल करें। Agent-Native, Antigravity, Muse Code, Grok Build, OpenCode और कई अन्य टूल के साथ भी काम करता है।",
     changeTitle: "अपने एजेंट से बदलाव के लिए कहें",
     changeBody:
       "अपनी भाषा में बताइए कि आप क्या चाहते हैं। आपका एजेंट सीधे ऐप में बदलाव कर देगा।",
