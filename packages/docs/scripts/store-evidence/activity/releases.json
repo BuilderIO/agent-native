@@ -173,6 +173,11 @@
     "counted": 12,
     "released": 12
   },
+  "DbGate": {
+    "source": "https://github.com/dbgate/dbgate/releases",
+    "counted": 12,
+    "released": 12
+  },
   "DeckCraft": {
     "source": "https://github.com/storytold/deckcraft/releases",
     "first": "2026-10-08",

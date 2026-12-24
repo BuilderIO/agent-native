@@ -3,9 +3,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const tableplusAlternatives: AlternativesGuide = {
   slug: "tableplus",
-  lead: "Open two tables in free **TablePlus** and you’re out of tabs for the query that joins them. **DBeaver Community** gives you room for all three, but what else changes when you switch?",
+  lead: "Open two tables in free **TablePlus** and you’re out of tabs for the query that joins them. **DBeaver Community** and **DbGate Community** both give you room for all three, but what else changes when you switch?",
   overview:
-    "**Choose DBeaver if you keep closing one table to open another.** It also shows PostgreSQL query plans as a tree. TablePlus has a tidier window, and you can turn a query result straight into a chart in the Mac app.",
+    "**Choose DBeaver if you keep closing one table to open another.** It also shows PostgreSQL query plans as a tree. **DbGate** includes MongoDB and Redis for free, and previews the SQL for your edits before you save. TablePlus has a tidier window, and you can turn a query result straight into a chart in the Mac app.",
   original: {
     intro:
       "TablePlus is a paid native app for Mac, Windows and Linux, with iPhone and iPad versions and a free edition that has limits.",
@@ -234,5 +234,96 @@ export const tableplusAlternatives: AlternativesGuide = {
         ],
       },
     },
+    dbgate: {
+      intro:
+        "DbGate Community is a free, open source database app for SQL databases, MongoDB and Redis.",
+      slides: [
+        {
+          src: "/store-preview/guides/tableplus/query-dbgate.webp",
+          alt: "Airline routes ranked by revenue in DbGate, with the query above the results.",
+          caption:
+            "DbGate keeps your tables, your query and the results in one window.",
+        },
+        {
+          src: "/store-preview/guides/tableplus/diagram-dbgate.webp",
+          alt: "The airline database as a diagram in DbGate.",
+          caption:
+            "DbGate’s free diagram shows how the airline tables connect.",
+        },
+      ],
+      review: {
+        intro:
+          "**DbGate keeps your tables, your query and the results in one window, in a free edition you can use at paid work.** Its maker lists table editing with a SQL preview, an ER diagram and imports and exports among the free features.",
+        good: [
+          "**MongoDB and Redis are free.** DbGate lists MongoDB, Redis, Firebird and DuckDB among its supported databases with no Premium mark, so MongoDB and Redis are free here where DBeaver holds them back for paid editions.",
+          "**You can check a change before it runs.** Held edits sit in a change list, and DbGate previews the SQL script before you save.",
+          "**You can arrange the diagram.** Add tables to it, move them around, define virtual links and export the picture. Changing the tables themselves happens in DbGate’s separate table editor.",
+        ],
+        bad: [
+          "**Charts need Premium, and there is no live dashboard.** DbGate’s result charts are a paid Premium feature, and the free edition has no live dashboard screen.",
+          "**There is no phone app.** DbGate runs on Mac, Windows and Linux only. A mobile web version is only planned, so keep TablePlus handy if you check a database from an iPhone.",
+          "**Comparing databases needs Premium.** DbGate’s compare tool moved to its paid Premium edition, so checking two databases against each other costs extra.",
+        ],
+        questions: [
+          {
+            q: "Is DbGate free to use at work?",
+            a: "Yes. DbGate Community is GPL-3.0 and free for any purpose, its maker says. Premium adds features such as database compare, charts and the AI assistant.",
+            sources: [
+              [
+                "DbGate’s README",
+                "https://github.com/dbgate/dbgate/blob/v7.4.0/README.md",
+              ],
+              [
+                "DbGate Community downloads",
+                "https://www.dbgate.io/download-community/",
+              ],
+            ],
+          },
+          {
+            q: "Which databases does free DbGate cover?",
+            a: "Its maker lists PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, SQLite, DuckDB, Firebird, ClickHouse, Cassandra, MongoDB and Redis. Amazon Redshift and a few others need Premium.",
+            sources: [
+              [
+                "DbGate’s supported databases",
+                "https://github.com/dbgate/dbgate/blob/v7.4.0/README.md",
+              ],
+            ],
+          },
+          {
+            q: "Can DbGate turn a result into a chart or a live dashboard for free?",
+            a: "No. Charts are part of DbGate Premium, and the free edition has no live dashboard. TablePlus keeps its lead here.",
+            sources: [
+              [
+                "DbGate’s chart component",
+                "https://github.com/dbgate/dbgate/blob/v7.4.0/packages/web/src/charts/JslChart.svelte",
+              ],
+              [
+                "DbGate’s changelog",
+                "https://github.com/dbgate/dbgate/blob/v7.4.0/CHANGELOG.md",
+              ],
+            ],
+          },
+          {
+            q: "Can a coding agent use my database through DbGate?",
+            a: "Free DbGate has a read-only MCP server, so an agent can look at your data but not change it. Advanced MCP with data changes needs Team Premium.",
+            sources: [
+              [
+                "DbGate’s changelog",
+                "https://github.com/dbgate/dbgate/blob/v7.4.0/CHANGELOG.md",
+              ],
+            ],
+          },
+        ],
+      },
+    },
   },
+  outside: [
+    {
+      id: "dbgate",
+      name: "DbGate",
+      icon: "dbgate.png",
+      href: "https://www.dbgate.io/",
+      action: "Visit DbGate",
+    },
+  ],
 };

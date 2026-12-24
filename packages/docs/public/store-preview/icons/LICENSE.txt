@@ -137,3 +137,7 @@ trademark and its icon is all rights reserved. The unmodified icon identifies
 Zettlr in our comparison, which its usage terms allow:
 https://www.zettlr.com/press#usage-rights
 https://github.com/Zettlr/Zettlr/blob/661e6292c85dc60fe6ad73b0b10a9d9fdf08d6aa/resources/icons/png/256x256.png
+
+dbgate.png
+GPL-3.0, resized. Identifies DbGate in our comparison.
+https://github.com/dbgate/dbgate/blob/v7.4.0/app/icon512.png

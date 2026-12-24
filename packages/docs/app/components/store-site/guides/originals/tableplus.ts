@@ -50,11 +50,6 @@ export const tableplus: OriginalGuide = {
       "for a simple view of your query and the rows it returns",
     ],
     [
-      "DbGate",
-      "https://github.com/dbgate/dbgate#readme",
-      "for working with MongoDB and SQL databases in one free app, according to DbGate’s list of supported databases",
-    ],
-    [
       "HeidiSQL",
       "https://www.heidisql.com/",
       "for editing MySQL tables on Windows, where moving to the next row saves your change",

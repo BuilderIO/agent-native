@@ -627,6 +627,23 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
     },
+    DbGate: {
+      Compatibility: {
+        sentence:
+          "Both apps connect to your database, so you can switch without moving it into another file format.",
+        status: "Doesn't apply",
+      },
+      Performance: {
+        sentence:
+          "We added DbGate on December 24, 2026, and haven’t timed it yet.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for DbGate.",
+        status: "Too few reports",
+      },
+    },
   },
   "alternatives/dbdiagram-io": {
     "dbdiagram.io": {
@@ -2294,6 +2311,23 @@ export const gradeReasons: Partial<
       Performance: {
         sentence: "We couldn’t finish a fair speed test of these apps.",
         status: "Not graded",
+      },
+    },
+    DbGate: {
+      Compatibility: {
+        sentence:
+          "Both apps connect to your database, so you can switch without moving it into another file format.",
+        status: "Doesn't apply",
+      },
+      Performance: {
+        sentence:
+          "We added DbGate on December 24, 2026, and haven’t timed it yet.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for DbGate.",
+        status: "Too few reports",
       },
     },
   },
