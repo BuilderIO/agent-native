@@ -628,6 +628,8 @@ const frFR = {
       "excalidraw-run-diagram": "Lire le diagramme",
       "drawdb-copy-join": "Copier la jointure",
       "drawdb-find-unindexed-keys": "Trouver les clés sans index",
+      "actual-budget-check-balances": "Vérifier les soldes",
+      "actual-budget-find-repeats": "Trouver les doublons possibles",
       "stackedit-paste-table": "Coller un tableau",
       "stackedit-check-anchors": "Vérifier les ancres",
       "mermaid-rename-node": "Aperçu du renommage",
@@ -712,6 +714,10 @@ const frFR = {
         "Copiez la jointure SQL la plus courte entre deux tables.",
       "drawdb-find-unindexed-keys":
         "Trouvez les clés étrangères sans index correspondant.",
+      "actual-budget-check-balances":
+        "Comparez les soldes d’un fichier YNAB avec ses opérations avant de l’importer.",
+      "actual-budget-find-repeats":
+        "Affichez les opérations ayant le même compte, le même bénéficiaire, la même date et le même montant.",
       "stackedit-paste-table":
         "Collez une plage de cellules dans l’éditeur pour créer un tableau Markdown.",
       "stackedit-check-anchors":
@@ -1263,6 +1269,7 @@ const frFR = {
         "Transformez du texte en organigrammes et diagrammes de séquence.",
       squoosh: "Compressez et comparez des images.",
       jsoncrack: "Explorez le JSON sous forme de graphe interactif.",
+      "actual-budget": "Planifiez votre budget mensuel sur votre ordinateur.",
       stackedit: "Rédigez en Markdown avec aperçu en direct.",
       svgedit: "Dessinez des icônes et modifiez des SVG.",
       jspaint: "Peignez avec des pinceaux pixel classiques.",

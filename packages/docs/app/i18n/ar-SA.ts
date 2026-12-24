@@ -603,6 +603,8 @@ const arSA = {
       "excalidraw-run-diagram": "تشغيل المخطط",
       "drawdb-copy-join": "نسخ الربط",
       "drawdb-find-unindexed-keys": "العثور على مفاتيح بلا فهرس",
+      "actual-budget-check-balances": "فحص الأرصدة",
+      "actual-budget-find-repeats": "العثور على التكرارات المحتملة",
       "stackedit-paste-table": "لصق جدول",
       "stackedit-check-anchors": "فحص روابط العناوين",
       "mermaid-rename-node": "معاينة إعادة التسمية",
@@ -686,6 +688,10 @@ const arSA = {
       "drawdb-copy-join": "انسخ أقصر عبارة ربط SQL بين جدولين.",
       "drawdb-find-unindexed-keys":
         "اعثر على المفاتيح الخارجية التي ليس لها فهرس مطابق.",
+      "actual-budget-check-balances":
+        "قارن أرصدة ملف YNAB بمعاملاته قبل استيراده.",
+      "actual-budget-find-repeats":
+        "اعرض المعاملات التي لها الحساب والمستفيد والتاريخ والمبلغ نفسه.",
       "stackedit-paste-table":
         "الصق نطاق خلايا من جدول بيانات في المحرر لإنشاء جدول Markdown.",
       "stackedit-check-anchors":
@@ -1200,6 +1206,7 @@ const arSA = {
       mermaid: "حوّل النص إلى مخططات تدفق وتسلسل.",
       squoosh: "اضغط الصور وقارن الجودة.",
       jsoncrack: "استكشف JSON كرسم تفاعلي.",
+      "actual-budget": "خطط لميزانية شهرية تبقى على جهازك.",
       stackedit: "اكتب Markdown بمعاينة مباشرة.",
       svgedit: "ارسم الأيقونات وحرّر SVG.",
       jspaint: "ارسم بفرش البكسل التقليدية.",

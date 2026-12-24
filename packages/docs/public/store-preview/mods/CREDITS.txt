@@ -414,6 +414,9 @@ Conservatory of Flowers https://www.loc.gov/item/2013630075/
 
 Graphviz, Mermaid and StackEdit pictures show our own diagrams and texts.
 
+actual-budget-check-balances.webp and actual-budget-find-repeats.webp
+Local Actual Budget build with a made-up household.
+
 jspaint-tile-preview.webp and jspaint-mirror-brush.webp
 Strawberry Thief, designed by William Morris, about 1936 print
 The Cleveland Museum of Art, 1937.696, CC0, https://clevelandart.org/art/1937.696

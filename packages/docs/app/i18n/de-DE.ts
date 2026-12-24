@@ -626,6 +626,8 @@ const deDE = {
       "excalidraw-run-diagram": "Diagramm abspielen",
       "drawdb-copy-join": "JOIN kopieren",
       "drawdb-find-unindexed-keys": "Schlüssel ohne Index finden",
+      "actual-budget-check-balances": "Kontostände prüfen",
+      "actual-budget-find-repeats": "Mögliche Duplikate finden",
       "stackedit-paste-table": "Tabelle einfügen",
       "stackedit-check-anchors": "Anker prüfen",
       "mermaid-rename-node": "Umbenennung prüfen",
@@ -710,6 +712,10 @@ const deDE = {
         "Kopiere den kürzesten SQL-JOIN zwischen zwei Tabellen.",
       "drawdb-find-unindexed-keys":
         "Finde Fremdschlüssel ohne passenden Index.",
+      "actual-budget-check-balances":
+        "Vergleiche vor dem Import die Kontostände einer YNAB-Datei mit ihren Buchungen.",
+      "actual-budget-find-repeats":
+        "Zeige Buchungen mit gleichem Konto, Empfänger, Datum und Betrag.",
       "stackedit-paste-table":
         "Füge kopierte Zellen aus einer Tabellenkalkulation als Markdown-Tabelle in den Editor ein.",
       "stackedit-check-anchors":
@@ -1253,6 +1259,8 @@ const deDE = {
       mermaid: "Erzeuge Fluss- und Sequenzdiagramme aus Text.",
       squoosh: "Komprimiere Bilder und vergleiche die Qualität.",
       jsoncrack: "Erkunde JSON als interaktiven Graphen.",
+      "actual-budget":
+        "Plane ein Monatsbudget, das auf deinem Computer bleibt.",
       stackedit: "Schreibe Markdown mit Live-Vorschau.",
       svgedit: "Zeichne Symbole und bearbeite SVGs.",
       jspaint: "Male mit klassischen Pixelpinseln.",

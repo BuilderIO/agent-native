@@ -625,6 +625,8 @@ const enUS = {
       "excalidraw-run-diagram": "Run diagram",
       "drawdb-copy-join": "Copy join",
       "drawdb-find-unindexed-keys": "Find unindexed keys",
+      "actual-budget-check-balances": "Check balances",
+      "actual-budget-find-repeats": "Find possible duplicates",
       "stackedit-paste-table": "Paste table",
       "stackedit-check-anchors": "Check anchors",
       "mermaid-rename-node": "Preview rename",
@@ -708,6 +710,10 @@ const enUS = {
       "drawdb-copy-join": "Copy the shortest SQL join between two tables.",
       "drawdb-find-unindexed-keys":
         "Find foreign keys without a matching index.",
+      "actual-budget-check-balances":
+        "Compare the balances in a YNAB file with its transactions before you import it.",
+      "actual-budget-find-repeats":
+        "List transactions with the same account, payee, date and amount.",
       "stackedit-paste-table":
         "Paste a range of spreadsheet cells into the editor to make a Markdown table.",
       "stackedit-check-anchors":
@@ -1227,6 +1233,7 @@ const enUS = {
       mermaid: "Turn text into flowcharts and sequence diagrams.",
       squoosh: "Compress images and compare quality side by side.",
       jsoncrack: "Explore JSON as an interactive graph.",
+      "actual-budget": "Plan a monthly budget that stays on your computer.",
       stackedit: "Write Markdown with a live preview.",
       svgedit: "Draw vector icons and edit SVG files.",
       jspaint: "Paint with pixel brushes and a classic toolbox.",

@@ -253,6 +253,16 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
       "Pin three priorities or reschedule overdue tasks",
     ],
   },
+  "actual-budget": {
+    overview:
+      "Plan each month in a budget that stays on your computer. Import a YNAB file or start fresh. This edition works without an account and blocks bank connections and sync.",
+    features: [
+      "Plan each month with envelope budgeting",
+      "Import a budget from YNAB",
+      "See where your money goes in reports",
+      "Schedule bills and other regular payments",
+    ],
+  },
   stackedit: {
     alternative: "Typora",
     overview:
