@@ -646,6 +646,11 @@
     "counted": 1,
     "released": 1
   },
+  "Thunderbird": {
+    "source": "https://github.com/thunderbird/thunderbird-desktop/releases",
+    "counted": 12,
+    "released": 12
+  },
   "TinyPNG": {
     "source": "https://tinypng.com/blog",
     "counted": 12,

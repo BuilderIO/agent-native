@@ -149,3 +149,7 @@ https://github.com/darktable-org/darktable/blob/f3d053079ad7634bb614d9fa5f51ea6f
 umami.png
 MIT, resized. Identifies Umami in our comparison.
 https://github.com/umami-software/umami/blob/v3.5.1/public/apple-touch-icon.png
+
+thunderbird.png
+Mozilla Public License 2.0 (mail/branding/thunderbird/LICENSE at 79386e4eb5f7e185cb58f6f158041a1fe05714d4; that LICENSE grants no trademark rights in the Thunderbird name or logo), resized. Identifies Thunderbird in our comparison.
+https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/branding/thunderbird/default256.png

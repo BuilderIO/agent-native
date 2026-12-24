@@ -46,9 +46,9 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   finder:
     "RustyFiles suits moving files between two folders and pulling single files out of a ZIP. Its Mac version is a beta, so keep using Finder too.",
   gmail:
-    "Agent-Native Mail lets you group Gmail into project tabs in an early version. Stay in Gmail if you rely on its phone app or read your mail offline.",
+    "Thunderbird puts Gmail accounts in one free desktop inbox that works offline. Agent-Native Mail is a free web view of Gmail. Keep Gmail for phone apps.",
   "google-calendar":
-    "Try Agent-Native Calendar for its mods on a test Google account. Stay with Google Calendar if clients book time with you or you plan on a phone.",
+    "Thunderbird is a free desktop calendar that can show Google events. Agent-Native Calendar suits its mods. Keep Google Calendar for bookings or phone use.",
   "google-chrome":
     "Brave suits people who want ads blocked and most of their extensions kept. Zen suits people with a lot of tabs. Keep Chrome if you rely on Google sync.",
   "google-docs":
@@ -78,7 +78,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   onenote:
     "NoteCraft’s own desktop app keeps notes on your computer. AFFiNE suits a fresh start and sketching. Keep OneNote if you write by hand or share notebooks.",
   outlook:
-    "Try MailCraft’s desktop app for classic Outlook layout or old .pst files. Keep Outlook while trying it, or stay if work won’t approve MailCraft.",
+    "Thunderbird suits several accounts, with Microsoft 365, in one free app. MailCraft suits classic layout and .pst files. Keep Outlook if work says no.",
   photoshop:
     "PhotoCraft suits most people leaving Photoshop. Compositor is a simpler editor for newer Macs. Keep Photoshop for plug-ins, actions and Smart Object mockups.",
   pitch:
@@ -98,7 +98,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   "substance-3d-painter":
     "TextureCraft suits new 3D props; ArmorPaint is a paid one-time option past 1.0. Keep Substance Painter for existing SPP files, which none of them open.",
   superhuman:
-    "Agent-Native Mail suits Gmail users who want split tabs and shortcuts free. Keep Superhuman for Microsoft 365 mail or its Business plan’s auto-drafts.",
+    "Thunderbird is a free desktop inbox for Gmail and Microsoft 365. Agent-Native Mail is a free web inbox for Gmail. Keep Superhuman for read receipts.",
   tableplus:
     "DBeaver suits people who outgrow free TablePlus’s two-tab limit and need more depth. Keep TablePlus if you already paid, use its iPhone app or dashboards.",
   tinypng:

@@ -799,14 +799,13 @@ it("gives every English comparison a table and sourced questions that start clos
     for (const match of html.matchAll(/href="#([^"]+)"/g)) {
       expect(html).toContain('id="' + match[1] + '"');
     }
-    const noActivity = ["superhuman", "gmail", "google-calendar"];
     // oracle-change: User feedback now sits inside each app's section, before the matrix.
     const ids = [
       "interface",
       ...(html.includes('id="reports"') ? ["reports"] : []),
       "matrix",
-      // oracle-change: No product in these guides has public activity since Agent-Native Mail and Calendar no longer count the templates.
-      ...(noActivity.includes(slug) ? [] : ["development"]),
+      // oracle-change: Every guide has public activity again, since Thunderbird joined the mail and calendar pages.
+      "development",
       "customization",
       ...(html.includes('id="editor-mods"') ? ["editor-mods"] : []),
       "recommendation",
