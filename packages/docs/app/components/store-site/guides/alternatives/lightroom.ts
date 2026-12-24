@@ -206,7 +206,7 @@ export const lightroomAlternatives: AlternativesGuide = {
     },
     lightcraft: {
       intro:
-        "LightCraft is a free photo editor and organizer. **Get installs the 0.22.0 web edition. Our clips show the web edition, and our pictures show LightCraft 0.23.0 for Mac.** In our tests, LightCraft’s web edition, the one Get installs, crashed every time we used RAW photos, even a single one from a Nikon, Sony or Canon camera. That was version 0.22.0. JPEGs worked. LightCraft’s Mac app, version 0.23.0, opened our Canon RAW photos.",
+        "LightCraft is a free photo editor and organizer. **Agent-Native Desktop has the 0.22.0 web edition. Our clips show the web edition, and our pictures show LightCraft 0.23.0 for Mac.** In our tests, LightCraft’s web edition, the one in Agent-Native Desktop, crashed every time we used RAW photos, even a single one from a Nikon, Sony or Canon camera. That was version 0.22.0. JPEGs worked. LightCraft’s Mac app, version 0.23.0, opened our Canon RAW photos. We’ve paused Get for LightCraft until the crash is fixed.",
       slides: [
         {
           src: "/store-preview/guides/lightroom/edit-lightcraft.webp",
@@ -239,7 +239,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           "**Sorting feels familiar.** In LightCraft for Mac, we compared two shots side by side, rated photos and flagged favorites.",
         ],
         bad: [
-          "**Use the Mac app for RAW files.** The web edition that Get installs crashed every time we used them.",
+          "**Use the Mac app for RAW files.** The web edition in Agent-Native Desktop crashed every time we used them.",
           "**Check the color of your RAW files.** PHLEARN and Manuel Rossi both found that older versions of LightCraft gave their photos a flatter look than Lightroom. Compare a few of your own pictures before switching.",
           "**Check the edges of automatic masks.** On a lake photo in the web edition, Sky selected part of the mountains too. For more control, draw a gradient by hand.",
           "**Keep a backup.** LightCraft’s makers call it alpha software. It doesn’t keep a second copy of your library online.",
@@ -265,7 +265,7 @@ export const lightroomAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Does LightCraft work with my camera?",
-            a: "**Check the edition, the camera model and the file format.** The web edition that Get installs, version 0.22.0, crashed every time we used RAW photos. LightCraft for Mac opened our Canon ones. LightCraft’s camera list says Nikon High Efficiency files and compressed Olympus and OM System files open only as previews. Try a few RAW files from your camera before moving a whole shoot.",
+            a: "**Check the edition, the camera model and the file format.** The web edition in Agent-Native Desktop, version 0.22.0, crashed every time we used RAW photos. LightCraft for Mac opened our Canon ones. LightCraft’s camera list says Nikon High Efficiency files and compressed Olympus and OM System files open only as previews. Try a few RAW files from your camera before moving a whole shoot.",
             sources: [
               [
                 "LightCraft’s camera notes",
