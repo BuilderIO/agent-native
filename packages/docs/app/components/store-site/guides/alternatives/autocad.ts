@@ -100,6 +100,12 @@ export const autocadAlternatives: AlternativesGuide = {
           caption:
             "We drew this plate with two vents for CADCraft 0.21.0 on the web.",
         },
+        {
+          src: "/store-preview/guides/autocad/plan-cadcraft.webp",
+          width: 1559,
+          height: 899,
+          alt: "A small floor plan in CADCraft with its dimensions, and the list of layers beside it",
+        },
       ],
       review: {
         intro:
