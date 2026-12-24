@@ -721,6 +721,15 @@ export function useEditorFilesAndSaving({
           readLiveFileContent: id ? readLiveFileContent : undefined,
           onPersistedFileVersion: (fileId, file) => {
             sourceLoader?.prime(fileId, file);
+            // Our own write must not read as someone else's newer frame.
+            const local = pendingLocalFileContentsRef.current.get(fileId);
+            if (local && local.content !== file.content) {
+              pendingLocalFileContentsRef.current.set(fileId, {
+                ...local,
+                baseContent: file.content,
+                baseUpdatedAt: file.updatedAt,
+              });
+            }
             if (outOfDateMarksRef.current.get(fileId) === marksAtStart) {
               setFileOutOfDate(fileId, false);
             }

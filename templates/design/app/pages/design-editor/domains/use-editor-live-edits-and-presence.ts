@@ -46,6 +46,7 @@ import {
   isStandaloneHttpUrl,
   previewContentReplaceNeedsRenderFallback,
   removeUndoRedoOrderKind,
+  serverMovedPastPendingEdit,
   type PreviewContentReplaceResult,
 } from "../editor-state";
 import { runAdoptDbFileContent } from "../effects/adopt-db-file-content";
@@ -434,6 +435,22 @@ export function useEditorLiveEditsAndPresence({
     isSynced,
     recordExternalContentHistoryCheckpoint,
   ]);
+
+  // Adoption only sees the pending edit laid over this file, never the server's.
+  const activeServerFile = rawServerFilesByIdRef.current.get(
+    activeFile?.id ?? "",
+  );
+  useEffect(() => {
+    if (
+      activeServerFile &&
+      serverMovedPastPendingEdit(
+        pendingLocalFileContentsRef.current.get(activeServerFile.id),
+        activeServerFile,
+      )
+    ) {
+      setFileOutOfDate(activeServerFile.id, true);
+    }
+  }, [activeServerFile]);
 
   useEffect(() => {
     if (awareness && activeFileId) {

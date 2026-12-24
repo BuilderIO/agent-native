@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { describe, expect, it, vi } from "vitest";
 
+import { serverMovedPastPendingEdit } from "../editor-state";
 import { reloadOutOfDateFrame } from "./observe-collab-text";
 
 const page = (a: string, b: string) =>
@@ -97,5 +98,23 @@ describe("reloadOutOfDateFrame", () => {
       newer,
     );
     expect(setFileOutOfDate).not.toHaveBeenCalled();
+  });
+});
+
+describe("serverMovedPastPendingEdit", () => {
+  it("flags someone else's newer server frame, not the edit or its base", () => {
+    const pending = {
+      content: "mine",
+      baseContent: "base",
+      baseUpdatedAt: "1",
+      startedAt: 0,
+    };
+    const moved = (content: string) =>
+      serverMovedPastPendingEdit(pending, { content, updatedAt: "2" });
+    expect([moved("agent"), moved("mine"), moved("base")]).toEqual([
+      true,
+      false,
+      false,
+    ]);
   });
 });
