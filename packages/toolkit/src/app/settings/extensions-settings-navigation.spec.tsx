@@ -1,7 +1,12 @@
 // @vitest-environment happy-dom
 
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import {
+  defaultScheduler,
+  notifyManager,
+  QueryClient,
+  QueryClientProvider,
+} from "@tanstack/react-query";
 import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import {
@@ -12,6 +17,8 @@ import {
 } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+// Loads the page up front, so that its lazy import resolves at once.
+import "../extensions/index.js";
 import { createToolkitI18nCatalog } from "../i18n.js";
 import { useAgentSettingsTabs } from "./SettingsPanel.js";
 import { CORE_SETTINGS_PAGES } from "./shell/core-pages.js";
@@ -95,6 +102,7 @@ describe("opening /settings/extensions", () => {
 
   beforeEach(() => {
     vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+    notifyManager.setScheduler(queueMicrotask);
     paths = [];
     requests = [];
     extensions = [];
@@ -135,6 +143,7 @@ describe("opening /settings/extensions", () => {
   afterEach(() => {
     act(() => root.unmount());
     queryClient.clear();
+    notifyManager.setScheduler(defaultScheduler);
     container.remove();
     document.body.innerHTML = "";
     _resetSettingsPagesForTests();
@@ -170,17 +179,19 @@ describe("opening /settings/extensions", () => {
     });
   }
 
-  async function tick(ms = 0) {
-    await act(async () => {
-      await new Promise((resolve) => setTimeout(resolve, ms));
-    });
+  async function flush() {
+    await act(async () => {});
   }
 
   async function waitFor(check: () => boolean) {
-    for (let attempt = 0; attempt < 250 && !check(); attempt += 1) {
-      await tick(20);
-    }
-    expect(check()).toBe(true);
+    await vi.waitFor(async () => {
+      await flush();
+      expect(check()).toBe(true);
+    });
+  }
+
+  function shows(text: string) {
+    return container.innerHTML.includes(text);
   }
 
   function rememberEmptyLists() {
@@ -226,17 +237,16 @@ describe("opening /settings/extensions", () => {
 
       await open(path);
       await waitFor(() => requests.length > 0);
-      await tick(50);
+      await flush();
       expect(paths).toEqual(["/settings/extensions"]);
 
       answer();
-      await waitFor(() => container.textContent!.includes(shared.name));
+      await waitFor(() => shows(shared.name));
       await waitFor(idle);
-      await tick();
+      await flush();
       expect(hasMenuItem()).toBe(true);
       expect(paths).toEqual(["/settings/extensions"]);
     },
-    20_000,
   );
 
   it("goes to General once an older empty list is confirmed", async () => {
@@ -245,20 +255,20 @@ describe("opening /settings/extensions", () => {
     await open("/settings/extensions");
     await waitFor(() => paths.at(-1) === "/settings/app");
     await waitFor(idle);
-    await tick();
+    await flush();
 
     expect(requests).toEqual([
       `GET ${LIST_URL}`,
       `GET ${LIST_URL}?includeGloballyHidden=true`,
     ]);
     expect(container.textContent).toContain("page:app");
-  }, 20_000);
+  });
 
   it("keeps the menu item away while confirmed empty lists reload", async () => {
     await open("/settings/extensions");
     await waitFor(() => paths.at(-1) === "/settings/app");
     await waitFor(idle);
-    await tick();
+    await flush();
     expect(hasMenuItem()).toBe(false);
 
     const answer = holdBackLists();
@@ -267,20 +277,20 @@ describe("opening /settings/extensions", () => {
       void queryClient.invalidateQueries({ queryKey: ["extensions"] });
     });
     await waitFor(() => requests.length > before);
-    await tick(50);
+    await flush();
     expect(hasMenuItem()).toBe(false);
 
     answer();
     await waitFor(idle);
-    await tick();
+    await flush();
     expect(hasMenuItem()).toBe(false);
     expect(paths).toEqual(["/settings/extensions", "/settings/app"]);
-  }, 20_000);
+  });
 
   it("goes to General after the last extension is deleted", async () => {
     extensions = [own];
     await open("/settings/extensions");
-    await waitFor(() => container.textContent!.includes(own.name));
+    await waitFor(() => shows(own.name));
     expect(paths).toEqual(["/settings/extensions"]);
 
     confirmDelete();
@@ -290,20 +300,20 @@ describe("opening /settings/extensions", () => {
     expect(requests).toContain(`DELETE ${LIST_URL}/own`);
     expect(container.textContent).toContain("page:app");
     expect(paths).toEqual(["/settings/extensions", "/settings/app"]);
-  }, 20_000);
+  });
 
   it("stays open when deleting the last extension fails", async () => {
     extensions = [own];
     deleteStatus = 500;
     await open("/settings/extensions");
-    await waitFor(() => container.textContent!.includes(own.name));
+    await waitFor(() => shows(own.name));
 
     confirmDelete();
     await waitFor(() => requests.includes(`DELETE ${LIST_URL}/own`));
     await waitFor(() => requests.at(-1) === `GET ${LIST_URL}` && idle());
-    await tick();
+    await flush();
 
     expect(container.textContent).toContain(own.name);
     expect(paths).toEqual(["/settings/extensions"]);
-  }, 20_000);
+  });
 });

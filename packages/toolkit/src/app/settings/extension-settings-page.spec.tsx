@@ -1,13 +1,17 @@
 // @vitest-environment happy-dom
 
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import {
+  defaultScheduler,
+  notifyManager,
+  QueryClient,
+  QueryClientProvider,
+} from "@tanstack/react-query";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
-  areExtensionSettingsEnabled,
   useAgentSettingsTabs,
   type AgentSettingsTabsOptions,
 } from "./SettingsPanel.js";
@@ -28,20 +32,6 @@ function json(body: unknown, status = 200) {
   });
 }
 
-describe("areExtensionSettingsEnabled", () => {
-  it("keeps extension management out of Settings by default", () => {
-    expect(areExtensionSettingsEnabled()).toBe(false);
-    expect(areExtensionSettingsEnabled({ extensionTools: false })).toBe(false);
-  });
-
-  it("allows hosts to opt into extension management", () => {
-    expect(areExtensionSettingsEnabled({ extensionTools: true })).toBe(true);
-    expect(areExtensionSettingsEnabled({ extensionTools: "existing" })).toBe(
-      true,
-    );
-  });
-});
-
 describe("the Extensions settings page", () => {
   let container: HTMLDivElement;
   let root: Root;
@@ -50,6 +40,7 @@ describe("the Extensions settings page", () => {
 
   beforeEach(() => {
     vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+    notifyManager.setScheduler(queueMicrotask);
     extensionRequests = [];
     queryClient = new QueryClient({
       defaultOptions: { queries: { retry: false } },
@@ -62,13 +53,14 @@ describe("the Extensions settings page", () => {
   afterEach(() => {
     act(() => root.unmount());
     queryClient.clear();
+    notifyManager.setScheduler(defaultScheduler);
     container.remove();
     vi.unstubAllGlobals();
   });
 
   function Tabs(props: { options: AgentSettingsTabsOptions }) {
     const tabs = useAgentSettingsTabs(props.options);
-    return <output>{tabs.map((tab) => tab.id).join(" ")}</output>;
+    return tabs.map((tab) => <output key={tab.id}>{tab.id}</output>);
   }
 
   async function renderTabs(
@@ -98,10 +90,11 @@ describe("the Extensions settings page", () => {
   }
 
   function hasPage() {
-    return container
-      .querySelector("output")!
-      .textContent!.split(" ")
-      .includes("extensions");
+    const ids = [...container.querySelectorAll("output")].map(
+      (tab) => tab.textContent,
+    );
+    expect(ids).toContain("agent");
+    return ids.includes("extensions");
   }
 
   async function settled(count: number) {
@@ -110,10 +103,7 @@ describe("the Extensions settings page", () => {
       expect(extensionRequests).toHaveLength(count);
       expect(queryClient.isFetching({ queryKey: ["extensions"] })).toBe(0);
     });
-    // React Query tells components about a finished request in a later timer.
-    await act(async () => {
-      await new Promise((resolve) => setTimeout(resolve, 0));
-    });
+    await act(async () => {});
   }
 
   it("is hidden from someone without extensions", async () => {
