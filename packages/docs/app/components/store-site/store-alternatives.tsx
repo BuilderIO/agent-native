@@ -113,7 +113,13 @@ import {
   type OriginalScores,
 } from "./store-scoring";
 import { useStorePath } from "./store-site-flag";
-import { FeatureCard, Shelf, StoreScreenshot, rowGrid } from "./store-tiles";
+import {
+  FeatureCard,
+  rowGrid,
+  Shelf,
+  smallerCopies,
+  StoreScreenshot,
+} from "./store-tiles";
 import { comparisonTrial } from "./store-trial-data";
 import { StoreTrial } from "./store-trials";
 type Page = ReturnType<typeof comparisonPage> & {
@@ -226,20 +232,25 @@ function GuideCards({
   const promos = list.map((guide) => ({ id: guide.cover.id, ...guide }));
   return (
     <div className="grid gap-5 md:grid-cols-2">
-      {themedTiles(promos).map(({ item, theme }) => (
-        <FeatureCard
-          key={item.slug}
-          name={titleFor(item)}
-          badge={<GuideIcon guide={item} />}
-          theme={theme}
-          action={t("alternatives.compare")}
-          image={item.shot.src}
-          dimensions={item.shot}
-          eager={eager}
-          summary={item.apps.map((app) => app.name).join(", ")}
-          to={path(item.path)}
-        />
-      ))}
+      {themedTiles(promos).map(({ item, theme }) => {
+        const clip = appClip(item.cover);
+        return (
+          <FeatureCard
+            key={item.slug}
+            name={titleFor(item)}
+            badge={<GuideIcon guide={item} />}
+            theme={theme}
+            action={t("alternatives.compare")}
+            image={clip?.poster ?? item.shot.src}
+            video={clip}
+            dimensions={item.shot}
+            srcSet={clip && smallerCopies(clip.poster, clip.width)}
+            eager={eager}
+            summary={item.apps.map((app) => app.name).join(", ")}
+            to={path(item.path)}
+          />
+        );
+      })}
     </div>
   );
 }

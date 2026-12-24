@@ -1,8 +1,10 @@
+import { datagripTrial } from "../datagrip-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const datagrip: GuideData = {
   slug: "datagrip",
+  trial: datagripTrial,
   grid: {
     apps: ["DataGrip", "DBeaver"],
     rows: [

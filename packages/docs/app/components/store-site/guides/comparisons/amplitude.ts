@@ -65,11 +65,11 @@ export const amplitude: GuideData = {
         id: "feature-flags",
         name: "Feature flags",
         values: ["verified", "verified", "missing"],
-        note: "Amplitude and PostHog include feature flags on their free plans. Umami has no feature flags for your product, so pair it with a separate tool if you need them.",
+        note: "Amplitude and PostHog include feature flags on their free plans. We found no feature flags in Umami, so pair it with a separate tool if you need them.",
         sources: [
           "https://amplitude.com/pricing",
           "https://posthog.com/pricing",
-          "https://github.com/umami-software/umami/blob/v3.5.1/src/lib/flags.ts",
+          "https://umami.is/pricing",
         ],
       },
       {
@@ -167,8 +167,8 @@ export const amplitude: GuideData = {
       "https://posthog.com/pricing",
     ],
     [
-      "Which has the bigger free plan?",
-      "**Amplitude, for events and session replays.** PostHog’s doesn’t list a limit on saved charts and includes a full error tracker.",
+      "Which has the bigger free hosted plan, Amplitude or PostHog?",
+      "**Amplitude, for events and session replays.** PostHog’s doesn’t list a limit on saved charts and includes a full error tracker. Umami on your own server has no event bill, but you run the server yourself.",
       "Amplitude’s plans",
       "https://amplitude.com/pricing",
     ],
@@ -191,8 +191,8 @@ export const amplitude: GuideData = {
       "https://posthog.com/docs/self-host/open-source/disclaimer",
     ],
     [
-      "Can any of them record private information?",
-      "**PostHog and Umami can hide text and form fields in recordings.** Check those settings before you turn recording on.",
+      "Can PostHog and Umami hide private information in recordings?",
+      "**Yes, both can hide text and form fields.** Check those settings before you turn recording on. Amplitude has privacy settings for recordings too.",
       "PostHog’s replay privacy settings",
       "https://posthog.com/docs/session-replay/privacy",
     ],

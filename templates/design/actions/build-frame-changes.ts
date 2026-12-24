@@ -207,7 +207,7 @@ export default defineAction({
         outcome: unconfirmed ? ("timed_out" as const) : ("failed" as const),
         changedFiles: null,
         message: unconfirmed
-          ? `Build timed out: ${reason}. Builder may still be applying these changes: check the app before building again.`
+          ? `Build not confirmed: ${reason}. Builder may still be applying these changes: check the app before building again.`
           : `Build failed: ${reason}.`,
       };
     }

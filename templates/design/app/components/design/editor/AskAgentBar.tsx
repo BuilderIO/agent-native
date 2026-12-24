@@ -1,6 +1,7 @@
 import {
   getAgentChatSubmitTarget,
   requestAgentChatThreadOpen,
+  useAgentChatRunningThreads,
 } from "@agent-native/core/client/agent-chat";
 import { useFormatters, useT } from "@agent-native/core/client/i18n";
 import { PromptBar } from "@agent-native/toolkit/app/chat/composer/index";
@@ -155,6 +156,7 @@ interface SentPrompt {
   tabId: string;
   layerNames: string[];
   layerKey: string;
+  started?: boolean;
 }
 
 const layerSetKey = (layers: readonly AskAgentLayer[]) =>
@@ -268,12 +270,22 @@ export function AskAgentBar({
     });
   };
 
+  const { runningThreadIds } = useAgentChatRunningThreads();
+  const sentThreadId = sent
+    ? (getAgentChatSubmitTarget(sent.submitMessageId)?.threadId ?? sent.tabId)
+    : null;
+  const sentRunning = sentThreadId ? runningThreadIds.has(sentThreadId) : false;
+  useEffect(() => {
+    if (sentRunning)
+      setSent((current) =>
+        current && !current.started ? { ...current, started: true } : current,
+      );
+    else setSent((current) => (current?.started ? null : current));
+  }, [sentRunning]);
+
   const openChat = () => {
-    if (!sent) return;
-    requestAgentChatThreadOpen({
-      threadId:
-        getAgentChatSubmitTarget(sent.submitMessageId)?.threadId ?? sent.tabId,
-    });
+    if (!sentThreadId) return;
+    requestAgentChatThreadOpen({ threadId: sentThreadId });
   };
 
   const handleKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {

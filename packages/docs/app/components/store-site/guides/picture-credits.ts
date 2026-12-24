@@ -683,6 +683,11 @@ credits.set("/store-preview/mods/photocraft-check-fringes.mp4", {
   suffix:
     ", Prints and Photographs Division. Cropped. Shown slightly faster than recorded.",
 });
+credits.set("/store-preview/mods/vscode-agent-workbench.mp4", {
+  prefix: "",
+  maker:
+    "Agent Workbench in VS Code’s Agents window. The project is made up, and the conversation was prepared for this clip.",
+});
 credits.set("/store-preview/mods/vectorcraft-compare-gaps.mp4", {
   prefix: "",
   maker: "Icons by Phosphor Icons, MIT License. Arrangement by us.",
@@ -840,6 +845,12 @@ credits.set("/store-preview/apps/squoosh-clip.mp4", {
   maker: "Carol M. Highsmith Archive, Library of Congress",
   href: "https://www.loc.gov/item/2020742760/",
   suffix: ", Prints and Photographs Division. Cropped.",
+});
+credits.set("/store-preview/guides/lightroom/edit-darktable.webp", {
+  prefix: picturePrefix,
+  maker: "darktable’s user manual",
+  href: "https://github.com/darktable-org/dtdocs/blob/89b1b36de2aac351be839255aeed64d199f1d404/content/overview/user-interface/screen-layout/screen-layout-src.png",
+  suffix: ", GPL 3.0.",
 });
 credits.set("/store-preview/guides/lightroom/lightcraft-light-clip.mp4", {
   prefix: "Painting: Emilie Preyer, Still Life with Fruit, 1873. ",

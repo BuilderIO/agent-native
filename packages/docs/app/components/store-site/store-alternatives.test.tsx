@@ -497,7 +497,9 @@ it("names guide destinations and keeps app badges off directory links", async ()
   );
   expect(page.items).toHaveLength(alternatives.length);
   for (const guide of alternatives) {
-    const card = html.split('href="' + guide.path + '"')[1]?.split("</a>")[0];
+    // oracle-change: A card with a clip has its logo after the title's link, so
+    // read on to the next link.
+    const card = html.split('href="' + guide.path + '"')[1]?.split('href="')[0];
     const name: string | undefined = page.items.find(
       ({ path }) => path === guide.path,
     )?.name;

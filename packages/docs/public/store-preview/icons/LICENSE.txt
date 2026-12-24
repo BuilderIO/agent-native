@@ -138,6 +138,10 @@ Zettlr in our comparison, which its usage terms allow:
 https://www.zettlr.com/press#usage-rights
 https://github.com/Zettlr/Zettlr/blob/661e6292c85dc60fe6ad73b0b10a9d9fdf08d6aa/resources/icons/png/256x256.png
 
-umami.png
-MIT, resized. Identifies Umami in our comparison.
-https://github.com/umami-software/umami/blob/v3.5.1/public/apple-touch-icon.png
+chartdb.png
+GNU Affero General Public License v3.0 (repo LICENSE, at ee95448d154cfdcf65264c45745f440c0480ef84), resized. Identifies ChartDB in our comparison.
+src/assets/logo.png
+
+darktable.png
+GPL-3.0, resized. Identifies darktable in our comparison.
+https://github.com/darktable-org/darktable/blob/f3d053079ad7634bb614d9fa5f51ea6f181600a2/data/pixmaps/256x256/darktable.png

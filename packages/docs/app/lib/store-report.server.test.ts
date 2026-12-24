@@ -57,7 +57,8 @@ it("counts each alternative separately and locates the original on either side o
     storeFieldwork("en-US", "lightroom")?.grid?.rows.find(
       (row) => row.id === "move-a-classic-catalog",
     )?.values,
-  ).toEqual(["partial", "partial"]);
+    // oracle-change: The Lightroom guide now covers darktable too. It reads some edits beside each photo, not the catalog.
+  ).toEqual(["partial", "partial", "partial"]);
   expect(
     storeFieldwork("en-US", "after-effects")?.grid?.rows.find(
       (row) => row.id === "open-aep",

@@ -654,6 +654,16 @@
     "note": "The open-source desktop editor is free. It’s an early release.",
     "url": "https://github.com/jub0t/Concat"
   },
+  "ChartDB": {
+    "label": "Free",
+    "note": "The hosted free plan covers one database with up to 10 tables. Pro costs $25 a month for one person. Team costs $59 a month. Running your own copy with Docker is free.",
+    "url": "https://chartdb.io/pricing"
+  },
+  "darktable": {
+    "label": "Free",
+    "note": "Free to download for Mac, Windows and Linux. No plan and no account. Optional AI models download free from the app preferences.",
+    "url": "https://www.darktable.org/install/"
+  },
   "Umami": {
     "label": "Free",
     "note": "Self-hosting is always free under the MIT license. Umami Cloud starts free with 100K events a month and charges for volume after that; replays and heatmaps need its Business plan.",
