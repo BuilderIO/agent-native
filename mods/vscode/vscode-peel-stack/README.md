@@ -40,7 +40,7 @@ Click into the code to select, edit, undo or use Find. **⌥F5** and **⇧⌥F5*
 
 For a pull request, the editor reads the public details from `api.github.com` and downloads the commits from `github.com` with Git. If you're already signed in to GitHub in the editor, it uses that sign-in for the details without asking. Otherwise [GitHub's limit for signed-out requests](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) applies. If you reach it, the editor shows when to try again, or opens the last saved version of the stack.
 
-The 21 pull requests in the PyTorch example opened in about 13 seconds on one GitHub-hosted Mac. On another run the download timed out. If that happens, check your connection and run **Git: Peel the Stack** again. The editor keeps downloaded objects and reuses a complete stack for an hour.
+The 21 pull requests in the PyTorch example opened in about 13 seconds on one GitHub-hosted Mac. On another run the download timed out. If that happens, check your connection and run **Git: Peel the Stack** again. The editor keeps downloaded objects and reuses a complete stack for an hour. After that, if GitHub is unreachable or a download times out, the editor can still open the last complete stack. A notice tells you when the changes may be out of date.
 
 Local stacks don't use the network. They need a trusted folder and the built-in Git extension.
 

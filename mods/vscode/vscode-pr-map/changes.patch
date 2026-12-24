@@ -1071,10 +1071,10 @@ index 0000000000000000000000000000000000000000..d19763c48ba683b1669f25ee4b3580ab
 +}
 diff --git a/src/vs/workbench/contrib/reviewMap/browser/reviewView.ts b/src/vs/workbench/contrib/reviewMap/browser/reviewView.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..a27a608bc26d2e7815c64455d92e904ff8f8941b
+index 0000000000000000000000000000000000000000..b0fa4be30ec06bcab891d73a53ba3a3d687e9e4f
 --- /dev/null
 +++ b/src/vs/workbench/contrib/reviewMap/browser/reviewView.ts
-@@ -0,0 +1,390 @@
+@@ -0,0 +1,406 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -1116,6 +1116,8 @@ index 0000000000000000000000000000000000000000..a27a608bc26d2e7815c64455d92e904f
 +	readonly symbols: [string, number][];
 +	readonly reviewed: Set<string>;
 +	current?: ReviewFile;
++	/** Only the last public diff. Local files must be checked again for unsaved changes. */
++	lastPublicDiff?: { file: ReviewFile; before: Snapshot; after: Snapshot };
 +	symbol?: string;
 +	report?: Coverage;
 +	coverage?: Coverage;
@@ -1136,7 +1138,7 @@ index 0000000000000000000000000000000000000000..a27a608bc26d2e7815c64455d92e904f
 +	private readonly editor = getCodeEditor(this.group.activeEditorPane?.getControl());
 +	private readonly decorations = this.editor?.createDecorationsCollection();
 +	private readonly container = this.group.editorPaneContainer;
-+	private opening = false;
++	private opening?: symbol;
 +	private changed = false;
 +	private decorated: Coverage | null | undefined = null;
 +
@@ -1312,6 +1314,8 @@ index 0000000000000000000000000000000000000000..a27a608bc26d2e7815c64455d92e904f
 +	}
 +
 +	toggle(): void {
++		// A read for a map that just closed must not block or reset the next map.
++		this.opening = undefined;
 +		if (this.map.value) {
 +			this.map.clear();
 +			this.mapped.reset();
@@ -1423,7 +1427,7 @@ index 0000000000000000000000000000000000000000..a27a608bc26d2e7815c64455d92e904f
 +		if (this.opening || this._store.isDisposed) {
 +			return;
 +		}
-+		this.opening = true;
++		const request = this.opening = Symbol();
 +		const { comparison, symbol, coverage } = this.session;
 +		try {
 +			if (file.binary) {
@@ -1433,9 +1437,17 @@ index 0000000000000000000000000000000000000000..a27a608bc26d2e7815c64455d92e904f
 +				return;
 +			}
 +			const map = this.map.value;
-+			const [before, after] = await Promise.all([this.snapshot(comparison.base, file.before), this.snapshot(comparison.head, file.path), map?.zoom(file)]);
-+			if (this._store.isDisposed || map !== this.map.value) {
++			const cached = comparison.repo ? this.session.lastPublicDiff : undefined;
++			const [before, after] = await Promise.all([
++				cached?.file === file ? cached.before : this.snapshot(comparison.base, file.before),
++				cached?.file === file ? cached.after : this.snapshot(comparison.head, file.path),
++				map?.zoom(file)
++			]);
++			if (this.opening !== request || this._store.isDisposed || map !== this.map.value) {
 +				return;
++			}
++			if (comparison.repo) {
++				this.session.lastPublicDiff = { file, before, after };
 +			}
 +			const make = (path: string, text: string) => {
 +				const uri = URI.from({ scheme: Schemas.inMemory, authority: generateUuid(), path: '/' + (path || nameOf(file)) });
@@ -1458,10 +1470,14 @@ index 0000000000000000000000000000000000000000..a27a608bc26d2e7815c64455d92e904f
 +				map?.fit();
 +			}
 +		} catch (error) {
-+			this.map.value?.fit();
-+			this.notifications.error(error);
++			if (this.opening === request && !this._store.isDisposed) {
++				this.map.value?.fit();
++				this.notifications.error(error);
++			}
 +		} finally {
-+			this.opening = false;
++			if (this.opening === request) {
++				this.opening = undefined;
++			}
 +		}
 +	}
 +}

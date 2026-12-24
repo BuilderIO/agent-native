@@ -118,8 +118,8 @@
   "vscode/vscode-agent-workbench": "b6c486f0d8cf1b74a463070db003d6ad2c0d6b715545b98f33c7c43d1bd15b4c",
   "vscode/vscode-canvas": "0fa4ed5813695c3647d50d4a27daadf3513f436017f4356d34417d2793f5c8e5",
   "vscode/vscode-live-component": "dcc4b51b62c2d717cfc8b96cdf5503fde401ae2368ba6dc02390907ef4278fbc",
-  "vscode/vscode-peel-stack": "9f1facbd71cbe39381e457b17691557cd52c75508ee4568071ab96c739ebefb5",
-  "vscode/vscode-pr-map": "85285ce84b964f66a64cc9a26b33dae2c64ed3ac57c560773be5d61ab0ba68ba",
+  "vscode/vscode-peel-stack": "ab3f5e23c622cf9134b9e64e9e0a3ebda97fbaa9cd1403d982db882c5610799b",
+  "vscode/vscode-pr-map": "ff9adb64b5063d90287f73daff4b1239102c487866f874aa0b85862b16e22fb0",
   "wordcraft/wordcraft-check-acronyms": "9c6a0df3d88dffef4e3e8ee7138015f948ef6bf879609354d8426e44f3d41cc0",
   "wordcraft/wordcraft-find-repeats": "f4ace88ae77ca5704314e2d269ecc4b8e855a03f9d329b8517a2afe0d15e9387"
 }

@@ -50,10 +50,10 @@ index a5c2ceb4cc6c3f62ec1a20a81bebde7ca5d2a9b8..a51d071a604f86fab7c55ea2fbb2a027
  	const onRepository = () => commands.executeCommand('setContext', 'gitOpenRepositoryCount', `${model.repositories.length}`);
 diff --git a/extensions/git/src/peelGitHub.ts b/extensions/git/src/peelGitHub.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..5f5faf22d002d3a172b2f7d4d2d16bc9f0087b5d
+index 0000000000000000000000000000000000000000..37a972ac49dbeefc11ae6b788fe5e47ed8c750e4
 --- /dev/null
 +++ b/extensions/git/src/peelGitHub.ts
-@@ -0,0 +1,184 @@
+@@ -0,0 +1,193 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -110,17 +110,26 @@ index 0000000000000000000000000000000000000000..5f5faf22d002d3a172b2f7d4d2d16bc9
 +	return response.json();
 +}
 +
-+export async function withSavedStack(load: () => Promise<StackLayer[]>, saved: () => Promise<StackLayer[] | undefined>, notify: (reset: Date | undefined, cached: boolean) => void): Promise<StackLayer[] | undefined> {
++export class StackTransportError extends Error { }
++
++// Only report a saved stack after its objects and full history have been read.
++export async function withSavedStack<T>(load: () => Promise<T>, saved: () => Promise<T | undefined>, notify: (reset: Date | undefined, cached: boolean, transport?: StackTransportError) => void): Promise<T | undefined> {
 +	try {
 +		return await load();
 +	} catch (error) {
-+		if (!(error instanceof GitHubLimit)) {
++		if (!(error instanceof GitHubLimit) && !(error instanceof StackTransportError)) {
 +			throw error;
 +		}
-+		const layers = await saved();
-+		notify(error.reset, !!layers);
-+		// The command already reported the limit. Rejecting here would open a second modal.
-+		return layers;
++		const result = await saved();
++		if (error instanceof StackTransportError) {
++			if (!result) {
++				throw error;
++			}
++			notify(undefined, true, error);
++		} else {
++			notify(error.reset, !!result);
++		}
++		return result;
 +	}
 +}
 +
@@ -393,10 +402,10 @@ index 0000000000000000000000000000000000000000..18f3121b4466cffa40c5d287cfd5b87c
 +}
 diff --git a/extensions/git/src/peelSource.ts b/extensions/git/src/peelSource.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..f1417726fb4ab1d39c298462c53ebb6956fc9f39
+index 0000000000000000000000000000000000000000..47036f7ff93987d76daf0e44750572e23bf19fe2
 --- /dev/null
 +++ b/extensions/git/src/peelSource.ts
-@@ -0,0 +1,255 @@
+@@ -0,0 +1,283 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -407,7 +416,7 @@ index 0000000000000000000000000000000000000000..f1417726fb4ab1d39c298462c53ebb69
 +import { join, basename } from 'path';
 +import { devNull } from 'os';
 +import { authentication, CancellationError, CancellationToken, l10n, Progress, window } from 'vscode';
-+import { discover, fetchFailure, fetchMissingObjects, fromPull, readResponse, sessionToken, withSavedStack } from './peelGitHub';
++import { discover, fetchFailure, fetchMissingObjects, fromPull, readResponse, sessionToken, StackTransportError, withSavedStack } from './peelGitHub';
 +import type { Git } from './git';
 +import { parseStack, PeelHistory, StackLayer } from './peelHistory';
 +
@@ -417,7 +426,7 @@ index 0000000000000000000000000000000000000000..f1417726fb4ab1d39c298462c53ebb69
 +type RunGit = (...args: string[]) => Promise<string>;
 +type Exec = (args: string[], input?: string) => Promise<string>;
 +
-+async function publicLayers(repo: string, number: number, folder: string, token: CancellationToken, exec: Exec): Promise<{ layers: StackLayer[]; fresh: boolean } | undefined> {
++async function publicLayers(repo: string, number: number, folder: string, token: CancellationToken, exec: Exec, offline: boolean): Promise<{ layers: StackLayer[]; fresh: boolean } | undefined> {
 +	const file = join(folder, 'stack-' + number + '.json');
 +	const saved = async (): Promise<StackLayer[] | undefined> => {
 +		try {
@@ -436,10 +445,13 @@ index 0000000000000000000000000000000000000000..f1417726fb4ab1d39c298462c53ebb69
 +		}
 +	};
 +	const last = await fs.stat(file).catch(() => undefined);
-+	if (last && Date.now() - last.mtimeMs < 3600000) {
++	if (offline || last && Date.now() - last.mtimeMs < 3600000) {
 +		const cached = await saved();
 +		if (cached) {
 +			return { layers: cached, fresh: false };
++		}
++		if (offline) {
++			return undefined;
 +		}
 +	}
 +
@@ -456,7 +468,7 @@ index 0000000000000000000000000000000000000000..f1417726fb4ab1d39c298462c53ebb69
 +				signal: AbortSignal.any([controller.signal, AbortSignal.timeout(30000)]),
 +				credentials: 'omit', headers
 +			}).catch(error => {
-+				throw token.isCancellationRequested ? error : new Error(l10n.t('Couldn\'t reach GitHub. Check your connection and try again.'));
++				throw token.isCancellationRequested ? error : new StackTransportError(l10n.t('Couldn\'t reach GitHub. Check your connection and try again.'));
 +			});
 +			if (access) {
 +				headers.Authorization = 'Bearer ' + access;
@@ -475,8 +487,7 @@ index 0000000000000000000000000000000000000000..f1417726fb4ab1d39c298462c53ebb69
 +	const fetchRefs = async (refs: string[], depth: number) => {
 +		await exec(['fetch', '--no-tags', '--no-write-fetch-head', '--depth=' + depth, '--filter=blob:none', '--no-auto-maintenance', '--stdin', 'origin'], refs.join('\n') + '\n');
 +	};
-+	let fresh = true;
-+	const layers = await withSavedStack(() => discover(repo, number, {
++	const layers = await discover(repo, number, {
 +		request,
 +		async heads(ids) {
 +			const refs = ids.map(id => 'refs/peel/pull/' + id);
@@ -500,19 +511,8 @@ index 0000000000000000000000000000000000000000..f1417726fb4ab1d39c298462c53ebb69
 +				return { sha, tree, title: title.join(' ') };
 +			});
 +		}
-+	}), saved, (reset, cached) => {
-+		fresh = false;
-+		const time = reset?.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
-+		const message = time ? localizeLimit(time, cached) : cached
-+			? l10n.t('GitHub rate limit reached. Showing the saved stack.')
-+			: l10n.t('GitHub rate limit reached. Try again later.');
-+		if (!cached) {
-+			void window.showWarningMessage(message);
-+		} else {
-+			void window.showInformationMessage(message);
-+		}
 +	});
-+	return layers && { layers, fresh };
++	return { layers, fresh: true };
 +}
 +
 +function localizeLimit(time: string, cached: boolean): string {
@@ -555,12 +555,47 @@ index 0000000000000000000000000000000000000000..f1417726fb4ab1d39c298462c53ebb69
 +export const githubStack = /^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/pull\/([1-9]\d*)(?:\/[^?#]*)?(?:[?#].*)?$/i;
 +
 +export async function readStack(git: Git, spec: string, root: string, storage: string, report: Report, token: CancellationToken) {
++	const load = (offline: boolean) => loadStack(git, spec, root, storage, report, token, offline);
++	return withSavedStack(() => load(false), async () => {
++		if (token.isCancellationRequested) {
++			throw new CancellationError();
++		}
++		try {
++			return await load(true);
++		} catch (error) {
++			if (token.isCancellationRequested) {
++				throw error;
++			}
++			// A partial or damaged cache cannot replace the original failure.
++			return undefined;
++		}
++	}, (reset, cached, transport) => {
++		if (transport) {
++			void window.showInformationMessage(l10n.t('Could not refresh from GitHub. Showing the last saved stack, which may be out of date.'));
++			return;
++		}
++		const time = reset?.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
++		const message = time ? localizeLimit(time, cached) : cached
++			? l10n.t('GitHub rate limit reached. Showing the saved stack.')
++			: l10n.t('GitHub rate limit reached. Try again later.');
++		if (cached) {
++			void window.showInformationMessage(message);
++		} else {
++			void window.showWarningMessage(message);
++		}
++	});
++}
++
++async function loadStack(git: Git, spec: string, root: string, storage: string, report: Report, token: CancellationToken, offline: boolean) {
 +	const github = githubStack.exec(spec);
 +	const repo = github?.[1] ?? basename(root);
 +	const folder = github ? join(storage, 'peel', encodeURIComponent(repo)) : root;
 +	const exec = async (args: string[], input?: string) => {
 +		if (token.isCancellationRequested) {
 +			throw new CancellationError();
++		}
++		if (offline && args[0] === 'fetch') {
++			throw new Error('Incomplete saved stack');
 +		}
 +		const result = await git.exec(folder, args, {
 +			cancellationToken: token,
@@ -577,7 +612,7 @@ index 0000000000000000000000000000000000000000..f1417726fb4ab1d39c298462c53ebb69
 +			}
 +			switch (fetchFailure(error)) {
 +				case 'timeout':
-+					throw new Error(l10n.t('The GitHub download timed out. Check your connection and run Peel the Stack again to resume.'));
++					throw new StackTransportError(l10n.t('The GitHub download timed out. Check your connection and run Peel the Stack again to resume.'));
 +				case 'missingRef':
 +					throw new MissingRemoteRef(l10n.t('The original stack branch is no longer available.'));
 +				default:
@@ -594,13 +629,15 @@ index 0000000000000000000000000000000000000000..f1417726fb4ab1d39c298462c53ebb69
 +		if (repo.split('/').some(part => /^\.+$/.test(part))) {
 +			throw new Error(l10n.t('Invalid repository name.'));
 +		}
-+		await fs.mkdir(folder, { recursive: true });
-+		report.report({ message: l10n.t('Reading pinned commits from {0}', repo) });
-+		await run('init', '--bare', '--quiet');
-+		if (!(await run('remote')).split('\n').includes('origin')) {
-+			await run('remote', 'add', 'origin', 'https://github.com/' + repo + '.git');
++		if (!offline) {
++			await fs.mkdir(folder, { recursive: true });
++			report.report({ message: l10n.t('Reading pinned commits from {0}', repo) });
++			await run('init', '--bare', '--quiet');
++			if (!(await run('remote')).split('\n').includes('origin')) {
++				await run('remote', 'add', 'origin', 'https://github.com/' + repo + '.git');
++			}
 +		}
-+		const result = await publicLayers(repo, Number(github[2]), folder, token, exec);
++		const result = await publicLayers(repo, Number(github[2]), folder, token, exec, offline);
 +		if (!result) {
 +			return;
 +		}
@@ -881,17 +918,17 @@ index 0000000000000000000000000000000000000000..9d24e5dc3aa1c49a3ddc73c1b0839590
 +}
 diff --git a/extensions/git/src/test/peelGitHub.test.ts b/extensions/git/src/test/peelGitHub.test.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..df2063c2e43d140f727d5801fbdb09bf97cf757d
+index 0000000000000000000000000000000000000000..cecf29044da137b5b5c11daaac803e72e4a1c555
 --- /dev/null
 +++ b/extensions/git/src/test/peelGitHub.test.ts
-@@ -0,0 +1,145 @@
+@@ -0,0 +1,161 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
 + *--------------------------------------------------------------------------------------------*/
 +
 +import * as assert from 'assert';
-+import { discover, fetchFailure, fetchMissingObjects, GitHubLimit, readResponse, sessionToken, withSavedStack } from '../peelGitHub';
++import { discover, fetchFailure, fetchMissingObjects, GitHubLimit, readResponse, sessionToken, StackTransportError, withSavedStack } from '../peelGitHub';
 +
 +suite('Peel the Stack • GitHub', () => {
 +	const parent = {
@@ -947,6 +984,22 @@ index 0000000000000000000000000000000000000000..df2063c2e43d140f727d5801fbdb09bf
 +	test('a missing provider or a signed-out profile allows anonymous access', async () => {
 +		assert.strictEqual(await sessionToken(async () => { throw new Error('Provider missing'); }), undefined);
 +		assert.strictEqual(await sessionToken(async () => undefined), undefined);
++	});
++
++	test('transport failure can use a complete saved comparison, never a partial one or a rejected login', async () => {
++		const timeout = new StackTransportError('timed out');
++		const load = async () => { throw timeout; };
++		const stack = { layers: ['#8'], history: ['change'] };
++		let notices = 0;
++		const restored = await withSavedStack(load, async () => stack, (_, cached, error) => {
++			assert.strictEqual(error, timeout);
++			assert.ok(cached);
++			notices++;
++		});
++		assert.strictEqual(restored, stack);
++		await assert.rejects(withSavedStack(load, async () => undefined, () => notices++), /timed out/);
++		await assert.rejects(withSavedStack(async () => { throw new Error('401'); }, async () => stack, () => notices++), /401/);
++		assert.strictEqual(notices, 1);
 +	});
 +
 +	test('a rate limit reports the supplied reset time and uses the saved stack', async () => {
