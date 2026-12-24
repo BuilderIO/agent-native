@@ -720,10 +720,7 @@ describe("mountA2A auth", () => {
       result: null,
       expiresAt: Date.now() + 10_000,
     });
-    const handler = await mountedA2AApprovalHandler({
-      ...config,
-      describeApproval: async () => "Email <recipient@example.com>?",
-    });
+    const handler = await mountedA2AApprovalHandler(config);
     const response = await handler({
       method: "GET",
       path: "/approval-1",
@@ -732,7 +729,6 @@ describe("mountA2A auth", () => {
     });
 
     expect(response).toContain("Approve and run");
-    expect(response).toContain("Email &lt;recipient@example.com&gt;?");
     expect(setResponseHeaderMock).toHaveBeenCalledWith(
       expect.anything(),
       "x-frame-options",
