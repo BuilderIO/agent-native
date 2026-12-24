@@ -481,6 +481,59 @@ describe("Sharing a place", { concurrency: 6 }, () => {
       }
   });
 
+  it("Mods with the same lines in one place stay apart, whatever else a person changed", async (t) => {
+    const calls = "line1;\ngo();\n}\nx1;\nx2;\nx3;\nx4;\nx5;\nlast;\n";
+    const saves = "a();\n  open();\n  save();\n}\nb();\nc();\nd();\nlast;\n";
+    const guard = "  if (busy) return;\n";
+    for (const [start, ...changes] of [
+      // Each adds a brace, but not the same one.
+      [
+        calls,
+        calls.replace("go();\n", "function f() {\n}\ngo();\n"),
+        calls.replace("go();\n}\n", "function f() {\n}\ngo();\n"),
+      ],
+      // Only one of them still saves, and it has to check first.
+      [
+        saves,
+        saves.replace("  save();\n", guard),
+        saves.replace("  save();\n", guard + "  save();\n"),
+      ],
+    ]) {
+      const other = { "z.txt": "one\ntwo\n" };
+      const { run, save, treeOf, mod } = await editor(t, {
+        "a.ts": start,
+        ...other,
+      });
+      const mods = [];
+      for (const [i, text] of changes.entries())
+        mods.push(await mod(`mod-${i}`, { "a.ts": text }));
+      for (const mine of [
+        { "a.ts": start, ...other },
+        { "a.ts": start, "z.txt": "one\nmine\n" },
+        { "a.ts": start.replace("last;", "mine;"), ...other },
+      ]) {
+        const own = { saved: { tree: await save(mine), mods: [] } };
+        const alone = new Map();
+        for (const item of mods)
+          alone.set(item, treeOf(await run(own, "install", item)));
+        for (const order of orders(mods)) {
+          let all = own;
+          try {
+            for (const item of order) all = await run(all, "install", item);
+          } catch (error) {
+            assert.match(error.message, refusal);
+            continue;
+          }
+          for (const [first, last] of orders(mods)) {
+            const left = await run(all, "remove", first);
+            assert.equal(treeOf(left), alone.get(last));
+            assert.equal(treeOf(await run(left, "remove", last)), treeOf(own));
+          }
+        }
+      }
+    }
+  });
+
   it("A mod whose lines an agent moved never stays behind in part", async (t) => {
     const start = Array.from({ length: 40 }, (_, i) => `line ${i};\n`);
     const text = (edits) =>

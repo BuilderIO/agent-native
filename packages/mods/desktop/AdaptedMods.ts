@@ -223,6 +223,29 @@ const isWhole = (mod: AdaptedMod, receipt = mod.patch) =>
   !mod.draftPatch && editsIn(receipt) === editsIn(sourceOf(mod));
 
 /**
+ * What a person's files become when the mods in them change from one known set to another.
+ * Files they never touched are taken as they are. In the others their edits keep their place,
+ * and both sides must come out line for line as they were. Undefined when that isn't certain.
+ */
+async function keepingEdits(
+  repo: Index,
+  from: string,
+  to: string,
+  current: string,
+) {
+  if (from === current) return to;
+  if (from === to) return current;
+  const moved = await mergeIndependent(repo, from, current, to);
+  const same = async (a: string, b: string, c: string, d: string) =>
+    editsIn(await repo.patch(a, b)) === editsIn(await repo.patch(c, d));
+  return moved &&
+    (await same(from, current, to, moved)) &&
+    (await same(from, to, current, moved))
+    ? moved
+    : undefined;
+}
+
+/**
  * The original source with a set of published mods. It depends only on the set, so every
  * order of adding and removing them gives the same files. Undefined when they can't be combined.
  */
@@ -395,52 +418,70 @@ export function createModComposer<App extends string>({
         const now = addition ? undefined : await combined(mods);
         const rest = now && (old ? await together(others.map(sourceOf)) : now);
         const next = rest && (await combined([...others, ...incoming]));
-        // Without edits of a person's own, the result only depends on the mods in it.
-        const exact =
-          now === before && (removing || updating) === Boolean(old)
-            ? next
+        // The files only depend on the set of mods in them and on the person's own edits.
+        const known =
+          now && rest && next && (removing || updating) === Boolean(old)
+            ? await (async () => {
+                const after = await keepingEdits(repo, now, next, before);
+                const without =
+                  after && (await keepingEdits(repo, now, rest, before));
+                if (!after || !without) return;
+                const own = await repo.patch(without, after);
+                if (!removing && !isWhole({ id, patch: source }, own)) return;
+                const lefts = new Map<AdaptedMod, string>();
+                for (const mod of others) {
+                  const fewer = await together(
+                    [
+                      ...others.filter((other) => other !== mod),
+                      ...incoming,
+                    ].map(sourceOf),
+                  );
+                  const left =
+                    fewer && (await keepingEdits(repo, next, fewer, after));
+                  if (!left || !isWhole(mod, await repo.patch(left, after)))
+                    return;
+                  lefts.set(mod, left);
+                }
+                return { after, without, lefts };
+              })()
             : undefined;
-        const added = { besideOthers: false };
+        const refuse = (message: string) =>
+          conflict({ modId: id, message, cause: undefined });
+        const inseparable = () =>
+          refuse("These changes cannot be separated safely.");
         const without =
-          exact && rest
-            ? rest
-            : removing || updating
-              ? await applyTo(repo, before, old?.patch ?? item.patch, true)
-              : before;
+          known?.without ??
+          (removing || updating
+            ? await applyTo(repo, before, old?.patch ?? item.patch, true)
+            : before);
         const after =
-          exact ??
+          known?.after ??
           (removing
             ? without
             : addition
               ? await applyTo(repo, before, addition.patch)
-              : await onBase(repo, base, without, source).catch(
-                  async (cause: unknown) => {
-                    patchMismatch(cause);
-                    // Bring in only what this mod adds to the others. Git still refuses
-                    // when that touches anything the person changed.
-                    if (!rest || !next || updating || old) throw cause;
-                    const tree = await applyTo(
-                      repo,
-                      before,
-                      await repo.patch(rest, next),
-                      false,
-                      true,
-                    );
-                    added.besideOthers = true;
-                    return tree;
-                  },
-                ));
+              : await onBase(repo, base, without, source));
+        // Taking a mod out must leave the known files plus exactly the person's own edits.
+        if (
+          removing &&
+          !known &&
+          now &&
+          next &&
+          editsIn(await repo.patch(now, before)) !==
+            editsIn(await repo.patch(next, after))
+        )
+          throw inseparable();
         const delta = await repo.patch(before, after);
         if (!delta) throw reviewedBlock("no-change");
+        // Mods that share an edit, so that taking one out would take part of the other.
         if (
-          added.besideOthers &&
-          !isWhole({ id, patch: source, version }, delta)
+          !removing &&
+          rest &&
+          !next &&
+          others.length &&
+          (await combined(incoming))
         )
-          throw conflict({
-            modId: id,
-            message: "These changes cannot be separated safely.",
-            cause: undefined,
-          });
+          throw refuse(`${name} conflicts with existing changes.`);
         if (updating && /^deleted file mode /m.test(delta))
           throw reviewedBlock("deletion-prevented");
         for (const [index, mod] of mods.entries()) {
@@ -451,18 +492,12 @@ export function createModComposer<App extends string>({
               ?.some((header) => delta.includes(header + "\n"))
           )
             continue;
-          const left =
-            next &&
-            (await together(
-              [...others.filter((other) => other !== mod), ...incoming].map(
-                sourceOf,
-              ),
-            ));
+          const left = known?.lefts.get(mod);
           const off = await applyTo(repo, after, mod.patch, true).catch(
             patchMismatch,
           );
-          if (off && (!exact || off === left)) continue;
-          if (exact && left) {
+          if (off && (!known || off === left)) continue;
+          if (left) {
             mods[index] = {
               ...mod,
               patch: await repo.patch(left, after),
@@ -474,17 +509,6 @@ export function createModComposer<App extends string>({
           let without = await mergeChange(repo, before, after, absent).catch(
             patchMismatch,
           );
-          if (!without && next && left) {
-            const taken = await applyTo(
-              repo,
-              after,
-              await repo.patch(next, left),
-              false,
-              true,
-            ).catch(patchMismatch);
-            if (taken && isWhole(mod, await repo.patch(taken, after)))
-              without = taken;
-          }
           if (!without && addition && !addition.draftPatch && !mod.draftPatch) {
             const independent = updating
               ? await applyTo(repo, absent, old?.standalone ?? item.patch, true)
@@ -493,20 +517,18 @@ export function createModComposer<App extends string>({
           }
           if (!without && removing && mod.standalone)
             without = await applyTo(repo, after, mod.standalone, true);
+          if (!without || without === after) throw inseparable();
+          const patch = await repo.patch(without, after);
+          // A mod that stays must keep all the edits it had, or removing it later leaves some.
           if (
-            !without ||
-            without === after ||
-            (added.besideOthers &&
-              !isWhole(mod, await repo.patch(without, after)))
+            removing &&
+            editsIn(patch) !== editsIn(mod.patch) &&
+            !isWhole(mod, patch)
           )
-            throw conflict({
-              modId: id,
-              message: "These changes cannot be separated safely.",
-              cause: undefined,
-            });
+            throw inseparable();
           mods[index] = {
             ...mod,
-            patch: await repo.patch(without, after),
+            patch,
             standalone: mod.standalone ?? mod.patch,
           };
         }
