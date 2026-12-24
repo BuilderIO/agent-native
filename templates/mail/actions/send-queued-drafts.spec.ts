@@ -4,10 +4,15 @@ const mocks = vi.hoisted(() => ({
   claimQueuedDraftForSending: vi.fn(),
   listQueuedDrafts: vi.fn(),
   markQueuedDraftSent: vi.fn(),
+  matchesApprovedNotice: vi.fn(),
   releaseQueuedDraftClaim: vi.fn(),
   requireQueuedDraft: vi.fn(),
   requiresEmailSendApproval: vi.fn(),
   sendEmail: vi.fn(),
+}));
+
+vi.mock("@agent-native/core/server/request-context", () => ({
+  matchesApprovedNotice: mocks.matchesApprovedNotice,
 }));
 
 vi.mock("../server/lib/automation-settings.js", () => ({
@@ -38,6 +43,7 @@ function queuedDraft(id: string, to = `${id}@example.com`) {
     body: "Message body",
     accountEmail: null,
     status: "queued",
+    updatedAt: 1_000,
   };
 }
 
@@ -55,6 +61,10 @@ beforeEach(() => {
   vi.clearAllMocks();
   mocks.requiresEmailSendApproval.mockResolvedValue(false);
   mocks.listQueuedDrafts.mockResolvedValue([]);
+  mocks.requireQueuedDraft.mockImplementation(async (id: string) => ({
+    draft: queuedDraft(id),
+  }));
+  mocks.matchesApprovedNotice.mockReturnValue(undefined);
   mocks.markQueuedDraftSent.mockResolvedValue(undefined);
   mocks.releaseQueuedDraftClaim.mockResolvedValue(undefined);
 });
@@ -75,9 +85,38 @@ describe("send-queued-drafts action", () => {
     expect(all).toContain("To: draft-0@example.com");
     const shown = all?.match(/^To: /gm)?.length ?? 0;
     expect(all).toMatch(new RegExp(`And ${40 - shown} more, not shown here`));
+    expect(all).toMatch(/Last changed: 1970-01-01 00:00:01\.000 UTC$/);
 
     mocks.requireQueuedDraft.mockRejectedValue(new Error("no access"));
     await expect(notice({ id: "draft-1" })).rejects.toThrow("no access");
+  });
+
+  it("sends only the drafts its approval page showed", async () => {
+    const shown = await action.approvalNotice?.(
+      { id: "qd-1" },
+      { caller: "tool", networkProtocol: "a2a", askedAt: 0 },
+    );
+    mocks.matchesApprovedNotice.mockImplementation(
+      (notice: () => string) => notice() === shown,
+    );
+    mocks.claimQueuedDraftForSending.mockResolvedValue(sendClaim("qd-1"));
+
+    await action.run({ id: "qd-1" }, { caller: "tool" });
+    expect(mocks.claimQueuedDraftForSending).toHaveBeenCalledWith(
+      "qd-1",
+      1_000,
+    );
+
+    // Same subject and recipients, but the draft was edited in between.
+    mocks.requireQueuedDraft.mockResolvedValue({
+      draft: { ...queuedDraft("qd-1"), updatedAt: 1_001 },
+    });
+    await expect(
+      action.run({ id: "qd-1" }, { caller: "tool" }),
+    ).rejects.toMatchObject({
+      errorCode: "queued_draft_changed_after_approval",
+    });
+    expect(mocks.sendEmail).toHaveBeenCalledOnce();
   });
 
   it("reports a failed send as an action error", async () => {

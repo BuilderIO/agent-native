@@ -854,6 +854,11 @@ describe("mountA2A auth", () => {
       status: "completed",
     });
     expect(executeApproval).toHaveBeenCalledOnce();
+    // The action can check what it is about to use against the same notice.
+    expect(runWithRequestContextMock).toHaveBeenLastCalledWith(
+      expect.objectContaining({ approvedNoticeId: noticeId }),
+      expect.any(Function),
+    );
   });
 
   it("makes an interrupted processing approval available for safe recovery", async () => {

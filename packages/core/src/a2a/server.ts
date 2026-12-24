@@ -1,4 +1,4 @@
-import { createHash, randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 
 import {
   defineEventHandler,
@@ -11,6 +11,7 @@ import {
 import * as jose from "jose";
 
 import "../authorization/check-action.js";
+import { actionArgumentsHash } from "../action-arguments-identity.js";
 import {
   withExecutionFence,
   type ExecutionFence,
@@ -91,6 +92,7 @@ async function runWithApprovalScope<T>(
   approval: { orgId: string | null },
   userEmail: string,
   run: () => Promise<T>,
+  approvedNoticeId?: string,
 ): Promise<T> {
   const { runWithRequestContext } =
     await import("../server/request-context.js");
@@ -100,6 +102,7 @@ async function runWithApprovalScope<T>(
       ...(approval.orgId
         ? { orgId: approval.orgId }
         : { orgScope: "personal" as const }),
+      ...(approvedNoticeId ? { approvedNoticeId } : {}),
     },
     run,
   );
@@ -127,28 +130,20 @@ async function readApprovalNotice(
   }
 }
 
-/** The notice of an approval that still waits for its owner's decision. */
-async function pendingApprovalNotice(
+/** The notice of an approval its owner can still give, or give again. */
+async function openApprovalNotice(
   config: A2AConfig,
   approval: A2AApprovalRecord,
   userEmail: string,
 ): Promise<string | undefined> {
   const { approvalNotice } = config;
-  if (
-    !approvalNotice ||
-    approval.status !== "pending" ||
-    approval.expiresAt <= Date.now()
-  ) {
-    return undefined;
-  }
+  const open =
+    approval.status === "processing" ||
+    (approval.status === "pending" && approval.expiresAt > Date.now());
+  if (!approvalNotice || !open) return undefined;
   return runWithApprovalScope(approval, userEmail, () =>
     readApprovalNotice(approvalNotice, approval),
   );
-}
-
-/** Lets the approval say which notice its owner read, without the text. */
-function approvalNoticeId(notice: string | undefined): string {
-  return notice ? createHash("sha256").update(notice).digest("hex") : "";
 }
 
 let _warnedUnauthA2A = false;
@@ -1036,7 +1031,7 @@ export function mountA2A(
         setResponseHeader(event, "referrer-policy", "no-referrer");
         const expired = approval.expiresAt <= Date.now();
         const pending = approval.status === "pending" && !expired;
-        const notice = await pendingApprovalNotice(
+        const notice = await openApprovalNotice(
           config,
           approval,
           session.email,
@@ -1052,7 +1047,7 @@ export function mountA2A(
         const active = pending || approval.status === "processing";
         const displayStatus = expired ? "expired" : approval.status;
         // guard:allow-raw-color — this standalone approval page has no app theme stylesheet to consume.
-        return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Review agent action</title><style>body{font:15px/1.5 ui-sans-serif,system-ui;background:#f7f7f5;color:#171717;margin:0}.card{max-width:680px;margin:8vh auto;background:white;border:1px solid #ddd;border-radius:14px;padding:28px;box-shadow:0 12px 36px #0001}h1{font-size:22px;margin:0 0 8px}p{color:#555}.notice{margin:14px 0;overflow-wrap:anywhere}.notice div{min-height:.75em;padding-left:1.5em;text-indent:-1.5em}pre{white-space:pre-wrap;word-break:break-word;background:#f4f4f2;padding:16px;border-radius:9px;max-height:45vh;overflow:auto}button{background:#171717;color:white;border:0;border-radius:8px;padding:11px 16px;font-weight:650;cursor:pointer}button[disabled]{opacity:.5;cursor:default}#status{margin-left:10px;color:#555}</style></head><body><main class="card"><h1>Review agent action</h1>${pending ? "<p>This action is paused until you approve it. Approval can be used once.</p>" : ""}<h2>${esc(approval.tool)}</h2>${noticeHtml}<pre>${esc(safeInput)}</pre><button id="approve" ${active ? "" : "disabled"}>${pending ? "Approve and run" : esc(displayStatus)}</button><span id="status">${pending || approval.status === "processing" ? "" : esc(approval.result ?? displayStatus)}</span><script>const approvalPending=${pending},noticeId="${approvalNoticeId(notice)}";document.getElementById('approve').onclick=async function(){this.disabled=true;document.getElementById('status').textContent='Running…';try{const r=await fetch(location.href,{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({noticeId})});const j=await r.json();document.getElementById('status').textContent=j.output||j.error||'Done';if(r.status===409&&!j.changed)this.disabled=false;}catch(e){document.getElementById('status').textContent='Could not run the action.';if(!approvalPending)this.disabled=false;}}</script></main></body></html>`;
+        return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Review agent action</title><style>body{font:15px/1.5 ui-sans-serif,system-ui;background:#f7f7f5;color:#171717;margin:0}.card{max-width:680px;margin:8vh auto;background:white;border:1px solid #ddd;border-radius:14px;padding:28px;box-shadow:0 12px 36px #0001}h1{font-size:22px;margin:0 0 8px}p{color:#555}.notice{margin:14px 0;overflow-wrap:anywhere}.notice div{min-height:.75em;padding-left:1.5em;text-indent:-1.5em}pre{white-space:pre-wrap;word-break:break-word;background:#f4f4f2;padding:16px;border-radius:9px;max-height:45vh;overflow:auto}button{background:#171717;color:white;border:0;border-radius:8px;padding:11px 16px;font-weight:650;cursor:pointer}button[disabled]{opacity:.5;cursor:default}#status{margin-left:10px;color:#555}</style></head><body><main class="card"><h1>Review agent action</h1>${pending ? "<p>This action is paused until you approve it. Approval can be used once.</p>" : ""}<h2>${esc(approval.tool)}</h2>${noticeHtml}<pre>${esc(safeInput)}</pre><button id="approve" ${active ? "" : "disabled"}>${pending ? "Approve and run" : esc(displayStatus)}</button><span id="status">${pending || approval.status === "processing" ? "" : esc(approval.result ?? displayStatus)}</span><script>const approvalPending=${pending},noticeId="${notice ? actionArgumentsHash(notice) : ""}";document.getElementById('approve').onclick=async function(){this.disabled=true;document.getElementById('status').textContent='Running…';try{const r=await fetch(location.href,{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({noticeId})});const j=await r.json();document.getElementById('status').textContent=j.output||j.error||'Done';if(r.status===409&&!j.changed)this.disabled=false;}catch(e){document.getElementById('status').textContent='Could not run the action.';if(!approvalPending)this.disabled=false;}}</script></main></body></html>`;
       }
 
       if (getMethod(event) !== "POST") {
@@ -1081,14 +1076,11 @@ export function mountA2A(
 
       // What the notice describes can change while the page is open. The owner
       // approved what they read, so anything else is shown to them first.
-      const notice = await pendingApprovalNotice(
-        config,
-        existing,
-        session.email,
-      );
-      if (notice) {
+      const notice = await openApprovalNotice(config, existing, session.email);
+      const approvedNoticeId = notice ? actionArgumentsHash(notice) : undefined;
+      if (approvedNoticeId) {
         const { noticeId } = await readBody<{ noticeId?: unknown }>(event);
-        if (noticeId !== approvalNoticeId(notice)) {
+        if (noticeId !== approvedNoticeId) {
           setResponseStatus(event, 409);
           return {
             error:
@@ -1146,14 +1138,18 @@ export function mountA2A(
 
         let execution: import("./types.js").A2AActionExecutionResult;
         try {
-          execution = await runWithApprovalScope(approval, session.email, () =>
-            withExecutionFence(fence, () =>
-              executeApproval(approval, {
-                signal: controller.signal,
-                threadId: fence.threadId,
-                turnId: fence.turnId,
-              }),
-            ),
+          execution = await runWithApprovalScope(
+            approval,
+            session.email,
+            () =>
+              withExecutionFence(fence, () =>
+                executeApproval(approval, {
+                  signal: controller.signal,
+                  threadId: fence.threadId,
+                  turnId: fence.turnId,
+                }),
+              ),
+            approvedNoticeId,
           );
         } catch (error) {
           execution = {

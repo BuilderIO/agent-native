@@ -476,10 +476,19 @@ export type QueuedDraftClaim =
       claimId: string;
       priorStatus: QueuedDraftStatus;
     }
-  | { claimed: false; reason: "sent" | "sending" | "dismissed" };
+  | {
+      claimed: false;
+      reason: "sent" | "sending" | "dismissed" | "changed";
+    };
 
+/**
+ * With `unchangedSince`, the draft is claimed only while its `updatedAt` is
+ * still that value. The returned draft is the row the claim took, so an edit
+ * right after it can't change what is sent.
+ */
 export async function claimQueuedDraftForSending(
   id: string,
+  unchangedSince?: number,
 ): Promise<QueuedDraftClaim> {
   const { ctx, draft: preClaimDraft } = await requireQueuedDraft(id, {
     ownerOnly: true,
@@ -508,13 +517,16 @@ export async function claimQueuedDraftForSending(
           eq(schema.queuedEmailDrafts.status, "in_review"),
         ),
         sql`(${schema.queuedEmailDrafts.sendClaimId} IS NULL OR ${schema.queuedEmailDrafts.sendClaimedAt} < ${staleClaimBefore})`,
+        ...(unchangedSince === undefined
+          ? []
+          : [eq(schema.queuedEmailDrafts.updatedAt, unchangedSince)]),
       ),
     )
-    .returning({ sendClaimId: schema.queuedEmailDrafts.sendClaimId });
+    .returning();
 
-  if (claimed.length > 0) {
-    const draft = await getQueuedDraft(id, ctx);
-    if (!draft) throw new Error("Queued draft not found after claim.");
+  const row = claimed.at(0);
+  if (row) {
+    const draft = serializeQueuedDraft(row);
     return { claimed: true, ctx, draft, claimId, priorStatus };
   }
 
@@ -531,11 +543,11 @@ export async function claimQueuedDraftForSending(
       ),
     )
     .limit(1);
-  if (
-    current?.sendClaimId &&
-    (current.status === "queued" || current.status === "in_review")
-  ) {
-    return { claimed: false, reason: "sending" };
+  if (current?.status === "queued" || current?.status === "in_review") {
+    return {
+      claimed: false,
+      reason: current.sendClaimId ? "sending" : "changed",
+    };
   }
   if (current?.status === "sent") return { claimed: false, reason: "sent" };
   return { claimed: false, reason: "dismissed" };

@@ -1,5 +1,6 @@
 import { defineAction, fail } from "@agent-native/core/action";
 import type { ActionRunContext } from "@agent-native/core/action";
+import { matchesApprovedNotice } from "@agent-native/core/server/request-context";
 import { z } from "zod";
 
 import { requiresEmailSendApproval } from "../server/lib/automation-settings.js";
@@ -39,11 +40,46 @@ type SendOutcome =
   | { outcome: "skipped"; id: string; reason: string }
   | { outcome: "failed"; id: string; error: string };
 
+/** The drafts a call sends, as they are now. */
+async function readDrafts(args: {
+  all?: boolean | undefined;
+  id?: string | undefined;
+  limit?: number | undefined;
+}): Promise<QueuedEmailDraft[]> {
+  if (args.all) {
+    return listQueuedDrafts({
+      scope: "review",
+      status: "active",
+      limit: args.limit ?? 50,
+    });
+  }
+  return args.id ? [(await requireQueuedDraft(args.id)).draft] : [];
+}
+
+// The last change stands for everything the notice doesn't show: the body, the
+// sending account, and the drafts of a long list that don't fit.
+function draftsNotice(all: boolean, drafts: QueuedEmailDraft[]): string {
+  const first = drafts.at(0);
+  const inactive =
+    !all && (first?.status === "sent" || first?.status === "dismissed");
+  const heading = all
+    ? `Sends the queued drafts assigned to you (${drafts.length} now):`
+    : inactive
+      ? `This draft is already ${first.status}, so nothing will be sent:`
+      : "Sends this queued draft:";
+  const notice = emailApprovalNotice(heading, drafts);
+  if (!first) return notice;
+  const changed = Math.max(...drafts.map((draft) => draft.updatedAt));
+  const time = new Date(changed).toISOString().replace(/T(.*)Z/, " $1 UTC");
+  return `${notice}\n\nLast changed: ${time}`;
+}
+
 async function sendOne(
   id: string,
+  unchangedSince: number | undefined,
   actionContext?: ActionRunContext,
 ): Promise<SendOutcome> {
-  const claim = await claimQueuedDraftForSending(id);
+  const claim = await claimQueuedDraftForSending(id, unchangedSince);
   if (!claim.claimed) {
     if (claim.reason === "sent") {
       return { outcome: "skipped", id, reason: "Already sent." };
@@ -53,6 +89,13 @@ async function sendOne(
         outcome: "skipped",
         id,
         reason: "Already being sent by another request.",
+      };
+    }
+    if (claim.reason === "changed") {
+      return {
+        outcome: "failed",
+        id,
+        error: "The draft changed, so it was not sent.",
       };
     }
     return { outcome: "skipped", id, reason: "No longer active." };
@@ -108,51 +151,25 @@ export default defineAction({
   }),
   needsApproval: (_args, ctx?: ActionRunContext) =>
     requiresEmailSendApproval(ctx),
-  approvalNotice: async ({ all, id, limit }, ctx) => {
-    if (!mayShowEmail(ctx)) return undefined;
-    if (all) {
-      const drafts = await listQueuedDrafts({
-        scope: "review",
-        status: "active",
-        limit: limit ?? 50,
-      });
-      return emailApprovalNotice(
-        `Sends the queued drafts assigned to you (${drafts.length} now):`,
-        drafts,
-      );
-    }
-    if (!id) return undefined;
-    const { draft } = await requireQueuedDraft(id);
-    const inactive = draft.status === "sent" || draft.status === "dismissed";
-    return emailApprovalNotice(
-      inactive
-        ? `This draft is already ${draft.status}, so nothing will be sent:`
-        : "Sends this queued draft:",
-      [draft],
-    );
+  approvalNotice: async (args, ctx) => {
+    if (!mayShowEmail(ctx) || (!args.all && !args.id)) return undefined;
+    return draftsNotice(args.all === true, await readDrafts(args));
   },
   mcpTool: "search",
   run: async (args, ctx) => {
-    let ids: string[] = [];
-
-    if (args.all) {
-      const drafts = await listQueuedDrafts({
-        scope: "review",
-        status: "active",
-        limit: args.limit ?? 50,
-      });
-      ids = drafts
-        .filter(
-          (draft: QueuedEmailDraft) =>
-            draft.status === "queued" || draft.status === "in_review",
-        )
-        .map((draft: QueuedEmailDraft) => draft.id);
-    } else {
-      if (!args.id) throw new Error("Provide id, or set all=true.");
-      ids = [args.id];
+    if (!args.all && !args.id) throw new Error("Provide id, or set all=true.");
+    const drafts = await readDrafts(args);
+    const approved = matchesApprovedNotice(() =>
+      draftsNotice(args.all === true, drafts),
+    );
+    if (approved === false) {
+      fail(
+        "The queued drafts changed after they were approved, so nothing was sent.",
+        { errorCode: "queued_draft_changed_after_approval" },
+      );
     }
 
-    if (ids.length === 0) {
+    if (drafts.length === 0) {
       return {
         sent: [],
         failed: [],
@@ -163,8 +180,8 @@ export default defineAction({
     const sent: Array<Extract<SendOutcome, { outcome: "sent" }>> = [];
     const failed: Array<{ id: string; error: string }> = [];
 
-    for (const id of ids) {
-      const result = await sendOne(id, ctx);
+    for (const { id, updatedAt } of drafts) {
+      const result = await sendOne(id, approved ? updatedAt : undefined, ctx);
       if (result.outcome === "sent") {
         sent.push(result);
       } else if (result.outcome === "failed") {
