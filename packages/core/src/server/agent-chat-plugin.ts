@@ -171,6 +171,7 @@ import {
   hasPrivateActionHistory,
   mergeThreadDataForClientSave,
   sanitizeThreadDataForPrivateActions,
+  savedReplyRunIds,
   type ThreadAnnotationSnapshotConflict,
 } from "../agent/thread-data-builder.js";
 import { appendThreadDebugHistory } from "../agent/thread-debug-history.js";
@@ -8579,8 +8580,8 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
               );
             }
             const runIds = [
-              ...new Set(
-                snapshots.map((snapshot) => {
+              ...new Set([
+                ...snapshots.map((snapshot) => {
                   if (
                     !snapshot ||
                     typeof snapshot !== "object" ||
@@ -8595,7 +8596,10 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                   }
                   return (snapshot as Record<string, string>).id;
                 }),
-              ),
+                // The page asks how a saved reply's run ended even when its own
+                // run list does not name that run.
+                ...savedReplyRunIds(repository),
+              ]),
             ];
             if (runIds.length === 0) return { queriedRunIds: runIds, runs: [] };
 

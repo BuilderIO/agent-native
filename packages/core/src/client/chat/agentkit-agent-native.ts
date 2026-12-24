@@ -1047,28 +1047,54 @@ function durableReplyRunsByTurn(
   return result;
 }
 
-/** The runs a completed durable reply folded in before its own run finished it. */
+/**
+ * The completed durable replies' runs that the server does not record as failed
+ * or stopped. A reply is saved as complete before its run's outcome is decided.
+ */
+function finishedDurableRunIds(
+  threadId: string,
+  completedRunIds: Set<string>,
+  runLifecycles: unknown,
+): Set<string> {
+  const recorded =
+    projectRunLifecycles(
+      [...completedRunIds].map((id) => ({
+        id,
+        threadId,
+        status: "completed" as const,
+        lastSequence: 0,
+      })),
+      runLifecycles,
+    ) ?? [];
+  return new Set(
+    recorded.flatMap((run) =>
+      run.status === "failed" || run.status === "cancelled" ? [] : [run.id],
+    ),
+  );
+}
+
+/** The runs a finished durable reply folded in before its own run ended it. */
 function carriedOnDurableRunIds(
   messages: AgentMessage[],
-  completedRunIds: Set<string>,
+  finishedRunIds: Set<string>,
 ): Set<string> {
   return new Set(
     messages.flatMap((message) => {
       const finalRunId = asRecord(message.metadata)?.runId;
-      return typeof finalRunId === "string" && completedRunIds.has(finalRunId)
+      return typeof finalRunId === "string" && finishedRunIds.has(finalRunId)
         ? durableRunIds(message).filter((runId) => runId !== finalRunId)
         : [];
     }),
   );
 }
 
-/** A durable reply's terminal run plus every continuation run folded into it. */
+/** Every run folded into a durable reply, oldest first, ending with its own. */
 function durableRunIds(message: AgentMessage): string[] {
   const metadata = asRecord(message.metadata);
   const folded = asRecord(metadata?.custom)?.foldedRunIds;
   return [
     ...new Set(
-      [metadata?.runId, ...(Array.isArray(folded) ? folded : [])].filter(
+      [...(Array.isArray(folded) ? folded : []), metadata?.runId].filter(
         (id): id is string => typeof id === "string",
       ),
     ),
@@ -3964,9 +3990,14 @@ export function createAgentNativeAgentKitTransport(
         : undefined;
     const submittedTurns = durableSubmittedTurns(durableMessages);
     const replyRunsByTurn = durableReplyRunsByTurn(durableMessages);
+    const finishedRunIds = finishedDurableRunIds(
+      threadId,
+      completedRunIds,
+      stored.runLifecycles,
+    );
     const carriedOnRunIds = carriedOnDurableRunIds(
       durableMessages,
-      completedRunIds,
+      finishedRunIds,
     );
     const discoveredTurnId =
       typeof activeStatus.turnId === "string" ? activeStatus.turnId : undefined;
@@ -3979,17 +4010,20 @@ export function createAgentNativeAgentKitTransport(
       if (runId === discoveredRun?.id) return false;
       if (carriedOnRunIds.has(runId)) return true;
       const turnId = submittedTurns.get(runId);
-      if (
-        discoveredRun &&
-        discoveredTurnId !== undefined &&
-        (discoveredTurnId === turnId ||
-          replyRunsByTurn.get(discoveredTurnId)?.has(runId))
-      ) {
-        return true;
+      if (discoveredRun && discoveredTurnId !== undefined) {
+        if (discoveredTurnId === turnId) return true;
+        const replyRunIds = [...(replyRunsByTurn.get(discoveredTurnId) ?? [])];
+        if (replyRunIds.includes(runId)) {
+          const discoveredIndex = replyRunIds.indexOf(discoveredRun.id);
+          return (
+            discoveredIndex === -1 ||
+            discoveredIndex > replyRunIds.indexOf(runId)
+          );
+        }
       }
       if (!turnId) return false;
       return [...(replyRunsByTurn.get(turnId) ?? [])].some(
-        (id) => id !== runId && completedRunIds.has(id),
+        (id) => id !== runId && finishedRunIds.has(id),
       );
     };
     const completeCarriedOnRun = (run: AgentRunSnapshot): AgentRunSnapshot => {

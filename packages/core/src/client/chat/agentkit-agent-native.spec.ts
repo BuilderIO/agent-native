@@ -7026,18 +7026,44 @@ describe("createAgentNativeAgentKitTransport", () => {
   // It hands the rest of the turn to run-final.
   it.each([
     {
-      label: "finished the turn",
+      label: "is completed when the run after it finished the turn",
       status: { type: "complete", reason: "stop" },
-      approvedRun: { status: "completed" },
+      finalRun: { status: "completed", terminalReason: "done" },
+      active: { active: false, status: "idle" },
+      expected: "completed",
     },
     {
-      label: "failed",
+      label: "stays failed when the run after it failed",
       status: { type: "incomplete", reason: "error" },
-      approvedRun: { status: "failed", error: { code: "stream_ended" } },
+      finalRun: { status: "errored", terminalReason: "error:run_failed" },
+      active: { active: false, status: "idle" },
+      expected: "failed",
+    },
+    {
+      label: "stays failed when a reply saved as complete never finished",
+      status: { type: "complete", reason: "stop" },
+      finalRun: {
+        status: "truncated",
+        terminalReason: "turn_continuation_budget_exhausted",
+      },
+      active: { active: false, status: "idle" },
+      expected: "failed",
+    },
+    {
+      label: "stays failed when the server still reports the run before it",
+      status: { type: "incomplete", reason: "error" },
+      finalRun: { status: "errored", terminalReason: "error:run_failed" },
+      active: {
+        active: false,
+        status: "completed",
+        runId: "run-asked",
+        turnId: "turn-1",
+      },
+      expected: "failed",
     },
   ])(
-    "reports an approved action's run by its turn when the run after it $label",
-    async ({ status, approvedRun }) => {
+    "an approved action's run $label",
+    async ({ status, finalRun, active, expected }) => {
       const threadId = "thread-approved-action";
       const lifecycle = {
         startedAt: 1000,
@@ -7048,12 +7074,12 @@ describe("createAgentNativeAgentKitTransport", () => {
       const transport = createAgentNativeAgentKitTransport({
         fetch: vi.fn(async (input: string | URL | Request) => {
           if (String(input).includes("/runs/active")) {
-            return json({ active: false, status: "idle" });
+            return json(active);
           }
           return json({
             id: threadId,
             runLifecycles: {
-              queriedRunIds: ["run-approved"],
+              queriedRunIds: ["run-approved", "run-final"],
               runs: [
                 {
                   ...lifecycle,
@@ -7061,6 +7087,7 @@ describe("createAgentNativeAgentKitTransport", () => {
                   status: "truncated",
                   terminalReason: "stream_ended",
                 },
+                { ...lifecycle, id: "run-final", ...finalRun },
               ],
             },
             threadData: JSON.stringify({
@@ -7104,8 +7131,10 @@ describe("createAgentNativeAgentKitTransport", () => {
       const snapshot = await transport.getThreadSnapshot?.({ threadId });
 
       const run = snapshot?.runs?.find((entry) => entry.id === "run-approved");
-      expect(run).toMatchObject(approvedRun);
-      expect(run?.error?.code).toBe(approvedRun.error?.code);
+      expect(run?.status).toBe(expected);
+      expect(run?.error?.code).toBe(
+        expected === "failed" ? "stream_ended" : undefined,
+      );
       await transport.dispose();
     },
   );

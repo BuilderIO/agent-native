@@ -931,6 +931,16 @@ function messageCreatedAtMs(message: any): number | null {
   return null;
 }
 
+/** The run that ended each assistant reply saved in a thread. */
+export function savedReplyRunIds(repo: any): string[] {
+  const entries: unknown[] = Array.isArray(repo?.messages) ? repo.messages : [];
+  return entries.flatMap((entry) => {
+    const message = getStoredMessage(entry);
+    const runId = message?.role === "assistant" && message.metadata?.runId;
+    return typeof runId === "string" && runId ? [runId] : [];
+  });
+}
+
 function getMessageRunId(message: any): string | undefined {
   const meta = message?.metadata;
   const direct = meta?.runId;
