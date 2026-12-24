@@ -245,7 +245,7 @@ export const lightcraft: AppGuide = {
     ],
     [
       "Which edition of LightCraft does Get install?",
-      "Get installs LightCraft 0.22.0 for the web. In that edition, no file picker appeared when we chose Import Lightroom Catalog or Import Profiles & Presets. For the Mac app, download LightCraft from its makers. Our three heath pictures show the Mac app.",
+      "Get installs LightCraft 0.22.0 for the web. In that edition, no file picker appeared when we chose Import Lightroom Catalog or Import Profiles & Presets. For the Mac app, download LightCraft from its makers. Our LightCraft pictures of the heath show the Mac app.",
       "How the Agent-Native version differs",
       "https://www.agent-native.com/apps/alternatives/lightroom/",
     ],
