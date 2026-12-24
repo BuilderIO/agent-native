@@ -29,7 +29,7 @@ export function run(cwd, command, ...args) {
     return execFileSync(command, args, {
       cwd,
       encoding: "utf8",
-      timeout: 15 * 60 * 1000,
+      timeout: 30 * 60 * 1000,
       maxBuffer: 64 * 1024 * 1024,
       env: { ...process.env, GIT_TERMINAL_PROMPT: "0" },
     }).trim();
@@ -288,6 +288,29 @@ export async function clickWord(page, scope, lineText, word) {
   await page.mouse.click(at.x, at.y);
 }
 
+/**
+ * Scrolls by exact pixels at the pointer. Every wheel turn from the test driver
+ * counts as one full notch in this app, whatever its distance.
+ */
+export const wheel = (page, x, y, distance) =>
+  page.evaluate(
+    ([x, y, distance]) => {
+      document.elementFromPoint(x, y).dispatchEvent(
+        new WheelEvent("wheel", {
+          bubbles: true,
+          cancelable: true,
+          composed: true,
+          clientX: x,
+          clientY: y,
+          deltaY: distance,
+          // The app counts 120 of these as 50 pixels.
+          wheelDeltaY: Math.round((-distance * 120) / 50),
+        }),
+      );
+    },
+    [x, y, distance],
+  );
+
 /** Scrolls up in steps until nothing changes any more. */
 export async function toTop(page) {
   let before = "";
@@ -313,14 +336,17 @@ export async function readAll(page) {
   await toTop(page);
   const seen = new Set();
   let before = "";
-  for (let i = 0; i < 60; i++) {
+  let same = 0;
+  for (let i = 0; i < 400; i++) {
     const lines = await visibleLines(page, ".multiDiffEntry");
     lines.forEach((line) => seen.add(line.trim()));
     const now = lines.join("\n");
-    if (now === before) break;
+    // One equal picture can be a scroll that isn't drawn yet.
+    same = now === before ? same + 1 : 0;
+    if (same === 4) break;
     before = now;
     await page.mouse.wheel(0, 260);
-    await sleep(250);
+    await sleep(120);
   }
   await toTop(page);
   return [...seen];

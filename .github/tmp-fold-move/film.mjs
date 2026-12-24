@@ -5,7 +5,16 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 
 import { compare as foldCompare, foldRepo } from "./fold.mjs";
-import { out, run, sleep, start, tmp, toTop, windowTool } from "./lib.mjs";
+import {
+  out,
+  run,
+  sleep,
+  start,
+  tmp,
+  toTop,
+  wheel,
+  windowTool,
+} from "./lib.mjs";
 import { compare as moveCompare, moveRepo } from "./move.mjs";
 
 export async function film(mod, app) {
@@ -143,7 +152,7 @@ export async function film(mod, app) {
     for (;;) {
       const t = Math.min(1, (performance.now() - begin) / ms);
       const next = Math.round(distance * t * t * t * (t * (6 * t - 15) + 10));
-      if (next !== done) await page.mouse.wheel(0, next - done);
+      if (next !== done) await wheel(page, at.x, at.y, next - done);
       done = next;
       if (t === 1) return;
       await sleep(8);
@@ -198,7 +207,7 @@ export async function film(mod, app) {
         now === undefined
           ? 320
           : Math.round((now - y) / gain) || Math.sign(now - y);
-      await page.mouse.wheel(0, step);
+      await wheel(page, at.x, at.y, step);
       turned += step;
       await sleep(60);
       const after = await settled(text, y);

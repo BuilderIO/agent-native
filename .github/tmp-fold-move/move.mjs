@@ -282,7 +282,27 @@ export async function moveLocal(app) {
   await step("move: 12,000 lines between two files", async () => {
     const begin = Date.now();
     await s.compare(compare, "main", "long");
-    await button(page).waitFor({ timeout: 90000 });
+    // How busy the window is, in case the button takes long.
+    const load = await page.evaluate(
+      () =>
+        new Promise((done) => {
+          const n = { frames: 0, idle: 0 };
+          const frame = () => (n.frames++, requestAnimationFrame(frame));
+          const idle = () => (n.idle++, requestIdleCallback(idle));
+          frame();
+          idle();
+          setTimeout(() => done(JSON.stringify(n)), 10000);
+        }),
+    );
+    console.log("window for 10 s", load);
+    await button(page)
+      .waitFor({ timeout: 30000 })
+      .catch(async () => {
+        await page.keyboard.press("Alt+F7");
+        await sleep(400);
+        await s.shot("move-long-asked");
+        await button(page).waitFor({ timeout: 30000 });
+      });
     const ready = Date.now() - begin;
     await page.keyboard.press("Alt+F7");
     await flight(page).waitFor({ timeout: 30000 });

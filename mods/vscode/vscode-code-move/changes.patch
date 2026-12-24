@@ -923,10 +923,10 @@ index 9284951b..f5751689 100644
  				this._contextKeyService.createKey(key, value);
 diff --git a/src/vs/editor/common/diff/codeMoveScan.ts b/src/vs/editor/common/diff/codeMoveScan.ts
 new file mode 100644
-index 00000000..54ebff96
+index 00000000..ced27a2d
 --- /dev/null
 +++ b/src/vs/editor/common/diff/codeMoveScan.ts
-@@ -0,0 +1,55 @@
+@@ -0,0 +1,60 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -955,7 +955,7 @@ index 00000000..54ebff96
 +		this.result = undefined;
 +		this.setAvailable(false);
 +		if (scan) {
-+			this.pending.value = runWhenGlobalIdle(deadline => this.advance(deadline));
++			this.schedule();
 +		}
 +	}
 +
@@ -963,6 +963,11 @@ index 00000000..54ebff96
 +		this.pending.clear();
 +		this.advance();
 +		return this.result;
++	}
++
++	/** A busy window may never be idle. Then a small slice still runs four times a second. */
++	private schedule(): void {
++		this.pending.value = runWhenGlobalIdle(deadline => this.advance(deadline), 250);
 +	}
 +
 +	private advance(deadline?: IdleDeadline): void {
@@ -975,8 +980,8 @@ index 00000000..54ebff96
 +				this.setAvailable(step.value !== 'tooLarge' && step.value.length > 0);
 +				return;
 +			}
-+			if (deadline && (deadline.timeRemaining() <= 1 || Date.now() >= end)) {
-+				this.pending.value = runWhenGlobalIdle(next => this.advance(next));
++			if (deadline && (Date.now() >= end || !deadline.didTimeout && deadline.timeRemaining() <= 1)) {
++				this.schedule();
 +				return;
 +			}
 +		}
