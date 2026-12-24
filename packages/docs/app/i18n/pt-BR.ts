@@ -423,7 +423,7 @@ const ptBR = {
       },
       "vscode-agent-workbench": {
         intro:
-          "Deixe o chat ao lado do código e veja as sessões dos agentes em uma janela própria. O visual foi feito para temas escuros. Em temas claros e de alto contraste, aparece o visual padrão do VS Code.",
+          "Deixe o chat ao lado do código e veja as sessões dos agentes em uma janela própria. O visual foi feito para temas escuros. Em temas claros e de alto contraste, aparece o visual padrão do VS Code. Problema conhecido: com o visual ativado, um chat em andamento na janela Agents não mostra os botões de permissões e de modo do agente. Desative o visual para ver ou alterar essas opções.",
         requires:
           "Somente para Mac. Requer Xcode Command Line Tools, Node.js 22.18 ou mais recente, Git e 12 GB livres. A primeira instalação leva cerca de 5 minutos. Para usar o chat, você precisa do seu próprio agente, e a maioria exige login. Antes de usar Start Over ou editar uma mensagem anterior, faça commit do seu trabalho: o VS Code pode desfazer as alterações do agente nos arquivos, junto com tudo o que você mudou neles depois.",
         task: "Perguntar sobre o código que você está lendo",
