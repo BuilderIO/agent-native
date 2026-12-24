@@ -1,6 +1,5 @@
 {
   "Ableton Live": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -14,7 +13,6 @@
     ]
   },
   "Adobe Acrobat": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -36,7 +34,6 @@
     ]
   },
   "Adobe After Effects": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -56,7 +53,6 @@
     }
   },
   "Adobe Audition": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -73,7 +69,6 @@
     }
   },
   "Adobe Illustrator": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -95,7 +90,6 @@
     ]
   },
   "Adobe InDesign": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -113,7 +107,6 @@
     ]
   },
   "Adobe Lightroom": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -159,7 +152,6 @@
     ]
   },
   "AFFiNE": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -186,7 +178,6 @@
     }
   },
   "AppFlowy": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -203,7 +194,6 @@
     }
   },
   "Apple Notes": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -221,7 +211,6 @@
     ]
   },
   "Arc": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -239,7 +228,6 @@
     ]
   },
   "ArmorPaint": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -249,7 +237,6 @@
     ]
   },
   "Audacity": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -270,7 +257,6 @@
     }
   },
   "AutoCAD": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -284,7 +270,6 @@
     ]
   },
   "Brave Browser": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -308,7 +293,6 @@
     }
   },
   "CapCut": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -322,7 +306,6 @@
     ]
   },
   "ChatGPT": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -348,7 +331,6 @@
     ]
   },
   "Claude Code": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -366,7 +348,6 @@
     ]
   },
   "CodeEdit": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -379,7 +360,6 @@
     }
   },
   "ComfyUI": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -405,7 +385,6 @@
     }
   },
   "Conductor": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -415,7 +394,6 @@
     ]
   },
   "Cursor": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -433,7 +411,6 @@
     ]
   },
   "DataGrip": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -453,7 +430,6 @@
     }
   },
   "DBeaver": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -482,7 +458,6 @@
     "bugReports": {
       "GitHub": 41
     },
-    "rechecked": true,
     "finalCheck": true
   },
   "drawDB": {
@@ -492,7 +467,6 @@
     }
   },
   "Dropbox": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -520,7 +494,6 @@
     }
   },
   "Excalidraw": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -536,7 +509,6 @@
     }
   },
   "Figma": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -558,7 +530,6 @@
     ]
   },
   "FilmCraft": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -568,7 +539,6 @@
     ]
   },
   "Final Cut Pro": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -590,7 +560,6 @@
     ]
   },
   "Finder": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -608,7 +577,6 @@
     ]
   },
   "FreeCAD": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -638,7 +606,6 @@
     }
   },
   "Ghostty": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -652,7 +619,6 @@
     ]
   },
   "Gmail": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -675,7 +641,6 @@
     ]
   },
   "Google Calendar": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -693,7 +658,6 @@
     ]
   },
   "Google Chrome": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -715,7 +679,6 @@
     ]
   },
   "Google Docs": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -725,7 +688,6 @@
     ]
   },
   "Google Photos": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -751,7 +713,6 @@
     ]
   },
   "Google Sheets": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -779,7 +740,6 @@
     }
   },
   "GridCraft": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -802,7 +762,6 @@
     }
   },
   "HyperFrames": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -815,7 +774,6 @@
     }
   },
   "Immich": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -829,7 +787,6 @@
     ]
   },
   "Kdenlive": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -847,7 +804,6 @@
     ]
   },
   "Lapce": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -864,7 +820,6 @@
     }
   },
   "LibreCAD": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -878,7 +833,6 @@
     ]
   },
   "LibreOffice Calc": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -892,7 +846,6 @@
     ]
   },
   "LibreOffice Writer": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -910,7 +863,6 @@
     ]
   },
   "LightCraft": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -935,7 +887,6 @@
     }
   },
   "Loom": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -945,7 +896,6 @@
     ]
   },
   "Lucidchart": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -961,7 +911,6 @@
     }
   },
   "Manus": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -975,7 +924,6 @@
     }
   },
   "MarkText": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -985,7 +933,6 @@
     ]
   },
   "Material Maker": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1013,7 +960,6 @@
     }
   },
   "Microsoft Excel": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1038,7 +984,6 @@
     }
   },
   "Microsoft OneNote": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1060,7 +1005,6 @@
     ]
   },
   "Microsoft Outlook": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1082,7 +1026,6 @@
     ]
   },
   "Microsoft PowerPoint": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1099,7 +1042,6 @@
     }
   },
   "Microsoft Word": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1128,7 +1070,6 @@
     }
   },
   "Midjourney": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1138,7 +1079,6 @@
     ]
   },
   "Miro": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1152,7 +1092,6 @@
     ]
   },
   "MuseScore Studio": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1175,7 +1114,6 @@
     }
   },
   "Notion": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1201,7 +1139,6 @@
     ]
   },
   "OmniGraffle": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1215,7 +1152,6 @@
     ]
   },
   "ONLYOFFICE Document Editor": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1241,7 +1177,6 @@
     }
   },
   "Open WebUI": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1255,7 +1190,6 @@
     ]
   },
   "OpenClaw": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1272,7 +1206,6 @@
     }
   },
   "OpenCode": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1294,7 +1227,6 @@
     }
   },
   "PdfCraft": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1315,7 +1247,6 @@
     }
   },
   "PhotoCraft": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1348,7 +1279,6 @@
     }
   },
   "Photoshop": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1408,7 +1338,6 @@
     }
   },
   "Pixelmator Pro": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1426,7 +1355,6 @@
     ]
   },
   "PostHog": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1439,7 +1367,6 @@
     }
   },
   "Premiere Pro": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1464,7 +1391,6 @@
     }
   },
   "QCAD Community": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1480,7 +1406,6 @@
     }
   },
   "Shotcut": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1494,7 +1419,6 @@
     ]
   },
   "Sibelius": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1511,7 +1435,6 @@
     }
   },
   "SolidCraft": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1536,7 +1459,6 @@
     }
   },
   "SOLIDWORKS": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1560,7 +1482,6 @@
     }
   },
   "Squoosh": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1579,7 +1500,6 @@
     }
   },
   "Substance 3D Designer": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1589,7 +1509,6 @@
     ]
   },
   "Substance 3D Painter": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1599,7 +1518,6 @@
     ]
   },
   "Super Productivity": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1616,7 +1534,6 @@
     }
   },
   "Superhuman": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1636,7 +1553,6 @@
     }
   },
   "Syncthing": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1650,7 +1566,6 @@
     ]
   },
   "T3 Code": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1663,7 +1578,6 @@
     }
   },
   "TablePlus": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1679,7 +1593,6 @@
     }
   },
   "TinyPNG": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1692,7 +1605,6 @@
     }
   },
   "tldraw": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1705,7 +1617,6 @@
     }
   },
   "Todoist": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1727,7 +1638,6 @@
     ]
   },
   "Typora": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1747,7 +1657,6 @@
     }
   },
   "VectorCraft": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1764,7 +1673,6 @@
     }
   },
   "Vikunja": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1778,7 +1686,6 @@
     ]
   },
   "VS Code": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1803,7 +1710,6 @@
     }
   },
   "VS Code (OSS)": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1816,7 +1722,6 @@
     }
   },
   "Warp": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1830,7 +1735,6 @@
     ]
   },
   "WordCraft": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1847,7 +1751,6 @@
     }
   },
   "Zed": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1864,7 +1767,6 @@
     }
   },
   "Zen Browser": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
@@ -1878,7 +1780,6 @@
     ]
   },
   "Zettlr": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {

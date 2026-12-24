@@ -4,7 +4,6 @@ import { comparedFiles } from "./guides/formats";
 import {
   fewReports,
   feedbackSummary,
-  type FeedbackGap,
   type Reports,
 } from "./store-community-data";
 import {
@@ -64,7 +63,6 @@ const copy = {
   times: "How long each task took",
   faster: "Lower is faster.",
   fewReports: fewReports,
-  held: "We’re still checking how we sorted these reports, so there’s no grade yet.",
   oneSource: "The reports we counted come from {{source}}.",
   reports: "What people say about {{app}}",
   overall: "How {{app}}’s overall grade adds up",
@@ -459,21 +457,13 @@ function shortTime(ms: number, smallest: number) {
   return ms.toFixed(smallest >= 10 ? 0 : 1) + " ms";
 }
 
-const gapText = {
-  few: copy.fewReports,
-  unsearched: copy.fewReports,
-  checking: copy.held,
-} satisfies Record<FeedbackGap, string>;
-
 function FeedbackPanel({
   product,
   graded,
-  gap = "few",
   reports,
 }: {
   product: GradedProduct;
   graded: boolean;
-  gap?: FeedbackGap | undefined;
   reports: Reports | undefined;
 }) {
   const explanation = product.cells
@@ -524,7 +514,7 @@ function FeedbackPanel({
         {graded ? (
           <p className={line}>{copy.share}</p>
         ) : (
-          <p className={line}>{explanation ?? gapText[gap]}</p>
+          <p className={line}>{explanation ?? copy.fewReports}</p>
         )}
       </div>
     </>
@@ -646,7 +636,6 @@ export function gradePanels({
       : [];
   });
   const files = product.cells.at(1);
-  const feedback = product.cells.at(3);
   const row = results?.find(({ id }) => id === product.id);
   const compatibility =
     files?.fileResult ?? (row && guideScore(row).compatibility);
@@ -735,7 +724,6 @@ export function gradePanels({
                 <FeedbackPanel
                   product={product}
                   graded={value !== null}
-                  gap={feedback?.gap}
                   reports={reports}
                 />
               ) : (

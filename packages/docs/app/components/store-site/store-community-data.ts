@@ -160,7 +160,6 @@ export function currentReports<T extends Reports>(
         (source): Source => ({
           ...source,
           counts: triple(source.counts, name),
-          ...("rechecked" in rest && { rechecked: rest.rechecked }),
           ...("finalCheck" in rest && { finalCheck: rest.finalCheck === true }),
         }),
       ),
@@ -300,23 +299,15 @@ export function isSupportSource(label: string) {
   );
 }
 
-type Counted = Pick<
-  Source,
-  "label" | "counts" | "graded" | "rechecked" | "finalCheck"
->;
-/**
- * Why there’s no letter: too few reports in a full search, no full search yet
- * or a recheck underway.
- */
-export type FeedbackGap = "few" | "unsearched" | "checking";
+type Counted = Pick<Source, "label" | "counts" | "finalCheck">;
+/** Why there’s no letter: a search found too few reports, or none. */
+export type FeedbackGap = "few";
 
 const reportsNeeded = 40;
 export const fewReports = `A grade needs ${reportsNeeded} reports.`;
 /** The details behind a missing grade, once we’ve counted anyone. */
 export const countedReports = (n: number) =>
   `We’ve counted ${n === 1 ? "one person’s report" : n + " people’s reports"}. A grade needs ${reportsNeeded}.`;
-// Turn this on to take the letter away from every app that hasn’t been rechecked.
-export const lettersNeedRecheck: boolean = false;
 
 function pool(sources: readonly Counted[]) {
   const [positive, mixed, negative] = [0, 1, 2].map((i) =>
@@ -328,9 +319,8 @@ function pool(sources: readonly Counted[]) {
 const letterRank = (score: number) => "ABCD".indexOf(letterGrade(score));
 
 /**
- * The User feedback grade. A rechecked app needs 40 reports across its sources,
- * and we name a source whose absence would move the letter by more than one
- * grade. Before rechecking, an app needed 40 reports from one source.
+ * The User feedback grade. An app needs 40 reports across its sources, and we
+ * name a source whose absence would move the letter by more than one grade.
  */
 export function benchmarkFeedback(sources: readonly Counted[]): {
   total: number;
@@ -341,42 +331,24 @@ export function benchmarkFeedback(sources: readonly Counted[]): {
   singleSource?: { label: string; total: number };
   swayingSource?: string;
 } {
-  const all = pool(sources);
-  if (sources.some(({ rechecked }) => rechecked)) {
-    const { total, score } = all;
-    if (total < reportsNeeded)
-      return {
-        total,
-        score: null,
-        gap: "few",
-        ...(total > 0 &&
-          sources.every(({ finalCheck }) => finalCheck) && { count: total }),
-      };
-    const contributing = sources.filter(({ counts }) =>
-      counts.some((n) => n > 0),
-    );
-    const only = contributing.at(0);
-    if (only && contributing.length === 1)
-      return { total, score, singleSource: { label: only.label, total } };
-    const swaying = contributing.find((left) => {
-      const rest = pool(contributing.filter((source) => source !== left));
-      return Math.abs(letterRank(rest.score) - letterRank(score)) > 1;
-    });
-    return swaying
-      ? { total, score, swayingSource: swaying.label }
-      : { total, score };
-  }
-  const counted = lettersNeedRecheck
-    ? []
-    : sources.filter(
-        (source) =>
-          source.graded !== false && pool([source]).total >= reportsNeeded,
-      );
-  const { total, score } = pool(counted);
-  if (total) return { total, score: Math.round(score) };
-  return {
-    total,
-    score: null,
-    gap: all.total >= reportsNeeded ? "checking" : "unsearched",
-  };
+  const { total, score } = pool(sources);
+  if (total < reportsNeeded)
+    return {
+      total,
+      score: null,
+      gap: "few",
+      ...(total > 0 &&
+        sources.every(({ finalCheck }) => finalCheck) && { count: total }),
+    };
+  const contributing = sources.filter(({ counts }) => counts.some((n) => n > 0));
+  const only = contributing.at(0);
+  if (only && contributing.length === 1)
+    return { total, score, singleSource: { label: only.label, total } };
+  const swaying = contributing.find((left) => {
+    const rest = pool(contributing.filter((source) => source !== left));
+    return Math.abs(letterRank(rest.score) - letterRank(score)) > 1;
+  });
+  return swaying
+    ? { total, score, swayingSource: swaying.label }
+    : { total, score };
 }
