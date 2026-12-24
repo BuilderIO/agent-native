@@ -242,7 +242,9 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
     if (action === "info") count(1);
     if (action === "info" && (existsSync(first) || isRemote(first)))
       return {
-        mod: summary(existsSync(first) ? localMod(first) : remoteMod(first)),
+        mod: summary(
+          existsSync(first) ? localMod(first, true) : remoteMod(first),
+        ),
       };
     const { data, origin: catalogOrigin, reason } = await catalog(file);
     if (action === "info")
@@ -427,7 +429,7 @@ async function prepareAdd(refs: string[], file?: string) {
   for (const ref of refs) {
     const local = existsSync(ref);
     if (local || isRemote(ref)) {
-      const mod = local ? localMod(ref) : remoteMod(ref);
+      const mod = local ? localMod(ref, true) : remoteMod(ref);
       pending.push({
         app: mod.manifest.app,
         repo: mod.repo,
@@ -509,7 +511,7 @@ async function launchMod(
   let mod: Mod;
   if (!row) {
     check(native && target.base, "Missing native source pin");
-    mod = existsSync(ref) ? localMod(ref) : remoteMod(ref);
+    mod = existsSync(ref) ? localMod(ref, true) : remoteMod(ref);
     check(
       mod.manifest.app === id &&
         mod.repo.toLowerCase() === native.repo &&

@@ -138,6 +138,8 @@ npx an-mod add https://github.com/owner/repo/tree/main/mods/my-mod
 - `https://github.com/owner/repo/blob/<ref>/<path>/mod.json` and the matching `raw.githubusercontent.com` link name the same folder.
 - `github:owner/repo/path[@ref]` and `owner/repo/path[@ref]` are shorthand.
 
+Published Store folders such as `BuilderIO/agent-native/mods/excalidraw/excalidraw-dark` work too. Their `assets` and `previous` directories are never read or applied. Any other extra file or folder is refused by name.
+
 `info` shows the manifest, touched files with line counts, patch digest and pinned commit without changing anything. A branch or tag resolves to a commit and the lock receipt records `owner/repo/path@commit`. The same plan, apply, resolve and rollback pipeline as Store mods applies the patch. The fetch uses Git, so private repositories work with your own Git credentials. Only install mods from authors you trust and read the plan first.
 
 ### Links published by Desktop
@@ -156,7 +158,7 @@ Run `pnpm catalog` here to regenerate the index from [the public mod sources](..
 
 ## Author a package
 
-Run `init my-mod` after editing tracked files. Review `diff --base HEAD`, finish the manifest and README in `.agent-native/mods/my-mod`, and run `validate <folder>`. Version 2 packages contain exactly mod.json, README.md and changes.patch. Set an immutable base, target repository, subdirectory, intent and optional file checks in the generated fields. Checks are data such as `{"file":"src/menu.ts","includes":"Paste table"}`. Git diff omits untracked files. Use regular text additions and edits. Deletions, symlinks and changes to Git metadata are refused.
+Run `init my-mod` after editing tracked files. Review `diff --base HEAD`, finish the manifest and README in `.agent-native/mods/my-mod`, and run `validate <folder>`. `validate` and `publish` require version 2 packages with exactly mod.json, README.md and changes.patch. Set an immutable base, target repository, subdirectory, intent and optional file checks in the generated fields. Checks are data such as `{"file":"src/menu.ts","includes":"Paste table"}`. Git diff omits untracked files. Use regular text additions and edits. Deletions, symlinks and changes to Git metadata are refused.
 
 `publish <folder> --to owner/repo/path --dry-run` shows the branch, files, digest, commit message and the Git names and emails. Check the repository's visibility and review each file for private data. In a public repository anyone can see all of it.
 
