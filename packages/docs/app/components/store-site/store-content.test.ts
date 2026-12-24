@@ -266,9 +266,9 @@ it("offers no way to get a held app or its mods", () => {
     ).toEqual([]);
     // oracle-change: An app whose Get is only paused keeps its cards.
     expect(eligibleApp(app)).toBe(isListed(app.id));
-    if (!isListed(app.id))
-      expect(featuredMods.filter((mod) => mod.app === app.id)).toEqual([]);
   }
+  for (const app of held.filter(({ id }) => !isListed(id)))
+    expect(featuredMods.filter((mod) => mod.app === app.id)).toEqual([]);
   expect(isListed("lightcraft")).toBe(true);
   const heldMods = mods.filter((mod) => mod.app === "notecraft");
   expect(heldMods.map((mod) => mod.id)).toEqual([
