@@ -5243,11 +5243,11 @@ const reports: Partial<Record<string, Report>> = {
         {
           name: "Keep edits after closing",
           id: "keep-edits-after-closing",
-          values: ["verified", "missing"],
-          note: "OneNote saves as you work. In a NoteCraft browser session without file storage, closing the tab loses your pages. The separate Mac app kept both local pages we saved.",
+          values: ["verified", "verified"],
+          note: "OneNote saves as you work. In Agent-Native Desktop 0.2.2099, NoteCraft still had our typed text each time we quit and reopened it. The separate Mac app kept both local pages we saved.",
           sources: [
             "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/basic-tasks-in-onenote-on-windows",
-            "https://github.com/BuilderIO/agent-native/blob/b9c412b8fc27a7732cca5314ac5f607281feb174/mods/notecraft/001-web-build.patch#L718-L730",
+            "https://github.com/BuilderIO/agent-native-desktop/blob/dd099032b55b13b37e2228d987d3d7eaa51f42d2/apps/desktop/src/electron/NoteFilesGuest.ts",
           ],
         },
         {
@@ -5264,7 +5264,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Text beside drawings",
           id: "text-beside-drawings",
           values: ["verified", "verified"],
-          note: "Both let you put notes beside a sketch. Keep the lasting copy in OneNote.",
+          note: "Both let you put notes beside a sketch.",
           sources: [
             "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/basic-tasks-in-onenote-on-windows",
             "https://www.agent-native.com/apps/store/notecraft/",
@@ -5274,7 +5274,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Pen sketches",
           id: "pen-sketches",
           values: ["verified", "verified"],
-          note: "In the browser demo, capture your drawing before refreshing or closing the tab.",
+          note: "We haven’t checked whether the Agent-Native version of NoteCraft keeps a drawing, so take a screenshot first.",
           sources: [
             "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/basic-tasks-in-onenote-on-windows",
             "https://www.agent-native.com/apps/store/notecraft/",
@@ -5306,7 +5306,7 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "NoteCraft 0.0.41 for Mac **kept both local pages** after we quit and reopened it. Searching for a word in each page’s text found the right page. Reloading the 0.0.39 browser demo erased a new page.",
       method:
-        "December 19–22, 2026 · Both Mac files stayed byte-for-byte identical through two round trips between pages and two searches. The demo showed the title in all five checks before reload. We haven’t repeated the reload test in the Agent-Native version, 0.0.34.",
+        "December 19–22, 2026 · Both Mac files stayed byte-for-byte identical through two round trips between pages and two searches. The demo showed the title in all five checks before reload. On December 24, 2026, NoteCraft 0.0.34 in Agent-Native Desktop 0.2.2099 kept our typed text through four restarts. Clicking File on a new page stopped the app.",
       source: "notes/README.md#harbor-survey",
       runs: [],
       images: [

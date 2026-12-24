@@ -106,12 +106,12 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   onenote: {
-    lead: "Use OneNote for a shared notebook. NoteCraft’s own Mac app kept our local text pages after we quit. If you’re sketching in the browser demo, save a copy before closing the tab.",
+    lead: "Use OneNote for a shared notebook. NoteCraft’s own Mac app kept our local text pages after we quit. The Agent-Native version kept our typed text too.",
     options: {
       notecraft: {
         fit: "Sketch beside a paragraph during a call.",
         detail:
-          "In the NoteCraft browser editor, try File → Print → Save as PDF. Open the saved file and check that the text and pen marks appear together. If the download fails or anything is missing, take a screenshot before closing the tab. Draw directly in OneNote if you need to edit the strokes later.",
+          "The Agent-Native version keeps typed text between starts, but we haven’t checked a drawing. Take a screenshot of the sketch before you quit. Draw directly in OneNote if you need to edit the strokes later.",
       },
     },
     notes: [

@@ -31,7 +31,7 @@ export const notecraft: AppGuide = {
   originalLead: "/store-preview/guides/onenote/official-onenote.webp",
   verdict: {
     intro:
-      "NoteCraft’s own Mac app feels familiar if you mostly type in OneNote. Your notes stay in folders you control. **Use that app for notes you want to keep.** In the Agent-Native version, your edits last only while the tab is open.",
+      "NoteCraft’s own Mac app feels familiar if you mostly type in OneNote. Your notes stay in folders you control. **Use that app if you want your notes as files.** The Agent-Native version keeps your notes too, but inside the app, not as files you can open.",
     good: [
       "**You can type anywhere on the page.** Click an empty spot and start. Each piece of text gets its own box that you can move, and pictures go wherever you like. Notebooks, sections and the ribbon are where a OneNote user would look for them.",
       "**You can bring in old notebooks.** On a Mac, NoteCraft’s import tool converted all five OneNote notebooks we tried. The tool reported missing pictures or files in two notebooks. Keep the originals and check the pages that matter to you.",
@@ -49,7 +49,7 @@ export const notecraft: AppGuide = {
   body: "**NoteCraft puts notebooks, sections and pages down the side, with pens, tags and checklists in the ribbon.** On a Mac, click beside a picture to add a label, then drag the label wherever it fits. You can start without a NoteCraft account.",
   result:
     "NoteCraft’s own Mac app keeps each page in a folder with its pictures.",
-  snag: "The Agent-Native version runs in a tab. Closing it discards your edits.",
+  snag: "In the Agent-Native version, clicking File can stop the app, and you lose any typing it hasn’t saved. Keep a second copy of anything important.",
   comparison: "Features",
   tradeoff:
     "NoteCraft’s own Mac app gives you OneNote’s layout in files you control. NoteCraft can’t merge simultaneous edits and has no iPhone or iPad app.",
@@ -64,7 +64,7 @@ export const notecraft: AppGuide = {
   takeaway:
     "**Try NoteCraft’s own desktop app if you mostly type and want your notes in local files.** Keep OneNote if you annotate slides or share notebooks with other people.",
   feedback:
-    "NoteCraft gets a C for Features because the edition we offer loses notes when you close the tab. That edition also lacks audio recording and section locks.\n\nNoteCraft’s public list of bug reports is never scored, because people go there when something breaks.",
+    "NoteCraft gets a C for Features. In the edition we offer, clicking File stops the app, so we couldn’t export a notebook. That edition also lacks audio recording and section locks.\n\nNoteCraft’s public list of bug reports is never scored, because people go there when something breaks.",
   original: "onenote",
   studies: {},
   stories: [
@@ -148,7 +148,7 @@ export const notecraft: AppGuide = {
     ],
     [
       "What’s different about the Agent-Native version of NoteCraft?",
-      "The Agent-Native version runs in a tab, and your edits last only while that tab is open. For notes you want to keep, get the full app from NoteCraft’s GitHub page.",
+      "In Agent-Native Desktop, NoteCraft keeps your notes on your Mac between starts. On December 24, 2026, our typed text was still there each time we quit and reopened Desktop 0.2.2099. **Don’t click File there.** It can stop the app, and you lose any typing it hasn’t saved. If you want your notes as files you can open, get the full app from NoteCraft’s GitHub page.",
       "NoteCraft in Apps & Mods",
       "https://www.agent-native.com/apps/store/notecraft/",
     ],

@@ -44,7 +44,7 @@ const zhCN = {
       pitch: "用 React 制作一页交互幻灯片，在演示屏上试播。",
       typora: "编辑 Markdown 表格和代码块，检查实时预览。",
       "google-chrome": "启用跟踪器拦截后，检查登录和结账流程。",
-      onenote: "关闭标签页后，NoteCraft 的编辑内容会丢失。",
+      onenote: "NoteCraft 会将笔记保存在你电脑上的应用内。",
       "google-sheets":
         "测试公式和筛选器。此版本的 Univer 无法导入或导出 Excel 文件。",
       "vs-code":
@@ -1131,7 +1131,7 @@ const zhCN = {
       texturecraft: "在 3D 模型上绘制纹理。",
       materialcraft: "创建程序化 3D 材质。",
       solidcraft: "创建参数化 3D 零件。",
-      notecraft: "记笔记，画草图。关闭标签页后更改会丢失。",
+      notecraft: "记笔记，画草图。页面会保留在应用内。",
       mailcraft: "离线浏览示例收件箱、日历和联系人。",
       artcraft: "用 AI 生成图片和视频。",
       anicraft: "制作二维矢量动画。",

@@ -42,7 +42,7 @@ const messages = {
       pitch: "用 React 製作一張互動投影片，在簡報螢幕上試播。",
       typora: "編輯 Markdown 表格和程式碼區塊，檢查即時預覽。",
       "google-chrome": "啟用追蹤器封鎖後，檢查登入與結帳流程。",
-      onenote: "關閉分頁後，NoteCraft 的編輯內容會遺失。",
+      onenote: "NoteCraft 會將筆記保存在你電腦上的應用程式內。",
       "google-sheets":
         "測試公式與篩選器。此版 Univer 無法匯入或匯出 Excel 檔案。",
       "vs-code":
@@ -1145,7 +1145,7 @@ const messages = {
       texturecraft: "在 3D 模型上繪製紋理。",
       materialcraft: "建立程序化 3D 材質。",
       solidcraft: "建立參數化 3D 零件。",
-      notecraft: "記筆記，畫草圖。關閉分頁後變更會遺失。",
+      notecraft: "記筆記，畫草圖。頁面會保留在應用程式內。",
       mailcraft: "離線瀏覽範例收件匣、行事曆和聯絡人。",
       artcraft: "用 AI 產生圖片和影片。",
       anicraft: "製作二維向量動畫。",

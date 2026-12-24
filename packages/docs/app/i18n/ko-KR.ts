@@ -47,7 +47,7 @@ const koKR = {
       typora: "마크다운 표와 코드 블록을 편집하면서 미리보기를 확인하세요.",
       "google-chrome":
         "추적기 차단을 켠 상태에서 로그인과 결제 화면을 확인하세요.",
-      onenote: "NoteCraft에서 편집한 내용은 탭을 닫으면 사라집니다.",
+      onenote: "NoteCraft는 노트를 컴퓨터의 앱 안에 보관합니다.",
       "google-sheets":
         "수식과 필터를 시험하세요. 이 버전의 Univer는 Excel 파일을 가져오거나 내보낼 수 없습니다.",
       "vs-code":
@@ -1242,7 +1242,7 @@ const koKR = {
       materialcraft: "절차적 3D 재질 제작.",
       solidcraft: "파라메트릭 3D 부품 설계.",
       notecraft:
-        "노트를 쓰고 스케치하세요. 탭을 닫으면 변경 사항이 사라집니다.",
+        "노트를 쓰고 스케치하세요. 페이지는 앱 안에 남습니다.",
       mailcraft: "오프라인에서 예제 메일과 일정 및 연락처 탐색.",
       artcraft: "AI로 이미지와 동영상 생성.",
       anicraft: "2D 벡터 애니메이션 제작.",

@@ -120,7 +120,7 @@ export const onenoteAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "On a Mac, NoteCraft opens with a ribbon, colored sections and a page you can click anywhere to type. **The Agent-Native version runs in a browser and keeps edits only while the tab is open.**",
+          "On a Mac, NoteCraft opens with a ribbon, colored sections and a page you can click anywhere to type. **In Agent-Native Desktop, NoteCraft keeps your notes on your Mac between starts.** They stay inside the app, not in files you can open.",
         good: [
           "**You can bring in old notebooks.** On a Mac, NoteCraft’s import tool converted all five OneNote notebooks we tried. The tool reported missing pictures or files in two notebooks, so check the pages you rely on.",
           "**You can read your notes without NoteCraft.** NoteCraft’s own desktop app saves each page in a folder with its text and pictures.",
@@ -128,6 +128,7 @@ export const onenoteAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Handwriting can land in the wrong place.** In the notebook we opened in the Mac app, underlines and highlights sat about two lines above their words on both pages we checked.",
+          "**Don’t click File in the Agent-Native version.** It can stop the app, and you lose any typing it hasn’t saved.",
           "**Keep a backup.** NoteCraft’s makers call it an early version. If you share a notebook, take turns editing because NoteCraft can’t merge changes.",
           "**Keep the OneNote originals.** We found a way to import OneNote sections, but no way to send an editable notebook back.",
         ],

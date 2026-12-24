@@ -218,9 +218,9 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I reopen a NoteCraft sketch tomorrow to keep drawing?",
-      "**Draw in OneNote if you need editable strokes tomorrow.** In the NoteCraft browser editor, try File → Print → Save as PDF. We haven’t verified the PDF download in the Agent-Native version. Open the file and check the text and pen marks together. If anything is missing, take a screenshot before closing the tab.",
-      "How NoteCraft prepares the PDF download",
-      "https://github.com/AlienTechSoftware/notecraft/blob/f3b267d4c2e13ea82058001ad140839b9d851b0e/crates/ui-egui/src/app.rs#L11911-L11958",
+      "**Draw in OneNote if you need editable strokes tomorrow.** In Agent-Native Desktop, NoteCraft keeps your notes on your Mac between starts. We’ve checked that with typed text, not with a drawing, so take a screenshot of your sketch. Don’t click File, because it can stop the app and you lose anything it hasn’t saved.",
+      "How the app stores NoteCraft pages",
+      "https://github.com/BuilderIO/agent-native-desktop/blob/dd099032b55b13b37e2228d987d3d7eaa51f42d2/apps/desktop/src/electron/NoteFilesGuest.ts",
     ],
     [
       "Which notes refer to a decision I changed?",
