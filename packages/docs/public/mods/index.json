@@ -3230,7 +3230,7 @@
         "id": "vscode-agent-workbench",
         "version": 1,
         "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
-        "manifest": "bb1cca3e53140839c1ed16aa08d710a367eb61c7bd7c8b1ade8d659bd57cf13d",
+        "manifest": "9116f3e6ea0144ac85672d48604e6b701a7e1c71dd472a8d2eeaad95e3afcbef",
         "patch": "f7fc91eea24591af28572ee6566c9cc74aa680ac1d1edc65050e08d61a47f4ce",
         "identity": "f7fc91eea24591af28572ee6566c9cc74aa680ac1d1edc65050e08d61a47f4ce"
       }

@@ -5,7 +5,7 @@
   "app": "vscode",
   "title": "Agent Workbench",
   "summary": "Keep chat beside your code and switch to a separate Agents window in a compact dark layout.",
-  "description": "Open chat beside the editor, attach selected code, and switch to a dedicated window to browse agent sessions. One setting controls the look in both windows. Turning it off brings back VS Code's standard look and settings. Pane sizes, open panes and the current chat's agent can stay as they are.",
+  "description": "Open chat beside the editor, attach selected code, and switch to a dedicated window to browse agent sessions. The look is made for dark themes. With a light theme from an extension, it can show briefly on the very first start. One setting controls the look in both windows. Turning it off brings back VS Code's standard look and settings. Pane sizes, open panes and the current chat's agent can stay as they are.",
   "author": "Agent-Native",
   "defaultOn": false,
   "version": 1,

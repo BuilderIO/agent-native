@@ -1,4 +1,4 @@
-import { storeApps } from "./store-content";
+import { isReleased, storeApps } from "./store-content";
 import { hasPublicModPage } from "./store-mod-details";
 import { installCommand } from "./store-mod-hosts";
 import { isReleasedMod, mods } from "./store-mods-data";
@@ -13,7 +13,7 @@ export function storeDestination({ type, id }: StoreTarget) {
   if (type === "mod" && !(mod && isReleasedMod(mod) && !installCommand(mod)))
     return;
   const app = storeApps.find((entry) => entry.id === (mod?.app ?? id));
-  if (!app) return;
+  if (!app || !isReleased(app.id)) return;
   const directMod = mod && !("openApp" in mod);
   // Desktop can only search for these native editors.
   const search =

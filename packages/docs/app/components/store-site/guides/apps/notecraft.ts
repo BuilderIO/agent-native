@@ -7,14 +7,14 @@ export const notecraft: AppGuide = {
   path: "/apps/reviews/notecraft/",
   title: "NoteCraft review: can it replace OneNote?",
   description:
-    "NoteCraft’s desktop app suits people who like OneNote’s pages but want files they can keep on their computer. Keep OneNote if you share notebooks or rely on handwriting.",
+    "NoteCraft’s own desktop app suits people who like OneNote’s pages but want files they can keep on their computer. Keep OneNote if you share notebooks or rely on handwriting.",
   intro:
     "If you underline a sentence in OneNote, will the line still be under the right words in NoteCraft? We opened a converted notebook on a Mac to find out.",
   edition:
     "Tested December 2026 · NoteCraft 0.0.42 on a Mac (also runs on Windows and Linux, with an Android test version)",
   choice: "A free, open-source notebook much like OneNote",
   reason:
-    "**NoteCraft’s desktop app turns OneNote notebooks into ordinary files.** Keep the originals, especially if you write by hand.",
+    "**NoteCraft’s own desktop app turns OneNote notebooks into ordinary files.** Keep the originals, especially if you write by hand.",
   window: {
     src: "/store-preview/guides/onenote/page-notecraft.webp",
     width: 1920,
@@ -31,27 +31,28 @@ export const notecraft: AppGuide = {
   originalLead: "/store-preview/guides/onenote/official-onenote.webp",
   verdict: {
     intro:
-      "NoteCraft’s Mac app feels familiar if you mostly type in OneNote. Your notes stay in folders you control. **Use the desktop app for notes you want to keep.** In the Agent-Native version, your edits last only while the tab is open.",
+      "NoteCraft’s own Mac app feels familiar if you mostly type in OneNote. Your notes stay in folders you control. **Use that app for notes you want to keep.** In the Agent-Native version, your edits last only while the tab is open.",
     good: [
       "**You can type anywhere on the page.** Click an empty spot and start. Each piece of text gets its own box that you can move, and pictures go wherever you like. Notebooks, sections and the ribbon are where a OneNote user would look for them.",
       "**You can bring in old notebooks.** On a Mac, NoteCraft’s import tool converted all five OneNote notebooks we tried. The tool reported missing pictures or files in two notebooks. Keep the originals and check the pages that matter to you.",
       "**One search covers every notebook.** The results stay beside your page while you read, so you don’t lose your place.",
-      "**You can read your notes without NoteCraft.** The desktop app saves each page in a folder with its text and pictures. To use a second computer, keep the notebook in a folder you sync through Dropbox or iCloud.",
+      "**You can read your notes without NoteCraft.** NoteCraft’s own desktop app saves each page in a folder with its text and pictures. To use a second computer, keep the notebook in a folder you sync through Dropbox or iCloud.",
     ],
     bad: [
       "**Handwriting can shift.** In the notebook we opened in the Mac app, underlines and highlights sat about two lines above their words on both pages we checked. Keep OneNote if you annotate slides.",
       "**Keep a backup.** The makers call NoteCraft an early version. Your computer may warn you about the download because it isn’t signed with a trusted certificate.",
-      "**It’s hard to share or take with you.** Two people can use the same folder, but they have to take turns. There’s no iPhone or iPad app, and the Android one is a test version.",
+      "**It’s hard to share or take with you.** In NoteCraft’s own desktop app, two people can use the same folder, but they have to take turns. There’s no iPhone or iPad app, and the Android one is a test version.",
       "**Sending a notebook back is a problem.** We found a way to import OneNote sections, but no way to send an editable notebook back.",
     ],
   },
   headline: "How does NoteCraft feel next to OneNote?",
   body: "**NoteCraft puts notebooks, sections and pages down the side, with pens, tags and checklists in the ribbon.** On a Mac, click beside a picture to add a label, then drag the label wherever it fits. You can start without a NoteCraft account.",
-  result: "The Mac app keeps each page in a folder with its pictures.",
+  result:
+    "NoteCraft’s own Mac app keeps each page in a folder with its pictures.",
   snag: "The Agent-Native version runs in a tab. Closing it discards your edits.",
   comparison: "Features",
   tradeoff:
-    "The Mac app gives you OneNote’s layout in files you control. NoteCraft can’t merge simultaneous edits and has no iPhone or iPad app.",
+    "NoteCraft’s own Mac app gives you OneNote’s layout in files you control. NoteCraft can’t merge simultaneous edits and has no iPhone or iPad app.",
   compatibility: {
     heading: "Can NoteCraft open my OneNote notebooks?",
     body: "Yes. On a Mac, **NoteCraft’s import tool converted all five OneNote notebooks we tried.** Two held more than a thousand pictures each. The tool reported missing pictures or files in two notebooks. We opened one converted notebook in the Mac app and saw pen marks about two lines above their words on both pages we checked. Keep a copy in OneNote, especially if you use password-protected sections or need the original page dates. Neither comes across.",
@@ -61,7 +62,7 @@ export const notecraft: AppGuide = {
     },
   },
   takeaway:
-    "**Try NoteCraft’s desktop app if you mostly type and want your notes in local files.** Keep OneNote if you annotate slides or share notebooks with other people.",
+    "**Try NoteCraft’s own desktop app if you mostly type and want your notes in local files.** Keep OneNote if you annotate slides or share notebooks with other people.",
   feedback:
     "NoteCraft gets a C for Features because the edition we offer loses notes when you close the tab. That edition also lacks audio recording and section locks.\n\nNoteCraft’s public list of bug reports is never scored, because people go there when something breaks.",
   original: "onenote",
@@ -85,7 +86,7 @@ export const notecraft: AppGuide = {
       kind: "images",
       id: "writing-by-hand-in-notecraft",
       heading: "Can I write with a pen in NoteCraft?",
-      body: "You can draw an arrow or underline a word. In the Mac app, our pen marks were still there after a restart. **NoteCraft can’t sense pen pressure on a Mac.** One person using an earlier Windows version reported that their palm left marks and the pen button did nothing.",
+      body: "You can draw an arrow or underline a word. In NoteCraft’s own Mac app, our pen marks were still there after a restart. **NoteCraft can’t sense pen pressure on a Mac.** One person using an earlier Windows version reported that their palm left marks and the pen button did nothing.",
       images: [
         {
           label: "NoteCraft, a note in red pen",
@@ -129,7 +130,7 @@ export const notecraft: AppGuide = {
     ],
     [
       "Can two people edit a NoteCraft notebook together?",
-      "Not at the same time. You can share a folder and take turns. In OneNote you can share a notebook through OneDrive.",
+      "Not at the same time. In NoteCraft’s own desktop app, you can share a folder and take turns. In OneNote you can share a notebook through OneDrive.",
       "How NoteCraft compares, feature by feature",
       "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/feature-parity.md",
     ],
@@ -156,7 +157,7 @@ export const notecraft: AppGuide = {
     "open-onenote":
       "On a Mac, NoteCraft’s import tool converted all five notebooks. Pen marks sat about two lines too high on both pages we checked in the Mac app.",
     "take-out":
-      "OneNote’s web export works only for notebooks in a personal OneDrive. NoteCraft’s desktop app already keeps each page in a folder.",
+      "OneNote’s web export works only for notebooks in a personal OneDrive. NoteCraft’s own desktop app already keeps each page in a folder.",
     "ink-to-text":
       "NoteCraft’s text reader needs setup and is designed for print. We haven’t tried it on handwriting.",
     "search-pictures":

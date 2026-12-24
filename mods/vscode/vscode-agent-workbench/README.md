@@ -19,7 +19,7 @@ The command builds [Code - OSS 1.151.1](https://github.com/microsoft/vscode/tree
 
 To stay compact, the look hides some standard buttons and rows. Most stay available through the Command Palette, menus or settings. For the rest, turn the look off.
 
-The look is made for dark themes. In light and high contrast themes, both windows show VS Code's standard look and shortcuts, so shortcuts change with the theme too. Only Automations and workspaces stay on in the Agents window, and pane sizes can stay as they are. The look comes back with the next dark theme. Explicit settings can override defaults. Chat and agent features require a compatible provider and may require sign-in. The mod does not supply an account, credits or a model. Available extensions may differ from Microsoft's distribution.
+The look is made for dark themes. In light and high contrast themes, both windows show VS Code's standard look and shortcuts, so shortcuts change with the theme too. Only Automations and workspaces stay on in the Agents window, and pane sizes can stay as they are. The look comes back with the next dark theme. With a light theme from an extension, the look can show briefly on the very first start. Explicit settings can override defaults. Chat and agent features require a compatible provider and may require sign-in. The mod does not supply an account, credits or a model. Available extensions may differ from Microsoft's distribution.
 
 ## What goes to the agent
 

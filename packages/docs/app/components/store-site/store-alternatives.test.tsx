@@ -17,7 +17,7 @@ import {
   alternativesForApp,
 } from "./store-alternatives-data";
 import { feedbackMarkdown } from "./store-community-data";
-import { appScreenshots, storeApps } from "./store-content";
+import { appScreenshots, isReleased, storeApps } from "./store-content";
 import { hasGuideTimings } from "./store-fieldwork";
 import { guideScore } from "./store-file-results";
 import { listingCopy } from "./store-listing-copy";
@@ -774,7 +774,9 @@ it("gives every English comparison a table and sourced questions that start clos
         .split(`id="option-${id}"`)[1]
         ?.split('id="option-')[0]
         ?.split('id="matrix"')[0];
-      expect(section).toContain("Get " + name);
+      // oracle-change: A held app has no Get button until its fix ships.
+      expect(section).toContain(name);
+      expect([section].join("").includes("Get " + name)).toBe(isReleased(id));
     }
     expect(html).toContain('id="prices"');
     expect(html.includes("position in all six trials")).toBe(slug === "miro");

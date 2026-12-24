@@ -53,6 +53,8 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/evidence"
           unset AN_MOD_TEST_PROFILE
+          # The public list gets this mod only after the merge, so the command reads the list built from this commit.
+          export AGENT_NATIVE_MODS_CATALOG="$GITHUB_WORKSPACE/packages/mods/dist/catalog.json"
           node .github/tmp-workbench-install/raw-host.mjs
           node .github/tmp-workbench-install/check.mjs
       # Only after everything passed. A failed run leaves fixed codes and numbers in the log and nothing else.
