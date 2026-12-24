@@ -4163,7 +4163,7 @@ const arSA = {
       "ارسم تصميماً أولياً، أو عدّل الصور، أو اكتب التعليمات البرمجية، أو تصفّح الويب.",
     subscriptionTitle: "استخدم اشتراكك الحالي",
     subscriptionBody:
-      "استخدم اشتراك ChatGPT مع Codex أو اشتراك Claude مع Claude Code. يدعم Agent-Native أيضًا Antigravity وMuse Code وCursor وOpenCode وغيرها.",
+      "استخدم اشتراك ChatGPT مع Codex أو اشتراك Claude مع Claude Code. يدعم Agent-Native أيضًا Antigravity وMuse Code وGrok Build وOpenCode وغيرها.",
     changeTitle: "اطلب تغييرًا من وكيلك",
     changeBody: "صِف ما تريده بكلماتك وسيُجري وكيلك التغيير مباشرةً في التطبيق.",
     changeVideo: "وكيل يغيّر {{app}} بناءً على طلب في المحادثة",

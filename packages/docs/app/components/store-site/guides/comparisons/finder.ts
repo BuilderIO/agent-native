@@ -196,13 +196,13 @@ export const finder: GuideData = {
   questions: [
     [
       "Can I trust it with my files?",
-      "Finder has decades behind it.\n\nRustyFiles deserves more care. **Use it to look, sort and rename, and check the result after a big copy or a ZIP.** Keep a backup, as you should with any file manager. When you move something important, count the files at the other end before you delete the first copy.\n\nDownload it only from Apps & Mods (called Store in older versions), from rustyfiles.com or from its GitHub page. Its maker warns that a lookalike site, rustyfiles.org, hands out a copy with a hidden cryptocurrency miner.",
+      "Finder has decades behind it.\n\nRustyFiles deserves more care. **Use it to look, sort and rename, and check the result after a big copy or a ZIP.** Keep a backup, as you should with any file manager. When you move something important, count the files at the other end before you delete the first copy.\n\nDownload it only from Apps & Mods (called Store in older versions), rustyfiles.com, its GitHub page or another source its GitHub page lists. Its maker warns that a lookalike site, rustyfiles.org, hands out a copy with a hidden cryptocurrency miner.",
       "RustyFiles’ source and releases",
       "https://github.com/gelenmedya/rustyfiles",
     ],
     [
       "Is RustyFiles safe?",
-      "Its source is public and it doesn’t need an account. Its Mac version is a beta, so keep a backup. Download it only from Apps & Mods, rustyfiles.com or its GitHub page. Its maker warns that rustyfiles.org hands out a copy with a hidden cryptocurrency miner.",
+      "Its source is public and it doesn’t need an account. Its Mac version is a beta, so keep a backup. Download it only from Apps & Mods, rustyfiles.com, its GitHub page or another source its GitHub page lists. Its maker warns that rustyfiles.org hands out a copy with a hidden cryptocurrency miner.",
       "The maker’s warning about the lookalike site",
       "https://github.com/gelenmedya/rustyfiles/issues/1204",
     ],

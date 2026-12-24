@@ -4278,7 +4278,7 @@ const deDE = {
       "Skizziere einen Entwurf, bearbeite Fotos, schreibe Code oder surfe im Web.",
     subscriptionTitle: "Nutze dein bestehendes Abo",
     subscriptionBody:
-      "Nutze dein ChatGPT-Abo mit Codex oder dein Claude-Abo mit Claude Code. Agent-Native unterstützt auch Antigravity, Muse Code, Cursor, OpenCode und weitere Tools.",
+      "Nutze dein ChatGPT-Abo mit Codex oder dein Claude-Abo mit Claude Code. Agent-Native unterstützt auch Antigravity, Muse Code, Grok Build, OpenCode und weitere Tools.",
     changeTitle: "Bitte deinen Agent um eine Änderung",
     changeBody:
       "Beschreibe einfach, was du möchtest. Dein Agent setzt die Änderung direkt in der App um.",

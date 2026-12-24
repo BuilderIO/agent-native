@@ -148,7 +148,7 @@ export const notecraft: AppGuide = {
     ],
     [
       "What’s different about the Agent-Native version of NoteCraft?",
-      "The Agent-Native version runs in a tab, and your edits last only while that tab is open. Use it to look around. For notes you want to keep, get the full app from NoteCraft’s GitHub page.",
+      "The Agent-Native version runs in a tab, and your edits last only while that tab is open. For notes you want to keep, get the full app from NoteCraft’s GitHub page.",
       "NoteCraft in Apps & Mods",
       "https://www.agent-native.com/apps/store/notecraft/",
     ],

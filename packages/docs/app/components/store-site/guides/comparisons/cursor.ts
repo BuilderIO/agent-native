@@ -329,7 +329,7 @@ export const cursor: GuideData = {
         id: "models",
         name: "Choice of AI models",
         values: ["verified", "verified", "verified"],
-        note: "Cursor Plus offers a choice of Cursor’s own models. On new individual plans, other providers in Cursor’s agent require Premium at $30 a month plus usage. For suggestions in Cursor and VS Code (OSS), the free Twinny extension supports Mistral, DeepSeek and OpenRouter. Zed also supports multiple providers. Providers may charge for use.",
+        note: "Cursor Plus offers a choice of Grok Build’s own models. On new individual plans, other providers in Cursor’s agent require Premium at $30 a month plus usage. For suggestions in Cursor and VS Code (OSS), the free Twinny extension supports Mistral, DeepSeek and OpenRouter. Zed also supports multiple providers. Providers may charge for use.",
         sources: [
           "https://docs.grok.com/build/agents-window/models-and-pricing",
           "https://docs.twinny.dev/providers/hosted-apis/",

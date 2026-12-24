@@ -4176,7 +4176,7 @@ const koKR = {
       "디자인을 스케치하고, 사진을 편집하고, 코드를 작성하거나 웹을 탐색하세요.",
     subscriptionTitle: "기존 구독을 그대로 사용하세요",
     subscriptionBody:
-      "ChatGPT 구독으로 Codex를, Claude 구독으로 Claude Code를 사용할 수 있습니다. Agent-Native는 Antigravity, Muse Code, Cursor, OpenCode 등도 지원합니다.",
+      "ChatGPT 구독으로 Codex를, Claude 구독으로 Claude Code를 사용할 수 있습니다. Agent-Native는 Antigravity, Muse Code, Grok Build, OpenCode 등도 지원합니다.",
     changeTitle: "에이전트에게 변경을 요청하세요",
     changeBody:
       "원하는 내용을 일상적인 말로 설명하세요. 에이전트가 앱에서 바로 변경합니다.",

@@ -4013,7 +4013,7 @@ const messages = {
     appsBody: "繪製設計草圖、編輯相片、撰寫程式碼或瀏覽網頁。",
     subscriptionTitle: "使用你現有的訂閱",
     subscriptionBody:
-      "透過 ChatGPT 訂閱使用 Codex，或透過 Claude 訂閱使用 Claude Code。Agent-Native 也支援 Antigravity、Muse Code、Cursor、OpenCode 等。",
+      "透過 ChatGPT 訂閱使用 Codex，或透過 Claude 訂閱使用 Claude Code。Agent-Native 也支援 Antigravity、Muse Code、Grok Build、OpenCode 等。",
     changeTitle: "請代理幫你修改",
     changeBody: "用自己的話描述需求，代理就會直接在應用程式中完成修改。",
     changeVideo: "代理依照對話請求修改 {{app}}",

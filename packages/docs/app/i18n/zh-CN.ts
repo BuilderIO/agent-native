@@ -3999,7 +3999,7 @@ const zhCN = {
     appsBody: "绘制设计草图、编辑照片、编写代码或浏览网页。",
     subscriptionTitle: "使用你已有的订阅",
     subscriptionBody:
-      "用 ChatGPT 订阅使用 Codex，或用 Claude 订阅使用 Claude Code。Agent-Native 还支持 Antigravity、Muse Code、Cursor、OpenCode 等。",
+      "用 ChatGPT 订阅使用 Codex，或用 Claude 订阅使用 Claude Code。Agent-Native 还支持 Antigravity、Muse Code、Grok Build、OpenCode 等。",
     changeTitle: "让智能体帮你修改",
     changeBody: "用自己的话描述需求，智能体就会直接在应用中完成修改。",
     changeVideo: "智能体根据对话请求修改 {{app}}",

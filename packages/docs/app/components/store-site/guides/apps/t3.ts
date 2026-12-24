@@ -280,9 +280,9 @@ export const t3: AppGuide = {
     ],
     [
       "Is Conductor shutting down?",
-      "**No.** When it joined Meta in November 2026, it said its cloud service would close. It has since taken that back, and says it will keep developing Conductor.",
-      "Conductor’s announcement",
-      "https://www.conductor.build/announcement",
+      "**No.** In November 2026 it said it was joining Meta and would close its cloud service. On November 13 it announced that “Conductor isn’t shutting down”. An older page on its site still says the cloud service will close.",
+      "Conductor’s changelog",
+      "https://www.conductor.build/changelog/0.94.2-conductor-is-back",
     ],
     [
       "Does my code go to T3 Code’s servers?",
