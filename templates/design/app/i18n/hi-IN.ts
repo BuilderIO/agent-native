@@ -1124,6 +1124,7 @@ export default {
   },
   designEditor: {
     outOfDate: "पुराना",
+    reload: "पुनः लोड करें",
     standaloneHtmlDescription:
       "एक HTML फ़ाइल; बाहरी संसाधनों के लिए कनेक्शन की आवश्यकता हो सकती है।",
     livePreview: {
@@ -2272,6 +2273,10 @@ export default {
       "agent-structural-edit": "संरचना मूव के लिए एजेंट चाहिए",
     },
     toasts: {
+      reloadNeedsManualMerge:
+        "पुनः लोड नहीं हो सकता: नए बदलाव में तत्व जुड़ते या हटते हैं, इसलिए आपके संपादन जैसे हैं वैसे रहेंगे।",
+      reloadReplacedAgentChanges:
+        "आपके संपादन ने एजेंट के बदलाव को बदल दिया: {{elements}}",
       codingHandoffError: "कोडिंग हैंडऑफ़ नहीं बनाया जा सका",
       unknownCollaborator: "सहयोगी",
       supersededVisualEditSuggestion:

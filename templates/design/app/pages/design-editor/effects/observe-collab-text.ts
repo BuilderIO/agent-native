@@ -16,6 +16,10 @@ import type {
 import { previewContentReplaceNeedsRenderFallback } from "@/pages/design-editor/editor-state";
 import type { ContentHistoryChange } from "@/pages/design-editor/history";
 
+import {
+  mergeLocalEditOverNewerFrame,
+  type OutOfDateMerge,
+} from "../out-of-date-merge";
 import { prepareCanonicalSourceContent } from "../source-publication";
 
 export interface ObserveCollabTextArgs {
@@ -181,4 +185,61 @@ export function runObserveCollabText({
   return () => {
     ytext.unobserve(handler);
   };
+}
+
+export interface ReloadOutOfDateCollabTextArgs {
+  activeFileId: string | null;
+  latestActiveContentRef: RefObject<string | null>;
+  lastLocalContentRef: RefObject<string | null>;
+  pendingLocalFileContentsRef: RefObject<Map<string, PendingLocalFileContent>>;
+  replacePreviewContent: ObserveCollabTextArgs["replacePreviewContent"];
+  setCollabContent: Dispatch<SetStateAction<string | null>>;
+  setCollabContentFileId: Dispatch<SetStateAction<string | null>>;
+  setOutOfDateFileId: Dispatch<SetStateAction<string | null>>;
+  setContentRenderRevision: Dispatch<SetStateAction<number>>;
+  ydoc: Y.Doc | null;
+}
+
+// Keeps the local edit on top of the newer agent frame. ytext stays on the
+// newer frame so the observer still sees the local edit as pending.
+export function reloadOutOfDateCollabText({
+  activeFileId,
+  latestActiveContentRef,
+  lastLocalContentRef,
+  pendingLocalFileContentsRef,
+  replacePreviewContent,
+  setCollabContent,
+  setCollabContentFileId,
+  setOutOfDateFileId,
+  setContentRenderRevision,
+  ydoc,
+}: ReloadOutOfDateCollabTextArgs): OutOfDateMerge | null {
+  if (!ydoc || !activeFileId) return null;
+  const pending = pendingLocalFileContentsRef.current.get(activeFileId);
+  if (!pending || pending.baseContent === undefined) return null;
+  const newer = ydoc.getText("content").toJSON();
+  const merged = mergeLocalEditOverNewerFrame({
+    base: pending.baseContent,
+    local: pending.content,
+    newer,
+  });
+  if (!merged) return null;
+  pendingLocalFileContentsRef.current.set(activeFileId, {
+    ...pending,
+    content: merged.content,
+    baseContent: newer,
+  });
+  setCollabContent(merged.content);
+  setCollabContentFileId(activeFileId);
+  setOutOfDateFileId((current) => (current === activeFileId ? null : current));
+  lastLocalContentRef.current = merged.content;
+  latestActiveContentRef.current = merged.content;
+  if (
+    previewContentReplaceNeedsRenderFallback(
+      replacePreviewContent(merged.content, null, { forceFullDocument: true }),
+    )
+  ) {
+    setContentRenderRevision((revision) => revision + 1);
+  }
+  return merged;
 }

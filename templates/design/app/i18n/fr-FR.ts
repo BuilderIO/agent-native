@@ -1144,6 +1144,7 @@ export default {
   },
   designEditor: {
     outOfDate: "Périmé",
+    reload: "Recharger",
     standaloneHtmlDescription:
       "Un fichier HTML ; les ressources externes peuvent nécessiter une connexion.",
     livePreview: {
@@ -2339,6 +2340,10 @@ export default {
       "agent-structural-edit": "Agent requis pour déplacer la structure",
     },
     toasts: {
+      reloadNeedsManualMerge:
+        "Impossible de recharger : la modification plus récente ajoute ou supprime des éléments, vos modifications restent donc en place.",
+      reloadReplacedAgentChanges:
+        "Votre modification a remplacé la modification de l'agent sur : {{elements}}",
       codingHandoffError: "Impossible de créer le transfert de code",
       unknownCollaborator: "un collaborateur",
       supersededVisualEditSuggestion:

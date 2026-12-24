@@ -1128,6 +1128,7 @@ export default {
   },
   designEditor: {
     outOfDate: "قديم",
+    reload: "إعادة التحميل",
     standaloneHtmlDescription:
       "ملف HTML واحد؛ قد تتطلب الموارد الخارجية اتصالاً بالإنترنت.",
     livePreview: {
@@ -2305,6 +2306,9 @@ export default {
       "agent-structural-edit": "يلزم الوكيل لتحريك البنية",
     },
     toasts: {
+      reloadNeedsManualMerge:
+        "تعذّر إعادة التحميل: التغيير الأحدث يضيف عناصر أو يحذفها، لذا تبقى تعديلاتك كما هي.",
+      reloadReplacedAgentChanges: "استبدل تعديلك تغيير الوكيل في: {{elements}}",
       codingHandoffError: "تعذر إنشاء تسليم الترميز",
       unknownCollaborator: "متعاون",
       supersededVisualEditSuggestion:

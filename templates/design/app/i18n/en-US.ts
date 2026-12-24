@@ -1057,6 +1057,7 @@ export default {
   },
   designEditor: {
     outOfDate: "Out of date",
+    reload: "Reload",
     standaloneHtmlDescription:
       "One HTML file; external assets may require a connection.",
     livePreview: {
@@ -2226,6 +2227,10 @@ export default {
       "agent-structural-edit": "Agent needed for structural move",
     },
     toasts: {
+      reloadNeedsManualMerge:
+        "Can't reload: the newer change adds or removes elements, so your edits stay as they are.",
+      reloadReplacedAgentChanges:
+        "Your edit replaced the agent's change to: {{elements}}",
       codingHandoffError: "Could not create agent handoff",
       unknownCollaborator: "a collaborator",
       supersededVisualEditSuggestion:

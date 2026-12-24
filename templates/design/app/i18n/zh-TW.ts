@@ -1291,6 +1291,7 @@ export default {
   },
   designEditor: {
     outOfDate: "已過時",
+    reload: "重新載入",
     standaloneHtmlDescription: "一個 HTML 檔案；外部資源可能需要網路連線。",
     livePreview: {
       share: "分享即時預覽",
@@ -2227,6 +2228,10 @@ export default {
       "agent-structural-edit": "結構移動需要代理",
     },
     toasts: {
+      reloadNeedsManualMerge:
+        "無法重新載入：較新的變更新增或刪除了元素，因此你的編輯保持不變。",
+      reloadReplacedAgentChanges:
+        "你的編輯取代了代理程式在以下元素上的變更：{{elements}}",
       screenSourceUpdated: "已更新頁面來源",
       screenSourceUpdateFailed: "無法更新頁面來源",
       componentCreated: "元件已建立",

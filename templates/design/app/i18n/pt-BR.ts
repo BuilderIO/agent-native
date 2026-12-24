@@ -1138,6 +1138,7 @@ export default {
   },
   designEditor: {
     outOfDate: "Desatualizado",
+    reload: "Recarregar",
     standaloneHtmlDescription:
       "Um arquivo HTML; recursos externos podem exigir conexão.",
     livePreview: {
@@ -2322,6 +2323,10 @@ export default {
       "agent-structural-edit": "Agente necessário para mover estrutura",
     },
     toasts: {
+      reloadNeedsManualMerge:
+        "Não é possível recarregar: a mudança mais recente adiciona ou remove elementos, então suas edições continuam como estão.",
+      reloadReplacedAgentChanges:
+        "Sua edição substituiu a mudança do agente em: {{elements}}",
       codingHandoffError: "Não foi possível criar o handoff de código",
       unknownCollaborator: "um colaborador",
       supersededVisualEditSuggestion:

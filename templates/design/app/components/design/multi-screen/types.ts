@@ -198,6 +198,7 @@ export interface MultiScreenCanvasProps {
   onReviewPendingScreen?: (screenId: string) => void;
   appFrameLabels?: Record<string, AppFrameLabel>;
   outOfDateScreenId?: string | null;
+  onReloadOutOfDateScreen?: () => void;
   liveBuilding?: boolean;
   liveFrameId?: string | null;
   onEditLiveFrame?: () => void;

@@ -185,6 +185,7 @@ export function renderOverviewCanvas({
     overviewRecentEditsForOverlays,
     resolveOverviewRecentEditRect,
     outOfDateFileId,
+    reloadOutOfDateFrame,
   } = editorLiveEditsAndPresence;
   const {
     handleOverviewPrimitiveReparent,
@@ -340,6 +341,7 @@ export function renderOverviewCanvas({
           appFramePreview,
         )}
         outOfDateScreenId={outOfDateFileId}
+        onReloadOutOfDateScreen={reloadOutOfDateFrame}
         liveBuilding={editorModes.liveBuilding}
         liveFrameId={editorModes.appScreenId}
         onEditLiveFrame={editorModes.editLiveFrame}

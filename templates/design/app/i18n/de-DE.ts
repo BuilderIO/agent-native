@@ -1144,6 +1144,7 @@ export default {
   },
   designEditor: {
     outOfDate: "Veraltet",
+    reload: "Neu laden",
     standaloneHtmlDescription:
       "Eine HTML-Datei; externe Ressourcen benötigen möglicherweise eine Verbindung.",
     livePreview: {
@@ -2335,6 +2336,10 @@ export default {
       "agent-structural-edit": "Agent für Strukturbewegung nötig",
     },
     toasts: {
+      reloadNeedsManualMerge:
+        "Neu laden nicht möglich: Die neuere Änderung fügt Elemente hinzu oder entfernt sie, daher bleiben deine Bearbeitungen unverändert.",
+      reloadReplacedAgentChanges:
+        "Deine Bearbeitung hat die Änderung des Agenten ersetzt bei: {{elements}}",
       codingHandoffError: "Code-Übergabe konnte nicht erstellt werden",
       unknownCollaborator: "Mitwirkende Person",
       supersededVisualEditSuggestion:

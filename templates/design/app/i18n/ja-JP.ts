@@ -1133,6 +1133,7 @@ export default {
   },
   designEditor: {
     outOfDate: "古い版",
+    reload: "再読み込み",
     standaloneHtmlDescription:
       "HTML ファイル1つ。外部リソースには接続が必要な場合があります。",
     livePreview: {
@@ -2307,6 +2308,10 @@ export default {
       "agent-structural-edit": "構造移動にはエージェントが必要",
     },
     toasts: {
+      reloadNeedsManualMerge:
+        "再読み込みできません: 新しい変更で要素が追加または削除されているため、編集内容はそのまま残ります。",
+      reloadReplacedAgentChanges:
+        "あなたの編集が、エージェントの変更を置き換えました: {{elements}}",
       codingHandoffError: "コーディング引き継ぎを作成できませんでした",
       unknownCollaborator: "共同編集者",
       supersededVisualEditSuggestion:
