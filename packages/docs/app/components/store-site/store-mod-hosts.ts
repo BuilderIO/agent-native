@@ -28,9 +28,13 @@ export function publicHost(id: string): HostApp | undefined {
   return [...storeApps, ...unlistedHosts].find((app) => app.id === id);
 }
 
+/** Whether a mod installs by command, also while its command isn't offered. */
+export const isCommandMod = (mod: { id: string }) =>
+  commandMods.includes(mod.id);
+
 /** The terminal command for a mod that Desktop can't install. */
 export function installCommand(mod: { id: string; app: string }) {
-  return commandMods.includes(mod.id) && isReleased(mod.id)
+  return isCommandMod(mod) && isReleased(mod.id)
     ? `npx an-mod@latest ${mod.app} ${mod.id}`
     : undefined;
 }

@@ -18,7 +18,7 @@ import {
   modDetail,
 } from "./store-mod-details";
 import { modExample } from "./store-mod-examples";
-import { installCommand } from "./store-mod-hosts";
+import { installCommand, isCommandMod } from "./store-mod-hosts";
 import {
   ModHost,
   ModPromoGrid,
@@ -61,7 +61,7 @@ function missingFiles(images: string[]) {
   );
 }
 
-it.each(mods.filter((mod) => hasModDetail(mod) && !installCommand(mod)))(
+it.each(mods.filter((mod) => hasModDetail(mod) && !isCommandMod(mod)))(
   "links $id to its host and exact Desktop entry",
   (mod) => {
     const { container } = render(

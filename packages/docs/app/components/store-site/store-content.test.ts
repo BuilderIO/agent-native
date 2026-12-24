@@ -19,7 +19,7 @@ import {
   relatedApps,
 } from "./store-content";
 import { readStoreDestination, storeDestination } from "./store-destination";
-import { hostApp, installCommand } from "./store-mod-hosts";
+import { hostApp, installCommand, isCommandMod } from "./store-mod-hosts";
 import {
   featuredMods,
   illustratedMods,
@@ -201,8 +201,8 @@ it("ships every advertised screenshot and unique mod destination", () => {
   // oracle-change: Desktop still promotes mods for existing Mailspring installations.
   const targets = new Set([...storeApps.map((app) => app.id), "mailspring"]);
   // oracle-change: a mod installed by command can change an app without a listing.
-  const byCommand = mods.filter((mod) => installCommand(mod));
-  const inDesktop = mods.filter((mod) => !installCommand(mod));
+  const byCommand = mods.filter(isCommandMod);
+  const inDesktop = mods.filter((mod) => !isCommandMod(mod));
   expect(byCommand).not.toHaveLength(0);
   expect(inDesktop).not.toHaveLength(0);
   for (const mod of byCommand) expect(hostApp(mod.app)).toBeTruthy();
