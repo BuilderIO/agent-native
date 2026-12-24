@@ -1981,6 +1981,11 @@ export async function previewRestoreDesignVersion(args: {
       tweakSelectionsRevision,
       boardFileId,
       boardFileMigrationId,
+      lastPrompt,
+      generatedAt,
+      fileCount,
+      breakpointSetUpdatedAt,
+      updatedAt,
       ...rest
     } = JSON.parse(parseDesignData(args.designId, serialized));
     return {

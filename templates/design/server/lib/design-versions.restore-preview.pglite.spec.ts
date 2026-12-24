@@ -116,6 +116,11 @@ it("reports a moved frame as a canvas change, not a settings change", async () =
           ),
           visualEditBoard: true,
           tweakSourceBaseline: { accent: "#fff" },
+          lastPrompt: "add a hero",
+          generatedAt: "2026-01-01T00:00:00.000Z",
+          fileCount: 2,
+          breakpointSetUpdatedAt: "2026-01-01T00:00:00.000Z",
+          updatedAt: "2026-01-01T00:00:00.000Z",
         }),
       })
       .where(eq(schema.designs.id, "design-moved"));
