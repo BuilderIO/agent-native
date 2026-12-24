@@ -383,6 +383,22 @@ function makeTabs(
       act(() => {
         editors[index]!.commands.deleteRange({ from, to });
       }),
+    /** Rewrites the paragraph reading `from`, or deletes it. */
+    rewrite: (index: number, from: string, to: string | null) =>
+      act(() => {
+        const editor = editors[index];
+        if (!editor) throw new Error("That tab has no editor.");
+        editor.state.doc.forEach((node, at) => {
+          if (node.textContent !== from) return;
+          if (to === null)
+            editor.commands.deleteRange({ from: at, to: at + node.nodeSize });
+          else
+            editor.commands.insertContentAt(
+              { from: at + 1, to: at + node.nodeSize - 1 },
+              to,
+            );
+        });
+      }),
     rebaseWithoutRevision: () => {
       rebaseWithoutRevision = true;
     },
@@ -929,6 +945,81 @@ describe("useCollabReconcile — snapshot adoption", () => {
         tabs.dispose();
       }
     });
+
+    // The save was written before the agent's change arrived, so its text alone
+    // can't tell what was done to that change since.
+    it.each([
+      [
+        "an agent's change it changed back",
+        (body: string) => body.replace("Bravo paragraph.", "Bravo changed."),
+        ["Bravo changed.", "Bravo paragraph."] as const,
+      ],
+      [
+        "a paragraph an agent added and it deleted",
+        (body: string) =>
+          body.replace("Bravo paragraph.", "Bravo paragraph.\n\nAgent."),
+        ["Agent.", null] as const,
+      ],
+    ])(
+      "keeps %s while its save was out",
+      async (_what, byAgent, [from, to]) => {
+        vi.useFakeTimers();
+        const tabs = makeTabs(1, {
+          visible: true,
+          adoption: "server",
+          seed: SEED,
+        });
+        tabs.registerTyping();
+        try {
+          tabs.setOptions({
+            isEditorFocused: () => false,
+            serverHoldsLiveChanges: holds,
+          });
+          tabs.render({ ...FIRST, value: SEED });
+          await act(async () => vi.advanceTimersByTimeAsync(30));
+          tabs.type(0, " WORD", 17);
+          const changed = {
+            value: byAgent(SEED),
+            revision: "revision-2",
+            updatedAt: "2024-01-01T00:00:02.000Z",
+          };
+          tabs.saveRevision(changed.revision);
+          tabs.render(changed);
+          for (let turn = 0; turn < 4; turn += 1) {
+            await act(async () => vi.advanceTimersByTimeAsync(1000));
+            tabs.settleAdoptions();
+          }
+          expect(tabs.markdown()).toEqual([byAgent(WORD)]);
+
+          const expected = typed(WORD);
+          tabs.rewrite(0, "Charlie paragraph.", "Charlie paragraph. more");
+          tabs.rewrite(0, from, to);
+          expect(tabs.markdown()).toEqual([expected]);
+
+          const answer = {
+            value: byAgent(WORD),
+            revision: "revision-3",
+            updatedAt: "2024-01-01T00:00:03.000Z",
+          };
+          tabs.setTabOptions(0, {
+            mergedLocalSave: {
+              sent: WORD,
+              value: answer.value,
+              revision: answer.revision,
+            },
+          });
+          tabs.saveRevision(answer.revision);
+          tabs.render(answer);
+          for (let turn = 0; turn < 8; turn += 1) {
+            await act(async () => vi.advanceTimersByTimeAsync(1000));
+            tabs.settleAdoptions();
+          }
+          expect(tabs.markdown()).toEqual([expected]);
+        } finally {
+          tabs.dispose();
+        }
+      },
+    );
 
     it("takes in sent text the tab never showed, which nobody deleted", async () => {
       const { tabs } = await deleteWhileSaving(false);

@@ -769,7 +769,11 @@ export function useCollabReconcile({
     // missing now was deleted since (`deletedSince`), here or by a
     // collaborator. A sent body can also hold another writer's text that this
     // editor never showed, and nobody deleted that.
-    const answeredSave = (): { sent: string; deletedSince: boolean } | null => {
+    const answeredSave = (): {
+      sent: string;
+      writtenOn: string;
+      deletedSince: boolean;
+    } | null => {
       const base = authoritativeBaseRef.current;
       const save = mergedLocalSaveRef.current;
       const { serverHoldsLiveChanges: holds, getMarkdown: read } =
@@ -785,9 +789,9 @@ export function useCollabReconcile({
       const writtenOn = emittedOnRef.current.get(save.sent) ?? base.value;
       if (!holds(writtenOn, value, save.sent)) return null;
       if (holds(writtenOn, read(editor), save.sent))
-        return { sent: save.sent, deletedSince: false };
+        return { sent: save.sent, writtenOn, deletedSince: false };
       return recentEmittedRef.current.includes(save.sent)
-        ? { sent: save.sent, deletedSince: true }
+        ? { sent: save.sent, writtenOn, deletedSince: true }
         : null;
     };
     const apply = (deferred = false) => {
@@ -1442,6 +1446,26 @@ export function useCollabReconcile({
           let answered = answeredSave();
           let planBase = answered?.sent ?? authoritativeBase.value;
           let baseDoc = parse?.(editor, planBase) ?? null;
+          // This editor took in a newer body while the save was out. What that
+          // body brought was on screen too, so an edit made to it since is as
+          // new as one made to the sent text: the base holds both.
+          if (answered && answered.writtenOn !== authoritativeBase.value) {
+            const writtenOnDoc = parse?.(editor, answered.writtenOn) ?? null;
+            const takenInDoc = parse?.(editor, authoritativeBase.value) ?? null;
+            const plan =
+              baseDoc && writtenOnDoc && takenInDoc
+                ? planDocReconcile(baseDoc, writtenOnDoc, takenInDoc, {
+                    overlapPolicy,
+                  })
+                : null;
+            planBase = authoritativeBase.value;
+            if (plan?.status === "applied" && plan.setAside === 0) {
+              baseDoc = plan.mergedDoc;
+            } else if (plan?.status !== "noop" || plan.setAside > 0) {
+              answered = null;
+              baseDoc = takenInDoc;
+            }
+          }
           // Where another writer's change touches what was deleted, keeping
           // the deletion would set that change aside. Taking it in comes
           // first, and the deleted text returns with it.
