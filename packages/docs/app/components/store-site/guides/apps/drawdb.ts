@@ -45,7 +45,7 @@ export const drawdb: AppGuide = {
   compatibility: {
     heading:
       "Can you edit a diagram in drawDB and take it back to dbdiagram.io?",
-    body: "**Keep a copy of your original DBML.** We tried to rename a column in 12 diagrams, and none came back complete. Four didn’t open in the drawDB edition Get installs. drawDB couldn’t reopen its own copy of two more. The other six lost a setting that starts some text fields empty. We made the files from our own apps’ database designs. drawDB’s DBML export code includes notes attached to tables and columns in the DBML file, while leaving out areas and sticky notes, so save a drawDB project file to keep those too.",
+    body: "**Keep a copy of your original DBML.** In a test with 24 published designs, dbdiagram.io left out 8 and imported 16. drawDB couldn’t open 10 of those 16. Of the 6 exports it made after a column rename, 3 wouldn’t reopen in drawDB or dbdiagram.io, and 1 came back without its named composite key definitions. Only 2 of the 16 came back complete. In one returned export, an index still pointed at the column’s old name after the rename. Separately, with diagrams from our own apps, we tried to rename a column in 12 diagrams and none came back complete: 4 didn’t open in the drawDB edition Get installs, drawDB couldn’t reopen its own copy of 2 more, and the other 6 lost a setting that starts some text fields empty. drawDB’s DBML export code includes notes attached to tables and columns in the DBML file, while leaving out areas and sticky notes, so save a drawDB project file to keep those too.",
     evidence: {
       label: "What drawDB writes to a DBML file",
       href: "https://github.com/drawdb-io/drawdb/blob/main/src/utils/exportAs/dbml.js",
@@ -61,6 +61,9 @@ export const drawdb: AppGuide = {
     ],
     [
       "We used a script to turn the database designs from 12 of our apps into SQL. We imported each SQL file into dbdiagram.io and saved the DBML text from its editor, because its Export menu doesn’t offer DBML. We checked whether we could import the DBML into drawDB, rename a column, export the DBML and reopen it in both editors without losing anything else in the database structure. We report the count without a letter because these files came from our script.",
+    ],
+    [
+      "In a separate test, we took 24 published DBML designs through dbdiagram.io and drawDB in the same way: import, rename one column, export DBML, and reopen the export in both editors. Only 2 of the 16 designs dbdiagram.io imported came back complete. We report that count without a letter too, and we don’t add it to the 12-file count above.",
     ],
     [
       "drawDB’s Features grade went from a B to a C because we now give half a point for features its maker sells in paid plans. The free version didn’t change. We count dbdiagram.io’s paid features the same way.",
