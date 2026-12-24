@@ -111,6 +111,10 @@
   "CADCraft": {
     "source": "https://github.com/storytold/cadcraft/releases",
     "first": "2026-10-08",
+    "updates": [
+      "2026-10-10",
+      "2026-12-17"
+    ],
     "counted": 1,
     "released": 1
   },
@@ -143,12 +147,20 @@
   "Compositor": {
     "source": "https://github.com/robbietilton/Compositor/releases",
     "first": "2026-09-16",
+    "updates": [
+      "2026-09-17",
+      "2026-12-23"
+    ],
     "counted": 2,
     "released": 2
   },
   "Concat": {
     "source": "https://github.com/jub0t/Concat/releases",
     "first": "2026-08-27",
+    "updates": [
+      "2026-09-15",
+      "2026-12-09"
+    ],
     "counted": 3,
     "released": 3
   },
@@ -191,12 +203,20 @@
   "DeckCraft": {
     "source": "https://github.com/storytold/deckcraft/releases",
     "first": "2026-10-08",
+    "updates": [
+      "2026-10-10",
+      "2026-11-28"
+    ],
     "counted": 1,
     "released": 1
   },
   "DesignCraft": {
     "source": "https://github.com/storytold/designcraft/releases",
     "first": "2026-10-02",
+    "updates": [
+      "2026-10-03",
+      "2026-12-20"
+    ],
     "counted": 1,
     "released": 1
   },
@@ -216,6 +236,10 @@
   "EffectCraft": {
     "source": "https://github.com/storytold/effectcraft/releases",
     "first": "2026-10-02",
+    "updates": [
+      "2026-10-03",
+      "2026-12-20"
+    ],
     "counted": 1,
     "released": 1
   },
@@ -228,6 +252,10 @@
   "FigCraft": {
     "source": "https://github.com/storytold/figcraft/releases",
     "first": "2026-10-10",
+    "updates": [
+      "2026-10-11",
+      "2026-12-16"
+    ],
     "counted": 1,
     "released": 1
   },
@@ -239,6 +267,10 @@
   "FilmCraft": {
     "source": "https://github.com/storytold/filmcraft/releases",
     "first": "2026-10-02",
+    "updates": [
+      "2026-10-03",
+      "2026-12-07"
+    ],
     "counted": 1,
     "released": 1
   },
@@ -262,12 +294,20 @@
   "GenOffice Docs": {
     "source": "https://github.com/genspark-ai/genoffice/releases",
     "first": "2026-08-02",
+    "updates": [
+      "2026-08-04",
+      "2026-12-24"
+    ],
     "counted": 3,
     "released": 3
   },
   "GenOffice Sheets": {
     "source": "https://github.com/genspark-ai/genoffice/releases",
     "first": "2026-08-02",
+    "updates": [
+      "2026-08-04",
+      "2026-12-24"
+    ],
     "counted": 3,
     "released": 3
   },
@@ -320,6 +360,10 @@
   "GridCraft": {
     "source": "https://github.com/storytold/gridcraft/releases",
     "first": "2026-10-08",
+    "updates": [
+      "2026-10-10",
+      "2026-11-29"
+    ],
     "counted": 1,
     "released": 1
   },
@@ -364,6 +408,10 @@
   "LightCraft": {
     "source": "https://github.com/storytold/lightcraft/releases",
     "first": "2026-10-02",
+    "updates": [
+      "2026-10-03",
+      "2026-12-13"
+    ],
     "counted": 1,
     "released": 1
   },
@@ -381,6 +429,10 @@
   "MailCraft": {
     "source": "https://github.com/UCSLabs/mailcraft/releases",
     "first": "2026-10-12",
+    "updates": [
+      "2026-10-13",
+      "2026-12-23"
+    ],
     "counted": 1,
     "released": 1
   },
@@ -462,6 +514,10 @@
   "NoteCraft": {
     "source": "https://github.com/AlienTechSoftware/notecraft/releases",
     "first": "2026-10-23",
+    "updates": [
+      "2026-10-24",
+      "2026-12-22"
+    ],
     "counted": 1,
     "released": 1
   },
@@ -516,12 +572,20 @@
   "PdfCraft": {
     "source": "https://github.com/storytold/pdfcraft/releases",
     "first": "2026-10-02",
+    "updates": [
+      "2026-10-03",
+      "2026-12-02"
+    ],
     "counted": 1,
     "released": 1
   },
   "PhotoCraft": {
     "source": "https://github.com/storytold/photocraft/releases",
     "first": "2026-10-02",
+    "updates": [
+      "2026-10-03",
+      "2026-12-10"
+    ],
     "counted": 1,
     "released": 1
   },
@@ -578,6 +642,10 @@
   "SolidCraft": {
     "source": "https://github.com/tangency-labs/solidcraft/releases",
     "first": "2026-10-09",
+    "updates": [
+      "2026-10-10",
+      "2026-12-24"
+    ],
     "counted": 1,
     "released": 1
   },
@@ -590,6 +658,10 @@
   "SoundCraft": {
     "source": "https://github.com/storytold/soundcraft/releases",
     "first": "2026-10-08",
+    "updates": [
+      "2026-10-10",
+      "2026-11-29"
+    ],
     "counted": 1,
     "released": 1
   },
@@ -648,6 +720,10 @@
   "TextureCraft": {
     "source": "https://github.com/storytold/texturecraft/releases",
     "first": "2026-10-24",
+    "updates": [
+      "2026-11-01",
+      "2026-12-18"
+    ],
     "counted": 1,
     "released": 1
   },
@@ -682,6 +758,10 @@
   "VectorCraft": {
     "source": "https://github.com/storytold/vectorcraft/releases",
     "first": "2026-10-02",
+    "updates": [
+      "2026-10-03",
+      "2026-12-21"
+    ],
     "counted": 1,
     "released": 1
   },
@@ -708,6 +788,10 @@
   "WordCraft": {
     "source": "https://github.com/storytold/wordcraft/releases",
     "first": "2026-10-07",
+    "updates": [
+      "2026-10-08",
+      "2026-12-23"
+    ],
     "counted": 1,
     "released": 1
   },

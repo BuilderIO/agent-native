@@ -44,7 +44,9 @@ const copy = {
   noReleases: "We haven’t found a public release history for {{app}}.",
   tooFewMonths: "We couldn’t check every month of {{app}}’s release history.",
   noVersions: "We found no dated release notes for {{app}}.",
-  noMonth: "{{app}} has fewer than six full months of releases to check.",
+  noMonth: "{{app}} has no full month of releases to check yet.",
+  fewUpdates:
+    "{{app}} is new, and we haven’t confirmed two updates at least two weeks apart.",
   changes:
     "Changes to its public code each month, {{period}}, automated ones included. ",
   scale: "All line charts use the same scale. ",
@@ -310,6 +312,7 @@ function DevelopmentPanel({
 }) {
   const item = development(product.name) ?? development(product.listed);
   if (!item) return <p className={line}>{about(copy.noReleases, product)}</p>;
+  const since = newSince(item);
   const charted = hasChanges(item) ? item : undefined;
   const charts = products
     .flatMap(
@@ -322,6 +325,9 @@ function DevelopmentPanel({
         {product.cells.at(4)?.reason?.sentence ??
           about(releaseLine(item), product)}
       </p>
+      {item.score !== null && since && (
+        <p className={line + " mt-1.5"}>{since}</p>
+      )}
       {charted && (
         <>
           <div className="mt-3">
@@ -365,7 +371,8 @@ function releaseLine(item: ProductDevelopment) {
   if (item.score !== null) return copy.releases + releaseSummary(item);
   if (item.status === "No dated releases") return copy.noVersions;
   if (!item.releases) return copy.noReleases;
-  return item.status === "New" ? copy.noMonth : copy.tooFewMonths;
+  if (item.status !== "New") return copy.tooFewMonths;
+  return item.releases.counted ? copy.fewUpdates : copy.noMonth;
 }
 
 /** Medians for the tasks this app and the original both ran. */
