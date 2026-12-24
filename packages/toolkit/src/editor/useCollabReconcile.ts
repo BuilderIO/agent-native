@@ -760,6 +760,32 @@ export function useCollabReconcile({
         lastAppliedSerializedRef.current = markdown;
       }
     };
+    // The text this editor sent, when this snapshot is the server's merged
+    // answer to it and the live doc accounts for all of it: either it still
+    // holds the text, or this editor showed exactly that text, so whatever is
+    // missing now was deleted since (`deletedSince`), here or by a
+    // collaborator. A sent body can also hold another writer's text that this
+    // editor never showed, and nobody deleted that.
+    const answeredSave = (): { sent: string; deletedSince: boolean } | null => {
+      const base = authoritativeBaseRef.current;
+      const save = mergedLocalSaveRef.current;
+      const { serverHoldsLiveChanges: holds, getMarkdown: read } =
+        reconcileCallbacksRef.current;
+      if (
+        !base ||
+        !holds ||
+        !save ||
+        save.revision !== contentRevision ||
+        save.value !== value ||
+        !holds(base.value, value, save.sent)
+      )
+        return null;
+      if (holds(base.value, read(editor), save.sent))
+        return { sent: save.sent, deletedSince: false };
+      return recentEmittedRef.current.includes(save.sent)
+        ? { sent: save.sent, deletedSince: true }
+        : null;
+    };
     const apply = (deferred = false) => {
       if (cancelled || editor.isDestroyed) return;
       const callbacks = reconcileCallbacksRef.current;
@@ -1020,7 +1046,13 @@ export function useCollabReconcile({
           !contentUpdatedAt ||
           contentUpdatedAt > lastAppliedUpdatedAtRef.current);
 
-      if (collab && !isLeadClient) {
+      // Only the editor that sent the text can tell that it was deleted since.
+      // Any other would take it for new and put it back, so this one doesn't
+      // leave the snapshot to the lead or wait for its peers to settle.
+      const deletedSinceSave =
+        !!requestSnapshotAdoption && !!answeredSave()?.deletedSince;
+
+      if (collab && !isLeadClient && !deletedSinceSave) {
         peerWait.deadline = null;
         if (!externalNewer) {
           peerWait.leadDeadline = null;
@@ -1126,6 +1158,7 @@ export function useCollabReconcile({
         collab &&
         externalNewer &&
         !deferred &&
+        !deletedSinceSave &&
         peerCountRef.current > 0 &&
         !(
           authoritativeBaseRef.current !== null &&
@@ -1401,23 +1434,30 @@ export function useCollabReconcile({
           authoritativeBase &&
           authoritativeBase.revision !== contentRevision
         ) {
-          const mergedSave = mergedLocalSaveRef.current;
-          const holdsChanges = scheduledCallbacks.serverHoldsLiveChanges;
-          const planBase =
-            holdsChanges &&
-            mergedSave &&
-            mergedSave.revision === contentRevision &&
-            mergedSave.value === value &&
-            holdsChanges(authoritativeBase.value, value, mergedSave.sent) &&
-            holdsChanges(
-              authoritativeBase.value,
-              scheduledCallbacks.getMarkdown(editor),
-              mergedSave.sent,
-            )
-              ? mergedSave.sent
-              : authoritativeBase.value;
-          const baseDoc = parse?.(editor, planBase) ?? null;
           const serverDoc = parse?.(editor, value) ?? null;
+          let answered = answeredSave();
+          let planBase = answered?.sent ?? authoritativeBase.value;
+          let baseDoc = parse?.(editor, planBase) ?? null;
+          // Where another writer's change touches what was deleted, keeping
+          // the deletion would set that change aside. Taking it in comes
+          // first, and the deleted text returns with it.
+          if (answered?.deletedSince && baseDoc && serverDoc) {
+            const plan = planDocReconcile(
+              editor.state.doc,
+              baseDoc,
+              serverDoc,
+              { overlapPolicy },
+            );
+            if (
+              plan.status === "conflict" ||
+              plan.status === "failed" ||
+              plan.setAside > 0
+            ) {
+              answered = null;
+              planBase = authoritativeBase.value;
+              baseDoc = parse?.(editor, planBase) ?? null;
+            }
+          }
           const report = (status: "conflict" | "failed") => {
             if (reportedConflictRevisionRef.current === contentRevision) return;
             reportedConflictRevisionRef.current = contentRevision;
@@ -1553,14 +1593,17 @@ export function useCollabReconcile({
           // The server can send a proposal back to plan again, call it stale,
           // or adopt another editor's; only the one it adopts is counted.
           if (plan.setAside === 0) {
-            if (plan.status === "noop") {
+            // The server still hears of a snapshot whose only news was deleted
+            // since. Another editor, which never sent that text, would take it
+            // for new and put it back.
+            if (plan.status === "noop" && !answered?.deletedSince) {
               countMergeOnce(0);
               settleMerged();
               return;
             }
-            adoptThroughServer(plan.mergedDoc, settleMerged, () =>
-              countMergeOnce(0),
-            );
+            const target =
+              plan.status === "noop" ? editor.state.doc : plan.mergedDoc;
+            adoptThroughServer(target, settleMerged, () => countMergeOnce(0));
             return;
           }
           if (serverHoldsLive()) {

@@ -6,7 +6,6 @@ import {
   type TestInfo,
 } from "@playwright/test";
 
-import { knownLossSpec } from "../acceptance/known-loss";
 import {
   AGENT_MARKDOWN_BODY,
   AgentClient,
@@ -44,15 +43,9 @@ test.describe.configure({ retries: 0, timeout: 300_000 });
 
 const BUILD = process.env.CONTENT_CONVERGENCE_BUILD ?? "local";
 
-// Main loses or duplicates text in these, so CI runs them in a step that
+// Main fails these on the arm they name, so CI runs them in a step that
 // reports every run without failing the PR. The PR that fixes one drops its
 // tag, which moves the scenario into the required gate.
-const DELETE_BEFORE_PEER_SAVE_LOSS = knownLossSpec({
-  lane: ["L3", "L4b"],
-  outcome: "SF-01",
-  reason:
-    "Text deleted before another tab's held save lands comes back when that save arrives.",
-});
 
 // A build with L3's switch but not L4b's outbox fails these on the gate-on
 // arm, and L4b's head passes them.
@@ -775,51 +768,45 @@ test.describe(
       );
     });
 
-    test(
-      "deleting another tab's word before that tab's save lands keeps it deleted",
-      DELETE_BEFORE_PEER_SAVE_LOSS,
-      async ({ context }, testInfo) => {
-        await runScenario(
-          "delete-before-peer-save",
-          testInfo,
-          context,
-          async (s) => {
-            const { first, second, gates } = await openPair(s);
-            // B's word reaches A only through the live copy: B's save is held, so
-            // no stored body holds the word when A deletes it. On a switched page
-            // that live copy is the save, so B's tab instead never hears that the
-            // word landed, and keeps sending it.
-            await s.tabs.showOnly(second);
-            if (BODY_SAVES === "collab-update") gates.second.holdAnswers();
-            else gates.second.holdArrivals();
-            const fromSecond = s.markers.next("B");
-            await typeAtParagraphEnd(
-              second,
-              "Alpha paragraph",
-              ` ${fromSecond}`,
-            );
-            await gates.second.waitForHeld();
+    test("deleting another tab's word before that tab's save lands keeps it deleted", async ({
+      context,
+    }, testInfo) => {
+      await runScenario(
+        "delete-before-peer-save",
+        testInfo,
+        context,
+        async (s) => {
+          const { first, second, gates } = await openPair(s);
+          // B's word reaches A only through the live copy: B's save is held, so
+          // no stored body holds the word when A deletes it. On a switched page
+          // that live copy is the save, so B's tab instead never hears that the
+          // word landed, and keeps sending it.
+          await s.tabs.showOnly(second);
+          if (BODY_SAVES === "collab-update") gates.second.holdAnswers();
+          else gates.second.holdArrivals();
+          const fromSecond = s.markers.next("B");
+          await typeAtParagraphEnd(second, "Alpha paragraph", ` ${fromSecond}`);
+          await gates.second.waitForHeld();
 
-            await s.tabs.showOnly(first);
-            await s.tabs.waitForText(first, fromSecond);
-            await deleteEditorText(first, ` ${fromSecond}`);
-            s.markers.remove(fromSecond);
-            await typeAtParagraphEnd(
-              first,
-              "Charlie paragraph",
-              ` ${s.markers.next("A")}`,
-            );
-            await s.tabs.waitForSaveAnswers(first, 1);
+          await s.tabs.showOnly(first);
+          await s.tabs.waitForText(first, fromSecond);
+          await deleteEditorText(first, ` ${fromSecond}`);
+          s.markers.remove(fromSecond);
+          await typeAtParagraphEnd(
+            first,
+            "Charlie paragraph",
+            ` ${s.markers.next("A")}`,
+          );
+          await s.tabs.waitForSaveAnswers(first, 1);
 
-            await s.tabs.showOnly(second);
-            gates.second.pass();
-            await gates.second.release();
-            await s.tabs.waitForSaveAnswers(second, 1);
-            s.notes.heldSaves = gates.second.heldCount;
-          },
-        );
-      },
-    );
+          await s.tabs.showOnly(second);
+          gates.second.pass();
+          await gates.second.release();
+          await s.tabs.waitForSaveAnswers(second, 1);
+          s.notes.heldSaves = gates.second.heldCount;
+        },
+      );
+    });
 
     test(
       "leaving with a save pending and returning before the session is known keeps the text",
