@@ -871,10 +871,10 @@ credits.set("/store-preview/guides/lightroom/lightcraft-nightfall-clip.mp4", {
 });
 
 credits.set("/store-preview/apps/dbeaver.webp?v=0d06dbc19cd9", {
-  prefix: "Data: Airlines demo database by ",
-  maker: "Postgres Professional",
+  prefix: "Data: ",
+  maker: "Airlines demo database by Postgres Professional",
   href: "https://postgrespro.com/community/demodb",
-  suffix: ", MIT, with invented passengers",
+  suffix: ", MIT",
 });
 
 export const pictureCredit = (src: string) => credits.get(src);
