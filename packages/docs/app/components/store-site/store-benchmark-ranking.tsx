@@ -11,6 +11,7 @@ import {
   defaults,
   doesNotApply,
   inTest,
+  missingFileNote,
   notCounted,
   countText,
   notGraded,
@@ -334,7 +335,7 @@ export function Ranking({
             muted
           }
         >
-          {text.files}
+          {text.files + " " + missingFileNote}
         </p>
       )}
       {unranked && (

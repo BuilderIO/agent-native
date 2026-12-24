@@ -71,6 +71,18 @@
       "why": "Warp (client) is open source too, but we only graded it against its own feature list, so it isn’t ranked."
     }
   ],
+  "waitingForFiles": [
+    {
+      "id": "musescore",
+      "category": "creative",
+      "why": "MuseScore Studio: we couldn’t activate the Sibelius trial to check whether it would reopen scores edited in MuseScore Studio."
+    },
+    {
+      "id": "texturecraft",
+      "category": "creative",
+      "why": "TextureCraft: its makers’ own file list leaves out Painter projects, and we haven’t tested one in the app."
+    }
+  ],
   "speedGrades": [
     "excel",
     "vs-code",
