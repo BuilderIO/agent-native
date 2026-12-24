@@ -77,6 +77,23 @@ export const gradeReasons: Partial<
         status: "Too few reports",
       },
     },
+    "ONLYOFFICE Document Editor": {
+      Compatibility: {
+        sentence:
+          "We added ONLYOFFICE on December 24, 2026, and haven’t run our PDF tests in it yet.",
+        status: "Not tested",
+      },
+      Performance: {
+        sentence:
+          "We added ONLYOFFICE on December 24, 2026, and haven’t timed it yet.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We verified fewer than 40 firsthand opinions about editing documents in ONLYOFFICE, so we haven’t graded user feedback.",
+        status: "Too few reports",
+      },
+    },
   },
   "alternatives/after-effects": {
     "Adobe After Effects": {
@@ -662,7 +679,7 @@ export const gradeReasons: Partial<
     Dropbox: {
       Compatibility: {
         sentence:
-          "Both apps sync your existing files, so switching doesn’t require converting them.",
+          "All three sync your existing files, so switching doesn’t require converting them.",
         status: "Doesn't apply",
       },
       Development: {
@@ -679,13 +696,30 @@ export const gradeReasons: Partial<
     Syncthing: {
       Compatibility: {
         sentence:
-          "Both apps sync your existing files, so switching doesn’t require converting them.",
+          "All three sync your existing files, so switching doesn’t require converting them.",
         status: "Doesn't apply",
       },
       Performance: {
         sentence:
           "Dropbox sends files through its servers while Syncthing can send them directly between devices, so the network route affects the result.",
         status: "Can't test yet",
+      },
+    },
+    Nextcloud: {
+      Compatibility: {
+        sentence:
+          "All three sync your existing files, so switching doesn’t require converting them.",
+        status: "Doesn't apply",
+      },
+      Performance: {
+        sentence:
+          "We added Nextcloud on December 24, 2026, and haven’t timed it yet.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Nextcloud.",
+        status: "Too few reports",
       },
     },
   },
@@ -1205,6 +1239,23 @@ export const gradeReasons: Partial<
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for DesignCraft.",
+        status: "Too few reports",
+      },
+    },
+    Scribus: {
+      Compatibility: {
+        sentence:
+          "We added Scribus on December 24, 2026, and haven’t opened any layouts in it yet.",
+        status: "Not tested",
+      },
+      Performance: {
+        sentence:
+          "We added Scribus on December 24, 2026, and haven’t timed it yet.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Scribus.",
         status: "Too few reports",
       },
     },
@@ -1989,6 +2040,23 @@ export const gradeReasons: Partial<
         status: "Too few reports",
       },
     },
+    "LilyPond and Frescobaldi": {
+      Compatibility: {
+        sentence:
+          "We added LilyPond and Frescobaldi on December 24, 2026, and haven’t opened any Sibelius scores in them yet.",
+        status: "Not tested",
+      },
+      Performance: {
+        sentence:
+          "We added LilyPond and Frescobaldi on December 24, 2026, and haven’t timed them yet.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for LilyPond and Frescobaldi.",
+        status: "Too few reports",
+      },
+    },
   },
   "alternatives/solidworks": {
     FreeCAD: {
@@ -2302,6 +2370,23 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t graded Excalidraw and tldraw for speed. In a trial run with a 995-shape board, both apps finished every job in under half a second, too quick for a fair grade.",
         status: "Not graded",
+      },
+    },
+    AFFiNE: {
+      Compatibility: {
+        sentence:
+          "We added AFFiNE on December 24, 2026, and haven’t tested how its boards transfer to or from tldraw and Excalidraw.",
+        status: "Not tested",
+      },
+      Performance: {
+        sentence:
+          "We added AFFiNE on December 24, 2026, and haven’t timed it yet.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for AFFiNE.",
+        status: "Too few reports",
       },
     },
   },

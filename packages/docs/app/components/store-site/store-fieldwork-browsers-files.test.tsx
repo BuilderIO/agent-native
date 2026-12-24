@@ -84,7 +84,8 @@ it("shows the measured app and its result before standalone timings", () => {
   expect(view.getByText("24 file changes").closest("details")).toBeNull();
   expect(view.getByText(/No comparable timing for Dropbox/)).toBeDefined();
   expect(view.getAllByRole("definition")).toHaveLength(4);
-  expect(speedRatios(data.grid.apps, trial)).toEqual([null, null]);
+  // oracle-change: Nextcloud is now a second app on this page, and it has no timing either.
+  expect(speedRatios(data.grid.apps, trial)).toEqual([null, null, null]);
 });
 
 it("times the two Mac file commands separately from the earlier copy check", () => {

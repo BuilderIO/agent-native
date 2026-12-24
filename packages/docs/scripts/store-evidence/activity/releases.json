@@ -415,6 +415,12 @@
     "counted": 1,
     "released": 1
   },
+  "LilyPond and Frescobaldi": {
+    "source": "https://github.com/lilypond/lilypond/releases",
+    "secondSource": "https://github.com/frescobaldi/frescobaldi/releases",
+    "counted": 12,
+    "released": 3
+  },
   "Loom": {
     "source": "https://loomreleases.atlassian.com/",
     "counted": 12,
@@ -510,6 +516,11 @@
     "source": "https://github.com/musescore/MuseScore/releases",
     "counted": 12,
     "released": 7
+  },
+  "Nextcloud": {
+    "source": "https://github.com/nextcloud/server/releases",
+    "counted": 12,
+    "released": 12
   },
   "NoteCraft": {
     "source": "https://github.com/AlienTechSoftware/notecraft/releases",
@@ -627,6 +638,11 @@
     "first": "2026-11-08",
     "counted": 0,
     "released": 0
+  },
+  "Scribus": {
+    "source": "https://github.com/scribusproject/scribus/blob/ee8a92217bca87f25f70949d93923df0b59c0365/ChangeLog",
+    "counted": 12,
+    "released": 3
   },
   "Shotcut": {
     "source": "https://github.com/mltframework/shotcut/releases",
