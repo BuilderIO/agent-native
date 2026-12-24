@@ -102,37 +102,60 @@ describe("pending save retry", () => {
     });
   });
 
-  it("keeps an unsent save's own text and base when a peer's text arrives while it waits", () => {
-    const snapshot = pendingSaveRetrySnapshot(
-      {
-        contentPersisted: false,
-        outcome: "pending_collaboration_flush",
-        recoveryDraft: {
-          title: "Page",
-          content: "Local edit",
-          baseContent: "Original",
-          baseUpdatedAt: "2026-09-23T00:00:00.000Z",
-          baseRevision: "original-1",
+  describe("when a peer's text arrives while a save waits to be sent", () => {
+    const base = "Alpha.\nBravo.\nCharlie.";
+    const mine = "Alpha mine.\nBravo.\nCharlie.";
+    const retry = (liveContent: string, contentBase = base) =>
+      pendingSaveRetrySnapshot(
+        {
+          contentPersisted: false,
+          outcome: "pending_collaboration_flush",
+          recoveryDraft: {
+            title: "Page",
+            content: mine,
+            baseContent: contentBase,
+            baseUpdatedAt: "2026-09-23T00:00:00.000Z",
+            baseRevision: "original-1",
+          },
         },
-      },
-      pending,
-      { ...live, contentObservationEpoch: 3 },
-    );
+        { ...pending, authoredContentIntent: { baseContent: base } },
+        { ...live, content: liveContent, contentObservationEpoch: 3 },
+      );
 
-    expect(snapshot).toEqual({
-      title: "Page",
-      content: "Local edit",
-      contentBase: {
-        content: "Original",
-        updatedAt: "2026-09-23T00:00:00.000Z",
-        revision: "original-1",
-      },
-      titleBase: "Page",
-      contentObservationEpoch: 2,
+    it("keeps the save's own text and base", () => {
+      expect(retry("Alpha mine.\nBravo.\nCharlie peer.")).toEqual({
+        title: "Page",
+        content: mine,
+        contentBase: {
+          content: base,
+          updatedAt: "2026-09-23T00:00:00.000Z",
+          revision: "original-1",
+        },
+        titleBase: "Page",
+        contentObservationEpoch: 2,
+      });
     });
-    expect(
-      authoredCandidateMatchesContent(snapshot!.content, "Local edit"),
-    ).toBe(true);
+
+    it("compares with the base the text was written on", () => {
+      expect(
+        retry(
+          "Alpha mine.\nBravo.\nCharlie agent.",
+          "Alpha.\nBravo.\nCharlie agent.",
+        )?.content,
+      ).toBe(mine);
+    });
+
+    it("confirms the page when it already holds the editor's text", () => {
+      expect(retry(live.contentBase.content)).toMatchObject({
+        content: live.contentBase.content,
+        contentBase: live.contentBase,
+      });
+    });
+
+    it("does not bring back text the peer removed", () => {
+      const removed = "Alpha.\nBravo.\nCharlie peer.";
+      expect(retry(removed)?.content).toBe(removed);
+    });
   });
 
   it("keeps a title adopted from a peer while collaboration delivery is pending", () => {
