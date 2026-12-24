@@ -12,6 +12,7 @@ import {
   firstPartyNames,
   storeApps,
   eligibleApp,
+  isListed,
   isReleased,
   homeRows,
   groupForApp,
@@ -256,13 +257,19 @@ it("keeps download selections routable and rejects retired offers", () => {
 
 it("offers no way to get a held app or its mods", () => {
   const held = storeApps.filter((app) => !isReleased(app.id));
-  expect(held.map((app) => app.id)).toEqual(["notecraft"]);
+  expect(held.map((app) => app.id).sort()).toEqual(["lightcraft", "notecraft"]);
   for (const app of held) {
     expect(storeDestination({ type: "app", id: app.id })).toBeUndefined();
     expect(readStoreDestination("#store=app/" + app.id)).toBeUndefined();
-    expect(eligibleApp(app)).toBe(false);
-    expect(featuredMods.filter((mod) => mod.app === app.id)).toEqual([]);
+    expect(
+      mods.filter((mod) => mod.app === app.id).filter(isReleasedMod),
+    ).toEqual([]);
+    // oracle-change: An app whose Get is only paused keeps its cards.
+    expect(eligibleApp(app)).toBe(isListed(app.id));
+    if (!isListed(app.id))
+      expect(featuredMods.filter((mod) => mod.app === app.id)).toEqual([]);
   }
+  expect(isListed("lightcraft")).toBe(true);
   const heldMods = mods.filter((mod) => mod.app === "notecraft");
   expect(heldMods.map((mod) => mod.id)).toEqual([
     "notecraft-show-backlinks",

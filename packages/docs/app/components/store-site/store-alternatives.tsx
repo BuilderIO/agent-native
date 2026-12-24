@@ -40,6 +40,7 @@ import {
   appGroups,
   canPromote,
   groupForApp,
+  isListed,
   isReleased,
 } from "./store-content";
 import { Customization } from "./store-customization";
@@ -257,7 +258,7 @@ function GuideCards({
 
 // A card shows its first Store app, so a guide without one stays in the rows.
 const canFeature = ({ apps, cover }: Comparison) =>
-  apps.length > 0 && isReleased(cover.id) && canPromote(cover.id);
+  apps.length > 0 && isListed(cover.id) && canPromote(cover.id);
 
 function Hub({ page }: { page: Page }) {
   const path = useStorePath();
