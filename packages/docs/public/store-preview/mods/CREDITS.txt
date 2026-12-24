@@ -163,6 +163,13 @@ openpencil-remap-fonts-result.webp
   Mountain image: Katsushika Hokusai, Rain Below the Mountain, early 1830s. Cleveland Museum of Art, CC0 (1940.1002). Cropped.
   https://clevelandart.org/art/1940.1002
 
+excalidraw-run-diagram.mp4
+excalidraw-run-diagram.webp
+  Excalidraw with Run diagram on our own photo upload diagram. The picture is the first frame of the clip.
+  Symbols from Excalidraw Libraries, MIT: Software Architecture by Youri Tjang and System Design Components by Rohan Pithadiya. Resized, recolored and regrouped.
+  https://github.com/excalidraw/excalidraw-libraries
+  Lettering: Nunito and Assistant, SIL Open Font License 1.1. https://github.com/googlefonts/nunito https://github.com/hafontia/Assistant
+
 openpencil-preview-breakpoints.mp4
 openpencil-preview-breakpoints-result.webp
   OpenPencil with Preview breakpoints on our own shop page; the shop and prices are made up. The poster is the finished result from the clip.
@@ -397,3 +404,15 @@ poster show the same fictional Riptide film festival design. The surfing
 photograph by Jess Loiterton is used under the Pexels License.
 https://www.pexels.com/photo/man-creating-waves-wile-surfi-5232570/
 https://www.pexels.com/license/
+
+VS Code · Canvas
+Three posters by us with photographs from the Carol M. Highsmith Archive,
+Library of Congress, Prints and Photographs Division, no known restrictions.
+Cropped, darkened and lettered:
+Point Montara https://www.loc.gov/item/2011630359/
+Point Arena https://www.loc.gov/item/2013632217/
+Heceta Head https://www.loc.gov/item/2011630340/
+
+VS Code · Live Component
+Recorded in My Code with the Live Component mod. The rounded corners of the
+window are filled with dark grey. The pointer jumps where the clip repeats.

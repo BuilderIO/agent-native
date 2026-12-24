@@ -2,8 +2,12 @@ import { useT } from "@agent-native/core/client/i18n";
 
 import { Button } from "../website-redesign/ds/button";
 import { DesktopLinkDialog } from "./desktop-link";
+import { InstallCommand } from "./store-command";
 import { isLinuxOnly, isReleased } from "./store-content";
 import { storeDestination, type StoreTarget } from "./store-destination";
+import { modDetail } from "./store-mod-details";
+import { installCommand } from "./store-mod-hosts";
+import { mods } from "./store-mods-data";
 import { StoreSetup } from "./store-setup";
 import {
   useDesktopDownloadPath,
@@ -19,6 +23,24 @@ export function StoreActions({
   const mobile = useMobileDevice();
   const destination = storeDestination(target);
   const download = useDesktopDownloadPath(destination);
+  const listed =
+    target.type === "mod"
+      ? mods.find((entry) => entry.id === target.id)
+      : undefined;
+  const command = listed && installCommand(listed);
+  if (command) {
+    const detail = modDetail(listed);
+    const requires = detail && "id" in detail ? detail.requires : undefined;
+    return (
+      <InstallCommand
+        command={command}
+        requires={
+          requires &&
+          t(`store.modGuides.${listed.id}.requires`, { defaultValue: requires })
+        }
+      />
+    );
+  }
   if (!destination) return null;
   const { app, mod, directMod, search } = destination;
   const note = isLinuxOnly(app.id) && (

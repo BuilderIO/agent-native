@@ -1,7 +1,8 @@
 import type { Mod } from "./store-mods-data";
 
 export type ModExample = {
-  intro: string;
+  /** English only. A translated one belongs in the mod's guide texts. */
+  intro?: string;
   heading: string;
   example: string;
   sample?: string;
@@ -17,6 +18,11 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     heading: "Give a teammate a release plan they can edit", // i18n-ignore: English exercise, gated by modExample.
     example:
       "Export a release plan with a page for each milestone. Your teammate can edit the checklists in any text editor, and your original pages stay in AppFlowy.",
+  },
+  "vscode-live-component": {
+    heading: "Try a different corner radius", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Drag the number in a button’s border radius until the corners look right. Press Escape during the drag to keep the original value.",
   },
   "code-server-modern-workbench": {
     intro:
@@ -83,6 +89,13 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Paste the table beside your roadmap. If Mobile search slips to May 12, edit the date directly on the canvas. If you don’t see Table when you paste, use a rectangular range with at most 1,000 cells.",
     sample:
       "Workstream\tOwner\tMilestone\tStatus\nOnboarding\tMina\tMay 06\tIn review\nMobile search\tLeon\tMay 09\tIn progress\nReporting\tAri\tMay 14\tReady\nHelp center\tNoor\tMay 21\tPlanned",
+  },
+  "excalidraw-run-diagram": {
+    intro:
+      "Run diagram sends a pulse along your arrows, so you can see which steps a request reaches and where its path splits.",
+    heading: "Follow a retry loop", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Draw a decision with one arrow to the next step and another back to an earlier one. Select the first shape and press play. The pulse takes both arrows, but each shape passes it on only once, so the run ends instead of circling. An arrow whose tip isn’t attached to a shape ends in a spark.",
   },
   "excalidraw-select-branch": {
     intro:
@@ -223,6 +236,13 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     heading: "Check a calendar without relying on color", // i18n-ignore: English exercise, gated by modExample.
     example:
       "In a booking calendar, make available dates blue and selected dates yellow. Try Tritanopia. Can you find the selected date at a glance? Add a ring around that date and try again in Achromatopsia to see whether the ring alone makes the selection clear.",
+  },
+  "vscode-canvas": {
+    intro:
+      "Canvas spreads your open tabs across a zoomable workspace. Each card is an editor.",
+    heading: "Change a shared style", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Open a component and the stylesheet it imports. Follow the line to the stylesheet and edit a rule. Return to tabs with the same unsaved edits and undo history.",
   },
   "openpencil-spacing-guides": {
     intro:

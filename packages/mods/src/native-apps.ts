@@ -1,0 +1,12 @@
+// Source mods for these apps are built on the person's own computer with
+// `npx an-mod`. Desktop can't install them. The website reads this list too, so
+// keep it free of Node imports.
+export const nativeApps = [
+  {
+    id: "vscode",
+    name: "VS Code",
+    aliases: ["VS Code", "Visual Studio Code"],
+    repo: "microsoft/vscode",
+    base: "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+  },
+];

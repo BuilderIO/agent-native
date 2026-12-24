@@ -1133,7 +1133,11 @@ export function supportsLargeCards(appId: string) {
 
 // Listed here before a Desktop release includes them, or while Get waits for a
 // fix. An app ID also holds its mods. Remove an ID to bring Get back.
-const unreleased = new Set(["figcraft-explode-layers", "notecraft"]);
+const unreleased = new Set([
+  "excalidraw-run-diagram",
+  "figcraft-explode-layers",
+  "notecraft",
+]);
 export const isReleased = (id: string) => !unreleased.has(id);
 
 // Never drawn for a large or featured card. Its own page keeps its pictures.

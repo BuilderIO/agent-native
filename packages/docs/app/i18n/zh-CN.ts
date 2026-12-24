@@ -274,6 +274,12 @@ const zhCN = {
         alt: "三张灯塔照片下方的便条中，before Friday 14 May 以黄色高亮显示。",
         link: "想要词级高亮的 Excalidraw 用户",
       },
+      "excalidraw-run-diagram": {
+        task: "逐步查看照片上传流程",
+        workflow:
+          "点击 Originals，再按旁边出现的播放按钮。光点沿着箭头移动，在 Upload topic 处分开，到达 Gallery 和 Photo index。把指向 Gallery 的箭头尖端拖到 Review，再按一次播放按钮。这次光点会到达 Review。按 Escape 可提前停止。",
+        alt: "在 Excalidraw 中，一张照片上传流程图逐步运行。箭头从 Gallery 拖到 Review 后，流程图沿新路径再次运行。",
+      },
       "excalidraw-paste-table": {
         task: "把表格单元格粘贴为表格",
         workflow:
@@ -358,6 +364,14 @@ const zhCN = {
         alt: "模拟绿色盲时，表示每月订单量的两条曲线颜色几乎相同。",
         beforeAlt: "月度订单图表旁的 Color vision 菜单，带红色和绿色系列。",
         link: "设计工作中色觉预览的讨论",
+      },
+      "vscode-canvas": {
+        requires:
+          "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git 和 12 GB 可用空间。首次安装大约需要 5 分钟。",
+        task: "沿着连线找到导入的文件",
+        workflow:
+          "按 Control-Command-M。沿着连线找到导入的文件，直接在卡片中编辑。再按一次相同的快捷键即可返回标签页。",
+        alt: "在 VS Code 中，三张灯塔海报和三个代码文件排列在同一块画布上。连线将 index.html 与它加载的两个文件连在一起。画面放大到 Heceta Head 海报，然后再缩小。",
       },
       "openpencil-spacing-guides": {
         task: "检查定价方案的间距",
@@ -479,6 +493,16 @@ const zhCN = {
         alt: "旅行文章，带明天和下周和自定义时间和 Wake now 操作的选择。",
         link: "一位 Zen 用户延期标签的做法",
       },
+      "vscode-live-component": {
+        intro: "在代码行正下方查看 React 组件。拖动数字，组件会实时变化。",
+        requires:
+          "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git 和 12 GB 可用空间。首次安装大约需要 5 分钟。适用于使用 Vite 的 React 项目。",
+        task: "调整 JSX 标签中的值",
+        workflow:
+          "在可信的 Vite 项目中启动组件服务器。把光标放在 JSX 标签内，选择“Toggle Live Component”。按住 Command 键左右拖动数字。撤销一次即可恢复到拖动前的值。",
+        beforeAlt: "编辑器中带有数值的 JSX 标签。",
+        alt: "JSX 标签正下方渲染出的 React 组件。",
+      },
       "code-server-vertical-tabs": {
         task: "在垂直标签列表中找已打开的编辑器",
         workflow:
@@ -520,6 +544,7 @@ const zhCN = {
       },
     },
     modNames: {
+      "excalidraw-run-diagram": "运行图表",
       "drawdb-copy-join": "复制 JOIN",
       "drawdb-find-unindexed-keys": "查找未建索引的键",
       "stackedit-paste-table": "粘贴表格",
@@ -546,9 +571,11 @@ const zhCN = {
       "jspaint-mirror-brush": "镜像画笔",
       "jspaint-tile-preview": "平铺预览",
       "deckcraft-estimate-pacing": "估算讲解时间",
+      "vscode-canvas": "画布",
       "deckcraft-flag-overflow": "标记溢出",
       "wordcraft-find-repeats": "查找重复段落",
       "wordcraft-check-acronyms": "检查缩写",
+      "vscode-live-component": "实时组件",
       "designcraft-size-cover": "计算封面尺寸",
       "designcraft-weigh-copies": "估算印刷重量",
       "cadcraft-total-paths": "汇总路径长度",
@@ -588,6 +615,7 @@ const zhCN = {
       "audacity-tame-sibilance": "抑制齿音",
     },
     modSummaries: {
+      "excalidraw-run-diagram": "按下播放按钮，观察光点沿图中的箭头移动。",
       "mailspring-check-recipients":
         "适用于已安装 Mailspring 的用户。发送前检查是否会回复所有人，并可改为仅回复发件人。",
       "mailspring-palette":
@@ -640,9 +668,12 @@ const zhCN = {
         "在绘制中心图块的同时，在实时 3x3 网格中预览无缝图案。",
       "deckcraft-estimate-pacing":
         "找出朗读演讲者备注所需时间超过设定时长的幻灯片。",
+      "vscode-canvas": "在卡片上编辑已打开的文件，连线显示文件间的导入关系。",
       "deckcraft-flag-overflow": "跳转到自动调整后文字仍超出边框的文本框。",
       "wordcraft-find-repeats": "在文档中内容相同的段落之间跳转。",
       "wordcraft-check-acronyms": "找出在写明全称之前就已使用的缩写。",
+      "vscode-live-component":
+        "拖动 React 代码中的数字，直接在下方查看组件的变化。",
       "designcraft-size-cover":
         "计算胶装书的书脊宽度、折线位置和完整封面尺寸。",
       "designcraft-weigh-copies": "估算单本或整批印刷品的纸张重量。",
