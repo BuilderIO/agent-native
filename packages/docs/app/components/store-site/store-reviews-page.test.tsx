@@ -61,6 +61,18 @@ it("lists every published review, each card leading to its review", () => {
   }
 });
 
+it("shows a picture on every card, with the app icon only as its badge", () => {
+  const { container } = wrap(<StoreReviewsPage />);
+  const icons = [...container.querySelectorAll('[src*="/icons/"]')];
+  expect(icons.length).toBeGreaterThan(0);
+  for (const icon of icons) {
+    expect(icon.getAttribute("width")).toBe("36");
+    // A second positioned box around the badge squeezes the icon.
+    expect(icon.parentElement?.parentElement?.className).toContain("relative");
+  }
+  expect(container.querySelector('[poster*="/icons/"]')).toBeNull();
+});
+
 it.each(["figcraft", "zen"])(
   "heads the %s review with its app name and the word review",
   (id) => {
