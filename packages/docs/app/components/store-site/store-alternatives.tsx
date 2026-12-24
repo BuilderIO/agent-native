@@ -1093,7 +1093,10 @@ function AppSections({
             : undefined;
         const actions = (
           <>
-            {app && <StoreActions type="app" id={app.id} />}
+            {/* The English text already says why Get is paused. */}
+            {app && (!english || isReleased(app.id)) && (
+              <StoreActions type="app" id={app.id} />
+            )}
             {found && (
               <Link to={found.path} className={outlined}>
                 {sectionCopy.full.replace("{{app}}", name)}
