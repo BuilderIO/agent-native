@@ -340,7 +340,7 @@ export const gridcraft: AppGuide = {
     {
       name: "GridCraft",
       love: "**It handles everyday spreadsheets.** One reviewer opened a workbook with formulas but no saved results and saw GridCraft calculate them correctly.",
-      miss: "**Finding fonts and printing can be tricky.** One person saw only a few installed fonts. Another couldn’t find a way to print, though GridCraft’s documentation lists printing and PDF export.",
+      miss: "**Finding fonts and printing can be tricky.** One person saw only a few installed fonts. Another couldn’t find a way to print, though GridCraft’s documentation lists printing and PDF export. When we pressed Print in Agent-Native Desktop, nothing happened. The same web edition opened the print window in Chrome.",
       quotes: [
         {
           text: "I used gridcraft and it worked incredibly well for my needs.",

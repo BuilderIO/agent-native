@@ -950,12 +950,12 @@ it("keeps extra Word checks in the same expandable matrix without a differences 
     );
   expect(visible()).toHaveLength(7);
   const toggle = view.getByRole("button", {
-    // oracle-change: The checked Word guide compares 24 features.
+    // oracle-change: The checked Word guide compares 26 features, with opening Word files and printing added.
     // oracle-change: The button only says how many there are in all.
-    name: "Show all 24 features",
+    name: "Show all 26 features",
   });
   fireEvent.click(toggle);
-  expect(visible()).toHaveLength(24);
+  expect(visible()).toHaveLength(26);
   expect(toggle.getAttribute("aria-expanded")).toBe("true");
   // oracle-change: The checked Word guide lists every feature itself, so no rows come from the extra checks.
   expect(visible().map((cell) => cell.parentElement?.id)).toEqual(

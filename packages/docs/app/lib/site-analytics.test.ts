@@ -124,3 +124,35 @@ it("sends a single consented view per public route and only bounded action and p
     credentials: "omit",
   });
 });
+
+it("marks a browser's visits internal from the opt-in link until it opts out", async () => {
+  const request = vi.fn().mockResolvedValue({});
+  vi.stubGlobal("fetch", request);
+  vi.stubGlobal("__SITE_PUBLIC_PATHS__", ["/", "/apps/", "/download/"]);
+  consent.performance = true;
+  const { trackSitePage } = await import("./site-analytics");
+  const visit = (url: string) => {
+    history.pushState(null, "", url);
+    trackSitePage();
+    consent.grant();
+    return JSON.parse(request.mock.lastCall?.[1].body).properties;
+  };
+  expect(visit("/")).toMatchObject({ page: "/", internal: false });
+  expect(visit("/apps/?an_internal=1")).toMatchObject({
+    page: "/apps/",
+    internal: true,
+  });
+  expect(visit("/download/")).toMatchObject({
+    page: "/download/",
+    internal: true,
+  });
+  expect(visit("/?an_internal=yes")).toMatchObject({
+    page: "/",
+    internal: true,
+  });
+  expect(visit("/apps/?an_internal=0")).toMatchObject({
+    page: "/apps/",
+    internal: false,
+  });
+  expect(JSON.stringify(request.mock.calls)).not.toContain("an_internal");
+});
