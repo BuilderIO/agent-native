@@ -180,7 +180,7 @@ export function diffFrameAgainstCapture(
     if (
       classBefore.split(/\s+/).join(" ") !== classAfter.split(/\s+/).join(" ")
     ) {
-      emit(id, anchor, "class", classBefore, classAfter, scope);
+      emit(id, anchor, "class", classBefore, classAfter, scope, borrowed);
     }
     const was = styleDeclarations(base);
     const now = styleDeclarations(current);

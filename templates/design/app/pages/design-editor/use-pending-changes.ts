@@ -110,12 +110,12 @@ export function usePendingChanges({
     statusByKey: Record<string, BuildRow["status"]>;
     savedHashByFrame: Record<string, string>;
   }>("list-frame-changes", { designId: designId ?? "" }, { enabled: active });
-  const statusByKey = listed?.statusByKey;
-  const { data: builds } = useActionQuery<{ running: boolean }>(
-    "read-build-batch",
-    { designId: designId ?? "" },
-    { enabled: active },
-  );
+  const { data: builds } = useActionQuery<{
+    running: boolean;
+    statusByKey: Record<string, BuildRow["status"]>;
+  }>("read-build-batch", { designId: designId ?? "" }, { enabled: active });
+  // read-build-batch keeps statuses visible when list-frame-changes fails.
+  const statusByKey = listed?.statusByKey ?? builds?.statusByKey;
   const running = builds?.running ?? false;
 
   const diffCache = useRef(
