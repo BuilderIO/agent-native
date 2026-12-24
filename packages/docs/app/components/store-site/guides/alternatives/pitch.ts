@@ -13,13 +13,10 @@ export const pitchAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/pitch/galaxy-pitch.webp",
         alt: "A NASA galaxy slide in Pitch for Mac, with thumbnails on the left and a few tools around the slide.",
-        caption:
-          "Pitch keeps slides on the left and a few controls around the page.",
       },
       {
         src: "/store-preview/guides/pitch/edit-pitch.webp",
         alt: "The title of the galaxy slide selected in Pitch, with a small text toolbar above it.",
-        caption: "Pitch puts a small toolbar above whatever text you click.",
       },
     ],
     review: {
@@ -96,14 +93,10 @@ export const pitchAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/powerpoint/galaxy-deckcraft.webp",
           alt: "The same galaxy slide open in DeckCraft, with tabs across the top and thumbnails on the left.",
-          caption:
-            "DeckCraft keeps thumbnails on the left and speaker notes under the slide.",
         },
         {
           src: "/store-preview/guides/powerpoint/edit-deckcraft.webp",
           alt: "A text box selected on a NASA slide in DeckCraft.",
-          caption:
-            "DeckCraft lets you click into a heading and change it in place.",
         },
       ],
       review: {

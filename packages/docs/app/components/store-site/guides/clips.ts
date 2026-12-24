@@ -34,8 +34,6 @@ export const wordcraftReport: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A travel report about Yosemite in WordCraft. The page scrolls from the title photo down to a chart of monthly visits with a comment beside it, then back to the top.",
-  caption:
-    "WordCraft uses Word’s tab names, so most commands are where you’d look for them.",
 };
 
 export const lightcraftNightfall: StudyClip = {
@@ -45,8 +43,7 @@ export const lightcraftNightfall: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A white lighthouse, a wooden house and a windswept tree by the sea in LightCraft. A gradient moves down the photo and darkens it from the sky to the fence, then moves back up.",
-  caption:
-    "In LightCraft’s web edition, drag a gradient down the photo and it gets darker from the top.",
+  caption: "This is LightCraft’s web edition.",
 };
 
 export const effectcraftIntro: StudyClip = {
@@ -55,8 +52,6 @@ export const effectcraftIntro: StudyClip = {
   width: 1280,
   height: 778,
   alt: "EffectCraft editor: dragging the playhead unbuilds the glowing rings and title to a half-built start, then builds them back to the finished title.",
-  caption:
-    "Drag EffectCraft’s playhead back and forth to check how a title builds up.",
 };
 
 export const hyperframesFilm: StudyClip = {
@@ -65,7 +60,6 @@ export const hyperframesFilm: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A film about Arctic Norway in HyperFrames. Dragging the playhead moves it from the title over a snowy river to a chart of daylight hours in Tromsø, then back to the title.",
-  caption: "Drag the playhead in HyperFrames to jump to any part of the film.",
 };
 
 export const solidcraftPlate: StudyClip = {
@@ -74,5 +68,4 @@ export const solidcraftPlate: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A gray plate with a raised cylinder and two holes in SolidCraft. Dragging turns the view about a third of the way around the part, then back to where it started.",
-  caption: "Turn the part in SolidCraft to look at it from another side.",
 };

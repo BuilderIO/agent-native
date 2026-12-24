@@ -374,8 +374,19 @@ it("leads the Figma guide with FigCraft, its mods and everyone’s price", async
   expect(markdown).toContain("/apps/store/figcraft/");
   for (const content of [html, markdown])
     expect(content).toContain("https://www.figma.com/pricing/");
-  for (const id of ["figcraft", "openpencil"])
+  for (const [id, name] of [
+    ["figcraft", "FigCraft"],
+    ["openpencil", "OpenPencil"],
+  ]) {
     expect(html).toContain('href="/apps/reviews/' + id + '/"');
+    expect(html).toContain("Read our " + name + " review");
+    expect(markdown).toContain(
+      `[Read our ${name} review](${siteUrl}/apps/reviews/${id}/)`,
+    );
+  }
+  // Agent-Native Design has no review, so nothing links to one.
+  expect(html).not.toContain("Read our Agent-Native Design review");
+  expect(markdown).not.toContain("Read our Agent-Native Design review");
 });
 
 it.each([

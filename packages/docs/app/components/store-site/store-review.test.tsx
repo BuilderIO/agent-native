@@ -361,6 +361,7 @@ it("shows a study’s clip as a still with its caption and credit", () => {
   );
   assert(study?.kind === "images" && study.clip);
   const { clip } = study;
+  assert.isDefined(clip.caption);
   const html = renderToStaticMarkup(
     <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
       <GuideStudies studies={[study]} />
@@ -382,6 +383,7 @@ it("shows a review’s own clip under its pictures, with its caption and credit"
   const review = reviews.find(({ id }) => id === "lightcraft");
   assert(review?.clip);
   const { clip, path } = review;
+  assert.isDefined(clip.caption);
   const report = loader({
     params: { slug: review.id },
     request: new Request(siteUrl + path),

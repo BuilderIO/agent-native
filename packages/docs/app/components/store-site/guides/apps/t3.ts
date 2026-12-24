@@ -40,8 +40,6 @@ export const t3: AppGuide = {
     {
       src: "/store-preview/guides/conductor/t3-thread.webp",
       alt: "T3 Code with a list of conversations on the left, and one request being worked on by Claude, Codex, Muse and Gemini",
-      caption:
-        "T3 Code lists conversations on the left. Here, one request is shared among four agents.",
       source: "https://t3.codes/",
       width: 2880,
       height: 1800,

@@ -14,34 +14,27 @@ export const googleDocsAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/google-docs/editor-google-docs.webp",
         alt: "A Google Docs page beside the choice between Pages and Pageless",
-        caption:
-          "Google Docs keeps a single toolbar above the page and can drop page breaks altogether.",
         source: "https://workspace.google.com/products/docs/",
       },
       {
         src: "/store-preview/guides/google-docs/working-together-google-docs.webp",
         alt: "Two named cursors in one Google Docs document during a video call",
-        caption:
-          "Google Docs shows each person’s cursor in the text, and some paid plans add video calls beside it.",
+        caption: "Some paid plans add video calls beside the page.",
         source: "https://workspace.google.com/products/docs/",
       },
       {
         src: "/store-preview/guides/google-docs/assign-comment-google-docs.webp",
         alt: "A comment in Google Docs assigned to a teammate",
-        caption: "In Google Docs, a comment can become a task for someone.",
         source: "https://workspace.google.com/products/docs/",
       },
       {
         src: "/store-preview/guides/google-docs/version-history-google-docs.webp",
         alt: "Earlier versions of a Google Docs document listed by author",
-        caption:
-          "Google Docs lists earlier versions by author and lets you restore one.",
         source: "https://workspace.google.com/products/docs/",
       },
       {
         src: "/store-preview/guides/google-docs/sharing-google-docs.webp",
         alt: "The sharing window in Google Docs with viewer, commenter and editor roles",
-        caption: "Google Docs lets you decide who can view, comment or edit.",
         source: "https://workspace.google.com/products/docs/",
       },
     ],
@@ -122,26 +115,18 @@ export const googleDocsAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/word/contract-wordcraft.webp",
           alt: "A photography contract with tracked changes and comments in WordCraft",
-          caption:
-            "WordCraft marks insertions and deletions in the text and keeps comments in the margin.",
         },
         {
           src: "/store-preview/guides/word/contents-wordcraft.webp",
           alt: "The contents list and visitor chart of the same report in WordCraft",
-          caption:
-            "WordCraft lists the headings beside the page, so you can jump around a long report.",
         },
         {
           src: "/store-preview/guides/word/paper-wordcraft.webp",
           alt: "A research paper with equations in WordCraft",
-          caption:
-            "WordCraft shows Word’s equations in the page, with an equation editor on the Insert tab.",
         },
         {
           src: "/store-preview/guides/word/letter-wordcraft.webp",
           alt: "A newsletter with a wide nebula photograph in WordCraft",
-          caption:
-            "WordCraft keeps the photograph across the page and the columns below it.",
         },
       ],
       review: {
@@ -212,31 +197,22 @@ export const googleDocsAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/word/report-libreoffice-writer.webp",
           alt: "A travel report about Yosemite open in LibreOffice Writer",
-          caption:
-            "LibreOffice Writer opens with two rows of buttons and a sidebar for styles and spacing.",
         },
         {
           src: "/store-preview/guides/word/contract-libreoffice-writer.webp",
           alt: "A photography contract with tracked changes and comments in LibreOffice Writer",
-          caption:
-            "LibreOffice Writer draws a line from each comment to the words it’s about.",
         },
         {
           src: "/store-preview/guides/word/contents-libreoffice-writer.webp",
           alt: "The visitor chart of the same report in LibreOffice Writer, with the Navigator open",
-          caption:
-            "LibreOffice Writer’s Navigator lists headings, tables, images and footnotes beside the page.",
         },
         {
           src: "/store-preview/guides/word/paper-libreoffice-writer.webp",
           alt: "A research paper with equations in LibreOffice Writer",
-          caption: "LibreOffice Writer shows Word’s equations in the page.",
         },
         {
           src: "/store-preview/guides/word/letter-libreoffice-writer.webp",
           alt: "A newsletter with a wide nebula photograph in LibreOffice Writer",
-          caption:
-            "LibreOffice Writer keeps the photograph and heading in place.",
         },
       ],
       review: {
@@ -315,31 +291,22 @@ export const googleDocsAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/word/report-onlyoffice.webp",
           alt: "A travel report about Yosemite open in ONLYOFFICE",
-          caption:
-            "ONLYOFFICE shows your styles as large samples along the top.",
         },
         {
           src: "/store-preview/guides/word/contract-onlyoffice.webp",
           alt: "A photography contract with tracked changes and comments in ONLYOFFICE",
-          caption:
-            "ONLYOFFICE lists the comments on the left, with the tracked changes in the page.",
         },
         {
           src: "/store-preview/guides/word/contents-onlyoffice.webp",
           alt: "The contents list and visitor chart of the same report in ONLYOFFICE",
-          caption: "ONLYOFFICE opens headings from a narrow strip on the left.",
         },
         {
           src: "/store-preview/guides/word/paper-onlyoffice.webp",
           alt: "A research paper with equations in ONLYOFFICE",
-          caption:
-            "ONLYOFFICE keeps equations and page breaks on a short Insert tab.",
         },
         {
           src: "/store-preview/guides/word/letter-onlyoffice.webp",
           alt: "A newsletter with a wide nebula photograph in ONLYOFFICE",
-          caption:
-            "ONLYOFFICE puts columns, margins and line numbers together on the Layout tab.",
         },
       ],
       review: {
@@ -412,25 +379,18 @@ export const googleDocsAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/word/report-genoffice-docs.webp",
           alt: "A travel report about Yosemite open in GenOffice Docs",
-          caption:
-            "GenOffice Docs opens with its assistant on the left. You can close it and just write.",
         },
         {
           src: "/store-preview/guides/word/contract-genoffice-docs.webp",
           alt: "A photography contract with tracked changes and comments in GenOffice Docs",
-          caption:
-            "GenOffice Docs shows tracked changes in the page and comments beside it.",
         },
         {
           src: "/store-preview/guides/word/contents-genoffice-docs.webp",
           alt: "The contents list and visitor chart of the same report in GenOffice Docs",
-          caption:
-            "GenOffice Docs lists the headings beside the page and keeps the report’s chart.",
         },
         {
           src: "/store-preview/guides/word/letter-genoffice-docs.webp",
           alt: "A newsletter with a wide nebula photograph in GenOffice Docs",
-          caption: "GenOffice Docs keeps the photograph across the page.",
         },
       ],
       review: {

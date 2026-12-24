@@ -16,8 +16,6 @@ export const indesignAlternatives: AlternativesGuide = {
         width: 2804,
         height: 2156,
         alt: "A page of colored circles and squares in InDesign, with one square selected and its settings on the right",
-        caption:
-          "The center square is selected in InDesign. Its settings are on the right.",
       },
     ],
     review: {
@@ -96,8 +94,7 @@ export const indesignAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/indesign/page-scribus.webp",
           alt: "A two-page newsletter called The Heath Post in Scribus, with photos of heather and an owl, arrows between the text frames, and lists of page objects and text styles on the right",
-          caption:
-            "The arrows show how a story runs from frame to frame in Scribus. This is version 1.6.3, not the newest.",
+          caption: "This is Scribus 1.6.3, not the newest version.",
           credit: {
             text: "Eagle owl: indygnome, CC BY 2.0. Heath: Kees, CC0",
             href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
@@ -189,8 +186,7 @@ export const indesignAlternatives: AlternativesGuide = {
           width: 1280,
           height: 800,
           alt: "DesignCraft with a magazine spread called First light, a Japanese print of Mount Fuji. The pointer drags a red sun up from behind the mountain and back down.",
-          caption:
-            "Drag the sun up from behind the mountain in DesignCraft 0.22.0 on the web.",
+          caption: "This is DesignCraft 0.22.0 on the web.",
         }),
       ],
       review: {

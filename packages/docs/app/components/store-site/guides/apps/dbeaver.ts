@@ -40,12 +40,10 @@ export const dbeaver: AppGuide = {
     {
       src: "/store-preview/guides/dbeaver/diagram-dbeaver.webp",
       alt: "Nine tables of an airline database in DBeaver, with lines between the linked ones.",
-      caption: "DBeaver draws the airline’s tables and how they connect.",
     },
     {
       src: "/store-preview/guides/dbeaver/preview-dbeaver.webp",
       alt: "A window in DBeaver showing the SQL that will change one flight to Delayed.",
-      caption: "DBeaver can show you the exact change before it’s made.",
     },
   ],
   originalLead: "/store-preview/guides/dbeaver/query-datagrip.webp",

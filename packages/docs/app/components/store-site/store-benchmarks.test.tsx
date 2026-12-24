@@ -642,7 +642,7 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(find("SoundCraft")?.score).toBe("C74.4");
 });
 
-it("switches AppFlowy screenshots, captions and full-size links together", async () => {
+it("switches AppFlowy screenshots and full-size links together, with no words that repeat the picture", async () => {
   // oracle-change: The Figma guide has no FigCraft gallery now. AppFlowy’s gallery on the Notion guide has three or more pictures.
   const slides = alternativesGuide("notion")?.apps.appflowy?.slides ?? [];
   const next = slides.at(1);
@@ -659,7 +659,9 @@ it("switches AppFlowy screenshots, captions and full-size links together", async
   expect(button.getAttribute("aria-pressed")).toBe("true");
   expect(gallery.querySelector("a")?.getAttribute("href")).toBe(next.src);
   expect(gallery.querySelector("a img")?.getAttribute("alt")).toBe(next.alt);
-  expect(gallery.querySelector("figcaption")?.textContent).toContain(
-    next.caption,
+  // oracle-change: Captions that only describe the picture are gone. The alt text still does.
+  expect(next.caption).toBeUndefined();
+  expect(gallery.querySelector("figcaption")?.textContent ?? "").not.toContain(
+    next.alt,
   );
 });

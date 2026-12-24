@@ -38,14 +38,10 @@ export const graphviz: AppGuide = {
     {
       src: "/store-preview/guides/graphviz-review/network-graphviz.webp",
       alt: "The same cities in Graphviz Online as a loose network, with linked cities close together",
-      caption:
-        "The same list in Graphviz Online as a network, which pulls linked cities together.",
     },
     {
       src: "/store-preview/guides/graphviz-review/spread-graphviz.webp",
       alt: "The same cities in Graphviz Online, spaced out so that no two circles touch",
-      caption:
-        "Graphviz Online can also space things out so labels are easy to read.",
     },
     {
       src: "/store-preview/guides/graphviz-review/flowchart-graphviz.webp",
@@ -56,8 +52,6 @@ export const graphviz: AppGuide = {
     {
       src: "/store-preview/guides/graphviz-review/picture-graphviz.webp",
       alt: "Graphviz Online with its text hidden, so a circle of cities and their airline routes fills the window",
-      caption:
-        "Hide the text in Graphviz Online and the map gets the whole window.",
     },
   ],
   headline: "How does Graphviz Online feel after OmniGraffle?",

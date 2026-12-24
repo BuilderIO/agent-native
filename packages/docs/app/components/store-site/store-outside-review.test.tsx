@@ -145,7 +145,8 @@ it("links an outside app on a guide to its review", async () => {
   outsideReview("marktext", "MarkText");
   const linked = await section();
   expect(linked.split("</h3>")[0]).toContain('href="/apps/reviews/marktext/"');
-  expect(linked).toContain("See our full MarkText breakdown");
+  // oracle-change: Every link to a review now reads “Read our … review”.
+  expect(linked).toContain("Read our MarkText review");
   expect(linked).toContain("Visit MarkText");
 });
 

@@ -36,8 +36,6 @@ export const freecad: AppGuide = {
     {
       src: "/store-preview/guides/freecad-review/extruder.webp",
       alt: "A red and black 3D printer toolhead on a rail in FreeCAD, with its parts listed on the left",
-      caption:
-        "FreeCAD lists the parts of an assembly in a tree on the left. Pick one there to select it in the model.",
       credit: {
         text: "Stealthburner CW2.5 by Voron Design contributors, GPL v3",
         href: "https://github.com/VoronDesign/Voron-Stealthburner/blob/1572a42e6df5d2f0ddf04a2145be4dc9c3693723/CAD/Stealthburner_CW2.5_Assembly.step",
@@ -47,14 +45,10 @@ export const freecad: AppGuide = {
     {
       src: "/store-preview/guides/freecad-review/carrier.webp",
       alt: "A gray carrier plate with a central pocket and two threaded holes in FreeCAD",
-      caption:
-        "On our own carrier, the tree records each operation. We can reopen the hole settings to change the thread.",
     },
     {
       src: "/store-preview/guides/freecad-review/drawing.webp",
       alt: "An A3 sheet in FreeCAD showing four views of the carrier and six dimensions",
-      caption:
-        "A drawing sheet in FreeCAD, with four views of the carrier and six dimensions.",
       credit: {
         text: "A3 template by Benjamin May, CC0",
         href: "https://github.com/FreeCAD/FreeCAD/blob/26.3/src/Mod/TechDraw/Templates/ISO/A3_Landscape_ISO5457_minimal.svg",

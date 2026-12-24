@@ -176,13 +176,10 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/dbdiagram-io/diagram-chartdb.webp",
           alt: "An airline booking database drawn in ChartDB, with tables grouped by color",
-          caption:
-            "Color each part of the database and see how the tables connect.",
         },
         {
           src: "/store-preview/guides/dbdiagram-io/export-chartdb.webp",
           alt: "The Export SQL window in ChartDB with PostgreSQL code",
-          caption: "Copy the finished design as SQL, with no account.",
         },
       ],
       review: {

@@ -39,13 +39,10 @@ export const vikunja: AppGuide = {
     {
       src: "/store-preview/guides/todoist/list-vikunja.webp",
       alt: "Vikunja with exhibition tasks in a list, each with a colored label and a due date",
-      caption:
-        "The same Vikunja project as a list, with finished tasks hidden.",
     },
     {
       src: "/store-preview/guides/todoist/table-vikunja.webp",
       alt: "Vikunja with the exhibition tasks in a table, with columns for labels, people and due dates. No one has been given a task",
-      caption: "The same project as a table.",
     },
   ],
   headline: "How does Vikunja compare with Todoist?",
