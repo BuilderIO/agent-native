@@ -1161,6 +1161,53 @@ describe("useCollabReconcile — snapshot adoption", () => {
       }
     });
 
+    it("keeps a saved word deleted when the deleting tab had not read that save", async () => {
+      vi.useFakeTimers();
+      const tabs = makeTabs(2, {
+        visible: true,
+        adoption: "server",
+        seed: SEED,
+      });
+      tabs.registerTyping();
+      try {
+        tabs.setOptions({
+          isEditorFocused: () => false,
+          serverHoldsLiveChanges: holds,
+        });
+        const saved = (value: string, revision: number) => ({
+          value,
+          revision: `revision-${revision}`,
+          updatedAt: `2024-01-01T00:00:0${revision}.000Z`,
+        });
+        tabs.render(saved(SEED, 1));
+        await act(async () => vi.advanceTimersByTimeAsync(30));
+        tabs.type(1, " WORD", 17);
+        tabs.push(1);
+        tabs.saveRevision("revision-2");
+        tabs.deleteRange(0, 17, 22);
+        tabs.type(0, " more", 55);
+        tabs.push(0);
+        // The save was written on the first body, so the word looks new to it.
+        tabs.setTabOptions(0, {
+          mergedLocalSave: {
+            sent: DELETED,
+            value: ANSWER,
+            revision: "revision-3",
+          },
+        });
+        tabs.saveRevision("revision-3");
+        tabs.renderEach([saved(ANSWER, 3), saved(WORD, 2)]);
+        for (let turn = 0; turn < 8; turn += 1) {
+          await act(async () => vi.advanceTimersByTimeAsync(1000));
+          tabs.settleAdoptions();
+        }
+        expect(tabs.markdown()).toEqual([DELETED, DELETED]);
+        expect(tabs.serverMarkdown()).toBe(DELETED);
+      } finally {
+        tabs.dispose();
+      }
+    });
+
     it("takes in a deletion another tab saved before its live change arrived", async () => {
       vi.useFakeTimers();
       const tabs = makeTabs(2, {

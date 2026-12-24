@@ -881,7 +881,9 @@ export function useCollabReconcile({
           }
         : null;
     };
-    const accountedFor = () => answeredSave() ?? shownThenDeleted();
+    // The answer to this editor's own save can bring text it deleted before it
+    // read the body with that text: the server saw no deletion in the save.
+    const accountedFor = () => shownThenDeleted() ?? answeredSave();
     const apply = (deferred = false) => {
       if (cancelled || editor.isDestroyed) return;
       const callbacks = reconcileCallbacksRef.current;
