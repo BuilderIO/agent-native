@@ -1874,8 +1874,8 @@ export function useCollabReconcile({
     const { texts } = shownLiveRef.current;
     // A text that only grew makes the shorter one needless, so that typing
     // doesn't push older texts out.
-    if (texts.length && onlyInserts(texts[texts.length - 1], markdown))
-      texts.pop();
+    const last = texts.at(-1);
+    if (last !== undefined && onlyInserts(last, markdown)) texts.pop();
     pushEmittedRing(texts, markdown);
   };
 
