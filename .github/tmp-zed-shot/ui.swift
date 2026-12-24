@@ -187,6 +187,7 @@ for line in script.split(separator: "\n").map(String.init) {
     case "click":
         glide(point(p[0], p[1]), 0.35); spin(0.1); calm()
         mouse(.leftMouseDown, at); spin(0.06); mouse(.leftMouseUp, at)
+    case "tap": calm(); mouse(.leftMouseDown, at); spin(0.06); mouse(.leftMouseUp, at)
     case "down": calm(); mouse(.leftMouseDown, at); spin(0.05)
     case "drag": glide(point(p[0], p[1]), Double(p[2])! / 1000, .leftMouseDragged)
     case "up": mouse(.leftMouseUp, at)
@@ -202,6 +203,7 @@ for line in script.split(separator: "\n").map(String.init) {
     case "until": // until shown|gone <seconds>
         let end = Date(timeIntervalSinceNow: Double(p[1])!)
         while (cream() > 30) != (p[0] == "shown") { if Date() > end { fail("picture not \(p[0])") }; spin(0.1) }
+        print(rest, Date().timeIntervalSince1970)
     case "film": wait { try await film.start(rest) }
     case "cut": wait { try await film.stop() }
     case "quit":

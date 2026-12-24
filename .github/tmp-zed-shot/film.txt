@@ -1,1 +1,62 @@
+move 700 690 500
+wait 1500
+film @a.mp4
+wait 700
+move 568 447 600
+wait 120
+down
+drag 470 447 700
+wait 150
+drag 735 447 1000
+wait 250
+up
 wait 100
+move 17 196 750
+wait 120
+tap
+until gone 5
+move 700 690 800
+until shown 20
+wait 1500
+cut
+wait 500
+film @b.mp4
+wait 700
+move 17 196 800
+wait 120
+tap
+until gone 5
+move 640 447 800
+until shown 20
+wait 500
+move 568 447 400
+wait 100
+down
+drag 470 447 700
+wait 150
+drag 735 447 1000
+wait 200
+drag 568 447 600
+wait 100
+up
+move 700 690 600
+wait 1200
+cut
+move 745 274 500
+tap
+move 700 690 500
+wait 1200
+shot @10-changed.png
+move 745 274 500
+tap
+move 700 690 500
+wait 1000
+shot @11-both.png
+move 772 274 500
+tap
+wait 1500
+shot @12-large.png
+key escape
+wait 1000
+shot @13-back.png
+until shown 5
