@@ -3,7 +3,12 @@ import { getRequestUserEmail } from "@agent-native/core/server";
 import { z } from "zod";
 
 import {
+  emailApprovalNotice,
+  mayShowEmail,
+} from "../server/lib/email-approval-notice.js";
+import {
   getQueuedDraft,
+  requireQueuedDraft,
   updateQueuedDraft,
 } from "../server/lib/queued-drafts.js";
 
@@ -48,6 +53,14 @@ export default defineAction({
     const draft = await getQueuedDraft(args.id);
     return (
       draft !== null && (draft.ownerEmail !== me || draft.requesterEmail !== me)
+    );
+  },
+  approvalNotice: async ({ id }, ctx) => {
+    if (!mayShowEmail(ctx)) return undefined;
+    const { draft } = await requireQueuedDraft(id);
+    return emailApprovalNotice(
+      "Changes this queued draft. Before the change it reads:",
+      [draft],
     );
   },
   mcpTool: "search",

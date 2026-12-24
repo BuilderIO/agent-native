@@ -195,7 +195,24 @@ export const warpAlternatives: AlternativesGuide = {
     iterm2: {
       intro:
         "iTerm2 is a free, open-source, Mac-only terminal with settings you can click through and a searchable command history.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/guides/warp/iterm2-command.webp",
+          alt: "iTerm2 with a finished test run picked out as one block, with a row of buttons at its top right, and the Git log above it dimmed",
+          caption:
+            "With shell integration on, one click in iTerm2 selects a command and everything it printed.",
+          width: 1920,
+          height: 960,
+        },
+        {
+          src: "/store-preview/guides/warp/iterm2-split.webp",
+          alt: "An iTerm2 window with two panes, a Git log and a test run on the left and the details of one commit on the right",
+          caption:
+            "iTerm2 with two panes open side by side in the same project.",
+          width: 1920,
+          height: 960,
+        },
+      ],
       review: {
         intro:
           "Open iTerm2 and you get a familiar Mac window with tabs, panes and a Settings window full of switches and menus. Install its shell integration once and it learns your prompts and command history, so it can mark each command, suggest commands as you type and let you click a command to search only inside its output. Where Ghostty stays quiet and asks you to edit a settings file, iTerm2 puts the controls in front of you.",
