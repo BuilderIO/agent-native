@@ -7,29 +7,6 @@ export const miro: GuideData = {
     apps: ["Miro", "Excalidraw", "Mermaid Live Editor"],
     rows: [
       {
-        id: "no-account",
-        name: "Draw without an account",
-        values: ["unknown", "verified", "verified"],
-        note: "We couldn’t verify whether you can start a Miro board without an account.",
-        sources: [
-          "",
-          "https://plus.excalidraw.com/pricing",
-          "https://github.com/mermaid-js/mermaid-live-editor",
-        ],
-        tested: [1, 2],
-      },
-      {
-        id: "guests",
-        name: "Guests can edit without an account",
-        values: ["partial", "verified", "missing"],
-        note: "Miro allows this from the Starter plan. On its free plan, visitors can only look. A Mermaid Live Editor link opens a copy instead.",
-        sources: [
-          "https://miro.com/pricing/",
-          "https://github.com/excalidraw/excalidraw/blob/master/excalidraw-app/collab/Collab.tsx#L605-L668",
-          "https://github.com/mermaid-js/mermaid-live-editor",
-        ],
-      },
-      {
         id: "together",
         name: "Draw together live",
         values: ["verified", "verified", "missing"],
@@ -41,13 +18,13 @@ export const miro: GuideData = {
         ],
       },
       {
-        id: "votes",
-        name: "Votes and a timer",
-        values: ["partial", "missing", "missing"],
-        note: "Miro includes both from the Starter plan.",
+        id: "sticky-notes",
+        name: "Sticky notes",
+        values: ["verified", "verified", "missing"],
+        note: "Excalidraw has its own sticky note tool. Mermaid Live Editor only draws diagrams.",
         sources: [
-          "https://miro.com/pricing/",
-          "https://plus.excalidraw.com/pricing",
+          "https://miro.com/online-sticky-notes/",
+          "https://plus.excalidraw.com/changelog",
           "https://github.com/mermaid-js/mermaid-live-editor",
         ],
       },
@@ -59,17 +36,6 @@ export const miro: GuideData = {
         sources: [
           "https://miro.com/pricing/",
           "https://libraries.excalidraw.com/",
-          "https://github.com/mermaid-js/mermaid-live-editor",
-        ],
-      },
-      {
-        id: "sticky-notes",
-        name: "Sticky notes",
-        values: ["verified", "verified", "missing"],
-        note: "Excalidraw has its own sticky note tool. Mermaid Live Editor only draws diagrams.",
-        sources: [
-          "https://miro.com/online-sticky-notes/",
-          "https://plus.excalidraw.com/changelog",
           "https://github.com/mermaid-js/mermaid-live-editor",
         ],
       },
@@ -97,22 +63,66 @@ export const miro: GuideData = {
         tested: [1],
       },
       {
-        id: "from-text",
-        name: "Turn Mermaid text into a diagram",
-        values: ["unknown", "verified", "verified"],
-        note: "Excalidraw can turn Mermaid text into shapes. We couldn’t verify how Miro handles Mermaid text.",
-        sources: [
-          "",
-          "https://github.com/excalidraw/excalidraw",
-          "https://github.com/mermaid-js/mermaid-live-editor",
-        ],
-        tested: [1, 2],
-      },
-      {
         id: "keep-boards",
         name: "Keep a collection of boards",
         values: ["partial", "partial", "partial"],
         note: "Miro’s free plan keeps three boards editable. Free Excalidraw holds one at a time, and Plus adds folders. Mermaid Live Editor has a history in your browser.",
+        sources: [
+          "https://miro.com/pricing/",
+          "https://plus.excalidraw.com/pricing",
+          "https://github.com/mermaid-js/mermaid-live-editor",
+        ],
+      },
+      {
+        id: "comments",
+        name: "Comments",
+        values: ["verified", "partial", "missing"],
+        note: "Excalidraw’s comments need Plus.",
+        sources: [
+          "https://miro.com/flowchart/",
+          "https://plus.excalidraw.com/pricing",
+          "https://github.com/mermaid-js/mermaid-live-editor",
+        ],
+      },
+      {
+        id: "guests",
+        name: "Guests can edit without an account",
+        values: ["partial", "verified", "missing"],
+        note: "Miro allows this from the Starter plan. On its free plan, visitors can only look. A Mermaid Live Editor link opens a copy instead.",
+        sources: [
+          "https://miro.com/pricing/",
+          "https://github.com/excalidraw/excalidraw/blob/master/excalidraw-app/collab/Collab.tsx#L605-L668",
+          "https://github.com/mermaid-js/mermaid-live-editor",
+        ],
+      },
+      {
+        id: "sharp-export",
+        name: "Save a sharp picture",
+        values: ["partial", "verified", "verified"],
+        note: "Miro’s high-resolution export starts with the Starter plan.",
+        sources: [
+          "https://miro.com/pricing/",
+          "https://plus.excalidraw.com/pricing",
+          "https://github.com/mermaid-js/mermaid-live-editor",
+        ],
+        tested: [2],
+      },
+      {
+        id: "votes",
+        name: "Votes and a timer",
+        values: ["partial", "missing", "missing"],
+        note: "Miro includes both from the Starter plan.",
+        sources: [
+          "https://miro.com/pricing/",
+          "https://plus.excalidraw.com/pricing",
+          "https://github.com/mermaid-js/mermaid-live-editor",
+        ],
+      },
+      {
+        id: "present",
+        name: "Present step by step",
+        values: ["verified", "partial", "missing"],
+        note: "Excalidraw’s presentations need Plus. In the Agent-Native version, the Present frames mod lets you step through frames. Miro has slides.",
         sources: [
           "https://miro.com/pricing/",
           "https://plus.excalidraw.com/pricing",
@@ -142,39 +152,6 @@ export const miro: GuideData = {
         ],
       },
       {
-        id: "connect",
-        name: "Connect to other work apps",
-        values: ["verified", "partial", "missing"],
-        note: "Miro lists more than 250 connections. Excalidraw lists a few, including Notion and Obsidian.",
-        sources: [
-          "https://miro.com/pricing/",
-          "https://plus.excalidraw.com/pricing",
-          "https://github.com/mermaid-js/mermaid-live-editor",
-        ],
-      },
-      {
-        id: "comments",
-        name: "Comments",
-        values: ["verified", "partial", "missing"],
-        note: "Excalidraw’s comments need Plus.",
-        sources: [
-          "https://miro.com/flowchart/",
-          "https://plus.excalidraw.com/pricing",
-          "https://github.com/mermaid-js/mermaid-live-editor",
-        ],
-      },
-      {
-        id: "present",
-        name: "Present step by step",
-        values: ["verified", "partial", "missing"],
-        note: "Excalidraw’s presentations need Plus. In the Agent-Native version, the Present frames mod lets you step through frames. Miro has slides.",
-        sources: [
-          "https://miro.com/pricing/",
-          "https://plus.excalidraw.com/pricing",
-          "https://github.com/mermaid-js/mermaid-live-editor",
-        ],
-      },
-      {
         id: "tables",
         name: "Put a table on the board",
         values: ["verified", "mod", "missing"],
@@ -187,16 +164,27 @@ export const miro: GuideData = {
         mod: "Paste table",
       },
       {
-        id: "sharp-export",
-        name: "Save a sharp picture",
-        values: ["partial", "verified", "verified"],
-        note: "Miro’s high-resolution export starts with the Starter plan.",
+        id: "connect",
+        name: "Connect to other work apps",
+        values: ["verified", "partial", "missing"],
+        note: "Miro lists more than 250 connections. Excalidraw lists a few, including Notion and Obsidian.",
         sources: [
           "https://miro.com/pricing/",
           "https://plus.excalidraw.com/pricing",
           "https://github.com/mermaid-js/mermaid-live-editor",
         ],
-        tested: [2],
+      },
+      {
+        id: "from-text",
+        name: "Turn Mermaid text into a diagram",
+        values: ["unknown", "verified", "verified"],
+        note: "Excalidraw can turn Mermaid text into shapes. We couldn’t verify how Miro handles Mermaid text.",
+        sources: [
+          "",
+          "https://github.com/excalidraw/excalidraw",
+          "https://github.com/mermaid-js/mermaid-live-editor",
+        ],
+        tested: [1, 2],
       },
       {
         id: "ai",
@@ -219,6 +207,18 @@ export const miro: GuideData = {
           "https://github.com/excalidraw/excalidraw#readme",
           "https://github.com/mermaid-js/mermaid-live-editor",
         ],
+      },
+      {
+        id: "no-account",
+        name: "Draw without an account",
+        values: ["unknown", "verified", "verified"],
+        note: "We couldn’t verify whether you can start a Miro board without an account.",
+        sources: [
+          "",
+          "https://plus.excalidraw.com/pricing",
+          "https://github.com/mermaid-js/mermaid-live-editor",
+        ],
+        tested: [1, 2],
       },
       {
         id: "open-source",

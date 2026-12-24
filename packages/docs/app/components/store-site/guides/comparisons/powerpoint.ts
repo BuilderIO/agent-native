@@ -9,6 +9,17 @@ export const powerpoint: GuideData = {
     apps: ["Microsoft PowerPoint", "DeckCraft", "Open Slide"],
     rows: [
       {
+        id: "slide-layouts",
+        name: "Slide layouts",
+        values: ["verified", "verified", "partial"],
+        note: "Open Slide has themes instead of layouts with placeholders. Your agent builds each page.",
+        sources: [
+          "https://support.microsoft.com/en-us/powerpoint/training/apply-a-slide-layout",
+          "https://github.com/storytold/deckcraft#readme",
+          "https://open-slide.dev/docs",
+        ],
+      },
+      {
         id: "editable-pptx-files",
         name: "Edit PowerPoint files",
         values: ["verified", "verified", "missing"],
@@ -19,40 +30,6 @@ export const powerpoint: GuideData = {
           "https://github.com/open-slide/open-slide/blob/f6fbfe2424429b030f761a2e2cea269550c639cf/packages/core/src/vite/open-slide-plugin.ts#L29-L38",
         ],
         tested: [0, 1],
-      },
-      {
-        id: "live-editing",
-        name: "Work on a deck together, live",
-        values: ["unknown", "missing", "missing"],
-        note: "With DeckCraft and Open Slide, take turns with the file.",
-        sources: [
-          "",
-          "https://github.com/storytold/deckcraft/issues/919",
-          "https://github.com/open-slide/open-slide#readme",
-        ],
-      },
-      {
-        id: "macro-decks",
-        name: "Open decks with macros",
-        values: ["verified", "missing", "missing"],
-        note: "DeckCraft doesn’t support PPTM files. If you have a PPTX copy without macros, use that instead. In PowerPoint for Mac, a macro we wrote ourselves ran after the usual warning and was still there after saving. We didn’t try macros made on Windows.",
-        sources: [
-          "",
-          "https://github.com/storytold/deckcraft/issues/523",
-          "https://github.com/open-slide/open-slide#readme",
-        ],
-        tested: [0],
-      },
-      {
-        id: "slide-layouts",
-        name: "Slide layouts",
-        values: ["verified", "verified", "partial"],
-        note: "Open Slide has themes instead of layouts with placeholders. Your agent builds each page.",
-        sources: [
-          "https://support.microsoft.com/en-us/powerpoint/training/apply-a-slide-layout",
-          "https://github.com/storytold/deckcraft#readme",
-          "https://open-slide.dev/docs",
-        ],
       },
       {
         id: "presenter-view",
@@ -78,6 +55,17 @@ export const powerpoint: GuideData = {
         tested: [1],
       },
       {
+        id: "slide-comments",
+        name: "Comments",
+        values: ["verified", "verified", "verified"],
+        note: "Open Slide pins comments to an element so your agent can act on them.",
+        sources: [
+          "https://support.microsoft.com/en-us/powerpoint/training/add-change-hide-or-delete-comments-in-a-presentation",
+          "https://github.com/storytold/deckcraft#readme",
+          "https://github.com/open-slide/open-slide#readme",
+        ],
+      },
+      {
         id: "hidden-slides",
         name: "Skip or hide slides",
         values: ["verified", "verified", "mod"],
@@ -88,6 +76,17 @@ export const powerpoint: GuideData = {
           "https://github.com/open-slide/open-slide/issues/716",
         ],
         mod: "Skip slides",
+      },
+      {
+        id: "slide-transitions",
+        name: "Transitions",
+        values: ["verified", "verified", "verified"],
+        note: "Some effects look different in DeckCraft. Rehearse the ones that matter.",
+        sources: [
+          "https://support.microsoft.com/en-us/powerpoint/training/add-change-or-remove-transitions-between-slides",
+          "https://github.com/storytold/deckcraft/blob/99f845c691382f9d6e38d224cd19b617ac49096d/docs/animation-parity.md#L35-L48",
+          "https://github.com/open-slide/open-slide#readme",
+        ],
       },
       {
         id: "print-handouts",
@@ -103,24 +102,13 @@ export const powerpoint: GuideData = {
         mod: "Print handouts",
       },
       {
-        id: "slide-comments",
-        name: "Comments",
-        values: ["verified", "verified", "verified"],
-        note: "Open Slide pins comments to an element so your agent can act on them.",
+        id: "live-editing",
+        name: "Work on a deck together, live",
+        values: ["unknown", "missing", "missing"],
+        note: "With DeckCraft and Open Slide, take turns with the file.",
         sources: [
-          "https://support.microsoft.com/en-us/powerpoint/training/add-change-hide-or-delete-comments-in-a-presentation",
-          "https://github.com/storytold/deckcraft#readme",
-          "https://github.com/open-slide/open-slide#readme",
-        ],
-      },
-      {
-        id: "slide-transitions",
-        name: "Transitions",
-        values: ["verified", "verified", "verified"],
-        note: "Some effects look different in DeckCraft. Rehearse the ones that matter.",
-        sources: [
-          "https://support.microsoft.com/en-us/powerpoint/training/add-change-or-remove-transitions-between-slides",
-          "https://github.com/storytold/deckcraft/blob/99f845c691382f9d6e38d224cd19b617ac49096d/docs/animation-parity.md#L35-L48",
+          "",
+          "https://github.com/storytold/deckcraft/issues/919",
           "https://github.com/open-slide/open-slide#readme",
         ],
       },
@@ -135,6 +123,18 @@ export const powerpoint: GuideData = {
           "https://github.com/open-slide/open-slide#readme",
         ],
         tested: [0, 1],
+      },
+      {
+        id: "macro-decks",
+        name: "Open decks with macros",
+        values: ["verified", "missing", "missing"],
+        note: "DeckCraft doesn’t support PPTM files. If you have a PPTX copy without macros, use that instead. In PowerPoint for Mac, a macro we wrote ourselves ran after the usual warning and was still there after saving. We didn’t try macros made on Windows.",
+        sources: [
+          "",
+          "https://github.com/storytold/deckcraft/issues/523",
+          "https://github.com/open-slide/open-slide#readme",
+        ],
+        tested: [0],
       },
     ],
   },

@@ -18,26 +18,6 @@ export const datagrip: GuideData = {
         tested: [0],
       },
       {
-        id: "join-completion",
-        name: "Finish a join from your table links",
-        values: ["verified", "verified"],
-        note: "Both can write the matching columns of a join from the links between your tables.",
-        sources: [
-          "https://www.jetbrains.com/help/datagrip/auto-completing-code.html",
-          "https://github.com/dbeaver/dbeaver/releases/tag/26.2.5",
-        ],
-      },
-      {
-        id: "safe-rename",
-        name: "Rename something everywhere it’s used",
-        values: ["verified", "missing"],
-        note: "DataGrip updates the places that use the old name and shows you the list first. For DBeaver, even renaming an alias across one script is an open request.",
-        sources: [
-          "https://www.jetbrains.com/help/datagrip/refactoring-source-code.html",
-          "https://github.com/dbeaver/dbeaver/issues/37146",
-        ],
-      },
-      {
         id: "pending-edits",
         name: "Hold edits until you save",
         values: ["verified", "verified"],
@@ -66,6 +46,56 @@ export const datagrip: GuideData = {
         sources: [
           "https://www.jetbrains.com/help/datagrip/data-sources-and-drivers-dialog.html",
           "https://github.com/dbeaver/dbeaver/wiki/Managing-security-restrictions-for-database-connection",
+        ],
+      },
+      {
+        id: "common-databases",
+        name: "PostgreSQL, MySQL, SQLite, SQL Server, Oracle and DuckDB",
+        values: ["verified", "verified"],
+        note: "Both connect to all six. DBeaver does it for free.",
+        sources: [
+          "https://www.jetbrains.com/datagrip/features/",
+          "https://github.com/dbeaver/dbeaver#readme",
+        ],
+      },
+      {
+        id: "import-csv",
+        name: "Import a CSV file",
+        values: ["verified", "verified"],
+        note: "Both load a CSV into a table.",
+        sources: [
+          "https://www.jetbrains.com/help/datagrip/import-data.html",
+          "https://github.com/dbeaver/dbeaver/wiki/Data-import",
+        ],
+      },
+      {
+        id: "export-text",
+        name: "Export to CSV and JSON",
+        values: ["verified", "verified"],
+        note: "Both export a table or a query result.",
+        sources: [
+          "https://www.jetbrains.com/help/datagrip/export-data.html",
+          "https://github.com/dbeaver/dbeaver/wiki/Data-transfer",
+        ],
+      },
+      {
+        id: "safe-rename",
+        name: "Rename something everywhere it’s used",
+        values: ["verified", "missing"],
+        note: "DataGrip updates the places that use the old name and shows you the list first. For DBeaver, even renaming an alias across one script is an open request.",
+        sources: [
+          "https://www.jetbrains.com/help/datagrip/refactoring-source-code.html",
+          "https://github.com/dbeaver/dbeaver/issues/37146",
+        ],
+      },
+      {
+        id: "join-completion",
+        name: "Finish a join from your table links",
+        values: ["verified", "verified"],
+        note: "Both can write the matching columns of a join from the links between your tables.",
+        sources: [
+          "https://www.jetbrains.com/help/datagrip/auto-completing-code.html",
+          "https://github.com/dbeaver/dbeaver/releases/tag/26.2.5",
         ],
       },
       {
@@ -121,56 +151,6 @@ export const datagrip: GuideData = {
         ],
       },
       {
-        id: "common-databases",
-        name: "PostgreSQL, MySQL, SQLite, SQL Server, Oracle and DuckDB",
-        values: ["verified", "verified"],
-        note: "Both connect to all six. DBeaver does it for free.",
-        sources: [
-          "https://www.jetbrains.com/datagrip/features/",
-          "https://github.com/dbeaver/dbeaver#readme",
-        ],
-      },
-      {
-        id: "mongodb",
-        name: "MongoDB",
-        values: ["verified", "partial"],
-        note: "DBeaver connects to MongoDB in Lite and higher editions.",
-        sources: [
-          "https://www.jetbrains.com/help/datagrip/mongodb.html",
-          "https://github.com/dbeaver/dbeaver#readme",
-        ],
-      },
-      {
-        id: "less-common-databases",
-        name: "Firebird and Teradata",
-        values: ["partial", "verified"],
-        note: "DataGrip connects to both with basic support. Free DBeaver lists both.",
-        sources: [
-          "https://www.jetbrains.com/help/datagrip/other-databases.html",
-          "https://github.com/dbeaver/dbeaver#readme",
-        ],
-      },
-      {
-        id: "import-csv",
-        name: "Import a CSV file",
-        values: ["verified", "verified"],
-        note: "Both load a CSV into a table.",
-        sources: [
-          "https://www.jetbrains.com/help/datagrip/import-data.html",
-          "https://github.com/dbeaver/dbeaver/wiki/Data-import",
-        ],
-      },
-      {
-        id: "export-text",
-        name: "Export to CSV and JSON",
-        values: ["verified", "verified"],
-        note: "Both export a table or a query result.",
-        sources: [
-          "https://www.jetbrains.com/help/datagrip/export-data.html",
-          "https://github.com/dbeaver/dbeaver/wiki/Data-transfer",
-        ],
-      },
-      {
         id: "export-excel",
         name: "Export to Excel",
         values: ["verified", "verified"],
@@ -211,6 +191,46 @@ export const datagrip: GuideData = {
         ],
       },
       {
+        id: "git",
+        name: "Keep your SQL files in Git",
+        values: ["verified", "partial"],
+        note: "Free DBeaver needs an extension for Git. DataGrip has it built in.",
+        sources: [
+          "https://www.jetbrains.com/help/datagrip/version-control-integration.html",
+          "https://github.com/dbeaver/dbeaver/wiki/Project-team-work",
+        ],
+      },
+      {
+        id: "visual-query-builder",
+        name: "Build a query by dragging tables",
+        values: ["missing", "partial"],
+        note: "It’s a long-standing request for DataGrip. DBeaver has one in Lite and higher editions.",
+        sources: [
+          "https://youtrack.jetbrains.com/issue/DBE-2638",
+          "https://github.com/dbeaver/dbeaver/wiki/Visual-Query-Builder",
+        ],
+      },
+      {
+        id: "plugins",
+        name: "Plug-ins",
+        values: ["verified", "verified"],
+        note: "Both accept plug-ins. DBeaver’s come from the Eclipse world.",
+        sources: [
+          "https://www.jetbrains.com/help/datagrip/managing-plugins.html",
+          "https://github.com/dbeaver/dbeaver/wiki/Eclipse-extensions",
+        ],
+      },
+      {
+        id: "scheduled-tasks",
+        name: "Run a job on a schedule",
+        values: ["missing", "partial"],
+        note: "It’s an open request for DataGrip. DBeaver keeps its scheduler for Enterprise and Ultimate.",
+        sources: [
+          "https://youtrack.jetbrains.com/issue/DBE-6657",
+          "https://github.com/dbeaver/dbeaver/wiki/Task-Scheduler",
+        ],
+      },
+      {
         id: "ai-chat",
         name: "Ask AI about your database",
         values: ["verified", "verified"],
@@ -231,43 +251,23 @@ export const datagrip: GuideData = {
         ],
       },
       {
-        id: "git",
-        name: "Keep your SQL files in Git",
+        id: "mongodb",
+        name: "MongoDB",
         values: ["verified", "partial"],
-        note: "Free DBeaver needs an extension for Git. DataGrip has it built in.",
+        note: "DBeaver connects to MongoDB in Lite and higher editions.",
         sources: [
-          "https://www.jetbrains.com/help/datagrip/version-control-integration.html",
-          "https://github.com/dbeaver/dbeaver/wiki/Project-team-work",
+          "https://www.jetbrains.com/help/datagrip/mongodb.html",
+          "https://github.com/dbeaver/dbeaver#readme",
         ],
       },
       {
-        id: "plugins",
-        name: "Plug-ins",
-        values: ["verified", "verified"],
-        note: "Both accept plug-ins. DBeaver’s come from the Eclipse world.",
+        id: "less-common-databases",
+        name: "Firebird and Teradata",
+        values: ["partial", "verified"],
+        note: "DataGrip connects to both with basic support. Free DBeaver lists both.",
         sources: [
-          "https://www.jetbrains.com/help/datagrip/managing-plugins.html",
-          "https://github.com/dbeaver/dbeaver/wiki/Eclipse-extensions",
-        ],
-      },
-      {
-        id: "visual-query-builder",
-        name: "Build a query by dragging tables",
-        values: ["missing", "partial"],
-        note: "It’s a long-standing request for DataGrip. DBeaver has one in Lite and higher editions.",
-        sources: [
-          "https://youtrack.jetbrains.com/issue/DBE-2638",
-          "https://github.com/dbeaver/dbeaver/wiki/Visual-Query-Builder",
-        ],
-      },
-      {
-        id: "scheduled-tasks",
-        name: "Run a job on a schedule",
-        values: ["missing", "partial"],
-        note: "It’s an open request for DataGrip. DBeaver keeps its scheduler for Enterprise and Ultimate.",
-        sources: [
-          "https://youtrack.jetbrains.com/issue/DBE-6657",
-          "https://github.com/dbeaver/dbeaver/wiki/Task-Scheduler",
+          "https://www.jetbrains.com/help/datagrip/other-databases.html",
+          "https://github.com/dbeaver/dbeaver#readme",
         ],
       },
       {

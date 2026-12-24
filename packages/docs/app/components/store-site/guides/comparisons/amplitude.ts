@@ -7,56 +7,6 @@ export const amplitude: GuideData = {
     apps: ["Amplitude", "PostHog"],
     rows: [
       {
-        id: "user-paths",
-        name: "User paths",
-        values: ["verified", "partial"],
-        note: "Amplitude calls this Journeys. PostHog’s free plan has basic paths. Choosing where a path ends, grouping similar pages or following more than five steps needs the paid plan.",
-        sources: [
-          "https://amplitude.com/docs/analytics/charts/journeys/journeys-understand-paths",
-          "https://posthog.com/product-analytics/pricing",
-        ],
-      },
-      {
-        id: "behavioral-cohorts",
-        name: "Behavioral cohorts",
-        values: ["partial", "verified"],
-        note: "Amplitude leaves saved behavioral cohorts out of its free plan.",
-        sources: [
-          "https://amplitude.com/pricing",
-          "https://posthog.com/docs/data/cohorts",
-        ],
-      },
-      {
-        id: "error-tracking",
-        name: "Error tracking",
-        values: ["partial", "verified"],
-        note: "Amplitude shows errors inside a recorded visit and in charts. PostHog has a separate error tracker, with 100,000 errors a month free.",
-        sources: [
-          "https://amplitude.com/docs/session-replay/inspect-replay-errors",
-          "https://posthog.com/pricing",
-        ],
-      },
-      {
-        id: "source-code",
-        name: "Read the source code",
-        values: ["missing", "verified"],
-        note: "Amplitude’s service is closed, though its tracking code is public. Most of PostHog is MIT licensed, while its enterprise features have a separate paid license.",
-        sources: [
-          "https://amplitude.com/terms",
-          "https://github.com/PostHog/posthog/blob/master/LICENSE",
-        ],
-      },
-      {
-        id: "self-hosting",
-        name: "Run it on your own servers",
-        values: ["missing", "partial"],
-        note: "PostHog has a free version to run yourself, without support. It recommends its hosted service for most companies.",
-        sources: [
-          "https://amplitude.com/terms",
-          "https://posthog.com/docs/self-host/open-source/disclaimer",
-        ],
-      },
-      {
         id: "conversion-funnels",
         name: "Conversion funnels",
         values: ["verified", "verified"],
@@ -77,6 +27,26 @@ export const amplitude: GuideData = {
         ],
       },
       {
+        id: "user-paths",
+        name: "User paths",
+        values: ["verified", "partial"],
+        note: "Amplitude calls this Journeys. PostHog’s free plan has basic paths. Choosing where a path ends, grouping similar pages or following more than five steps needs the paid plan.",
+        sources: [
+          "https://amplitude.com/docs/analytics/charts/journeys/journeys-understand-paths",
+          "https://posthog.com/product-analytics/pricing",
+        ],
+      },
+      {
+        id: "behavioral-cohorts",
+        name: "Behavioral cohorts",
+        values: ["partial", "verified"],
+        note: "Amplitude leaves saved behavioral cohorts out of its free plan.",
+        sources: [
+          "https://amplitude.com/pricing",
+          "https://posthog.com/docs/data/cohorts",
+        ],
+      },
+      {
         id: "session-replay",
         name: "Session replay",
         values: ["verified", "verified"],
@@ -84,6 +54,26 @@ export const amplitude: GuideData = {
         sources: [
           "https://amplitude.com/docs/session-replay",
           "https://posthog.com/docs/session-replay",
+        ],
+      },
+      {
+        id: "feature-flags",
+        name: "Feature flags",
+        values: ["verified", "verified"],
+        note: "Both include them on the free plan.",
+        sources: [
+          "https://amplitude.com/pricing",
+          "https://posthog.com/pricing",
+        ],
+      },
+      {
+        id: "error-tracking",
+        name: "Error tracking",
+        values: ["partial", "verified"],
+        note: "Amplitude shows errors inside a recorded visit and in charts. PostHog has a separate error tracker, with 100,000 errors a month free.",
+        sources: [
+          "https://amplitude.com/docs/session-replay/inspect-replay-errors",
+          "https://posthog.com/pricing",
         ],
       },
       {
@@ -97,13 +87,23 @@ export const amplitude: GuideData = {
         ],
       },
       {
-        id: "feature-flags",
-        name: "Feature flags",
-        values: ["verified", "verified"],
-        note: "Both include them on the free plan.",
+        id: "self-hosting",
+        name: "Run it on your own servers",
+        values: ["missing", "partial"],
+        note: "PostHog has a free version to run yourself, without support. It recommends its hosted service for most companies.",
         sources: [
-          "https://amplitude.com/pricing",
-          "https://posthog.com/pricing",
+          "https://amplitude.com/terms",
+          "https://posthog.com/docs/self-host/open-source/disclaimer",
+        ],
+      },
+      {
+        id: "source-code",
+        name: "Read the source code",
+        values: ["missing", "verified"],
+        note: "Amplitude’s service is closed, though its tracking code is public. Most of PostHog is MIT licensed, while its enterprise features have a separate paid license.",
+        sources: [
+          "https://amplitude.com/terms",
+          "https://github.com/PostHog/posthog/blob/master/LICENSE",
         ],
       },
     ],

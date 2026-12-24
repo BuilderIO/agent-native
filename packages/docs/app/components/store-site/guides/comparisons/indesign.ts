@@ -7,16 +7,6 @@ export const indesign: GuideData = {
     apps: ["Adobe InDesign", "DesignCraft"],
     rows: [
       {
-        id: "save-indd-files",
-        name: "Save .indd files",
-        values: ["verified", "missing"],
-        note: "DesignCraft saves its own format and exports IDML, the exchange format.",
-        sources: [
-          "https://helpx.adobe.com/indesign/desktop/get-started/system-and-product-info/supported-file-formats.html",
-          "https://github.com/storytold/designcraft#readme",
-        ],
-      },
-      {
         id: "open-indd-files",
         name: "Open .indd files",
         values: ["verified", "partial"],
@@ -24,77 +14,6 @@ export const indesign: GuideData = {
         sources: [
           "https://helpx.adobe.com/indesign/desktop/get-started/system-and-product-info/supported-file-formats.html",
           "https://github.com/storytold/designcraft/issues/3941",
-        ],
-        tested: [1],
-      },
-      {
-        id: "open-and-save-idml",
-        name: "Open and save IDML",
-        values: ["verified", "partial"],
-        note: "IDML is the exchange format for moving a layout between the two. DesignCraft’s makers say the return trip isn’t proven on real files, and DesignCraft drops endnotes when it opens an IDML file.",
-        sources: [
-          "https://helpx.adobe.com/indesign/desktop/get-started/system-and-product-info/supported-file-formats.html",
-          "https://github.com/storytold/designcraft/blob/main/docs/gaps.md#3-idml-round-trip-isnt-proven-on-real-files-ff",
-        ],
-      },
-      {
-        id: "tables",
-        name: "Tables",
-        values: ["verified", "partial"],
-        note: "DesignCraft handles headers, merged cells and tables that run over several pages. Some of InDesign’s table options are missing.",
-        sources: [
-          "https://helpx.adobe.com/indesign/desktop/add-tables-and-data/format-tables/combine-tables.html",
-          "https://github.com/storytold/designcraft/blob/main/docs/gaps.md#12-tables-in-depth-f",
-        ],
-      },
-      {
-        id: "contents-indexes-and-multi-file-books",
-        name: "Contents, indexes and multi-file books",
-        values: ["verified", "partial"],
-        note: "DesignCraft can join chapters into a book and make one table of contents. It can’t build one index across the book.",
-        sources: [
-          "https://helpx.adobe.com/indesign/desktop/indexes-and-references/add-a-table-of-contents/generate-maintain-tocs.html",
-          "https://github.com/storytold/designcraft/blob/main/docs/gaps.md#15-long-documents-in-depth-f",
-        ],
-      },
-      {
-        id: "spelling-and-hyphenation-in-many-languages",
-        name: "Spelling and hyphenation in many languages",
-        values: ["verified", "partial"],
-        note: "DesignCraft has an English spelling dictionary. Other languages need a dictionary you install, and hyphenation covers about two dozen languages.",
-        sources: [
-          "https://helpx.adobe.com/indesign/desktop/language-and-proofing/spell-check/check-spelling.html",
-          "https://github.com/storytold/designcraft/blob/main/docs/gaps.md#13-hyphenation-and-spelling-languages-t-l",
-        ],
-      },
-      {
-        id: "indesign-plug-ins-and-scripts",
-        name: "InDesign plug-ins and scripts",
-        values: ["verified", "missing"],
-        note: "DesignCraft has its own scripts and lets AI agents control it, but tools made for InDesign don’t run.",
-        sources: [
-          "https://helpx.adobe.com/indesign/desktop/app-integrations/install-plugins.html",
-          "https://github.com/storytold/designcraft/blob/main/docs/gaps.md#22-indesign-scripting-compatibility-e",
-        ],
-      },
-      {
-        id: "share-a-link-for-comments",
-        name: "Share a link for comments",
-        values: ["verified", "missing"],
-        note: "InDesign can collect comments on a web link. With DesignCraft, send a PDF.",
-        sources: [
-          "https://helpx.adobe.com/sg/indesign/desktop/collaborate-and-review/share-and-collaborate/share-for-review-overview.html",
-          "https://github.com/storytold/designcraft/blob/main/docs/target-app-parity.md",
-        ],
-      },
-      {
-        id: "pdf-x-files-for-printers",
-        name: "PDF/X files for printers",
-        values: ["verified", "partial"],
-        note: "Ordinary photos pass in DesignCraft’s PDF/X-4. RGB (screen) colors you pick in the layout, or RGB inside a placed PDF, can fail its check. The older PDF/X-1a converts RGB for you, but an open report describes gray or brown bands in pictures with blue gradients. Ask your printer which one they take, and check a proof.",
-        sources: [
-          "https://helpx.adobe.com/indesign/desktop/print/print-production-and-file-creation/produce-print-ready-pdf-files.html",
-          "https://github.com/storytold/designcraft/issues/4194",
         ],
         tested: [1],
       },
@@ -110,16 +29,6 @@ export const indesign: GuideData = {
         tested: [1],
       },
       {
-        id: "parent-pages",
-        name: "Parent pages",
-        values: ["verified", "verified"],
-        note: "Put page numbers and repeating artwork on a parent page and every page follows.",
-        sources: [
-          "https://helpx.adobe.com/indesign/desktop/create-and-organize-pages/create-and-manage-parent-pages/about-parent-pages.html",
-          "https://github.com/storytold/designcraft#readme",
-        ],
-      },
-      {
         id: "paragraph-and-character-styles",
         name: "Paragraph and character styles",
         values: ["verified", "verified"],
@@ -131,15 +40,24 @@ export const indesign: GuideData = {
         tested: [1],
       },
       {
-        id: "personalized-copies-from-a-spreadsheet",
-        name: "Personalized copies from a spreadsheet",
-        values: ["verified", "partial"],
-        note: "Both call this Data Merge. It fills names, addresses or pictures into a template. In the web edition that Get installs, we couldn’t choose a spreadsheet file. The maker offers this in its desktop app.",
+        id: "parent-pages",
+        name: "Parent pages",
+        values: ["verified", "verified"],
+        note: "Put page numbers and repeating artwork on a parent page and every page follows.",
         sources: [
-          "https://helpx.adobe.com/indesign/desktop/automation-and-scripting/merge-data/merge-data.html",
-          "https://github.com/storytold/designcraft/blob/v0.22.0/docs/target-app-parity.md#L285",
+          "https://helpx.adobe.com/indesign/desktop/create-and-organize-pages/create-and-manage-parent-pages/about-parent-pages.html",
+          "https://github.com/storytold/designcraft#readme",
         ],
-        tested: [1],
+      },
+      {
+        id: "tables",
+        name: "Tables",
+        values: ["verified", "partial"],
+        note: "DesignCraft handles headers, merged cells and tables that run over several pages. Some of InDesign’s table options are missing.",
+        sources: [
+          "https://helpx.adobe.com/indesign/desktop/add-tables-and-data/format-tables/combine-tables.html",
+          "https://github.com/storytold/designcraft/blob/main/docs/gaps.md#12-tables-in-depth-f",
+        ],
       },
       {
         id: "warnings-before-you-print-and-packaging",
@@ -148,6 +66,47 @@ export const indesign: GuideData = {
         note: "Both list missing fonts, missing pictures and text that doesn’t fit, and can gather everything into one folder.",
         sources: [
           "https://helpx.adobe.com/indesign/desktop/print/preflight/create-and-manage-preflight-profiles.html",
+          "https://github.com/storytold/designcraft/blob/main/docs/target-app-parity.md",
+        ],
+      },
+      {
+        id: "pdf-x-files-for-printers",
+        name: "PDF/X files for printers",
+        values: ["verified", "partial"],
+        note: "Ordinary photos pass in DesignCraft’s PDF/X-4. RGB (screen) colors you pick in the layout, or RGB inside a placed PDF, can fail its check. The older PDF/X-1a converts RGB for you, but an open report describes gray or brown bands in pictures with blue gradients. Ask your printer which one they take, and check a proof.",
+        sources: [
+          "https://helpx.adobe.com/indesign/desktop/print/print-production-and-file-creation/produce-print-ready-pdf-files.html",
+          "https://github.com/storytold/designcraft/issues/4194",
+        ],
+        tested: [1],
+      },
+      {
+        id: "spelling-and-hyphenation-in-many-languages",
+        name: "Spelling and hyphenation in many languages",
+        values: ["verified", "partial"],
+        note: "DesignCraft has an English spelling dictionary. Other languages need a dictionary you install, and hyphenation covers about two dozen languages.",
+        sources: [
+          "https://helpx.adobe.com/indesign/desktop/language-and-proofing/spell-check/check-spelling.html",
+          "https://github.com/storytold/designcraft/blob/main/docs/gaps.md#13-hyphenation-and-spelling-languages-t-l",
+        ],
+      },
+      {
+        id: "save-indd-files",
+        name: "Save .indd files",
+        values: ["verified", "missing"],
+        note: "DesignCraft saves its own format and exports IDML, the exchange format.",
+        sources: [
+          "https://helpx.adobe.com/indesign/desktop/get-started/system-and-product-info/supported-file-formats.html",
+          "https://github.com/storytold/designcraft#readme",
+        ],
+      },
+      {
+        id: "share-a-link-for-comments",
+        name: "Share a link for comments",
+        values: ["verified", "missing"],
+        note: "InDesign can collect comments on a web link. With DesignCraft, send a PDF.",
+        sources: [
+          "https://helpx.adobe.com/sg/indesign/desktop/collaborate-and-review/share-and-collaborate/share-for-review-overview.html",
           "https://github.com/storytold/designcraft/blob/main/docs/target-app-parity.md",
         ],
       },
@@ -171,6 +130,47 @@ export const indesign: GuideData = {
           "https://github.com/storytold/designcraft#readme",
         ],
         tested: [1],
+      },
+      {
+        id: "open-and-save-idml",
+        name: "Open and save IDML",
+        values: ["verified", "partial"],
+        note: "IDML is the exchange format for moving a layout between the two. DesignCraft’s makers say the return trip isn’t proven on real files, and DesignCraft drops endnotes when it opens an IDML file.",
+        sources: [
+          "https://helpx.adobe.com/indesign/desktop/get-started/system-and-product-info/supported-file-formats.html",
+          "https://github.com/storytold/designcraft/blob/main/docs/gaps.md#3-idml-round-trip-isnt-proven-on-real-files-ff",
+        ],
+      },
+      {
+        id: "contents-indexes-and-multi-file-books",
+        name: "Contents, indexes and multi-file books",
+        values: ["verified", "partial"],
+        note: "DesignCraft can join chapters into a book and make one table of contents. It can’t build one index across the book.",
+        sources: [
+          "https://helpx.adobe.com/indesign/desktop/indexes-and-references/add-a-table-of-contents/generate-maintain-tocs.html",
+          "https://github.com/storytold/designcraft/blob/main/docs/gaps.md#15-long-documents-in-depth-f",
+        ],
+      },
+      {
+        id: "personalized-copies-from-a-spreadsheet",
+        name: "Personalized copies from a spreadsheet",
+        values: ["verified", "partial"],
+        note: "Both call this Data Merge. It fills names, addresses or pictures into a template. In the web edition that Get installs, we couldn’t choose a spreadsheet file. The maker offers this in its desktop app.",
+        sources: [
+          "https://helpx.adobe.com/indesign/desktop/automation-and-scripting/merge-data/merge-data.html",
+          "https://github.com/storytold/designcraft/blob/v0.22.0/docs/target-app-parity.md#L285",
+        ],
+        tested: [1],
+      },
+      {
+        id: "indesign-plug-ins-and-scripts",
+        name: "InDesign plug-ins and scripts",
+        values: ["verified", "missing"],
+        note: "DesignCraft has its own scripts and lets AI agents control it, but tools made for InDesign don’t run.",
+        sources: [
+          "https://helpx.adobe.com/indesign/desktop/app-integrations/install-plugins.html",
+          "https://github.com/storytold/designcraft/blob/main/docs/gaps.md#22-indesign-scripting-compatibility-e",
+        ],
       },
     ],
   },

@@ -7,43 +7,6 @@ export const manus: GuideData = {
     apps: ["Manus", "OpenClaw"],
     rows: [
       {
-        id: "laptop-closed",
-        name: "Keep working with your laptop closed",
-        values: ["verified", "partial"],
-        note: "OpenClaw stops when its computer sleeps. Run it on another machine that stays on.",
-        sources: [
-          "https://manus.im/en/blog/manus-cloud-computer",
-          "https://docs.openclaw.ai/gateway/remote",
-        ],
-      },
-      {
-        id: "slides-websites",
-        name: "Make slides and websites you can edit",
-        values: ["verified", "partial"],
-        note: "OpenClaw can write the files, but has no visual editor for them.",
-        sources: [
-          "https://manus.im/docs/features/slides",
-          "https://docs.openclaw.ai/",
-        ],
-      },
-      {
-        id: "local-model",
-        name: "Run on a model on your own computer",
-        values: ["missing", "verified"],
-        note: "Manus’s own assistant runs in the cloud.",
-        sources: ["https://manus.im/models", "https://docs.openclaw.ai/"],
-      },
-      {
-        id: "schedules",
-        name: "Run work on a schedule",
-        values: ["verified", "partial"],
-        note: "The free Manus plan allows two schedules. OpenClaw from its own site can run scheduled tasks. The Agent-Native version has schedules turned off.",
-        sources: [
-          "https://manus.im/docs/automations",
-          "https://github.com/BuilderIO/agent-native-desktop/blob/6ac2ceae04dee9a441ae0492efcfe989985a38af/apps/desktop/src/electron/localWeb/openclaw.ts#L93-L95",
-        ],
-      },
-      {
         id: "research-many",
         name: "Research many items at once",
         values: ["verified", "verified"],
@@ -51,26 +14,6 @@ export const manus: GuideData = {
         sources: [
           "https://manus.im/docs/features/wide-research",
           "https://docs.openclaw.ai/tools/subagents/operations",
-        ],
-      },
-      {
-        id: "signed-in-sites",
-        name: "Use sites you’re signed in to",
-        values: ["verified", "verified"],
-        note: "Manus uses a browser extension and asks you to approve each session. OpenClaw can use your own Chrome in two ways, and only one of them asks first.",
-        sources: [
-          "https://manus.im/docs/features/browser-operator",
-          "https://docs.openclaw.ai/tools/browser/profiles",
-        ],
-      },
-      {
-        id: "separate-browser",
-        name: "Browse separately from your own browser",
-        values: ["verified", "verified"],
-        note: "Manus browses on its cloud computer. OpenClaw uses its own browser profile.",
-        sources: [
-          "https://manus.im/docs/features/cloud-browser",
-          "https://docs.openclaw.ai/tools/browser",
         ],
       },
       {
@@ -84,6 +27,36 @@ export const manus: GuideData = {
         ],
       },
       {
+        id: "signed-in-sites",
+        name: "Use sites you’re signed in to",
+        values: ["verified", "verified"],
+        note: "Manus uses a browser extension and asks you to approve each session. OpenClaw can use your own Chrome in two ways, and only one of them asks first.",
+        sources: [
+          "https://manus.im/docs/features/browser-operator",
+          "https://docs.openclaw.ai/tools/browser/profiles",
+        ],
+      },
+      {
+        id: "slides-websites",
+        name: "Make slides and websites you can edit",
+        values: ["verified", "partial"],
+        note: "OpenClaw can write the files, but has no visual editor for them.",
+        sources: [
+          "https://manus.im/docs/features/slides",
+          "https://docs.openclaw.ai/",
+        ],
+      },
+      {
+        id: "schedules",
+        name: "Run work on a schedule",
+        values: ["verified", "partial"],
+        note: "The free Manus plan allows two schedules. OpenClaw from its own site can run scheduled tasks. The Agent-Native version has schedules turned off.",
+        sources: [
+          "https://manus.im/docs/automations",
+          "https://github.com/BuilderIO/agent-native-desktop/blob/6ac2ceae04dee9a441ae0492efcfe989985a38af/apps/desktop/src/electron/localWeb/openclaw.ts#L93-L95",
+        ],
+      },
+      {
         id: "chat-apps",
         name: "Take requests from chat apps",
         values: ["verified", "partial"],
@@ -94,13 +67,33 @@ export const manus: GuideData = {
         ],
       },
       {
-        id: "other-models",
-        name: "Use another company’s model",
-        values: ["verified", "verified"],
-        note: "In Manus, you add your own developer key, which is in beta.",
+        id: "laptop-closed",
+        name: "Keep working with your laptop closed",
+        values: ["verified", "partial"],
+        note: "OpenClaw stops when its computer sleeps. Run it on another machine that stays on.",
         sources: [
-          "https://manus.im/blog/introducing-manus-flex",
-          "https://docs.openclaw.ai/",
+          "https://manus.im/en/blog/manus-cloud-computer",
+          "https://docs.openclaw.ai/gateway/remote",
+        ],
+      },
+      {
+        id: "separate-browser",
+        name: "Browse separately from your own browser",
+        values: ["verified", "verified"],
+        note: "Manus browses on its cloud computer. OpenClaw uses its own browser profile.",
+        sources: [
+          "https://manus.im/docs/features/cloud-browser",
+          "https://docs.openclaw.ai/tools/browser",
+        ],
+      },
+      {
+        id: "skills",
+        name: "Reusable skills",
+        values: ["verified", "verified"],
+        note: "Both use the SKILL.md format. A skill that relies on a Manus tool needs editing.",
+        sources: [
+          "https://manus.im/docs/features/skills",
+          "https://docs.openclaw.ai/tools/skills",
         ],
       },
       {
@@ -114,14 +107,21 @@ export const manus: GuideData = {
         ],
       },
       {
-        id: "skills",
-        name: "Reusable skills",
+        id: "other-models",
+        name: "Use another company’s model",
         values: ["verified", "verified"],
-        note: "Both use the SKILL.md format. A skill that relies on a Manus tool needs editing.",
+        note: "In Manus, you add your own developer key, which is in beta.",
         sources: [
-          "https://manus.im/docs/features/skills",
-          "https://docs.openclaw.ai/tools/skills",
+          "https://manus.im/blog/introducing-manus-flex",
+          "https://docs.openclaw.ai/",
         ],
+      },
+      {
+        id: "local-model",
+        name: "Run on a model on your own computer",
+        values: ["missing", "verified"],
+        note: "Manus’s own assistant runs in the cloud.",
+        sources: ["https://manus.im/models", "https://docs.openclaw.ai/"],
       },
     ],
   },

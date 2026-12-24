@@ -20,17 +20,6 @@ export const arc: GuideData = {
     apps: ["Arc", "Zen", "Brave"],
     rows: [
       {
-        id: "your-arc-spaces-imported",
-        name: "Your Arc spaces, imported",
-        values: ["unknown", "verified", "missing"],
-        note: "Brave’s code lists what its Mac importer brings over, and Arc spaces aren’t on it. Arc: this was about leaving Arc, so it doesn’t apply.",
-        sources: [
-          "",
-          "https://zen-browser.app/release-notes/",
-          "https://github.com/brave/brave-core/blob/v1.101.67/common/importer/chrome_importer_utils.cc#L227-L266",
-        ],
-      },
-      {
         id: "a-space-for-each-project",
         name: "A space for each project",
         values: ["verified", "verified", "partial"],
@@ -64,6 +53,28 @@ export const arc: GuideData = {
         ],
       },
       {
+        id: "peek-at-a-link-without-leaving-the-page",
+        name: "Peek at a link without leaving the page",
+        values: ["verified", "verified", "unknown"],
+        note: "Zen: It’s called Glance. In Brave, we saw no preview when hovering, in the right-click menu or with Shift-click. We didn’t test Option-click or middle-click.",
+        sources: [
+          "https://resources.arc.net/hc/en-us/articles/44413577819159-Arc-Sunset-Frequently-Asked-Questions",
+          "https://docs.zen-browser.app/user-manual/glance",
+          "",
+        ],
+      },
+      {
+        id: "chrome-extensions",
+        name: "Chrome extensions",
+        values: ["verified", "missing", "verified"],
+        note: "Zen: It uses Firefox add-ons.",
+        sources: [
+          "https://resources.arc.net/hc/en-us/articles/44413577819159-Arc-Sunset-Frequently-Asked-Questions",
+          "https://docs.zen-browser.app/faq",
+          "https://brave.com/compare/chrome-vs-brave/",
+        ],
+      },
+      {
         id: "old-tabs-cleared-away",
         name: "Old tabs cleared away",
         values: ["verified", "mod", "missing"],
@@ -77,15 +88,15 @@ export const arc: GuideData = {
         mod: "Archive idle tabs",
       },
       {
-        id: "peek-at-a-link-without-leaving-the-page",
-        name: "Peek at a link without leaving the page",
-        values: ["verified", "verified", "unknown"],
-        note: "Zen: It’s called Glance. In Brave, we saw no preview when hovering, in the right-click menu or with Shift-click. We didn’t test Option-click or middle-click.",
+        id: "pinned-tabs-that-stay-put",
+        name: "Pinned tabs that stay put",
+        values: ["verified", "verified", "partial"],
         sources: [
-          "https://resources.arc.net/hc/en-us/articles/44413577819159-Arc-Sunset-Frequently-Asked-Questions",
-          "https://docs.zen-browser.app/user-manual/glance",
-          "",
+          "https://resources.arc.net/hc/en-us/articles/44413129117591-Move-from-Arc-to-Dia",
+          "https://zen-browser.app/release-notes/",
+          "https://github.com/brave/brave-core/pull/41994",
         ],
+        note: "Brave: The close shortcut also closes a pinned tab. A change is on the way.",
       },
       {
         id: "links-that-open-in-the-right-space",
@@ -100,6 +111,17 @@ export const arc: GuideData = {
         note: "Brave: only behind an experimental flag that’s off by default. One rule sent our test link to the right container.",
       },
       {
+        id: "two-pages-side-by-side",
+        name: "Two pages side by side",
+        values: ["verified", "verified", "verified"],
+        note: "Zen: up to four.",
+        sources: [
+          "https://resources.arc.net/hc/en-us/articles/44413577819159-Arc-Sunset-Frequently-Asked-Questions",
+          "https://docs.zen-browser.app/user-manual/split-view",
+          "https://github.com/brave/brave-browser/blob/master/CHANGELOG_DESKTOP.md",
+        ],
+      },
+      {
         id: "change-how-a-site-looks",
         name: "Change how a site looks",
         values: ["verified", "verified", "partial"],
@@ -107,17 +129,6 @@ export const arc: GuideData = {
         sources: [
           "https://www.engadget.com/the-arc-internet-browser-lets-you-customize-or-vandalize-any-website-130010555.html",
           "https://zen-browser.app/release-notes/",
-          "https://brave.com/compare/chrome-vs-brave/",
-        ],
-      },
-      {
-        id: "chrome-extensions",
-        name: "Chrome extensions",
-        values: ["verified", "missing", "verified"],
-        note: "Zen: It uses Firefox add-ons.",
-        sources: [
-          "https://resources.arc.net/hc/en-us/articles/44413577819159-Arc-Sunset-Frequently-Asked-Questions",
-          "https://docs.zen-browser.app/faq",
           "https://brave.com/compare/chrome-vs-brave/",
         ],
       },
@@ -144,25 +155,14 @@ export const arc: GuideData = {
         note: "",
       },
       {
-        id: "pinned-tabs-that-stay-put",
-        name: "Pinned tabs that stay put",
-        values: ["verified", "verified", "partial"],
+        id: "your-arc-spaces-imported",
+        name: "Your Arc spaces, imported",
+        values: ["unknown", "verified", "missing"],
+        note: "Brave’s code lists what its Mac importer brings over, and Arc spaces aren’t on it. Arc: this was about leaving Arc, so it doesn’t apply.",
         sources: [
-          "https://resources.arc.net/hc/en-us/articles/44413129117591-Move-from-Arc-to-Dia",
+          "",
           "https://zen-browser.app/release-notes/",
-          "https://github.com/brave/brave-core/pull/41994",
-        ],
-        note: "Brave: The close shortcut also closes a pinned tab. A change is on the way.",
-      },
-      {
-        id: "two-pages-side-by-side",
-        name: "Two pages side by side",
-        values: ["verified", "verified", "verified"],
-        note: "Zen: up to four.",
-        sources: [
-          "https://resources.arc.net/hc/en-us/articles/44413577819159-Arc-Sunset-Frequently-Asked-Questions",
-          "https://docs.zen-browser.app/user-manual/split-view",
-          "https://github.com/brave/brave-browser/blob/master/CHANGELOG_DESKTOP.md",
+          "https://github.com/brave/brave-core/blob/v1.101.67/common/importer/chrome_importer_utils.cc#L227-L266",
         ],
       },
     ],

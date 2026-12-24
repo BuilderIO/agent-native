@@ -7,86 +7,6 @@ export const googlePhotos: GuideData = {
     apps: ["Google Photos", "Immich"],
     rows: [
       {
-        id: "question-in-own-words",
-        name: "Ask a question in your own words",
-        values: ["verified", "missing"],
-        note: "Google’s Ask Photos answers full questions on phones, where it’s available. Immich needs a short description instead.",
-        sources: [
-          "https://support.google.com/photos/answer/15318661?hl=en&co=GENIE.Platform%3DAndroid",
-          "https://docs.immich.app/features/searching",
-        ],
-      },
-      {
-        id: "share-an-album-with-someone-who-has-no-account",
-        name: "Share an album with someone who has no account",
-        values: ["verified", "partial"],
-        note: "Immich can protect a link with a password and an end date, but anyone opening the link must be able to reach your server. We haven’t tried this in the Agent-Native version of Immich.",
-        sources: [
-          "https://support.google.com/photos/answer/6131416?hl=en",
-          "https://docs.immich.app/features/sharing",
-        ],
-      },
-      {
-        id: "share-automatically-with-a-partner",
-        name: "Share automatically with a partner",
-        values: ["verified", "partial"],
-        note: "Google lets you limit sharing to certain people, or to photos from a certain date on. Immich shares the whole library. We haven’t tried this in the Agent-Native version of Immich.",
-        sources: [
-          "https://support.google.com/photos/answer/7378858?hl=en",
-          "https://docs.immich.app/features/partner-sharing",
-        ],
-      },
-      {
-        id: "editing",
-        name: "Editing",
-        values: ["verified", "partial"],
-        note: "Google has light, color and object-removal tools. Immich can crop, rotate and flip.",
-        sources: [
-          "https://blog.google/products-and-platforms/products/photos/google-photos-editing-features-availability/",
-          "https://docs.immich.app/features/editing",
-        ],
-      },
-      {
-        id: "works-without-looking-after-a-server",
-        name: "Works without looking after a server",
-        values: ["verified", "missing"],
-        note: "With Immich, you or someone you trust installs updates and makes backups.",
-        sources: [
-          "https://support.google.com/photos/answer/6193313?hl=en",
-          "https://docs.immich.app/install/requirements",
-        ],
-      },
-      {
-        id: "photos-stay-on-your-own-drive",
-        name: "Photos stay on your own drive",
-        values: ["missing", "verified"],
-        note: "Immich keeps your originals unchanged, but gives the files random names unless you turn on its Storage Template.",
-        sources: [
-          "https://support.google.com/photos/answer/6193313?hl=en",
-          "https://docs.immich.app/FAQ",
-        ],
-      },
-      {
-        id: "easy-to-take-everything-with-you",
-        name: "Easy to take everything with you",
-        values: ["partial", "partial"],
-        note: "Google sends zip files, with extras such as comments in separate files. Immich’s originals are already on your drive, but albums and people’s names stay in its database.",
-        sources: [
-          "https://support.google.com/accounts/answer/3024190?hl=en",
-          "https://docs.immich.app/administration/backup-and-restore",
-        ],
-      },
-      {
-        id: "no-monthly-storage-limit",
-        name: "No monthly storage limit",
-        values: ["missing", "verified"],
-        note: "With Immich, the limit is the size of your drive.",
-        sources: [
-          "https://one.google.com/about/plans",
-          "https://docs.immich.app/administration/user-management",
-        ],
-      },
-      {
         id: "automatic-phone-backup",
         name: "Automatic phone backup",
         values: ["verified", "unknown"],
@@ -127,6 +47,26 @@ export const googlePhotos: GuideData = {
         ],
       },
       {
+        id: "editing",
+        name: "Editing",
+        values: ["verified", "partial"],
+        note: "Google has light, color and object-removal tools. Immich can crop, rotate and flip.",
+        sources: [
+          "https://blog.google/products-and-platforms/products/photos/google-photos-editing-features-availability/",
+          "https://docs.immich.app/features/editing",
+        ],
+      },
+      {
+        id: "share-an-album-with-someone-who-has-no-account",
+        name: "Share an album with someone who has no account",
+        values: ["verified", "partial"],
+        note: "Immich can protect a link with a password and an end date, but anyone opening the link must be able to reach your server. We haven’t tried this in the Agent-Native version of Immich.",
+        sources: [
+          "https://support.google.com/photos/answer/6131416?hl=en",
+          "https://docs.immich.app/features/sharing",
+        ],
+      },
+      {
         id: "memories-from-past-years",
         name: "Memories from past years",
         values: ["verified", "verified"],
@@ -147,6 +87,26 @@ export const googlePhotos: GuideData = {
         ],
       },
       {
+        id: "share-automatically-with-a-partner",
+        name: "Share automatically with a partner",
+        values: ["verified", "partial"],
+        note: "Google lets you limit sharing to certain people, or to photos from a certain date on. Immich shares the whole library. We haven’t tried this in the Agent-Native version of Immich.",
+        sources: [
+          "https://support.google.com/photos/answer/7378858?hl=en",
+          "https://docs.immich.app/features/partner-sharing",
+        ],
+      },
+      {
+        id: "question-in-own-words",
+        name: "Ask a question in your own words",
+        values: ["verified", "missing"],
+        note: "Google’s Ask Photos answers full questions on phones, where it’s available. Immich needs a short description instead.",
+        sources: [
+          "https://support.google.com/photos/answer/15318661?hl=en&co=GENIE.Platform%3DAndroid",
+          "https://docs.immich.app/features/searching",
+        ],
+      },
+      {
         id: "locked-folder",
         name: "Locked folder",
         values: ["verified", "verified"],
@@ -154,6 +114,46 @@ export const googlePhotos: GuideData = {
         sources: [
           "https://support.google.com/photos/answer/10694388?hl=en",
           "https://docs.immich.app/features/locked-folder",
+        ],
+      },
+      {
+        id: "photos-stay-on-your-own-drive",
+        name: "Photos stay on your own drive",
+        values: ["missing", "verified"],
+        note: "Immich keeps your originals unchanged, but gives the files random names unless you turn on its Storage Template.",
+        sources: [
+          "https://support.google.com/photos/answer/6193313?hl=en",
+          "https://docs.immich.app/FAQ",
+        ],
+      },
+      {
+        id: "no-monthly-storage-limit",
+        name: "No monthly storage limit",
+        values: ["missing", "verified"],
+        note: "With Immich, the limit is the size of your drive.",
+        sources: [
+          "https://one.google.com/about/plans",
+          "https://docs.immich.app/administration/user-management",
+        ],
+      },
+      {
+        id: "easy-to-take-everything-with-you",
+        name: "Easy to take everything with you",
+        values: ["partial", "partial"],
+        note: "Google sends zip files, with extras such as comments in separate files. Immich’s originals are already on your drive, but albums and people’s names stay in its database.",
+        sources: [
+          "https://support.google.com/accounts/answer/3024190?hl=en",
+          "https://docs.immich.app/administration/backup-and-restore",
+        ],
+      },
+      {
+        id: "works-without-looking-after-a-server",
+        name: "Works without looking after a server",
+        values: ["verified", "missing"],
+        note: "With Immich, you or someone you trust installs updates and makes backups.",
+        sources: [
+          "https://support.google.com/photos/answer/6193313?hl=en",
+          "https://docs.immich.app/install/requirements",
         ],
       },
     ],

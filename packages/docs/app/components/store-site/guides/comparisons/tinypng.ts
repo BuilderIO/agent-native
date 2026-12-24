@@ -7,37 +7,6 @@ export const tinypng: GuideData = {
     apps: ["TinyPNG", "Squoosh"],
     rows: [
       {
-        id: "several-pictures-at-once",
-        name: "Several pictures at once",
-        values: ["verified", "mod"],
-        note: "TinyPNG takes 20 pictures a session on the free plan. Squoosh opens one. The free Compress multiple images mod adds it to the copy of Squoosh you run in Agent-Native, and saves JPEGs only.",
-        sources: [
-          "https://tinypng.com/pricing/web",
-          "https://www.agent-native.com/apps/?tab=mods&mod=squoosh-batch-compression",
-        ],
-        mod: "Compress multiple images",
-      },
-      {
-        id: "pictures-stay-on-your-computer",
-        name: "Pictures stay on your computer",
-        values: ["missing", "verified"],
-        note: "TinyPNG keeps uploads for up to 48 hours. Squoosh works inside your browser. It does tell Google Analytics the file size before and after.",
-        sources: [
-          "https://tinypng.com/privacy",
-          "https://github.com/GoogleChromeLabs/squoosh#privacy",
-        ],
-      },
-      {
-        id: "choose-the-quality-and-watch-it-change",
-        name: "Choose the quality and watch it change",
-        values: ["missing", "verified"],
-        note: "Squoosh updates the picture as you move the slider. TinyPNG decides for you and has no quality setting.",
-        sources: [
-          "https://tinypng.com/compress/png",
-          "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/encoders/mozJPEG/client/index.tsx",
-        ],
-      },
-      {
         id: "shrink-jpeg-photos",
         name: "Shrink JPEG photos",
         values: ["verified", "verified"],
@@ -58,53 +27,13 @@ export const tinypng: GuideData = {
         ],
       },
       {
-        id: "convert-to-webp",
-        name: "Convert to WebP",
-        values: ["verified", "verified"],
-        note: "The free TinyPNG plan includes three conversions a session.",
+        id: "choose-the-quality-and-watch-it-change",
+        name: "Choose the quality and watch it change",
+        values: ["missing", "verified"],
+        note: "Squoosh updates the picture as you move the slider. TinyPNG decides for you and has no quality setting.",
         sources: [
-          "https://tinypng.com/pricing/web",
-          "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/encoders/webP/shared/meta.ts",
-        ],
-      },
-      {
-        id: "convert-to-avif",
-        name: "Convert to AVIF",
-        values: ["verified", "verified"],
-        note: "TinyPNG's free plan shares three conversions a session across all formats.",
-        sources: [
-          "https://tinypng.com/",
-          "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/encoders/avif/shared/meta.ts",
-        ],
-      },
-      {
-        id: "convert-to-jpeg-xl",
-        name: "Convert to JPEG XL",
-        values: ["verified", "verified"],
-        note: "Squoosh still labels JPEG XL as a beta. Keep a JPEG copy for older browsers.",
-        sources: [
-          "https://tinypng.com/",
-          "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/encoders/jxl/shared/meta.ts",
-        ],
-      },
-      {
-        id: "open-iphone-heic-photos",
-        name: "Open iPhone HEIC photos",
-        values: ["verified", "partial"],
-        note: "Squoosh can open HEIC in Safari but not in Chrome, because it relies on the browser. TinyPNG accepts it anywhere and gives you a JPEG.",
-        sources: [
-          "https://tinypng.com/",
-          "https://github.com/GoogleChromeLabs/squoosh/issues/1466",
-        ],
-      },
-      {
-        id: "shrink-svg-files",
-        name: "Shrink SVG files",
-        values: ["verified", "missing"],
-        note: "Squoosh turns an SVG into an ordinary picture instead of a smaller SVG.",
-        sources: [
-          "https://tinypng.com/",
-          "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/client/lazy-app/Compress/index.tsx",
+          "https://tinypng.com/compress/png",
+          "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/encoders/mozJPEG/client/index.tsx",
         ],
       },
       {
@@ -118,6 +47,57 @@ export const tinypng: GuideData = {
         ],
       },
       {
+        id: "several-pictures-at-once",
+        name: "Several pictures at once",
+        values: ["verified", "mod"],
+        note: "TinyPNG takes 20 pictures a session on the free plan. Squoosh opens one. The free Compress multiple images mod adds it to the copy of Squoosh you run in Agent-Native, and saves JPEGs only.",
+        sources: [
+          "https://tinypng.com/pricing/web",
+          "https://www.agent-native.com/apps/?tab=mods&mod=squoosh-batch-compression",
+        ],
+        mod: "Compress multiple images",
+      },
+      {
+        id: "convert-to-webp",
+        name: "Convert to WebP",
+        values: ["verified", "verified"],
+        note: "The free TinyPNG plan includes three conversions a session.",
+        sources: [
+          "https://tinypng.com/pricing/web",
+          "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/encoders/webP/shared/meta.ts",
+        ],
+      },
+      {
+        id: "open-iphone-heic-photos",
+        name: "Open iPhone HEIC photos",
+        values: ["verified", "partial"],
+        note: "Squoosh can open HEIC in Safari but not in Chrome, because it relies on the browser. TinyPNG accepts it anywhere and gives you a JPEG.",
+        sources: [
+          "https://tinypng.com/",
+          "https://github.com/GoogleChromeLabs/squoosh/issues/1466",
+        ],
+      },
+      {
+        id: "convert-to-avif",
+        name: "Convert to AVIF",
+        values: ["verified", "verified"],
+        note: "TinyPNG's free plan shares three conversions a session across all formats.",
+        sources: [
+          "https://tinypng.com/",
+          "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/encoders/avif/shared/meta.ts",
+        ],
+      },
+      {
+        id: "shrink-svg-files",
+        name: "Shrink SVG files",
+        values: ["verified", "missing"],
+        note: "Squoosh turns an SVG into an ordinary picture instead of a smaller SVG.",
+        sources: [
+          "https://tinypng.com/",
+          "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/client/lazy-app/Compress/index.tsx",
+        ],
+      },
+      {
         id: "remove-a-background",
         name: "Remove a background",
         values: ["verified", "missing"],
@@ -128,13 +108,23 @@ export const tinypng: GuideData = {
         ],
       },
       {
-        id: "pictures-over-5-mb-for-free",
-        name: "Pictures over 5 MB for free",
-        values: ["partial", "verified"],
-        note: "TinyPNG's free website stops at 5 MB. Its developer tools take pictures up to 500 MB, with 500 free pictures a month. Squoosh sets no limit, but one person reported a memory error when switching to AVIF.",
+        id: "connect-it-to-your-website-or-design-app",
+        name: "Connect it to your website or design app",
+        values: ["verified", "missing"],
+        note: "TinyPNG has a WordPress plug-in, a Figma plug-in and developer tools. Squoosh's makers removed its developer version in 2023.",
         sources: [
-          "https://tinypng.com/developers/reference",
-          "https://github.com/GoogleChromeLabs/squoosh/issues/996",
+          "https://tinypng.com/developers",
+          "https://github.com/GoogleChromeLabs/squoosh/commit/13a185def2",
+        ],
+      },
+      {
+        id: "pictures-stay-on-your-computer",
+        name: "Pictures stay on your computer",
+        values: ["missing", "verified"],
+        note: "TinyPNG keeps uploads for up to 48 hours. Squoosh works inside your browser. It does tell Google Analytics the file size before and after.",
+        sources: [
+          "https://tinypng.com/privacy",
+          "https://github.com/GoogleChromeLabs/squoosh#privacy",
         ],
       },
       {
@@ -148,13 +138,23 @@ export const tinypng: GuideData = {
         ],
       },
       {
-        id: "connect-it-to-your-website-or-design-app",
-        name: "Connect it to your website or design app",
-        values: ["verified", "missing"],
-        note: "TinyPNG has a WordPress plug-in, a Figma plug-in and developer tools. Squoosh's makers removed its developer version in 2023.",
+        id: "pictures-over-5-mb-for-free",
+        name: "Pictures over 5 MB for free",
+        values: ["partial", "verified"],
+        note: "TinyPNG's free website stops at 5 MB. Its developer tools take pictures up to 500 MB, with 500 free pictures a month. Squoosh sets no limit, but one person reported a memory error when switching to AVIF.",
         sources: [
-          "https://tinypng.com/developers",
-          "https://github.com/GoogleChromeLabs/squoosh/commit/13a185def2",
+          "https://tinypng.com/developers/reference",
+          "https://github.com/GoogleChromeLabs/squoosh/issues/996",
+        ],
+      },
+      {
+        id: "convert-to-jpeg-xl",
+        name: "Convert to JPEG XL",
+        values: ["verified", "verified"],
+        note: "Squoosh still labels JPEG XL as a beta. Keep a JPEG copy for older browsers.",
+        sources: [
+          "https://tinypng.com/",
+          "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/encoders/jxl/shared/meta.ts",
         ],
       },
     ],

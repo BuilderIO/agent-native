@@ -7,16 +7,6 @@ export const pitch: GuideData = {
     apps: ["Pitch", "Open Slide"],
     rows: [
       {
-        id: "viewer-analytics",
-        name: "See who viewed a deck",
-        values: ["partial", "missing"],
-        note: "Pitch includes detailed tracking on Team and above.",
-        sources: [
-          "https://help.pitch.com/en/articles/5592127-view-presentation-analytics",
-          "https://github.com/open-slide/open-slide/blob/94bd950352398dff9066ef6962dc7b26428fdf9b/packages/core/src/app/lib/export-html.ts#L273-L351",
-        ],
-      },
-      {
         id: "live-editing",
         name: "Edit together, live",
         values: ["verified", "missing"],
@@ -24,6 +14,26 @@ export const pitch: GuideData = {
         sources: [
           "https://pitch.com/pricing",
           "https://github.com/open-slide/open-slide#readme",
+        ],
+      },
+      {
+        id: "slide-comments",
+        name: "Comments",
+        values: ["verified", "verified"],
+        note: "Open Slide saves comments with the deck, and your agent can act on them if you installed it from a terminal.",
+        sources: [
+          "https://help.pitch.com/en/articles/4318672-collaborate-with-comments",
+          "https://github.com/open-slide/open-slide#readme",
+        ],
+      },
+      {
+        id: "speaker-view",
+        name: "Speaker view",
+        values: ["verified", "verified"],
+        note: "Open Slide’s 2.6.0 source code shows a presenter view with speaker notes.",
+        sources: [
+          "https://help.pitch.com/en/articles/4056889-present-using-speaker-view",
+          "https://github.com/open-slide/open-slide/blob/94bd950352398dff9066ef6962dc7b26428fdf9b/packages/core/src/app/routes/presenter.tsx",
         ],
       },
       {
@@ -48,13 +58,23 @@ export const pitch: GuideData = {
         ],
       },
       {
-        id: "own-website",
-        name: "Host the deck on your own website",
-        values: ["missing", "verified"],
-        note: "Open Slide builds a small website you can put on any web host. Pitch keeps the deck on its service, though Team and Business links can use your own web address.",
+        id: "powerpoint-export",
+        name: "Export to PowerPoint",
+        values: ["partial", "partial"],
+        note: "Pitch needs a paid plan, so check that Plus includes it. Open Slide’s release notes describe editable text, but two users report losing animations.",
         sources: [
-          "https://help.pitch.com/en/articles/10118600-connect-a-custom-domain-for-your-links",
-          "https://github.com/open-slide/open-slide#readme",
+          "https://help.pitch.com/en/articles/6713988-export-a-presentation-to-power-point",
+          "https://github.com/open-slide/open-slide/blob/94bd950352398dff9066ef6962dc7b26428fdf9b/packages/core/src/app/lib/export-pptx.ts#L43-L183",
+        ],
+      },
+      {
+        id: "viewer-analytics",
+        name: "See who viewed a deck",
+        values: ["partial", "missing"],
+        note: "Pitch includes detailed tracking on Team and above.",
+        sources: [
+          "https://help.pitch.com/en/articles/5592127-view-presentation-analytics",
+          "https://github.com/open-slide/open-slide/blob/94bd950352398dff9066ef6962dc7b26428fdf9b/packages/core/src/app/lib/export-html.ts#L273-L351",
         ],
       },
       {
@@ -69,12 +89,22 @@ export const pitch: GuideData = {
         mod: "Skip slides",
       },
       {
-        id: "slide-comments",
-        name: "Comments",
+        id: "slide-transitions",
+        name: "Slide transitions",
         values: ["verified", "verified"],
-        note: "Open Slide saves comments with the deck, and your agent can act on them if you installed it from a terminal.",
+        note: "Pitch calls its matching-object transition Continuity. Open Slide can morph shared elements.",
         sources: [
-          "https://help.pitch.com/en/articles/4318672-collaborate-with-comments",
+          "https://help.pitch.com/en/articles/7958562-add-animations-to-a-presentation",
+          "https://github.com/open-slide/open-slide#readme",
+        ],
+      },
+      {
+        id: "own-website",
+        name: "Host the deck on your own website",
+        values: ["missing", "verified"],
+        note: "Open Slide builds a small website you can put on any web host. Pitch keeps the deck on its service, though Team and Business links can use your own web address.",
+        sources: [
+          "https://help.pitch.com/en/articles/10118600-connect-a-custom-domain-for-your-links",
           "https://github.com/open-slide/open-slide#readme",
         ],
       },
@@ -86,36 +116,6 @@ export const pitch: GuideData = {
         sources: [
           "https://pitch.com/pricing",
           "https://github.com/open-slide/open-slide#readme",
-        ],
-      },
-      {
-        id: "speaker-view",
-        name: "Speaker view",
-        values: ["verified", "verified"],
-        note: "Open Slide’s 2.6.0 source code shows a presenter view with speaker notes.",
-        sources: [
-          "https://help.pitch.com/en/articles/4056889-present-using-speaker-view",
-          "https://github.com/open-slide/open-slide/blob/94bd950352398dff9066ef6962dc7b26428fdf9b/packages/core/src/app/routes/presenter.tsx",
-        ],
-      },
-      {
-        id: "slide-transitions",
-        name: "Slide transitions",
-        values: ["verified", "verified"],
-        note: "Pitch calls its matching-object transition Continuity. Open Slide can morph shared elements.",
-        sources: [
-          "https://help.pitch.com/en/articles/7958562-add-animations-to-a-presentation",
-          "https://github.com/open-slide/open-slide#readme",
-        ],
-      },
-      {
-        id: "powerpoint-export",
-        name: "Export to PowerPoint",
-        values: ["partial", "partial"],
-        note: "Pitch needs a paid plan, so check that Plus includes it. Open Slide’s release notes describe editable text, but two users report losing animations.",
-        sources: [
-          "https://help.pitch.com/en/articles/6713988-export-a-presentation-to-power-point",
-          "https://github.com/open-slide/open-slide/blob/94bd950352398dff9066ef6962dc7b26428fdf9b/packages/core/src/app/lib/export-pptx.ts#L43-L183",
         ],
       },
     ],

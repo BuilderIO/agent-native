@@ -33,6 +33,17 @@ export const googleChrome: GuideData = {
         ],
       },
       {
+        id: "import-your-bookmarks",
+        name: "Import your bookmarks",
+        values: ["verified", "verified", "verified"],
+        sources: [
+          "https://support.google.com/chrome/answer/96816",
+          "https://brave.com/compare/chrome-vs-brave/",
+          "https://zen-browser.app/release-notes/",
+        ],
+        note: "",
+      },
+      {
         id: "ads-blocked-from-the-start",
         name: "Ads blocked from the start",
         values: ["partial", "verified", "verified"],
@@ -41,28 +52,6 @@ export const googleChrome: GuideData = {
           "https://support.google.com/chrome/answer/7632919",
           "https://brave.com/shields/",
           "https://github.com/zen-browser/desktop/blob/1.27.1b/src/zen/welcome/ZenWelcome.mjs#L783-L821",
-        ],
-      },
-      {
-        id: "the-original-ublock-origin",
-        name: "The original uBlock Origin",
-        values: ["missing", "verified", "verified"],
-        note: "Brave: from Brave’s own settings. Zen offers to install the full uBlock Origin during setup.",
-        sources: [
-          "https://developer.chrome.com/docs/extensions/develop/migrate/mv2-deprecation-timeline",
-          "https://brave.com/blog/brave-shields-manifest-v3/",
-          "https://github.com/zen-browser/desktop/blob/1.27.1b/locales/en-US/browser/browser/zen-welcome.ftl#L26-L29",
-        ],
-      },
-      {
-        id: "built-in-ai-assistant",
-        name: "Built-in AI assistant",
-        values: ["verified", "verified", "unknown"],
-        note: "Google Chrome: Gemini. Brave: Leo. Zen: We couldn’t confirm whether it has one.",
-        sources: [
-          "https://www.google.com/chrome/",
-          "https://brave.com/leo/",
-          "",
         ],
       },
       {
@@ -88,15 +77,15 @@ export const googleChrome: GuideData = {
         note: "",
       },
       {
-        id: "import-your-bookmarks",
-        name: "Import your bookmarks",
+        id: "private-windows",
+        name: "Private windows",
         values: ["verified", "verified", "verified"],
+        note: "Brave: with an optional Tor window.",
         sources: [
-          "https://support.google.com/chrome/answer/96816",
+          "https://www.google.com/chrome/",
           "https://brave.com/compare/chrome-vs-brave/",
           "https://zen-browser.app/release-notes/",
         ],
-        note: "",
       },
       {
         id: "sync-between-computers",
@@ -132,14 +121,25 @@ export const googleChrome: GuideData = {
         ],
       },
       {
-        id: "private-windows",
-        name: "Private windows",
-        values: ["verified", "verified", "verified"],
-        note: "Brave: with an optional Tor window.",
+        id: "the-original-ublock-origin",
+        name: "The original uBlock Origin",
+        values: ["missing", "verified", "verified"],
+        note: "Brave: from Brave’s own settings. Zen offers to install the full uBlock Origin during setup.",
+        sources: [
+          "https://developer.chrome.com/docs/extensions/develop/migrate/mv2-deprecation-timeline",
+          "https://brave.com/blog/brave-shields-manifest-v3/",
+          "https://github.com/zen-browser/desktop/blob/1.27.1b/locales/en-US/browser/browser/zen-welcome.ftl#L26-L29",
+        ],
+      },
+      {
+        id: "built-in-ai-assistant",
+        name: "Built-in AI assistant",
+        values: ["verified", "verified", "unknown"],
+        note: "Google Chrome: Gemini. Brave: Leo. Zen: We couldn’t confirm whether it has one.",
         sources: [
           "https://www.google.com/chrome/",
-          "https://brave.com/compare/chrome-vs-brave/",
-          "https://zen-browser.app/release-notes/",
+          "https://brave.com/leo/",
+          "",
         ],
       },
     ],
