@@ -8,8 +8,8 @@ export const excel: GuideData = {
   grid: {
     apps: [
       "Microsoft Excel",
-      "GridCraft",
       "LibreOffice Calc",
+      "GridCraft",
       "GenOffice Sheets",
       "Univer Sheets",
     ],
@@ -21,8 +21,8 @@ export const excel: GuideData = {
         note: "All five include spreadsheet formulas. In GridCraft’s Mac app, XLOOKUP found the same price as in Excel. In Univer Sheets, nine formulas we tried on a small list gave the right answers.",
         sources: [
           "https://support.microsoft.com/en-us/excel/overview-of-formulas-in-excel-for-the-web",
-          "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/function-parity.md",
           "https://help.libreoffice.org/latest/en-US/text/scalc/01/04060100.html",
+          "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/function-parity.md",
           "https://github.com/genspark-ai/genoffice/blob/main/apps/shell/src/renderer/src/i18n/help/topics/sheets.en.md",
           "https://docs.univer.ai/guides/sheets/features/core/formula",
         ],
@@ -34,8 +34,8 @@ export const excel: GuideData = {
         note: "Every app sorts a column and filters a table down to the rows you want. In GridCraft, clear the filter before you delete rows. In Univer Sheets, deleting filtered rows left the hidden ones alone.",
         sources: [
           "https://support.microsoft.com/en-us/excel/basic-tasks-in-excel-for-the-web",
-          "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/target-app-parity.md",
           "https://help.libreoffice.org/latest/en-US/text/scalc/guide/autofilter.html",
+          "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/target-app-parity.md",
           "https://github.com/genspark-ai/genoffice/blob/main/apps/shell/src/renderer/src/i18n/help/topics/sheets.en.md",
           "https://docs.univer.ai/guides/sheets/features/filter",
         ],
@@ -47,8 +47,8 @@ export const excel: GuideData = {
         note: "Ordinary charts work in all of them except the free version of Univer Sheets. Its maker sells charts in the paid commercial version. Special types are harder. GridCraft’s documentation lists no support for error bars. A Pareto chart stayed blank in LibreOffice Calc and GenOffice Sheets. GenOffice Sheets also leaves out some details, such as second axes and trendlines.",
         sources: [
           "https://support.microsoft.com/en-us/excel/basic-tasks-in-excel-for-the-web",
-          "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/chart-parity.md",
           "https://help.libreoffice.org/latest/en-US/text/shared/guide/chart_insert.html",
+          "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/chart-parity.md",
           "https://github.com/genspark-ai/genoffice/blob/main/apps/sheets/docs/compatibility.md",
           "https://univer.ai/pricing/",
         ],
@@ -56,13 +56,13 @@ export const excel: GuideData = {
       {
         id: "pivottables",
         name: "PivotTables",
-        values: ["verified", "partial", "verified", "verified", "mod"],
+        values: ["verified", "verified", "partial", "verified", "mod"],
         mod: "Quick pivot",
         note: "A PivotTable sums up a long list by group. We made a simple one in GridCraft’s Mac app, and its totals matched Excel’s. GridCraft has no calculated items, and a Distinct Count turns into a plain Count if you refresh it in Excel. GenOffice Sheets documents PivotTables, but we haven’t tested them there. Univer Sheets can make a one-time summary with the Quick pivot mod.",
         sources: [
           "https://support.microsoft.com/en-us/excel/calculate-values-in-a-pivottable",
-          "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/target-app-parity.md",
           "https://help.libreoffice.org/latest/en-US/text/scalc/guide/datapilot.html",
+          "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/target-app-parity.md",
           "https://github.com/genspark-ai/genoffice/blob/main/apps/shell/src/renderer/src/i18n/help/topics/sheets.en.md",
           "https://github.com/BuilderIO/agent-native/tree/main/mods/univer/univer-quick-pivot",
         ],
@@ -74,8 +74,8 @@ export const excel: GuideData = {
         note: "Univer lists Excel import and export as paid features. See Compatibility for our file results.",
         sources: [
           "https://support.microsoft.com/en-us/excel/file-formats-that-are-supported-in-excel",
-          "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/file-format-parity.md",
           "https://help.libreoffice.org/latest/en-US/text/shared/guide/ms_import_export_limitations.html",
+          "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/file-format-parity.md",
           "https://github.com/genspark-ai/genoffice/blob/main/apps/sheets/docs/compatibility.md",
           "https://univer.ai/pricing/",
         ],
@@ -83,12 +83,12 @@ export const excel: GuideData = {
       {
         id: "importing-and-cleaning-data-on-repeat",
         name: "Importing and cleaning data on repeat",
-        values: ["verified", "missing", "partial", "missing", "missing"],
+        values: ["verified", "partial", "missing", "missing", "missing"],
         note: "Excel does this with Power Query. LibreOffice Calc has a simpler tool, Data Provider, that imports web pages, CSV and XML files and can split, merge and sort them. It can’t run Excel’s queries. GenOffice Sheets keeps the queries in your file, according to its documentation, but can’t refresh them.",
         sources: [
           "https://support.microsoft.com/en-us/excel/about-power-query-in-excel",
-          "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/gaps.md",
           "https://help.libreoffice.org/latest/en-US/text/scalc/01/data_provider.html",
+          "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/gaps.md",
           "https://github.com/genspark-ai/genoffice/blob/main/apps/sheets/docs/compatibility.md",
           "https://docs.univer.ai/guides/sheets",
         ],
@@ -96,12 +96,12 @@ export const excel: GuideData = {
       {
         id: "several-people-editing-at-once",
         name: "Several people editing at once",
-        values: ["verified", "missing", "partial", "missing", "partial"],
+        values: ["verified", "partial", "missing", "missing", "partial"],
         note: "Excel shows everyone’s changes as they type. LibreOffice Calc lets several people edit a shared file, but changes are combined only when each person saves. Univer Sheets has it only in its paid commercial version. GenOffice Sheets doesn’t have it. A proposal to add it was closed in December 2026.",
         sources: [
           "https://support.microsoft.com/en-us/excel/co-author-a-workbook",
-          "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/gaps.md",
           "https://help.libreoffice.org/latest/en-US/text/shared/guide/collab.html",
+          "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/gaps.md",
           "https://github.com/genspark-ai/genoffice/pull/2826",
           "https://univer.ai/pricing/",
         ],
@@ -109,12 +109,12 @@ export const excel: GuideData = {
       {
         id: "excel-macros",
         name: "Excel macros",
-        values: ["verified", "missing", "partial", "missing", "missing"],
+        values: ["verified", "partial", "missing", "missing", "missing"],
         note: "LibreOffice Calc runs some of them if you allow it in its security settings. GenOffice Sheets and GridCraft can’t run Excel macros. Their command-line tools kept the macros in the files we edited.",
         sources: [
           "https://support.microsoft.com/en-us/excel/run-a-macro-in-excel",
-          "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/file-format-parity.md",
           "https://help.libreoffice.org/latest/en-US/text/shared/guide/ms_import_export_limitations.html",
+          "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/file-format-parity.md",
           "https://github.com/genspark-ai/genoffice/blob/main/apps/sheets/docs/compatibility.md",
           "https://docs.univer.ai/guides/sheets",
         ],
@@ -142,6 +142,11 @@ export const excel: GuideData = {
       ],
     },
     {
+      name: "LibreOffice Calc",
+      love: "That it **handles everyday spreadsheets**. Some also say it can open their Excel files.",
+      miss: "**Excel features that aren’t there**, and an easier interface. One person found Calc slow and prone to crashes on large sheets.",
+    },
+    {
       name: "GridCraft",
       love: "That it **covers everyday spreadsheets and feels fast**.",
       miss: "**Excel features that aren’t there yet** and fonts that don’t show up in the list. A few people lost work, or found cells turned black when the file went back to Excel.",
@@ -152,11 +157,6 @@ export const excel: GuideData = {
           href: "https://news.ycombinator.com/item?id=50662657",
         },
       ],
-    },
-    {
-      name: "LibreOffice Calc",
-      love: "That it **handles everyday spreadsheets**. Some also say it can open their Excel files.",
-      miss: "**Excel features that aren’t there**, and an easier interface. One person found Calc slow and prone to crashes on large sheets.",
     },
     {
       name: "GenOffice Sheets",
