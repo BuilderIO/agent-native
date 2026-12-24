@@ -11,6 +11,26 @@ const patches = {
   [live]: "2c0315ca70051c988d0764f5840121e233595f404f7af5540ed818666cde18aa",
 };
 
+// The two packages as they were published, by npm's own checksums. If "latest" has moved on, this stops the check
+// before anything is installed.
+const packages = {
+  "an-mod":
+    "sha512-E9p+5wkpLPLcDpieqEo1SEP/Pd2drT6djpnmYSHMMcsFh7g4N6RV+jeNmjSpW/CQuN9iE0uOZC+0Kw9M8vzoSQ==",
+  "@agent-native/mod":
+    "sha512-RAJygDyPsBlwzHA4eptezE9eUGJg9OH7X6fDQIaOHzdvmMDCRZkmy3fLz7BGazZdCGrJafSf4KgDpNhhsqkTOg==",
+};
+export function published(modules, version) {
+  const lock = JSON.parse(
+    readFileSync(join(modules, ".package-lock.json"), "utf8"),
+  );
+  for (const [name, integrity] of Object.entries(packages)) {
+    const row = lock.packages["node_modules/" + name];
+    assert.equal(row.version, version);
+    assert.equal(row.integrity, integrity);
+    assert(row.resolved.startsWith("https://registry.npmjs.org/" + name + "/"));
+  }
+}
+
 // Both patches must be the merged ones. Check every object before the CLI can try a remote fallback.
 export function bundled(dist) {
   const catalog = JSON.parse(readFileSync(join(dist, "catalog.json"), "utf8"));

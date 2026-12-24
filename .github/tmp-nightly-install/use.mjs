@@ -1,7 +1,6 @@
-// Reopen the actual two-mod build and the same profile under the runner's offline group.
+// Reopen the installed build with its one mod and the same profile under the runner's offline group.
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { once } from "node:events";
 import {
   appendFileSync,
   existsSync,
@@ -14,9 +13,12 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { stripVTControlCharacters } from "node:util";
+
 import { refused, stopGroup } from "./guarded.mjs";
+import { canvas, live } from "./proof.mjs";
 import { canvasScene, files, liveScene } from "./scenes.mjs";
 import { sandboxed } from "./trust.mjs";
+import { dropWatch, endWatch, startWatch, watching } from "./watch.mjs";
 
 const tmp = process.argv[2];
 const out = join(tmp, "evidence");
@@ -24,7 +26,7 @@ const keychain = join(tmp, "offline-keychain.txt");
 const read = (file) => readFileSync(file, "utf8");
 const start = Date.now();
 let stage = "PROJECT",
-  watcher,
+  watch,
   server,
   app,
   passed = false;
@@ -35,42 +37,49 @@ function report(code) {
 }
 try {
   assert.equal(process.getgid(), 4321);
-  const { cwd, launch, folder } = JSON.parse(read(join(tmp, "installed.json")));
+  const { cwd, launch, folder, mod } = JSON.parse(
+    read(join(tmp, "installed.json")),
+  );
+  assert([canvas, live].includes(mod));
   const [executablePath, ...args] = launch;
   const state = join(
     homedir(),
     ".agent-native/apps/vscode/.git/agent-native/vscode/extensions/local.workbench-check-1.0.0/state.json",
   );
   rmSync(state);
-  watcher = spawn(join(tmp, "window"), ["watch", keychain], {
-    stdio: "ignore",
-  });
-  // Run the exact script announced by the installer, with Vite from the made-up project.
-  server = spawn(process.execPath, [join(cwd, "scripts/live-component.mjs")], {
-    cwd: folder,
-    detached: true,
-    stdio: ["ignore", "pipe", "pipe"],
-  });
+  watch = startWatch(join(tmp, "window"), keychain);
   let output = "",
     failed = false;
-  const inspect = (chunk) => {
-    output += chunk;
-    if (refused(output)) {
-      failed = true;
-      server.kill();
+  if (mod === live) {
+    // Run the exact script announced by the installer, with Vite from the made-up project.
+    server = spawn(
+      process.execPath,
+      [join(cwd, "scripts/live-component.mjs")],
+      {
+        cwd: folder,
+        detached: true,
+        stdio: ["ignore", "pipe", "pipe"],
+      },
+    );
+    const inspect = (chunk) => {
+      output += chunk;
+      if (refused(output)) {
+        failed = true;
+        server.kill();
+      }
+    };
+    server.stdout.on("data", inspect);
+    server.stderr.on("data", inspect);
+    for (
+      let i = 0;
+      i < 300 && !stripVTControlCharacters(output).includes("127.0.0.1:5173");
+      i++
+    ) {
+      assert(!failed && server.exitCode === null && !server.signalCode);
+      await delay(100);
     }
-  };
-  server.stdout.on("data", inspect);
-  server.stderr.on("data", inspect);
-  for (
-    let i = 0;
-    i < 300 && !stripVTControlCharacters(output).includes("127.0.0.1:5173");
-    i++
-  ) {
-    assert(!failed && server.exitCode === null && !server.signalCode);
-    await delay(100);
+    assert(stripVTControlCharacters(output).includes("127.0.0.1:5173"));
   }
-  assert(stripVTControlCharacters(output).includes("127.0.0.1:5173"));
   stage = "LAUNCH";
   const { _electron } = createRequire(join(cwd, "package.json"))("playwright");
   app = await _electron.launch({
@@ -108,8 +117,8 @@ try {
   stage = "SIGNED_OUT";
   for (let i = 0; i < 600 && !existsSync(state); i++) await delay(100);
   assert.deepEqual(JSON.parse(read(state)), {
-    canvas: true,
-    live: true,
+    canvas: mod === canvas,
+    live: mod === live,
     trust: true,
     project: true,
     trusted: true,
@@ -117,10 +126,9 @@ try {
   });
   report("SIGNED_OUT_TRUSTED_PROJECT");
   const clean = async () => {
-    assert(!failed && server.exitCode === null && !server.signalCode);
-    assert.equal(watcher.exitCode, null);
-    assert.equal(watcher.signalCode, null);
-    assert.match(read(keychain), /^No keychain dialog observed/);
+    if (server)
+      assert(!failed && server.exitCode === null && !server.signalCode);
+    watching(watch);
     assert.equal(
       await page
         .locator(
@@ -154,11 +162,8 @@ try {
     await editor.screenshot({ path, animations: "disabled" });
     assert(statSync(path).size > 0 && statSync(path).size < 3_000_000);
   };
-  stage = "CANVAS";
-  await canvasScene(page, picture);
-  report("TWO_TABS_TWO_CARDS_TWO_TABS");
-  stage = "LIVE";
-  await liveScene(page, picture);
+  stage = mod === canvas ? "CANVAS" : "LIVE";
+  await (mod === canvas ? canvasScene : liveScene)(page, picture);
   await clean();
   for (const name of files) {
     assert.equal(
@@ -166,7 +171,11 @@ try {
       read(join(import.meta.dirname, "sample", name)),
     );
   }
-  report("SWELL_1_2_TO_7_2_AND_UNDO");
+  report(
+    mod === canvas
+      ? "TWO_TABS_TWO_CARDS_TWO_TABS"
+      : "SWELL_1_2_TO_7_2_AND_UNDO",
+  );
   passed = true;
 } catch {
   report("FAILED_" + stage);
@@ -177,11 +186,13 @@ try {
     passed = false;
   }
   if (server && (await stopGroup(server.pid)) !== "gone") passed = false;
-  if (watcher && watcher.exitCode === null && !watcher.signalCode) {
-    const stopped = once(watcher, "exit");
-    watcher.kill();
-    await stopped;
-  } else passed = false;
+  // Only once the app and the server are gone.
+  try {
+    if (passed) await endWatch(watch);
+  } catch {
+    passed = false;
+  }
+  dropWatch(watch);
   if (!passed) report("OFFLINE_CHECK_FAILED");
 }
 process.exitCode = passed ? 0 : 1;

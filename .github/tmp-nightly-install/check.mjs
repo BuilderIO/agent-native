@@ -1,7 +1,6 @@
-// The only installer is the public npm command, run outside the checkout.
+// One advertised command per Mac: the public npm command from the mod's page, run outside the checkout.
 import assert from "node:assert/strict";
-import { execFileSync, spawn } from "node:child_process";
-import { once } from "node:events";
+import { execFileSync } from "node:child_process";
 import {
   appendFileSync,
   copyFileSync,
@@ -9,6 +8,7 @@ import {
   existsSync,
   mkdirSync,
   mkdtempSync,
+  readdirSync,
   readFileSync,
   realpathSync,
   rmSync,
@@ -17,15 +17,25 @@ import {
 } from "node:fs";
 import { createRequire } from "node:module";
 import { homedir } from "node:os";
-import { dirname, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
-import { guarded } from "./guarded.mjs";
-import { rawHostBlocked } from "./raw-host.mjs";
-import { base, bundled, canvas, commands, live, stack } from "./proof.mjs";
-import { trustOnly } from "./trust.mjs";
 
-const [, , phase, version] = process.argv;
-const spec = "an-mod@" + version;
+import { guarded } from "./guarded.mjs";
+import {
+  base,
+  bundled,
+  canvas,
+  commands,
+  live,
+  published,
+  stack,
+} from "./proof.mjs";
+import { rawHostBlocked } from "./raw-host.mjs";
+import { trustOnly } from "./trust.mjs";
+import { dropWatch, endWatch, startWatch, watching } from "./watch.mjs";
+
+const [, , phase, version, mod] = process.argv;
+const spec = "an-mod@latest"; // As on the page. whatRan() proves after every call which version that was.
 const home = homedir();
 const tmp = process.env.RUNNER_TEMP;
 const root = join(home, ".agent-native/apps/vscode");
@@ -136,7 +146,32 @@ async function checked(program, args, cwd = tmp) {
   assert.equal(result.status, 0);
   return result;
 }
+// npx looks up "latest" again on every call and always runs what it keeps in the one folder for "an-mod@latest". Nothing
+// else calls npx here, so right after a call that folder holds exactly what ran.
+let kept;
+function whatRan(command) {
+  const step = current;
+  current = step + "_VERSION";
+  assert(kept);
+  const found = readdirSync(dirname(kept)).filter((name) =>
+    existsSync(join(dirname(kept), name, "node_modules/an-mod")),
+  );
+  assert.deepEqual(found, [basename(kept)]);
+  const modules = join(kept, "node_modules");
+  for (const name of ["an-mod", "@agent-native/mod"]) {
+    const pkg = json(join(modules, name, "package.json"));
+    assert.equal(pkg.name, name);
+    assert.equal(pkg.version, version);
+  }
+  published(modules, version);
+  bundled(join(modules, "@agent-native/mod/dist"));
+  report({ code: "RAN", command, version });
+  current = step;
+}
 async function inspectPackage() {
+  // A copy in this folder or a global one would be used instead of npx's own.
+  for (const modules of [join(tmp, "node_modules"), run("npm", "root", "-g")])
+    assert(!existsSync(join(modules, "an-mod")));
   const { output } = await checked("npx", [
     "--yes",
     "--package=" + spec,
@@ -144,17 +179,15 @@ async function inspectPackage() {
     "command -v an-mod",
   ]);
   const wrapper = realpathSync(output.trim());
-  const dist = dirname(createRequire(wrapper).resolve("@agent-native/mod/cli"));
-  for (const [dir, name] of [
-    [dirname(wrapper), "an-mod"],
-    [dirname(dist), "@agent-native/mod"],
-  ]) {
-    const pkg = json(join(dir, "package.json"));
-    assert.equal(pkg.name, name);
-    assert.equal(pkg.version, version);
-  }
-  bundled(dist);
-  report({ code: "BUNDLED", version });
+  const end = wrapper.lastIndexOf("/node_modules/an-mod/");
+  assert(end > 0);
+  kept = wrapper.slice(0, end);
+  assert.equal(basename(dirname(kept)), "_npx");
+  assert.equal(
+    dirname(createRequire(wrapper).resolve("@agent-native/mod/cli")),
+    join(kept, "node_modules/@agent-native/mod/dist"),
+  );
+  whatRan("lookup");
 }
 
 const alive = (pid) => {
@@ -171,9 +204,36 @@ async function quit(pid) {
   for (let i = 0; i < 60 && alive(pid); i++) await delay(500);
   assert(!alive(pid));
 }
-const cli = (...args) => checked("npx", ["--yes", spec, ...args, "--json"]);
+async function cli(...args) {
+  const result = await checked("npx", ["--yes", spec, ...args, "--json"]);
+  whatRan(args[0] === "vscode" ? "install" : args[0]);
+  return result;
+}
 let active;
+// Every file is the one from Microsoft's commit, apart from the CLI's own list of mods.
+function isStock(commit) {
+  assert.match(commit, /^[a-f0-9]{40}$/);
+  assert.equal(json(join(root, ".git/agent-native/base.json")).base, base);
+  assert.equal(
+    run(
+      "git",
+      "-C",
+      root,
+      "diff",
+      "--name-only",
+      base,
+      commit,
+      "--",
+      ".",
+      ":(exclude).agent-native/mods.lock.json",
+    ),
+    "",
+  );
+}
+
+// ids: the mod that the command installs, or none for the app after the removal.
 async function open(name, ids, folder) {
+  const added = ids[0];
   assert(free() >= 12 * 1024 ** 3);
   rmSync(state, { force: true });
   // The CLI must create its own profile. Add the observer while the first build is running.
@@ -190,11 +250,10 @@ async function open(name, ids, folder) {
         }
       }
     }, 200);
-  const mod = ids.at(-1);
   let result;
   try {
     result = await step(name, () =>
-      mod ? cli("vscode", mod) : cli("open", "vscode"),
+      added ? cli("vscode", added) : cli("open", "vscode"),
     );
   } finally {
     clearInterval(timer);
@@ -206,9 +265,9 @@ async function open(name, ids, folder) {
   current = name + "_WINDOW";
   assert(!probeFailed);
   assert.equal(app.state, "started");
-  if (mod) {
+  if (added) {
     assert.equal(app.root, root);
-    assert.equal(app.mod, mod);
+    assert.equal(app.mod, added);
   }
   assert.match(commit, /^[a-f0-9]{40}$/);
   assert.equal(cwd, join(root, ".git/agent-native/launch", commit));
@@ -223,31 +282,14 @@ async function open(name, ids, folder) {
   );
   assert.equal(run("git", "-C", cwd, "rev-parse", "HEAD"), commit);
   stack(json(join(cwd, ".agent-native/mods.lock.json")), ids);
-  if (mod === live) {
+  if (added === live) {
     assert(
       result.errors.includes(
         "node '" + join(cwd, "scripts/live-component.mjs") + "'",
       ),
     );
   }
-  if (!mod) {
-    assert.equal(json(join(root, ".git/agent-native/base.json")).base, base);
-    assert.equal(
-      run(
-        "git",
-        "-C",
-        root,
-        "diff",
-        "--name-only",
-        base,
-        commit,
-        "--",
-        ".",
-        ":(exclude).agent-native/mods.lock.json",
-      ),
-      "",
-    );
-  }
+  if (!added) isStock(commit);
   await step(current, async () => {
     for (let i = 0; i < 90 && !existsSync(state); i++) {
       assert(alive(pid));
@@ -277,27 +319,38 @@ async function install() {
   await step("PROJECT", () =>
     checked("npm", ["ci", "--ignore-scripts"], folder),
   );
-  const first = await open("CANVAS", [canvas], folder);
-  await step("RECLAIM_CANVAS", () => reclaim(first));
-  const both = await open("BOTH", [canvas, live]);
-  assert.notEqual(first.commit, both.commit);
-  writeFileSync(handoff, JSON.stringify({ ...both, folder }));
+  const app = await open("INSTALL", [mod], folder);
+  writeFileSync(handoff, JSON.stringify({ ...app, folder, mod, kept }));
 }
 async function remove() {
-  const both = json(handoff);
+  const app = json(handoff);
+  assert.equal(app.mod, mod);
+  kept = app.kept;
   const result = await step("REMOVE", () =>
-    cli("remove", live, canvas, "--repo", "vscode"),
+    cli("remove", mod, "--repo", "vscode"),
   );
   const removed = JSON.parse(result.output);
   assert.equal(removed.root, root);
   stack(removed, []);
-  await step("RECLAIM_BOTH", () => reclaim(both));
-  const stock = await open("OPEN_WITHOUT_MODS", []);
+  assert.notEqual(removed.commit, app.commit);
+  isStock(removed.commit);
+  // Said before the app is built again, so that a stop there doesn't hide it.
+  report({ code: "REMOVED_SOURCE_IS_STOCK" });
+  await step("RECLAIM", () => reclaim(app));
+  const stock = await open("REOPEN_WITHOUT_MOD", []);
   assert.equal(stock.commit, removed.commit);
-  assert.notEqual(stock.commit, both.commit);
 }
 
-let watcher;
+// Nothing of the app or its build may still run. The next Mac starts only after this.
+async function gone() {
+  for (let i = 0; i < 30; i++) {
+    if (!run("/bin/ps", "-axo", "command=").includes(root)) return;
+    await delay(500);
+  }
+  throw Error();
+}
+
+let watch;
 let passed = false;
 try {
   assert.equal(process.env.GITHUB_ACTIONS, "true");
@@ -308,16 +361,20 @@ try {
   assert.equal(process.versions.node, "24.22.3");
   assert.match(version, /^\d+\.\d+\.\d+(-nightly-\d+)?$/);
   assert(["install", "remove"].includes(phase));
+  assert([canvas, live].includes(mod));
   await rawHostBlocked();
   if (phase === "install")
     run("swiftc", join(import.meta.dirname, "window.swift"), "-o", windowTool);
-  watcher = spawn(windowTool, ["watch", keychain], { stdio: "ignore" });
+  watch = startWatch(windowTool, keychain);
   await (phase === "install" ? install() : remove());
   await step("STILL_BLOCKED", () => rawHostBlocked());
   current = "KEYCHAIN";
-  assert.equal(watcher.exitCode, null);
-  assert.equal(watcher.signalCode, null);
-  assert.match(read(keychain), /^No keychain dialog observed/);
+  watching(watch);
+  if (phase === "remove") await step("CLEANUP", gone);
+  current = "KEYCHAIN_END";
+  await endWatch(watch);
+  if (phase === "remove")
+    appendFileSync(process.env.GITHUB_OUTPUT, "clean=true\n");
   report({ code: phase === "install" ? "INSTALLED" : "PASS" });
   passed = true;
 } catch (error) {
@@ -331,10 +388,6 @@ try {
       report({ code: "APP_STILL_OPEN" });
     }
   }
-  if (watcher && watcher.exitCode === null && !watcher.signalCode) {
-    const stopped = once(watcher, "exit");
-    watcher.kill();
-    await stopped;
-  }
+  dropWatch(watch);
 }
 process.exitCode = passed ? 0 : 1;
