@@ -209,6 +209,14 @@ export const claudeCodeAlternatives: AlternativesGuide = {
           width: 1920,
           height: 948,
         },
+        {
+          src: "/store-preview/guides/claude-code/codex-change.webp",
+          alt: "Codex CLI in a terminal with one removed and one added line in a price function, and a question with three answers about making the edit",
+          caption:
+            "We started Codex CLI in read-only mode, so it asks before it changes a file. **It already says “Edited”, but we didn’t apply the change.** A small AI model on the same Mac wrote it with help from our instructions. The shop is made up.",
+          width: 1617,
+          height: 797,
+        },
       ],
       review: {
         intro:
