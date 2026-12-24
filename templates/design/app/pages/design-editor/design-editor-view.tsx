@@ -49,7 +49,7 @@ import { SaveStatusIndicator } from "@/components/visual-editor/SaveStatusIndica
 import { useDesignViewers } from "@/hooks/use-design-viewers";
 import { useSpotlight } from "@/hooks/use-spotlight";
 import { getDesignHostChannel } from "@/host/design-host-channel";
-import { isDesignHostChatEmbed, sendToDesignAgentChat } from "@/lib/agent-chat";
+import { isDesignHostChatEmbed } from "@/lib/agent-chat";
 import {
   DESIGN_IMPORT_FORMATS,
   importFormatsAccept,
@@ -1392,11 +1392,16 @@ export function useDesignEditorView(editor: {
                 buildFrames={buildFrames}
                 onRefreshFrame={editorModes.refreshAppFrame}
                 onBuild={(message, frames) =>
-                  sendToDesignAgentChat({
+                  runAskAgentSubmit(
+                    {
+                      designId: id,
+                      designTitle: design.title,
+                      activeFile,
+                      layers: [],
+                      instruction: `Build these copies into the app with build-frame-changes: designId ${id}, frameIds ${JSON.stringify(frames.map((frame) => frame.id))}`,
+                    },
                     message,
-                    context: `Build these copies into the app with build-frame-changes: designId ${id}, frameIds ${JSON.stringify(frames.map((frame) => frame.id))}`,
-                    submit: true,
-                  })
+                  )
                 }
                 onSubmit={(prompt, layers, image) =>
                   runAskAgentSubmit(

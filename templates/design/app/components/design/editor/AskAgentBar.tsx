@@ -66,7 +66,10 @@ export interface AskAgentBuildFrame {
 
 export interface AskAgentBuildProps {
   buildFrames?: readonly AskAgentBuildFrame[];
-  onBuild?: (message: string, frames: readonly AskAgentBuildFrame[]) => void;
+  onBuild?: (
+    message: string,
+    frames: readonly AskAgentBuildFrame[],
+  ) => AskAgentSubmission | null;
   onRefreshFrame?: (frameId: string) => void;
 }
 
@@ -236,16 +239,15 @@ export function AskAgentBar({
   };
 
   const handleSubmit = (text: string) => {
-    if (!imageMode && attached.length > 0 && onBuild) {
-      if (staleFrame) return;
-      onBuild(text.trim() || attached.map(buildLabel).join("\n"), attached);
-      onClose();
-      return;
-    }
-    const submission = imageMode
-      ? onSubmit(text, layers, imageSettings)
-      : onSubmit(text, layers);
+    const building = !imageMode && attached.length > 0 && onBuild;
+    if (building && staleFrame) return;
+    const submission = building
+      ? onBuild(text.trim() || attached.map(buildLabel).join("\n"), attached)
+      : imageMode
+        ? onSubmit(text, layers, imageSettings)
+        : onSubmit(text, layers);
     if (!submission) return;
+    if (building) setAttachedIds([]);
     const { submitMessageId, tabId } = submission;
     setSent({
       submitMessageId,
