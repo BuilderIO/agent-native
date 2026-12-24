@@ -1,7 +1,14 @@
 // @vitest-environment jsdom
-import { render, cleanup, within } from "@testing-library/react";
+import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
+import {
+  cleanup,
+  render as testingRender,
+  within,
+} from "@testing-library/react";
+import type { ReactNode } from "react";
 import { afterEach, assert, it, expect } from "vitest";
 
+import { docsI18nCatalog } from "../../i18n";
 import {
   recordedFieldwork,
   storeFieldwork,
@@ -19,6 +26,14 @@ import {
 } from "./store-fieldwork";
 
 afterEach(cleanup);
+
+function render(ui: ReactNode) {
+  return testingRender(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      {ui}
+    </AgentNativeI18nProvider>,
+  );
+}
 
 it("gives an app with only bug reports no bar and no grade", () => {
   // oracle-change: RustyFiles now has user reports, so this uses an app with bug reports alone.

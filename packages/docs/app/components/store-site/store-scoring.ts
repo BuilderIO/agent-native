@@ -884,38 +884,51 @@ export function gradeCoverage(products: ProductGrades[], left = notCounted) {
 export const inTest = "Waiting for a file grade";
 export const missingFileNote =
   "Under Compatibility, “Can’t test yet” and “Not tested” mean we don’t have a file result to show for that app. Its page explains why.";
-export function gradeText({
-  reason,
-  value,
-  applies,
-  gone,
-  standard,
-  testing,
-  range,
-}: GradeValue) {
-  if (value == null && reason) return gradeStatusLabel(reason.status);
+/** Localized wording for grade cells. Omitted, every string stays English. */
+export type GradeTextCopy = {
+  notGraded: string;
+  notYetGraded?: string;
+  discontinued: string;
+  doesNotApply: string;
+  inTest: string;
+  setsTheStandard: string;
+  borderline: string;
+  roundOmitted: string;
+  rangeJoiner: string;
+  statusLabel: (status: string) => string;
+};
+
+export function gradeText(
+  { reason, value, applies, gone, standard, testing, range }: GradeValue,
+  copy?: GradeTextCopy,
+) {
+  if (value == null && reason)
+    return copy
+      ? copy.statusLabel(reason.status)
+      : gradeStatusLabel(reason.status);
   return value == null
     ? gone
-      ? discontinued
+      ? (copy?.discontinued ?? discontinued)
       : applies === false
-        ? doesNotApply
+        ? (copy?.doesNotApply ?? doesNotApply)
         : testing
-          ? inTest
-          : notGraded
+          ? (copy?.inTest ?? inTest)
+          : (copy?.notYetGraded ?? notGraded)
     : letterGrade(value) +
         " · " +
-        (standard ? setsTheStandard : display(value) + "/100") +
+        (standard
+          ? (copy?.setsTheStandard ?? setsTheStandard)
+          : display(value) + "/100") +
         (range
           ? ", " +
-            borderline +
+            (copy?.borderline ?? borderline) +
             " (" +
-            rangeText(range) +
+            rangeText(range, copy?.rangeJoiner ?? "to") +
             " " +
-            roundOmitted +
+            (copy?.roundOmitted ?? roundOmitted) +
             ")"
           : "");
 }
-
 export function gradesMarkdown(product: ProductGrades, shown: boolean[]) {
   const { pending, name = "" } = product;
   return everyGrade(product).flatMap((item, i) => {
