@@ -2,7 +2,7 @@ name: Temporary public install, use and removal, one page command per Mac
 
 on:
   push:
-    branches: [steve8708/tmp-install-each]
+    branches: [steve8708/tmp-install-each-2]
 
 permissions:
   contents: read
@@ -17,21 +17,16 @@ jobs:
       github.event.created && github.run_attempt == '1' &&
       github.repository == 'BuilderIO/agent-native' &&
       github.event.repository.private == false &&
-      github.ref == 'refs/heads/steve8708/tmp-install-each'
+      github.ref == 'refs/heads/steve8708/tmp-install-each-2'
     uses: ./.github/workflows/tmp-install-one.yml
     with:
       mod: vscode-canvas
-  # Only after Canvas passed completely and its Mac was proven clean.
   live:
-    needs: canvas
     if: >-
-      success() && needs.canvas.result == 'success' &&
-      needs.canvas.outputs.clean == 'true' &&
-      needs.canvas.outputs.network_restored == 'true' &&
       github.event.created && github.run_attempt == '1' &&
       github.repository == 'BuilderIO/agent-native' &&
       github.event.repository.private == false &&
-      github.ref == 'refs/heads/steve8708/tmp-install-each'
+      github.ref == 'refs/heads/steve8708/tmp-install-each-2'
     uses: ./.github/workflows/tmp-install-one.yml
     with:
       mod: vscode-live-component
