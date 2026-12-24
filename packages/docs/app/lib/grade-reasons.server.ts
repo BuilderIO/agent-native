@@ -4595,8 +4595,8 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "A sign-in check stopped our file test in Todoist, so we can’t give it an overall grade.",
-        status: "Can't test yet",
+          "We can’t give Todoist an overall grade because we haven’t graded how it handles files or timed it.",
+        status: "Not graded",
       },
       Performance: {
         sentence: "We haven’t timed these apps.",
@@ -4611,8 +4611,8 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We can’t give Vikunja an overall grade without checking whether Todoist can reopen tasks edited in Vikunja.",
-        status: "Can't test yet",
+          "We can’t give Vikunja an overall grade because we haven’t graded how it handles files or timed it.",
+        status: "Not graded",
       },
       Performance: {
         sentence: "We haven’t timed these apps.",
