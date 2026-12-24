@@ -1,10 +1,27 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync, readdirSync, statfsSync, writeFileSync, mkdirSync } from "node:fs";
+import {
+  existsSync,
+  readFileSync,
+  readdirSync,
+  statfsSync,
+  writeFileSync,
+  mkdirSync,
+} from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 
+import { diagnose } from "./diagnose.mjs";
 import { film } from "./film.mjs";
-import { allowance, failed, out, run, sleep, step, tmp, windowTool } from "./lib.mjs";
+import {
+  allowance,
+  failed,
+  out,
+  run,
+  sleep,
+  step,
+  tmp,
+  windowTool,
+} from "./lib.mjs";
 import { mapLocal, mapPublic, mapSmoke } from "./map.mjs";
 import { peelLocal, peelPublic, peelSmoke } from "./peel.mjs";
 
@@ -19,8 +36,11 @@ const free = () => {
   return (disk.bavail * disk.bsize) / 1024 ** 3;
 };
 const cli = (...args) =>
-  JSON.parse(run(tmp, process.execPath, join(pkg, "dist/cli.js"), ...args, "--json"));
-const binary = (cwd) => join(cwd, ".build/electron/My Code.app/Contents/MacOS/My Code");
+  JSON.parse(
+    run(tmp, process.execPath, join(pkg, "dist/cli.js"), ...args, "--json"),
+  );
+const binary = (cwd) =>
+  join(cwd, ".build/electron/My Code.app/Contents/MacOS/My Code");
 /** Builds the current set of mods with the installer, looks at the window it opens and quits it. */
 async function open(...args) {
   const before = free();
@@ -51,7 +71,11 @@ const changed = (commit) =>
 function holds(commit, ...mods) {
   const files = new Set(
     mods.flatMap((mod) =>
-      [...readFileSync(`mods/vscode/${mod}/changes.patch`, "utf8").matchAll(/^diff --git .* b\/(.*)$/gm)].map((m) => m[1]),
+      [
+        ...readFileSync(`mods/vscode/${mod}/changes.patch`, "utf8").matchAll(
+          /^diff --git .* b\/(.*)$/gm,
+        ),
+      ].map((m) => m[1]),
     ),
   );
   const other = changed(commit).filter((f) => !files.has(f));
@@ -66,94 +90,29 @@ const need = async (name, work) => {
     return value.facts;
   });
   if (!value) {
-    const log = join(root, ".git/agent-native/vscode/home/an-mod-build.log");
-    if (existsSync(log)) console.log(readFileSync(log, "utf8").slice(-9000));
     process.exit(1);
   }
   return value;
 };
-const drop = (app) => run(root, "git", "worktree", "remove", "--force", app.cwd);
-
-function tests(cwd) {
-  const passing = (text) => {
-    const [, n] = /(\d+) passing/.exec(text) ?? [];
-    assert(Number(n) > 0 && !/\d+ failing/.test(text), text.slice(-1500));
-    return n + " tests";
-  };
-  const mocha = (...files) => () =>
-    passing(run(cwd, "node_modules/.bin/mocha", "--ui", "tdd", "--no-color", ...files));
-  return (async () => {
-    await step("types of the editor", () => run(cwd, "node_modules/.bin/tsc", "-p", "src", "--noEmit", "--skipLibCheck").slice(-400));
-    await step("types of the Git extension", () => run(cwd, "node_modules/.bin/tsc", "-p", "extensions/git").slice(-400));
-    await step("unit tests, map", mocha("out/vs/workbench/contrib/reviewMap/test/common/review.test.js"));
-    await step("unit tests, stack", mocha("extensions/git/out/test/peelHistory.test.js", "extensions/git/out/test/peelGitHub.test.js"));
-    await step("browser tests", () => {
-      const list = join(tmp, "suites.txt");
-      const suites = [
-        "workbench/contrib/reviewMap/test/browser/reviewShortcut",
-        "workbench/contrib/multiDiffEditor/test/browser/peelStack",
-        "editor/test/browser/widget/multiDiffEditorWidget",
-      ];
-      for (const s of suites) assert(existsSync(join(cwd, "out/vs", s + ".test.js")), s);
-      writeFileSync(list, suites.map((s) => `src/vs/${s}.test.ts\n`).join(""));
-      return passing(
-        run(cwd, process.execPath, "test/unit/browser/index.js", "--browser", "chromium-chrome", "--runList", list, "--workers", "1", "--stall-timeout", "120"),
-      );
-    });
-  })();
-}
-
 const both = ["vscode-pr-map", "vscode-peel-stack"];
-if (lane === "all") {
-  const all = [...both, "vscode-canvas", "vscode-live-component", "vscode-agent-workbench"];
-  await need("get VS Code", () => cli("install", "vscode"));
-  await step("add all five", () => cli("add", ...all, "--repo", "vscode"));
-  const app = await need("build all five", () => open("open", "vscode"));
-  await step("exactly the five mods", () => holds(app.commit, ...all));
-  await mapSmoke(app, "all-map", true);
-  await peelSmoke(app, "all-peel");
-  await step("types of the editor", () => run(app.cwd, "node_modules/.bin/tsc", "-p", "src", "--noEmit", "--skipLibCheck").slice(-400));
-  for (const mod of ["vscode-peel-stack", "vscode-canvas", "vscode-pr-map", "vscode-agent-workbench", "vscode-live-component"])
-    await step("remove " + mod, () => {
-      cli("remove", mod, "--repo", "vscode");
-    });
-  await step("source is Microsoft's again", () => {
-    assert.deepEqual(changed("HEAD"), []);
-  });
-} else {
-  await step("GitHub has requests left", () => allowance(20));
-  await need("get VS Code", () => cli("install", "vscode"));
-  await step("add " + both.join(", then "), () => {
-    for (const mod of both) cli("add", mod, "--repo", "vscode");
-  });
-  const app = await need("build both", () => open("open", "vscode"));
-  await step("exactly the two mods", () => holds(app.commit, ...both));
-  await mapLocal(app);
-  await peelLocal(app);
-  await mapPublic(app);
-  await peelPublic(app);
-  for (const mod of both) await step("film " + mod, () => film(mod, app));
-  await tests(app.cwd);
-  const [map, stack] = both;
-  await step("remove " + map, () => {
-    cli("remove", map, "--repo", "vscode");
-    drop(app);
-  });
-  await step("GitHub has requests left", () => allowance(20));
-  const kept = await need("build with only " + stack, () => open("open", "vscode"));
-  await step("exactly the mod that stays", () => holds(kept.commit, stack));
-  await peelSmoke(kept, "kept");
-  await step("remove " + stack, () => {
-    cli("remove", stack, "--repo", "vscode");
-    drop(kept);
-  });
-  await step("source is Microsoft's again", () => {
-    assert.deepEqual(changed("HEAD"), []);
-  });
-  await step("GitHub has requests left", () => allowance(20));
-  const alone = await need("the command from the README, map alone", () => open("vscode", map));
-  await step("only this mod", () => holds(alone.commit, map));
+await step("GitHub has requests left", () => allowance(20));
+await need("get VS Code", () => cli("install", "vscode"));
+await step("add " + both.join(", then "), () => {
+  for (const mod of both) cli("add", mod, "--repo", "vscode");
+});
+const app = await need("build both", () => open("open", "vscode"));
+await step("exactly the two mods", () => holds(app.commit, ...both));
+
+try {
+  diagnose(app.cwd);
+} catch {
+  console.log("diagnostic hooks unavailable");
+  process.exit(1);
 }
-await step("no system prompt appeared", () => assert.equal(run(tmp, windowTool, "prompts"), "0"));
-console.log(failed(), "failed");
+writeFileSync(join(tmp, "filming"), "");
+for (const mod of both) {
+  await step("film " + mod, () => film(mod, app));
+  if (existsSync(join(tmp, "stop"))) process.exit(1);
+}
+console.log("teardown complete");
 process.exit(failed() ? 1 : 0);

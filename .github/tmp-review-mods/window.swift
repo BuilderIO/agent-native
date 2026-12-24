@@ -6,10 +6,22 @@ let args = CommandLine.arguments
 func windows() -> [[String: Any]] {
     CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]] ?? []
 }
-if args[1] == "prompts" {
+if args[1] == "prompts" || args[1] == "watch" {
     let system = ["SecurityAgent", "CoreServicesUIAgent", "authorizationhost", "UserNotificationCenter", "universalAccessAuthWarn"]
-    print(windows().filter { system.contains($0[kCGWindowOwnerName as String] as? String ?? "") }.count)
-    exit(0)
+    var baseline = true
+    repeat {
+        let owners = windows().compactMap { $0[kCGWindowOwnerName as String] as? String }.filter { system.contains($0) }
+        if !owners.isEmpty {
+            for owner in Set(owners) {
+                print(owner, owners.filter { $0 == owner }.count)
+            }
+            fflush(stdout)
+            exit(1)
+        }
+        if args[1] == "prompts" { print(0); exit(0) }
+        if baseline { print("baseline 0"); fflush(stdout); baseline = false }
+        Thread.sleep(forTimeInterval: 0.15)
+    } while true
 }
 if args[1] == "cursor" {
     // Moves only the drawn pointer. It presses nothing and sends no input.

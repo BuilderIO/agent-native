@@ -1,9 +1,26 @@
 import assert from "node:assert/strict";
-import { appendFileSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import {
+  appendFileSync,
+  readFileSync,
+  writeFileSync,
+  mkdirSync,
+} from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
-import { allowance, clickWord, fixture, note, out, run, sleep, start, step, themes, tmp } from "./lib.mjs";
+import {
+  allowance,
+  clickWord,
+  fixture,
+  note,
+  out,
+  run,
+  sleep,
+  start,
+  step,
+  themes,
+  tmp,
+} from "./lib.mjs";
 
 const open = "Pull Request Map: Open Comparison";
 const parts = (page) => {
@@ -21,7 +38,11 @@ const parts = (page) => {
 const toggle = (page) => page.keyboard.press("Control+Meta+m");
 export async function tileOf(cwd, page, patch, path) {
   const load = (name) =>
-    import(pathToFileURL(join(cwd, "out/vs/workbench/contrib/reviewMap/common", name + ".js")).href);
+    import(
+      pathToFileURL(
+        join(cwd, "out/vs/workbench/contrib/reviewMap/common", name + ".js"),
+      ).href
+    );
   const { readPatch } = await load("review");
   const { layout } = await load("layout");
   const box = await page.locator(".review-map canvas:visible").boundingBox();
@@ -29,17 +50,29 @@ export async function tileOf(cwd, page, patch, path) {
     .flatMap((area) => area.tiles)
     .find((t) => t.file.path === path);
   assert(tile, "No tile for " + path);
-  return { x: box.x + tile.x + tile.width / 2, y: box.y + tile.y + tile.height / 2 };
+  return {
+    x: box.x + tile.x + tile.width / 2,
+    y: box.y + tile.y + tile.height / 2,
+  };
 }
 const patchOf = (f, range) =>
-  f.git("-c", "core.quotePath=false", "diff", "--no-color", "--find-renames", ...range, "--") + "\n";
+  f.git(
+    "-c",
+    "core.quotePath=false",
+    "diff",
+    "--no-color",
+    "--find-renames",
+    ...range,
+    "--",
+  ) + "\n";
 const differs = (a, b) => assert.notDeepEqual(a, b);
 
 export async function mapLocal(app) {
   const f = fixture(join(tmp, "work", "words"));
   const patch = patchOf(f, [f.main, f.ui]);
   const settings = { "security.workspace.trust.enabled": false };
-  const go = (name, folder = f.root) => start({ ...app, name, folder, settings });
+  const go = (name, folder = f.root) =>
+    start({ ...app, name, folder, settings });
   let s = await go("map-local");
   let { page } = s;
   let p = parts(page);
@@ -58,19 +91,22 @@ export async function mapLocal(app) {
     assert.equal(await p.text(p.left), "7 left");
     await s.shot("map-local-patch");
   });
-  await step("map: shortcut opens it, Escape and the button go back", async () => {
-    await toggle(page);
-    await p.map.waitFor();
-    await sleep(900);
-    await s.shot("map-local-map");
-    await p.map.focus();
-    await page.keyboard.press("Escape");
-    await p.map.waitFor({ state: "hidden" });
-    await p.button("Toggle Map").click();
-    await p.map.waitFor();
-    await toggle(page);
-    await p.map.waitFor({ state: "hidden" });
-  });
+  await step(
+    "map: shortcut opens it, Escape and the button go back",
+    async () => {
+      await toggle(page);
+      await p.map.waitFor();
+      await sleep(900);
+      await s.shot("map-local-map");
+      await p.map.focus();
+      await page.keyboard.press("Escape");
+      await p.map.waitFor({ state: "hidden" });
+      await p.button("Toggle Map").click();
+      await p.map.waitFor();
+      await toggle(page);
+      await p.map.waitFor({ state: "hidden" });
+    },
+  );
   await step("map: pan, zoom and fit", async () => {
     await toggle(page);
     await sleep(900);
@@ -88,7 +124,10 @@ export async function mapLocal(app) {
     differs(moved, home);
     await page.keyboard.press("Meta+Shift+1");
     await sleep(700);
-    assert((await shot()).equals(home), "Show All Files did not restore the view");
+    assert(
+      (await shot()).equals(home),
+      "Show All Files did not restore the view",
+    );
     await page.mouse.move(box.x + 300, box.y + 300);
     await page.keyboard.down("Meta");
     await page.mouse.wheel(0, -60);
@@ -98,7 +137,10 @@ export async function mapLocal(app) {
     differs(await shot(), home);
     await page.keyboard.press("Meta+Shift+1");
     await sleep(700);
-    assert((await shot()).equals(home), "Show All Files did not restore the zoom");
+    assert(
+      (await shot()).equals(home),
+      "Show All Files did not restore the zoom",
+    );
   });
   await step("map: names on added lines", async () => {
     await p.symbol.click();
@@ -116,7 +158,12 @@ export async function mapLocal(app) {
     await p.symbol.click();
     await toggle(page);
     await p.map.waitFor({ state: "hidden" });
-    await clickWord(page, ".part.editor", "+export function readToken", "readToken");
+    await clickWord(
+      page,
+      ".part.editor",
+      "+export function readToken",
+      "readToken",
+    );
     await p.map.waitFor();
     assert.match(await p.text(p.symbol), /readToken/);
     assert.equal(await p.text(p.count), "3 files");
@@ -126,16 +173,24 @@ export async function mapLocal(app) {
   await step("map: hover, then open a tile", async () => {
     const at = await tileOf(app.cwd, page, patch, "src/ui/row.ts");
     await page.mouse.move(at.x, at.y, { steps: 5 });
-    await page.locator(".review-tip:visible").filter({ hasText: "row.ts" }).waitFor();
+    await page
+      .locator(".review-tip:visible")
+      .filter({ hasText: "row.ts" })
+      .waitFor();
     await page.mouse.click(at.x, at.y);
-    await page.locator(".has-review-bar .monaco-diff-editor .view-line").filter({ hasText: "export const row" }).first().waitFor();
+    await page
+      .locator(".has-review-bar .monaco-diff-editor .view-line")
+      .filter({ hasText: "export const row" })
+      .first()
+      .waitFor();
     await sleep(600);
     await s.shot("map-local-file");
   });
   await step("map: reviewed, next and previous", async () => {
     await page.keyboard.press("Meta+Alt+r");
     assert.equal(await p.text(p.left), "6 left");
-    const title = async () => (await page.locator(".tab.active").innerText()).trim();
+    const title = async () =>
+      (await page.locator(".tab.active").innerText()).trim();
     const first = await title();
     // A binary file says so and stays behind. The next press goes on from there.
     const go = async (key, from) => {
@@ -151,7 +206,10 @@ export async function mapLocal(app) {
     await p.button("Toggle Reviewed").click();
     assert.equal(await p.text(p.left), "5 left");
     await go("Alt+BracketLeft", second);
-    assert(![first, second].includes(await title()), "A reviewed file came back");
+    assert(
+      ![first, second].includes(await title()),
+      "A reviewed file came back",
+    );
     return `${first}, ${second}, ${await title()}`;
   });
   await step("map: binary change says so", async () => {
@@ -162,11 +220,20 @@ export async function mapLocal(app) {
   });
   await step("map: a deleted and a renamed file open", async () => {
     await pick("notes.md");
-    await page.locator(".monaco-diff-editor .view-line").filter({ hasText: "To do." }).first().waitFor();
+    await page
+      .locator(".monaco-diff-editor .view-line")
+      .filter({ hasText: "To do." })
+      .first()
+      .waitFor();
     await pick("new name.ts");
-    await page.locator(".monaco-diff-editor .view-line").filter({ hasText: "second" }).first().waitFor();
+    await page
+      .locator(".monaco-diff-editor .view-line")
+      .filter({ hasText: "second" })
+      .first()
+      .waitFor();
   });
-  const editor = () => page.locator(".monaco-diff-editor .editor.modified").first();
+  const editor = () =>
+    page.locator(".monaco-diff-editor .editor.modified").first();
   await step("map: edit and save the checked-out file", async () => {
     await pick("src/format.ts");
     await editor().locator(".view-line").nth(3).click();
@@ -181,7 +248,10 @@ export async function mapLocal(app) {
   }).finally(() => f.git("checkout", "--", "src/format.ts"));
   await step("map: the pencil opens a separate copy", async () => {
     // A changed checkout is never used in place of the commit.
-    writeFileSync(join(f.root, "src/ui/list.ts"), "export const list = 'changed on disk';\n");
+    writeFileSync(
+      join(f.root, "src/ui/list.ts"),
+      "export const list = 'changed on disk';\n",
+    );
     await pick("src/ui/list.ts");
     const shown = await editor().innerText();
     assert(!shown.includes("changed on disk"));
@@ -191,7 +261,10 @@ export async function mapLocal(app) {
     await page.keyboard.type("// mine ");
     await sleep(300);
     assert.match(await editor().innerText(), /mine/);
-    assert.match(readFileSync(join(f.root, "src/ui/list.ts"), "utf8"), /changed on disk/);
+    assert.match(
+      readFileSync(join(f.root, "src/ui/list.ts"), "utf8"),
+      /changed on disk/,
+    );
     await s.shot("map-local-copy");
     await page.keyboard.press("Meta+z");
     for (let i = 0; i < 8; i++) await page.keyboard.press("Meta+z");
@@ -218,7 +291,9 @@ export async function mapLocal(app) {
     await toggle(page);
     await sleep(900);
     await s.shot("map-local-coverage");
-    const legend = (await page.locator(".review-legend:visible").innerText()).replace(/\s+/g, " ");
+    const legend = (
+      await page.locator(".review-legend:visible").innerText()
+    ).replace(/\s+/g, " ");
     assert.match(legend, /3 ran 1 missed/);
     await toggle(page);
     writeFileSync(report, readFileSync(report, "utf8").replace(f.ui, f.main));
@@ -245,20 +320,33 @@ export async function mapLocal(app) {
     await p.bar.waitFor({ timeout: 30000 });
     assert.equal(await p.text(p.left), "5 left");
     await pick("src/parser.ts");
-    await page.locator(".comment-thread-range-decoration, .comment-diff-added, .comment-range-glyph").first().waitFor({ state: "attached" });
+    await page
+      .locator(
+        ".comment-thread-range-decoration, .comment-diff-added, .comment-range-glyph",
+      )
+      .first()
+      .waitFor({ state: "attached" });
     if (!(await page.locator(".review-widget:visible").count())) {
       await s.command("Comments: Expand All Comments").catch(() => {});
       await page.keyboard.press("Escape");
     }
-    const body = page.locator(".review-widget .comment-body").filter({ hasText: "Check empty text" });
-    if (!(await body.count())) await page.locator(".comment-thread, .comment-thread-unresolved").first().click();
+    const body = page
+      .locator(".review-widget .comment-body")
+      .filter({ hasText: "Check empty text" });
+    if (!(await body.count()))
+      await page
+        .locator(".comment-thread, .comment-thread-unresolved")
+        .first()
+        .click();
     await body.waitFor();
     await s.shot("map-restart-note");
     const widget = page.locator(".review-widget:visible").first();
     await widget.hover();
     await widget.locator('[aria-label^="Delete Local Thread"]').first().click();
     await body.waitFor({ state: "detached" });
-    return "Tabs after the restart: " + JSON.stringify(tabs.map((t) => t.trim()));
+    return (
+      "Tabs after the restart: " + JSON.stringify(tabs.map((t) => t.trim()))
+    );
   });
   await s.close();
 
@@ -279,7 +367,10 @@ export async function mapLocal(app) {
     ...app,
     name: "map-restricted",
     folder: f.root,
-    settings: { "security.workspace.trust.startupPrompt": "never", "security.workspace.trust.banner": "never" },
+    settings: {
+      "security.workspace.trust.startupPrompt": "never",
+      "security.workspace.trust.banner": "never",
+    },
   });
   await step("map: an untrusted folder", async () => {
     await s.ask(open, "main..ui");
@@ -291,7 +382,8 @@ export async function mapLocal(app) {
 const pull = "https://github.com/microsoft/vscode/pull/348496";
 /** Turns one site off for the whole runner and back on. Only on a disposable GitHub Mac. */
 export function offline(on) {
-  const line = "127.0.0.1 api.github.com github.com raw.githubusercontent.com # review test\n";
+  const line =
+    "127.0.0.1 api.github.com github.com raw.githubusercontent.com # review test\n";
   const text = readFileSync("/etc/hosts", "utf8").replaceAll(line, "");
   const copy = join(tmp, "hosts");
   writeFileSync(copy, on ? text + line : text);
@@ -329,7 +421,11 @@ export async function mapPublic(app) {
     await p.count.click();
     await s.input.fill("request/common/fetch.ts");
     await s.rows.filter({ hasText: "fetch.ts" }).first().click();
-    await page.locator(".has-review-bar .monaco-diff-editor .view-line").filter({ hasText: "throwIfCanceled" }).first().waitFor({ timeout: 30000 });
+    await page
+      .locator(".has-review-bar .monaco-diff-editor .view-line")
+      .filter({ hasText: "throwIfCanceled" })
+      .first()
+      .waitFor({ timeout: 30000 });
     await s.shot("map-public-file");
   });
   await step("map: a missing or private pull request", async () => {
@@ -368,7 +464,12 @@ export async function mapPublic(app) {
 /** The main path, for the builds with other sets of mods. */
 export async function mapSmoke(app, name, canvas) {
   const f = fixture(join(tmp, "work", name));
-  const s = await start({ ...app, name, folder: f.root, settings: { "security.workspace.trust.enabled": false } });
+  const s = await start({
+    ...app,
+    name,
+    folder: f.root,
+    settings: { "security.workspace.trust.enabled": false },
+  });
   const { page } = s;
   const p = parts(page);
   await step("map still works (" + name + ")", async () => {
@@ -377,34 +478,50 @@ export async function mapSmoke(app, name, canvas) {
     await toggle(page);
     await p.map.waitFor();
     await sleep(900);
-    const at = await tileOf(app.cwd, page, patchOf(f, [f.main, f.ui]), "src/ui/row.ts");
+    const at = await tileOf(
+      app.cwd,
+      page,
+      patchOf(f, [f.main, f.ui]),
+      "src/ui/row.ts",
+    );
     await page.mouse.click(at.x, at.y);
-    await page.locator(".has-review-bar .monaco-diff-editor .view-line").filter({ hasText: "export const row" }).first().waitFor();
+    await page
+      .locator(".has-review-bar .monaco-diff-editor .view-line")
+      .filter({ hasText: "export const row" })
+      .first()
+      .waitFor();
     await s.shot(name);
     assert.equal(await page.locator(".editor-canvas").count(), 0);
   });
   if (canvas)
-    await step("Canvas keeps ordinary tabs and the map keeps comparisons", async () => {
-      const cards = page.locator(".editor-canvas");
-      for (const file of ["parser.ts", "format.ts"]) {
-        await page.keyboard.press("Meta+p");
-        await s.input.fill(file);
-        await s.rows.filter({ hasText: file }).first().click();
-        await page.locator(".tab.active").filter({ hasText: file }).waitFor();
-        await page.keyboard.press("Meta+k");
-        await page.keyboard.press("Enter");
-      }
-      await toggle(page);
-      await cards.waitFor();
-      await sleep(1200);
-      await s.shot(name + "-canvas");
-      await toggle(page);
-      await cards.waitFor({ state: "detached" });
-      await page.locator(".tab").filter({ hasText: "7 files" }).first().click();
-      await p.bar.waitFor();
-      await toggle(page);
-      await p.map.waitFor();
-      assert.equal(await cards.count(), 0);
-    });
+    await step(
+      "Canvas keeps ordinary tabs and the map keeps comparisons",
+      async () => {
+        const cards = page.locator(".editor-canvas");
+        for (const file of ["parser.ts", "format.ts"]) {
+          await page.keyboard.press("Meta+p");
+          await s.input.fill(file);
+          await s.rows.filter({ hasText: file }).first().click();
+          await page.locator(".tab.active").filter({ hasText: file }).waitFor();
+          await page.keyboard.press("Meta+k");
+          await page.keyboard.press("Enter");
+        }
+        await toggle(page);
+        await cards.waitFor();
+        await sleep(1200);
+        await s.shot(name + "-canvas");
+        await toggle(page);
+        await cards.waitFor({ state: "detached" });
+        await page
+          .locator(".tab")
+          .filter({ hasText: "7 files" })
+          .first()
+          .click();
+        await p.bar.waitFor();
+        await toggle(page);
+        await p.map.waitFor();
+        assert.equal(await cards.count(), 0);
+      },
+    );
   await s.close();
 }

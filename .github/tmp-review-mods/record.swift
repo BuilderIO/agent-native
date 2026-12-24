@@ -24,12 +24,12 @@ final class Frames: NSObject, SCStreamOutput {
         guard CGPreflightScreenCaptureAccess() else { fatalError("Screen capture is not allowed here") }
         let content = try await SCShareableContent.excludingDesktopWindows(true, onScreenWindowsOnly: true)
         guard let window = content.windows.first(where: { $0.windowID == UInt32(args[1]) && $0.owningApplication?.processID == pid_t(args[5]) }) else { fatalError("No window") }
-        let filter = SCContentFilter(display: content.displays[0], excludingWindows: [])
+        let filter = SCContentFilter(desktopIndependentWindow: window)
         let config = SCStreamConfiguration()
         let scale = CGFloat(filter.pointPixelScale)
         config.width = Int(window.frame.width * scale / 2) * 2
         config.height = Int(window.frame.height * scale / 2) * 2
-        config.sourceRect = window.frame
+        config.ignoreShadowsSingleWindow = true
         config.minimumFrameInterval = CMTime(value: 1, timescale: 60)
         config.queueDepth = 8
         config.pixelFormat = kCVPixelFormatType_32BGRA
@@ -53,14 +53,17 @@ final class Frames: NSObject, SCStreamOutput {
         try Data().write(to: URL(fileURLWithPath: args[3]))
         let total = Int(Double(args[4])! * 15)
         var written = 0
+        var end = 0
         for i in 0..<total {
+            if FileManager.default.fileExists(atPath: args[3] + ".stop") && written > 0 { break }
+            end = i + 1
             try await clock.sleep(until: start.advanced(by: .seconds(Double(i) / 15)), tolerance: .zero)
             guard input.isReadyForMoreMediaData, let image = frames.queue.sync(execute: { frames.latest }) else { continue }
             guard pixels.append(image, withPresentationTime: CMTime(value: Int64(i), timescale: 15)) else { fatalError("Frame rejected") }
             written += 1
         }
         try await stream.stopCapture()
-        writer.endSession(atSourceTime: CMTime(value: Int64(total), timescale: 15))
+        writer.endSession(atSourceTime: CMTime(value: Int64(end), timescale: 15))
         input.markAsFinished()
         await writer.finishWriting()
         guard writer.status == .completed else { fatalError("Not written") }

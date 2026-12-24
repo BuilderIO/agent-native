@@ -2,7 +2,18 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { allowance, clickWord, fixture, note, sleep, start, step, themes, tmp, visibleLines } from "./lib.mjs";
+import {
+  allowance,
+  clickWord,
+  fixture,
+  note,
+  sleep,
+  start,
+  step,
+  themes,
+  tmp,
+  visibleLines,
+} from "./lib.mjs";
 import { offline } from "./map.mjs";
 
 const open = "Git: Peel the Stack";
@@ -18,7 +29,10 @@ const parts = (page) => ({
   combined: page.locator(".peel-host:not(.peel-list):not(.peel-isolated)"),
   code: page.locator(".peel-host .monaco-diff-editor:visible"),
 });
-const code = (page) => visibleLines(page, ".peel-host .monaco-diff-editor").then((t) => t.join("\n"));
+const code = (page) =>
+  visibleLines(page, ".peel-host .monaco-diff-editor").then((t) =>
+    t.join("\n"),
+  );
 async function shows(page, text, wanted = true) {
   for (let i = 0; i < 60; i++) {
     if ((await code(page)).includes(text) === wanted) return;
@@ -29,7 +43,8 @@ async function shows(page, text, wanted = true) {
 
 export async function peelLocal(app) {
   const f = fixture(join(tmp, "work", "stack", "words"));
-  const go = (settings = trusted) => start({ ...app, name: "peel-local", folder: f.root, settings });
+  const go = (settings = trusted) =>
+    start({ ...app, name: "peel-local", folder: f.root, settings });
   let s = await go();
   let { page } = s;
   let p = parts(page);
@@ -41,7 +56,11 @@ export async function peelLocal(app) {
   await step("stack: open three branches", async () => {
     await s.ask(open, branches);
     await p.list.waitFor({ timeout: 30000 });
-    assert.deepEqual(await p.numbers.allInnerTexts(), ["parser", "formatter", "ui"]);
+    assert.deepEqual(await p.numbers.allInnerTexts(), [
+      "parser",
+      "formatter",
+      "ui",
+    ]);
     await s.shot("peel-local-list");
     const skipped = await s.message("Skipped", "peel-local-skipped");
     return skipped;
@@ -57,23 +76,32 @@ export async function peelLocal(app) {
     return p.detail.innerText();
   });
   await step("stack: hover names the last layer", async () => {
-    const line = page.locator(".peel-host .editor.modified .view-line").filter({ hasText: "s+" }).first();
+    const line = page
+      .locator(".peel-host .editor.modified .view-line")
+      .filter({ hasText: "s+" })
+      .first();
     const box = await line.boundingBox();
     await page.mouse.move(box.x + 60, box.y + 8, { steps: 4 });
-    const hover = page.locator(".monaco-hover:visible").filter({ hasText: "Split on any white space" }).first();
+    const hover = page
+      .locator(".monaco-hover:visible")
+      .filter({ hasText: "Split on any white space" })
+      .first();
     await hover.waitFor();
     await s.shot("peel-local-hover");
     await page.mouse.move(5, 5);
   });
-  await step("stack: a layer shows its own patch, with lines that were replaced later", async () => {
-    await p.tabs.nth(0).click();
-    await p.one.waitFor();
-    assert.equal(await p.heading.innerText(), "parser");
-    await shows(page, old);
-    await shows(page, latest, false);
-    await sleep(500);
-    await s.shot("peel-local-layer");
-  });
+  await step(
+    "stack: a layer shows its own patch, with lines that were replaced later",
+    async () => {
+      await p.tabs.nth(0).click();
+      await p.one.waitFor();
+      assert.equal(await p.heading.innerText(), "parser");
+      await shows(page, old);
+      await shows(page, latest, false);
+      await sleep(500);
+      await s.shot("peel-local-layer");
+    },
+  );
   await step("stack: arrows, Escape and back to the list", async () => {
     await page.keyboard.press("ArrowDown");
     assert.equal(await p.heading.innerText(), "formatter");
@@ -111,7 +139,8 @@ export async function peelLocal(app) {
     await sleep(250);
     const where = await page.evaluate(() => ({
       focus: document.activeElement?.className,
-      status: document.querySelector('[id="status.editor.selection"]')?.textContent,
+      status: document.querySelector('[id="status.editor.selection"]')
+        ?.textContent,
     }));
     await page.keyboard.press("End");
     return JSON.stringify(where);
@@ -128,10 +157,18 @@ export async function peelLocal(app) {
     await page.locator(".find-widget.visible").first().waitFor();
     await page.keyboard.type("readToken");
     await sleep(600);
-    const count = await page.locator(".find-widget.visible .matchesCount").first().innerText();
+    const count = await page
+      .locator(".find-widget.visible .matchesCount")
+      .first()
+      .innerText();
     assert.match(count, /of \d+/);
     await page.keyboard.press("Escape");
-    const position = () => page.evaluate(() => document.querySelector(".peel-host .cursor")?.getBoundingClientRect().top);
+    const position = () =>
+      page.evaluate(
+        () =>
+          document.querySelector(".peel-host .cursor")?.getBoundingClientRect()
+            .top,
+      );
     const before = await position();
     await page.keyboard.press("Alt+F5");
     await sleep(500);
@@ -146,12 +183,17 @@ export async function peelLocal(app) {
     await sleep(1200);
     assert.equal(f.git("status", "--porcelain"), "");
     assert.equal(f.git("rev-parse", "HEAD"), f.ui);
-    const kept = readdirSync(join(s.profile, "User/globalStorage/vscode.git/peel-edits"));
+    const kept = readdirSync(
+      join(s.profile, "User/globalStorage/vscode.git/peel-edits"),
+    );
     assert.equal(kept.length, 1);
     return "Kept in User/globalStorage/vscode.git/peel-edits";
   });
   await step("stack: a local note", async () => {
-    const editor = page.locator(".peel-host .editor.modified").filter({ hasText: "words.map(readToken)" }).first();
+    const editor = page
+      .locator(".peel-host .editor.modified")
+      .filter({ hasText: "words.map(readToken)" })
+      .first();
     await note(page, editor, 3, "Why map here?");
     await s.shot("peel-local-note");
   });
@@ -165,8 +207,14 @@ export async function peelLocal(app) {
   await step("stack: what quitting with an unsaved edit does", async () => {
     void s.app.evaluate(({ app }) => app.quit()).catch(() => {});
     const dialog = page.locator(".monaco-dialog-box:visible");
-    const closed = page.waitForEvent("close", { timeout: 15000 }).then(() => "closed without asking", () => "still open");
-    const asked = dialog.waitFor({ timeout: 15000 }).then(() => dialog.innerText(), () => new Promise(() => {}));
+    const closed = page.waitForEvent("close", { timeout: 15000 }).then(
+      () => "closed without asking",
+      () => "still open",
+    );
+    const asked = dialog.waitFor({ timeout: 15000 }).then(
+      () => dialog.innerText(),
+      () => new Promise(() => {}),
+    );
     const result = await Promise.race([closed, asked]);
     if (result !== "closed without asking") await s.shot("peel-quit");
     return result.replace(/\s+/g, " ");
@@ -177,14 +225,23 @@ export async function peelLocal(app) {
   ({ page } = s);
   p = parts(page);
   await step("stack: after a restart", async () => {
-    const tabs = (await page.locator(".tabs-container .tab").allInnerTexts()).map((t) => t.trim());
-    const tab = page.locator(".tabs-container .tab").filter({ hasText: "parser.ts" }).first();
-    if (await page.locator(".part.panel:visible").count()) await page.keyboard.press("Meta+j");
+    const tabs = (
+      await page.locator(".tabs-container .tab").allInnerTexts()
+    ).map((t) => t.trim());
+    const tab = page
+      .locator(".tabs-container .tab")
+      .filter({ hasText: "parser.ts" })
+      .first();
+    if (await page.locator(".part.panel:visible").count())
+      await page.keyboard.press("Meta+j");
     await tab.click();
     await sleep(1500);
     await s.shot("peel-restart");
     const before = (await visibleLines(page, ".part.editor")).join("\n");
-    assert(before.includes("// unsaved"), "The unsaved edit is not in its tab: " + before.slice(0, 300));
+    assert(
+      before.includes("// unsaved"),
+      "The unsaved edit is not in its tab: " + before.slice(0, 300),
+    );
     await s.command(open);
     await s.quick.locator('input[placeholder*="main..HEAD"]').waitFor();
     const last = await s.input.inputValue();
@@ -196,7 +253,8 @@ export async function peelLocal(app) {
     await p.combined.waitFor();
     // VS Code opens its Comments panel when a file has notes.
     await sleep(1500);
-    if (await page.locator(".part.panel:visible").count()) await page.keyboard.press("Meta+j");
+    if (await page.locator(".part.panel:visible").count())
+      await page.keyboard.press("Meta+j");
     await shows(page, "// saved");
     const unsaved = (await code(page)).includes("// unsaved");
     await s.clear();
@@ -206,17 +264,35 @@ export async function peelLocal(app) {
     await page.keyboard.press("Meta+s");
     await sleep(1500);
     await s.shot("peel-restart-saved");
-    assert.equal(await page.locator(".notification-toast:visible").count(), 0, "Saving showed a message");
+    assert.equal(
+      await page.locator(".notification-toast:visible").count(),
+      0,
+      "Saving showed a message",
+    );
     const folder = join(s.profile, "User/globalStorage/vscode.git/peel-edits");
-    const kept = readdirSync(folder).map((name) => readFileSync(join(folder, name), "utf8"));
-    assert(kept.some((text) => text.includes("// unsaved")), "The edit was not saved");
-    assert(kept.some((text) => text.includes("// saved")), "The other edit is gone");
+    const kept = readdirSync(folder).map((name) =>
+      readFileSync(join(folder, name), "utf8"),
+    );
+    assert(
+      kept.some((text) => text.includes("// unsaved")),
+      "The edit was not saved",
+    );
+    assert(
+      kept.some((text) => text.includes("// saved")),
+      "The other edit is gone",
+    );
     assert.equal(f.git("status", "--porcelain"), "");
     return `Tabs ${JSON.stringify(tabs)}. Suggested "${last}". Saved edit is back. Unsaved edit ${unsaved ? "is back" : "is gone"}.`;
   });
   await step("stack: the note is back and can be deleted", async () => {
-    const body = page.locator(".review-widget .comment-body").filter({ hasText: "Why map here?" });
-    if (!(await body.count())) await page.locator(".comment-thread, .comment-thread-unresolved").first().click();
+    const body = page
+      .locator(".review-widget .comment-body")
+      .filter({ hasText: "Why map here?" });
+    if (!(await body.count()))
+      await page
+        .locator(".comment-thread, .comment-thread-unresolved")
+        .first()
+        .click();
     await body.waitFor();
     const widget = page.locator(".review-widget:visible").first();
     await widget.hover();
@@ -225,10 +301,19 @@ export async function peelLocal(app) {
   });
   await step("stack: one layer for each commit of main..HEAD", async () => {
     await s.ask(open, "main..HEAD");
-    await page.locator(".peel-number").filter({ hasText: f.ui.slice(0, 7) }).first().waitFor();
+    await page
+      .locator(".peel-number")
+      .filter({ hasText: f.ui.slice(0, 7) })
+      .first()
+      .waitFor();
     await sleep(500);
-    const visible = await page.locator(".peel-rail:visible .peel-number").allInnerTexts();
-    assert.deepEqual(visible, [f.parser, f.formatter, f.ui].map((x) => x.slice(0, 7)));
+    const visible = await page
+      .locator(".peel-rail:visible .peel-number")
+      .allInnerTexts();
+    assert.deepEqual(
+      visible,
+      [f.parser, f.formatter, f.ui].map((x) => x.slice(0, 7)),
+    );
     await s.clear();
   });
   await step("stack: messages for wrong input", async () => {
@@ -271,10 +356,15 @@ export async function peelPublic(app) {
   await step("stack: open a public stack of 21 pull requests", async () => {
     let begin = Date.now();
     await s.ask(open, pull);
-    const slow = page.locator(".notification-toast:visible").filter({ hasText: "Couldn't download" });
+    const slow = page
+      .locator(".notification-toast:visible")
+      .filter({ hasText: "Couldn't download" });
     const first = await Promise.race([
       p.list.waitFor({ timeout: 180000 }).then(() => ""),
-      slow.waitFor({ timeout: 180000 }).then(() => "The first download stopped. ", () => new Promise(() => {})),
+      slow.waitFor({ timeout: 180000 }).then(
+        () => "The first download stopped. ",
+        () => new Promise(() => {}),
+      ),
     ]);
     if (first) {
       await s.clear();
@@ -293,7 +383,10 @@ export async function peelPublic(app) {
     const begin = Date.now();
     await page.keyboard.press("Enter");
     await p.combined.waitFor();
-    await page.locator(".peel-host .peel-change:visible").first().waitFor({ timeout: 60000 });
+    await page
+      .locator(".peel-host .peel-change:visible")
+      .first()
+      .waitFor({ timeout: 60000 });
     return `${((Date.now() - begin) / 1000).toFixed(1)} s, ${await p.detail.innerText()}`;
   });
   for (const [name, theme] of Object.entries(themes))
@@ -316,13 +409,19 @@ export async function peelPublic(app) {
   await step("stack: every layer opens", async () => {
     for (let i = 0; i < 21; i++) {
       await p.tabs.nth(i).click();
-      await page.locator(".peel-host .peel-change:visible").first().waitFor({ timeout: 30000 });
+      await page
+        .locator(".peel-host .peel-change:visible")
+        .first()
+        .waitFor({ timeout: 30000 });
       if (i < 20) await page.keyboard.press("Escape");
     }
   });
   await step("stack: cancel while it loads", async () => {
     await s.ask(open, "https://github.com/facebook/react/pull/38857");
-    const toast = page.locator(".notification-toast:visible").filter({ hasText: "Peel the Stack" }).first();
+    const toast = page
+      .locator(".notification-toast:visible")
+      .filter({ hasText: "Peel the Stack" })
+      .first();
     await toast.waitFor();
     await toast.getByRole("button", { name: "Cancel" }).click();
     await toast.waitFor({ state: "detached", timeout: 30000 });
@@ -330,10 +429,15 @@ export async function peelPublic(app) {
   });
   await step("stack: pull requests linked by their branches", async () => {
     await s.ask(open, "https://github.com/facebook/react/pull/38857");
-    await page.locator(".peel-heading:visible").filter({ hasText: "pull requests" }).waitFor({ timeout: 180000 });
+    await page
+      .locator(".peel-heading:visible")
+      .filter({ hasText: "pull requests" })
+      .waitFor({ timeout: 180000 });
     await sleep(800);
     await s.shot("peel-linked");
-    return (await page.locator(".peel-rail:visible .peel-number").allInnerTexts()).join(" ");
+    return (
+      await page.locator(".peel-rail:visible .peel-number").allInnerTexts()
+    ).join(" ");
   });
   await step("stack: a missing or private pull request", async () => {
     await s.ask(open, "https://github.com/pytorch/pytorch/pull/999999999");
@@ -346,7 +450,10 @@ export async function peelPublic(app) {
       await s.ask(open, "https://github.com/facebook/react/pull/38835");
       const text = await s.message("Couldn't reach GitHub", "peel-offline");
       await s.ask(open, pull);
-      await page.locator(".peel-heading:visible").filter({ hasText: "21 pull requests" }).waitFor({ timeout: 60000 });
+      await page
+        .locator(".peel-heading:visible")
+        .filter({ hasText: "21 pull requests" })
+        .waitFor({ timeout: 60000 });
       return text + " | a stack opened in the last hour still opens";
     } finally {
       offline(false);
