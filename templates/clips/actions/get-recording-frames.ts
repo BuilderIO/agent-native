@@ -45,7 +45,7 @@ import {
   SourceFrameEvidenceError,
   sourceIntervalLimitMs,
 } from "../server/lib/source-frame-evidence.js";
-import { frameRecording } from "../server/lib/viewer-cuts.js";
+import { frameRecording, viewerCuts } from "../server/lib/viewer-cuts.js";
 import { numberListParam } from "./lib/cli-params.js";
 
 const MAX_FRAMES_PER_CALL = 4;
@@ -751,7 +751,10 @@ export default defineAction({
           "unsupported",
         );
       }
-      if (timeline.hasCuts && !access.viewerIsOwner) {
+      if (
+        !access.viewerIsOwner &&
+        viewerCuts(recording.editsJson, recording.ownerEmail) !== "original"
+      ) {
         return failWithNextStep(
           "source_timeline_unavailable",
           403,
@@ -768,6 +771,17 @@ export default defineAction({
 
     // A still image has one frame, the picture itself.
     if (isImageRecording(recording)) {
+      if (
+        !access.viewerIsOwner &&
+        viewerCuts(recording.editsJson, recording.ownerEmail) !== "original"
+      )
+        return failWithNextStep(
+          "not_ready",
+          409,
+          "This clip isn't available right now.",
+          "Contact the owner.",
+          "processing",
+        );
       let image: Uint8Array;
       try {
         image = await loadScreenshotJpeg(recording);

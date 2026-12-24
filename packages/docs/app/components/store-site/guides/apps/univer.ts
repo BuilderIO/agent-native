@@ -27,7 +27,7 @@ export const univer: AppGuide = {
       "**Univer lists Excel import and export as paid features** in a finished product. Its commercial plans start at $99 a month.",
       "**Charts and PivotTables cost extra too.** Univer also lists printing, version history and live editing as paid features.",
       "**You need to write code to get the most from it.** One developer who uses it calls it very powerful but hard to use, with too little documentation.",
-      "**Saving is your job.** Univer Sheets doesn’t store anything until a developer adds that. The version in our Store does save your sheet, but only on that computer.",
+      "**Saving is your job.** Univer Sheets doesn’t store anything until a developer adds that. The Agent-Native version does save your sheet, but only on that computer.",
     ],
   },
   slides: [],
@@ -67,7 +67,7 @@ export const univer: AppGuide = {
       blocks: [
         {
           text: [
-            "Univer Sheets includes a formula engine. Check Univer’s list of supported formulas for the ones your workbook needs.",
+            "A script typed nine formulas into a made-up list of 24 sales, including XLOOKUP and FILTER. **Every answer was right.** On a sample furniture quote, it changed six chairs to eight and the total updated. Check Univer’s list of supported formulas for the others your workbook needs.",
           ],
         },
       ],
@@ -87,7 +87,7 @@ export const univer: AppGuide = {
       blocks: [
         {
           text: [
-            "Univer lists **Excel files, charts, PivotTables, printing, version history and live editing** as commercial features. It starts at $99 a month, or $1,000 a year. The price depends on how many people edit together and how many files you export, not on how many people use your app. Developers can try those tools for free while they build, with up to three live connections and ten watermark-free exports a month. For a simple summary without paying, our Store has a free mod called Quick pivot. It makes a one-time copy, so run it again when your numbers change.",
+            "Univer lists **Excel files, charts, PivotTables, printing, version history and live editing** as commercial features. It starts at $99 a month, or $1,000 a year. The price depends on how many people edit together and how many files you export, not on how many people use your app. Developers can try those tools for free while they build, with up to three live connections and ten watermark-free exports a month. For a simple summary without paying, Apps & Mods has a free mod called Quick pivot. It makes a one-time copy, so run it again when your numbers change.",
           ],
         },
       ],
@@ -105,7 +105,7 @@ export const univer: AppGuide = {
   ],
   compatibility: {
     heading: "Can Univer Sheets open an Excel workbook?",
-    body: "**Univer lists Excel import and export as paid features.** We haven’t tried the commercial version. For a small list, you can copy the cells and check the result. To work on a whole workbook without paying, consider LibreOffice Calc.",
+    body: "**Univer lists Excel import and export as paid features.** We haven’t tried the commercial version. For a small list, you can copy the cells and check the result. To work on a whole workbook without paying, consider LibreOffice Calc, and check the copy in Excel before you send it.",
     evidence: {
       label: "See what’s in each version",
       href: "https://univer.ai/pricing/",
@@ -123,7 +123,7 @@ export const univer: AppGuide = {
       "We couldn’t verify a full year of dated releases for Excel, so we removed its Development grade.",
     ],
     [
-      "We checked Univer’s feature list, prices and documentation for the open-source edition and the paid tools. The Quick pivot details come from the mod’s notes, the phone problem from a public bug report and the way our Store version saves from its listing. Univer’s maker says the free edition can’t import or export Excel files, but we haven’t confirmed that in the app. We took down its earlier file count, so it has no overall score until a new one is in.",
+      "We checked Univer’s feature list, prices and documentation for the open-source edition and the paid tools. The Quick pivot details come from the mod’s notes, the phone problem from a public bug report and the way the Agent-Native version saves from its listing. A script used the free version of Univer Sheets, 1.6.3, in a browser. On a made-up list of 24 sales, it typed nine formulas, sorted the list and deleted filtered rows. It opened a comment and typed a draft, but didn’t post it. It also changed one number in a sample quote on a web page we made. We didn’t test the paid version, large sheets or the Agent-Native version. We put together Univer Sheets 1.6.3 from its maker’s free packages and opened every menu. Nothing there opens or saves an Excel file. We checked in two runs, because the first one missed four small arrows. We didn’t try keyboard shortcuts, side panels or dropping a file on the sheet. The version you install with Get has four more free parts. We didn’t open that one, but we searched the code its maker publishes for the same version and found no way to open or save Excel files there.",
     ],
     [
       "Univer Sheets’ features grade went from a D to a C because we now give half a point for features its maker sells in the paid commercial version. The free version didn’t change.",
@@ -144,9 +144,10 @@ export const univer: AppGuide = {
       "Univer Sheets has charts only in its commercial version.",
     "opens-and-saves-excel-files":
       "Univer lists Excel import and export as paid features.",
-    "sorting-and-filtering": "Both apps include sorting and filters.",
+    "sorting-and-filtering":
+      "Both apps include sorting and filters. In Univer Sheets, sorting a list of 24 sales kept each row together, and deleting filtered rows left the hidden ones alone.",
     "cell-formulas":
-      "Univer Sheets includes a formula engine. Check its list of supported functions before moving a workbook.",
+      "Nine formulas we tried in Univer Sheets gave the right answers. Check its list of supported functions before moving a workbook.",
   },
   questions: [
     [
@@ -157,7 +158,7 @@ export const univer: AppGuide = {
     ],
     [
       "Can I use Univer Sheets without writing code?",
-      "**Yes, for something simple.** The version in our Store opens as a plain spreadsheet and saves on your computer. Univer lists Excel files and charts as paid features.",
+      "**Yes, for something simple.** The Agent-Native version opens as a plain spreadsheet and saves on your computer. Univer lists Excel files and charts as paid features.",
       "Get Univer Sheets",
       "/apps/store/univer/",
     ],
@@ -175,7 +176,7 @@ export const univer: AppGuide = {
     ],
     [
       "Can I add features to Univer Sheets?",
-      "**Yes.** You can change the source code, write your own plugin, or start with a free mod from our Store, such as one that compares two sheets.",
+      "**Yes.** You can change the source code, write your own plugin, or start with a free mod from Apps & Mods, such as one that compares two sheets.",
       "See mods for Univer Sheets",
       "/apps/store/univer/",
     ],

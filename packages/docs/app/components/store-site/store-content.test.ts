@@ -24,6 +24,8 @@ import {
   mods,
   modIcon,
   modImage,
+  modPicture,
+  pictureRevisions,
 } from "./store-mods-data";
 
 describe("Store categories", () => {
@@ -119,6 +121,7 @@ describe("Store categories", () => {
       "musescore",
       ...Object.keys(firstPartyNames),
       "storybook",
+      "jspaint",
     ]) {
       expect(storeApps.some((app) => app.id === id)).toBe(true);
       expect(storeApps.filter(eligibleApp).some((app) => app.id === id)).toBe(
@@ -230,3 +233,20 @@ it("keeps download selections routable and rejects retired offers", () => {
     expect(readStoreDestination("#store=mod/" + id)).toBeUndefined();
   }
 });
+
+it.each(Object.keys(pictureRevisions))(
+  "refreshes the cached %s picture when its file changes",
+  (name) => {
+    const file = new URL(
+      `../../../public/store-preview/mods/${name}.webp`,
+      import.meta.url,
+    );
+    const revision = createHash("sha256")
+      .update(readFileSync(file))
+      .digest("hex")
+      .slice(0, 10);
+    expect(modPicture(name)).toBe(
+      `/store-preview/mods/${name}.webp?v=${revision}`,
+    );
+  },
+);

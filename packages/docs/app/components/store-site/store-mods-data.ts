@@ -7,21 +7,79 @@ import {
   groupForApp,
 } from "./store-content";
 
-export function modVideo(mod: Mod): StoreClip | undefined {
+/**
+ * A clip with `alone` plays by itself on its mod page in place of the before
+ * and after pictures, over a still of its finished result. Cards keep their picture.
+ */
+export type ModClip = StoreClip & { alone?: { poster: string; alt: string } };
+
+const siteClips: Record<string, ModClip> = {
+  "excalidraw-code-window": {
+    src: "/store-preview/mods/excalidraw-code-window.mp4?v=4f567c591e",
+    width: 1280,
+    height: 800,
+  },
+  "excalidraw-tidy-diagram": {
+    src: "/store-preview/mods/excalidraw-tidy-diagram.mp4?v=56ad8eb873",
+    width: 1280,
+    height: 800,
+  },
+  "figcraft-simulate-colorblindness": {
+    src: "/store-preview/mods/figcraft-simulate-colorblindness.mp4?v=20cb5a65cb",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/figcraft-simulate-colorblindness-result.webp?v=4f7d946655",
+      alt: "Weekly sales chart with four panels: Online, Pickup, Delivery and Wholesale. With deuteranopia simulated, the red, green and orange panels all turn similar olive tones.",
+    },
+  },
+  "figcraft-stress-test-text": {
+    src: "/store-preview/mods/figcraft-stress-test-text.mp4?v=19b2e1c3d9",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/figcraft-stress-test-text-result.webp?v=7101d1413b",
+      alt: "FigCraft canvas: a coffee item screen beside its stressed copy, where longer accented text runs into the price and past the edge.",
+    },
+  },
+  "openpencil-simulate-colorblindness": {
+    src: "/store-preview/mods/openpencil-simulate-colorblindness.mp4?v=9dfb98deae",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/openpencil-simulate-colorblindness-result.webp?v=ba519e1a6b",
+      alt: "In OpenPencil, choosing Deuteranopia under View > Color vision turns a poster's red poppies and green leaves olive and brown. Choosing Normal brings the colors back.",
+    },
+  },
+  "photocraft-darkroom": {
+    src: "/store-preview/mods/photocraft-darkroom.mp4?v=39edee143c",
+    width: 1280,
+    height: 720,
+  },
+  "photocraft-separate-texture": {
+    src: "/store-preview/mods/photocraft-separate-texture.mp4?v=f2c38596fc",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/photocraft-separate-texture-result.webp?v=02c82076af",
+      alt: "In PhotoCraft, a generated picture of an orange with water drops and leaves is split into Tone and Texture layers, then the step is undone.",
+    },
+  },
+};
+
+export function modVideo(mod: Mod): ModClip | undefined {
   const clips: Record<string, StoreClip> = videos;
-  if (mod.id === "photocraft-darkroom")
-    return {
-      src: "/store-preview/mods/photocraft-darkroom.mp4?v=8eace7bdb3",
-      width: 1280,
-      height: 720,
-    };
-  return clips[mod.id];
+  return siteClips[mod.id] ?? clips[mod.id];
 }
 
 export const mods = [
   { id: "simple-sidebar", app: "t3", width: 960, height: 600 },
   { id: "mail-priority-inbox", app: "mail", width: 1440, height: 900 },
-  { id: "figcraft-classic-tools", app: "figcraft", width: 1280, height: 800 },
+  { id: "figcraft-classic-tools", app: "figcraft", width: 2880, height: 1800 },
   {
     id: "calendar-conflict-preview",
     app: "calendar",
@@ -33,8 +91,8 @@ export const mods = [
   {
     id: "excalidraw-code-window",
     app: "excalidraw",
-    width: 2720,
-    height: 1588,
+    width: 2880,
+    height: 1800,
   },
   { id: "inbox", app: "t3", width: 960, height: 600 },
   {
@@ -51,8 +109,8 @@ export const mods = [
   {
     id: "hyperframes-linked-narration",
     app: "hyperframes",
-    width: 1440,
-    height: 900,
+    width: 2880,
+    height: 1800,
   },
   { id: "squoosh-batch-compression", app: "squoosh", width: 1170, height: 942 },
   {
@@ -64,12 +122,12 @@ export const mods = [
   {
     id: "super-productivity-focus3",
     app: "super-productivity",
-    width: 2160,
-    height: 1440,
+    width: 2880,
+    height: 1800,
   },
   { id: "dbeaver-assistant", app: "dbeaver", width: 1600, height: 1116 },
-  { id: "excalidraw-slides", app: "excalidraw", width: 2560, height: 1600 },
-  { id: "excalidraw-dark", app: "excalidraw", width: 2720, height: 1720 },
+  { id: "excalidraw-slides", app: "excalidraw", width: 2880, height: 1800 },
+  { id: "excalidraw-dark", app: "excalidraw", width: 2880, height: 1800 },
   { id: "last-project", app: "t3", width: 1280, height: 800 },
   { id: "opencode-review", app: "opencode", width: 960, height: 600 },
   { id: "photocraft-darkroom", app: "photocraft", width: 1280, height: 720 },
@@ -131,14 +189,14 @@ export const mods = [
   {
     id: "excalidraw-export-grid",
     app: "excalidraw",
-    width: 2144,
-    height: 1340,
+    width: 2880,
+    height: 1800,
   },
   {
     id: "excalidraw-highlight-words",
     app: "excalidraw",
-    width: 1664,
-    height: 1040,
+    width: 2880,
+    height: 1800,
   },
   {
     id: "excalidraw-insert-equation",
@@ -146,21 +204,27 @@ export const mods = [
     width: 2048,
     height: 1280,
   },
-  { id: "excalidraw-paste-table", app: "excalidraw", width: 1536, height: 960 },
-  { id: "figcraft-compare-gaps", app: "figcraft", width: 1472, height: 920 },
+  {
+    id: "excalidraw-paste-table",
+    app: "excalidraw",
+    width: 2880,
+    height: 1800,
+  },
+  { id: "figcraft-compare-gaps", app: "figcraft", width: 2880, height: 1800 },
   { id: "figcraft-export-presets", app: "figcraft", width: 2160, height: 1440 },
   { id: "figcraft-merge-shades", app: "figcraft", width: 1920, height: 1200 },
   {
     id: "figcraft-simulate-colorblindness",
     app: "figcraft",
-    width: 1728,
-    height: 1080,
+    width: 2880,
+    height: 1800,
   },
+  { id: "figcraft-explode-layers", app: "figcraft", width: 2720, height: 1700 },
   {
     id: "figcraft-stress-test-text",
     app: "figcraft",
-    width: 1440,
-    height: 900,
+    width: 2880,
+    height: 1800,
   },
   { id: "figcraft-swatch-pinning", app: "figcraft", width: 1024, height: 640 },
   {
@@ -290,12 +354,12 @@ export const mods = [
     width: 1920,
     height: 1200,
   },
-  { id: "openslide-loop-slides", app: "openslide", width: 2240, height: 1400 },
+  { id: "openslide-loop-slides", app: "openslide", width: 2880, height: 1800 },
   {
     id: "openslide-print-handouts",
     app: "openslide",
-    width: 2240,
-    height: 1400,
+    width: 2880,
+    height: 1800,
   },
   { id: "openslide-skip-slides", app: "openslide", width: 2400, height: 1500 },
   {
@@ -456,8 +520,8 @@ export const mods = [
   {
     id: "excalidraw-select-branch",
     app: "excalidraw",
-    width: 1440,
-    height: 900,
+    width: 2880,
+    height: 1800,
   },
   {
     id: "excalidraw-tidy-diagram",
@@ -480,8 +544,8 @@ export const mods = [
   {
     id: "hyperframes-copy-chapters",
     app: "hyperframes",
-    width: 1600,
-    height: 1000,
+    width: 2880,
+    height: 1800,
   },
   {
     id: "mailspring-split-inbox",
@@ -500,8 +564,8 @@ export const mods = [
   {
     id: "super-productivity-quick-capture",
     app: "super-productivity",
-    width: 1600,
-    height: 1000,
+    width: 2880,
+    height: 1800,
   },
   {
     id: "univer-highlight-duplicates",
@@ -521,17 +585,22 @@ export const mods = [
   { id: "immich-compare-details", app: "immich", width: 1408, height: 880 },
   { id: "immich-rank-sharpness", app: "immich", width: 1408, height: 880 },
   { id: "posthog-pin-baseline", app: "posthog", width: 1600, height: 1000 },
-  { id: "univer-keep-latest", app: "univer", width: 1280, height: 800 },
+  { id: "univer-keep-latest", app: "univer", width: 2880, height: 1800 },
   { id: "clips-copy-chapters", app: "clips", width: 1184, height: 740 },
   { id: "clips-loop-selection", app: "clips", width: 1216, height: 760 },
   { id: "design-check-tap-zones", app: "design", width: 1056, height: 660 },
   { id: "design-stress-text", app: "design", width: 1472, height: 920 },
   { id: "drawdb-copy-join", app: "drawdb", width: 1280, height: 800 },
   { id: "drawdb-find-unindexed-keys", app: "drawdb", width: 1280, height: 800 },
-  { id: "stackedit-paste-table", app: "stackedit", width: 1280, height: 800 },
-  { id: "stackedit-check-anchors", app: "stackedit", width: 1568, height: 980 },
-  { id: "mermaid-rename-node", app: "mermaid", width: 1360, height: 850 },
-  { id: "mermaid-number-edges", app: "mermaid", width: 1360, height: 850 },
+  { id: "stackedit-paste-table", app: "stackedit", width: 2880, height: 1800 },
+  {
+    id: "stackedit-check-anchors",
+    app: "stackedit",
+    width: 2880,
+    height: 1800,
+  },
+  { id: "mermaid-rename-node", app: "mermaid", width: 2880, height: 1800 },
+  { id: "mermaid-number-edges", app: "mermaid", width: 2880, height: 1800 },
   {
     id: "plannotator-check-overlaps",
     app: "plannotator",
@@ -559,20 +628,20 @@ export const mods = [
   {
     id: "svgedit-select-matching-paint",
     app: "svgedit",
-    width: 1280,
-    height: 800,
+    width: 2880,
+    height: 1800,
   },
-  { id: "svgedit-merge-shades", app: "svgedit", width: 1280, height: 800 },
-  { id: "graphviz-trace-branch", app: "graphviz", width: 1280, height: 800 },
-  { id: "graphviz-shortest-route", app: "graphviz", width: 1280, height: 800 },
+  { id: "svgedit-merge-shades", app: "svgedit", width: 2880, height: 1800 },
+  { id: "graphviz-trace-branch", app: "graphviz", width: 2880, height: 1800 },
+  { id: "graphviz-shortest-route", app: "graphviz", width: 2880, height: 1800 },
   { id: "jsoncrack-create-patch", app: "jsoncrack", width: 1280, height: 800 },
   { id: "jsoncrack-find-outliers", app: "jsoncrack", width: 1280, height: 800 },
   { id: "dbeaver-compare-results", app: "dbeaver", width: 1440, height: 900 },
   {
     id: "figcraft-check-tap-zones",
     app: "figcraft",
-    width: 1600,
-    height: 1000,
+    width: 2880,
+    height: 1800,
   },
   {
     id: "openpencil-preview-breakpoints",
@@ -583,14 +652,14 @@ export const mods = [
   {
     id: "openslide-speaker-teleprompter",
     app: "openslide",
-    width: 1600,
-    height: 1000,
+    width: 2880,
+    height: 1800,
   },
   {
     id: "hyperframes-zoom-clicks",
     app: "hyperframes",
-    width: 1440,
-    height: 900,
+    width: 2880,
+    height: 1800,
   },
   {
     id: "pdfcraft-interleave-scans",
@@ -599,8 +668,8 @@ export const mods = [
     height: 1600,
   },
   { id: "pdfcraft-split-spreads", app: "pdfcraft", width: 2560, height: 1600 },
-  { id: "jspaint-mirror-brush", app: "jspaint", width: 1280, height: 800 },
-  { id: "jspaint-tile-preview", app: "jspaint", width: 1280, height: 800 },
+  { id: "jspaint-mirror-brush", app: "jspaint", width: 2880, height: 1800 },
+  { id: "jspaint-tile-preview", app: "jspaint", width: 1920, height: 1200 },
   {
     id: "deckcraft-estimate-pacing",
     app: "deckcraft",
@@ -799,9 +868,62 @@ export const mods = [
 export type Mod = (typeof mods)[number];
 export type ModAppId = Mod["app"];
 
+// Replaced pictures keep their paths. The start of the file hash refreshes caches.
+export const pictureRevisions: Record<string, string> = {
+  "audacity-detect-plosives": "9ee3e362ff",
+  "excalidraw-code-window": "2b126e2582",
+  "excalidraw-dark": "2a0914e976",
+  "excalidraw-export-grid": "10dedf9868",
+  "excalidraw-highlight-words": "82b83dbe9c",
+  "excalidraw-paste-table": "5ec2bb5eeb",
+  "excalidraw-select-branch": "03fccef039",
+  "excalidraw-slides": "12e18accae",
+  "excalidraw-tidy-diagram": "a6ab39d893",
+  "excalidraw-tidy-diagram-before": "b835285028",
+  "figcraft-check-tap-zones": "220730f9da",
+  "figcraft-classic-tools": "b55497cfde",
+  "figcraft-compare-gaps": "36da55f0eb",
+  "figcraft-simulate-colorblindness": "aec3ab0e8c",
+  "figcraft-simulate-colorblindness-before": "6631c4d747",
+  "figcraft-stress-test-text": "884ce6fec4",
+  "graphviz-shortest-route": "3edcc9c64f",
+  "graphviz-trace-branch": "7d65edc257",
+  "hyperframes-copy-chapters": "7ac7d81b6a",
+  "hyperframes-linked-narration": "43edf933a8",
+  "hyperframes-linked-narration-after": "f433b257c5",
+  "hyperframes-zoom-clicks": "8fe4df8a83",
+  "jspaint-mirror-brush": "aa5f44a7a7",
+  "jspaint-tile-preview": "8847d6c6ca",
+  "mermaid-number-edges": "20d32fe235",
+  "mermaid-rename-node": "e0632d44ee",
+  "opendaw-strip-silence": "409be65642",
+  "openslide-loop-slides": "cec0c91b7b",
+  "openslide-print-handouts": "b93e83da6b",
+  "openslide-print-handouts-detail": "931acd1141",
+  "openslide-speaker-teleprompter": "6ce9462039",
+  "pdfcraft-find-blanks": "9b53f249a6",
+  "pireel-import-captions": "d456ab5dc8",
+  "soundcraft-select-alternates": "b63d1911f2",
+  "squoosh-choose-background": "acb10bcec8",
+  "stackedit-check-anchors": "f7a121b7fb",
+  "stackedit-paste-table": "8cb6250f3c",
+  "super-productivity-focus3": "2963374cc7",
+  "super-productivity-quick-capture": "3a736056ff",
+  "svgedit-merge-shades": "e4bef10ce9",
+  "svgedit-select-matching-paint": "894589ae45",
+  "univer-keep-latest": "840f7ff892",
+  "wordcraft-check-acronyms": "15656729a3",
+  "wordcraft-find-repeats": "ea407ac482",
+};
+
+export function modPicture(name: string) {
+  const revision = pictureRevisions[name];
+  return `/store-preview/mods/${name}.webp${revision ? "?v=" + revision : ""}`;
+}
+
 export function modImage(mod: Mod) {
   if (mod.id === "photocraft-darkroom")
-    return "/store-preview/mods/photocraft-darkroom.webp?v=fed0b251c0";
+    return "/store-preview/mods/photocraft-darkroom.webp?v=b9eda91446";
   if (mod.id === "photocraft-history-wipe")
     return "/store-preview/mods/photocraft-history-wipe.webp?v=3e33b6e4da";
   if (mod.id === "helio-custom-scale") return "/store-preview/apps/helio.webp";
@@ -814,10 +936,11 @@ export function modImage(mod: Mod) {
     return "/store-preview/mods/" + mod.id + ".webp?v=7e0c4a20a2";
   if (mod.id === "mail-compose-dock" || mod.id === "calendar-conflict-preview")
     return "/store-preview/mods/" + mod.id + "-2.webp";
-  return "width" in mod ? "/store-preview/mods/" + mod.id + ".webp" : undefined;
+  return "width" in mod ? modPicture(mod.id) : undefined;
 }
 export const illustratedMods = [
   "photocraft-darkroom",
+  "figcraft-explode-layers",
   "pdfcraft-find-blanks",
   "zed-open-workspace",
   "opendaw-strip-silence",

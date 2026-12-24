@@ -1,11 +1,22 @@
-App Store screenshot credits
+App screenshot credits
 
 These WebP files show product interfaces. Names and third-party marks belong to
 their respective owners and identify the pictured software. No endorsement is implied.
 
-AppFlowy: the project's welcome document, from its desktop listing on Flathub.
-https://flathub.org/apps/io.appflowy.AppFlowy
-https://github.com/AppFlowy-IO/AppFlowy/blob/main/doc/imgs/welcome.png
+AppFlowy 0.15.3 with our own sample page (our own picture, Dec 23, 2026).
+
+Clips on app pages, recorded by us on Dec 23, 2026. Each poster is the clip's first frame.
+  /store-preview/apps/excalidraw-clip.mp4, excalidraw-clip.webp
+  Excalidraw as published, without our mods, on a sample launch plan board.
+  /store-preview/apps/figcraft-clip.mp4, figcraft-clip.webp
+  Sample design: Ridgeline app, an example file from FigCraft. Copyright (c) 2026 ArtCraft Team and the FigCraft contributors, MIT License.
+  https://github.com/storytold/figcraft
+  /store-preview/apps/lightcraft-clip.mp4, lightcraft-clip.webp
+  Photo by Tingwei Zhang on Unsplash. Cropped.
+  https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw
+  /store-preview/apps/photocraft-clip.mp4, photocraft-clip.webp
+  Katsushika Hokusai, Under the Wave off Kanagawa. Public domain, Metropolitan Museum of Art reproduction via Wikimedia Commons.
+  https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg
 
 OpenPencil (MIT), copyright (c) 2026 Danila Poyarkov and OpenPencil contributors.
 OpenPencil is a trademark of its authors. No endorsement or trademark license is implied.
@@ -117,8 +128,7 @@ Readest (AGPL-3.0), Meditations by Marcus Aurelius, public-domain work
 https://web.readest.com/
 https://github.com/readest/readest/blob/29ef99a38f244b461dc8e11a14b14b5e37572e8c/apps/readest-app/src-tauri/icons/icon.png
 
-drawDB (AGPL-3.0), upstream example schema
-https://github.com/drawdb-io/drawdb/blob/19e1dc4fb8baf5972f5023f0f3b7f57a1b73d0f9/drawdb.png
+drawDB (AGPL-3.0)
 https://github.com/drawdb-io/drawdb/blob/19e1dc4fb8baf5972f5023f0f3b7f57a1b73d0f9/src/assets/icon-dark.png
 
 Sculta (GPL-3.0-or-later), original flange example in the hosted workbench at https://sculta.org/
@@ -134,7 +144,11 @@ The logo identifies the listed software. No endorsement or trademark license is 
 Agent-Native runs the OpenCode 2.5.1 release, source pinned at
 https://github.com/anomalyco/opencode/tree/d98c6c183c72d0f9aa66108721b2a27c04936df2
 
-Code OSS powered by coder/code-server (MIT). The code brackets icon is original Agent-Native artwork.
+Code OSS powered by coder/code-server (MIT).
+The VS Code (OSS) icon is Microsoft's Visual Studio Code logo, recolored white on black by Agent-Native.
+Source: BuilderIO/agent-native-desktop, apps/web/src/components/launcher/icons/hosted/code-server.svg at 6053c30aea22.
+Microsoft retains the rights to the logo. The MIT license for the source code does not cover the logo.
+https://code.visualstudio.com/brand
 Unofficial local edition; not affiliated with Microsoft Corporation or Coder Technologies, Inc.
 Agent-Native runs the pinned coder/code-server v4.150.0 release with Open VSX extensions.
 
@@ -144,7 +158,7 @@ T3 guest and mod captures use a disposable workspace at base 38bf07b48706.
 Excalidraw shows an original diagram rendered with @excalidraw/excalidraw 0.17.6.
 HyperFrames Studio 0.10.42 shows local video projects.
 OpenCode shows its stock web interface in a disposable profile with no accounts. The conversation is a scripted example imported into an invented project; no model produced it, and the review is that project's real uncommitted git changes.
-Mermaid Live, Graphviz Online, StackEdit and SVG-Edit show editor examples.
+Mermaid Live and the first Graphviz Online picture show examples we made ourselves (our own test pictures, Dec 23, 2026). The second Graphviz Online picture is also our own test picture. Its airports and routes come from Postgres Professional's Airlines demo database (MIT License), https://github.com/postgrespro/demodb. drawDB shows an example schema we made ourselves (our own test picture, Dec 23, 2026). StackEdit and SVG-Edit show editor examples.
 ArtCraft shows a torus in an empty hosted project. FontCraft shows local type samples.
 JS Paint includes an original poster. JSON Crack includes a fruit diagram.
 T3 https://github.com/pingdotgg/t3code
@@ -1360,7 +1374,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 Syncthing (MPL-2.0), copyright (c) the Syncthing Authors. Syncthing is a trademark of its authors.
-The Store icon is original Agent-Native artwork (a folder with exchange arrows). It does not use the
+The icon in Apps & Mods is original Agent-Native artwork (a folder with exchange arrows). It does not use the
 Syncthing logo, which its maintainers ask commercial apps to avoid.
 Agent-Native downloads and runs the published release binary unchanged: https://github.com/syncthing/syncthing/releases/tag/v2.2.0
 The Source Code Form of Syncthing is available at https://github.com/syncthing/syncthing/tree/v2.2.0 and its license text at
@@ -2149,13 +2163,13 @@ The GNU Affero General Public License v3 text appears above under "Readest and d
 
 Immich, https://immich.app/
 Immich gallery and mod screenshots show the local v3.4.3 web app with generated sample images.
-The Store app and mod icons are original Agent-Native artwork.
+The app and mod icons are original Agent-Native artwork.
 
 MuseScore Studio 4.7.8, https://github.com/musescore/MuseScore (GPL-3.0-only)
 musescore.webp: Captured from the verified official Apple silicon MuseScore 4.app
   with a blank score (--session-type start-with-new).
 musescore-2.webp: Captured from MuseScore 4.app rendering a synthetic MusicXML/MSCZ
-  piano etude fixture inside an isolated Store profile.
+  piano etude fixture inside an isolated Agent-Native profile.
 MuseScore Studio icon extracted at 256px from Contents/Resources/AppIcon.icns of
   MuseScore-Studio-4.7.8.261202124.dmg.
 
@@ -2163,7 +2177,7 @@ Helio 3.18, https://github.com/helio-fm/helio-sequencer (GPL-3.0-only)
 helio.webp: Captured from the verified official Apple silicon Helio.app scale picker
   with the Custom scale mod enabled (Studio Blues scale in Documents/Helio/scales.json).
 helio-2.webp: Captured from Helio.app after applying Studio Blues to a synthetic piano
-  roll project and reopening it from the isolated Store profile.
+  roll project and reopening it from the isolated Agent-Native profile.
 Helio icon extracted at 256px from Contents/Resources/Icon.icns of helio-3.18.dmg.
 
 Audacity 4.0.2, https://github.com/audacity/audacity (GPL-3.0-only)
@@ -2183,7 +2197,7 @@ profile, account, or private project data was used.
 
 CodeEdit (https://github.com/CodeEditApp/CodeEdit)
 Compositor (https://github.com/robbietilton/Compositor)
-The editor previews for these apps show their Desktop Store mods in use with sample files.
+The editor previews for these apps show their mods from Apps & Mods in use with sample files.
 Product names and marks belong to their respective owners.
 
 Lapce (Apache-2.0), copyright Lapce contributors.
@@ -2245,6 +2259,18 @@ https://raw.githubusercontent.com/marktext/marktext/develop/LICENSE
   /store-preview/guides/typora/table-marktext.webp
   Source file: https://raw.githubusercontent.com/marktext/marktext/develop/docs/assets/marktext.png
 
+VectorCraft
+Copyright (c) 2026 ArtCraft Team and the VectorCraft contributors
+MIT License
+https://raw.githubusercontent.com/storytold/vectorcraft/v0.25.3/LICENSE-MIT
+https://github.com/storytold/vectorcraft/blob/v0.25.3/ASSETS.md
+  /store-preview/apps/vectorcraft.webp
+  Source file: https://raw.githubusercontent.com/storytold/vectorcraft/v0.25.3/docs/images/shot-1-neon.png
+  Artwork: examples/neon-drive.vectorcraft
+  /store-preview/apps/vectorcraft-2.webp
+  Source file: https://raw.githubusercontent.com/storytold/vectorcraft/v0.25.3/docs/images/shot-2-ribbons.png
+  Artwork: examples/ribbons.vectorcraft
+
 TextureCraft
 Copyright (c) 2026 ArtCraft Team and the TextureCraft contributors
 Copyright (c) 2026 ArtCraft Team and the PhotoCraft contributors (adapted Linux pen and display probing code)
@@ -2271,14 +2297,51 @@ https://raw.githubusercontent.com/UCSLabs/mailcraft/v0.17.1/LICENSE-MIT
   /store-preview/guides/outlook-alternatives/mailcraft-inbox.webp
   Source file: https://raw.githubusercontent.com/UCSLabs/mailcraft/v0.17.1/docs/images/mail-light.png
 
+Memos
+  /store-preview/guides/memos/memos-notes.png
+  Our screenshot of our own made-up note in Memos 26.11.3, with a disposable local account.
+
+CADCraft
+  /store-preview/guides/cadcraft/twin-vent.png
+  Our screenshot of our own sample drawing in CADCraft 0.21.0 for the web.
+
+DesignCraft
+  /store-preview/guides/designcraft/coastal-light.png
+  Our screenshot of our own sample spread in DesignCraft 0.22.0 for the web.
+  Photo: Point Montara Lighthouse in California, Carol M. Highsmith (photographer).
+  Photographs in the Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division.
+  https://www.loc.gov/item/2011630359/
+  No known restrictions on publication. Cropped to fit the left page.
+
+Apple Notes
+  /store-preview/guides/apple-notes/notes-checklist-photo.webp
+  /store-preview/guides/apple-notes/notes-tags-photo.webp
+  Our screenshots of our own example notes in Apple Notes 4.13 for Mac.
+  Photo: Point Arena Lighthouse in California, Carol M. Highsmith (photographer).
+  Photographs in the Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division.
+  https://www.loc.gov/item/2013632217/
+  No known restrictions on publication.
+
+Pixelmator Pro
+  /store-preview/guides/pixelmator/butterfly-pixelmator.webp
+  Our screenshot of Pixelmator Pro 5.0, Apple Creator Studio edition.
+  Photo: Chlosyne lacinia, Wilfredo Rodríguez, CC0 1.0.
+  https://commons.wikimedia.org/wiki/File:Chlosyne_lacinia.jpg
+  https://creativecommons.org/publicdomain/zero/1.0/
+
 Open Slide
 Copyright (c) 2026 Yiwei Ho
 MIT License
 https://raw.githubusercontent.com/open-slide/open-slide/main/LICENSE
   /store-preview/guides/openslide-review/agent-openslide.webp
   Source file: https://raw.githubusercontent.com/open-slide/open-slide/main/.github/assets/agent-panel.webp
-  /store-preview/guides/openslide-review/comment-openslide.webp
-  Source file: https://raw.githubusercontent.com/open-slide/open-slide/main/.github/assets/comment-mode.webp
+  /store-preview/guides/openslide-review/coast-walk-comment.png
+  Our screenshot of an original slide in the Agent-Native version of Open Slide 2.6.0.
+  Open Slide source: https://github.com/open-slide/open-slide/commit/94bd950352398dff9066ef6962dc7b26428fdf9b
+  Photo: Point Arena Lighthouse in California, Carol M. Highsmith (photographer).
+  Photographs in the Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division.
+  https://www.loc.gov/item/2013632217/
+  No known restrictions on publication. Cropped and tinted blue on the slide.
 
 T3 Code
 Copyright (c) 2026 T3 Tools Inc.
@@ -2286,9 +2349,11 @@ MIT License
 https://raw.githubusercontent.com/pingdotgg/t3code/main/LICENSE
   /store-preview/guides/conductor/t3-phone.webp
   Source file: https://raw.githubusercontent.com/pingdotgg/t3code/main/.github/readme/hero.webp
-  /store-preview/guides/t3-review/t3-finish.webp
+  /store-preview/guides/t3-review/t3-commit.webp
   Source file: https://raw.githubusercontent.com/pingdotgg/t3code/main/.github/readme/hero.webp
   Cropped to show the completed task.
+  /store-preview/guides/t3-review/t3-task-setup.webp
+  Our screenshot of the message box in T3 Code 0.1.17 for Mac with the public VS Code repository open.
 
 Immich
 Immich project contributors. No separate copyright holder is identified on the documentation image.
@@ -2299,3 +2364,7 @@ https://raw.githubusercontent.com/immich-app/immich/main/LICENSE
   Source file: https://raw.githubusercontent.com/immich-app/immich/main/docs/docs/features/img/shared-album.webp
   Documentation: https://docs.immich.app/features/sharing
   Changes: none. The WebP is identical to the source file.
+
+jspaint.webp shows a public-domain print by Katsushika Hokusai, South Wind,
+Clear Sky, early 1830s. The Cleveland Museum of Art, CC0,
+https://clevelandart.org/art/1930.189

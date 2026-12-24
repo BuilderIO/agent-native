@@ -21,7 +21,7 @@ export const abletonLive: GuideData = {
         id: "microphone",
         name: "Recording a microphone",
         values: ["verified", "partial", "missing"],
-        note: "The openDAW website can use a microphone. The Store version can’t.",
+        note: "The openDAW website can use a microphone. The Agent-Native version can’t.",
         sources: [
           "https://www.ableton.com/en/live/compare-editions/",
           "https://github.com/BuilderIO/agent-native/blob/c1660ce0f86150cbca547f63f038046b572691e9/mods/opendaw/SOURCE.md#L7",
@@ -32,7 +32,7 @@ export const abletonLive: GuideData = {
         id: "midi-keyboard",
         name: "Recording a MIDI keyboard",
         values: ["verified", "partial", "verified"],
-        note: "Press F12 to record in Helio. The openDAW website can use a keyboard. The Store version can’t.",
+        note: "Press F12 to record in Helio. The openDAW website can use a keyboard. The Agent-Native version can’t.",
         sources: [
           "https://www.ableton.com/en/live/compare-editions/",
           "https://github.com/BuilderIO/agent-native/blob/c1660ce0f86150cbca547f63f038046b572691e9/mods/opendaw/SOURCE.md#L7",
@@ -54,7 +54,7 @@ export const abletonLive: GuideData = {
         id: "takes",
         name: "Recording several takes to choose from",
         values: ["verified", "partial", "missing"],
-        note: "Ableton Live lets you build one performance from the best parts of each take. The openDAW website keeps every take on its own track. The Store version can’t record.",
+        note: "Ableton Live lets you build one performance from the best parts of each take. The openDAW website keeps every take on its own track. The Agent-Native version can’t record.",
         sources: [
           "https://www.ableton.com/en/live/compare-editions/",
           "https://opendaw.studio/manuals/recording",
@@ -65,7 +65,7 @@ export const abletonLive: GuideData = {
         id: "controller",
         name: "Knobs and pads on a MIDI controller",
         values: ["verified", "partial", "unknown"],
-        note: "In Ableton Live you can link a knob or pad to almost anything on screen. The openDAW website can link them too. The Store version can’t.",
+        note: "In Ableton Live you can link a knob or pad to almost anything on screen. The openDAW website can link them too. The Agent-Native version can’t.",
         sources: [
           "https://www.ableton.com/en/manual/midi-and-key-remote-control/",
           "https://github.com/BuilderIO/agent-native/blob/c1660ce0f86150cbca547f63f038046b572691e9/mods/opendaw/SOURCE.md#L7",
@@ -158,7 +158,7 @@ export const abletonLive: GuideData = {
           "https://opendaw.studio/manuals/devices/midi/arpeggio",
           "https://www.agent-native.com/apps/store/helio/",
         ],
-        mod: "helio-arpeggio-patterns",
+        mod: "Arpeggio patterns",
       },
     ],
   },
@@ -242,7 +242,7 @@ export const abletonLive: GuideData = {
     ],
     [
       "Can I record vocals in openDAW or Helio?",
-      "**On the openDAW website, yes. In Helio, no.** The openDAW website can use your microphone and keeps every take on its own track. The version of openDAW in the Store can’t record. Helio works with notes, not recordings.",
+      "**On the openDAW website, yes. In Helio, no.** The openDAW website can use your microphone and keeps every take on its own track. The Agent-Native version of openDAW can’t record. Helio works with notes, not recordings.",
       "Recording in openDAW",
       "https://opendaw.studio/manuals/recording",
     ],
@@ -250,5 +250,5 @@ export const abletonLive: GuideData = {
   takeaway:
     "**Choose openDAW** if you make beats and arrangements with built-in sounds, teach music, or want something you can open in a browser on any computer.\n\n**Choose Helio** if you write melodies first and worry about production later.\n\n**Stay with Ableton Live** if you build a performance from the best parts of several takes.",
   method:
-    "Ableton Live sets the standard for its own files, so we didn't measure its A for compatibility.\n\nWe removed Helio’s Development grade because we couldn’t verify release dates for the versions on its change list.\n\nAbleton Live, openDAW and Helio were compared on what each can do, what people say about them, what they cost and how actively they’re developed. We checked features against source code and the makers’ help pages. A feedback score needs 40 firsthand reports, and we’re still collecting them for openDAW and Helio. Bug trackers attract people with problems, so they’re quoted and never scored.",
+    "Ableton Live sets the standard for its own files, so we didn’t measure its A for compatibility.\n\nWe removed Helio’s Development grade because we couldn’t verify release dates for the versions on its change list.\n\nAbleton Live, openDAW and Helio were compared on what each can do, what people say about them, what they cost and how actively they’re developed. We checked features against source code and the makers’ help pages. A feedback score needs 40 firsthand reports, and we’re still collecting them for openDAW and Helio. Bug trackers attract people with problems, so they’re quoted and never scored.",
 };

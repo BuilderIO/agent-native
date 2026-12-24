@@ -61,7 +61,7 @@ export const pitch: GuideData = {
         id: "skip-slides",
         name: "Skip a slide without deleting it",
         values: ["verified", "mod"],
-        note: "Pitch has this built in. Open Slide can’t do this itself. The Skip slides mod adds it, but only in the version from the Agent-Native Store. That’s why it counts as half in the features grade.",
+        note: "Pitch has this built in. Open Slide can’t do this itself. The Skip slides mod adds it, but only in the Agent-Native version. That’s why it counts as half in the features grade.",
         sources: [
           "https://help.pitch.com/en/articles/4914907-skip-a-slide",
           "https://github.com/open-slide/open-slide/issues/716",
@@ -192,7 +192,7 @@ export const pitch: GuideData = {
     ],
     [
       "Do I need to know how to code to use Open Slide?",
-      "**No, the agent writes the deck.** You do need Node.js, a free developer tool, and three short terminal commands to install and start it. The version in the Agent-Native Store needs no terminal, but you start from a ready-made deck and edit it by hand.",
+      "**No, the agent writes the deck.** You do need Node.js, a free developer tool, and three short terminal commands to install and start it. The Agent-Native version needs no terminal, but you start from a ready-made deck and edit it by hand.",
       "How to start with Open Slide",
       "https://open-slide.dev/docs",
     ],
@@ -206,5 +206,5 @@ export const pitch: GuideData = {
   takeaway:
     "**Stay with Pitch** if a deck is a sales tool for you. Knowing that a client reread the pricing slide is worth the subscription, and nothing in Open Slide replaces it. Stay, too, if several people edit at once.\n\n**Choose Open Slide** if you make decks mostly on your own, use Claude Code or Codex already and want the deck as files you keep. It’s a good fit for conference talks and product demos you can publish as a page.\n\n**If you mainly want to stop paying,** try Pitch’s free plan first. If PowerPoint files matter most, read our PowerPoint alternatives instead.",
   method:
-    "We found no way to import PowerPoint files into Open Slide, so we gave it zero for Compatibility and a D overall.\n\nPitch’s Development grade fell from A to B after we excluded a yearly recap and found no releases in July or September.\n\nWe imported a public NASA PowerPoint deck into Pitch for Mac 2.158.0 and looked at its cover and one photo slide. We didn’t test a file from Pitch itself. Pitch can export PowerPoint files. We found no PowerPoint importer in Open Slide’s 2.6.0 source code. Open Slide’s other features come from its documentation and 2.6.0 source code. Pitch’s features, limits and prices come from its help center and pricing page. We haven’t judged slides an AI agent writes, in either app.\n\nWe quote comments from Hacker News, GitHub and the Figma Forum. Bug reports and support requests don’t count toward a grade. Performance is ungraded because the demanding jobs haven’t been timed.",
+    "We found no way to import PowerPoint files into Open Slide, so we gave it zero for Compatibility and a D overall.\n\nPitch’s Development grade fell from A to B after we excluded a yearly recap and found no releases in July or September.\n\nWe imported a public NASA PowerPoint deck into Pitch for Mac 2.158.0 and looked at its cover and one photo slide. We didn’t test a file from Pitch itself. Pitch can export PowerPoint files. We found no PowerPoint importer in Open Slide’s 2.6.0 source code. Open Slide’s other features come from its documentation and 2.6.0 source code. Pitch’s features, limits and prices come from its help center and pricing page. We haven’t judged slides an AI agent writes, in either app.\n\nWe quote comments from Hacker News, GitHub and the Figma Forum. Bug reports and support requests don’t count toward a grade.",
 };

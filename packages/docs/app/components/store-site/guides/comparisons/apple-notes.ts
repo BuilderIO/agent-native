@@ -36,7 +36,7 @@ export const appleNotes: GuideData = {
           "https://usememos.com/docs",
           "https://affine.pro/download",
         ],
-        note: "You run the full version of Memos yourself. The edition in our Store keeps notes on one Mac.",
+        note: "You run the full version of Memos yourself. The Agent-Native version keeps notes on one Mac.",
       },
       {
         id: "own-server",
@@ -47,7 +47,7 @@ export const appleNotes: GuideData = {
           "https://github.com/BuilderIO/agent-native-desktop/blob/6ac2ceae04dee9a441ae0492efcfe989985a38af/apps/desktop/src/electron/localWeb/memos.ts#L33-L42",
           "https://docs.affine.pro/self-host-affine/features/basic-user-quota",
         ],
-        note: "The full version of Memos runs on your own server. The edition in our Store keeps notes on one Mac. AFFiNE’s server is a separate edition you install yourself. It’s free for up to ten people.",
+        note: "The full version of Memos runs on your own server. The Agent-Native version keeps notes on one Mac. AFFiNE’s server is a separate edition you install yourself. It’s free for up to ten people.",
       },
       {
         id: "shared-list",
@@ -285,19 +285,19 @@ export const appleNotes: GuideData = {
     ],
     [
       "What is the best free Apple Notes alternative?",
-      "AFFiNE for most people, because it runs on Windows, Linux and Android and opens Markdown notes. Its free plan syncs three devices. Choose Memos for short notes on a server of your own.",
+      "It depends on your devices. AFFiNE runs on Windows, Linux and Android, and its free plan syncs three devices. Choose Memos for short notes on a server of your own.",
       "AFFiNE pricing",
       "https://affine.pro/pricing",
     ],
     [
       "Do I need a server for Memos?",
-      "You need a computer to run it on. Your own is enough if you only use it there. The edition in our Store keeps notes on one Mac, with no server to look after. Its export button may not work there, so check that the file really arrived.",
-      "Memos in our Store",
+      "You need a computer to run it on. Your own is enough if you only use it there. The Agent-Native version keeps notes on one Mac, with no server to look after. Its export button may not work there, so check that the file really arrived.",
+      "Memos in Apps & Mods",
       "https://www.agent-native.com/apps/store/memos/",
     ],
   ],
   takeaway:
     "**Switch to Memos** if you want a private stream of notes on your own server and enjoy running one.\n\n**Switch to AFFiNE** if you use Windows or Android too, or your notes keep turning into projects.\n\n**Who should stay with Apple Notes?** Most people with an iPhone and a Mac. It’s free, it’s already there, and it scans, records and takes handwriting. We found nothing here that does all of that. If your only worry is being locked in, export your most important notes as Markdown a few times a year.",
   method:
-    "We removed Apple Notes’ Features grade because we couldn’t confirm Windows and Linux use, offline use, or keeping notes on your own server.\n\nWe removed the Development grade for Apple Notes because Apple’s security updates date macOS releases without saying when Notes changed.\n\nAFFiNE’s Development grade fell from C to D after we excluded previews, mobile updates and version numbers without release notes.\n\nFor Memos we used its documentation, published code and user reports.\n\nOn a Mac, we selected Markdown files, including architecture.md, for import into Apple Notes. For each note we could export, we edited the heading in AFFiNE’s desktop app and imported its Markdown export back into Apple Notes. We used Apple’s App Store description, its Mac import and export guide and reports from people who use Notes. Its pictures are Apple’s own.\n\nEach report is one person describing their own use. We count Hacker News comments for Apple Notes and AFFiNE. We also count Linux app store reviews for AFFiNE. Lists of bug reports are never scored, because people go there when something breaks.",
+    "We removed Apple Notes’ Features grade because we couldn’t confirm Windows and Linux use, offline use, or keeping notes on your own server.\n\nWe removed the Development grade for Apple Notes because Apple’s security updates date macOS releases without saying when Notes changed.\n\nAFFiNE’s Development grade fell from C to D after we excluded previews, mobile updates and version numbers without release notes.\n\nFor Memos we used its documentation, published code and user reports. Its picture shows our own made-up note in version 26.11.3.\n\nOn a Mac, we selected Markdown files, including architecture.md, for import into Apple Notes. For each note we could export, we edited the heading in AFFiNE’s desktop app and imported its Markdown export back into Apple Notes. We used Apple’s App Store description, its Mac import and export guide and reports from people who use Notes. We made the checklist and tagged notes in Apple Notes 4.13 on a Mac.\n\nEach report is one person describing their own use. We count Hacker News comments for Apple Notes and AFFiNE. We also count Linux app store reviews for AFFiNE. Lists of bug reports are never scored, because people go there when something breaks.",
 };

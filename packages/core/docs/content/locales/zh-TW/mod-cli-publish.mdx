@@ -94,7 +94,7 @@ npx an-mod@latest publish .agent-native/mods/clear-menu-label \
 
 確認結果中有 `planned`，且 `digest`（檔案指紋）與 `validate` 的結果一致。預覽時不會連接 GitHub。請在 GitHub 上檢查儲存庫的可見性和你的推送權限。檢查三個檔案中是否有私密資料。
 
-準備好分享後，去掉 `--dry-run` 再次執行指令。指令會立即推送新分支，無需確認。在公開儲存庫中，任何人都能看到該分支及其提交記錄中的 Git 姓名和電子郵件地址。分享傳回的 `url`，讓團隊成員[檢視並安裝同一個提交](/docs/mod-cli-stack/#github)。發佈到 GitHub 不會將模組提交到商店。
+準備好分享後，去掉 `--dry-run` 再次執行指令。指令會立即推送新分支，無需確認。在公開儲存庫中，任何人都能看到該分支及其提交記錄中的 Git 姓名和電子郵件地址。分享傳回的 `url`，讓團隊成員[檢視並安裝同一個提交](/docs/mod-cli-stack/#github)。發佈到 GitHub 不會將模組提交到「應用程式與模組」。
 
 要發佈更新，請先將該分支合併到目標儲存庫的預設分支。保持 `id` 和 `app` 不變，調大整數 `version` 的值。
 

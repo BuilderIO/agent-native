@@ -16,20 +16,13 @@ comportamento atual, então omitir a opção não muda nada:
 export default createAgentChatPlugin({
   frameworkTools: {
     database: "read", // "write" | "read" | "off", default "read"
-    extensions: true, // default false
     sharing: false, // this app has no share surface
     review: false,
   },
 });
 ```
 
-```ts filename="server/plugins/core-routes.ts"
-export default createCoreRoutesPlugin({
-  extensionTools: true,
-});
-```
-
-`database` e `extensions` aceitam os mesmos valores que as antigas flags de nível superior aceitavam:
+`database` aceita os mesmos valores da antiga opção de nível superior:
 
 - `database: "read"`. Padrão. Registra apenas `db-schema` e `db-query`.
   Os agentes inspecionam dados com SQL, mas devem usar actions tipadas do app
@@ -40,11 +33,6 @@ export default createCoreRoutesPlugin({
 - `database: "off"` ou `false`. Remove as ferramentas brutas de banco de
   dados da superfície do agente, de modo que as actions do app sejam o único
   caminho de acesso aos dados.
-- `extensions: true`. Habilita no app as actions de gerenciamento de
-  extensões do framework e a orientação de prompt (`create-extension`,
-  `update-extension`, etc.). Defina `extensionTools: true` também no plugin
-  de core-routes para permitir a criação REST autenticada. As extensões
-  ficam desativadas por padrão.
 
 Os demais grupos são booleanos, todos ativados por padrão: `sharing`, `review`,
 `history`, `featureFlags`, `localization`, `audit`, `contextXray`,
@@ -70,12 +58,10 @@ permanecem no registro pesquisável e carregam através de `tool-search`, ou
 imediatamente se o app as nomear em `initialToolNames`.
 
 <Callout tone="warning">
-  As opções de nível superior `databaseTools` e `extensionTools` estão
-  descontinuadas em favor de `frameworkTools.database` e
-  `frameworkTools.extensions`. Elas ainda são respeitadas, mas definir uma flag
-  de nível superior e seu equivalente em `frameworkTools` com valores
-  conflitantes lança um erro na inicialização do plugin, em vez de subir com uma
-  superfície de ferramentas que ninguém escolheu.
+  A opção de nível superior `databaseTools` está obsoleta. Use
+  `frameworkTools.database`. A opção antiga ainda é aceita, mas valores
+  conflitantes geram um erro ao iniciar o plugin para evitar a ativação de
+  ferramentas que ninguém escolheu.
 </Callout>
 
 ## Execução de Código em Produção {#production-code-execution}

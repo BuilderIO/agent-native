@@ -259,7 +259,7 @@ export const illustrator: GuideData = {
     ],
     [
       "What about Inkscape?",
-      "It's a well-known free choice with a long history and its own way of doing things. This guide covers apps you can get and change through our Store.",
+      "It's a well-known free choice with a long history and its own way of doing things. This guide covers apps you can get and change in Apps & Mods.",
       "Inkscape",
       "https://inkscape.org/",
     ],
@@ -267,5 +267,5 @@ export const illustrator: GuideData = {
   takeaway:
     "**Switch to VectorCraft if you make your own logos, icons, posters or maps and hand over a PDF or an SVG.** Its makers say it can open many older .ai files. Stay with Illustrator if clients expect an editable .ai file back, or if you draw all day with a tablet.\n\n**Use SVG-Edit for the odd repair: a color, a curve, a word in an icon.** Its maintainer is stepping down and looking for someone to take over, so don't build a business on it.",
   method:
-    "Illustrator sets the standard for its own files, so we didn't measure its A for compatibility.\n\nWhat we say about VectorCraft’s .ai support comes from its makers’ documentation.",
+    "Illustrator sets the standard for its own files, so we didn’t measure its A for compatibility.\n\nWe opened each published drawing in Illustrator and exported it as an SVG for the other apps. Fourteen of the 20 were already SVGs. Seven of the 20 exported drawings already looked different when we reopened them in Illustrator. We didn’t count differences that Illustrator’s own version of the SVG shows too. That decided two drawings in each app. Without that rule, SVG-Edit would keep its C and VectorCraft would have 9 of 20 passes instead of 11. Two different AI models compared the pictures. Where they disagreed, another reader decided, using the same model as one of the first two. In SVG-Edit, 15 of the 20 drawings looked right, 14 of those kept our edit, and 13 also looked right back in Illustrator. In VectorCraft, 12 looked right, all 12 kept our edit, and 11 also looked right back in Illustrator. We couldn’t tell for the twelfth, which looked right in VectorCraft but split our readers on the copy back in Illustrator, so VectorCraft has 19 clear results and no letter. The two apps ran in desktop browsers on separate Macs, so their installed fonts differed; Illustrator reopened the saved copies on one Mac. A drawing passed only if it looked right in the app, reopened in Illustrator without a repair prompt with our edit in place, and still looked right there. One drawing was left out because it is also part of another drawing in the set, leaving 20.\n\nWhat we say about VectorCraft’s .ai support comes from its makers’ documentation.",
 };

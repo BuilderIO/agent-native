@@ -34,7 +34,7 @@ Add `--plan` to inspect the repository, base revision and files without installi
 npx an-mod photocraft photocraft-history-wipe --repo ~/Projects/photocraft
 ```
 
-For FigCraft, run `npx an-mod figcraft figcraft-compare-gaps`. Install [Rust and Cargo](https://rustup.rs) first (Rust 1.95 or newer). Have 8 GB of free disk space. The first build took 20 minutes and about 4 GB on a standard GitHub Mac with an M-series chip. Reopening took 6 seconds. The CLI builds **My FigCraft** in a separate worktree and stores settings, recovery files, plugins, downloaded fonts and icon libraries in `.git/agent-native/figcraft/config` under the managed checkout. It uses the bundled and system fonts by default. Set `CRAFT_FONTS_DIR` to a craft-fonts checkout before building if you need the optional release fonts. Reopen with `npx an-mod open figcraft`.
+For FigCraft, run `npx an-mod figcraft figcraft-explode-layers` or `npx an-mod figcraft figcraft-compare-gaps`. Install [Rust and Cargo](https://rustup.rs) first (Rust 1.95 or newer). Have 8 GB of free disk space. The first build took 20 minutes and about 4 GB on a standard GitHub Mac with an M-series chip. Reopening took 6 seconds. The CLI builds **My FigCraft** in a separate worktree and stores settings, recovery files, plugins, downloaded fonts and icon libraries in `.git/agent-native/figcraft/config` under the managed checkout. It uses the bundled and system fonts by default. Set `CRAFT_FONTS_DIR` to a craft-fonts checkout before building if you need the optional release fonts. Reopen with `npx an-mod open figcraft`.
 
 PhotoCraft needs Rust and Cargo to build from source. The CLI waits for the build and shows Cargo diagnostics. Cargo reuses cached artifacts on later launches. Repeat the command without `--repo` to reopen the same modded branch. To change a saved location, pass `--repo <clone>` again. Use `--dir <parent>` to select a managed copy for one run. The saved choice is scoped to the app and its apps directory. With `--yes`, `--json`, CI or no terminal, the CLI skips the prompt and uses the saved clone or the default install. A missing or mismatched saved clone requires a new choice.
 
@@ -55,7 +55,7 @@ npx an-mod vscode vscode-live-component
 
 You can also supply a trusted local package path or a GitHub package path such as `owner/repo/path@commit`. Repeat the command to reuse a completed build. For a managed install, `npx an-mod open vscode` reopens the current mod stack without fetching the package again.
 
-For a bundled mod ID, `npx an-mod vscode <mod>` follows the listing. A desktop VS Code source mod targets `microsoft/vscode`. A code-server listing stays with `coder/code-server`. Listings that require Desktop print their Store link. Search with `--repo vscode` to see both, or narrow the results with `--repo microsoft/vscode` or `--repo code-server`.
+For a Store mod ID, `npx an-mod vscode <mod>` follows the listing. A desktop VS Code source mod targets `microsoft/vscode`. A code-server listing stays with `coder/code-server`. Listings that require Desktop print their Store link. Search with `--repo vscode` to see both, or narrow the results with `--repo microsoft/vscode` or `--repo code-server`.
 
 **VS Code 1.151.1** compiles from source. Have 12 GB free. The first install takes about 5 minutes and uses about 7 GB. It uses Node 24 and the exact pnpm release in its package.json. The CLI checks PATH first and uses npm to cache missing tools. Install the Xcode Command Line Tools for native dependencies. If GitHub limits extension downloads, the editor can still build, but some debuggers may be unavailable.
 
@@ -71,6 +71,8 @@ npx an-mod add excalidraw-paste-table --plan
 npx an-mod add excalidraw-paste-table
 npx an-mod open excalidraw
 ```
+
+[Run diagram](../../mods/excalidraw/excalidraw-run-diagram/README.md) traces a path through connected shapes. Run `npx an-mod excalidraw excalidraw-run-diagram`, select a shape and press Play.
 
 On macOS, add `--dock` to the install command for a launcher. It creates `~/Applications/Excalidraw Custom.app`. Drag the bundle to the Dock to keep it there. Manage it with `shortcut add excalidraw` and `shortcut remove excalidraw`. The CLI leaves Dock preferences alone.
 
@@ -136,7 +138,7 @@ Check the file list and patch digest with `info` and plan with `add <url> --plan
 
 ## Catalog and compatibility
 
-`search` and its alias `find` match words in any order across app names, aliases, repositories, mod IDs, titles and summaries. Omit the query to browse or add `--repo excalidraw` to filter. Matching runs locally without AI calls. Discovery uses [the Store index](https://www.agent-native.com/mods/index.json?utm_source=npm&utm_medium=referral&utm_content=mods-readme), a validated cache and a packaged fallback. Pass `--catalog <file>` or set `AGENT_NATIVE_MODS_CATALOG` for local discovery. The package includes pinned source patches. Newer listings can fetch digest-checked updates from GitHub. Listings marked desktop require their host.
+`search` and its alias `find` match words in any order across app names, aliases, repositories, mod IDs, titles and summaries. Omit the query to browse or add `--repo excalidraw` to filter. Matching runs locally without AI calls. Discovery uses [the Store index](https://www.agent-native.com/mods/index.json?utm_source=npm&utm_medium=referral&utm_content=mods-readme), a validated cache and a packaged fallback. Pass `--catalog <file>` or set `AGENT_NATIVE_MODS_CATALOG` for local discovery. The one-command form uses the same index, so a new Store mod works without a new an-mod release. The index names the commit it was published from. The CLI reads each package from this repository's main branch on GitHub and checks its digest before applying it. If main has moved on, it reads the commit named in the index. The npm package also includes pinned source patches for offline use. If the Store lists a different version than the one you installed, the CLI opens your version and prints how to replace it. Listings marked desktop require their host.
 
 Plain upstream is the default. Only an explicit `install --desktop-base` applies the ordered base patches. The catalog records source tree comparisons for Excalidraw Code window on the Desktop recipe and Paste table on upstream. These are source checks. Build and test the app separately. No command writes to Desktop profiles.
 

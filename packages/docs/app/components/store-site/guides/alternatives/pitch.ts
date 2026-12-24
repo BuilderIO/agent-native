@@ -90,11 +90,11 @@ export const pitchAlternatives: AlternativesGuide = {
   apps: {
     openslide: {
       intro:
-        "Open Slide is a free browser editor. Its terminal version works with an AI agent that writes slides as code.",
+        "Open Slide is a free browser editor. Its terminal version works with an AI agent that writes slides as code. It gets a D overall because we found no way to open PowerPoint files in it.",
       slides: [],
       review: {
         intro:
-          "The Store edition opens with a sample deck. For the AI agent, install Open Slide from a terminal.",
+          "The Agent-Native version opens with a sample deck. For the AI agent, install Open Slide from a terminal.",
         good: [
           "**Keep your own copies.** The terminal version saves the deck as a folder of files. You can keep earlier drafts and publish the one you like on your own site.",
           "**You can ask for several edits at once.** Open Slide’s documentation says that in the terminal version you can pin notes to slides and have your agent work through them together.",

@@ -52,7 +52,7 @@ export const texturecraft: AppGuide = {
       height: 1000,
       alt: "A portable TV in TextureCraft, with its flat texture beside it and crayon layers on the right",
       caption:
-        "An old TV in TextureCraft. The crayon flower has its own layers and shows up on the model and on the flat texture beside it. Picture by the ArtCraft team from an early version, MIT or Apache 2.0 license.",
+        "An old TV in TextureCraft. The crayon flower has its own layers and shows up on the model and on the flat texture beside it. This early version is shown under the MIT license.",
       source:
         "https://github.com/storytold/texturecraft/tree/v0.7.4/docs/images",
     },
@@ -184,7 +184,7 @@ export const texturecraft: AppGuide = {
   takeaway:
     "**Try TextureCraft on a new prop** if you want to paint and mask materials for free. Start with a model the size you normally work on. Save the project, reopen it and check an export in the app where you’ll use it.\n\n**Stay with Painter** if your team exchanges SPP files, adjusts SBSAR materials or relies on OpenColorIO. A folder of exported images can’t give you those editing controls.",
   feedback:
-    "We checked the same 16 features for Painter and TextureCraft. We used TextureCraft 0.7.4’s command-line tool for layers and masks, edge wear, baking and rendering, then opened the finished camera on Mac. We also painted and exported textures in TextureCraft 0.7.3 on Mac. We used the makers’ documentation, release notes and public code for the other rows. We didn’t run Painter.\n\nFull support earns one point and partial support earns half. We count unknowns as missing and again with those rows omitted. We show the lower score only if the letter stays the same and no more than one in five rows is unknown. Painter sets the compatibility standard because SPP is its own format. We didn’t measure that grade. We haven’t tried opening a Painter project in TextureCraft web 0.7.3. Neither app has a performance grade.\n\nBug reports illustrate problems and don’t count toward user feedback grades.",
+    "We checked the same 16 features for Painter and TextureCraft. We used TextureCraft 0.7.4’s command-line tool for layers and masks, edge wear, baking and rendering, then opened the finished camera on Mac. We also painted and exported textures in TextureCraft 0.7.3 on Mac. We used the makers’ documentation, release notes and public code for the other rows. We took Painter’s features from Adobe’s documentation.\n\nFull support earns one point and partial support earns half. We count unknowns as missing and again with those rows omitted. We show the lower score only if the letter stays the same and no more than one in five rows is unknown. Painter sets the compatibility standard because SPP is its own format. We didn’t measure that grade. We haven’t tried opening a Painter project in TextureCraft web 0.7.3. Neither app has a performance grade.\n\nBug reports illustrate problems and don’t count toward user feedback grades.",
   method: [
     [
       {
@@ -264,7 +264,7 @@ export const texturecraft: AppGuide = {
     ],
     [
       "Will I lose my work if TextureCraft crashes?",
-      "**Save copies as you work.** The Store installs the web edition of 0.7.3. The makers describe a choice of recovery copies in 0.7.4. We haven’t tested recovery.",
+      "**Save copies as you work.** Agent-Native installs the web edition of 0.7.3. The makers describe a choice of recovery copies in 0.7.4. We haven’t tested recovery.",
       "TextureCraft 0.7.4 release notes",
       "https://github.com/storytold/texturecraft/releases/tag/v0.7.4",
     ],

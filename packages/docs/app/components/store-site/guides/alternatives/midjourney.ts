@@ -13,19 +13,6 @@ export const midjourneyAlternatives: AlternativesGuide = {
     bad: "**Getting one exact detail right can take several tries.** A reference picture gives Midjourney inspiration. We haven’t tested how closely it follows one.",
     slides: [
       {
-        src: "/store-preview/guides/midjourney/garden-town-midjourney.webp",
-        alt: "Finished Midjourney image of a riverside town with glass domes and hanging gardens",
-        caption:
-          "Dennis Sylvester Hurd shared this finished Midjourney image. Look at the gardens spilling over the balconies along the river.",
-        credit: {
-          text: "Dennis Sylvester Hurd, CC0",
-          href: "https://commons.wikimedia.org/wiki/File:%27The_Neighbourhood%27_scifi_burough_by_AI.jpg",
-          license: "https://creativecommons.org/publicdomain/zero/1.0/",
-        },
-        width: 2048,
-        height: 1024,
-      },
-      {
         src: "/store-preview/guides/midjourney/castle-midjourney.webp",
         alt: "Finished Midjourney image of a castle on a wooded hill at sunset",
         caption:
@@ -37,6 +24,19 @@ export const midjourneyAlternatives: AlternativesGuide = {
         },
         width: 1728,
         height: 864,
+      },
+      {
+        src: "/store-preview/guides/midjourney/garden-town-midjourney.webp",
+        alt: "Finished Midjourney image of a riverside town with glass domes and hanging gardens",
+        caption:
+          "Dennis Sylvester Hurd shared this finished Midjourney image. Look at the gardens spilling over the balconies along the river.",
+        credit: {
+          text: "Dennis Sylvester Hurd, CC0",
+          href: "https://commons.wikimedia.org/wiki/File:%27The_Neighbourhood%27_scifi_burough_by_AI.jpg",
+          license: "https://creativecommons.org/publicdomain/zero/1.0/",
+        },
+        width: 2048,
+        height: 1024,
       },
       {
         src: "/store-preview/guides/midjourney/bear-midjourney.webp",
@@ -133,7 +133,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
       unique:
         "A PNG from ComfyUI can remember how it was made. **Drag it back onto the canvas to reopen the recipe**, ready to change.",
       good: "**You can reuse the work.** Once you’ve settled on a size for your shop’s product photos, use the same steps for the next delivery. With a local model you can work offline, too.",
-      bad: "**There’s more to set up.** To make pictures from words in the Store edition, you supply the model files. A single download can take several gigabytes.",
+      bad: "**There’s more to set up.** To make pictures from words in the Agent-Native version, you supply the model files. A single download can take several gigabytes.",
       slides: [
         {
           src: "/store-preview/apps/comfyui.webp",

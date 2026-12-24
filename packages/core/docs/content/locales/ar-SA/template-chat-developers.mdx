@@ -175,14 +175,6 @@ npx --yes @agent-native/core@latest create my-agent --headless
       note: "/observability: تتبعات الوكيل والتكلفة والتقييمات والملاحظات",
     },
     {
-      path: "app/routes/extensions._index.tsx",
-      note: "/extensions: يعيد التوجيه إلى /settings/extensions، وهي لا توجد إلا بعد تشغيل الامتدادات",
-    },
-    {
-      path: "app/routes/extensions.$id.tsx",
-      note: "/extensions/:id (و/extensions/:id/:slug): يشغّل امتدادًا محفوظًا واحدًا",
-    },
-    {
       path: "app/components/chat/ChatRouteContent.tsx",
       note: "سطح الدردشة بملء الصفحة. عدّل هنا الحالة الفارغة والمحرر وفتحات الرسائل",
     },
@@ -205,14 +197,6 @@ npx --yes @agent-native/core@latest create my-agent --headless
 الإعداد التي يحصل عليها كل قالب. تعرض التتبعات والتكلفة والتقييمات والملاحظات
 لكل تشغيل للوكيل، محسوبة من بيانات موجودة بالفعل في قاعدة بياناتك. راجع
 [مراقبة الوكيل](/docs/observability).
-
-**الإضافات** هي تطبيقات مصغّرة معزولة مبنية بـ Alpine.js. تركّب الدردشة
-المسارات التي تعرضها وتشغّلها (`/extensions/:id`) وتعيد توجيه `/extensions` إلى
-`/settings/extensions`. تُبقي الدردشة الإضافات مُطفأة في موضعين. لا تظهر صفحة
-الإعدادات إلا عندما يمرّر `app/routes/settings.tsx` القيمة `extensionTools: true`
-إلى `useAgentSettingsTabs()`. ولا يستطيع الوكيل إنشاء الإضافات إلا بعد تشغيل
-`frameworkTools.extensions` في `server/plugins/agent-chat.ts`. راجع
-[الامتدادات](/docs/extensions) لمعرفة ما يمكنها فعله وما لا يمكنها.
 
 ## تخصيصه {#customizing}
 
@@ -648,5 +632,4 @@ eggs". ستظهر الملاحظتان في القائمة.
 - [**واجهة الدردشة الأصلية**](/docs/native-chat-ui): عناصر سطح الدردشة وخيارات وقت التشغيل
 - [**قاعدة البيانات**](/docs/server-database): ربط PostgreSQL ونموذج بيانات إطار العمل
 - [**مراقبة الوكيل**](/docs/observability): ما تتتبعه اللوحة وكيف
-- [**الامتدادات**](/docs/extensions): بناء تطبيقات مصغّرة داخل قالب
 - [**المصادقة**](/docs/authentication): الجلسات والمؤسسات والمسارات المحمية

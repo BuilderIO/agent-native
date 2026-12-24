@@ -31,7 +31,20 @@ export const openpencil: AppGuide = {
     "A free, open-source design app for Mac, Windows, Linux and the browser",
   reason:
     "OpenPencil edits Figma files directly, so there’s nothing to convert. Use Save As to protect the original. Its guide also explains how to choose a model for the AI chat.",
-  slides: [],
+  slides: [
+    {
+      src: "/store-preview/guides/figma-alternatives/mountain-weather-openpencil.webp",
+      width: 2880,
+      height: 1800,
+      alt: "OpenPencil with three designs side by side on the canvas: an exhibition programme, a poster and a ticket, all showing Hokusai's print of Mount Fuji. Pages and layers are on the left, design settings on the right.",
+      caption:
+        "OpenPencil in the browser with three designs open. This is our own build with our mods in it, not an untouched download. One mod shows: the “PNG 1x · 2x · 3x + SVG” export button.",
+      credit: {
+        text: "Designs made by us for an invented museum. Art: Katsushika Hokusai, Rain Below the Mountain, early 1830s, The Cleveland Museum of Art, Bequest of James Parmelee, 1940.1002, CC0.",
+        license: "https://creativecommons.org/publicdomain/zero/1.0/",
+      },
+    },
+  ],
   headline: "What changes when you switch from Figma?",
   body: "**Editing an existing design is easier than building a design system from scratch.** OpenPencil’s guide says you can use styles already in a file, but you can’t create new text or color styles. You can use variables for colors and sizes.",
   result:
@@ -39,16 +52,16 @@ export const openpencil: AppGuide = {
   snag: "There’s no full inspect view like Figma’s Dev Mode.",
   comparison: "Features",
   tradeoff:
-    "OpenPencil’s documentation covers auto layout, components and variables. **You can’t link one screen to another yet.** If you present flows to clients, that settles it. The edition in our Store also leaves out live rooms and hosted libraries.",
+    "OpenPencil’s documentation covers auto layout, components and variables. **You can’t link one screen to another yet.** If you present flows to clients, that settles it. The Agent-Native version also leaves out live rooms and hosted libraries.",
   notes: {
     prototypes:
       "OpenPencil can’t link one screen to another yet, though a single component, such as a switch, can respond.",
     plugins:
       "You can’t install Figma’s plugins in OpenPencil. Someone who codes can run small scripts written for Figma instead.",
     libraries:
-      "Other people can use your library only through storage you set up or OpenPencil’s cloud service. The Store edition keeps libraries on your own computer.",
+      "Other people can use your library only through storage you set up or OpenPencil’s cloud service. The Agent-Native version keeps libraries on your own computer.",
     "live-editing":
-      "OpenPencil opens a live room from a link, without an account. We haven’t tried one, and the Store edition leaves them out.",
+      "OpenPencil opens a live room from a link, without an account. We haven’t tried one, and the Agent-Native version leaves them out.",
     "version-history":
       "OpenPencil has version history only for files on its cloud service, where it’s still a preview.",
     handoff:
@@ -85,7 +98,7 @@ export const openpencil: AppGuide = {
       "Figma sets the standard for its own files, so we didn't measure its A for compatibility.",
     ],
     [
-      "We checked files with OpenPencil’s command-line tool. We haven’t tested enough designs to grade compatibility.",
+      "We checked files with OpenPencil’s command-line tool. We couldn’t sign in to Figma with our test account, so we haven’t graded compatibility.",
     ],
     [
       "We based the feature ratings on ",
@@ -93,7 +106,7 @@ export const openpencil: AppGuide = {
         text: "OpenPencil’s documentation",
         href: op + "overview/comparison/figma",
       },
-      " and the Store edition’s settings. We didn’t test live editing or the AI chat.",
+      " and the Agent-Native version’s settings. We didn’t test live editing or the AI chat.",
     ],
     [
       "Development is the share of full calendar months with a public release since the first one, counting at most the last 12. OpenPencil first came out on March 1, 2026, and had no release in June or July.",
@@ -146,7 +159,7 @@ export const openpencil: AppGuide = {
     ],
     [
       "Can someone edit a file with me?",
-      "**Yes, according to its documentation.** Send a link and you both edit. Anyone with the link can edit, and it only opens while someone who has the file is online. The edition in our Store leaves this out.",
+      "**Yes, according to its documentation.** Send a link and you both edit. Anyone with the link can edit, and it only opens while someone who has the file is online. The Agent-Native version leaves this out.",
       "OpenPencil on working together",
       op + "user-guide/collaboration",
     ],

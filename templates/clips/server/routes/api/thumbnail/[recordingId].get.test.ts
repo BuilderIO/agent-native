@@ -19,6 +19,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 beforeEach(() => {
   vi.stubEnv("CLIPS_VIEWER_COPIES", "1");
+  vi.stubEnv("CLIPS_RENDER_EXISTING_TRIMS", "1");
+  vi.stubEnv("CLIPS_VIEWER_COPY_HOLD", "release-verified");
 });
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -94,6 +96,7 @@ vi.mock("../../../db/index.js", () => ({
   schema: {
     recordings: {
       id: "recordings.id",
+      editsJson: "recordings.editsJson",
       thumbnailUrl: "recordings.thumbnailUrl",
       animatedThumbnailUrl: "recordings.animatedThumbnailUrl",
       expiresAt: "recordings.expiresAt",
@@ -184,6 +187,8 @@ function makeEvent() {
 function makeRow(overrides: Record<string, unknown> = {}) {
   return {
     id: "rec-1",
+    ownerEmail: "owner@example.com",
+    editsJson: "{}",
     thumbnailUrl: "https://cdn.example.com/thumb.jpg",
     animatedThumbnailUrl: null,
     expiresAt: null,
@@ -308,7 +313,7 @@ describe("/api/thumbnail/:recordingId route", () => {
   );
 
   it.each([false, true])(
-    "preserves another owner's thumbnail selection (animated=%s)",
+    "holds previews for all owners (animated=%s)",
     async (animated) => {
       vi.stubEnv("CLIPS_VIEWER_COPIES", "selected@example.com");
       vi.stubEnv("CLIPS_RENDER_EXISTING_TRIMS", "1");
@@ -329,11 +334,9 @@ describe("/api/thumbnail/:recordingId route", () => {
           headers: { "content-type": animated ? "image/gif" : "image/jpeg" },
         }),
       );
-      await handler(makeEvent() as never);
-      const url = vi.mocked(fetch).mock.calls[0]?.[0];
-      expect(url instanceof Request ? url.url : String(url)).toBe(
-        animated ? "https://cdn.example.com/thumb.gif" : recording.thumbnailUrl,
-      );
+      const event = makeEvent();
+      await handler(event as never);
+      expect(fetch).not.toHaveBeenCalled();
       expect(viewerCopy).not.toHaveBeenCalled();
     },
   );
@@ -909,6 +912,8 @@ describe("/api/thumbnail/:recordingId route", () => {
   });
   describe("earlier-screen-time footage", () => {
     const footageRow = {
+      editsJson: "{}",
+      ownerEmail: "owner@example.com",
       thumbnailUrl: "https://cdn.example.com/footage-thumb.jpg",
       animatedThumbnailUrl: null,
     };
@@ -917,6 +922,30 @@ describe("/api/thumbnail/:recordingId route", () => {
         status: 200,
         headers: { "content-type": "image/jpeg" },
       });
+
+    it("checks the attached recording before reading its media", async () => {
+      vi.stubEnv("CLIPS_VIEWER_COPY_HOLD", undefined);
+      mockGetDb.mockReturnValue(
+        createDbWithSelectSequence(
+          [{ recordingId: "clip-1" }],
+          [{ ...footageRow, editsJson: cutEdits }],
+        ),
+      );
+      mockResolveAccess.mockResolvedValue({
+        role: "viewer",
+        resource: {
+          id: "clip-1",
+          ownerEmail: "owner@example.com",
+          editsJson: "{}",
+          visibility: "private",
+        },
+      });
+      const event = makeEvent();
+      await handler(event as never);
+      expect(event.status).toBe(404);
+      expect(fetch).not.toHaveBeenCalled();
+      expect(mockFetchS3ObjectByUrl).not.toHaveBeenCalled();
+    });
 
     it("is served under the access of the clip it is attached to", async () => {
       mockGetDb.mockReturnValue(

@@ -177,7 +177,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Microphone recording",
           id: "microphone-recording",
           values: ["verified", "missing", "missing"],
-          note: "Record vocals in Live. The Store edition of openDAW blocks microphone access, so import a recorded WAV. Helio records MIDI from a keyboard.",
+          note: "Record vocals in Live. The Agent-Native version of openDAW blocks microphone access, so import a recorded WAV. Helio records MIDI from a keyboard.",
           sources: [
             "https://www.ableton.com/en/live/compare-editions/",
             "https://github.com/BuilderIO/agent-native/blob/c1660ce0f86150cbca547f63f038046b572691e9/mods/opendaw/SOURCE.md#L7",
@@ -188,7 +188,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Record a MIDI keyboard",
           id: "midi-performance-capture",
           values: ["verified", "missing", "verified"],
-          note: "To record a MIDI keyboard, use Live or press F12 in Helio. The Store edition of openDAW blocks hardware MIDI. You can still import a MIDI file and edit the notes.",
+          note: "To record a MIDI keyboard, use Live or press F12 in Helio. The Agent-Native version of openDAW blocks hardware MIDI. You can still import a MIDI file and edit the notes.",
           sources: [
             "https://www.ableton.com/en/live/compare-editions/",
             "https://github.com/BuilderIO/agent-native/blob/c1660ce0f86150cbca547f63f038046b572691e9/mods/opendaw/SOURCE.md#L7",
@@ -336,7 +336,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Trusted timestamps",
           id: "trusted-timestamps",
           values: ["verified", "missing"],
-          note: "PdfCraft lists Digitally sign separately from Timestamp. Timestamp is unavailable. We haven’t verified saving a certificate-signed PDF in the Store edition.",
+          note: "PdfCraft lists Digitally sign separately from Timestamp. Timestamp is unavailable. We haven’t verified saving a certificate-signed PDF in the Agent-Native version.",
           sources: [
             "https://helpx.adobe.com/acrobat/desktop/e-sign-documents/fill-sign-documents/add-time-stamps.html",
             "https://github.com/storytold/pdfcraft/blob/1955e5635f37405e001a086eb00f06762d3296a7/crates/engine/src/catalog.rs#L383-L398",
@@ -838,7 +838,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Shared editing",
           id: "shared-editing",
           values: ["verified", "missing"],
-          note: "Apple Notes lets people edit the same iCloud note together. Memos in the Store is a private notebook stored on your Mac, with no shared editing.",
+          note: "Apple Notes lets people edit the same iCloud note together. The Agent-Native version of Memos is a private notebook stored on your Mac, with no shared editing.",
           sources: [
             "https://support.apple.com/en-ca/guide/notes/apd4e6e2c9a6/mac",
             "https://www.agent-native.com/apps/store/memos/",
@@ -888,7 +888,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Note export",
           id: "note-export",
           values: ["verified", "partial"],
-          note: "Apple Notes exports PDF or Markdown. In the Store edition of Memos, Copy Content gives you the Markdown text. Save attachments separately because the Store blocks the ZIP download.",
+          note: "Apple Notes exports PDF or Markdown. In the Agent-Native version of Memos, Copy Content gives you the Markdown text. Save attachments separately because that version blocks the ZIP download.",
           sources: [
             "https://support.apple.com/guide/notes/not201900c07/mac",
             "https://github.com/usememos/memos/blob/26.11.3/web/src/lib/memo-export.ts#L32-L43",
@@ -898,9 +898,9 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       summary:
-        "We could read a public checklist on a separate Memos server without signing in. The Store keeps your notes on your Mac. **Check that you have a copy of each photo** before moving a recipe.",
+        "We could read a public checklist on a separate Memos server without signing in. The Agent-Native version keeps your notes on your Mac. **Check that you have a copy of each photo** before moving a recipe.",
       method:
-        "December 19–20, 2026 · The heading and last item appeared in all five visits to the public checklist. We also checked the Store’s download rules separately. We haven’t restored a notebook in the app.",
+        "December 19–20, 2026 · The heading and last item appeared in all five visits to the public checklist. We also checked the Agent-Native version’s download rules separately. We haven’t restored a notebook in the app.",
       source: "notes/memos-transfer.md",
       runs: [],
       images: [
@@ -1003,7 +1003,7 @@ const reports: Partial<Record<string, Report>> = {
           { label: "avonture.be", counts: [1, 0, 0] },
         ],
         takeaway:
-          "People liked capturing notes **without picking a folder**. Reports of connection problems came from the public demo and self-hosted installations. The Store edition saves notes on your Mac.",
+          "People liked capturing notes **without picking a folder**. Reports of connection problems came from the public demo and self-hosted installations. The Agent-Native version saves notes on your Mac.",
         href: "memos.md",
       },
     ],
@@ -1190,7 +1190,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Steady noise reduction",
           id: "steady-noise-reduction",
           values: ["verified", "verified", "missing"],
-          note: "SoundCraft has gates and a de-esser, but no built-in cleanup that learns a steady fan or hum from a noise-only selection and removes it. Reduce the noise in Audacity before importing the WAV. The Store edition of SoundCraft can’t load external effects.",
+          note: "SoundCraft has gates and a de-esser, but no built-in cleanup that learns a steady fan or hum from a noise-only selection and removes it. Reduce the noise in Audacity before importing the WAV. The Agent-Native version of SoundCraft can’t load external effects.",
           sources: [
             "https://helpx.adobe.com/audition/desktop/effects-reference/noise-reduction-restoration-effects.html",
             "https://manual.audacityteam.org/man/noise_reduction.html",
@@ -1223,7 +1223,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Recording retakes",
           id: "recording-retakes",
           values: ["verified", "verified", "missing"],
-          note: "The Store edition of SoundCraft shows a Loop Rec button but can’t accept microphone input. Record the new line in Audition or Audacity and import it as a WAV.",
+          note: "The Agent-Native version of SoundCraft shows a Loop Rec button but can’t accept microphone input. Record the new line in Audition or Audacity and import it as a WAV.",
           sources: [
             "https://helpx.adobe.com/audition/desktop/importing-recording-and-playing/recording-audio.html",
             "https://manual.audacityteam.org/man/recording.html",
@@ -1386,7 +1386,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "DWG editing",
           id: "dwg-editing",
           values: ["verified", "missing"],
-          note: "The Store uses CADCraft 0.21.0 for the web. Its file picker lists DWG, but this build can’t open or save it. Ask for DXF instead.",
+          note: "Agent-Native uses CADCraft 0.21.0 for the web. Its file picker lists DWG, but this build can’t open or save it. Ask for DXF instead.",
           sources: [
             "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-5692ECA7-091D-446B-B946-BC8FF893E296.htm",
             "https://github.com/storytold/craft-libs/blob/8fa4db64a9bb943520259ea95331a303ba788f21/crates/dwg/src/lib.rs#L1690-L1720",
@@ -1521,7 +1521,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "H.264 MP4 export",
           id: "h264-mp4-export",
           values: ["verified", "verified"],
-          note: "CapCut exports H.264 MP4. FilmCraft 0.21.1 for Mac exported three playable MP4s. Its original web release failed this check. The Store build includes a fix that we tested locally.",
+          note: "CapCut exports H.264 MP4. FilmCraft 0.21.1 for Mac exported three playable MP4s. Its original web release failed this check. The Agent-Native version includes a fix that we tested locally.",
           sources: [
             "https://www.capcut.com/resource/how-to-compress-a-video-on-pc",
             evidenceUrl.replace(
@@ -1534,7 +1534,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Automatic captions",
           id: "automatic-captions",
           values: ["verified", "missing"],
-          note: "CapCut recognizes speech on phones, desktop and web. In the Store edition of FilmCraft, import a timed SRT file or enter captions by hand.",
+          note: "CapCut recognizes speech on phones, desktop and web. In the Agent-Native version of FilmCraft, import a timed SRT file or enter captions by hand.",
           sources: [
             "https://www.capcut.com/help/how-to-recognise-subtitles",
             "https://github.com/storytold/filmcraft/blob/b2853f13f27f3bafdaf96666f9c5f121bf98f7df/docs/transcripts.md",
@@ -1725,7 +1725,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Reusable documents",
           id: "reusable-documents",
           values: ["verified", "verified"],
-          note: "ChatGPT keeps reference files in a project. Open WebUI lets you attach a knowledge base to a chat or model. The Store edition doesn’t include document search. Searching by meaning requires a separate embedding service.",
+          note: "ChatGPT keeps reference files in a project. Open WebUI lets you attach a knowledge base to a chat or model. The Agent-Native version doesn’t include document search. Searching by meaning requires a separate embedding service.",
           sources: [
             "https://help.openai.com/en/articles/10169521-projects-in-chatgpt",
             "https://docs.openwebui.com/features/knowledge/knowledge-bases/",
@@ -1761,7 +1761,7 @@ const reports: Partial<Record<string, Report>> = {
       scope:
         "We measured only how soon the text changed on screen. We sent no messages and timed no model replies.",
       method:
-        "December 21, 2026 · M2 Pro · ChatGPT for Mac 26.1212.42035 in Temporary Chat and Store Open WebUI 0.14.0 running locally in Chrome Canary. We typed “harbor map” into an empty field and separately undid the whole edit. We checked the displayed text and the accessibility value. We kept six pairs per task and excluded three typing pairs for disk or paging activity.",
+        "December 21, 2026 · M2 Pro · ChatGPT for Mac 26.1212.42035 in Temporary Chat and the Agent-Native version of Open WebUI, 0.14.0, running locally in Chrome Canary. We typed “harbor map” into an empty field and separately undid the whole edit. We checked the displayed text and the accessibility value. We kept six pairs per task and excluded three typing pairs for disk or paging activity.",
       source: "dev/chat-editing.md",
       runs: [
         {
@@ -1812,7 +1812,7 @@ const reports: Partial<Record<string, Report>> = {
           app: "Open WebUI",
           src: "/store-preview/workflows/dev-18785.webp",
           caption:
-            "An earlier restore check in standalone Open WebUI 0.14.3. A script supplied these three replies. We used the Store edition for the typing test.",
+            "An earlier restore check in standalone Open WebUI 0.14.3. A script supplied these three replies. We used the Agent-Native version for the typing test.",
         },
       ],
     },
@@ -1914,7 +1914,7 @@ const reports: Partial<Record<string, Report>> = {
     trial: {
       timing: { kind: "cli", apps: ["Claude Code", "OpenCode"] },
       scope:
-        "We timed the command-line tools from launch to exit. Both received the same prompts and followed scripted tool calls. No AI model ran. These results don’t measure the OpenCode web app in the Store.",
+        "We timed the command-line tools from launch to exit. Both received the same prompts and followed scripted tool calls. No AI model ran. These results don’t measure the Agent-Native version of OpenCode.",
       metric: "Scripted CLI speed",
       summary:
         "Both clients **returned the right release tag and applied the same one-line fix** in every measured round. OpenCode made one extra request for a title on each run. We couldn’t isolate how much time it added.",
@@ -2515,7 +2515,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Live editing",
           id: "live-editing",
           values: ["partial", "missing"],
-          note: "dbdiagram.io requires a paid host for coediting. The Store edition of drawDB saves diagrams locally. Live collaboration requires a separate hosted workspace.",
+          note: "dbdiagram.io requires a paid host for coediting. The Agent-Native version of drawDB saves diagrams locally. Live collaboration requires a separate hosted workspace.",
           sources: [
             "https://docs.dbdiagram.io/collaborations/",
             "https://www.drawdb.app/docs/",
@@ -2525,7 +2525,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Version history",
           id: "version-history",
           values: ["partial", "missing"],
-          note: "dbdiagram.io includes history on Pro. The Store edition of drawDB has no hosted version history. Export a copy before a major change.",
+          note: "dbdiagram.io includes history on Pro. The Agent-Native version of drawDB has no hosted version history. Export a copy before a major change.",
           sources: [
             "https://docs.dbdiagram.io/version-history/",
             "https://www.drawdb.app/docs/",
@@ -2537,66 +2537,6 @@ const reports: Partial<Record<string, Report>> = {
           values: ["verified", "verified"],
           note: "dbdiagram.io lists SVG, PDF and PNG. drawDB supports image export alongside editable schema files.",
           sources: ["https://dbdiagram.io/pricing", "https://www.drawdb.app/"],
-        },
-      ],
-    },
-    trial: {
-      timing: { kind: "web-first", apps: ["dbdiagram.io", "drawDB"] },
-      summary:
-        "In the web versions, drawDB **imported the PostgreSQL file sooner in all six pairs**.",
-      method:
-        "December 20, 2026 · Shared M4 Max · Chromium 159. We alternated which editor went first across six pairs. Import included file selection and each editor’s confirmation step. Timers ended after the expected diagram appeared plus two animation frames.",
-      scope:
-        "We ran six pairs in the hosted web editors on the same Mac. Import includes validation and confirmation. We checked the diagram every 10 milliseconds. We didn’t time the installed Store package. Speed isn’t graded, because a grade takes at least three jobs and we timed fewer.",
-      source: "db/README.md#matched-schema-workflows",
-      runs: [
-        {
-          app: "dbdiagram.io",
-          tasks: [
-            {
-              task: "Import a two-table PostgreSQL file",
-              ms: [1319.47, 1653.3, 1393.42, 1300.93, 1354.28, 1301.71],
-            },
-            {
-              task: "Expand the diagram to five tables",
-              ms: [557.56, 554.8, 555.47, 554.55, 555.7, 550.24],
-            },
-            {
-              task: "Paste a DBML schema",
-              ms: [528, 530, 525],
-            },
-          ],
-        },
-        {
-          app: "drawDB",
-          tasks: [
-            {
-              task: "Import a two-table PostgreSQL file",
-              ms: [139.95, 137.79, 139.46, 137.67, 136.71, 131.21],
-            },
-            {
-              task: "Expand the diagram to five tables",
-              ms: [551.91, 568.91, 549.94, 566.44, 558.76, 552.42],
-            },
-            {
-              task: "Import a PostgreSQL schema",
-              ms: [114, 138, 135],
-            },
-          ],
-        },
-      ],
-      images: [
-        {
-          app: "dbdiagram.io",
-          src: "/store-preview/workflows/db-dbdiagram.webp",
-          caption:
-            "In dbdiagram.io, the last line of DBML connects each book to its author.",
-        },
-        {
-          app: "drawDB",
-          src: "/store-preview/workflows/db-drawdb.webp",
-          caption:
-            "The diagram shows VARCHAR(100) and VARCHAR(200). Both became plain VARCHAR in all four SQLite exports.",
         },
       ],
     },
@@ -2757,7 +2697,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "XLSX files",
           id: "xlsx-files",
           values: ["verified", "verified", "missing"],
-          note: "GridCraft opens and saves XLSX files. The Store edition of Univer Sheets does neither.",
+          note: "GridCraft opens and saves XLSX files. The Agent-Native version of Univer Sheets does neither.",
           sources: [
             "https://support.microsoft.com/en-us/excel/file-formats-that-are-supported-in-excel",
             "https://github.com/storytold/gridcraft#readme",
@@ -2768,7 +2708,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Run VBA macros",
           id: "vba-macros",
           values: ["verified", "missing", "missing"],
-          note: "Neither alternative runs VBA. GridCraft opens XLSM files, but Save As in the Store downloads an XLSX copy without the VBA project. Keep the original in Excel.",
+          note: "Neither alternative runs VBA. GridCraft opens XLSM files, but Save As in the Agent-Native version downloads an XLSX copy without the VBA project. Keep the original in Excel.",
           sources: [
             "https://support.microsoft.com/en-us/excel/run-a-macro-in-excel",
             "https://github.com/storytold/gridcraft/blob/fc9fd456b70041e7beced6d295085b83349c3ea3/crates/ui-egui/src/app/commands.rs#L461-L478",
@@ -2801,7 +2741,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Linked charts",
           id: "linked-charts",
           values: ["verified", "verified", "missing"],
-          note: "GridCraft can plot a budget from its cells. Univer charts are paid Pro packages, so this Store edition has no linked charts. Plot the budget in Excel or GridCraft.",
+          note: "GridCraft can plot a budget from its cells. Univer charts are paid Pro packages, so the Agent-Native version has no linked charts. Plot the budget in Excel or GridCraft.",
           sources: [
             "https://support.microsoft.com/en-us/excel/basic-tasks-in-excel-for-the-web",
             "https://github.com/storytold/gridcraft#readme",
@@ -2833,7 +2773,7 @@ const reports: Partial<Record<string, Report>> = {
         summary:
           "We checked the highlighted cells against reference images twice in a row and again after a pause. All six pairs per task passed. These two selection tasks carry no performance grade.",
         method:
-          "December 21, 2026 · On an M4 Max we loaded the same 186 cells in Excel for Mac 16.118 and the Store build of Univer Sheets 1.6.3 in Chrome. We alternated which app went first. Timing started when we pressed Enter after typing A28 or Command-Shift-Down from A2 and stopped at the second matching screenshot.",
+          "December 21, 2026 · On an M4 Max we loaded the same 186 cells in Excel for Mac 16.118 and the Agent-Native version of Univer Sheets 1.6.3 in Chrome. We alternated which app went first. Timing started when we pressed Enter after typing A28 or Command-Shift-Down from A2 and stopped at the second matching screenshot.",
         source: "office/excel-univer.md",
         runs: excelUniver,
         images: [],
@@ -2843,7 +2783,7 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "Excel and GridCraft **kept all eight formulas** in the saved workbook. Changing one seasonal count by ten raised the annual total from 478 to 488.",
       method:
-        "December 20, 2026 · We changed cell C6 from 148 to 158 in Excel for Mac 16.118 and GridCraft 0.20.0 in a browser. We checked five saved copies per editor. In a separate web test we could verify only four of seven Excel downloads. GridCraft missed digits when we typed too quickly and still showed unsaved changes after download. The Store edition of Univer Sheets can recalculate formulas but can’t save XLSX files.",
+        "December 20, 2026 · We changed cell C6 from 148 to 158 in Excel for Mac 16.118 and GridCraft 0.20.0 in a browser. We checked five saved copies per editor. In a separate web test we could verify only four of seven Excel downloads. GridCraft missed digits when we typed too quickly and still showed unsaved changes after download. The Agent-Native version of Univer Sheets can recalculate formulas but can’t save XLSX files.",
       source: "office/README.md#local-saves-and-exports",
       runs: [],
       images: [
@@ -2941,7 +2881,7 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "We moved a 100 × 100 rectangle ten units to the right with Shift-Right. In a separate test we pressed Command-Z to undo the move. We checked both position fields after each shortcut.",
       method:
-        "December 21, 2026 · M4 Max · Figma 126.13.7 for Mac and the Store build of OpenPencil 0.19.0-beta.1 in Chrome 159.0.8154.108. We alternated the starting editor after warmup. Times include key dispatch and screen capture until the position fields matched in two consecutive frames. We did not time FigCraft.",
+        "December 21, 2026 · M4 Max · Figma 126.13.7 for Mac and the Agent-Native version of OpenPencil 0.19.0-beta.1 in Chrome 159.0.8154.108. We alternated the starting editor after warmup. Times include key dispatch and screen capture until the position fields matched in two consecutive frames. We did not time FigCraft.",
       source: "visual/position.md",
       runs: [
         {
@@ -3011,7 +2951,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Automatic captions",
           id: "automatic-captions",
           values: ["verified", "missing"],
-          note: "Final Cut can caption spoken dialogue. Generate captions in Final Cut first and import the SRT file into FilmCraft. The Store edition can’t transcribe speech.",
+          note: "Final Cut can caption spoken dialogue. Generate captions in Final Cut first and import the SRT file into FilmCraft. The Agent-Native version can’t transcribe speech.",
           sources: [
             "https://www.apple.com/final-cut-pro/",
             "https://github.com/storytold/filmcraft/blob/b2853f13f27f3bafdaf96666f9c5f121bf98f7df/docs/transcripts.md",
@@ -3618,12 +3558,13 @@ const reports: Partial<Record<string, Report>> = {
         {
           name: "PDF export",
           id: "pdf-export",
-          values: ["verified", "verified"],
-          note: "Both can produce a PDF for readers who only need the finished report.",
+          values: ["verified", "partial"],
+          note: "In WordCraft, we tried File → Export → PDF. In our test, WordCraft’s Mac app exported a short document to PDF. In the web edition, exporting to PDF did nothing, though saving as .docx worked.",
           sources: [
             "https://support.google.com/a/users/answer/9299931?hl=en",
-            "https://github.com/storytold/wordcraft#readme",
+            "",
           ],
+          tested: [1],
         },
       ],
     },
@@ -3659,7 +3600,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Automatic phone backup",
           id: "automatic-phone-backup",
           values: ["verified", "missing"],
-          note: "Google Photos can back up your phone automatically. The Store library runs locally. Phone backup needs a separate Immich server.",
+          note: "Google Photos can back up your phone automatically. The Agent-Native version runs locally. Phone backup needs a separate Immich server.",
           sources: [
             "https://support.google.com/photos/answer/6193313?hl=en",
             "https://docs.immich.app/features/mobile-backup",
@@ -3679,7 +3620,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Face grouping",
           id: "face-grouping",
           values: ["verified", "missing"],
-          note: "Google limits face grouping in some regions. The Store edition of Immich disables the machine learning service that groups faces.",
+          note: "Google limits face grouping in some regions. The Agent-Native version of Immich disables the machine learning service that groups faces.",
           sources: [
             "https://support.google.com/photos/answer/6128838?hl=en",
             "https://docs.immich.app/features/facial-recognition",
@@ -3689,7 +3630,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Search by description",
           id: "search-by-description",
           values: ["verified", "missing"],
-          note: "Store Immich has machine learning turned off. A separate server with a search model can index photos by subject.",
+          note: "The Agent-Native version of Immich has machine learning turned off. A separate server with a search model can index photos by subject.",
           sources: [
             "https://support.google.com/photos/answer/15235862?hl=en",
             "https://docs.immich.app/features/searching",
@@ -3699,7 +3640,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Share by link",
           id: "share-by-link",
           values: ["verified", "missing"],
-          note: "The Store library has no public address. Passwords and expiry dates are useful on a separate Immich server that guests can reach.",
+          note: "The Agent-Native version has no public address. Passwords and expiry dates are useful on a separate Immich server that guests can reach.",
           sources: [
             "https://support.google.com/photos/answer/6131416?hl=en",
             "https://docs.immich.app/features/sharing",
@@ -3763,7 +3704,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Excel files",
           id: "excel-files",
           values: ["verified", "missing"],
-          note: "Sheets can edit an Excel file in Drive. The Store edition of Univer Sheets excludes Excel import and export.",
+          note: "Sheets can edit an Excel file in Drive. The Agent-Native version of Univer Sheets excludes Excel import and export.",
           sources: [
             "https://support.google.com/docs/answer/9331167",
             "https://agent-native.com/apps/store/univer/",
@@ -3818,11 +3759,11 @@ const reports: Partial<Record<string, Report>> = {
       },
       metric: "Selecting cells in Google Sheets and Univer Sheets",
       scope:
-        "Google Sheets moved to A28 in **13.65 ms** and the local Store build of Univer Sheets took **23.8 ms**. Selecting 30 names took about 25 ms in Google Sheets and 22 ms in Univer. These small differences cover selection only.",
+        "Google Sheets moved to A28 in **13.65 ms** and the local Agent-Native version of Univer Sheets took **23.8 ms**. Selecting 30 names took about 25 ms in Google Sheets and 22 ms in Univer. These small differences cover selection only.",
       summary:
         "Both editors selected **the same 30 names in order**. In a separate formula check, Google Sheets and Univer Sheets Core produced the same eight totals.",
       method:
-        "December 21, 2026 · M4 Max · Chrome 159.0.8154.113. We opened Google’s public class list in view-only mode and loaded the same 186 cells in the Store build of Univer Sheets 1.6.3 in Chrome. After warmup we alternated six pairs per task. From A1 we timed Enter after typing A28 in the name box. From A2 we timed Command-Shift-Down. We stopped after two frames with the expected address and grid focus, then checked the highlighted rows and copied text. All 24 checks passed. Separate formula tests follow. December 19, 2026 · Google Sheets in Chrome on an M4 and Univer Sheets Core 1.6.3 on an M5 Pro. Both tests started with a paste. Sheets copied 54 cells for verification, while Univer read the totals directly. Different machines, scripted delays and background load rule out comparing these formula times. We didn’t test workbook import or export. On December 20, six additional pairs in Univer Sheets 1.6.3 on an M2 Pro timed a scripted paste and a formula update until the canvas received the expected values. Totals rose by 80 on all 12 sheets. In a separate test on the shared M5 Pro, Univer ran alongside an audio editor. We verified pasted cells, formula results and undo at both table sizes.",
+        "December 21, 2026 · M4 Max · Chrome 159.0.8154.113. We opened Google’s public class list in view-only mode and loaded the same 186 cells in the Agent-Native version of Univer Sheets 1.6.3 in Chrome. After warmup we alternated six pairs per task. From A1 we timed Enter after typing A28 in the name box. From A2 we timed Command-Shift-Down. We stopped after two frames with the expected address and grid focus, then checked the highlighted rows and copied text. All 24 checks passed. Separate formula tests follow. December 19, 2026 · Google Sheets in Chrome on an M4 and Univer Sheets Core 1.6.3 on an M5 Pro. Both tests started with a paste. Sheets copied 54 cells for verification, while Univer read the totals directly. Different machines, scripted delays and background load rule out comparing these formula times. We didn’t test workbook import or export. On December 20, six additional pairs in Univer Sheets 1.6.3 on an M2 Pro timed a scripted paste and a formula update until the canvas received the expected values. Totals rose by 80 on all 12 sheets. In a separate test on the shared M5 Pro, Univer ran alongside an audio editor. We verified pasted cells, formula results and undo at both table sizes.",
       source: "office/README.md",
       runs: [
         {
@@ -4193,7 +4134,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Classic catalog migration",
           id: "classic-catalog-migration",
           values: ["verified", "missing"],
-          note: "The Store edition of LightCraft imports photos but can’t open a Lightroom Classic catalog. The standalone desktop app can import .lrcat files.",
+          note: "The Agent-Native version of LightCraft imports photos but can’t open a Lightroom Classic catalog. The standalone desktop app can import .lrcat files.",
           sources: [
             "https://helpx.adobe.com/lightroom/desktop/migrate-photos/migrate-to-lightroom-cc.html",
             "https://github.com/storytold/lightcraft/blob/84fad67b66816941bd8b35adf86f60ec5155413c/docs/lightroom-catalog-import.md#L147-L151",
@@ -4253,7 +4194,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Reusable presets",
           id: "reusable-presets",
           values: ["verified", "verified"],
-          note: "Save a look in LightCraft and reuse it across a shoot. The Store edition has no file picker for importing Lightroom presets.",
+          note: "Save a look in LightCraft and reuse it across a shoot. The Agent-Native version has no file picker for importing Lightroom presets.",
           sources: [
             "https://helpx.adobe.com/lightroom/desktop/edit-photos/presets.html",
             "https://github.com/storytold/lightcraft/blob/84fad67b66816941bd8b35adf86f60ec5155413c/apps/lightcraft-web/src/web.rs#L297-L309",
@@ -4477,7 +4418,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Live coediting",
           id: "live-coediting",
           values: ["verified", "missing", "missing", "missing"],
-          note: "Lucidchart supports simultaneous editing. Store drawDB users can exchange exported copies. Mermaid links and Graphviz gists also share copies.",
+          note: "Lucidchart supports simultaneous editing. People using the Agent-Native version of drawDB can exchange exported copies. Mermaid links and Graphviz gists also share copies.",
           sources: [
             "https://help.lucid.co/hc/en-us/articles/13893815605268-Collaborate-in-Lucid",
             "https://github.com/mermaid-js/mermaid-live-editor",
@@ -4848,7 +4789,7 @@ const reports: Partial<Record<string, Report>> = {
           },
         ],
         takeaway:
-          "Some users kept costs down with **small, focused tasks**, while others reported high token use and slow responses from local models. The scheduled updates some praised are **disabled in the Store edition**, so channel-dependent reports describe upstream OpenClaw.",
+          "Some users kept costs down with **small, focused tasks**, while others reported high token use and slow responses from local models. The scheduled updates some praised are **disabled in the Agent-Native version**, so channel-dependent reports describe upstream OpenClaw.",
         href: "openclaw.md",
       },
     ],
@@ -5005,7 +4946,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Shared editing",
           id: "shared-editing",
           values: ["verified", "missing", "missing"],
-          note: "Notion lets you grant page access. Both Store alternatives work locally. The hosted version of StackEdit can merge synced edits, but the Store edition can’t connect to cloud services.",
+          note: "Notion lets you grant page access. Both Agent-Native versions work locally. The hosted version of StackEdit can merge synced edits, but the Agent-Native version can’t connect to cloud services.",
           sources: [
             "https://www.notion.com/help/sharing-and-permissions",
             "https://www.agent-native.com/apps/store/appflowy/",
@@ -5027,7 +4968,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Comments",
           id: "comments",
           values: ["verified", "verified", "verified"],
-          note: "Notion supports comments on selected text. AppFlowy shows comments on database pages, and StackEdit stores discussions in local files. Other people won’t see them through cloud sync in the Store edition.",
+          note: "Notion supports comments on selected text. AppFlowy shows comments on database pages, and StackEdit stores discussions in local files. Other people won’t see them through cloud sync in the Agent-Native version.",
           sources: [
             "https://www.notion.com/help/comments-mentions-and-reminders",
             "https://github.com/AppFlowy-IO/AppFlowy",
@@ -5313,7 +5254,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Notebook sync",
           id: "notebook-sync",
           values: ["verified", "missing"],
-          note: "OneNote syncs notebooks across devices. The Store edition of NoteCraft has no cross-device notebook sync.",
+          note: "OneNote syncs notebooks across devices. The Agent-Native version of NoteCraft has no cross-device notebook sync.",
           sources: [
             "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/sync-a-notebook-in-onenote",
             "https://www.agent-native.com/apps/store/notecraft/",
@@ -5353,7 +5294,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Import OneNote sections",
           id: "section-structure",
           values: ["verified", "missing"],
-          note: "The Store edition can’t import .one sections or .onepkg notebooks. Copy the text you need from OneNote instead.",
+          note: "The Agent-Native version can’t import .one sections or .onepkg notebooks. Copy the text you need from OneNote instead.",
           sources: [
             "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/basic-tasks-in-onenote-on-windows",
             "https://github.com/BuilderIO/agent-native/blob/b9c412b8fc27a7732cca5314ac5f607281feb174/mods/notecraft/001-web-build.patch#L1463-L1475",
@@ -5365,7 +5306,7 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "NoteCraft 0.0.41 for Mac **kept both local pages** after we quit and reopened it. Searching for a word in each page’s text found the right page. Reloading the 0.0.39 browser demo erased a new page.",
       method:
-        "December 19–22, 2026 · Both Mac files stayed byte-for-byte identical through two round trips between pages and two searches. The demo showed the title in all five checks before reload. We haven’t repeated the reload test in the Store edition, 0.0.34.",
+        "December 19–22, 2026 · Both Mac files stayed byte-for-byte identical through two round trips between pages and two searches. The demo showed the title in all five checks before reload. We haven’t repeated the reload test in the Agent-Native version, 0.0.34.",
       source: "notes/README.md#harbor-survey",
       runs: [],
       images: [
@@ -6100,7 +6041,7 @@ const reports: Partial<Record<string, Report>> = {
         summary:
           "We clicked the first thumbnail from slide 3, then used Down Arrow from slide 1 to reach slide 2. Each task had six pairs. We tested these two editors separately from DeckCraft and left the results out of the performance grade.",
         method:
-          "December 21, 2026 · On an M4 Max we reopened a three-slide deck in the Store build of Open Slide 2.6.0 in Chrome and opened its editable PPTX export in PowerPoint for Mac 16.118. We alternated which app went first. We timed each click or keypress until two consecutive screenshots matched the target slide. We tested navigation in the editor only.",
+          "December 21, 2026 · On an M4 Max we reopened a three-slide deck in the Agent-Native version of Open Slide 2.6.0 in Chrome and opened its editable PPTX export in PowerPoint for Mac 16.118. We alternated which app went first. We timed each click or keypress until two consecutive screenshots matched the target slide. We tested navigation in the editor only.",
         source: "office/powerpoint-open-slide.md",
         runs: powerpointOpenSlide,
         images: [],
@@ -6217,7 +6158,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Speech transcription",
           id: "speech-transcription",
           values: ["verified", "missing"],
-          note: "The Store edition of FilmCraft can edit imported subtitles but can’t transcribe dialogue. Local recognition requires a compatible standalone build and a speech model.",
+          note: "The Agent-Native version of FilmCraft can edit imported subtitles but can’t transcribe dialogue. Local recognition requires a compatible standalone build and a speech model.",
           sources: [
             "https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/auto-transcribe-video-using-speech-to-text.html",
             "https://github.com/storytold/filmcraft/blob/b2853f13f27f3bafdaf96666f9c5f121bf98f7df/docs/transcripts.md",
@@ -6693,7 +6634,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Adjust controls in the painting app",
           id: "exposed-controls",
           values: ["verified", "missing"],
-          note: "An artist can adjust the controls published from Designer in Substance 3D Painter. Store TextureCraft can’t apply a MaterialCraft .mcmat file or change its sliders and colors.",
+          note: "An artist can adjust the controls published from Designer in Substance 3D Painter. The Agent-Native version of TextureCraft can’t apply a MaterialCraft .mcmat file or change its sliders and colors.",
           sources: [
             "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/manage-parameters/exposing-a-parameter",
             "https://github.com/storytold/texturecraft/blob/ba453860ff28cca2a571b95cebbe19753a8713e5/crates/engine/src/link_cmds/link_job.rs#L352-L357",
@@ -7603,7 +7544,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Project lists",
           id: "project-lists",
           values: ["verified", "verified"],
-          note: "Both organize tasks by project. The Store version of Super Productivity saves tasks on this device and can’t connect to outside sync services.",
+          note: "Both organize tasks by project. The Agent-Native version of Super Productivity saves tasks on this device and can’t connect to outside sync services.",
           sources: [
             "https://www.todoist.com/features",
             "https://www.agent-native.com/apps/store/super-productivity/",
@@ -7613,7 +7554,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Team assignments",
           id: "team-assignments",
           values: ["verified", "missing"],
-          note: "Todoist lets you assign tasks to teammates. The local Store edition of Super Productivity 20.3.2 blocks the connection to Plainspace that assignments require.",
+          note: "Todoist lets you assign tasks to teammates. The local Agent-Native version of Super Productivity 20.3.2 blocks the connection to Plainspace that assignments require.",
           sources: [
             "https://www.todoist.com/features",
             "https://github.com/super-productivity/super-productivity/blob/6b023e11b87c2e5087950ac203eea941e4d79ade/docs/wiki/2.07-Manage-Task-Integrations.md#L80-L101",
@@ -7721,7 +7662,7 @@ const reports: Partial<Record<string, Report>> = {
           { label: "AlternativeTo", counts: [1, 0, 0] },
         ],
         takeaway:
-          "People used the **task timer** to see where their workday went. Some synced tasks across devices with Dropbox or WebDAV. One person could no longer edit tasks after syncing a local file through Nextcloud. The Store version keeps tasks on one device.",
+          "People used the **task timer** to see where their workday went. Some synced tasks across devices with Dropbox or WebDAV. One person could no longer edit tasks after syncing a local file through Nextcloud. The Agent-Native version keeps tasks on one device.",
         href: "super-productivity.md",
       },
     ],
@@ -7781,7 +7722,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Shared drafts",
           id: "shared-drafts",
           values: ["unknown", "missing"],
-          note: "Typora recommends syncing Markdown files through services such as iCloud Drive. We couldn’t verify live co-editing in stable Typora, so take turns editing the file. The Store edition of StackEdit can’t sync a shared draft. Export a Markdown copy for the next writer.",
+          note: "Typora recommends syncing Markdown files through services such as iCloud Drive. We couldn’t verify live co-editing in stable Typora, so take turns editing the file. The Agent-Native version of StackEdit can’t sync a shared draft. Export a Markdown copy for the next writer.",
           sources: ["https://support.typora.io/Sync/", "https://stackedit.io/"],
         },
       ],
@@ -8097,12 +8038,13 @@ const reports: Partial<Record<string, Report>> = {
         {
           name: "PDF export",
           id: "pdf-export",
-          values: ["verified", "verified"],
-          note: "Either editor can produce a fixed copy once the wording is final.",
+          values: ["verified", "partial"],
+          note: "In WordCraft, we tried File → Export → PDF. In our test, WordCraft’s Mac app exported a short document to PDF. In the web edition, exporting to PDF did nothing, though saving as .docx worked.",
           sources: [
             "https://support.microsoft.com/en-us/word/word-features-comparison-word-for-the-web-vs-desktop",
-            "https://github.com/storytold/wordcraft#readme",
+            "",
           ],
+          tested: [1],
         },
       ],
     },

@@ -132,7 +132,7 @@ const jaJP = {
       "ダウンロードした DMG を開き、Agent-Native を「アプリケーション」にドラッグして起動します。設定を省くには Set up later、Start without an agent の順に選びます。",
     open: "FigCraft を開く",
     openBody:
-      "App Store で FigCraft を探して Get を選びます。My Apps から開き、新規ファイルに長方形を描きます。",
+      "「アプリと Mod」（以前のバージョンでは「Store」）を開き、FigCraft を探して Get を選びます。My Apps から開き、新規ファイルに長方形を描きます。",
     save: "保存して開き直す",
     saveBody:
       "⌘S を押し、フォルダを選んで保存します。キャンセルしたら再度 ⌘S を押します。ファイルを閉じ、File → Open で図形を確認します。",
@@ -159,7 +159,7 @@ const jaJP = {
         "Mod はアプリに機能を加えたり、見た目を変えたりします。下から選んで入手するか、変えたいことを AI エージェントに伝えてください。",
       all: "すべて",
       title: "Mod でアプリの見た目や動作を変えられます",
-      body: "ほかの人が作った Mod を追加することも、変えたい点を説明してエージェントに作ってもらうこともできます。Mod はいつでも削除でき、自分の Mod を共有してほかの人に使ってもらうこともできます。Mod は、ストアにある無料のオープンソースアプリの多くで使えます。",
+      body: "ほかの人が作った Mod を追加することも、変えたい点を説明してエージェントに作ってもらうこともできます。Mod はいつでも削除でき、自分の Mod を共有してほかの人に使ってもらうこともできます。Mod は、「アプリと Mod」にある無料のオープンソースアプリの多くで使えます。",
       developers:
         "開発者向けに言えば、アプリのソースコードの変更を扱うパッケージマネージャーのようなものです。",
       guide: "Mod の仕組み",
@@ -200,7 +200,7 @@ const jaJP = {
         task: "段落の一部をハイライトする",
         workflow:
           "テキストボックスをダブルクリックして、目立たせたい単語だけを選びます。Highlight の色を選びます。締め切りが変わったらその文をその場で直します。ハイライト内をクリックすると段落の残りを動かさずに色を変えられます。",
-        alt: "手書きの段落の中で黄色くハイライトされた金曜日の正午。",
+        alt: "3枚の灯台の写真の下にあるメモで、before Friday 14 May の部分が黄色くハイライトされています。",
         link: "単語レベルのハイライトを求めた Excalidraw ユーザーの声",
       },
       "excalidraw-paste-table": {
@@ -209,14 +209,14 @@ const jaJP = {
           "列見出しを含む範囲をコピーしてキャンバスに貼り付け、Table を選びます。セルをダブルクリックして Enter を押すとテキストを編集できます。計画が変わってもグリッド全体を動かせて、後でマイルストーンを1つ直せます。",
         detailAlt:
           "Excalidraw のキャンバスに貼り付けた 5 月のリリース計画表に、作業項目、担当者、マイルストーン、進捗状況が並んでいます。",
-        alt: "Text と Table の選択肢が分かれてプロジェクト日程を表示する貼り付けダイアログ。",
+        alt: "3つの灯台の写真の横に、6日間の旅行予算が表として貼り付けられています。",
         link: "編集できる表を求めた Excalidraw コミュニティのリクエスト",
       },
       "figcraft-compare-gaps": {
         task: "カード間の間隔を測る",
         workflow:
-          "兄弟レイヤーの行か、その周りのフレームを選んで View → Compare gaps を選びます。隣り合うカード間の距離を読みます。真ん中の間隔は 20 ピクセルで他は 16 ピクセルなので、この行のリズムが崩れる場所がはっきり分かります。",
-        alt: "16 ピクセルと 20 ピクセルと 16 ピクセルの間隔があるダッシュボードカード4枚と、赤で示された真ん中の距離。",
+          "兄弟レイヤーの行か、その周りのフレームを選んで View → Compare gaps を選びます。隣り合うカード間の距離を読みます。最後の間隔は 36 ピクセルで他は 24 ピクセルなので、この行のリズムが崩れる場所がはっきり分かります。",
+        alt: "24、24、36 ピクセルの間隔で並ぶ商品カード4枚と、赤で示された最後の距離。",
       },
       "figcraft-merge-shades": {
         task: "ほぼ同じ色をまとめる",
@@ -225,19 +225,27 @@ const jaJP = {
         alt: "Merge shades パネルに灰色と紫と緑の似たスウォッチのグループが見える金融ダッシュボード。",
         link: "ほぼ同じ色の扱いを語る Figma デザイナー",
       },
-      "figcraft-simulate-colorblindness": {
-        task: "グラフの線が区別できるか確認する",
+      "figcraft-explode-layers": {
+        task: "奥に隠れたレイヤーを選択する",
         workflow:
-          "View → Color vision を開いて Deuteranopia を選びます。凡例から2本の線が交わる地点まで各線をたどります。見失ったら破線や直接ラベルを試します。元の配色を確認するには Normal に戻します。",
-        alt: "Color vision メニューを開いた Deuteranopia プレビュー下の交通グラフ。",
-        beforeAlt: "通常表示で赤と緑の線が見える元のアクセス数グラフ。",
+          "現在のフレームを傾けてレイヤーの間隔を広げます。隙間から見えたレイヤーを選びます。ドキュメントの内容は変わりません。",
+        beforeAlt: "平面表示でフレーム内のレイヤーが重なっています。",
+        alt: "同じフレームが 3D で傾き、レイヤーの間に隙間ができています。",
+      },
+      "figcraft-simulate-colorblindness": {
+        task: "グラフの色が区別できるか確認する",
+        workflow:
+          "View → Color vision を開いて Deuteranopia を選びます。左側の棒と右側の棒を比べます。似すぎて見える場合は、模様や直接ラベルを加えます。元の配色を確認するには Normal に戻します。",
+        alt: "Deuteranopia プレビューで緑の棒が灰色に見える日別売上グラフ。",
+        beforeAlt:
+          "Normal モードの元の日別売上グラフ。前半は灰色、後半は緑の棒です。",
         link: "Figma デザイナーが使う色覚ツール",
       },
       "figcraft-stress-test-text": {
         task: "翻訳前にボタンのラベルをテストする",
         workflow:
-          "フレームを選んで Text → Stress test text を選びます。元のラベルの約 35% 長い一時コピーが横に現れます。2つのチェックアウトボタンを比べて、切り取られた文字や2行目がないか確認して、余白を決めます。",
-        alt: "長いアクセント付きバージョンの横にあるプランカードで、ボタンテキストが収まらなくなっています。",
+          "フレームを選んで Text → Stress test text を選びます。元のラベルの約 35% 長い一時コピーが横に現れます。2つの注文ボタンを比べて、切り取られた文字や2行目がないか確認して、余白を決めます。",
+        alt: "コーヒーの注文画面と、タイトルとボタンの文字が収まらなくなった長いアクセント付きバージョン。",
         link: "言語ごとにレイアウトを確認する方法を語るデザインチーム",
       },
       "ghostty-toggle-tabs": {
@@ -301,7 +309,7 @@ const jaJP = {
         workflow:
           "Download を開いて Print handouts を選びます。各 A4 ページにスライドのサムネール3枚と各スライドに罫線8行が組み合わされます。まず PDF で保存して小さなグラフのラベルを確認し、部屋用のコピーを印刷します。短い最終ページにも書く余白が同じようにあります。",
         detailAlt:
-          "Open Slide のスライド「Product Launch Brief」の上に書き出しメニューが開き、Print handouts が強調表示されています。",
+          "Open Slide のスライド「Papercut Zine Fest 2027」の上に書き出しメニューが開き、Print handouts が強調表示されています。",
         alt: "各スライドの下に8行の罫線があり、左にスライドサムネールと右にメモの余白がある配布資料ページ2枚。",
         link: "手書きメモの余白を残す方法について語る PowerPoint ユーザー",
       },
@@ -327,14 +335,15 @@ const jaJP = {
         task: "入り組んだフローチャートを整える",
         workflow:
           "図形と矢印を選択し、図形を右クリックして「Tidy diagram」を選びます。矢印の接続を保ったまま分岐先が横に並びます。ロックした図形は移動しません。「元に戻す」で元の配置に戻せます。",
-        beforeAlt: "分岐先の高さがそろわず、Worker が左にずれています。",
-        alt: "Request の下に Cache と Auth が並び、どちらも Queue を経て Worker につながっています。ロックした枠は右側に残っています。",
+        beforeAlt:
+          "写真アップロードの図で、箱をつなぐ矢印が交差し、一部は別の箱の後ろを通っています。",
+        alt: "同じ図が4段に並び、矢印は交差せずに上から下へ伸びています。",
       },
       "svgedit-merge-shades": {
         task: "SVG のよく似た塗りの色をまとめる",
         workflow:
           "SVG-Edit のメニューから「Merge shades」を選びます。プレビューを確認し、区別しておきたい単色の塗りはチェックを外します。Merge で選んだグループを適用し、Esc でキャンセルします。元に戻す操作 1 回ですべての色が戻ります。",
-        alt: "SVG-Edit の Merge shades ダイアログで、似た青色がグループ化されています。",
+        alt: "SVG-Edit の Merge shades ダイアログで、May Milton のポスターの似た色がグループ化されています。",
       },
       "squoosh-limit-size": {
         task: "JPEG を 200 KB の制限に圧縮する",
@@ -496,6 +505,7 @@ const jaJP = {
       "notecraft-find-broken-links": "リンク切れを探す",
       "mailcraft-split-inbox": "受信トレイを分ける",
       "mailcraft-check-audience": "宛先を確認",
+      "figcraft-explode-layers": "レイヤーの分解表示",
       "vectorcraft-compare-gaps": "間隔を比較",
       "vectorcraft-flag-fractional-edges": "端数のあるエッジを検出",
       "lightcraft-focus-peaking": "ピーキング表示",
@@ -614,6 +624,8 @@ const jaJP = {
         "受信トレイ内でメーリングリストや自動通知を直接のやり取りから分けます。",
       "mailcraft-check-audience":
         "全員に返信する際、前回の返信以降に追加された宛先を外部・類似アドレス確認と合わせて強調表示します。",
+      "figcraft-explode-layers":
+        "フレームを 3D で傾け、レイヤーの間を広げて下にあるものを確認できます。",
       "vectorcraft-compare-gaps":
         "選択した図形の並びの中で、1つだけ間隔が不揃いな箇所をキャンバス上で直接マークします。",
       "vectorcraft-flag-fractional-edges":
@@ -700,8 +712,6 @@ const jaJP = {
         "{{app}} を無料でダウンロードし、Agent-Native でカスタマイズできます。",
       get: "Agent-Native で入手",
       selectMod: "{{app}} のページで Mod から「{{name}}」を選びます。",
-      narrationExample:
-        "拡大画像は、サンプル字幕と模擬音声を使って Narration パネルだけを表示したものです。",
       before: "変更前",
       after: "変更後",
       figcraft:
@@ -713,7 +723,7 @@ const jaJP = {
       toolbarDiscussion: "Figma ユーザーが上部ツールバーを望む理由",
       host: "{{app}} 用の Mod",
     },
-    storeName: "ストア",
+    storeName: "アプリと Mod",
     discover: "見つける",
     openInApp: "アプリで開く",
     openInAgentNative: "Agent-Native で開く",
@@ -3140,13 +3150,12 @@ const jaJP = {
     getVia: "Agent-Native で入手",
     standard: "通常版をご希望ですか？",
     downloadFrom: "{{host}} からダウンロード",
-    openListing: "{{app}} のストアページを開く",
+    openListing: "{{app}} のページを開く",
     backHere: "その後、ここに戻ってください。",
     chooseInstaller: "インストーラを選択",
     openInstaller: "Agent-Native をインストール",
     continueApp: "{{app}} で続ける",
-    returnHere:
-      "ストアの {{app}} のページで「入手」を選び、インストールします。",
+    returnHere: "{{app}} のページで「入手」を選び、インストールします。",
     openApp: "Agent-Native で {{app}} を開く",
     otherDownloads: "その他のダウンロード",
     chooseMac:
@@ -3166,7 +3175,7 @@ const jaJP = {
       "リクエストが多すぎます。しばらくしてからもう一度お試しください。",
     emailAddress: "メールアドレス",
     afterInstall: "インストール後",
-    findApp: "ストアで {{app}} を探す",
+    findApp: "「アプリと Mod」で {{app}} を探す",
     notAvailable: "提供なし",
     cached: "保存済みのバージョン {{version}} を表示しています。",
     getNotified: "通知を受け取る",
@@ -3686,7 +3695,7 @@ const jaJP = {
     workspaceGovernance: "Workspace ガバナンス",
     recurringJobs: "定期ジョブ",
     automations: "自動化",
-    extensions: "拡張",
+    modYourApp: "自分のアプリを Mod する",
     dataPrograms: "データプログラム",
     multiAppWorkspaces: "マルチアプリ Workspaces",
     onboardingApiKeys: "オンボーディングと API キー",
@@ -3804,7 +3813,7 @@ const jaJP = {
       "無料のオープンソースアプリをインストールして、自分の AI エージェントやコミュニティの Mod で変えられます。",
     explore: "アプリを見る",
     heroVideo:
-      "ストアとエージェントのチャットを並べて開いた Agent-Native Desktop",
+      "「アプリと Mod」とエージェントのチャットを並べて開いた Agent-Native Desktop",
     frictionTitle: "自分好みに。いつでも最新に。",
     frictionBody:
       "AI エージェントはコードを編集できても、セットアップやビルド、アップデートは結局あなたの仕事です。",
@@ -3822,7 +3831,7 @@ const jaJP = {
     pick: "選ぶ",
     prompt: "頼む",
     use: "使う",
-    appsTitle: "自由自在にカスタマイズできる無料アプリがそろうストア。",
+    appsTitle: "自由自在にカスタマイズできる無料アプリ。",
     appsBody: "デザインの下書きから写真編集、コーディング、ウェブ閲覧まで。",
     subscriptionTitle: "今のサブスクリプションをそのまま使う",
     subscriptionBody:

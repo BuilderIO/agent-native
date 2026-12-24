@@ -160,14 +160,6 @@ action 仍供您的畫面使用，但對代理隱藏。
       note: "/observability：代理追蹤、成本、評估和回饋",
     },
     {
-      path: "app/routes/extensions._index.tsx",
-      note: "/extensions：重新導向到 /settings/extensions，而該頁面只有在開啟擴充功能後才存在",
-    },
-    {
-      path: "app/routes/extensions.$id.tsx",
-      note: "/extensions/:id（以及 /extensions/:id/:slug）：執行一個已儲存的擴充功能",
-    },
-    {
       path: "app/components/chat/ChatRouteContent.tsx",
       note: "全頁聊天介面。在這裡編輯空白狀態、輸入框和訊息插槽",
     },
@@ -189,12 +181,6 @@ action 仍供您的畫面使用，但對代理隱藏。
 `ObservabilityDashboard`。它會顯示每次代理執行的追蹤、成本、評估和回饋，資料
 是從您自己資料庫中已有的資料計算而來。請參閱
 [代理可觀察性](/docs/observability)。
-
-**擴充功能**是沙盒化的 Alpine.js 小型應用程式。聊天掛載了檢視和執行它們的路由
-（`/extensions/:id`），並把 `/extensions` 重新導向到 `/settings/extensions`。聊天在兩個地方將擴充功能關閉。
-只有在 `app/routes/settings.tsx` 把 `extensionTools: true` 傳給 `useAgentSettingsTabs()` 時，
-Settings 頁面才會出現。只有開啟 `server/plugins/agent-chat.ts` 中的 `frameworkTools.extensions`，
-代理才能建立擴充功能。它們能做什麼、不能做什麼，請參閱 [擴充功能](/docs/extensions)。
 
 ## 自訂它 {#customizing}
 
@@ -624,5 +610,4 @@ the organization when one is active and private to its creator otherwise.
 - [**原生聊天 UI**](/docs/native-chat-ui)：聊天介面原語和執行階段選項
 - [**資料庫**](/docs/server-database)：連線 PostgreSQL 和框架資料模型
 - [**代理可觀察性**](/docs/observability)：儀表板追蹤什麼，以及如何追蹤
-- [**擴充功能**](/docs/extensions)：在範本內部建置小型應用程式
 - [**驗證**](/docs/authentication)：工作階段、組織和受保護的路由

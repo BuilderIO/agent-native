@@ -112,7 +112,20 @@ export const figmaAlternatives: AlternativesGuide = {
     figcraft: {
       intro:
         "FigCraft is a free design app that covers **drawing, prototypes and developer handoff offline**, with no account.",
-      slides: [],
+      slides: [
+        {
+          src: img + "mountain-weather-figcraft.webp",
+          width: 2880,
+          height: 1800,
+          alt: "FigCraft with a poster, a programme cover and a ticket on the canvas, all showing Hokusai's print of Mount Fuji. The poster is selected, with layers on the left and its size and colors on the right.",
+          caption:
+            "FigCraft in the browser with a poster selected. This is our own build with nine mods in it and Classic tools switched off, not an untouched download.",
+          credit: {
+            text: "Designs made by us for an invented museum. Art: Katsushika Hokusai, Rain Below the Mountain, early 1830s, The Cleveland Museum of Art, Bequest of James Parmelee, 1940.1002, CC0.",
+            license: "https://creativecommons.org/publicdomain/zero/1.0/",
+          },
+        },
+      ],
       review: {
         intro:
           "One reviewer found familiar tools where Figma puts them. **You can start drawing without an account** and keep your designs on your computer.",
@@ -137,7 +150,7 @@ export const figmaAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Is it safe to share a private design from FigCraft?",
-            a: "Keep private work offline. FigCraft’s Share panel suggests a public server, and its documentation says files can stay there after sharing stops. The Store blocks connections to that server.",
+            a: "Keep private work offline. FigCraft’s Share panel suggests a public server, and its documentation says files can stay there after sharing stops. The Agent-Native version blocks connections to that server.",
             sources: [["FigCraft’s project page", figcraftReadme]],
           },
           {
@@ -151,11 +164,11 @@ export const figmaAlternatives: AlternativesGuide = {
             ],
           },
           {
-            q: "Does the FigCraft in your Store do everything the full app does?",
-            a: "No. Get installs the web edition. It shows sharing and library controls, but the Store blocks connections to outside servers. Only the desktop app has the Agent tab.",
+            q: "Does the Agent-Native version of FigCraft do everything the full app does?",
+            a: "No. Get installs the web edition. It shows sharing and library controls, but the Agent-Native version blocks connections to outside servers. Only the desktop app has the Agent tab.",
             sources: [
               [
-                "What the Store editions can connect to",
+                "What the Agent-Native versions can connect to",
                 "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/figcraft/editing/README.md#store-editions",
               ],
               [
@@ -170,14 +183,27 @@ export const figmaAlternatives: AlternativesGuide = {
     openpencil: {
       intro:
         "OpenPencil is a free design app that **works in Figma’s own file format**, so there’s nothing to convert.",
-      slides: [],
+      slides: [
+        {
+          src: img + "mountain-weather-openpencil.webp",
+          width: 2880,
+          height: 1800,
+          alt: "OpenPencil with three designs side by side on the canvas: an exhibition programme, a poster and a ticket, all showing Hokusai's print of Mount Fuji. Pages and layers are on the left, design settings on the right.",
+          caption:
+            "OpenPencil in the browser with three designs open. This is our own build with our mods in it, not an untouched download. One mod shows: the “PNG 1x · 2x · 3x + SVG” export button.",
+          credit: {
+            text: "Designs made by us for an invented museum. Art: Katsushika Hokusai, Rain Below the Mountain, early 1830s, The Cleveland Museum of Art, Bequest of James Parmelee, 1940.1002, CC0.",
+            license: "https://creativecommons.org/publicdomain/zero/1.0/",
+          },
+        },
+      ],
       review: {
         intro:
           "**OpenPencil suits small edits to a Figma design.** You can change a heading and save a separate copy in the same format. If a client needs to click through a whole checkout flow, you’ll need another tool.",
         good: [
           "**There’s no conversion step.** Use Save As to make a separate Figma file and leave the original alone.",
           "**You choose the AI.** Its makers say you can ask it to rename layers or check contrast. The desktop app can use your ChatGPT plan, and most other services need a key that you pay for as you go.",
-          "**Someone can join without signing up.** Send a link and you both edit the file, according to its makers. Anyone with the link can edit, and it only opens while someone who has the file is online. The edition in our Store leaves this out.",
+          "**Someone can join without signing up.** Send a link and you both edit the file, according to its makers. Anyone with the link can edit, and it only opens while someone who has the file is online. The Agent-Native version leaves this out.",
         ],
         bad: [
           "**Clients can’t click through a flow.** Screens can’t be linked into a prototype yet. If you present flows, that decides it.",

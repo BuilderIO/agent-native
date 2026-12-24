@@ -42,13 +42,12 @@ export const marktext: AppGuide = {
       caption: "MarkText on Linux in Nord, one of its dark themes.",
     },
     {
-      src: "/store-preview/guides/marktext/focus-marktext.webp",
-      alt: "MarkText with one line bright and the rest of the page dimmed",
+      src: "/store-preview/guides/marktext/equations-marktext.webp",
+      alt: "MarkText showing two equations in a chapter about how far light can travel",
       caption:
-        "MarkText’s focus mode fades everything but the paragraph you’re on.",
-      source: "https://github.com/marktext/marktext",
-      width: 1007,
-      height: 444,
+        "MarkText 0.24.0 on Linux shows both equations in our sample chapter.",
+      width: 2880,
+      height: 1800,
     },
   ],
   originalLead: "/store-preview/guides/typora/plan-typora.webp",
@@ -179,10 +178,10 @@ export const marktext: AppGuide = {
       "We used MarkText 0.24.0 on Linux (Debian 13) in December 2026. A Mac’s command-line check rejected the download, so we didn’t open MarkText there. It may look or behave a little differently there.",
     ],
     [
-      "On Linux we wrote and changed sample notes, tried colored code, equations and a flowchart, made a table, pasted a picture, searched a folder and saved a web page. We also opened public files from open-source projects, added two words to each title, saved them and used a command-line tool to compare every line. We’re checking the files again because our earlier checks left out problems that appeared in Typora too. We have no results of our own for PDFs or Word documents, and we didn’t drag table rows. What we say about PDFs comes from MarkText’s guide. The spelling check marked neither of our two misspellings, and we couldn’t find out why, so try it on your own computer before you rely on it.",
+      "On Linux we wrote and changed sample notes, tried colored code, equations and a flowchart, made a table, pasted a picture, searched a folder and saved a web page. We also opened 20 public files from open-source projects, added two words to each title, saved them and used a command-line tool to compare every line. We edited 20 files but count 18. Two are Chinese and Arabic translations of another one, an introduction to Vue. One of the 18 is only a short footnote sample. A file passed if it looked right in MarkText and the saved copy opened in Typora with our edit in place and no new problems. We also opened each original in Typora, changed its first heading, saved it and opened it again. We counted visible faults such as missing or wrong text, tables, links and code, even when Typora shows the same ones. We didn’t count things like differences in fonts, colors or spacing, pictures that weren’t supplied with the file or couldn’t load online, picture settings such as {width=200px}, or website-specific marks such as ::: boxes, which GitHub also shows as plain text. AI models judged our screenshots. We settled how to treat those pictures, settings and marks after the first round, then had other AI models judge the affected file again in MarkText and Typora, without seeing the earlier results. For the copy saved by MarkText and opened again in Typora, we counted only what had changed. We have no results of our own for PDFs or Word documents, and we didn’t drag table rows. What we say about PDFs comes from MarkText’s guide. The spelling check marked neither of our two misspellings, and we couldn’t find out why, so try it on your own computer before you rely on it.",
     ],
     [
-      "We saw the missing table text ourselves, twice. What we say about unsaved edits lost in earlier versions comes from its users and its developers. The rest comes from MarkText’s guides, its code, its public bug reports and what people wrote on Hacker News. The focus mode picture is its maker’s and shows an older version. We reopened the saved copies in Typora 1.14.18 on a Mac in December 2026. In Typora’s free trial, we tried four small files with extra cells in a table. Typing in the table and saving removed those cells. Editing a paragraph below it left them alone.",
+      "We saw the missing table text ourselves, twice. What we say about unsaved edits lost in earlier versions comes from its users and its developers. The rest comes from MarkText’s guides, its code, its public bug reports and what people wrote on Hacker News. We reopened the saved copies in Typora 1.14.18 on a Mac in December 2026. In Typora’s free trial, we tried four small files with extra cells in a table. Typing in the table and saving removed those cells. Editing a paragraph below it left them alone.",
     ],
     [
       "The report about the coast is made up, and so is its picture. The exhibition is a sample plan. The prints are real works by Katsushika Hokusai, from ",

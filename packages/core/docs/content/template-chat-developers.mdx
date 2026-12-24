@@ -178,14 +178,6 @@ adding a route file is enough to mount it.
       note: "/observability: agent traces, cost, evals, and feedback",
     },
     {
-      path: "app/routes/extensions._index.tsx",
-      note: "/extensions: redirects to /settings/extensions, which only exists once Extensions are switched on",
-    },
-    {
-      path: "app/routes/extensions.$id.tsx",
-      note: "/extensions/:id (and /extensions/:id/:slug): runs one saved extension",
-    },
-    {
       path: "app/components/chat/ChatRouteContent.tsx",
       note: "the full-page chat surface. Edit the empty state, composer, and message slots here",
     },
@@ -208,14 +200,6 @@ a direct table browser and editor over the app's SQL database. See
 `ObservabilityDashboard` every template gets. It shows traces, cost, evals, and
 feedback for every agent run, computed from data already in your own database.
 See [Agent Observability](/docs/observability).
-
-**Extensions** are sandboxed Alpine.js mini-apps. Chat mounts the routes that
-view and run them (`/extensions/:id`) and redirects `/extensions` to
-`/settings/extensions`. Chat leaves Extensions off in two places. The Settings
-page only appears when `app/routes/settings.tsx` passes `extensionTools: true`
-to `useAgentSettingsTabs()`. The agent can only create extensions once
-`frameworkTools.extensions` is turned on in `server/plugins/agent-chat.ts`. See
-[Extensions](/docs/extensions) for what they can and cannot do.
 
 ## Customizing it {#customizing}
 
@@ -655,5 +639,4 @@ milk and eggs". Both notes are in the list.
 - [**Native Chat UI**](/docs/native-chat-ui): chat surface primitives and runtime options
 - [**Database**](/docs/server-database): connecting PostgreSQL and the framework data model
 - [**Agent Observability**](/docs/observability): what the dashboard tracks and how
-- [**Extensions**](/docs/extensions): building mini-apps inside a template
 - [**Authentication**](/docs/authentication): sessions, organizations, and protected routes

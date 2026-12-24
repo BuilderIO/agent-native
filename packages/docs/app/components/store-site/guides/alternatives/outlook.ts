@@ -4,7 +4,7 @@ export const outlookAlternatives: AlternativesGuide = {
   slug: "outlook",
   lead: "MailCraft brings back the folders, reading pane and ribbon of classic Outlook. **Can you use it for your work mail and your old Outlook archives?**",
   overview:
-    "**For your own mail, download MailCraft’s desktop app.** It imports .pst files and connects to Microsoft 365 work accounts. The Store edition opens a sample inbox and can’t do either. Keep Outlook if you depend on Quick Steps or your employer won’t approve another mail app.",
+    "**For your own mail, download MailCraft’s desktop app.** It imports .pst files and connects to Microsoft 365 work accounts. The Agent-Native version opens a sample inbox and can’t do either. Keep Outlook if you depend on Quick Steps or your employer won’t approve another mail app.",
   original: {
     intro:
       "Outlook is Microsoft’s mail and calendar app, with contacts and tasks in the same place.",
@@ -13,7 +13,7 @@ export const outlookAlternatives: AlternativesGuide = {
         src: "/store-preview/interfaces/notesui-outlook.webp",
         alt: "Microsoft Outlook’s Message List settings with Focused and Other selected",
         caption:
-          "Microsoft Outlook’s Message List settings show where to split incoming mail into Focused and Other. Picture by Microsoft.",
+          "Microsoft Outlook’s Message List settings show where to split incoming mail into Focused and Other.",
         source:
           "https://support.microsoft.com/en-us/outlook/media/email-settings-focused-updated.png",
         width: 1800,
@@ -44,10 +44,10 @@ export const outlookAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Can I try MailCraft without giving it access to Outlook?",
-          a: "Yes. The Store opens a sample mailbox. You can explore the folders and reading pane there without connecting your account.",
+          a: "Yes. The Agent-Native version opens a sample mailbox. You can explore the folders and reading pane there without connecting your account.",
           sources: [
             [
-              "MailCraft in the Store",
+              "MailCraft in Apps & Mods",
               "https://www.agent-native.com/apps/store/mailcraft/",
             ],
           ],
@@ -68,13 +68,12 @@ export const outlookAlternatives: AlternativesGuide = {
   apps: {
     mailcraft: {
       intro:
-        "MailCraft is a free, open-source mail and calendar app for Windows, Mac and Linux. You can explore its classic Outlook layout in the Store. To connect your own mailbox, download the desktop app from MailCraft.",
+        "MailCraft is a free, open-source mail and calendar app for Windows, Mac and Linux. You can explore its classic Outlook layout in Apps & Mods. To connect your own mailbox, download the desktop app from MailCraft.",
       slides: [
         {
           src: "/store-preview/guides/outlook-alternatives/mailcraft-inbox.webp",
           alt: "MailCraft’s sample inbox with the ribbon across the top, folders on the left and a message open on the right",
-          caption:
-            "MailCraft’s sample inbox with the full ribbon open. Picture from MailCraft’s makers.",
+          caption: "MailCraft’s sample inbox with the full ribbon open.",
           source: "https://github.com/UCSLabs/mailcraft",
         },
         {
@@ -87,8 +86,7 @@ export const outlookAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/outlook-alternatives/mailcraft-calendar-week.webp",
           alt: "A week of invented meetings in MailCraft’s calendar",
-          caption:
-            "A week in MailCraft’s sample calendar. Picture from MailCraft’s makers.",
+          caption: "A week in MailCraft’s sample calendar.",
           source: "https://github.com/UCSLabs/mailcraft",
         },
       ],

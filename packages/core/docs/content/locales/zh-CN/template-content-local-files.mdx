@@ -120,8 +120,7 @@ npx @agent-native/core@latest content .
           }
         }
       ],
-      "components": "components",
-      "extensions": "extensions"
+      "components": "components"
     }
   }
 }
@@ -135,7 +134,7 @@ npx @agent-native/core@latest content .
 
 </Callout>
 
-请删除 `mode: "local-files"` 和 `AGENT_NATIVE_MODE=local-files`，保留 roots 并添加 `source`。frontmatter ID 能在重命名和移动时保持页面身份。本地组件和扩展仍通过受信任的本地桥接加载。
+请删除 `mode: "local-files"` 和 `AGENT_NATIVE_MODE=local-files`，保留 roots 并添加 `source`。frontmatter ID 能在重命名和移动时保持页面身份。本地组件保留在配置的 `components/` 文件夹中，仅通过受信任的本地桥接加载。
 
 完成首次连接和同步后，请确认：
 

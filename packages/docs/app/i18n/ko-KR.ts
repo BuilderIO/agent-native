@@ -132,7 +132,7 @@ const koKR = {
       "다운로드한 DMG를 열고 Agent-Native를 응용 프로그램 폴더로 드래그한 다음 실행하세요. 설정을 건너뛰려면 Set up later와 Start without an agent를 차례로 선택하세요.",
     open: "FigCraft 열기",
     openBody:
-      "App Store에서 FigCraft를 찾아 Get을 선택하세요. My Apps에서 열고 새 파일에 사각형을 그리세요.",
+      "앱 및 모드(이전 버전에서는 Store)를 열고 FigCraft를 찾아 Get을 선택하세요. My Apps에서 열고 새 파일에 사각형을 그리세요.",
     save: "저장 후 다시 열기",
     saveBody:
       "⌘S를 누르고 폴더를 선택한 다음 저장하세요. 취소했다면 ⌘S를 다시 누르세요. 파일을 닫고 File → Open으로 그림을 확인하세요.",
@@ -159,7 +159,7 @@ const koKR = {
         "모드는 앱에 기능을 더하거나 앱의 모습을 바꿉니다. 아래에서 모드를 받거나, 원하는 것을 AI 에이전트에게 말해 보세요.",
       all: "전체",
       title: "모드는 앱의 디자인과 작동 방식을 바꿉니다",
-      body: "다른 사람이 만든 모드를 추가하거나, 원하는 변경 사항을 설명해 에이전트에게 맡기세요. 모드는 언제든지 제거할 수 있고, 내가 만든 모드를 공유해 다른 사람이 쓰게 할 수도 있습니다. 모드는 스토어에 있는 여러 무료 오픈소스 앱에서 사용할 수 있습니다.",
+      body: "다른 사람이 만든 모드를 추가하거나, 원하는 변경 사항을 설명해 에이전트에게 맡기세요. 모드는 언제든지 제거할 수 있고, 내가 만든 모드를 공유해 다른 사람이 쓰게 할 수도 있습니다. 모드는 앱 및 모드에 있는 여러 무료 오픈소스 앱에서 사용할 수 있습니다.",
       developers:
         "개발자에게는 앱 소스 코드 수정 사항을 위한 패키지 관리자와 비슷합니다.",
       guide: "모드 작동 방식",
@@ -200,7 +200,7 @@ const koKR = {
         task: "단락의 일부 강조하기",
         workflow:
           "텍스트 상자를 두 번 클릭하고 표시할 단어만 선택합니다. Highlight 아래에서 색상을 선택합니다. 마감일이 변경되면 문장을 제자리에서 편집합니다. 강조 부분 안을 클릭하면 단락의 나머지를 움직이지 않고 색상을 변경할 수 있습니다.",
-        alt: "손글씨 단락 하나 안에서 노란색으로 강조된 금요일 정오.",
+        alt: "등대 사진 세 장 아래의 메모에서 before Friday 14 May 부분이 노란색으로 강조되어 있습니다.",
         link: "단어 수준 강조를 원한 Excalidraw 사용자의 글",
       },
       "excalidraw-paste-table": {
@@ -209,14 +209,14 @@ const koKR = {
           "열 제목을 포함해 범위를 복사하고 캔버스에 붙여넣은 뒤 Table을 선택합니다. 셀을 두 번 클릭하고 Enter를 눌러 텍스트를 편집합니다. 계획이 변경되어도 전체 그리드를 이동할 수 있고 나중에 마일스톤 하나를 계속 업데이트할 수 있습니다.",
         detailAlt:
           "Excalidraw 캔버스에 붙여넣은 5월 릴리스 계획표에 업무 분야, 담당자, 주요 일정, 진행 상태가 나열되어 있습니다.",
-        alt: "Text와 Table 선택지가 분리되어 프로젝트 일정이 미리 보이는 붙여넣기 대화상자.",
+        alt: "등대 세 곳의 사진 옆에 6일간의 여행 예산이 표로 붙여넣어져 있습니다.",
         link: "편집 가능한 표를 요청한 Excalidraw 커뮤니티의 요청",
       },
       "figcraft-compare-gaps": {
         task: "카드 사이 간격 측정하기",
         workflow:
-          "형제 레이어 줄이나 그 둘레 프레임을 선택하고 View → Compare gaps를 선택합니다. 인접한 카드 사이 거리를 읽습니다. 가운데 간격은 20픽셀이고 나머지는 16픽셀이어서 이 줄의 리듬이 어디서 깨지는지 정확히 알 수 있습니다.",
-        alt: "간격이 16픽셀과 20픽셀과 16픽셀인 대시보드 카드 네 장과 빨간색으로 표시된 가운데 거리.",
+          "형제 레이어 줄이나 그 둘레 프레임을 선택하고 View → Compare gaps를 선택합니다. 인접한 카드 사이 거리를 읽습니다. 마지막 간격은 36픽셀이고 나머지는 24픽셀이어서 이 줄의 리듬이 어디서 깨지는지 정확히 알 수 있습니다.",
+        alt: "간격이 24픽셀, 24픽셀, 36픽셀인 상품 카드 네 장과 빨간색으로 표시된 마지막 거리.",
       },
       "figcraft-merge-shades": {
         task: "비슷한 색상 통합하기",
@@ -225,20 +225,27 @@ const koKR = {
         alt: "Merge shades 패널에 비슷한 회색과 보라색과 녹색 견본 그룹이 보이는 금융 대시보드.",
         link: "비슷한 색상을 다루는 방법에 대해 이야기하는 Figma 디자이너",
       },
-      "figcraft-simulate-colorblindness": {
-        task: "차트 선을 여전히 구분할 수 있는지 확인하기",
+      "figcraft-explode-layers": {
+        task: "뒤에 가려진 레이어 선택하기",
         workflow:
-          "View → Color vision을 열고 Deuteranopia를 선택합니다. 범례에서 두 선이 교차하는 지점까지 각 선을 따라갑니다. 추적을 놓치면 대시 스타일이나 직접 라벨을 시도합니다. 원래 팔레트를 확인하려면 Normal로 돌아갑니다.",
-        alt: "Color vision 메뉴가 열린 Deuteranopia 미리보기 아래의 교통 차트.",
+          "현재 프레임을 기울이고 레이어 사이를 벌리세요. 틈으로 보이는 레이어를 선택하세요. 문서는 그대로 유지됩니다.",
+        beforeAlt: "평면으로 본 프레임 안에 레이어가 겹쳐 있습니다.",
+        alt: "같은 프레임이 3D로 기울어져 레이어 사이에 틈이 보입니다.",
+      },
+      "figcraft-simulate-colorblindness": {
+        task: "차트 색상을 여전히 구분할 수 있는지 확인하기",
+        workflow:
+          "View → Color vision을 열고 Deuteranopia를 선택합니다. 왼쪽 막대와 오른쪽 막대를 비교합니다. 너무 비슷해 보이면 무늬나 직접 라벨을 추가합니다. 원래 팔레트를 확인하려면 Normal로 돌아갑니다.",
+        alt: "Deuteranopia 미리보기에서 초록색 막대가 회색으로 보이는 일일 매출 차트.",
         beforeAlt:
-          "일반 모드에서 빨간색과 초록색 선이 보이는 원래 트래픽 차트.",
+          "Normal 모드의 원래 일일 매출 차트. 앞쪽은 회색 막대, 뒤쪽은 초록색 막대입니다.",
         link: "Figma 디자이너가 사용하는 색각 도구",
       },
       "figcraft-stress-test-text": {
         task: "번역 전에 버튼 라벨 테스트하기",
         workflow:
-          "프레임을 선택하고 Text → Stress test text를 선택합니다. 약 35% 더 긴 임시 복사본이 원본 옆에 나타납니다. 두 결제 버튼을 비교하고 잘린 글자나 두 번째 줄이 있는지 살펴본 뒤 여유 공간을 결정합니다.",
-        alt: "더 길고 악센트가 있는 버전 옆에 버튼 텍스트가 맞지 않는 계획 카드.",
+          "프레임을 선택하고 Text → Stress test text를 선택합니다. 약 35% 더 긴 임시 복사본이 원본 옆에 나타납니다. 두 주문 버튼을 비교하고 잘린 글자나 두 번째 줄이 있는지 살펴본 뒤 여유 공간을 결정합니다.",
+        alt: "커피 주문 화면과 제목과 버튼 텍스트가 더 이상 맞지 않는 더 긴 악센트 버전.",
         link: "언어별 레이아웃을 확인하는 방법을 이야기하는 디자인 팀",
       },
       "ghostty-toggle-tabs": {
@@ -301,7 +308,7 @@ const koKR = {
         workflow:
           "Download를 열고 Print handouts를 선택합니다. 각 A4 페이지에 슬라이드 썸네일 세 장과 슬라이드당 줄 여덟 개가 짝을 이룹니다. 먼저 PDF로 저장해 작은 차트 라벨을 확인한 뒤 방에 배포할 인쇄본을 만듭니다. 짧은 마지막 페이지도 같은 필기 공간을 유지합니다.",
         detailAlt:
-          "Open Slide에서 Product Launch Brief 슬라이드 위로 내보내기 메뉴가 열리고 Print handouts 항목이 강조되어 있습니다.",
+          "Open Slide에서 Papercut Zine Fest 2027 슬라이드 위로 내보내기 메뉴가 열리고 Print handouts 항목이 강조되어 있습니다.",
         alt: "왼쪽에 슬라이드 썸네일과 오른쪽에 필기 공간이 있는 배포 자료 페이지 두 장.",
         link: "필기 공간을 남기는 방법에 대해 이야기하는 PowerPoint 사용자",
       },
@@ -326,14 +333,15 @@ const koKR = {
         task: "복잡하게 얽힌 순서도 정리하기",
         workflow:
           "도형과 화살표를 선택한 다음 도형을 마우스 오른쪽 버튼으로 클릭하고 Tidy diagram을 선택하세요. 화살표 연결을 유지하면서 두 갈래가 나란히 정렬됩니다. 잠긴 도형은 그대로 있습니다. 실행 취소로 원래 배치를 복원할 수 있습니다.",
-        beforeAlt: "두 갈래의 높이가 다르고 Worker가 왼쪽으로 치우쳐 있습니다.",
-        alt: "Request 아래에 Cache와 Auth가 나란히 있고 두 경로 모두 Queue를 거쳐 Worker로 이어집니다. 잠긴 상자는 오른쪽에 그대로 있습니다.",
+        beforeAlt:
+          "사진 업로드 다이어그램에서 상자를 잇는 화살표가 서로 교차하고 일부는 다른 상자 뒤로 지나갑니다.",
+        alt: "같은 다이어그램이 네 줄로 정리되어 있고 화살표가 교차하지 않고 위에서 아래로 이어집니다.",
       },
       "svgedit-merge-shades": {
         task: "SVG에서 거의 같은 채우기 색상 통합하기",
         workflow:
           "SVG-Edit 메뉴에서 Merge shades를 선택하세요. 미리 보기에서 따로 유지하려는 단색 채우기의 체크를 해제하세요. Merge를 눌러 선택한 그룹을 적용하거나 Esc로 취소하세요. 실행 취소 한 번으로 모든 색상이 복원됩니다.",
-        alt: "SVG-Edit의 Merge shades 대화 상자에 비슷한 파란색이 묶여 있습니다.",
+        alt: "SVG-Edit의 Merge shades 대화 상자에 May Milton 포스터의 비슷한 색이 묶여 있습니다.",
       },
       "squoosh-limit-size": {
         task: "200 KB 제한에 맞게 JPEG 압축하기",
@@ -495,6 +503,7 @@ const koKR = {
       "notecraft-find-broken-links": "깨진 링크 찾기",
       "mailcraft-split-inbox": "받은편지함 나누기",
       "mailcraft-check-audience": "수신자 확인",
+      "figcraft-explode-layers": "레이어 펼치기",
       "vectorcraft-compare-gaps": "간격 비교",
       "vectorcraft-flag-fractional-edges": "소수 픽셀 가장자리 표시",
       "lightcraft-focus-peaking": "초점 피킹",
@@ -613,6 +622,8 @@ const koKR = {
         "받은편지함에서 메일링 리스트와 자동 알림을 직접 대화와 분리합니다.",
       "mailcraft-check-audience":
         "전체 회신 시 이전 답장 이후 추가된 수신자를 외부 및 유사 주소 검사와 함께 강조 표시합니다.",
+      "figcraft-explode-layers":
+        "프레임을 3D로 기울이고 레이어 사이를 벌려 아래에 무엇이 있는지 확인하세요.",
       "vectorcraft-compare-gaps":
         "선택한 도형의 한 줄에서 간격이 고르지 않은 한 곳을 캔버스에 바로 표시합니다.",
       "vectorcraft-flag-fractional-edges":
@@ -700,8 +711,6 @@ const koKR = {
         "{{app}}을(를) 무료로 다운로드하고 Agent-Native로 맞춤 설정하세요.",
       get: "Agent-Native에서 받기",
       selectMod: "{{app}} 페이지의 모드에서 {{name}}을 선택하세요.",
-      narrationExample:
-        "확대 이미지는 예시 자막과 모의 오디오로 Narration 패널만 따로 보여 줍니다.",
       before: "변경 전",
       after: "변경 후",
       figcraft:
@@ -713,7 +722,7 @@ const koKR = {
       toolbarDiscussion: "Figma 사용자가 상단 도구 모음을 요청한 이유",
       host: "{{app}}용 모드",
     },
-    storeName: "스토어",
+    storeName: "앱 및 모드",
     discover: "둘러보기",
     openInApp: "앱에서 열기",
     openInAgentNative: "Agent-Native에서 열기",
@@ -3111,12 +3120,12 @@ const koKR = {
     getVia: "Agent-Native로 받기",
     standard: "기본 버전을 원하시나요?",
     downloadFrom: "{{host}}에서 다운로드",
-    openListing: "{{app}} 스토어 페이지 열기",
+    openListing: "{{app}} 페이지 열기",
     backHere: "그런 다음 여기로 돌아오세요.",
     chooseInstaller: "설치 프로그램 선택",
     openInstaller: "Agent-Native 설치",
     continueApp: "{{app}} 앱으로 계속하기",
-    returnHere: "스토어의 {{app}} 페이지에서 받기를 선택해 설치하세요.",
+    returnHere: "{{app}} 페이지에서 받기를 선택해 설치하세요.",
     openApp: "Agent-Native에서 {{app}} 열기",
     otherDownloads: "기타 다운로드",
     chooseMac:
@@ -3133,7 +3142,7 @@ const koKR = {
     emailLimit: "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.",
     emailAddress: "이메일 주소",
     afterInstall: "설치 후",
-    findApp: "스토어에서 {{app}} 찾기",
+    findApp: "앱 및 모드에서 {{app}} 찾기",
     notAvailable: "사용 불가",
     cached: "저장된 버전 {{version}}을 표시합니다.",
     getNotified: "알림 받기",
@@ -3649,7 +3658,7 @@ const koKR = {
     workspaceGovernance: "Workspace 거버넌스",
     recurringJobs: "반복 작업",
     automations: "자동화",
-    extensions: "확장",
+    modYourApp: "내 앱에 모드 만들기",
     dataPrograms: "데이터 프로그램",
     multiAppWorkspaces: "멀티 앱 Workspaces",
     onboardingApiKeys: "온보딩 및 API 키",
@@ -3766,7 +3775,7 @@ const koKR = {
     intro:
       "무료 오픈 소스 앱을 설치하고, 나만의 AI 에이전트나 커뮤니티 모드로 바꿔 보세요.",
     explore: "앱 둘러보기",
-    heroVideo: "스토어와 에이전트 채팅을 나란히 연 Agent-Native Desktop",
+    heroVideo: "앱 및 모드와 에이전트 채팅을 나란히 연 Agent-Native Desktop",
     frictionTitle: "내 스타일로 바꾸고 최신 상태로 유지하세요.",
     frictionBody:
       "AI 에이전트가 코드를 수정할 수는 있어도, 설정과 빌드와 업데이트는 여전히 내 몫입니다.",
@@ -3784,7 +3793,7 @@ const koKR = {
     pick: "고르기",
     prompt: "요청하기",
     use: "사용하기",
-    appsTitle: "마음껏 맞춤 설정할 수 있는 무료 앱으로 가득한 스토어.",
+    appsTitle: "마음껏 맞춤 설정할 수 있는 무료 앱.",
     appsBody:
       "디자인을 스케치하고, 사진을 편집하고, 코드를 작성하거나 웹을 탐색하세요.",
     subscriptionTitle: "기존 구독을 그대로 사용하세요",

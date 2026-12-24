@@ -109,10 +109,10 @@ export const cursorAlternatives: AlternativesGuide = {
   apps: {
     "code-server": {
       intro:
-        "**VS Code (OSS) shares Cursor’s VS Code roots.** In the Store edition, mods let you change the layout or move your tabs to the side.",
+        "**VS Code (OSS) shares Cursor’s VS Code roots.** In the Agent-Native version, mods let you change the layout or move your tabs to the side.",
       review: {
         intro:
-          "**The layout will feel familiar if you use Cursor.** The Store edition runs code-server on your computer and opens inside Agent-Native. You can also host code-server yourself to work from another device.",
+          "**The layout will feel familiar if you use Cursor.** The version in Apps & Mods runs code-server on your computer and opens inside Agent-Native. You can also host code-server yourself to work from another device.",
         good: [
           "**The extension catalog is familiar.** Cursor and code-server both use Open VSX. Look up your favorites there before you move.",
           "**You can bring your own AI account for suggestions.** The free Twinny extension accepts keys from Mistral, DeepSeek and OpenRouter. Those providers may charge for use.",
@@ -145,11 +145,11 @@ export const cursorAlternatives: AlternativesGuide = {
         ],
         questions: [
           {
-            q: "Does the Store edition include Copilot?",
+            q: "Does the Agent-Native version include Copilot?",
             a: "We couldn’t confirm whether the version Get installs includes Copilot. Check before switching if you rely on it.",
             sources: [
               [
-                "The Store edition",
+                "The Agent-Native version",
                 "https://www.agent-native.com/apps/store/code-server/",
               ],
             ],
@@ -176,7 +176,7 @@ export const cursorAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I open the editor in its own desktop window?",
-            a: "The Store edition of VS Code (OSS) opens inside Agent-Native. VSCodium opens in its own window. Both are built from VS Code’s open core.",
+            a: "The version of VS Code (OSS) in Apps & Mods opens inside Agent-Native. VSCodium opens in its own window. Both are built from VS Code’s open core.",
             sources: [["VSCodium", "https://vscodium.com/"]],
           },
         ],

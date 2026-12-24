@@ -18,7 +18,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/ableton-live/ableton-live-main.webp",
         alt: "Session View in Ableton Live 12, with a grid of colored clips above a chain of devices",
         caption:
-          "Session View in Ableton Live 12.4. This is Ableton’s own picture. Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.",
+          "Session View in Ableton Live 12.4. Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.",
         source: "https://www.ableton.com/en/press/",
       },
     ],
@@ -87,11 +87,11 @@ export const abletonLiveAlternatives: AlternativesGuide = {
   apps: {
     opendaw: {
       intro:
-        "openDAW puts a timeline, mixer and instruments in a browser tab. **You can launch a group of clips together.** For microphone or MIDI keyboard input, use the website. The Store edition blocks both.",
+        "openDAW puts a timeline, mixer and instruments in a browser tab. **You can launch a group of clips together.** For microphone or MIDI keyboard input, use the website. The Agent-Native version blocks both.",
       unique:
-        "**Two people can work on the same song.** The openDAW manual describes live rooms on the website. The Store edition keeps projects on your computer and leaves out live rooms.",
+        "**Two people can work on the same song.** The openDAW manual describes live rooms on the website. The Agent-Native version keeps projects on your computer and leaves out live rooms.",
       good: "openDAW gives you a proper timeline, a mixer, a generous set of instruments and effects, loop launching and automation that reaches even the tempo. You can **save a finished mix as audio**.",
-      bad: "**openDAW uses WebCLAP plug-ins instead of VSTs.** Export any part that depends on a VST synth as audio before you move it. The Store edition can’t use a microphone or a MIDI keyboard.",
+      bad: "**openDAW uses WebCLAP plug-ins instead of VSTs.** Export any part that depends on a VST synth as audio before you move it. The Agent-Native version can’t use a microphone or a MIDI keyboard.",
       slides: [],
       review: {
         intro:
@@ -103,7 +103,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**The two editions save songs separately.** Export a project bundle (.odb) before you switch.",
-          "**Use the website to record.** The Store edition blocks microphones and MIDI keyboards. It also leaves out live rooms.",
+          "**Use the website to record.** The Agent-Native version blocks microphones and MIDI keyboards. It also leaves out live rooms.",
           "**Your VST synths stay in Live.** openDAW uses WebCLAP plug-ins for browsers. Save an audio copy of any part whose sound you want to keep.",
         ],
         quotes: [

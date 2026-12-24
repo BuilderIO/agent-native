@@ -67,6 +67,7 @@ function setup(t, runnable = false) {
     USERPROFILE: home,
     T3CODE_HOME: join(home, ".agent-native-desktop"),
     AGENT_NATIVE_APPS_DIR: "",
+    AGENT_NATIVE_MODS_CATALOG: resolve("../docs/public/mods/index.json"),
     GIT_ALLOW_PROTOCOL: "file",
     GIT_CONFIG_GLOBAL: "/dev/null",
     GIT_CONFIG_COUNT: "1",
@@ -276,7 +277,10 @@ syncBuiltinESMExports();
     const result = spawnSync(
       process.execPath,
       ["--import", hook, cli, ...verify],
-      { cwd: repo, env },
+      {
+        cwd: repo,
+        env,
+      },
     );
     assert.equal(result.signal, "SIGKILL");
     assert.equal(git(repo, "rev-parse", first.branch), first.commit);
@@ -2170,7 +2174,7 @@ test("skills setup distinguishes cancellation, exclusions and completed installs
   assert.deepEqual(call(install, 1).missing, ["an-mod-publish"]);
 });
 
-test("app and mod command checks its bundled target, installs, runs and reopens the same branch", (t) => {
+test("app and mod command installs, runs and reopens the same branch while the catalog moves", (t) => {
   const { home, env, mod, base } = setup(t, true);
   const dir = mod("custom");
   const patch = readFileSync(join(dir, "changes.patch"), "utf8");
@@ -2215,7 +2219,7 @@ test("app and mod command checks its bundled target, installs, runs and reopens 
       {
         env: {
           ...env,
-          AGENT_NATIVE_MODS_CATALOG: "missing.json",
+          AGENT_NATIVE_MODS_CATALOG: join(catalog, "index.json"),
           npm_config_offline: "true",
         },
         cwd: home,
@@ -2236,7 +2240,67 @@ test("app and mod command checks its bundled target, installs, runs and reopens 
     readFileSync(join(first.root, "item.txt"), "utf8"),
     "original\n",
   );
-  assert.equal(run("fixture").commit, first.commit);
+  const repeat = run("fixture");
+  assert.equal(repeat.commit, first.commit);
+  assert.equal(repeat.next, undefined);
+
+  // The Store moves to a new version while the reviewed one is installed.
+  const newer = patch.replace("+custom", "+newer custom");
+  const text = JSON.stringify({ ...JSON.parse(manifest), version: 2 });
+  for (const content of [newer, text])
+    writeFileSync(join(objects, hash(content)), content);
+  const publish = (source, target = {}) =>
+    writeFileSync(
+      join(catalog, "index.json"),
+      JSON.stringify({
+        schemaVersion: 1,
+        repository: "BuilderIO/agent-native",
+        apps: [
+          { ...app, ...target },
+          { ...app, id: "other" },
+        ],
+        mods: [{ ...item, source }],
+      }),
+    );
+  publish({
+    ...item.source,
+    version: 2,
+    patch: hash(newer),
+    identity: hash(newer),
+    manifest: hash(text),
+  });
+  const kept = run("fixture");
+  assert.equal(kept.commit, first.commit);
+  assert.match(kept.next, /Your installed version stays/);
+  const root = ["--repo", first.root, "--json"];
+  execFileSync(
+    process.execPath,
+    [join(src, "cli.ts"), "remove", "custom", ...root],
+    {
+      env,
+      cwd: home,
+    },
+  );
+  const upgraded = run("fixture");
+  assert.equal(
+    readFileSync(join(upgraded.cwd, "item.txt"), "utf8"),
+    "newer custom\n",
+  );
+  // Reverting the listing leaves the installed version alone too.
+  publish(item.source);
+  assert.equal(run("fixture").commit, upgraded.commit);
+  execFileSync(
+    process.execPath,
+    [join(src, "cli.ts"), "remove", "custom", ...root],
+    {
+      env,
+      cwd: home,
+    },
+  );
+  assert.equal(
+    readFileSync(join(run("fixture").cwd, "item.txt"), "utf8"),
+    "custom\n",
+  );
 
   const clone = join(home, "my clone");
   git(home, "clone", "-q", join(home, "fixture.git"), clone);
@@ -2653,17 +2717,26 @@ test("one-command source plans require each listing's own pinned app revision", 
       const result = spawnSync(
         process.execPath,
         [join(src, "cli.ts"), id, "custom", "--plan", "--json"],
-        { env, cwd: home, encoding: "utf8" },
+        {
+          env: {
+            ...env,
+            AGENT_NATIVE_MODS_CATALOG: join(catalog, "index.json"),
+          },
+          cwd: home,
+          encoding: "utf8",
+        },
       );
       return JSON.parse(result.stdout);
     };
     assert.equal(plan().repo, app.repo);
     row.source.base = "0".repeat(40);
     assert.match(plan().error, /matching app release/);
+    app.base = row.source.base;
+    assert.match(plan().error, /npx an-mod@latest vscode custom/);
   }
 });
 
-test("bundled VS Code and FigCraft mods plan offline against their pinned sources", (t) => {
+void test("bundled Excalidraw, VS Code and FigCraft mods plan offline against their pinned sources", (t) => {
   const { home, call } = setup(t);
   const data = catalogData(
     JSON.parse(readFileSync("../docs/public/mods/index.json", "utf8")),
@@ -2671,9 +2744,11 @@ test("bundled VS Code and FigCraft mods plan offline against their pinned source
   const objects = join(home, ".agent-native/mods/objects");
   mkdirSync(objects, { recursive: true });
   for (const [app, id, repo] of [
+    ["excalidraw", "excalidraw-run-diagram", "excalidraw/excalidraw"],
     ["vscode", "vscode-canvas", "microsoft/vscode"],
     ["vscode", "vscode-live-component", "microsoft/vscode"],
     ["figcraft", "figcraft-compare-gaps", "storytold/figcraft"],
+    ["figcraft", "figcraft-explode-layers", "storytold/figcraft"],
   ]) {
     const { source } = listing(data, id);
     assert.ok(source);
@@ -2754,7 +2829,10 @@ test("detached commits keep saved mods visible and block unmodified launches and
   const output = execFileSync(
     process.execPath,
     [cli, "status", "--repo", root],
-    { env, encoding: "utf8" },
+    {
+      env,
+      encoding: "utf8",
+    },
   );
   assert.equal(output.trim(), report.brief);
   const open = ["open", "fixture", "--dir", parent, "--foreground"];

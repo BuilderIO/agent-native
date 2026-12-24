@@ -70,7 +70,7 @@ export const chatgpt: GuideData = {
         id: "ask-documents",
         name: "Ask about your documents",
         values: ["verified", "verified"],
-        note: "ChatGPT keeps reference files in a project. Open WebUI keeps them in a knowledge base. The score is for the full Open WebUI; the Agent-Native Store edition leaves document search out.",
+        note: "ChatGPT keeps reference files in a project. Open WebUI keeps them in a knowledge base. The score is for the full Open WebUI; the Agent-Native version leaves document search out.",
         sources: [
           "https://help.openai.com/en/articles/10169521-projects-in-chatgpt",
           "https://docs.openwebui.com/features/knowledge/knowledge-bases/",
@@ -133,7 +133,7 @@ export const chatgpt: GuideData = {
   feedback: [
     {
       name: "ChatGPT",
-      love: "People praise how much is in one place. One called it “just so far ahead” as an app for its code, search, voice, images and memory. Another built a working room booking system in four hours: “it felt like a breeze”. A third uploads research papers and asks for a quiz at the end.",
+      love: "Having a lot in one place. One person called it “just so far ahead” as an app for its code, search, voice, images and memory. Another built a working room booking system in four hours: “it felt like a breeze”. A third uploads research papers and asks for a quiz at the end.",
       miss: "Speed and order. One person describes a “1+ second delay from keypress to input” in the web version. Another says “The sidebar is jungle, and trying to find chats is tough”.",
       quotes: [
         {

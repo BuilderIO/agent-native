@@ -1134,6 +1134,22 @@
       }
     },
     {
+      "id": "figcraft-explode-layers",
+      "app": "figcraft",
+      "title": "Explode layers",
+      "summary": "Tilt a frame in 3D and pull its layers apart to see what’s underneath.",
+      "url": "https://www.agent-native.com/apps/mods/figcraft-explode-layers/",
+      "status": "source",
+      "source": {
+        "id": "figcraft-explode-layers",
+        "version": 1,
+        "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
+        "manifest": "7886fa84269c9bc9e3e99227925cf2e1278f5b83239b1bd8c685bc180f8f956c",
+        "patch": "28a9fc02977987de620f05797a257a0f22a578ea7870aee786e914304e35e27b",
+        "identity": "28a9fc02977987de620f05797a257a0f22a578ea7870aee786e914304e35e27b"
+      }
+    },
+    {
       "id": "figcraft-stress-test-text",
       "app": "figcraft",
       "title": "Stress test text",
@@ -1142,11 +1158,11 @@
       "status": "source",
       "source": {
         "id": "figcraft-stress-test-text",
-        "version": 1,
+        "version": 2,
         "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
-        "manifest": "e2314e2389359eae0e344faccb00e5b9d0bf569db5bdc0ced0a2cfb0455f015f",
-        "patch": "f7a944af80c71593183bb3c0cb5e3da8c72835785999649c1c64bcc5e0fee5f1",
-        "identity": "f7a944af80c71593183bb3c0cb5e3da8c72835785999649c1c64bcc5e0fee5f1"
+        "manifest": "5508f216d0f3101879e6d2286c78b8e30ef143cd96f4ab5e8afd79706424e43e",
+        "patch": "0365ba18cfa1b389e44bc5c5ec43990d5bff65444df005dc5da007ca99cff285",
+        "identity": "0365ba18cfa1b389e44bc5c5ec43990d5bff65444df005dc5da007ca99cff285"
       }
     },
     {
@@ -1432,7 +1448,7 @@
         "id": "openslide-loop-slides",
         "version": 1,
         "base": "94bd950352398dff9066ef6962dc7b26428fdf9b",
-        "manifest": "d933507864d067a383014ab34b447033f12e4035c439d43b7f9a71e4bc4d756d",
+        "manifest": "b7d671de7664da3c31cca5b174a7b2e632f92efd5f0b251c52a1249c69947c6b",
         "patch": "c297769eb7f963de5212afd6a68eed5effa9eae3bf1d96846c7f22f734baa08a",
         "identity": "c297769eb7f963de5212afd6a68eed5effa9eae3bf1d96846c7f22f734baa08a"
       }
@@ -1544,7 +1560,7 @@
         "id": "squoosh-choose-background",
         "version": 1,
         "base": "e8d35e0fb66eb16eff6fe8fc773eabcbb7128de3",
-        "manifest": "0f56d7a5caefb60550cc53801acc980a68487b1141b604204a93f35121f77f64",
+        "manifest": "f0b54a8fc896b2b679b2b2f377932c5d0f85ac6dc09c07474f6db0ea94a1062a",
         "patch": "dc25a35d688c68651c12cf1b139dca8868eb77a166c1e4fc45d28a8115b58e14",
         "identity": "dc25a35d688c68651c12cf1b139dca8868eb77a166c1e4fc45d28a8115b58e14"
       }
@@ -1896,7 +1912,7 @@
         "id": "excalidraw-select-branch",
         "version": 1,
         "base": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
-        "manifest": "98acbf26be8b246418de38819445d967cfc55d307f75229d63df8ce970fea55c",
+        "manifest": "6f1c6b291aab20f06be49173f2f0f11b38de28160f30f9f98bf7e6d811fb9930",
         "patch": "23f7e97c997ef4a885cc17f808b24201d0e01bb58a2300ad4004e630fbd2b3d1",
         "identity": "23f7e97c997ef4a885cc17f808b24201d0e01bb58a2300ad4004e630fbd2b3d1"
       }
@@ -1960,7 +1976,7 @@
         "id": "hyperframes-copy-chapters",
         "version": 1,
         "base": "929059f380980ee733dcf44edc1784ac25eabab1",
-        "manifest": "d76b5334451a4776425a0a36a7773196c2ed4bacb9a62e868d4a0d63cde0ff00",
+        "manifest": "7af9cb20331307f0d55c04c8191505c84b8dc7bca82293802e57a0ce35b1544b",
         "patch": "29f63aa668679f648bdb7e2c73f59e75b0121de3ea1241c76658be8469646b78",
         "identity": "29f63aa668679f648bdb7e2c73f59e75b0121de3ea1241c76658be8469646b78"
       }
@@ -2016,7 +2032,7 @@
         "id": "super-productivity-quick-capture",
         "version": 1,
         "base": "6b023e11b87c2e5087950ac203eea941e4d79ade",
-        "manifest": "933b26c839fbc1854a3c4b0960ca0a38eb7fa8dedbfea53b9d917ce3b11ece4d",
+        "manifest": "d49f3e058acad579082df955c4a6b522ce76325e799f912842708a08a76afcba",
         "patch": "8bedc0ce1074adf9db6072c6a30958265efbd24b3db55759dc279406ce7d0d44",
         "identity": "8bedc0ce1074adf9db6072c6a30958265efbd24b3db55759dc279406ce7d0d44"
       }
@@ -2120,7 +2136,7 @@
         "id": "univer-keep-latest",
         "version": 2,
         "base": "fbd23961232b6704a14c4ff91ab567f20d89023e",
-        "manifest": "033b240bf8dc9d9bc93dc18ee04b5c7aaf69a52094c101c2222c04bfd45ca2df",
+        "manifest": "c4ab68fce6c459807793aea025aa0001f2c406b97a871ec84f1f1370fdf0f465",
         "patch": "e72f01582dbdbbae6272a46dabf12a64a8ad1462bf5ab1658b81757e617d1223",
         "identity": "e72f01582dbdbbae6272a46dabf12a64a8ad1462bf5ab1658b81757e617d1223"
       }
@@ -2336,7 +2352,7 @@
         "id": "openslide-speaker-teleprompter",
         "version": 2,
         "base": "94bd950352398dff9066ef6962dc7b26428fdf9b",
-        "manifest": "addb4a8325c623a0e23d81ac23005fb14e520eb894779c4fd6bf9f7d86a1caa7",
+        "manifest": "ca9a40568be623896f427ce9b8eec85526a0d54b38f85e07db06874280a3d5de",
         "patch": "23908aa19fcfcde8ab6759e4e2703464e46039e8e4e12d6e6c45e8aecf2bd4bd",
         "identity": "23908aa19fcfcde8ab6759e4e2703464e46039e8e4e12d6e6c45e8aecf2bd4bd"
       }
@@ -2400,7 +2416,7 @@
         "id": "jspaint-mirror-brush",
         "version": 1,
         "base": "bd7ae78e33405b1b0632a9c6e6aeb5afc96575fa",
-        "manifest": "04e8df68cd7cb5d91f19e6f4e6d9f756ec0e06517cefba0eaa820b7a252bfdf9",
+        "manifest": "24069f540cb155e93ee83aa4c6c58d56ad58440c8d561fb75520a69b043b91b9",
         "patch": "7d3936b20e5479b3710302a0e153188d7943b8db88ea864b8dd6a519e9fc4357",
         "identity": "7d3936b20e5479b3710302a0e153188d7943b8db88ea864b8dd6a519e9fc4357"
       }
@@ -3062,6 +3078,22 @@
       }
     },
     {
+      "id": "excalidraw-run-diagram",
+      "app": "excalidraw",
+      "title": "Run diagram",
+      "summary": "Send a pulse through connected shapes to see where a request goes.",
+      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/excalidraw/excalidraw-run-diagram",
+      "status": "source",
+      "source": {
+        "id": "excalidraw-run-diagram",
+        "version": 1,
+        "base": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
+        "manifest": "eff047cd788d553857f7a3fb59044d5388b5f5c8e9a75f61337d8532e303c277",
+        "patch": "f13c89bc38e74c0661ab767346ce90623e0455137ba42056125a67420fc512e7",
+        "identity": "f13c89bc38e74c0661ab767346ce90623e0455137ba42056125a67420fc512e7"
+      }
+    },
+    {
       "id": "figcraft-pdf-page-order",
       "app": "figcraft",
       "title": "PDF page order",
@@ -3075,6 +3107,22 @@
         "manifest": "04dc98e2344f9a9484d3f54e504ce836781bbea489be9438123b77bada57c597",
         "patch": "ec8f0689b34dd70cbaa0157d7cd5b5ce481a394214efd8fc1662b307d3d70a8f",
         "identity": "ec8f0689b34dd70cbaa0157d7cd5b5ce481a394214efd8fc1662b307d3d70a8f"
+      }
+    },
+    {
+      "id": "lightcraft-darkroom",
+      "app": "lightcraft",
+      "title": "Darkroom theme",
+      "summary": "A charcoal theme with rounded floating panels, a slim tool rail and pink accents. Switch back to Charcoal at any time.",
+      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/lightcraft/lightcraft-darkroom",
+      "status": "source",
+      "source": {
+        "id": "lightcraft-darkroom",
+        "version": 1,
+        "base": "84fad67b66816941bd8b35adf86f60ec5155413c",
+        "manifest": "9a289559f9335278a3b1cd0939550c6bf28a9b9d88c7de73f00e73edee2b4eee",
+        "patch": "ec62da5ec94d18179fc66c7dc495918126063efd34a1d63fb6e74eaa77189223",
+        "identity": "ec62da5ec94d18179fc66c7dc495918126063efd34a1d63fb6e74eaa77189223"
       }
     },
     {

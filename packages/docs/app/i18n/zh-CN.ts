@@ -103,7 +103,7 @@ const zhCN = {
       "打开下载的 DMG，将 Agent-Native 拖入“应用程序”并从那里启动。依次选择 Set up later 和 Start without an agent 可跳过设置。",
     open: "打开 FigCraft",
     openBody:
-      "在 App Store 中找到 FigCraft，选择 Get。从 My Apps 打开它，新建文件并画一个矩形。",
+      "打开“应用和模组”（旧版本中称为“Store”），找到 FigCraft，选择 Get。从 My Apps 打开它，新建文件并画一个矩形。",
     save: "保存并重新打开",
     saveBody:
       "按 ⌘S，选择文件夹并确认保存。若取消，请再按 ⌘S。关闭文件，通过 File → Open 查看刚才的图形。",
@@ -128,7 +128,7 @@ const zhCN = {
         "模组可以为应用添加功能或改变外观。在下方获取一个，或告诉你的 AI 智能体你想要什么。",
       all: "全部",
       title: "模组可以改变应用的外观和操作方式",
-      body: "添加别人制作的模组，或描述你想要的改动，让智能体来完成。你可以随时移除模组，也可以分享自己的模组供他人使用。商店中的许多免费开源应用都支持模组。",
+      body: "添加别人制作的模组，或描述你想要的改动，让智能体来完成。你可以随时移除模组，也可以分享自己的模组供他人使用。“应用和模组”中的许多免费开源应用都支持模组。",
       developers: "对开发者来说，它就像一个管理应用源代码改动的包管理器。",
       guide: "模组的工作方式",
       darkroomBefore: "一张高山湖泊照片，上方是菜单，右侧是固定的面板。",
@@ -165,7 +165,7 @@ const zhCN = {
         task: "突出段落中的部分文字",
         workflow:
           "双击文本框，只选想标记的词。在 Highlight 下选择颜色。截止时间改了就地修改句子。点击高亮内部可以在不移动段落其余内容的情况下改色。",
-        alt: "手写段落中一段黄色高亮的周五中午。",
+        alt: "三张灯塔照片下方的便条中，before Friday 14 May 以黄色高亮显示。",
         link: "想要词级高亮的 Excalidraw 用户",
       },
       "excalidraw-paste-table": {
@@ -174,14 +174,14 @@ const zhCN = {
           "复制带列标题的区域，粘贴到画布上并选择 Table。双击单元格按 Enter 编辑文字。计划变化时可以移动整个网格，之后仍可更新单个里程碑。",
         detailAlt:
           "粘贴到 Excalidraw 画布上的五月发布计划表列出了各项工作、负责人、里程碑和进度。",
-        alt: "粘贴对话框预览项目进度表，并分开提供 Text 和 Table 选项。",
+        alt: "六天的旅行预算以表格形式粘贴在三座灯塔的照片旁。",
         link: "请求可编辑表格的 Excalidraw 社区",
       },
       "figcraft-compare-gaps": {
         task: "测量卡片之间的间隙",
         workflow:
-          "选择一行同级图层或其外层框架，选择 View → Compare gaps。读取相邻卡片之间的距离。中间间隙是 20 像素，其他是 16 像素，所以能准确看出这一行节奏在哪里断了。",
-        alt: "四张仪表盘卡片，间隙分别为 16 像素和 20 像素和 16 像素，红色标出中间距离。",
+          "选择一行同级图层或其外层框架，选择 View → Compare gaps。读取相邻卡片之间的距离。最后一个间隙是 36 像素，其他是 24 像素，所以能准确看出这一行节奏在哪里断了。",
+        alt: "四张商品卡片，间隙分别为 24、24 和 36 像素，红色标出最后一段距离。",
       },
       "figcraft-merge-shades": {
         task: "合并几乎相同的颜色",
@@ -190,19 +190,27 @@ const zhCN = {
         alt: "带有相似灰色和紫色和绿色色板分组的 Merge shades 面板旁的财务仪表盘。",
         link: "谈论如何处理几乎相同颜色的 Figma 设计师",
       },
-      "figcraft-simulate-colorblindness": {
-        task: "检查图表线条是否仍可区分",
+      "figcraft-explode-layers": {
+        task: "选中被遮挡的图层",
         workflow:
-          "打开 View → Color vision 并选择 Deuteranopia。从图例开始沿每条线看到两线交叉处。如果跟丢了，试试虚线描边或直接标签。切回 Normal 检查原始配色。",
-        alt: "Color vision 菜单打开时 Deuteranopia 预览下的交通图表。",
-        beforeAlt: "正常模式下的原始流量图，红线和绿线清晰可辨。",
+          "倾斜当前画框，拉开图层间距。从缝隙中选中露出的图层。文档内容保持不变。",
+        beforeAlt: "平面视图中，画框内的图层相互重叠。",
+        alt: "同一画框在三维视图中倾斜，图层之间留有空隙。",
+      },
+      "figcraft-simulate-colorblindness": {
+        task: "检查图表颜色是否仍可区分",
+        workflow:
+          "打开 View → Color vision 并选择 Deuteranopia。对比左侧和右侧的柱子。如果看起来太相似，就加上图案或直接标签。切回 Normal 检查原始配色。",
+        alt: "Deuteranopia 预览下的每日收入图表，绿色柱子看起来变成了灰色。",
+        beforeAlt:
+          "Normal 模式下的原始每日收入图表，前半段是灰色柱子，后半段是绿色柱子。",
         link: "Figma 设计师使用的色觉工具",
       },
       "figcraft-stress-test-text": {
         task: "翻译前测试按钮标签",
         workflow:
-          "选择一个框架，选择 Text → Stress test text。旁边会出现约长 35% 的临时副本。对比两个结账按钮，检查是否有截断文字或第二行，再决定留多少空间。",
-        alt: "计划卡片旁是更长的重音版本，按钮文字已放不下。",
+          "选择一个框架，选择 Text → Stress test text。旁边会出现约长 35% 的临时副本。对比两个下单按钮，检查是否有截断文字或第二行，再决定留多少空间。",
+        alt: "咖啡点单界面旁是更长的重音版本，标题和按钮文字已放不下。",
         link: "谈论如何跨语言检查版式的设计团队",
       },
       "ghostty-toggle-tabs": {
@@ -263,7 +271,7 @@ const zhCN = {
         workflow:
           "打开 Download 并选择 Print handouts。每张 A4 页面把三张幻灯片缩略图和每张幻灯片八条横线配在一起。先存 PDF 检查小号图表标签，再打印给会场用的份数。较短的最后一页也留出同样笔记空间。",
         detailAlt:
-          "Open Slide 在 Product Launch Brief 幻灯片上方展开导出菜单，并突出显示 Print handouts 选项。",
+          "Open Slide 在 Papercut Zine Fest 2027 幻灯片上方展开导出菜单，并突出显示 Print handouts 选项。",
         alt: "两页讲义，左边是幻灯片缩略图，右边是手写笔记留白。",
         link: "谈论留手写笔记空间的 PowerPoint 用户",
       },
@@ -288,14 +296,15 @@ const zhCN = {
         task: "理顺杂乱的流程图",
         workflow:
           "选中图形和箭头，右键点击一个图形，选择 Tidy diagram。两个分支会并排对齐，箭头仍然连着原来的图形。锁定的图形不会移动。撤销即可恢复原来的布局。",
-        beforeAlt: "两个分支高低不齐，Worker 偏向左侧。",
-        alt: "Cache 和 Auth 并排位于 Request 下方，两条路径都经过 Queue 到达 Worker。锁定的方框仍在右侧。",
+        beforeAlt:
+          "照片上传流程图中，方框之间的箭头相互交叉，有些从其他方框后面穿过。",
+        alt: "同一张图排成四行，箭头从上到下，互不交叉。",
       },
       "svgedit-merge-shades": {
         task: "合并 SVG 中几乎相同的填充色",
         workflow:
           "在 SVG-Edit 菜单中选择 Merge shades。查看预览，取消勾选想要分开保留的纯色填充。点击 Merge 应用选中的组，或按 Esc 取消。撤销一次即可恢复所有原色。",
-        alt: "SVG-Edit 的 Merge shades 对话框将相近的蓝色归为一组。",
+        alt: "SVG-Edit 的 Merge shades 对话框将 May Milton 海报中相近的颜色归为一组。",
       },
       "squoosh-limit-size": {
         task: "把 JPEG 压缩到 200 KB 限制内",
@@ -450,6 +459,7 @@ const zhCN = {
       "notecraft-find-broken-links": "查找失效链接",
       "mailcraft-split-inbox": "分栏收件箱",
       "mailcraft-check-audience": "检查收件人",
+      "figcraft-explode-layers": "拆分查看图层",
       "vectorcraft-compare-gaps": "比较间距",
       "vectorcraft-flag-fractional-edges": "标记小数像素边缘",
       "lightcraft-focus-peaking": "对焦峰值",
@@ -554,6 +564,8 @@ const zhCN = {
         "在收件箱中将邮件列表和自动通知与直接对话清晰分开。",
       "mailcraft-check-audience":
         "在全部回复时高亮显示自上次回复以来新增的收件人，并同时呈现外部和仿冒地址检查结果。",
+      "figcraft-explode-layers":
+        "在三维视图中倾斜画框，拉开图层，查看下方的内容。",
       "vectorcraft-compare-gaps":
         "直接在画布上标出一排选中形状中那一处不均匀的间距。",
       "vectorcraft-flag-fractional-edges":
@@ -631,8 +643,6 @@ const zhCN = {
       appInfo: "免费下载 {{app}}，并通过 Agent-Native 进行自定义。",
       get: "在 Agent-Native 中获取",
       selectMod: "在 {{app}} 页面上的模组列表中选择“{{name}}”。",
-      narrationExample:
-        "特写图单独展示了 Narration 面板，使用的是示例字幕和模拟音频。",
       before: "修改前",
       after: "修改后",
       figcraft:
@@ -644,7 +654,7 @@ const zhCN = {
       toolbarDiscussion: "为什么 Figma 用户希望把工具栏移到顶部",
       host: "{{app}} 的模组",
     },
-    storeName: "商店",
+    storeName: "应用和模组",
     discover: "发现",
     openInApp: "在应用中打开",
     openInAgentNative: "在 Agent-Native 中打开",
@@ -2986,12 +2996,12 @@ const zhCN = {
     getVia: "通过 Agent-Native 获取",
     standard: "更喜欢标准版？",
     downloadFrom: "从 {{host}} 下载",
-    openListing: "打开 {{app}} 的商店页面",
+    openListing: "打开 {{app}} 的页面",
     backHere: "然后回到这里。",
     chooseInstaller: "选择安装包",
     openInstaller: "安装 Agent-Native",
     continueApp: "继续使用 {{app}}",
-    returnHere: "在商店的 {{app}} 页面上选择“获取”即可安装。",
+    returnHere: "在 {{app}} 页面上选择“获取”即可安装。",
     openApp: "在 Agent-Native 中打开 {{app}}",
     otherDownloads: "其他下载选项",
     chooseMac: "在 Mac 上打开苹果菜单，选择“关于本机”即可查看芯片型号。",
@@ -3007,7 +3017,7 @@ const zhCN = {
     emailLimit: "请求过于频繁。请稍后重试。",
     emailAddress: "邮箱地址",
     afterInstall: "安装后",
-    findApp: "在商店中查找 {{app}}",
+    findApp: "在“应用和模组”中查找 {{app}}",
     notAvailable: "暂不可用",
     cached: "正在显示已保存的版本 {{version}}。",
     getNotified: "接收通知",
@@ -3513,7 +3523,7 @@ const zhCN = {
     workspaceGovernance: "工作区治理",
     recurringJobs: "定期任务",
     automations: "自动化",
-    extensions: "扩展",
+    modYourApp: "为自己的应用制作模组",
     dataPrograms: "数据程序",
     multiAppWorkspaces: "多应用工作区",
     onboardingApiKeys: "入门与 API 密钥",
@@ -3629,7 +3639,7 @@ const zhCN = {
     word: "适应",
     intro: "安装免费的开源应用，再用你自己的 AI 智能体或社区模组修改它们。",
     explore: "探索应用",
-    heroVideo: "Agent-Native Desktop 中，应用商店与智能体对话并排打开",
+    heroVideo: "Agent-Native Desktop 中，“应用和模组”与智能体对话并排打开",
     frictionTitle: "按你的喜好定制，随时保持最新。",
     frictionBody: "AI 智能体可以改代码，但配置、构建和更新仍然要你自己来。",
     onYourOwn: "靠你自己",
@@ -3646,7 +3656,7 @@ const zhCN = {
     pick: "选择",
     prompt: "提出需求",
     use: "使用",
-    appsTitle: "满满一商店的免费应用，随你无限定制。",
+    appsTitle: "免费应用，随你无限定制。",
     appsBody: "绘制设计草图、编辑照片、编写代码或浏览网页。",
     subscriptionTitle: "使用你已有的订阅",
     subscriptionBody:

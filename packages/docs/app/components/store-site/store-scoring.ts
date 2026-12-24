@@ -8,6 +8,7 @@ import {
   display,
   letterGrade,
   rangeText,
+  roundOmitted,
   setsTheStandard,
   type ScoreRange,
 } from "./store-grade";
@@ -310,11 +311,14 @@ export type OriginalScores = {
   feedback: number | null;
   development: number | null;
   compares: boolean;
+  /** Includes count-only results, which have no grade. */
+  compatibility?: FileResult | undefined;
   /** Why the original gets an A for files in its own format. */
   standard?: string | undefined;
   discontinued?: boolean | undefined;
 };
 export type GradeValue = {
+  performanceHref?: string | undefined;
   reason?: GradeReason | undefined;
   sourceNote?: string | undefined;
   value: number | null | undefined;
@@ -327,6 +331,8 @@ export type GradeValue = {
   range?: ScoreRange | undefined;
   /** What readers need to know beside this grade. Shown under the table. */
   note?: string | undefined;
+  /** The original’s measured result for the panel behind its grade. */
+  fileResult?: FileResult | undefined;
   /** Why this is an A by definition. Unset when we measured the grade. */
   standard?: string | undefined;
   /** A score without every grade that counts. It has no letter. */
@@ -359,6 +365,12 @@ export const gradeColumns: (keyof GradeReasons)[] = [
   "Development",
 ];
 
+/** Which edition the Features grade is for, when an app is sold in more than one. */
+const editionNotes: Partial<Record<string, string>> = {
+  "Pixelmator Pro":
+    "We graded version 5.0 of Pixelmator Pro, which comes with Apple’s subscription. We haven’t run the $49.99 one-time app, so it may lack some of these features.", // i18n-ignore: English comparison guides.
+};
+
 function explain(
   product: ProductGrades,
   reasons: GradeReasons = {},
@@ -380,6 +392,13 @@ function explain(
         releaseGradeNotes[product.name]
       )
         return { ...cell, sourceNote: releaseGradeNotes[product.name] };
+      if (
+        grade === "Features" &&
+        cell.value != null &&
+        product.name &&
+        editionNotes[product.name]
+      )
+        return { ...cell, note: editionNotes[product.name] };
       return grade && cell.value == null
         ? { ...cell, reason: missingReason(grade, cell, product, reasons) }
         : cell;
@@ -397,8 +416,15 @@ export function originalValues(
   weights: Weights = defaults,
 ): ProductGrades {
   const gone = scores?.discontinued;
-  const standard = scores?.standard;
-  const files = standard ? 100 : null;
+  const resultFiles = scores?.compatibility;
+  const measured =
+    resultFiles && resultFiles.total >= 20 ? resultFiles : undefined;
+  const standard = measured ? undefined : scores?.standard;
+  const files = measured
+    ? (measured.passed * 100) / measured.total
+    : standard
+      ? 100
+      : null;
   const values = [
     gone ? null : (scores?.features ?? null),
     files,
@@ -418,7 +444,13 @@ export function originalValues(
       pending: gone ? undefined : pendingFor(result),
       cells: [
         { value: values[0], gone },
-        { value: files, applies: scores?.compares ?? true, standard },
+        {
+          value: files,
+          applies: scores?.compares ?? true,
+          standard,
+          note: resultFiles?.note,
+          fileResult: measured,
+        },
         {
           value: scores?.performance,
           range: scores?.performanceRange,
@@ -462,6 +494,7 @@ export function appValues(
         {
           value: speed,
           range: result?.performanceRange,
+          performanceHref: result?.performanceHref,
           note: result?.performanceNote,
         },
         {
@@ -647,9 +680,22 @@ function gradeReasons(products: ProductGrades[]) {
   }));
 }
 
-/** What the files behind these letters are, or an app’s count without a letter. Apps with the same note share a line. */
+/**
+ * What the files behind these letters are, or an app’s count without a letter.
+ * Apps with the same note share a line. The original’s own count shows only when
+ * no alternative has a note, because their counts already name it.
+ */
 export function fileNotes(products: ProductGrades[]) {
   const apps = products.filter(({ original }) => !original);
+  const lead = products.find(({ original }) => original);
+  const own = lead?.cells.at(1);
+  if (
+    lead?.name &&
+    own?.value == null &&
+    own?.note &&
+    !apps.some(({ cells }) => cells.at(1)?.note)
+  )
+    return [lead.name + ": " + own.note];
   const notes = new Map<string, string[]>();
   for (const { name, cells } of apps) {
     const { note } = cells.at(1) ?? {};
@@ -746,7 +792,7 @@ export function gradeCoverage(products: ProductGrades[], left = notCounted) {
     shown,
     files: fileNotes(products),
     reasons: gradeReasons(products),
-    note: notes.filter(Boolean).join(" ") || undefined,
+    note: [...new Set(notes.filter(Boolean))].join(" ") || undefined,
   };
 }
 
@@ -780,7 +826,15 @@ export function gradeText({
     : letterGrade(value) +
         " · " +
         (standard ? setsTheStandard : display(value) + "/100") +
-        (range ? ", " + borderline + " (" + rangeText(range) + ")" : "");
+        (range
+          ? ", " +
+            borderline +
+            " (" +
+            rangeText(range) +
+            " " +
+            roundOmitted +
+            ")"
+          : "");
 }
 
 export function gradesMarkdown(product: ProductGrades, shown: boolean[]) {

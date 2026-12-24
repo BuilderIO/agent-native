@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="bg" x1=".15" x2=".82" y2="1">
+      <stop offset="0%" stop-color="#8b6eff"/>
+      <stop offset="52%" stop-color="#5537c7"/>
+      <stop offset="100%" stop-color="#1e1747"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e3e8ff"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#69f0ae"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="64" height="64" rx="15" fill="url(#bg)"/>
+  <g transform="translate(0 2)">
+    <path d="M12 41L32 31L52 41L32 51Z" fill="#120d2e" opacity=".35"/>
+    <path d="M12 38L32 28L52 38L32 48Z" fill="url(#card)" opacity=".72"/>
+    <path d="M12 31L32 21L52 31L32 41Z" fill="#120d2e" opacity=".28"/>
+    <path d="M12 28L32 18L52 28L32 38Z" fill="url(#accent)"/>
+    <path d="M12 21L32 11L52 21L32 31Z" fill="#120d2e" opacity=".24"/>
+    <path d="M12 18L32 8L52 18L32 28Z" fill="url(#card)"/>
+  </g>
+  <rect x="0.6" y="0.6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="1.2"/>
+</svg>

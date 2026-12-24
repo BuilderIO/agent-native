@@ -1,8 +1,8 @@
 # Apps that adapt to every person.
 
-[![Get FigCraft from the Store, ask Claude to add an Export PNG button, then install Classic Layout from Mods.](.github/readme/customize.gif)](https://www.agent-native.com/?utm_source=github&utm_medium=referral&utm_content=readme)
+[![Get FigCraft from Apps & Mods, ask Claude to add an Export PNG button, then install Classic Layout from Mods.](.github/readme/customize.gif)](https://www.agent-native.com/?utm_source=github&utm_medium=referral&utm_content=readme)
 
-Pick a free, open-source app from the **Agent-Native** Store. Make it yours by telling your agent what to change or installing mods from the community.
+Pick a free, open-source app from Apps & Mods (called Store in older versions) in **Agent-Native**. Make it yours by telling your agent what to change or installing mods from the community.
 
 **[Download for Mac](https://www.agent-native.com/download/?utm_source=github&utm_medium=referral&utm_content=readme)** · [Browse apps](https://www.agent-native.com/apps/?utm_source=github&utm_medium=referral&utm_content=readme) · [Browse mods](https://www.agent-native.com/apps/mods/?utm_source=github&utm_medium=referral&utm_content=readme) · [Windows and Linux waitlist](https://www.agent-native.com/download/?utm_source=github&utm_medium=referral&utm_content=readme#platforms)
 

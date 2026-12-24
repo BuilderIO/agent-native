@@ -9,6 +9,7 @@ const mockVerifyScopedAgentAccessToken = vi.hoisted(() => vi.fn());
 const mockResolveAccess = vi.hoisted(() => vi.fn());
 const mockGetDb = vi.hoisted(() => vi.fn());
 const recording = vi.hoisted(() => ({
+  editsJson: "{}",
   ownerEmail: "owner@example.com",
   expiresAt: null as string | null,
 }));
@@ -42,6 +43,7 @@ vi.mock("../../db/index.js", () => ({
   schema: {
     recordings: {
       id: "recordings.id",
+      editsJson: "recordings.editsJson",
       ownerEmail: "recordings.ownerEmail",
       expiresAt: "recordings.expiresAt",
     },

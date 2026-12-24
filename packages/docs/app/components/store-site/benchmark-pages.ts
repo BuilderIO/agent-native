@@ -38,12 +38,13 @@ export function benchmarkHref(
     : guidePath(alternativesPath + slug + "/") + "#score-" + id;
 }
 
-export function benchmarkMeta(page: typeof benchmarkIndex): MetaFunction {
+export function benchmarkMeta(
+  page: typeof benchmarkIndex,
+): MetaFunction<() => { card: string | undefined } | false | null> {
   return ({ loaderData }) => {
     if (!loaderData) return [{ name: "robots", content: "noindex" }];
-    const segment = page.path.slice(benchmarkIndex.path.length, -1) || "index";
     return withDefaultSocialImage([
-      ...storeSocialImageMeta("benchmarks/" + segment, page.title),
+      ...storeSocialImageMeta(loaderData.card, page.title),
       { property: "og:title", content: page.title },
       { name: "twitter:title", content: page.title },
       { name: "twitter:description", content: page.description },

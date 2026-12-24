@@ -38,7 +38,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   dropbox:
     "Syncthing keeps your own computers in step, free and with no account. Keep Dropbox if you send people links or your devices are rarely on together.",
   excel:
-    "LibreOffice Calc is the best free alternative to Excel. GridCraft looks most like it, and GenOffice adds AI. Keep Excel for files you send back and forth.",
+    "LibreOffice Calc covers the most Excel features of the free apps we compared. GridCraft looks most like Excel, and GenOffice adds AI.",
   figma:
     "FigCraft suits solo screens and prototypes. OpenPencil suits screens without prototypes. Keep Figma if your team shares libraries or relies on plugins.",
   "final-cut-pro":
@@ -104,7 +104,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   tinypng:
     "Squoosh suits photos that have to stay on your device. TinyPNG is easier when you have a whole batch of images to shrink.",
   tldraw:
-    "Excalidraw suits quick diagrams with labeled arrows and private live sketching. Keep tldraw for boards with several pages or guests who should only look.",
+    "Start a shared sketch without accounts in Excalidraw. Keep tldraw for boards with several pages, comments and view-only links.",
   todoist:
     "Super Productivity suits people who track their time. Vikunja suits shared projects on your own server. Keep Todoist if you add most tasks from your phone.",
   typora:

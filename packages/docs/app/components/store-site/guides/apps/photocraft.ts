@@ -12,7 +12,7 @@ export const photocraft: AppGuide = {
     "Open PhotoCraft and you might reach for your favorite Photoshop shortcut without thinking. The panels are where you left them. What happens to your layered files if you cancel Photoshop?",
   verdict: {
     intro:
-      "If you’ve spent years in Photoshop, PhotoCraft won’t ask you to start again. **It covers everyday edits, but Photoshop plug-ins and Generative Fill are missing.** Its makers call it early alpha. Get installs PhotoCraft’s web edition, while our editing examples and PSD grade come from the Mac app.",
+      "If you’ve spent years in Photoshop, PhotoCraft won’t ask you to start again. **It covers everyday edits, but Photoshop plug-ins and Generative Fill are missing.** Its makers call it early alpha. Get installs PhotoCraft’s web edition, while our editing examples come from the Mac app.",
     good: [
       "**You can share PSDs with people who use Photoshop.** Photoshop reopened all 26 small sample PSDs we saved in PhotoCraft’s Mac app. On a poster we edited in the Mac app, a teammate could still change the text in Photoshop. When a PSD comes to you, check masks, pattern fills, Hue/Saturation layers, artboards, 32-bit color and clipped layers with blend modes. PhotoCraft may show them differently.",
       "**It costs nothing, and you don’t need an account.** With a year’s commitment, Photoshop is $22.99 a month in the US, or $19.99 in a plan with Lightroom. PhotoCraft is open source, with versions for Mac, Windows and Linux. Its documentation says it works offline too.",
@@ -23,7 +23,8 @@ export const photocraft: AppGuide = {
       "**Fast lines with a small, hard brush can look jagged.** A quick mouse stroke that was smooth in Photoshop came out as short, straight pieces in PhotoCraft’s Mac app. Big soft brushes were fine. We haven’t tested a pen, so try yours first if you draw for a living.",
     ],
   },
-  edition: "Tested December 2026 · PhotoCraft 0.24.6 for Mac · Early alpha",
+  edition:
+    "Tested December 2026 · PhotoCraft 0.24.6 (web and Mac) · Early alpha",
   choice: "A free, open-source alternative to Photoshop",
   reason:
     "PhotoCraft will feel familiar if you spend your day in Photoshop. Its tools, keyboard shortcuts and layer controls cover much of the same ground. Photoshop plug-ins are the biggest exception.",
@@ -106,14 +107,17 @@ export const photocraft: AppGuide = {
       "Photoshop sets the standard for its own files, so we didn't measure its A for compatibility.",
     ],
     [
-      "PSD compatibility counts 22 of our 26 small sample files. We used scripts to open and save all 26 in the Mac app and reopen the copies in Photoshop. Of the 22 files we could compare, 17 passed. We left out three 32-bit files and an artboard we couldn’t compare at the same size. To pass, a file has to look right in PhotoCraft, then open in Photoshop from a saved copy with our edit in place and still look right. The edit was only an empty layer, so this doesn’t test changing a mask, text or a filter. ",
+      "We used free Photoshop templates from two design sites with PhotoCraft’s web edition, version 0.24.6, and Compositor 1.9.5. We compared how each template looked in the app and in Photoshop. Then we made one edit in the app, saved a PSD and compared it in Photoshop with the same edit made there. A script checked that each edit was there. Two AI reviewers compared the pictures without knowing which app made them. When they disagreed, a third one decided. We’d planned 20 templates, but only 19 passed our checks. A grade needs 20, so this is only a count. One download was larger than our usual 100 MB limit. After others had dropped out, we raised the limit to 250 MB to include it. Main problems in the templates that failed in PhotoCraft: texture, shine or shading that was missing or flatter when the file opened (3). In all three, the saved copy looked right in Photoshop.",
+    ],
+    [
+      "We also tried 26 small sample files. They don’t count toward a grade. We used scripts to open and save all 26 in the Mac app and reopen the copies in Photoshop. Of the 22 files we could compare, 17 passed. We left out three 32-bit files and an artboard we couldn’t compare at the same size. To pass, a file has to look right in PhotoCraft, then open in Photoshop from a saved copy with our edit in place and still look right. The edit was only an empty layer, so this doesn’t test changing a mask, text or a filter. ",
       {
         text: "All 26 results",
         href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/psd-import/mac-apps/README.md",
       },
     ],
     [
-      "Get installs the web edition packaged by Agent-Native. We tested PSDs in PhotoCraft’s Mac app. We developed one RAW photo in the web edition and ten with the Mac app’s command-line tool. The feature table links to our tests and to the makers’ documentation.",
+      "Get installs the web edition packaged by Agent-Native. We opened the Photoshop templates in the web edition, and the small sample files and posters in PhotoCraft’s Mac app. We developed one RAW photo in the web edition and ten with the Mac app’s command-line tool. The feature table links to our tests and to the makers’ documentation.",
     ],
     [
       "We used the Mac app for the brush strokes, cutouts, object removal and Smart Object swaps. We kept the default settings for cutouts, object removal and swaps. ",
@@ -151,7 +155,7 @@ export const photocraft: AppGuide = {
       },
     ],
     [
-      "PhotoCraft’s overall grade went from a B to a C because we now wait until an app has been out for six full months before we grade its development. The app itself didn’t get worse.",
+      "PhotoCraft’s Overall no longer has a letter. Its B for compatibility came from small sample files. A count of 19 templates replaced it, and that’s too few for a grade. The app itself didn’t get worse.",
     ],
   ],
   activity:

@@ -11,6 +11,7 @@ import {
   originalGuide,
   outsideApp,
   productText,
+  reviewFor,
   reviews,
 } from "../components/store-site/guides";
 import {
@@ -18,7 +19,9 @@ import {
   sharedEntry,
 } from "../components/store-site/guides/comparisons";
 import {
+  creditText,
   fileTableMarkdown,
+  galleryMarkdown,
   pointsMarkdown,
   studyMarkdown,
 } from "../components/store-site/guides/markdown";
@@ -61,6 +64,7 @@ import {
 import {
   compositorPsdDetail,
   psdNote,
+  templateMethod,
 } from "../components/store-site/store-file-fidelity";
 import { guideScore } from "../components/store-site/store-file-results";
 import {
@@ -117,7 +121,8 @@ const compatibility: Partial<Record<string, string>> = {
     compositorPsdDetail +
     " " +
     psdNote +
-    " All 26 files saved by PhotoCraft reopened in Photoshop. The edit was only an empty layer, so this doesn’t test changing a mask, text or a filter.",
+    " All 26 files saved by PhotoCraft reopened in Photoshop. The edit was only an empty layer, so this doesn’t test changing a mask, text or a filter. " +
+    templateMethod,
 };
 
 function performance(slug: string, names: readonly string[], trial?: Trial) {
@@ -139,12 +144,8 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
     const timed = names.filter((name) =>
       trial.runs.some(({ app }) => app === name),
     );
-    lines.push(
-      ...timed.flatMap((name) => {
-        const note = trial.gradeNotes?.[name];
-        return note ? [note, ""] : [];
-      }),
-    );
+    const notes = timed.flatMap((name) => trial.gradeNotes?.[name] ?? []);
+    for (const note of new Set(notes)) lines.push(note, "");
     const matched = matchedTasks(timed, trial);
     for (const { task, values } of matched) {
       timed.forEach((name, i) => {
@@ -348,7 +349,7 @@ export function buildAlternativesPages(
       const comparison =
         slug === "photoshop" ? undefined : (choice ?? reading?.comparison);
       const capture = (label: string, src: string) =>
-        link(label, new URL(src, url(path)).href);
+        link(label, new URL(src, url(path)).href) + creditText(src);
       const finding = slug && compatibility[slug];
       const hosts = [...new Set(tasks.map((t) => t.host))];
       return {
@@ -466,12 +467,29 @@ export function buildAlternativesPages(
                 ]),
               ].flatMap(({ id, name, href }) => {
                 const text = productText(words, id);
+                const review = id === "original" ? undefined : reviewFor(id);
+                const opening =
+                  id === "original" ? original?.window : review?.window;
+                const slides = text?.slides ?? review?.slides ?? [];
                 return [
                   "### " + (href ? link(name, href) : name),
                   "",
                   ...[text?.intro, text?.unique, text?.good, text?.bad].flatMap(
                     (line) => (line ? [line, ""] : []),
                   ),
+                  ...galleryMarkdown([opening, ...slides]).flatMap((line) => [
+                    line,
+                    "",
+                  ]),
+                  ...(id === "original" && original?.interfaceLink
+                    ? [
+                        link(
+                          original.interfaceLink.text,
+                          original.interfaceLink.href,
+                        ),
+                        "",
+                      ]
+                    : []),
                   ...(text?.review ? reviewMarkdown(text.review) : []),
                 ];
               })
@@ -549,9 +567,7 @@ export function buildAlternativesPages(
                             capture(
                               publisher.app + " · " + publisher.caption,
                               publisher.src,
-                            ) +
-                              " · " +
-                              link("Source", publisher.source),
+                            ),
                             "",
                           ]
                         : []),

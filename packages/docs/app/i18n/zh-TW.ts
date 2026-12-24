@@ -101,7 +101,7 @@ const messages = {
       "打開下載的 DMG，將 Agent-Native 拖到「應用程式」並從那裡啟動。依序選擇 Set up later 和 Start without an agent 可略過設定。",
     open: "打開 FigCraft",
     openBody:
-      "在 App Store 找到 FigCraft，選擇 Get。從 My Apps 打開它，建立檔案並畫一個矩形。",
+      "開啟「應用程式與模組」（舊版稱為「Store」），找到 FigCraft，選擇 Get。從 My Apps 打開它，建立檔案並畫一個矩形。",
     save: "儲存並重新開啟",
     saveBody:
       "按 ⌘S，選擇檔案夾並確認儲存。若取消，請再按 ⌘S。關閉檔案，透過 File → Open 查看剛才的圖形。",
@@ -127,7 +127,7 @@ const messages = {
         "模組可以為應用程式新增功能或改變外觀。在下方取得一個，或告訴你的 AI 代理程式你想要什麼。",
       all: "全部",
       title: "模組可以改變應用程式的外觀和操作方式",
-      body: "加入別人製作的模組，或描述你想要的變更，讓代理程式來完成。你可以隨時移除模組，也可以分享自己的模組供他人使用。商店中的許多免費開源應用程式都支援模組。",
+      body: "加入別人製作的模組，或描述你想要的變更，讓代理程式來完成。你可以隨時移除模組，也可以分享自己的模組供他人使用。「應用程式與模組」中的許多免費開源應用程式都支援模組。",
       developers:
         "對開發者來說，它就像一個管理應用程式原始碼變更的套件管理工具。",
       guide: "模組的運作方式",
@@ -165,7 +165,7 @@ const messages = {
         task: "突出段落中的部分文字",
         workflow:
           "雙擊文字框，只選想標記的詞。在 Highlight 下選擇顏色。截止時間改了就地修改句子。點擊高亮內部可以在不移動段落其餘內容的情況下改色。",
-        alt: "手寫段落中一段黃色高亮的星期五中午。",
+        alt: "三張燈塔照片下方的便條中，before Friday 14 May 以黃色高亮顯示。",
         link: "想要詞級高亮的 Excalidraw 使用者",
       },
       "excalidraw-paste-table": {
@@ -174,14 +174,14 @@ const messages = {
           "複製帶欄位標題的範圍，貼到畫布上並選擇 Table。雙擊儲存格按 Enter 編輯文字。計畫變化時可以移動整個網格，之後仍可更新單一里程碑。",
         detailAlt:
           "貼到 Excalidraw 畫布上的五月發布計畫表列出了各項工作、負責人、里程碑和進度。",
-        alt: "貼上對話框預覽專案進度表，並分開提供 Text 和 Table 選項。",
+        alt: "六天的旅行預算以表格形式貼在三座燈塔的照片旁。",
         link: "請求可編輯表格的 Excalidraw 社群",
       },
       "figcraft-compare-gaps": {
         task: "測量卡片之間的間隙",
         workflow:
-          "選擇一行同級圖層或其外層框架，選擇 View → Compare gaps。讀取相鄰卡片之間的距離。中間間隙是 20 像素，其他是 16 像素，所以能準確看出這一行節奏在哪裡斷了。",
-        alt: "四張儀表板卡片，間隙分別為 16 像素和 20 像素和 16 像素，紅色標出中間距離。",
+          "選擇一行同級圖層或其外層框架，選擇 View → Compare gaps。讀取相鄰卡片之間的距離。最後一個間隙是 36 像素，其他是 24 像素，所以能準確看出這一行節奏在哪裡斷了。",
+        alt: "四張商品卡片，間隙分別為 24、24 和 36 像素，紅色標出最後一段距離。",
       },
       "figcraft-merge-shades": {
         task: "合併幾乎相同的顏色",
@@ -190,19 +190,27 @@ const messages = {
         alt: "帶有相似灰色和紫色和綠色色票分組的 Merge shades 面板旁的財務儀表板。",
         link: "談論如何處理幾乎相同顏色的 Figma 設計師",
       },
-      "figcraft-simulate-colorblindness": {
-        task: "檢查圖表線條是否仍可區分",
+      "figcraft-explode-layers": {
+        task: "選取被遮住的圖層",
         workflow:
-          "打開 View → Color vision 並選擇 Deuteranopia。從圖例開始沿每條線看到兩線交叉處。如果跟丟了，試試虛線描邊或直接標籤。切回 Normal 檢查原始配色。",
-        alt: "Color vision 選單打開時 Deuteranopia 預覽下的交通圖表。",
-        beforeAlt: "一般模式下的原始流量圖，紅線與綠線清楚可辨。",
+          "傾斜目前的畫框，拉開圖層間的距離。從空隙中選取露出的圖層。文件內容維持不變。",
+        beforeAlt: "平面檢視中，畫框內的圖層彼此重疊。",
+        alt: "同一個畫框在 3D 檢視中傾斜，圖層之間留有空隙。",
+      },
+      "figcraft-simulate-colorblindness": {
+        task: "檢查圖表顏色是否仍可區分",
+        workflow:
+          "打開 View → Color vision 並選擇 Deuteranopia。對比左側和右側的長條。如果看起來太相似，就加上圖案或直接標籤。切回 Normal 檢查原始配色。",
+        alt: "Deuteranopia 預覽下的每日營收圖表，綠色長條看起來變成了灰色。",
+        beforeAlt:
+          "Normal 模式下的原始每日營收圖表，前半段是灰色長條，後半段是綠色長條。",
         link: "Figma 設計師使用的色覺工具",
       },
       "figcraft-stress-test-text": {
         task: "翻譯前測試按鈕標籤",
         workflow:
-          "選擇一個框架，選擇 Text → Stress test text。旁邊會出現約長 35% 的臨時副本。對比兩個結帳按鈕，檢查是否有截斷文字或第二行，再決定留多少空間。",
-        alt: "計畫卡片旁是更長的重音版本，按鈕文字已放不下。",
+          "選擇一個框架，選擇 Text → Stress test text。旁邊會出現約長 35% 的臨時副本。對比兩個下單按鈕，檢查是否有截斷文字或第二行，再決定留多少空間。",
+        alt: "咖啡點單畫面旁是更長的重音版本，標題和按鈕文字已放不下。",
         link: "談論如何跨語言檢查版式的設計團隊",
       },
       "ghostty-toggle-tabs": {
@@ -263,7 +271,7 @@ const messages = {
         workflow:
           "打開 Download 並選擇 Print handouts。每張 A4 頁面把三張投影片縮圖和每張投影片八條橫線配在一起。先存 PDF 檢查小號圖表標籤，再印給會場用的份數。較短的最後一頁也留出同樣筆記空間。",
         detailAlt:
-          "Open Slide 在 Product Launch Brief 投影片上方展開匯出選單，並醒目標示 Print handouts 選項。",
+          "Open Slide 在 Papercut Zine Fest 2027 投影片上方展開匯出選單，並醒目標示 Print handouts 選項。",
         alt: "兩頁講義，左邊是投影片縮圖，右邊是手寫筆記留白。",
         link: "談論留手寫筆記空間的 PowerPoint 使用者",
       },
@@ -288,14 +296,15 @@ const messages = {
         task: "整理雜亂的流程圖",
         workflow:
           "選取圖形與箭頭，在其中一個圖形上按右鍵，選擇 Tidy diagram。兩個分支會並排對齊，箭頭仍連著原來的圖形。鎖定的圖形不會移動。按復原即可還原原本的配置。",
-        beforeAlt: "兩個分支的高度不一致，Worker 偏向左側。",
-        alt: "Cache 和 Auth 並排位於 Request 下方，兩條路徑都經過 Queue 到達 Worker。鎖定的方框仍在右側。",
+        beforeAlt:
+          "照片上傳流程圖中，方框之間的箭頭互相交叉，有些從其他方框後面穿過。",
+        alt: "同一張圖排成四列，箭頭由上而下，互不交叉。",
       },
       "svgedit-merge-shades": {
         task: "合併 SVG 中幾乎相同的填色",
         workflow:
           "在 SVG-Edit 選單中選擇 Merge shades。查看預覽，取消勾選想分開保留的純色填色。按一下 Merge 套用勾選的群組，或按 Esc 取消。復原一次即可還原所有原色。",
-        alt: "SVG-Edit 的 Merge shades 對話框將相近的藍色歸為一組。",
+        alt: "SVG-Edit 的 Merge shades 對話框將 May Milton 海報中相近的顏色歸為一組。",
       },
       "squoosh-limit-size": {
         task: "把 JPEG 壓縮到 200 KB 限制內",
@@ -454,6 +463,7 @@ const messages = {
       "notecraft-find-broken-links": "查找失效連結",
       "mailcraft-split-inbox": "分欄收件箱",
       "mailcraft-check-audience": "檢查收件人",
+      "figcraft-explode-layers": "圖層分解檢視",
       "vectorcraft-compare-gaps": "比較間距",
       "vectorcraft-flag-fractional-edges": "標記小數像素邊緣",
       "lightcraft-focus-peaking": "對焦峰值",
@@ -558,6 +568,8 @@ const messages = {
         "在收件箱中將郵件列表和自動通知與直接對話清晰分開。",
       "mailcraft-check-audience":
         "在全部回復時醒目標示顯示自上次回復以來新增的收件人，並同時呈現外部和仿冒地址檢查結果。",
+      "figcraft-explode-layers":
+        "在 3D 檢視中傾斜畫框，拉開圖層，查看底下的內容。",
       "vectorcraft-compare-gaps":
         "直接在畫布上標出一排選中形狀中那一處不均勻的間距。",
       "vectorcraft-flag-fractional-edges":
@@ -635,8 +647,6 @@ const messages = {
       appInfo: "免費下載 {{app}}，並透過 Agent-Native 自訂功能。",
       get: "在 Agent-Native 中取得",
       selectMod: "在 {{app}} 頁面的模組清單中選取「{{name}}」。",
-      narrationExample:
-        "特寫圖單獨呈現 Narration 面板，使用範例字幕和模擬音訊。",
       before: "修改前",
       after: "修改後",
       figcraft:
@@ -648,7 +658,7 @@ const messages = {
       toolbarDiscussion: "為什麼 Figma 使用者希望將工具列移到頂端",
       host: "{{app}} 的模組",
     },
-    storeName: "商店",
+    storeName: "應用程式與模組",
     discover: "探索",
     openInApp: "在應用程式中開啟",
     openInAgentNative: "在 Agent-Native 中開啟",
@@ -2991,12 +3001,12 @@ const messages = {
     getVia: "透過 Agent-Native 取得",
     standard: "偏好標準版嗎？",
     downloadFrom: "從 {{host}} 下載",
-    openListing: "開啟 {{app}} 的商店頁面",
+    openListing: "開啟 {{app}} 的頁面",
     backHere: "然後回到這裡。",
     chooseInstaller: "選擇安裝程式",
     openInstaller: "安裝 Agent-Native",
     continueApp: "繼續使用 {{app}}",
-    returnHere: "在商店的 {{app}} 頁面選擇「取得」即可安裝。",
+    returnHere: "在 {{app}} 頁面選擇「取得」即可安裝。",
     openApp: "在 Agent-Native 中開啟 {{app}}",
     otherDownloads: "其他下載選項",
     chooseMac:
@@ -3013,7 +3023,7 @@ const messages = {
     emailLimit: "要求過於頻繁。請稍後再試。",
     emailAddress: "電子郵件地址",
     afterInstall: "安裝後",
-    findApp: "在商店中尋找 {{app}}",
+    findApp: "在「應用程式與模組」中尋找 {{app}}",
     notAvailable: "無法使用",
     cached: "正在顯示已儲存的版本 {{version}}。",
     getNotified: "接收通知",
@@ -3519,7 +3529,7 @@ const messages = {
     workspaceGovernance: "工作區治理",
     recurringJobs: "定期工作",
     automations: "自動化",
-    extensions: "擴充功能",
+    modYourApp: "為自己的應用程式製作模組",
     dataPrograms: "資料程式",
     multiAppWorkspaces: "多應用工作區",
     onboardingApiKeys: "入門與 API 金鑰",
@@ -3635,7 +3645,7 @@ const messages = {
     word: "適應",
     intro: "安裝免費的開源應用程式，再用你自己的 AI 代理或社群模組修改它們。",
     explore: "探索應用程式",
-    heroVideo: "Agent-Native Desktop 中，應用程式商店與代理對話並排開啟",
+    heroVideo: "Agent-Native Desktop 中，「應用程式與模組」與代理對話並排開啟",
     frictionTitle: "打造專屬應用程式，隨時保持最新。",
     frictionBody: "AI 代理可以改程式碼，但設定、建置和更新仍然要你自己來。",
     onYourOwn: "靠你自己",
@@ -3652,7 +3662,7 @@ const messages = {
     pick: "挑選",
     prompt: "提出需求",
     use: "使用",
-    appsTitle: "整間商店的免費應用程式，都能隨心自訂。",
+    appsTitle: "免費應用程式，都能隨心自訂。",
     appsBody: "繪製設計草圖、編輯相片、撰寫程式碼或瀏覽網頁。",
     subscriptionTitle: "使用你現有的訂閱",
     subscriptionBody:

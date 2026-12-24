@@ -140,7 +140,7 @@ const ptBR = {
       "Abra o DMG, arraste o Agent-Native para Aplicativos e abra-o nessa pasta. Para pular a configuração, selecione Set up later e depois Start without an agent.",
     open: "Abra o FigCraft",
     openBody:
-      "Na App Store, procure FigCraft e escolha Get. Abra o aplicativo em My Apps, crie um arquivo e desenhe um retângulo.",
+      "Abra Apps e mods (chamado Store em versões anteriores), procure FigCraft e escolha Get. Abra o aplicativo em My Apps, crie um arquivo e desenhe um retângulo.",
     save: "Salve e abra de novo",
     saveBody:
       "Pressione ⌘S, escolha uma pasta e confirme em Salvar. Se cancelar, pressione ⌘S de novo. Feche o arquivo e confira o desenho em File → Open.",
@@ -167,7 +167,7 @@ const ptBR = {
         "Os mods adicionam recursos a um app ou mudam a aparência dele. Escolha um abaixo ou diga ao seu agente de IA o que você quer.",
       all: "Todos",
       title: "Os mods mudam a aparência e o funcionamento de um app",
-      body: "Adicione um mod feito por outra pessoa ou descreva a mudança que você quer e peça ao seu agente para fazê-la. Você pode remover um mod quando quiser ou compartilhar o seu para que outros usem. Os mods funcionam com muitos dos apps gratuitos e de código aberto da Loja.",
+      body: "Adicione um mod feito por outra pessoa ou descreva a mudança que você quer e peça ao seu agente para fazê-la. Você pode remover um mod quando quiser ou compartilhar o seu para que outros usem. Os mods funcionam com muitos dos apps gratuitos e de código aberto de Apps e mods.",
       developers:
         "Para desenvolvedores, é como um gerenciador de pacotes para edições no código-fonte de um app.",
       guide: "Como os mods funcionam",
@@ -208,14 +208,14 @@ const ptBR = {
         task: "Destaque parte de um parágrafo",
         workflow:
           "Clique duas vezes em uma caixa de texto e selecione apenas as palavras que você quer marcar. Escolha uma cor em Highlight. Se o prazo mudar, edite a frase no mesmo lugar. Clique dentro do destaque para mudar a cor sem mover o resto do parágrafo.",
-        alt: "Sexta-feira ao meio-dia destacado em amarelo dentro de um parágrafo manuscrito.",
+        alt: "As palavras before Friday 14 May destacadas em amarelo em uma nota abaixo de três fotos de faróis.",
         link: "Por que usuários do Excalidraw queriam destaque por palavra",
       },
       "excalidraw-paste-table": {
         task: "Cole células de planilha como tabela",
         workflow:
           "Copie um intervalo com seus cabeçalhos de coluna, cole-o na tela e escolha Table. Clique duas vezes em uma célula e pressione Enter para editar o texto. Você pode mover toda a grade quando o plano mudar e continuar atualizando um único marco depois.",
-        alt: "Uma caixa de diálogo de colagem mostra uma pré-visualização de um cronograma com opções separadas de Text e Table.",
+        alt: "Um orçamento de viagem de seis dias colado como tabela ao lado de fotos de três faróis.",
         detailAlt:
           "A tabela do lançamento de maio colada na tela do Excalidraw mostra as frentes de trabalho, os responsáveis, os marcos e o andamento de cada frente.",
         link: "O pedido da comunidade do Excalidraw por tabelas editáveis",
@@ -223,8 +223,8 @@ const ptBR = {
       "figcraft-compare-gaps": {
         task: "Meça os espaços entre os cartões",
         workflow:
-          "Selecione uma linha de camadas irmãs ou a moldura ao redor delas e escolha View → Compare gaps. Leia as distâncias entre cartões vizinhos. Aqui o espaço do meio tem 20 pixels enquanto os outros têm 16, então você vê exatamente onde a linha perde o ritmo.",
-        alt: "Quatro cartões de painel com espaços de 16, 20 e 16 pixels e a distância central marcada em vermelho.",
+          "Selecione uma linha de camadas irmãs ou a moldura ao redor delas e escolha View → Compare gaps. Leia as distâncias entre cartões vizinhos. Aqui o último espaço tem 36 pixels enquanto os outros têm 24, então você vê exatamente onde a linha perde o ritmo.",
+        alt: "Quatro cartões de produto com espaços de 24, 24 e 36 pixels e a última distância marcada em vermelho.",
       },
       "figcraft-merge-shades": {
         task: "Consolide cores quase idênticas",
@@ -233,20 +233,27 @@ const ptBR = {
         alt: "Um painel financeiro com grupos de amostras cinzentas, roxas e verdes semelhantes no painel Merge shades.",
         link: "Como designers do Figma lidam com cores quase idênticas",
       },
-      "figcraft-simulate-colorblindness": {
-        task: "Verifique se as linhas do gráfico continuam distinguíveis",
+      "figcraft-explode-layers": {
+        task: "Selecionar uma camada escondida atrás de outra",
         workflow:
-          "Abra View → Color vision e escolha Deuteranopia. Siga cada linha da legenda até o ponto onde as duas linhas se cruzam. Se você perder o rastro, tente um traço tracejado ou um rótulo direto. Volte para Normal para verificar a paleta original.",
-        alt: "Um gráfico de tráfego sob a pré-visualização Deuteranopia com o menu Color vision aberto.",
+          "Incline o quadro atual e separe as camadas. Selecione a camada que aparece no espaço entre elas. O documento permanece intacto.",
+        beforeAlt: "As camadas se sobrepõem na vista plana do quadro.",
+        alt: "O mesmo quadro inclinado em 3D com espaço entre as camadas.",
+      },
+      "figcraft-simulate-colorblindness": {
+        task: "Verifique se as cores do gráfico continuam distinguíveis",
+        workflow:
+          "Abra View → Color vision e escolha Deuteranopia. Compare as barras da esquerda com as da direita. Se elas parecerem muito semelhantes, adicione um padrão ou um rótulo direto. Volte para Normal para verificar a paleta original.",
+        alt: "Um gráfico de receita diária sob a pré-visualização Deuteranopia, em que as barras verdes parecem cinzas.",
         beforeAlt:
-          "O gráfico de tráfego original com linhas vermelhas e verdes no modo Normal.",
+          "O gráfico original de receita diária no modo Normal, com barras cinzas antes e verdes depois.",
         link: "Ferramentas de visão de cores usadas por designers do Figma",
       },
       "figcraft-stress-test-text": {
         task: "Teste os rótulos dos botões antes da tradução",
         workflow:
-          "Selecione uma moldura e escolha Text → Stress test text. Uma cópia temporária aparece ao lado do original com rótulos cerca de 35% mais longos. Compare os dois botões de finalização da compra e procure letras cortadas ou uma segunda linha antes de decidir quanto espaço deixar.",
-        alt: "Um cartão de plano ao lado de uma versão mais longa com acentos cujo texto do botão não cabe mais.",
+          "Selecione uma moldura e escolha Text → Stress test text. Uma cópia temporária aparece ao lado do original com rótulos cerca de 35% mais longos. Compare os dois botões de pedido e procure letras cortadas ou uma segunda linha antes de decidir quanto espaço deixar.",
+        alt: "Uma tela de pedido de café ao lado de uma versão mais longa com acentos cujo título e texto do botão não cabem mais.",
         link: "Como equipes de design verificam layouts em vários idiomas",
       },
       "ghostty-toggle-tabs": {
@@ -311,7 +318,7 @@ const ptBR = {
           "Abra Download e escolha Print handouts. Cada página A4 combina três miniaturas de slide com oito linhas pautadas por slide. Salve primeiro um PDF para verificar os rótulos pequenos do gráfico e depois imprima cópias para a sala. Uma última página curta mantém o mesmo espaço para escrever.",
         alt: "Duas páginas de material impresso com miniaturas de slides à esquerda e espaço pautado para notas à direita.",
         detailAlt:
-          "A opção “Print handouts” está destacada no menu de exportação do Open Slide, sobre a apresentação “Product Launch Brief”.",
+          "A opção “Print handouts” está destacada no menu de exportação do Open Slide, sobre a apresentação “Papercut Zine Fest 2027”.",
         link: "Usuários do PowerPoint sobre deixar espaço para notas manuscritas",
       },
       "pdfcraft-find-blanks": {
@@ -337,14 +344,14 @@ const ptBR = {
         workflow:
           "Selecione as formas e as setas, clique com o botão direito em uma forma e escolha Tidy diagram. Os ramos ficam lado a lado e as setas continuam conectadas. As formas bloqueadas não se movem. Desfazer restaura a disposição original.",
         beforeAlt:
-          "Os dois ramos estão em alturas diferentes e Worker está deslocado para a esquerda.",
-        alt: "Cache e Auth ficam lado a lado abaixo de Request. Ambos levam a Queue e depois a Worker. A caixa bloqueada continua à direita.",
+          "Setas se cruzam entre as caixas de um diagrama de envio de fotos, e algumas passam por trás de outras caixas.",
+        alt: "O mesmo diagrama em quatro linhas. As setas vão de cima para baixo sem se cruzar.",
       },
       "svgedit-merge-shades": {
         task: "Unificar cores de preenchimento quase idênticas em um SVG",
         workflow:
           "Escolha Merge shades no menu do SVG-Edit. Confira a prévia e desmarque os preenchimentos sólidos que deseja manter separados. Clique em Merge para aplicar os grupos marcados ou pressione Esc para cancelar. Desfazer restaura todos os tons de uma vez.",
-        alt: "A janela Merge shades do SVG-Edit agrupa tons de azul semelhantes.",
+        alt: "A janela Merge shades do SVG-Edit agrupa cores semelhantes de um cartaz de May Milton.",
       },
       "squoosh-limit-size": {
         task: "Comprima um JPEG para caber em um limite de 200 KB",
@@ -506,6 +513,7 @@ const ptBR = {
       "notecraft-find-broken-links": "Encontrar links quebrados",
       "mailcraft-split-inbox": "Caixa de entrada dividida",
       "mailcraft-check-audience": "Verificar destinatários",
+      "figcraft-explode-layers": "Separar camadas",
       "vectorcraft-compare-gaps": "Comparar espaçamentos",
       "vectorcraft-flag-fractional-edges": "Sinalizar bordas fracionárias",
       "lightcraft-focus-peaking": "Foco com destaque",
@@ -625,6 +633,8 @@ const ptBR = {
         "Separe listas de discussão e avisos automáticos das conversas diretas na sua Caixa de Entrada.",
       "mailcraft-check-audience":
         "Destaque destinatários adicionados desde a resposta anterior junto com verificações de endereços externos e parecidos em Responder a todos.",
+      "figcraft-explode-layers":
+        "Incline um quadro em 3D e afaste as camadas para ver o que está por baixo.",
       "vectorcraft-compare-gaps":
         "Marque o único espaçamento irregular em uma fileira de formas selecionadas diretamente na tela.",
       "vectorcraft-flag-fractional-edges":
@@ -713,8 +723,6 @@ const ptBR = {
       appInfo: "Baixe o {{app}} de graça e personalize com o Agent-Native.",
       get: "Obter no Agent-Native",
       selectMod: "Na página de {{app}}, selecione “{{name}}” em Mods.",
-      narrationExample:
-        "O detalhe mostra o painel Narration isolado, com legendas de exemplo e áudio simulado.",
       before: "Antes",
       after: "Depois",
       figcraft:
@@ -727,7 +735,7 @@ const ptBR = {
         "Por que usuários do Figma pediram uma barra de ferramentas no topo",
       host: "Um mod para {{app}}",
     },
-    storeName: "Loja",
+    storeName: "Apps e mods",
     discover: "Descobrir",
     openInApp: "Abrir no aplicativo",
     openInAgentNative: "Abrir no Agent-Native",
@@ -3178,13 +3186,12 @@ const ptBR = {
     getVia: "Obter via Agent-Native",
     standard: "Prefere a versão padrão?",
     downloadFrom: "Baixar de {{host}}",
-    openListing: "Ver {{app}} na loja",
+    openListing: "Ver a página do {{app}}",
     backHere: "Depois, volte aqui.",
     chooseInstaller: "Escolha um instalador",
     openInstaller: "Instalar o Agent-Native",
     continueApp: "Continuar com {{app}}",
-    returnHere:
-      "Na página do {{app}} na loja, selecione “Obter” para instalar o app.",
+    returnHere: "Na página do {{app}}, selecione “Obter” para instalar o app.",
     openApp: "Abrir {{app}} no Agent-Native",
     otherDownloads: "Outros downloads",
     chooseMac:
@@ -3202,7 +3209,7 @@ const ptBR = {
     emailLimit: "Muitas solicitações. Tente novamente mais tarde.",
     emailAddress: "Endereço de e-mail",
     afterInstall: "Após a instalação",
-    findApp: "Buscar {{app}} na loja",
+    findApp: "Buscar {{app}} em Apps e mods",
     notAvailable: "Indisponível",
     cached: "Versão salva {{version}}.",
     getNotified: "Receber aviso",
@@ -3722,7 +3729,7 @@ const ptBR = {
     workspaceGovernance: "Governança do workspace",
     recurringJobs: "Jobs recorrentes",
     automations: "Automações",
-    extensions: "Extensões",
+    modYourApp: "Criar mods para seu próprio aplicativo",
     dataPrograms: "Programas de dados",
     multiAppWorkspaces: "Workspaces multi-app",
     onboardingApiKeys: "Onboarding e chaves API",
@@ -3840,7 +3847,7 @@ const ptBR = {
       "Instale apps gratuitos e de código aberto e mude-os com seu próprio agente de IA ou com mods da comunidade.",
     explore: "Explorar apps",
     heroVideo:
-      "Agent-Native Desktop com a loja aberta ao lado de um chat com o agente",
+      "Agent-Native Desktop com Apps e mods aberto ao lado de um chat com o agente",
     frictionTitle: "Deixe o app do seu jeito. Mantenha-o atualizado.",
     frictionBody:
       "Agentes de IA conseguem editar o código, mas a configuração, os builds e as atualizações continuam com você.",
@@ -3858,8 +3865,7 @@ const ptBR = {
     pick: "Escolher",
     prompt: "Pedir",
     use: "Usar",
-    appsTitle:
-      "Uma loja cheia de apps gratuitos que você pode personalizar sem limites.",
+    appsTitle: "Apps gratuitos que você pode personalizar sem limites.",
     appsBody:
       "Esboce um design, edite fotos, escreva código ou navegue na web.",
     subscriptionTitle: "Use sua assinatura atual",

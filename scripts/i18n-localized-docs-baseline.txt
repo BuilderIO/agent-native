@@ -219,7 +219,6 @@ packages/core/docs/content/locales/hi-IN/agent-surfaces.mdx|Context awareness
 packages/core/docs/content/locales/hi-IN/agent-surfaces.mdx|Deep links
 packages/core/docs/content/locales/hi-IN/agent-surfaces.mdx|External Agents
 packages/core/docs/content/locales/hi-IN/agent-surfaces.mdx|Generative UI
-packages/core/docs/content/locales/hi-IN/agent-surfaces.mdx|Generative UI and extensions
 packages/core/docs/content/locales/hi-IN/agent-surfaces.mdx|How the sidecar bridges to a host app
 packages/core/docs/content/locales/hi-IN/agent-surfaces.mdx|Invoke any action by name over HTTP
 packages/core/docs/content/locales/hi-IN/agent-surfaces.mdx|Live sync

@@ -442,28 +442,7 @@ DOM/程式碼圖層。圖層面板也反映這種分工：畫面是頂層框架�
 尺寸、自動調整的格線欄）適應寬度，而不是透過依寬度設定的覆寫。裝置框架與調整過
 尺寸的畫面會在其他寬度下預覽這同一份文件。
 
-## 編輯器擴充功能
-
-編輯器在 **Tweaks** 之後包含一個 **擴充功能**檢查器分頁。它就像一個 Design
-專屬的外掛通道：使用者可以點擊 **+ 擴充功能**，讓代理建立一個擴充功
-能，或安裝一個宣告 `design.editor.inspector` 插槽的擴充功能，使用框架
-的 `create-extension`、`add-extension-slot-target`，和 `install-extension`
-actions，而不是一個 Design 專屬的 action。
-
-Design 的擴充功能會透過標準的擴充功能沙盒，內嵌渲染在畫板旁邊。host 會透
-過 `window.slotContext` 和 `window.onSlotContext(...)` 更新，傳入目前的
-`designId`、作用中的檔案、畫面清單、已選取的畫面 id、已選取元素的中繼
-資料、檢視模式、縮放比例、作用中的工具，以及 tweak 值。這讓擴充功能可
-以顯示目前選取項目的資訊、提供樣式控制項，或圍繞著開啟中的設計，建立
-精簡的工作流程。
-
-對於確定性的工作，擴充功能可以透過擴充功能橋接呼叫應用程式的
-actions。對於由 AI 驅動的變更，讓擴充功能呼叫
-`agentNative.chat.send(...)`，並附上選取元素的 selector/source id 和要
-求的變更。代理應該先呼叫 `view-screen`，然後對元素的樣式、class、文
-字，或移動變更使用 `apply-visual-edit`，或對畫板放置變更，使用帶有
-`canvasFrames` 的 `update-design` / `generate-design`。sandbox、持久狀
-態，以及橋接 API，請參閱[擴充功能](/docs/extensions#capabilities)。
+編輯設計時，代理會先呼叫 `view-screen` 讀取目前的選取範圍。`apply-visual-edit` 可變更元素的文字、樣式、類別或位置。`update-design` 對 `canvasFrames` 執行 `dataOperations` 以移動現有畫面。`generate-design` 接收 `canvasFrames` 來放置新畫面。
 
 ## 路由參考
 
@@ -500,7 +479,7 @@ actions。對於由 AI 驅動的變更，讓擴充功能呼叫
 />
 
 `templates/design/app/routes/` 下的其他路由：`examples.tsx`、
-`extensions.tsx` 及其巢狀路由、`observability.tsx`，再加上
+`observability.tsx`，再加上
 `settings.tsx` 和 `team.tsx`。
 
 ## 自訂它
@@ -524,4 +503,3 @@ Design 是一個完整、可複製的範本。一些實際的擴充想法：
 - [**Design 的跨應用使用**](/docs/template-design-integrations) — 這些 actions 如何公開給其他應用程式和外部代理
 - [**Actions**](/docs/actions-overview) — 這個範本所建立於其上的 action 系統
 - [**共用**](/docs/sharing) — `design_shares` 所使用的共用授權模型
-- [**擴充功能**](/docs/extensions) — 編輯器擴充功能插槽背後的沙盒和橋接 API

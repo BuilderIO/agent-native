@@ -13,8 +13,7 @@ export const gmailAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/gmail-alternatives/gmail-compose-by-google.webp",
         alt: "Google’s illustration of the Gmail compose window with a message being written",
-        caption:
-          "Writing a message in Gmail. This is Google’s own illustration, not a screenshot.",
+        caption: "Writing a message in Gmail.",
         source: "https://workspace.google.com/products/gmail/",
       },
     ],
@@ -87,7 +86,7 @@ export const gmailAlternatives: AlternativesGuide = {
         good: [
           "**You keep your address and your mail.** It connects to Gmail, so there’s nothing to import and nobody needs a new address for you.",
           "**Your Gmail filters should still run.** Google applies them to incoming mail. We haven’t tested them with Agent-Native Mail, so check yours after you connect.",
-          "**You can work from the keyboard.** The Store listing says you can move through conversations with the keyboard and see the thread as you reply.",
+          "**You can work from the keyboard.** Our listing says you can move through conversations with the keyboard and see the thread as you reply.",
         ],
         bad: [
           "**Disconnecting doesn’t delete what it stored.** Its privacy policy says you have to get in touch to have that removed.",

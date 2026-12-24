@@ -55,7 +55,7 @@ describe("FrameworkHome", () => {
     }
     expect(
       screen.getByRole("link", { name: mods.link }).getAttribute("href"),
-    ).toBe("/docs/mod-cli-publish/");
+    ).toBe("/docs/mod-your-app/");
     expect(
       screen
         .getByRole("link", { name: stack.integrations })

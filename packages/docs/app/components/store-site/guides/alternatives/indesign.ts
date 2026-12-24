@@ -93,16 +93,12 @@ export const indesignAlternatives: AlternativesGuide = {
         "A free page layout app for Mac, Windows, Linux and the browser that follows InDesign closely.",
       slides: [
         {
-          src: "/store-preview/apps/designcraft.webp",
-          width: 1600,
-          height: 1000,
-          alt: "A magazine spread in DesignCraft with linked text frames and the Properties panel open",
+          src: "/store-preview/guides/designcraft/coastal-light.png",
+          width: 1440,
+          height: 900,
+          alt: "A lighthouse photo on the left page of Coastal light and two columns of text on the right, with one text frame selected in DesignCraft",
           caption:
-            "In DesignCraft’s built-in sample magazine, a blue line connects the text frames across the spread.",
-          credit: {
-            text: "DesignCraft picture by the ArtCraft team, MIT or Apache 2.0 license",
-            href: "https://github.com/storytold/designcraft/tree/v0.22.0/docs/images",
-          },
+            "Our sample spread in DesignCraft 0.22.0 on the web. The type settings for the column under “The tower” appear on the right.",
         },
       ],
       review: {
@@ -179,7 +175,7 @@ export const indesignAlternatives: AlternativesGuide = {
   },
   compatibility: {
     heading: "Will your InDesign files open?",
-    body: "**Keep a PDF from InDesign beside the layout.** When we used DesignCraft’s command-line tool to open a flyer without its fonts, text no longer fit in 24 places. A leaflet lost three headings. Install the original fonts before you open the file.\n\n**Check the end of each text frame.** If the last few words are missing, enlarge the frame or shorten the text before exporting a PDF.\n\n**Endnotes disappear.** DesignCraft’s importer skips them in .indd and IDML files without warning. Keep work that depends on endnotes in InDesign.\n\n**DesignCraft can’t save .indd.** To send an editable layout back, export IDML and ask your colleague to check it in InDesign before you commit to the job.",
+    body: "**5 of 16 layouts passed.** Of the eleven that failed, three shifted colors, two lost front pages, two broke lines differently, one moved a frame or picture, one brought italic words back upright, one lost the space between paragraphs, and one crashed InDesign both times we opened the file DesignCraft saved.\n\nInDesign had opened its own exchange copy of that last layout normally just before the second crash. We couldn’t compare the pages.\n\nIn the three layouts where colors shifted, the color values in the files did not change, but the returned files are missing their color profile. We didn’t test whether that causes the shift.\n\nFour of the five layouts that passed come from the same project. None of the five layouts that passed had linked pictures, and all nine judged layouts with linked pictures failed, not always because of the pictures.\n\nLinked pictures show as missing at first. Choose their folder once in the Links panel to bring them back. They’re then saved inside the file instead of linked to your picture files. EPS pictures stayed missing in our test.\n\nWe tested DesignCraft 0.22.0, the web edition Get installs. The desktop app is not part of this count.\n\nOf the 20 layouts in the set, 16 are in the count. Three are not judged because InDesign’s own reference copy leaves out over half of a page or over half of the text, and we left one out before the test because we may not take pictures of it.\n\n**Keep a PDF from InDesign beside the layout.** When we used DesignCraft’s command-line tool to open a flyer without its fonts, text no longer fit in 24 places. A leaflet lost three headings. Install the original fonts before you open the file.\n\n**Check the end of each text frame.** If the last few words are missing, enlarge the frame or shorten the text before exporting a PDF.\n\n**Endnotes disappear.** DesignCraft’s importer skips them in .indd and IDML files without warning. Keep work that depends on endnotes in InDesign.\n\n**DesignCraft can’t save .indd.** To send an editable layout back, export IDML and ask your colleague to check it in InDesign before you commit to the job.",
     evidence: {
       label: "The open report about endnotes",
       href: "https://github.com/storytold/designcraft/issues/3941",

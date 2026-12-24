@@ -13,7 +13,7 @@ export const solidworks: OriginalGuide = {
       src: "/store-preview/guides/solidworks/control-panel-solidworks.webp",
       alt: "A machine control panel in SOLIDWORKS with its small fasteners selected in blue",
       caption:
-        "SOLIDWORKS 2026 highlights small components in a control panel. Image from SOLIDWORKS.",
+        "SOLIDWORKS 2026 highlights small components in a control panel.",
       source:
         "https://blogs.solidworks.com/products/solidworks/whats-new-in-solidworks-2026-design",
       width: 800,
@@ -23,7 +23,7 @@ export const solidworks: OriginalGuide = {
       src: "/store-preview/guides/solidworks/wiring-solidworks.webp",
       alt: "Cables routed through a see-through electronics enclosure in SOLIDWORKS",
       caption:
-        "Routing cables through an enclosure in SOLIDWORKS 2026. This needs the Premium plan, $4,716 a year. SOLIDWORKS’ own picture.",
+        "Routing cables through an enclosure in SOLIDWORKS 2026. This needs the Premium plan, $4,716 a year.",
       source:
         "https://blogs.solidworks.com/products/solidworks/whats-new-in-solidworks-2026-design",
       width: 800,

@@ -22,7 +22,7 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Why can I see a photo in DesignCraft if its link is missing?",
-      "**The photo may be a preview.** The Store edition won’t automatically find artwork or fonts beside the document. Relink the original photos in DesignCraft and check the fonts before exporting. Keep the artwork with the IDML in case any images still depend on external files.",
+      "**The photo may be a preview.** The Agent-Native version won’t automatically find artwork or fonts beside the document. Relink the original photos in DesignCraft and check the fonts before exporting. Keep the artwork with the IDML in case any images still depend on external files.",
       "How DesignCraft loads linked files",
       "https://github.com/storytold/designcraft/blob/d1cedf0989c950dabd1204e6e343b40510f42feb/crates/engine/src/cmd/interchange.rs#L182-L205",
     ],
@@ -48,7 +48,7 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "My Mac has no NVIDIA card. Can ComfyUI still run?",
-      "**Yes. The Store edition runs on the CPU.** Open start-here-no-model.json under Workflows and run it offline to see a solid color inverted. For text-to-image generation, you’ll need to supply a compatible model.",
+      "**Yes. The Agent-Native version runs on the CPU.** Open start-here-no-model.json under Workflows and run it offline to see a solid color inverted. For text-to-image generation, you’ll need to supply a compatible model.",
       "ComfyUI hardware requirements",
       "https://docs.comfy.org/installation/system_requirements",
     ],
@@ -118,7 +118,7 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Why can I select a DWG file but not open it?",
-      "**The Store edition can’t read or write DWG.** The file picker still lists it. Ask the sender to export a DXF copy, or keep the job in AutoCAD if the contractor needs DWG back.",
+      "**The Agent-Native version can’t read or write DWG.** The file picker still lists it. Ask the sender to export a DXF copy, or keep the job in AutoCAD if the contractor needs DWG back.",
       "DWG support in the web build",
       "https://github.com/storytold/craft-libs/blob/8fa4db64a9bb943520259ea95331a303ba788f21/crates/dwg/src/lib.rs#L1690-L1720",
     ],
@@ -194,7 +194,7 @@ export const artsQuestions: Record<string, Question[]> = {
   "substance-3d-painter": [
     [
       "Why can’t I change a MaterialCraft slider in TextureCraft?",
-      "**Edit the original graph in MaterialCraft.** The Store edition of TextureCraft can show settings saved with a linked material, but changing them requires the MaterialCraft command-line tool. Ask for the editable project if you only received the .mcmat file.",
+      "**Edit the original graph in MaterialCraft.** The Agent-Native version of TextureCraft can show settings saved with a linked material, but changing them requires the MaterialCraft command-line tool. Ask for the editable project if you only received the .mcmat file.",
       "How TextureCraft handles linked controls",
       "https://github.com/storytold/texturecraft/blob/ba453860ff28cca2a571b95cebbe19753a8713e5/crates/ui-egui/src/fill_material_panel.rs#L124-L125",
     ],
@@ -244,7 +244,7 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can a painter adjust the wear after I send the material?",
-      "**Send the .mcraft project so the painter can change wear in MaterialCraft.** In the Store edition, Send to TextureCraft can’t write to a shared library. File → Export material requests a download in .mcmat format, but Store TextureCraft can’t apply that file to the mesh.",
+      "**Send the .mcraft project so the painter can change wear in MaterialCraft.** In the Agent-Native version, Send to TextureCraft can’t write to a shared library. File → Export material requests a download in .mcmat format, but the Agent-Native version of TextureCraft can’t apply that file to the mesh.",
       "Why Send to TextureCraft needs a shared folder",
       "https://github.com/storytold/materialcraft/blob/c913d46dd0d04061be13b885212dc366e6a89123/crates/engine/src/material_cmds.rs#L91-L115",
     ],
@@ -288,7 +288,7 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I close my laptop while T3 Code works?",
-      "**The host needs to stay awake.** The Store runs T3 Code on your Mac. For work that should continue with the lid closed, set up T3 Code separately on an always-on computer and connect remotely.",
+      "**The host needs to stay awake.** Agent-Native runs T3 Code on your Mac. For work that should continue with the lid closed, set up T3 Code separately on an always-on computer and connect remotely.",
       "T3 Code remote access",
       "https://github.com/pingdotgg/t3code/blob/main/docs/user/remote-access.md",
     ],

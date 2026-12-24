@@ -84,7 +84,7 @@ export const superhuman: GuideData = {
         id: "keyboard",
         name: "Clear mail from the keyboard",
         values: ["verified", "verified"],
-        note: "The Store listing says you can work through your inbox from the keyboard.",
+        note: "Our listing says you can work through your inbox from the keyboard.",
         sources: [
           "https://help.superhuman.com/hc/en-us/articles/46005701270541-Keyboard-Shortcuts-in-Superhuman-Mail",
           "https://www.agent-native.com/apps/store/mail/",
@@ -209,5 +209,5 @@ export const superhuman: GuideData = {
   takeaway:
     "**Try Agent-Native Mail alongside Superhuman if you use Gmail and want a free inbox.** Keep Superhuman if you use Microsoft 365 or rely on read receipts.",
   method:
-    "Superhuman’s answers come from its plans and help pages, and we haven’t used it. This page covers the newer Agent-Native Mail web app. We used its Store listing and published mod pictures. Anything we couldn’t confirm is marked unknown. We don’t grade an app’s features while the unknown ones could change its grade. We make Agent-Native Mail. We counted firsthand reports about Superhuman on Hacker News. A user feedback grade needs 40 reports. Compatibility doesn’t apply here. Both apps open the same mailbox, and neither has a file format of its own for another app to open.",
+    "Superhuman’s answers come from its plans and help pages, and we haven’t used it. This page covers the newer Agent-Native Mail web app. We used its listing in Apps & Mods and published mod pictures. Anything we couldn’t confirm is marked unknown. We don’t grade an app’s features while the unknown ones could change its grade. We make Agent-Native Mail. We counted firsthand reports about Superhuman on Hacker News. A user feedback grade needs 40 reports. Compatibility doesn’t apply here. Both apps open the same mailbox, and neither has a file format of its own for another app to open.",
 };

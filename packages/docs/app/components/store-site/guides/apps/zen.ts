@@ -1,3 +1,4 @@
+import { browserPerformance } from "../browser-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -10,7 +11,9 @@ export const zen: AppGuide = {
     "Zen suits Arc users who want their spaces and pinned tabs back. Choose another browser if you watch Netflix on a Mac or Windows PC, or need a phone app.",
   intro:
     "If you used Arc, Zen’s sidebar will look familiar right down to the folders of pinned tabs. Can you bring your old spaces with you, and what will you miss when you switch to a browser built on Firefox?",
-  edition: "December 2026 · Zen 1.27.1b for Mac · Based on documentation",
+  performance: browserPerformance.summary,
+  edition:
+    "December 2026 · Zen 1.27.1b for Mac · Based on documentation, plus our speed test",
   choice: "A free, open-source browser that works like Arc",
   reason:
     "Zen puts each project’s tabs in its own space and lets you keep work and personal sign-ins apart.",

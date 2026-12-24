@@ -9,6 +9,7 @@ import {
 import { highlightsFor } from "../components/store-site/guides/highlights";
 import {
   fileTableMarkdown,
+  galleryMarkdown,
   inlineMarkdown,
   pointsMarkdown,
   studyMarkdown,
@@ -81,7 +82,9 @@ export function reviewReport(review: AppGuide) {
               {
                 ...shared,
                 ...(review.speed && { scope: review.speed }),
-                runs: shared.runs.filter((run) => pair.apps.includes(run.app)),
+                runs: shared.fullGroup
+                  ? shared.runs
+                  : shared.runs.filter((run) => pair.apps.includes(run.app)),
               },
             ]
           : []),
@@ -180,6 +183,11 @@ export function buildReviewPages(
   return reviews.map((review) => {
     const canonical = new URL(review.path, siteUrl);
     const original = reviewOriginal(review);
+    const windows = review.pairs?.windows ?? [review.window, original.window];
+    const slides = review.pairs?.slides ?? [
+      ...review.slides,
+      ...original.slides,
+    ];
     const outside = outsideApp(review.name);
     const {
       score: row,
@@ -222,7 +230,10 @@ export function buildReviewPages(
       ...(verdict ? pointsMarkdown(verdict, "##") : []),
       "## " + review.headline,
       review.body,
-
+      ...galleryMarkdown([...(windows[0] ? windows : []), ...slides]),
+      ...(original.interfaceLink
+        ? [inlineMarkdown([original.interfaceLink])]
+        : []),
       review.result,
       review.snag,
       ...(review.proof
@@ -264,7 +275,7 @@ export function buildReviewPages(
       ...trials.flatMap((t) => [
         t.scope,
         t.summary,
-        ...t.runs.flatMap(({ app }) => t.gradeNotes?.[app] ?? []),
+        ...new Set(t.runs.flatMap(({ app }) => t.gradeNotes?.[app] ?? [])),
         ...t.runs.flatMap((r) =>
           r.tasks.map(
             (task) =>

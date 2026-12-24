@@ -13,7 +13,7 @@ export const onenoteAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/onenote/official-onenote.webp",
         alt: "OneNote for Mac with handwritten notes around a hummingbird diagram",
-        caption: "OneNote, handwriting over a diagram. Picture by Microsoft.",
+        caption: "OneNote, handwriting over a diagram.",
         source:
           "https://support.microsoft.com/en-us/onenote/media/on16-onenote2016-mac-screenshot.png",
       },
@@ -120,7 +120,7 @@ export const onenoteAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "On a Mac, NoteCraft opens with a ribbon, colored sections and a page you can click anywhere to type. **The Store edition runs in a browser and keeps edits only while the tab is open.**",
+          "On a Mac, NoteCraft opens with a ribbon, colored sections and a page you can click anywhere to type. **The Agent-Native version runs in a browser and keeps edits only while the tab is open.**",
         good: [
           "**You can bring in old notebooks.** On a Mac, NoteCraft’s import tool converted all five OneNote notebooks we tried. The tool reported missing pictures or files in two notebooks, so check the pages you rely on.",
           "**You can read your notes without NoteCraft.** The desktop app saves each page in a folder with its text and pictures.",

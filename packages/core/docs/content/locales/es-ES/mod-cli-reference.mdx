@@ -50,7 +50,7 @@ T3 Code se abre en el navegador con datos propios, por lo que no verás tus chat
 | `shortcut add <app>`             | Crea un lanzador de macOS en `~/Applications`. Acepta `--dir`.                                                                                                                             |
 | `shortcut remove <app>`          | Elimina el lanzador y conserva la copia de trabajo. Acepta `--dir`.                                                                                                                        |
 | `search [query]`, `find [query]` | Busca en ID, títulos, resúmenes y nombres de aplicaciones. Omite la consulta para explorar. Filtra con `--repo`.                                                                           |
-| `info <ref>`                     | Muestra los detalles de un ID de la Tienda, un ID de origen, un paquete local o un mod de GitHub.                                                                                          |
+| `info <ref>`                     | Muestra los detalles de un ID de Apps y mods, un ID de origen, un paquete local o un mod de GitHub.                                                                                        |
 | `skills install`                 | Instala las [cinco habilidades](/docs/skills/#skills). Usa `--agent <name>` para elegir un agente. `--yes` omite las preguntas e instala en el proyecto salvo que añadas `--global`.       |
 
 ## Comandos de pila {#stack}
@@ -65,7 +65,7 @@ Para una [pila](/docs/mod-cli-stack/) en `~/Projects/apps/excalidraw`, usa `--re
 | `remove <id>...`      | Quita de 1 a 100 mods instalados por su ID.                                                                                                       |
 | `rollback`            | Deshace el último cambio de la pila en un nuevo commit.                                                                                           |
 
-`add` acepta ID de la Tienda, carpetas de paquetes locales, `owner/repo/path@ref` y [enlaces de GitHub](/docs/mod-cli-stack/#github). Sin `--repo`, busca una instalación compatible antes de probar la copia de trabajo actual.
+`add` acepta ID de Apps y mods, carpetas de paquetes locales, `owner/repo/path@ref` y [enlaces de GitHub](/docs/mod-cli-stack/#github). Sin `--repo`, busca una instalación compatible antes de probar la copia de trabajo actual.
 
 ## Creación de mods {#authoring}
 
@@ -83,7 +83,7 @@ npx an-mod@latest update --check
 npx an-mod@latest updates status
 ```
 
-`update --check` compara las instalaciones de la CLI y sus mods de la Tienda con el catálogo. Incluye aplicaciones inactivas e indica qué copias se han omitido, por ejemplo, las que tienen cambios pendientes de commit. No aplica actualizaciones.
+`update --check` compara las instalaciones de la CLI y sus mods de Apps y mods con el catálogo. Incluye aplicaciones inactivas e indica qué copias se han omitido, por ejemplo, las que tienen cambios pendientes de commit. No aplica actualizaciones.
 
 `updates enable` programa una comprobación a las 10 de la mañana, hora local, cada día (`--daily`) o los lunes (`--weekly`). Usa el entorno de ejecución de Node instalado y una copia de la CLI. El programador pasa `--scheduled` para omitir las comprobaciones que aún no tocan y limitarse a las aplicaciones abiertas mediante la CLI o su lanzador en los últimos 30 días.
 
@@ -95,7 +95,7 @@ El archivo de bloqueo `.agent-native/mods.lock.json` registra el commit inicial 
 
 Por defecto, `install` parte del proyecto original. `--desktop-base` aplica los parches de Desktop del catálogo a una nueva copia de la CLI si están disponibles. La copia de Desktop queda intacta.
 
-Usa `desktop:excalidraw` para seleccionar una instalación de Desktop. En macOS, `open` puede solicitar el inicio en el perfil predeterminado de Desktop. Si hay un único mod compatible de la Tienda, `add` devuelve `requires_desktop` y un enlace. Completa el cambio en Desktop.
+Usa `desktop:excalidraw` para seleccionar una instalación de Desktop. En macOS, `open` puede solicitar el inicio en el perfil predeterminado de Desktop. Si hay un único mod compatible de Apps y mods, `add` devuelve `requires_desktop` y un enlace. Completa el cambio en Desktop.
 
 ## Códigos de salida {#exit-codes}
 

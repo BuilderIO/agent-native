@@ -162,9 +162,9 @@ export const posthog: AppGuide = {
       "https://posthog.com/pricing",
     ],
     [
-      "Do I need a PostHog account to use the app from this Store?",
+      "Do I need a PostHog account to use the Agent-Native version?",
       "**Yes, a PostHog Cloud account.** On a dashboard, the Pin baseline mod lets you compare loaded number tiles with their values when you pinned them. Changing dates or leaving the dashboard clears the comparison.",
-      "PostHog in the Store",
+      "PostHog in Apps & Mods",
       "https://www.agent-native.com/apps/store/posthog/",
     ],
   ],

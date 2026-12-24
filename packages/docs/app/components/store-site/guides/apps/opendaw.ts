@@ -9,14 +9,14 @@ export const opendaw: AppGuide = {
     "openDAW review: Can a free browser studio replace Ableton Live in 2027?",
   description:
     "openDAW suits beat makers who want a free browser studio. Keep Ableton Live if you build a vocal from several takes or depend on VST plug-ins.",
-  edition: "Store edition · openDAW Studio 0.5.2",
+  edition: "Agent-Native version · openDAW Studio 0.5.2",
   choice: "A free music studio that opens in your browser",
   reason:
     "openDAW lets you build beats and full arrangements with its own instruments, for free. It can’t load the VST plug-ins you already own.",
   slides: [],
   verdict: {
     intro:
-      "You can build a beat in openDAW without installing a synth. **Use the website if you want to play the bass line on a MIDI keyboard.** The Store edition blocks hardware input and keeps its own copy of your projects.",
+      "You can build a beat in openDAW without installing a synth. **Use the website if you want to play the bass line on a MIDI keyboard.** The Agent-Native version blocks hardware input and keeps its own copy of your projects.",
     good: [
       "**The instruments are free.** Start with a drum pattern and add a bass line using the sounds that come with openDAW.",
       "**The same studio runs on Linux.** If your class uses a mix of Linux, Mac and Windows computers, everyone can work in the browser. You can take a project with you by exporting a bundle.",
@@ -24,8 +24,8 @@ export const opendaw: AppGuide = {
     ],
     bad: [
       "**Your plug-ins won’t come along.** openDAW can’t load VSTs. It runs WebCLAP plug-ins, which are made for browsers, so look for a replacement before you move a song that leans on one synth.",
-      "**The Store version can’t record a microphone or a MIDI keyboard.** Use the openDAW website when you want to sing or play something in.",
-      "**The website and the Store keep separate copies.** The Store saves projects in its own profile. Export a project bundle (.odb) before you change computers.",
+      "**The Agent-Native version can’t record a microphone or a MIDI keyboard.** Use the openDAW website when you want to sing or play something in.",
+      "**The website and the Agent-Native version keep separate copies.** The Agent-Native version saves projects in its own profile. Export a project bundle (.odb) before you change computers.",
     ],
   },
   headline: "Can openDAW replace Ableton Live?",
@@ -35,7 +35,7 @@ export const opendaw: AppGuide = {
   snag: "A VST instrument won’t appear in openDAW’s instrument list. Its manual describes a different plug-in format called WebCLAP, made for browsers.",
   comparison: "Features",
   tradeoff:
-    "**Recording a singer is where the difference shows.** Ableton’s guide describes how to piece together one vocal from the best lines of several takes. The openDAW manual says the website puts each take on a separate track. The Store edition blocks microphone input altogether.",
+    "**Recording a singer is where the difference shows.** Ableton’s guide describes how to piece together one vocal from the best lines of several takes. The openDAW manual says the website puts each take on a separate track. The Agent-Native version blocks microphone input altogether.",
   compatibility: {
     heading: "Can I open my Ableton Live songs in openDAW?",
     body: "**Keep the Live Set and export the parts you need.** For a bass line you want to rewrite, export its clip as MIDI. To keep the sound of the synth, export the track as audio. Give every audio track the same starting point so you can line them up in openDAW. The original devices and scene grid stay in Live.",
@@ -48,7 +48,7 @@ export const opendaw: AppGuide = {
     "**Choose openDAW for beats and arrangements built around its own instruments.** Use the website to record a voice or play a MIDI keyboard. **Keep Ableton Live if you rely on VST plug-ins or assemble a vocal from several takes.**",
   method: [
     [
-      "Ableton Live sets the standard for its own files, so we didn't measure its A for compatibility.",
+      "Ableton Live sets the standard for its own files, so we didn’t measure its A for compatibility.",
     ],
   ],
   original: "ableton-live",
@@ -72,7 +72,7 @@ export const opendaw: AppGuide = {
       blocks: [
         {
           text: [
-            "Export a project bundle (.odb). The Store edition keeps your projects and imported sounds in its own profile, separate from the website. Keep the bundle alongside the finished mix so you can edit the notes again.",
+            "Export a project bundle (.odb). The Agent-Native version keeps your projects and imported sounds in its own profile, separate from the website. Keep the bundle alongside the finished mix so you can edit the notes again.",
           ],
         },
       ],
@@ -93,13 +93,13 @@ export const opendaw: AppGuide = {
   notes: {
     loops: "Both start and stop groups of clips while the song plays.",
     "midi-keyboard":
-      "The openDAW website can record a MIDI keyboard. The Store edition blocks hardware MIDI.",
+      "The openDAW website can record a MIDI keyboard. The Agent-Native version blocks hardware MIDI.",
     warping:
       "Ableton Live calls this warping. openDAW can stretch audio to follow the tempo too.",
     takes:
-      "Ableton Live lets you build one performance from the best parts of each take. The openDAW website keeps every take on its own track. The Store version can’t record a microphone or a MIDI keyboard.",
+      "Ableton Live lets you build one performance from the best parts of each take. The openDAW website keeps every take on its own track. The Agent-Native version can’t record a microphone or a MIDI keyboard.",
     controller:
-      "The openDAW website can link a knob or pad to a control on screen. The Store version can’t.",
+      "The openDAW website can link a knob or pad to a control on screen. The Agent-Native version can’t.",
     notes: "In openDAW you can enter a part one note at a time.",
     automation: "openDAW can change the tempo over time too.",
     "mix-export": "Both can save a finished mix as audio.",
@@ -119,19 +119,19 @@ export const opendaw: AppGuide = {
     ],
     [
       "Can openDAW use my MIDI keyboard or microphone?",
-      "The website’s recording guide explains how to choose your input. The Store edition blocks both devices, so use the website if you want to sing or play a part.",
+      "The website’s recording guide explains how to choose your input. The Agent-Native version blocks both devices, so use the website if you want to sing or play a part.",
       "Recording in openDAW",
       "https://opendaw.studio/manuals/recording",
     ],
     [
       "Does openDAW work without the internet?",
-      "The Store edition runs locally with software instruments and your own audio files. It blocks online samples and cloud services. One person who tried the website without a connection got a blank page.",
-      "What the Store version changes",
+      "The Agent-Native version runs locally with software instruments and your own audio files. It blocks online samples and cloud services. One person who tried the website without a connection got a blank page.",
+      "What the Agent-Native version changes",
       "https://github.com/BuilderIO/agent-native/blob/c1660ce0f86150cbca547f63f038046b572691e9/mods/opendaw/SOURCE.md#L7",
     ],
     [
       "Can two people work on one song in openDAW?",
-      "Yes, on the openDAW website, in what it calls a live room. The Store version doesn’t have it.",
+      "Yes, on the openDAW website, in what it calls a live room. The Agent-Native version doesn’t have it.",
       "Live rooms in openDAW",
       "https://opendaw.studio/manuals/live-rooms",
     ],

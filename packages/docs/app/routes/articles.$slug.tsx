@@ -48,6 +48,7 @@ export function articleDataFor(
   );
   return {
     article: publicArticle(article),
+    ...(article.title !== entry.title && { englishTitle: entry.title }),
     useCase: useCasePage
       ? { slug: useCasePage.slug, title: useCasePage.title }
       : null,
@@ -78,6 +79,7 @@ export const meta = ({
           params?.locale,
           content.article.og_image,
           content.article.title,
+          content.englishTitle,
         ),
         ...localeAlternates(
           `${ARTICLES_BASE}/${content.article.slug}/`,

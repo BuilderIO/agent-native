@@ -20,7 +20,7 @@ const questions: Partial<Record<string, Question[]>> = {
   word: [
     [
       "Can I send a WordCraft document to someone who uses Word?",
-      "**Save a DOCX for editing and a PDF for reference.** Your recipient can compare the two if a missing font moves a heading or changes where a page ends.",
+      "**Send a test copy first.** WordCraft saves .docx files, but we haven’t finished testing them in Word. If your reader only needs a PDF, try the Mac app. In our test, it exported a short document to PDF. In the web edition, exporting to PDF did nothing, though saving as .docx worked.",
       "WordCraft’s supported formats",
       "https://github.com/storytold/wordcraft/blob/261c6192c03d90fe6de6ca2ccd4beae37f865159/README.md",
     ],
@@ -102,7 +102,7 @@ const questions: Partial<Record<string, Question[]>> = {
     ],
     [
       "Why is the Duplicates page empty after I upload a burst?",
-      "**Immich checks for identical files during upload.** Finding similar shots takes machine learning, which the Store edition disables. Rank sharpness sorts existing groups by edge contrast. To compare a burst, select two frames and use the optional Compare details mod.",
+      "**Immich checks for identical files during upload.** Finding similar shots takes machine learning, which the Agent-Native version disables. Rank sharpness sorts existing groups by edge contrast. To compare a burst, select two frames and use the optional Compare details mod.",
       "How Immich decides when to look for similar photos",
       "https://github.com/immich-app/immich/blob/3cda48cf1587ab1d7bece6a52418bc78b4f98789/server/src/utils/misc.ts#L94-L102",
     ],
@@ -114,7 +114,7 @@ const questions: Partial<Record<string, Question[]>> = {
     ],
     [
       "Can I try Immich without moving my photo folders?",
-      "**Upload copies of a few pictures to the Store library.** To browse folders in place, you need a separate Immich server with the folders mounted as an external library.",
+      "**Upload copies of a few pictures to the Agent-Native version.** To browse folders in place, you need a separate Immich server with the folders mounted as an external library.",
       "Immich’s external library guide",
       "https://docs.immich.app/features/libraries/",
     ],
@@ -132,25 +132,25 @@ const questions: Partial<Record<string, Question[]>> = {
     ],
     [
       "Can I back up just my camera roll?",
-      "**The Store library is local to your computer.** With a separate server that your phone can reach, you can select just the camera roll in the Immich mobile app.",
+      "**The Agent-Native version is local to your computer.** With a separate server that your phone can reach, you can select just the camera roll in the Immich mobile app.",
       "Set up mobile backup",
       "https://docs.immich.app/features/mobile-backup/",
     ],
     [
       "Can I share a trip album without leaving the link open forever?",
-      "**A link to the Store library won’t open on a friend’s device.** On a separate Immich server that guests can reach, set an expiration date and a password.",
+      "**A link from the Agent-Native version of Immich won’t open on a friend’s device.** On a separate Immich server that guests can reach, set an expiration date and a password.",
       "Sharing controls",
       "#matrix-share-by-link",
     ],
     [
       "Can I search for “dog on a beach”?",
-      "**The Store edition has machine learning turned off.** Waiting for indexing won’t enable descriptive search. For that feature, use an Immich server with machine learning enabled.",
+      "**The Agent-Native version has machine learning turned off.** Waiting for indexing won’t enable descriptive search. For that feature, use an Immich server with machine learning enabled.",
       "Descriptive search",
       "#matrix-search-by-description",
     ],
     [
       "Can I automatically share just the photos of my child?",
-      "Google Photos offers **partner sharing by person** where face grouping is available. The Store library can’t share with another device. On a separate Immich server, use a selected album to limit which photos someone can see.",
+      "Google Photos offers **partner sharing by person** where face grouping is available. The Agent-Native version can’t share with another device. On a separate Immich server, use a selected album to limit which photos someone can see.",
       "Partner sharing",
       "#matrix-partner-sharing",
     ],
@@ -176,7 +176,7 @@ const questions: Partial<Record<string, Question[]>> = {
     ],
     [
       "Will FilmCraft generate captions automatically?",
-      "**The Store edition can’t generate captions from speech.** Import an SRT file or type the lines on the timeline. Some standalone FilmCraft builds can transcribe audio after you download a speech model.",
+      "**The Agent-Native version can’t generate captions from speech.** Import an SRT file or type the lines on the timeline. Some standalone FilmCraft builds can transcribe audio after you download a speech model.",
       "Automatic captions",
       "#matrix-automatic-captions",
     ],
@@ -189,8 +189,8 @@ const questions: Partial<Record<string, Question[]>> = {
   ],
   lightroom: [
     [
-      "Can I bring my Lightroom Classic catalog into the Store edition?",
-      "**The Store edition imports photos directly.** To import a .lrcat file, open standalone LightCraft on your desktop and choose File → Import Lightroom Catalog. Create a new library and check a collection you know well. The original photos stay in place.",
+      "Can I bring my Lightroom Classic catalog into the Agent-Native version?",
+      "**The Agent-Native version imports photos directly.** To import a .lrcat file, open standalone LightCraft on your desktop and choose File → Import Lightroom Catalog. Create a new library and check a collection you know well. The original photos stay in place.",
       "LightCraft’s catalog import guide",
       "https://github.com/storytold/lightcraft/blob/84fad67b66816941bd8b35adf86f60ec5155413c/docs/lightroom-catalog-import.md",
     ],
@@ -426,7 +426,7 @@ const questions: Partial<Record<string, Question[]>> = {
     ],
     [
       "Is the open-source version the same as the VS Code I download from Microsoft?",
-      "**They share an editor core.** Microsoft adds proprietary parts to its distribution. The Store edition uses code-server, so the extension catalog and remote workflow differ.",
+      "**They share an editor core.** Microsoft adds proprietary parts to its distribution. The Agent-Native version uses code-server, so the extension catalog and remote workflow differ.",
       "See what you can customize",
       "#matrix-customize-the-source",
     ],

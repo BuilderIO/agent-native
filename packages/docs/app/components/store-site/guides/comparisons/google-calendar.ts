@@ -50,7 +50,7 @@ export const googleCalendar: GuideData = {
         id: "google-events",
         name: "Your Google events",
         values: ["verified", "verified"],
-        note: "Our Store listing says Agent-Native Calendar can sync changes with Google Calendar.",
+        note: "Our listing says Agent-Native Calendar can sync changes with Google Calendar.",
         sources: [
           "https://support.google.com/calendar/answer/2465776?hl=en",
           "https://www.agent-native.com/apps/store/calendar/",
@@ -77,7 +77,7 @@ export const googleCalendar: GuideData = {
         id: "booking",
         name: "Booking page",
         values: ["verified", "verified"],
-        note: "A free personal Google account gets one booking page, but Workspace Frontline and Essentials don’t include any. Our Store listing says guests can choose from your bookable hours in Agent-Native Calendar.",
+        note: "A free personal Google account gets one booking page, but Workspace Frontline and Essentials don’t include any. Our listing says guests can choose from your bookable hours in Agent-Native Calendar.",
         sources: [
           "https://support.google.com/calendar/answer/16287038?hl=en",
           "https://www.agent-native.com/apps/store/calendar/",
@@ -162,13 +162,13 @@ export const googleCalendar: GuideData = {
   questions: [
     [
       "Will my Google Calendar events move?",
-      "You can keep your Google Calendar. Our Store listing says Agent-Native Calendar syncs changes with it.",
-      "Agent-Native Calendar in the Store",
+      "You can keep your Google Calendar. Our listing says Agent-Native Calendar syncs changes with it.",
+      "Agent-Native Calendar in Apps & Mods",
       "https://www.agent-native.com/apps/store/calendar/",
     ],
     [
       "Is Agent-Native Calendar a free Calendly alternative?",
-      "Our Store listing says guests can choose from your bookable hours. A free personal Google account already includes one booking page, so start there.",
+      "Our listing says guests can choose from your bookable hours. A free personal Google account already includes one booking page, so start there.",
       "What Google’s free and paid booking pages include",
       "https://support.google.com/calendar/answer/16287038?hl=en",
     ],
@@ -194,5 +194,5 @@ export const googleCalendar: GuideData = {
   takeaway:
     "**Stay with Google Calendar if clients book you, you charge for appointments or you plan from your phone.** Try Agent-Native Calendar if its mods interest you and you have a Google account with nothing important in it.",
   method:
-    "Google Calendar’s answers come from Google’s help pages. This page covers the newer Agent-Native Calendar web app. The Focus Blocks mod comes from our published picture. Anything we couldn’t confirm is marked unknown, and too much is unknown to grade its features yet. We make Agent-Native Calendar.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Calendar.\n\nGoogle Calendar is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
+    "Google Calendar’s answers come from Google’s help pages. This page covers the newer Agent-Native Calendar web app. The Focus Blocks mod comes from our published picture. Anything we couldn’t confirm is marked unknown, and too much is unknown to grade its features yet. Agent-Native Calendar couldn’t import four calendar files with repeating events that we made for a test. The app told us to import them in Google Calendar instead. We make Agent-Native Calendar.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Calendar.\n\nGoogle Calendar is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
 };

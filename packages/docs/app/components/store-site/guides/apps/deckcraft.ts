@@ -37,7 +37,7 @@ export const deckcraft: AppGuide = {
       "**There’s nothing to sign up for.** You don’t need an account or a subscription, there’s no built-in AI assistant, and the desktop app works offline on Mac, Windows and Linux.",
     ],
     bad: [
-      "**Check which fonts you need.** The web edition can’t use fonts installed on your computer. For a company typeface, use the desktop app with that font installed.",
+      "**Check which fonts you need.** Get installs the web edition, which can’t use fonts installed on your computer. For a company typeface, use the desktop app with that font installed.",
       "**Presenting is where surprises happen.** People have reported a crash as the show starts on a MacBook Pro with a Touch Bar, a video that didn’t start and private notes showing in a shared screen. DeckCraft’s documentation rules out WMV video and lists 64 animation effects.",
       "**You have to remember to save.** DeckCraft can recover work after a crash, but it doesn’t save as you go.",
     ],
@@ -67,10 +67,16 @@ export const deckcraft: AppGuide = {
       "PowerPoint sets the standard for its own files, so we didn't measure its A for compatibility.",
     ],
     [
-      "We removed PowerPoint’s Features grade because we couldn’t confirm four features, including opening decks with macros and printing handouts.",
+      "On December 23, 2026, we tried macros, changing a font and printing handouts in PowerPoint for Mac 16.118. We couldn’t confirm editing a deck together live. It counts as zero, and either answer leaves its Features letter the same.",
     ],
     [
       "We couldn’t verify a full year of dated releases for PowerPoint, so we removed its Development grade.",
+    ],
+    [
+      "DeckCraft’s web edition passed all three steps with 12 of 19 published PowerPoint files: 12 looked right in DeckCraft, all 19 opened in PowerPoint with our edit in place, and 18 copies looked right in PowerPoint. We give a letter only from 20 files.",
+    ],
+    [
+      "Two AI models each judged pictures of five slides in each deck, not every slide. Where they disagreed, a third model decided. Two of the seven failing decks each failed only because of one picture that was decided 2 to 1. We’d planned 20 decks, but too few passed our checks for picture rights and private details, so this is a count, not a grade. The web edition replaced some installed fonts, such as Arial, and its Rescan Installed Fonts button loaded nothing in our test. A different font alone didn’t count as a fault, and we didn’t prove that fonts caused any fail.",
     ],
   ],
   original: "powerpoint",
@@ -228,8 +234,8 @@ export const deckcraft: AppGuide = {
   reports: [
     {
       name: "DeckCraft",
-      love: "One reader likes how DeckCraft runs on a weak laptop. Another appreciates being able to script it.",
-      miss: "Presenters want to keep their notes off the shared screen. The report below comes from DeckCraft’s issue tracker.",
+      love: "One user likes how DeckCraft runs on a weak laptop. Another appreciates being able to script it.",
+      miss: "One presenter’s notes window also appeared on the shared screen. That report comes from DeckCraft’s issue tracker.",
       quotes: [
         {
           text: "I have to do powerpoint presentations all the time on a weak laptop and I can say that Deckcraft runs much better than LibreOffice",

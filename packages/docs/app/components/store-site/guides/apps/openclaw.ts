@@ -11,12 +11,12 @@ export const openclaw: AppGuide = {
   edition: "Documentation reviewed December 2026",
   choice: "A free assistant you run yourself",
   reason:
-    "**You control the schedule and permissions.** The Agent-Native Store edition leaves out schedules and chat apps.",
+    "**You control the schedule and permissions.** The Agent-Native version leaves out schedules and chat apps.",
   verdict: {
     intro:
       "One traveler used OpenClaw to post daily plans in a WhatsApp group. Before you put it in charge of a job, **check what it can reach**. OpenClaw’s guide explains which settings allow file changes and commands.",
     good: [
-      "**The full version can run recurring jobs.** OpenClaw’s guide explains how to put a task on a schedule. One person gets the price of silver every morning. The Store edition leaves out schedules and chat apps.",
+      "**The full version can run recurring jobs.** OpenClaw’s guide explains how to put a task on a schedule. One person gets the price of silver every morning. The Agent-Native version leaves out schedules and chat apps.",
       "**You choose where the model runs.** OpenClaw’s guide describes using a local model or a hosted provider. The full version lists WhatsApp, iMessage and Discord among its chat connections.",
       "**You can read and edit its memory.** OpenClaw keeps notes in files you control. One person keeps a history of those files so they can see what changed.",
     ],
@@ -62,7 +62,7 @@ export const openclaw: AppGuide = {
   takeaway:
     "**Choose the full version of OpenClaw if you want to manage recurring jobs yourself.** Try one routine and check the bill before adding others. **Stay with Manus if you need work to continue while your laptop sleeps** and have no other computer to leave on. Its guide explains how tasks run in the cloud.",
   feedback:
-    "The feature table draws on both makers’ documentation and the public settings for the Agent-Native Store edition of OpenClaw. The invoice and trip chats are OpenClaw’s examples. The Manus pictures come from its guides and blog.",
+    "The feature table draws on both makers’ documentation and the public settings for the Agent-Native version of OpenClaw. The invoice and trip chats are OpenClaw’s examples. The Manus pictures come from its guides and blog.",
   activity:
     "**OpenClaw’s public code changed more than 7,000 times a month** from June through November 2026. The chart includes automated changes to the original project. The Development grade counts months with a dated release.",
   method: [
@@ -131,7 +131,7 @@ export const openclaw: AppGuide = {
       blocks: [
         {
           text: [
-            "OpenClaw’s guide explains how to schedule a recurring task in the full version and send the result to a chat. **The Store edition has schedules turned off.** Manus’s free plan allows two schedules.",
+            "OpenClaw’s guide explains how to schedule a recurring task in the full version and send the result to a chat. **The Agent-Native version has schedules turned off.** Manus’s free plan allows two schedules.",
           ],
         },
         {

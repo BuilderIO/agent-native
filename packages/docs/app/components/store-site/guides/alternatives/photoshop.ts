@@ -4,7 +4,7 @@ import type { AlternativesGuide } from "../types";
 export const photoshopAlternatives: AlternativesGuide = {
   slug: "photoshop",
   heroNote:
-    "Get installs PhotoCraft’s web edition, while our editing examples and PSD grade come from the Mac app.",
+    "Get installs PhotoCraft’s web edition, while our editing examples come from the Mac app.",
   lead: "A Photoshop file can look right and still leave you with a headline you can’t edit. We tried **PhotoCraft** and **Compositor** to see what you can change for free and what a teammate gets back in Photoshop.",
   overview:
     "**PhotoCraft is the closer fit if you trade PSDs.** We changed a city name in the Mac app and could still edit the text in Photoshop. **Try Compositor on a recent Mac** if you make your own posters and share finished images. Keep Photoshop if you rely on plug-ins or need clean cutouts of hair and feathers.",
@@ -30,6 +30,12 @@ export const photoshopAlternatives: AlternativesGuide = {
           text: "Years pass and some simple things that are a no-brainer in Photoshop are still a nightmare to do in GIMP.",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=45566668",
+        },
+        {
+          kind: "bad",
+          text: "I'm really tired of shelling out $90/month for Photoshop, Illustrator and Acrobat...",
+          source: "Hacker News, 2025",
+          url: "https://news.ycombinator.com/item?id=43396187",
         },
       ],
       link: [
@@ -98,7 +104,7 @@ export const photoshopAlternatives: AlternativesGuide = {
         "PhotoCraft will feel familiar if you spend your day in Photoshop. Its tools, shortcuts and layer controls cover much of the same ground.",
       review: {
         intro:
-          "Open PhotoCraft and **you’ll find most things where Photoshop puts them**, from the brush shortcut to the Layers panel. In PhotoCraft 0.24.6 for Mac, 17 of the 22 small sample PSDs we could compare looked right, both in the app and back in Photoshop. We haven’t graded large projects, so try one of yours first. Get installs a copy of the web edition packaged by Agent-Native. Keep backups while PhotoCraft is in early alpha.",
+          "Open PhotoCraft and **you’ll find most things where Photoshop puts them**, from the brush shortcut to the Layers panel. Its PSD support has no grade yet, so try one of your own projects first. Get installs a copy of the web edition packaged by Agent-Native. Keep backups while PhotoCraft is in early alpha.",
         good: [
           "**A teammate can carry on in Photoshop.** We changed the city name on a poster in PhotoCraft’s Mac app and saved a PSD. Photoshop could still edit the text, with its font, size and spacing intact.",
           "**There’s no bill and no account.** It runs on Mac, Windows and Linux, and its documentation says it works offline.",

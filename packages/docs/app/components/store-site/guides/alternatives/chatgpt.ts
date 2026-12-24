@@ -118,7 +118,7 @@ export const chatgptAlternatives: AlternativesGuide = {
         bad: [
           "**You need a model before you can chat.** Open WebUI’s guide explains how to connect a local model or pay a provider to run one.",
           "**It’s a lot of software for a chat window.** One person installing it with Python’s pip gave up after 12 GB of downloads. Another found it using 960 MB of memory with no model on that computer.",
-          "**Some features need extra setup.** Open WebUI says an administrator has to enable web search. The full app supports document search, but the Agent-Native Store edition leaves that out.",
+          "**Some features need extra setup.** Open WebUI says an administrator has to enable web search. The full app supports document search, but the Agent-Native version leaves that out.",
         ],
         quotes: [
           {

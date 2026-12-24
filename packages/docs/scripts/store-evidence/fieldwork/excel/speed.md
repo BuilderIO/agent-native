@@ -6,19 +6,19 @@ December 22, 2026 · M4 Max, macOS 27.2 · Excel 16.118, GridCraft 0.20.0 and Li
 
 | App              | Score | Grade |
 | ---------------- | ----- | ----- |
-| Microsoft Excel  | 63.9  | C     |
-| GridCraft        | 34.3  | D     |
-| LibreOffice Calc | 75.7  | B     |
+| Microsoft Excel  | 58.4  | C     |
+| GridCraft        | 29.0  | D     |
+| LibreOffice Calc | 77.0  | B     |
 
-All six jobs count toward the grade. For each job we take the middle result of at least three runs and compare it with the fastest app’s. We skip jobs that take every app less than a second and give full credit to any app within a tenth of a second of the fastest, counting only the extra wait beyond that. We average the six ratios with a geometric mean, and the score is 100 divided by that. So a low score means slower than the fastest app here, not slow to use. Scripts gave every command: to Excel through AppleScript from another program, to LibreOffice Calc through a macro running inside it, and to GridCraft through its own control port. Each route has its own delay, so we timed a command that only selects a cell and subtracted it: 0.07 seconds for Excel, 0.05 for LibreOffice Calc and 0.04 for GridCraft. For saving, we subtracted the time until that command returned: 0.03 seconds for Excel and almost nothing for the other two. We also changed the rate by typing it. In every app, the median was within 12% of the script’s. We didn’t check the other jobs that way.
+Five jobs count toward the grade: recalculating, filtering, sorting, refreshing a PivotTable and saving. For each job we take the middle result of at least three runs and compare it with the fastest app’s. We skip jobs that take every app less than a second and give full credit to any app within a tenth of a second of the fastest, counting only the extra wait beyond that. We average the five ratios with a geometric mean, and the score is 100 divided by that. So a low score means slower than the fastest app here, not slow to use. We also timed starting each app and opening the workbook, but those times don’t count toward the grade, because each app opened at its own window size. For the other five jobs, all windows were the same size. Until December 23, the opening times did count. Leaving them out changed Excel’s score from 63.9 to 58.4, GridCraft’s from 34.3 to 29.0 and LibreOffice Calc’s from 75.7 to 77.0. No letter changed. Scripts gave every command: to Excel through AppleScript from another program, to LibreOffice Calc through a macro running inside it, and to GridCraft through its own control port. Each route has its own delay, so we timed a command that only selects a cell and subtracted it: 0.07 seconds for Excel, 0.05 for LibreOffice Calc and 0.04 for GridCraft. For saving, we subtracted the time until that command returned: 0.03 seconds for Excel and almost nothing for the other two. We also changed the rate by typing it. In every app, the median was within 12% of the script’s. We didn’t check the other jobs that way.
 
-The rule about a tenth of a second and one second was written without seeing any results, but we chose it after these runs. Without it, the scores would be 53.7 (C) for Microsoft Excel, 26.6 (D) for GridCraft, 69.8 (C) for LibreOffice Calc. So the rule changes LibreOffice Calc’s grade from a C to a B, and no other grade.
+The rule about a tenth of a second and one second was written without seeing any results, but we chose it after these runs. Without it, Excel would get a D and LibreOffice Calc a C. GridCraft would still get a D. The scores would be 47.4 for Excel, 21.5 for GridCraft and 70.2 for LibreOffice Calc.
 
 ## Where each job starts and ends
 
-Every app was closed before it was timed starting up and opening the workbook. That job ends when the first screen of cells is complete and the app can answer a question about the last row. The PivotTable ends when the finished table is on screen. We used saved pictures for both, because Excel’s scrollbar and macOS notifications kept changing the screen after the work was done. The comparison ignores differences too faint to see, the strip where Excel’s scrollbar appears and the part of the screen where notifications appear. Recalculating, filtering and sorting end at the last change in the cells. Saving ends when the command has returned and the file has stopped changing. Starting and opening has four runs and the PivotTable three, all in the evening. The other jobs have five: four in the afternoon and one in the evening. Some times varied a lot. Excel recalculated in 0.48 seconds at best and 0.85 at worst. LibreOffice Calc gets its B by less than a point, but no grade changes when we leave out any single round. We tested one very large workbook on one Mac, so smaller files may show little difference. Excel ran with AutoSave off and Adobe’s Acrobat add-in loaded, and we didn’t measure whether the add-in slows it down. We tested file compatibility with a newer LibreOffice, 26.8.4.
+Every app was closed before it was timed starting up and opening the workbook. That job ends when the first screen of cells is complete and the app can answer a question about the last row. The PivotTable ends when the finished table is on screen. We used saved pictures for both, because Excel’s scrollbar and macOS notifications kept changing the screen after the work was done. The comparison ignores differences too faint to see, the strip where Excel’s scrollbar appears and the part of the screen where notifications appear. Recalculating, filtering and sorting end at the last change in the cells. Saving ends when the command has returned and the file has stopped changing. Starting and opening has four runs and the PivotTable three, all in the evening. The other jobs have five: four in the afternoon and one in the evening. Some times varied a lot. Excel recalculated in 0.48 seconds at best and 0.85 at worst. LibreOffice Calc gets its B by about two points, and no grade changes when we leave out any single round. We tested one very large workbook on one Mac, so smaller files may show little difference. Excel ran with AutoSave off and Adobe’s Acrobat add-in loaded, and we didn’t measure whether the add-in slows it down. We tested file compatibility with a newer LibreOffice, 26.8.4.
 
-## Every counted run, in seconds
+## Every run we kept, in seconds
 
 The delay of each app's commands is already taken off.
 
@@ -36,6 +36,8 @@ The delay of each app's commands is already taken off.
 | LibreOffice Calc | Filter to one region                | 0.092    | 0.111    | 0.115    | 0.106    | 0.128    | 0.111  |
 | LibreOffice Calc | Sort by three columns               | 2.672    | 2.765    | 2.641    | 2.649    | 1.958    | 2.649  |
 | LibreOffice Calc | Save the workbook                   | 3.160    | 3.247    | 3.279    | 3.116    | 3.352    | 3.247  |
+
+Starting and opening is shown here for reference and doesn’t count toward the grade.
 
 | App              | Job                                     | Round 22 | Round 23 | Round 24 | Round 25 | Median |
 | ---------------- | --------------------------------------- | -------- | -------- | -------- | -------- | ------ |
@@ -86,6 +88,6 @@ We planned at least three rounds, and up to five if any app's slowest run was mo
 
 Before starting each app, we waited up to a minute for everything else on the Mac to use less than two processor cores in total. In rounds 11 to 14, the Mac never got that quiet, so each app started after a minute anyway. Background work during the jobs still stayed within the limits we'd set before the rounds. Round 15 started on a quiet Mac.
 
-That matters most for LibreOffice Calc, whose grade is close to a cutoff. Using only rounds 11 to 14 for recalculating, filtering, sorting and saving, it scores 75.9, a B. Using only round 15, it scores 74.7, a C. The other two apps get the same grade either way.
+The quieter round doesn’t change any grade. Using only rounds 11 to 14 for recalculating, filtering, sorting and saving, Excel scores 58.4, GridCraft 28.9 and LibreOffice Calc 77.3. Using only round 15, they score 55.0, 28.9 and 75.8.
 
 We checked background work every two seconds. After each job, the script waited two or three seconds to be sure nothing else changed, and we counted background work until one second after that wait. The script already worked that way before round 11. Without that extra second, filtering in round 13 and the PivotTable in round 21 would have been left out too. The PivotTable would then have only two rounds, too few to count, but every app would keep its grade.

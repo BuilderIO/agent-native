@@ -237,7 +237,7 @@ export const premiereProAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I keep my titles when I send a Kdenlive edit to FilmCraft?",
-            a: "Plan to rebuild them. When FilmCraft’s command-line tool opened a short film we exported from Kdenlive as OpenTimelineIO, the cuts and music came through, but the titles were missing. In the web edition, which Get installs, our own two-clip OpenTimelineIO file kept its cut, but neither clip appeared.",
+            a: "Plan to rebuild them. When FilmCraft’s command-line tool opened a short film we exported from Kdenlive as OpenTimelineIO, the cuts and music came through, but the titles were missing. None of the 12 timelines we exported from Premiere opened correctly in FilmCraft’s web edition. It opened them but couldn’t link their clips.",
             sources: [
               [
                 "Kdenlive’s OpenTimelineIO export",
@@ -378,7 +378,7 @@ export const premiereProAlternatives: AlternativesGuide = {
     },
     shotcut: {
       intro:
-        "Shotcut is a free desktop editor with one viewer for both source footage and the finished cut.",
+        "Shotcut is a free desktop editor with one viewer for both source footage and the finished cut. It gets a D overall because we found no way to open a Premiere Pro project or an editable timeline from Premiere in it.",
       slides: [
         {
           src: "/store-preview/guides/premiere-pro/main-shotcut.webp",
@@ -502,7 +502,7 @@ export const premiereProAlternatives: AlternativesGuide = {
   },
   compatibility: {
     heading: "Will your Premiere projects open?",
-    body: "**We found no documented way to open a Premiere project file in the current releases of these three.** For Kdenlive, the format to try is OpenTimelineIO. FilmCraft 0.21.1 lists Final Cut Pro 7 XML, AAF and OpenTimelineIO. In the web edition, which Get installs, our own two-clip OpenTimelineIO file kept its cut, but neither clip appeared. For Shotcut, plan to start with the original footage or a finished video.\n\n**Keep a reference movie and the original media.** When FilmCraft’s command-line tool opened a short film from Kdenlive, the clips and music came through, but the titles were missing and three transitions became crossfades. Kdenlive had left the color adjustments out of the OpenTimelineIO file.\n\n**If a client expects a Premiere project back, finish it in Premiere.** Even before you switch editors, a timeline export can lose work. When we used FilmCraft’s command-line tool to export and reopen one of its own edits, both Final Cut Pro 7 XML and AAF lost the title. AAF also lost the speed change, zoom and color adjustments.",
+    body: "**We found no documented way to open a Premiere project file in the current releases of these three.** For Kdenlive, the format to try is OpenTimelineIO. None of the 12 timelines we exported from Premiere came back right after a small edit in Kdenlive. Nine already looked wrong when Kdenlive opened them, and the other three only failed back in Premiere, where their shots were smaller. FilmCraft 0.21.1 lists Final Cut Pro 7 XML, AAF and OpenTimelineIO. None of the 12 timelines we exported from Premiere opened correctly in FilmCraft’s web edition. It opened them but couldn’t link their clips. For Shotcut, plan to start with the original footage or a finished video.\n\n**Keep a reference movie and the original media.** When FilmCraft’s command-line tool opened a short film from Kdenlive, the clips and music came through, but the titles were missing and three transitions became crossfades. Kdenlive had left the color adjustments out of the OpenTimelineIO file.\n\n**If a client expects a Premiere project back, finish it in Premiere.** Even before you switch editors, a timeline export can lose work. When we used FilmCraft’s command-line tool to export and reopen one of its own edits, both Final Cut Pro 7 XML and AAF lost the title. AAF also lost the speed change, zoom and color adjustments.",
     evidence: {
       label: "The formats FilmCraft can open",
       href: "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md?plain=1#L216",

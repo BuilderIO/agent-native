@@ -444,27 +444,7 @@ DOM/代码层嵌套在其下方。
 自动适应的网格列）适应宽度，而不是通过按宽度设置的覆盖。设备框架和调整过尺寸
 的屏幕会在其他宽度下预览这同一份文档。
 
-## 编辑器扩展
-
-编辑器在**调整**之后包含一个**扩展**检查器标签页。它的运作方式像是
-Design 专属的插件通道：用户可以点击 **+ 扩展**让代理构建一个扩展，也可以
-安装一个声明了 `design.editor.inspector` 插槽的扩展，使用的是框架的
-`create-extension`、`add-extension-slot-target` 和 `install-extension`
-actions，而不是一个设计专属的 action。
-
-Design 扩展通过标准的扩展沙盒，内嵌渲染在画板旁边。宿主会通过
-`window.slotContext` 和 `window.onSlotContext(...)` 更新，传入当前的
-`designId`、活动文件、屏幕列表、已选屏幕 id、已选元素元数据、视图模
-式、缩放级别、激活工具，以及调整值。这让一个扩展可以显示当前选择的
-信息、提供样式控件，或围绕打开的设计构建紧凑的工作流。
-
-对于确定性的工作，扩展可以通过扩展桥调用应用 actions。对于 AI 驱动
-的更改，让扩展调用 `agentNative.chat.send(...)`，并附带所选元素的
-selector/source id 和请求的更改。代理应先调用 `view-screen`，然后使
-用 `apply-visual-edit` 处理元素样式、class、文本或移动方面的更改，
-或者使用带 `canvasFrames` 的 `update-design` / `generate-design` 处
-理画板放置方面的更改。有关沙盒、持久状态和桥接 API，请参阅
-[扩展](/docs/extensions#capabilities)。
+编辑设计时，代理先调用 `view-screen` 读取当前选区。`apply-visual-edit` 可更改元素的文本、样式、类或位置。`update-design` 通过对 `canvasFrames` 执行 `dataOperations` 移动现有屏幕。`generate-design` 接收 `canvasFrames` 来放置新屏幕。
 
 ## 路由参考
 
@@ -501,7 +481,7 @@ selector/source id 和请求的更改。代理应先调用 `view-screen`，然�
 />
 
 `templates/design/app/routes/` 下的其他路由：`examples.tsx`、
-`extensions.tsx` 及其嵌套路由、`observability.tsx`，以及
+`observability.tsx`，以及
 `settings.tsx` 和 `team.tsx`。
 
 ## 定制它
@@ -525,4 +505,3 @@ Design 是一个完整的、可克隆的模板。一些实用的扩展思路：
 - [**多应用工作区中的 Design**](/docs/template-design-integrations) — 这些 actions 如何暴露给其他应用和外部代理
 - [**Actions**](/docs/actions-overview) — 该模板所构建于其上的 action 系统
 - [**共享**](/docs/sharing) — `design_shares` 所使用的共享授权模型
-- [**扩展**](/docs/extensions) — 编辑器扩展插槽背后的沙盒和桥接 API

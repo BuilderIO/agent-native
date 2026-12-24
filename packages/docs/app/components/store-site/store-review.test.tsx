@@ -255,10 +255,9 @@ it.each(reviews)(
 
     expect(html).toContain("creativecommons.org/licenses/by/4.0/");
     const photo = review.id === "photocraft";
-    // oracle-change: Both have every grade that counts, so the line about what’s missing is gone.
     for (const output of [html, md])
-      // oracle-change: An unfinished score now says “so far” instead of “No overall grade”.
-      expect(output).not.toContain("Scores marked “so far”");
+      // oracle-change: Without a file grade, Overall is “so far”, or held when the count would move it too far.
+      expect(output?.includes("Scores marked “so far”")).toBe(true);
     // oracle-change: The teaser leads into paired workspaces, then one expandable speed chart before the verdict.
     expect(html).toContain(
       photo ? "photoshop-brush.webp" : "riviera-photoshop.webp",
@@ -266,8 +265,8 @@ it.each(reviews)(
     // The review and the alternatives page read the same grade.
     const { score: overall, values } = guideScore(report.score);
     // oracle-change: Performance no longer counts toward Overall, so the other weights grow in proportion.
-    // oracle-change: Both apps have fewer than six months, so only Features and Compatibility count.
-    expect(overall?.toFixed(1)).toBe(photo ? "73.9" : "39.6");
+    // oracle-change: Both apps are new and have no file grade, so only Features is left.
+    expect(overall?.toFixed(1)).toBe(photo ? "72.2" : "38.9");
     // oracle-change: No photo editor has a speed grade, so neither review shows a time.
     expect(values[2]).toBeNull();
     expect(md).not.toContain("- Performance · ");

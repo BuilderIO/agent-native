@@ -32,7 +32,7 @@ export const cursor: GuideData = {
         id: "cloud-agents",
         name: "Agents that run in the cloud",
         values: ["partial", "unknown", "missing"],
-        note: "Cursor’s new Free and Plus plans exclude cloud agents. Zed’s agents run on your computer or a machine you connect to. We couldn’t confirm that the Store edition of VS Code (OSS) supports cloud agents.",
+        note: "Cursor’s new Free and Plus plans exclude cloud agents. Zed’s agents run on your computer or a machine you connect to. We couldn’t confirm that the Agent-Native version of VS Code (OSS) supports cloud agents.",
         sources: [
           "https://docs.grok.com/build/agents-window/cloud-agent",
           "",
@@ -98,7 +98,7 @@ export const cursor: GuideData = {
         id: "tests",
         name: "Run and debug tests",
         values: ["verified", "unknown", "partial"],
-        note: "In Cursor, the free DotRush extension lists tests and results for C#. In Zed, you start a test beside its code. We couldn’t confirm that the Store edition of VS Code (OSS) can run and debug tests.",
+        note: "In Cursor, the free DotRush extension lists tests and results for C#. In Zed, you start a test beside its code. We couldn’t confirm that the Agent-Native version of VS Code (OSS) can run and debug tests.",
         sources: [
           "https://open-vsx.org/extension/nromanov/dotrush",
           "",
@@ -274,7 +274,7 @@ export const cursor: GuideData = {
         id: "ai",
         name: "AI assistant",
         values: ["verified", "unknown", "verified"],
-        note: "Cursor and Zed have agents that can read your project and edit several files. We couldn’t confirm whether the Store edition of VS Code (OSS) includes Copilot.",
+        note: "Cursor and Zed have agents that can read your project and edit several files. We couldn’t confirm whether the Agent-Native version of VS Code (OSS) includes Copilot.",
         sources: [
           "https://docs.grok.com/build/agents-window/agent/overview",
           "",
@@ -526,5 +526,5 @@ export const cursor: GuideData = {
   takeaway:
     "If Cursor’s bill keeps growing, or you mostly use Claude Code or Codex anyway, **try Zed first**. You keep the agents and get a free, open-source editor around them. For a familiar layout, **try VS Code (OSS)** and check your extensions before you switch. If you’d miss Tab every few minutes, **stay with Cursor**.\n\n**Mostly want the agent?** You may not need another editor. OpenCode is a free, open-source coding agent that runs as a desktop app or in your terminal, and it works with models from many companies.\n\nYou don’t have to choose on day one. All of these can open the same project, so **try one for a week** before you cancel anything.",
   method:
-    "For VS Code (OSS), we compared the Store edition, which runs code-server 4.150.0. We withdrew the Features and Overall grades for VS Code (OSS) because we couldn’t verify enough features in the version Get installs. Features marked unknown may still work. Cursor’s Features grade fell from A to B because its cloud agents need a higher-priced plan, so they now count for half a point.\n\nFeatures come from each product’s documentation, source code and extension pages. All three are checked against the same 36 features, including ones people ask for in their comments. An editor gets a full point for each one it has, even if a free extension adds it, and half a point for partial support.\n\nCursor’s pictures come from its website. We took the Zed pictures. The VS Code (OSS) picture comes from the Store’s Vertical Tabs mod listing. We checked Open VSX listings for VS Code (OSS).\n\nDevelopment tracks months with a dated public release from December 2025 through November 2026. We checked Cursor’s changelog and the public releases of VS Code (OSS) and Zed. The charts show changes to the code, which aren’t graded.\n\nUser feedback comes from people describing their own use in public posts and comments. Positive ones count in full and mixed ones as half. An editor needs at least 40 reports in total to get a grade.\n\nClaude drafted this guide, GPT edited it, and Gemini and Muse helped sort the user reports. Their makers, Anthropic, OpenAI, Google and Meta, all make coding agents that compete with Cursor.",
+    "For VS Code (OSS), we compared the Agent-Native version, which runs code-server 4.150.0. We withdrew the Features and Overall grades for VS Code (OSS) because we couldn’t verify enough features in the version Get installs. Features marked unknown may still work. Cursor’s Features grade fell from A to B because its cloud agents need a higher-priced plan, so they now count for half a point.\n\nFeatures come from each product’s documentation, source code and extension pages. All three are checked against the same 36 features, including ones people ask for in their comments. An editor gets a full point for each one it has, even if a free extension adds it, and half a point for partial support.\n\nCursor’s pictures come from its website. The picture of parallel agents in Zed comes from Zed’s website. We took the other Zed pictures. The VS Code (OSS) picture comes from the listing of the Vertical Tabs mod. We checked Open VSX listings for VS Code (OSS).\n\nDevelopment tracks months with a dated public release from December 2025 through November 2026. We checked Cursor’s changelog and the public releases of VS Code (OSS) and Zed. The charts show changes to the code, which aren’t graded.\n\nUser feedback comes from people describing their own use in public posts and comments. Positive ones count in full and mixed ones as half. An editor needs at least 40 reports in total to get a grade.\n\nClaude drafted this guide, GPT edited it, and Gemini and Muse helped sort the user reports. Their makers, Anthropic, OpenAI, Google and Meta, all make coding agents that compete with Cursor.",
 };

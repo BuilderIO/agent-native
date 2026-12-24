@@ -14,18 +14,18 @@ export const mermaid: AppGuide = {
     "Mermaid Live Editor is for diagrams that keep changing. **Edit a line of text and the whole picture rearranges itself.** Lucidchart is better when the layout itself matters, because you place every shape.",
   verdict: {
     intro:
-      "Mermaid Live Editor asks you to describe a diagram, not draw it. Each step is a line of text, and the picture beside it changes to match. If you’ve ever spent an afternoon nudging boxes into rows, **that’s a job you can stop doing**.",
+      "When a flight runs late, who checks the crew’s hours and who tells the passengers? In Mermaid Live Editor you type each message in order and the browser lays out the diagram. **Add a step halfway through and everything moves to make room.**",
     good: [
       "**It’s at its best showing who does what, and when.** List the messages in order and the layout takes care of itself. Numbered steps, notes and “either this or that” boxes take a short line each.",
-      "**You never face an empty page.** Buttons load a working sample of each kind of diagram, so you can swap in your own words. An AI assistant can write a first version too.",
-      "**Your diagram stays easy to update.** It’s a few lines of text, so you can keep it with the document it explains and fix it when something changes. GitHub draws it right on the page.",
-      "**Drawing and downloading pictures are free.** You don’t need an account, and the PNG and SVG files hold the diagram and nothing else. Lucidchart’s free plan stops at three diagrams.",
+      "**Start with a working diagram.** Load a sample from the sidebar and replace its labels with your own. The picture changes as you type.",
+      "**Keep the diagram with your documentation.** Save the Mermaid text alongside the instructions it explains. GitHub’s documentation shows how to display it in a Markdown file.",
+      "**Drawing and downloading pictures are free.** You can save a PNG or SVG without an account. Lucidchart’s free plan lets you edit three diagrams.",
     ],
     bad: [
-      "**You give up control of the layout.** With a dozen steps and a few decisions, an ordinary flowchart sends lines on long loops. Lanes help, and you can type a row and column for a box, but you can’t drag the one that’s in the way.",
-      "**Nobody can work on it with you.** A link holds your diagram as it was when you shared it. Change a line and you have to send a new link.",
-      "**Your Lucidchart diagrams don’t come with you.** Mermaid Live Editor can’t open them, so you’d retype the ones you still change.",
-      "**There’s no PDF, and the SVG can be fussy.** Some people can’t open the SVG in other apps, though it opens in a browser. If you’re not sure what someone will open it with, send a PNG.",
+      "**You can’t drag a box out of the way.** When arrows take long detours, try a lane for each team. For finer control, switch to grid layout and type a row and column for the box.",
+      "**A shared link is a snapshot.** The editor’s sharing notes say a link holds the diagram as it was when you shared it. After a change, send a new link.",
+      "**Keep your Lucidchart originals.** Mermaid Live Editor needs text. Lucid describes a way to convert diagrams with an AI assistant, but we haven’t verified what survives the move.",
+      "**There’s no PDF export.** If a colleague can’t open the SVG, send a PNG. One reader reported trouble using the SVG in PowerPoint and Inkscape.",
     ],
   },
   window: {
@@ -50,31 +50,85 @@ export const mermaid: AppGuide = {
     {
       src: "/store-preview/guides/mermaid-review/export-mermaid.webp",
       alt: "Mermaid Live Editor’s buttons for saving a diagram as a picture or text",
-      caption:
-        "Mermaid Live Editor saves pictures and text without an account.",
+      caption: "The export menu lists PNG, SVG and Mermaid text.",
     },
   ],
   headline: "How does Mermaid Live Editor feel after Lucidchart?",
-  body: "Mermaid Live Editor feels strange for ten minutes, then hard to give up. Lucidchart gives you a page and a library of shapes. Mermaid Live Editor gives you a text box, and **you never line up a box again**. Buttons along the side load a sample of every diagram type, which is the quickest way to learn.",
+  body: "Lucidchart’s guides start with a canvas and a library of shapes. Mermaid Live Editor opens with text beside a drawing. **Try changing a name in a sample diagram.** The drawing updates as you type, so you can learn the syntax one line at a time.",
   result:
     "Add a step in the middle of a Mermaid diagram and everything else moves to make room.",
-  snag: "A mistyped line freezes the Mermaid drawing until you fix it. The editor points to the line, but its AI repair needs an account.",
+  snag: "A typo left the last drawing visible but dimmed. Fix the line the editor marks before sharing the diagram.",
   comparison: "Features",
   tradeoff:
-    "Mermaid Live Editor covers more kinds of diagram than most people will ever need. **What you give up is moving things by hand**, along with editing together and PDF export. Lucidchart has all three, plus a big library of business shapes, though its free plan stops at three diagrams.",
+    "**Choose Mermaid Live Editor when the order of the steps matters more than the position of each box.** Lucidchart lists live collaboration, manual layout and PDF export, all useful if several people need to prepare a diagram for print.",
   compatibility: {
-    heading: "Can people who use Lucidchart open your Mermaid diagram?",
-    body: "Yes, if they have a paid Lucidchart plan. **They paste in your text and Lucidchart draws it.** They can keep editing the text, or choose “Disconnect from code” to get shapes they can move by hand. Lucidchart lists 11 kinds of Mermaid diagram, and flowcharts with lanes aren’t among them. You can also send anyone a PNG or SVG, and GitHub and many note apps draw Mermaid text by themselves. Going the other way is harder. Mermaid Live Editor can’t open a Lucidchart file, so you’d retype the diagrams you still change.",
+    heading: "Can I move diagrams between Mermaid Live Editor and Lucidchart?",
+    body: "**Save the Mermaid text as well as the picture.** Lucid says paid Lucidchart users can paste supported Mermaid text and edit it as code. “Disconnect from code” turns the diagram into shapes they can move. Swimlanes aren’t on Lucid’s list of supported types. We haven’t tried importing the text or turning it into shapes in Lucidchart. Going back is harder because Lucidchart’s export menu doesn’t list Mermaid.",
     evidence: {
       label: "How Lucidchart handles Mermaid text",
       href: "https://help.lucid.co/hc/en-us/articles/29549366940948-Diagram-as-code-with-Mermaid-in-Lucidchart",
     },
   },
   takeaway:
-    "**Switch to Mermaid Live Editor for step-by-step diagrams, database pictures and small flowcharts that change often.** In two years you’ll still be able to update them, because each one is a few lines of text. **Stay with Lucidchart for large, formal diagrams you arrange by hand**, Visio files, and anything two people need to draw at once.",
+    "**Switch to Mermaid Live Editor for sequences, database diagrams and small flowcharts that change often.** Keep the text with your project so the next person can update it. **Stay with Lucidchart if you need to arrange shapes by hand, exchange Visio files or edit together.**",
   feedback:
-    "Mermaid Live Editor’s user feedback isn’t graded yet. We leave out posts about Mermaid, the language it uses. We haven’t used Lucidchart ourselves, so what we say about it comes from its own pages and the people who use it. Some other grades are missing too, so both overall scores say “so far”.",
+    "We used Mermaid Live Editor 13.0.0 in a browser. The Lucidchart comparison comes from Lucid’s documentation and user reports. For feedback on the editor, we leave out posts about the Mermaid language alone.",
   original: "lucidchart",
+  notes: {
+    flowcharts: "Both editors draw flowcharts.",
+    swimlanes: "Mermaid Live Editor builds the lanes from your text.",
+    sequence: "Sequence diagrams show who tells whom, in order.",
+    timelines: "Lucidchart’s timeline tool needs a paid plan.",
+    "place-shapes":
+      "Mermaid’s grid layout lets you place a box by row and column in the text.",
+    database:
+      "In Mermaid Live Editor, type or paste the tables, keys and links.",
+    sql: "Lucidchart’s help says its SQL export leaves out the links between tables. Mermaid Live Editor draws a diagram from text.",
+    spreadsheet:
+      "Lucidchart brings the data in once. Keeping it up to date needs the Enterprise plan.",
+    icons:
+      "Lucidchart’s premium shape sets need a paid plan. In Mermaid Live Editor, you type an icon’s name, such as fa:plane.",
+    templates:
+      "Lucidchart’s premium templates need a paid plan. Mermaid Live Editor offers sample diagrams.",
+    "keep-many":
+      "Lucidchart’s free plan lets you edit three diagrams. Mermaid Live Editor keeps a history in your browser.",
+    together: "In Mermaid Live Editor, a link opens a copy.",
+    comments: "Lucidchart supports comments. Mermaid Live Editor doesn’t.",
+    "from-text":
+      "Lucidchart needs a paid plan to turn Mermaid text into a diagram.",
+    ai: "Lucidchart includes AI on every plan for now. Mermaid Live Editor asks you to make an account.",
+    pdf: "Mermaid Live Editor saves PNG and SVG files. It has no PDF export.",
+    history:
+      "Lucidchart needs the Team plan. Mermaid Live Editor keeps a history in your browser.",
+    offline:
+      "In Lucidchart, open the diagram before you lose the connection and keep the tab open. To work offline in Mermaid Live Editor, run a local copy.",
+    phone:
+      "Lucidchart’s iPhone and iPad app needs the Team plan. We couldn’t verify mobile editing in Mermaid Live Editor.",
+    confluence:
+      "Lucidchart needs the Team plan. Mermaid’s makers have a separate Confluence app that asks for an account.",
+    "open-source": "Mermaid Live Editor uses the MIT license.",
+  },
+  method: [
+    [
+      "We removed Lucidchart’s Development grade because the release headings we saved covered several apps and didn’t show which months Lucidchart changed.",
+    ],
+    [
+      "We couldn’t verify whether Lucidchart lets you draw without an account. That answer could change its Features grade, so we left Features and Overall ungraded.",
+    ],
+    [
+      "What we say about moving a Lucidchart diagram to Mermaid comes from Lucid’s own pages. One lists ",
+      {
+        text: "the plans that can connect an AI assistant",
+        href: "https://help.lucid.co/hc/en-us/articles/42578801807508-Integrate-Lucid-with-AI-tools-using-the-Lucid-MCP-server",
+      },
+      ". Another, from November 2026, says ",
+      {
+        text: "Lucid doesn’t currently export to Mermaid",
+        href: "https://community.lucid.co/ideas/how-would-you-want-to-export-lucid-diagrams-as-text-mermaid-json-and-more-14264",
+      },
+      ".",
+    ],
+  ],
   stories: [
     {
       kind: "story",
@@ -102,11 +156,6 @@ export const mermaid: AppGuide = {
             "**Works well:** Numbered steps, notes and “either this or that” boxes each take a short line of text.",
           ],
         },
-        {
-          text: [
-            "**Falls short:** A label can land on top of someone’s line when a message passes them or loops back to its sender. You can still read it, but you can’t move it.",
-          ],
-        },
       ],
     },
     {
@@ -116,7 +165,7 @@ export const mermaid: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, if you pick the right kind. **Start with the word “swimlane” and each team gets its own lane**, with the steps lined up inside it. An ordinary Mermaid flowchart sends lines in long loops once it has a dozen steps and a few decisions.",
+            "**Give each team a lane when a flowchart gets hard to follow.** Start with “swimlane LR” to run the steps from left to right. In our flight delay plan that made it easier to see who takes over at each decision.",
           ],
         },
         {
@@ -128,22 +177,10 @@ export const mermaid: AppGuide = {
               width: 2880,
               height: 1800,
             },
-            {
-              label: "The same Mermaid text, opened in Excalidraw",
-              src: "/store-preview/guides/mermaid-review/lanes-excalidraw.webp",
-              alt: "The same plan in Excalidraw after its Mermaid text was pasted in, with its three lanes and hand-drawn lines",
-              width: 2880,
-              height: 1800,
-            },
           ],
         },
         {
           text: ["**Works well:** Add a step and Mermaid makes room for it."],
-        },
-        {
-          text: [
-            "**Falls short:** You can’t drag the one box that’s in the way, though you can type a row and column for it in an ordinary flowchart. To finish by hand, paste the text into Excalidraw. If it has lanes, change the first word to “swimlane-beta” first.",
-          ],
         },
       ],
     },
@@ -154,7 +191,7 @@ export const mermaid: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, for people to read. **Tables, keys and links are clear enough to drop into a project’s documents.** Lucidchart can build the diagram from a real database, and Mermaid Live Editor needs you to type it.",
+            "**Mermaid is a good fit for explaining a database.** Type or paste the tables, keys and links into the editor to make a picture for your documentation. Lucidchart’s help shows how to build one from an existing database.",
           ],
         },
         {
@@ -175,7 +212,7 @@ export const mermaid: AppGuide = {
         },
         {
           text: [
-            "**Falls short:** It’s only a picture. Mermaid won’t write SQL or check your design, and drawDB does both.",
+            "**Falls short:** A Mermaid diagram shows how the tables connect. You still need to write the SQL to create them.",
           ],
         },
       ],
@@ -200,7 +237,7 @@ export const mermaid: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, without an account. **The PNG is large and sharp, with only your diagram in it.** Choose a width if a slide or a document needs one, or copy the picture and paste it.",
+            "Yes. **We downloaded a PNG and an SVG without signing in.** Keep a copy of the Mermaid text too, so you can edit the diagram later.",
           ],
         },
         {
@@ -226,7 +263,7 @@ export const mermaid: AppGuide = {
         },
         {
           text: [
-            "**Falls short:** There’s no PDF, and some people couldn’t open the SVG in apps such as PowerPoint or Inkscape. Send those a PNG.",
+            "**Falls short:** One reader could open an SVG in a browser but couldn’t use it in PowerPoint or Inkscape. Try a PNG if that happens.",
           ],
         },
       ],
@@ -244,13 +281,13 @@ export const mermaid: AppGuide = {
   questions: [
     [
       "Is Mermaid Live Editor free?",
-      "**Yes, all of it, with no account.** Mermaid AI is a separate service from the same makers. It’s free for three diagrams, then $10 a month per person paid yearly. Buttons such as Save diagram and Edit visually lead there, and you can ignore them.",
+      "**You can draw and export pictures for free without signing in.** AI repair asks for an account. Mermaid AI is a separate service. Its pricing page lists three free diagrams and a Plus plan at $10 per person per month billed yearly.",
       "What Mermaid AI costs",
       "https://mermaid.ai/pricing",
     ],
     [
       "Do I need to know how to code?",
-      "**No.** A simple flowchart is a list of steps with arrows typed between them. Start from a sample and change the words, or ask an AI assistant for a first version.",
+      "**No.** A simple flowchart is a list of steps with arrows typed between them. Start from a sample and change the words.",
       "How to write a Mermaid flowchart",
       "https://mermaid.js.org/syntax/flowchart.html",
     ],
@@ -268,9 +305,9 @@ export const mermaid: AppGuide = {
     ],
     [
       "Can I open my Lucidchart diagrams in Mermaid?",
-      "**No.** Retype the ones you still change. Flowcharts go quickly, because you list the steps and skip the arranging.",
-      "What Lucidchart can export",
-      "https://help.lucid.co/hc/en-us/articles/16324571257492-Export-or-print-a-Lucid-document",
+      "**There’s no direct export.** Lucid describes a separate option using an AI assistant connected to Lucidchart. On Team and Enterprise, an admin must allow the connection. Lucid’s FedRAMP accounts can’t use it. Ask the assistant for Mermaid text, paste that into the editor and check every branch against the original. We haven’t tested that route.",
+      "Lucid on turning diagrams into Mermaid text",
+      "https://community.lucid.co/community-news-and-announcements-9/new-capabilities-for-the-lucid-mcp-server-generate-mermaid-diagrams-timelines-and-more-14121",
     ],
     [
       "Can I run Mermaid Live Editor on my own server?",
@@ -282,8 +319,8 @@ export const mermaid: AppGuide = {
   reports: [
     {
       name: "Lucidchart",
-      love: "**Finished-looking diagrams.** People praise the ready-made icons, the lines that stay connected and how easy it is to work on a diagram with a colleague.",
-      miss: "**The same thing for less.** Some moved to a free app, and others ran into the free plan’s limits or fought to line shapes up.",
+      love: "**Finished-looking diagrams.** One user praises the built-in AWS icons. Another uses Lucidchart for formal presentations.",
+      miss: "**The same thing for less.** One user says a free app covers the same work.",
       quotes: [
         {
           text: "Lucidchart has worked well for me in the past, with built in AWS icon packs.",
@@ -304,8 +341,8 @@ export const mermaid: AppGuide = {
     },
     {
       name: "Mermaid Live Editor",
-      love: "**A finished diagram in minutes.** People open the page, type or ask AI for the text, and save the picture.",
-      miss: "**Moving a box by hand.** When a flowchart comes out awkwardly, there’s nothing to drag.",
+      takeaway:
+        "**Edit the text and the diagram updates.** Save the text as well as the picture.",
     },
   ],
 };

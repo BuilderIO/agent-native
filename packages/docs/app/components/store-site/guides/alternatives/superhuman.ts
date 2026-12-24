@@ -8,35 +8,7 @@ export const superhumanAlternatives: AlternativesGuide = {
   original: {
     intro:
       "Superhuman is a premium mail app for Gmail and Microsoft 365 that’s designed to be driven from the keyboard.",
-    slides: [
-      {
-        src: "/store-preview/guides/superhuman-alternatives/superhuman-split-inbox-by-superhuman.webp",
-        alt: "Superhuman’s inbox on an iPad, with six invented messages and tabs for Important, Calendar, News, Reminders and Other",
-        caption:
-          "Superhuman’s inbox on an iPad, with its split tabs enlarged at the bottom. This is Superhuman’s own App Store picture.",
-        source: "https://apps.apple.com/us/app/superhuman-mail/id1120837655",
-        width: 1690,
-        height: 2010,
-      },
-      {
-        src: "/store-preview/guides/superhuman-alternatives/superhuman-shared-conversation-by-superhuman.webp",
-        alt: "Superhuman’s illustration of an email conversation with a line saying a teammate is replying",
-        caption:
-          "Superhuman shows when a teammate is already replying. This is Superhuman’s own illustration.",
-        source: "https://superhuman.com/mail",
-        width: 1872,
-        height: 1629,
-      },
-      {
-        src: "/store-preview/guides/superhuman-alternatives/superhuman-snippets-by-superhuman.webp",
-        alt: "Superhuman’s illustration of a library of snippets shared by a team",
-        caption:
-          "Team snippets in Superhuman. This is Superhuman’s own illustration.",
-        source: "https://superhuman.com/mail",
-        width: 1560,
-        height: 1358,
-      },
-    ],
+    slides: [],
     review: {
       intro:
         "Superhuman puts a conversation in front of you and gives you keyboard shortcuts to reply, archive it or set a reminder. Split your inbox into groups and you can work through one kind of mail at a time.",
@@ -105,7 +77,7 @@ export const superhumanAlternatives: AlternativesGuide = {
           "This page covers the newer Agent-Native Mail web app. It’s separate from the older open-source version.",
         good: [
           "**You can try it beside Superhuman.** Both work with Gmail accounts, so you don’t have to choose on day one.",
-          "**You can work from the keyboard.** The Store listing says you can move through conversations with the keyboard and see the thread as you reply.",
+          "**You can work from the keyboard.** Our listing says you can move through conversations with the keyboard and see the thread as you reply.",
         ],
         bad: [
           "**Check where your work mail lives.** Agent-Native Mail connects only to Gmail. If you use Microsoft 365, keep Superhuman.",

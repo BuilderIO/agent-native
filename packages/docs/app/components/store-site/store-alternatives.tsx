@@ -17,6 +17,7 @@ import {
   withoutPictures,
 } from "./guides";
 import { guideData, sharedEntry } from "./guides/comparisons";
+import { pictureCredit } from "./guides/picture-credits";
 import { GuideStudies } from "./guides/studies";
 import {
   alternatives,
@@ -100,7 +101,8 @@ import { modHref, modsHub } from "./store-pages";
 import { themedTiles } from "./store-palettes";
 import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
-import { featureReport } from "./store-photo-report-data";
+import { type FeatureGrid, featureReport } from "./store-photo-report-data";
+import { PictureCredit } from "./store-picture-credit";
 import { recommendationFor } from "./store-recommendations";
 import { reviewCopy } from "./store-review-data";
 import {
@@ -482,6 +484,7 @@ function ReadingNotes({ choice }: { choice: NonNullable<Page["choice"]> }) {
 const reading: Partial<Record<string, string[]>> = {
   photoshop: ["lightroom", "pixelmator"],
   lightroom: ["photoshop"],
+  pixelmator: ["photoshop", "lightroom"],
   figma: ["illustrator", "tldraw"],
   illustrator: ["figma", "photoshop"],
   tldraw: ["miro", "lucidchart"],
@@ -510,7 +513,7 @@ const heroDescriptions: Partial<Record<string, string>> = {
   zen: "Two articles open side by side with a vertical tab list",
   audacity: "A stereo waveform below the playback and recording controls",
   soundcraft: "Audio clips arranged across color-coded tracks",
-  cadcraft: "A floor plan with room dimensions and drafting tools",
+  cadcraft: "A technical drawing with the Properties panel on the right",
   filmcraft: "A captioned launch video above a multitrack timeline",
   opencode: "A coding session showing the files changed to add task due dates",
   zed: "Source code beside a list of commits and a branch graph",
@@ -534,7 +537,7 @@ const heroDescriptions: Partial<Record<string, string>> = {
   openclaw: "A conversation about choosing a cover photo for a trail guide",
   comfyui: "Connected image processing nodes and a preview of a purple bottle",
   excalidraw: "A flowchart linking sketches, prototypes, feedback and release",
-  appflowy: "A workspace with a welcome page and a checklist",
+  appflowy: "A Yosemite trip plan with a daily itinerary and a checklist",
   stackedit: "Markdown travel notes beside their formatted preview",
   notecraft: "A notebook page with headings, lists and an equation",
   openslide: "An operating plan slide with the deck outline and slide settings",
@@ -649,15 +652,6 @@ function heroImage(
         height: 1674,
       },
       alt: "DBeaver showing a SQL query and the order count and total sales for each region",
-    };
-  if (app.id === "drawdb" && slug === "dbdiagram-io")
-    return {
-      shot: {
-        src: "/store-preview/workflows/db-drawdb.webp",
-        width: 1440,
-        height: 900,
-      },
-      alt: "drawDB linking each book to its author through the author ID column",
     };
   if (app.id === "mailcraft")
     return {
@@ -875,7 +869,6 @@ export function guideScreens(
     displayName,
     primary,
     highlight,
-    publisher,
     reference,
     decision,
   };
@@ -955,20 +948,21 @@ function AppSections({
   page,
   screens,
   grades,
+  grid,
 }: {
   guide: Comparison;
   apps: Comparison["apps"];
   page: Page;
   screens: ReturnType<typeof guideScreens>;
   grades: GradedProduct[];
+  grid: FeatureGrid | undefined;
 }) {
   const { shown } = gradeCoverage(grades);
   const path = useStorePath();
   const t = useT();
   const english = page.locale === "en-US";
   const words = english ? alternativesGuide(guide.slug) : undefined;
-  const { captures, displayName, highlight, publisher, reference, decision } =
-    screens;
+  const { captures, displayName, highlight, reference, decision } = screens;
   const products = [
     ...originalSection(guide, page, screens),
     ...inPageOrder(guide.slug, [
@@ -1033,6 +1027,13 @@ function AppSections({
             ? appScreenshots(app)
             : [];
         const shot = shots.at(1) ?? (apps.length > 1 ? shots.at(0) : undefined);
+        const illustration =
+          app &&
+          shot &&
+          (guideIllustration(page, app.id) ?? {
+            ...shot,
+            alt: screenshotAlt(shot.src, t) ?? app.name,
+          });
         const notes = text
           ? ([
               [sectionCopy.unique + name, text.unique],
@@ -1051,6 +1052,10 @@ function AppSections({
           </>
         );
         const own = id === "original" ? grades[0] : graded;
+        const interfaceLink =
+          english && id === "original"
+            ? originalGuide(guide.slug)?.interfaceLink
+            : undefined;
         const actions = (
           <>
             {app && <StoreActions type="app" id={app.id} />}
@@ -1088,12 +1093,6 @@ function AppSections({
               <a href={decision.reference.url} className={link}>
                 {decision.reference.label}
                 <IconArrowUpRight size={16} aria-hidden />
-              </a>
-            )}
-            {english && publisher?.app === displayName(name) && (
-              <a href={publisher.source} className={link}>
-                {article.source}
-                <IconArrowUpRight size={15} aria-hidden />
               </a>
             )}
             {!listed && reference && (
@@ -1137,6 +1136,12 @@ function AppSections({
                 <Highlights text={text.intro} />
               </p>
             )}
+            {interfaceLink && (
+              <a href={interfaceLink.href} className={link}>
+                {interfaceLink.text}
+                <IconArrowUpRight size={15} aria-hidden />
+              </a>
+            )}
             {english && name === firstFeedback && (
               <span id="reports" className="block scroll-mt-32" />
             )}
@@ -1149,7 +1154,7 @@ function AppSections({
                     <PreviewGrades
                       product={own}
                       products={grades}
-                      grid={page.fieldwork?.grid}
+                      grid={grid}
                       trials={trials}
                       reports={reports}
                       results={page.scores}
@@ -1175,16 +1180,19 @@ function AppSections({
                     <InterfaceGallery slides={slides} />
                   </div>
                 ) : (
-                  app &&
-                  shot && (
-                    <StoreScreenshot
-                      {...(guideIllustration(page, app.id) ?? {
-                        ...shot,
-                        alt: screenshotAlt(shot.src, t) ?? app.name,
-                      })}
-                      hero={false}
-                      className="block h-auto w-full rounded-xl border border-[var(--b-border-subtle)]"
-                    />
+                  illustration && (
+                    <div className="min-w-0">
+                      <StoreScreenshot
+                        {...illustration}
+                        hero={false}
+                        className="block h-auto w-full rounded-xl border border-[var(--b-border-subtle)]"
+                      />
+                      {illustration.src && pictureCredit(illustration.src) && (
+                        <p className="mt-3 mb-0 leading-relaxed text-[var(--b-text-secondary)]">
+                          <PictureCredit src={illustration.src} />
+                        </p>
+                      )}
+                    </div>
                   )
                 )}
                 <div className="flex min-w-0 max-w-prose flex-col items-start gap-5">
@@ -1406,6 +1414,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         page={page}
         screens={screens}
         grades={products}
+        grid={scoreGrid}
       />
 
       {page.locale === "en-US" && (

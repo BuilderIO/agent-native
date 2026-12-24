@@ -12,10 +12,10 @@ export const codeServer: AppGuide = {
     "December 2026 · VS Code (OSS) in Agent-Native · code-server 4.150.0",
   choice: "An open-source VS Code you can customize down to the layout",
   reason:
-    "VS Code (OSS) looks and works like the editor you know because it’s built from the same open code. The Store edition runs on your computer. If you host code-server yourself, you can reach the same files, terminal and extensions from a laptop or tablet.",
+    "VS Code (OSS) looks and works like the editor you know because it’s built from the same open code. The Agent-Native version runs on your computer. If you host code-server yourself, you can reach the same files, terminal and extensions from a laptop or tablet.",
   verdict: {
     intro:
-      "**VS Code and VS Code (OSS) share the same open-source core.** Microsoft’s download adds its own extras, like the Visual Studio Marketplace, and has its own license. The Store edition runs on your computer inside Agent-Native. You can change its layout with mods and get extensions from Open VSX.",
+      "**VS Code and VS Code (OSS) share the same open-source core.** Microsoft’s download adds its own extras, like the Visual Studio Marketplace, and has its own license. The Agent-Native version runs on your computer inside Agent-Native. You can change its layout with mods and get extensions from Open VSX.",
     good: [
       "**You can bring your settings and shortcuts.** Coder’s guide explains how to copy them from VS Code.",
       "**You can share one setup across devices.** If you host code-server yourself, you can reach your tools from another laptop or an iPad with a keyboard.",
@@ -45,7 +45,7 @@ export const codeServer: AppGuide = {
   ],
   originalLead: "/store-preview/guides/zed-review/c-vs-main.webp",
   headline: "What is VS Code (OSS) like next to VS Code?",
-  body: "**What changes is where the editor runs.** The Store edition runs code-server on your computer and opens your project inside Agent-Native. You can also host code-server yourself and connect from a browser on another device.",
+  body: "**What changes is where the editor runs.** The Agent-Native version runs code-server on your computer and opens your project inside Agent-Native. You can also host code-server yourself and connect from a browser on another device.",
   result:
     "With your own server, you can move between a laptop and a tablet without setting up the project twice. One developer kept it on a home server for years and could edit from wherever they were.",
   snag: "A browser tab also changes some shortcuts. One iPad user got Cmd+N back by adding the editor to the home screen, but switching back from Safari left the keyboard unresponsive.",
@@ -240,7 +240,7 @@ export const codeServer: AppGuide = {
   takeaway:
     "**Try VS Code (OSS) if you want to customize the editor inside Agent-Native.** Check your five most-used extensions in Open VSX first. **Keep VS Code if you rely on Pylance or Microsoft’s C# or C++ tools.** To use one project from a laptop and a tablet, you can host code-server yourself.",
   feedback:
-    "We checked the projects’ documentation, public code and Open VSX listings. The picture shows the Store’s Vertical Tabs mod. We didn’t sign in to any AI service. Overall counts Features and Development. Development tracks months with a dated public release from December 2025 through November 2026.",
+    "We checked the projects’ documentation, public code and Open VSX listings. The picture shows the Vertical Tabs mod from Apps & Mods. We didn’t sign in to any AI service. Overall counts Features and Development. Development tracks months with a dated public release from December 2025 through November 2026.",
   method: [
     [
       "We withdrew the Features and Overall grades for VS Code (OSS) because we couldn’t verify enough features in the version Get installs. Features marked unknown may still work.",
@@ -271,7 +271,7 @@ export const codeServer: AppGuide = {
     containers:
       "VS Code can open a project in a container. Open VSX didn’t list Microsoft’s extension for this. With VS Code (OSS), set up the container first and run code-server inside it.",
     tests:
-      "VS Code lists tests and their results in a sidebar. We couldn’t confirm that the Store edition of VS Code (OSS) can run and debug tests.",
+      "VS Code lists tests and their results in a sidebar. We couldn’t confirm that the Agent-Native version of VS Code (OSS) can run and debug tests.",
     shortcuts:
       "Both editors let you change shortcuts. If you host code-server yourself, your browser may keep some shortcuts for itself. Installing it as a web app in Chrome gets them back.",
     extensions:
@@ -284,7 +284,7 @@ export const codeServer: AppGuide = {
       "VS Code can rename a symbol throughout a project or turn a block of code into a function. The options depend on the language.",
     debugging:
       "VS Code lets you set breakpoints. Open VSX lists the Python debugger, but we couldn’t verify debugging in VS Code (OSS).",
-    ai: "Microsoft’s VS Code includes Copilot. We couldn’t confirm whether the Store edition of VS Code (OSS) includes it.",
+    ai: "Microsoft’s VS Code includes Copilot. We couldn’t confirm whether the Agent-Native version of VS Code (OSS) includes it.",
     predictions: "In Microsoft’s VS Code, Copilot suggests your next edit.",
     "review-ai":
       "In VS Code, you can keep one change from an agent and discard the rest.",
@@ -304,13 +304,13 @@ export const codeServer: AppGuide = {
   questions: [
     [
       "Is VS Code (OSS) the same as VS Code?",
-      "**They share the same open-source core.** Microsoft adds its own catalog, extensions and license to VS Code. The Store edition of VS Code (OSS) runs Coder’s code-server inside Agent-Native.",
+      "**They share the same open-source core.** Microsoft adds its own catalog, extensions and license to VS Code. The Agent-Native version of VS Code (OSS) runs Coder’s code-server inside Agent-Native.",
       "How the two differ",
       "https://coder.com/docs/code-server/FAQ#why-cant-code-server-use-microsofts-extension-marketplace",
     ],
     [
       "Is VS Code (OSS) free?",
-      "**Yes,** and so is VS Code. The Store edition runs on your computer. If you choose to host code-server on a rented server, you pay the hosting company.",
+      "**Yes,** and so is VS Code. The Agent-Native version runs on your computer. If you choose to host code-server on a rented server, you pay the hosting company.",
       "The license",
       "https://github.com/coder/code-server/blob/main/LICENSE",
     ],
@@ -342,7 +342,7 @@ export const codeServer: AppGuide = {
   reports: [
     {
       name: "VS Code (OSS)",
-      love: "People like **coding from a tablet or browser**, with the real work running on another computer. Several keep it on a server at home.",
+      love: "People like **coding from a tablet or browser**, with the real work running on another computer. Several host it themselves.",
       miss: "**VS Code’s full set of extensions.** People using an iPad also describe losing keyboard shortcuts or getting disconnected when they switch tabs.",
       quotes: [
         {

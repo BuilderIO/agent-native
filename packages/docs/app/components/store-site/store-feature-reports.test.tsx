@@ -661,10 +661,10 @@ it("distinguishes the tested button handoff from full design system support", as
     expect(row.values).toEqual(values);
     expect(row.sources.every((url) => url.startsWith("https://"))).toBe(true);
   }
-  // Neither Store edition includes the team features, so the rows have to say so.
+  // Neither Agent-Native version includes the team features, so the rows have to say so.
   for (const id of ["libraries", "live-editing"])
     expect(rows.find((item) => item.id === id)?.note).toContain(
-      "The Store editions",
+      "The Agent-Native versions",
     );
   // oracle-change: The checked VS Code guide compares VS Code (OSS) and Zed, and no longer Lapce or CodeEdit.
   const editors = guideData("vs-code")?.grid;
@@ -821,14 +821,13 @@ it("keeps launch uncertainty visible and excludes the four warm-ups", async () =
 // oracle-change: The Word, Excel and PowerPoint file checks used made-up files, so those pages no longer show them or a grade from them.
 it("gives the Office apps no Compatibility grade without tests on real files", async () => {
   const { fileResult } = await import("./store-file-results");
-  // oracle-change: Fewer than 20 of the Excel files were eligible, so GridCraft has no file grade.
-  expect(["WordCraft", "GridCraft", "DeckCraft"].filter(fileResult)).toEqual(
-    [],
-  );
+  // oracle-change: GridCraft has an Excel file grade from 20 published workbooks.
+  expect(["WordCraft", "DeckCraft"].filter(fileResult)).toEqual([]);
   // oracle-change: FigCraft has no file result now that the picture-only test is gone.
   expect(
     ["PhotoCraft", "FigCraft", "VS Code (OSS)"].filter(fileResult),
-  ).toEqual(["PhotoCraft", "VS Code (OSS)"]);
+    // oracle-change: PhotoCraft has a template count and no letter.
+  ).toEqual(["VS Code (OSS)"]);
 });
 
 it("keeps the readable-text claim within every paired observation interval", () => {
@@ -852,12 +851,15 @@ it("accounts for all comparable PSDs without showing the synthetic fixtures", as
   // oracle-change: Both grades now come from the Mac apps, with a saved copy opened in Photoshop.
   expect(psdGrade).toEqual({ passed: 17, total: 22 });
   expect(compositorPsdGrade).toEqual({ passed: 9, total: 22 });
-  // Both letters say what the files are, wherever they appear.
-  const { fileResult } = await import("./store-file-results");
+  // oracle-change: The samples no longer count. Both apps show a template count without a letter.
+  const { fileGrade } = await import("./store-file-results");
   expect(psdNote).toContain("22 small sample files");
   expect(view.container.textContent).toContain(psdNote);
   for (const app of ["PhotoCraft", "Compositor"])
-    expect(fileResult(app)?.note).toContain(psdNote);
+    expect(fileGrade("photoshop", app)).toMatchObject({
+      total: 0,
+      note: expect.stringContaining("of 19 templates"),
+    });
   const figure = view.container.querySelector("#psd-benchmark");
   ok(figure);
   expect(

@@ -23,18 +23,34 @@
     "zen": "arc",
     "drawdb": "dbdiagram-io"
   },
+  "fileHoldLifted": {
+    "google-sheets": ["gridcraft"],
+    "lucidchart": ["drawdb"],
+    "capcut": ["filmcraft", "kdenlive"],
+    "final-cut-pro": ["filmcraft", "kdenlive"],
+    "google-docs": [
+      "wordcraft",
+      "libreoffice-writer",
+      "onlyoffice",
+      "genoffice-docs"
+    ],
+    "onenote": ["affine"]
+  },
   "fileTestInProgress": [
     "musescore",
-    "gridcraft",
-    "libreoffice",
-    "genoffice",
-    "univer",
-    "marktext",
     "zettlr",
-    "stackedit",
     "effectcraft",
     "filmcraft",
-    "kdenlive"
+    "kdenlive",
+    "drawdb",
+    "materialcraft",
+    "texturecraft",
+    "wordcraft",
+    "libreoffice-writer",
+    "onlyoffice",
+    "genoffice-docs",
+    "appflowy",
+    "affine"
   ],
   "noFileTest": {
     "solidcraft": "We can’t open the edited STEP files in SOLIDWORKS to check them.",
@@ -54,5 +70,5 @@
       "why": "Warp (client) is open source too, but we only graded it against its own feature list, so it isn’t ranked."
     }
   ],
-  "speedGrades": ["excel"]
+  "speedGrades": ["excel", "vs-code", "claude-code", "google-chrome", "arc"]
 }

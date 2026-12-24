@@ -50,7 +50,7 @@ T3 Code 会在浏览器中打开，使用独立的数据，因此你看不到已
 | `shortcut add <app>`             | 在 `~/Applications` 中创建 macOS 启动器。支持 `--dir`。                                                                                       |
 | `shortcut remove <app>`          | 移除启动器，保留工作副本。支持 `--dir`。                                                                                                      |
 | `search [query]`, `find [query]` | 搜索 ID、标题、摘要和应用名称。省略搜索词即可浏览。用 `--repo` 筛选。                                                                         |
-| `info <ref>`                     | 查看商店 ID、源码 ID、本地包或 GitHub 模组的详情。                                                                                            |
+| `info <ref>`                     | 查看“应用和模组”中的 ID、源码 ID、本地包或 GitHub 模组的详情。                                                                                |
 | `skills install`                 | 安装[五项技能](/docs/skills/#skills)。使用 `--agent <name>` 选择智能体。`--yes` 会跳过提示，默认安装到项目中，除非你加上 `--global`。         |
 
 ## 栈命令 {#stack}
@@ -65,7 +65,7 @@ T3 Code 会在浏览器中打开，使用独立的数据，因此你看不到已
 | `remove <id>...`      | 按 ID 移除 1 到 100 个已安装的模组。                                                                           |
 | `rollback`            | 通过一次新提交撤销上次对栈的改动。                                                                             |
 
-`add` 接受商店 ID、本地包文件夹、`owner/repo/path@ref` 和 [GitHub 链接](/docs/mod-cli-stack/#github)。省略 `--repo` 时，会先查找匹配的已安装副本，再尝试当前工作副本。
+`add` 接受“应用和模组”中的 ID、本地包文件夹、`owner/repo/path@ref` 和 [GitHub 链接](/docs/mod-cli-stack/#github)。省略 `--repo` 时，会先查找匹配的已安装副本，再尝试当前工作副本。
 
 ## 制作模组 {#authoring}
 
@@ -83,7 +83,7 @@ npx an-mod@latest update --check
 npx an-mod@latest updates status
 ```
 
-`update --check` 将 CLI 安装的副本及其商店模组与目录进行比较。检查范围包括闲置应用，并会列出跳过的副本，例如有未提交改动的副本。不会应用更新。
+`update --check` 将 CLI 安装的副本及其已收录的模组与目录进行比较。检查范围包括闲置应用，并会列出跳过的副本，例如有未提交改动的副本。不会应用更新。
 
 `updates enable` 会安排在当地时间每天（`--daily`）或每周一（`--weekly`）上午 10 点检查更新。它使用已安装的 Node 运行环境和一份 CLI 副本。调度程序会传入 `--scheduled`，跳过尚未到期的检查，并且只检查过去 30 天内通过 CLI 或其启动器打开过的应用。
 
@@ -95,7 +95,7 @@ npx an-mod@latest updates status
 
 默认情况下，`install` 从原始项目开始。如果目录提供了 Desktop 补丁，`--desktop-base` 会将其应用到新的 CLI 副本，不会改动 Desktop 的副本。
 
-使用 `desktop:excalidraw` 选择 Desktop 安装的副本。在 macOS 上，`open` 可以请求使用默认的 Desktop 配置文件启动应用。对于单个匹配的商店模组，`add` 会返回 `requires_desktop` 和一个链接。请在 Desktop 中完成改动。
+使用 `desktop:excalidraw` 选择 Desktop 安装的副本。在 macOS 上，`open` 可以请求使用默认的 Desktop 配置文件启动应用。对于单个匹配的已收录模组，`add` 会返回 `requires_desktop` 和一个链接。请在 Desktop 中完成改动。
 
 ## 退出代码 {#exit-codes}
 

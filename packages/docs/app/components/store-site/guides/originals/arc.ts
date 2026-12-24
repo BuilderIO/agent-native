@@ -1,7 +1,9 @@
+import { browserPerformance } from "../browser-performance";
 import type { OriginalGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const arc: OriginalGuide = {
+  performance: browserPerformance,
   slug: "arc",
   name: "Arc",
   icon: "/store-preview/brands/arc.png",
@@ -15,8 +17,7 @@ export const arc: OriginalGuide = {
     {
       src: "/store-preview/guides/arc/arc-library.webp",
       alt: "Arc’s Library with Downloads selected and Easels, Spaces and Boosts in the sidebar",
-      caption:
-        "Arc’s Library with Downloads selected. Picture by The Browser Company",
+      caption: "Arc’s Library with Downloads selected.",
       source: "https://arc.net/",
       width: 2568,
       height: 1824,

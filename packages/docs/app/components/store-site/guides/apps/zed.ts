@@ -60,7 +60,7 @@ export const zed: AppGuide = {
       blocks: [
         {
           text: [
-            "Zed’s documentation lists Claude, Codex, Copilot and OpenCode as agents you can connect. Each provider handles its own sign-in and billing. The pictures below come from Zed and Cursor.",
+            "Zed’s documentation lists Claude, Codex, Copilot and OpenCode as agents you can connect. Each provider handles its own sign-in and billing.",
           ],
         },
         {
@@ -133,17 +133,17 @@ export const zed: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. Zed shows old and new code next to each other, with every changed file in one long page. You can keep typing right there. Zed’s documentation says you can also accept or reject an agent’s changes piece by piece. The pictures below come from Zed and Microsoft.",
+            "Yes. Zed shows old and new code next to each other, with every changed file in one long page. You can keep typing right there. Zed’s documentation says you can also accept or reject an agent’s changes piece by piece. In our Zed window, the change to the README sits above the change to the code.",
           ],
         },
         {
           images: [
             {
               label: "Zed",
-              src: "/store-preview/guides/zed-review/zed-changes.webp",
-              alt: "Zed showing removed lines in red on the left and added lines in green on the right, with buttons to stage or restore each change",
-              width: 2400,
-              height: 1364,
+              src: "/store-preview/guides/cursor/d-zed-git.webp",
+              alt: "Zed showing old and new lines side by side in the README and round-robin.ts, with additions in green",
+              width: 1600,
+              height: 1000,
             },
             {
               label: "VS Code",
@@ -193,10 +193,10 @@ export const zed: AppGuide = {
         },
         ", ",
         {
-          text: "Zed’s picture",
+          text: "How Zed shows changes side by side",
           href: "https://zed.dev/blog/split-diffs",
         },
-        ". VS Code’s picture: ",
+        ". Our Zed screenshot shows the Agent-Native scheduling example. VS Code’s picture: ",
         {
           text: "Diff editor, Staging and committing changes",
           href: "https://code.visualstudio.com/docs/sourcecontrol/staging-commits",
@@ -263,6 +263,8 @@ export const zed: AppGuide = {
       ],
     },
   ],
+  performance:
+    "In our test with a file of 520,000 lines, Zed sorted the lines almost eight times as fast as VS Code and changed 10,000 matches at once in about two thirds of the time. VS Code replaced 260,000 matches faster.",
   compatibility: {
     heading: "Does your VS Code setup work in Zed?",
     body: "Partly. Zed’s documentation says it can import your VS Code settings, such as fonts, tabs, autosave and the terminal, and use VS Code’s standard shortcuts. It also reads the debug setups saved in your project. **It doesn’t bring over your extensions or your own shortcuts.** Cursor’s documentation says it does, in one click, though not every VS Code extension is in the catalog it uses. Your code needs no changes, so you can open the same folder in both editors while you decide.",

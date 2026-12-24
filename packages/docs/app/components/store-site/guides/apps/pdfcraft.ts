@@ -9,7 +9,7 @@ export const pdfcraft: AppGuide = {
   description:
     "PdfCraft suits people who read, combine, rearrange and fill in PDFs. Check the layout after text edits and use another tool for sensitive redactions.",
   edition:
-    "Tested December 2026 · PdfCraft 0.23.2 for Mac and its command-line tool",
+    "Tested December 2026 · PdfCraft 0.23.2 for Mac, its command-line tool and its web edition",
   choice: "A free PDF editor that feels like Acrobat",
   reason:
     "PdfCraft lets you combine PDFs and rearrange pages for free. Check the result carefully if you change text or remove private details.",
@@ -52,7 +52,7 @@ export const pdfcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "If you know Acrobat, you’ll recognize the page tools in **PdfCraft for Mac**. Can you also trust it to remove a name from a document? We tried the Mac app and its command-line tool. The Store installs the web edition, which runs on your computer.",
+      "If you know Acrobat, you’ll recognize the page tools in **PdfCraft for Mac**. Can you also trust it to remove a name from a document? We tried the Mac app, its command-line tool and its web edition. Get installs the web edition, which runs on your computer.",
     good: [
       "**Long PDFs are easy to navigate.** The Mac app lays out pages as thumbnails. When we combined two PDFs with PdfCraft’s command-line tool on a Mac, each got a bookmark and kept its original bookmarks underneath.",
       "**You can fill in ordinary forms.** Answers we saved with PdfCraft’s command-line tool on a Mac appeared in another reader. Check them in Acrobat if that’s what the recipient uses.",
@@ -75,26 +75,23 @@ export const pdfcraft: AppGuide = {
     "PdfCraft covers reading, commenting and rearranging pages. **Need proof of when you signed?** Adobe’s guide explains how to add a trusted timestamp in Acrobat. PdfCraft can’t add one. With PdfCraft, you’ll also need a separate app to scan a paper document.",
   compatibility: {
     heading: "Will your PDFs open in Acrobat?",
-    body: "**Acrobat kept both page changes in all 35 PDFs we edited with PdfCraft’s command-line tool.** On a Mac, we rotated the first page and deleted the second. Every copy opened without a repair prompt. Of the 35, eight were already PDFs, and we saved the other 27 as PDFs from their published presentations. The visual check covered 139 of the 1,760 pages.\n\n**Keep the signed original.** Acrobat marked one document’s certification invalid because we’d changed its pages. Make changes before anyone signs.\n\nWe made these edits with PdfCraft’s command-line tool, not the web edition that Get installs. Check text edits, forms and redactions separately if you use the Store’s web edition.",
+    body: "**PdfCraft’s web edition kept both page changes in all 23 documents. In 10 the pages looked right.** In PdfCraft’s web edition, we rotated the first page and deleted the second. Of the 23, three were already PDFs, and we saved the other 20 as PDFs from their published presentations. Six failed on how the pages looked, and for seven our AI readers couldn’t tell. The visual check covered 91 of the 886 pages.\n\n**Keep the signed original.** In a separate check with the command-line version, Acrobat marked one document’s certification invalid because we’d changed its pages. Make changes before anyone signs.\n\nWe made these edits in PdfCraft’s web edition. Check text edits, forms and redactions separately.",
     evidence: {
       label: "How the Government Publishing Office signs its PDFs",
       href: "https://www.govinfo.gov/about/authentication",
     },
   },
   takeaway:
-    "**Try PdfCraft if you mainly read, comment, combine files or rearrange pages.** Before cancelling Acrobat, open a copy of a real document in the Store’s web edition, save it and print a page.\n\n**Keep Acrobat if you need trusted timestamps.** Adobe’s guide explains how to add one. Check your plan’s cancellation terms before you subscribe.\n\n**Use another tool for sensitive redactions.** Check both the page and the hidden information before sharing.",
+    "**Try PdfCraft if you mainly read, comment, combine files or rearrange pages.** Before cancelling Acrobat, open a copy of a real document in the web edition, save it and print a page.\n\n**Keep Acrobat if you need trusted timestamps.** Adobe’s guide explains how to add one. Check your plan’s cancellation terms before you subscribe.\n\n**Use another tool for sensitive redactions.** Check both the page and the hidden information before sharing.",
   method: [
     [
-      "We removed Acrobat’s Features grade because we couldn’t verify text editing, Word export, form filling or signing in Acrobat Pro.",
+      "On December 23, 2026, we tried text editing, Word export and form filling in Acrobat Pro 26.003.22210, and all three worked. We couldn’t confirm signing. It counts as zero, and either answer leaves the Features letter the same.",
     ],
     [
-      "We tried PdfCraft 0.23.2 for Mac and Acrobat Pro 26.003.22210 for Mac. The screenshots show the desktop apps. We used PdfCraft’s command-line tool on a Mac for text edits, forms, signatures, comments, page changes and reading scans. We tested redaction in both Mac apps and with PdfCraft’s command-line tool. Other features come from the makers’ documentation. Problems on PdfCraft’s public issue list don’t affect a grade.",
+      "We tried PdfCraft 0.23.2 for Mac and Acrobat Pro 26.003.22210 for Mac. The screenshots show the desktop apps. We used PdfCraft’s command-line tool on a Mac for text edits, forms, signatures, comments and reading scans, as separate checks that are not part of the file count. We tested redaction in both Mac apps and with PdfCraft’s command-line tool. Other features come from the makers’ documentation. Problems on PdfCraft’s public issue list don’t affect a grade.",
     ],
     [
-      "For compatibility we rotated the first page and deleted the second with PdfCraft’s command-line tool on a Mac. All 35 copies made with that tool opened in Acrobat with both edits and no new error, repair request or prompt to save. The files included a NASA book, a tax form and 27 presentations. We compared 139 of 1,760 pages in Acrobat against the originals. A program also compared those pages as drawn by PdfCraft’s command-line tool with the originals in MuPDF. We inspected the 24 biggest differences.",
-    ],
-    [
-      "We decided in advance to allow a notice that a signed document had changed. Acrobat marked the original US Constitution PDF’s certification as valid and the edited copy’s as invalid. The file passed because both page changes were intentional. Adobe created PDF, so Acrobat sets the standard and didn’t take the same test.",
+      "For compatibility we rotated the first page and deleted the second in PdfCraft’s web edition. All 23 kept both edits. In 10 the pages looked right, six failed, and for seven our AI readers couldn’t tell whether the pages matched. Those seven don’t count as passed. We give a letter only when at least 20 files have a clear result. Here 16 did. The A came off because we gave it for tests with PdfCraft’s command-line tool, and we now test the web edition. We compared 91 of the 886 pages against the originals. PdfCraft showed a white line up to two pixels wide at the edge of some pages, and Acrobat didn’t. We had decided before counting that this line alone doesn’t fail a page. No file passed because of that, but three ended as “couldn’t tell” instead of failing. We chose the first, third, middle and last page of each document, and three pages of the shortest one. AI readers compared the originals in PdfCraft and Acrobat, and the originals with the changed copies. Acrobat’s A is for setting the PDF standard, because Adobe created PDF. We didn’t measure it.",
     ],
     [
       "For the scan check, PdfCraft’s command-line tool on a Mac read ten English pages converted to pictures. We counted matching words regardless of order. We didn’t test handwriting or a scanner.",

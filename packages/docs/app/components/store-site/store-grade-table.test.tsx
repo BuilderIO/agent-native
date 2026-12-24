@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, render, within } from "@testing-library/react";
-import { afterEach, assert, expect, it } from "vitest";
+import { afterEach, assert, expect, it, vi } from "vitest";
 
 import { benchmarkRows, guideScores } from "../../lib/store-report.server";
 import { reviewReport } from "../../lib/store-review.server";
@@ -42,6 +42,27 @@ import {
 
 afterEach(cleanup);
 
+// oracle-change: PhotoCraft has a template count and no letter now. These checks need an app with a letter, so they keep its earlier one.
+vi.mock(
+  "../../../scripts/store-evidence/file-grades.json",
+  async (importOriginal) => {
+    const { default: grades } = await importOriginal<{
+      default: Record<string, object>;
+    }>();
+    return {
+      default: {
+        ...grades,
+        photoshop: {
+          ...grades.photoshop,
+          total: 22,
+          passed: { PhotoCraft: 17 },
+          note: "Graded on 22 small sample files.",
+        },
+      },
+    };
+  },
+);
+
 const row = benchmarkRows().find((entry) => entry.id === "photocraft");
 const app = alternatives
   .find((guide) => guide.slug === "photoshop")
@@ -51,6 +72,7 @@ assert.isDefined(app);
 
 const full: RankingRows[number] = {
   ...row,
+  testing: false,
   reasons: {},
   performance: 83,
   feedback: 51,
@@ -248,9 +270,9 @@ it("shows an unfinished score without a letter, and says what it’s missing", (
 
 it("excludes incomplete Office release histories on guides and their reviews", () => {
   const expected = new Map([
-    ["Microsoft Word", "98.6"],
+    ["Microsoft Word", "97.2"],
     ["Microsoft Excel", "100"],
-    ["Microsoft PowerPoint", "100"],
+    ["Microsoft PowerPoint", "93.9"],
     ["Microsoft OneNote", "81.6"],
     ["Microsoft Outlook", "78.1"],
   ]);
@@ -338,7 +360,8 @@ it("holds back the scores the ranking holds back, and says why", () => {
 
 it("gives the same page data the same Overall in the ranking and on the page", () => {
   const { ranked, testing } = rankApps(benchmarkRows().map(guideScore));
-  expect(ranked.length).toBeGreaterThan(50);
+  // oracle-change: Ten more apps wait for their file tests, so 46 are ranked.
+  expect(ranked.length).toBeGreaterThan(40);
   for (const row of [...ranked, ...testing]) {
     const guide = alternatives.find(({ slug }) => slug === row.slug);
     assert.isDefined(guide);
@@ -351,7 +374,13 @@ it("gives the same page data the same Overall in the ranking and on the page", (
     ].filter((entry) => entry !== undefined);
     expect(pages.length).toBeGreaterThan(0);
     // oracle-change: MuseScore Studio’s file test can’t run until the Sibelius trial activates.
-    const held = row.id === "musescore" ? "Can’t test yet" : "Not tested";
+    // oracle-change: An app on hold with a file count was tested, so it says “Not graded”.
+    const held =
+      row.id === "musescore"
+        ? "Can’t test yet"
+        : row.compatibility?.note
+          ? "Not graded"
+          : "Not tested";
     const shown = testing.some(({ id }) => id === row.id)
       ? held
       : row.complete
@@ -1009,6 +1038,7 @@ it("grades files from the results file alone", () => {
   const typora = {
     label: "Files",
     total: 20,
+    note: "Graded on 20 themes.",
     passed: { Zettlr: 7, StackEdit: 0 },
     instead: { StackEdit: "No way to open Typora themes" },
   };
@@ -1016,10 +1046,13 @@ it("grades files from the results file alone", () => {
     passed: 7,
     total: 20,
     label: "Files",
+    note: "Graded on 20 themes.",
   });
   // None is a result too, not a missing one.
   expect(fileGrade("typora", "StackEdit", { typora })).toMatchObject({
     passed: 0,
+    // We tried none of the files, so the note about them stays away.
+    note: undefined,
     instead: "No way to open Typora themes",
   });
   expect(fileGrade("typora", "MarkText", { typora })).toBeUndefined();
@@ -1039,11 +1072,25 @@ it("grades files from the results file alone", () => {
     detail:
       "SoundCraft saves 16-bit recordings as 24-bit files, so the copies are larger.",
   });
+  expect(fileGrade("audition", "Adobe Audition")).toMatchObject({
+    passed: 20,
+    total: 20,
+    note: "Graded on 20 five-second recordings from one published collection. They don’t show how longer or multitrack projects open.",
+    detail:
+      "Audition added very faint noise inside the part we edited and faded the change in and out at its edges. Nothing else in the recordings changed.",
+  });
   // A result only counts on the guide it was tested for.
-  // oracle-change: GridCraft’s Excel file grade is gone, so PdfCraft’s Acrobat result shows this.
-  expect(fileGrade("acrobat", "PdfCraft")?.passed).toBe(35);
-  expect(fileGrade("excel", "PdfCraft")).toBeUndefined();
-  expect(fileGrade("excel", "GridCraft")).toBeUndefined();
+  // oracle-change: PdfCraft has a file count without a grade now, so SoundCraft’s Audition result above shows this.
+  expect(fileGrade("excel", "SoundCraft")).toBeUndefined();
+  expect(fileGrade("acrobat", "PdfCraft")).toMatchObject({
+    total: 0,
+    note: expect.stringContaining("In 10 the pages looked right"),
+  });
+  // oracle-change: GridCraft has a new Excel result.
+  expect(fileGrade("excel", "GridCraft")).toMatchObject({
+    passed: 6,
+    total: 20,
+  });
 });
 
 // oracle-change: Performance no longer counts, so Features is the measured grade that has to be there.
@@ -1152,3 +1199,138 @@ it("shows a count as openly as a letter, without grading it", () => {
     "One: " + count,
   );
 });
+
+it("grades an original from at least 20 results and shows its evidence once", () => {
+  const guide = alternatives.find(({ slug }) => slug === "audition");
+  assert.isDefined(guide);
+  const { originalScores, rows } = guideScores(guide);
+  const result = originalScores.compatibility;
+  assert.isDefined(result);
+  const product = originalGrades(
+    guide.name,
+    guide.name,
+    "",
+    originalScores,
+    "reports",
+  );
+  expect(product.cells.at(1)?.standard).toBeUndefined();
+  expect(gradesMarkdown(product, [true, false, true])).toEqual([
+    "- Overall · A · 100/100",
+    "- Compatibility · A · 100/100",
+  ]);
+  const panel = gradePanels({
+    product,
+    products: [product],
+    results: rows,
+  }).find(({ label }) => label === "Compatibility")?.panel;
+  const text = render(<>{panel}</>).container.textContent;
+  expect(text).toContain("20 of 20");
+  expect(text).toContain(
+    "Audition added very faint noise inside the part we edited",
+  );
+  expect(text.match(/Graded on 20/g)).toHaveLength(1);
+
+  const score = (passed: number, total: number) =>
+    originalValues({
+      ...originalScores,
+      compatibility: { ...result, passed, total },
+    }).cells.at(1)?.value;
+  expect(score(19, 19)).toBeNull();
+  expect(score(15, 20)).toBe(75);
+  expect(score(0, 20)).toBe(0);
+  const typora = alternatives.find(({ slug }) => slug === "typora");
+  assert.isDefined(typora);
+  const count = originalValues(guideScores(typora).originalScores).cells.at(1);
+  expect(count?.value).toBeNull();
+  expect(count?.note).toContain("7 of 18");
+});
+
+it("shows the original’s count in the open when no alternative has one", () => {
+  const fileNote = "7 of 18 files displayed correctly.";
+  const original = originalValues({
+    name: "Typora",
+    features: 90,
+    performance: null,
+    feedback: null,
+    development: null,
+    compares: true,
+    compatibility: { passed: 0, total: 0, label: "Files", note: fileNote },
+  });
+  const app = { ...appValues(fitScore(full, defaults)), name: "One" };
+  const [, cell] = app.cells;
+  assert.isDefined(cell);
+  const other = (note?: string) => ({
+    ...app,
+    cells: app.cells.map((item, i) => (i === 1 ? { ...cell, note } : item)),
+  });
+  expect(original.cells.at(1)).toMatchObject({ value: null, note: fileNote });
+  expect(fileNotes([other(), original])).toEqual(["Typora: " + fileNote]);
+  // An alternative’s count already names the original’s.
+  expect(fileNotes([other("8 of 18."), original])).toEqual(["8 of 18."]);
+});
+
+it("gives the same reason for a missing Overall in its panel as under the table", () => {
+  const sentence = "Only 3 of 18 files passed, so we’re holding it back.";
+  const product = {
+    ...appGrades(app, "PhotoCraft", full, undefined, "reports"),
+    overall: null,
+    overallReason: { status: "Not graded" as const, sentence },
+  };
+  const panel = gradePanels({ product, products: [product] }).at(0)?.panel;
+  expect(render(<>{panel}</>).container.textContent).toBe(sentence);
+});
+
+it.each([
+  [
+    "cursor",
+    "zed",
+    "vs-code",
+    "B",
+    "Zed’s letter comes from our test against VS Code. Cursor wasn’t in that test.",
+  ],
+  [
+    "google-sheets",
+    "gridcraft",
+    "excel",
+    "D",
+    "GridCraft’s letter comes from our test against Excel. Google Sheets wasn’t in that test. We timed GridCraft’s Mac app. Get installs the web edition, and we haven’t tested its speed yet.",
+  ],
+] as const)(
+  "links the %s speed grade to its original test",
+  (slug, id, source, letter, note) => {
+    const guide = alternatives.find((page) => page.slug === slug);
+    const tested = alternatives.find((page) => page.slug === source);
+    const entry = guide?.apps.find((item) => item.id === id);
+    assert(guide && tested && entry);
+    const page = guideScores(guide);
+    const score = page.rows.find((item) => item.id === id);
+    const original = guideScores(tested).rows.find((item) => item.id === id);
+    assert(score && original && score.performance !== null);
+    expect(page.originalScores.performance).toBeNull();
+    expect(score.performance).toBe(original.performance);
+    expect(letterGrade(score.performance)).toBe(letter);
+    expect(score.performanceRange).toEqual(original.performanceRange);
+    expect(score.reasons?.Performance).toBeUndefined();
+    const product = appGrades(
+      entry,
+      score.app,
+      score,
+      page.fieldwork,
+      "reports",
+    );
+    const products = [product];
+    const href = tested.path + "#performance";
+    const table = render(<GradeTable products={products} />);
+    expect(
+      table.container.querySelector('a[href="' + href + '"]'),
+    ).toBeTruthy();
+    expect(table.container.textContent).toContain(note);
+    const panel = gradePanels({ product, products }).find(
+      (item) => item.label === "Performance",
+    );
+    expect(panel?.href).toBe(href);
+    const text = render(<>{panel?.panel}</>).container.textContent;
+    expect(text).toContain(note);
+    expect(text).not.toContain("has no speed grade");
+  },
+);

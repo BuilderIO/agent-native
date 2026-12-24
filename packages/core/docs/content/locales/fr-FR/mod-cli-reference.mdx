@@ -50,7 +50,7 @@ T3 Code s’ouvre dans votre navigateur avec ses propres données. Vos discussio
 | `shortcut add <app>`             | Crée un lanceur macOS dans `~/Applications`. Accepte `--dir`.                                                                                                                                            |
 | `shortcut remove <app>`          | Supprime le lanceur et conserve la copie de travail. Accepte `--dir`.                                                                                                                                    |
 | `search [query]`, `find [query]` | Recherche dans les identifiants, titres, résumés et noms d’applications. Omettez la requête pour parcourir le catalogue. Filtrez avec `--repo`.                                                          |
-| `info <ref>`                     | Affiche les détails d’un identifiant de la Boutique, d’un identifiant source, d’un paquet local ou d’un mod GitHub.                                                                                      |
+| `info <ref>`                     | Affiche les détails d’un identifiant d’Apps et mods, d’un identifiant source, d’un paquet local ou d’un mod GitHub.                                                                                      |
 | `skills install`                 | Installe les [cinq compétences](/docs/skills/#skills). Choisissez un agent avec `--agent <name>`. `--yes` ignore les invites et installe dans le projet, sauf si vous ajoutez `--global`.                |
 
 ## Commandes de pile {#stack}
@@ -65,7 +65,7 @@ Pour une [pile](/docs/mod-cli-stack/) dans `~/Projects/apps/excalidraw`, utilise
 | `remove <id>...`      | Retire de 1 à 100 mods installés à partir de leurs identifiants.                                                                                                                    |
 | `rollback`            | Annule la dernière modification de la pile dans un nouveau commit.                                                                                                                  |
 
-`add` accepte les identifiants de la Boutique, les dossiers de paquets locaux, `owner/repo/path@ref` et les [liens GitHub](/docs/mod-cli-stack/#github). Sans `--repo`, la commande cherche une installation correspondante avant d’essayer la copie de travail actuelle.
+`add` accepte les identifiants d’Apps et mods, les dossiers de paquets locaux, `owner/repo/path@ref` et les [liens GitHub](/docs/mod-cli-stack/#github). Sans `--repo`, la commande cherche une installation correspondante avant d’essayer la copie de travail actuelle.
 
 ## Création de mods {#authoring}
 
@@ -83,7 +83,7 @@ npx an-mod@latest update --check
 npx an-mod@latest updates status
 ```
 
-`update --check` compare les installations de la CLI et leurs mods de la Boutique au catalogue. La commande inclut les applications inactives et signale les copies ignorées, notamment celles qui contiennent des modifications non commitées. Elle n’applique aucune mise à jour.
+`update --check` compare les installations de la CLI et leurs mods répertoriés au catalogue. La commande inclut les applications inactives et signale les copies ignorées, notamment celles qui contiennent des modifications non commitées. Elle n’applique aucune mise à jour.
 
 `updates enable` programme une vérification à 10 h, heure locale, chaque jour (`--daily`) ou le lundi (`--weekly`). Elle utilise l’environnement Node installé et une copie de la CLI. Le planificateur transmet `--scheduled` pour ignorer les vérifications dont l’échéance n’est pas atteinte et se limiter aux applications ouvertes via la CLI ou son lanceur au cours des 30 derniers jours.
 
@@ -95,7 +95,7 @@ Le fichier de verrouillage `.agent-native/mods.lock.json` consigne le commit de 
 
 Par défaut, `install` part du projet d’origine. `--desktop-base` applique les correctifs Desktop du catalogue à une nouvelle copie de la CLI lorsqu’ils existent. La copie de Desktop reste intacte.
 
-Utilisez `desktop:excalidraw` pour sélectionner une installation de Desktop. Sous macOS, `open` peut demander un lancement dans le profil par défaut de Desktop. Pour un seul mod compatible de la Boutique, `add` renvoie `requires_desktop` et un lien. Terminez la modification dans Desktop.
+Utilisez `desktop:excalidraw` pour sélectionner une installation de Desktop. Sous macOS, `open` peut demander un lancement dans le profil par défaut de Desktop. Pour un seul mod compatible d’Apps et mods, `add` renvoie `requires_desktop` et un lien. Terminez la modification dans Desktop.
 
 ## Codes de sortie {#exit-codes}
 

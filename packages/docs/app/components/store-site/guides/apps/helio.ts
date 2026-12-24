@@ -36,7 +36,7 @@ export const helio: AppGuide = {
     ],
     bad: [
       "**You’ll need a separate recorder.** Helio takes notes from a MIDI keyboard, but you can’t record a voice or guitar alongside them.",
-      "**There are no preset arpeggios.** Helio’s Arpeggiate menu starts empty. You can make a pattern from a selection or add five with the Store mod.",
+      "**There are no preset arpeggios.** Helio’s Arpeggiate menu starts empty. You can make a pattern from a selection or add five with the mod from Apps & Mods.",
       "**Check your instruments before you commit.** One musician reported that the VST version of the Vital synth crashed Helio.",
     ],
   },
@@ -60,7 +60,7 @@ export const helio: AppGuide = {
     "**Choose Helio if you think in melodies and chords and want somewhere quiet to work them out**, if you use Linux, or if you’re curious about scales you’ve never played in. It’s free, so it costs nothing to use it beside Ableton Live. **Stay with Ableton Live for anything you have to record, perform or mix.** If you want beats and built-in sounds without paying, openDAW is the better free choice.",
   method: [
     [
-      "Ableton Live sets the standard for its own files, so we didn't measure its A for compatibility.",
+      "Ableton Live sets the standard for its own files, so we didn’t measure its A for compatibility.",
     ],
     [
       "We removed Helio’s Development grade because we couldn’t verify release dates for the versions on its change list.",
@@ -134,7 +134,7 @@ export const helio: AppGuide = {
     linux:
       "Helio has a Linux edition. Ableton offers Live for Mac and Windows.",
     phone:
-      "Helio has iPhone, iPad and Android versions. The one in our Store is for Mac.",
+      "Helio has iPhone, iPad and Android versions. The Agent-Native version is for Mac.",
     arpeggios:
       "The Arpeggio patterns mod for Helio adds five patterns to a tool that comes empty.",
   },

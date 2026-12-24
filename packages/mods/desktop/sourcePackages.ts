@@ -15,12 +15,14 @@ import excalidrawExportGrid from "../../../mods/excalidraw/excalidraw-export-gri
 import excalidrawHighlightWords from "../../../mods/excalidraw/excalidraw-highlight-words/mod.json" with { type: "json" };
 import excalidrawInsertEquation from "../../../mods/excalidraw/excalidraw-insert-equation/mod.json" with { type: "json" };
 import excalidrawPasteTable from "../../../mods/excalidraw/excalidraw-paste-table/mod.json" with { type: "json" };
+import excalidrawRunDiagram from "../../../mods/excalidraw/excalidraw-run-diagram/mod.json" with { type: "json" };
 import excalidrawSelectBranch from "../../../mods/excalidraw/excalidraw-select-branch/mod.json" with { type: "json" };
 import excalidrawSlides from "../../../mods/excalidraw/excalidraw-slides/mod.json" with { type: "json" };
 import excalidrawTidyDiagram from "../../../mods/excalidraw/excalidraw-tidy-diagram/mod.json" with { type: "json" };
 import figcraftCheckTapZones from "../../../mods/figcraft/figcraft-check-tap-zones/mod.json" with { type: "json" };
 import figcraftClassic from "../../../mods/figcraft/figcraft-classic/mod.json" with { type: "json" };
 import figcraftCompareGaps from "../../../mods/figcraft/figcraft-compare-gaps/mod.json" with { type: "json" };
+import figcraftExplodeLayers from "../../../mods/figcraft/figcraft-explode-layers/mod.json" with { type: "json" };
 import figcraftExportPresets from "../../../mods/figcraft/figcraft-export-presets/mod.json" with { type: "json" };
 import figcraftMergeShades from "../../../mods/figcraft/figcraft-merge-shades/mod.json" with { type: "json" };
 import figcraftPdfPageOrder from "../../../mods/figcraft/figcraft-pdf-page-order/mod.json" with { type: "json" };
@@ -37,6 +39,7 @@ import hyperframesZoomClicks from "../../../mods/hyperframes/hyperframes-zoom-cl
 import jspaintMirrorBrush from "../../../mods/jspaint/jspaint-mirror-brush/mod.json" with { type: "json" };
 import jspaintTilePreview from "../../../mods/jspaint/jspaint-tile-preview/mod.json" with { type: "json" };
 import lightcraftBlinkCompare from "../../../mods/lightcraft/lightcraft-blink-compare/mod.json" with { type: "json" };
+import lightcraftDarkroom from "../../../mods/lightcraft/lightcraft-darkroom/mod.json" with { type: "json" };
 import lightcraftFocusPeaking from "../../../mods/lightcraft/lightcraft-focus-peaking/mod.json" with { type: "json" };
 import mailcraftCheckAudience from "../../../mods/mailcraft/mailcraft-check-audience/mod.json" with { type: "json" };
 import mailcraftSplitInbox from "../../../mods/mailcraft/mailcraft-split-inbox/mod.json" with { type: "json" };
@@ -341,7 +344,10 @@ export const sourcePackages = {
   },
   "figcraft-stress-test-text": {
     manifest: figcraftStressTestText,
-    patchId: "f7a944af80c71593183bb3c0cb5e3da8c72835785999649c1c64bcc5e0fee5f1",
+    patchId: "0365ba18cfa1b389e44bc5c5ec43990d5bff65444df005dc5da007ca99cff285",
+    previousPatchIds: [
+      "f7a944af80c71593183bb3c0cb5e3da8c72835785999649c1c64bcc5e0fee5f1",
+    ],
   },
   "figcraft-simulate-colorblindness": {
     manifest: figcraftSimulateColorblindness,
@@ -350,6 +356,10 @@ export const sourcePackages = {
   "figcraft-check-tap-zones": {
     manifest: figcraftCheckTapZones,
     patchId: "68d53558ca0ed61c5bcddd1b5349acb311f0b7bb93e3f9d47835ae821c327ec7",
+  },
+  "figcraft-explode-layers": {
+    manifest: figcraftExplodeLayers,
+    patchId: "28a9fc02977987de620f05797a257a0f22a578ea7870aee786e914304e35e27b",
   },
   "photocraft-history": {
     manifest: photocraftHistory,
@@ -516,6 +526,10 @@ export const sourcePackages = {
     manifest: lightcraftBlinkCompare,
     patchId: "6c59f6b81c89948ec8aef6a83b0b8e6f4ad43c13f15d2cd37a57c2f3498c927c",
   },
+  "lightcraft-darkroom": {
+    manifest: lightcraftDarkroom,
+    patchId: "ec62da5ec94d18179fc66c7dc495918126063efd34a1d63fb6e74eaa77189223",
+  },
   "solidcraft-check-bed-fit": {
     manifest: solidcraftCheckBedFit,
     patchId: "d06fc7e11a5db3d3593c2c4d9a4d5fa06bd8c8a43e8f5abe2d23905a3c123ee2",
@@ -647,6 +661,10 @@ export const sourcePackages = {
     previousPatchIds: [
       "b809c326e8b0b632cb34bc8686fee14eef3cd514cdf3dc6f773e917cc4ec6647",
     ],
+  },
+  "excalidraw-run-diagram": {
+    manifest: excalidrawRunDiagram,
+    patchId: "f13c89bc38e74c0661ab767346ce90623e0455137ba42056125a67420fc512e7",
   },
   "excalidraw-select-branch": {
     manifest: excalidrawSelectBranch,
