@@ -539,8 +539,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "A command can finish before the app has shown all the changes, and we couldn’t check when both displays were ready.",
-        status: "Can't test yet",
+          "We haven’t timed this, because we don’t have a copy of Conductor to test.",
+        status: "Not tested",
       },
     },
     "T3 Code": {
@@ -551,8 +551,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "A command can finish before the app has shown all the changes, and we couldn’t check when both displays were ready.",
-        status: "Can't test yet",
+          "We haven’t timed this, because we don’t have a copy of Conductor to compare it with.",
+        status: "Not tested",
       },
     },
   },
@@ -1353,8 +1353,8 @@ export const gradeReasons: Partial<
     Lucidchart: {
       Compatibility: {
         sentence:
-          "Without a separate Lucidchart workspace, we couldn’t check whether exported diagrams reopened with editable shapes and connections.",
-        status: "Can't test yet",
+          "We haven’t tested this, because we don’t have a separate Lucidchart test account.",
+        status: "Not tested",
       },
       Development: {
         sentence:
@@ -1385,8 +1385,8 @@ export const gradeReasons: Partial<
     "Mermaid Live Editor": {
       Compatibility: {
         sentence:
-          "We couldn’t verify a file format that keeps shapes and connections editable when a diagram goes back to Lucidchart.",
-        status: "Can't test yet",
+          "We haven’t tested this, because we don’t have a separate Lucidchart test account.",
+        status: "Not tested",
       },
       Development: {
         sentence:
@@ -1689,8 +1689,8 @@ export const gradeReasons: Partial<
     "Microsoft OneNote": {
       Compatibility: {
         sentence:
-          "Without a separate test notebook, we couldn’t check whether OneNote preserved text and handwriting when reopening exported sections.",
-        status: "Can't test yet",
+          "We haven’t graded this, because we don’t have 20 OneNote notebooks by other people that we’re allowed to use.",
+        status: "Not tested",
       },
       Development: {
         sentence:
@@ -3712,8 +3712,8 @@ export const gradeReasons: Partial<
     Lucidchart: {
       Compatibility: {
         sentence:
-          "Without a separate Lucidchart workspace, we couldn’t check whether exported diagrams reopened with editable shapes and connections.",
-        status: "Can't test yet",
+          "We haven’t tested this, because we don’t have a separate Lucidchart test account.",
+        status: "Not tested",
       },
       Development: {
         sentence:
@@ -3744,8 +3744,8 @@ export const gradeReasons: Partial<
     "Mermaid Live Editor": {
       Compatibility: {
         sentence:
-          "We couldn’t verify a file format that keeps shapes and connections editable when a diagram goes back to Lucidchart.",
-        status: "Can't test yet",
+          "We haven’t tested this, because we don’t have a separate Lucidchart test account.",
+        status: "Not tested",
       },
       Development: {
         sentence:
@@ -3804,8 +3804,8 @@ export const gradeReasons: Partial<
     "Microsoft OneNote": {
       Compatibility: {
         sentence:
-          "Without a separate test notebook, we couldn’t check whether OneNote preserved text and handwriting when reopening exported sections.",
-        status: "Can't test yet",
+          "We haven’t graded this, because we don’t have 20 OneNote notebooks by other people that we’re allowed to use.",
+        status: "Not tested",
       },
       Development: {
         sentence:
@@ -4436,8 +4436,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "A command can finish before the app has shown all the changes, and we couldn’t check when both displays were ready.",
-        status: "Can't test yet",
+          "We haven’t timed this, because we don’t have a copy of Conductor to test.",
+        status: "Not tested",
       },
     },
     "T3 Code": {
@@ -4448,8 +4448,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "A command can finish before the app has shown all the changes, and we couldn’t check when both displays were ready.",
-        status: "Can't test yet",
+          "We haven’t timed this, because we don’t have a copy of Conductor to compare it with.",
+        status: "Not tested",
       },
     },
   },
