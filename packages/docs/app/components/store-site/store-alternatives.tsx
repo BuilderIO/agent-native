@@ -104,7 +104,6 @@ import { modImage } from "./store-mods-data";
 import { modName } from "./store-mods-text";
 import { MakeModAction, StoreActions } from "./store-open";
 import { modHref, modsHub } from "./store-pages";
-import { themedTiles } from "./store-palettes";
 import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
 import { type FeatureGrid, featureReport } from "./store-photo-report-data";
@@ -245,17 +244,15 @@ function GuideCards({
   const t = useT();
   const titleFor = useGuideTitle();
   const { locale } = useLocale();
-  const promos = list.map((guide) => ({ id: guide.cover.id, ...guide }));
   return (
     <div className="grid gap-5 md:grid-cols-2">
-      {themedTiles(promos).map(({ item, theme }) => {
+      {list.map((item) => {
         const clip = appClip(item.cover);
         return (
           <FeatureCard
             key={item.slug}
             name={titleFor(item)}
             badge={<GuideIcon guide={item} />}
-            theme={theme}
             action={t("alternatives.compare")}
             image={clip?.poster ?? item.shot.src}
             video={clip}

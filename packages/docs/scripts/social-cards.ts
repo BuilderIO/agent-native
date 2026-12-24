@@ -27,8 +27,8 @@ import {
   storeAppPage,
   storeModPage,
 } from "../app/components/store-site/store-pages";
-import { byApp } from "../app/components/store-site/store-palettes";
 import en from "../app/i18n/en-US";
+import { glows } from "./social-card-glows";
 
 // Remove a key when its replacement screenshots are published.
 export const textOnlyKeys = new Set([
@@ -170,7 +170,7 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
       subtitle: appSubtitle(app.id),
       icon: appIcon(app),
       pictures: textOnlyKeys.has("apps/" + app.id) ? null : [picture(app.id)],
-      glow: byApp[app.id]?.style["--night-c"],
+      glow: glows[app.id],
     };
   }
   for (const mod of mods) {
@@ -186,7 +186,7 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
       subtitle: "A mod for " + app.name,
       icon: appIcon(app),
       pictures: src === null ? null : [src],
-      glow: byApp[app.id]?.style["--night-c"],
+      glow: glows[app.id],
     };
   }
   for (const review of reviews) {
@@ -216,7 +216,7 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
             : review.window
               ? [review.window.src]
               : null,
-      glow: byApp[review.id]?.style["--night-c"],
+      glow: glows[review.id],
     };
   }
   for (const guide of [undefined, ...alternatives]) {
@@ -253,7 +253,7 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
       icon: icon && existsSync(join(publicDir, icon)) ? icon : undefined,
       pictures: cover ? [picture(cover.id)] : null,
       kept,
-      glow: cover ? byApp[cover.id]?.style["--night-c"] : undefined,
+      glow: cover ? glows[cover.id] : undefined,
     };
   }
   for (const page of [benchmarkIndex, benchmarkMethodology]) {
