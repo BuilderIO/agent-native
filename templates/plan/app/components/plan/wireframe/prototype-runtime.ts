@@ -31,6 +31,7 @@ const SAFE_BOUND_ATTRIBUTES = new Set([
   "value",
 ]);
 const SAFE_URL_SCHEMES = new Set(["http:", "https:", "mailto:", "tel:"]);
+const RELATIVE_URL_BASE = "https://relative.invalid/";
 const SAFE_DATA_IMAGE = /^data:image\/(?:png|jpe?g|gif|webp);/i;
 
 export function mountPrototypeRuntime(root: HTMLElement): () => void {
@@ -298,24 +299,11 @@ function isSafeBoundAttribute(name: string) {
 }
 
 function isSafeBoundUrl(value: string) {
-  const compact = value.replace(/\s+/g, "");
-  if (
-    compact === "" ||
-    compact.startsWith("#") ||
-    compact.startsWith("/") ||
-    compact.startsWith("./") ||
-    compact.startsWith("../")
-  ) {
-    return true;
-  }
-  if (!/^[a-z][a-z0-9+.-]*:/i.test(compact)) return true;
-  try {
-    const url = new URL(compact, window.location.href);
-    if (url.protocol === "data:") return SAFE_DATA_IMAGE.test(url.href);
-    return SAFE_URL_SCHEMES.has(url.protocol.toLowerCase());
-  } catch {
-    return false;
-  }
+  const compact = value.replace(/[\s\u0000-\u0020\u007f-\u009f]+/g, "");
+  if (!URL.canParse(compact, RELATIVE_URL_BASE)) return false;
+  const url = new URL(compact, RELATIVE_URL_BASE);
+  if (url.protocol === "data:") return SAFE_DATA_IMAGE.test(url.href);
+  return SAFE_URL_SCHEMES.has(url.protocol);
 }
 
 function parseData(value: string | null): RuntimeRecord {

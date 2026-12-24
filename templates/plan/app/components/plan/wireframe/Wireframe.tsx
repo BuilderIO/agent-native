@@ -333,15 +333,12 @@ function HtmlArtboard({
 }) {
   const renderMode = data.renderMode ?? "wireframe";
   const designMode = renderMode === "design";
-  const safeHtml = useMemo(
-    () =>
-      renderWireframeIconHtml(
-        sanitizeWireframeHtml(data.html, {
-          preserveThemeClasses: designMode,
-        }),
-      ),
-    [data.html, designMode],
-  );
+  const safeHtml = useMemo(() => {
+    const options = { preserveThemeClasses: designMode };
+    const html = sanitizeWireframeHtml(data.html, options);
+    // Icon markers are replaced as text, so the result is sanitized again.
+    return sanitizeWireframeHtml(renderWireframeIconHtml(html), options);
+  }, [data.html, designMode]);
   const scopeId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const scopeSelector = `[data-plan-design-scope="${scopeId}"]`;
   const scopedCss = useMemo(() => {

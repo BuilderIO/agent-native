@@ -152,6 +152,27 @@ describe("diagram html sanitizer", () => {
   });
 });
 
+describe("block html link handling", () => {
+  const sanitizers = [
+    ["custom html", sanitizeCustomHtml],
+    ["diagram", sanitizeDiagramHtml],
+  ] as const;
+
+  for (const [label, sanitize] of sanitizers) {
+    it(`reads ${label} attributes the way a browser does`, () => {
+      expect(
+        sanitize('<a/href="&#1;&#106;avascript:run()"/onclick=run()>x</a>'),
+      ).toBe("<a>x</a>");
+    });
+
+    it(`returns ordinary ${label} markup exactly as authored`, () => {
+      const html =
+        "<div class='row'><a href='docs/page.html'>Docs &amp; API</a><br/><img src=\"/a.png\" ></div>";
+      expect(sanitize(html)).toBe(html);
+    });
+  }
+});
+
 describe("resource bounds and DoS protection", () => {
   function nestTabs(depth: number): PlanBlock {
     let block: PlanBlock = {
