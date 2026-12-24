@@ -994,7 +994,7 @@ export const gradeReasons: Partial<
     Thunderbird: {
       Compatibility: {
         sentence:
-          "All three apps open the same mailbox, so there’s no mail file to convert.",
+          "All three open the same mailbox, so there’s no mail file to convert.",
         status: "Doesn't apply",
       },
       Performance: {
@@ -2406,7 +2406,7 @@ export const gradeReasons: Partial<
     Thunderbird: {
       Compatibility: {
         sentence:
-          "All three apps open the same mailbox, so there’s no mail file to convert.",
+          "All three open the same mailbox, so there’s no mail file to convert.",
         status: "Doesn't apply",
       },
       Performance: {
