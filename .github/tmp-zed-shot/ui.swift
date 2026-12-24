@@ -4,9 +4,10 @@ import ScreenCaptureKit
 
 // ui <pid> <executable> <script>. Works on one My Zed only, on a disposable GitHub Mac. One command per line.
 // Points count from the window's top left. Any surprise ends the run.
-func fail(_ reason: String) -> Never { print("ui:", reason); exit(1) }
 let args = CommandLine.arguments
-guard args.count == 4, let pid = Int32(args[1]), ProcessInfo.processInfo.environment["GITHUB_ACTIONS"] == "true",
+let pid = args.count == 4 ? Int32(args[1]) ?? 0 : 0
+func fail(_ reason: String) -> Never { print("ui:", reason); exit(1) }
+guard ProcessInfo.processInfo.environment["GITHUB_ACTIONS"] == "true",
       let app = NSRunningApplication(processIdentifier: pid), app.bundleIdentifier == "com.agentnative.myzed",
       app.executableURL?.resolvingSymlinksInPath().path == URL(fileURLWithPath: args[2]).resolvingSymlinksInPath().path
 else { fail("not My Zed") }
