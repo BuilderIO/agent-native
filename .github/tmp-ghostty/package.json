@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "Pinned tools for the temporary Ghostty Tag install test",
+  "dependencies": {
+    "@anthropic-ai/claude-code": "2.1.353",
+    "@openai/codex": "0.179.0",
+    "@types/node": "25.9.3",
+    "@typescript/typescript6": "6.0.2"
+  }
+}
