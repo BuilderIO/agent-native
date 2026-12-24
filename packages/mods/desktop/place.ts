@@ -73,10 +73,15 @@ function blocksAround({ lines, at, end }: Edit) {
     if (!line.trim()) continue;
     if (closes ? indentOf(line) > indent : indentOf(line) >= indent) continue;
     indent = indentOf(line);
+    found.push(line.trim());
     // The end of a signature on several lines. Its name is further up.
     closes = /^\s*[)\]}]/.test(line);
-    // A bracket alone says nothing. The line after it does.
-    found.push(line.trim(), isWord(line) ? "" : (lines[i + 1]?.trim() ?? ""));
+    if (closes || isWord(line)) continue;
+    // A bracket alone says nothing. The line that starts the block comes just before it,
+    // and an entry of a list is known by its first line.
+    const previous = lines.slice(0, i).findLast((text) => text.trim()) ?? "";
+    closes = indentOf(previous) === indent && !/[,;[\]{}]\s*$/.test(previous);
+    if (!closes && indent > 0) found.push(lines[i + 1]?.trim() ?? "");
   }
   return found.join("\n");
 }

@@ -154,6 +154,26 @@ const methods = (first, last = "") =>
   last +
   "}\n";
 
+// Other ways to write the start of a block, each with the name on another line.
+const layouts = {
+  method: [methods, method],
+  "function with a long signature": [
+    functions,
+    (name, now) =>
+      list(name, now).replace("() {", "(\n  first,\n  second,\n) {"),
+  ],
+  "function with its bracket below": [
+    functions,
+    (name, now) => list(name, now).replace("() {", "()\n{"),
+  ],
+  "entry of a list": [
+    (first, last = "") =>
+      `menus = [\n${first}${lines(30, "  other")}${last}];\n`,
+    (name, now) =>
+      `  {\n    id: "${name}",\n    items: [\n${now.map((item) => `      ${item},\n`).join("")}    ],\n  },\n`,
+  ],
+};
+
 for (const composed of [true, false])
   describe(composed ? "Composed" : "Direct", { concurrency: 4 }, () => {
     const setUp = async (t, file = functions, one = list) => {
@@ -232,20 +252,14 @@ for (const composed of [true, false])
           assert.equal(await read(state), text);
         });
 
-      it(`Nothing changes on ${operation} with one match left, in another method`, async (t) => {
-        const { edit, read, change, installed } = await setUp(
-          t,
-          methods,
-          method,
-        );
-        const text = methods(
-          method("mine", added),
-          method("menu", ["a", "zoom2", "g"]),
-        );
-        const state = await edit(installed, { "a.ts": text });
-        await assert.rejects(change(state, operation), /nothing was changed/);
-        assert.equal(await read(state), text);
-      });
+      for (const [name, [file, one]] of Object.entries(layouts))
+        it(`Nothing changes on ${operation} with one match left, in another ${name}`, async (t) => {
+          const { edit, read, change, installed } = await setUp(t, file, one);
+          const text = file(one("mine", added), one("menu", ["a", "zoom2"]));
+          const state = await edit(installed, { "a.ts": text });
+          await assert.rejects(change(state, operation), /nothing was changed/);
+          assert.equal(await read(state), text);
+        });
     }
   });
 
