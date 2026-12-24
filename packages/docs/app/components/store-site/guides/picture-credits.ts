@@ -846,6 +846,12 @@ credits.set("/store-preview/apps/squoosh-clip.mp4", {
   href: "https://www.loc.gov/item/2020742760/",
   suffix: ", Prints and Photographs Division. Cropped.",
 });
+credits.set("/store-preview/guides/lightroom/edit-darktable.webp", {
+  prefix: picturePrefix,
+  maker: "darktable’s user manual",
+  href: "https://github.com/darktable-org/dtdocs/blob/89b1b36de2aac351be839255aeed64d199f1d404/content/overview/user-interface/screen-layout/screen-layout-src.png",
+  suffix: ", GPL 3.0.",
+});
 credits.set("/store-preview/guides/lightroom/lightcraft-light-clip.mp4", {
   prefix: "Painting: Emilie Preyer, Still Life with Fruit, 1873. ",
   maker: "Cleveland Museum of Art",

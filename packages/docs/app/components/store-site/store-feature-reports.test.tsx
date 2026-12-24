@@ -791,13 +791,14 @@ it.each(["lightroom", "illustrator", "tldraw"])(
     const { ComparisonQuestions } =
       await import("./store-comparison-questions");
     const view = render(<ComparisonQuestions slug={slug} />);
-    // oracle-change: Each of these guides has five sourced questions.
-    expect(view.container.querySelectorAll("details")).toHaveLength(5);
+    // oracle-change: Each of these guides has at least five sourced questions, and a new app can add one.
+    const total = view.container.querySelectorAll("details").length;
+    expect(total).toBeGreaterThanOrEqual(5);
     // Two columns, so an open answer only moves the questions under it.
     const columns = [
       ...view.container.querySelectorAll("#questions > div > div"),
     ].map((column) => column.querySelectorAll("details").length);
-    expect(columns).toEqual([3, 2]);
+    expect(columns).toEqual([Math.ceil(total / 2), Math.floor(total / 2)]);
     expect(view.container.querySelector("details[open]")).toBeNull();
   },
 );
