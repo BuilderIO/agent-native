@@ -45,7 +45,7 @@ afterEach(() => {
 });
 it.each([
   ["app", "lightcraft"],
-  ["mod", "lightcraft-darkroom"],
+  ["mod", "lightcraft-focus-peaking"],
 ] as const)("says why Get is paused on the %s page", (type, id) => {
   show("Macintosh; Intel Mac OS X", id, type);
   expect(
