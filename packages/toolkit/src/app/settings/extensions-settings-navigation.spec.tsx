@@ -189,6 +189,23 @@ describe("opening /settings/extensions", () => {
     }
   }
 
+  function holdBackLists() {
+    let answer = () => {};
+    listGate = new Promise((resolve) => {
+      answer = resolve;
+    });
+    return () => answer();
+  }
+
+  function hasMenuItem() {
+    expect(
+      container.querySelector('[data-settings-page="app"]'),
+    ).not.toBeNull();
+    return Boolean(
+      container.querySelector('[data-settings-page="extensions"]'),
+    );
+  }
+
   function confirmDelete() {
     const button =
       container.querySelector<HTMLButtonElement>(".bg-destructive");
@@ -205,10 +222,7 @@ describe("opening /settings/extensions", () => {
     async (path) => {
       rememberEmptyLists();
       extensions = [shared];
-      let answer = () => {};
-      listGate = new Promise((resolve) => {
-        answer = resolve;
-      });
+      const answer = holdBackLists();
 
       await open(path);
       await waitFor(() => requests.length > 0);
@@ -219,6 +233,7 @@ describe("opening /settings/extensions", () => {
       await waitFor(() => container.textContent!.includes(shared.name));
       await waitFor(idle);
       await tick();
+      expect(hasMenuItem()).toBe(true);
       expect(paths).toEqual(["/settings/extensions"]);
     },
     20_000,
@@ -229,12 +244,37 @@ describe("opening /settings/extensions", () => {
 
     await open("/settings/extensions");
     await waitFor(() => paths.at(-1) === "/settings/app");
+    await waitFor(idle);
+    await tick();
 
     expect(requests).toEqual([
       `GET ${LIST_URL}`,
       `GET ${LIST_URL}?includeGloballyHidden=true`,
     ]);
     expect(container.textContent).toContain("page:app");
+  }, 20_000);
+
+  it("keeps the menu item away while confirmed empty lists reload", async () => {
+    await open("/settings/extensions");
+    await waitFor(() => paths.at(-1) === "/settings/app");
+    await waitFor(idle);
+    await tick();
+    expect(hasMenuItem()).toBe(false);
+
+    const answer = holdBackLists();
+    const before = requests.length;
+    act(() => {
+      void queryClient.invalidateQueries({ queryKey: ["extensions"] });
+    });
+    await waitFor(() => requests.length > before);
+    await tick(50);
+    expect(hasMenuItem()).toBe(false);
+
+    answer();
+    await waitFor(idle);
+    await tick();
+    expect(hasMenuItem()).toBe(false);
+    expect(paths).toEqual(["/settings/extensions", "/settings/app"]);
   }, 20_000);
 
   it("goes to General after the last extension is deleted", async () => {

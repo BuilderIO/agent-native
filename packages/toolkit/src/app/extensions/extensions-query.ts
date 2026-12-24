@@ -25,8 +25,9 @@ export function extensionsQueryOptions<TExtension>(
  * extension: none of their own, none shared with them, and none hidden for
  * everyone. One they removed from their own list does not count, as the page
  * never shows it. Loading and failed checks count as "may have one", and so does
- * an older empty list that is being checked again, so a new share stays
- * reachable. The second request runs only when the first list is empty.
+ * an empty list from before Settings opened, so a new share stays reachable.
+ * Later reloads keep the last answer, so the menu item does not flicker. The
+ * second request runs only when the first list is empty.
  */
 export function useMayHaveExtensions(enabled: boolean): boolean {
   const listed = useQuery({
@@ -44,7 +45,5 @@ export function useMayHaveExtensions(enabled: boolean): boolean {
 }
 
 function isConfirmedEmpty(list: UseQueryResult<unknown[]>): boolean {
-  return (
-    list.isSuccess && list.fetchStatus === "idle" && list.data.length === 0
-  );
+  return list.isSuccess && list.isFetchedAfterMount && list.data.length === 0;
 }
