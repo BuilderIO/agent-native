@@ -16,6 +16,10 @@ import {
   studyMarkdown,
 } from "../components/store-site/guides/markdown";
 import type { AppGuide } from "../components/store-site/guides/types";
+import {
+  reviewsDirectory,
+  reviewsDirectoryMarkdown,
+} from "../components/store-site/reviews-directory";
 import { alternatives } from "../components/store-site/store-alternatives-data";
 import {
   feedbackFor,
@@ -181,7 +185,13 @@ export function buildReviewPages(
   guideScore: typeof scoreGuide,
   siteUrl: string,
 ) {
-  return reviews.map((review) => {
+  const directory = {
+    path: reviewsDirectory.path,
+    title: reviewsDirectory.title,
+    description: reviewsDirectory.description,
+    markdown: reviewsDirectoryMarkdown(siteUrl),
+  };
+  const pages = reviews.map((review) => {
     const canonical = new URL(review.path, siteUrl);
     const original = reviewOriginal(review);
     const windows = review.pairs?.windows ?? [review.window, original.window];
@@ -336,4 +346,5 @@ export function buildReviewPages(
       markdown,
     };
   });
+  return [directory, ...pages];
 }

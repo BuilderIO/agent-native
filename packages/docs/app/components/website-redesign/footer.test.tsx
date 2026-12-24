@@ -69,6 +69,7 @@ describe("Footer", () => {
     expect(hrefOf("Browse all apps")).toBe("/apps/");
     expect(hrefOf("Mods")).toBe("/apps/mods/");
     expect(hrefOf("Open-source alternatives")).toBe("/apps/alternatives/");
+    expect(hrefOf("Reviews")).toBe("/apps/reviews/");
     // oracle-change: The page's title is in sentence case now, and this link uses it.
     expect(hrefOf("Open source app benchmarks")).toBe("/oss-benchmarks/");
     // oracle-change: The benchmark index replaces the former comparison report.

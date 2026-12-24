@@ -91,7 +91,23 @@ export const googleSheetsAlternatives: AlternativesGuide = {
     gridcraft: {
       intro:
         "Get installs **GridCraft’s web version**, but we checked the PivotTable in its Mac app and formulas with its command-line tool.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/interfaces/local-gridcraft.webp",
+          alt: "GridCraft with a table of bird counts for eight places, with a total for each place at the end of its row",
+          caption: "GridCraft in Chrome. The bird counts are made up.",
+          width: 1440,
+          height: 920,
+        },
+        {
+          src: "/store-preview/guides/gridcraft/pivot-gridcraft.webp",
+          alt: "A PivotTable in GridCraft adding up sales by region and month, with the list of fields beside it",
+          caption:
+            "This is GridCraft’s Mac app. Our Store installs the web version. The sales list is made up.",
+          width: 2660,
+          height: 1800,
+        },
+      ],
       review: {
         intro:
           "GridCraft is a free, open-source spreadsheet that runs on your computer. The ribbon sits above the formula bar, as it does in Excel. **Save downloads a copy.** Anyone still using the Google Sheets link will see the original.",
@@ -168,7 +184,16 @@ export const googleSheetsAlternatives: AlternativesGuide = {
     univer: {
       intro:
         "A free, open-source spreadsheet that **developers can put inside their own web apps**.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/workflows/office-univer.webp",
+          alt: "Univer Sheets with a table of bird counts for eight places and a formula that adds up each row",
+          caption:
+            "Univer Sheets 1.6.3 in a plain test page of ours. The version from our Store looks a little different. The bird counts are made up.",
+          width: 1440,
+          height: 915,
+        },
+      ],
       review: {
         intro:
           "Univer Sheets is **mostly for developers building their own product**. The Agent-Native version runs as an app of its own.",

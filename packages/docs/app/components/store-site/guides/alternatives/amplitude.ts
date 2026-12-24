@@ -79,7 +79,24 @@ export const amplitudeAlternatives: AlternativesGuide = {
     posthog: {
       intro:
         "PostHog is a mostly open source toolkit for engineers that puts product analytics, session replay, feature flags and error tracking in one place. Its enterprise features have a separate, paid license, and PostHog Cloud includes them.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/guides/amplitude/funnel-posthog.webp",
+          alt: "A PostHog chart of how many people went from the homepage to the signup page and then signed up",
+          caption:
+            "This is PostHog’s own demo project, with made-up data, on a server we ran ourselves. The version in our Store connects to PostHog Cloud instead.",
+          width: 1920,
+          height: 1018,
+        },
+        {
+          src: "/store-preview/guides/amplitude/dashboard-posthog.webp",
+          alt: "A PostHog dashboard with a line of weekly signups, a map of signups by country, a three-step activation chart and a table of returning users",
+          caption:
+            "This is also PostHog’s demo project on our own server, not PostHog Cloud.",
+          width: 1920,
+          height: 1500,
+        },
+      ],
       review: {
         intro:
           "If signups fall, you can open a recording of a visit and look for an error. PostHog puts those tools beside your charts, along with feature flags for trying out a fix.",

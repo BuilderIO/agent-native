@@ -135,7 +135,7 @@ export const sourcePackages = {
   },
   "vscode-agent-workbench": {
     manifest: vscodeAgentWorkbench,
-    patchId: "17dc4bd028d09d59363d1a5c7f19778f610562ab5f58c3ab35769c6211ef39c9",
+    patchId: "5be6382ea848ff23a3d5b9949e780afdf32612ac70a582d3fc055a19bce5a6ce",
   },
   "vscode-canvas": {
     manifest: vscodeCanvas,
