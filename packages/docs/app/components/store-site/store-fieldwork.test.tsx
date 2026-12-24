@@ -210,8 +210,9 @@ it("keeps sources and feature cells aligned with the products in each English gu
             "apple-notes",
             "powerpoint",
             "finder",
-            // oracle-change: Google Sheets cites it too, for the cell formats we tried in Univer Sheets.
+            // oracle-change: Google Sheets and Notion cite it too, for the cell formats we tried in Univer Sheets and our own Notion pages.
             "google-sheets",
+            "notion",
           ].includes(guide.slug) &&
           url.startsWith("#")
         )
