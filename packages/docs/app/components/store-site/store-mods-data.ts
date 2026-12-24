@@ -198,6 +198,26 @@ const siteClips: Record<string, ModClip> = {
       alt: "Super Productivity's Today list with ten tasks, two of them starred. Starring a third leaves only the three starred tasks open; removing its star brings the full list back.",
     },
   },
+  "openpencil-remap-fonts": {
+    src: "/store-preview/mods/openpencil-remap-fonts.mp4?v=9c429c6204",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/openpencil-remap-fonts-result.webp?v=a46304f45e",
+      alt: "A Mountain Weather poster in OpenPencil. The Remap fonts dialog changes the handwritten title to Inter, then Undo restores it.",
+    },
+  },
+  "lightcraft-blink-compare": {
+    src: "/store-preview/mods/lightcraft-blink-compare.mp4?v=59d6e8979c",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/lightcraft-blink-compare-result.webp?v=257cd1ed24",
+      alt: "LightCraft showing the Matterhorn side by side in black and white and in color. Blink Compare alternates the two at full size in the same spot, then returns to side by side.",
+    },
+  },
 };
 
 export function modVideo(mod: Mod): ModClip | undefined {

@@ -196,9 +196,9 @@ const zhCN = {
         alt: "乌云密布下的提顿山脉黑白照片，山峰、山脊、云层边缘和河流上有细细的琥珀色标记。",
       },
       "lightcraft-blink-compare": {
-        task: "在两版花卉照片之间来回切换",
+        task: "在两版山景照片之间来回切换",
         workflow:
-          "选中两张照片后，选择 View → Compare，再选择 View → Before/After → Blink Compare。两张照片会在同一位置不断交替，标签会标明当前显示的是哪一张，这里是“Candidate · LC01249.JPG”。留意花瓣和花茎是否有偏移。按 Esc 键回到并排视图。闪烁对比不会打分，也不会修改任何内容。",
+          "选中两张照片后，选择 View → Compare，再选择 View → Before/After → Blink Compare。两张照片会在同一位置不断交替，标签会标明当前显示的是哪一张，这里是“Candidate · Matterhorn.png”。留意山脊和云层是否有偏移。按 Esc 键回到并排视图。闪烁对比不会打分，也不会修改任何内容。",
         alt: "LightCraft 在单个窗格中显示一张紫色花朵照片，标有 Candidate · LC01249.JPG，下方的胶片条中有这张照片的两个版本。",
       },
       "vectorcraft-compare-gaps": {

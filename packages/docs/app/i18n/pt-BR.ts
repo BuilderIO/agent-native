@@ -240,9 +240,9 @@ const ptBR = {
         alt: "Uma foto em preto e branco da cordilheira Teton sob nuvens carregadas, com finas marcas âmbar nos picos, nas cristas, nas bordas das nuvens e no rio.",
       },
       "lightcraft-blink-compare": {
-        task: "Alterne entre duas versões da foto de uma flor",
+        task: "Alterne entre duas versões da foto de uma montanha",
         workflow:
-          "Com duas fotos selecionadas, escolha View → Compare e depois View → Before/After → Blink Compare. Elas se revezam no mesmo lugar, e um rótulo indica qual está na tela, aqui “Candidate · LC01249.JPG”. Observe se as pétalas e o caule se deslocam. Pressione Esc para voltar à visualização lado a lado. A alternância não classifica nem edita nada.",
+          "Com duas fotos selecionadas, escolha View → Compare e depois View → Before/After → Blink Compare. Elas se revezam no mesmo lugar, e um rótulo indica qual está na tela, aqui “Candidate · Matterhorn.png”. Observe se a crista e as nuvens se deslocam. Pressione Esc para voltar à visualização lado a lado. A alternância não classifica nem edita nada.",
         alt: "O LightCraft mostra a foto de uma flor roxa em um único painel, com o rótulo Candidate · LC01249.JPG, acima de uma tira de miniaturas com duas versões dessa foto.",
       },
       "vectorcraft-compare-gaps": {

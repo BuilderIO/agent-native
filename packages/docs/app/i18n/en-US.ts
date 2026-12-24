@@ -241,9 +241,9 @@ const enUS = {
         alt: "A black and white photo of the Teton range under heavy clouds, with thin amber marks along peaks, ridges, cloud edges and the river.",
       },
       "lightcraft-blink-compare": {
-        task: "Flip between two versions of a flower shot",
+        task: "Flip between two versions of a mountain photo",
         workflow:
-          "With two shots selected, choose View → Compare, then View → Before/After → Blink Compare. They keep trading places in the same spot, and a label names the one showing, here “Candidate · LC01249.JPG”. Watch the petals and stem for shifts. Press Esc to return to side by side. Blinking rates and edits nothing.",
+          "With two shots selected, choose View → Compare, then View → Before/After → Blink Compare. They keep trading places in the same spot, and a label names the one showing, here “Candidate · Matterhorn.png”. Watch the ridge and clouds for shifts. Press Esc to return to side by side. Blinking rates and edits nothing.",
         alt: "LightCraft showing one purple flower photo in a single pane, labeled Candidate · LC01249.JPG, above a filmstrip with two versions of that shot.",
       },
       "vectorcraft-compare-gaps": {
