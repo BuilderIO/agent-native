@@ -6,6 +6,7 @@ import { fireEvent, render, cleanup, within } from "@testing-library/react";
 import { it, expect, afterEach, vi } from "vitest";
 
 import feedbackCounts from "../../../scripts/store-evidence/community/december/feedback-counts.json";
+import fileGrades from "../../../scripts/store-evidence/file-grades.json";
 import readable from "../../../scripts/store-evidence/editors/readable/trials.json";
 import saves from "../../../scripts/store-evidence/editors/save/results.json";
 import designImports from "../../../scripts/store-evidence/fig-import/results.json";
@@ -972,4 +973,12 @@ it("keeps performance observations in the page when readers collapse longer char
   expect(last?.hidden).toBe(false);
   fireEvent.click(toggle);
   expect(last?.hidden).toBe(true);
+});
+
+it("needs 20 files for a file grade above zero", () => {
+  // An app that can’t open the file type gets its zero without a set of files.
+  for (const [slug, { total, passed }] of Object.entries(fileGrades))
+    for (const [app, count] of Object.entries(passed))
+      if (count > 0)
+        expect(total, app + " in " + slug).toBeGreaterThanOrEqual(20);
 });
