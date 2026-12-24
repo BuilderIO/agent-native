@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "openslide-speaker-notes",
+  "app": "openslide",
+  "title": "Rehearse slide timing",
+  "description": "See which slides run long before you present.",
+  "summary": "See which slides run long before you present.",
+  "base": "94bd950352398dff9066ef6962dc7b26428fdf9b",
+  "version": 2,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-2.webp",
+  "screenshots": ["assets/preview-2.webp", "assets/preview-1.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Let presenters set or reset a local time target for each slide from the Presenter console. Compare the native accumulated slide time with the target and highlight overruns without changing the editor or audience view."
+  }
+}

@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { describe, expect, it, vi } from "vitest";
 
+import { createPastedTextFile } from "../../composer/pasted-text.js";
 import { preparePromptComposerAgentHandoff } from "./prepare-prompt-composer-agent-handoff.js";
 
 describe("prompt composer agent handoff", () => {
@@ -115,6 +116,27 @@ describe("prompt composer agent handoff", () => {
       },
     ]);
   });
+  it("sends an upload named like a paste, and not a paste already in the text", async () => {
+    const upload = new File(["Meeting notes"], "pasted-text-notes.txt", {
+      type: "text/plain",
+    });
+    const paste = createPastedTextFile("Meeting notes");
+    const result = await preparePromptComposerAgentHandoff(
+      [],
+      {
+        attachments: [upload, paste].map((file) => ({ file, name: file.name })),
+      },
+      "Upload failed",
+    );
+    expect(result.attachments).toEqual([
+      {
+        type: "file",
+        name: "pasted-text-notes.txt",
+        contentType: "text/plain",
+        data: "data:text/plain;base64,TWVldGluZyBub3Rlcw==",
+      },
+    ]);
+  });
   it("preserves trusted HTTP storage references without reading the raw file", async () => {
     const file = new File(["small"], "large.txt");
     Object.defineProperty(file, "size", { value: 100 * 1024 * 1024 });
@@ -143,6 +165,33 @@ describe("prompt composer agent handoff", () => {
       read.mockRestore();
     }
   });
+  it.each(["", "application/octet-stream"])(
+    "sends an image of type %o as an image",
+    async (type) => {
+      const result = await preparePromptComposerAgentHandoff(
+        [
+          new File(["pixels"], "photo.PNG", { type }),
+          new File(["%PDF"], "brief.pdf", { type }),
+        ],
+        {},
+        "Upload failed",
+      );
+      expect(result.attachments).toEqual([
+        {
+          type: "image",
+          name: "photo.PNG",
+          contentType: "image/png",
+          data: "data:image/png;base64,cGl4ZWxz",
+        },
+        {
+          type: "file",
+          name: "brief.pdf",
+          contentType: "application/octet-stream",
+          data: expect.any(String),
+        },
+      ]);
+    },
+  );
   it("rejects unreadable descriptors rather than submitting without selected context", async () => {
     await expect(
       preparePromptComposerAgentHandoff(

@@ -178,7 +178,7 @@ export default function AgentRoute() {
 
 ## 编程消息：`sendToAgentChat()` {#send}
 
-将工作交给智能体的按钮，而不是通过内联 `llm()` 调用创建单独的 AI 路径。有关这一差别为何重要，请参阅[为什么要以这种方式构建应用](/docs/what-is-agent-native#why-build-apps-this-way)。对于用户发起且可见的 AI 工作，请显式打开侧边栏，以便用户可以查看、引导并在同一线程中继续：
+将工作交给智能体的按钮，而不是通过内联 `llm()` 调用创建单独的 AI 路径。有关这一差别为何重要，请参阅[为什么要以这种方式构建应用](/docs/what-is-agent-native#why-build-agents-with-uis)。对于用户发起且可见的 AI 工作，请显式打开侧边栏，以便用户可以查看、引导并在同一线程中继续：
 
 ```tsx
 import { sendToAgentChat } from "@agent-native/core/client/agent-chat";
@@ -244,12 +244,12 @@ const { send, isGenerating } = useSendToAgentChat();
 您在其他地方构建，放下一层 - 但继续让框架拥有
 运行时、actions 和 SQL 支持的状态：
 
-- **在标准运行时拥有 chrome。**使用 `<AgentChatSurface>`
+- **在标准运行时拥有 chrome。** 使用 `<AgentChatSurface>`
   专用聊天路由，或者当您需要自定义标题时为 `<AssistantChat>`，
   选项卡，以及标准对话周围的空白状态。完整图层图 —
   每个组件、钩子、编写器和适配器，以及导入路径 - 都位于
   [Component API](/docs/components#agent-chat-ui).
-- **自带代理运行时。**如果您在其他地方构建的代理应该
+- **自带代理运行时。** 如果您在其他地方构建的代理应该
   在 Agent-Native 保留作曲家、文字记录和工具的同时推动对话
   卡片、批准和本机小部件，将 `AgentChatRuntime` 传递给
   `<AssistantChat runtime={...} />`。连接器

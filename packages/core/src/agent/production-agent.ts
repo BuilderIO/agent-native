@@ -101,7 +101,11 @@ import {
 } from "../credentials/index.js";
 import { getDbExec, isTransientDatabaseError } from "../db/client.js";
 import { retainRequestDbPoolScope } from "../db/request-pool-context.js";
-import { readDatabaseRequestTelemetry } from "../db/request-telemetry.js";
+import {
+  readDatabaseRequestTelemetry,
+  takeDatabaseCallSites,
+  trackDatabaseCallSites,
+} from "../db/request-telemetry.js";
 import { extensionIdFromPathname } from "../extensions/path.js";
 import {
   describeAttachmentBytesVerdict,
@@ -208,6 +212,7 @@ import {
 } from "../server/an-studio-service-account.js";
 import { captureError } from "../server/capture-error.js";
 import {
+  assertCredentialStoreReadable,
   canUseDeployCredentialFallbackForRequest,
   getProviderCredentialAuthFailure,
   isBuilderGatewayDeployConfigured,
@@ -247,6 +252,7 @@ import {
   type RefusedTurnRetryContext,
 } from "../shared/agent-chat-run-not-started.js";
 import { ANALYTICS_CLIENT_PLATFORM_BODY_FIELD } from "../shared/analytics-platform.js";
+import { ATTACHMENT_ONLY_MESSAGE } from "../shared/attachment-only-message.js";
 import {
   isContextDegraded,
   preloadedContextUnavailableNote,
@@ -341,6 +347,7 @@ import {
   BUILDER_GATEWAY_INTERNAL_ERROR_CODE,
   isContextOverflowCode,
   isContextOverflowMessage,
+  isBuilderCreditLimitErrorCode,
   isInvalidAttachmentProviderMessage,
   isProviderConnectionErrorMessage,
   isProviderTokenRateLimitMessage,
@@ -845,20 +852,16 @@ async function readAppStateForBrowserTab<T>(
   return (await readAppState(tabKey)) as T | null;
 }
 
+type OwnerKeyLookupFailureHandler = (cause: unknown) => void;
+
 async function getOwnerApiKeyDetailed(
   provider: string,
   ownerEmail: string | null | undefined,
-  options?: { onLookupFailure?: () => void },
+  options?: { onLookupFailure?: OwnerKeyLookupFailureHandler },
 ): Promise<
   { apiKey: string; credentialProvenance: CredentialProvenance } | undefined
 > {
   if (!ownerEmail) return undefined;
-  let lookupFailed = false;
-  const reportLookupFailure = (): void => {
-    if (!lookupFailed) return;
-    options?.onLookupFailure?.();
-    lookupFailed = false;
-  };
   const secretKey =
     PROVIDER_TO_ENV[provider] ?? `${provider.toUpperCase()}_API_KEY`;
   const syntheticTraffic = getRequestContext()?.isSyntheticTraffic === true;
@@ -877,9 +880,8 @@ async function getOwnerApiKeyDetailed(
           ? { email: ownerEmail, orgId: policyOrgId }
           : { email: ownerEmail },
       ));
-  } catch {
-    lookupFailed = true;
-    reportLookupFailure();
+  } catch (error) {
+    options?.onLookupFailure?.(error);
     return undefined;
   }
   try {
@@ -917,15 +919,11 @@ async function getOwnerApiKeyDetailed(
         }
       }
     }
-  } catch {
-    lookupFailed = true;
-    reportLookupFailure();
+  } catch (error) {
+    options?.onLookupFailure?.(error);
     return undefined;
   }
-  if (syntheticTraffic || personalRestricted) {
-    reportLookupFailure();
-    return undefined;
-  }
+  if (syntheticTraffic || personalRestricted) return undefined;
   try {
     const { getSetting } = await import("../settings/store.js");
     const stored = await getSetting(`user-api-key:${provider}:${ownerEmail}`);
@@ -964,14 +962,10 @@ async function getOwnerApiKeyDetailed(
           },
         };
       }
-      reportLookupFailure();
-      return undefined;
     }
-    reportLookupFailure();
     return undefined;
-  } catch {
-    lookupFailed = true;
-    reportLookupFailure();
+  } catch (error) {
+    options?.onLookupFailure?.(error);
     return undefined;
   }
 }
@@ -979,7 +973,7 @@ async function getOwnerApiKeyDetailed(
 export async function getOwnerApiKey(
   provider: string,
   ownerEmail: string | null | undefined,
-  options?: { onLookupFailure?: () => void },
+  options?: { onLookupFailure?: OwnerKeyLookupFailureHandler },
 ): Promise<string | undefined> {
   return (await getOwnerApiKeyDetailed(provider, ownerEmail, options))?.apiKey;
 }
@@ -1133,14 +1127,14 @@ export async function getOwnerApiKeyForEngine(
   ownerEmail: string | null | undefined,
   options?: {
     allowDeploymentFallback?: boolean;
-    onLookupFailure?: () => void;
+    onLookupFailure?: OwnerKeyLookupFailureHandler;
   },
 ): Promise<ResolvedOwnerApiKey> {
   const lookupState: { failed: boolean } = { failed: false };
-  const reportLookupFailure = (): void => {
+  const reportLookupFailure: OwnerKeyLookupFailureHandler = (cause) => {
     if (lookupState.failed) return;
     lookupState.failed = true;
-    options?.onLookupFailure?.();
+    options?.onLookupFailure?.(cause);
   };
   try {
     const provider = engineToProvider(engineName);
@@ -1175,8 +1169,8 @@ export async function getOwnerApiKeyForEngine(
       };
     }
     return NO_OWNER_API_KEY;
-  } catch {
-    reportLookupFailure();
+  } catch (error) {
+    reportLookupFailure(error);
     return NO_OWNER_API_KEY;
   }
 }
@@ -1235,16 +1229,33 @@ export async function resolveOwnerEngineApiKey(input: {
     return NO_OWNER_API_KEY;
   }
 
+  const resolveForEngine = async (
+    engine: string,
+  ): Promise<ResolvedOwnerApiKey> => {
+    let failure = { failed: false } as
+      | { failed: false }
+      | { failed: true; cause: unknown };
+    const resolved = await getOwnerApiKeyForEngine(engine, input.ownerEmail, {
+      onLookupFailure: (cause) => {
+        failure = { failed: true, cause };
+      },
+    });
+    if (!resolved.apiKey && failure.failed) {
+      assertCredentialStoreReadable({
+        lookupFailed: true,
+        cause: failure.cause,
+      });
+    }
+    return resolved;
+  };
+
   const engineName = explicitEngineName(input.engineOption);
   let activeEngineSetting:
     | { status: "available"; engine: string }
     | { status: "unavailable"; error: unknown }
     | undefined;
   if (engineName) {
-    const resolved = await getOwnerApiKeyForEngine(
-      engineName,
-      input.ownerEmail,
-    );
+    const resolved = await resolveForEngine(engineName);
     if (resolved.apiKey) return resolved;
   } else {
     try {
@@ -1259,10 +1270,7 @@ export async function resolveOwnerEngineApiKey(input: {
       activeEngineSetting = { status: "unavailable", error };
     }
     if (activeEngineSetting.status === "available") {
-      const activeKey = await getOwnerApiKeyForEngine(
-        activeEngineSetting.engine,
-        input.ownerEmail,
-      );
+      const activeKey = await resolveForEngine(activeEngineSetting.engine);
       if (activeKey.apiKey) return { ...activeKey, apiKeyEnvVar: undefined };
     }
   }
@@ -1477,6 +1485,7 @@ export interface ActionEntry {
   eagerInputStreaming?: boolean;
   /** See `emptyListsEraseNothing` in `defineAction`. */
   emptyListsEraseNothing?: boolean;
+  nullPaddingSafeEmptyFields?: readonly string[];
   publicAgent?: import("../action.js").PublicAgentActionConfig;
   readOnly?: boolean;
   userTurn?: import("../action.js").ActionUserTurn;
@@ -2371,6 +2380,14 @@ export interface ProductionAgentOptions {
     requestedTurnId?: string;
     internalContinuation: boolean;
   }) => Record<string, ActionEntry> | Promise<Record<string, ActionEntry>>;
+  /**
+   * Start the slow part of `resolveAdditionalActions` (connecting MCP
+   * servers) before `prepareRequest`, so the two overlap.
+   */
+  prewarmAdditionalActions?: (details: {
+    ownerEmail: string;
+    orgId: string | null;
+  }) => void;
   systemPrompt: string | ((event: any) => string | Promise<string>);
   apiKey?: string | undefined;
   engine?:
@@ -2468,6 +2485,8 @@ export interface ProductionAgentOptions {
   finalResponseGuard?: AgentLoopFinalResponseGuard | undefined;
   skipFilesContext?: boolean;
   jevContextCompact?: boolean;
+  /** Skip automatic Jev collection and plan tool promotion. Explicit request preparation still reports its own status. */
+  disableAutomaticContextPrefetch?: boolean;
   /**
    * Optional starter tool catalog. When set, the first model request includes
    * only these tool schemas plus `tool-search`; the full action registry remains
@@ -2973,6 +2992,13 @@ function toolInputActivityLabel(toolName?: string): string {
  */
 export function isContextTooLongError(err: unknown): boolean {
   if (!(err instanceof Error)) return false;
+  if (
+    err instanceof EngineError &&
+    (isBuilderCreditLimitErrorCode(err.errorCode) ||
+      (err.errorCode?.trim().toLowerCase() === "http_402" &&
+        err.providerRetryable === false))
+  )
+    return false;
   if (err instanceof EngineError && err.contextOverflow === true) return true;
   if (isContextOverflowMessage(err.message)) return true;
   if (err instanceof EngineError && isContextOverflowCode(err.errorCode)) {
@@ -2988,7 +3014,8 @@ export function isRetryableError(err: unknown): boolean {
   const engineErr = err instanceof EngineError ? err : null;
   const code = (engineErr?.errorCode ?? "").toLowerCase();
 
-  if (code === "builder_gateway_timeout") return false;
+  if (code === "builder_gateway_timeout" || isBuilderCreditLimitErrorCode(code))
+    return false;
   if (
     code === "rate_limit_exceeded" ||
     msg.includes("daily gateway request cap")
@@ -5014,7 +5041,7 @@ function interruptedRoundText(events: readonly AgentChatEvent[]): string {
       text += event.text;
     }
   }
-  return text.trim();
+  return text;
 }
 
 // Continuations must carry the streamed prefix: the client keeps it visible, so a
@@ -5022,9 +5049,21 @@ function interruptedRoundText(events: readonly AgentChatEvent[]): string {
 export function appendContinuationCheckpoint(
   messages: EngineMessage[],
   events: readonly AgentChatEvent[],
+  attemptStartMessages: ReadonlySet<EngineMessage> = new Set(messages),
 ): void {
-  const text = interruptedRoundText(events);
-  if (!text) return;
+  let text = interruptedRoundText(events);
+  if (!text.trim()) return;
+  const recorded = clearGuardDraftFromHistory(
+    messages
+      .filter((message) => !attemptStartMessages.has(message))
+      .map((message) => ({ ...message, content: [...message.content] })),
+    0,
+    false,
+  );
+  if (!recorded.incomplete && recorded.text && text.startsWith(recorded.text)) {
+    text = text.slice(recorded.text.length);
+    if (!text) return;
+  }
   // Code points, not UTF-16 units, so the cut never leaves a lone surrogate.
   const boundedText =
     text.length > MAX_CONTINUATION_CHECKPOINT_CHARS
@@ -5106,6 +5145,7 @@ export function isResumableEngineError(err: unknown): boolean {
     err instanceof EngineError ? (err.errorCode ?? "").toLowerCase() : "";
   if (
     (err instanceof EngineError && err.providerRetryable === false) ||
+    isBuilderCreditLimitErrorCode(code) ||
     isRejectedRequestErrorCode(code)
   ) {
     return false;
@@ -5160,6 +5200,7 @@ export function isTransientProviderRateLimitError(err: unknown): boolean {
   const text = errorSearchText(err);
 
   if (
+    isBuilderCreditLimitErrorCode(code) ||
     code === "rate_limit_exceeded" ||
     text.includes("daily gateway request cap")
   ) {
@@ -5265,32 +5306,34 @@ function errorSearchText(err: unknown): string {
   return parts.join(" ").toLowerCase();
 }
 
-function textFromEngineMessage(message: EngineMessage): string {
-  return message.content
-    .filter(
-      (part): part is import("./engine/types.js").EngineTextPart =>
-        part.type === "text",
-    )
-    .map((part) => part.text)
-    .join("\n");
+const CLEARED_DRAFT_RETRY_PROMPT =
+  "The earlier draft was cleared and is not visible. Write a complete standalone answer.";
+
+function isInternalRetryText(text: string): boolean {
+  return (
+    text.startsWith(AGENT_INTERNAL_CONTINUE_PROMPT) ||
+    text.startsWith(AGENT_INTERNAL_GUARD_PROMPT) ||
+    text === CLEARED_DRAFT_RETRY_PROMPT
+  );
 }
 
 function isInternalContinuationTurn(messages: EngineMessage[]): boolean {
   for (let i = messages.length - 1; i >= 0; i--) {
-    const message = messages[i];
-    if (message.role !== "user") continue;
-    return textFromEngineMessage(message).startsWith(
-      AGENT_INTERNAL_CONTINUE_PROMPT,
+    const message = messages.at(i);
+    if (!message || message.role !== "user") continue;
+    return message.content.some(
+      (part) =>
+        part.type === "text" &&
+        part.text.startsWith(AGENT_INTERNAL_CONTINUE_PROMPT),
     );
   }
   return false;
 }
 
-function isToolResultOnlyUserMessage(message: EngineMessage): boolean {
+function hasToolResult(message: EngineMessage): boolean {
   return (
     message.role === "user" &&
-    message.content.length > 0 &&
-    message.content.every((part) => part.type === "tool-result")
+    message.content.some((part) => part.type === "tool-result")
   );
 }
 
@@ -5299,39 +5342,114 @@ function findCurrentTurnStartForContinuation(
 ): number {
   let i = messages.length - 1;
   while (i >= 0) {
-    const message = messages[i];
-    if (message.role !== "user") {
+    const message = messages.at(i);
+    if (!message || message.role !== "user") {
       i--;
       continue;
     }
-    const userText = textFromEngineMessage(message);
-    if (userText.startsWith(AGENT_INTERNAL_CONTINUE_PROMPT)) {
-      i--;
-      continue;
-    }
-    if (isToolResultOnlyUserMessage(message)) {
-      i--;
-      continue;
-    }
-    return i;
+    if (
+      message.content.some(
+        (part) =>
+          part.type !== "tool-result" &&
+          (part.type !== "text" || !isInternalRetryText(part.text)),
+      )
+    )
+      return i;
+    i--;
   }
   return 0;
+}
+
+function clearGuardDraftFromHistory(
+  messages: EngineMessage[],
+  turnStart: number,
+  allText: boolean,
+): { text: string; incomplete: boolean } {
+  const completedCalls = new Set(
+    messages
+      .slice(turnStart)
+      .flatMap((message) =>
+        message.role === "user"
+          ? message.content.flatMap((part) =>
+              part.type === "tool-result" &&
+              part.toolName !== FOLLOW_UP_SUGGESTIONS_TOOL_NAME
+                ? [part.toolCallId]
+                : [],
+            )
+          : [],
+      ),
+  );
+  const cleared: string[] = [];
+  let incomplete = false;
+  let reachedTool = false;
+  for (let i = messages.length - 1; i >= turnStart && !reachedTool; i--) {
+    const message = messages.at(i);
+    if (!message || message.role !== "assistant") continue;
+    const hasToolCall = message.content.some(
+      (part) => part.type === "tool-call",
+    );
+    const kept = [...message.content];
+    for (let j = kept.length - 1; j >= 0; j--) {
+      const part = kept.at(j);
+      if (!part) continue;
+      if (
+        part.type === "tool-call" &&
+        completedCalls.has(part.id) &&
+        !allText
+      ) {
+        reachedTool = true;
+        break;
+      }
+      if (part.type === "text" || (part.type === "thinking" && !hasToolCall)) {
+        if (part.type === "text") {
+          const prefix = `${AGENT_INTERNAL_CONTINUATION_CHECKPOINT_PROMPT}\n\n<interrupted-assistant-prefix>\n`;
+          const suffix = "\n</interrupted-assistant-prefix>";
+          if (part.text.startsWith(prefix)) {
+            if (!part.text.endsWith(suffix)) {
+              incomplete = true;
+            } else {
+              const checkpoint = part.text.slice(prefix.length, -suffix.length);
+              if (checkpoint.startsWith("[checkpoint truncated]\n"))
+                incomplete = true;
+              cleared.unshift(checkpoint);
+            }
+          } else {
+            cleared.unshift(part.text);
+          }
+        }
+        kept.splice(j, 1);
+      }
+    }
+    if (kept.length) message.content = kept;
+    else messages.splice(i, 1);
+  }
+  for (let i = Math.max(1, turnStart); i < messages.length; i++) {
+    const previous = messages.at(i - 1);
+    const message = messages.at(i);
+    if (previous?.role === "user" && message?.role === "user") {
+      previous.content.push(...message.content);
+      messages.splice(i--, 1);
+    }
+  }
+  return { text: cleared.join(""), incomplete };
 }
 
 function durableToolCallCheckpointId(messages: EngineMessage[]): string {
   const turnMessages = messages
     .slice(findCurrentTurnStartForContinuation(messages))
-    .filter(
-      (message) =>
-        (message.role !== "user" ||
-          !textFromEngineMessage(message).startsWith(
-            AGENT_INTERNAL_CONTINUE_PROMPT,
-          )) &&
-        (message.role !== "assistant" ||
-          !textFromEngineMessage(message).startsWith(
-            AGENT_INTERNAL_CONTINUATION_CHECKPOINT_PROMPT,
-          )),
-    );
+    .map((message) => ({
+      ...message,
+      content: message.content.filter(
+        (part) =>
+          part.type !== "text" ||
+          !(message.role === "user"
+            ? part.text.startsWith(AGENT_INTERNAL_CONTINUE_PROMPT)
+            : part.text.startsWith(
+                AGENT_INTERNAL_CONTINUATION_CHECKPOINT_PROMPT,
+              )),
+      ),
+    }))
+    .filter((message) => message.content.length > 0);
   return createHash("sha256")
     .update(JSON.stringify(stripInlineBytes(turnMessages, "placeholder")) ?? "")
     .digest("hex");
@@ -5342,8 +5460,14 @@ export function resolveFinalResponseGuardRequestText(
 ): string | undefined {
   const message = messages[findCurrentTurnStartForContinuation(messages)];
   if (!message || message.role !== "user") return undefined;
-  const text = textFromEngineMessage(message).trim();
-  if (text.startsWith(AGENT_INTERNAL_CONTINUE_PROMPT)) return undefined;
+  const text = message.content
+    .filter(
+      (part): part is import("./engine/types.js").EngineTextPart =>
+        part.type === "text" && !isInternalRetryText(part.text),
+    )
+    .map((part) => part.text)
+    .join("\n")
+    .trim();
   return text || undefined;
 }
 
@@ -5351,10 +5475,27 @@ function findSafeWindowStart(
   messages: EngineMessage[],
   desiredStart: number,
 ): number {
-  for (let i = Math.max(0, desiredStart); i < messages.length; i++) {
-    if (!isToolResultOnlyUserMessage(messages[i])) return i;
+  let start = Math.max(0, desiredStart);
+  while (start < messages.length) {
+    const current = messages.at(start);
+    if (!current || !hasToolResult(current)) break;
+    const ids = new Set(
+      current.content.flatMap((part) =>
+        part.type === "tool-result" ? [part.toolCallId] : [],
+      ),
+    );
+    let earliest = start;
+    for (let i = start - 1; i >= 0 && ids.size; i--) {
+      const message = messages.at(i);
+      if (!message || message.role !== "assistant") continue;
+      for (const part of message.content) {
+        if (part.type === "tool-call" && ids.delete(part.id)) earliest = i;
+      }
+    }
+    if (ids.size) return -1;
+    start = earliest;
   }
-  return -1;
+  return start < messages.length ? start : -1;
 }
 
 async function applyObservationalMemoryToContext(
@@ -8133,6 +8274,7 @@ async function runAgentLoopInternal(opts: {
     }
   };
   const budgetStartedAt = opts.budgetStartedAt ?? Date.now();
+  const currentTurnStart = findCurrentTurnStartForContinuation(messages) + 1;
   const finalResponseGuardRequestText =
     opts.finalResponseGuardRequestText ??
     resolveFinalResponseGuardRequestText(messages);
@@ -8385,6 +8527,12 @@ async function runAgentLoopInternal(opts: {
         backgroundFunction: isInBackgroundFunctionRuntime(),
       }),
   );
+  // The ceiling is per call, but the run's slice is not: a call started late
+  // in the slice would outlive it and be cut off mid-flight.
+  const runToolDeadlineAt =
+    runToolTimeoutCeilingMs > 0
+      ? budgetStartedAt + runToolTimeoutCeilingMs
+      : Number.POSITIVE_INFINITY;
   const toolTimeoutMsFor = (entry: ActionEntry): number => {
     const requested =
       entry.timeoutMs ?? opts.toolLimits?.timeoutMs ?? DEFAULT_TOOL_TIMEOUT_MS;
@@ -9718,7 +9866,21 @@ async function runAgentLoopInternal(opts: {
       !completingFollowUpSuggestions &&
       assistantContentForHistory.length > 0
     ) {
-      messages.push({ role: "assistant", content: assistantContentForHistory });
+      // This round's narration reaches the client before the calls execute.
+      // Keep that boundary in history so a later clear only removes the draft.
+      const history = assistantContentForHistory.some(
+        (part) => part.type === "tool-call",
+      )
+        ? [
+            ...assistantContentForHistory.filter(
+              (part) => part.type !== "tool-call",
+            ),
+            ...assistantContentForHistory.filter(
+              (part) => part.type === "tool-call",
+            ),
+          ]
+        : assistantContentForHistory;
+      messages.push({ role: "assistant", content: history });
     }
 
     const allToolCallParts = assistantContent.filter(
@@ -9898,7 +10060,23 @@ async function runAgentLoopInternal(opts: {
         followUpOnlyTurns += 1;
         // Whitespace the model streamed before its follow-ups is not a reply,
         // and the next turn's answer would land after it.
-        if (streamedAssistantText) await send({ type: "clear" });
+        if (streamedAssistantText) {
+          await send({ type: "clear" });
+          const clearedDraft = clearGuardDraftFromHistory(
+            messages,
+            currentTurnStart,
+            false,
+          );
+          if (clearedDraft.text.trim() || clearedDraft.incomplete) {
+            const lastMessage = messages.at(-1);
+            if (lastMessage?.role === "user") {
+              lastMessage.content.push({
+                type: "text",
+                text: CLEARED_DRAFT_RETRY_PROMPT,
+              });
+            }
+          }
+        }
         flushUnstreamedAssistantText();
         continue;
       }
@@ -9910,9 +10088,24 @@ async function runAgentLoopInternal(opts: {
         !isSignalAborted(signal) &&
         !writeReceiptGuard(turnReceipts(), receiptGuardRetried);
       let guard: Awaited<ReturnType<AgentLoopFinalResponseGuard>> | null = null;
-      const finalResponseDraftText = collectTextParts(
-        assistantContentForHistory,
+      const draftHistory = () =>
+        messages.map((message) => ({
+          ...message,
+          content: [...message.content],
+        }));
+      const scopedDraft = clearGuardDraftFromHistory(
+        draftHistory(),
+        currentTurnStart,
+        false,
       );
+      const finalResponseDraft = clearGuardDraftFromHistory(
+        draftHistory(),
+        currentTurnStart,
+        true,
+      );
+      const finalResponseDraftText = finalResponseDraft.text;
+      const guardMustClearAllText =
+        finalResponseDraft.text !== scopedDraft.text;
       const receipts = turnReceipts();
       const receiptGuard = writeReceiptGuard(receipts, receiptGuardRetried);
       if (
@@ -9939,8 +10132,26 @@ async function runAgentLoopInternal(opts: {
             executionMode: opts.executionMode ?? "act",
           });
         } catch (err) {
-          await send({ type: "clear" });
-          throw err;
+          if (isSignalAborted(signal)) throw err;
+          captureError(err, {
+            route: "agent-chat",
+            errorMessagePolicy: "omit",
+            tags: { source: "agent-chat", phase: "final-response-guard" },
+          });
+          guard = {
+            retryMessage:
+              "I couldn't safely verify this response, so I can't present it as complete. Please retry.",
+            maxRetries: 0,
+          };
+        }
+        if (finalResponseDraft.incomplete && !guard) {
+          guard = {
+            retryMessage:
+              "The earlier response was truncated and cannot be checked in full. Write a complete standalone answer from the available evidence.",
+            fallbackMessage:
+              "The earlier response was truncated and could not be verified. Please retry.",
+            maxRetries: 1,
+          };
         }
       }
       if (hasEmptyFinalResponse && !canSettleEmptyFinal && !guard) {
@@ -9972,12 +10183,32 @@ async function runAgentLoopInternal(opts: {
               isBuilderGpt && nextEffort === "minimal" ? "low" : nextEffort;
           }
           send({ type: "clear" });
+          const clearedDraft = clearGuardDraftFromHistory(
+            messages,
+            currentTurnStart,
+            false,
+          );
           appendAgentLoopContinuation(
             messages,
             terminalStopReason === "max_tokens"
               ? "max_tokens"
               : "empty_response",
           );
+          if (clearedDraft.text.trim() || clearedDraft.incomplete) {
+            const continuation = messages.at(-1);
+            const previous = messages.at(-2);
+            if (continuation?.role === "user" && previous?.role === "user") {
+              previous.content.push(...continuation.content);
+              messages.pop();
+            }
+            const lastMessage = messages.at(-1);
+            if (lastMessage?.role === "user") {
+              lastMessage.content.push({
+                type: "text",
+                text: CLEARED_DRAFT_RETRY_PROMPT,
+              });
+            }
+          }
           continue;
         }
         send({ type: "clear" });
@@ -10015,9 +10246,14 @@ async function runAgentLoopInternal(opts: {
       }
 
       if (receiptGuard) {
+        const clearAllText =
+          typeof guard === "object" && guard?.clearAllText === true;
         guard = guard
           ? mergeFinalResponseGuards(receiptGuard, guard)
           : receiptGuard;
+        if (clearAllText && typeof guard !== "string") {
+          guard = { ...guard, clearAllText: true };
+        }
       }
       if (guard) {
         settlementCandidate = false;
@@ -10047,20 +10283,22 @@ async function runAgentLoopInternal(opts: {
             receiptGuardRetried = true;
           }
           finalGuardRetries += 1;
+          const clearAllText =
+            guardMustClearAllText ||
+            (typeof guard !== "string" && guard.clearAllText === true);
           finalGuardKeptDraft.current =
             typeof guard !== "string" &&
             guard.exhaustedDraftPrefix &&
-            finalResponseDraftText.trim()
+            finalResponseDraftText.trim() &&
+            !finalResponseDraft.incomplete
               ? {
                   draft: finalResponseDraftText,
                   prefix: guard.exhaustedDraftPrefix,
-                  ...(guard.clearAllText ? { clearAllText: true } : {}),
+                  ...(clearAllText ? { clearAllText: true } : {}),
                 }
               : undefined;
           await send(
-            typeof guard !== "string" && guard.clearAllText
-              ? { type: "clear", allText: true }
-              : { type: "clear" },
+            clearAllText ? { type: "clear", allText: true } : { type: "clear" },
           );
           await send({
             type: "activity",
@@ -10068,36 +10306,49 @@ async function runAgentLoopInternal(opts: {
               (typeof guard !== "string" && guard.retryNotice) ||
               DEFAULT_GUARD_RETRY_NOTICE,
           });
-          messages.push({
-            role: "user",
-            content: [
-              {
-                type: "text",
-                text: `${AGENT_INTERNAL_GUARD_PROMPT}\n\n<response-guard>\n${retryMessage}\n</response-guard>`,
-              },
-            ],
-          });
+          clearGuardDraftFromHistory(messages, currentTurnStart, clearAllText);
+          const instruction: EngineContentPart = {
+            type: "text",
+            text: `${AGENT_INTERNAL_GUARD_PROMPT}\n\n<response-guard>\n${retryMessage}\n</response-guard>\n\n${CLEARED_DRAFT_RETRY_PROMPT}`,
+          };
+          const lastMessage = messages.at(-1);
+          if (lastMessage?.role === "user")
+            lastMessage.content.push(instruction);
+          else messages.push({ role: "user", content: [instruction] });
           continue;
         }
+        const clearAllText =
+          guardMustClearAllText ||
+          (typeof guard !== "string" && guard.clearAllText === true);
         await send(
-          typeof guard !== "string" && guard.clearAllText
-            ? { type: "clear", allText: true }
-            : { type: "clear" },
+          clearAllText ? { type: "clear", allText: true } : { type: "clear" },
         );
+        clearGuardDraftFromHistory(messages, currentTurnStart, clearAllText);
         const exhaustedDraftPrefix =
           typeof guard === "string" ? undefined : guard.exhaustedDraftPrefix;
         const keptDraft = exhaustedDraftPrefix
           ? finalGuardKeptDraft.current
           : undefined;
         finalGuardKeptDraft.current = undefined;
-        void sendTurnNotice(
-          send,
-          exhaustedDraftPrefix && finalResponseDraftText.trim()
+        const replacement =
+          exhaustedDraftPrefix &&
+          !finalResponseDraft.incomplete &&
+          finalResponseDraftText.trim()
             ? `${exhaustedDraftPrefix}\n\n${finalResponseDraftText}`
             : keptDraft
               ? `${keptDraft.prefix}\n\n${keptDraft.draft}`
-              : (fallbackMessage ?? retryMessage),
-        );
+              : (fallbackMessage ?? retryMessage);
+        const part: EngineContentPart = {
+          type: "text",
+          text: replacement,
+          ...(send.isPrivateTurn()
+            ? { omitFromPersistedHistory: true as const }
+            : {}),
+        };
+        const lastMessage = messages.at(-1);
+        if (lastMessage?.role === "assistant") lastMessage.content.push(part);
+        else messages.push({ role: "assistant", content: [part] });
+        void sendTurnNotice(send, replacement);
       } else {
         finalGuardKeptDraft.current = undefined;
         flushUnstreamedAssistantText();
@@ -11844,6 +12095,10 @@ async function runAgentLoopInternal(opts: {
             throw new Error("Run aborted");
           }
           const timeoutSignal = AbortSignal.timeout(toolTimeoutMs);
+          const toolDeadlineAt = Math.min(
+            Date.now() + toolTimeoutMs,
+            runToolDeadlineAt,
+          );
           // Only the invoked wording marks a write as possibly run (see
           // isToolCallTimeoutResult); a timeout before invocation must not use it.
           const timeoutMessage = () =>
@@ -11917,6 +12172,7 @@ async function runAgentLoopInternal(opts: {
               blockedA2ATargets,
               attachments: opts.attachments,
               signal,
+              deadlineAt: toolDeadlineAt,
               actionName: toolCall.name,
               toolCallId: toolCall.id,
               maxResultChars: toolMaxResultChars,
@@ -13030,6 +13286,7 @@ export function isRecoverableContinuationError(event: {
   if (
     event.providerRetryable === false ||
     event.recoverable === false ||
+    isBuilderCreditLimitErrorCode(code) ||
     code === "builder_gateway_error" ||
     isRejectedRequestErrorCode(code)
   ) {
@@ -13308,6 +13565,7 @@ export async function runAgentLoopWithMainChatInternalContinuations(
     continuationReason = undefined;
     recordedGatewayTimeoutThisAttempt = false;
     const attemptStartIndex = localTurnEvents.length;
+    const attemptStartMessages = new Set(opts.messages);
 
     try {
       const nextUsage = await runAgentLoop({
@@ -13413,6 +13671,7 @@ export async function runAgentLoopWithMainChatInternalContinuations(
     appendContinuationCheckpoint(
       opts.messages,
       localTurnEvents.slice(attemptStartIndex),
+      attemptStartMessages,
     );
     const actionPreparationTool =
       lastUnfinishedPreparingActionToolFromEvents(localTurnEvents);
@@ -15181,6 +15440,7 @@ export function createProductionAgentHandler(
       ? snapshotAgentRunTrackingSource()
       : undefined;
     const setupT0 = Date.now();
+    trackDatabaseCallSites();
     const setupMarks: Record<string, number> = {};
     const setupDb: string[] = [];
     const setupMark = (k: string) => {
@@ -15595,7 +15855,7 @@ export function createProductionAgentHandler(
       setResponseStatus(event, 400);
       return { error: "message is required", code: "message_required" };
     }
-    let requestMessage = hasMessageText ? message : "Use the attached context.";
+    let requestMessage = hasMessageText ? message : ATTACHMENT_ONLY_MESSAGE;
     let requestAttachments = Array.isArray(attachments) ? attachments : [];
     const projection = isBackgroundWorker
       ? (body as unknown as Record<string, unknown>)[
@@ -15982,7 +16242,7 @@ export function createProductionAgentHandler(
       const queueText =
         typeof message === "string" && message.trim()
           ? message
-          : "Use the attached context.";
+          : ATTACHMENT_ONLY_MESSAGE;
       let parsedMessage: ReturnType<typeof parseQueueMessageInput>;
       try {
         parsedMessage = parseQueueMessageInput(
@@ -16636,6 +16896,16 @@ export function createProductionAgentHandler(
     }
     if (options.workspaceAppDiscovery) {
       startPromptAppDiscovery(options.appId, ownerEmail ?? undefined);
+    }
+    if (
+      options.prewarmAdditionalActions &&
+      ownerEmail &&
+      getRequestContext()?.agentRunAnonymous !== true
+    ) {
+      options.prewarmAdditionalActions({
+        ownerEmail,
+        orgId: getRequestOrgId() ?? null,
+      });
     }
     const preparedRequest = await options.prepareRequest?.({
       event,
@@ -17800,12 +18070,19 @@ export function createProductionAgentHandler(
         integrationMessage,
         9000,
       ),
-      presendCap(
-        "jevContextCredentials",
-        () => getJevContextCredentials(ownerEmail ?? getRequestUserEmail()),
-        { apiKey: undefined, personalApiKey: undefined, builderAuth: null },
-        9000,
-      ),
+      options.disableAutomaticContextPrefetch
+        ? Promise.resolve({
+            apiKey: undefined,
+            personalApiKey: undefined,
+            directApiKey: undefined,
+            builderAuth: null,
+          })
+        : presendCap(
+            "jevContextCredentials",
+            () => getJevContextCredentials(ownerEmail ?? getRequestUserEmail()),
+            { apiKey: undefined, personalApiKey: undefined, builderAuth: null },
+            9000,
+          ),
       presendCap(
         "priorConnection",
         // The foreground of a dispatched run never prompts the model; the
@@ -17905,7 +18182,7 @@ export function createProductionAgentHandler(
         )
       : availableRequestTools;
     const requestTools =
-      requestMode === "plan"
+      requestMode === "plan" && !options.disableAutomaticContextPrefetch
         ? preloadPlanModeEngineTools({
             request: requestMessage,
             registry: requestActions,
@@ -17922,26 +18199,28 @@ export function createProductionAgentHandler(
     const effectiveDispatchToBackground = backgroundDispatchAttempted
       ? false
       : dispatchToBackground;
-    const jevPreload = await preloadJevContextWithStatus({
-      request: jevRequestContext,
-      appRequest: workspaceAppRequest,
-      appId: options.appId,
-      selfAppId: options.appId,
-      workspaceAppsEnabled: Boolean(requestActions["call-agent"]),
-      owner: ownerEmail ?? undefined,
-      orgId: getRequestOrgId() ?? null,
-      apiKey: jevContextCredentials.apiKey,
-      personalApiKey: jevContextCredentials.personalApiKey,
-      directApiKey: jevContextCredentials.directApiKey,
-      builderAuth: jevContextCredentials.builderAuth,
-      compact: options.jevContextCompact,
-      maxChars: jevContextMaxChars,
-      contextPrefetchDeadlineAt,
-      dispatchToBackground: effectiveDispatchToBackground,
-      internalContinuation: Boolean(internalContinuation),
-      candidates: jevPromptCandidates,
-      fallbackCandidateIds: jevFallbackCandidateIds,
-    });
+    const jevPreload = options.disableAutomaticContextPrefetch
+      ? { context: "", status: "empty" as const }
+      : await preloadJevContextWithStatus({
+          request: jevRequestContext,
+          appRequest: workspaceAppRequest,
+          appId: options.appId,
+          selfAppId: options.appId,
+          workspaceAppsEnabled: Boolean(requestActions["call-agent"]),
+          owner: ownerEmail ?? undefined,
+          orgId: getRequestOrgId() ?? null,
+          apiKey: jevContextCredentials.apiKey,
+          personalApiKey: jevContextCredentials.personalApiKey,
+          directApiKey: jevContextCredentials.directApiKey,
+          builderAuth: jevContextCredentials.builderAuth,
+          compact: options.jevContextCompact,
+          maxChars: jevContextMaxChars,
+          contextPrefetchDeadlineAt,
+          dispatchToBackground: effectiveDispatchToBackground,
+          internalContinuation: Boolean(internalContinuation),
+          candidates: jevPromptCandidates,
+          fallbackCandidateIds: jevFallbackCandidateIds,
+        });
     const jevContext = jevPreload.context;
     if (jevContext) systemPrompt = `${systemPrompt}\n\n${jevContext}`;
     if (jevPreload.relevantAppsContext) {
@@ -17950,13 +18229,12 @@ export function createProductionAgentHandler(
     if (runContext && jevPreload.appSelection) {
       runContext.appDiscoverySelection = jevPreload.appSelection;
     }
-    const prefetchStatus = worstContextStatus(
-      jevPreload.status,
-      preparedReferenceStatus,
-    );
+    const prefetchStatus = options.disableAutomaticContextPrefetch
+      ? preparedReferenceStatus
+      : worstContextStatus(jevPreload.status, preparedReferenceStatus);
     if (runContext) {
       runContext.contextStatus = {
-        prefetch: prefetchStatus,
+        ...(prefetchStatus ? { prefetch: prefetchStatus } : {}),
         screen: screenStatus,
       };
     }
@@ -19009,8 +19287,14 @@ export function createProductionAgentHandler(
       firstRequestPayloadDetail;
     // Only slow setups are logged: the reported delay is seconds, and the
     // marks show which step owns it.
+    const setupCallSites = takeDatabaseCallSites(30);
     if (Date.now() - setupT0 >= 1_000) {
-      console.warn(`[agent-chat] slow run setup runId=${runId} ${setupDetail}`);
+      console.warn(
+        `[agent-chat] slow run setup runId=${runId} ${setupDetail}` +
+          (setupCallSites?.length
+            ? ` db_callers[${setupCallSites.join(" ")}]`
+            : ""),
+      );
     }
 
     const isSynchronousSelfChainContinuation =

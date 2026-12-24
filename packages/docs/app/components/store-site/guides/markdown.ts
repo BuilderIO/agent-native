@@ -1,0 +1,149 @@
+import { reviewCopy } from "../store-review-data";
+import { pictureCredit } from "./picture-credits";
+import type {
+  Credit,
+  FileResults,
+  Inline,
+  StoryStudy,
+  Study,
+  StudyClip,
+  Verdict,
+} from "./types";
+
+const link = (text: string, href: string) => "[" + text + "](" + href + ")";
+/** Puts a dot between two links in a row, so their names don't run together. */
+export const separateLinks = (parts: Inline[]) =>
+  parts.flatMap((part, i): Inline[] =>
+    typeof part === "object" && typeof parts[i - 1] === "object"
+      ? [" · ", part]
+      : [part],
+  );
+
+export const inlineMarkdown = (parts: Inline[]) =>
+  separateLinks(parts)
+    .map((part) =>
+      typeof part === "string" ? part : link(part.text, part.href),
+    )
+    .join("");
+
+export function fileTableMarkdown({ columns, rows, caption }: FileResults) {
+  const row = (cells: (string | number)[]) => "| " + cells.join(" | ") + " |";
+  const table = [
+    row(["App", ...columns]),
+    row(["App", ...columns].map(() => "---")),
+    ...rows.map(({ app, cells = [], note }) => {
+      const shown = note ? [note] : cells;
+      return row([app, ...columns.map((_, i) => shown.at(i) ?? "")]);
+    }),
+  ].join("\n");
+  return caption ? table + "\n\n" + caption : table;
+}
+
+/** The good and bad points, on a review and on an alternatives page. */
+export function pointsMarkdown({ good, bad }: Verdict, level: string) {
+  const list = (label: string, points: string[]) =>
+    points.length
+      ? [level + " " + label, points.map((point) => "- " + point).join("\n")]
+      : [];
+  return [...list(reviewCopy.good, good), ...list(reviewCopy.bad, bad)];
+}
+
+export const creditText = (src: string) => {
+  const credit = pictureCredit(src);
+  if (!credit) return "";
+  const sources = [credit, ...(credit.more ?? [])].map(
+    ({ prefix, maker, href, suffix = "" }) =>
+      prefix + (href ? link(maker, href) : maker) + suffix,
+  );
+  return " · " + sources.join("");
+};
+
+export function galleryMarkdown(
+  pictures: (
+    | {
+        src: string;
+        alt: string;
+        caption?: string;
+        credit?: Credit;
+        clip?: StudyClip;
+      }
+    | undefined
+  )[],
+) {
+  // A gallery slide can add a photographer and a license to the opening shot.
+  const entries = new Map<string, string>();
+  for (const picture of pictures) {
+    if (!picture) continue;
+    const { src, alt, caption, credit, clip } = picture;
+    if (clip) {
+      entries.set(src, clipMarkdown(clip));
+      continue;
+    }
+    const maker = pictureCredit(src);
+    if (!maker) continue;
+    let line = link(caption || alt, src);
+    if (credit) {
+      line +=
+        " · " + (credit.href ? link(credit.text, credit.href) : credit.text);
+      if (credit.license) line += " · " + credit.license;
+    }
+    if (credit?.href !== maker.href) line += creditText(src);
+    entries.set(src, line);
+  }
+  return Array.from(entries.values());
+}
+
+export const clipMarkdown = ({ caption, src }: StudyClip) =>
+  link(caption, src) + creditText(src.split("?")[0] ?? src);
+
+export function studyMarkdown(study: Study | StoryStudy) {
+  if (study.kind === "story")
+    return [
+      "## " + study.heading,
+      ...study.blocks.flatMap((block) =>
+        "text" in block
+          ? [inlineMarkdown(block.text)]
+          : block.images.map(
+              (image) =>
+                link(
+                  [image.label, image.detail].filter(Boolean).join(" "),
+                  image.src,
+                ) + creditText(image.src),
+            ),
+      ),
+      ...(study.credit ? [inlineMarkdown(study.credit)] : []),
+      ...(study.clip ? [clipMarkdown(study.clip)] : []),
+    ].join("\n\n");
+  return (
+    study.kind === "edit"
+      ? [
+          "## " + study.heading,
+          study.result,
+          study.advice,
+          link(study.original.action, study.original.download),
+          ...study.images.map(
+            (image) => link(image.label, image.src) + creditText(image.src),
+          ),
+          link(study.evidence.label, study.evidence.href),
+          ...(study.more
+            ? [
+                "### " + study.more.heading,
+                study.more.body,
+                link(study.more.label, study.more.href),
+              ]
+            : []),
+        ]
+      : [
+          "## " + study.heading,
+          ...(study.prompt ? ["> " + study.prompt] : []),
+          study.body,
+          ...(study.models ? [study.models] : []),
+          ...study.images.map(
+            (image) =>
+              link(image.label + " detail", image.src) + creditText(image.src),
+          ),
+          inlineMarkdown(study.credit),
+          ...(study.clip ? [clipMarkdown(study.clip)] : []),
+        ]
+  ).join("\n\n");
+}

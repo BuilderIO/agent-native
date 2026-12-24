@@ -134,6 +134,32 @@ describe("getDesktopDownloadManifest", () => {
     });
   });
 
+  it("marks the saved manifest stale across a failed refresh until recovery", async () => {
+    vi.useFakeTimers();
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(
+        jsonResponse([release("v1.0.0", "2026-01-01T00:00:00Z")]),
+      )
+      .mockRejectedValueOnce(new Error("offline"))
+      .mockResolvedValueOnce(
+        jsonResponse([release("v1.1.0", "2026-01-01T00:06:00Z")]),
+      );
+    vi.stubGlobal("fetch", fetchMock);
+    await getDesktopDownloadManifest();
+    vi.advanceTimersByTime(360000);
+    for (let i = 0; i < 2; i++) {
+      await expect(getDesktopDownloadManifest()).resolves.toMatchObject({
+        version: "1.0.0",
+        stale: true,
+      });
+      await flushPromises();
+    }
+    const current = await getDesktopDownloadManifest();
+    expect(current.version).toBe("1.1.0");
+    expect(current.stale).toBeUndefined();
+  });
+
   it("keeps Nightly releases out of production and serves them separately", async () => {
     vi.stubGlobal(
       "fetch",
@@ -156,6 +182,53 @@ describe("getDesktopDownloadManifest", () => {
       version: "2.0.0-nightly.4",
       tag: "v2.0.0-nightly.4",
     });
+  });
+
+  it("offers the newest older Intel installer until the latest release has its own", async () => {
+    const withIntel = (tag: string, publishedAt: string) => {
+      const dual = release(tag, publishedAt);
+      dual.assets.push({
+        name: `Agent-Native-${tag.slice(1)}-x64.dmg`,
+        browser_download_url: `https://example.com/${tag}-x64.dmg`,
+        size: 123,
+      });
+      return dual;
+    };
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(
+        jsonResponse([
+          release("v1.3.0", "2026-01-04T00:00:00Z"),
+          release("v1.2.0", "2026-01-03T00:00:00Z"),
+          withIntel("v1.0.0", "2026-01-01T00:00:00Z"),
+          withIntel("v1.1.0", "2026-01-02T00:00:00Z"),
+        ]),
+      )
+      .mockResolvedValueOnce(
+        jsonResponse([
+          withIntel("v1.3.0", "2026-01-04T00:00:00Z"),
+          withIntel("v1.1.0", "2026-01-02T00:00:00Z"),
+        ]),
+      );
+    vi.stubGlobal("fetch", fetchMock);
+
+    const waiting = await getDesktopDownloadManifest();
+    expect(waiting.version).toBe("1.3.0");
+    expect(waiting.assets).toEqual([
+      expect.objectContaining({ kind: "mac-arm64" }),
+      expect.objectContaining({
+        kind: "mac-x64",
+        url: "https://example.com/v1.1.0-x64.dmg",
+        version: "1.1.0",
+      }),
+    ]);
+
+    resetDesktopDownloadManifestCacheForTests();
+    const complete = await getDesktopDownloadManifest();
+    const intel = complete.assets.filter((asset) => asset.kind === "mac-x64");
+    expect(intel).toHaveLength(1);
+    expect(intel[0]?.url).toBe("https://example.com/v1.3.0-x64.dmg");
+    expect(intel[0]?.version).toBeUndefined();
   });
 
   it("does not walk older release pages after finding a desktop release", async () => {

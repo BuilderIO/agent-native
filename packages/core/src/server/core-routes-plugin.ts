@@ -77,6 +77,8 @@ import {
   putStateMany,
   APP_STATE_ANONYMOUS_OWNER_CONTEXT_KEY,
   type AppStateAnonymousOwnerResolver,
+  APP_STATE_READ_FILTER_CONTEXT_KEY,
+  type AppStateReadFilter,
 } from "../application-state/handlers.js";
 import {
   routeAuditAttribution,
@@ -127,6 +129,7 @@ import {
   resolveOrgScopeForEmail,
 } from "../org/context.js";
 import { isMissingOrganizationTableError } from "../org/membership.js";
+import { builderStorageRecovery } from "../private-blob/attachment-ref.js";
 import { ensureS3PrivateBlobProviders } from "../private-blob/s3-private.js";
 import { createProgressHandler } from "../progress/routes.js";
 import { REALTIME_POLL_LIVE_QUERY_PARAM } from "../realtime-protocol.js";
@@ -2221,6 +2224,8 @@ export interface CoreRoutesPluginOptions {
    * too. Off by default, since every anonymous visitor then gets state rows.
    */
   anonymousApplicationState?: boolean;
+  /** Check normalized application-state keys before returning single or batch reads. */
+  applicationStateReadFilter?: AppStateReadFilter;
   /** Disable the /_agent-native/open deep-link route. */
   disableOpenRoute?: boolean;
   /** Disable the /_agent-native/embed/start iframe session launcher. */
@@ -3362,7 +3367,10 @@ export function mountApplicationStateRoutes(
   nitroApp: any,
   routePrefix: string = FRAMEWORK_ROUTE_PREFIX,
   app: H3AppShim = getH3App(nitroApp),
-  options: { anonymousOwner?: AppStateAnonymousOwnerResolver } = {},
+  options: {
+    anonymousOwner?: AppStateAnonymousOwnerResolver;
+    readFilter?: AppStateReadFilter;
+  } = {},
 ): void {
   // Hand the handlers the app's anonymous owner resolver; they consult it only
   // when the request has no session.
@@ -3402,6 +3410,9 @@ export function mountApplicationStateRoutes(
       const key =
         (event.url?.pathname || "").replace(/^\/+/, "").split("/")[0] || "";
       if (key === "compose") return;
+      if (options.readFilter && getMethod(event) === "GET") {
+        event.context[APP_STATE_READ_FILTER_CONTEXT_KEY] = options.readFilter;
+      }
       withAnonymousOwner(event);
       if (key === "") {
         if (getMethod(event) === "GET") return getStateMany(event);
@@ -3571,6 +3582,7 @@ export function createCoreRoutesPlugin(
         // it before optional plugin/bootstrap work so the first localization
         // write cannot fall through to the template router on a cold start.
         mountApplicationStateRoutes(nitroApp, P, undefined, {
+          readFilter: options.applicationStateReadFilter,
           anonymousOwner: options.anonymousApplicationState
             ? options.anonymousOwner
             : undefined,
@@ -5344,10 +5356,6 @@ export function createCoreRoutesPlugin(
                 };
               }
 
-              const { resolveBuilderCredential: resolveBuilderCred } =
-                await import("./credential-provider.js");
-              const builderUserId =
-                (await resolveBuilderCred("BUILDER_USER_ID")) || undefined;
               // Server-controlled projectId — don't let clients target arbitrary
               // Builder projects with our private key. When this feature graduates
               // past the hardcoded preview, the projectId will come from
@@ -5361,8 +5369,6 @@ export function createCoreRoutesPlugin(
                     typeof body?.branchName === "string"
                       ? body.branchName
                       : undefined,
-                  userEmail,
-                  userId: builderUserId,
                 });
                 return result;
               } catch (e) {
@@ -6846,6 +6852,7 @@ export function createCoreRoutesPlugin(
               { userEmail, orgId: session.orgId },
               () =>
                 uploadFile({
+                  reportBuilderReauthorization: true,
                   data: filePart.data,
                   filename: filePart.filename,
                   mimeType: filePart.type,
@@ -6862,8 +6869,25 @@ export function createCoreRoutesPlugin(
             // status the active provider happened to respond with. Use 503
             // (not 502/504) since gateway statuses get rewritten by the CDN
             // layer anyway — see cdnSafeOriginStatus.
-            console.error("[file-upload] provider upload failed", error);
+            const recovery = builderStorageRecovery(error);
+            console.error(
+              "[file-upload] provider upload failed",
+              recovery ?? error,
+            );
             setResponseStatus(event, 503);
+            if (recovery === "operator")
+              return {
+                error:
+                  "File storage is configured incorrectly on this deployment.",
+                errorCode: "storage_misconfigured",
+              };
+            if (recovery === "reconnect") {
+              return {
+                error:
+                  "Your Builder.io connection needs to be reconnected. Reconnect Builder in Settings → Integrations → Builder, then try again.",
+                errorCode: "builder_oauth_reauthorization_required",
+              };
+            }
             return {
               error:
                 "The configured storage provider could not upload this file. Try again or check Settings → File uploads.",

@@ -26,7 +26,7 @@ description: "قم بتضمين ملف جانبي Agent-Native في تطبيق S
   </div>
   <div class="diagram-panel center" data-rough>
     <strong>Agent-Native sidecar</strong
-    ><small class="diagram-muted">دردشة دائمة · حالة التطبيق · الإضافات</small>
+    ><small class="diagram-muted">دردشة دائمة · حالة التطبيق · الإجراءات</small>
   </div>
   <div class="diagram-arrow diagram-muted" aria-hidden="true">&rarr;</div>
   <div class="diagram-box" data-rough>
@@ -66,14 +66,14 @@ description: "قم بتضمين ملف جانبي Agent-Native في تطبيق S
 بالنسبة لمعظم مضيفي SaaS، **استخدم وقت التشغيل المضمن الكامل** — المكون الإضافي للخادم
 `createAgentNativeEmbeddedPlugin` بالإضافة إلى عميل `<AgentNativeEmbedded>`
 المكون. هذا هو الإعداد الافتراضي الموصى به: فهو يعيد استخدام إطار العمل بالكامل
-(actions، حالة التطبيق المدعومة SQL، والإضافات، وأدوات جلسة المتصفح) ويعطي
+(actions، حالة التطبيق المدعومة SQL، وأدوات جلسة المتصفح) ويعطي
 الوكيل القدرة على رؤية الصفحة التي يستخدمها المستخدم بالفعل والعمل عليها.
 
 يقوم المضيف بتوصيل مسارات خادم Agent-Native إلى تطبيقه الحالي، ويمررها
 قام المستخدم بتسجيل الدخول إلى Agent-Native، ويعرض الشريط الجانبي React في المنتج UI.
 يستخدم Agent-Native نشر المضيف وجلسة المضيف والإعدادات
 `DATABASE_URL` لإدارة جداول الإطار الخاصة به: سلاسل المحادثات والإعدادات
-حالة التطبيق، والإضافات، وبيانات الإضافات، والأسرار، وجلسات المتصفح، و
+حالة التطبيق، والأسرار، وجلسات المتصفح، و
 طرق العمل.
 
 ```bash
@@ -163,7 +163,7 @@ export function BuilderAppShell({ children, content, editor }) {
 }
 ```
 
-هذا الوضع هو الوضع الافتراضي الموصى به لأنه يعيد استخدام الإطار الكامل: يتم تثبيت الواجهة الخلفية actions ضمن `/_agent-native/actions`، ويمكن للوكيل استدعاء نفس actions مثل UI، ويتم تخزين الامتدادات التي أنشأها المستخدم في SQL، و`extensionData` متين ويمكن تحديد نطاقه بواسطة المستخدم/المؤسسة، وتسمح أدوات جلسة المتصفح لوكيل الواجهة الخلفية بفحص أو تشغيل الإطار المفتوح حاليًا علامة التبويب.
+يُوصى بهذا الوضع افتراضيًا لأنه يستخدم إطار العمل بأكمله. تُربط إجراءات الخادم بالمسار `/_agent-native/actions`. ويمكن للوكيل استدعاء الإجراءات نفسها التي تستدعيها الواجهة واستخدام أدوات جلسة المتصفح لفحص علامة التبويب المفتوحة أو التحكم فيها.
 
 مصادقة المضيف هي من جانب الخادم. لا تمرر الهوية من المتصفح كمصدر للحقيقة؛ استخدم كائن الطلب/الجلسة الخاص بالمضيف أو رمزًا مميزًا قصير العمر تم التحقق منه من قبل الخادم. إذا لم يكشف المضيف عن رسائل البريد الإلكتروني، قم بإرجاع `userId` المستقر وسيستخدمه Agent-Native كمفتاح المالك.
 
@@ -188,11 +188,10 @@ export default createAgentNativeEmbeddedPlugin({
 يعد المكون الإضافي المتضمن بالبطاريات أعلاه هو المسار السعيد. يمكنك الوصول إلى أحد هذه
 فقط عندما يناسب موقفك بشكل أفضل:
 
-| الوضع                            | استخدمه عندما                                                                                                           | الحزمة                                 |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
-| **منتقي التطبيقات المضمنة**      | إطلاق تطبيق Agent-Native كامل كإطار iframe مركّز (منتقي الأصول، منشئ النماذج، لوحة الموافقة).                           | `@agent-native/embedding`              |
-| **الجسر المضيف `<AgentNative>`** | تطبيقات جانبية مستقلة أو إطارات iframe مشتركة الأصل تربط سياق الصفحة والعميل actions يدويًا.                            | `@agent-native/core/client`            |
-| **الامتدادات المحمولة**          | السماح للمستخدمين المضيفين بإنشاء تطبيقات صغيرة في وضع الحماية عندما تمتلك SaaS بالفعل مساحة تخزين/موافقة على الامتداد. | فتحة تمديد `@agent-native/core/client` |
+| الوضع                            | استخدمه عندما                                                                                 | الحزمة                      |
+| -------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------- |
+| **منتقي التطبيقات المضمنة**      | إطلاق تطبيق Agent-Native كامل كإطار iframe مركّز (منتقي الأصول، منشئ النماذج، لوحة الموافقة). | `@agent-native/embedding`   |
+| **الجسر المضيف `<AgentNative>`** | تطبيقات جانبية مستقلة أو إطارات iframe مشتركة الأصل تربط سياق الصفحة والعميل actions يدويًا.  | `@agent-native/core/client` |
 
 تكشف حزمة `@agent-native/embedding` ذات المستوى الأدنى عن:
 
@@ -499,127 +498,6 @@ export function SidecarRuntime() {
 يجب أن تكون الواجهة الخلفية actions هي الواجهة الافتراضية لأي شيء يجب أن ينجو من عمليات التحديث أو المتصفحات المغلقة أو إعادة المحاولة أو عمليات التشغيل التي يتم تشغيلها بواسطة التكامل. إنهم ينتمون إلى طبقة الإجراء/الأداة Agent-Native العادية للتطبيق الجانبي، حيث يمكن للوكيل الاتصال بهم من الدردشة والأتمتة وعمليات تكامل Slack/Telegram/البريد الإلكتروني ومهام الخلفية.
 
 يعد العميل actions بمثابة جسر مباشر إلى علامة تبويب متصفح واحدة. يعلن المضيف عنهم باستخدام `source: "client"` و`availability: "browser-session"`، ويجب على العربة الجانبية التعامل مع هذا البيان على أنه مؤقت. أعد إدراج actions عندما يتغير المسار أو التحديد، ثم ارجع إلى الواجهة الخلفية actions عندما تختفي علامة التبويب.
-
-### الامتدادات المحمولة
-
-> قم بتفضيل المكوّن الإضافي المضمن بالبطاريات عندما تريد إدارة Agent-Native
-> والموافقة والتخزين والامتدادات التي أنشأها الوكيل. استخدم
-> الفتحة المحمولة أدناه فقط عندما تمتلك SaaS هذه المخاوف بالفعل.
-
-يدعم SDK أيضًا الامتدادات المعرفة من قبل المستخدم: تطبيقات Alpine.js الصغيرة ذات وضع الحماية والتي يمكن لمضيف SaaS عرضها في فتحات مسماة. استخدم هذا عندما يريد العميل إنشاء لوحات صغيرة أو آلات حاسبة أو لوحات معلومات أو أدوات مساعدة لسير العمل مقابل نفس سطح الإجراء/السياق الذي يستخدمه الوكيل.
-
-```tsx
-import {
-  AgentNativeExtensionSlot,
-  createHttpAgentNativeExtensionStorage,
-  defineClientAction,
-} from "@agent-native/core/client/host";
-const storage = createHttpAgentNativeExtensionStorage({
-  endpoint: "/api/agent-native/extensions/storage",
-  headers: () => ({ Authorization: `Bearer ${sessionToken()}` }),
-});
-
-const actions = [
-  defineClientAction({
-    name: "list-at-risk-customers",
-    description: "List customers currently at risk",
-    schema: { type: "object", properties: {} },
-    run: () => crmApi.customers.list({ status: "at-risk" }),
-  }),
-];
-
-const customerHealthExtension = {
-  id: "customer-health",
-  name: "Customer health",
-  description: "Shows at-risk customers and quick notes.",
-  manifest: {
-    slots: ["crm.customer.sidebar"],
-    requestedActions: ["list-at-risk-customers"],
-    requestedCommands: ["openResource", "refreshData"],
-    storageScopes: ["user", "org"],
-  },
-  content: `
-    <div x-data="{
-      customers: [],
-      note: '',
-      async init() {
-        this.customers = await appAction('list-at-risk-customers', {})
-        const row = await extensionData.get('notes', slotContext.customerId, { scope: 'user' })
-        this.note = row?.data?.text || ''
-      },
-      async save() {
-        await extensionData.set('notes', slotContext.customerId, { text: this.note }, { scope: 'user' })
-        await agentNative.refresh({ customerId: slotContext.customerId })
-      }
-    }" x-init="init()" class="space-y-3">
-      <textarea class="w-full rounded-md border bg-background p-2" x-model="note"></textarea>
-      <button class="rounded-md bg-primary px-3 py-2 text-primary-foreground" @click="save()">Save</button>
-    </div>
-  `,
-};
-
-export function CustomerSidebar({ customer, userExtensions }) {
-  return (
-    <AgentNativeExtensionSlot
-      id="crm.customer.sidebar"
-      extensions={[customerHealthExtension, ...userExtensions]}
-      context={{ customerId: customer.id, plan: customer.plan }}
-      actions={actions}
-      storage={storage}
-      storageContext={{
-        userId: currentUser().id,
-        organizationId: currentOrganization().id,
-      }}
-      getContext={() => ({
-        resource: { type: "customer", id: customer.id, name: customer.name },
-      })}
-      commands={{
-        refreshData: async () => queryClient.invalidateQueries(),
-      }}
-    />
-  );
-}
-```
-
-البيان هو عقد التثبيت. عند وجود `requestedActions` أو `requestedCommands` أو `storageScopes`، يقوم SDK بفرضها في المضيف قبل أن يصل طلب iframe إلى جسر الإجراء أو محول التخزين. عندما يكون `slots` موجودًا، فإن `AgentNativeExtensionSlot` يعرض الامتداد في الفتحات المطابقة فقط. لا يزال بإمكان المضيفين تجاوز السياسة لكل فتحة مع `allowedActions`، و`allowedCommands`، و`allowedStorageScopes`.
-
-الامتداد عادي HTML. يوفر وقت تشغيل iframe نفس أساسيات الجسر الآمن للتطبيق المصغر:
-
-```html
-<div
-  x-data="{ customers: [], async init() { this.customers = await appAction('list-at-risk-customers', {}) } }"
-  x-init="init()"
->
-  <template x-for="customer in customers" :key="customer.id">
-    <button
-      class="block w-full rounded-md px-3 py-2 text-left hover:bg-muted"
-      x-text="customer.name"
-      @click="agentNative.command('openResource', { type: 'customer', id: customer.id })"
-    ></button>
-  </template>
-</div>
-```
-
-العناصر العالمية المتاحة داخل إطار iframe:
-
-| المساعد                        | الغرض                                                        |
-| ------------------------------ | ------------------------------------------------------------ |
-| `appAction(name, args)`        | قم بتشغيل الإجراء المعلن من قبل المضيف.                      |
-| `agentNative.context()`        | قراءة صفحة المضيف الحالية والموارد والفتحة وبيانات المستخدم. |
-| `agentNative.command(name, p)` | اطلب من المضيف التنقل أو التحديث أو إعادة التحميل أو الفتح.  |
-| `agentNative.refresh(payload)` | اختصار لـ `refreshData`.                                     |
-| `extensionData.*`              | استمرار بيانات الامتداد المحلية من خلال المحول المضيف.       |
-
-افتراضيًا، يستخدم `extensionData` المتصفح `localStorage`، وهو مفيد للنماذج الأولية والأدوات المحلية. يجب أن يمرر مضيفو SaaS للإنتاج محول `storage` مدعوم من الواجهة الخلفية بحيث تكون بيانات الامتداد الخاصة بالمستخدم والمؤسسة متينة وقابلة للتدقيق وتحكمها أذونات التطبيق. يرسل محول HTTP العام أجسام POST مثل `{ operation, extensionId, slotId, collection, id, data, options, context }` ويتوقع إما `{ result }` أو النتيجة JSON مباشرة.
-
-طبقة SDK المحمولة هذه منفصلة عن مخزن الملحقات المدمج والمدعوم بـ SQL في إطار العمل. في تطبيق Agent-Native، استخدم مكونات `ExtensionSlot`/`EmbeddedExtension` الحالية والإجراء `create-extension`. في سيناريو تضمين SaaS المستضاف، تفضل `createAgentNativeEmbeddedPlugin()` بالإضافة إلى `AgentNativeEmbedded` عندما تريد أن يقوم Agent-Native بإدارة تعريفات الامتدادات والموافقة والتخزين والامتدادات التي أنشأها الوكيل خارج الصندوق. استخدم `AgentNativeExtensionSlot` فقط عندما تمتلك SaaS بالفعل تعريفات الامتداد والموافقة والسوق والتخزين والفوترة.
-
-نموذج الأمان:
-
-- تم وضع إطارات iframe الملحقة في وضع الحماية بدون `allow-same-origin`؛ لا يمكن للتطبيق المصغر قراءة DOM الأصلي أو ملفات تعريف الارتباط أو وقت تشغيل التطبيق مباشرةً.
-- لا يمكن للملحقات سوى استدعاء actions والأوامر التي يسمح بها المضيف وبيان الامتداد.
-- يجب على actions المحفوف بالمخاطر تعيين `destructive` أو `requiresApproval` حتى يتمكن المضيف من إظهار تدفق الموافقة.
-- تعامل مع الامتداد الذي كتبه المستخدم HTML على أنه غير موثوق به. راجع عمليات تثبيت السوق، واستخدام إجراء السجل، ونطاق التخزين الخلفي بواسطة المستخدم/المؤسسة.
 
 ### الجلسات وعلامات التبويب
 

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "gridcraft-unpivot-columns",
+  "app": "gridcraft",
+  "title": "Unpivot columns",
+  "description": "Turn columns into rows on a new sheet. Keep the original intact.",
+  "summary": "Turn columns into rows on a new sheet. Keep the original intact.",
+  "base": "fc9fd456b70041e7beced6d295085b83349c3ea3",
+  "version": 2,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add an Unpivot Columns command to the GridCraft Data ribbon and cell context menu. Keep columns to the left of the selected columns (or chosen ID columns) attached as identifiers, write the normalized Attribute and Value rows onto a new sheet with a frozen header row and preserved number formats, keep the source sheet untouched, and undo the generated sheet in one step."
+  }
+}

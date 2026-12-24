@@ -32,8 +32,10 @@ import {
   type SiteContent,
 } from "../lib/site-content";
 import { loadSiteContentFromDisk } from "../lib/site-content-node";
+import choices from "../scripts/store-evidence/ranking.json";
 import { communityApps } from "./components/community-apps";
 import {
+  DOCS_HOME_SLUG,
   DOCS_LOCALES,
   docsLocaleFromSegment,
   docsMarkdownPathForSlug,
@@ -43,15 +45,48 @@ import {
   type DocsLocale,
 } from "./components/docs-locale";
 import { isRedirectedDocsPath } from "./components/docs-slug-redirects";
+import { methodologyMarkdown } from "./components/store-site/benchmark-methodology";
+import {
+  benchmarkHref,
+  benchmarkIndex,
+  benchmarkMethodology,
+  connections,
+} from "./components/store-site/benchmark-pages";
+import {
+  alternatives,
+  alternativesPath,
+} from "./components/store-site/store-alternatives-data";
+import { releaseMonths } from "./components/store-site/store-development";
 import {
   appsMarkdown,
   buildStorePages,
   buildModPages,
 } from "./components/store-site/store-pages";
+import {
+  appValues,
+  gradeColumns,
+  benchmarkFields,
+  fileNotes,
+  gradesMarkdown,
+  gradeText,
+  inTest,
+  missingFileNote,
+  notCountedText,
+  overallValue,
+  rankApps,
+  rankingFields,
+  rankingNote,
+  unrankedNote,
+} from "./components/store-site/store-scoring";
 import enUS from "./i18n/en-US";
 import { LEGAL_POLICY_METADATA } from "./legal-policy-list";
-import { buildAlternativesPages } from "./lib/alternatives-pages.server";
+import {
+  buildAlternativesPages,
+  guideScore,
+} from "./lib/alternatives-pages.server";
 import { storeMessages } from "./lib/store-messages.server";
+import { benchmarkRows } from "./lib/store-report.server";
+import { buildReviewPages } from "./lib/store-review.server";
 
 export const SITE_URL = "https://www.agent-native.com";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -80,6 +115,7 @@ function createLastmodLookup(rootDir: string): (filePath: string) => Date {
 }
 
 function siteGeneratorOptions(rootDir: string): AgentWebVitePluginOptions {
+  let pages: AgentWebPage[] | undefined;
   const { VITE_STORE_SITE } = loadEnv(
     process.env.NODE_ENV ?? "production",
     rootDir,
@@ -93,10 +129,15 @@ function siteGeneratorOptions(rootDir: string): AgentWebVitePluginOptions {
     siteUrl: SITE_URL,
     description:
       "Open source framework for building apps where AI agents and UI share one state model.",
-    pages: () => buildAgentWebPages(rootDir),
+    pages: () => (pages ??= buildAgentWebPages(rootDir)),
     sitemapGroup: sitemapGroupForPage,
     llmsTxtPages(pages) {
-      const directories = ["/apps/", "/apps/alternatives/", "/apps/mods/"];
+      const directories = [
+        "/apps/",
+        "/apps/alternatives/",
+        benchmarkIndex.path,
+        "/apps/mods/",
+      ];
       return pages
         .filter((page) => !docsLocaleFromSegment(page.path.split("/")[1]))
         .map(({ path, title, description }) => ({
@@ -199,9 +240,18 @@ function siteGeneratorOptions(rootDir: string): AgentWebVitePluginOptions {
 }
 
 export function sitemapPlugin(): Plugin {
-  return createAgentWebVitePlugin(
-    siteGeneratorOptions(path.resolve(__dirname, "..")),
-  ) as unknown as Plugin;
+  const options = siteGeneratorOptions(path.resolve(__dirname, ".."));
+  return {
+    ...(createAgentWebVitePlugin(options) as unknown as Plugin),
+    config() {
+      const pages =
+        typeof options.pages === "function" ? options.pages() : options.pages;
+      const paths = pages
+        .filter((page) => sitemapGroupForPage(page) === "en-us")
+        .map((page) => page.path);
+      return { define: { __SITE_PUBLIC_PATHS__: JSON.stringify(paths) } };
+    },
+  };
 }
 
 export function sitemapGroupForPage(page: AgentWebPage): string {
@@ -222,6 +272,7 @@ export function buildPrerenderPaths(): string[] {
     .filter(
       (page) =>
         !draftSlugs.has(page.docSlug) &&
+        page.docSlug !== DOCS_HOME_SLUG &&
         page.docSlug !== "getting-started" &&
         !isRedirectedDocsPath(page.path) &&
         !isRequestRenderedAppPath(page.path) &&
@@ -433,6 +484,7 @@ function buildDocsSitePages(rootDir: string): DocsSitePage[] {
     : [];
 
   const templateSource = fs.readFileSync(templateCardPath, "utf8");
+  const newerHosted = new Set(["mail", "calendar"]);
   const templatePages = parseTemplatePages(templateSource).map((template) => {
     const copy = enUS.templates[template.slug];
     return {
@@ -446,7 +498,11 @@ function buildDocsSitePages(rootDir: string): DocsSitePage[] {
         "",
         `- Replaces or augments: ${copy.replaces}`,
         `- CLI: \`${template.cliCommand}\``,
-        template.demoUrl ? `- Demo: ${template.demoUrl}` : undefined,
+        template.demoUrl
+          ? (newerHosted.has(template.slug)
+              ? "- Newer hosted version, separate from this template: "
+              : "- Demo: ") + template.demoUrl
+          : undefined,
         `- Source: https://github.com/BuilderIO/agent-native/tree/main/templates/${template.slug}`,
         "",
       ]
@@ -552,6 +608,13 @@ ${enUS.store.title} ${enUS.store.tagline}
 [Browse apps](/apps/) · ${VITE_STORE_SITE === "false" ? "" : "[Browse mods](/apps/mods/) · "}[Framework](/framework/)
 `,
       lastmod: gitLastmod(path.resolve(rootDir, "app/routes/_index.tsx")),
+    },
+    {
+      path: "/framework/",
+      title: `${enUS.homepage.hero.title} · Agent-Native`,
+      description: enUS.store.framework,
+      markdown: `# ${enUS.homepage.hero.title}\n\n${enUS.homepage.hero.bodyLine1}\n`,
+      lastmod: gitLastmod(path.resolve(rootDir, "app/routes/framework.tsx")),
     },
     {
       path: sitePathForLocale("/download"),
@@ -666,6 +729,7 @@ ${enUS.store.title} ${enUS.store.tagline}
       lastmod: gitLastmod(path.resolve(rootDir, "app/routes/skills.tsx")),
     },
     ...buildAlternativesPages(VITE_STORE_SITE),
+    ...(VITE_STORE_SITE === "false" ? [] : benchmarkPages()),
     ...buildSiteContentPages(loadSiteContentFromDisk(rootDir)),
     ...docsPages,
     ...localizedDocsPages,
@@ -769,4 +833,76 @@ function titleFromSlug(slug: string): string {
     .filter(Boolean)
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join(" ");
+}
+
+function benchmarkPages() {
+  const result = rankApps(benchmarkRows().map(guideScore));
+  const unranked = [
+    unrankedNote(result),
+    ...[...choices.notRanked, ...choices.waitingForFiles].map(({ why }) => why),
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const fields = rankingFields(result);
+  const waiting = result.testing.map((row) => ({ ...row, rank: null }));
+  const ranking = [...result.ranked, ...waiting].map((row) => {
+    const grades = appValues(row);
+    const testing = row.hold === "testing";
+    // A row on hold lists only the grades it has.
+    const others = gradesMarkdown(
+      grades,
+      gradeColumns.map(
+        (label, i) =>
+          i > 0 &&
+          (testing
+            ? grades.cells[i - 1]?.value != null
+            : fields.includes(label)),
+      ),
+    ).map((line) => {
+      const months =
+        line.startsWith("- Development") && releaseMonths(row.project);
+      return line.slice(2) + (months ? ` (a release in ${months})` : "");
+    });
+    return [
+      `- ${row.rank === null ? "" : `#${row.rank} · `}[${row.app}](${benchmarkHref(row)}), compared with ${row.original}`,
+      "Overall · " + (testing ? inTest : gradeText(overallValue(grades))),
+      ...others,
+      ...(connections[row.id] ? [connections[row.id]] : []),
+    ].join("; ");
+  });
+  return [
+    ...buildReviewPages(guideScore, SITE_URL),
+    {
+      ...benchmarkIndex,
+      markdown: [
+        "# " + benchmarkIndex.title,
+        "",
+        benchmarkIndex.description,
+        "",
+        "## Rankings",
+        "",
+        ...[rankingNote(result), notCountedText(benchmarkFields)].flatMap(
+          (note) => (note ? [note, ""] : []),
+        ),
+        ...ranking,
+        "",
+        ...fileNotes(
+          [...result.ranked, ...result.testing].map((row) => appValues(row)),
+        ).flatMap((note) => [note, ""]),
+        missingFileNote,
+        "",
+        ...(unranked ? [unranked, ""] : []),
+        `- [${benchmarkMethodology.title}](${benchmarkMethodology.path})`,
+        "",
+        `## [All comparison guides](${alternativesPath})`,
+        "",
+        ...alternatives.map(({ name, path }) => `- [${name}](${path})`),
+        "",
+      ].join("\n"),
+    },
+    {
+      ...benchmarkMethodology,
+      markdown: methodologyMarkdown(),
+    },
+  ];
 }

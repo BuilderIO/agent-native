@@ -29,6 +29,7 @@ import {
 } from "../server/lib/build-frame-changes.js";
 import { readFusionApp } from "../shared/full-app.js";
 import { itemAt } from "../shared/item-at.js";
+import { isAnchored } from "../shared/pending-changes.js";
 
 const ONE_BUILD_INDEX = "design_app_runs_one_running_build";
 
@@ -82,14 +83,19 @@ export default defineAction({
     }
 
     const chosen = frameIds ? new Set(frameIds) : null;
-    const pending = (await collectPendingChanges(designId)).filter(
+    const wanted = (await collectPendingChanges(designId)).filter(
       (change) => !chosen || chosen.has(change.frameId),
     );
+    const pending = wanted.filter(isAnchored);
+    const leftOut = wanted.length - pending.length;
+    const leftOutNote = leftOut
+      ? ` ${leftOut} edit(s) were left out: they have no source location, so Build can't find where to apply them.`
+      : "";
     if (pending.length === 0) {
       return {
         sentCount: 0,
         changedFiles: [],
-        message: "There are no pending changes to build.",
+        message: `There are no pending changes to build.${leftOutNote}`,
       };
     }
     const changes = pending.slice(0, MAX_CHANGES_PER_BUILD);
@@ -227,10 +233,12 @@ export default defineAction({
       changedFiles,
       message:
         (changedFiles === null
-          ? `Builder finished ${changes.length} change(s); which files it changed isn't known.`
+          ? `Sent ${changes.length} change(s) to the app's draft branch (not live); which files Builder changed isn't known.`
           : changedFiles.length > 0
-            ? `Builder changed ${changedFiles.length} file(s) for ${changes.length} change(s).`
-            : `Builder finished without changing files.`) + more,
+            ? `Sent ${changes.length} change(s) to the app's draft branch (not live); Builder changed ${changedFiles.length} file(s).`
+            : `Sent ${changes.length} change(s) to the app's draft branch (not live); Builder finished without changing files.`) +
+        more +
+        leftOutNote,
     };
   },
 });

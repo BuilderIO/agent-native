@@ -10,12 +10,12 @@ const SLACK = 32;
 
 export type StoreSection = { id: string; label: string };
 
-function prefersReducedMotion() {
+export function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
 // The site shell scrolls inside a wrapper element, not the window.
-function scrollerOf(node: HTMLElement | null): HTMLElement | Window {
+export function scrollerOf(node: HTMLElement | null): HTMLElement | Window {
   for (let el = node?.parentElement; el; el = el.parentElement) {
     const { overflowY } = getComputedStyle(el);
     if (
@@ -34,6 +34,12 @@ function scrollToSection(id: string) {
     behavior: prefersReducedMotion() ? "auto" : "smooth",
     block: "start",
   });
+}
+
+export function highlightMod(id: string) {
+  const mod = document.getElementById(id);
+  mod?.setAttribute("data-highlighted", "true");
+  return () => mod?.removeAttribute("data-highlighted");
 }
 
 /**
@@ -90,12 +96,9 @@ export function StoreSectionNav({
   useEffect(() => {
     if (deepTab !== "mods" && !deepMod) return;
     const id = deepMod ? "mod-" + deepMod : "";
-    const mod = id ? document.getElementById(id) : null;
-    mod?.setAttribute("data-highlighted", "true");
-    scrollToSection(mod ? id : "mods");
-    return () => {
-      document.getElementById(id)?.removeAttribute("data-highlighted");
-    };
+    const clear = highlightMod(id);
+    scrollToSection(id && document.getElementById(id) ? id : "mods");
+    return clear;
   }, [deepTab, deepMod]);
 
   return (

@@ -480,6 +480,12 @@ const messages = {
       "此剪輯的編輯者可以查看觀看次數、完成率與觀看者詳細資料。",
   },
   sharePage: {
+    preparingCopy: "正在準備影片",
+    preparingCopyMessage: "影片準備就緒後就會開始播放。",
+    failedCopy: "這部影片目前無法播放。",
+    failedCopyMessage: "擁有者可以再試一次。",
+    preparingForViewers: "正在為觀眾準備裁剪後的影片…",
+    failedForViewers: "無法為觀眾準備裁剪後的影片。",
     agentReadableContext: "代理可讀的剪輯脈絡",
     agentInstructions:
       "先開啟 agentContextUrl。使用 apis.transcript 閱讀完整逐字稿，並將 recommendedFrames[].url（或帶有 atMs 的 apis.frame.urlTemplate）當作圖片擷取。請原樣保留 id 和 agent_access。發生錯誤時，請檢查 JSON 中的 failureKind、error 和 nextStep。如果 failureKind=access，請說明此連結無法授予存取權；私人剪輯請讓擁有者在 Clips 分享選單中選擇 {{shareWithAgents}} 並傳送產生的連結。如果逐字稿可用但 failureKind=media，請說明無法取得儲存的媒體，換連結也無法解決。如果 failureKind=processing，請遵循 nextStep；這不代表剪輯缺失或連結無效。如果 failureKind=expired，請讓擁有者在分享選單延長或取消剪輯的到期時間並儲存，接著選擇 {{shareWithAgents}} 並傳送新連結。",
@@ -1261,8 +1267,6 @@ const messages = {
     title: "拼接錄製",
     pickAtLeastTwo: "請選取至少 2 個錄製進行拼接",
     videoUrlMissing: "一個或多個錄製還沒有可用的影片 URL",
-    connectStorage:
-      "拼接錄影前，請使用 Builder.io 儲存空間（免費方案儲存空間和 AI）或 S3 相容儲存空間。",
     created: "拼接錄製已建立",
     timeout: "合併錄製逾時。請嘗試較短的錄製，或重試。",
     failed: "拼接錄製失敗",
@@ -1272,6 +1276,10 @@ const messages = {
     titleLabel: "標題",
     combining:
       "正在用 ffmpeg.wasm 合併 — {{progress}}%。大型拼接可能需要一分鐘。",
+    redactionsPending: "{{title}} 有待處理的遮蓋。請先套用或捨棄，再進行拼接。",
+    uploading: "正在上傳 — {{progress}}%。",
+    combiningWithoutProgress:
+      "正在用 ffmpeg.wasm 合併。大型拼接可能需要一分鐘。",
     combine: "合併",
   },
   inviteDialog: {
@@ -1543,6 +1551,7 @@ const messages = {
   spaceDialog: {
     deleteSpace: "刪除空間",
     renameSpace: "重新命名空間",
+    nameTaken: "此組織中已存在同名空間。",
     deleteTitle: "要刪除「{{name}}」嗎？",
     deleteDescription: "這會刪除空間，並將其從所有錄影中移除。此操作無法復原。",
     renamed: "空間已重新命名",
@@ -2122,6 +2131,7 @@ const messages = {
     flowSavingHistory: "正在儲存至歷史記錄…",
     flowPasted: "已貼上",
     flowCopied: "已複製到剪貼簿",
+    flowAlsoOnClipboard: "也已複製到剪貼簿",
     flowPastedHistoryFailed: "已貼上，但未儲存至歷史記錄",
     flowCopiedHistoryFailed: "已複製，但未儲存至歷史記錄",
     flowHistoryNotSaved: "聽寫未儲存至歷史記錄",

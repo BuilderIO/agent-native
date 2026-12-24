@@ -3,17 +3,44 @@
 All notable user-facing changes to Agent-Native Analytics are documented here. Open it any
 time from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-22
+
+### Fixed
+
+- Document-only prompts now reach the agent with their attached files.
+
+## 2026-12-21
+
+### Improved
+
+- Exporting a panel to Google Sheets without a Sheets connection now opens Data Sources so you can connect it.
+
 ## 2026-12-18
 
 ### Added
 
 - Chart panels now have a View data option that shows the rows behind the chart, with a Chart/Data toggle in full screen.
 
+### Improved
+
+- Analytics no longer shows its own Ask page, chat history, or chat shortcuts when opened inside the Desktop app; the Desktop chat is used instead.
+- The first chat after a quiet spell starts faster and still sees your dbt metrics.
+
+### Fixed
+
+- Session checks retry brief database login failures once before reporting a session unavailable.
+- Dashboard panels now show a clear timeout message when a BigQuery query runs too long.
+- Dashboard queries now recover a regional job location when BigQuery omits it from the response.
+
 ## 2026-12-17
 
 ### Improved
 
 - Inside Agent-Native Desktop, Analytics opens on dashboards and leaves chat to the Desktop sidebar instead of showing a second Ask chat.
+
+### Fixed
+
+- Questions about this quarter or last quarter can now use the fiscal quarters defined in your dbt project, dbt no longer shows as in error when it is ready, answers calculated without an approved metric definition now say so in plain words, and answers the check could not verify say that instead.
 
 ## 2026-12-15
 
@@ -32,6 +59,7 @@ time from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Improved
 
+- Analytics asks for confirmation before saving personal learnings inferred from a conversation
 - Export any dashboard panel, not just tables, to Google Sheets, with up to 100,000 rows per export.
 - On a dashboard with tabs, the filter bar now shows only the filters that the open tab's charts use.
 - Dashboard results now refresh after an hour instead of 24 hours, so panels pick up new warehouse data the same morning it lands.
@@ -54,6 +82,10 @@ time from the command menu (Cmd+K → "What's new") or from Settings.
 - Replay uploads wait before retrying when the server reports temporary trouble
 - Table panels keep their first column in view while you scroll sideways, so each row's name stays next to its numbers on a phone.
 
+### Fixed
+
+- Embedded Analytics dashboards open in sandboxed frames without an early cookie error.
+
 ## 2026-12-10
 
 ### Improved
@@ -65,8 +97,15 @@ time from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Fixed
 
+- Reconnect on a connected OAuth integration with an HTTP 401 now opens the authorization flow.
 - Breaking down a rolling dbt metric like weekly active builders for a period such as the 7 days ending a date no longer gets replaced with a date-range error.
 - The Analytics agent now sees every owner-defined dbt metric and the best matches from each data source, so questions like "how many weekly active builders do we have" answer from the dbt metric instead of similar dashboard charts.
+
+## 2026-12-09
+
+### Fixed
+
+- The Google sign-in button now shows a loading spinner while sign-in is starting.
 
 ## 2026-12-08
 
@@ -94,6 +133,7 @@ time from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Fixed
 
+- Invalid first-party panel SQL now shows a clear error instead of a server failure.
 - X collection on the Content view now reads posts through TwitterAPI.io with the saved TwitterAPI.io API key, still stopping before $25 a month.
 
 ## 2026-11-26
@@ -222,6 +262,10 @@ time from the command menu (Cmd+K → "What's new") or from Settings.
 
 - Compare Design Builder signup cohorts through first design and retention
 
+### Fixed
+
+- SQL examples no longer trigger unsupported metric warnings on their own.
+
 ## 2026-11-05
 
 ### Improved
@@ -239,6 +283,12 @@ time from the command menu (Cmd+K → "What's new") or from Settings.
 
 - Usage dashboards can be filtered to production or beta traffic, new dashboards start on production, and a count shows events with no known environment.
 - The agent finds the dashboard editing action more often when you ask to add or change a chart.
+
+## 2026-11-02
+
+### Fixed
+
+- Fixed a dashboard crash when a table's column settings were saved in the wrong shape; the panel now falls back to default columns.
 
 ## 2026-10-31
 
@@ -1232,66 +1282,5 @@ time from the command menu (Cmd+K → "What's new") or from Settings.
 ### Added
 
 - New error alerts now reach you by email, and a scheduled dashboard report that gives up retrying tells its owner instead of only logging
-
-## 2026-07-30
-
-### Added
-
-- Analytics dashboards now expose native funnel, heatmap, callout, and section panels.
-- Analytics now ships reusable native v2 dashboard manifests with an admin provisioning action for real Data Program bindings.
-
-### Fixed
-
-- Delegated analytics questions now return a useful current metric without transport hints derailing the answer
-- Scheduled dashboard emails complete every panel without pooled query timeout leaks.
-
-## 2026-07-29
-
-### Improved
-
-- Chat history now closes smoothly and stays ready when you return to Ask.
-- Chat history stays visible when you return to the dashboard.
-- Custom dashboard blocks now identify one-off agent patches and can be promoted to reusable app code.
-- Dashboard chart loaders are easier to see and animate more smoothly.
-- Plan mode can now query connected analytics sources while keeping changes blocked.
-- Sidebar footers now keep Feedback, Search, and Collapse together without a separate language shortcut.
-- Signup entry pages now show the first page viewed before each tracked signup.
-
-### Fixed
-
-- Dashboard chart deletions now save in order, so removed rows stay gone after refresh.
-- Exports now appear in chat with a direct download instead of sending you to find the file elsewhere
-- Plan mode can follow agent-readable context from shared URLs, and large Custom Blocks load focused excerpts without stalling.
-- Queued chat prompts no longer resend after Analytics navigates or remounts.
-- Scheduled dashboard emails load every panel reliably without database connection stalls
-
-## 2026-07-28
-
-### Improved
-
-- Analytics dashboard loading states now use a simpler standard placeholder.
-
-### Fixed
-
-- Analytics dashboards now load first-party charts reliably instead of timing out under concurrent load.
-- Analytics pages load reliably in workspaces with many saved dashboards.
-- Dashboard loading shimmer now flows smoothly in one direction instead of reversing.
-- Native Analytics data sources no longer show duplicate MCP setup callouts; missing sources now open a focused organization OAuth flow that returns to Ask, and connected HubSpot OAuth works across native questions and dashboards.
-
-## 2026-07-27
-
-### Added
-
-- Dashboard changes can be redone with Cmd+Shift+Z or from the dashboard actions menu.
-
-### Improved
-
-- Chart tooltips stay beside the cursor when they extend beyond a chart
-- Dashboard changes can be undone with Cmd+Z or from the dashboard actions menu, while full revision history remains available for restore.
-- Dashboard loading placeholders now use softer contrast and a smoother shimmer cycle.
-
-### Fixed
-
-- Chat no longer claims a data source is disconnected when it simply hadn't checked, which could make the agent refuse its own follow-up as a prompt injection.
 
 For the full list of updates, see the [changelog folder](./changelog/).

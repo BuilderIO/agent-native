@@ -58,7 +58,7 @@ Agent-Native 應用程式預設設計為安全的。此框架提供多層自動�
 
 這留下了一個你實際上必須考慮的小表面：
 
-- **A。標記您的表以進行範圍界定。**透過 [`ownableColumns()`](#data-scoping) 新增 `owner_email`（以及用於團隊資料的 `org_id`），並透過 [access guards](#access-guards) 路由 Drizzle 讀/寫。
+- **A。標記您的表以進行範圍界定。** 透過 [`ownableColumns()`](#data-scoping) 新增 `owner_email`（以及用於團隊資料的 `org_id`），並透過 [access guards](#access-guards) 路由 Drizzle 讀/寫。
 - **B。驗證並路由外部輸入。** 為每個操作指定一個 Zod [`schema:`](#input-validation)，並透過 [SSRF guard](#ssrf) 傳送使用者/代理 URL 的任何伺服器端取得。
 
 正確設定這兩個，其餘的都是預設值。 [Production Checklist](#production-checklist) 是發貨前的一頁面確認。
@@ -142,7 +142,7 @@ import { ssrfSafeFetch } from "@agent-native/core/extensions/url-safety";
 const res = await ssrfSafeFetch(userProvidedUrl, {}, { maxRedirects: 3 });
 ```
 
-`ssrfSafeFetch` 阻止私人/內部目標，在連線時重新檢查解析的 IP（DNS 重新綁定），並重新驗證每個重新導向躍點，以便公開 URL 無法重新導向到私人網路。擴充功能 iframe 代理、`upload-image` 和設計權杖匯入器都透過它進行路由。對於僅飛行前檢查，請使用 `isBlockedExtensionUrlWithDns(url)` 和 `redirect: "manual"`。
+`ssrfSafeFetch` 阻止私人/內部目標，在連線時重新檢查解析的 IP（DNS 重新綁定），並重新驗證每個重新導向躍點，以便公開 URL 無法重新導向到私人網路。`upload-image` 和設計權杖匯入器都透過它進行路由。對於僅飛行前檢查，請使用 `isBlockedExtensionUrlWithDns(url)` 和 `redirect: "manual"`。
 
 ## 資料範圍 {#data-scoping}
 

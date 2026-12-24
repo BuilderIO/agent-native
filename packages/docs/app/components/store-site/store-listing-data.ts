@@ -1,6 +1,19 @@
+import enUS from "../../i18n/en-US";
 import type { Listing } from "./store-listing-copy";
 
 export const listings: Readonly<Record<string, Listing | undefined>> = {
+  opendesign: {
+    overview: enUS.store.listing.opendesign.overview,
+    features: Object.values(enUS.store.listing.opendesign.features),
+  },
+  pireel: {
+    overview: enUS.store.listing.pireel.overview,
+    features: Object.values(enUS.store.listing.pireel.features),
+  },
+  presenton: {
+    overview: enUS.store.listing.presenton.overview,
+    features: Object.values(enUS.store.listing.presenton.features),
+  },
   audacity: {
     alternative: "Adobe Audition",
     overview:
@@ -37,7 +50,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     features: [
       "Compose images in layers",
       "Zoom in for detail work",
-      "Use the Navigator mod to keep the whole canvas in view",
+      "Keep the whole canvas in view with the built-in Navigator",
     ],
   },
   helio: {
@@ -136,7 +149,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   mail: {
     alternative: "Superhuman",
     overview:
-      "Agent-Native Mail is an open-source alternative to Superhuman for reading conversations, replying and following up. Messages that need attention come to the front, so a busy inbox gets easier to clear.",
+      "Agent-Native Mail is a free alternative to Superhuman for reading conversations, replying and following up. Messages that need attention come to the front, so a busy inbox gets easier to clear.",
     features: [
       "Read conversations with replies kept beside their history",
       "Bring messages that need attention to the front",
@@ -148,7 +161,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   calendar: {
     alternative: "Google Calendar",
     overview:
-      "Agent-Native Calendar is an open-source alternative to Google Calendar for planning your week and sharing your availability. See how meetings fit together, then let guests pick a slot from your bookable hours.",
+      "Agent-Native Calendar is a free alternative to Google Calendar for planning your week and sharing your availability. See how meetings fit together, then let guests pick a slot from your bookable hours.",
     features: [
       "See your schedule and invitations in one place",
       "Find time that works with colleagues",
@@ -184,13 +197,12 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   "open-webui": {
     alternative: "ChatGPT",
     overview:
-      "Open WebUI is a free, open-source alternative to ChatGPT for chatting with AI models you choose. It starts with nothing connected, and your conversations, prompts and notes stay in a private database on your Mac.",
+      "Open WebUI lets you chat with a model on your Mac or connect to a provider. If you use a remote model, your messages go to that provider. Its code is public, but a group of more than 50 people in any 30-day period has to keep its name and logo unless it gets written permission or buys a license.",
     features: [
       "Chat with a model you run yourself",
       "Connect a provider you already use",
       "Keep conversations in a private local database",
       "Save prompts and notes for later",
-      "Start with no account and no data leaving your Mac",
     ],
   },
   zen: {
@@ -289,13 +301,11 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   notecraft: {
     alternative: "Microsoft OneNote",
     overview:
-      "NoteCraft is a free, open-source alternative to Microsoft OneNote for keeping written notes, sketches and reference material together. Notebooks live in ordinary folders on your device, so you decide how to organize and back them up.",
+      "NoteCraft is a free, open-source alternative to Microsoft OneNote for sketching beside your notes. Use it as a scratchpad. Save your work elsewhere before refreshing or closing the tab.",
     features: [
       "Keep notes, sketches and references on one page",
       "Place a diagram beside meeting notes",
-      "Store notebooks in ordinary folders on your device",
-      "Organize and back up notebooks your own way",
-      "Edit as long as the tab stays open",
+      "Tag a paragraph or add a to-do",
     ],
   },
   wordcraft: {
@@ -325,7 +335,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   univer: {
     alternative: "Google Sheets",
     overview:
-      "Univer Sheets is a free, open-source alternative to Google Sheets with formulas, formatting, filters, sorting and comments. Each finished edit is saved on your Mac, though Excel file import and export are not included.",
+      "Univer Sheets is a free, open-source spreadsheet with formulas, formatting, filters, sorting and comments, while charts, pivot tables, printing and live collaboration are paid add-ons. Each finished edit is saved on your Mac, though Excel file import and export are not included.",
     features: [
       "Calculate with formulas",
       "Format cells to organize your data",
@@ -349,7 +359,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   mailcraft: {
     alternative: "Microsoft Outlook",
     overview:
-      "MailCraft is a free, open-source alternative to Microsoft Outlook that brings messages, appointments, contacts and tasks into one window. It opens with a sample inbox offline, so you can explore the layout right away.",
+      "This offline demo of MailCraft lets you explore mail, appointments, contacts and tasks with sample messages. You can’t connect your Outlook inbox here.",
     features: [
       "Browse messages in a familiar folder and reading pane",
       "Keep appointments, contacts and tasks in one window",
@@ -372,7 +382,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   "code-server": {
     alternative: "Visual Studio Code",
     overview:
-      "VS Code (Open Source) uses code-server to open a local project in a private profile. Edit files, run terminal commands and review Git changes in the same window.",
+      "VS Code (OSS) opens inside Agent-Native with its own settings and extensions. Customize the open-source editor with mods, from vertical tabs to a new layout. Open a local folder, run commands and review Git changes in one window.",
     features: [
       "Browse project files in a familiar file tree",
       "Run commands in the built-in terminal",
@@ -420,13 +430,12 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   openclaw: {
     alternative: "Manus",
     overview:
-      "OpenClaw is a free, open-source alternative to Manus for chatting with AI agents. It runs on your Mac in a private folder, with channels and cron jobs kept off until you opt in.",
+      "OpenClaw is a free, open-source alternative to Manus for chatting with AI agents. It runs on your Mac in a private folder, with messaging channels and scheduled jobs disabled.",
     features: [
       "Chat with agents in the Control UI",
       "Inspect tool runs as agents work",
       "Manage local sessions on your Mac",
       "Keep your data in a private folder",
-      "Turn on channels and cron jobs when ready",
     ],
   },
   t3: {
@@ -500,7 +509,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   posthog: {
     alternative: "Amplitude",
     overview:
-      "PostHog is a free, open-source alternative to Amplitude for seeing how people use your product through dashboards and funnels. It connects to your own PostHog Cloud project, so you need a PostHog account.",
+      "PostHog is a free alternative to Amplitude for seeing how people use your product through dashboards and funnels. It connects to your own PostHog Cloud project, so you need a PostHog account. Most of PostHog is open source. The enterprise features in Cloud aren’t.",
     features: [
       "Review product usage on dashboards",
       "Analyze funnels step by step",
@@ -719,9 +728,9 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     ],
   },
   texturecraft: {
-    alternative: "Substance Painter",
+    alternative: "Substance 3D Painter",
     overview:
-      "TextureCraft is a free, open-source alternative to Substance Painter for painting directly on 3D models. Make game props, characters and sets look real, from a polished edge to a scuffed panel.",
+      "TextureCraft is a free, open-source alternative to Substance 3D Painter for painting directly on 3D models. Make game props, characters and sets look real, from a polished edge to a scuffed panel.",
     features: [
       "Paint directly on the surface of a 3D model",
       "Texture game props, characters and digital sets",
@@ -730,9 +739,9 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     ],
   },
   materialcraft: {
-    alternative: "Substance Designer",
+    alternative: "Substance 3D Designer",
     overview:
-      "MaterialCraft is a free, open-source alternative to Substance Designer for making digital materials such as wood, stone, fabric and metal. Change the recipe to get new variations without repainting the texture.",
+      "MaterialCraft is a free, open-source alternative to Substance 3D Designer for making digital materials such as wood, stone, fabric and metal. Change the recipe to get new variations without repainting the texture.",
     features: [
       "Build wood, stone, fabric and metal materials",
       "Connect patterns and effects into a surface",
@@ -742,9 +751,9 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     ],
   },
   solidcraft: {
-    alternative: "SolidWorks",
+    alternative: "SOLIDWORKS",
     overview:
-      "SolidCraft is a free, open-source alternative to SolidWorks for designing mechanical parts and objects you plan to build. The model remembers its design steps, so changing a dimension updates every feature that depends on it.",
+      "SolidCraft is a free, open-source alternative to SOLIDWORKS for designing mechanical parts and objects you plan to build. The model remembers its design steps, so changing a dimension updates every feature that depends on it.",
     features: [
       "Start from a measured drawing and make it a solid",
       "Refine the shape of mechanical parts",
@@ -754,6 +763,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     ],
   },
   fontcraft: {
+    alternative: "Typeface",
     overview:
       "FontCraft helps you manage the fonts you choose for brands, publications and digital products. Bring your font folders into one visual library and compare how families set the same words.",
     features: [
@@ -800,9 +810,9 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   soundcraft: {
     alternative: "Adobe Audition",
     overview:
-      "SoundCraft is a free, open-source alternative to Adobe Audition for recording and editing multitrack audio. Each voice and instrument stays on its own track, so you can revise one part without recording the rest again.",
+      "SoundCraft is a free, open-source alternative to Adobe Audition for mixing multitrack audio. Record your voice in another app, then import the take and balance it against the music on a separate track.",
     features: [
-      "Record a performance onto multiple tracks",
+      "Automate track volume as the mix plays",
       "Arrange recordings alongside software instruments",
       "Mix everything into a finished track",
       "Revise one part without re-recording the rest",

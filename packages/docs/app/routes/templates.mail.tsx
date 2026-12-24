@@ -27,7 +27,7 @@ export const meta = () =>
       {
         name: "description",
         content:
-          "Search Gmail, summarize threads, draft replies, and organize your inbox with your AI agent. Mail is a free and open-source email client for multiple Gmail accounts.",
+          "The Agent-Native Mail template is free and open source. Search several Gmail accounts, summarize threads, and draft replies with your AI agent.",
       },
       {
         property: "og:title",
@@ -36,7 +36,7 @@ export const meta = () =>
       {
         property: "og:description",
         content:
-          "Search Gmail, summarize threads, draft replies, and organize your inbox with your AI agent. Mail is a free and open-source email client for multiple Gmail accounts.",
+          "The Agent-Native Mail template is free and open source. Search several Gmail accounts, summarize threads, and draft replies with your AI agent.",
       },
       {
         name: "keywords",
@@ -165,7 +165,20 @@ export default function MailTemplate() {
               {t("templatesPage.downloadDesktopApp")}
             </Link>
           }
-          description={<p>{t("templateLanding.mail.heroDescription")}</p>}
+          description={
+            <>
+              <p>{t("templateLanding.mail.heroDescription")}</p>
+              <p>
+                {t("templatesPage.newerAppNote", { name: template.name })}{" "}
+                <a
+                  className="underline underline-offset-4"
+                  href="https://github.com/BuilderIO/agent-native/tree/main/templates/mail"
+                >
+                  {t("store.source")}
+                </a>
+              </p>
+            </>
+          }
           descriptionPlacement="below-title"
           mediaOverlapsHeader
           media={

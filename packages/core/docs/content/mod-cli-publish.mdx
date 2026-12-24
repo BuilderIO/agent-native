@@ -1,63 +1,105 @@
 ---
 title: "Create and publish mods"
-description: "The an-mod-publish skill turns a small Git diff into a source package. Review the patch locally before sharing a commit-pinned link."
+description: "The CLI can turn a Git diff into a mod, check it locally and preview what you'd share on GitHub."
 ---
 
 # Create and publish mods
 
-A source mod is a folder with three files. The `an-mod-publish` skill can prepare them for review and show you exactly where they would go before you authorize a push.
+A source mod packages a code change for others to install. You can use the [`an-mod-publish` skill](/docs/skills/) or try this example locally.
+
+<Callout tone="warning">
+  `an-mod publish` pushes a new branch to GitHub right away, without asking. In
+  a public repository, anyone can see the branch and the Git name and email on
+  its commit. Run it with `--dry-run` first.
+</Callout>
 
 ## Capture one change {#capture}
 
-Suppose you changed a menu label in Excalidraw. In the checkout with your edits, inspect the diff against the commit you started from. The [CLI](/docs/mod-cli/) includes tracked edits and excludes untracked files and the `.agent-native` directory.
+In the [catalog copy of Excalidraw](/docs/mod-cli-install/#source), start with a clean checkout. Open `packages/excalidraw/locales/en.json`. Change the `exportImage` value from `Export image...` to `Export drawing as image...` and save it. Leave the edit uncommitted.
 
 ```bash
-npx an-mod diff --base HEAD
-npx an-mod init clear-menu-label --base HEAD
+npx an-mod@latest diff --base HEAD
 ```
 
-Check that the diff contains only your intended change. The CLI writes `.agent-native/mods/clear-menu-label/` and refuses to overwrite an existing package.
+Check for just one changed line. The diff against your current commit (`HEAD`) includes staged and unstaged edits. It excludes untracked files and the top-level `.agent-native` folder.
+
+```bash
+npx an-mod@latest init clear-menu-label --base HEAD
+```
 
 ## Complete the package {#package}
 
-- **mod.json** holds the identity, version, target and intent. Keep the generated `schemaVersion: 2`, a stable lowercase `id`, the `app` slug and the full base commit. Fill in `title`, `summary`, `description` and `author`. Increase the positive integer `version` for each update.
-- **README.md** explains what changes, how to try it and what to check after removal.
-- **changes.patch** contains ordinary Git text additions and edits. Keep every path inside the target directory. Deletions, symlinks and Git metadata changes are refused.
+Keep exactly three files in `.agent-native/mods/clear-menu-label/`.
 
-For example, these fields in `mod.json` describe a change to an English menu label. Replace the file and text with the ones you actually changed.
+- **mod.json** identifies the app. Check `app` (`excalidraw`), `target.repo` (`excalidraw/excalidraw`) and `target.subdir` (`.` for the repository root).
+- **README.md** should explain how to test and undo the change.
+- **changes.patch** holds the diff. Only text additions and edits inside the target folder are allowed, up to 2 MiB.
+
+Replace these fields in `mod.json`. Use your public author name. Keep the other generated fields, including `schemaVersion` 2 and `version` 1.
 
 ```json
 {
-  "target": { "repo": "excalidraw/excalidraw", "subdir": "." },
+  "title": "Clear menu label",
+  "summary": "Clarifies the image export command.",
+  "description": "The English menu says Export drawing as image.",
+  "author": "Example Author",
   "metadata": {
-    "intent": "Clarify the menu item for exporting an image",
+    "intent": "Clarify the image export command",
     "checks": [
       {
         "file": "packages/excalidraw/locales/en.json",
-        "includes": "Export image"
+        "includes": "Export drawing as image..."
       }
     ]
   }
 }
 ```
 
-Checks look for literal text. If you have no file checks, keep `metadata.checks` as an empty array. Validate the folder, then test [applying and removing the mod](/docs/mod-cli-stack/) in a separate clean checkout.
+From the checkout root, validate the package.
 
 ```bash
-npx an-mod validate .agent-native/mods/clear-menu-label
+npx an-mod@latest validate .agent-native/mods/clear-menu-label
 ```
+
+`validate` checks the format. `add` checks for the literal text in `includes`. Use `"checks": []` to skip text checks.
+
+## Test the mod
+
+From the same folder, try the mod on a second copy.
+
+```bash
+npx an-mod@latest install excalidraw --dir ~/mod-test --no-setup
+npx an-mod@latest add .agent-native/mods/clear-menu-label --dir ~/mod-test --plan
+npx an-mod@latest add .agent-native/mods/clear-menu-label --dir ~/mod-test
+npx an-mod@latest open excalidraw --dir ~/mod-test --foreground
+```
+
+Open the menu in the upper left and look for **Export drawing as image...**. Stop the app with **Ctrl+C**. Remove the mod and reopen the test copy to check that **Export image...** is back.
+
+```bash
+npx an-mod@latest remove clear-menu-label --repo excalidraw --dir ~/mod-test
+npx an-mod@latest open excalidraw --dir ~/mod-test --foreground
+```
+
+Press **Ctrl+C** again before continuing.
 
 ## Share a pinned link {#share}
 
-Replace `owner/repo` with an existing GitHub repository you control. The preview shows the destination, digest and file list.
+Replace `owner/repo` with a GitHub repository you control.
 
 ```bash
-npx an-mod publish .agent-native/mods/clear-menu-label \
+npx an-mod@latest publish .agent-native/mods/clear-menu-label \
   --to owner/repo/mods/clear-menu-label --dry-run
 ```
 
-Check the repository’s visibility and read all three files for private data. When you have permission to push, repeat the command without `--dry-run`. The CLI pushes a review branch and returns a reference in the form `owner/repo/mods/clear-menu-label@commit`.
+Look for `planned` and the same `digest` (file fingerprint) as `validate`. This preview doesn't contact GitHub. Check the repository's visibility and your push access there. Review all three files for private data.
 
-A teammate can pass that reference to `npx an-mod add` with `--plan`. Merge the review branch before publishing a higher version to the same path. Store submission is a separate step.
+When you're ready to share, repeat the command without `--dry-run`. It pushes a new branch right away, without asking. In a public repository, anyone can see the branch and the Git name and email on its commit. Share the returned `url` so teammates can [inspect and install that exact commit](/docs/mod-cli-stack/#github). Publishing to GitHub doesn't submit the mod to Apps & Mods.
 
-Your mod is shareable as soon as it is on GitHub. In the meantime, anyone can install your mod right now directly from your GitHub URL with `npx an-mod add <your-github-url>`. The `publish` result includes the pinned `url` to share. See [Install any mod from a GitHub URL](/docs/mod-cli-stack/#github).
+For updates, merge the branch into the destination's default branch first. Keep the same `id` and `app`, and increase the integer `version`.
+
+## If something goes wrong
+
+- `Package already exists` Open the existing package. Running `init` again won't refresh its patch.
+- `Missing manifest text or intent` Fill in `title`, `summary`, `description`, `author` and `metadata.intent`.
+- `Supply a stable owner/repo/path destination` Include a folder after the repository name and leave off `@ref`.

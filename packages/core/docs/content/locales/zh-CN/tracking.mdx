@@ -191,7 +191,7 @@ track("checkout.completed", { total: 49.99, items: 3 });
 
 - **无身份参数。** 该事件在服务器端归因于登录用户（以及活动组织，如 `properties` 中的 `org_id`）。浏览器代码永远不会传递 `userId`。
 - **`source: "client"`** 添加到每个事件的属性中，以便您可以区分客户端发起的事件和服务器事件。
-- **一劳永逸。**它永远不会阻塞 UI，永远不会抛出并吞掉网络错误。
+- **一劳永逸。** 它永远不会阻塞 UI，永远不会抛出并吞掉网络错误。
 - **经过身份验证，仅限第一方。** 该路由需要会话和同源/CSRF 标记（由帮助程序自动设置），因此它不能用作开放分析中继。 `name` 的上限为 200 个字符，`properties` 的上限为 ~16KB；过大或格式错误的有效负载将被拒绝。
 
 这与框架的内部浏览器遥测（`trackEvent()` /自动页面浏览量 - 请参阅下面的 [Browser defaults](#browser-defaults)）不同，后者为 Agent-Native 自己的产品分析提供支持。将 `track()` 用于您的应用自己的分析事件，这些事件应到达您配置的提供商。
@@ -242,7 +242,7 @@ VITE_AGENT_NATIVE_SESSION_REPLAY_SAMPLE_RATE=1
 - URL 会使用与浏览器分析相同的 `scrubUrl()` 辅助函数进行清理。
 - 重放采集仅限 Web 端且为选择性加入（opt-in）；不会录制原生桌面屏幕。
 
-框架管理的 iframe（包括扩展和渲染后的电子邮件内容）会纳入重放采集。录制的 frame 内同样适用遮罩和屏蔽选择器。第三方跨源 iframe 会保持不可见，除非其自身文档运行兼容的 rrweb 录制器并启用跨源 iframe 录制；父页面无法绕过浏览器的源边界。
+框架管理的 iframe（包括生成的 UI和渲染后的电子邮件内容）会纳入重放采集。录制的 frame 内同样适用遮罩和屏蔽选择器。第三方跨源 iframe 会保持不可见，除非其自身文档运行兼容的 rrweb 录制器并启用跨源 iframe 录制；父页面无法绕过浏览器的源边界。
 
 录制期间，会话重放还会捕获浏览器控制台输出（`log`、`info`、`warn`、`error`、`debug`，以及 window 的 `error` / `unhandledrejection`）和网络请求元数据（`fetch` 和 XHR），并将其作为带标签的 rrweb 自定义事件记录下来，以便代理和重放查看器调试用户报告的问题。启用重放后，此项捕获默认开启；可通过 `sessionReplay.console` 和 `sessionReplay.network` 选项进行调整或禁用，两者均可接受布尔值或选项对象（`{ maxEvents?: number }`，其中 `network` 还可接受 `captureErrorBodies` 和 `maxErrorBodyLength`）。请求正文和请求头永远不会被捕获；响应正文仅在 5xx（服务器错误）响应下才会被捕获，且只捕获一段有边界、经过脱敏处理的片段（`captureErrorBodies`，默认值为 `true`，长度上限为 `maxErrorBodyLength` 个字符，默认 2048）——非 5xx 响应以及网络失败（状态码 0）的响应永远不会携带正文。URL 会被清理，消息会被截断，录制器自身的上报/跟踪流量会被排除，并且每个会话的配额（1000 条控制台事件 / 2000 条网络事件）在超出时会附加截断提示。
 

@@ -1,0 +1,102 @@
+---
+title: "مهارات لوكيل البرمجة لديك"
+description: "تتيح المهارات لـ Claude Code وCodex وغيرهما من وكلاء البرمجة تجربة التعديلات في نسختك الخاصة من التطبيق."
+---
+
+# مهارات لوكيل البرمجة لديك {#skills-for-your-coding-agent}
+
+المهارة مجموعة تعليمات توضح لوكيل البرمجة كيفية تنفيذ مهمة.
+
+تنزّل مهارة `an-mod` نسخة خاصة بك من التطبيق وتضيف إليها [تعديلًا](/apps/mods/) ثم تفتحها. والتعديل تغيير في التطبيق، مثل إضافة عنصر تحكم جديد. جرّب Paste table في Excalidraw لتحويل الخلايا التي تلصقها إلى جدول قابل للتحرير.
+
+## تثبيت المهارات {#skills}
+
+اطلب من وكيلك التأكد من تثبيت [Node.js](https://nodejs.org/) بالإصدار 22.18 أو أحدث و[Git](https://git-scm.com/) مع ضبط اسمك وبريدك الإلكتروني فيه.
+
+اختر المجلد الذي ستتحدث فيه مع وكيلك. يمكنك استخدام مجلد جديد فارغ. نفّذ أحد الأوامر التالية في الطرفية من داخل المجلد أو اطلب من وكيلك تنفيذه. إذا طُلب منك تثبيت `an-mod`، فاضغط على **Enter**.
+
+**Claude Code**
+
+```bash
+npx an-mod@latest skills install --agent claude-code --yes
+```
+
+**Codex**
+
+```bash
+npx an-mod@latest skills install --agent codex --yes
+```
+
+لوكيل آخر، نفّذ `npx an-mod@latest skills install`. استخدم **Space** لاختيار الوكلاء و**Enter** للتأكيد. اختر **Project** ثم **Yes**. يمكنك تخطي **find-skills**.
+
+يضيف ذلك خمس مهارات إلى `.claude/skills/` في Claude Code أو `.agents/skills/` في Codex. يخفي Finder المجلدات التي تبدأ أسماؤها بنقطة، لذا اطلب من وكيلك التأكد من وجودها. يُنزَّل التطبيق لاحقًا.
+
+## تجربة Paste table {#try-paste-table}
+
+ابدأ محادثة جديدة في المجلد نفسه. في Claude Code، اكتب ما يلي.
+
+```text
+/an-mod excalidraw excalidraw-paste-table
+```
+
+في Codex أو أي وكيل آخر، جرّب هذا الطلب.
+
+```text
+Use the an-mod skill to run Excalidraw with excalidraw-paste-table.
+Tell me where my copy is and how to stop it.
+```
+
+يتحقق وكيلك من التغيير. إذا سألك أين يشغّل Excalidraw، فاختر نسخة جديدة. المجلد الافتراضي هو `~/.agent-native/apps/excalidraw`، حيث يشير `~` إلى مجلدك الرئيسي.
+
+يضيف الوكيل التعديل ويفتح نسختك. يؤدي ذلك إلى تشغيل شيفرة على جهازك، لذا اختر تطبيقات وتعديلات تثق بها.
+
+انسخ السطرين التاليين والصقهما على لوحة الرسم واختر **Table**. انقر نقرًا مزدوجًا على خلية ثم اضغط على **Enter** لتحريرها.
+
+```text
+Name,Team
+Lee,Blue
+```
+
+لتجربة شيء آخر، اذكر لوكيلك اسم تطبيق واطلب منه البحث عن تعديلات له. ثم استخدم `/an-mod` متبوعًا باسم التطبيق أولًا ثم التعديل كما سبق.
+
+## إعادة فتح نسختك {#open-your-copy-again}
+
+عند الانتهاء، اطلب من وكيلك إيقاف Excalidraw. لاستخدامه لاحقًا، ابدأ محادثة في المجلد نفسه وأرسل هذا الطلب.
+
+```text
+Open my copy of Excalidraw with npx an-mod@latest open excalidraw.
+Tell me the address if my browser doesn't open.
+```
+
+على جهاز Mac، يمكنك أيضًا طلب [أيقونة في Dock](/docs/mod-cli-install/#dock).
+
+## التراجع عن التغيير {#undo-the-change}
+
+تتيح مهارة `an-mod-add` إزالة التعديلات وإضافتها. يبقى التطبيق لديك.
+
+```text
+Stop my copy of Excalidraw. Use an-mod-add to remove only
+excalidraw-paste-table from it. Reopen it and check it's gone.
+```
+
+### إزالة كل شيء {#remove-everything}
+
+1. اطلب من وكيلك إيقاف Excalidraw وحذف نسختك. سيؤدي ذلك أيضًا إلى حذف التغييرات التي أجريتها على شيفرتها.
+2. احذف المجلدات `an-mod` و`an-install` و`an-mod-search` و`an-mod-add` و`an-mod-publish` من مجلد المهارات المذكور أعلاه.
+
+## مهارات أخرى {#other-skills}
+
+اطلب من وكيلك استخدام هذه المهارات بذكر أسمائها. يعرض كل رابط الأوامر التي تنفذها المهارة، ولا تحتاج إلى كتابتها بنفسك.
+
+- [`an-install`](/docs/mod-cli-install/) تجهّز نسخة قابلة للتحرير من التطبيق.
+- [`an-mod-search`](/docs/mod-cli-stack/#target) تبحث عن تعديلات لتطبيقك.
+- [`an-mod-add`](/docs/mod-cli-stack/#stack) تضيف تعديلات إلى نسخة موجودة أو تزيلها منها.
+- [`an-mod-publish`](/docs/mod-cli-publish/) تجمع تغييراتك في حزمة تعديل وتعرض وجهتها على GitHub. توجّه المهارة وكيلك إلى طلب إذنك قبل رفع أي شيء.
+
+## عند حدوث مشكلة {#if-something-goes-wrong}
+
+- `command not found: npx` ثبّت [Node.js](https://nodejs.org/) الذي يتضمن npx، ثم أعد فتح الطرفية.
+- `Multiple installs of excalidraw` اطلب من وكيلك سرد النسخ وعرض مجلداتها. حدّد له النسخة التي تريد استخدامها.
+- إذا لم يتعرّف وكيلك على المهارة، فابدأ محادثة جديدة في المجلد الذي ثبّتّها فيه.
+- إذا بدأ التطبيق ولم يظهر، فاطلب من وكيلك عنوانه المحلي وافتحه في المتصفح.
+- إذا تعذرت إضافة التعديل، فاسأل وكيلك عمّا فشل وما إذا كانت نسختك قد تغيّرت. يمكنك أيضًا [تنفيذ الأوامر بنفسك](/docs/mod-cli/).

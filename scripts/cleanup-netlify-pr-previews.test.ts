@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 
 import {
   previewPullRequestNumbers,
@@ -11,6 +13,65 @@ import {
   previewEnvironmentForSite,
 } from "./cleanup-netlify-pr-previews.ts";
 import { previewEligibleSiteNames } from "./netlify-pr-preview-targets.ts";
+
+const scriptPath = fileURLToPath(
+  new URL("./cleanup-netlify-pr-previews.ts", import.meta.url),
+);
+const fetchFixture = `globalThis.fetch = async (input, options) => {
+  const url = new URL(
+    typeof input === "string" || input instanceof URL ? input : input.url,
+  );
+
+  if (url.hostname === "api.github.com") {
+    if (url.pathname.endsWith("/pulls/1")) {
+      return new Response(JSON.stringify({ state: "closed" }));
+    }
+    return new Response("[]");
+  }
+
+  if (url.hostname === "api.netlify.com") {
+    if (options?.method === "DELETE") {
+      return new Response(process.env.NETLIFY_DELETE_BODY, { status: 405 });
+    }
+    return new Response(
+      JSON.stringify([
+        {
+          id: "deploy-1",
+          branch: "pr-1",
+          title: "GitHub Actions PR preview #1 fixture",
+        },
+      ]),
+    );
+  }
+
+  throw new Error(\`Unexpected fixture request to \${url.hostname}\`);
+};`;
+const fetchFixtureUrl = `data:text/javascript;base64,${Buffer.from(fetchFixture).toString("base64")}`;
+
+function runClosedPrSweep(deleteBody: string) {
+  return spawnSync(
+    process.execPath,
+    [
+      "--experimental-strip-types",
+      "--import",
+      fetchFixtureUrl,
+      scriptPath,
+      "--sweep-closed",
+      "--site",
+      "analytics",
+    ],
+    {
+      encoding: "utf8",
+      env: {
+        ...process.env,
+        GITHUB_REPOSITORY: "example/repo",
+        GITHUB_TOKEN: "test-token",
+        NETLIFY_AUTH_TOKEN: "test-token",
+        NETLIFY_DELETE_BODY: deleteBody,
+      },
+    },
+  );
+}
 
 test("limits PR preview cleanup to the requested eligible app", () => {
   assert.deepEqual(cleanupSiteNames("analytics"), ["analytics"]);
@@ -103,4 +164,26 @@ test("sweeps only PRs that still have a GitHub Actions preview deploy", () => {
     ]),
     [7, 12],
   );
+});
+
+test("defers an uploading deploy delete to the next scheduled sweep", () => {
+  const result = runClosedPrSweep(
+    JSON.stringify({
+      code: 405,
+      message: "Cannot delete a deploy in the uploading state",
+    }),
+  );
+
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stderr, /still uploading/i);
+});
+
+test("keeps unrelated deploy delete failures observable", () => {
+  const result = runClosedPrSweep(
+    JSON.stringify({ code: 405, message: "Delete is not permitted" }),
+  );
+
+  assert.equal(result.status, 1, result.stderr);
+  assert.match(result.stderr, /failed with 405/);
+  assert.match(result.stderr, /Delete is not permitted/);
 });

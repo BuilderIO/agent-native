@@ -58,7 +58,7 @@ description: "代理原生应用的安全模型：输入验证、SQL 注入预�
 
 这留下了一个你实际上必须考虑的小表面：
 
-- **A。标记您的表以进行范围界定。**通过 [`ownableColumns()`](#data-scoping) 添加 `owner_email`（以及用于团队数据的 `org_id`），并通过 [access guards](#access-guards) 路由 Drizzle 读/写。
+- **A。标记您的表以进行范围界定。** 通过 [`ownableColumns()`](#data-scoping) 添加 `owner_email`（以及用于团队数据的 `org_id`），并通过 [access guards](#access-guards) 路由 Drizzle 读/写。
 - **B。验证并路由外部输入。** 为每个操作指定一个 Zod [`schema:`](#input-validation)，并通过 [SSRF guard](#ssrf) 发送用户/代理 URL 的任何服务器端获取。
 
 正确设置这两个，其余的都是默认值。 [Production Checklist](#production-checklist) 是发货前的一页确认。
@@ -142,7 +142,7 @@ import { ssrfSafeFetch } from "@agent-native/core/extensions/url-safety";
 const res = await ssrfSafeFetch(userProvidedUrl, {}, { maxRedirects: 3 });
 ```
 
-`ssrfSafeFetch` 阻止私有/内部目标，在连接时重新检查解析的 IP（DNS 重新绑定），并重新验证每个重定向跃点，以便公共 URL 无法重定向到私有网络。扩展 iframe 代理、`upload-image` 和设计令牌导入器都通过它进行路由。对于仅飞行前检查，请使用 `isBlockedExtensionUrlWithDns(url)` 和 `redirect: "manual"`。
+`ssrfSafeFetch` 阻止私有/内部目标，在连接时重新检查解析的 IP（DNS 重新绑定），并重新验证每个重定向跃点，以便公共 URL 无法重定向到私有网络。`upload-image` 和设计令牌导入器都通过它进行路由。对于仅飞行前检查，请使用 `isBlockedExtensionUrlWithDns(url)` 和 `redirect: "manual"`。
 
 ## 数据范围 {#data-scoping}
 

@@ -1,8 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
+import type { Page } from "@playwright/test";
+
 import {
   LABS_QA_ORIGIN,
+  formatQaSetupFailure,
   labsQaEmailLink,
   QaSignInError,
   qaEmailLinkFailureDiagnostics,
@@ -10,6 +13,65 @@ import {
   runQaStepWithFailureDiagnostics,
   SIGN_IN_STAGES,
 } from "./qa-email-link.ts";
+import {
+  runStep,
+  signInThroughUi,
+  type QaStepRuntime,
+} from "./qa-live-steps.ts";
+
+await test("fresh sign-in leaves the current document before clearing cookies", async () => {
+  const steps: string[] = [];
+  const runtime: QaStepRuntime = {
+    target: { app: "analytics-2" },
+    appBase: "https://labs.agent-native.com/analytics-2",
+    vars: {},
+    actionReadbacks: [],
+    interpolate: <T>(value: T) => value,
+    repeatSignIn: async () => {
+      steps.push("sign in");
+    },
+    callAction: async <T>() => ({}) as T,
+    shot: async () => {},
+  };
+  const page = {
+    goto: async (url: string) => {
+      steps.push(`navigate:${url}`);
+    },
+    context: () => ({
+      clearCookies: async () => {
+        steps.push("clear cookies");
+      },
+    }),
+  } as unknown as Page;
+
+  await runStep(page, { freshSignIn: true }, runtime);
+
+  assert.deepEqual(steps, ["navigate:about:blank", "clear cookies", "sign in"]);
+});
+
+await test("password sign-in navigates directly to the sign-in route", async () => {
+  const expected = "https://labs.agent-native.com/analytics-2/sign-in";
+  let navigatedTo = "";
+  const page = {
+    goto: async (url: string) => {
+      navigatedTo = url;
+      throw new Error("stop before page interaction");
+    },
+  } as unknown as Page;
+
+  await assert.rejects(
+    signInThroughUi({
+      page,
+      appBase: "https://labs.agent-native.com/analytics-2",
+      email: "qa@example.test",
+      password: "password",
+      assertIdentity: async () => {},
+    }),
+    /stop before page interaction/,
+  );
+
+  assert.equal(navigatedTo, expected);
+});
 
 const landing = "/_agent-native/auth/email-link/landing";
 const query = "?kind=magic-link&token=fixture";
@@ -143,6 +205,22 @@ await test("redacts email addresses and URLs from failure causes", () => {
   ).cause;
   assert.equal(urlCause, "page.goto: net::ERR_ABORTED at [url]");
   assert.equal(urlCause.includes("token=secret"), false);
+});
+
+await test("reports the pre-browser setup stage and redacts request details", () => {
+  assert.equal(
+    formatQaSetupFailure("prepare the QA user", new Error("fetch failed")),
+    "QA setup failed while trying to prepare the QA user: fetch failed",
+  );
+  assert.equal(
+    formatQaSetupFailure(
+      "start the Browserbase session",
+      new Error(
+        "request failed for qa-fleet-1@example.test https://browserbase.test/v1/sessions?token=private",
+      ),
+    ),
+    "QA setup failed while trying to start the Browserbase session: request failed for [email] [url]",
+  );
 });
 
 await test("records wrapped fresh and peer sign-in errors from the timed path", async () => {

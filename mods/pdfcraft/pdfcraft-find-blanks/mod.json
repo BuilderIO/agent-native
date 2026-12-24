@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "pdfcraft-find-blanks",
+  "app": "pdfcraft",
+  "title": "Find blanks",
+  "description": "Select likely blank backs in a duplex scan so you can review and delete them together.",
+  "summary": "Select likely blank backs in a duplex scan so you can review and delete them together.",
+  "base": "1955e5635f37405e001a086eb00f06762d3296a7",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-2.webp",
+  "screenshots": ["assets/preview-2.webp", "assets/preview-1.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add Find blank pages to the Pages and thumbnail menus. Check local page renders for ink, allowing faint fold shadows and scattered scanner speckles. Select likely blanks in the existing thumbnail rail for review. Let me adjust the selection and use Delete pages to remove it in one undoable edit. Never delete automatically."
+  }
+}

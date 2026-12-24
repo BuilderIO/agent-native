@@ -3,6 +3,32 @@
 All notable user-facing changes to Agent-Native Content are documented here. Open it any
 time from the command menu (Cmd+K → "What's new").
 
+## 2026-12-23
+
+### Fixed
+
+- An agent's edit no longer fails when someone's typing in another paragraph saves at the same moment.
+- Editing a page while an agent writes to it no longer drops the agent's text or shows a false save error.
+- Viewing an uneditable suggestion no longer saves unrelated page edits.
+
+## 2026-12-22
+
+### Fixed
+
+- Document-only Generate prompts now reach the agent with their attached files.
+
+## 2026-12-19
+
+### Fixed
+
+- PDF exports wait for page images to load before opening the print dialog.
+
+## 2026-12-18
+
+### Fixed
+
+- Opening a page with a stale collection selection now gives a not-found response instead of an internal server error.
+
 ## 2026-12-15
 
 ### Added
@@ -35,6 +61,7 @@ time from the command menu (Cmd+K → "What's new").
 
 ### Fixed
 
+- Words you select in a comment stay selected, so you can copy them, and selecting them no longer opens the reply box.
 - A suggested edit inside a code block now marks just the words it changes on its card. Before, a rename across several lines struck through all the code between the renamed words, so unchanged code looked like it would be deleted.
 - An agent's suggested edit inside a code block now accepts as one change, even when it touches several lines. Before, each changed line got its own Accept, so taking only some of a rename could leave code that doesn't run.
 - Choosing how the AI responds to a comment keeps your cursor in the reply, without a stray focus ring
@@ -52,6 +79,8 @@ time from the command menu (Cmd+K → "What's new").
 
 ### Fixed
 
+- Creating a property from a Builder source now preserves concurrent source changes.
+- The Google sign-in button now shows a loading spinner while sign-in is starting.
 - The page editor no longer crashes on document-level pointer movement.
 
 ## 2026-12-08
@@ -109,6 +138,7 @@ time from the command menu (Cmd+K → "What's new").
 
 ### Fixed
 
+- Owners can ask the agent to remove a stale local-folder workspace after unlinking it, deleting its cached pages and source metadata from Content without deleting files on disk.
 - Working copies an agent opens in Agent-Native Desktop now stay on that computer, show only their own files, and close with a notice when their folder is removed.
 
 ## 2026-12-01
@@ -1287,34 +1317,5 @@ time from the command menu (Cmd+K → "What's new").
 ### Improved
 
 - Add column now opens Sources for connections and returns with new fields grouped by source.
-
-## 2026-08-03
-
-### Improved
-
-- Choose Text or a heading from one compact formatting control.
-
-## 2026-08-02
-
-### Fixed
-
-- Pages opened from a database now keep that database’s fields and loading state, even when the page also belongs to a Builder-connected database.
-
-## 2026-08-01
-
-### Added
-
-- Content can reorganize every row in an existing database as one verified, reversible operation.
-- Get an email when someone comments on, replies in, or mentions you on your document, with a new toggle in Settings
-
-### Improved
-
-- Large Builder databases now show rows immediately and finish syncing much faster.
-
-## 2026-07-31
-
-### Improved
-
-- The Agent-Native logo stays visible when the sidebar is collapsed and toggles the sidebar when clicked.
 
 For the full list of updates, see the [changelog folder](./changelog/).

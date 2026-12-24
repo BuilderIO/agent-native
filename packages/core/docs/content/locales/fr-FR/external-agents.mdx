@@ -445,7 +445,7 @@ Par défaut, chaque agent connecté voit un petit catalogue organisé (environ 2
 - **Outils multi-applications intégrés** : `list_apps`, `open_app`, `ask_app`, `create_embed_session`.
 - **`tool-search`** est toujours présent pour la découverte. Une action découverte doit encore figurer dans le catalogue du connecteur, être incluse par la politique de lectures authentifiées ou être activée par l'option explicite de catalogue complet avant que `tools/call` puisse l'exécuter.
 
-Les outils en dehors de la liste (par exemple `db-exec`, `seed-*`, la suite d'extensions, les outils de session de navigateur et les outils de radiographie contextuelle) ne sont pas annoncés et les appels vers ces outils sont rejetés avec « Outil inconnu », sauf si l'appelant a choisi d'accéder au catalogue complet. Cela permet de garder la fenêtre contextuelle de chaque agent connecté petite et de supprimer les armes à pied qui ne sont sûres que pour le développement local à locataire unique.
+Les outils hors liste, comme `db-exec`, `seed-*`, les outils de session du navigateur et ceux de Context X-Ray, ne sont pas annoncés. Les appels sont rejetés avec le message "Unknown tool". Ni le catalogue complet ni `connectorCatalog` ne les exposent. Cela limite la taille de la fenêtre de contexte de chaque agent connecté et écarte les outils qui ne sont sûrs qu’en développement local avec un seul locataire.
 
 `tool-search` fonctionne de deux manières : appelez-le **sans requête** pour obtenir le menu complet des noms d'outils et des descriptions sur une ligne (peu coûteux, sans schémas), ou avec une requête pour obtenir des correspondances classées et des résumés de paramètres. Il aide un client compact à découvrir les capacités ; utilisez `ask_app` pour tout ce qui nécessite le raisonnement plus large de l'agent de l'application ou une écriture.
 
@@ -479,7 +479,7 @@ La politique est authentifiée, et non anonyme. L'identité MCP OAuth/connect es
 
 Les outils Core `db-schema` et `db-query` ne sont pas automatiquement exposés comme lectures externes. Ils restent disponibles pour l'agent interne de l'application via le chemin SQL habituellement délimité, mais un accès large au schéma/SQL est trop puissant pour être déduit de simples métadonnées de lecture. Si une application a besoin de requêtes externes directes, elle doit exposer une action GET propre avec des contrôles d'accès et des limites, ou une liste explicite de tables/colonnes avec des limites de lignes, d'octets, de durée et d'audit. `db-exec` et `db-patch` restent hors de la surface automatique.
 
-Il s'agit d'une exclusion stricte basée sur le nom, et non d'une simple omission de métadonnées : les outils génériques de base de données, de seed, de session de navigateur, d'extensions et de radiographie contextuelle ne sont jamais exposés automatiquement, même si une modification future annote accidentellement l'un d'eux avec l'ensemble complet des indicateurs de lecture authentifiée — ils nécessitent toujours une entrée explicite dans `connectorCatalog`.
+L’exclusion repose strictement sur le nom. Les outils génériques de base de données, de données initiales, de session du navigateur et de Context X-Ray ne sont jamais exposés automatiquement, même si on leur attribue un jour par erreur tous les indicateurs de lecture authentifiée. Ajouter leur nom à `connectorCatalog` ne les expose pas non plus.
 
 Une application qui fournit `resolveExecutionContext` remplace explicitement cette chaîne d'identité par défaut. Son résolveur doit refuser indépendamment les appelants non vérifiés, les invités, les membres externes et les espaces de travail non liés avant de renvoyer un principal.
 
@@ -571,7 +571,7 @@ Les agents externes reçoivent les vrais outils de création/mise à jour de l'a
 
 `embedApp()` démarre à partir de la cible `link` de l'action, crée une session d'intégration de courte durée et lance cette route d'application signée. Le Web Claude utilise un chemin de transplantation à image unique ; ChatGPT obtient une iframe de route contrôlée avec l'hôte `window.openai` API. Tous les chemins affichent l'itinéraire normal React. Les itinéraires directement hydratés appellent `ui/update-model-context`, `ui/message`, `ui/open-link` et `ui/request-display-mode` via le pont hôte ; le chemin ChatGPT relaie les mêmes requêtes sur le postMessage `agentNative.mcpHost.*`. `embedApp({ height })` est par défaut `560px` et se fixe sur `320-900px`.
 
-Voir [MCP Apps](/docs/mcp-apps) pour plus de détails sur le pont : transplantation ou cadre contrôlé, modes d'intégration, tables `ui/*` et postMessage, règles `embedStartUrl`, CSP, intégration d'extension `srcDoc`, serrage de hauteur et client de pont hôte complet API.
+[MCP Apps](/docs/mcp-apps) décrit en détail le fonctionnement du pont, notamment les différences entre transplant et controlled-frame, les modes d’intégration, les tableaux `ui/*` et postMessage, `embedStartUrl`, les règles de CSP, les limites de hauteur et l’API complète du client du pont hôte.
 
 ### Verbes génériques inter-applications {#cross-app}
 

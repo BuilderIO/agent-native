@@ -1,0 +1,109 @@
+import type { AppGuide } from "../types";
+
+// i18n-raw-literal-disable-file: Guide copy is published in English only.
+export const superProductivity: AppGuide = {
+  id: "super-productivity",
+  name: "Super Productivity",
+  path: "/apps/reviews/super-productivity/",
+  title: "Super Productivity review: does Todoist know how long your day is?",
+  description:
+    "Super Productivity suits people who overfill their days or track their time. Keep Todoist if you add most tasks from your phone or share lists.",
+  edition:
+    "Super Productivity · Mac, Windows, Linux, iPhone, iPad, Android and web",
+  choice: "A free, open-source to‑do list with a timer",
+  reason:
+    "Super Productivity suits people who overfill their days. **Give each task a time estimate and the planner adds them up.**",
+  slides: [],
+  verdict: {
+    intro:
+      "Super Productivity plans your day in hours as well as tasks. You guess how long each job will take, time it as you work and see whether the plan fits. It’s free, but it asks more of you than Todoist does.",
+    good: [
+      "**You can compare your estimate with the time you spent.** Super Productivity’s guide explains how to track time on a task. That helps if you bill by the hour.",
+      "**You can see if the work will fit.** The planner adds up the time you estimate for each day. Leave a task without an estimate and you’ll need to allow for it yourself.",
+      "**Nothing costs extra.** There’s no paid version, no ads and no account. You can also choose the reminder time for each task. On Todoist’s free plan, one setting decides how far ahead timed tasks remind you, and a separate reminder for one task takes Pro.",
+      "**There’s an importer made for Todoist.** The guide says it brings projects, tasks, labels and due dates, and most repeating tasks written in English keep repeating. Sections, reminders and finished tasks stay behind. Check a project or two before you cancel Todoist.",
+    ],
+    bad: [
+      "**The Agent-Native version keeps tasks on one computer.** To see the same list on your phone, get Super Productivity from its maker and set up syncing on each device.",
+      "**An iPhone reminder can arrive too late.** Super Productivity’s guide says you need to open the app on your phone before it picks up a reminder set on another device.",
+      "**It isn’t for shared projects.** The team feature is a test version that relies on a separate service. If you plan work with other people, stay with Todoist.",
+    ],
+  },
+  headline: "How does Super Productivity help you plan a day?",
+  body: "Give each task an estimate and compare the total with the time you have. **If you’ve planned nine hours of work for an eight-hour day, decide what can wait.**",
+  result:
+    "Use the timer to see how long a task takes and adjust your next estimate.",
+  snag: "The total only covers tasks you’ve estimated.",
+  comparison: "Features",
+  tradeoff:
+    "Super Productivity adds a timer, a daily plan and free reminders. Todoist syncs when you sign in and lets you assign tasks to other people.",
+  compatibility: {
+    heading: "Can you bring your Todoist tasks into Super Productivity?",
+    body: "Super Productivity’s guide says the importer connects to your account with a key you copy from Todoist’s settings. Treat that key like a password. The importer can’t read CSV files. **Projects, tasks, labels and due dates come across, and most repeating tasks written in English keep repeating.** Sections, reminders, attached files, finished tasks and labels on subtasks stay behind. Priorities come across only if you choose how. Super Productivity shows you what it found before adding anything. We haven’t moved a real account, so check a project or two before you cancel Todoist.",
+    evidence: {
+      label: "What Super Productivity imports from Todoist",
+      href: "https://super-productivity.com/docs/how-to/import-from-todoist/",
+    },
+  },
+  takeaway:
+    "**Switch to Super Productivity if you bill by the hour, overfill your days or work mostly at one computer.** Stay with Todoist if you add tasks from your phone all day, or share projects with other people.",
+  original: "todoist",
+  studies: {},
+  questions: [
+    [
+      "Is Super Productivity really free?",
+      "Yes. There’s no paid version, no ads and no account. People can donate if they like it.",
+      "Super Productivity pricing",
+      "https://super-productivity.com/pricing/",
+    ],
+    [
+      "Does Super Productivity work without the internet?",
+      "Yes. The desktop app keeps your tasks on your computer. You only need a connection to sync, or to pull in work from services such as GitHub.",
+      "Super Productivity on the desktop and in a browser",
+      "https://super-productivity.com/docs/reference/web-app-vs-desktop/",
+    ],
+    [
+      "Does Super Productivity work with Jira and GitHub?",
+      "Yes. It can bring in issues from both, and from several similar tools.",
+      "Services Super Productivity connects to",
+      "https://super-productivity.com/docs/reference/issue-integration-comparison/",
+    ],
+    [
+      "Can Super Productivity remind me about a task?",
+      "Yes, for free, and you choose when. On an iPhone, reminders you set on another device arrive only after you open the app. In Todoist, one setting covers every task for free, and a separate reminder for one task needs Pro.",
+      "Reminders in Super Productivity",
+      "https://super-productivity.com/docs/how-to/manage-scheduled-tasks/",
+    ],
+    [
+      "What’s different about the Agent-Native version of Super Productivity?",
+      "The Agent-Native version keeps tasks on the computer you install it on and can’t connect to a sync service. Use the full version if you want your phone to match.",
+      "Super Productivity in Apps & Mods",
+      "https://www.agent-native.com/apps/store/super-productivity/",
+    ],
+  ],
+  notes: {
+    "time-tracking":
+      "Todoist needs the Toggl Track browser extension and an account for this, and it works only in Todoist’s web app. Toggl says you don’t need one of its paid plans.",
+    "plan-day":
+      "Super Productivity adds up your estimates for each day. Todoist Pro lets you give tasks a length and place them on a calendar.",
+    "focus-timer":
+      "Todoist’s 2day add-on starts 25-minute focus sessions from a task and reminds you to take breaks. In Super Productivity, turn on Focus mode in the settings first.",
+    calendar:
+      "Todoist’s calendar needs Pro. In Super Productivity, turn on Schedule in the settings first.",
+    "custom-reminders":
+      "On Todoist’s free plan, every task with a time gets a reminder, and one setting decides how far ahead they all come. A separate reminder for one task needs Pro.",
+    "share-project":
+      "Todoist’s free plan takes five people in a personal project and up to 250 in each of five team projects. Super Productivity’s team feature is a test version that needs a separate service.",
+    phone: "",
+    widget: "Super Productivity’s iPhone widget arrived in December 2026.",
+    offline: "",
+    repeating: "",
+    import:
+      "Todoist opens CSV files and Microsoft To Do lists. Super Productivity’s guide describes how to import from Todoist.",
+  },
+  method: [
+    [
+      "Our description of Super Productivity comes from its guides. We haven’t moved a real Todoist account.",
+    ],
+  ],
+};

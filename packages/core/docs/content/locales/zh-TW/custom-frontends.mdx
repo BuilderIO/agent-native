@@ -1,0 +1,53 @@
+---
+title: "使用自訂前端"
+description: "在桌面應用程式中載入你自行建置的 Agent-Native 介面，隨時都能切回內建介面。"
+---
+
+# 使用自訂前端 {#use-a-custom-frontend}
+
+前端是你在 Agent-Native 桌面應用程式中看到的部分，包括各個畫面和聊天介面。透過 **Use Custom Frontend…** 設定，你可以讓應用程式載入從程式碼建置的其他版本，取代內建版本。現有的連線和設定會保留，代理也會繼續執行。
+
+大多數人用不到這項設定。如果想修改「應用程式與模組」中的應用程式，請[製作模組](/docs/mods#make-your-own-mod)。
+
+<Callout tone="warning">
+
+**只使用你信任的程式碼。** 自訂前端擁有與你相同的存取權，可以讀取你的對話、存取已連線的電腦並執行指令。日後對程式碼所做的所有變更也都有這些權限，包括代理所做的變更。
+
+</Callout>
+
+## 準備工作 {#what-you-need}
+
+你需要專為桌面應用程式建置的版本，可使用以下任一形式。
+
+- **建置資料夾**，內含 `index.html` 檔案。
+- **執行中的開發伺服器位址**，例如 `http://127.0.0.1:5733`，伺服器執行的是同一套前端程式碼。伺服器必須位於這台電腦、你的區域網路或 Tailscale 網路中。這裡無法使用其他網站或伺服器。
+
+Agent-Native 介面的原始碼並未公開，因此這項設定主要供已取得建置版本的人使用。請使用與應用程式版本相符的建置版本。較新或較舊的版本可能需要應用程式沒有的功能。
+
+## 載入建置版本 {#load-your-build}
+
+1. 送出或儲存正在輸入的內容。切換時視窗會重新載入。
+2. 在選單列選擇 **View → Use Custom Frontend…**。在 Windows 和 Linux 上，按 **Alt** 顯示選單。
+3. 貼上建置資料夾的完整路徑或開發伺服器位址。若要挑選資料夾，請選擇 **Browse…**。
+4. 選擇 **Trust and Use**。
+
+應用程式會在這台電腦上記住你的選擇，下次載入相同的前端。建置版本更新時，視窗會自動重新載入新版本，不會再次詢問。
+
+如果開發伺服器在另一台電腦上執行，應用程式可能會顯示 **Trust this frontend server?** 和一組指紋。請與執行伺服器的終端機所顯示的指紋比對。只有在兩者相符且你信任這個網路時才繼續。如果看到 **The frontend server identity has changed**，除非你知道變更原因，否則請選擇 **Cancel**。
+
+以 `http://` 開頭的位址可能讓同一網路上的其他人看到程式碼。在共用網路上，請使用 `https://` 或 Tailscale。
+
+## 切回內建前端 {#switch-back}
+
+選擇 **View → Restore Bundled Frontend**。這個選單屬於桌面應用程式，即使你的建置版本顯示空白視窗或畫面異常，仍可使用選單。
+
+## 遇到問題時 {#if-something-goes-wrong}
+
+- **"Enter the full path to a build folder containing index.html."** 路徑錯誤或建置尚未完成。請選擇直接包含 `index.html` 檔案的資料夾。
+- **"Enter the root URL of a running Agent-Native development server…"** 伺服器未執行，或這個位址並非此前端的開發伺服器位址。只貼上位址，例如 `http://127.0.0.1:5733`，結尾不要加上任何內容。
+- **"Custom frontend unavailable."** 資料夾或伺服器已無法使用。恢復資料夾存取權或重新啟動伺服器後選擇 **Try again**，或選擇 **Use bundled frontend** 切回內建前端。
+- **應用程式開啟時使用了內建前端。** 啟動時無法存取已儲存的建置版本。確認可以使用後，重新啟動應用程式或再次選擇 **View → Use Custom Frontend…**。
+
+## 建立自己的應用程式 {#build-your-own-app-instead}
+
+若要建立有自己介面的獨立應用程式，請參閱[快速入門](/docs/getting-started)。這部分適合開發人員。

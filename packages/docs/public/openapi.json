@@ -182,6 +182,10 @@
               "linux-deb-arm64",
               "unknown"
             ]
+          },
+          "version": {
+            "type": "string",
+            "description": "Set when the installer comes from an older release than the manifest."
           }
         }
       },

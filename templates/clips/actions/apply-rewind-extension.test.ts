@@ -224,6 +224,7 @@ const { mockDb, schema, stored, written } = vi.hoisted(() => {
   return { mockDb, schema, stored, written };
 });
 
+vi.mock("../server/lib/viewer-copy.js", () => ({ discardCopies: vi.fn() }));
 vi.mock("@agent-native/core/action", () => ({
   defineAction: (options: unknown) => options,
   fail: (message: string, options: { errorCode?: string }) => {
@@ -370,7 +371,7 @@ describe("apply-rewind-extension", () => {
     stored.changedBeforeWrite = [
       {
         editsJson: JSON.stringify({
-          trims: [{ id: "t1", startMs: 1_000, endMs: 2_000 }],
+          trims: [{ id: "t1", startMs: 1_000, endMs: 2_000, excluded: true }],
         }),
       },
     ];

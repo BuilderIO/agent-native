@@ -17,21 +17,13 @@ no cambia nada:
 export default createAgentChatPlugin({
   frameworkTools: {
     database: "read", // "write" | "read" | "off", default "read"
-    extensions: true, // default false
     sharing: false, // this app has no share surface
     review: false,
   },
 });
 ```
 
-```ts filename="server/plugins/core-routes.ts"
-export default createCoreRoutesPlugin({
-  extensionTools: true,
-});
-```
-
-`database` y `extensions` aceptan los mismos valores que aceptaban los
-antiguos flags de nivel superior:
+`database` acepta los mismos valores que la antigua opción de nivel superior:
 
 - `database: "read"`. Predeterminado. Registra solo `db-schema` y `db-query`.
   Los agentes inspeccionan datos con SQL pero deben usar actions tipadas de la
@@ -42,11 +34,6 @@ antiguos flags de nivel superior:
 - `database: "off"` o `false`. Elimina las herramientas de base de datos sin
   procesar de la superficie del agente, de modo que las actions de la
   aplicación son la única vía de acceso a los datos.
-- `extensions: true`. Habilita para la aplicación las actions de gestión de
-  extensiones del framework y la guía de prompts (`create-extension`,
-  `update-extension`, etc.). Establece también `extensionTools: true` en el
-  plugin core-routes para permitir la creación REST autenticada. Las
-  extensiones están deshabilitadas de forma predeterminada.
 
 Los grupos restantes son booleanos, todos activados de forma predeterminada:
 `sharing`, `review`, `history`, `featureFlags`, `localization`, `audit`,
@@ -74,12 +61,10 @@ Permanecen en el registro consultable y se cargan mediante `tool-search`, o de
 inmediato si la aplicación las nombra en `initialToolNames`.
 
 <Callout tone="warning">
-  Las opciones de nivel superior `databaseTools` y `extensionTools` están
-  obsoletas en favor de `frameworkTools.database` y `frameworkTools.extensions`.
-  Se siguen respetando, pero establecer un flag de nivel superior y su
-  equivalente en `frameworkTools` con valores en conflicto lanza un error al
-  iniciar el plugin en lugar de arrancar con una superficie de herramientas que
-  nadie eligió.
+  La opción de nivel superior `databaseTools` está obsoleta. Usa
+  `frameworkTools.database`. La opción anterior sigue funcionando, pero si los
+  valores se contradicen, el plugin falla al iniciarse para evitar activar
+  herramientas que nadie eligió.
 </Callout>
 
 ## Ejecución de código en producción {#production-code-execution}

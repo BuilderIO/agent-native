@@ -526,6 +526,14 @@ const messages = {
       "As visualizações, a conclusão e os detalhes do visualizador ficam visíveis para os editores deste clipe.",
   },
   sharePage: {
+    preparingCopy: "Preparando o clipe",
+    preparingCopyMessage:
+      "A reprodução começará quando o clipe estiver pronto.",
+    failedCopy: "Este clipe não está disponível no momento.",
+    failedCopyMessage: "O proprietário pode tentar novamente.",
+    preparingForViewers: "Preparando o vídeo cortado para os espectadores…",
+    failedForViewers:
+      "Não foi possível preparar o vídeo cortado para os espectadores.",
     agentReadableContext: "Contexto de clipe legível pelo agente",
     agentInstructions:
       "Abra agentContextUrl primeiro. Leia a transcrição completa em apis.transcript e busque recommendedFrames[].url (ou apis.frame.urlTemplate com atMs) como imagens. Preserve id e agent_access exatamente como fornecidos. Em qualquer erro, confira failureKind, error e nextStep no JSON. Se failureKind=access, explique que o link não dá acesso; para um clipe privado, peça ao proprietário que escolha {{shareWithAgents}} no menu Compartilhar do Clips e envie o link gerado. Se failureKind=media enquanto a transcrição funciona, explique que não foi possível recuperar a mídia armazenada e que outro link não resolverá. Se failureKind=processing, siga nextStep; isso não significa que o clipe esteja ausente ou que o link seja inválido. Se failureKind=expired, peça ao proprietário que amplie ou remova a expiração do clipe no menu Compartilhar, salve e então escolha {{shareWithAgents}} e envie o novo link.",
@@ -1367,8 +1375,6 @@ const messages = {
     pickAtLeastTwo: "Escolha pelo menos 2 gravações para unir",
     videoUrlMissing:
       "Uma ou mais gravações ainda não têm uma URL de vídeo pronta",
-    connectStorage:
-      "Use o armazenamento do Builder.io (armazenamento e IA no plano gratuito) ou armazenamento compatível com S3 antes de unir gravações.",
     created: "Gravação unida criada",
     timeout:
       "A combinação das gravações excedeu o tempo limite. Tente gravações mais curtas ou tente novamente.",
@@ -1380,6 +1386,11 @@ const messages = {
     titleLabel: "Título",
     combining:
       "Combinando com ffmpeg.wasm — {{progress}}%. Uniões grandes podem levar um minuto.",
+    redactionsPending:
+      "{{title}} tem ocultações pendentes. Aplique ou descarte antes de unir.",
+    uploading: "Enviando — {{progress}}%.",
+    combiningWithoutProgress:
+      "Combinando com ffmpeg.wasm. Uniões grandes podem levar um minuto.",
     combine: "Combinar",
   },
   inviteDialog: {
@@ -1662,6 +1673,7 @@ const messages = {
   spaceDialog: {
     deleteSpace: "Excluir espaço",
     renameSpace: "Renomear espaço",
+    nameTaken: "Já existe um espaço com esse nome nesta organização.",
     deleteTitle: 'Excluir "{{name}}"?',
     deleteDescription:
       "Isso excluirá o espaço e o removerá de todas as gravações. Esta ação não pode ser desfeita.",
@@ -2289,6 +2301,7 @@ const messages = {
     flowSavingHistory: "Salvando no histórico…",
     flowPasted: "Colado",
     flowCopied: "Copiado para a área de transferência",
+    flowAlsoOnClipboard: "Também copiado para a área de transferência",
     flowPastedHistoryFailed: "Colado, mas não salvo no histórico",
     flowCopiedHistoryFailed: "Copiado, mas não salvo no histórico",
     flowHistoryNotSaved: "O ditado não foi salvo no histórico",

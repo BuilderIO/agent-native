@@ -215,7 +215,7 @@ Use Agent-Native Analytics to generate a weekly conversion-rate bar chart and sh
 Use Agent-Native Mail to draft a short follow-up email to me, but do not send it.
 ```
 
-MCP 앱을 지원하는 호스트에서 Analytics는 실제 대시보드 및 분석 경로를 인라인으로 렌더링할 수 있고, Mail은 초안 검토를 위해 실제 작성 UI 인라인을 렌더링할 수 있습니다. MCP 앱을 렌더링하지 않는 호스트에서 동일한 도구 호출은 여전히 **메일에서 초안 열기 →** 또는 **분석에서 대시보드 열기 →**와 같은 딥 링크를 반환합니다.
+MCP 앱을 지원하는 호스트에서 Analytics는 실제 대시보드 및 분석 경로를 인라인으로 렌더링할 수 있고, Mail은 초안 검토를 위해 실제 작성 UI 인라인을 렌더링할 수 있습니다. MCP 앱을 렌더링하지 않는 호스트에서 동일한 도구 호출은 여전히 **메일에서 초안 열기 →** 또는 **분석에서 대시보드 열기 →** 와 같은 딥 링크를 반환합니다.
 
 ## 고급 설정: 현지 에이전트 {#connect}
 
@@ -430,9 +430,9 @@ MCP 서버는 호스팅된 커넥터(ChatGPT, Claude), 코드 클라이언트(Cl
 
 - **템플릿에서 선언된 앱 actions** — 안전한 앱 수준 허용 목록입니다. `create-visual-plan`, `get-visual-plan`, `share-resource`, `navigate`, `tool-search` 및 유사한 계획의 경우
 - **내장된 교차 앱 도구** — `list_apps`, `open_app`, `ask_app`, `create_embed_session`.
-- **`tool-search`**는 검색을 위해 항상 제공됩니다. 검색된 action을 `tools/call`로 실행하려면 커넥터 카탈로그, 인증된 읽기 정책 또는 명시적인 전체 카탈로그 선택에서 허용되어야 합니다.
+- **`tool-search`** 는 검색을 위해 항상 제공됩니다. 검색된 action을 `tools/call`로 실행하려면 커넥터 카탈로그, 인증된 읽기 정책 또는 명시적인 전체 카탈로그 선택에서 허용되어야 합니다.
 
-목록 외부의 도구(예: `db-exec`, `seed-*`, 확장 제품군, 브라우저 세션 도구 및 context-xray 도구)는 광고되지 않으며 호출자가 전체 카탈로그를 선택하지 않는 한 "알 수 없는 도구"와 함께 해당 호출이 거부됩니다. 이렇게 하면 연결된 각 에이전트의 컨텍스트 창을 작게 유지하고 단일 테넌트 로컬 개발에만 안전한 위험한 도구를 제거합니다.
+목록에 없는 `db-exec`, `seed-*`, 브라우저 세션 도구, Context X-Ray 도구 등은 공개되지 않으며 호출하면 “Unknown tool”로 거부됩니다. 전체 카탈로그와 `connectorCatalog` 모두 이 도구를 노출하지 않습니다. 이렇게 하면 연결된 각 에이전트의 컨텍스트를 작게 유지하고 단일 테넌트 로컬 개발에서만 안전한 도구의 오용을 막을 수 있습니다.
 
 `tool-search`는 두 가지 방식으로 작동합니다. 도구 이름의 전체 메뉴와 한 줄 설명(저렴함, 스키마 없음)은 **쿼리 없이** 호출하고, 매개변수 요약이 포함된 순위 결과는 쿼리와 함께 호출합니다. 이는 압축된 클라이언트가 기능을 찾도록 돕습니다. 앱 에이전트의 더 폭넓은 추론이나 쓰기가 필요한 작업에는 `ask_app`을 사용하세요.
 
@@ -466,7 +466,7 @@ export default createAgentChatPlugin({
 
 Core `db-schema`와 `db-query`는 자동 외부 읽기로 공개되지 않습니다. 일반적인 범위 지정 SQL 경로를 통해 앱 내부 에이전트에서는 사용할 수 있지만, 광범위한 스키마/SQL 접근은 읽기 전용 메타데이터만으로 추론하기에는 너무 강력합니다. 외부 쿼리가 필요하면 접근 검사와 제한을 갖춘 앱 소유 GET action 또는 행·바이트·시간 제한과 감사를 포함한 명시적 테이블/열 허용 목록을 제공하세요. `db-exec`와 `db-patch`는 자동 표면에 포함되지 않습니다.
 
-이는 이름 기반의 강력한 제외이며 단순한 메타데이터 누락이 아닙니다. 일반 데이터베이스, seed, 브라우저 세션, 확장, context-xray 도구는 향후 변경으로 인해 실수로 전체 인증된 읽기 플래그 집합이 지정되더라도 절대 자동으로 노출되지 않습니다 — 이러한 도구는 항상 명시적인 `connectorCatalog` 항목이 필요합니다.
+이름을 기준으로 차단하므로 범용 데이터베이스, 시드, 브라우저 세션, Context X-Ray 도구에 나중에 실수로 인증된 읽기 플래그를 모두 지정해도 자동 공개되지 않습니다. `connectorCatalog`에 이름을 추가해도 공개되지 않습니다.
 
 `resolveExecutionContext`를 제공하는 앱은 이 기본 ID 확인 절차를 명시적으로 대체합니다. 해당 resolver는 principal을 반환하기 전에 검증되지 않은 호출자, 게스트, 외부 구성원, 연결되지 않은 workspace를 독립적으로 거부해야 합니다.
 
@@ -478,11 +478,9 @@ Core `db-schema`와 `db-query`는 자동 외부 읽기로 공개되지 않습니
 
 - **토큰당** — JWT에 `catalog_scope: "full"` 클레임을 포함하는 `--full-catalog`로 발행됩니다. 후속 요청은 해당 토큰에 대한 압축 필터를 우회합니다.
 
-  ````배시
-  npx @agent-native/core@latest 연결 https://plan.agent-native.com --client codex --full-catalog
+  ```bash
+  npx @agent-native/core@latest connect https://plan.agent-native.com --client codex --full-catalog
   ```
-
-  ````
 
 - **배포당** — `AGENT_NATIVE_MCP_FULL_CATALOG=1`(서버 프로세스 환경)를 설정하여 모든 호출자에게 전체 표면을 제공합니다. 토큰별 선택 없이 전체 표면을 원하는 단일 테넌트 호스팅 인스턴스에 사용하세요.
 
@@ -560,7 +558,7 @@ ChatGPT/Claude 스타일 OAuth 앱 호스트의 경우 검색 표면은 기본�
 
 `embedApp()`는 작업의 `link` 대상에서 시작하여 단기 포함 세션을 생성하고 서명된 앱 경로를 시작합니다. Claude 웹은 단일 프레임 이식 경로를 사용합니다. ChatGPT는 `window.openai` 호스트 API를 사용하여 제어된 경로 iframe을 가져옵니다. 모든 경로는 일반 React 경로를 렌더링합니다. 직접 수화 경로는 호스트 브리지를 통해 `ui/update-model-context`, `ui/message`, `ui/open-link` 및 `ui/request-display-mode`를 호출합니다. ChatGPT 경로는 `agentNative.mcpHost.*` postMessage를 통해 동일한 요청을 전달합니다. `embedApp({ height })`는 기본적으로 `560px`로 설정되고 `320-900px`로 고정됩니다.
 
-전체 브리지 세부정보는 [MCP Apps](/docs/mcp-apps)를 참조하세요. 이식 및 제어 프레임, 임베딩 모드, `ui/*` 및 postMessage 테이블, `embedStartUrl`, CSP 규칙, 확장 `srcDoc` 임베딩, 높이 클램핑, 전체 호스트 브리지 클라이언트 API.
+전체 브리지 세부정보는 [MCP Apps](/docs/mcp-apps)를 참조하세요. 이식 및 제어 프레임, 임베딩 모드, `ui/*` 및 postMessage 테이블, `embedStartUrl`, CSP 규칙, 높이 클램핑, 전체 호스트 브리지 클라이언트 API.
 
 ### 일반 교차 앱 동사 {#cross-app}
 

@@ -1,13 +1,18 @@
 import { assertAccess } from "@agent-native/core/sharing";
-import { and, eq, inArray, isNotNull } from "drizzle-orm";
+import { and, asc, eq, inArray, isNotNull } from "drizzle-orm";
 
 import updateFile from "../../actions/update-file.js";
-import { ALREADY_BUILT_STATUSES } from "../../shared/build-status.js";
+import {
+  ALREADY_BUILT_STATUSES,
+  newestStatusByKey,
+} from "../../shared/build-status.js";
 import {
   changeKey,
   changeLanded,
   diffFrameAgainstCapture,
   reapplyChange,
+  type AnchoredChange,
+  isAnchored,
   type PendingChange,
 } from "../../shared/pending-changes.js";
 import { getDb, schema } from "../db/index.js";
@@ -45,32 +50,42 @@ export async function collectPendingChanges(
       ),
     );
   }
-  const settled = await getDb()
-    .select({ change: schema.designFusionEdits.change })
+  const history = await getDb()
+    .select({
+      change: schema.designFusionEdits.change,
+      status: schema.designFusionEdits.status,
+    })
     .from(schema.designFusionEdits)
-    .where(
-      and(
-        eq(schema.designFusionEdits.designId, designId),
-        inArray(schema.designFusionEdits.status, [...ALREADY_BUILT_STATUSES]),
-      ),
-    );
-  const sentOrMissed = new Set(
-    settled.flatMap((row) =>
-      row.change ? [changeKey(JSON.parse(row.change) as PendingChange)] : [],
+    .where(eq(schema.designFusionEdits.designId, designId))
+    .orderBy(asc(schema.designFusionEdits.sentAt));
+  const statusByKey = newestStatusByKey(
+    history.flatMap((row) =>
+      row.change
+        ? [
+            {
+              change: JSON.parse(row.change) as PendingChange,
+              status: row.status,
+            },
+          ]
+        : [],
     ),
   );
-  return changes.filter((change) => !sentOrMissed.has(changeKey(change)));
+  return changes.filter((change) => {
+    const status = statusByKey.get(changeKey(change));
+    return !ALREADY_BUILT_STATUSES.some((built) => built === status);
+  });
 }
 
 function capped(value: string, max: number): string {
   return value.length > max ? value.slice(0, max) : value;
 }
 
-export function describeChange(change: PendingChange): string {
+export function describeChange(change: AnchoredChange): string {
   const carriesMarkup =
     change.property === "add" || change.property === "remove";
   const max = carriesMarkup ? MAX_HTML_LENGTH : MAX_VALUE_LENGTH;
   return JSON.stringify({
+    nodeId: capped(change.nodeId, MAX_VALUE_LENGTH),
     file: capped(change.anchor.file, MAX_VALUE_LENGTH),
     line: change.anchor.line,
     column: change.anchor.column,
@@ -140,6 +155,7 @@ export async function buildPrompt(
         }),
         ...changes
           .filter((change) => change.frameId === frameId)
+          .filter(isAnchored)
           .map(describeChange),
         "```",
       ]

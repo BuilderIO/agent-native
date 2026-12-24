@@ -667,8 +667,32 @@ describe("createApp", { timeout: 30000 }, () => {
     expect(fs.readFileSync(gitignore, "utf-8")).toContain(".agent-native/");
   });
 
+  it("preserves an explicit build settings opt-out in a template", () => {
+    fs.writeFileSync(path.join(tmpDir, "package.json"), "{}");
+    const file = path.join(tmpDir, "agent-native.json");
+    fs.writeFileSync(
+      file,
+      JSON.stringify({ diagnostics: { failOnBuild: false } }),
+    );
+    _ensureGuardedScaffold(tmpDir);
+    expect(JSON.parse(fs.readFileSync(file, "utf8"))).toMatchObject({
+      diagnostics: { failOnBuild: false },
+      doctor: { failOnBuild: true },
+    });
+  });
+
   it("normalizes @agent-native/core for blank standalone apps", async () => {
     await createApp("my-app", { template: "blank" });
+    expect(
+      JSON.parse(
+        fs.readFileSync(
+          path.join(tmpDir, "my-app", "agent-native.json"),
+          "utf8",
+        ),
+      ),
+    ).toMatchObject({
+      diagnostics: { failOnBuild: "hosted" },
+    });
     const pkg = JSON.parse(
       fs.readFileSync(path.join(tmpDir, "my-app", "package.json"), "utf-8"),
     );

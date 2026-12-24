@@ -1,63 +1,105 @@
 ---
 title: "मॉड बनाएँ और प्रकाशित करें"
-description: "an-mod-publish स्किल छोटे Git diff को स्रोत पैकेज में बदल देता है। कमिट से पिन हुई लिंक साझा करने से पहले पैच की स्थानीय समीक्षा करें।"
+description: "CLI किसी Git डिफ़ को मॉड में बदल सकती है, उसे स्थानीय तौर पर जाँच सकती है और दिखा सकती है कि आप GitHub पर क्या साझा करेंगे।"
 ---
 
-# मॉड बनाएँ और प्रकाशित करें
+# मॉड बनाएँ और प्रकाशित करें {#create-and-publish-mods}
 
-स्रोत मॉड तीन फ़ाइलों वाला फ़ोल्डर होता है। `an-mod-publish` स्किल उन्हें समीक्षा के लिए तैयार कर सकता है और पुश को अधिकृत करने से पहले ठीक से दिखा सकता है कि वे कहाँ जाएँगे।
+सोर्स मॉड कोड में किए बदलाव को ऐसे पैकेज में रखता है जिसे दूसरे लोग इंस्टॉल कर सकें। आप [`an-mod-publish` स्किल](/docs/skills/) इस्तेमाल कर सकते हैं या यह उदाहरण स्थानीय तौर पर आज़मा सकते हैं।
 
-## एक परिवर्तन कैप्चर करें {#capture}
+<Callout tone="warning">
+  `an-mod publish` बिना पूछे तुरंत GitHub पर नई ब्रांच पुश करता है। सार्वजनिक
+  रिपॉज़िटरी में कोई भी ब्रांच और उसके कमिट में दर्ज Git नाम और ईमेल देख सकता
+  है। पहले इसे `--dry-run` के साथ चलाएँ।
+</Callout>
 
-मान लें आपने Excalidraw में मेनू लेबल बदला है। अपने संपादनों वाले चेकआउट में उस कमिट के विरुद्ध diff का निरीक्षण करें जिससे आपने शुरुआत की थी। [CLI](/docs/mod-cli/) ट्रैक किए गए संपादनों को शामिल करता है और अनट्रैक फ़ाइलों तथा `.agent-native` निर्देशिका को बाहर रखता है।
+## एक बदलाव दर्ज करें {#capture}
+
+[कैटलॉग से ली गई Excalidraw की प्रति](/docs/mod-cli-install/#source) में साफ़ चेकआउट से शुरुआत करें। `packages/excalidraw/locales/en.json` खोलें। `exportImage` का मान `Export image...` से बदलकर `Export drawing as image...` करें और फ़ाइल सहेजें। बदलाव अभी कमिट न करें।
 
 ```bash
-npx an-mod diff --base HEAD
-npx an-mod init clear-menu-label --base HEAD
+npx an-mod@latest diff --base HEAD
 ```
 
-जाँचें कि diff में केवल आपका इच्छित परिवर्तन है। CLI `.agent-native/mods/clear-menu-label/` लिखता है और मौजूदा पैकेज को अधिलेखित करने से मना करता है।
+जाँचें कि सिर्फ़ एक पंक्ति बदली है। मौजूदा कमिट (`HEAD`) से तुलना करने पर डिफ़ में स्टेज किए गए और बिना स्टेज किए गए दोनों तरह के बदलाव दिखते हैं। इसमें अनट्रैक की गई फ़ाइलें और सबसे ऊपर के स्तर का `.agent-native` फ़ोल्डर शामिल नहीं होते।
+
+```bash
+npx an-mod@latest init clear-menu-label --base HEAD
+```
 
 ## पैकेज पूरा करें {#package}
 
-- **mod.json** पहचान, संस्करण, लक्ष्य और उद्देश्य रखता है। उत्पन्न `schemaVersion: 2`, स्थिर छोटा `id`, `app` स्लग और पूरा आधार कमिट बनाए रखें। `title`, `summary`, `description` और `author` भरें। प्रत्येक अपडेट के लिए धनात्मक पूर्णांक `version` बढ़ाएँ।
-- **README.md** बताता है कि क्या बदलता है, उसे कैसे आज़माएँ और हटाने के बाद क्या जाँचें।
-- **changes.patch** में सामान्य Git टेक्स्ट जोड़ और संपादन होते हैं। प्रत्येक पथ को लक्ष्य निर्देशिका के अंदर रखें। हटाना, सिमलिंक और Git मेटाडेटा परिवर्तन अस्वीकार किए जाते हैं।
+`.agent-native/mods/clear-menu-label/` में ठीक तीन फ़ाइलें रखें।
 
-उदाहरण के लिए `mod.json` में ये फ़ील्ड अंग्रेज़ी मेनू लेबल के परिवर्तन का वर्णन करते हैं। फ़ाइल और टेक्स्ट को उनसे बदलें जिन्हें आपने वास्तव में बदला है।
+- **mod.json** से ऐप की पहचान होती है। `app` (`excalidraw`), `target.repo` (`excalidraw/excalidraw`) और `target.subdir` (रिपॉज़िटरी के रूट के लिए `.`) जाँचें।
+- **README.md** में बदलाव जाँचने और वापस लेने का तरीका बताएँ।
+- **changes.patch** में डिफ़ होता है। लक्ष्य फ़ोल्डर के अंदर सिर्फ़ टेक्स्ट जोड़ने और बदलने की अनुमति है। इसकी सीमा 2 MiB है।
+
+`mod.json` में ये फ़ील्ड बदलें। लेखक के तौर पर अपना सार्वजनिक नाम दें। अपने आप बने बाकी फ़ील्ड वैसे ही रखें, जिनमें `schemaVersion` का मान 2 और `version` का मान 1 है।
 
 ```json
 {
-  "target": { "repo": "excalidraw/excalidraw", "subdir": "." },
+  "title": "Clear menu label",
+  "summary": "Clarifies the image export command.",
+  "description": "The English menu says Export drawing as image.",
+  "author": "Example Author",
   "metadata": {
-    "intent": "Clarify the menu item for exporting an image",
+    "intent": "Clarify the image export command",
     "checks": [
       {
         "file": "packages/excalidraw/locales/en.json",
-        "includes": "Export image"
+        "includes": "Export drawing as image..."
       }
     ]
   }
 }
 ```
 
-जाँचें शाब्दिक टेक्स्ट खोजती हैं। यदि आपकी कोई फ़ाइल जाँच नहीं है तो `metadata.checks` को खाली 배열 के रूप में रखें। फ़ोल्डर को मान्य करें और फिर अलग साफ़ चेकआउट में [मॉड लगाना और हटाना](/docs/mod-cli-stack/) आज़माएँ।
+चेकआउट के रूट से पैकेज की वैधता जाँचें।
 
 ```bash
-npx an-mod validate .agent-native/mods/clear-menu-label
+npx an-mod@latest validate .agent-native/mods/clear-menu-label
 ```
 
-## पिन हुई लिंक साझा करें {#share}
+`validate` फ़ॉर्मैट जाँचता है। `add` ठीक वही टेक्स्ट खोजता है जो `includes` में है। टेक्स्ट की जाँच छोड़ने के लिए `"checks": []` इस्तेमाल करें।
 
-`owner/repo` को अपने नियंत्रण वाले मौजूदा GitHub रिपॉज़िटरी से बदलें। पूर्वावलोकन गंतव्य, डाइजेस्ट और फ़ाइल सूची दिखाता है।
+## मॉड जाँचें {#test-the-mod}
+
+उसी फ़ोल्डर से दूसरी प्रति पर मॉड आज़माएँ।
 
 ```bash
-npx an-mod publish .agent-native/mods/clear-menu-label \
+npx an-mod@latest install excalidraw --dir ~/mod-test --no-setup
+npx an-mod@latest add .agent-native/mods/clear-menu-label --dir ~/mod-test --plan
+npx an-mod@latest add .agent-native/mods/clear-menu-label --dir ~/mod-test
+npx an-mod@latest open excalidraw --dir ~/mod-test --foreground
+```
+
+ऊपर बाईं ओर मेन्यू खोलें और **Export drawing as image...** खोजें। **Ctrl+C** से ऐप रोकें। मॉड हटाएँ और जाँच के लिए इस्तेमाल की गई प्रति दोबारा खोलकर देखें कि **Export image...** वापस आ गया है।
+
+```bash
+npx an-mod@latest remove clear-menu-label --repo excalidraw --dir ~/mod-test
+npx an-mod@latest open excalidraw --dir ~/mod-test --foreground
+```
+
+आगे बढ़ने से पहले फिर से **Ctrl+C** दबाएँ।
+
+## किसी खास कमिट का लिंक साझा करें {#share}
+
+`owner/repo` की जगह ऐसी GitHub रिपॉज़िटरी दें जो आपके नियंत्रण में हो।
+
+```bash
+npx an-mod@latest publish .agent-native/mods/clear-menu-label \
   --to owner/repo/mods/clear-menu-label --dry-run
 ```
 
-रिपॉज़िटरी की दृश्यता जाँचें और निजी डेटा के लिए तीनों फ़ाइलें पढ़ें। जब आपके पास पुश की अनुमति हो तो `--dry-run` के बिना कमांड दोहराएँ। CLI समीक्षा ब्रांच पुश करता है और `owner/repo/mods/clear-menu-label@commit` रूप में संदर्भ लौटाता है।
+`planned` देखें और जाँचें कि `digest` (फ़ाइलों का फ़िंगरप्रिंट) वही है जो `validate` ने दिया था। यह पूर्वावलोकन GitHub से संपर्क नहीं करता। GitHub पर जाँचें कि रिपॉज़िटरी कौन देख सकता है और क्या आपको पुश करने की अनुमति है। तीनों फ़ाइलों में निजी डेटा की जाँच करें।
 
-साथी उस संदर्भ को `--plan` के साथ `npx an-mod add` में दे सकता है। उसी पथ पर उच्च संस्करण प्रकाशित करने से पहले समीक्षा ब्रांच मर्ज करें। स्टोर सबमिशन एक अलग चरण है।
+साझा करने के लिए तैयार होने पर कमांड को `--dry-run` के बिना दोहराएँ। यह बिना पूछे तुरंत नई ब्रांच पुश करता है। सार्वजनिक रिपॉज़िटरी में कोई भी ब्रांच और उसके कमिट में दर्ज Git नाम और ईमेल देख सकता है। नतीजे में मिला `url` साझा करें ताकि टीम के सदस्य [ठीक उसी कमिट को जाँच और इंस्टॉल कर सकें](/docs/mod-cli-stack/#github)। GitHub पर प्रकाशित करने से मॉड “ऐप्स और मॉड” में नहीं भेजा जाता।
 
-आपका mod GitHub पर आते ही साझा किया जा सकता है। इस बीच कोई भी आपका mod अभी सीधे आपके GitHub URL से `npx an-mod add <your-github-url>` के साथ इंस्टॉल कर सकता है। `publish` के नतीजे में साझा करने के लिए पिन किया हुआ `url` शामिल होता है। देखें [GitHub URL से कोई भी mod इंस्टॉल करें](/docs/mod-cli-stack/#github)।
+अपडेट के लिए पहले ब्रांच को लक्ष्य रिपॉज़िटरी की डिफ़ॉल्ट ब्रांच में मर्ज करें। `id` और `app` वही रखें और `version` में दिए पूर्णांक को बढ़ाएँ।
+
+## अगर कोई समस्या आए {#if-something-goes-wrong}
+
+- `Package already exists` मौजूदा पैकेज खोलें। `init` दोबारा चलाने से उसका पैच अपडेट नहीं होगा।
+- `Missing manifest text or intent` `title`, `summary`, `description`, `author` और `metadata.intent` भरें।
+- `Supply a stable owner/repo/path destination` रिपॉज़िटरी के नाम के बाद फ़ोल्डर दें और `@ref` छोड़ दें।

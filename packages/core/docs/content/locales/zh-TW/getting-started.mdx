@@ -1,27 +1,25 @@
 ---
 title: "開始使用"
-description: "建立一個具備聊天 UI 的代理，並從代理與 UI 呼叫相同的 action。"
+description: "在電腦上建立 Agent-Native 應用程式，再從終端機、代理和 React 頁面呼叫同一個 action。"
 ---
 
-# 開始使用
+# 開始使用 {#getting-started}
 
 <GettingStartedPaths />
 
-Agent-Native 是一個開放原始碼 TypeScript 框架，用於建置配備直覺式 UI 的自主型代理。您只要將每項能力定義一次，作為一個 [action](/docs/actions-overview)——一個由代理當作工具使用、由 UI 從程式碼呼叫的具型別函式。
+只需幾分鐘，您就能在電腦上執行一個內建聊天功能的 Web 應用程式。接下來，您會呼叫 `hello` action，撰寫一個使用它的頁面，再修改這個 action。[action](/docs/actions-overview) 是只需撰寫一次的函式，頁面和應用程式的 AI 代理都能呼叫它。
 
-本指南中，您將建立一個具備聊天 UI 的代理，並從代理和 UI 呼叫其內含的 `hello` action。
+本頁適合想自己執行指令、寫點程式碼的讀者。如果想把這兩件事都交給 AI 代理，請參閱[用 AI 代理建立應用程式](/docs/create-with-an-agent)。如果想用現成的應用程式或 mod，請參閱[什麼是 Agent-Native？](/docs/what-is-agent-native#framework-or-mod)。
 
-想讓 AI 代理替您完成設定？請參閱[用 AI 代理建立應用程式](/docs/create-with-an-agent)。
+## 事前準備 {#prerequisites}
 
-## 先決條件
+- [Node.js](https://nodejs.org) 22.22 或更新版本。執行 `node -v` 檢查版本。
+- pnpm。下方的 `corepack enable` 指令會啟用它。如果您的 Node.js 沒有 `corepack`，請改為執行 `npm install -g pnpm`，略過該指令。
+- 只有在需要應用程式的代理回答問題時，才需要 AI 模型。即使沒有模型，也能設定應用程式並完成本指南的大部分步驟。
 
-- [Node.js](https://nodejs.org) 22.22 或更新版本
-- [pnpm](https://pnpm.io) 已安裝且可透過 `PATH` 執行
-- 設定期間可選；執行代理時需要：Builder.io、Anthropic/OpenAI 金鑰或本機 Ollama
+## 建立應用程式 {#create-an-agent}
 
-## 建立代理
-
-在新目錄中從 Chat 範本開始：
+在空資料夾中執行下列指令。
 
 ```bash
 npx --yes @agent-native/core@latest create my-app --standalone --template chat
@@ -30,61 +28,72 @@ corepack enable
 pnpm install
 ```
 
-範本為代理提供瀏覽器 UI、驗證、持久對話、即時同步、應用程式上下文和 `actions/` 目錄。它還包含一個小型 `hello` action，您會在本指南中一直使用它。
+第一個指令執行完畢時會顯示 `Standalone app ready`。這個指令和 `pnpm install` 各自可能需要一兩分鐘。如果 Corepack 詢問是否下載 pnpm，請輸入 `Y`。
 
-CLI 會收集匿名使用資料，並在首次執行時告知你。[遙測](/docs/telemetry)頁面列出了它傳送的內容以及關閉方式。
+現在，應用程式已有登入功能、聊天記錄、資料庫和 `actions/` 資料夾。資料夾裡有一個簡單的 `hello` action。
 
-<Callout tone="info">
+命令列工具會收集匿名使用資料，並在第一次執行時告知您。若要了解傳送的內容和關閉方式，請參閱[遙測](/docs/telemetry)。
 
-如果這些指令因對等相依性錯誤而失敗，原因可能是 npx 快取中有過時的套件副本。執行 `npx clear-npx-cache` 清除快取，然後重新執行這些指令。
-
-</Callout>
-
-## 啟動開發伺服器
-
-啟動開發伺服器：
+## 啟動開發伺服器 {#start-the-development-server}
 
 ```bash
 pnpm dev
 ```
 
-瀏覽器 UI 會自動開啟。若未開啟，請使用 `pnpm dev` 顯示的本機 URL；若 8080 已被使用，連接埠號碼會遞增。
+瀏覽器會開啟應用程式。如果沒有自動開啟，請開啟終端機中 `Local:` 後方的網址，通常是 `http://localhost:8080`。讓這個終端機繼續執行，另開一個終端機執行後續指令。
 
-<Callout tone="info">
+在 **歡迎** 畫面選取 **以本機開發身分繼續**。不需要電子郵件地址或密碼。接著會開啟 **開始使用** 頁面。
 
-在歡迎畫面中，選取 **Continue as local dev**。本機開發不需要輸入電子郵件或密碼。
+![「開始使用」頁面的提示詞輸入框上方有一張「連線 AI」卡片，提供「使用 Builder.io」和「自訂金鑰」兩個選項](/screenshots/framework-get-started.webp)
 
-</Callout>
+## 從終端機執行 action {#run-from-terminal}
 
-## 連線 LLM（選用） {#connect-an-llm}
+這一步不需要 AI 模型。請在第二個終端機執行下列指令。
 
-選用：使用 **Use Builder.io** 連線，透過 **Custom keys** 新增金鑰，或在 `.env` 中設定提供者金鑰以供本機開發使用。對於自架部署，伺服器端金鑰可作為整個應用程式的備援金鑰。請參閱[LLM 提供者金鑰](/docs/environment-variables#llm-provider-keys)。
-
-## 從代理執行 action
-
-Action 是 React UI 可從程式碼呼叫、代理可作為工具使用的具型別函式。Chat 範本包含一個簡單的 `hello` action，讓您能在自行撰寫 action 前先嘗試這個模式。
-
-在 **開始使用** 頁面的輸入框中輸入：
-
-> Call the hello action for Alex.
-
-代理會透過描述和輸入 schema 找到 `hello`，將 `Alex` 作為 `name` 輸入傳入，並回覆：
-
-```text
-Hello, Alex!
+```bash
+cd my-app
+pnpm action hello --name=Alex
 ```
 
-## 檢視 action
+輸出如下。
 
-在本機 `my-app` 目錄中，用程式碼編輯器開啟 `actions/hello.ts`：
+```text
+{ message: 'Hello, Alex!' }
+```
+
+## 連線至 AI 模型（選用） {#connect-an-llm}
+
+連線至模型後才能使用提示詞輸入框。請選擇下列其中一種方式。
+
+- 在 **連線 AI** 卡片上選取 **使用 Builder.io**，然後登入 Builder。
+- 選取 **自訂金鑰**，再選取 **在設定中新增金鑰**，貼上模型供應商提供的金鑰。
+- 在 `my-app` 中建立 `.env` 檔案，寫入金鑰，然後停止並重新啟動 `pnpm dev`。
+
+  ```bash filename=".env"
+  ANTHROPIC_API_KEY=your-key
+  ```
+
+`OPENAI_API_KEY`、`OPENROUTER_API_KEY`、`GOOGLE_GENERATIVE_AI_API_KEY` 的用法相同。Git 會忽略 `.env`。如果應用程式已部署，請參閱 [LLM 供應商金鑰](/docs/environment-variables#llm-provider-keys)。
+
+## 透過代理執行 action {#run-the-action-from-the-agent}
+
+連線至模型後，在提示詞輸入框中輸入以下內容。
+
+> 請為 Alex 呼叫 hello action。
+
+代理會根據說明選擇 `hello`，將 `Alex` 作為 `name` 傳入，再告訴您問候語 `Hello, Alex!`。回覆的實際措辭可能有所不同。若要確認代理確實執行了 action，請在對話中查看是否有呼叫 `hello` 工具的記錄。
+
+## 查看 action {#inspect-the-action}
+
+開啟 `actions/hello.ts`。
 
 ```ts filename="actions/hello.ts"
 import { defineAction } from "@agent-native/core/action";
 import { z } from "zod";
 
-// One action powers every app surface: UI, agent, HTTP, MCP, A2A, and CLI.
 export default defineAction({
   description: "Return a friendly greeting.",
+  mcpTool: true,
   schema: z.object({
     name: z.string().default("world").describe("Name to greet"),
   }),
@@ -95,19 +104,17 @@ export default defineAction({
 });
 ```
 
-目前請聚焦於四個部分：
-
 - `description` 告訴代理何時使用這個 action。
-- `schema` 驗證輸入，並向代理提供具型別的工具定義。
-- `http` 透過 `GET` 公開這個唯讀 action，讓 `useActionQuery` 可從 React 呼叫它。
-- `run` 包含由代理與 UI 共用的應用程式邏輯。
+- `schema` 檢查輸入，並告訴代理要傳送什麼。
+- `http` 讓應用程式透過 `GET` 要求呼叫 action。`useActionQuery()` 就是這麼做的。
+- `run` 負責實際處理工作，無論是誰呼叫它。
+- `mcpTool` 也會將 action 提供給連線至應用程式的[外部 AI 工具](/docs/actions-other-surfaces#mcp)。
 
-完整 API 請閱讀[定義 actions](/docs/actions-defining)。
+各選項的說明請參閱[定義 action](/docs/actions-defining)。
 
-## 從 React 呼叫 action
+## 從 React 呼叫 action {#call-the-action-from-react}
 
-範本包含 `actions/hello.ts`，但沒有對應頁面。建立
-`app/routes/hello.tsx`：
+建立 `app/routes/hello.tsx` 檔案。
 
 ```tsx filename="app/routes/hello.tsx"
 import { useActionQuery } from "@agent-native/core/client/hooks";
@@ -137,59 +144,69 @@ export default function HelloRoute() {
 }
 ```
 
-<Callout tone="info">
+在應用程式的本機網址末尾加上 `/hello` 並開啟，例如 `http://localhost:8080/hello`。您會看到 **Hello, Alex!**，輸入其他名字時問候語會隨之改變。如果找不到頁面，請停止並重新啟動 `pnpm dev`。整個過程無須撰寫 API 路由。
 
-重新啟動開發伺服器，讓它探索新路由，然後開啟 `http://localhost:<port>/hello`。
+## 修改 action {#change-the-action}
 
-</Callout>
-
-輸入名稱時，`useActionQuery` 會呼叫 `hello` 並渲染結果。它會推斷 action 的輸入與結果型別，因此頁面不需要自訂 API 路由或第二份問候語實作。
-
-## 修改 action
-
-在 `actions/hello.ts` 中，修改回傳值：
+在 `actions/hello.ts` 中修改回傳結果的那一行。
 
 ```ts
 return { message: `Welcome, ${name}.` };
 ```
 
-重新整理 `/hello`，接著請代理再次呼叫 `hello`。兩者都會回傳更新的問候語，因為它們呼叫的是相同 action。
+重新載入 `/hello`。現在顯示的是 **Welcome, Alex.** 終端機指令和代理執行的是同一個 action，因此也會收到新的問候語。
 
-## 用其他方式呼叫 actions
+## 呼叫 action 的其他方式 {#call-actions-in-other-ways}
 
-您已從代理和 UI 呼叫相同的 action。這個 action 還可以從下列位置呼叫：
+- [HTTP API](/docs/http-api) 可供指令碼或其他服務呼叫。呼叫端使用工作階段 Cookie 或[權杖](/docs/http-api#mint-token)登入。
+- [命令列](/docs/actions-other-surfaces#cli)可讓您像上面那樣執行或測試 action。
+- [MCP](/docs/actions-other-surfaces#mcp) 讓外部 AI 工具使用您的 action。
+- [A2A](/docs/actions-other-surfaces#a2a) 讓其他代理把工作交給您的代理。
 
-| 從這裡呼叫                              | 用途                                           |
-| --------------------------------------- | ---------------------------------------------- |
-| [HTTP API](/docs/http-api)              | 從指令碼、後端或整合呼叫 action。              |
-| [CLI](/docs/actions-other-surfaces#cli) | 在終端機中執行或測試 action。                  |
-| [MCP](/docs/actions-other-surfaces#mcp) | 讓外部 AI 用戶端探索並以工具形式呼叫 actions。 |
-| [A2A](/docs/actions-other-surfaces#a2a) | 讓另一個代理將工作委派給您的代理。             |
+## 停止、重新啟動或移除應用程式 {#stop-or-remove}
 
-每個呼叫端都使用相同的 action 定義。您不需要為每個呼叫端建立單獨實作。這個共用 action 模型是 Agent-Native 的核心：隨著您新增能力，UI、代理與整合的行為、驗證及權限都會維持一致。
+在終端機按 `Ctrl+C` 停止應用程式。在 `my-app` 中執行 `pnpm dev` 即可重新啟動。若要移除應用程式，請刪除 `my-app` 資料夾。本機資料也存放在這個資料夾裡。
 
-## 您建立了什麼
+## 排解常見問題 {#troubleshooting}
 
-您建立了一個具備聊天 UI 的代理，從代理與 React UI 呼叫同一個 `hello` action，接著只變更一次問候語，並看見兩者更新。您之後撰寫的每個 action 都會遵循相同模式。
+**`agent-native requires Node.js 22.22.0 or newer`.** Node.js 版本太舊。請安裝較新的版本，用 `node -v` 檢查，再重新執行指令。
 
-## 下一步
+**`Directory "my-app" already exists.`** 換個名稱，或在不需要該資料夾時將它刪除。
+
+**`PGlite database directory "./data/pglite" is already owned by process`.** 本機資料庫一次只能由一個程式開啟。為同一個應用程式再次執行 `pnpm dev` 時，終端機仍會顯示網址，但頁面無法正常開啟。請回到第一個終端機，或在那裡按 `Ctrl+C` 停止執行。`pnpm dev` 執行期間，仍可使用 `pnpm action db-schema` 和 `pnpm action db-query`。
+
+**`Port 8080 was in use`.** 其他程式正在使用該連接埠。請使用終端機顯示的網址。
+
+**`Command "action" not found`.** 您目前不在應用程式資料夾中。請先執行 `cd my-app`。
+
+**無法在提示詞輸入框中輸入文字。** 請連線至 [AI 模型](#connect-an-llm)。
+
+**`The model provider rejected the saved API key.`** 金鑰有誤或已失效。請在 **設定** 中更正，或修改 `.env` 後重新啟動 `pnpm dev`。
+
+**建立時出現同儕相依性錯誤。** 可能是 npx 快取中有舊版本。請執行 `npx clear-npx-cache` 後再試一次。
+
+## 您完成了什麼 {#what-you-built}
+
+您建立了內建聊天功能的應用程式，從終端機和自己撰寫的 React 頁面呼叫同一個 action，然後只改了一處就更新了這個 action。日後撰寫的每個 action 都遵循這個模式。
+
+## 後續步驟 {#next-steps}
 
 <Cards>
 
 ### [什麼是 Agent-Native？](/docs/what-is-agent-native)
 
-了解為何 UI 與代理共用 actions、資料和上下文。
+了解框架的用途，以及何時更適合使用 mod。
 
-### [核心概念](/docs/key-concepts)
+### [關鍵概念](/docs/key-concepts)
 
-了解 actions、SQL 資料、應用程式上下文、存取權和即時同步如何配合運作。
+了解 action、資料、畫面脈絡和即時更新之間的關係。
 
-### [Actions](/docs/actions-overview)
+### [動作](/docs/actions-overview)
 
-定義讀取、寫入和核准 actions，接著從 UI、代理和外部用戶端呼叫它們。
+定義讀取、寫入和核准操作，再從任何地方呼叫。
 
 ### [部署應用程式](/docs/deploy-an-app)
 
-從本機開發移至持久性資料庫、正式環境驗證與支援的部署目標。
+改用真正的資料庫、正式環境的登入方式和主機代管服務。
 
 </Cards>

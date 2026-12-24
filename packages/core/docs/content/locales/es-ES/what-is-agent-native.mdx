@@ -1,104 +1,98 @@
 ---
 title: "¿Qué es Agent-Native?"
-description: "Qué es Agent-Native, por qué los agentes necesitan interfaces de usuario, cómo funciona su arquitectura de acciones compartidas y cuándo usarlo."
+description: "Código gratuito y de código abierto para crear aplicaciones web que las personas y los agentes de IA pueden usar y modificar juntos. Descubre qué puedes crear, a quién va dirigido y cuándo conviene usar un mod."
 ---
 
-# ¿Qué es Agent-Native?
+# ¿Qué es Agent-Native? {#what-is-agent-native}
 
-Agent-Native es un framework TypeScript de código abierto para crear agentes
-autónomos con interfaces intuitivas. Defines cada capacidad una sola vez como
-una [acción](/docs/actions-overview): una función tipada que el agente usa como
-herramienta y que la UI llama desde el código.
+Agent-Native es un framework gratuito y de código abierto para crear aplicaciones web que las personas y los agentes de IA pueden usar y modificar juntos.
 
-## Por qué crear agentes con UI
+Un **agente** es una IA que, además de responder preguntas, puede realizar tareas. En una aplicación de Agent-Native puedes hacer una tarea con unos clics o pedírsela al agente de la aplicación por chat. Ambos trabajáis con la misma información.
 
-Los agentes de programación pueden hacer que un cuadro de texto parezca
-suficiente. Pero el cuadro de texto es solo una parte de su entorno de trabajo.
-El código fuente aporta contexto, las herramientas les ofrecen formas claras de
-actuar, y los archivos, las pruebas y las vistas previas hacen visibles los
-resultados.
+## Qué puedes crear {#what-youd-make}
 
-La mayor parte del trabajo del conocimiento no cuenta con esa estructura. Ante
-un cuadro de texto vacío, las personas tienen que adivinar qué puede hacer el
-agente, qué contexto tiene y qué deberían pedirle.
+Creas tu propia aplicación web. Tú decides qué información registra y qué aspecto tienen sus pantallas. Puedes crear un sistema de seguimiento de solicitudes de soporte, una lista de reservas para un pequeño estudio o un panel privado para tu equipo.
 
-Una UI aporta lo que le falta al cuadro de texto. Hace visibles las capacidades
-del agente, incorpora el contexto y los flujos de trabajo a la experiencia, y
-permite que las personas vean y den forma al trabajo mientras se desarrolla.
+Una aplicación nueva ya incluye inicio de sesión, un chat con un agente y un lugar donde guardar la información. Tú añades el resto.
 
-Agent-Native te permite crear agentes de esta forma. La UI ofrece puntos de
-partida claros sin reducir al agente a un flujo de trabajo fijo. Como el agente
-y la UI usan las mismas capacidades, las personas pueden delegar trabajo al
-agente, inspeccionarlo o cambiarlo en la UI y pasar de uno a otro sin perder el
-progreso.
+## Un ejemplo de principio a fin {#example}
 
-## Cómo funciona Agent-Native
+Imagina que tu equipo necesita un lugar donde centralizar las solicitudes de soporte.
+
+1. **Crea la aplicación.** Pega un solo prompt en un agente de programación como Claude Code, Codex o Cursor. El agente prepara una aplicación básica en tu ordenador. Consulta [Crear una app con un agente de IA](/docs/create-with-an-agent).
+2. **Di qué necesitas.** Por ejemplo, «Añade una página de solicitudes de soporte. Cada solicitud tiene un título, un estado y un responsable. Permite que tanto los usuarios como el agente de la aplicación añadan y asignen solicitudes». Tu agente de programación escribe el código.
+3. **Pruébala.** Abre la aplicación en el navegador, añade una solicitud y asígnasela a alguien. Si algo falla, dile a tu agente de programación qué debe cambiar.
+4. **Pídeselo al agente de la aplicación.** Conecta un modelo de IA y escribe «Asigna la solicitud más reciente a Sam» en el chat de la aplicación. El agente hace lo mismo que el botón y puedes comprobar el resultado en la página.
+5. **Ponla en línea.** Hasta ahora la aplicación solo funciona en tu ordenador. Para que tus compañeros puedan iniciar sesión, [despliega la aplicación](/docs/deploy-an-app). Necesitarás una base de datos y un servicio de alojamiento.
+
+Conservas el código en una carpeta, así que puedes modificar la aplicación más adelante. El framework es gratuito. El uso de modelos de IA y el alojamiento pueden tener un coste.
+
+## ¿Framework o mod? {#framework-or-mod}
+
+- **Para usar una aplicación ya hecha**, elige una en [Apps y mods](/apps/).
+- **Para modificar una aplicación de Apps y mods**, usa un mod. Un mod cambia algo en la aplicación, por ejemplo, su aspecto, o añade un control. [Explora los mods](/apps/mods/).
+- **Para crear tu propia aplicación**, usa este framework. Tu aplicación también admite mods. Consulta [Personaliza tu propia aplicación con mods](/docs/mod-your-app).
+
+Cuatro aplicaciones de Apps y mods se basan en el framework. Son Mail, Calendar, Clips y Design. Las demás son proyectos de código abierto ya existentes que los agentes pueden modificar con mods. Clips y Design son de código abierto, así que puedes consultar su código. Las nuevas versiones de Mail y Calendar son preliminares, las alojamos nosotros y su código no es público.
+
+## A quién va dirigido {#when-should-you-use-agent-native}
+
+Agent-Native te conviene si se cumple lo siguiente.
+
+- Quieres una aplicación que se adapte a tu forma de trabajar.
+- Quieres que un agente realice tareas en ella y poder ver, corregir y aprobar lo que hace.
+- Sabes programar o te parece bien ejecutar algunos comandos mientras un agente de programación escribe el código por ti. Si prefieres no instalar nada, consulta [Crear en la nube](/docs/getting-started?tab=cloud). Builder.io aloja el espacio de trabajo.
+
+Elige otra opción en estos casos.
+
+- Solo necesitas una respuesta o un texto. Pídeselo a un chat de IA.
+- Siempre se siguen los mismos pasos. Una automatización convencional es más sencilla.
+- Te sirve una aplicación ya hecha. Busca primero en [Apps y mods](/apps/).
+- Solo necesitas cambiar algo en una aplicación existente. Usa un mod.
+
+## Por qué una aplicación necesita pantallas y un agente {#why-build-agents-with-uis}
+
+Con solo un cuadro de chat, tienes que adivinar qué puede hacer el agente y qué puede ver. Las pantallas te muestran ambas cosas. Puedes iniciar una tarea con un clic, pasársela al agente y después comprobar o modificar el resultado sin perder el hilo.
+
+## Cómo funciona {#how-agent-native-works}
 
 <Video
   src="https://cdn.builder.io/o/assets%2Fc5b47d20f6a943e485717e5895739988%2Fc88d506c160142ae9b8618616ceedcea%2Fcompressed?apiKey=c5b47d20f6a943e485717e5895739988&token=c88d506c160142ae9b8618616ceedcea&alt=media&optimized=true"
-  alt="Una comparación entre una persona que usa una aplicación directamente y el trabajo mediante un agente de IA en la misma aplicación."
+  alt="Una persona usa una aplicación directamente y luego a través de un agente de IA en esa misma aplicación."
   align="full"
   caption="Ve una introducción de cuatro minutos a la arquitectura de Agent-Native."
 />
 
-Agent-Native conecta el agente y la UI mediante tres bases compartidas:
+Las pantallas y el agente comparten tres elementos.
 
-- **[Acciones compartidas](/docs/actions-overview).** Cada capacidad se define
-  una vez. El agente la llama como herramienta y la UI la llama desde el código.
-  Ambas vías usan la misma validación, permisos e implementación.
-- **[Datos compartidos](/docs/server-database).** Las acciones leen y actualizan
-  los mismos datos, por lo que el trabajo del agente aparece en la UI y el
-  trabajo realizado en la UI queda disponible para el agente.
-- **[Estado compartido de la aplicación](/docs/context-awareness).** El estado
-  de la aplicación describe lo que ocurre en la UI, como la página actual, el
-  registro seleccionado o la vista activa. Agent-Native proporciona al agente
-  el estado relevante como contexto para que entienda en qué está trabajando la
-  persona.
+- **[Acciones](/docs/actions-overview).** Una acción es algo que la aplicación puede hacer, como asignar una solicitud. Un desarrollador o un agente de programación la escribe una sola vez. El botón y el agente la usan con las mismas comprobaciones.
+- **[Datos](/docs/server-database).** Ambos leen y modifican la misma base de datos, sin copias separadas.
+- **[Contexto de pantalla](/docs/context-awareness).** La aplicación puede indicar al agente qué página o elemento estás viendo para que entienda «asigna esta».
 
-El agente no hace clic por la UI. Trabaja mediante la misma capa de acciones que
-la UI.
+El agente usa las acciones directamente, sin hacer clic por las pantallas.
 
-Por ejemplo, una persona puede asignar un ticket de soporte desde la UI o pedirle
-al agente que lo haga. Ambas vías ejecutan la misma acción y actualizan el mismo
-ticket. La persona puede inspeccionar o cambiar el resultado en la UI y dejar
-que el agente continúe desde ahí.
-
-## ¿Cuándo deberías usar Agent-Native?
-
-Agent-Native es adecuado cuando:
-
-- el agente debe hacer trabajo real, no solo responder preguntas;
-- las personas necesitan una UI para ver qué puede hacer el agente y para
-  inspeccionar, editar, aprobar o compartir su trabajo;
-- las personas deben poder pasar entre el agente y la UI sin perder progreso ni
-  contexto.
-
-Si solo necesitas una única respuesta generada, llama a un modelo directamente.
-Si el trabajo sigue una secuencia fija y predecible, la lógica de aplicación o
-la automatización habituales son más simples. Usa Agent-Native cuando tanto el
-agente como la UI deban desempeñar un papel continuo en el mismo trabajo.
-
-## Próximos pasos
+## Siguientes pasos {#next-steps}
 
 <Cards>
 
+### [Crear una app con un agente de IA](/docs/create-with-an-agent)
+
+Pega un prompt y obtén una aplicación en funcionamiento.
+
 ### [Primeros pasos](/docs/getting-started)
 
-Crea un agente con una UI y llama a la misma acción desde el agente y la UI.
+Crea la aplicación tú mismo y escribe tu primera página.
 
 ### [Conceptos clave](/docs/key-concepts)
 
-Aprende cómo encajan las acciones, los datos SQL, el contexto de la aplicación,
-el acceso y la sincronización en tiempo real.
+Los conceptos que necesita un desarrollador, en un solo esquema.
 
-### [Superficies de agente](/docs/agent-surfaces)
+### [Interfaces del agente](/docs/agent-surfaces)
 
-Descubre cómo trabajan los agentes mediante una UI, chat, automatización u otro
-agente.
+Trabaja con agentes mediante pantallas, chat, automatizaciones u otro agente.
 
 ### [Plantillas](/docs/cloneable-saas)
 
-Empieza con un agente completo de código abierto con UI en lugar de empezar
-desde cero.
+Parte de una aplicación completa de código abierto.
 
 </Cards>

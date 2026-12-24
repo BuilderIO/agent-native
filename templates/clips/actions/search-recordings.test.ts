@@ -64,6 +64,7 @@ async function seedMatch(
   id: string,
   expiresAt: string | null,
   options: {
+    editsJson?: string;
     enableComments?: boolean;
     trashedAt?: string | null;
     password?: string | null;
@@ -76,6 +77,7 @@ async function seedMatch(
     title: source === "title" ? "Fake needle recording" : "Fake recording",
     description: "",
     kind: "video",
+    editsJson: options.editsJson ?? "{}",
     enableComments: options.enableComments ?? true,
     expiresAt,
     password: options.password ?? null,
@@ -132,6 +134,50 @@ describe("recording search with PostgreSQL queries", () => {
     vi.restoreAllMocks();
     await client.close();
   });
+  it.each([
+    ["viewer@example.test", 0],
+    ["OWNER@example.test", 1],
+  ] as const)(
+    "limits source transcript matches for trimmed recordings (%s)",
+    async (userEmail, count) => {
+      await seedMatch("transcript", "cut", null, {
+        editsJson: JSON.stringify({
+          trims: [{ startMs: 1000, endMs: 2000, excluded: true }],
+        }),
+      });
+      const result = await action.run({ query: "needle", limit: 30 }, {
+        userEmail,
+      } as never);
+      expect(result.results).toHaveLength(count);
+    },
+  );
+
+  it.each([
+    ["{", 0],
+    ['{"version":1,"trims":[],"blurs":[],"thumbnail":null}', 1],
+    [
+      '{"trims":[{"id":"split-100-100-0","startMs":100,"endMs":100,"excluded":false}]}',
+      1,
+    ],
+    ['{"trims":[{"startMs":500,"endMs":100,"excluded":false}]}', 0],
+    ['{"trims":[{"startMs":00,"endMs":10,"excluded":false}]}', 0],
+    ['{"trims":[],"thumbnail":{"kind":"frame","value":"0"}}', 0],
+    ['{"viewerCopyId":"stale"}', 0],
+    ['{"version":2}', 0],
+    ['{"trims":"unreadable"}', 0],
+    ['{"trims":[{"excluded":true}]}', 0],
+    ['{"trims":[{"startMs":500,"endMs":500,"excluded":false}]}', 1],
+  ] as const)(
+    "checks stored edits before matching a shared transcript (%s)",
+    async (editsJson, count) => {
+      await seedMatch("transcript", "stored", null, { editsJson });
+      const result = await action.run({ query: "needle", limit: 30 }, {
+        userEmail: "viewer@example.test",
+      } as never);
+      expect(result.results).toHaveLength(count);
+    },
+  );
+
   describe("password-gated transcripts", () => {
     it.each([
       {

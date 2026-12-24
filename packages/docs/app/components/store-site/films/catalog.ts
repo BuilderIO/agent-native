@@ -36,6 +36,34 @@ export const FILMS: Partial<Record<string, Loader>> = {
     import("./product-videos/agent-change/stackedit").then(
       (m) => m.CHANGE_STACKEDIT_PADDED,
     ),
+  "change-zen": () =>
+    import("./product-videos/agent-change/zen").then(
+      (m) => m.CHANGE_ZEN_PADDED,
+    ),
+  "change-photocraft": () =>
+    import("./product-videos/agent-change/photocraft").then(
+      (m) => m.CHANGE_PHOTOCRAFT_PADDED,
+    ),
+  "change-comfyui": () =>
+    import("./product-videos/agent-change/comfyui").then(
+      (m) => m.CHANGE_COMFYUI_PADDED,
+    ),
+  "change-zed": () =>
+    import("./product-videos/agent-change/zed").then(
+      (m) => m.CHANGE_ZED_PADDED,
+    ),
+  "change-ghostty": () =>
+    import("./product-videos/agent-change/ghostty").then(
+      (m) => m.CHANGE_GHOSTTY_PADDED,
+    ),
+  "change-openpencil": () =>
+    import("./product-videos/agent-change/openpencil").then(
+      (m) => m.CHANGE_OPENPENCIL_PADDED,
+    ),
+  "change-squoosh": () =>
+    import("./product-videos/agent-change/squoosh").then(
+      (m) => m.CHANGE_SQUOOSH_PADDED,
+    ),
   "mod-t3": () =>
     import("./product-videos/agent-change/mods/t3").then(
       (m) => m.MOD_T3_PADDED,
@@ -67,5 +95,33 @@ export const FILMS: Partial<Record<string, Loader>> = {
   "mod-stackedit": () =>
     import("./product-videos/agent-change/mods/stackedit").then(
       (m) => m.MOD_STACKEDIT_PADDED,
+    ),
+  "mod-zen": () =>
+    import("./product-videos/agent-change/mods/zen").then(
+      (m) => m.MOD_ZEN_PADDED,
+    ),
+  "mod-photocraft": () =>
+    import("./product-videos/agent-change/mods/photocraft").then(
+      (m) => m.MOD_PHOTOCRAFT_PADDED,
+    ),
+  "mod-comfyui": () =>
+    import("./product-videos/agent-change/mods/comfyui").then(
+      (m) => m.MOD_COMFYUI_PADDED,
+    ),
+  "mod-zed": () =>
+    import("./product-videos/agent-change/mods/zed").then(
+      (m) => m.MOD_ZED_PADDED,
+    ),
+  "mod-ghostty": () =>
+    import("./product-videos/agent-change/mods/ghostty").then(
+      (m) => m.MOD_GHOSTTY_PADDED,
+    ),
+  "mod-openpencil": () =>
+    import("./product-videos/agent-change/mods/openpencil").then(
+      (m) => m.MOD_OPENPENCIL_PADDED,
+    ),
+  "mod-squoosh": () =>
+    import("./product-videos/agent-change/mods/squoosh").then(
+      (m) => m.MOD_SQUOOSH_PADDED,
     ),
 };

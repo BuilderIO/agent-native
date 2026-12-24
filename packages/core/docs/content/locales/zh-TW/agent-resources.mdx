@@ -7,7 +7,7 @@ description: "Claude - 每個使用者的程式碼級自訂 - skills、記憶、
 
 每個 Agent-Native 應用程式都附帶**代理資源**：使代理成為您的自訂層。它包含團隊指令 (`AGENTS.md`)、共用學習內容 (`LEARNINGS.md`)、個人結構化記憶 (`memory/MEMORY.md`)、代理按需拉入的 skills、自訂子代理、計畫作業和連線的 MCP 伺服器 — 您期望從 Claude 程式碼 / Codex 設定獲得的一切。
 
-變化：**它是 PostgreSQL/PGlite 行，而不是檔案系統檔案。**每個使用者都將自己的一組代理資源儲存在資料庫中。沒有要啟動的開發盒，沒有每個使用者的容器，沒有要安裝的檔案。多租戶 SaaS 可以為每個使用者提供基本上免費的完全可自訂的代理，因為所有這些都是行——個人記憶、個人 MCP 伺服器、個人 skills、個人子代理——並且共用程式碼庫同時託管所有這些。
+變化：**它是 PostgreSQL/PGlite 行，而不是檔案系統檔案。** 每個使用者都將自己的一組代理資源儲存在資料庫中。沒有要啟動的開發盒，沒有每個使用者的容器，沒有要安裝的檔案。多租戶 SaaS 可以為每個使用者提供基本上免費的完全可自訂的代理，因為所有這些都是行——個人記憶、個人 MCP 伺服器、個人 skills、個人子代理——並且共用程式碼庫同時託管所有這些。
 
 <Diagram id="doc-block-13hq8ax" title={"Claude-Code 設定，但作為代理資源儲存在 PostgreSQL/PGlite 中"} summary={"相同的定制層——指令、技能、記憶、代理、作業、MCP——除了每個檔案都是共用多租戶資料庫中的一行。"}>
 
@@ -174,7 +174,7 @@ description: "Claude - 每個使用者的程式碼級自訂 - skills、記憶、
 1. 開啟 **資源** 分頁 → **共用** → `AGENTS.md`（使用 `+` 建立它 → **檔案** 如果缺少）。
 2. 新增一條規則，例如：
 
-   ```降價
+   ```markdown
    ## 語氣
 
    要簡潔。以答案開頭。
@@ -274,7 +274,7 @@ instructions/legal-review-policy.md
 
 資源系統還播種個人 `LEARNINGS.md` 以與舊工作區相容，但聊天預載入路徑是共用的 `LEARNINGS.md` 加上個人 `memory/MEMORY.md`。
 
-**儲存什麼。**當您糾正代理（“始終使用 X 而不是 Y”）、共用偏好（“我更喜歡簡潔的答案”）或揭示脈絡（“我的團隊將此稱為“調度層””）時，代理會捕獲該學習內容，因此不會重複錯誤或重新詢問。專案範圍內的學習內容在共用的 `LEARNINGS.md` 中；使用者特定記憶位於 `memory/` 下。 `capture-learnings` 技能說明了何時以及如何進行。
+**儲存什麼。** 當您糾正代理（“始終使用 X 而不是 Y”）、共用偏好（“我更喜歡簡潔的答案”）或揭示脈絡（“我的團隊將此稱為“調度層””）時，代理會捕獲該學習內容，因此不會重複錯誤或重新詢問。專案範圍內的學習內容在共用的 `LEARNINGS.md` 中；使用者特定記憶位於 `memory/` 下。 `capture-learnings` 技能說明了何時以及如何進行。
 
 **適合的地方。**
 
@@ -454,10 +454,10 @@ pnpm action resource-read --scope workspace --path "context/brand.md"
 pnpm action resource-effective --path "context/brand.md"
 
 # 寫一個資源
-pnpm action resource-write --path "notes/meeting.md" --content "# 會議紀錄...”
+pnpm action resource-write --path "notes/meeting.md" --content "# 會議紀錄..."
 
 # 僅在你讀取之後無人儲存時才取代資源
-pnpm action resource-write --path "notes/meeting.md" --content "# 會議紀錄...” --expected-revision "rev_…"
+pnpm action resource-write --path "notes/meeting.md" --content "# 會議紀錄..." --expected-revision "rev_…"
 
 # 刪除資源
 pnpm action resource-delete --path "notes/old.md"

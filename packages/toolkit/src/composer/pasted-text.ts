@@ -3,6 +3,8 @@ const PASTED_TEXT_MIN_LINES = 24;
 
 const PASTED_TEXT_FILENAME_PREFIX = "pasted-text-";
 
+const PASTED_TEXT_FILE = Symbol.for("agent-native.pasted-text-file");
+
 const HTML_SOURCE_SIGNAL =
   /<!doctype\s+html|<html[\s>]|<\/[a-z][a-z0-9-]*\s*>|<(?:body|head|div|span|section|main|header|footer|nav|article|aside|ul|ol|li|table|thead|tbody|tr|td|th|h[1-6]|p|a|img|button|input|textarea|select|form|label|script|style|link|meta|svg|canvas|template)\b/i;
 
@@ -80,15 +82,22 @@ function pastedAttachmentName(ext: "html" | "txt"): string {
 
 export function createPastedAttachmentFile(paste: ClipboardPaste): File {
   const { body, ext, type } = selectPasteBody(paste);
-  return new File([body], pastedAttachmentName(ext), { type });
+  const file = new File([body], pastedAttachmentName(ext), { type });
+  Object.defineProperty(file, PASTED_TEXT_FILE, { value: true });
+  return file;
 }
 
 export function createPastedTextFile(text: string): File {
   return createPastedAttachmentFile({ text });
 }
 
-export function isPastedTextAttachmentName(name: string | undefined): boolean {
-  return !!name && name.startsWith(PASTED_TEXT_FILENAME_PREFIX);
+/**
+ * Whether the composer made this file from a paste. The mark is set when the
+ * paste is captured, so an upload that happens to be named like one, or a copy
+ * of a pasted file, counts as an ordinary file.
+ */
+export function isPastedTextFile(file: unknown): boolean {
+  return file instanceof File && PASTED_TEXT_FILE in file;
 }
 
 export function unwrapAttachmentEnvelope(text: string): string {

@@ -1,0 +1,313 @@
+[
+  {
+    "name": "Agent-Native Clips",
+    "repo": "BuilderIO/agent-native",
+    "scope": "Whole Agent-Native repository, including work outside Clips."
+  },
+  {
+    "name": "AppFlowy",
+    "repo": "AppFlowy-IO/AppFlowy",
+    "scope": "Client applications. The cloud server has a separate repository."
+  },
+  {
+    "name": "ArmorPaint",
+    "repo": "armory3d/armory",
+    "scope": "Includes the Armory game engine, which shares ArmorPaint’s repository."
+  },
+  {
+    "name": "Audacity",
+    "repo": "audacity/audacity"
+  },
+  {
+    "name": "Brave",
+    "repo": "brave/brave-core",
+    "scope": "Brave browser source. Issue reports and releases live in brave-browser."
+  },
+  {
+    "name": "CADCraft",
+    "repo": "storytold/cadcraft"
+  },
+  {
+    "name": "CodeEdit",
+    "repo": "CodeEditApp/CodeEdit"
+  },
+  {
+    "name": "ComfyUI",
+    "repo": "Comfy-Org/ComfyUI",
+    "scope": "ComfyUI backend. The web interface has a separate repository."
+  },
+  {
+    "name": "Compositor",
+    "repo": "robbietilton/Compositor",
+    "scope": "The Mac image editor by Robbie Tilton."
+  },
+  {
+    "name": "Concat",
+    "repo": "jub0t/Concat"
+  },
+  {
+    "name": "DBeaver",
+    "repo": "dbeaver/dbeaver",
+    "scope": "Community Edition."
+  },
+  {
+    "name": "DeckCraft",
+    "repo": "storytold/deckcraft"
+  },
+  {
+    "name": "DesignCraft",
+    "repo": "storytold/designcraft"
+  },
+  {
+    "name": "drawDB",
+    "repo": "drawdb-io/drawdb"
+  },
+  {
+    "name": "EffectCraft",
+    "repo": "storytold/effectcraft"
+  },
+  {
+    "name": "Excalidraw",
+    "repo": "excalidraw/excalidraw",
+    "scope": "Shared repository for the web app and editor library."
+  },
+  {
+    "name": "FigCraft",
+    "repo": "storytold/figcraft"
+  },
+  {
+    "name": "FilmCraft",
+    "repo": "storytold/filmcraft"
+  },
+  {
+    "name": "FreeCAD",
+    "repo": "FreeCAD/FreeCAD"
+  },
+  {
+    "name": "GenOffice Docs",
+    "repo": "genspark-ai/genoffice",
+    "scope": "The whole GenOffice suite, not only Docs."
+  },
+  {
+    "name": "GenOffice Sheets",
+    "repo": "genspark-ai/genoffice",
+    "scope": "The whole GenOffice suite, not only Sheets."
+  },
+  {
+    "name": "Ghostty",
+    "repo": "ghostty-org/ghostty",
+    "scope": "Terminal application and terminal library."
+  },
+  {
+    "name": "Graphviz Online",
+    "repo": "dreampuf/GraphvizOnline",
+    "scope": "Browser editor, separate from the Graphviz rendering engine."
+  },
+  {
+    "name": "GridCraft",
+    "repo": "storytold/gridcraft"
+  },
+  {
+    "name": "Helio",
+    "repo": "helio-fm/helio-sequencer"
+  },
+  {
+    "name": "HyperFrames",
+    "repo": "heygen-com/hyperframes"
+  },
+  {
+    "name": "Immich",
+    "repo": "immich-app/immich",
+    "scope": "Shared repository for the server, web app and mobile apps."
+  },
+  {
+    "name": "Kdenlive",
+    "repo": "KDE/kdenlive"
+  },
+  {
+    "name": "Lapce",
+    "repo": "lapce/lapce"
+  },
+  {
+    "name": "LibreCAD",
+    "repo": "LibreCAD/LibreCAD"
+  },
+  {
+    "name": "LibreOffice Calc",
+    "repo": "LibreOffice/core",
+    "scope": "The whole LibreOffice suite, not only Calc."
+  },
+  {
+    "name": "LibreOffice Writer",
+    "repo": "LibreOffice/core",
+    "scope": "The whole LibreOffice suite, not only Writer."
+  },
+  {
+    "name": "LightCraft",
+    "repo": "storytold/lightcraft"
+  },
+  {
+    "name": "MailCraft",
+    "repo": "UCSLabs/mailcraft",
+    "scope": "These numbers cover the whole MailCraft project on GitHub, not only the browser version offered here."
+  },
+  {
+    "name": "Material Maker",
+    "repo": "RodZill4/material-maker"
+  },
+  {
+    "name": "MaterialCraft",
+    "repo": "storytold/materialcraft"
+  },
+  {
+    "name": "Memos",
+    "repo": "usememos/memos"
+  },
+  {
+    "name": "Mermaid Live Editor",
+    "repo": "mermaid-js/mermaid-live-editor",
+    "scope": "Browser editor, separate from the Mermaid library."
+  },
+  {
+    "name": "MuseScore Studio",
+    "repo": "musescore/MuseScore"
+  },
+  {
+    "name": "NoteCraft",
+    "repo": "AlienTechSoftware/notecraft",
+    "scope": "These numbers cover the whole NoteCraft project on GitHub, not only the browser version offered here."
+  },
+  {
+    "name": "Open Slide",
+    "repo": "open-slide/open-slide",
+    "scope": "Slide framework and editor for presentations."
+  },
+  {
+    "name": "Open WebUI",
+    "repo": "open-webui/open-webui"
+  },
+  {
+    "name": "OpenClaw",
+    "repo": "openclaw/openclaw",
+    "scope": "Upstream project includes capabilities disabled in the Store edition."
+  },
+  {
+    "name": "OpenCode",
+    "repo": "anomalyco/opencode",
+    "scope": "OpenCode by Anomaly. The older opencode-ai project is separate."
+  },
+  {
+    "name": "openDAW",
+    "repo": "andremichelle/openDAW"
+  },
+  {
+    "name": "OpenPencil",
+    "repo": "open-pencil/open-pencil",
+    "scope": "The Figma-compatible design editor."
+  },
+  {
+    "name": "PdfCraft",
+    "repo": "storytold/pdfcraft"
+  },
+  {
+    "name": "PhotoCraft",
+    "repo": "storytold/photocraft"
+  },
+  {
+    "name": "PostHog",
+    "repo": "PostHog/posthog",
+    "scope": "Product monorepo includes enterprise code."
+  },
+  {
+    "name": "QCAD Community",
+    "repo": "qcad/qcad"
+  },
+  {
+    "name": "RustyFiles",
+    "repo": "gelenmedya/rustyfiles"
+  },
+  {
+    "name": "Shotcut",
+    "repo": "mltframework/shotcut"
+  },
+  {
+    "name": "SolidCraft",
+    "repo": "tangency-labs/solidcraft"
+  },
+  {
+    "name": "SoundCraft",
+    "repo": "storytold/soundcraft"
+  },
+  {
+    "name": "Squoosh",
+    "repo": "GoogleChromeLabs/squoosh"
+  },
+  {
+    "name": "StackEdit",
+    "repo": "benweet/stackedit"
+  },
+  {
+    "name": "Super Productivity",
+    "repo": "super-productivity/super-productivity"
+  },
+  {
+    "name": "SVG-Edit",
+    "repo": "SVG-Edit/svgedit"
+  },
+  {
+    "name": "Syncthing",
+    "repo": "syncthing/syncthing",
+    "scope": "Core synchronization service and browser UI."
+  },
+  {
+    "name": "T3 Code",
+    "repo": "pingdotgg/t3code",
+    "scope": "Upstream T3 Code. Agent-Native Desktop is a separate product."
+  },
+  {
+    "name": "TextureCraft",
+    "repo": "storytold/texturecraft"
+  },
+  {
+    "name": "tldraw",
+    "repo": "tldraw/tldraw",
+    "scope": "Shared repository includes the tldraw.com app and SDK."
+  },
+  {
+    "name": "Univer Sheets",
+    "repo": "dream-num/univer",
+    "scope": "Shared Univer repository for Sheets, Docs and Slides. Pro plugins are separate."
+  },
+  {
+    "name": "VectorCraft",
+    "repo": "storytold/vectorcraft"
+  },
+  {
+    "name": "VS Code",
+    "repo": "microsoft/vscode",
+    "scope": "Code - OSS upstream. Microsoft adds customizations to its distribution."
+  },
+  {
+    "name": "VS Code (OSS)",
+    "repo": "coder/code-server",
+    "scope": "The Store ships code-server, a browser edition built on Code - OSS."
+  },
+  {
+    "name": "Warp",
+    "repo": "warpdotdev/warp",
+    "scope": "Terminal client only. Hosted services are separate."
+  },
+  {
+    "name": "WordCraft",
+    "repo": "storytold/wordcraft"
+  },
+  {
+    "name": "Zed",
+    "repo": "zed-industries/zed"
+  },
+  {
+    "name": "Zen",
+    "repo": "zen-browser/desktop",
+    "scope": "Zen Browser for desktop, built on Firefox."
+  }
+]

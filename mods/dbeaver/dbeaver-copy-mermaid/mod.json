@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "dbeaver-copy-mermaid",
+  "app": "dbeaver",
+  "title": "Copy Mermaid",
+  "description": "Paste an editable database relationship diagram straight into a README.",
+  "summary": "Paste an editable database relationship diagram straight into a README.",
+  "base": "039e17ab96283211c8a649da4612036f305fe51978c84e4f7bf171cc95ec7eda",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "compiled",
+  "metadata": {
+    "bundleId": "com.agentnative.dbeaver.mermaid",
+    "bundleVersion": "1.0.0",
+    "jarSha256": "a3fa443d115a877f3119f4870864247435be48c7dbda8fc47087ccdc26b98b77",
+    "dbeaverVersion": "26.3.0",
+    "compiler": "native/dbeaver-assistant/build.ts"
+  }
+}

@@ -15,20 +15,13 @@ description: "通过 frameworkTools 和 codeExecution 控制一个已部署的�
 export default createAgentChatPlugin({
   frameworkTools: {
     database: "read", // "write" | "read" | "off", default "read"
-    extensions: true, // default false
     sharing: false, // this app has no share surface
     review: false,
   },
 });
 ```
 
-```ts filename="server/plugins/core-routes.ts"
-export default createCoreRoutesPlugin({
-  extensionTools: true,
-});
-```
-
-`database` 和 `extensions` 接受和旧的顶层标志一样的值:
+`database` 接受的值与旧版顶层标志相同。
 
 - `database: "read"`。默认值。只注册 `db-schema` 和 `db-query`。
   代理用 SQL 检查数据,但必须使用类型化的应用 actions 进行写入。
@@ -37,10 +30,6 @@ export default createCoreRoutesPlugin({
   当前用户/组织,并且会阻止 schema 更改。
 - `database: "off"` 或 `false`。从代理表面移除原始数据库
   工具,这样应用的 actions 就是唯一的数据访问路径。
-- `extensions: true`。让应用选择加入框架的扩展管理
-  actions 和提示指导(`create-extension`、`update-extension` 等)。
-  还要在 core-routes 插件上设置 `extensionTools: true`,以允许
-  经过身份验证的 REST 创建。扩展默认是关闭的。
 
 其余的分组都是布尔值,默认全部开启:`sharing`、`review`、
 `history`、`featureFlags`、`localization`、`audit`、`contextXray`、
@@ -64,10 +53,8 @@ export default createCoreRoutesPlugin({
 或者当应用在 `initialToolNames` 中指定它们时立即加载。
 
 <Callout tone="warning">
-  顶层的 `databaseTools` 和 `extensionTools` 选项已被弃用,取而代之的是
-  `frameworkTools.database` 和 `frameworkTools.extensions`。它们仍然会被
-  识别,但如果把一个顶层标志和它对应的 `frameworkTools` 值设置为互相冲突
-  的值,插件会在启动时抛出错误,而不是以一个无人选择的工具表面启动。
+  顶层选项 `databaseTools` 已弃用，请改用
+  `frameworkTools.database`。旧选项仍然有效，但如果两个值冲突，插件会在启动时报错，以免启用意外的工具组合。
 </Callout>
 
 ## 生产代码执行 {#production-code-execution}

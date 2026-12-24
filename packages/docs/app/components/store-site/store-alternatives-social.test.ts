@@ -1,0 +1,250 @@
+import { expect, it, vi } from "vitest";
+
+import { cardVersion, fitText } from "../../../scripts/render-social-card";
+import { socialCards, titleOnlyGuides } from "../../../scripts/social-cards";
+import { loader, meta } from "../../routes/apps.alternatives.$slug";
+import { agentNativeSocialImageUrl } from "../../seo";
+import { canonicalPathForPath } from "../docs-seo";
+import {
+  benchmarkIndex,
+  benchmarkMethodology,
+  benchmarkMeta,
+} from "./benchmark-pages";
+import { alternatives } from "./store-alternatives-data";
+import { mods } from "./store-mods-data";
+
+const site = "https://www.agent-native.com";
+
+vi.mock("../../lib/social-card.server", async () => {
+  const { agentNativeSocialImageUrl } = await import("../../seo");
+  const { socialCards } = await import("../../../scripts/social-cards");
+  const cards = new Map(
+    Array.from(socialCards("public"), (card) => [
+      card.path,
+      card.pictures || card.kept
+        ? "https://www.agent-native.com/store-preview/social/" +
+          card.key +
+          ".jpg?v=test"
+        : agentNativeSocialImageUrl(card.title, card.subtitle),
+    ]),
+  );
+  return {
+    socialCard: (path: string) => cards.get(path),
+  };
+});
+
+it("invalidates the URL when picture bytes change and rejects unbreakable titles", () => {
+  const card = Array.from(socialCards("public")).at(0);
+  if (!card) throw new Error("Missing cards");
+  expect(cardVersion(card, [Buffer.from("first")])).not.toBe(
+    cardVersion(card, [Buffer.from("second")]),
+  );
+  expect(() => fitText("W".repeat(40), 600)).toThrow("Cannot fit");
+});
+
+it("gives every guide a picture card except the listed title-only ones", () => {
+  const cards = new Map(
+    Array.from(socialCards("public"), (card) => [card.key, card]),
+  );
+  const withoutPicture = alternatives
+    .map(({ slug }) => slug)
+    .filter((slug) => {
+      const card = cards.get(slug);
+      return !card?.pictures && !card?.kept;
+    });
+  expect(withoutPicture.sort()).toEqual([...titleOnlyGuides].sort());
+});
+
+it("capitalizes card subtitles while preserving product names", () => {
+  const lowercase = Array.from(socialCards("public"))
+    .filter(
+      ({ subtitle = "" }) =>
+        /^\p{Ll}/u.test(subtitle) && !/^(openDAW|drawDB)\b/.test(subtitle),
+    )
+    .map((card) => card.path);
+  expect(lowercase).toEqual([]);
+});
+
+it("avoids blanket open source claims on cards for restricted or mixed licenses", () => {
+  const restricted = new Set(["mail", "calendar", "open-webui", "posthog"]);
+  const keys = new Set([
+    ...Array.from(restricted).flatMap((id) => ["apps/" + id, "reviews/" + id]),
+    ...mods
+      .filter((mod) => restricted.has(mod.app))
+      .map((mod) => "mods/" + mod.id),
+    ...alternatives
+      .filter((guide) =>
+        [guide.cover, ...guide.apps].some((app) => restricted.has(app.id)),
+      )
+      .map((guide) => guide.slug),
+  ]);
+  const checked = Array.from(socialCards("public")).filter((card) =>
+    keys.has(card.key),
+  );
+  expect(checked).not.toEqual([]);
+  expect(
+    checked
+      .filter(({ subtitle }) => !subtitle || /open source/i.test(subtitle))
+      .map((card) => card.path),
+  ).toEqual([]);
+});
+
+it("shares the right large card without duplicating the root canonical or Open Graph tags", async () => {
+  const titles = new Map<string, string>();
+  const cards = new Map(
+    Array.from(socialCards("public"), (card) => [card.key, card]),
+  );
+  for (const { slug, locale } of [
+    { slug: undefined, locale: undefined },
+    ...alternatives.map(({ slug }) => ({ slug, locale: undefined })),
+    { slug: "miro", locale: "fr-fr" },
+  ]) {
+    const pathname =
+      (locale ? "/" + locale : "") +
+      "/apps/alternatives/" +
+      (slug ? slug + "/" : "");
+    const search = "?utm_source=share";
+    const params = { slug, locale };
+    const page = await loader({
+      request: new Request(site + pathname + search),
+      params,
+    });
+    if (!("items" in page)) throw new Error("Missing comparison " + pathname);
+    const head = meta({
+      loaderData: page as Parameters<typeof meta>[0]["loaderData"],
+      matches: [],
+      params,
+      location: { pathname, search, hash: "", state: null, key: "share" },
+    });
+    if (!head) throw new Error("Missing metadata for " + pathname);
+    // oracle-change: Search titles match the H1. Only the ending may differ.
+    const documentTitle = head.find((tag) => "title" in tag);
+    if (!documentTitle || !("title" in documentTitle))
+      throw new Error(pathname);
+    expect(documentTitle.title).toBeTruthy();
+    titles.set(pathname, String(documentTitle.title));
+    expect(documentTitle.title).not.toContain("Features and user feedback");
+    expect(page.title).not.toContain("and user feedback");
+    const card = cards.get(slug ?? "index");
+    if (!card) throw new Error("Missing card for " + pathname);
+    const image =
+      card.pictures || card.kept
+        ? site + "/store-preview/social/" + card.key + ".jpg?v=test"
+        : agentNativeSocialImageUrl(card.title, card.subtitle);
+    const canonical = site + canonicalPathForPath(pathname);
+    expect(canonical).toBe(site + pathname);
+    expect(head).toContainEqual({
+      tagName: "link",
+      rel: "alternate",
+      type: "text/markdown",
+      href: canonical.slice(0, -1) + ".md",
+    });
+    expect(head.some((tag) => "rel" in tag && tag.rel === "canonical")).toBe(
+      false,
+    );
+    const values = new Map<string, unknown>([
+      ["og:url", canonical],
+      ["og:site_name", "Agent-Native"],
+    ]);
+    for (const tag of head) {
+      const key =
+        "property" in tag ? tag.property : "name" in tag ? tag.name : undefined;
+      if (
+        typeof key !== "string" ||
+        !("content" in tag) ||
+        key === "og:locale:alternate"
+      )
+        continue;
+      expect(values.has(key)).toBe(false);
+      values.set(key, tag.content);
+    }
+    expect(Object.fromEntries(values)).toMatchObject({
+      "og:type": slug ? "article" : "website",
+      "og:title": page.title,
+      "og:description": page.searchDescription,
+      "og:locale": locale ? "fr_FR" : "en_US",
+      "og:image": image,
+      "og:image:secure_url": image,
+      "og:image:type": image.includes("og-image.png")
+        ? "image/png"
+        : "image/jpeg",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      // oracle-change: The new cards lead with the guide title, including the alternatives index.
+      "og:image:alt": page.title,
+      "twitter:card": "summary_large_image",
+      "twitter:image": image,
+      "twitter:image:alt": values.get("og:image:alt"),
+      "twitter:title": page.title,
+      "twitter:description": page.searchDescription,
+    });
+    expect(head).toContainEqual({
+      tagName: "link",
+      rel: "alternate",
+      hrefLang: page.locale,
+      href: canonical,
+    });
+  }
+  for (const slug of [
+    "photoshop",
+    "lightroom",
+    "illustrator",
+    "word",
+    "acrobat",
+    "excel",
+    "powerpoint",
+    "figma",
+    "capcut",
+    // oracle-change: Every English comparison now uses one title pattern.
+    "gmail",
+    "outlook",
+    "onenote",
+  ]) {
+    expect(titles.get("/apps/alternatives/" + slug + "/")).toMatch(
+      /free .+ alternative/i,
+    );
+  }
+  expect(titles.get("/fr-fr/apps/alternatives/miro/")).toMatch(
+    / \| Agent-Native$/,
+  );
+});
+
+// oracle-change: Individual studies use the comparison guide cards verified above.
+it("shares distinct cards for the benchmark index and methodology", () => {
+  const images = new Set<string>();
+  for (const page of [benchmarkIndex, benchmarkMethodology]) {
+    const app = page.path.split("/")[2];
+    const meta = benchmarkMeta(page);
+    const image =
+      site +
+      "/store-preview/social/benchmarks/" +
+      (app || "index") +
+      ".jpg?v=test";
+    const tags = meta({
+      loaderData: { card: image },
+      params: { app },
+      matches: [],
+      location: {
+        pathname: page.path,
+        search: "",
+        hash: "",
+        state: null,
+        key: "share",
+      },
+    });
+    expect(
+      tags?.filter((tag) => "property" in tag && tag.property === "og:image"),
+    ).toEqual([{ property: "og:image", content: image }]);
+    expect(tags).toEqual(
+      expect.arrayContaining([
+        { property: "og:image:type", content: "image/jpeg" },
+        { property: "og:image:alt", content: page.title },
+        { name: "twitter:image", content: image },
+        { name: "twitter:card", content: "summary_large_image" },
+      ]),
+    );
+
+    images.add(image);
+  }
+  expect(images.size).toBe(2);
+});

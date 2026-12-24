@@ -531,6 +531,14 @@ const messages = {
       "Les vues, la complétion et les détails du spectateur sont visibles pour les éditeurs de ce clip.",
   },
   sharePage: {
+    preparingCopy: "Préparation du clip",
+    preparingCopyMessage: "La lecture commencera dès que le clip sera prêt.",
+    failedCopy: "Ce clip n’est pas disponible pour le moment.",
+    failedCopyMessage: "Son propriétaire peut réessayer.",
+    preparingForViewers:
+      "Préparation de la vidéo découpée pour les spectateurs…",
+    failedForViewers:
+      "Impossible de préparer la vidéo découpée pour les spectateurs.",
     agentReadableContext: "Contexte de clip lisible par l'agent",
     agentInstructions:
       "Ouvrez d'abord agentContextUrl. Lisez la transcription complète avec apis.transcript et récupérez recommendedFrames[].url (ou apis.frame.urlTemplate avec atMs) comme images. Conservez exactement id et agent_access. En cas d'erreur, consultez failureKind, error et nextStep dans la réponse JSON. Si failureKind=access, expliquez que le lien ne donne pas accès ; pour un clip privé, demandez au propriétaire de choisir {{shareWithAgents}} dans le menu de partage Clips et d'envoyer le lien généré. Si failureKind=media alors que la transcription fonctionne, expliquez que les médias stockés n'ont pas pu être récupérés et qu'un autre lien ne résoudra pas le problème. Si failureKind=processing, suivez nextStep ; cela ne signifie pas que le clip manque ni que le lien est invalide. Si failureKind=expired, demandez au propriétaire de prolonger ou supprimer l'expiration du clip dans le menu de partage, d'enregistrer, puis de choisir {{shareWithAgents}} et d'envoyer le nouveau lien.",
@@ -1378,8 +1386,6 @@ const messages = {
     pickAtLeastTwo: "Choisissez au moins 2 enregistrements à assembler",
     videoUrlMissing:
       "Un ou plusieurs enregistrements n’ont pas encore d’URL vidéo prête",
-    connectStorage:
-      "Utilisez le stockage Builder.io (stockage et IA dans l’offre gratuite) ou un stockage compatible S3 avant d’assembler les enregistrements.",
     created: "Enregistrement assemblé créé",
     timeout:
       "L’assemblage des enregistrements a expiré. Essayez des enregistrements plus courts ou réessayez.",
@@ -1391,6 +1397,11 @@ const messages = {
     titleLabel: "Titre",
     combining:
       "Combinaison avec ffmpeg.wasm — {{progress}} %. Les grands assemblages peuvent prendre une minute.",
+    redactionsPending:
+      "{{title}} a des masquages en attente. Appliquez-les ou abandonnez-les avant d’assembler.",
+    uploading: "Téléversement — {{progress}} %.",
+    combiningWithoutProgress:
+      "Combinaison avec ffmpeg.wasm. Les grands assemblages peuvent prendre une minute.",
     combine: "Combiner",
   },
   inviteDialog: {
@@ -1674,6 +1685,7 @@ const messages = {
   spaceDialog: {
     deleteSpace: "Supprimer l’espace",
     renameSpace: "Renommer l’espace",
+    nameTaken: "Un espace portant ce nom existe déjà dans cette organisation.",
     deleteTitle: "Supprimer « {{name}} » ?",
     deleteDescription:
       "Cette action supprimera l’espace et le retirera de tous les enregistrements. Elle est irréversible.",
@@ -2315,6 +2327,7 @@ const messages = {
     flowSavingHistory: "Enregistrement dans l’historique…",
     flowPasted: "Collé",
     flowCopied: "Copié dans le presse-papiers",
+    flowAlsoOnClipboard: "Aussi copié dans le presse-papiers",
     flowPastedHistoryFailed: "Collé, mais non enregistré dans l’historique",
     flowCopiedHistoryFailed: "Copié, mais non enregistré dans l’historique",
     flowHistoryNotSaved: "La dictée n’a pas été enregistrée dans l’historique",

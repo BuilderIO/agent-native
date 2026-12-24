@@ -59,14 +59,14 @@ Dans Chat, `rootAuth: true` peut servir la connexion sur `/` avant que React Rou
 
 ### Mappage fichier → URL
 
-| Fichier                    | URL                    | Remarques                                                                          |
-| -------------------------- | ---------------------- | ---------------------------------------------------------------------------------- |
-| `_index.tsx`               | `/`                    | Route d'index                                                                      |
-| `dashboard.tsx`            | `/dashboard`           | Page simple                                                                        |
-| `extensions.$id.tsx`       | `/extensions/:id`      | S'imbrique dans le `<Outlet/>` de `extensions.tsx`. `$` est un paramètre dynamique |
-| `dashboard_.$ticketId.tsx` | `/dashboard/:ticketId` | Le `_` final évite l'imbrication sous `dashboard.tsx`, donc c'est sa propre page   |
-| `_app.tsx`                 | (pas de segment URL)   | Mise en page sans chemin. Préfixe avec `_`                                         |
-| `inbox/route.tsx`          | `/inbox`               | Forme dossier. `route.tsx` est l'index                                             |
+| Fichier                    | URL                    | Remarques                                                                        |
+| -------------------------- | ---------------------- | -------------------------------------------------------------------------------- |
+| `_index.tsx`               | `/`                    | Route d'index                                                                    |
+| `dashboard.tsx`            | `/dashboard`           | Page simple                                                                      |
+| `reports.$id.tsx`          | `/reports/:id`         | S'imbrique dans le `<Outlet/>` de `reports.tsx`. `$` est un paramètre dynamique  |
+| `dashboard_.$ticketId.tsx` | `/dashboard/:ticketId` | Le `_` final évite l'imbrication sous `dashboard.tsx`, donc c'est sa propre page |
+| `_app.tsx`                 | (pas de segment URL)   | Mise en page sans chemin. Préfixe avec `_`                                       |
+| `inbox/route.tsx`          | `/inbox`               | Forme dossier. `route.tsx` est l'index                                           |
 
 Préfixez un segment avec `$` pour un paramètre dynamique. Préfixez avec `_` pour en faire une route de mise en page sans chemin (pas de segment URL), ou ajoutez un `_` final avant un point pour qu'un chemin d'apparence imbriquée renonce à l'imbrication sous la mise en page de son parent. Les modèles utilisent `flatRoutes()`. Le fichier en notation par points ci-dessus est la forme principale. La forme en dossier imbriqué `inbox/route.tsx` fonctionne aussi.
 

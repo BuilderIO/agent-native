@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "openslide-speaker-teleprompter",
+  "app": "openslide",
+  "title": "Speaker teleprompter",
+  "description": "Read scrolling speaker notes while keeping the next slide and elapsed time in view.",
+  "summary": "Read scrolling speaker notes while keeping the next slide and elapsed time in view.",
+  "base": "94bd950352398dff9066ef6962dc7b26428fdf9b",
+  "version": 2,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp"],
+  "author": "Steve Sewell",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add Speaker teleprompter to Present options. Show the current and next slides, elapsed time and scrolling notes with adjustable text size and speed. Escape returns to the editor."
+  }
+}

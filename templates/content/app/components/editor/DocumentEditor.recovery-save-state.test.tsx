@@ -95,6 +95,7 @@ const fixture = vi.hoisted(() => ({
     | ((event: { source: string; key: string }) => void)
     | null,
   awareness: null as Awareness | null,
+  fromLocalCopy: false,
   editor: null as ComponentProps<typeof VisualEditor> | null,
   pickIcon: null as ((icon: string | null) => Promise<void>) | null,
   blocksCanEdit: undefined as boolean | undefined,
@@ -230,7 +231,8 @@ vi.mock("@agent-native/core/client/collab", async (importOriginal) => ({
     return {
       ydoc: fixture.awareness?.doc ?? null,
       awareness: fixture.awareness,
-      isSynced: true,
+      isSynced: !fixture.fromLocalCopy,
+      fromLocalCopy: fixture.fromLocalCopy,
       initialization: fixture.collabInitialization,
       activeUsers: [],
       requestSync: vi.fn(),
@@ -595,6 +597,7 @@ beforeEach(() => {
   fixture.compareAppState.mockReset().mockResolvedValue(true);
   fixture.onSyncEvent = null;
   fixture.recovery = null;
+  fixture.fromLocalCopy = false;
   ydoc = new Y.Doc();
   fixture.awareness = new Awareness(ydoc);
   fixture.awareness.setLocalState({ user: { email: "writer@example.test" } });
@@ -2200,6 +2203,42 @@ it("republishes a newer acknowledged save when an obsolete retry is consumed", a
   publish.mockRestore();
 });
 
+describe("a page another tab is still saving, opened from this browser's saved copy", () => {
+  const theirs = "Saved body, typed in another tab";
+
+  async function open() {
+    const block = new Y.XmlElement("paragraph");
+    block.insert(0, [new Y.XmlText("Saved body")]);
+    ydoc.getXmlFragment("default").insert(0, [block]);
+    fixture.fromLocalCopy = true;
+    acknowledgeCurrentSaves();
+    await act(async () => renderEditor());
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+  }
+
+  async function synced() {
+    fixture.fromLocalCopy = false;
+    await act(async () => renderEditor());
+  }
+
+  it("saves nothing when it catches up with the server", async () => {
+    await open();
+    act(() => mounted(mounted(fixture.editor).onRemoteSnapshotChange)(theirs));
+    await synced();
+    await act(async () => vi.advanceTimersByTimeAsync(10_000));
+    expect(fixture.save).not.toHaveBeenCalled();
+  });
+
+  it("still saves what the editors converge on after that", async () => {
+    await open();
+    await synced();
+    act(() => mounted(mounted(fixture.editor).onRemoteSnapshotChange)(theirs));
+    await act(async () => vi.advanceTimersByTimeAsync(10_000));
+    expect(fixture.save).toHaveBeenCalledOnce();
+    expect(fixture.save.mock.calls[0]?.[0]).toMatchObject({ content: theirs });
+  });
+});
+
 describe("a retried save whose edit a peer's save already stored", () => {
   const edited = "Saved body, edited in this tab";
   const stored = `${edited}, and in another`;
@@ -2251,6 +2290,89 @@ describe("a retried save whose edit a peer's save already stored", () => {
     }));
     await retryAfterPeerStoredEdit();
     expect(journalKeys()).toHaveLength(1);
+  });
+});
+
+describe("a sent save whose answer finds another writer's text in the editor", () => {
+  const mine = "Saved body, mine";
+  const both = "Saved body, theirs, mine";
+
+  async function answerAfterPeerText(reply: (page: object) => object) {
+    hashOnTestThread();
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    let answer: (value: unknown) => void = () => {
+      throw new Error("The first save has not started.");
+    };
+    fixture.save.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          answer = resolve;
+        }),
+    );
+    await act(async () => renderEditor());
+    act(() => mounted(fixture.editor).onChange(mine));
+    await act(async () => vi.advanceTimersByTimeAsync(500));
+    expect(fixture.save).toHaveBeenCalledOnce();
+
+    act(() => mounted(mounted(fixture.editor).onRemoteSnapshotChange)(both));
+    const page = {
+      ...mounted(fixture.page),
+      content: "Saved body, theirs",
+      revision: "r2",
+      updatedAt: "2026-10-19T12:00:01.000Z",
+    };
+    fixture.page = page;
+    await act(async () => renderEditor());
+    acknowledgeCurrentSaves();
+    await act(async () => answer(reply(page)));
+  }
+
+  it.each([
+    [
+      "was displaced by the other writer's",
+      (page: object) => ({
+        ...page,
+        bodyIntentOutcome: {
+          status: "displaced-preserved",
+          displacedCheckpointId: "checkpoint-1",
+        },
+      }),
+    ],
+    [
+      "conflicts with a newer page",
+      (page: object) => ({ conflict: true, document: page }),
+    ],
+  ])(
+    "saves both with the base they were written on when it %s",
+    async (_, reply) => {
+      await answerAfterPeerText(reply);
+      await act(async () => vi.advanceTimersByTimeAsync(5_000));
+
+      expect(fixture.save).toHaveBeenCalledTimes(2);
+      expect(mounted(fixture.save.mock.calls[1])[0]).toMatchObject({
+        content: both,
+        authoredBaseContent: "Saved body",
+        authoredCandidateContent: both,
+        editorEditGeneration: 2,
+      });
+    },
+  );
+
+  it("keeps a discarded draft's generation, so the server still holds it back", async () => {
+    await answerAfterPeerText((page) => ({
+      superseded: true,
+      id: "recovery-page",
+      document: page,
+      editorSessionId: "recovery-session",
+      editGeneration: 1,
+      discardedGeneration: 1,
+    }));
+    await act(async () => vi.advanceTimersByTimeAsync(800));
+
+    expect(fixture.save).toHaveBeenCalledTimes(2);
+    expect(mounted(fixture.save.mock.calls[1])[0]).toMatchObject({
+      editorEditGeneration: 1,
+    });
   });
 });
 
@@ -4029,6 +4151,45 @@ describe("a Suggesting draft typed while another tab saves the Page", () => {
       expect(fixture.editor?.suggesting).toBe(false);
     },
   );
+
+  it.each([
+    ["an agent's suggestion", { actorKind: "agent" as const }],
+    ["another person's suggestion", { authorEmail: "another@example.test" }],
+    ["the current user's stale suggestion", { baseRevision: "stale-r0" }],
+  ])("does not save the Page when opening %s", async (_, owner) => {
+    fixture.suggestions = {
+      ...mounted(fixture.suggestions),
+      data: {
+        suggestions: [
+          {
+            ...savedSuggestion(
+              "saved-0",
+              "r1",
+              markdownSuggestionOperations(opened, elsewhere),
+            ),
+            ...owner,
+          },
+        ],
+      },
+    };
+    fixture.save.mockImplementation(async () => ({
+      ...mounted(fixture.page),
+      preservationRequired: true,
+      reason: "provenance",
+    }));
+    await act(async () => renderEditor({ host: "page" }));
+    vi.useFakeTimers({ toFake: ["Date", "setTimeout", "clearTimeout"] });
+    act(() => fixture.editor?.onChange(typed));
+    await act(async () => fixture.editor?.onActivateSuggestion?.("saved-0"));
+    // Short of the autosave delay, so any save here came from the click.
+    await advance(100);
+    expect(fixture.save).not.toHaveBeenCalled();
+    expect(toastError).not.toHaveBeenCalled();
+    expect(fixture.editor).toMatchObject({
+      activeSuggestionId: "saved-0",
+      suggesting: false,
+    });
+  });
 
   it("stays out of Suggesting when the words typed before it can't be saved", async () => {
     hashOnTestThread();

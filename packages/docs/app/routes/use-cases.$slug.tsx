@@ -16,6 +16,9 @@ import { siteContentMeta, localeAlternates } from "../lib/site-content-seo";
 export function pageDataFor(entry: UseCaseEntry, page: UseCase) {
   return {
     page,
+    ...(page.seo_title !== entry.seo_title && {
+      englishTitle: entry.seo_title,
+    }),
     locales: [DEFAULT_DOCS_LOCALE, ...Object.keys(entry.translations)],
   };
 }
@@ -51,6 +54,9 @@ export const meta = ({
       `${USE_CASES_BASE}/${content.page.slug}`,
       "website",
       params?.locale,
+      undefined,
+      undefined,
+      content.englishTitle,
     ),
     ...localeAlternates(
       `${USE_CASES_BASE}/${content.page.slug}/`,

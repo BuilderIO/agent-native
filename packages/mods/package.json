@@ -1,6 +1,6 @@
 {
-  "name": "@agent-native/mods",
-  "version": "0.1.1",
+  "name": "@agent-native/mod",
+  "version": "0.2.3",
   "description": "Find and apply source mods on a separate Git branch",
   "license": "MIT",
   "repository": {
@@ -9,7 +9,7 @@
     "directory": "packages/mods"
   },
   "bin": {
-    "agent-native-mods": "./dist/cli.js"
+    "agent-native-mod": "./dist/cli.js"
   },
   "files": [
     "dist",
@@ -28,11 +28,12 @@
     "build": "tsc6 && node scripts/snapshot.ts",
     "prepack": "pnpm run build",
     "typecheck": "tsc6 --noEmit",
-    "test": "node tests/mods.test.mjs",
+    "test": "node --test tests/*.test.mjs",
     "catalog": "tsx scripts/catalog.ts"
   },
   "devDependencies": {
     "@types/node": "^25.9.2",
+    "gt-i18n": "2.0.0-samsara.15",
     "tsx": "^4.21.0",
     "typescript": "catalog:"
   },

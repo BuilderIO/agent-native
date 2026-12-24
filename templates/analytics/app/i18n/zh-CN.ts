@@ -428,6 +428,8 @@ export default {
       "此仪表板为空。告诉 AI 助手你想在这里看到哪些图表和数据，例如“显示过去 90 天按归因来源划分的注册数”，它会为你填充此仪表板。",
     editSqlQuery: "编辑 SQL 查询",
     chartUnavailable: "图表不可用",
+    invalidPanelSql:
+      "此面板的 SQL 与所选数据源不兼容。请检查列类型和支持的函数。",
     failedToDecodePanel: "无法解码面板",
     untitledAnalysis: "未命名分析",
     untitledDashboard: "未命名仪表板",
@@ -1402,6 +1404,8 @@ export default {
     exportingToGoogleSheets: "正在导出到 Google Sheets...",
     googleSheetsExported: "已导出到 Google Sheets",
     openGoogleSheet: "打开表格",
+    googleSheetsConnectRequired: "连接 Google Sheets 以导出此面板。",
+    googleSheetsReconnectRequired: "重新连接 Google Sheets 以导出此面板。",
     googleSheetsExportFailed: "无法导出到 Google Sheets：{{message}}",
     viewSql: "查看 SQL",
     dragToReorder: "拖动以重新排序",

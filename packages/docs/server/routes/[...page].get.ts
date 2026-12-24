@@ -29,6 +29,7 @@ import {
   buildMarkdownNotFoundResponse,
 } from "../lib/agent-web-responses";
 import { fetchMarkdownMirror } from "../lib/markdown-mirror";
+import { recoverPrerenderedPage } from "../lib/prerendered-page";
 
 const SITE_URL = "https://www.agent-native.com";
 const MARKDOWN_REWRITE_PREFIX = "/__agent-native-markdown";
@@ -79,7 +80,10 @@ export default async function docsPageHandler(event: H3Event) {
     return buildMarkdownNotFoundResponse();
   }
   const requestUrl = getRequestURL(event);
-  return responseWithVaryAccept(response, requestUrl);
+  return responseWithVaryAccept(
+    await recoverPrerenderedPage(response, requestUrl),
+    requestUrl,
+  );
 }
 
 function setSsrCacheHeaders(event: H3Event) {
@@ -185,7 +189,7 @@ function markdownRelativePathForRequest(
   } else if (pathname === "/") {
     relativePath = "index.md";
   } else if (pathname === "/docs") {
-    relativePath = "docs/getting-started.md";
+    relativePath = "docs/index.md";
   } else {
     relativePath = `${pathname.replace(/^\//, "")}.md`;
   }
@@ -201,7 +205,7 @@ function pagePathForMarkdownRequest(
 ): string {
   if (!pathname.endsWith(".md")) return pathname;
   if (relativePath === "index.md") return "/";
-  if (relativePath === "docs/getting-started.md") return "/docs";
+  if (relativePath === "docs/index.md") return "/docs";
   return `/${relativePath.replace(/\.md$/, "")}`;
 }
 

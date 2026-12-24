@@ -1,0 +1,388 @@
+import type { AppGuide } from "../types";
+
+// i18n-raw-literal-disable-file: Guide copy is published in English only.
+export const codeServer: AppGuide = {
+  id: "code-server",
+  name: "VS Code (OSS)",
+  path: "/apps/reviews/code-server/",
+  title: "VS Code (OSS) review 2027: Can it replace Visual Studio Code?",
+  description:
+    "VS Code (OSS) opens inside Agent-Native and lets you change the layout with mods. Keep VS Code if you need Pylance or Microsoft’s C# or C++ tools.",
+  edition:
+    "December 2026 · VS Code (OSS) in Agent-Native · code-server 4.150.0",
+  choice: "An open-source VS Code you can customize down to the layout",
+  reason:
+    "VS Code (OSS) looks and works like the editor you know because it’s built from the same open code. The Agent-Native version runs on your computer. If you host code-server yourself, you can reach the same files, terminal and extensions from a laptop or tablet.",
+  verdict: {
+    intro:
+      "**VS Code and VS Code (OSS) share the same open-source core.** Microsoft’s download adds its own extras, like the Visual Studio Marketplace, and has its own license. The Agent-Native version runs on your computer inside Agent-Native. You can change its layout with mods and get extensions from Open VSX.",
+    good: [
+      "**You can bring your settings and shortcuts.** Coder’s guide explains how to copy them from VS Code.",
+      "**You can share one setup across devices.** If you host code-server yourself, you can reach your tools from another laptop or an iPad with a keyboard.",
+      "**You can change the editor itself.** Coder publishes the source for code-server, so you can adapt it and host your own copy.",
+    ],
+    bad: [
+      "**Check your extensions first.** Open VSX listed 36 of the 50 most installed VS Code extensions we looked up. Pylance, Live Share and Microsoft’s C# and C++ tools were missing.",
+      "**If you host it yourself, you look after the server.** Anyone who gets in can run commands on that computer. Keep the password on, and use SSH or an encrypted web address to reach it from outside your home.",
+      "**A browser tab can get in the way.** If you host code-server yourself, the browser may intercept some shortcuts. On an iPad, Safari can pause the editor when you switch away.",
+    ],
+  },
+  window: {
+    src: "/store-preview/mods/code-server-vertical-tabs-detail.webp",
+    width: 2880,
+    height: 1800,
+    alt: "VS Code (OSS) with the Vertical Tabs mod listing six open files in two groups beside the code",
+  },
+  slides: [
+    {
+      src: "/store-preview/mods/code-server-vertical-tabs-detail.webp",
+      alt: "The Vertical Tabs mod in VS Code (OSS), with orbit.ts and planets.ts open side by side",
+      caption:
+        "The Vertical Tabs mod puts your open files in a searchable sidebar, grouped by which side of the window they’re on.",
+      width: 2880,
+      height: 1800,
+    },
+  ],
+  originalLead: "/store-preview/guides/zed-review/c-vs-main.webp",
+  headline: "What is VS Code (OSS) like next to VS Code?",
+  body: "**What changes is where the editor runs.** The Agent-Native version runs code-server on your computer and opens your project inside Agent-Native. You can also host code-server yourself and connect from a browser on another device.",
+  result:
+    "With your own server, you can move between a laptop and a tablet without setting up the project twice. One developer kept it on a home server for years and could edit from wherever they were.",
+  snag: "A browser tab also changes some shortcuts. One iPad user got Cmd+N back by adding the editor to the home screen, but switching back from Safari left the keyboard unresponsive.",
+  comparison: "Features: can VS Code (OSS) replace VS Code?",
+  tradeoff:
+    "**Start with the extensions you use every day.** If you work in a container, you’ll need to set it up yourself and run code-server inside it. Open VSX didn’t list Microsoft’s Dev Containers extension. If you just want to edit from a browser now and then, Microsoft offers a web version too.",
+  stories: [
+    {
+      kind: "story",
+      id: "own-server",
+      heading: "Can you run VS Code (OSS) on your own server?",
+      blocks: [
+        {
+          text: [
+            "Yes. To host it yourself, install code-server on a Windows, Mac or Linux computer, open its address in a browser and enter the password it created for you.",
+          ],
+        },
+        {
+          text: [
+            "**On the plus side:** Your code and terminal stay on that computer, whichever screen you use. Several people keep it on a home server or a rented one, and some run it in a container.",
+          ],
+        },
+        {
+          text: [
+            "**Falls short:** Reaching it from outside your home is up to you. The makers recommend an SSH connection, or a web address with encryption if you’ll use an iPad. Either takes some comfort with servers. There’s one password and no separate accounts, so each person needs their own copy.",
+          ],
+        },
+      ],
+      credit: [
+        "Sources: ",
+        {
+          text: "Setting it up safely",
+          href: "https://coder.com/docs/code-server/guide",
+        },
+        ", ",
+        {
+          text: "Passwords and sharing a server",
+          href: "https://coder.com/docs/code-server/FAQ",
+        },
+        ", ",
+        {
+          text: "At home",
+          href: "https://news.ycombinator.com/item?id=28860451",
+        },
+        ", ",
+        {
+          text: "On a rented server",
+          href: "https://news.ycombinator.com/item?id=40607107",
+        },
+        ", ",
+        {
+          text: "In a container",
+          href: "https://news.ycombinator.com/item?id=24811474",
+        },
+        ".",
+      ],
+    },
+    {
+      kind: "story",
+      id: "tablet",
+      heading: "Can you code on an iPad with VS Code (OSS)?",
+      blocks: [
+        {
+          text: [
+            "Yes. Some developers connect to their own code-server from an iPad with a keyboard.",
+          ],
+        },
+        {
+          text: [
+            "**On the plus side:** Coder’s iPad guide says opening code-server from the home screen gives you more room for code and access to more keyboard shortcuts. One person worked on an 8-inch iPad during a long bus commute, with the code on a rented server.",
+          ],
+        },
+        {
+          text: [
+            "**Falls short:** Opinions on the iPad are split. Safari can pause the editor when you switch away, and one person gave up after months.",
+          ],
+        },
+      ],
+      credit: [
+        "Sources: ",
+        {
+          text: "VS Code (OSS) on an iPad",
+          href: "https://coder.com/docs/code-server/ipad",
+        },
+        ", ",
+        {
+          text: "The bus commute",
+          href: "https://news.ycombinator.com/item?id=41366672",
+        },
+        ", ",
+        {
+          text: "Gave up on the iPad",
+          href: "https://news.ycombinator.com/item?id=36533442",
+        },
+        ", ",
+        {
+          text: "Shortcuts on an iPad",
+          href: "https://news.ycombinator.com/item?id=29027498",
+        },
+        ".",
+      ],
+    },
+    {
+      kind: "story",
+      id: "extensions",
+      heading: "Do VS Code extensions work in VS Code (OSS)?",
+      blocks: [
+        {
+          text: [
+            "VS Code (OSS) uses Open VSX, a different catalog from Microsoft’s. A listing tells you where to find an extension. It doesn’t guarantee the extension will work in this editor.",
+          ],
+        },
+        {
+          text: [
+            "**On the plus side:** Open VSX listed 36 of the 50 most installed VS Code extensions we checked, including GitLens, Prettier and ESLint.",
+          ],
+        },
+        {
+          text: [
+            "**Falls short:** Open VSX didn’t list Pylance, Microsoft’s C# and C++ tools, Live Share or Remote SSH. Look up your everyday extensions before you move.",
+          ],
+        },
+      ],
+      credit: [
+        "Sources: ",
+        {
+          text: "Why it can’t use Microsoft’s catalog",
+          href: "https://coder.com/docs/code-server/FAQ#why-cant-code-server-use-microsofts-extension-marketplace",
+        },
+        ", ",
+        {
+          text: "Search Open VSX",
+          href: "https://open-vsx.org/",
+        },
+        ", ",
+        {
+          text: "Chose VS Code instead",
+          href: "https://news.ycombinator.com/item?id=37402015",
+        },
+        ".",
+      ],
+    },
+    {
+      kind: "story",
+      id: "feel",
+      heading: "Can you keep your VS Code shortcuts?",
+      blocks: [
+        {
+          text: [
+            "Coder’s guide explains how to copy your shortcuts from VS Code. If you host code-server yourself, the browser can intercept some of them.",
+          ],
+        },
+        {
+          text: [
+            "**On the plus side:** One person who uses the editor in a browser says even the shortcuts work perfectly.",
+          ],
+        },
+        {
+          text: [
+            "**Falls short:** Browsers keep some shortcuts for themselves, such as the one that closes a tab. Installing VS Code (OSS) as an app from Chrome gets around that. In other browsers you may have to pick new shortcuts for a few things.",
+          ],
+        },
+      ],
+      credit: [
+        "Sources: ",
+        {
+          text: "Fixing keyboard shortcuts",
+          href: "https://coder.com/docs/code-server/FAQ#how-do-i-make-my-keyboard-shortcuts-work",
+        },
+        ", ",
+        {
+          text: "Shortcuts work",
+          href: "https://news.ycombinator.com/item?id=43183357",
+        },
+        ", ",
+        {
+          text: "Reusing your VS Code settings",
+          href: "https://coder.com/docs/code-server/FAQ#how-can-i-reuse-my-vs-code-configuration",
+        },
+        ".",
+      ],
+    },
+  ],
+  compatibility: {
+    heading: "Does your VS Code setup work in VS Code (OSS)?",
+    body: "Both editors open the same project files. The code-server guide explains how to reuse your VS Code settings and keyboard shortcuts. **Extensions need a separate check.** If Open VSX doesn’t list one, see whether the publisher offers a .vsix file for other editors.",
+    evidence: {
+      label: "Reusing your VS Code settings",
+      href: "https://coder.com/docs/code-server/FAQ#how-can-i-reuse-my-vs-code-configuration",
+    },
+  },
+  takeaway:
+    "**Try VS Code (OSS) if you want to customize the editor inside Agent-Native.** Check your five most-used extensions in Open VSX first. **Keep VS Code if you rely on Pylance or Microsoft’s C# or C++ tools.** To use one project from a laptop and a tablet, you can host code-server yourself.",
+  feedback:
+    "We checked the projects’ documentation, public code and Open VSX listings. The picture shows the Vertical Tabs mod from Apps & Mods. We didn’t sign in to any AI service. Overall counts Features and Development. Development tracks months with a dated public release from December 2025 through November 2026.",
+  method: [
+    [
+      "We withdrew the Features and Overall grades for VS Code (OSS) because we couldn’t verify enough features in the version Get installs. Features marked unknown may still work.",
+    ],
+    [
+      "Claude drafted this review, GPT edited it, and Gemini and Muse helped sort the user reports. Their makers, Anthropic, OpenAI, Google and Meta, offer coding tools that compete with GitHub Copilot.",
+    ],
+  ],
+  original: "vs-code",
+  studies: {},
+  notes: {
+    "vscode-extensions":
+      "VS Code (OSS) uses Open VSX. We found 36 of the 50 most installed VS Code extensions listed there.",
+    panels:
+      "VS Code extensions can add panels, such as a database browser or a live preview.",
+    notebooks:
+      "VS Code opens Jupyter notebooks with a free extension. Open VSX lists Jupyter, but we couldn’t verify that it works in VS Code (OSS).",
+    merge:
+      "VS Code can show the two versions above the result when people change the same lines.",
+    browser:
+      "You can host code-server yourself to use VS Code (OSS) in a browser. For full access to VS Code in a browser, set up a tunnel to a computer that stays on.",
+    "multi-file":
+      "In VS Code you can edit several changed files together. You can’t edit the files directly in search results.",
+    "web-requests":
+      "VS Code has the free httpYac extension. Open VSX lists it too, but we couldn’t verify it in VS Code (OSS).",
+    collab:
+      "We couldn’t verify live collaboration in VS Code. Coder’s guide for VS Code (OSS) explains how to configure code-server for CodeTogether. Free sessions last up to an hour.",
+    containers:
+      "VS Code can open a project in a container. Open VSX didn’t list Microsoft’s extension for this. With VS Code (OSS), set up the container first and run code-server inside it.",
+    tests:
+      "VS Code lists tests and their results in a sidebar. We couldn’t confirm that the Agent-Native version of VS Code (OSS) can run and debug tests.",
+    shortcuts:
+      "Both editors let you change shortcuts. If you host code-server yourself, your browser may keep some shortcuts for itself. Installing it as a web app in Chrome gets them back.",
+    extensions:
+      "VS Code uses Microsoft’s larger catalog. VS Code (OSS) uses Open VSX.",
+    terminal:
+      "Both have a terminal. In VS Code (OSS), commands run on the computer hosting the editor.",
+    git: "You can review changes and commit them in either editor.",
+    compare: "In VS Code, pick two files to see what’s different.",
+    refactoring:
+      "VS Code can rename a symbol throughout a project or turn a block of code into a function. The options depend on the language.",
+    debugging:
+      "VS Code lets you set breakpoints. Open VSX lists the Python debugger, but we couldn’t verify debugging in VS Code (OSS).",
+    ai: "Microsoft’s VS Code includes Copilot. We couldn’t confirm whether the Agent-Native version of VS Code (OSS) includes it.",
+    predictions: "In Microsoft’s VS Code, Copilot suggests your next edit.",
+    "review-ai":
+      "In VS Code, you can keep one change from an agent and discard the rest.",
+    agents:
+      "VS Code supports Claude Code and Codex. Open VSX lists both extensions, but we couldn’t verify them in VS Code (OSS).",
+    parallel: "VS Code can run several agents at once.",
+    models:
+      "VS Code lets you switch models. For suggestions in VS Code (OSS), the free Twinny extension supports Mistral, DeepSeek and OpenRouter. Providers may charge for use.",
+    "local-models":
+      "Both editors can use a model running through a tool such as Ollama. In VS Code (OSS), the free Cline extension connects to the model on the computer hosting the editor.",
+    "ai-off": "In VS Code, one setting hides the built-in AI tools.",
+    remote:
+      "VS Code can open a project over SSH. To work remotely with VS Code (OSS), host code-server on the remote computer and connect in a browser.",
+    ports: "Both editors let you open a site running on another computer.",
+    vim: "VS Code has a free Vim extension. Open VSX lists Vim, but we couldn’t verify it in VS Code (OSS).",
+  },
+  questions: [
+    [
+      "Is VS Code (OSS) the same as VS Code?",
+      "**They share the same open-source core.** Microsoft adds its own catalog, extensions and license to VS Code. The Agent-Native version of VS Code (OSS) runs Coder’s code-server inside Agent-Native.",
+      "How the two differ",
+      "https://coder.com/docs/code-server/FAQ#why-cant-code-server-use-microsofts-extension-marketplace",
+    ],
+    [
+      "Is VS Code (OSS) free?",
+      "**Yes,** and so is VS Code. The Agent-Native version runs on your computer. If you choose to host code-server on a rented server, you pay the hosting company.",
+      "The license",
+      "https://github.com/coder/code-server/blob/main/LICENSE",
+    ],
+    [
+      "Can it run on a small or old computer?",
+      "**It depends on the project.** The computer running code-server needs enough memory for the editor and your tools. If you host it on a more powerful machine, you can connect from a tablet or an older computer.",
+      "What it needs",
+      "https://coder.com/docs/code-server/requirements",
+    ],
+    [
+      "Can I use Claude Code or Codex in it?",
+      "**Open VSX lists both extensions.** We couldn’t verify that they work in the version Get installs. Try the one you use before you rely on it.",
+      "Claude Code on Open VSX",
+      "https://open-vsx.org/extension/Anthropic/claude-code",
+    ],
+    [
+      "Can I host code-server on Windows?",
+      "**Yes.** Coder added Windows downloads in September 2026. Look for the Windows download on Coder’s GitHub releases page. You can also connect from Windows to a host running macOS or Linux.",
+      "The first Windows release",
+      "https://github.com/coder/code-server/releases/tag/v4.137.0",
+    ],
+    [
+      "Can VS Code run in a browser too?",
+      "**Yes.** Microsoft’s free web editor works for light edits. For a terminal and debugger, its documentation explains how to connect to a computer running VS Code through a tunnel.",
+      "VS Code on the web",
+      "https://code.visualstudio.com/docs/setup/vscode-web",
+    ],
+  ],
+  reports: [
+    {
+      name: "VS Code (OSS)",
+      love: "People like **coding from a tablet or browser**, with the real work running on another computer. Several host it themselves.",
+      miss: "**VS Code’s full set of extensions.** People using an iPad also describe losing keyboard shortcuts or getting disconnected when they switch tabs.",
+      quotes: [
+        {
+          text: "I use it a lot on my Boox tablet with a bluetooth keyboard and it works great.",
+          source: "Hacker News, August 2023",
+          href: "https://news.ycombinator.com/item?id=37278264",
+        },
+        {
+          text: "If you offload the computer to the cloud, and don't need to do anything graphically intense, it makes daily driving an underpowered tablet very easy.",
+          source: "Hacker News, August 2024",
+          href: "https://news.ycombinator.com/item?id=41366672",
+        },
+        {
+          text: "iOS Safari aggressively suspends tabs in the background.",
+          source: "Hacker News, June 2023",
+          href: "https://news.ycombinator.com/item?id=36533442",
+        },
+      ],
+    },
+    {
+      name: "VS Code",
+      love: "People like **how quickly they can add support for another language** and open a project on a server over SSH.",
+      miss: "**An editor that stays responsive.** One developer sometimes switches to Sublime Text for a few days when VS Code slows down the computer.",
+      quotes: [
+        {
+          text: "VSCode over SSH kinda rocks honestly. I use it with my server all the time.",
+          source: "Hacker News, December 2025",
+          href: "https://news.ycombinator.com/item?id=46431829",
+        },
+        {
+          text: "I could instantly get set up with most languages by installing an extension",
+          source: "Hacker News, April 2024",
+          href: "https://news.ycombinator.com/item?id=40034438",
+        },
+        {
+          text: "… sometimes the way it bogs down my system drives me bananas.",
+          source: "Hacker News, April 2024",
+          href: "https://news.ycombinator.com/item?id=40106312",
+        },
+      ],
+    },
+  ],
+};

@@ -1,0 +1,44 @@
+from keys import *
+from pathlib import Path
+import json,hashlib,subprocess
+out=Path('evidence')
+def seed(folder,i):
+ for n in range(16):
+  (folder/f'Probe{i}-{n:02d}.bin').write_bytes(hashlib.shake_256(f'{i}-{n}'.encode()).digest(65536))
+def verify(folder,i):
+ assert sorted(p.name for p in folder.iterdir() if p.name!='.DS_Store')==[f'Probe{i}-{n:02d}.bin' for n in range(16)]
+ for n in range(16):
+  p=folder/f'Probe{i}-{n:02d}.bin'
+  assert not p.is_symlink() and p.read_bytes()==hashlib.shake_256(f'{i}-{n}'.encode()).digest(65536)
+def save(app,i,op,t):
+ row=dict(app=app,trial=i,operation=op,ms=round(t*1000,3))
+ print(row,flush=True)
+ with open(out/'raw.jsonl','a') as f:print(json.dumps(row),file=f)
+def timed(i,op,k,flags,test):
+ start=time.perf_counter()
+ key(k,flags)
+ while not test():
+  assert time.perf_counter()-start<5,op
+  time.sleep(.001)
+ save('RustyFiles',i,op,time.perf_counter()-start)
+ time.sleep(.45)
+def shot(name):
+ subprocess.run(['screencapture','-x','-o','-l',sys.argv[1],str(out/(name+'.png'))],check=True)
+if __name__=='__main__':
+ for i in range(1,4):
+  d=Path('fake/work')/f'Run{i}'
+  d.mkdir()
+  send('c37','c0',':'+str(d.absolute()),'36','w.7')
+  new=d/'New folder';src=d/f'Sample{i}';dst=d/f'Sample{i} - Copy'
+  timed(i,'create',45,1179648,new.is_dir)
+  send(':'+src.name)
+  timed(i,'rename',36,0,lambda:src.is_dir() and not new.exists())
+  seed(src,i)
+  timed(i,'duplicate',2,1048576,lambda:dst.is_dir() and len(list(dst.glob('*.bin')))==16 and all(p.stat().st_size==65536 for p in dst.glob('*.bin')))
+  verify(src,i);verify(dst,i)
+  assert all(not p.samefile(dst/p.name) for p in src.glob('*.bin'))
+  shot(f'rust-{i}')
+  send('c3',f':Probe{i}-07')
+  start=time.perf_counter();key(36);time.sleep(1)
+  shot(f'search-{i}')
+  save('RustyFiles',i,'search_capture_end',time.perf_counter()-start)

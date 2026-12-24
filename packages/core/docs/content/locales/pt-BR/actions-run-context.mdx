@@ -165,6 +165,22 @@ A maioria das actions só lê `ctx?.userEmail` e `ctx?.orgId`, o [escopo de cont
 
 `run()` permanece retrocompatível: handlers existentes de 1 argumento e handlers que só desestruturam `{ send }` continuam funcionando sem alterações.
 
+### Pontos de verificação de cancelamento {#cancellation}
+
+Chamadas ao banco de dados feitas pelos helpers `getDb()` e `getDbExec()` do framework verificam automaticamente o sinal ativo da action antes de iniciar uma instrução. Actions personalizadas podem usar o mesmo sinal para operações fora do banco com `throwIfActionAborted(ctx)`:
+
+```ts
+import { throwIfActionAborted } from "@agent-native/core/action";
+
+run: async (args, ctx) => {
+  const result = await fetchExternalResult(args);
+  throwIfActionAborted(ctx);
+  return saveResult(result);
+};
+```
+
+Use esse ponto de verificação depois de uma operação aguardada e antes de iniciar outro efeito colateral; as instruções do banco não precisam de verificações manuais após cada chamada. Uma operação já aceita pelo driver não é interrompida por essa verificação e pode ser concluída. O cancelamento não garante que o trabalho já confirmado será desfeito. Consulte [Cancelamento do banco de dados](/docs/server-database#cancellation) para entender o comportamento de filas, instruções e transações.
+
 ### A union de `caller` {#caller}
 
 `caller` é a union `"tool" | "http" | "frontend" | "cli" | "mcp" | "a2a" | "automation"`:

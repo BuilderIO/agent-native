@@ -1,11 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" stroke-linecap="round" stroke-linejoin="round">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2=".35" y2="1">
-      <stop stop-color="#9184f8"/>
-      <stop offset="1" stop-color="#4737ad"/>
-    </linearGradient>
+  <linearGradient id="bg" x1=".2" x2=".74" y2="1"><stop offset="0%" stop-color="#141142"/><stop offset="50%" stop-color="#503bb4"/><stop offset="100%" stop-color="#f88da4"/></linearGradient>
+  <linearGradient id="moon" x2="0" y2="1"><stop offset="0%" stop-color="#fffedb"/><stop offset="100%" stop-color="#ffc44d"/></linearGradient>
+  <linearGradient id="cloud" x2="0" y2="1"><stop offset="0%" stop-color="#fff2fa"/><stop offset="100%" stop-color="#b8aafa"/></linearGradient>
   </defs>
-  <rect width="24" height="24" rx="5.6" fill="url(#g)" stroke="none"/>
-  <path d="M11 4a8 8 0 1 0 9 9 7 7 0 0 1-9-9Z"/>
-  <path d="M17.5 4v5M15 6.5h5"/>
+  <rect x="0" y="0" width="64" height="64" rx="15" fill="url(#bg)"/>
+  <circle cx="28" cy="29" r="18" fill="#ffd575" opacity=".15"/>
+  <path fill="url(#moon)" d="M30 10A19 19 0 1 0 47 36C29 40 20 21 30 10Z"/>
+  <path fill="#fff4b5" d="M0 -10Q1 -1 9 0Q1 1 0 10Q-1 1 -9 0Q-1 -1 0 -10" transform="translate(43 16) scale(0.7)"/>
+  <path fill="#fff" d="M0 -10Q1 -1 9 0Q1 1 0 10Q-1 1 -9 0Q-1 -1 0 -10" transform="translate(51 29) scale(0.33999999999999997)"/>
+  <path fill="#fff" d="M0 -10Q1 -1 9 0Q1 1 0 10Q-1 1 -9 0Q-1 -1 0 -10" transform="translate(11 13) scale(0.27999999999999997)"/>
+  <path fill="#9677f3" d="M1 46Q12 39 25 48Q37 36 46 42Q58 36 64 44V49Q64 64 49 64H15Q1 64 1 46Z"/>
+  <path fill="url(#cloud)" d="M0 44C10 43 15 47 17 51Q23 46 30 50C36 38 51 36 55 46Q60 44 64 46V49Q64 64 49 64H15Q0 64 0 49Z"/>
+  <rect x="0.6" y="0.6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.2"/>
 </svg>

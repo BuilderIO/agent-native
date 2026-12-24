@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "excalidraw-insert-equation",
+  "app": "excalidraw",
+  "title": "Insert equation",
+  "description": "Type a LaTeX fraction and get a sharp equation you can reopen and edit on the board.",
+  "summary": "Type a LaTeX fraction and get a sharp equation you can reopen and edit on the board.",
+  "base": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
+  "version": 2,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-2.webp",
+  "screenshots": ["assets/preview-2.webp", "assets/preview-1.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add Equation to Extra tools. Typeset LaTeX locally as SVG, store its source on the image and offer Edit equation for that image alone."
+  }
+}

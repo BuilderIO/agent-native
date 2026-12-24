@@ -1,0 +1,227 @@
+import type { AppGuide } from "../types";
+
+// i18n-raw-literal-disable-file: Guide copy is published in English only.
+export const immich: AppGuide = {
+  id: "immich",
+  name: "Immich",
+  path: "/apps/reviews/immich/",
+  title: "Immich review: Can it replace Google Photos in 2027?",
+  description:
+    "Immich suits families who want their own photo library and don't mind running a small server. Keep Google Photos if you'd rather not look after one.",
+  edition: "December 2026 · Immich 4.0.1 · Full version, from its guides",
+  choice: "A free, open-source photo library that runs on your own computer",
+  reason:
+    "Immich keeps your originals on your own drive. It suits people with a big library and the patience to look after a small server.",
+  verdict: {
+    intro:
+      "**Would you be happy running the family photo server?** You choose where the pictures live, but you also look after the drive and the backups.",
+    good: [
+      "**You choose where to keep your photos.** Immich’s guides explain how to back up phone photos and search by face or description on your server. Your library doesn't depend on one company's account rules or prices.",
+      "**There’s no subscription for storage on your own drive.** As your library grows, you can add more space. Allow for the cost of the computer, the drives and the electricity.",
+      "**Give each person a library.** Each family member can have an account on the same server. If you turn on partner sharing in Immich, you share your whole library. Google Photos also lets you limit what a partner sees by date or by who’s in the picture.",
+    ],
+    bad: [
+      "**You look after updates.** Immich’s upgrade guide recommends checking the release notes first. One user had to restore a database from a backup after an update.",
+      "**Back up the albums, too.** Immich keeps albums and people’s names in a database. Back that up as well as the files on your drive.",
+      "**Editing is limited.** The web editor has crop, rotate and flip controls. Google Photos also lets you adjust light and color.",
+    ],
+  },
+  slides: [],
+  headline: "What do you need to run Immich?",
+  body: "**The full version of Immich runs on a server you manage.** The Agent-Native version is for browsing copies of your pictures on one Linux computer.",
+  result:
+    "Immich lets you store originals on your own drives. Google gives you 15 GB free, shared with Gmail and Drive.",
+  snag: "With Immich, you look after the server, the updates and a second copy of everything.",
+  comparison: "Features",
+  tradeoff:
+    "Immich’s guides cover phone backup, search by description, face groups and shared albums. **Google Photos goes further with editing and search.** You can remove objects from a photo or ask a question about your pictures on phones where Ask Photos is available.",
+  compatibility: {
+    heading: "Can you move your Google Photos library to Immich?",
+    body: "Google Takeout can put comments in files alongside your pictures. **Immich recommends a separate tool called immich-go** to read the export. It runs from the command line. Before you delete anything, compare your albums and check the dates and captions on photos you changed in Google Photos.",
+    evidence: {
+      label: "Immich's advice on Google exports",
+      href: "https://docs.immich.app/features/command-line-interface",
+    },
+  },
+  takeaway:
+    "**Choose Immich if you have a big library, a computer to run it on and a plan for backups.** Stay with Google Photos if you never want to think about any of that. Running both for a few months is a sensible way to find out.",
+  feedback:
+    "This review draws on Immich’s guides, release notes and user reports. The phone, face and shared album pictures come from Immich.",
+  method: [
+    [
+      "A Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Photos.",
+    ],
+    [
+      "Google Photos is a trademark of Google LLC. This review isn’t endorsed by or affiliated with Google in any way.",
+    ],
+  ],
+  original: "google-photos",
+  studies: {},
+  stories: [
+    {
+      kind: "story",
+      id: "find-a-photo",
+      heading: "Can Immich find a photo by face or description?",
+      blocks: [
+        {
+          text: [
+            "Yes, according to Immich’s guides. Give a face a name to find photos of that person. **For a scene, try a short description** like “sunrise on the beach”. On supported phones, Google’s Ask Photos can also answer questions like “Where did we eat in Lisbon?”",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Immich",
+              src: "/store-preview/guides/immich/faces-immich.webp",
+              alt: "A group photo in Immich with one face outlined and the names of three people listed beside it",
+              width: 2200,
+              height: 1349,
+            },
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
+      id: "phone-backup",
+      heading: "Does Immich back up phone photos automatically?",
+      blocks: [
+        {
+          text: [
+            "Yes, on iPhone and Android, according to Immich's backup guide. Pick the albums you want, leave out the ones you don’t and turn on backup. New photos go up when you open the app and now and then in the background, over Wi-Fi unless you change it. **iPhones decide when background apps may run**, and some Android phones stop them to save battery, so open Immich every so often, especially after a trip.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Immich",
+              src: "/store-preview/guides/immich/phone-backup-immich.webp",
+              alt: "Three Immich phone screens: the photo timeline, one photo and the backup page with every photo backed up",
+              width: 1929,
+              height: 1430,
+            },
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
+      id: "share-an-album",
+      heading: "Can you share an Immich album with friends and family?",
+      blocks: [
+        {
+          text: [
+            "Yes, according to Immich's sharing guide. People with an account on your server can add their own photos to an album. For everyone else, make a link with a password and an end date. You can let guests upload through it, which is off unless you allow it. **The catch is that everyone opening the link needs a way to reach your server**, and setting that up safely takes some know-how. Google Photos lets you send a link without running a server.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Immich",
+              src: "/store-preview/guides/immich/shared-album-immich.webp",
+              alt: "A shared Immich album with an arrow pointing to the Share button at the top",
+              width: 1636,
+              height: 1908,
+            },
+          ],
+        },
+      ],
+      credit: [
+        "Picture: ",
+        {
+          text: "Immich's sharing guide",
+          href: "https://docs.immich.app/features/sharing",
+        },
+      ],
+    },
+  ],
+  questions: [
+    [
+      "Is Immich really free?",
+      "Yes. Immich’s makers say the software is free and contributions are optional. You supply the computer, the drives and the electricity.",
+      "Immich's promise to stay free",
+      "https://docs.immich.app/overview/support-the-project",
+    ],
+    [
+      "What kind of computer does Immich need?",
+      "Immich’s makers recommend a Linux computer with 8 GB of memory. They ask for at least 6 GB, though 4 GB can work if you turn off features such as face recognition. A Mac or Windows PC can run Immich through Docker, but its makers advise against it and offer little help there.",
+      "Immich's requirements",
+      "https://docs.immich.app/install/requirements",
+    ],
+    [
+      "Do Immich updates break things?",
+      "They can. One user says an update left them unable to view photos until they restored their database. **Read the release notes and back up your photos and database before updating.**",
+      "Immich's upgrade guide",
+      "https://docs.immich.app/install/upgrading",
+    ],
+    [
+      "What happens to my Immich photos if the computer dies?",
+      "You lose anything stored only on that computer. Keep another copy away from home. **Back up the database along with your photos** so that you can restore albums and people’s names, too.",
+      "Immich’s backup and restore guide",
+      "https://docs.immich.app/administration/backup-and-restore",
+    ],
+    [
+      "Can I use Immich when I'm away from home?",
+      "Yes, if you set up remote access. Immich’s guide describes using a private network such as Tailscale. **Friends also need a way to reach your server** before they can open a shared album.",
+      "Reaching Immich away from home",
+      "https://docs.immich.app/guides/remote-access",
+    ],
+    [
+      "Is the Agent-Native version of Immich the full version?",
+      "No. The Agent-Native version needs Docker on an Intel or AMD Linux computer. Photo search by description, face groups and the map are turned off. It isn’t set up for other devices to connect. **We haven’t tried phone backup or shared albums in this edition.**",
+      "How the Agent-Native version differs",
+      "https://www.agent-native.com/apps/alternatives/google-photos/",
+    ],
+  ],
+  reports: [
+    {
+      name: "Google Photos",
+      love: "**Finding old photos and sharing with family.** One parent’s album adds pictures of their daughter automatically.",
+      miss: "**A clean way out.** Large libraries leave as piles of zip files, sometimes with photos missing.",
+      quotes: [
+        {
+          text: "I have a Google Photos album (shared with a few close family members) that automatically adds photos of my daughter and syncs them with the Aura frames her grandparents have.",
+          source: "Hacker News, 2024",
+          href: "https://news.ycombinator.com/item?id=38931775",
+        },
+        {
+          text: "on google photos I can scroll back all the way to 2007 when my digital photo collection started",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=47224765",
+        },
+        {
+          text: "I've been trying to get my photos off Google Photos to backup elsewhere, but takeout misses something like 20%-30% of them.",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=46860470",
+        },
+      ],
+    },
+    {
+      name: "Immich",
+      love: "**Owning their photos without giving up search.** One now uses Google Photos only for editing.",
+      miss: "**Updates people can trust.** Upgrades can take some know-how. One person also found it tricky to share photos with friends while keeping their server private.",
+      quotes: [
+        {
+          text: "I still keep the Google Photos app around for it's editing features but other than that, the Immich app does everything I need.",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=50959244",
+        },
+        {
+          text: "No cloud connection, and let's you search for pictures in your library by describing it i.e. a kid with a red jacket on a bicycle... And you get the picture you made",
+          source: "Hacker News, 2024",
+          href: "https://news.ycombinator.com/item?id=41237576",
+        },
+        {
+          text: "the data migration corrupted my database such that no images would be served. Fortunately I had the old database backed up, so I restored it, rolled back to the older version of Immich, and things were back to normal.",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=48767492",
+        },
+        {
+          text: "sharing is one of the big problems with Immich. You either need to expose your whole instance to make share links publicly accessible … or create user accounts for the people you want to share with",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=49538919",
+        },
+      ],
+    },
+  ],
+};

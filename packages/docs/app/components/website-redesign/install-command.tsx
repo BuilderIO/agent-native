@@ -24,7 +24,7 @@ export function InstallCommand({ location }: { location: StartCtaLocation }) {
 
   async function handleCopy() {
     if (!(await copyText(INSTALL_COMMAND))) return;
-    trackEvent("copy install command", { command: INSTALL_COMMAND });
+    trackEvent("copy_install_command", { command: INSTALL_COMMAND });
     sendAhrefsEvent(
       location === "hero" ? "hero_npx_copy_click" : "footer_npx_copy_click",
     );
@@ -34,8 +34,9 @@ export function InstallCommand({ location }: { location: StartCtaLocation }) {
   return (
     <button
       type="button"
-      onClick={handleCopy}
-      aria-label={t("homepage.install.copyCommand")}
+      dir="ltr"
+      onClick={() => void handleCopy()}
+      aria-label={`${t("homepage.install.copyCommand")}: ${INSTALL_COMMAND}`}
       className={CLASSES}
     >
       <span aria-hidden="true" className="text-[var(--b-text-muted)]">

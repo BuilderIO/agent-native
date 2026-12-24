@@ -2,6 +2,7 @@
 
 import { act, useEffect } from "react";
 import { createRoot, type Root } from "react-dom/client";
+import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("@agent-native/core/client/hooks", async (importOriginal) => ({
@@ -129,12 +130,14 @@ describe("SqlChartCard CSV download", () => {
     await act(async () => {
       root.render(
         <TooltipProvider>
-          <SqlChartCard
-            panel={panel}
-            onRemove={() => {}}
-            dashboardId="dashboard-1"
-            eagerLoad
-          />
+          <MemoryRouter>
+            <SqlChartCard
+              panel={panel}
+              onRemove={() => {}}
+              dashboardId="dashboard-1"
+              eagerLoad
+            />
+          </MemoryRouter>
         </TooltipProvider>,
       );
     });

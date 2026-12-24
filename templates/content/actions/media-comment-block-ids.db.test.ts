@@ -80,7 +80,7 @@ afterAll(() => {
 });
 
 function as<T>(run: () => Promise<T>) {
-  return runWithRequestContext({ userEmail: OWNER }, run);
+  return runWithRequestContext({ userEmail: OWNER, orgScope: "personal" }, run);
 }
 
 type CommentArgs = Parameters<typeof addComment.run>[0];

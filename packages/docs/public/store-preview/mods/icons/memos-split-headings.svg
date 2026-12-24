@@ -1,5 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="15" fill="#433795"/>
-  <path d="M14 15v34m14-34v34M14 32h14" stroke="#FFFDF4" stroke-width="5" stroke-linecap="round"/>
-  <path d="M39 15h13m-13 9h8m-8 16h13m-13 9h8" stroke="#CFC3FF" stroke-width="5" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <defs><linearGradient id="g" x1=".16" x2=".87" y2="1"><stop stop-color="#7fe0ff"/><stop offset=".58" stop-color="#2796d6"/><stop offset="1" stop-color="#1b3f94"/></linearGradient><linearGradient id="c" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e8ecff"/></linearGradient><radialGradient id="h" cx=".25" cy=".1" r=".8"><stop stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+  <rect width="64" height="64" rx="15" fill="url(#g)"/><rect width="64" height="64" rx="15" fill="url(#h)"/>
+  <rect x=".6" y=".6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="1.2"/>
+  <rect x="7" y="8" width="50" height="22" rx="6" fill="#0a0f33" fill-opacity="0.2"/><rect x="7" y="6" width="50" height="22" rx="6" fill="url(#c)"/><rect x="7" y="38" width="50" height="22" rx="6" fill="#0a0f33" fill-opacity="0.2"/><rect x="7" y="36" width="50" height="22" rx="6" fill="url(#c)"/><rect x="11" y="10.500" width="22" height="5" rx="2.500" fill="#17224f"/><rect x="11" y="19.5" width="34" height="3" rx="1.5" fill="#cbdbf0" fill-opacity="1"/><rect x="11" y="40.500" width="26" height="5" rx="2.500" fill="#17224f"/><rect x="11" y="49.5" width="30" height="3" rx="1.5" fill="#cbdbf0" fill-opacity="1"/>
+<path d="M5 32h54" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/><circle cx="32" cy="32" r="6" fill="#0a0f33" fill-opacity=".25" transform="translate(0 1.500)"/><circle cx="32" cy="32" r="6" fill="#ffd36b"/><path d="M32 29v-0M29.500 30.500L32 28l2.500 2.500M29.500 33.500L32 36l2.500-2.500" fill="none" stroke="#7a4a00" stroke-width="1.700"/>
 </svg>

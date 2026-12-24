@@ -1,0 +1,183 @@
+diff --git a/lib/main.js b/lib/main.js
+new file mode 100644
+index 0000000..d51c80a
+--- /dev/null
++++ b/lib/main.js
+@@ -0,0 +1,86 @@
++const {
++  Actions,
++  ComponentRegistry,
++  DatabaseStore,
++  Message,
++  React,
++  getCurrentLocale,
++} = require("mailspring-exports");
++const { replyGroup, senderOnly } = require("./recipients");
++
++const copy = {
++  en: ["Replying to %s people", "Switch to sender"],
++  de: ["Antwort an %s Personen", "Nur dem Absender antworten"],
++  es: ["Respondiendo a %s personas", "Responder solo al remitente"],
++  fr: ["Réponse à %s personnes", "Répondre à l’expéditeur uniquement"],
++  ja: ["%s 人に返信中", "送信者のみに返信"],
++  ko: ["%s명에게 답장 중", "보낸 사람에게만 답장"],
++  pt: ["Respondendo a %s pessoas", "Responder só ao remetente"],
++  ru: ["Получателей ответа: %s", "Ответить только отправителю"],
++  sv: ["Svarar %s personer", "Svara bara avsändaren"],
++  zh: ["正在回复 %s 人", "仅回复发件人"],
++};
++
++function CheckRecipients({ draft, session }) {
++  const { threadId, replyToHeaderMessageId, forwardedHeaderMessageId, to, cc, bcc } = draft;
++  if (!replyToHeaderMessageId || forwardedHeaderMessageId || to.length + cc.length + bcc.length < 2)
++    return null;
++  return React.createElement(RecipientNotice, {
++    threadId,
++    replyToHeaderMessageId,
++    to,
++    cc,
++    bcc,
++    session,
++  });
++}
++
++const RecipientNotice = React.memo(function RecipientNotice({ session, ...draft }) {
++  const recipients = replyGroup(draft);
++  const { threadId } = draft;
++  const headerMessageId = recipients && draft.replyToHeaderMessageId;
++  const [parent, setParent] = React.useState(null);
++  React.useEffect(() => {
++    if (!headerMessageId) return;
++    let active = true;
++    DatabaseStore.findBy(Message, { threadId, headerMessageId, draft: false })
++      .then((message) => {
++        if (active) setParent(message);
++      })
++      .catch(() => {});
++    return () => {
++      active = false;
++    };
++  }, [threadId, headerMessageId]);
++
++  if (!senderOnly(draft, parent, recipients)) return null;
++  const [label, action] = copy[getCurrentLocale().split("-")[0]] || copy.en;
++  function switchToSender() {
++    const current = session.draft();
++    const changes = senderOnly(current, parent);
++    if (!changes) return;
++    session.changes.add(changes);
++    Actions.draftParticipantsChanged(current.id, changes);
++  }
++
++  return React.createElement(
++    "div",
++    { className: "check-recipients", role: "status" },
++    label.replace("%s", recipients.size),
++    React.createElement("span", { "aria-hidden": true }, "·"),
++    React.createElement(
++      "button",
++      {
++        type: "button",
++        onMouseDown: (event) => event.preventDefault(),
++        onClick: switchToSender,
++      },
++      action,
++    ),
++  );
++});
++
++CheckRecipients.displayName = "CheckRecipients";
++exports.activate = () =>
++  ComponentRegistry.register(CheckRecipients, { role: "Composer:ActionBarWorkspace" });
++exports.deactivate = () => ComponentRegistry.unregister(CheckRecipients);
+diff --git a/lib/recipients.js b/lib/recipients.js
+new file mode 100644
+index 0000000..1d189f1
+--- /dev/null
++++ b/lib/recipients.js
+@@ -0,0 +1,35 @@
++function addresses({ to, cc, bcc = [] }) {
++  return new Set([...to, ...cc, ...bcc].map((c) => c.email?.trim().toLowerCase()).filter(Boolean));
++}
++
++function replyGroup(draft) {
++  if (!draft.replyToHeaderMessageId || !draft.threadId || draft.forwardedHeaderMessageId)
++    return null;
++  const recipients = addresses(draft);
++  if (recipients.size < 2) return null;
++  if (recipients.size >= 4) return recipients;
++
++  const domains = new Set([...recipients].map((email) => email.split("@")[1]).filter(Boolean));
++  return domains.size > 1 ? recipients : null;
++}
++
++// Mailspring stores the parent message ID, but no Reply All flag.
++function senderOnly(draft, parent, recipients = replyGroup(draft)) {
++  if (
++    !recipients ||
++    !parent ||
++    parent.headerMessageId !== draft.replyToHeaderMessageId ||
++    parent.threadId !== draft.threadId ||
++    parent.isFromMe()
++  )
++    return null;
++
++  const { to } = parent.participantsForReply();
++  if (to.length !== 1 || !to[0].email || to[0].isMe()) return null;
++
++  const group = addresses(parent.participantsForReplyAll());
++  if (group.size < 2 || ![...group].every((email) => recipients.has(email))) return null;
++  return { to, cc: [], bcc: [] };
++}
++
++module.exports = { replyGroup, senderOnly };
+diff --git a/package.json b/package.json
+new file mode 100644
+index 0000000..27cef7e
+--- /dev/null
++++ b/package.json
+@@ -0,0 +1,10 @@
++{
++  "name": "mailspring-check-recipients",
++  "version": "1.0.0",
++  "title": "Check recipients",
++  "description": "Catch a reply headed to the whole group and switch to the sender before sending.",
++  "main": "./lib/main",
++  "license": "GPL-3.0",
++  "engines": { "mailspring": "*" },
++  "windowTypes": { "default": true, "composer": true, "thread-popout": true }
++}
+diff --git a/styles/check-recipients.less b/styles/check-recipients.less
+new file mode 100644
+index 0000000..33b10b4
+--- /dev/null
++++ b/styles/check-recipients.less
+@@ -0,0 +1,28 @@
++@import 'ui-variables';
++
++.check-recipients {
++  flex: 1;
++  display: flex;
++  align-items: center;
++  gap: 6px;
++  margin: 0 22px;
++  border-top: 1px solid @border-color-divider;
++  color: @text-color-subtle;
++  font-size: @font-size-small;
++  line-height: 18px;
++
++  button {
++    background: none;
++    border: 0;
++    padding: 6px 0;
++    color: @text-color-link;
++    font: inherit;
++
++    &:hover, &:focus-visible {
++      text-decoration: underline;
++    }
++    &:active {
++      color: @text-color-link-active;
++    }
++  }
++}
