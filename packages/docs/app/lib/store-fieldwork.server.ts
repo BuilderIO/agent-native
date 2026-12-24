@@ -4864,7 +4864,7 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "ComfyUI saved **three 960 × 540 PNGs**. Red turned cyan, green turned magenta and blue turned yellow. Every pixel matched the expected color.",
       method:
-        "December 19, 2026 · M4 Max, macOS 27.2 · We used four built-in nodes in ComfyUI 0.49.0 on CPU to create, invert, resize and save solid colors. This checks pixel accuracy without an image model. We don't have a paid Midjourney plan, so we couldn't compare their speed.",
+        "December 19, 2026 · M4 Max, macOS 27.2 · We used four built-in nodes in ComfyUI 0.49.0 on CPU to create, invert, resize and save solid colors. This checks pixel accuracy without an image model.",
       source: "dev/README.md",
       runs: [],
       images: [
