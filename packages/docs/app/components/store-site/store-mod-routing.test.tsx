@@ -16,7 +16,7 @@ import { storeApps } from "./store-content";
 import { storeModMeta } from "./store-meta";
 import * as eligibility from "./store-mod-details";
 import { modName, modSummary } from "./store-mods-copy";
-import { modPicture, mods, modsForApp } from "./store-mods-data";
+import { isReleasedMod, modPicture, mods, modsForApp } from "./store-mods-data";
 import {
   buildModPages,
   buildStorePages,
@@ -96,18 +96,24 @@ it.each(published)(
         content: cardFor(mod.id),
       });
       expect(JSON.stringify(head)).not.toContain("unrelated");
-      const link = screen.getByRole("link", {
+      const link = screen.queryByRole("link", {
         name: "openApp" in mod ? "store.open" : "store.openInAgentNative",
       });
-      const primary = screen.getByRole("link", { name: "store.modDetail.get" });
-      expect(link.nextElementSibling).toBe(primary);
-      expect(primary.getAttribute("href")).toBe(
-        "/download/#store=mod/" + mod.id,
+      const primary = screen.queryByRole("link", {
+        name: "store.modDetail.get",
+      });
+      // oracle-change: a mod the Desktop release doesn't include yet has no Get or Open link.
+      const released = isReleasedMod(mod);
+      expect(link?.nextElementSibling ?? null).toBe(primary);
+      expect(primary?.getAttribute("href")).toBe(
+        released ? "/download/#store=mod/" + mod.id : undefined,
       );
-      expect(link.getAttribute("href")).toBe(
-        "openApp" in mod
-          ? "agentnative-app://store/app/" + mod.app
-          : "agentnative-app://store/mod/" + mod.id,
+      expect(link?.getAttribute("href")).toBe(
+        !released
+          ? undefined
+          : "openApp" in mod
+            ? "agentnative-app://store/app/" + mod.app
+            : "agentnative-app://store/mod/" + mod.id,
       );
       expect(
         screen

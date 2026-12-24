@@ -995,6 +995,10 @@ export const mods = [
   },
 ] as const;
 export type Mod = (typeof mods)[number];
+
+// Listed here before a Desktop release includes them. Remove an ID once it ships.
+const unreleasedMods = new Set<string>(["figcraft-explode-layers"]);
+export const isReleasedMod = (mod: Mod) => !unreleasedMods.has(mod.id);
 export type ModAppId = Mod["app"];
 
 // Replaced pictures keep their paths. The start of the file hash refreshes caches.
