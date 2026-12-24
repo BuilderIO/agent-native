@@ -132,6 +132,7 @@ function DesignEditor() {
     editorLiveEditsAndPresence,
     outOfDateFileIds,
     setFileOutOfDate,
+    outOfDateMarksRef,
   });
   // Built here, not in a provider component, because the card menu's handler
   // (inside `useEditorToolsAndVectors`) starts runs too.

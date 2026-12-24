@@ -29,6 +29,7 @@ describe("reloadOutOfDateFrame", () => {
       queueFileContentSave: vi.fn(),
       applyFileContentUpdate,
       setFileOutOfDate: vi.fn(),
+      outOfDateMarksRef: { current: new Map() },
     });
     expect(applyFileContentUpdate).toHaveBeenCalledWith(
       "badged",
@@ -62,11 +63,39 @@ describe("reloadOutOfDateFrame", () => {
       queueFileContentSave,
       applyFileContentUpdate: () => ({ status: "refused" }),
       setFileOutOfDate: vi.fn(),
+      outOfDateMarksRef: { current: new Map() },
     });
     expect(queueFileContentSave).toHaveBeenCalledWith(
       "f",
       queued.content,
       queued,
     );
+  });
+
+  it("bases a new pending edit on the read frame and keeps a later flag", async () => {
+    const newer = page("one", "agent");
+    const pendingLocalFileContentsRef = { current: new Map() };
+    const outOfDateMarksRef = { current: new Map<string, number>() };
+    const setFileOutOfDate = vi.fn();
+    await reloadOutOfDateFrame({
+      fileId: "f",
+      readLiveFileContent: async () => {
+        outOfDateMarksRef.current.set("f", 1);
+        return newer;
+      },
+      pendingLocalFileContentsRef,
+      cancelQueuedFileContentSave: vi.fn(),
+      queueFileContentSave: vi.fn(),
+      applyFileContentUpdate: () => {
+        pendingLocalFileContentsRef.current.set("f", { baseContent: "old" });
+        return { status: "accepted" };
+      },
+      setFileOutOfDate,
+      outOfDateMarksRef,
+    });
+    expect(pendingLocalFileContentsRef.current.get("f").baseContent).toBe(
+      newer,
+    );
+    expect(setFileOutOfDate).not.toHaveBeenCalled();
   });
 });

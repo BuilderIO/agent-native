@@ -172,11 +172,14 @@ export function mergeLocalEditOverNewerFrame({
     }
     root.replaceChildren(...page.childNodes);
   }
-  const doctype = newerParsed.doc.doctype
-    ? new XMLSerializer().serializeToString(newerParsed.doc.doctype) + "\n"
-    : "";
+  // Comments can sit outside <html>, so every top-level node is written back.
+  const content = Array.from(newerParsed.doc.childNodes, (node) =>
+    node === newerParsed.doc.documentElement
+      ? newerParsed.doc.documentElement.outerHTML
+      : new XMLSerializer().serializeToString(node),
+  ).join("\n");
   return {
-    content: doctype + newerParsed.doc.documentElement.outerHTML,
+    content,
     replaced,
   };
 }

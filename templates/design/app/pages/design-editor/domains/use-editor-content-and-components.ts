@@ -14,7 +14,7 @@ import {
 import { readLiteralJsxPropsAtAnchor } from "@shared/local-jsx-visual-edit";
 import { sourcePositionPrecision } from "@shared/source-mode";
 import { sourceContentHash } from "@shared/source-workspace";
-import { useState, useCallback, useRef, useMemo } from "react";
+import { useState, useCallback, useRef, useMemo, type RefObject } from "react";
 import { flushSync } from "react-dom";
 
 import { inspectCodeDataForElement } from "@/components/design/edit-panel/inspect-code-source";
@@ -115,6 +115,7 @@ export function useEditorContentAndComponents({
   editorLiveEditsAndPresence,
   outOfDateFileIds,
   setFileOutOfDate,
+  outOfDateMarksRef,
 }: {
   editorCore: EditorCore;
   editorHistory: EditorHistory;
@@ -125,6 +126,7 @@ export function useEditorContentAndComponents({
   editorLiveEditsAndPresence: EditorLiveEditsAndPresence;
   outOfDateFileIds: ReadonlySet<string>;
   setFileOutOfDate: (fileId: string, outOfDate: boolean) => void;
+  outOfDateMarksRef: RefObject<Map<string, number>>;
 }) {
   const {
     t,
@@ -839,6 +841,7 @@ export function useEditorContentAndComponents({
         queueFileContentSave,
         applyFileContentUpdate,
         setFileOutOfDate,
+        outOfDateMarksRef,
       });
     } catch (error) {
       toast.add({

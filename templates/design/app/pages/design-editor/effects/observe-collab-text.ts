@@ -213,6 +213,7 @@ export interface ReloadOutOfDateFrameArgs {
     },
   ) => { status: string };
   setFileOutOfDate: (fileId: string, outOfDate: boolean) => void;
+  outOfDateMarksRef: { current: Map<string, number> };
 }
 
 // Returns null when the save path refused the frame; it reports why itself.
@@ -224,7 +225,9 @@ export async function reloadOutOfDateFrame({
   queueFileContentSave,
   applyFileContentUpdate,
   setFileOutOfDate,
+  outOfDateMarksRef,
 }: ReloadOutOfDateFrameArgs): Promise<OutOfDateMerge | null> {
+  const marksAtStart = outOfDateMarksRef.current.get(fileId);
   // A disconnected collab doc still reports synced, so only the server is current.
   const newer = await readLiveFileContent(fileId);
   const pending = pendingLocalFileContentsRef.current.get(fileId);
@@ -262,6 +265,17 @@ export async function reloadOutOfDateFrame({
     if (pending) pendingLocalFileContentsRef.current.set(fileId, pending);
     return null;
   }
-  setFileOutOfDate(fileId, false);
+  // Without a base of its own, the new entry would take an older server copy.
+  const created = pendingLocalFileContentsRef.current.get(fileId);
+  if (!pending && created) {
+    pendingLocalFileContentsRef.current.set(fileId, {
+      ...created,
+      baseContent: newer,
+    });
+  }
+  // A change flagged during the read is newer than the frame just merged.
+  if (outOfDateMarksRef.current.get(fileId) === marksAtStart) {
+    setFileOutOfDate(fileId, false);
+  }
   return merged;
 }
