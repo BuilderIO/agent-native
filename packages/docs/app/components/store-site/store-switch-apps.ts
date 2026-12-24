@@ -296,7 +296,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   pixelmator: {
-    lead: "Keep your original Pixelmator Pro project. Export a PSD copy and open that in PhotoCraft to check the text and masks. Our JPEG resize test in LightCraft didn’t check layers. For a whole shoot, try LightCraft. If you shoot RAW, use its Mac app: the web edition in Agent-Native Desktop crashed every time we used RAW photos. If you mainly assemble finished images into a layout, try Compositor.",
+    lead: "Keep your original Pixelmator Pro project. Export a PSD copy and open that in PhotoCraft to check the text and masks. Our JPEG resize test in LightCraft didn’t check layers. If you sort photos in LightCraft, try a full-size export first. LightCraft’s 0.23.0 web edition crashed in 6 of 8 batch exports that included a 42-megapixel RAW photo and every time we exported a single RAW photo of 45 megapixels or more. If you mainly assemble finished images into a layout, try Compositor.",
     options: {
       compositor: {
         fit: "Arrange finished images in layers.",
