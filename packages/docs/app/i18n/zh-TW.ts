@@ -205,13 +205,13 @@ const messages = {
         task: "找出一列中間距過寬的徽章",
         workflow:
           "選取中間一列的六個徽章，選擇 Object → Align → Compare Gaps。過寬的間距會被橘色色帶填滿，標籤為「Gap 48 px, typical 24 px」，狀態列顯示它是 5 個間隙中的第 4 個。按 Esc 鍵清除色帶。圖形和選取範圍維持原狀。",
-        alt: "VectorCraft 中一列六個選取的彩色色塊，一處較寬的間距中有橘色色帶，標籤為 Gap 72 px, typical 24 px。",
+        alt: "VectorCraft 中一列六個選取的彩色色塊，一處較寬的間距中有橘色色帶，標籤為 Gap 48 px, typical 24 px。",
       },
       "vectorcraft-flag-fractional-edges": {
         task: "匯出 PNG 前抓出半像素邊緣",
         workflow:
-          "不選取任何物件，選擇 File → Export → Flag Fractional Edges 檢查整張圖稿。此時狀態列顯示「7 objects have fractional edges at 1x」。將游標停在上面可查看清單。標籤會指出每個問題，例如「Button: right 0.25 px」。圖形不會被移動。按 Esc 鍵清除標記。",
-        alt: "VectorCraft 中的圖形帶有橘色虛線外框和標明非整數像素邊緣的標籤，狀態列上方列出七個物件。",
+          "不選取任何物件，選擇 File → Export → Flag Fractional Edges 檢查整張圖稿。此時狀態列顯示「3 objects have fractional edges at 1x」。將游標停在上面可查看清單。標籤會指出每個問題，例如「Cafe: left, right 0.5 px」。圖形不會被移動。按 Esc 鍵清除標記。",
+        alt: "VectorCraft 中的三列彩色圖示徽章，其中三個帶有橘色虛線外框和標明非整數像素邊緣的標籤。",
       },
       "squoosh-presets": {
         task: "把照片壓縮成網頁橫幅圖",

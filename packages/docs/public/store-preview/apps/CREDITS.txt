@@ -2202,7 +2202,7 @@ The app and mod icons are original Agent-Native artwork.
 
 MuseScore Studio 4.7.8, https://github.com/musescore/MuseScore (GPL-3.0-only)
 musescore.webp: Captured from the verified official Apple silicon MuseScore 4.app
-  with a blank score (--session-type start-with-new).
+  with the Prelude in C major, BWV 846, by Johann Sebastian Bach, written out by us.
 musescore-2.webp: Captured from MuseScore 4.app rendering a synthetic MusicXML/MSCZ
   piano etude fixture inside an isolated Agent-Native profile.
 MuseScore Studio icon extracted at 256px from Contents/Resources/AppIcon.icns of

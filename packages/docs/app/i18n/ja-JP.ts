@@ -241,13 +241,13 @@ const jaJP = {
         task: "1 列の中で間隔がずれたバッジを見つける",
         workflow:
           "中央の列にある 6 個のバッジを選択し、Object → Align → Compare Gaps を選びます。広すぎる間隔がオレンジの帯で塗られ、「Gap 48 px, typical 24 px」というラベルが付きます。ステータスバーには、5 か所ある間隔の 4 番目だと示されます。Esc を押すと帯が消えます。図形と選択状態は元のままです。",
-        alt: "VectorCraft で色の付いた 6 枚のタイルが 1 列に選択され、広い間隔の 1 か所に Gap 72 px, typical 24 px というラベルの付いたオレンジの帯があります。",
+        alt: "VectorCraft で色の付いた 6 枚のタイルが 1 列に選択され、広い間隔の 1 か所に Gap 48 px, typical 24 px というラベルの付いたオレンジの帯があります。",
       },
       "vectorcraft-flag-fractional-edges": {
         task: "PNG を書き出す前に半ピクセルの端を見つける",
         workflow:
-          "何も選択していない状態で File → Export → Flag Fractional Edges を選ぶと、図面全体が確認されます。この例では、ステータスバーに「7 objects have fractional edges at 1x」と表示されます。ステータスバーにポインターを重ねると一覧が出ます。「Button: right 0.25 px」のように、ラベルが問題の箇所を示します。何も移動されません。Esc を押すとマークが消えます。",
-        alt: "VectorCraft の図形にオレンジの破線の輪郭と、端の端数を示すラベルが付き、ステータスバーの上に 7 個のオブジェクトの一覧が表示されています。",
+          "何も選択していない状態で File → Export → Flag Fractional Edges を選ぶと、図面全体が確認されます。この例では、ステータスバーに「3 objects have fractional edges at 1x」と表示されます。ステータスバーにポインターを重ねると一覧が出ます。「Cafe: left, right 0.5 px」のように、ラベルが問題の箇所を示します。何も移動されません。Esc を押すとマークが消えます。",
+        alt: "VectorCraft に色付きのアイコンバッジが 3 列に並び、そのうち 3 個にオレンジの破線の輪郭と端の端数を示すラベルが付いています。",
       },
       "squoosh-presets": {
         task: "Web ページのバナー用に写真を軽くする",

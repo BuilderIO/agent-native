@@ -2764,7 +2764,7 @@
         "id": "vectorcraft-compare-gaps",
         "version": 1,
         "base": "c390b247d77ec5ee50ac5e2bde6acb41c7fa8b9d",
-        "manifest": "647d43194760ce76325c387bb39caa91c5597271a7727d499c5ad6a47714832a",
+        "manifest": "a1c5f6bbb8720354fe2bde5756658ea31a62996b4126399da78f45f6e6a207e6",
         "patch": "634aa3797c7c1f51448a55bc040df9dcce5d41d7acdc2757aa5a27eda3146c08",
         "identity": "634aa3797c7c1f51448a55bc040df9dcce5d41d7acdc2757aa5a27eda3146c08"
       }
@@ -2780,7 +2780,7 @@
         "id": "vectorcraft-flag-fractional-edges",
         "version": 1,
         "base": "c390b247d77ec5ee50ac5e2bde6acb41c7fa8b9d",
-        "manifest": "162e262b361be4e70cc6614e5bda8ea9054d95cc43bd8f28e59a1520d5197dc1",
+        "manifest": "639bfea7ba8294cd71821ba0a4ec2598c95b3b783fe932851f1029f4ee2214b1",
         "patch": "3c863ed767d9cd2503b8c6209eb0a0592dd0d6377f797529ecf85e146eb9b5bf",
         "identity": "3c863ed767d9cd2503b8c6209eb0a0592dd0d6377f797529ecf85e146eb9b5bf"
       }
