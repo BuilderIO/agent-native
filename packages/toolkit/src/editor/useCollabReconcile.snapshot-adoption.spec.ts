@@ -106,6 +106,14 @@ function makeTabs(
     });
     return state;
   });
+  awareness.forEach((state) =>
+    state.on("change", (_changes: unknown, origin: unknown) => {
+      if (origin !== "local") return;
+      for (const peer of awareness)
+        if (peer !== state)
+          peer.getStates().set(state.clientID, state.getLocalState()!);
+    }),
+  );
 
   let savedRevision = "revision-1";
   // Saved bodies by revision, as the server reads them when it adopts one.
@@ -116,7 +124,6 @@ function makeTabs(
   let failureStatus = 503;
   const adoptionCalls: Array<{ index: number; revision: string }> = [];
   const pendingAdoptions: Array<() => void> = [];
-  const outsideWrites = new Set<string>();
   const heldTabs = new Set<number>();
   const heldAnswers: Array<() => void> = [];
   // The server's half, as `adoptSnapshotOnce` does it: one adoption per
@@ -137,10 +144,6 @@ function makeTabs(
           reject(
             Object.assign(new Error("unavailable"), { status: failureStatus }),
           );
-          return;
-        }
-        if (request.keepsDeletedSince && outsideWrites.has(request.revision)) {
-          resolve({ status: "declined" });
           return;
         }
         const marker = server.getMap("agentNativeSnapshotAdoption");
@@ -404,8 +407,6 @@ function makeTabs(
             );
         });
       }),
-    /** Marks a saved body as one no tab saved, such as a restore. */
-    writeOutside: (revision: string) => outsideWrites.add(revision),
     rebaseWithoutRevision: () => {
       rebaseWithoutRevision = true;
     },
@@ -883,7 +884,6 @@ describe("useCollabReconcile — snapshot adoption", () => {
         mergedLocalSave: { sent: WORD, value, revision: answer.revision },
       });
       tabs.saveRevision(answer.revision);
-      if (!registers) tabs.writeOutside(answer.revision);
       // The deletion is saved first, and that tab has nothing left to save, so
       // it takes the next saved body in as soon as it hears of it: a second
       // after the saving tab hears its answer.
@@ -1102,107 +1102,226 @@ describe("useCollabReconcile — snapshot adoption", () => {
       }
     });
 
-    // Either tab can read the saved body before the sender hears the answer.
-    // Only the server knows whether a tab saved that body.
-    it.each([
-      ["keeps it deleted when the deleting tab reads that save", 0, false],
-      ["keeps it deleted when the sender reads its own save", 1, false],
-      ["takes it back when an outside write brings it on purpose", 0, true],
-    ])("%s", async (_what, reader, outside) => {
+    // Two tabs that save what they type; each hears of saved bodies on its own.
+    const pair = async (first = SEED) => {
       vi.useFakeTimers();
       const tabs = makeTabs(2, {
         visible: true,
         adoption: "server",
         seed: SEED,
       });
-      const turns = async (count: number) => {
+      tabs.registerTyping();
+      const tight = (body: string) => body.replace(/\n{3,}/g, "\n\n");
+      tabs.setOptions({
+        isEditorFocused: () => false,
+        normalizeValue: tight,
+        serverHoldsLiveChanges: (base, holder, other) =>
+          holds(tight(base), holder, tight(other)),
+      });
+      const saved = (value: string, revision: number) => {
+        tabs.saveRevision(`revision-${revision}`);
+        return {
+          value,
+          revision: `revision-${revision}`,
+          updatedAt: `2024-01-01T00:00:0${revision}.000Z`,
+        };
+      };
+      const seconds = async (count: number) => {
         for (let turn = 0; turn < count; turn += 1) {
           await act(async () => vi.advanceTimersByTimeAsync(1000));
           tabs.settleAdoptions();
         }
       };
-      tabs.registerTyping();
+      tabs.render(saved(first, 1));
+      await act(async () => vi.advanceTimersByTimeAsync(30));
+      return { tabs, saved, seconds };
+    };
+
+    // Either tab can read the saved body before the sender hears the answer.
+    it.each([
+      ["the deleting tab reads that save", 0],
+      ["the sender reads its own save", 1],
+    ])("stays deleted when %s before its answer", async (_what, reader) => {
+      const { tabs, saved, seconds } = await pair();
       try {
-        tabs.setOptions({
-          isEditorFocused: () => false,
-          serverHoldsLiveChanges: holds,
-        });
-        const saved = (value: string, revision: number) => ({
-          value,
-          revision: `revision-${revision}`,
-          updatedAt: `2024-01-01T00:00:0${revision}.000Z`,
-        });
         const first = saved(SEED, 1);
-        tabs.render(first);
-        await act(async () => vi.advanceTimersByTimeAsync(30));
         tabs.type(1, " WORD", 17);
         tabs.push(1);
         tabs.deleteRange(0, 17, 22);
         tabs.type(0, " more", 55);
         tabs.push(0);
-        tabs.saveRevision("revision-2");
-        tabs.renderEach([saved(DELETED, 2), first]);
-        await turns(1);
+        const deletion = saved(DELETED, 2);
+        tabs.renderEach([deletion, first]);
+        await seconds(1);
+
+        const answer = saved(ANSWER, 3);
+        tabs.renderEach(reader === 0 ? [answer, first] : [deletion, answer]);
+        await seconds(6);
         expect(tabs.markdown()).toEqual([DELETED, DELETED]);
 
-        if (outside) tabs.writeOutside("revision-3");
-        tabs.saveRevision("revision-3");
-        tabs.renderEach(
-          reader === 0
-            ? [saved(ANSWER, 3), first]
-            : [saved(DELETED, 2), saved(ANSWER, 3)],
-        );
-        await turns(8);
-        const expected = outside ? ANSWER : DELETED;
-        expect(tabs.markdown()).toEqual([expected, expected]);
-        expect(tabs.serverMarkdown()).toBe(expected);
+        tabs.setTabOptions(1, {
+          mergedLocalSave: {
+            sent: WORD,
+            value: ANSWER,
+            revision: answer.revision,
+          },
+        });
+        tabs.render(answer);
+        await seconds(20);
+        expect(tabs.markdown()).toEqual([DELETED, DELETED]);
+        expect(tabs.serverMarkdown()).toBe(DELETED);
+        expect(tabs.reconciled.at(-1)?.status).toBe("merged");
       } finally {
         tabs.dispose();
       }
     });
 
-    it("keeps a saved word deleted when the deleting tab had not read that save", async () => {
-      vi.useFakeTimers();
-      const tabs = makeTabs(2, {
-        visible: true,
-        adoption: "server",
-        seed: SEED,
-      });
-      tabs.registerTyping();
+    // The page can be stored with other blank lines than an editor writes.
+    it.each([
+      ["", SEED, 0],
+      [", stored with other blank lines", SEED.replaceAll("\n\n", "\n\n\n"), 0],
+      [", with a slow live connection", SEED, 12],
+    ])(
+      "stays deleted when only the sender had read its save%s",
+      async (_how, first, lag) => {
+        const { tabs, saved, seconds } = await pair(first);
+        try {
+          tabs.type(1, " WORD", 17);
+          tabs.push(1);
+          const sent = saved(WORD, 2);
+          tabs.renderEach([saved(first, 1), sent]);
+          await seconds(1);
+          tabs.deleteRange(0, 17, 22);
+          tabs.push(0);
+          tabs.type(0, " more", 55);
+          if (!lag) tabs.push(0);
+          // The save was written on the first body, so the word looks new.
+          const answer = saved(ANSWER, 3);
+          tabs.setTabOptions(0, {
+            mergedLocalSave: {
+              sent: DELETED,
+              value: ANSWER,
+              revision: answer.revision,
+            },
+          });
+          tabs.render(answer);
+          await seconds(lag);
+          tabs.push(0);
+          await seconds(12);
+          expect(tabs.markdown()).toEqual([DELETED, DELETED]);
+          // The sender's host hears of the merge and saves its text.
+          expect(tabs.reconciled).toEqual([
+            { status: "merged", baseRevision: "revision-2" },
+          ]);
+          tabs.render(saved(DELETED, 4));
+          await seconds(20);
+          expect(tabs.markdown()).toEqual([DELETED, DELETED]);
+          expect(tabs.serverMarkdown()).toBe(DELETED);
+        } finally {
+          tabs.dispose();
+        }
+      },
+    );
+
+    it("waits when the word arrives live only after its save was read", async () => {
+      const { tabs, saved, seconds } = await pair();
       try {
-        tabs.setOptions({
-          isEditorFocused: () => false,
-          serverHoldsLiveChanges: holds,
-        });
-        const saved = (value: string, revision: number) => ({
-          value,
-          revision: `revision-${revision}`,
-          updatedAt: `2024-01-01T00:00:0${revision}.000Z`,
-        });
-        tabs.render(saved(SEED, 1));
-        await act(async () => vi.advanceTimersByTimeAsync(30));
+        const first = saved(SEED, 1);
+        tabs.type(0, " more", 55);
+        tabs.push(0);
+        tabs.type(1, " WORD", 17);
+        tabs.renderEach([saved(WORD, 2), first]);
+        await act(async () => vi.advanceTimersByTimeAsync(500));
+        expect(tabs.markdown()[0]).toBe(DELETED);
+
+        tabs.push(1);
+        tabs.deleteRange(0, 17, 22);
+        tabs.push(0);
+        expect(tabs.markdown()).toEqual([DELETED, DELETED]);
+        await seconds(10);
+        expect(tabs.markdown()).toEqual([DELETED, DELETED]);
+        expect(tabs.adoptionCalls).toEqual([]);
+      } finally {
+        tabs.dispose();
+      }
+    });
+
+    it.each([
+      ["its live change is late", 5],
+      ["its live change never arrives", null],
+    ])(
+      "keeps the word when the other tab undoes a saved deletion and %s",
+      async (_when, livesAfter) => {
+        const { tabs, saved, seconds } = await pair();
+        try {
+          tabs.type(1, " WORD", 17);
+          tabs.push(1);
+          tabs.render(saved(WORD, 2));
+          await seconds(4);
+          tabs.deleteRange(0, 17, 22);
+          tabs.type(0, " more", 55);
+          tabs.push(0);
+          tabs.render(saved(DELETED, 3));
+          await seconds(4);
+          expect(tabs.markdown()).toEqual([DELETED, DELETED]);
+
+          tabs.type(1, " WORD", 17);
+          tabs.render(saved(ANSWER, 4));
+          await seconds(livesAfter ?? 45);
+          if (livesAfter !== null) {
+            tabs.push(1);
+            await seconds(20);
+            expect(tabs.markdown()).toEqual([ANSWER, ANSWER]);
+            expect(tabs.serverMarkdown()).toBe(ANSWER);
+          }
+          for (const text of tabs.markdown()) expect(text).toContain("WORD");
+          expect(tabs.serverMarkdown()).toContain("WORD");
+        } finally {
+          tabs.dispose();
+        }
+      },
+    );
+
+    it("doesn't delete the word again when the tab that deleted it undoes that", async () => {
+      const { tabs, saved, seconds } = await pair();
+      try {
         tabs.type(1, " WORD", 17);
         tabs.push(1);
-        tabs.saveRevision("revision-2");
+        const sent = saved(WORD, 2);
+        tabs.render(sent);
+        await seconds(4);
         tabs.deleteRange(0, 17, 22);
         tabs.type(0, " more", 55);
         tabs.push(0);
-        // The save was written on the first body, so the word looks new to it.
-        tabs.setTabOptions(0, {
-          mergedLocalSave: {
-            sent: DELETED,
-            value: ANSWER,
-            revision: "revision-3",
-          },
-        });
-        tabs.saveRevision("revision-3");
-        tabs.renderEach([saved(ANSWER, 3), saved(WORD, 2)]);
-        for (let turn = 0; turn < 8; turn += 1) {
-          await act(async () => vi.advanceTimersByTimeAsync(1000));
-          tabs.settleAdoptions();
-        }
-        expect(tabs.markdown()).toEqual([DELETED, DELETED]);
-        expect(tabs.serverMarkdown()).toBe(DELETED);
+        tabs.renderEach([saved(DELETED, 3), sent]);
+        await seconds(1);
+
+        // Its live updates fail, but its save arrives.
+        tabs.type(0, " WORD", 17);
+        tabs.render(saved(ANSWER, 4));
+        await seconds(60);
+        expect(tabs.markdown()[0]).toBe(ANSWER);
+        // A merge would have the other host save the page without the word.
+        expect(tabs.reconciled).toEqual([]);
+      } finally {
+        tabs.dispose();
+      }
+    });
+
+    it("takes the word back when nobody answers for the save that brings it", async () => {
+      const { tabs, saved, seconds } = await pair();
+      try {
+        tabs.type(1, " WORD", 17);
+        tabs.push(1);
+        tabs.deleteRange(0, 17, 22);
+        tabs.type(0, " more", 55);
+        tabs.push(0);
+        tabs.render(saved(DELETED, 2));
+        await seconds(1);
+        tabs.render(saved(ANSWER, 3));
+        await seconds(45);
+        expect(tabs.markdown()).toEqual([ANSWER, ANSWER]);
+        expect(tabs.serverMarkdown()).toBe(ANSWER);
       } finally {
         tabs.dispose();
       }
@@ -1250,9 +1369,14 @@ describe("useCollabReconcile — snapshot adoption", () => {
       }
     });
 
-    it("takes in sent text the sender never showed, which no tab saved", async () => {
+    it("takes in sent text the tab never showed, which nobody deleted", async () => {
       const { tabs } = await deleteWhileSaving(false);
       try {
+        // The tabs wait for one that knows of a deletion before they take it in.
+        for (let turn = 0; turn < 30; turn += 1) {
+          await act(async () => vi.advanceTimersByTimeAsync(1000));
+          tabs.settleAdoptions();
+        }
         expect(tabs.markdown()).toEqual([ANSWER, ANSWER]);
       } finally {
         tabs.dispose();

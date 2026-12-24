@@ -38,34 +38,6 @@ export async function readDocumentBodyIntents(args: {
   }));
 }
 
-/** Whether one of these editors saved every body in the range. */
-export async function openEditorsSavedBodies(args: {
-  db: ContentDb;
-  ownerEmail: string;
-  documentId: string;
-  afterRevision: number;
-  throughRevision: number;
-  editorSessionIds: string[];
-}): Promise<boolean> {
-  const count = args.throughRevision - args.afterRevision;
-  if (count < 1) return false;
-  const intents = await readDocumentBodyIntents(args);
-  // A save that changed nothing names a revision someone else wrote.
-  const saved = new Set(
-    intents
-      .filter(
-        ({ canonicalChanged, writerId }) =>
-          canonicalChanged &&
-          writerId.startsWith("browser:") &&
-          args.editorSessionIds.some((session) =>
-            writerId.endsWith(`:${session}`),
-          ),
-      )
-      .map(({ committedRevision }) => committedRevision),
-  );
-  return saved.size === count;
-}
-
 export async function findDocumentBodyIntent(args: {
   db: ContentDb;
   ownerEmail: string;

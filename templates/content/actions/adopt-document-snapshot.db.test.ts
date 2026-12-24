@@ -83,11 +83,7 @@ async function currentRevision(): Promise<string> {
 }
 
 function adopt(
-  input: {
-    revision: string;
-    adoptionUpdateBase64: string;
-    keepsDeleted?: { revision: string; editorSessionIds: string[] };
-  },
+  input: { revision: string; adoptionUpdateBase64: string },
   options: { userEmail?: string; caller?: "frontend" } = {},
 ) {
   const userEmail = options.userEmail ?? OWNER;
@@ -131,48 +127,6 @@ describe("adopt-document-snapshot", () => {
     });
     expect(result.status).toBe("stale");
     expect(body(result.stateBase64)).toBe("");
-  });
-
-  // The live doc may leave out text a saved body brought only when open tabs
-  // saved it. A restore or an agent's edit brings its text on purpose.
-  it.each([
-    ["adopted", "open tabs saved every body", ["tab-a", "tab-b"], true],
-    ["declined", "one body has no tab's save", ["tab-a", null], true],
-    [
-      "declined",
-      "a tab's save left another's body as is",
-      ["tab-a", "tab-b"],
-      false,
-    ],
-    ["declined", "a tab that saved one is closed", ["tab-a", "closed"], true],
-  ])("answers %s when %s", async (status, _when, savers, changed) => {
-    await getDb()
-      .update(schema.documents)
-      .set({ bodyRevision: 2 })
-      .where(eq(schema.documents.id, DOCUMENT_ID));
-    for (const [index, session] of savers.entries())
-      if (session)
-        await getDb()
-          .insert(schema.documentBodyIntents)
-          .values({
-            id: `${DOCUMENT_ID}-${session}`,
-            ownerEmail: OWNER,
-            documentId: DOCUMENT_ID,
-            writerId: `browser:${OWNER}:${session}`,
-            operationId: `${session}:1`,
-            authoredBaseRevision: 0,
-            committedRevision: index + 1,
-            canonicalChanged: index === 0 || changed,
-          });
-    const result = await adopt({
-      revision: await currentRevision(),
-      adoptionUpdateBase64: proposal(10),
-      keepsDeleted: {
-        revision: documentRevisionToken(0, "Page before."),
-        editorSessionIds: ["tab-a", "tab-b"],
-      },
-    });
-    expect(result.status).toBe(status);
   });
 
   it("belongs to the browser editor of someone who can edit the page", async () => {

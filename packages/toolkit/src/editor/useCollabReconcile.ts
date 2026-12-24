@@ -66,6 +66,14 @@ const PEER_SETTLE_MS = 2500;
 // converged the doc by then (it never refetched), adopt it rather than keep a
 // Yjs doc that disagrees with SQL until the next reload drops unsaved text.
 const LEAD_FAILOVER_MS = PEER_SETTLE_MS * 2;
+/**
+ * How long a saved body that only brings back text deleted here waits for the
+ * editor that knows of the deletion. That editor needs both the live deletion
+ * and word of this wait, which a polled connection can bring over ten seconds
+ * late.
+ */
+const DELETED_TEXT_WAIT_MS = 30_000;
+const DELETED_TEXT_CHECK_MS = 500;
 const CATCH_UP_ATTEMPTS = 3;
 const CATCH_UP_RETRY_MS = 2000;
 const ADOPTION_RETRY_MS = 1000;
@@ -185,26 +193,16 @@ export interface UseCollabReconcileOptions {
    * rejection retries with backoff, except a 4xx other than 404, 408 or 429, which
    * stops; the snapshot is never applied here alone. Leave it unset and the
    * snapshot is applied locally.
-   *
-   * With `keepsDeletedSince`, the live doc leaves out text that the bodies
-   * saved after that revision brought, because it was shown here and deleted
-   * since. The server must answer `declined` unless open editors saved all of
-   * those bodies: an outside write, such as a restore, brings its text on
-   * purpose. The snapshot is then taken in as usual.
    */
   requestSnapshotAdoption?: (request: {
     revision: string;
     update: Uint8Array;
-    keepsDeletedSince?: string;
-  }) => Promise<
-    | {
-        status: "adopted" | "already-adopted" | "rebase" | "stale";
-        adoptedRevision?: string | null;
-        adoptedBody?: string | null;
-        state: Uint8Array;
-      }
-    | { status: "declined" }
-  >;
+  }) => Promise<{
+    status: "adopted" | "already-adopted" | "rebase" | "stale";
+    adoptedRevision?: string | null;
+    adoptedBody?: string | null;
+    state: Uint8Array;
+  }>;
   /**
    * Flipping editability around the initial seed emits `update` unless this is
    * set. Set it when `update` saves the document, so that the flip is not
@@ -358,13 +356,6 @@ export function useCollabReconcile({
     ydoc: null,
     texts: [],
   });
-  const shownCheckRef = useRef<{
-    revision: string;
-    baseRevision: string;
-    live: string;
-    deletedSince: boolean;
-  } | null>(null);
-  const declinedDeletionRef = useRef<string | null>(null);
   const lastTypedAtRef = useRef(0);
   const lastAppliedValueRef = useRef<string | null>(null);
   const lastAppliedSerializedRef = useRef<string | null>(null);
@@ -726,6 +717,7 @@ export function useCollabReconcile({
     editable: boolean;
     deadline: number | null;
     leadDeadline: number | null;
+    deletedTextDeadline: number | null;
     catchUpFailures: number;
   } | null>(null);
 
@@ -758,6 +750,7 @@ export function useCollabReconcile({
         editable,
         deadline: null,
         leadDeadline: null,
+        deletedTextDeadline: null,
         catchUpFailures: 0,
       };
     }
@@ -805,7 +798,6 @@ export function useCollabReconcile({
       sent: string;
       writtenOn: string;
       deletedSince: boolean;
-      keepsDeletedSince?: string;
     } | null => {
       const base = authoritativeBaseRef.current;
       const save = mergedLocalSaveRef.current;
@@ -827,63 +819,77 @@ export function useCollabReconcile({
         ? { sent: save.sent, writtenOn, deletedSince: true }
         : null;
     };
-    // The same for a body this editor knows no answer for, saved by another
-    // editor or by its own save still out: it showed everything the body has
-    // over the doc, so what is missing was deleted since. An outside write can
-    // bring the same text on purpose, and only the server knows who saved the
-    // body, so it can decline (`keepsDeletedSince`). A body that also removes
-    // text is taken in as usual: its removal may not have arrived live yet.
-    const shownThenDeleted = (): ReturnType<typeof answeredSave> => {
+    // Whether a newer body only brings text this editor showed and no longer
+    // has. Someone may have deleted it since, or put it back on purpose before
+    // that arrived live, and this editor can't tell which.
+    const bringsBackShown = (): boolean => {
       const base = authoritativeBaseRef.current;
-      const { serverHoldsLiveChanges: holds, getMarkdown: read } =
-        reconcileCallbacksRef.current;
+      const {
+        serverHoldsLiveChanges: holds,
+        getMarkdown: read,
+        normalizeValue: normalize,
+      } = reconcileCallbacksRef.current;
       const shown = shownLiveRef.current;
       if (
         !base ||
         !holds ||
-        !requestSnapshotAdoption ||
         !contentRevision ||
         contentRevision === base.revision ||
-        contentRevision === declinedDeletionRef.current ||
         shown.ydoc !== ydoc ||
-        shown.texts.length === 0
+        !onlyInserts(normalize(base.value), normalize(value))
       )
-        return null;
+        return false;
       const live = read(editor);
-      let checked = shownCheckRef.current;
-      if (
-        checked?.revision !== contentRevision ||
-        checked.baseRevision !== base.revision ||
-        checked.live !== live
-      ) {
-        checked = {
-          revision: contentRevision,
-          baseRevision: base.revision,
-          live,
-          deletedSince:
-            onlyInserts(base.value, value) &&
-            !holds(base.value, live, value) &&
-            [...shown.texts]
-              .reverse()
-              .some(
-                (text) =>
-                  holds(base.value, text, value) || holds(live, text, value),
-              ),
-        };
-        shownCheckRef.current = checked;
-      }
-      return checked.deletedSince
-        ? {
-            sent: value,
-            writtenOn: base.value,
-            deletedSince: true,
-            keepsDeletedSince: base.revision,
-          }
-        : null;
+      return (
+        !holds(base.value, live, value) &&
+        shown.texts.some(
+          (text) => holds(base.value, text, value) || holds(live, text, value),
+        )
+      );
     };
-    // The answer to this editor's own save can bring text it deleted before it
-    // read the body with that text: the server saw no deletion in the save.
-    const accountedFor = () => shownThenDeleted() ?? answeredSave();
+    // Tells the peers which body this editor waits to hear of. An editor whose
+    // person put the text back has it, so it doesn't wait.
+    const tellMissingText = (revision: string | null) => {
+      const told = awareness?.getLocalState()?.missingTextOf ?? null;
+      if (told !== revision)
+        awareness?.setLocalStateField("missingTextOf", revision);
+    };
+    const peerMissesText = (): boolean =>
+      [...(awareness?.getStates() ?? [])].some(
+        ([client, state]) =>
+          client !== ydoc?.clientID && state.missingTextOf === contentRevision,
+      );
+    // Whether the live doc lacks text that both this body and its base have:
+    // that text was deleted since the base.
+    const lacksBaseText = (): boolean => {
+      const base = authoritativeBaseRef.current;
+      const {
+        serverHoldsLiveChanges: holds,
+        getMarkdown: read,
+        normalizeValue: normalize,
+      } = reconcileCallbacksRef.current;
+      if (
+        !base ||
+        !holds ||
+        !contentRevision ||
+        contentRevision === base.revision
+      )
+        return false;
+      const before = normalize(base.value);
+      const live = read(editor);
+      return (
+        live !== before &&
+        !onlyInserts(before, live) &&
+        onlyInserts(before, normalize(value))
+      );
+    };
+    // And has everything this body adds to the base.
+    const holdsRest = (): boolean => {
+      const base = authoritativeBaseRef.current;
+      const { serverHoldsLiveChanges: holds, getMarkdown: read } =
+        reconcileCallbacksRef.current;
+      return !!base && !!holds && holds(base.value, read(editor), value);
+    };
     const apply = (deferred = false) => {
       if (cancelled || editor.isDestroyed) return;
       const callbacks = reconcileCallbacksRef.current;
@@ -1144,11 +1150,33 @@ export function useCollabReconcile({
           !contentUpdatedAt ||
           contentUpdatedAt > lastAppliedUpdatedAtRef.current);
 
-      // Only an editor that sent or showed the text can tell that it was deleted
-      // since. Any other would take it for new and put it back, so this one
-      // doesn't leave the snapshot to the lead or wait for its peers to settle.
+      // Only the editor that sent the text can tell that it was deleted since.
+      // Any other would take it for new and put it back, so this one doesn't
+      // leave the snapshot to the lead or wait for its peers to settle.
       const deletedSinceSave =
-        !!requestSnapshotAdoption && !!accountedFor()?.deletedSince;
+        !!requestSnapshotAdoption && !!answeredSave()?.deletedSince;
+
+      if (
+        collab &&
+        externalNewer &&
+        !!requestSnapshotAdoption &&
+        !deletedSinceSave &&
+        peerCountRef.current > 0 &&
+        bringsBackShown()
+      ) {
+        peerWait.deletedTextDeadline ??= Date.now() + DELETED_TEXT_WAIT_MS;
+        const remaining = peerWait.deletedTextDeadline - Date.now();
+        if (remaining > 0) {
+          tellMissingText(contentRevision ?? null);
+          // The answer to this editor's own save can end the wait.
+          retry = setTimeout(
+            () => apply(deferred),
+            Math.min(remaining, DELETED_TEXT_CHECK_MS),
+          );
+          return;
+        }
+      }
+      tellMissingText(null);
 
       if (collab && !isLeadClient && !deletedSinceSave) {
         peerWait.deadline = null;
@@ -1160,6 +1188,8 @@ export function useCollabReconcile({
           return;
         }
         peerWait.leadDeadline ??= Date.now() + LEAD_FAILOVER_MS;
+        const deletedForPeer =
+          peerMissesText() && lacksBaseText() && holdsRest();
         const leadRemaining = peerWait.leadDeadline - Date.now();
         if (leadRemaining > 0) {
           retry = setTimeout(() => apply(deferred), leadRemaining);
@@ -1168,7 +1198,13 @@ export function useCollabReconcile({
         // A live doc that moved on since the last snapshot holds typing the
         // snapshot predates (a peer's save lags the Yjs state); adopting it
         // would delete that text for every peer. SQL catches up on the next save.
-        if (!editorUnchangedSinceApply) {
+        // Where a peer misses text that this editor's base has, that text was
+        // deleted since, and the peer waits for this editor to say so.
+        if (!editorUnchangedSinceApply && !deletedForPeer) {
+          if (leadRemaining > -DELETED_TEXT_WAIT_MS && lacksBaseText()) {
+            retry = setTimeout(() => apply(deferred), DELETED_TEXT_CHECK_MS);
+            return;
+          }
           peerWait.leadDeadline = null;
           return;
         }
@@ -1325,7 +1361,6 @@ export function useCollabReconcile({
           target: ProseMirrorNode,
           settle: () => void,
           onTaken?: () => void,
-          keepsDeletedSince?: string,
         ) => {
           if (!adoptSnapshot || !ydoc || !contentRevision) return;
           let update: Uint8Array;
@@ -1411,118 +1446,118 @@ export function useCollabReconcile({
               release();
               return;
             }
-            void adoptSnapshot({
-              revision: contentRevision,
-              update,
-              ...(keepsDeletedSince ? { keepsDeletedSince } : {}),
-            }).then((result) => {
-              if (result.status === "declined") {
-                declinedDeletionRef.current = contentRevision;
-                release();
-                if (!cancelled && !editor.isDestroyed)
-                  retry = setTimeout(() => apply(deferred), 0);
-                return;
-              }
-              if (editor.isDestroyed) {
-                release();
-                return;
-              }
-              const held = reconcileCallbacksRef.current.getMarkdown(editor);
-              isSettingContentRef.current = true;
-              try {
-                applyUpdate(ydoc, result.state, SNAPSHOT_ADOPTION_ORIGIN);
-              } catch (error) {
-                isSettingContentRef.current = false;
-                fail(error);
-                return;
-              }
-              isSettingContentRef.current = false;
-              release();
-              // Applied silently, so a host left on the older text would
-              // save it back. `settle` reports the change itself when it
-              // runs and finds text other than `beforeMarkdown`.
-              const applied = reconcileCallbacksRef.current.getMarkdown(editor);
-              const settleReports =
-                !cancelled &&
-                result.status !== "stale" &&
-                result.status !== "rebase" &&
-                applied !== beforeMarkdown;
-              if (applied !== held && !settleReports) {
-                reconcileCallbacksRef.current.onRemoteSnapshotChange?.(applied);
-              }
-              const taken =
-                result.status === "adopted" ||
-                result.status === "already-adopted";
-              if (result.status === "adopted") onTaken?.();
-              // For `rebase`, a marker past the one this proposal held is
-              // another editor's adoption, whose body is the new base. With
-              // the marker unchanged, the server held live edits the
-              // proposal lacked, and the base stands.
-              const markerMoved =
-                result.status === "rebase" &&
-                result.adoptedRevision !== proposedMarker;
-              const adopted = taken
-                ? { value, revision: contentRevision }
-                : markerMoved &&
-                    typeof result.adoptedRevision === "string" &&
-                    typeof result.adoptedBody === "string"
-                  ? {
-                      value: result.adoptedBody,
-                      revision: result.adoptedRevision,
-                    }
-                  : null;
-              if (adopted) seenAdoptionRef.current = adopted.revision;
-              if (cancelled) {
-                // The newer snapshot that cancelled this one is planned
-                // against the revision the doc holds.
-                if (adopted && authoritativeBaseRef.current === proposedBase) {
-                  authoritativeBaseRef.current = adopted;
+            void adoptSnapshot({ revision: contentRevision, update }).then(
+              (result) => {
+                if (editor.isDestroyed) {
+                  release();
+                  return;
                 }
-                return;
-              }
-              // A newer body was saved meanwhile; it arrives as its own
-              // snapshot, measured against the base this one would replace.
-              if (result.status === "stale") return;
-              if (result.status === "rebase") {
-                if (
-                  (markerMoved && !adopted) ||
-                  stateHoldsAll(update, result.state)
-                ) {
-                  console.warn(
-                    "The server sent a saved snapshot back to rebuild on a doc it did not send",
-                    result.adoptedRevision,
+                const held = reconcileCallbacksRef.current.getMarkdown(editor);
+                isSettingContentRef.current = true;
+                try {
+                  applyUpdate(ydoc, result.state, SNAPSHOT_ADOPTION_ORIGIN);
+                } catch (error) {
+                  isSettingContentRef.current = false;
+                  fail(error);
+                  return;
+                }
+                isSettingContentRef.current = false;
+                release();
+                // Applied silently, so a host left on the older text would
+                // save it back. `settle` reports the change itself when it
+                // runs and finds text other than `beforeMarkdown`.
+                const applied =
+                  reconcileCallbacksRef.current.getMarkdown(editor);
+                const settleReports =
+                  !cancelled &&
+                  result.status !== "stale" &&
+                  result.status !== "rebase" &&
+                  applied !== beforeMarkdown;
+                if (applied !== held && !settleReports) {
+                  reconcileCallbacksRef.current.onRemoteSnapshotChange?.(
+                    applied,
+                  );
+                }
+                const taken =
+                  result.status === "adopted" ||
+                  result.status === "already-adopted";
+                if (result.status === "adopted") onTaken?.();
+                // For `rebase`, a marker past the one this proposal held is
+                // another editor's adoption, whose body is the new base. With
+                // the marker unchanged, the server held live edits the
+                // proposal lacked, and the base stands.
+                const markerMoved =
+                  result.status === "rebase" &&
+                  result.adoptedRevision !== proposedMarker;
+                const adopted = taken
+                  ? { value, revision: contentRevision }
+                  : markerMoved &&
+                      typeof result.adoptedRevision === "string" &&
+                      typeof result.adoptedBody === "string"
+                    ? {
+                        value: result.adoptedBody,
+                        revision: result.adoptedRevision,
+                      }
+                    : null;
+                if (adopted) seenAdoptionRef.current = adopted.revision;
+                if (cancelled) {
+                  // The newer snapshot that cancelled this one is planned
+                  // against the revision the doc holds.
+                  if (
+                    adopted &&
+                    authoritativeBaseRef.current === proposedBase
+                  ) {
+                    authoritativeBaseRef.current = adopted;
+                  }
+                  return;
+                }
+                // A newer body was saved meanwhile; it arrives as its own
+                // snapshot, measured against the base this one would replace.
+                if (result.status === "stale") return;
+                if (result.status === "rebase") {
+                  if (
+                    (markerMoved && !adopted) ||
+                    stateHoldsAll(update, result.state)
+                  ) {
+                    console.warn(
+                      "The server sent a saved snapshot back to rebuild on a doc it did not send",
+                      result.adoptedRevision,
+                    );
+                    return;
+                  }
+                  const rebases = adoptionRebasesRef.current;
+                  if (rebases.revision !== contentRevision) {
+                    rebases.revision = contentRevision;
+                    rebases.count = 0;
+                  }
+                  rebases.count += 1;
+                  if (adopted) {
+                    authoritativeBaseRef.current = adopted;
+                    reportedConflictRevisionRef.current = null;
+                    const callbacks = reconcileCallbacksRef.current;
+                    const markdown = callbacks.getMarkdown(editor);
+                    // A doc that is exactly that revision holds no typing
+                    // this snapshot could overwrite.
+                    if (markdown === callbacks.normalizeValue(adopted.value)) {
+                      lastAppliedValueRef.current = adopted.value;
+                      lastAppliedSerializedRef.current = markdown;
+                    }
+                  }
+                  // Plan this snapshot again on the doc the server sent.
+                  retry = setTimeout(
+                    () => apply(deferred),
+                    rebases.count <= ADOPTION_REBASES_BEFORE_BACKOFF
+                      ? 0
+                      : backoff(
+                          rebases.count - ADOPTION_REBASES_BEFORE_BACKOFF,
+                        ),
                   );
                   return;
                 }
-                const rebases = adoptionRebasesRef.current;
-                if (rebases.revision !== contentRevision) {
-                  rebases.revision = contentRevision;
-                  rebases.count = 0;
-                }
-                rebases.count += 1;
-                if (adopted) {
-                  authoritativeBaseRef.current = adopted;
-                  reportedConflictRevisionRef.current = null;
-                  const callbacks = reconcileCallbacksRef.current;
-                  const markdown = callbacks.getMarkdown(editor);
-                  // A doc that is exactly that revision holds no typing
-                  // this snapshot could overwrite.
-                  if (markdown === callbacks.normalizeValue(adopted.value)) {
-                    lastAppliedValueRef.current = adopted.value;
-                    lastAppliedSerializedRef.current = markdown;
-                  }
-                }
-                // Plan this snapshot again on the doc the server sent.
-                retry = setTimeout(
-                  () => apply(deferred),
-                  rebases.count <= ADOPTION_REBASES_BEFORE_BACKOFF
-                    ? 0
-                    : backoff(rebases.count - ADOPTION_REBASES_BEFORE_BACKOFF),
-                );
-                return;
-              }
-              settle();
-            }, fail);
+                settle();
+              },
+              fail,
+            );
           };
           propose();
         };
@@ -1534,7 +1569,7 @@ export function useCollabReconcile({
           authoritativeBase.revision !== contentRevision
         ) {
           const serverDoc = parse?.(editor, value) ?? null;
-          let answered = accountedFor();
+          let answered = answeredSave();
           let planBase = answered?.sent ?? authoritativeBase.value;
           let baseDoc = parse?.(editor, planBase) ?? null;
           // This editor took in a newer body while the save was out. What that
@@ -1732,12 +1767,7 @@ export function useCollabReconcile({
             }
             const target =
               plan.status === "noop" ? editor.state.doc : plan.mergedDoc;
-            adoptThroughServer(
-              target,
-              settleMerged,
-              () => countMergeOnce(0),
-              answered?.keepsDeletedSince,
-            );
+            adoptThroughServer(target, settleMerged, () => countMergeOnce(0));
             return;
           }
           if (serverHoldsLive()) {
@@ -1822,6 +1852,7 @@ export function useCollabReconcile({
       if (retry) clearTimeout(retry);
       for (const abandon of [...backoffs]) abandon();
       setAsideReplanRef.current = null;
+      tellMissingText(null);
     };
   }, [
     contentUpdatedAt,
@@ -1830,6 +1861,7 @@ export function useCollabReconcile({
     acknowledgedLocalSnapshot,
     editor,
     ydoc,
+    awareness,
     editable,
     value,
     collab,
