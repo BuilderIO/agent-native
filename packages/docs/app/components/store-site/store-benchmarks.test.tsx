@@ -137,8 +137,8 @@ it("counts only the apps with a score at the chosen weights", () => {
     fireEvent.change(view.getByRole("slider", { name: "Compatibility" }), {
       target: { value: "100" },
     });
-  // oracle-change: Univer Sheets has a file grade now and is back in the ranking.
-  expect(text()).toContain("Showing 12 of 53 ranked apps");
+  // oracle-change: Memos is on hold until its file check is finished.
+  expect(text()).toContain("Showing 12 of 52 ranked apps");
   compatibility();
   fireEvent.click(view.getByRole("button", { name: "Coding tools" }));
   expect(chart(view)).toEqual([]);
@@ -177,9 +177,9 @@ it("says how many ranked apps have a score when fewer than 12 do", () => {
   const scored = chart(view).length;
   expect(scored).toBe(3);
   expect(scored).toBeLessThan(12);
-  // oracle-change: Changing weights still uses the same 53 ranked apps.
+  // oracle-change: Changing weights still uses the same 52 ranked apps.
   expect(view.container.textContent).toContain(
-    `${scored} of 53 apps have a score with these weights.`,
+    `${scored} of 52 apps have a score with these weights.`,
   );
 });
 
@@ -205,11 +205,11 @@ it("shows only the grades that count for an app on hold", () => {
     row.testing ? { ...row, feedback: 75 } : row,
   );
   expect(rows.filter((row) => row.testing && row.feedback === 75)).toHaveLength(
-    // oracle-change: Univer Sheets has a file grade now and is back in the ranking.
-    14,
+    // oracle-change: Memos is on hold until its file check is finished.
+    15,
   );
   const { testing } = rankApps(rows.map(guideScore));
-  // oracle-change: The same apps.
+  // oracle-change: The same apps, plus Memos.
   expect(testing.map(({ app }) => app).sort()).toEqual([
     "AFFiNE",
     "AppFlowy",
@@ -219,6 +219,7 @@ it("shows only the grades that count for an app on hold", () => {
     "Kdenlive",
     "LibreOffice Writer",
     "MaterialCraft",
+    "Memos",
     "MuseScore Studio",
     "ONLYOFFICE Document Editor",
     "TextureCraft",

@@ -231,6 +231,11 @@ export const gradeReasons: Partial<
           "Memos’ import page asks for a ZIP file exported by Memos. We found no way there to bring in a note from Apple Notes.",
         status: "Not tested",
       },
+      Overall: {
+        sentence:
+          "We’re still checking whether Memos can bring in notes exported from Apple Notes. The result could change its Overall score a lot, so we’re holding it back.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "We didn’t have the same set of notes in each app to check that every search covered the whole collection.",
@@ -3710,6 +3715,11 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "Memos’ import page asks for a ZIP file exported by Memos. We found no way there to bring in a note from Apple Notes.",
+        status: "Not tested",
+      },
+      Overall: {
+        sentence:
+          "We’re still checking whether Memos can bring in notes exported from Apple Notes. The result could change its Overall score a lot, so we’re holding it back.",
         status: "Not tested",
       },
       Performance: {

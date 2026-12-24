@@ -177,7 +177,7 @@ describe("docs agent web generation", () => {
     const rows = index
       ?.split("\n")
       .filter((line) => / compared with /.test(line));
-    // oracle-change: Excel, InDesign and PowerPoint results moved apps out of the hold, leaving 53 ranked apps and 14 waiting for file grades.
+    // oracle-change: Excel, InDesign and PowerPoint results moved apps out of the hold, and Memos went on it, leaving 52 ranked apps and 15 waiting for file grades.
     expect(rows).toHaveLength(67);
     // oracle-change: Two Excel apps have a speed grade, too few to show the field.
     expect(benchmarkRows().some((row) => row.performance !== null)).toBe(true);
@@ -187,8 +187,8 @@ describe("docs agent web generation", () => {
     const held = rows?.filter((line) =>
       line.includes("Waiting for a file grade"),
     );
-    // oracle-change: Univer Sheets has a file grade now and is back in the ranking.
-    expect(held).toHaveLength(14);
+    // oracle-change: Memos is on hold until its file check is finished.
+    expect(held).toHaveLength(15);
     expect(held?.join()).not.toMatch(
       /; (Performance|User feedback|Compatibility) · /,
     );
