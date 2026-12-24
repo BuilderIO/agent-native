@@ -46,8 +46,8 @@ const clips: Record<string, AppClip> = {
     alt: "EffectCraft editor: dragging the playhead unbuilds the glowing rings and title to a half-built start, then builds them back to the finished title.",
   },
   excalidraw: {
-    src: "/store-preview/apps/excalidraw-clip.mp4?v=41766f181f",
-    poster: "/store-preview/apps/excalidraw-clip.webp?v=6c74816a35",
+    src: "/store-preview/apps/excalidraw-clip.mp4?v=9d0694b9b6",
+    poster: "/store-preview/apps/excalidraw-clip.webp?v=cdcca68efa",
     width: 1280,
     height: 800,
     alt: "A launch plan in Excalidraw. The Build box is dragged to the right and back, and its arrows stay attached.",

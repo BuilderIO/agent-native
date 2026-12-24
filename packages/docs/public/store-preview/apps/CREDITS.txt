@@ -12,8 +12,6 @@ Clips on app pages, recorded by us on Dec 23, 2026. Each poster is the clip's fi
   /store-preview/apps/effectcraft-clip.mp4, effectcraft-clip.webp
   Sample project: EffectCraft Intro, included with EffectCraft. Copyright (c) 2026 ArtCraft Team and the EffectCraft contributors, MIT License.
   https://github.com/storytold/effectcraft
-  /store-preview/apps/excalidraw-clip.mp4, excalidraw-clip.webp
-  Excalidraw as published, without our mods, on a sample launch plan board.
   /store-preview/apps/filmcraft-clip.mp4, filmcraft-clip.png
   FilmCraft's built-in demo project, by the FilmCraft contributors, MIT or Apache-2.0.
   https://github.com/storytold/filmcraft
@@ -87,6 +85,10 @@ Clip on the Pixelmator comparison page, recorded by us on Dec 23, 2026. The post
 Clip on the Illustrator comparison page, recorded by us on Dec 24, 2026. The poster is the clip's first frame.
   /store-preview/guides/illustrator/vectorcraft-sail-clip.mp4, vectorcraft-sail-clip.webp
   Artwork by us.
+
+Clip on the Excalidraw app page, recorded by us on Dec 24, 2026. The poster is the clip's first frame.
+  /store-preview/apps/excalidraw-clip.mp4, excalidraw-clip.webp
+  Excalidraw as published, without our mods, on a sample launch plan board.
 
 Clip on the WordCraft app page and the Word and Google Docs comparison pages, recorded by us on Dec 24, 2026. The poster is the clip's first frame.
   /store-preview/guides/word/wordcraft-report-clip.mp4, wordcraft-report-clip.webp
