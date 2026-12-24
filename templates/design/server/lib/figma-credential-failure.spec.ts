@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { isAgentConnectionRequiredError } from "@agent-native/core/action";
 import { createProviderApiRuntime } from "@agent-native/core/provider-api";
 import { runWithRequestContext } from "@agent-native/core/server";
-import { describe, expect, it, vi } from "vitest";
+import { afterAll, describe, expect, it, vi } from "vitest";
 
 import {
   isProviderCredentialFailure,
@@ -13,6 +13,9 @@ import {
 // The missing-credential path looks up workspace connections; without this it
 // opens the on-disk dev database that other specs in the run also hold.
 vi.stubEnv("DATABASE_URL", "pglite:memory://");
+afterAll(() => {
+  vi.unstubAllEnvs();
+});
 
 function runtimeWith(options: {
   credentialContext: unknown;

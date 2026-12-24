@@ -101,22 +101,29 @@ describe("mergeLocalEditOverNewerFrame", () => {
     ).toEqual({ content: frame(div("x", `two${authored}`)), replaced: [] });
   });
 
-  it("matches legacy HTML by the local ids even after a remote insertion", () => {
-    const legacy = (before: string, text: string) =>
-      `<!DOCTYPE html><html><head></head><body>${before}<p>${text}</p></body></html>`;
-    const base = legacy("", "one");
-    const local = ensureCodeLayerNodeIdsInHtml(base, {
-      source: { kind: "design-file", fileId: "f" },
-    }).content.replace("one", "mine");
-    const merged = mergeLocalEditOverNewerFrame({
-      fileId: "f",
-      base,
-      local,
-      newer: legacy("<h1>agent</h1>", "one"),
-    });
-    expect(merged).toMatchObject({ replaced: [] });
-    expect("content" in merged && merged.content).toMatch(/agent.*mine/);
-  });
+  it.each([false, true])(
+    "matches legacy HTML by the local ids even after a remote insertion (newer has ids: %s)",
+    (newerHasIds) => {
+      const legacy = (before: string, text: string) =>
+        `<!DOCTYPE html><html><head></head><body>${before}<p>${text}</p></body></html>`;
+      const base = legacy("", "one");
+      const local = ensureCodeLayerNodeIdsInHtml(base, {
+        source: { kind: "design-file", fileId: "f" },
+      }).content.replace("one", "mine");
+      const merged = mergeLocalEditOverNewerFrame({
+        fileId: "f",
+        base,
+        local,
+        newer: newerHasIds
+          ? ensureCodeLayerNodeIdsInHtml(legacy("<h1>agent</h1>", "one"), {
+              source: { kind: "design-file", fileId: "f" },
+            }).content
+          : legacy("<h1>agent</h1>", "one"),
+      });
+      expect(merged).toMatchObject({ replaced: [] });
+      expect("content" in merged && merged.content).toMatch(/agent.*mine/);
+    },
+  );
 
   it("blocks when the newer HTML adds an identical twin of the edited element", () => {
     const page = (body: string) =>

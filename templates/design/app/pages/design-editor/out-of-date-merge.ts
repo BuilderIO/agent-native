@@ -24,15 +24,25 @@ const REF_NAMESPACE = "urn:agent-native";
 const parseHtml = (html: string) =>
   new DOMParser().parseFromString(html, "text/html");
 
-// Maps the markup of each element without an id to its position, if unique.
-function untaggedElements(html: string) {
+function markupWithoutIds(el: Element) {
+  const copy = el.cloneNode(true) as Element;
+  copy.removeAttribute(NODE_ID_ATTRIBUTE);
+  for (const child of copy.querySelectorAll(NODE_SELECTOR)) {
+    child.removeAttribute(NODE_ID_ATTRIBUTE);
+  }
+  return copy.outerHTML;
+}
+
+// Maps each element's markup, ignoring ids, to its position, if unique.
+function indexMarkup(html: string, includes: (el: Element) => boolean) {
   const elements = [...parseHtml(html).querySelectorAll("*")];
   const positions = new Map<string, number>();
   const repeated = new Set<string>();
   elements.forEach((el, position) => {
-    if (el.hasAttribute(NODE_ID_ATTRIBUTE)) return;
-    if (positions.has(el.outerHTML)) repeated.add(el.outerHTML);
-    else positions.set(el.outerHTML, position);
+    if (!includes(el)) return;
+    const markup = markupWithoutIds(el);
+    if (positions.has(markup)) repeated.add(markup);
+    else positions.set(markup, position);
   });
   for (const markup of repeated) positions.delete(markup);
   return { elements, positions, repeated };
@@ -49,8 +59,10 @@ function keepBaseIds(
 ) {
   const newerElements = newerDoc.querySelectorAll("*");
   const baseElements = baseDoc.querySelectorAll("*");
-  const baseRaw = untaggedElements(base);
-  const newerRaw = untaggedElements(newer);
+  const untagged = (el: Element) => !el.hasAttribute(NODE_ID_ATTRIBUTE);
+  const baseRaw = indexMarkup(base, untagged);
+  // A newer frame may carry ids of its own, derived from shifted offsets.
+  const newerRaw = indexMarkup(newer, () => true);
   const idAt = (position: number) =>
     baseElements[position]?.getAttribute(NODE_ID_ATTRIBUTE);
   for (const [markup, position] of newerRaw.positions) {
@@ -62,7 +74,8 @@ function keepBaseIds(
   const ambiguous = new Set<string>();
   if (newer === base) return ambiguous;
   baseRaw.elements.forEach((el, position) => {
-    const markup = el.outerHTML;
+    if (!untagged(el)) return;
+    const markup = markupWithoutIds(el);
     if (!baseRaw.repeated.has(markup) && !newerRaw.repeated.has(markup)) return;
     const id = idAt(position);
     if (id) ambiguous.add(id);
