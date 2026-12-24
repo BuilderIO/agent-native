@@ -232,36 +232,45 @@ describe("redactArgsToJson", () => {
   });
 
   it.each([
-    [
-      "/gmail/v1/users/me/messages/18c2f0a1b2c3d4e5",
-      "/gmail/v1/users/me/messages/18c2f0a1b2c3d4e5",
-    ],
-    [
-      "users/me/threads/18c2f0a1b2c3d4e5/trash",
-      "users/me/threads/18c2f0a1b2c3d4e5/trash",
-    ],
+    "/gmail/v1/users/me/messages/18c2f0a1b2c3d4e5",
+    "/gmail/v1/users/me/messages/batchDelete",
+    "/gmail/v1/users/me/drafts/r-7421845390123456789",
+    "/gmail/v1/users/me/labels/Label_8372645182736451827",
+    "/conversations.acceptSharedInvite",
+  ])("shows a reviewer the API path %s", (path) => {
+    const shown = { redactGenericOpaqueStrings: "except-ids" } as const;
+    const hidden = JSON.stringify({ path: "[redacted]" });
+
+    expect(redactArgsToJson({ path }, shown)).toBe(JSON.stringify({ path }));
+    expect(redactArgsToJson({ path })).toBe(hidden);
+    expect(redactArgsToJson({ body: { path } }, shown)).toBe(
+      `{"body":${hidden}}`,
+    );
+  });
+
+  it.each([
     [
       `/gmail/v1/users/me/settings/filters/${"aB3".repeat(12)}`,
       "/gmail/v1/users/me/settings/filters/[redacted]",
     ],
     [
+      "/api/v1/users/verify-email/3f9a1c7be2d8",
+      "/api/v1/users/verify-email/[redacted]",
+    ],
+    [
+      "/api/v1/teams/members/3f9a1c7be2d84f60a5b19c3d",
+      "/api/v1/teams/members/[redacted]",
+    ],
+    [
       "/services/T00000000/B00000000/abcdefghijklmnop",
       "/services/[redacted]/[redacted]/[redacted]",
     ],
-    [
-      "/trigger/event/with/key/abcdefghijklmnopqrst",
-      "/trigger/event/with/key/[redacted]",
-    ],
-    [`/v1/items/${"aB3dE".repeat(4)}/notes`, "/v1/items/[redacted]/notes"],
-    ["aBcDeFgHiJkLm/K7MnOpQ/rStUvWxYzAbCdEfGh", "[redacted]"],
-  ])("shows the readable parts of the API path %s", (path, shown) => {
-    const read = (args: object) =>
-      redactArgsToJson(args, { redactGenericOpaqueStrings: "except-ids" });
-
-    expect(read({ path })).toBe(JSON.stringify({ path: shown }));
-    expect(read({ body: { path } })).toBe(
-      JSON.stringify({ body: { path: "[redacted]" } }),
-    );
+    ["wjalrxutnfemi/K7MDENG/bPxRfiCYEXAMPLE", "[redacted]"],
+    [`/${"a".repeat(200_000)}`, "/[redacted]"],
+  ])("hides what could be a secret in an API path (%#)", (path, shown) => {
+    expect(
+      redactArgsToJson({ path }, { redactGenericOpaqueStrings: "except-ids" }),
+    ).toBe(JSON.stringify({ path: shown }));
   });
 
   it("redacts embedded credentials before truncating oversized strings", () => {

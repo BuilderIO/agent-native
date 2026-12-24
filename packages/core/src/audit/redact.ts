@@ -23,12 +23,14 @@ const ID_KEY = /^(?:id|ID)s?$|(?:Id|[a-z\d]ID|_(?:id|ID))s?$|IdOrUrl$/;
 // does: a field of the same name inside a free-form body can hold anything.
 const SECRET_ROW_KEY = /^secretIds?$/;
 
-// An API path such as `/users/me/messages/18c2f0a1b2c3d4e5`. It has to start
-// with a plain word, so a base64 secret that contains `/` is not one.
-const API_PATH = /^\/?(?:v\d\/)?[a-z]{3,}[a-z\d._-]*(?:\/[\w.-]+)+\/?$/;
-// What follows one of these in a path is a secret, however short it is.
+// The parts of an API path that name a resource or an item: a short lower-case
+// word or ID, a method such as `batchDelete` or `conversations.archive`, and
+// Gmail's draft and label IDs. A token mixes cases with digits or is longer.
+const PATH_WORDS = /^[a-z]+(?:[A-Z][a-z]+)*$/;
+const PATH_ITEM = /^(?:[a-z\d_-]{1,19}|r-?\d+|Label_\d+)$/;
+// What follows one of these in a path can be a secret, however short it is.
 const SECRET_PATH_SEGMENT =
-  /^(?:services|hooks?|keys?|invit(?:e|ation)s?|reset|verify|auth|bot.*)$|webhook/i;
+  /^(?:services|workflows|keys?|join|totp|auth|bot.*)$|hook|invit|verif|confirm|magic|reset/i;
 
 const REDACTED = "[redacted]";
 // What a cut leaves behind. `redactedArgsWereCut` reads these back.
@@ -67,30 +69,25 @@ function looksSecret(value: string): boolean {
   );
 }
 
-// Shorter than `looksSecret` asks for: a path carries tokens of about 20
-// characters, while the item IDs in it use digits and one case.
-function looksSecretSegment(segment: string): boolean {
+function readablePathSegment(segment: string): boolean {
   return (
-    looksSecret(segment) ||
-    (segment.length >= 20 &&
-      /[a-z]/.test(segment) &&
-      /[A-Z]/.test(segment) &&
-      /\d/.test(segment))
+    !looksCredential(segment) &&
+    (PATH_ITEM.test(segment) ||
+      segment
+        .split(".")
+        .every((part) => part.length < 32 && PATH_WORDS.test(part)))
   );
 }
 
-/**
- * An API path with only its secret-looking segments hidden, so a reviewer sees
- * which item a request affects. `null` when `value` is not such a path.
- */
-function redactApiPath(value: string): string | null {
-  if (!API_PATH.test(value)) return null;
+/** An API path with every part hidden that could be a secret. */
+function redactApiPath(value: string): string {
+  if (!value.startsWith("/")) return REDACTED;
   let afterSecretName = false;
   return value
     .split("/")
     .map((segment) => {
       if (segment === "") return segment;
-      if (afterSecretName || looksSecretSegment(segment)) return REDACTED;
+      if (afterSecretName || !readablePathSegment(segment)) return REDACTED;
       afterSecretName =
         SECRET_PATH_SEGMENT.test(segment) || SENSITIVE_KEY.test(segment);
       return segment;
@@ -244,7 +241,7 @@ function redact(
         out[k] === REDACTED &&
         limits.redactGenericOpaqueStrings === "except-ids"
       ) {
-        out[k] = redactApiPath(v) ?? REDACTED;
+        out[k] = redactApiPath(v);
       }
     }
     return out;
