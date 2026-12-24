@@ -533,6 +533,31 @@ credits.set("/store-preview/mods/excalidraw-slides.webp", {
   maker: "Carol M. Highsmith Archive, Library of Congress",
   href: "https://www.loc.gov/item/2011630359/",
 });
+credits.set("/store-preview/mods/squoosh-limit-size.mp4", {
+  prefix: "Photo: Flowers at the Desert Botanical Garden, Phoenix, Arizona. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011634320/",
+  suffix: ", Prints and Photographs Division. Cropped.",
+});
+credits.set("/store-preview/mods/squoosh-crop-freely.mp4", {
+  prefix: "Photo by ",
+  maker: "Tingwei Zhang on Unsplash",
+  href: "https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw",
+  suffix: ". Cropped.",
+});
+credits.set("/store-preview/mods/squoosh-batch-compression.mp4", {
+  prefix: "Photos: snapdragons, ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011634320/",
+  suffix:
+    ", Prints and Photographs Division; mountain by Tingwei Zhang on Unsplash. Both cropped. Butterfly drawn by us.",
+});
+credits.set("/store-preview/apps/filmcraft-clip.mp4", {
+  prefix: "",
+  maker: "FilmCraft’s built-in demo project",
+  href: "https://github.com/storytold/filmcraft",
+  suffix: ", by the FilmCraft contributors, MIT or Apache-2.0.",
+});
 credits.set("/store-preview/apps/figcraft-clip.mp4", {
   prefix: "Sample design: Ridgeline app, an example file from ",
   maker: "FigCraft",
@@ -566,6 +591,18 @@ credits.set("/store-preview/guides/lightroom/lightcraft-grid-clip.mp4", {
   href: "https://www.loc.gov/item/2011634320/",
   suffix:
     ", Prints and Photographs Division. Matterhorn photo by Tingwei Zhang on Unsplash. Cropped. Small demo pictures included with LightCraft, MIT or Apache-2.0.",
+});
+credits.set("/store-preview/apps/designcraft-clip.mp4", {
+  prefix: "Photo: Point Montara Lighthouse, Montara, California. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011630359/",
+  suffix: ", Prints and Photographs Division. Cropped.",
+});
+credits.set("/store-preview/apps/vectorcraft-clip.mp4", {
+  prefix: "Artwork by the ",
+  maker: "VectorCraft contributors",
+  href: "https://github.com/storytold/vectorcraft",
+  suffix: ", MIT OR Apache-2.0.",
 });
 
 export const pictureCredit = (src: string) => credits.get(src);

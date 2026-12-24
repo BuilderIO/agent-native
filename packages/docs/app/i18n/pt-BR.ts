@@ -222,10 +222,10 @@ const ptBR = {
         alt: "Um quadro escuro do Excalidraw intitulado Population standard deviation, com a fórmula de sigma e sua raiz quadrada em tamanho grande abaixo de uma pergunta em azul sobre notas.",
       },
       "squoosh-crop-freely": {
-        task: "Recorte a foto de um panda-vermelho até o rosto",
+        task: "Recorte a foto de uma montanha até a crista",
         workflow:
-          "No painel Edit, clique em Crop. Arraste os cantos e as bordas da moldura para ajustá-la ao rosto, ou arraste por dentro para movê-la. Arrastar por fora desenha uma nova moldura. Acompanhe o tamanho exibido abaixo, como 1024 × 896 px. Clique em Apply para recortar os dois lados ou pressione Escape para deixar a foto como estava. Reset volta a selecionar a foto inteira.",
-        alt: "Uma foto de um panda-vermelho com uma moldura de recorte e uma grade em volta do rosto, acima do tamanho 1024 × 896 px e dos botões Reset, Cancel e Apply.",
+          "No painel Edit, clique em Crop. Arraste os cantos e as bordas da moldura para ajustá-la à crista, ou arraste por dentro para movê-la. Arrastar por fora desenha uma nova moldura. Acompanhe o tamanho exibido abaixo, como 640 × 440 px. Clique em Apply para recortar os dois lados ou pressione Escape para deixar a foto como estava. Para recuperar a foto inteira, clique em Crop de novo e depois em Reset e Apply.",
+        alt: "A foto de uma montanha no Squoosh, recortada até uma parte da crista, com 640 × 440 ao lado de Crop no painel Edit.",
       },
       "photocraft-check-fringes": {
         task: "Encontre halos em volta de um recorte",
@@ -461,9 +461,9 @@ const ptBR = {
         alt: "A janela Merge shades do SVG-Edit agrupa cores semelhantes de um cartaz de May Milton.",
       },
       "squoosh-limit-size": {
-        task: "Comprima um JPEG para caber em um limite de 200 KB",
+        task: "Comprima um JPEG para caber em um limite de 50 KB",
         workflow:
-          "Escolha MozJPEG, digite 200 KB em Limit size e clique em Fit. Arraste o divisor sobre os pelos para conferir os detalhes. Se o arquivo passar do limite mesmo na qualidade mínima, reduza as dimensões e tente de novo.",
+          "Escolha MozJPEG, digite 50 KB em Limit size e clique em Fit. Arraste o divisor sobre as pétalas para conferir os detalhes. Se o arquivo passar do limite mesmo na qualidade mínima, reduza as dimensões e tente de novo.",
         alt: "O Squoosh mostra o divisor sobre um panda-vermelho e o campo Limit size.",
       },
       "univer-compare-sheets": {

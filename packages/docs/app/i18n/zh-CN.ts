@@ -178,10 +178,10 @@ const zhCN = {
         alt: "标题为 Population standard deviation 的深色 Excalidraw 画板，一个关于分数的蓝色问题下方是用大号排版的带根号的 sigma 公式。",
       },
       "squoosh-crop-freely": {
-        task: "把小熊猫照片裁到脸部",
+        task: "把山峰照片裁到山脊部分",
         workflow:
-          "在 Edit 面板中点击 Crop。拖动裁剪框的角和边，让它框住脸部，或在框内拖动以移动它。在框外拖动会画出一个新框。留意下方的尺寸，例如 1024 × 896 px。点击 Apply 裁剪两侧画面，或按 Escape 键保持照片原样。Reset 会重新选中整张照片。",
-        alt: "小熊猫照片脸部周围有带网格的裁剪框，下方是尺寸 1024 × 896 px 以及 Reset、Cancel 和 Apply 按钮。",
+          "在 Edit 面板中点击 Crop。拖动裁剪框的角和边，让它框住山脊，或在框内拖动以移动它。在框外拖动会画出一个新框。留意下方的尺寸，例如 640 × 440 px。点击 Apply 裁剪两侧画面，或按 Escape 键保持照片原样。要恢复整张照片，请再次点击 Crop，然后依次点击 Reset 和 Apply。",
+        alt: "Squoosh 中一张裁剪到山脊局部的山峰照片，Edit 面板的 Crop 旁显示 640 × 440。",
       },
       "photocraft-check-fringes": {
         task: "找出抠图边缘的光晕",
@@ -413,9 +413,9 @@ const zhCN = {
         alt: "SVG-Edit 的 Merge shades 对话框将 May Milton 海报中相近的颜色归为一组。",
       },
       "squoosh-limit-size": {
-        task: "把 JPEG 压缩到 200 KB 限制内",
+        task: "把 JPEG 压缩到 50 KB 限制内",
         workflow:
-          "选择 MozJPEG，在 Limit size 中输入 200 KB，点击 Fit。拖动分隔线，检查毛发细节。如果最低质量仍超出限制，请缩小图片尺寸再试。",
+          "选择 MozJPEG，在 Limit size 中输入 50 KB，点击 Fit。拖动分隔线，检查花瓣细节。如果最低质量仍超出限制，请缩小图片尺寸再试。",
         alt: "Squoosh 中小熊猫照片上的分隔线和 Limit size 输入框。",
       },
       "univer-compare-sheets": {

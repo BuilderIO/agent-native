@@ -213,10 +213,10 @@ const koKR = {
         alt: "Population standard deviation이라는 제목의 어두운 Excalidraw 보드에서 점수에 관한 파란색 질문 아래에 시그마의 제곱근 공식이 크게 조판되어 있습니다.",
       },
       "squoosh-crop-freely": {
-        task: "레서판다 사진을 얼굴에 맞춰 자르기",
+        task: "산 사진을 능선에 맞춰 자르기",
         workflow:
-          "Edit 패널에서 Crop을 클릭합니다. 프레임의 모서리와 가장자리를 드래그해 얼굴에 맞추거나, 안쪽을 드래그해 프레임을 옮깁니다. 프레임 바깥에서 드래그하면 새 프레임이 그려집니다. 아래에 표시되는 크기(예: 1024 × 896 px)를 확인합니다. Apply를 클릭하면 양쪽 모두 잘리고, Esc를 누르면 사진이 그대로 유지됩니다. Reset은 사진 전체를 다시 선택합니다.",
-        alt: "레서판다 사진의 얼굴 주위에 격자가 있는 자르기 프레임이 있고, 아래에 1024 × 896 px 크기와 Reset, Cancel, Apply 버튼이 있습니다.",
+          "Edit 패널에서 Crop을 클릭합니다. 프레임의 모서리와 가장자리를 드래그해 능선에 맞추거나, 안쪽을 드래그해 프레임을 옮깁니다. 프레임 바깥에서 드래그하면 새 프레임이 그려집니다. 아래에 표시되는 크기(예: 640 × 440 px)를 확인합니다. Apply를 클릭하면 양쪽 모두 잘리고, Esc를 누르면 사진이 그대로 유지됩니다. 사진 전체를 되돌리려면 Crop을 다시 클릭한 다음 Reset과 Apply를 차례로 클릭합니다.",
+        alt: "Squoosh에서 능선 일부만 남기고 자른 산 사진. Edit 패널의 Crop 옆에 640 × 440이 표시되어 있습니다.",
       },
       "photocraft-check-fringes": {
         task: "누끼 가장자리의 헤일로 찾기",
@@ -450,9 +450,9 @@ const koKR = {
         alt: "SVG-Edit의 Merge shades 대화 상자에 May Milton 포스터의 비슷한 색이 묶여 있습니다.",
       },
       "squoosh-limit-size": {
-        task: "200 KB 제한에 맞게 JPEG 압축하기",
+        task: "50 KB 제한에 맞게 JPEG 압축하기",
         workflow:
-          "MozJPEG를 선택하고 Limit size에 200 KB를 입력한 뒤 Fit을 클릭하세요. 구분선을 털 위로 드래그해 세부 묘사를 확인하세요. 품질을 최저로 낮춰도 한도를 초과하면 이미지 크기를 줄이고 다시 시도하세요.",
+          "MozJPEG를 선택하고 Limit size에 50 KB를 입력한 뒤 Fit을 클릭하세요. 구분선을 꽃잎 위로 드래그해 세부 묘사를 확인하세요. 품질을 최저로 낮춰도 한도를 초과하면 이미지 크기를 줄이고 다시 시도하세요.",
         alt: "Squoosh의 레서판다 사진 위에 있는 구분선과 Limit size 입력란.",
       },
       "univer-compare-sheets": {

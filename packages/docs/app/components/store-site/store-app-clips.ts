@@ -2,12 +2,20 @@ import type { StoreClip } from "../../../../mods/desktop/store/videoPlayback";
 import type { App } from "./store-content";
 
 /**
- * `poster` is the clip’s own first frame, so nothing jumps when it starts. Give
- * both files the shape of the app’s first listing picture, whose place they take.
+ * `poster` is the clip’s own first frame, with the clip’s shape, so nothing
+ * jumps when it starts. The clip may have another shape than the listing
+ * picture whose place it takes.
  */
 export type AppClip = StoreClip & { poster: string; alt: string };
 
 const clips: Record<string, AppClip> = {
+  designcraft: {
+    src: "/store-preview/apps/designcraft-clip.mp4?v=ff0fc822d4",
+    poster: "/store-preview/apps/designcraft-clip.png?v=81be3b2cbe",
+    width: 1280,
+    height: 800,
+    alt: "DesignCraft page-layout editor showing a Coastal light article beside a lighthouse photograph; the headline changes from dark ink to clay red and back.",
+  },
   excalidraw: {
     src: "/store-preview/apps/excalidraw-clip.mp4?v=41766f181f",
     poster: "/store-preview/apps/excalidraw-clip.webp?v=6c74816a35",
@@ -22,6 +30,13 @@ const clips: Record<string, AppClip> = {
     height: 900,
     alt: "Three phone screens of a hiking app side by side in FigCraft. The middle one changes from light to dark, then back.",
   },
+  filmcraft: {
+    src: "/store-preview/apps/filmcraft-clip.mp4?v=306d3bedc7",
+    poster: "/store-preview/apps/filmcraft-clip.png?v=aa783feb07",
+    width: 1280,
+    height: 800,
+    alt: "FilmCraft editor: dragging the playhead turns the ocean sunset in the Program monitor into an aurora, then back to the sunset.",
+  },
   lightcraft: {
     src: "/store-preview/apps/lightcraft-clip.mp4?v=de748f05ca",
     poster: "/store-preview/apps/lightcraft-clip.webp?v=a69272d8d9",
@@ -35,6 +50,13 @@ const clips: Record<string, AppClip> = {
     width: 1280,
     height: 800,
     alt: "Hokusai's great wave print in PhotoCraft. Dragging a point on the curve makes the print lighter, then darker, then it returns to the start.",
+  },
+  vectorcraft: {
+    src: "/store-preview/apps/vectorcraft-clip.mp4?v=8b81ab9565",
+    poster: "/store-preview/apps/vectorcraft-clip.webp?v=89019d21a9",
+    width: 1280,
+    height: 800,
+    alt: "VectorCraft neon poster: the sun is dragged down behind the mountains, a sliver still showing at the lowest point, then dragged back to its starting place.",
   },
 };
 

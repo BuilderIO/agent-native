@@ -275,18 +275,19 @@ function renderListing(id: string) {
     .querySelector('a[href^="/store-preview/mods/"]');
 }
 
-it("shows both batch results in a single responsive screenshot", () => {
+// oracle-change: the batch clip now plays in the listing, so the responsive
+// pair of screenshots no longer shows there.
+it("plays the batch clip in place of its screenshots in the listing", () => {
   const prefix = "/store-preview/mods/squoosh-batch-compression-";
-  const narrow = prefix + "narrow.webp";
-  const wide = prefix + "wide.webp";
-  const listing = renderListing("squoosh-batch-compression");
-  expect(listing?.querySelectorAll("img")).toHaveLength(1);
-  expect(listing?.querySelector("picture img")?.getAttribute("src")).toBe(wide);
-  const source = listing?.querySelector("picture source");
-  expect(source?.getAttribute("srcset")).toBe(narrow);
-  expect(source?.getAttribute("media")).toBe("(width < 48rem)");
-  expect(listing?.getAttribute("href")).toBe(wide);
-  expect(missingFiles([wide, narrow])).toEqual([]);
+  renderListing("squoosh-batch-compression");
+  const article = screen.getByRole("article");
+  expect(article.querySelectorAll("video")).toHaveLength(1);
+  expect(article.querySelector("picture source")).toBeNull();
+  const poster = modVideo(findMod("squoosh-batch-compression"))?.alone?.poster;
+  expect(article.querySelector(`img[src="${poster}"]`)).toBeTruthy();
+  for (const name of ["narrow.webp", "wide.webp"]) {
+    expect(article.querySelector(`img[src="${prefix + name}"]`)).toBeNull();
+  }
 });
 
 it("pairs the Classic toolbar close-up with a populated editor", () => {
@@ -351,7 +352,21 @@ it("frames feature close-ups within the original Store captures", () => {
   }
 });
 
-it.each(mods.filter((mod) => modVideo(mod)?.alone).map((mod) => mod.id))(
+const aloneMods = mods.filter((mod) => modVideo(mod)?.alone);
+const withPage = aloneMods.filter((mod) => {
+  const detail = modDetail(mod);
+  return !!detail && "id" in detail;
+});
+
+// oracle-change: Batch has no page of its own, so only its listing and cards
+// play the clip.
+it("gives every clip that plays alone a page, except Batch", () => {
+  expect(
+    aloneMods.filter((mod) => !withPage.includes(mod)).map((mod) => mod.id),
+  ).toEqual(["squoosh-batch-compression"]);
+});
+
+it.each(withPage.map((mod) => mod.id))(
   "plays the %s clip alone over its finished result",
   (id) => {
     const mod = findMod(id);
@@ -377,7 +392,13 @@ it.each(mods.filter((mod) => modVideo(mod)?.alone).map((mod) => mod.id))(
     expect(still.getAttribute("loading")).toBe("eager");
     const credit = pictureCredit(clip.src.split("?")[0] ?? "");
     expect(!credit || container.textContent.includes(credit.maker)).toBe(true);
+  },
+);
 
+it.each(aloneMods.map((mod) => mod.id))(
+  "shows the %s clip's small still on cards and rows",
+  (id) => {
+    const mod = findMod(id);
     const small = modCardPoster(mod) ?? "";
     expect(small).toContain("-800.webp?v=");
     expect(missingFiles([small])).toEqual([]);

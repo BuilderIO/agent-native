@@ -292,7 +292,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Crop freely lets you frame the part of a photo you want to keep, then compare two compression settings on exactly that area.",
     heading: "Loosen a crop you already applied", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "If the face turns out too tight, click Crop again. The full photo returns with your frame on it, so you can pull an edge outward to bring back some of the leaves. Click Apply once more, then compare both sides. To start over with the whole photo, click Reset and then Apply.",
+      "If the crop turns out too tight, click Crop again. The full photo returns with your frame on it, so you can pull an edge outward to bring back more of the sky. Click Apply once more, then compare both sides. To start over with the whole photo, click Reset and then Apply.",
   },
   "squoosh-limit-size": {
     intro:

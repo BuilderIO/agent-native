@@ -223,10 +223,10 @@ const deDE = {
         alt: "Eine dunkle Excalidraw-Tafel mit dem Titel Population standard deviation, auf der die Wurzelformel für Sigma groß unter einer blauen Frage zu Punktzahlen gesetzt ist.",
       },
       "squoosh-crop-freely": {
-        task: "Ein Foto eines Roten Pandas auf sein Gesicht zuschneiden",
+        task: "Ein Bergfoto auf den Grat zuschneiden",
         workflow:
-          "Klicke im Panel Edit auf Crop. Ziehe die Ecken und Kanten des Rahmens, bis er zum Gesicht passt, oder ziehe innerhalb des Rahmens, um ihn zu verschieben. Wenn du außerhalb ziehst, entsteht ein neuer Rahmen. Achte auf die Größe darunter, etwa 1024 × 896 px. Klicke auf Apply, um beide Seiten zuzuschneiden, oder drücke Escape, um das Foto zu lassen, wie es war. Reset wählt wieder das ganze Foto aus.",
-        alt: "Ein Foto eines Roten Pandas mit Zuschneiderahmen und Raster um sein Gesicht, darunter die Größe 1024 × 896 px und die Schaltflächen Reset, Cancel und Apply.",
+          "Klicke im Panel Edit auf Crop. Ziehe die Ecken und Kanten des Rahmens, bis er zum Grat passt, oder ziehe innerhalb des Rahmens, um ihn zu verschieben. Wenn du außerhalb ziehst, entsteht ein neuer Rahmen. Achte auf die Größe darunter, etwa 640 × 440 px. Klicke auf Apply, um beide Seiten zuzuschneiden, oder drücke Escape, um das Foto zu lassen, wie es war. Um das ganze Foto zurückzuholen, klicke noch einmal auf Crop, dann auf Reset und Apply.",
+        alt: "Ein Bergfoto in Squoosh, auf einen Abschnitt des Grats zugeschnitten. Im Panel Edit steht 640 × 440 neben Crop.",
       },
       "photocraft-check-fringes": {
         task: "Halo-Säume rund um einen Freisteller finden",
@@ -463,9 +463,9 @@ const deDE = {
         alt: "Der Dialog „Merge shades“ in SVG-Edit fasst ähnliche Farbtöne eines May-Milton-Plakats zusammen.",
       },
       "squoosh-limit-size": {
-        task: "Ein JPEG auf 200 KB komprimieren",
+        task: "Ein JPEG auf 50 KB komprimieren",
         workflow:
-          "Wähle MozJPEG, gib unter Limit size 200 KB ein und klicke auf Fit. Ziehe die Trennlinie über das Fell, um die Details zu prüfen. Ist die Datei selbst bei niedrigster Qualität zu groß, verkleinere die Bildmaße und versuche es erneut.",
+          "Wähle MozJPEG, gib unter Limit size 50 KB ein und klicke auf Fit. Ziehe die Trennlinie über die Blütenblätter, um die Details zu prüfen. Ist die Datei selbst bei niedrigster Qualität zu groß, verkleinere die Bildmaße und versuche es erneut.",
         alt: "Trennlinie über einem Roten Panda und das Feld „Limit size“ in Squoosh.",
       },
       "univer-compare-sheets": {

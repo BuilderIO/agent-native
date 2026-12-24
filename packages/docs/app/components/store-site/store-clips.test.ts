@@ -1,11 +1,11 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 import { expect, it } from "vitest";
 
 import { reviews, reviewSections } from "./guides";
 import { appClip } from "./store-app-clips";
-import { apps, appScreenshots } from "./store-content";
+import { apps } from "./store-content";
 import { mods, modVideo } from "./store-mods-data";
 
 function missingFiles(files: string[]) {
@@ -37,14 +37,55 @@ it("finds the file behind every Store clip", () => {
   expect(missingFiles(files)).toEqual([]);
 });
 
-it("gives every app clip the shape of the picture it replaces", () => {
-  const misshapen = apps.filter((app) => {
-    const clip = appClip(app);
-    if (!clip) return false;
-    const shot = appScreenshots(app).at(0);
-    if (!shot) return true;
-    const ratio = clip.width / clip.height / (shot.width / shot.height);
-    return Math.abs(ratio - 1) > 0.01;
+/** Reads a WebP or PNG still's real size from its header. */
+function stillSize(src: string) {
+  const bytes = readFileSync(
+    resolve(import.meta.dirname, "../../../public" + src.split("?")[0]),
+  );
+  if (bytes.toString("latin1", 1, 4) === "PNG")
+    return { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) };
+  const chunk = bytes.toString("latin1", 12, 16);
+  if (bytes.toString("latin1", 8, 12) === "WEBP") {
+    if (chunk === "VP8X")
+      return {
+        width: bytes.readUIntLE(24, 3) + 1,
+        height: bytes.readUIntLE(27, 3) + 1,
+      };
+    if (chunk === "VP8L") {
+      const bits = bytes.readUInt32LE(21);
+      return {
+        width: (bits & 0x3fff) + 1,
+        height: ((bits >> 14) & 0x3fff) + 1,
+      };
+    }
+    if (chunk === "VP8 ")
+      return {
+        width: bytes.readUInt16LE(26) & 0x3fff,
+        height: bytes.readUInt16LE(28) & 0x3fff,
+      };
+  }
+  throw new Error(`Can't read the size of ${src}`);
+}
+
+// The still shows until the clip starts, so a still of another shape makes the
+// page jump. The clip itself may differ from the listing picture it replaces.
+it("gives every clip's still the clip's own shape", () => {
+  const stills = [
+    ...apps.flatMap((app) => {
+      const clip = appClip(app);
+      return clip ? [{ clip, still: clip.poster }] : [];
+    }),
+    ...mods.flatMap((mod) => {
+      const clip = modVideo(mod);
+      return clip?.alone ? [{ clip, still: clip.alone.poster }] : [];
+    }),
+  ];
+  expect(stills.length).toBeGreaterThan(0);
+  const misshapen = stills.filter(({ clip, still }) => {
+    const size = stillSize(still);
+    return (
+      Math.abs(clip.width / clip.height / (size.width / size.height) - 1) > 0.01
+    );
   });
-  expect(misshapen.map(({ id }) => id)).toEqual([]);
+  expect(misshapen.map(({ still }) => still)).toEqual([]);
 });

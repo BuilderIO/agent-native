@@ -223,10 +223,10 @@ const enUS = {
         alt: "A dark Excalidraw board titled Population standard deviation, with the square root formula for sigma typeset large beneath a blue question about scores.",
       },
       "squoosh-crop-freely": {
-        task: "Crop a red panda photo to its face",
+        task: "Crop a mountain photo to its ridge",
         workflow:
-          "In the Edit panel, click Crop. Drag the corners and edges of the frame to fit the face, or drag inside it to move it. A drag outside it draws a new frame. Watch the size below, such as 1024 × 896 px. Click Apply to crop both sides, or press Escape to leave the photo as it was. Reset selects the whole photo again.",
-        alt: "A red panda photo with a crop frame and grid around its face, above the size 1024 × 896 px and Reset, Cancel and Apply buttons.",
+          "In the Edit panel, click Crop. Drag the corners and edges of the frame to fit the ridge, or drag inside it to move it. A drag outside it draws a new frame. Watch the size below, such as 640 × 440 px. Click Apply to crop both sides, or press Escape to leave the photo as it was. To bring back the whole photo, click Crop again, then Reset and Apply.",
+        alt: "A mountain photo in Squoosh cropped to a section of its ridge, with 640 × 440 beside Crop in the Edit panel.",
       },
       "photocraft-check-fringes": {
         task: "Find halo fringes around a cutout",
@@ -462,9 +462,9 @@ const enUS = {
         alt: "The Merge shades dialog in SVG-Edit groups similar colors in a May Milton poster.",
       },
       "squoosh-limit-size": {
-        task: "Compress a JPEG to fit a 200 KB limit",
+        task: "Compress a JPEG to fit a 50 KB limit",
         workflow:
-          "Choose MozJPEG, enter 200 KB in Limit size and click Fit. Drag the divider over the fur to check the detail. If even the lowest quality exceeds the limit, resize the image and try again.",
+          "Choose MozJPEG, enter 50 KB in Limit size and click Fit. Drag the divider over the petals to check the detail. If even the lowest quality exceeds the limit, resize the image and try again.",
         alt: "Squoosh shows a divider over a red panda and the Limit size field.",
       },
       "univer-compare-sheets": {

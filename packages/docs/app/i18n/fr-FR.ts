@@ -226,10 +226,10 @@ const frFR = {
         alt: "Un tableau Excalidraw sombre intitulé Population standard deviation, avec la formule à racine carrée de sigma composée en grand sous une question en bleu sur des scores.",
       },
       "squoosh-crop-freely": {
-        task: "Recadre une photo de panda roux sur sa tête",
+        task: "Recadre une photo de montagne sur son arête",
         workflow:
-          "Dans le panneau Edit, clique sur Crop. Fais glisser les coins et les bords du cadre pour l’ajuster à la tête, ou fais glisser à l’intérieur pour le déplacer. Un glissement à l’extérieur trace un nouveau cadre. Surveille la taille affichée en dessous, par exemple 1024 × 896 px. Clique sur Apply pour recadrer les deux côtés, ou appuie sur Échap pour laisser la photo telle qu’elle était. Reset sélectionne de nouveau la photo entière.",
-        alt: "Une photo de panda roux avec un cadre de recadrage et une grille autour de sa tête, au-dessus de la taille 1024 × 896 px et des boutons Reset, Cancel et Apply.",
+          "Dans le panneau Edit, clique sur Crop. Fais glisser les coins et les bords du cadre pour l’ajuster à l’arête, ou fais glisser à l’intérieur pour le déplacer. Un glissement à l’extérieur trace un nouveau cadre. Surveille la taille affichée en dessous, par exemple 640 × 440 px. Clique sur Apply pour recadrer les deux côtés, ou appuie sur Échap pour laisser la photo telle qu’elle était. Pour retrouver la photo entière, clique de nouveau sur Crop, puis sur Reset et Apply.",
+        alt: "Une photo de montagne dans Squoosh, recadrée sur une partie de son arête, avec 640 × 440 à côté de Crop dans le panneau Edit.",
       },
       "photocraft-check-fringes": {
         task: "Repère les franges de halo autour d’un détourage",
@@ -465,9 +465,9 @@ const frFR = {
         alt: "La fenêtre Merge shades de SVG-Edit regroupe les couleurs proches d’une affiche de May Milton.",
       },
       "squoosh-limit-size": {
-        task: "Compresse un JPEG pour tenir dans une limite de 200 KB",
+        task: "Compresse un JPEG pour tenir dans une limite de 50 KB",
         workflow:
-          "Sélectionnez MozJPEG, entrez 200 KB dans Limit size et cliquez sur Fit. Faites glisser la séparation sur le pelage pour vérifier les détails. Si le fichier dépasse encore la limite à la qualité minimale, réduisez les dimensions et réessayez.",
+          "Sélectionnez MozJPEG, entrez 50 KB dans Limit size et cliquez sur Fit. Faites glisser la séparation sur les pétales pour vérifier les détails. Si le fichier dépasse encore la limite à la qualité minimale, réduisez les dimensions et réessayez.",
         alt: "Squoosh affiche le séparateur sur un panda roux et le champ Limit size.",
       },
       "univer-compare-sheets": {
