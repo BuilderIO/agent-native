@@ -35,7 +35,7 @@ export const posthog: AppGuide = {
   snag: "One user who persuaded their team to switch to PostHog for its simplicity later struggled to find the controls and asked Claude to make changes. Before moving, have someone who uses your Amplitude dashboard try rebuilding a chart.",
   comparison: "Features",
   tradeoff:
-    "**Consider which people you want to follow.** PostHog’s free plan lets you save groups based on what people did, such as visiting the signup page without finishing. Amplitude lists saved groups on Plus. PostHog’s free plan limits paths to five steps, so check whether that covers the journey you want to see.",
+    "**Consider which people you want to follow.** PostHog’s free plan lets you save groups based on what people did, such as visiting the signup page without finishing. Amplitude lists saved groups on Plus. PostHog’s free plan has basic paths. Advanced path features, such as grouping similar pages, need the paid plan, so check whether the basic view shows the journey you want to see.",
   compatibility: {
     heading: "Can you bring your Amplitude history to PostHog?",
     body: "**Your events can move. Your charts, dashboards and saved groups need rebuilding.** PostHog’s migration guide says each import covers up to a year and requires a paid plan. The import itself is free. Large projects may need a manual export.\n\nRun both services side by side before you compare totals. PostHog says it filters out bots by default and Amplitude doesn’t, so visitor counts can differ.",
@@ -110,9 +110,9 @@ export const posthog: AppGuide = {
         },
         {
           text: [
-            "Amplitude lists one active experiment at a time on Free and Plus. Its guide describes statistical tests on every plan, but its ",
+            "Amplitude lists one active experiment at a time on Free and Plus. Its guide to experiment results and its ",
             { text: "pricing page", href: "https://amplitude.com/pricing" },
-            " lists the results chart under Growth. Check which results you’ll see before you move a test.",
+            " offer the results chart only on Growth and Enterprise. Check which results you’ll see before you move a test.",
           ],
         },
       ],
