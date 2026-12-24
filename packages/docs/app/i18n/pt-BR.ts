@@ -197,12 +197,10 @@ const ptBR = {
         alt: "Everyday Card filtrada para mostrar três pares de pagamentos iguais a um cinema, um posto de combustível e um mercado.",
       },
       "mailcraft-split-inbox": {
-        task:
-          "Leia primeiro as mensagens pessoais e deixe as newsletters para depois",
+        task: "Leia primeiro as mensagens pessoais e deixe as newsletters para depois",
         workflow:
           "Abra o menu By Date acima das mensagens e escolha Split inbox. Alterne entre Direct e Lists no topo da caixa de entrada. Leia primeiro as mensagens pessoais e depois as newsletters e os avisos automáticos. Pressione Esc para ver tudo junto de novo. Suas mensagens continuam onde estão.",
-        alt:
-          "Caixa de entrada de exemplo do MailCraft na aba Direct, com mensagens de colegas e sem newsletters.",
+        alt: "Caixa de entrada de exemplo do MailCraft na aba Direct, com mensagens de colegas e sem newsletters.",
         detailAlt:
           "A mesma caixa de entrada na aba Lists, com newsletters e avisos automáticos.",
       },

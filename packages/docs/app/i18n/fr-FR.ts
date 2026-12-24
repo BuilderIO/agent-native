@@ -205,8 +205,7 @@ const frFR = {
         task: "Lire d’abord les messages personnels, les newsletters ensuite",
         workflow:
           "Ouvrez le menu By Date au-dessus de vos messages et choisissez Split inbox. Passez de Direct à Lists en haut de votre boîte de réception. Lisez d’abord les messages personnels, puis les newsletters et les notifications automatiques. Appuyez sur Échap pour tout revoir ensemble. Vos messages restent à leur place.",
-        alt:
-          "Boîte de réception d’exemple de MailCraft dans l’onglet Direct, avec des messages de collègues et sans newsletters.",
+        alt: "Boîte de réception d’exemple de MailCraft dans l’onglet Direct, avec des messages de collègues et sans newsletters.",
         detailAlt:
           "La même boîte de réception dans l’onglet Lists, avec des newsletters et des notifications automatiques.",
       },

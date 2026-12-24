@@ -202,8 +202,7 @@ const enUS = {
         task: "Read personal mail first, newsletters later",
         workflow:
           "Open the By Date menu above your messages and choose Split inbox. Switch between Direct and Lists at the top of your inbox. Read personal messages first, then catch up on newsletters and automated notices. Press Esc to see everything together again. Your messages stay where they are.",
-        alt:
-          "A sample MailCraft inbox on the Direct tab, with messages from colleagues and no newsletters.",
+        alt: "A sample MailCraft inbox on the Direct tab, with messages from colleagues and no newsletters.",
         detailAlt:
           "The same inbox on the Lists tab, with newsletters and automated notices.",
       },

@@ -198,12 +198,10 @@ const esES = {
         alt: "Everyday Card filtrada para mostrar tres pares de pagos iguales a un cine, una gasolinera y una tienda de alimentación.",
       },
       "mailcraft-split-inbox": {
-        task:
-          "Lee primero los mensajes personales y deja los boletines para después",
+        task: "Lee primero los mensajes personales y deja los boletines para después",
         workflow:
           "Abre el menú By Date encima de tus mensajes y elige Split inbox. Cambia entre Direct y Lists en la parte superior de la bandeja de entrada. Lee primero los mensajes personales y después los boletines y avisos automáticos. Pulsa Esc para volver a verlo todo junto. Tus mensajes no se mueven de sitio.",
-        alt:
-          "Bandeja de entrada de ejemplo de MailCraft en la pestaña Direct, con mensajes de compañeros y sin boletines.",
+        alt: "Bandeja de entrada de ejemplo de MailCraft en la pestaña Direct, con mensajes de compañeros y sin boletines.",
         detailAlt:
           "La misma bandeja en la pestaña Lists, con boletines y avisos automáticos.",
       },

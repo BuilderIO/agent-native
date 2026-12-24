@@ -191,8 +191,7 @@ const koKR = {
         task: "개인 메일을 먼저 읽고 뉴스레터는 나중에 보기",
         workflow:
           "메시지 목록 위의 By Date 메뉴를 열고 Split inbox를 선택하세요. 받은편지함 위쪽에서 Direct와 Lists를 오갈 수 있습니다. 개인 메시지를 먼저 읽고 뉴스레터와 자동 알림은 나중에 확인하세요. Esc를 누르면 다시 모두 함께 표시됩니다. 메시지는 원래 자리에 그대로 있습니다.",
-        alt:
-          "MailCraft 예시 받은편지함의 Direct 탭. 동료가 보낸 메시지만 있고 뉴스레터는 없다.",
+        alt: "MailCraft 예시 받은편지함의 Direct 탭. 동료가 보낸 메시지만 있고 뉴스레터는 없다.",
         detailAlt: "같은 받은편지함의 Lists 탭. 뉴스레터와 자동 알림이 있다.",
       },
       "figcraft-swatch-pinning": {

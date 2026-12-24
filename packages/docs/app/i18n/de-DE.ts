@@ -202,8 +202,7 @@ const deDE = {
         task: "Erst persönliche Nachrichten lesen, Newsletter später",
         workflow:
           "Öffne über deinen Nachrichten das Menü By Date und wähle Split inbox. Oben im Posteingang wechselst du dann zwischen Direct und Lists. Lies zuerst persönliche Nachrichten und danach Newsletter und automatische Benachrichtigungen. Mit Esc siehst du wieder alles zusammen. Deine Nachrichten bleiben, wo sie sind.",
-        alt:
-          "Ein Beispiel-Posteingang in MailCraft mit geöffnetem Tab Direct: Nachrichten von Kollegen, keine Newsletter.",
+        alt: "Ein Beispiel-Posteingang in MailCraft mit geöffnetem Tab Direct: Nachrichten von Kollegen, keine Newsletter.",
         detailAlt:
           "Derselbe Posteingang mit geöffnetem Tab Lists: Newsletter und automatische Benachrichtigungen.",
       },

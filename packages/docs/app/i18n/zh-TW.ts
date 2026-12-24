@@ -157,8 +157,7 @@ const messages = {
         task: "先讀私人郵件，稍後再看電子報",
         workflow:
           "開啟郵件清單上方的 By Date 選單，選擇 Split inbox。接著在收件匣頂端切換 Direct 和 Lists。先讀私人郵件，再看電子報和自動通知。按 Esc 即可重新顯示所有郵件。郵件的位置不會改變。",
-        alt:
-          "MailCraft 範例收件匣的 Direct 分頁，只有同事寄來的郵件，沒有電子報。",
+        alt: "MailCraft 範例收件匣的 Direct 分頁，只有同事寄來的郵件，沒有電子報。",
         detailAlt: "同一收件匣的 Lists 分頁，顯示電子報和自動通知。",
       },
       "figcraft-swatch-pinning": {

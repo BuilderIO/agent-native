@@ -442,11 +442,7 @@ function ModGallery({
     return (
       <div className="flex w-full min-w-0 max-w-4xl flex-col gap-5">
         {children(selected === 1)}
-        <div
-          className="flex gap-3"
-          role="group"
-          aria-label={name}
-        >
+        <div className="flex gap-3" role="group" aria-label={name}>
           {thumbnails.map(({ src, alt }, index) => (
             <button
               key={src}
