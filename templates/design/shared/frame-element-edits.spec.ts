@@ -16,6 +16,12 @@ describe("changedFrameTargets", () => {
     expect(
       changedFrameTargets("<p>a</p><p>b</p>", "<p>a</p>\n  <p>b</p>"),
     ).toEqual([]);
+    expect(
+      changedFrameTargets(
+        "<span>a</span><span>b</span>",
+        "<span>a</span> <span>b</span>",
+      ),
+    ).toEqual(["|content"]);
   });
 
   it("lists the edited element and style rule but not an untouched sibling", () => {

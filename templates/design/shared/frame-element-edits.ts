@@ -5,6 +5,9 @@ import {
 } from "parse5";
 
 const NODE_ID_ATTRIBUTE = "data-agent-native-node-id";
+// shortcut: goes by tag name, so CSS that makes these inline is not seen.
+const BLOCK_TAG_SPACING =
+  / ?(<\/?(?:address|article|aside|blockquote|body|br|dd|div|dl|dt|figcaption|figure|footer|form|h[1-6]|head|header|hr|html|li|main|nav|ol|p|section|table|tbody|td|tfoot|th|thead|tr|ul)\b[^>]*>) ?/g;
 const SKIPPED_TAGS = new Set(["script", "style", "link", "meta", "title"]);
 
 function elementSignatures(root: Tree.DocumentFragment): Map<string, string> {
@@ -70,7 +73,7 @@ function normalized(tree: Tree.DocumentFragment): string {
   return stripNodeIds(serialize(tree))
     .split(/(<(?:pre|textarea)\b[\s\S]*?<\/(?:pre|textarea)>)/)
     .map((part, i) =>
-      i % 2 ? part : part.replace(/>\s+</g, "><").replace(/\s+/g, " "),
+      i % 2 ? part : part.replace(/\s+/g, " ").replace(BLOCK_TAG_SPACING, "$1"),
     )
     .join("");
 }
