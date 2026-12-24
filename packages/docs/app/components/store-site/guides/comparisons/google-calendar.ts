@@ -147,7 +147,7 @@ export const googleCalendar: GuideData = {
         sources: [
           "https://support.google.com/calendar/answer/16287038?hl=en",
           "",
-          "https://github.com/thunderbird/appointment/blob/9b8db54306ae63fd7c094e958f59db4f6b3db216/README.md",
+          "https://github.com/thunderbird/appointment/blob/9b8db54306ae63fd7c094e958f59db4f6b3db216/backend/src/appointment/database/models.py",
         ],
       },
       {

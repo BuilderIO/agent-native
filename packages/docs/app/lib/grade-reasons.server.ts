@@ -184,8 +184,8 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We added Umami on December 24, 2026, and haven’t collected firsthand opinions about it yet.",
-        status: "Not tested",
+          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Umami.",
+        status: "Too few reports",
       },
     },
   },

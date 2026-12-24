@@ -26,7 +26,7 @@ export const outlookAlternatives: AlternativesGuide = {
       good: [
         "**Mail and calendar live together.** An invitation arrives, you see what else is on that day, and you answer it. One person moved their phone over for just that reason and wouldn’t go back.",
         "**You can separate important mail from the rest.** Focused Inbox puts messages in two groups, Focused and Other. Check both while you get used to the split.",
-        "**One click can do several jobs.** Outlook’s Quick Steps let you group actions you repeat. MailCraft and Thunderbird don’t have an equivalent.",
+        "**One click can do several jobs.** Outlook’s Quick Steps let you group actions you repeat. MailCraft and Thunderbird don’t have a one-click version of that.",
       ],
       bad: [
         "**Important mail can be out of sight.** If you use Focused Inbox and can’t find a message, look in Other before you assume it never arrived.",
