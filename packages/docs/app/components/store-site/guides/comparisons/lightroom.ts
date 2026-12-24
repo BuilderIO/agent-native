@@ -7,26 +7,6 @@ export const lightroom: GuideData = {
     apps: ["Adobe Lightroom", "LightCraft"],
     rows: [
       {
-        id: "edit-on-a-phone",
-        name: "Edit on your phone",
-        values: ["verified", "missing"],
-        note: "Lightroom has apps for iPhone, iPad and Android. LightCraft is for computers.",
-        sources: [
-          "https://www.adobe.com/products/photoshop-lightroom.html",
-          "https://github.com/storytold/lightcraft/tree/v0.23.0#readme",
-        ],
-      },
-      {
-        id: "cloud-sync",
-        name: "Keep photos in sync across devices",
-        values: ["verified", "missing"],
-        note: "Lightroom stores originals online and shows them on every device. LightCraft keeps its library on one computer, so you need your own backup.",
-        sources: [
-          "https://helpx.adobe.com/lightroom/mobile/get-started/manage-cloud-storage-and-sync.html",
-          "https://github.com/storytold/lightcraft/tree/v0.23.0#readme",
-        ],
-      },
-      {
         id: "open-raw-photos",
         name: "Open RAW photos from your camera",
         values: ["verified", "partial"],
@@ -34,36 +14,6 @@ export const lightroom: GuideData = {
         sources: [
           "https://helpx.adobe.com/camera-raw/desktop/dng-and-file-formats/camera-raw-plug-supported-cameras.html",
           "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/raw-parity.md",
-        ],
-      },
-      {
-        id: "share-web-galleries",
-        name: "Share an album as a web page",
-        values: ["verified", "missing"],
-        note: "Lightroom can give friends or clients a link to an album. With LightCraft, you export the photos and share them another way.",
-        sources: [
-          "https://helpx.adobe.com/lightroom/web/share-your-work/share-and-invite/share-photos-and-albums-for-review.html",
-          "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/parity-checklist.md?plain=1#L427",
-        ],
-      },
-      {
-        id: "select-sky-or-subject",
-        name: "Select the sky or subject in one click",
-        values: ["verified", "partial"],
-        note: "For most photos, LightCraft's Sky and Subject buttons follow simple rules instead of using an AI model. When we tried its web edition on a lake photo, the sky selection took in the mountains too. Its desktop app can also select what you click or describe, but you have to get and set up a large AI model yourself first.",
-        sources: [
-          "https://helpx.adobe.com/lightroom/desktop/edit-photos/masking.html",
-          "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/parity-checklist.md?plain=1#L302",
-        ],
-      },
-      {
-        id: "select-parts-of-a-person",
-        name: "Select just hair, skin or teeth",
-        values: ["verified", "missing"],
-        note: "Lightroom finds each person and lets you pick what to adjust. In LightCraft, you'd brush over that part by hand.",
-        sources: [
-          "https://helpx.adobe.com/lightroom/desktop/edit-photos/masking.html",
-          "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/parity-checklist.md?plain=1#L306",
         ],
       },
       {
@@ -78,36 +28,6 @@ export const lightroom: GuideData = {
         tested: [0, 1],
       },
       {
-        id: "clean-up-noise",
-        name: "Rescue very grainy photos",
-        values: ["verified", "partial"],
-        note: "LightCraft's desktop app has a one-switch cleanup for RAW files from most cameras, but not Fujifilm X-Trans files or JPEGs. It doesn't use an AI model unless you add one. Both apps also have noise sliders you set yourself.",
-        sources: [
-          "https://helpx.adobe.com/lightroom/desktop/edit-photos/enhance-details.html",
-          "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/denoise.md",
-        ],
-      },
-      {
-        id: "enlarge-with-ai",
-        name: "Enlarge a photo with AI",
-        values: ["verified", "missing"],
-        note: "Lightroom's Super Resolution doubles a photo's width and height. LightCraft has no match for it.",
-        sources: [
-          "https://helpx.adobe.com/lightroom/desktop/edit-photos/enhance-details.html",
-          "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/parity-checklist.md?plain=1#L219",
-        ],
-      },
-      {
-        id: "remove-objects",
-        name: "Remove distractions",
-        values: ["verified", "partial"],
-        note: "LightCraft fills the spot from nearby parts of the photo, which suits dust and small marks. Lightroom can also create new detail to fill a bigger gap.",
-        sources: [
-          "https://apps.apple.com/us/app/adobe-lightroom/id1451544217?mt=12",
-          "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/parity-checklist.md?plain=1#L276",
-        ],
-      },
-      {
         id: "bring-lightroom-presets",
         name: "Use your Lightroom presets",
         values: ["verified", "partial"],
@@ -118,93 +38,13 @@ export const lightroom: GuideData = {
         ],
       },
       {
-        id: "move-a-classic-catalog",
-        name: "Bring in a Lightroom Classic catalog",
-        values: ["partial", "partial"],
-        note: "Neither brings everything. Lightroom leaves behind smart collections, folder structure and edit history. LightCraft's desktop app turns smart collections into ordinary albums, and edited photos can look different.",
-        sources: [
-          "https://helpx.adobe.com/lightroom/desktop/migrate-photos/migrate-to-lightroom-cc.html",
-          "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/lightroom-catalog-import.md",
-        ],
-      },
-      {
-        id: "help-picking-the-best",
-        name: "Help picking the best shots",
+        id: "straighten",
+        name: "Crop and straighten leaning buildings",
         values: ["verified", "partial"],
-        note: "Both can group similar shots and spot blurry ones. LightCraft can't tell when someone's eyes are closed.",
+        note: "Both have cropping and sliders for tilted walls. LightCraft's makers say its automatic straightening can miss on real buildings, so you may need the sliders.",
         sources: [
-          "https://apps.apple.com/us/app/adobe-lightroom/id1451544217?mt=12",
-          "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/parity-checklist.md?plain=1#L123",
-        ],
-      },
-      {
-        id: "find-people",
-        name: "Find photos of one person",
-        values: ["verified", "partial"],
-        note: "LightCraft's desktop app needs extra downloads before it can find faces and suggest names.",
-        sources: [
-          "https://helpx.adobe.com/lightroom/desktop/organize-photos/organize-photos.html",
-          "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/parity-checklist.md?plain=1#L113",
-        ],
-      },
-      {
-        id: "shoot-while-connected",
-        name: "Shoot with your camera plugged in",
-        values: ["verified", "missing"],
-        note: "Lightroom can save each shot straight to your computer as you take it. With LightCraft, you import the card afterward.",
-        sources: [
-          "https://apps.apple.com/us/app/adobe-lightroom/id1451544217?mt=12",
-          "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/parity-checklist.md?plain=1#L708",
-        ],
-      },
-      {
-        id: "merge-photos",
-        name: "Merge photos into an HDR or panorama",
-        values: ["verified", "partial"],
-        note: "LightCraft does both. Its one-switch noise cleanup won't run on the merged photo, so clean up grain with the ordinary sliders.",
-        sources: [
-          "https://helpx.adobe.com/lightroom-cc/using/hdr-panorama.html",
-          "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/parity-checklist.md?plain=1#L364",
-        ],
-      },
-      {
-        id: "edit-video",
-        name: "Trim and color video clips",
-        values: ["verified", "missing"],
-        note: "LightCraft can list your clips but can't play or edit them.",
-        sources: [
-          "https://helpx.adobe.com/lightroom/desktop/edit-videos/edit-videos.html",
-          "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/parity-checklist.md?plain=1#L390",
-        ],
-      },
-      {
-        id: "print-photos",
-        name: "Print photos and contact sheets",
-        values: ["partial", "partial"],
-        note: "Lightroom Classic, included when you buy from Adobe, prints directly. LightCraft's desktop app lays out the page and saves a PDF for you to print.",
-        sources: [
-          "https://helpx.adobe.com/lightroom-classic/desktop/help/printing-photos-basic-workflow.html",
-          "https://github.com/storytold/lightcraft/tree/v0.23.0#readme",
-        ],
-      },
-      {
-        id: "use-without-an-account",
-        name: "Use it without an account",
-        values: ["missing", "verified"],
-        note: "Lightroom needs an Adobe plan after the free week. LightCraft never asks you to sign in.",
-        sources: [
-          "https://apps.apple.com/us/app/adobe-lightroom/id1451544217?mt=12",
-          "https://github.com/storytold/lightcraft/tree/v0.23.0#readme",
-        ],
-      },
-      {
-        id: "linux",
-        name: "Runs on Linux",
-        values: ["missing", "verified"],
-        note: "Both run on Mac and Windows. Only LightCraft has a Linux version.",
-        sources: [
-          "https://www.adobe.com/products/photoshop-lightroom/plans.html",
-          "https://github.com/storytold/lightcraft/tree/v0.23.0#readme",
+          "https://helpx.adobe.com/lightroom/desktop/edit-photos/crop-rotate-geometry.html",
+          "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/parity-checklist.md?plain=1#L227",
         ],
       },
       {
@@ -230,16 +70,6 @@ export const lightroom: GuideData = {
         tested: [0, 1],
       },
       {
-        id: "albums",
-        name: "Albums and smart albums",
-        values: ["verified", "verified"],
-        note: "Both can fill an album for you from rules such as a rating or camera.",
-        sources: [
-          "https://apps.apple.com/us/app/adobe-lightroom/id1451544217?mt=12",
-          "https://github.com/storytold/lightcraft/tree/v0.23.0#readme",
-        ],
-      },
-      {
         id: "copy-edits",
         name: "Copy edits across a shoot",
         values: ["verified", "verified"],
@@ -250,13 +80,183 @@ export const lightroom: GuideData = {
         ],
       },
       {
-        id: "straighten",
-        name: "Crop and straighten leaning buildings",
-        values: ["verified", "partial"],
-        note: "Both have cropping and sliders for tilted walls. LightCraft's makers say its automatic straightening can miss on real buildings, so you may need the sliders.",
+        id: "albums",
+        name: "Albums and smart albums",
+        values: ["verified", "verified"],
+        note: "Both can fill an album for you from rules such as a rating or camera.",
         sources: [
-          "https://helpx.adobe.com/lightroom/desktop/edit-photos/crop-rotate-geometry.html",
-          "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/parity-checklist.md?plain=1#L227",
+          "https://apps.apple.com/us/app/adobe-lightroom/id1451544217?mt=12",
+          "https://github.com/storytold/lightcraft/tree/v0.23.0#readme",
+        ],
+      },
+      {
+        id: "clean-up-noise",
+        name: "Rescue very grainy photos",
+        values: ["verified", "partial"],
+        note: "LightCraft's desktop app has a one-switch cleanup for RAW files from most cameras, but not Fujifilm X-Trans files or JPEGs. It doesn't use an AI model unless you add one. Both apps also have noise sliders you set yourself.",
+        sources: [
+          "https://helpx.adobe.com/lightroom/desktop/edit-photos/enhance-details.html",
+          "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/denoise.md",
+        ],
+      },
+      {
+        id: "remove-objects",
+        name: "Remove distractions",
+        values: ["verified", "partial"],
+        note: "LightCraft fills the spot from nearby parts of the photo, which suits dust and small marks. Lightroom can also create new detail to fill a bigger gap.",
+        sources: [
+          "https://apps.apple.com/us/app/adobe-lightroom/id1451544217?mt=12",
+          "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/parity-checklist.md?plain=1#L276",
+        ],
+      },
+      {
+        id: "select-sky-or-subject",
+        name: "Select the sky or subject in one click",
+        values: ["verified", "partial"],
+        note: "For most photos, LightCraft's Sky and Subject buttons follow simple rules instead of using an AI model. When we tried its web edition on a lake photo, the sky selection took in the mountains too. Its desktop app can also select what you click or describe, but you have to get and set up a large AI model yourself first.",
+        sources: [
+          "https://helpx.adobe.com/lightroom/desktop/edit-photos/masking.html",
+          "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/parity-checklist.md?plain=1#L302",
+        ],
+      },
+      {
+        id: "select-parts-of-a-person",
+        name: "Select just hair, skin or teeth",
+        values: ["verified", "missing"],
+        note: "Lightroom finds each person and lets you pick what to adjust. In LightCraft, you'd brush over that part by hand.",
+        sources: [
+          "https://helpx.adobe.com/lightroom/desktop/edit-photos/masking.html",
+          "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/parity-checklist.md?plain=1#L306",
+        ],
+      },
+      {
+        id: "merge-photos",
+        name: "Merge photos into an HDR or panorama",
+        values: ["verified", "partial"],
+        note: "LightCraft does both. Its one-switch noise cleanup won't run on the merged photo, so clean up grain with the ordinary sliders.",
+        sources: [
+          "https://helpx.adobe.com/lightroom-cc/using/hdr-panorama.html",
+          "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/parity-checklist.md?plain=1#L364",
+        ],
+      },
+      {
+        id: "help-picking-the-best",
+        name: "Help picking the best shots",
+        values: ["verified", "partial"],
+        note: "Both can group similar shots and spot blurry ones. LightCraft can't tell when someone's eyes are closed.",
+        sources: [
+          "https://apps.apple.com/us/app/adobe-lightroom/id1451544217?mt=12",
+          "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/parity-checklist.md?plain=1#L123",
+        ],
+      },
+      {
+        id: "find-people",
+        name: "Find photos of one person",
+        values: ["verified", "partial"],
+        note: "LightCraft's desktop app needs extra downloads before it can find faces and suggest names.",
+        sources: [
+          "https://helpx.adobe.com/lightroom/desktop/organize-photos/organize-photos.html",
+          "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/parity-checklist.md?plain=1#L113",
+        ],
+      },
+      {
+        id: "move-a-classic-catalog",
+        name: "Bring in a Lightroom Classic catalog",
+        values: ["partial", "partial"],
+        note: "Neither brings everything. Lightroom leaves behind smart collections, folder structure and edit history. LightCraft's desktop app turns smart collections into ordinary albums, and edited photos can look different.",
+        sources: [
+          "https://helpx.adobe.com/lightroom/desktop/migrate-photos/migrate-to-lightroom-cc.html",
+          "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/lightroom-catalog-import.md",
+        ],
+      },
+      {
+        id: "print-photos",
+        name: "Print photos and contact sheets",
+        values: ["partial", "partial"],
+        note: "Lightroom Classic, included when you buy from Adobe, prints directly. LightCraft's desktop app lays out the page and saves a PDF for you to print.",
+        sources: [
+          "https://helpx.adobe.com/lightroom-classic/desktop/help/printing-photos-basic-workflow.html",
+          "https://github.com/storytold/lightcraft/tree/v0.23.0#readme",
+        ],
+      },
+      {
+        id: "enlarge-with-ai",
+        name: "Enlarge a photo with AI",
+        values: ["verified", "missing"],
+        note: "Lightroom's Super Resolution doubles a photo's width and height. LightCraft has no match for it.",
+        sources: [
+          "https://helpx.adobe.com/lightroom/desktop/edit-photos/enhance-details.html",
+          "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/parity-checklist.md?plain=1#L219",
+        ],
+      },
+      {
+        id: "shoot-while-connected",
+        name: "Shoot with your camera plugged in",
+        values: ["verified", "missing"],
+        note: "Lightroom can save each shot straight to your computer as you take it. With LightCraft, you import the card afterward.",
+        sources: [
+          "https://apps.apple.com/us/app/adobe-lightroom/id1451544217?mt=12",
+          "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/parity-checklist.md?plain=1#L708",
+        ],
+      },
+      {
+        id: "edit-video",
+        name: "Trim and color video clips",
+        values: ["verified", "missing"],
+        note: "LightCraft can list your clips but can't play or edit them.",
+        sources: [
+          "https://helpx.adobe.com/lightroom/desktop/edit-videos/edit-videos.html",
+          "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/parity-checklist.md?plain=1#L390",
+        ],
+      },
+      {
+        id: "use-without-an-account",
+        name: "Use it without an account",
+        values: ["missing", "verified"],
+        note: "Lightroom needs an Adobe plan after the free week. LightCraft never asks you to sign in.",
+        sources: [
+          "https://apps.apple.com/us/app/adobe-lightroom/id1451544217?mt=12",
+          "https://github.com/storytold/lightcraft/tree/v0.23.0#readme",
+        ],
+      },
+      {
+        id: "linux",
+        name: "Runs on Linux",
+        values: ["missing", "verified"],
+        note: "Both run on Mac and Windows. Only LightCraft has a Linux version.",
+        sources: [
+          "https://www.adobe.com/products/photoshop-lightroom/plans.html",
+          "https://github.com/storytold/lightcraft/tree/v0.23.0#readme",
+        ],
+      },
+      {
+        id: "share-web-galleries",
+        name: "Share an album as a web page",
+        values: ["verified", "missing"],
+        note: "Lightroom can give friends or clients a link to an album. With LightCraft, you export the photos and share them another way.",
+        sources: [
+          "https://helpx.adobe.com/lightroom/web/share-your-work/share-and-invite/share-photos-and-albums-for-review.html",
+          "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/parity-checklist.md?plain=1#L427",
+        ],
+      },
+      {
+        id: "cloud-sync",
+        name: "Keep photos in sync across devices",
+        values: ["verified", "missing"],
+        note: "Lightroom stores originals online and shows them on every device. LightCraft keeps its library on one computer, so you need your own backup.",
+        sources: [
+          "https://helpx.adobe.com/lightroom/mobile/get-started/manage-cloud-storage-and-sync.html",
+          "https://github.com/storytold/lightcraft/tree/v0.23.0#readme",
+        ],
+      },
+      {
+        id: "edit-on-a-phone",
+        name: "Edit on your phone",
+        values: ["verified", "missing"],
+        note: "Lightroom has apps for iPhone, iPad and Android. LightCraft is for computers.",
+        sources: [
+          "https://www.adobe.com/products/photoshop-lightroom.html",
+          "https://github.com/storytold/lightcraft/tree/v0.23.0#readme",
         ],
       },
     ],
