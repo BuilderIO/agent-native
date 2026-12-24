@@ -186,8 +186,7 @@ export const pitchAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/openslide-review/coast-walk-comment.png",
           alt: "A comment saying Add the meeting point pinned to the title of our Coast walk slide in Open Slide",
-          caption:
-            "We pinned a comment to the title of our Coast walk slide in Open Slide’s Agent-Native version.",
+          caption: "This is Open Slide’s Agent-Native version.",
           credit: {
             text: "Photo: Carol M. Highsmith Archive, Library of Congress. Cropped and tinted blue.",
             href: "https://www.loc.gov/item/2013632217/",

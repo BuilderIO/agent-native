@@ -160,8 +160,6 @@ export const sibeliusAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/sibelius/prelude-frescobaldi.webp",
           alt: "Chopin’s Prelude in C minor as LilyPond text on the left in Frescobaldi, with the finished one-page piano score on the right",
-          caption:
-            "Piano music works the same way, with one block of text for each hand. This is Chopin’s Prelude in C minor.",
           credit: {
             text: "Notes: Magnus Lewis-Smith, Mutopia Project, CC0",
             href: "https://github.com/MutopiaProject/MutopiaProject",
