@@ -1,4 +1,5 @@
 import type { StoreClip } from "../../../../mods/desktop/store/videoPlayback";
+import { wordcraftReport } from "./guides/clips";
 import type { App } from "./store-content";
 
 /**
@@ -107,6 +108,7 @@ const clips: Record<string, AppClip> = {
     height: 800,
     alt: "VectorCraft neon poster: the sun is dragged down behind the mountains, a sliver still showing at the lowest point, then dragged back to its starting place.",
   },
+  wordcraft: wordcraftReport,
 };
 
 export function appClip(app: Pick<App, "id">): AppClip | undefined {

@@ -98,6 +98,7 @@ export const wordAlternatives: AlternativesGuide = {
   },
   apps: {
     wordcraft: {
+      keepsWindow: true,
       intro:
         "WordCraft is a free, open-source word processor written from scratch to look and work like Word.",
       slides: [
