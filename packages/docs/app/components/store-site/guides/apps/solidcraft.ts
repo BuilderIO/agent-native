@@ -27,6 +27,7 @@ export const solidcraft: AppGuide = {
       "**You’ll need another tool for milling.** SolidCraft lists machining on its roadmap. SOLIDWORKS includes basic milling with a subscription.",
     ],
   },
+  opensWithClip: true,
   slides: [],
   headline: "Which SOLIDWORKS shortcuts carry over?",
   body: "SolidCraft’s shortcut guide says the SolidWorks keyboard profile changes just one key. **F fits the model on screen** instead of rounding an edge. The view shortcuts from Ctrl+1 to Ctrl+8 already match.",

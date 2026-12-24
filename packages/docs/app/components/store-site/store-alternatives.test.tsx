@@ -1018,3 +1018,28 @@ it.each([
     expect(html).not.toContain(poster);
   },
 );
+
+it.each([
+  ["after-effects", "effectcraft"],
+  ["after-effects", "hyperframes"],
+  ["solidworks", "solidcraft"],
+])(
+  "shows the clip at the top of the %s guide and in %s’s section",
+  async (slug, id) => {
+    const request = new Request(siteUrl + "/apps/alternatives/" + slug + "/");
+    const page = await loader({ params: { slug }, request });
+    if (!("title" in page)) throw new Error("Expected a comparison");
+    const html = renderToStaticMarkup(
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <MemoryRouter>
+          <StoreAlternatives page={page} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+    const poster = appClip({ id })?.poster;
+    assert.isDefined(poster);
+    expect(html.split("<table")[0]).toContain(poster);
+    const section = html.split(`id="option-${id}"`).at(1);
+    expect(section?.split("</section>")[0]).toContain(poster);
+  },
+);

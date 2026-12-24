@@ -99,6 +99,11 @@
     "note": "Open source. The code is available under MIT or Apache 2.0.",
     "url": "https://github.com/storytold/cadcraft#readme"
   },
+  "Cap": {
+    "label": "Free tier",
+    "note": "Free is for personal use, with local recordings of any length and 25 shareable links a month up to five minutes each. A Desktop License is $29 a year or $58 once for commercial use, and Cap Pro is $12 a month per person.",
+    "url": "https://cap.so/pricing"
+  },
   "CapCut": {
     "label": "Free tier",
     "note": "The desktop editor is free to start. Pro features require a paid plan.",
@@ -118,6 +123,11 @@
     "label": "Free",
     "note": "Free, open-source macOS editor.",
     "url": "https://www.codeedit.app/"
+  },
+  "Codex CLI": {
+    "label": "Free",
+    "note": "The open-source coding agent is free. OpenAI models need a ChatGPT plan or API credit. Models on your own computer through Ollama or LM Studio need neither.",
+    "url": "https://github.com/openai/codex/blob/1c48bf80c58773e3fd012667fa450b66cd5092c0/README.md"
   },
   "ComfyUI": {
     "label": "Free",
@@ -249,6 +259,11 @@
     "note": "The GPL-licensed desktop music sequencer is free.",
     "url": "https://github.com/helio-fm/helio-sequencer"
   },
+  "Hermes Agent": {
+    "label": "Free",
+    "note": "Hermes Agent itself is free and open source. A hosted model or the optional Nous Portal subscription may cost extra.",
+    "url": "https://hermesagent.com/"
+  },
   "HyperFrames": {
     "label": "Free",
     "note": "Local editing and rendering are free. Paid AI agents or generation services cost extra.",
@@ -258,6 +273,16 @@
     "label": "Free",
     "note": "Free self-hosted edition. You supply the server, storage and backups.",
     "url": "https://github.com/immich-app/immich"
+  },
+  "InvokeAI": {
+    "label": "Free",
+    "note": "InvokeAI is free and open source on your own computer, with no paid plan. Each model has its own license, and some limit commercial use. Outside provider models are billed by that provider for each request.",
+    "url": "https://github.com/invoke-ai/InvokeAI"
+  },
+  "Jan": {
+    "label": "Free",
+    "note": "Free desktop app. Cloud models need a provider’s API key, which costs extra.",
+    "url": "https://jan.ai/download"
   },
   "Kdenlive": {
     "label": "Free",
@@ -314,6 +339,11 @@
     "note": "Free on itch.io and GitHub. The $14.99 Steam version is a way to support the project.",
     "url": "https://rodzilla.itch.io/material-maker"
   },
+  "MAZANOKE": {
+    "label": "Free",
+    "note": "The hosted web app at mazanoke.com is free with no account. Running your own copy is also free.",
+    "url": "https://mazanoke.com/"
+  },
   "Memos": {
     "label": "Free",
     "note": "The self-hosted edition is free. Renting a server costs extra.",
@@ -358,6 +388,11 @@
     "label": "Free tier",
     "note": "The Free plan includes three editable boards.",
     "url": "https://miro.com/pricing/?country=US"
+  },
+  "muCommander": {
+    "label": "Free",
+    "note": "The GPL-licensed desktop file manager is free.",
+    "url": "https://www.mucommander.com/"
   },
   "MuseScore Studio": {
     "label": "Free",

@@ -1,5 +1,11 @@
 import type { StoreClip } from "../../../../mods/desktop/store/videoPlayback";
-import { wordcraftReport } from "./guides/clips";
+import {
+  effectcraftIntro,
+  hyperframesFilm,
+  solidcraftPlate,
+  wordcraftReport,
+} from "./guides/clips";
+import type { AppGuide, GuideWindow } from "./guides/types";
 import type { App } from "./store-content";
 
 /**
@@ -31,13 +37,7 @@ const clips: Record<string, AppClip> = {
     height: 800,
     alt: "drawDB with a made-up botanic garden database of eleven linked tables. The plants table is dragged up between two others, its lines follow, and then it goes back.",
   },
-  effectcraft: {
-    src: "/store-preview/apps/effectcraft-clip.mp4?v=6ace62dbad",
-    poster: "/store-preview/apps/effectcraft-clip.webp?v=66371f8029",
-    width: 1280,
-    height: 778,
-    alt: "EffectCraft editor: dragging the playhead unbuilds the glowing rings and title to a half-built start, then builds them back to the finished title.",
-  },
+  effectcraft: effectcraftIntro,
   excalidraw: {
     src: "/store-preview/apps/excalidraw-clip.mp4?v=9d0694b9b6",
     poster: "/store-preview/apps/excalidraw-clip.webp?v=cdcca68efa",
@@ -52,13 +52,7 @@ const clips: Record<string, AppClip> = {
     height: 800,
     alt: "FilmCraft editor: dragging the playhead turns the ocean sunset in the Program monitor into an aurora, then back to the sunset.",
   },
-  hyperframes: {
-    src: "/store-preview/apps/hyperframes-clip.mp4?v=82292a3368",
-    poster: "/store-preview/apps/hyperframes-clip.webp?v=e45d350d90",
-    width: 1280,
-    height: 800,
-    alt: "A film about Arctic Norway in HyperFrames. Dragging the playhead moves it from the title over a snowy river to a chart of daylight hours in Tromsø, then back to the title.",
-  },
+  hyperframes: hyperframesFilm,
   lightcraft: {
     src: "/store-preview/apps/lightcraft-clip.mp4?v=de748f05ca",
     poster: "/store-preview/apps/lightcraft-clip.webp?v=a69272d8d9",
@@ -80,13 +74,7 @@ const clips: Record<string, AppClip> = {
     height: 800,
     alt: "Hokusai's great wave print in PhotoCraft. Dragging a point on the curve makes the print lighter, then darker, then it returns to the start.",
   },
-  solidcraft: {
-    src: "/store-preview/apps/solidcraft-clip.mp4?v=4cb7f431c6",
-    poster: "/store-preview/apps/solidcraft-clip.webp?v=a9c3225a85",
-    width: 1280,
-    height: 800,
-    alt: "A gray plate with a raised cylinder and two holes in SolidCraft. Dragging turns the view about a third of the way around the part, then back to where it started.",
-  },
+  solidcraft: solidcraftPlate,
   soundcraft: {
     src: "/store-preview/apps/soundcraft-clip.mp4?v=ce4bbe5ca6",
     poster: "/store-preview/apps/soundcraft-clip.webp?v=86caab4ff1",
@@ -113,4 +101,14 @@ const clips: Record<string, AppClip> = {
 
 export function appClip(app: Pick<App, "id">): AppClip | undefined {
   return clips[app.id];
+}
+
+/** What a review opens with: its window, or the first frame of the app’s clip. */
+export function openingWindow(
+  review: Pick<AppGuide, "id" | "window" | "opensWithClip">,
+): GuideWindow | undefined {
+  const clip = review.opensWithClip ? appClip(review) : undefined;
+  if (review.window || !clip) return review.window;
+  const { poster, width, height, alt } = clip;
+  return { src: poster, width, height, alt };
 }

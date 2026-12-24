@@ -99,6 +99,11 @@
     "note": "Edit the Rust source to change drafting commands or how the Properties palette displays object attributes.",
     "url": "https://github.com/storytold/cadcraft"
   },
+  "Cap": {
+    "level": "source",
+    "note": "Self-host the web app and API with Docker Compose, or point the desktop app at your own Cap server from its settings.",
+    "url": "https://cap.so/docs/self-hosting"
+  },
   "CapCut": {
     "level": "settings",
     "note": "Adjust the editor layout, change the interface language or enable keyboard shortcuts.",
@@ -118,6 +123,11 @@
     "level": "source",
     "note": "Edit the macOS app’s source to customize the preferences interface or change how the editor handles snippets.",
     "url": "https://github.com/CodeEditApp/CodeEdit"
+  },
+  "Codex CLI": {
+    "level": "source",
+    "note": "Codex CLI’s code is public, so you can change it and build your own copy. You can also add plugins and skills.",
+    "url": "https://github.com/openai/codex"
   },
   "ComfyUI": {
     "level": "source",
@@ -254,6 +264,11 @@
     "note": "Change the sequencer’s source to experiment with custom scales and microtonal tuning.",
     "url": "https://github.com/helio-fm/helio-sequencer"
   },
+  "Hermes Agent": {
+    "level": "source",
+    "note": "Edit Hermes Agent’s source to change how it works, or add your own skills and plugins.",
+    "url": "https://github.com/NousResearch/hermes-agent"
+  },
   "HyperFrames": {
     "level": "source",
     "note": "Edit the video editor’s source or build animated captions and graphics with HTML, CSS and JavaScript.",
@@ -263,6 +278,16 @@
     "level": "source",
     "note": "Modify the web gallery or change how the self-hosted server processes uploaded photos.",
     "url": "https://github.com/immich-app/immich"
+  },
+  "InvokeAI": {
+    "level": "source",
+    "note": "Change the app’s own code, or add your own steps to workflows.",
+    "url": "https://github.com/invoke-ai/InvokeAI"
+  },
+  "Jan": {
+    "level": "source",
+    "note": "Modify the Apache-2.0 source, or change assistants, model settings and connected tools in the app.",
+    "url": "https://github.com/janhq/jan"
   },
   "Kdenlive": {
     "level": "source",
@@ -319,6 +344,11 @@
     "note": "Material Maker is open source under the MIT license, so you can change the code.",
     "url": "https://github.com/RodZill4/material-maker"
   },
+  "MAZANOKE": {
+    "level": "source",
+    "note": "MAZANOKE’s code is public, so you can change it and build your own copy.",
+    "url": "https://github.com/civilblur/mazanoke"
+  },
   "Memos": {
     "level": "source",
     "note": "Edit the self-hosted app’s source to change how the memo feed displays tags.",
@@ -363,6 +393,11 @@
     "level": "extensions",
     "note": "Use Miro’s Web SDK to create sticky notes on a board from your own app.",
     "url": "https://developers.miro.com/docs/task-1-create-your-first-board-item-with-the-web-sdk"
+  },
+  "muCommander": {
+    "level": "source",
+    "note": "muCommander’s code is public, so you can change it and build your own copy. Its settings change toolbars, themes and shortcuts.",
+    "url": "https://github.com/mucommander/mucommander"
   },
   "MuseScore Studio": {
     "level": "source",
