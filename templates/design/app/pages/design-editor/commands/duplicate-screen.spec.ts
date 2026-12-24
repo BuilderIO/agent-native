@@ -243,6 +243,22 @@ describe("runDuplicateScreen", () => {
     );
   });
 
+  it("refuses to duplicate the live app frame", async () => {
+    const createFileAsync = vi.fn().mockResolvedValue({ id: "copy" });
+    const args = duplicateArgs({
+      createFileAsync,
+      designDataJsonRef: {
+        current: {
+          screenMetadata: { source: { sourceType: "fusion" } },
+        },
+      },
+    });
+
+    await expect(runDuplicateScreen(args, "source")).resolves.toBeUndefined();
+
+    expect(createFileAsync).not.toHaveBeenCalled();
+  });
+
   it("falls back to the selected file when current content is unavailable", async () => {
     const createFileAsync = vi.fn().mockResolvedValue({ id: "copy" });
     const args = duplicateArgs({

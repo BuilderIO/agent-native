@@ -1,5 +1,8 @@
 import type { FrameCaptureScope, FrameLocation } from "./app-frames.js";
-import { normalizeDesignSourceType } from "./source-mode";
+import {
+  designScreenSourceTypeFromData,
+  normalizeDesignSourceType,
+} from "./source-mode";
 
 export const INTERACT_LOCATION_KEY = "design-interact-location";
 export const STATE_PARAM = "an-state";
@@ -79,6 +82,23 @@ export function isLiveAppFrame(metadata: unknown): boolean {
     (metadata as { sourceType?: unknown } | null)?.sourceType,
   );
   return sourceType === "fusion" && appFrameScope(metadata) === null;
+}
+
+// The editor uses the inherited type too: a hosted-view screen the server
+// accepts still shows the lock, so it can't be duplicated into a second live screen.
+export function isLiveAppScreen(
+  data: Record<string, unknown>,
+  fileId: string,
+): boolean {
+  const screens = data.screenMetadata;
+  const metadata =
+    screens && typeof screens === "object"
+      ? (screens as Record<string, Record<string, unknown>>)[fileId]
+      : undefined;
+  return isLiveAppFrame({
+    ...metadata,
+    sourceType: designScreenSourceTypeFromData(data, fileId),
+  });
 }
 
 export function frameRoute(

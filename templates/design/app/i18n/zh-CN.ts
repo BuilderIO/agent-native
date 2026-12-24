@@ -1692,6 +1692,7 @@ export default {
       building: "构建中",
       locked: "这是实时应用，无法编辑。",
       makeCopy: "创建副本",
+      duplicateBlocked: "无法复制实时应用，请改为创建副本。",
       inspectorTitle: "实时 · {{route}}",
       inspectorBody:
         "正在运行的应用。应用每次变更时都会更新。可在交互模式中操作，但无法编辑。",

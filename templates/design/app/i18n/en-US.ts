@@ -1673,6 +1673,7 @@ export default {
       building: "Building",
       locked: "This is the live app. It can't be edited.",
       makeCopy: "Make a copy",
+      duplicateBlocked: "Live apps can't be duplicated. Make a copy instead.",
       inspectorTitle: "Live · {{route}}",
       inspectorBody:
         "The running app. It updates whenever the app changes. Click through it in Interact; it can't be edited.",

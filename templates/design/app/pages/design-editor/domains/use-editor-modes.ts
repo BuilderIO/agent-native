@@ -8,7 +8,7 @@ import { getFrameGroupBounds } from "@shared/canvas-math";
 import { type CodeLayerNode } from "@shared/code-layer";
 import {
   appFrameScope,
-  isLiveAppFrame,
+  isLiveAppScreen,
   frameRoute,
   routeWithState,
 } from "@shared/interact-location";
@@ -666,10 +666,10 @@ export function useEditorModes({
     () =>
       new Set(
         overviewScreens
-          .filter((screen) => isLiveAppFrame(screenMetadata[screen.id]))
+          .filter((screen) => isLiveAppScreen(designDataJson, screen.id))
           .map((screen) => screen.id),
       ),
-    [overviewScreens, screenMetadata],
+    [overviewScreens, designDataJson],
   );
   const appScreenId = useMemo(
     () =>

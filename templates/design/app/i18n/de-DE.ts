@@ -1771,6 +1771,8 @@ export default {
       building: "Wird gebaut",
       locked: "Das ist die Live-App. Sie kann nicht bearbeitet werden.",
       makeCopy: "Kopie erstellen",
+      duplicateBlocked:
+        "Die Live-App kann nicht dupliziert werden. Erstelle stattdessen eine Kopie.",
       inspectorTitle: "Live · {{route}}",
       inspectorBody:
         "Die laufende App. Sie aktualisiert sich, sobald sich die App ändert. Klick dich im Interaktionsmodus durch; bearbeiten lässt sie sich nicht.",
