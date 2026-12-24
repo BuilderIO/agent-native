@@ -222,15 +222,15 @@ const ptBR = {
         alt: "Um quadro escuro do Excalidraw intitulado Population standard deviation, com a fórmula de sigma e sua raiz quadrada em tamanho grande abaixo de uma pergunta em azul sobre notas.",
       },
       "squoosh-crop-freely": {
-        task: "Recorte a foto de um panda-vermelho até o rosto",
+        task: "Recorte a foto de uma montanha até a crista",
         workflow:
-          "No painel Edit, clique em Crop. Arraste os cantos e as bordas da moldura para ajustá-la ao rosto, ou arraste por dentro para movê-la. Arrastar por fora desenha uma nova moldura. Acompanhe o tamanho exibido abaixo, como 1024 × 896 px. Clique em Apply para recortar os dois lados ou pressione Escape para deixar a foto como estava. Reset volta a selecionar a foto inteira.",
-        alt: "Uma foto de um panda-vermelho com uma moldura de recorte e uma grade em volta do rosto, acima do tamanho 1024 × 896 px e dos botões Reset, Cancel e Apply.",
+          "No painel Edit, clique em Crop. Arraste os cantos e as bordas da moldura para ajustá-la à crista, ou arraste por dentro para movê-la. Arrastar por fora desenha uma nova moldura. Acompanhe o tamanho exibido abaixo, como 640 × 440 px. Clique em Apply para recortar os dois lados ou pressione Escape para deixar a foto como estava. Para recuperar a foto inteira, clique em Crop de novo e depois em Reset e Apply.",
+        alt: "A foto de uma montanha no Squoosh, recortada até uma parte da crista, com 640 × 440 ao lado de Crop no painel Edit.",
       },
       "photocraft-check-fringes": {
         task: "Encontre halos em volta de um recorte",
         workflow:
-          "Em Select and Mask, marque Check fringes em View Mode. Este recorte de uma câmera informa “4 light · 3 dark halo regions”. Clique em “Dark halo · 1426 px” para ampliar essa borda sobre um fundo claro, onde ela aparece tingida de magenta. Desmarque Check fringes para voltar à visualização anterior. A verificação não altera nenhum pixel.",
+          "Em Select and Mask, marque Check fringes em View Mode. Este recorte de uma costa informa “24 light · 0 dark halo regions”. Clique em “Light halo · 1140 px” na lista para ampliar essa borda. Desmarque Check fringes para voltar à visualização anterior. A verificação não altera nenhum pixel.",
         alt: "Select and Mask no PhotoCraft com Check fringes ativado: o recorte de uma câmera sobre um fundo escuro, áreas com halo contornadas em ciano e magenta e a lista de regiões.",
       },
       "lightcraft-focus-peaking": {
@@ -246,9 +246,9 @@ const ptBR = {
         alt: "O LightCraft mostra a foto de uma flor roxa em um único painel, com o rótulo Candidate · LC01249.JPG, acima de uma tira de miniaturas com duas versões dessa foto.",
       },
       "vectorcraft-compare-gaps": {
-        task: "Encontre o único bloco fora do lugar em uma linha",
+        task: "Encontre o único emblema fora do lugar em uma linha",
         workflow:
-          "Selecione os seis blocos e escolha Object → Align → Compare Gaps. Uma faixa laranja preenche o espaço largo, com o rótulo “Gap 72 px, typical 24 px”, e a barra de status o localiza no intervalo 4 de 5. Pressione Esc para remover a faixa. Suas formas e a seleção continuam como estavam.",
+          "Selecione os seis emblemas da linha do meio e escolha Object → Align → Compare Gaps. Uma faixa laranja preenche o espaço largo, com o rótulo “Gap 48 px, typical 24 px”, e a barra de status o localiza no intervalo 4 de 5. Pressione Esc para remover a faixa. Suas formas e a seleção continuam como estavam.",
         alt: "Seis blocos coloridos selecionados em linha no VectorCraft, com uma faixa laranja em um espaço largo e o rótulo Gap 72 px, typical 24 px.",
       },
       "vectorcraft-flag-fractional-edges": {
@@ -461,9 +461,9 @@ const ptBR = {
         alt: "A janela Merge shades do SVG-Edit agrupa cores semelhantes de um cartaz de May Milton.",
       },
       "squoosh-limit-size": {
-        task: "Comprima um JPEG para caber em um limite de 200 KB",
+        task: "Comprima um JPEG para caber em um limite de 50 KB",
         workflow:
-          "Escolha MozJPEG, digite 200 KB em Limit size e clique em Fit. Arraste o divisor sobre os pelos para conferir os detalhes. Se o arquivo passar do limite mesmo na qualidade mínima, reduza as dimensões e tente de novo.",
+          "Escolha MozJPEG, digite 50 KB em Limit size e clique em Fit. Arraste o divisor sobre as pétalas para conferir os detalhes. Se o arquivo passar do limite mesmo na qualidade mínima, reduza as dimensões e tente de novo.",
         alt: "O Squoosh mostra o divisor sobre um panda-vermelho e o campo Limit size.",
       },
       "univer-compare-sheets": {

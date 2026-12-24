@@ -223,15 +223,15 @@ const deDE = {
         alt: "Eine dunkle Excalidraw-Tafel mit dem Titel Population standard deviation, auf der die Wurzelformel für Sigma groß unter einer blauen Frage zu Punktzahlen gesetzt ist.",
       },
       "squoosh-crop-freely": {
-        task: "Ein Foto eines Roten Pandas auf sein Gesicht zuschneiden",
+        task: "Ein Bergfoto auf den Grat zuschneiden",
         workflow:
-          "Klicke im Panel Edit auf Crop. Ziehe die Ecken und Kanten des Rahmens, bis er zum Gesicht passt, oder ziehe innerhalb des Rahmens, um ihn zu verschieben. Wenn du außerhalb ziehst, entsteht ein neuer Rahmen. Achte auf die Größe darunter, etwa 1024 × 896 px. Klicke auf Apply, um beide Seiten zuzuschneiden, oder drücke Escape, um das Foto zu lassen, wie es war. Reset wählt wieder das ganze Foto aus.",
-        alt: "Ein Foto eines Roten Pandas mit Zuschneiderahmen und Raster um sein Gesicht, darunter die Größe 1024 × 896 px und die Schaltflächen Reset, Cancel und Apply.",
+          "Klicke im Panel Edit auf Crop. Ziehe die Ecken und Kanten des Rahmens, bis er zum Grat passt, oder ziehe innerhalb des Rahmens, um ihn zu verschieben. Wenn du außerhalb ziehst, entsteht ein neuer Rahmen. Achte auf die Größe darunter, etwa 640 × 440 px. Klicke auf Apply, um beide Seiten zuzuschneiden, oder drücke Escape, um das Foto zu lassen, wie es war. Um das ganze Foto zurückzuholen, klicke noch einmal auf Crop, dann auf Reset und Apply.",
+        alt: "Ein Bergfoto in Squoosh, auf einen Abschnitt des Grats zugeschnitten. Im Panel Edit steht 640 × 440 neben Crop.",
       },
       "photocraft-check-fringes": {
         task: "Halo-Säume rund um einen Freisteller finden",
         workflow:
-          "Aktiviere in Select and Mask unter View Mode die Option Check fringes. Dieser Freisteller einer Kamera meldet „4 light · 3 dark halo regions“. Klicke auf „Dark halo · 1426 px“, um auf einer hellen Matte zu dieser Kante zu zoomen, wo sie magenta eingefärbt ist. Deaktiviere Check fringes, um zu deiner vorherigen Ansicht zurückzukehren. Die Prüfung verändert keine Pixel.",
+          "Aktiviere in Select and Mask unter View Mode die Option Check fringes. Dieser Freisteller einer Küste meldet „24 light · 0 dark halo regions“. Klicke in der Liste auf „Light halo · 1140 px“, um zu dieser Kante zu zoomen. Deaktiviere Check fringes, um zu deiner vorherigen Ansicht zurückzukehren. Die Prüfung verändert keine Pixel.",
         alt: "Select and Mask in PhotoCraft mit aktiviertem Check fringes: ein Kamera-Freisteller auf dunkler Matte, Halo-Bereiche in Cyan und Magenta umrahmt und eine Liste der Bereiche.",
       },
       "lightcraft-focus-peaking": {
@@ -247,9 +247,9 @@ const deDE = {
         alt: "LightCraft zeigt ein Foto einer violetten Blume in einem einzigen Bereich, beschriftet mit Candidate · LC01249.JPG, über einem Filmstreifen mit zwei Versionen dieser Aufnahme.",
       },
       "vectorcraft-compare-gaps": {
-        task: "Die eine verrutschte Kachel in einer Reihe finden",
+        task: "Das eine verrutschte Abzeichen in einer Reihe finden",
         workflow:
-          "Wähle alle sechs Kacheln aus und dann Object → Align → Compare Gaps. Ein orangefarbenes Band füllt den breiten Zwischenraum, beschriftet mit „Gap 72 px, typical 24 px“, und die Statusleiste verortet ihn bei Lücke 4 von 5. Drücke Escape, um das Band auszublenden. Deine Formen und die Auswahl bleiben, wie sie waren.",
+          "Wähle die sechs Abzeichen in der mittleren Reihe aus und dann Object → Align → Compare Gaps. Ein orangefarbenes Band füllt den breiten Zwischenraum, beschriftet mit „Gap 48 px, typical 24 px“, und die Statusleiste verortet ihn bei Lücke 4 von 5. Drücke Escape, um das Band auszublenden. Deine Formen und die Auswahl bleiben, wie sie waren.",
         alt: "Sechs farbige, in einer Reihe ausgewählte Kacheln in VectorCraft, mit einem orangefarbenen Band in einem breiten Zwischenraum, beschriftet mit Gap 72 px, typical 24 px.",
       },
       "vectorcraft-flag-fractional-edges": {
@@ -463,9 +463,9 @@ const deDE = {
         alt: "Der Dialog „Merge shades“ in SVG-Edit fasst ähnliche Farbtöne eines May-Milton-Plakats zusammen.",
       },
       "squoosh-limit-size": {
-        task: "Ein JPEG auf 200 KB komprimieren",
+        task: "Ein JPEG auf 50 KB komprimieren",
         workflow:
-          "Wähle MozJPEG, gib unter Limit size 200 KB ein und klicke auf Fit. Ziehe die Trennlinie über das Fell, um die Details zu prüfen. Ist die Datei selbst bei niedrigster Qualität zu groß, verkleinere die Bildmaße und versuche es erneut.",
+          "Wähle MozJPEG, gib unter Limit size 50 KB ein und klicke auf Fit. Ziehe die Trennlinie über die Blütenblätter, um die Details zu prüfen. Ist die Datei selbst bei niedrigster Qualität zu groß, verkleinere die Bildmaße und versuche es erneut.",
         alt: "Trennlinie über einem Roten Panda und das Feld „Limit size“ in Squoosh.",
       },
       "univer-compare-sheets": {

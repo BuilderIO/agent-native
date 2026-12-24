@@ -214,15 +214,15 @@ const jaJP = {
         alt: "Population standard deviation というタイトルの暗い Excalidraw のボードで、点数についての青い問いの下に、シグマを求める平方根の式が大きく組まれています。",
       },
       "squoosh-crop-freely": {
-        task: "レッサーパンダの写真を顔に合わせて切り抜く",
+        task: "山の写真を尾根に合わせて切り抜く",
         workflow:
-          "Edit パネルで Crop をクリックします。枠の角や辺をドラッグして顔に合わせるか、枠の内側をドラッグして移動します。枠の外側でドラッグすると、新しい枠が描かれます。下に表示されるサイズ（例: 1024 × 896 px）を確認します。Apply をクリックすると左右の両方が切り抜かれます。Esc を押すと写真は元のままになります。Reset を使うと、再び写真全体が選択されます。",
-        alt: "レッサーパンダの写真の顔の周りに、グリッド付きの切り抜き枠があります。下には 1024 × 896 px というサイズと、Reset、Cancel、Apply のボタンがあります。",
+          "Edit パネルで Crop をクリックします。枠の角や辺をドラッグして尾根に合わせるか、枠の内側をドラッグして移動します。枠の外側でドラッグすると、新しい枠が描かれます。下に表示されるサイズ（例: 640 × 440 px）を確認します。Apply をクリックすると左右の両方が切り抜かれます。Esc を押すと写真は元のままになります。写真全体に戻すには、もう一度 Crop をクリックし、続けて Reset、Apply の順にクリックします。",
+        alt: "Squoosh で尾根の一部に切り抜かれた山の写真。Edit パネルの Crop の横に 640 × 440 と表示されています。",
       },
       "photocraft-check-fringes": {
         task: "切り抜きの縁に出たハローを見つける",
         workflow:
-          "Select and Mask の View Mode で Check fringes にチェックを入れます。このカメラの切り抜きでは「4 light · 3 dark halo regions」と表示されます。「Dark halo · 1426 px」をクリックすると、明るいマット上でその縁がズーム表示され、該当部分はマゼンタに色づきます。Check fringes のチェックを外すと、元の表示に戻ります。このチェックでピクセルが編集されることはありません。",
+          "Select and Mask の View Mode で Check fringes にチェックを入れます。この海岸の切り抜きでは「24 light · 0 dark halo regions」と表示されます。一覧で「Light halo · 1140 px」をクリックすると、その縁がズーム表示されます。Check fringes のチェックを外すと、元の表示に戻ります。このチェックでピクセルが編集されることはありません。",
         alt: "PhotoCraft の Select and Mask で Check fringes をオンにした画面です。暗いマット上にカメラの切り抜きがあり、ハローの領域がシアンとマゼンタの枠で囲まれ、領域の一覧が表示されています。",
       },
       "lightcraft-focus-peaking": {
@@ -238,9 +238,9 @@ const jaJP = {
         alt: "LightCraft の 1 つの画面に紫の花の写真が 1 枚表示され、Candidate · LC01249.JPG というラベルが付いています。下のフィルムストリップには、その写真の 2 つのバージョンが並んでいます。",
       },
       "vectorcraft-compare-gaps": {
-        task: "1 列の中で間隔がずれたタイルを見つける",
+        task: "1 列の中で間隔がずれたバッジを見つける",
         workflow:
-          "6 枚のタイルをすべて選択し、Object → Align → Compare Gaps を選びます。広すぎる間隔がオレンジの帯で塗られ、「Gap 72 px, typical 24 px」というラベルが付きます。ステータスバーには、5 か所ある間隔の 4 番目だと示されます。Esc を押すと帯が消えます。図形と選択状態は元のままです。",
+          "中央の列にある 6 個のバッジを選択し、Object → Align → Compare Gaps を選びます。広すぎる間隔がオレンジの帯で塗られ、「Gap 48 px, typical 24 px」というラベルが付きます。ステータスバーには、5 か所ある間隔の 4 番目だと示されます。Esc を押すと帯が消えます。図形と選択状態は元のままです。",
         alt: "VectorCraft で色の付いた 6 枚のタイルが 1 列に選択され、広い間隔の 1 か所に Gap 72 px, typical 24 px というラベルの付いたオレンジの帯があります。",
       },
       "vectorcraft-flag-fractional-edges": {
@@ -453,9 +453,9 @@ const jaJP = {
         alt: "SVG-Edit の Merge shades ダイアログで、May Milton のポスターの似た色がグループ化されています。",
       },
       "squoosh-limit-size": {
-        task: "JPEG を 200 KB の制限に圧縮する",
+        task: "JPEG を 50 KB の制限に圧縮する",
         workflow:
-          "MozJPEG を選び、Limit size に 200 KB と入力して Fit をクリックします。境界線を毛並みの上で動かして細部を確認します。最低画質でも上限を超える場合は、画像の縦横のサイズを小さくして再試行してください。",
+          "MozJPEG を選び、Limit size に 50 KB と入力して Fit をクリックします。境界線を花びらの上で動かして細部を確認します。最低画質でも上限を超える場合は、画像の縦横のサイズを小さくして再試行してください。",
         alt: "Squoosh のレッサーパンダの写真に重なる境界線と Limit size の入力欄。",
       },
       "univer-compare-sheets": {

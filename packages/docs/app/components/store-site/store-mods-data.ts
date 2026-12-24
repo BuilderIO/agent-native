@@ -130,6 +130,55 @@ const siteClips: Record<string, ModClip> = {
       alt: "In PhotoCraft, a generated picture of an orange with water drops and leaves is split into Tone and Texture layers, then the step is undone.",
     },
   },
+  "photocraft-check-fringes": {
+    src: "/store-preview/mods/photocraft-check-fringes.mp4?v=41dd111f3f",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/photocraft-check-fringes-result.webp?v=0588d83e6d",
+      alt: "In PhotoCraft's Select and Mask, Check fringes is ticked and blue boxes outline the light halo along the Heceta Head coastline. Then the window closes and the photo looks as before.",
+    },
+  },
+  "vectorcraft-compare-gaps": {
+    src: "/store-preview/mods/vectorcraft-compare-gaps.mp4?v=2b2179b3d5",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/vectorcraft-compare-gaps-result.webp?v=015e9b245e",
+      alt: "In VectorCraft, an orange band marks the wide gap between two of six selected trail badges, labelled 48 pixels against a typical 24.",
+    },
+  },
+  "squoosh-batch-compression": {
+    src: "/store-preview/mods/squoosh-batch-compression.mp4?v=73abc4e07a",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/squoosh-batch-compression-result.webp?v=3f0a64ed62",
+      alt: "In Squoosh, three compressed pictures, snapdragons, a butterfly drawing and a mountain, each show their savings. The start page appears, then all three are compressed again.",
+    },
+  },
+  "squoosh-crop-freely": {
+    src: "/store-preview/mods/squoosh-crop-freely.mp4?v=24d1f2de82",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/squoosh-crop-freely-result.webp?v=25b375c82a",
+      alt: "In Squoosh, a mountain photo is cropped to a 640 by 440 section of the ridge, then restored.",
+    },
+  },
+  "squoosh-limit-size": {
+    src: "/store-preview/mods/squoosh-limit-size.mp4?v=42542388a8",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster: "/store-preview/mods/squoosh-limit-size-result.webp?v=a0c14bc44d",
+      alt: "In Squoosh, a snapdragons photo with a 50 KB limit drops to quality 21 and 49.9 kB, then returns to its earlier settings.",
+    },
+  },
   "squoosh-presets": {
     src: "/store-preview/mods/squoosh-presets.mp4?v=9ae3950a90",
     width: 1280,

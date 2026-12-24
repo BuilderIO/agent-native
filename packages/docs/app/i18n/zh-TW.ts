@@ -178,15 +178,15 @@ const messages = {
         alt: "標題為 Population standard deviation 的深色 Excalidraw 畫板，一個關於分數的藍色問題下方是以大字排版、帶根號的 sigma 公式。",
       },
       "squoosh-crop-freely": {
-        task: "把小貓熊照片裁切到臉部",
+        task: "把山峰照片裁切到山脊部分",
         workflow:
-          "在 Edit 面板中點選 Crop。拖曳裁切框的角和邊，讓它框住臉部，或在框內拖曳來移動它。在框外拖曳會畫出新的框。留意下方的尺寸，例如 1024 × 896 px。點選 Apply 裁切兩側畫面，或按 Escape 鍵讓照片維持原狀。Reset 會重新選取整張照片。",
-        alt: "小貓熊照片臉部周圍有附格線的裁切框，下方是尺寸 1024 × 896 px 以及 Reset、Cancel 和 Apply 按鈕。",
+          "在 Edit 面板中點選 Crop。拖曳裁切框的角和邊，讓它框住山脊，或在框內拖曳來移動它。在框外拖曳會畫出新的框。留意下方的尺寸，例如 640 × 440 px。點選 Apply 裁切兩側畫面，或按 Escape 鍵讓照片維持原狀。要恢復整張照片，請再次點選 Crop，然後依序點選 Reset 和 Apply。",
+        alt: "Squoosh 中一張裁切到山脊局部的山峰照片，Edit 面板的 Crop 旁顯示 640 × 440。",
       },
       "photocraft-check-fringes": {
         task: "找出去背邊緣的光暈",
         workflow:
-          "在 Select and Mask 中，勾選 View Mode 下的 Check fringes。這張相機去背圖顯示「4 light · 3 dark halo regions」。點選「Dark halo · 1426 px」，即可在淺色襯底上放大檢視該處邊緣，邊緣會染成洋紅色。取消勾選 Check fringes 可回到原本的檢視。這項檢查不會改動任何像素。",
+          "在 Select and Mask 中，勾選 View Mode 下的 Check fringes。這張海岸去背圖顯示「24 light · 0 dark halo regions」。點選清單中的「Light halo · 1140 px」，即可放大檢視該處邊緣。取消勾選 Check fringes 可回到原本的檢視。這項檢查不會改動任何像素。",
         alt: "PhotoCraft 的 Select and Mask 中開啟了 Check fringes：深色襯底上的相機去背圖，光暈區域以青色和洋紅色框出，並列出各個區域。",
       },
       "lightcraft-focus-peaking": {
@@ -202,9 +202,9 @@ const messages = {
         alt: "LightCraft 在單一窗格中顯示一張紫色花朵照片，標示 Candidate · LC01249.JPG，下方的底片列中有這張照片的兩個版本。",
       },
       "vectorcraft-compare-gaps": {
-        task: "找出一列中間距過寬的色塊",
+        task: "找出一列中間距過寬的徽章",
         workflow:
-          "選取全部六個色塊，選擇 Object → Align → Compare Gaps。過寬的間距會被橘色色帶填滿，標籤為「Gap 72 px, typical 24 px」，狀態列顯示它是 5 個間隙中的第 4 個。按 Esc 鍵清除色帶。圖形和選取範圍維持原狀。",
+          "選取中間一列的六個徽章，選擇 Object → Align → Compare Gaps。過寬的間距會被橘色色帶填滿，標籤為「Gap 48 px, typical 24 px」，狀態列顯示它是 5 個間隙中的第 4 個。按 Esc 鍵清除色帶。圖形和選取範圍維持原狀。",
         alt: "VectorCraft 中一列六個選取的彩色色塊，一處較寬的間距中有橘色色帶，標籤為 Gap 72 px, typical 24 px。",
       },
       "vectorcraft-flag-fractional-edges": {
@@ -413,9 +413,9 @@ const messages = {
         alt: "SVG-Edit 的 Merge shades 對話框將 May Milton 海報中相近的顏色歸為一組。",
       },
       "squoosh-limit-size": {
-        task: "把 JPEG 壓縮到 200 KB 限制內",
+        task: "把 JPEG 壓縮到 50 KB 限制內",
         workflow:
-          "選擇 MozJPEG，在 Limit size 中輸入 200 KB，按一下 Fit。拖曳分隔線以檢查毛髮細節。如果最低品質仍超出限制，請縮小圖片尺寸再試一次。",
+          "選擇 MozJPEG，在 Limit size 中輸入 50 KB，按一下 Fit。拖曳分隔線以檢查花瓣細節。如果最低品質仍超出限制，請縮小圖片尺寸再試一次。",
         alt: "Squoosh 中小貓熊照片上的分隔線和 Limit size 輸入欄位。",
       },
       "univer-compare-sheets": {

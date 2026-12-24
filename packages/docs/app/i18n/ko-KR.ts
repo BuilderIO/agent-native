@@ -213,15 +213,15 @@ const koKR = {
         alt: "Population standard deviation이라는 제목의 어두운 Excalidraw 보드에서 점수에 관한 파란색 질문 아래에 시그마의 제곱근 공식이 크게 조판되어 있습니다.",
       },
       "squoosh-crop-freely": {
-        task: "레서판다 사진을 얼굴에 맞춰 자르기",
+        task: "산 사진을 능선에 맞춰 자르기",
         workflow:
-          "Edit 패널에서 Crop을 클릭합니다. 프레임의 모서리와 가장자리를 드래그해 얼굴에 맞추거나, 안쪽을 드래그해 프레임을 옮깁니다. 프레임 바깥에서 드래그하면 새 프레임이 그려집니다. 아래에 표시되는 크기(예: 1024 × 896 px)를 확인합니다. Apply를 클릭하면 양쪽 모두 잘리고, Esc를 누르면 사진이 그대로 유지됩니다. Reset은 사진 전체를 다시 선택합니다.",
-        alt: "레서판다 사진의 얼굴 주위에 격자가 있는 자르기 프레임이 있고, 아래에 1024 × 896 px 크기와 Reset, Cancel, Apply 버튼이 있습니다.",
+          "Edit 패널에서 Crop을 클릭합니다. 프레임의 모서리와 가장자리를 드래그해 능선에 맞추거나, 안쪽을 드래그해 프레임을 옮깁니다. 프레임 바깥에서 드래그하면 새 프레임이 그려집니다. 아래에 표시되는 크기(예: 640 × 440 px)를 확인합니다. Apply를 클릭하면 양쪽 모두 잘리고, Esc를 누르면 사진이 그대로 유지됩니다. 사진 전체를 되돌리려면 Crop을 다시 클릭한 다음 Reset과 Apply를 차례로 클릭합니다.",
+        alt: "Squoosh에서 능선 일부만 남기고 자른 산 사진. Edit 패널의 Crop 옆에 640 × 440이 표시되어 있습니다.",
       },
       "photocraft-check-fringes": {
         task: "누끼 가장자리의 헤일로 찾기",
         workflow:
-          "Select and Mask에서 View Mode 아래의 Check fringes를 체크합니다. 이 카메라 누끼에는 “4 light · 3 dark halo regions”라고 표시됩니다. “Dark halo · 1426 px”를 클릭하면 밝은 매트 위에서 해당 가장자리가 확대되며, 그 부분은 마젠타색으로 칠해집니다. Check fringes의 체크를 해제하면 이전 보기로 돌아갑니다. 이 검사는 픽셀을 편집하지 않습니다.",
+          "Select and Mask에서 View Mode 아래의 Check fringes를 체크합니다. 이 해안 누끼에는 “24 light · 0 dark halo regions”라고 표시됩니다. 목록에서 “Light halo · 1140 px”를 클릭하면 해당 가장자리가 확대됩니다. Check fringes의 체크를 해제하면 이전 보기로 돌아갑니다. 이 검사는 픽셀을 편집하지 않습니다.",
         alt: "PhotoCraft의 Select and Mask에서 Check fringes를 켠 화면입니다. 어두운 매트 위에 카메라 누끼가 있고, 헤일로 영역이 시안색과 마젠타색 상자로 표시되며 영역 목록이 보입니다.",
       },
       "lightcraft-focus-peaking": {
@@ -237,9 +237,9 @@ const koKR = {
         alt: "LightCraft의 단일 화면에 Candidate · LC01249.JPG 라벨이 붙은 보라색 꽃 사진 한 장이 있고, 아래 필름스트립에는 그 사진의 두 버전이 있습니다.",
       },
       "vectorcraft-compare-gaps": {
-        task: "한 줄에서 간격이 벌어진 타일 찾기",
+        task: "한 줄에서 간격이 벌어진 배지 찾기",
         workflow:
-          "타일 여섯 개를 모두 선택하고 Object → Align → Compare Gaps를 선택합니다. 넓은 간격이 주황색 띠로 채워지고 “Gap 72 px, typical 24 px” 라벨이 붙으며, 상태 표시줄에는 간격 5개 중 4번째라고 표시됩니다. Esc를 누르면 띠가 사라집니다. 도형과 선택 상태는 그대로입니다.",
+          "가운데 줄의 배지 여섯 개를 선택하고 Object → Align → Compare Gaps를 선택합니다. 넓은 간격이 주황색 띠로 채워지고 “Gap 48 px, typical 24 px” 라벨이 붙으며, 상태 표시줄에는 간격 5개 중 4번째라고 표시됩니다. Esc를 누르면 띠가 사라집니다. 도형과 선택 상태는 그대로입니다.",
         alt: "VectorCraft에서 색색의 타일 여섯 개가 한 줄로 선택되어 있고, 넓은 간격 한 곳에 Gap 72 px, typical 24 px 라벨이 붙은 주황색 띠가 있습니다.",
       },
       "vectorcraft-flag-fractional-edges": {
@@ -450,9 +450,9 @@ const koKR = {
         alt: "SVG-Edit의 Merge shades 대화 상자에 May Milton 포스터의 비슷한 색이 묶여 있습니다.",
       },
       "squoosh-limit-size": {
-        task: "200 KB 제한에 맞게 JPEG 압축하기",
+        task: "50 KB 제한에 맞게 JPEG 압축하기",
         workflow:
-          "MozJPEG를 선택하고 Limit size에 200 KB를 입력한 뒤 Fit을 클릭하세요. 구분선을 털 위로 드래그해 세부 묘사를 확인하세요. 품질을 최저로 낮춰도 한도를 초과하면 이미지 크기를 줄이고 다시 시도하세요.",
+          "MozJPEG를 선택하고 Limit size에 50 KB를 입력한 뒤 Fit을 클릭하세요. 구분선을 꽃잎 위로 드래그해 세부 묘사를 확인하세요. 품질을 최저로 낮춰도 한도를 초과하면 이미지 크기를 줄이고 다시 시도하세요.",
         alt: "Squoosh의 레서판다 사진 위에 있는 구분선과 Limit size 입력란.",
       },
       "univer-compare-sheets": {
