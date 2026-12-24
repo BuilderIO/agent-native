@@ -818,7 +818,7 @@ const koKR = {
       "notecraft-show-backlinks":
         "현재 페이지로 연결되는 다른 페이지의 문단으로 이동하세요.",
       "notecraft-find-broken-links":
-        "노트북에서 검색 중인 범위 안에 있는, 없는 페이지로 연결된 링크를 찾으세요.",
+        "노트북의 현재 검색 범위에서 존재하지 않는 페이지로 연결되는 링크를 찾으세요.",
       "mailcraft-split-inbox":
         "받은편지함에서 메일링 리스트와 자동 알림을 직접 대화와 분리합니다.",
       "mailcraft-check-audience":

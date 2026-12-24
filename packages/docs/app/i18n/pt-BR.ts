@@ -1100,7 +1100,7 @@ const ptBR = {
       "openclaw-prompt-preflight":
         "Revise os avisos sobre comandos arriscados no prompt antes de enviar.",
       "openclaw-session-brief-export":
-        "Copie seu primeiro pedido e as respostas recentes para um resumo de repasse editável.",
+        "Copie seu primeiro pedido e as respostas recentes para uma nota de transição editável.",
       "opencode-diff-bookmarks":
         "Fixe trechos de diff para revisitar e acompanhe os arquivos revisados em todo o seu espaço de trabalho.",
       "zed-agent-tasks":

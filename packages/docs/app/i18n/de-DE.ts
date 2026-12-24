@@ -790,7 +790,7 @@ const deDE = {
       "jspaint-tile-preview":
         "Prüfe nahtlose Muster live in einem 3x3-Raster, während du die mittlere Kachel bemalst.",
       "deckcraft-estimate-pacing":
-        "Finde Folien, deren Notizen vorgelesen länger dauern, als die Folie Zeit hat.",
+        "Finde Folien, bei denen das Vorlesen der Notizen länger dauert als die vorgesehene Anzeigezeit.",
       "vscode-canvas":
         "Bearbeite offene Dateien auf Karten, die über ihre Importe verbunden sind.",
       "deckcraft-flag-overflow":
@@ -1014,7 +1014,7 @@ const deDE = {
       "opendaw-strip-silence":
         "Schneide die Stille zwischen Gesangs-Takes heraus, ohne dass eine Phrase aus dem Takt gerät.",
       "photocraft-separate-texture":
-        "Teile eine Fotoebene in Struktur und Farbton auf und retuschiere beides getrennt.",
+        "Zerlege eine Fotoebene in Textur und Tonwerte, um beide getrennt zu retuschieren.",
       "super-productivity-freshstart":
         "Plane überfällige Aufgaben gemeinsam neu, ohne ihre Fristen zu verschieben.",
       "photocraft-darkroom":

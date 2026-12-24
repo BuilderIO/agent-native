@@ -928,7 +928,7 @@ const esES = {
       "appflowy-agent-mentions":
         "Pregunta en un comentario a @Claude o @ChatGPT sobre una nota o el texto seleccionado.",
       "excalidraw-select-branch":
-        "Arrastra junta una rama del diagrama de flujo sin mover las formas que comparte con otra rama.",
+        "Arrastra en bloque una rama del diagrama de flujo sin mover las formas compartidas con otras ramas.",
       "gridcraft-compare-sheets":
         "Resalta los valores modificados, añadidos y eliminados entre dos hojas.",
       "gridcraft-unpivot-columns":
@@ -1103,7 +1103,7 @@ const esES = {
       "openclaw-prompt-preflight":
         "Revisa los avisos sobre comandos arriesgados en tu prompt antes de enviarlo.",
       "openclaw-session-brief-export":
-        "Copia tu primera petición y las respuestas recientes en un resumen de traspaso editable.",
+        "Copia tu primera petición y las respuestas recientes en una nota de traspaso editable.",
       "opencode-diff-bookmarks":
         "Fija fragmentos de diff para volver a ellos y lleva la cuenta de los archivos revisados en todo tu espacio de trabajo.",
       "zed-agent-tasks":

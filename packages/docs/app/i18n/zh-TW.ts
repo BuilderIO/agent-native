@@ -785,7 +785,7 @@ const messages = {
       "texturecraft-budget-maps":
         "比較材質在全解析度和半解析度下分別需要多少顯示記憶體。",
       "photocraft-check-fringes":
-        "找出去背影像周圍的亮邊或暗邊，並在 Select and Mask 中逐一跳至。",
+        "找出去背影像周圍的亮邊或暗邊，並在 Select and Mask 中逐一跳到這些位置。",
       "posthog-rotate-dashboards":
         "選擇在共用螢幕上輪播哪些儀表板，以及多久切換一次。",
       "opendesign-comments": "在留言中提及 @Claude，無需離開設計即可獲得意見。",
