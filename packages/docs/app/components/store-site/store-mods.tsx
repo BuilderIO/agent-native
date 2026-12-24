@@ -99,7 +99,7 @@ function ModTile({ mod }: { mod: Mod }) {
       image={image}
       video={modVideo(mod)}
       {...("width" in mod ? { dimensions: mod } : {})}
-      badge={<AppBadge app={mod.app} size={48} />}
+      badge={<AppBadge app={mod.app} size={40} />}
       badgeEnd
     />
   ) : null;
