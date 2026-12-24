@@ -3153,7 +3153,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "The wait for uploads, video processing and transcripts depends on network and server traffic that we can’t keep the same for both apps.",
+          "The wait for uploads, video processing and transcripts depends on network and server traffic that we can’t keep the same for Loom and Agent-Native Clips.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -3170,7 +3170,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "The wait for uploads, video processing and transcripts depends on network and server traffic that we can’t keep the same for both apps.",
+          "The wait for uploads, video processing and transcripts depends on network and server traffic that we can’t keep the same for Loom and Agent-Native Clips.",
         status: "Can't test yet",
       },
     },
@@ -3378,7 +3378,7 @@ export const gradeReasons: Partial<
     "Adobe InDesign": {
       Performance: {
         sentence:
-          "We haven't timed opening, editing and exporting the same booklet in both apps yet.",
+          "We haven't timed opening, editing and exporting the same booklet in InDesign and DesignCraft yet.",
         status: "Not tested",
       },
     },
@@ -3395,7 +3395,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven't timed opening, editing and exporting the same booklet in both apps yet.",
+          "We haven't timed opening, editing and exporting the same booklet in InDesign and DesignCraft yet.",
         status: "Not tested",
       },
       "User feedback": {
@@ -3845,7 +3845,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven't timed importing, adjusting and exporting the same set of raw photos in both apps yet.",
+          "We haven't timed importing, adjusting and exporting the same set of raw photos in Lightroom and LightCraft yet.",
         status: "Not tested",
       },
     },
@@ -3862,7 +3862,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven't timed importing, adjusting and exporting the same set of raw photos in both apps yet.",
+          "We haven't timed importing, adjusting and exporting the same set of raw photos in Lightroom and LightCraft yet.",
         status: "Not tested",
       },
       "User feedback": {
@@ -4156,7 +4156,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We don’t have a common way to time how long both apps take to transpose and lay out the same score.",
+          "We don’t have a common way to time how long Sibelius and MuseScore Studio take to transpose and lay out the same score.",
         status: "Can't test yet",
       },
     },
@@ -4168,7 +4168,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We don’t have a common way to time how long both apps take to transpose and lay out the same score.",
+          "We don’t have a common way to time how long Sibelius and MuseScore Studio take to transpose and lay out the same score.",
         status: "Can't test yet",
       },
       "User feedback": {
