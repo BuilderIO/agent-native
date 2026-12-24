@@ -1,5 +1,15 @@
 # @agent-native/toolkit
 
+## 0.246.2
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- ac0df7a: The chat Revert confirmation can list the changed, added and removed items with who last edited them.
+- Updated dependencies
+  - @agent-native/agentkit@0.246.2
+  - @agent-native/design-system@0.246.2
+
 ## 0.246.1
 
 ### Patch Changes
@@ -2117,15 +2127,5 @@
 - 3ecc476: Preserve Alt/Option modifier metadata through design scrub gestures for mirrored padding edits.
 - Release all public npm packages with a patch version bump.
 - 15ec2fb: Keep chat lifecycle state and queue rows clear of stale UI overlap, and reserve space for the share dialog close control.
-
-## 0.20.4
-
-### Patch Changes
-
-- 5ede9f7: Keep editor recovery bases stable and combine non-overlapping concurrent edits before asking the user to recover a draft.
-  Keep optional Node SQLite cache code from breaking Cloudflare Pages bundles.
-- Release all public npm packages with a patch version bump.
-- ffafd84: Keep tall dialog content inside the viewport with internal vertical scrolling.
-- 424d0cd: Add `sortFontFamilyOptions` to alphabetize font family picker options (keeping "Inherit" pinned first), and use it in the Design and Slides typography font pickers.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

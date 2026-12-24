@@ -3,6 +3,12 @@
 All notable user-facing changes to Design are documented here. Open it any time
 from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-24
+
+### Improved
+
+- The chat Revert confirmation now lists which frames will change, come back or be removed, and who last edited each.
+
 ## 2026-12-23
 
 ### Improved
@@ -33,6 +39,7 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Improved
 
+- Agent edits now leave elements you changed alone.
 - Design no longer shows its own chat page when opened inside the Desktop app; prompts go to the Desktop chat.
 
 ### Fixed
@@ -2210,11 +2217,5 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 ### Removed
 
 - Removed the always-visible design system picker above the design editor chat.
-
-## 2026-09-09
-
-### Improved
-
-- Collaborator avatars in the design editor use a slimmer border.
 
 For the full list of updates, see the [changelog folder](./changelog/).

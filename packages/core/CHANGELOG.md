@@ -51,6 +51,19 @@
   - @agent-native/toolkit@0.18.0
   - @agent-native/recap-cli@0.5.21
 
+## 0.246.2
+
+### Patch Changes
+
+- 0ee32f2: Update the docs for reading the local database while `pnpm dev` runs, for commits made after adding mods, and for sharing existing extensions.
+- fef2dd5: Restore the English command syntax on the translated docs pages
+- Release all public npm packages with a patch version bump.
+- d7e95a7: Load a fresh page once when a page saved before a deploy asks for a stylesheet that no longer exists, instead of showing it without styles.
+- Updated dependencies
+  - @agent-native/actions@0.1.23
+  - @agent-native/agentkit@0.246.2
+  - @agent-native/recap-cli@0.5.134
+
 ## 0.246.1
 
 ### Patch Changes
@@ -4123,67 +4136,5 @@
   - @agent-native/agentkit@0.2.6
   - @agent-native/recap-cli@0.5.36
   - @agent-native/toolkit@0.20.6
-
-## 0.183.0
-
-### Minor Changes
-
-- 1aaaa25: Add `runtime.frameworkRoutePrefix` (`AGENT_NATIVE_CONFIG_RUNTIME_FRAMEWORK_ROUTE_PREFIX`) so a deployment can serve framework routes under a public namespace other than `/_agent-native`. Route registration keeps the internal name; the public prefix is translated once at the request boundary, and every URL the framework hands out (client requests, sign-in and OAuth callbacks, magic links, self-dispatch, deploy adapter routing) is built with the configured prefix. Unset, nothing changes.
-- 01f4ecb: Add optional Jev-powered tool and skill prefetching, Builder proxy support, and TypeSafe API-key setup.
-- a1e550b: Add UI-only GDPR and CCPA privacy request controls and hide account-level destructive actions from agents.
-- 1f4c3eb: Unify branded sign-in and sign-up pages around a shared two-panel layout with the existing WebGL visual on the left.
-
-### Patch Changes
-
-- 8896610: Add sampling metadata to browser action response telemetry.
-- 7123aff: Document single-app and workspace output-audit flows and reject stale prototype/canvas plan writes before persistence.
-- 93d3a58: Keep AgentKit chat streams causally ordered across refreshes and settle streamed work when runs complete, fail, or cancel.
-- 5773315: Let non-Builder visitors open template alpha badges to share feedback about active development.
-- d956241: Use the compact Connect action and brighter primary badge for the featured Builder.io integration row.
-- 3aff346: Preserve the Builder existing-account login fallback across server runtime boundaries.
-- e89db81: Keep Builder.io in the integrations grid and remove its connection-readiness label.
-- 58ab3d6: Emit canonical lowercase `snake_case` aliases for legacy tracking event names while retaining the original events for dashboard migration.
-- 03a95c4: Keep embedded URL-backed Design previews available under COEP and carry auto-layout structure moves through the guarded source handoff.
-- 183547e: Allow canvas consumers to paint pinch-zoom frames imperatively and commit the final zoom after the gesture settles.
-- 1c19d3b: Keep direct shared-resource access working in embedded deployments without org membership tables.
-- 3e27c13: Keep Design URL preview connections reliable through focused React edits and hot reload.
-- 8057255: Isolate Dispatch "All apps" workspace resources per organization so one organization's edits no longer overwrite what another organization's agents read.
-- 6fbbdc3: Enable Builder-managed Jev in production behind an Agent-Native rollout flag and rename its onboarding capability to Decision model.
-- 8b48456: Preserve first-run onboarding after a new-user magic-link redirect.
-- 2655b30: Treat the mounted deployment root marker as the app root so auth handoff works on unified Vercel deployments, keep trusted server asset references paired with preview client artifacts, and add opt-in TOTP authentication with QR setup and backup codes.
-- 6c59bb1: Fix Slack integration runs so deployment bot credentials are selected safely, verified Slack identities retain their user context, local app delegation reaches sibling apps, structured Content intake cannot silently drop supplied fields, and progress streams complete without leaving threads stuck as working.
-- aae373c: Keep the Node package entry server-safe while preserving root server exports, so headless CLI apps load without a React installation while auth pages still render when used.
-- 4167cef: Keep OAuth waiting popups navigable until the provider sign-in page opens.
-- 49172c7: Expose pending visual edits through the paired local Design bridge so a coding agent can retrieve the handoff without the Design tab.
-- Release all public npm packages with a patch version bump.
-- 2655b30: Brand MCP OAuth client registration with app identity and support authorization-server metadata hints.
-- 694d6b4: Add session-linked onboarding role outcomes and bounded action failure telemetry.
-- 5adca82: Align the featured integration recommendation badge beside the provider name and tighten its size.
-- 301be50: Route Google OAuth completion back to the correct Agent-Native desktop release channel.
-- 85c432a: fix organization member search by display name
-- f8969ca: Keep chat attachment chips readable and removable when filenames or MIME types are long.
-- 9aa4fec: Show share-dialog titles when link tabs are present and avoid a redundant single Link tab.
-- 15ec2fb: Keep chat lifecycle state and queue rows clear of stale UI overlap, and reserve space for the share dialog close control.
-- 49172c7: Keep the local Design visual-edit bridge paired with its connection across daemon restarts.
-- a40f522: Add weighted server action telemetry and mirror timing events into OpenTelemetry.
-- 93d3a58: Settle AgentKit assistant messages at terminal boundaries and preserve queue mutation intent across overlapping requests.
-- f1de62e: Show expired or invalid email verification links on the sign-in recovery state.
-- 8d2276f: Keep the remaining chat tab visible after another tab is closed.
-- 22b54e6: Allow signed-out visual-edit embeds to reach capability-scoped frontend actions so URL-backed source reads and writes can verify their embed token.
-- e0745b9: Read new user emails on Better Auth's active transaction during sign-up, and let users expand notification details in the bell menu.
-- 62816b1: Keep WebMCP registration working in browsers without `Object.hasOwn`.
-- 80429c7: Let apps translate chat tool row labels. Rows previously derived their label from the action name itself (`get-case` read "get case"), which no catalog could reach, so every non-English app showed English action names. Rows now read `agentChat.toolLabels.<action>` when the app defines it, and the derived name stays the fallback. The same lookup covers the shared conversation renderer and the live activity status line, which previously showed the stored English "Running <action>" regardless of locale. Core's own catalogs gain `activity.reasoning` and `status.runningTool` in every built-in locale.
-- 412dbf5: Make hosted visual editing open from a signed-out browser with a reliable local bridge handoff.
-- Updated dependencies [93d3a58]
-- Updated dependencies [93d3a58]
-- Updated dependencies [93d3a58]
-- Updated dependencies [58b0779]
-- Updated dependencies [3ecc476]
-- Updated dependencies
-- Updated dependencies [15ec2fb]
-- Updated dependencies [93d3a58]
-  - @agent-native/agentkit@0.2.5
-  - @agent-native/toolkit@0.20.5
-  - @agent-native/recap-cli@0.5.35
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

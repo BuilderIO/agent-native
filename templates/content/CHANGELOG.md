@@ -3,10 +3,17 @@
 All notable user-facing changes to Agent-Native Content are documented here. Open it any
 time from the command menu (Cmd+K → "What's new").
 
+## 2026-12-24
+
+### Fixed
+
+- Opening a page no longer saves it when another tab or person is still editing it.
+
 ## 2026-12-23
 
 ### Fixed
 
+- When another tab's edit arrives while your page is saving, a save that has to be sent again no longer shows a false "could not be saved" message.
 - An agent's edit no longer fails when someone's typing in another paragraph saves at the same moment.
 - Editing a page while an agent writes to it no longer drops the agent's text or shows a false save error.
 - Viewing an uneditable suggestion no longer saves unrelated page edits.
@@ -1311,11 +1318,5 @@ time from the command menu (Cmd+K → "What's new").
 ### Fixed
 
 - Database exports now include their pages instead of downloading an empty collection.
-
-## 2026-08-05
-
-### Improved
-
-- Add column now opens Sources for connections and returns with new fields grouped by source.
 
 For the full list of updates, see the [changelog folder](./changelog/).

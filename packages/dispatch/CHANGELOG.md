@@ -1,5 +1,16 @@
 # @agent-native/dispatch
 
+## 0.43.27
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+- Updated dependencies [ac0df7a]
+  - @agent-native/agentkit@0.246.2
+  - @agent-native/design-system@0.246.2
+  - @agent-native/toolkit@0.246.2
+
 ## 0.43.26
 
 ### Patch Changes
@@ -1897,19 +1908,5 @@
 - Updated dependencies
 - Updated dependencies [15ec2fb]
   - @agent-native/toolkit@0.20.5
-
-## 0.38.2
-
-### Patch Changes
-
-- ffafd84: Keep the Apps page readable when the hosted workspace registry denies a read. A
-  gateway authorization denial now falls back to the deployment-owned manifest
-  without persisting or reconciling unverified access rows.
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [5ede9f7]
-- Updated dependencies
-- Updated dependencies [ffafd84]
-- Updated dependencies [424d0cd]
-  - @agent-native/toolkit@0.20.4
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).
