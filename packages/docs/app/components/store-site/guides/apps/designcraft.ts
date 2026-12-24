@@ -162,7 +162,7 @@ export const designcraft: AppGuide = {
     ],
     [
       "Does DesignCraft save my work reliably?",
-      "DesignCraft’s guide says it keeps a recovery copy every 30 seconds. One user reported a long layout that opened but wouldn’t save in an earlier version. **Before you move a long document, save a copy, close it and open it again.**",
+      "**Only when you press Save.** The version Get installs doesn’t keep unsaved work. DesignCraft’s notes describe a recovery copy every 30 seconds for its desktop app. One user reported a long layout that opened but wouldn’t save in an earlier version. **Before you move a long document, save a copy, close it and open it again.**",
       "The open report about saving",
       "https://github.com/storytold/designcraft/issues/3211",
     ],
