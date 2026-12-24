@@ -141,6 +141,11 @@ Clip in the LightCraft review and on the Lightroom comparison page, recorded by 
   Photo: Point Montara Lighthouse, Montara, California. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
   https://www.loc.gov/item/2011630359/
 
+Clip on the Lightroom comparison page, recorded by us in darktable 5.8.0 on Linux on Dec 24, 2026. The poster is the clip's first frame.
+  /store-preview/guides/lightroom/darktable-compare-clip.mp4, darktable-compare-clip.webp
+  Photo: IMG_8994 by Kees, CC0. The small photo in the filmstrip is IMG_9010, CC0.
+  https://discuss.pixls.us/t/13804
+
 Clip on the Photoshop comparison page, recorded by us on Dec 23, 2026. The poster is the clip's first frame.
   /store-preview/guides/photocraft/photocraft-blend-clip.mp4, photocraft-blend-clip.webp
   Photos: Matterhorn by Tingwei Zhang on Unsplash. Heceta Head Lighthouse, Yachats, Oregon, Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Both cropped.
