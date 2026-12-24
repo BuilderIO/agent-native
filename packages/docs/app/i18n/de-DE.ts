@@ -373,7 +373,7 @@ const deDE = {
       },
       "ghostty-tag-agent": {
         requires:
-          "Nur für Macs mit Apple-Chip. Benötigt Xcode 26, Zig 0.17.0, gettext, Node.js 22.18 oder neuer und ein angemeldetes Claude Code oder Codex.",
+          "Nur für Macs mit Apple-Chip. Benötigt Xcode 26 mit der Metal-Toolchain, Zig 0.17.0, gettext, Node.js 22.18 oder neuer, 3 GB freien Speicher und ein angemeldetes Claude Code oder Codex.",
         task: "Einen vorgeschlagenen Befehl ändern",
         workflow:
           "Gib an der leeren Eingabeaufforderung @claude oder @codex ein und frag nach dem Fehler. Der Agent erklärt ihn und trägt einen Befehl ein. Mit Command-R bittest du um eine Änderung. Nichts wird ausgeführt, bis du die Eingabetaste drückst.",

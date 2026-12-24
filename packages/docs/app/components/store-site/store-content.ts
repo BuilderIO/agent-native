@@ -1137,7 +1137,6 @@ export function supportsLargeCards(appId: string) {
 const unreleased = new Set([
   "excalidraw-run-diagram",
   "figcraft-explode-layers",
-  "ghostty-tag-agent",
   "notecraft",
 ]);
 export const isReleased = (id: string) => !unreleased.has(id);

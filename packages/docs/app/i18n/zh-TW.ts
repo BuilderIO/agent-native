@@ -327,7 +327,7 @@ const messages = {
       },
       "ghostty-tag-agent": {
         requires:
-          "僅適用於搭載 Apple 晶片的 Mac。需要 Xcode 26、Zig 0.17.0、gettext、Node.js 22.18 或更新版本，以及已登入的 Claude Code 或 Codex。",
+          "僅適用於搭載 Apple 晶片的 Mac。需要 Xcode 26（含 Metal 工具鏈）、Zig 0.17.0、gettext、Node.js 22.18 或更新版本、3 GB 可用空間，以及已登入的 Claude Code 或 Codex。",
         task: "修改建議的指令",
         workflow:
           "在空白命令列輸入 @claude 或 @codex，詢問錯誤原因。代理程式會解釋錯誤，並在提示字元後填入一個指令。按下 Command-R 即可要求修改。在你按下 Return 鍵之前，不會執行任何指令。",

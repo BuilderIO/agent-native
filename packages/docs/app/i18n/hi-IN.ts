@@ -345,7 +345,7 @@ const hiIN = {
       },
       "ghostty-tag-agent": {
         requires:
-          "सिर्फ़ Apple silicon वाले Mac के लिए। Xcode 26, Zig 0.17.0, gettext, Node.js 22.18 या नया वर्शन और साइन इन किया हुआ Claude Code या Codex ज़रूरी है।",
+          "सिर्फ़ Apple silicon वाले Mac के लिए। Metal toolchain के साथ Xcode 26, Zig 0.17.0, gettext, Node.js 22.18 या नया वर्शन, 3 GB खाली जगह और साइन इन किया हुआ Claude Code या Codex ज़रूरी है।",
         task: "सुझाई गई कमांड बदलवाएँ",
         workflow:
           "खाली प्रॉम्प्ट पर @claude या @codex लिखें और गड़बड़ी के बारे में पूछें। एजेंट वजह समझाता है और प्रॉम्प्ट पर एक कमांड लिख देता है। बदलाव के लिए Command-R दबाएँ और बताएँ कि क्या बदलना है। जब तक आप Return नहीं दबाते, कुछ नहीं चलता।",

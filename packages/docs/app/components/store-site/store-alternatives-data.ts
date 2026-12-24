@@ -93,8 +93,12 @@ function buildComparisons() {
     figma: "figcraft",
     outlook: "mailcraft",
   };
-  // These guides list Zed's mods and picture first.
-  const covers: Record<string, string> = { cursor: "zed", "vs-code": "zed" };
+  // These guides list this app's mods and picture first.
+  const covers: Record<string, string> = {
+    cursor: "zed",
+    pitch: "openslide",
+    "vs-code": "zed",
+  };
   const guides = Array.from(byProduct, ([slug, listed]): Comparison => {
     const { name } = listed;
     const chosen = pageApps(slug);

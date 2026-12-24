@@ -82,7 +82,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   photoshop:
     "PhotoCraft suits most people leaving Photoshop. Compositor is a simpler editor for newer Macs. Keep Photoshop for plug-ins, actions and Smart Object mockups.",
   pitch:
-    "Open Slide suits people who build decks alone with an AI agent and want to keep the files. Keep Pitch to see who read your deck or to edit together.",
+    "DeckCraft suits people with PowerPoint files to edit. Open Slide suits decks built with an AI agent. Keep Pitch to see who read your deck or to edit together.",
   pixelmator:
     "Compositor suits posters and touch-ups on a recent Mac. PhotoCraft suits people who trade Photoshop files. Neither opens Pixelmator Pro’s own files.",
   powerpoint:
