@@ -163,6 +163,20 @@ photocraft-separate-texture-result.webp
   PhotoCraft with Separate texture on a generated picture. The poster is the finished result from the clip.
   Generated picture.
 
+excalidraw-tidy-diagram-coast.mp4
+excalidraw-tidy-diagram-coast-result.webp
+excalidraw-highlight-words.mp4
+excalidraw-highlight-words-result.webp
+excalidraw-paste-table.mp4
+excalidraw-paste-table-result.webp
+  Excalidraw with each mod on our own made-up Oregon coast trip board. Each poster is the finished result from its clip.
+  Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011630340/
+
+opendaw-strip-silence.mp4
+opendaw-strip-silence-result.webp
+  openDAW with Strip silence in our own build. The poster is the finished result from the clip.
+
 Additional workflow images from Apps & Mods in Agent-Native Desktop
 
 appflowy-export-markdown-detail.webp

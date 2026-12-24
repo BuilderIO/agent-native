@@ -25,10 +25,35 @@ const siteClips: Record<string, ModClip> = {
       alt: "A dark code window with sample code appears on a launch plan board. The sample is selected, a short function is typed in its place, and the window is removed.",
     },
   },
-  "excalidraw-tidy-diagram": {
-    src: "/store-preview/mods/excalidraw-tidy-diagram.mp4?v=56ad8eb873",
+  "excalidraw-highlight-words": {
+    src: "/store-preview/mods/excalidraw-highlight-words.mp4?v=29facd1a13",
     width: 1280,
     height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/excalidraw-highlight-words-result.webp?v=a6e154922b",
+      alt: "On the Oregon coast board, the words Friday 3pm in Leave Friday 3pm, bring the camera are highlighted yellow.",
+    },
+  },
+  "excalidraw-paste-table": {
+    src: "/store-preview/mods/excalidraw-paste-table.mp4?v=e7868dc063",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/excalidraw-paste-table-result.webp?v=d659a0d052",
+      alt: "A Day/Stop/Plan table appears in the empty middle of the Oregon coast board.",
+    },
+  },
+  "excalidraw-tidy-diagram": {
+    src: "/store-preview/mods/excalidraw-tidy-diagram-coast.mp4?v=e13fd28413",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/excalidraw-tidy-diagram-coast-result.webp?v=e544b94d94",
+      alt: "Oregon coast board: scattered boxes with crossing arrows become a tidy tree, with Leave Friday above Cannon Beach, Newport and Heceta Head, and Sunset walk, Crab lunch and Lighthouse below.",
+    },
   },
   "figcraft-simulate-colorblindness": {
     src: "/store-preview/mods/figcraft-simulate-colorblindness.mp4?v=20cb5a65cb",
@@ -48,6 +73,16 @@ const siteClips: Record<string, ModClip> = {
       poster:
         "/store-preview/mods/figcraft-stress-test-text-result.webp?v=7101d1413b",
       alt: "FigCraft canvas: a coffee item screen beside its stressed copy, where longer accented text runs into the price and past the edge.",
+    },
+  },
+  "opendaw-strip-silence": {
+    src: "/store-preview/mods/opendaw-strip-silence.mp4?v=a4d38783a8",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/opendaw-strip-silence-result.webp?v=74b3d69857",
+      alt: "In openDAW, Strip silence splits one audio clip into three phrases without the gaps. Undo then restores the clip.",
     },
   },
   "openpencil-simulate-colorblindness": {
