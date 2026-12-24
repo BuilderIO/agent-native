@@ -187,6 +187,8 @@ export const tldrawAlternatives: AlternativesGuide = {
       slides: [
         {
           src: "/store-preview/guides/tldraw/board-affine.webp",
+          width: 1920,
+          height: 959,
           alt: "A board called Spring launch plan in AFFiNE, with three colored notes, a checklist, a photo of an old bus and three boxes joined by arrows",
           caption:
             "One AFFiNE board can hold notes, a checklist, a photo and boxes joined by arrows.",

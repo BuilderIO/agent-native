@@ -210,6 +210,8 @@ export const acrobatAlternatives: AlternativesGuide = {
       slides: [
         {
           src: "/store-preview/guides/acrobat/edit-onlyoffice.webp",
+          width: 1920,
+          height: 959,
           alt: "A page about Mount Etna in ONLYOFFICE with boxes around the text, ready to edit, and page thumbnails on the left",
           caption:
             "ONLYOFFICE puts a box around each line you can edit. This page comes from NASA’s Earth at Night.",

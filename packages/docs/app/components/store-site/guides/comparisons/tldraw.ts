@@ -99,7 +99,7 @@ export const tldraw: GuideData = {
       {
         id: "pages",
         name: "Several pages in one file",
-        values: ["verified", "missing", "partial"],
+        values: ["verified", "missing", "missing"],
         note: "It’s an open request for Excalidraw. Use a frame for each topic instead, and the Present frames mod to step through them. AFFiNE keeps several separate docs in one workspace, not pages inside one board file.",
         sources: [
           "https://tldraw.dev/sdk-features/pages",
@@ -132,12 +132,12 @@ export const tldraw: GuideData = {
       {
         id: "comments",
         name: "Comments",
-        values: ["verified", "partial", "partial"],
-        note: "tldraw has comments. Excalidraw keeps comments for Plus. In AFFiNE, comments come with a paid Pro workspace.",
+        values: ["verified", "partial", "verified"],
+        note: "Excalidraw keeps comments for Plus. In AFFiNE, turn on sync first.",
         sources: [
           "https://tldraw.dev/blog/building-with-the-tldraw-mcp",
           "https://plus.excalidraw.com/pricing",
-          "https://docs.affine.pro/core-concepts/elements-of-affine/workspaces",
+          "https://github.com/toeverything/AFFiNE/blob/v0.27.4/packages/frontend/core/src/desktop/pages/workspace/detail-page/detail-page.tsx#L127-L130",
         ],
       },
       {
@@ -391,5 +391,5 @@ export const tldraw: GuideData = {
   takeaway:
     "**Switch to Excalidraw** if you want to draw with people right now without accounts, if you’re adding a whiteboard to your own product, or if you like a real pencil look.\n\n**Choose AFFiNE** if you want the board to live with your notes, keep several docs in one workspace, or run the whole workspace on your own server (free for up to ten people). Its AI is a paid add-on, and guests need an account to draw with you.\n\n**Stay with tldraw** if you split your boards into pages, comment on each other’s work, or often send links that people should only look at. It’s free, so there’s no bill to escape.\n\nKeep editing your existing tldraw boards in tldraw. We put Excalidraw first because drawing is its whole job and nobody needs an account. AFFiNE does slightly better on features because it also has formatted text, video and free PDF export.",
   method:
-    "tldraw sets the standard for its own files, so we didn’t measure its A for compatibility.\n\nOn December 23, 2026, we used tldraw in a browser without signing in. We saved three labeled boxes as an SVG. The menu also offered PNG.\n\nWe used Excalidraw 0.18.1, the version Get builds on. Its Open command rejected the original tldraw board we tried, so we copied 20 boards from tldraw and pasted them into Excalidraw. We rebuilt the 20 boards ourselves in tldraw from published diagrams. For board 18, we used the spare we’d chosen in advance because we couldn’t create the original in tldraw. We saved and reopened all 20 in Excalidraw. We pasted 19 back into tldraw and checked them there. A menu blocked that step for board 11, which had already lost its shapes in Excalidraw. Excalidraw can’t open tldraw files, which holds back its Overall grade. Excalidraw’s Features grade went from a C to a B because we now give half a point each for comments, a saved list of boards and PDF export, which its maker sells in Plus. AI drawing dropped from a full point to half, because the free version limits it to ten requests a day. Together, these changes moved its Overall grade from a D to a C. The free version didn’t change.\n\nQuotes link to the original posts. Prices come from each maker’s own page.\n\nWe used AFFiNE 0.27.4 on a Mac to make the board in the picture, and moved a box to see whether its arrow followed. Its other answers come from its makers’ docs, code, pricing page and issue tracker, checked on December 24, 2026.",
+    "tldraw sets the standard for its own files, so we didn’t measure its A for compatibility.\n\nOn December 23, 2026, we used tldraw in a browser without signing in. We saved three labeled boxes as an SVG. The menu also offered PNG.\n\nWe used Excalidraw 0.18.1, the version Get builds on. Its Open command rejected the original tldraw board we tried, so we copied 20 boards from tldraw and pasted them into Excalidraw. We rebuilt the 20 boards ourselves in tldraw from published diagrams. For board 18, we used the spare we’d chosen in advance because we couldn’t create the original in tldraw. We saved and reopened all 20 in Excalidraw. We pasted 19 back into tldraw and checked them there. A menu blocked that step for board 11, which had already lost its shapes in Excalidraw. Excalidraw can’t open tldraw files, which holds back its Overall grade. Excalidraw’s Features grade went from a C to a B because we now give half a point each for comments, a saved list of boards and PDF export, which its maker sells in Plus. AI drawing dropped from a full point to half, because the free version limits it to ten requests a day. Together, these changes moved its Overall grade from a D to a C. The free version didn’t change.\n\nQuotes link to the original posts. Prices come from each maker’s own page.\n\nWe used AFFiNE 0.27.4 on a Mac to make one board, and moved a box to see whether its arrow followed. Its other answers come from its makers’ docs, code, pricing page and issue tracker, checked on December 24, 2026.",
 };
