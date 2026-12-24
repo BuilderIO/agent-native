@@ -239,13 +239,19 @@ const siteClips: Record<string, ModClip> = {
       alt: "A PDF of landscape pictures in PdfCraft. Find blank pages in the Edit menu selects two blank pages, and page 3 gets a blue frame in the thumbnails. Then the first page is selected again.",
     },
   },
+  "vscode-agent-workbench": {
+    src: "/store-preview/mods/vscode-agent-workbench.mp4?v=4d29896a09",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/vscode-agent-workbench-result.webp?v=b03cecc2b5",
+      alt: "Agent Workbench: a finished agent session opens, then the changes it made to a file, in one dark window. Then the first session opens again.",
+    },
+  },
 };
 
-/** These mods show their still until they get a new clip. */
-const stillOnly = new Set(["vscode-agent-workbench"]);
-
 export function modVideo(mod: Mod): ModClip | undefined {
-  if (stillOnly.has(mod.id)) return undefined;
   const clips: Record<string, StoreClip> = videos;
   return siteClips[mod.id] ?? clips[mod.id];
 }

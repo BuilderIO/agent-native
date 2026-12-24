@@ -559,6 +559,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     ["Zed", "89.7"],
     // oracle-change: Warp and Ghostty have been timed too. Warp isn’t ranked.
     ["Ghostty", "100.0"],
+    // oracle-change: DBeaver has been timed against DataGrip.
+    ["DBeaver", "61.9"],
     ["Brave", "49.3"],
     ["Zen", "100.0"],
     // oracle-change: Opening the workbook no longer counts, because each app used its own window size.

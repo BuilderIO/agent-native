@@ -658,5 +658,15 @@
     "label": "Free",
     "note": "DbGate Community is free and open source for any purpose. A paid Premium edition adds features such as database compare, charts and the visual query designer.",
     "url": "https://www.dbgate.io/download-community/"
+  },
+  "ChartDB": {
+    "label": "Free",
+    "note": "The hosted free plan covers one database with up to 10 tables. Pro costs $25 a month for one person. Team costs $59 a month. Running your own copy with Docker is free.",
+    "url": "https://chartdb.io/pricing"
+  },
+  "darktable": {
+    "label": "Free",
+    "note": "Free to download for Mac, Windows and Linux. No plan and no account. Optional AI models download free from the app preferences.",
+    "url": "https://www.darktable.org/install/"
   }
 }

@@ -569,13 +569,20 @@ it.each(withPage.map((mod) => mod.id))(
     const clip = modVideo(mod);
     if (!detail || !("id" in detail) || !clip?.alone) throw new Error(id);
     const { container } = render(
-      <MemoryRouter>
-        <StoreModDetail mod={mod} />
-      </MemoryRouter>,
+      <SnackbarProvider>
+        <MemoryRouter>
+          <StoreModDetail mod={mod} />
+        </MemoryRouter>
+      </SnackbarProvider>,
     );
     expect(container.querySelectorAll("article video")).toHaveLength(1);
     expect(container.querySelector("figcaption")).toBeNull();
-    expect(container.querySelector('[role="group"]')).toBeNull();
+    // oracle-change: a mod installed by command has its install box in the header, which is a group too.
+    expect(
+      [...container.querySelectorAll('[role="group"]')].filter(
+        (group) => !group.closest("header"),
+      ),
+    ).toEqual([]);
     const pictures = [detail.before, detail.secondary, detail].flatMap(
       (frame) => (frame ? [frame.screenshot] : []),
     );

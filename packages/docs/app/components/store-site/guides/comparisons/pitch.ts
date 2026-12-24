@@ -81,7 +81,7 @@ export const pitch: GuideData = {
         sources: [
           "https://help.pitch.com/en/articles/5592127-view-presentation-analytics",
           "https://github.com/open-slide/open-slide/blob/94bd950352398dff9066ef6962dc7b26428fdf9b/packages/core/src/app/lib/export-html.ts#L273-L351",
-          "https://github.com/storytold/deckcraft/blob/v0.20.0/README.md",
+          "https://github.com/storytold/deckcraft/blob/v0.20.0/crates/ui-egui/src/menus.rs",
         ],
       },
       {

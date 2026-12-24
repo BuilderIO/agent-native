@@ -658,5 +658,15 @@
     "level": "extensions",
     "note": "Install DbGate plug-ins for more database drivers and file formats, or modify the GPL-3.0 source.",
     "url": "https://github.com/dbgate/dbgate/blob/v7.4.0/README.md"
+  },
+  "ChartDB": {
+    "level": "source",
+    "note": "ChartDB’s code is public, so you can change it and run your own copy.",
+    "url": "https://github.com/chartdb/chartdb"
+  },
+  "darktable": {
+    "level": "source",
+    "note": "darktable’s code is public, so you can change it and build your own copy. You can also add small tools with scripts.",
+    "url": "https://github.com/darktable-org/darktable"
   }
 }

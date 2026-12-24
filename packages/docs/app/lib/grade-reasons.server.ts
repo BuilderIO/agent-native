@@ -611,20 +611,12 @@ export const gradeReasons: Partial<
           "Both apps connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
       },
-      Performance: {
-        sentence: "We couldn’t finish a fair speed test of these apps.",
-        status: "Not graded",
-      },
     },
     DataGrip: {
       Compatibility: {
         sentence:
           "Both apps connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
-      },
-      Performance: {
-        sentence: "We couldn’t finish a fair speed test of these apps.",
-        status: "Not graded",
       },
     },
     DbGate: {
@@ -675,6 +667,23 @@ export const gradeReasons: Partial<
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for drawDB.",
+        status: "Too few reports",
+      },
+    },
+    ChartDB: {
+      Compatibility: {
+        sentence:
+          "We added ChartDB on December 24, 2026, and haven’t tested moving a dbdiagram.io file into it yet.",
+        status: "Not tested",
+      },
+      Performance: {
+        sentence:
+          "We added ChartDB on December 24, 2026, and haven’t timed it yet.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for ChartDB.",
         status: "Too few reports",
       },
     },
@@ -1309,6 +1318,23 @@ export const gradeReasons: Partial<
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for LightCraft.",
+        status: "Too few reports",
+      },
+    },
+    darktable: {
+      Compatibility: {
+        sentence:
+          "We haven’t checked whether darktable keeps adjustments editable when photos are reopened in another app.",
+        status: "Not tested",
+      },
+      Performance: {
+        sentence:
+          "We added darktable on December 24, 2026, and haven’t timed it yet.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for darktable.",
         status: "Too few reports",
       },
     },
@@ -2319,20 +2345,12 @@ export const gradeReasons: Partial<
           "Both apps connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
       },
-      Performance: {
-        sentence: "We couldn’t finish a fair speed test of these apps.",
-        status: "Not graded",
-      },
     },
     TablePlus: {
       Compatibility: {
         sentence:
           "Both apps connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
-      },
-      Performance: {
-        sentence: "We couldn’t finish a fair speed test of these apps.",
-        status: "Not graded",
       },
     },
     DbGate: {
@@ -2996,20 +3014,12 @@ export const gradeReasons: Partial<
           "Both apps connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
       },
-      Performance: {
-        sentence: "We couldn’t finish a fair speed test of these apps.",
-        status: "Not graded",
-      },
     },
     DataGrip: {
       Compatibility: {
         sentence:
           "Both apps connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
-      },
-      Performance: {
-        sentence: "We couldn’t finish a fair speed test of these apps.",
-        status: "Not graded",
       },
     },
   },

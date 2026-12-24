@@ -5,7 +5,10 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { requireAnStudio } from "../server/lib/an-studio.js";
-import { APP_RUN_MAX_WAIT_MS } from "../server/lib/app-runs.js";
+import {
+  APP_RUN_MAX_WAIT_MS,
+  readAppRunOutcome,
+} from "../server/lib/app-runs.js";
 import { readStatusByKey } from "../server/lib/build-frame-changes.js";
 import { BUILD_STATUSES } from "../shared/build-status.js";
 import { itemAt } from "../shared/item-at.js";
@@ -23,7 +26,7 @@ const rowSchema = z.object({
 
 export default defineAction({
   description:
-    "Read the design's latest Build: each change's status (unconfirmed = in the running Build, or not confirmed after it ended; sent = waiting for its frame to be refreshed; landed; missed) and the files the run changed (null when unknown).",
+    "Read the design's latest Build: each change's status (unconfirmed = in the running Build, or not confirmed after it ended; sent = waiting for its frame to be refreshed; landed; missed), how its run ended (null before the run is recorded) and the files the run changed (null when unknown).",
   schema: z.object({ designId: z.string(), frameId: z.string().optional() }),
   outputSchema: z.object({
     batch: z
@@ -31,6 +34,7 @@ export default defineAction({
         batchId: z.string(),
         changedFiles: z.array(z.string()).nullable(),
         changes: z.array(rowSchema),
+        outcome: z.enum(schema.designAppRuns.outcome.enumValues).nullable(),
       })
       .nullable(),
     statusByKey: z.record(z.string(), rowSchema.shape.status),
@@ -104,7 +108,11 @@ export default defineAction({
       .limit(MAX_ROWS);
     const run = itemAt(
       await db
-        .select({ changedFiles: schema.designAppRuns.changedFiles })
+        .select({
+          changedFiles: schema.designAppRuns.changedFiles,
+          outcome: schema.designAppRuns.outcome,
+          startedAt: schema.designAppRuns.startedAt,
+        })
         .from(schema.designAppRuns)
         .where(eq(schema.designAppRuns.buildBatchId, latest.batchId))
         .limit(1),
@@ -114,6 +122,7 @@ export default defineAction({
       batch: {
         batchId: latest.batchId,
         changedFiles: run?.changedFiles ?? null,
+        outcome: run ? readAppRunOutcome(run) : null,
         changes: rows.flatMap((row) => {
           const change = JSON.parse(
             row.change ?? "null",

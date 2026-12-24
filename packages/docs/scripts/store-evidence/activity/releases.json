@@ -120,6 +120,11 @@
     "released": 0,
     "unknown": 12
   },
+  "ChartDB": {
+    "source": "https://github.com/chartdb/chartdb/releases",
+    "counted": 12,
+    "released": 4
+  },
   "ChatGPT": {
     "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
     "counted": 12,
@@ -157,6 +162,11 @@
     "counted": 12,
     "released": 7,
     "unknown": 5
+  },
+  "darktable": {
+    "source": "https://github.com/darktable-org/darktable/releases",
+    "counted": 12,
+    "released": 5
   },
   "DataGrip": {
     "source": "https://www.jetbrains.com/datagrip/download/other.html",
