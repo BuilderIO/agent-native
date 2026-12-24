@@ -16343,6 +16343,7 @@ export function areScreenPropsEqual(prev: ScreenProps, next: ScreenProps) {
     prev.dragging === next.dragging &&
     prev.elementSelectedInScreen === next.elementSelectedInScreen &&
     prev.isTopScreen === next.isTopScreen &&
+    prev.outOfDate === next.outOfDate &&
     prev.isDirectlyHovered === next.isDirectlyHovered &&
     prev.isFileDragOver === next.isFileDragOver &&
     prev.hasHoveredChild === next.hasHoveredChild &&

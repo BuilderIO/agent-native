@@ -1,6 +1,6 @@
 import { useActionQuery } from "@agent-native/core/client/hooks";
 import type { AppEventProperties } from "@shared/app-events";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useParams } from "react-router";
 
 import { useCanvasImagesReady } from "@/components/design/design-canvas/canvas-image-sources";
@@ -76,10 +76,12 @@ function DesignEditor() {
     editorCore,
     editorHistory,
   });
+  const [outOfDateFileId, setOutOfDateFileId] = useState<string | null>(null);
   const editorFilesAndSaving = useEditorFilesAndSaving({
     editorCore,
     editorHistory,
     editorGenerationAndAccess,
+    setOutOfDateFileId,
   });
   const editorActiveScreenAndGeometry = useEditorActiveScreenAndGeometry({
     editorCore,
@@ -101,6 +103,8 @@ function DesignEditor() {
     editorFilesAndSaving,
     editorActiveScreenAndGeometry,
     editorCanvasAndScreens,
+    outOfDateFileId,
+    setOutOfDateFileId,
   });
   const editorContentAndComponents = useEditorContentAndComponents({
     editorCore,

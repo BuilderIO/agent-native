@@ -25,7 +25,15 @@ import {
 import { normalizeDesignSourceType } from "@shared/source-mode";
 import { sourceContentHash } from "@shared/source-workspace";
 import type { VisualEditHandoffRecord } from "@shared/visual-edit-handoff";
-import { useState, useEffect, useCallback, useRef, useMemo } from "react";
+import {
+  useState,
+  useEffect,
+  useCallback,
+  useRef,
+  useMemo,
+  type Dispatch,
+  type SetStateAction,
+} from "react";
 import { useNavigate } from "react-router";
 
 import { type DocumentColorSourceFile } from "@/components/design/EditPanel";
@@ -165,10 +173,12 @@ export function useEditorFilesAndSaving({
   editorCore,
   editorHistory,
   editorGenerationAndAccess,
+  setOutOfDateFileId,
 }: {
   editorCore: EditorCore;
   editorHistory: EditorHistory;
   editorGenerationAndAccess: EditorGenerationAndAccess;
+  setOutOfDateFileId: Dispatch<SetStateAction<string | null>>;
 }) {
   const {
     t,
@@ -707,6 +717,9 @@ export function useEditorFilesAndSaving({
           readLiveFileContent: id ? readLiveFileContent : undefined,
           onPersistedFileVersion: (fileId, file) => {
             sourceLoader?.prime(fileId, file);
+            setOutOfDateFileId((current) =>
+              current === fileId ? null : current,
+            );
           },
           queryClient,
           setPatchProof,

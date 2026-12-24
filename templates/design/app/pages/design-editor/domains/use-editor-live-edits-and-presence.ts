@@ -27,7 +27,15 @@ import { countLockedLayersAcrossFiles } from "@shared/locked-layers";
 import { isRunningAppSourceType } from "@shared/source-mode";
 import { normalizeDesignSourceType } from "@shared/source-mode";
 import { useTheme } from "next-themes";
-import { useState, useEffect, useCallback, useRef, useMemo } from "react";
+import {
+  useState,
+  useEffect,
+  useCallback,
+  useRef,
+  useMemo,
+  type Dispatch,
+  type SetStateAction,
+} from "react";
 
 import { componentInstanceHasLocalOverrides } from "@/components/design/edit-panel/component-section";
 import { findCanvasIframeForScreen } from "@/components/design/multi-screen/iframe-targeting";
@@ -82,6 +90,8 @@ export function useEditorLiveEditsAndPresence({
   editorFilesAndSaving,
   editorActiveScreenAndGeometry,
   editorCanvasAndScreens,
+  outOfDateFileId,
+  setOutOfDateFileId,
 }: {
   editorCore: EditorCore;
   editorHistory: EditorHistory;
@@ -89,6 +99,8 @@ export function useEditorLiveEditsAndPresence({
   editorFilesAndSaving: EditorFilesAndSaving;
   editorActiveScreenAndGeometry: EditorActiveScreenAndGeometry;
   editorCanvasAndScreens: EditorCanvasAndScreens;
+  outOfDateFileId: string | null;
+  setOutOfDateFileId: Dispatch<SetStateAction<string | null>>;
 }) {
   const {
     t,
@@ -178,7 +190,6 @@ export function useEditorLiveEditsAndPresence({
   } = editorCanvasAndScreens;
 
   const [contentRenderRevision, setContentRenderRevision] = useState(0);
-  const [outOfDateFileId, setOutOfDateFileId] = useState<string | null>(null);
   const [selectedStateId, setSelectedStateId] = useState<string | null>(null);
   const [saveTemplateOpen, setSaveTemplateOpen] = useState(false);
   const activePendingSource = activeFile
