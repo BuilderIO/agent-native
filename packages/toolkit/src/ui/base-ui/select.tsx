@@ -225,6 +225,10 @@ const SelectPopup = React.forwardRef<HTMLDivElement, SelectPopupProps>(
           sideOffset={4}
           alignItemWithTrigger={alignItemWithTrigger}
           {...positioner}
+          // Base UI drops pointer input on close but stays mounted while fading out.
+          render={(positionerProps, { open }) => (
+            <div {...positionerProps} aria-hidden={!open || undefined} />
+          )}
         >
           <BaseSelect.Popup
             ref={ref}
