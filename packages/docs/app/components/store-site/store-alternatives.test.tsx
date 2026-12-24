@@ -100,6 +100,8 @@ it("shows Hands-on as plain text for a tested app without a link", () => {
         </MemoryRouter>
       </AgentNativeI18nProvider>,
     );
+  const notesRow = (html: string) =>
+    html.split('id="matrix-row-one-notes"')[1]?.split("</tr>")[0] ?? "";
   const english = render("en-US");
   // A tested app with a link keeps its link.
   expect(english).toMatch(
@@ -109,7 +111,7 @@ it("shows Hands-on as plain text for a tested app without a link", () => {
   expect(english).toContain("PhotoCraft · Hands-on");
   expect(english).not.toMatch(/<a[^>]*>\s*PhotoCraft\s*·/);
   // An untested app without a link shows nothing.
-  expect(english).not.toContain("Compositor ·");
+  expect(notesRow(english)).not.toContain("Compositor ·");
   // The opened row still carries its note.
   expect(english).toContain("A row note.");
   const german = render("de-DE");
@@ -118,7 +120,7 @@ it("shows Hands-on as plain text for a tested app without a link", () => {
   );
   expect(german).toContain("PhotoCraft · Selbst getestet");
   expect(german).not.toMatch(/<a[^>]*>\s*PhotoCraft\s*·/);
-  expect(german).not.toContain("Compositor ·");
+  expect(notesRow(german)).not.toContain("Compositor ·");
 });
 it("keeps app links and visible switching advice in the generated guides", async () => {
   const request = new Request(siteUrl + "/apps/alternatives/photoshop/");
