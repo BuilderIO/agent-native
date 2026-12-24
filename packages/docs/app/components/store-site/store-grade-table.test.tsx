@@ -483,9 +483,10 @@ it("gives every app and original with a grade that counts an Overall", () => {
   expect(checked).toBeGreaterThan(200);
   const rows = benchmarkRows();
   const { ranked, ungraded } = rankApps(rows.map(guideScore));
-  // Its Features grade was withdrawn, and Development alone isn’t enough.
-  expect(ungraded).toEqual(["VS Code (OSS)"]);
-  expect(ranked).toHaveLength(rows.length - 1);
+  // oracle-change: Brave and Umami lost their Features grades, so Development alone isn’t enough for an Overall.
+  expect(ungraded).toEqual(["Brave", "Umami", "VS Code (OSS)"]);
+  // oracle-change: Three apps have no Overall now, not one.
+  expect(ranked).toHaveLength(rows.length - 3);
   for (const { rank, score } of ranked) {
     expect(rank).not.toBeNull();
     expect(score).not.toBeNull();

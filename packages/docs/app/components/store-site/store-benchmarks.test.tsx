@@ -58,10 +58,11 @@ it.each([390, 1440])(
       event.preventDefault();
     });
     for (const [bar, row, href] of [
+      // oracle-change: Brave has no bar or row now; PostHog is in the top twelve with a review.
       [
-        /^Brave · /,
-        /^Brave Compared with Google Chrome$/,
-        "/apps/reviews/brave/",
+        /^PostHog · /,
+        /^PostHog Compared with Amplitude$/,
+        "/apps/reviews/posthog/",
       ],
       [
         // oracle-change: LibreOffice Writer waits for its file test, and every app with a bar now has a review, so the example without one has only a row.
@@ -195,8 +196,9 @@ it("says what a Development grade measures under the ranking", () => {
     view
       .getByRole("link", { name: new RegExp("^" + app + " Compared") })
       .closest("tr")?.textContent;
-  expect(line("Brave")).toContain("A100");
-  expect(line("Brave")).not.toContain("months");
+  // oracle-change: Brave is no longer ranked; PostHog’s Development grade is also A 100.
+  expect(line("PostHog")).toContain("A100");
+  expect(line("PostHog")).not.toContain("months");
   expect(view.container.textContent).toContain(
     "Development is the share of recent months with a release.",
   );
@@ -263,8 +265,8 @@ it("says a file count without a letter is not part of the Overall", () => {
 // oracle-change: These 19 apps had no place before December 24, 2026. Steve approved showing every app with a grade that counts.
 it("ranks the apps whose scores were on hold", () => {
   const { ranked, ungraded } = rankApps(benchmarkRows().map(guideScore));
-  // oracle-change: Development alone doesn’t make an Overall.
-  expect(ungraded).toEqual(["VS Code (OSS)"]);
+  // oracle-change: Development alone doesn’t make an Overall. Brave and Umami joined VS Code (OSS) when their Features grades were withdrawn.
+  expect(ungraded).toEqual(["Brave", "Umami", "VS Code (OSS)"]);
   expect(ranked.map(({ app }) => app)).toEqual(
     expect.arrayContaining([
       "AFFiNE",
