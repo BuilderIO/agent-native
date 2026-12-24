@@ -77,12 +77,9 @@ export const googleCalendar: GuideData = {
       {
         id: "search-events",
         name: "Search your events",
-        values: ["verified", "partial"],
-        note: "Google Calendar search finds past and future events by your search terms. Agent-Native Calendar’s search box only filters events it has already loaded.",
-        sources: [
-          "https://support.google.com/calendar/answer/37176?hl=en",
-          "https://www.agent-native.com/apps/reviews/calendar/",
-        ],
+        values: ["verified", "unknown"],
+        note: "Google Calendar search finds past and future events by your search terms. We haven’t confirmed this in Agent-Native Calendar.",
+        sources: ["https://support.google.com/calendar/answer/37176?hl=en", ""],
       },
       {
         id: "conflicts",
