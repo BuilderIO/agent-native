@@ -248,10 +248,11 @@ test("a save during cleanup survives in apps with files their filters would rewr
       ".gitattributes": "*.bin filter=media -text\n",
       "clip.bin": "raw\n",
     });
+    const [first, second] = [mod("first"), mod("second")];
     git(repo, "config", "filter.media.clean", "sed s/raw/pointer/");
     git(repo, "config", "filter.media.smudge", "cat");
-    call(["add", mod("first")], 0, repo);
-    const clash = call(["add", mod("second")], 4, repo);
+    call(["add", first], 0, repo);
+    const clash = call(["add", second], 4, repo);
     writeFileSync(join(clash.candidate, "item.txt"), "first and second\n");
     call(["resolve", clash.operation, "--verify"], 0, repo);
     utimesSync(join(clash.candidate, "clip.bin"), 1e9, 1e9);
