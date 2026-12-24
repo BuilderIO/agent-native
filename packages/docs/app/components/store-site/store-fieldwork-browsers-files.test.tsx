@@ -110,8 +110,12 @@ it("grades the five Finder and RustyFiles rounds on both pages", () => {
     comparison.rows.find((row) => row.id === "mucommander")?.performance,
   ).toBeNull();
   expect(page.trials[0]?.runs).toEqual(comparison.fieldwork?.trial?.runs);
-  expect(page.trials[0]?.runs.map((run) => run.tasks.map((t) => t.ms.length)))
-    .toEqual([[5, 5, 5], [5, 5, 5]]);
+  expect(
+    page.trials[0]?.runs.map((run) => run.tasks.map((t) => t.ms.length)),
+  ).toEqual([
+    [5, 5, 5],
+    [5, 5, 5],
+  ]);
 });
 
 it("keeps the earlier two-command check separate from the graded trial", () => {
