@@ -951,8 +951,47 @@ it("says which edition of Pixelmator Pro has the grade", async () => {
   )?.markdown;
   const edition = "We graded version 5.0 of Pixelmator Pro";
   expect(originalValues(page.originalScores).cells[0]?.value).not.toBeNull();
-  expect(html.split('id="option-original"')[0]).toContain(edition);
+  expect(html.split('id="interface"')[0]).toContain(edition);
   expect(markdown).toContain(edition);
+});
+
+it("shows the alternatives first and the original app last", async () => {
+  const path = "/apps/alternatives/lightroom/";
+  const page = await loader({
+    params: { slug: "lightroom" },
+    request: new Request(siteUrl + path),
+  });
+  if (!("title" in page)) throw new Error("Missing Lightroom guide");
+  const html = renderToStaticMarkup(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter initialEntries={[path]}>
+        <StoreAlternatives page={page} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  const order = [
+    ...Object.keys(alternativesGuide("lightroom")?.apps ?? {}),
+    "original",
+  ].map((id) => "option-" + id);
+  expect(order.length).toBeGreaterThan(2);
+  const found = (text: string, pattern: RegExp) =>
+    [...text.matchAll(pattern)].map(([, id]) => id);
+  expect(found(html, / id="(option-[^"]+)"/g)).toEqual(order);
+  // The menu marks the app being read, so it follows the page.
+  const menu = html.split('popover="auto"')[1]?.split("</ul>")[0] ?? "";
+  expect(found(menu, /href="#(option-[^"]+)"/g)).toEqual(order);
+  // The table keeps the original first, to compare against.
+  const table = html.split("<tbody")[1]?.split("</tbody>")[0] ?? "";
+  expect(found(table, /href="#(option-[^"]+)"/g)[0]).toBe("option-original");
+  const markdown =
+    buildAlternativesPages("true").find((item) => item.path === path)
+      ?.markdown ?? "";
+  const products = markdown
+    .split("## Top alternatives")[1]
+    ?.split("\n## ")[0]
+    ?.match(/^### .+/gm);
+  expect(products).toHaveLength(order.length);
+  expect(products?.at(-1)).toContain("Lightroom");
 });
 
 it.each([

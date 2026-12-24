@@ -970,6 +970,7 @@ const zhCN = {
       },
     },
     freeAlternative: "{{product}} 的免费开源替代方案",
+    getPaused: "我们正在修复 RAW 照片导致的崩溃，暂时无法获取。",
     excalidrawIntro:
       "在共享白板上绘制流程图。添加 Tidy diagram 来对齐相连的图形，或将电子表格中的单元格粘贴为可编辑的表格。",
     otherAlternatives: "{{product}} 的其他替代方案",
