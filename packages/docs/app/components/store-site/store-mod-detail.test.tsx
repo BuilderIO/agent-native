@@ -345,6 +345,19 @@ it.each([
   expect(credit?.querySelector("a")?.getAttribute("href")).toBe(link);
 });
 
+// These two mods have no page of their own, so the list is the only place for a credit.
+it.each([
+  [
+    "squoosh-batch-compression",
+    "Photos: snapdragons, Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division; mountain by Tingwei Zhang on Unsplash. Both cropped. Butterfly drawn by us.",
+  ],
+  ["mail-split-pane", undefined],
+])("credits the clip the mods list shows for %s", (id, text) => {
+  renderListing(id);
+  const credit = screen.getByRole("article").querySelector("bdi");
+  expect(credit?.textContent).toBe(text);
+});
+
 it("frames feature close-ups within the original Store captures", () => {
   const featured = mods.filter((mod) => modArtwork(mod));
   expect(featured.length).toBeGreaterThanOrEqual(7);

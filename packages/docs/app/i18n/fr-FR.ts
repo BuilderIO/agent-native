@@ -244,9 +244,9 @@ const frFR = {
         alt: "Une photo en noir et blanc de la chaîne des Tetons sous de lourds nuages, avec de fines marques ambrées le long des sommets, des crêtes, du bord des nuages et de la rivière.",
       },
       "lightcraft-blink-compare": {
-        task: "Alterne entre deux versions d’une photo de fleur",
+        task: "Alterne entre deux versions d’une photo de montagne",
         workflow:
-          "Avec deux photos sélectionnées, choisis View → Compare, puis View → Before/After → Blink Compare. Elles se remplacent sans arrêt au même endroit, et une étiquette nomme celle qui est affichée, ici « Candidate · LC01249.JPG ». Guette les décalages sur les pétales et la tige. Appuie sur Échap pour revenir à l’affichage côte à côte. Le clignotement ne note et ne modifie rien.",
+          "Avec deux photos sélectionnées, choisis View → Compare, puis View → Before/After → Blink Compare. Elles se remplacent sans arrêt au même endroit, et une étiquette nomme celle qui est affichée, ici « Candidate · Matterhorn.png ». Guette les décalages sur l’arête et les nuages. Appuie sur Échap pour revenir à l’affichage côte à côte. Le clignotement ne note et ne modifie rien.",
         alt: "LightCraft affiche une photo de fleur violette dans un seul volet, étiquetée Candidate · LC01249.JPG, au-dessus d’une pellicule avec deux versions de cette photo.",
       },
       "vectorcraft-compare-gaps": {

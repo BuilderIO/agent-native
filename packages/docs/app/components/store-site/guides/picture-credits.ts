@@ -654,5 +654,18 @@ credits.set("/store-preview/mods/super-productivity-focus3.mp4", {
   prefix: "",
   maker: "Sample tasks made up by us.",
 });
+credits.set("/store-preview/mods/openpencil-remap-fonts.mp4", {
+  prefix:
+    "Poster made by us. Mountain image: Katsushika Hokusai, Rain Below the Mountain, early 1830s. ",
+  maker: "Cleveland Museum of Art",
+  href: "https://clevelandart.org/art/1940.1002",
+  suffix: ", CC0 (1940.1002). Cropped.",
+});
+credits.set("/store-preview/mods/lightcraft-blink-compare.mp4", {
+  prefix: "Photo by ",
+  maker: "Tingwei Zhang on Unsplash",
+  href: "https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw",
+  suffix: ". Cropped. Black-and-white version by us.",
+});
 
 export const pictureCredit = (src: string) => credits.get(src);

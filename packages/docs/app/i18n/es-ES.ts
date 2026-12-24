@@ -241,9 +241,9 @@ const esES = {
         alt: "Una foto en blanco y negro de la cordillera Teton bajo nubes densas, con finas marcas de color ámbar en las cumbres, las crestas, los bordes de las nubes y el río.",
       },
       "lightcraft-blink-compare": {
-        task: "Alterna entre dos versiones de la foto de una flor",
+        task: "Alterna entre dos versiones de la foto de una montaña",
         workflow:
-          "Con dos fotos seleccionadas, elige View → Compare y después View → Before/After → Blink Compare. Las dos se van turnando en el mismo sitio y una etiqueta indica cuál se está viendo, en este caso «Candidate · LC01249.JPG». Fíjate en si los pétalos y el tallo se mueven. Pulsa Esc para volver a la vista en paralelo. El parpadeo no puntúa ni edita nada.",
+          "Con dos fotos seleccionadas, elige View → Compare y después View → Before/After → Blink Compare. Las dos se van turnando en el mismo sitio y una etiqueta indica cuál se está viendo, en este caso «Candidate · Matterhorn.png». Fíjate en si la arista y las nubes se mueven. Pulsa Esc para volver a la vista en paralelo. El parpadeo no puntúa ni edita nada.",
         alt: "LightCraft muestra una foto de una flor morada en un único panel, con la etiqueta Candidate · LC01249.JPG, sobre una tira de miniaturas con dos versiones de esa foto.",
       },
       "vectorcraft-compare-gaps": {

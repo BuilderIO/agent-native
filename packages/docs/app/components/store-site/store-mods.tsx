@@ -46,6 +46,7 @@ import {
 import { MakeModAction } from "./store-open";
 import { modHref, modsHub } from "./store-pages";
 import { themedTiles, tint, type TileTheme } from "./store-palettes";
+import { ClipCredit } from "./store-picture-credit";
 import { Rail } from "./store-rail";
 import { isModNameMatch, matchesSearch, useModSearch } from "./store-search";
 import { highlightMod } from "./store-section-nav";
@@ -502,6 +503,7 @@ export function ModsBrowser({
                 poster={preview}
                 alt={copy.name(selected.id)}
               />
+              <ClipCredit src={video.src} className="mt-2" />
             </div>
           ) : art && frame ? (
             <a

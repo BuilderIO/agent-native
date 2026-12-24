@@ -231,9 +231,9 @@ const koKR = {
         alt: "짙은 구름 아래 티턴 산맥을 담은 흑백 사진에 봉우리, 능선, 구름 가장자리, 강을 따라 가는 호박색 표시가 있습니다.",
       },
       "lightcraft-blink-compare": {
-        task: "꽃 사진의 두 버전을 번갈아 보기",
+        task: "산 사진의 두 버전을 번갈아 보기",
         workflow:
-          "사진 두 장을 선택한 상태에서 View → Compare를 선택한 다음 View → Before/After → Blink Compare를 선택합니다. 두 사진이 같은 자리에서 계속 번갈아 나타나고, 라벨에 지금 보이는 사진의 이름이 표시됩니다. 여기서는 “Candidate · LC01249.JPG”입니다. 꽃잎과 줄기가 달라지는 부분을 살펴봅니다. Esc를 누르면 나란히 보기로 돌아갑니다. 깜박임 비교는 별점을 매기거나 사진을 편집하지 않습니다.",
+          "사진 두 장을 선택한 상태에서 View → Compare를 선택한 다음 View → Before/After → Blink Compare를 선택합니다. 두 사진이 같은 자리에서 계속 번갈아 나타나고, 라벨에 지금 보이는 사진의 이름이 표시됩니다. 여기서는 “Candidate · Matterhorn.png”입니다. 능선과 구름이 어긋나는 부분이 있는지 살펴봅니다. Esc를 누르면 나란히 보기로 돌아갑니다. 깜박임 비교는 별점을 매기거나 사진을 편집하지 않습니다.",
         alt: "LightCraft의 단일 화면에 Candidate · LC01249.JPG 라벨이 붙은 보라색 꽃 사진 한 장이 있고, 아래 필름스트립에는 그 사진의 두 버전이 있습니다.",
       },
       "vectorcraft-compare-gaps": {

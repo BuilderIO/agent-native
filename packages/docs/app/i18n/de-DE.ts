@@ -241,9 +241,9 @@ const deDE = {
         alt: "Ein Schwarzweißfoto der Teton-Bergkette unter schweren Wolken, mit feinen bernsteinfarbenen Markierungen entlang von Gipfeln, Graten, Wolkenrändern und dem Fluss.",
       },
       "lightcraft-blink-compare": {
-        task: "Zwischen zwei Versionen einer Blumenaufnahme wechseln",
+        task: "Zwischen zwei Versionen eines Bergfotos wechseln",
         workflow:
-          "Wähle bei zwei ausgewählten Aufnahmen View → Compare und danach View → Before/After → Blink Compare. Die Aufnahmen wechseln sich immer wieder an derselben Stelle ab, und eine Beschriftung nennt die gerade gezeigte, hier „Candidate · LC01249.JPG“. Achte auf Verschiebungen an Blütenblättern und Stiel. Drücke Escape, um zur Ansicht nebeneinander zurückzukehren. Das Blinken bewertet und bearbeitet nichts.",
+          "Wähle bei zwei ausgewählten Aufnahmen View → Compare und danach View → Before/After → Blink Compare. Die Aufnahmen wechseln sich immer wieder an derselben Stelle ab, und eine Beschriftung nennt die gerade gezeigte, hier „Candidate · Matterhorn.png“. Achte auf Verschiebungen an Grat und Wolken. Drücke Escape, um zur Ansicht nebeneinander zurückzukehren. Das Blinken bewertet und bearbeitet nichts.",
         alt: "LightCraft zeigt ein Foto einer violetten Blume in einem einzigen Bereich, beschriftet mit Candidate · LC01249.JPG, über einem Filmstreifen mit zwei Versionen dieser Aufnahme.",
       },
       "vectorcraft-compare-gaps": {
