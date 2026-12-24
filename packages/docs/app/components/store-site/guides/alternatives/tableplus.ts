@@ -253,11 +253,11 @@ export const tableplusAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**DbGate keeps your tables, your query and the results in one window, in a free edition you can use at paid work.** Its maker lists table editing with a SQL preview, an ER diagram and imports and exports among the free features.",
+          "**DbGate keeps your tables, your query and the results in one window, in a free edition you can use at paid work.** Table editing with a SQL preview, a diagram of your tables and imports and exports are all in it.",
         good: [
           "**MongoDB and Redis are free.** DbGate lists MongoDB, Redis, Firebird and DuckDB among its supported databases with no Premium mark, so MongoDB and Redis are free here where DBeaver holds them back for paid editions.",
           "**You can check a change before it runs.** Held edits sit in a change list, and DbGate previews the SQL script before you save.",
-          "**You can arrange the diagram.** Add tables to it, move them around, define virtual links and export the picture. Changing the tables themselves happens in DbGate’s separate table editor.",
+          "**You can arrange the diagram.** Add tables to it, move them around and export the picture. You change the tables themselves in DbGate’s separate table editor.",
         ],
         bad: [
           "**Charts need Premium, and there is no live dashboard.** DbGate’s result charts are a paid Premium feature, and the free edition has no live dashboard screen.",
@@ -281,7 +281,7 @@ export const tableplusAlternatives: AlternativesGuide = {
           },
           {
             q: "Which databases does free DbGate cover?",
-            a: "Its maker lists PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, SQLite, DuckDB, Firebird, ClickHouse, Cassandra, MongoDB and Redis. Amazon Redshift and a few others need Premium.",
+            a: "Its maker lists PostgreSQL, MySQL, MariaDB, CockroachDB, SQL Server, Oracle, SQLite, DuckDB, Firebird, ClickHouse, Cassandra, MongoDB and Redis. Amazon Redshift and a few others need Premium.",
             sources: [
               [
                 "DbGate’s supported databases",
@@ -305,7 +305,7 @@ export const tableplusAlternatives: AlternativesGuide = {
           },
           {
             q: "Can a coding agent use my database through DbGate?",
-            a: "Free DbGate has a read-only MCP server, so an agent can look at your data but not change it. Advanced MCP with data changes needs Team Premium.",
+            a: "Yes, through MCP, a common way to connect an AI agent to other apps. In free DbGate, the agent can look at your data but not change it. Letting it make changes needs Team Premium.",
             sources: [
               [
                 "DbGate’s changelog",

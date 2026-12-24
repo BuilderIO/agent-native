@@ -124,7 +124,7 @@ export const tableplus: GuideData = {
         id: "compare-data",
         name: "Compare the data in two tables",
         values: ["missing", "partial", "partial"],
-        note: "It’s an open request for TablePlus, and DBeaver keeps it for Enterprise and Ultimate. For free DBeaver, the Compare results mod covers two open results, using only the rows already loaded. Comparing whole tables needs DbGate Premium. Free DbGate can compare a saved archive file with a table.",
+        note: "It’s an open request for TablePlus, and DBeaver keeps it for Enterprise and Ultimate. For free DBeaver, the Compare results mod covers two open results, using only the rows already loaded. Comparing whole tables needs DbGate Premium.",
         sources: [
           "https://github.com/TablePlus/TablePlus/issues/2213",
           "https://github.com/dbeaver/dbeaver/wiki/Data-compare",

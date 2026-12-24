@@ -25,7 +25,7 @@ export const pitch: GuideData = {
         sources: [
           "https://help.pitch.com/en/articles/4318672-collaborate-with-comments",
           "https://github.com/open-slide/open-slide#readme",
-          "https://github.com/storytold/deckcraft#readme",
+          "https://github.com/storytold/deckcraft/blob/v0.20.0/README.md",
         ],
       },
       {
@@ -47,7 +47,7 @@ export const pitch: GuideData = {
         sources: [
           "https://help.pitch.com/en/articles/4615453-import-a-presentation",
           "https://github.com/open-slide/open-slide/blob/f6fbfe2424429b030f761a2e2cea269550c639cf/packages/core/src/vite/open-slide-plugin.ts#L29-L38",
-          "https://github.com/storytold/deckcraft#readme",
+          "https://github.com/storytold/deckcraft/blob/v0.20.0/README.md",
         ],
         tested: [0],
       },
@@ -59,7 +59,7 @@ export const pitch: GuideData = {
         sources: [
           "https://help.pitch.com/en/articles/3551638-export-a-presentation-to-pdf",
           "https://github.com/open-slide/open-slide/blob/main/packages/core/CHANGELOG.md",
-          "https://github.com/storytold/deckcraft#readme",
+          "https://github.com/storytold/deckcraft/blob/v0.20.0/README.md",
         ],
       },
       {
@@ -70,18 +70,18 @@ export const pitch: GuideData = {
         sources: [
           "https://help.pitch.com/en/articles/6713988-export-a-presentation-to-power-point",
           "https://github.com/open-slide/open-slide/blob/94bd950352398dff9066ef6962dc7b26428fdf9b/packages/core/src/app/lib/export-pptx.ts#L43-L183",
-          "https://github.com/storytold/deckcraft#readme",
+          "https://github.com/storytold/deckcraft/blob/v0.20.0/README.md",
         ],
       },
       {
         id: "viewer-analytics",
         name: "See who viewed a deck",
-        values: ["partial", "missing", "unknown"],
-        note: "Pitch includes detailed tracking on Team and above. DeckCraft’s documentation doesn’t mention tracking, so we’ve marked it unknown.",
+        values: ["partial", "missing", "missing"],
+        note: "Pitch includes detailed tracking on Team and above. With DeckCraft you send a file, so it can’t tell you who opened it.",
         sources: [
           "https://help.pitch.com/en/articles/5592127-view-presentation-analytics",
           "https://github.com/open-slide/open-slide/blob/94bd950352398dff9066ef6962dc7b26428fdf9b/packages/core/src/app/lib/export-html.ts#L273-L351",
-          "",
+          "https://github.com/storytold/deckcraft/blob/v0.20.0/README.md",
         ],
       },
       {
@@ -126,7 +126,7 @@ export const pitch: GuideData = {
         sources: [
           "https://pitch.com/pricing",
           "https://github.com/open-slide/open-slide#readme",
-          "https://github.com/storytold/deckcraft#readme",
+          "https://github.com/storytold/deckcraft/blob/v0.20.0/README.md",
         ],
       },
     ],
@@ -213,7 +213,7 @@ export const pitch: GuideData = {
     ],
     [
       "Can either free option show who viewed my deck?",
-      "**Open Slide can’t, and DeckCraft’s documentation doesn’t mention it.** With Open Slide you could publish the deck as a website and add your own analytics. With DeckCraft you send a file.",
+      "**Open Slide can’t, and neither can DeckCraft.** With Open Slide you could publish the deck as a website and add your own analytics. With DeckCraft you send a file.",
       "How Pitch’s tracking works",
       "https://help.pitch.com/en/articles/5592127-view-presentation-analytics",
     ],

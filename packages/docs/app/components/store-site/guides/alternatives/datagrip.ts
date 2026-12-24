@@ -273,7 +273,7 @@ export const datagripAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**DbGate keeps your tables, your query and the results in one window, in a free edition you can use at paid work.** Its maker lists table editing with a SQL preview, an ER diagram and imports and exports among the free features.",
+          "**DbGate keeps your tables, your query and the results in one window, in a free edition you can use at paid work.** Table editing with a SQL preview, a diagram of your tables and imports and exports are all in it.",
         good: [
           "**MongoDB is free.** DbGate lists MongoDB, DuckDB and Firebird among its supported databases with no Premium mark, so MongoDB is free here where DBeaver holds it back for paid editions.",
           "**You can check a change before it runs.** Held edits sit in a change list, and DbGate previews the SQL script before you save.",
@@ -282,7 +282,7 @@ export const datagripAlternatives: AlternativesGuide = {
         bad: [
           "**Comparing databases needs Premium.** DbGate’s compare tool moved to its paid Premium edition, so checking two databases against each other costs extra.",
           "**There is no plan view of its own.** You can run EXPLAIN yourself and read the result as text. A built-in plan display is still an open request in DbGate’s issue list, so slow-query work stays in another app.",
-          "**Renaming does not update your saved SQL.** DbGate renames the column in the database, but nothing updates the saved queries that use the old name. Search your saved SQL for the old name after a rename.",
+          "**Renaming does not update your saved SQL.** We found no way to update saved queries that use the old column name. Search your saved SQL for it after a rename.",
         ],
         questions: [
           {
@@ -301,7 +301,7 @@ export const datagripAlternatives: AlternativesGuide = {
           },
           {
             q: "Which databases does free DbGate cover?",
-            a: "Its maker lists PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, SQLite, DuckDB, Firebird, ClickHouse, Cassandra, MongoDB and Redis. Amazon Redshift and a few others need Premium.",
+            a: "Its maker lists PostgreSQL, MySQL, MariaDB, CockroachDB, SQL Server, Oracle, SQLite, DuckDB, Firebird, ClickHouse, Cassandra, MongoDB and Redis. Amazon Redshift and a few others need Premium.",
             sources: [
               [
                 "DbGate’s supported databases",
@@ -311,7 +311,7 @@ export const datagripAlternatives: AlternativesGuide = {
           },
           {
             q: "Can DbGate compare two databases or chart a result for free?",
-            a: "No. Its maker moved the compare tool, the visual query designer and charts to Premium. Free DbGate can compare a saved archive file with a table.",
+            a: "No. Its maker moved the compare tool, the visual query designer and charts to Premium.",
             sources: [
               [
                 "DbGate’s changelog",
@@ -325,7 +325,7 @@ export const datagripAlternatives: AlternativesGuide = {
           },
           {
             q: "Can a coding agent use my database through DbGate?",
-            a: "Free DbGate has a read-only MCP server, so an agent can look at your data but not change it. Advanced MCP with data changes needs Team Premium.",
+            a: "Yes, through MCP, a common way to connect an AI agent to other apps. In free DbGate, the agent can look at your data but not change it. Letting it make changes needs Team Premium.",
             sources: [
               [
                 "DbGate’s changelog",

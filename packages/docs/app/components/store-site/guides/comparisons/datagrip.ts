@@ -89,11 +89,11 @@ export const datagrip: GuideData = {
         id: "safe-rename",
         name: "Rename something everywhere it’s used",
         values: ["verified", "missing", "missing"],
-        note: "DataGrip updates the places that use the old name and shows you the list first. For DBeaver, even renaming an alias across one script is an open request. DbGate renames the column in the database but does not update your saved queries, so check your saved SQL for the old name.",
+        note: "DataGrip updates the places that use the old name and shows you the list first. For DBeaver, even renaming an alias across one script is an open request. DbGate can rename a column, but we found no way to update saved queries that use the old name.",
         sources: [
           "https://www.jetbrains.com/help/datagrip/refactoring-source-code.html",
           "https://github.com/dbeaver/dbeaver/issues/37146",
-          "https://github.com/dbgate/dbgate/blob/v7.4.0/packages/web/src/tabs/TableStructureTab.svelte",
+          "https://github.com/dbgate/dbgate/blob/v7.4.0/README.md",
         ],
       },
       {
@@ -135,7 +135,7 @@ export const datagrip: GuideData = {
         id: "compare-data",
         name: "Compare the data in two tables",
         values: ["verified", "partial", "partial"],
-        note: "Comparing whole tables needs DBeaver Enterprise or Ultimate. For free DBeaver, the Compare results mod covers two open results, using only the rows already loaded. Comparing whole tables needs DbGate Premium. Free DbGate can compare a saved archive file with a table.",
+        note: "Comparing whole tables needs DBeaver Enterprise or Ultimate. For free DBeaver, the Compare results mod covers two open results, using only the rows already loaded. Comparing whole tables needs DbGate Premium.",
         sources: [
           "https://www.jetbrains.com/help/datagrip/compare-data.html",
           "https://github.com/dbeaver/dbeaver/wiki/Data-compare",
@@ -216,7 +216,7 @@ export const datagrip: GuideData = {
         sources: [
           "https://www.jetbrains.com/help/datagrip/version-control-integration.html",
           "https://github.com/dbeaver/dbeaver/wiki/Project-team-work",
-          "https://github.com/dbgate/dbgate/blob/v7.4.0/packages/web/src/plugins/PluginsProvider.svelte",
+          "https://github.com/dbgate/dbgate/blob/v7.4.0/README.md",
         ],
       },
       {
@@ -300,11 +300,11 @@ export const datagrip: GuideData = {
         id: "postgres-debugger",
         name: "Step through PostgreSQL functions",
         values: ["missing", "partial", "missing"],
-        note: "There’s a request for this in DataGrip. Free DBeaver needs an extension, and your server needs one too. DbGate has no PostgreSQL debugger.",
+        note: "There’s a request for this in DataGrip. Free DBeaver needs an extension, and your server needs one too. We found no PostgreSQL debugger in DbGate.",
         sources: [
           "https://youtrack.jetbrains.com/issue/DBE-4377",
           "https://github.com/dbeaver/dbeaver/wiki/PGDebugger",
-          "https://github.com/dbgate/dbgate/blob/v7.4.0/plugins/dbgate-plugin-postgres/src/frontend/drivers.js",
+          "https://github.com/dbgate/dbgate/blob/v7.4.0/README.md",
         ],
       },
     ],
@@ -370,7 +370,7 @@ export const datagrip: GuideData = {
     ],
     [
       "Will I lose my data if I leave DataGrip?",
-      "**No. Your data stays in your database, whichever app you open it with.** DBeaver can import your DataGrip connections, but not passwords or SSH keys, so have those and your user names handy. Your SQL files open in either app, and you can run both side by side while you decide.",
+      "**No. Your data stays in your database, whichever app you open it with.** DBeaver can import your DataGrip connections, but not passwords or SSH keys, so have those and your user names handy. Your SQL files open in DBeaver and DbGate too, and you can run the apps side by side while you decide.",
       "How DBeaver imports connections",
       "https://github.com/dbeaver/dbeaver/wiki/How-to-import-Connections-from-External-Tools",
     ],
