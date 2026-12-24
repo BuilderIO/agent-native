@@ -2182,7 +2182,8 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence: "We haven’t timed these apps on the same material.",
+        sentence:
+          "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
         status: "Not tested",
       },
       "User feedback": {
@@ -2193,7 +2194,8 @@ export const gradeReasons: Partial<
     },
     "Substance 3D Designer": {
       Performance: {
-        sentence: "We haven’t timed these apps on the same material.",
+        sentence:
+          "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
         status: "Not tested",
       },
       "User feedback": {
@@ -2234,7 +2236,8 @@ export const gradeReasons: Partial<
     },
     "Substance 3D Painter": {
       Performance: {
-        sentence: "We haven’t timed these apps on the same model.",
+        sentence:
+          "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
         status: "Not tested",
       },
       "User feedback": {
@@ -2260,7 +2263,8 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence: "We haven’t timed these apps on the same model.",
+        sentence:
+          "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
         status: "Not tested",
       },
       "User feedback": {
@@ -3688,7 +3692,8 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence: "We haven’t timed these apps on the same material.",
+        sentence:
+          "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
         status: "Not tested",
       },
       "User feedback": {
@@ -3699,7 +3704,8 @@ export const gradeReasons: Partial<
     },
     "Substance 3D Designer": {
       Performance: {
-        sentence: "We haven’t timed these apps on the same material.",
+        sentence:
+          "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
         status: "Not tested",
       },
       "User feedback": {
@@ -4501,7 +4507,8 @@ export const gradeReasons: Partial<
   "reviews/texturecraft": {
     "Substance 3D Painter": {
       Performance: {
-        sentence: "We haven’t timed these apps on the same model.",
+        sentence:
+          "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
         status: "Not tested",
       },
       "User feedback": {
@@ -4527,7 +4534,8 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence: "We haven’t timed these apps on the same model.",
+        sentence:
+          "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
         status: "Not tested",
       },
       "User feedback": {
