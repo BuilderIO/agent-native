@@ -90,7 +90,6 @@ export function useEditorLiveEditsAndPresence({
   editorFilesAndSaving,
   editorActiveScreenAndGeometry,
   editorCanvasAndScreens,
-  outOfDateFileId,
   setOutOfDateFileId,
 }: {
   editorCore: EditorCore;
@@ -99,7 +98,6 @@ export function useEditorLiveEditsAndPresence({
   editorFilesAndSaving: EditorFilesAndSaving;
   editorActiveScreenAndGeometry: EditorActiveScreenAndGeometry;
   editorCanvasAndScreens: EditorCanvasAndScreens;
-  outOfDateFileId: string | null;
   setOutOfDateFileId: Dispatch<SetStateAction<string | null>>;
 }) {
   const {
@@ -1177,7 +1175,6 @@ export function useEditorLiveEditsAndPresence({
   return {
     contentRenderRevision,
     setContentRenderRevision,
-    outOfDateFileId,
     selectedStateId,
     saveTemplateOpen,
     setSaveTemplateOpen,

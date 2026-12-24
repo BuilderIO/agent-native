@@ -894,6 +894,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
   lockedScreenIds = EMPTY_SCREEN_IDS,
   appFrameLabels,
   outOfDateScreenId = null,
+  onReloadOutOfDateScreen,
   liveBuilding = false,
   liveFrameId = null,
   onEditLiveFrame,
@@ -13793,6 +13794,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
               appFramePage={appFrameLabels?.[screen.id]?.page}
               appFramePreview={appFrameLabels?.[screen.id]?.preview}
               outOfDate={screen.id === outOfDateScreenId}
+              onReloadOutOfDate={onReloadOutOfDateScreen}
               isLive={screen.id === liveFrameId}
               liveBuilding={liveBuilding}
               isDirectlyHovered={screen.id === directlyHoveredScreenId}
@@ -15344,6 +15346,7 @@ interface ScreenProps {
   appFramePage?: string | undefined;
   appFramePreview?: AppFramePreview | undefined;
   outOfDate?: boolean;
+  onReloadOutOfDate?: () => void;
   isLive?: boolean;
   liveBuilding?: boolean;
   readOnly: boolean;
@@ -15442,6 +15445,7 @@ const Screen = memo(function Screen({
   appFramePage,
   appFramePreview,
   outOfDate = false,
+  onReloadOutOfDate,
   isLive = false,
   liveBuilding = false,
   readOnly,
@@ -15892,6 +15896,24 @@ const Screen = memo(function Screen({
                 >
                   {t("designEditor.outOfDate")}
                 </span>
+              ) : null}
+              {outOfDate && onReloadOutOfDate ? (
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  radius="full"
+                  data-frame-reload-out-of-date
+                  className="shrink-0"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    onReloadOutOfDate();
+                  }}
+                  onMouseDown={(event) => event.stopPropagation()}
+                >
+                  {t("designEditor.reload")}
+                </Button>
               ) : null}
               {pendingReview && onReviewPendingScreen ? (
                 <Button
@@ -16344,6 +16366,7 @@ export function areScreenPropsEqual(prev: ScreenProps, next: ScreenProps) {
     prev.elementSelectedInScreen === next.elementSelectedInScreen &&
     prev.isTopScreen === next.isTopScreen &&
     prev.outOfDate === next.outOfDate &&
+    prev.onReloadOutOfDate === next.onReloadOutOfDate &&
     prev.isDirectlyHovered === next.isDirectlyHovered &&
     prev.isFileDragOver === next.isFileDragOver &&
     prev.hasHoveredChild === next.hasHoveredChild &&

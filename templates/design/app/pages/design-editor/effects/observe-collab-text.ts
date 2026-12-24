@@ -13,9 +13,16 @@ import type {
   PendingLocalFileContent,
   PreviewContentReplaceResult,
 } from "@/pages/design-editor/editor-state";
-import { previewContentReplaceNeedsRenderFallback } from "@/pages/design-editor/editor-state";
+import {
+  previewContentReplaceNeedsRenderFallback,
+  type FileContentSaveRequest,
+} from "@/pages/design-editor/editor-state";
 import type { ContentHistoryChange } from "@/pages/design-editor/history";
 
+import {
+  mergeLocalEditOverNewerFrame,
+  type OutOfDateMerge,
+} from "../out-of-date-merge";
 import { prepareCanonicalSourceContent } from "../source-publication";
 
 export interface ObserveCollabTextArgs {
@@ -181,4 +188,80 @@ export function runObserveCollabText({
   return () => {
     ytext.unobserve(handler);
   };
+}
+
+export interface ReloadOutOfDateFrameArgs {
+  fileId: string;
+  activeFileId: string | null;
+  ydoc: Y.Doc | null;
+  readLiveFileContent: (fileId: string) => Promise<string>;
+  pendingLocalFileContentsRef: RefObject<Map<string, PendingLocalFileContent>>;
+  cancelQueuedFileContentSave: (
+    fileId: string,
+  ) => FileContentSaveRequest | undefined;
+  queueFileContentSave: (
+    fileId: string,
+    content: string,
+    options: FileContentSaveRequest,
+  ) => unknown;
+  applyFileContentUpdate: (
+    fileId: string,
+    content: string,
+    options: {
+      historyBeforeContent: string;
+      sourceBaseContent: string;
+      forcePreviewFullDocument: boolean;
+      immediateSave: boolean;
+    },
+  ) => { status: string };
+  setOutOfDateFileId: Dispatch<SetStateAction<string | null>>;
+}
+
+// Returns null when the save path refused the frame; it reports why itself.
+export async function reloadOutOfDateFrame({
+  fileId,
+  activeFileId,
+  ydoc,
+  readLiveFileContent,
+  pendingLocalFileContentsRef,
+  cancelQueuedFileContentSave,
+  queueFileContentSave,
+  applyFileContentUpdate,
+  setOutOfDateFileId,
+}: ReloadOutOfDateFrameArgs): Promise<OutOfDateMerge | null> {
+  // The collab doc only holds the active file.
+  const newer =
+    fileId === activeFileId && ydoc
+      ? ydoc.getText("content").toJSON()
+      : await readLiveFileContent(fileId);
+  const pending = pendingLocalFileContentsRef.current.get(fileId);
+  if (!pending || pending.baseContent === undefined) {
+    return { blocked: "newer-change" };
+  }
+  const merged = mergeLocalEditOverNewerFrame({
+    base: pending.baseContent,
+    local: pending.content,
+    newer,
+  });
+  if (merged.blocked) return merged;
+  // A queued save would lend the merged one its outdated expected version.
+  const canceled = cancelQueuedFileContentSave(fileId);
+  // A later merge must diff against this frame, not the one before it.
+  pendingLocalFileContentsRef.current.set(fileId, {
+    ...pending,
+    baseContent: newer,
+  });
+  const { status } = applyFileContentUpdate(fileId, merged.content, {
+    historyBeforeContent: newer,
+    sourceBaseContent: newer,
+    forcePreviewFullDocument: true,
+    immediateSave: true,
+  });
+  if (status !== "accepted") {
+    if (canceled) queueFileContentSave(fileId, canceled.content, canceled);
+    pendingLocalFileContentsRef.current.set(fileId, pending);
+    return null;
+  }
+  setOutOfDateFileId((current) => (current === fileId ? null : current));
+  return merged;
 }

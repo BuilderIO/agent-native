@@ -690,6 +690,7 @@ export function useEditorFilesAndSaving({
       if (entry) {
         void discardDesignSaveOutboxEntry(entry).catch(() => {});
       }
+      return pending;
     },
     [createFileSaveOutboxEntry, warnChangesWillRetry],
   );
@@ -2028,6 +2029,7 @@ export function useEditorFilesAndSaving({
     acknowledgeOutboxEntry,
     retryDesignSaveOutbox,
     noteSaveLeftQueued,
+    readLiveFileContent,
     cancelQueuedFileContentSave,
     queueFileContentSave,
     publishCanonicalContent,
