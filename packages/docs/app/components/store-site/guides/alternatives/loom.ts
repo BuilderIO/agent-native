@@ -70,9 +70,9 @@ export const loomAlternatives: AlternativesGuide = {
         intro:
           "Cap records on your computer first. Studio Mode keeps the project local until you export a file or choose a shareable link. Instant Mode uploads as you record, so the link is ready when you stop. Cap’s code is open for anyone to read and change under licenses called AGPLv3 and MIT, and a copy you build yourself needs no paid license.",
         good: [
-          "**Trim and tidy for free.** The free Studio editor includes trimming, splitting, blur masks and filler-word cleanup. A local Studio recording has no time limit.",
-          "**A native app for your computer.** Cap runs on Mac, Windows and Linux, and in Chrome. Its code includes an iPhone app, but its download page lists no phone download.",
-          "**You can bring Loom videos and your own storage.** Cap can import Loom videos. On Cap Pro it can also keep recordings in storage you rent yourself or in Google Drive. You can also run Cap on a server you run yourself.",
+          "**Trim and tidy for free.** The free Studio editor includes trimming, splitting, blur masks and filler-word cleanup. Cap says local recordings have no time limit.",
+          "**A native app for your computer.** Cap runs on Mac, Windows and Linux. A separate Chrome extension records from the browser. Its code includes an iPhone app, but its download page lists no phone download.",
+          "**You can bring Loom videos and your own storage.** On Cap Pro you can import Loom videos, and keep recordings in storage you rent yourself or in Google Drive. You can also run Cap on a server you run yourself.",
         ],
         bad: [
           "**Free means personal use.** Cap’s makers require a paid desktop license or Cap Pro for commercial work. They count team communication and demos of your employer’s product as commercial.",
@@ -93,7 +93,7 @@ export const loomAlternatives: AlternativesGuide = {
           },
           {
             q: "How long can I record for free?",
-            a: "As long as you like in a local Studio recording. The five-minute limit applies to free cloud share links, which also stop at 25 a month.",
+            a: "As long as you like on your own computer, Cap says. But the table on the same page lists unlimited local recordings only for paid plans, and we haven’t tried a long one. Free share links stop at five minutes each and 25 a month.",
             sources: [["Cap’s pricing", "https://cap.so/pricing"]],
           },
           {

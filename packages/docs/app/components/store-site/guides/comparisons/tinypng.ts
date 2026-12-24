@@ -24,7 +24,7 @@ export const tinypng: GuideData = {
         note: "TinyPNG reduces the number of colors for you. In Squoosh, turn on Reduce palette to do the same, or leave it off to keep every color. MAZANOKE’s PNG choice preserves sharpness, colors and transparency. Check soft edges at full size.",
         sources: [
           "https://tinypng.com/compress/png",
-          "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/encoders/oxiPNG/shared/meta.ts",
+          "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/client/lazy-app/Compress/Options/index.tsx",
           "https://github.com/civilblur/mazanoke/blob/v1.1.7/index.html",
         ],
       },
@@ -43,7 +43,7 @@ export const tinypng: GuideData = {
         id: "make-the-picture-smaller-in-pixels",
         name: "Make the picture smaller in pixels",
         values: ["partial", "verified", "verified"],
-        note: "Squoosh has a Resize switch beside the picture. TinyPNG offers this through its developer tools. MAZANOKE can limit the largest width and height in pixels while it shrinks the batch.",
+        note: "Squoosh has a Resize switch beside the picture. TinyPNG offers this through its developer tools. MAZANOKE can limit the longer side in pixels while it shrinks the batch.",
         sources: [
           "https://tinypng.com/developers/reference",
           "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/processors/resize/shared/meta.ts",

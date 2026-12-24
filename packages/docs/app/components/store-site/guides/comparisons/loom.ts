@@ -141,7 +141,7 @@ export const loom: GuideData = {
         id: "length",
         name: "More than 25 videos, or longer than five minutes",
         values: ["partial", "verified", "verified"],
-        note: "Loom’s free plan stops at 25 videos, with screen recordings of up to five minutes. Clips’ release notes mention recordings longer than five minutes, and we found no limit on how many you can keep once you connect storage. That storage may have its own. We haven’t tried a long recording. Cap’s free plan has no time limit on a local Studio recording. Its free cloud share links stop at 25 a month and five minutes each, and unlimited links need Cap Pro.",
+        note: "Loom’s free plan stops at 25 videos, with screen recordings of up to five minutes. Clips’ release notes mention recordings longer than five minutes, and we found no limit on how many you can keep once you connect storage. That storage may have its own. We haven’t tried a long recording. Cap says its free plan has no time limit on local recordings, although its price table lists unlimited ones only for paid plans. We haven’t tried a long one. Its free cloud share links stop at 25 a month and five minutes each, and unlimited links need Cap Pro.",
         sources: [
           "https://www.loom.com/pricing",
           "https://github.com/BuilderIO/agent-native/blob/main/templates/clips/changelog/2026-11-04-a-pause-or-long-recording-no-longer-loses-minutes-when-saving.md",

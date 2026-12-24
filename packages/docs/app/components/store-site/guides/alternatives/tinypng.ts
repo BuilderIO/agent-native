@@ -62,11 +62,11 @@ export const tinypngAlternatives: AlternativesGuide = {
       slides: [],
       review: {
         intro:
-          "MAZANOKE shrinks **many pictures in one run**, in your browser and on your own device. Set a quality, a target file size, or a largest width and height, then download the finished pictures.",
+          "MAZANOKE shrinks **many pictures in one run**, in your browser and on your own device. Set a quality, a target file size, or a limit in pixels for the longer side, then download the finished pictures.",
         good: [
           "**A batch is one go.** Choose or drop several pictures at once and MAZANOKE works through the list. Download them one by one or all together in one zip file.",
           "**Your pictures stay with you.** The shrinking happens on your device, with no account to make and no picture to upload. Once the app has loaded, it can keep working offline.",
-          "**Ask for a target.** Set a quality number, a largest file size, or largest dimensions in pixels, and the same settings apply to the whole batch. It can open iPhone HEIC photos too.",
+          "**Ask for a target.** Set a quality number, a largest file size, or a limit in pixels for the longer side, and the same settings apply to the whole batch. It can open iPhone HEIC photos too.",
         ],
         bad: [
           "**You cannot watch the picture change as you move the slider.** MAZANOKE shows each finished smaller copy with its old and new sizes after the run. To try a different quality, change the setting and run the pictures again.",
