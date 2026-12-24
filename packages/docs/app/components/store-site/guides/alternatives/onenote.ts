@@ -128,7 +128,7 @@ export const onenoteAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Handwriting can land in the wrong place.** In the notebook we opened in the Mac app, underlines and highlights sat about two lines above their words on both pages we checked.",
-          "**Don’t click File in the Agent-Native version.** It stopped the app both times we tried, and anything you type after that is lost. We couldn’t export a notebook either.",
+          "**Don’t click File in the Agent-Native version.** It stopped the app every time we tried, and anything you type after that is lost. We couldn’t export a notebook either.",
           "**Keep a backup.** NoteCraft’s makers call it an early version. If you share a notebook, take turns editing because NoteCraft can’t merge changes.",
           "**Keep the OneNote originals.** We found a way to import OneNote sections, but no way to send an editable notebook back.",
         ],

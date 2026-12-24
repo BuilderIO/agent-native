@@ -148,7 +148,7 @@ export const notecraft: AppGuide = {
     ],
     [
       "What’s different about the Agent-Native version of NoteCraft?",
-      "In Agent-Native Desktop, NoteCraft keeps your notes on your Mac between starts. On December 24, 2026, our text and pen lines were still there each time we quit and reopened Desktop 0.2.2099. **Don’t click File there.** It stopped the app both times we tried, and anything you type after that is lost. Our notes were still there when we reopened NoteCraft. If you want your notes as files you can open, get the full app from NoteCraft’s GitHub page.",
+      "In Agent-Native Desktop, NoteCraft keeps your notes on your Mac between starts. On December 24, 2026, our text and pen lines were still there each time we quit and reopened Desktop 0.2.2099. **Don’t click File there.** It stopped the app every time we tried, and anything you type after that is lost. Our notes were still there when we reopened NoteCraft. If you type in the built-in Welcome notebook, look for your text in a notebook called Welcome notes the next time you start. If you want your notes as files you can open, get the full app from NoteCraft’s GitHub page.",
       "NoteCraft in Apps & Mods",
       "https://www.agent-native.com/apps/store/notecraft/",
     ],
