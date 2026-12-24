@@ -19,7 +19,7 @@ export const todoistAlternatives: AlternativesGuide = {
         "**You can say your list out loud.** Todoist’s Ramble mode listens while you talk and splits what you say into separate tasks. The free plan includes ten sessions a month, shared with Todoist’s other capture tool.",
       ],
       bad: [
-        "**You can run out of projects quickly.** The free plan stops at five of your own, and a project inside another project counts too.",
+        "**You can run out of projects quickly.** The free plan stops at five personal projects and five team projects, and a project inside another project counts too.",
         "**You can’t hide a task until it’s time to start.** Todoist has no start dates. Its own advice is to add a second “start” task with an earlier date, which gets old if you plan months ahead.",
         "**Big projects hit a ceiling that paying won’t lift.** On every plan, a project holds 300 open tasks and 20 sections. After that you have to split it up.",
       ],

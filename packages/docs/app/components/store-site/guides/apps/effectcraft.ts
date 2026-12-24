@@ -108,7 +108,7 @@ export const effectcraft: AppGuide = {
     ],
     [
       "How do I spot gaps in a composition?",
-      "**Add the Find gaps mod to EffectCraft.** It jumps to every frame with no visible layer, which beats scrubbing for a flash of black. A second mod, Find busy frames, shows where too many layers overlap.",
+      "**Add the Find gaps mod to EffectCraft.** It jumps to the frames in your work area where no layer is switched on, which beats scrubbing for a flash of black. It doesn’t look at the picture itself, so it can miss a layer that’s black or fully transparent. A second mod, Find busy frames, shows where too many layers overlap.",
       "Mods for EffectCraft",
       "https://www.agent-native.com/apps/store/effectcraft/",
     ],

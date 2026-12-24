@@ -81,7 +81,7 @@ export const lightcraft: AppGuide = {
     "In LightCraft for Mac we compared photos, rated them and darkened a sky with a gradient. **Lightroom adds phone editing, cloud sync and shared web albums.** If you use those every day, switching means changing how you organize and share your work.",
   compatibility: {
     heading: "Will your RAW photos look right in LightCraft?",
-    body: "**Use the Mac app for RAW photos.** We ran the 0.22.0 web edition with RAW photos in Chrome nine times. It crashed every time, during the import or by the time we changed the exposure. The photos in Chrome came from Canon, Nikon, Sony and Fujifilm cameras. In one more run, we imported, brightened and exported five JPEGs. We also tried one RAW photo at a time inside Agent-Native Desktop 0.2.2068: a Nikon one twice, and a Sony and a Canon one once each. LightCraft crashed all four times, as soon as we moved the Exposure slider.\n\n**Check your camera and the kind of RAW file it saves.** LightCraft’s makers verified files from 557 of the 1,446 camera models on Adobe’s list for version 0.23.0. They say Nikon High Efficiency files and compressed Olympus and OM System files open only as previews.\n\n**Compare the color with a finished photo.** We opened the same Canon RAW files in Lightroom and LightCraft for Mac. Matching the sliders didn’t give us identical pictures. Keep your original edits until you’re happy with the results.",
+    body: "**Use the Mac app for RAW photos.** We ran the 0.22.0 web edition with RAW photos in Chrome nine times. It crashed every time, during the import or by the time we changed the exposure. The photos in Chrome came from Canon, Nikon, Sony and Fujifilm cameras. In one more run, we imported, brightened and exported five JPEGs. We also tried one RAW photo at a time inside Agent-Native Desktop 0.2.2068: a Nikon one twice, and a Sony and a Canon one once each. LightCraft crashed all four times, as soon as we moved the Exposure slider.\n\n**Check your camera and the kind of RAW file it saves.** LightCraft’s makers verified files from 557 of the 1,446 camera models on Adobe’s list for version 0.23.0. They say Nikon High Efficiency files, uncompressed files from a few Nikon models, and compressed Olympus and OM System files open only as previews.\n\n**Compare the color with a finished photo.** We opened the same Canon RAW files in Lightroom and LightCraft for Mac. Matching the sliders didn’t give us identical pictures. Keep your original edits until you’re happy with the results.",
     evidence: {
       label: "What LightCraft's makers say about RAW files",
       href: "https://github.com/storytold/lightcraft/blob/v0.23.0/docs/raw-parity.md",
@@ -240,7 +240,7 @@ export const lightcraft: AppGuide = {
     ],
     [
       "Can LightCraft replace Pixelmator Pro?",
-      "Only for sorting and developing photos. LightCraft has no layers and no text you can edit later, and it opens a Photoshop file as one flat picture. **For posters, collages or cutouts, stay with Pixelmator Pro.**",
+      "Only for sorting and developing photos. LightCraft has no layers and no text you can edit later, and its documentation says it opens a Photoshop file as one flat picture. **For posters, collages or cutouts, stay with Pixelmator Pro.**",
       "LightCraft next to Pixelmator Pro",
       "https://www.agent-native.com/apps/alternatives/pixelmator/",
     ],
