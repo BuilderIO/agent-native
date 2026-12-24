@@ -57,6 +57,7 @@ const record = (name: Step, ok: boolean) => {
 };
 // Any failed step ends the run. Nothing is typed or opened after it.
 function step<T>(name: Step, task: () => T): T {
+  stage = "none";
   try {
     const result = task();
     record(name, true);
@@ -95,8 +96,19 @@ interface Opened {
   cwd: string;
   commit: string;
   launch: string[];
-  root: string;
+  // Only the install command prints this. "open" has no such field.
+  root?: string;
 }
+// Where in a step it ended. Fixed names only, like the steps.
+type Stage =
+  | "command"
+  | "output"
+  | "place"
+  | "process"
+  | "source"
+  | "window"
+  | "none";
+let stage: Stage = "none";
 const binaryOf = (app: Opened) =>
   join(
     app.cwd,
@@ -130,18 +142,44 @@ let running: Opened | undefined;
 const open = (line: string) => {
   unproven = true;
   opened = undefined;
-  opened = JSON.parse(type(line)) as Opened;
+  stage = "command";
+  const text = type(line);
+  stage = "output";
+  opened = JSON.parse(text) as Opened;
   return opened;
 };
-const prove = (app: Opened) => {
+// The first install, once it is proven. Every later app has to be this one.
+let own: { root: string; commit: string; cwd: string } | undefined;
+// Compares what a command printed with the place we expect. Runs before the
+// helper may touch the process, in cleanup too.
+const inPlace = (app: Opened) => {
+  assert(Number.isInteger(app.pid) && app.pid > 1);
+  const root = own?.root ?? join(home, ".agent-native/apps/ghostty");
+  if (!own || app.root !== undefined) assert.equal(app.root, root);
+  assert.match(app.commit, /^[a-f0-9]{40}$/);
+  assert.equal(app.cwd, join(root, ".git/agent-native/launch", app.commit));
   assert.equal(app.launch[0], binaryOf(app));
-  assert.equal(app.cwd, join(app.root, ".git/agent-native/launch", app.commit));
+  if (own) {
+    assert.equal(app.commit, own.commit);
+    assert.equal(app.cwd, own.cwd);
+  }
+  return root;
+};
+const prove = (app: Opened) => {
+  stage = "place";
+  const root = inPlace(app);
+  stage = "process";
   tool(app, "identify");
   running = app;
   unproven = false;
+  stage = "source";
   run(app.cwd, "git", "apply", "--reverse", "--check", patch);
+  own ??= { root, commit: app.commit, cwd: app.cwd };
+  stage = "window";
+  return root;
 };
 const quit = () => {
+  stage = "process";
   tool(running!, "quit");
   running = undefined;
 };
@@ -199,8 +237,6 @@ try {
     facts.installSeconds = Math.round((Date.now() - start) / 1000);
     return app;
   });
-  const { root } = first;
-  const binary = binaryOf(first);
   const stamp = step("own-app", () => {
     prove(first);
     writeFileSync(join(tmp, "ghostty-source"), first.cwd);
@@ -208,8 +244,10 @@ try {
       tool(first, "title", "", join(shots, "first.png")),
       personalTitle,
     );
-    return statSync(binary).mtimeMs;
+    return statSync(binaryOf(first)).mtimeMs;
   });
+  const { root } = own!;
+  const binary = binaryOf(first);
   step("picker", () => console.error(tool(first, "picker", prompts, shots)));
   step("quit", quit);
 
@@ -266,6 +304,7 @@ try {
   // person's own Ghostty name and settings.
   step("stock-refused", () => {
     unproven = true;
+    opened = undefined;
     assert.throws(
       () => type(steps.open + " --json"),
       (error: unknown) =>
@@ -286,6 +325,7 @@ let appStopped = !unproven && !running;
 const left = running ?? (unproven ? opened : undefined);
 if (left) {
   try {
+    inPlace(left);
     tool(left, "stop");
     appStopped = !unproven;
   } catch (error) {
@@ -317,6 +357,7 @@ Object.assign(facts, {
     ? readFileSync(passed, "utf8").trim().split("\n")
     : [],
   failed,
+  stage,
   finished,
   appStopped,
   registryStopped,
