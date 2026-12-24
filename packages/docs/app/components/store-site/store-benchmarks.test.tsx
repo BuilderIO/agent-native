@@ -203,6 +203,28 @@ it("says what a Development grade measures under the ranking", () => {
   expect(line("Helio")).toContain("No dated releases");
 });
 
+it("explains a borderline speed grade and an ungraded report count when you select them", () => {
+  const rows = benchmarkRows()
+    .map(guideScore)
+    .map((row) => ({
+      ...row,
+      performance: 90,
+      performanceRange: [89, 91] as [number, number],
+      feedback: null,
+      feedbackCount: { positive: 12, total: 20, reason: "Too few." },
+    }));
+  const view = show(
+    <Ranking rows={rows} notes={[]}>
+      {null}
+    </Ranking>,
+  );
+  const page = view.container.textContent;
+  expect(page).toContain(
+    "This grade is borderline. The score runs from 89 to 91 with one round left out.",
+  );
+  expect(page).toContain("12 of 20 positive.");
+});
+
 it("shows only the grades that count for an app on hold", () => {
   // oracle-change: No app on hold has a feedback letter after the recount.
   // Supply a score to prove it stays out of the ranking even when available.

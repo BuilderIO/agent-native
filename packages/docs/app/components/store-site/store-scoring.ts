@@ -693,14 +693,21 @@ const gradeReasons = (products: ProductGrades[]) =>
     value == null ? [gap === "split" ? count?.reason : reason?.sentence] : [],
   );
 
+export const borderlineNote = (range: ScoreRange) =>
+  `This grade is ${borderline}. The score runs from ${rangeText(range)} ${roundOmitted}.`;
+
 /** What the table leaves out about the grades it shows. The text edition says it beside each grade. */
-const gradeDetails = (products: ProductGrades[], shown: boolean[]) =>
+const gradeDetails = (
+  products: ProductGrades[],
+  shown: boolean[],
+  left: readonly string[],
+) =>
   bySentence(products, (item, { cells }, i) => {
     if (!shown[i]) return [];
     if (item.value == null) return [item.count && countText(item.count) + "."];
     const counted = gradeColumns.filter(
       (label, at) =>
-        at > 0 && cells[at - 1]?.value != null && !notCounted.includes(label),
+        at > 0 && cells[at - 1]?.value != null && !left.includes(label),
     );
     return [
       // The reasons after this say why the other grades are missing.
@@ -709,8 +716,7 @@ const gradeDetails = (products: ProductGrades[], shown: boolean[]) =>
         : undefined,
       item.sourceNote,
       item.standard,
-      item.range &&
-        `This grade is ${borderline}. The score runs from ${rangeText(item.range)} ${roundOmitted}.`,
+      item.range && borderlineNote(item.range),
     ];
   });
 
@@ -847,7 +853,7 @@ export function gradeCoverage(products: ProductGrades[], left = notCounted) {
   return {
     shown,
     files: fileNotes(products),
-    details: gradeDetails(products, shown),
+    details: gradeDetails(products, shown, left),
     reasons: gradeReasons(products),
     note: [...new Set(notes.filter(Boolean))].join(" ") || undefined,
     unfinished: products.some((product) => overallValue(product).soFar)

@@ -110,7 +110,7 @@ it("says beside GridCraft’s speed grade which edition we timed", async () => {
     render(<StoreReview {...reviewReport(review)} />),
   ]) {
     // oracle-change: In the details right under the table, which holds only grades.
-    const under = html.split("</table>")[1]?.split("</details>")[0];
+    const under = html.split("About these grades")[1]?.split("</details>")[0];
     expect(under).toContain(note + apart);
     const speed = html.split('id="performance"')[1]?.split("<details")[0];
     expect(speed).toContain(note);

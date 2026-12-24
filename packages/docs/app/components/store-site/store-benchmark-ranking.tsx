@@ -7,6 +7,8 @@ import { Grade, display, gradeStatusLabel } from "./store-grade";
 import { GradeLink } from "./store-grade-preview";
 import {
   benchmarkFields,
+  borderlineNote,
+  countText,
   defaults,
   doesNotApply,
   inTest,
@@ -315,13 +317,16 @@ export function Ranking({
         <p
           className={
             rule +
-            " mt-0 mb-0 hidden py-4 text-sm leading-relaxed lg:block " +
+            " mt-0 mb-0 py-4 text-sm leading-relaxed lg:block " +
+            // Smaller screens show a Development grade only while an app is in testing.
+            (testing.length ? "" : "hidden ") +
             muted
           }
         >
-          {[text.months, notCountedText(columns.map(({ field }) => field))]
-            .filter(Boolean)
-            .join(" ")}
+          {text.months}{" "}
+          <span className="hidden lg:inline">
+            {notCountedText(columns.map(({ field }) => field))}
+          </span>
         </p>
       )}
       {[...ranked, ...testing].some(
@@ -452,16 +457,29 @@ function Row({
       </td>
       {columns.map(({ field, i, apart }) => {
         const value = r.values[i] ?? null;
-        const files =
-          field === "Compatibility" && r.compatibility?.note
-            ? r.compatibility
-            : undefined;
+        const files = field === "Compatibility" ? r.compatibility : undefined;
+        const reason = r.reasons?.[field];
+        const details = files?.note
+          ? [
+              files.total > 0 &&
+                `${files.label}: ${files.passed} of ${files.total}.`,
+              files.detail,
+              files.note,
+            ]
+          : field === "Performance" && value !== null && r.performanceRange
+            ? [borderlineNote(r.performanceRange)]
+            : field === "User feedback" && value === null && r.feedbackCount
+              ? [
+                  countText(r.feedbackCount) + ".",
+                  reason?.sentence ?? r.feedbackCount.reason,
+                ]
+              : undefined;
         return (
           <td
             key={field}
             className={box + " hidden ps-3 text-end lg:table-cell"}
           >
-            {testing && apart ? null : files ? (
+            {testing && apart ? null : details ? (
               <GradeLink
                 name={r.app}
                 label={field}
@@ -471,19 +489,16 @@ function Row({
                 className="relative z-10 inline-flex rounded py-1"
                 panel={
                   <p className={"m-0 text-sm " + muted}>
-                    {[
-                      files.total > 0 &&
-                        `${files.label}: ${files.passed} of ${files.total}.`,
-                      files.detail,
-                      files.note,
-                    ]
-                      .filter(Boolean)
-                      .join(" ")}
+                    {details.filter(Boolean).join(" ")}
                   </p>
                 }
               >
                 {value === null ? (
-                  <span className={fine}>{text.counted}</span>
+                  <span className={fine}>
+                    {files
+                      ? text.counted
+                      : gradeStatusLabel(reason?.status ?? text.counted)}
+                  </span>
                 ) : (
                   <Grade value={value} />
                 )}
@@ -498,12 +513,6 @@ function Row({
               </span>
             ) : i === 1 && !r.compares ? (
               <span className={fine}>{doesNotApply}</span>
-            ) : field === "User feedback" && r.feedbackCount ? (
-              <span className={fine}>
-                {gradeStatusLabel(
-                  r.reasons?.["User feedback"]?.status ?? text.counted,
-                )}
-              </span>
             ) : (
               <span className={fine}>
                 <span aria-hidden>—</span>
