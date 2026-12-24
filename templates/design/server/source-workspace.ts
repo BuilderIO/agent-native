@@ -591,7 +591,7 @@ export async function writeInlineSourceFile(
 
 /**
  * A live frame is the Fusion app itself. Writing it would be overwritten by
- * the next capture, so edits go to a copy. Refresh is the one allowed write.
+ * the next capture, so edits go to a copy.
  */
 export async function assertLiveFrameWritable(
   tx: DesignSourceMutationTransaction,

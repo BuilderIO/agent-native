@@ -269,6 +269,35 @@ describe("runDuplicateScreen", () => {
     );
   });
 
+  it("copies the live frame as an inline screen, not as another live frame", async () => {
+    const args = duplicateArgs({
+      designDataJsonRef: {
+        current: {
+          canvasFrames: {
+            source: { x: 0, y: 0, width: 640, height: 480 },
+          },
+          screenMetadata: {
+            source: { sourceType: "fusion", width: 640, height: 480 },
+          },
+        },
+      },
+    });
+
+    await runDuplicateScreen(args, "source");
+
+    expect(args.updateDesignAsync).toHaveBeenCalledWith(
+      expect.objectContaining({
+        dataOperations: expect.arrayContaining([
+          {
+            op: "set",
+            path: ["screenMetadata", "copy", "sourceType"],
+            value: "inline",
+          },
+        ]),
+      }),
+    );
+  });
+
   it("copies existing connection metadata through the server-created duplicate", async () => {
     const args = duplicateArgs({
       designDataJsonRef: {
