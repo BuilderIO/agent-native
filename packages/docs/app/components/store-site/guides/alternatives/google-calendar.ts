@@ -3,9 +3,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const googleCalendarAlternatives: AlternativesGuide = {
   slug: "google-calendar",
-  lead: "Google Calendar already lets people book time with you. We make **Agent-Native Calendar**, which works with those same calendars. **What do you gain by opening a second app, and when is Google Calendar enough?**",
+  lead: "Google Calendar already lets people book time with you. **Thunderbird** is a free calendar app that can show your Google events on your computer. We make **Agent-Native Calendar**, which works with those same calendars. **What do you gain by opening a second app, and when is Google Calendar enough?**",
   overview:
-    "Try Agent-Native Calendar if you’re curious about its mods and can use a Google account with nothing important in it. Stay with Google Calendar if clients book you, you charge for appointments or you plan mostly from your phone.",
+    "Try Thunderbird first if you want a free desktop calendar that can show your Google events, with no new account. Try Agent-Native Calendar if you’re curious about its mods and can use a Google account with nothing important in it. Stay with Google Calendar if clients book you, you charge for appointments or you plan mostly from your phone.",
   original: {
     intro:
       "People use Google Calendar to share schedules at home and at work, and there’s a free version.",
@@ -81,6 +81,74 @@ export const googleCalendarAlternatives: AlternativesGuide = {
     },
   },
   apps: {
+    thunderbird: {
+      intro:
+        "Thunderbird is a free, open-source mail and calendar app for Windows, Mac and Linux. Its calendar can show and change your Google events.",
+      slides: [
+        {
+          src: "/store-preview/guides/google-calendar/calendar-thunderbird.webp",
+          alt: "A working week in Thunderbird’s calendar with events from three calendars in three colors",
+          caption:
+            "Three calendars share one week, each in its own color. The events are made up.",
+        },
+        {
+          src: "/store-preview/guides/google-calendar/mail-thunderbird.webp",
+          alt: "Thunderbird with folders on the left, a list of orders in the middle and one order open on the right",
+          caption:
+            "Folders, messages and the open order side by side in Thunderbird on Linux. The studio and its mail are made up.",
+        },
+      ],
+      review: {
+        intro:
+          "Thunderbird’s calendar has day, week and month views and a tasks list beside it. This review covers that built-in calendar. Its makers’ separate Appointment service comes up only in the questions.",
+        good: [
+          "**Keep your Google events.** Thunderbird can show and change your Google events, so the events stay in Google Calendar.",
+          "**No new account or server.** The desktop app is free and works on Windows, Mac and Linux with the accounts you already have.",
+          "**Everyday views and tasks are there.** Day, week, multiweek and month views, a Find Events search, and a tasks list come built in.",
+        ],
+        bad: [
+          "**No booking page in the app.** People cannot book you from Thunderbird itself. Its makers’ separate Appointment service makes a booking page, but it checks only one calendar and asks you to sign in with a Thunderbird account.",
+          "**No payment, own questions or guest reminders.** We found no payment option in Appointment, it asks bookers only for name, email, time zone and language, and it emails guests when they book, not before the meeting.",
+          "**Phone plans are thinner.** Thunderbird has an Android app, but its iPhone app is still being built. Keep Google Calendar on your phone for alerts.",
+        ],
+        questions: [
+          {
+            q: "Can I use Thunderbird on my phone?",
+            a: "Thunderbird has an Android app, but its iPhone app is still being built. Keep Google Calendar on your phone for alerts and booking pages.",
+            sources: [
+              [
+                "Thunderbird for Android",
+                "https://github.com/thunderbird/thunderbird-android/blob/fb74f0127de26d34b8ce0ea5897ed500ec32c389/README.md",
+              ],
+            ],
+          },
+          {
+            q: "Can people book time with me through Thunderbird?",
+            a: "Not from the calendar app itself. The makers’ separate Appointment service makes a booking page that checks one connected calendar and asks you to sign in with a Thunderbird account. We found no payment option or way to ask your own questions in it.",
+            sources: [
+              [
+                "Thunderbird Appointment",
+                "https://github.com/thunderbird/appointment/blob/9b8db54306ae63fd7c094e958f59db4f6b3db216/README.md",
+              ],
+              [
+                "Appointment booking models",
+                "https://github.com/thunderbird/appointment/blob/9b8db54306ae63fd7c094e958f59db4f6b3db216/backend/src/appointment/database/models.py",
+              ],
+            ],
+          },
+          {
+            q: "Will my family still see a shared calendar?",
+            a: "Yes, if it stays in Google Calendar. Sharing is set there, and Thunderbird can show the same events on your computer.",
+            sources: [
+              [
+                "Thunderbird calendar types",
+                "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/calendar/docs/calendars.md",
+              ],
+            ],
+          },
+        ],
+      },
+    },
     calendar: {
       intro:
         "Agent-Native Calendar is a free calendar made to work with your Google Calendar. It’s an alpha, which means an early version.",
@@ -128,4 +196,13 @@ export const googleCalendarAlternatives: AlternativesGuide = {
       },
     },
   },
+  outside: [
+    {
+      id: "thunderbird",
+      name: "Thunderbird",
+      icon: "thunderbird.png",
+      href: "https://www.thunderbird.net/",
+      action: "Visit Thunderbird",
+    },
+  ],
 };

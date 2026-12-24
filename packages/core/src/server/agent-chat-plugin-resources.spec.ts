@@ -466,6 +466,10 @@ describe("agent chat thread read route", () => {
       id: threadId,
       scope: null,
       threadData: JSON.stringify({
+        messages: [
+          { message: { role: "user", metadata: { runId: "run-of-prompt" } } },
+          { message: { role: "assistant", metadata: { runId: "run-reply" } } },
+        ],
         agentKit: {
           runs: [
             { id: "run-projected" },
@@ -508,10 +512,10 @@ describe("agent chat thread read route", () => {
       expect.objectContaining({ orgId: expect.any(String) }),
     );
     expect(runStoreMocks.listRunsForThread).toHaveBeenCalledWith(threadId, {
-      runIds: ["run-projected", "run-missing-from-sql"],
+      runIds: ["run-projected", "run-missing-from-sql", "run-reply"],
     });
     expect(result.runLifecycles).toEqual({
-      queriedRunIds: ["run-projected", "run-missing-from-sql"],
+      queriedRunIds: ["run-projected", "run-missing-from-sql", "run-reply"],
       runs: [
         {
           id: "run-projected",

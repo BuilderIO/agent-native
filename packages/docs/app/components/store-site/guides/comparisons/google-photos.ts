@@ -17,6 +17,16 @@ export const googlePhotos: GuideData = {
         ],
       },
       {
+        id: "timeline",
+        name: "Find photos by date",
+        values: ["unknown", "verified"],
+        note: "Immich groups photos by month and day in date order, and its scrubber jumps to a month or year. We haven’t confirmed that you can jump to a month or year in Google Photos.",
+        sources: [
+          "",
+          "https://github.com/immich-app/immich/blob/v3.4.3/web/src/lib/components/timeline/Scrubber.svelte#L336-L341",
+        ],
+      },
+      {
         id: "search-by-what-s-in-the-photo",
         name: "Search by what’s in the photo",
         values: ["verified", "partial"],
@@ -159,7 +169,7 @@ export const googlePhotos: GuideData = {
     ],
   },
   gridIntro:
-    "We confirmed 12 of these 15 features in full for Google Photos. For Immich, we confirmed four in full and seven in part. **Google wins on search by question, editing and not needing care. Immich wins on space and ownership.**",
+    "We confirmed 12 of these 16 features in full for Google Photos. For Immich, we confirmed five in full and seven in part. **Google wins on search by question, editing and not needing care. Immich wins on space and ownership.**",
   feedback: [
     {
       name: "Google Photos",
@@ -241,5 +251,5 @@ export const googlePhotos: GuideData = {
   takeaway:
     "**Stay with Google Photos if you want to forget about it.** If the family relies on you and you don't want to be the one who fixes things at night, a couple of dollars a month is a fair trade.\n\n**Choose Immich if you have a lot of photos and you're comfortable with computers.** Large libraries, many videos or a wish to own your memories all point here. Plan for a second copy in another place from day one.\n\n**Use both for a while.** Let the app you open most make the decision.",
   method:
-    "We compared the full version of Immich with Google Photos using the makers’ guides, public code and plan details. Get installs a smaller Agent-Native version, which we make. A feature that only the full version has counts as partly. We haven’t tried phone backup or shared albums in the Agent-Native version, so those two are unknown and count as nothing.\n\nThe Google Photos pictures are Google’s own, from its Google Photos page. We cropped the main one.\n\nFor Development, we counted months with a dated release from December 2025 through November 2026. Immich had releases in 9 of those 12 months.\n\nFor features, a full yes counts as one, partly as half and no as nothing. Google Photos scores 12.5 of 15. Immich scores 7.5 of 15.\n\nFor user feedback, we read firsthand accounts on Hacker News. A product only gets a grade when we have at least 40 of them in total. We don't turn public bug lists into scores, because people go there to report problems.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Photos.\n\nGoogle Photos is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
+    "We compared the full version of Immich with Google Photos using the makers’ guides, public code and plan details. Get installs a smaller Agent-Native version, which we make. A feature that only the full version has counts as partly. We haven’t tried phone backup or shared albums in the Agent-Native version, so those two are unknown and count as nothing.\n\nThe Google Photos pictures are Google’s own, from its Google Photos page. We cropped the main one.\n\nFor Development, we counted months with a dated release from December 2025 through November 2026. Immich had releases in 9 of those 12 months.\n\nFor features, a full yes counts as one, partly as half and no as nothing. Google Photos scores 12.5 of 16. Immich scores 8.5 of 16.\n\nFor user feedback, we read firsthand accounts on Hacker News. A product only gets a grade when we have at least 40 of them in total. We don't turn public bug lists into scores, because people go there to report problems.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Photos.\n\nGoogle Photos is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
 };

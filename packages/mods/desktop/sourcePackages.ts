@@ -533,15 +533,24 @@ export const sourcePackages = {
   },
   "lightcraft-focus-peaking": {
     manifest: lightcraftFocusPeaking,
-    patchId: "5490a578300b71b280a6384ccfc5a199dbd8b10ca4131952bedbe45cc6241b7e",
+    patchId: "25c4b68285ae700af86ebee9c923cee50ba77e74fbf9b5041996dec647053359",
+    previousPatchIds: [
+      "5490a578300b71b280a6384ccfc5a199dbd8b10ca4131952bedbe45cc6241b7e",
+    ],
   },
   "lightcraft-blink-compare": {
     manifest: lightcraftBlinkCompare,
-    patchId: "6c59f6b81c89948ec8aef6a83b0b8e6f4ad43c13f15d2cd37a57c2f3498c927c",
+    patchId: "8468ede18f8fffe7d7dfc4d05112c5932576c48a32ebf8a01d9b084cb16eb0ef",
+    previousPatchIds: [
+      "6c59f6b81c89948ec8aef6a83b0b8e6f4ad43c13f15d2cd37a57c2f3498c927c",
+    ],
   },
   "lightcraft-darkroom": {
     manifest: lightcraftDarkroom,
-    patchId: "ec62da5ec94d18179fc66c7dc495918126063efd34a1d63fb6e74eaa77189223",
+    patchId: "e17c116190e321a257ec9eda1aaa97d510ecf1ce4e1ac3f8e57603ad1014da5c",
+    previousPatchIds: [
+      "ec62da5ec94d18179fc66c7dc495918126063efd34a1d63fb6e74eaa77189223",
+    ],
   },
   "solidcraft-check-bed-fit": {
     manifest: solidcraftCheckBedFit,

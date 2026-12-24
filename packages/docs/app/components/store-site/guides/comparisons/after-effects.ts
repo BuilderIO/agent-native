@@ -7,6 +7,17 @@ export const afterEffects: GuideData = {
     apps: ["Adobe After Effects", "EffectCraft", "HyperFrames"],
     rows: [
       {
+        id: "keyframes",
+        name: "Animate with keyframes",
+        values: ["unknown", "verified", "verified"],
+        note: "EffectCraft and HyperFrames can keyframe position, scale, rotation and opacity. We haven’t confirmed all four in Adobe After Effects.",
+        sources: [
+          "",
+          "https://github.com/storytold/effectcraft/blob/c9339144c4ed1c5fc58292273b1c2c81c6116b58/docs/aep-export.md?plain=1#L66",
+          "https://hyperframes.heygen.com/studio/canvas#animate-with-keyframes",
+        ],
+      },
+      {
         id: "titles",
         name: "Animated titles",
         values: ["verified", "verified", "verified"],

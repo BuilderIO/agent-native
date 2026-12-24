@@ -31,6 +31,17 @@ export const todoist: GuideData = {
         tested: [2],
       },
       {
+        id: "projects",
+        name: "Sort tasks into projects",
+        values: ["verified", "verified", "verified"],
+        note: "Tasks live in separate projects. Todoist's free plan includes personal projects and team projects.",
+        sources: [
+          "https://www.todoist.com/help/todoist/features/introduction-to-projects-TLTjNftLM",
+          "https://super-productivity.com/docs/explanation/project-view/",
+          "https://vikunja.io/help/projects/",
+        ],
+      },
+      {
         id: "subtasks",
         name: "Subtasks",
         values: ["verified", "verified", "verified"],
@@ -50,6 +61,17 @@ export const todoist: GuideData = {
           "https://vikunja.io/help/dates-and-reminders/",
         ],
         note: "On Todoist’s free plan, every task with a time gets a reminder, and one setting decides how far ahead they all come. A separate reminder for one task needs Pro. Vikunja reminds you inside the app or by email.",
+      },
+      {
+        id: "priorities",
+        name: "Mark what matters most",
+        values: ["verified", "verified", "verified"],
+        note: "Each app gives a task a priority level. Todoist has four levels, Super Productivity has High, Medium and Low, and Vikunja runs from Unset to Do Now.",
+        sources: [
+          "https://www.todoist.com/help/todoist/features/set-a-priority-in-todoist-Wy82Jp",
+          "https://super-productivity.com/docs/explanation/tags-ordinal-priorities/",
+          "https://vikunja.io/help/tasks/",
+        ],
       },
       {
         id: "calendar",
@@ -83,6 +105,17 @@ export const todoist: GuideData = {
           "https://vikunja.io/help/views",
         ],
         tested: [2],
+      },
+      {
+        id: "search-tasks",
+        name: "Search your tasks",
+        values: ["verified", "verified", "verified"],
+        note: "Search finds tasks by words in them across all projects, not only the project you have open.",
+        sources: [
+          "https://www.todoist.com/help/todoist/features/introduction-to-search-fAfiDSAp",
+          "https://super-productivity.com/docs/reference/keyboard-shortcuts/",
+          "https://vikunja.io/help/search-and-navigation/",
+        ],
       },
       {
         id: "deadlines",

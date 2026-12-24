@@ -181,6 +181,18 @@
       ]
     },
     {
+      "id": "actual-budget",
+      "name": "Actual Budget",
+      "repo": "actualbudget/actual",
+      "base": "50f3cd0c43cf728ea6d3902bc0b71db97b7cd237",
+      "recipe": [
+        {
+          "file": "001-local.patch",
+          "digest": "84793631a56bea822e567b85e02ed05580e2199510bc544811d97045ec8d282a"
+        }
+      ]
+    },
+    {
       "id": "readest",
       "name": "Readest",
       "repo": "readest/readest"
@@ -246,7 +258,7 @@
       "id": "lightcraft",
       "name": "LightCraft",
       "repo": "storytold/lightcraft",
-      "base": "84fad67b66816941bd8b35adf86f60ec5155413c",
+      "base": "4ddea79fae78d10b3d2b86ac108a26fa9ed01581",
       "recipe": []
     },
     {
@@ -567,18 +579,6 @@
       "repo": "microsoft/vscode",
       "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
       "recipe": []
-    },
-    {
-      "id": "actual-budget",
-      "name": "Actual Budget",
-      "repo": "actualbudget/actual",
-      "base": "50f3cd0c43cf728ea6d3902bc0b71db97b7cd237",
-      "recipe": [
-        {
-          "file": "001-local.patch",
-          "digest": "84793631a56bea822e567b85e02ed05580e2199510bc544811d97045ec8d282a"
-        }
-      ]
     }
   ],
   "mods": [
@@ -2220,6 +2220,38 @@
       }
     },
     {
+      "id": "actual-budget-check-balances",
+      "app": "actual-budget",
+      "title": "Check balances",
+      "summary": "Compare the balances in a YNAB file with its transactions before you import it.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=actual-budget-check-balances",
+      "status": "source",
+      "source": {
+        "id": "actual-budget-check-balances",
+        "version": 1,
+        "base": "50f3cd0c43cf728ea6d3902bc0b71db97b7cd237",
+        "manifest": "c3495ebc5e877957086477474cd94ebceab6894f37e5794e48567bc1ad4e93b0",
+        "patch": "c42a80178c1620773e8999547eb90455bbbfa1d30ea64eb1c543aaf62f4ee528",
+        "identity": "c42a80178c1620773e8999547eb90455bbbfa1d30ea64eb1c543aaf62f4ee528"
+      }
+    },
+    {
+      "id": "actual-budget-find-repeats",
+      "app": "actual-budget",
+      "title": "Find possible duplicates",
+      "summary": "List transactions with the same account, payee, date and amount.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=actual-budget-find-repeats",
+      "status": "source",
+      "source": {
+        "id": "actual-budget-find-repeats",
+        "version": 1,
+        "base": "50f3cd0c43cf728ea6d3902bc0b71db97b7cd237",
+        "manifest": "40d660043e722432a5f87006dc8a1873b160bbb22496f25fec4a11ae543c22bf",
+        "patch": "5cd5d1f24c7e41a5e26d9ac0f2ebc981f10f4576ab6d547863b1d616d5d47ca0",
+        "identity": "5cd5d1f24c7e41a5e26d9ac0f2ebc981f10f4576ab6d547863b1d616d5d47ca0"
+      }
+    },
+    {
       "id": "clips-copy-chapters",
       "app": "clips",
       "title": "Copy chapters",
@@ -2876,11 +2908,11 @@
       "status": "source",
       "source": {
         "id": "lightcraft-focus-peaking",
-        "version": 1,
-        "base": "84fad67b66816941bd8b35adf86f60ec5155413c",
-        "manifest": "9dd866113529baa3a37369b429f7860e6fa9ab078ef35aebb33a1842d3829acc",
-        "patch": "5490a578300b71b280a6384ccfc5a199dbd8b10ca4131952bedbe45cc6241b7e",
-        "identity": "5490a578300b71b280a6384ccfc5a199dbd8b10ca4131952bedbe45cc6241b7e"
+        "version": 2,
+        "base": "4ddea79fae78d10b3d2b86ac108a26fa9ed01581",
+        "manifest": "20cd0a7a1a3180868422fccf93d0e72e864f2c59410c598ceaeadb20f28f415f",
+        "patch": "25c4b68285ae700af86ebee9c923cee50ba77e74fbf9b5041996dec647053359",
+        "identity": "25c4b68285ae700af86ebee9c923cee50ba77e74fbf9b5041996dec647053359"
       }
     },
     {
@@ -2892,11 +2924,11 @@
       "status": "source",
       "source": {
         "id": "lightcraft-blink-compare",
-        "version": 1,
-        "base": "84fad67b66816941bd8b35adf86f60ec5155413c",
-        "manifest": "5b00e1e1b700b086e9a326fd8b36ef1bb037b4144621bd27e790924cfe0b73a2",
-        "patch": "6c59f6b81c89948ec8aef6a83b0b8e6f4ad43c13f15d2cd37a57c2f3498c927c",
-        "identity": "6c59f6b81c89948ec8aef6a83b0b8e6f4ad43c13f15d2cd37a57c2f3498c927c"
+        "version": 2,
+        "base": "4ddea79fae78d10b3d2b86ac108a26fa9ed01581",
+        "manifest": "1469ba381fec648f37c3e5fe66e861071d1981a545fc5fc43b58fa5af12c2073",
+        "patch": "8468ede18f8fffe7d7dfc4d05112c5932576c48a32ebf8a01d9b084cb16eb0ef",
+        "identity": "8468ede18f8fffe7d7dfc4d05112c5932576c48a32ebf8a01d9b084cb16eb0ef"
       }
     },
     {
@@ -3124,38 +3156,6 @@
       "status": "desktop"
     },
     {
-      "id": "actual-budget-check-balances",
-      "app": "actual-budget",
-      "title": "Check balances",
-      "summary": "Compare YNAB account balances with transaction totals before importing a file.",
-      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/actual-budget/actual-budget-check-balances",
-      "status": "source",
-      "source": {
-        "id": "actual-budget-check-balances",
-        "version": 1,
-        "base": "50f3cd0c43cf728ea6d3902bc0b71db97b7cd237",
-        "manifest": "307942477ff318c646d08ebead347030bc60b8d053488aa45044c0f4f8f04dff",
-        "patch": "c42a80178c1620773e8999547eb90455bbbfa1d30ea64eb1c543aaf62f4ee528",
-        "identity": "c42a80178c1620773e8999547eb90455bbbfa1d30ea64eb1c543aaf62f4ee528"
-      }
-    },
-    {
-      "id": "actual-budget-find-repeats",
-      "app": "actual-budget",
-      "title": "Find possible duplicates",
-      "summary": "Review transactions with the same account, payee, date and amount.",
-      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/actual-budget/actual-budget-find-repeats",
-      "status": "source",
-      "source": {
-        "id": "actual-budget-find-repeats",
-        "version": 1,
-        "base": "50f3cd0c43cf728ea6d3902bc0b71db97b7cd237",
-        "manifest": "f497f7823987650967591a0646ce73fa75053970091687e6aaeb2cb656dc2f5b",
-        "patch": "5cd5d1f24c7e41a5e26d9ac0f2ebc981f10f4576ab6d547863b1d616d5d47ca0",
-        "identity": "5cd5d1f24c7e41a5e26d9ac0f2ebc981f10f4576ab6d547863b1d616d5d47ca0"
-      }
-    },
-    {
       "id": "figcraft-pdf-page-order",
       "app": "figcraft",
       "title": "PDF page order",
@@ -3180,11 +3180,11 @@
       "status": "source",
       "source": {
         "id": "lightcraft-darkroom",
-        "version": 1,
-        "base": "84fad67b66816941bd8b35adf86f60ec5155413c",
-        "manifest": "9a289559f9335278a3b1cd0939550c6bf28a9b9d88c7de73f00e73edee2b4eee",
-        "patch": "ec62da5ec94d18179fc66c7dc495918126063efd34a1d63fb6e74eaa77189223",
-        "identity": "ec62da5ec94d18179fc66c7dc495918126063efd34a1d63fb6e74eaa77189223"
+        "version": 2,
+        "base": "4ddea79fae78d10b3d2b86ac108a26fa9ed01581",
+        "manifest": "95799d837b4bc560ca5475377a3a480bce2a32a996b8f38d4f330b5876ed80fb",
+        "patch": "e17c116190e321a257ec9eda1aaa97d510ecf1ce4e1ac3f8e57603ad1014da5c",
+        "identity": "e17c116190e321a257ec9eda1aaa97d510ecf1ce4e1ac3f8e57603ad1014da5c"
       }
     },
     {
