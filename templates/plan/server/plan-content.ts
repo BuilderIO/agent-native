@@ -706,7 +706,7 @@ function parseBlockHtml(
     htmlSpec.NS.HTML,
     [],
   );
-  return parseHtmlFragment(container, value);
+  return parseHtmlFragment(container, value, {});
 }
 
 // Markup that needs no change comes back as authored, not reserialized, so
@@ -720,6 +720,21 @@ function filterHtmlFragment(value: string, filter: HtmlFilter): string {
   }
   console.warn("[plan-content] dropped block html that did not settle");
   return "";
+}
+
+// Markup written into a page is reserialized first, so anything a block leaves
+// open can't absorb what follows it.
+function closedHtmlFragment(value: string, filter: HtmlFilter): string {
+  return filterHtmlFragment(serializeHtml(parseBlockHtml(value)), filter);
+}
+
+export function sanitizeStoredPlanFragment(value: string): string {
+  return closedHtmlFragment(value, STORED_HTML_FILTER);
+}
+
+// In CSS `<\/` reads the same as `</`, but it can't end the style element.
+function styleElement(css: string): string {
+  return `<style>${css.replace(/<\//g, "<\\/")}</style>`;
 }
 
 export function sanitizeStoredPlanHtml(value: string): string {
@@ -2712,10 +2727,12 @@ export function buildPlanContentHtml(input: {
     ? renderCanvasHtml(input.content.canvas)
     : "";
   const blocks = input.content.blocks.map(renderBlockHtml).join("\n");
+  // Exports are static documents, so the page itself allows no scripts.
   return `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${escapeHtml(input.title)}</title>
   <style>${CONTENT_EXPORT_CSS}</style>
@@ -3582,13 +3599,9 @@ function renderXRayMeterHtml(compact: boolean) {
 
 function renderDiagramHtml(data: PlanDiagramBlock["data"]) {
   if (data.html?.trim()) {
-    // Reserialized so markup left open in the block can't absorb what follows.
-    const html = filterHtmlFragment(
-      serializeHtml(parseBlockHtml(data.html)),
-      DIAGRAM_HTML_FILTER,
-    );
+    const html = closedHtmlFragment(data.html, DIAGRAM_HTML_FILTER);
     return `<div class="standalone-diagram-fragment">
-      ${data.css ? `<style>${data.css}</style>` : ""}
+      ${data.css ? styleElement(data.css) : ""}
       ${html}
       ${data.caption ? `<p class="caption">${escapeHtml(data.caption)}</p>` : ""}
     </div>`;

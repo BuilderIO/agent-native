@@ -212,7 +212,7 @@ describe("structured plan content", () => {
     expect(html).toContain("Implementation Map");
   });
 
-  it("closes diagram markup left open before adding the rest of the page", () => {
+  it("keeps diagram markup and css inside the diagram", () => {
     const html = buildPlanContentHtml({
       content: {
         version: 2,
@@ -220,7 +220,10 @@ describe("structured plan content", () => {
           {
             id: "open-diagram",
             type: "diagram",
-            data: { html: '<p>Route</p><i title="open' },
+            data: {
+              html: '<p>Route</p><i title="open',
+              css: "p { color: red; } /* </style><b>x</b> */",
+            },
           },
         ],
       },
@@ -230,6 +233,9 @@ describe("structured plan content", () => {
 
     expect(html).toContain("<p>Route</p>");
     expect(html).not.toContain('title="open');
+    expect(html).toContain("<style>p { color: red; }");
+    expect(html).not.toContain("</style><b>");
+    expect(html).toContain("script-src 'none'");
   });
 
   it("renders kit-tree wireframe captions in standalone HTML", () => {
