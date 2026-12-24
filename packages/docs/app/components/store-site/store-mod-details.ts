@@ -177,14 +177,14 @@ const comparisons: Partial<
   },
   "univer-match-names": {
     step: "after",
-    width: 1440,
-    height: 900,
+    width: 2240,
+    height: 1400,
     verifiedInApp: true,
   },
   "univer-unpivot-columns": {
     step: "after",
-    width: 1440,
-    height: 900,
+    width: 2240,
+    height: 1400,
     verifiedInApp: true,
   },
 };

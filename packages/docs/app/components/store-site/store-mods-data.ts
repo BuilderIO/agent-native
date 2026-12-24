@@ -1129,6 +1129,8 @@ export const pictureRevisions: Record<string, string> = {
   "svgedit-merge-shades": "e4bef10ce9",
   "svgedit-select-matching-paint": "894589ae45",
   "univer-keep-latest": "840f7ff892",
+  "univer-match-names-after": "ccc5f90f90",
+  "univer-unpivot-columns-after": "2aee28be08",
   "vectorcraft-compare-gaps": "15c4840271",
   "vectorcraft-flag-fractional-edges": "41d151e55d",
   "wordcraft-check-acronyms": "15656729a3",
