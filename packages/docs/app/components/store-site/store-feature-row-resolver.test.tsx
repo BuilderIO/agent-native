@@ -97,31 +97,31 @@ it("renders the feature table in French only with resolved names", async () => {
   const localized = localizedFeatureRows("fr-FR", "lightroom");
   assert.isDefined(localized.featureNames);
   const names = localized.featureNames ?? [];
-  assert.equal(names.length, assembled?.rows.length);
+  assert.equal(names.length, assembled.rows.length);
   const view = render(
     <FeatureReport slug="lightroom" resolvedNames={names} />,
     "fr-FR",
   );
   await waitFor(() => {
     assert.include(
-      view.container.textContent ?? "",
+      view.container.textContent,
       "Comparatif des fonctionnalités",
     );
   });
-  assert.include(view.container.textContent ?? "", "Pris en charge");
+  assert.include(view.container.textContent, "Pris en charge");
   for (const name of names.slice(0, 3)) {
-    assert.include(view.container.textContent ?? "", name);
+    assert.include(view.container.textContent, name);
   }
   expect(view.container.textContent).not.toContain("Feature comparison");
 });
 
 it("renders nothing on translated pages without resolved names", () => {
   const view = render(<FeatureReport slug="lightroom" />, "fr-FR");
-  assert.equal(view.container.textContent?.trim(), "");
+  assert.equal(view.container.textContent.trim(), "");
 });
 
 it("keeps the English feature table unchanged", () => {
   const view = render(<FeatureReport slug="lightroom" />);
-  assert.include(view.container.textContent ?? "", "Feature comparison");
-  assert.include(view.container.textContent ?? "", "Supported");
+  assert.include(view.container.textContent, "Feature comparison");
+  assert.include(view.container.textContent, "Supported");
 });

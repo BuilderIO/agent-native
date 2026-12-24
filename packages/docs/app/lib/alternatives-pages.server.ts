@@ -341,7 +341,7 @@ export function buildAlternativesPages(
       const grid = fieldwork?.grid ?? (slug ? featureReport(slug) : undefined);
       const localizedGrid =
         guide && locale !== "en-US"
-          ? (guideScores(guide)?.fieldwork?.grid ?? featureReport(guide.slug))
+          ? (guideScores(guide).fieldwork?.grid ?? featureReport(guide.slug))
           : undefined;
       const localizedRows =
         guide && locale !== "en-US"

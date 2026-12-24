@@ -1,4 +1,4 @@
-import { featureRowRegistry } from "../components/store-site/store-feature-row-registry";
+import featureRowRegistryData from "../components/store-site/store-feature-row-registry.json";
 import {
   assembleFeatureRows,
   resolveLocalizedFeatureRows,
@@ -6,6 +6,11 @@ import {
   type FeatureGrid,
   type FeatureRowRegistry,
 } from "../components/store-site/store-photo-report-data";
+
+const featureRowRegistry = featureRowRegistryData as unknown as Record<
+  string,
+  FeatureRowRegistry
+>;
 
 /**
  * Server-only resolution of translated feature-row names for one guide.
@@ -20,7 +25,7 @@ export function localizedFeatureRows(
   if (locale === "en-US") return {};
   const assembled = assembleFeatureRows(slug, grid);
   if (!assembled) return {};
-  const registry = (featureRowRegistry[locale] ?? {}) as FeatureRowRegistry;
+  const registry: FeatureRowRegistry = featureRowRegistry[locale] ?? {};
   warnMissingFeatureTranslations(locale, slug, assembled.rows, registry);
   const featureNames = resolveLocalizedFeatureRows(
     locale,
@@ -45,5 +50,5 @@ export function localizedFeatureRows(
     );
     if (!appendixNames) return {};
   }
-  return { featureNames, appendixNames };
+  return appendixNames ? { featureNames, appendixNames } : { featureNames };
 }
