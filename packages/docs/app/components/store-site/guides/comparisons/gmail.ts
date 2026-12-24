@@ -14,6 +14,28 @@ export const gmail: GuideData = {
         sources: ["https://support.google.com/mail/answer/6078445?hl=en", ""],
       },
       {
+        id: "search-mail",
+        name: "Search your mail",
+        values: ["verified", "unknown", "verified"],
+        note: "Gmail searches by sender, by subject line and by words inside messages. We haven’t confirmed this in Agent-Native Mail. Thunderbird filters the open folder by sender, recipients, subject or body, and the same search can continue across all folders.",
+        sources: [
+          "https://support.google.com/mail/answer/7190?hl=en",
+          "",
+          "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/about3Pane.ftl",
+        ],
+      },
+      {
+        id: "attach-files",
+        name: "Attach files",
+        values: ["verified", "unknown", "verified"],
+        note: "In Gmail you attach files when composing, and you can download attachments you receive. We haven’t confirmed this in Agent-Native Mail. Thunderbird attaches files while you write.",
+        sources: [
+          "https://support.google.com/mail/answer/6584?hl=en",
+          "",
+          "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/messengercompose/messengercompose.ftl",
+        ],
+      },
+      {
         id: "reading-pane",
         name: "Read beside the message list",
         values: ["verified", "mod"],

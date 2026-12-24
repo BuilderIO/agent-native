@@ -17,6 +17,17 @@ export const googleCalendar: GuideData = {
         ],
       },
       {
+        id: "create-events",
+        name: "Create events and invite guests",
+        values: ["verified", "unknown", "verified"],
+        note: "Google Calendar lets you add anyone with an email address as a guest, and the guest should receive a new invitation email. We haven’t confirmed this in Agent-Native Calendar. Thunderbird lets you add guests to an event and offers to email them.",
+        sources: [
+          "https://support.google.com/calendar/answer/37161?hl=en",
+          "",
+          "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/calendar/locales/en-US/calendar/calendar-itip.ftl",
+        ],
+      },
+      {
         id: "other-calendars",
         name: "Outlook and iCloud calendars",
         values: ["partial", "unknown"],
@@ -65,6 +76,17 @@ export const googleCalendar: GuideData = {
         sources: [
           "https://support.google.com/calendar/answer/9901136?hl=en",
           "",
+        ],
+      },
+      {
+        id: "search-events",
+        name: "Search your events",
+        values: ["verified", "unknown", "verified"],
+        note: "Google Calendar search finds past and future events by your search terms. We haven’t confirmed this in Agent-Native Calendar. Thunderbird’s Find Events pane searches your calendars.",
+        sources: [
+          "https://support.google.com/calendar/answer/37176?hl=en",
+          "",
+          "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/calendar/locales/en-US/calendar/calendar-widgets.ftl",
         ],
       },
       {
