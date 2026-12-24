@@ -246,7 +246,7 @@
       "id": "lightcraft",
       "name": "LightCraft",
       "repo": "storytold/lightcraft",
-      "base": "84fad67b66816941bd8b35adf86f60ec5155413c",
+      "base": "4ddea79fae78d10b3d2b86ac108a26fa9ed01581",
       "recipe": []
     },
     {
@@ -2794,11 +2794,11 @@
       "status": "source",
       "source": {
         "id": "lightcraft-focus-peaking",
-        "version": 1,
-        "base": "84fad67b66816941bd8b35adf86f60ec5155413c",
-        "manifest": "9dd866113529baa3a37369b429f7860e6fa9ab078ef35aebb33a1842d3829acc",
-        "patch": "5490a578300b71b280a6384ccfc5a199dbd8b10ca4131952bedbe45cc6241b7e",
-        "identity": "5490a578300b71b280a6384ccfc5a199dbd8b10ca4131952bedbe45cc6241b7e"
+        "version": 2,
+        "base": "4ddea79fae78d10b3d2b86ac108a26fa9ed01581",
+        "manifest": "20cd0a7a1a3180868422fccf93d0e72e864f2c59410c598ceaeadb20f28f415f",
+        "patch": "25c4b68285ae700af86ebee9c923cee50ba77e74fbf9b5041996dec647053359",
+        "identity": "25c4b68285ae700af86ebee9c923cee50ba77e74fbf9b5041996dec647053359"
       }
     },
     {
@@ -2810,11 +2810,11 @@
       "status": "source",
       "source": {
         "id": "lightcraft-blink-compare",
-        "version": 1,
-        "base": "84fad67b66816941bd8b35adf86f60ec5155413c",
-        "manifest": "5b00e1e1b700b086e9a326fd8b36ef1bb037b4144621bd27e790924cfe0b73a2",
-        "patch": "6c59f6b81c89948ec8aef6a83b0b8e6f4ad43c13f15d2cd37a57c2f3498c927c",
-        "identity": "6c59f6b81c89948ec8aef6a83b0b8e6f4ad43c13f15d2cd37a57c2f3498c927c"
+        "version": 2,
+        "base": "4ddea79fae78d10b3d2b86ac108a26fa9ed01581",
+        "manifest": "1469ba381fec648f37c3e5fe66e861071d1981a545fc5fc43b58fa5af12c2073",
+        "patch": "8468ede18f8fffe7d7dfc4d05112c5932576c48a32ebf8a01d9b084cb16eb0ef",
+        "identity": "8468ede18f8fffe7d7dfc4d05112c5932576c48a32ebf8a01d9b084cb16eb0ef"
       }
     },
     {
@@ -3114,11 +3114,11 @@
       "status": "source",
       "source": {
         "id": "lightcraft-darkroom",
-        "version": 1,
-        "base": "84fad67b66816941bd8b35adf86f60ec5155413c",
-        "manifest": "9a289559f9335278a3b1cd0939550c6bf28a9b9d88c7de73f00e73edee2b4eee",
-        "patch": "ec62da5ec94d18179fc66c7dc495918126063efd34a1d63fb6e74eaa77189223",
-        "identity": "ec62da5ec94d18179fc66c7dc495918126063efd34a1d63fb6e74eaa77189223"
+        "version": 2,
+        "base": "4ddea79fae78d10b3d2b86ac108a26fa9ed01581",
+        "manifest": "95799d837b4bc560ca5475377a3a480bce2a32a996b8f38d4f330b5876ed80fb",
+        "patch": "e17c116190e321a257ec9eda1aaa97d510ecf1ce4e1ac3f8e57603ad1014da5c",
+        "identity": "e17c116190e321a257ec9eda1aaa97d510ecf1ce4e1ac3f8e57603ad1014da5c"
       }
     },
     {
