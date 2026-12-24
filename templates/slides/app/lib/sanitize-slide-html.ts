@@ -467,10 +467,7 @@ function cleanNode(
   if (DROP_WITH_CHILDREN.has(tag)) return null;
 
   if (tag === "style") {
-    const safeCss = sanitizeStyleSheet(
-      el.textContent ?? "",
-      options.scopeSelector,
-    );
+    const safeCss = sanitizeStyleSheet(el.textContent, options.scopeSelector);
     if (!safeCss.trim()) return null;
     const out = doc.createElement("style");
     out.textContent = safeCss;

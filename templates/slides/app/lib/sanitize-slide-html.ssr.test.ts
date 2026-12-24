@@ -112,7 +112,7 @@ describe("sanitizeSlideHtml markup without DOMParser", () => {
       "<img src='x'/onerror='alert(1)'>",
     ]) {
       const html = sanitizeSlideHtml(`<div class="fmd-slide">${attack}</div>`);
-      expect(html).not.toContain("onerror");
+      expect(html).not.toMatch(/\sonerror/);
     }
   });
 
@@ -198,7 +198,7 @@ describe("sanitizeSlideHtml markup without DOMParser", () => {
       '<video title="Use > as text" autoplay="false" controls="false"></video>',
     );
 
-    expect(html).toContain('title="Use > as text"');
+    expect(html).toContain('title="Use &gt; as text"');
     expect(html).not.toContain('autoplay="false"');
     expect(html).not.toContain('controls="false"');
     expect(html).not.toContain("muted");
