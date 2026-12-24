@@ -141,6 +141,30 @@ const messages = {
     },
     univerLimit: "此版本的 Univer 無法匯入或匯出 Excel 檔案。",
     modGuides: {
+      "excalidraw-select-branch": {
+        task: "幫公路旅行流程圖中的一站換顏色",
+        workflow:
+          "在 Newport 方塊上按右鍵，選擇 Select branch。Newport、Crab lunch 以及兩者之間的箭頭會被選取。在「背景」那一列點選黃色色票，兩個方塊都會變成淺黃色。點選「復原」可改回粉紅色。你也可以拖曳選取的內容，點一下畫布空白處則取消選取。",
+        alt: "照片上傳的 Excalidraw 流程圖，Receive photo 方塊及其下方的所有方塊作為一個分支被選取。",
+      },
+      "excalidraw-dark": {
+        task: "在夜裡查看燈塔之旅畫板",
+        workflow:
+          "將 Desktop 切換為深色主題並開啟畫板。畫布變成黑色，文字變成淺色，而 Point Montara、Point Arena 和 Heceta Head 的照片保持自然色彩。便條方塊顯示為深藍色、綠色和棕色。儲存的顏色維持不變，將 Desktop 切回淺色主題，畫板也會恢復淺色。",
+        alt: "一張黑色的燈塔公路旅行 Excalidraw 畫板：三張編號的海岸照片呈現自然色彩，下方是深藍、綠色和棕色的便條方塊。",
+      },
+      "excalidraw-insert-equation": {
+        task: "把標準差公式放到畫板上",
+        workflow:
+          "開啟工具列中的「更多工具」，選擇 Equation。把 LaTeX 欄位中的範例換成下方的範本。預覽出現後，按 Enter。公式會放到畫板上，包含 σ、一個長根號，以及從 i = 1 到 N 的總和。若要關閉輸入框而不加入任何內容，請點選「取消」。",
+        alt: "標題為 Population standard deviation 的深色 Excalidraw 畫板，一個關於分數的藍色問題下方是以大字排版、帶根號的 sigma 公式。",
+      },
+      "squoosh-crop-freely": {
+        task: "把小貓熊照片裁切到臉部",
+        workflow:
+          "在 Edit 面板中點選 Crop。拖曳裁切框的角和邊，讓它框住臉部，或在框內拖曳來移動它。在框外拖曳會畫出新的框。留意下方的尺寸，例如 1024 × 896 px。點選 Apply 裁切兩側畫面，或按 Escape 鍵讓照片維持原狀。Reset 會重新選取整張照片。",
+        alt: "小貓熊照片臉部周圍有附格線的裁切框，下方是尺寸 1024 × 896 px 以及 Reset、Cancel 和 Apply 按鈕。",
+      },
       "photocraft-check-fringes": {
         task: "找出去背邊緣的光暈",
         workflow:

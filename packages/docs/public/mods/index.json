@@ -841,7 +841,7 @@
       "app": "excalidraw",
       "title": "Fixed Dark Mode",
       "summary": "Keep ink and photo colors true.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=excalidraw-dark",
+      "url": "https://www.agent-native.com/apps/mods/excalidraw-dark/",
       "status": "source",
       "source": {
         "id": "excalidraw-dark",
@@ -1033,7 +1033,7 @@
       "app": "excalidraw",
       "title": "Insert equation",
       "summary": "Type a LaTeX fraction and get a sharp equation you can reopen and edit on the board.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=excalidraw-insert-equation",
+      "url": "https://www.agent-native.com/apps/mods/excalidraw-insert-equation/",
       "status": "source",
       "source": {
         "id": "excalidraw-insert-equation",
@@ -1566,7 +1566,7 @@
       "app": "squoosh",
       "title": "Crop freely",
       "summary": "Drag a crop around the face you want to keep and compare both encoders on that exact image.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=squoosh-crop-freely",
+      "url": "https://www.agent-native.com/apps/mods/squoosh-crop-freely/",
       "status": "source",
       "source": {
         "id": "squoosh-crop-freely",
@@ -1902,7 +1902,7 @@
       "app": "excalidraw",
       "title": "Select branch",
       "summary": "Move an entire decision branch in one drag without disturbing the rest of the flowchart.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=excalidraw-select-branch",
+      "url": "https://www.agent-native.com/apps/mods/excalidraw-select-branch/",
       "status": "source",
       "source": {
         "id": "excalidraw-select-branch",

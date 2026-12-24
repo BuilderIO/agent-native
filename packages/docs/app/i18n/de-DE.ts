@@ -186,6 +186,30 @@ const deDE = {
     univerLimit:
       "Diese Version von Univer kann keine Excel-Dateien importieren oder exportieren.",
     modGuides: {
+      "excalidraw-select-branch": {
+        task: "Eine Station in einem Roadtrip-Flussdiagramm umfärben",
+        workflow:
+          "Klicke mit der rechten Maustaste auf das Feld Newport und wähle Zweig auswählen. Newport, Crab lunch und der Pfeil dazwischen sind ausgewählt. Klicke in der Zeile Hintergrund auf das gelbe Farbfeld, und beide Felder werden hellgelb. Klicke auf Rückgängig machen, um das Rosa zurückzuholen. Du kannst die Auswahl auch ziehen, und ein Klick auf die leere Zeichenfläche hebt sie auf.",
+        alt: "Ein Excalidraw-Flussdiagramm eines Foto-Uploads, in dem das Feld Receive photo und alle Felder darunter als ein Zweig ausgewählt sind.",
+      },
+      "excalidraw-dark": {
+        task: "Eine Leuchtturm-Reisetafel bei Nacht ansehen",
+        workflow:
+          "Stelle Desktop auf das dunkle Design um und öffne deine Tafel. Die Zeichenfläche wird schwarz und die Schrift hell, während die Fotos von Point Montara, Point Arena und Heceta Head ihre natürlichen Farben behalten. Die Notizfelder erscheinen dunkelblau, grün und braun. Deine gespeicherten Farben bleiben gleich, und wenn du Desktop wieder auf hell stellst, kehrt die helle Tafel zurück.",
+        alt: "Eine schwarze Excalidraw-Tafel für einen Leuchtturm-Roadtrip: drei nummerierte Küstenfotos in natürlichen Farben über dunkelblauen, grünen und braunen Notizfeldern.",
+      },
+      "excalidraw-insert-equation": {
+        task: "Die Formel der Standardabweichung auf eine Tafel setzen",
+        workflow:
+          "Öffne in der Werkzeugleiste Weitere Werkzeuge und wähle Equation. Ersetze das Beispiel im Feld LaTeX durch den Beispielcode unten. Sobald die Vorschau erscheint, drücke Enter. Die Formel landet auf deiner Tafel, mit σ, einem langen Wurzelzeichen und einer Summe von i = 1 bis N. Um das Fenster zu schließen, ohne etwas hinzuzufügen, klicke auf Abbrechen.",
+        alt: "Eine dunkle Excalidraw-Tafel mit dem Titel Population standard deviation, auf der die Wurzelformel für Sigma groß unter einer blauen Frage zu Punktzahlen gesetzt ist.",
+      },
+      "squoosh-crop-freely": {
+        task: "Ein Foto eines Roten Pandas auf sein Gesicht zuschneiden",
+        workflow:
+          "Klicke im Panel Edit auf Crop. Ziehe die Ecken und Kanten des Rahmens, bis er zum Gesicht passt, oder ziehe innerhalb des Rahmens, um ihn zu verschieben. Wenn du außerhalb ziehst, entsteht ein neuer Rahmen. Achte auf die Größe darunter, etwa 1024 × 896 px. Klicke auf Apply, um beide Seiten zuzuschneiden, oder drücke Escape, um das Foto zu lassen, wie es war. Reset wählt wieder das ganze Foto aus.",
+        alt: "Ein Foto eines Roten Pandas mit Zuschneiderahmen und Raster um sein Gesicht, darunter die Größe 1024 × 896 px und die Schaltflächen Reset, Cancel und Apply.",
+      },
       "photocraft-check-fringes": {
         task: "Halo-Säume rund um einen Freisteller finden",
         workflow:

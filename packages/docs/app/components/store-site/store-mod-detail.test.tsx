@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { afterEach, assert, expect, it, vi } from "vitest";
+import { afterEach, assert, expect, it, onTestFinished, vi } from "vitest";
 
 import { pictureCredit } from "./guides/picture-credits";
 import { StoreModDetail } from "./store-mod-detail";
@@ -20,9 +20,10 @@ import { ModPromoGrid, ModRows, ModsBrowser } from "./store-mods";
 import { modImage, modPicture, mods, modVideo } from "./store-mods-data";
 import { StoreVideo } from "./store-video";
 
+const page = vi.hoisted(() => ({ locale: "en-US" }));
 vi.mock("@agent-native/core/client/i18n", async (original) => ({
   ...(await original<typeof import("@agent-native/core/client/i18n")>()),
-  useLocale: () => ({ locale: "en-US" }),
+  useLocale: () => page,
   useT: () => (key: string, options?: { defaultValue?: string }) =>
     options?.defaultValue ?? key,
 }));
@@ -462,6 +463,26 @@ it.each(["zed-open-workspace", "zed-compare-syntax"])(
     expect(screen.queryByRole("table")).toBeNull();
   },
 );
+
+it("shows the code that the translated steps mention", () => {
+  onTestFinished(() => {
+    page.locale = "en-US";
+  });
+  page.locale = "ar-SA";
+  const mod = findMod("excalidraw-insert-equation");
+  const example = modExample(mod.id, "en-US");
+  const { container } = render(
+    <MemoryRouter>
+      <StoreModDetail mod={mod} />
+    </MemoryRouter>,
+  );
+  const code = container.querySelectorAll("pre");
+  expect(Array.from(code, (item) => item.textContent)).toEqual([
+    example?.sample,
+  ]);
+  expect(code[0]?.dir).toBe("ltr");
+  expect(container.textContent).not.toContain(example?.heading);
+});
 
 it.each([720, 800])(
   "reserves the 1280 by %i clip before loading media",

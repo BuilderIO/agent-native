@@ -141,6 +141,30 @@ const zhCN = {
     },
     univerLimit: "此版本的 Univer 无法导入或导出 Excel 文件。",
     modGuides: {
+      "excalidraw-select-branch": {
+        task: "给公路旅行流程图中的一站换颜色",
+        workflow:
+          "右键点击 Newport 方框，选择“选择分支”。Newport、Crab lunch 以及两者之间的箭头会被选中。在“背景”一行中点击黄色色块，两个方框都会变成浅黄色。点击“撤销”可恢复粉色。你也可以拖动选中内容，点击画布空白处则取消选择。",
+        alt: "照片上传的 Excalidraw 流程图，Receive photo 方框及其下方的所有方框作为一个分支被选中。",
+      },
+      "excalidraw-dark": {
+        task: "在夜里查看灯塔之旅画板",
+        workflow:
+          "将 Desktop 切换为深色主题并打开画板。画布变为黑色，文字变为浅色，而 Point Montara、Point Arena 和 Heceta Head 的照片保持自然色彩。便条框显示为深蓝色、绿色和棕色。已保存的颜色保持不变，将 Desktop 切回浅色主题，画板也会恢复浅色。",
+        alt: "一张黑色的灯塔公路旅行 Excalidraw 画板：三张带编号、色彩自然的海岸照片，下方是深蓝、绿色和棕色的便条框。",
+      },
+      "excalidraw-insert-equation": {
+        task: "把标准差公式放到画板上",
+        workflow:
+          "打开工具栏中的“更多工具”，选择 Equation。将 LaTeX 框中的示例替换为下面的范例。预览出现后，按 Enter。公式会落在画板上，包含 σ、一个长根号和从 i = 1 到 N 的求和。如果想关闭输入框而不添加任何内容，点击“取消”。",
+        alt: "标题为 Population standard deviation 的深色 Excalidraw 画板，一个关于分数的蓝色问题下方是用大号排版的带根号的 sigma 公式。",
+      },
+      "squoosh-crop-freely": {
+        task: "把小熊猫照片裁到脸部",
+        workflow:
+          "在 Edit 面板中点击 Crop。拖动裁剪框的角和边，让它框住脸部，或在框内拖动以移动它。在框外拖动会画出一个新框。留意下方的尺寸，例如 1024 × 896 px。点击 Apply 裁剪两侧画面，或按 Escape 键保持照片原样。Reset 会重新选中整张照片。",
+        alt: "小熊猫照片脸部周围有带网格的裁剪框，下方是尺寸 1024 × 896 px 以及 Reset、Cancel 和 Apply 按钮。",
+      },
       "photocraft-check-fringes": {
         task: "找出抠图边缘的光晕",
         workflow:

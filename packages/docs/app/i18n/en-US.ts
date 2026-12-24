@@ -186,6 +186,30 @@ const enUS = {
     },
     univerLimit: "This edition of Univer cannot import or export Excel files.",
     modGuides: {
+      "excalidraw-select-branch": {
+        task: "Recolor one stop on a road trip flowchart",
+        workflow:
+          "Right-click the Newport box and choose Select branch. Newport, Crab lunch and the arrow between them are selected. In the Background row, click the yellow swatch and both boxes turn light yellow. Click Undo to bring back the pink. You can also drag the selection, and clicking empty canvas clears it.",
+        alt: "An Excalidraw flowchart of a photo upload with the Receive photo box and every box below it selected as one branch.",
+      },
+      "excalidraw-dark": {
+        task: "Look over a lighthouse trip board at night",
+        workflow:
+          "Switch Desktop to its dark theme and open your board. The canvas turns black and the writing turns light, while the photos of Point Montara, Point Arena and Heceta Head keep their natural colors. The note boxes show as dark blue, green and brown. Your saved colors stay the same, and switching Desktop back to light returns the light board.",
+        alt: "A black Excalidraw board for a lighthouse road trip: three numbered coast photos in natural color above dark blue, green and brown note boxes.",
+      },
+      "excalidraw-insert-equation": {
+        task: "Put the standard deviation formula on a board",
+        workflow:
+          "Open More tools in the toolbar and choose Equation. Replace the example in the LaTeX box with the sample below. Once the preview appears, press Enter. The formula lands on your board with σ, a long square root and a sum running from i = 1 to N. To close the box without adding anything, click Cancel.",
+        alt: "A dark Excalidraw board titled Population standard deviation, with the square root formula for sigma typeset large beneath a blue question about scores.",
+      },
+      "squoosh-crop-freely": {
+        task: "Crop a red panda photo to its face",
+        workflow:
+          "In the Edit panel, click Crop. Drag the corners and edges of the frame to fit the face, or drag inside it to move it. A drag outside it draws a new frame. Watch the size below, such as 1024 × 896 px. Click Apply to crop both sides, or press Escape to leave the photo as it was. Reset selects the whole photo again.",
+        alt: "A red panda photo with a crop frame and grid around its face, above the size 1024 × 896 px and Reset, Cancel and Apply buttons.",
+      },
       "photocraft-check-fringes": {
         task: "Find halo fringes around a cutout",
         workflow:

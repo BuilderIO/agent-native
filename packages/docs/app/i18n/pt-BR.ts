@@ -185,6 +185,30 @@ const ptBR = {
     univerLimit:
       "Esta versão do Univer não importa nem exporta arquivos do Excel.",
     modGuides: {
+      "excalidraw-select-branch": {
+        task: "Mude a cor de uma parada no fluxograma de uma viagem de carro",
+        workflow:
+          "Clique com o botão direito na caixa Newport e escolha Selecionar ramificação. Newport, Crab lunch e a seta entre elas ficam selecionadas. Na linha Fundo, clique na amostra amarela e as duas caixas ficam em amarelo-claro. Clique em Desfazer para trazer o rosa de volta. Você também pode arrastar a seleção, e clicar em uma área vazia da tela a desfaz.",
+        alt: "Um fluxograma do Excalidraw sobre o envio de uma foto, com a caixa Receive photo e todas as caixas abaixo dela selecionadas como uma única ramificação.",
+      },
+      "excalidraw-dark": {
+        task: "Revise à noite o quadro de uma viagem entre faróis",
+        workflow:
+          "Mude o Desktop para o tema escuro e abra seu quadro. A tela fica preta e a escrita fica clara, enquanto as fotos de Point Montara, Point Arena e Heceta Head mantêm as cores naturais. As caixas de notas aparecem em azul-escuro, verde e marrom. Suas cores salvas continuam as mesmas, e voltar o Desktop para o tema claro traz de volta o quadro claro.",
+        alt: "Um quadro preto do Excalidraw sobre uma viagem de carro entre faróis: três fotos numeradas do litoral em cores naturais acima de caixas de notas em azul-escuro, verde e marrom.",
+      },
+      "excalidraw-insert-equation": {
+        task: "Coloque a fórmula do desvio padrão em um quadro",
+        workflow:
+          "Abra Mais ferramentas na barra de ferramentas e escolha Equation. Substitua o exemplo na caixa LaTeX pelo texto de amostra abaixo. Quando a pré-visualização aparecer, pressione Enter. A fórmula vai para o quadro com σ, uma raiz quadrada longa e um somatório de i = 1 até N. Para fechar a caixa sem adicionar nada, clique em Cancelar.",
+        alt: "Um quadro escuro do Excalidraw intitulado Population standard deviation, com a fórmula de sigma e sua raiz quadrada em tamanho grande abaixo de uma pergunta em azul sobre notas.",
+      },
+      "squoosh-crop-freely": {
+        task: "Recorte a foto de um panda-vermelho até o rosto",
+        workflow:
+          "No painel Edit, clique em Crop. Arraste os cantos e as bordas da moldura para ajustá-la ao rosto, ou arraste por dentro para movê-la. Arrastar por fora desenha uma nova moldura. Acompanhe o tamanho exibido abaixo, como 1024 × 896 px. Clique em Apply para recortar os dois lados ou pressione Escape para deixar a foto como estava. Reset volta a selecionar a foto inteira.",
+        alt: "Uma foto de um panda-vermelho com uma moldura de recorte e uma grade em volta do rosto, acima do tamanho 1024 × 896 px e dos botões Reset, Cancel e Apply.",
+      },
       "photocraft-check-fringes": {
         task: "Encontre halos em volta de um recorte",
         workflow:

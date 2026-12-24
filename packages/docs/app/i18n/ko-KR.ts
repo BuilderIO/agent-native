@@ -176,6 +176,30 @@ const koKR = {
     univerLimit:
       "이 버전의 Univer에서는 Excel 파일을 가져오거나 내보낼 수 없습니다.",
     modGuides: {
+      "excalidraw-select-branch": {
+        task: "자동차 여행 순서도에서 경유지 하나의 색 바꾸기",
+        workflow:
+          "Newport 상자를 마우스 오른쪽 버튼으로 클릭하고 ‘분기 선택’을 선택합니다. Newport, Crab lunch, 그리고 둘 사이의 화살표가 선택됩니다. ‘배경색’ 행에서 노란색 견본을 클릭하면 두 상자가 연한 노란색으로 바뀝니다. ‘실행 취소’를 클릭하면 분홍색으로 돌아옵니다. 선택한 부분을 드래그할 수도 있고, 캔버스의 빈 곳을 클릭하면 선택이 해제됩니다.",
+        alt: "사진 업로드를 그린 Excalidraw 순서도에서 Receive photo 상자와 그 아래의 모든 상자가 하나의 분기로 선택되어 있습니다.",
+      },
+      "excalidraw-dark": {
+        task: "밤에 등대 여행 보드 살펴보기",
+        workflow:
+          "Desktop을 어두운 테마로 전환하고 보드를 엽니다. 캔버스는 검은색, 글씨는 밝은색으로 바뀌고, Point Montara, Point Arena, Heceta Head 사진은 자연스러운 색을 유지합니다. 메모 상자는 어두운 파란색, 녹색, 갈색으로 보입니다. 저장된 색상은 그대로이며, Desktop을 다시 밝은 테마로 바꾸면 밝은 보드로 돌아옵니다.",
+        alt: "등대 자동차 여행을 담은 검은색 Excalidraw 보드입니다. 번호가 붙은 해안 사진 세 장이 자연스러운 색으로 놓여 있고, 그 아래에 어두운 파란색, 녹색, 갈색 메모 상자가 있습니다.",
+      },
+      "excalidraw-insert-equation": {
+        task: "보드에 표준편차 공식 넣기",
+        workflow:
+          "도구 모음에서 ‘다른 도구’를 열고 Equation을 선택합니다. LaTeX 입력란의 예시를 아래 샘플로 바꿉니다. 미리 보기가 나타나면 Enter를 누릅니다. σ, 긴 제곱근, i = 1부터 N까지의 합이 있는 수식이 보드에 놓입니다. 아무것도 추가하지 않고 입력란을 닫으려면 ‘취소’를 클릭합니다.",
+        alt: "Population standard deviation이라는 제목의 어두운 Excalidraw 보드에서 점수에 관한 파란색 질문 아래에 시그마의 제곱근 공식이 크게 조판되어 있습니다.",
+      },
+      "squoosh-crop-freely": {
+        task: "레서판다 사진을 얼굴에 맞춰 자르기",
+        workflow:
+          "Edit 패널에서 Crop을 클릭합니다. 프레임의 모서리와 가장자리를 드래그해 얼굴에 맞추거나, 안쪽을 드래그해 프레임을 옮깁니다. 프레임 바깥에서 드래그하면 새 프레임이 그려집니다. 아래에 표시되는 크기(예: 1024 × 896 px)를 확인합니다. Apply를 클릭하면 양쪽 모두 잘리고, Esc를 누르면 사진이 그대로 유지됩니다. Reset은 사진 전체를 다시 선택합니다.",
+        alt: "레서판다 사진의 얼굴 주위에 격자가 있는 자르기 프레임이 있고, 아래에 1024 × 896 px 크기와 Reset, Cancel, Apply 버튼이 있습니다.",
+      },
       "photocraft-check-fringes": {
         task: "누끼 가장자리의 헤일로 찾기",
         workflow:

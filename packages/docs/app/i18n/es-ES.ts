@@ -186,6 +186,30 @@ const esES = {
     univerLimit:
       "Esta edición de Univer no permite importar ni exportar archivos de Excel.",
     modGuides: {
+      "excalidraw-select-branch": {
+        task: "Cambia el color de una parada en el diagrama de un viaje por carretera",
+        workflow:
+          "Haz clic derecho en la caja Newport y elige Seleccionar rama. Quedan seleccionadas Newport, Crab lunch y la flecha que las une. En la fila Fondo, haz clic en la muestra amarilla y las dos cajas pasan a amarillo claro. Haz clic en Deshacer para recuperar el rosa. También puedes arrastrar la selección, y al hacer clic en una zona vacía del lienzo se anula.",
+        alt: "Un diagrama de flujo de Excalidraw sobre la subida de una foto, con la caja Receive photo y todas las cajas inferiores seleccionadas como una sola rama.",
+      },
+      "excalidraw-dark": {
+        task: "Repasa de noche la pizarra de un viaje entre faros",
+        workflow:
+          "Cambia Desktop a su tema oscuro y abre tu pizarra. El lienzo se vuelve negro y la escritura se vuelve clara, mientras las fotos de Point Montara, Point Arena y Heceta Head conservan sus colores naturales. Las cajas de notas se ven en azul oscuro, verde y marrón. Los colores guardados no cambian, y al volver Desktop al tema claro regresa la pizarra clara.",
+        alt: "Una pizarra negra de Excalidraw sobre un viaje por carretera entre faros: tres fotos numeradas de la costa en color natural sobre cajas de notas en azul oscuro, verde y marrón.",
+      },
+      "excalidraw-insert-equation": {
+        task: "Pon la fórmula de la desviación estándar en una pizarra",
+        workflow:
+          "Abre Más herramientas en la barra de herramientas y elige Equation. Sustituye el ejemplo del cuadro LaTeX por el texto de muestra de más abajo. Cuando aparezca la vista previa, pulsa Enter. La fórmula llega a la pizarra con σ, una raíz cuadrada larga y un sumatorio que va de i = 1 a N. Para cerrar el cuadro sin añadir nada, haz clic en Cancelar.",
+        alt: "Una pizarra oscura de Excalidraw titulada Population standard deviation, con la fórmula de sigma y su raíz cuadrada compuesta en grande bajo una pregunta en azul sobre puntuaciones.",
+      },
+      "squoosh-crop-freely": {
+        task: "Recorta la foto de un panda rojo hasta su cara",
+        workflow:
+          "En el panel Edit, haz clic en Crop. Arrastra las esquinas y los bordes del marco para ajustarlo a la cara, o arrastra por dentro para moverlo. Si arrastras por fuera, dibujas un marco nuevo. Fíjate en el tamaño que aparece debajo, como 1024 × 896 px. Haz clic en Apply para recortar los dos lados o pulsa Escape para dejar la foto como estaba. Reset vuelve a seleccionar la foto entera.",
+        alt: "Una foto de un panda rojo con un marco de recorte y una cuadrícula alrededor de la cara, encima del tamaño 1024 × 896 px y los botones Reset, Cancel y Apply.",
+      },
       "photocraft-check-fringes": {
         task: "Encuentra halos alrededor de un recorte",
         workflow:

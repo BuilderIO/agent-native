@@ -45,6 +45,16 @@ const siteClips: Record<string, ModClip> = {
       alt: "A Day/Stop/Plan table appears in the empty middle of the Oregon coast board.",
     },
   },
+  "excalidraw-select-branch": {
+    src: "/store-preview/mods/excalidraw-select-branch.mp4?v=3bc345fcbb",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/excalidraw-select-branch-result.webp?v=74c7e72ead",
+      alt: "Excalidraw coast board: the Newport and Crab lunch boxes turn light yellow, then pink again.",
+    },
+  },
   "excalidraw-tidy-diagram": {
     src: "/store-preview/mods/excalidraw-tidy-diagram-coast.mp4?v=e13fd28413",
     width: 1280,

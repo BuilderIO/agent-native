@@ -5,7 +5,9 @@ export type ModExample = {
   heading: string;
   example: string;
   sample?: string;
-  language?: "typescript" | "json";
+  language?: "typescript" | "json" | "latex";
+  /** The steps mention the sample, so translated pages show it too. */
+  sampleInSteps?: true;
 };
 
 const examples: Partial<Record<Mod["id"], ModExample>> = {
@@ -36,6 +38,13 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "Select the window and find Code Window in the panel on the left. Change TypeScript to Python, and a title that still says app.ts becomes main.py. Switch Code theme from Dark to Light for a handout that will be printed. If a long line wraps, drag the window wider. The language list also has JavaScript, Rust, JSON, Bash and CSS.",
   },
+  "excalidraw-dark": {
+    intro:
+      "Fixed Dark Mode follows Desktop’s theme with a true black canvas, keeps photos true to color and matches six-digit hex colors in the picker.",
+    heading: "Check a color before you share the board", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Open the menu, find Canvas background and click the current color. In dark mode, the Hex code field shows the color as it looks in the dark, so a white canvas should read 000000. If you pick a new color, use all six digits, then switch Desktop to light and check the board there too.",
+  },
   "excalidraw-export-grid": {
     intro:
       "Include the background grid when you export a drawing or copy it as an image.",
@@ -49,6 +58,16 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "In “Send the final drawings by Friday at noon,” highlight “Friday at noon” in yellow. The highlight stays with the deadline as you edit the sentence or resize the text box.",
   },
+  "excalidraw-insert-equation": {
+    intro:
+      "Insert equation turns LaTeX you type into a sharp equation on your board, one you can reopen and edit later.",
+    heading: "Turn it into the variance formula", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Right-click the formula and choose Edit equation. Replace the text with \\sigma^2 = \\frac{1}{N}\\sum_{i=1}^{N}(x_i - \\mu)^2 and click Apply. If you see “Check the LaTeX and try again.”, look for a missing brace or a stray dollar sign. Undo brings back the previous formula.",
+    language: "latex",
+    sample: "\\sigma = \\sqrt{\\frac{1}{N}\\sum_{i=1}^{N}(x_i - \\mu)^2}",
+    sampleInSteps: true,
+  },
   "excalidraw-paste-table": {
     intro:
       "The grid is made of editable shapes and labels. You can move it as a group, ungroup it to rearrange cells, or keep editing it after removing the mod.",
@@ -57,6 +76,13 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Paste the table beside your roadmap. If Mobile search slips to May 12, edit the date directly on the canvas. If you don’t see Table when you paste, use a rectangular range with at most 1,000 cells.",
     sample:
       "Workstream\tOwner\tMilestone\tStatus\nOnboarding\tMina\tMay 06\tIn review\nMobile search\tLeon\tMay 09\tIn progress\nReporting\tAri\tMay 14\tReady\nHelp center\tNoor\tMay 21\tPlanned",
+  },
+  "excalidraw-select-branch": {
+    intro:
+      "Select branch picks up a box together with the boxes its attached arrows lead to, so you can recolor or move that part of a flowchart at once.",
+    heading: "When Select branch is missing from the menu", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Right-click Sunset walk and the option isn’t there, because no arrow starts at that box. Try Cannon Beach, one step up. If it still doesn’t appear, check that only one box is selected and that both ends of its arrow are attached. The arrow and the next box must be unlocked, with no second arrow pointing to that box.",
   },
   "excalidraw-slides": {
     intro:
@@ -240,6 +266,13 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "To brighten a shadow on an orange, edit the Tone layer and leave Texture alone. The dimples in the peel stay visible. If the outline of the fruit appears in the Texture preview, try a smaller radius.",
   },
+  "squoosh-crop-freely": {
+    intro:
+      "Crop freely lets you frame the part of a photo you want to keep, then compare two compression settings on exactly that area.",
+    heading: "Loosen a crop you already applied", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "If the face turns out too tight, click Crop again. The full photo returns with your frame on it, so you can pull an edge outward to bring back some of the leaves. Click Apply once more, then compare both sides. To start over with the whole photo, click Reset and then Apply.",
+  },
   "squoosh-limit-size": {
     intro:
       "Fit adjusts image quality to meet a file size limit with MozJPEG, lossy WebP or lossy AVIF.",
@@ -348,4 +381,12 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
 
 export function modExample(id: Mod["id"], locale: string) {
   return locale === "en-US" ? examples[id] : undefined;
+}
+
+/** Translated pages have no English exercise, only the sample that their steps need. */
+export function stepsSample(id: Mod["id"], locale: string) {
+  const example = examples[id];
+  return locale !== "en-US" && example?.sampleInSteps
+    ? example.sample
+    : undefined;
 }

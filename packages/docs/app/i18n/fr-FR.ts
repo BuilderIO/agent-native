@@ -189,6 +189,30 @@ const frFR = {
     univerLimit:
       "Cette édition d’Univer ne permet pas d’importer ni d’exporter des fichiers Excel.",
     modGuides: {
+      "excalidraw-select-branch": {
+        task: "Recolore une étape d’un organigramme de road trip",
+        workflow:
+          "Fais un clic droit sur le bloc Newport et choisis Sélectionner la branche. Newport, Crab lunch et la flèche qui les relie sont sélectionnés. Sur la ligne Arrière-plan, clique sur la pastille jaune et les deux blocs deviennent jaune clair. Clique sur Annuler pour retrouver le rose. Tu peux aussi faire glisser la sélection, et un clic sur le canevas vide la désélectionne.",
+        alt: "Un organigramme Excalidraw d’un envoi de photo, avec le bloc Receive photo et tous les blocs en dessous sélectionnés comme une seule branche.",
+      },
+      "excalidraw-dark": {
+        task: "Consulte de nuit un tableau de road trip entre phares",
+        workflow:
+          "Passe Desktop en thème sombre et ouvre ton tableau. Le canevas devient noir et l’écriture claire, tandis que les photos de Point Montara, Point Arena et Heceta Head gardent leurs couleurs naturelles. Les blocs de notes apparaissent en bleu foncé, vert et brun. Tes couleurs enregistrées restent les mêmes, et repasser Desktop en clair rétablit le tableau clair.",
+        alt: "Un tableau Excalidraw noir pour un road trip entre phares : trois photos de côte numérotées, en couleurs naturelles, au-dessus de blocs de notes bleu foncé, vert et brun.",
+      },
+      "excalidraw-insert-equation": {
+        task: "Ajoute la formule de l’écart type à un tableau",
+        workflow:
+          "Ouvre Plus d’outils dans la barre d’outils et choisis Equation. Remplace l’exemple dans le champ LaTeX par le code ci-dessous. Dès que l’aperçu apparaît, appuie sur Enter. La formule se pose sur ton tableau avec σ, une longue racine carrée et une somme allant de i = 1 à N. Pour fermer la boîte sans rien ajouter, clique sur Annuler.",
+        alt: "Un tableau Excalidraw sombre intitulé Population standard deviation, avec la formule à racine carrée de sigma composée en grand sous une question en bleu sur des scores.",
+      },
+      "squoosh-crop-freely": {
+        task: "Recadre une photo de panda roux sur sa tête",
+        workflow:
+          "Dans le panneau Edit, clique sur Crop. Fais glisser les coins et les bords du cadre pour l’ajuster à la tête, ou fais glisser à l’intérieur pour le déplacer. Un glissement à l’extérieur trace un nouveau cadre. Surveille la taille affichée en dessous, par exemple 1024 × 896 px. Clique sur Apply pour recadrer les deux côtés, ou appuie sur Échap pour laisser la photo telle qu’elle était. Reset sélectionne de nouveau la photo entière.",
+        alt: "Une photo de panda roux avec un cadre de recadrage et une grille autour de sa tête, au-dessus de la taille 1024 × 896 px et des boutons Reset, Cancel et Apply.",
+      },
       "photocraft-check-fringes": {
         task: "Repère les franges de halo autour d’un détourage",
         workflow:
