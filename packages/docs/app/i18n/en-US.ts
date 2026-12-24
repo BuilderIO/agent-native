@@ -4283,6 +4283,10 @@ const enUS = {
     source: "Agent-Native Desktop is {{link}}.",
     sourceLink: "free and open source",
   },
+  speed: {
+    separateTests:
+      "We tested {{shared}} twice. Its grade comes from the {{other}} test. {{extra}}’s grade comes from a separate test against {{shared}}.",
+  },
   grades: {
     app: "App",
     tableLabel: "Grades for each app",

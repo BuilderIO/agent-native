@@ -4364,6 +4364,10 @@ const deDE = {
     source: "Agent-Native Desktop ist {{link}}.",
     sourceLink: "kostenlos und Open Source",
   },
+  speed: {
+    separateTests:
+      "Wir haben {{shared}} zweimal getestet. Seine Note basiert auf dem {{other}}-Test. Die Note von {{extra}} basiert auf einem separaten Test gegen {{shared}}.",
+  },
   grades: {
     app: "App",
     tableLabel: "Bewertungen je App",

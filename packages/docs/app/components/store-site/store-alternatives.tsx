@@ -131,6 +131,10 @@ type Page = ReturnType<typeof comparisonPage> & {
   originalScores?: OriginalScores | undefined;
   featureNames?: string[] | undefined;
   appendixNames?: string[] | undefined;
+  separateTests?:
+    | { shared: string; other: string; extra: string; sentence: string }
+    | null
+    | undefined;
 };
 const panel =
   "flex flex-col gap-10 md:gap-14 px-[var(--b-hero-px)] py-[var(--spacing-12)]";
@@ -1463,6 +1467,15 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           products={products}
           {...(page.featureNames ? { matrixLive: true } : {})}
         />
+      )}
+      {page.separateTests && (
+        <p className="mt-4 max-w-[74ch] text-sm font-medium">
+          {t("speed.separateTests", {
+            shared: page.separateTests.shared,
+            other: page.separateTests.other,
+            extra: page.separateTests.extra,
+          })}
+        </p>
       )}
       {(english || scores.length > 0) && (
         <SectionNav

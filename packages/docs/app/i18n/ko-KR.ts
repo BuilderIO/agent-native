@@ -4261,6 +4261,10 @@ const koKR = {
     source: "Agent-Native Desktop은 {{link}}입니다.",
     sourceLink: "무료 오픈 소스",
   },
+  speed: {
+    separateTests:
+      "{{shared}}를 두 번 테스트했습니다. {{shared}}의 점수는 {{other}} 테스트에서 나옵니다. {{extra}}의 점수는 {{shared}}를 상대로 한 별도 테스트에서 나옵니다.",
+  },
   grades: {
     app: "앱",
     tableLabel: "앱별 등급",
