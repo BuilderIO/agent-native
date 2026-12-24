@@ -11,7 +11,6 @@ const pulls = {
   "vscode-pr-map": ["https://github.com/microsoft/vscode/pull/348496", "VS Code #348496"],
   "vscode-peel-stack": ["https://github.com/pytorch/pytorch/pull/210511", "PyTorch #210511"],
 };
-const bounds = { x: 10, y: 32, width: 1280, height: 800 };
 
 export async function film(mod, app) {
   const [pull, title] = pulls[mod];
@@ -33,7 +32,7 @@ export async function film(mod, app) {
       "diffEditor.renderSideBySide": false,
     },
   });
-  const { page } = s;
+  const { page, bounds } = s;
   for (const [part, key] of [["sidebar", "Meta+b"], ["auxiliarybar", "Meta+Alt+b"], ["panel", "Meta+j"]]) {
     if (await page.locator(`.part.${part}:visible`).count()) {
       await page.keyboard.press(key);
@@ -77,7 +76,7 @@ export async function film(mod, app) {
     const b = await locator.boundingBox();
     return [b.x + b.width / 2, b.y + b.height / 2];
   };
-  console.log("page", inner.join(" "), "factor", factor);
+  console.log("window", JSON.stringify(bounds), "page", inner.join(" "), "factor", factor);
 
   const rest = [900, 560];
   const play = mod === "vscode-pr-map" ? await mapScene() : await stackScene();
@@ -167,7 +166,7 @@ export async function film(mod, app) {
     await sleep(900);
     still("combined");
     // Pictures of every layer, to choose the ones that read well.
-    for (let i = 0; i < ids.length; i++) {
+    for (let i = 0; i < 5; i++) {
       await tabs.nth(i).click();
       await page.locator(".peel-host .peel-change:visible").first().waitFor({ timeout: 30000 });
       await sleep(900);
@@ -176,6 +175,8 @@ export async function film(mod, app) {
     await page.keyboard.press("Escape");
     await combined.waitFor();
     await sleep(500);
+    await s.clear();
+    await page.locator(".peel-rail").focus();
     const box = await tabs.nth(0).boundingBox();
     const x = box.x + box.width / 2;
     const y = box.y + box.height / 2;

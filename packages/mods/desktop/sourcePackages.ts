@@ -146,7 +146,7 @@ export const sourcePackages = {
   },
   "vscode-peel-stack": {
     manifest: vscodePeelStack,
-    patchId: "7cfae28c42499cc24009f36543611c9d621856953a64f62f356a41800863895e",
+    patchId: "61a7bc52ac0b85175a1460f34d15e621eee2ccba51398771be46d29bec2ec8e7",
   },
   "presenton-flag-overflow": {
     manifest: presentonFlagOverflow,

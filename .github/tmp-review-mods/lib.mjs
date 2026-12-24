@@ -16,6 +16,7 @@ export function run(cwd, command, ...args) {
     return execFileSync(command, args, {
       cwd,
       encoding: "utf8",
+      timeout: 15 * 60 * 1000,
       maxBuffer: 64 * 1024 * 1024,
       env: { ...process.env, GIT_TERMINAL_PROMPT: "0" },
     }).trim();
@@ -134,11 +135,12 @@ export async function start({ cwd, binary, name, folder, settings = {}, size }) 
     w.focus();
   }, size ?? { width: 1280, height: 800 });
   await sleep(5000);
+  const bounds = await win.evaluate((w) => w.getBounds());
   const close = async () => {
     shown = undefined;
     await Promise.race([app.close(), sleep(20000)]);
   };
-  return { app, page, home, profile, save, close, ...actions(page) };
+  return { app, page, bounds, home, profile, save, close, ...actions(page) };
 }
 
 function actions(page) {
@@ -167,6 +169,8 @@ function actions(page) {
     shot: (name) => page.screenshot({ path: join(out, name + ".png") }),
     async ask(title, text) {
       await command(title);
+      // The Command Palette can still be closing.
+      await quick.locator('input[placeholder*="main..HEAD"]').waitFor();
       await input.fill(text);
       await page.keyboard.press("Enter");
     },

@@ -129,7 +129,10 @@ if (lane.startsWith("film-")) {
   await need("get VS Code", () => cli("install", "vscode"));
   const order = lane === "map" ? both : [...both].reverse();
   await step("add " + order.join(", then "), () => {
-    for (const mod of order) cli("add", mod, "--repo", "vscode");
+    for (const mod of order) {
+      console.log(new Date().toISOString(), "adding", mod);
+      cli("add", mod, "--repo", "vscode");
+    }
   });
   const app = await need("build both", () => open("open", "vscode"));
   await step("exactly the two mods", () => holds(app.commit, ...both));

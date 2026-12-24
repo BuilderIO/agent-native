@@ -372,7 +372,7 @@ index 0000000000000000000000000000000000000000..18f3121b4466cffa40c5d287cfd5b87c
 +}
 diff --git a/extensions/git/src/peelSource.ts b/extensions/git/src/peelSource.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..f1c8cc4912fc58672832ae4d4366a7af2f367f3e
+index 0000000000000000000000000000000000000000..b110614e36f547bc892c8c0cc6a5bc77fa620194
 --- /dev/null
 +++ b/extensions/git/src/peelSource.ts
 @@ -0,0 +1,244 @@
@@ -431,7 +431,7 @@ index 0000000000000000000000000000000000000000..f1c8cc4912fc58672832ae4d4366a7af
 +			const headers: Record<string, string> = { 'User-Agent': 'VSCode-Git', 'Accept': 'application/vnd.github+json' };
 +			const send = () => fetch('https://api.github.com/repos/' + repo + path, {
 +				signal: AbortSignal.any([controller.signal, AbortSignal.timeout(30000)]),
-+				credentials: 'omit', redirect: 'error', headers
++				credentials: 'omit', headers
 +			}).catch(error => {
 +				throw token.isCancellationRequested ? error : new Error(l10n.t('Couldn\'t reach GitHub. Check your connection and try again.'));
 +			});
@@ -1206,10 +1206,10 @@ index 27c333ca1b43bf8a8d88845c9cd8633487bfdc02..4bac44780245137bd36325ec80ce892d
  		const lines = Array.from({ length: 400 }, (_, index) => `line ${index + 1}`);
 diff --git a/src/vs/workbench/contrib/multiDiffEditor/browser/media/peelStack.css b/src/vs/workbench/contrib/multiDiffEditor/browser/media/peelStack.css
 new file mode 100644
-index 0000000000000000000000000000000000000000..1f083da6a30eecc99cbb8cb7ae9388bf8cff9d84
+index 0000000000000000000000000000000000000000..578c91e36ef1f58d1f2e488af130528d60833a97
 --- /dev/null
 +++ b/src/vs/workbench/contrib/multiDiffEditor/browser/media/peelStack.css
-@@ -0,0 +1,294 @@
+@@ -0,0 +1,295 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -1321,6 +1321,8 @@ index 0000000000000000000000000000000000000000..1f083da6a30eecc99cbb8cb7ae9388bf
 +		position: relative;
 +		height: var(--peel-row);
 +		font-variant-numeric: tabular-nums;
++		/* Many layers make low rows. The text has to fit in them. */
++		--peel-text: calc(var(--peel-row) * .6);
 +		--peel-inset: clamp(16px, 4cqw, 52px);
 +		--peel-surface: var(--vscode-editor-background);
 +		--peel-time: 320ms;
@@ -1357,7 +1359,7 @@ index 0000000000000000000000000000000000000000..1f083da6a30eecc99cbb8cb7ae9388bf
 +		right: 0;
 +		grid-template-columns: minmax(0, 1fr) 56px 56px 64px;
 +		padding-right: calc(var(--peel-inset) + var(--vscode-spacing-size80));
-+		font-size: clamp(14px, 2.8cqw, 21px);
++		font-size: min(var(--peel-text), clamp(14px, 2.8cqw, 20px));
 +		pointer-events: none;
 +		transform: translateX(-100%);
 +		opacity: 0;
@@ -1415,13 +1417,12 @@ index 0000000000000000000000000000000000000000..1f083da6a30eecc99cbb8cb7ae9388bf
 +
 +	.peel-number {
 +		color: var(--vscode-editor-foreground);
-+		font-size: 20px;
++		font-size: min(var(--peel-text), 20px);
 +	}
-+
 +
 +	.peel-added, .peel-removed {
 +		text-align: right;
-+		font-size: 14px;
++		font-size: min(var(--peel-text), 14px);
 +	}
 +	.peel-added { color: var(--vscode-gitDecoration-addedResourceForeground); }
 +	.peel-removed { color: var(--vscode-gitDecoration-deletedResourceForeground); }
@@ -1485,7 +1486,7 @@ index 0000000000000000000000000000000000000000..1f083da6a30eecc99cbb8cb7ae9388bf
 +		.peel-row { --peel-inset: clamp(16px, 3cqw, 32px); }
 +		.peel-body {
 +			grid-template-columns: minmax(0, 1fr);
-+			font-size: clamp(14px, 2.3cqw, 20px);
++			font-size: min(var(--peel-text), clamp(14px, 2.3cqw, 20px));
 +		}
 +		.peel-added, .peel-removed, .peel-bars { display: none; }
 +	}

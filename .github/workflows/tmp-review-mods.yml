@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lane: [map, peel, all, film-map, film-peel]
+        lane: [map, peel, all, film-peel]
     env:
       LANE: ${{ matrix.lane }}
       # The public list gets these mods with the merge.
@@ -49,6 +49,8 @@ jobs:
           "$RUNNER_TEMP/tools/node_modules/.bin/tsc6" --typeRoots "$RUNNER_TEMP/tools/node_modules/@types"
           node scripts/snapshot.ts
           cd ../../.github/tmp-review-mods
+          swiftc screen.swift -o "$RUNNER_TEMP/screen"
+          "$RUNNER_TEMP/screen"
           swiftc window.swift -o "$RUNNER_TEMP/window"
           swiftc -parse-as-library record.swift -o "$RUNNER_TEMP/record"
           git config --global user.name Fixture

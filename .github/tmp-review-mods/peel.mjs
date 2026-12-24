@@ -172,6 +172,7 @@ export async function peelLocal(app) {
     await s.shot("peel-restart");
     const tabs = (await page.locator(".tabs-container .tab").allInnerTexts()).map((t) => t.trim());
     await s.command(open);
+    await s.quick.locator('input[placeholder*="main..HEAD"]').waitFor();
     const last = await s.input.inputValue();
     await s.input.fill(branches);
     await page.keyboard.press("Enter");
