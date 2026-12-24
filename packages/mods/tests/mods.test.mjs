@@ -225,6 +225,7 @@ test("apps can commit files that their own filter rules would rewrite", (t) => {
     join(home, "my apps"),
   ]);
   git(root, "config", "filter.media.clean", "sed s/raw/pointer/");
+  git(root, "config", "filter.media.smudge", "cat");
   git(root, "config", "filter.media.required", "true");
   const run = (args, code) => call(args, code, root);
   const one = run(["add", mod("first")]);
