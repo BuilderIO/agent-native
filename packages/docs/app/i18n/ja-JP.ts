@@ -369,6 +369,7 @@ const jaJP = {
         beforeAlt:
           "ターミナルに、ポート 3000 が予約済みだと表示されています。Claude がプロンプトに PORT=3001 npm run dev を入力し、その下に短い説明があります。",
         alt: "変更を頼んだあと PORT=3002 npm run dev が実行され、サーバーがポート 3002 で待機しています。",
+        clipNote: "入力と待ち時間は早送りしています。",
       },
       "ghostty-toggle-tabs": {
         task: "最後に使ったターミナルタブに戻る",
