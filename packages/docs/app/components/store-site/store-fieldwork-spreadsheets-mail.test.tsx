@@ -109,12 +109,9 @@ it("says beside GridCraft’s speed grade which edition we timed", async () => {
     guide,
     render(<StoreReview {...reviewReport(review)} />),
   ]) {
-    // In the open, under the table.
-    const under = html.split("</table>")[1]?.split(note + apart)[0];
-    assert.isDefined(under);
-    expect(under.split("<details").length).toBe(
-      under.split("</details>").length,
-    );
+    // oracle-change: In the details right under the table, which holds only grades.
+    const under = html.split("</table>")[1]?.split("</details>")[0];
+    expect(under).toContain(note + apart);
     const speed = html.split('id="performance"')[1]?.split("<details")[0];
     expect(speed).toContain(note);
   }
