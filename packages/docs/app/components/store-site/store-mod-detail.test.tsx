@@ -291,9 +291,11 @@ it("plays Darkroom in the main image slot and keeps its poster link separate fro
 
 it("says under the Tag your agent clip that it is sped up", () => {
   const { container } = render(
-    <MemoryRouter>
-      <StoreModDetail mod={findMod("ghostty-tag-agent")} />
-    </MemoryRouter>,
+    <SnackbarProvider>
+      <MemoryRouter>
+        <StoreModDetail mod={findMod("ghostty-tag-agent")} />
+      </MemoryRouter>
+    </SnackbarProvider>,
   );
   const note = screen.getByText("Typing and waiting are sped up.");
   expect(note.parentElement?.querySelector("video")).toBe(
