@@ -132,6 +132,18 @@ SOFTWARE.
 For the unmodified hosted icons for Super Productivity, Pixelorama, Readest,
 marimo, drawDB, DBeaver, Memos, Syncthing, OpenClaw, Open WebUI and ComfyUI, see ../apps/CREDITS.txt for sources and license terms. The Syncthing icon is original Agent-Native artwork.
 
+lilypond.png
+GPL-2.0 (Frescobaldi repository LICENSE at v4.0.8; no separate icon license found), resized. Identifies LilyPond and Frescobaldi in our comparison.
+https://github.com/frescobaldi/frescobaldi/blob/4f4bb82a4197a536315ff8672be8ebae8c56f249/frescobaldi/icons/org.frescobaldi.Frescobaldi.svg
+
+scribus.png
+Scribus’s own icon, resized. Its project names no separate license for the icon. Identifies Scribus in our comparison.
+https://github.com/scribusproject/scribus/blob/ee8a92217bca87f25f70949d93923df0b59c0365/OSX-package/inputs/scribus-icon2.svg
+
+nextcloud.png
+GPL-2.0-or-later, resized. Identifies Nextcloud in our comparison.
+https://github.com/nextcloud/desktop/blob/a101630b0672497c97dd21c8ae4b88f50f4687e8/theme/colored/AppIcon.icon/Assets/Nextcloud-logo-white.svg
+
 zettlr.png is not covered by the MIT license above. Zettlr is a registered
 trademark and its icon is all rights reserved. The unmodified icon identifies
 Zettlr in our comparison, which its usage terms allow:

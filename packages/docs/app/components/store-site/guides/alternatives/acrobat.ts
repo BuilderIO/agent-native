@@ -3,9 +3,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const acrobatAlternatives: AlternativesGuide = {
   slug: "acrobat",
-  lead: "Acrobat Pro charges a subscription for tools like combining PDFs and blacking out names. **PdfCraft** offers both for free, but what happens to the rest of the page when you remove a name?",
+  lead: "Acrobat Pro charges a subscription for tools like combining PDFs and blacking out names. **PdfCraft** and **ONLYOFFICE** offer both for free. Which one suits your PDFs, and what happens to the rest of the page when you remove a name?",
   overview:
-    "In Acrobat Pro and PdfCraft for Mac, the tools sit on the left and bookmarks open on the right. **Organize pages gives you a thumbnail of each page** so you can spot an upside-down scan or a duplicate. Agent-Native installs PdfCraft’s web edition, which runs on your computer.",
+    "In Acrobat Pro and PdfCraft for Mac, the tools sit on the left and bookmarks open on the right. **Organize pages gives you a thumbnail of each page** so you can spot an upside-down scan or a duplicate. ONLYOFFICE opens PDFs in the same app as Word files, with page thumbnails on the left. Agent-Native installs PdfCraft’s web edition, which runs on your computer.",
   original: {
     intro:
       "Adobe’s paid PDF editor lets you browse a book by chapter and black out names across many pages.",
@@ -204,7 +204,92 @@ export const acrobatAlternatives: AlternativesGuide = {
         ],
       },
     },
+    onlyoffice: {
+      intro:
+        "ONLYOFFICE Document Editor is the free desktop suite whose PDF Editor edits text, fills forms, redacts and rearranges pages.",
+      slides: [
+        {
+          src: "/store-preview/guides/acrobat/edit-onlyoffice.webp",
+          width: 1920,
+          height: 959,
+          alt: "A page about Mount Etna in ONLYOFFICE with boxes around the text, ready to edit, and page thumbnails on the left",
+          caption:
+            "ONLYOFFICE puts a box around each line you can edit. This page comes from NASA’s Earth at Night.",
+        },
+        {
+          src: "/store-preview/guides/acrobat/form-onlyoffice.webp",
+          width: 1920,
+          height: 1080,
+          alt: "A sign-up form in ONLYOFFICE with a name, an email address, a market day and a ticked box, and buttons for new form fields along the top",
+          caption:
+            "You can make your own fillable form in ONLYOFFICE. The answers here are invented.",
+        },
+      ],
+      review: {
+        intro:
+          "If you want one desktop app for Word files and PDFs, try ONLYOFFICE. Open a copy of your own PDF, edit a word, then save and reopen it before you cancel anything.",
+        good: [
+          "**It edits the words in a PDF, free.** Its makers say the Edit Text option is in the Community Edition build, and you edit text inside marked-up text boxes.",
+          "**Pages are easy to put right.** You can drag thumbnails to change their order, insert and delete pages, and copy pages from one PDF into another.",
+          "**Redaction is built in.** Its Redact tab blacks out text and whole pages, finds every match of a word, and removes hidden data when you save.",
+        ],
+        bad: [
+          "**Reading a scan takes an extra plugin, and it does not run in the PDF Editor.** The scan reader its makers document belongs to Document Editor only and pulls text from a picture into a document. It does not add a searchable layer inside the PDF, so scanned PDFs stay made of pictures.",
+          "**Signing is a picture, as far as its help shows.** You draw, type or upload a signature. We found no maker page about signing a PDF with a certificate or a trusted timestamp.",
+          "**Working on a PDF together takes more setup.** Files on your computer open without an account, but shared editing needs a cloud account or your own server.",
+        ],
+        questions: [
+          {
+            q: "Can ONLYOFFICE remove a name for good?",
+            a: "**Use its Redact tab, not a black box.** Its makers say you can black out visible text and pages and strip hidden data such as metadata, comments and embedded files. Find & Redact can mark every match of the word at once.",
+            sources: [
+              [
+                "ONLYOFFICE on redacting PDFs",
+                "https://helpcenter.onlyoffice.com/docs/userguides/pdf-editor/basic-operations/redact",
+              ],
+            ],
+          },
+          {
+            q: "Can ONLYOFFICE make a scan searchable?",
+            a: "**No, not inside the PDF.** Its documented scan reader is a plugin for Document Editor only. It extracts text from a picture (.png or .jpg) into a document. It does not add a searchable layer to a scanned PDF.",
+            sources: [
+              [
+                "ONLYOFFICE OCR plugin help",
+                "https://helpcenter.onlyoffice.com/docs/userguides/plugins/ocr",
+              ],
+              [
+                "ONLYOFFICE OCR plugin settings",
+                "https://github.com/ONLYOFFICE/onlyoffice.github.io/blob/76ad7540cc0c600cce1eba14c814b8fea3c06cf1/sdkjs-plugins/content/ocr/config.json#L81",
+              ],
+            ],
+          },
+          {
+            q: "Does ONLYOFFICE need an account or payment?",
+            a: "**No for local files.** The desktop editors are a free office suite, and its makers say you can edit documents on your Mac without an Internet connection. Its changelog puts Edit Text in the Community Edition build.",
+            sources: [
+              [
+                "ONLYOFFICE Desktop Editors README",
+                "https://github.com/ONLYOFFICE/DesktopEditors/blob/v10.0.0/README.md",
+              ],
+              [
+                "ONLYOFFICE Desktop Editors changelog",
+                "https://github.com/ONLYOFFICE/DesktopEditors/blob/v10.0.0/CHANGELOG.md",
+              ],
+            ],
+          },
+        ],
+      },
+    },
   },
+  outside: [
+    {
+      id: "onlyoffice",
+      name: "ONLYOFFICE Document Editor",
+      icon: "onlyoffice.png",
+      href: "https://www.onlyoffice.com/desktop.aspx",
+      action: "Visit ONLYOFFICE",
+    },
+  ],
   compatibility: {
     heading: "Can you send a PDF from PdfCraft to someone who uses Acrobat?",
     table: {
