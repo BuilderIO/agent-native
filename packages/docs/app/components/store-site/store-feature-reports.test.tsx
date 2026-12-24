@@ -18,6 +18,7 @@ import saves from "../../../scripts/store-evidence/editors/save/results.json";
 import designImports from "../../../scripts/store-evidence/fig-import/results.json";
 import designExports from "../../../scripts/store-evidence/figexports/chart-input.json";
 import { docsI18nCatalog } from "../../i18n";
+import fileGrades from "../../../scripts/store-evidence/file-grades.json";
 import { guideData } from "./guides/comparisons";
 import { alternatives } from "./store-alternatives-data";
 import { feedbackFor, pilotIds } from "./store-community-data";
@@ -195,8 +196,12 @@ it.each(products.filter((name) => totalFor(name) < 20))(
     expect(within(card).queryByRole("img")).toBeNull();
     expect(
       // oracle-change: Below 20 reports we show neither a total nor a bar.
-      // oracle-change: The card now says how many reports a grade needs.
-      within(card).getByText("A grade needs 40 reports."),
+      // oracle-change: The card says how many people’s reports we counted, and how many a grade needs.
+      within(card).getByText(
+        totalFor(name)
+          ? /^We’ve counted .+ A grade needs 40\.$/
+          : "A grade needs 40 reports.",
+      ),
     ).toBeTruthy();
   },
 );
@@ -328,10 +333,10 @@ it("names phone app reviews for what they are and holds unchecked letters", asyn
   };
   const google = checked("Google Sheets");
   expect(google.total).toBeGreaterThanOrEqual(40);
+  // oracle-change: Google Sheets now has reports from two forums too, so no single source is named.
   expect(google.value).toEqual({
     total: google.total,
     score: (100 * (google.positive + google.mixed / 2)) / google.total,
-    singleSource: { label: "Hacker News", total: google.total },
   });
   const { value, total, positive, mixed } = checked("Todoist");
   expect(total).toBeGreaterThanOrEqual(40);
@@ -949,7 +954,8 @@ it("keeps extra Word checks in the same expandable matrix without a differences 
   expect(visible()).toHaveLength(7);
   const toggle = view.getByRole("button", {
     // oracle-change: The checked Word guide compares 24 features.
-    name: "Show all 24 features · 17 more",
+    // oracle-change: The button only says how many there are in all.
+    name: "Show all 24 features",
   });
   fireEvent.click(toggle);
   expect(visible()).toHaveLength(24);
@@ -976,7 +982,8 @@ it("keeps performance observations in the page when readers collapse longer char
     <TimingChart rows={rows} names={["WordCraft", "Microsoft Word"]} />,
   );
   const toggle = view.getByRole("button", {
-    name: "Show all 5 tasks · 2 more",
+    // oracle-change: The button only says how many there are in all.
+    name: "Show all 5 tasks",
   });
   const last = view.getByText("Task 5").parentElement;
   expect(last?.hidden).toBe(true);
@@ -984,4 +991,15 @@ it("keeps performance observations in the page when readers collapse longer char
   expect(last?.hidden).toBe(false);
   fireEvent.click(toggle);
   expect(last?.hidden).toBe(true);
+});
+
+it("needs 20 files for a file grade above zero", () => {
+  // An app that can’t open the file type gets its zero without a set of files.
+  const tooFew = Object.entries(fileGrades).flatMap(
+    ([slug, { total, passed }]) =>
+      Object.entries(passed)
+        .filter(([, count]) => count > 0 && total < 20)
+        .map(([app]) => app + " in " + slug),
+  );
+  expect(tooFew).toEqual([]);
 });

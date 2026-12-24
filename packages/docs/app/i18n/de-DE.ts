@@ -1418,6 +1418,8 @@ const deDE = {
     barPositive: "positiv",
     barMixed: "gemischt",
     barNegative: "negativ",
+    countedOne: "Wir haben den Bericht einer Person gezählt. Für eine Bewertung werden {{reportsNeeded}} benötigt.",
+    countedMany: "Wir haben die Berichte von {{count}} Personen gezählt. Für eine Bewertung werden {{reportsNeeded}} benötigt.",
   },
   demoVideo: {
     visualPlanningAria: "Agent-Native Demo für visuelle Planung",
@@ -4359,7 +4361,6 @@ const deDE = {
     borderline: "Grenzfall",
     roundOmitted: "mit einer ausgelassenen Runde",
     rangeTo: "bis",
-    countPositive: "{{positive}} von {{total}} positiv",
   },
   col: {
     overall: "Gesamt",

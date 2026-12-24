@@ -1256,6 +1256,8 @@ const zhCN = {
     barPositive: "正面",
     barMixed: "中立",
     barNegative: "负面",
+    countedOne: "我们已计入一人的举报。评分需要 {{reportsNeeded}} 人举报。",
+    countedMany: "我们已计入 {{count}} 人的举报。评分需要 {{reportsNeeded}} 人举报。",
   },
   demoVideo: {
     visualPlanningAria: "Agent-Native 可视化规划演示",
@@ -4074,7 +4076,6 @@ const zhCN = {
     borderline: "处于临界",
     roundOmitted: "省略一轮计时",
     rangeTo: "至",
-    countPositive: "{{total}} 条中有 {{positive}} 条为正面评价",
   },
   col: {
     overall: "总体",

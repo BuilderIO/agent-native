@@ -4275,7 +4275,7 @@ const reports: Partial<Record<string, Report>> = {
           { label: "Personal blog", counts: [0, 1, 0] },
         ],
         takeaway:
-          "Photographers liked **finding and editing RAW files** in one place. Some used noise reduction to rescue low-light shots. Others lost edits after a crash or struggled to move photos between local storage and the cloud. Older reports include Lightroom Classic.",
+          "Photographers liked **finding and editing RAW files** in one place. Some used noise reduction to rescue low-light shots. Others lost edits after a crash or struggled to move photos between local storage and the cloud.",
         href: "adobe-lightroom.md",
       },
       {

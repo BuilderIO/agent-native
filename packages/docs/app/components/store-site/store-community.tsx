@@ -5,6 +5,7 @@ import type { ReviewQuote } from "./guides/types";
 import { LeadQuote, MoreQuotes } from "./store-app-review";
 import {
   benchmarkFeedback,
+  countedReports,
   directory,
   feedbackSummary,
   type Reports,
@@ -86,11 +87,10 @@ export function UserFeedback({
   const barText = english
     ? summary.text
     : summary.counts
-      ? t("grades.countPositive", {
-          positive: summary.counts[0] ?? 0,
+      ? t("feedback.reportsCount", {
           total: summary.counts.reduce((sum, n) => sum + n, 0),
         })
-      : "";
+      : t("feedback.fewReports", { reportsNeeded: 40 });
   const Label = Heading === "h3" ? "h4" : "h5";
   const label = "mt-0 mb-1.5 text-base font-medium";
   const body = "m-0 leading-relaxed text-[var(--b-text-secondary)]";
@@ -116,14 +116,21 @@ export function UserFeedback({
           {t("feedback.title", { name })}
           <Grade value={score} />
         </Heading>
-        <FeedbackBar {...summary} text={barText} />
+        {(summary.counts || !count) && (
+          <FeedbackBar {...summary} text={barText} />
+        )}
         {count && (
           <p className="mt-2 mb-0 text-sm text-[var(--b-text-secondary)]">
-            {t("grades.countPositive", {
-              positive: count.positive,
-              total: count.total,
-            })}
-            {english && ". " + count.reason}
+            {english
+              ? countedReports(count)
+              : t(
+                  count === 1
+                    ? "feedback.countedOne"
+                    : "feedback.countedMany",
+                  { count, reportsNeeded: 40 },
+                )}
+          </p>
+        )}
           </p>
         )}
         {summary.counts && sources.length > 0 && (

@@ -38,6 +38,7 @@ type Entry = {
   secondSource?: string;
   discontinued?: true;
   first?: string;
+  updates?: string[];
   counted: number;
   released: number;
   unknown?: number;
@@ -61,6 +62,17 @@ for (const row of records(readFileSync(input, "utf8"))) {
   const first = /^\d{4}-\d{2}-\d{2}$/.exec(
     read("first public date or upper bound"),
   )?.[0];
+  // Records under six full months need two updates at least two weeks apart.
+  const updates = [row["first update"], row["last update"]].filter(
+    (date): date is string => /^\d{4}-\d{2}-\d{2}$/.test(date ?? ""),
+  );
+  const [one, two] = updates;
+  const steady =
+    first &&
+    one &&
+    two &&
+    first < one &&
+    Date.parse(two) - Date.parse(one) >= 14 * 24 * 60 * 60 * 1000;
   const sourceText = read("source");
   const sources =
     !sourceText && status === "No public record" ? [] : sourceText.split(" | ");
@@ -72,6 +84,7 @@ for (const row of records(readFileSync(input, "utf8"))) {
     ...(source && { source }),
     ...(secondSource && { secondSource }),
     ...(first && { first }),
+    ...(updates.length === 2 && { updates }),
     counted: read("full months in window")
       ? whole("full months in window")
       : 12,
@@ -86,7 +99,7 @@ for (const row of records(readFileSync(input, "utf8"))) {
     ? "No longer available"
     : entry.unversioned
       ? "No dated releases"
-      : entry.counted < 6
+      : !entry.counted || (entry.counted < 6 && !steady)
         ? "New"
         : unknown
           ? "No public record"

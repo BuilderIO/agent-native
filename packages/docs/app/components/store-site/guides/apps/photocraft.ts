@@ -148,7 +148,7 @@ export const photocraft: AppGuide = {
       ". We haven’t reproduced them ourselves.",
     ],
     [
-      "We count months with a dated release over the past 12 full months, starting with the first full month the app was available. We wait for six full months before grading. ",
+      "We count months with a dated release over the past 12 full months, starting with the first full month the app was available. PhotoCraft has had only one so far, November 2026. An app with fewer than six also needs two public updates after its first release, at least two weeks apart. ",
       {
         text: "PhotoCraft releases",
         href: "https://github.com/storytold/photocraft/releases",

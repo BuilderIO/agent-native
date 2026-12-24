@@ -1270,6 +1270,8 @@ const messages = {
     barPositive: "正面",
     barMixed: "正面與負面混合",
     barNegative: "負面",
+    countedOne: "我們已計算一人的報告。評級需要 {{reportsNeeded}} 份報告。",
+    countedMany: "我們已計算 {{count}} 人的報告。評級需要 {{reportsNeeded}} 份報告。",
   },
   demoVideo: {
     visualPlanningAria: "Agent-Native 視覺化規劃示範",
@@ -4090,7 +4092,6 @@ const messages = {
     borderline: "臨界",
     roundOmitted: "略去一輪",
     rangeTo: "至",
-    countPositive: "{{positive}}/{{total}} 為正面回饋",
   },
   col: {
     overall: "整體",

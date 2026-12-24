@@ -1384,6 +1384,8 @@ const jaJP = {
     evidence: "レポートを読む",
     love: "ユーザーが評価する点",
     miss: "ユーザーが惜しむ点",
+    countedOne: "1人のレポートを確認しました。評価には{{reportsNeeded}}件のレポートが必要です。",
+    countedMany: "{{count}}人のレポートを確認しました。評価には{{reportsNeeded}}件のレポートが必要です。",
   },
   demoVideo: {
     visualPlanningAria: "Agent-Native ビジュアルプランニングのデモ",
@@ -4298,7 +4300,6 @@ const jaJP = {
     borderline: "境界上",
     roundOmitted: "1ラウンドを除く",
     rangeTo: "〜",
-    countPositive: "{{total}}件中{{positive}}件が肯定的",
   },
   col: {
     overall: "総合",

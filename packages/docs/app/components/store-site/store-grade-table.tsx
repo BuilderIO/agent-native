@@ -55,6 +55,7 @@ const statusTextKeys: Record<string, string> = {
   "No dated releases": "status.noDatedReleases",
   "No public record": "status.couldntCheck",
   "No longer available": "status.noLongerAvailable",
+
 };
 
 type GradePanels = ReturnType<typeof gradePanels>;
@@ -175,8 +176,6 @@ export function GradeTable({
     borderline: t("grades.borderline"),
     roundOmitted: t("grades.roundOmitted"),
     rangeJoiner: t("grades.rangeTo"),
-    countPositive: (positive, total) =>
-      t("grades.countPositive", { positive, total }),
     statusLabel: (status) =>
       statusTextKeys[status]
         ? t(statusTextKeys[status])
@@ -378,15 +377,8 @@ function Row({
             ? (item.standard ??
               (soFar && pending ? pendingText(pending, name) : undefined))
             : undefined;
-          // How many reports are positive and a borderline score’s range are
-          // under the table.
-          const text =
-            item.count && !item.reason && value == null
-              ? textCopy.notGraded
-              : gradeText(
-                  { ...item, count: undefined, range: undefined },
-                  textCopy,
-                );
+          // A borderline score’s range is under the table.
+          const text = gradeText({ ...item, range: undefined }, textCopy);
           const column = columnKeys[i] ?? "";
           const panel =
             panels?.find((entry) => entry.label === column) ??
