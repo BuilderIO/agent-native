@@ -8,17 +8,13 @@ type ModFrame = {
   height: number;
 };
 
-export type ModArtwork = ModFrame & {
-  listing?: { narrow: ModFrame; wide: ModFrame };
+export type ModComparisonDetail = ModFrame & {
   focus: {
     before?: [number, number];
     after: [number, number];
     width: number;
     height: number;
   };
-};
-
-export type ModComparisonDetail = ModArtwork & {
   key: keyof typeof enUS.store.modImages;
   workflow: string;
   before: string;
@@ -65,53 +61,6 @@ const details: Partial<
     screenshot: modPicture("hyperframes-linked-narration-after"),
   },
 };
-
-// A useful single capture can illustrate a card without qualifying for a separate page.
-const cardArt: Partial<Record<Mod["id"], Omit<ModArtwork, "screenshot">>> = {
-  "figcraft-classic-tools": {
-    width: 2880,
-    height: 1800,
-    focus: { after: [0, 38], width: 620, height: 257 },
-  },
-  "excalidraw-code-window": {
-    width: 2880,
-    height: 1800,
-    focus: { after: [1195, 500], width: 1685, height: 640 },
-  },
-  "super-productivity-focus3": {
-    width: 2880,
-    height: 1800,
-    focus: { after: [780, 0], width: 1840, height: 880 },
-  },
-  "squoosh-batch-compression": {
-    width: 1170,
-    height: 942,
-    focus: { after: [0, 0], width: 1170, height: 942 },
-    listing: {
-      narrow: {
-        screenshot: "/store-preview/mods/squoosh-batch-compression-narrow.webp",
-        width: 1170,
-        height: 1716,
-      },
-      wide: {
-        screenshot: "/store-preview/mods/squoosh-batch-compression-wide.webp",
-        width: 2484,
-        height: 1035,
-      },
-    },
-  },
-  "opencode-review": {
-    width: 960,
-    height: 600,
-    focus: { after: [0, 0], width: 960, height: 390 },
-  },
-};
-
-export function modArtwork(mod: Mod): ModArtwork | undefined {
-  const art = cardArt[mod.id];
-  const screenshot = modImage(mod);
-  return art && screenshot ? { ...art, screenshot } : details[mod.id];
-}
 
 type GuideId = keyof typeof enUS.store.modGuides;
 const discussions: Partial<Record<GuideId, string>> = {
@@ -204,6 +153,12 @@ const comparisons: Partial<
   },
   "openpencil-simulate-colorblindness": {
     step: "before",
+    width: 1280,
+    height: 800,
+    verifiedInApp: true,
+  },
+  "zed-test-screenshot": {
+    step: "after",
     width: 1280,
     height: 800,
     verifiedInApp: true,
@@ -304,12 +259,8 @@ export function modDetail(mod: Mod, copy = enUS.store) {
   };
 }
 
-export function hasModDetail(mod: Mod) {
-  return !!modDetail(mod);
-}
-
 export function hasPublicModPage(mod: Mod) {
-  return hasModDetail(mod) && !!publicHost(mod.app);
+  return !!publicHost(mod.app);
 }
 
 export function isModIndexable(mod: Mod) {

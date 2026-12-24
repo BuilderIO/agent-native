@@ -28,9 +28,19 @@ export function publicHost(id: string): HostApp | undefined {
   return [...storeApps, ...unlistedHosts].find((app) => app.id === id);
 }
 
-/** The terminal command for a mod that Desktop can't install. */
+/** Desktop doesn't build the native apps, so their source mods need the terminal. */
+export function needsTerminal(mod: { id: string; app: string }) {
+  return (
+    commandMods.includes(mod.id) &&
+    nativeApps.some((native) => native.id === mod.app)
+  );
+}
+
+/** The terminal command for a mod that an-mod can build. */
 export function installCommand(mod: { id: string; app: string }) {
-  return commandMods.includes(mod.id) && isReleased(mod.id)
+  return commandMods.includes(mod.id) &&
+    isReleased(mod.id) &&
+    isReleased(mod.app)
     ? `npx an-mod@latest ${mod.app} ${mod.id}`
     : undefined;
 }

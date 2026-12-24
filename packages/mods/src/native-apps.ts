@@ -15,4 +15,10 @@ export const nativeApps = [
     repo: "microsoft/vscode",
     base: "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
   },
+  {
+    id: "zed",
+    name: "Zed",
+    repo: "zed-industries/zed",
+    base: "3b41dc26161f439597e42a189131869c46775d8c",
+  },
 ];

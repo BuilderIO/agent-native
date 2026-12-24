@@ -136,7 +136,7 @@ const reports: Partial<Record<string, Report>> = {
         "mod",
         "verified",
         "In Photoshop, choose View > Quick Compare and drag the divider to see what changed since you opened the image. PhotoCraft’s History wipe mod lets you pick an earlier edit.",
-        "/apps/?tab=mods&mod=photocraft-history-wipe",
+        "/apps/mods/photocraft-history-wipe/",
         adobe +
           "get-started/learn-the-basics/compare-edits-with-quick-compare.html",
         "History wipe",

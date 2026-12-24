@@ -18,8 +18,9 @@ const SENSITIVE_KEY =
 
 // `id`, `ids`, `dashboardId`, `resource_ids`, `pageIdOrUrl`: fields that name
 // an item. An all-capitals name such as `PHPSESSID` is not one.
-const ID_KEY = /^ids?$|(?:Id|[a-z\d]ID|_id)s?$|IdOrUrl$/;
-// Names a saved secret's row, never its value.
+const ID_KEY = /^(?:id|ID)s?$|(?:Id|[a-z\d]ID|_(?:id|ID))s?$|IdOrUrl$/;
+// Names a saved secret's row, never its value. Only an action's own argument
+// does: a field of the same name inside a free-form body can hold anything.
 const SECRET_ROW_KEY = /^secretIds?$/;
 
 const REDACTED = "[redacted]";
@@ -193,8 +194,9 @@ function redact(
       }
       n += 1;
       const isItem = namesItems(k, v, limits);
+      const isSecretRow = depth === 0 && isItem && SECRET_ROW_KEY.test(k);
       out[k] =
-        SENSITIVE_KEY.test(k) && !(isItem && SECRET_ROW_KEY.test(k))
+        SENSITIVE_KEY.test(k) && !isSecretRow
           ? REDACTED
           : redact(v, depth + 1, isItem ? idLimits : limits);
     }

@@ -20,7 +20,7 @@ import {
   relatedApps,
 } from "./store-content";
 import { readStoreDestination, storeDestination } from "./store-destination";
-import { hostApp, installCommand } from "./store-mod-hosts";
+import { hostApp, installCommand, needsTerminal } from "./store-mod-hosts";
 import {
   featuredMods,
   illustratedMods,
@@ -223,9 +223,9 @@ it("ships every advertised screenshot and unique mod destination", () => {
 });
 
 it("keeps download selections routable and rejects retired offers", () => {
-  // oracle-change: Desktop can't install the mods that come with a command.
+  // oracle-change: Desktop can't install the mods that only come with a command.
   const retired = mods.filter(
-    (entry) => entry.app === "mailspring" || installCommand(entry),
+    (entry) => entry.app === "mailspring" || needsTerminal(entry),
   );
   for (const mod of retired) {
     expect(storeDestination({ type: "mod", id: mod.id })).toBeUndefined();

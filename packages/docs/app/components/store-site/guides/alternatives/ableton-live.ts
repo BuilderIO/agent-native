@@ -11,7 +11,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
       "Ableton Live is a music studio for Mac and Windows that doubles as a stage instrument. **Its famous trick is Session View**, a grid of loops you can fire off in any order without ever stopping the beat.",
     unique:
       "Ableton Live lets you write, perform and record in the same place. **Play with the grid until something clicks, then record the performance straight into a finished arrangement.**",
-    good: "Ableton Live lets you try new combinations of clips while the beat keeps going. Recording, instruments, effects and automation are all here, and **you buy it once instead of renting it**. You can use VST plug-ins too.",
+    good: "Ableton Live lets you try new combinations of clips while the beat keeps going. Recording, instruments, effects and automation are all here, and **you can buy it once instead of renting it**. You can use VST plug-ins too.",
     bad: "**Live Intro stops at 16 tracks.** Count the drums, backing vocals and other parts you want to mix separately before you buy it.",
     slides: [
       {

@@ -1518,16 +1518,16 @@ it("shows localized grade labels with the original first", async () => {
   const view = render(<GradeTable products={products} />, "fr-FR");
   await view.findByLabelText("Notes pour chaque application");
   const table = view.container.querySelector("table");
-  assert.isDefined(table);
-  expect(table!.textContent).toContain("Fonctionnalités");
-  expect(table!.textContent).toContain("Personnalisation");
-  expect(table!.textContent).not.toContain("Overall");
+  if (!table) throw new Error("grade table missing");
+  expect(table.textContent).toContain("Fonctionnalités");
+  expect(table.textContent).toContain("Personnalisation");
+  expect(table.textContent).not.toContain("Overall");
   // Sections that stay English-only must not be linked from translated pages.
   expect(view.container.innerHTML).not.toContain('href="#matrix"');
   expect(view.container.innerHTML).not.toContain('href="#performance"');
   expect(view.container.innerHTML).not.toContain('href="#development"');
   expect(view.container.innerHTML).not.toContain('href="#customization"');
-  const rows = table!.querySelectorAll("tbody tr");
+  const rows = table.querySelectorAll("tbody tr");
   expect(rows[0]?.textContent).toContain("Lightroom");
   expect(rows[0]?.textContent).not.toContain(products[1]?.name ?? "");
 });

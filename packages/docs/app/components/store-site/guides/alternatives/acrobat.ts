@@ -236,6 +236,7 @@ export const acrobatAlternatives: AlternativesGuide = {
         bad: [
           "**Reading a scan takes an extra plugin, and it does not run in the PDF Editor.** The scan reader its makers document belongs to Document Editor only and pulls text from a picture into a document. It does not add a searchable layer inside the PDF, so scanned PDFs stay made of pictures.",
           "**Signing is a picture, as far as its help shows.** You draw, type or upload a signature. We found no maker page about signing a PDF with a certificate or a trusted timestamp.",
+          "**A deleted page can be brought back.** We deleted a page from each of 23 PDFs, and every saved copy still held the complete original inside. Don’t delete a page in ONLYOFFICE to keep it secret.",
           "**Working on a PDF together takes more setup.** Files on your computer open without an account, but shared editing needs a cloud account or your own server.",
         ],
         questions: [

@@ -63,7 +63,16 @@ export const loomAlternatives: AlternativesGuide = {
     cap: {
       intro:
         "Cap is an open-source screen recorder for Mac, Windows and Linux, with a local editor and share links.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/guides/loom-alternatives/cap-editor.webp",
+          width: 1920,
+          height: 960,
+          alt: "Cap’s editor with a recording of a market’s web page, tools on the left, style settings on the right and a timeline below",
+          caption:
+            "A 51-second recording in Cap’s editor, made without signing in. The market is made up.",
+        },
+      ],
       review: {
         intro:
           "Cap records on your computer first. Studio Mode keeps the project local until you export a file or choose a shareable link. Instant Mode uploads as you record, so the link is ready when you stop. Cap’s code is open for anyone to read and change under licenses called AGPLv3 and MIT, and a copy you build yourself needs no paid license.",

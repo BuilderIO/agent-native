@@ -107,7 +107,8 @@
     "total": 23,
     "passed": {},
     "counts": {
-      "PdfCraft": "10 of 23 documents passed with PdfCraft. We give a letter only when at least 20 files have a clear result. Here 16 did. All 23 kept both page changes. In 10 the pages looked right, six failed, and for seven our AI readers couldn’t tell. Three were already PDFs, and we saved the other 20 as PDFs from their published presentations. All 23 were published by other people."
+      "PdfCraft": "10 of 23 documents passed with PdfCraft. We give a letter only when at least 20 files have a clear result. Here 16 did. All 23 kept both page changes. In 10 the pages looked right, six failed, and for seven our AI readers couldn’t tell. Three were already PDFs, and we saved the other 20 as PDFs from their published presentations. All 23 were published by other people.",
+      "ONLYOFFICE Document Editor": "In our test on the same 23 PDFs, ONLYOFFICE’s saved copies all kept both page changes. The remaining pages matched the originals in two other programs. We give no letter, because we looked only at the first page and the small page previews in ONLYOFFICE and didn’t open the copies in Acrobat. PdfCraft’s copies were compared in both."
     }
   },
   "tldraw": {

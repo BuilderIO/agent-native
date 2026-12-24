@@ -337,6 +337,17 @@ const messages = {
         alt: "咖啡點單畫面旁是更長的重音版本，標題和按鈕文字已放不下。",
         link: "談論如何跨語言檢查版式的設計團隊",
       },
+      "zed-test-screenshot": {
+        requires:
+          "僅適用於搭載 Apple 晶片的 Mac。需要 Apple 的 Command Line Tools、Rust、CMake、Node.js 22.18 或更新版本，以及 16 GB 可用空間。首次安裝可能需要 20 分鐘。登入資訊和 AI 金鑰會以未加密的形式儲存。以 Zed 原始碼建置，與 Zed 無關聯。",
+        task: "查看截圖測試發現了什麼",
+        workflow:
+          "在裝有 Playwright 並儲存了參考截圖的專案中，按一下測試旁的三角形。如果頁面有變化，圖片會出現在失敗的那一行下方。拖曳即可比較，也可以只顯示有變化的像素。修好頁面後重新執行測試，圖片就會消失。",
+        beforeAlt:
+          "Zed 中的測試檔案，失敗的那一行下方顯示一家燈具店的圖片。預期的一側有 Buy now 按鈕，實際的一側沒有。",
+        alt: "同一個測試，只顯示有變化的像素。缺少的 Buy now 按鈕以紅色輪廓突顯。",
+        clipNote: "影片已加速播放。",
+      },
       "ghostty-tag-agent": {
         requires:
           "僅適用於搭載 Apple 晶片的 Mac。需要 Xcode 26（含 Metal 工具鏈）、Zig 0.17.0、gettext、Node.js 22.18 或更新版本、3 GB 可用空間，以及已登入的 Claude Code 或 Codex。",
@@ -622,6 +633,7 @@ const messages = {
       "cadcraft-group-circles": "分組圓形",
       "filmcraft-copy-chapters": "複製章節",
       "filmcraft-zoom-clicks": "點選縮放",
+      "zed-test-screenshot": "測試下方的截圖",
       "ghostty-tag-agent": "標註代理程式",
       "soundcraft-select-alternates": "隔一個音符選擇一次",
       "soundcraft-strum-chords": "和弦掃弦",
@@ -731,6 +743,8 @@ const messages = {
         "將時間線標記預覽為 YouTube 章節並複製時間戳。",
       "filmcraft-zoom-clicks":
         "將錄制的點選轉換為影片片段上可編輯的縮放關鍵幀。",
+      "zed-test-screenshot":
+        "在 Playwright 測試下方直接查看未通過的截圖，拖曳即可比較。",
       "ghostty-tag-agent":
         "向 @claude 或 @codex 詢問終端機錯誤，還可以繼續要求修改建議的指令。",
       "soundcraft-select-alternates":
@@ -996,6 +1010,7 @@ const messages = {
       },
     },
     freeAlternative: "{{product}} 的免費開放原始碼替代方案",
+    terminalInstall: "從終端機安裝",
     getPaused: "我們正在修正 RAW 相片造成的當機問題，暫時無法取得。",
     excalidrawIntro:
       "在共用白板上繪製流程圖。加入 Tidy diagram 來對齊相連的圖形，或將試算表中的儲存格貼上為可編輯的表格。",

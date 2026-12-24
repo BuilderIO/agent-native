@@ -33,7 +33,7 @@ export const conductorAlternatives: AlternativesGuide = {
       intro:
         "Conductor turns coding with AI into something like running a small team. You give each job its own workspace, named after a city, and check in on them from a list down the side. When one looks right, you review the changes and merge without leaving the window.",
       good: [
-        "**You can run two versions of your app at once.** Conductor’s docs say each local workspace gets its own copy of the project and ten ports for running servers.",
+        "**You can run two versions of your app at once.** Conductor’s docs say each local workspace gets its own copy of the project and its own set of ports for running servers.",
         "**It tells you what’s left before you merge.** Failing tests, unanswered comments and your own to-dos are collected in one Checks tab.",
         "**You can close things without losing them.** Archive a finished workspace, and it can come back later with its chats.",
       ],

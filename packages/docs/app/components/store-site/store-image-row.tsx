@@ -64,8 +64,6 @@ export function ImageRow({
             </figcaption>
             <a
               href={src}
-              target="_blank"
-              rel="noreferrer"
               className="cursor-zoom-in"
               onClick={(event) => {
                 if (event.metaKey || event.ctrlKey || event.shiftKey) return;

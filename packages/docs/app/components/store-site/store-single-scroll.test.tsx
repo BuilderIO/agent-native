@@ -6,7 +6,6 @@ import { afterEach, expect, it, vi } from "vitest";
 
 import { AppDetail } from "./store-apps";
 import { apps } from "./store-content";
-import { isPromoMod } from "./store-mods";
 import { modsForApp } from "./store-mods-data";
 
 vi.mock("@agent-native/core/client/i18n", async (original) => ({
@@ -50,17 +49,19 @@ it("lists promo tile mods before compact rows and never repeats installs copy", 
     container.querySelectorAll("#mods [id^='mod-']"),
     (node) => node.id.slice(4),
   );
-  const promos = (id: string) =>
-    modsForApp("dbeaver").some((mod) => mod.id === id && isPromoMod(mod));
   expect(ordered.slice().sort()).toEqual(
     modsForApp("dbeaver")
       .map((mod) => mod.id)
       .sort(),
   );
-  const count = ordered.filter(promos).length;
-  expect(count).toBeGreaterThan(0);
-  expect(ordered.slice(0, count).every(promos)).toBe(true);
-  expect(ordered.slice(count)).toContain("dbeaver-assistant");
+  // oracle-change: an app leads with one pair of large cards, however many mods have a picture.
+  const cards = Array.from(
+    container.querySelectorAll("#mods [id^='mod-']:has(.store-poster)"),
+    (node) => node.id.slice(4),
+  );
+  expect(cards).toHaveLength(2);
+  expect(ordered.slice(0, 2)).toEqual(cards);
+  expect(ordered.length).toBeGreaterThan(2);
   expect(container.textContent).not.toMatch(/Installs .* first/);
 });
 

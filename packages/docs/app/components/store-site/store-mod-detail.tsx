@@ -4,20 +4,22 @@ import { Link } from "react-router";
 
 import { copyText } from "../website-redesign/ds/clipboard";
 import { apps } from "./store-content";
-import {
-  modDetail,
-  type ModArtwork,
-  type ModComparisonDetail,
-} from "./store-mod-details";
+import { modDetail, type ModComparisonDetail } from "./store-mod-details";
 import {
   exerciseSample,
   modExample,
   stepsSample,
   type ModExample,
 } from "./store-mod-examples";
-import { type HostApp, hostApp, installCommand } from "./store-mod-hosts";
+import { type HostApp, hostApp } from "./store-mod-hosts";
 import { useModCopy } from "./store-mods-copy";
-import { modIcon, modImage, modVideo, type Mod } from "./store-mods-data";
+import {
+  modIcon,
+  modImage,
+  modPoster,
+  modVideo,
+  type Mod,
+} from "./store-mods-data";
 import { StoreActions } from "./store-open";
 import { storeModPath } from "./store-pages";
 import { ClipCredit } from "./store-picture-credit";
@@ -25,12 +27,12 @@ import { useStorePath } from "./store-site-flag";
 import { AppIcon, StoreScreenshot } from "./store-tiles";
 import { StoreVideo } from "./store-video";
 
-export function ModCloseUp({
+function ModCloseUp({
   detail,
   before = false,
   src = detail.screenshot,
 }: {
-  detail: ModArtwork;
+  detail: ModComparisonDetail;
   before?: boolean;
   src?: string;
 }) {
@@ -72,7 +74,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
   const sample = stepsSample(mod.id);
   const detail = modDetail(mod);
   const app = hostApp(mod.app);
-  if (!detail || !app) return null;
+  if (!app) return null;
 
   const name = copy.name(mod.id);
   const listed = apps.some((entry) => entry.id === app.id);
@@ -85,14 +87,15 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
   const video = modVideo(mod);
 
   const intro =
+    detail &&
     "id" in detail &&
     (detail.intro
       ? t(`store.modGuides.${detail.id}.intro`, { defaultValue: detail.intro })
       : example?.intro);
-  const secondary = "id" in detail ? detail.secondary : undefined;
-  const singleFrame = "id" in detail && !detail.before && !secondary;
+  const secondary = detail && "id" in detail ? detail.secondary : undefined;
+  const singleFrame = detail && "id" in detail && !detail.before && !secondary;
   const frames =
-    "id" in detail && secondary
+    detail && "id" in detail && secondary
       ? ([
           {
             src: detail.screenshot,
@@ -108,16 +111,11 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
           },
         ] as const)
       : undefined;
-  const sister = "id" in detail ? detail.sister : undefined;
+  const sister = detail && "id" in detail ? detail.sister : undefined;
   const sibling = sister && apps.find((entry) => entry.id === sister.app);
   return (
     <article className="flex min-w-0 flex-col gap-6">
-      <header
-        className={
-          "flex flex-wrap justify-between gap-5 " +
-          (installCommand(mod) ? "items-start" : "items-center")
-        }
-      >
+      <header className="flex flex-wrap items-center justify-between gap-5">
         <div className="flex min-w-0 items-center gap-4">
           <img
             src={modIcon(mod)}
@@ -156,7 +154,8 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
       {intro && (
         <p className="m-0 max-w-3xl text-lg leading-relaxed">{intro}</p>
       )}
-      {video && !singleFrame && !video.alone && (
+      {!detail && <ModOverview mod={mod} name={name} />}
+      {detail && video && !singleFrame && !video.alone && (
         <div className="mx-auto w-full max-w-4xl rounded-xl">
           <StoreVideo
             clip={video}
@@ -172,7 +171,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
           )}
         </div>
       )}
-      {"id" in detail ? (
+      {!detail ? null : "id" in detail ? (
         <>
           {video?.alone && (
             <div className="mx-auto w-full max-w-4xl rounded-xl">
@@ -296,6 +295,40 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
       )}
       {example && <WorkedExample key={mod.id} value={example} />}
     </article>
+  );
+}
+
+/** The same start for a mod whose longer guide isn't written yet. */
+function ModOverview({ mod, name }: { mod: Mod; name: string }) {
+  const copy = useModCopy();
+  const image = modPoster(mod);
+  const video = modVideo(mod);
+  const credit = video?.src ?? image;
+  return (
+    <>
+      <p className="m-0 max-w-3xl text-lg leading-relaxed">
+        {copy.summary(mod.id)}
+      </p>
+      {image && "width" in mod && (
+        <div className="mx-auto w-full max-w-4xl rounded-xl">
+          {video ? (
+            <StoreVideo hero clip={video} poster={image} alt={name} />
+          ) : (
+            <a href={image} className="block cursor-zoom-in rounded-xl">
+              <StoreScreenshot
+                hero
+                src={image}
+                width={mod.width}
+                height={mod.height}
+                alt={name}
+                className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)]"
+              />
+            </a>
+          )}
+          {credit && <ClipCredit src={credit} className="mt-2" />}
+        </div>
+      )}
+    </>
   );
 }
 

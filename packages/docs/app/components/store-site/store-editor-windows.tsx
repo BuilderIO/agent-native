@@ -93,13 +93,7 @@ export function EditorWindows({
               )}
             </div>
           ) : (
-            <a
-              key={name}
-              href={depth === 0 ? picture.src : undefined}
-              target="_blank"
-              rel="noreferrer"
-              {...box}
-            >
+            <a key={name} href={depth === 0 ? picture.src : undefined} {...box}>
               {still}
             </a>
           );

@@ -385,6 +385,17 @@ const frFR = {
         alt: "Un écran de commande de café à côté d'une version plus longue avec accents dont le titre et le texte du bouton ne tiennent plus.",
         link: "Comment les équipes design vérifient les mises en page dans plusieurs langues",
       },
+      "zed-test-screenshot": {
+        requires:
+          "Uniquement pour les Mac avec puce Apple. Nécessite les Command Line Tools d’Apple, Rust, CMake, Node.js 22.18 ou version ultérieure et 16 Go d’espace libre. La première installation peut prendre 20 minutes. Les connexions et les clés d’IA sont enregistrées sans chiffrement. Compilé à partir du code source de Zed. Sans lien avec Zed.",
+        task: "Voir ce qu’un test de capture a détecté",
+        workflow:
+          "Dans un projet avec Playwright et des captures de référence enregistrées, cliquez sur le triangle à côté d’un test. Si la page a changé, l’image apparaît sous la ligne en échec. Faites glisser le séparateur pour comparer ou affichez seulement les pixels modifiés. Corrigez la page et relancez le test pour que l’image disparaisse.",
+        beforeAlt:
+          "Un fichier de test dans Zed avec l’image d’une boutique de lampes sous la ligne en échec. Le bouton Buy now est visible du côté attendu et manque du côté obtenu.",
+        alt: "Le même test avec seulement les pixels modifiés. La forme du bouton Buy now manquant ressort en rouge.",
+        clipNote: "La vidéo est accélérée.",
+      },
       "ghostty-tag-agent": {
         requires:
           "Uniquement pour les Mac avec puce Apple. Nécessite Xcode 26 avec la chaîne d’outils Metal, Zig 0.17.0, gettext, Node.js 22.18 ou version ultérieure, 3 Go d’espace libre, et Claude Code ou Codex avec une session ouverte.",
@@ -678,6 +689,7 @@ const frFR = {
       "cadcraft-group-circles": "Grouper les cercles",
       "filmcraft-copy-chapters": "Copier les chapitres",
       "filmcraft-zoom-clicks": "Zoom sur les clics",
+      "zed-test-screenshot": "Capture sous le test",
       "ghostty-tag-agent": "Interpeller son agent",
       "soundcraft-select-alternates": "Sélectionner une note sur deux",
       "soundcraft-strum-chords": "Gratter les accords",
@@ -802,6 +814,8 @@ const frFR = {
         "Affichez les marqueurs de la timeline sous forme de chapitres YouTube et copiez les horodatages.",
       "filmcraft-zoom-clicks":
         "Transformez les clics enregistrés en images clés de zoom modifiables sur un clip vidéo.",
+      "zed-test-screenshot":
+        "Voyez la capture en échec sous le test Playwright concerné et faites glisser pour comparer.",
       "ghostty-tag-agent":
         "Interrogez @claude ou @codex sur une erreur du terminal, puis demandez une autre commande si besoin.",
       "soundcraft-select-alternates":
@@ -1122,6 +1136,7 @@ const frFR = {
       },
     },
     freeAlternative: "Alternative gratuite et open source à {{product}}",
+    terminalInstall: "Installer depuis le terminal",
     getPaused:
       "Le téléchargement est suspendu le temps de corriger un plantage avec les photos RAW.",
     excalidrawIntro:
@@ -1433,11 +1448,11 @@ const frFR = {
     love: "Ce que les utilisateurs adorent",
     miss: "Ce que les utilisateurs regrettent",
     countedOne:
-      "Nous avons pris en compte le signalement d’une personne. Une note nécessite {{reportsNeeded}}.",
+      "Nous avons pris en compte l’avis d’une personne. Une note nécessite {{reportsNeeded}}.",
     countedMany:
-      "Nous avons pris en compte les signalements de {{count}} personnes. Une note nécessite {{reportsNeeded}}.",
-    reportsCount: "{{total}} signalements",
-    fewReports: "Une note requiert {{reportsNeeded}} signalements.",
+      "Nous avons pris en compte les avis de {{count}} personnes. Une note nécessite {{reportsNeeded}}.",
+    reportsCount: "{{total}} avis",
+    fewReports: "Une note requiert {{reportsNeeded}} avis.",
   },
   demoVideo: {
     visualPlanningAria: "Démo de planification visuelle Agent-Native",

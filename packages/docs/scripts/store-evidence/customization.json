@@ -329,11 +329,6 @@
     "note": "The code of both is public, so you can change it and build your own copy. LilyPond can also be extended with small scripts.",
     "url": "https://github.com/lilypond/lilypond/blob/v2.26.0/README.md"
   },
-  "Loom": {
-    "level": "extensions",
-    "note": "Connect Loom’s recording SDK to a button on your website so visitors can record without leaving the page.",
-    "url": "https://dev.loom.com/docs/record-sdk/sdk-standard"
-  },
   "Lucidchart": {
     "level": "extensions",
     "note": "Build an extension that adds a dropdown menu to Lucidchart and runs your own commands.",

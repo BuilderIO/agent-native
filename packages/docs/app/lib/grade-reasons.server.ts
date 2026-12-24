@@ -73,11 +73,6 @@ export const gradeReasons: Partial<
       },
     },
     "ONLYOFFICE Document Editor": {
-      Compatibility: {
-        sentence:
-          "We added ONLYOFFICE on December 24, 2026, and haven’t run our PDF tests in it yet.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We added ONLYOFFICE on December 24, 2026, and haven’t timed it yet.",

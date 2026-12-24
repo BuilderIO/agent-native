@@ -2,7 +2,7 @@ import { useT } from "@agent-native/core/client/i18n";
 
 import { Button } from "../website-redesign/ds/button";
 import { DesktopLinkDialog } from "./desktop-link";
-import { InstallCommand } from "./store-command";
+import { TerminalInstall } from "./store-command";
 import { isLinuxOnly, isPaused, isReleased } from "./store-content";
 import { storeDestination, type StoreTarget } from "./store-destination";
 import { modDetail } from "./store-mod-details";
@@ -28,21 +28,22 @@ export function StoreActions({
       ? mods.find((entry) => entry.id === target.id)
       : undefined;
   const command = listed && installCommand(listed);
-  if (command) {
-    const detail = modDetail(listed);
-    const requires = detail && "id" in detail ? detail.requires : undefined;
-    return (
-      <InstallCommand
-        command={command}
-        requires={
-          requires &&
-          t(`store.modGuides.${listed.id}.requires`, { defaultValue: requires })
-        }
-      />
-    );
-  }
+  const detail = command ? modDetail(listed) : undefined;
+  const requires = detail && "id" in detail ? detail.requires : undefined;
+  const terminal = command && (
+    <TerminalInstall
+      command={command}
+      beside={!!destination}
+      requires={
+        requires &&
+        t(`store.modGuides.${listed.id}.requires`, { defaultValue: requires })
+      }
+    />
+  );
   if (!destination)
-    return isPaused(listed?.app ?? target.id) ? (
+    return terminal ? (
+      terminal
+    ) : isPaused(listed?.app ?? target.id) ? (
       <p className="m-0 max-w-[36ch] text-sm text-[var(--b-text-secondary)]">
         {t("store.getPaused")}
       </p>
@@ -54,18 +55,22 @@ export function StoreActions({
     </span>
   );
   const row = "flex max-w-full flex-wrap items-center gap-x-5 gap-y-3";
+  const beside = "flex max-w-full items-center gap-1";
   if (mobile)
     return (
       <div className={row}>
-        <DesktopLinkDialog
-          key={destination.hash}
-          hash={destination.hash}
-          label={
-            mod
-              ? t("store.modDetail.get")
-              : t("downloadPage.getApp", { app: app.name })
-          }
-        />
+        <div className={beside}>
+          <DesktopLinkDialog
+            key={destination.hash}
+            hash={destination.hash}
+            label={
+              mod
+                ? t("store.modDetail.get")
+                : t("downloadPage.getApp", { app: app.name })
+            }
+          />
+          {terminal}
+        </div>
         {note}
       </div>
     );
@@ -82,13 +87,16 @@ export function StoreActions({
     </a>
   );
   const primary = mod ? (
-    <Button
-      variant="cta"
-      href={download}
-      className="max-w-full whitespace-normal! text-center"
-    >
-      {t("store.modDetail.get")}
-    </Button>
+    <div className={beside}>
+      <Button
+        variant="cta"
+        href={download}
+        className="max-w-full whitespace-normal! text-center"
+      >
+        {t("store.modDetail.get")}
+      </Button>
+      {terminal}
+    </div>
   ) : (
     <StoreSetup
       key={destination.hash}

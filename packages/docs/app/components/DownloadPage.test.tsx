@@ -193,7 +193,7 @@ describe("DownloadPage", () => {
       "mod/excalidraw-agent-mentions",
       "Open Agent mentions",
       "mod/excalidraw-agent-mentions",
-      "/apps/?tab=mods&mod=excalidraw-agent-mentions",
+      "/apps/mods/excalidraw-agent-mentions/",
     ],
     [
       "mod/ghostty-toggle-tabs",
