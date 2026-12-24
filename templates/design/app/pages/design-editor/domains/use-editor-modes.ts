@@ -3,7 +3,7 @@ import {
   useActionQuery,
 } from "@agent-native/core/client/hooks";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
-import { hasTimedOutBuild } from "@shared/build-status";
+import { hasTimedOutBuild, isBuildSettled } from "@shared/build-status";
 import { getFrameGroupBounds } from "@shared/canvas-math";
 import { type CodeLayerNode } from "@shared/code-layer";
 import {
@@ -795,9 +795,11 @@ export function useEditorModes({
     seenBatchId.current = designBuild.batchId;
     // A short build can start and finish between two polls, and its rows turn
     // "sent" only after the run is marked done, so wait for the batch to settle.
-    const unsettled =
-      designBuild.running ||
-      designBuild.changes?.some((row) => row.status === "unconfirmed");
+    const unsettled = !isBuildSettled(
+      designBuild.running,
+      designBuild.outcome,
+      designBuild.changes ?? [],
+    );
     const newBatch =
       previousBatchId !== undefined && designBuild.batchId !== previousBatchId;
     if (unsettled || newBatch) pendingBatch.current = designBuild.batchId;
@@ -811,7 +813,7 @@ export function useEditorModes({
         title: t("fusionApp.banner.buildFailed"),
       });
     }
-    if (hasTimedOutBuild(designBuild.changes ?? [])) {
+    if (hasTimedOutBuild(designBuild.outcome, designBuild.changes ?? [])) {
       toast.add({
         id: "build-timed-out",
         type: "error",
@@ -838,6 +840,7 @@ export function useEditorModes({
     designBuild.running,
     designBuild.batchId,
     designBuild.changes,
+    designBuild.outcome,
     capturedFrames,
     t,
   ]);

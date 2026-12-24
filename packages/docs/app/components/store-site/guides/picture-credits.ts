@@ -611,11 +611,36 @@ credits.set("/store-preview/apps/filmcraft-clip.mp4", {
   suffix: ", by the FilmCraft contributors, MIT or Apache-2.0.",
 });
 credits.set("/store-preview/apps/figcraft-clip.mp4", {
-  prefix: "Sample design: Ridgeline app, an example file from ",
-  maker: "FigCraft",
-  href: "https://github.com/storytold/figcraft",
-  suffix:
-    ". Copyright (c) 2026 ArtCraft Team and the FigCraft contributors, MIT License.",
+  prefix: "Photos: ",
+  maker: "saguaro at sunset",
+  href: "https://www.loc.gov/item/2018703803/",
+  suffix: "",
+  more: [
+    { prefix: ", ", ...heceta },
+    { prefix: ", ", ...flowers },
+    {
+      prefix: " and ",
+      maker: "Houston at night",
+      href: "https://www.loc.gov/item/2011630476/",
+      suffix:
+        highsmith +
+        ". All cropped. The clip shows our own build of FigCraft with mods in it, not an untouched download.",
+    },
+  ],
+});
+credits.set("/store-preview/apps/hyperframes-clip.mp4", {
+  prefix: "Footage: ",
+  maker: "Aerial imagery of fjords and rivers in Arctic Norway",
+  href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+  suffix: " by anotherview, ",
+  more: [
+    {
+      prefix: "",
+      maker: "CC BY 3.0",
+      href: "https://creativecommons.org/licenses/by/3.0/",
+      suffix: ". Shortened, darkened, with titles and a chart added by us.",
+    },
+  ],
 });
 credits.set("/store-preview/apps/photocraft-clip.mp4", {
   prefix:
@@ -668,6 +693,11 @@ credits.set("/store-preview/mods/photocraft-check-fringes.mp4", {
   href: "https://www.loc.gov/item/2011630340/",
   suffix:
     ", Prints and Photographs Division. Cropped. Shown slightly faster than recorded.",
+});
+credits.set("/store-preview/mods/vscode-agent-workbench.mp4", {
+  prefix: "",
+  maker:
+    "Agent Workbench in VS Code’s Agents window. The project is made up, and the conversation was prepared for this clip.",
 });
 credits.set("/store-preview/mods/vectorcraft-compare-gaps.mp4", {
   prefix: "",

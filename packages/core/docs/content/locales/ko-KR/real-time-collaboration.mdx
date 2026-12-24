@@ -7,7 +7,7 @@ description: "AI 에이전트가 최고 수준의 피어인 다중 사용자 공
 
 문서를 열고 동료의 커서가 단락으로 스크롤되는 것을 상상해 보세요.
 그런 다음 위치를 잃지 않고 수술적으로 텍스트를 다시 작성합니다. 그
-동료는 팀원일 수 있습니다. 대리인일 수도 있습니다. 프레임워크에서
+동료는 팀원일 수 있습니다. 에이전트일 수도 있습니다. 프레임워크에서
 관점은 동일합니다. 둘 다 병합하는 Yjs 작업을 생성합니다
 공유 문서에 충돌이 발생하지 않습니다. 이것이 바로
 에이전트 기반 협업 모델
@@ -17,11 +17,11 @@ description: "AI 에이전트가 최고 수준의 피어인 다중 사용자 공
 에이전트와 함께 편집하는 것은 협업 편집기에서 작업하는 것과 같습니다.
 즉각적이고 지치지 않는 동료:
 
-상담원이나 다른 사용자가 SQL에 쓸 때 새로 고치기 위해 UI만 필요한 경우에는 이 중 어떤 것도 필요하지 않습니다. [`useDbSync`](/docs/client-data#usedbsync)를 사용하세요. 이 페이지는 단일 서식 있는 텍스트 문서의 문자 수준 공동 편집을 위한 것입니다(공유 커서, 충돌 없는 병합). 둘 다 동일한 `/_agent-native/poll` 채널을 타고 있습니다.
+에이전트나 다른 사용자가 SQL에 쓸 때 새로 고치기 위해 UI만 필요한 경우에는 이 중 어떤 것도 필요하지 않습니다. [`useDbSync`](/docs/client-data#usedbsync)를 사용하세요. 이 페이지는 단일 서식 있는 텍스트 문서의 문자 수준 공동 편집을 위한 것입니다(공유 커서, 충돌 없는 병합). 둘 다 동일한 `/_agent-native/poll` 채널을 타고 있습니다.
 
 이것은 **Yjs**(충돌 없는 병합을 위한 CRDT), **TipTap**(서식 있는 텍스트 편집기) 및 **폴링 기반 동기화**(서버리스 및 엣지를 포함한 모든 배포 환경에서 작동)의 세 가지 검증된 기술을 기반으로 구축되었습니다.
 
-- **CRDT 병합** — 사람과 상담원의 동시 편집 내용이 병합되지 않음
+- **CRDT 병합** — 사람과 에이전트의 동시 편집 내용이 병합되지 않음
   충돌. 한 단락을 입력합니다. 에이전트가 다른 에이전트를 다시 작성합니다. 둘 다
   깨끗하게 착륙하세요.
 - **현재 상태** — `PresenceBar`는 현재 문서에 누가 있는지 보여줍니다.
@@ -141,7 +141,7 @@ actions 에이전트는 진행 중인 Yjs에 푸시하지 않습니다. 대신 �
 
 네트워크 오류는 최대 15초로 제한되는 지터가 있는 지수 백오프를 사용합니다.
 
-<Diagram id="doc-block-1jdtfow" title={"두 개의 편집 경로, 하나의 병합"} summary={"인간의 키 입력 흐름은 Y.Doc → 서버 → SSE입니다. 상담원 편집은 SQL을 거칩니다. 작업 범프가 업데이트되고 리드 클라이언트가 조정된 다음 변경 사항이 Yjs에 다시 들어갑니다."}>
+<Diagram id="doc-block-1jdtfow" title={"두 개의 편집 경로, 하나의 병합"} summary={"인간의 키 입력 흐름은 Y.Doc → 서버 → SSE입니다. 에이전트 편집은 SQL을 거칩니다. 작업 범프가 업데이트되고 리드 클라이언트가 조정된 다음 변경 사항이 Yjs에 다시 들어갑니다."}>
 
 ```html
 <div class="diagram-collab">
@@ -322,8 +322,8 @@ useEffect(() => {
 - 업데이트 및 삭제는 `update-comment` / `delete-comment` actions를 통해 실행됩니다. 생성 및 나열은 `add-comment` / `list-comments` actions를 통해 실행됩니다. 사용자 정의 템플릿은 핵심 `POST /_agent-native/collab/:docId/search-replace` 경로에 대해 자체적으로 동등한 엔드포인트를 구현합니다.
 - 스레드 보기 및 답글 UI가 있는 댓글 사이드바
 - 스레드 해결/해결 취소
-- **AI로 보내기** 버튼 — `sendToAgentChat()`를 통해 상담원 채팅에 댓글 스레드 컨텍스트를 보냅니다.
-- actions 요원: `list-comments`, `add-comment`
+- **AI로 보내기** 버튼 — `sendToAgentChat()`를 통해 에이전트 채팅에 댓글 스레드 컨텍스트를 보냅니다.
+- 에이전트 actions: `list-comments`, `add-comment`
 - Notion 댓글 동기화: 양방향 풀/푸시를 위한 `sync-notion-comments` 작업
 
 ## 콜라보 경로 {#collab-routes}
@@ -341,7 +341,7 @@ useEffect(() => {
 
 ## 에이전트 편집 작업 {#edit-document}
 
-컨텐츠 템플릿의 `edit-document` 작업은 상담원이 공동 작업 모드에서 문서를 변경하는 기본 방법입니다.
+컨텐츠 템플릿의 `edit-document` 작업은 에이전트가 공동 작업 모드에서 문서를 변경하는 기본 방법입니다.
 
 ```bash
 # 단일 편집
@@ -419,7 +419,7 @@ import {
 | `isLoading`    | 초기 서버 상태가 아직 로드 중입니다.                     |
 | `isSynced`     | 후크가 서버 상태를 따라잡았습니다.                       |
 | `activeUsers`  | 인식의 인간 협력자.                                      |
-| `agentActive`  | 현재 상담원이 편집 중입니다.                             |
+| `agentActive`  | 현재 에이전트가 편집 중입니다.                           |
 | `agentPresent` | 에이전트가 이 문서에 대한 인식 항목을 가지고 있습니다.   |
 
 ### 빠른 인식 {#fast-awareness}
@@ -901,9 +901,9 @@ undoManager.redo(); // Shift+Cmd+Z
 
 - `activeUsers` — 모든 피어에 대한 `CollabUser` 배열(이름, 이메일, 색상)
   현재 문서에 있습니다(Awareness에서 출처).
-- `agentActive` — 상담원이 편집한 후 잠시 동안 `true`(
+- `agentActive` — 에이전트가 편집한 후 잠시 동안 `true`(
   일시적인 시각적 표시기).
-- `agentPresent` — 상담원이 활성 인식 항목을 갖고 있는 동안 `true`
+- `agentPresent` — 에이전트가 활성 인식 항목을 갖고 있는 동안 `true`
   (지속적인 존재 하트비트).
 
 다음에서 `emailToColor(email)` 및 `emailToName(email)` 사용

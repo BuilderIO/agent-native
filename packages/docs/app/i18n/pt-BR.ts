@@ -184,6 +184,18 @@ const ptBR = {
     univerLimit:
       "Esta versão do Univer não importa nem exporta arquivos do Excel.",
     modGuides: {
+      "actual-budget-check-balances": {
+        task: "Confira uma exportação do YNAB antes de importar",
+        workflow:
+          "Escolha Import my budget → nYNAB → Check balances without importing e selecione a exportação JSON do seu plano. As contas cujo saldo informado difere das transações aparecem primeiro, marcadas como Different. Os totais incluem transações futuras, então uma diferença pode vir da data da exportação. Nada é importado até você voltar e escolher o arquivo de novo.",
+        alt: "A janela Check balances mostra três contas. Everyday Card está marcada como Different e as outras duas como Matches.",
+      },
+      "actual-budget-find-repeats": {
+        task: "Encontre pagamentos que talvez tenham sido lançados duas vezes",
+        workflow:
+          "Abra uma conta, limpe a busca e os filtros e escolha Find possible duplicates no menu da conta. Pagamentos ou depósitos com o mesmo favorecido, data e valor aparecem um abaixo do outro. Leia as notas antes de excluir algo, porque dois lançamentos idênticos podem ser reais. Repita a verificação depois de uma alteração.",
+        alt: "Everyday Card filtrada para mostrar três pares de pagamentos iguais a um cinema, um posto de combustível e um mercado.",
+      },
       "figcraft-swatch-pinning": {
         task: "Deixe as cores da sua marca a um clique",
         workflow:
@@ -370,13 +382,14 @@ const ptBR = {
       },
       "ghostty-tag-agent": {
         requires:
-          "Somente para Mac com chip da Apple. Requer Xcode 26, Zig 0.17.0, gettext, Node.js 22.18 ou mais recente e Claude Code ou Codex com login feito.",
+          "Somente para Mac com chip da Apple. Requer Xcode 26 com a toolchain do Metal, Zig 0.17.0, gettext, Node.js 22.18 ou mais recente, 3 GB livres e Claude Code ou Codex com login feito.",
         task: "Mudar um comando sugerido",
         workflow:
           "Na linha de comando vazia, digite @claude ou @codex e pergunte sobre o erro. O agente explica o que aconteceu e deixa um comando na linha. Pressione Command-R para pedir uma mudança. Nada é executado até você pressionar Return.",
         beforeAlt:
           "O terminal mostra que a porta 3000 está reservada. O Claude colocou PORT=3001 npm run dev na linha de comando, com uma breve explicação abaixo.",
         alt: "Depois de um pedido de mudança, PORT=3002 npm run dev foi executado e o servidor está pronto na porta 3002.",
+        clipNote: "A digitação e a espera estão aceleradas.",
       },
       "ghostty-toggle-tabs": {
         task: "Volte para a última guia ativa do terminal",
@@ -425,7 +438,7 @@ const ptBR = {
         intro:
           "Deixe o chat ao lado do código e veja as sessões dos agentes em uma janela própria. O visual foi feito para temas escuros. Em temas claros e de alto contraste, aparece o visual padrão do VS Code.",
         requires:
-          "Somente para Mac. Requer Xcode Command Line Tools, Node.js 22.18 ou mais recente, Git e 12 GB livres. A primeira instalação leva cerca de 5 minutos. Para usar o chat, você precisa do seu próprio agente, e a maioria exige login.",
+          "Somente para Mac. Requer Xcode Command Line Tools, Node.js 22.18 ou mais recente, Git e 12 GB livres. Para usar o chat, você precisa do seu próprio agente, e a maioria exige login. Antes de usar Start Over ou editar uma mensagem anterior, faça commit do seu trabalho: o VS Code pode desfazer as alterações do agente nos arquivos, junto com tudo o que você mudou neles depois. Para atualizar, feche o My Code, execute npx an-mod@latest remove vscode-agent-workbench --repo vscode e depois execute o comando de instalação de novo.",
         task: "Perguntar sobre o código que você está lendo",
         workflow:
           "Pressione Command-I para abrir o chat. Selecione um trecho de código e pressione Command-L para anexá-lo. Pressione Command-E para alternar entre o editor e a janela Agents. O projeto mostrado é fictício.",
@@ -622,6 +635,8 @@ const ptBR = {
       "excalidraw-run-diagram": "Executar diagrama",
       "drawdb-copy-join": "Copiar JOIN",
       "drawdb-find-unindexed-keys": "Encontrar chaves sem índice",
+      "actual-budget-check-balances": "Conferir saldos",
+      "actual-budget-find-repeats": "Encontrar possíveis duplicatas",
       "stackedit-paste-table": "Colar tabela",
       "stackedit-check-anchors": "Verificar âncoras",
       "mermaid-rename-node": "Prévia da alteração",
@@ -705,6 +720,10 @@ const ptBR = {
       "drawdb-copy-join": "Copie o JOIN SQL mais curto entre duas tabelas.",
       "drawdb-find-unindexed-keys":
         "Encontre chaves estrangeiras sem um índice correspondente.",
+      "actual-budget-check-balances":
+        "Compare os saldos de um arquivo do YNAB com as transações antes de importar.",
+      "actual-budget-find-repeats":
+        "Veja transações com a mesma conta, favorecido, data e valor.",
       "stackedit-paste-table":
         "Cole um intervalo de células no editor para criar uma tabela Markdown.",
       "stackedit-check-anchors":
@@ -1090,6 +1109,8 @@ const ptBR = {
       },
     },
     freeAlternative: "Alternativa gratuita e de código aberto ao {{product}}",
+    getPaused:
+      "O download está pausado enquanto corrigimos uma falha com fotos RAW.",
     excalidrawIntro:
       "Esboce um fluxograma em um quadro branco compartilhado. Adicione o Tidy diagram para alinhar as formas conectadas ou cole células de uma planilha como uma tabela editável.",
     otherAlternatives: "Outras alternativas ao {{product}}",
@@ -1217,7 +1238,7 @@ const ptBR = {
       photocraft: "Edite fotos, máscaras e camadas PSD.",
       vectorcraft: "Desenhe vetores e ajuste caminhos.",
       filmcraft: "Edite vídeos, cores e áudio.",
-      lightcraft: "Revele fotos RAW e ajuste luz e cor.",
+      lightcraft: "Edite fotos e ajuste luz e cor.",
       pdfcraft: "Leia, organize e proteja PDFs.",
       effectcraft: "Crie animações e efeitos visuais.",
       designcraft: "Diagrame páginas para impressão.",
@@ -1244,6 +1265,7 @@ const ptBR = {
       mermaid: "Transforme texto em fluxogramas e diagramas de sequência.",
       squoosh: "Comprima imagens e compare a qualidade.",
       jsoncrack: "Explore JSON como um grafo interativo.",
+      "actual-budget": "Planeje seu orçamento mensal no seu computador.",
       stackedit: "Escreva Markdown com prévia ao vivo.",
       svgedit: "Desenhe ícones e edite SVG.",
       jspaint: "Pinte com pincéis clássicos de pixels.",

@@ -18,7 +18,7 @@ import { highlightsFor } from "./guides/highlights";
 import { inlineMarkdown, studyMarkdown } from "./guides/markdown";
 import { GuideStudies, InlineText } from "./guides/studies";
 import type { Inline } from "./guides/types";
-import { appClip } from "./store-app-clips";
+import { appClip, openingWindow } from "./store-app-clips";
 import { feedbackFor } from "./store-community-data";
 import { questionsFor } from "./store-comparison-questions";
 import { prices } from "./store-comparison-sources";
@@ -75,7 +75,11 @@ it.each(reviews)(
       listed && isReleased(review.id),
     );
     // oracle-change: A review can bring its own matched pair of windows.
-    const pair = review.pairs?.windows ?? [review.window, original.window];
+    // oracle-change: A review without a window can open with its app's clip instead.
+    const pair = review.pairs?.windows ?? [
+      openingWindow(review),
+      original.window,
+    ];
     // oracle-change: The other app's window never stands alone, because one picture has no name under it.
     // oracle-change: An app's loop starts on its own first frame, in the place of its window.
     // oracle-change: Every review with a window plays its app's loop there.
@@ -263,8 +267,8 @@ it.each(reviews)(
     expect(html).toContain("creativecommons.org/licenses/by/4.0/");
     const photo = review.id === "photocraft";
     for (const output of [html, md])
-      // oracle-change: Without a file grade, Overall is “so far”, or held when the count would move it too far.
-      expect(output?.includes("Scores marked “so far”")).toBe(true);
+      // oracle-change: Without a file grade, Overall can still change, or it’s held when the count would move it too far.
+      expect(output).toContain("score can still change");
     // oracle-change: The teaser leads into paired workspaces, then one expandable speed chart before the verdict.
     expect(html).toContain(
       photo ? "photoshop-brush.webp" : "riviera-photoshop.webp",
@@ -272,12 +276,17 @@ it.each(reviews)(
     // The review and the alternatives page read the same grade.
     const { score: overall, values } = guideScore(report.score);
     // oracle-change: Performance no longer counts toward Overall, so the other weights grow in proportion.
-    // oracle-change: Both apps are new and have no file grade, so only Features is left.
+    // oracle-change: Both apps are new and have no file grade, so only Features counts.
     expect(overall?.toFixed(1)).toBe(photo ? "72.2" : "38.9");
     // oracle-change: No photo editor has a speed grade, so neither review shows a time.
     expect(values[2]).toBeNull();
     expect(md).not.toContain("- Performance · ");
-    expect(html.includes("New: first released October 2026")).toBe(photo);
+    // oracle-change: The page gives the full release date and says how short the record is.
+    expect(
+      html.includes(
+        "First released on October 2, 2026. It had a public update in its only full month so far. This grade counts toward Overall after six full months.",
+      ),
+    ).toBe(photo);
     expect(timed).toBe(false);
     expect(html + md).not.toMatch(
       /(id|value)="performance"|href="#performance"|340 MB|four tenths|three times as long|Launch to Open dialog|Duplicate a layer|Save a layered PSD|Write PNG after Save/,

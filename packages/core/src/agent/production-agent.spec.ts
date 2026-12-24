@@ -19209,6 +19209,11 @@ describe("runAgentLoop", () => {
           "Error running get-meeting: No such meeting (errorCode: not_found)",
       }),
     );
+    expect(streamCalls).toBe(2);
+    expect(events.filter((event) => event.type === "text")).toContainEqual({
+      type: "text",
+      text: "done",
+    });
   });
 
   it("omits fail()'s stand-in code, which tells the model nothing", async () => {

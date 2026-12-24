@@ -141,6 +141,18 @@ const messages = {
     },
     univerLimit: "此版本的 Univer 無法匯入或匯出 Excel 檔案。",
     modGuides: {
+      "actual-budget-check-balances": {
+        task: "匯入前檢查 YNAB 匯出檔案",
+        workflow:
+          "選擇 Import my budget → nYNAB → Check balances without importing，然後選取預算計畫的 JSON 匯出檔案。記錄餘額與交易總額不一致的帳戶會排在最前面，並標為 Different。總額包含未來日期的交易，因此差異可能與匯出日期有關。返回並重新選擇檔案之前，不會匯入任何內容。",
+        alt: "Check balances 視窗列出三個帳戶，Everyday Card 標為 Different，另外兩個標為 Matches。",
+      },
+      "actual-budget-find-repeats": {
+        task: "找出可能重複輸入的付款",
+        workflow:
+          "開啟一個帳戶，清除搜尋和篩選條件，然後在帳戶選單中選擇 Find possible duplicates。收款人、日期和金額都相同的付款或存款會上下相鄰顯示。兩筆相同的交易可能都是真實的，刪除前先查看備註。修改交易後，重新檢查。",
+        alt: "Everyday Card 篩選出付給電影院、加油站和食品店的三組相同付款。",
+      },
       "figcraft-swatch-pinning": {
         task: "讓品牌色一點就能套用",
         workflow:
@@ -327,13 +339,14 @@ const messages = {
       },
       "ghostty-tag-agent": {
         requires:
-          "僅適用於搭載 Apple 晶片的 Mac。需要 Xcode 26、Zig 0.17.0、gettext、Node.js 22.18 或更新版本，以及已登入的 Claude Code 或 Codex。",
+          "僅適用於搭載 Apple 晶片的 Mac。需要 Xcode 26（含 Metal 工具鏈）、Zig 0.17.0、gettext、Node.js 22.18 或更新版本、3 GB 可用空間，以及已登入的 Claude Code 或 Codex。",
         task: "修改建議的指令",
         workflow:
           "在空白命令列輸入 @claude 或 @codex，詢問錯誤原因。代理程式會解釋錯誤，並在提示字元後填入一個指令。按下 Command-R 即可要求修改。在你按下 Return 鍵之前，不會執行任何指令。",
         beforeAlt:
           "終端機顯示連接埠 3000 已被保留。Claude 在提示字元後填入 PORT=3001 npm run dev，下方有簡短說明。",
         alt: "提出修改後，PORT=3002 npm run dev 已執行，伺服器已在連接埠 3002 上就緒。",
+        clipNote: "輸入和等待過程已加速。",
       },
       "ghostty-toggle-tabs": {
         task: "跳回上一個活動終端分頁",
@@ -379,7 +392,7 @@ const messages = {
         intro:
           "在程式碼旁聊天，並在獨立視窗中瀏覽代理程式的工作階段。這套外觀專為深色主題設計。使用淺色或高對比主題時，會顯示 VS Code 的標準外觀。",
         requires:
-          "僅支援 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更新版本、Git 和 12 GB 可用空間。首次安裝約需 5 分鐘。聊天需要使用你自己的代理程式，其中大多數需要登入。",
+          "僅支援 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更新版本、Git 和 12 GB 可用空間。聊天需要使用你自己的代理程式，其中大多數需要登入。使用 Start Over 或編輯先前的訊息前，請先用 Git 提交你的工作：VS Code 可能會復原代理程式對檔案的變更，你之後在這些檔案中所做的變更也會一併遺失。若要更新，請結束 My Code，執行 npx an-mod@latest remove vscode-agent-workbench --repo vscode，然後再次執行安裝命令。",
         task: "詢問正在閱讀的程式碼",
         workflow:
           "按 Command-I 開啟聊天。選取程式碼後按 Command-L，即可附加到聊天中。按 Command-E 可在編輯器和 Agents 視窗之間切換。畫面中的專案是虛構的。",
@@ -571,6 +584,8 @@ const messages = {
       "excalidraw-run-diagram": "播放圖表",
       "drawdb-copy-join": "複製 JOIN",
       "drawdb-find-unindexed-keys": "查找未建索引的鍵",
+      "actual-budget-check-balances": "核對餘額",
+      "actual-budget-find-repeats": "尋找可能重複的交易",
       "stackedit-paste-table": "貼上表格",
       "stackedit-check-anchors": "檢查錨點",
       "mermaid-rename-node": "預覽重命名",
@@ -652,6 +667,10 @@ const messages = {
         "適用於已安裝 Mailspring 的使用者。專心查看與他人的往來郵件，將電子報留在獨立的檢視畫面中稍後閱讀。",
       "drawdb-copy-join": "複製兩個表之間最短的 SQL JOIN。",
       "drawdb-find-unindexed-keys": "查找沒有匹配索引的外鍵。",
+      "actual-budget-check-balances":
+        "匯入前，將 YNAB 檔案中的餘額與交易總額進行比較。",
+      "actual-budget-find-repeats":
+        "列出帳戶、收款人、日期和金額都相同的交易。",
       "stackedit-paste-table":
         "將電子錶格中的單元格區域貼上到編輯器中，生成 Markdown 表格。",
       "stackedit-check-anchors":
@@ -977,6 +996,7 @@ const messages = {
       },
     },
     freeAlternative: "{{product}} 的免費開放原始碼替代方案",
+    getPaused: "我們正在修正 RAW 相片造成的當機問題，暫時無法取得。",
     excalidrawIntro:
       "在共用白板上繪製流程圖。加入 Tidy diagram 來對齊相連的圖形，或將試算表中的儲存格貼上為可編輯的表格。",
     otherAlternatives: "{{product}} 的其他替代方案",
@@ -1098,7 +1118,7 @@ const messages = {
       photocraft: "編輯相片、遮色片和 PSD 圖層。",
       vectorcraft: "繪製向量圖並調整路徑。",
       filmcraft: "剪輯影片並調整顏色和聲音。",
-      lightcraft: "處理 RAW 相片並調整光線和色彩。",
+      lightcraft: "處理相片並調整光線和色彩。",
       pdfcraft: "閱讀、整理和保護 PDF。",
       effectcraft: "製作動態圖形和視覺特效。",
       designcraft: "為印刷出版排版。",
@@ -1123,6 +1143,7 @@ const messages = {
       mermaid: "將文字轉換成流程圖和循序圖。",
       squoosh: "壓縮圖片並比較畫質。",
       jsoncrack: "以互動圖形式檢視 JSON。",
+      "actual-budget": "規劃每月預算，資料只留在你的電腦上。",
       stackedit: "撰寫 Markdown 並即時預覽。",
       svgedit: "繪製圖示並編輯 SVG。",
       jspaint: "用經典像素筆刷繪圖。",

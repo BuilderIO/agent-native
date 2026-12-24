@@ -65,11 +65,6 @@ export const lightroom: OriginalGuide = {
     "Adobe’s US annual plan costs **$11.99 a month** and includes Lightroom, Lightroom Classic and 1 TB of online storage. The phone app is free to download, with paid upgrades. Prices checked in December 2026.",
   choices: [
     [
-      "darktable",
-      "https://www.darktable.org/",
-      "for a long-established free RAW editor with deep controls",
-    ],
-    [
       "RawTherapee",
       "https://www.rawtherapee.com/",
       "for getting the most from single RAW files",

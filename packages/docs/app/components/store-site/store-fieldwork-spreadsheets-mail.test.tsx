@@ -48,14 +48,14 @@ it("uses each Excel file result on the guide and the reviews", () => {
     },
   };
   expect(scores(["univer"])).toMatchObject([none]);
-  // oracle-change: GridCraft has no file count here now. Its score so far stays the same.
+  // oracle-change: GridCraft has no file count here now. Its score so far includes the added formatting and printing rows.
   const sheets = rowsFor("google-sheets");
   const gridcraft = sheets.find((row) => row.id === "gridcraft");
   if (!gridcraft) throw new Error("Missing GridCraft");
   const counted = guideScore(gridcraft);
   expect(counted.hold).toBeUndefined();
   expect(counted.complete).toBe(false);
-  expect(counted.score).toBeCloseTo(50, 5);
+  expect(counted.score).toBeCloseTo(57.69, 2);
   for (const row of sheets.filter((item) => item.id !== "gridcraft"))
     expect(guideScore(row)).toMatchObject(none);
   const scoreOf = (id: string) => {
@@ -109,12 +109,9 @@ it("says beside GridCraft’s speed grade which edition we timed", async () => {
     guide,
     render(<StoreReview {...reviewReport(review)} />),
   ]) {
-    // In the open, under the table.
-    const under = html.split("</table>")[1]?.split(note + apart)[0];
-    assert.isDefined(under);
-    expect(under.split("<details").length).toBe(
-      under.split("</details>").length,
-    );
+    // oracle-change: In the details right under the table, which holds only grades.
+    const under = html.split("About these grades")[1]?.split("</details>")[0];
+    expect(under).toContain(note + apart);
     const speed = html.split('id="performance"')[1]?.split("<details")[0];
     expect(speed).toContain(note);
   }

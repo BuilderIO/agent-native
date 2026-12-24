@@ -189,6 +189,18 @@ const frFR = {
     univerLimit:
       "Cette édition d’Univer ne permet pas d’importer ni d’exporter des fichiers Excel.",
     modGuides: {
+      "actual-budget-check-balances": {
+        task: "Vérifie un export YNAB avant de l’importer",
+        workflow:
+          "Choisis Import my budget → nYNAB → Check balances without importing, puis sélectionne l’export JSON de ton plan. Les comptes dont le solde indiqué diffère de leurs opérations apparaissent en premier, avec la mention Different. Les totaux comprennent les opérations futures, donc un écart peut venir de la date de l’export. Rien n’est importé tant que tu ne reviens pas en arrière pour choisir à nouveau le fichier.",
+        alt: "La fenêtre Check balances affiche trois comptes. Everyday Card porte la mention Different et les deux autres la mention Matches.",
+      },
+      "actual-budget-find-repeats": {
+        task: "Trouve les paiements peut-être saisis deux fois",
+        workflow:
+          "Ouvre un compte, efface la recherche et les filtres, puis choisis Find possible duplicates dans le menu du compte. Les paiements ou dépôts ayant le même bénéficiaire, la même date et le même montant s’affichent l’un sous l’autre. Lis les notes avant de supprimer quoi que ce soit, car deux entrées identiques peuvent être réelles. Relance la vérification après une modification.",
+        alt: "Everyday Card filtré sur trois paires de paiements identiques à un cinéma, une station-service et une épicerie.",
+      },
       "figcraft-swatch-pinning": {
         task: "Garde les couleurs de ta marque à portée de clic",
         workflow:
@@ -375,13 +387,14 @@ const frFR = {
       },
       "ghostty-tag-agent": {
         requires:
-          "Uniquement pour les Mac avec puce Apple. Nécessite Xcode 26, Zig 0.17.0, gettext, Node.js 22.18 ou version ultérieure, et Claude Code ou Codex avec une session ouverte.",
+          "Uniquement pour les Mac avec puce Apple. Nécessite Xcode 26 avec la chaîne d’outils Metal, Zig 0.17.0, gettext, Node.js 22.18 ou version ultérieure, 3 Go d’espace libre, et Claude Code ou Codex avec une session ouverte.",
         task: "Modifier une commande proposée",
         workflow:
           "Sur une ligne de commande vide, tapez @claude ou @codex et posez une question sur l’erreur. L’agent l’explique et saisit une commande à l’invite. Appuyez sur Commande-R pour demander une modification. Rien ne s’exécute tant que vous n’appuyez pas sur Entrée.",
         beforeAlt:
           "Le terminal indique que le port 3000 est réservé. Claude a saisi PORT=3001 npm run dev à l’invite, avec une courte explication en dessous.",
         alt: "Après une demande de modification, PORT=3002 npm run dev a été exécutée et le serveur est prêt sur le port 3002.",
+        clipNote: "La saisie et l’attente sont accélérées.",
       },
       "ghostty-toggle-tabs": {
         task: "Reviens au dernier onglet de terminal actif",
@@ -430,7 +443,7 @@ const frFR = {
         intro:
           "Gardez le chat à côté du code et parcourez les sessions de vos agents dans leur propre fenêtre. Cette apparence est conçue pour les thèmes sombres. Avec un thème clair ou à contraste élevé, vous retrouvez l’apparence standard de VS Code.",
         requires:
-          "Mac uniquement. Nécessite les Xcode Command Line Tools, Node.js 22.18 ou version ultérieure, Git et 12 Go d’espace libre. La première installation prend environ 5 minutes. Pour le chat, il vous faut votre propre agent, et la plupart demandent de se connecter.",
+          "Mac uniquement. Nécessite les Xcode Command Line Tools, Node.js 22.18 ou version ultérieure, Git et 12 Go d’espace libre. Pour le chat, il vous faut votre propre agent, et la plupart demandent de se connecter. Avant d’utiliser Start Over ou de modifier un message précédent, faites un commit de votre travail : VS Code peut annuler les modifications apportées aux fichiers par l’agent, ainsi que tout ce que vous avez changé ensuite dans ces fichiers. Pour mettre à jour, quittez My Code, exécutez npx an-mod@latest remove vscode-agent-workbench --repo vscode, puis relancez la commande d’installation.",
         task: "Poser une question sur le code que vous lisez",
         workflow:
           "Appuyez sur Commande-I pour ouvrir le chat. Sélectionnez du code et appuyez sur Commande-L pour le joindre. Appuyez sur Commande-E pour passer de l’éditeur à la fenêtre Agents et inversement. Le projet affiché est fictif.",
@@ -627,6 +640,8 @@ const frFR = {
       "excalidraw-run-diagram": "Lire le diagramme",
       "drawdb-copy-join": "Copier la jointure",
       "drawdb-find-unindexed-keys": "Trouver les clés sans index",
+      "actual-budget-check-balances": "Vérifier les soldes",
+      "actual-budget-find-repeats": "Trouver les doublons possibles",
       "stackedit-paste-table": "Coller un tableau",
       "stackedit-check-anchors": "Vérifier les ancres",
       "mermaid-rename-node": "Aperçu du renommage",
@@ -711,6 +726,10 @@ const frFR = {
         "Copiez la jointure SQL la plus courte entre deux tables.",
       "drawdb-find-unindexed-keys":
         "Trouvez les clés étrangères sans index correspondant.",
+      "actual-budget-check-balances":
+        "Comparez les soldes d’un fichier YNAB avec ses opérations avant de l’importer.",
+      "actual-budget-find-repeats":
+        "Affichez les opérations ayant le même compte, le même bénéficiaire, la même date et le même montant.",
       "stackedit-paste-table":
         "Collez une plage de cellules dans l’éditeur pour créer un tableau Markdown.",
       "stackedit-check-anchors":
@@ -1103,6 +1122,8 @@ const frFR = {
       },
     },
     freeAlternative: "Alternative gratuite et open source à {{product}}",
+    getPaused:
+      "Le téléchargement est suspendu le temps de corriger un plantage avec les photos RAW.",
     excalidrawIntro:
       "Esquissez un organigramme sur un tableau blanc partagé. Ajoutez Tidy diagram pour aligner les formes reliées ou collez des cellules d’une feuille de calcul sous forme de tableau modifiable.",
     otherAlternatives: "Autres alternatives à {{product}}",
@@ -1232,7 +1253,7 @@ const frFR = {
       photocraft: "Retouchez photos, masques et calques PSD.",
       vectorcraft: "Dessinez des vecteurs et ajustez les tracés.",
       filmcraft: "Montez des vidéos et réglez couleurs et son.",
-      lightcraft: "Développez vos photos RAW et ajustez la lumière.",
+      lightcraft: "Retouchez vos photos et ajustez la lumière.",
       pdfcraft: "Lisez, classez et protégez vos PDF.",
       effectcraft: "Créez des animations et des effets visuels.",
       designcraft: "Composez des pages pour l’impression.",
@@ -1262,6 +1283,7 @@ const frFR = {
         "Transformez du texte en organigrammes et diagrammes de séquence.",
       squoosh: "Compressez et comparez des images.",
       jsoncrack: "Explorez le JSON sous forme de graphe interactif.",
+      "actual-budget": "Planifiez votre budget mensuel sur votre ordinateur.",
       stackedit: "Rédigez en Markdown avec aperçu en direct.",
       svgedit: "Dessinez des icônes et modifiez des SVG.",
       jspaint: "Peignez avec des pinceaux pixel classiques.",

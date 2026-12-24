@@ -40,6 +40,8 @@ export interface AdoptDbFileContentArgs {
   setCollabContent: Dispatch<SetStateAction<string | null>>;
   setCollabContentFileId: Dispatch<SetStateAction<string | null>>;
   setContentRenderRevision: Dispatch<SetStateAction<number>>;
+  setFileOutOfDate: (fileId: string, outOfDate: boolean) => void;
+  pendingLocalFileContentsRef: RefObject<ReadonlyMap<string, unknown>>;
   staleAgentCollabRecoveryTimerRef: RefObject<number | null>;
 }
 
@@ -64,6 +66,8 @@ export function runAdoptDbFileContent({
   setCollabContent,
   setCollabContentFileId,
   setContentRenderRevision,
+  setFileOutOfDate,
+  pendingLocalFileContentsRef,
   staleAgentCollabRecoveryTimerRef,
 }: AdoptDbFileContentArgs) {
   if (!activeFile || !isSynced) return;
@@ -79,6 +83,11 @@ export function runAdoptDbFileContent({
       activeFile.fileType,
     );
   const dbUpdatedAt = activeFile.updatedAt ?? null;
+  // An unsaved local edit still holds the newer version back until Reload or a save.
+  const clearOutOfDate = () => {
+    if (pendingLocalFileContentsRef.current.has(activeFile.id)) return;
+    setFileOutOfDate(activeFile.id, false);
+  };
   const activeScopedCollabContent =
     collabContentFileId === activeFile.id ? collabContent : null;
   if (
@@ -91,6 +100,7 @@ export function runAdoptDbFileContent({
   ) {
     clearStaleAgentCollabRecovery();
     publishDbSource();
+    clearOutOfDate();
     setCollabContent(dbContent);
     setCollabContentFileId(activeFile.id);
     lastLocalContentRef.current = dbContent;
@@ -165,6 +175,7 @@ export function runAdoptDbFileContent({
             expectedSourceContent,
             activeFile.fileType,
           );
+          clearOutOfDate();
           setCollabContent(expectedContent);
           setCollabContentFileId(expectedFileId);
           lastLocalContentRef.current = expectedContent;
@@ -202,6 +213,7 @@ export function runAdoptDbFileContent({
     });
   }
 
+  clearOutOfDate();
   setCollabContent(dbContent);
   setCollabContentFileId(activeFile.id);
   lastLocalContentRef.current = dbContent;

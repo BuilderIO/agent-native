@@ -1,7 +1,14 @@
 import type { guideScores } from "../../lib/store-report.server";
 import { guideData } from "./guides/comparisons";
-import type { FeedbackCount, FeedbackGap } from "./store-community-data";
-import { development, releaseGradeNotes } from "./store-development";
+import {
+  minimumVisibleReports,
+  type FeedbackGap,
+} from "./store-community-data";
+import {
+  development,
+  releaseGradeNotes,
+  tooEarlyForOverall,
+} from "./store-development";
 import {
   borderline,
   gradeStatusLabel,
@@ -63,9 +70,6 @@ export function overallWeights(left = notCounted): Weights {
 }
 export const defaults = overallWeights();
 export const notGraded = "Not yet graded";
-/** Stands in for a User feedback grade when enough reports earn no letter. */
-export const countText = ({ positive, total }: FeedbackCount) =>
-  `${positive} of ${total} positive`; // i18n-ignore: English comparison guides.
 export const discontinued = "No longer available";
 type FeatureRow = {
   id?: string;
@@ -148,20 +152,23 @@ type Hold = "own" | "testing" | "features";
 
 /**
  * The one rule behind every Overall, on guides, reviews and the ranking. The
- * score is a weighted average of the grades an app has. It’s complete, and gets
- * a letter, once all counted grades are in and there are at least two. Until
- * then it’s “so far”, or held back. A category that doesn’t apply shares its
- * weight among the rest.
+ * score is a weighted average of the grades an app has. It’s complete once all
+ * counted grades are in and there are at least two. Until then the page says it
+ * can change, or it’s held back. A category that doesn’t apply shares its weight
+ * among the rest.
  */
 function overallGrade(
   values: readonly (number | null)[],
   weights: Weights,
   {
     compares,
+    early,
     own,
     testing,
   }: {
     compares: boolean;
+    /** Its Development grade covers too few months to count yet. */
+    early?: boolean;
     /** One of our own apps. */
     own?: boolean;
     /**
@@ -179,15 +186,17 @@ function overallGrade(
       values[i] == null &&
       (i !== 1 || compares),
   );
+  const counts = (value: number | null, i: number) =>
+    value !== null && !(early && benchmarkFields[i] === "Development");
   const used = values.map((value, i) =>
-    value === null ? 0 : (weights[i] ?? 0),
+    counts(value, i) ? (weights[i] ?? 0) : 0,
   );
   const sum = used.reduce((a, b) => a + b, 0);
   const parts = values.map((value, i) =>
     sum ? ((value ?? 0) * (used[i] ?? 0)) / sum : 0,
   );
   const counted = values.filter(
-    (value, i) => value != null && weights[i] !== undefined,
+    (value, i) => counts(value, i) && weights[i] !== undefined,
   ).length;
   const complete = missing.length === 0 && counted >= 2;
   const hold: Hold | undefined = complete
@@ -210,6 +219,7 @@ function overallGrade(
 
 export function fitScore(row: RankedApp, weights: Weights) {
   const project = development(row.app);
+  const early = tooEarlyForOverall(row.app);
   const compares = comparesFiles(row.slug, Boolean(row.compatibility?.total));
   const compatibility = compares ? row.compatibility : undefined;
   const total = row.supported + row.partial + row.missing + row.unknown;
@@ -226,7 +236,8 @@ export function fitScore(row: RankedApp, weights: Weights) {
     ...row,
     compatibility,
     values,
-    ...overallGrade(values, weights, { ...row, compares }),
+    ...overallGrade(values, weights, { ...row, compares, early }),
+    early,
     project,
     total,
     compares,
@@ -238,7 +249,7 @@ const shownScore = ({ score }: { score: number | null }) =>
 
 /**
  * Every app has a place unless its score is held back. Equal scores share a
- * rank, with a complete one listed before one “so far”. An app the weights
+ * rank, with a complete one listed before an unfinished one. An app the weights
  * leave nothing for goes last without one.
  */
 export function rankApps(
@@ -290,7 +301,8 @@ export const rankingFields = ({
     (field, i) =>
       !notCounted.includes(field) ||
       ranked.some(
-        ({ feedbackCount }) => field === "User feedback" && feedbackCount,
+        ({ feedbackCount = 0 }) =>
+          field === "User feedback" && feedbackCount >= minimumVisibleReports,
       ) ||
       [...ranked, ...testing].filter(({ values }) => values[i] != null)
         .length >= (field === "Performance" ? speedColumnMinimum : 1),
@@ -301,7 +313,7 @@ export type OriginalScores = {
   name?: string | undefined;
   feedbackGap?: FeedbackGap | undefined;
   feedbackSource?: string | undefined;
-  feedbackCount?: FeedbackCount | undefined;
+  feedbackCount?: number | undefined;
   features: number | null;
   performance: number | null;
   /** Set when the speed grade is borderline. */
@@ -324,8 +336,8 @@ export type GradeValue = {
   value: number | null | undefined;
   applies?: boolean;
   gap?: FeedbackGap | undefined;
-  /** How many reports are positive, when they earn no letter. */
-  count?: FeedbackCount | undefined;
+  /** How many reports there are, when they’re too few for a grade. */
+  count?: number | undefined;
   gone?: boolean | undefined;
   /** A borderline speed grade’s lowest and highest score. */
   range?: ScoreRange | undefined;
@@ -335,7 +347,9 @@ export type GradeValue = {
   fileResult?: FileResult | undefined;
   /** Why this is an A by definition. Unset when we measured the grade. */
   standard?: string | undefined;
-  /** A score without every grade that counts. It has no letter. */
+  /** Shown, but too short a record to count toward Overall yet. */
+  early?: boolean | undefined;
+  /** A score without every grade that counts, so it can still change. */
   soFar?: boolean | undefined;
   /** Held back until its file test is finished. */
   testing?: boolean | undefined;
@@ -432,8 +446,10 @@ export function originalValues(
     gone ? null : (scores?.development ?? null),
     scores?.feedback ?? null,
   ];
+  const early = scores?.name ? tooEarlyForOverall(scores.name) : false;
   const result = overallGrade(values, weights, {
     compares: scores?.compares ?? true,
+    early,
   });
   return explain(
     {
@@ -463,7 +479,7 @@ export function originalValues(
           count: scores?.feedbackCount,
           sourceNote: scores?.feedbackSource,
         },
-        { value: values[3], gone },
+        { value: values[3], gone, early },
       ],
     },
     scores?.reasons,
@@ -503,7 +519,7 @@ export function appValues(
           count: result?.feedbackCount,
           sourceNote: result?.feedbackSource,
         },
-        { value: project },
+        { value: project, early: result?.early },
       ],
     },
     result?.reasons,
@@ -542,7 +558,7 @@ export function weightsText(left = notCounted) {
     left.includes("Performance")
       ? "Too few apps have a speed grade to count it."
       : undefined,
-    `An app needs a features grade to get a score. When we can’t grade development, the other grades share its weight in the same proportions. A score says “so far” until we have at least two grades and every category that counts has a grade. We hold back the score of an app we make until every counted grade is in, and of an app whose file test could still change it a lot. A score of 90 earns an A, 75 a B and 50 a C. Anything lower is a D.`,
+    `An app needs a features grade to get a score. When we can’t grade development, or an app has fewer than six full months on record, the other grades share its weight in the same proportions. When another grade that counts is missing, the score leaves it out in the same way and can still change. We hold back the score of an app we make until every counted grade is in, and of an app whose file test could still change it a lot. A score of 90 earns an A, 75 a B and 50 a C. Anything lower is a D.`,
   ]
     .filter(Boolean)
     .join(" ");
@@ -555,7 +571,8 @@ export const featuresText = (original?: string) =>
     : "Each page scores the features people need when switching from that app") +
   ", so an app’s score can differ from page to page.";
 
-const soFarNote = "Scores marked “so far” use only the grades we have.";
+const soFarNote =
+  "When a grade that counts is missing, the overall score can still change.";
 /** What to know before reading the ranking, while some scores are unfinished. */
 export const rankingNote = ({ ranked }: ReturnType<typeof rankApps>) =>
   ranked.some((row) => row.rank !== null && !row.complete)
@@ -583,7 +600,7 @@ export function unrankedNote({ ungraded, own }: ReturnType<typeof rankApps>) {
 const isUngraded = (names: readonly string[]) =>
   (names.length > 1 ? " aren’t" : " isn’t") + " graded.";
 
-/** The grades a score “so far” is waiting for, or why one isn’t coming. */
+/** The grades an unfinished score is waiting for, or why one isn’t coming. */
 export function waitingFor(
   missing: readonly string[],
   why: Reasons = {},
@@ -614,7 +631,7 @@ const holdNotes: Record<Hold, (names: readonly string[]) => string> = {
 /** Says what an unfinished score leaves out, or why there isn’t one. */
 export function pendingText({ waiting, why, hold }: Pending, name: string) {
   if (!hold && !waiting.length)
-    return "Only one grade counts so far. An overall letter needs at least two.";
+    return "Only one grade counts here, so this score can still change.";
   return hold
     ? holdNotes[hold]([name])
     : waitingFor(waiting, why) +
@@ -642,27 +659,34 @@ const everyGrade = (product: ProductGrades): GradeValue[] => [
   ...product.cells,
 ];
 
-/** A letter, or a count of reports in its place. */
+/** A letter, or enough reports to read without one. */
 const hasResult = (cell?: {
   value?: GradeValue["value"];
   count?: GradeValue["count"];
-}) => cell?.value != null || cell?.count !== undefined;
+}) => cell?.value != null || (cell?.count ?? 0) >= minimumVisibleReports;
 
 /** Name the affected apps within each grade, then share the sentence across grades. */
-function gradeReasons(products: ProductGrades[]) {
+function bySentence(
+  products: ProductGrades[],
+  read: (
+    item: GradeValue,
+    product: ProductGrades,
+    column: number,
+  ) => (string | undefined)[],
+) {
   const labels = new Map<string, string[]>();
   gradeColumns.forEach((grade, i) => {
     const groups = new Map<string, string[]>();
     for (const product of products) {
       const item = everyGrade(product).at(i);
-      if (!item || item.value != null || !product.name) continue;
-      const sentence = (
-        item.gap === "split" ? item.count?.reason : item.reason?.sentence
-      )?.replaceAll("'", "’");
-      if (!sentence) continue;
-      const names = groups.get(sentence) ?? [];
-      names.push(product.name);
-      groups.set(sentence, names);
+      if (!item || !product.name) continue;
+      for (const text of read(item, product, i)) {
+        const sentence = text?.replaceAll("'", "’");
+        if (!sentence) continue;
+        const names = groups.get(sentence) ?? [];
+        names.push(product.name);
+        groups.set(sentence, names);
+      }
     }
     for (const [sentence, names] of groups) {
       const grades = labels.get(sentence) ?? [];
@@ -679,6 +703,41 @@ function gradeReasons(products: ProductGrades[]) {
     sentence,
   }));
 }
+
+const gradeReasons = (products: ProductGrades[]) =>
+  bySentence(products, ({ value, reason }) =>
+    value == null ? [reason?.sentence] : [],
+  );
+
+export const borderlineNote = (range: ScoreRange) =>
+  `This grade is ${borderline}. The score runs from ${rangeText(range)} ${roundOmitted}.`;
+
+/** What the table leaves out about the grades it shows. The text edition says it beside each grade. */
+const gradeDetails = (
+  products: ProductGrades[],
+  shown: boolean[],
+  left: readonly string[],
+) =>
+  bySentence(products, (item, { cells }, i) => {
+    if (!shown[i]) return [];
+    if (item.value == null) return [];
+    const counted = gradeColumns.filter(
+      (label, at) =>
+        at > 0 &&
+        cells[at - 1]?.value != null &&
+        !cells[at - 1]?.early &&
+        !left.includes(label),
+    );
+    return [
+      // The reasons after this say why the other grades are missing.
+      item.soFar
+        ? `Only ${listed(lower(counted))} count for now, so the score can still change.`
+        : undefined,
+      item.sourceNote,
+      item.standard,
+      item.range && borderlineNote(item.range),
+    ];
+  });
 
 /**
  * What the files behind these letters are, or an app’s count without a letter.
@@ -713,11 +772,12 @@ export function gradeNotesMarkdown({
   files,
   reasons,
   note,
+  unfinished,
 }: ReturnType<typeof gradeCoverage>) {
   return [
     ...files,
     ...reasons.map(({ label, sentence }) => `**${label}:** ${sentence}`),
-    note,
+    [note, unfinished].filter(Boolean).join(" "),
   ]
     .filter(Boolean)
     .join("\n\n");
@@ -808,15 +868,16 @@ export function gradeCoverage(products: ProductGrades[], left = notCounted) {
       );
       return names.length ? [holdNotes[hold](names)] : [];
     }),
-    products.some((product) => overallValue(product).soFar)
-      ? soFarNote
-      : undefined,
   ];
   return {
     shown,
     files: fileNotes(products),
+    details: gradeDetails(products, shown, left),
     reasons: gradeReasons(products),
     note: [...new Set(notes.filter(Boolean))].join(" ") || undefined,
+    unfinished: products.some((product) => overallValue(product).soFar)
+      ? soFarNote
+      : undefined,
   };
 }
 
@@ -829,16 +890,10 @@ export function gradeText({
   applies,
   gone,
   standard,
-  soFar,
   testing,
   range,
-  count,
 }: GradeValue) {
-  if (value == null && reason)
-    return [gradeStatusLabel(reason.status), count && countText(count)]
-      .filter(Boolean)
-      .join(" · ");
-  if (value != null && soFar) return display(value) + "/100 so far";
+  if (value == null && reason) return gradeStatusLabel(reason.status);
   return value == null
     ? gone
       ? discontinued
@@ -846,9 +901,7 @@ export function gradeText({
         ? doesNotApply
         : testing
           ? inTest
-          : count
-            ? countText(count)
-            : notGraded
+          : notGraded
     : letterGrade(value) +
         " · " +
         (standard ? setsTheStandard : display(value) + "/100") +

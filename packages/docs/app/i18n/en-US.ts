@@ -186,6 +186,18 @@ const enUS = {
     },
     univerLimit: "This edition of Univer cannot import or export Excel files.",
     modGuides: {
+      "actual-budget-check-balances": {
+        task: "Check a YNAB export before you import it",
+        workflow:
+          "Choose Import my budget → nYNAB → Check balances without importing, then select the JSON export of your plan. Accounts whose reported balance differs from their transactions come first, marked Different. Totals include future transactions, so a difference can come from the export date. Nothing is imported until you go back and choose the file again.",
+        alt: "A Check balances window lists three accounts. Everyday Card is marked Different and the other two are marked Matches.",
+      },
+      "actual-budget-find-repeats": {
+        task: "Find payments you may have entered twice",
+        workflow:
+          "Open an account, clear any search or filters and choose Find possible duplicates in the account menu. Payments or deposits with the same payee, date and amount appear one below the other. Read the notes before you delete anything, because two identical entries can both be real. Run the check again after an edit.",
+        alt: "Everyday Card filtered to three pairs of matching payments for a cinema, a fuel station and a grocer.",
+      },
       "figcraft-swatch-pinning": {
         task: "Keep your brand colors one click away",
         workflow:
@@ -372,13 +384,14 @@ const enUS = {
       },
       "ghostty-tag-agent": {
         requires:
-          "Apple silicon Mac only. Needs Xcode 26, Zig 0.17.0, gettext, Node.js 22.18 or newer, and Claude Code or Codex signed in.",
+          "Apple silicon Mac only. Needs Xcode 26 with the Metal toolchain, Zig 0.17.0, gettext, Node.js 22.18 or newer, 3 GB free, and Claude Code or Codex signed in.",
         task: "Change a suggested command",
         workflow:
           "At an empty prompt, type @claude or @codex and ask about the error. The agent explains it and puts one command at the prompt. Press Command-R to ask for a change. Nothing runs until you press Return.",
         beforeAlt:
           "A terminal shows that port 3000 is reserved. Claude has put PORT=3001 npm run dev at the prompt, with a short explanation below.",
         alt: "After a follow-up, PORT=3002 npm run dev has run and the server is ready on port 3002.",
+        clipNote: "Typing and waiting are sped up.",
       },
       "ghostty-toggle-tabs": {
         task: "Jump back to the last active terminal tab",
@@ -427,7 +440,7 @@ const enUS = {
         intro:
           "Keep chat beside your code and browse agent sessions in their own window. The look is made for dark themes. In light and high contrast themes, you see VS Code’s standard look.",
         requires:
-          "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, Git and 12 GB free. The first install takes about 5 minutes. Chat needs your own agent, and most need you to sign in.",
+          "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, Git and 12 GB free. Chat needs your own agent, and most need you to sign in. Commit your work before you use Start Over or edit an earlier message: VS Code can undo the agent’s file changes, along with anything you changed in those files afterwards. To update, quit My Code, run npx an-mod@latest remove vscode-agent-workbench --repo vscode and then the install command again.",
         task: "Ask about the code you’re reading",
         workflow:
           "Press Command-I to open chat. Select code and press Command-L to attach it. Press Command-E to switch between the editor and the Agents window. The project shown is made up.",
@@ -624,6 +637,8 @@ const enUS = {
       "excalidraw-run-diagram": "Run diagram",
       "drawdb-copy-join": "Copy join",
       "drawdb-find-unindexed-keys": "Find unindexed keys",
+      "actual-budget-check-balances": "Check balances",
+      "actual-budget-find-repeats": "Find possible duplicates",
       "stackedit-paste-table": "Paste table",
       "stackedit-check-anchors": "Check anchors",
       "mermaid-rename-node": "Preview rename",
@@ -707,6 +722,10 @@ const enUS = {
       "drawdb-copy-join": "Copy the shortest SQL join between two tables.",
       "drawdb-find-unindexed-keys":
         "Find foreign keys without a matching index.",
+      "actual-budget-check-balances":
+        "Compare the balances in a YNAB file with its transactions before you import it.",
+      "actual-budget-find-repeats":
+        "List transactions with the same account, payee, date and amount.",
       "stackedit-paste-table":
         "Paste a range of spreadsheet cells into the editor to make a Markdown table.",
       "stackedit-check-anchors":
@@ -1078,6 +1097,7 @@ const enUS = {
       },
     },
     freeAlternative: "Free, open-source alternative to {{product}}",
+    getPaused: "Get is paused while we fix a crash with RAW photos.",
     excalidrawIntro:
       "Sketch a flowchart on a shared whiteboard. Add Tidy diagram to line up connected shapes, or paste cells from a spreadsheet as an editable table.",
     otherAlternatives: "Other alternatives to {{product}}",
@@ -1200,7 +1220,7 @@ const enUS = {
       photocraft: "Edit photos, masks and layered PSD files.",
       vectorcraft: "Draw vector illustrations and refine paths.",
       filmcraft: "Cut video and adjust color and sound.",
-      lightcraft: "Develop raw photos and adjust light and color.",
+      lightcraft: "Edit photos and adjust light and color.",
       pdfcraft: "Read, organize and protect PDFs.",
       effectcraft: "Compose motion graphics and visual effects.",
       designcraft: "Lay out pages for print and publishing.",
@@ -1226,6 +1246,7 @@ const enUS = {
       mermaid: "Turn text into flowcharts and sequence diagrams.",
       squoosh: "Compress images and compare quality side by side.",
       jsoncrack: "Explore JSON as an interactive graph.",
+      "actual-budget": "Plan a monthly budget that stays on your computer.",
       stackedit: "Write Markdown with a live preview.",
       svgedit: "Draw vector icons and edit SVG files.",
       jspaint: "Paint with pixel brushes and a classic toolbox.",

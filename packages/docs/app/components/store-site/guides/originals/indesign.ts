@@ -23,13 +23,7 @@ export const indesign: OriginalGuide = {
   ],
   plans:
     "InDesign costs $22.99 a month on a yearly plan in the US, with a 7-day free trial. Checked December 2026.",
-  choices: [
-    [
-      "Scribus",
-      "https://www.scribus.net/",
-      "for a long-established free layout program with its own way of working",
-    ],
-  ],
+  choices: [],
   guideLink: "Compare the free InDesign alternative",
   studies: [],
 };

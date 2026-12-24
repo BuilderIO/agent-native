@@ -141,6 +141,18 @@ const zhCN = {
     },
     univerLimit: "此版本的 Univer 无法导入或导出 Excel 文件。",
     modGuides: {
+      "actual-budget-check-balances": {
+        task: "导入前检查 YNAB 导出文件",
+        workflow:
+          "选择 Import my budget → nYNAB → Check balances without importing，然后选中预算计划的 JSON 导出文件。记录余额与交易总额不一致的账户会排在最前面，并标为 Different。总额包含未来日期的交易，因此差异可能与导出日期有关。返回并重新选择文件之前，不会导入任何内容。",
+        alt: "Check balances 窗口列出三个账户，Everyday Card 标为 Different，另外两个标为 Matches。",
+      },
+      "actual-budget-find-repeats": {
+        task: "找出可能重复录入的付款",
+        workflow:
+          "打开一个账户，清除搜索和筛选条件，然后在账户菜单中选择 Find possible duplicates。收款人、日期和金额都相同的付款或存款会上下相邻显示。两笔相同的交易可能都是真实的，删除前先查看备注。修改交易后，重新检查。",
+        alt: "Everyday Card 筛选出付给电影院、加油站和食品店的三组相同付款。",
+      },
       "figcraft-swatch-pinning": {
         task: "让品牌色一点即用",
         workflow:
@@ -327,13 +339,14 @@ const zhCN = {
       },
       "ghostty-tag-agent": {
         requires:
-          "仅适用于搭载 Apple 芯片的 Mac。需要 Xcode 26、Zig 0.17.0、gettext、Node.js 22.18 或更高版本，以及已登录的 Claude Code 或 Codex。",
+          "仅适用于搭载 Apple 芯片的 Mac。需要 Xcode 26（含 Metal 工具链）、Zig 0.17.0、gettext、Node.js 22.18 或更高版本、3 GB 可用空间，以及已登录的 Claude Code 或 Codex。",
         task: "修改建议的命令",
         workflow:
           "在空白命令行中输入 @claude 或 @codex，询问报错原因。智能体会解释错误，并在提示符后填入一条命令。按 Command-R 可要求修改。在你按下回车键之前，不会执行任何命令。",
         beforeAlt:
           "终端显示端口 3000 已被保留。Claude 在提示符后填入了 PORT=3001 npm run dev，下方有简短说明。",
         alt: "提出修改后，PORT=3002 npm run dev 已执行，服务器已在端口 3002 上就绪。",
+        clipNote: "输入和等待过程已加速。",
       },
       "ghostty-toggle-tabs": {
         task: "跳回上一个活动终端标签",
@@ -379,7 +392,7 @@ const zhCN = {
         intro:
           "在代码旁聊天，并在独立窗口中查看智能体会话。这套外观专为深色主题设计。使用浅色或高对比度主题时，会显示 VS Code 的标准外观。",
         requires:
-          "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git 和 12 GB 可用空间。首次安装大约需要 5 分钟。聊天需要使用你自己的智能体，其中大多数需要登录。",
+          "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git 和 12 GB 可用空间。聊天需要使用你自己的智能体，其中大多数需要登录。使用 Start Over 或编辑之前的消息前，请先用 Git 提交你的工作：VS Code 可能会撤销智能体对文件的更改，你之后在这些文件中所做的更改也会一并丢失。要更新，请退出 My Code，运行 npx an-mod@latest remove vscode-agent-workbench --repo vscode，然后再次运行安装命令。",
         task: "就正在阅读的代码提问",
         workflow:
           "按 Command-I 打开聊天。选中代码后按 Command-L，即可将其附加到聊天中。按 Command-E 可在编辑器和 Agents 窗口之间切换。画面中的项目是虚构的。",
@@ -567,6 +580,8 @@ const zhCN = {
       "excalidraw-run-diagram": "运行图表",
       "drawdb-copy-join": "复制 JOIN",
       "drawdb-find-unindexed-keys": "查找未建索引的键",
+      "actual-budget-check-balances": "核对余额",
+      "actual-budget-find-repeats": "查找可能的重复交易",
       "stackedit-paste-table": "粘贴表格",
       "stackedit-check-anchors": "检查锚点",
       "mermaid-rename-node": "预览重命名",
@@ -648,6 +663,10 @@ const zhCN = {
         "适用于已安装 Mailspring 的用户。专注查看与他人的往来邮件，将订阅简报留在单独的视图中稍后阅读。",
       "drawdb-copy-join": "复制两个表之间最短的 SQL JOIN。",
       "drawdb-find-unindexed-keys": "查找没有匹配索引的外键。",
+      "actual-budget-check-balances":
+        "导入前，将 YNAB 文件中的余额与交易总额进行比较。",
+      "actual-budget-find-repeats":
+        "列出账户、收款人、日期和金额都相同的交易。",
       "stackedit-paste-table":
         "将电子表格中的单元格区域粘贴到编辑器中，生成 Markdown 表格。",
       "stackedit-check-anchors":
@@ -963,6 +982,7 @@ const zhCN = {
       },
     },
     freeAlternative: "{{product}} 的免费开源替代方案",
+    getPaused: "我们正在修复 RAW 照片导致的崩溃，暂时无法获取。",
     excalidrawIntro:
       "在共享白板上绘制流程图。添加 Tidy diagram 来对齐相连的图形，或将电子表格中的单元格粘贴为可编辑的表格。",
     otherAlternatives: "{{product}} 的其他替代方案",
@@ -1084,7 +1104,7 @@ const zhCN = {
       photocraft: "编辑照片、蒙版和 PSD 图层。",
       vectorcraft: "绘制矢量图并调整路径。",
       filmcraft: "剪辑视频并调整颜色和声音。",
-      lightcraft: "处理 RAW 照片并调整光线和颜色。",
+      lightcraft: "处理照片并调整光线和颜色。",
       pdfcraft: "阅读、整理和保护 PDF。",
       effectcraft: "制作动态图形和视觉特效。",
       designcraft: "为印刷出版排版。",
@@ -1109,6 +1129,7 @@ const zhCN = {
       mermaid: "将文字转换为流程图和时序图。",
       squoosh: "压缩图片并比较画质。",
       jsoncrack: "以交互图形式查看 JSON。",
+      "actual-budget": "制定每月预算，数据只留在你的电脑上。",
       stackedit: "编写 Markdown 并实时预览。",
       svgedit: "绘制图标并编辑 SVG。",
       jspaint: "用经典像素画笔绘画。",

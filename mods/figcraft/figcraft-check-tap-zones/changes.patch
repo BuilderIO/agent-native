@@ -60,10 +60,10 @@ index 37d9169..c8d8496 100644
  
 diff --git a/crates/ui-egui/src/panels/dev_mode/tap_zones.rs b/crates/ui-egui/src/panels/dev_mode/tap_zones.rs
 new file mode 100644
-index 0000000..6a26baf
+index 0000000..5f3e9d6
 --- /dev/null
 +++ b/crates/ui-egui/src/panels/dev_mode/tap_zones.rs
-@@ -0,0 +1,629 @@
+@@ -0,0 +1,711 @@
 +//! Dev Mode tap zone audit: checks prototype hotspot rectangles against a minimum target size
 +//! (44x44 or 48x48), highlights only undersized hotspots and collisions where enlarged hit areas
 +//! would overlap, and jumps to each flagged hotspot or pair via existing canvas selection.
@@ -303,15 +303,23 @@ index 0000000..6a26baf
 +            app.ui.dev.tap_zones.clear();
 +            return;
 +        }
++        let cursor_ids = app.ui.dev.tap_zones.cursor.and_then(|c| {
++            let state = &app.ui.dev.tap_zones;
++            state
++                .audit
++                .items
++                .get(c)
++                .map(|&item| state.audit.ids_for(item))
++        });
 +        let audit = audit_document(&ds.doc, ds.page, effective_scope, app.ui.dev.tap_zones.min_size);
-+        let len = audit.items.len();
++        app.ui.dev.tap_zones.cursor = cursor_ids.and_then(|ids| {
++            audit
++                .items
++                .iter()
++                .position(|&item| audit.ids_for(item) == ids)
++        });
 +        app.ui.dev.tap_zones.audit = audit;
 +        app.ui.dev.tap_zones.key = Some(key);
-+        if len == 0 {
-+            app.ui.dev.tap_zones.cursor = None;
-+        } else if let Some(c) = app.ui.dev.tap_zones.cursor {
-+            app.ui.dev.tap_zones.cursor = Some(c.min(len - 1));
-+        }
 +    }
 +}
 +
@@ -494,10 +502,14 @@ index 0000000..6a26baf
 +    let mut close = false;
 +
 +    row(ui, 30.0, |ui| {
-+        if let Some(pick) = widgets::segmented_text(ui, &["44 px", "48 px"], current_preset) {
-+            new_preset = Some(pick);
-+        }
-+        ui.add_space(4.0);
++        // The switch fills its area, so leave room for the 24 px buttons after it.
++        let buttons = if total > 0 { 3.0 } else { 1.0 };
++        let w = ui.available_width() - buttons * (24.0 + ui.spacing().item_spacing.x);
++        ui.allocate_ui(vec2(w, widgets::FIELD_H), |ui| {
++            if let Some(pick) = widgets::segmented_text(ui, &["44 px", "48 px"], current_preset) {
++                new_preset = Some(pick);
++            }
++        });
 +        if total > 0 {
 +            if widgets::icon_button(ui, Icon::ChevronLeft, tr("Previous tap zone issue")) {
 +                let next = match cursor {
@@ -533,10 +545,17 @@ index 0000000..6a26baf
 +    let min_px = app.ui.dev.tap_zones.min_size.round() as i64;
 +    let summary = if audit.hotspots.is_empty() {
 +        tr("No prototype hotspots found").to_string()
++    } else if audit.is_clean() && audit.hotspots.len() == 1 {
++        format!("1 hotspot meets {min_px}×{min_px} px")
 +    } else if audit.is_clean() {
 +        format!("All {} hotspots meet {min_px}×{min_px} px", audit.hotspots.len())
 +    } else {
-+        format!("{} undersized · {} overlaps", audit.undersized_count, audit.collisions.len())
++        format!(
++            "{} undersized · {} overlap{}",
++            audit.undersized_count,
++            audit.collisions.len(),
++            if audit.collisions.len() == 1 { "" } else { "s" }
++        )
 +    };
 +    widgets::note(ui, &summary, if audit.is_clean() { t.text_secondary } else { t.text });
 +
@@ -691,6 +710,69 @@ index 0000000..6a26baf
 +        app.ui.right_tab = crate::RightTab::Design;
 +        refresh(&mut app);
 +        assert!(!app.ui.dev.tap_zones.active);
++    }
++
++    #[test]
++    fn switching_preset_keeps_marked_row_on_the_same_layer() {
++        let mut app = FigApp::new(Session::new(), Box::new(crate::NoServices));
++        let screen = NodeId(
++            app.session
++                .execute(
++                    "frame.create",
++                    &json!({"x": 0, "y": 0, "width": 390, "height": 844}),
++                )
++                .unwrap()["id"]
++                .as_u64()
++                .unwrap(),
++        );
++        let dest = NodeId(
++            app.session
++                .execute(
++                    "frame.create",
++                    &json!({"x": 450, "y": 0, "width": 390, "height": 844}),
++                )
++                .unwrap()["id"]
++                .as_u64()
++                .unwrap(),
++        );
++        // Two 44x44 targets 46 px apart: passing and apart at 44 px, colliding at 48 px.
++        let a = add_rect(&mut app.session, screen, "Alpha", 20.0, 20.0, 44.0, 44.0);
++        let b = add_rect(&mut app.session, screen, "Beta", 66.0, 20.0, 44.0, 44.0);
++        // One standalone undersized target, undersized at both presets.
++        let c = add_rect(&mut app.session, screen, "Gamma", 300.0, 20.0, 32.0, 32.0);
++        add_click(&mut app.session, a, dest);
++        add_click(&mut app.session, b, dest);
++        add_click(&mut app.session, c, dest);
++
++        app.ui.right_tab = crate::RightTab::Inspect;
++        app.session.set_selection(vec![screen]);
++        toggle(&mut app);
++        assert!(app.ui.dev.tap_zones.active);
++        assert_eq!(app.ui.dev.tap_zones.audit.collisions.len(), 0);
++        assert_eq!(app.ui.dev.tap_zones.audit.items.len(), 1);
++
++        jump_to(&mut app, 0);
++        assert_eq!(app.session.selection(), &[c]);
++        assert_eq!(app.ui.dev.tap_zones.cursor, Some(0));
++
++        // Switch 44 px to 48 px the way section_ui does; the new collision
++        // sorts before Gamma, so Gamma moves from index 0 to index 1.
++        app.ui.dev.tap_zones.min_size = PRESETS[1];
++        app.ui.dev.tap_zones.key = None;
++        refresh(&mut app);
++        assert_eq!(app.ui.dev.tap_zones.audit.collisions.len(), 1);
++        assert_eq!(
++            app.ui.dev.tap_zones.cursor,
++            Some(1),
++            "marked row stays on Gamma after the 48 px check"
++        );
++        let audit = &app.ui.dev.tap_zones.audit;
++        assert_eq!(audit.ids_for(audit.items[1]), vec![c]);
++        assert_eq!(
++            app.session.selection(),
++            &[c],
++            "refresh does not change selection"
++        );
 +    }
 +}
 diff --git a/crates/ui-egui/src/shortcuts.rs b/crates/ui-egui/src/shortcuts.rs

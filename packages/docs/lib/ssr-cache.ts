@@ -10,6 +10,15 @@ import {
   resolveChunkRecoveryCacheHeaders,
 } from "../../core/src/shared/cache-control.js";
 import { CHUNK_RECOVERY_PATH_SUFFIX } from "../../core/src/shared/route-chunk-recovery-bootstrap.js";
+import { docsBrowserCacheControl } from "./browser-cache";
+
+export function resolveDocsSsrCacheHeaders() {
+  const headers = resolveSsrCacheHeaders();
+  return {
+    ...headers,
+    "cache-control": docsBrowserCacheControl(headers["cache-control"]),
+  };
+}
 
 export const COMMUNITY_APP_SSR_CACHE_HEADERS = {
   "cache-control":

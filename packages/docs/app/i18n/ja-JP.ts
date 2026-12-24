@@ -176,6 +176,18 @@ const jaJP = {
     univerLimit:
       "このバージョンの Univer は Excel ファイルの読み込みと書き出しに対応していません。",
     modGuides: {
+      "actual-budget-check-balances": {
+        task: "YNAB の書き出しファイルを読み込む前に確認する",
+        workflow:
+          "Import my budget → nYNAB → Check balances without importing を選び、プランの JSON ファイルを指定します。記録された残高と取引の合計が違う口座は、Different と表示されて先頭に並びます。合計には未来の日付の取引も含まれるため、書き出した日が原因で差が出ることもあります。前の画面に戻ってファイルを選び直すまで、何も読み込まれません。",
+        alt: "Check balances の画面に3つの口座が並び、Everyday Card は Different、ほかの2つは Matches と表示されています。",
+      },
+      "actual-budget-find-repeats": {
+        task: "二重に入力したかもしれない支払いを探す",
+        workflow:
+          "口座を開いて検索とフィルターを解除し、口座のメニューから Find possible duplicates を選びます。支払先、日付、金額が同じ支払いや入金が上下に並びます。同じ内容の取引が両方とも正しい場合もあるので、削除する前にメモを確認します。編集した後は、もう一度実行します。",
+        alt: "Everyday Card で、映画館、ガソリンスタンド、食料品店への同じ支払いが3組表示されています。",
+      },
       "figcraft-swatch-pinning": {
         task: "ブランドカラーをワンクリックで使えるようにする",
         workflow:
@@ -362,13 +374,14 @@ const jaJP = {
       },
       "ghostty-tag-agent": {
         requires:
-          "Appleシリコン搭載Mac専用です。Xcode 26、Zig 0.17.0、gettext、Node.js 22.18以降と、サインイン済みのClaude CodeまたはCodexが必要です。",
+          "Appleシリコン搭載Mac専用です。Xcode 26（Metalツールチェーンを含む）、Zig 0.17.0、gettext、Node.js 22.18以降、3 GBの空き容量と、サインイン済みのClaude CodeまたはCodexが必要です。",
         task: "提案されたコマンドを変更する",
         workflow:
           "空のプロンプトに @claude または @codex と入力して、エラーについて質問します。エージェントが説明し、プロンプトにコマンドを 1 つ入力します。変更を頼むには Command＋R を押します。Return キーを押すまで何も実行されません。",
         beforeAlt:
           "ターミナルに、ポート 3000 が予約済みだと表示されています。Claude がプロンプトに PORT=3001 npm run dev を入力し、その下に短い説明があります。",
         alt: "変更を頼んだあと PORT=3002 npm run dev が実行され、サーバーがポート 3002 で待機しています。",
+        clipNote: "入力と待ち時間は早送りしています。",
       },
       "ghostty-toggle-tabs": {
         task: "最後に使ったターミナルタブに戻る",
@@ -417,7 +430,7 @@ const jaJP = {
         intro:
           "コードの横でチャットし、エージェントのセッションは専用のウィンドウで確認できます。この表示はダークテーマ向けです。ライトテーマとハイコントラストテーマでは、VS Codeの標準の表示になります。",
         requires:
-          "Mac専用です。Xcode Command Line Tools、Node.js 22.18以降、Git、12 GBの空き容量が必要です。初回のインストールには約5分かかります。チャットにはご自分のエージェントが必要です。ほとんどのエージェントではサインインが必要です。",
+          "Mac専用です。Xcode Command Line Tools、Node.js 22.18以降、Git、12 GBの空き容量が必要です。チャットにはご自分のエージェントが必要です。ほとんどのエージェントではサインインが必要です。Start Overを使う前や以前のメッセージを編集する前に、作業内容をコミットしてください。VS Codeがエージェントによるファイルの変更を取り消し、その後にご自分で同じファイルに加えた変更も失われることがあります。更新するには、My Codeを終了して npx an-mod@latest remove vscode-agent-workbench --repo vscode を実行し、その後もう一度インストールコマンドを実行してください。",
         task: "読んでいるコードについて質問する",
         workflow:
           "Command＋I を押してチャットを開きます。コードを選択して Command＋L を押すと、チャットに添付できます。Command＋E でエディターとAgentsウィンドウを切り替えます。表示されているのは架空のプロジェクトです。",
@@ -614,6 +627,8 @@ const jaJP = {
       "excalidraw-run-diagram": "図を再生",
       "drawdb-copy-join": "JOIN をコピー",
       "drawdb-find-unindexed-keys": "インデックスのないキーを検索",
+      "actual-budget-check-balances": "残高を確認",
+      "actual-budget-find-repeats": "重複の候補を検索",
       "stackedit-paste-table": "表を貼り付け",
       "stackedit-check-anchors": "アンカーを確認",
       "mermaid-rename-node": "名前の変更をプレビュー",
@@ -697,6 +712,10 @@ const jaJP = {
       "drawdb-copy-join": "2 つのテーブル間の最短の SQL JOIN をコピーします。",
       "drawdb-find-unindexed-keys":
         "一致するインデックスがない外部キーを見つけます。",
+      "actual-budget-check-balances":
+        "読み込む前に、YNAB ファイルの残高と取引の合計を比べます。",
+      "actual-budget-find-repeats":
+        "口座、支払先、日付、金額が同じ取引を一覧表示します。",
       "stackedit-paste-table":
         "表計算シートのセル範囲をエディターに貼り付けて Markdown の表を作成します。",
       "stackedit-check-anchors":
@@ -1074,6 +1093,8 @@ const jaJP = {
       },
     },
     freeAlternative: "{{product}} に代わる無料のオープンソースアプリ",
+    getPaused:
+      "RAW 写真でクラッシュする問題を修正しているため、入手を一時停止しています。",
     excalidrawIntro:
       "共有ホワイトボードにフローチャートを描けます。「Tidy diagram」を追加してつながった図形を整列させたり、スプレッドシートのセルを編集可能な表として貼り付けたりできます。",
     otherAlternatives: "{{product}} に代わるその他のアプリ",
@@ -1199,7 +1220,7 @@ const jaJP = {
       photocraft: "写真、マスク、PSDレイヤーを編集。",
       vectorcraft: "ベクターを描いてパスを調整。",
       filmcraft: "動画を編集して色と音を調整。",
-      lightcraft: "RAW写真を現像して光と色を調整。",
+      lightcraft: "写真を現像して光と色を調整。",
       pdfcraft: "PDFの閲覧、整理、保護。",
       effectcraft: "モーショングラフィックスと映像効果を制作。",
       designcraft: "印刷用ページをレイアウト。",
@@ -1225,6 +1246,7 @@ const jaJP = {
       mermaid: "文章をフローチャートやシーケンス図に変換。",
       squoosh: "画像を圧縮して画質を比較。",
       jsoncrack: "JSONをグラフで操作。",
+      "actual-budget": "毎月の予算をパソコン上だけで管理。",
       stackedit: "プレビューしながらMarkdownを執筆。",
       svgedit: "アイコンを描いてSVGを編集。",
       jspaint: "昔ながらのドット絵を描画。",

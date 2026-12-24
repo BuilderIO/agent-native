@@ -175,6 +175,18 @@ const koKR = {
     univerLimit:
       "이 버전의 Univer에서는 Excel 파일을 가져오거나 내보낼 수 없습니다.",
     modGuides: {
+      "actual-budget-check-balances": {
+        task: "YNAB 내보내기 파일을 가져오기 전에 확인하기",
+        workflow:
+          "Import my budget → nYNAB → Check balances without importing을 선택한 다음 플랜의 JSON 내보내기 파일을 고릅니다. 기록된 잔액과 거래 합계가 다른 계좌는 Different로 표시되어 맨 위에 나옵니다. 합계에는 미래 날짜의 거래도 포함되므로 내보낸 날짜 때문에 차이가 날 수 있습니다. 이전 화면으로 돌아가 파일을 다시 선택하기 전에는 아무것도 가져오지 않습니다.",
+        alt: "Check balances 창에 계좌 세 개가 있습니다. Everyday Card는 Different, 나머지 두 개는 Matches로 표시됩니다.",
+      },
+      "actual-budget-find-repeats": {
+        task: "두 번 입력했을 수 있는 결제 찾기",
+        workflow:
+          "계좌를 열고 검색과 필터를 지운 뒤 계좌 메뉴에서 Find possible duplicates를 선택합니다. 거래처, 날짜, 금액이 같은 출금이나 입금이 위아래로 나란히 표시됩니다. 똑같은 거래가 둘 다 맞을 수도 있으니 삭제하기 전에 메모를 확인합니다. 거래를 수정한 뒤에는 다시 실행합니다.",
+        alt: "Everyday Card에 영화관, 주유소, 식료품점에서 결제한 같은 거래가 세 쌍 표시되어 있습니다.",
+      },
       "figcraft-swatch-pinning": {
         task: "브랜드 색상을 클릭 한 번으로 쓰기",
         workflow:
@@ -361,13 +373,14 @@ const koKR = {
       },
       "ghostty-tag-agent": {
         requires:
-          "Apple Silicon Mac 전용입니다. Xcode 26, Zig 0.17.0, gettext, Node.js 22.18 이상과 로그인된 Claude Code 또는 Codex가 필요합니다.",
+          "Apple Silicon Mac 전용입니다. Metal 툴체인이 포함된 Xcode 26, Zig 0.17.0, gettext, Node.js 22.18 이상, 3GB의 여유 공간과 로그인된 Claude Code 또는 Codex가 필요합니다.",
         task: "제안된 명령어 바꾸기",
         workflow:
           "빈 프롬프트에 @claude 또는 @codex를 입력하고 오류에 관해 물어보세요. 에이전트가 오류를 설명하고 프롬프트에 명령어 하나를 입력합니다. 바꾸고 싶으면 Command-R을 누르고 요청하세요. Return 키를 누르기 전에는 아무것도 실행되지 않습니다.",
         beforeAlt:
           "터미널에 포트 3000이 예약되어 있다는 오류가 보입니다. Claude가 프롬프트에 PORT=3001 npm run dev를 입력했고 그 아래에 짧은 설명이 있습니다.",
         alt: "변경을 요청한 뒤 PORT=3002 npm run dev가 실행되었고 서버가 포트 3002에서 준비되었습니다.",
+        clipNote: "입력과 대기 시간은 빠르게 재생됩니다.",
       },
       "ghostty-toggle-tabs": {
         task: "마지막으로 사용한 터미널 탭으로 돌아가기",
@@ -415,7 +428,7 @@ const koKR = {
         intro:
           "코드 옆에 채팅을 두고 에이전트 세션은 별도 창에서 살펴보세요. 이 디자인은 어두운 테마용입니다. 밝은 테마와 고대비 테마에서는 VS Code의 기본 디자인이 표시됩니다.",
         requires:
-          "Mac 전용입니다. Xcode Command Line Tools, Node.js 22.18 이상, Git, 12GB의 여유 공간이 필요합니다. 첫 설치에는 약 5분이 걸립니다. 채팅하려면 사용할 에이전트를 직접 준비해야 하며, 대부분 로그인이 필요합니다.",
+          "Mac 전용입니다. Xcode Command Line Tools, Node.js 22.18 이상, Git, 12GB의 여유 공간이 필요합니다. 채팅하려면 사용할 에이전트를 직접 준비해야 하며, 대부분 로그인이 필요합니다. Start Over를 사용하거나 이전 메시지를 편집하기 전에 작업 내용을 커밋하세요. VS Code가 에이전트의 파일 변경 사항을 되돌리면서 그 후 같은 파일에서 직접 변경한 내용까지 없앨 수 있습니다. 업데이트하려면 My Code를 종료하고 npx an-mod@latest remove vscode-agent-workbench --repo vscode 명령을 실행한 다음 설치 명령을 다시 실행하세요.",
         task: "읽고 있는 코드에 관해 질문하기",
         workflow:
           "Command-I를 눌러 채팅을 여세요. 코드를 선택하고 Command-L을 누르면 채팅에 첨부됩니다. Command-E를 누르면 편집기와 Agents 창 사이를 전환합니다. 화면에 보이는 프로젝트는 가상의 예시입니다.",
@@ -611,6 +624,8 @@ const koKR = {
       "excalidraw-run-diagram": "다이어그램 실행",
       "drawdb-copy-join": "JOIN 복사",
       "drawdb-find-unindexed-keys": "인덱스 없는 키 찾기",
+      "actual-budget-check-balances": "잔액 확인",
+      "actual-budget-find-repeats": "중복 의심 거래 찾기",
       "stackedit-paste-table": "표 붙여넣기",
       "stackedit-check-anchors": "앵커 확인",
       "mermaid-rename-node": "이름 변경 미리 보기",
@@ -694,6 +709,10 @@ const koKR = {
       "drawdb-copy-join": "두 테이블 사이의 가장 짧은 SQL JOIN을 복사하세요.",
       "drawdb-find-unindexed-keys":
         "일치하는 인덱스가 없는 외래 키를 찾으세요.",
+      "actual-budget-check-balances":
+        "YNAB 파일을 가져오기 전에 잔액과 거래 합계를 비교하세요.",
+      "actual-budget-find-repeats":
+        "계좌, 거래처, 날짜, 금액이 같은 거래를 모아 보세요.",
       "stackedit-paste-table":
         "스프레드시트의 셀 범위를 편집기에 붙여넣어 마크다운 표를 만드세요.",
       "stackedit-check-anchors":
@@ -1070,6 +1089,8 @@ const koKR = {
       },
     },
     freeAlternative: "{{product}}의 무료 오픈 소스 대안",
+    getPaused:
+      "RAW 사진에서 발생하는 충돌을 수정하는 동안 받기를 일시 중지했습니다.",
     excalidrawIntro:
       "공유 화이트보드에 순서도를 그려 보세요. Tidy diagram을 추가해 연결된 도형을 정렬하거나 스프레드시트의 셀을 편집 가능한 표로 붙여넣을 수 있습니다.",
     otherAlternatives: "{{product}}의 다른 대안",
@@ -1193,7 +1214,7 @@ const koKR = {
       photocraft: "사진과 마스크, PSD 레이어 편집.",
       vectorcraft: "벡터 그리기와 경로 조정.",
       filmcraft: "영상 편집과 색상 및 음향 조정.",
-      lightcraft: "RAW 사진 현상과 빛 및 색상 조정.",
+      lightcraft: "사진 현상과 빛 및 색상 조정.",
       pdfcraft: "PDF 읽기, 정리 및 보호.",
       effectcraft: "모션 그래픽과 시각 효과 제작.",
       designcraft: "인쇄용 페이지 구성.",
@@ -1219,6 +1240,7 @@ const koKR = {
       mermaid: "텍스트로 순서도와 시퀀스 다이어그램 만들기.",
       squoosh: "이미지 압축과 화질 비교.",
       jsoncrack: "대화형 그래프로 JSON 탐색.",
+      "actual-budget": "내 컴퓨터에만 저장되는 월 예산 관리.",
       stackedit: "실시간 미리보기로 Markdown 작성.",
       svgedit: "아이콘 그리기와 SVG 편집.",
       jspaint: "클래식 픽셀 브러시로 그리기.",

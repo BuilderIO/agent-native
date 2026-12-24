@@ -894,6 +894,8 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
   hiddenScreenIds = EMPTY_SCREEN_IDS,
   lockedScreenIds = EMPTY_SCREEN_IDS,
   appFrameLabels,
+  outOfDateScreenIds,
+  onReloadOutOfDateScreen,
   liveBuilding = false,
   liveFrameIds = EMPTY_LIVE_FRAME_IDS,
   onEditLiveFrame,
@@ -10571,10 +10573,14 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
         beginPan(e);
         return;
       }
+      const target = e.target as HTMLElement;
+      // This runs in capture, so a pan started here would swallow the button's click.
+      if (e.button === 0 && target.closest("[data-frame-reload-out-of-date]")) {
+        return;
+      }
       claimKeyboardFocus();
       suppressNextPick.current = false;
       setAltHoverMeasurement(null);
-      const target = e.target as HTMLElement;
       const onFrame = !!target.closest("[data-frame-shell]");
       const tool = normalizeCanvasTool(activeTool ?? localActiveTool);
       if (shouldBeginCanvasPan({ button: e.button, tool })) {
@@ -13792,6 +13798,8 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
               onReviewPendingScreen={onReviewPendingScreen}
               appFramePage={appFrameLabels?.[screen.id]?.page}
               appFramePreview={appFrameLabels?.[screen.id]?.preview}
+              outOfDate={outOfDateScreenIds?.has(screen.id) ?? false}
+              onReloadOutOfDate={onReloadOutOfDateScreen}
               isLive={liveFrameIds.has(screen.id)}
               liveBuilding={liveBuilding}
               isDirectlyHovered={screen.id === directlyHoveredScreenId}
@@ -15342,6 +15350,8 @@ interface ScreenProps {
   onReviewPendingScreen?: (screenId: string) => void;
   appFramePage?: string | undefined;
   appFramePreview?: AppFramePreview | undefined;
+  outOfDate?: boolean;
+  onReloadOutOfDate?: (screenId: string) => void;
   isLive?: boolean;
   liveBuilding?: boolean;
   readOnly: boolean;
@@ -15439,6 +15449,8 @@ const Screen = memo(function Screen({
   onReviewPendingScreen,
   appFramePage,
   appFramePreview,
+  outOfDate = false,
+  onReloadOutOfDate,
   isLive = false,
   liveBuilding = false,
   readOnly,
@@ -15881,6 +15893,32 @@ const Screen = memo(function Screen({
                     ? t("designEditor.interactCapture.notInPreviewAtWidth")
                     : t("designEditor.interactCapture.notInPreview")}
                 </span>
+              ) : null}
+              {outOfDate ? (
+                <span
+                  data-frame-out-of-date
+                  className="shrink-0 rounded-full border border-border px-1.5 type-label-small text-fg"
+                >
+                  {t("designEditor.outOfDate")}
+                </span>
+              ) : null}
+              {outOfDate && onReloadOutOfDate ? (
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  radius="full"
+                  data-frame-reload-out-of-date
+                  className="shrink-0"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    onReloadOutOfDate(screen.id);
+                  }}
+                  onMouseDown={(event) => event.stopPropagation()}
+                >
+                  {t("designEditor.reload")}
+                </Button>
               ) : null}
               {pendingReview && onReviewPendingScreen ? (
                 <Button
@@ -16332,6 +16370,8 @@ export function areScreenPropsEqual(prev: ScreenProps, next: ScreenProps) {
     prev.dragging === next.dragging &&
     prev.elementSelectedInScreen === next.elementSelectedInScreen &&
     prev.isTopScreen === next.isTopScreen &&
+    prev.outOfDate === next.outOfDate &&
+    prev.onReloadOutOfDate === next.onReloadOutOfDate &&
     prev.isDirectlyHovered === next.isDirectlyHovered &&
     prev.isFileDragOver === next.isFileDragOver &&
     prev.hasHoveredChild === next.hasHoveredChild &&

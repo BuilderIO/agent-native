@@ -497,7 +497,9 @@ it("names guide destinations and keeps app badges off directory links", async ()
   );
   expect(page.items).toHaveLength(alternatives.length);
   for (const guide of alternatives) {
-    const card = html.split('href="' + guide.path + '"')[1]?.split("</a>")[0];
+    // oracle-change: A card with a clip has its logo after the title's link, so
+    // read on to the next link.
+    const card = html.split('href="' + guide.path + '"')[1]?.split('href="')[0];
     const name: string | undefined = page.items.find(
       ({ path }) => path === guide.path,
     )?.name;
@@ -754,11 +756,12 @@ it("gives every English comparison a table and sourced questions that start clos
             grades.some(({ cells }) => cells[i + 1]?.value != null),
           ] as const,
       ),
-      // oracle-change: User feedback shows with any app’s grade or plain count, the original included.
+      // oracle-change: User feedback shows with any app’s grade or 20 reports, the original included.
       [
         "User feedback",
         [originalValues(page.originalScores), ...grades].some(
-          ({ cells }) => cells[3]?.value != null || Boolean(cells[3]?.count),
+          ({ cells }) =>
+            cells[3]?.value != null || (cells[3]?.count ?? 0) >= 20,
         ),
       ],
       ["Development", true],
@@ -797,14 +800,13 @@ it("gives every English comparison a table and sourced questions that start clos
     for (const match of html.matchAll(/href="#([^"]+)"/g)) {
       expect(html).toContain('id="' + match[1] + '"');
     }
-    const noActivity = ["superhuman", "gmail", "google-calendar"];
     // oracle-change: User feedback now sits inside each app's section, before the matrix.
     const ids = [
       "interface",
       ...(html.includes('id="reports"') ? ["reports"] : []),
       "matrix",
-      // oracle-change: No product in these guides has public activity since Agent-Native Mail and Calendar no longer count the templates.
-      ...(noActivity.includes(slug) ? [] : ["development"]),
+      // oracle-change: Every guide has public activity again, since Thunderbird joined the mail and calendar pages.
+      "development",
       "customization",
       ...(html.includes('id="editor-mods"') ? ["editor-mods"] : []),
       "recommendation",
@@ -872,8 +874,9 @@ it.each(["tinypng", "lucidchart", "miro", "outlook"])(
       (match) => match[0],
     );
     // oracle-change: Mermaid opens the Miro guide. Mermaid and drawDB open the Lucidchart guide.
-    // oracle-change: Neither TinyPNG nor Squoosh has a cleared opening picture.
-    const count = { tinypng: 0, lucidchart: 2, miro: 1, outlook: 2 }[slug];
+    // oracle-change: MAZANOKE opens the TinyPNG guide. Neither TinyPNG nor Squoosh has a cleared opening picture.
+    // oracle-change: Thunderbird adds a third screenshot to the Outlook guide.
+    const count = { tinypng: 1, lucidchart: 2, miro: 1, outlook: 3 }[slug];
     expect(screenshots).toHaveLength(count ?? 0);
     expect(Boolean(screenshots[0]?.includes("/mermaid-review/"))).toBe(
       slug === "miro" || slug === "lucidchart",
@@ -948,8 +951,49 @@ it("says which edition of Pixelmator Pro has the grade", async () => {
   )?.markdown;
   const edition = "We graded version 5.0 of Pixelmator Pro";
   expect(originalValues(page.originalScores).cells[0]?.value).not.toBeNull();
-  expect(html.split('id="option-original"')[0]).toContain(edition);
+  expect(html.split('id="interface"')[0]).toContain(edition);
   expect(markdown).toContain(edition);
+});
+
+it("shows the alternatives first and the original app last", async () => {
+  const path = "/apps/alternatives/lightroom/";
+  const page = await loader({
+    params: { slug: "lightroom" },
+    request: new Request(siteUrl + path),
+  });
+  if (!("title" in page)) throw new Error("Missing Lightroom guide");
+  const html = renderToStaticMarkup(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter initialEntries={[path]}>
+        <StoreAlternatives page={page} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  // The front picture is darktable’s first slide, so its clip plays there too.
+  expect(html.split("<table")[0]).toContain("<video");
+  const order = [
+    ...Object.keys(alternativesGuide("lightroom")?.apps ?? {}),
+    "original",
+  ].map((id) => "option-" + id);
+  expect(order.length).toBeGreaterThan(2);
+  const found = (text: string, pattern: RegExp) =>
+    [...text.matchAll(pattern)].map(([, id]) => id);
+  expect(found(html, / id="(option-[^"]+)"/g)).toEqual(order);
+  // The menu marks the app being read, so it follows the page.
+  const menu = html.split('popover="auto"')[1]?.split("</ul>")[0] ?? "";
+  expect(found(menu, /href="#(option-[^"]+)"/g)).toEqual(order);
+  // The table keeps the original first, to compare against.
+  const table = html.split("<tbody")[1]?.split("</tbody>")[0] ?? "";
+  expect(found(table, /href="#(option-[^"]+)"/g)[0]).toBe("option-original");
+  const markdown =
+    buildAlternativesPages("true").find((item) => item.path === path)
+      ?.markdown ?? "";
+  const products = markdown
+    .split("## Top alternatives")[1]
+    ?.split("\n## ")[0]
+    ?.match(/^### .+/gm);
+  expect(products).toHaveLength(order.length);
+  expect(products?.at(-1)).toContain("Lightroom");
 });
 
 it.each([
@@ -974,5 +1018,30 @@ it.each([
     const poster = appClip({ id })?.poster;
     assert.isDefined(poster);
     expect(html).not.toContain(poster);
+  },
+);
+
+it.each([
+  ["after-effects", "effectcraft"],
+  ["after-effects", "hyperframes"],
+  ["solidworks", "solidcraft"],
+])(
+  "shows the clip at the top of the %s guide and in %s’s section",
+  async (slug, id) => {
+    const request = new Request(siteUrl + "/apps/alternatives/" + slug + "/");
+    const page = await loader({ params: { slug }, request });
+    if (!("title" in page)) throw new Error("Expected a comparison");
+    const html = renderToStaticMarkup(
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <MemoryRouter>
+          <StoreAlternatives page={page} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+    const poster = appClip({ id })?.poster;
+    assert.isDefined(poster);
+    expect(html.split("<table")[0]).toContain(poster);
+    const section = html.split(`id="option-${id}"`).at(1);
+    expect(section?.split("</section>")[0]).toContain(poster);
   },
 );

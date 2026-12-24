@@ -4,6 +4,7 @@ import {
   type AppGroupId,
   apps,
   canPromote,
+  isListed,
   isReleased,
   groupForApp,
 } from "./store-content";
@@ -239,13 +240,19 @@ const siteClips: Record<string, ModClip> = {
       alt: "A PDF of landscape pictures in PdfCraft. Find blank pages in the Edit menu selects two blank pages, and page 3 gets a blue frame in the thumbnails. Then the first page is selected again.",
     },
   },
+  "vscode-agent-workbench": {
+    src: "/store-preview/mods/vscode-agent-workbench.mp4?v=4d29896a09",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/vscode-agent-workbench-result.webp?v=b03cecc2b5",
+      alt: "Agent Workbench: a finished agent session opens, then the changes it made to a file, in one dark window. Then the first session opens again.",
+    },
+  },
 };
 
-/** These mods show their still until they get a new clip. */
-const stillOnly = new Set(["vscode-agent-workbench"]);
-
 export function modVideo(mod: Mod): ModClip | undefined {
-  if (stillOnly.has(mod.id)) return undefined;
   const clips: Record<string, StoreClip> = videos;
   return siteClips[mod.id] ?? clips[mod.id];
 }
@@ -775,6 +782,18 @@ export const mods = [
   { id: "immich-rank-sharpness", app: "immich", width: 1408, height: 880 },
   { id: "posthog-pin-baseline", app: "posthog", width: 1600, height: 1000 },
   { id: "univer-keep-latest", app: "univer", width: 2880, height: 1800 },
+  {
+    id: "actual-budget-check-balances",
+    app: "actual-budget",
+    width: 2880,
+    height: 1800,
+  },
+  {
+    id: "actual-budget-find-repeats",
+    app: "actual-budget",
+    width: 2880,
+    height: 1800,
+  },
   { id: "clips-copy-chapters", app: "clips", width: 1184, height: 740 },
   { id: "clips-loop-selection", app: "clips", width: 1216, height: 760 },
   { id: "design-check-tap-zones", app: "design", width: 1056, height: 660 },
@@ -1073,7 +1092,7 @@ export const pictureRevisions: Record<string, string> = {
   "excalidraw-slides": "12e18accae",
   "excalidraw-tidy-diagram": "a6ab39d893",
   "excalidraw-tidy-diagram-before": "b835285028",
-  "figcraft-check-tap-zones": "220730f9da",
+  "figcraft-check-tap-zones": "e41b92ecad",
   "figcraft-classic-tools": "b55497cfde",
   "figcraft-compare-gaps": "36da55f0eb",
   "figcraft-simulate-colorblindness": "aec3ab0e8c",
@@ -1255,6 +1274,8 @@ export const illustratedMods = [
   "soundcraft-select-alternates",
   "soundcraft-strum-chords",
   "squoosh-batch-compression",
+  "actual-budget-check-balances",
+  "actual-budget-find-repeats",
   "stackedit-check-anchors",
   "stackedit-paste-table",
   "svgedit-merge-shades",
@@ -1278,7 +1299,7 @@ export const illustratedMods = [
 ].flatMap((id) => mods.find((mod) => mod.id === id) ?? []);
 
 export const featuredMods = illustratedMods.filter(
-  (mod) => isReleased(mod.app) && canPromote(mod.app) && modImage(mod),
+  (mod) => isListed(mod.app) && canPromote(mod.app) && modImage(mod),
 );
 
 // Lead each shelf with a mod that makes sense without knowing the app's field.

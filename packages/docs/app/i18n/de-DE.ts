@@ -186,6 +186,18 @@ const deDE = {
     univerLimit:
       "Diese Version von Univer kann keine Excel-Dateien importieren oder exportieren.",
     modGuides: {
+      "actual-budget-check-balances": {
+        task: "Einen YNAB-Export vor dem Import prüfen",
+        workflow:
+          "Wähle Import my budget → nYNAB → Check balances without importing und dann den JSON-Export deines Plans. Konten, deren gemeldeter Stand von den Buchungen abweicht, stehen oben und sind mit Different markiert. Die Summen enthalten auch künftige Buchungen, daher kann eine Abweichung am Exportdatum liegen. Importiert wird erst, wenn du zurückgehst und die Datei erneut auswählst.",
+        alt: "Das Fenster Check balances zeigt drei Konten. Everyday Card ist mit Different markiert, die beiden anderen mit Matches.",
+      },
+      "actual-budget-find-repeats": {
+        task: "Möglicherweise doppelt erfasste Zahlungen finden",
+        workflow:
+          "Öffne ein Konto, entferne Suche und Filter und wähle im Kontomenü Find possible duplicates. Zahlungen oder Eingänge mit gleichem Empfänger, Datum und Betrag stehen direkt untereinander. Lies die Notizen, bevor du etwas löschst, denn auch zwei gleiche Einträge können beide stimmen. Starte die Prüfung nach einer Änderung erneut.",
+        alt: "Everyday Card, gefiltert auf drei Paare gleicher Zahlungen an ein Kino, eine Tankstelle und ein Lebensmittelgeschäft.",
+      },
       "figcraft-swatch-pinning": {
         task: "Deine Markenfarben mit einem Klick erreichbar halten",
         workflow:
@@ -373,13 +385,14 @@ const deDE = {
       },
       "ghostty-tag-agent": {
         requires:
-          "Nur für Macs mit Apple-Chip. Benötigt Xcode 26, Zig 0.17.0, gettext, Node.js 22.18 oder neuer und ein angemeldetes Claude Code oder Codex.",
+          "Nur für Macs mit Apple-Chip. Benötigt Xcode 26 mit der Metal-Toolchain, Zig 0.17.0, gettext, Node.js 22.18 oder neuer, 3 GB freien Speicher und ein angemeldetes Claude Code oder Codex.",
         task: "Einen vorgeschlagenen Befehl ändern",
         workflow:
           "Gib an der leeren Eingabeaufforderung @claude oder @codex ein und frag nach dem Fehler. Der Agent erklärt ihn und trägt einen Befehl ein. Mit Command-R bittest du um eine Änderung. Nichts wird ausgeführt, bis du die Eingabetaste drückst.",
         beforeAlt:
           "Das Terminal meldet, dass Port 3000 reserviert ist. Claude hat PORT=3001 npm run dev eingetragen, darunter steht eine kurze Erklärung.",
         alt: "Nach einer Rückfrage wurde PORT=3002 npm run dev ausgeführt und der Server ist auf Port 3002 bereit.",
+        clipNote: "Tippen und Warten sind beschleunigt.",
       },
       "ghostty-toggle-tabs": {
         task: "Zurück zum zuletzt aktiven Terminal-Tab springen",
@@ -428,7 +441,7 @@ const deDE = {
         intro:
           "Der Chat bleibt neben deinem Code, und die Sitzungen deiner Agenten findest du in einem eigenen Fenster. Das Aussehen ist für dunkle Themes gemacht. Bei hellen Themes und Themes mit hohem Kontrast siehst du das Standardaussehen von VS Code.",
         requires:
-          "Nur für Mac. Benötigt Xcode Command Line Tools, Node.js 22.18 oder neuer, Git und 12 GB freien Speicher. Die erste Installation dauert etwa 5 Minuten. Für den Chat brauchst du einen eigenen Agenten. Bei den meisten musst du dich anmelden.",
+          "Nur für Mac. Benötigt Xcode Command Line Tools, Node.js 22.18 oder neuer, Git und 12 GB freien Speicher. Für den Chat brauchst du einen eigenen Agenten. Bei den meisten musst du dich anmelden. Committe deine Arbeit, bevor du „Start Over“ verwendest oder eine frühere Nachricht bearbeitest: VS Code kann die Dateiänderungen des Agenten rückgängig machen und damit auch alles, was du danach in diesen Dateien geändert hast. Zum Aktualisieren beendest du My Code, führst npx an-mod@latest remove vscode-agent-workbench --repo vscode aus und danach noch einmal den Installationsbefehl.",
         task: "Fragen zum Code stellen, den du gerade liest",
         workflow:
           "Öffne den Chat mit Command-I. Markiere Code und hänge ihn mit Command-L an. Mit Command-E wechselst du zwischen dem Editor und dem Fenster „Agents“. Das gezeigte Projekt ist erfunden.",
@@ -625,6 +638,8 @@ const deDE = {
       "excalidraw-run-diagram": "Diagramm abspielen",
       "drawdb-copy-join": "JOIN kopieren",
       "drawdb-find-unindexed-keys": "Schlüssel ohne Index finden",
+      "actual-budget-check-balances": "Kontostände prüfen",
+      "actual-budget-find-repeats": "Mögliche Duplikate finden",
       "stackedit-paste-table": "Tabelle einfügen",
       "stackedit-check-anchors": "Anker prüfen",
       "mermaid-rename-node": "Umbenennung prüfen",
@@ -709,6 +724,10 @@ const deDE = {
         "Kopiere den kürzesten SQL-JOIN zwischen zwei Tabellen.",
       "drawdb-find-unindexed-keys":
         "Finde Fremdschlüssel ohne passenden Index.",
+      "actual-budget-check-balances":
+        "Vergleiche vor dem Import die Kontostände einer YNAB-Datei mit ihren Buchungen.",
+      "actual-budget-find-repeats":
+        "Zeige Buchungen mit gleichem Konto, Empfänger, Datum und Betrag.",
       "stackedit-paste-table":
         "Füge kopierte Zellen aus einer Tabellenkalkulation als Markdown-Tabelle in den Editor ein.",
       "stackedit-check-anchors":
@@ -1098,6 +1117,8 @@ const deDE = {
       },
     },
     freeAlternative: "Kostenlose Open-Source-Alternative zu {{product}}",
+    getPaused:
+      "Der Download ist pausiert, bis wir einen Absturz bei RAW-Fotos behoben haben.",
     excalidrawIntro:
       "Skizziere ein Flussdiagramm auf einem gemeinsamen Whiteboard. Füge Tidy diagram hinzu, um verbundene Formen auszurichten, oder füge Zellen aus einer Tabellenkalkulation als bearbeitbare Tabelle ein.",
     otherAlternatives: "Weitere Alternativen zu {{product}}",
@@ -1225,7 +1246,7 @@ const deDE = {
       photocraft: "Bearbeite Fotos, Masken und PSD-Ebenen.",
       vectorcraft: "Zeichne Vektoren und passe Pfade an.",
       filmcraft: "Schneide Videos und passe Ton und Farben an.",
-      lightcraft: "Entwickle RAW-Fotos und korrigiere Licht und Farbe.",
+      lightcraft: "Bearbeite Fotos und korrigiere Licht und Farbe.",
       pdfcraft: "Lies, ordne und schütze PDFs.",
       effectcraft: "Erstelle Animationen und visuelle Effekte.",
       designcraft: "Gestalte Druckseiten.",
@@ -1252,6 +1273,8 @@ const deDE = {
       mermaid: "Erzeuge Fluss- und Sequenzdiagramme aus Text.",
       squoosh: "Komprimiere Bilder und vergleiche die Qualität.",
       jsoncrack: "Erkunde JSON als interaktiven Graphen.",
+      "actual-budget":
+        "Plane ein Monatsbudget, das auf deinem Computer bleibt.",
       stackedit: "Schreibe Markdown mit Live-Vorschau.",
       svgedit: "Zeichne Symbole und bearbeite SVGs.",
       jspaint: "Male mit klassischen Pixelpinseln.",

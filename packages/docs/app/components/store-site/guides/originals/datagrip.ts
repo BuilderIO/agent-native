@@ -1,3 +1,4 @@
+import { datagripPerformance } from "../datagrip-performance";
 import type { OriginalGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -45,11 +46,6 @@ export const datagrip: OriginalGuide = {
       "for a simple view of your query and the rows it returns",
     ],
     [
-      "DbGate",
-      "https://github.com/dbgate/dbgate#readme",
-      "for working with MongoDB and SQL databases in one free app, according to DbGate’s list of supported databases",
-    ],
-    [
       "pgAdmin",
       "https://www.pgadmin.org/",
       "for a picture of how PostgreSQL runs a query",
@@ -61,6 +57,7 @@ export const datagrip: OriginalGuide = {
     ],
   ],
   guideLink: "Compare DataGrip alternatives",
+  performance: datagripPerformance,
   studies: [
     {
       kind: "images",

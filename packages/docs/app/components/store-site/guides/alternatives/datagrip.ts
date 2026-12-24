@@ -3,9 +3,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const datagripAlternatives: AlternativesGuide = {
   slug: "datagrip",
-  lead: "**DataGrip** is free for non-commercial use, but a subscription adds up if you only need it for the occasional query at work. Could **DBeaver Community** take its place when you need to change a table or untangle a query?",
+  lead: "**DataGrip** is free for non-commercial use, but a subscription adds up if you only need it for the occasional query at work. Could **DBeaver Community** or **DbGate Community** take its place when you need to change a table or untangle a query?",
   overview:
-    "**DBeaver is free even for paid work.** You can map an unfamiliar database, run a query and check the SQL behind an edit before you save it. Keep DataGrip if you often change the structure of a database and want help updating the queries that depend on it.",
+    "**Both free apps are free for paid work too.** DBeaver covers the most kinds of database, and you can check the SQL behind an edit before you save it. DbGate includes MongoDB for free and writes the matching join from your table links. Keep DataGrip if you often change the structure of a database and want help updating the queries that depend on it.",
   original: {
     intro:
       "DataGrip is JetBrains’ SQL editor, free for non-commercial use and available by subscription for paid work.",
@@ -254,5 +254,96 @@ export const datagripAlternatives: AlternativesGuide = {
         ],
       },
     },
+    dbgate: {
+      intro:
+        "DbGate Community is a free, open source database app for SQL databases and MongoDB.",
+      slides: [
+        {
+          src: "/store-preview/guides/datagrip/query-dbgate.webp",
+          alt: "Airline routes ranked by revenue in DbGate, with the query above the results.",
+          caption:
+            "DbGate keeps your tables, your query and the results in one window.",
+        },
+        {
+          src: "/store-preview/guides/datagrip/plan-dbgate.webp",
+          alt: "A query plan as text in DbGate, from running EXPLAIN ANALYZE yourself.",
+          caption:
+            "DbGate shows a query plan as text after you run EXPLAIN yourself. DataGrip and DBeaver draw it as a tree with costs.",
+        },
+      ],
+      review: {
+        intro:
+          "**DbGate keeps your tables, your query and the results in one window, in a free edition you can use at paid work.** Table editing with a SQL preview, a diagram of your tables and imports and exports are all in it.",
+        good: [
+          "**MongoDB is free.** DbGate lists MongoDB, DuckDB and Firebird among its supported databases with no Premium mark, so MongoDB is free here where DBeaver holds it back for paid editions.",
+          "**You can check a change before it runs.** Held edits sit in a change list, and DbGate previews the SQL script before you save.",
+          "**It writes the join for you.** Insert SQL Join fills in the matching columns from the foreign key between your tables.",
+        ],
+        bad: [
+          "**Comparing databases needs Premium.** DbGate’s compare tool moved to its paid Premium edition, so checking two databases against each other costs extra.",
+          "**There is no plan view of its own.** You can run EXPLAIN yourself and read the result as text. A built-in plan display is still an open request in DbGate’s issue list, so slow-query work stays in another app.",
+          "**Renaming does not update your saved SQL.** We found no way to update saved queries that use the old column name. Search your saved SQL for it after a rename.",
+        ],
+        questions: [
+          {
+            q: "Is DbGate free to use at work?",
+            a: "Yes. DbGate Community is GPL-3.0 and free for any purpose, its maker says. Premium adds features such as database compare, charts and the AI assistant.",
+            sources: [
+              [
+                "DbGate’s README",
+                "https://github.com/dbgate/dbgate/blob/v7.4.0/README.md",
+              ],
+              [
+                "DbGate Community downloads",
+                "https://www.dbgate.io/download-community/",
+              ],
+            ],
+          },
+          {
+            q: "Which databases does free DbGate cover?",
+            a: "Its maker lists PostgreSQL, MySQL, MariaDB, CockroachDB, SQL Server, Oracle, SQLite, DuckDB, Firebird, ClickHouse, Cassandra, MongoDB and Redis. Amazon Redshift and a few others need Premium.",
+            sources: [
+              [
+                "DbGate’s supported databases",
+                "https://github.com/dbgate/dbgate/blob/v7.4.0/README.md",
+              ],
+            ],
+          },
+          {
+            q: "Can DbGate compare two databases or chart a result for free?",
+            a: "No. Its maker moved the compare tool, the visual query designer and charts to Premium.",
+            sources: [
+              [
+                "DbGate’s changelog",
+                "https://github.com/dbgate/dbgate/blob/v7.4.0/CHANGELOG.md",
+              ],
+              [
+                "DbGate’s chart component",
+                "https://github.com/dbgate/dbgate/blob/v7.4.0/packages/web/src/charts/JslChart.svelte",
+              ],
+            ],
+          },
+          {
+            q: "Can a coding agent use my database through DbGate?",
+            a: "Yes, through MCP, a common way to connect an AI agent to other apps. In free DbGate, the agent can look at your data but not change it. Letting it make changes needs Team Premium.",
+            sources: [
+              [
+                "DbGate’s changelog",
+                "https://github.com/dbgate/dbgate/blob/v7.4.0/CHANGELOG.md",
+              ],
+            ],
+          },
+        ],
+      },
+    },
   },
+  outside: [
+    {
+      id: "dbgate",
+      name: "DbGate",
+      icon: "dbgate.png",
+      href: "https://www.dbgate.io/",
+      action: "Visit DbGate",
+    },
+  ],
 };

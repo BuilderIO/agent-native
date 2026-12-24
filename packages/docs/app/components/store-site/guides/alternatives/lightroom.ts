@@ -4,9 +4,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const lightroomAlternatives: AlternativesGuide = {
   slug: "lightroom",
-  lead: "A Lightroom library holds years of ratings, albums and edits along with the photos. **How much of that work can you take with you if you switch to LightCraft for free?**",
+  lead: "A Lightroom library holds years of ratings, albums and edits along with the photos. **How much of that work can you take with you if you switch to darktable or LightCraft for free?**",
   overview:
-    "**Keep Lightroom if you edit on your phone or share albums online.** If you work on one computer, try LightCraft on a shoot you’ve already finished. Compare skin tones and bright skies with your finished photos before you move the rest.",
+    "**Keep Lightroom if you edit on your phone or share albums online.** If you work on one computer, darktable has had years of steady work and gives you more control. LightCraft looks and works more like Lightroom. Try one on a shoot you’ve already finished. Compare skin tones and bright skies with your finished photos before you move the rest.",
   original: {
     intro:
       "Adobe Lightroom is where many photographers sort, edit and store their pictures, from a quick phone fix to a whole wedding.",
@@ -127,9 +127,116 @@ export const lightroomAlternatives: AlternativesGuide = {
     },
   },
   apps: {
+    darktable: {
+      intro:
+        "darktable is a free, open-source photo organizer and RAW editor for Mac, Windows and Linux. **Expect deep controls and a slow first week.**",
+      slides: [
+        {
+          ...clipSlide({
+            src: "/store-preview/guides/lightroom/darktable-compare-clip.mp4?v=728fed7dbe",
+            poster:
+              "/store-preview/guides/lightroom/darktable-compare-clip.webp?v=8bbe2adadb",
+            width: 1280,
+            height: 800,
+            alt: "A misty heath at sunrise in darktable. A dividing line glides across the photo and back, with a darker version on its left and a brighter one on its right.",
+            caption:
+              "darktable can show two versions of an edit side by side. **Drag the line to compare them.**",
+          }),
+          credit: {
+            text: "Photo: Kees, CC0",
+            href: "https://discuss.pixls.us/t/13804",
+          },
+        },
+        {
+          src: "/store-preview/guides/lightroom/mask-darktable.webp",
+          alt: "The heath photo in darktable with a yellow overlay across the sky and a mask panel on the right",
+          caption:
+            "Yellow shows the part darktable will darken, fading out before the flowers. Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
+          credit: {
+            text: "Photo: Kees, CC0",
+            href: "https://discuss.pixls.us/t/13804",
+          },
+        },
+        {
+          src: "/store-preview/guides/lightroom/grid-darktable.webp",
+          alt: "Seven photos in darktable’s grid with star ratings under each one",
+          caption:
+            "Rate your photos with stars in darktable’s grid, then filter by rating along the top. Photos: Kees, indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
+          credit: {
+            text: "Photo: Kees, CC0",
+            href: "https://discuss.pixls.us/t/13804",
+          },
+        },
+      ],
+      review: {
+        intro:
+          "darktable opens your own folders of photos, not a cloud library. You star and tag shots in one view, called the lighttable, and edit them in another, the darkroom. Your originals stay untouched, and every edit is saved in a small file beside them.",
+        good: [
+          "**It has been maintained for years.** New versions still come out several times a year, and it reads RAW files from most modern cameras.",
+          "**Your edits stay with your photos.** darktable never changes the original file. Ratings, tags and edits sit in small XMP files you can copy and back up with your photos.",
+          "**It covers the everyday jobs.** Its manual covers star ratings, albums that fill themselves, comparing shots side by side, copying edits across a shoot, HDR and printing.",
+        ],
+        bad: [
+          "**macOS can block it at first.** The Mac download isn’t signed by a developer. Its makers say to open Privacy and Security in System Settings and allow darktable there.",
+          "**Plan to learn its ways.** darktable has many tools with names of their own, so the first week is slow. Try it on a finished shoot first.",
+          "**AI tools take some setup.** You can click a subject to select it, clean up noise and enlarge photos with AI, but you turn that on and download a model for each job first. There’s no Sky or Subject button.",
+          "**Your photos stay on one computer.** There’s no phone app and no online storage. To use a second computer, you sync the folders yourself.",
+        ],
+        questions: [
+          {
+            q: "Will my Lightroom edits open in darktable?",
+            a: "**Partly, if Lightroom saved a settings file (XMP) beside the photo.** darktable reads ratings, color labels, tags and some edits, such as exposure and crop, from it. Its makers warn that the result won’t match Lightroom exactly, so check a few finished photos first.",
+            sources: [
+              [
+                "darktable’s manual on importing sidecar files from other apps",
+                "https://docs.darktable.org/usermanual/5.8/en/overview/sidecar-files/sidecar-import/",
+              ],
+            ],
+          },
+          {
+            q: "Can darktable select the sky or a person for me?",
+            a: "**Yes, after some setup.** Turn on its AI features, download a model, then click the sky or the person and darktable outlines it. It can’t find hair, skin or teeth for you.",
+            sources: [
+              [
+                "darktable’s AI masking page",
+                "https://docs.darktable.org/usermanual/5.8/en/darkroom/masking-and-blending/masks/ai-masking/",
+              ],
+              [
+                "darktable’s AI features overview",
+                "https://docs.darktable.org/usermanual/5.8/en/special-topics/ai/overview/",
+              ],
+            ],
+          },
+          {
+            q: "How do I open darktable on a Mac if macOS blocks it?",
+            a: "Its makers say to **open System Settings, go to Privacy and Security, scroll down to Security and allow darktable.** We checked the Mac download of version 5.8.0 on December 24, 2026, and it had no developer signature. Get it only from the makers’ own site.",
+            sources: [
+              [
+                "darktable’s install page",
+                "https://www.darktable.org/install/",
+              ],
+            ],
+          },
+          {
+            q: "Does darktable cost anything, or need an account?",
+            a: "**No.** You download it free for Mac, Windows or Linux from its makers’ site, and it keeps its library database on your own computer. ",
+            sources: [
+              [
+                "darktable’s install page",
+                "https://www.darktable.org/install/",
+              ],
+              [
+                "darktable’s manual on using multiple computers",
+                "https://docs.darktable.org/usermanual/5.8/en/special-topics/multiple-computers/",
+              ],
+            ],
+          },
+        ],
+      },
+    },
     lightcraft: {
       intro:
-        "LightCraft is a free photo editor and organizer. **Get installs the 0.22.0 web edition. Our clips show the web edition, and our pictures show LightCraft 0.23.0 for Mac.**",
+        "LightCraft is a free photo editor and organizer. **Agent-Native Desktop has the 0.22.0 web edition. Our clips show the web edition, and our pictures show LightCraft 0.23.0 for Mac.** In our tests, LightCraft’s web edition, the one in Agent-Native Desktop, crashed every time we used RAW photos, even a single one from a Nikon, Sony or Canon camera. That was version 0.22.0. JPEGs worked. LightCraft’s Mac app, version 0.23.0, opened our Canon RAW photos. We’ve paused Get for LightCraft until the crash is fixed.",
       slides: [
         {
           src: "/store-preview/guides/lightroom/edit-lightcraft.webp",
@@ -162,6 +269,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           "**Sorting feels familiar.** In LightCraft for Mac, we compared two shots side by side, rated photos and flagged favorites.",
         ],
         bad: [
+          "**Use the Mac app for RAW files.** The web edition in Agent-Native Desktop crashed every time we used them.",
           "**Check the color of your RAW files.** PHLEARN and Manuel Rossi both found that older versions of LightCraft gave their photos a flatter look than Lightroom. Compare a few of your own pictures before switching.",
           "**Check the edges of automatic masks.** On a lake photo in the web edition, Sky selected part of the mountains too. For more control, draw a gradient by hand.",
           "**Keep a backup.** LightCraft’s makers call it alpha software. It doesn’t keep a second copy of your library online.",
@@ -187,7 +295,7 @@ export const lightroomAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Does LightCraft work with my camera?",
-            a: "**Check the camera model and the file format.** LightCraft’s camera list says Nikon High Efficiency files and compressed Olympus and OM System files open only as previews. Try a few RAW files from your camera before moving a whole shoot.",
+            a: "**Check the edition, the camera model and the file format.** The web edition in Agent-Native Desktop, version 0.22.0, crashed every time we used RAW photos. LightCraft for Mac opened our Canon ones. LightCraft’s camera list says Nikon High Efficiency files and compressed Olympus and OM System files open only as previews. Try a few RAW files from your camera before moving a whole shoot.",
             sources: [
               [
                 "LightCraft’s camera notes",
@@ -229,6 +337,15 @@ export const lightroomAlternatives: AlternativesGuide = {
       },
     },
   },
+  outside: [
+    {
+      id: "darktable",
+      name: "darktable",
+      icon: "darktable.png",
+      href: "https://www.darktable.org/",
+      action: "Visit darktable",
+    },
+  ],
   credits: [
     {
       text: "Heath at sunrise, two photos: Kees, CC0",

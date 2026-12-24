@@ -1,13 +1,18 @@
 import { IconArrowDown } from "@tabler/icons-react";
 import { Fragment, type ReactNode } from "react";
 
-import { options, prices } from "./store-comparison-sources";
+import {
+  customizationGrades,
+  options,
+  priceGrade,
+  prices,
+} from "./store-comparison-sources";
 import type { App } from "./store-content";
 import { development } from "./store-development";
 import { appIcon, EvenIcon } from "./store-even-icon";
 import type { Fieldwork } from "./store-fieldwork";
 import { guideScore } from "./store-file-results";
-import { Grade } from "./store-grade";
+import { Grade, gradeColors } from "./store-grade";
 import { GradeLink, type gradePanels } from "./store-grade-preview";
 import { validSeries } from "./store-performance-reading";
 import { GuideQuestion } from "./store-question-columns";
@@ -28,7 +33,7 @@ import {
 const copy = {
   app: "App",
   table: "Grades for each app",
-  reasons: "Why some grades are missing",
+  about: "About these grades",
   method: "How we grade",
   columns: [...gradeColumns, "Price", "Customization"],
   levels: {
@@ -136,15 +141,17 @@ export function GradeTable({
   /** Adds a panel to every grade of a product. */
   panels?: ((product: GradedProduct) => GradePanels) | undefined;
 }) {
-  const { shown, files, note, reasons } = gradeCoverage(products);
-  const explanations = reasons.map(({ label, sentence }) => (
-    <p
-      key={sentence}
-      className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]"
-    >
-      <strong className="font-medium">{label}:</strong> {sentence}
-    </p>
-  ));
+  const { shown, files, details, note, reasons } = gradeCoverage(products);
+  const lines = (notes: typeof reasons) =>
+    notes.map(({ label, sentence }) => (
+      <p
+        key={label + sentence}
+        className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]"
+      >
+        <strong className="font-medium">{label}:</strong> {sentence}
+      </p>
+    ));
+  const about = details.length + files.length + reasons.length > 0 || note;
   const labels = copy.columns.filter((_, i) => shown[i] ?? true);
   return (
     <div>
@@ -190,25 +197,26 @@ export function GradeTable({
           </tbody>
         </table>
       </div>
-      {files.map((text) => (
-        <p
-          key={text}
-          className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]"
-        >
-          {text}
-        </p>
-      ))}
-      {reasons.length > 4 ? (
-        <GuideQuestion question={copy.reasons}>
-          <div className="pb-6">{explanations}</div>
+      {about && (
+        <GuideQuestion question={copy.about}>
+          <div className="pb-6">
+            {lines(details)}
+            {files.map((text) => (
+              <p
+                key={text}
+                className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]"
+              >
+                {text}
+              </p>
+            ))}
+            {lines(reasons)}
+            {note && (
+              <p className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]">
+                {note}
+              </p>
+            )}
+          </div>
         </GuideQuestion>
-      ) : (
-        explanations
-      )}
-      {note && (
-        <p className="mt-3 mb-6 text-sm text-[var(--b-text-secondary)]">
-          {note}
-        </p>
       )}
     </div>
   );
@@ -263,8 +271,16 @@ function Row({
   const label =
     "flex w-fit items-center gap-3 min-[360px]:max-[400px]:gap-2 sm:whitespace-nowrap";
   const extras = [
-    [price && <Price label={price.label} />, "#prices"],
-    [custom && copy.levels[custom], "#customization"],
+    [
+      price && <Price label={price.label} />,
+      "#prices",
+      price && priceGrade(price.label),
+    ],
+    [
+      custom && copy.levels[custom],
+      "#customization",
+      custom && customizationGrades[custom],
+    ],
   ] as const;
   return (
     <tr id={id && "score-" + id} className="scroll-mt-32">
@@ -292,12 +308,13 @@ function Row({
         (item, i) => {
           if (!shown[i]) return [];
           const { value, href, soFar } = item;
-          // This A has no number, and a score “so far” isn’t finished, so both
+          // This A has no number, and an unfinished score can change, so both
           // always come with their reason.
           const reason =
             item.standard ??
             (soFar && pending ? pendingText(pending, name) : undefined);
-          const text = gradeText(item);
+          // A borderline score’s range is under the table.
+          const text = gradeText({ ...item, range: undefined });
           const column = copy.columns[i] ?? "";
           const panel =
             panels?.find((entry) => entry.label === column) ??
@@ -311,25 +328,12 @@ function Row({
                 </p>
               ),
             });
-          const mark =
+          const grade =
             value == null ? (
               <span className={plain}>{text}</span>
             ) : (
-              <Grade
-                value={value}
-                standard={Boolean(item.standard)}
-                range={item.range}
-                soFar={soFar}
-              />
+              <Grade value={value} standard={Boolean(item.standard)} bare />
             );
-          const grade = item.sourceNote ? (
-            <span className="flex flex-col items-start gap-1">
-              {mark}
-              <span className={plain}>{item.sourceNote}</span>
-            </span>
-          ) : (
-            mark
-          );
           return (
             <td
               key={copy.columns[i]}
@@ -354,9 +358,7 @@ function Row({
                 <a
                   href={item.performanceHref ?? "#" + href}
                   className={cell}
-                  aria-label={[name, copy.columns[i], text, item.sourceNote]
-                    .filter(Boolean)
-                    .join(" · ")}
+                  aria-label={[name, copy.columns[i], text].join(" · ")}
                 >
                   {grade}
                 </a>
@@ -365,10 +367,20 @@ function Row({
           );
         },
       )}
-      {extras.map(([text, target]) => (
+      {extras.map(([text, target, grade]) => (
         <td key={target} className={"p-0" + above + line}>
           {text && (
-            <a href={target} className={cell + " " + plain}>
+            <a
+              href={target}
+              className={
+                cell +
+                " " +
+                (grade
+                  ? "text-sm leading-snug font-medium whitespace-normal wrap-anywhere " +
+                    gradeColors[grade]
+                  : plain)
+              }
+            >
               {text}
             </a>
           )}

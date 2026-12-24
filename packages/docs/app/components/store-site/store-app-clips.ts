@@ -1,5 +1,11 @@
 import type { StoreClip } from "../../../../mods/desktop/store/videoPlayback";
-import { wordcraftReport } from "./guides/clips";
+import {
+  effectcraftIntro,
+  hyperframesFilm,
+  solidcraftPlate,
+  wordcraftReport,
+} from "./guides/clips";
+import type { AppGuide, GuideWindow } from "./guides/types";
 import type { App } from "./store-content";
 
 /**
@@ -31,19 +37,20 @@ const clips: Record<string, AppClip> = {
     height: 800,
     alt: "drawDB with a made-up botanic garden database of eleven linked tables. The plants table is dragged up between two others, its lines follow, and then it goes back.",
   },
-  effectcraft: {
-    src: "/store-preview/apps/effectcraft-clip.mp4?v=6ace62dbad",
-    poster: "/store-preview/apps/effectcraft-clip.webp?v=66371f8029",
-    width: 1280,
-    height: 778,
-    alt: "EffectCraft editor: dragging the playhead unbuilds the glowing rings and title to a half-built start, then builds them back to the finished title.",
-  },
+  effectcraft: effectcraftIntro,
   excalidraw: {
     src: "/store-preview/apps/excalidraw-clip.mp4?v=9d0694b9b6",
     poster: "/store-preview/apps/excalidraw-clip.webp?v=cdcca68efa",
     width: 1280,
     height: 800,
     alt: "A launch plan in Excalidraw. The Build box is dragged to the right and back, and its arrows stay attached.",
+  },
+  figcraft: {
+    src: "/store-preview/apps/figcraft-clip.mp4?v=f50ee5e1e0",
+    poster: "/store-preview/apps/figcraft-clip.webp?v=7faade169a",
+    width: 1280,
+    height: 800,
+    alt: "FigCraft with a travel page called Where to next? and four photo cards: Desert, Coast, Garden and City. The pointer drags the Desert card to third place, the other cards move over, and then it goes back.",
   },
   filmcraft: {
     src: "/store-preview/apps/filmcraft-clip.mp4?v=306d3bedc7",
@@ -52,6 +59,7 @@ const clips: Record<string, AppClip> = {
     height: 800,
     alt: "FilmCraft editor: dragging the playhead turns the ocean sunset in the Program monitor into an aurora, then back to the sunset.",
   },
+  hyperframes: hyperframesFilm,
   lightcraft: {
     src: "/store-preview/apps/lightcraft-clip.mp4?v=de748f05ca",
     poster: "/store-preview/apps/lightcraft-clip.webp?v=a69272d8d9",
@@ -73,6 +81,7 @@ const clips: Record<string, AppClip> = {
     height: 800,
     alt: "Hokusai's great wave print in PhotoCraft. Dragging a point on the curve makes the print lighter, then darker, then it returns to the start.",
   },
+  solidcraft: solidcraftPlate,
   soundcraft: {
     src: "/store-preview/apps/soundcraft-clip.mp4?v=ce4bbe5ca6",
     poster: "/store-preview/apps/soundcraft-clip.webp?v=86caab4ff1",
@@ -99,4 +108,14 @@ const clips: Record<string, AppClip> = {
 
 export function appClip(app: Pick<App, "id">): AppClip | undefined {
   return clips[app.id];
+}
+
+/** What a review opens with: its window, or the first frame of the app’s clip. */
+export function openingWindow(
+  review: Pick<AppGuide, "id" | "window" | "opensWithClip">,
+): GuideWindow | undefined {
+  const clip = review.opensWithClip ? appClip(review) : undefined;
+  if (review.window || !clip) return review.window;
+  const { poster, width, height, alt } = clip;
+  return { src: poster, width, height, alt };
 }

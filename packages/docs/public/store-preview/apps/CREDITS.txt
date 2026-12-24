@@ -15,9 +15,6 @@ Clips on app pages, recorded by us on Dec 23, 2026. Each poster is the clip's fi
   /store-preview/apps/filmcraft-clip.mp4, filmcraft-clip.png
   FilmCraft's built-in demo project, by the FilmCraft contributors, MIT or Apache-2.0.
   https://github.com/storytold/filmcraft
-  /store-preview/apps/figcraft-clip.mp4, figcraft-clip.webp
-  Sample design: Ridgeline app, an example file from FigCraft. Copyright (c) 2026 ArtCraft Team and the FigCraft contributors, MIT License.
-  https://github.com/storytold/figcraft
   /store-preview/apps/lightcraft-clip.mp4, lightcraft-clip.webp
   Photo by Tingwei Zhang on Unsplash. Cropped. Small demo pictures included with LightCraft, MIT or Apache-2.0.
   https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw
@@ -62,6 +59,27 @@ Clip on the Compositor app page, recorded by us on Dec 23, 2026. The poster is t
   /store-preview/apps/compositor-clip.mp4, compositor-clip.webp
   Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
   https://www.loc.gov/item/2011630340/
+
+Clip on the FigCraft app page, recorded by us on Dec 24, 2026, in our own build with mods in it. The poster is the clip's first frame.
+  /store-preview/apps/figcraft-clip.mp4, figcraft-clip.webp
+  Photo: Sunset silhouettes a saguaro cactus in the Sonoran Desert, near Marana, north of Tucson, Arizona. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2018703803/
+  Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011630340/
+  Photo: Flowers at the Desert Botanical Garden, Phoenix, Arizona. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011634320/
+  Photo: City at night, Houston, Texas. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011630476/
+
+Clip on the HyperFrames app page, recorded by us on Dec 24, 2026. The poster is the clip's first frame.
+  /store-preview/apps/hyperframes-clip.mp4, hyperframes-clip.webp
+  Footage: "Aerial imagery of fjords and rivers in Arctic Norway" by anotherview, CC BY 3.0. Shortened, darkened, with titles and a chart added by us.
+  https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm
+  https://creativecommons.org/licenses/by/3.0/
+
+Clip on the SolidCraft app page, recorded by us on Dec 24, 2026. The poster is the clip's first frame.
+  /store-preview/apps/solidcraft-clip.mp4, solidcraft-clip.webp
+  Part modeled by us in SolidCraft.
 
 Clip of drawDB, recorded by us on Dec 24, 2026. The poster is the clip's first frame.
   /store-preview/apps/drawdb-clip.mp4, drawdb-clip.webp
@@ -130,6 +148,11 @@ Clip in the LightCraft review and on the Lightroom comparison page, recorded by 
   /store-preview/guides/lightroom/lightcraft-nightfall-clip.mp4, lightcraft-nightfall-clip.webp
   Photo: Point Montara Lighthouse, Montara, California. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
   https://www.loc.gov/item/2011630359/
+
+Clip on the Lightroom comparison page, recorded by us in darktable 5.8.0 on Linux on Dec 24, 2026. The poster is the clip's first frame.
+  /store-preview/guides/lightroom/darktable-compare-clip.mp4, darktable-compare-clip.webp
+  Photo: IMG_8994 by Kees, CC0. The small photo in the filmstrip is IMG_9010, CC0.
+  https://discuss.pixls.us/t/13804
 
 Clip on the Photoshop comparison page, recorded by us on Dec 23, 2026. The poster is the clip's first frame.
   /store-preview/guides/photocraft/photocraft-blend-clip.mp4, photocraft-blend-clip.webp
@@ -239,6 +262,12 @@ Copyright (c) 2018 Johannes Millan
 https://github.com/super-productivity/super-productivity/tree/6b023e11b87c2e5087950ac203eea941e4d79ade
 https://github.com/super-productivity/super-productivity/blob/201c1cbf9874533c44151bedfbff2e6f991bce27/build/icon.png
 Unofficial local build. Super Productivity is not affiliated with or endorsing Agent-Native.
+
+Actual Budget v26.12.0 (MIT), local build of the web client with a made-up household
+Copyright James Long
+https://github.com/actualbudget/actual/tree/50f3cd0c43cf728ea6d3902bc0b71db97b7cd237
+The icon is the web client's own android-chrome-512x512.png.
+Unofficial local build. Actual Budget is not affiliated with or endorsing Agent-Native.
 
 Pixelorama (MIT), original pixel landscape imported into the web editor
 Copyright (c) 2019-present Orama Interactive and contributors

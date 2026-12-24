@@ -117,7 +117,13 @@ function buildCode(cwd: string, env: NodeJS.ProcessEnv) {
       version +
       ". Check npm access and try again.",
   );
-  const buildEnv = { ...env, PATH: tools.PATH };
+  // The app never uses these test browsers (over 250 MB), and their download
+  // is refused in some places.
+  const buildEnv = {
+    ...env,
+    PATH: tools.PATH,
+    PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1",
+  };
   buildStep(cwd, buildEnv, "Installing dependencies", [
     "pnpm",
     "install",

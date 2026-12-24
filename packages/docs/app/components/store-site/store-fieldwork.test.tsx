@@ -202,8 +202,18 @@ it("keeps sources and feature cells aligned with the products in each English gu
         // oracle-change: A guide with its own file leaves a source empty where it has none, but every row needs one.
         // oracle-change: CapCut cites our own checks: the page's scoring section, or a picture we took.
         // oracle-change: The Premiere Pro and Final Cut Pro guides cite the scoring section for our own FilmCraft checks.
+        // oracle-change: The Apple Notes, PowerPoint and Finder guides cite it for features we tried in those apps.
+        // oracle-change: The Google Sheets and Notion guides cite it for features we tried in Univer Sheets and Notion.
         else if (
-          ["premiere-pro", "final-cut-pro"].includes(guide.slug) &&
+          [
+            "premiere-pro",
+            "final-cut-pro",
+            "apple-notes",
+            "powerpoint",
+            "finder",
+            "google-sheets",
+            "notion",
+          ].includes(guide.slug) &&
           url.startsWith("#")
         )
           assert.equal(url, "#scoring");

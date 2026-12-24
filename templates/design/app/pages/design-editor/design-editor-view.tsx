@@ -98,6 +98,7 @@ import { mergePresenceUsers, viewingScreenNames } from "./presence-users";
 import { shouldDisableExportsUntilCanvasFramesExist } from "./selection-state";
 import { getDesignBottomToolbarMode } from "./tool-state";
 import { type EditorMode } from "./types";
+import { noteBuildRequested } from "./use-design-build-batch";
 import type { PendingChangesState } from "./use-pending-changes";
 import { renderEditorCanvasArea } from "./view/editor-canvas-area";
 import { editorCommands } from "./view/editor-commands";
@@ -1391,8 +1392,9 @@ export function useDesignEditorView(editor: {
                 selectedLayers={editorLayerModels.selectedLayerTargets}
                 buildFrames={buildFrames}
                 onRefreshFrame={editorModes.refreshAppFrame}
-                onBuild={(message, frames) =>
-                  runAskAgentSubmit(
+                onBuild={(message, frames) => {
+                  noteBuildRequested(id);
+                  return runAskAgentSubmit(
                     {
                       designId: id,
                       designTitle: design.title,
@@ -1401,8 +1403,8 @@ export function useDesignEditorView(editor: {
                       instruction: `Build these copies into the app with build-frame-changes: designId ${id}, frameIds ${JSON.stringify(frames.map((frame) => frame.id))}`,
                     },
                     message,
-                  )
-                }
+                  );
+                }}
                 onSubmit={(prompt, layers, image) =>
                   runAskAgentSubmit(
                     {

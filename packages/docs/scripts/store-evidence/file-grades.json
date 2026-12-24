@@ -17,11 +17,12 @@
     }
   },
   "dbdiagram-io": {
-    "label": "Diagrams moved between dbdiagram.io and drawDB",
+    "label": "Diagrams moved out of dbdiagram.io",
     "total": 12,
     "passed": {},
     "counts": {
-      "drawDB": "0 of 12 diagrams came back complete. Four didn’t open in the drawDB edition Get installs, two couldn’t be reopened there, and six lost a setting for empty text fields. We made the files from our own apps’ database designs."
+      "drawDB": "0 of 12 diagrams came back complete. Four didn’t open in the drawDB edition Get installs, two couldn’t be reopened there, and six lost a setting for empty text fields. We made the files from our own apps’ database designs.",
+      "ChartDB": "0 of 12 diagrams came back complete. Six didn’t open, and six lost a setting for empty text fields. We made the files from our own apps’ database designs."
     }
   },
   "audition": {
@@ -64,6 +65,16 @@
     "counts": {
       "FilmCraft": "0 of 12 timelines exported from Premiere opened correctly in FilmCraft’s web edition. We made the timelines ourselves. There’s no grade, because we don’t have 20 by other people that we’re allowed to use.",
       "Kdenlive": "0 of 12 timelines exported from Premiere came back right after a small edit in Kdenlive. We made the timelines ourselves."
+    }
+  },
+  "capcut": {
+    "label": "Projects from other editors",
+    "total": 2,
+    "passed": {
+      "Shotcut": 0
+    },
+    "instead": {
+      "Shotcut": "Can’t open CapCut projects"
     }
   },
   "final-cut-pro": {
@@ -130,6 +141,9 @@
     },
     "instead": {
       "Open Slide": "No way to open PowerPoint files"
+    },
+    "counts": {
+      "DeckCraft": "12 of 19 PowerPoint files passed with DeckCraft’s web edition. Tested on 19 published decks. We don’t show 11 of them, because the rights to some of their pictures are unclear. Other people published the files. An app needs 20 different files for a letter, so we show only the count."
     }
   },
   "omnigraffle": {
@@ -236,7 +250,8 @@
     "total": 16,
     "passed": {},
     "counts": {
-      "DesignCraft": "5 of 16 layouts passed. We give a letter only when at least 20 layouts have a clear result. Here 16 did. Of the eleven that failed, three shifted colors, two lost front pages, two broke lines differently, one moved a frame or picture, one brought italic words back upright, one lost the space between paragraphs, and one crashed InDesign both times we opened the file DesignCraft saved. Four of the five layouts that passed come from the same project. None of the five layouts that passed had linked pictures, and all nine judged layouts with linked pictures failed, not always because of the pictures."
+      "DesignCraft": "5 of 16 layouts passed. We give a letter only when at least 20 layouts have a clear result. Here 16 did. Of the eleven that failed, three shifted colors, two lost front pages, two broke lines differently, one moved a frame or picture, one brought italic words back upright, one lost the space between paragraphs, and one crashed InDesign both times we opened the file DesignCraft saved. Four of the five layouts that passed come from the same project. None of the five layouts that passed had linked pictures, and all nine judged layouts with linked pictures failed, not always because of the pictures.",
+      "Scribus": "0 of 14 layouts came in unchanged. Thirteen had mistakes and one was empty. We only opened these files, because Scribus can’t save IDML. We give a letter only when at least 20 layouts have a clear result."
     }
   }
 }

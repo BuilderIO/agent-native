@@ -17,6 +17,7 @@ import {
   pilotIds,
   communitySample,
   benchmarkFeedback,
+  currentReports,
 } from "../components/store-site/store-community-data";
 import {
   firstPartyNames,
@@ -120,7 +121,9 @@ function readGuide(guide: Comparison, review?: AppGuide) {
       ? communitySample(id).sources
       : (fieldwork?.feedback?.find(
           (item) => item.name === product || item.name === product + " Browser",
-        )?.sources ?? []);
+        )?.sources ??
+        // An app can have checked reports without a feedback text of its own.
+        currentReports({ name: product, sources: [] }).sources);
     return { product, sources };
   });
   return {
@@ -208,7 +211,7 @@ const holdLifted = new Map<string, string[]>(
 );
 
 function feedbackSource(
-  { score, singleSource, majoritySource }: ReturnType<typeof benchmarkFeedback>,
+  { score, singleSource, swayingSource }: ReturnType<typeof benchmarkFeedback>,
   sources: Feedback["sources"],
 ) {
   if (score == null) return undefined;
@@ -219,17 +222,21 @@ function feedbackSource(
   }
   if (singleSource)
     return `All ${singleSource.total} reports come from ${singleSource.label}.`;
-  return majoritySource
-    ? `Most of these reports come from ${majoritySource}.`
-    : undefined;
+  if (!swayingSource) return undefined;
+  const reports = (items: Feedback["sources"]) =>
+    items.flatMap(({ counts }) => counts).reduce((a, b) => a + b, 0);
+  const swaying = sources.filter(({ label }) => label === swayingSource);
+  return reports(swaying) * 2 > reports(sources)
+    ? `Most of these reports come from ${swayingSource}.`
+    : `Without ${swayingSource}, this letter would differ by more than one grade.`;
 }
 
 // Recompute from the complete source test, including its other participants.
 function sharedSpeed(slug: string, name: string) {
-  if (slug === "cursor" && name === "Zed")
+  if (slug === "cursor" && (name === "Zed" || name === "VS Code (OSS)"))
     return {
       source: "vs-code",
-      note: "Zed’s letter comes from our test against VS Code. Cursor wasn’t in that test.",
+      note: "VS Code (OSS) and Zed got their speed letters in our test with VS Code. Cursor wasn’t in that test.",
     };
   if (slug === "google-sheets" && name === "GridCraft")
     return {

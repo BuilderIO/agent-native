@@ -248,14 +248,14 @@ Die lokale Client-Konfiguration erhält das Token nicht.
 
 Wenn Sie Claude Code zuvor über den alten Bearer-Token-Fluss verbunden haben, führen Sie einfach denselben `npx @agent-native/core@latest connect ... --client claude-code`-Befehl erneut aus. Der CLI ersetzt die alten `Authorization`-Header durch den nur für URL gültigen OAuth-Eintrag und fordert Sie auf, sich erneut über `/mcp` zu authentifizieren.
 
-| Lokaler Kunde                 | Konfiguration geschrieben von `connect`                        | Authentifizierungsablauf                            |
-| ----------------------------- | -------------------------------------------------------------- | --------------------------------------------------- |
-| Claude Code / Claude Code CLI | `.mcp.json` oder `~/.claude.json`, je nach `--scope`           | Standardfernbedienung MCP OAuth im Claude `/mcp` UI |
-| Cursor                        | `.cursor/mcp.json` oder `~/.cursor/mcp.json`                   | Standardfernbedienung MCP OAuth in Cursors MCP UI   |
-| OpenCode                      | `opencode.json` oder `~/.config/opencode/opencode.json`        | Standard-Remote MCP OAuth in OpenCodes MCP UI       |
-| GitHub Copilot/VS Code        | `.vscode/mcp.json`- oder VS-Code-Benutzer-MCP-Konfiguration    | Standard-Remote MCP OAuth in VS Codes MCP UI        |
-| Codex                         | `$CODEX_HOME/config.toml` oder `~/.codex/config.toml`          | Browser-autorisierter Bearer-Fallback               |
-| Claude Cowork                 | `~/.cowork/mcp.json` unter Verwendung der Form Claude Code MCP | Browser-autorisierter Bearer-Fallback               |
+| Lokaler Kunde                 | Konfiguration geschrieben von `connect`                        | Authentifizierungsablauf                             |
+| ----------------------------- | -------------------------------------------------------------- | ---------------------------------------------------- |
+| Claude Code / Claude Code CLI | `.mcp.json` oder `~/.claude.json`, je nach `--scope`           | Standardmäßiges Remote-MCP-OAuth im Claude `/mcp` UI |
+| Cursor                        | `.cursor/mcp.json` oder `~/.cursor/mcp.json`                   | Standardmäßiges Remote-MCP-OAuth in Cursors MCP UI   |
+| OpenCode                      | `opencode.json` oder `~/.config/opencode/opencode.json`        | Standard-Remote MCP OAuth in OpenCodes MCP UI        |
+| GitHub Copilot/VS Code        | `.vscode/mcp.json`- oder VS-Code-Benutzer-MCP-Konfiguration    | Standard-Remote MCP OAuth in VS Codes MCP UI         |
+| Codex                         | `$CODEX_HOME/config.toml` oder `~/.codex/config.toml`          | Browser-autorisierter Bearer-Fallback                |
+| Claude Cowork                 | `~/.cowork/mcp.json` unter Verwendung der Form Claude Code MCP | Browser-autorisierter Bearer-Fallback                |
 
 Starten Sie den Agent-Client nach der Verbindung neu, damit er den neuen MCP-Server aufnimmt. OAuth-native Clients fordern Sie dann möglicherweise auf, sich von ihrem MCP UI aus zu authentifizieren.
 
@@ -337,7 +337,7 @@ Starten Sie den Agent-Client nach der Verbindung neu, damit er den neuen MCP-Ser
 
 Verwenden Sie diesen manuellen Trägerblock für MCP-Clients, die den standardmäßigen Remote-MCP OAuth-Fluss nicht abschließen können, oder für einmaliges Debuggen, wenn Sie explizit ein Token einfügen möchten.
 
-### Standardfernbedienung MCP OAuth {#standard-oauth}
+### Standardmäßiges Remote-MCP-OAuth {#standard-oauth}
 
 Gehostete agentennative Apps unterstützen auch den Standard-Remote-Flow MCP OAuth. Für Clients, die MCP OAuth implementieren, fügen Sie den Remote-HTTP-Server URL ohne statische Header hinzu:
 

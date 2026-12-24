@@ -280,7 +280,7 @@ export default runMigrations(
   ]}
 />
 
-읽기 전용 actions에는 `http: { method: "GET" }` 또는 `readOnly: true`를 사용하세요. 동일 회전 도구 호출과 동시에 실행하기에 안전한 actions를 변형하는 경우에만 `parallelSafe: true`를 사용하십시오. 샌드박스 도구에서 실행하면 안 되는 폭발 반경이 높은 actions에는 `toolCallable: false`를 사용하세요.
+읽기 전용 actions에는 `http: { method: "GET" }` 또는 `readOnly: true`를 사용하세요. 같은 턴의 도구 호출과 동시에 실행하기에 안전한 actions를 변형하는 경우에만 `parallelSafe: true`를 사용하십시오. 샌드박스 도구에서 실행하면 안 되는 폭발 반경이 높은 actions에는 `toolCallable: false`를 사용하세요.
 
 ## UI 구축 {#ui}
 
@@ -429,7 +429,7 @@ One workspace for projects, tasks, and notes.
 새 작업, 경로, 상태 키 또는 반복 작업을 추가할 때마다 `AGENTS.md`를 업데이트하세요.
 워크플로. [Writing Agent Instructions](/docs/writing-agent-instructions)는
 전체 가이드 — `AGENTS.md`를 스키밍 가능하게 유지하는 방법, 네 가지 각각에 속하는 것
-안내 표면, 상담원이 기술 및 도구 설명을 단어로 표현하는 방법
+안내 표면, 에이전트가 기술 및 도구 설명을 단어로 표현하는 방법
 안정적으로 트리거합니다.
 
 ## Skills 추가 {#skills}
@@ -497,7 +497,7 @@ Templates should fit naturally into [Multi-App Workspaces](/docs/multi-app-works
 체크리스트:
 
 - 프레임워크 에이전트 채팅 플러그인 또는 `mountA2A()`를 통해 A2A를 마운트하면 형제 앱이 에이전트를 호출할 수 있습니다.
-- Dispatch가 작업을 정확하게 전달할 수 있도록 상담원 카드 설명을 구체적으로 유지하세요.
+- Dispatch가 작업을 정확하게 전달할 수 있도록 에이전트 카드 설명을 구체적으로 유지하세요.
 - 사이드바에 설정이 표시되고 Dispatch가 공유 자격 증명을 관리할 수 있도록 필수 비밀/온보딩을 등록하세요.
 - 작업 공간 `AGENTS.md` 또는 작업 공간 리소스에 교차 지침을 유지하고 모든 앱에 복사하지 마세요.
 - 소유 가능한 모든 리소스에 대해 공유/액세스 도우미를 사용하여 조직 범위의 작업 공간을 격리된 상태로 유지하세요.

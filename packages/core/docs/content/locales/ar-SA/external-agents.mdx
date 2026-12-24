@@ -238,14 +238,14 @@ npx @agent-native/core@latest connect https://dispatch.agent-native.com
 
 إذا كنت قد قمت مسبقًا بتوصيل Claude Code من خلال تدفق الرمز المميز القديم لحامله، فما عليك سوى تشغيل نفس أمر `npx @agent-native/core@latest connect ... --client claude-code` مرة أخرى. يستبدل CLI رؤوس `Authorization` القديمة بإدخال URL فقط OAuth ويطلب منك إعادة المصادقة من `/mcp`.
 
-| العميل المحلي                 | تم كتابة التكوين بواسطة `connect`                       | تدفق المصادقة                                                    |
-| ----------------------------- | ------------------------------------------------------- | ---------------------------------------------------------------- |
-| Claude Code / Claude Code CLI | `.mcp.json` أو `~/.claude.json`، اعتمادًا على `--scope` | جهاز التحكم عن بعد القياسي MCP OAuth في Claude `/mcp` UI         |
-| Cursor                        | `.cursor/mcp.json` أو `~/.cursor/mcp.json`              | جهاز التحكم عن بعد القياسي MCP OAuth في MCP UI الخاص بـ Cursor   |
-| OpenCode                      | `opencode.json` أو `~/.config/opencode/opencode.json`   | جهاز التحكم عن بعد القياسي MCP OAuth في MCP UI الخاص بـ OpenCode |
-| GitHub Copilot / VS Code      | تكوين مستخدم `.vscode/mcp.json` أو VS Code MCP          | جهاز التحكم عن بعد القياسي MCP OAuth في MCP UI الخاص بـ VS Code  |
-| Codex                         | `$CODEX_HOME/config.toml` أو `~/.codex/config.toml`     | الاحتياطي للحامل المعتمد للمتصفح                                 |
-| Claude Cowork                 | `~/.cowork/mcp.json` باستخدام الشكل Claude Code MCP     | الاحتياطي للحامل المعتمد للمتصفح                                 |
+| العميل المحلي                 | تم كتابة التكوين بواسطة `connect`                       | تدفق المصادقة                                         |
+| ----------------------------- | ------------------------------------------------------- | ----------------------------------------------------- |
+| Claude Code / Claude Code CLI | `.mcp.json` أو `~/.claude.json`، اعتمادًا على `--scope` | MCP OAuth القياسي عن بُعد في Claude `/mcp` UI         |
+| Cursor                        | `.cursor/mcp.json` أو `~/.cursor/mcp.json`              | MCP OAuth القياسي عن بُعد في MCP UI الخاص بـ Cursor   |
+| OpenCode                      | `opencode.json` أو `~/.config/opencode/opencode.json`   | MCP OAuth القياسي عن بُعد في MCP UI الخاص بـ OpenCode |
+| GitHub Copilot / VS Code      | تكوين مستخدم `.vscode/mcp.json` أو VS Code MCP          | MCP OAuth القياسي عن بُعد في MCP UI الخاص بـ VS Code  |
+| Codex                         | `$CODEX_HOME/config.toml` أو `~/.codex/config.toml`     | الاحتياطي للحامل المعتمد للمتصفح                      |
+| Claude Cowork                 | `~/.cowork/mcp.json` باستخدام الشكل Claude Code MCP     | الاحتياطي للحامل المعتمد للمتصفح                      |
 
 أعد تشغيل العميل الوكيل بعد الاتصال حتى يلتقط خادم MCP الجديد؛ قد يطالبك عملاء OAuth الأصليون بعد ذلك بالمصادقة من MCP UI.
 
@@ -327,7 +327,7 @@ npx -y @agent-native/core@latest reconnect https://plan.agent-native.com --clien
 
 استخدم كتلة الحامل اليدوية هذه لعملاء MCP الذين لا يمكنهم إكمال تدفق MCP OAuth القياسي عن بعد، أو لتصحيح الأخطاء لمرة واحدة عندما تريد لصق رمز مميز بشكل صريح.
 
-### جهاز التحكم عن بعد القياسي MCP OAuth {#standard-oauth}
+### MCP OAuth القياسي عن بُعد {#standard-oauth}
 
 تدعم التطبيقات المحلية للوكيل المستضاف أيضًا تدفق MCP OAuth القياسي عن بعد. بالنسبة للعملاء الذين يقومون بتطبيق MCP OAuth، أضف خادم HTTP البعيد URL بدون رؤوس ثابتة:
 

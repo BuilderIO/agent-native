@@ -164,11 +164,11 @@ describe("docs agent web generation", () => {
       assert.isDefined(scores);
       // oracle-change: A line is left out while no product on the page has that grade.
       expect(/- Overall · [A-D] · /.test(scores)).toBe(
-        // oracle-change: A letter needs every grade that counts, and an unfinished score says “so far”.
-        guideScore(row).complete,
+        // oracle-change: Every score has a letter, and an unfinished one says what’s missing.
+        guideScore(row).score !== null,
       );
       const { score, complete } = guideScore(row);
-      expect(/- Overall · [\d.]+\/100 so far\. /.test(scores)).toBe(
+      expect(/- Overall · [A-D] · [\d.]+\/100\. /.test(scores)).toBe(
         score !== null && !complete,
       );
       expect(/- Performance · [A-D] · /.test(scores)).toBe(
@@ -179,10 +179,12 @@ describe("docs agent web generation", () => {
     const rows = index
       ?.split("\n")
       .filter((line) => / compared with /.test(line));
-    // oracle-change: Excel, InDesign and PowerPoint results moved apps out of the hold, and Memos went on it, leaving 52 ranked apps and 15 waiting for file grades.
-    expect(rows).toHaveLength(67);
+    // oracle-change: Comparison pages keep adding apps, so the index must list exactly the ranked and waiting ones.
+    const { ranked, testing } = rankApps(benchmarkRows().map(guideScore));
+    expect(ranked).not.toHaveLength(0);
+    expect(testing).not.toHaveLength(0);
+    expect(rows).toHaveLength(ranked.length + testing.length);
     // oracle-change: Every ranked app shows the field once ten of them have a speed grade. Before that, none does.
-    const { ranked } = rankApps(benchmarkRows().map(guideScore));
     const timed = ranked.filter(({ performance }) => performance !== null);
     expect(timed).not.toHaveLength(0);
     expect(
@@ -191,13 +193,15 @@ describe("docs agent web generation", () => {
     const held = rows?.filter((line) =>
       line.includes("Waiting for a file grade"),
     );
-    // oracle-change: Memos is on hold until its file check is finished.
-    expect(held).toHaveLength(15);
+    expect(held).toHaveLength(testing.length);
     expect(held?.join()).not.toMatch(
       /; (Performance|User feedback|Compatibility) · /,
     );
-    // oracle-change: A single full month no longer earns a Development grade.
+    // oracle-change: A single full month earns a Development grade with proof of updates. RustyFiles has no full month yet.
     expect(index).toContain("Development · New");
+    expect(index).toContain(
+      "Development · A · 100/100 (a release in 1 of 1 full month)",
+    );
     expect(index).toContain(
       "Development · A · 100/100 (a release in 12 of 12 months)",
     );
@@ -218,11 +222,11 @@ describe("docs agent web generation", () => {
       expect(review).toContain(filesNote);
       // oracle-change: No photo editor has a speed grade, so neither review shows a time.
       expect(review).not.toContain("Open a 340 MB PSD");
-      // oracle-change: Both editors have fewer than six full months, so Development drops out of Overall.
+      // oracle-change: Both editors have fewer than six full months, so Development doesn’t count toward Overall yet.
       expect(review).toContain(
         editor === "photocraft"
-          ? "- Overall · 72.2/100 so far"
-          : "- Overall · 38.9/100 so far",
+          ? "- Overall · C · 72.2/100. "
+          : "- Overall · D · 38.9/100. ",
       );
     }
     const pilot = "/apps/alternatives/conductor/";

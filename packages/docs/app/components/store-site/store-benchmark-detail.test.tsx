@@ -178,8 +178,8 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   expect(code).toContain("Extensions with their own panels");
   expect(code).not.toContain("ms-vscode.extension-test-runner");
   const ossRow = code?.split('id="score-code-server"')[1]?.split("</tr>")[0];
-  // oracle-change: All three withheld grades, Overall, Features and Performance, must be visible in the editor’s score row.
-  expect(ossRow?.match(/Can’t test yet/g)).toHaveLength(3);
+  // oracle-change: VS Code (OSS) has a speed grade now, so only Overall and Features are withheld in the editor’s score row.
+  expect(ossRow?.match(/Can’t test yet/g)).toHaveLength(2);
   // oracle-change: 16 of 28 unconfirmed features prevent a VS Code (OSS) Features grade.
   expect(code).not.toContain('aria-label="VS Code (OSS) · Features');
   // oracle-change: A missing Features grade also withholds Overall for VS Code (OSS).
@@ -193,36 +193,40 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   expect(guideText).toContain(
     "Overall (VS Code (OSS)): VS Code (OSS) has no overall grade yet because its features grade is missing.",
   );
-  // oracle-change: VS Code (OSS) keeps its Can't test yet Performance reason because timing stopped before it started.
+  // oracle-change: VS Code (OSS) was timed on December 24, 2026, so the reason it had no speed grade is gone.
+  expect(guideText).not.toContain("Performance (VS Code (OSS)):");
   expect(guideText).toContain(
-    "Performance (VS Code (OSS)): We stopped before timing VS Code (OSS) because macOS showed a prompt we couldn’t identify after we started Agent-Native, the app it runs in.",
+    "VS Code (OSS) ran inside Agent-Native, where the Store installs it, not as a separate desktop app.",
   );
   // oracle-change: Zed still has every grade that counts toward Overall. Speed does not count toward Overall, so its letter stays B.
   expect(code).toMatch(/aria-label="Zed · Overall · B · /);
-  // oracle-change: The VS Code guide now has a speed grade for VS Code and Zed. The page rounds the scores to one decimal.
+  // oracle-change: A new test with larger files and all three editors replaces the one from December 23. The page rounds the scores to one decimal.
   expect(code).toContain(
-    'aria-label="Visual Studio Code · Performance · C · 51.3/100"',
+    'aria-label="Visual Studio Code · Performance · D · 43.2/100"',
   );
-  // oracle-change: The underlying scores are 51.29 and 89.65 before the page rounds them to one decimal.
+  // oracle-change: The underlying scores are 43.24, 15.73 and 87.93 before the page rounds them to one decimal.
   const vsGuide = alternatives.find(({ slug }) => slug === "vs-code");
   if (!vsGuide) throw new Error("Missing comparison: vs-code");
   expect(guideScores(vsGuide).originalScores.performance?.toFixed(2)).toBe(
-    "51.29",
+    "43.24",
   );
   expect(
-    guideScores(vsGuide)
-      .rows.find((r) => r.app === "Zed")
-      ?.performance?.toFixed(2),
-  ).toBe("89.65");
-  // oracle-change: Leaving out one round can lift Zed from B to A, so its grade is borderline.
+    ["VS Code (OSS)", "Zed"].map((app) =>
+      guideScores(vsGuide)
+        .rows.find((r) => r.app === app)
+        ?.performance?.toFixed(2),
+    ),
+  ).toEqual(["15.73", "87.93"]);
+  // oracle-change: Zed keeps its B whichever round is left out, so the grade is no longer called borderline.
+  expect(code).toContain('aria-label="Zed · Performance · B · 87.9/100"');
+  expect(code).not.toContain("This grade is borderline.");
+  // oracle-change: VS Code (OSS) has its first speed grade, a D.
   expect(code).toContain(
-    'aria-label="Zed · Performance · B · 89.7/100, borderline (89 to 90 with one round left out)"',
+    'aria-label="VS Code (OSS) · Performance · D · 15.7/100"',
   );
-  // oracle-change: VS Code (OSS) was not timed, so it has no graded Performance label and keeps its Can't test yet reason.
   expect(code).not.toContain('aria-label="VS Code (OSS) · Performance · C ·');
   expect(code).not.toContain('aria-label="VS Code (OSS) · Performance · B ·');
   expect(code).not.toContain('aria-label="VS Code (OSS) · Performance · A ·');
-  expect(code).not.toContain('aria-label="VS Code (OSS) · Performance · D ·');
   // oracle-change: No speed test is planned for these editors, so the note no longer promises one.
   // oracle-change: Approved reasons replace the blanket sentence.
   expect(code).not.toContain("Performance isn’t graded.");
@@ -236,20 +240,18 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
     [photo, "Adobe Photoshop"],
   ]) {
     expect(html).toContain('id="option-original"');
-    // oracle-change: The VS Code guide now has a Performance column for VS Code and Zed. Photoshop still has none.
+    // oracle-change: The VS Code guide now has a Performance column for all three editors. Photoshop still has none.
     expect(html?.includes(original + " · Performance")).toBe(
       original === "Visual Studio Code",
     );
-    // oracle-change: Photoshop has a report link in its own section and no feedback letter.
+    // oracle-change: Photoshop has a feedback letter now, like VS Code.
     expect(html).toContain(original + " User feedback ");
-    expect(html?.includes(original + " · User feedback · ")).toBe(
-      original === "Visual Studio Code",
-    );
+    expect(html).toContain(original + " · User feedback · ");
     const panels = [...(html ?? "").matchAll(/href="#(reports-[^"]+)"/g)];
     // oracle-change: At 20 reports the product links to feedback even without a grade.
     const graded = html?.match(/ · User feedback · [A-D] · /g) ?? [];
     const editor = original === "Visual Studio Code";
-    expect(graded).toHaveLength(editor ? 2 : 1);
+    expect(graded).toHaveLength(2);
     expect(new Set(panels.map((panel) => panel[1]))).toEqual(
       new Set(
         editor
@@ -270,11 +272,16 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
 });
 
 // oracle-change: OpenCode isn’t compared in the checked Conductor guide, so its section and chart are gone.
-it("compares only Conductor and T3 Code in the Conductor guide", async () => {
+// oracle-change: Emdash is the guide’s new second alternative.
+it("compares Conductor, T3 Code and Emdash in the Conductor guide", async () => {
   const { html, page } = await renderGuide("conductor");
   expect(html).not.toContain("opencode-vs-t3-code");
   expect(html).not.toContain("OpenCode vs. T3 Code");
-  expect(page.fieldwork?.grid?.apps).toEqual(["Conductor", "T3 Code"]);
+  expect(page.fieldwork?.grid?.apps).toEqual([
+    "Conductor",
+    "T3 Code",
+    "Emdash",
+  ]);
 });
 
 it("permanently redirects the former overall report to the rankings", () => {

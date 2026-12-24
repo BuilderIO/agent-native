@@ -20,7 +20,7 @@ A2A 是此框架中跨应用程序委派的基础 - 最显着的是 [Dispatch](/
 - **任务** - 每条消息都会创建一个具有生命周期的任务（已提交、正在工作、已完成、失败、已取消）
 - **JWT 承载身份验证** - 生产 A2A 需要 `A2A_SECRET` 或显式遗留 `apiKeyEnv`
 
-<Diagram id="doc-block-gtq7z8" title={"一名代理人将工作交给另一名代理人"} summary={"邮件代理发现分析代理的卡，发送 JSON-RPC 消息，并返回已完成的任务。"}>
+<Diagram id="doc-block-gtq7z8" title={"一个代理人将工作交给另一个代理人"} summary={"邮件代理发现分析代理的卡，发送 JSON-RPC 消息，并返回已完成的任务。"}>
 
 ```html
 <div class="diagram-handoff">
@@ -662,7 +662,7 @@ A2A 异步调度和 [integration webhook queue](/docs/messaging) 使用的框架
 
 ## 代理提及 {#agent-mentions}
 
-您可以在聊天编辑器中直接提及客服人员 `@`。连接代理使用 A2A：当您提及连接代理时，服务器会对该代理进行 A2A 调用，并将响应编织到您的对话上下文中。
+您可以在聊天编辑器中直接提及代理 `@`。连接代理使用 A2A：当您提及连接代理时，服务器会对该代理进行 A2A 调用，并将响应编织到您的对话上下文中。
 
 自定义工作区代理有所不同：它们在当前应用/运行时本地运行，而不是通过 A2A 运行。
 
@@ -670,7 +670,7 @@ A2A 异步调度和 [integration webhook queue](/docs/messaging) 使用的框架
 
 ## 消息传递集成 {#messaging-integrations}
 
-还可以通过 Slack、电子邮件、Telegram 和 WhatsApp 等外部消息平台联系客服人员。用户在这些平台上发送消息，代理在同一线程中使用与网络聊天相同的工具和 actions 进行响应。
+还可以通过 Slack、电子邮件、Telegram 和 WhatsApp 等外部消息平台联系代理。用户在这些平台上发送消息，代理在同一线程中使用与网络聊天相同的工具和 actions 进行响应。
 
 有关每个平台的设置详细信息，请参阅 [Messaging](/docs/messaging)。
 

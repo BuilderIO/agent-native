@@ -1,11 +1,11 @@
 ---
 title: "메일"
-description: "Agent-Native 이메일 클라이언트입니다. Gmail를 연결하면 상담원이 이메일을 읽고, 초안을 작성하고, 보내고, 정리할 수 있습니다."
+description: "Agent-Native 이메일 클라이언트입니다. Gmail를 연결하면 에이전트가 이메일을 읽고, 초안을 작성하고, 보내고, 정리할 수 있습니다."
 ---
 
 # 메일
 
-Agent-Native 이메일 클라이언트입니다. Gmail 계정을 연결하면 상담원이 이메일을 읽고, 초안을 작성하고, 보내고, 정리할 수 있습니다. 키보드 중심의 빠른 받은편지함도 함께 제공됩니다. Superhuman을 떠올려 보세요. 하지만 에이전트는 일류 시민이고 코드베이스는 귀하의 소유입니다.
+Agent-Native 이메일 클라이언트입니다. Gmail 계정을 연결하면 에이전트가 이메일을 읽고, 초안을 작성하고, 보내고, 정리할 수 있습니다. 키보드 중심의 빠른 받은편지함도 함께 제공됩니다. Superhuman을 떠올려 보세요. 하지만 에이전트는 일류 시민이고 코드베이스는 귀하의 소유입니다.
 
 <WireframeBlock id="doc-block-93d63u">
   <Screen
@@ -16,9 +16,9 @@ Agent-Native 이메일 클라이언트입니다. Gmail 계정을 연결하면 �
   />
 </WireframeBlock>
 
-앱을 열면 키보드 우선 받은 편지함과 스레드 보기가 메일 자체에 계속 집중됩니다. 상담원은 귀하가 현재 어떤 보기에 있고 어떤 스레드를 열어 놓았는지 항상 알고 있으므로 '이것'이 무엇인지 설명하지 않고도 '이것을 보관하세요' 또는 '우호적 거부 초안 작성'이라고 말할 수 있습니다.
+앱을 열면 키보드 우선 받은 편지함과 스레드 보기가 메일 자체에 계속 집중됩니다. 에이전트는 귀하가 현재 어떤 보기에 있고 어떤 스레드를 열어 놓았는지 항상 알고 있으므로 '이것'이 무엇인지 설명하지 않고도 '이것을 보관하세요' 또는 '우호적 거부 초안 작성'이라고 말할 수 있습니다.
 
-<Diagram id="doc-block-d9e9pa" title={"메일 요청 흐름 방식"} summary={"키보드 단축키와 상담원 프롬프트는 동일한 작업을 실행합니다. 이메일은 Gmail에 있습니다. 초안, 자동화 및 추적이 SQL 및 application_state에 실시간으로 제공됩니다."}>
+<Diagram id="doc-block-d9e9pa" title={"메일 요청 흐름 방식"} summary={"키보드 단축키와 에이전트 프롬프트는 동일한 작업을 실행합니다. 이메일은 Gmail에 있습니다. 초안, 자동화 및 추적이 SQL 및 application_state에 실시간으로 제공됩니다."}>
 
 ```html
 <div class="diagram-flow">
@@ -85,7 +85,7 @@ Agent-Native 이메일 클라이언트입니다. Gmail 계정을 연결하면 �
 
 - **키보드 단축키**(이동하려면 `J`/`K`, 보관하려면 `E`, 답장하려면 `R`, 작성하려면 `C`)를 사용하여 이메일을 읽고 분류하세요.
 - **여러 개의 Gmail 계정**을 하나의 받은 편지함에서 개인용 및 업무용으로 연결하세요.
-- **상담원에게 할 수 있는 모든 조치를 요청하세요.** "읽지 않은 이메일을 요약해 주세요." "정중하게 거절하는 답장을 작성하세요." "일주일이 지난 모든 Netlify 봇 이메일을 보관하세요."
+- **에이전트에게 할 수 있는 모든 조치를 요청하세요.** "읽지 않은 이메일을 요약해 주세요." "정중하게 거절하는 답장을 작성하세요." "일주일이 지난 모든 Netlify 봇 이메일을 보관하세요."
 - **검토용 대기열 초안.** 팀원 및 Slack 사용자는 에이전트에게 조직 구성원을 위한 이메일을 준비하도록 요청할 수 있습니다. 소유자가 메일에서 검토, 편집 및 전송합니다.
 - **규칙을 사용한 자동 분류.** actions(라벨, 보관, 읽음 표시, 별표, 휴지통)를 사용하여 일반 영어('뉴스레터에서')로 자동화 규칙을 설정하세요.
 - **보내는 이메일의 열기 및 클릭수를 추적**합니다.
@@ -180,7 +180,7 @@ pnpm exec agent-native add-app
 
 **자동화 및 추적.** 자연어 분류 규칙은 레이블 지정, 보관, 읽음 표시, 별표 표시, 휴지통 표시 또는 수동 트리거를 수행할 수 있습니다. 보낸 메시지는 열기 및 클릭을 추적할 수 있습니다.
 
-**검색, 대량 actions 및 미리보기.** 공유 actions 파워 받은 편지함 검색, 대량 보관/내보내기 및 상담원이 채팅에 포함할 수 있는 인라인 스레드 미리보기.
+**검색, 대량 actions 및 미리보기.** 공유 actions 파워 받은 편지함 검색, 대량 보관/내보내기 및 에이전트가 채팅에 포함할 수 있는 인라인 스레드 미리보기.
 
 ### 상담사가 상황을 보는 방법
 
@@ -339,7 +339,7 @@ UI의 경로:
 - `/_index.tsx` — 기본 받은 편지함 보기로 리디렉션됩니다.
 - `/$view.tsx` — 목록 보기(`inbox`, `starred`, `sent`, `drafts`, `archive`, `trash` 등).
 - `/$view.$threadId.tsx` — 특정 스레드가 열려 있는 목록 보기.
-- `/email` — 상담원 채팅에 사용되는 내장된 스레드 미리보기.
+- `/email` — 에이전트 채팅에 사용되는 내장된 스레드 미리보기.
 - `/settings` — 계정 연결, 추적, 자동화.
 - `/team` — 팀원 및 공유 리소스
 
@@ -351,7 +351,7 @@ UI의 경로:
 
 **UI 변경.** 경로는 `templates/mail/app/routes/`에 있고 구성 요소는 `templates/mail/app/components/email/` 및 `templates/mail/app/components/layout/`에 있습니다. 이 앱은 `app/components/ui/` 및 Tabler Icons의 shadcn/ui 기본 요소를 사용합니다. 이를 준수하세요.
 
-**에이전트 작동 방식 변경.** 에이전트 안내는 `templates/mail/AGENTS.md` 및 `templates/mail/.agents/skills/`의 skills(`email-drafts`, `real-time-sync`, `security`, `self-modifying-code` 등)에 있습니다. 코드가 아닌 마크다운을 편집하면 상담원 행동이 변경됩니다.
+**에이전트 작동 방식 변경.** 에이전트 안내는 `templates/mail/AGENTS.md` 및 `templates/mail/.agents/skills/`의 skills(`email-drafts`, `real-time-sync`, `security`, `self-modifying-code` 등)에 있습니다. 코드가 아닌 마크다운을 편집하면 에이전트 행동이 변경됩니다.
 
 **데이터 또는 설정 변경.** 추적 테이블 및 관련 구조에 대한 스키마는 `templates/mail/server/db/`에 있습니다. 설정 읽기 및 쓰기는 `@agent-native/core/settings`에서 `readSetting` / `writeSetting`를 통해 이루어집니다. 애플리케이션 상태(탐색, 초안, 원샷 명령)는 `@agent-native/core/application-state`의 `readAppState` / `writeAppState`를 사용합니다.
 

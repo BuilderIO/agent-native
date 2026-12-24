@@ -5,7 +5,11 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [40, 7, 16]
+        "counts": [39, 7, 16]
+      },
+      {
+        "label": "HomeRecording",
+        "counts": [3, 0, 2]
       }
     ]
   },
@@ -15,7 +19,19 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [5, 1, 38]
+        "counts": [3, 1, 31]
+      },
+      {
+        "label": "PrintPlanet",
+        "counts": [0, 0, 12]
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [3, 0, 2]
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [0, 0, 1]
       }
     ]
   },
@@ -25,7 +41,11 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [20, 3, 17]
+        "counts": [19, 2, 16]
+      },
+      {
+        "label": "DVXuser",
+        "counts": [1, 0, 1]
       }
     ],
     "bugReports": {
@@ -42,6 +62,10 @@
       {
         "label": "Hacker News",
         "counts": [8, 0, 2]
+      },
+      {
+        "label": "HomeRecording",
+        "counts": [0, 0, 1]
       }
     ],
     "bugReports": {
@@ -54,7 +78,19 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [18, 4, 25]
+        "counts": [18, 3, 24]
+      },
+      {
+        "label": "PrintPlanet",
+        "counts": [0, 1, 3]
+      },
+      {
+        "label": "Graphic Design Forum",
+        "counts": [2, 0, 1]
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [0, 0, 1]
       }
     ]
   },
@@ -65,6 +101,14 @@
       {
         "label": "Hacker News",
         "counts": [19, 0, 21]
+      },
+      {
+        "label": "Graphic Design Forum",
+        "counts": [5, 0, 4]
+      },
+      {
+        "label": "PrintPlanet",
+        "counts": [1, 2, 2]
       }
     ]
   },
@@ -74,7 +118,43 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [24, 2, 27]
+        "counts": [18, 1, 23]
+      },
+      {
+        "label": "Talk Photography",
+        "counts": [22, 8, 23]
+      },
+      {
+        "label": "Cameraderie",
+        "counts": [13, 3, 7]
+      },
+      {
+        "label": "Alphashooters",
+        "counts": [4, 0, 8]
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [3, 1, 6]
+      },
+      {
+        "label": "The Photo Forum",
+        "counts": [4, 1, 2]
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [3, 0, 0]
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [2, 0, 1]
+      },
+      {
+        "label": "DISboards",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "Graphic Design Forum",
+        "counts": [1, 0, 0]
       }
     ]
   },
@@ -129,6 +209,14 @@
       {
         "label": "Hacker News",
         "counts": [37, 2, 26]
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [10, 1, 2]
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [1, 0, 1]
       }
     ]
   },
@@ -139,6 +227,14 @@
       {
         "label": "Hacker News",
         "counts": [34, 8, 15]
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [26, 3, 9]
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [8, 0, 6]
       }
     ]
   },
@@ -159,6 +255,14 @@
       {
         "label": "Hacker News",
         "counts": [25, 4, 41]
+      },
+      {
+        "label": "HomeRecording",
+        "counts": [0, 2, 0]
+      },
+      {
+        "label": "Hydrogenaudio",
+        "counts": [0, 0, 1]
       }
     ],
     "bugReports": {
@@ -172,6 +276,10 @@
       {
         "label": "Hacker News",
         "counts": [17, 1, 34]
+      },
+      {
+        "label": "Family Woodworking",
+        "counts": [0, 0, 1]
       }
     ]
   },
@@ -186,6 +294,10 @@
       {
         "label": "Linux app store reviews",
         "counts": [22, 2, 8]
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [3, 0, 1]
       }
     ]
   },
@@ -202,6 +314,10 @@
       {
         "label": "Hacker News",
         "counts": [11, 1, 4]
+      },
+      {
+        "label": "DVXuser",
+        "counts": [1, 0, 0]
       }
     ]
   },
@@ -212,6 +328,22 @@
       {
         "label": "Hacker News",
         "counts": [21, 3, 13]
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [11, 7, 12]
+      },
+      {
+        "label": "DISboards",
+        "counts": [10, 1, 2]
+      },
+      {
+        "label": "Absolute Write",
+        "counts": [2, 2, 5]
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [2, 0, 0]
       }
     ]
   },
@@ -221,7 +353,15 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [22, 4, 14]
+        "counts": [21, 4, 11]
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [11, 0, 0]
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [3, 0, 0]
       }
     ]
   },
@@ -245,6 +385,10 @@
       {
         "label": "Hacker News",
         "counts": [47, 4, 18]
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [2, 1, 3]
       }
     ]
   },
@@ -277,6 +421,14 @@
       {
         "label": "Hacker News",
         "counts": [41, 1, 12]
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [2, 0, 0]
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [1, 0, 0]
       }
     ]
   },
@@ -286,7 +438,7 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [57, 8, 16]
+        "counts": [56, 7, 16]
       },
       {
         "label": "Linux app store reviews",
@@ -321,10 +473,17 @@
     }
   },
   "DesignCraft": {
-    "sources": [],
+    "sources": [
+      {
+        "label": "PrintPlanet",
+        "counts": [1, 0, 0]
+      }
+    ],
     "bugReports": {
       "GitHub": 41
-    }
+    },
+    "rechecked": true,
+    "finalCheck": true
   },
   "drawDB": {
     "sources": [],
@@ -339,6 +498,18 @@
       {
         "label": "Hacker News",
         "counts": [18, 4, 34]
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [14, 1, 5]
+      },
+      {
+        "label": "Absolute Write",
+        "counts": [2, 1, 2]
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [0, 0, 2]
       }
     ]
   },
@@ -371,6 +542,18 @@
       {
         "label": "Hacker News",
         "counts": [20, 2, 26]
+      },
+      {
+        "label": "Graphic Design Forum",
+        "counts": [1, 1, 0]
+      },
+      {
+        "label": "PrintPlanet",
+        "counts": [0, 1, 1]
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [1, 0, 0]
       }
     ]
   },
@@ -390,7 +573,19 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [27, 3, 10]
+        "counts": [18, 2, 6]
+      },
+      {
+        "label": "DVXuser",
+        "counts": [5, 0, 0]
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [2, 0, 0]
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [2, 0, 0]
       }
     ]
   },
@@ -401,6 +596,14 @@
       {
         "label": "Hacker News",
         "counts": [16, 0, 70]
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [3, 0, 5]
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [1, 1, 6]
       }
     ]
   },
@@ -410,11 +613,15 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [26, 10, 47]
+        "counts": [25, 10, 46]
       },
       {
         "label": "Linux app store reviews",
         "counts": [31, 1, 8]
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [1, 0, 3]
       }
     ]
   },
@@ -437,6 +644,10 @@
       {
         "label": "Hacker News",
         "counts": [49, 2, 15]
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [2, 0, 1]
       }
     ]
   },
@@ -456,6 +667,10 @@
       {
         "label": "SoftwareSuggest",
         "counts": [17, 1, 0]
+      },
+      {
+        "label": "DISboards",
+        "counts": [0, 0, 1]
       }
     ]
   },
@@ -466,6 +681,14 @@
       {
         "label": "Hacker News",
         "counts": [25, 2, 44]
+      },
+      {
+        "label": "DISboards",
+        "counts": [2, 0, 0]
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [0, 0, 2]
       }
     ]
   },
@@ -475,7 +698,19 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [13, 1, 26]
+        "counts": [13, 1, 25]
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [6, 0, 7]
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [1, 1, 4]
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [0, 0, 3]
       }
     ]
   },
@@ -496,6 +731,22 @@
       {
         "label": "Hacker News",
         "counts": [27, 2, 28]
+      },
+      {
+        "label": "Cameraderie",
+        "counts": [1, 1, 1]
+      },
+      {
+        "label": "DISboards",
+        "counts": [2, 0, 0]
+      },
+      {
+        "label": "Talk Photography",
+        "counts": [0, 0, 2]
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [2, 0, 0]
       }
     ]
   },
@@ -506,6 +757,18 @@
       {
         "label": "Hacker News",
         "counts": [43, 2, 36]
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [4, 0, 3]
+      },
+      {
+        "label": "DISboards",
+        "counts": [2, 0, 0]
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [1, 0, 0]
       }
     ]
   },
@@ -558,6 +821,10 @@
       {
         "label": "Hacker News",
         "counts": [45, 4, 17]
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [9, 0, 6]
       }
     ]
   },
@@ -572,6 +839,10 @@
       {
         "label": "Linux app store reviews",
         "counts": [21, 2, 16]
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [4, 0, 1]
       }
     ]
   },
@@ -612,7 +883,7 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [31, 1, 19]
+        "counts": [30, 1, 19]
       },
       {
         "label": "Linux app store reviews",
@@ -631,6 +902,10 @@
       {
         "label": "Linux app store reviews",
         "counts": [2, 0, 1]
+      },
+      {
+        "label": "Absolute Write",
+        "counts": [6, 1, 10]
       }
     ]
   },
@@ -645,6 +920,14 @@
       {
         "label": "Linux app store reviews",
         "counts": [2, 0, 1]
+      },
+      {
+        "label": "Cameraderie",
+        "counts": [2, 1, 0]
+      },
+      {
+        "label": "Talk Photography",
+        "counts": [0, 0, 2]
       }
     ],
     "bugReports": {
@@ -736,6 +1019,18 @@
       {
         "label": "Hacker News",
         "counts": [22, 4, 36]
+      },
+      {
+        "label": "DISboards",
+        "counts": [4, 1, 1]
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [2, 0, 0]
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [1, 0, 0]
       }
     ],
     "bugReports": {
@@ -748,7 +1043,19 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [26, 5, 37]
+        "counts": [24, 5, 37]
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [3, 1, 2]
+      },
+      {
+        "label": "Absolute Write",
+        "counts": [3, 0, 0]
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [0, 2, 1]
       }
     ]
   },
@@ -759,6 +1066,18 @@
       {
         "label": "Hacker News",
         "counts": [6, 1, 40]
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [2, 0, 6]
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [0, 1, 3]
+      },
+      {
+        "label": "DISboards",
+        "counts": [1, 1, 0]
       }
     ]
   },
@@ -768,7 +1087,11 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [9, 4, 28]
+        "counts": [9, 4, 26]
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [0, 0, 1]
       }
     ],
     "bugReports": {
@@ -781,7 +1104,23 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [15, 4, 36]
+        "counts": [12, 4, 36]
+      },
+      {
+        "label": "Absolute Write",
+        "counts": [4, 0, 13]
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [5, 4, 7]
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [3, 2, 2]
+      },
+      {
+        "label": "DISboards",
+        "counts": [0, 0, 1]
       }
     ],
     "bugReports": {
@@ -804,7 +1143,11 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [18, 3, 22]
+        "counts": [17, 4, 20]
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [1, 0, 0]
       }
     ]
   },
@@ -814,7 +1157,7 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [25, 4, 14]
+        "counts": [25, 5, 11]
       },
       {
         "label": "Linux app store reviews",
@@ -842,6 +1185,18 @@
       {
         "label": "SoftwareSuggest",
         "counts": [11, 0, 0]
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [7, 1, 1]
+      },
+      {
+        "label": "Absolute Write",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [1, 0, 0]
       }
     ]
   },
@@ -852,6 +1207,10 @@
       {
         "label": "Hacker News",
         "counts": [22, 2, 4]
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [3, 0, 0]
       }
     ]
   },
@@ -887,7 +1246,11 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [30, 2, 8]
+        "counts": [28, 2, 8]
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [1, 0, 1]
       }
     ]
   },
@@ -898,6 +1261,10 @@
       {
         "label": "Hacker News",
         "counts": [8, 1, 16]
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [2, 2, 1]
       }
     ],
     "bugReports": {
@@ -910,7 +1277,7 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [23, 0, 22]
+        "counts": [19, 1, 19]
       }
     ]
   },
@@ -937,6 +1304,10 @@
       {
         "label": "Linux app store reviews",
         "counts": [3, 0, 0]
+      },
+      {
+        "label": "PrintPlanet",
+        "counts": [1, 0, 0]
       }
     ],
     "bugReports": {
@@ -954,6 +1325,22 @@
       {
         "label": "Linux app store reviews",
         "counts": [11, 1, 1]
+      },
+      {
+        "label": "Cameraderie",
+        "counts": [3, 0, 1]
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [1, 0, 1]
+      },
+      {
+        "label": "PrintPlanet",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "Talk Photography",
+        "counts": [0, 0, 1]
       }
     ],
     "bugReports": {
@@ -967,6 +1354,50 @@
       {
         "label": "Hacker News",
         "counts": [9, 3, 17]
+      },
+      {
+        "label": "Talk Photography",
+        "counts": [13, 1, 10]
+      },
+      {
+        "label": "Cameraderie",
+        "counts": [6, 1, 6]
+      },
+      {
+        "label": "The Photo Forum",
+        "counts": [6, 0, 5]
+      },
+      {
+        "label": "Alphashooters",
+        "counts": [7, 2, 1]
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [3, 0, 3]
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [3, 1, 0]
+      },
+      {
+        "label": "Family Woodworking",
+        "counts": [2, 0, 1]
+      },
+      {
+        "label": "Graphic Design Forum",
+        "counts": [1, 0, 2]
+      },
+      {
+        "label": "PrintPlanet",
+        "counts": [0, 1, 2]
+      },
+      {
+        "label": "DVXuser",
+        "counts": [0, 1, 1]
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [2, 0, 0]
       }
     ]
   },
@@ -983,6 +1414,14 @@
       {
         "label": "Hacker News",
         "counts": [52, 4, 7]
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [4, 0, 0]
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [1, 0, 0]
       }
     ]
   },
@@ -1006,6 +1445,18 @@
       {
         "label": "Hacker News",
         "counts": [14, 3, 32]
+      },
+      {
+        "label": "DVXuser",
+        "counts": [2, 1, 4]
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "Talk Photography",
+        "counts": [1, 0, 0]
       }
     ],
     "bugReports": {
@@ -1049,6 +1500,10 @@
       {
         "label": "Hacker News",
         "counts": [3, 0, 7]
+      },
+      {
+        "label": "HomeRecording",
+        "counts": [0, 1, 0]
       }
     ],
     "bugReports": {
@@ -1061,11 +1516,19 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [32, 0, 3]
+        "counts": [30, 0, 3]
       },
       {
         "label": "Linux app store reviews",
         "counts": [7, 0, 0]
+      },
+      {
+        "label": "Family Woodworking",
+        "counts": [3, 0, 0]
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [1, 1, 0]
       }
     ],
     "bugReports": {
@@ -1079,6 +1542,14 @@
       {
         "label": "Hacker News",
         "counts": [24, 7, 21]
+      },
+      {
+        "label": "Family Woodworking",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [0, 1, 0]
       }
     ]
   },
@@ -1133,7 +1604,7 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [3, 0, 0]
+        "counts": [2, 0, 0]
       },
       {
         "label": "Linux app store reviews",
@@ -1151,6 +1622,10 @@
       {
         "label": "Hacker News",
         "counts": [17, 2, 9]
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [2, 1, 1]
       }
     ]
   },
@@ -1167,6 +1642,10 @@
       {
         "label": "Hacker News",
         "counts": [44, 2, 7]
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [4, 0, 0]
       }
     ]
   },
@@ -1176,7 +1655,7 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [35, 0, 7]
+        "counts": [33, 1, 6]
       }
     ],
     "bugReports": {
@@ -1189,7 +1668,7 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [30, 3, 7]
+        "counts": [29, 2, 7]
       }
     ]
   },
@@ -1218,7 +1697,7 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [28, 6, 8]
+        "counts": [24, 6, 7]
       }
     ],
     "bugReports": {
@@ -1236,6 +1715,14 @@
       {
         "label": "Linux app store reviews",
         "counts": [8, 1, 18]
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [7, 2, 2]
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [4, 1, 1]
       }
     ]
   },
@@ -1301,6 +1788,14 @@
       {
         "label": "Linux app store reviews",
         "counts": [26, 4, 8]
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [1, 0, 0]
       }
     ],
     "bugReports": {
@@ -1358,6 +1853,10 @@
       {
         "label": "Hacker News",
         "counts": [41, 4, 16]
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [5, 1, 2]
       }
     ],
     "bugReports": {
@@ -1389,6 +1888,10 @@
       {
         "label": "Linux app store reviews",
         "counts": [6, 1, 3]
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [1, 0, 0]
       }
     ]
   }

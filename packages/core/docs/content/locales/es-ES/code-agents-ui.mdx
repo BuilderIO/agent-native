@@ -400,31 +400,31 @@ resto de Agent-Native:
 - Utilice `agent-teams` / `spawnTask()` cuando UI esté delegando trabajo a un
   subagente en segundo plano desde un chat de aplicación normal.
 
-No agregue un corredor de agente de fondo paralelo solo porque una nueva superficie necesita un
-diseño diferente. Construya un adaptador de host o una ranura UI encima del compartido
-en su lugar, base run-manager.
+No agregue un ejecutor paralelo de agentes en segundo plano solo porque una nueva superficie necesite un
+diseño diferente. En su lugar, construya un adaptador de host o una ranura de UI sobre la base compartida
+run-manager.
 
 ## Seguimientos
 
 Los seguimientos de ejecuciones activas admiten dos modos de entrega:
 
-- Al presionar Enter o hacer clic en enviar, se registra un mensaje de dirección inmediato que indica que
-  El corredor activo se aplica en el siguiente punto de continuación seguro.
-- Al presionar Cmd+Entrar en macOS o Ctrl+Entrar en otro lugar se pone en cola el mensaje para ejecutarse
+- Al presionar Enter o hacer clic en enviar, se registra un mensaje de dirección inmediato que el
+  ejecutor activo aplica en el siguiente punto de continuación seguro.
+- Al presionar Cmd+Enter en macOS o Ctrl+Enter en otros sistemas, el mensaje se pone en cola para ejecutarse
   después de que termine el turno actual.
 
 Las ejecuciones inactivas mantienen el comportamiento compatible: se agrega el seguimiento y la ejecución se reanuda inmediatamente.
 
-Eso le da a Code la misma forma de mensajería bidireccional orientada al usuario que Agent Teams:
-el usuario puede seguir hablando con el trabajo activo, pero la ejecución solo lo consume
-mensaje en un punto de continuación seguro. Si un corredor no puede girar inmediatamente,
-debe persistir el seguimiento como trabajo en cola en lugar de abandonarlo o acelerarlo.
+Eso le da a Code la misma forma de mensajería bidireccional que Agent Teams:
+el usuario puede seguir hablando con el trabajo activo, pero la ejecución solo consume ese
+mensaje en un punto de continuación seguro. Si un ejecutor no puede cambiar de rumbo de inmediato,
+debe guardar el seguimiento como trabajo en cola en lugar de descartarlo o competir con él.
 
-## Envío remoto
+## Dispatch remoto
 
-El escritorio puede exponer el ejecutor del agente de código local a un relé de envío implementado para que
-El chat telefónico o de Telegram puede iniciar, monitorear y continuar sesiones mientras
-la computadora está despierta.
+La aplicación de escritorio puede exponer el ejecutor local de Code Agent a un relé de Dispatch implementado, para que
+un teléfono o un chat de Telegram pueda iniciar, supervisar y continuar sesiones mientras
+el ordenador está activo.
 
 La conexión es solo saliente desde el escritorio:
 

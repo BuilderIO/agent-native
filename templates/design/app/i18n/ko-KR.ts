@@ -1123,6 +1123,8 @@ export default {
       "에이전트가 선택 영역 밖의 파일 {{count}}개를 변경했습니다",
   },
   designEditor: {
+    outOfDate: "오래됨",
+    reload: "다시 로드",
     standaloneHtmlDescription:
       "HTML 파일 하나입니다. 외부 리소스에는 연결이 필요할 수 있습니다.",
     livePreview: {
@@ -2281,6 +2283,16 @@ export default {
       "agent-structural-edit": "구조 이동에는 에이전트 필요",
     },
     toasts: {
+      reloadBlockedByLocalDelete:
+        "다시 불러올 수 없습니다. 이 화면에서 요소를 삭제했으므로 편집 내용은 그대로 유지됩니다.",
+      reloadBlockedByLocalDuplicate:
+        "다시 불러올 수 없습니다. 이 화면에서 요소를 복제하거나 추가했으므로 편집 내용은 그대로 유지됩니다.",
+      reloadBlockedByPageConflict:
+        "다시 불러올 수 없습니다. 스타일 같은 페이지 전체 콘텐츠를 사용자와 최신 변경이 모두 편집했으므로 편집 내용은 그대로 유지됩니다.",
+      reloadNeedsManualMerge:
+        "다시 로드할 수 없습니다. 새 변경에서 요소가 추가되거나 제거되어 편집 내용은 그대로 유지됩니다.",
+      reloadReplacedAgentChanges:
+        "내 편집이 에이전트의 변경 사항을 대체했습니다: {{elements}}",
       codingHandoffError: "코딩 인계를 만들 수 없음",
       unknownCollaborator: "공동 작업자",
       supersededVisualEditSuggestion:

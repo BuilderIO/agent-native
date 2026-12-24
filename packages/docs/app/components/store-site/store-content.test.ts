@@ -12,6 +12,7 @@ import {
   firstPartyNames,
   storeApps,
   eligibleApp,
+  isListed,
   isReleased,
   homeRows,
   groupForApp,
@@ -98,14 +99,13 @@ describe("Store categories", () => {
     for (const app of shown)
       expect(appScreenshots(app).length).toBeGreaterThan(0);
   });
-  // oracle-change: MailCraft and Super Productivity have only branded siblings.
+  // oracle-change: MailCraft has only branded siblings.
   it("recommends three categories, starting with a sibling when eligible", () => {
     for (const app of apps) {
       const picks = relatedApps(app);
       expect(picks.map((pick) => pick.id)).not.toContain(app.id);
       expect(new Set(picks.map(groupForApp)).size).toBe(3);
-      const siblingIndex =
-        app.id === "mailcraft" || app.id === "super-productivity" ? -1 : 0;
+      const siblingIndex = app.id === "mailcraft" ? -1 : 0;
       expect(picks.map(groupForApp).indexOf(groupForApp(app))).toBe(
         siblingIndex,
       );
@@ -256,13 +256,19 @@ it("keeps download selections routable and rejects retired offers", () => {
 
 it("offers no way to get a held app or its mods", () => {
   const held = storeApps.filter((app) => !isReleased(app.id));
-  expect(held.map((app) => app.id)).toEqual(["notecraft"]);
+  expect(held.map((app) => app.id).sort()).toEqual(["lightcraft", "notecraft"]);
   for (const app of held) {
     expect(storeDestination({ type: "app", id: app.id })).toBeUndefined();
     expect(readStoreDestination("#store=app/" + app.id)).toBeUndefined();
-    expect(eligibleApp(app)).toBe(false);
-    expect(featuredMods.filter((mod) => mod.app === app.id)).toEqual([]);
+    expect(
+      mods.filter((mod) => mod.app === app.id).filter(isReleasedMod),
+    ).toEqual([]);
+    // oracle-change: An app whose Get is only paused keeps its cards.
+    expect(eligibleApp(app)).toBe(isListed(app.id));
   }
+  for (const app of held.filter(({ id }) => !isListed(id)))
+    expect(featuredMods.filter((mod) => mod.app === app.id)).toEqual([]);
+  expect(isListed("lightcraft")).toBe(true);
   const heldMods = mods.filter((mod) => mod.app === "notecraft");
   expect(heldMods.map((mod) => mod.id)).toEqual([
     "notecraft-show-backlinks",

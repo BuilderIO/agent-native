@@ -237,14 +237,14 @@ Claude Code, Claude Code CLI, Cursor, OpenCode 및 GitHub Copilot/VS Code의 경
 
 이전에 이전 베어러 토큰 흐름을 통해 Claude Code를 연결한 경우 동일한 `npx @agent-native/core@latest connect ... --client claude-code` 명령을 다시 실행하세요. CLI는 레거시 `Authorization` 헤더를 URL 전용 OAuth 항목으로 대체하고 `/mcp`에서 재인증하라고 알려줍니다.
 
-| 로컬 클라이언트               | `connect`가 작성한 구성                                 | 인증 흐름                                    |
-| ----------------------------- | ------------------------------------------------------- | -------------------------------------------- |
-| Claude Code / Claude Code CLI | `--scope`에 따라 `.mcp.json` 또는 `~/.claude.json`      | Claude의 `/mcp` UI의 표준 원격 MCP OAuth     |
-| Cursor                        | `.cursor/mcp.json` 또는 `~/.cursor/mcp.json`            | Cursor의 MCP UI에 있는 표준 리모컨 MCP OAuth |
-| OpenCode                      | `opencode.json` 또는 `~/.config/opencode/opencode.json` | OpenCode의 MCP UI의 표준 원격 MCP OAuth      |
-| GitHub Copilot/VS Code        | `.vscode/mcp.json` 또는 VS Code 사용자 MCP 구성         | VS Code의 MCP UI의 표준 원격 MCP OAuth       |
-| Codex                         | `$CODEX_HOME/config.toml` 또는 `~/.codex/config.toml`   | 브라우저 승인 전달자 대체                    |
-| Claude Cowork                 | Claude Code MCP 모양을 사용하는 `~/.cowork/mcp.json`    | 브라우저 승인 전달자 대체                    |
+| 로컬 클라이언트               | `connect`가 작성한 구성                                 | 인증 흐름                                  |
+| ----------------------------- | ------------------------------------------------------- | ------------------------------------------ |
+| Claude Code / Claude Code CLI | `--scope`에 따라 `.mcp.json` 또는 `~/.claude.json`      | Claude의 `/mcp` UI의 표준 원격 MCP OAuth   |
+| Cursor                        | `.cursor/mcp.json` 또는 `~/.cursor/mcp.json`            | Cursor의 MCP UI에 있는 표준 원격 MCP OAuth |
+| OpenCode                      | `opencode.json` 또는 `~/.config/opencode/opencode.json` | OpenCode의 MCP UI의 표준 원격 MCP OAuth    |
+| GitHub Copilot/VS Code        | `.vscode/mcp.json` 또는 VS Code 사용자 MCP 구성         | VS Code의 MCP UI의 표준 원격 MCP OAuth     |
+| Codex                         | `$CODEX_HOME/config.toml` 또는 `~/.codex/config.toml`   | 브라우저 승인 전달자 대체                  |
+| Claude Cowork                 | Claude Code MCP 모양을 사용하는 `~/.cowork/mcp.json`    | 브라우저 승인 전달자 대체                  |
 
 연결 후 에이전트 클라이언트를 다시 시작하여 새 MCP 서버를 선택합니다. 그러면 OAuth 기본 클라이언트가 MCP UI에서 인증하라는 메시지를 표시할 수 있습니다.
 
@@ -326,7 +326,7 @@ Claude Code에서 동등한 UI 경로는 다음과 같습니다. `/mcp`를 실�
 
 표준 원격 MCP OAuth 흐름을 완료할 수 없는 MCP 클라이언트 또는 토큰을 명시적으로 붙여넣으려는 경우 일회성 디버깅에 이 수동 베어러 블록을 사용하세요.
 
-### 표준 리모컨 MCP OAuth {#standard-oauth}
+### 표준 원격 MCP OAuth {#standard-oauth}
 
 호스팅된 Agent-Native 앱은 표준 원격 MCP OAuth 흐름도 지원합니다. MCP OAuth를 구현하는 클라이언트의 경우 정적 헤더 없이 원격 HTTP 서버 URL를 추가하세요.
 
@@ -341,7 +341,7 @@ claude mcp add --transport http agent-native \
 https://dispatch.agent-native.com/mcp
 ```
 
-OAuth 흐름은 새로 고침 토큰이 포함된 인증 코드 + PKCE이며, 새로 고침 토큰은 교체되지 않습니다. 액세스 토큰은 정확한 MCP 리소스 URL에 대상 그룹으로 묶여 있으며 서명된 사용자/조직 ID를 전달하므로 도구 호출, `resources/read` 및 MCP 앱 iframe 시작 `tools/call`는 모두 기존 연결 생성 JWT 경로와 동일한 `runWithRequestContext` 테넌트 범위를 통해 실행됩니다. iframe은 원시 OAuth 토큰을 수신하지 않습니다. 호스트는 인증된 MCP 연결을 통해 통화를 중재합니다.
+OAuth 흐름은 새로 고침 토큰이 포함된 인증 코드 + PKCE이며, 새로 고침 토큰은 교체되지 않습니다. 액세스 토큰은 정확한 MCP 리소스 URL에 대상 그룹으로 묶여 있으며 서명된 사용자/조직 ID를 전달하므로 도구 호출, `resources/read` 및 MCP 앱 iframe 시작 `tools/call`는 모두 기존 연결 생성 JWT 경로와 동일한 `runWithRequestContext` 테넌트 범위를 통해 실행됩니다. iframe은 원시 OAuth 토큰을 수신하지 않습니다. 호스트는 인증된 MCP 연결을 통해 호출을 중재합니다.
 
 현재 범위는 다음과 같습니다:
 
@@ -524,7 +524,7 @@ CLI 프록시 및 Claude 및 ChatGPT와 같은 채팅 호스트. 그 표면은
 [A2A](/docs/a2a-protocol) 사용). `tool-search`는 항상 존재하므로 모든 도구
 요약 목록 외부에는 요청 시 계속 접근할 수 있습니다. 전체 ~105-도구를 얻으려면
 앞면에 표시, `--full-catalog`로 명시적으로 선택 또는
-`AGENT_NATIVE_MCP_FULL_CATALOG=1`. 모든 경우에 상담원에게 실제 작업을 요청하세요.
+`AGENT_NATIVE_MCP_FULL_CATALOG=1`. 모든 경우에 에이전트에게 실제 작업을 요청하세요.
 그리고 실행 중인 앱에 바로 링크를 돌려줍니다.
 
 ```
@@ -534,7 +534,7 @@ Claude Code calls: manage-draft(to: "john@example.com", subject: "Q3 Report", bo
 → Open draft in Mail → https://mail.agent-native.com/_agent-native/open?app=mail&view=inbox&compose=…
 ```
 
-해당 링크를 클릭하면 초안이 복원된 메일이 열립니다. 로그인한 사용자인 귀하가 있는 위치에 정확하게 초점이 맞춰집니다. 상담원은 귀하의 세션을 알 필요가 전혀 없습니다. 방금 아티팩트를 생성했습니다.
+해당 링크를 클릭하면 초안이 복원된 메일이 열립니다. 로그인한 사용자인 귀하가 있는 위치에 정확하게 초점이 맞춰집니다. 에이전트는 귀하의 세션을 알 필요가 전혀 없습니다. 방금 아티팩트를 생성했습니다.
 
 ### MCP 앱 호환성 {#mcp-apps-compatibility}
 
@@ -609,7 +609,7 @@ MCP 호스트와 게이트웨이는 하나의 긴 도구 호출 제한 시간을
 
 - **메일** — `manage-draft`는 `compose`로 인코딩된 딥 링크를 반환합니다. 클릭하면 초안이 `compose-<id>`로 복원된 받은 편지함이 열립니다. `list-emails` / `search-emails`는 필터링된 받은편지함 보기를 가리킵니다.
 - **캘린더** — `manage-event-draft`는 `calendarDraft` + `eventDraftId` 딥 링크를 반환합니다. 클릭하면 검토/전송을 위한 기본 이벤트 편집기가 있는 달력에 보이는 초안 자리 표시자가 열립니다. `create-event`는 여전히 `buildDeepLink({ app: "calendar", view: "calendar", params: { eventId, date } })`를 반환합니다. 해당 이벤트가 날짜에 초점을 맞춘 캘린더에 클릭이 발생합니다.
-- **분석** — `update-dashboard` / `save-analysis`는 `buildDeepLink({ app: "analytics", view: "adhoc", params: { dashboardId } })`를 반환합니다. 상담원은 MCP를 통해 대시보드를 구축하고 "분석에서 대시보드 열기"를 돌려줍니다.
+- **분석** — `update-dashboard` / `save-analysis`는 `buildDeepLink({ app: "analytics", view: "adhoc", params: { dashboardId } })`를 반환합니다. 에이전트는 MCP를 통해 대시보드를 구축하고 "분석에서 대시보드 열기"를 돌려줍니다.
 - **디자인** — `get-design-snapshot`는 GET + `publicAgent` 수집 작업입니다. **라이브** Yjs 파일 콘텐츠와 해결된 조정 값을 반환하므로 에이전트는 원래 토큰이 아닌 조정된 디자인에서 계속됩니다. `apply-tweaks`는 "오픈 디자인" 편집기 링크를 사용하여 다시 왕복합니다.
 - **콘텐츠** — `pull-document`는 GET + `publicAgent` 수집 작업입니다. 열려 있는 실시간 협업 세션을 먼저 SQL로 플러시하여 외부 에이전트가 사용자가 보는 내용을 정확하게 수집한 다음 문서에 대한 딥 링크를 표시합니다.
 - **뇌** — `ask-brain` / `search-everything`는 인용된 답변과 기본 지식/캡처에 대한 딥 링크를 반환하므로 터미널 에이전트의 조회 링크는 실행 중인 앱의 소스로 바로 다시 연결됩니다.
@@ -663,7 +663,7 @@ Actions는 MCP 앱 확장을 지원하는 호스트에 대해 `mcpApp`를 사용
 
 ### `link` 계약 {#link-contract}
 
-`link` 빌더는 **순수하고 동기식이므로 I/O나 대기가 없습니다**. 최선의 노력을 다해 실행됩니다. 던지기, `null` 또는 `undefined`는 삼켜지고 **절대** 도구 호출에 실패하지 않습니다. 통화의 `args` 및 `result`만 읽습니다. DB를 쿼리하거나, 앱 상태를 읽거나, 다른 actions를 호출하면 안 됩니다. 열 수 있는 항목이 없으면 `null`를 반환하세요.
+`link` 빌더는 **순수하고 동기식이므로 I/O나 대기가 없습니다**. 최선의 노력을 다해 실행됩니다. 던지기, `null` 또는 `undefined`는 삼켜지고 **절대** 도구 호출에 실패하지 않습니다. 호출의 `args` 및 `result`만 읽습니다. DB를 쿼리하거나, 앱 상태를 읽거나, 다른 actions를 호출하면 안 됩니다. 열 수 있는 항목이 없으면 `null`를 반환하세요.
 
 `buildDeepLink({ app, view, params?, to?, compose? })`는 앱 상대 경로 `/_agent-native/open?app=…&view=…&<recordId>=…`를 반환합니다. MCP 레이어는 이를 절대 웹 URL(`toAbsoluteOpenUrl`, 요청 원본 사용), 데스크톱 `agentnative://open?…` URL(`toDesktopOpenUrl`) 및 `vscode://builder.agent-native/open?url=…`용 VS Code 확장 URL(`toVsCodeOpenUrl`)로 바꿉니다. 클라이언트가 `target: "desktop"` 신호를 보낼 때 마크다운 링크는 데스크톱 URL를 사용합니다.
 
@@ -834,7 +834,7 @@ npx @agent-native/core@latest connect prod --apps mail,calendar,analytics --clie
 - 로그인된 브라우저 세션은 호출자의 `sub` + `org_domain` 및 고유한 `jti`를 전달하는 `A2A_SECRET` 서명 JWT인 **사용자별, 범위가 지정되고 취소 가능한** 토큰을 생성하므로 모든 도구 실행은 `runWithRequestContext`를 통해 테넌트 범위를 유지합니다.
 - 기존 `/mcp` 엔드포인트는 다른 전달자와 마찬가지로 해당 토큰을 허용합니다([MCP Protocol](/docs/mcp-protocol) 참조). 새 엔드포인트나 새 전송이 없습니다.
 - 동일한 연결 페이지에는 귀하가 발행한 모든 토큰이 나열되어 있으며 `jti`를 통해 해당 토큰을 **취소**할 수 있습니다. 개인 액세스 토큰처럼 취급합니다. 에이전트 클라이언트당 하나씩, 머신이 폐기되면 취소됩니다.
-- 에이전트가 전달한 딥 링크에는 특권 상태가 없습니다. 기록 중심의 `navigate` 쓰기 범위는 항상 **브라우저** 세션으로 지정되며 상담원의 토큰은 아닙니다. 따라서 링크를 터미널이나 채팅 내용에 붙여넣어도 안전합니다.
+- 에이전트가 전달한 딥 링크에는 특권 상태가 없습니다. 기록 중심의 `navigate` 쓰기 범위는 항상 **브라우저** 세션으로 지정되며 에이전트의 토큰은 아닙니다. 따라서 링크를 터미널이나 채팅 내용에 붙여넣어도 안전합니다.
 
 ## 해야 할 일/하지 말아야 할 일 {#do-dont}
 

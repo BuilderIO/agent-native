@@ -4,6 +4,7 @@ import type { ReviewQuote } from "./guides/types";
 import { LeadQuote, MoreQuotes } from "./store-app-review";
 import {
   benchmarkFeedback,
+  countedReports,
   directory,
   feedbackLabels,
   feedbackSummary,
@@ -12,7 +13,6 @@ import {
 import { DataDate } from "./store-data-date";
 import { Grade } from "./store-grade";
 import { Highlights } from "./store-highlights";
-import { countText } from "./store-scoring";
 
 const colors = ["bg-emerald-300", "bg-amber-200", "bg-rose-300"];
 const labels = ["positive", "mixed", "negative"];
@@ -69,7 +69,7 @@ export function UserFeedback({
   level?: "h3" | "h4";
 }) {
   const { sources, love, miss, takeaway, quotes = [], href } = reports;
-  const { score, count, gap } = benchmarkFeedback(sources);
+  const { score, count } = benchmarkFeedback(sources);
   const [open, setOpen] = useState(false);
   const panel = id + "-more";
   const summary = feedbackSummary(reports);
@@ -96,11 +96,10 @@ export function UserFeedback({
           {article.people + name}
           <Grade value={score} />
         </Heading>
-        <FeedbackBar {...summary} />
+        {(summary.counts || !count) && <FeedbackBar {...summary} />}
         {count && (
           <p className="mt-2 mb-0 text-sm text-[var(--b-text-secondary)]">
-            {countText(count)}
-            {gap !== "split" && ". " + count.reason}
+            {countedReports(count)}
           </p>
         )}
         {summary.counts && sources.length > 0 && (

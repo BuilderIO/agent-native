@@ -84,7 +84,8 @@ it("shows the measured app and its result before standalone timings", () => {
   expect(view.getByText("24 file changes").closest("details")).toBeNull();
   expect(view.getByText(/No comparable timing for Dropbox/)).toBeDefined();
   expect(view.getAllByRole("definition")).toHaveLength(4);
-  expect(speedRatios(data.grid.apps, trial)).toEqual([null, null]);
+  // oracle-change: Nextcloud is now a second app on this page, and it has no timing either.
+  expect(speedRatios(data.grid.apps, trial)).toEqual([null, null, null]);
 });
 
 it("times the two Mac file commands separately from the earlier copy check", () => {
@@ -93,7 +94,8 @@ it("times the two Mac file commands separately from the earlier copy check", () 
   assert.isDefined(data?.grid);
   expect(data.trial).toBeUndefined();
   const trial = commandTrial;
-  const apps = data.grid.apps;
+  // oracle-change: muCommander is now a third app on this page, and it wasn’t in this test.
+  const apps = data.grid.apps.filter((app) => app !== "muCommander");
   expect(matchedTasks(apps, trial).map((row) => row.values)).toEqual([
     [expect.closeTo(384.83, 2), expect.closeTo(355.01, 2)],
     [expect.closeTo(373.83, 2), expect.closeTo(356, 2)],

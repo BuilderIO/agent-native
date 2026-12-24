@@ -5,7 +5,7 @@ description: "Schreiben Sie *.eval.ts-Testfälle, die den echten Agenten anhand 
 
 # CI-Evaluierungstor
 
-Auswertungen sind ein erstklassiges Testprimitiv: Sie deklarieren eine Eingabeaufforderung und das von Ihnen erwartete Verhalten. Der Läufer **führt tatsächlich die Agentenschleife aus** für diese Eingabe, bewertet die Ausgabe mit zusammensetzbaren Bewertungspunkten und wird mit einem Wert ungleich Null beendet, wenn ein Fall einen Wert unter seinem Schwellenwert aufweist. Dieser Exit ungleich Null macht `agent-native eval` zu einem Drop-in-CI-Deploy-Gate.
+Auswertungen sind ein erstklassiges Testprimitiv: Sie deklarieren eine Eingabeaufforderung und das von Ihnen erwartete Verhalten. Der Runner **führt tatsächlich die Agentenschleife aus** für diese Eingabe, bewertet die Ausgabe mit zusammensetzbaren Bewertungspunkten und wird mit einem Wert ungleich Null beendet, wenn ein Fall einen Wert unter seinem Schwellenwert aufweist. Dieser Exit ungleich Null macht `agent-native eval` zu einem Drop-in-CI-Deploy-Gate.
 
 Dies ist eine Ergänzung zur Post-hoc-Bewertung in [Observability](/docs/observability):
 
@@ -14,7 +14,7 @@ Dies ist eine Ergänzung zur Post-hoc-Bewertung in [Observability](/docs/observa
 
 Der Runner löst eine anbieterunabhängige Engine/ein anbieterunabhängiges Modell aus der vorhandenen Registrierung auf – kein Modell ist fest codiert – sodass dieselbe Suite für jede Engine ausgeführt wird, für die die App konfiguriert ist.
 
-<Diagram id="doc-block-v07e0k" title="Vom festen Eingang bis zum Bereitstellungstor" summary={"Der Läufer führt tatsächlich die Agentenschleife für jeden Fall aus, bewertet die Ausgabe und verlässt sie mit einem Wert ungleich Null, wenn einer der Punktezähler unter den Schwellenwert fällt – was ihn zu einem Drop-in-CI-Gate macht."}>
+<Diagram id="doc-block-v07e0k" title="Vom festen Eingang bis zum Bereitstellungstor" summary={"Der Runner führt tatsächlich die Agentenschleife für jeden Fall aus, bewertet die Ausgabe und verlässt sie mit einem Wert ungleich Null, wenn einer der Punktezähler unter den Schwellenwert fällt – was ihn zu einem Drop-in-CI-Gate macht."}>
 
 ```html
 <div class="eval-flow">
@@ -122,7 +122,7 @@ Importiert von `@agent-native/core/eval`:
 | `usesTool(toolName)`     | `1.0`, wenn der Agent dieses Tool/diese Aktion mindestens einmal aufgerufen hat                       | Nein    |
 | `llmJudge({ criteria })` | LLM-als-Richter punktete anhand einer Rubrik in natürlicher Sprache, → `0..1`                         | Ja      |
 
-`exactMatch` und `contains` benötigen einen optionalen `{ caseSensitive }`. `llmJudge` übernimmt `{ criteria, rubric?, name?, scoreRange? }` – seine Ausgabe wird auf `[0, 1]` normalisiert, und das Richtermodell ist das, was der Läufer aufgelöst hat (niemals ein fest codierter Anbieter).
+`exactMatch` und `contains` benötigen einen optionalen `{ caseSensitive }`. `llmJudge` übernimmt `{ criteria, rubric?, name?, scoreRange? }` – seine Ausgabe wird auf `[0, 1]` normalisiert, und das Richtermodell ist das, was der Runner aufgelöst hat (niemals ein fest codierter Anbieter).
 
 ## Benutzerdefinierte Scorer: die 4-stufige Pipeline {#custom}
 

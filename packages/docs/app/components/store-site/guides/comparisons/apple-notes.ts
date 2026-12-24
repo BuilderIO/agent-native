@@ -4,7 +4,7 @@ import type { GuideData } from "./types";
 export const appleNotes: GuideData = {
   slug: "apple-notes",
   grid: {
-    apps: ["Apple Notes", "Memos", "AFFiNE"],
+    apps: ["Apple Notes", "AFFiNE", "Memos"],
     rows: [
       {
         id: "search",
@@ -12,21 +12,44 @@ export const appleNotes: GuideData = {
         values: ["verified", "verified", "verified"],
         sources: [
           "https://apps.apple.com/us/app/notes/id1110145109",
-          "https://usememos.com/docs/usage/search-archive",
           "https://affine.pro/download",
+          "https://usememos.com/docs/usage/search-archive",
         ],
         note: "Apple Notes can search text in scanned documents.",
       },
       {
         id: "folders",
         name: "Sort notes into folders",
-        values: ["verified", "partial", "verified"],
+        values: ["verified", "verified", "partial"],
         sources: [
           "https://apps.apple.com/us/app/notes/id1110145109",
-          "https://usememos.com/docs/usage/spaces",
           "https://github.com/toeverything/AFFiNE/blob/canary/packages/frontend/i18n/src/resources/en.json",
+          "https://usememos.com/docs/usage/spaces",
         ],
         note: "Memos has Spaces, which keep groups of notes apart, but no folders inside them.",
+      },
+      {
+        id: "same-notes-everywhere",
+        name: "Same notes on your phone and computer",
+        values: ["verified", "verified", "partial"],
+        note: "Changes appear on your other devices by themselves once sync is on. AFFiNE's free cloud plan covers up to 3 login devices, and the Memos copy we offer keeps notes on one Mac.",
+        sources: [
+          "https://apps.apple.com/us/app/notes/id1110145109",
+          "https://github.com/toeverything/AFFiNE/blob/v0.27.4/README.md",
+          "https://github.com/BuilderIO/agent-native-desktop/blob/6ac2ceae04dee9a441ae0492efcfe989985a38af/apps/desktop/src/electron/localWeb/memos.ts#L34-L42",
+        ],
+      },
+      {
+        id: "format-text",
+        name: "Format text",
+        values: ["verified", "verified", "verified"],
+        note: "All three have headings, bold text and lists. Memos has a formatting toolbar and shortcuts as well as Markdown.",
+        sources: [
+          "#scoring",
+          "https://docs.affine.pro/core-concepts/elements-of-affine/blocks",
+          "https://usememos.com/docs/usage/writing-markdown",
+        ],
+        tested: [0],
       },
       {
         id: "pictures",
@@ -34,8 +57,8 @@ export const appleNotes: GuideData = {
         values: ["verified", "verified", "verified"],
         sources: [
           "https://apps.apple.com/us/app/notes/id1110145109",
-          "https://usememos.com/docs/usage/attachments",
           "https://docs.affine.pro/core-concepts/elements-of-affine/blocks",
+          "https://usememos.com/docs/usage/attachments",
         ],
       },
       {
@@ -44,8 +67,8 @@ export const appleNotes: GuideData = {
         values: ["verified", "verified", "verified"],
         sources: [
           "https://apps.apple.com/us/app/notes/id1110145109",
-          "https://usememos.com/docs/usage/writing-markdown",
           "https://docs.affine.pro/core-concepts/elements-of-affine/blocks",
+          "https://usememos.com/docs/usage/writing-markdown",
         ],
       },
       {
@@ -54,8 +77,8 @@ export const appleNotes: GuideData = {
         values: ["verified", "verified", "verified"],
         sources: [
           "https://apps.apple.com/us/app/notes/id1110145109",
-          "https://usememos.com/docs/usage/writing-markdown",
           "https://docs.affine.pro/core-concepts/elements-of-affine/blocks",
+          "https://usememos.com/docs/usage/writing-markdown",
         ],
       },
       {
@@ -64,18 +87,18 @@ export const appleNotes: GuideData = {
         values: ["verified", "verified", "verified"],
         sources: [
           "https://apps.apple.com/us/app/notes/id1110145109",
-          "https://usememos.com/docs/usage/memos",
           "https://docs.affine.pro/core-concepts/elements-of-affine/blocks",
+          "https://usememos.com/docs/usage/memos",
         ],
       },
       {
         id: "offline",
         name: "Work without the internet",
-        values: ["unknown", "partial", "verified"],
+        values: ["unknown", "verified", "partial"],
         sources: [
           "",
-          "https://usememos.com/docs/usage/memos",
           "https://affine.pro/download",
+          "https://usememos.com/docs/usage/memos",
         ],
         note: "Memos needs to reach the computer it runs on. Moe Memos, a phone app made by other people, works offline.",
       },
@@ -85,8 +108,8 @@ export const appleNotes: GuideData = {
         values: ["verified", "verified", "verified"],
         sources: [
           "https://apps.apple.com/us/app/notes/id1110145109",
-          "https://usememos.com/docs/usage/tags",
           "https://docs.affine.pro/core-concepts/elements-of-affine/doc-info",
+          "https://usememos.com/docs/usage/tags",
         ],
       },
       {
@@ -95,19 +118,19 @@ export const appleNotes: GuideData = {
         values: ["verified", "partial", "partial"],
         sources: [
           "https://apps.apple.com/us/app/notes/id1110145109",
-          "https://usememos.com/docs/usage/attachments",
           "https://affine.pro/download",
+          "https://usememos.com/docs/usage/attachments",
         ],
         note: "In Memos, you draw in a separate sketch, not in the note itself. AFFiNE’s pens are on its whiteboard. In AFFiNE’s phone and tablet apps, drawing there is off until you turn it on under experimental features.",
       },
       {
         id: "record-audio",
         name: "Record sound in a note",
-        values: ["verified", "verified", "partial"],
+        values: ["verified", "partial", "verified"],
         sources: [
           "https://apps.apple.com/us/app/notes/id1110145109",
-          "https://github.com/usememos/memos/pull/5801",
           "https://docs.affine.pro/features/meeting-macos",
+          "https://github.com/usememos/memos/pull/5801",
         ],
         note: "Apple Notes also writes out what was said. Memos can too, if its admin connects an AI service. AFFiNE records meetings, on a Mac only.",
       },
@@ -117,8 +140,8 @@ export const appleNotes: GuideData = {
         values: ["verified", "missing", "missing"],
         sources: [
           "https://apps.apple.com/us/app/notes/id1110145109",
-          "https://usememos.com/docs/usage/attachments",
           "https://affine.pro/download",
+          "https://usememos.com/docs/usage/attachments",
         ],
         note: "Apple Notes scans with an iPhone or iPad. In the other two, you can add a photo.",
       },
@@ -128,8 +151,8 @@ export const appleNotes: GuideData = {
         values: ["verified", "missing", "missing"],
         sources: [
           "https://apps.apple.com/us/app/notes/id1110145109",
-          "https://usememos.com/docs/usage/spaces",
           "https://github.com/toeverything/AFFiNE/pull/14905",
+          "https://usememos.com/docs/usage/spaces",
         ],
         note: "The person who runs a Memos server can read private notes on it. AFFiNE turned down a proposal to add password-locked blocks in May 2026.",
       },
@@ -139,41 +162,41 @@ export const appleNotes: GuideData = {
         values: ["verified", "partial", "partial"],
         sources: [
           "https://apps.apple.com/us/app/notes/id1110145109",
-          "https://github.com/usememos/memos/issues/5994",
           "https://affine.pro/pricing",
+          "https://github.com/usememos/memos/issues/5994",
         ],
         note: "One Memos user reported that people they shared a checklist with couldn’t tick off items. AFFiNE needs its cloud or your own server.",
       },
       {
         id: "import-folder",
         name: "Bring in many notes at once",
-        values: ["verified", "missing", "verified"],
+        values: ["verified", "verified", "missing"],
         sources: [
           "https://support.apple.com/guide/notes/import-export-and-print-notes-not201900c07/mac",
-          "https://github.com/usememos/memos/blob/26.11.3/core/memoexport/reader.go#L125-L128",
           "https://github.com/toeverything/AFFiNE/blob/v0.27.4/packages/frontend/core/src/desktop/dialogs/import/index.tsx#L287-L288",
+          "https://github.com/usememos/memos/blob/26.11.3/core/memoexport/reader.go#L125-L128",
         ],
         note: "Apple’s guide says Notes can import a folder of Markdown files. AFFiNE’s desktop app lets you select several Markdown files at once. Memos documents how to restore its own backups.",
       },
       {
         id: "save-all",
         name: "Save every note at once as ordinary files",
-        values: ["partial", "verified", "partial"],
+        values: ["partial", "partial", "verified"],
         sources: [
           "https://support.apple.com/guide/notes/import-export-and-print-notes-not201900c07/mac",
-          "https://github.com/usememos/memos/blob/26.11.3/docs/design/memos-export-format.md?plain=1#L30-L72",
           "https://github.com/toeverything/AFFiNE/blob/canary/packages/frontend/core/src/desktop/dialogs/setting/workspace-setting/storage/export.tsx",
+          "https://github.com/usememos/memos/blob/26.11.3/docs/design/memos-export-format.md?plain=1#L30-L72",
         ],
         note: "Apple’s guide describes exporting one note at a time. The Memos export format uses Markdown files for notes and separate files for attachments. AFFiNE saves single pages as ordinary files. Its desktop app can back up a whole workspace, in a file of AFFiNE’s own.",
       },
       {
         id: "phone-apps",
         name: "iPhone and Android apps",
-        values: ["partial", "partial", "verified"],
+        values: ["partial", "verified", "partial"],
         sources: [
           "https://apps.apple.com/us/app/notes/id1110145109",
-          "https://github.com/mudkipme/MoeMemos",
           "https://affine.pro/download",
+          "https://github.com/mudkipme/MoeMemos",
         ],
         note: "Apple lists Notes for iPhone and iPad. Memos opens in a phone’s browser, and other people make phone apps for it.",
       },
@@ -183,18 +206,18 @@ export const appleNotes: GuideData = {
         values: ["unknown", "verified", "verified"],
         sources: [
           "",
-          "https://github.com/usememos/memos",
           "https://affine.pro/download",
+          "https://github.com/usememos/memos",
         ],
       },
       {
         id: "no-server",
         name: "Start with nothing to set up",
-        values: ["verified", "partial", "verified"],
+        values: ["verified", "verified", "partial"],
         sources: [
           "https://apps.apple.com/us/app/notes/id1110145109",
-          "https://usememos.com/docs",
           "https://affine.pro/download",
+          "https://usememos.com/docs",
         ],
         note: "You run the full version of Memos yourself. The Agent-Native version keeps notes on one Mac.",
       },
@@ -204,19 +227,19 @@ export const appleNotes: GuideData = {
         values: ["unknown", "partial", "partial"],
         sources: [
           "",
-          "https://github.com/BuilderIO/agent-native-desktop/blob/6ac2ceae04dee9a441ae0492efcfe989985a38af/apps/desktop/src/electron/localWeb/memos.ts#L33-L42",
           "https://docs.affine.pro/self-host-affine/features/basic-user-quota",
+          "https://github.com/BuilderIO/agent-native-desktop/blob/6ac2ceae04dee9a441ae0492efcfe989985a38af/apps/desktop/src/electron/localWeb/memos.ts#L33-L42",
         ],
         note: "The full version of Memos runs on your own server. The Agent-Native version keeps notes on one Mac. AFFiNE’s server is a separate edition you install yourself. It’s free for up to ten people.",
       },
       {
         id: "open-source",
         name: "Open source",
-        values: ["missing", "verified", "partial"],
+        values: ["missing", "partial", "verified"],
         sources: [
           "https://apps.apple.com/us/app/notes/id1110145109",
-          "https://github.com/usememos/memos",
           "https://github.com/toeverything/AFFiNE/blob/v0.27.4/LICENSE",
+          "https://github.com/usememos/memos",
         ],
         note: "AFFiNE’s editor is open source. Its server and some of the desktop app’s native code have separate licenses.",
       },
@@ -240,6 +263,7 @@ export const appleNotes: GuideData = {
         },
       ],
     },
+    { name: "AFFiNE" },
     {
       name: "Memos",
       love: "**Memos is built around time.** One person says it’s the first notes app they’ve gone all in on that puts time front and center.",
@@ -262,7 +286,6 @@ export const appleNotes: GuideData = {
         },
       ],
     },
-    { name: "AFFiNE" },
   ],
   questions: [
     [
@@ -299,5 +322,5 @@ export const appleNotes: GuideData = {
   takeaway:
     "**Switch to Memos** if you want a private stream of notes on your own server and enjoy running one.\n\n**Switch to AFFiNE** if you use Windows or Android too, or your notes keep turning into projects.\n\n**Who should stay with Apple Notes?** Most people with an iPhone and a Mac. It’s free, it’s already there, and it scans, records and takes handwriting. We found nothing here that does all of that. If your only worry is being locked in, export your most important notes as Markdown a few times a year.",
   method:
-    "We removed Apple Notes’ Features grade because we couldn’t confirm Windows and Linux use, offline use, or keeping notes on your own server.\n\nWe removed the Development grade for Apple Notes because Apple’s security updates date macOS releases without saying when Notes changed.\n\nAFFiNE’s Development grade fell from C to D after we excluded previews, mobile updates and version numbers without release notes.\n\nFor Memos we used its documentation, published code and user reports. Its picture shows our own made-up note in version 26.11.3.\n\nOn a Mac, we selected Markdown files, including architecture.md, for import into Apple Notes. For each note we could export, we edited the heading in AFFiNE’s desktop app and imported its Markdown export back into Apple Notes. We used Apple’s App Store description, its Mac import and export guide and reports from people who use Notes. We made the checklist and tagged notes in Apple Notes 4.13 on a Mac.\n\nEach report is one person describing their own use. We count Hacker News comments for Apple Notes and AFFiNE. We also count Linux app store reviews for AFFiNE. Lists of bug reports are never scored, because people go there when something breaks.",
+    "We removed Apple Notes’ Features grade because we couldn’t confirm Windows and Linux use, offline use, or keeping notes on your own server.\n\nWe removed the Development grade for Apple Notes because Apple’s security updates date macOS releases without saying when Notes changed.\n\nAFFiNE’s Development grade fell from C to D after we excluded previews, mobile updates and version numbers without release notes.\n\nFor Memos we used its documentation, published code and user reports. Its picture shows our own made-up note in version 26.11.3.\n\nOn a Mac, we selected Markdown files, including architecture.md, for import into Apple Notes. For each note we could export, we edited the heading in AFFiNE’s desktop app and imported its Markdown export back into Apple Notes. We used Apple’s App Store description, its Mac import and export guide and reports from people who use Notes. We made the checklist, tagged notes, and made a heading, bold text and a bulleted list in Apple Notes 4.13 on a Mac.\n\nEach report is one person describing their own use. Each app’s user feedback sources are listed with its reports. Lists of bug reports are never scored, because people go there when something breaks.",
 };
