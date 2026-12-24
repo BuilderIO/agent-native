@@ -1924,6 +1924,17 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                 {t("downloadPage.findApp", { app: app.name })}
               </Link>
             ))}
+            {english &&
+              (guideData(guide.slug)?.links ?? []).map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {item.label}
+                </a>
+              ))}
           </nav>
           {english &&
             (guideData(guide.slug)?.method ?? page.originalScores?.standard)

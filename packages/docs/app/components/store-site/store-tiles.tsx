@@ -83,6 +83,7 @@ export function FeatureCard({
   name,
   summary,
   image,
+  icon,
   imageAlt = "",
   video,
   dimensions,
@@ -95,7 +96,9 @@ export function FeatureCard({
   to: string;
   name: string;
   summary: string;
-  image: string;
+  image?: string | undefined;
+  /** Shown at its own size on a neutral background when there is no picture. */
+  icon?: ReactNode;
   imageAlt?: string;
   video?: StoreClip | undefined;
   dimensions?: { width: number; height: number };
@@ -118,7 +121,7 @@ export function FeatureCard({
   ) : (
     name
   );
-  const clip = video && (
+  const clip = video && image && (
     <StoreVideo
       clip={video}
       poster={image}
@@ -130,7 +133,7 @@ export function FeatureCard({
       sizes={srcSet && (hero ? heroSizes : cardSizes)}
     />
   );
-  const still = !video && (
+  const still = !video && image && (
     <StoreScreenshot
       hero={eager}
       fetchPriority={hero && eager ? "high" : undefined}
@@ -143,12 +146,18 @@ export function FeatureCard({
       className="block h-auto w-full rounded-[inherit]"
     />
   );
+  const plain = !video && !image && icon && (
+    <div className="flex aspect-[16/10] items-center justify-center rounded-[inherit] bg-[color-mix(in_srgb,currentColor_6%,transparent)]">
+      {icon}
+    </div>
+  );
   // Pictures keep their own shape, with no color around them.
   const content = (
     <div className={hero ? "store-hero" : "flex h-full flex-col"}>
       <div
         className={`relative shrink-0 ${hero ? "store-hero-picture" : "rounded-t-2xl"} ${video ? "pointer-events-none" : ""}`}
       >
+        {plain}
         {clip}
         {still}
         {badge && <div className="absolute -bottom-3 start-4">{badge}</div>}

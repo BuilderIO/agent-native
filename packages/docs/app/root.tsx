@@ -65,8 +65,8 @@ import {
   type DocsLocale,
 } from "./components/docs-locale";
 import {
+  alternateLinksForPath,
   canonicalPathForPath,
-  docsAlternateLinksForPath,
   docsMarkdownPathForPath,
 } from "./components/docs-seo";
 import { STORE_META } from "./components/store-site/store-meta";
@@ -407,7 +407,7 @@ function SeoLinks() {
   const location = useLocation();
   const canonicalPath = canonicalPathForPath(location.pathname);
   const canonical = `${SITE_URL}${canonicalPath}`;
-  const alternates = docsAlternateLinksForPath(location.pathname);
+  const alternates = alternateLinksForPath(location.pathname);
   const markdownPath = docsMarkdownPathForPath(location.pathname);
   return (
     <>

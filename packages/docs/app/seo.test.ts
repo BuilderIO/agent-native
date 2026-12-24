@@ -99,7 +99,10 @@ describe("Agent-Native homepage metadata", () => {
     }
     const image = metaProperty(meta, "og:image");
     expect.assert(image);
-    expect(image).toBe("https://www.agent-native.com/agent-native-apps.png");
+    // oracle-change: The address has a version now, so a new picture replaces cached copies of the old one.
+    expect(image).toBe(
+      "https://www.agent-native.com/agent-native-apps.png?v=2",
+    );
     expect(metaProperty(meta, "og:image:alt")).toBe(slogan);
     expect(metaProperty(meta, "og:image:width")).toBe("1200");
     expect(metaProperty(meta, "og:image:height")).toBe("630");

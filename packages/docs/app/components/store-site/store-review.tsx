@@ -170,11 +170,12 @@ export function StoreReview({
             <div className={heroText(hero.length)}>
               <EvenIcon src={appIcon(app)} size={72} />
               <h1 className="m-0 text-balance text-[clamp(2.25rem,4.5vw,4.5rem)] font-medium leading-[1.06] tracking-[-0.04em]">
-                {app.name}
-                <span className="mt-2 block text-[clamp(1.25rem,2vw,2rem)] leading-tight font-normal tracking-[-0.02em] text-[var(--b-text-secondary)]">
-                  {review.choice}
-                </span>
+                {/* i18n-ignore: English review routes only. */}
+                {app.name} review
               </h1>
+              <span className="block text-[clamp(1.25rem,2vw,2rem)] leading-tight font-normal tracking-[-0.02em] text-[var(--b-text-secondary)]">
+                {review.choice}
+              </span>
               <p className="m-0 text-pretty text-lg leading-relaxed text-[var(--b-text-secondary)]">
                 {verdict ? (
                   <Highlights text={verdict.intro} />
