@@ -20,6 +20,7 @@ jobs:
       github.run_attempt == 1
     strategy:
       fail-fast: false # A stop on one Mac doesn't end the other.
+      max-parallel: 1
       matrix:
         include:
           - { part: clicks, first: contrast, second: plain, pictures: true }
@@ -105,7 +106,7 @@ jobs:
 
       - name: Take the mod out and check plain VS Code, offline
         id: second
-        if: ${{ !cancelled() && steps.first.outputs.network_restored == 'true' }}
+        if: ${{ success() && steps.first.outcome == 'success' && steps.first.outputs.network_restored == 'true' }}
         timeout-minutes: 25
         run: bash "$LOOK/offline.sh" "${{ matrix.second }}"
       - name: Pick the picture of plain VS Code
