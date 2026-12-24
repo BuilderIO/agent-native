@@ -2618,6 +2618,7 @@ set -eu
 if [ "$1" = --version ]; then echo 12.26.0; exit; fi
 [ "$HOME" = "$TEST_ROOT/.agent-native/apps/vscode/.git/agent-native/vscode/home" ] || exit 3
 [ "$GIT_CONFIG_GLOBAL" = /dev/null ] || exit 4
+[ "$PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD" = 1 ] || exit 5
 echo "$*" >> "$TEST_ROOT/steps"
 case "$*" in
   'install --frozen-lockfile')
