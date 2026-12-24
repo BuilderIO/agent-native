@@ -18,6 +18,17 @@ export const audition: GuideData = {
         ],
       },
       {
+        id: "cut-clips",
+        name: "Cut and trim clips",
+        values: ["unknown", "verified", "verified"],
+        note: "You can cut, trim and move parts of a recording in Audacity and SoundCraft. We haven’t confirmed this in Adobe Audition.",
+        sources: [
+          "",
+          "https://www.audacityteam.org/manual/clips/split/",
+          "https://github.com/storytold/soundcraft/blob/8e700934fd37f74377b21d8625329ac517012e54/crates/engine/src/cmd/edit.rs#L96-L190",
+        ],
+      },
+      {
         id: "multitrack",
         name: "Mixing several tracks",
         values: ["verified", "verified", "verified"],

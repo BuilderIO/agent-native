@@ -132,10 +132,16 @@ export const lightroomAlternatives: AlternativesGuide = {
         "darktable is a free, open-source photo organizer and RAW editor for Mac, Windows and Linux. **Expect deep controls and a slow first week.**",
       slides: [
         {
-          src: "/store-preview/guides/lightroom/heath-darktable.webp",
-          alt: "The same misty heath in darktable, with exposure and white balance controls on the right",
-          caption:
-            "The same RAW photo in darktable on Linux. **Each tool has its own panel,** and the rest of the shoot sits below. Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
+          ...clipSlide({
+            src: "/store-preview/guides/lightroom/darktable-compare-clip.mp4?v=728fed7dbe",
+            poster:
+              "/store-preview/guides/lightroom/darktable-compare-clip.webp?v=8bbe2adadb",
+            width: 1280,
+            height: 800,
+            alt: "A misty heath at sunrise in darktable. A dividing line glides across the photo and back, with a darker version on its left and a brighter one on its right.",
+            caption:
+              "darktable can show two versions of an edit side by side. **Drag the line to compare them.**",
+          }),
           credit: {
             text: "Photo: Kees, CC0",
             href: "https://discuss.pixls.us/t/13804",

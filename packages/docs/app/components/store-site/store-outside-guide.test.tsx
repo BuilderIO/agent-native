@@ -75,6 +75,13 @@ it("keeps the listed app on other languages", async () => {
   expect(guideAppNames(guide, "fr-FR")).toBe("StackEdit");
 });
 
+it("names every app a guide covers, in page order", () => {
+  const guide = alternatives.find(({ slug }) => slug === "lightroom");
+  assert.isDefined(guide);
+  expect(guideAppNames(guide, "en-US")).toBe("darktable, LightCraft");
+  expect(guideAppNames(guide, "fr-FR")).toBe("LightCraft");
+});
+
 it("prints each app’s review in the Markdown edition", () => {
   const page = buildAlternativesPages(undefined).find((p) => p.path === path);
   const words = alternativesGuide("typora");
