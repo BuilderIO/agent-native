@@ -1,6 +1,6 @@
 import { useActionQuery } from "@agent-native/core/client/hooks";
 import type { AppEventProperties } from "@shared/app-events";
-import { useMemo } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { useParams } from "react-router";
 
 import { useCanvasImagesReady } from "@/components/design/design-canvas/canvas-image-sources";
@@ -76,10 +76,29 @@ function DesignEditor() {
     editorCore,
     editorHistory,
   });
+  const [outOfDateFileIds, setFileOutOfDates] = useState<ReadonlySet<string>>(
+    () => new Set(),
+  );
+  const outOfDateMarksRef = useRef(new Map<string, number>());
+  const setFileOutOfDate = useCallback((fileId: string, outOfDate: boolean) => {
+    if (outOfDate) {
+      const marks = outOfDateMarksRef.current;
+      marks.set(fileId, (marks.get(fileId) ?? 0) + 1);
+    }
+    setFileOutOfDates((current) => {
+      if (current.has(fileId) === outOfDate) return current;
+      const next = new Set(current);
+      if (outOfDate) next.add(fileId);
+      else next.delete(fileId);
+      return next;
+    });
+  }, []);
   const editorFilesAndSaving = useEditorFilesAndSaving({
     editorCore,
     editorHistory,
     editorGenerationAndAccess,
+    setFileOutOfDate,
+    outOfDateMarksRef,
   });
   const editorActiveScreenAndGeometry = useEditorActiveScreenAndGeometry({
     editorCore,
@@ -101,6 +120,7 @@ function DesignEditor() {
     editorFilesAndSaving,
     editorActiveScreenAndGeometry,
     editorCanvasAndScreens,
+    setFileOutOfDate,
   });
   const editorContentAndComponents = useEditorContentAndComponents({
     editorCore,
@@ -110,6 +130,9 @@ function DesignEditor() {
     editorActiveScreenAndGeometry,
     editorCanvasAndScreens,
     editorLiveEditsAndPresence,
+    outOfDateFileIds,
+    setFileOutOfDate,
+    outOfDateMarksRef,
   });
   // Built here, not in a provider component, because the card menu's handler
   // (inside `useEditorToolsAndVectors`) starts runs too.
