@@ -167,7 +167,7 @@ describe("block html link handling", () => {
 
     it(`returns ordinary ${label} markup exactly as authored`, () => {
       const html =
-        "<div class='row'><a href='docs/page.html'>Docs &amp; API</a><br/><img src=\"/a.png\" ></div>";
+        "<div class='row'><a href='docs/page.html'>Docs &amp; API</a><a href='C:\\decade\\x'>Notes</a><br/><img src=\"/a.png\" ></div>";
       expect(sanitize(html)).toBe(html);
     });
   }

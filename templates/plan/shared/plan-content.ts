@@ -850,7 +850,7 @@ function decodeSafetyEntities(value: string): string {
       const point = code.toLowerCase().startsWith("x")
         ? Number.parseInt(code.slice(1), 16)
         : Number.parseInt(code, 10);
-      return Number.isFinite(point) ? String.fromCodePoint(point) : "";
+      return point <= 0x10ffff ? String.fromCodePoint(point) : "";
     })
     .replace(/&(colon|tab|newline);/gi, (_, name: string) => {
       if (name.toLowerCase() === "colon") return ":";
@@ -864,7 +864,7 @@ function decodeCssSafetyEscapes(value: string): string {
     const hex = String(escaped).match(/^[0-9a-fA-F]{1,6}/)?.[0];
     if (hex) {
       const point = Number.parseInt(hex, 16);
-      return Number.isFinite(point) ? String.fromCodePoint(point) : "";
+      return point <= 0x10ffff ? String.fromCodePoint(point) : "";
     }
     return String(escaped)[0] ?? "";
   });

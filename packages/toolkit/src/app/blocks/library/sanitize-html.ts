@@ -72,7 +72,7 @@ function decodeCssSafetyEscapes(value: string): string {
     const hex = String(escaped).match(/^[0-9a-fA-F]{1,6}/)?.[0];
     if (hex) {
       const point = Number.parseInt(hex, 16);
-      return Number.isFinite(point) ? String.fromCodePoint(point) : "";
+      return point <= 0x10ffff ? String.fromCodePoint(point) : "";
     }
     return String(escaped)[0] ?? "";
   });
