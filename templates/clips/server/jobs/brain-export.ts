@@ -1,4 +1,4 @@
-import { getDbExec, type DbExecQuery } from "@agent-native/core/db";
+import { getDbExec, type DbExec } from "@agent-native/core/db";
 import { runWithRequestContext } from "@agent-native/core/server";
 
 import exportToBrain from "../../actions/export-to-brain.js";
@@ -28,11 +28,25 @@ let running = false;
 // Collect before writing any state: a successful export or newly seeded row
 // leaves its query, so offset pagination while writing would skip candidates.
 async function* eligibleRecordings(
-  fetchPage: (limit: number, offset: number) => Promise<{ rows: unknown[] }>,
+  lease: RecordingLease,
+  fetchPage: (
+    tx: DbExec,
+    limit: number,
+    offset: number,
+  ) => Promise<{ rows: unknown[] }>,
 ) {
+  const db = getDbExec();
+  if (!db.transaction)
+    throw new Error("Brain export discovery requires transactions");
   const pageSize = DISCOVERY_LIMIT;
   for (let offset = 0; ; offset += pageSize) {
-    const { rows } = await fetchPage(pageSize, offset);
+    await renewSweep(lease);
+    // Limit parallelism only during discovery. End the transaction before
+    // yielding any rows so no connection is held during a call to Brain.
+    const { rows } = await db.transaction(async (tx) => {
+      await tx.execute("SET LOCAL max_parallel_workers_per_gather = 0");
+      return fetchPage(tx, pageSize, offset);
+    });
     for (const row of rows as Array<Record<string, unknown>>) {
       const recordingId = typeof row.id === "string" ? row.id.trim() : "";
       const ownerEmail =
@@ -65,23 +79,10 @@ async function renewSweep(lease: RecordingLease) {
     throw new Error("Brain export sweep lost its lease");
 }
 
-// Limit parallelism only for the discovery queries. Never hold a connection
-// or transaction across a call to Brain.
-async function readPage(lease: RecordingLease, query: DbExecQuery) {
-  await renewSweep(lease);
-  const db = getDbExec();
-  if (!db.transaction)
-    throw new Error("Brain export discovery requires transactions");
-  return db.transaction(async (tx) => {
-    await tx.execute("SET LOCAL max_parallel_workers_per_gather = 0");
-    return tx.execute(query);
-  });
-}
-
 async function seedRecentBrainExports(lease: RecordingLease): Promise<void> {
   const now = new Date();
-  const candidates = eligibleRecordings((limit, offset) =>
-    readPage(lease, {
+  const candidates = eligibleRecordings(lease, (tx, limit, offset) =>
+    tx.execute({
       sql: `SELECT recordings.id, recordings.owner_email, recordings.org_id, recordings.edits_json
       FROM recordings
       INNER JOIN recording_transcripts
@@ -161,8 +162,8 @@ export async function runBrainExportSweepOnce(): Promise<void> {
 }
 
 async function retryBrainExports(lease: RecordingLease) {
-  const candidates = eligibleRecordings((limit, offset) =>
-    readPage(lease, {
+  const candidates = eligibleRecordings(lease, (tx, limit, offset) =>
+    tx.execute({
       sql: `SELECT recordings.id, recordings.owner_email, recordings.org_id,
             recordings.edits_json, application_state.session_id, application_state.value
       FROM application_state

@@ -10,7 +10,7 @@ import {
 } from "vitest";
 
 const mocks = vi.hoisted(() => ({
-  execute: vi.fn(),
+  fetchPage: vi.fn(),
   local: vi.fn(),
   exportRun: vi.fn(),
   runWithRequestContext: vi.fn(),
@@ -26,11 +26,13 @@ vi.mock(import("@agent-native/core/db"), async (importOriginal) => {
   return {
     ...db,
     getDbExec: (): DbExec => ({
-      execute: mocks.execute,
+      execute: async () => {
+        throw new Error("Discovery query outside transaction");
+      },
       transaction: async (fn) =>
         fn({
           execute: (q) =>
-            typeof q === "string" ? mocks.local(q) : mocks.execute(q),
+            typeof q === "string" ? mocks.local(q) : mocks.fetchPage(q),
         }),
     }),
   };
@@ -105,7 +107,7 @@ describe("Brain export recovery sweep", () => {
           updatedAt: "2026-01-01T00:00:00Z",
         }),
       };
-      mocks.execute
+      mocks.fetchPage
         .mockResolvedValueOnce({ rows: [row] })
         .mockResolvedValueOnce({ rows: [row] });
       await runBrainExportSweepOnce();
@@ -121,7 +123,7 @@ describe("Brain export recovery sweep", () => {
     const finish = barrier();
     let scans = 0;
     try {
-      mocks.execute.mockImplementation(async () => {
+      mocks.fetchPage.mockImplementation(async () => {
         scans++;
         if (scans === 1) {
           entered.resolve();
@@ -154,7 +156,7 @@ describe("Brain export recovery sweep", () => {
       expect(
         (await db.execute("SELECT holder FROM clips_backfill_leases")).rows,
       ).toEqual([]);
-      mocks.execute.mockImplementation(async () => {
+      mocks.fetchPage.mockImplementation(async () => {
         await db.execute(
           "UPDATE clips_backfill_leases SET holder = 'new-worker'",
         );
@@ -166,7 +168,7 @@ describe("Brain export recovery sweep", () => {
       ).toEqual([{ holder: "new-worker" }]);
     } finally {
       finish.resolve();
-      mocks.execute.mockReset();
+      mocks.fetchPage.mockReset();
       await db.execute("DELETE FROM clips_backfill_leases");
     }
   });
@@ -188,7 +190,7 @@ describe("Brain export recovery sweep", () => {
     });
     vi.useFakeTimers({ toFake: ["Date", "setInterval", "clearInterval"] });
     try {
-      mocks.execute
+      mocks.fetchPage
         .mockResolvedValueOnce({ rows: [] })
         .mockResolvedValueOnce({ rows: [pending("one"), pending("two")] })
         .mockResolvedValue({ rows: [] });
@@ -205,7 +207,7 @@ describe("Brain export recovery sweep", () => {
         throw new Error("synthetic export failure");
       });
       await expect(runBrainExportSweepOnce()).rejects.toThrow(/lease/i);
-      expect(mocks.execute).toHaveBeenCalledTimes(2);
+      expect(mocks.fetchPage).toHaveBeenCalledTimes(2);
       expect(mocks.exportRun).toHaveBeenCalledOnce();
       expect(mocks.writeAppState).not.toHaveBeenCalled();
       expect(
@@ -214,13 +216,13 @@ describe("Brain export recovery sweep", () => {
       expect(vi.getTimerCount()).toBe(0);
     } finally {
       vi.useRealTimers();
-      mocks.execute.mockReset();
+      mocks.fetchPage.mockReset();
       await db.execute("DELETE FROM clips_backfill_leases");
     }
   });
 
   it("bounds pending work and records an attempt when an item throws", async () => {
-    mocks.execute
+    mocks.fetchPage
       .mockResolvedValueOnce({
         rows: [
           {
@@ -253,7 +255,7 @@ describe("Brain export recovery sweep", () => {
 
     await runBrainExportSweepOnce();
 
-    expect(mocks.execute).toHaveBeenNthCalledWith(1, {
+    expect(mocks.fetchPage).toHaveBeenNthCalledWith(1, {
       sql: expect.stringContaining("NOT EXISTS"),
       args: [
         "ready",
@@ -265,7 +267,7 @@ describe("Brain export recovery sweep", () => {
       ],
     });
     // raw-sql-ok: This matcher checks the ordering of the captured statement.
-    expect(mocks.execute).toHaveBeenNthCalledWith(2, {
+    expect(mocks.fetchPage).toHaveBeenNthCalledWith(2, {
       sql: expect.stringContaining("ORDER BY application_state.updated_at ASC"),
       args: [
         "clips-brain-export-",
@@ -321,7 +323,9 @@ describe("Brain export recovery sweep", () => {
           updatedAt: "2026-01-01T00:00:00Z",
         }),
       ]);
-      mocks.execute.mockImplementation(({ sql, args }) => db.query(sql, args));
+      mocks.fetchPage.mockImplementation(({ sql, args }) =>
+        db.query(sql, args),
+      );
       let context: { userEmail: string; orgId: string } | undefined;
       mocks.runWithRequestContext.mockImplementation(async (scope, run) => {
         context = scope;
@@ -350,7 +354,7 @@ describe("Brain export recovery sweep", () => {
         retryAttempt: 3,
       });
     } finally {
-      mocks.execute.mockReset();
+      mocks.fetchPage.mockReset();
       mocks.writeAppState.mockReset();
       await db.close();
     }
@@ -393,7 +397,9 @@ describe("Brain export recovery sweep", () => {
         FROM recordings WHERE id LIKE 'retry%';
         UPDATE application_state SET value = replace(value, ': ', ':');
       `);
-      mocks.execute.mockImplementation(({ sql, args }) => db.query(sql, args));
+      mocks.fetchPage.mockImplementation(({ sql, args }) =>
+        db.query(sql, args),
+      );
       mocks.exportRun.mockResolvedValue({ status: "exported" });
       await runBrainExportSweepOnce();
       expect(
@@ -432,7 +438,7 @@ describe("Brain export recovery sweep", () => {
         retryAttempt: 1,
       });
     } finally {
-      mocks.execute.mockReset();
+      mocks.fetchPage.mockReset();
       await db.close();
     }
   });
