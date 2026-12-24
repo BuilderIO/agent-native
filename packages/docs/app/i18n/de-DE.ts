@@ -1191,7 +1191,7 @@ const deDE = {
     utilities: "Browser und Hilfsprogramme",
     develop: "Entwicklertools",
     modsShelf: "Kostenlose Mods",
-    title: "Passe Open-Source-Apps mit deinem KI-Agenten an.",
+    title: "Apps, die sich jedem Menschen anpassen.",
     tagline:
       "Kostenlose Open-Source-Apps, die du dir zu eigen machst. Sag deinem KI-Agenten, was er ändern soll, oder installiere Community-Mods. Funktioniert mit deinem Claude- oder ChatGPT-Abo.",
     demo: "Installiere zwei FigCraft-Mods und bitte Claude um ein Werkzeug nur für Text.",
@@ -1937,7 +1937,7 @@ const deDE = {
       body: "Agent und UI nutzen dieselben Funktionen. Bring dein eigenes LLM mit und deploye überall.",
     },
     footer: {
-      tagline: "Deine Apps sollten sich dir anpassen.",
+      tagline: "Apps, die sich jedem Menschen anpassen.",
       framework: "Framework",
       resources: "Ressourcen",
       community: "Community",
@@ -4315,7 +4315,7 @@ const deDE = {
     relatedLinks: "Verwandte Links",
   },
   desktopHome: {
-    title: "Deine Apps sollten sich dir {{word}}.",
+    title: "Apps, die sich jedem Menschen {{word}}.",
     word: "anpassen",
     intro:
       "Installiere kostenlose Open-Source-Apps und ändere sie mit deinem eigenen KI-Agent oder mit Mods aus der Community.",

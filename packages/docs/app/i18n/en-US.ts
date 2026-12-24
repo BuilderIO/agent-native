@@ -1168,7 +1168,7 @@ const enUS = {
     utilities: "Browsers and utilities",
     develop: "Developer tools",
     modsShelf: "Free mods",
-    title: "Customize open-source apps with your AI agent.",
+    title: "Apps that adapt to every person.",
     tagline:
       "Free, open-source apps you can make your own. Tell your AI agent what to change, or install mods from the community. Works with your Claude or ChatGPT plan.",
     demo: "Install two FigCraft mods, then ask Claude for a tool that edits text without moving the artwork.",
@@ -1895,7 +1895,7 @@ const enUS = {
       body: "The agent and UI share the same capabilities. Bring your own LLM and deploy anywhere.",
     },
     footer: {
-      tagline: "Your apps should adapt to you.",
+      tagline: "Apps that adapt to every person.",
       framework: "Framework",
       resources: "Resources",
       community: "Community",
@@ -4234,7 +4234,7 @@ const enUS = {
     relatedLinks: "Related links",
   },
   desktopHome: {
-    title: "Your apps should {{word}} to you.",
+    title: "Apps that {{word}} to every person.",
     word: "adapt",
     intro:
       "Install free, open-source apps and change them with your own AI agent, or with mods from the community.",

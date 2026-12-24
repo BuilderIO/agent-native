@@ -86,9 +86,8 @@ describe("Agent-Native homepage metadata", () => {
     const { STORE_META } = await import("./components/store-site/store-meta");
     const meta = STORE_META.home;
     // oracle-change(packages/docs/app/seo.test.ts): the static homepage card carries its slogan in accessible metadata instead of a generator query parameter.
-    const slogan = "Open-source apps you can make your own.";
-    const title =
-      "Agent-Native · Customize open-source apps with your AI agent";
+    const slogan = "Apps that adapt to every person.";
+    const title = "Agent-Native · Apps that adapt to every person";
     expect(meta).toContainEqual({ title });
     expect(metaProperty(meta, "og:title")).toBe(title);
     expect(meta).toContainEqual({ name: "twitter:title", content: title });
