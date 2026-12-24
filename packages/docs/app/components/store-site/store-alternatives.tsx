@@ -230,6 +230,7 @@ function GuideCards({
   const path = useStorePath();
   const t = useT();
   const titleFor = useGuideTitle();
+  const { locale } = useLocale();
   const promos = list.map((guide) => ({ id: guide.cover.id, ...guide }));
   return (
     <div className="grid gap-5 md:grid-cols-2">
@@ -247,7 +248,7 @@ function GuideCards({
             dimensions={item.shot}
             srcSet={clip && smallerCopies(clip.poster, clip.width)}
             eager={eager}
-            summary={item.apps.map((app) => app.name).join(", ")}
+            summary={guideAppNames(item, locale)}
             to={path(item.path)}
           />
         );
