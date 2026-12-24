@@ -200,7 +200,7 @@ export const todoistAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can Vikunja import my Todoist account?",
-            a: "Yes, but on your own server the Todoist option starts switched off. Whoever runs the server has to turn it on using a key from Todoist’s developer site. Vikunja’s guide also lists CSV imports. In a two-row CSV we made in Todoist’s layout, Vikunja’s own column choices would have given two untitled tasks without dates, so check the columns before importing. After we set the title and due date columns by hand, both names and the plain date arrived, a label written as @Rooms stayed in the title, and “every Friday” arrived with no date, no repeat and no warning.",
+            a: "Yes, but on your own server the Todoist option starts switched off. Whoever runs the server has to turn it on using a key from Todoist’s developer site. Vikunja’s guide also lists CSV imports. In a two-row CSV we made in Todoist’s layout, Vikunja’s own column choices would have given two untitled tasks without dates, so check the columns before importing. After we set the title and due date columns in Vikunja, both names and the plain date arrived, a label written as @Rooms stayed in the title, and “every Friday” arrived with no date, no repeat and no warning.",
             sources: [
               ["Vikunja’s guide", "https://vikunja.io/docs/config-options/"],
               ["Vikunja’s guide", "https://vikunja.io/help/import-and-export/"],

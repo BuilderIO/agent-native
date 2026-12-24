@@ -87,7 +87,7 @@ export const lightcraft: AppGuide = {
   snag: "The Pick flag stayed in the Mac app’s library. We couldn’t find it in the exported JPEG, so use stars if you want the rating in the file.",
   comparison: "Features",
   tradeoff:
-    "In LightCraft for Mac we compared photos, rated them and darkened a sky by hand. **Lightroom adds phone editing, cloud sync and shared web albums.** If you use those every day, switching means changing how you organize and share your work.",
+    "In LightCraft for Mac we compared photos, rated them and darkened a sky with a gradient. **Lightroom adds phone editing, cloud sync and shared web albums.** If you use those every day, switching means changing how you organize and share your work.",
   compatibility: {
     heading: "Will your RAW photos look right in LightCraft?",
     body: "**Check your camera and the kind of RAW file it saves.** LightCraft’s makers verified files from 557 of the 1,446 camera models on Adobe’s list for version 0.23.0. They say Nikon High Efficiency files and compressed Olympus and OM System files open only as previews.\n\n**Compare the color with a finished photo.** We opened the same Canon RAW files in Lightroom and LightCraft for Mac. Matching the sliders didn’t give us identical pictures. Keep your original edits until you’re happy with the results.",
@@ -150,7 +150,7 @@ export const lightcraft: AppGuide = {
       kind: "images",
       id: "darken-the-sky",
       heading: "Can you darken just the sky in LightCraft?",
-      body: "Yes. In LightCraft for Mac and Lightroom, we dragged a gradient down from the top of the photo. **The red shows where the sky will darken.** The effect fades before it reaches the flowers. We placed the gradients by hand, so they cover slightly different areas.",
+      body: "Yes. In LightCraft for Mac and Lightroom, we dragged a gradient down from the top of the photo. **The red shows where the sky will darken.** The effect fades before it reaches the flowers. We placed each gradient separately, so they cover slightly different areas.",
       images: [
         {
           label: "LightCraft for Mac",
