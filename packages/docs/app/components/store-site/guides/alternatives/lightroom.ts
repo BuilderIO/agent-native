@@ -172,7 +172,7 @@ export const lightroomAlternatives: AlternativesGuide = {
         intro:
           "darktable opens your own folders of photos, not a cloud library. You star and tag shots in one view, called the lighttable, and edit them in another, the darkroom. Your originals stay untouched, and every edit is saved in a small file beside them.",
         good: [
-          "**It has been maintained for years.** New versions still come out several times a year, and it reads RAW files from most modern cameras.",
+          "**It has been maintained for years.** New versions still come out several times a year, and it reads RAW files from most modern cameras. All 20 we tried opened and exported at full size.",
           "**Your edits stay with your photos.** darktable never changes the original file. Ratings, tags and edits sit in small XMP files you can copy and back up with your photos.",
           "**It covers the everyday jobs.** Its manual covers star ratings, albums that fill themselves, comparing shots side by side, copying edits across a shoot, HDR and printing.",
         ],
@@ -192,6 +192,11 @@ export const lightroomAlternatives: AlternativesGuide = {
                 "https://docs.darktable.org/usermanual/5.8/en/overview/sidecar-files/sidecar-import/",
               ],
             ],
+          },
+          {
+            q: "Will my RAW photos look the same in darktable?",
+            a: "**Not exactly.** In our test, 19 of 20 photos came out darker than the preview the camera had saved in the file, and one was much darker. Part of that was our choice: we set the exposure to +0.5, and darktable itself started at +0.7 where we checked. Two photos also looked less warm. Adjust one photo to your taste, then copy those edits to the rest of the shoot.",
+            sources: [["Where our RAW photos came from", "https://raw.pixls.us/"]],
           },
           {
             q: "Can darktable select the sky or a person for me?",
