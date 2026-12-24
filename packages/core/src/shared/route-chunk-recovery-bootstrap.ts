@@ -126,7 +126,7 @@ if(failedStylesheet){
 const from=location.href;
 event.stopImmediatePropagation();
 fetch(url.href,{cache:"no-store"}).then(response=>{
-if(response.status<500&&location.href===from)location.replace(url.href);
+if(response.ok&&location.href===from)location.replace(url.href);
 else delete window[navigatingKey];
 }).catch(()=>{delete window[navigatingKey];});
 return;

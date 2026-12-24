@@ -37,9 +37,7 @@ function installBootstrap(
   sessionStorageThrows = false,
   onLine = true,
   readyState: DocumentReadyState = "loading",
-  fetchRecovery: () => Promise<{ status: number }> = async () => ({
-    status: 200,
-  }),
+  fetchRecovery: () => Promise<Response> = async () => new Response(),
 ) {
   const windowListeners = new Map<string, () => void>();
   let onError: ((event: BootstrapResourceError) => void) | undefined;
@@ -145,7 +143,8 @@ describe("route chunk recovery bootstrap", () => {
   });
 
   it.each([
-    ["answers with an error", async () => ({ status: 500 })],
+    ["answers with an error", async () => new Response(null, { status: 500 })],
+    ["is rate limited", async () => new Response(null, { status: 429 })],
     [
       "can't be reached",
       async () => {

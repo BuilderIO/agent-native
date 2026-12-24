@@ -24,11 +24,14 @@ export async function recoverPrerenderedPage(
   ) {
     return response;
   }
+  // Fetching another recovery address would make the function call itself.
+  const pagePath = stripChunkRecoveryPathSuffix(requestUrl.pathname);
+  if (isChunkRecoveryAliasPathname(pagePath)) return response;
 
   const pageUrl = new URL(
     getAppProductionUrl(undefined, { fallback: DOCS_PUBLIC_ORIGIN }),
   );
-  pageUrl.pathname = stripChunkRecoveryPathSuffix(requestUrl.pathname);
+  pageUrl.pathname = pagePath;
   pageUrl.search = "";
   let page: Response;
   let html: string;

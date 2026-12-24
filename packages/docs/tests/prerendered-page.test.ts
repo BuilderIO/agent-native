@@ -53,6 +53,20 @@ describe("recovery address of a page the function can't render", () => {
     expect(await recoverPrerenderedPage(failure, RECOVERY)).toBe(failure);
   });
 
+  it.each([
+    `${CHUNK_RECOVERY_PATH_SUFFIX}.data`,
+    `${CHUNK_RECOVERY_PATH_SUFFIX}/_.data`,
+    `${CHUNK_RECOVERY_PATH_SUFFIX}${CHUNK_RECOVERY_PATH_SUFFIX}/`,
+  ])("never requests a recovery address itself: %s", async (suffix) => {
+    const failure = html("error", 500);
+    const url = new URL(
+      `https://www.agent-native.com/de-de/docs/actions${suffix}`,
+    );
+
+    expect(await recoverPrerenderedPage(failure, url)).toBe(failure);
+    expect(fetchPage).not.toHaveBeenCalled();
+  });
+
   it("leaves rendered pages and ordinary errors alone", async () => {
     const rendered = html("ok");
     const failure = html("error", 500);

@@ -63,6 +63,20 @@ describe("recovery addresses of translated docs the function can't render", () =
     },
   );
 
+  it.each([".data", "/_.data"])(
+    "doesn't call itself for a recovery address ending in %s",
+    async (ending) => {
+      const response = await app.fetch(
+        new Request(
+          `${ORIGIN}/de-de/docs/template-brain${CHUNK_RECOVERY_PATH_SUFFIX}${ending}`,
+        ),
+      );
+
+      expect(response.status).toBe(500);
+      expect(fetchPage).not.toHaveBeenCalled();
+    },
+  );
+
   it("still reports the error at the page's normal address", async () => {
     const response = await app.fetch(
       new Request(`${ORIGIN}/de-de/docs/template-brain/`),
