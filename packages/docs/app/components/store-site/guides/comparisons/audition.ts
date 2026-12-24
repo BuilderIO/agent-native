@@ -7,27 +7,26 @@ export const audition: GuideData = {
     apps: ["Adobe Audition", "Audacity", "SoundCraft"],
     rows: [
       {
-        id: "noise-reduction",
-        name: "Removing steady noise",
-        values: ["verified", "verified", "missing"],
-        note: "SoundCraft has gates and a de-esser, but nothing that learns a fan or a hum and removes it. Clean the recording in Audacity first.",
+        id: "recording",
+        name: "Recording a new take",
+        values: ["verified", "verified", "partial"],
+        note: "Agent-Native installs SoundCraft’s web edition, which can’t use a microphone. The desktop version from its own site can record.",
         sources: [
-          "https://helpx.adobe.com/audition/desktop/effects-reference/noise-reduction-restoration-effects.html",
-          "https://www.audacityteam.org/manual/effects/noise-removal-and-repair/noise-reduction",
-          "https://github.com/storytold/soundcraft/blob/v0.21.0/docs/plugin-parity.md",
+          "https://helpx.adobe.com/audition/desktop/importing-recording-and-playing/recording-audio.html",
+          "https://www.audacityteam.org/manual/getting-started/make-your-first-recording",
+          "https://github.com/BuilderIO/agent-native-desktop/blob/755c2be09fa2a83c428c486b9c72cb7bdf71db41/apps/desktop/src/electron/LauncherPackages.ts#L1145-L1146",
         ],
       },
       {
-        id: "spectral-selection",
-        name: "Selecting a sound by pitch",
-        values: ["verified", "verified", "missing"],
-        note: "We selected a beep by time and frequency in both Audition and Audacity. We didn’t test removing it. SoundCraft selects a stretch of time across tracks.",
+        id: "cut-clips",
+        name: "Cut and trim clips",
+        values: ["unknown", "verified", "verified"],
+        note: "You can cut, trim and move parts of a recording in Audacity and SoundCraft. We haven’t confirmed this in Adobe Audition.",
         sources: [
-          "https://helpx.adobe.com/audition/desktop/editing-audio-files/selecting-audio.html",
-          "https://www.audacityteam.org/manual/effects/spectral-tools/spectral-delete",
-          "https://github.com/storytold/soundcraft/blob/8e700934fd37f74377b21d8625329ac517012e54/crates/engine/src/cmd/edit.rs#L499-L535",
+          "",
+          "https://www.audacityteam.org/manual/clips/split/",
+          "https://github.com/storytold/soundcraft/blob/8e700934fd37f74377b21d8625329ac517012e54/crates/engine/src/cmd/edit.rs#L96-L190",
         ],
-        tested: [0, 1],
       },
       {
         id: "multitrack",
@@ -42,14 +41,14 @@ export const audition: GuideData = {
         tested: [2],
       },
       {
-        id: "recording",
-        name: "Recording a new take",
-        values: ["verified", "verified", "partial"],
-        note: "The desktop version of SoundCraft from its own site can record. The Store version can’t use a microphone.",
+        id: "noise-reduction",
+        name: "Removing steady noise",
+        values: ["verified", "verified", "missing"],
+        note: "SoundCraft has gates and a de-esser, but nothing that learns a fan or a hum and removes it. Clean the recording in Audacity first.",
         sources: [
-          "https://helpx.adobe.com/audition/desktop/importing-recording-and-playing/recording-audio.html",
-          "https://www.audacityteam.org/manual/getting-started/make-your-first-recording",
-          "https://github.com/RustAudio/cpal/blob/e1612d5d98152f8dc2a62e1b51ef7cbf4f7f26b7/src/host/webaudio/mod.rs#L195-L200",
+          "https://helpx.adobe.com/audition/desktop/effects-reference/noise-reduction-restoration-effects.html",
+          "https://www.audacityteam.org/manual/effects/noise-removal-and-repair/noise-reduction",
+          "https://github.com/storytold/soundcraft/blob/v0.21.0/docs/plugin-parity.md",
         ],
       },
       {
@@ -65,18 +64,6 @@ export const audition: GuideData = {
         tested: [1, 2],
       },
       {
-        id: "wav-mix",
-        name: "Exporting a WAV mix",
-        values: ["verified", "verified", "verified"],
-        sources: [
-          "https://helpx.adobe.com/audition/desktop/saving-and-exporting/saving-exporting-files1.html",
-          "https://www.audacityteam.org/manual/getting-started/export-your-audio",
-          "https://github.com/storytold/soundcraft",
-        ],
-        note: "In our Linux test, SoundCraft’s mix export turned mono recordings into stereo files, with each side 3 dB lower. With mono export selected, Audacity kept the original level outside our edit.",
-        tested: [1, 2],
-      },
-      {
         id: "dynamics",
         name: "Compressor and limiter",
         values: ["verified", "verified", "verified"],
@@ -85,6 +72,54 @@ export const audition: GuideData = {
           "https://www.audacityteam.org/manual/effects/volume-and-compression",
           "https://github.com/storytold/soundcraft/blob/8e700934fd37f74377b21d8625329ac517012e54/README.md?plain=1#L124",
         ],
+        tested: [2],
+      },
+      {
+        id: "wav-mix",
+        name: "Exporting a WAV mix",
+        values: ["verified", "verified", "verified"],
+        sources: [
+          "https://helpx.adobe.com/audition/desktop/saving-and-exporting/saving-exporting-files1.html",
+          "https://www.audacityteam.org/manual/getting-started/export-your-audio",
+          "https://github.com/storytold/soundcraft",
+        ],
+        note: "In our Linux test, SoundCraft’s mix export turned mono recordings into stereo files, with each side 3 dB lower.",
+        tested: [1, 2],
+      },
+      {
+        id: "mp3",
+        name: "MP3",
+        values: ["verified", "verified", "partial"],
+        note: "SoundCraft opens an MP3 but can’t save one. Export WAV and turn it into an MP3 in Audacity.",
+        sources: [
+          "https://helpx.adobe.com/audition/desktop/saving-and-exporting/saving-exporting-files1.html",
+          "https://www.audacityteam.org/manual/getting-started/export-your-audio",
+          "https://github.com/storytold/soundcraft/blob/8e700934fd37f74377b21d8625329ac517012e54/docs/file-format-parity.md?plain=1#L41",
+        ],
+      },
+      {
+        id: "spectral-selection",
+        name: "Selecting a sound by pitch",
+        values: ["verified", "verified", "missing"],
+        note: "We selected a beep by time and frequency in both Audition and Audacity. We didn’t test removing it. SoundCraft selects a stretch of time across tracks.",
+        sources: [
+          "https://helpx.adobe.com/audition/desktop/editing-audio-files/selecting-audio.html",
+          "https://www.audacityteam.org/manual/effects/spectral-tools/spectral-delete",
+          "https://github.com/storytold/soundcraft/blob/8e700934fd37f74377b21d8625329ac517012e54/crates/engine/src/cmd/edit.rs#L499-L535",
+        ],
+        tested: [0, 1],
+      },
+      {
+        id: "sibilance",
+        name: "Softens harsh S sounds",
+        values: ["verified", "mod", "verified"],
+        note: "Audition and SoundCraft have a de-esser built in. Audacity gets one from the Tame sibilance mod.",
+        sources: [
+          "https://helpx.adobe.com/audition/desktop/effects-reference/amplitude-compression-effects.html",
+          "https://www.agent-native.com/apps/store/audacity/",
+          "https://github.com/storytold/soundcraft/blob/8e700934fd37f74377b21d8625329ac517012e54/README.md?plain=1#L124",
+        ],
+        mod: "Tame sibilance",
         tested: [2],
       },
       {
@@ -99,14 +134,14 @@ export const audition: GuideData = {
         tested: [2],
       },
       {
-        id: "mp3",
-        name: "MP3",
-        values: ["verified", "verified", "partial"],
-        note: "SoundCraft opens an MP3 but can’t save one. Export WAV and turn it into an MP3 in Audacity.",
+        id: "macros",
+        name: "Batch macros",
+        values: ["verified", "missing", "unknown"],
+        note: "Audition can run one job over a whole folder of files. Audacity 4.0 doesn’t have macros. They’re in a test version of 4.1, which won’t import your old ones, so stay on version 3 for now if you depend on them.",
         sources: [
           "https://helpx.adobe.com/audition/desktop/saving-and-exporting/saving-exporting-files1.html",
-          "https://www.audacityteam.org/manual/getting-started/export-your-audio",
-          "https://github.com/storytold/soundcraft/blob/8e700934fd37f74377b21d8625329ac517012e54/docs/file-format-parity.md?plain=1#L41",
+          "https://github.com/audacity/audacity/releases/tag/Audacity-4.0.0",
+          "",
         ],
       },
       {
@@ -120,30 +155,6 @@ export const audition: GuideData = {
           "https://github.com/storytold/soundcraft/blob/8e700934fd37f74377b21d8625329ac517012e54/docs/file-format-parity.md?plain=1#L23",
         ],
       },
-      {
-        id: "macros",
-        name: "Batch macros",
-        values: ["verified", "missing", "unknown"],
-        note: "Audition can run one job over a whole folder of files. Audacity 4.0 doesn’t have macros. They’re in a test version of 4.1, which won’t import your old ones, so stay on version 3 for now if you depend on them.",
-        sources: [
-          "https://helpx.adobe.com/audition/desktop/saving-and-exporting/saving-exporting-files1.html",
-          "https://github.com/audacity/audacity/releases/tag/Audacity-4.0.0",
-          "",
-        ],
-      },
-      {
-        id: "sibilance",
-        name: "Softens harsh S sounds",
-        values: ["verified", "mod", "verified"],
-        note: "Audition and SoundCraft have a de-esser built in. Audacity gets one from the Tame sibilance mod.",
-        sources: [
-          "https://helpx.adobe.com/audition/desktop/effects-reference/amplitude-compression-effects.html",
-          "https://www.agent-native.com/apps/store/audacity/",
-          "https://github.com/storytold/soundcraft/blob/8e700934fd37f74377b21d8625329ac517012e54/README.md?plain=1#L124",
-        ],
-        mod: "audacity-tame-sibilance",
-        tested: [2],
-      },
     ],
   },
   feedback: [
@@ -153,8 +164,8 @@ export const audition: GuideData = {
     },
     {
       name: "Audacity",
-      love: "**People love that Audacity is quick, free and always there.** It’s what many reach for to trim, clean up or record something, and plenty have used it for ten years or more.",
-      miss: "**They miss stability and a clearer layout.** People describe crashes and lost recordings, and some who tried Audacity 4 went back to version 3.",
+      love: "**People love that Audacity is quick, free and always there.** Some use it to trim, clean up or record audio, and several have used it for ten years or more.",
+      miss: "**People want more stability and a clearer layout.** They describe crashes and lost work. One person wanted to go back to version 3 after trying Audacity 4.",
       quotes: [
         {
           text: "It's probably the oldest piece of software I still use at least weekly. It's simple and just works, plus I can use on my Mac, Linux and Windows machines",
@@ -196,7 +207,7 @@ export const audition: GuideData = {
     ],
     [
       "Can I use my VST plug-ins?",
-      "**In Audacity from its own site, yes, if they’re VST3.** SoundCraft from its own site can load them too. SoundCraft users have reported very quiet playback on Mac and silent exports on Windows. Try a short export before mixing a whole show. The Store versions of both don’t load outside plug-ins.",
+      "**Audacity from its own site supports VST3.** The Agent-Native version of Audacity leaves out outside plug-ins. SoundCraft documents VST3 support in its desktop app. Our test Mac had none installed when we checked its web edition, so we don’t know whether they work there.",
       "What Audacity 4 supports",
       "https://github.com/audacity/audacity/releases/tag/Audacity-4.0.0",
     ],
@@ -216,5 +227,5 @@ export const audition: GuideData = {
   takeaway:
     "**Choose Audacity** if you record and clean up voices: podcasts, narration, lectures, interviews. For most of that work you won’t miss Audition.\n\n**Choose SoundCraft** if your recordings are already clean and you want to mix them properly with music.\n\n**Stay with Audition** if you rescue difficult recordings for a living, rely on particular plug-ins, or trade projects with a team that uses Adobe’s apps.",
   method:
-    "Audition, Audacity and SoundCraft were compared on what each can do, what people say about them, what they cost and how actively they’re developed. Feature marks come from using the apps, from their source code and from the makers’ own help pages. We combine firsthand opinions across sources. Bug trackers and support forums help us identify problems but don’t count toward a feedback grade.\n\nPerformance has no grade because the demanding jobs haven’t been timed on one Mac: opening an hour-long recording, limiting it and mixing twelve tracks. Audition sets the standard for its own .sesx files. Neither alternative has a compatibility grade yet because we haven’t tested moving separate WAV tracks from Audition. In SoundCraft, we mixed six voice clips and three pieces of music. We exported SoundCraft’s separate voice and music files from the command line.",
+    "The 20 recordings are five-second excerpts from a public collection made for sound recognition research. All 20 recordings we edited in Audacity opened in Audition with the edits intact. On Linux, we used Audacity 4.0.2 to make one second of each of 20 five-second mono recordings 3 dB quieter, then opened the WAV copies in Audition.\n\nAll 20 recordings we edited in SoundCraft’s web edition opened in Audition with the edits intact.\n\nAudition, Audacity and SoundCraft were compared on what each can do, what people say about them, what they cost and how actively they’re developed. Feature marks come from using the apps, from their source code and from the makers’ own help pages. We combine firsthand opinions across sources. Bug trackers and support forums help us identify problems but don’t count toward a feedback grade.\n\nAgent-Native installs SoundCraft’s web edition. On a Mac, we mixed six voice clips and three pieces of music. We exported the separate tracks with SoundCraft’s command-line tool.\n\nIn SoundCraft’s web edition (0.21.0), we made one second of each of 20 short mono recordings 3 dB quieter. We used Export Clips as Files and opened the WAV copies in Audition. We didn’t judge the sound by ear.\n\nIn Audition itself, we made the same change to the same 20 recordings: one second lowered by 3 dB, saved as WAV, closed and reopened. 20 of the 20 came back right. Nothing outside the edited second changed in any file, and the edit measures 3 dB in all 20. This is one kind of edit on short mono recordings, so it says nothing about multitrack projects, effects, stereo or long files. AI models judged pictures of the waveform, not sound, and nobody listened to the files. One file passed with two of three votes. Recordings: ESC-50 (ESC-10 subset) by Karol J. Piczak, CC BY 3.0, clips from Freesound, https://github.com/karolpiczak/ESC-50. We changed the volume.",
 };

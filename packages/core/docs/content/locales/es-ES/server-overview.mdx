@@ -1,11 +1,11 @@
 ---
 title: "Servidor"
-description: "La capa de servidor Nitro en una aplicación nativa del agente: para qué sirve, cuándo recurrir a rutas personalizadas y cómo se conectan sus piezas."
+description: "La capa de servidor Nitro en una aplicación Agent-Native: para qué sirve, cuándo recurrir a rutas personalizadas y cómo se conectan sus piezas."
 ---
 
 # Servidor
 
-El directorio `server/` es la capa de infraestructura de una aplicación nativa del agente. Se encarga de las tareas de arranque, la autenticación y las superficies HTTP que las actions no cubren. La mayor parte del comportamiento del producto pertenece a [Actions](/docs/actions-overview). El servidor es lo que hace que esas actions estén disponibles.
+El directorio `server/` es la capa de infraestructura de una aplicación Agent-Native. Se encarga de las tareas de arranque, la autenticación y las superficies HTTP que las actions no cubren. La mayor parte del comportamiento del producto pertenece a [Actions](/docs/actions-overview). El servidor es lo que hace que esas actions estén disponibles.
 
 <Diagram id="doc-block-server-overview-1" title="Cómo fluyen las solicitudes a través del servidor" summary="Los llamantes llegan al servidor Nitro, que gestiona la mayoría de las solicitudes mediante Actions. Middleware y Rutas cubren los casos que Actions no puede expresar. Ambos caminos pueden consultar la base de datos.">
 
@@ -85,7 +85,7 @@ El directorio `server/` es la capa de infraestructura de una aplicación nativa 
 
 ## Dónde encaja el servidor {#role}
 
-En una aplicación web tradicional, el servidor es donde vive la mayor parte de la lógica. Las reglas de negocio, el acceso a datos y la presentación ocurren todos dentro de los manejadores de ruta. Las aplicaciones nativas del agente funcionan de otra forma. La lógica vive en las actions, que el agente y la UI comparten como socios en igualdad de condiciones. El trabajo del servidor es la coordinación: ejecutar migraciones de la base de datos, configurar la autenticación, montar el bucle del agente y gestionar el conjunto reducido de asuntos HTTP que las actions no pueden expresar por sí solas.
+En una aplicación web tradicional, el servidor es donde vive la mayor parte de la lógica. Las reglas de negocio, el acceso a datos y la presentación ocurren todos dentro de los manejadores de ruta. Las aplicaciones Agent-Native funcionan de otra forma. La lógica vive en las actions, que el agente y la UI comparten como socios en igualdad de condiciones. El trabajo del servidor es la coordinación: ejecutar migraciones de la base de datos, configurar la autenticación, montar el bucle del agente y gestionar el conjunto reducido de asuntos HTTP que las actions no pueden expresar por sí solas.
 
 <Diagram id="doc-block-server-overview-2" title="Servidor tradicional frente a Agent-Native">
 
@@ -192,7 +192,7 @@ Las solicitudes del navegador, el bucle del agente y los clientes de API externo
 
 ## Qué hay en el directorio server/ {#server-directory}
 
-Estos son los directorios y archivos dentro de `server/` que incluye toda aplicación nativa del agente. Cada uno corresponde a una pieza concreta de la capa de servidor: qué hace, cuándo recurrir a él y cómo se conecta con el resto del marco.
+Estos son los directorios y archivos dentro de `server/` que incluye toda aplicación Agent-Native. Cada uno corresponde a una pieza concreta de la capa de servidor: qué hace, cuándo recurrir a él y cómo se conecta con el resto del marco.
 
 | Página                                     | Qué cubre                                                                                                          |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
@@ -203,7 +203,7 @@ Estos son los directorios y archivos dentro de `server/` que incluye toda aplica
 
 ## Nitro {#nitro}
 
-[Nitro](https://nitro.build) es el conjunto de herramientas de servidor que impulsa la capa HTTP nativa del agente. La mayor parte de lo que configurará en `server/` es Nitro: rutas basadas en archivos, plugins de inicio y middleware.
+[Nitro](https://nitro.build) es el conjunto de herramientas de servidor que impulsa la capa HTTP Agent-Native. La mayor parte de lo que configurará en `server/` es Nitro: rutas basadas en archivos, plugins de inicio y middleware.
 
 - **Enrutamiento basado en archivos**: el nombre del archivo se asigna directamente a un método HTTP y una ruta URL, sin necesidad de registro. `server/routes/api/health.get.ts` se convierte automáticamente en `GET /api/health`. Visite [Rutas](/docs/server-routes) para más detalles.
 - **Plugins**: código que se registra al iniciar el servidor y se carga una vez. Las funciones auxiliares del framework inicializan la autenticación y agent-chat; las migraciones opcionales de la aplicación pueden seguir ejecutándose cuando llega la primera solicitud. Visite [Plugins](/docs/server-plugins) para más detalles.

@@ -22,6 +22,12 @@ case "$1" in
     rev=b2853f13f27f3bafdaf96666f9c5f121bf98f7df
     fonts=b076417b5880bd4154bd22f00695b1d28c6bea83
     ;;
+  effectcraft)
+    bindgen_version=0.2.129
+    bindgen_sha=82d12bb940e2d4e72e0d5605387fc1b8ca179044e012b620f0ce4e7440e8320e
+    rev=c9339144c4ed1c5fc58292273b1c2c81c6116b58
+    fonts=b076417b5880bd4154bd22f00695b1d28c6bea83
+    ;;
   photocraft)
     trunk_version=0.21.14
     trunk_sha=f2b4680cd239693a646a2795e4633c625328d7b2a044fbe749fa3a2fe9e7036b
@@ -36,7 +42,7 @@ out=$PWD/apps/desktop/prod-resources/editor-defaults/$app
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 # Pin each toolchain to the version used by its corresponding editor.
-if [[ "$app" == filmcraft ]]; then
+if [[ -n "${bindgen_version:-}" ]]; then
   cli=wasm-bindgen-$bindgen_version-x86_64-unknown-linux-musl
   curl -fsSL --retry 3 "https://github.com/wasm-bindgen/wasm-bindgen/releases/download/$bindgen_version/$cli.tar.gz" -o "$work/cli.tgz"
   echo "$bindgen_sha  $work/cli.tgz" | sha256sum -c -
@@ -63,12 +69,15 @@ if [[ "$app" == gridcraft ]]; then
 else
   git apply "$mods/$app/"*.patch
 fi
-if [[ "$app" == filmcraft ]]; then
+if [[ -n "${bindgen_version:-}" ]]; then
   # Catch transitive feature changes that would re-enable native threads on WASM.
-  cargo tree --locked --target wasm32-unknown-unknown -p filmcraft-web --prefix none --format '{p} {f}' > "$work/features"
-  grep '^craft-video ' "$work/features" | grep 'h264-encode' > "$work/encoder"
+  # EffectCraft's browser export uses its own copy of the encoder package.
+  encoder='^craft-video '
+  if [[ "$app" == effectcraft ]]; then encoder='^craft-video .*rev=a4db799563c9ccd7217e1731ec34c58f6ba57248'; fi
+  cargo tree --locked --target wasm32-unknown-unknown -p "$app-web" --prefix none --format '{p} {f}' > "$work/features"
+  grep "$encoder" "$work/features" | grep 'h264-encode' > "$work/encoder"
   if grep -w threads "$work/encoder"; then exit 1; fi
-  # FilmCraft's own web task emits the audio worklet and versioned WASM loader.
+  # The app's own web task emits its audio worklet and WASM loader.
   PATH="$work/$cli:$PATH" CARGO_TARGET_DIR="$work/target" cargo xtask web
   dist="$work/target/web/dist"
 else

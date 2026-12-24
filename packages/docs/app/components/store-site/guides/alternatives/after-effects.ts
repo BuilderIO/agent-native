@@ -1,3 +1,4 @@
+import { clipSlide, effectcraftIntro, hyperframesFilm } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -85,10 +86,10 @@ export const afterEffectsAlternatives: AlternativesGuide = {
       intro:
         "EffectCraft is an open-source compositor for Mac, Windows, Linux and the browser. **The layers, keyframes and Graph Editor will feel familiar.** Get installs the 0.26.0 web edition.",
       unique:
-        "**EffectCraft’s import guide lists support for .aep and .aepx projects.** It describes a warning before import so you can check which effects you’ll need to rebuild. We haven’t tried importing a client’s project.",
+        "**EffectCraft’s import guide lists support for .aep and .aepx projects.** It describes a warning before import so you can check which effects you’ll need to rebuild. When we chose the missing clips again and saved our 20 test projects, every one lost video layers or showed color bars in After Effects.",
       good: "EffectCraft’s documentation lists track mattes, motion blur, tracking, keying and 3D cameras. We used EffectCraft’s 0.27.0 command-line tool on a Mac to export **a transparent ProRes 4444 title**.",
       bad: "**EffectCraft’s makers call it an alpha and don’t recommend it for paid client work yet.** It can’t run After Effects plug-ins or load .ffx presets, so a look built on a paid plug-in or a preset pack needs rebuilding. Memory use while rendering is a known sore spot too.",
-      slides: [],
+      slides: [clipSlide(effectcraftIntro)],
       review: {
         intro:
           "EffectCraft uses the same basic tools as After Effects. You arrange layers on a timeline and set keyframes to move them. Its makers still call it an alpha, so try a personal project first.",
@@ -158,7 +159,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
         "**Build one HyperFrames template, and new numbers make a new video.** A weekly chart or a set of personalized intros can come from a list instead of a folder of copies.",
       good: "HyperFrames can animate web graphics, including 3D scenes built with Three.js. **Because a project is plain text, a coding agent can write and revise it for you**, and you can track every change the way developers do.",
       bad: "**HyperFrames isn’t a compositor.** Its tools can follow a hand or locate a face. We found no general motion tracker, .aep importer, After Effects expressions or green-screen keyer in its documentation or code. You can drag, resize and nudge things on screen, but some of the motion can only be changed in code.",
-      slides: [],
+      slides: [clipSlide(hyperframesFilm)],
       review: {
         intro:
           "HyperFrames turns a web page into a video. You describe the video to an AI agent, the agent writes the page, and HyperFrames films it frame by frame. There’s an app with a timeline as well, for when you’d rather move something by hand.",
@@ -213,7 +214,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
   },
   compatibility: {
     heading: "Can I open my old After Effects projects?",
-    body: "**EffectCraft can read some parts of an .aep. HyperFrames can’t open the project file.** EffectCraft’s import guide says it reads .aep and .aepx files and flags unsupported features before opening them. We haven’t tried a client’s .aep. Layers, text, masks, expressions and most easing are meant to come across. **Third-party plug-ins don’t.** An animation exported with Bodymovin is a separate file. We haven’t tested that route into HyperFrames. For a finished shot, render the pieces you need from After Effects first, or rebuild the animation.\n\nWhichever you choose, ask for a reference movie along with the project. Compare it with your copy to spot a layer that moved.",
+    body: "**None of the 20 projects passed.** EffectCraft’s web edition didn’t show the videos until we chose each clip again. After saving, 8 projects had lost video layers, and After Effects showed color bars in place of the video in the other 12. In the one project we tried, the video came back when we put its clip in the same folder as the project.\n\nWe made the projects ourselves. When we changed only a title and one keyframe and left the missing videos alone, After Effects showed the videos in all 20. If you only want to change a title, leave the missing clips alone, save a copy and open it on the computer where After Effects already finds the original’s clips.\n\nEffectCraft’s web edition showed our Arial titles slightly wider than After Effects did, but the saved files kept Arial.\n\n**HyperFrames can’t open an .aep.** An animation exported with Bodymovin is a separate file. We haven’t tested that route into HyperFrames. For a finished shot, render the pieces you need from After Effects first, or rebuild the animation.",
     evidence: {
       label: "What EffectCraft reads from an After Effects project",
       href: "https://github.com/storytold/effectcraft/blob/main/docs/aep-import.md",

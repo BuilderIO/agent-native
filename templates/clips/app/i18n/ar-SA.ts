@@ -499,7 +499,7 @@ const messages = {
   sharePage: {
     preparingCopy: "جارٍ تجهيز المقطع",
     preparingCopyMessage: "سيبدأ التشغيل عندما يصبح المقطع جاهزًا.",
-    failedCopy: "هذا المقطع غير متاح",
+    failedCopy: "هذا المقطع غير متاح حاليًا.",
     failedCopyMessage: "يمكن لمالكه إعادة المحاولة.",
     preparingForViewers: "جارٍ تجهيز الفيديو المقصوص للمشاهدين…",
     failedForViewers: "تعذّر تجهيز الفيديو المقصوص للمشاهدين.",

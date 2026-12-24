@@ -10,6 +10,8 @@ import {
 import type { FeatureGrid } from "./store-photo-report-data";
 
 export type Trial = {
+  /** Keep all participants together even when the page compares a subset. */
+  fullGroup?: boolean;
   unranked?: boolean;
   /** On an additional trial: its tasks count, and an app that skipped them isn’t graded. */
   graded?: boolean;
@@ -31,8 +33,8 @@ export type Trial = {
        * number, and a new round keeps its own. A speed grade needs all of them.
        */
       rounds?: number[];
-      /** How many repeated actions each time adds up. One unless it says eight. */
-      actions?: 1 | 8;
+      /** How many repeated actions each time adds up. One unless the job repeats. */
+      actions?: 1 | 4 | 7 | 8 | 20;
     }[];
   }[];
   images: { app?: string; src: string; caption: string }[];
@@ -44,10 +46,7 @@ export type Feedback = {
     label: string;
     counts: [number, number, number];
     reviewYears?: string;
-    graded?: boolean;
-    /** Collected and labeled again under the final grade rule. */
-    rechecked?: boolean;
-    /** Passed the last check too, so a page can show its count without a grade. */
+    /** Passed the last check, so a page can show its count without a grade. */
     finalCheck?: boolean;
   }[];
   bugReports?: Record<string, number>;
@@ -71,6 +70,8 @@ export function hasGuideTimings(trial?: Trial) {
 
 // A guide can use a separate feature matrix with more apps than the timed pair.
 export function trialNames(fieldwork?: Fieldwork) {
+  if (fieldwork?.trial?.fullGroup)
+    return fieldwork.trial.runs.map(({ app }) => app);
   return (
     fieldwork?.grid?.apps ?? fieldwork?.trial?.runs.map((run) => run.app) ?? []
   );

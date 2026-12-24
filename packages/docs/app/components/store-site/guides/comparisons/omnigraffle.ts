@@ -7,30 +7,6 @@ export const omnigraffle: GuideData = {
     apps: ["OmniGraffle", "Excalidraw", "Graphviz Online"],
     rows: [
       {
-        id: "any-computer",
-        name: "Use it on any computer",
-        values: ["missing", "verified", "verified"],
-        note: "OmniGraffle runs on Mac, iPhone and iPad only.",
-        sources: [
-          "https://www.omnigroup.com/omnigraffle/buy/",
-          "https://github.com/excalidraw/excalidraw",
-          "https://dreampuf.github.io/GraphvizOnline/",
-        ],
-        tested: [1, 2],
-      },
-      {
-        id: "free",
-        name: "Free to use",
-        values: ["missing", "verified", "verified"],
-        note: "OmniGraffle has a 14-day trial.",
-        sources: [
-          "https://www.omnigroup.com/omnigraffle",
-          "https://plus.excalidraw.com/pricing",
-          "https://github.com/dreampuf/GraphvizOnline",
-        ],
-        tested: [1, 2],
-      },
-      {
         id: "place-shapes",
         name: "Drag shapes into place",
         values: ["verified", "verified", "missing"],
@@ -40,7 +16,18 @@ export const omnigraffle: GuideData = {
           "https://github.com/excalidraw/excalidraw",
           "https://github.com/dreampuf/GraphvizOnline",
         ],
-        tested: [1, 2],
+        tested: [1],
+      },
+      {
+        id: "connectors",
+        name: "Connect shapes with lines",
+        values: ["verified", "verified", "partial"],
+        note: "In OmniGraffle and Excalidraw, the line between two shapes stays attached when you move one. In Graphviz Online, you type the lines and can’t drag the shapes.",
+        sources: [
+          "https://support.omnigroup.com/documentation/omnigraffle/mac/7.19/en/drawing-basics/#connecting-shapes-with-lines",
+          "https://github.com/excalidraw/excalidraw/blob/c2afe49b0c37eef1983e65fc6a4a15d873a1fd0c/packages/element/src/binding.ts#L1794-L1796",
+          "https://github.com/dreampuf/GraphvizOnline/blob/ecaf161aade6111e60f49abf03a5442a6f6beec5/index.html#L16-L22",
+        ],
       },
       {
         id: "scale",
@@ -52,19 +39,96 @@ export const omnigraffle: GuideData = {
           "https://plus.excalidraw.com/pricing",
           "https://github.com/dreampuf/GraphvizOnline",
         ],
-        tested: [1, 2],
       },
       {
         id: "arrange",
         name: "Arrange a diagram for you",
-        values: ["verified", "missing", "verified"],
-        note: "OmniGraffle and Graphviz Online use the same layout engine. OmniGraffle also lets you adjust the result by hand.",
+        values: ["verified", "mod", "verified"],
+        note: "OmniGraffle and Graphviz Online use the same layout engine. OmniGraffle also lets you adjust the result by hand. In the Agent-Native version of Excalidraw, the Tidy diagram mod turns a tangled flowchart into readable rows and keeps its arrows attached.",
+        sources: [
+          "https://www.omnigroup.com/omnigraffle/features/",
+          "https://www.agent-native.com/apps/mods/excalidraw-tidy-diagram/",
+          "https://dreampuf.github.io/GraphvizOnline/",
+        ],
+        mod: "Tidy diagram",
+        tested: [2],
+      },
+      {
+        id: "layers",
+        name: "Layers",
+        values: ["verified", "missing", "missing"],
+        note: "OmniGraffle can show, hide and lock each layer.",
+        sources: [
+          "https://www.omnigroup.com/omnigraffle/specs/",
+          "https://github.com/excalidraw/excalidraw",
+          "https://github.com/dreampuf/GraphvizOnline",
+        ],
+      },
+      {
+        id: "canvases",
+        name: "Several canvases in one file",
+        values: ["verified", "missing", "missing"],
+        note: "In Excalidraw, you’d put each topic in its own frame on one large canvas.",
         sources: [
           "https://www.omnigroup.com/omnigraffle/features/",
           "https://github.com/excalidraw/excalidraw",
-          "https://dreampuf.github.io/GraphvizOnline/",
+          "https://github.com/dreampuf/GraphvizOnline",
         ],
-        tested: [1, 2],
+      },
+      {
+        id: "shape-sets",
+        name: "Reusable shape sets",
+        values: ["verified", "verified", "missing"],
+        note: "Both OmniGraffle and Excalidraw have free sets made by other people.",
+        sources: [
+          "https://www.omnigroup.com/omnigraffle/features/",
+          "https://libraries.excalidraw.com/",
+          "https://github.com/dreampuf/GraphvizOnline",
+        ],
+      },
+      {
+        id: "pdf",
+        name: "Save as PDF",
+        values: ["verified", "partial", "missing"],
+        note: "Excalidraw’s PDF export needs Plus.",
+        sources: [
+          "https://www.omnigroup.com/omnigraffle/specs/",
+          "https://plus.excalidraw.com/pricing",
+          "https://github.com/dreampuf/GraphvizOnline/blob/master/index.html",
+        ],
+      },
+      {
+        id: "present",
+        name: "Present step by step",
+        values: ["partial", "partial", "missing"],
+        note: "OmniGraffle needs Pro and Excalidraw needs Plus. In the Agent-Native version of Excalidraw, the Present frames mod lets you step through frames.",
+        sources: [
+          "https://www.omnigroup.com/omnigraffle/specs/",
+          "https://plus.excalidraw.com/pricing",
+          "https://github.com/dreampuf/GraphvizOnline",
+        ],
+      },
+      {
+        id: "svg",
+        name: "Save as SVG",
+        values: ["partial", "verified", "verified"],
+        note: "OmniGraffle needs its Pro version for this.",
+        sources: [
+          "https://www.omnigroup.com/omnigraffle/specs/",
+          "https://github.com/excalidraw/excalidraw",
+          "https://github.com/dreampuf/GraphvizOnline/blob/master/index.html",
+        ],
+      },
+      {
+        id: "png",
+        name: "Save as PNG",
+        values: ["verified", "verified", "verified"],
+        note: "All three make a picture you can put anywhere.",
+        sources: [
+          "https://www.omnigroup.com/omnigraffle/specs/",
+          "https://github.com/excalidraw/excalidraw",
+          "https://github.com/dreampuf/GraphvizOnline/blob/master/index.html",
+        ],
       },
       {
         id: "from-text",
@@ -79,41 +143,6 @@ export const omnigraffle: GuideData = {
         tested: [1, 2],
       },
       {
-        id: "canvases",
-        name: "Several canvases in one file",
-        values: ["verified", "missing", "missing"],
-        note: "In Excalidraw, you’d put each topic in its own frame on one large canvas.",
-        sources: [
-          "https://www.omnigroup.com/omnigraffle/features/",
-          "https://github.com/excalidraw/excalidraw",
-          "https://github.com/dreampuf/GraphvizOnline",
-        ],
-        tested: [1, 2],
-      },
-      {
-        id: "layers",
-        name: "Layers",
-        values: ["verified", "missing", "missing"],
-        note: "OmniGraffle can show, hide and lock each layer.",
-        sources: [
-          "https://www.omnigroup.com/omnigraffle/specs/",
-          "https://github.com/excalidraw/excalidraw",
-          "https://github.com/dreampuf/GraphvizOnline",
-        ],
-        tested: [1, 2],
-      },
-      {
-        id: "shape-sets",
-        name: "Reusable shape sets",
-        values: ["verified", "verified", "missing"],
-        note: "Both OmniGraffle and Excalidraw have free sets made by other people.",
-        sources: [
-          "https://www.omnigroup.com/omnigraffle/features/",
-          "https://libraries.excalidraw.com/",
-          "https://github.com/dreampuf/GraphvizOnline",
-        ],
-      },
-      {
         id: "together",
         name: "Draw together live",
         values: ["missing", "verified", "missing"],
@@ -123,43 +152,6 @@ export const omnigraffle: GuideData = {
           "https://plus.excalidraw.com/pricing",
           "https://github.com/dreampuf/GraphvizOnline",
         ],
-        tested: [1, 2],
-      },
-      {
-        id: "png",
-        name: "Save as PNG",
-        values: ["verified", "verified", "verified"],
-        note: "All three make a picture you can put anywhere.",
-        sources: [
-          "https://www.omnigroup.com/omnigraffle/specs/",
-          "https://github.com/excalidraw/excalidraw",
-          "https://github.com/dreampuf/GraphvizOnline/blob/master/index.html",
-        ],
-        tested: [1, 2],
-      },
-      {
-        id: "svg",
-        name: "Save as SVG",
-        values: ["partial", "verified", "verified"],
-        note: "OmniGraffle needs its Pro version for this.",
-        sources: [
-          "https://www.omnigroup.com/omnigraffle/specs/",
-          "https://github.com/excalidraw/excalidraw",
-          "https://github.com/dreampuf/GraphvizOnline/blob/master/index.html",
-        ],
-        tested: [1, 2],
-      },
-      {
-        id: "pdf",
-        name: "Save as PDF",
-        values: ["verified", "partial", "missing"],
-        note: "Excalidraw’s PDF export needs Plus.",
-        sources: [
-          "https://www.omnigroup.com/omnigraffle/specs/",
-          "https://plus.excalidraw.com/pricing",
-          "https://github.com/dreampuf/GraphvizOnline/blob/master/index.html",
-        ],
-        tested: [2],
       },
       {
         id: "visio",
@@ -170,18 +162,6 @@ export const omnigraffle: GuideData = {
           "https://support.omnigroup.com/documentation/omnigraffle/mac/7.19/en/opening-and-importing-files-in-omnigraffle/",
           "https://plus.excalidraw.com/pricing",
           "https://github.com/dreampuf/GraphvizOnline/blob/master/index.html",
-        ],
-        tested: [1, 2],
-      },
-      {
-        id: "present",
-        name: "Present step by step",
-        values: ["partial", "partial", "missing"],
-        note: "OmniGraffle needs Pro and Excalidraw needs Plus.",
-        sources: [
-          "https://www.omnigroup.com/omnigraffle/specs/",
-          "https://plus.excalidraw.com/pricing",
-          "https://github.com/dreampuf/GraphvizOnline",
         ],
       },
       {
@@ -199,13 +179,34 @@ export const omnigraffle: GuideData = {
         id: "offline",
         name: "Work offline",
         values: ["verified", "verified", "missing"],
-        note: "Excalidraw opens with no connection once you’ve visited it. Graphviz Online won’t reload without one. Graphviz itself, a separate free program, reads the same text.",
+        note: "Excalidraw’s makers say its web app works offline. For offline work with DOT files, Graphviz offers a separate free program.",
+        sources: [
+          "https://www.omnigroup.com/omnigraffle/buy/",
+          "https://github.com/excalidraw/excalidraw#readme",
+          "https://graphviz.org/download/",
+        ],
+      },
+      {
+        id: "any-computer",
+        name: "Use it on any computer",
+        values: ["missing", "verified", "verified"],
+        note: "OmniGraffle runs on Mac, iPhone and iPad only.",
         sources: [
           "https://www.omnigroup.com/omnigraffle/buy/",
           "https://github.com/excalidraw/excalidraw",
-          "https://graphviz.org/download/",
+          "https://dreampuf.github.io/GraphvizOnline/",
         ],
-        tested: [1, 2],
+      },
+      {
+        id: "free",
+        name: "Free to use",
+        values: ["missing", "verified", "verified"],
+        note: "OmniGraffle has a 14-day trial.",
+        sources: [
+          "https://www.omnigroup.com/omnigraffle",
+          "https://plus.excalidraw.com/pricing",
+          "https://github.com/dreampuf/GraphvizOnline",
+        ],
       },
       {
         id: "open-source",
@@ -224,7 +225,7 @@ export const omnigraffle: GuideData = {
     {
       name: "OmniGraffle",
       love: "**Control and polish.** Owners reach for OmniGraffle when a diagram has to look exactly right, and some still miss it years after leaving the Mac.",
-      miss: "**Sharing with people who don’t have a Mac.** The price, paid upgrades and slow pace of change come up too.",
+      miss: "**Sharing with people who don’t have a Mac.** The price and paid upgrades come up too.",
       quotes: [
         {
           text: "Legitimately, the only tool that I miss from OSX is OmniGraffle for making diagrams.",
@@ -251,7 +252,7 @@ export const omnigraffle: GuideData = {
     {
       name: "Excalidraw",
       love: "**Speed and calm.** People open it, sketch the idea and share it without asking anyone to sign up.",
-      miss: "**Some people want a more polished look for clients.** Others want an easier way to organize their drawings, bold text and better-behaved arrows.",
+      miss: "**One person wants a more polished look for clients.** Others want an easier way to organize their drawings, bold text and better-behaved arrows.",
       quotes: [
         {
           text: "No login required, so I've used it a lot for remote job interviews.",
@@ -278,7 +279,7 @@ export const omnigraffle: GuideData = {
     {
       name: "Graphviz Online",
       love: "**Quick answers.** Paste in a list and see the picture, without thinking about where anything goes.",
-      miss: "**A friendlier way to edit.** Some people want to drag things into place. A few very large maps have failed to draw.",
+      miss: "**A friendlier way to edit.** One person wanted to drag things into place. One person reported in 2022 that a large diagram failed in the web editor.",
       quotes: [
         {
           text: "For those working with DOT I've always found it great to be able to copy-paste it right onto a webpage and see the results.",
@@ -302,13 +303,13 @@ export const omnigraffle: GuideData = {
     ],
     [
       "Can I open my OmniGraffle files in a free app?",
-      "**Not in either of these.** Save finished work as PDF first, or as SVG if you have Pro. You can drop an SVG into Excalidraw and draw on top of it, but it stays one flat picture. Redraw only the diagrams you still change.",
+      "Keep the original drawing. OmniGraffle lists PDF export and, in Pro, SVG. Excalidraw can’t open OmniGraffle files, and an SVG saved from OmniGraffle arrived there as one flat picture. We haven’t verified that Graphviz Online can return an editable OmniGraffle drawing.",
       "What OmniGraffle can export",
       "https://www.omnigroup.com/omnigraffle/specs/",
     ],
     [
       "Can a free app arrange a messy diagram for me?",
-      "**Yes, Graphviz Online.** It uses the same engine as OmniGraffle’s automatic layout. The difference comes afterward: OmniGraffle lets you drag things to finish the job, and Graphviz Online doesn’t.",
+      "**Yes, Graphviz Online.** It uses the same engine as OmniGraffle’s automatic layout. The difference comes afterward: OmniGraffle lets you drag things to finish the job, and Graphviz Online doesn’t. In the Agent-Native version of Excalidraw, the Tidy diagram mod can arrange a messy flowchart for you.",
       "How OmniGraffle’s layout works",
       "https://www.omnigroup.com/omnigraffle/features/",
     ],
@@ -320,9 +321,9 @@ export const omnigraffle: GuideData = {
     ],
     [
       "Which one opens Visio files?",
-      "**Only OmniGraffle, with Pro.** Some buyers say text and shapes can arrive out of place, so check the result.",
-      "What OmniGraffle’s users report",
-      "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/omnigraffle.md",
+      "**Only OmniGraffle, with Pro.** Check the text and shapes after you import a file.",
+      "Opening files in OmniGraffle",
+      "https://support.omnigroup.com/documentation/omnigraffle/mac/7.19/en/opening-and-importing-files-in-omnigraffle/",
     ],
     [
       "Is there a free app that works more like OmniGraffle?",
@@ -332,13 +333,13 @@ export const omnigraffle: GuideData = {
     ],
     [
       "Who should switch, and who should stay with OmniGraffle?",
-      "**Switch to Excalidraw for quick flowcharts and rough wireframes**, or if your colleagues aren’t all on a Mac. Switch to Graphviz Online if you mostly map connections and don’t mind typing. **Stay with OmniGraffle if you draw to scale**, reuse your own shapes or care how every line meets.",
+      "**Switch to Excalidraw for quick flowcharts and rough wireframes**, or if your colleagues aren’t all on a Mac. Switch to Graphviz Online if you mostly map connections and don’t mind typing. **Stay with OmniGraffle if you draw to scale** or care how every line meets.",
       "Everything in OmniGraffle Standard and Pro",
       "https://www.omnigroup.com/omnigraffle/specs/",
     ],
   ],
   takeaway:
-    "**Switch to Excalidraw** if you use OmniGraffle for quick flowcharts and rough wireframes, or if your colleagues aren’t all on a Mac.\n\n**Switch to Graphviz Online** if you mostly map connections, such as systems, routes or family trees, and don’t mind typing.\n\n**Stay with OmniGraffle** if you draw to scale, reuse your own shapes, or care about how every line meets. Nothing on this page matches it for that.",
+    "**Switch to Excalidraw** if you use OmniGraffle for quick flowcharts and rough wireframes, or if your colleagues aren’t all on a Mac.\n\n**Switch to Graphviz Online** if you mostly map connections, such as systems, routes or family trees, and don’t mind typing.\n\n**Stay with OmniGraffle** if you draw to scale or care about how every line meets. Nothing on this page matches it for that.",
   method:
-    "We drew the same flight plan in Excalidraw and Graphviz Online, in windows of the same size. Everything about OmniGraffle comes from its own pages and from people who use it, because its trial needs an account and we haven’t used it ourselves. Its pictures are courtesy of the Omni Group and show the maker’s own diagrams. OmniGraffle is a trademark of the Omni Group. The flight plan is our own. The routes come from the Airlines demo database by Postgres Professional. Quotes link to the original posts.",
+    "OmniGraffle sets the standard for its own files, so we didn’t measure its A for compatibility.\n\nIn Excalidraw, we turned Mermaid text into three boxes and two arrows. We also tried two OmniGraffle files and an SVG that other people had made in OmniGraffle and shared publicly. Excalidraw refused both files, and the SVG arrived as one flat picture. In Graphviz Online, we compared layouts. Everything else about OmniGraffle comes from its own pages and from people who use it. We tried to open one DOT file in it without an account, and it didn’t open. Its pictures are courtesy of the Omni Group and show the maker’s own diagrams. OmniGraffle is a trademark of the Omni Group. The routes come from the Airlines demo database by Postgres Professional. Quotes link to the original posts.",
 };

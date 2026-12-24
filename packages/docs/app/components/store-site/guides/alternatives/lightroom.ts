@@ -1,11 +1,12 @@
+import { clipSlide, lightcraftNightfall } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const lightroomAlternatives: AlternativesGuide = {
   slug: "lightroom",
-  lead: "Lightroom holds years of photos for a lot of people, along with every star, album and careful edit. That makes a monthly bill hard to walk away from. LightCraft does the same kind of work for free, and it looks familiar the moment you open it. **How much of your photo life could you really move?**",
+  lead: "A Lightroom library holds years of ratings, albums and edits along with the photos. **How much of that work can you take with you if you switch to darktable or LightCraft for free?**",
   overview:
-    "Stay with Lightroom if you edit on your phone, share galleries or need every photo to look right with little effort. LightCraft suits you if you sort and edit on one computer and don't mind early software. **Try it on one finished shoot first.** Edit the same few photos in both, look closely at skin and bright skies, and keep Lightroom until you're happy.",
+    "**Keep Lightroom if you edit on your phone or share albums online.** If you work on one computer, darktable has had years of steady work and gives you more control. LightCraft looks and works more like Lightroom. Try one on a shoot you’ve already finished. Compare skin tones and bright skies with your finished photos before you move the rest.",
   original: {
     intro:
       "Adobe Lightroom is where many photographers sort, edit and store their pictures, from a quick phone fix to a whole wedding.",
@@ -44,7 +45,7 @@ export const lightroomAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/lightroom/culling-lightroom.webp",
         alt: "A grid of studio portraits in Lightroom beside the Assisted Culling controls",
         caption:
-          "Assisted Culling in Lightroom looks for blurry shots and closed eyes, **so you have fewer photos to go through**. Picture: Adobe.",
+          "Assisted Culling in Lightroom looks for blurry shots and closed eyes, **so you have fewer photos to go through**.",
         source:
           "https://apps.apple.com/us/app/adobe-lightroom/id1451544217?mt=12",
       },
@@ -52,7 +53,7 @@ export const lightroomAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/lightroom/anywhere-lightroom.webp",
         alt: "The same photo of a shell open in Lightroom on a desktop, a tablet and a phone",
         caption:
-          "The same Lightroom photo on a computer, tablet and phone. **LightCraft has nothing like this.** Picture: Adobe.",
+          "Adobe shows the same Lightroom photo on a computer, tablet and phone. **You can pick up an edit on another device.**",
         source:
           "https://apps.apple.com/us/app/adobe-lightroom/id1451544217?mt=12",
         width: 2000,
@@ -68,7 +69,8 @@ export const lightroomAlternatives: AlternativesGuide = {
         "**Dark photos can be saved.** Its Denoise tool cleans up grainy, low-light shots. One person can use it on RAW photos they shot years ago.",
       ],
       bad: [
-        "**The bill never ends.** It's $11.99 a month on Adobe's one-year plan, and going month to month with Adobe costs more.",
+        "**You keep paying between shoots.** Adobe’s US annual plan costs $11.99 a month, even if you only edit a few times a year.",
+        "**Some work stays in Lightroom Classic.** Adobe’s migration guide says Lightroom leaves behind your folder structure, edit history and Smart Collections.",
       ],
       quotes: [
         {
@@ -125,15 +127,129 @@ export const lightroomAlternatives: AlternativesGuide = {
     },
   },
   apps: {
+    darktable: {
+      intro:
+        "darktable is a free, open-source photo organizer and RAW editor for Mac, Windows and Linux. **Expect deep controls and a slow first week.**",
+      slides: [
+        {
+          ...clipSlide({
+            src: "/store-preview/guides/lightroom/darktable-compare-clip.mp4?v=728fed7dbe",
+            poster:
+              "/store-preview/guides/lightroom/darktable-compare-clip.webp?v=8bbe2adadb",
+            width: 1280,
+            height: 800,
+            alt: "A misty heath at sunrise in darktable. A dividing line glides across the photo and back, with a darker version on its left and a brighter one on its right.",
+            caption:
+              "darktable can show two versions of an edit side by side. **Drag the line to compare them.**",
+          }),
+          credit: {
+            text: "Photo: Kees, CC0",
+            href: "https://discuss.pixls.us/t/13804",
+          },
+        },
+        {
+          src: "/store-preview/guides/lightroom/mask-darktable.webp",
+          alt: "The heath photo in darktable with a yellow overlay across the sky and a mask panel on the right",
+          caption:
+            "Yellow shows the part darktable will darken, fading out before the flowers. Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
+          credit: {
+            text: "Photo: Kees, CC0",
+            href: "https://discuss.pixls.us/t/13804",
+          },
+        },
+        {
+          src: "/store-preview/guides/lightroom/grid-darktable.webp",
+          alt: "Seven photos in darktable’s grid with star ratings under each one",
+          caption:
+            "Rate your photos with stars in darktable’s grid, then filter by rating along the top. Photos: Kees, indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
+          credit: {
+            text: "Photo: Kees, CC0",
+            href: "https://discuss.pixls.us/t/13804",
+          },
+        },
+      ],
+      review: {
+        intro:
+          "darktable opens your own folders of photos, not a cloud library. You star and tag shots in one view, called the lighttable, and edit them in another, the darkroom. Your originals stay untouched, and every edit is saved in a small file beside them.",
+        good: [
+          "**It has been maintained for years.** New versions still come out several times a year, and it reads RAW files from most modern cameras. All 20 we tried opened and exported at full size.",
+          "**Your edits stay with your photos.** darktable never changes the original file. Ratings, tags and edits sit in small XMP files you can copy and back up with your photos.",
+          "**It covers the everyday jobs.** Its manual covers star ratings, albums that fill themselves, comparing shots side by side, copying edits across a shoot, HDR and printing.",
+        ],
+        bad: [
+          "**macOS can block it at first.** The Mac download isn’t signed by a developer. Its makers say to open Privacy and Security in System Settings and allow darktable there.",
+          "**Plan to learn its ways.** darktable has many tools with names of their own, so the first week is slow. Try it on a finished shoot first.",
+          "**AI tools take some setup.** You can click a subject to select it, clean up noise and enlarge photos with AI, but you turn that on and download a model for each job first. There’s no Sky or Subject button.",
+          "**Your photos stay on one computer.** There’s no phone app and no online storage. To use a second computer, you sync the folders yourself.",
+        ],
+        questions: [
+          {
+            q: "Will my Lightroom edits open in darktable?",
+            a: "**Partly, if Lightroom saved a settings file (XMP) beside the photo.** darktable reads ratings, color labels, tags and some edits, such as exposure and crop, from it. Its makers warn that the result won’t match Lightroom exactly, so check a few finished photos first.",
+            sources: [
+              [
+                "darktable’s manual on importing sidecar files from other apps",
+                "https://docs.darktable.org/usermanual/5.8/en/overview/sidecar-files/sidecar-import/",
+              ],
+            ],
+          },
+          {
+            q: "Will my RAW photos look the same in darktable?",
+            a: "**Not exactly.** In our test, 19 of 20 photos came out darker than the preview the camera had saved in the file, and one was much darker. Part of that was our choice: we set the exposure to +0.5, and darktable itself started at +0.7 where we checked. Two photos also looked clearly less warm. Adjust one photo to your taste, then copy those edits to the rest of the shoot.",
+            sources: [
+              ["Where our RAW photos came from", "https://raw.pixls.us/"],
+            ],
+          },
+          {
+            q: "Can darktable select the sky or a person for me?",
+            a: "**Yes, after some setup.** Turn on its AI features, download a model, then click the sky or the person and darktable outlines it. It can’t find hair, skin or teeth for you.",
+            sources: [
+              [
+                "darktable’s AI masking page",
+                "https://docs.darktable.org/usermanual/5.8/en/darkroom/masking-and-blending/masks/ai-masking/",
+              ],
+              [
+                "darktable’s AI features overview",
+                "https://docs.darktable.org/usermanual/5.8/en/special-topics/ai/overview/",
+              ],
+            ],
+          },
+          {
+            q: "How do I open darktable on a Mac if macOS blocks it?",
+            a: "Its makers say to **open System Settings, go to Privacy and Security, scroll down to Security and allow darktable.** We checked the Mac download of version 5.8.0 on December 24, 2026, and it had no developer signature. Get it only from the makers’ own site.",
+            sources: [
+              [
+                "darktable’s install page",
+                "https://www.darktable.org/install/",
+              ],
+            ],
+          },
+          {
+            q: "Does darktable cost anything, or need an account?",
+            a: "**No.** You download it free for Mac, Windows or Linux from its makers’ site, and it keeps its library database on your own computer. ",
+            sources: [
+              [
+                "darktable’s install page",
+                "https://www.darktable.org/install/",
+              ],
+              [
+                "darktable’s manual on using multiple computers",
+                "https://docs.darktable.org/usermanual/5.8/en/special-topics/multiple-computers/",
+              ],
+            ],
+          },
+        ],
+      },
+    },
     lightcraft: {
       intro:
-        "LightCraft is a free photo library and RAW editor for Mac, Windows and Linux, laid out so a Lightroom user already knows where to look.",
+        "LightCraft is a free photo editor and organizer. **Agent-Native Desktop has the 0.22.0 web edition. Our clips show the web edition, and our pictures show LightCraft 0.23.0 for Mac.** In our tests, LightCraft’s web edition, the one in Agent-Native Desktop, crashed every time we used RAW photos, even a single one from a Nikon, Sony or Canon camera. That was version 0.22.0. JPEGs worked. LightCraft’s Mac app, version 0.23.0, opened our Canon RAW photos. We’ve paused Get for LightCraft until the crash is fixed.",
       slides: [
         {
           src: "/store-preview/guides/lightroom/edit-lightcraft.webp",
           alt: "The same misty heath in LightCraft with light and color sliders on the right",
           caption:
-            "The same photo in LightCraft. **The light and color sliders are on the right, with the rest of the shoot below the photo.** Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
+            "LightCraft for Mac shows **light and color sliders on the right and the rest of the shoot below**. Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
           credit: {
             text: "Photo: Kees, CC0",
             href: "https://discuss.pixls.us/t/13804",
@@ -143,36 +259,38 @@ export const lightroomAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/lightroom/compare-lightcraft.webp",
           alt: "Two sunrise photos of a heath side by side in LightCraft with stars under each",
           caption:
-            "The same pair in LightCraft. **Zoom into one and the other follows,** so you can check focus on both.",
+            "The same pair in LightCraft for Mac. **Zoom into one and the other follows,** so you can check focus on both.",
           credit: {
             text: "Photo: Kees, CC0",
             href: "https://discuss.pixls.us/t/13804",
           },
         },
-        {
-          src: "/store-preview/guides/lightroom/mask-lightcraft.webp",
-          alt: "The heath photo in LightCraft with a red overlay across the sky and a panel of mask tools",
-          caption:
-            "Darkening the sky in LightCraft. **Two lines on the photo show where the change starts and ends.**",
-          credit: {
-            text: "Photo: Kees, CC0",
-            href: "https://discuss.pixls.us/t/13804",
-          },
-        },
+        clipSlide(lightcraftNightfall),
       ],
       review: {
         intro:
-          "LightCraft looks so much like Lightroom that you can start sorting right away. The differences show up later, when you look closely at the color or ask it to select something for you.",
+          "In LightCraft for Mac, you can go from comparing two shots to adjusting the light without leaving the app. Look closely at the colors before you move a whole library.",
         good: [
-          "**You don't start from zero.** Its makers say the desktop app brings over a Lightroom Classic catalog with its stars, flags, albums and many edits, and it reads your presets.",
-          "**Your photos stay with you.** There's no account or upload, and its makers say your originals are never changed.",
-          "**Sorting feels familiar.** You can compare two shots side by side, and rate or flag your picks. Its makers say you can also group bursts and filter down to your favorites.",
+          "**The desktop app can import a Classic catalog.** LightCraft’s makers say it imports ratings, flags, collections and many edits. In our web test, no file picker appeared when we chose either the catalog or the preset import command.",
+          "**You keep the originals.** LightCraft’s makers say the desktop app saves changes separately on your computer.",
+          "**Sorting feels familiar.** In LightCraft for Mac, we compared two shots side by side, rated photos and flagged favorites.",
         ],
         bad: [
-          "**Color takes more work.** Two photographers who opened the same RAW files in LightCraft and either Lightroom or Lightroom Classic in October 2026 got flatter or washed-out pictures from LightCraft. Newer versions may differ, so try your own.",
-          "**Automatic selections are rough.** Its makers' notes say the Subject and Sky buttons work by simple rules, not AI, and people name masking as a letdown. The desktop app can also select what you click or describe, but you have to set up a large AI model yourself.",
-          "**It's unfinished.** Its makers call it alpha, and people report bugs and crashes. There's no online copy of your library either, so back it up yourself.",
+          "**Use the Mac app for RAW files.** The web edition in Agent-Native Desktop crashed every time we used them.",
+          "**Check the color of your RAW files.** PHLEARN and Manuel Rossi both found that older versions of LightCraft gave their photos a flatter look than Lightroom. Compare a few of your own pictures before switching.",
+          "**Check the edges of automatic masks.** On a lake photo in the web edition, Sky selected part of the mountains too. For more control, draw a gradient by hand.",
+          "**Keep a backup.** LightCraft’s makers call it alpha software. It doesn’t keep a second copy of your library online.",
         ],
+        clip: {
+          src: "/store-preview/guides/lightroom/lightcraft-temp-clip.mp4?v=22227f614c",
+          poster:
+            "/store-preview/guides/lightroom/lightcraft-temp-clip.webp?v=d4fbe877a8",
+          width: 1280,
+          height: 800,
+          alt: "LightCraft photo editor showing four horses in a Texas field. The Temp slider moves from cool blue to warm and back.",
+          caption:
+            "In LightCraft’s web edition, dragging Temp to the right turns a cool blue photo warm. Dragging it back brings back the blue.",
+        },
         quotes: [
           {
             kind: "bad",
@@ -184,7 +302,7 @@ export const lightroomAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Does LightCraft work with my camera?",
-            a: "**Probably, if you shoot Canon, Nikon, Sony, Fujifilm or Panasonic.** Its makers estimate that about 94% of photographers who shoot RAW have a camera whose files it can open and edit. The biggest gaps are compressed Olympus and OM System files and Nikon's High Efficiency files, which open only as a preview. Try a few of your own files before moving a whole shoot.",
+            a: "**Check the edition, the camera model and the file format.** The web edition in Agent-Native Desktop, version 0.22.0, crashed every time we used RAW photos. LightCraft for Mac opened our Canon ones. LightCraft’s camera list says Nikon High Efficiency files, uncompressed files from a few Nikon models, and compressed Olympus and OM System files open only as previews. Try a few RAW files from your camera before moving a whole shoot.",
             sources: [
               [
                 "LightCraft’s camera notes",
@@ -194,7 +312,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           },
           {
             q: "Will importing my catalog change anything in Lightroom?",
-            a: "**No.** LightCraft reads the Lightroom Classic catalog without changing it and leaves your photos where they are. Close Lightroom Classic first. Smart collections arrive as ordinary albums that no longer update themselves.",
+            a: "LightCraft’s desktop guide says it reads a Classic catalog without changing it and leaves your photos where they are. **Smart Collections become ordinary albums** and stop updating automatically.",
             sources: [
               [
                 "What LightCraft imports from Lightroom Classic",
@@ -204,7 +322,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           },
           {
             q: "Will my Lightroom presets look right in LightCraft?",
-            a: "**Expect to adjust them.** One photographer's sliders came across with the same values, but a dark photo turned gray and hazy. Test each favorite on a few different pictures.",
+            a: "**Check the result on a familiar photo.** LightCraft’s desktop app can import preset files, but photographer Manuel Rossi found that even matching slider values gave a dark photo a gray, hazy look.",
             sources: [
               [
                 "A photographer’s side-by-side test",
@@ -214,7 +332,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I print from LightCraft?",
-            a: "**Yes, through a PDF, in the desktop app.** You can lay out single photos, contact sheets and mixed print sizes, save the page, then print it from another app.",
+            a: "LightCraft’s makers say **the desktop app can save a print layout as a PDF.** Open the PDF in another app to print it.",
             sources: [
               [
                 "LightCraft’s feature list",
@@ -226,6 +344,15 @@ export const lightroomAlternatives: AlternativesGuide = {
       },
     },
   },
+  outside: [
+    {
+      id: "darktable",
+      name: "darktable",
+      icon: "darktable.png",
+      href: "https://www.darktable.org/",
+      action: "Visit darktable",
+    },
+  ],
   credits: [
     {
       text: "Heath at sunrise, two photos: Kees, CC0",

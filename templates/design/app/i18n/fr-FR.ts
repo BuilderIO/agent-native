@@ -1143,6 +1143,8 @@ export default {
       "L'agent a modifié {{count}} fichiers en dehors de votre sélection",
   },
   designEditor: {
+    outOfDate: "Périmé",
+    reload: "Recharger",
     standaloneHtmlDescription:
       "Un fichier HTML ; les ressources externes peuvent nécessiter une connexion.",
     livePreview: {
@@ -2339,6 +2341,16 @@ export default {
       "agent-structural-edit": "Agent requis pour déplacer la structure",
     },
     toasts: {
+      reloadBlockedByLocalDelete:
+        "Rechargement impossible : vous avez supprimé des éléments sur cet écran, vos modifications restent donc telles quelles.",
+      reloadBlockedByLocalDuplicate:
+        "Rechargement impossible : vous avez dupliqué ou ajouté des éléments sur cet écran, vos modifications restent donc telles quelles.",
+      reloadBlockedByPageConflict:
+        "Rechargement impossible : vous et la modification plus récente avez tous deux modifié du contenu global de la page, comme les styles, vos modifications restent donc telles quelles.",
+      reloadNeedsManualMerge:
+        "Impossible de recharger : la modification plus récente ajoute ou supprime des éléments, vos modifications restent donc en place.",
+      reloadReplacedAgentChanges:
+        "Votre modification a remplacé la modification de l'agent sur : {{elements}}",
       codingHandoffError: "Impossible de créer le transfert de code",
       unknownCollaborator: "un collaborateur",
       supersededVisualEditSuggestion:
@@ -3504,6 +3516,8 @@ export default {
     banner: {
       starting: "Démarrage de votre app…",
       buildFailed: "Impossible de créer votre app",
+      buildTimedOut:
+        "Pas de réponse de l'app. Elle pourrait encore appliquer les changements ; vérifiez le cadre en direct avant de relancer le build",
       retry: "Réessayer",
     },
     setup: {

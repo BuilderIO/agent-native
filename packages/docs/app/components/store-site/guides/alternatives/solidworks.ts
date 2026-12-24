@@ -1,3 +1,4 @@
+import { clipSlide, solidcraftPlate } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -14,7 +15,7 @@ export const solidworksAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/solidworks/control-panel-solidworks.webp",
         alt: "A machine control panel in SOLIDWORKS with its small fasteners selected in blue",
         caption:
-          "SOLIDWORKS 2026 highlights small components in a control panel. Image from SOLIDWORKS.",
+          "SOLIDWORKS 2026 highlights small components in a control panel.",
         source:
           "https://blogs.solidworks.com/products/solidworks/whats-new-in-solidworks-2026-design",
         width: 800,
@@ -24,7 +25,7 @@ export const solidworksAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/solidworks/wiring-solidworks.webp",
         alt: "Cables routed through a see-through electronics enclosure in SOLIDWORKS",
         caption:
-          "Routing cables through an enclosure in SOLIDWORKS 2026. This needs the Premium plan, $4,716 a year. SOLIDWORKS’ own picture.",
+          "Routing cables through an enclosure in SOLIDWORKS 2026. This needs the Premium plan, $4,716 a year.",
         source:
           "https://blogs.solidworks.com/products/solidworks/whats-new-in-solidworks-2026-design",
         width: 800,
@@ -93,7 +94,7 @@ export const solidworksAlternatives: AlternativesGuide = {
     solidcraft: {
       intro:
         "SolidCraft is a free, open-source modeler with a timeline of edits you can revisit in a browser.",
-      slides: [],
+      slides: [clipSlide(solidcraftPlate)],
       review: {
         intro:
           "If the next bracket needs a wider hole, will you be editing a sketch or working from a finished shape? SolidCraft’s guides describe both ways to start.",
@@ -201,7 +202,7 @@ export const solidworksAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Ask for STEP before giving up SOLIDWORKS.** FreeCAD on Linux rejected the SLDPRT part we tried.",
-          "**Sheet metal took extra setup.** SheetMetal is a free add-on, and on Linux we had to install it by hand. FreeCAD’s Addon Manager couldn’t load its catalog, and we also needed a separate Python package.",
+          "**Sheet metal took extra setup.** SheetMetal is a free add-on, and on Linux we had to install it separately. FreeCAD’s Addon Manager couldn’t load its catalog, and we also needed a separate Python package.",
           "**Check the shape after a change.** When we edited a motor mount in FreeCAD on Linux, it kept the new measurement but lost the reference for a rounded edge. Another FreeCAD file failed during migration, before an edit.",
         ],
         quotes: [
@@ -266,7 +267,7 @@ export const solidworksAlternatives: AlternativesGuide = {
   ],
   compatibility: {
     heading: "Can a teammate still edit my SOLIDWORKS part?",
-    body: "**Ask what the next person needs to change.** A supplier can work with the shape in a STEP copy. To edit the sketch that placed a hole or the mates that hold an assembly together, keep the SOLIDWORKS files. SolidCraft’s file guide lists no native SOLIDWORKS reader. FreeCAD on Linux rejected the SLDPRT part we tried.\n\n**Check the import before you start work.** FreeCAD on a Mac showed the named parts of a robotic hand. Open CASCADE wrote that STEP file, so it doesn’t tell us how a SOLIDWORKS export would open. In FreeCAD on Linux, two other STEP parts lost colors when we rounded their edges by hand.",
+    body: "**Ask what the next person needs to change.** A supplier can work with the shape in a STEP copy. To edit the sketch that placed a hole or the mates that hold an assembly together, keep the SOLIDWORKS files. SolidCraft’s file guide lists no native SOLIDWORKS reader. FreeCAD on Linux rejected the SLDPRT part we tried.\n\n**Check the import before you start work.** FreeCAD on a Mac showed the named parts of a robotic hand. Open CASCADE wrote that STEP file, so it doesn’t tell us how a SOLIDWORKS export would open. In FreeCAD on Linux, two other STEP parts lost colors when we rounded their edges.",
     evidence: {
       label: "What SolidCraft keeps from a STEP file",
       href: "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",

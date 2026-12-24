@@ -1,6 +1,6 @@
 ---
 title: "Guide Skills"
-description: "Comment fonctionne skills dans l'agent natif : framework skills, domaine skills et création de skills personnalisé."
+description: "Comment fonctionne skills dans Agent-Native : framework skills, domaine skills et création de skills personnalisé."
 ---
 
 # Guide Skills
@@ -208,7 +208,7 @@ Un champ frontal `scope` facultatif contrôle à quel agent une compétence est 
 | --------- | -------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | `both`    | Oui (par défaut)                 | Skills utile à l'agent intégré à l'application. Il s'agit de la valeur par défaut lorsque `scope` est omis. |
 | `runtime` | Oui                              | Skills destiné uniquement à l'agent d'exécution intégré à l'application.                                    |
-| `dev`     | Non                              | Skills destiné uniquement à l'agent de codage de l'humain (par exemple, le code Claude).                    |
+| `dev`     | Non                              | Skills destiné uniquement à l'agent de codage de l'humain (par exemple, Claude Code).                       |
 
 ```markdown
 ---
@@ -258,12 +258,12 @@ Les booléens acceptent `true`/`false`, `yes`/`no`, `on`/`off` ou `1`/`0`. Les a
 
 ### Exposer une compétence réservée aux développeurs à votre agent de codage {#dev-only-skills}
 
-Le runtime natif de l'agent lit skills à partir de `.agents/skills/`. Le code Claude lit indépendamment skills à partir de `.claude/skills/`. Pour rendre une compétence disponible pour votre agent de codage mais masquée pour l'agent d'exécution :
+Le runtime Agent-Native lit skills à partir de `.agents/skills/`. Claude Code lit indépendamment skills à partir de `.claude/skills/`. Pour rendre une compétence disponible pour votre agent de codage mais masquée pour l'agent d'exécution :
 
 - Marquez-le `scope: dev` dans `.agents/skills/<name>/SKILL.md` pour que l'agent d'exécution ne le charge jamais, et/ou
-- Placez ou mettez en miroir la compétence sous `.claude/skills/<name>/SKILL.md` pour que le code Claude la récupère.
+- Placez ou mettez en miroir la compétence sous `.claude/skills/<name>/SKILL.md` pour que Claude Code la récupère.
 
-Cela remplace l'ancien hack consistant à s'appuyer sur le code Claude lisant uniquement `.claude/skills` — `scope: dev` fait de la division développement/exécution un choix explicite de première classe.
+Cela remplace l'ancien hack consistant à s'appuyer sur Claude Code lisant uniquement `.claude/skills` — `scope: dev` fait de la division développement/exécution un choix explicite de première classe.
 
 <Diagram id="doc-block-1oobu1k" title={"Quel agent charge quelle compétence"} summary={"scope décide si l'agent d'exécution intégré à l'application voit une compétence. Les compétences dev sont visibles uniquement par votre agent de codage."}>
 
@@ -439,7 +439,7 @@ répertoire du plugin contenant `skills/<name>/SKILL.md` et `.mcp.json`. Dans Cl
 Codez, ajoutez la place de marché, installez `agent-native-assets@agent-native-apps`,
 rechargez les plugins, puis authentifiez le connecteur MCP uniquement URL à partir de `/mcp`.
 
-Les manifestes de plug-in générés sont configurés pour être mis à jour automatiquement : le code Claude
+Les manifestes de plug-in générés sont configurés pour être mis à jour automatiquement : Claude Code
 ensembles d'entrées de marché `autoUpdate: true` (avec gestion des versions commit-SHA) et
 Le plug-in Codex `version` intègre un hachage de contenu des ensembles skills et MCP
 point de terminaison, donc les plugins installés récupèrent les changements de compétences sans reconditionner. Le
@@ -471,7 +471,7 @@ npx @agent-native/core@latest skills update scaffold --project
 ```
 
 `AGENTS.md` et `.agents/skills` restent canoniques. La commande update répare également
-Liens de compatibilité Claude (`CLAUDE.md` et `.claude/skills`) pour que le code Claude voie
+Liens de compatibilité Claude (`CLAUDE.md` et `.claude/skills`) pour que Claude Code voie
 les mêmes instructions sans conserver une deuxième copie.
 
 ## Et ensuite ? {#whats-next}

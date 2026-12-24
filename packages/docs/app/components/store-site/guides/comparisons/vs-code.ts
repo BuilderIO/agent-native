@@ -1,3 +1,4 @@
+import { vsCodeTrial } from "../vs-code-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -7,146 +8,14 @@ export const vsCode: GuideData = {
     apps: ["VS Code", "VS Code (OSS)", "Zed"],
     rows: [
       {
-        id: "vscode-extensions",
-        name: "VS Code extensions",
-        values: ["verified", "partial", "missing"],
-        note: "VS Code (OSS) runs them, but it gets them from an open catalog called Open VSX instead of Microsoft’s. Most of the popular ones are there. Zed can’t run them.",
-        sources: [
-          "https://marketplace.visualstudio.com/vscode",
-          "https://coder.com/docs/code-server/FAQ",
-          "https://zed.dev/docs/extensions",
-        ],
-      },
-      {
-        id: "panels",
-        name: "Extensions with their own panels",
-        values: ["verified", "unknown", "missing"],
-        note: "Extensions in VS Code can add a panel, such as a database browser or a live preview. Zed’s extensions can’t add panels.",
-        sources: [
-          "https://code.visualstudio.com/api/extension-guides/webview",
-          "",
-          "https://zed.dev/docs/extensions/developing-extensions",
-        ],
-      },
-      {
-        id: "notebooks",
-        name: "Notebooks",
-        values: ["verified", "unknown", "partial"],
-        note: "VS Code opens Jupyter notebooks with a free extension. Open VSX lists Jupyter, but we couldn’t verify that it works in VS Code (OSS). Zed can run cells in an ordinary file but lacks a full notebook editor.",
-        sources: [
-          "https://code.visualstudio.com/docs/datascience/jupyter-notebooks",
-          "https://open-vsx.org/extension/ms-toolsai/jupyter",
-          "https://zed.dev/docs/repl",
-        ],
-      },
-      {
-        id: "merge",
-        name: "Resolving merge conflicts",
-        values: ["verified", "unknown", "partial"],
-        note: "VS Code shows the two versions above the result. Zed marks the conflict in the file and lets you take either side or both.",
-        sources: [
-          "https://code.visualstudio.com/docs/sourcecontrol/merge-conflicts",
-          "",
-          "https://zed.dev/docs/git",
-        ],
-      },
-      {
-        id: "browser",
-        name: "Works in a browser",
-        values: ["verified", "verified", "missing"],
-        note: "You can host code-server yourself to use VS Code (OSS) in a browser. VS Code can too, once you set up a tunnel to a computer that stays on. Zed is a desktop app only.",
-        sources: [
-          "https://code.visualstudio.com/docs/remote/tunnels",
-          "https://github.com/coder/code-server",
-          "https://zed.dev/docs/installation",
-        ],
-      },
-      {
-        id: "multi-file",
-        name: "Edit several files in one view",
-        values: ["partial", "unknown", "verified"],
-        note: "Zed lets you edit several files in one view, including search results. VS Code lets you edit changed files together, but you can’t edit its search results directly.",
-        sources: [
-          "https://code.visualstudio.com/updates/v1_85",
-          "",
-          "https://zed.dev/docs/multibuffers",
-        ],
-      },
-      {
-        id: "web-requests",
-        name: "Send web requests from a file",
-        values: ["verified", "unknown", "partial"],
-        note: "VS Code has the free httpYac extension. Open VSX lists it too, but we couldn’t verify it in VS Code (OSS). Zed’s Kulala HTTP extension needs a separate tool.",
-        sources: [
-          "https://marketplace.visualstudio.com/items?itemName=anweber.vscode-httpyac",
-          "https://open-vsx.org/extension/anweber/vscode-httpyac",
-          "https://github.com/HusuSama/zed-kulala-http",
-        ],
-      },
-      {
-        id: "collab",
-        name: "Live collaboration",
-        values: ["unknown", "partial", "verified"],
-        note: "Zed has live collaboration built in. We couldn’t verify it in VS Code. Coder’s guide for VS Code (OSS) explains how to configure code-server for CodeTogether. Free sessions last up to an hour.",
-        sources: [
-          "",
-          "https://coder.com/docs/code-server/collaboration",
-          "https://zed.dev/docs/collaboration/overview",
-        ],
-      },
-      {
-        id: "containers",
-        name: "Dev containers",
-        values: ["verified", "partial", "partial"],
-        note: "VS Code can open a project inside its own container. Zed can too, but the feature is still in development, and you restart the container yourself after changing its settings. Microsoft’s extension for this isn’t in VS Code (OSS)’s catalog, so you’d set up the container first and run the editor inside it.",
-        sources: [
-          "https://code.visualstudio.com/docs/devcontainers/containers",
-          "https://github.com/coder/devcontainer-features",
-          "https://zed.dev/docs/dev-containers",
-        ],
-      },
-      {
-        id: "tests",
-        name: "Run and debug tests",
-        values: ["verified", "unknown", "partial"],
-        note: "VS Code lists tests and their results in a sidebar. In Zed, you start a test beside its code. We couldn’t confirm that the Store edition of VS Code (OSS) can run and debug tests.",
-        sources: [
-          "https://code.visualstudio.com/docs/debugtest/testing",
-          "",
-          "https://zed.dev/docs/tasks",
-        ],
-      },
-      {
-        id: "shortcuts",
-        name: "Custom keyboard shortcuts",
-        values: ["verified", "partial", "verified"],
-        note: "You can change the shortcuts in VS Code, VS Code (OSS) and Zed. If you host code-server yourself, your browser may intercept some shortcuts. Installing it as a web app in Chrome gives them back.",
-        sources: [
-          "https://code.visualstudio.com/docs/configure/keybindings",
-          "https://coder.com/docs/code-server/FAQ",
-          "https://zed.dev/docs/key-bindings",
-        ],
-      },
-      {
-        id: "open-source",
-        name: "Fully open source",
-        values: ["partial", "verified", "verified"],
-        note: "VS Code’s core is open source. The app you download from Microsoft adds proprietary parts.",
-        sources: [
-          "https://github.com/microsoft/vscode",
-          "https://github.com/coder/code-server",
-          "https://github.com/zed-industries/zed",
-        ],
-      },
-      {
-        id: "extensions",
-        name: "Extension catalog",
+        id: "git",
+        name: "Git",
         values: ["verified", "verified", "verified"],
-        note: "VS Code has by far the biggest catalog. VS Code (OSS) uses a smaller one called Open VSX. Zed has a catalog of its own.",
+        note: "You can review changes and commit without leaving VS Code, VS Code (OSS) or Zed.",
         sources: [
-          "https://code.visualstudio.com/docs/configure/extensions/extension-marketplace",
-          "https://coder.com/docs/code-server/FAQ",
-          "https://zed.dev/docs/extensions",
+          "https://code.visualstudio.com/docs/sourcecontrol/overview",
+          "https://www.agent-native.com/apps/store/code-server/",
+          "https://zed.dev/docs/git",
         ],
       },
       {
@@ -161,39 +30,6 @@ export const vsCode: GuideData = {
         ],
       },
       {
-        id: "git",
-        name: "Git",
-        values: ["verified", "verified", "verified"],
-        note: "You can review changes and commit without leaving VS Code, VS Code (OSS) or Zed.",
-        sources: [
-          "https://code.visualstudio.com/docs/sourcecontrol/overview",
-          "https://www.agent-native.com/apps/store/code-server/",
-          "https://zed.dev/docs/git",
-        ],
-      },
-      {
-        id: "compare",
-        name: "Compare two files",
-        values: ["verified", "unknown", "verified"],
-        note: "VS Code and Zed let you pick two files to see what’s different.",
-        sources: [
-          "https://code.visualstudio.com/docs/editing/userinterface",
-          "",
-          "https://github.com/zed-industries/zed/blob/main/crates/project_panel/src/project_panel.rs",
-        ],
-      },
-      {
-        id: "refactoring",
-        name: "Refactoring",
-        values: ["verified", "unknown", "verified"],
-        note: "VS Code and Zed can rename a symbol throughout a project or turn a block of code into a function. The options depend on the language.",
-        sources: [
-          "https://code.visualstudio.com/docs/editing/refactoring",
-          "",
-          "https://zed.dev/docs/configuring-languages",
-        ],
-      },
-      {
         id: "debugging",
         name: "Debugging",
         values: ["verified", "unknown", "verified"],
@@ -205,10 +41,21 @@ export const vsCode: GuideData = {
         ],
       },
       {
+        id: "vscode-extensions",
+        name: "VS Code extensions",
+        values: ["verified", "partial", "missing"],
+        note: "VS Code (OSS) runs them, but it gets them from an open catalog called Open VSX instead of Microsoft’s. Most of the popular ones are there. Zed can’t run them.",
+        sources: [
+          "https://marketplace.visualstudio.com/vscode",
+          "https://coder.com/docs/code-server/FAQ",
+          "https://zed.dev/docs/extensions",
+        ],
+      },
+      {
         id: "ai",
         name: "AI assistant",
         values: ["verified", "unknown", "verified"],
-        note: "VS Code includes Copilot. Zed has its own agent panel. We couldn’t confirm whether the Store edition of VS Code (OSS) includes Copilot.",
+        note: "VS Code includes Copilot. Zed has its own agent panel. We couldn’t confirm whether the Agent-Native version of VS Code (OSS) includes Copilot.",
         sources: [
           "https://code.visualstudio.com/docs/setup/copilot",
           "",
@@ -227,6 +74,17 @@ export const vsCode: GuideData = {
         ],
       },
       {
+        id: "tests",
+        name: "Run and debug tests",
+        values: ["verified", "unknown", "partial"],
+        note: "VS Code lists tests and their results in a sidebar. In Zed, you start a test beside its code. We couldn’t confirm that the Agent-Native version of VS Code (OSS) can run and debug tests.",
+        sources: [
+          "https://code.visualstudio.com/docs/debugtest/testing",
+          "",
+          "https://zed.dev/docs/tasks",
+        ],
+      },
+      {
         id: "review-ai",
         name: "Accept or reject single AI changes",
         values: ["verified", "unknown", "verified"],
@@ -235,6 +93,83 @@ export const vsCode: GuideData = {
           "https://code.visualstudio.com/docs/agents/run/review-code-edits",
           "",
           "https://zed.dev/docs/ai/agent-panel",
+        ],
+      },
+      {
+        id: "multi-file",
+        name: "Edit several files in one view",
+        values: ["partial", "unknown", "verified"],
+        note: "Zed lets you edit several files in one view, including search results. VS Code lets you edit changed files together, but you can’t edit its search results directly.",
+        sources: [
+          "https://code.visualstudio.com/updates/v1_85",
+          "",
+          "https://zed.dev/docs/multibuffers",
+        ],
+      },
+      {
+        id: "refactoring",
+        name: "Refactoring",
+        values: ["verified", "unknown", "verified"],
+        note: "VS Code and Zed can rename a symbol throughout a project or turn a block of code into a function. The options depend on the language.",
+        sources: [
+          "https://code.visualstudio.com/docs/editing/refactoring",
+          "",
+          "https://zed.dev/docs/configuring-languages",
+        ],
+      },
+      {
+        id: "compare",
+        name: "Compare two files",
+        values: ["verified", "unknown", "verified"],
+        note: "VS Code and Zed let you pick two files to see what’s different.",
+        sources: [
+          "https://code.visualstudio.com/docs/editing/userinterface",
+          "",
+          "https://github.com/zed-industries/zed/blob/main/crates/project_panel/src/project_panel.rs",
+        ],
+      },
+      {
+        id: "extensions",
+        name: "Extension catalog",
+        values: ["verified", "verified", "verified"],
+        note: "VS Code has by far the biggest catalog. VS Code (OSS) uses a smaller one called Open VSX. Zed has a catalog of its own.",
+        sources: [
+          "https://code.visualstudio.com/docs/configure/extensions/extension-marketplace",
+          "https://coder.com/docs/code-server/FAQ",
+          "https://zed.dev/docs/extensions",
+        ],
+      },
+      {
+        id: "panels",
+        name: "Extensions with their own panels",
+        values: ["verified", "unknown", "missing"],
+        note: "Extensions in VS Code can add a panel, such as a database browser or a live preview. Zed’s extensions can’t add panels.",
+        sources: [
+          "https://code.visualstudio.com/api/extension-guides/webview",
+          "",
+          "https://zed.dev/docs/extensions/developing-extensions",
+        ],
+      },
+      {
+        id: "shortcuts",
+        name: "Custom keyboard shortcuts",
+        values: ["verified", "partial", "verified"],
+        note: "You can change the shortcuts in VS Code, VS Code (OSS) and Zed. If you host code-server yourself, your browser may intercept some shortcuts. Installing it as a web app in Chrome gives them back.",
+        sources: [
+          "https://code.visualstudio.com/docs/configure/keybindings",
+          "https://coder.com/docs/code-server/FAQ",
+          "https://zed.dev/docs/key-bindings",
+        ],
+      },
+      {
+        id: "models",
+        name: "Choice of AI models",
+        values: ["verified", "verified", "verified"],
+        note: "VS Code and Zed let you switch models. For suggestions in VS Code (OSS), the free Twinny extension supports Mistral, DeepSeek and OpenRouter. Providers may charge for use.",
+        sources: [
+          "https://code.visualstudio.com/docs/agent-customization/language-models",
+          "https://docs.twinny.dev/providers/hosted-apis/",
+          "https://zed.dev/docs/ai/llm-providers",
         ],
       },
       {
@@ -260,14 +195,91 @@ export const vsCode: GuideData = {
         ],
       },
       {
-        id: "models",
-        name: "Choice of AI models",
-        values: ["verified", "verified", "verified"],
-        note: "VS Code and Zed let you switch models. For suggestions in VS Code (OSS), the free Twinny extension supports Mistral, DeepSeek and OpenRouter. Providers may charge for use.",
+        id: "merge",
+        name: "Resolving merge conflicts",
+        values: ["verified", "unknown", "partial"],
+        note: "VS Code shows the two versions above the result. Zed marks the conflict in the file and lets you take either side or both.",
         sources: [
-          "https://code.visualstudio.com/docs/agent-customization/language-models",
-          "https://docs.twinny.dev/providers/hosted-apis/",
-          "https://zed.dev/docs/ai/llm-providers",
+          "https://code.visualstudio.com/docs/sourcecontrol/merge-conflicts",
+          "",
+          "https://zed.dev/docs/git",
+        ],
+      },
+      {
+        id: "notebooks",
+        name: "Notebooks",
+        values: ["verified", "unknown", "partial"],
+        note: "VS Code opens Jupyter notebooks with a free extension. Open VSX lists Jupyter, but we couldn’t verify that it works in VS Code (OSS). Zed can run cells in an ordinary file but lacks a full notebook editor.",
+        sources: [
+          "https://code.visualstudio.com/docs/datascience/jupyter-notebooks",
+          "https://open-vsx.org/extension/ms-toolsai/jupyter",
+          "https://zed.dev/docs/repl",
+        ],
+      },
+      {
+        id: "web-requests",
+        name: "Send web requests from a file",
+        values: ["verified", "unknown", "partial"],
+        note: "VS Code has the free httpYac extension. Open VSX lists it too, but we couldn’t verify it in VS Code (OSS). Zed’s Kulala HTTP extension needs a separate tool.",
+        sources: [
+          "https://marketplace.visualstudio.com/items?itemName=anweber.vscode-httpyac",
+          "https://open-vsx.org/extension/anweber/vscode-httpyac",
+          "https://github.com/HusuSama/zed-kulala-http",
+        ],
+      },
+      {
+        id: "containers",
+        name: "Dev containers",
+        values: ["verified", "partial", "partial"],
+        note: "VS Code can open a project inside its own container. Zed can too, but the feature is still in development, and you restart the container yourself after changing its settings. Microsoft’s extension for this isn’t in VS Code (OSS)’s catalog, so you’d set up the container first and run the editor inside it.",
+        sources: [
+          "https://code.visualstudio.com/docs/devcontainers/containers",
+          "https://github.com/coder/devcontainer-features",
+          "https://zed.dev/docs/dev-containers",
+        ],
+      },
+      {
+        id: "ports",
+        name: "Port forwarding",
+        values: ["verified", "verified", "verified"],
+        note: "You can open a site running on another machine from VS Code, VS Code (OSS) or Zed. In Zed you list the ports in your settings before you connect.",
+        sources: [
+          "https://code.visualstudio.com/docs/debugtest/port-forwarding",
+          "https://coder.com/docs/code-server/guide",
+          "https://zed.dev/docs/remote-development",
+        ],
+      },
+      {
+        id: "remote",
+        name: "Remote development",
+        values: ["verified", "verified", "verified"],
+        note: "Zed opens projects on another machine from the desktop app. VS Code (OSS) runs on that machine and you connect with a browser.",
+        sources: [
+          "https://code.visualstudio.com/docs/remote/ssh",
+          "https://github.com/coder/code-server",
+          "https://zed.dev/docs/remote-development",
+        ],
+      },
+      {
+        id: "collab",
+        name: "Live collaboration",
+        values: ["unknown", "partial", "verified"],
+        note: "Zed has live collaboration built in. We couldn’t verify it in VS Code. Coder’s guide for VS Code (OSS) explains how to configure code-server for CodeTogether. Free sessions last up to an hour.",
+        sources: [
+          "",
+          "https://coder.com/docs/code-server/collaboration",
+          "https://zed.dev/docs/collaboration/overview",
+        ],
+      },
+      {
+        id: "vim",
+        name: "Vim mode",
+        values: ["verified", "unknown", "verified"],
+        note: "Zed has Vim mode built in. VS Code has a free extension. Open VSX lists Vim, but we couldn’t verify it in VS Code (OSS).",
+        sources: [
+          "https://marketplace.visualstudio.com/items?itemName=vscodevim.vim",
+          "https://open-vsx.org/extension/vscodevim/vim",
+          "https://zed.dev/docs/vim",
         ],
       },
       {
@@ -293,36 +305,25 @@ export const vsCode: GuideData = {
         ],
       },
       {
-        id: "remote",
-        name: "Remote development",
-        values: ["verified", "verified", "verified"],
-        note: "Zed opens projects on another machine from the desktop app. VS Code (OSS) runs on that machine and you connect with a browser.",
+        id: "browser",
+        name: "Works in a browser",
+        values: ["verified", "verified", "missing"],
+        note: "You can host code-server yourself to use VS Code (OSS) in a browser. VS Code can too, once you set up a tunnel to a computer that stays on. Zed is a desktop app only.",
         sources: [
-          "https://code.visualstudio.com/docs/remote/ssh",
+          "https://code.visualstudio.com/docs/remote/tunnels",
           "https://github.com/coder/code-server",
-          "https://zed.dev/docs/remote-development",
+          "https://zed.dev/docs/installation",
         ],
       },
       {
-        id: "ports",
-        name: "Port forwarding",
-        values: ["verified", "verified", "verified"],
-        note: "You can open a site running on another machine from VS Code, VS Code (OSS) or Zed. In Zed you list the ports in your settings before you connect.",
+        id: "open-source",
+        name: "Fully open source",
+        values: ["partial", "verified", "verified"],
+        note: "VS Code’s core is open source. The app you download from Microsoft adds proprietary parts.",
         sources: [
-          "https://code.visualstudio.com/docs/debugtest/port-forwarding",
-          "https://coder.com/docs/code-server/guide",
-          "https://zed.dev/docs/remote-development",
-        ],
-      },
-      {
-        id: "vim",
-        name: "Vim mode",
-        values: ["verified", "unknown", "verified"],
-        note: "Zed has Vim mode built in. VS Code has a free extension. Open VSX lists Vim, but we couldn’t verify it in VS Code (OSS).",
-        sources: [
-          "https://marketplace.visualstudio.com/items?itemName=vscodevim.vim",
-          "https://open-vsx.org/extension/vscodevim/vim",
-          "https://zed.dev/docs/vim",
+          "https://github.com/microsoft/vscode",
+          "https://github.com/coder/code-server",
+          "https://github.com/zed-industries/zed",
         ],
       },
     ],
@@ -397,10 +398,11 @@ export const vsCode: GuideData = {
       ],
     },
   ],
+  trial: vsCodeTrial,
   questions: [
     [
       "Isn’t VS Code already open source?",
-      "Mostly. The core is, but the app you download from Microsoft adds proprietary parts on top. VS Code (OSS) is built from the open core. The Store edition uses code-server and opens inside Agent-Native. If you’d rather have a desktop app, look at VSCodium, a separate build of the same open core.",
+      "Mostly. The core is, but the app you download from Microsoft adds proprietary parts on top. VS Code (OSS) is built from the open core. The version in Apps & Mods uses code-server and opens inside Agent-Native. If you’d rather have a desktop app, look at VSCodium, a separate build of the same open core.",
       "VSCodium",
       "https://vscodium.com/",
     ],
@@ -430,7 +432,7 @@ export const vsCode: GuideData = {
     ],
   ],
   takeaway:
-    "If VS Code has started to feel slow or crowded, **look at Zed first**. Its users praise its speed and its Vim mode, and it still has the big features. If you like VS Code and want one you can open up and change, **go with VS Code (OSS)**.\n\nLeave VS Code installed for the first few weeks. Some people who’ve tried Zed still **go back to VS Code for its extensions**.\n\nStay put if you rely on Pylance or Microsoft’s remote tools. If you rely on Jupyter notebooks, keep VS Code installed.",
+    "If VS Code has started to feel slow or crowded, **look at Zed first**. Its users praise its speed and its Vim mode, and it still has the big features. If you like VS Code and want one you can open up and change, **go with VS Code (OSS)**. In our tests with very large files, it took about 1.8 to 4.3 times as long as VS Code.\n\nLeave VS Code installed for the first few weeks. Some people who’ve tried Zed still **go back to VS Code for its extensions**.\n\nStay put if you rely on Pylance or Microsoft’s remote tools. If you rely on Jupyter notebooks, keep VS Code installed.",
   method:
-    "For VS Code (OSS), we compared the Store edition, which runs code-server 4.150.0. We withdrew the Features and Overall grades for VS Code (OSS) because we couldn’t verify enough features in the version Get installs. Features marked unknown may still work.\n\nFeatures come from each project’s documentation, source code and extension pages. All three are checked against the same 28 features, including ones people ask for in their comments. An editor gets a full point for each one it has and half a point for partial support.\n\nWe took the pictures of VS Code and Zed. The VS Code (OSS) picture comes from the Store’s Vertical Tabs mod listing. For VS Code (OSS), we checked extension listings in Open VSX.\n\nDevelopment tracks months with a dated public release from December 2025 through November 2026. The charts show changes to the code, which aren’t graded.\n\nUser feedback comes from people describing their own use in public posts and comments. Positive ones count in full and mixed ones as half. An editor needs at least 40 reports in total to get a grade.\n\nClaude drafted this guide, GPT edited it, and Gemini and Muse helped sort the user reports. Their makers, Anthropic, OpenAI, Google and Meta, all make coding agents that compete with GitHub Copilot, one of the coding agents in VS Code.",
+    "For VS Code (OSS), we compared the Agent-Native version, which runs code-server 4.150.0. We withdrew the Features and Overall grades for VS Code (OSS) because we couldn’t verify enough features in the version Get installs. Features marked unknown may still work.\n\nFeatures come from each project’s documentation, source code and extension pages. All three are checked against the same 28 features, including ones people ask for in their comments. An editor gets a full point for each one it has and half a point for partial support.\n\nWe took the pictures of VS Code and Zed. The VS Code (OSS) picture comes from the listing of the Vertical Tabs mod. For VS Code (OSS), we checked extension listings in Open VSX.\n\nDevelopment tracks months with a dated public release from December 2025 through November 2026. The charts show changes to the code, which aren’t graded.\n\nUser feedback comes from people describing their own use in public posts and comments. Positive ones count in full and mixed ones as half. An editor needs at least 40 reports in total to get a grade.\n\nClaude drafted this guide, GPT edited it, and Gemini and Muse helped sort the user reports. Their makers, Anthropic, OpenAI, Google and Meta, all make coding agents that compete with GitHub Copilot, one of the coding agents in VS Code.",
 };

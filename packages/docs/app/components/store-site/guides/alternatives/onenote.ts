@@ -5,7 +5,7 @@ export const onenoteAlternatives: AlternativesGuide = {
   slug: "onenote",
   lead: "OneNote keeps typed notes and pen marks side by side. When you move a notebook to **NoteCraft** or **AFFiNE**, will the underlines still sit beneath the right words?",
   overview:
-    "**NoteCraft’s desktop app feels closest to OneNote.** It turns notebooks into folders of files, but pen marks can shift. Keep the originals. AFFiNE suits a fresh start if you want to switch between writing on a page and sketching on a whiteboard.",
+    "**NoteCraft’s own desktop app feels closest to OneNote.** It turns notebooks into folders of files, but pen marks can shift. Keep the originals. AFFiNE suits a fresh start if you want to switch between writing on a page and sketching on a whiteboard.",
   original: {
     intro:
       "Microsoft OneNote organizes notes into notebooks, sections and pages. The web app is free with a Microsoft account.",
@@ -13,7 +13,7 @@ export const onenoteAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/onenote/official-onenote.webp",
         alt: "OneNote for Mac with handwritten notes around a hummingbird diagram",
-        caption: "OneNote, handwriting over a diagram. Picture by Microsoft.",
+        caption: "OneNote, handwriting over a diagram.",
         source:
           "https://support.microsoft.com/en-us/onenote/media/on16-onenote2016-mac-screenshot.png",
       },
@@ -95,7 +95,7 @@ export const onenoteAlternatives: AlternativesGuide = {
   apps: {
     notecraft: {
       intro:
-        "NoteCraft’s desktop app puts a familiar OneNote layout over ordinary folders on your computer.",
+        "NoteCraft’s own desktop app puts a familiar OneNote layout over ordinary folders on your computer.",
       slides: [
         {
           src: "/store-preview/guides/onenote/page-notecraft.webp",
@@ -120,11 +120,11 @@ export const onenoteAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "On a Mac, NoteCraft opens with a ribbon, colored sections and a page you can click anywhere to type. **The Store edition runs in a browser and keeps edits only while the tab is open.**",
+          "On a Mac, NoteCraft opens with a ribbon, colored sections and a page you can click anywhere to type. **The Agent-Native version runs in a browser and keeps edits only while the tab is open.**",
         good: [
           "**You can bring in old notebooks.** On a Mac, NoteCraft’s import tool converted all five OneNote notebooks we tried. The tool reported missing pictures or files in two notebooks, so check the pages you rely on.",
-          "**You can read your notes without NoteCraft.** The desktop app saves each page in a folder with its text and pictures.",
-          "**You choose where to keep each notebook.** In the desktop app, you can keep the folder on one computer or sync it through Dropbox or iCloud. You don’t need a NoteCraft account.",
+          "**You can read your notes without NoteCraft.** NoteCraft’s own desktop app saves each page in a folder with its text and pictures.",
+          "**You choose where to keep each notebook.** In NoteCraft’s own desktop app, you can keep the folder on one computer or sync it through Dropbox or iCloud. You don’t need a NoteCraft account.",
         ],
         bad: [
           "**Handwriting can land in the wrong place.** In the notebook we opened in the Mac app, underlines and highlights sat about two lines above their words on both pages we checked.",
@@ -160,7 +160,7 @@ export const onenoteAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Does everything come across from OneNote to NoteCraft?",
-            a: "No. The desktop app skips password-protected sections and page dates. Tags can disappear in sections with pictures, files or handwriting. Read the import messages and compare the pages you need with the originals.",
+            a: "No. NoteCraft’s own desktop app skips password-protected sections and page dates. Tags can disappear in sections with pictures, files or handwriting. Read the import messages and compare the pages you need with the originals.",
             sources: [
               [
                 "NoteCraft’s documentation",
@@ -184,7 +184,7 @@ export const onenoteAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I share a NoteCraft notebook with someone?",
-            a: "Yes, if you take turns. Put the notebook in a shared folder and either of you can open it. NoteCraft can’t merge changes when you both edit the same page.",
+            a: "Yes, in NoteCraft’s own desktop app, if you take turns. Put the notebook in a shared folder and either of you can open it. NoteCraft can’t merge changes when you both edit the same page.",
             sources: [
               [
                 "NoteCraft’s documentation",

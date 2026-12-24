@@ -3,9 +3,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const manusAlternatives: AlternativesGuide = {
   slug: "manus",
-  lead: "Manus says it can keep working on a research job in the cloud while your laptop is closed. **OpenClaw** runs on a computer you choose, so you decide which machine stays on.",
+  lead: "Manus says it can keep working on a research job in the cloud while your laptop is closed. **Hermes Agent** and **OpenClaw** run on a computer you choose, so you decide which machine stays on.",
   overview:
-    "**Manus shows how to edit slides** before downloading a presentation. **OpenClaw’s guide explains how to schedule recurring work** on a computer you manage. The Agent-Native Store edition leaves out schedules and chat apps.",
+    "**Manus shows how to edit slides** before downloading a presentation. **Hermes Agent’s guide covers schedules, chat apps and skills** in the version you install yourself, and **OpenClaw’s guide explains how to schedule recurring work** on a computer you manage. The published version of Hermes Agent already includes schedules and chat apps. The Agent-Native version of OpenClaw leaves out schedules and chat apps.",
   original: {
     intro:
       "Manus is a hosted assistant. Its guide shows it planning a job and working through it on a cloud computer.",
@@ -80,6 +80,76 @@ export const manusAlternatives: AlternativesGuide = {
     },
   },
   apps: {
+    "hermes-agent": {
+      intro:
+        "Hermes Agent is an open-source assistant you run yourself. Its makers say it can run a model on your own computer, with no account and no paid key to arrange first.",
+      slides: [
+        {
+          src: "/store-preview/guides/manus/hermes-agent-suppliers.webp",
+          alt: "Hermes Agent with a request to compare three bakery suppliers on the left and the finished summary with a table on the right",
+          caption:
+            "Hermes Agent read three suppliers’ quotes and wrote this summary. The suppliers are made up, and a file in the folder described the summary we wanted.",
+          width: 1920,
+          height: 959,
+        },
+      ],
+      review: {
+        intro:
+          "Hermes Agent’s guide shows how to connect it to chat apps and put work on a schedule. It can also use a managed copy of your real browser profile, logins included, if you opt in. On the computer where it runs, it can run commands and edit files.",
+        good: [
+          "**You can run a model on your own computer.** Its makers say Hermes Agent can run open models entirely on your machine, with no account to open and no key to pay for. You can also switch to a hosted provider whenever you want.",
+          "**You can ask from chat apps, on a schedule.** Its makers say you can chat with Hermes Agent from Telegram, Discord, Slack, WhatsApp, Signal or email, and schedule tasks to run automatically and deliver results back to those chats.",
+          "**You can hand a big job to helpers.** Its makers say Hermes Agent can start separate helper agents for parallel work, each working on its own, and bring back one summary.",
+        ],
+        bad: [
+          "**There is no visual slide editor like Manus’s.** Its makers’ slides skill produces a PowerPoint file on disk for you to deliver, rather than editing slides on screen in the app. You finish the deck in PowerPoint.",
+          "**Paid models charge by use.** Its makers say you need at least one provider configured. The app offered us a free model during setup in December 2026. A paid one charges for each job, including scheduled runs and helper agents, so a long job can cost a lot. A model on your own computer costs nothing after the download.",
+          "**A sleeping laptop stops it.** Its makers say it runs anywhere, not just your laptop, and can run on a small server. Put it on a machine that stays on if work must carry on while your laptop is closed.",
+        ],
+        questions: [
+          {
+            q: "Can you bring an OpenClaw setup to Hermes Agent?",
+            a: "Yes, if you already use OpenClaw. Its makers say Hermes Agent can import an OpenClaw setup with a preview first, covering instructions, rules, connections to outside tools, skills and memories. Keys and bot tokens only come over if you choose that option.",
+            sources: [
+              [
+                "Hermes Agent on importing other agents",
+                "https://github.com/NousResearch/hermes-agent/blob/ce69b19d5a112c46094d329e214268646cb4cf3d/apps/docs/content/en/user-guide/import-from-other-agents.md",
+              ],
+            ],
+          },
+          {
+            q: "Does Hermes Agent cost money?",
+            a: "The app is open source and free. During setup in December 2026 it offered us a free model without an account. Other hosted models usually cost money by use, or you can run a model on your own computer for nothing after the download. Long jobs, scheduled runs and helper agents all use the model too, so start with a small job and a cheap or local model, and check the provider’s bill. Its makers also offer one subscription that bundles several providers, but it is optional and you can bring your own keys instead.",
+            sources: [
+              [
+                "Hermes Agent on models and providers",
+                "https://github.com/NousResearch/hermes-agent/blob/ce69b19d5a112c46094d329e214268646cb4cf3d/README.md",
+              ],
+            ],
+          },
+          {
+            q: "Can it use sites you are signed in to?",
+            a: "Yes, if you opt in. Its makers say it can use a managed copy of your everyday browser profile, logins included, or attach to your own running browser. By default it launches its own separate Chromium instead.",
+            sources: [
+              [
+                "Hermes Agent on browser automation",
+                "https://github.com/NousResearch/hermes-agent/blob/ce69b19d5a112c46094d329e214268646cb4cf3d/apps/docs/content/en/user-guide/features/browser.md",
+              ],
+            ],
+          },
+          {
+            q: "Will work carry on while your laptop is closed?",
+            a: "Not on that laptop. Its makers say it runs on a laptop or a server, and you can pick the conversation up from your phone. For work to carry on, run it on a computer or server that stays on.",
+            sources: [
+              [
+                "Hermes Agent on where it runs",
+                "https://github.com/NousResearch/hermes-agent/blob/ce69b19d5a112c46094d329e214268646cb4cf3d/README.md",
+              ],
+            ],
+          },
+        ],
+      },
+    },
     openclaw: {
       intro:
         "OpenClaw is an open-source assistant you run yourself. Its documentation lists WhatsApp among the chat apps supported by the full version.",
@@ -171,4 +241,13 @@ export const manusAlternatives: AlternativesGuide = {
       },
     },
   },
+  outside: [
+    {
+      id: "hermes-agent",
+      name: "Hermes Agent",
+      icon: "hermes-agent.png",
+      href: "https://hermesagent.com/",
+      action: "Visit Hermes Agent",
+    },
+  ],
 };

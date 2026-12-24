@@ -5,7 +5,7 @@ export const excelAlternatives: AlternativesGuide = {
   slug: "excel",
   lead: "Excel is the spreadsheet everyone knows, and for most people the desktop app means another subscription. We compared it with **GridCraft**, **LibreOffice Calc**, **GenOffice Sheets** and **Univer Sheets** to find out which free one could take over the workbook you open every week.",
   overview:
-    "**LibreOffice Calc is the best free alternative.** It covers the most Excel features on our list. GridCraft looks and works the most like Excel. GenOffice Sheets puts an AI agent beside your spreadsheet. Univer Sheets is for developers building a spreadsheet into an app.",
+    "**LibreOffice Calc covers the most Excel features on our list.** GridCraft looks and works the most like Excel. GenOffice Sheets puts an AI agent beside your spreadsheet. Univer Sheets is for developers building a spreadsheet into an app.",
   original: {
     intro:
       "The original, from Microsoft: **the spreadsheet every other one gets measured against**, and still the only one here with everything on our list.",
@@ -69,105 +69,6 @@ export const excelAlternatives: AlternativesGuide = {
     },
   },
   apps: {
-    gridcraft: {
-      intro:
-        "A free, open-source spreadsheet that looks **so much like Excel you may check the title bar**.",
-      slides: [],
-      review: {
-        intro:
-          "**GridCraft puts the ribbon above the formula bar and the sheet tabs at the bottom**, just like Excel. Our Store installs the web version, which runs on your computer. We timed the separate Mac app.",
-        good: [
-          "**It goes well past the basics.** Our PivotTable in GridCraft’s Mac app matched Excel’s totals. GridCraft’s documentation also lists Flash Fill and Forecast Sheet.",
-          "**You can add what’s missing.** Pick a ready-made mod, or describe a change and have an agent build it.",
-        ],
-        bad: [
-          "**Check the saved workbook in Excel.** One person saw a repair prompt for a workbook with pictures. Check your pictures and PivotTable fields.",
-          "**Some reported bugs can cost you work.** Deleting rows while a filter is on also deletes the hidden ones, so clear the filter first. One person lost work when GridCraft closed without asking to save.",
-          "**Saving can be awkward.** In GridCraft’s own Mac app, Save As can leave out XLSX or close the app.",
-          "**There are no Excel macros, Power Query or live co-editing.** If your team works in one file together, this isn’t the app for it.",
-        ],
-        quotes: [
-          {
-            kind: "good",
-            text: "I used gridcraft and it worked incredibly well for my needs.",
-            source: "Hacker News, 2026",
-            url: "https://news.ycombinator.com/item?id=50662657",
-          },
-          {
-            kind: "bad",
-            text: "i can't save the file, i've tried save as then save it to my Desktop and still doesn't work at all",
-            source: "GitHub, 2026, about a CSV file",
-            url: "https://github.com/storytold/gridcraft/issues/5331",
-          },
-          {
-            kind: "bad",
-            text: "… I have almost 2000 fonts on my system but GridCraft can't list them. I see only a few default fonts in font picker.",
-            source: "GitHub, 2026",
-            url: "https://github.com/storytold/gridcraft/issues/5077",
-          },
-          {
-            kind: "bad",
-            text: "I always use spreadsheets in Italian and unfortunately I don't like it here as my knowledge of formulas in English is 0 …",
-            source: "GitHub, 2026",
-            url: "https://github.com/storytold/gridcraft/issues/4927",
-          },
-        ],
-        questions: [
-          {
-            q: "Will my own fonts show up in GridCraft?",
-            a: "Maybe not yet. People on Windows and Linux say the font list shows only a short set of common fonts, however many they’ve installed. If your workbook uses a company font, try a copy first.",
-            sources: [
-              [
-                "The Windows report",
-                "https://github.com/storytold/gridcraft/issues/3725",
-              ],
-              [
-                "The Linux report",
-                "https://github.com/storytold/gridcraft/issues/5077",
-              ],
-              [
-                "GridCraft’s known problems",
-                "https://github.com/storytold/gridcraft/issues/4903",
-              ],
-            ],
-          },
-          {
-            q: "Will GridCraft keep the macros in my file?",
-            a: "GridCraft’s command-line tool kept the macros in the files we edited. That result doesn’t tell us what the web version in our Store or the desktop app will save. **Keep the original workbook.**",
-            sources: [
-              [
-                "GridCraft’s file format notes",
-                "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/file-format-parity.md",
-              ],
-            ],
-          },
-          {
-            q: "Which Excel features don’t survive a save in GridCraft?",
-            a: "Its documentation says slicers and timelines are dropped when it saves, along with some color scales, icon sets and data bar settings. Power Pivot data is kept in some files, but you can’t edit or refresh it. Charts can lose some settings too. If a workbook relies on any of those, work on a copy.",
-            sources: [
-              [
-                "GridCraft’s list of gaps",
-                "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/gaps.md",
-              ],
-              [
-                "Its file format notes",
-                "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/file-format-parity.md",
-              ],
-            ],
-          },
-          {
-            q: "Can GridCraft open old XLS files and files with a password?",
-            a: "Yes to both, according to its documentation, with limits. An old XLS file opens without its charts, pictures and comments, and saves as XLSX. A password-protected XLSX file opens once you enter the password, but the saved copy won’t have one.",
-            sources: [
-              [
-                "GridCraft’s file format notes",
-                "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/file-format-parity.md",
-              ],
-            ],
-          },
-        ],
-      },
-    },
     libreoffice: {
       intro:
         "The spreadsheet in LibreOffice, a free office suite, and **the only free app here that tries to run Excel macros**.",
@@ -188,7 +89,7 @@ export const excelAlternatives: AlternativesGuide = {
           "**It’s less eager to make dates.** When a script entered the part number 1-2 in Calc, it stayed as text. Excel for Mac and GenOffice Sheets treated it as a date.",
         ],
         bad: [
-          "**Sending files back to Excel is the risk.** Excel asked to repair six of the 18 workbooks a script saved in Calc, so open your copy there before you send it.",
+          "**Check the copy in Excel.** We saved workbooks in Calc with a script. Of 20 copies, seven kept our edit and looked right in both apps.",
           "**Large sheets can slow it down.** One person found Calc slow with many rows and prone to crashes.",
           "**Some newer charts don’t work.** A Pareto chart stayed blank in our test, and a funnel chart came out slanted.",
         ],
@@ -254,6 +155,105 @@ export const excelAlternatives: AlternativesGuide = {
         ],
       },
     },
+    gridcraft: {
+      intro:
+        "A free, open-source spreadsheet that looks **so much like Excel you may check the title bar**.",
+      slides: [],
+      review: {
+        intro:
+          "**GridCraft puts the ribbon above the formula bar and the sheet tabs at the bottom**, just like Excel. Agent-Native installs the web version, which runs on your computer. We timed the separate Mac app.",
+        good: [
+          "**It goes well past the basics.** Our PivotTable in GridCraft’s Mac app matched Excel’s totals. GridCraft’s documentation also lists Flash Fill and Forecast Sheet.",
+          "**You can add what’s missing.** Pick a ready-made mod, or describe a change and have an agent build it.",
+        ],
+        bad: [
+          "**Check the saved workbook in Excel.** We saved workbooks in GridCraft’s web version. Of 20 copies, six kept our edit and looked right in both GridCraft and Excel. One person saw a repair prompt for a workbook with pictures. Check your pictures and PivotTable fields.",
+          "**Some reported bugs can cost you work.** Deleting rows while a filter is on also deletes the hidden ones, so clear the filter first. One person lost work when GridCraft closed without asking to save.",
+          "**Saving can be awkward.** In GridCraft’s own Mac app, Save As can leave out XLSX or close the app.",
+          "**There are no Excel macros, Power Query or live co-editing.** If your team works in one file together, this isn’t the app for it.",
+        ],
+        quotes: [
+          {
+            kind: "good",
+            text: "I used gridcraft and it worked incredibly well for my needs.",
+            source: "Hacker News, 2026",
+            url: "https://news.ycombinator.com/item?id=50662657",
+          },
+          {
+            kind: "bad",
+            text: "i can't save the file, i've tried save as then save it to my Desktop and still doesn't work at all",
+            source: "GitHub, 2026, about a CSV file",
+            url: "https://github.com/storytold/gridcraft/issues/5331",
+          },
+          {
+            kind: "bad",
+            text: "… I have almost 2000 fonts on my system but GridCraft can't list them. I see only a few default fonts in font picker.",
+            source: "GitHub, 2026",
+            url: "https://github.com/storytold/gridcraft/issues/5077",
+          },
+          {
+            kind: "bad",
+            text: "I always use spreadsheets in Italian and unfortunately I don't like it here as my knowledge of formulas in English is 0 …",
+            source: "GitHub, 2026",
+            url: "https://github.com/storytold/gridcraft/issues/4927",
+          },
+        ],
+        questions: [
+          {
+            q: "Will my own fonts show up in GridCraft?",
+            a: "Maybe not yet. People on Windows and Linux say the font list shows only a short set of common fonts, however many they’ve installed. If your workbook uses a company font, try a copy first.",
+            sources: [
+              [
+                "The Windows report",
+                "https://github.com/storytold/gridcraft/issues/3725",
+              ],
+              [
+                "The Linux report",
+                "https://github.com/storytold/gridcraft/issues/5077",
+              ],
+              [
+                "GridCraft’s known problems",
+                "https://github.com/storytold/gridcraft/issues/4903",
+              ],
+            ],
+          },
+          {
+            q: "Will GridCraft keep the macros in my file?",
+            a: "GridCraft’s command-line tool kept the macros in the files we edited. That result doesn’t tell us what the web version in Apps & Mods or the desktop app will save. **Keep the original workbook.**",
+            sources: [
+              [
+                "GridCraft’s file format notes",
+                "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/file-format-parity.md",
+              ],
+            ],
+          },
+          {
+            q: "Which Excel features don’t survive a save in GridCraft?",
+            a: "Its documentation says slicers and timelines are dropped when it saves, along with some color scales, icon sets and data bar settings. Power Pivot data is kept in some files, but you can’t edit or refresh it. Charts can lose some settings too. If a workbook relies on any of those, work on a copy.",
+            sources: [
+              [
+                "GridCraft’s list of gaps",
+                "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/gaps.md",
+              ],
+              [
+                "Its file format notes",
+                "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/file-format-parity.md",
+              ],
+            ],
+          },
+          {
+            q: "Can GridCraft open old XLS files and files with a password?",
+            a: "Yes to both, according to its documentation, with limits. An old XLS file opens without its charts, pictures and comments, and saves as XLSX. A password-protected XLSX file opens once you enter the password, but the saved copy won’t have one.",
+            sources: [
+              [
+                "GridCraft’s file format notes",
+                "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/file-format-parity.md",
+              ],
+            ],
+          },
+        ],
+      },
+    },
     genoffice: {
       intro:
         "The spreadsheet in GenOffice, a free office suite from Genspark with **an AI agent beside every document**.",
@@ -275,11 +275,11 @@ export const excelAlternatives: AlternativesGuide = {
         intro:
           "The ribbon in GenOffice Sheets is close to Excel’s, so **you won’t hunt for much**, and an AI agent sits beside the sheet. It’s only months old, so keep a backup.",
         good: [
-          "**Most copies looked right back in Excel.** Of the 18 workbooks we saved with GenOffice’s command-line tool, 17 looked right in Excel. We haven’t tested saving from the app’s window.",
           "**Its command-line tool kept the macros** in the files we saved. GenOffice Sheets can’t run them.",
           "**It’s careful with codes in a CSV file.** 1-2 stayed as it was, and 00123 kept its zeros. Typing them is different: 1-2 becomes a date and 00123 loses its zeros.",
         ],
         bad: [
+          "**Check the copy in Excel.** We saved workbooks with GenOffice’s command-line tool. Of 20 copies, eight kept our edit and looked right in both apps. Most saved copies looked right back in Excel, but only 9 of the 20 workbooks looked right in GenOffice Sheets itself. We haven’t tested saving from the app’s window.",
           "**A designed workbook can be hard to read on screen.** In some templates, black areas hid the text in GenOffice Sheets. The colors stayed in the copies we saved with its command-line tool.",
           "**It can’t run macros, refresh Power Query or let several people edit at once.** In December 2026 its team said live editing together wasn’t on the roadmap.",
         ],
@@ -341,7 +341,7 @@ export const excelAlternatives: AlternativesGuide = {
       slides: [],
       review: {
         intro:
-          "Univer Sheets is **mostly a building block for developers**, who can fit its code into their own product. The version in our Store runs as an app of its own.",
+          "Univer Sheets is **mostly a building block for developers**, who can fit its code into their own product. The Agent-Native version runs as an app of its own.",
         good: [
           "**You can shape it around your own product.** Write a plugin, add a mod or change the source.",
           "**Everyday tools are built in.** Univer lists formulas, sorting and filtering in the free edition. A free mod adds a one-time summary by group.",
@@ -361,8 +361,8 @@ export const excelAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can you use Univer Sheets without writing code?",
-            a: "Yes. The version in our Store opens as an ordinary app and saves each edit on your Mac. It suits sheets you start from scratch.",
-            sources: [["Univer Sheets in our Store", "/apps/store/univer/"]],
+            a: "Yes. The Agent-Native version opens as an ordinary app and saves each edit on your Mac. It suits sheets you start from scratch.",
+            sources: [["Univer Sheets in Apps & Mods", "/apps/store/univer/"]],
           },
           {
             q: "What does the paid version of Univer add?",
@@ -383,13 +383,16 @@ export const excelAlternatives: AlternativesGuide = {
         "How we saved it",
       ],
       rows: [
-        { app: "GenOffice Sheets", cells: [17, 17, 8, "Command-line tool"] },
-        { app: "LibreOffice Calc", cells: [12, 9, 7, "Script"] },
+        { app: "LibreOffice Calc", cells: [14, 9, 7, "Script"] },
+        { app: "GridCraft", cells: [20, 11, 6, "Web version"] },
+        {
+          app: "GenOffice Sheets",
+          cells: [19, 19, 8, "Command-line tool"],
+        },
       ],
-      caption:
-        "We left out two Excel workbooks, leaving 18 of the 20 needed for a grade.",
+      caption: "We finished 20 workbooks in each app.",
     },
-    body: "Of the 18 workbooks saved with **GenOffice Sheets’ command-line tool**, 17 opened in Excel with our edit and looked right there. Eight looked right in GenOffice Sheets too. We haven’t tested saving from its window.\n\nOf the 18 saved by a script in **LibreOffice Calc**, 12 opened in Excel with our edit. Nine looked right in Excel and seven looked right in both apps. In one sheet, Calc turned a count of units into dollars.\n\nUniver lists Excel import and export as paid features.",
+    body: "We changed one cell in each workbook and opened the saved copy in Excel. **Check a copy of your own workbook before you send it.** We used GridCraft’s web version, a script in LibreOffice Calc and GenOffice Sheets’ command-line tool. We haven’t tested saving from GenOffice Sheets’ window.\n\nUniver lists Excel import and export as paid features.",
     evidence: {
       label: "What Univer’s paid version adds",
       href: "https://univer.ai/pricing/",

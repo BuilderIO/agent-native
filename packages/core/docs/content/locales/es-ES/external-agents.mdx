@@ -1,12 +1,12 @@
 ---
 title: "Agentes externos: Claude, ChatGPT, Codex, Cursor, Cowork, Grok"
-description: "Conecte Claude, ChatGPT, Codex, Cursor, Claude Cowork, Grok o cualquier host compatible con MCP a una aplicación nativa del agente alojada y luego envíe los artefactos de ida y vuelta al UI en ejecución con aplicaciones MCP y enlaces profundos."
-search: "Claude Anthropic ChatGPT OpenAI Claude Código Codex Cursor Claude Cowork Grok xAI MCP Aplicaciones agente nativo conectar herramientas de agente local agentes externos"
+description: "Conecte Claude, ChatGPT, Codex, Cursor, Claude Cowork, Grok o cualquier host compatible con MCP a una aplicación Agent-Native alojada y luego envíe los artefactos de ida y vuelta al UI en ejecución con aplicaciones MCP y enlaces profundos."
+search: "Claude Anthropic ChatGPT OpenAI Claude Code Codex Cursor Claude Cowork Grok xAI MCP Aplicaciones agent-native conectar herramientas de agente local agentes externos"
 ---
 
 # Agentes externos
 
-**Esta página: conecte un agente externo o un host MCP a su aplicación.** Utilícela cuando Claude, ChatGPT, Codex, Cursor, Claude Cowork u otro host compatible con MCP deba impulsar una aplicación nativa del agente alojado y enviar el resultado de ida y vuelta al UI en ejecución.
+**Esta página: conecte un agente externo o un host MCP a su aplicación.** Utilícela cuando Claude, ChatGPT, Codex, Cursor, Claude Cowork u otro host compatible con MCP deba impulsar una aplicación Agent-Native alojada y enviar el resultado de ida y vuelta al UI en ejecución.
 
 | Si quieres…                                                                                        | Leer                               |
 | -------------------------------------------------------------------------------------------------- | ---------------------------------- |
@@ -15,7 +15,7 @@ search: "Claude Anthropic ChatGPT OpenAI Claude Código Codex Cursor Claude Cowo
 | Construya UI en línea que se representen en Claude/ChatGPT                                         | [MCP Apps](/docs/mcp-apps)         |
 | Referencia del servidor MCP de nivel inferior (autenticación, herramientas, montaje personalizado) | [MCP Protocol](/docs/mcp-protocol) |
 
-Cualquier host compatible con MCP puede acceder a una aplicación nativa del agente: Claude, Claude Desktop, Claude Code, aplicaciones MCP personalizadas ChatGPT, Codex, Cursor, Claude Cowork, VS Code GitHub Copilot, Goose, Postman, MCPJam y futuros clientes que implementen la estándar. Los agentes externos son excelentes para producir artefactos (un borrador, un evento, un panel), pero a menudo viven en una terminal u otra aplicación. Sin un puente, el usuario obtiene un muro de JSON y tiene que ir a buscarlo.
+Cualquier host compatible con MCP puede acceder a una aplicación Agent-Native: Claude, Claude Desktop, Claude Code, aplicaciones MCP personalizadas ChatGPT, Codex, Cursor, Claude Cowork, VS Code GitHub Copilot, Goose, Postman, MCPJam y futuros clientes que implementen la estándar. Los agentes externos son excelentes para producir artefactos (un borrador, un evento, un panel), pero a menudo viven en una terminal u otra aplicación. Sin un puente, el usuario obtiene un muro de JSON y tiene que ir a buscarlo.
 
 El puente del agente externo cierra el ciclo. Primero, conecta su propio agente a una aplicación **alojada**, ya sea pegando el MCP URL remoto de la aplicación en un host de chat como Claude o ChatGPT, o ejecutando el flujo de desarrollador CLI para agentes de codificación locales. Luego, el agente hace el trabajo sobre MCP y entrega al usuario una **Aplicación MCP** UI en línea en hosts compatibles o un único enlace **"Abrir en &lt;aplicación&gt; →"** que abre la aplicación real centrada exactamente en lo que se produjo. Reutiliza el contrato `navigate` / `application_state` existente; el UI ya drena cada 2 segundos (ver [Context Awareness](/docs/context-awareness)); no hay un segundo mecanismo de navegación.
 
@@ -85,11 +85,11 @@ La regla de identidad es la bisagra de seguridad: el enlace es solo `view` + ide
 
 ## ¿Qué ruta de agente necesitas? {#which-agent-path}
 
-- **Host externo MCP:** use esta página cuando Claude, ChatGPT, Codex, Cursor, OpenCode, GitHub Copilot/VS Code u otro host compatible con MCP llame a su aplicación nativa del agente alojado.
+- **Host externo MCP:** use esta página cuando Claude, ChatGPT, Codex, Cursor, OpenCode, GitHub Copilot/VS Code u otro host compatible con MCP llame a su aplicación Agent-Native alojada.
 - **Su propio tiempo de ejecución detrás del chat Agent-Native:** consulte [Agent Surfaces](/docs/agent-surfaces#byo-agent) y [Native Interfaz de chat](/docs/native-chat-ui#byo-agent-runtimes) cuando un agente creado con otro marco debería impulsar `<AssistantChat runtime={...}>`.
-- **Su aplicación consume herramientas MCP:** consulte [MCP Clients](/docs/mcp-clients) cuando una aplicación nativa del agente necesita llamar a herramientas expuestas por otro servidor MCP.
-- **Otra aplicación o agente a través de A2A:** use [Agent Mentions](/docs/agent-mentions) y [A2A](/docs/a2a-protocol) cuando las aplicaciones nativas del agente deban descubrirse y delegarse entre sí.
-- **Subagentes personalizados locales:** use [Recursos del Agente](/docs/agent-resources) cuando desee perfiles de agente personalizados dentro del propio espacio de trabajo nativo del agente.
+- **Su aplicación consume herramientas MCP:** consulte [MCP Clients](/docs/mcp-clients) cuando una aplicación Agent-Native necesita llamar a herramientas expuestas por otro servidor MCP.
+- **Otra aplicación o agente a través de A2A:** use [Agent Mentions](/docs/agent-mentions) y [A2A](/docs/a2a-protocol) cuando las aplicaciones Agent-Native deban descubrirse y delegarse entre sí.
+- **Subagentes personalizados locales:** use [Recursos del Agente](/docs/agent-resources) cuando desee perfiles de agente personalizados dentro del propio espacio de trabajo Agent-Native.
 
 ## Fácil configuración {#easy-setup}
 
@@ -229,7 +229,7 @@ En los hosts que admiten aplicaciones MCP, Analytics puede representar el panel 
 
 ## Configuración avanzada: agentes locales {#connect}
 
-Utilice este flujo para clientes de agentes locales en su máquina: Código Claude, Código Claude, CLI, Codex, Claude Cowork, Cursor, OpenCode y GitHub Copilot/VS Code. Cursor y otros clientes nativos de OAuth también pueden usar el flujo pegar-URL anterior cuando su UI admite MCP OAuth remoto.
+Utilice este flujo para clientes de agentes locales en su máquina: Claude Code, Claude Code CLI, Codex, Claude Cowork, Cursor, OpenCode y GitHub Copilot/VS Code. Cursor y otros clientes nativos de OAuth también pueden usar el flujo pegar-URL anterior cuando su UI admite MCP OAuth remoto.
 
 Ejecute el comando de conexión a través de npm:
 
@@ -239,22 +239,22 @@ npx @agent-native/core@latest connect https://dispatch.agent-native.com
 
 El comando pregunta qué clientes de agentes locales deben recibir la configuración MCP. Todos los clientes son preseleccionados la primera vez; después de elegir, la selección se guarda en `~/.agent-native/connect.json` para que la siguiente ejecución pueda reutilizarla con Enter, o puede editar los elementos marcados.
 
-Para el código Claude, el código Claude, CLI, el cursor, OpenCode y el copiloto/código VS GitHub, `connect` escribe una entrada remota estándar HTTP MCP sin encabezados estáticos. Reinicie el cliente y autentíquese desde su MCP UI cuando se le solicite. Para Codex y Claude Cowork, `connect` utiliza el flujo de código de dispositivo de compatibilidad: abre su navegador en la aplicación, hace clic en **Autorizar** una vez y el comando escribe una entrada de token de portador con alcance. Si elige una combinación de clientes, hace ambas cosas.
+Para Claude Code, Claude Code CLI, Cursor, OpenCode y GitHub Copilot / VS Code, `connect` escribe una entrada remota estándar HTTP MCP sin encabezados estáticos. Reinicie el cliente y autentíquese desde su MCP UI cuando se le solicite. Para Codex y Claude Cowork, `connect` utiliza el flujo de código de dispositivo de compatibilidad: abre su navegador en la aplicación, hace clic en **Autorizar** una vez y el comando escribe una entrada de token de portador con alcance. Si elige una combinación de clientes, hace ambas cosas.
 
 Mantenga el comando `connect` ejecutándose hasta que se complete la aprobación del navegador. Si el
 El proceso de espera se detiene antes de tiempo, la aprobación puede realizarse correctamente en el navegador, pero
 la configuración del cliente local no recibirá el token.
 
-Si anteriormente conectó el código Claude a través del antiguo flujo de token de portador, simplemente ejecute el mismo comando `npx @agent-native/core@latest connect ... --client claude-code` nuevamente. El CLI reemplaza los encabezados `Authorization` heredados con la entrada OAuth exclusiva para URL y le indica que se vuelva a autenticar desde `/mcp`.
+Si anteriormente conectó Claude Code a través del antiguo flujo de token de portador, simplemente ejecute el mismo comando `npx @agent-native/core@latest connect ... --client claude-code` nuevamente. El CLI reemplaza los encabezados `Authorization` heredados con la entrada OAuth exclusiva para URL y le indica que se vuelva a autenticar desde `/mcp`.
 
-| Cliente local                     | Configuración escrita por `connect`                       | Flujo de autenticación                           |
-| --------------------------------- | --------------------------------------------------------- | ------------------------------------------------ |
-| Código Claude / Código Claude CLI | `.mcp.json` o `~/.claude.json`, dependiendo de `--scope`  | Remoto estándar MCP OAuth en `/mcp` UI de Claude |
-| Cursor                            | `.cursor/mcp.json` o `~/.cursor/mcp.json`                 | Remoto estándar MCP OAuth en MCP UI del Cursor   |
-| Código abierto                    | `opencode.json` o `~/.config/opencode/opencode.json`      | MCP OAuth remoto estándar en MCP UI de OpenCode  |
-| GitHub Copiloto / Código VS       | Configuración `.vscode/mcp.json` o usuario de VS Code MCP | Remoto estándar MCP OAuth en MCP UI de VS Code   |
-| Codex                             | `$CODEX_HOME/config.toml` o `~/.codex/config.toml`        | Reserva del portador autorizado por el navegador |
-| Claude Cotrabajo                  | `~/.cowork/mcp.json` usando la forma Claude Código MCP    | Reserva del portador autorizado por el navegador |
+| Cliente local                 | Configuración escrita por `connect`                       | Flujo de autenticación                           |
+| ----------------------------- | --------------------------------------------------------- | ------------------------------------------------ |
+| Claude Code / Claude Code CLI | `.mcp.json` o `~/.claude.json`, dependiendo de `--scope`  | Remoto estándar MCP OAuth en `/mcp` UI de Claude |
+| Cursor                        | `.cursor/mcp.json` o `~/.cursor/mcp.json`                 | Remoto estándar MCP OAuth en MCP UI de Cursor    |
+| OpenCode                      | `opencode.json` o `~/.config/opencode/opencode.json`      | MCP OAuth remoto estándar en MCP UI de OpenCode  |
+| GitHub Copilot / VS Code      | Configuración `.vscode/mcp.json` o usuario de VS Code MCP | Remoto estándar MCP OAuth en MCP UI de VS Code   |
+| Codex                         | `$CODEX_HOME/config.toml` o `~/.codex/config.toml`        | Reserva del portador autorizado por el navegador |
+| Claude Cowork                 | `~/.cowork/mcp.json` usando la forma Claude Code MCP      | Reserva del portador autorizado por el navegador |
 
 Reinicie el cliente del agente después de conectarse para que seleccione el nuevo servidor MCP; Los clientes nativos de OAuth pueden solicitarle que se autentique desde su MCP UI.
 
@@ -311,7 +311,7 @@ npx -y @agent-native/core@latest reconnect https://plan.agent-native.com --clien
 
 `reconnect` encuentra cualquier entrada de configuración MCP cuyo URL termine en `/mcp` para el host dado y el cliente seleccionado (que coincida con URL independientemente del nombre del conector), luego actualiza o reemplaza el material de autenticación sin tocar su skills instalado ni volver a ejecutar el flujo de instalación completo. Pase la aplicación base URL (por ejemplo, `https://plan.agent-native.com`): se infiere el sufijo `/mcp`. La autenticación y la carga de herramientas son por cliente, así que reinicie/recargue ese cliente después; Codex necesita una nueva sesión antes de que aparezcan las herramientas recién cargadas.
 
-En el código Claude, la ruta equivalente a UI es: ejecute `/mcp` y elija **Autenticar** (o **Reconectar**) para el conector correspondiente.
+En Claude Code, la ruta equivalente a UI es: ejecute `/mcp` y elija **Autenticar** (o **Reconectar**) para el conector correspondiente.
 
 Nunca reinstale la habilidad desde cero solo para arreglar un 401: `reconnect` es la herramienta adecuada.
 
@@ -338,14 +338,14 @@ Utilice este bloque de portador manual para clientes MCP que no pueden completar
 
 ### Remoto estándar MCP OAuth {#standard-oauth}
 
-Las aplicaciones nativas del agente alojadas también admiten el flujo remoto estándar MCP OAuth. Para los clientes que implementan MCP OAuth, agregue el servidor remoto HTTP URL sin encabezados estáticos:
+Las aplicaciones Agent-Native alojadas también admiten el flujo remoto estándar MCP OAuth. Para los clientes que implementan MCP OAuth, agregue el servidor remoto HTTP URL sin encabezados estáticos:
 
 ```bash
 claude mcp add --transport http agent-native \
   https://dispatch.agent-native.com/mcp
 ```
 
-Esta es la misma entrada exclusiva para URL que `npx @agent-native/core@latest connect https://dispatch.agent-native.com --client claude-code` escribe para usted. Luego ejecute `/mcp` en el código Claude y elija **Autenticar**. El cliente descubre la autenticación del desafío `401 WWW-Authenticate` del servidor MCP, recupera `/.well-known/oauth-protected-resource` y `/.well-known/oauth-authorization-server`, registra dinámicamente un cliente público OAuth, abre la página de autorización de la aplicación y almacena el token resultante de forma segura. Los conectores en modo desarrollador ChatGPT utilizan el mismo servidor URL:
+Esta es la misma entrada exclusiva para URL que `npx @agent-native/core@latest connect https://dispatch.agent-native.com --client claude-code` escribe para usted. Luego ejecute `/mcp` en Claude Code y elija **Autenticar**. El cliente descubre la autenticación del desafío `401 WWW-Authenticate` del servidor MCP, recupera `/.well-known/oauth-protected-resource` y `/.well-known/oauth-authorization-server`, registra dinámicamente un cliente público OAuth, abre la página de autorización de la aplicación y almacena el token resultante de forma segura. Los conectores en modo desarrollador ChatGPT utilizan el mismo servidor URL:
 
 ```text
 https://dispatch.agent-native.com/mcp
@@ -368,7 +368,7 @@ Cuando el cliente no solicita ningún alcance explícito, la aplicación concede
 
 Esta es la explicación canónica de los niveles del catálogo MCP; otras páginas enlazan aquí.
 
-El servidor MCP ofrece un **catálogo compacto de forma predeterminada para cada persona que llama**: conectores alojados (ChatGPT, Claude), clientes de código (Código Claude, Cursor, Codex) y el proxy local CLI/stdio por igual. La superficie de acción completa se ofrece solo mediante suscripción explícita. El catálogo nunca se deduce del nombre del cliente o del agente de usuario.
+El servidor MCP ofrece un **catálogo compacto de forma predeterminada para cada persona que llama**: conectores alojados (ChatGPT, Claude), clientes de código (Claude Code, Cursor, Codex) y el proxy local CLI/stdio por igual. La superficie de acción completa se ofrece solo mediante suscripción explícita. El catálogo nunca se deduce del nombre del cliente o del agente de usuario.
 
 <Diagram id="doc-block-1y1gjh2" title={"Dos niveles de catálogo"} summary={"Cada persona que llama obtiene el nivel compacto de forma predeterminada; la superficie completa de ~105 herramientas es solo opcional. La búsqueda de herramientas cierra la brecha para que nunca nada quede realmente oculto."}>
 
@@ -443,7 +443,7 @@ De forma predeterminada, cada agente conectado ve un catálogo pequeño y selecc
 - **Herramientas integradas entre aplicaciones**: `list_apps`, `open_app`, `ask_app`, `create_embed_session`.
 - **`tool-search`** siempre está presente para el descubrimiento. Una action descubierta aún debe estar en el catálogo del conector, incluida por la política de lecturas autenticadas o habilitada mediante la opción explícita de catálogo completo antes de que `tools/call` pueda ejecutarla.
 
-Las herramientas fuera de la lista (por ejemplo, `db-exec`, `seed-*`, el conjunto de extensiones, las herramientas de sesión del navegador y las herramientas de rayos X de contexto) no se anuncian y las llamadas a ellas se rechazan con "Herramienta desconocida" a menos que la persona que llama haya optado por el catálogo completo. Esto mantiene pequeña la ventana de contexto de cada agente conectado y elimina las barreras que solo son seguras para el desarrollo local de un solo inquilino.
+Las herramientas que no figuran en la lista, como `db-exec`, `seed-*`, las de sesión del navegador y las de Context X-Ray, no se anuncian. Las llamadas se rechazan con "Unknown tool". Ni el catálogo completo ni `connectorCatalog` las exponen. Así se mantiene pequeña la ventana de contexto de cada agente conectado y se evitan riesgos que solo son aceptables en desarrollo local con un único inquilino.
 
 `tool-search` funciona de dos maneras: llámelo **sin consulta** para ver el menú completo de nombres de herramientas más descripciones de una línea (barato, sin esquemas), o con una consulta para obtener coincidencias clasificadas con resúmenes de parámetros. Ayuda a un cliente compacto a descubrir capacidades; use `ask_app` para cualquier tarea que requiera el razonamiento más amplio del agente de la aplicación o una escritura.
 
@@ -477,7 +477,7 @@ La política es autenticada, no anónima. La identidad de MCP OAuth/connect se c
 
 `db-schema` y `db-query` de Core no se exponen automáticamente como lecturas externas. Siguen disponibles para el agente interno de la aplicación mediante el flujo SQL con ámbito habitual, pero el acceso amplio al esquema/SQL es demasiado potente para inferirlo solo de metadatos de lectura. Si una aplicación necesita consultas externas directas, debe exponer una action GET propia con controles y límites de acceso, o una lista explícita de tablas/columnas con límites de filas, bytes, tiempo y auditoría. `db-exec` y `db-patch` quedan fuera de la superficie automática.
 
-Se trata de una exclusión estricta basada en el nombre, no solo de una omisión de metadatos: las herramientas genéricas de base de datos, seed, sesión del navegador, extensiones y rayos X de contexto nunca se exponen automáticamente, aunque un cambio futuro anote alguna de ellas por error con el conjunto completo de indicadores de lectura autenticada — siempre requieren una entrada explícita en `connectorCatalog`.
+La exclusión se aplica por nombre. Las herramientas genéricas de bases de datos, datos iniciales, sesión del navegador y Context X-Ray nunca se exponen automáticamente, aunque más adelante se les asignen por error todos los indicadores de lectura autenticada. Añadir sus nombres a `connectorCatalog` tampoco las expone.
 
 Una aplicación que proporciona `resolveExecutionContext` sustituye explícitamente esta secuencia de identidad predeterminada. Su resolver debe rechazar de forma independiente a los autores no verificados, invitados, miembros externos y espacios de trabajo no vinculados antes de devolver un principal.
 
@@ -490,7 +490,7 @@ La superficie de acción completa de ~105 herramientas se ofrece solo mediante s
 - **Por token**: perfecto con `--full-catalog`, que incorpora un reclamo de `catalog_scope: "full"` en el JWT. Las solicitudes posteriores omiten el filtro compacto para ese token:
 
   ```bash
-  npx @agent-native/core@latest connect https://plan.agent-native.com --códice del cliente --catálogo completo
+  npx @agent-native/core@latest connect https://plan.agent-native.com --client codex --full-catalog
   ```
 
 - **Por implementación**: configure `AGENT_NATIVE_MCP_FULL_CATALOG=1` (entorno de proceso del servidor) para ofrecer toda la superficie a todas las personas que llaman. Úselo para instancias alojadas de un solo inquilino que desean la superficie completa sin opción de suscripción por token.
@@ -549,7 +549,7 @@ Haga clic en ese enlace y Mail se abrirá con el borrador restaurado, enfocado e
 
 ### Compatibilidad de aplicaciones MCP {#mcp-apps-compatibility}
 
-Las aplicaciones nativas del agente también utilizan la extensión oficial de aplicaciones MCP. Cuando cualquier acción
+Las aplicaciones Agent-Native también utilizan la extensión oficial de aplicaciones MCP. Cuando cualquier acción
 declara `mcpApp`, el servidor anuncia
 `extensions["io.modelcontextprotocol/ui"]`, incluye `_meta.ui.resourceUri` /
 `_meta["ui/resourceUri"]` en `tools/list`, y sirve al HTML UI hasta
@@ -561,7 +561,7 @@ Para los hosts de aplicaciones OAuth de estilo ChatGPT/Claude, la superficie de 
 
 Esto hace que la misma superficie de aplicación esté disponible para todos los hosts compatibles en lugar de crear correcciones por cliente. Los hosts que procesan las aplicaciones MCP en línea (y el problema de la caché del conector después de los cambios de metadatos) residen en [MCP Apps → Client support and caching](/docs/mcp-apps#client-support): esa página es el hogar único para la matriz del cliente.
 
-En la práctica, cada aplicación nativa del agente debe crearse con ambas: aplicaciones MCP para revisión/edición en línea en hosts compatibles y `link` para retorno universal a la aplicación completa. Los clientes CLI/editor de código que no representan un iframe recurren al enlace profundo. Las herramientas de selección humana pueden agregar un paso de pegado a ese recurso alternativo: por ejemplo, el selector de Recursos se abre desde el enlace alternativo, permite al usuario elegir medios en el navegador y luego copia un resumen de transferencia que el usuario vuelve a pegar en el chat.
+En la práctica, cada aplicación Agent-Native debe crearse con ambas: aplicaciones MCP para revisión/edición en línea en hosts compatibles y `link` para retorno universal a la aplicación completa. Los clientes CLI/editor de código que no representan un iframe recurren al enlace profundo. Las herramientas de selección humana pueden agregar un paso de pegado a ese recurso alternativo: por ejemplo, el selector de Recursos se abre desde el enlace alternativo, permite al usuario elegir medios en el navegador y luego copia un resumen de transferencia que el usuario vuelve a pegar en el chat.
 
 Los agentes externos obtienen las herramientas reales de creación/actualización de la aplicación —las mismas acciones con nombre que llama el agente interno—, así que cuando un usuario pide contenido nuevo (un diseño, una presentación, un formulario, un documento), redáctalo directamente y guárdalo con esas herramientas en lugar de delegar el trabajo mediante `ask_app`. Las acciones marcadas con `endsTurn: true`, como un formulario de preguntas dentro de la app que espera la respuesta del usuario en el chat de esa misma app, se ocultan de MCP, WebMCP y A2A a menos que `mcpTool: true` — consulta [endsTurn en Definir acciones](/docs/actions-defining). Las entradas y resultados de herramientas soportan hasta 500.000 caracteres en WebMCP, de modo que una pantalla, presentación o documento entero cabe en una sola escritura — consulta [WebMCP](/docs/webmcp). Las llamadas WebMCP locales a la página incluyen el id de la pestaña del navegador (el mismo valor de `getBrowserTabId()` que usa la UI — consulta [Conciencia del contexto](/docs/context-awareness)), de modo que la navegación y selección por pestaña se resuelven a la pestaña que el agente está controlando, incluso cuando está oculta.
 
@@ -569,7 +569,7 @@ Los agentes externos obtienen las herramientas reales de creación/actualizació
 
 `embedApp()` comienza desde el objetivo `link` de la acción, crea una sesión de inserción de corta duración e inicia esa ruta de aplicación firmada. La web Claude utiliza una ruta de trasplante de un solo cuadro; ChatGPT obtiene un iframe de ruta controlada con el host `window.openai` API. Todas las rutas representan la ruta normal React. Las rutas directamente hidratadas llaman a `ui/update-model-context`, `ui/message`, `ui/open-link` y `ui/request-display-mode` a través del puente de host; la ruta ChatGPT transmite las mismas solicitudes a través de `agentNative.mcpHost.*` postMessage. `embedApp({ height })` está predeterminado en `560px` y se fija en `320-900px`.
 
-Consulte [MCP Apps](/docs/mcp-apps) para obtener detalles completos del puente: trasplante frente a marco controlado, modos de inserción, tablas `ui/*` y postMessage, reglas `embedStartUrl`, CSP, incorporación de extensión `srcDoc`, fijación de altura y el cliente de puente host completo API.
+Consulta [MCP Apps](/docs/mcp-apps) para conocer los detalles del puente, incluidos transplant y controlled-frame, modos de inserción, las tablas de `ui/*` y postMessage, `embedStartUrl`, las reglas de CSP, los límites de altura y la API completa del cliente del puente del host.
 
 ### Verbos genéricos entre aplicaciones {#cross-app}
 
@@ -779,7 +779,7 @@ npx @agent-native/core@latest mcp install --client claude-code|claude-code-cli|c
 Aprovisiona un token (un `ACCESS_TOKEN` aleatorio en el espacio de trabajo `.env` para el desarrollador local, o un JWT firmado si detecta un origen alojado) y escribe una entrada de servidor stdio idempotente:
 
 - **claude-code / claude-code-cli**: una entrada `mcpServers` en `.mcp.json` (alcance del proyecto, predeterminado) o `~/.claude.json` (`--scope user`).
-- **cowork**: la misma forma del código Claude JSON en `~/.cowork/mcp.json`.
+- **cowork**: la misma forma JSON que Claude Code en `~/.cowork/mcp.json`.
 - **codex**: un bloque `[mcp_servers.<name>]` en `~/.codex/config.toml`.
 
 La entrada ejecuta `npx @agent-native/core@latest mcp serve --app <id>`, que de forma predeterminada es un **proxy stdio ligero** para el `/mcp` de la aplicación local en ejecución, por lo que el registro de acciones en vivo, HMR y los enlaces profundos correctos siguen siendo la única fuente de verdad. Pase `--standalone` para crear el registro en proceso. Cuando `npx @agent-native/core@latest mcp install` detecta un origen alojado (un `APP_URL` / `BETTER_AUTH_URL` / `AGENT_NATIVE_MCP_URL` que no es un host local en el espacio de trabajo `.env`), escribe una entrada de cliente `http` que apunta a `<origin>/mcp` con un `Bearer` JWT en lugar de una entrada stdio.

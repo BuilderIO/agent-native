@@ -173,11 +173,15 @@ export const t3: AppGuide = {
           images: [
             {
               label: "T3 Code",
-              src: "/store-preview/guides/t3-review/t3-finish.webp",
+              src: "/store-preview/guides/t3-review/t3-commit.webp",
               alt: "A finished request in T3 Code, and a panel with the commit buttons turned on and 71 lines added",
               width: 1330,
-              height: 384,
+              height: 372,
             },
+          ],
+        },
+        {
+          images: [
             {
               label: "Conductor",
               src: "/store-preview/guides/conductor/conductor-workspace.webp",
@@ -247,7 +251,10 @@ export const t3: AppGuide = {
     "**T3 Code shipped an update every full month from April through November 2026.** It first came out in March, so those eight months make up its Development grade. Conductor shipped updates in all twelve months we checked.",
   method: [
     [
-      "We compared T3 Code 0.1.17 (Beta) with Conductor 0.107.2 in December 2026. What we say about both apps comes from their makers’ documentation and from people who use them. We opened T3 Code for the picture of its message box, but we didn’t run any jobs in it, and we didn’t use a Conductor account.",
+      "Conductor’s Overall grade fell from A to B because we now give half credit for cloud jobs, which require at least a Pro plan.",
+    ],
+    [
+      "We compared T3 Code 0.1.17 (Beta) with Conductor 0.107.2 in December 2026. What we say about both apps comes from their makers’ documentation and from people who use them. For this review we opened T3 Code only for the picture of its message box. A separate scripted test of how it recovers from a failed edit is on our method page and doesn’t count here. We didn’t use a Conductor account.",
     ],
     [
       "We compared the apps that manage the work. We didn’t grade the code written by the agents you connect.",
@@ -273,9 +280,9 @@ export const t3: AppGuide = {
     ],
     [
       "Is Conductor shutting down?",
-      "**No.** When it joined Meta in November 2026, it said its cloud service would close. It has since taken that back, and says it will keep developing Conductor.",
-      "Conductor’s announcement",
-      "https://www.conductor.build/announcement",
+      "**No.** In November 2026 it said it was joining Meta and would close its cloud service. On November 13 it announced that “Conductor isn’t shutting down”. An older page on its site still says the cloud service will close.",
+      "Conductor’s changelog",
+      "https://www.conductor.build/changelog/0.94.2-conductor-is-back",
     ],
     [
       "Does my code go to T3 Code’s servers?",

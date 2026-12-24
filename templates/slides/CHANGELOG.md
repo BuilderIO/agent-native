@@ -3,6 +3,12 @@
 All notable user-facing changes to Agent-Native Slides are documented here. Open it any
 time from the command menu (Cmd+K → "What's new").
 
+## 2026-12-24
+
+### Fixed
+
+- Shared presentations and HTML exports now format slides the same way as the editor.
+
 ## 2026-12-22
 
 ### Fixed
@@ -19,17 +25,35 @@ time from the command menu (Cmd+K → "What's new").
 - When you preview animations in Slides, each object stays hidden until its turn.
 - Slides identifies files whose contents do not match their format and lets you choose a replacement without retrying the same file.
 
+## 2026-12-18
+
+### Improved
+
+- Slides no longer shows its own chat page, Ask controls, or working-status chat button when opened inside the Desktop app; prompts go to the Desktop chat.
+
 ## 2026-12-17
 
 ### Improved
 
 - Inside Agent-Native Desktop, Slides leaves chat to the Desktop sidebar: the full-page chat, the Open chat pill and the open-agent-only toolbar button no longer appear.
 
+## 2026-12-10
+
+### Fixed
+
+- Slides can now prompt users to connect Notion when a deck needs private page content.
+
 ## 2026-12-09
 
 ### Fixed
 
 - The Google sign-in button now shows a loading spinner while sign-in is starting.
+
+## 2026-12-03
+
+### Fixed
+
+- When AI setup is already showing, an unreadable connection check keeps its Connect card visible with the existing “Couldn't confirm AI is ready.” message and Retry.
 
 ## 2026-11-29
 
@@ -155,6 +179,7 @@ time from the command menu (Cmd+K → "What's new").
 
 ### Fixed
 
+- Failed file uploads now show the real storage problem instead of a generic import error.
 - Exports now include slide text you just typed, even before it has auto-saved.
 - Agent edits to slide comment text no longer get silently dropped when the comment is also resolved or reopened.
 
@@ -1441,32 +1466,5 @@ time from the command menu (Cmd+K → "What's new").
 - Duplicated slides now stay in the deck after the editor saves the change.
 - PDF and PowerPoint imports now work reliably in hosted decks
 - The agent chat sidebar stays closed until you open it or start a chat handoff.
-
-## 2026-07-16
-
-### Added
-
-- The Agent workspace now includes a Library for reusing verified creative context and choosing when it applies to presentations.
-- Google Slides references can now be cloned as editable slides with their original layout, text, shapes, tables, and images intact.
-
-## 2026-07-15
-
-### Fixed
-
-- Image search and generation controls now use the registered Slides actions
-- PDF deck references can be imported for slide inspiration again
-- The slide Style inspector now stays in a stable dock while selecting and editing elements, so the canvas no longer jumps or changes zoom.
-
-## 2026-07-14
-
-### Fixed
-
-- PowerPoint template uploads now work in hosted Slides deployments.
-
-## 2026-07-13
-
-### Added
-
-- New Agent page: see and manage your agent's context, files, connections, jobs, and external access in one place
 
 For the full list of updates, see the [changelog folder](./changelog/).

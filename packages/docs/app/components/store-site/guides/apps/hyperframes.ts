@@ -13,6 +13,7 @@ export const hyperframes: AppGuide = {
     "A free, open-source video tool for people who’d rather change a number than move a keyframe",
   reason:
     "HyperFrames is for videos you’ll make again. One template can turn out a new version whenever the words or numbers change.",
+  opensWithClip: true,
   slides: [],
   headline: "Can HyperFrames replace After Effects?",
   body: "**For videos you make again and again, yes. For compositing, no.** HyperFrames’ guide shows how to select a title and change its size or font on the canvas. But the web page behind it is the real project. If you know HTML, that’s freeing. If you don’t, you’ll be asking an AI agent to make the changes, and HyperFrames is built for that too.",
@@ -37,6 +38,9 @@ export const hyperframes: AppGuide = {
   original: "after-effects",
   studies: {},
   method: [
+    [
+      "After Effects sets the standard for its own files, so we didn't measure its A for compatibility.",
+    ],
     [
       "We checked HyperFrames features against its documentation and source code.",
     ],

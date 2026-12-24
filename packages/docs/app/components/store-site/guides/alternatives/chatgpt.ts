@@ -3,9 +3,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const chatgptAlternatives: AlternativesGuide = {
   slug: "chatgpt",
-  lead: "ChatGPT comes with a model ready to answer your first question. **Open WebUI** lets you choose which model answers, including one that runs on your own computer.",
+  lead: "ChatGPT comes with a model ready to answer your first question. **Open WebUI** covers nearly everything in our table, but you have to set up a server and connect a model. **Jan** is the easy start, a normal app you download and open.",
   overview:
-    "OpenAI lists **web search and image generation** among ChatGPT’s built-in tools. Open WebUI’s guide walks you through setting those up and shows how to **compare two models’ answers** side by side.",
+    "OpenAI lists **web search and image generation** among ChatGPT’s built-in tools. Open WebUI’s guide walks you through setting up both and shows how to **compare two models’ answers** side by side. Jan’s guide covers web search, projects and a default model that downloads on first launch.",
   original: {
     intro:
       "ChatGPT is OpenAI’s hosted assistant. You can start with a question, a photo or a voice message.",
@@ -118,7 +118,7 @@ export const chatgptAlternatives: AlternativesGuide = {
         bad: [
           "**You need a model before you can chat.** Open WebUI’s guide explains how to connect a local model or pay a provider to run one.",
           "**It’s a lot of software for a chat window.** One person installing it with Python’s pip gave up after 12 GB of downloads. Another found it using 960 MB of memory with no model on that computer.",
-          "**Some features need extra setup.** Open WebUI says an administrator has to enable web search. The full app supports document search, but the Agent-Native Store edition leaves that out.",
+          "**Some features need extra setup.** Open WebUI says an administrator has to enable web search. The full app supports document search, but the Agent-Native version leaves that out.",
         ],
         quotes: [
           {
@@ -170,5 +170,88 @@ export const chatgptAlternatives: AlternativesGuide = {
         ],
       },
     },
+    jan: {
+      intro:
+        "Jan is a desktop app you download and open, with a model that runs on your own computer.",
+      slides: [
+        {
+          src: "/store-preview/guides/chatgpt/chat-jan.webp",
+          width: 1440,
+          height: 832,
+          alt: "A Jan chat that asks what to pack for a three-day spring walk, with a list of ten items below it",
+          caption:
+            "Jan’s own model writes a packing list on a Mac mini, with its thinking step turned off.",
+        },
+      ],
+      review: {
+        intro:
+          "Jan’s guide says it downloads a default model on first launch, so you can chat without connecting anything first. Local models stay on your computer. If you switch to a cloud model, the messages you send it go to that provider.",
+        good: [
+          "**It opens and works.** We installed it, let it download its own 2.8 GB model, and got answers without a server, an account or a key.",
+          "**Web search needs no key.** Jan’s guide says built-in web search is on by default and works with no API key, with a model that can use tools.",
+          "**Projects keep files together.** Jan lets you upload documents to a project once, so every chat in it can ask about the same files.",
+        ],
+        bad: [
+          "**Web search stopped on our test Mac.** With search on, Jan’s own model ran out of room both times we asked and never answered. With search off, the same question worked.",
+          "**The starter model gets facts wrong.** With search off, we asked it to plan three days in Lisbon. It sent us to São Bento station, which is in Porto.",
+          "**It leaves out some of ChatGPT’s tools.** The stable desktop app doesn’t make pictures, talk out loud or remember you between chats.",
+        ],
+        questions: [
+          {
+            q: "Can you start chatting without an account or a server?",
+            a: "Yes. Download the desktop app, open it, and wait for the default model to download on first launch. Jan’s guide then walks you through typing your first message. No account is needed for local models.",
+            sources: [
+              [
+                "Jan’s quickstart guide",
+                "https://jan.ai/docs/desktop/quickstart",
+              ],
+            ],
+          },
+          {
+            q: "Does web search in Jan need a key?",
+            a: "Not by default. Jan’s guide says built-in web search is on by default and uses a free search service that needs no key. It works with a model that supports tool use, and you turn it on or off from the chat toolbar. On our Mac mini with 16 GB of memory, it stopped with an error, so turn it off if that happens to you.",
+            sources: [
+              [
+                "Jan’s web search guide",
+                "https://jan.ai/docs/desktop/web-search",
+              ],
+            ],
+          },
+          {
+            q: "Can a model run on your own computer?",
+            a: "Yes. Jan’s default model downloads on first launch, and you can download more local models in the app. Local models run entirely on your machine, with no API key. Cloud models need a provider’s API key, and your messages go to that provider.",
+            sources: [
+              [
+                "Jan’s quickstart guide",
+                "https://jan.ai/docs/desktop/quickstart",
+              ],
+            ],
+          },
+          {
+            q: "Can Jan make images or talk out loud?",
+            a: "No, not in the stable desktop app. Its makers still have open requests for built-in image generation and for voice input with a chat button. A vision model can look at a picture you add, but Jan cannot make one for you.",
+            sources: [
+              [
+                "Jan image generation request",
+                "https://github.com/janhq/jan/issues/8419",
+              ],
+              [
+                "Jan voice input request",
+                "https://github.com/janhq/jan/issues/6166",
+              ],
+            ],
+          },
+        ],
+      },
+    },
   },
+  outside: [
+    {
+      id: "jan",
+      name: "Jan",
+      icon: "jan.png",
+      href: "https://jan.ai/",
+      action: "Visit Jan",
+    },
+  ],
 };

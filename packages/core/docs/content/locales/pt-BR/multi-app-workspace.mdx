@@ -1,6 +1,6 @@
 ---
 title: "Espaços de trabalho com vários aplicativos"
-description: "Hospede muitos aplicativos nativos do agente em um monorepo com autenticação compartilhada, RBAC, instruções, skills, componentes e credenciais."
+description: "Hospede muitos aplicativos Agent-Native em um monorepo com autenticação compartilhada, RBAC, instruções, skills, componentes e credenciais."
 ---
 
 # Espaços de trabalho com vários aplicativos
@@ -15,7 +15,7 @@ Quando a codificação de vibração de uma ferramenta interna leva uma tarde, v
 
 Nesse ponto, cada aplicativo tem seu próprio `AGENTS.md`, seu próprio plugin de autenticação, seu próprio componente de layout copiado e colado, seu próprio token Slack codificado, sua própria ideia do que é uma "organização". Uma mudança nas regras de conformidade significa dez PRs. A rotação de uma chave API significa dez reimplantações. Uma atualização de marca significa que dez cabeçalhos diferentes ficam fora de sincronia. O que facilitou sua construção agora está dificultando seu gerenciamento.
 
-O padrão **espaço de trabalho multiaplicativos** é como o agente nativo resolve isso. Você hospeda todos os seus aplicativos em um monorepo junto com um pacote `packages/shared` privado. A estrutura possui os padrões comuns; `packages/shared` é apenas para código, instruções, skills, componentes ou substituições de plug-in que são genuinamente personalizadas para seu espaço de trabalho. Cada aplicativo se reduz a um punhado de telas e actions que o tornam único.
+O padrão **espaço de trabalho multiaplicativos** é como o Agent-Native resolve isso. Você hospeda todos os seus aplicativos em um monorepo junto com um pacote `packages/shared` privado. A estrutura possui os padrões comuns; `packages/shared` é apenas para código, instruções, skills, componentes ou substituições de plug-in que são genuinamente personalizadas para seu espaço de trabalho. Cada aplicativo se reduz a um punhado de telas e actions que o tornam único.
 
 ## O que é compartilhado {#what-gets-shared}
 
@@ -39,7 +39,7 @@ Esse mesmo limite se aplica quando seu aplicativo deseja usar outro aplicativo o
 
 ## Primeiros passos {#getting-started}
 
-O espaço de trabalho é o formato padrão de um projeto nativo do agente. Andaime um com:
+O espaço de trabalho é o formato padrão de um projeto Agent-Native. Andaime um com:
 
 ```bash
 npx --yes @agent-native/core@latest create my-company-platform
@@ -138,7 +138,7 @@ pnpm dev
 
 ## O que você substitui e onde {#layering}
 
-Os aplicativos nativos do agente dentro de um espaço de trabalho resolvem o comportamento transversal de três locais, nesta ordem:
+Os aplicativos Agent-Native dentro de um espaço de trabalho resolvem o comportamento transversal de três locais, nesta ordem:
 
 1. **App local** — arquivos dentro de `apps/<name>/` (prioridade mais alta)
 2. **Espaço de trabalho compartilhado** — arquivos dentro de `packages/shared/` (a camada intermediária compartilhada)
@@ -226,7 +226,7 @@ Os recursos de despacho têm como escopo **Todos os aplicativos** (cada aplicati
 
 ## Autenticação e RBAC {#auth-and-rbac}
 
-Todos os aplicativos nativos do agente já vêm com [Better Auth](/docs/authentication), além do sistema de organização integrado da estrutura. Em um espaço de trabalho, você obtém isso gratuitamente em todos os aplicativos, apoiados pelo mesmo banco de dados. Para ver o modelo completo de multilocação (organizações, funções, isolamento de dados), consulte [Multi-Tenancy](/docs/multi-tenancy).
+Todos os aplicativos Agent-Native já vêm com [Better Auth](/docs/authentication), além do sistema de organização integrado da estrutura. Em um espaço de trabalho, você obtém isso gratuitamente em todos os aplicativos, apoiados pelo mesmo banco de dados. Para ver o modelo completo de multilocação (organizações, funções, isolamento de dados), consulte [Multi-Tenancy](/docs/multi-tenancy).
 
 Para regras específicas da empresa (domínios de lista de permissões, aplicação de SSO, verificações de função extras), exporte um `authPlugin` de `packages/shared/src/server/index.ts`. Cada aplicativo no espaço de trabalho agora aplica essas regras.
 

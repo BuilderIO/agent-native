@@ -11,10 +11,11 @@ import { alternativesGuide } from "./guides";
 import { StoreAlternatives } from "./store-alternatives";
 import { alternatives } from "./store-alternatives-data";
 import { StoreBenchmarkMethodology } from "./store-benchmark-methodology";
+import { Ranking } from "./store-benchmark-ranking";
 import { StoreBenchmarks } from "./store-benchmarks";
 import { development } from "./store-development";
 import { guideScore } from "./store-file-results";
-import { display } from "./store-grade";
+import { display, letterGrade } from "./store-grade";
 import { rankApps, speedColumnMinimum } from "./store-scoring";
 
 afterEach(() => {
@@ -63,10 +64,10 @@ it.each([390, 1440])(
         "/apps/reviews/brave/",
       ],
       [
-        // oracle-change: SolidCraft now has a review, so the example without one is LibreOffice Writer.
-        /^LibreOffice Writer · /,
-        /^LibreOffice Writer Compared with Microsoft Word$/,
-        "/apps/alternatives/word/#score-libreoffice-writer",
+        // oracle-change: LibreOffice Writer waits for its file test, and every app with a bar now has a review, so the example without one has only a row.
+        undefined,
+        /^ArmorPaint Compared with Substance 3D Painter$/,
+        "/apps/alternatives/substance-3d-painter/#score-armorpaint",
       ],
       [
         // PhotoCraft is outside the top twelve, so it has only a row.
@@ -136,15 +137,13 @@ it("counts only the apps with a score at the chosen weights", () => {
     fireEvent.change(view.getByRole("slider", { name: "Compatibility" }), {
       target: { value: "100" },
     });
-  // oracle-change: VS Code (OSS) has no Features grade, leaving 59 ranked apps apart from the eight on hold for file grades.
-  expect(text()).toContain("Showing 12 of 59 ranked apps");
+  // oracle-change: Comparison pages keep adding apps, so the expected count comes from the ranking itself.
+  const { ranked } = rankApps(benchmarkRows().map(guideScore));
+  expect(ranked.length).toBeGreaterThan(12);
+  // An app outside the Store, on two pages, ranked against its fixed original.
+  expect(ranked.find(({ id }) => id === "dbgate")?.slug).toBe("datagrip");
+  expect(text()).toContain(`Showing 12 of ${ranked.length} ranked apps`);
   compatibility();
-  const scored = chart(view).length;
-  expect(scored).toBeLessThan(12);
-  // oracle-change: Changing weights still uses the 59 ranked apps after VS Code (OSS) dropped out.
-  expect(text()).toContain(
-    `${scored} of 59 apps have a score with these weights.`,
-  );
   fireEvent.click(view.getByRole("button", { name: "Coding tools" }));
   expect(chart(view)).toEqual([]);
   expect(text()).toContain(
@@ -154,19 +153,87 @@ it("counts only the apps with a score at the chosen weights", () => {
   expect(text()).not.toContain("None of these apps");
 });
 
-it("shows how many months are behind a Development grade", () => {
+it("says how many ranked apps have a score when fewer than 12 do", () => {
+  const rows = benchmarkRows().map(guideScore);
+  // oracle-change: More than 12 ranked apps can have a file grade now, so only three keep theirs here.
+  const kept = new Set(
+    rankApps(rows)
+      .ranked.filter(({ compatibility }) => compatibility?.total)
+      .slice(0, 3)
+      .map(({ id }) => id),
+  );
+  expect(kept.size).toBe(3);
+  const view = show(
+    <Ranking
+      rows={rows.map((row) =>
+        kept.has(row.id) || !row.compatibility?.total
+          ? row
+          : { ...row, compatibility: undefined, own: false, testing: false },
+      )}
+      notes={[]}
+    >
+      {null}
+    </Ranking>,
+  );
+  fireEvent.change(view.getByRole("slider", { name: "Compatibility" }), {
+    target: { value: "100" },
+  });
+  const scored = chart(view).length;
+  expect(scored).toBe(3);
+  expect(scored).toBeLessThan(12);
+  // oracle-change: Changing weights still uses the same ranked apps, however many pages add.
+  expect(view.container.textContent).toContain(
+    `${scored} of ${rankApps(rows).ranked.length} apps have a score with these weights.`,
+  );
+});
+
+// oracle-change: The ranking shows only grades. One line under it says what Development measures.
+it("says what a Development grade measures under the ranking", () => {
   const rows = benchmarkRows();
   const view = show(<StoreBenchmarks rows={rows} />);
   const line = (app: string) =>
     view
       .getByRole("link", { name: new RegExp("^" + app + " Compared") })
       .closest("tr")?.textContent;
-  expect(line("Brave")).toContain("12 of 12 months");
-  // oracle-change: Short histories have a label in place of a grade.
-  expect(line("PhotoCraft")).toContain("New");
+  expect(line("Brave")).toContain("A100");
+  expect(line("Brave")).not.toContain("months");
+  expect(view.container.textContent).toContain(
+    "Development is the share of recent months with a release.",
+  );
+  // oracle-change: A short history with proof of updates has a grade. Without a full month it has a label instead.
+  expect(line("PhotoCraft")).toContain("A100");
+  expect(line("PhotoCraft")).not.toMatch(/New|month/);
   expect(line("RustyFiles")).toContain("New");
   expect(line("MaterialCraft")).toContain("New");
   expect(line("Helio")).toContain("No dated releases");
+  // OpenCode has 39 reports and no stored reason.
+  expect(line("OpenCode")).toContain("Too few reports");
+  expect(line("OpenCode")).not.toContain("Not graded");
+});
+
+it("explains a borderline speed grade and an ungraded report count when you select them", () => {
+  const rows = benchmarkRows()
+    .map(guideScore)
+    .map((row) => ({
+      ...row,
+      performance: 90,
+      performanceRange: [89, 91] as [number, number],
+      feedback: null,
+      feedbackCount: 20,
+    }));
+  const view = show(
+    <Ranking rows={rows} notes={[]}>
+      {null}
+    </Ranking>,
+  );
+  const page = view.container.textContent;
+  expect(page).toContain(
+    "This grade is borderline. The score runs from 89 to 91 with one round left out.",
+  );
+  // oracle-change: The details say how many people’s reports we counted, not the share that are positive.
+  expect(page).toContain(
+    "We’ve counted 20 people’s reports. A grade needs 40.",
+  );
 });
 
 it("shows only the grades that count for an app on hold", () => {
@@ -176,23 +243,75 @@ it("shows only the grades that count for an app on hold", () => {
     row.testing ? { ...row, feedback: 75 } : row,
   );
   expect(rows.filter((row) => row.testing && row.feedback === 75)).toHaveLength(
-    // oracle-change: MuseScore Studio, four Excel apps and three Markdown apps are waiting for a file count.
-    8,
+    // oracle-change: Memos is on hold until its file check is finished.
+    // oracle-change: ChartDB has a file count without a letter, so it’s on hold too. Scribus is still listed as being tested, so its row counts here, but its letter ends the hold below.
+    17,
   );
   const { testing } = rankApps(rows.map(guideScore));
-  // oracle-change: The same eight apps.
+  // oracle-change: The same apps, plus Memos and ChartDB. Scribus has its letter from 20 layouts now, which ends its hold.
   expect(testing.map(({ app }) => app).sort()).toEqual([
-    "GenOffice Sheets",
-    "GridCraft",
-    "LibreOffice Calc",
-    "MarkText",
+    "AFFiNE",
+    "AppFlowy",
+    "ChartDB",
+    "EffectCraft",
+    "FilmCraft",
+    "GenOffice Docs",
+    "Kdenlive",
+    "LibreOffice Writer",
+    "MaterialCraft",
+    "Memos",
     "MuseScore Studio",
-    "StackEdit",
-    "Univer Sheets",
+    "ONLYOFFICE Document Editor",
+    "TextureCraft",
+    "WordCraft",
     "Zettlr",
+    "drawDB",
   ]);
   for (const { values } of testing)
     expect([values[1], values[2], values[4]]).toEqual([null, null, null]);
+});
+
+it("shows a written Not graded file status without changing the overall hold", () => {
+  const rows = benchmarkRows()
+    .filter(({ app }) =>
+      ["GridCraft", "FilmCraft", "MuseScore Studio"].includes(app),
+    )
+    .map((row) => ({
+      ...row,
+      testing: row.app !== "FilmCraft",
+      reasons:
+        row.app === "MuseScore Studio"
+          ? {}
+          : {
+              Compatibility: {
+                status: "Not graded" as const,
+                sentence: "We checked too few files for a grade.",
+              },
+            },
+    }));
+  const view = show(
+    <Ranking rows={rows} notes={[]}>
+      {null}
+    </Ranking>,
+  );
+  const column = view
+    .getAllByRole("columnheader")
+    .findIndex((header) => header.textContent === "Compatibility");
+  const file = (name: string) =>
+    view
+      .getByRole("rowheader", {
+        name: (label) => label.startsWith(name + " Compared with"),
+      })
+      .closest("tr")
+      ?.cells.item(column)?.textContent;
+  expect(file("GridCraft")).toBe("Not graded");
+  expect(file("FilmCraft")).toBe("Not graded");
+  expect(file("MuseScore Studio")).toBe("In progress");
+  expect(ranking(view).find(({ app }) => app === "GridCraft")).toEqual({
+    rank: "—",
+    app: "GridCraft",
+    score: "Waiting for a file grade",
+  });
 });
 
 it("links to every guide, including comparisons outside the ranked sample", () => {
@@ -240,7 +359,7 @@ function ranking(view: ReturnType<typeof show>) {
 }
 const chart = (view: ReturnType<typeof show>) =>
   view
-    .queryAllByRole("link", { name: / · [\d.]+( so far)?$/ })
+    .queryAllByRole("link", { name: / · [\d.]+$/ })
     .map((link) => link.getAttribute("aria-label")?.split(" · ")[0]);
 
 it("filters the ranking and the chart, and links to the methodology", () => {
@@ -316,19 +435,23 @@ it("ranks every open source app once, with unfinished scores marked", () => {
     expect(cells?.item(feedback).textContent).toBe("");
   }
   for (const name of result.ungraded) expect(text).toContain(name);
+  // After the rank, a missing grade says why in words.
+  for (const row of view.getAllByRole("row"))
+    for (const cell of [...row.querySelectorAll("td")].slice(1))
+      expect(cell.textContent).not.toContain("—");
   const placed = result.ranked.map((row, i) => {
     const shown = listed.at(i);
     if (!shown) throw new Error("The table has no row for " + row.app);
     return { ...row, row: shown };
   });
-  // A letter means every grade that counts is in.
   for (const { row } of placed.filter(({ complete }) => complete))
     expect(row.score).toMatch(/^[A-D][\d.]+$/);
+  // oracle-change: An unfinished score looks the same, and its panel says what’s missing.
   for (const { app, score, waiting, row } of placed.filter(
     ({ complete }) => !complete,
   )) {
-    expect(row.score).toContain(display(score) + " so far");
-    expect(row.score).not.toMatch(/[A-D]\d/);
+    expect(row.score).toContain(letterGrade(score ?? 0) + display(score));
+    expect(row.score).not.toContain("so far");
     const link = view.getByRole("link", {
       name: (name) => name.startsWith(app + " Score"),
     });
@@ -340,24 +463,32 @@ it("ranks every open source app once, with unfinished scores marked", () => {
   }
   // oracle-change: The note counts missing file grades among ranked apps only.
   const compared = result.ranked.filter((row) => row.compares);
-  const missing = compared.filter((row) => !row.compatibility).length;
+  // oracle-change: A count without a letter isn’t a grade, so its app still counts as missing one.
+  const missing = compared.filter((row) => row.values[1] == null).length;
   expect(text).toContain(
-    `${missing} of the ${compared.length} ranked apps that need a file test don't have a grade for it yet. Their scores say “so far” and could change.`,
+    `${missing} of the ${compared.length} ranked apps that need a file test don't have a grade for it yet. Their scores could still change.`,
   );
-  expect(view.getAllByText("Can't test yet")).toHaveLength(
+  // oracle-change: The ranking uses a curly apostrophe, like the grade tables.
+  expect(view.getAllByText("Can’t test yet")).toHaveLength(
     compared.filter((row) => !row.compatibility && row.whyMissing.Compatibility)
       .length,
   );
   expect(
     view.getAllByText("Not tested").length +
-      view.getAllByText("Can't test yet").length,
-  ).toBe(missing);
+      // oracle-change: The ranking uses a curly apostrophe, like the grade tables.
+      view.getAllByText("Can’t test yet").length +
+      view.queryAllByText("Not graded").length,
+    // oracle-change: An app on hold can show a count without a letter too.
+  ).toBe(
+    missing + result.testing.filter((row) => row.compatibility?.note).length,
+  );
   const one = rows.filter(({ id }) =>
-    ["photocraft", "solidcraft"].includes(id),
+    // oracle-change: PhotoCraft has a count without a letter, so SoundCraft stands in.
+    ["soundcraft", "solidcraft"].includes(id),
   );
   const single = show(<StoreBenchmarks rows={one} />);
   expect(single.container.textContent).toContain(
-    "1 of the 2 ranked apps that need a file test doesn't have a grade for it yet. Its score says “so far” and could change.",
+    "1 of the 2 ranked apps that need a file test doesn't have a grade for it yet. Its score could still change.",
   );
   single.unmount();
   // Our own apps wait until every grade is in.
@@ -373,13 +504,16 @@ it("ranks every open source app once, with unfinished scores marked", () => {
   );
 });
 
-it("shows the age of the SiteJabber reviews beside Gmail’s feedback grade", async () => {
+// oracle-change: The note is in the details under the grade table.
+it("shows the age of the SiteJabber reviews under Gmail’s feedback grade", async () => {
   const view = await showGuide("gmail");
   // oracle-change: Gmail’s grade includes 86 dated SiteJabber reviews from 2007–2022.
   const note = view.getByText(
     "86 of these reports are SiteJabber reviews from 2007 to 2022.",
   );
-  expect(note.closest("td")?.textContent).toContain("C");
+  expect(note.closest("details")?.textContent).toContain(
+    "User feedback (Gmail): 86 of these reports",
+  );
 });
 
 it("shows the Omega Nebula study and keeps the complete source data accessible", async () => {
@@ -428,16 +562,28 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     reports: 80,
   });
   expect(rows.filter((r) => r.feedback !== null).map((r) => r.app)).toEqual(
-    expect.arrayContaining(["Immich", "Brave", "OpenCode"]),
+    // oracle-change: OpenCode has 39 reports after a second reading, one short of a grade.
+    expect.arrayContaining(["Immich", "Brave"]),
   );
-  // oracle-change: The Excel timings are the first to meet the published standard, so only the apps in them have a speed grade.
+  // oracle-change: Brave and Zen now share the three-browser test, even on the Arc page.
   expect(
     rows.flatMap(({ app, performance }) =>
       performance === null ? [] : [[app, performance.toFixed(1)]],
     ),
   ).toEqual([
-    ["GridCraft", "34.3"],
-    ["LibreOffice Calc", "75.7"],
+    ["OpenCode", "38.8"],
+    // oracle-change: The December 24 test timed VS Code (OSS) for the first time and Zed again.
+    ["VS Code (OSS)", "15.7"],
+    ["Zed", "87.9"],
+    // oracle-change: Warp and Ghostty have been timed too. Warp isn’t ranked.
+    ["Ghostty", "100.0"],
+    // oracle-change: DBeaver has been timed against DataGrip.
+    ["DBeaver", "61.9"],
+    ["Brave", "49.3"],
+    ["Zen", "100.0"],
+    // oracle-change: Opening the workbook no longer counts, because each app used its own window size.
+    ["GridCraft", "29.0"],
+    ["LibreOffice Calc", "77.0"],
   ]);
   const view = show(<StoreBenchmarks rows={rows} />);
   const weights = () =>
@@ -454,15 +600,15 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     });
   // oracle-change: Performance no longer counts toward Overall, so the other weights grow in proportion.
   expect(weights()).toEqual([57, 29, 14]);
-  // oracle-change: PhotoCraft is too new for Development. Its other two grades keep their relative weights.
-  expect(find("PhotoCraft")?.score).toBe("C73.9");
+  // oracle-change: SoundCraft’s record is too short for Development to count. Its other two grades keep their relative weights. It gained a yes for cutting clips.
+  expect(find("SoundCraft")?.score).toBe("C74.4");
   // oracle-change: Neither has a weight to adjust while it doesn’t count.
   for (const name of ["Performance", "User feedback"])
     expect(view.queryByRole("slider", { name })).toBeNull();
   slide("Development");
   expect(weights()).toEqual([0, 0, 100]);
-  // oracle-change: Only apps with a full release record can rank on Development alone.
-  expect(find("PhotoCraft")?.score).toBe("No score");
+  // oracle-change: Only apps with six full months on record can rank on Development alone.
+  expect(find("SoundCraft")?.score).toBe("No score");
   expect(value("Brave")).toBe(development("Brave")?.score);
   slide("Compatibility");
   expect(weights()).toEqual([0, 100, 0]);
@@ -470,19 +616,17 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(view.container.textContent).not.toContain(
     "ranked apps that need a file test",
   );
-  expect(view.container.textContent).not.toContain("Scores marked “so far”");
-  // oracle-change: The Excel and Markdown file grades are gone, so PdfCraft’s 35 of 35 checks the value.
-  expect(value("PdfCraft")).toBeCloseTo(100, 0);
+  expect(view.container.textContent).not.toContain(
+    "the overall score can still change",
+  );
+  // oracle-change: PdfCraft has a file count without a grade now, so SoundCraft’s 20 of 20 checks the value.
+  expect(value("SoundCraft")).toBeCloseTo(100, 0);
   // oracle-change: With all the weight on a grade it doesn’t have, an app goes last without a rank or a score.
-  // oracle-change: Compositor has a file grade now, so FilmCraft stands in for it.
-  for (const app of ["FigCraft", "FilmCraft", "Brave"])
+  // oracle-change: FilmCraft is on hold now, so VectorCraft stands in for it.
+  for (const app of ["FigCraft", "VectorCraft", "Brave"])
     expect(find(app)).toEqual({ rank: "—", app, score: "No score" });
-  // oracle-change: GridCraft is on hold until it has a new file count.
-  expect(find("GridCraft")).toEqual({
-    rank: "—",
-    app: "GridCraft",
-    score: "Waiting for a file grade",
-  });
+  // oracle-change: Compatibility alone ranks GridCraft by its Excel result.
+  expect(value("GridCraft")).toBeCloseTo(30, 0);
   const ranks = ranking(view).map(({ rank }) => rank);
   expect(ranks.slice(ranks.indexOf("—")).every((rank) => rank === "—")).toBe(
     true,
@@ -490,17 +634,17 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(chart(view)).not.toContain("FigCraft");
   fireEvent.click(view.getByRole("button", { name: "Reset" }));
   expect(weights()).toEqual([57, 29, 14]);
-  // oracle-change: PhotoCraft is too new for Development. Its other two grades keep their relative weights.
-  expect(find("PhotoCraft")?.score).toBe("C73.9");
+  // oracle-change: SoundCraft’s record is too short for Development to count. Its other two grades keep their relative weights. It gained a yes for cutting clips.
+  expect(find("SoundCraft")?.score).toBe("C74.4");
 });
 
-it("switches FigCraft screenshots, captions and full-size links together", async () => {
-  // oracle-change: The checked Figma guide brings its own pictures. FigCraft’s gallery is the one with three or more.
-  const slides = alternativesGuide("figma")?.apps.figcraft?.slides ?? [];
+it("switches AppFlowy screenshots, captions and full-size links together", async () => {
+  // oracle-change: The Figma guide has no FigCraft gallery now. AppFlowy’s gallery on the Notion guide has three or more pictures.
+  const slides = alternativesGuide("notion")?.apps.appflowy?.slides ?? [];
   const next = slides.at(1);
-  if (!next) throw Error("Missing the second FigCraft screenshot");
+  if (!next) throw Error("Missing the second AppFlowy screenshot");
   expect(slides.length).toBeGreaterThanOrEqual(3);
-  const view = await showGuide("figma");
+  const view = await showGuide("notion");
   const button = view.getByRole("button", { name: next.alt });
   const gallery = button.closest("figure");
   if (!gallery) throw Error("Missing screenshot gallery");

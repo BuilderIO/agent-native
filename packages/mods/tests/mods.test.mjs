@@ -18,7 +18,7 @@ import {
 } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { basename, join, resolve } from "node:path";
 import { test } from "node:test";
 import { pathToFileURL } from "node:url";
 
@@ -67,6 +67,7 @@ function setup(t, runnable = false) {
     USERPROFILE: home,
     T3CODE_HOME: join(home, ".agent-native-desktop"),
     AGENT_NATIVE_APPS_DIR: "",
+    AGENT_NATIVE_MODS_CATALOG: resolve("../docs/public/mods/index.json"),
     GIT_ALLOW_PROTOCOL: "file",
     GIT_CONFIG_GLOBAL: "/dev/null",
     GIT_CONFIG_COUNT: "1",
@@ -152,6 +153,21 @@ test("clone, plan, apply, edit a real conflict, verify, remove and roll back wit
   assert.equal(git(root, "show", one.branch + ":item.txt"), "first");
   const clash = run(["add", second], 4);
   assert.match(clash.brief, /^```text\n[\s\S]+\n```$/);
+  const plain = spawnSync(process.execPath, [cli, "add", second], {
+    cwd: root,
+    env,
+    encoding: "utf8",
+  });
+  assert.equal(plain.status, 4);
+  assert.match(
+    plain.stderr,
+    /^second doesn't fit .* Your app hasn't changed\./,
+  );
+  assert.ok(
+    plain.stderr.includes("  /an-mod-add " + second + " --repo " + root),
+  );
+  assert.ok(plain.stderr.includes("  npx an-mod skills install"));
+  assert.ok(!plain.stderr.includes("diff --git"));
   assert.equal(run(["status"]).commit, one.commit);
   const resolveOp = ["resolve", clash.operation];
   const file = join(clash.candidate, "item.txt");
@@ -276,7 +292,10 @@ syncBuiltinESMExports();
     const result = spawnSync(
       process.execPath,
       ["--import", hook, cli, ...verify],
-      { cwd: repo, env },
+      {
+        cwd: repo,
+        env,
+      },
     );
     assert.equal(result.signal, "SIGKILL");
     assert.equal(git(repo, "rev-parse", first.branch), first.commit);
@@ -677,7 +696,8 @@ test("the public catalog distinguishes aliases, source mods and Desktop listings
     listing(data, "excalidraw-code"),
     listing(data, "excalidraw-code-window"),
   );
-  assert.equal(data.mods.find((m) => m.app === "ghostty").status, "desktop");
+  assert.equal(listing(data, "ghostty-fix-this-error").status, "desktop");
+  assert.equal(listing(data, "ghostty-tag-agent").status, "source");
   assert.throws(() =>
     catalogData({ ...data, mods: [...data.mods, data.mods[0]] }),
   );
@@ -701,7 +721,7 @@ test("the singular alias and VS Code search lead to the published listing", (t) 
     );
     assert.equal(
       result.mods[0].url,
-      "https://www.agent-native.com/apps/?tab=mods&mod=code-server-route-comments",
+      "https://www.agent-native.com/apps/mods/code-server-route-comments/",
     );
   }
 });
@@ -752,6 +772,71 @@ test("unsafe patch formats fail closed", () => {
       ),
     );
 });
+test("add accepts a published Store folder, and publishing keeps the stricter rule", (t) => {
+  const { home, call, mod, repo } = setup(t);
+  const folder = mod("dark");
+  const app = join(home, "app");
+  git(home, "clone", "-q", repo, app);
+  const origin = "https://github.com/excalidraw/excalidraw.git";
+  git(app, "remote", "set-url", "origin", origin);
+
+  // The Store shape: schema 1, no target, listing media and older patches.
+  const { target, ...manifest } = JSON.parse(
+    readFileSync(join(folder, "mod.json"), "utf8"),
+  );
+  writeFileSync(
+    join(folder, "mod.json"),
+    JSON.stringify({ ...manifest, schemaVersion: 1, app: "excalidraw" }),
+  );
+  const digest = hash(
+    JSON.stringify(
+      ["mod.json", "README.md", "changes.patch"].map((file) =>
+        readFileSync(join(folder, file), "utf8"),
+      ),
+    ),
+  );
+  for (const name of ["assets", "previous"]) {
+    mkdirSync(join(folder, name));
+    writeFileSync(join(folder, name, "extra.txt"), "never applied\n");
+  }
+  cpSync(folder, join(repo, "mods/dark"), { recursive: true });
+  git(repo, "add", "mods");
+  git(
+    repo,
+    "-c",
+    "user.email=test@example.invalid",
+    "-c",
+    "user.name=Fixture",
+    "commit",
+    "-qm",
+    "Store folder",
+  );
+  git(repo, "push", "-q", join(home, "fixture.git"), "HEAD:main");
+
+  assert.equal(call(["info", folder]).mod.source, "local:" + digest);
+  const added = call(["add", "example/fixture/mods/dark", "--repo", app]);
+  assert.equal(git(app, "show", added.branch + ":item.txt"), "dark");
+  assert.doesNotMatch(
+    git(app, "ls-tree", "-r", "--name-only", added.branch),
+    /assets|previous/,
+  );
+  const removed = call(["remove", "dark", "--repo", app]);
+  assert.equal(git(app, "show", removed.branch + ":item.txt"), "original");
+
+  for (const args of [
+    ["validate", folder],
+    ["publish", folder, "--to", "example/fixture/mods/other", "--dry-run"],
+  ])
+    assert.match(call(args, 2).error, /"assets", "previous"/);
+
+  writeFileSync(join(folder, "mod.js"), "");
+  assert.match(call(["info", folder], 2).error, /folder: "mod\.js"\. /);
+  rmSync(join(folder, "mod.js"));
+  renameSync(join(folder, "assets"), join(home, "elsewhere"));
+  symlinkSync(join(home, "elsewhere"), join(folder, "assets"), "junction");
+  assert.match(call(["info", folder], 2).error, /folder: "assets"\. /);
+});
+
 test("publish refuses piped approval and JSON without --yes", (t) => {
   const { home, env, mod, call } = setup(t);
   const args = [
@@ -2170,7 +2255,7 @@ test("skills setup distinguishes cancellation, exclusions and completed installs
   assert.deepEqual(call(install, 1).missing, ["an-mod-publish"]);
 });
 
-test("app and mod command checks its bundled target, installs, runs and reopens the same branch", (t) => {
+test("app and mod command installs, runs and reopens the same branch while the catalog moves", (t) => {
   const { home, env, mod, base } = setup(t, true);
   const dir = mod("custom");
   const patch = readFileSync(join(dir, "changes.patch"), "utf8");
@@ -2215,7 +2300,7 @@ test("app and mod command checks its bundled target, installs, runs and reopens 
       {
         env: {
           ...env,
-          AGENT_NATIVE_MODS_CATALOG: "missing.json",
+          AGENT_NATIVE_MODS_CATALOG: join(catalog, "index.json"),
           npm_config_offline: "true",
         },
         cwd: home,
@@ -2236,7 +2321,67 @@ test("app and mod command checks its bundled target, installs, runs and reopens 
     readFileSync(join(first.root, "item.txt"), "utf8"),
     "original\n",
   );
-  assert.equal(run("fixture").commit, first.commit);
+  const repeat = run("fixture");
+  assert.equal(repeat.commit, first.commit);
+  assert.equal(repeat.next, undefined);
+
+  // The Store moves to a new version while the reviewed one is installed.
+  const newer = patch.replace("+custom", "+newer custom");
+  const text = JSON.stringify({ ...JSON.parse(manifest), version: 2 });
+  for (const content of [newer, text])
+    writeFileSync(join(objects, hash(content)), content);
+  const publish = (source, target = {}) =>
+    writeFileSync(
+      join(catalog, "index.json"),
+      JSON.stringify({
+        schemaVersion: 1,
+        repository: "BuilderIO/agent-native",
+        apps: [
+          { ...app, ...target },
+          { ...app, id: "other" },
+        ],
+        mods: [{ ...item, source }],
+      }),
+    );
+  publish({
+    ...item.source,
+    version: 2,
+    patch: hash(newer),
+    identity: hash(newer),
+    manifest: hash(text),
+  });
+  const kept = run("fixture");
+  assert.equal(kept.commit, first.commit);
+  assert.match(kept.next, /Your installed version stays/);
+  const root = ["--repo", first.root, "--json"];
+  execFileSync(
+    process.execPath,
+    [join(src, "cli.ts"), "remove", "custom", ...root],
+    {
+      env,
+      cwd: home,
+    },
+  );
+  const upgraded = run("fixture");
+  assert.equal(
+    readFileSync(join(upgraded.cwd, "item.txt"), "utf8"),
+    "newer custom\n",
+  );
+  // Reverting the listing leaves the installed version alone too.
+  publish(item.source);
+  assert.equal(run("fixture").commit, upgraded.commit);
+  execFileSync(
+    process.execPath,
+    [join(src, "cli.ts"), "remove", "custom", ...root],
+    {
+      env,
+      cwd: home,
+    },
+  );
+  assert.equal(
+    readFileSync(join(run("fixture").cwd, "item.txt"), "utf8"),
+    "custom\n",
+  );
 
   const clone = join(home, "my clone");
   git(home, "clone", "-q", join(home, "fixture.git"), clone);
@@ -2251,6 +2396,22 @@ test("app and mod command checks its bundled target, installs, runs and reopens 
   );
   assert.equal(run("fixture", [...select, "--plan"]).root, clone);
   assert.equal(run("fixture", ["--plan"]).root, first.root);
+  writeFileSync(join(clone, "item.txt"), "their own change\n");
+  git(
+    clone,
+    "-c",
+    "user.email=a@b.invalid",
+    "-c",
+    "user.name=A",
+    "commit",
+    "-qam",
+    "Own",
+  );
+  assert.equal(
+    run("fixture", select, 4).skill,
+    "/an-mod fixture custom --repo " + clone,
+  );
+  git(clone, "reset", "-q", "--hard", "HEAD~1");
   const dirtyPackage = JSON.stringify({ scripts: { dev: "uncommitted" } });
   writeFileSync(join(clone, "package.json"), dirtyPackage);
   const custom = run("fixture", select);
@@ -2488,6 +2649,7 @@ set -eu
 if [ "$1" = --version ]; then echo 12.26.0; exit; fi
 [ "$HOME" = "$TEST_ROOT/.agent-native/apps/vscode/.git/agent-native/vscode/home" ] || exit 3
 [ "$GIT_CONFIG_GLOBAL" = /dev/null ] || exit 4
+[ "$PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD" = 1 ] || exit 5
 echo "$*" >> "$TEST_ROOT/steps"
 case "$*" in
   'install --frozen-lockfile')
@@ -2560,19 +2722,254 @@ esac
   assert.match(call(args, 2).error, /different name or bundle ID/);
 });
 
-test("desktop VS Code keeps native catalog targets separate from host-only mods", (t) => {
+test("Ghostty Tag starts with its own settings file and never the person's", (t) => {
+  if (process.platform !== "darwin" || process.arch !== "arm64")
+    return t.skip("Apple silicon bundle fixture");
+  const { home, env, call, repo } = setup(t);
+  const project = join(repo, "macos/Ghostty.xcodeproj");
+  mkdirSync(project, { recursive: true });
+  writeFileSync(
+    join(project, "project.pbxproj"),
+    "PRODUCT_BUNDLE_IDENTIFIER = com.agentnative.ghosttytag;\n",
+  );
+  git(repo, "add", ".");
+  execFileSync("git", ["commit", "-qm", "Tag"], { cwd: repo, env });
+  git(home, "clone", "-q", "--bare", repo, "ghostty.git");
+  env.GIT_CONFIG_VALUE_0 = "https://github.com/ghostty-org/";
+  const app = call([
+    "install",
+    "ghostty-org/ghostty@" + git(repo, "rev-parse", "HEAD"),
+  ]);
+  const args = ["open", "ghostty", "--foreground"];
+  env.PATH = home + ":" + env.PATH;
+  const tool = (name, script) =>
+    writeFileSync(join(home, name), "#!/bin/sh\n" + script + "\n", {
+      mode: 0o755,
+    });
+  // A new Mac gets the whole list before anything is built.
+  for (const name of ["xcodebuild", "xcrun", "msgfmt"]) tool(name, "exit 1");
+  tool("zig", "echo 0.16.0");
+  const missing = () =>
+    [...call(args, 2).error.matchAll(/^- ([\w']+)/gm)].map((m) => m[1]);
+  assert.deepEqual(missing(), ["Xcode", "Zig", "gettext"]);
+  tool("xcodebuild", "echo 'Xcode 16.4'");
+  assert.deepEqual(missing(), ["Xcode", "Zig", "gettext"]);
+  tool("xcodebuild", "echo 'Xcode 26.0'; echo 'Build version 17A1'");
+  assert.deepEqual(missing(), ["Apple's", "Zig", "gettext"]);
+  for (const name of ["xcrun", "msgfmt"]) tool(name, "exit 0");
+  assert.deepEqual(missing(), ["Zig"]);
+  // Stop in the first build step, then stand in for the finished build.
+  tool("zig", '[ "$1" = version ] && echo 0.17.0');
+  assert.match(call(args, 1).error, /GhosttyKit with Zig 0\.17\.0 failed/);
+  const profile = join(app.root, ".git/agent-native/ghostty");
+  const commit = git(app.root, "rev-parse", "HEAD");
+  const bundle = join(
+    app.root,
+    ".git/agent-native/launch",
+    commit,
+    "macos/build/ReleaseLocal/GhosttyTag.app/Contents",
+  );
+  mkdirSync(join(bundle, "MacOS"), { recursive: true });
+  mkdirSync(join(profile, "built"), { recursive: true });
+  writeFileSync(join(profile, "built", commit), "true");
+  const plist = {
+    CFBundleIdentifier: "com.agentnative.ghosttytag",
+    CFBundleName: "GhosttyTag",
+    CFBundleDisplayName: "Ghostty Tag",
+    CFBundleExecutable: "ghostty",
+  };
+  writeFileSync(join(bundle, "Info.plist"), JSON.stringify(plist));
+  env.TEST_ROOT = home;
+  env.GHOSTTY_CONFIG_PATH = join(home, "personal");
+  env.GHOSTTY_RESOURCES_DIR = join(home, "personal");
+  writeFileSync(
+    join(bundle, "MacOS/ghostty"),
+    `#!/bin/sh
+env | grep '^GHOSTTY_' > "$TEST_ROOT/ghostty-env"
+printf '%s\\n' "$@" > "$TEST_ROOT/args"
+`,
+    { mode: 0o755 },
+  );
+  const config = join(profile, "config.ghostty");
+  for (const text of ["", "font-size = 22\n"]) {
+    if (text) writeFileSync(config, text);
+    assert.equal(call(args).state, "closed");
+    assert.deepEqual(
+      readFileSync(join(home, "args"), "utf8").trim().split("\n").slice(0, 2),
+      ["--config-default-files=false", "--config-file=" + config],
+    );
+    assert.equal(readFileSync(join(home, "ghostty-env"), "utf8"), "");
+    assert.equal(readFileSync(config, "utf8"), text);
+  }
+  writeFileSync(
+    join(bundle, "Info.plist"),
+    JSON.stringify({ ...plist, CFBundleIdentifier: "com.mitchellh.ghostty" }),
+  );
+  assert.match(call(args, 2).error, /different Ghostty app/);
+});
+
+test("My Editor keeps its own identity, settings and sign-in store", (t) => {
+  if (process.platform !== "darwin" || process.arch !== "arm64")
+    return t.skip("Apple silicon bundle fixture");
+  const { home, env, call, repo } = setup(t);
+  const stock = {
+    "crates/zed_credentials_provider/src/zed_credentials_provider.rs":
+      "if use_development_provider {",
+    "crates/paths/src/paths.rs": 'pub const APP_NAME: &str = "Zed";',
+    "crates/release_channel/src/lib.rs":
+      'ReleaseChannel::Dev => "Zed Dev",\nReleaseChannel::Dev => "dev.zed.Zed-Dev",',
+    "crates/zed/Cargo.toml":
+      'name = "zed"\ndefault-run = "zed"\n[[bin]]\nname = "zed"\n',
+    "crates/zed/src/main.rs":
+      "if let Some(directory) = args.user_data_dir.as_deref() {",
+    "crates/zed/src/zed.rs":
+      'Some("About Zed".into()) img(self.app_icon.clone()).size_16()',
+    "assets/images/zed_logo.svg": "<svg/>",
+    "crates/zed/src/zed/app_menus.rs":
+      'name: "Zed".into(), "About Zed" "Hide Zed" "Quit Zed"',
+    "crates/onboarding/src/onboarding.rs": '"Welcome to Zed"',
+    "crates/workspace/src/welcome.rs": '"Welcome back to Zed" "Welcome to Zed"',
+    "rust-toolchain.toml": '[toolchain]\nchannel = "1.100.0"\n',
+  };
+  for (const [file, text] of Object.entries(stock)) {
+    mkdirSync(resolve(repo, file, ".."), { recursive: true });
+    writeFileSync(join(repo, file), text);
+  }
+  git(repo, "add", ".");
+  execFileSync("git", ["commit", "-qm", "Zed"], { cwd: repo, env });
+  git(home, "clone", "-q", "--bare", repo, "zed.git");
+  env.GIT_CONFIG_VALUE_0 = "https://github.com/zed-industries/";
+  const app = call([
+    "install",
+    "zed-industries/zed@" + git(repo, "rev-parse", "HEAD"),
+  ]);
+  const args = ["open", "zed", "--foreground"];
+  const profile = join(app.root, ".git/agent-native/zed");
+  Object.assign(env, {
+    PATH: home + ":" + env.PATH,
+    TEST_ROOT: home,
+    ZED_RELEASE_CHANNEL: "stable",
+    ZED_DEVELOPMENT_USE_KEYCHAIN: "1",
+  });
+  const tool = (name, script) =>
+    writeFileSync(join(home, name), "#!/bin/sh\n" + script + "\n", {
+      mode: 0o755,
+    });
+  // A new Mac gets the whole list before anything is built.
+  const missing = () =>
+    [...call(args, 2).error.matchAll(/^- ([\w']+)/gm)].map((m) => m[1]);
+  for (const name of ["cargo", "xcrun", "cmake"]) tool(name, "exit 1");
+  assert.deepEqual(missing(), ["Rust", "Apple's", "CMake"]);
+  for (const name of ["xcrun", "cmake"]) tool(name, "exit 0");
+  tool("cargo", "echo 'cargo 1.99.1'");
+  assert.deepEqual(missing(), ["Rust"]);
+  // rustup without the version that Zed asks for downloads it in the build.
+  tool(
+    "cargo",
+    `if [ "$1" = --version ]; then
+  echo "error: toolchain '1.100.0' is not installed" >&2
+  exit 1
+fi
+[ "$HOME" != "$TEST_ROOT" ] || exit 2
+mkdir -p "$CARGO_TARGET_DIR/debug"
+[ ! -e "$TEST_ROOT/broken" ] || exit 1
+[ ! -e "$TEST_ROOT/stopped" ] || kill -INT $$
+echo "$*" >> "$TEST_ROOT/builds"
+out="$CARGO_TARGET_DIR/aarch64-apple-darwin/debug"
+mkdir -p "$out"
+cat > "$out/my-editor" <<'SCRIPT'
+#!/bin/sh
+{ printf '%s\\n' "$HOME" "$@"; env | grep '^ZED_'; } > "$TEST_ROOT/args"
+SCRIPT
+chmod +x "$out/my-editor"`,
+  );
+  writeFileSync(join(home, "broken"), "");
+  assert.match(call(args, 1).error, /Building My Editor.*failed/);
+  rmSync(join(home, "broken"));
+  // Control-C leaves no gigabytes behind.
+  assert.equal(existsSync(join(profile, "target")), true);
+  writeFileSync(join(home, "stopped"), "");
+  assert.match(call(args, 130).error, /Building My Editor.*stopped/);
+  assert.equal(existsSync(join(profile, "target")), false);
+  rmSync(join(home, "stopped"));
+  // Usage data is off at first, and the person's later choice stays.
+  const settings = join(profile, "data/config/settings.json");
+  assert.deepEqual(JSON.parse(readFileSync(settings, "utf8")), {
+    telemetry: { diagnostics: false, metrics: false },
+  });
+  writeFileSync(settings, "{}");
+  // A personal Cargo target puts the finished program in another folder.
+  mkdirSync(join(home, ".cargo"));
+  writeFileSync(
+    join(home, ".cargo/config.toml"),
+    '[build]\ntarget = "wasm32-wasip2"\n',
+  );
+  const { cwd } = call(args);
+  assert.deepEqual(
+    readFileSync(join(home, "args"), "utf8").trim().split("\n"),
+    [home, "--user-data-dir", join(profile, "data"), "ZED_RELEASE_CHANNEL=dev"],
+  );
+  assert.equal(statSync(join(profile, "data")).mode & 0o777, 0o700);
+  assert.equal(readFileSync(settings, "utf8"), "{}");
+  assert.equal(existsSync(join(profile, "target")), false);
+  // Only the launch checkout is renamed.
+  for (const [file, text] of Object.entries(stock))
+    assert.equal(readFileSync(join(app.root, file), "utf8"), text);
+  const source = (file) => readFileSync(join(cwd, "crates", file), "utf8");
+  assert.match(
+    source("zed_credentials_provider/src/zed_credentials_provider.rs"),
+    /use_development_provider \|\| paths::APP_NAME == "My-Editor"/,
+  );
+  assert.match(
+    source("release_channel/src/lib.rs"),
+    /com\.agentnative\.myeditor/,
+  );
+  // Opening it again never builds.
+  assert.equal(call(args).cwd, cwd);
+  assert.equal(
+    readFileSync(join(home, "builds"), "utf8").trim().split("\n").length,
+    1,
+  );
+  const info = join(
+    profile,
+    "built",
+    basename(cwd),
+    "My Editor.app/Contents/Info.plist",
+  );
+  const plist = readFileSync(info, "utf8");
+  writeFileSync(info, plist.replace("com.agentnative.myeditor", "dev.zed.Zed"));
+  assert.match(call(args, 2).error, /different My Editor app/);
+  writeFileSync(info, plist);
+  writeFileSync(
+    join(cwd, "crates/paths/src/paths.rs"),
+    stock["crates/paths/src/paths.rs"],
+  );
+  assert.match(call(args, 2).error, /Unexpected My Editor identity/);
+  renameSync(join(profile, "data"), join(profile, "saved"));
+  symlinkSync(home, join(profile, "data"));
+  assert.match(call(args, 2).error, /redirected My Editor profile/);
+});
+
+test("native catalog targets stay separate from host-only mods", (t) => {
   const { call, home } = setup(t);
   const data = catalogData(
     JSON.parse(readFileSync("../docs/public/mods/index.json", "utf8")),
   );
   for (const [id, repo, base] of [
+    [
+      "ghostty",
+      "ghostty-org/ghostty",
+      "83fb95624b0439ee660c2679b43b38c8b63769cd",
+    ],
     ["vscode", "microsoft/vscode", "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d"],
+    ["zed", "zed-industries/zed", "3b41dc26161f439597e42a189131869c46775d8c"],
   ]) {
     const app = data.apps.find((a) => a.id === id);
     assert.equal(app.repo, repo);
     assert.equal(app.base, base);
   }
   for (const [app, id] of [
+    ["ghostty", "ghostty-fix-this-error"],
     ["code-server", "code-server-route-comments"],
     ["vscode", "code-server-route-comments"],
   ]) {
@@ -2618,7 +3015,7 @@ test("one-command source plans require each listing's own pinned app revision", 
   const data = JSON.parse(
     readFileSync("../docs/public/mods/index.json", "utf8"),
   );
-  for (const id of ["vscode"]) {
+  for (const id of ["vscode", "ghostty", "zed"]) {
     const app = data.apps.find((a) => a.id === id);
     assert.ok(app.base);
     const text = JSON.stringify({
@@ -2653,17 +3050,29 @@ test("one-command source plans require each listing's own pinned app revision", 
       const result = spawnSync(
         process.execPath,
         [join(src, "cli.ts"), id, "custom", "--plan", "--json"],
-        { env, cwd: home, encoding: "utf8" },
+        {
+          env: {
+            ...env,
+            AGENT_NATIVE_MODS_CATALOG: join(catalog, "index.json"),
+          },
+          cwd: home,
+          encoding: "utf8",
+        },
       );
       return JSON.parse(result.stdout);
     };
     assert.equal(plan().repo, app.repo);
     row.source.base = "0".repeat(40);
     assert.match(plan().error, /matching app release/);
+    app.base = row.source.base;
+    assert.match(
+      plan().error,
+      new RegExp("npx an-mod@latest " + id + " custom"),
+    );
   }
 });
 
-test("bundled VS Code and FigCraft mods plan offline against their pinned sources", (t) => {
+void test("bundled Excalidraw, Ghostty, VS Code, Zed and FigCraft mods plan offline against their pinned sources", (t) => {
   const { home, call } = setup(t);
   const data = catalogData(
     JSON.parse(readFileSync("../docs/public/mods/index.json", "utf8")),
@@ -2671,9 +3080,14 @@ test("bundled VS Code and FigCraft mods plan offline against their pinned source
   const objects = join(home, ".agent-native/mods/objects");
   mkdirSync(objects, { recursive: true });
   for (const [app, id, repo] of [
+    ["excalidraw", "excalidraw-run-diagram", "excalidraw/excalidraw"],
+    ["ghostty", "ghostty-tag-agent", "ghostty-org/ghostty"],
+    ["vscode", "vscode-agent-workbench", "microsoft/vscode"],
     ["vscode", "vscode-canvas", "microsoft/vscode"],
     ["vscode", "vscode-live-component", "microsoft/vscode"],
+    ["zed", "zed-test-screenshot", "zed-industries/zed"],
     ["figcraft", "figcraft-compare-gaps", "storytold/figcraft"],
+    ["figcraft", "figcraft-explode-layers", "storytold/figcraft"],
   ]) {
     const { source } = listing(data, id);
     assert.ok(source);
@@ -2686,6 +3100,7 @@ test("bundled VS Code and FigCraft mods plan offline against their pinned source
       writeFileSync(join(objects, digest), bytes);
     }
     const plan = call([app, id, "--plan"]);
+    assert.equal(plan.app, app);
     assert.equal(plan.mod.id, id);
     assert.equal(plan.mod.base, source.base);
     assert.equal(plan.repo, repo);
@@ -2754,7 +3169,10 @@ test("detached commits keep saved mods visible and block unmodified launches and
   const output = execFileSync(
     process.execPath,
     [cli, "status", "--repo", root],
-    { env, encoding: "utf8" },
+    {
+      env,
+      encoding: "utf8",
+    },
   );
   assert.equal(output.trim(), report.brief);
   const open = ["open", "fixture", "--dir", parent, "--foreground"];

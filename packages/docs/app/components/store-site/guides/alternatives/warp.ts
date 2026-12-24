@@ -3,45 +3,28 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const warpAlternatives: AlternativesGuide = {
   slug: "warp",
-  lead: "In **Warp**, you can send a teammate a link to a failed command and its output. If you switch to **Ghostty**, a free terminal for Mac and Linux, how do you pick that error out of a long log?",
+  lead: "In **Warp**, you can send a teammate a link to a failed command and its output. **Ghostty** covers more in our table and runs on Mac and Linux, and **iTerm2** is for Mac users who want settings they can click through. Neither Ghostty nor iTerm2 sends a viewable link to your output, so you will copy the output or save it to a file instead.",
   overview:
-    "**The difference shows up when you go back to an old command.** Warp gives each result its own box, with a menu to copy or share it. With shell integration, Ghostty lets you jump between prompts and select what one command printed.",
+    "**The difference shows up when you go back to an old command.** Warp gives each result its own box, with a menu to copy or share it. With Ghostty you select what one command printed. With iTerm2 you can click a command and search only its output. Its Share button sends a link that runs the command elsewhere, so your output isn’t in it.",
   original: {
     intro:
       "Warp is a terminal rebuilt around blocks and a text editor, with a coding agent built in.",
     slides: [
       {
-        src: "/store-preview/guides/warp/warp-blocks.webp",
-        alt: "Warp with one command and its output outlined as a block, and a menu to copy or share it",
+        src: "/store-preview/guides/warp/blocks-mac.png",
+        alt: "Warp highlights the command cat bakery-notes.txt and its output beside the open block menu",
         caption:
-          "Warp keeps a command and its output together, with a menu to copy or share either one.",
-        source: "https://docs.warp.dev/terminal/blocks/",
+          "Warp keeps the command and its output in one block. The menu offers to copy either part or share the block.",
+        width: 1392,
+        height: 912,
       },
       {
-        src: "/store-preview/guides/warp/warp-editor.webp",
-        alt: "Warp with a long two-line command in the text box at the bottom of the window",
+        src: "/store-preview/guides/warp/editor-mac.png",
+        alt: "A find command wraps onto a second line in Warp’s text box below the bakery notes",
         caption:
-          "Warp’s text box at the bottom wraps a long command so you can edit it.",
-        source: "https://docs.warp.dev/terminal/editor/",
-        width: 1282,
-        height: 262,
-      },
-      {
-        src: "/store-preview/guides/warp/warp-changes.webp",
-        alt: "Warp with an agent’s summary of its work on the left and the changed lines of two files on the right",
-        caption: "Warp shows its agent’s edits beside the conversation.",
-        source: "https://docs.warp.dev/code/code-review",
-        width: 2796,
-        height: 1696,
-      },
-      {
-        src: "/store-preview/guides/warp/warp-share.webp",
-        alt: "A web page from Warp with one git status command, its output, and buttons to copy the link or the block",
-        caption:
-          "Warp puts one command and its output on a page you can link to.",
-        source: "https://docs.warp.dev/terminal/blocks/block-sharing",
-        width: 1780,
-        height: 704,
+          "Warp wraps a long command onto a second line so you can edit it before you run it.",
+        width: 1392,
+        height: 912,
       },
     ],
     review: {
@@ -209,5 +192,80 @@ export const warpAlternatives: AlternativesGuide = {
         ],
       },
     },
+    iterm2: {
+      intro:
+        "iTerm2 is a free, open-source, Mac-only terminal with settings you can click through and a searchable command history.",
+      slides: [
+        {
+          src: "/store-preview/guides/warp/iterm2-command.webp",
+          alt: "iTerm2 with a finished test run picked out as one block, with a row of buttons at its top right, and the Git log above it dimmed",
+          caption:
+            "With shell integration on, one click in iTerm2 selects a command and everything it printed.",
+          width: 1920,
+          height: 960,
+        },
+        {
+          src: "/store-preview/guides/warp/iterm2-split.webp",
+          alt: "An iTerm2 window with two panes, a Git log and a test run on the left and the details of one commit on the right",
+          caption:
+            "iTerm2 with two panes open side by side in the same project.",
+          width: 1920,
+          height: 960,
+        },
+      ],
+      review: {
+        intro:
+          "Open iTerm2 and you get a familiar Mac window with tabs, panes and a Settings window full of switches and menus. Install its shell integration once and it learns your prompts and command history, so it can mark each command, suggest commands as you type and let you click a command to search only inside its output. Where Ghostty stays quiet and asks you to edit a settings file, iTerm2 puts the controls in front of you.",
+        good: [
+          "**Settings you can click through.** Profiles, keys, colors and alerts sit in Settings windows you open with the mouse, unlike Ghostty, where a change means editing a text file.",
+          "**History that suggests, and one command selected on its own.** With shell integration, iTerm2 records your command history and can show suggestions as you type. Click a command and it draws a line around the command and its output, then restricts Find, Filter and Select All to that region. Ghostty can select one command’s output, but it has no such click-to-restrict region.",
+          "**Optional AI, off until you say so.** iTerm2 has an AI chat, and its Composer can turn a plain-English request into a suggested command. Both need your own AI key and consent, and the Composer suggestion is disabled by default. Ghostty has no built-in AI.",
+        ],
+        bad: [
+          "**Mac only.** iTerm2 works on Macs, so there is no Linux or Windows version. Ghostty runs on Mac and Linux, and Warp also runs on Windows and Linux.",
+          "**A shared link runs a command; it does not show output.** The Share button on a selected command makes a link such as iterm2:/command?c=date. The other person’s iTerm2 offers to run that command. To show them your error, copy the output instead.",
+          "**The best tricks need shell integration.** Click-to-select a command, output selection and typed suggestions depend on installing iTerm2’s shell integration in your shell first.",
+        ],
+        questions: [
+          {
+            q: "How is iTerm2 different from Ghostty for a Warp user?",
+            a: "Both mark shell prompts with shell integration. iTerm2 adds click-to-select a command and its output, command history suggestions as you type, a Settings window, and optional AI with your own key. Ghostty opens straight to a quiet prompt, runs on Linux too, and takes changes in a settings file.",
+            sources: [
+              [
+                "iTerm2 command selection",
+                "https://iterm2.com/documentation-command-selection.html",
+              ],
+              [
+                "iTerm2 shell integration",
+                "https://iterm2.com/documentation-shell-integration.html",
+              ],
+              [
+                "iTerm2 documentation",
+                "https://iterm2.com/documentation-one-page.html",
+              ],
+            ],
+          },
+          {
+            q: "Does iTerm2 suggest commands as I type?",
+            a: "Yes, if you install shell integration and turn on Auto Command Completion. It shows a window with suggestions as you type, using command history built up with shell integration. You can also press Cmd+; to autocomplete a word from text already on screen.",
+            sources: [
+              [
+                "iTerm2 documentation",
+                "https://iterm2.com/documentation-one-page.html",
+              ],
+            ],
+          },
+        ],
+      },
+    },
   },
+  outside: [
+    {
+      id: "iterm2",
+      name: "iTerm2",
+      icon: "iterm2.png",
+      href: "https://iterm2.com/",
+      action: "Visit iTerm2",
+    },
+  ],
 };

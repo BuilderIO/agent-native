@@ -1,7 +1,14 @@
 // @vitest-environment jsdom
-import { render, cleanup, within } from "@testing-library/react";
+import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
+import {
+  cleanup,
+  render as testingRender,
+  within,
+} from "@testing-library/react";
+import type { ReactNode } from "react";
 import { afterEach, assert, it, expect } from "vitest";
 
+import { docsI18nCatalog } from "../../i18n";
 import {
   recordedFieldwork,
   storeFieldwork,
@@ -20,6 +27,14 @@ import {
 
 afterEach(cleanup);
 
+function render(ui: ReactNode) {
+  return testingRender(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      {ui}
+    </AgentNativeI18nProvider>,
+  );
+}
+
 it("gives an app with only bug reports no bar and no grade", () => {
   // oracle-change: RustyFiles now has user reports, so this uses an app with bug reports alone.
   const item = { name: "Example", sources: [], bugReports: { GitHub: 5 } };
@@ -28,7 +43,8 @@ it("gives an app with only bug reports no bar and no grade", () => {
   );
   // oracle-change: Bug reports no longer count as user feedback, so the block says so.
   // oracle-change: Our search missed real posts, so we no longer say an app has too few reports.
-  expect(v.getByText("Still collecting reports")).toBeTruthy();
+  // oracle-change: The block now says how many reports a grade needs.
+  expect(v.getByText("A grade needs 40 reports.")).toBeTruthy();
   // oracle-change: Support totals stay hidden until the feedback bar appears.
   expect(v.queryByText(/bug reports on GitHub/)).toBeNull();
   expect(v.queryByRole("img")).toBeNull();
@@ -200,6 +216,24 @@ it("keeps sources and feature cells aligned with the products in each English gu
           assert.match(url, /^$|^https:\/\/([a-z]+\.)?agent-native\.com(\/|$)/);
         // oracle-change: A guide with its own file leaves a source empty where it has none, but every row needs one.
         // oracle-change: CapCut cites our own checks: the page's scoring section, or a picture we took.
+        // oracle-change: The Premiere Pro and Final Cut Pro guides cite the scoring section for our own FilmCraft checks.
+        // oracle-change: The Apple Notes, PowerPoint and Finder guides cite it for features we tried in those apps.
+        // oracle-change: The Google Sheets and Notion guides cite it for features we tried in Univer Sheets and Notion.
+        // oracle-change: The Word guide cites it for opening and printing documents, which we tried in the apps.
+        else if (
+          [
+            "premiere-pro",
+            "final-cut-pro",
+            "apple-notes",
+            "powerpoint",
+            "finder",
+            "google-sheets",
+            "notion",
+            "word",
+          ].includes(guide.slug) &&
+          url.startsWith("#")
+        )
+          assert.equal(url, "#scoring");
         else if (guide.slug === "capcut" && /^[#/]/.test(url))
           assert.match(
             url,
@@ -450,26 +484,21 @@ it("links untimed checks to their evidence without implying a speed result", () 
   ).toBe(trial.source);
 });
 
-it("grades only the two shared database diagram tasks", () => {
-  // oracle-change: The checked guide leaves these timings out, so this reads the recorded runs.
-  const data = recordedFieldwork("dbdiagram-io");
-  assert.isDefined(data?.trial);
-  assert.isDefined(data.grid);
-  expect(matchedTasks(data.grid.apps, data.trial)).toEqual([
-    {
-      task: "Import a two-table PostgreSQL file",
-      values: [expect.closeTo(1336.875, 4), expect.closeTo(137.73, 4)],
-    },
-    {
-      task: "Expand the diagram to five tables",
-      values: [expect.closeTo(555.135, 4), expect.closeTo(555.59, 4)],
-    },
-  ]);
-  // The median of 554.80 and 555.47 should display as 555.14, including on the chart.
-  const view = render(
-    <WorkflowTrial trial={data.trial} names={data.grid.apps} />,
-  );
-  expect(within(view.getByRole("figure")).getByText("555.14 ms")).toBeTruthy();
+it("rounds a matched median to two decimal places in the chart", () => {
+  // oracle-change: Use synthetic samples in place of the withdrawn browser runs.
+  const names = ["A", "B"];
+  const trial: Trial = {
+    summary: "",
+    method: "",
+    source: "",
+    images: [],
+    runs: [
+      { app: "A", tasks: [{ task: "Open", ms: [100, 120, 120.01, 140] }] },
+      { app: "B", tasks: [{ task: "Open", ms: [200, 210, 220, 230] }] },
+    ],
+  };
+  const view = render(<WorkflowTrial trial={trial} names={names} />);
+  expect(within(view.getByRole("figure")).getByText("120.01 ms")).toBeTruthy();
 });
 
 it("keeps five verified fits per app without grading Lucidchart navigation", () => {
@@ -558,8 +587,12 @@ it.each([
   );
 });
 
-it("keeps the recorded database import times out of the dbdiagram.io guide", () => {
-  // oracle-change: Keep the original runs for the record and omit the timing chart.
+it("omits database timings from both the archive and the guide", () => {
+  // oracle-change: The browser timings were withdrawn from both datasets.
+  const recorded = recordedFieldwork("dbdiagram-io");
+  assert.isDefined(recorded?.grid);
+  expect(recorded.trial).toBeUndefined();
+  expect(recorded.additionalTrials).toBeUndefined();
   const data = storeFieldwork("en-US", "dbdiagram-io");
   assert.isDefined(data?.grid);
   expect(data.trial).toBeUndefined();
@@ -573,13 +606,16 @@ it("shows the Final Cut Pro guide's times without a grade and leaves it out of o
   const opening = data.additionalTrials?.[0];
   assert.isDefined(opening);
   const { apps } = data.grid;
-  expect(matchedTasks(apps, data.trial).map(({ values }) => values)).toEqual([
-    [42800, 98700, 99800, 186100],
+  // oracle-change: The guide no longer shows FilmCraft’s times, so three editors share the export.
+  const timed = ["Final Cut Pro", "Kdenlive", "Shotcut"];
+  expect(data.trial.runs.map(({ app }) => app)).toEqual(timed);
+  expect(matchedTasks(timed, data.trial).map(({ values }) => values)).toEqual([
+    [42800, 98700, 186100],
   ]);
-  const free = ["Kdenlive", "FilmCraft", "Shotcut"];
+  const free = ["Kdenlive", "Shotcut"];
   expect(opening.runs.map(({ app }) => app)).toEqual(free);
   expect(matchedTasks(free, opening).map(({ values }) => values)).toEqual([
-    [1167, 791, 1084],
+    [1167, 1084],
   ]);
   expect(speedRatios(apps, data.trial, data.additionalTrials)).toEqual(
     apps.map(() => null),

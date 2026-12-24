@@ -1,6 +1,6 @@
 import enUS from "../../i18n/en-US";
-import { storeApps } from "./store-content";
-import { modImage, mods, type Mod } from "./store-mods-data";
+import { publicHost } from "./store-mod-hosts";
+import { modImage, modPicture, mods, type Mod } from "./store-mods-data";
 
 type ModFrame = {
   screenshot: string;
@@ -8,30 +8,18 @@ type ModFrame = {
   height: number;
 };
 
-export type ModArtwork = ModFrame & {
-  listing?: { narrow: ModFrame; wide: ModFrame };
-  // Use an original high-density capture when the editor frame has too few pixels.
-  focus:
-    | {
-        before?: [number, number];
-        after: [number, number];
-        width: number;
-        height: number;
-      }
-    | {
-        closeUps: { before: string; after: string };
-        width: number;
-        height: number;
-      };
-};
-
-export type ModComparisonDetail = ModArtwork & {
+export type ModComparisonDetail = ModFrame & {
+  focus: {
+    before?: [number, number];
+    after: [number, number];
+    width: number;
+    height: number;
+  };
   key: keyof typeof enUS.store.modImages;
   workflow: string;
   before: string;
   discussion?: { url: string; key: keyof typeof workflows };
   theme: "light" | "dark";
-  otherTheme?: { before: string; screenshot: string };
   verifiedInApp?: true;
 };
 
@@ -43,20 +31,16 @@ const details: Partial<
   "figcraft-classic-tools": {
     verifiedInApp: true,
     key: "figcraft",
-    width: 1280,
-    height: 800,
-    focus: { before: [380, 653], after: [0, 38], width: 355, height: 147 },
+    width: 2880,
+    height: 1800,
+    focus: { before: [1159, 1543], after: [0, 38], width: 620, height: 257 },
     theme: "light",
     discussion: {
       url: "https://forum.figma.com/ask-the-community-7/restore-the-old-top-tool-bar-18803",
       key: "toolbarDiscussion",
     },
-    before: "/store-preview/mods/figcraft-classic-tools-light-before.webp",
-    screenshot: "/store-preview/mods/figcraft-classic-tools-light-after.webp",
-    otherTheme: {
-      before: "/store-preview/mods/figcraft-classic-tools-dark-before.webp",
-      screenshot: "/store-preview/mods/figcraft-classic-tools-dark-after.webp",
-    },
+    before: modPicture("figcraft-classic-tools-before"),
+    screenshot: modPicture("figcraft-classic-tools"),
   },
   "pdfcraft-compare-ocr": {
     key: "pdfcraft",
@@ -69,70 +53,14 @@ const details: Partial<
   },
   "hyperframes-linked-narration": {
     key: "hyperframes",
-    width: 1440,
-    height: 900,
-    focus: {
-      width: 1008,
-      height: 654,
-      closeUps: {
-        before:
-          "/store-preview/mods/hyperframes-linked-narration-cues-before.webp",
-        after:
-          "/store-preview/mods/hyperframes-linked-narration-cues-after.webp",
-      },
-    },
+    width: 2880,
+    height: 1800,
+    focus: { after: [2067, 100], width: 813, height: 770 },
     theme: "light",
-    before: "/store-preview/mods/hyperframes-linked-narration.webp",
-    screenshot: "/store-preview/mods/hyperframes-linked-narration-after.webp",
+    before: modPicture("hyperframes-linked-narration"),
+    screenshot: modPicture("hyperframes-linked-narration-after"),
   },
 };
-
-// A useful single capture can illustrate a card without qualifying for a separate page.
-const cardArt: Partial<Record<Mod["id"], Omit<ModArtwork, "screenshot">>> = {
-  "figcraft-classic-tools": {
-    width: 1280,
-    height: 800,
-    focus: { after: [0, 38], width: 355, height: 147 },
-  },
-  "excalidraw-code-window": {
-    width: 2720,
-    height: 1588,
-    focus: { after: [715, 520], width: 1290, height: 490 },
-  },
-  "super-productivity-focus3": {
-    width: 2160,
-    height: 1440,
-    focus: { after: [468, 0], width: 1340, height: 640 },
-  },
-  "squoosh-batch-compression": {
-    width: 1170,
-    height: 942,
-    focus: { after: [0, 0], width: 1170, height: 942 },
-    listing: {
-      narrow: {
-        screenshot: "/store-preview/mods/squoosh-batch-compression-narrow.webp",
-        width: 1170,
-        height: 1716,
-      },
-      wide: {
-        screenshot: "/store-preview/mods/squoosh-batch-compression-wide.webp",
-        width: 2484,
-        height: 1035,
-      },
-    },
-  },
-  "opencode-review": {
-    width: 960,
-    height: 600,
-    focus: { after: [0, 0], width: 960, height: 390 },
-  },
-};
-
-export function modArtwork(mod: Mod): ModArtwork | undefined {
-  const art = cardArt[mod.id];
-  const screenshot = modImage(mod);
-  return art && screenshot ? { ...art, screenshot } : details[mod.id];
-}
 
 type GuideId = keyof typeof enUS.store.modGuides;
 const discussions: Partial<Record<GuideId, string>> = {
@@ -207,14 +135,38 @@ const comparisons: Partial<
   },
   "figcraft-simulate-colorblindness": {
     step: "before",
-    width: 1728,
-    height: 1080,
+    width: 2880,
+    height: 1800,
+    verifiedInApp: true,
+  },
+  "figcraft-explode-layers": {
+    step: "after",
+    width: 2720,
+    height: 1700,
+    verifiedInApp: true,
+  },
+  "vscode-live-component": {
+    step: "after",
+    width: 1656,
+    height: 1570,
     verifiedInApp: true,
   },
   "openpencil-simulate-colorblindness": {
     step: "before",
     width: 1280,
     height: 800,
+    verifiedInApp: true,
+  },
+  "zed-test-screenshot": {
+    step: "after",
+    width: 1280,
+    height: 800,
+    verifiedInApp: true,
+  },
+  "ghostty-tag-agent": {
+    step: "after",
+    width: 1600,
+    height: 1000,
     verifiedInApp: true,
   },
   "ghostty-toggle-tabs": {
@@ -243,7 +195,7 @@ const detailSizes: Partial<Record<GuideId, [number, number]>> = {
   "excalidraw-paste-table": [2048, 1280],
   "opendaw-strip-silence": [1440, 900],
   "openpencil-merge-shades": [1280, 800],
-  "openslide-print-handouts": [2240, 1400],
+  "openslide-print-handouts": [2880, 1800],
   "pdfcraft-find-blanks": [896, 560],
   "photocraft-separate-texture": [2560, 1600],
   "univer-formula-auditor": [2400, 1500],
@@ -261,7 +213,7 @@ function workflowGuide(mod: Mod, copy: typeof enUS.store) {
   const comparison = comparisons[id];
   const original = { screenshot, width: mod.width, height: mod.height };
   const extra = comparison && {
-    screenshot: `/store-preview/mods/${id}-${comparison.step}.webp`,
+    screenshot: modPicture(`${id}-${comparison.step}`),
     width: comparison.width,
     height: comparison.height,
   };
@@ -281,7 +233,7 @@ function workflowGuide(mod: Mod, copy: typeof enUS.store) {
     secondary:
       size && "detailAlt" in guide
         ? {
-            screenshot: `/store-preview/mods/${id}-detail.webp`,
+            screenshot: modPicture(`${id}-detail`),
             width: size[0],
             height: size[1],
             alt: guide.detailAlt,
@@ -290,6 +242,9 @@ function workflowGuide(mod: Mod, copy: typeof enUS.store) {
     task: guide.task,
     alt: guide.alt,
     workflow: guide.workflow,
+    intro: "intro" in guide ? guide.intro : undefined,
+    clipNote: "clipNote" in guide ? guide.clipNote : undefined,
+    requires: "requires" in guide ? guide.requires : undefined,
     discussion: url && "link" in guide ? { url, label: guide.link } : undefined,
     sister: sister && mods.find((entry) => entry.id === sister),
   };
@@ -304,18 +259,14 @@ export function modDetail(mod: Mod, copy = enUS.store) {
   };
 }
 
-export function hasModDetail(mod: Mod) {
-  return !!modDetail(mod);
-}
-
 export function hasPublicModPage(mod: Mod) {
-  return hasModDetail(mod) && storeApps.some((app) => app.id === mod.app);
+  return !!publicHost(mod.app);
 }
 
 export function isModIndexable(mod: Mod) {
   // The menu and live preview still need verification in a released Desktop build.
   if (mod.id === "svgedit-merge-shades") return false;
-  if (!storeApps.some((app) => app.id === mod.app)) return false;
+  if (!publicHost(mod.app)) return false;
   const detail = modDetail(mod);
   if (
     !detail?.workflow.trim() ||

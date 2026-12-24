@@ -18,17 +18,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - if: startsWith(github.event.pull_request.title, 'test:')
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.pull_request.base.ref }}
           fetch-depth: 0
           persist-credentials: true
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - if: startsWith(github.event.pull_request.title, 'test:')
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "22"
 
       - name: Fetch the pull request head without checking out its code
+        if: startsWith(github.event.pull_request.title, 'test:')
         env:
           PR_NUMBER: ${{ github.event.pull_request.number }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
@@ -45,4 +48,5 @@ jobs:
           git cat-file -e "${BASE_SHA}^{commit}"
 
       - name: Check test-title production paths
+        if: startsWith(github.event.pull_request.title, 'test:')
         run: node --experimental-strip-types scripts/guard-test-title-production.ts

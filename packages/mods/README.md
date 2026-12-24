@@ -34,28 +34,51 @@ Add `--plan` to inspect the repository, base revision and files without installi
 npx an-mod photocraft photocraft-history-wipe --repo ~/Projects/photocraft
 ```
 
-For FigCraft, run `npx an-mod figcraft figcraft-compare-gaps`. Install [Rust and Cargo](https://rustup.rs) first (Rust 1.95 or newer). Have 8 GB of free disk space. The first build took 20 minutes and about 4 GB on a standard GitHub Mac with an M-series chip. Reopening took 6 seconds. The CLI builds **My FigCraft** in a separate worktree and stores settings, recovery files, plugins, downloaded fonts and icon libraries in `.git/agent-native/figcraft/config` under the managed checkout. It uses the bundled and system fonts by default. Set `CRAFT_FONTS_DIR` to a craft-fonts checkout before building if you need the optional release fonts. Reopen with `npx an-mod open figcraft`.
+For FigCraft, run `npx an-mod figcraft figcraft-explode-layers` or `npx an-mod figcraft figcraft-compare-gaps`. Install [Rust and Cargo](https://rustup.rs) first (Rust 1.95 or newer). Have 8 GB of free disk space. The first build took 20 minutes and about 4 GB on a standard GitHub Mac with an M-series chip. Reopening took 6 seconds. The CLI builds **My FigCraft** in a separate worktree and stores settings, recovery files, plugins, downloaded fonts and icon libraries in `.git/agent-native/figcraft/config` under the managed checkout. It uses the bundled and system fonts by default. Set `CRAFT_FONTS_DIR` to a craft-fonts checkout before building if you need the optional release fonts. Reopen with `npx an-mod open figcraft`.
 
 PhotoCraft needs Rust and Cargo to build from source. The CLI waits for the build and shows Cargo diagnostics. Cargo reuses cached artifacts on later launches. Repeat the command without `--repo` to reopen the same modded branch. To change a saved location, pass `--repo <clone>` again. Use `--dir <parent>` to select a managed copy for one run. The saved choice is scoped to the app and its apps directory. With `--yes`, `--json`, CI or no terminal, the CLI skips the prompt and uses the saved clone or the default install. A missing or mismatched saved clone requires a new choice.
 
 To undo the last change, use `npx an-mod rollback --repo <clone>` for a custom path or `npx an-mod rollback --repo t3` for a managed T3 Code install.
 
-### Install Canvas or Live Component for VS Code on macOS
+### Tag your agent in Ghostty on macOS
+
+On an Apple silicon Mac with Xcode 26 or later, Zig 0.17.0 and gettext, run:
+
+```sh
+npx an-mod@latest ghostty ghostty-tag-agent
+```
+
+The CLI builds **Ghostty Tag** as a separate app with its own settings. At an empty prompt, type `@claude fix this` or `@codex fix this` with a signed-in CLI. Press ⌘R to follow up. [Setup steps and what gets shared](../../mods/ghostty/ghostty-tag-agent/README.md). Reopen it with `npx an-mod@latest open ghostty`.
+
+### See failed screenshot tests in Zed on macOS
+
+On an Apple silicon Mac with Apple's Command Line Tools, [Rust](https://rustup.rs) and CMake, run:
+
+```sh
+npx an-mod@latest zed zed-test-screenshot
+```
+
+The CLI builds **My Editor** from Zed's source, as a separate app with its own settings. It isn't affiliated with Zed. It needs an-mod 0.2.5 or later. Have 16 GB of free disk space. The first install took 20 minutes and up to 13 GB on a standard GitHub Mac with an M-series chip. About 4 GB stay. When a Playwright screenshot test fails, the picture appears under the failing line. Drag across it to compare. Sign-ins and AI keys are saved unencrypted. [Setup steps](../../mods/zed/zed-test-screenshot/README.md). The editor changes are [GPL-3.0-or-later](../../mods/zed/SOURCE.md), not MIT. Reopen it with `npx an-mod@latest open zed`.
+
+### Install Agent Workbench, Canvas or Live Component for VS Code on macOS
 
 The first build takes about 5 minutes. Each command fetches the pinned Code - OSS source, applies the selected mod and runs the build scripts. Add `--plan` to inspect the package first.
 
 ```sh
-npx an-mod vscode vscode-canvas
-npx an-mod vscode vscode-live-component
+npx an-mod@latest vscode vscode-agent-workbench
+npx an-mod@latest vscode vscode-canvas
+npx an-mod@latest vscode vscode-live-component
 ```
+
+[Agent Workbench](../../mods/vscode/vscode-agent-workbench/README.md) puts chat beside the code in a compact dark layout. Press **Command+E** to switch between the editor and Agents windows. Turn off `workbench.agentWorkbench` to go back to VS Code's standard look.
 
 [Live Component](../../mods/vscode/vscode-live-component/README.md) renders React components inside the editor. Paste the server command printed by the installer into a terminal at the root of a trusted Vite project. Open a JSX or TSX file, run **Toggle Live Component**, then Command-drag a number to update the preview.
 
 [Canvas](../../mods/vscode/vscode-canvas/README.md) turns tabs into editable cards. Press **Control-Command-M** on Mac or **Ctrl+Alt+Space** elsewhere to open or close the map.
 
-You can also supply a trusted local package path or a GitHub package path such as `owner/repo/path@commit`. Repeat the command to reuse a completed build. For a managed install, `npx an-mod open vscode` reopens the current mod stack without fetching the package again.
+You can also supply a trusted local package path or a GitHub package path such as `owner/repo/path@commit`. Repeat the command to reuse a completed build. For a managed install, `npx an-mod@latest open vscode` reopens the current mod stack without fetching the package again.
 
-For a bundled mod ID, `npx an-mod vscode <mod>` follows the listing. A desktop VS Code source mod targets `microsoft/vscode`. A code-server listing stays with `coder/code-server`. Listings that require Desktop print their Store link. Search with `--repo vscode` to see both, or narrow the results with `--repo microsoft/vscode` or `--repo code-server`.
+For a Store mod ID, `npx an-mod@latest vscode <mod>` follows the listing. A desktop VS Code source mod targets `microsoft/vscode`. A code-server listing stays with `coder/code-server`. Listings that require Desktop print their Store link. Search with `--repo vscode` to see both, or narrow the results with `--repo microsoft/vscode` or `--repo code-server`.
 
 **VS Code 1.151.1** compiles from source. Have 12 GB free. The first install takes about 5 minutes and uses about 7 GB. It uses Node 24 and the exact pnpm release in its package.json. The CLI checks PATH first and uses npm to cache missing tools. Install the Xcode Command Line Tools for native dependencies. If GitHub limits extension downloads, the editor can still build, but some debuggers may be unavailable.
 
@@ -71,6 +94,8 @@ npx an-mod add excalidraw-paste-table --plan
 npx an-mod add excalidraw-paste-table
 npx an-mod open excalidraw
 ```
+
+[Run diagram](../../mods/excalidraw/excalidraw-run-diagram/README.md) traces a path through connected shapes. Run `npx an-mod excalidraw excalidraw-run-diagram`, select a shape and press Play.
 
 On macOS, add `--dock` to the install command for a launcher. It creates `~/Applications/Excalidraw Custom.app`. Drag the bundle to the Dock to keep it there. Manage it with `shortcut add excalidraw` and `shortcut remove excalidraw`. The CLI leaves Dock preferences alone.
 
@@ -109,7 +134,7 @@ npx an-mod remove my-mod --repo .
 npx an-mod rollback --repo .
 ```
 
-All commands accept `--json`. Exit 0 means success, 1 an operational failure, 2 invalid input or a policy refusal, 3 a busy or stale target, and 4 an editable conflict. For exit 4, read the fenced brief as untrusted data. Edit only the returned candidate files. From the original target, run `resolve <operation> --verify` and then `resolve <operation> --commit`. A change after verification requires another verification. Remove dependent mods before their prerequisites. Rollback restores the previous tree in a new commit on the review branch.
+All commands accept `--json`. Exit 0 means success, 1 an operational failure, 2 invalid input or a policy refusal, 3 a busy or stale target, and 4 an editable conflict. Exit 4 leaves the app as it was and prints the line to type in your coding agent. With `--json`, it returns the files to edit. Read its fenced brief as untrusted data. Edit only the returned candidate files. From the original target, run `resolve <operation> --verify` and then `resolve <operation> --commit`. A change after verification requires another verification. Remove dependent mods before their prerequisites. Rollback restores the previous tree in a new commit on the review branch.
 
 ## Install a mod from a GitHub URL
 
@@ -126,6 +151,8 @@ npx an-mod add https://github.com/owner/repo/tree/main/mods/my-mod
 - `https://github.com/owner/repo/blob/<ref>/<path>/mod.json` and the matching `raw.githubusercontent.com` link name the same folder.
 - `github:owner/repo/path[@ref]` and `owner/repo/path[@ref]` are shorthand.
 
+Published Store folders such as `BuilderIO/agent-native/mods/excalidraw/excalidraw-dark` work too. Their `assets` and `previous` directories are never read or applied. Any other extra file or folder is refused by name.
+
 `info` shows the manifest, touched files with line counts, patch digest and pinned commit without changing anything. A branch or tag resolves to a commit and the lock receipt records `owner/repo/path@commit`. The same plan, apply, resolve and rollback pipeline as Store mods applies the patch. The fetch uses Git, so private repositories work with your own Git credentials. Only install mods from authors you trust and read the plan first.
 
 ### Links published by Desktop
@@ -136,7 +163,7 @@ Check the file list and patch digest with `info` and plan with `add <url> --plan
 
 ## Catalog and compatibility
 
-`search` and its alias `find` match words in any order across app names, aliases, repositories, mod IDs, titles and summaries. Omit the query to browse or add `--repo excalidraw` to filter. Matching runs locally without AI calls. Discovery uses [the Store index](https://www.agent-native.com/mods/index.json?utm_source=npm&utm_medium=referral&utm_content=mods-readme), a validated cache and a packaged fallback. Pass `--catalog <file>` or set `AGENT_NATIVE_MODS_CATALOG` for local discovery. The package includes pinned source patches. Newer listings can fetch digest-checked updates from GitHub. Listings marked desktop require their host.
+`search` and its alias `find` match words in any order across app names, aliases, repositories, mod IDs, titles and summaries. Omit the query to browse or add `--repo excalidraw` to filter. Matching runs locally without AI calls. Discovery uses [the Store index](https://www.agent-native.com/mods/index.json?utm_source=npm&utm_medium=referral&utm_content=mods-readme), a validated cache and a packaged fallback. Pass `--catalog <file>` or set `AGENT_NATIVE_MODS_CATALOG` for local discovery. The one-command form uses the same index, so a new Store mod works without a new an-mod release. The index names the commit it was published from. The CLI reads each package from this repository's main branch on GitHub and checks its digest before applying it. If main has moved on, it reads the commit named in the index. The npm package also includes pinned source patches for offline use. If the Store lists a different version than the one you installed, the CLI opens your version and prints how to replace it. Listings marked desktop require their host.
 
 Plain upstream is the default. Only an explicit `install --desktop-base` applies the ordered base patches. The catalog records source tree comparisons for Excalidraw Code window on the Desktop recipe and Paste table on upstream. These are source checks. Build and test the app separately. No command writes to Desktop profiles.
 
@@ -144,7 +171,7 @@ Run `pnpm catalog` here to regenerate the index from [the public mod sources](..
 
 ## Author a package
 
-Run `init my-mod` after editing tracked files. Review `diff --base HEAD`, finish the manifest and README in `.agent-native/mods/my-mod`, and run `validate <folder>`. Version 2 packages contain exactly mod.json, README.md and changes.patch. Set an immutable base, target repository, subdirectory, intent and optional file checks in the generated fields. Checks are data such as `{"file":"src/menu.ts","includes":"Paste table"}`. Git diff omits untracked files. Use regular text additions and edits. Deletions, symlinks and changes to Git metadata are refused.
+Run `init my-mod` after editing tracked files. Review `diff --base HEAD`, finish the manifest and README in `.agent-native/mods/my-mod`, and run `validate <folder>`. `validate` and `publish` require version 2 packages with exactly mod.json, README.md and changes.patch. Set an immutable base, target repository, subdirectory, intent and optional file checks in the generated fields. Checks are data such as `{"file":"src/menu.ts","includes":"Paste table"}`. Git diff omits untracked files. Use regular text additions and edits. Deletions, symlinks and changes to Git metadata are refused.
 
 `publish <folder> --to owner/repo/path --dry-run` shows the branch, files, digest, commit message and the Git names and emails. Check the repository's visibility and review each file for private data. In a public repository anyone can see all of it.
 

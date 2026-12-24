@@ -1,11 +1,11 @@
 ---
 title: "数据库"
-description: "将 PostgreSQL 连接到你的代理本机应用：schema 助手、迁移，以及本地 PGlite 或托管 Postgres。"
+description: "将 PostgreSQL 连接到你的 Agent-Native 应用：schema 助手、迁移，以及本地 PGlite 或托管 Postgres。"
 ---
 
 # 数据库
 
-每个代理本机应用都把状态存储在 PostgreSQL 中。UI 和代理通过同一套 Actions、使用同一个 [Drizzle ORM](https://orm.drizzle.team) 客户端来读写同一批表。实时同步使用 SSE，并以轮询作为后备，因此无需手动刷新，变化就会显示在另一端。
+每个 Agent-Native 应用都把状态存储在 PostgreSQL 中。UI 和代理通过同一套 Actions、使用同一个 [Drizzle ORM](https://orm.drizzle.team) 客户端来读写同一批表。实时同步使用 SSE，并以轮询作为后备，因此无需手动刷新，变化就会显示在另一端。
 
 <Diagram id="doc-block-9mtx2f" title="数据如何流向数据库" summary="UI 和代理都通过同一个 Actions 层访问数据库。两个调用方使用同一个 getDb() 客户端和同一批 PostgreSQL 表，彼此之间没有各自独立的后端。">
 
@@ -404,7 +404,7 @@ const rows = await db
 
 ## 基于 SQL 的同步 {#sync}
 
-代理本机架构不依赖文件系统监听器或粘性的内存态。当某个 Action 写入数据库时，一个同步版本号会递增。客户端的 `useDbSync()` Hook 会轮询 `/_agent-native/poll`，一旦发现更高的版本号,就会让对应的 React Query 缓存失效。
+Agent-Native 架构不依赖文件系统监听器或粘性的内存态。当某个 Action 写入数据库时，一个同步版本号会递增。客户端的 `useDbSync()` Hook 会轮询 `/_agent-native/poll`，一旦发现更高的版本号,就会让对应的 React Query 缓存失效。
 
 这种方式在无服务器和多实例部署下依然有效，因为数据库本身就是协调点。如果你在 Actions 之外编写自定义的写操作，请使用框架助手，或者自行触发相应的同步失效，以便打开的 UI 能够刷新。
 

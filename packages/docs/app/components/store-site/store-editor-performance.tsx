@@ -34,7 +34,9 @@ export function EditorPerformance({
   summary: string;
 }) {
   const names = trial.runs.map((r) => r.app);
-  const notes = names.flatMap((name) => trial.gradeNotes?.[name] ?? []);
+  const notes = [
+    ...new Set(names.flatMap((name) => trial.gradeNotes?.[name] ?? [])),
+  ];
   // The short view leaves out tasks that measure something small, like a shortcut.
   const graded = gradedTasks(names, trial, extras);
   const rows = [trial, ...extras].flatMap((t) => {

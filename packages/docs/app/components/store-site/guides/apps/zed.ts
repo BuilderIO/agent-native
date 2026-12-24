@@ -1,4 +1,5 @@
 import type { AppGuide } from "../types";
+import { vsCodePerformance } from "../vs-code-performance";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const zed: AppGuide = {
@@ -15,7 +16,7 @@ export const zed: AppGuide = {
     "Zed keeps code at the center and lets you choose an agent. Its guide explains how to connect Claude or Codex. You don’t need an account to edit.",
   verdict: {
     intro:
-      "Zed can put every file you’ve changed on one page and let you edit right there. **That’s handy for a fix that spans several files.** How much of your VS Code or Cursor setup can you bring along?",
+      "Zed can put every file you’ve changed on one page and let you edit right there. **That’s handy for a fix that spans several files.** How much of your setup from VS Code or Cursor, now called Grok Build, can you bring along?",
     good: [
       "**Eight languages have debuggers built in.** Zed’s list includes Python and TypeScript. We stepped through the same program in Zed and VS Code on a Mac.",
       "**You choose the AI, or none at all.** Zed’s guide lists Claude, Codex, Copilot and OpenCode as outside agents. Zed doesn’t charge to connect them, though your provider may. One setting hides the AI tools.",
@@ -60,7 +61,7 @@ export const zed: AppGuide = {
       blocks: [
         {
           text: [
-            "Zed’s documentation lists Claude, Codex, Copilot and OpenCode as agents you can connect. Each provider handles its own sign-in and billing. The pictures below come from Zed and Cursor.",
+            "Zed’s documentation lists Claude, Codex, Copilot and OpenCode as agents you can connect. Each provider handles its own sign-in and billing.",
           ],
         },
         {
@@ -133,17 +134,17 @@ export const zed: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. Zed shows old and new code next to each other, with every changed file in one long page. You can keep typing right there. Zed’s documentation says you can also accept or reject an agent’s changes piece by piece. The pictures below come from Zed and Microsoft.",
+            "Yes. Zed shows old and new code next to each other, with every changed file in one long page. You can keep typing right there. Zed’s documentation says you can also accept or reject an agent’s changes piece by piece. In our Zed window, the change to the README sits above the change to the code.",
           ],
         },
         {
           images: [
             {
               label: "Zed",
-              src: "/store-preview/guides/zed-review/zed-changes.webp",
-              alt: "Zed showing removed lines in red on the left and added lines in green on the right, with buttons to stage or restore each change",
-              width: 2400,
-              height: 1364,
+              src: "/store-preview/guides/cursor/d-zed-git.webp",
+              alt: "Zed showing old and new lines side by side in the README and round-robin.ts, with additions in green",
+              width: 1600,
+              height: 1000,
             },
             {
               label: "VS Code",
@@ -193,10 +194,10 @@ export const zed: AppGuide = {
         },
         ", ",
         {
-          text: "Zed’s picture",
+          text: "How Zed shows changes side by side",
           href: "https://zed.dev/blog/split-diffs",
         },
-        ". VS Code’s picture: ",
+        ". Our Zed screenshot shows the Agent-Native scheduling example. VS Code’s picture: ",
         {
           text: "Diff editor, Staging and committing changes",
           href: "https://code.visualstudio.com/docs/sourcecontrol/staging-commits",
@@ -263,6 +264,7 @@ export const zed: AppGuide = {
       ],
     },
   ],
+  performance: vsCodePerformance.summary,
   compatibility: {
     heading: "Does your VS Code setup work in Zed?",
     body: "Partly. Zed’s documentation says it can import your VS Code settings, such as fonts, tabs, autosave and the terminal, and use VS Code’s standard shortcuts. It also reads the debug setups saved in your project. **It doesn’t bring over your extensions or your own shortcuts.** Cursor’s documentation says it does, in one click, though not every VS Code extension is in the catalog it uses. Your code needs no changes, so you can open the same folder in both editors while you decide.",
@@ -354,7 +356,7 @@ export const zed: AppGuide = {
     ],
     [
       "Is Cursor the same as Grok Build now?",
-      "**Yes.** Cursor became Grok Build in November 2026. Older Cursor plans keep their terms. On new individual plans, Premium ($30 a month) adds cloud agents. You can also pay extra to use third-party models in Cursor’s agent.",
+      "**Yes.** Cursor became Grok Build in November 2026. Older Cursor plans keep their terms. On new individual plans, Premium ($30 a month) adds cloud agents. Premium also lets you use third-party models in Cursor’s agent, with usage charged on top.",
       "Plans for Grok Build",
       "https://grok.com/pricing",
     ],

@@ -1,0 +1,883 @@
+// i18n-raw-literal-disable-file: Picture credits for English guides.
+import { publisherScreens } from "../store-interface-sources";
+
+type Source = {
+  maker: string;
+  href?: string;
+  prefix: string;
+  suffix?: string;
+};
+type Credit = Source & {
+  suffixKey?: "store.resizedPreview";
+  lightBackground?: boolean;
+  /** Further sources, shown after the first. */
+  more?: Source[];
+};
+
+// The same file can appear in an opening window, a gallery and a comparison.
+const credits = new Map<string, Credit>();
+function illustration(maker: string, href: string, ...pictures: string[]) {
+  for (const picture of pictures)
+    credits.set(picture, { prefix: "Illustration: ", maker, href });
+}
+export const picturePrefix = "Picture: ";
+function credit(maker: string, href: string, ...pictures: string[]) {
+  for (const picture of pictures)
+    credits.set(picture, { prefix: picturePrefix, maker, href });
+}
+
+credit(
+  "Ableton",
+  "https://www.ableton.com/en/press/",
+  "/store-preview/guides/ableton-live/ableton-live-main.webp",
+);
+credit(
+  "Adobe",
+  "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/home",
+  "/store-preview/guides/substance-3d-designer/stone-designer.webp",
+);
+credit(
+  "Adobe",
+  "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/home",
+  "/store-preview/guides/substance-3d-painter/paint-machine-painter.webp",
+);
+credit(
+  "Adobe",
+  "https://www.adobe.com/products/photoshop-lightroom.html",
+  "/store-preview/guides/lightroom/anywhere-lightroom.webp",
+  "/store-preview/guides/lightroom/culling-lightroom.webp",
+);
+credit(
+  "Amplitude",
+  "https://amplitude.com/session-replay",
+  "/store-preview/guides/posthog/replay-amplitude.webp",
+);
+credit(
+  "Amplitude",
+  "https://amplitude.com/web-analytics",
+  "/store-preview/guides/posthog/funnel-amplitude.webp",
+);
+credit(
+  "Anthropic",
+  "https://claude.com/resources/articles/preview-review-and-merge-with-claude-code",
+  "/store-preview/guides/opencode-review/claude-code-review.webp",
+);
+credit(
+  "Anthropic",
+  "https://code.claude.com/docs/en/agent-view",
+  "/store-preview/guides/claude-code/claude-code-sessions.webp",
+);
+credit(
+  "Anthropic",
+  "https://code.claude.com/docs/en/vs-code",
+  "/store-preview/guides/claude-code/claude-code-editor.webp",
+);
+credit(
+  "ArmorPaint (ArmorTools)",
+  "https://armorpaint.org/",
+  "/store-preview/guides/substance-3d-painter/dragon-ship-armorpaint.webp",
+  "/store-preview/guides/substance-3d-painter/pilot-suit-armorpaint.webp",
+);
+credit(
+  "Autodesk",
+  "https://help.autodesk.com/cloudhelp/2027/ENU/AutoCAD-MAC-WhatsNew/files/GUID-81FF4C76-6077-4D2B-9081-250BDBEA645D.htm",
+  "/store-preview/guides/autocad/office-plan-autocad.webp",
+);
+credit(
+  "Avid",
+  "https://resources.avid.com/SupportFiles/Sibelius/2025.10/Whats_New_in_Sibelius.pdf",
+  "/store-preview/guides/sibelius-alternatives/sibelius-ultimate-main.webp",
+);
+credit(
+  "CapCut",
+  "https://www.capcut.com/",
+  "/store-preview/guides/capcut/captions-capcut-by-capcut.webp",
+);
+credit(
+  "Conductor",
+  "https://www.conductor.build/",
+  "/store-preview/guides/conductor/conductor-workspace.webp",
+);
+credit(
+  "Conductor",
+  "https://www.conductor.build/changelog",
+  "/store-preview/guides/conductor/conductor-artifact.webp",
+);
+credit(
+  "Cursor (Anysphere)",
+  "https://cursor.com/blog/cursor-3",
+  "/store-preview/guides/cursor/c-cur-changes.webp",
+  "/store-preview/guides/zed-review/cursor-agents.webp",
+);
+credit(
+  "Cursor (Anysphere)",
+  "https://cursor.com/changelog/2-3",
+  "/store-preview/guides/cursor/c-cur-editor.webp",
+);
+credit(
+  "Cursor (Anysphere)",
+  "https://cursor.com/changelog/3-0",
+  "/store-preview/guides/cursor/c-cur-main.webp",
+);
+credit(
+  "Dassault Systèmes",
+  "https://blogs.solidworks.com/products/solidworks/whats-new-in-solidworks-2026-design",
+  "/store-preview/guides/solidworks/control-panel-solidworks.webp",
+  "/store-preview/guides/solidworks/wiring-solidworks.webp",
+);
+credit(
+  "Dropbox",
+  "https://learn.dropbox.com/video-library/add-dropbox-to-file-explorer",
+  "/store-preview/guides/dropbox/dropbox-files.webp",
+);
+credit(
+  "Dropbox",
+  "https://learn.dropbox.com/video-library/make-dropbox-files-available-offline",
+  "/store-preview/guides/dropbox/dropbox-online-only.webp",
+);
+illustration(
+  "Dropbox",
+  "https://www.dropbox.com/desktop",
+  "/store-preview/guides/dropbox/dropbox-menu.webp",
+);
+illustration(
+  "Dropbox",
+  "https://www.dropbox.com/features/sync",
+  "/store-preview/guides/dropbox/dropbox-restore.webp",
+);
+illustration(
+  "Google",
+  "https://workspace.google.com/products/docs/",
+  "/store-preview/guides/google-docs/assign-comment-google-docs.webp",
+  "/store-preview/guides/google-docs/editor-google-docs.webp",
+  "/store-preview/guides/google-docs/sharing-google-docs.webp",
+  "/store-preview/guides/google-docs/version-history-google-docs.webp",
+  "/store-preview/guides/google-docs/working-together-google-docs.webp",
+);
+illustration(
+  "Google",
+  "https://workspace.google.com/products/gmail/",
+  "/store-preview/guides/gmail-alternatives/gmail-compose-by-google.webp",
+);
+illustration(
+  "Google",
+  "https://workspace.google.com/resources/appointment-scheduling/",
+  "/store-preview/guides/google-calendar-alternatives/google-calendar-booking-schedule-by-google.webp",
+  "/store-preview/guides/google-calendar-alternatives/google-calendar-booking-setup-by-google.webp",
+  "/store-preview/guides/google-calendar-alternatives/google-calendar-conflict-check-by-google.webp",
+);
+credit(
+  "Google",
+  "https://www.google.com/photos/about/",
+  "/store-preview/guides/google-photos/documents-google-photos.webp",
+  "/store-preview/guides/google-photos/home-google-photos.webp",
+  "/store-preview/guides/google-photos/phone-google-photos.webp",
+);
+credit(
+  "Immich",
+  "https://immich.app/",
+  "/store-preview/guides/immich/faces-immich.webp",
+  "/store-preview/guides/immich/phone-backup-immich.webp",
+);
+credit(
+  "Manus",
+  "https://manus.im/blog/introducing-manus-flex",
+  "/store-preview/guides/manus/manus-models.webp",
+);
+credit(
+  "Manus",
+  "https://manus.im/docs/automations",
+  "/store-preview/guides/manus/manus-schedule.webp",
+);
+credit(
+  "Manus",
+  "https://manus.im/docs/features/skills",
+  "/store-preview/guides/manus/manus-skills.webp",
+);
+credit(
+  "Manus",
+  "https://manus.im/docs/features/video-editor",
+  "/store-preview/guides/manus/manus-result.webp",
+);
+credit(
+  "Microsoft",
+  "https://www.microsoft.com/en-us/microsoft-365/onenote/",
+  "/store-preview/guides/onenote/official-onenote.webp",
+  "/store-preview/interfaces/notesui-onenote.webp",
+);
+credit(
+  "Microsoft",
+  "https://www.microsoft.com/en-us/microsoft-365/outlook/",
+  "/store-preview/interfaces/notesui-outlook.webp",
+);
+credit(
+  "Microsoft",
+  "https://apps.apple.com/us/app/microsoft-word/id462054704?mt=12",
+  "/store-preview/guides/onlyoffice/comments-microsoft-word.webp",
+  "/store-preview/guides/word/comments-microsoft-word.webp",
+  "/store-preview/guides/word/editor-microsoft-word.webp",
+  "/store-preview/guides/word/table-microsoft-word.webp",
+);
+credit(
+  "Notion Labs",
+  "https://notion.notion.site/Media-Kit-205535b1d9c4440497a3d7a2ac096286",
+  "/store-preview/guides/notion/official-notion.webp",
+);
+credit(
+  "Open Slide",
+  "https://github.com/open-slide/open-slide#readme",
+  "/store-preview/guides/openslide-review/agent-openslide.webp",
+);
+credit(
+  "OpenAI",
+  "https://apps.apple.com/us/app/chatgpt/id6448311069",
+  "/store-preview/guides/chatgpt/chatgpt-images.webp",
+  "/store-preview/guides/chatgpt/chatgpt-photo.webp",
+);
+credit(
+  "OpenClaw",
+  "https://openclaw.ai/",
+  "/store-preview/guides/manus/openclaw-chat.webp",
+  "/store-preview/guides/manus/openclaw-trip.webp",
+);
+credit(
+  "OpenCode (Anomaly)",
+  "https://github.com/anomalyco/opencode/tree/dev/services/site/public/brand/screenshots",
+  "/store-preview/guides/claude-code/opencode-desktop.webp",
+  "/store-preview/guides/claude-code/opencode-session.webp",
+  "/store-preview/guides/opencode-review/opencode-changes.webp",
+);
+credit(
+  "OpenCode (Anomaly)",
+  "https://opencode.ai/desktop",
+  "/store-preview/guides/opencode-review/opencode-agents.webp",
+);
+credit(
+  "T3 Tools",
+  "https://t3.codes/",
+  "/store-preview/guides/conductor/t3-tablet.webp",
+  "/store-preview/guides/conductor/t3-thread.webp",
+);
+credit(
+  "The Browser Company",
+  "https://arc.net/",
+  "/store-preview/guides/arc/arc-library.webp",
+);
+for (const picture of [
+  "/store-preview/guides/graphviz-review/inspector-omnigraffle.webp",
+  "/store-preview/guides/graphviz-review/process-omnigraffle.webp",
+  "/store-preview/guides/omnigraffle-alternatives/inspector-omnigraffle.webp",
+  "/store-preview/guides/omnigraffle-alternatives/process-omnigraffle.webp",
+  "/store-preview/guides/omnigraffle-alternatives/wireframe-omnigraffle.webp",
+]) {
+  credits.set(picture, {
+    prefix: "Image courtesy of ",
+    maker: "the Omni Group",
+    href: "https://www.omnigroup.com/omnigraffle",
+    suffix: ".",
+  });
+}
+credits.set("/store-preview/mods/vscode-canvas.webp", {
+  prefix: "Photos: Point Montara, Heceta Head and Point Arena lighthouses. ",
+  maker:
+    "Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division",
+  href: "https://www.loc.gov/item/2011630340/",
+  suffix: ". Cropped, darkened and lettered.",
+});
+// Translated guides use Store pictures in the heading and beside each app.
+credit(
+  "CADCraft contributors",
+  "https://github.com/storytold/cadcraft",
+  "/store-preview/apps/cadcraft.webp",
+  "/store-preview/apps/cadcraft-2.webp",
+);
+credit(
+  "DeckCraft contributors",
+  "https://github.com/storytold/deckcraft",
+  "/store-preview/apps/deckcraft.webp",
+);
+credit(
+  "DesignCraft contributors",
+  "https://github.com/storytold/designcraft",
+  "/store-preview/apps/designcraft.webp",
+);
+credit(
+  "FilmCraft contributors",
+  "https://github.com/storytold/filmcraft",
+  "/store-preview/apps/filmcraft.webp",
+  "/store-preview/apps/filmcraft-2.webp",
+);
+credit(
+  "Ghostty",
+  "https://ghostty.org/",
+  "/store-preview/apps/ghostty.webp",
+  "/store-preview/apps/ghostty-2.webp",
+);
+credit(
+  "LightCraft contributors",
+  "https://github.com/storytold/lightcraft",
+  "/store-preview/apps/lightcraft.webp",
+  "/store-preview/apps/lightcraft-2.webp",
+);
+credit(
+  "MaterialCraft contributors",
+  "https://github.com/storytold/materialcraft",
+  "/store-preview/apps/materialcraft.webp",
+  "/store-preview/apps/materialcraft-2.webp",
+);
+credit(
+  "NoteCraft contributors",
+  "https://github.com/AlienTechSoftware/notecraft",
+  "/store-preview/apps/notecraft.webp",
+  "/store-preview/apps/notecraft-2.webp",
+);
+credit(
+  "PdfCraft contributors",
+  "https://github.com/storytold/pdfcraft",
+  "/store-preview/apps/pdfcraft.webp",
+  "/store-preview/apps/pdfcraft-2.webp",
+);
+credit(
+  "PhotoCraft contributors",
+  "https://github.com/storytold/photocraft",
+  "/store-preview/apps/photocraft.webp",
+  "/store-preview/apps/photocraft-2.webp",
+);
+credit(
+  "SoundCraft contributors",
+  "https://github.com/storytold/soundcraft",
+  "/store-preview/apps/soundcraft.webp",
+  "/store-preview/apps/soundcraft-2.webp",
+);
+credit(
+  "TextureCraft contributors",
+  "https://github.com/storytold/texturecraft",
+  "/store-preview/apps/texturecraft.webp",
+  "/store-preview/apps/texturecraft-2.webp",
+);
+credit(
+  "WordCraft contributors",
+  "https://github.com/storytold/wordcraft",
+  "/store-preview/apps/wordcraft.webp",
+  "/store-preview/apps/wordcraft-2.webp",
+);
+credit(
+  "Zed Industries",
+  "https://github.com/zed-industries/zed",
+  "/store-preview/apps/zed.webp",
+);
+credit(
+  "VectorCraft contributors",
+  "https://github.com/storytold/vectorcraft/blob/v0.25.3/docs/images/shot-2-ribbons.png",
+  "/store-preview/apps/vectorcraft-2.webp",
+);
+credits.set("/store-preview/apps/vectorcraft.webp", {
+  prefix: "Screenshot and Neon Drive artwork by the ",
+  maker: "VectorCraft contributors",
+  href: "https://github.com/storytold/vectorcraft",
+  suffix: " (MIT)",
+});
+credit(
+  "Zed Industries",
+  "https://zed.dev/blog/parallel-agents",
+  "/store-preview/guides/cursor/c-zed-agent.webp",
+  "/store-preview/guides/zed-review/zed-agents.webp",
+);
+
+credit(
+  "CapCut",
+  "https://www.capcut.com/",
+  "/store-preview/guides/capcut/editor-capcut-by-capcut.webp",
+);
+credit(
+  "OpenCode (Anomaly)",
+  "https://opencode.ai/",
+  "/store-preview/guides/opencode-review/opencode-model.webp",
+);
+
+credits.set("/store-preview/guides/pixelmator/butterfly-pixelmator.webp", {
+  prefix: "Photo: ",
+  maker: "Wilfredo Rodríguez (CC0)",
+  href: "https://commons.wikimedia.org/wiki/File:Chlosyne_lacinia.jpg",
+});
+
+credit(
+  "Typora",
+  "https://typora.io/",
+  "/store-preview/guides/typora/official-typora.webp",
+  "/store-preview/interfaces/notesui-typora.webp",
+);
+credit(
+  "MarkText",
+  "https://github.com/marktext/marktext",
+  "/store-preview/guides/typora/table-marktext.webp",
+);
+credit(
+  "Compositor",
+  "https://github.com/robbietilton/Compositor#readme",
+  "/store-preview/samples/compositor-portrait.webp",
+);
+credit(
+  "T3 Tools",
+  "https://github.com/pingdotgg/t3code",
+  "/store-preview/guides/conductor/t3-phone.webp",
+  "/store-preview/guides/t3-review/t3-commit.webp",
+);
+credit(
+  "MailCraft contributors",
+  "https://github.com/UCSLabs/mailcraft",
+  "/store-preview/apps/mailcraft.webp",
+  "/store-preview/apps/mailcraft-2.webp",
+  "/store-preview/guides/outlook-alternatives/mailcraft-inbox.webp",
+  "/store-preview/guides/outlook-alternatives/mailcraft-import-pst.webp",
+  "/store-preview/guides/outlook-alternatives/mailcraft-calendar-week.webp",
+);
+credit(
+  "ArtCraft",
+  "https://github.com/storytold/texturecraft/tree/v0.7.4/docs/images",
+  "/store-preview/guides/texturecraft-review/workspace-texturecraft.webp",
+);
+for (const view of ["", "-2"])
+  credits.set(`/store-preview/apps/comfyui-butterfly${view}.webp`, {
+    prefix: "Photo: ",
+    maker: "Wilfredo Rodríguez (CC0)",
+    href: "https://commons.wikimedia.org/wiki/File:Chlosyne_lacinia.jpg",
+    suffix: ". Preview resized and cropped.",
+    suffixKey: "store.resizedPreview",
+  });
+
+credit(
+  "Pitch",
+  "https://pitch.com/",
+  "/store-preview/interfaces/notesui-pitch.webp",
+);
+credit(
+  "Microsoft",
+  "https://code.visualstudio.com/",
+  "/store-preview/interfaces/devui-vs-code.png",
+);
+
+for (const picture of Object.values(publisherScreens)) {
+  if (picture && !credits.has(picture.src)) {
+    credit(picture.maker, picture.source, picture.src);
+  }
+}
+
+for (const file of ["notes-checklist-photo.webp", "notes-tags-photo.webp"]) {
+  credits.set("/store-preview/guides/apple-notes/" + file, {
+    prefix: "Photo: ",
+    maker: "Carol M. Highsmith Archive, Library of Congress",
+    href: "https://www.loc.gov/item/2013632217/",
+    lightBackground: true,
+  });
+}
+
+credits.set("/store-preview/guides/designcraft/coastal-light.png", {
+  prefix: "Photo: ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011630359/",
+  suffix: ". Cropped.",
+});
+
+const heceta = {
+  maker: "Heceta Head Lighthouse",
+  href: "https://www.loc.gov/item/2011630340/",
+};
+const montara = {
+  maker: "Point Montara Lighthouse",
+  href: "https://www.loc.gov/item/2011630359/",
+};
+const arena = {
+  maker: "Point Arena Lighthouse",
+  href: "https://www.loc.gov/item/2013632217/",
+};
+const flowers = {
+  maker: "flowers at the Desert Botanical Garden",
+  href: "https://www.loc.gov/item/2011634320/",
+};
+const sunset = {
+  maker: "desert sunset in Yuma County",
+  href: "https://www.loc.gov/item/2018701505/",
+};
+const matterhorn = {
+  maker: "Matterhorn",
+  href: "https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw",
+};
+const highsmith =
+  ", Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division";
+// Samples shown in Store clips, filed under each clip's MP4.
+credits.set("/store-preview/mods/openpencil-simulate-colorblindness.mp4", {
+  prefix: "Poster drawn by us. Lettering: ",
+  maker: "Inter",
+  href: "https://github.com/rsms/inter",
+  suffix: ", SIL Open Font License 1.1.",
+});
+credits.set("/store-preview/mods/figcraft-stress-test-text.mp4", {
+  prefix:
+    "Coffee Pot, Louis Rorimer and Rokesley Shop, about 1910, and Teapot with Begonias, Seifū Yohei III, 1897 to 1914. ",
+  maker: "Cleveland Museum of Art",
+  href: "https://clevelandart.org/art/1991.314.1",
+  suffix: ", CC0 (1991.314.1, 2022.168).",
+});
+credits.set("/store-preview/mods/photocraft-separate-texture.mp4", {
+  prefix: "",
+  maker: "Generated picture.",
+});
+credits.set("/store-preview/mods/excalidraw-select-branch.mp4", {
+  prefix: "Photo: Heceta Head Lighthouse, Yachats, Oregon. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011630340/",
+  suffix: ", Prints and Photographs Division. Cropped.",
+});
+credits.set("/store-preview/mods/excalidraw-code-window.mp4", {
+  prefix: "Photo: Heceta Head Lighthouse, Yachats, Oregon. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011630340/",
+  suffix: ", Prints and Photographs Division. Cropped.",
+});
+credits.set("/store-preview/mods/openpencil-preview-breakpoints.mp4", {
+  prefix: "Shop and prices made up. Product photos: ",
+  maker: "Cleveland Museum of Art",
+  href: "https://clevelandart.org/art/2018.261",
+  suffix: ", CC0 (2018.261, 1982.5, 1955.40.1, 2022.168).",
+});
+credits.set("/store-preview/mods/squoosh-presets.mp4", {
+  prefix: "Photo: Heceta Head Lighthouse, Yachats, Oregon. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011630340/",
+  suffix: ", Prints and Photographs Division. Cropped.",
+});
+for (const clip of [
+  "excalidraw-tidy-diagram-coast",
+  "excalidraw-highlight-words",
+  "excalidraw-paste-table",
+]) {
+  credits.set(`/store-preview/mods/${clip}.mp4`, {
+    prefix: "Photo: Heceta Head Lighthouse, Yachats, Oregon. ",
+    maker: "Carol M. Highsmith Archive, Library of Congress",
+    href: "https://www.loc.gov/item/2011630340/",
+    suffix: ", Prints and Photographs Division. Cropped.",
+  });
+}
+for (const file of [
+  "excalidraw-dark.mp4",
+  "excalidraw-dark.webp",
+  "excalidraw-dark-result.webp",
+]) {
+  credits.set(`/store-preview/mods/${file}`, {
+    prefix: "Photo: Point Montara Lighthouse, Montara, California. ",
+    maker: "Carol M. Highsmith Archive, Library of Congress",
+    href: "https://www.loc.gov/item/2011630359/",
+    suffix: ", Prints and Photographs Division.",
+  });
+}
+// This mod page shows a still, not a clip.
+credits.set("/store-preview/mods/excalidraw-slides.webp", {
+  prefix: "Photo: ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011630359/",
+});
+credits.set("/store-preview/mods/squoosh-limit-size.mp4", {
+  prefix: "Photo: Flowers at the Desert Botanical Garden, Phoenix, Arizona. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011634320/",
+  suffix: ", Prints and Photographs Division. Cropped.",
+});
+credits.set("/store-preview/mods/squoosh-crop-freely.mp4", {
+  prefix: "Photo by ",
+  maker: "Tingwei Zhang on Unsplash",
+  href: "https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw",
+  suffix: ". Cropped.",
+});
+credits.set("/store-preview/mods/squoosh-batch-compression.mp4", {
+  prefix: "Photos: ",
+  ...flowers,
+  maker: "snapdragons",
+  suffix: highsmith,
+  more: [
+    {
+      prefix: "; ",
+      ...matterhorn,
+      maker: "mountain",
+      suffix:
+        " by Tingwei Zhang on Unsplash. Both cropped. Butterfly drawn by us.",
+    },
+  ],
+});
+credits.set("/store-preview/apps/filmcraft-clip.mp4", {
+  prefix: "",
+  maker: "FilmCraft’s built-in demo project",
+  href: "https://github.com/storytold/filmcraft",
+  suffix: ", by the FilmCraft contributors, MIT or Apache-2.0.",
+});
+credits.set("/store-preview/apps/figcraft-clip.mp4", {
+  prefix: "Photos: ",
+  maker: "saguaro at sunset",
+  href: "https://www.loc.gov/item/2018703803/",
+  suffix: "",
+  more: [
+    { prefix: ", ", ...heceta },
+    { prefix: ", ", ...flowers },
+    {
+      prefix: " and ",
+      maker: "Houston at night",
+      href: "https://www.loc.gov/item/2011630476/",
+      suffix:
+        highsmith +
+        ". All cropped. The clip shows our own build of FigCraft with mods in it, not an untouched download.",
+    },
+  ],
+});
+credits.set("/store-preview/apps/hyperframes-clip.mp4", {
+  prefix: "Footage: ",
+  maker: "Aerial imagery of fjords and rivers in Arctic Norway",
+  href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+  suffix: " by anotherview, ",
+  more: [
+    {
+      prefix: "",
+      maker: "CC BY 3.0",
+      href: "https://creativecommons.org/licenses/by/3.0/",
+      suffix: ". Shortened, darkened, with titles and a chart added by us.",
+    },
+  ],
+});
+credits.set("/store-preview/apps/photocraft-clip.mp4", {
+  prefix:
+    "Katsushika Hokusai, Under the Wave off Kanagawa. Public domain, Metropolitan Museum of Art reproduction via ",
+  maker: "Wikimedia Commons",
+  href: "https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg",
+  suffix: ".",
+});
+credits.set("/store-preview/apps/lightcraft-clip.mp4", {
+  prefix: "Photo by ",
+  maker: "Tingwei Zhang on Unsplash",
+  href: "https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw",
+  suffix:
+    ". Cropped. Small demo pictures included with LightCraft, MIT or Apache-2.0.",
+});
+credits.set("/store-preview/guides/photocraft/photocraft-hue-clip.mp4", {
+  prefix: "Photo: Flowers at the Desert Botanical Garden, Phoenix, Arizona. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011634320/",
+  suffix: ", Prints and Photographs Division. Cropped.",
+});
+credits.set("/store-preview/guides/lightroom/lightcraft-grid-clip.mp4", {
+  prefix: "Photos: ",
+  ...flowers,
+  more: [
+    { prefix: " and ", ...heceta, suffix: highsmith },
+    {
+      prefix: "; ",
+      ...matterhorn,
+      suffix:
+        " by Tingwei Zhang on Unsplash. All cropped. Small demo pictures included with LightCraft, MIT or Apache-2.0.",
+    },
+  ],
+});
+credits.set("/store-preview/apps/designcraft-clip.mp4", {
+  prefix: "Photo: Point Montara Lighthouse, Montara, California. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011630359/",
+  suffix: ", Prints and Photographs Division. Cropped.",
+});
+credits.set("/store-preview/apps/vectorcraft-clip.mp4", {
+  prefix: "Artwork by the ",
+  maker: "VectorCraft contributors",
+  href: "https://github.com/storytold/vectorcraft",
+  suffix: ", MIT OR Apache-2.0.",
+});
+credits.set("/store-preview/mods/photocraft-check-fringes.mp4", {
+  prefix: "Photo: Heceta Head Lighthouse, Yachats, Oregon. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011630340/",
+  suffix:
+    ", Prints and Photographs Division. Cropped. Shown slightly faster than recorded.",
+});
+credits.set("/store-preview/mods/vscode-agent-workbench.mp4", {
+  prefix: "",
+  maker:
+    "Agent Workbench in VS Code’s Agents window. The project is made up, and the conversation was prepared for this clip.",
+});
+credits.set("/store-preview/mods/vectorcraft-compare-gaps.mp4", {
+  prefix: "",
+  maker: "Icons by Phosphor Icons, MIT License. Arrangement by us.",
+});
+credits.set("/store-preview/apps/soundcraft-clip.mp4", {
+  prefix: "",
+  maker: "Music tracks generated by us. Cropped. Pause at the end shortened.",
+});
+credits.set("/store-preview/guides/photocraft/photocraft-blend-clip.mp4", {
+  prefix: "Photos: ",
+  ...matterhorn,
+  suffix: " by Tingwei Zhang on Unsplash; ",
+  more: [{ prefix: "", ...heceta, suffix: highsmith + ". Both cropped." }],
+});
+credits.set("/store-preview/guides/lightroom/lightcraft-temp-clip.mp4", {
+  prefix: "Photo: Horses at the Cannon Quarter Horse Ranch near Venus, Texas. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2015630916/",
+  suffix:
+    ", Prints and Photographs Division. Small demo pictures included with LightCraft, MIT or Apache-2.0.",
+});
+credits.set("/store-preview/apps/deckcraft-clip.mp4", {
+  prefix: "Photos: ",
+  ...heceta,
+  more: [
+    { prefix: ", ", ...montara },
+    { prefix: ", ", ...arena },
+    { prefix: " and ", ...flowers, suffix: highsmith },
+    {
+      prefix: "; ",
+      ...matterhorn,
+      suffix: " by Tingwei Zhang on Unsplash. All cropped.",
+    },
+  ],
+});
+credits.set("/store-preview/apps/pdfcraft-clip.mp4", {
+  prefix: "Photos: ",
+  ...heceta,
+  more: [
+    { prefix: ", ", ...montara },
+    { prefix: ", ", ...arena },
+    { prefix: ", ", ...flowers },
+    { prefix: " and ", ...sunset, suffix: highsmith },
+    {
+      prefix: "; ",
+      ...matterhorn,
+      suffix: " by Tingwei Zhang on Unsplash. All cropped.",
+    },
+  ],
+});
+credits.set("/store-preview/apps/effectcraft-clip.mp4", {
+  prefix: "Sample project: EffectCraft Intro, included with ",
+  maker: "EffectCraft",
+  href: "https://github.com/storytold/effectcraft",
+  suffix:
+    ". Copyright (c) 2026 ArtCraft Team and the EffectCraft contributors, MIT License.",
+});
+credits.set("/store-preview/mods/super-productivity-focus3.mp4", {
+  prefix: "",
+  maker: "Sample tasks made up by us.",
+});
+credits.set("/store-preview/mods/openpencil-remap-fonts.mp4", {
+  prefix:
+    "Poster made by us. Mountain image: Katsushika Hokusai, Rain Below the Mountain, early 1830s. ",
+  maker: "Cleveland Museum of Art",
+  href: "https://clevelandart.org/art/1940.1002",
+  suffix: ", CC0 (1940.1002). Cropped.",
+});
+credits.set("/store-preview/mods/pdfcraft-find-blanks.mp4", {
+  prefix: "Photos: ",
+  ...heceta,
+  more: [
+    {
+      prefix: ", ",
+      maker: "saguaro in the Sonoran Desert",
+      href: "https://www.loc.gov/item/2018703803/",
+    },
+    {
+      prefix: " and ",
+      maker: "horses near Venus, Texas",
+      href: "https://www.loc.gov/item/2015630916/",
+      suffix: highsmith,
+    },
+    {
+      prefix:
+        ". Painting: Frederic Edwin Church, Twilight in the Wilderness, 1860. ",
+      maker: "Cleveland Museum of Art",
+      href: "https://clevelandart.org/art/1965.233",
+      suffix: ", CC0 (1965.233). All cropped.",
+    },
+  ],
+});
+credits.set("/store-preview/mods/lightcraft-blink-compare.mp4", {
+  prefix: "Photo by ",
+  maker: "Tingwei Zhang on Unsplash",
+  href: "https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw",
+  suffix: ". Cropped. Black-and-white version by us.",
+});
+credits.set("/store-preview/guides/illustrator/vectorcraft-sail-clip.mp4", {
+  prefix: "",
+  maker: "Artwork by us.",
+});
+credits.set(
+  "/store-preview/guides/photocraft/photocraft-black-white-clip.mp4",
+  {
+    prefix: "Photo: Flowers at the Desert Botanical Garden, Phoenix, Arizona. ",
+    maker: "Carol M. Highsmith Archive, Library of Congress",
+    href: "https://www.loc.gov/item/2011634320/",
+    suffix: ", Prints and Photographs Division. Cropped.",
+  },
+);
+credits.set("/store-preview/guides/word/wordcraft-report-clip.mp4", {
+  prefix: "Photo: Yosemite Valley, California. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011634720/",
+  suffix: ", Prints and Photographs Division. Cropped.",
+});
+credits.set("/store-preview/guides/figma-alternatives/figcraft-sun-clip.mp4", {
+  prefix: "",
+  maker: "Artwork by us.",
+});
+credits.set("/store-preview/guides/figcraft/figcraft-resize-clip.mp4", {
+  prefix: "Painting: Frederic Edwin Church, Twilight in the Wilderness, 1860. ",
+  maker: "Cleveland Museum of Art",
+  href: "https://clevelandart.org/art/1965.233",
+  suffix: ", CC0 (1965.233). Cropped.",
+});
+credits.set("/store-preview/guides/indesign/designcraft-sun-clip.mp4", {
+  prefix: "Print: Katsushika Hokusai, South Wind, Clear Sky, early 1830s. ",
+  maker: "Cleveland Museum of Art",
+  href: "https://clevelandart.org/art/1930.189",
+  suffix: ", CC0 (1930.189). Cropped. We added the red sun.",
+});
+credits.set(
+  "/store-preview/guides/designcraft/designcraft-text-wrap-clip.mp4",
+  {
+    prefix: "Painting: Emilie Preyer, Still Life with Fruit, 1873. ",
+    maker: "Cleveland Museum of Art",
+    href: "https://clevelandart.org/art/1915.723",
+    suffix: ", CC0 (1915.723).",
+  },
+);
+credits.set("/store-preview/apps/compositor-clip.mp4", {
+  prefix: "Photo: Heceta Head Lighthouse, Yachats, Oregon. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011630340/",
+  suffix: ", Prints and Photographs Division. Cropped.",
+});
+credits.set("/store-preview/apps/drawdb-clip.mp4", {
+  prefix: "",
+  maker: "Sample database made up by us.",
+});
+credits.set("/store-preview/apps/squoosh-clip.mp4", {
+  prefix: "Photo: butterfly at the Sophia M. Sachs Butterfly House, Missouri. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2020742760/",
+  suffix: ", Prints and Photographs Division. Cropped.",
+});
+credits.set("/store-preview/guides/lightroom/lightcraft-light-clip.mp4", {
+  prefix: "Painting: Emilie Preyer, Still Life with Fruit, 1873. ",
+  maker: "Cleveland Museum of Art",
+  href: "https://clevelandart.org/art/1915.723",
+  suffix: ", CC0 (1915.723). Cropped.",
+});
+credits.set("/store-preview/guides/lightroom/lightcraft-nightfall-clip.mp4", {
+  prefix: "Photo: Point Montara Lighthouse, Montara, California. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011630359/",
+  suffix: ", Prints and Photographs Division. Cropped.",
+});
+
+export const pictureCredit = (src: string) => credits.get(src);
+
+/** Whether a clip's license asks for a credit. Public domain and our own work don't. */
+export function needsCredit(src: string) {
+  const credit = credits.get(src.split("?")[0] ?? src);
+  if (!credit) return false;
+  return [credit, ...(credit.more ?? [])].some(
+    ({ prefix, maker, suffix = "" }) =>
+      /\b(MIT|Apache|BSD|GPL|CC BY)\b/.test(prefix + maker + suffix),
+  );
+}

@@ -208,7 +208,7 @@ frontmatter `name` 和 `description` 由代理的工具系统用于技能发现�
 | --------- | ------------------ | ---------------------------------------------------------- |
 | `both`    | 是（默认）         | Skills 对于应用内代理有用。当省略 `scope` 时，这是默认值。 |
 | `runtime` | 是                 | Skills 仅适用于应用内运行时代理。                          |
-| `dev`     | 否                 | Skills 仅适用于人类的编码代理（例如 Claude 代码）。        |
+| `dev`     | 否                 | Skills 仅适用于人类的编码代理（例如 Claude Code）。        |
 
 ```markdown
 ---
@@ -258,12 +258,12 @@ Fix issue $issue on branch $branch. Everything typed after the command: $ARGUMEN
 
 ### 向您的编码代理公开仅限开发的技能 {#dev-only-skills}
 
-代理本机运行时从 `.agents/skills/` 读取 skills。 Claude 代码独立从 `.claude/skills/` 读取 skills。要使编码代理可用但对运行时代理隐藏的技能：
+Agent-Native 运行时从 `.agents/skills/` 读取 skills。 Claude Code 独立从 `.claude/skills/` 读取 skills。要使编码代理可用但对运行时代理隐藏的技能：
 
 - 将其标记为 `.agents/skills/<name>/SKILL.md` 中的 `scope: dev`，以便运行时代理永远不会加载它，和/或
-- 将技能放置或镜像到 `.claude/skills/<name>/SKILL.md` 下，以便 Claude 代码拾取它。
+- 将技能放置或镜像到 `.claude/skills/<name>/SKILL.md` 下，以便 Claude Code 拾取它。
 
-这取代了依赖 Claude 代码仅读取 `.claude/skills` 的旧技巧 - `scope: dev` 使开发与运行时分割成为一流的显式选择。
+这取代了依赖 Claude Code 仅读取 `.claude/skills` 的旧技巧 - `scope: dev` 使开发与运行时分割成为一流的显式选择。
 
 <Diagram id="doc-block-ua3x18" title={"哪个代理加载哪个技能"} summary={"范围决定应用程序内运行时代理是否看到技能。开发技能仅对您的编码代理可见。"}>
 
@@ -433,13 +433,13 @@ Vercel Labs `skills` 适配器是便携式 `skills/<name>/SKILL.md` 捆绑包
 Vercel/open Skills CLI 的存储库源； `skills.sh` 是一个发现，并且
 排行榜目录，而不是npm风格的包命名空间。
 
-Claude 代码市场适配器写入
+Claude Code 市场适配器写入
 `adapters/claude-marketplace/.claude-plugin/marketplace.json` 加一个嵌套
 包含 `skills/<name>/SKILL.md` 和 `.mcp.json` 的插件目录。在Claude
 编码，添加市场，安装`agent-native-assets@agent-native-apps`，
 重新加载插件，然后从 `/mcp` 验证仅限 URL 的 MCP 连接器。
 
-生成的插件清单设置为自动更新：Claude 代码
+生成的插件清单设置为自动更新：Claude Code
 市场入口集 `autoUpdate: true`（带有 commit-SHA 版本控制）和
 Codex 插件 `version` 嵌入捆绑的 skills 和 MCP 的内容哈希
 端点，因此安装的插件无需重新打包即可获取技能更改。
@@ -471,7 +471,7 @@ npx @agent-native/core@latest skills update scaffold --project
 ```
 
 `AGENTS.md` 和 `.agents/skills` 保持规范。更新命令还可以修复
-Claude 兼容性链接（`CLAUDE.md` 和 `.claude/skills`），因此 Claude 代码可见
+Claude 兼容性链接（`CLAUDE.md` 和 `.claude/skills`），因此 Claude Code 可以看到
 相同的说明，无需维护第二个副本。
 
 ## 接下来 {#whats-next}

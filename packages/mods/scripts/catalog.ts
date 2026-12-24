@@ -13,7 +13,7 @@ import {
 } from "../../docs/app/components/store-site/store-mods-text";
 import { readModPackage } from "../desktop/modPackage.ts";
 import type { StoreClip } from "../desktop/store/videoPlayback.ts";
-import { nativeApps } from "../src/registry.ts";
+import { nativeApps } from "../src/native-apps.ts";
 
 const root = join(import.meta.dirname, "../../../mods");
 const read = (path: string) => readFileSync(join(root, path), "utf8");
@@ -113,12 +113,11 @@ const index = {
     ...apps,
     ...nativeApps
       .filter((native) => !apps.some((a) => a.id === native.id))
-      .map(({ id, name, repo }) => ({
+      .map(({ id, name, repo, aliases }) => ({
         id,
         name,
         source: "https://github.com/" + repo,
-        aliases:
-          id === "vscode" ? ["VS Code", "Visual Studio Code"] : undefined,
+        aliases,
       })),
     ...(!apps.some((a) => String(a.id) === "actual-budget")
       ? [
@@ -155,8 +154,8 @@ const index = {
         title: modName(id),
         summary: modSummary(id),
         url:
-          "https://www.agent-native.com/apps/" +
-          (hasPublicModPage(mod) ? "mods/" + id + "/" : "?tab=mods&mod=" + id),
+          "https://www.agent-native.com/apps/mods/" +
+          (hasPublicModPage(mod) ? id + "/" : ""),
         status: packages.has(id) ? "source" : "desktop",
         source: packages.get(id),
       };
@@ -170,9 +169,24 @@ const index = {
 };
 for (const id of targets.keys())
   if (!index.apps.some((a) => a.id === id)) throw Error("Missing target " + id);
+async function formatted(file: string, value: unknown) {
+  const { code, errors } = await format(file, JSON.stringify(value, null, 2), {
+    printWidth: 80,
+  });
+  if (errors.length) throw Error(errors.map((e) => e.message).join("\n"));
+  return code;
+}
 const output = "../docs/public/mods/index.json";
-const { code, errors } = await format(output, JSON.stringify(index, null, 2));
-if (errors.length) throw Error(errors.map((e) => e.message).join("\n"));
+const code = await formatted(output, index);
+// The website shows a terminal command for these.
+const commandMods = "../docs/app/components/store-site/store-command-mods.json";
+writeFileSync(
+  commandMods,
+  await formatted(
+    commandMods,
+    mods.filter(({ id }) => packages.has(id)).map(({ id }) => id),
+  ),
+);
 writeFileSync(
   "desktop/store/store-mod-videos.json",
   JSON.stringify(videos, null, 2) + "\n",

@@ -18,7 +18,7 @@ type Job = {
   rounds?: number[];
   /** Seconds. One number stands for three steady rounds. */
   times: Partial<Record<string, number | Rounds>>;
-  actions?: 1 | 8;
+  actions?: 1 | 4 | 7 | 8 | 20;
 };
 const rounds = (time: number | Rounds) =>
   (typeof time === "number" ? [time, time, time] : time).map((s) => s * 1000);
@@ -49,7 +49,11 @@ function trialOf(jobs: readonly Job[]): Trial {
     })),
   };
 }
-const pair = (fast: number | Rounds, slow: number | Rounds, actions?: 1 | 8) =>
+const pair = (
+  fast: number | Rounds,
+  slow: number | Rounds,
+  actions?: 1 | 4 | 7 | 8 | 20,
+) =>
   ({ times: { Fast: fast, Slow: slow }, ...(actions && { actions }) }) as Job;
 type Tasks = Trial["runs"][number]["tasks"];
 const names = ["Fast", "Slow"];
@@ -169,6 +173,15 @@ it("allows a tenth of a second for each repeated action", () => {
     { score: 100 },
   ]);
   expect(withoutQuickTasks(three(pair(0.4, 0.8, 8)))).toBeUndefined();
+  // Every repeat count gets the same tenth of a second per action.
+  for (const actions of [4, 7, 20] as const) {
+    expect(
+      speedScores(names, three(pair(0.8, 4 * (0.8 + actions / 10), actions))),
+    ).toEqual([{ score: 100 }, { score: expect.closeTo(25, 10) }]);
+    expect(
+      speedScores(names, three(pair(0.8, 0.8 + actions / 10, actions))),
+    ).toEqual([{ score: 100 }, { score: 100 }]);
+  }
   // Eight actions in one app can’t be compared with one in another.
   const trial = three(pair(1, 2));
   const uneven = {
@@ -349,11 +362,11 @@ it("gives an app that skipped a graded job no grade, and keeps the job", () => {
 it("shows a borderline grade with its range", () => {
   const range = [88.71, 90.53] as const;
   expect(gradeText({ value: 89.43, range })).toBe(
-    "B · 89.4/100, borderline (88.7 to 90.5)",
+    "B · 89.4/100, borderline (88.7 to 90.5 with one round left out)",
   );
   const html = renderToStaticMarkup(<Grade value={89.43} range={range} />);
   expect(html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")).toContain(
-    "B 89.4 borderline 88.7 to 90.5",
+    "B 89.4 borderline 88.7 to 90.5 with one round left out",
   );
   expect(renderToStaticMarkup(<Grade value={89.43} />)).not.toContain(
     "borderline",

@@ -116,7 +116,7 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
     rows: [
       [
         "Sketch during a call",
-        "Draw beside a paragraph copied into the tab.",
+        "Draw beside a paragraph you’ve typed.",
         "Draw directly on the meeting page.",
       ],
       [
@@ -161,7 +161,7 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Review a schema change",
-        "Send an export for review. The Store edition has no live coediting.",
+        "Send an export for review. The Agent-Native version has no live coediting.",
         "Edit DBML together if the host has a paid plan.",
       ],
       [
@@ -298,7 +298,7 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Keep a VBA report",
-        "GridCraft opens XLSM files but can’t run VBA. The Store downloads an XLSX copy without the macros.",
+        "GridCraft opens XLSM files but can’t run VBA. Save As in the Agent-Native version downloads an XLSX copy without the macros.",
         "Copy the figures only. Univer can’t run the macro.",
         "Save as XLSM. Saving as XLSX removes the VBA code.",
       ],

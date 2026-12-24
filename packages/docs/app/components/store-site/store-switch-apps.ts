@@ -120,7 +120,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Import from one Chrome profile", // i18n-ignore: English editorial edition only.
         detail:
-          "Open Brave from the Store. Choose Bookmarks → Import Bookmarks and Settings, then select the Chrome profile you use most. Check a nested bookmark folder, then test your password manager on a familiar site. Chrome passwords may require a separate transfer, so keep your original profile available.",
+          "Open Brave in Apps & Mods (called Store in older versions). Choose Bookmarks → Import Bookmarks and Settings, then select the Chrome profile you use most. Check a nested bookmark folder, then test your password manager on a familiar site. Chrome passwords may require a separate transfer, so keep your original profile available.",
         label: "Brave’s import instructions", // i18n-ignore: English editorial edition only.
         url: "https://support.brave.app/hc/en-us/articles/360019782291-How-do-I-import-or-export-browsing-data",
       },
@@ -146,8 +146,8 @@ export const appsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Using RustyFiles alongside Finder", // i18n-ignore: English editorial edition only.
         detail:
-          "The Store offers RustyFiles 1.3.0 for Apple silicon Macs running macOS 26 or later. The Mac app is in beta. Finder stays your default file manager. Use it for AirDrop and for creating Smart Folders.",
-        label: "RustyFiles in the Store", // i18n-ignore: English editorial edition only.
+          "Agent-Native offers RustyFiles 1.3.0 for Apple silicon Macs running macOS 26 or later. The Mac app is in beta. Finder stays your default file manager. Use it for AirDrop and for creating Smart Folders.",
+        label: "RustyFiles in Apps & Mods", // i18n-ignore: English editorial edition only.
         url: "https://github.com/BuilderIO/agent-native/blob/main/mods/rustyfiles/README.md",
       },
     ],
@@ -269,7 +269,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   todoist: {
-    lead: "Super Productivity pairs a daily planner with a timer for each task. It’s a good place to find out why a morning of short tasks takes all day. If you plan on a laptop and check tasks on your phone, keep Todoist. The Store edition of Super Productivity saves tasks on this device. Our task-entry trial used Quick Add. The Quick capture example below requires a separate mod.",
+    lead: "Super Productivity pairs a daily planner with a timer for each task. It’s a good place to find out why a morning of short tasks takes all day. If you plan on a laptop and check tasks on your phone, keep Todoist. The Agent-Native version of Super Productivity saves tasks on this device. Our task-entry trial used Quick Add. The Quick capture example below requires a separate mod.",
     options: {
       "super-productivity": {
         fit: "Compare the time you planned with the time you spent.",
@@ -296,7 +296,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   pixelmator: {
-    lead: "Keep your original Pixelmator Pro project. Export a PSD copy and open that in PhotoCraft to check the text and masks. Our JPEG resize test in LightCraft didn’t check layers. For a whole shoot of RAW files, start with LightCraft. If you mainly assemble finished images into a layout, try Compositor.",
+    lead: "Keep your original Pixelmator Pro project. Export a PSD copy and open that in PhotoCraft to check the text and masks. Our JPEG resize test in LightCraft didn’t check layers. For a whole shoot, try LightCraft. If you shoot RAW, use its Mac app: the web edition in Agent-Native Desktop crashed every time we used RAW photos. If you mainly assemble finished images into a layout, try Compositor.",
     options: {
       compositor: {
         fit: "Arrange finished images in layers.",
@@ -309,7 +309,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
           "Use Save As and choose PhotoCraft to keep a .pcraft project. Reopen it and paint on the mask again. If the canvas still shows transparent areas after you disable the mask, export a PNG to check the result. Reopening the saved project refreshed our view.",
       },
       lightcraft: {
-        fit: "Develop a set of RAW photos.",
+        fit: "Give a set of photos one look.",
         detail:
           "Choose three frames from the same session. Apply a consistent look, then correct exposure on just the darkest frame. Use the Blink compare mod to check the eyes at the same magnification before choosing your final shot.",
       },

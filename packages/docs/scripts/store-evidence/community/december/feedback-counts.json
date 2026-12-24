@@ -1,31 +1,56 @@
 {
   "Ableton Live": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [40, 7, 16]
+        "counts": [39, 7, 16],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "HomeRecording",
+        "counts": [3, 0, 2],
+        "href": "https://homerecording.com/bbs/"
       }
     ]
   },
   "Adobe Acrobat": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [5, 1, 38]
+        "counts": [3, 1, 31],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "PrintPlanet",
+        "counts": [0, 0, 12],
+        "href": "https://printplanet.com/forums/"
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [3, 0, 2],
+        "href": "https://talk.macpowerusers.com/"
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [0, 0, 1],
+        "href": "https://talk.tidbits.com/"
       }
     ]
   },
   "Adobe After Effects": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [20, 3, 17]
+        "counts": [19, 2, 16],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "DVXuser",
+        "counts": [1, 0, 1],
+        "href": "https://www.dvxuser.com/"
       }
     ],
     "bugReports": {
@@ -36,12 +61,17 @@
     }
   },
   "Adobe Audition": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [8, 0, 2]
+        "counts": [8, 0, 2],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "HomeRecording",
+        "counts": [0, 0, 1],
+        "href": "https://homerecording.com/bbs/"
       }
     ],
     "bugReports": {
@@ -49,46 +79,117 @@
     }
   },
   "Adobe Illustrator": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [18, 4, 25]
+        "counts": [18, 3, 24],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "PrintPlanet",
+        "counts": [0, 1, 3],
+        "href": "https://printplanet.com/forums/"
+      },
+      {
+        "label": "Graphic Design Forum",
+        "counts": [2, 0, 1],
+        "href": "https://www.graphicdesignforum.com/"
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [0, 0, 1],
+        "href": "https://talk.macpowerusers.com/"
       }
     ]
   },
   "Adobe InDesign": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [19, 0, 21]
+        "counts": [19, 0, 21],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Graphic Design Forum",
+        "counts": [5, 0, 4],
+        "href": "https://www.graphicdesignforum.com/"
+      },
+      {
+        "label": "PrintPlanet",
+        "counts": [1, 2, 2],
+        "href": "https://printplanet.com/forums/"
       }
     ]
   },
   "Adobe Lightroom": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [24, 2, 27]
+        "counts": [18, 1, 23],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Talk Photography",
+        "counts": [22, 8, 23],
+        "href": "https://www.talkphotography.co.uk/"
+      },
+      {
+        "label": "Cameraderie",
+        "counts": [13, 3, 7],
+        "href": "https://cameraderie.org/"
+      },
+      {
+        "label": "Alphashooters",
+        "counts": [4, 0, 8],
+        "href": "https://www.alphashooters.com/community/"
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [3, 1, 6],
+        "href": "https://talk.macpowerusers.com/"
+      },
+      {
+        "label": "The Photo Forum",
+        "counts": [4, 1, 2],
+        "href": "https://www.thephotoforum.com/"
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [3, 0, 0],
+        "href": "https://forum.level1techs.com/"
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [2, 0, 1],
+        "href": "https://talk.tidbits.com/"
+      },
+      {
+        "label": "DISboards",
+        "counts": [0, 1, 0],
+        "href": "https://www.disboards.com/"
+      },
+      {
+        "label": "Graphic Design Forum",
+        "counts": [1, 0, 0],
+        "href": "https://www.graphicdesignforum.com/"
       }
     ]
   },
   "AFFiNE": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [1, 2, 3]
+        "counts": [1, 2, 3],
+        "href": "https://news.ycombinator.com/"
       },
       {
         "label": "Linux app store reviews",
-        "counts": [1, 0, 0]
+        "counts": [1, 0, 0],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/pro.affine.app"
       }
     ]
   },
@@ -106,16 +207,17 @@
     }
   },
   "AppFlowy": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [2, 2, 2]
+        "counts": [2, 2, 2],
+        "href": "https://news.ycombinator.com/"
       },
       {
         "label": "Linux app store reviews",
-        "counts": [13, 6, 14]
+        "counts": [13, 6, 14],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/io.appflowy.AppFlowy"
       }
     ],
     "bugReports": {
@@ -123,42 +225,72 @@
     }
   },
   "Apple Notes": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [37, 2, 26]
+        "counts": [37, 2, 26],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [10, 1, 2],
+        "href": "https://talk.macpowerusers.com/"
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [1, 0, 1],
+        "href": "https://talk.tidbits.com/"
       }
     ]
   },
   "Arc": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [34, 8, 15]
+        "counts": [34, 8, 15],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [26, 3, 9],
+        "href": "https://talk.macpowerusers.com/"
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [8, 0, 6],
+        "href": "https://talk.tidbits.com/"
       }
     ]
   },
   "ArmorPaint": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [0, 0, 2]
+        "counts": [0, 0, 2],
+        "href": "https://news.ycombinator.com/"
       }
     ]
   },
   "Audacity": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [25, 4, 41]
+        "counts": [25, 4, 41],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "HomeRecording",
+        "counts": [0, 2, 0],
+        "href": "https://homerecording.com/bbs/"
+      },
+      {
+        "label": "Hydrogenaudio",
+        "counts": [0, 0, 1],
+        "href": "https://hydrogenaudio.org/"
       }
     ],
     "bugReports": {
@@ -166,26 +298,37 @@
     }
   },
   "AutoCAD": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [17, 1, 34]
+        "counts": [17, 1, 34],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Family Woodworking",
+        "counts": [0, 0, 1],
+        "href": "https://familywoodworking.org/forums/"
       }
     ]
   },
   "Brave Browser": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [25, 2, 8]
+        "counts": [25, 2, 8],
+        "href": "https://news.ycombinator.com/"
       },
       {
         "label": "Linux app store reviews",
-        "counts": [22, 2, 8]
+        "counts": [22, 2, 8],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/com.brave.Browser"
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [3, 0, 1],
+        "href": "https://forum.level1techs.com/"
       }
     ]
   },
@@ -196,42 +339,77 @@
     }
   },
   "CapCut": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [11, 1, 4]
+        "counts": [11, 1, 4],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "DVXuser",
+        "counts": [1, 0, 0],
+        "href": "https://www.dvxuser.com/"
       }
     ]
   },
   "ChatGPT": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [21, 3, 13]
+        "counts": [21, 3, 13],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [11, 7, 12],
+        "href": "https://talk.macpowerusers.com/"
+      },
+      {
+        "label": "DISboards",
+        "counts": [10, 1, 2],
+        "href": "https://www.disboards.com/"
+      },
+      {
+        "label": "Absolute Write",
+        "counts": [2, 2, 5],
+        "href": "https://absolutewrite.com/forums/"
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [2, 0, 0],
+        "href": "https://talk.tidbits.com/"
       }
     ]
   },
   "Claude Code": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [22, 4, 14]
+        "counts": [21, 4, 11],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [11, 0, 0],
+        "href": "https://talk.macpowerusers.com/"
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [3, 0, 0],
+        "href": "https://talk.tidbits.com/"
       }
     ]
   },
   "CodeEdit": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [1, 0, 0]
+        "counts": [1, 0, 0],
+        "href": "https://news.ycombinator.com/"
       }
     ],
     "bugReports": {
@@ -239,12 +417,17 @@
     }
   },
   "ComfyUI": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [47, 4, 18]
+        "counts": [47, 4, 18],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [2, 1, 3],
+        "href": "https://forum.level1techs.com/"
       }
     ]
   },
@@ -261,36 +444,47 @@
     }
   },
   "Conductor": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [24, 3, 23]
+        "counts": [24, 3, 23],
+        "href": "https://news.ycombinator.com/"
       }
     ]
   },
   "Cursor": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [41, 1, 12]
+        "counts": [41, 1, 12],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [2, 0, 0],
+        "href": "https://talk.macpowerusers.com/"
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [1, 0, 0],
+        "href": "https://talk.tidbits.com/"
       }
     ]
   },
   "DataGrip": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [57, 8, 16]
+        "counts": [56, 7, 16],
+        "href": "https://news.ycombinator.com/"
       },
       {
         "label": "Linux app store reviews",
-        "counts": [2, 0, 2]
+        "counts": [2, 0, 2],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/io.snapcraft.datagrip-UueDuFgOtZpJgI0RDYnfpRL0QVOV08si"
       }
     ]
   },
@@ -301,16 +495,17 @@
     }
   },
   "DBeaver": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [45, 6, 28]
+        "counts": [45, 6, 28],
+        "href": "https://news.ycombinator.com/"
       },
       {
         "label": "Linux app store reviews",
-        "counts": [1, 0, 0]
+        "counts": [1, 0, 0],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/io.snapcraft.dbeaver-ce-3faKn1hkBHHE6SCJ1W3QDTPWRlumswc4"
       }
     ]
   },
@@ -321,10 +516,17 @@
     }
   },
   "DesignCraft": {
-    "sources": [],
+    "sources": [
+      {
+        "label": "PrintPlanet",
+        "counts": [1, 0, 0],
+        "href": "https://printplanet.com/forums/"
+      }
+    ],
     "bugReports": {
       "GitHub": 41
-    }
+    },
+    "finalCheck": true
   },
   "drawDB": {
     "sources": [],
@@ -333,12 +535,27 @@
     }
   },
   "Dropbox": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [18, 4, 34]
+        "counts": [18, 4, 34],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [14, 1, 5],
+        "href": "https://talk.macpowerusers.com/"
+      },
+      {
+        "label": "Absolute Write",
+        "counts": [2, 1, 2],
+        "href": "https://absolutewrite.com/forums/"
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [0, 0, 2],
+        "href": "https://talk.tidbits.com/"
       }
     ]
   },
@@ -349,12 +566,12 @@
     }
   },
   "Excalidraw": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [59, 0, 10]
+        "counts": [59, 0, 10],
+        "href": "https://news.ycombinator.com/"
       }
     ]
   },
@@ -365,56 +582,102 @@
     }
   },
   "Figma": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [20, 2, 26]
+        "counts": [20, 2, 26],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Graphic Design Forum",
+        "counts": [1, 1, 0],
+        "href": "https://www.graphicdesignforum.com/"
+      },
+      {
+        "label": "PrintPlanet",
+        "counts": [0, 1, 1],
+        "href": "https://printplanet.com/forums/"
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [1, 0, 0],
+        "href": "https://talk.macpowerusers.com/"
       }
     ]
   },
   "FilmCraft": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [2, 0, 1]
+        "counts": [2, 0, 1],
+        "href": "https://news.ycombinator.com/"
       }
     ]
   },
   "Final Cut Pro": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [27, 3, 10]
+        "counts": [18, 2, 6],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "DVXuser",
+        "counts": [5, 0, 0],
+        "href": "https://www.dvxuser.com/"
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [2, 0, 0],
+        "href": "https://talk.macpowerusers.com/"
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [2, 0, 0],
+        "href": "https://talk.tidbits.com/"
       }
     ]
   },
   "Finder": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [16, 0, 70]
+        "counts": [16, 0, 70],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [3, 0, 5],
+        "href": "https://talk.macpowerusers.com/"
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [1, 1, 6],
+        "href": "https://talk.tidbits.com/"
       }
     ]
   },
   "FreeCAD": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [26, 10, 47]
+        "counts": [25, 10, 46],
+        "href": "https://news.ycombinator.com/"
       },
       {
         "label": "Linux app store reviews",
-        "counts": [31, 1, 8]
+        "counts": [31, 1, 8],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/org.freecad.FreeCAD"
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [1, 0, 3],
+        "href": "https://forum.level1techs.com/"
       }
     ]
   },
@@ -431,81 +694,153 @@
     }
   },
   "Ghostty": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [49, 2, 15]
+        "counts": [49, 2, 15],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [2, 0, 1],
+        "href": "https://talk.macpowerusers.com/"
       }
     ]
   },
   "Gmail": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [10, 2, 27]
+        "counts": [10, 2, 27],
+        "href": "https://news.ycombinator.com/"
       },
       {
         "label": "SiteJabber",
         "reviewYears": "2007 to 2022",
-        "counts": [53, 10, 23]
+        "counts": [53, 10, 23],
+        "href": "https://www.sitejabber.com/reviews/gmail.com"
       },
       {
         "label": "SoftwareSuggest",
-        "counts": [17, 1, 0]
+        "counts": [17, 1, 0],
+        "href": "https://www.softwaresuggest.com/gmail/reviews"
+      },
+      {
+        "label": "DISboards",
+        "counts": [0, 0, 1],
+        "href": "https://www.disboards.com/"
       }
     ]
   },
   "Google Calendar": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [25, 2, 44]
+        "counts": [25, 2, 44],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "DISboards",
+        "counts": [2, 0, 0],
+        "href": "https://www.disboards.com/"
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [0, 0, 2],
+        "href": "https://talk.macpowerusers.com/"
       }
     ]
   },
   "Google Chrome": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [13, 1, 26]
+        "counts": [13, 1, 25],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [6, 0, 7],
+        "href": "https://talk.macpowerusers.com/"
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [1, 1, 4],
+        "href": "https://talk.tidbits.com/"
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [0, 0, 3],
+        "href": "https://forum.level1techs.com/"
       }
     ]
   },
   "Google Docs": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [23, 3, 23]
+        "counts": [23, 3, 23],
+        "href": "https://news.ycombinator.com/"
       }
     ]
   },
   "Google Photos": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [27, 2, 28]
+        "counts": [27, 2, 28],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Cameraderie",
+        "counts": [1, 1, 1],
+        "href": "https://cameraderie.org/"
+      },
+      {
+        "label": "DISboards",
+        "counts": [2, 0, 0],
+        "href": "https://www.disboards.com/"
+      },
+      {
+        "label": "Talk Photography",
+        "counts": [0, 0, 2],
+        "href": "https://www.talkphotography.co.uk/"
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [2, 0, 0],
+        "href": "https://talk.tidbits.com/"
       }
     ]
   },
   "Google Sheets": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [43, 2, 36]
+        "counts": [43, 2, 36],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [4, 0, 3],
+        "href": "https://talk.macpowerusers.com/"
+      },
+      {
+        "label": "DISboards",
+        "counts": [2, 0, 0],
+        "href": "https://www.disboards.com/"
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [1, 0, 0],
+        "href": "https://talk.tidbits.com/"
       }
     ]
   },
@@ -516,16 +851,17 @@
     }
   },
   "GridCraft": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [5, 0, 1]
+        "counts": [5, 0, 1],
+        "href": "https://news.ycombinator.com/"
       },
       {
         "label": "Linux app store reviews",
-        "counts": [2, 0, 1]
+        "counts": [2, 0, 1],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/ai.storyteller.gridcraft"
       }
     ],
     "bugReports": {
@@ -539,12 +875,12 @@
     }
   },
   "HyperFrames": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [1, 1, 1]
+        "counts": [1, 1, 1],
+        "href": "https://news.ycombinator.com/"
       }
     ],
     "bugReports": {
@@ -552,40 +888,52 @@
     }
   },
   "Immich": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [45, 4, 17]
+        "counts": [45, 4, 17],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [9, 0, 6],
+        "href": "https://forum.level1techs.com/"
       }
     ]
   },
   "Kdenlive": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [50, 6, 16]
+        "counts": [50, 6, 16],
+        "href": "https://news.ycombinator.com/"
       },
       {
         "label": "Linux app store reviews",
-        "counts": [21, 2, 16]
+        "counts": [21, 2, 16],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/org.kde.kdenlive.desktop"
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [4, 0, 1],
+        "href": "https://forum.level1techs.com/"
       }
     ]
   },
   "Lapce": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [10, 3, 19]
+        "counts": [10, 3, 19],
+        "href": "https://news.ycombinator.com/"
       },
       {
         "label": "Linux app store reviews",
-        "counts": [6, 1, 5]
+        "counts": [6, 1, 5],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/dev.lapce.lapce"
       }
     ],
     "bugReports": {
@@ -593,58 +941,77 @@
     }
   },
   "LibreCAD": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [3, 0, 4]
+        "counts": [3, 0, 4],
+        "href": "https://news.ycombinator.com/"
       },
       {
         "label": "Linux app store reviews",
-        "counts": [1, 0, 2]
+        "counts": [1, 0, 2],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/org.librecad.librecad"
       }
     ]
   },
   "LibreOffice Calc": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [31, 1, 19]
+        "counts": [30, 1, 19],
+        "href": "https://news.ycombinator.com/"
       },
       {
         "label": "Linux app store reviews",
-        "counts": [1, 0, 2]
+        "counts": [1, 0, 2],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/org.libreoffice.LibreOffice"
       }
     ]
   },
   "LibreOffice Writer": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [16, 3, 20]
+        "counts": [16, 3, 20],
+        "href": "https://news.ycombinator.com/"
       },
       {
         "label": "Linux app store reviews",
-        "counts": [2, 0, 1]
+        "counts": [2, 0, 1],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/org.libreoffice.LibreOffice"
+      },
+      {
+        "label": "Absolute Write",
+        "counts": [6, 1, 10],
+        "href": "https://absolutewrite.com/forums/"
       }
     ]
   },
   "LightCraft": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [1, 1, 7]
+        "counts": [1, 1, 7],
+        "href": "https://news.ycombinator.com/"
       },
       {
         "label": "Linux app store reviews",
-        "counts": [2, 0, 1]
+        "counts": [2, 0, 1],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/ai.storyteller.lightcraft"
+      },
+      {
+        "label": "Cameraderie",
+        "counts": [2, 1, 0],
+        "href": "https://cameraderie.org/"
+      },
+      {
+        "label": "Talk Photography",
+        "counts": [0, 0, 2],
+        "href": "https://www.talkphotography.co.uk/"
       }
     ],
     "bugReports": {
@@ -652,22 +1019,22 @@
     }
   },
   "Loom": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [32, 5, 14]
+        "counts": [32, 5, 14],
+        "href": "https://news.ycombinator.com/"
       }
     ]
   },
   "Lucidchart": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [9, 4, 5]
+        "counts": [9, 4, 5],
+        "href": "https://news.ycombinator.com/"
       }
     ]
   },
@@ -678,12 +1045,12 @@
     }
   },
   "Manus": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [22, 4, 7]
+        "counts": [22, 4, 7],
+        "href": "https://news.ycombinator.com/"
       }
     ],
     "bugReports": {
@@ -692,22 +1059,22 @@
     }
   },
   "MarkText": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [3, 0, 1]
+        "counts": [3, 0, 1],
+        "href": "https://news.ycombinator.com/"
       }
     ]
   },
   "Material Maker": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [1, 0, 0]
+        "counts": [1, 0, 0],
+        "href": "https://news.ycombinator.com/"
       }
     ]
   },
@@ -730,12 +1097,27 @@
     }
   },
   "Microsoft Excel": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [22, 4, 36]
+        "counts": [22, 4, 36],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "DISboards",
+        "counts": [4, 1, 1],
+        "href": "https://www.disboards.com/"
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [2, 0, 0],
+        "href": "https://talk.tidbits.com/"
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [1, 0, 0],
+        "href": "https://talk.macpowerusers.com/"
       }
     ],
     "bugReports": {
@@ -743,32 +1125,67 @@
     }
   },
   "Microsoft OneNote": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [26, 5, 37]
+        "counts": [24, 5, 37],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [3, 1, 2],
+        "href": "https://talk.tidbits.com/"
+      },
+      {
+        "label": "Absolute Write",
+        "counts": [3, 0, 0],
+        "href": "https://absolutewrite.com/forums/"
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [0, 2, 1],
+        "href": "https://talk.macpowerusers.com/"
       }
     ]
   },
   "Microsoft Outlook": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [6, 1, 40]
+        "counts": [6, 1, 40],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [2, 0, 6],
+        "href": "https://talk.macpowerusers.com/"
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [0, 1, 3],
+        "href": "https://talk.tidbits.com/"
+      },
+      {
+        "label": "DISboards",
+        "counts": [1, 1, 0],
+        "href": "https://www.disboards.com/"
       }
     ]
   },
   "Microsoft PowerPoint": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [9, 4, 28]
+        "counts": [9, 4, 26],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [0, 0, 1],
+        "href": "https://talk.macpowerusers.com/"
       }
     ],
     "bugReports": {
@@ -776,12 +1193,32 @@
     }
   },
   "Microsoft Word": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [15, 4, 36]
+        "counts": [12, 4, 36],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Absolute Write",
+        "counts": [4, 0, 13],
+        "href": "https://absolutewrite.com/forums/"
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [5, 4, 7],
+        "href": "https://talk.macpowerusers.com/"
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [3, 2, 2],
+        "href": "https://talk.tidbits.com/"
+      },
+      {
+        "label": "DISboards",
+        "counts": [0, 0, 1],
+        "href": "https://www.disboards.com/"
       }
     ],
     "bugReports": {
@@ -789,36 +1226,42 @@
     }
   },
   "Midjourney": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [31, 6, 16]
+        "counts": [31, 6, 16],
+        "href": "https://news.ycombinator.com/"
       }
     ]
   },
   "Miro": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [18, 3, 22]
+        "counts": [17, 4, 20],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [1, 0, 0],
+        "href": "https://talk.macpowerusers.com/"
       }
     ]
   },
   "MuseScore Studio": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [25, 4, 14]
+        "counts": [25, 5, 11],
+        "href": "https://news.ycombinator.com/"
       },
       {
         "label": "Linux app store reviews",
-        "counts": [3, 2, 2]
+        "counts": [3, 2, 2],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/io.snapcraft.musescore-GmK6WCOqKsHaWLXKiXq4fPuVIqoI0nFR"
       }
     ],
     "bugReports": {
@@ -832,40 +1275,62 @@
     }
   },
   "Notion": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [9, 3, 18]
+        "counts": [9, 3, 18],
+        "href": "https://news.ycombinator.com/"
       },
       {
         "label": "SoftwareSuggest",
-        "counts": [11, 0, 0]
+        "counts": [11, 0, 0],
+        "href": "https://www.softwaresuggest.com/notion/reviews"
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [7, 1, 1],
+        "href": "https://talk.macpowerusers.com/"
+      },
+      {
+        "label": "Absolute Write",
+        "counts": [1, 0, 0],
+        "href": "https://absolutewrite.com/forums/"
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [1, 0, 0],
+        "href": "https://talk.tidbits.com/"
       }
     ]
   },
   "OmniGraffle": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [22, 2, 4]
+        "counts": [22, 2, 4],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [3, 0, 0],
+        "href": "https://talk.tidbits.com/"
       }
     ]
   },
   "ONLYOFFICE Document Editor": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [15, 0, 4]
+        "counts": [15, 0, 4],
+        "href": "https://news.ycombinator.com/"
       },
       {
         "label": "Linux app store reviews",
-        "counts": [1, 1, 3]
+        "counts": [1, 1, 3],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/org.onlyoffice.desktopeditors"
       }
     ]
   },
@@ -882,22 +1347,32 @@
     }
   },
   "Open WebUI": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [30, 2, 8]
+        "counts": [28, 2, 8],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [1, 0, 1],
+        "href": "https://forum.level1techs.com/"
       }
     ]
   },
   "OpenClaw": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [8, 1, 16]
+        "counts": [8, 1, 16],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [2, 2, 1],
+        "href": "https://talk.macpowerusers.com/"
       }
     ],
     "bugReports": {
@@ -905,12 +1380,12 @@
     }
   },
   "OpenCode": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [23, 0, 22]
+        "counts": [19, 1, 19],
+        "href": "https://news.ycombinator.com/"
       }
     ]
   },
@@ -927,16 +1402,22 @@
     }
   },
   "PdfCraft": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [8, 0, 2]
+        "counts": [8, 0, 2],
+        "href": "https://news.ycombinator.com/"
       },
       {
         "label": "Linux app store reviews",
-        "counts": [3, 0, 0]
+        "counts": [3, 0, 0],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/ai.storyteller.pdfcraft"
+      },
+      {
+        "label": "PrintPlanet",
+        "counts": [1, 0, 0],
+        "href": "https://printplanet.com/forums/"
       }
     ],
     "bugReports": {
@@ -944,16 +1425,37 @@
     }
   },
   "PhotoCraft": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [20, 3, 12]
+        "counts": [20, 3, 12],
+        "href": "https://news.ycombinator.com/"
       },
       {
         "label": "Linux app store reviews",
-        "counts": [11, 1, 1]
+        "counts": [11, 1, 1],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/ai.storyteller.photocraft"
+      },
+      {
+        "label": "Cameraderie",
+        "counts": [3, 0, 1],
+        "href": "https://cameraderie.org/"
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [1, 0, 1],
+        "href": "https://forum.level1techs.com/"
+      },
+      {
+        "label": "PrintPlanet",
+        "counts": [1, 0, 0],
+        "href": "https://printplanet.com/forums/"
+      },
+      {
+        "label": "Talk Photography",
+        "counts": [0, 0, 1],
+        "href": "https://www.talkphotography.co.uk/"
       }
     ],
     "bugReports": {
@@ -961,12 +1463,67 @@
     }
   },
   "Photoshop": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [9, 3, 17]
+        "counts": [9, 3, 17],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Talk Photography",
+        "counts": [13, 1, 10],
+        "href": "https://www.talkphotography.co.uk/"
+      },
+      {
+        "label": "Cameraderie",
+        "counts": [6, 1, 6],
+        "href": "https://cameraderie.org/"
+      },
+      {
+        "label": "The Photo Forum",
+        "counts": [6, 0, 5],
+        "href": "https://www.thephotoforum.com/"
+      },
+      {
+        "label": "Alphashooters",
+        "counts": [7, 2, 1],
+        "href": "https://www.alphashooters.com/community/"
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [3, 0, 3],
+        "href": "https://talk.macpowerusers.com/"
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [3, 1, 0],
+        "href": "https://talk.tidbits.com/"
+      },
+      {
+        "label": "Family Woodworking",
+        "counts": [2, 0, 1],
+        "href": "https://familywoodworking.org/forums/"
+      },
+      {
+        "label": "Graphic Design Forum",
+        "counts": [1, 0, 2],
+        "href": "https://www.graphicdesignforum.com/"
+      },
+      {
+        "label": "PrintPlanet",
+        "counts": [0, 1, 2],
+        "href": "https://printplanet.com/forums/"
+      },
+      {
+        "label": "DVXuser",
+        "counts": [0, 1, 1],
+        "href": "https://www.dvxuser.com/"
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [2, 0, 0],
+        "href": "https://forum.level1techs.com/"
       }
     ]
   },
@@ -977,22 +1534,32 @@
     }
   },
   "Pixelmator Pro": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [52, 4, 7]
+        "counts": [52, 4, 7],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [4, 0, 0],
+        "href": "https://talk.macpowerusers.com/"
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [1, 0, 0],
+        "href": "https://talk.tidbits.com/"
       }
     ]
   },
   "PostHog": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [23, 4, 29]
+        "counts": [23, 4, 29],
+        "href": "https://news.ycombinator.com/"
       }
     ],
     "bugReports": {
@@ -1000,12 +1567,27 @@
     }
   },
   "Premiere Pro": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [14, 3, 32]
+        "counts": [14, 3, 32],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "DVXuser",
+        "counts": [2, 1, 4],
+        "href": "https://www.dvxuser.com/"
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [1, 0, 0],
+        "href": "https://forum.level1techs.com/"
+      },
+      {
+        "label": "Talk Photography",
+        "counts": [1, 0, 0],
+        "href": "https://www.talkphotography.co.uk/"
       }
     ],
     "bugReports": {
@@ -1013,12 +1595,12 @@
     }
   },
   "QCAD Community": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [3, 0, 0]
+        "counts": [3, 0, 0],
+        "href": "https://news.ycombinator.com/"
       }
     ]
   },
@@ -1029,26 +1611,32 @@
     }
   },
   "Shotcut": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [17, 2, 16]
+        "counts": [17, 2, 16],
+        "href": "https://news.ycombinator.com/"
       },
       {
         "label": "Linux app store reviews",
-        "counts": [20, 0, 20]
+        "counts": [20, 0, 20],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/org.shotcut.Shotcut"
       }
     ]
   },
   "Sibelius": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [3, 0, 7]
+        "counts": [3, 0, 7],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "HomeRecording",
+        "counts": [0, 1, 0],
+        "href": "https://homerecording.com/bbs/"
       }
     ],
     "bugReports": {
@@ -1056,16 +1644,27 @@
     }
   },
   "SolidCraft": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [32, 0, 3]
+        "counts": [30, 0, 3],
+        "href": "https://news.ycombinator.com/"
       },
       {
         "label": "Linux app store reviews",
-        "counts": [7, 0, 0]
+        "counts": [7, 0, 0],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/io.tangencylabs.solidcraft"
+      },
+      {
+        "label": "Family Woodworking",
+        "counts": [3, 0, 0],
+        "href": "https://familywoodworking.org/forums/"
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [1, 1, 0],
+        "href": "https://forum.level1techs.com/"
       }
     ],
     "bugReports": {
@@ -1073,12 +1672,22 @@
     }
   },
   "SOLIDWORKS": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [24, 7, 21]
+        "counts": [24, 7, 21],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Family Woodworking",
+        "counts": [1, 0, 0],
+        "href": "https://familywoodworking.org/forums/"
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [0, 1, 0],
+        "href": "https://forum.level1techs.com/"
       }
     ]
   },
@@ -1089,12 +1698,12 @@
     }
   },
   "Squoosh": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [13, 1, 3]
+        "counts": [13, 1, 3],
+        "href": "https://news.ycombinator.com/"
       }
     ],
     "bugReports": {
@@ -1108,36 +1717,37 @@
     }
   },
   "Substance 3D Designer": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [0, 0, 2]
+        "counts": [0, 0, 2],
+        "href": "https://news.ycombinator.com/"
       }
     ]
   },
   "Substance 3D Painter": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [7, 0, 1]
+        "counts": [7, 0, 1],
+        "href": "https://news.ycombinator.com/"
       }
     ]
   },
   "Super Productivity": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [3, 0, 0]
+        "counts": [2, 0, 0],
+        "href": "https://news.ycombinator.com/"
       },
       {
         "label": "Linux app store reviews",
-        "counts": [36, 0, 4]
+        "counts": [36, 0, 4],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/com.super_productivity.SuperProductivity"
       }
     ],
     "bugReports": {
@@ -1145,12 +1755,17 @@
     }
   },
   "Superhuman": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [17, 2, 9]
+        "counts": [17, 2, 9],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [2, 1, 1],
+        "href": "https://talk.macpowerusers.com/"
       }
     ]
   },
@@ -1161,22 +1776,27 @@
     }
   },
   "Syncthing": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [44, 2, 7]
+        "counts": [44, 2, 7],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [4, 0, 0],
+        "href": "https://forum.level1techs.com/"
       }
     ]
   },
   "T3 Code": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [35, 0, 7]
+        "counts": [33, 1, 6],
+        "href": "https://news.ycombinator.com/"
       }
     ],
     "bugReports": {
@@ -1184,12 +1804,12 @@
     }
   },
   "TablePlus": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [30, 3, 7]
+        "counts": [29, 2, 7],
+        "href": "https://news.ycombinator.com/"
       }
     ]
   },
@@ -1200,12 +1820,12 @@
     }
   },
   "TinyPNG": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [3, 0, 0]
+        "counts": [3, 0, 0],
+        "href": "https://news.ycombinator.com/"
       }
     ],
     "bugReports": {
@@ -1213,12 +1833,12 @@
     }
   },
   "tldraw": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [28, 6, 8]
+        "counts": [24, 6, 7],
+        "href": "https://news.ycombinator.com/"
       }
     ],
     "bugReports": {
@@ -1226,30 +1846,42 @@
     }
   },
   "Todoist": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [37, 2, 13]
+        "counts": [37, 2, 13],
+        "href": "https://news.ycombinator.com/"
       },
       {
         "label": "Linux app store reviews",
-        "counts": [8, 1, 18]
+        "counts": [8, 1, 18],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/io.snapcraft.todoist-pP800io06HKwwkUmX8gDG1pFCfsinLHY"
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [7, 2, 2],
+        "href": "https://talk.macpowerusers.com/"
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [4, 1, 1],
+        "href": "https://talk.tidbits.com/"
       }
     ]
   },
   "Typora": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [43, 1, 6]
+        "counts": [43, 1, 6],
+        "href": "https://news.ycombinator.com/"
       },
       {
         "label": "Linux app store reviews",
-        "counts": [4, 0, 2]
+        "counts": [4, 0, 2],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/io.snapcraft.typora-LYIQDe7StzfergzK3xBwUwSHdV9VZejB"
       }
     ]
   },
@@ -1260,16 +1892,17 @@
     }
   },
   "VectorCraft": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [4, 0, 1]
+        "counts": [4, 0, 1],
+        "href": "https://news.ycombinator.com/"
       },
       {
         "label": "Linux app store reviews",
-        "counts": [2, 1, 0]
+        "counts": [2, 1, 0],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/ai.storyteller.vectorcraft"
       }
     ],
     "bugReports": {
@@ -1277,30 +1910,42 @@
     }
   },
   "Vikunja": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [10, 0, 3]
+        "counts": [10, 0, 3],
+        "href": "https://news.ycombinator.com/"
       },
       {
         "label": "Linux app store reviews",
-        "counts": [2, 0, 6]
+        "counts": [2, 0, 6],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/io.vikunja.Vikunja"
       }
     ]
   },
   "VS Code": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [17, 2, 26]
+        "counts": [17, 2, 26],
+        "href": "https://news.ycombinator.com/"
       },
       {
         "label": "Linux app store reviews",
-        "counts": [26, 4, 8]
+        "counts": [26, 4, 8],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/code.desktop"
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [1, 0, 0],
+        "href": "https://forum.level1techs.com/"
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [1, 0, 0],
+        "href": "https://talk.macpowerusers.com/"
       }
     ],
     "bugReports": {
@@ -1308,12 +1953,12 @@
     }
   },
   "VS Code (OSS)": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [28, 0, 8]
+        "counts": [28, 0, 8],
+        "href": "https://news.ycombinator.com/"
       }
     ],
     "bugReports": {
@@ -1321,30 +1966,32 @@
     }
   },
   "Warp": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [32, 7, 25]
+        "counts": [32, 7, 25],
+        "href": "https://news.ycombinator.com/"
       },
       {
         "label": "Linux app store reviews",
-        "counts": [6, 0, 5]
+        "counts": [6, 0, 5],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/dev.warp.Warp.desktop"
       }
     ]
   },
   "WordCraft": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [6, 2, 4]
+        "counts": [6, 2, 4],
+        "href": "https://news.ycombinator.com/"
       },
       {
         "label": "Linux app store reviews",
-        "counts": [0, 0, 1]
+        "counts": [0, 0, 1],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/ai.storyteller.wordcraft"
       }
     ],
     "bugReports": {
@@ -1352,12 +1999,17 @@
     }
   },
   "Zed": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [41, 4, 16]
+        "counts": [41, 4, 16],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [5, 1, 2],
+        "href": "https://talk.macpowerusers.com/"
       }
     ],
     "bugReports": {
@@ -1365,30 +2017,37 @@
     }
   },
   "Zen Browser": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [29, 2, 22]
+        "counts": [29, 2, 22],
+        "href": "https://news.ycombinator.com/"
       },
       {
         "label": "Linux app store reviews",
-        "counts": [34, 1, 5]
+        "counts": [34, 1, 5],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/app.zen_browser.zen"
       }
     ]
   },
   "Zettlr": {
-    "rechecked": true,
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [14, 3, 5]
+        "counts": [14, 3, 5],
+        "href": "https://news.ycombinator.com/"
       },
       {
         "label": "Linux app store reviews",
-        "counts": [6, 1, 3]
+        "counts": [6, 1, 3],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/com.zettlr.Zettlr"
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [1, 0, 0],
+        "href": "https://talk.macpowerusers.com/"
       }
     ]
   }

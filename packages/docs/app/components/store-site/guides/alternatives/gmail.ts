@@ -3,9 +3,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const gmailAlternatives: AlternativesGuide = {
   slug: "gmail",
-  lead: "Gmail sorts promotions and social updates into tabs. **Would a quieter view of the same inbox suit you better?**",
+  lead: "Gmail sorts promotions and social updates into tabs. **Would a free app on your computer suit you better, or a quieter inbox in the browser?**",
   overview:
-    "**Keep Gmail if you read mail offline or on your phone.** We haven’t confirmed either option in Agent-Native Mail. The Priority Inbox mod offers a different view of your mail, shown below.",
+    "**Try Thunderbird first if you want a desktop app for your Gmail account.** It is free, works offline and brings several accounts together. Agent-Native Mail is the lighter web option, and it is still in alpha. Keep Gmail if you rely on its phone apps.",
   original: {
     intro:
       "Gmail is Google’s free mail, with spam filtering, labels and automatic sorting built in.",
@@ -13,8 +13,7 @@ export const gmailAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/gmail-alternatives/gmail-compose-by-google.webp",
         alt: "Google’s illustration of the Gmail compose window with a message being written",
-        caption:
-          "Writing a message in Gmail. This is Google’s own illustration, not a screenshot.",
+        caption: "Writing a message in Gmail.",
         source: "https://workspace.google.com/products/gmail/",
       },
     ],
@@ -64,6 +63,70 @@ export const gmailAlternatives: AlternativesGuide = {
     },
   },
   apps: {
+    thunderbird: {
+      intro:
+        "Thunderbird is a free desktop mail app from Mozilla that connects to your existing accounts and keeps copies of your mail on your computer.",
+      slides: [
+        {
+          src: "/store-preview/guides/gmail/mail-thunderbird.webp",
+          alt: "Thunderbird with folders on the left, a list of orders in the middle and one order open on the right",
+          caption:
+            "Folders, messages and the open order side by side in Thunderbird on Linux. The studio and its mail are made up.",
+        },
+        {
+          src: "/store-preview/guides/gmail/filter-thunderbird.webp",
+          alt: "Thunderbird’s Filter Rules window, set to move messages about orders to a folder and tag them",
+          caption:
+            "Thunderbird can file mail for you. This rule moves messages with “order” in the subject to a folder and tags them.",
+        },
+      ],
+      review: {
+        intro:
+          "Thunderbird runs on Windows, Mac and Linux. You keep your Gmail address: it connects to your Gmail account and reads your Gmail labels. Its own tags, filters and saved search folders are how you sort mail.",
+        good: [
+          "**Several accounts in one place, on this computer.** Unified Folders brings accounts together into one list, and tags and saved search folders split mail back into groups you choose.",
+          "**It keeps working when the connection drops.** Thunderbird stores copies of your mail on your computer and can start offline. Messages you write offline wait to be sent.",
+          "**Free, with no account to make.** The app is open source and costs nothing. Your Gmail account stays where it is, with its storage and its filters.",
+        ],
+        bad: [
+          "**Sending later is not a clock.** Its Send Later button saves a message to send later instead of sending it now. We found no pick-a-time option in the built-in app.",
+          "**There is no iPhone app yet.** Thunderbird has an Android app. Its iPhone app is still being built, so iPhone users keep Gmail or another mail app beside it.",
+          "**No built-in summaries or snoozing.** We found no built-in written summaries or snooze. Its only summary pane lists the messages you selected, and a message can be archived instead.",
+        ],
+        questions: [
+          {
+            q: "Will my Gmail labels still work in Thunderbird?",
+            a: "Thunderbird reads your Gmail labels. It also has tags of its own, such as Important and Work.",
+            sources: [
+              [
+                "Thunderbird’s code for Gmail labels",
+                "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mailnews/imap/src/nsImapServerResponseParser.h",
+              ],
+            ],
+          },
+          {
+            q: "Can Thunderbird send a message at a chosen time?",
+            a: "Not in the built-in app. Send Later saves a message to send later instead of sending it now. We found no pick-a-time option in the built-in app.",
+            sources: [
+              [
+                "Thunderbird’s send strings",
+                "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/messageSend.ftl",
+              ],
+            ],
+          },
+          {
+            q: "Do I need to move my mail out of Gmail?",
+            a: "No. Thunderbird connects to your existing account, so there is nothing to import for Gmail mail. It keeps copies on this computer so you can read offline, and the originals stay in Gmail.",
+            sources: [
+              [
+                "Thunderbird’s account screen strings",
+                "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/accountCentral.ftl",
+              ],
+            ],
+          },
+        ],
+      },
+    },
     mail: {
       intro:
         "We make Agent-Native Mail, a free inbox for your Gmail account. It’s still in alpha.",
@@ -87,7 +150,7 @@ export const gmailAlternatives: AlternativesGuide = {
         good: [
           "**You keep your address and your mail.** It connects to Gmail, so there’s nothing to import and nobody needs a new address for you.",
           "**Your Gmail filters should still run.** Google applies them to incoming mail. We haven’t tested them with Agent-Native Mail, so check yours after you connect.",
-          "**You can work from the keyboard.** The Store listing says you can move through conversations with the keyboard and see the thread as you reply.",
+          "**You can work from the keyboard.** Our listing says you can move through conversations with the keyboard and see the thread as you reply.",
         ],
         bad: [
           "**Disconnecting doesn’t delete what it stored.** Its privacy policy says you have to get in touch to have that removed.",
@@ -121,4 +184,13 @@ export const gmailAlternatives: AlternativesGuide = {
       },
     },
   },
+  outside: [
+    {
+      id: "thunderbird",
+      name: "Thunderbird",
+      icon: "thunderbird.png",
+      href: "https://www.thunderbird.net/",
+      action: "Visit Thunderbird",
+    },
+  ],
 };

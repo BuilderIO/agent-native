@@ -11,25 +11,20 @@ export const appleNotesAlternatives: AlternativesGuide = {
       "Apple Notes is the notes app that comes with every Mac, iPhone and iPad.",
     slides: [
       {
-        src: "/store-preview/guides/apple-notes/official-apple-notes.webp",
-        alt: "Apple Notes on an iPad with a camping trip plan, its checklist and a photo, next to a list of notes, folders and tags",
+        src: "/store-preview/guides/apple-notes/notes-checklist-photo.webp",
+        width: 2032,
+        height: 1072,
+        alt: "Apple Notes on a Mac showing a checklist with two items ticked above a lighthouse photo",
         caption:
-          "Apple Notes on an iPad, a shared trip plan beside its folders and tags. This is the maker’s own picture.",
-        source: "https://apps.apple.com/us/app/notes/id1110145109",
+          "Our weekend checklist in Apple Notes on a Mac, with a photo below the list.",
       },
       {
-        src: "/store-preview/guides/apple-notes/handwriting-apple-notes.webp",
-        alt: "Apple Notes on an iPad with a handwritten page about cinnamon rolls, a drawing and a row of pens and colors",
+        src: "/store-preview/guides/apple-notes/notes-tags-photo.webp",
+        width: 2032,
+        height: 1072,
+        alt: "Apple Notes with #coast and #packing selected and two matching notes, Friday at the shore and Saturday picnic",
         caption:
-          "Apple Notes on an iPad, a handwritten page with its drawing tools. This is the maker’s own picture.",
-        source: "https://apps.apple.com/us/app/notes/id1110145109",
-      },
-      {
-        src: "/store-preview/guides/apple-notes/tags-apple-notes.webp",
-        alt: "Apple Notes on an iPad with nine notes that match the tags food and travel, and one about Tokyo open",
-        caption:
-          "Apple Notes on an iPad, notes narrowed down by two tags. This is the maker’s own picture.",
-        source: "https://apps.apple.com/us/app/notes/id1110145109",
+          "Choosing both #coast and #packing narrows our four notes to the two that have both tags.",
       },
     ],
     review: {
@@ -73,10 +68,60 @@ export const appleNotesAlternatives: AlternativesGuide = {
     },
   },
   apps: {
+    affine: {
+      intro:
+        "AFFiNE is a free workspace where a page can turn into a whiteboard and back again.",
+      slides: [],
+      review: {
+        intro:
+          "AFFiNE combines documents and a whiteboard. Use a page for the details and the board to sketch how they fit together.",
+        good: [
+          "**AFFiNE runs on Windows, Linux and Android.** It also has Mac and iPhone apps.",
+          "**A quick note can grow into a plan.** Start with a line about a kitchen remodel, add a table of quotes, then spread it all out on the board and draw the room.",
+        ],
+        bad: [
+          "**Sync takes setup.** To see the same notes on your phone and computer, sign in and turn on sync.",
+          "**Photos and PDFs fill the free cloud plan.** Notes kept only on your computer have no limit. Free syncing holds 10 GB, takes no file over 10 MB and covers three devices, which one person can use up.",
+        ],
+        questions: [
+          {
+            q: "Can I bring my Apple Notes into AFFiNE?",
+            a: "On a Mac, you can save notes as Markdown, one at a time. When we took 13 notes to AFFiNE and back, none came through correctly. Try a few first, and keep the originals in Apple Notes.",
+            sources: [
+              [
+                "Apple’s guide",
+                "https://support.apple.com/guide/notes/import-export-and-print-notes-not201900c07/mac",
+              ],
+              ["AFFiNE’s download page", "https://affine.pro/download"],
+            ],
+          },
+          {
+            q: "Can my family share a list in AFFiNE?",
+            a: "Yes, once you’ve turned on AFFiNE’s cloud. Three people can share a workspace for free. Everyone will need an account. If they all use Apple devices, an Apple Notes invite is less fuss.",
+            sources: [["AFFiNE’s pricing", "https://affine.pro/pricing"]],
+          },
+          {
+            q: "Will AFFiNE work without the internet?",
+            a: "Yes. The desktop app works offline without an account.",
+            sources: [
+              ["AFFiNE’s download page", "https://affine.pro/download"],
+            ],
+          },
+        ],
+      },
+    },
     memos: {
       intro:
         "Memos is a free, private place for quick notes that reads like a personal feed.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/guides/memos/memos-notes.png",
+          alt: "Memos with one note, Balcony garden, first jobs, a checklist of three tasks and the tags garden and spring in the sidebar",
+          caption: "Memos 26.11.3 with a made-up note.",
+          width: 2880,
+          height: 1800,
+        },
+      ],
       review: {
         intro:
           "Memos is a stream of short notes. You can run it on your own computer and open it in a browser.",
@@ -117,7 +162,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I move my Apple Notes into Memos?",
-            a: "Memos’ guide explains how to restore its own backups. We couldn’t verify a way to import an Apple Notes export.",
+            a: "Memos’ import page asks for a ZIP file exported by Memos. We found no way there to bring in a note from Apple Notes.",
             sources: [
               [
                 "Memos documentation",
@@ -127,11 +172,11 @@ export const appleNotesAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I read my Memos notes on my phone?",
-            a: "Yes, in its browser, as long as the phone can reach the computer Memos runs on. If that computer is at home and switched off, so are your notes. The edition in our Store stays on one Mac, so it won’t reach your phone.",
+            a: "Yes, in its browser, as long as the phone can reach the computer Memos runs on. If that computer is at home and switched off, so are your notes. The Agent-Native version stays on one Mac, so it won’t reach your phone.",
             sources: [
               ["Memos documentation", "https://usememos.com/docs/usage/memos"],
               [
-                "The app’s Store page",
+                "The app’s page",
                 "https://www.agent-native.com/apps/store/memos/",
               ],
             ],
@@ -141,49 +186,6 @@ export const appleNotesAlternatives: AlternativesGuide = {
             a: "It depends on who runs it. The person who runs a Memos server can read private notes on it.",
             sources: [
               ["Memos documentation", "https://usememos.com/docs/usage/spaces"],
-            ],
-          },
-        ],
-      },
-    },
-    affine: {
-      intro:
-        "AFFiNE is a free workspace where a page can turn into a whiteboard and back again.",
-      slides: [],
-      review: {
-        intro:
-          "AFFiNE combines documents and a whiteboard. Use a page for the details and the board to sketch how they fit together.",
-        good: [
-          "**AFFiNE runs on Windows, Linux and Android.** It also has Mac and iPhone apps.",
-          "**A quick note can grow into a plan.** Start with a line about a kitchen remodel, add a table of quotes, then spread it all out on the board and draw the room.",
-          "**Bring in several notes at once.** The desktop app lets you select several Markdown files together.",
-        ],
-        bad: [
-          "**Sync takes setup.** To see the same notes on your phone and computer, sign in and turn on sync.",
-          "**Photos and PDFs fill the free cloud plan.** Notes kept only on your computer have no limit. Free syncing holds 10 GB, takes no file over 10 MB and covers three devices, which one person can use up.",
-        ],
-        questions: [
-          {
-            q: "Can I bring my Apple Notes into AFFiNE?",
-            a: "On a Mac, save a few notes as Markdown, one at a time. Open them in AFFiNE and compare the text and pictures with the originals before moving more.",
-            sources: [
-              [
-                "Apple’s guide",
-                "https://support.apple.com/guide/notes/import-export-and-print-notes-not201900c07/mac",
-              ],
-              ["AFFiNE’s download page", "https://affine.pro/download"],
-            ],
-          },
-          {
-            q: "Can my family share a list in AFFiNE?",
-            a: "Yes, once you’ve turned on AFFiNE’s cloud. Three people can share a workspace for free. Everyone will need an account. If they all use Apple devices, an Apple Notes invite is less fuss.",
-            sources: [["AFFiNE’s pricing", "https://affine.pro/pricing"]],
-          },
-          {
-            q: "Will AFFiNE work without the internet?",
-            a: "Yes. The desktop app works offline without an account.",
-            sources: [
-              ["AFFiNE’s download page", "https://affine.pro/download"],
             ],
           },
         ],

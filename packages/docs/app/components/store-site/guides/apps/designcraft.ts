@@ -1,3 +1,4 @@
+import { clipSlide } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -17,10 +18,10 @@ export const designcraft: AppGuide = {
   reason:
     "DesignCraft can open an old .indd layout without a subscription. It suits projects you can check page by page and deliver as a PDF.",
   window: {
-    src: "/store-preview/apps/designcraft.webp",
-    width: 1600,
-    height: 1000,
-    alt: "A magazine spread in DesignCraft with linked text frames and the Properties panel open",
+    src: "/store-preview/guides/designcraft/coastal-light.png",
+    width: 1440,
+    height: 900,
+    alt: "A lighthouse photo on the left page of Coastal light and two columns of text on the right, with one text frame selected in DesignCraft",
   },
   verdict: {
     intro:
@@ -37,18 +38,16 @@ export const designcraft: AppGuide = {
     ],
   },
   slides: [
-    {
-      src: "/store-preview/apps/designcraft.webp",
-      width: 1600,
-      height: 1000,
-      alt: "A magazine spread in DesignCraft with linked text frames and the Properties panel open",
+    clipSlide({
+      src: "/store-preview/guides/designcraft/designcraft-text-wrap-clip.mp4?v=6ef99ecf91",
+      poster:
+        "/store-preview/guides/designcraft/designcraft-text-wrap-clip.webp?v=7a93ccd7be",
+      width: 1280,
+      height: 800,
+      alt: "DesignCraft with a magazine page called Ripe at last. The pointer drags a painting of fruit from the left of the page to the right and back, and the columns of text move around it.",
       caption:
-        "In DesignCraft’s built-in sample magazine, a blue line connects the text frames across the spread.",
-      credit: {
-        text: "DesignCraft picture by the ArtCraft team, MIT or Apache 2.0 license",
-        href: "https://github.com/storytold/designcraft/tree/v0.22.0/docs/images",
-      },
-    },
+        "Drag the painting across the page in DesignCraft 0.22.0 on the web, and the text moves around it.",
+    }),
   ],
   headline: "How does DesignCraft feel next to InDesign?",
   body: "**How you hand off the layout matters.** If a colleague needs to edit it in InDesign, send an IDML copy and a PDF so they can check the layout.",
@@ -60,7 +59,7 @@ export const designcraft: AppGuide = {
     "**For personalized mailings, use the desktop app.** DesignCraft’s guide shows how Data Merge fills a layout from a CSV file. In the 0.22.0 web edition, Select Data Source opened no file picker, so we couldn’t choose our CSV. Data Merge made no copies. **Stay with InDesign if you need to save .indd files, build one index across several chapters or collect comments through a link.**",
   compatibility: {
     heading: "Can you send DesignCraft work back to InDesign?",
-    body: "**If your colleague needs an .indd file, keep the job in InDesign.** DesignCraft can export IDML, the format InDesign uses to exchange layouts. Send one sample along with a PDF and ask your colleague to check the text and pictures in InDesign before you move the rest.",
+    body: "**5 of 16 layouts passed.** Of the eleven that failed, three shifted colors, two lost front pages, two broke lines differently, one moved a frame or picture, one brought italic words back upright, one lost the space between paragraphs, and one crashed InDesign both times we opened the file DesignCraft saved.\n\nInDesign had opened its own exchange copy of that last layout normally just before the second crash. We couldn’t compare the pages.\n\nIn the three layouts where colors shifted, the color values in the files did not change, but the returned files are missing their color profile. We didn’t test whether that causes the shift.\n\nFour of the five layouts that passed come from the same project. None of the five layouts that passed had linked pictures, and all nine judged layouts with linked pictures failed, not always because of the pictures.\n\nLinked pictures show as missing at first. Choose their folder once in the Links panel to bring them back. They’re then saved inside the file instead of linked to your picture files. EPS pictures stayed missing in our test.\n\nWe tested DesignCraft 0.22.0, the web edition Get installs. The desktop app is not part of this count.\n\nOf the 20 layouts in the set, 16 are in the count. Three are not judged because InDesign’s own reference copy leaves out over half of a page or over half of the text, and we left one out before the test because we may not take pictures of it.\n\n**If your colleague needs an .indd file, keep the job in InDesign.** DesignCraft can export IDML, the format InDesign uses to exchange layouts. Send one sample along with a PDF and ask your colleague to check the text and pictures in InDesign before you move the rest.",
     evidence: {
       label: "What DesignCraft can open and save",
       href: "https://github.com/storytold/designcraft/blob/main/docs/file-format-parity.md",
@@ -68,6 +67,14 @@ export const designcraft: AppGuide = {
   },
   takeaway:
     "**Choose DesignCraft for your own flyers, menus, zines and small booklets, or to get into an old .indd file.** Stay with InDesign for paid work with a deadline, for long books and for anyone who expects an .indd back.",
+  method: [
+    [
+      "InDesign sets the standard for its own files, so we didn’t measure its A for compatibility.",
+    ],
+    [
+      "InDesign saved each layout as an IDML exchange file, unless it already came with one. We opened that file in DesignCraft’s web edition, made one planned text change and saved it again as IDML. InDesign opened the files by script; we didn’t open them by hand. It exported every page in the same run. An automatic check compared the files, and two AI models compared the pages. A layout passed only if the check and both models found nothing but the planned change. If only one model found a fault, a third reading decided. For two layouts, that reading came from the same model as one of the first two. InDesign crashed on one layout DesignCraft saved, so there were no pages to compare. 5 of 16 layouts passed.",
+    ],
+  ],
   original: "indesign",
   studies: {},
   stories: [
@@ -155,7 +162,7 @@ export const designcraft: AppGuide = {
     ],
     [
       "Does DesignCraft save my work reliably?",
-      "DesignCraft’s guide says it keeps a recovery copy every 30 seconds. One user reported a long layout that opened but wouldn’t save in an earlier version. **Before you move a long document, save a copy, close it and open it again.**",
+      "**Only when you press Save.** The version Get installs doesn’t keep unsaved work. DesignCraft’s notes describe a recovery copy every 30 seconds for its desktop app. One user reported a long layout that opened but wouldn’t save in an earlier version. **Before you move a long document, save a copy, close it and open it again.**",
       "The open report about saving",
       "https://github.com/storytold/designcraft/issues/3211",
     ],

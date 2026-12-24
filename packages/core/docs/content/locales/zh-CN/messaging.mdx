@@ -18,12 +18,12 @@ description: "通过 Slack、Microsoft Teams、Discord 交互、电子邮件、T
 - **向您的代理发送电子邮件**，地址如 `agent@yourcompany.com` - 它会在线程中回复，就像同事一样。
 - **在一个线程上抄送您的代理** — 当您提出要求时，它会跟着阅读并跳入。
 - **在 Slack** 上向代理发送私信，或在任何渠道中向 `@mention` 发送代理。
-- **通过手机向 Telegram 或 WhatsApp 上的客服人员发送消息**。
+- **通过手机向 Telegram 或 WhatsApp 上的代理发送消息**。
 - **相同的代理，相同的内存。** 无论您在 Slack 上告诉什么，当您稍后通过电子邮件发送时，都会记住它。网络聊天和外部消息共享同一个线程历史记录。
 - **从一条消息操作其他工具。** 一次 @mention 可以变成 Notion 里的一行、Jira 里的一个工单，或 HubSpot 里的一条记录 —— 完整示例见 [Slack 中的 @mention → Notion 中的一行](#slack-to-notion)。
 - 有关单向应用内提醒（响铃图标、webhooks），请参阅 [Notifications](/docs/notifications)。
 
-<Diagram id="doc-block-iujha0" title={"多渠道，一位代理商"} summary={"每个平台都进入相同的代理循环和相同的 SQL 线程历史记录 - 因此 Slack 私信 和电子邮件继续相同的对话。"}>
+<Diagram id="doc-block-iujha0" title={"多渠道，一个代理"} summary={"每个平台都进入相同的代理循环和相同的 SQL 线程历史记录 - 因此 Slack 私信 和电子邮件继续相同的对话。"}>
 
 ```html
 <div class="msg-fanin">
@@ -93,7 +93,7 @@ description: "通过 Slack、Microsoft Teams、Discord 交互、电子邮件、T
    - `SLACK_ALLOWED_API_APP_IDS` — 推荐用于多工作区应用程序；允许使用此签名密钥的以逗号分隔的 Slack 应用 ID
 6. 返回 Slack，打开**事件订阅**，将其打开，然后粘贴此请求 URL：
 
-   ```文本
+   ```text
    https://your-app.example.com/_agent-native/integrations/slack/webhook
    ```
 
@@ -378,7 +378,7 @@ export default defineAction({
    - `TELEGRAM_BOT_TOKEN` — 来自 BotFather 的代币
 4. 部署后，通过 `POST`ing 将 Webhook 注册到您的应用：
 
-   ```文本
+   ```text
    POST https://your-app.example.com/_agent-native/integrations/telegram/setup
    ```
 
@@ -404,7 +404,7 @@ export default defineAction({
    - **品牌**：在重新发送的**域名**页面中添加自定义域名（例如 `yourcompany.com`），并按照 DNS 步骤进行操作。
 3. 在重新发送中，打开 **Webhooks** → **添加端点** 并将其指向：
 
-   ```文本
+   ```text
    https://your-app.example.com/_agent-native/integrations/email/webhook
    ```
 
@@ -421,12 +421,12 @@ export default defineAction({
 
 1. 在 **[sendgrid.com](https://sendgrid.com)** 注册。
 2. 添加您的域的 MX 记录，以便入站邮件流向 SendGrid：
-   ```文本
+   ```text
    MX yourcompany.com → mx.sendgrid.net（优先级 10）
    ```
 3. 打开**设置 → 入站解析**，单击**添加主机和 URL**，并将目标设置为：
 
-   ```文本
+   ```text
    https://your-app.example.com/_agent-native/integrations/email/webhook
    ```
 
@@ -468,7 +468,7 @@ export default defineAction({
    - `WHATSAPP_VERIFY_TOKEN` — 您选择的随机字符串
 6. 返回 Meta 的 WhatsApp 配置，打开 Webhook 部分并设置：
 
-   ```文本
+   ```text
    回调URL：https://your-app.example.com/_agent-native/integrations/whatsapp/webhook
    验证令牌：与您设置为WHATSAPP_VERIFY_TOKEN的随机字符串相同
    ```
@@ -477,13 +477,13 @@ export default defineAction({
 
 7. 向机器人的电话号码发送 WhatsApp 消息。
 
-## 使用 Dispatch 作为客服人员的中央收件箱 {#dispatch}
+## 使用 Dispatch 作为代理的中央收件箱 {#dispatch}
 
-如果您正在运行多个代理本机应用（邮件、日历、分析等），建议的模式是在 **[Dispatch](/docs/dispatch)**（另请参阅 [template reference](/docs/template-dispatch)）上设置消息传递，并让它通过 [A2A](/docs/a2a-protocol) 将工作路由到您的域应用。
+如果您正在运行多个 Agent-Native 应用（邮件、日历、分析等），建议的模式是在 **[Dispatch](/docs/dispatch)**（另请参阅 [template reference](/docs/template-dispatch)）上设置消息传递，并让它通过 [A2A](/docs/a2a-protocol) 将工作路由到您的域应用。
 
 为什么这很好：
 
-- **一名客服人员，一个收件箱。** 您的所有渠道（Slack、电子邮件、Telegram、WhatsApp）都会流入 Dispatch。您只需设置集成一次。
+- **一个代理，一个收件箱。** 您的所有渠道（Slack、电子邮件、Telegram、WhatsApp）都会流入 Dispatch。您只需设置集成一次。
 - **调度代表。** 询问“总结上周的注册情况” - Dispatch 调用分析代理。询问“起草给 Alice 的回复”——Dispatch 呼叫邮件代理。
 - **点击，而不是配置。** Dispatch 的 **管理 → 消息传递** 页面具有针对每个平台的连接按钮，并内置了 env-var 字段。
 
@@ -689,7 +689,7 @@ POST /_agent-native/integrations/telegram/setup
 
 ### 线程和身份 {#threading-and-identity}
 
-每个外部对话都映射到代理本机数据库中的持久线程：
+每个外部对话都映射到 Agent-Native 数据库中的持久线程：
 
 - **Slack 私信** → 每个 Slack 用户一个线程。
 - **Slack 通道 @mention** → 每个通道一个线程。

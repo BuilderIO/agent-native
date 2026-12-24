@@ -263,6 +263,8 @@ export const opencode: AppGuide = {
       ],
     },
   ],
+  performance:
+    "**In our scripted terminal test, OpenCode took longer than Claude Code to read and change files, but searched faster.** Reading 200 files one at a time took it 40 seconds against 10, counting only the apps’ own time. Finding 100 phrases in a big project took it 5.7 seconds against 7.4. No AI model ran, and a model’s thinking time would come on top. Counting the half-second wait our test gave each scripted reply would raise OpenCode’s speed grade from D to B, though the gap in seconds stays about the same.",
   compatibility: {
     heading: "Does your Claude Code setup work in OpenCode?",
     body: "Your project files stay where they are. OpenCode’s guide says it reads CLAUDE.md unless the same folder has an AGENTS.md file, and it can find skills in your .claude folder. **Connecting through Claude Agent is different.** That mode skips your Claude Code settings, instructions and skills. Check your permissions in OpenCode before you let it change anything.",
@@ -278,6 +280,9 @@ export const opencode: AppGuide = {
   method: [
     [
       "We checked features against both makers’ documentation and OpenCode’s public code. The grades don’t measure which app writes better code.",
+    ],
+    [
+      "We timed three scripted jobs in the terminal with no AI model running. The speed grade leaves out the waits we added to each reply and doesn’t count toward Overall.",
     ],
     [
       "Development counts the months with a dated public release over the last 12 full months (December 2025 through November 2026).",

@@ -1,11 +1,11 @@
 ---
 title: "Banco de dados"
-description: "Conecte PostgreSQL ao seu aplicativo nativo do agente: auxiliares de esquema, migrações e PGlite local ou Postgres hospedado."
+description: "Conecte PostgreSQL ao seu aplicativo Agent-Native: auxiliares de esquema, migrações e PGlite local ou Postgres hospedado."
 ---
 
 # Banco de dados
 
-Todo aplicativo nativo do agente armazena seu estado em PostgreSQL. A UI e o agente leem e gravam as mesmas tabelas por meio das mesmas actions, usando o mesmo cliente [Drizzle ORM](https://orm.drizzle.team). A sincronização ao vivo usa SSE com polling como fallback, então as mudanças aparecem na outra superfície sem atualização manual.
+Todo aplicativo Agent-Native armazena seu estado em PostgreSQL. A UI e o agente leem e gravam as mesmas tabelas por meio das mesmas actions, usando o mesmo cliente [Drizzle ORM](https://orm.drizzle.team). A sincronização ao vivo usa SSE com polling como fallback, então as mudanças aparecem na outra superfície sem atualização manual.
 
 <Diagram id="doc-block-9mtx2f" title="Como os dados fluem até o banco de dados" summary="A UI e o agente chegam ao banco de dados pela mesma camada de Actions. Ambos os chamadores usam o mesmo cliente getDb() e as mesmas tabelas PostgreSQL. Não existe um backend separado para cada um.">
 

@@ -50,7 +50,7 @@ T3 Code は専用のデータを使ってブラウザーで開くため、既存
 | `shortcut add <app>`             | `~/Applications` に macOS 用ランチャーを作成します。`--dir` を指定できます。                                                                                                               |
 | `shortcut remove <app>`          | チェックアウトを残してランチャーを削除します。`--dir` を指定できます。                                                                                                                     |
 | `search [query]`, `find [query]` | ID、タイトル、概要、アプリ名を検索します。検索語を省くと一覧を表示します。`--repo` で絞り込めます。                                                                                        |
-| `info <ref>`                     | Store ID、ソース ID、ローカルパッケージ、GitHub 上の Mod の詳細を確認します。                                                                                                              |
+| `info <ref>`                     | 「アプリと Mod」の ID、ソース ID、ローカルパッケージ、GitHub 上の Mod の詳細を確認します。                                                                                                 |
 | `skills install`                 | [5 つのスキル](/docs/skills/#skills)をインストールします。`--agent <name>` でエージェントを選びます。`--yes` は確認を省き、`--global` がなければプロジェクトにインストールします。         |
 
 ## スタックコマンド {#stack}
@@ -65,7 +65,7 @@ T3 Code は専用のデータを使ってブラウザーで開くため、既存
 | `remove <id>...`      | インストール済みの Mod を ID で 1～100 個削除します。                                                                                                                                    |
 | `rollback`            | 新しいコミットで直前のスタック変更を取り消します。                                                                                                                                       |
 
-`add` には Store ID、ローカルパッケージのフォルダー、`owner/repo/path@ref`、[GitHub リンク](/docs/mod-cli-stack/#github)を指定できます。`--repo` を省くと、現在のチェックアウトを試す前に条件に合うインストール済みのコピーを探します。
+`add` には「アプリと Mod」の ID、ローカルパッケージのフォルダー、`owner/repo/path@ref`、[GitHub リンク](/docs/mod-cli-stack/#github)を指定できます。`--repo` を省くと、現在のチェックアウトを試す前に条件に合うインストール済みのコピーを探します。
 
 ## Mod の作成 {#authoring}
 
@@ -83,7 +83,7 @@ npx an-mod@latest update --check
 npx an-mod@latest updates status
 ```
 
-`update --check` は CLI でインストールしたアプリとその Store の Mod をカタログと比較します。使っていないアプリも対象です。未コミットの変更があるなどの理由でスキップしたコピーも報告します。更新は適用しません。
+`update --check` は CLI でインストールしたアプリとその掲載 Mod をカタログと比較します。使っていないアプリも対象です。未コミットの変更があるなどの理由でスキップしたコピーも報告します。更新は適用しません。
 
 `updates enable` は現地時間の毎日（`--daily`）または毎週月曜日（`--weekly`）の午前 10 時に更新を確認するよう設定します。インストール済みの Node ランタイムと CLI のコピーを使います。スケジューラーは `--scheduled` を渡し、まだ予定時刻に達していない確認を省きます。対象は過去 30 日間に CLI またはそのランチャーから開いたアプリに限られます。
 
@@ -95,7 +95,7 @@ npx an-mod@latest updates status
 
 既定では `install` は元のプロジェクトを使います。`--desktop-base` を付けると、カタログに Desktop 用のパッチがあれば新しい CLI のコピーに適用します。Desktop のコピーには手を加えません。
 
-Desktop でインストールしたコピーを選ぶには `desktop:excalidraw` を使います。macOS では `open` で Desktop の既定のプロファイルでの起動を要求できます。対象に合う Store の Mod を 1 つ指定すると、`add` は `requires_desktop` とリンクを返します。Desktop で変更を完了してください。
+Desktop でインストールしたコピーを選ぶには `desktop:excalidraw` を使います。macOS では `open` で Desktop の既定のプロファイルでの起動を要求できます。対象に合う掲載 Mod を 1 つ指定すると、`add` は `requires_desktop` とリンクを返します。Desktop で変更を完了してください。
 
 ## 終了コード {#exit-codes}
 

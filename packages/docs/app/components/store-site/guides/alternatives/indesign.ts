@@ -1,11 +1,12 @@
+import { clipSlide } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const indesignAlternatives: AlternativesGuide = {
   slug: "indesign",
-  lead: "Your menu needs a new price, but your InDesign subscription has expired. **Can you open the old layout in DesignCraft for free and still send it to the printer?**",
+  lead: "Your menu needs a new price, but your InDesign subscription has expired. **Scribus** and **DesignCraft** are both free. Which one can open your old layout, and can either still send the job to the printer?",
   overview:
-    "**DesignCraft suits a menu or newsletter you finish yourself.** It can open InDesign files, but a heading can disappear if the original font is missing. Keep InDesign if a client needs an editable .indd file back.",
+    "**Scribus suits new print work.** Its makers recommend the stable version for almost all production work, while DesignCraft’s makers still call theirs pre-alpha. Scribus can’t open .indd files. In version 1.6.3, 19 of the 20 layouts we tried in InDesign’s exchange format arrived with mistakes or empty. **DesignCraft suits a menu or newsletter you already made.** It can open InDesign files, but a heading can disappear if the original font is missing. Keep InDesign if a client needs an editable .indd file back.",
   original: {
     intro:
       "The professional standard for books, magazines, catalogs and anything else with many pages going to print.",
@@ -62,7 +63,7 @@ export const indesignAlternatives: AlternativesGuide = {
         },
         {
           q: "Does it cost anything to cancel InDesign early?",
-          a: "It can. One reader chose monthly payments for a single project and only realized later that the plan ran for a year. Check the cancellation terms on your plan before you sign up.",
+          a: "It can. One person chose monthly payments for a single project and only realized later that the plan ran for a year. Check the cancellation terms on your plan before you sign up.",
           sources: [
             [
               "Adobe on cancelling",
@@ -88,22 +89,98 @@ export const indesignAlternatives: AlternativesGuide = {
     },
   },
   apps: {
+    scribus: {
+      intro:
+        "Scribus is a free, open-source page layout program for Mac, Windows and Linux with more than twenty years of print work behind it.",
+      slides: [
+        {
+          src: "/store-preview/guides/indesign/page-scribus.webp",
+          alt: "A two-page newsletter called The Heath Post in Scribus, with photos of heather and an owl, arrows between the text frames, and lists of page objects and text styles on the right",
+          caption:
+            "The arrows show how a story runs from frame to frame in Scribus. This is version 1.6.3, not the newest.",
+          credit: {
+            text: "Eagle owl: indygnome, CC BY 2.0. Heath: Kees, CC0",
+            href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
+            license: "https://creativecommons.org/licenses/by/2.0/",
+          },
+        },
+      ],
+      review: {
+        intro:
+          "Scribus gives you pages, frames and styles in a traditional desktop window. Its makers recommend the stable version for almost all production work. **We made the newsletter in the picture with it and opened 20 InDesign layouts. The rest comes from its makers’ manual and feature list.**",
+        good: [
+          "**It’s free, and so is its code.** Its files are plain text too, so your layouts aren’t locked in.",
+          "**It’s built for the printer.** Its makers list the three common PDF types for printers (PDF/X-1a, PDF/X-3 and PDF/X-4) and a check for problems before you export. Collect for Output gathers the layout, linked pictures and fonts in one folder.",
+          "**The everyday layout tools are there.** Its feature list has pages you design once and reuse, text styles, tables with merged cells, text that flows from frame to frame and a table of contents.",
+        ],
+        bad: [
+          "**Expect to repair your InDesign layouts.** Scribus can’t open .indd files, so export IDML from InDesign first. We opened 20 IDML layouts in Scribus 1.6.3 with their fonts installed, and only a one-page book cover came in without mistakes. Fifteen showed text in the wrong font, four had shapes turned red, and one was empty.",
+          "**It can’t save a layout for InDesign.** It has its own .sla format and can’t save IDML either. If a client needs an editable InDesign file back, don’t switch for that job.",
+          "**Sharing means sending files.** Its feature list has no review links or online teamwork. Send a PDF for comments.",
+        ],
+        questions: [
+          {
+            q: "Can Scribus open my InDesign files?",
+            a: "Not .indd files. In InDesign, export the layout as IDML and open that in Scribus. Expect repairs: only one of the 20 layouts we tried in version 1.6.3 came in without mistakes. Compare every page with a PDF from InDesign before you change anything.",
+            sources: [
+              [
+                "Scribus’s manual on InDesign files",
+                "https://github.com/scribusproject/scribus/blob/ee8a92217bca87f25f70949d93923df0b59c0365/doc/en/readme.html",
+              ],
+            ],
+          },
+          {
+            q: "Is Scribus ready for paid print work?",
+            a: "Its makers recommend the stable version for almost all production work. Ask your printer which kind of PDF/X they take, and check a printed proof.",
+            sources: [
+              ["Scribus’s download page", "https://www.scribus.net/downloads/"],
+              [
+                "Scribus’s Collect for Output manual",
+                "https://github.com/scribusproject/scribus/blob/ee8a92217bca87f25f70949d93923df0b59c0365/doc/en/collect4output.html",
+              ],
+              [
+                "Scribus’s 1.6.x data sheet",
+                "https://github.com/scribusproject/scribus/blob/ee8a92217bca87f25f70949d93923df0b59c0365/doc/en/specs.html",
+              ],
+            ],
+          },
+          {
+            q: "Does Scribus cost anything, or need an account?",
+            a: "No. It’s free and works with files on your own computer. When we made our newsletter, it didn’t ask for an account.",
+            sources: [
+              [
+                "Scribus’s license file",
+                "https://github.com/scribusproject/scribus/blob/ee8a92217bca87f25f70949d93923df0b59c0365/COPYING",
+              ],
+            ],
+          },
+          {
+            q: "Can Scribus make an ebook?",
+            a: "Not an EPUB. Its export list has PDF, PostScript and XPS. Use a separate app for the ebook.",
+            sources: [
+              [
+                "Scribus’s 1.6.x data sheet",
+                "https://github.com/scribusproject/scribus/blob/ee8a92217bca87f25f70949d93923df0b59c0365/doc/en/specs.html",
+              ],
+            ],
+          },
+        ],
+      },
+    },
     designcraft: {
       intro:
         "A free page layout app for Mac, Windows, Linux and the browser that follows InDesign closely.",
       slides: [
-        {
-          src: "/store-preview/apps/designcraft.webp",
-          width: 1600,
-          height: 1000,
-          alt: "A magazine spread in DesignCraft with linked text frames and the Properties panel open",
+        clipSlide({
+          src: "/store-preview/guides/indesign/designcraft-sun-clip.mp4?v=b4ad0f01fe",
+          poster:
+            "/store-preview/guides/indesign/designcraft-sun-clip.webp?v=8acbd43e7b",
+          width: 1280,
+          height: 800,
+          alt: "DesignCraft with a magazine spread called First light, a Japanese print of Mount Fuji. The pointer drags a red sun up from behind the mountain and back down.",
           caption:
-            "In DesignCraft’s built-in sample magazine, a blue line connects the text frames across the spread.",
-          credit: {
-            text: "DesignCraft picture by the ArtCraft team, MIT or Apache 2.0 license",
-            href: "https://github.com/storytold/designcraft/tree/v0.22.0/docs/images",
-          },
-        },
+            "Drag the sun up from behind the mountain in DesignCraft 0.22.0 on the web.",
+        }),
       ],
       review: {
         intro:
@@ -133,7 +210,7 @@ export const indesignAlternatives: AlternativesGuide = {
           },
           {
             kind: "bad",
-            text: "I can't see any installed fonts in Craft Design, but I can in Vector and Photo.",
+            text: "on my laptop I run Debian 13, and still use FontBase as my font manager. I can't see any installed fonts in Craft Design, but I can in Vector and Photo.",
             source: "GitHub, 2026",
             url: "https://github.com/storytold/designcraft/issues/3294",
           },
@@ -177,9 +254,18 @@ export const indesignAlternatives: AlternativesGuide = {
       },
     },
   },
+  outside: [
+    {
+      id: "scribus",
+      name: "Scribus",
+      icon: "scribus.png",
+      href: "https://www.scribus.net/",
+      action: "Visit Scribus",
+    },
+  ],
   compatibility: {
     heading: "Will your InDesign files open?",
-    body: "**Keep a PDF from InDesign beside the layout.** When we used DesignCraft’s command-line tool to open a flyer without its fonts, text no longer fit in 24 places. A leaflet lost three headings. Install the original fonts before you open the file.\n\n**Check the end of each text frame.** If the last few words are missing, enlarge the frame or shorten the text before exporting a PDF.\n\n**Endnotes disappear.** DesignCraft’s importer skips them in .indd and IDML files without warning. Keep work that depends on endnotes in InDesign.\n\n**DesignCraft can’t save .indd.** To send an editable layout back, export IDML and ask your colleague to check it in InDesign before you commit to the job.",
+    body: "**5 of 16 layouts passed.** Of the eleven that failed, three shifted colors, two lost front pages, two broke lines differently, one moved a frame or picture, one brought italic words back upright, one lost the space between paragraphs, and one crashed InDesign both times we opened the file DesignCraft saved.\n\nInDesign had opened its own exchange copy of that last layout normally just before the second crash. We couldn’t compare the pages.\n\nIn the three layouts where colors shifted, the color values in the files did not change, but the returned files are missing their color profile. We didn’t test whether that causes the shift.\n\nFour of the five layouts that passed come from the same project. None of the five layouts that passed had linked pictures, and all nine judged layouts with linked pictures failed, not always because of the pictures.\n\nLinked pictures show as missing at first. Choose their folder once in the Links panel to bring them back. They’re then saved inside the file instead of linked to your picture files. EPS pictures stayed missing in our test.\n\nWe tested DesignCraft 0.22.0, the web edition Get installs. The desktop app is not part of this count.\n\nOf the 20 layouts in the set, 16 are in the count. Three are not judged because InDesign’s own reference copy leaves out over half of a page or over half of the text, and we left one out before the test because we may not take pictures of it.\n\n**Keep a PDF from InDesign beside the layout.** When we used DesignCraft’s command-line tool to open a flyer without its fonts, text no longer fit in 24 places. A leaflet lost three headings. Install the original fonts before you open the file.\n\n**Check the end of each text frame.** If the last few words are missing, enlarge the frame or shorten the text before exporting a PDF.\n\n**Endnotes disappear.** DesignCraft’s importer skips them in .indd and IDML files without warning. Keep work that depends on endnotes in InDesign.\n\n**DesignCraft can’t save .indd.** To send an editable layout back, export IDML and ask your colleague to check it in InDesign before you commit to the job.",
     evidence: {
       label: "The open report about endnotes",
       href: "https://github.com/storytold/designcraft/issues/3941",

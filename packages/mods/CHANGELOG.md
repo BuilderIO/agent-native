@@ -1,5 +1,67 @@
 # @agent-native/mods
 
+## 0.2.5
+
+### Patch Changes
+
+- c586e81: Show a full household budget in the Actual Budget mod previews.
+- d384b48: Show a new clip of the Agents window for the `vscode-agent-workbench` mod.
+- c1966f3: Bring back the permission and agent mode buttons and the box for editing earlier messages in Agent Workbench for VS Code.
+- 63f9cbf: When a mod doesn't fit your copy, say that nothing changed and what to type in your coding agent
+- e9c2c2d: Fix the preset row layout, singular wording, and marked row in the FigCraft Check tap zones mod.
+- 8f40488: Move the LightCraft mods Focus peaking, Blink compare and Darkroom theme to LightCraft 0.23.0. Raw photos no longer stop the editor there.
+- Release all public npm packages with a patch version bump.
+- 915a248: Say what six Store mods do in plainer words
+- 1303748: Install VS Code mods without downloading over 250 MB of test browsers. Installs no longer fail where that download is refused.
+
+## 0.2.4
+
+### Patch Changes
+
+- 8d0be81: Adding a mod by GitHub folder or URL now works with published Store mod folders, including their assets and previous directories.
+- f73a54c: Describe Crop freely for any photo, not only portraits
+- 4183e0e: Fix Fixed Dark Mode's color picker for short hex codes, hex with alpha and color names
+- 50ad4d5: Link the Run diagram mod for Excalidraw to its own page and play its newer clip.
+- 3e8a571: Let the `excalidraw-run-diagram` mod work together with Select branch and Agent mentions.
+- 4c81d9d: Fix the `figcraft-explode-layers` mod so Agent-Native Desktop can install it.
+- b1c859c: Add Shift+U to `figcraft-explode-layers` for keyboard layouts where Shift+3 types a symbol with its own shortcut.
+- 8028790: Run `npx an-mod@latest ghostty ghostty-tag-agent` on an Apple silicon Mac to build Ghostty Tag. Ask Claude or Codex about a terminal error, follow up with ⌘R and check the suggested command before you run it.
+- Release all public npm packages with a patch version bump.
+- 46b2717: Show real scores, recordings and icon sheets in MuseScore Studio, Audacity and VectorCraft mod previews.
+- 04fbaa8: Link more FigCraft and code-server mods in the catalog to their own pages.
+- 04fbaa8: Link more Excalidraw and Squoosh mods in the catalog to their own pages.
+- 04fbaa8: Link more PhotoCraft, LightCraft and VectorCraft mods in the catalog to their own pages.
+- 996b1d7: Make the Run diagram and Darkroom theme mods findable by what they do
+- 50ad4d5: Show the Canvas and Live Component mods for VS Code in motion with short clips and new Canvas pictures.
+
+## 0.2.3
+
+### Patch Changes
+
+- 7817b4f: Show where mods are saved after a commit and how to get back to them without losing work. Stop before opening an unmodified copy when its saved mods are inactive.
+- ce8fbdb: Explain which Node.js version an-mod needs and which one is running. After installing Excalidraw without setup, suggest opening it with an-mod so it can provide Yarn.
+- 0d255e9: Show the destination, files, commit message and Git names and emails before publishing a mod. Publishing now asks for confirmation. Scripts and JSON callers must pass `--yes` to push. Use `--dry-run` to review without pushing.
+- 7e490cf: Keep photos in proportion when Crop freely is used with Resize on in Squoosh
+- 30d6df6: Add Run diagram for Excalidraw. Select a shape and press Play to trace connected arrows, then reconnect an arrow and replay the route.
+- f5163e9: Show the `figcraft-explode-layers` mod for FigCraft in motion with a short clip and new pictures.
+- 95befe0: Add the `figcraft-explode-layers` source mod for FigCraft to the catalog (`npx an-mod@latest figcraft figcraft-explode-layers`).
+- 9cc139c: Build and open FigCraft source mods with `npx an-mod figcraft figcraft-compare-gaps`. My FigCraft keeps preferences, recovery files and plugins separate from installed copies.
+- 95befe0: Install Stress test text and Simulate colorblindness together in FigCraft in either order. If you have the original Stress test text mod, update it first.
+- e3eeb50: Add the Darkroom theme mod for LightCraft
+- Release all public npm packages with a patch version bump.
+- 3577745: Install newly reviewed mods with one command as soon as the Store lists them, without waiting for a new an-mod release. An installed mod keeps its version until you replace it.
+- 86c9052: Let mod downloads finish on slow connections. The CLI now gives up when no data arrives for 12 seconds, not after 12 seconds in total.
+- e7808b8: Install Live Component and open a separate build of Code - OSS on macOS with `npx an-mod vscode vscode-live-component`. Drag numbers in React code to update an inline preview. Reopen completed builds with `npx an-mod open vscode`.
+- 91fdb8b: Show the History wipe divider moving across a photo in the PhotoCraft mod listing. The still preview shows the same edit.
+- 91d6e87: Publishing a mod no longer refuses app folders named `home` or `users`, such as `@/components/home/HomePage`. Paths to a person's home folder are still refused.
+- bb79383: Show real app screenshots for seven Excalidraw mods and JS Paint's tile preview.
+- bb79383: Show real designs in FigCraft, JS Paint and HyperFrames mod previews.
+- bb79383: Show real app screenshots for OpenSlide, Univer, Super Productivity and Squoosh mods.
+- f174c3c: Support optional silent MP4 previews in Store mod packages. Existing screenshots remain available.
+- 021d495: Link more Squoosh, OpenPencil, Excalidraw and PhotoCraft mods in the catalog to their own pages.
+- f19cb09: Install Canvas for VS Code on macOS with `npx an-mod vscode vscode-canvas`. Press Control-Command-M on Mac or Ctrl+Alt+Space elsewhere to arrange open editors on a zoomable map of imports.
+- d0297f6: Show the full workspace first in mod previews and refresh the bundled catalog.
+
 ## 0.2.2
 
 ### Patch Changes

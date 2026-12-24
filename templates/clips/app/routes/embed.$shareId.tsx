@@ -303,7 +303,11 @@ export default function EmbedRoute() {
         <p className="text-sm">
           {dataQ.data?.data?.viewerCopy === "preparing"
             ? t("sharePage.preparingCopy")
-            : t("embedRoute.unavailable")}
+            : t(
+                dataQ.data?.data?.viewerCopy === "failed"
+                  ? "sharePage.failedCopy"
+                  : "embedRoute.unavailable",
+              )}
         </p>
       </div>
     );

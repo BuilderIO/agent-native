@@ -173,7 +173,7 @@ return { message: `Welcome, ${name}.` };
 
 **`Directory "my-app" already exists.`** 다른 이름을 선택하거나 폴더가 필요 없다면 삭제하세요.
 
-**`PGlite database directory "./data/pglite" is already owned by process`.** 로컬 데이터베이스는 한 번에 한 프로그램만 열 수 있습니다. 같은 앱에서 `pnpm dev`를 한 번 더 실행하면 주소는 출력되지만 페이지가 열리지 않습니다. 첫 번째 터미널로 돌아가거나 거기서 `Ctrl+C`로 중지하세요. `pnpm action db-schema`처럼 데이터베이스를 읽는 명령을 실행할 때도 `pnpm dev`를 중지해야 합니다.
+**`PGlite database directory "./data/pglite" is already owned by process`.** 로컬 데이터베이스는 한 번에 한 프로그램만 열 수 있습니다. 같은 앱에서 `pnpm dev`를 한 번 더 실행하면 주소는 출력되지만 페이지가 열리지 않습니다. 첫 번째 터미널로 돌아가거나 거기서 `Ctrl+C`로 중지하세요. `pnpm action db-schema`와 `pnpm action db-query`는 `pnpm dev`가 실행 중일 때도 사용할 수 있습니다.
 
 **`Port 8080 was in use`.** 다른 프로그램이 해당 포트를 사용합니다. 터미널에 표시된 주소를 사용하세요.
 

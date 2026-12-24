@@ -27,12 +27,12 @@ const release = {
       kind,
   })),
 };
-function show(ua: string, id = "filmcraft") {
+function show(ua: string, id = "filmcraft", type: "app" | "mod" = "app") {
   vi.spyOn(navigator, "userAgent", "get").mockReturnValue(ua);
   render(
     <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
       <MemoryRouter>
-        <StoreActions type="app" id={id} />
+        <StoreActions type={type} id={id} />
       </MemoryRouter>
     </AgentNativeI18nProvider>,
   );
@@ -42,6 +42,16 @@ afterEach(() => {
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
   localStorage.clear();
+});
+it.each([
+  ["app", "lightcraft"],
+  ["mod", "lightcraft-focus-peaking"],
+] as const)("says why Get is paused on the %s page", (type, id) => {
+  show("Macintosh; Intel Mac OS X", id, type);
+  expect(
+    screen.getByText("Get is paused while we fix a crash with RAW photos."),
+  ).toBeTruthy();
+  expect(screen.queryByRole("link")).toBeNull();
 });
 // oracle-change: the Get dialog now names Agent-Native before download and opens the selected listing after installation.
 it("keeps FilmCraft selected from the installer chooser through the Desktop link", async () => {
@@ -105,6 +115,24 @@ it("recovers from an unavailable release without losing PhotoCraft", async () =>
       .getByRole("link", { name: "Open PhotoCraft in Agent-Native" })
       .getAttribute("href"),
   ).toBe("agentnative-app://store/app/photocraft");
+});
+it.each([
+  ["app", "immich", 1],
+  ["mod", "immich-compare-details", 1],
+  ["app", "photocraft", 0],
+  ["mod", "photocraft-darkroom", 0],
+] as const)("marks Linux-only listings by Get: %s %s", (type, id, count) => {
+  vi.stubGlobal("fetch", async () => Response.json(release));
+  show("Macintosh; Intel Mac OS X", id, type);
+  expect(screen.getAllByRole("link", { name: /^Get / })).toHaveLength(1);
+  expect(screen.queryAllByText("Linux only")).toHaveLength(count);
+  cleanup();
+  show("iPhone", id, type);
+  expect(screen.queryAllByText("Linux only")).toHaveLength(count);
+  fireEvent.click(screen.getByRole("button", { name: /^Get / }));
+  const dialog = within(screen.getByRole("dialog"));
+  expect(dialog.queryAllByText("Linux only")).toHaveLength(count);
+  expect(dialog.queryAllByText("macOS")).toHaveLength(1 - count);
 });
 it("does not offer Mac binaries to Windows visitors", async () => {
   vi.stubGlobal(
@@ -243,7 +271,7 @@ it("keeps the search destination for apps without a detail route", async () => {
   fireEvent.click(screen.getByRole("link", { name: "Get CodeEdit" }));
   const find = () =>
     screen
-      .getByRole("link", { name: "Find CodeEdit in the Store" })
+      .getByRole("link", { name: "Find CodeEdit in Apps & Mods" })
       .getAttribute("href");
   expect(find()).toBe("agentnative-app://store/?tab=apps&q=codeedit");
   fireEvent.click(

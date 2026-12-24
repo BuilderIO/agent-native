@@ -1,8 +1,10 @@
+import { browserTrial } from "../browser-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const googleChrome: GuideData = {
   slug: "google-chrome",
+  trial: browserTrial,
   gridIntro:
     "Brave covers most of what Chrome does and adds the blocking Chrome leaves out. What it can’t copy is the Google Account. Zen is a different kind of browser: strong on organizing tabs, with real gaps for video and phones.",
   grid: {
@@ -31,6 +33,28 @@ export const googleChrome: GuideData = {
         ],
       },
       {
+        id: "import-your-bookmarks",
+        name: "Import your bookmarks",
+        values: ["verified", "verified", "verified"],
+        sources: [
+          "https://support.google.com/chrome/answer/96816",
+          "https://brave.com/compare/chrome-vs-brave/",
+          "https://zen-browser.app/release-notes/",
+        ],
+        note: "",
+      },
+      {
+        id: "tab-groups",
+        name: "Tab groups",
+        values: ["verified", "verified", "verified"],
+        note: "Chrome and Brave call them tab groups. Zen calls them folders and pins the tabs you put in them.",
+        sources: [
+          "https://github.com/chromium/chromium/blob/ed314cdfeffb12f31d1c58212da593393b58576e/chrome/browser/ui/views/tabs/tab_group_header.cc",
+          "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md",
+          "https://github.com/zen-browser/desktop/blob/1.27.1b/src/zen/folders/ZenFolders.mjs#L455-L478",
+        ],
+      },
+      {
         id: "ads-blocked-from-the-start",
         name: "Ads blocked from the start",
         values: ["partial", "verified", "verified"],
@@ -39,28 +63,6 @@ export const googleChrome: GuideData = {
           "https://support.google.com/chrome/answer/7632919",
           "https://brave.com/shields/",
           "https://github.com/zen-browser/desktop/blob/1.27.1b/src/zen/welcome/ZenWelcome.mjs#L783-L821",
-        ],
-      },
-      {
-        id: "the-original-ublock-origin",
-        name: "The original uBlock Origin",
-        values: ["missing", "verified", "verified"],
-        note: "Brave: from Brave’s own settings. Zen offers to install the full uBlock Origin during setup.",
-        sources: [
-          "https://developer.chrome.com/docs/extensions/develop/migrate/mv2-deprecation-timeline",
-          "https://brave.com/blog/brave-shields-manifest-v3/",
-          "https://github.com/zen-browser/desktop/blob/1.27.1b/locales/en-US/browser/browser/zen-welcome.ftl#L26-L29",
-        ],
-      },
-      {
-        id: "built-in-ai-assistant",
-        name: "Built-in AI assistant",
-        values: ["verified", "verified", "unknown"],
-        note: "Google Chrome: Gemini. Brave: Leo. Zen: We couldn’t confirm whether it has one.",
-        sources: [
-          "https://www.google.com/chrome/",
-          "https://brave.com/leo/",
-          "",
         ],
       },
       {
@@ -86,15 +88,15 @@ export const googleChrome: GuideData = {
         note: "",
       },
       {
-        id: "import-your-bookmarks",
-        name: "Import your bookmarks",
+        id: "private-windows",
+        name: "Private windows",
         values: ["verified", "verified", "verified"],
+        note: "Brave: with an optional Tor window.",
         sources: [
-          "https://support.google.com/chrome/answer/96816",
+          "https://www.google.com/chrome/",
           "https://brave.com/compare/chrome-vs-brave/",
           "https://zen-browser.app/release-notes/",
         ],
-        note: "",
       },
       {
         id: "sync-between-computers",
@@ -114,7 +116,7 @@ export const googleChrome: GuideData = {
         note: "Zen: It’s the only layout.",
         sources: [
           "https://www.google.com/chrome/",
-          "https://github.com/brave/brave-browser/blob/master/CHANGELOG_DESKTOP.md",
+          "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md",
           "https://docs.zen-browser.app/",
         ],
       },
@@ -125,19 +127,30 @@ export const googleChrome: GuideData = {
         note: "Zen: up to four.",
         sources: [
           "https://www.google.com/chrome/",
-          "https://github.com/brave/brave-browser/blob/master/CHANGELOG_DESKTOP.md",
+          "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md",
           "https://docs.zen-browser.app/user-manual/split-view",
         ],
       },
       {
-        id: "private-windows",
-        name: "Private windows",
-        values: ["verified", "verified", "verified"],
-        note: "Brave: with an optional Tor window.",
+        id: "the-original-ublock-origin",
+        name: "The original uBlock Origin",
+        values: ["missing", "verified", "verified"],
+        note: "Brave: from Brave’s own settings. Zen offers to install the full uBlock Origin during setup.",
+        sources: [
+          "https://developer.chrome.com/docs/extensions/develop/migrate/mv2-deprecation-timeline",
+          "https://brave.com/blog/brave-shields-manifest-v3/",
+          "https://github.com/zen-browser/desktop/blob/1.27.1b/locales/en-US/browser/browser/zen-welcome.ftl#L26-L29",
+        ],
+      },
+      {
+        id: "built-in-ai-assistant",
+        name: "Built-in AI assistant",
+        values: ["verified", "verified", "unknown"],
+        note: "Google Chrome: Gemini. Brave: Leo. Zen: We couldn’t confirm whether it has one.",
         sources: [
           "https://www.google.com/chrome/",
-          "https://brave.com/compare/chrome-vs-brave/",
-          "https://zen-browser.app/release-notes/",
+          "https://brave.com/leo/",
+          "",
         ],
       },
     ],

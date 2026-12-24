@@ -80,7 +80,7 @@ export const svgedit: AppGuide = {
     "SVG-Edit covers shapes, curves, text, layers and gradients. It can't cut one shape out of another, trace a picture or work on several artboards. For a new logo, use VectorCraft or Illustrator.",
   compatibility: {
     heading: "Can SVG-Edit open an Illustrator file?",
-    body: "Not an .ai file. Export an SVG from Illustrator first. **If the font matters, convert the text into shapes before you export**, because SVG-Edit uses whatever fonts it can find. Going back is easier, because Illustrator opens SVG files. For print, start somewhere else, since SVG-Edit's PDF is only a picture of your drawing.",
+    body: "Not an .ai file. Export an SVG from Illustrator first. **If the font matters, convert the text into shapes before you export**, because SVG-Edit uses whatever fonts it can find. Going back is easier, because Illustrator opens SVG files. For print, start somewhere else, since SVG-Edit's PDF is only a picture of your drawing. In our test on exported SVGs, most failures were wrong colors or shading.",
     evidence: {
       label: "The code SVG-Edit uses to open files",
       href: "https://github.com/SVG-Edit/svgedit/blob/v7.5.0/src/editor/extensions/ext-opensave/ext-opensave.js",
@@ -89,7 +89,15 @@ export const svgedit: AppGuide = {
   takeaway:
     "**Use SVG-Edit for the odd repair: a color, a curve, a word in an icon.** Its maintainer is stepping down and looking for someone to take over, so don't build a business on it. Pick VectorCraft for new artwork you'll keep working on, and stay with Illustrator for client files and print.",
   feedback:
-    "Opinions of SVG-Edit run from 2010 to 2024, and most are about older versions. People call it handy for the occasional drawing. Some find it awkward to use, and one missed tools for combining shapes.",
+    "Most of the opinions we found on SVG-Edit are about older versions. People call it handy for the occasional drawing. Some find it awkward to use, and one missed tools for combining shapes.",
+  method: [
+    [
+      "Illustrator sets the standard for its own files, so we didn’t measure its A for compatibility.",
+    ],
+    [
+      "For the file test, Illustrator exported 21 published drawings as SVG. We opened each SVG in SVG-Edit, checked that it looked right, changed one part, saved it, and checked whether it reopened in Illustrator without a repair prompt, with the edit in place, and looking right. One drawing had already failed, so we didn’t open it in Illustrator. We didn’t count differences that Illustrator’s own version of the SVG shows too. That decided two drawings. Two different AI models compared the pictures. Where they disagreed, another reader decided, using the same model as one of the first two. We left one drawing out because it is also part of another drawing in the set, leaving 20.",
+    ],
+  ],
   original: "illustrator",
   studies: {},
   stories: [
@@ -101,10 +109,10 @@ export const svgedit: AppGuide = {
       images: [
         {
           label: "SVG-Edit",
-          src: "/store-preview/guides/illustrator/icon-svgedit.webp",
+          src: "/store-preview/guides/illustrator/campground-selection-svgedit.webp",
           alt: "The green front tent selected in SVG-Edit 7.5.0 with the color palette along the bottom",
-          width: 1194,
-          height: 824,
+          width: 2388,
+          height: 1648,
         },
       ],
       credit: [
@@ -113,7 +121,7 @@ export const svgedit: AppGuide = {
           text: "U.S. National Park Service",
           href: "https://github.com/nationalparkservice/symbol-library",
         },
-        ". We changed the tent colors in SVG-Edit.",
+        " (public domain). We changed the tent colors in SVG-Edit.",
       ],
     },
     {
@@ -124,10 +132,10 @@ export const svgedit: AppGuide = {
       images: [
         {
           label: "SVG-Edit",
-          src: "/store-preview/guides/illustrator/code-svgedit.webp",
+          src: "/store-preview/guides/illustrator/campground-source-svgedit.webp",
           alt: "SVG-Edit 7.5.0 showing the tent’s fill color in the code window below Apply Changes and Cancel",
-          width: 1194,
-          height: 824,
+          width: 2388,
+          height: 1648,
         },
       ],
       credit: [
@@ -136,7 +144,7 @@ export const svgedit: AppGuide = {
           text: "U.S. National Park Service",
           href: "https://github.com/nationalparkservice/symbol-library",
         },
-        ". We changed the tent colors in SVG-Edit.",
+        " (public domain). We changed the tent colors in SVG-Edit.",
       ],
     },
   ],

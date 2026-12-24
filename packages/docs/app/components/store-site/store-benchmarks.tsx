@@ -46,7 +46,7 @@ export function StoreBenchmarks({ rows }: { rows: RankingRows }) {
   const ranked = rows
     .filter((r) => category === "all" || category === r.category)
     .map(guideScore);
-  const notes = choices.notRanked
+  const notes = [...choices.notRanked, ...choices.waitingForFiles]
     .filter((app) => category === "all" || category === app.category)
     .map(({ why }) => why);
   return (

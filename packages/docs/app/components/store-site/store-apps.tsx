@@ -12,6 +12,7 @@ import { LogoMark } from "../website-redesign/ds/logo-mark";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { GuideLinks } from "./store-alternatives";
 import { alternativeNames } from "./store-alternatives-data";
+import { appClip } from "./store-app-clips";
 import { appDescriptions, appHighlights } from "./store-app-descriptions";
 import {
   showShelf,
@@ -32,6 +33,7 @@ import {
   appScreenshots,
   storeApps,
   appsInGroup,
+  isListed,
 } from "./store-content";
 import {
   listingCopy,
@@ -39,12 +41,13 @@ import {
   screenshotAlt,
   useListingCopy,
 } from "./store-listing-copy";
+import { unlistedHosts } from "./store-mod-hosts";
 import { DiscoverMods, ModRows, StoreMods } from "./store-mods";
 import { mods, modsForApp } from "./store-mods-data";
 import { StoreActions } from "./store-open";
 import { listingGuides } from "./store-pages";
-import { tint } from "./store-palettes";
 import { StoreDisclaimer } from "./store-parts";
+import { ClipCredit } from "./store-picture-credit";
 import { Rail } from "./store-rail";
 import { reviewCopy } from "./store-review-data";
 import { matchesSearch, useModSearch } from "./store-search";
@@ -63,6 +66,7 @@ import {
   StoreScreenshot,
   storeTitle,
 } from "./store-tiles";
+import { StoreVideo } from "./store-video";
 
 const stars: Record<string, number> = snapshot.stars;
 function count(app: App) {
@@ -105,20 +109,25 @@ export function StoreApps() {
   const term = query.trim().toLowerCase();
   const matchesMod = useModSearch(term);
   const catalog = category ? appsInGroup(category.id) : storeApps;
+  const hosts = [
+    ...catalog,
+    ...unlistedHosts.filter((host) => !category || host.group === category.id),
+  ];
   const named = term
-    ? catalog.filter((app) => {
+    ? hosts.filter((app) => {
         const name = app.name.toLowerCase();
         return name === term || name.startsWith(term + " ");
       })
     : [];
-  const candidates = named.length ? named : catalog;
+  const candidates = named.length ? named : hosts;
   const matchingMods = term
     ? mods.filter(
         (mod) =>
           candidates.some((app) => app.id === mod.app) && matchesMod(mod),
       )
     : [];
-  const results = candidates
+  const results = catalog
+    .filter((app) => candidates.includes(app))
     .filter(
       (app) =>
         !term ||
@@ -185,11 +194,13 @@ export function StoreApps() {
             {term ? (
               <section className="flex flex-col gap-4">
                 <h2 aria-live="polite" className={storeTitle}>
-                  {t("store.results") + " · " + results.length}
+                  {t("store.results") +
+                    " · " +
+                    (results.length || matchingMods.length)}
                 </h2>
-                {results.length ? (
+                {results.length || matchingMods.length ? (
                   <>
-                    <AppRows list={results} />
+                    {results.length > 0 && <AppRows list={results} />}
                     {matchingMods.length > 0 && (
                       <Shelf title={t("guides.mods")}>
                         <ModRows list={matchingMods} showApp />
@@ -368,26 +379,40 @@ function customizationIntro(id: string, t: ReturnType<typeof useT>) {
 export function AppDetail({ app }: { app: App }) {
   const storePath = useStorePath();
   const t = useT();
+  const { locale } = useLocale();
+  const clip = appClip(app);
   const shots = appScreenshots(app);
+  // The thin line lies over the picture's edge, so a white picture still ends
+  // somewhere on a light page and a clip and its still have the same size.
   const screenshots = shots.map((shot, index) => (
     <div
       key={shot.src}
-      className={`flex h-full items-center justify-center rounded-2xl bg-linear-to-br p-4 sm:p-8 ${tint(storeApps.findIndex((entry) => entry.id === app.id) + index)}`}
+      className="relative rounded-xl after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-inset after:ring-[var(--b-border-default)]"
     >
-      <StoreScreenshot
-        hero={index === 0}
-        src={shot.src}
-        width={shot.width}
-        height={shot.height}
-        style={{ aspectRatio: `${shot.width} / ${shot.height}` }}
-        alt={
-          screenshotAlt(shot.src, t) ??
-          (shots.length > 1
-            ? `${app.name} ${index + 1}/${shots.length}`
-            : app.name)
-        }
-        className="block h-auto max-h-[560px] w-auto max-w-full rounded-lg object-contain shadow-xl"
-      />
+      {clip && index === 0 ? (
+        <StoreVideo
+          hero
+          zoom={false}
+          clip={clip}
+          poster={clip.poster}
+          alt={locale === "en-US" ? clip.alt : app.name}
+        />
+      ) : (
+        <StoreScreenshot
+          hero={index === 0}
+          src={shot.src}
+          width={shot.width}
+          height={shot.height}
+          style={{ aspectRatio: `${shot.width} / ${shot.height}` }}
+          alt={
+            screenshotAlt(shot.src, t) ??
+            (shots.length > 1
+              ? `${app.name} ${index + 1}/${shots.length}`
+              : app.name)
+          }
+          className="block h-auto w-full rounded-[inherit]"
+        />
+      )}
     </div>
   ));
   const listing = useListingCopy(app.id);
@@ -396,7 +421,6 @@ export function AppDetail({ app }: { app: App }) {
   const template = app.url.startsWith("/") ? storePath(app.url) : undefined;
   const legacyUrl = !canOpenInDesktop && !template && app.url;
   const appMods = modsForApp(app.id);
-  const { locale } = useLocale();
   const { review, comparisonGuide, readingPath, relatedGuides } = listingGuides(
     app.id,
     locale,
@@ -457,7 +481,7 @@ export function AppDetail({ app }: { app: App }) {
                   )}
                 </div>
               </div>
-              {canOpenInDesktop && (
+              {canOpenInDesktop && isListed(app.id) && (
                 <div className="max-w-full sm:ms-auto">
                   <StoreActions type="app" id={app.id} align="end" />
                 </div>
@@ -497,6 +521,7 @@ export function AppDetail({ app }: { app: App }) {
           ) : shots.length > 1 ? (
             <Rail key={app.id}>{screenshots}</Rail>
           ) : null}
+          {clip && <ClipCredit src={clip.src} />}
           {description.length > 0 && (
             <Shelf title={t("store.modDetail.about", { app: app.name })}>
               <div className="flex max-w-[72ch] flex-col gap-4 text-base leading-relaxed">

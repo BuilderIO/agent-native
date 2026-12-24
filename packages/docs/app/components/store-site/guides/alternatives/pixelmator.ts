@@ -47,19 +47,19 @@ export const pixelmatorAlternatives: AlternativesGuide = {
         height: 1250,
       },
       {
-        src: "/store-preview/guides/pixelmator/templates-pixelmator.webp",
-        alt: "The template browser in Pixelmator Pro with posters and social media posts",
+        src: "/store-preview/guides/pixelmator/butterfly-pixelmator.webp",
+        alt: "A butterfly photo in Pixelmator Pro 5.0 with Hue, Saturation and Vibrance controls open on the right",
         caption:
-          "Pixelmator Pro's template browser includes posters and social posts.",
-        source:
-          "https://apps.apple.com/us/app/pixelmator-pro/id1289583905?mt=12",
+          "In Pixelmator Pro 5.0 from Apple Creator Studio, you can adjust hue, saturation and vibrance beside the photo. All three sliders are at zero here.",
+        width: 2880,
+        height: 1800,
       },
     ],
     review: {
       intro:
         "Pixelmator Pro looks like it came with your Mac. You pick a tool from a strip of icons and its settings open beside the picture. That leaves the rest of the window for your work.",
       good: [
-        "**It has tools for the fiddly jobs.** On our photo of an owl, Remove Background in the subscription version kept most of the fine feathers. The subscription version also came closest of the three apps at removing a bus from a photo, though the result still needed cleanup.",
+        "**It has tools for the fiddly jobs.** On our photo of an owl, Remove Background in the subscription version kept most of the fine feathers. The subscription version also came closest of the three apps at removing a bus from a photo, though the result still needed cleanup. In the subscription version, Super Resolution made a small photo three times as wide and tall, with crisper branches but smoother rock.",
         "**You can start with a template.** The browser includes designs for posters and social posts.",
         "**You can still pay once.** The $49.99 Mac app has no monthly fee, so you can keep editing without a subscription.",
       ],
@@ -135,8 +135,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/samples/compositor-portrait.webp",
           alt: "A dark studio portrait in Compositor with Levels and Curves above the photo in the layer list",
-          caption:
-            "Levels and Curves sit above the portrait in Compositor. Image from Compositor.",
+          caption: "Levels and Curves sit above the portrait in Compositor.",
           source: "https://github.com/robbietilton/Compositor#readme",
           width: 2000,
           height: 1191,
@@ -220,14 +219,6 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       bad: "**Its makers call it early alpha, so save often and keep copies.** In the Mac app, one click left much of the background around an owl. There's also no AI enlarging. If you never learned Photoshop, all those panels can feel like more than you asked for.",
       slides: [
         {
-          src: "/store-preview/guides/photocraft/photocraft-color-off.webp",
-          alt: "The Bug Nebula in turquoise in PhotoCraft, with adjustment settings and a long list of layers on the right",
-          caption:
-            "A layered photo of the Bug Nebula in PhotoCraft’s Mac app. The settings for the selected layer sit above the list.",
-          width: 2000,
-          height: 1250,
-        },
-        {
           src: "/store-preview/guides/photocraft/photocraft-cutout-box.webp",
           alt: "The owl in PhotoCraft after drawing a box around it, with background left behind the head and between the ears",
           caption:
@@ -249,6 +240,16 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           "**Cutouts need cleanup.** In PhotoCraft’s Mac app, one click left much of the background around an owl. Drawing a box around the owl still left some behind its head and between its ear tufts.",
           "**It can feel crowded.** If you never learned Photoshop, all those panels are a lot to take in.",
         ],
+        clip: {
+          src: "/store-preview/guides/photocraft/photocraft-black-white-clip.mp4?v=b680f686d4",
+          poster:
+            "/store-preview/guides/photocraft/photocraft-black-white-clip.webp?v=ae3e0dea08",
+          width: 1280,
+          height: 800,
+          alt: "Snapdragon flowers in PhotoCraft turn black and white with a Black & White adjustment layer, then return to color.",
+          caption:
+            "In PhotoCraft’s web edition, a Black & White adjustment layer takes the color out of the photo. Remove the layer, and the color comes back.",
+        },
         quotes: [
           {
             kind: "good",
@@ -280,10 +281,14 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           },
           {
             q: "Can PhotoCraft open RAW photos from my camera?",
-            a: "**We couldn’t confirm this in PhotoCraft’s web version, which is the one Get installs.** The command-line tool inside PhotoCraft’s Mac app developed every RAW sample we tried, including Canon CR3. It lacked a color profile for one camera.",
+            a: "**Partly.** PhotoCraft’s web edition, which is the one Get installs, opened a Canon CR2 photo, brightened it and saved it as a PSD. The RAW preview stayed blank, so we couldn’t see the change until we opened the photo in the editor. We tried one photo, so test one from your camera first. The command-line tool inside PhotoCraft’s Mac app developed all ten RAW files we tried, including Canon CR3. It lacked a color profile for one camera.",
             sources: [
               [
-                "Our RAW photo test",
+                "Our RAW test in the web edition",
+                "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/camera-raw-web.md",
+              ],
+              [
+                "Our RAW tests with the command-line tool",
                 "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/camera-raw.md",
               ],
             ],

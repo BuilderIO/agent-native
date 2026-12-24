@@ -107,7 +107,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
   apps: {
     "code-server": {
       intro:
-        "**VS Code (OSS) is built on VS Code’s open-source core.** The Store edition opens inside Agent-Native.",
+        "**VS Code (OSS) is built on VS Code’s open-source core.** The version in Apps & Mods opens inside Agent-Native.",
       review: {
         intro:
           "**You’ll recognize the layout, menus and settings.** Agent-Native runs code-server on your computer. You can also host it yourself to reach the same workspace from another device.",
@@ -175,7 +175,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
           },
           {
             q: "How is this different from VSCodium?",
-            a: "The Store edition of VS Code (OSS) opens inside Agent-Native. VSCodium opens in its own window. Both are built from VS Code’s open core.",
+            a: "The version of VS Code (OSS) in Apps & Mods opens inside Agent-Native. VSCodium opens in its own window. Both are built from VS Code’s open core.",
             sources: [
               ["VSCodium", "https://vscodium.com/"],
               ["code-server on GitHub", "https://github.com/coder/code-server"],

@@ -482,7 +482,7 @@ const messages = {
   sharePage: {
     preparingCopy: "正在準備影片",
     preparingCopyMessage: "影片準備就緒後就會開始播放。",
-    failedCopy: "這部影片目前無法播放",
+    failedCopy: "這部影片目前無法播放。",
     failedCopyMessage: "擁有者可以再試一次。",
     preparingForViewers: "正在為觀眾準備裁剪後的影片…",
     failedForViewers: "無法為觀眾準備裁剪後的影片。",

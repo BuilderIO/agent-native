@@ -70,12 +70,12 @@ export const rustyfiles: AppGuide = {
       "We removed Finder’s Development grade because Apple’s security updates date macOS releases without saying when Finder changed.",
     ],
     [
-      "Last updated December 2026, for RustyFiles 1.3.3 on macOS 26. The Store installs 1.3.0. In 1.3.3, we copied, moved, renamed and compressed files, opened a ZIP, used Undo and measured a folder. Other answers come from its documentation, public source and open bug reports, and our Finder notes draw on Apple’s Mac User Guide and reports from Mac users. We couldn’t verify folder sizes, desktop icons, column view or connections to a server. That left too few answers to grade Finder’s features, so we removed that grade. RustyFiles 1.3.3 skips linked files when it makes a ZIP, as ",
+      "Last updated December 2026, for RustyFiles 1.3.3 on macOS 26. Agent-Native installs 1.3.0. In 1.3.3, we copied, moved, renamed and compressed files, opened a ZIP, used Undo and measured a folder. Other answers come from its documentation, public source and open bug reports, and our Finder notes draw on Apple’s Mac User Guide and reports from Mac users. We also tried four things ourselves in Finder 26.3 on macOS 26.3.1: sorting folders by size, opening nested folders in columns, giving a file a color tag, and previewing a file on the desktop and moving it into a new folder. On December 24, 2026, in Finder 27.3, we moved a file to the Trash and found another by its name and by a word inside it. We also typed a server’s address into Connect to Server, but didn’t connect. RustyFiles 1.3.3 skips linked files when it makes a ZIP, as ",
       {
         text: "its public code",
         href: "https://github.com/gelenmedya/rustyfiles/blob/v1.3.3/crates/rf-archive/src/lib.rs#L1835",
       },
-      " shows. The Store’s 1.3.0 has ",
+      " shows. The Agent-Native version, 1.3.0, has ",
       {
         text: "the same code",
         href: "https://github.com/gelenmedya/rustyfiles/blob/v1.3.0/crates/rf-archive/src/lib.rs#L1828",
@@ -228,14 +228,14 @@ export const rustyfiles: AppGuide = {
   questions: [
     [
       "Is RustyFiles safe?",
-      "Its source is public and it doesn’t need an account. The Mac version is a beta, so keep a backup. Download it only from the Store, rustyfiles.com or its GitHub page. Its maker warns that rustyfiles.org hands out a copy with a hidden cryptocurrency miner.",
+      "Its source is public and it doesn’t need an account. The Mac version is a beta, so keep a backup. Download it only from Apps & Mods, rustyfiles.com, its GitHub page or another source its GitHub page lists. Its maker warns that rustyfiles.org hands out a copy with a hidden cryptocurrency miner.",
       "The maker’s warning about the lookalike site",
       "https://github.com/gelenmedya/rustyfiles/issues/1204",
     ],
     [
       "How do I install it?",
-      "Get it from the Store, or open the download and drag it to Applications, like any other Mac app. RustyFiles’ guide says its Mac download checks for updates. The Store disables those checks.",
-      "How the Store starts RustyFiles",
+      "Get it from Apps & Mods (called Store in older versions), or open the download and drag it to Applications, like any other Mac app. RustyFiles’ guide says its Mac download checks for updates. The Agent-Native version disables those checks.",
+      "How Agent-Native starts RustyFiles",
       "https://github.com/BuilderIO/agent-native/tree/main/mods/rustyfiles",
     ],
     [
@@ -246,8 +246,8 @@ export const rustyfiles: AppGuide = {
     ],
     [
       "Can I use RustyFiles on an older Mac?",
-      "You need macOS 26 or later. The Store offers RustyFiles on Macs with Apple silicon.",
-      "Mac requirements for the Store version",
+      "You need macOS 26 or later. Agent-Native offers RustyFiles on Macs with Apple silicon.",
+      "Mac requirements for the Agent-Native version",
       "https://github.com/BuilderIO/agent-native/tree/main/mods/rustyfiles",
     ],
     [
@@ -281,7 +281,7 @@ export const rustyfiles: AppGuide = {
       miss: "**A search they can trust, and simple things kept simple.**",
       quotes: [
         {
-          text: "the best way to manage and explore files",
+          text: "Finder does have Miller columns, which to me is the best way to manage and explore files.",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=46040004",
         },
@@ -296,7 +296,7 @@ export const rustyfiles: AppGuide = {
           href: "https://news.ycombinator.com/item?id=48382281",
         },
         {
-          text: "can right-click on a folder and create a folder inside that folder",
+          text: "Until the day when I can right-click on a folder and create a folder inside that folder, I'll consider the Finder inferior to the Windows 98 explorer.",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=45260959",
         },
@@ -316,8 +316,8 @@ export const rustyfiles: AppGuide = {
     bad: [
       "**RustyFiles left a linked file out of our ZIP, and we saw no message.** These links point to other files or folders. Without them, an app or a code project can stop working. An open report lists other actions that miss a file or stop partway. After a big copy, check the files at the destination before you delete the originals.",
       "**The Mac app is still in beta.** It needs macOS 26 or later.",
-      "**Keep Finder handy for AirDrop.** Our Store copy turns off nearby sharing. In the maker’s Mac download, we saw AirDrop under Send with Ferry when we right-clicked a file. We didn’t send one.",
-      "**Be careful where you download it.** Its maker warns that a lookalike site, rustyfiles.org, hands out a copy with a hidden cryptocurrency miner. Use our Store, rustyfiles.com or its GitHub page. Check the Store for updates.",
+      "**Keep Finder handy for AirDrop.** The Agent-Native version turns off nearby sharing. In the maker’s Mac download, we saw AirDrop under Send with Ferry when we right-clicked a file. We didn’t send one.",
+      "**Be careful where you download it.** Its maker warns that a lookalike site, rustyfiles.org, hands out a copy with a hidden cryptocurrency miner. Use Apps & Mods, rustyfiles.com, its GitHub page or another source its GitHub page lists. Check Apps & Mods (called Store in older versions) for updates.",
     ],
   },
 };

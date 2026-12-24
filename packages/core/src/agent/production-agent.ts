@@ -8527,6 +8527,12 @@ async function runAgentLoopInternal(opts: {
         backgroundFunction: isInBackgroundFunctionRuntime(),
       }),
   );
+  // The ceiling is per call, but the run's slice is not: a call started late
+  // in the slice would outlive it and be cut off mid-flight.
+  const runToolDeadlineAt =
+    runToolTimeoutCeilingMs > 0
+      ? budgetStartedAt + runToolTimeoutCeilingMs
+      : Number.POSITIVE_INFINITY;
   const toolTimeoutMsFor = (entry: ActionEntry): number => {
     const requested =
       entry.timeoutMs ?? opts.toolLimits?.timeoutMs ?? DEFAULT_TOOL_TIMEOUT_MS;
@@ -12089,6 +12095,10 @@ async function runAgentLoopInternal(opts: {
             throw new Error("Run aborted");
           }
           const timeoutSignal = AbortSignal.timeout(toolTimeoutMs);
+          const toolDeadlineAt = Math.min(
+            Date.now() + toolTimeoutMs,
+            runToolDeadlineAt,
+          );
           // Only the invoked wording marks a write as possibly run (see
           // isToolCallTimeoutResult); a timeout before invocation must not use it.
           const timeoutMessage = () =>
@@ -12162,6 +12172,7 @@ async function runAgentLoopInternal(opts: {
               blockedA2ATargets,
               attachments: opts.attachments,
               signal,
+              deadlineAt: toolDeadlineAt,
               actionName: toolCall.name,
               toolCallId: toolCall.id,
               maxResultChars: toolMaxResultChars,

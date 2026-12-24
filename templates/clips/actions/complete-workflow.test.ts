@@ -3,7 +3,11 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   assertAccess: vi.fn(async () => ({
     role: "viewer",
-    resource: { expiresAt: null as string | null },
+    resource: {
+      expiresAt: null as string | null,
+      editsJson: "{}",
+      ownerEmail: "owner@example.test",
+    },
   })),
   compareAndSetAppState: vi.fn(async () => true),
   readAppState: vi.fn(),
@@ -42,12 +46,43 @@ beforeEach(() => {
   vi.clearAllMocks();
   mocks.assertAccess.mockResolvedValue({
     role: "viewer",
-    resource: { expiresAt: null },
+    resource: {
+      expiresAt: null,
+      editsJson: "{}",
+      ownerEmail: "owner@example.test",
+    },
   });
   mocks.compareAndSetAppState.mockResolvedValue(true);
 });
 
 describe("complete-workflow", () => {
+  const resource = {
+    expiresAt: null,
+    ownerEmail: "owner@example.test",
+    editsJson: JSON.stringify({
+      version: 1,
+      trims: [{ startMs: 10, endMs: 20, excluded: true }],
+    }),
+  };
+  it("rechecks current edits and access before completing an earlier job", async () => {
+    mocks.assertAccess
+      .mockResolvedValueOnce({ role: "viewer", resource })
+      .mockRejectedValueOnce(new Error("Access denied"));
+    const args = { recordingId: "rec_1", requestedAt, requestId, content };
+    await expect(action.run(args)).rejects.toThrow("isn't available");
+    await expect(action.run(args)).rejects.toThrow("Access denied");
+    expect(mocks.readAppState).not.toHaveBeenCalled();
+    expect(mocks.compareAndSetAppState).not.toHaveBeenCalled();
+  });
+  it.each(["editor", "owner"])("accepts a matching %s job", async (role) => {
+    mocks.assertAccess.mockResolvedValueOnce({ role, resource });
+    mocks.readAppState
+      .mockResolvedValueOnce(generating)
+      .mockResolvedValueOnce({ ...generating, status: "ready", content });
+    await expect(
+      action.run({ recordingId: "rec_1", requestedAt, requestId, content }),
+    ).resolves.toMatchObject({ saved: true });
+  });
   it("saves and verifies the matching generated workflow", async () => {
     mocks.readAppState.mockResolvedValueOnce(generating).mockResolvedValueOnce({
       ...generating,
@@ -146,7 +181,11 @@ it.each(["2000-01-01T00:00:00Z", "not-a-date"])(
   async (expiresAt) => {
     mocks.assertAccess.mockResolvedValue({
       role: "viewer",
-      resource: { expiresAt },
+      resource: {
+        expiresAt,
+        editsJson: "{}",
+        ownerEmail: "owner@example.test",
+      },
     });
     mocks.readAppState
       .mockResolvedValueOnce(generating)
@@ -162,7 +201,11 @@ it.each(["2000-01-01T00:00:00Z", "not-a-date"])(
   async (expiresAt) => {
     mocks.assertAccess.mockResolvedValue({
       role: "owner",
-      resource: { expiresAt },
+      resource: {
+        expiresAt,
+        editsJson: "{}",
+        ownerEmail: "owner@example.test",
+      },
     });
     mocks.readAppState
       .mockResolvedValueOnce(generating)

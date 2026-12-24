@@ -1,3 +1,4 @@
+import { datagripPerformance } from "../datagrip-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -56,6 +57,7 @@ export const dbeaver: AppGuide = {
   comparison: "Features",
   tradeoff:
     "**Look closely at what you need to compare.** DBeaver’s guide says Community can show where two schemas differ. Generating a script to make them match or checking whether the tables hold the same rows requires Enterprise or Ultimate. JetBrains documents both tools in DataGrip.",
+  performance: datagripPerformance.summary,
   compatibility: {
     heading: "Can you bring your DataGrip or TablePlus setup to DBeaver?",
     body: "Your data stays in the database, so you can try DBeaver alongside your current app. **DBeaver’s import guide lists DataGrip projects.** Choose File, then Import, and select the project folder. You’ll need to supply passwords and SSH keys separately. TablePlus isn’t on the list, so plan to set up those connections again.",
@@ -68,6 +70,11 @@ export const dbeaver: AppGuide = {
     "**Switch to DBeaver Community** if you need more than two tabs for everyday queries and edits, or want a free way to explore databases at work.\n\n**Keep DataGrip** if you often rename columns across queries or compare whole tables. It’s free for non-commercial use.\n\n**Keep TablePlus** if you like its simpler layout or often turn query results into charts.",
   feedback:
     "This review covers DBeaver Community for Mac. The feature comparison uses DataGrip as the reference. DBeaver’s user feedback comes from Hacker News and Linux app store reviews.",
+  method: [
+    [
+      "DBeaver’s Features and Overall grades both went from a C to a B because we now give half a point for features its maker sells in paid editions. The free version didn’t change.",
+    ],
+  ],
   original: "datagrip",
   studies: {
     "everyday-query": {

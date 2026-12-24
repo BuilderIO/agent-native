@@ -3,9 +3,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const claudeCodeAlternatives: AlternativesGuide = {
   slug: "claude-code",
-  lead: "Claude Code and OpenCode can both edit your project and run its tests. If you switch to **OpenCode** for its free models, can you keep your project instructions and still run jobs overnight?",
+  lead: "Claude Code, OpenCode and Codex CLI can all edit your project and run its tests. If you switch to **OpenCode** for its free models, or to **Codex CLI** to use your ChatGPT plan, can you keep your project instructions and still run jobs overnight?",
   overview:
-    "In the makers’ screenshots, **Claude Code puts the test it wrote beside the file you’re working on** in VS Code. **OpenCode puts the test results beside the changes** in its desktop app. You can see what changed without leaving the conversation in either one.",
+    "In the makers’ screenshots, **Claude Code puts the test it wrote beside the file you’re working on** in VS Code. **OpenCode puts the test results beside the changes** in its desktop app. Codex CLI works in a terminal, and its makers say you can also open a session in its desktop app or on Codex Cloud. You can see what changed without leaving the conversation in any of them.",
   original: {
     intro:
       "Claude Code is Anthropic’s coding agent for Claude models. You can use it with a paid Claude plan starting with Pro, or pay for API usage.",
@@ -205,5 +205,64 @@ export const claudeCodeAlternatives: AlternativesGuide = {
         ],
       },
     },
+    "codex-cli": {
+      intro:
+        "Codex CLI is OpenAI’s open-source terminal coding agent, set apart by a local-model mode that needs no account and cloud sessions that run while your computer is off.",
+      slides: [
+        {
+          src: "/store-preview/guides/claude-code/codex-session.webp",
+          alt: "Codex CLI in a terminal with a request to test a currency function, eight passing tests and a short answer",
+          caption:
+            "Codex CLI wrote and ran eight tests with a small AI model on the same Mac. Earlier tries failed, and one broke the shop’s code. The shop is made up.",
+          width: 1920,
+          height: 948,
+        },
+      ],
+      review: {
+        intro:
+          "Its makers say Codex CLI runs locally on your computer. You sign in with ChatGPT or an API key for OpenAI’s models, or point it at a model server on your own computer.",
+        good: [
+          "**You can use a model on your own computer, with no account.** Its makers say a local option uses a model server on your own computer, such as Ollama or LM Studio. Codex then downloads the default local model if it is missing, so a downloaded copy can work offline.",
+          "**You can open a session on Codex Cloud.** Its makers say a cloud option opens the session on Codex Cloud with a saved cloud environment, so that session does not need your computer to stay on.",
+          "**Familiar controls carry over in part.** It reads AGENTS.md project instructions, lets you choose approval and sandbox settings, and lists skills, helper agents, connected tools, hooks and plugins in its terminal.",
+        ],
+        bad: [
+          "**There is no undo for file edits.** Pressing Esc twice steps back in the chat, but it does not put the files back. Keep your work in Git so you can go back.",
+          "**Providers you add must connect in OpenAI’s own format.** Codex builds in OpenAI, Amazon Bedrock, Google Cloud Vertex AI and local Ollama or LM Studio. A provider you add yourself has to connect that way; the older chat format no longer works.",
+          "**CLAUDE.md is not read by default.** Codex reads AGENTS.md. You can add CLAUDE.md as a fallback filename in its settings, but its makers do not do that for you.",
+        ],
+        questions: [
+          {
+            q: "Can Codex CLI undo a file edit?",
+            a: "No. Pressing Esc twice steps back in the chat, but it does not put files back. Keep your work in Git so you can go back.",
+            sources: [
+              [
+                "Codex CLI issue on rewinding edits",
+                "https://github.com/openai/codex/issues/11626",
+              ],
+            ],
+          },
+          {
+            q: "Can Codex CLI run a job while my computer is off?",
+            a: "A cloud session can. Its makers say a cloud option opens the session on Codex Cloud. A session on your own computer still needs that computer on.",
+            sources: [
+              [
+                "Codex CLI’s cloud option",
+                "https://github.com/openai/codex/blob/1c48bf80c58773e3fd012667fa450b66cd5092c0/codex-rs/utils/cli/src/cloud_options.rs",
+              ],
+            ],
+          },
+        ],
+      },
+    },
   },
+  outside: [
+    {
+      id: "codex-cli",
+      name: "Codex CLI",
+      icon: "codex-cli.png",
+      href: "https://github.com/openai/codex",
+      action: "Visit Codex CLI",
+    },
+  ],
 };

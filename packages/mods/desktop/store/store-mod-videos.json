@@ -1,4 +1,58 @@
 {
+  "excalidraw-dark": {
+    "id": "excalidraw-dark",
+    "src": "/store-preview/mods/excalidraw-dark.mp4?v=87fb791157",
+    "width": 1280,
+    "height": 800
+  },
+  "excalidraw-run-diagram": {
+    "id": "excalidraw-run-diagram",
+    "src": "/store-preview/mods/excalidraw-run-diagram.mp4?v=9b05ab8058",
+    "width": 1280,
+    "height": 760
+  },
+  "figcraft-explode-layers": {
+    "id": "figcraft-explode-layers",
+    "src": "/store-preview/mods/figcraft-explode-layers.mp4?v=f70898bcb2",
+    "width": 1280,
+    "height": 800
+  },
+  "ghostty-tag-agent": {
+    "id": "ghostty-tag-agent",
+    "src": "/store-preview/mods/ghostty-tag-agent.mp4?v=36cb8676dd",
+    "width": 1280,
+    "height": 800
+  },
+  "photocraft-history-wipe": {
+    "id": "photocraft-history",
+    "src": "/store-preview/mods/photocraft-history-wipe.mp4?v=52ff890ddd",
+    "width": 1280,
+    "height": 800
+  },
+  "vscode-agent-workbench": {
+    "id": "vscode-agent-workbench",
+    "src": "/store-preview/mods/vscode-agent-workbench.mp4?v=4d29896a09",
+    "width": 1280,
+    "height": 800
+  },
+  "vscode-canvas": {
+    "id": "vscode-canvas",
+    "src": "/store-preview/mods/vscode-canvas.mp4?v=0287792eb7",
+    "width": 1280,
+    "height": 800
+  },
+  "vscode-live-component": {
+    "id": "vscode-live-component",
+    "src": "/store-preview/mods/vscode-live-component.mp4?v=e269f38df8",
+    "width": 844,
+    "height": 800
+  },
+  "zed-test-screenshot": {
+    "id": "zed-test-screenshot",
+    "src": "/store-preview/mods/zed-test-screenshot.mp4?v=41ddfe3993",
+    "width": 1280,
+    "height": 800
+  },
   "photocraft-keep-the-warp": {
     "id": "photocraft-keep-the-warp",
     "src": "/store-preview/mods/photocraft-keep-the-warp.mp4?v=05b6f32117",

@@ -529,7 +529,7 @@ const messages = {
     preparingCopy: "Preparando o clipe",
     preparingCopyMessage:
       "A reprodução começará quando o clipe estiver pronto.",
-    failedCopy: "Este clipe não está disponível",
+    failedCopy: "Este clipe não está disponível no momento.",
     failedCopyMessage: "O proprietário pode tentar novamente.",
     preparingForViewers: "Preparando o vídeo cortado para os espectadores…",
     failedForViewers:

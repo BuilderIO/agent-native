@@ -66,9 +66,11 @@ import {
   appValues,
   gradeColumns,
   benchmarkFields,
+  fileNotes,
   gradesMarkdown,
   gradeText,
   inTest,
+  missingFileNote,
   notCountedText,
   overallValue,
   rankApps,
@@ -608,6 +610,13 @@ ${enUS.store.title} ${enUS.store.tagline}
       lastmod: gitLastmod(path.resolve(rootDir, "app/routes/_index.tsx")),
     },
     {
+      path: "/framework/",
+      title: `${enUS.homepage.hero.title} · Agent-Native`,
+      description: enUS.store.framework,
+      markdown: `# ${enUS.homepage.hero.title}\n\n${enUS.homepage.hero.bodyLine1}\n`,
+      lastmod: gitLastmod(path.resolve(rootDir, "app/routes/framework.tsx")),
+    },
+    {
       path: sitePathForLocale("/download"),
       title: "Download Agent-Native",
       description: "Download the Agent-Native desktop app.",
@@ -830,7 +839,7 @@ function benchmarkPages() {
   const result = rankApps(benchmarkRows().map(guideScore));
   const unranked = [
     unrankedNote(result),
-    ...choices.notRanked.map(({ why }) => why),
+    ...[...choices.notRanked, ...choices.waitingForFiles].map(({ why }) => why),
   ]
     .filter(Boolean)
     .join(" ");
@@ -876,6 +885,11 @@ function benchmarkPages() {
           (note) => (note ? [note, ""] : []),
         ),
         ...ranking,
+        "",
+        ...fileNotes(
+          [...result.ranked, ...result.testing].map((row) => appValues(row)),
+        ).flatMap((note) => [note, ""]),
+        missingFileNote,
         "",
         ...(unranked ? [unranked, ""] : []),
         `- [${benchmarkMethodology.title}](${benchmarkMethodology.path})`,

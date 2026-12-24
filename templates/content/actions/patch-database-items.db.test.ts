@@ -1305,8 +1305,6 @@ describe("patch-database-items receipts for MCP script recovery", () => {
       }
 
       async function holdCollectionLock(databaseId: string) {
-        const { lockContentDatabaseMutation } =
-          await import("./_content-database-mutation-lock.js");
         let release!: () => void;
         const released = new Promise<void>((resolve) => {
           release = resolve;
@@ -1316,11 +1314,16 @@ describe("patch-database-items receipts for MCP script recovery", () => {
           held = resolve;
         });
         const done = getDb().transaction(
-          async (tx: Parameters<typeof lockContentDatabaseMutation>[0]) => {
+          async (tx: ReturnType<typeof getDb>) => {
             const backend = firstRow(
               await tx.execute(sql`SELECT pg_backend_pid() AS pid`),
             );
-            await lockContentDatabaseMutation(tx, databaseId);
+            // Locks the row without rewriting it. After a rewrite, Postgres
+            // lets the waiting sessions race for the new version instead of
+            // serving them in the order they arrived.
+            await tx.execute(
+              sql`SELECT id FROM content_databases WHERE id = ${databaseId} FOR UPDATE`,
+            );
             held(Number(backend.pid));
             await released;
           },

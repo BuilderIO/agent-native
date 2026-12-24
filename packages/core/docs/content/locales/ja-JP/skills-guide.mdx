@@ -208,7 +208,7 @@ Skills は `.agents/skills/<name>/SKILL.md` にあり、エージェント向け
 | --------- | ------------------------------------------------ | ------------------------------------------------------------------------------------ |
 | `both`    | はい (デフォルト)                                | Skills はアプリ内エージェントに役立ちます。 `scope` を省略した場合のデフォルトです。 |
 | `runtime` | はい                                             | Skills はアプリ内ランタイム エージェント専用です。                                   |
-| `dev`     | いいえ                                           | Skills は人間のコーディング エージェントのみを意味します (例: Claude コード)。       |
+| `dev`     | いいえ                                           | Skills は人間のコーディング エージェントのみを意味します (例: Claude Code)。         |
 
 ```markdown
 ---
@@ -258,12 +258,12 @@ Fix issue $issue on branch $branch. Everything typed after the command: $ARGUMEN
 
 ### 開発専用スキルをコーディング エージェントに公開する {#dev-only-skills}
 
-エージェント ネイティブ ランタイムは、`.agents/skills/` から skills を読み取ります。 Claude コードは、`.claude/skills/` から skills を独立して読み取ります。スキルをコーディング エージェントが利用できるようにするが、ランタイム エージェントには非表示にするには:
+エージェント ネイティブ ランタイムは、`.agents/skills/` から skills を読み取ります。 Claude Code は、`.claude/skills/` から skills を独立して読み取ります。スキルをコーディング エージェントが利用できるようにするが、ランタイム エージェントには非表示にするには:
 
 - ランタイム エージェントがロードしないように、`.agents/skills/<name>/SKILL.md` で `scope: dev` とマークします。
-- Claude コードがスキルを選択できるように、スキルを `.claude/skills/<name>/SKILL.md` の下に配置またはミラーリングします。
+- Claude Code がスキルを選択できるように、スキルを `.claude/skills/<name>/SKILL.md` の下に配置またはミラーリングします。
 
-これは、`.claude/skills` を読み取るだけの Claude コードに依存する古いハックを置き換えます。`scope: dev` は、開発とランタイムの分割を第一級の明示的な選択にします。
+これは、`.claude/skills` を読み取るだけの Claude Code に依存する古いハックを置き換えます。`scope: dev` は、開発とランタイムの分割を第一級の明示的な選択にします。
 
 <Diagram id="doc-block-amdqoz" title={"どのエージェントがどのスキルをロードするか"} summary={"スコープは、アプリ内ランタイム エージェントがスキルを認識するかどうかを決定します。dev スキルは、コーディング エージェントにのみ表示されます。"}>
 
@@ -433,13 +433,13 @@ Agent-Native CLI をローカル エージェントのデフォルトのドキ�
 Vercel/open Skills CLI のリポジトリ ソース。 `skills.sh` は発見であり、
 リーダーボード ディレクトリ。npm スタイルのパッケージ名前空間ではありません。
 
-Claude コード マーケットプレイス アダプターの書き込み
+Claude Code マーケットプレイス アダプターの書き込み
 `adapters/claude-marketplace/.claude-plugin/marketplace.json` とネストされた
 `skills/<name>/SKILL.md` および `.mcp.json` を含むプラグイン ディレクトリ。 Claude
 コードを作成し、マーケットプレイスを追加し、`agent-native-assets@agent-native-apps` をインストールします。
 プラグインをリロードし、`/mcp` からの URL 専用 MCP コネクタを認証します。
 
-生成されたプラグイン マニフェストは自動更新されるように設定されています: Claude コード
+生成されたプラグイン マニフェストは自動更新されるように設定されています: Claude Code
 マーケットプレイス エントリ セット `autoUpdate: true` (コミット SHA バージョン管理付き) と
 Codex プラグイン `version` には、バンドルされた skills および MCP のコンテンツ ハッシュが埋め込まれます
 エンドポイントなので、インストールされたプラグインは再パックせずにスキルの変更を取得します。
@@ -471,7 +471,7 @@ npx @agent-native/core@latest skills update scaffold --project
 ```
 
 `AGENTS.md` と `.agents/skills` は正規のままです。 update コマンドは修復も行います
-Claude コードが認識するための Claude 互換性リンク (`CLAUDE.md` および `.claude/skills`)
+Claude Code が認識するための Claude 互換性リンク (`CLAUDE.md` および `.claude/skills`)
 2 番目のコピーを維持せずに同じ手順を実行します。
 
 ## 次のステップ {#whats-next}

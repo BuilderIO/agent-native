@@ -179,28 +179,48 @@ function renderEmbedBlock(
   ].join("");
 }
 
+// Code, images and links. A link label may itself hold images.
+const INLINE_ELEMENT =
+  /`([^`]+)`|!\[([^\]]*)\]\(([^)]+)\)|\[((?:!\[[^\]]*\]\([^)]+\)|[^\]])+)\]\(([^)]+)\)/g;
+
+function renderInlineElement(
+  code: string | undefined,
+  alt: string | undefined,
+  src: string | undefined,
+  label: string | undefined,
+  href: string | undefined,
+): string {
+  if (code !== undefined) return `<code>${escapeHtml(code)}</code>`;
+  if (src !== undefined) {
+    const safe = sanitizeUrl(src, "image");
+    if (safe === "#") return "";
+    return `<img src="${escapeHtml(safe)}" alt="${escapeHtml(alt ?? "")}" loading="lazy" />`;
+  }
+  return `<a href="${escapeHtml(sanitizeUrl(href ?? ""))}" target="_blank" rel="noopener noreferrer">${renderInline(label ?? "")}</a>`;
+}
+
 function renderInline(text: string): string {
-  return (
-    escapeHtml(text)
-      // Bold
-      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-      .replace(/__(.+?)__/g, "<strong>$1</strong>")
-      // Italic
-      .replace(/\*(.+?)\*/g, "<em>$1</em>")
-      .replace(/_(.+?)_/g, "<em>$1</em>")
-      // Inline code
-      .replace(/`([^`]+)`/g, "<code>$1</code>")
-      // Images — must run before the link pattern since ![alt](url) contains [alt](url)
-      .replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_m, alt, rawUrl) => {
-        const safe = sanitizeUrl(rawUrl, "image");
-        if (safe === "#") return "";
-        return `<img src="${escapeHtml(safe)}" alt="${escapeHtml(alt)}" loading="lazy" />`;
-      })
-      // Links — sanitize URL to block javascript:/data:/vbscript:/file:
-      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m, label, rawUrl) => {
-        const safe = sanitizeUrl(rawUrl);
-        return `<a href="${escapeHtml(safe)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`;
-      })
+  // Finished elements wait outside the text, so no later pattern can match
+  // inside an address or a code span.
+  const elements: string[] = [];
+  const html = escapeHtml(
+    text
+      .replace(/[\uE000\uE001]/g, "")
+      .replace(
+        INLINE_ELEMENT,
+        (_m, code, alt, src, label, href) =>
+          `\uE000${elements.push(renderInlineElement(code, alt, src, label, href)) - 1}\uE001`,
+      ),
+  )
+    // Bold
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/__(.+?)__/g, "<strong>$1</strong>")
+    // Italic
+    .replace(/\*(.+?)\*/g, "<em>$1</em>")
+    .replace(/_(.+?)_/g, "<em>$1</em>");
+  return html.replace(
+    /\uE000(\d+)\uE001/g,
+    (_m, index) => elements[Number(index)] ?? "",
   );
 }
 

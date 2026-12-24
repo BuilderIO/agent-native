@@ -13,8 +13,16 @@ export const memos: AppGuide = {
   choice: "A free, open-source stream of quick notes",
   reason:
     "Memos suits people who write many short notes and want them on their own machine.",
-  slides: [],
-  originalLead: "/store-preview/guides/apple-notes/official-apple-notes.webp",
+  slides: [
+    {
+      src: "/store-preview/guides/memos/memos-notes.png",
+      alt: "Memos with one note, Balcony garden, first jobs, a checklist of three tasks and the tags garden and spring in the sidebar",
+      caption: "Memos 26.11.3 with a made-up note.",
+      width: 2880,
+      height: 1800,
+    },
+  ],
+  originalLead: "/store-preview/guides/apple-notes/notes-checklist-photo.webp",
   verdict: {
     intro:
       "Memos is a stream of short notes. It’s free, but the full version runs on a computer or server that you look after.",
@@ -26,8 +34,8 @@ export const memos: AppGuide = {
     ],
     bad: [
       "**Keep the family list in Apple Notes.** One Memos user reported that people they shared a checklist with couldn’t tick off items.",
-      "**You do the upkeep.** Back up the database and attachments before each update, because the export leaves out accounts and settings. Our Store edition needs no setup, but it keeps your notes on one Mac.",
-      "**Keep your Apple Notes for now.** We couldn’t verify a way to import them into Memos. Try it with new notes before moving your archive.",
+      "**You do the upkeep.** Back up the database and attachments before each update, because the export leaves out accounts and settings. The Agent-Native version needs no setup, but it keeps your notes on one Mac.",
+      "**Keep your Apple Notes for now.** We found no way to bring them in on Memos’ import page. Try it with new notes before moving your archive.",
     ],
   },
   headline: "How does Memos feel next to Apple Notes?",
@@ -40,7 +48,7 @@ export const memos: AppGuide = {
     "Memos covers checklists, tables, pictures, tags and search. You give up Apple Notes’ scanner, its full handwriting tools and easy shared lists.",
   compatibility: {
     heading: "Can I bring my Apple Notes into Memos?",
-    body: "Memos’ guide explains how to restore its own backups. We couldn’t verify a way to import files from Apple Notes.",
+    body: "Memos’ import page asks for a ZIP file exported by Memos. We found no way there to bring in a note from Apple Notes.",
     evidence: {
       label: "What Memos can import and export",
       href: "https://usememos.com/docs/usage/export-import",
@@ -67,8 +75,8 @@ export const memos: AppGuide = {
     ],
     [
       "Do I need a server for Memos?",
-      "You need a computer to run it on, and your own will do. You install it with Docker or as a program you start yourself. The edition in our Store keeps notes on one Mac with nothing to set up. Its export button may not work there, so check that the file really arrived.",
-      "Memos in our Store",
+      "You need a computer to run it on, and your own will do. You install it with Docker or as a program you start yourself. The Agent-Native version keeps notes on one Mac with nothing to set up. Its export button may not work there, so check that the file really arrived.",
+      "Memos in Apps & Mods",
       "https://www.agent-native.com/apps/store/memos/",
     ],
     [
@@ -103,12 +111,18 @@ export const memos: AppGuide = {
   },
   method: [
     [
-      "For Memos we used its documentation, published code and user reports. Apart from a file import test, what we say about Apple Notes comes from ",
+      "We removed Apple Notes’ Features grade because we couldn’t confirm Windows and Linux use, offline use, or keeping notes on your own server.",
+    ],
+    [
+      "We removed the Development grade for Apple Notes because Apple’s security updates date macOS releases without saying when Notes changed.",
+    ],
+    [
+      "For Memos we used its documentation, published code and user reports. We tried importing files into Apple Notes and made a sample checklist on a Mac. We also used ",
       {
         text: "Apple’s App Store description of Notes",
         href: "https://apps.apple.com/us/app/notes/id1110145109",
       },
-      " and its Mac import and export guide. The picture of Notes is Apple’s own.",
+      " and its Mac import and export guide. The pictures show our own notes in Memos 26.11.3 and Apple Notes 4.13.",
     ],
   ],
 };

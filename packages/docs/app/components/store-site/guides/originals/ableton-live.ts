@@ -6,14 +6,14 @@ export const abletonLive: OriginalGuide = {
   name: "Ableton Live",
   icon: "/store-preview/brands/ableton-live.png",
   plans:
-    "Ableton Live is a one-time purchase: Intro is $99 and stops at 16 tracks, Standard is $349 and Suite is $749. Ableton is taking 20 percent off Live 12 until Live 13 arrives, and Live 13 is included. There’s a 30-day free trial of Suite. Checked December 2026.",
+    "Ableton Live 12 Intro normally costs $99 once and allows up to 16 tracks. Ableton listed a temporary price of $79 when we checked in December 2026. Standard and Suite are the other editions.",
   guideLink: "See every Ableton Live alternative",
   slides: [
     {
       src: "/store-preview/guides/ableton-live/ableton-live-main.webp",
       alt: "Session View in Ableton Live 12, with a grid of colored clips above a chain of devices",
       caption:
-        "Session View in Ableton Live 12.4. This is Ableton’s own picture. Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.",
+        "Session View in Ableton Live 12.4. Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.",
       source: "https://www.ableton.com/en/press/",
     },
   ],

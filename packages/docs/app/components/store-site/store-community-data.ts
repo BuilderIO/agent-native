@@ -3,7 +3,7 @@ import recounts from "../../../scripts/store-evidence/community/december/feedbac
 import type { Feedback, Fieldwork } from "./store-fieldwork";
 import { display, letterGrade } from "./store-grade";
 import { evidenceUrl } from "./store-photo-report-data";
-import { countText, notGraded } from "./store-scoring";
+import { notGraded } from "./store-scoring";
 
 type Id = keyof typeof counts;
 export const pilotIds: Partial<Record<string, Id>> = {
@@ -45,8 +45,8 @@ const apps: Record<Id, [string, string, string, string]> = {
   photoshop: [
     "Photoshop",
     "brands/photoshop.png",
-    "People liked Photoshop’s **brushes and selection tools**.",
-    "Some longtime users missed **buying Photoshop outright**. Subscription costs and cancellation fees were recurring complaints.",
+    "Tools for professional work. Several people rate Photoshop well above GIMP. One likes **generative fill** for “routine things like adding an extra row of bricks to a wall”.",
+    "A **simpler interface** and a lower price. One person describes “Menus nested in menus nested in dialogue boxes”. Another is “really tired of shelling out $90/month for Photoshop, Illustrator and Acrobat”.",
   ],
   figcraft: [
     "FigCraft",
@@ -160,7 +160,6 @@ export function currentReports<T extends Reports>(
         (source): Source => ({
           ...source,
           counts: triple(source.counts, name),
-          ...("rechecked" in rest && { rechecked: rest.rechecked }),
           ...("finalCheck" in rest && { finalCheck: rest.finalCheck === true }),
         }),
       ),
@@ -206,7 +205,7 @@ export function feedbackSummary({ sources, bugReports }: Reports) {
   if (total < minimumVisibleReports)
     return {
       counts: undefined,
-      text: "Still collecting reports", // i18n-ignore: English editorial edition only.
+      text: fewReports,
       plus: undefined,
       phoneNote: undefined,
     };
@@ -259,19 +258,17 @@ export function feedbackMarkdown({
     [feedbackLabels.miss, miss],
   ].flatMap(([label, body]) => (body ? [`**${label}**\n\n${body}`] : []));
   const { counts, text, plus, phoneNote } = feedbackSummary(reports);
-  const { score, count, gap } = benchmarkFeedback(reports.sources);
+  const { score, count } = benchmarkFeedback(reports.sources);
   const names = reports.sources.map(({ label }) => label).join(", ");
   return [
     [
       score !== null
         ? letterGrade(score) + " (" + display(score) + ")"
-        : count
-          ? countText(count)
-          : notGraded,
-      text + (plus ? ", " + plus : ""),
+        : notGraded,
+      ...(counts || !count ? [text + (plus ? ", " + plus : "")] : []),
       ...(counts && names ? ["Sources: " + names] : []),
     ].join(" · "),
-    ...(count && gap !== "split" ? [count.reason] : []),
+    ...(count ? [countedReports(count)] : []),
     ...(phoneNote ? [phoneNote] : []),
     ...(topics.length ? topics : takeaway ? [takeaway] : []),
     ...quotes.map(
@@ -302,90 +299,58 @@ export function isSupportSource(label: string) {
   );
 }
 
-type Counted = Pick<
-  Source,
-  "label" | "counts" | "graded" | "rechecked" | "finalCheck"
->;
-/**
- * Why there’s no letter: too few reports in a full search, no full search yet,
- * a recheck underway, or sources that disagree.
- */
-export type FeedbackGap = "few" | "unsearched" | "checking" | "split";
+type Counted = Pick<Source, "label" | "counts" | "finalCheck">;
+/** Why there’s no letter: a search found too few reports, or none. */
+export type FeedbackGap = "few";
 
 const reportsNeeded = 40;
-/** What a page shows for enough checked reports that didn’t earn a letter. */
-export type FeedbackCount = { positive: number; total: number; reason: string };
-export const countReasons = {
-  few: `A grade needs ${reportsNeeded} reports.`,
-  split:
-    "The grade changes too much when we leave out one source, so we show only the count.",
-};
-// Turn this on to take the letter away from every app that hasn’t been rechecked.
-export const lettersNeedRecheck: boolean = false;
+export const fewReports = `A grade needs ${reportsNeeded} reports.`;
+/** The details behind a missing grade, once we’ve counted anyone. */
+export const countedReports = (n: number) =>
+  `We’ve counted ${n === 1 ? "one person’s report" : n + " people’s reports"}. A grade needs ${reportsNeeded}.`;
 
 function pool(sources: readonly Counted[]) {
   const [positive, mixed, negative] = [0, 1, 2].map((i) =>
     sources.reduce((sum, { counts }) => sum + (counts[i] ?? 0), 0),
   ) as [number, number, number];
   const total = positive + mixed + negative;
-  return { positive, total, score: (100 * (positive + mixed / 2)) / total };
+  return { total, score: (100 * (positive + mixed / 2)) / total };
 }
 const letterRank = (score: number) => "ABCD".indexOf(letterGrade(score));
 
 /**
- * The User feedback grade. A rechecked app needs 40 reports across its sources,
- * and we test its letter without each source if 20 reports remain. Before
- * rechecking, an app needed 40 reports from one source.
+ * The User feedback grade. An app needs 40 reports across its sources, and we
+ * name a source whose absence would move the letter by more than one grade.
  */
 export function benchmarkFeedback(sources: readonly Counted[]): {
   total: number;
   score: number | null;
   gap?: FeedbackGap;
-  count?: FeedbackCount;
+  /** How many checked reports there are when they’re too few for a grade. */
+  count?: number;
   singleSource?: { label: string; total: number };
-  majoritySource?: string;
+  swayingSource?: string;
 } {
-  const all = pool(sources);
-  if (sources.some(({ rechecked }) => rechecked)) {
-    const { total, positive, score } = all;
-    const ungraded = (gap: "few" | "split") => ({
+  const { total, score } = pool(sources);
+  if (total < reportsNeeded)
+    return {
       total,
       score: null,
-      gap,
-      ...(total >= minimumVisibleReports &&
-        sources.every(({ finalCheck }) => finalCheck) && {
-          count: { positive, total, reason: countReasons[gap] },
-        }),
-    });
-    if (total < reportsNeeded) return ungraded("few");
-    const contributing = sources.filter(({ counts }) =>
-      counts.some((n) => n > 0),
-    );
-    const only = contributing.at(0);
-    if (only && contributing.length === 1)
-      return { total, score, singleSource: { label: only.label, total } };
-    let majoritySource: string | undefined;
-    for (const left of contributing) {
-      const rest = pool(contributing.filter((source) => source !== left));
-      if (Math.abs(letterRank(rest.score) - letterRank(all.score)) <= 1)
-        continue;
-      if (rest.total >= minimumVisibleReports) return ungraded("split");
-      // Only disclose a majority when the smaller sample would have changed the decision.
-      majoritySource = left.label;
-    }
-    return majoritySource ? { total, score, majoritySource } : { total, score };
-  }
-  const counted = lettersNeedRecheck
-    ? []
-    : sources.filter(
-        (source) =>
-          source.graded !== false && pool([source]).total >= reportsNeeded,
-      );
-  const { total, score } = pool(counted);
-  if (total) return { total, score: Math.round(score) };
-  return {
-    total,
-    score: null,
-    gap: all.total >= reportsNeeded ? "checking" : "unsearched",
-  };
+      gap: "few",
+      ...(total > 0 &&
+        sources.every(({ finalCheck }) => finalCheck) && { count: total }),
+    };
+  const contributing = sources.filter(({ counts }) =>
+    counts.some((n) => n > 0),
+  );
+  const only = contributing.at(0);
+  if (only && contributing.length === 1)
+    return { total, score, singleSource: { label: only.label, total } };
+  const swaying = contributing.find((left) => {
+    const rest = pool(contributing.filter((source) => source !== left));
+    return Math.abs(letterRank(rest.score) - letterRank(score)) > 1;
+  });
+  return swaying
+    ? { total, score, swayingSource: swaying.label }
+    : { total, score };
 }

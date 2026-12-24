@@ -194,14 +194,36 @@ export function hasPrivateText(text: string) {
     ),
   );
 }
-export function localMod(folder: string) {
+// Published Store folders also hold listing media and older patches.
+const storeFolders = ["assets", "previous"];
+// Callers that only read or install a mod pass `install` to accept a published
+// Store folder: schema 1, no target, and the folders above, which are never read.
+export function localMod(folder: string, install = false) {
   const dir = resolve(folder);
   check(
     existsSync(dir) &&
       lstatSync(dir).isDirectory() &&
-      filenames.every((name) => existsSync(join(dir, name))) &&
-      readdirSync(dir).every((name) => filenames.includes(name)),
-    "Expected only mod.json, README.md and changes.patch",
+      filenames.every((name) => existsSync(join(dir, name))),
+    "Expected mod.json, README.md and changes.patch in one folder",
+  );
+  const unexpected = readdirSync(dir).filter(
+    (name) =>
+      !filenames.includes(name) &&
+      !(
+        install &&
+        storeFolders.includes(name) &&
+        lstatSync(join(dir, name)).isDirectory()
+      ),
+  );
+  check(
+    !unexpected.length,
+    "Unexpected in the mod folder: " +
+      unexpected
+        .sort()
+        .map((name) => JSON.stringify(name))
+        .join(", ") +
+      ". Expected only mod.json, README.md and changes.patch" +
+      (install ? ", plus optional assets and previous directories" : ""),
   );
   const manifest: Manifest = json(join(dir, "mod.json")),
     patch = read(join(dir, "changes.patch"));
@@ -210,14 +232,20 @@ export function localMod(folder: string) {
     text.trim() && read(join(dir, "mod.json"), 65536),
     "Missing README or manifest",
   );
-  validate(manifest, patch);
-  check(manifest.target, "Missing target");
+  validate(manifest, patch, install);
+  // Store manifests name only the app. The catalog supplies its repository.
+  const repo =
+    manifest.target?.repo ??
+    (manifest.schemaVersion === 1
+      ? bundledCatalog().apps.find((a) => a.id === manifest.app)?.repo
+      : undefined);
+  check(repo && repoName(repo), "Missing target");
   const digest = hash(JSON.stringify(filenames.map((f) => read(join(dir, f)))));
   return {
     manifest,
     patch,
     source: "local:" + digest,
-    repo: manifest.target.repo,
+    repo,
     digest,
   };
 }
@@ -491,7 +519,7 @@ export function remoteMod(input: string) {
             writeFileSync(join(staged, f), read(join(dir, f)));
       }
       return {
-        ...localMod(staged),
+        ...localMod(staged, true),
         source: where,
         url:
           "https://github.com/" +

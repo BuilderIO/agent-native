@@ -10,7 +10,7 @@ export const compositor: AppGuide = {
     "Compositor suits people with a newer Mac who want a simple photo editor and mostly share finished images. Keep Photoshop if you trade layered PSDs.",
   verdict: {
     intro:
-      "Compositor is a free photo editor for people who like how Photoshop works but not how crowded it gets. It suits posters, podcast covers and other graphics you make yourself on a recent Mac. **Keep the whole project in Compositor and it’s a pleasant place to work.** Trading layered files with Photoshop is where it lets you down.",
+      "Compositor is a free photo editor for people who like how Photoshop works but not how crowded it gets. It suits posters, podcast covers and other graphics you make yourself on a recent Mac. **Keep the whole project in Compositor and it’s a pleasant place to work.** When you send a layered file back to Photoshop, some parts can’t be edited anymore.",
     good: [
       "**A design is easy to rework.** We brought in a layered travel poster and slid the sun behind the hills, and the lettering and coastline stayed put. You could keep one project for a series of shows and export a new picture for each.",
       "**The controls you need are close by.** Pick a headline and its size and alignment appear in the bar above the canvas. There are far fewer panels than in Photoshop, so the photo gets most of the window.",
@@ -23,7 +23,7 @@ export const compositor: AppGuide = {
     ],
   },
   edition:
-    "Tested December 2026 · Compositor 2.1.1, with some earlier checks from 1.9.5 · Apple silicon, macOS 26 or later",
+    "Tested December 2026 · Compositor 2.1.1, with some checks from 1.9.5 · Apple silicon, macOS 26 or later",
   choice: "A free, open-source Photoshop alternative for Mac",
   reason:
     "Compositor takes a more Mac-like approach. There’s less to learn around the canvas, and its own projects keep text and images easy to revise. You’ll need Apple silicon and macOS 26 or later.",
@@ -57,7 +57,7 @@ export const compositor: AppGuide = {
   originalLead: "/store-preview/samples/riviera-photoshop.webp",
   compatibility: {
     heading: "Sharing files with Photoshop",
-    body: "**Check every PSD you bring in or send back.** More than half of the samples we scored looked wrong in Compositor or after we sent them back to Photoshop. Even a file that looked right could lose a color adjustment or turn a shape into pixels.\n\nColor adjustments caused most of the misses. Compositor skipped Brightness/Contrast, Exposure, Invert and Threshold layers, and Curves made no visible difference. Before it imports most of these files, it lists what it will change or leave out. It gave no warning for one that mixes blend modes with clipping, though, and that one looked clearly different.\n\nWe added only an empty layer to the samples, so check your own edits too. Keep a Compositor project for revisions and send a PNG when the client only needs the finished design.",
+    body: "**Check every PSD you bring in or send back.** More than half of the small samples we compared looked wrong in Compositor or after we sent them back to Photoshop. Even a file that looked right could lose a color adjustment or turn a shape into pixels.\n\nColor adjustments caused most of the misses. Compositor skipped Brightness/Contrast, Exposure, Invert and Threshold layers, and Curves made no visible difference. Before it imports most of these files, it lists what it will change or leave out. It gave no warning for one that mixes blend modes with clipping, though, and that one looked clearly different.\n\nWe tried Compositor on 22 small sample files from an open-source test set. They show whether individual Photoshop features look right, not how large real projects open. We added only an empty layer to them, so check your own edits too. Keep a Compositor project for revisions and send a PNG when the client only needs the finished design.",
     evidence: {
       label: "See all 26 results",
       href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/psd-import/mac-apps/README.md",
@@ -73,13 +73,19 @@ export const compositor: AppGuide = {
   tradeoff:
     "Compositor covers type, layers, masks and color adjustments. **The file format matters when you share the design.** A Photoshop copy turns text into pixels and leaves out adjustment layers, including Curves.",
   takeaway:
-    "**Compositor makes sense for Mac users who design their own graphics.** For a podcast cover or tour poster, you can keep one editable project and export a fresh image for each release. We’d steer clear of Compositor for client PSDs. Even when every layer was present, the color or lettering could change enough to spoil the design.",
+    "**Compositor makes sense for Mac users who design their own graphics.** For a podcast cover or tour poster, you can keep one editable project and export a fresh image for each release. Check every client PSD before you send it back. Text turns into pixels, and colors or lettering can change.",
   method: [
     [
-      "We used Compositor 2.1.1 for the sample PSDs and their saved copies, cutouts, object removal, the space photo, the city name and the Smart Object template. Our copy ran offline, with update checks and access to ChatGPT’s and Claude’s settings turned off. We used version 1.9.5 without those limits to move the sun, send the poster back to Photoshop and reopen a saved project. The interface pictures also show 1.9.5. We kept the earlier pictures of the space photo and city name because 2.1.1 had the same problems.",
+      "Photoshop sets the standard for its own files, so we didn't measure its A for compatibility.",
     ],
     [
-      "Compositor opened 23 of 26 sample PSDs. We excluded the three 32-bit files it refused and one artboard. Of the 22 we scored, ten looked right in Compositor. We added an empty layer to those ten and exported PSDs. A script reopened them in Photoshop. Nine still looked right with the edit in place, though five came back less editable. We allowed a difference of up to eight levels per color channel on a scale of 0 to 255.",
+      "We used Compositor 2.1.1 for the sample PSDs and their saved copies, cutouts, object removal, the space photo, the city name and the Smart Object template. Our copy ran offline, with update checks and access to ChatGPT’s and Claude’s settings turned off. We used version 1.9.5 without those limits to move the sun, send the poster back to Photoshop and reopen a saved project. We also used 1.9.5 for the Photoshop templates and the interface pictures. We kept the earlier pictures of the space photo and city name because 2.1.1 had the same problems.",
+    ],
+    [
+      "We used free Photoshop templates from two design sites with PhotoCraft’s web edition, version 0.24.6, and Compositor 1.9.5. We compared how each template looked in the app and in Photoshop. Then we made one edit in the app, saved a PSD and compared it in Photoshop with the same edit made there. A script checked that each edit was there. Two AI reviewers compared the pictures without knowing which app made them. When they disagreed, a third one decided. We’d planned 20 templates, but only 19 passed our checks. A grade needs 20, so this is only a count. One download was larger than our usual 100 MB limit. After others had dropped out, we raised the limit to 250 MB to include it. Main problems in the templates that failed in Compositor: texture, light or shading that was missing or flatter (7) and clearly different colors (2). Compositor’s Overall no longer has a letter. Its D for compatibility came from small sample files. A count of 19 templates replaced it, and that’s too few for a grade.",
+    ],
+    [
+      "The small sample files don’t count toward a grade. Compositor opened 23 of 26 sample PSDs. We excluded the three 32-bit files it refused and one artboard. Of the 22 we compared, ten looked right in Compositor. We added an empty layer to those ten and exported PSDs. A script reopened them in Photoshop. Nine still looked right with the edit in place, though five came back less editable. We allowed a difference of up to eight levels per color channel on a scale of 0 to 255.",
     ],
     [
       "We kept the default settings for the cutout and object removal, then tried Advanced on the cutout too. They don’t count toward the features grade. ",

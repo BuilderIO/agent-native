@@ -102,7 +102,6 @@ description: "框架内置了熟悉且一致的共享方式。用户创建的每
 - **表单** — 表单定义
 - **日历** — 活动和预订链接
 - **分析** - dashboards, saved analyses, and tokenized session replays
-- **扩展** - 沙盒迷你应用程序（参见 [Extensions](/docs/extensions#sharing)）
 
 其中每一个都使用相同的 `ownableColumns()` 模式助手、相同的 `share-resource` 操作和相同的 `<ShareButton>` UI。从一个模板移动到另一个模板，共享对话框看起来相同。
 
@@ -111,7 +110,7 @@ description: "框架内置了熟悉且一致的共享方式。用户创建的每
 一些区域故意位于共享系统之外：
 
 - **个人数据应用程序**（邮件）- 按设计限定用户范围。没有“共享我的收件箱”概念。
-- **外部真实来源应用程序** - 访问控制位于上游系统中，而不是代理本机应用程序中。
+- **外部真实来源应用程序** - 访问控制位于上游系统中，而不是 Agent-Native 应用程序中。
 - **匿名公共 URLs** — 向注销用户公开 URL 的表单发布 slugs 和预订链接 slugs 是一个单独的轴。它们与共享系统并存，而不是在其之上。
 
 ## 分享UI {#share-ui}
@@ -178,7 +177,7 @@ const shared = useChatThreadList({ ownership: "shared", pageSize: 50 });
 
 置顶状态按用户分别保存：共享聊天的 `pinnedAt` 也代表调用者自己的置顶，一览和搜索按此值排序。`useChatThreads().pinThread(id, pinned)` 保持不变。两个钩子均提供共享聊天的 `hideThread(id, hidden)`。隐藏聊天默认不出现在列表或搜索中，设置 `includeHidden: true` 可返回它们；列表与单条读取包含调用者的 `hiddenAt`。仍可通过 ID 或链接打开。所有者不能隐藏自己的聊天，应使用归档；重命名和归档仍仅限所有者。隐藏被拒时抛出 `ChatThreadMutationError`（`status`：所有者为403，无权限为404），成功返回 `true`。HTTP：`POST /_agent-native/agent-chat/threads/:id/hide`，请求体为 `{ hidden: boolean }`；列表和搜索用 `includeHidden=1`。`chat-history` 支持 `pin`、`unpin`、`hide`、`unhide` 和带 `includeHidden: true` 的搜索。权限撤销后，保留的个人状态不会显示；删除聊天会删除该状态。
 
-## 与UI相同型号、代理商 {#agent-and-ui}
+## 代理与 UI 使用同一模型 {#agent-and-ui}
 
 框架在每个模板中自动安装这些 actions - 代理将它们称为工具，UI 通过 `useActionQuery` / `useActionMutation` 调用它们：
 
@@ -337,20 +336,20 @@ registerShareableResource({
 
 ```ts
 registerShareableResource({
-  type: "extension",
-  resourceTable: schema.extensions,
-  sharesTable: schema.extensionShares,
+  type: "data_program",
+  resourceTable: schema.dataPrograms,
+  sharesTable: schema.dataProgramShares,
   // ...
   allowPublic: false, // Reject set-resource-visibility → "public"
   requireOrgMemberForUserShares: true, // Reject user grants to non-org emails
 });
 ```
 
-`allowPublic: false` 阻止任何调用者（代理或 UI）将资源的可见性设置为 `public`。 `requireOrgMemberForUserShares: true` 拒绝个人用户向资源所有者组织外部的电子邮件地址授予权限。扩展设置了两者：扩展的 HTML 在调用 actions 和 DB 作为 _viewer_ 的 iframe 内运行，因此公共访问将是具有查看者凭据的任意代码。
+`allowPublic: false` 阻止任何调用者（代理或 UI）将资源的可见性设置为 `public`。 `requireOrgMemberForUserShares: true` 拒绝个人用户向资源所有者组织外部的电子邮件地址授予权限。[数据程序](/docs/data-programs)同时设置这两项。代码使用查看者的凭据运行，公开后任何人都能以自己的身份运行它。
 
 <Callout id="doc-block-1ehh444" tone="risk">
 
-For resources that execute code or carry elevated trust (like extensions), set `allowPublic: false` and `requireOrgMemberForUserShares: true`. Otherwise a public share becomes arbitrary code running with the _viewer's_ credentials.
+对于数据程序等可执行代码或需要高度信任的资源，请设置 `allowPublic: false` 和 `requireOrgMemberForUserShares: true`。否则公开分享会导致任意代码使用查看者的凭据运行。
 
 </Callout>
 
@@ -364,7 +363,6 @@ For resources that execute code or carry elevated trust (like extensions), set `
 
 - [**安全 — 数据作用域**](/docs/security#data-scoping) — 共享所依赖的访问过滤和所有权模型
 - [**身份验证**](/docs/authentication) — 会话、组织以及身份如何流入请求上下文
-- [**Extensions**](/docs/extensions#sharing) — 沙盒化迷你应用表面中的共享
 - [**创建模板**](/docs/creating-templates) — 将 `ownableColumns` 接入新模板的架构
 
 ## 共享聊天记录

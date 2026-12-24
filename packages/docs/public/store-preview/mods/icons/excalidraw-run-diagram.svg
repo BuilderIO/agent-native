@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="bg" x1=".18" x2=".8" y2="1"><stop stop-color="#889cff"/><stop offset=".52" stop-color="#6350df"/><stop offset="1" stop-color="#341c86"/></linearGradient>
+    <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fffabe"/><stop offset=".52" stop-color="#ffda70"/><stop offset="1" stop-color="#ff9b2d"/></linearGradient>
+    <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dfe5ff"/></linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#bg)"/>
+  <path d="M18 25v14q0 7 7 7h17m-7-7 7 7-7 7" fill="none" stroke="#efeaff" stroke-width="4"/>
+  <rect x="7" y="11" width="25" height="23" rx="7" fill="#271464" opacity=".38"/>
+  <rect x="7" y="8" width="25" height="23" rx="7" fill="url(#paper)"/>
+  <path d="M16 14v11l9-5.5z" fill="#5946cf" stroke="#5946cf" stroke-width="2"/>
+  <circle cx="48" cy="46" r="13" fill="#ffd864" opacity=".23"/>
+  <circle cx="48" cy="46" r="8.5" fill="url(#gold)" stroke="#fff8cb" stroke-width="2"/>
+  <circle cx="46" cy="44" r="3" fill="white"/>
+  <rect x=".6" y=".6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1.2"/>
+</svg>

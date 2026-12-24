@@ -1,3 +1,4 @@
+import { terminalPerformance } from "../terminal-performance";
 import type { OriginalGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -7,47 +8,25 @@ export const warp: OriginalGuide = {
   icon: "/store-preview/brands/warp.png",
   slides: [
     {
-      src: "/store-preview/guides/warp/warp-blocks.webp",
-      alt: "Warp with one command and its output outlined as a block, and a menu to copy or share it",
+      src: "/store-preview/guides/warp/blocks-mac.png",
+      alt: "Warp highlights the command cat bakery-notes.txt and its output beside the open block menu",
       caption:
-        "Warp keeps a command and its output together, with a menu to copy or share either one.",
-      source: "https://docs.warp.dev/terminal/blocks/",
+        "Warp keeps the command and its output in one block. The menu offers to copy either part or share the block.",
+      width: 1392,
+      height: 912,
     },
     {
-      src: "/store-preview/guides/warp/warp-editor.webp",
-      alt: "Warp with a long two-line command in the text box at the bottom of the window",
+      src: "/store-preview/guides/warp/editor-mac.png",
+      alt: "A find command wraps onto a second line in Warp’s text box below the bakery notes",
       caption:
-        "Warp’s text box at the bottom wraps a long command so you can edit it.",
-      source: "https://docs.warp.dev/terminal/editor/",
-      width: 1282,
-      height: 262,
-    },
-    {
-      src: "/store-preview/guides/warp/warp-changes.webp",
-      alt: "Warp with an agent’s summary of its work on the left and the changed lines of two files on the right",
-      caption: "Warp shows its agent’s edits beside the conversation.",
-      source: "https://docs.warp.dev/code/code-review",
-      width: 2796,
-      height: 1696,
-    },
-    {
-      src: "/store-preview/guides/warp/warp-share.webp",
-      alt: "A web page from Warp with one git status command, its output, and buttons to copy the link or the block",
-      caption:
-        "Warp puts one command and its output on a page you can link to.",
-      source: "https://docs.warp.dev/terminal/blocks/block-sharing",
-      width: 1780,
-      height: 704,
+        "Warp wraps a long command onto a second line so you can edit it before you run it.",
+      width: 1392,
+      height: 912,
     },
   ],
   plans:
     "Warp’s terminal is free. The Build plan, with AI use included, costs $20 a month or $18 a month paid yearly. Checked December 2026.",
   choices: [
-    [
-      "iTerm2",
-      "https://iterm2.com/",
-      "for a long-established Mac terminal with settings you can click through",
-    ],
     [
       "kitty",
       "https://sw.kovidgoyal.net/kitty/",
@@ -60,5 +39,6 @@ export const warp: OriginalGuide = {
     ],
   ],
   guideLink: "See Warp alternatives",
+  performance: terminalPerformance,
   studies: [],
 };

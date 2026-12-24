@@ -4122,6 +4122,7 @@ function PageEditorSessionBody({
   const remoteSaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const convergedSaveAttemptRef = useRef<string | null>(null);
   const collabAwarenessRef = useRef<Awareness | null>(null);
+  const collabFromLocalCopyRef = useRef(false);
   const collabClientIdRef = useRef<number | null>(null);
   const bodyWritesThroughLiveCopyRef = useRef(false);
   const leaveLiveCopyRef = useRef<() => void>(() => {});
@@ -4639,6 +4640,7 @@ function PageEditorSessionBody({
     }
   }, [bodyUpdatesRefused, t]);
   collabAwarenessRef.current = awareness;
+  collabFromLocalCopyRef.current = collabFromLocalCopy;
   collabClientIdRef.current = ydoc?.clientID ?? null;
   const bodyHydrationPending = documentBodyHydrationIsPending(document);
   const bodyHydrationError =
@@ -5694,6 +5696,7 @@ function PageEditorSessionBody({
       ) {
         const savedTitle = lastSavedTitleRef.current.title;
         let rebaseAttempt = 0;
+        const sent = { discarded: false };
         activeContentSavesRef.current += 1;
         let result;
         try {
@@ -5754,7 +5757,7 @@ function PageEditorSessionBody({
               editorSessionActiveRef.current,
             onMerge: (outcome) =>
               reportEditorMerge(documentId, "save_rebase", outcome),
-            persist: (nextContent, contentBase) => {
+            persist: async (nextContent, contentBase) => {
               const reusedAttemptId =
                 rebaseAttempt++ === 0 ? options.saveAttemptId : undefined;
               const saveAttemptId = reusedAttemptId ?? crypto.randomUUID();
@@ -5778,7 +5781,7 @@ function PageEditorSessionBody({
                   authoredContentIntent: options.authoredContentIntent,
                 });
               }
-              return persistDocumentUpdates(
+              const answer = await persistDocumentUpdates(
                 { ...updates, content: nextContent },
                 {
                   ...options,
@@ -5787,6 +5790,8 @@ function PageEditorSessionBody({
                   editorSnapshotContent: nextContent,
                 },
               );
+              sent.discarded = isDocumentUpdateSuperseded(answer);
+              return answer;
             },
           });
         } finally {
@@ -5822,7 +5827,11 @@ function PageEditorSessionBody({
           };
         }
         if (result.status === "superseded") {
-          return { contentPersisted: false, outcome: "superseded" };
+          return {
+            contentPersisted: false,
+            outcome: "superseded",
+            ...(sent.discarded ? { discarded: true } : {}),
+          };
         }
         if (result.status === "displaced-preserved") {
           // The server kept another writer's version of a block this typing
@@ -6607,6 +6616,7 @@ function PageEditorSessionBody({
   useEffect(() => {
     if (document) tryReleaseCreationCollaborationRef.current();
   }, [document]);
+  const saveLiveContentRef = useRef<(live: string) => void>(() => undefined);
   retryPendingSaveRef.current = (result, pending) => {
     const currentRetryState = () => ({
       active: editorSessionActiveRef.current,
@@ -6633,6 +6643,18 @@ function PageEditorSessionBody({
         currentRetryState(),
       );
       if (!snapshot) return;
+      // The editor's text now holds another writer's too, which the pending
+      // edit's base says nothing about. It goes out as an edit of its own. A
+      // discarded draft keeps its generation, which the server holds back.
+      if (
+        !result.discarded &&
+        snapshot.contentObservationEpoch !== pending.contentObservationEpoch &&
+        snapshot.content !== pending.content &&
+        snapshot.content !== snapshot.contentBase.content
+      ) {
+        saveLiveContentRef.current(snapshot.content);
+        return;
+      }
       const retryPending = {
         ...pending,
         ...snapshot,
@@ -9268,6 +9290,12 @@ function PageEditorSessionBody({
     [editorCanEdit, queueEditorContentSave],
   );
 
+  const saveLiveContent = (live: string) => {
+    authoredContentBaseRef.current.edited(live);
+    queueEditorContentSave(live);
+  };
+  saveLiveContentRef.current = saveLiveContent;
+
   // Each collaborator saves the text it held when its own save fired, and the
   // server keeps only one of two overlapping saves. Once the editors have
   // converged, one of them saves what the document holds now so SQL, and
@@ -9304,8 +9332,7 @@ function PageEditorSessionBody({
       return;
     }
     convergedSaveAttemptRef.current = live;
-    authoredContentBaseRef.current.edited(live);
-    queueEditorContentSave(live);
+    saveLiveContent(live);
   };
   const saveConvergedRemoteContentRef = useRef(saveConvergedRemoteContent);
   saveConvergedRemoteContentRef.current = saveConvergedRemoteContent;
@@ -9314,8 +9341,7 @@ function PageEditorSessionBody({
   leaveLiveCopyRef.current = () => {
     const live = liveMarkdownRef.current;
     if (live === null || !canEditRef.current) return;
-    authoredContentBaseRef.current.edited(live);
-    queueEditorContentSave(live);
+    saveLiveContent(live);
   };
   useEffect(
     () => () => {
@@ -9355,11 +9381,16 @@ function PageEditorSessionBody({
   const handleRemoteSnapshotChange = useCallback(
     (content: string) => {
       liveMarkdownRef.current = content;
-      if (remoteSaveTimerRef.current) clearTimeout(remoteSaveTimerRef.current);
-      remoteSaveTimerRef.current = setTimeout(
-        () => saveConvergedRemoteContentRef.current(),
-        REMOTE_SAVE_SETTLE_MS,
-      );
+      // A page opened from this browser's saved copy catching up with the
+      // server is no one's change; whoever typed what it brings saves it.
+      if (!collabFromLocalCopyRef.current) {
+        if (remoteSaveTimerRef.current)
+          clearTimeout(remoteSaveTimerRef.current);
+        remoteSaveTimerRef.current = setTimeout(
+          () => saveConvergedRemoteContentRef.current(),
+          REMOTE_SAVE_SETTLE_MS,
+        );
+      }
       authoredContentBaseRef.current.observed(
         content,
         lastSavedContentRef.current,
@@ -10545,6 +10576,12 @@ function PageEditorSessionBody({
       );
       if (
         suggestion &&
+        editableSuggestionDraft({
+          suggestion,
+          currentUserEmail: session?.email,
+          canonicalContent: document.content,
+          canonicalRevision: canonicalSuggestionRevision(document, suggestion),
+        }) &&
         !startingSuggestionRef.current &&
         !queuedSuggestionDecisions(documentId).some((entry) =>
           entry.members.some((member) => member.id === suggestionId),
@@ -10583,6 +10620,7 @@ function PageEditorSessionBody({
       isSuggesting,
       prepareSuggestionDraftDocument,
       savedSuggestions,
+      session?.email,
       startSuggestionDraft,
       suggestionThreadOnPage,
     ],
@@ -13406,6 +13444,9 @@ function PageEditorSessionBody({
                                 replacesStoredBody={replacesStoredBody}
                                 collabSynced={
                                   collabEditorEnabled ? collabReady : true
+                                }
+                                collabFromLocalCopy={
+                                  collabEditorEnabled && collabFromLocalCopy
                                 }
                                 awareness={
                                   collabEditorEnabled ? awareness : null

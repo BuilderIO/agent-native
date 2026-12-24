@@ -584,7 +584,12 @@ const CONTENT_DB_ACTION_RUNTIME_FILES = new Set([
 ]);
 
 const CONTENT_CONVERGENCE_ACTION_FILES = new Set([
+  "templates/content/actions/_blocks-field-identity.ts",
+  "templates/content/actions/_database-membership-lock.ts",
+  "templates/content/actions/_document-edit-mutation.ts",
+  "templates/content/actions/_document-save-locks.ts",
   "templates/content/actions/_document-state-restore.ts",
+  "templates/content/actions/_row-lock-order.ts",
   "templates/content/actions/add-comment.ts",
   "templates/content/actions/create-document.ts",
   "templates/content/actions/delete-document.ts",
@@ -609,6 +614,13 @@ const CONTENT_CONVERGENCE_ACTION_FILES = new Set([
   "templates/content/actions/update-comment.ts",
   "templates/content/actions/update-document.ts",
   "templates/content/server/lib/chatgpt-directory-tools.ts",
+  "templates/content/server/lib/document-body-intents.ts",
+  "templates/content/server/lib/document-body-revision.ts",
+  "templates/content/server/lib/document-body-steps.ts",
+  "templates/content/server/lib/document-history.ts",
+  "templates/content/server/lib/document-revision.ts",
+  "templates/content/server/lib/document-updated-at.ts",
+  "templates/content/server/lib/live-body-writer.ts",
 ]);
 
 const CONTENT_CONVERGENCE_SHARED_FILES = new Set([
@@ -616,6 +628,8 @@ const CONTENT_CONVERGENCE_SHARED_FILES = new Set([
   "templates/content/shared/body-rebase.ts",
   "templates/content/shared/builder-mdx.ts",
   "templates/content/shared/content-source.ts",
+  "templates/content/shared/document-intent-order.ts",
+  "templates/content/shared/document-text-edits.ts",
   "templates/content/shared/labs.ts",
   "templates/content/shared/nfm-registry.ts",
   "templates/content/shared/nfm.ts",
@@ -711,6 +725,8 @@ const CORE_CLI_SCAFFOLD_FILES = new Set([
   "packages/core/src/cli/workspace-yaml.ts",
   "packages/core/src/cli/workspacify.ts",
   "packages/core/src/shared/workspace-app-id.ts",
+  "packages/core/src/vite/action-types-plugin.ts",
+  "packages/core/tsconfig.base.json",
 ]);
 
 const CORE_QUERY_BUDGET_REQUEST_FILES = new Set([
@@ -2280,6 +2296,7 @@ function isContentConvergenceRuntimePath(path: string): boolean {
     path.startsWith("templates/content/app/components/editor/");
   const contentDbRuntimeSource =
     path.startsWith("templates/content/server/db/") ||
+    path.startsWith("templates/content/server/live-copy/") ||
     [
       "templates/content/server/plugins/auth.ts",
       "templates/content/server/plugins/db.ts",

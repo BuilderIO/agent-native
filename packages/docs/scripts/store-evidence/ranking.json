@@ -4,6 +4,8 @@
     "brave": "google-chrome",
     "compositor": "photoshop",
     "dbeaver": "datagrip",
+    "dbgate": "datagrip",
+    "deckcraft": "powerpoint",
     "excalidraw": "tldraw",
     "filmcraft": "premiere-pro",
     "genoffice-docs": "word",
@@ -16,6 +18,7 @@
     "openslide": "pitch",
     "photocraft": "photoshop",
     "shotcut": "premiere-pro",
+    "thunderbird": "gmail",
     "univer": "google-sheets",
     "code-server": "vs-code",
     "wordcraft": "word",
@@ -23,15 +26,37 @@
     "zen": "arc",
     "drawdb": "dbdiagram-io"
   },
+  "fileHoldLifted": {
+    "google-sheets": ["gridcraft"],
+    "lucidchart": ["drawdb"],
+    "capcut": ["filmcraft", "kdenlive"],
+    "final-cut-pro": ["filmcraft", "kdenlive"],
+    "google-docs": [
+      "wordcraft",
+      "libreoffice-writer",
+      "onlyoffice",
+      "genoffice-docs"
+    ],
+    "onenote": ["affine"]
+  },
   "fileTestInProgress": [
     "musescore",
-    "gridcraft",
-    "libreoffice",
-    "genoffice",
-    "univer",
-    "marktext",
     "zettlr",
-    "stackedit"
+    "effectcraft",
+    "filmcraft",
+    "kdenlive",
+    "drawdb",
+    "materialcraft",
+    "texturecraft",
+    "wordcraft",
+    "libreoffice-writer",
+    "onlyoffice",
+    "genoffice-docs",
+    "appflowy",
+    "affine",
+    "memos",
+    "chartdb",
+    "scribus"
   ],
   "noFileTest": {
     "solidcraft": "We can’t open the edited STEP files in SOLIDWORKS to check them.",
@@ -51,5 +76,26 @@
       "why": "Warp (client) is open source too, but we only graded it against its own feature list, so it isn’t ranked."
     }
   ],
-  "speedGrades": ["excel"]
+  "waitingForFiles": [
+    {
+      "id": "musescore",
+      "category": "creative",
+      "why": "MuseScore Studio: we couldn’t activate the Sibelius trial to check whether it would reopen scores edited in MuseScore Studio."
+    },
+    {
+      "id": "texturecraft",
+      "category": "creative",
+      "why": "TextureCraft: its makers’ own file list leaves out Painter projects, and we haven’t tested one in the app."
+    }
+  ],
+  "speedGrades": [
+    "excel",
+    "vs-code",
+    "claude-code",
+    "google-chrome",
+    "arc",
+    "warp",
+    "datagrip",
+    "tableplus"
+  ]
 }

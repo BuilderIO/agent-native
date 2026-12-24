@@ -37,7 +37,7 @@ export const openWebui: AppGuide = {
   snag: "An administrator can turn off the option to use several models in a chat.",
   comparison: "Features: can Open WebUI replace ChatGPT?",
   tradeoff:
-    "OpenAI includes web search and image generation in ChatGPT. Open WebUI’s guides describe how to set up both. **The feature table covers the full version of Open WebUI.** The Agent-Native Store edition leaves out document search.",
+    "OpenAI includes web search and image generation in ChatGPT. Open WebUI’s guides describe how to set up both. **The feature table covers the full version of Open WebUI.** The Agent-Native version leaves out document search.",
   stories: [
     {
       kind: "story",
@@ -81,7 +81,7 @@ export const openWebui: AppGuide = {
       blocks: [
         {
           text: [
-            "Open WebUI’s guide shows how to attach a file and ask questions about it. The full version can also keep frequently used documents in a collection. **The Agent-Native Store edition leaves out document search.**",
+            "Open WebUI’s guide shows how to attach a file and ask questions about it. The full version can also keep frequently used documents in a collection. **The Agent-Native version leaves out document search.**",
           ],
         },
         {
@@ -127,7 +127,9 @@ export const openWebui: AppGuide = {
     [
       "The activity chart counts code changes. The Development grade counts months with a dated release of the app.",
     ],
-    ["OpenAI supplied the ChatGPT pictures on its App Store page."],
+    [
+      "The ChatGPT pictures are OpenAI’s own, from its App Store page. We cropped both.",
+    ],
     [
       "Claude drafted this review, GPT edited it, and Gemini and Muse helped sort user reports. OpenAI makes GPT and ChatGPT, while Anthropic, Google and Meta make competing assistants.",
     ],

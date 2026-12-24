@@ -1,3 +1,31 @@
+## 0.20.5
+
+### Patch Changes
+
+- 58b0779: Expand the shared font picker with curated Google Fonts.
+- 3ecc476: Preserve Alt/Option modifier metadata through design scrub gestures for mirrored padding edits.
+- Release all public npm packages with a patch version bump.
+- 15ec2fb: Keep chat lifecycle state and queue rows clear of stale UI overlap, and reserve space for the share dialog close control.
+
+## 0.20.4
+
+### Patch Changes
+
+- 5ede9f7: Keep editor recovery bases stable and combine non-overlapping concurrent edits before asking the user to recover a draft.
+  Keep optional Node SQLite cache code from breaking Cloudflare Pages bundles.
+- Release all public npm packages with a patch version bump.
+- ffafd84: Keep tall dialog content inside the viewport with internal vertical scrolling.
+- 424d0cd: Add `sortFontFamilyOptions` to alphabetize font family picker options (keeping "Inherit" pinned first), and use it in the Design and Slides typography font pickers.
+
+## 0.20.3
+
+### Patch Changes
+
+- 901376b: Keep composer controls balanced, keep popovers within the viewport, and prevent first-run prompts from racing model authentication.
+- b35949b: Distinguish acknowledged editor saves from external revisions during concurrent document reconciliation.
+- 116c315: Keep embedded Design editor agent chat aligned with the shared sidebar and use concise OpenAI model labels.
+- Release all public npm packages with a patch version bump.
+
 ## 0.20.2
 
 ### Patch Changes

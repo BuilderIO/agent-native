@@ -11,6 +11,7 @@ import {
   originalGuide,
   outsideApp,
   productText,
+  reviewFor,
   reviews,
 } from "../components/store-site/guides";
 import {
@@ -18,7 +19,10 @@ import {
   sharedEntry,
 } from "../components/store-site/guides/comparisons";
 import {
+  clipMarkdown,
+  creditText,
   fileTableMarkdown,
+  galleryMarkdown,
   pointsMarkdown,
   studyMarkdown,
 } from "../components/store-site/guides/markdown";
@@ -43,7 +47,10 @@ import {
   prices,
   desktopSuites,
 } from "../components/store-site/store-comparison-sources";
-import { isLinuxOnly } from "../components/store-site/store-content";
+import {
+  isLinuxOnly,
+  isReleased,
+} from "../components/store-site/store-content";
 import { dataDate } from "../components/store-site/store-data-date";
 import { storeDownloadHash } from "../components/store-site/store-destination";
 import {
@@ -58,7 +65,11 @@ import {
   type Feedback,
   type Trial,
 } from "../components/store-site/store-fieldwork";
-import { compositorPsdNote } from "../components/store-site/store-file-fidelity";
+import {
+  compositorPsdDetail,
+  psdNote,
+  templateMethod,
+} from "../components/store-site/store-file-fidelity";
 import { guideScore } from "../components/store-site/store-file-results";
 import {
   publisherScreens,
@@ -99,8 +110,9 @@ import {
   drawings,
   palettes,
 } from "../components/store-site/store-trial-data";
+import { localizedFeatureRows } from "./feature-rows.server";
 import { storeMessages as messages } from "./store-messages.server";
-import { guideScores } from "./store-report.server";
+import { guideScores, pageOrders } from "./store-report.server";
 
 export { guideScore };
 
@@ -110,9 +122,12 @@ const link = (label: string, href: string) => `[${label}](${href})`;
 
 const compatibility: Partial<Record<string, string>> = {
   photoshop:
-    "Of the 22 sample PSDs we could compare, 17 looked right in PhotoCraft’s Mac app and again in Photoshop after saving. Compositor 2.1.1 managed nine. " +
-    compositorPsdNote +
-    " All 26 files saved by PhotoCraft reopened in Photoshop. The edit was only an empty layer, so this doesn’t test changing a mask, text or a filter.",
+    "Of the 22 small sample PSDs we could compare, 17 looked right in PhotoCraft’s Mac app and again in Photoshop after saving. Compositor 2.1.1 managed nine. " +
+    compositorPsdDetail +
+    " " +
+    psdNote +
+    " All 26 files saved by PhotoCraft reopened in Photoshop. The edit was only an empty layer, so this doesn’t test changing a mask, text or a filter. " +
+    templateMethod,
 };
 
 function performance(slug: string, names: readonly string[], trial?: Trial) {
@@ -134,12 +149,8 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
     const timed = names.filter((name) =>
       trial.runs.some(({ app }) => app === name),
     );
-    lines.push(
-      ...timed.flatMap((name) => {
-        const note = trial.gradeNotes?.[name];
-        return note ? [note, ""] : [];
-      }),
-    );
+    const notes = timed.flatMap((name) => trial.gradeNotes?.[name] ?? []);
+    for (const note of new Set(notes)) lines.push(note, "");
     const matched = matchedTasks(timed, trial);
     for (const { task, values } of matched) {
       timed.forEach((name, i) => {
@@ -256,6 +267,7 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
 /** An app's written review, in the order the page shows it. */
 function reviewMarkdown(review: AppReviewText) {
   return [
+    ...(review.clip ? [clipMarkdown(review.clip)] : []),
     review.intro,
     ...pointsMarkdown(review, "####"),
     ...(review.quotes ?? []).map(
@@ -305,7 +317,7 @@ export function buildAlternativesPages(
         decision,
         reading,
         reverse,
-      } = comparisonPage(locale, messages[locale], guide);
+      } = comparisonPage(locale, messages[locale], guide, pageOrders());
       const report =
         locale === "en-US" && guide ? guideScores(guide) : undefined;
       const fieldwork = report?.fieldwork;
@@ -318,6 +330,7 @@ export function buildAlternativesPages(
         ...results.map(appValues),
       ]);
       const slug = locale === "en-US" ? guide?.slug : undefined;
+      const method = guideData(slug)?.method ?? report?.originalScores.standard;
       const original = originalGuide(slug);
       const words = slug ? alternativesGuide(slug) : undefined;
       const trial = slug ? comparisonTrial(slug) : undefined;
@@ -326,6 +339,14 @@ export function buildAlternativesPages(
         `[${label}](https://www.agent-native.com/store-preview/samples/${file})`;
       const faq = slug ? questionsFor(slug) : undefined;
       const grid = fieldwork?.grid ?? (slug ? featureReport(slug) : undefined);
+      const localizedGrid =
+        guide && locale !== "en-US"
+          ? (guideScores(guide).fieldwork?.grid ?? featureReport(guide.slug))
+          : undefined;
+      const localizedRows =
+        guide && locale !== "en-US"
+          ? localizedFeatureRows(locale, guide.slug, localizedGrid)
+          : {};
       const names = grid?.apps ?? [];
       const feedback = fieldwork?.feedback ?? pilotFeedback(names);
       const reviewQuotes = words
@@ -342,7 +363,7 @@ export function buildAlternativesPages(
       const comparison =
         slug === "photoshop" ? undefined : (choice ?? reading?.comparison);
       const capture = (label: string, src: string) =>
-        link(label, new URL(src, url(path)).href);
+        link(label, new URL(src, url(path)).href) + creditText(src);
       const finding = slug && compatibility[slug];
       const hosts = [...new Set(tasks.map((t) => t.host))];
       return {
@@ -408,7 +429,7 @@ export function buildAlternativesPages(
                       " missing, " +
                       row.unknown +
                       " unverified",
-                    ...(compatibility
+                    ...(compatibility?.total
                       ? [
                           "- " +
                             compatibility.label +
@@ -417,8 +438,8 @@ export function buildAlternativesPages(
                               compatibility.passed +
                                 "/" +
                                 compatibility.total) +
-                            (compatibility.note
-                              ? ". " + compatibility.note
+                            (compatibility.detail
+                              ? ". " + compatibility.detail
                               : ""),
                         ]
                       : []),
@@ -441,7 +462,7 @@ export function buildAlternativesPages(
             : []),
           ...(slug
             ? [
-                items.length === 1 && items.at(0)
+                !words && items.length === 1 && items.at(0)
                   ? "## " + items.at(0)?.name
                   : "## Top alternatives",
                 "",
@@ -449,23 +470,44 @@ export function buildAlternativesPages(
             : []),
           ...(slug && words
             ? [
+                ...inPageOrder(
+                  slug,
+                  [
+                    ...(guide?.apps ?? []).map(({ id, name }) => ({
+                      id,
+                      name,
+                      href: url("/apps/store/" + id + "/"),
+                    })),
+                    ...(words.outside ?? []),
+                  ],
+                  pageOrders(),
+                ),
                 { id: "original", name: guide?.name ?? "", href: undefined },
-                ...inPageOrder(slug, [
-                  ...(guide?.apps ?? []).map(({ id, name }) => ({
-                    id,
-                    name,
-                    href: url("/apps/store/" + id + "/"),
-                  })),
-                  ...(words.outside ?? []),
-                ]),
               ].flatMap(({ id, name, href }) => {
                 const text = productText(words, id);
+                const review = id === "original" ? undefined : reviewFor(id);
+                const opening =
+                  id === "original" ? original?.window : review?.window;
+                const slides = text?.slides ?? review?.slides ?? [];
                 return [
                   "### " + (href ? link(name, href) : name),
                   "",
                   ...[text?.intro, text?.unique, text?.good, text?.bad].flatMap(
                     (line) => (line ? [line, ""] : []),
                   ),
+                  ...galleryMarkdown([opening, ...slides]).flatMap((line) => [
+                    line,
+                    "",
+                  ]),
+                  ...(id === "original" && original?.interfaceLink
+                    ? [
+                        link(
+                          original.interfaceLink.text,
+                          original.interfaceLink.href,
+                        ),
+                        "",
+                      ]
+                    : []),
                   ...(text?.review ? reviewMarkdown(text.review) : []),
                 ];
               })
@@ -489,7 +531,7 @@ export function buildAlternativesPages(
                 : choice
                   ? []
                   : (item.features?.map((feature) => "- " + feature) ?? [])),
-              ...(app
+              ...(app && isReleased(app.id)
                 ? [
                     "[" +
                       (isLinuxOnly(app.id)
@@ -543,9 +585,7 @@ export function buildAlternativesPages(
                             capture(
                               publisher.app + " · " + publisher.caption,
                               publisher.src,
-                            ) +
-                              " · " +
-                              link("Source", publisher.source),
+                            ),
                             "",
                           ]
                         : []),
@@ -676,6 +716,18 @@ export function buildAlternativesPages(
                       "",
                     ]
                   : []),
+              ]
+            : []),
+          ...(guide &&
+          locale !== "en-US" &&
+          localizedGrid &&
+          localizedRows.featureNames
+            ? [
+                ...featureReportMarkdown(
+                  guide.slug,
+                  localizedGrid,
+                  localizedRows.featureNames,
+                ),
               ]
             : []),
           ...(guide?.slug === "tldraw" && !guideData(slug)
@@ -843,9 +895,17 @@ export function buildAlternativesPages(
                     modGuide.name,
                     url(modGuide.about.path) + modGuide.about.hash,
                   ) +
-                    modGuide.intro +
-                    link(modGuide.action, url(modGuide.path) + modGuide.hash) +
-                    modGuide.end,
+                    modGuide.lead +
+                    (tasks.some(
+                      (t) => t.host === host && !isReleased(t.mod.app),
+                    )
+                      ? ""
+                      : modGuide.intro +
+                        link(
+                          modGuide.action,
+                          url(modGuide.path) + modGuide.hash,
+                        ) +
+                        modGuide.end),
                   "",
                 ]
               : []),
@@ -908,8 +968,8 @@ export function buildAlternativesPages(
                 ...choice.sources.map((s) => "- " + link(s.label, s.url)),
               ]
             : []),
-          ...(slug && results.length && guideData(slug)?.method
-            ? ["## " + reviewCopy.methodology, "", guideData(slug)?.method, ""]
+          ...(slug && results.length && method
+            ? ["## " + reviewCopy.methodology, "", method, ""]
             : []),
           ...(words?.credits
             ? [

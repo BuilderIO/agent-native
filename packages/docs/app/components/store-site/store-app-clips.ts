@@ -1,0 +1,121 @@
+import type { StoreClip } from "../../../../mods/desktop/store/videoPlayback";
+import {
+  effectcraftIntro,
+  hyperframesFilm,
+  solidcraftPlate,
+  wordcraftReport,
+} from "./guides/clips";
+import type { AppGuide, GuideWindow } from "./guides/types";
+import type { App } from "./store-content";
+
+/**
+ * `poster` is the clip’s own first frame, with the clip’s shape, so nothing
+ * jumps when it starts. The clip may have another shape than the listing
+ * picture whose place it takes.
+ */
+export type AppClip = StoreClip & { poster: string; alt: string };
+
+const clips: Record<string, AppClip> = {
+  compositor: {
+    src: "/store-preview/apps/compositor-clip.mp4?v=13c3516f56",
+    poster: "/store-preview/apps/compositor-clip.webp?v=447c8645c4",
+    width: 1280,
+    height: 800,
+    alt: "Compositor with a photo of Heceta Head Lighthouse. The rectangle in the small Navigator is dragged to the right, and the view moves from the lighthouse to a red-roofed house, then back to the lighthouse.",
+  },
+  deckcraft: {
+    src: "/store-preview/apps/deckcraft-clip.mp4?v=5935673234",
+    poster: "/store-preview/apps/deckcraft-clip.webp?v=d690a2e8b6",
+    width: 1280,
+    height: 800,
+    alt: "A travel slideshow in DeckCraft. The Point Montara slide is dragged from second to third place in the slide list, then back to second.",
+  },
+  drawdb: {
+    src: "/store-preview/apps/drawdb-clip.mp4?v=2c70572cf3",
+    poster: "/store-preview/apps/drawdb-clip.webp?v=31a1274f72",
+    width: 1280,
+    height: 800,
+    alt: "drawDB with a made-up botanic garden database of eleven linked tables. The plants table is dragged up between two others, its lines follow, and then it goes back.",
+  },
+  effectcraft: effectcraftIntro,
+  excalidraw: {
+    src: "/store-preview/apps/excalidraw-clip.mp4?v=9d0694b9b6",
+    poster: "/store-preview/apps/excalidraw-clip.webp?v=cdcca68efa",
+    width: 1280,
+    height: 800,
+    alt: "A launch plan in Excalidraw. The Build box is dragged to the right and back, and its arrows stay attached.",
+  },
+  figcraft: {
+    src: "/store-preview/apps/figcraft-clip.mp4?v=f50ee5e1e0",
+    poster: "/store-preview/apps/figcraft-clip.webp?v=7faade169a",
+    width: 1280,
+    height: 800,
+    alt: "FigCraft with a travel page called Where to next? and four photo cards: Desert, Coast, Garden and City. The pointer drags the Desert card to third place, the other cards move over, and then it goes back.",
+  },
+  filmcraft: {
+    src: "/store-preview/apps/filmcraft-clip.mp4?v=306d3bedc7",
+    poster: "/store-preview/apps/filmcraft-clip.png?v=aa783feb07",
+    width: 1280,
+    height: 800,
+    alt: "FilmCraft editor: dragging the playhead turns the ocean sunset in the Program monitor into an aurora, then back to the sunset.",
+  },
+  hyperframes: hyperframesFilm,
+  lightcraft: {
+    src: "/store-preview/apps/lightcraft-clip.mp4?v=de748f05ca",
+    poster: "/store-preview/apps/lightcraft-clip.webp?v=a69272d8d9",
+    width: 1280,
+    height: 800,
+    alt: "A dark photo of the Matterhorn in LightCraft gets brighter as the Exposure slider moves right, then returns to the start.",
+  },
+  pdfcraft: {
+    src: "/store-preview/apps/pdfcraft-clip.mp4?v=61d74030f2",
+    poster: "/store-preview/apps/pdfcraft-clip.webp?v=c4eaa7cd6e",
+    width: 1280,
+    height: 800,
+    alt: "PdfCraft's Organize pages view with six photo pages. The Point Montara page is dragged from second to third place, then back to second.",
+  },
+  photocraft: {
+    src: "/store-preview/apps/photocraft-clip.mp4?v=5fc14d4f3d",
+    poster: "/store-preview/apps/photocraft-clip.webp?v=9bf1ee51f7",
+    width: 1280,
+    height: 800,
+    alt: "Hokusai's great wave print in PhotoCraft. Dragging a point on the curve makes the print lighter, then darker, then it returns to the start.",
+  },
+  solidcraft: solidcraftPlate,
+  soundcraft: {
+    src: "/store-preview/apps/soundcraft-clip.mp4?v=ce4bbe5ca6",
+    poster: "/store-preview/apps/soundcraft-clip.webp?v=86caab4ff1",
+    width: 1280,
+    height: 744,
+    alt: "SoundCraft audio editor with six waveform tracks playing; the playhead moves across the tracks and returns to the beginning. Cropped.",
+  },
+  squoosh: {
+    src: "/store-preview/apps/squoosh-clip.mp4?v=5c92f30186",
+    poster: "/store-preview/apps/squoosh-clip.webp?v=51c7c9d930",
+    width: 1280,
+    height: 800,
+    alt: "A butterfly on green and pink leaves in Squoosh. The comparison line moves left to show the photo in eight colors, then right to show the original, and back to the middle.",
+  },
+  vectorcraft: {
+    src: "/store-preview/apps/vectorcraft-clip.mp4?v=8b81ab9565",
+    poster: "/store-preview/apps/vectorcraft-clip.webp?v=89019d21a9",
+    width: 1280,
+    height: 800,
+    alt: "VectorCraft neon poster: the sun is dragged down behind the mountains, a sliver still showing at the lowest point, then dragged back to its starting place.",
+  },
+  wordcraft: wordcraftReport,
+};
+
+export function appClip(app: Pick<App, "id">): AppClip | undefined {
+  return clips[app.id];
+}
+
+/** What a review opens with: its window, or the first frame of the app’s clip. */
+export function openingWindow(
+  review: Pick<AppGuide, "id" | "window" | "opensWithClip">,
+): GuideWindow | undefined {
+  const clip = review.opensWithClip ? appClip(review) : undefined;
+  if (review.window || !clip) return review.window;
+  const { poster, width, height, alt } = clip;
+  return { src: poster, width, height, alt };
+}

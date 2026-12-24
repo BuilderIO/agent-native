@@ -1,0 +1,520 @@
+diff --git a/apps/lightcraft-web/src/web.rs b/apps/lightcraft-web/src/web.rs
+index 31169ca..f6b0873 100644
+--- a/apps/lightcraft-web/src/web.rs
++++ b/apps/lightcraft-web/src/web.rs
+@@ -649,6 +649,11 @@ impl WebApp {
+             app.ui = ui;
+         }
+         app.ui = app.ui.sanitized();
++        // This edition opens in Darkroom once; View ▸ Appearance switches back and stays switched.
++        if !app.ui.settings.darkroom_shown {
++            app.ui.settings.select_theme(lightcraft_ui_egui::theme::ThemeKind::Darkroom);
++            app.ui.settings.darkroom_shown = true;
++        }
+         app.library_problem = problem;
+         let n = opts.workers.unwrap_or_else(|| {
+             let cores = window().map_or(1, |w| w.navigator().hardware_concurrency() as usize);
+diff --git a/crates/ui-egui/src/app/shell.rs b/crates/ui-egui/src/app/shell.rs
+index 074150e..88c2790 100644
+--- a/crates/ui-egui/src/app/shell.rs
++++ b/crates/ui-egui/src/app/shell.rs
+@@ -21,17 +21,22 @@ static SIZES: LazyLock<Arc<craft::theme::AppSizes>> =
+ /// width/theme/scale entries, while an unchanged extent retains the SDK token-cache identity.
+ fn shell_sizes(ctx: &egui::Context) -> Arc<craft::theme::AppSizes> {
+     let extent = crate::panels::strip::shell_extent(ctx);
++    let floating = crate::theme::Tokens::get(ctx).floating;
+     let key = egui::Id::unique("lightcraft-shell-sizes");
+     ctx.data_mut(|data| {
+-        if let Some((previous, sizes)) = data.get_temp::<(f32, Arc<craft::theme::AppSizes>)>(key)
+-            && previous == extent
++        if let Some((previous, sizes)) = data.get_temp::<((f32, bool), Arc<craft::theme::AppSizes>)>(key)
++            && previous == (extent, floating)
+         {
+             return sizes;
+         }
+         let mut sizes = SIZES.as_ref().clone();
+         sizes.all.insert("size.rail.width".into(), craft::theme::SizeValue::Number(extent));
++        if floating {
++            // the side panels are cards on their own: the least bar above them, which the canvas covers
++            sizes.all.insert("size.bar.column".into(), craft::theme::SizeValue::Number(crate::docking::FLOATING_BAR.into()));
++        }
+         let sizes = Arc::new(sizes);
+-        data.insert_temp(key, (extent, Arc::clone(&sizes)));
++        data.insert_temp(key, ((extent, floating), Arc::clone(&sizes)));
+         sizes
+     })
+ }
+@@ -102,8 +107,10 @@ pub(super) fn show(app: &mut LightcraftApp, ui: &mut egui::Ui) {
+             }
+             ui.set_style(host_style.clone());
+             crate::panels::library_problem::banner(app, ui);
+-            let chrome = crate::theme::Tokens::get(ui.ctx()).chrome;
+-            egui::CentralPanel::default().frame(egui::Frame::NONE.fill(chrome)).show(ui, |ui| crate::docking::show(app, ui));
++            // filled: the gaps the dock leaves between its panes; the canvas shows round floating panels
++            let t = crate::theme::Tokens::get(ui.ctx());
++            let gaps = if t.floating { t.canvas } else { t.chrome };
++            egui::CentralPanel::default().frame(egui::Frame::NONE.fill(gaps)).show(ui, |ui| crate::docking::show(app, ui));
+         })
+         .show(ui, app);
+ }
+diff --git a/crates/ui-egui/src/dialogs/settings/appearance.rs b/crates/ui-egui/src/dialogs/settings/appearance.rs
+index a914ae3..32ae940 100644
+--- a/crates/ui-egui/src/dialogs/settings/appearance.rs
++++ b/crates/ui-egui/src/dialogs/settings/appearance.rs
+@@ -6,6 +6,7 @@ use super::{RichText, Tokens, register};
+ /// use is outlined. Applied on the next frame ([`LightcraftApp::sync_theme`]).
+ pub(super) fn appearance(ui: &mut egui::Ui, t: &Tokens, s: &mut crate::state::AppSettings, system: Option<egui::Theme>) {
+     use crate::state::{AppearanceMode as M, DarkTheme, LightTheme};
++    use crate::theme::ThemeKind;
+     heading(ui, t, "Appearance");
+     ui.label(RichText::new(crate::i18n::tr("Appearance Mode")).color(t.text_label));
+     ui.horizontal_wrapped(|ui| {
+@@ -24,8 +25,14 @@ pub(super) fn appearance(ui: &mut egui::Ui, t: &Tokens, s: &mut crate::state::Ap
+             &mut s.light_theme,
+             &mut s.favorite_themes,
+         );
+-        let dark: Vec<_> = DarkTheme::ALL.iter().map(|d| (*d, d.kind())).collect();
+-        theme_card(ui, t, ThemeCard { title: "Dark Theme", active: !light_active, options: &dark, width }, &mut s.dark_theme, &mut s.favorite_themes);
++        let dark: Vec<_> = DarkTheme::ALL.iter().map(|d| d.kind()).chain([ThemeKind::Darkroom]).map(|k| (k, k)).collect();
++        let mut picked = s.dark_kind();
++        theme_card(ui, t, ThemeCard { title: "Dark Theme", active: !light_active, options: &dark, width }, &mut picked, &mut s.favorite_themes);
++        if picked != s.dark_kind() {
++            let mode = s.appearance_mode;
++            s.select_theme(picked);
++            s.appearance_mode = mode;
++        }
+     };
+     if available < 440.0 {
+         ui.vertical(|ui| cards(ui, available));
+diff --git a/crates/ui-egui/src/docking.rs b/crates/ui-egui/src/docking.rs
+index 84ec0f4..da3d72b 100644
+--- a/crates/ui-egui/src/docking.rs
++++ b/crates/ui-egui/src/docking.rs
+@@ -568,8 +568,13 @@ fn command_impl(app: &mut crate::LightcraftApp, reset: bool, params: &Value, ren
+ #[derive(Clone, Debug, PartialEq, PlainData)]
+ struct Specs {
+     language: String,
++    /// A floating theme's side panels stay in place: commands still open, close and move them.
++    floating: bool,
+ }
+ 
++/// The height of the column bar in a floating theme: the least the framework takes.
++pub(crate) const FLOATING_BAR: f32 = 8.0;
++
+ impl PanelSpecs<Panel> for Specs {
+     fn spec(&self, panel: &Panel) -> PanelSpec {
+         let spec = PanelSpec::new(crate::i18n::tr(panel.label()).to_string()).limits(panel_limits(*panel));
+@@ -580,6 +585,9 @@ impl PanelSpecs<Panel> for Specs {
+     }
+ 
+     fn permissions(&self, panel: &Panel) -> Permissions {
++        if self.floating && *panel != Panel::Canvas {
++            return Permissions::PROTECTED;
++        }
+         permissions(panel)
+     }
+ }
+@@ -725,15 +733,15 @@ fn shown_workspace(workspace: &Workspace) -> Arc<Workspace> {
+     })
+ }
+ 
+-/// The spec model in the current interface language, the same one while the language stays.
+-fn specs() -> Arc<Tracked<Specs>> {
++/// The spec model in the current interface language and theme, the same one while both stay.
++fn specs(floating: bool) -> Arc<Tracked<Specs>> {
+     let language = crate::i18n::language().code();
+     SPECS.with(|specs| {
+         let mut specs = specs.borrow_mut();
+-        match specs.as_ref().filter(|kept| kept.language == language) {
++        match specs.as_ref().filter(|kept| kept.language == language && kept.floating == floating) {
+             Some(kept) => Arc::clone(kept),
+             None => {
+-                let made = Arc::new(Tracked::new(Specs { language: language.to_owned() }));
++                let made = Arc::new(Tracked::new(Specs { language: language.to_owned(), floating }));
+                 *specs = Some(Arc::clone(&made));
+                 made
+             }
+@@ -752,6 +760,8 @@ fn dock_config() -> DockConfig {
+ struct Content<'a> {
+     app: &'a mut crate::LightcraftApp,
+     canvas: Option<egui::Ui>,
++    /// The floating theme's cards drawn this pass.
++    cards: Vec<egui::Rect>,
+ }
+ 
+ impl DockPanels<Panel> for Content<'_> {
+@@ -777,9 +787,19 @@ impl DockPanels<Panel> for Content<'_> {
+         }
+     }
+ 
+-    fn group_view(&mut self, panels: &[Panel], _: usize, ui: &mut egui::Ui, at: GroupAt, _: &mut BodyCx<'_>) -> Option<f32> {
++    fn group_view(&mut self, panels: &[Panel], _: usize, ui: &mut egui::Ui, at: GroupAt, cx: &mut BodyCx<'_>) -> Option<f32> {
+         if !panels.contains(&Panel::Canvas) {
+-            return None;
++            // A floating theme's side panel is a card on its own: no tab row above a lone panel.
++            let [panel] = panels else { return None };
++            if !crate::theme::Tokens::get(ui.ctx()).floating {
++                return None;
++            }
++            let GroupAt::Show(rect) = at else { return Some(panel_limits(*panel).min.y) };
++            ui.painter().rect_filled(rect, 0.0, crate::theme::Tokens::get(ui.ctx()).canvas);
++            self.cards.push(rect);
++            let mut child = ui.new_child(egui::UiBuilder::new().id_salt(("floating-card", *panel)).max_rect(rect));
++            self.body(panel, &mut child, cx);
++            return Some(rect.height());
+         }
+         // The photo view fills its frame; protected, it never sits in a flyout, which is what measures.
+         let GroupAt::Show(rect) = at else { return Some(0.0) };
+@@ -819,6 +839,24 @@ pub(crate) fn column_rect(ctx: &egui::Context, panel: Panel) -> Option<egui::Rec
+     ctx.data(|data| data.get_temp::<Vec<(Panel, egui::Rect)>>(columns_key()))?.into_iter().find(|(first, _)| *first == panel).map(|(_, rect)| rect)
+ }
+ 
++/// A floating theme's cards sit on the bare canvas: paint over the bar and the frame the dock drew
++/// round them, and take the hidden bar's clicks, which would otherwise collapse the column.
++fn clear_round_cards(ui: &egui::Ui, columns: &[(Panel, egui::Rect)], cards: &[egui::Rect], canvas: egui::Color32) {
++    for card in cards {
++        let Some((panel, column)) = columns.iter().find(|(_, column)| column.expand(1.0).contains_rect(*card)) else { continue };
++        let round = column.expand(2.0);
++        for gap in [
++            round.with_max_y(card.top()),
++            round.with_min_y(card.bottom()),
++            round.with_max_x(card.left()),
++            round.with_min_x(card.right()),
++        ] {
++            ui.painter().rect_filled(gap, 0.0, canvas);
++        }
++        ui.interact(round.with_max_y(card.top()), egui::Id::unique(("hidden-bar", *panel)), egui::Sense::click_and_drag());
++    }
++}
++
+ /// Draw the docked workspace: restore or fall back from an invalid layout, sync panel
+ /// visibility, render the panels and the current view in the canvas, then apply the docking
+ /// actions. If the layout changed during the pass, any in-flight dock gesture is cancelled and
+@@ -851,18 +889,19 @@ pub fn show(app: &mut crate::LightcraftApp, ui: &mut egui::Ui) {
+     // proportion to what it has above its minimum, as the side panels did; the saved widths stay.
+     let front = ui.data(|d| d.get_temp::<Option<Panel>>(front_key())).flatten();
+     let shown = shown_workspace(&fitted(&workspace, ui.available_width(), front));
+-    let specs = specs();
++    let specs = specs(t.floating);
+     // the Info panel's map is this frame's only (`map.state` reports none once it is gone)
+     app.mini_map = None;
+     // the Map view's location filter narrows the photos only while it is shown
+     crate::panels::map::sync_location_filter(app);
+     // a track log read on a worker thread lands here
+     crate::panels::map::tracks::poll(app, ui.ctx());
+-    let (output, canvas) = {
+-        let mut content = Content { app: &mut *app, canvas: None };
++    let (output, canvas, cards) = {
++        let mut content = Content { app: &mut *app, canvas: None, cards: Vec::new() };
+         let output = DockArea::new(AREA, Bind::given(Arc::clone(&shown)), &*specs, &mut content, dock_config()).show(ui);
+-        (output, content.canvas.take())
++        (output, content.canvas.take(), content.cards)
+     };
++    clear_round_cards(ui, &output.columns, &cards, t.canvas);
+     // what the Map view drew is this frame's only (`map.state` reports no pins once it is gone)
+     app.map_drawn = Default::default();
+     // a tab chosen in a group the narrow window merged stays in front while the columns stay merged
+diff --git a/crates/ui-egui/src/menus/menubar.rs b/crates/ui-egui/src/menus/menubar.rs
+index 50f5a83..375d51f 100644
+--- a/crates/ui-egui/src/menus/menubar.rs
++++ b/crates/ui-egui/src/menus/menubar.rs
+@@ -763,10 +763,10 @@ pub(crate) fn expanded(app: &LightcraftApp, name: &str) -> Option<Vec<MenuNode>>
+             .collect();
+             v.push(item("view.appearance", Value::Null, "Next Appearance Mode", None, true, None));
+             // the saved theme of each family is checked
+-            for group in [[ThemeKind::Charcoal, ThemeKind::Midnight], [ThemeKind::Silver, ThemeKind::Paper]] {
++            for group in [&[ThemeKind::Charcoal, ThemeKind::Midnight, ThemeKind::Darkroom][..], &[ThemeKind::Silver, ThemeKind::Paper]] {
+                 v.push(MenuNode::Separator);
+-                for k in group {
+-                    let on = if k.is_dark() { s.dark_theme.kind() == k } else { s.light_theme.kind() == k };
++                for &k in group {
++                    let on = if k.is_dark() { s.dark_kind() == k } else { s.light_theme.kind() == k };
+                     v.push(item("view.theme", json!({"theme": k.id()}), k.label(), None, true, Some(on)));
+                 }
+             }
+diff --git a/crates/ui-egui/src/menus/run.rs b/crates/ui-egui/src/menus/run.rs
+index 14e1559..599d06c 100644
+--- a/crates/ui-egui/src/menus/run.rs
++++ b/crates/ui-egui/src/menus/run.rs
+@@ -336,7 +336,7 @@ fn tool_overlay_toast(mode: crate::state::ToolOverlay) -> String {
+ 
+ fn appearance_json(app: &LightcraftApp) -> Value {
+     let s = &app.ui.settings;
+-    json!({"mode": s.appearance_mode, "darkTheme": s.dark_theme, "lightTheme": s.light_theme})
++    json!({"mode": s.appearance_mode, "darkTheme": s.dark_kind().id(), "lightTheme": s.light_theme})
+ }
+ 
+ /// `view.appearance {mode?}`: set Appearance Mode, or step to the next one (Auto, Light, Dark).
+diff --git a/crates/ui-egui/src/panels/left.rs b/crates/ui-egui/src/panels/left.rs
+index 382b106..819f866 100644
+--- a/crates/ui-egui/src/panels/left.rs
++++ b/crates/ui-egui/src/panels/left.rs
+@@ -57,7 +57,7 @@ pub fn show(app: &mut LightcraftApp, ui: &mut egui::Ui) {
+     // the drags of sections and albums are the framework's: the app's state follows them
+     sections::adopt_drags(app, ui);
+     // (the dock shows the panel edge to edge: the margin round the lists is the panel's own, inside its border)
+-    let frame = egui::Frame::NONE.fill(t.chrome).stroke(egui::Stroke::new(1.0, t.divider)).inner_margin(egui::Margin::same(8));
++    let frame = if t.floating { t.side_frame().inner_margin(8) } else { egui::Frame::NONE.fill(t.chrome).stroke(egui::Stroke::new(1.0, t.divider)).inner_margin(egui::Margin::same(8)) };
+     frame.show(ui, |ui| {
+         ui.spacing_mut().item_spacing.y = 0.0;
+         // the title offers the sections' menu too: where hidden sections come back from
+diff --git a/crates/ui-egui/src/panels/presets.rs b/crates/ui-egui/src/panels/presets.rs
+index c859fdc..828ecce 100644
+--- a/crates/ui-egui/src/panels/presets.rs
++++ b/crates/ui-egui/src/panels/presets.rs
+@@ -97,7 +97,7 @@ impl AppliedByPhoto {
+ pub fn show(app: &mut LightcraftApp, ui: &mut egui::Ui) {
+     let measuring = craft::ui::runtime::measure::active(ui.ctx());
+     let t = Tokens::get(ui.ctx());
+-    egui::Frame::NONE.fill(t.chrome).stroke(egui::Stroke::new(1.0, t.divider)).show(ui, |ui| {
++    t.side_frame().show(ui, |ui| {
+         ui.spacing_mut().item_spacing.y = 0.0;
+         let (hr, _) = ui.allocate_exact_size(vec2(ui.available_width(), 46.0), Sense::hover());
+         ui.painter().text(pos2(hr.left() + 24.0, hr.center().y + 2.0), Align2::LEFT_CENTER, crate::i18n::tr("Presets"), t.semibold(15.0), t.text);
+diff --git a/crates/ui-egui/src/panels/right.rs b/crates/ui-egui/src/panels/right.rs
+index 851a26d..fd12b94 100644
+--- a/crates/ui-egui/src/panels/right.rs
++++ b/crates/ui-egui/src/panels/right.rs
+@@ -37,7 +37,7 @@ fn scroll_salt(panel: RightPanel) -> (&'static str, RightPanel) {
+ 
+ pub fn show(app: &mut LightcraftApp, ui: &mut egui::Ui) {
+     let t = Tokens::get(ui.ctx());
+-    let frame = egui::Frame::NONE.fill(t.chrome).stroke(egui::Stroke::new(1.0, t.divider));
++    let frame = t.side_frame();
+     frame.show(ui, |ui| {
+         // the bursts are the view's, not a photo's: they are there without a selection
+         if app.ui.right == RightPanel::Bursts {
+diff --git a/crates/ui-egui/src/panels/strip.rs b/crates/ui-egui/src/panels/strip.rs
+index a9a93a8..e1da8c2 100644
+--- a/crates/ui-egui/src/panels/strip.rs
++++ b/crates/ui-egui/src/panels/strip.rs
+@@ -16,9 +16,18 @@ const GAP: f32 = 6.0;
+ 
+ /// Keep one definition of the actual Panel frame for drawing and its intrinsic reservation.
+ fn panel_frame(t: &Tokens) -> egui::Frame {
++    if t.floating {
++        // a narrow pill standing on the canvas, clear of the window's edge
++        return t.side_frame().corner_radius(20).inner_margin(egui::Margin::symmetric(0, 8));
++    }
+     egui::Frame::NONE.fill(t.chrome).inner_margin(egui::Margin { left: 0, right: 0, top: 8, bottom: 8 }).stroke(egui::Stroke::new(1.0, t.divider))
+ }
+ 
++/// The strip's width with its frame: a floating pill keeps its full button width inside its margin.
++fn panel_width(t: &Tokens) -> f32 {
++    if t.floating { t.strip_w + 12.0 } else { t.strip_w }
++}
++
+ /// Panel's documented separator is outside the frame, in its inner-facing outer margin.
+ /// Resolve that public style metric without drawing controls or creating an egui hit owner.
+ fn frame_with_separator(mut frame: egui::Frame, style: &egui::Style) -> egui::Frame {
+@@ -39,7 +48,7 @@ fn centered_reservation(outer_width: f32, child_width: f32, frame: egui::Frame)
+ pub(crate) fn shell_extent(ctx: &egui::Context) -> f32 {
+     let t = Tokens::get(ctx);
+     let frame = frame_with_separator(panel_frame(&t), &ctx.global_style());
+-    centered_reservation(t.strip_w, t.strip_w, frame)
++    centered_reservation(panel_width(&t), t.strip_w, frame)
+ }
+ 
+ fn presentation_rect(mut slot: egui::Rect, width: f32, rtl: bool) -> egui::Rect {
+@@ -56,7 +65,7 @@ fn presentation_rect(mut slot: egui::Rect, width: f32, rtl: bool) -> egui::Rect
+ /// The outside edge stays fixed in both directions; only the inside clip grows to the same
+ /// footprint the old declared-width slot supplied. The viewport still bounds every hit/paint.
+ pub(crate) fn show_in_shell(app: &mut LightcraftApp, ui: &mut egui::Ui, rtl: bool) {
+-    let width = Tokens::get(ui.ctx()).strip_w;
++    let width = panel_width(&Tokens::get(ui.ctx()));
+     let rect = presentation_rect(ui.max_rect(), width, rtl);
+     let mut clip = ui.clip_rect();
+     if rtl {
+@@ -72,7 +81,7 @@ pub(crate) fn show_in_shell(app: &mut LightcraftApp, ui: &mut egui::Ui, rtl: boo
+ 
+ pub fn show(app: &mut LightcraftApp, ui: &mut egui::Ui) {
+     let t = Tokens::get(ui.ctx());
+-    egui::Panel::right("tool_strip").exact_size(t.strip_w).resizable(false).frame(panel_frame(&t)).show(ui, |ui| {
++    egui::Panel::right("tool_strip").exact_size(panel_width(&t)).resizable(false).frame(panel_frame(&t)).show(ui, |ui| {
+         crate::widgets::announce_region(ui, egui::accesskit::Role::Toolbar, crate::i18n::tr("Tool strip"));
+         let has_photo = app.session.active().is_some();
+         // Keywords and Info sit at the bottom, ending at the bottom margin as Presets starts at the top one.
+diff --git a/crates/ui-egui/src/state/settings.rs b/crates/ui-egui/src/state/settings.rs
+index 0143a32..26ce62f 100644
+--- a/crates/ui-egui/src/state/settings.rs
++++ b/crates/ui-egui/src/state/settings.rs
+@@ -183,6 +183,11 @@ pub struct AppSettings {
+     pub appearance_mode: AppearanceMode,
+     /// The theme of the dark appearance.
+     pub dark_theme: DarkTheme,
++    /// The dark appearance shows Darkroom instead of `dark_theme`. Its own key, so a build without
++    /// Darkroom ignores it and keeps the saved dark theme.
++    pub darkroom: bool,
++    /// Darkroom has been shown once on this installation: a theme picked after that stays.
++    pub darkroom_shown: bool,
+     /// The theme of the light appearance.
+     pub light_theme: LightTheme,
+     /// Theme shortcuts in the appearance context menu.
+@@ -265,6 +270,8 @@ impl Default for AppSettings {
+             appearance_mode: AppearanceMode::Dark,
+             dark_theme: DarkTheme::Charcoal,
+             light_theme: LightTheme::Silver,
++            darkroom: false,
++            darkroom_shown: false,
+             favorite_themes: Vec::new(),
+             display_profile: String::new(),
+             keyword_chips: KeywordChips::default(),
+@@ -379,15 +386,21 @@ impl AppSettings {
+             AppearanceMode::Dark => false,
+             AppearanceMode::Auto => system == Some(egui::Theme::Light),
+         };
+-        if light { self.light_theme.kind() } else { self.dark_theme.kind() }
++        if light { self.light_theme.kind() } else { self.dark_kind() }
++    }
++
++    /// The theme the dark appearance shows.
++    pub fn dark_kind(&self) -> crate::theme::ThemeKind {
++        if self.darkroom { crate::theme::ThemeKind::Darkroom } else { self.dark_theme.kind() }
+     }
+ 
+     /// Pick `kind` and fix the mode to its family (the View ▸ Theme items).
+     pub fn select_theme(&mut self, kind: crate::theme::ThemeKind) {
+         use crate::theme::ThemeKind;
+         match kind {
+-            ThemeKind::Charcoal => self.dark_theme = DarkTheme::Charcoal,
+-            ThemeKind::Midnight => self.dark_theme = DarkTheme::Midnight,
++            ThemeKind::Charcoal => (self.dark_theme, self.darkroom) = (DarkTheme::Charcoal, false),
++            ThemeKind::Midnight => (self.dark_theme, self.darkroom) = (DarkTheme::Midnight, false),
++            ThemeKind::Darkroom => self.darkroom = true,
+             ThemeKind::Silver => self.light_theme = LightTheme::Silver,
+             ThemeKind::Paper => self.light_theme = LightTheme::Paper,
+         }
+diff --git a/crates/ui-egui/src/theme.rs b/crates/ui-egui/src/theme.rs
+index ffcac3a..e030b4a 100644
+--- a/crates/ui-egui/src/theme.rs
++++ b/crates/ui-egui/src/theme.rs
+@@ -2,7 +2,8 @@
+ //! reference app's dark theme (see plan/lightroom/10-observed-ui.md); everything is our own code.
+ //!
+ //! Themes come in two families, picked by the Appearance Mode setting (Settings ▸ Interface):
+-//! - dark: **Charcoal** (the default, the observed dark look) and **Midnight** (near black);
++//! - dark: **Charcoal** (the default, the observed dark look), **Midnight** (near black) and
++//!   **Darkroom** (compact charcoal with floating side panels and a pink accent);
+ //! - light: **Silver** (light grey chrome) and **Paper** (near white).
+ 
+ use std::sync::Arc;
+@@ -126,6 +127,8 @@ pub struct Tokens {
+     pub slider_row_h: f32,
+     pub section_h: f32,
+     pub film_h: f32,
++    /// Side panels and the tool strip are rounded cards inset from the photo canvas.
++    pub floating: bool,
+ }
+ 
+ /// An interface theme. Each belongs to the dark or the light family.
+@@ -134,15 +137,16 @@ pub enum ThemeKind {
+     #[default]
+     Charcoal,
+     Midnight,
++    Darkroom,
+     Silver,
+     Paper,
+ }
+ 
+ impl ThemeKind {
+-    pub const ALL: [ThemeKind; 4] = [ThemeKind::Charcoal, ThemeKind::Midnight, ThemeKind::Silver, ThemeKind::Paper];
++    pub const ALL: [ThemeKind; 5] = [ThemeKind::Charcoal, ThemeKind::Midnight, ThemeKind::Darkroom, ThemeKind::Silver, ThemeKind::Paper];
+ 
+     pub fn is_dark(self) -> bool {
+-        matches!(self, ThemeKind::Charcoal | ThemeKind::Midnight)
++        matches!(self, ThemeKind::Charcoal | ThemeKind::Midnight | ThemeKind::Darkroom)
+     }
+ 
+     /// The theme's id (settings value and command suffix).
+@@ -150,6 +154,7 @@ impl ThemeKind {
+         match self {
+             ThemeKind::Charcoal => "charcoal",
+             ThemeKind::Midnight => "midnight",
++            ThemeKind::Darkroom => "darkroom",
+             ThemeKind::Silver => "silver",
+             ThemeKind::Paper => "paper",
+         }
+@@ -160,6 +165,7 @@ impl ThemeKind {
+         match self {
+             ThemeKind::Charcoal => "Charcoal",
+             ThemeKind::Midnight => "Midnight",
++            ThemeKind::Darkroom => "Darkroom",
+             ThemeKind::Silver => "Silver",
+             ThemeKind::Paper => "Paper",
+         }
+@@ -228,6 +234,7 @@ impl Default for Tokens {
+             slider_row_h: 45.0,
+             section_h: 57.0,
+             film_h: 142.0,
++            floating: false,
+         }
+     }
+ }
+@@ -257,6 +264,36 @@ impl Tokens {
+                 tool_active: rgb(0x343434),
+                 ..base
+             },
++            ThemeKind::Darkroom => Tokens {
++                chrome: rgb(0x303033),
++                canvas: rgb(0x1e1e1f),
++                grid_bg: rgb(0x1e1e1f),
++                cell: rgb(0x28282a),
++                cell_selected: rgb(0x3b3b3f),
++                skeleton: rgb(0x303032),
++                divider: rgb(0x252527),
++                inset: rgb(0x29292b),
++                field: rgb(0x262628),
++                field_border: rgb(0x47474b),
++                button: rgb(0x3e3e42),
++                button_border: rgb(0x525257),
++                hover: rgb(0x47474b),
++                pressed: rgb(0x505055),
++                tool_active: rgb(0x505055),
++                text: rgb(0xf4f4f6),
++                text_label: rgb(0xd2d2d8),
++                text_dim: rgb(0xa2a2ac),
++                text_disabled: rgb(0x66666e),
++                icon: rgb(0xc4c4cc),
++                track: rgb(0x58585e),
++                thumb: rgb(0xe8e8ec),
++                thumb_hover: rgb(0xffffff),
++                accent: rgb(0xf04e7e),
++                top_bar_h: 40.0,
++                strip_w: 40.0,
++                floating: true,
++                ..base
++            },
+             ThemeKind::Silver => Tokens {
+                 ring_active: rgb(0x141414),
+                 ring_inner: rgb(0xffffff),
+@@ -328,6 +365,21 @@ impl Tokens {
+         }
+     }
+ 
++    /// The background of a side panel: edge to edge with a divider, or in a floating theme a
++    /// rounded card with the canvas showing round it.
++    pub fn side_frame(&self) -> egui::Frame {
++        if !self.floating {
++            return egui::Frame::NONE.fill(self.chrome).stroke(Stroke::new(1.0, self.divider));
++        }
++        egui::Frame::NONE
++            .fill(self.chrome)
++            .stroke(Stroke::new(1.0, Color32::from_white_alpha(26)))
++            .corner_radius(CornerRadius::same(14))
++            .outer_margin(egui::Margin::same(6))
++            .inner_margin(egui::Margin::symmetric(0, 6))
++            .shadow(egui::epaint::Shadow { offset: [0, 6], blur: 18, spread: 0, color: Color32::from_black_alpha(90) })
++    }
++
+     pub fn get(ctx: &egui::Context) -> Tokens {
+         ctx.data(|d| d.get_temp::<Tokens>(egui::Id::NULL)).unwrap_or_default()
+     }
+@@ -777,7 +829,7 @@ mod tests {
+     /// (`exp(40 / 200)`) instead of growing with the longer scroll.
+     #[test]
+     fn a_wheel_notch_scrolls_further_but_zooms_as_before_in_every_theme() {
+-        for kind in [ThemeKind::Charcoal, ThemeKind::Midnight, ThemeKind::Silver, ThemeKind::Paper] {
++        for kind in ThemeKind::ALL {
+             let ctx = egui::Context::default();
+             apply_kind(&ctx, kind);
+             let (line, zoom) = ctx.options(|o| (o.input_options.line_scroll_speed, o.input_options.scroll_zoom_speed));

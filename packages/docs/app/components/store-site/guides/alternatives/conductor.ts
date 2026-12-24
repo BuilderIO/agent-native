@@ -3,9 +3,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const conductorAlternatives: AlternativesGuide = {
   slug: "conductor",
-  lead: "**Conductor** gives each coding task a separate copy of your project. In **T3 Code**, choose New worktree to do the same on Mac, Windows or Linux. Conductor’s Overall grade went from an A to a B because working with your laptop closed needs its paid Cloud plan.",
+  lead: "**Conductor** gives each coding task a separate copy of your project. **T3 Code** and **Emdash** do the same for free on Mac, Windows and Linux. Conductor’s Overall grade went from an A to a B because working with your laptop closed needs its paid Cloud plan.",
   overview:
-    "**Conductor lists workspaces. T3 Code lists conversations.** Conductor puts the pull request beside the chat so you can see what’s left before you merge. T3 Code brings a conversation back to the top when an agent needs an answer.",
+    "**T3 Code lists conversations, while Conductor and Emdash list tasks as workspaces.** Conductor puts the pull request beside the chat so you can see what’s left before you merge. T3 Code brings a conversation back to the top when an agent needs an answer. Emdash gives each task its own copy of the project, with the changes and pull request in the same window.",
   original: {
     intro:
       "Conductor is a Mac app for running a team of coding agents, from first request to merged pull request.",
@@ -33,7 +33,7 @@ export const conductorAlternatives: AlternativesGuide = {
       intro:
         "Conductor turns coding with AI into something like running a small team. You give each job its own workspace, named after a city, and check in on them from a list down the side. When one looks right, you review the changes and merge without leaving the window.",
       good: [
-        "**You can run two versions of your app at once.** Conductor’s docs say each local workspace gets its own copy of the project and ten ports for running servers.",
+        "**You can run two versions of your app at once.** Conductor’s docs say each local workspace gets its own copy of the project and its own set of ports for running servers.",
         "**It tells you what’s left before you merge.** Failing tests, unanswered comments and your own to-dos are collected in one Checks tab.",
         "**You can close things without losing them.** Archive a finished workspace, and it can come back later with its chats.",
       ],
@@ -137,7 +137,7 @@ export const conductorAlternatives: AlternativesGuide = {
           "T3 Code treats your agents like an inbox. Start a few conversations, get on with something else, and the ones that need you come back to the top. You can answer from your desk or your phone, but the work itself always happens on a computer you keep running.",
         good: [
           "**You can put a task aside without stopping it.** T3 Code’s guide says a snoozed conversation keeps running and comes back early if the agent needs an answer.",
-          "**You can change agents mid-chat.** Both apps let another agent take over. T3 Code’s docs say long conversations get shortened and attachments stay behind, so resend any files the next agent needs.",
+          "**You can change agents mid-chat.** T3 Code’s docs say long conversations get shortened and attachments stay behind, so resend any files the next agent needs.",
           "**You can answer from an Android phone.** T3 Code lists apps for both iPhone and Android. Conductor’s phone app is for iPhone.",
         ],
         bad: [
@@ -205,5 +205,74 @@ export const conductorAlternatives: AlternativesGuide = {
         ],
       },
     },
+    emdash: {
+      intro:
+        "Emdash is a free, open-source desktop app that runs coding agents side by side, each in its own copy of your project, on Mac, Windows and Linux.",
+      slides: [
+        {
+          src: "/store-preview/guides/conductor/emdash-main.webp",
+          alt: "Emdash with two tasks on the left, a changed checkout button in the middle and the list of changed files on the right",
+          caption:
+            "Each task has its own copy of the project. **Read the changes in the middle and commit them on the right.**",
+          width: 2032,
+          height: 1071,
+        },
+      ],
+      review: {
+        intro:
+          "Emdash works much like Conductor. Each task gets its own copy of the project and its own branch. You review the changes, create the pull request and merge it without leaving the app. It works on your own computer or on a remote machine over SSH, which means a secure connection to another computer.",
+        good: [
+          "**Each task starts in its own copy.** Two agents can’t overwrite each other’s files. Conductor does this too. In T3 Code, you choose it for each conversation or make it the default.",
+          "**It is free, and you can start without an Emdash account.** The first screen offers to connect GitHub for pull requests, and you can choose Skip for now.",
+          "**It uses the agents you already pay for.** Emdash finds the coding agents installed on your machine, including Claude Code, Codex and OpenCode, and runs them on your own subscriptions or keys.",
+        ],
+        bad: [
+          "**It has no phone app and no shared chat.** There is no way to check in from your phone, and other people cannot join a task chat. T3 Code has phone apps and guest suggestions.",
+          "**Each project holds one repository.** If you change several repositories together, use T3 Code or Conductor.",
+          "**Working with your laptop closed needs a remote machine that stays on.** Emdash can run tasks over SSH on a machine of your own. It has no hosted cloud workspace of its own, so a closed laptop stops local work.",
+        ],
+        questions: [
+          {
+            q: "Do you need an Emdash account to start?",
+            a: "No. The first screen asks you to connect GitHub, for pull requests and issues, and offers Skip for now. You can connect later in Settings. Pull requests may need that connection.",
+            sources: [
+              [
+                "Emdash’s first screen",
+                "https://github.com/generalaction/emdash/blob/v1.2.24/apps/emdash-desktop/src/core/features/workbench/browser/onboarding/sign-in-step.tsx",
+              ],
+            ],
+          },
+          {
+            q: "Can Emdash keep working with your laptop closed?",
+            a: "Only through a remote machine. You can run a project over SSH on a server or another computer that stays on, and close your laptop. Work on your own laptop stops when it closes.",
+            sources: [
+              [
+                "Emdash on remote projects",
+                "https://github.com/generalaction/emdash/blob/v1.2.24/README.md",
+              ],
+            ],
+          },
+          {
+            q: "Does Emdash send your code to its servers?",
+            a: "Its makers say no. The app keeps its data on your computer. The agents you run may send code and prompts to their own makers.",
+            sources: [
+              [
+                "Emdash on privacy",
+                "https://github.com/generalaction/emdash/blob/v1.2.24/README.md",
+              ],
+            ],
+          },
+        ],
+      },
+    },
   },
+  outside: [
+    {
+      id: "emdash",
+      name: "Emdash",
+      icon: "emdash.png",
+      href: "https://emdash.com/",
+      action: "Visit Emdash",
+    },
+  ],
 };

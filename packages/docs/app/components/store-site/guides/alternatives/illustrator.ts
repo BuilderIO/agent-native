@@ -78,21 +78,7 @@ export const illustratorAlternatives: AlternativesGuide = {
     vectorcraft: {
       intro:
         "A free drawing app for Mac, Windows, Linux and the browser that puts Illustrator's tools where you expect them.",
-      slides: [
-        {
-          src: "/store-preview/apps/vectorcraft-2.webp",
-          alt: "Colorful ribbons in VectorCraft with Layer 1 expanded",
-          caption:
-            "Open Layer 1 to see the lettering and shapes that make up the drawing.",
-          width: 2240,
-          height: 1400,
-          credit: {
-            text: "Screenshot and Live Blends artwork by the VectorCraft contributors (MIT)",
-            href: "https://github.com/storytold/vectorcraft/blob/v0.25.3/docs/images/shot-2-ribbons.png",
-            license: "/store-preview/apps/CREDITS.txt",
-          },
-        },
-      ],
+      slides: [],
       review: {
         intro:
           "Open VectorCraft and you could mistake it for Illustrator, with the same column of tools on the left and settings on the right. **Your habits come with you**, down to many of the shortcuts. It’s also only months old, so save as you go.",
@@ -102,9 +88,19 @@ export const illustratorAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Going back to Illustrator is the weak spot.** VectorCraft can save .ai, but its makers don’t call that reliable yet.",
-          "**It isn’t finished, and its makers say so.** They call it an alpha, about two-thirds ready for real work. People have reported crashes on its public bug list.",
+          "**It isn’t finished, and its makers say so.** They call it an alpha, about 70% ready for real work. People have reported crashes on its public bug list.",
           "**Drawing tablets are hit and miss.** Its public bug list has reports of pens that don’t click or don’t change the width of a line.",
         ],
+        clip: {
+          src: "/store-preview/guides/illustrator/vectorcraft-sail-clip.mp4?v=a49047375f",
+          poster:
+            "/store-preview/guides/illustrator/vectorcraft-sail-clip.webp?v=21e6a5cb61",
+          width: 1280,
+          height: 800,
+          alt: "VectorCraft with a flat, colorful poster of a sailboat in front of a pale sun. The pointer drags one point of the green sail to the right, the sail fills out over the sun, and then it goes back to its first shape.",
+          caption:
+            "In VectorCraft, drag one point and the sail fills with wind.",
+        },
         quotes: [
           {
             kind: "good",
@@ -248,7 +244,7 @@ export const illustratorAlternatives: AlternativesGuide = {
   },
   compatibility: {
     heading: "Will your Illustrator files open in VectorCraft?",
-    body: "VectorCraft’s makers say it opens .ai files, but some brushes and effects turn into plain shapes. **Keep the original if you need to adjust those effects later.**",
+    body: "VectorCraft’s makers say it opens .ai files, but some brushes and effects turn into plain shapes. **Keep the original if you need to adjust those effects later.** In our test on exported SVGs, most failures were pink boxes behind text or thin lines inside solid map areas.",
     evidence: {
       label: "What VectorCraft reads and writes",
       href: "https://github.com/storytold/vectorcraft/blob/main/docs/file-format-parity.md",

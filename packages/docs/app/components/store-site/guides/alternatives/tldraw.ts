@@ -3,46 +3,33 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const tldrawAlternatives: AlternativesGuide = {
   slug: "tldraw",
-  lead: "tldraw and Excalidraw look like twins. Both are free, both open straight to a blank canvas, and both make a rough idea look friendly. So what would you gain by moving?",
+  lead: "Open **tldraw** or **Excalidraw** in a browser and you can start sketching for free. **AFFiNE** keeps the board in a workspace with your docs. What changes when you invite someone in or come back to the board next week?",
   overview:
-    "**Excalidraw lets you draw with other people without anyone making an account**, and its code is open for any use. tldraw gives you separate pages for free, and signing in adds comments and a list of your boards.",
+    "**Excalidraw turns a typed flowchart into boxes you can move.** In tldraw you can split one board into pages. AFFiNE keeps the drawing and your written notes in one doc.",
+  compatibility: {
+    heading: "Can I keep editing a tldraw board if I paste it into Excalidraw?",
+    body: "**Keep the original in tldraw.** Pasting into Excalidraw left only plain text. If you want to move a box or reconnect an arrow there, you’ll need to redraw it.",
+    evidence: {
+      label: "How we grade whiteboard transfers",
+      href: "/oss-benchmarks/methodology/#scoring",
+    },
+  },
   original: {
     intro:
-      "tldraw is a quick, polished whiteboard that’s also a toolkit for developers.",
-    slides: [
-      {
-        src: "/store-preview/guides/tldraw/board-tldraw.webp",
-        alt: "A plan for late flights in tldraw, with three teams and arrows between their steps.",
-        caption: "tldraw gives a plan for late flights neat, even lines.",
-      },
-      {
-        src: "/store-preview/guides/tldraw/pen-tldraw.webp",
-        alt: "A red pen circle around one decision in tldraw.",
-        caption: "tldraw’s pen circles the hard question.",
-      },
-      {
-        src: "/store-preview/guides/tldraw/style-tldraw.webp",
-        alt: "One selected box and the style panel in tldraw.",
-        caption: "tldraw keeps color, fill and size in one small panel.",
-      },
-      {
-        src: "/store-preview/guides/tldraw/export-tldraw.webp",
-        alt: "tldraw’s menu for saving a board as an image.",
-        caption: "tldraw saves the whole board as an image.",
-      },
-    ],
+      "tldraw is a free whiteboard that lets you keep several pages in one drawing.",
+    slides: [],
     review: {
       intro:
-        "tldraw opens to an empty canvas with a small bar of tools at the bottom and a panel of colors on the right. Boxes and arrows come out clean, with rounded corners and friendly handwriting. **You can start drawing before you’ve read a single word.**",
+        "**You can start drawing before you sign in.** tldraw opens to a blank canvas with the tools at the bottom and style controls on the right.",
       good: [
-        "**It’s made with pens in mind.** tldraw’s documentation says lines thicken as you press harder. In 2023, one person with a drawing tablet was keeping daily notes in it. Excalidraw responds to pressure too.",
-        "**A free account adds what others charge for.** You get comments, a list of your boards and look-only links that stay up to date. Excalidraw puts all three behind its paid plan.",
-        "**Your boards don’t have to live online.** The free desktop app keeps each board as a file on your computer, and it doesn’t need an account.",
+        "**You can give each idea a page.** Keep alternatives side by side in the same file without zooming out to hunt for them.",
+        "**A free account adds comments.** tldraw also lists a board library and view-only links that reflect later edits. Excalidraw reserves those features for Plus.",
+        "**There’s an offline option.** tldraw says its free desktop app works with files on your computer without an account.",
       ],
       bad: [
-        "**Signing up can cost you a drawing.** Without an account, your drawing sits in the browser. One person signed up and lost everything they’d drawn before that, so save a file first.",
-        "**You have to sign in to share.** Your guests don’t need accounts, but you do.",
-        "**There are only twelve colors.** That’s fine for a sketch and awkward if you need to match a company’s logo.",
+        "**Save your drawing before you sign up.** One user reported losing the files in browser storage when they joined tldraw’s cloud service.",
+        "**Bookmark boards you want to revisit.** One user had to search their browser history for a project they forgot to bookmark.",
+        "**You choose from a set palette.** If a diagram needs your company’s exact colors, Excalidraw lets you enter a color code.",
       ],
       quotes: [
         {
@@ -74,7 +61,7 @@ export const tldrawAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Does tldraw work offline?",
-          a: "Yes, with its free desktop app. The website is different. We cut the connection and reloaded tldraw.com, and it didn’t open.",
+          a: "tldraw says its free desktop app works offline. If you’ll be away from Wi-Fi, save a local file before you leave.",
           sources: [
             [
               "tldraw on its desktop app",
@@ -84,7 +71,7 @@ export const tldrawAlternatives: AlternativesGuide = {
         },
         {
           q: "Can I save a tldraw board as a PDF?",
-          a: "No, not directly. People have asked for a PDF export, and it isn’t there yet. tldraw does have a Print command, and most computers can save a print as a PDF.",
+          a: "The web export menu offers SVG and PNG. tldraw’s code also lists a Print command, so look for Save as PDF in your computer’s print dialog.",
           sources: [
             [
               "The request for PDF export",
@@ -98,7 +85,7 @@ export const tldrawAlternatives: AlternativesGuide = {
         },
         {
           q: "Can a team run tldraw privately?",
-          a: "Yes, though it’s new. tldraw office has a server you run on your own network, so your files stay on your machines. It’s an early preview, and the free license key lasts 90 days.",
+          a: "tldraw describes a server for teams to run on their own network. Its announcement calls this an early release and gives the free license key a 90-day term.",
           sources: [
             [
               "tldraw on its desktop app",
@@ -112,42 +99,20 @@ export const tldrawAlternatives: AlternativesGuide = {
   apps: {
     excalidraw: {
       intro:
-        "Excalidraw is a free whiteboard that makes every drawing look sketched by hand.",
-      slides: [
-        {
-          src: "/store-preview/guides/tldraw/board-excalidraw.webp",
-          alt: "The same plan for late flights in Excalidraw, with a sketched look.",
-          caption: "Excalidraw makes the same plan look drawn in pencil.",
-        },
-        {
-          src: "/store-preview/guides/tldraw/pen-excalidraw.webp",
-          alt: "A red pen circle around one decision in Excalidraw.",
-          caption: "Excalidraw’s pen circles the same question.",
-        },
-        {
-          src: "/store-preview/guides/tldraw/together-excalidraw.webp",
-          alt: "A second person’s cursor and yellow note on an Excalidraw board.",
-          caption:
-            "Leo adds a note to Maya’s board in Excalidraw, with no account.",
-        },
-        {
-          src: "/store-preview/guides/tldraw/export-excalidraw.webp",
-          alt: "Excalidraw’s window for saving a board as an image.",
-          caption: "Excalidraw shows you the picture before you save it.",
-        },
-      ],
+        "Excalidraw is a free browser whiteboard that opens without an account. It gets a C overall, held back because it can’t open tldraw files.",
+      slides: [],
       review: {
         intro:
-          "Excalidraw is a blank page with one short row of tools across the top. Next to tldraw’s smooth curves, everything here looks scratched out in pencil. The two work so alike that **you’ll know what to do within a minute**.",
+          "Excalidraw puts the tools at the top. **Select a box to change its look.** We turned one box blue, straightened its edges and switched to a plain font.",
         good: [
-          "**Nobody needs an account, including you.** Start a live session, send the link and draw together. In tldraw, whoever starts the board has to sign in.",
-          "**Its makers say they can’t read a live session.** The drawing is scrambled before it leaves your browser, and the key travels in the link you send.",
-          "**You can build it into something you sell.** Its license lets you use it in any product for free. tldraw needs a license key for anything live, even a free hobby project.",
+          "**Arrows follow the boxes.** We moved the middle box in a flowchart, and both arrows stayed connected.",
+          "**Its makers say they can’t read a live session.** Excalidraw says the drawing is encrypted end to end.",
+          "**You can put the editor in your own product.** Excalidraw uses the MIT license. tldraw’s licensing guide requires a key for live products, including hobby projects.",
         ],
         bad: [
-          "**Free Excalidraw keeps one drawing at a time.** There’s no list of boards and there are no pages. Saving files is your job.",
-          "**You can’t make one word bold.** There are no lists or links inside text either. tldraw has all of them.",
-          "**Your tldraw boards won’t come across cleanly.** Paste one in and you only get the words. A saved SVG looks right, but it’s one flat picture.",
+          "**Free Excalidraw keeps one drawing at a time.** Plus adds a saved list of boards. There are no pages. Saving files is your job.",
+          "**Labels have fewer formatting options.** tldraw documents bold text, lists and links within a label. In Excalidraw you can’t make just one word bold.",
+          "**Keep your original tldraw boards.** When we pasted them into Excalidraw, the boxes and arrows disappeared.",
         ],
         quotes: [
           {
@@ -184,7 +149,7 @@ export const tldrawAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I send an Excalidraw link that people can only look at?",
-            a: "Yes, but the free one is a snapshot. Change your drawing later and they’ll still see the old version. A look-only link that keeps up with your changes needs Plus.",
+            a: "Excalidraw lists read-only links in the free editor. Its plans put live view-only links under Plus.",
             sources: [
               [
                 "Excalidraw’s project page",
@@ -194,18 +159,18 @@ export const tldrawAlternatives: AlternativesGuide = {
             ],
           },
           {
-            q: "Can I move an Excalidraw drawing to tldraw later?",
-            a: "Yes, and it goes better than the other way around. Copy your shapes and paste them into tldraw. Boxes, labels and arrows stay editable, though some fill colors turn gray.",
+            q: "Can I keep editing a PNG I send from Excalidraw?",
+            a: "The PNG menu offers “Include drawing data”. We didn’t check whether the PNG would reopen for editing. Keep your drawing file, too.",
             sources: [
               [
-                "Our earlier test",
-                "https://www.agent-native.com/apps/alternatives/tldraw/",
+                "How an Excalidraw user keeps a PNG editable",
+                "https://news.ycombinator.com/item?id=37696358",
               ],
             ],
           },
           {
             q: "Does Excalidraw work offline?",
-            a: "Yes, once you’ve opened it in that browser. We reloaded it with no connection and could keep drawing, which tldraw.com wouldn’t let us do.",
+            a: "Excalidraw’s project page lists offline support for its web app.",
             sources: [
               [
                 "Excalidraw’s project page",
@@ -216,5 +181,79 @@ export const tldrawAlternatives: AlternativesGuide = {
         ],
       },
     },
+    affine: {
+      intro:
+        "AFFiNE is a free workspace where each doc can switch between a page and a whiteboard, and the board keeps your notes, pictures and links together.",
+      slides: [
+        {
+          src: "/store-preview/guides/tldraw/board-affine.webp",
+          width: 1920,
+          height: 959,
+          alt: "A board called Spring launch plan in AFFiNE, with three colored notes, a checklist, a photo of an old bus and three boxes joined by arrows",
+          caption:
+            "One AFFiNE board can hold notes, a checklist, a photo and boxes joined by arrows.",
+          credit: {
+            text: "Photo: Pablo Garcia Saldaña, CC0",
+            href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
+          },
+        },
+      ],
+      review: {
+        intro:
+          "AFFiNE puts the board inside your workspace. **Switch a doc to Edgeless, its whiteboard mode,** and the page becomes an endless canvas with frames, arrows and notes. We only made the board in the picture. The rest comes from its makers’ docs and code.",
+        good: [
+          "**Notes and sketches share one doc.** Turn a page into a whiteboard and back, so the plan and the drawing stay together.",
+          "**Your boards live in a workspace list.** They can stay on your computer, or up to three people can draw together live in a free cloud workspace.",
+          "**You can run it on your own server.** That’s free for up to ten people. Most of AFFiNE is open source under the MIT license, including the whiteboard. The server and some desktop parts have AFFiNE’s own license, and bigger teams need a paid one.",
+        ],
+        bad: [
+          "**Guests need an account to draw.** You invite them by email. A link alone only lets people look.",
+          "**AI is a paid add-on.** AFFiNE AI for docs and whiteboards costs $8.90 a month billed yearly.",
+          "**Templates, not shape libraries.** AFFiNE offers ready-made board templates to duplicate. Excalidraw has a public library of shape sets people share.",
+        ],
+        questions: [
+          {
+            q: "Can people draw on my AFFiNE board from a link?",
+            a: "Not without joining. Invite people by email to the workspace and they accept to become members. Anyone with the link can view a shared page while logged out.",
+            sources: [
+              [
+                "How AFFiNE workspaces work",
+                "https://docs.affine.pro/core-concepts/elements-of-affine/workspaces",
+              ],
+              [
+                "AFFiNE issue tracker on logged-out link viewing",
+                "https://github.com/toeverything/AFFiNE/issues/12821",
+              ],
+            ],
+          },
+          {
+            q: "Does AFFiNE work offline?",
+            a: "Its makers describe the desktop client as offline-enabled, with your data stored on your device.",
+            sources: [
+              ["AFFiNE’s download page", "https://affine.pro/download"],
+            ],
+          },
+          {
+            q: "Can I save an AFFiNE board as a PDF?",
+            a: "Yes. The editor saves a PDF of the board. The page holds a picture of the canvas, not editable shapes.",
+            sources: [
+              [
+                "AFFiNE editor’s board export code",
+                "https://github.com/toeverything/AFFiNE/blob/v0.27.4/blocksuite/affine/blocks/surface/src/extensions/export-manager/export-manager.ts",
+              ],
+            ],
+          },
+        ],
+      },
+    },
   },
+  outside: [
+    {
+      id: "affine",
+      name: "AFFiNE",
+      icon: "affine.png",
+      href: "https://affine.pro",
+      action: "Visit AFFiNE",
+    },
+  ],
 };

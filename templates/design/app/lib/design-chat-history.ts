@@ -2,7 +2,11 @@ import {
   isAssistantChatHistoryVersion,
   type AssistantChatHistoryVersion,
 } from "@agent-native/core/client/agent-chat";
-import { type AssistantChatHistoryConfig } from "@agent-native/toolkit/app/chat/chat/history-types";
+import { callAction } from "@agent-native/core/client/hooks";
+import {
+  type AssistantChatHistoryConfig,
+  type AssistantChatRestorePreview,
+} from "@agent-native/toolkit/app/chat/chat/history-types";
 
 export const DESIGN_FLUSH_PENDING_SAVES_EVENT =
   "agent-native:design-flush-pending-saves";
@@ -44,6 +48,13 @@ export function createDesignChatHistory(
         versionId: version.id,
       }),
       beforeRestore: flushDesignEditorSaves,
+      preview: async (version: AssistantChatHistoryVersion) => {
+        await flushDesignEditorSaves();
+        return callAction<AssistantChatRestorePreview>(
+          "restore-design-version",
+          { designId, versionId: version.id, dryRun: true },
+        );
+      },
     },
   };
 }

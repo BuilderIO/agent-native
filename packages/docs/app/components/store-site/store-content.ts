@@ -258,6 +258,14 @@ export const apps: App[] = [
     icon: "super-productivity.png",
   },
   {
+    id: "actual-budget",
+    name: "Actual Budget", // i18n-ignore: upstream product name
+    category: "Finance",
+    source: "https://github.com/actualbudget/actual",
+    url: "https://actualbudget.org/",
+    icon: "actual-budget.png",
+  },
+  {
     id: "readest",
     name: "Readest",
     category: "Reading",
@@ -734,12 +742,13 @@ export const apps: App[] = [
 // Replaced images keep their public paths. A content revision refreshes CDN and browser caches.
 type Shot = readonly [width: number, height: number, revision?: string];
 const shotSizes: Partial<Record<string, readonly Shot[]>> = {
+  "actual-budget": [[2880, 1800]],
   anicraft: [
     [1600, 940],
     [1600, 940],
     [1600, 940],
   ],
-  appflowy: [[1248, 756]],
+  appflowy: [[1920, 960, "bffc6d60f579"]],
   audacity: [
     [1600, 1000],
     [1600, 1000],
@@ -758,13 +767,14 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [1280, 800],
     [1440, 900],
   ],
+  "code-server": [[2880, 1800]],
   codeedit: [
     [1280, 800],
     [1440, 900],
   ],
   comfyui: [
-    [1200, 952],
-    [2640, 1384],
+    [2880, 1800],
+    [2880, 1800],
   ],
   compositor: [
     [1280, 800],
@@ -781,7 +791,7 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [1200, 750],
   ],
   designcraft: [[1600, 1000]],
-  drawdb: [[1918, 911]],
+  drawdb: [[1918, 911, "28fd662774fd"]],
   effectcraft: [
     [2400, 1457],
     [2400, 1457],
@@ -810,8 +820,8 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [1588, 996],
   ],
   graphviz: [
-    [2880, 1800],
-    [2880, 1800],
+    [2880, 1800, "8cbc800a2598"],
+    [2880, 1800, "75b6077aa065"],
   ],
   gridcraft: [
     [2000, 1250],
@@ -835,7 +845,7 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [2560, 1600],
   ],
   jspaint: [
-    [2020, 1380],
+    [2880, 1800, "f687df342a9e"],
     [888, 555],
   ],
   lapce: [[2176, 1482]],
@@ -870,11 +880,11 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
   ],
   memos: [[1448, 1086]],
   mermaid: [
-    [2880, 1800],
-    [2880, 1800],
+    [2880, 1800, "45436e167cdf"],
+    [2880, 1800, "f7006a73aa4a"],
   ],
   musescore: [
-    [1600, 1000],
+    [1920, 960, "eb82334ccf3a"],
     [1600, 1000],
   ],
   notecraft: [
@@ -1008,10 +1018,15 @@ export const clipsPreviews = [
   },
 ] as const;
 
+// Files that aren't named after their app.
+const shotNames: Partial<Record<string, string>> = {
+  comfyui: "comfyui-butterfly",
+};
+
 export function appScreenshots(app: App): Screenshot[] {
   if (app.id === "clips") return [...clipsPreviews];
   return (shotSizes[app.id] ?? []).map(([width, height, revision], index) => ({
-    src: `/store-preview/apps/${app.id}${index ? "-" + (index + 1) : ""}.webp${revision ? "?v=" + revision : ""}`,
+    src: `/store-preview/apps/${shotNames[app.id] ?? app.id}${index ? "-" + (index + 1) : ""}.webp${revision ? "?v=" + revision : ""}`,
     width,
     height,
   }));
@@ -1098,7 +1113,10 @@ export const appGroups = [
     ids: ["zen", "brave", "rustyfiles", "syncthing", "open-webui"],
   },
   { id: "communication", ids: ["mail", "mailcraft", "clips"] },
-  { id: "productivity", ids: ["calendar", "super-productivity"] },
+  {
+    id: "productivity",
+    ids: ["calendar", "super-productivity", "actual-budget"],
+  },
 ] as const;
 export type AppGroupId = (typeof appGroups)[number]["id"];
 function appsById(ids: readonly string[]) {
@@ -1126,12 +1144,36 @@ export function supportsLargeCards(appId: string) {
   return !compactOnly.has(appId);
 }
 
+// Listed here before a Desktop or an-mod release includes them. An app ID also holds
+// its mods. Remove an ID to bring Get back.
+const unreleased = new Set([
+  "excalidraw-run-diagram",
+  "figcraft-explode-layers",
+  "notecraft",
+  "zed-test-screenshot",
+]);
+// Only Get and mod installs pause while a fix is on its way. Cards, pages and pictures
+// stay. Remove an ID once a Desktop release installs the fixed version.
+const paused = new Set(["lightcraft"]);
+export const isPaused = (id: string) => paused.has(id);
+export const isListed = (id: string) => !unreleased.has(id);
+export const isReleased = (id: string) => isListed(id) && !paused.has(id);
+
+// Never drawn for a large or featured card. Its own page keeps its pictures.
+const rowOnly = new Set(["jspaint"]);
+
 // A branded app can show artwork on its own page, but stays a row in discovery.
 export function canPromote(appId: string) {
-  return !Object.hasOwn(firstPartyNames, appId) && supportsLargeCards(appId);
+  return (
+    !Object.hasOwn(firstPartyNames, appId) &&
+    !rowOnly.has(appId) &&
+    supportsLargeCards(appId)
+  );
 }
 export function eligibleApp(app: App) {
-  return canPromote(app.id) && appScreenshots(app).length > 0;
+  return (
+    isListed(app.id) && canPromote(app.id) && appScreenshots(app).length > 0
+  );
 }
 
 // Keep compact rows and related links in editorial order, independent of

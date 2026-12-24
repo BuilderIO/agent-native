@@ -37,13 +37,11 @@ export const clips: AppGuide = {
         "The Loop selection mod for Agent-Native Clips repeats the part of the transcript you pick.",
     },
   ],
-  originalLead:
-    "/store-preview/guides/loom-alternatives/loom-trim-by-loom.webp",
   headline: "Does Agent-Native Clips feel like Loom?",
   body: "As in Loom, you record your screen, stop and send a link. **Each recording has its own page** where people can react or leave a comment at a particular moment in the video.",
   result:
     "You can trim and split recordings on the timeline for free. Storage and AI features can cost extra.",
-  snag: "We couldn’t find a Clips phone app to install. Its release notes describe camera recording on the mobile website. If you need to record your phone’s screen, stay with Loom.",
+  snag: "We couldn’t find a Clips phone app to install. Its release notes describe recording camera videos in an Agent-Native phone app. If you need to record your phone’s screen, stay with Loom.",
   comparison: "Features",
   tradeoff:
     "Loom stores your videos for you. **Clips lets you trim recordings and add passwords for free.** Its free Chrome extension can include browser logs in bug reports. Loom charges for those features. Loom writes transcripts on every plan. Clips tries to transcribe on your device first and can use AI credits as a backup.",
@@ -58,7 +56,12 @@ export const clips: AppGuide = {
   takeaway:
     "**Try Agent-Native Clips if you’ve hit Loom’s 25-video limit or only pay to trim.** Record a typical walkthrough and check that you can download it before moving your library.\n\n**Stay with Loom if you record on your phone or want storage taken care of.** If your team relies on transcripts, check a recording of your own voice in Clips before you switch.",
   feedback:
-    "We compared Loom’s pricing and help pages with the public documentation and code for Agent-Native Clips. We haven’t used a Loom account. We make Agent-Native Clips.",
+    "What we say about Loom’s features and plans comes from ScreenOtter’s review of December 10, 2026. ScreenOtter makes a rival recorder, and its author tried Loom on a trial. We didn’t check Loom’s price list ourselves. For Agent-Native Clips we used its public documentation and code. We haven’t used a Loom account. We make Agent-Native Clips.",
+  method: [
+    [
+      "We gave Loom a D for Development. Its release list, which we read on December 22, 2026, showed web or Mac updates in only three of the 12 months from December 2025 to November 2026. Loom has no grade for Customization, because we have no record of reading its developer pages.",
+    ],
+  ],
   original: "loom",
   notes: {
     length:
@@ -69,7 +72,7 @@ export const clips: AppGuide = {
       "In both apps you can leave a comment at a particular moment in the video. We didn’t try commenting.",
     viewers: "Clips counts views by AI apps separately from views by people.",
     linux:
-      "Loom offers a Chrome extension but no Linux desktop app. On Linux, Clips records your microphone but can’t capture the computer’s own sound.",
+      "Loom has a Chrome extension but no Linux app. On Linux, Clips records your microphone but can’t capture the computer’s own sound.",
   },
   studies: {},
   questions: [
@@ -93,7 +96,7 @@ export const clips: AppGuide = {
     ],
     [
       "Can people watch without an account?",
-      "**Yes, if you set the video to anyone with the link.** Check the Share panel before sending. You can add a password or limit access to your team.",
+      "**Yes.** New recordings are public by default unless an admin changes the setting. Check the Share panel before sending. You can add a password or limit access to your team.",
       "Sharing in Clips",
       "https://www.agent-native.com/docs/template-clips-features#share",
     ],
@@ -107,7 +110,7 @@ export const clips: AppGuide = {
       "Can I change how Agent-Native Clips works?",
       "**Yes.** For example, the Copy chapters mod puts chapter times and names on your clipboard.",
       "Copy chapters for Clips",
-      "https://www.agent-native.com/apps/?tab=mods&mod=clips-copy-chapters",
+      "https://www.agent-native.com/apps/mods/clips-copy-chapters/",
     ],
   ],
 };

@@ -1,8 +1,10 @@
-Mod Store workflow screenshots
+Mod workflow screenshots
 
-The images show the apps listed below with optional Agent-Native mods.
+Most images are captures of the apps listed below with optional Agent-Native mods.
+Images listed as illustrations are drawings with made-up content, not screenshots.
 Product names and marks identify the software shown. No endorsement is implied.
 The app license notices are in ../apps/CREDITS.txt.
+Files ending in -800 are smaller copies of the picture with the same name.
 
 FigCraft · Classic UI
 https://github.com/storytold/figcraft
@@ -12,7 +14,6 @@ https://github.com/storytold/pdfcraft
 
 HyperFrames · Replace narration
 https://github.com/heygen-com/hyperframes
-The close-ups show the original Narration panel rendered in isolation with a sample project and simulated audio. The wider images show the editor.
 
 Squoosh · Compress multiple images
 https://github.com/GoogleChromeLabs/squoosh
@@ -21,7 +22,7 @@ https://www.pexels.com/photo/lake-and-mountain-417074/
 Landscape Photography of Snowy Mountain by Eberhard Grossgasteiger, via Pexels
 https://www.pexels.com/photo/landscape-photography-of-snowy-mountain-1366919/
 
-Desktop Store icons and screenshots
+Apps & Mods icons and screenshots
 
 openpencil-agent-mentions.webp
   Captured in local OpenPencil with a synthetic design and assistant response.
@@ -58,10 +59,35 @@ openslide-speaker-notes.webp
 
 openslide-print-handouts.webp
 openslide-print-handouts-detail.webp
-  Product Launch Brief in a local Open Slide build with Print handouts enabled.
+  Papercut Zine Fest 2027, a sample deck from the Open Slide project (MIT), in
+  a local Open Slide build. The first picture shows two pages of the PDF.
 
 openslide-loop-slides.webp
-  Product Launch Brief in a local Open Slide build with Loop slides enabled.
+  Papercut Zine Fest 2027 in a local Open Slide build with Loop slides enabled.
+
+openslide-speaker-teleprompter.webp
+  SELENE-4 Flight Readiness Briefing, a sample deck from the Open Slide project
+  (MIT), in a local Open Slide build with Speaker teleprompter enabled.
+
+univer-keep-latest.webp
+  Local Univer Sheets build with Keep latest enabled on a made-up price list.
+
+super-productivity-focus3.webp and super-productivity-quick-capture.webp
+  Local Super Productivity build with a made-up task list.
+
+squoosh-crop-freely.webp
+squoosh-limit-size.webp
+squoosh-presets.webp
+  Squoosh: local captures with its built-in Large photo sample (demo-large-photo.jpg), from the Squoosh repository, Apache License 2.0. No photographer is named there.
+  https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/shared/prerendered-app/Intro/imgs/demos/demo-large-photo.jpg
+
+squoosh-choose-background.webp
+  Teapot with Begonias by Seifu Yohei III, with the background removed by us
+  The Cleveland Museum of Art, 2022.168, CC0, https://clevelandart.org/art/2022.168
+
+svgedit-merge-shades.webp
+  May Milton by Henri de Toulouse-Lautrec, traced to SVG by us
+  The Cleveland Museum of Art, 1952.10, CC0, https://clevelandart.org/art/1952.10
 
 opencode-diff-bookmarks.webp
   Captured from OpenCode with Diff bookmarks enabled using synthetic diff fixtures.
@@ -69,15 +95,177 @@ opencode-diff-bookmarks.webp
 mailspring-smart-followups.webp
   Illustration of Follow-up nudges with made-up mail, not a screenshot of Mailspring.
 
+mailspring-split-inbox.webp
+  Illustration of Split inbox with made-up mail, not a screenshot of Mailspring.
+
+openpencil-preview-breakpoints.webp
+  Illustration of Preview breakpoints with a made-up page, not a screenshot of OpenPencil.
+
+posthog-pin-baseline.webp
+  Illustration of Pin baseline with made-up numbers, not a screenshot of PostHog.
+
+posthog-rotate-dashboards.webp
+  Illustration of Rotate dashboards with made-up numbers, not a screenshot of PostHog.
+
+appflowy-export-markdown.webp
+  Illustration of Export Markdown with a made-up page, not a screenshot of AppFlowy.
+
+zen-agent-split-view.webp
+  Illustration of Agent Split View with a made-up page and chat, not a screenshot of Zen Browser or Agent-Native.
+
 mailspring-check-recipients.webp
   Captured in Mailspring with Check recipients and fictional mail.
+
+photocraft-darkroom.mp4
+photocraft-darkroom.webp
+  PhotoCraft 0.24.6 with Darkroom Layout. The poster is a frame of the same clip with every label in view.
+  Moraine Lake by Andrew Svk, https://unsplash.com/photos/00VPCxkLBbo
+  Unsplash License, https://unsplash.com/license
 
 photocraft-darkroom-before.webp
 photocraft-darkroom-after.webp
   The same photo and window size in PhotoCraft 0.24.6, without the mod and with Darkroom Layout applied.
   Moraine Lake by Andrew Svk, https://unsplash.com/photos/00VPCxkLBbo
 
-Additional workflow images from the Agent-Native Desktop Store
+excalidraw-tidy-diagram.mp4
+  Excalidraw with Tidy diagram on our own sample release diagram.
+
+excalidraw-dark.mp4
+excalidraw-dark.webp
+excalidraw-dark-result.webp
+excalidraw-dark-result-800.webp
+  Excalidraw with Fixed Dark Mode on our own drawing of a coast trip. The stills match the first frame of the clip.
+  Photo: Point Montara Lighthouse, Montara, California. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division.
+  https://www.loc.gov/item/2011630359/
+
+excalidraw-code-window.mp4
+excalidraw-code-window-result.webp
+  Excalidraw with Code window on our own coast trip board. The code in the window is made up. The poster is the finished result from the clip.
+  Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011630340/
+
+figcraft-simulate-colorblindness.mp4
+figcraft-simulate-colorblindness-result.webp
+  FigCraft with Color vision on our own made-up sales chart. The poster is the finished result from the clip.
+
+figcraft-stress-test-text.mp4
+figcraft-stress-test-text-result.webp
+  FigCraft with Stress test text on our own made-up coffee order screen; the shop and prices are made up. The poster is the finished result from the clip.
+  Coffee Pot, Louis Rorimer and Rokesley Shop, about 1910, and Teapot with Begonias, Seifū Yohei III, 1897 to 1914. Cleveland Museum of Art, CC0 (1991.314.1, 2022.168).
+  https://clevelandart.org/art/1991.314.1
+
+openpencil-simulate-colorblindness.mp4
+openpencil-simulate-colorblindness-result.webp
+  OpenPencil with Color vision on our own poster. The poster is the finished result from the clip.
+  Poster drawn by us. Lettering: Inter, SIL Open Font License 1.1. https://github.com/rsms/inter
+
+excalidraw-select-branch.mp4
+excalidraw-select-branch-result.webp
+  Excalidraw with Select branch on our own coast trip board. The poster is the finished result from the clip.
+  Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011630340/
+
+openpencil-remap-fonts.mp4
+openpencil-remap-fonts-result.webp
+  OpenPencil with Remap fonts on our own poster. The poster is the finished result from the clip.
+  Mountain image: Katsushika Hokusai, Rain Below the Mountain, early 1830s. Cleveland Museum of Art, CC0 (1940.1002). Cropped.
+  https://clevelandart.org/art/1940.1002
+
+excalidraw-run-diagram.mp4
+excalidraw-run-diagram.webp
+  Excalidraw with Run diagram on our own photo upload diagram. The picture is the first frame of the clip.
+  Symbols from Excalidraw Libraries, MIT: Software Architecture by Youri Tjang and System Design Components by Rohan Pithadiya. Resized, recolored and regrouped.
+  https://github.com/excalidraw/excalidraw-libraries
+  Lettering: Nunito and Assistant, SIL Open Font License 1.1. https://github.com/googlefonts/nunito https://github.com/hafontia/Assistant
+
+openpencil-preview-breakpoints.mp4
+openpencil-preview-breakpoints-result.webp
+  OpenPencil with Preview breakpoints on our own shop page; the shop and prices are made up. The poster is the finished result from the clip.
+  Product photos: Cleveland Museum of Art, CC0 (2018.261, 1982.5, 1955.40.1, 2022.168).
+  https://clevelandart.org/art/2018.261
+
+photocraft-check-fringes.mp4
+photocraft-check-fringes-result.webp
+  PhotoCraft with Check fringes in Select and Mask. The poster is the finished result from the clip.
+  Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011630340/
+  The clip is shown slightly faster than recorded.
+
+vectorcraft-compare-gaps.mp4
+vectorcraft-compare-gaps-result.webp
+  VectorCraft with Compare gaps on six trail badges. The poster is the finished result from the clip.
+  Icons by Phosphor Icons, MIT License. Arrangement by us.
+
+squoosh-limit-size.mp4
+squoosh-limit-size-result.webp
+  Squoosh with Limit size on a photo. The poster is the finished result from the clip.
+  Photo: Flowers at the Desert Botanical Garden, Phoenix, Arizona. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011634320/
+
+squoosh-crop-freely.mp4
+squoosh-crop-freely-result.webp
+  Squoosh with Crop freely on a photo. The poster is the finished result from the clip.
+  Photo by Tingwei Zhang on Unsplash. Cropped.
+  https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw
+
+squoosh-batch-compression.mp4
+squoosh-batch-compression-result.webp
+  Squoosh with Batch compression on three pictures. The poster is the clip's first frame, which shows the finished results.
+  Photo: Flowers at the Desert Botanical Garden, Phoenix, Arizona. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011634320/
+  Photo by Tingwei Zhang on Unsplash. Cropped.
+  https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw
+  Butterfly drawn by us.
+
+super-productivity-focus3.mp4
+super-productivity-focus3-result.webp
+  Super Productivity with Today three. The poster is the clip's first frame.
+  Sample tasks made up by us.
+
+pdfcraft-find-blanks.mp4
+pdfcraft-find-blanks-result.webp
+  PdfCraft with Find blank pages on a PDF made by us. The poster is the finished result from the clip.
+  Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011630340/
+  Photo: Saguaro cactus in the Sonoran Desert near Marana, Arizona. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2018703803/
+  Photo: Horses at the Cannon Quarter Horse Ranch near Venus, Texas. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2015630916/
+  Painting: Frederic Edwin Church, Twilight in the Wilderness, 1860. Cleveland Museum of Art, CC0 (1965.233). Cropped.
+  https://clevelandart.org/art/1965.233
+
+lightcraft-blink-compare.mp4
+lightcraft-blink-compare-result.webp
+  LightCraft with Blink Compare. The poster is the first frame of the clip.
+  Photo by Tingwei Zhang on Unsplash. Cropped. Black-and-white version by us.
+  https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw
+
+squoosh-presets.mp4
+squoosh-presets-result.webp
+  Squoosh with the Presets mod. The poster is the first frame of the clip, with Web hero selected.
+  Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011630340/
+
+photocraft-separate-texture.mp4
+photocraft-separate-texture-result.webp
+  PhotoCraft with Separate texture on a generated picture. The poster is the finished result from the clip.
+  Generated picture.
+
+excalidraw-tidy-diagram-coast.mp4
+excalidraw-tidy-diagram-coast-result.webp
+excalidraw-highlight-words.mp4
+excalidraw-highlight-words-result.webp
+excalidraw-paste-table.mp4
+excalidraw-paste-table-result.webp
+  Excalidraw with each mod on our own made-up Oregon coast trip board. Each poster is the finished result from its clip.
+  Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011630340/
+
+opendaw-strip-silence.mp4
+opendaw-strip-silence-result.webp
+  openDAW with Strip silence in our own build. The poster is the finished result from the clip.
+
+Additional workflow images from Apps & Mods in Agent-Native Desktop
 
 appflowy-export-markdown-detail.webp
   Sample release plan exported as Markdown.
@@ -103,23 +291,28 @@ zed-compare-syntax-detail.webp
 code-server-vertical-tabs-detail.webp
   Code OSS with the sample orbits project split across two editor groups.
 
-The Agent-Native Desktop Store supplied the mod icons and sample workspaces.
+Agent-Native Desktop supplied the mod icons and sample workspaces.
 The five Agent mentions examples show sample comments and simulated replies.
 The PDFCraft comparison uses a synthetic invoice. DBeaver uses sample orders.
 The Code OSS, Ghostty, Zed and OpenCode examples use sample projects and terminal output.
 The Immich screenshots use generated images. The other app notices are in ../apps/CREDITS.txt.
 
 The paired FigCraft and OpenPencil color vision charts, Ghostty tab switch,
-and Univer match and unpivot results are original Agent-Native Desktop Store
+and Univer match and unpivot results are original Agent-Native Desktop
 captures of sample projects, terminal output and fictional customer data.
 
-The Agent-Native Desktop Store supplied the mod previews and icons. The icons
+Agent-Native Desktop supplied the mod previews and icons. The icons
 are original artwork under the MIT license. See ../apps/CREDITS.txt for
 the applications, their authors, source links and license notices.
 
-Audacity 4.0.2 uses a synthetic voice recording with harmonics, thumps and
-noise bursts. MuseScore Studio 4.7.8 uses synthetic MusicXML scores. Both
+Audacity 4.0.2 · Tame sibilance shows our own sample narration in a computer
+voice (eSpeak NG). Detect plosives uses a synthetic voice recording with
+harmonics, thumps and noise bursts. MuseScore Studio 4.7.8 shows scores we wrote out ourselves,
+among them the Prelude in C major, BWV 846, by Johann Sebastian Bach. Both
 were captured in isolated profiles on Apple silicon Macs.
+
+VectorCraft · Compare gaps and Flag fractional edges
+Icon sheets by us with Phosphor Icons, MIT, https://github.com/phosphor-icons/core
 
 LightCraft 0.22.0 uses bundled demo photos and a crop of The Tetons and the
 Snake River by Ansel Adams (1942, U.S. National Archives, public domain).
@@ -130,8 +323,7 @@ DeckCraft uses the Northern Lights example. WordCraft and NoteCraft use sample
 project notes. MailCraft uses its built-in sample mailbox. FilmCraft uses
 demo footage with custom markers and clicks. SoundCraft uses Midnight Groove.
 SolidCraft and TextureCraft use the sample part and Material Ball projects.
-JS Paint shows original butterfly and seamless tile art. Plannotator uses
-a synthetic Markdown document. DBeaver uses a sample SQLite database.
+Plannotator uses a synthetic Markdown document. DBeaver uses a sample SQLite database.
 
 CodeEdit · Review changes
 https://github.com/CodeEditApp/CodeEdit
@@ -188,3 +380,80 @@ The installed handoff helpers ran in disposable profiles with a sample Zed
 selection and fictional route logs. Agent-Native’s Ghostty terminal rendered
 the shell output, including the generated task label, keybindings and saved
 fields inspected with jq. Neither example contacted an assistant.
+
+Excalidraw · Highlight words, Paste table and Slides
+https://github.com/excalidraw/excalidraw
+A made-up road trip with photographs from the Carol M. Highsmith Archive,
+Library of Congress, Prints and Photographs Division, no known restrictions:
+Point Montara https://www.loc.gov/item/2011630359/
+Point Arena https://www.loc.gov/item/2013632217/
+Heceta Head https://www.loc.gov/item/2011630340/
+The other Excalidraw pictures show our own sample diagram and floor plan.
+
+FigCraft and SVG-Edit designs
+Made-up shop, coffee and exhibition designs by us with these works from
+The Cleveland Museum of Art, all CC0:
+Rain Below the Mountain by Katsushika Hokusai https://clevelandart.org/art/1940.1002
+May Milton by Henri de Toulouse-Lautrec, traced by us https://clevelandart.org/art/1952.10
+Carp Swimming by Water Weeds by Katsushika Hokusai, traced by us https://clevelandart.org/art/1943.3
+Wisteria Lamp by Clara Wolcott Driscoll, Tiffany Studios https://clevelandart.org/art/2018.261
+Chair by Herter Brothers https://clevelandart.org/art/1982.5
+Roundback Armchair https://clevelandart.org/art/1955.40.1
+Teapot with Begonias by Seifu Yohei III https://clevelandart.org/art/2022.168
+Coffee Pot by Louis Rorimer, Rokesley Shop https://clevelandart.org/art/1991.314.1
+Icons: Phosphor Icons, MIT, https://github.com/phosphor-icons/core
+
+HyperFrames · Copy chapters, Replace narration and Zoom clicks
+A made-up coast trip video with a computer voice (eSpeak NG), our own screen
+recording and photographs from the Carol M. Highsmith Archive, Library of
+Congress, Prints and Photographs Division, no known restrictions:
+Point Montara https://www.loc.gov/item/2011630359/
+Point Arena https://www.loc.gov/item/2013632217/
+Heceta Head https://www.loc.gov/item/2011630340/
+Conservatory of Flowers https://www.loc.gov/item/2013630075/
+
+Graphviz, Mermaid and StackEdit pictures show our own diagrams and texts.
+
+actual-budget-check-balances.webp and actual-budget-find-repeats.webp
+Local Actual Budget build with a made-up household.
+
+jspaint-tile-preview.webp and jspaint-mirror-brush.webp
+Strawberry Thief, designed by William Morris, about 1936 print
+The Cleveland Museum of Art, 1937.696, CC0, https://clevelandart.org/art/1937.696
+
+PhotoCraft · History wipe
+Recorded in PhotoCraft 0.24.6 with the History wipe mod. The preview and
+poster show the same fictional Riptide film festival design. The surfing
+photograph by Jess Loiterton is used under the Pexels License.
+https://www.pexels.com/photo/man-creating-waves-wile-surfi-5232570/
+https://www.pexels.com/license/
+
+VS Code · Canvas
+Three posters by us with photographs from the Carol M. Highsmith Archive,
+Library of Congress, Prints and Photographs Division, no known restrictions.
+Cropped, darkened and lettered:
+Point Montara https://www.loc.gov/item/2011630359/
+Point Arena https://www.loc.gov/item/2013632217/
+Heceta Head https://www.loc.gov/item/2011630340/
+
+VS Code · Live Component
+Recorded in My Code with the Live Component mod. The rounded corners of the
+window are filled with dark grey. The pointer jumps where the clip repeats.
+
+Ghostty · Tag your agent
+Recorded in Ghostty Tag with the Tag your agent mod and real answers from
+Claude Code. Harbor is our own small demo project. Typing runs 2.6 times faster
+and the wait for Claude 3 times faster. One frame with a drawing fault that is
+now fixed was removed. The clip fades back to its first picture. The window
+sits on a blue background that we added.
+Ghostty is by Mitchell Hashimoto and contributors, MIT License.
+https://github.com/ghostty-org/ghostty/blob/v1.4.0/LICENSE
+
+Zed · Screenshot under the test
+Recorded in My Editor, built from Zed's source, with the Screenshot under the
+test mod and a real Playwright test. The clip plays at 4 times the recorded speed. Orlo Row is our own made-up
+shop. Its photo is A modern floor lamp beside an orange armchair by
+Robert | Visual Diary, Unsplash License.
+https://unsplash.com/photos/a-modern-floor-lamp-beside-an-orange-armchair-BUj4Gr_eakM
+Zed is by Zed Industries and contributors, GPL-3.0-or-later.
+https://github.com/zed-industries/zed/blob/3b41dc26161f439597e42a189131869c46775d8c/LICENSE-GPL

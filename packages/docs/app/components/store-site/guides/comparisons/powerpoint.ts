@@ -3,9 +3,34 @@ import type { GuideData } from "./types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const powerpoint: GuideData = {
   slug: "powerpoint",
+  gridIntro:
+    "**Of the two free apps, only DeckCraft opens and saves PowerPoint files.** Open Slide has no PowerPoint importer, so start it from a blank deck or from slides your agent writes as code.",
   grid: {
     apps: ["Microsoft PowerPoint", "DeckCraft", "Open Slide"],
     rows: [
+      {
+        id: "slide-layouts",
+        name: "Slide layouts",
+        values: ["verified", "verified", "partial"],
+        note: "Open Slide has themes instead of layouts with placeholders. Your agent builds each page.",
+        sources: [
+          "https://support.microsoft.com/en-us/powerpoint/training/apply-a-slide-layout",
+          "https://github.com/storytold/deckcraft#readme",
+          "https://open-slide.dev/docs",
+        ],
+      },
+      {
+        id: "pictures-and-charts",
+        name: "Add pictures and charts",
+        values: ["verified", "partial", "partial"],
+        note: "In PowerPoint for Mac, we put a picture and a chart on a slide, and the chart changed when we changed its numbers. DeckCraft inserts pictures and charts, but editing a chart’s data is only partly done. Open Slide’s terminal version inserts pictures, and its charts are written as code. Inserting pictures is turned off in the Agent-Native version.",
+        sources: [
+          "#scoring",
+          "https://github.com/storytold/deckcraft/blob/v0.20.0/docs/parity-checklist.md?plain=1#L184",
+          "https://github.com/BuilderIO/agent-native/blob/b9c412b8fc27a7732cca5314ac5f607281feb174/mods/openslide/001-local.patch#L1354-L1370",
+        ],
+        tested: [0],
+      },
       {
         id: "editable-pptx-files",
         name: "Edit PowerPoint files",
@@ -17,39 +42,6 @@ export const powerpoint: GuideData = {
           "https://github.com/open-slide/open-slide/blob/f6fbfe2424429b030f761a2e2cea269550c639cf/packages/core/src/vite/open-slide-plugin.ts#L29-L38",
         ],
         tested: [0, 1],
-      },
-      {
-        id: "live-editing",
-        name: "Work on a deck together, live",
-        values: ["unknown", "missing", "missing"],
-        note: "With DeckCraft and Open Slide, take turns with the file.",
-        sources: [
-          "",
-          "https://github.com/storytold/deckcraft/issues/919",
-          "https://github.com/open-slide/open-slide#readme",
-        ],
-      },
-      {
-        id: "macro-decks",
-        name: "Open decks with macros",
-        values: ["unknown", "missing", "missing"],
-        note: "DeckCraft doesn’t support PPTM files. If you have a PPTX copy without macros, use that instead.",
-        sources: [
-          "",
-          "https://github.com/storytold/deckcraft/issues/523",
-          "https://github.com/open-slide/open-slide#readme",
-        ],
-      },
-      {
-        id: "slide-layouts",
-        name: "Slide layouts",
-        values: ["verified", "verified", "partial"],
-        note: "Open Slide has themes instead of layouts with placeholders. Your agent builds each page.",
-        sources: [
-          "https://support.microsoft.com/en-us/powerpoint/training/apply-a-slide-layout",
-          "https://github.com/storytold/deckcraft#readme",
-          "https://open-slide.dev/docs",
-        ],
       },
       {
         id: "presenter-view",
@@ -75,30 +67,6 @@ export const powerpoint: GuideData = {
         tested: [1],
       },
       {
-        id: "hidden-slides",
-        name: "Skip or hide slides",
-        values: ["verified", "verified", "mod"],
-        note: "Open Slide can’t do this itself. The Skip slides mod adds it, but only in the version of Open Slide from the Agent-Native Store. That’s why it counts as half in the features grade.",
-        sources: [
-          "https://learn.microsoft.com/en-us/office365/servicedescriptions/office-online-service-description/powerpoint-online#create-and-manage-slides",
-          "https://github.com/storytold/deckcraft/blob/99f845c691382f9d6e38d224cd19b617ac49096d/docs/parity-checklist.md?plain=1#L85",
-          "https://github.com/open-slide/open-slide/issues/716",
-        ],
-        mod: "Skip slides",
-      },
-      {
-        id: "print-handouts",
-        name: "Print handouts",
-        values: ["unknown", "partial", "mod"],
-        note: "DeckCraft prints through a PDF. Choose handouts, then pick your printer in the PDF viewer that opens. Open Slide can’t do this itself. The Print handouts mod adds a page with room for notes, but only in the version from the Agent-Native Store. That’s why Open Slide counts as half in the features grade.",
-        sources: [
-          "",
-          "https://github.com/storytold/deckcraft/issues/607",
-          "https://www.agent-native.com/apps/store/openslide/",
-        ],
-        mod: "Print handouts",
-      },
-      {
         id: "slide-comments",
         name: "Comments",
         values: ["verified", "verified", "verified"],
@@ -108,6 +76,18 @@ export const powerpoint: GuideData = {
           "https://github.com/storytold/deckcraft#readme",
           "https://github.com/open-slide/open-slide#readme",
         ],
+      },
+      {
+        id: "hidden-slides",
+        name: "Skip or hide slides",
+        values: ["verified", "verified", "mod"],
+        note: "Open Slide can’t do this itself. The Skip slides mod adds it, but only in the Agent-Native version of Open Slide. That’s why it counts as half in the features grade.",
+        sources: [
+          "https://learn.microsoft.com/en-us/office365/servicedescriptions/office-online-service-description/powerpoint-online#create-and-manage-slides",
+          "https://github.com/storytold/deckcraft/blob/99f845c691382f9d6e38d224cd19b617ac49096d/docs/parity-checklist.md?plain=1#L85",
+          "https://github.com/open-slide/open-slide/issues/716",
+        ],
+        mod: "Skip slides",
       },
       {
         id: "slide-transitions",
@@ -121,16 +101,52 @@ export const powerpoint: GuideData = {
         ],
       },
       {
+        id: "print-handouts",
+        name: "Print handouts",
+        values: ["verified", "partial", "mod"],
+        note: "DeckCraft prints through a PDF. Choose handouts, then pick your printer in the PDF viewer that opens. Open Slide can’t do this itself. The Print handouts mod adds a page with room for notes, but only in the Agent-Native version. That’s why Open Slide counts as half in the features grade. In PowerPoint for Mac, File > Print offers handouts with 2, 3, 4, 6 or 9 slides per page. We saved a three-per-page handout as a PDF, with lines for notes beside each slide. We printed nothing on paper, and the other layouts were only seen in the menu.",
+        sources: [
+          "",
+          "https://github.com/storytold/deckcraft/issues/607",
+          "https://www.agent-native.com/apps/store/openslide/",
+        ],
+        tested: [0],
+        mod: "Print handouts",
+      },
+      {
+        id: "live-editing",
+        name: "Work on a deck together, live",
+        values: ["unknown", "missing", "missing"],
+        note: "With DeckCraft and Open Slide, take turns with the file.",
+        sources: [
+          "",
+          "https://github.com/storytold/deckcraft/issues/919",
+          "https://github.com/open-slide/open-slide#readme",
+        ],
+      },
+      {
         id: "font-replacement",
         name: "Change a font across the deck",
-        values: ["unknown", "verified", "verified"],
-        note: "DeckCraft changes only the font you name, so repeat it for each one. Open Slide does it in the Design panel.",
+        values: ["verified", "verified", "verified"],
+        note: "DeckCraft changes only the font you name, so repeat it for each one. Open Slide does it in the Design panel. In PowerPoint for Mac, Replace Fonts changed one font to another throughout our six-slide test deck in one step. The deck had no notes, charts or grouped shapes.",
         sources: [
           "",
           "https://github.com/storytold/deckcraft#readme",
           "https://github.com/open-slide/open-slide#readme",
         ],
-        tested: [1],
+        tested: [0, 1],
+      },
+      {
+        id: "macro-decks",
+        name: "Open decks with macros",
+        values: ["verified", "missing", "missing"],
+        note: "DeckCraft doesn’t support PPTM files. If you have a PPTX copy without macros, use that instead. In PowerPoint for Mac, a macro we wrote ourselves ran after the usual warning and was still there after saving. We didn’t try macros made on Windows.",
+        sources: [
+          "",
+          "https://github.com/storytold/deckcraft/issues/523",
+          "https://github.com/open-slide/open-slide#readme",
+        ],
+        tested: [0],
       },
     ],
   },
@@ -144,6 +160,11 @@ export const powerpoint: GuideData = {
           text: "I am a fan of Microsoft's Powerpoint because I can use it quickly draw any kind of business or technical diagram I want.",
           source: "Hacker News, 2022",
           href: "https://news.ycombinator.com/item?id=31672767",
+        },
+        {
+          text: "I’ve worked in academia for years (in computer vision labs) and I can confidently say that PowerPoint is the best tool to prepare research presentations.",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=47716965",
         },
       ],
     },
@@ -172,7 +193,7 @@ export const powerpoint: GuideData = {
     {
       name: "Open Slide",
       love: "Developers praise **Open Slide’s PDF export** and the idea behind it. The praise we quote comes from its public issue list.",
-      miss: "People report **animations lost on the way to PowerPoint**, and tables that are hard to edit there. These reports come from Open Slide’s public issue list, where people go when something breaks.",
+      miss: "Two people report **animations lost on the way to PowerPoint**, and another says tables are hard to edit there. These reports come from Open Slide’s public issue list, where people go when something breaks.",
       quotes: [
         {
           text: "Hello, thanks for this great slide framework.",
@@ -213,7 +234,7 @@ export const powerpoint: GuideData = {
     ],
     [
       "Can Open Slide make a PowerPoint file for my team?",
-      "**Yes.** Open Slide’s release notes describe editable PowerPoint exports. Users report losing animations and playable videos.",
+      "**Yes.** Open Slide’s release notes describe editable PowerPoint exports. Two users report losing animations, and another says tables are hard to edit.",
       "Open Slide’s release notes",
       "https://github.com/open-slide/open-slide/blob/main/packages/core/CHANGELOG.md",
     ],
@@ -231,7 +252,7 @@ export const powerpoint: GuideData = {
     ],
   ],
   takeaway:
-    "**Stay with PowerPoint** if you depend on video. If you only present now and then, try the free web version before paying.\n\n**Choose DeckCraft** if you want to stop paying and keep your existing decks. It suits people who write their own slides and present from their own computer. Keep the originals while you get used to it.\n\n**Choose Open Slide** if you start most decks from scratch, already use an AI coding agent and care more about design than about PowerPoint files.",
+    "**Stay with PowerPoint** if you depend on video. If you only present now and then, try the free web version before paying.\n\n**Choose DeckCraft** if you want to stop paying and keep your existing decks. Check each deck before you present, because 7 of 19 didn’t come through right in our test. It suits people who write their own slides and present from their own computer. Keep the originals while you get used to it.\n\n**Choose Open Slide** if you start most decks from scratch, already use an AI coding agent and care more about design than about PowerPoint files.",
   method:
-    "We removed PowerPoint’s Features grade because we couldn’t confirm four features, including opening decks with macros and printing handouts.\n\nWe found no way to import PowerPoint files into Open Slide, so we gave it zero for Compatibility and a D overall.\n\nWe couldn’t verify a full year of dated releases for PowerPoint, so we removed its Development grade.\n\nThe Store installs DeckCraft’s web edition. For its file grade, we couldn’t find enough real PowerPoint files that we’re allowed to use.\n\nIn an earlier, separate check, we saved 26 PowerPoint decks with DeckCraft 0.20.0’s command-line tool and compared their contents before and after. It didn’t test the web edition, so it doesn’t count toward the grade. The decks came from NASA and public GitHub projects, including lectures, conference talks and Chinese-language slides. Words matched in 25, notes in all 26, and all 1,108 animations were still there, though in five decks some had changed inside. Three decks saved again from DeckCraft’s window matched the tool’s files exactly. We then opened all 26 in PowerPoint for Mac and looked closely at a few slides in one deck. In 24 we also changed a word, saved and opened the deck again. That worked in 23. In a Chinese-language deck, PowerPoint removed content it couldn’t read. These totals leave out four decks we also ran: three contain people’s contact details, and one has unclear reuse rights. We found no PowerPoint importer in Open Slide’s 2.6.0 source code. We tried one file in the Store edition using Chrome. We haven’t judged slides an AI agent writes.\n\nWe count reports from Hacker News. We also quote GitHub issues to illustrate problems, but they don’t count toward a grade. Prices were checked on each maker’s site. Performance is ungraded because the demanding jobs haven’t been timed.",
+    "PowerPoint sets the standard for its own files, so we didn't measure its A for compatibility.\n\nOn December 23, 2026, we tried macros, changing a font and printing handouts in PowerPoint for Mac 16.118. On December 24, we added a picture and a chart there. We couldn’t confirm editing a deck together live. It counts as zero, and either answer leaves its Features letter the same.\n\nWe found no way to import PowerPoint files into Open Slide, so we gave it zero for Compatibility and a D overall.\n\nWe couldn’t verify a full year of dated releases for PowerPoint, so we removed its Development grade.\n\nAgent-Native installs DeckCraft’s web edition, version 0.20.0. We tested it in Chrome with 19 published PowerPoint files: 12 passed. A file passed only if it looked right in DeckCraft, PowerPoint opened DeckCraft’s saved copy with our edit in place, and that copy looked right in PowerPoint. By step, 12 of 19 looked right in DeckCraft, all 19 opened in PowerPoint with the edit in place, and 18 of the 19 copies looked right in PowerPoint. Every failing deck failed the first step. The most common faults were text that wrapped onto extra lines and overlapped something else, and symbols that showed as empty boxes. A different font alone didn’t count as a fault. The web edition replaced some fonts even when they were installed, such as Arial, and its Rescan Installed Fonts button loaded nothing in our test. We didn’t prove that fonts caused any fail. Two AI models each judged pictures of five slides in each deck, not every slide. Where they disagreed, a third model decided. Two of the seven failing decks each failed only because of one picture that was decided 2 to 1. We’d planned 20 decks, but too few passed our checks for picture rights and private details. So this is a count, not a grade. When we joined the two sets, the results of 8 earlier decks were already known, and four of them had used an older edit list. One deck ran on a second Mac.\n\nIn an earlier, separate check, we saved 26 PowerPoint decks with DeckCraft 0.20.0’s command-line tool and compared their contents before and after. It didn’t test the web edition, so it doesn’t count toward the grade. The decks came from NASA and public GitHub projects, including lectures, conference talks and Chinese-language slides. Words matched in 25, notes in all 26, and all 1,108 animations were still there, though in five decks some had changed inside. Three decks saved again from DeckCraft’s window matched the tool’s files exactly. We then opened all 26 in PowerPoint for Mac and looked closely at a few slides in one deck. In 24 we also changed a word, saved and opened the deck again. That worked in 23. In a Chinese-language deck, PowerPoint removed content it couldn’t read. These totals leave out four other decks we also ran, because we can’t share those files. We found no PowerPoint importer in Open Slide’s 2.6.0 source code. We tried one file in the Agent-Native version using Chrome. We haven’t judged slides an AI agent writes.\n\nEach app’s user feedback sources are listed with its reports. We also quote GitHub issues to illustrate problems, but they don’t count toward a grade. Prices were checked on each maker’s site.",
 };

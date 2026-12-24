@@ -63,7 +63,7 @@ Chat ではホームパスの設定によって、`rootAuth: true` が React Rou
 | -------------------------- | ---------------------- | -------------------------------------------------------------------------------------------- |
 | `_index.tsx`               | `/`                    | インデックス ルート                                                                          |
 | `dashboard.tsx`            | `/dashboard`           | 単純なページ                                                                                 |
-| `extensions.$id.tsx`       | `/extensions/:id`      | `extensions.tsx` の `<Outlet/>` 内にネストされます。`$` は動的パラメータです                 |
+| `reports.$id.tsx`          | `/reports/:id`         | `reports.tsx` の `<Outlet/>` 内にネストされます。`$` は動的パラメータです                    |
 | `dashboard_.$ticketId.tsx` | `/dashboard/:ticketId` | 末尾の `_` によって `dashboard.tsx` へのネストがスキップされるため、これは独立したページです |
 | `_app.tsx`                 | (URL セグメントなし)   | パスレス レイアウト。`_` を接頭辞にします                                                    |
 | `inbox/route.tsx`          | `/inbox`               | フォルダ形式。`route.tsx` がインデックスです                                                 |

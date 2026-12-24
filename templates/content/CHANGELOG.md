@@ -3,11 +3,39 @@
 All notable user-facing changes to Agent-Native Content are documented here. Open it any
 time from the command menu (Cmd+K → "What's new").
 
+## 2026-12-24
+
+### Fixed
+
+- Opening a page no longer saves it when another tab or person is still editing it.
+
+## 2026-12-23
+
+### Fixed
+
+- A word you delete while another tab is still saving it no longer comes back.
+- When another tab's edit arrives while your page is saving, a save that has to be sent again no longer shows a false "could not be saved" message.
+- An agent's edit no longer fails when someone's typing in another paragraph saves at the same moment.
+- Editing a page while an agent writes to it no longer drops the agent's text or shows a false save error.
+- Viewing an uneditable suggestion no longer saves unrelated page edits.
+
+## 2026-12-22
+
+### Fixed
+
+- Document-only Generate prompts now reach the agent with their attached files.
+
 ## 2026-12-19
 
 ### Fixed
 
 - PDF exports wait for page images to load before opening the print dialog.
+
+## 2026-12-18
+
+### Fixed
+
+- Opening a page with a stale collection selection now gives a not-found response instead of an internal server error.
 
 ## 2026-12-15
 
@@ -59,6 +87,7 @@ time from the command menu (Cmd+K → "What's new").
 
 ### Fixed
 
+- Creating a property from a Builder source now preserves concurrent source changes.
 - The Google sign-in button now shows a loading spinner while sign-in is starting.
 - The page editor no longer crashes on document-level pointer movement.
 
@@ -1290,34 +1319,5 @@ time from the command menu (Cmd+K → "What's new").
 ### Fixed
 
 - Database exports now include their pages instead of downloading an empty collection.
-
-## 2026-08-05
-
-### Improved
-
-- Add column now opens Sources for connections and returns with new fields grouped by source.
-
-## 2026-08-03
-
-### Improved
-
-- Choose Text or a heading from one compact formatting control.
-
-## 2026-08-02
-
-### Fixed
-
-- Pages opened from a database now keep that database’s fields and loading state, even when the page also belongs to a Builder-connected database.
-
-## 2026-08-01
-
-### Added
-
-- Content can reorganize every row in an existing database as one verified, reversible operation.
-- Get an email when someone comments on, replies in, or mentions you on your document, with a new toggle in Settings
-
-### Improved
-
-- Large Builder databases now show rows immediately and finish syncing much faster.
 
 For the full list of updates, see the [changelog folder](./changelog/).

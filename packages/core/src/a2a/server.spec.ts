@@ -715,7 +715,7 @@ describe("mountA2A auth", () => {
       ownerEmail: "owner@example.com",
       orgId: "org-1",
       tool: "send-email",
-      input: { to: "recipient@example.com" },
+      input: { draftId: "draft-123e4567-e89b-12d3-a456-426614174000" },
       status: "pending",
       result: null,
       expiresAt: Date.now() + 10_000,
@@ -729,6 +729,7 @@ describe("mountA2A auth", () => {
     });
 
     expect(response).toContain("Approve and run");
+    expect(response).toContain("draft-123e4567-e89b-12d3-a456-426614174000");
     expect(setResponseHeaderMock).toHaveBeenCalledWith(
       expect.anything(),
       "x-frame-options",
@@ -743,6 +744,129 @@ describe("mountA2A auth", () => {
       "approval-1",
       "owner@example.com",
       "org-1",
+    );
+  });
+
+  it("shows the action's notice on a pending approval and says when it can't", async () => {
+    const owner = { email: "owner@example.com", orgId: "org-1" };
+    getBrowserCookieSessionMock.mockResolvedValue(owner);
+    const approval = {
+      id: "approval-1",
+      taskId: "task-1",
+      ownerEmail: owner.email,
+      orgId: null,
+      tool: "delete-email",
+      input: { id: "message-1" },
+      status: "pending",
+      result: null,
+      expiresAt: Date.now() + 10_000,
+      createdAt: Date.now(),
+    };
+    const approvalNotice = vi.fn(
+      async () => "Deletes this email:\n“<b>Lunch</b>”",
+    );
+    const handler = await mountedA2AApprovalHandler({
+      ...config,
+      approvalNotice,
+    });
+    const open = (record: Record<string, unknown>) => {
+      getApprovalMock.mockResolvedValue({ ...approval, ...record });
+      return handler({
+        method: "GET",
+        path: "/approval-1",
+        headers: { cookie: "an_session=test-browser-session" },
+        context: {},
+      });
+    };
+
+    expect(await open({})).toContain(
+      "<div>Deletes this email:</div><div>“&lt;b&gt;Lunch&lt;/b&gt;”</div>",
+    );
+    // A personal task's notice reads in its own scope, not the open workspace.
+    expect(runWithRequestContextMock).toHaveBeenLastCalledWith(
+      { userEmail: owner.email, orgScope: "personal" },
+      expect.any(Function),
+    );
+
+    await open({ status: "completed", result: "Done" });
+    expect(approvalNotice).toHaveBeenCalledTimes(1);
+
+    approvalNotice.mockRejectedValue(new Error("Lunch"));
+    const unread = await open({});
+    expect(unread).toContain(
+      "Details about this action couldn&#39;t be loaded, so it can&#39;t be approved right now.",
+    );
+    expect(unread).toContain('<button id="approve" disabled>');
+    expect(unread).not.toContain("Lunch");
+  });
+
+  it("runs an approval only while its notice is the one the owner read", async () => {
+    getBrowserCookieSessionMock.mockResolvedValue({
+      email: "owner@example.com",
+      orgId: "org-1",
+    });
+    const approval = {
+      id: "approval-1",
+      taskId: "task-1",
+      ownerEmail: "owner@example.com",
+      orgId: "org-1",
+      tool: "send-draft",
+      input: { id: "draft-1" },
+      approvalKey: "server-private-key",
+      callId: "call-1",
+      status: "pending" as const,
+      result: null,
+      expiresAt: Date.now() + 10_000,
+      createdAt: Date.now(),
+    };
+    getApprovalMock.mockResolvedValue(approval);
+    claimApprovalMock.mockResolvedValue({ ...approval, status: "processing" });
+    const executeApproval = vi.fn(async () => ({
+      status: "completed" as const,
+      output: "Sent",
+    }));
+    let recipient: string | undefined = "bob@example.com";
+    const handler = await mountedA2AApprovalHandler({
+      ...config,
+      executeApproval,
+      approvalNotice: async () => {
+        if (!recipient) throw new Error("unreadable");
+        return `To: ${recipient}`;
+      },
+    });
+    const request = {
+      path: "/approval-1",
+      context: {},
+      headers: {
+        cookie: "an_session=test-browser-session",
+        "sec-fetch-site": "same-origin",
+      },
+    };
+    const page: string = await handler({ ...request, method: "GET" });
+    const noticeId = /noticeId="([0-9a-f]{64})"/.exec(page)?.[1];
+    const approve = { ...request, method: "POST", body: { noticeId } };
+
+    recipient = "other@example.com";
+    const refused = { ...approve };
+    await expect(handler(refused)).resolves.toMatchObject({ reload: true });
+    expect(refused).toMatchObject({ _status: 409 });
+
+    // Unreadable details don't use the approval up; it works after a reload.
+    recipient = undefined;
+    const unread = { ...approve, body: { noticeId: "" } };
+    await expect(handler(unread)).resolves.toMatchObject({ reload: true });
+    expect(unread).toMatchObject({ _status: 409 });
+    expect(claimApprovalMock).not.toHaveBeenCalled();
+
+    recipient = "bob@example.com";
+    await expect(handler({ ...approve })).resolves.toMatchObject({
+      status: "completed",
+    });
+    expect(executeApproval).toHaveBeenCalledOnce();
+    // The action can check what it is about to use against the same notice.
+    expect(runWithRequestContextMock).toHaveBeenLastCalledWith(
+      expect.objectContaining({ approvedNoticeId: noticeId }),
+      expect.any(Function),
     );
   });
 

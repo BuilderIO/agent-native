@@ -9,8 +9,7 @@ export const gmail: OriginalGuide = {
     {
       src: "/store-preview/guides/gmail-alternatives/gmail-compose-by-google.webp",
       alt: "Google’s illustration of the Gmail compose window with a message being written",
-      caption:
-        "Writing a message in Gmail. This is Google’s own illustration, not a screenshot.",
+      caption: "Writing a message in Gmail.",
       source: "https://workspace.google.com/products/gmail/",
     },
   ],
@@ -23,11 +22,6 @@ export const gmail: OriginalGuide = {
       "for encrypted mail at a new address",
     ],
     ["Fastmail", "https://www.fastmail.com/", "for paid mail without ads"],
-    [
-      "Thunderbird",
-      "https://www.thunderbird.net/",
-      "for several accounts together in a desktop app",
-    ],
   ],
   guideLink: "See free Gmail alternatives",
   studies: [],

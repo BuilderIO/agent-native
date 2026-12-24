@@ -1,21 +1,21 @@
 ---
-title: "Agent-Native 代码 UI"
-description: "使用共享的 UI 包、桌面主机桥和 CLI 运行存储构建和自定义 Agent-Native 代码表面。"
+title: "Agent-Native Code UI"
+description: "使用共享的 UI 包、桌面主机桥和 CLI 运行存储构建和自定义 Agent-Native Code 表面。"
 ---
 
-# Agent-Native 代码 UI
+# Agent-Native Code UI
 
 > **这是谁的：** 构建或自定义编码工作空间的主机作者
 > 共享代码 UI 包上的表面（CLI、桌面或浏览器模板）。
 
 ## 我需要哪个编码文档？ {#which-doc}
 
-| 你想要……                                               | 使用                                   |
-| ------------------------------------------------------ | -------------------------------------- |
-| 渲染 Claude-Code/Codex-style **编码工作区 UI**         | **Agent-Native 代码 UI**（本页）       |
-| 使用自己的循环+工具**作为代理**运行Claude代码/Codex/Pi | [Harness Agents](/docs/harness-agents) |
-| 交换运行代理 **`run-code` 工具**的后端                 | [Adapters](/docs/sandbox-adapters)     |
-| 封装一个CLI工具（`gh`、`ffmpeg`）供代理调用            | [Adapters](/docs/sandbox-adapters)     |
+| 你想要……                                                 | 使用                                   |
+| -------------------------------------------------------- | -------------------------------------- |
+| 渲染 Claude-Code/Codex-style **编码工作区 UI**           | **Agent-Native Code UI**（本页）       |
+| 使用自己的循环+工具**作为代理**运行 Claude Code/Codex/Pi | [Harness Agents](/docs/harness-agents) |
+| 交换运行代理 **`run-code` 工具**的后端                   | [Adapters](/docs/sandbox-adapters)     |
+| 封装一个CLI工具（`gh`、`ffmpeg`）供代理调用              | [Adapters](/docs/sandbox-adapters)     |
 
 Agent-Native Code 是 Agent-Native 编码界面：本地 Claude Code/Codex 风格的工作区，用于编码会话、斜线命令、迁移、审计、转录、运行控制和后续操作。一个简单的 `npx @agent-native/core@latest` 命令可以打开这个工作区； `npx @agent-native/core@latest code` 是相同体验的显式子命令。
 
@@ -118,7 +118,7 @@ export function CodeSurface() {
 }
 ```
 
-主机可以在同一列表中混合运行源。本地 Agent-Native 代码会话
+主机可以在同一列表中混合运行源。本地 Agent-Native Code 会话
 可以出现在代理团队或其他后台运行的适配器旁边，只要每个适配器的长度相同
 条目标准化为`CodeAgentRun`。当主机提供`sourceLabel`时，
 `source`或`kind`，集线器呈现一个小的源标签，例如“本地代码”
@@ -141,7 +141,7 @@ export function CodeSurface() {
 
 ## Codex CLI 授权 {#codex-cli-auth}
 
-Agent-Native 代码可以使用本地 Codex CLI 登录名，而不是 OpenAI API 密钥。
+Agent-Native Code 可以使用本地 Codex CLI 登录名，而不是 OpenAI API 密钥。
 在 `PATH` 上安装 Codex CLI，登录一次，然后重新启动 Desktop 或
 代码 UI（如果已打开）：
 
@@ -186,7 +186,7 @@ CLI 使用的文件支持的运行存储和执行器。
 
 ## CLI 运行控件
 
-顶级 CLI 的行为类似于 Claude 代码或 Codex：
+顶级 CLI 的行为类似于 Claude Code 或 Codex：
 
 ```bash
 npx @agent-native/core@latest
@@ -234,7 +234,7 @@ npx @agent-native/core@latest code ui
 | **计划模式** | `--plan` | 检查、计划和解释，无需编写文件或运行突变。                                |
 | **自动模式** | `--auto` | 仅针对真正具有破坏性的文件、git、发布或数据操作编辑文件、运行检查和暂停。 |
 
-自动模式是本地 Agent-Native 代码会话的默认模式。使用计划模式用于
+自动模式是本地 Agent-Native Code 会话的默认模式。使用计划模式用于
 评估、架构、审核或您之前需要提案的任何任务
 编辑。
 
@@ -270,7 +270,7 @@ npx @agent-native/core@latest code ui
 
 ## 运行商店
 
-本地 Agent-Native 代码运行存储在：
+本地 Agent-Native Code 运行存储在：
 
 ```text
 ~/.agent-native/code-agents
@@ -304,7 +304,7 @@ AGENT_NATIVE_CODE_AGENTS_HOME=./data/code-agents pnpm dev
 
 ## 共享作曲家
 
-Agent-Native 代码使用相同的 `AgentComposerFrame` + `PromptComposer` /
+Agent-Native Code 使用相同的 `AgentComposerFrame` + `PromptComposer` /
 从 `@agent-native/toolkit/app/chat/composer` 导出的 `TiptapComposer` 堆栈作为
 框架代理侧边栏。不要分叉单独的
 文本区域、编码工具选择器、上传选择器、语音按钮、模型选择器或 Enter-to-submit
@@ -318,7 +318,7 @@ Brain 的 Ask 路线使用 `AgentChatSurface`，该路线已得到支持
 
 ## 共享编码工具
 
-侧边栏开发代理和Agent-Native代码都使用相同的最小值
+侧边栏开发代理和 Agent-Native Code 都使用相同的最小值
 编码工具配置文件：`bash`、`read`、`edit` 和 `write`。默认为`bash`
 用于列出/搜索文件、运行测试以及调用项目 CLIs； `read`
 显示行编号的文件切片； `edit` 应用精确的文本替换；和
@@ -345,7 +345,7 @@ Brain 的 Ask 路线使用 `AgentChatSurface`，该路线已得到支持
 
 ## 斜线命令
 
-Agent-Native 代码将迁移视为一种功能，而不是单独的应用程序类别。 `/migrate` 可以是内置目标、项目命令或同一主机合约之上的自定义指令包。
+Agent-Native Code 将迁移视为一种功能，而不是单独的应用程序类别。 `/migrate` 可以是内置目标、项目命令或同一主机合约之上的自定义指令包。
 
 ### 使用`/migrate`迁移到Agent-Native {#migrate}
 
@@ -374,7 +374,7 @@ npx @agent-native/core@latest migrate ./my-next-app --out ../migrated-app   # sh
 .agents/skills/*/SKILL.md
 ```
 
-当主机实现`listCodePacks`时，共享的UI在导轨中显示项目命令和skills。命令行插入 `/<command>`，技能行插入重点“使用 `<skill>` 技能...”提示，以便导轨保持可操作性。内置斜线目标 `/migrate` 和 `/audit` 保留为全局 Agent-Native 代码控件保留，运行控制名称（例如 `status` 和 `resume`）也是如此 — 这些是不带斜线调用的子命令（`npx @agent-native/core@latest code status`、`npx @agent-native/core@latest code resume`），而不是斜线目标。
+当主机实现`listCodePacks`时，共享的UI在导轨中显示项目命令和skills。命令行插入 `/<command>`，技能行插入重点“使用 `<skill>` 技能...”提示，以便导轨保持可操作性。内置斜线目标 `/migrate` 和 `/audit` 保留为全局 Agent-Native Code 控件保留，运行控制名称（例如 `status` 和 `resume`）也是如此 — 这些是不带斜线调用的子命令（`npx @agent-native/core@latest code status`、`npx @agent-native/core@latest code resume`），而不是斜线目标。
 
 不要为新的代码主机创建单独的斜杠命令注册表。项目
 命令和skills是从`.agents/commands/*.md`发现的
@@ -394,31 +394,29 @@ Agent-Native 的其余部分：
 - 当 UI 将工作委派给 a 时使用 `agent-teams` / `spawnTask()`
   来自普通应用聊天的后台子代理。
 
-不要仅仅因为新表面需要一个并行的后台代理运行程序
-不同的布局。在共享顶部构建主机适配器或 UI 插槽
-改为运行管理器基础。
+不要仅仅因为新界面需要不同的布局，就另外添加一个并行的后台代理运行程序。
+请改为在共享的 run-manager 基础之上构建宿主适配器或 UI 插槽。
 
 ## 后续行动
 
 主动运行的后续支持两种交付模式：
 
-- 按 Enter 或单击发送会记录立即转向提示
-  活跃跑步者在下一个安全继续点申请。
-- 在 macOS 上按 Cmd+Enter 或在其他地方按 Ctrl+Enter 会将提示排队运行
-  当前回合结束后。
+- 按 Enter 或单击发送，会记录一条立即生效的引导提示，
+  活动的运行程序会在下一个安全的继续点应用它。
+- 在 macOS 上按 Cmd+Enter，或在其他系统上按 Ctrl+Enter，会将提示加入队列，
+  在当前回合结束后运行。
 
 非活动运行保持兼容行为：追加后续操作并立即恢复运行。
 
-这为代码提供了与代理团队相同的面向用户的双向消息传递形式：
-用户可以继续与活动工作对话，但执行仅消耗该内容
-在安全继续点的消息。如果跑步者无法立即转向，
-必须将后续工作保留为排队工作，而不是丢弃或抢占它。
+这让 Code 拥有与 Agent Teams 相同的双向消息形式：
+用户可以继续与正在进行的工作对话，但执行过程只会在安全的继续点
+读取该消息。如果运行程序无法立即接受引导，就必须把后续消息保存为
+排队的工作，而不是丢弃它或与当前工作争抢执行。
 
-## 远程调度
+## 远程 Dispatch
 
-桌面可以将本地代码代理运行程序公开给已部署的调度中继，因此
-电话或 Telegram 聊天可以启动、监控和继续会话，而
-计算机已唤醒。
+桌面应用可以将本地的 Code Agent 运行程序开放给已部署的 Dispatch 中继，这样
+只要计算机处于唤醒状态，就可以通过手机或 Telegram 聊天启动、监控和继续会话。
 
 连接仅从桌面出站：
 

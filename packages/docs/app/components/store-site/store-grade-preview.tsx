@@ -2,10 +2,8 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 import { comparedFiles } from "./guides/formats";
 import {
-  countReasons,
+  fewReports,
   feedbackSummary,
-  type FeedbackCount,
-  type FeedbackGap,
   type Reports,
 } from "./store-community-data";
 import {
@@ -33,7 +31,6 @@ import {
   notCountedText,
   gradeText,
   type GradeValue,
-  overallValue,
   pendingText,
   type RankingRows,
 } from "./store-scoring";
@@ -45,7 +42,9 @@ const copy = {
   noReleases: "We haven’t found a public release history for {{app}}.",
   tooFewMonths: "We couldn’t check every month of {{app}}’s release history.",
   noVersions: "We found no dated release notes for {{app}}.",
-  noMonth: "{{app}} has fewer than six full months of releases to check.",
+  noMonth: "{{app}} has no full month of releases to check yet.",
+  fewUpdates:
+    "{{app}} is new, and we haven’t confirmed two updates at least two weeks apart.",
   changes:
     "Changes to its public code each month, {{period}}, automated ones included. ",
   scale: "All line charts use the same scale. ",
@@ -63,14 +62,14 @@ const copy = {
   noTimes: "{{app}} has no speed grade.",
   times: "How long each task took",
   faster: "Lower is faster.",
-  fewReports: "We’re still collecting reports. We grade once we have 40.",
-  held: "We’re still checking how we sorted these reports, so there’s no grade yet.",
+  fewReports: fewReports,
   oneSource: "The reports we counted come from {{source}}.",
   reports: "What people say about {{app}}",
   overall: "How {{app}}’s overall grade adds up",
   weight: "{{n}}% of the grade",
-  soFar: "How {{app}}’s score adds up so far",
+  soFar: "How {{app}}’s score adds up for now",
   weightSoFar: "{{n}}% of the score",
+  early: "Not counted yet",
   gone: "{{app}} is no longer available, so it has no overall score.",
   method: "How we grade",
 };
@@ -311,6 +310,7 @@ function DevelopmentPanel({
 }) {
   const item = development(product.name) ?? development(product.listed);
   if (!item) return <p className={line}>{about(copy.noReleases, product)}</p>;
+  const since = newSince(item);
   const charted = hasChanges(item) ? item : undefined;
   const charts = products
     .flatMap(
@@ -323,6 +323,9 @@ function DevelopmentPanel({
         {product.cells.at(4)?.reason?.sentence ??
           about(releaseLine(item), product)}
       </p>
+      {item.score !== null && since && (
+        <p className={line + " mt-1.5"}>{since}</p>
+      )}
       {charted && (
         <>
           <div className="mt-3">
@@ -366,7 +369,8 @@ function releaseLine(item: ProductDevelopment) {
   if (item.score !== null) return copy.releases + releaseSummary(item);
   if (item.status === "No dated releases") return copy.noVersions;
   if (!item.releases) return copy.noReleases;
-  return item.status === "New" ? copy.noMonth : copy.tooFewMonths;
+  if (item.status !== "New") return copy.tooFewMonths;
+  return item.releases.counted ? copy.fewUpdates : copy.noMonth;
 }
 
 /** Medians for the tasks this app and the original both ran. */
@@ -388,10 +392,18 @@ function PerformancePanel({
   );
   const original = timed.find(({ id }) => !id);
   const other = timed.find((item) => item !== original);
-  const columns = timed.filter(
-    (item) =>
-      item === original || item === (product === original ? other : product),
-  );
+  const group = trials.find((trial) => trial.fullGroup);
+  const columns = group
+    ? group.runs.map(({ app }) => ({
+        name: app,
+        listed: app,
+        icon: app,
+      }))
+    : timed.filter(
+        (item) =>
+          item === original ||
+          item === (product === original ? other : product),
+      );
   const rows = trials.flatMap((trial) => {
     const names = columns.flatMap(
       ({ name, listed }) =>
@@ -412,7 +424,7 @@ function PerformancePanel({
             {columns.map(({ name, icon }) => (
               <th key={name} scope="col" className="ps-3 pb-1.5">
                 <span className="flex justify-end [&_img]:size-5!">{icon}</span>
-                <span className="sr-only">{name}</span>
+                {!group && <span className="sr-only">{name}</span>}
               </th>
             ))}
           </tr>
@@ -445,24 +457,13 @@ function shortTime(ms: number, smallest: number) {
   return ms.toFixed(smallest >= 10 ? 0 : 1) + " ms";
 }
 
-const gapText = {
-  few: copy.fewReports,
-  unsearched: copy.fewReports,
-  checking: copy.held,
-  split: countReasons.split,
-} satisfies Record<FeedbackGap, string>;
-
 function FeedbackPanel({
   product,
   graded,
-  gap = "few",
-  count,
   reports,
 }: {
   product: GradedProduct;
   graded: boolean;
-  gap?: FeedbackGap | undefined;
-  count?: FeedbackCount | undefined;
   reports: Reports | undefined;
 }) {
   const explanation = product.cells
@@ -513,7 +514,7 @@ function FeedbackPanel({
         {graded ? (
           <p className={line}>{copy.share}</p>
         ) : (
-          <p className={line}>{explanation ?? count?.reason ?? gapText[gap]}</p>
+          <p className={line}>{explanation ?? copy.fewReports}</p>
         )}
       </div>
     </>
@@ -537,11 +538,18 @@ function OverallPanel({
   const reason = pending && (
     <p className={line}>{pendingText(pending, product.name)}</p>
   );
-  if (overall === null)
-    return reason ?? <p className={line}>{about(copy.gone, product)}</p>;
+  if (overall === null) {
+    // The same sentence as under the table, so the two can’t disagree.
+    const explanation = product.overallReason?.sentence?.replaceAll("'", "’");
+    return explanation ? (
+      <p className={line}>{explanation}</p>
+    ) : (
+      (reason ?? <p className={line}>{about(copy.gone, product)}</p>)
+    );
+  }
   const counted = grades.filter(({ label }) => weightOf[label] !== undefined);
-  const weights = counted.map(({ label, value }) =>
-    value === null ? 0 : (weightOf[label] ?? 0),
+  const weights = counted.map(({ label, value, early }) =>
+    value === null || early ? 0 : (weightOf[label] ?? 0),
   );
   const sum = weights.reduce((a, b) => a + b, 0);
   return (
@@ -551,17 +559,19 @@ function OverallPanel({
       </p>
       <table className={"my-0 w-full text-sm " + muted}>
         <tbody>
-          {counted.map(({ label, value, standard, reason }, i) => (
+          {counted.map(({ label, value, standard, reason, early }, i) => (
             <tr key={label}>
               <th scope="row" className="py-1 text-start font-normal">
                 {label}
               </th>
               <td className="py-1 text-end">
                 {value !== null &&
-                  (pending ? copy.weightSoFar : copy.weight).replace(
-                    "{{n}}",
-                    String(Math.round((100 * (weights[i] ?? 0)) / sum)),
-                  )}
+                  (early
+                    ? copy.early
+                    : (pending ? copy.weightSoFar : copy.weight).replace(
+                        "{{n}}",
+                        String(Math.round((100 * (weights[i] ?? 0)) / sum)),
+                      ))}
               </td>
               <td className="py-1 ps-3 text-end">
                 {value === null ? (
@@ -615,18 +625,20 @@ export function gradePanels({
             value: cell.value ?? null,
             reason: cell.reason,
             standard: cell.standard,
+            early: cell.early,
             range: cell.range,
             note: cell.value == null ? undefined : cell.note,
             count: cell.count,
             href: cell.href,
+            performanceHref: cell.performanceHref,
           },
         ]
       : [];
   });
   const files = product.cells.at(1);
-  const feedback = product.cells.at(3);
   const row = results?.find(({ id }) => id === product.id);
-  const compatibility = row && guideScore(row).compatibility;
+  const compatibility =
+    files?.fileResult ?? (row && guideScore(row).compatibility);
   const tested = row && comparedFiles[row.slug]?.tested;
   const panels: Record<string, ReactNode> = {
     Features: (
@@ -645,11 +657,13 @@ export function gradePanels({
                   .replace("{{passed}}", String(compatibility.passed))
                   .replace("{{total}}", String(compatibility.total)),
                 tested && copy.tested.replace("{{format}}", tested),
-                compatibility.note,
+                compatibility.detail,
               ]
                 .filter(Boolean)
                 .join(" ")
             : (files?.standard ??
+              compatibility?.note ??
+              files?.note ??
               about(product.id ? copy.noFiles : copy.reference, product))}
       </p>
     ),
@@ -672,13 +686,22 @@ export function gradePanels({
       range: undefined,
       note: undefined,
       count: undefined,
-      soFar: overallValue(product).soFar,
       href: "#scoring",
       go: go.Overall ?? "",
       panel: <OverallPanel product={product} grades={grades} />,
     },
     ...grades.map(
-      ({ label, value, standard, range, note, count, href, reason }) => {
+      ({
+        label,
+        value,
+        standard,
+        range,
+        note,
+        count,
+        href,
+        reason,
+        performanceHref,
+      }) => {
         // Nothing to jump to until the tests are on the page.
         const untested =
           value === null &&
@@ -693,8 +716,7 @@ export function gradePanels({
           note,
           count,
           reason,
-          soFar: undefined,
-          href: "#" + target,
+          href: performanceHref ?? "#" + target,
           go: (target === "scoring" ? copy.method : go[label]) ?? "",
           panel: (
             <>
@@ -702,12 +724,10 @@ export function gradePanels({
                 <FeedbackPanel
                   product={product}
                   graded={value !== null}
-                  gap={feedback?.gap}
-                  count={count}
                   reports={reports}
                 />
               ) : (
-                panels[label]
+                !performanceHref && panels[label]
               )}
               {note && <p className={line + " mt-1.5"}>{note}</p>}
               {(value !== null || count) && apart && (
@@ -741,16 +761,7 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
     <div>
       <div className="flex flex-wrap gap-x-9 gap-y-4">
         {graded.map(
-          ({
-            label,
-            value,
-            standard,
-            range,
-            count,
-            soFar,
-            reason,
-            ...rest
-          }) => (
+          ({ label, value, standard, range, count, reason, ...rest }) => (
             <GradeLink
               key={label}
               name={props.product.name}
@@ -764,14 +775,13 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
               <span className="mt-0.5 flex min-h-7 items-center">
                 {value === null ? (
                   <span className={"text-xs " + muted}>
-                    {gradeText({ value, count, reason })}
+                    {gradeText({ value, reason })}
                   </span>
                 ) : (
                   <Grade
                     value={value}
                     standard={Boolean(standard)}
                     range={range}
-                    soFar={soFar}
                   />
                 )}
               </span>

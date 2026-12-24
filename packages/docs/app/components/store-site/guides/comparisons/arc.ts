@@ -1,24 +1,24 @@
+import { browserTrial } from "../browser-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
+const arcNote =
+  "We timed Chrome, Brave and Zen against each other. Arc wasn’t in this test, so the grades don’t say how they compare with Arc.";
+
 export const arc: GuideData = {
   slug: "arc",
+  trial: {
+    ...browserTrial,
+    gradeNotes: {
+      Zen: arcNote,
+      Brave: arcNote,
+    },
+  },
   gridIntro:
     "Here’s what some Arc users look for in another browser. **Zen covers how Arc worked. Brave runs Chrome extensions and has phone apps.**",
   grid: {
     apps: ["Arc", "Zen", "Brave"],
     rows: [
-      {
-        id: "your-arc-spaces-imported",
-        name: "Your Arc spaces, imported",
-        values: ["unknown", "verified", "missing"],
-        note: "Brave’s code lists what its Mac importer brings over, and Arc spaces aren’t on it. Arc: this was about leaving Arc, so it doesn’t apply.",
-        sources: [
-          "",
-          "https://zen-browser.app/release-notes/",
-          "https://github.com/brave/brave-core/blob/v1.101.67/common/importer/chrome_importer_utils.cc#L227-L266",
-        ],
-      },
       {
         id: "a-space-for-each-project",
         name: "A space for each project",
@@ -34,7 +34,7 @@ export const arc: GuideData = {
         id: "different-sign-ins-side-by-side",
         name: "Different sign-ins side by side",
         values: ["verified", "verified", "partial"],
-        note: "Brave: Containers are still arriving, or use a second profile window.",
+        note: "Brave has containers, but they’re off by default. You can also use a second profile window.",
         sources: [
           "https://resources.arc.net/hc/en-us/articles/44413129117591-Move-from-Arc-to-Dia",
           "https://docs.zen-browser.app/user-manual/workspaces",
@@ -53,48 +53,14 @@ export const arc: GuideData = {
         ],
       },
       {
-        id: "old-tabs-cleared-away",
-        name: "Old tabs cleared away",
-        values: ["verified", "mod", "unknown"],
-        note: "Zen: Archive idle tabs. We couldn’t confirm whether Brave automatically clears idle tabs.",
-        sources: [
-          "https://news.ycombinator.com/item?id=38147071",
-          "https://www.agent-native.com/apps/mods/zen-tab-cleanup/",
-          "",
-        ],
-        mod: "Archive idle tabs",
-      },
-      {
         id: "peek-at-a-link-without-leaving-the-page",
         name: "Peek at a link without leaving the page",
         values: ["verified", "verified", "unknown"],
-        note: "Zen: It’s called Glance. We couldn’t confirm whether Brave can preview a link over the current page.",
+        note: "Zen: It’s called Glance. In Brave, we saw no preview when hovering, in the right-click menu or with Shift-click. We didn’t test Option-click or middle-click.",
         sources: [
           "https://resources.arc.net/hc/en-us/articles/44413577819159-Arc-Sunset-Frequently-Asked-Questions",
           "https://docs.zen-browser.app/user-manual/glance",
           "",
-        ],
-      },
-      {
-        id: "links-that-open-in-the-right-space",
-        name: "Links that open in the right space",
-        values: ["verified", "verified", "unknown"],
-        sources: [
-          "https://resources.arc.net/hc/en-us/articles/44413577819159-Arc-Sunset-Frequently-Asked-Questions",
-          "https://zen-browser.app/release-notes/",
-          "",
-        ],
-        note: "We couldn’t confirm whether Brave can do this.",
-      },
-      {
-        id: "change-how-a-site-looks",
-        name: "Change how a site looks",
-        values: ["verified", "verified", "partial"],
-        note: "Zen: It’s also called Boosts. Brave: with an extension.",
-        sources: [
-          "https://www.engadget.com/the-arc-internet-browser-lets-you-customize-or-vandalize-any-website-130010555.html",
-          "https://zen-browser.app/release-notes/",
-          "https://brave.com/compare/chrome-vs-brave/",
         ],
       },
       {
@@ -105,6 +71,64 @@ export const arc: GuideData = {
         sources: [
           "https://resources.arc.net/hc/en-us/articles/44413577819159-Arc-Sunset-Frequently-Asked-Questions",
           "https://docs.zen-browser.app/faq",
+          "https://brave.com/compare/chrome-vs-brave/",
+        ],
+      },
+      {
+        id: "old-tabs-cleared-away",
+        name: "Old tabs cleared away",
+        values: ["verified", "mod", "missing"],
+        note: "Zen: Archive idle tabs. We searched Brave’s settings for “archive”, “close” and “inactive” and found no option that closes or archives old tabs by itself. Memory Saver frees a tab’s memory but keeps the tab.",
+        tested: [2],
+        sources: [
+          "https://news.ycombinator.com/item?id=38147071",
+          "https://www.agent-native.com/apps/mods/zen-tab-cleanup/",
+          "",
+        ],
+        mod: "Archive idle tabs",
+      },
+      {
+        id: "pinned-tabs-that-stay-put",
+        name: "Pinned tabs that stay put",
+        values: ["verified", "verified", "partial"],
+        sources: [
+          "https://resources.arc.net/hc/en-us/articles/44413129117591-Move-from-Arc-to-Dia",
+          "https://zen-browser.app/release-notes/",
+          "https://github.com/brave/brave-core/pull/41994",
+        ],
+        note: "Brave: The close shortcut also closes a pinned tab. A change is on the way.",
+      },
+      {
+        id: "links-that-open-in-the-right-space",
+        name: "Links that open in the right space",
+        values: ["verified", "verified", "partial"],
+        sources: [
+          "https://resources.arc.net/hc/en-us/articles/44413577819159-Arc-Sunset-Frequently-Asked-Questions",
+          "https://zen-browser.app/release-notes/",
+          "",
+        ],
+        tested: [2],
+        note: "Brave: only behind an experimental flag that’s off by default. One rule sent our test link to the right container.",
+      },
+      {
+        id: "two-pages-side-by-side",
+        name: "Two pages side by side",
+        values: ["verified", "verified", "verified"],
+        note: "Zen: up to four.",
+        sources: [
+          "https://resources.arc.net/hc/en-us/articles/44413577819159-Arc-Sunset-Frequently-Asked-Questions",
+          "https://docs.zen-browser.app/user-manual/split-view",
+          "https://github.com/brave/brave-browser/blob/master/CHANGELOG_DESKTOP.md",
+        ],
+      },
+      {
+        id: "change-how-a-site-looks",
+        name: "Change how a site looks",
+        values: ["verified", "verified", "partial"],
+        note: "Zen: It’s also called Boosts. Brave: with an extension.",
+        sources: [
+          "https://www.engadget.com/the-arc-internet-browser-lets-you-customize-or-vandalize-any-website-130010555.html",
+          "https://zen-browser.app/release-notes/",
           "https://brave.com/compare/chrome-vs-brave/",
         ],
       },
@@ -131,25 +155,14 @@ export const arc: GuideData = {
         note: "",
       },
       {
-        id: "pinned-tabs-that-stay-put",
-        name: "Pinned tabs that stay put",
-        values: ["verified", "verified", "partial"],
+        id: "your-arc-spaces-imported",
+        name: "Your Arc spaces, imported",
+        values: ["unknown", "verified", "missing"],
+        note: "Brave’s code lists what its Mac importer brings over, and Arc spaces aren’t on it. Arc: this was about leaving Arc, so it doesn’t apply.",
         sources: [
-          "https://resources.arc.net/hc/en-us/articles/44413129117591-Move-from-Arc-to-Dia",
+          "",
           "https://zen-browser.app/release-notes/",
-          "https://github.com/brave/brave-core/pull/41994",
-        ],
-        note: "Brave: The close shortcut also closes a pinned tab. A change is on the way.",
-      },
-      {
-        id: "two-pages-side-by-side",
-        name: "Two pages side by side",
-        values: ["verified", "verified", "verified"],
-        note: "Zen: up to four.",
-        sources: [
-          "https://resources.arc.net/hc/en-us/articles/44413577819159-Arc-Sunset-Frequently-Asked-Questions",
-          "https://docs.zen-browser.app/user-manual/split-view",
-          "https://github.com/brave/brave-browser/blob/master/CHANGELOG_DESKTOP.md",
+          "https://github.com/brave/brave-core/blob/v1.101.67/common/importer/chrome_importer_utils.cc#L227-L266",
         ],
       },
     ],
@@ -270,5 +283,5 @@ export const arc: GuideData = {
   takeaway:
     "Choose Zen if spaces were the reason you used Arc. **It’s the one we’d try first.**\n\nChoose Brave if you depend on a Chrome extension or want the same browser on your phone.\n\nChoose Dia if you want to bring passwords and extensions over from Arc and prefer to stay with the same company.",
   method:
-    "Last updated December 2026. The feature table covers Arc, Zen and Brave. Its answers come from the makers’ websites, documentation, release notes and public code, and from published reports about Arc, not from our own tests. Everything about Arc’s closing comes from its maker’s site, read on the day it closed. We couldn’t use Arc or try importing into Zen, because Arc had already closed. What Zen imports comes from its release notes and source code. The list reflects what some Arc users want, so these grades differ from the ones on our Chrome page. Zen’s video answer is for Mac and Windows. Brave’s no for Arc spaces comes from the Mac import code in version 1.101.67. We removed Brave’s Features and Overall grades here because we couldn’t confirm how it handles old tabs, link previews and opening links in a chosen space.",
+    "Last updated December 2026. The feature table covers Arc, Zen and Brave. Its answers come from the makers’ websites, documentation, release notes and public code, and from published reports about Arc. We tested Brave 1.101.68 ourselves on December 23, 2026 for old tabs, link previews and opening links in a chosen space. We tried Zen’s Glance in Zen 1.27.1b ourselves on December 23, 2026: Shift-click opened our test link over the page. Everything about Arc’s closing comes from its maker’s site, read on the day it closed. We couldn’t use Arc or try importing into Zen, because Arc had already closed. We left bookmarks and syncing between computers out of the feature table, because we couldn’t check them in Arc. What Zen imports comes from its release notes and source code. The list reflects what some Arc users want, like bringing Arc spaces over, so these grades differ from the ones on our Chrome page. Zen’s video answer is for Mac and Windows. Brave’s no for Arc spaces comes from the Mac import code in version 1.101.67. One of the 13 features above is still unknown for Brave and counts as zero until we know.",
 };

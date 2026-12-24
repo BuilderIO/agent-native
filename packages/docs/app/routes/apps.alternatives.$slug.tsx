@@ -19,8 +19,10 @@ import {
 import { comparisonPage } from "../components/store-site/store-comparison";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import { loadDocsMessages } from "../i18n";
+import { localizedFeatureRows } from "../lib/feature-rows.server";
 import { localeAlternates } from "../lib/site-content-seo";
-import { guideScores } from "../lib/store-report.server";
+import { socialCard } from "../lib/social-card.server";
+import { guideScores, pageOrders } from "../lib/store-report.server";
 import { SITE_URL, storeSocialImageMeta, withDefaultSocialImage } from "../seo";
 
 export async function loader({
@@ -35,12 +37,22 @@ export async function loader({
     return data(null, { status: 404 });
   const messages = await loadDocsMessages(locale);
   if (!messages) throw new Error("Missing catalog for " + locale);
-  const report = guide && locale === "en-US" ? guideScores(guide) : undefined;
+  const report = guide ? guideScores(guide) : undefined;
+  const localized =
+    guide && locale !== "en-US"
+      ? localizedFeatureRows(locale, guide.slug, report?.fieldwork?.grid)
+      : {};
   return {
-    ...comparisonPage(locale, messages, guide),
-    fieldwork: report?.fieldwork,
+    card: socialCard(guide?.path ?? alternativesPath),
+    ...comparisonPage(locale, messages, guide, pageOrders()),
+    fieldwork:
+      report?.fieldwork && locale !== "en-US"
+        ? { ...report.fieldwork, trial: undefined, additionalTrials: [] }
+        : report?.fieldwork,
     scores: report?.rows,
     originalScores: report?.originalScores,
+    featureNames: localized.featureNames,
+    appendixNames: localized.appendixNames,
   };
 }
 
@@ -100,7 +112,7 @@ export const meta: MetaFunction<typeof loader> = ({
       property: "og:locale:alternate",
       content: other.replace("-", "_"),
     })),
-    ...storeSocialImageMeta(params.slug ?? "index", title),
+    ...storeSocialImageMeta(page.card, title),
     { name: "twitter:title", content: title },
     { name: "twitter:description", content: description },
     {

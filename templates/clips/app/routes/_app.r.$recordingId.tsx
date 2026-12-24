@@ -2893,13 +2893,11 @@ export default function RecordingPage() {
           <EmptyTitle>
             {t(preparing ? "sharePage.preparingCopy" : "sharePage.failedCopy")}
           </EmptyTitle>
-          <EmptyDescription>
-            {t(
-              preparing
-                ? "sharePage.preparingCopyMessage"
-                : "sharePage.failedCopyMessage",
-            )}
-          </EmptyDescription>
+          {preparing && (
+            <EmptyDescription>
+              {t("sharePage.preparingCopyMessage")}
+            </EmptyDescription>
+          )}
         </EmptyHeader>
       </Empty>
     );

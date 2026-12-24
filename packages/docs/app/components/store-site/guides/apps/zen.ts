@@ -1,3 +1,4 @@
+import { browserPerformance } from "../browser-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -10,7 +11,9 @@ export const zen: AppGuide = {
     "Zen suits Arc users who want their spaces and pinned tabs back. Choose another browser if you watch Netflix on a Mac or Windows PC, or need a phone app.",
   intro:
     "If you used Arc, Zen’s sidebar will look familiar right down to the folders of pinned tabs. Can you bring your old spaces with you, and what will you miss when you switch to a browser built on Firefox?",
-  edition: "December 2026 · Zen 1.27.1b for Mac · Based on documentation",
+  performance: browserPerformance.summary,
+  edition:
+    "December 2026 · Zen 1.27.1b for Mac · Based on documentation, plus our speed test",
   choice: "A free, open-source browser that works like Arc",
   reason:
     "Zen puts each project’s tabs in its own space and lets you keep work and personal sign-ins apart.",
@@ -28,12 +31,13 @@ export const zen: AppGuide = {
     "different-sign-ins-side-by-side":
       "Choose a different container for each Zen space.",
     "folders-for-tabs": "Zen keeps folders in the sidebar.",
+    "old-tabs-cleared-away": "Zen needs the Archive idle tabs mod for this.",
     "peek-at-a-link-without-leaving-the-page": "Zen calls this Glance.",
     "links-that-open-in-the-right-space":
       "Zen’s release notes describe how to send a site to a chosen space, much like Arc’s Air Traffic Control.",
     "change-how-a-site-looks": "Zen also calls this Boosts.",
     "netflix-and-other-protected-video":
-      "Zen says protected video won’t play on Mac or Windows in the release we reviewed.",
+      "Zen says protected video won’t play on Mac or Windows in the release we reviewed. We couldn’t confirm this for Arc.",
     "pinned-tabs-that-stay-put": "Zen’s import includes pinned tabs.",
   },
   comparison: "Features",

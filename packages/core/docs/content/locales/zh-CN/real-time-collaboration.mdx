@@ -25,7 +25,7 @@ description: "多用户协作编辑，其中 AI 代理是一流的同行：CRDT 
   冲突。您输入一个段落；代理重写另一个；两者
   干净利落地着陆。
 - **存在** - `PresenceBar` 显示当前谁在文档中，
-  当客服人员正在积极编辑时，包括客服人员存在指示器。
+  当代理正在积极编辑时，包括代理存在指示器。
 - **代理作为对等编辑器** — 代理通过相同的 Yjs 进行编辑流程
   作为人工编辑的基础设施。它们显示为实时状态，不会干扰光标
   位置、选择或撤消堆栈。
@@ -872,7 +872,7 @@ Use `emailToColor(email)` and `emailToName(email)` from
 `@agent-native/toolkit/collab-ui` 生成一致的光标颜色和显示
 电子邮件地址中的姓名。
 
-使用 `activeUsers` 渲染的 `PresenceBar` 显示活人和特工
+使用 `activeUsers` 渲染的 `PresenceBar` 显示活人和代理
 合作者。每张幻灯片的存在（哪些用户正在查看给定的幻灯片）
 同一意识状态之上的层。
 

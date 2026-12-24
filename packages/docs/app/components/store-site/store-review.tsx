@@ -4,12 +4,14 @@ import type { reviewReport } from "../../lib/store-review.server";
 import { Button } from "../website-redesign/ds/button";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { outsideApp, reviewOriginal, reviewSections } from "./guides";
-import { GuideStudies, InlineText } from "./guides/studies";
+import { needsCredit } from "./guides/picture-credits";
+import { ClipFigure, GuideStudies, InlineText } from "./guides/studies";
+import { appClip, openingWindow } from "./store-app-clips";
 import { GoodAndBad } from "./store-app-review";
 import { FeedbackMethod, UserFeedback } from "./store-community";
 import { feedbackFor } from "./store-community-data";
 import { ComparisonQuestions } from "./store-comparison-questions";
-import { storeApps } from "./store-content";
+import { isReleased, storeApps } from "./store-content";
 import { Customization } from "./store-customization";
 import { development } from "./store-development";
 import { Development } from "./store-development-chart";
@@ -49,6 +51,10 @@ const words = {
   alternatives: " alternatives side by side",
   verdict: "Would we switch?", // i18n-ignore: English review routes only.
 };
+
+// Reviews don't link to the app page, which credits every clip. These two show
+// their opening clip's credit further down, under a picture or another clip.
+const creditedBelow = new Set(["lightcraft", "vectorcraft"]);
 
 export function StoreReview({
   review,
@@ -91,7 +97,7 @@ export function StoreReview({
       { ...product, item: highlights.length ? { ...item, quotes: [] } : item },
     ];
   });
-  const windows = pairs?.windows ?? [review.window, original.window];
+  const windows = pairs?.windows ?? [openingWindow(review), original.window];
   const timings =
     trial && original.performance && review.performance
       ? {
@@ -121,9 +127,20 @@ export function StoreReview({
     },
   ];
   // One picture has no name under it, so the other app's never stands alone.
-  const hero = editors.flatMap(({ name, icon, shot }) =>
-    windows[0] && shot ? [{ name, icon, shot, alt: shot.alt }] : [],
-  );
+  const hero = editors.flatMap(({ name, icon, shot, slides }) => {
+    if (!windows[0] || !shot) return [];
+    // A licensed opening slide already shows the maker and license below.
+    const first = slides.at(0);
+    const galleryCreditHref =
+      first?.src === shot.src && first.credit?.license
+        ? first.credit.href
+        : undefined;
+    const clip = name === app.name ? appClip(app) : undefined;
+    const creditsClip =
+      clip && needsCredit(clip.src) && !creditedBelow.has(app.id);
+    const alt = clip?.alt ?? shot.alt;
+    return [{ name, icon, shot, alt, galleryCreditHref, creditsClip, clip }];
+  });
   const galleries = editors.filter(({ slides }) => slides.length > 0);
   const { verdict } = review;
   const products = [
@@ -167,7 +184,10 @@ export function StoreReview({
               </p>
 
               <div className="flex flex-wrap items-center gap-5">
-                {listed && <StoreActions type="app" id={listed.id} />}
+                {/* The review already says why Get is paused. */}
+                {listed && isReleased(listed.id) && (
+                  <StoreActions type="app" id={listed.id} />
+                )}
                 {outside && (
                   <Button variant="cta" href={outside.href}>
                     {outside.action}
@@ -239,6 +259,12 @@ export function StoreReview({
                   </div>
                 ))}
               </div>
+            )}
+            {review.clip && <ClipFigure clip={review.clip} />}
+            {original.interfaceLink && (
+              <a className={link} href={original.interfaceLink.href}>
+                {original.interfaceLink.text}
+              </a>
             )}
             <p className={text}>
               <Highlights text={review.result} />

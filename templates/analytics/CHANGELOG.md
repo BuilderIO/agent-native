@@ -3,6 +3,24 @@
 All notable user-facing changes to Agent-Native Analytics are documented here. Open it any
 time from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-24
+
+### Improved
+
+- Saving a custom API source from chat now asks you to approve its address and keys. Sources saved earlier keep working.
+
+### Fixed
+
+- Links and images in analyses keep their full web address, including underscores and several parameters.
+- Saving a custom API in Data sources works again.
+- The agent can now explain when a saved analysis lacks source evidence instead of ending the chat.
+
+## 2026-12-22
+
+### Fixed
+
+- Document-only prompts now reach the agent with their attached files.
+
 ## 2026-12-21
 
 ### Improved
@@ -17,10 +35,12 @@ time from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Improved
 
+- Analytics no longer shows its own Ask page, chat history, or chat shortcuts when opened inside the Desktop app; the Desktop chat is used instead.
 - The first chat after a quiet spell starts faster and still sees your dbt metrics.
 
 ### Fixed
 
+- Session checks retry brief database login failures once before reporting a session unavailable.
 - Dashboard panels now show a clear timeout message when a BigQuery query runs too long.
 - Dashboard queries now recover a regional job location when BigQuery omits it from the response.
 
@@ -29,6 +49,10 @@ time from the command menu (Cmd+K → "What's new") or from Settings.
 ### Improved
 
 - Inside Agent-Native Desktop, Analytics opens on dashboards and leaves chat to the Desktop sidebar instead of showing a second Ask chat.
+
+### Fixed
+
+- Questions about this quarter or last quarter can now use the fiscal quarters defined in your dbt project, dbt no longer shows as in error when it is ready, answers calculated without an approved metric definition now say so in plain words, and answers the check could not verify say that instead.
 
 ## 2026-12-15
 
@@ -121,6 +145,7 @@ time from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Fixed
 
+- Invalid first-party panel SQL now shows a clear error instead of a server failure.
 - X collection on the Content view now reads posts through TwitterAPI.io with the saved TwitterAPI.io API key, still stopping before $25 a month.
 
 ## 2026-11-26
@@ -249,6 +274,10 @@ time from the command menu (Cmd+K → "What's new") or from Settings.
 
 - Compare Design Builder signup cohorts through first design and retention
 
+### Fixed
+
+- SQL examples no longer trigger unsupported metric warnings on their own.
+
 ## 2026-11-05
 
 ### Improved
@@ -266,6 +295,12 @@ time from the command menu (Cmd+K → "What's new") or from Settings.
 
 - Usage dashboards can be filtered to production or beta traffic, new dashboards start on production, and a count shows events with no known environment.
 - The agent finds the dashboard editing action more often when you ask to add or change a chart.
+
+## 2026-11-02
+
+### Fixed
+
+- Fixed a dashboard crash when a table's column settings were saved in the wrong shape; the panel now falls back to default columns.
 
 ## 2026-10-31
 
@@ -1253,43 +1288,5 @@ time from the command menu (Cmd+K → "What's new") or from Settings.
 ### Changed
 
 - New error alert emails are now off by default and can be enabled in Settings.
-
-## 2026-08-01
-
-### Added
-
-- New error alerts now reach you by email, and a scheduled dashboard report that gives up retrying tells its owner instead of only logging
-
-## 2026-07-30
-
-### Added
-
-- Analytics dashboards now expose native funnel, heatmap, callout, and section panels.
-- Analytics now ships reusable native v2 dashboard manifests with an admin provisioning action for real Data Program bindings.
-
-### Fixed
-
-- Delegated analytics questions now return a useful current metric without transport hints derailing the answer
-- Scheduled dashboard emails complete every panel without pooled query timeout leaks.
-
-## 2026-07-29
-
-### Improved
-
-- Chat history now closes smoothly and stays ready when you return to Ask.
-- Chat history stays visible when you return to the dashboard.
-- Custom dashboard blocks now identify one-off agent patches and can be promoted to reusable app code.
-- Dashboard chart loaders are easier to see and animate more smoothly.
-- Plan mode can now query connected analytics sources while keeping changes blocked.
-- Sidebar footers now keep Feedback, Search, and Collapse together without a separate language shortcut.
-- Signup entry pages now show the first page viewed before each tracked signup.
-
-### Fixed
-
-- Dashboard chart deletions now save in order, so removed rows stay gone after refresh.
-- Exports now appear in chat with a direct download instead of sending you to find the file elsewhere
-- Plan mode can follow agent-readable context from shared URLs, and large Custom Blocks load focused excerpts without stalling.
-- Queued chat prompts no longer resend after Analytics navigates or remounts.
-- Scheduled dashboard emails load every panel reliably without database connection stalls
 
 For the full list of updates, see the [changelog folder](./changelog/).

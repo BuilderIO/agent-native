@@ -99,6 +99,11 @@
     "note": "Open source. The code is available under MIT or Apache 2.0.",
     "url": "https://github.com/storytold/cadcraft#readme"
   },
+  "Cap": {
+    "label": "Free tier",
+    "note": "Free is for personal use, with local recordings of any length and 25 shareable links a month up to five minutes each. A Desktop License is $29 a year or $58 once for commercial use, and Cap Pro is $12 a month per person.",
+    "url": "https://cap.so/pricing"
+  },
   "CapCut": {
     "label": "Free tier",
     "note": "The desktop editor is free to start. Pro features require a paid plan.",
@@ -118,6 +123,11 @@
     "label": "Free",
     "note": "Free, open-source macOS editor.",
     "url": "https://www.codeedit.app/"
+  },
+  "Codex CLI": {
+    "label": "Free",
+    "note": "The open-source coding agent is free. OpenAI models need a ChatGPT plan or API credit. Models on your own computer through Ollama or LM Studio need neither.",
+    "url": "https://github.com/openai/codex/blob/1c48bf80c58773e3fd012667fa450b66cd5092c0/README.md"
   },
   "ComfyUI": {
     "label": "Free",
@@ -163,6 +173,16 @@
     "label": "Free",
     "note": "The open-source motion graphics and compositing editor is free to run locally.",
     "url": "https://github.com/storytold/effectcraft"
+  },
+  "Emdash": {
+    "label": "Free",
+    "note": "The app is free and open source, and you don’t need an Emdash account. You pay for your coding agents separately.",
+    "url": "https://github.com/generalaction/emdash/blob/v1.2.24/README.md"
+  },
+  "Ente Photos": {
+    "label": "Free app, 10 GB hosted free",
+    "note": "The Ente Photos app and server are open source and free to run yourself. Hosted by Ente, the first 10 GB are free forever; paid plans start at 50 GB and rise to several terabytes, monthly or yearly, and only paid plans can set up a family plan. You pay for hosted storage, or you supply your own server and storage.",
+    "url": "https://github.com/ente/ente/blob/b3d918e84e2dce4bfe25fff319807313a273a2d1/docs/docs/photos/faq/storage-and-plans.md"
   },
   "Excalidraw": {
     "label": "Free",
@@ -249,6 +269,11 @@
     "note": "The GPL-licensed desktop music sequencer is free.",
     "url": "https://github.com/helio-fm/helio-sequencer"
   },
+  "Hermes Agent": {
+    "label": "Free",
+    "note": "Hermes Agent itself is free and open source. A hosted model or the optional Nous Portal subscription may cost extra.",
+    "url": "https://hermesagent.com/"
+  },
   "HyperFrames": {
     "label": "Free",
     "note": "Local editing and rendering are free. Paid AI agents or generation services cost extra.",
@@ -258,6 +283,21 @@
     "label": "Free",
     "note": "Free self-hosted edition. You supply the server, storage and backups.",
     "url": "https://github.com/immich-app/immich"
+  },
+  "InvokeAI": {
+    "label": "Free",
+    "note": "InvokeAI is free and open source on your own computer, with no paid plan. Each model has its own license, and some limit commercial use. Outside provider models are billed by that provider for each request.",
+    "url": "https://github.com/invoke-ai/InvokeAI"
+  },
+  "iTerm2": {
+    "label": "Free",
+    "note": "The Mac terminal is free and open source. Optional AI features use your own provider key or a local model.",
+    "url": "https://iterm2.com/index.html"
+  },
+  "Jan": {
+    "label": "Free",
+    "note": "Free desktop app. Cloud models need a provider’s API key, which costs extra.",
+    "url": "https://jan.ai/download"
   },
   "Kdenlive": {
     "label": "Free",
@@ -279,10 +319,15 @@
     "note": "Open-source photo editor. Local editing requires no subscription.",
     "url": "https://github.com/storytold/lightcraft"
   },
+  "LilyPond and Frescobaldi": {
+    "label": "Free",
+    "note": "LilyPond and Frescobaldi are both free and open source.",
+    "url": "https://github.com/lilypond/lilypond/blob/v2.26.0/LICENSE"
+  },
   "Loom": {
     "label": "Free tier",
-    "note": "Starter includes up to 25 videos per person and 5 minutes per recording.",
-    "url": "https://www.loom.com/pricing"
+    "note": "The free Starter plan covers 25 videos of up to five minutes each, according to ScreenOtter’s review of December 10, 2026. ScreenOtter makes a rival recorder.",
+    "url": "https://screenotter.com/blog/loom-review"
   },
   "Lucidchart": {
     "label": "Free tier",
@@ -308,6 +353,11 @@
     "label": "Free",
     "note": "Free on itch.io and GitHub. The $14.99 Steam version is a way to support the project.",
     "url": "https://rodzilla.itch.io/material-maker"
+  },
+  "MAZANOKE": {
+    "label": "Free",
+    "note": "The hosted web app at mazanoke.com is free with no account. Running your own copy is also free.",
+    "url": "https://mazanoke.com/"
   },
   "Memos": {
     "label": "Free",
@@ -354,10 +404,20 @@
     "note": "The Free plan includes three editable boards.",
     "url": "https://miro.com/pricing/?country=US"
   },
+  "muCommander": {
+    "label": "Free",
+    "note": "The GPL-licensed desktop file manager is free.",
+    "url": "https://www.mucommander.com/"
+  },
   "MuseScore Studio": {
     "label": "Free",
     "note": "The desktop notation editor is free under GPLv3. No score subscription is required.",
     "url": "https://github.com/musescore/MuseScore"
+  },
+  "Nextcloud": {
+    "label": "Free software, server extra",
+    "note": "The server and desktop app are free to download. You pay for the server itself: an always-on computer at home, or a hosting company by the month. Nextcloud Enterprise support starts at 71.29 euros per user per year for 100 users.",
+    "url": "https://nextcloud.com/pricing/"
   },
   "NoteCraft": {
     "label": "Free",
@@ -448,6 +508,11 @@
     "label": "Free",
     "note": "The MIT-licensed desktop file manager is free.",
     "url": "https://github.com/gelenmedya/rustyfiles"
+  },
+  "Scribus": {
+    "label": "Free",
+    "note": "Scribus is free and open source under the GPL.",
+    "url": "https://www.scribus.net/downloads/"
   },
   "Shotcut": {
     "label": "Free",
@@ -646,12 +711,37 @@
   },
   "GenOffice Docs": {
     "label": "Free",
-    "note": "Free and open source. The AI assistant uses your own key or a model on your computer.",
+    "note": "Free and open source. The AI assistant uses a Genspark sign-in, your own key or a model on your computer.",
     "url": "https://github.com/genspark-ai/genoffice"
   },
   "Concat": {
     "label": "Free",
     "note": "The open-source desktop editor is free. It’s an early release.",
     "url": "https://github.com/jub0t/Concat"
+  },
+  "DbGate": {
+    "label": "Free",
+    "note": "DbGate Community is free and open source for any purpose. A paid Premium edition adds features such as database compare, charts and the visual query designer.",
+    "url": "https://www.dbgate.io/download-community/"
+  },
+  "ChartDB": {
+    "label": "Free",
+    "note": "The hosted free plan covers one database with up to 10 tables. Pro costs $25 a month for one person. Team costs $59 a month. Running your own copy with Docker is free.",
+    "url": "https://chartdb.io/pricing"
+  },
+  "darktable": {
+    "label": "Free",
+    "note": "Free to download for Mac, Windows and Linux. No plan and no account. Optional AI models download free from the app preferences.",
+    "url": "https://www.darktable.org/install/"
+  },
+  "Umami": {
+    "label": "Free",
+    "note": "Self-hosting is always free under the MIT license. Umami Cloud starts free with 100K events a month and charges for volume after that. On Umami Cloud, replays and heatmaps need the Business plan.",
+    "url": "https://umami.is/pricing"
+  },
+  "Thunderbird": {
+    "label": "Free",
+    "note": "The Thunderbird app is free and open source. Your mail provider may charge for the account itself.",
+    "url": "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/README.md"
   }
 }

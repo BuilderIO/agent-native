@@ -1,3 +1,4 @@
+import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
 import {
   IconCheck,
   IconChevronDown,
@@ -16,20 +17,19 @@ import {
   TooltipTrigger,
 } from "../ui/tooltip";
 import { outsideApp, reviewFor } from "./guides";
-import { sharedEntry } from "./guides/comparisons";
 import { AdditionalFeatures } from "./store-additional-features";
-import { additionalFeatures } from "./store-additional-features-data";
 import { DataDate } from "./store-data-date";
 import { ExpandRows } from "./store-expand-rows";
 import { Grade } from "./store-grade";
 import { Highlights } from "./store-highlights";
 import {
+  assembleFeatureRows,
   evidenceUrl,
-  featureReport,
   featureIntro,
   featuresNote,
   labels,
   reportCopy,
+  statusTextKeys,
   type Status,
   type FeatureGrid,
 } from "./store-photo-report-data";
@@ -48,6 +48,8 @@ const marks = {
   unknown: [IconQuestionMark, "bg-white/5 text-[var(--b-text-secondary)]"],
 } as const;
 export function Mark({ status }: { status: Status }) {
+  const t = useT();
+  const { locale } = useOptionalLocale() ?? { locale: "en-US" as const };
   const [Glyph, style] = marks[status];
   return (
     <span
@@ -57,7 +59,9 @@ export function Mark({ status }: { status: Status }) {
       }
     >
       <Glyph size={14} stroke={2.3} aria-hidden />
-      <span className="sr-only">{labels[status]}</span>
+      <span className="sr-only">
+        {locale === "en-US" ? labels[status] : t(statusTextKeys[status])}
+      </span>
     </span>
   );
 }
@@ -72,6 +76,8 @@ export function FeatureReport({
   showIntro = true,
   intro,
   score,
+  resolvedNames,
+  appendixNames,
 }: {
   slug: string;
   guide?: Comparison | undefined;
@@ -79,42 +85,30 @@ export function FeatureReport({
   showIntro?: boolean;
   intro?: React.ReactNode;
   score?: number | null;
+  resolvedNames?: readonly string[] | undefined;
+  appendixNames?: readonly string[] | undefined;
 }) {
-  const report = useMemo(() => grid ?? featureReport(slug), [grid, slug]);
+  const t = useT();
+  const { locale } = useOptionalLocale() ?? { locale: "en-US" as const };
+  const english = locale === "en-US";
+  const assembled = useMemo(
+    () => assembleFeatureRows(slug, grid),
+    [grid, slug],
+  );
+  const report = assembled?.report;
+  const combined = assembled?.combined;
   const [expanded, setExpanded] = useState<string[]>([]);
   const [more, setMore] = useState(false);
-  const tracker = sharedEntry(additionalFeatures, slug);
   const summary = featureIntro(slug);
-  // A two-column checklist is only comparable when both products line up.
-  const combined =
-    tracker &&
-    report?.apps.length === 2 &&
-    report.apps.includes(tracker.app) &&
-    report.apps.includes(tracker.reference)
-      ? tracker
-      : undefined;
   const rows = useMemo<FeatureGrid["rows"]>(() => {
-    if (!report) return [];
-    if (!combined) return report.rows;
-    return report.rows.concat(
-      combined.rows.map((row, i) => ({
-        id: "extra-" + (i + 1),
-        name: row.feature,
-        note: row.note,
-        sources: report.apps.map((name) =>
-          name === combined.app ? row.url : row.originalUrl,
-        ),
-        values: report.apps.map(
-          (name): Status =>
-            name === combined.app
-              ? row.status
-              : row.originalUrl
-                ? "verified"
-                : "unknown",
-        ),
-      })),
-    );
-  }, [report, combined]);
+    if (!assembled) return [];
+    if (english || !resolvedNames) return assembled.rows;
+    return assembled.rows.map((row, i) => ({
+      ...row,
+      name: resolvedNames[i] ?? row.name,
+      note: undefined,
+    }));
+  }, [assembled, english, resolvedNames]);
   useEffect(() => {
     function reveal() {
       const hash = location.hash;
@@ -136,12 +130,14 @@ export function FeatureReport({
     window.addEventListener("hashchange", reveal);
     return () => window.removeEventListener("hashchange", reveal);
   }, [rows, combined]);
-  if (!report) return null;
+  if (!report || (!english && !resolvedNames)) return null;
   const { apps } = report;
   const all = expanded.length === rows.length;
   // A combined checklist opens on every row that counts toward the grade.
   const limit = combined ? report.rows.length : Math.min(7, report.rows.length);
   const legend: Status[] = ["verified", "mod", "partial", "missing", "unknown"];
+  const statusLabel = (status: Status) =>
+    english ? labels[status] : t(statusTextKeys[status]);
   const sticky =
     "sticky start-0 z-10 bg-[var(--b-bg-page)] text-left font-normal";
   return (
@@ -154,12 +150,12 @@ export function FeatureReport({
           id="matrix-heading"
           className="m-0 text-2xl font-medium tracking-tight"
         >
-          {reportCopy.heading}
+          {english ? reportCopy.heading : t("features.heading")}
         </h2>
         <Grade value={score ?? null} />
       </div>
       {intro ??
-        (showIntro && summary && (
+        (english && showIntro && summary && (
           <div className="mt-3 mb-5 grid gap-3 lg:max-w-[75%] leading-relaxed text-[var(--b-text-secondary)]">
             {summary.split("\n\n").map((paragraph) => (
               <p key={paragraph} className="m-0">
@@ -177,7 +173,7 @@ export function FeatureReport({
                 <span aria-hidden>
                   <Mark status={status} />
                 </span>
-                {labels[status]}
+                {statusLabel(status)}
               </li>
             ))}
         </ul>
@@ -191,12 +187,16 @@ export function FeatureReport({
             setMore(!all);
           }}
         >
-          {all ? "Show summary" : "See the full report"}
+          {english
+            ? all
+              ? "Show summary"
+              : "See the full report"
+            : t(all ? "features.showSummary" : "features.seeFullReport")}
         </button>
       </div>
       {apps.length > 3 && (
         <p className="mb-2 text-xs text-[var(--b-text-secondary)] sm:hidden">
-          {article.scroll}
+          {english ? article.scroll : t("features.scroll")}
         </p>
       )}
       <TooltipProvider delayDuration={180}>
@@ -232,7 +232,7 @@ export function FeatureReport({
                         : "w-[40%] md:w-[30%]")
                   }
                 >
-                  Feature
+                  {english ? "Feature" : t("features.feature")}
                 </th>
                 {apps.map((name, i) => {
                   const app = guide?.apps.find(
@@ -253,7 +253,13 @@ export function FeatureReport({
                     <th
                       key={name}
                       scope="col"
-                      className="px-0.5 py-3 text-center align-top text-[11px] font-medium sm:align-middle sm:text-sm md:text-base [&>a>span]:max-sm:flex-col [&>span]:max-sm:flex-col [&>*]:max-w-full"
+                      className={
+                        "px-0.5 py-3 text-center align-top text-[11px] font-medium max-[360px]:text-[10px] sm:text-sm [&>*]:max-w-full " +
+                        // Four or more names only fit beside their icons on a wide screen.
+                        (apps.length > 3
+                          ? "lg:align-middle lg:text-base [&>a>span]:max-lg:flex-col [&>span]:max-lg:flex-col"
+                          : "sm:align-middle md:text-base [&>a>span]:max-sm:flex-col [&>span]:max-sm:flex-col")
+                      }
                     >
                       {href ? (
                         <a
@@ -299,7 +305,7 @@ export function FeatureReport({
                           aria-controls={key + "-notes"}
                           aria-expanded={open}
                           onClick={toggle}
-                          className="flex min-h-12 w-full cursor-pointer items-center gap-1 py-2 pe-1 text-left text-xs [overflow-wrap:anywhere] sm:gap-2 sm:pe-2 sm:text-sm md:text-base"
+                          className="flex min-h-12 w-full cursor-pointer items-center gap-1 py-2 pe-1 text-left text-xs [overflow-wrap:anywhere] max-sm:hyphens-auto max-sm:[hyphenate-limit-chars:10_4_4] max-sm:[-webkit-hyphenate-limit-before:4] max-sm:[-webkit-hyphenate-limit-after:4] sm:gap-2 sm:pe-2 sm:text-sm md:text-base"
                         >
                           <IconChevronDown
                             aria-hidden
@@ -320,7 +326,7 @@ export function FeatureReport({
                           {status === "mod" ? (
                             <a
                               href={sources[i]}
-                              className="inline-flex min-h-11 max-w-full flex-col items-center justify-center gap-1 py-1 text-xs [overflow-wrap:anywhere] text-lime-300 light:text-lime-800! sm:flex-row sm:text-sm hover:underline"
+                              className="inline-flex min-h-11 max-w-full flex-col items-center justify-center gap-1 py-1 text-xs [overflow-wrap:anywhere] max-sm:hyphens-auto max-sm:[hyphenate-limit-chars:10_4_4] max-sm:[-webkit-hyphenate-limit-before:4] max-sm:[-webkit-hyphenate-limit-after:4] text-lime-300 light:text-lime-800! sm:flex-row sm:text-sm hover:underline"
                             >
                               <Mark status={status} />
                               {apps[i] === "Compositor" ? "Compare edits" : mod}
@@ -335,7 +341,7 @@ export function FeatureReport({
                                     " · " +
                                     name +
                                     " · " +
-                                    labels[status]
+                                    statusLabel(status)
                                   }
                                   aria-controls={key + "-notes"}
                                   aria-expanded={open}
@@ -346,7 +352,7 @@ export function FeatureReport({
                                 </button>
                               </TooltipTrigger>
                               <TooltipContent className="max-w-xs">
-                                {note || labels[status]}
+                                {note || statusLabel(status)}
                               </TooltipContent>
                             </Tooltip>
                           )}
@@ -380,16 +386,24 @@ export function FeatureReport({
                                       : apps[i]}{" "}
                                     ·{" "}
                                     {tested?.includes(i)
-                                      ? "Hands-on"
+                                      ? english
+                                        ? "Hands-on"
+                                        : t("features.handsOn")
                                       : values[i] === "mod"
-                                        ? "Mod"
-                                        : "Source"}
+                                        ? english
+                                          ? "Mod"
+                                          : t("features.mod")
+                                        : english
+                                          ? "Source"
+                                          : t("features.source")}
                                   </a>
                                 ),
                             )}
                             <a className={sourceLink} href={"#" + key}>
                               <IconLink size={14} aria-hidden />
-                              {reportCopy.permalink}
+                              {english
+                                ? reportCopy.permalink
+                                : t("features.permalink")}
                             </a>
                           </div>
                         </div>
@@ -412,8 +426,16 @@ export function FeatureReport({
         limit={limit}
         noun="features"
         target="feature-table"
+        {...(english
+          ? {}
+          : {
+              collapsedLabel: t("features.showAllFeatures", {
+                count: rows.length,
+              }),
+              expandedLabel: t("features.showFirstFeatures", { limit }),
+            })}
       />
-      {combined && (
+      {english && combined && (
         <p
           id="additional-features"
           className="mt-3 scroll-mt-36 text-sm text-[var(--b-text-secondary)]"
@@ -423,30 +445,38 @@ export function FeatureReport({
         </p>
       )}
       <div className="mt-4 flex flex-wrap items-baseline justify-between gap-3 text-sm text-[var(--b-text-secondary)]">
-        <p className="m-0">
-          {featuresNote(report.rows)}{" "}
-          <a className={sourceLink} href={evidenceUrl + "#feature-checks"}>
-            {article.method}
-          </a>
-          {slug === "miro" && (
-            <>
-              {" "}
-              ·{" "}
-              <a
-                className={sourceLink}
-                href={evidenceUrl.replace(
-                  "/README.md",
-                  "/diagram-checks/README.md",
-                )}
-              >
-                {article.diagramTests}
-              </a>
-            </>
-          )}
-        </p>
+        {english && (
+          <p className="m-0">
+            {featuresNote(report.rows)}{" "}
+            <a className={sourceLink} href={evidenceUrl + "#feature-checks"}>
+              {article.method}
+            </a>
+            {slug === "miro" && (
+              <>
+                {" "}
+                ·{" "}
+                <a
+                  className={sourceLink}
+                  href={evidenceUrl.replace(
+                    "/README.md",
+                    "/diagram-checks/README.md",
+                  )}
+                >
+                  {article.diagramTests}
+                </a>
+              </>
+            )}
+          </p>
+        )}
         <DataDate section="features" />
       </div>
-      {!combined && <AdditionalFeatures slug={slug} apps={apps} />}
+      {!combined && (
+        <AdditionalFeatures
+          slug={slug}
+          apps={apps}
+          {...(english ? {} : { names: appendixNames })}
+        />
+      )}
     </section>
   );
 }

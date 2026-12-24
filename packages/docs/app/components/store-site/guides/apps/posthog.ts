@@ -24,7 +24,7 @@ export const posthog: AppGuide = {
     ],
     bad: [
       "**A simple dashboard comes with a long menu.** Charts share space with surveys, feature flags and error tracking. If you only need a visitor count, that can be a lot to learn.",
-      "**Hosting it yourself makes you the administrator.** You install it, keep it updated and fix it when it breaks, because PostHog doesn’t offer paid support for your own copy. Some features are missing too, such as grouping your numbers by customer company. Past about 100,000 events a month, PostHog recommends moving to its hosted service.",
+      "**Hosting it yourself makes you the administrator.** You install it, keep it updated and fix it when it breaks, because PostHog doesn’t offer paid support for your own copy. Some features are missing too, such as grouping your numbers by customer company. PostHog recommends its hosted service for most companies and says your own copy is unlikely to cope with more than a few hundred thousand events without a lot of extra work.",
       "**Moving your history takes more than a free account.** PostHog requires a paid plan to import Amplitude events, even though the import itself is free. You’ll need to rebuild saved charts and dashboards.",
     ],
   },
@@ -35,7 +35,7 @@ export const posthog: AppGuide = {
   snag: "One user who persuaded their team to switch to PostHog for its simplicity later struggled to find the controls and asked Claude to make changes. Before moving, have someone who uses your Amplitude dashboard try rebuilding a chart.",
   comparison: "Features",
   tradeoff:
-    "**Consider which people you want to follow.** PostHog’s free plan lets you save groups based on what people did, such as visiting the signup page without finishing. Amplitude lists saved groups on Plus. PostHog’s free plan limits paths to five steps, so check whether that covers the journey you want to see.",
+    "**Consider which people you want to follow.** PostHog’s free plan lets you save groups based on what people did, such as visiting the signup page without finishing. Amplitude lists saved groups on Plus. PostHog’s free plan has basic paths. Advanced path features, such as grouping similar pages, need the paid plan, so check whether the basic view shows the journey you want to see.",
   compatibility: {
     heading: "Can you bring your Amplitude history to PostHog?",
     body: "**Your events can move. Your charts, dashboards and saved groups need rebuilding.** PostHog’s migration guide says each import covers up to a year and requires a paid plan. The import itself is free. Large projects may need a manual export.\n\nRun both services side by side before you compare totals. PostHog says it filters out bots by default and Amplitude doesn’t, so visitor counts can differ.",
@@ -110,9 +110,9 @@ export const posthog: AppGuide = {
         },
         {
           text: [
-            "Amplitude lists one active experiment at a time on Free and Plus. Its guide describes statistical tests on every plan, but its ",
+            "Amplitude lists one active experiment at a time on Free and Plus. Its guide to experiment results and its ",
             { text: "pricing page", href: "https://amplitude.com/pricing" },
-            " lists the results chart under Growth. Check which results you’ll see before you move a test.",
+            " offer the results chart only on Growth and Enterprise. Check which results you’ll see before you move a test.",
           ],
         },
       ],
@@ -151,7 +151,7 @@ export const posthog: AppGuide = {
     ],
     [
       "Should I host PostHog myself?",
-      "**Only if you can look after the installation.** PostHog suggests a server with 16 GB of memory and recommends the cloud service above about 100,000 events a month. Its self-hosted version leaves out features such as group analytics and dashboard subscriptions.",
+      "**Only if you can look after the installation.** PostHog recommends its hosted service for most companies and says growing past a few hundred thousand events takes a lot of extra work. Its self-hosted version leaves out features such as group analytics and dashboard subscriptions.",
       "What to know before hosting PostHog",
       "https://posthog.com/docs/self-host/open-source/disclaimer",
     ],
@@ -162,9 +162,9 @@ export const posthog: AppGuide = {
       "https://posthog.com/pricing",
     ],
     [
-      "Do I need a PostHog account to use the app from this Store?",
+      "Do I need a PostHog account to use the Agent-Native version?",
       "**Yes, a PostHog Cloud account.** On a dashboard, the Pin baseline mod lets you compare loaded number tiles with their values when you pinned them. Changing dates or leaving the dashboard clears the comparison.",
-      "PostHog in the Store",
+      "PostHog in Apps & Mods",
       "https://www.agent-native.com/apps/store/posthog/",
     ],
   ],

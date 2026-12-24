@@ -1,17 +1,24 @@
 import { assertAccess } from "@agent-native/core/sharing";
-import { and, eq, inArray, isNotNull } from "drizzle-orm";
+import { and, desc, eq, inArray, isNotNull } from "drizzle-orm";
 
 import updateFile from "../../actions/update-file.js";
-import { ALREADY_BUILT_STATUSES } from "../../shared/build-status.js";
+import {
+  ALREADY_BUILT_STATUSES,
+  BUILD_STATUSES,
+  type BuildRow,
+  newestStatusByKey,
+} from "../../shared/build-status.js";
 import {
   changeKey,
   changeLanded,
   diffFrameAgainstCapture,
   reapplyChange,
+  type ChangeAuthor,
   type AnchoredChange,
   isAnchored,
   type PendingChange,
 } from "../../shared/pending-changes.js";
+import { sourceContentHash } from "../../shared/source-workspace.js";
 import { getDb, schema } from "../db/index.js";
 import { trackDesign } from "./design-tracking.js";
 import { readFrameCapture } from "./frame-captures.js";
@@ -22,10 +29,73 @@ const MAX_VALUE_LENGTH = 500;
 const MAX_HTML_LENGTH = 2000;
 const MAX_FRAME_HTML_LENGTH = 20000;
 
-export async function collectPendingChanges(
+const STATUS_HISTORY_LIMIT = 1000;
+
+/** Newest row per change wins, so an edit sent by an earlier Build keeps its status. */
+export async function readStatusByKey(
   designId: string,
-): Promise<PendingChange[]> {
-  await assertAccess("design", designId, "editor");
+  frameId?: string,
+): Promise<Record<string, BuildRow["status"]>> {
+  // guard:allow-unscoped — callers assert access to designId first (viewer to list, editor to build)
+  const history = await getDb()
+    .select({
+      change: schema.designFusionEdits.change,
+      status: schema.designFusionEdits.status,
+    })
+    .from(schema.designFusionEdits)
+    .where(
+      and(
+        eq(schema.designFusionEdits.designId, designId),
+        isNotNull(schema.designFusionEdits.change),
+        frameId === undefined
+          ? undefined
+          : eq(schema.designFusionEdits.frameId, frameId),
+      ),
+    )
+    .orderBy(desc(schema.designFusionEdits.sentAt))
+    .limit(STATUS_HISTORY_LIMIT);
+  return Object.fromEntries(
+    newestStatusByKey(
+      history.reverse().flatMap((row) => {
+        const change = JSON.parse(row.change ?? "null") as PendingChange | null;
+        const status = BUILD_STATUSES.find((known) => known === row.status);
+        return change && status ? [{ change, status }] : [];
+      }),
+    ),
+  );
+}
+
+async function readAuthors(
+  designId: string,
+): Promise<Map<string, ChangeAuthor>> {
+  const rows = await getDb()
+    .select({
+      frameId: schema.designFrameElementEdits.frameId,
+      target: schema.designFrameElementEdits.target,
+      editedBy: schema.designFrameElementEdits.editedBy,
+    })
+    .from(schema.designFrameElementEdits)
+    .where(eq(schema.designFrameElementEdits.designId, designId))
+    .orderBy(desc(schema.designFrameElementEdits.editedAt));
+  const authors = new Map<string, ChangeAuthor>();
+  for (const row of rows) {
+    const key = `${row.frameId}|${row.target}`;
+    if (authors.has(key)) continue;
+    authors.set(
+      key,
+      row.editedBy.startsWith("agent:")
+        ? { kind: "agent", runId: row.editedBy.slice("agent:".length) }
+        : { kind: "user" },
+    );
+  }
+  return authors;
+}
+
+/** Every change of each saved copy against its capture, with who last wrote it. */
+export async function collectFrameChanges(designId: string): Promise<{
+  changes: PendingChange[];
+  savedHashByFrame: Record<string, string>;
+}> {
   const frames = await getDb()
     .select({ id: schema.designFiles.id, content: schema.designFiles.content })
     .from(schema.designFiles)
@@ -37,9 +107,11 @@ export async function collectPendingChanges(
     )
     .limit(MAX_FRAMES);
   const changes: PendingChange[] = [];
+  const savedHashByFrame: Record<string, string> = {};
   for (const frame of frames) {
     const baseline = await readFrameCapture(designId, frame.id);
     if (!baseline) continue;
+    savedHashByFrame[frame.id] = sourceContentHash(frame.content);
     changes.push(
       ...diffFrameAgainstCapture(
         { id: frame.id, html: frame.content },
@@ -47,21 +119,33 @@ export async function collectPendingChanges(
       ),
     );
   }
-  const settled = await getDb()
-    .select({ change: schema.designFusionEdits.change })
-    .from(schema.designFusionEdits)
-    .where(
-      and(
-        eq(schema.designFusionEdits.designId, designId),
-        inArray(schema.designFusionEdits.status, [...ALREADY_BUILT_STATUSES]),
-      ),
-    );
-  const sentOrMissed = new Set(
-    settled.flatMap((row) =>
-      row.change ? [changeKey(JSON.parse(row.change) as PendingChange)] : [],
-    ),
+  const authors =
+    changes.length === 0 ? new Map() : await readAuthors(designId);
+  return {
+    savedHashByFrame,
+    changes: changes.map((change) => ({
+      ...change,
+      author: authors.get(`${change.frameId}|${change.nodeId}`) ?? {
+        kind: "user",
+      },
+    })),
+  };
+}
+
+export async function collectPendingChanges(
+  designId: string,
+): Promise<PendingChange[]> {
+  await assertAccess("design", designId, "editor");
+  const changes = (await collectFrameChanges(designId)).changes.filter(
+    (change) => !change.rule,
   );
-  return changes.filter((change) => !sentOrMissed.has(changeKey(change)));
+  const statusByKey = await readStatusByKey(designId);
+  return changes.filter(
+    (change) =>
+      !(ALREADY_BUILT_STATUSES as readonly unknown[]).includes(
+        statusByKey[changeKey(change)],
+      ),
+  );
 }
 
 function capped(value: string, max: number): string {

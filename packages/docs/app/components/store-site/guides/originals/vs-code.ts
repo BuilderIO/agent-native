@@ -1,4 +1,5 @@
 import type { OriginalGuide } from "../types";
+import { vsCodePerformance } from "../vs-code-performance";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const vsCode: OriginalGuide = {
@@ -53,6 +54,7 @@ export const vsCode: OriginalGuide = {
     ],
   ],
   guideLink: "Compare VS Code alternatives",
+  performance: vsCodePerformance,
   studies: [
     {
       kind: "images",

@@ -27,7 +27,7 @@ const recommendations: Record<string, string> = {
   chatgpt:
     "Choose Open WebUI if you want to **keep prompts on your Mac** and can run a local model with external tools off. Stay with ChatGPT if you want web citations without configuring a search provider.",
   "ableton-live":
-    "For live sets, Ableton Live lets you **keep the drums playing across scene changes**. For studio work, openDAW kept our clip exactly where we placed it, but the exported WAV needed a quarter-second trim before looping.",
+    "Choose openDAW to **build a beat with built-in instruments** or Helio to write a melody. Keep Ableton Live if you piece together a vocal from several takes.",
   sibelius:
     "MuseScore Studio kept **every transposed note** when we reopened our short score as MusicXML. Use it to share a transposed part. Keep the Sibelius parts for rehearsal until you’ve checked the page turns.",
   audition:
@@ -71,7 +71,7 @@ const recommendations: Record<string, string> = {
     "Choose Squoosh for a photo that **must stay on your device**. TinyPNG accepts a batch in one upload.",
   word: "Keep a contract in Word if a reviewer may need to **reject a deleted table row**. One reviewer reported losing revisions inside tables. WordCraft works for comparing separate DOCX drafts offline.",
   excel:
-    "Move a budget to GridCraft if you mainly update figures and recalculate totals in an XLSX file. Keep **macro-driven reports** in Excel. The Store edition of GridCraft downloads an XLSX copy without the VBA code.",
+    "Move a budget to GridCraft if you mainly update figures and recalculate totals in an XLSX file. Keep **macro-driven reports** in Excel. The Agent-Native version of GridCraft downloads an XLSX copy without the VBA code.",
   "google-sheets":
     "Univer Sheets matched Google Sheets on **all eight order totals**. Use it for a private copy of a budget. Stay in Google Sheets for a live price list, a record of who changed a figure or an Excel file you need to return.",
   powerpoint:
@@ -101,7 +101,7 @@ const recommendations: Record<string, string> = {
   "apple-notes":
     "Choose Memos for a private Markdown notebook on your Mac. Keep a separate copy of your attachments. Stay in Apple Notes if you **search inside scans** or share an iCloud checklist.",
   onenote:
-    "Keep **drawings you’ll edit again** in OneNote. For local text notes, NoteCraft for Mac kept our edits. If you sketch in the browser demo, take a screenshot before closing the tab.",
+    "Keep **drawings you’ll edit again** in OneNote. For local text notes, NoteCraft’s own Mac app kept our edits. If you sketch in the browser demo, take a screenshot before closing the tab.",
   typora:
     "Choose StackEdit if you like to check image paths beside the pictures they load. Stay with Typora if you want to **resize tables by dragging** and insert rows directly in the finished table.",
   "google-calendar":

@@ -6,9 +6,9 @@ import type { ReviewQuote } from "../types";
 export const wordcraftHighlights: ReviewQuote[] = [
   {
     kind: "good",
-    text: "Just get a nice document going -> print -> pdf. Very easy.",
+    text: "hasn't crashed on me and has 90% of the features already there.",
     source: "Hacker News, 2026",
-    url: "https://news.ycombinator.com/item?id=50052553",
+    url: "https://news.ycombinator.com/item?id=50046901",
   },
   {
     kind: "bad",

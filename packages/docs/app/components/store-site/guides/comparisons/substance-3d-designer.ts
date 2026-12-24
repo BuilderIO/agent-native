@@ -6,7 +6,6 @@ export const substance3dDesigner: GuideData = {
   feedback: [
     {
       name: "Substance 3D Designer",
-      love: "Building from connected blocks, and the materials that come out.",
       miss: "One artist says complex materials take a lot of effort to make.",
       quotes: [
         {
@@ -18,100 +17,19 @@ export const substance3dDesigner: GuideData = {
     },
     {
       name: "MaterialCraft",
-      miss: "Fewer limits on fine detail. On its bug tracker, someone who retried a purchased Designer project on version 0.5.0 wrote that most of the problems were fixed, and it worked at 512 pixels. It still failed at 1024, a normal size for that material. Another found that some noises fail at higher scales.",
-    },
-    {
-      name: "Material Maker",
-      love: "One person who left Designer for it loves the field texture they made, and being a step further from Adobe.",
+      miss: "One person reported that some library noises fail at higher scales.",
+      quotes: [
+        {
+          text: "some library noises fail at higher scales",
+          source: "GitHub, 2026",
+          href: "https://github.com/storytold/materialcraft/issues/548",
+        },
+      ],
     },
   ],
   grid: {
     apps: ["Substance 3D Designer", "MaterialCraft", "Material Maker"],
     rows: [
-      {
-        id: "publish-sbsar",
-        name: "Publishing SBSAR",
-        values: ["verified", "missing", "missing"],
-        note: "MaterialCraft saves its own MCMAT file instead. Its makers list TextureCraft as the app that reads it. Material Maker’s export menu doesn’t list SBSAR either.",
-        sources: [
-          "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/publishing-substance-3d-asset-files-sbsar",
-          "https://github.com/storytold/materialcraft/blob/v0.5.0/README.md",
-          "https://github.com/RodZill4/material-maker/blob/7d6daae3c74c09720afe4138ce09699ab3591ce1/material_maker/doc/export.rst#L5-L22",
-        ],
-        tested: [1, 2],
-      },
-      {
-        id: "outside-fonts",
-        name: "Your own fonts",
-        values: ["verified", "partial", "verified"],
-        note: "MaterialCraft uses a font saved with the project, but has no command to add one. If the font is missing, it uses a plain one and doesn’t warn you. Material Maker’s manual says it opens TTF and OTF fonts.",
-        sources: [
-          "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/resources/font-resource",
-          "https://github.com/storytold/materialcraft/blob/v0.5.0/crates/formats/tests/font_fallback.rs",
-          "https://github.com/RodZill4/material-maker/blob/7d6daae3c74c09720afe4138ce09699ab3591ce1/material_maker/doc/node_simple_text.rst#L23-L41",
-        ],
-        tested: [1],
-      },
-      {
-        id: "sbs-projects",
-        name: "Opening SBS projects",
-        values: ["verified", "partial", "missing"],
-        note: "Five of the eight shared projects we opened in MaterialCraft gave usable images. Colors may need a different export setting, and its makers don’t promise that every project survives. Material Maker opens only its own projects.",
-        sources: [
-          "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/publishing-substance-3d-asset-files-sbsar",
-          "https://github.com/storytold/materialcraft/issues/376#issuecomment-7606990116",
-          "https://github.com/RodZill4/material-maker/blob/7d6daae3c74c09720afe4138ce09699ab3591ce1/material_maker/main_window.gd#L820-L835",
-        ],
-        tested: [1],
-      },
-      {
-        id: "adjust-in-painter",
-        name: "Adjusting a material in a painting app",
-        values: ["verified", "partial", "partial"],
-        note: "Designer’s sliders work in Substance 3D Painter. MaterialCraft’s work in TextureCraft’s desktop app, but the browser edition of TextureCraft only shows them. After reconnecting the color control, we changed the bricks from yellow to blue inside Material Maker. It crashed once in our test on Linux, then worked when we ran it again. We haven’t moved an adjustable material from it to another app.",
-        sources: [
-          "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/manage-parameters/exposing-a-parameter",
-          "https://github.com/storytold/texturecraft/blob/v0.7.4/crates/engine/tests/it/materialcraft_link.rs",
-          "https://github.com/RodZill4/material-maker/blob/7d6daae3c74c09720afe4138ce09699ab3591ce1/material_maker/doc/user_interface_paint_panel.rst#L135-L145",
-        ],
-        tested: [2],
-      },
-      {
-        id: "ready-made-blocks",
-        name: "Ready-made patterns and noises",
-        values: ["verified", "partial", "verified"],
-        note: "MaterialCraft has a large library. Of its 180 patterns, noises and finished materials, 163 worked with its command-line tool. The rest showed an error or were still running after a minute. We changed the brick pattern in Material Maker on Linux.",
-        sources: [
-          "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/nodes-reference-for-substance-graphs/node-library/texture-generators/texture-generators",
-          "https://github.com/storytold/materialcraft/issues/548",
-          "https://github.com/RodZill4/material-maker/blob/7d6daae3c74c09720afe4138ce09699ab3591ce1/material_maker/doc/node_pattern_bricks.rst#L4-L26",
-        ],
-        tested: [1, 2],
-      },
-      {
-        id: "svg-artwork",
-        name: "SVG artwork",
-        values: ["partial", "partial", "partial"],
-        note: "Designer and MaterialCraft leave out an SVG’s text unless you turn it into shapes first. Designer also doesn’t support gradients, and MaterialCraft leaves out linked pictures. On Linux, Material Maker kept our picture’s triangle and gradient but lost its text.",
-        sources: [
-          "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/resources/vector-graphics-svg-resource/vector-graphics-svg-resource",
-          "https://github.com/storytold/materialcraft/blob/v0.5.0/docs/atomic-workflow.md",
-          "https://github.com/RodZill4/material-maker/blob/7d6daae3c74c09720afe4138ce09699ab3591ce1/material_maker/doc/node_simple_image.rst#L21-L34",
-        ],
-        tested: [1, 2],
-      },
-      {
-        id: "image-export",
-        name: "Exporting finished images",
-        values: ["verified", "verified", "verified"],
-        note: "Designer and MaterialCraft save PNG, TGA, EXR and more. In a browser, MaterialCraft downloads all the images in one ZIP. Material Maker’s Blender export gave us PNG and EXR images on Linux.",
-        sources: [
-          "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/exporting-bitmaps",
-          "https://github.com/storytold/materialcraft/blob/v0.5.0/README.md",
-          "https://github.com/RodZill4/material-maker/blob/7d6daae3c74c09720afe4138ce09699ab3591ce1/material_maker/doc/export.rst#L13-L18",
-        ],
-        tested: [1, 2],
-      },
       {
         id: "connected-blocks",
         name: "Building materials from connected blocks",
@@ -137,6 +55,89 @@ export const substance3dDesigner: GuideData = {
         tested: [1, 2],
       },
       {
+        id: "sbs-projects",
+        name: "Opening SBS projects",
+        values: ["verified", "partial", "missing"],
+        note: "We tried 12 Designer projects in MaterialCraft’s web edition. All 12 opened in MaterialCraft, 7 of the 12 saved copies opened in Designer with our change in place and no repair, and 4 of those 7 looked right to both of our AI readers. MaterialCraft’s makers don’t promise you can take every change back, so keep the original and work on a copy. SBS isn’t one of the project types Material Maker lists.",
+        sources: [
+          "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/publishing-substance-3d-asset-files-sbsar",
+          "https://github.com/storytold/materialcraft/issues/376#issuecomment-7606990116",
+          "https://github.com/RodZill4/material-maker/blob/7d6daae3c74c09720afe4138ce09699ab3591ce1/material_maker/main_window.gd#L820-L835",
+        ],
+        tested: [1],
+      },
+      {
+        id: "ready-made-blocks",
+        name: "Ready-made patterns and noises",
+        values: ["verified", "partial", "verified"],
+        note: "MaterialCraft has a large library. Of its 180 patterns, noises and finished materials, 163 worked with its command-line tool on a Mac at 1024 pixels. The other 17 didn't. We changed the brick pattern in Material Maker on Linux.",
+        sources: [
+          "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/nodes-reference-for-substance-graphs/node-library/texture-generators/texture-generators",
+          "https://github.com/storytold/materialcraft/issues/548",
+          "https://github.com/RodZill4/material-maker/blob/7d6daae3c74c09720afe4138ce09699ab3591ce1/material_maker/doc/node_pattern_bricks.rst#L4-L26",
+        ],
+        tested: [1, 2],
+      },
+      {
+        id: "image-export",
+        name: "Exporting finished images",
+        values: ["verified", "verified", "verified"],
+        note: "Designer and MaterialCraft save PNG, TGA, EXR and more. In the Mac app, we exported a height map as a 16-bit PNG. Material Maker’s Blender export gave us PNG and EXR images on Linux.",
+        sources: [
+          "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/exporting-bitmaps",
+          "https://github.com/storytold/materialcraft/blob/v0.5.0/README.md",
+          "https://github.com/RodZill4/material-maker/blob/7d6daae3c74c09720afe4138ce09699ab3591ce1/material_maker/doc/export.rst#L13-L18",
+        ],
+        tested: [1, 2],
+      },
+      {
+        id: "publish-sbsar",
+        name: "Publishing SBSAR",
+        values: ["verified", "missing", "missing"],
+        note: "MaterialCraft saves its own MCMAT file instead. Its makers list TextureCraft as the app that reads it. Material Maker’s export menu doesn’t list SBSAR either.",
+        sources: [
+          "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/publishing-substance-3d-asset-files-sbsar",
+          "https://github.com/storytold/materialcraft/blob/v0.5.0/README.md",
+          "https://github.com/RodZill4/material-maker/blob/7d6daae3c74c09720afe4138ce09699ab3591ce1/material_maker/doc/export.rst#L5-L22",
+        ],
+        tested: [2],
+      },
+      {
+        id: "frames-and-comments",
+        name: "Frames and comments",
+        values: ["verified", "verified", "verified"],
+        note: "Label parts of a large project. MaterialCraft’s guide describes frames and comments. Material Maker’s manual describes a comment box that frames the blocks you’ve selected.",
+        sources: [
+          "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/learning-tutorials/essentials/best-practices/graph-creation-etiquette",
+          "https://github.com/storytold/materialcraft/blob/v0.5.0/docs/atomic-workflow.md",
+          "https://github.com/RodZill4/material-maker/blob/7d6daae3c74c09720afe4138ce09699ab3591ce1/material_maker/doc/node_miscellaneous_comment.rst#L4-L14",
+        ],
+      },
+      {
+        id: "svg-artwork",
+        name: "SVG artwork",
+        values: ["partial", "partial", "partial"],
+        note: "Designer and MaterialCraft leave out an SVG’s text unless you turn it into shapes first. Designer also doesn’t support gradients, and MaterialCraft leaves out linked pictures. On Linux, Material Maker kept our picture’s triangle and gradient but lost its text.",
+        sources: [
+          "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/resources/vector-graphics-svg-resource/vector-graphics-svg-resource",
+          "https://github.com/storytold/materialcraft/blob/v0.5.0/docs/atomic-workflow.md",
+          "https://github.com/RodZill4/material-maker/blob/7d6daae3c74c09720afe4138ce09699ab3591ce1/material_maker/doc/node_simple_image.rst#L21-L34",
+        ],
+        tested: [2],
+      },
+      {
+        id: "adjust-in-painter",
+        name: "Adjusting a material in a painting app",
+        values: ["verified", "partial", "partial"],
+        note: "Designer’s sliders work in Substance 3D Painter. MaterialCraft’s work in TextureCraft’s desktop app if both apps are installed, but the browser edition of TextureCraft only shows them. After reconnecting the color control, we changed the bricks from yellow to blue inside Material Maker. It crashed once in our test on Linux, then worked when we ran it again. We haven’t moved an adjustable material from it to another app.",
+        sources: [
+          "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/manage-parameters/exposing-a-parameter",
+          "https://github.com/storytold/texturecraft/blob/v0.7.4/crates/engine/tests/it/materialcraft_link.rs",
+          "https://github.com/RodZill4/material-maker/blob/7d6daae3c74c09720afe4138ce09699ab3591ce1/material_maker/doc/user_interface_paint_panel.rst#L135-L145",
+        ],
+        tested: [2],
+      },
+      {
         id: "blur",
         name: "Blur",
         values: ["verified", "verified", "verified"],
@@ -145,18 +146,6 @@ export const substance3dDesigner: GuideData = {
           "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/nodes-reference-for-substance-graphs/atomic-nodes/blur",
           "https://github.com/storytold/materialcraft/blob/v0.5.0/docs/atomic-parity-improvements.md",
           "https://github.com/RodZill4/material-maker/blob/7d6daae3c74c09720afe4138ce09699ab3591ce1/material_maker/doc/node_filter_blur.rst#L1-L25",
-        ],
-        tested: [1],
-      },
-      {
-        id: "directional-blur",
-        name: "Blur in one direction",
-        values: ["verified", "verified", "verified"],
-        note: "Soften detail along an angle you choose.",
-        sources: [
-          "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/nodes-reference-for-substance-graphs/atomic-nodes/directional-blur",
-          "https://github.com/storytold/materialcraft/blob/v0.5.0/docs/atomic-parity-improvements.md",
-          "https://github.com/RodZill4/material-maker/blob/7d6daae3c74c09720afe4138ce09699ab3591ce1/material_maker/doc/node_filter_blur_directional.rst#L4-L32",
         ],
         tested: [1],
       },
@@ -170,7 +159,40 @@ export const substance3dDesigner: GuideData = {
           "https://github.com/storytold/materialcraft/blob/v0.5.0/docs/atomic-parity-improvements.md",
           "https://github.com/RodZill4/material-maker/blob/7d6daae3c74c09720afe4138ce09699ab3591ce1/material_maker/doc/node_filter_sharpen.rst#L4-L24",
         ],
-        tested: [1],
+      },
+      {
+        id: "directional-blur",
+        name: "Blur in one direction",
+        values: ["verified", "verified", "verified"],
+        note: "Soften detail along an angle you choose.",
+        sources: [
+          "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/nodes-reference-for-substance-graphs/atomic-nodes/directional-blur",
+          "https://github.com/storytold/materialcraft/blob/v0.5.0/docs/atomic-parity-improvements.md",
+          "https://github.com/RodZill4/material-maker/blob/7d6daae3c74c09720afe4138ce09699ab3591ce1/material_maker/doc/node_filter_blur_directional.rst#L4-L32",
+        ],
+      },
+      {
+        id: "outside-fonts",
+        name: "Your own fonts",
+        values: ["verified", "partial", "verified"],
+        note: "MaterialCraft uses a font saved with the project. If the font is missing, it substitutes another without warning. We found no command to add a font. Material Maker’s manual says it opens TTF and OTF fonts.",
+        sources: [
+          "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/resources/font-resource",
+          "https://github.com/storytold/materialcraft/blob/v0.5.0/crates/formats/tests/font_fallback.rs",
+          "https://github.com/RodZill4/material-maker/blob/7d6daae3c74c09720afe4138ce09699ab3591ce1/material_maker/doc/node_simple_text.rst#L23-L41",
+        ],
+      },
+      {
+        id: "navigation-pins",
+        name: "Bookmarks in a large project",
+        values: ["verified", "verified", "missing"],
+        note: "Jump between marked spots. We found no way to bookmark a spot in a Material Maker 1.8 graph on Mac.",
+        sources: [
+          "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/learning-tutorials/essentials/best-practices/graph-creation-etiquette",
+          "https://github.com/storytold/materialcraft/blob/v0.5.0/docs/atomic-workflow.md",
+          "",
+        ],
+        tested: [2],
       },
       {
         id: "channel-shuffle",
@@ -181,6 +203,17 @@ export const substance3dDesigner: GuideData = {
           "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/nodes-reference-for-substance-graphs/atomic-nodes/channel-shuffle",
           "https://github.com/storytold/materialcraft/blob/v0.5.0/docs/atomic-parity-improvements.md",
           "https://github.com/RodZill4/material-maker/blob/7d6daae3c74c09720afe4138ce09699ab3591ce1/material_maker/doc/node_filter_combine.rst#L4-L18",
+        ],
+      },
+      {
+        id: "fx-maps",
+        name: "FX-Maps",
+        values: ["verified", "verified", "partial"],
+        note: "Scatter and repeat shapes by rule. Material Maker can use an image to vary each copy’s place, size and angle, but we couldn’t confirm rules that run separately for each copy.",
+        sources: [
+          "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-function-graphs/fx-maps/how-it-works",
+          "https://github.com/storytold/materialcraft/blob/v0.5.0/docs/atomic-workflow.md",
+          "https://github.com/RodZill4/material-maker/blob/7d6daae3c74c09720afe4138ce09699ab3591ce1/material_maker/doc/node_transform_tiler_advanced.rst#L4-L27",
         ],
         tested: [1],
       },
@@ -206,53 +239,18 @@ export const substance3dDesigner: GuideData = {
           "https://github.com/RodZill4/material-maker/blob/7d6daae3c74c09720afe4138ce09699ab3591ce1/material_maker/doc/nodes_common.rst#L67-L87",
         ],
       },
-      {
-        id: "fx-maps",
-        name: "FX-Maps",
-        values: ["verified", "verified", "partial"],
-        note: "Scatter and repeat shapes by rule. Material Maker can use an image to vary each copy’s place, size and angle, but we couldn’t confirm rules that run separately for each copy.",
-        sources: [
-          "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-function-graphs/fx-maps/how-it-works",
-          "https://github.com/storytold/materialcraft/blob/v0.5.0/docs/atomic-workflow.md",
-          "https://github.com/RodZill4/material-maker/blob/7d6daae3c74c09720afe4138ce09699ab3591ce1/material_maker/doc/node_transform_tiler_advanced.rst#L4-L27",
-        ],
-        tested: [1],
-      },
-      {
-        id: "frames-and-comments",
-        name: "Frames and comments",
-        values: ["verified", "verified", "verified"],
-        note: "Label parts of a large project. We used the frames in MaterialCraft. Comments are from its documentation. Material Maker’s manual describes a comment box that frames the blocks you’ve selected.",
-        sources: [
-          "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/learning-tutorials/essentials/best-practices/graph-creation-etiquette",
-          "https://github.com/storytold/materialcraft/blob/v0.5.0/docs/atomic-workflow.md",
-          "https://github.com/RodZill4/material-maker/blob/7d6daae3c74c09720afe4138ce09699ab3591ce1/material_maker/doc/node_miscellaneous_comment.rst#L4-L14",
-        ],
-        tested: [1],
-      },
-      {
-        id: "navigation-pins",
-        name: "Bookmarks in a large project",
-        values: ["verified", "verified", "unknown"],
-        note: "Jump between marked spots. We found no bookmarks in Material Maker on Linux, but we couldn’t rule them out.",
-        sources: [
-          "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/learning-tutorials/essentials/best-practices/graph-creation-etiquette",
-          "https://github.com/storytold/materialcraft/blob/v0.5.0/docs/atomic-workflow.md",
-          "",
-        ],
-      },
     ],
   },
   questions: [
     [
       "Can someone else adjust the material I make?",
-      "**If your team works with SBSAR files, stay with Designer.** It publishes a file with only the controls you choose. Material Maker exports finished images. One of its material types also exports a live shader for Godot, Unity and Unreal, but your own sliders become fixed values in the Godot and Unity versions. MaterialCraft has its own format, and its makers say that keeps the sliders working in TextureCraft’s desktop app.",
+      "**If your team works with SBSAR files, stay with Designer.** It publishes a file with only the controls you choose. Material Maker exports finished images. One of its material types also exports a live shader for Godot, Unity and Unreal, but your own sliders become fixed values in the Godot and Unity versions. MaterialCraft has its own format, and its makers say that keeps the sliders working in TextureCraft’s desktop app if both apps are installed.",
       "Material Maker’s live shaders",
       "https://rodzill4.github.io/material-maker/doc/node_material_dynamic.html",
     ],
     [
       "Which free app is closest to Designer?",
-      "MaterialCraft looks closest and opens SBS projects. Material Maker works on the same idea and has been around longer.",
+      "MaterialCraft looks closest and lists SBS import. Material Maker works on the same idea and has been around longer.",
       "MaterialCraft on GitHub",
       "https://github.com/storytold/materialcraft",
     ],
@@ -282,9 +280,9 @@ export const substance3dDesigner: GuideData = {
     ],
   ],
   gridIntro:
-    "**MaterialCraft has most of the everyday tools and a big library. Designer still wins on what happens afterward**, because its SBSAR files carry your sliders into other apps. Material Maker has most of the building tools too, but it can’t open SBS projects.",
+    "**MaterialCraft has most of the everyday tools and a big library. Designer still wins on what happens afterward**, because its SBSAR files carry your sliders into other apps. Material Maker has most of the building tools too, but SBS isn’t one of the project types it lists.",
   takeaway:
-    "**Stay with Substance 3D Designer** if other people adjust your materials, or if you rely on its library.\n\n**Look at Material Maker** if you make materials for games or your own 3D work and don’t have Designer projects to bring along. Its manual says it exports for Unity, Unreal and Godot. On Linux, its Blender export gave us six images that opened. In a separate test there, the app crashed once, then worked when we ran it again. Try it on something small first.\n\n**Try MaterialCraft** if you have SBS projects or want a layout like Designer’s, and only need the finished images. Open copies of the projects you care about most before you cancel anything.",
+    "**Stay with Substance 3D Designer** if other people adjust your materials, or if you rely on its library.\n\n**Look at Material Maker** if you make materials for games or your own 3D work and don’t have Designer projects to bring along. Its manual says it exports for Unity, Unreal and Godot. On Linux, its Blender export gave us six images that opened. In a separate test there, the app crashed once, then worked when we ran it again. Try it on something small first.\n\n**Try MaterialCraft** if you want to build materials from scratch in a layout like Designer’s and only need the finished images.",
   method:
-    "We checked Substance 3D Designer against Adobe’s documentation and didn’t run it. We tried 14 of the 18 tools in MaterialCraft 0.5.0, in a browser or with its command-line tool on a Mac, and opened eight shared Designer projects in it. The other four rows come from its makers’ documentation and source code. We also tried its 180 ready-made patterns, noises and materials with its command-line tool. 163 worked, and the rest showed an error or were still running after a minute.\n\nWe tried Material Maker 1.8 on Linux. Each row says what we tried, and the rest comes from its documentation and source code. An unknown counts as no. Performance isn’t graded because we haven’t timed these apps on the same material.",
+    "We took Substance 3D Designer’s features from Adobe’s documentation. Designer sets the compatibility standard because SBS is its own format. We didn’t measure that grade. Get installs MaterialCraft’s web edition. We used the Mac app and command-line tool for the tile and image exports. We also checked the makers’ documentation and source code. We tried 12 Designer projects in MaterialCraft’s web edition (0.5.0) and Designer 16.1.2, both on Mac. Other people made and published all 12. Five are metals built from the same six blocks with different values. We opened each one in MaterialCraft within 15 minutes, changed one value, saved it as SBS and opened the copy in Designer next to the original with the same change. Partway through, we set a 30-minute limit for recalculating after the change. Two projects got a second try because the first ended without a result, and only the second counts. All 12 opened in MaterialCraft, 7 of the 12 saved copies opened in Designer with our change in place and no repair, and 4 of those 7 looked right to both of our AI readers. Two of the 7, a stone and a rust, showed finer detail than the originals. MaterialCraft saves a picture size of 1024 px into the copy. Those originals set none, so Designer draws them at 256 px. The readers disagreed about the last one, a set of wood planks. The other five copies are the metals. They opened in Designer without the connections between their blocks, and our change wasn’t in place there. In MaterialCraft, their specular and gloss pictures were black, though the originals show colors in Designer. We didn’t score how the other seven looked inside MaterialCraft, because we hadn’t set the two apps to the same picture size or the same 3D light. That was our mistake, and we decided to leave that comparison out after seeing the readers’ answers. We need at least 20 varied projects for a letter, so we only show the counts. We also tried MaterialCraft’s 180 ready-made patterns, noises and materials with its command-line tool. 163 worked. The other 17 didn't.\n\nWe checked Material Maker 1.8 on Linux and on a Mac. On Linux we checked connected blocks, the library, the 3D preview, SVG artwork, exports, SBSAR publishing and adjustable materials. On the Mac we looked for graph bookmarks. We also tried to open one SBS file there, which we’d made ourselves with MaterialCraft, and nothing opened. Material Maker’s code only loads its own two project file types, so its compatibility score is 0. Each row says what we tried, and the rest comes from its documentation and source code. We calculate the feature score twice, first skipping unknowns and then counting them as missing. If the letters match, we use the lower score. We give no grade if the letters differ or more than one in five features is unknown. Performance isn’t graded because we haven’t timed these apps on the same material.",
 };

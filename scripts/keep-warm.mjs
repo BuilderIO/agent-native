@@ -32,7 +32,7 @@
 // fetch). Use --strict for monitoring so a partial outage cannot be reported
 // as healthy.
 
-import { readFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -202,6 +202,7 @@ async function main() {
     : [];
   const shellByName = new Map(shellResults.map((r) => [r.name, r]));
 
+  const samples = {};
   let warmed = 0;
   const slowApps = [];
   const pressuredApps = [];
@@ -226,10 +227,16 @@ async function main() {
           pressure ? ` ${pressure.label}` : ""
         }${slow ? `  SLOW (>${SLOW_HEALTH_MS}ms — cold or degrading)` : ""}`,
       );
+      samples[r.name] = pressured
+        ? "Database pressure"
+        : slow
+          ? "Slow response"
+          : null;
       if (slow) slowApps.push(r.name);
       if (pressured) pressuredApps.push({ name: r.name, ...pressure });
       if (pressure?.measured) measuredPressureApps.push(r.name);
     } else {
+      samples[r.name] = !r.ok ? "Health endpoint failed" : "Page failed";
       const reason = !r.ok ? r.error : `shell: ${shell?.error}`;
       console.log(`  ✗ ${r.name.padEnd(12)} ${reason}`);
     }
@@ -256,6 +263,13 @@ async function main() {
     console.log(
       "\n  ! no app reported database pressure — this check is dark, not clean.",
     );
+  }
+
+  if (strict && process.env.HEALTH_SAMPLES) {
+    if (!measuredPressureApps.length)
+      samples.pressure = "Database pressure probe unavailable";
+    else samples.pressure = null;
+    await writeFile(process.env.HEALTH_SAMPLES, JSON.stringify(samples));
   }
 
   if (strict && slowApps.length > 0) process.exit(1);

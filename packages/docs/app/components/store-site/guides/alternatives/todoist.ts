@@ -9,14 +9,7 @@ export const todoistAlternatives: AlternativesGuide = {
   original: {
     intro:
       "Todoist is a to-do list that turns a typed sentence into a task with a date.",
-    slides: [
-      {
-        src: "/store-preview/guides/todoist/official-todoist.webp",
-        alt: "Todoist’s Today view with tasks from three projects in one list",
-        caption: "Todoist, the Today view. This is the maker’s own picture.",
-        source: "https://www.todoist.com/brand-assets/todoist-screenshots.zip",
-      },
-    ],
+    slides: [],
     review: {
       intro:
         "Todoist is a plain list that you type sentences into. Write “water the plants every Friday” and you get a repeating task with the date already set. Its Today view then gathers what’s due from all your projects, so you can ignore everything else until tomorrow.",
@@ -26,7 +19,7 @@ export const todoistAlternatives: AlternativesGuide = {
         "**You can say your list out loud.** Todoist’s Ramble mode listens while you talk and splits what you say into separate tasks. The free plan includes ten sessions a month, shared with Todoist’s other capture tool.",
       ],
       bad: [
-        "**You can run out of projects quickly.** The free plan stops at five of your own, and a project inside another project counts too.",
+        "**You can run out of projects quickly.** The free plan stops at five personal projects and five team projects, and a project inside another project counts too.",
         "**You can’t hide a task until it’s time to start.** Todoist has no start dates. Its own advice is to add a second “start” task with an earlier date, which gets old if you plan months ahead.",
         "**Big projects hit a ceiling that paying won’t lift.** On every plan, a project holds 300 open tasks and 20 sections. After that you have to split it up.",
       ],
@@ -96,7 +89,7 @@ export const todoistAlternatives: AlternativesGuide = {
           "**Your Todoist projects can come with you.** Its guide says the importer brings in open tasks, subtasks, labels and due dates. You choose which projects to take, and it never changes what’s already in Super Productivity. The importer needs a key from Todoist’s settings and can’t read CSV files.",
         ],
         bad: [
-          "**The Store edition doesn’t sync.** To use the same list on your phone and computer, get the apps from Super Productivity’s site and connect each device to a sync service.",
+          "**The Agent-Native version doesn’t sync.** To use the same list on your phone and computer, get the apps from Super Productivity’s site and connect each device to a sync service.",
           "**Moving in flattens some of your order.** Projects that sat inside other projects end up side by side, and subtasks lose their labels.",
           "**The iPhone app needs you to open it.** A reminder you set on your computer only reaches the iPhone once you’ve opened the app there.",
         ],
@@ -127,14 +120,14 @@ export const todoistAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I use Super Productivity on my phone and computer together?",
-            a: "Yes, once you’ve set up syncing on both. Its makers describe the Dropbox route as stable. Their own service encrypts everything with a password only you hold, but it’s still in testing. The edition in our Store keeps your tasks on one computer, so for this you’d get the apps from Super Productivity’s own site.",
+            a: "Yes, once you’ve set up syncing on both. Its makers describe the Dropbox route as stable. Their own service encrypts everything with a password only you hold, but it’s still in testing. The Agent-Native version keeps your tasks on one computer, so for this you’d get the apps from Super Productivity’s own site.",
             sources: [
               [
                 "Super Productivity’s guide",
                 "https://super-productivity.com/docs/how-to/choose-sync-backend/",
               ],
               [
-                "The app’s Store page",
+                "The app’s page",
                 "https://www.agent-native.com/apps/store/super-productivity/",
               ],
             ],
@@ -155,19 +148,40 @@ export const todoistAlternatives: AlternativesGuide = {
     vikunja: {
       intro:
         "Vikunja is a free task app for one person or a whole team, which you can run on your own server.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/guides/todoist/board-vikunja.webp",
+          alt: "Vikunja with the exhibition tasks as cards on a board",
+          caption: "Vikunja, the exhibition tasks on a board.",
+        },
+        {
+          src: "/store-preview/guides/todoist/list-vikunja.webp",
+          alt: "Vikunja with the exhibition tasks as a list",
+          caption: "Vikunja, the same tasks as a list.",
+        },
+        {
+          src: "/store-preview/guides/todoist/timeline-vikunja.webp",
+          alt: "Vikunja with ten exhibition tasks as bars on a timeline from December 21 to 30",
+          caption: "Vikunja, the same tasks on a timeline.",
+        },
+        {
+          src: "/store-preview/guides/todoist/table-vikunja.webp",
+          alt: "Vikunja with the exhibition tasks in a table",
+          caption: "Vikunja, the same tasks in a table.",
+        },
+      ],
       review: {
         intro:
           "Vikunja is closer to a small project board than a pocket to-do list. You open a project in your browser and look at the same tasks as a list, cards, a table or bars on a timeline. It runs on a server, either yours or one its makers look after for a monthly fee.",
         good: [
           "**You can share a project by link.** Guests don’t need an account. To assign tasks to teammates on Vikunja’s hosted service, choose a Family or Organization plan.",
-          "**You can still type tasks the way you talk.** Vikunja’s guide explains how to add a date as you type a task.",
+          "**You can still type tasks the way you talk.** We typed “every 2 weeks” in one task and “next monday at 10:00” in another. Vikunja set the repeat on the first and the date and time on the second, and picked up the labels and the one priority we typed.",
           "**You can run it on your own server for free.** On your own server, projects, tasks and people are unlimited. A few extras, such as a built-in timer, need a paid add-on that’s still in private testing.",
         ],
         bad: [
           "**Someone has to keep the server going.** Updates and backups are yours to handle. If you’d rather not, hosting starts at €4 a month for one person and €10 for a household of up to five.",
           "**It isn’t ready for your phone yet.** The Android app is a test version and the iPhone one is still to come. Until then you’d use it in the phone’s browser.",
-          "**Repeating tasks are simpler than Todoist’s.** It can repeat every two weeks or on the 15th of each month. “Every two weeks on Tuesday” and “the first Tuesday of the month” don’t work yet.",
+          "**Repeating tasks are simpler than Todoist’s.** It can repeat every two weeks or on the 15th of each month. “Every two weeks on Tuesday” and “the first Tuesday of the month” don’t work yet. When we typed “every 2 weeks”, Vikunja also set today as the due date.",
         ],
         quotes: [
           {
@@ -186,7 +200,7 @@ export const todoistAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can Vikunja import my Todoist account?",
-            a: "Yes, but on your own server the Todoist option starts switched off. Whoever runs the server has to turn it on using a key from Todoist’s developer site. Vikunja’s guide also lists CSV imports.",
+            a: "Yes, but on your own server the Todoist option starts switched off. Whoever runs the server has to turn it on using a key from Todoist’s developer site. Vikunja’s guide also lists CSV imports. In a two-row CSV we made in Todoist’s layout, Vikunja’s own column choices would have given two untitled tasks without dates, so check the columns before importing. After we set the title and due date columns in Vikunja, both names and the plain date arrived, a label written as @Rooms stayed in the title, and “every Friday” arrived with no date, no repeat and no warning.",
             sources: [
               ["Vikunja’s guide", "https://vikunja.io/docs/config-options/"],
               ["Vikunja’s guide", "https://vikunja.io/help/import-and-export/"],

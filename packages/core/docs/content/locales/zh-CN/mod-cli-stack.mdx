@@ -47,12 +47,12 @@ CLI 会在单独的文件夹中，将补丁应用到当前提交或现有模组�
 
 请勿在有模组的副本中提交改动或切换分支。CLI 会将模组关联到你最初使用的分支或提交。
 
-- `install` 创建的副本不在任何分支上。在其中提交后，`status` 和 `open` 就找不到你的模组了。提交前先运行 `git switch -c my-changes`。新分支一开始没有模组。
-- 如果在自己的克隆副本中添加模组后再提交，后续命令会停止并提示 `Checkout changed since publication`。
+- `install` 创建的副本不在任何分支上。在其中提交后，你的模组将不再生效。`status` 和 `open` 会说明这一点，并显示一条命令，用于将你的提交保存到新分支并恢复模组。如果想从一开始就分开，请在提交前先运行 `git switch -c my-changes`。新分支一开始没有模组。
+- 如果在自己的克隆副本中添加模组后再提交，后续命令会停止并提示 `Your saved mods are not active here`，同时显示一条类似的命令。
 
 ## 通过 GitHub URL 安装模组 {#github}
 
-模组无需上架商店。本例适用于 macOS 上的 Ghostty。
+模组无需上架“应用和模组”。本例适用于 macOS 上的 Ghostty。
 
 ```bash
 npx an-mod@latest info https://github.com/BuilderIO/agent-native/tree/main/mods/ghostty-natural-language-terminal --json
