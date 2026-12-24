@@ -213,6 +213,7 @@ export const photoshopAlternatives: AlternativesGuide = {
       },
     },
     compositor: {
+      keepsWindow: true,
       intro:
         "Compositor takes a more Mac-like approach, with less to learn around the canvas. You'll need Apple silicon and macOS 26 or later.",
       review: {

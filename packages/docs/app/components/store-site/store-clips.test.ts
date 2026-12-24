@@ -18,6 +18,19 @@ function missingFiles(files: string[]) {
   );
 }
 
+/** Clips in the galleries and app sections of guides and reviews. */
+const guideClips = [
+  ...reviews.flatMap(({ slides }) => slides.map(({ clip }) => clip)),
+  ...alternatives.flatMap(({ slug }) =>
+    Object.values(alternativesGuide(slug)?.apps ?? {}).flatMap(
+      ({ slides = [], review }) => [
+        review?.clip,
+        ...slides.map(({ clip }) => clip),
+      ],
+    ),
+  ),
+].flatMap((clip) => clip ?? []);
+
 it("finds the file behind every Store clip", () => {
   const files = [
     ...mods.flatMap((mod) => {
@@ -34,12 +47,7 @@ it("finds the file behind every Store clip", () => {
         const clip = "clip" in part ? part.clip : undefined;
         return clip ? [clip.src, clip.poster] : [];
       }),
-    ...alternatives.flatMap(({ slug }) => {
-      const guide = alternativesGuide(slug);
-      return Object.values(guide?.apps ?? {}).flatMap(({ review }) =>
-        review?.clip ? [review.clip.src, review.clip.poster] : [],
-      );
-    }),
+    ...guideClips.flatMap(({ src, poster }) => [src, poster]),
   ];
   expect(missingFiles(files)).toEqual([]);
 });
@@ -86,6 +94,7 @@ it("gives every clip's still the clip's own shape", () => {
       const clip = modVideo(mod);
       return clip?.alone ? [{ clip, still: clip.alone.poster }] : [];
     }),
+    ...guideClips.map((clip) => ({ clip, still: clip.poster })),
   ];
   expect(stills.length).toBeGreaterThan(0);
   const misshapen = stills.filter(({ clip, still }) => {
