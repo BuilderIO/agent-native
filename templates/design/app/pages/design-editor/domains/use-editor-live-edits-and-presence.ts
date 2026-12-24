@@ -27,15 +27,7 @@ import { countLockedLayersAcrossFiles } from "@shared/locked-layers";
 import { isRunningAppSourceType } from "@shared/source-mode";
 import { normalizeDesignSourceType } from "@shared/source-mode";
 import { useTheme } from "next-themes";
-import {
-  useState,
-  useEffect,
-  useCallback,
-  useRef,
-  useMemo,
-  type Dispatch,
-  type SetStateAction,
-} from "react";
+import { useState, useEffect, useCallback, useRef, useMemo } from "react";
 
 import { componentInstanceHasLocalOverrides } from "@/components/design/edit-panel/component-section";
 import { findCanvasIframeForScreen } from "@/components/design/multi-screen/iframe-targeting";

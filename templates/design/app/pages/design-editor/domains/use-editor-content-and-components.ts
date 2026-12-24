@@ -14,14 +14,7 @@ import {
 import { readLiteralJsxPropsAtAnchor } from "@shared/local-jsx-visual-edit";
 import { sourcePositionPrecision } from "@shared/source-mode";
 import { sourceContentHash } from "@shared/source-workspace";
-import {
-  useState,
-  useCallback,
-  useRef,
-  useMemo,
-  type Dispatch,
-  type SetStateAction,
-} from "react";
+import { useState, useCallback, useRef, useMemo } from "react";
 import { flushSync } from "react-dom";
 
 import { inspectCodeDataForElement } from "@/components/design/edit-panel/inspect-code-source";
