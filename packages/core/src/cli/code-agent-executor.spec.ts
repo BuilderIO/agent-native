@@ -60,6 +60,7 @@ function restoreEnv(name: string, value: string | undefined): void {
 }
 
 afterEach(() => {
+  vi.unstubAllEnvs();
   delete process.env.AGENT_NATIVE_CODE_AGENTS_HOME;
   delete process.env.AGENT_NATIVE_CODE_AGENT_FAKE_RESPONSE;
   delete process.env.AGENT_NATIVE_CODE_USAGE_FILE;
@@ -191,6 +192,9 @@ describe("executeCodeAgentRun", () => {
     vi.stubEnv("AGENT_NATIVE_DESKTOP_CHILD", "1");
     vi.stubEnv("AGENT_NATIVE_DESKTOP_COMPUTER_MCP_URL", bridge.url);
     vi.stubEnv("AGENT_NATIVE_DESKTOP_COMPUTER_MCP_TOKEN", token);
+    // A loaded runner can stall this real loopback handshake past the 5s
+    // production connect deadline; 12s stays inside the 30s test budget.
+    vi.stubEnv("AGENT_NATIVE_MCP_CLIENT_CONNECT_TIMEOUT_MS", "12000");
     allowDesktopChildComputerMcpLoopback(true);
     const run = createCodeAgentRunRecord({
       goalId: "task",
@@ -258,6 +262,8 @@ describe("executeCodeAgentRun", () => {
     vi.stubEnv("AGENT_NATIVE_DESKTOP_CHILD", "1");
     vi.stubEnv("AGENT_NATIVE_DESKTOP_COMPUTER_MCP_URL", bridge.url);
     vi.stubEnv("AGENT_NATIVE_DESKTOP_COMPUTER_MCP_TOKEN", token);
+    // 12s connect deadline for the real loopback handshake, as above.
+    vi.stubEnv("AGENT_NATIVE_MCP_CLIENT_CONNECT_TIMEOUT_MS", "12000");
     allowDesktopChildComputerMcpLoopback(true);
     let offeredTools: string[] = [];
     const engine = createToolCaptureEngine((names) => {
