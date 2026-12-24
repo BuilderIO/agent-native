@@ -3116,7 +3116,7 @@
         "id": "lightcraft-darkroom",
         "version": 1,
         "base": "84fad67b66816941bd8b35adf86f60ec5155413c",
-        "manifest": "c8c2690f0e8136c3c99c6ee4da72578cbf2fd36852abb4f0d17eb5ef6747482f",
+        "manifest": "9a289559f9335278a3b1cd0939550c6bf28a9b9d88c7de73f00e73edee2b4eee",
         "patch": "ec62da5ec94d18179fc66c7dc495918126063efd34a1d63fb6e74eaa77189223",
         "identity": "ec62da5ec94d18179fc66c7dc495918126063efd34a1d63fb6e74eaa77189223"
       }
