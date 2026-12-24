@@ -787,6 +787,22 @@ credits.set(
     suffix: ", CC0 (1915.723).",
   },
 );
+credits.set("/store-preview/apps/compositor-clip.mp4", {
+  prefix: "Photo: Heceta Head Lighthouse, Yachats, Oregon. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011630340/",
+  suffix: ", Prints and Photographs Division. Cropped.",
+});
+credits.set("/store-preview/apps/drawdb-clip.mp4", {
+  prefix: "",
+  maker: "Sample database made up by us.",
+});
+credits.set("/store-preview/apps/squoosh-clip.mp4", {
+  prefix: "Photo: butterfly at the Sophia M. Sachs Butterfly House, Missouri. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2020742760/",
+  suffix: ", Prints and Photographs Division. Cropped.",
+});
 
 export const pictureCredit = (src: string) => credits.get(src);
 

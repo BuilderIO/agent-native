@@ -9,6 +9,13 @@ import type { App } from "./store-content";
 export type AppClip = StoreClip & { poster: string; alt: string };
 
 const clips: Record<string, AppClip> = {
+  compositor: {
+    src: "/store-preview/apps/compositor-clip.mp4?v=13c3516f56",
+    poster: "/store-preview/apps/compositor-clip.webp?v=447c8645c4",
+    width: 1280,
+    height: 800,
+    alt: "Compositor with a photo of Heceta Head Lighthouse. The rectangle in the small Navigator is dragged to the right, and the view moves from the lighthouse to a red-roofed house, then back to the lighthouse.",
+  },
   deckcraft: {
     src: "/store-preview/apps/deckcraft-clip.mp4?v=5935673234",
     poster: "/store-preview/apps/deckcraft-clip.webp?v=d690a2e8b6",
@@ -22,6 +29,13 @@ const clips: Record<string, AppClip> = {
     width: 1280,
     height: 800,
     alt: "DesignCraft page-layout editor showing a Coastal light article beside a lighthouse photograph; the headline changes from dark ink to clay red and back.",
+  },
+  drawdb: {
+    src: "/store-preview/apps/drawdb-clip.mp4?v=2c70572cf3",
+    poster: "/store-preview/apps/drawdb-clip.webp?v=31a1274f72",
+    width: 1280,
+    height: 800,
+    alt: "drawDB with a made-up botanic garden database of eleven linked tables. The plants table is dragged up between two others, its lines follow, and then it goes back.",
   },
   effectcraft: {
     src: "/store-preview/apps/effectcraft-clip.mp4?v=6ace62dbad",
@@ -78,6 +92,13 @@ const clips: Record<string, AppClip> = {
     width: 1280,
     height: 744,
     alt: "SoundCraft audio editor with six waveform tracks playing; the playhead moves across the tracks and returns to the beginning. Cropped.",
+  },
+  squoosh: {
+    src: "/store-preview/apps/squoosh-clip.mp4?v=5c92f30186",
+    poster: "/store-preview/apps/squoosh-clip.webp?v=51c7c9d930",
+    width: 1280,
+    height: 800,
+    alt: "A butterfly on green and pink leaves in Squoosh. The comparison line moves left to show the photo in eight colors, then right to show the original, and back to the middle.",
   },
   vectorcraft: {
     src: "/store-preview/apps/vectorcraft-clip.mp4?v=8b81ab9565",
