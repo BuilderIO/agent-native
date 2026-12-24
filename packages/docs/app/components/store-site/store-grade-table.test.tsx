@@ -272,7 +272,7 @@ it("excludes incomplete Office release histories on guides and their reviews", (
   const expected = new Map([
     ["Microsoft Word", "97.2"],
     ["Microsoft Excel", "100"],
-    ["Microsoft PowerPoint", "100"],
+    ["Microsoft PowerPoint", "93.9"],
     ["Microsoft OneNote", "81.6"],
     ["Microsoft Outlook", "78.1"],
   ]);

@@ -1948,16 +1948,6 @@ export const gradeReasons: Partial<
       },
     },
     "Microsoft PowerPoint": {
-      Overall: {
-        sentence:
-          "PowerPoint has no Features grade, and an app needs one to get an Overall score.",
-        status: "Can't test yet",
-      },
-      Features: {
-        sentence:
-          "We couldn't confirm enough of its features to give a fair grade.",
-        status: "Can't test yet",
-      },
       Development: {
         sentence:
           "We couldn't check a full year of dated releases for PowerPoint.",
@@ -3019,16 +3009,6 @@ export const gradeReasons: Partial<
       },
     },
     "Microsoft PowerPoint": {
-      Overall: {
-        sentence:
-          "PowerPoint has no Features grade, and an app needs one to get an Overall score.",
-        status: "Can't test yet",
-      },
-      Features: {
-        sentence:
-          "We couldn't confirm enough of its features to give a fair grade.",
-        status: "Can't test yet",
-      },
       Development: {
         sentence:
           "We couldn't check a full year of dated releases for PowerPoint.",
@@ -4088,16 +4068,6 @@ export const gradeReasons: Partial<
   },
   "reviews/openslide": {
     "Microsoft PowerPoint": {
-      Overall: {
-        sentence:
-          "PowerPoint has no Features grade, and an app needs one to get an Overall score.",
-        status: "Can't test yet",
-      },
-      Features: {
-        sentence:
-          "We couldn't confirm enough of its features to give a fair grade.",
-        status: "Can't test yet",
-      },
       Development: {
         sentence:
           "We couldn't check a full year of dated releases for PowerPoint.",
