@@ -5,7 +5,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
   slug: "substance-3d-designer",
   lead: "Substance 3D Designer lets you build a brick wall from math, then change your mind about the bricks. That freedom comes from its huge set of ready-made parts, and the free apps have libraries of their own.",
   overview:
-    "Material Maker has the longer track record, with public versions since 2018. MaterialCraft looks more like Designer and lists more ready-made blocks, but **it first came out in November 2026, and some detailed materials stop with an error**.",
+    "Material Maker has the longer track record, with public versions since 2018. MaterialCraft looks more like Designer, but **it first came out in November 2026, and some detailed materials stop with an error**.",
   original: {
     intro:
       "Adobe’s app for building materials you can keep adjusting, from cobblestones to fabric.",

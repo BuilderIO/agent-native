@@ -302,7 +302,7 @@ export const lightroomAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Does LightCraft work with my camera?",
-            a: "**Check the edition, the camera model and the file format.** The web edition in Agent-Native Desktop, version 0.22.0, crashed every time we used RAW photos. LightCraft for Mac opened our Canon ones. LightCraft’s camera list says Nikon High Efficiency files and compressed Olympus and OM System files open only as previews. Try a few RAW files from your camera before moving a whole shoot.",
+            a: "**Check the edition, the camera model and the file format.** The web edition in Agent-Native Desktop, version 0.22.0, crashed every time we used RAW photos. LightCraft for Mac opened our Canon ones. LightCraft’s camera list says Nikon High Efficiency files, uncompressed files from a few Nikon models, and compressed Olympus and OM System files open only as previews. Try a few RAW files from your camera before moving a whole shoot.",
             sources: [
               [
                 "LightCraft’s camera notes",
