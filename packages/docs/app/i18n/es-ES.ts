@@ -798,6 +798,227 @@ const esES = {
         "Compara el texto incrustado con un nuevo escaneo y elige qué áreas sustituir.",
       "hyperframes-linked-narration":
         "Escucha una nueva toma y sustituye el subtítulo y el audio a la vez.",
+      "appflowy-export-markdown":
+        "Exporta una página o un espacio de AppFlowy a Markdown con los encabezados, las listas de verificación, las tablas y el código intactos.",
+      "excalidraw-paste-table":
+        "Pega celdas copiadas de una hoja de cálculo y conviértelas de una vez en una tabla editable en la pizarra.",
+      "univer-compare-sheets":
+        "Consulta exactamente qué precios han cambiado entre dos versiones de un presupuesto.",
+      "univer-formula-auditor":
+        "Sigue una fórmula paso a paso y resalta las celdas que usa y las que afecta.",
+      "univer-match-names":
+        "Empareja «Acme, Inc.» con «ACME Incorporated» en dos listas y deja las coincidencias ambiguas para que las revises.",
+      "univer-split-rows":
+        "Convierte una lista de invitados separada por comas en una fila por persona y copia los detalles del evento a cada fila.",
+      "univer-unpivot-columns":
+        "Convierte doce columnas mensuales en una lista ordenada de fechas y ventas, con cada cliente todavía asociado a sus datos.",
+      "excalidraw-tidy-diagram":
+        "Convierte un diagrama de flujo enredado en filas fáciles de leer sin desconectar sus flechas.",
+      "excalidraw-slides":
+        "Usa las flechas para moverte entre marcos y Esc para volver a tu lienzo.",
+      "appflowy-assistant":
+        "Pregunta sobre el texto seleccionado en una página.",
+      "excalidraw-agent-mentions":
+        "Etiqueta a @Claude o @ChatGPT en un diagrama.",
+      "excalidraw-export-grid":
+        "Conserva el papel cuadriculado detrás de un plano al guardarlo como PNG.",
+      "excalidraw-highlight-words":
+        "Marca solo la fecha límite en amarillo sin dividir un párrafo en cuadros separados.",
+      "excalidraw-insert-equation":
+        "Escribe una fracción en LaTeX y obtén una ecuación nítida que puedes volver a abrir y editar en la pizarra.",
+      "rustyfiles-compare-folders":
+        "Encuentra los archivos que faltan o han cambiado en dos carpetas desde la barra de menús.",
+      "univer-agent-mentions":
+        "Etiqueta a @Claude o @ChatGPT en un comentario de celda y responde en el mismo hilo.",
+      "appflowy-agent-mentions":
+        "Pregunta en un comentario a @Claude o @ChatGPT sobre una nota o el texto seleccionado.",
+      "excalidraw-select-branch":
+        "Arrastra una rama de decisión entera de una sola vez sin alterar el resto del diagrama de flujo.",
+      "gridcraft-compare-sheets":
+        "Resalta los valores modificados, añadidos y eliminados entre dos hojas.",
+      "gridcraft-unpivot-columns":
+        "Convierte las columnas mensuales en filas en una hoja nueva y mantén la original intacta.",
+      "hyperframes-copy-chapters":
+        "Pega una lista terminada de títulos de capítulos y marcas de tiempo directamente en la descripción de un vídeo.",
+      "memos-carry-unfinished":
+        "Inicia un borrador vinculado solo con las tareas sin marcar de una nota.",
+      "memos-split-headings":
+        "Revisa cada encabezado Markdown y crea una nota vinculada por encabezado.",
+      "univer-highlight-duplicates":
+        "Detecta valores o filas repetidos y copia datos limpios a una hoja nueva.",
+      "univer-quick-pivot":
+        "Convierte una hoja de ventas en totales por región y mes con un clic.",
+      "posthog-pin-baseline":
+        "Fija los números de un panel y consulta cuánto cambia cada uno tras una actualización.",
+      "univer-keep-latest":
+        "Conserva la fila más reciente de cada ID y guarda las anteriores como referencia.",
+      "design-check-tap-zones":
+        "Resalta los objetivos táctiles pequeños o superpuestos.",
+      "design-stress-text":
+        "Alarga las etiquetas un 35 % sin cambiar el diseño.",
+      "figcraft-simulate-colorblindness":
+        "Compara cuatro modos de visión del color.",
+      "openpencil-merge-shades":
+        "Iguala rellenos y trazos similares en un conjunto de iconos usando el tono más común de cada grupo.",
+      "openpencil-simulate-colorblindness":
+        "Mira qué líneas rojas y verdes de un gráfico se vuelven indistinguibles sin cambiar un solo relleno.",
+      "openslide-print-handouts":
+        "Coloca tres diapositivas junto a un espacio con líneas para notas en cada página del PDF.",
+      "pdfcraft-find-blanks":
+        "Revisa las páginas que parecen estar en blanco en un escaneo a doble cara y elimina solo las que selecciones.",
+      "figcraft-original-tabs":
+        "Abre cada archivo de diseño en su propia pestaña.",
+      "figcraft-agent-mentions":
+        "Etiqueta a Claude o Codex en un comentario de diseño.",
+      "chrome-devtools-responsive-bar":
+        "Encuentra los elementos que hacen que una página local se salga del borde de la ventana gráfica.",
+      "figcraft-compare-gaps":
+        "Detecta el único espacio irregular en una fila de tarjetas.",
+      "figcraft-export-presets": "Tres tamaños PNG en un paso",
+      "figcraft-merge-shades":
+        "Convierte seis grises casi idénticos en un solo relleno uniforme en toda la selección.",
+      "figcraft-stress-test-text":
+        "Alarga las etiquetas un 35 % para ver qué botones se descuadran al traducir el diseño.",
+      "figcraft-swatch-pinning":
+        "Fija tus muestras de color favoritas en el selector de color y reutilízalas en distintos archivos.",
+      "openpencil-agent-mentions":
+        "Etiqueta a @Claude o @ChatGPT en un comentario de diseño para que edite el texto o la maquetación.",
+      "openpencil-remap-fonts":
+        "Cambia la tipografía de una página y sustituye la Semibold que falta por Medium de una sola vez.",
+      "openpencil-spacing-guides":
+        "Mide el espacio entre tarjetas de precios en píxeles antes de mover nada.",
+      "openpencil-stress-test-text":
+        "Previsualiza etiquetas más largas y con acentos en una copia de tu marco para detectar texto cortado antes de traducir.",
+      "openslide-agent-mentions":
+        "Etiqueta a @Claude o @ChatGPT en un comentario de diapositiva para pedir sugerencias sobre el texto o la región seleccionados.",
+      "openslide-loop-slides":
+        "Haz que una demo de producto se repita en la pantalla de un stand mientras las diapositivas iniciales se reproducen solo una vez.",
+      "openslide-skip-slides":
+        "Presenta la versión corta de una charla sin borrar las diapositivas técnicas de tu presentación.",
+      "openslide-speaker-notes":
+        "Antes de presentar, mira qué diapositivas se alargan demasiado.",
+      "pdfcraft-agent-mentions":
+        "Pregunta en un comentario del PDF a @Claude o @ChatGPT sobre una cláusula.",
+      "storybook-story-jump":
+        "Salta directamente desde la barra superior a cualquier historia de tu índice local de Storybook.",
+      "storybook-viewport-bar":
+        "Comprueba si una historia se sale del ancho seleccionado.",
+      "comfyui-compare-workflows":
+        "Abre Workflow para comparar semillas, pasos, samplers y conexiones con otro archivo JSON.",
+      "comfyui-trace-inputs":
+        "Haz clic derecho en un nodo para seleccionar todo lo que lo alimenta. Pulsa Esc para quitar la selección.",
+      "openpencil-export-sets":
+        "Añade con un clic PNG a 1x, 2x y 3x, además de SVG. Expórtalos juntos en un ZIP.",
+      "clips-copy-chapters":
+        "Previsualiza y copia los capítulos editados como marcas de tiempo de YouTube.",
+      "clips-loop-selection":
+        "Reproduce una y otra vez un pasaje seleccionado de la transcripción hasta que pulses Escape.",
+      "opendaw-strip-silence":
+        "Elimina los silencios entre tomas de voz y mantén cada frase a tempo.",
+      "photocraft-separate-texture":
+        "Retoca la textura y el tono de la piel por separado.",
+      "super-productivity-freshstart":
+        "Mueve a la vez los planes que no cumpliste sin cambiar las fechas límite.",
+      "photocraft-darkroom": "Edita de borde a borde en PhotoCraft.",
+      "photocraft-agent-mentions":
+        "Etiqueta a Claude o Codex en un comentario de foto.",
+      "brave-ask-my-tabs":
+        "Revisa las fuentes y la redacción antes de compartir una pregunta.",
+      "compositor-compare-edits":
+        "Compara desde la barra de menús dos proyectos o imágenes guardados arrastrando un separador.",
+      "helio-arpeggio-patterns":
+        "Prueba cinco patrones de arpegio en los acordes seleccionados.",
+      "helio-custom-scale":
+        "Añade una escala de blues que puedes editar. Úsala si aún no has añadido escalas personalizadas.",
+      "opendaw-select-alternates":
+        "Selecciona de una vez uno de cada dos golpes de charles y suaviza juntos los contratiempos.",
+      "squoosh-choose-background":
+        "Coloca un logotipo transparente sobre el color exacto de la marca antes de exportar un JPEG.",
+      "squoosh-crop-freely":
+        "Dibuja un recorte alrededor de la parte que quieres conservar y compara ambos codificadores con esa misma imagen.",
+      "squoosh-limit-size":
+        "Deja un JPEG por debajo de 200 KB sin ir probando con el control deslizante de calidad.",
+      "squoosh-presets":
+        "Elige una receta para imágenes web, avatares o publicaciones en redes sociales y ajusta después la calidad.",
+      "zen-agent-split-view":
+        "Coloca Zen junto a tu ventana completa de chat de Agent-Native.",
+      "zen-ask-my-tabs":
+        "Elige páginas y edita exactamente lo que llega a tu asistente.",
+      "zen-link-scrolling":
+        "Desplázate a la vez por dos versiones de un documento en la vista dividida.",
+      "zen-snooze-tabs":
+        "Aparta una pestaña de investigación hasta mañana por la mañana y haz que se vuelva a abrir en su espacio de trabajo.",
+      "zen-tab-cleanup":
+        "Cierra pestañas duplicadas e inactivas de una vez y restáuralas más tarde.",
+      "zen-website-redesign":
+        "Guarda el tamaño de letra y el contraste para un sitio concreto.",
+      "immich-selection-focus":
+        "Atenúa las miniaturas no seleccionadas mientras eliges fotos.",
+      "immich-thumbnail-privacy":
+        "Muestra cada foto al pasar el cursor por encima o al enfocarla con el teclado.",
+      "syncthing-sync-help":
+        "Revisa un informe que omite nombres de carpetas, rutas e ID de dispositivos.",
+      "super-productivity-quick-capture":
+        "Escribe una tarea, una fecha, #project y una duración en una línea. Pulsa Enter para guardar.",
+      "syncthing-test-ignores":
+        "Pega rutas relativas en Ignore Patterns para ver la primera regla coincidente antes de guardar.",
+      "immich-compare-details":
+        "Haz zoom en la misma cara en dos fotos a la vez y elige la mejor expresión.",
+      "immich-rank-sharpness":
+        "Mira cuál de varias fotos casi idénticas tiene el detalle más nítido antes de decidir qué conservas.",
+      "dbeaver-copy-mermaid":
+        "Pega directamente en un README un diagrama editable de las relaciones de la base de datos.",
+      "ghostty-toggle-tabs":
+        "Salta directamente entre registros y un shell aunque haya seis pestañas más entre medias.",
+      "zed-compare-syntax":
+        "Encuentra la única expresión que ha cambiado en un archivo lleno de cambios de formato.",
+      "zed-open-workspace":
+        "Abre un archivo de espacio de trabajo de VS Code y mira cómo todas las carpetas locales de proyectos aparecen juntas en Zed.",
+      "code-server-vertical-tabs":
+        "Busca archivos abiertos por grupo de editor en una barra lateral vertical.",
+      "mail-priority-inbox": "Muestra primero las conversaciones importantes.",
+      "calendar-conflict-preview":
+        "Revisa los solapamientos y prueba otra hora.",
+      "mail-split-pane": "Lee el correo junto a tu bandeja de entrada.",
+      inbox: "Encuentra chats que necesitan una respuesta.",
+      "calendar-focus-blocks": "Bloquea tiempo de concentración",
+      "mail-compose-dock":
+        "Escribe un borrador mientras revisas tu bandeja de entrada.",
+      "mail-unanswered-questions":
+        "Detecta las preguntas que tu borrador aún no ha respondido.",
+      "calendar-meeting-briefs":
+        "Prepara un resumen privado a partir de un evento.",
+      "dbeaver-assistant": "Pregunta sobre el SQL seleccionado sin ejecutarlo.",
+      "last-project":
+        "Pulsa ⌘N para iniciar un chat en tu proyecto actual o en el último. Si no hay ningún proyecto disponible, elige uno.",
+      "codeedit-review-changes":
+        "Recorre los cambios de código desde la barra de menús y marca lo que ya has revisado.",
+      "ghostty-assistant-handoff":
+        "Captura con Cmd+Shift+A el historial de desplazamiento de la terminal o la salida en pantalla para un asistente.",
+      "ghostty-fix-this-error":
+        "Selecciona un error y pulsa ⇧⌘I para preguntar a Agent-Native cómo solucionarlo.",
+      "ghostty-natural-language-terminal":
+        "Pulsa ⌘I para describir lo que quieres y pedir a Agent-Native un comando de shell.",
+      "lapce-review-changes":
+        "Recorre los cambios de código desde la barra de menús y marca lo que ya has revisado.",
+      "openclaw-prompt-preflight":
+        "Detecta una acción arriesgada en tu prompt antes de que se ejecute.",
+      "openclaw-session-brief-export":
+        "Lleva un resumen claro de esta sesión a otro espacio de trabajo.",
+      "opencode-diff-bookmarks":
+        "Fija fragmentos de diff para volver a ellos y lleva la cuenta de los archivos revisados en todo tu espacio de trabajo.",
+      "zed-agent-tasks":
+        "Guarda el código seleccionado con su nombre de archivo y número de línea desde el ejecutor de tareas de Zed.",
+      "code-server-ask-selection":
+        "Copia el código seleccionado con su nombre de archivo para el chat.",
+      "code-server-modern-workbench":
+        "Mueve la barra de herramientas por encima de la barra lateral y pulsa Cmd+K para preguntar a un agente sobre el código seleccionado.",
+      "dbeaver-query-studio":
+        "Ve más SQL y resultados con una barra de herramientas más pequeña y filas compactas con franjas.",
+      "zed-cursor-mode":
+        "Usa los temas claro y oscuro de Cursor con atajos conocidos de VS Code y Cursor.",
+      "code-server-route-comments":
+        "Convierte una nota de revisión // @Claude o // @ChatGPT en una edición específica que puedes inspeccionar antes de aplicarla.",
     },
     modImages: {
       figcraft: {
