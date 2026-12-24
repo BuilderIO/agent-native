@@ -365,8 +365,12 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
   const order: string[] = scoreOrder(guide.slug, rows);
   const arranged: Fieldwork | undefined =
     fieldwork && inOrder(fieldwork, rows, order);
+  const place = (id: string) => {
+    const index = order.indexOf(id);
+    return index < 0 ? undefined : index;
+  };
   return {
-    rows,
+    rows: arrange(rows, ({ id }) => place(id)),
     fieldwork: arranged,
     grid,
     original,
