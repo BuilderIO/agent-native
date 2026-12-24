@@ -199,6 +199,8 @@ function makeTabs(
   const editors: Array<Editor | null> = docs.map(() => null);
   const reconciled: Array<{ status: string; baseRevision: string }> = [];
   let extraOptions: Partial<UseCollabReconcileOptions> = {};
+  // Whether each tab registers what it types, as a host that saves does.
+  let emitsTyping = false;
   const tabOptions = new Map<number, Partial<UseCollabReconcileOptions>>();
   function Tab({
     index,
@@ -220,8 +222,17 @@ function makeTabs(
         ydoc: docs[index],
       }),
       onUpdate: ({ transaction }) => {
-        guardsRef.current?.shouldIgnoreUpdate(transaction);
-        guardsRef.current?.reportRemoteUpdate(transaction);
+        const guards = guardsRef.current;
+        const typedIn = editors[index];
+        if (
+          guards &&
+          typedIn &&
+          !guards.shouldIgnoreUpdate(transaction) &&
+          emitsTyping
+        ) {
+          guards.registerEmitted(getEditorMarkdown(typedIn));
+        }
+        guards?.reportRemoteUpdate(transaction);
       },
     });
     editors[index] = editor;
@@ -372,11 +383,30 @@ function makeTabs(
       act(() => {
         editors[index]!.commands.deleteRange({ from, to });
       }),
+    /** Rewrites the paragraph reading `from`, or deletes it. */
+    rewrite: (index: number, from: string, to: string | null) =>
+      act(() => {
+        const editor = editors[index];
+        if (!editor) throw new Error("That tab has no editor.");
+        editor.state.doc.forEach((node, at) => {
+          if (node.textContent !== from) return;
+          if (to === null)
+            editor.commands.deleteRange({ from: at, to: at + node.nodeSize });
+          else
+            editor.commands.insertContentAt(
+              { from: at + 1, to: at + node.nodeSize - 1 },
+              to,
+            );
+        });
+      }),
     rebaseWithoutRevision: () => {
       rebaseWithoutRevision = true;
     },
     loseNextAnswer: () => {
       lostAnswers += 1;
+    },
+    registerTyping: () => {
+      emitsTyping = true;
     },
     /** Another editor's adoption of `revision`, which no tab has yet. */
     adoptElsewhere: (value: string, revision: string) => {
@@ -784,6 +814,295 @@ describe("useCollabReconcile — snapshot adoption", () => {
       }
     },
   );
+
+  // The other tab's deletion reaches this one live, before the answer to the
+  // save that still carried the word.
+  describe("a word another tab deletes while the save that carries it is out", () => {
+    const SEED = ["Alpha", "Bravo", "Charlie", "Delta", "Echo"]
+      .map((name) => `${name} paragraph.`)
+      .join("\n\n");
+    const WORD = SEED.replace("Alpha paragraph.", "Alpha paragraph. WORD");
+    const typed = (body: string) =>
+      body.replace("Charlie paragraph.", "Charlie paragraph. more");
+    const DELETED = typed(SEED);
+    const ANSWER = typed(WORD);
+    const holds = (base: string, holder: string, other: string) => {
+      const before = base.split("\n\n");
+      const held = holder.split("\n\n");
+      return other.split("\n\n").every((line, index) => {
+        const was = before[index] ?? "";
+        const has = held[index] ?? "";
+        return (
+          line === was ||
+          has === line ||
+          (line.startsWith(was) && has.startsWith(line))
+        );
+      });
+    };
+
+    async function deleteWhileSaving(
+      registers: boolean,
+      value = ANSWER,
+      hearsDeletionFirst = false,
+    ) {
+      vi.useFakeTimers();
+      const tabs = makeTabs(2, {
+        visible: true,
+        adoption: "server",
+        seed: SEED,
+      });
+      if (registers) tabs.registerTyping();
+      const first = { ...FIRST, value: SEED };
+      const answer = {
+        value,
+        revision: "revision-3",
+        updatedAt: "2024-01-01T00:00:03.000Z",
+      };
+      tabs.setOptions({
+        isEditorFocused: () => false,
+        serverHoldsLiveChanges: holds,
+      });
+      tabs.render(first);
+      await act(async () => vi.advanceTimersByTimeAsync(30));
+      tabs.type(1, " WORD", 17);
+      tabs.push(1);
+      expect(tabs.markdown()).toEqual([WORD, WORD]);
+      tabs.deleteRange(0, 17, 22);
+      tabs.type(0, " more", 55);
+      tabs.push(0);
+      expect(tabs.markdown()).toEqual([DELETED, DELETED]);
+
+      tabs.setTabOptions(1, {
+        mergedLocalSave: { sent: WORD, value, revision: answer.revision },
+      });
+      tabs.saveRevision(answer.revision);
+      // The deletion is saved first, and that tab has nothing left to save, so
+      // it takes the next saved body in as soon as it hears of it: a second
+      // after the saving tab hears its answer.
+      const deletion = {
+        value: DELETED,
+        revision: "revision-2",
+        updatedAt: "2024-01-01T00:00:02.000Z",
+      };
+      tabs.setTabOptions(0, { isEditorClean: () => true });
+      tabs.renderEach([deletion, hearsDeletionFirst ? deletion : first]);
+      await act(async () => vi.advanceTimersByTimeAsync(100));
+      tabs.renderEach([deletion, answer]);
+      await act(async () => vi.advanceTimersByTimeAsync(1000));
+      tabs.settleAdoptions();
+      await act(async () => vi.advanceTimersByTimeAsync(0));
+      const firstShown = tabs.markdown()[1];
+      tabs.render(answer);
+      for (let turn = 0; turn < 8; turn += 1) {
+        await act(async () => vi.advanceTimersByTimeAsync(1000));
+        tabs.settleAdoptions();
+      }
+      return { tabs, firstShown };
+    }
+
+    it.each([
+      ["before it hears of the deletion's save", false],
+      // As when both tabs are visible: the saved deletion is its base by then.
+      ["after it took in the deletion's save", true],
+    ])("stays deleted in both tabs, answered %s", async (_when, hears) => {
+      const { tabs } = await deleteWhileSaving(true, ANSWER, hears);
+      try {
+        expect(tabs.markdown()).toEqual([DELETED, DELETED]);
+        expect(tabs.serverMarkdown()).toBe(DELETED);
+        // Both hosts are told, so the page is saved without the word.
+        expect(new Set(tabs.reconciled.map(({ status }) => status))).toEqual(
+          new Set(["merged"]),
+        );
+      } finally {
+        tabs.dispose();
+      }
+    });
+
+    it.each([
+      ["in another paragraph", "Echo paragraph.", DELETED],
+      ["right after the deleted word's paragraph", "Alpha paragraph.", DELETED],
+      // The deletion gives way: the other writer's text must not wait.
+      ["in the deleted word's paragraph", "Alpha paragraph. WORD", ANSWER],
+    ])("takes in what another writer saved %s", async (where, at, expected) => {
+      const agent = where.startsWith("in the") ? " Agent." : "\n\nAgent.";
+      const withAgent = (body: string) =>
+        body
+          .split("\n\n")
+          .map((line) => (line.startsWith(at) ? line + agent : line))
+          .join("\n\n");
+      const { tabs, firstShown } = await deleteWhileSaving(
+        true,
+        withAgent(ANSWER),
+      );
+      try {
+        const shown = withAgent(expected);
+        expect(shown).toContain("Agent.");
+        // The saving tab doesn't wait for the other one to take it in.
+        expect(firstShown).toBe(shown);
+        expect(tabs.markdown()).toEqual([shown, shown]);
+        expect(tabs.serverMarkdown()).toBe(shown);
+      } finally {
+        tabs.dispose();
+      }
+    });
+
+    // The save was written before the agent's change arrived, so its text alone
+    // can't tell what was done to that change since.
+    it.each([
+      [
+        "an agent's change it changed back",
+        (body: string) => body.replace("Bravo paragraph.", "Bravo changed."),
+        ["Bravo changed.", "Bravo paragraph."] as const,
+      ],
+      [
+        "a paragraph an agent added and it deleted",
+        (body: string) =>
+          body.replace("Bravo paragraph.", "Bravo paragraph.\n\nAgent."),
+        ["Agent.", null] as const,
+      ],
+    ])(
+      "keeps %s while its save was out",
+      async (_what, byAgent, [from, to]) => {
+        vi.useFakeTimers();
+        const tabs = makeTabs(1, {
+          visible: true,
+          adoption: "server",
+          seed: SEED,
+        });
+        tabs.registerTyping();
+        try {
+          tabs.setOptions({
+            isEditorFocused: () => false,
+            serverHoldsLiveChanges: holds,
+          });
+          tabs.render({ ...FIRST, value: SEED });
+          await act(async () => vi.advanceTimersByTimeAsync(30));
+          tabs.type(0, " WORD", 17);
+          const changed = {
+            value: byAgent(SEED),
+            revision: "revision-2",
+            updatedAt: "2024-01-01T00:00:02.000Z",
+          };
+          tabs.saveRevision(changed.revision);
+          tabs.render(changed);
+          for (let turn = 0; turn < 4; turn += 1) {
+            await act(async () => vi.advanceTimersByTimeAsync(1000));
+            tabs.settleAdoptions();
+          }
+          expect(tabs.markdown()).toEqual([byAgent(WORD)]);
+
+          const expected = typed(WORD);
+          tabs.rewrite(0, "Charlie paragraph.", "Charlie paragraph. more");
+          tabs.rewrite(0, from, to);
+          expect(tabs.markdown()).toEqual([expected]);
+
+          const answer = {
+            value: byAgent(WORD),
+            revision: "revision-3",
+            updatedAt: "2024-01-01T00:00:03.000Z",
+          };
+          tabs.setTabOptions(0, {
+            mergedLocalSave: {
+              sent: WORD,
+              value: answer.value,
+              revision: answer.revision,
+            },
+          });
+          tabs.saveRevision(answer.revision);
+          tabs.render(answer);
+          for (let turn = 0; turn < 8; turn += 1) {
+            await act(async () => vi.advanceTimersByTimeAsync(1000));
+            tabs.settleAdoptions();
+          }
+          expect(tabs.markdown()).toEqual([expected]);
+        } finally {
+          tabs.dispose();
+        }
+      },
+    );
+
+    it("stays deleted when an earlier save of the same paragraph is answered first", async () => {
+      vi.useFakeTimers();
+      const tabs = makeTabs(1, {
+        visible: true,
+        adoption: "server",
+        seed: SEED,
+      });
+      tabs.registerTyping();
+      const byAgent = (body: string) =>
+        body.replace("Echo paragraph.", "Echo paragraph. Agent.");
+      try {
+        tabs.setOptions({
+          isEditorFocused: () => false,
+          serverHoldsLiveChanges: holds,
+        });
+        const first = { ...FIRST, value: SEED };
+        tabs.render(first);
+        await act(async () => vi.advanceTimersByTimeAsync(30));
+        tabs.type(0, " Hel", 17);
+        const early = SEED.replace("Alpha paragraph.", "Alpha paragraph. Hel");
+        expect(tabs.markdown()).toEqual([early]);
+        tabs.type(0, "lo WORD", 21);
+        const sent = early.replace("Hel", "Hello WORD");
+        expect(tabs.markdown()).toEqual([sent]);
+
+        tabs.setTabOptions(0, {
+          acknowledgedLocalSnapshot: {
+            value: early,
+            revision: "revision-2",
+            updatedAt: "2024-01-01T00:00:02.000Z",
+            sequence: 1,
+          },
+        });
+        tabs.saveRevision("revision-2");
+        tabs.render({
+          value: early,
+          revision: "revision-2",
+          updatedAt: "2024-01-01T00:00:02.000Z",
+        });
+        await act(async () => vi.advanceTimersByTimeAsync(1000));
+        tabs.rewrite(
+          0,
+          "Alpha paragraph. Hello WORD",
+          "Alpha paragraph. Hello",
+        );
+        tabs.rewrite(0, "Charlie paragraph.", "Charlie paragraph. more");
+
+        const answer = {
+          value: byAgent(sent),
+          revision: "revision-3",
+          updatedAt: "2024-01-01T00:00:03.000Z",
+        };
+        tabs.setTabOptions(0, {
+          mergedLocalSave: {
+            sent,
+            value: answer.value,
+            revision: answer.revision,
+          },
+        });
+        tabs.saveRevision(answer.revision);
+        tabs.render(answer);
+        for (let turn = 0; turn < 8; turn += 1) {
+          await act(async () => vi.advanceTimersByTimeAsync(1000));
+          tabs.settleAdoptions();
+        }
+        expect(tabs.markdown()).toEqual([
+          byAgent(typed(early.replace("Hel", "Hello"))),
+        ]);
+      } finally {
+        tabs.dispose();
+      }
+    });
+
+    it("takes in sent text the tab never showed, which nobody deleted", async () => {
+      const { tabs } = await deleteWhileSaving(false);
+      try {
+        expect(tabs.markdown()).toEqual([ANSWER, ANSWER]);
+      } finally {
+        tabs.dispose();
+      }
+    });
+  });
 
   // Reporting a merge would have the host save the tab's text against the
   // write's revision, over the change it set aside.
