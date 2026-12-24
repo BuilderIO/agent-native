@@ -71,7 +71,7 @@ export const arc: GuideData = {
         tested: [2],
         sources: [
           "https://news.ycombinator.com/item?id=38147071",
-          "https://www.agent-native.com/apps/mods/zen-tab-cleanup/",
+          "https://www.agent-native.com/apps/?tab=mods&mod=zen-tab-cleanup",
           "",
         ],
         mod: "Archive idle tabs",
