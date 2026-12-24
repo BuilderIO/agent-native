@@ -845,11 +845,6 @@ export const gradeReasons: Partial<
           "Apple’s security updates give dates for macOS, but they don’t tell us when Finder changed.",
         status: "No public record",
       },
-      Performance: {
-        sentence:
-          "We haven’t graded Finder and RustyFiles for speed. We set up a test on a rented Mac, but our clicks reached it too unevenly for a fair comparison, so we stopped before timing either app.",
-        status: "Not graded",
-      },
     },
     RustyFiles: {
       Compatibility: {
@@ -861,11 +856,6 @@ export const gradeReasons: Partial<
         sentence:
           "RustyFiles first came out in November 2026, so it has no full month of releases to check yet.",
         status: "New",
-      },
-      Performance: {
-        sentence:
-          "We haven’t graded Finder and RustyFiles for speed. We set up a test on a rented Mac, but our clicks reached it too unevenly for a fair comparison, so we stopped before timing either app.",
-        status: "Not graded",
       },
       "User feedback": {
         sentence:
@@ -2006,13 +1996,13 @@ export const gradeReasons: Partial<
     "MuseScore Studio": {
       Compatibility: {
         sentence:
-          "We couldn’t activate the Sibelius trial to check whether it would reopen scores edited in MuseScore Studio.",
-        status: "Can't test yet",
+          "We haven’t tested whether Sibelius reopens scores edited in MuseScore Studio, because the trial didn’t activate in our setup.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
-          "We don’t have a common way to time how long each app takes to transpose and lay out the same score.",
-        status: "Can't test yet",
+          "We haven’t run our speed test on Sibelius and MuseScore Studio, because the Sibelius trial didn’t activate in our setup.",
+        status: "Not tested",
       },
     },
     Sibelius: {
@@ -2023,15 +2013,15 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We don’t have a common way to time how long each app takes to transpose and lay out the same score.",
-        status: "Can't test yet",
+          "We haven’t run our speed test on Sibelius and MuseScore Studio, because the Sibelius trial didn’t activate in our setup.",
+        status: "Not tested",
       },
     },
     "LilyPond and Frescobaldi": {
       Compatibility: {
         sentence:
-          "We couldn’t activate the Sibelius trial to check scores sent back to it. On the way into LilyPond, one of 20 MusicXML scores came out right.",
-        status: "Can't test yet",
+          "We haven’t tested sending scores back to Sibelius, because the trial didn’t activate in our setup. On the way into LilyPond, one of 20 MusicXML scores came out right.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -3512,13 +3502,13 @@ export const gradeReasons: Partial<
     "MuseScore Studio": {
       Compatibility: {
         sentence:
-          "We couldn’t activate the Sibelius trial to check whether it would reopen scores edited in MuseScore Studio.",
-        status: "Can't test yet",
+          "We haven’t tested whether Sibelius reopens scores edited in MuseScore Studio, because the trial didn’t activate in our setup.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
-          "We don’t have a common way to time how long Sibelius and MuseScore Studio take to transpose and lay out the same score.",
-        status: "Can't test yet",
+          "We haven’t run our speed test on Sibelius and MuseScore Studio, because the Sibelius trial didn’t activate in our setup.",
+        status: "Not tested",
       },
     },
     Sibelius: {
@@ -3529,8 +3519,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We don’t have a common way to time how long Sibelius and MuseScore Studio take to transpose and lay out the same score.",
-        status: "Can't test yet",
+          "We haven’t run our speed test on Sibelius and MuseScore Studio, because the Sibelius trial didn’t activate in our setup.",
+        status: "Not tested",
       },
     },
   },
@@ -3843,11 +3833,6 @@ export const gradeReasons: Partial<
           "Apple’s security updates give dates for macOS, but they don’t tell us when Finder changed.",
         status: "No public record",
       },
-      Performance: {
-        sentence:
-          "We haven’t graded Finder and RustyFiles for speed. We set up a test on a rented Mac, but our clicks reached it too unevenly for a fair comparison, so we stopped before timing either app.",
-        status: "Not graded",
-      },
     },
     RustyFiles: {
       Compatibility: {
@@ -3859,11 +3844,6 @@ export const gradeReasons: Partial<
         sentence:
           "RustyFiles first came out in November 2026, so it has no full month of releases to check yet.",
         status: "New",
-      },
-      Performance: {
-        sentence:
-          "We haven’t graded Finder and RustyFiles for speed. We set up a test on a rented Mac, but our clicks reached it too unevenly for a fair comparison, so we stopped before timing either app.",
-        status: "Not graded",
       },
       "User feedback": {
         sentence:

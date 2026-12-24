@@ -246,6 +246,7 @@ export function GradeTable({
                   settings: t("grades.levelSettings"),
                 }}
                 columnLabels={columnLabels}
+                unverified={t("features.unverified")}
                 matrixLive={matrixLive}
               />
             ))}
@@ -320,6 +321,7 @@ function Row({
   methodLabel,
   levelLabels,
   columnLabels,
+  unverified,
   matrixLive,
 }: {
   product: GradedProduct;
@@ -330,6 +332,7 @@ function Row({
   methodLabel: string;
   levelLabels: Record<string, string>;
   columnLabels: string[];
+  unverified: string;
   matrixLive?: boolean;
 }) {
   const { id, name, listed, icon, href, pending, cells } = product;
@@ -450,14 +453,19 @@ function Row({
             : plain);
         return (
           <td key={target} className={"p-0" + above + line}>
-            {text &&
-              (!english && target === "#customization" ? (
+            {text ? (
+              !english && target === "#customization" ? (
                 <span className={cls}>{text}</span>
               ) : (
                 <a href={target} className={cls}>
                   {text}
                 </a>
-              ))}
+              )
+            ) : (
+              <span className={"flex min-h-14 items-center px-3 py-2 " + plain}>
+                {unverified}
+              </span>
+            )}
           </td>
         );
       })}

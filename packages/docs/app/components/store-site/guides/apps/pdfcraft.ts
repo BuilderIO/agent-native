@@ -23,8 +23,7 @@ export const pdfcraft: AppGuide = {
     {
       src: "/store-preview/guides/pdfcraft-review/document-pdfcraft.webp",
       alt: "NASA’s Earth at Night open in PdfCraft, with a list of tools on the left, two-page spreads in the middle and bookmarks on the right",
-      caption:
-        "PdfCraft for Mac shows the Naples spread in NASA’s Earth at Night beside the book’s bookmarks.",
+      caption: "PdfCraft for Mac. The pages come from NASA’s Earth at Night.",
       credit: {
         text: "“Earth at Night”, NASA",
         href: "https://www.nasa.gov/ebooks/earth-at-night/",
@@ -33,7 +32,7 @@ export const pdfcraft: AppGuide = {
     {
       src: "/store-preview/guides/pdfcraft-review/organize-pdfcraft.webp",
       alt: "Page thumbnails in PdfCraft for Mac with a page about Mount Etna selected.",
-      caption: "In PdfCraft for Mac, pick a page to rotate or remove it.",
+      caption: "PdfCraft for Mac.",
       credit: {
         text: "“Earth at Night”, NASA",
         href: "https://www.nasa.gov/ebooks/earth-at-night/",
@@ -42,8 +41,7 @@ export const pdfcraft: AppGuide = {
     {
       src: "/store-preview/guides/pdfcraft-review/edit-pdfcraft.webp",
       alt: "PdfCraft for Mac with a paragraph selected above a photo of Mount Etna.",
-      caption:
-        "PdfCraft for Mac draws a box around the paragraph you can edit.",
+      caption: "PdfCraft for Mac.",
       credit: {
         text: "“Earth at Night”, NASA",
         href: "https://www.nasa.gov/ebooks/earth-at-night/",

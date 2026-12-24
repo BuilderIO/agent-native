@@ -13,8 +13,6 @@ export const finalCutProAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/final-cut-pro/main-final-cut-pro.webp",
         alt: "Final Cut Pro open with the Arctic Norway travel film",
-        caption:
-          "Final Cut Pro. A travel film with titles, crossfades and music.",
         credit: {
           text: "Footage by anotherview, CC BY 3.0",
           href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
@@ -26,7 +24,6 @@ export const finalCutProAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/final-cut-pro/color-final-cut-pro.webp",
         alt: "Final Cut Pro with its color tools beside a frozen waterfall",
-        caption: "Final Cut Pro. Color controls and scopes beside the shot.",
         credit: {
           text: "Footage by anotherview, CC BY 3.0",
           href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
@@ -38,8 +35,6 @@ export const finalCutProAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/final-cut-pro/captions-final-cut-pro.webp",
         alt: "Final Cut Pro with captions on a scene from Tears of Steel",
-        caption:
-          "Final Cut Pro. The film’s original subtitles on the timeline.",
         credit: {
           text: "Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0",
           href: "https://mango.blender.org/",
@@ -51,8 +46,6 @@ export const finalCutProAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/final-cut-pro/audio-final-cut-pro.webp",
         alt: "Final Cut Pro with the music track selected and its volume controls open",
-        caption:
-          "Final Cut Pro. Volume controls for the music, and its fades on the timeline.",
         credit: {
           text: "Footage by anotherview, CC BY 3.0. Music from Frost Waltz by Kevin MacLeod, CC BY 4.0",
           href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
@@ -143,7 +136,6 @@ export const finalCutProAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/final-cut-pro/main-kdenlive.webp",
           alt: "Kdenlive open with the Arctic Norway travel film",
-          caption: "Kdenlive. A travel film with titles, crossfades and music.",
           credit: {
             text: "Footage by anotherview, CC BY 3.0",
             href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
@@ -153,7 +145,6 @@ export const finalCutProAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/final-cut-pro/color-kdenlive.webp",
           alt: "Kdenlive with its color tools beside a frozen waterfall",
-          caption: "Kdenlive. Color controls and scopes beside the shot.",
           credit: {
             text: "Footage by anotherview, CC BY 3.0",
             href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
@@ -163,7 +154,6 @@ export const finalCutProAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/final-cut-pro/captions-kdenlive.webp",
           alt: "Kdenlive with captions on a scene from Tears of Steel",
-          caption: "Kdenlive. The film’s original subtitles on the timeline.",
           credit: {
             text: "Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0",
             href: "https://mango.blender.org/",
@@ -173,7 +163,6 @@ export const finalCutProAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/final-cut-pro/vertical-kdenlive.webp",
           alt: "Kdenlive with a vertical film of Earth from orbit",
-          caption: "Kdenlive. A vertical short made from wide shots.",
           credit: {
             text: "Footage by ESA, CC BY-SA 3.0 IGO",
             href: "https://commons.wikimedia.org/wiki/File:Alexander_Gerst%E2%80%99s_Earth_timelapses_(2017_reissue).webm",
@@ -262,8 +251,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/final-cut-pro/main-filmcraft.webp",
           alt: "FilmCraft open with the Arctic Norway travel film",
-          caption:
-            "FilmCraft for Mac. A travel film with titles, crossfades and music.",
+          caption: "FilmCraft for Mac.",
           credit: {
             text: "Footage by anotherview, CC BY 3.0",
             href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
@@ -273,7 +261,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/final-cut-pro/color-filmcraft.webp",
           alt: "FilmCraft with its color tools beside a frozen waterfall",
-          caption: "FilmCraft for Mac. Scopes beside the waterfall shot.",
+          caption: "FilmCraft for Mac.",
           credit: {
             text: "Footage by anotherview, CC BY 3.0",
             href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
@@ -283,8 +271,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/final-cut-pro/captions-filmcraft.webp",
           alt: "FilmCraft with captions on a scene from Tears of Steel",
-          caption:
-            "FilmCraft for Mac. The film’s original subtitles on the timeline.",
+          caption: "FilmCraft for Mac.",
           credit: {
             text: "Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0",
             href: "https://mango.blender.org/",
@@ -294,7 +281,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/final-cut-pro/vertical-filmcraft.webp",
           alt: "FilmCraft with a vertical film of Earth from orbit",
-          caption: "FilmCraft for Mac. A vertical short made from wide shots.",
+          caption: "FilmCraft for Mac.",
           credit: {
             text: "Footage by ESA, CC BY-SA 3.0 IGO",
             href: "https://commons.wikimedia.org/wiki/File:Alexander_Gerst%E2%80%99s_Earth_timelapses_(2017_reissue).webm",
@@ -379,7 +366,6 @@ export const finalCutProAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/final-cut-pro/main-shotcut.webp",
           alt: "Shotcut open with the Arctic Norway travel film",
-          caption: "Shotcut. A travel film with titles, crossfades and music.",
           credit: {
             text: "Footage by anotherview, CC BY 3.0",
             href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
@@ -389,7 +375,6 @@ export const finalCutProAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/final-cut-pro/color-shotcut.webp",
           alt: "Shotcut with its color tools beside a frozen waterfall",
-          caption: "Shotcut. Color controls and scopes beside the shot.",
           credit: {
             text: "Footage by anotherview, CC BY 3.0",
             href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
@@ -399,7 +384,6 @@ export const finalCutProAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/final-cut-pro/captions-shotcut.webp",
           alt: "Shotcut with captions on a scene from Tears of Steel",
-          caption: "Shotcut. The film’s original subtitles on the timeline.",
           credit: {
             text: "Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0",
             href: "https://mango.blender.org/",
@@ -409,7 +393,6 @@ export const finalCutProAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/final-cut-pro/vertical-shotcut.webp",
           alt: "Shotcut with a vertical film of Earth from orbit",
-          caption: "Shotcut. A vertical short made from wide shots.",
           credit: {
             text: "Footage by ESA, CC BY-SA 3.0 IGO",
             href: "https://commons.wikimedia.org/wiki/File:Alexander_Gerst%E2%80%99s_Earth_timelapses_(2017_reissue).webm",

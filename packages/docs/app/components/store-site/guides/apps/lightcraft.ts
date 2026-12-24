@@ -12,7 +12,7 @@ export const lightcraft: AppGuide = {
   intro:
     "LightCraft puts the photos, ratings and sliders where a Lightroom user would look for them. But will your favorite RAW files still look the same?",
   edition:
-    "December 2026 · We tried the 0.22.0 web edition in Agent-Native Desktop and versions 0.22.0 and 0.23.0 for Mac.",
+    "December 2026 · We tried versions 0.22.0 and 0.23.0 of the web edition and the Mac app.",
   choice:
     "A free, open-source Lightroom alternative for Mac, Windows and Linux",
   reason:
@@ -25,14 +25,14 @@ export const lightcraft: AppGuide = {
   },
   verdict: {
     intro:
-      "LightCraft sets out to be a free Lightroom, and it looks the part. It suits someone with a folder of photos on one computer who doesn't want to pay $11.99 a month to edit a few of them. It suits you less if you shoot RAW and love how Lightroom makes those files look. In our tests, LightCraft’s web edition, the one in Agent-Native Desktop, crashed every time we used RAW photos, even a single one from a Nikon, Sony or Canon camera. That was version 0.22.0. JPEGs worked. LightCraft’s Mac app, version 0.23.0, opened our Canon RAW photos. We’ve paused Get for LightCraft until the crash is fixed.",
+      "LightCraft sets out to be a free Lightroom, and it looks the part. It suits someone with a folder of photos on one computer who doesn't want to pay $11.99 a month to edit a few of them. It suits you less if you shoot RAW and love how Lightroom makes those files look. In the web edition, version 0.23.0, we edited one RAW photo at a time from nine Canon, Nikon, Sony and Fujifilm cameras. All five photos up to 42 megapixels exported at full size individually. In our test, LightCraft 0.23.0 exported batches of 12 and 20 RAW photos of up to 30 megapixels. Batches with a 42-megapixel photo crashed in 6 of 8 tries, and a single photo of 45 megapixels or more crashed every time. Our edits were still there when we opened it again. LightCraft’s Mac app, version 0.23.0, opened our Canon RAW photos. We’ve paused Get for LightCraft until the crash is fixed.",
     good: [
       "**You can check focus on two shots at once.** In LightCraft for Mac, zoom in on one photo and the other follows. You can rate your pick without leaving the comparison.",
       "**The desktop app can read Lightroom presets.** Its makers say it accepts both .xmp and .lrtemplate files. Check the color afterwards, especially if the preset needs a separate profile.",
       "**Your originals stay put.** LightCraft’s makers say the desktop app saves your edits separately on your computer.",
     ],
     bad: [
-      "**RAW photos crashed the version in Agent-Native Desktop.** Use LightCraft for Mac if you shoot RAW.",
+      "**Exporting RAW photos crashed the web edition.** It crashed in 6 of 8 batches with a 42-megapixel photo and on every single export from 45 megapixels up.",
       "**Check the colors in RAW photos.** LightCraft’s makers say it estimates color for many cameras from the JPEG inside the RAW file. Matching Lightroom’s slider settings can give you a different picture.",
       "**Check what the automatic masks select.** On a lake photo in the web edition, Sky included part of the mountains and Subject selected a soft patch in the middle.",
       "**You need your own backup.** LightCraft has no cloud library or shared web albums. Keep Lightroom if you want to start an edit on your phone and finish it on a laptop.",
@@ -46,14 +46,12 @@ export const lightcraft: AppGuide = {
       width: 1280,
       height: 800,
       alt: "A dark still life of fruit and wine in LightCraft. A bright oval moves from the glass and cut apple across to the grapes, then back.",
-      caption:
-        "In LightCraft’s web edition, drag an oval mask to move the light across the picture.",
+      caption: "This is LightCraft’s web edition.",
     }),
     {
       src: "/store-preview/guides/lightroom/compare-lightcraft.webp",
       alt: "Two sunrise photos of a heath side by side in LightCraft with stars under each",
-      caption:
-        "The same pair in LightCraft for Mac. **Zoom into one and the other follows,** so you can check focus on both.",
+      caption: "LightCraft for Mac.",
       credit: {
         text: "Photo: Kees, CC0",
         href: "https://discuss.pixls.us/t/13804",
@@ -68,8 +66,7 @@ export const lightcraft: AppGuide = {
     width: 1280,
     height: 800,
     alt: "LightCraft's photo grid shows snapdragons, the Matterhorn and a lighthouse on the coast. The Matterhorn opens large above a strip of small pictures, then the grid returns.",
-    caption:
-      "In LightCraft’s web edition, a photo opens large with thumbnails along the bottom, then the grid comes back.",
+    caption: "This is LightCraft’s web edition.",
   },
   headline: "How does LightCraft feel next to Lightroom?",
   body: "LightCraft for Mac puts thumbnails along the bottom and the editing panels on the right. **Light, color, effects and detail follow much the same order as in Lightroom.** LightCraft’s makers still call it alpha software.",
@@ -81,7 +78,7 @@ export const lightcraft: AppGuide = {
     "In LightCraft for Mac we compared photos, rated them and darkened a sky with a gradient. **Lightroom adds phone editing, cloud sync and shared web albums.** If you use those every day, switching means changing how you organize and share your work.",
   compatibility: {
     heading: "Will your RAW photos look right in LightCraft?",
-    body: "**Use the Mac app for RAW photos.** We ran the 0.22.0 web edition with RAW photos in Chrome nine times. It crashed every time, during the import or by the time we changed the exposure. The photos in Chrome came from Canon, Nikon, Sony and Fujifilm cameras. In one more run, we imported, brightened and exported five JPEGs. We also tried one RAW photo at a time inside Agent-Native Desktop 0.2.2068: a Nikon one twice, and a Sony and a Canon one once each. LightCraft crashed all four times, as soon as we moved the Exposure slider.\n\n**Check your camera and the kind of RAW file it saves.** LightCraft’s makers verified files from 557 of the 1,446 camera models on Adobe’s list for version 0.23.0. They say Nikon High Efficiency files, uncompressed files from a few Nikon models, and compressed Olympus and OM System files open only as previews.\n\n**Compare the color with a finished photo.** We opened the same Canon RAW files in Lightroom and LightCraft for Mac. Matching the sliders didn’t give us identical pictures. Keep your original edits until you’re happy with the results.",
+    body: "**Try exporting your own RAW photos first.** On December 24, 2026, we tried one RAW photo at a time in LightCraft 0.23.0 inside Agent-Native Desktop. We raised the exposure by one stop and exported at full size. All five photos up to 42 megapixels exported at full size individually. The 42-megapixel photo also went into eight batches. Six of those exports crashed. The four from 45 to 60 megapixels crashed LightCraft during the export, without a message. Those came from a Nikon D850, a Canon EOS R5, a Fujifilm GFX 50R and a Sony a7R IV. The earlier web edition, 0.22.0, crashed with every RAW photo we tried.\n\n**Check your camera and the kind of RAW file it saves.** LightCraft’s makers verified files from 557 of the 1,446 camera models on Adobe’s list for version 0.23.0. They say Nikon High Efficiency files, uncompressed files from a few Nikon models, and compressed Olympus and OM System files open only as previews.\n\n**Compare the color with a finished photo.** We opened the same Canon RAW files in Lightroom and LightCraft for Mac. Matching the sliders didn’t give us identical pictures. Keep your original edits until you’re happy with the results.",
     evidence: {
       label: "What LightCraft's makers say about RAW files",
       href: "https://github.com/storytold/lightcraft/blob/v0.23.0/docs/raw-parity.md",
@@ -228,7 +225,7 @@ export const lightcraft: AppGuide = {
     ],
     [
       "Can I move my Lightroom Classic library to LightCraft?",
-      "LightCraft’s desktop guide says the app reads your catalog without changing it and brings over ratings, flags, keywords, collections and supported edits. **Edits can look different**, and Smart Collections become ordinary albums. In the web edition, no file picker appeared when we chose Import Lightroom Catalog.",
+      "LightCraft’s desktop guide says the app reads your catalog without changing it and brings over ratings, flags, keywords, collections and supported edits. **Edits can look different**, and Smart Collections become ordinary albums. The web edition has no command for this.",
       "What LightCraft brings over from Lightroom",
       "https://github.com/storytold/lightcraft/blob/v0.23.0/docs/lightroom-catalog-import.md",
     ],
@@ -245,8 +242,8 @@ export const lightcraft: AppGuide = {
       "https://www.agent-native.com/apps/alternatives/pixelmator/",
     ],
     [
-      "Which edition of LightCraft is in Agent-Native Desktop?",
-      "Agent-Native Desktop has LightCraft 0.22.0 for the web. In that edition, no file picker appeared when we chose Import Lightroom Catalog or Import Profiles & Presets. It also crashed every time we used RAW photos. For the Mac app, download LightCraft from its makers. Our LightCraft pictures of the heath show the Mac app.",
+      "How does LightCraft’s web edition differ from the Mac app?",
+      "LightCraft’s web edition, version 0.23.0, can’t import a Lightroom catalog, and no file picker appeared when we chose Import Profiles & Presets. The web edition crashed in 6 of 8 batch exports that included a 42-megapixel RAW photo and every time we exported a single RAW photo of 45 megapixels or more. For the Mac app, download LightCraft from its makers. Our LightCraft pictures of the heath show the Mac app.",
       "How the Agent-Native version differs",
       "https://www.agent-native.com/apps/alternatives/lightroom/",
     ],

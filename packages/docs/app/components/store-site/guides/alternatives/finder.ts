@@ -17,7 +17,6 @@ export const finderAlternatives: AlternativesGuide = {
         alt: "Finder in list view with Sample1 and Sample1 copy in the Run1 folder",
         width: 1620,
         height: 800,
-        caption: "Finder lists the copy below the original folder.",
         credit: {
           text: "Our screenshot of Finder 26.4 on a Mac.",
         },
@@ -99,28 +98,24 @@ export const finderAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/finder/rustyfiles-dual.webp",
           alt: "RustyFiles, a folder of photographs beside the whole project",
-          caption:
-            "RustyFiles shows the photographs on the left and the project folders on the right. Photos by NASA.",
+          caption: "Photos by NASA.",
         },
         {
           src: "/store-preview/guides/finder/rustyfiles-zip.webp",
           alt: "RustyFiles, looking inside a ZIP without unpacking it",
-          caption: "In RustyFiles, select the one photo you want from the ZIP.",
         },
         {
           src: "/store-preview/guides/finder/rustyfiles-rename.webp",
           alt: "RustyFiles, checking new names before it changes them",
-          caption: "RustyFiles shows each old name beside its replacement.",
         },
         {
           src: "/store-preview/guides/finder/rustyfiles-usage.webp",
           alt: "RustyFiles, what takes up the most space in a folder",
-          caption: "In RustyFiles, larger blocks mean more disk space.",
         },
         {
           src: "/store-preview/guides/finder/rustyfiles-gallery.webp",
           alt: "RustyFiles showing NASA photos as thumbnails",
-          caption: "RustyFiles shows the NASA photos as a grid of thumbnails.",
+          caption: "Photos by NASA.",
         },
       ],
       review: {
@@ -199,16 +194,12 @@ export const finderAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/finder/mucommander-panels.webp",
           alt: "muCommander with a folder of photographs on the left, three of them marked in red, and a delivery folder on the right",
-          caption:
-            "muCommander marks the files you pick in red. Copy [F5] sends them to the folder on the other side.",
           width: 1200,
           height: 720,
         },
         {
           src: "/store-preview/guides/finder/mucommander-zip.webp",
           alt: "muCommander with a folder of photographs on the left and the three photos inside Night Sky.zip on the right",
-          caption:
-            "On the right, muCommander shows the photos inside a ZIP before you unpack it.",
           width: 1200,
           height: 720,
         },

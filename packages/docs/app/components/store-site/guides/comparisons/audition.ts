@@ -29,6 +29,17 @@ export const audition: GuideData = {
         ],
       },
       {
+        id: "fades",
+        name: "Fades and crossfades",
+        values: ["verified", "verified", "verified"],
+        note: "All three fade a clip in and out and crossfade two clips where they meet. SoundCraft draws fades from the clip corners in five shapes.",
+        sources: [
+          "https://guides.lib.utc.edu/audition",
+          "https://www.audacityteam.org/manual/effects/fading/",
+          "https://github.com/storytold/soundcraft/blob/v0.21.0/README.md",
+        ],
+      },
+      {
         id: "multitrack",
         name: "Mixing several tracks",
         values: ["verified", "verified", "verified"],
@@ -50,6 +61,18 @@ export const audition: GuideData = {
           "https://www.audacityteam.org/manual/effects/noise-removal-and-repair/noise-reduction",
           "https://github.com/storytold/soundcraft/blob/v0.21.0/docs/plugin-parity.md",
         ],
+      },
+      {
+        id: "loudness",
+        name: "Match loudness or peak level across clips",
+        values: ["verified", "unknown", "verified"],
+        note: "Adobe Audition matches loudness across several clips at once. In SoundCraft’s web edition, one use of Normalize brought two clips to the same visible peak. Audacity applies one gain change to the selection you make.",
+        sources: [
+          "https://guides.lib.utc.edu/audition",
+          "https://www.audacityteam.org/manual/effects/volume-and-compression/loudness-normalisation/",
+          "",
+        ],
+        tested: [2],
       },
       {
         id: "volume-automation",
@@ -227,5 +250,5 @@ export const audition: GuideData = {
   takeaway:
     "**Choose Audacity** if you record and clean up voices: podcasts, narration, lectures, interviews. For most of that work you won’t miss Audition.\n\n**Choose SoundCraft** if your recordings are already clean and you want to mix them properly with music.\n\n**Stay with Audition** if you rescue difficult recordings for a living, rely on particular plug-ins, or trade projects with a team that uses Adobe’s apps.",
   method:
-    "The 20 recordings are five-second excerpts from a public collection made for sound recognition research. All 20 recordings we edited in Audacity opened in Audition with the edits intact. On Linux, we used Audacity 4.0.2 to make one second of each of 20 five-second mono recordings 3 dB quieter, then opened the WAV copies in Audition.\n\nAll 20 recordings we edited in SoundCraft’s web edition opened in Audition with the edits intact.\n\nAudition, Audacity and SoundCraft were compared on what each can do, what people say about them, what they cost and how actively they’re developed. Feature marks come from using the apps, from their source code and from the makers’ own help pages. We combine firsthand opinions across sources. Bug trackers and support forums help us identify problems but don’t count toward a feedback grade.\n\nAgent-Native installs SoundCraft’s web edition. On a Mac, we mixed six voice clips and three pieces of music. We exported the separate tracks with SoundCraft’s command-line tool.\n\nIn SoundCraft’s web edition (0.21.0), we made one second of each of 20 short mono recordings 3 dB quieter. We used Export Clips as Files and opened the WAV copies in Audition. We didn’t judge the sound by ear.\n\nIn Audition itself, we made the same change to the same 20 recordings: one second lowered by 3 dB, saved as WAV, closed and reopened. 20 of the 20 came back right. Nothing outside the edited second changed in any file, and the edit measures 3 dB in all 20. This is one kind of edit on short mono recordings, so it says nothing about multitrack projects, effects, stereo or long files. AI models judged pictures of the waveform, not sound, and nobody listened to the files. One file passed with two of three votes. Recordings: ESC-50 (ESC-10 subset) by Karol J. Piczak, CC BY 3.0, clips from Freesound, https://github.com/karolpiczak/ESC-50. We changed the volume.",
+    "The 20 recordings are five-second excerpts from a public collection made for sound recognition research. All 20 recordings we edited in Audacity opened in Audition with the edits intact. On Linux, we used Audacity 4.0.2 to make one second of each of 20 five-second mono recordings 3 dB quieter, then opened the WAV copies in Audition.\n\nAll 20 recordings we edited in SoundCraft’s web edition opened in Audition with the edits intact.\n\nAudition, Audacity and SoundCraft were compared on what each can do, what people say about them, what they cost and how actively they’re developed. Feature marks come from using the apps, from their source code and from the makers’ own help pages. We combine firsthand opinions across sources. Bug trackers and support forums help us identify problems but don’t count toward a feedback grade.\n\nAgent-Native installs SoundCraft’s web edition. On a Mac, we mixed six voice clips and three pieces of music. We exported the separate tracks with SoundCraft’s command-line tool.\n\nIn SoundCraft’s web edition (0.21.0), we made one second of each of 20 short mono recordings 3 dB quieter. We used Export Clips as Files and opened the WAV copies in Audition. We didn’t judge the sound by ear.\n\nIn Audition itself, we made the same change to the same 20 recordings: one second lowered by 3 dB, saved as WAV, closed and reopened. 20 of the 20 came back right. Nothing outside the edited second changed in any file, and the edit measures 3 dB in all 20. This is one kind of edit on short mono recordings, so it says nothing about multitrack projects, effects, stereo or long files. AI models judged pictures of the waveform, not sound, and nobody listened to the files. One file passed with two of three votes. Recordings: ESC-50 (ESC-10 subset) by Karol J. Piczak, CC BY 3.0, clips from Freesound, https://github.com/karolpiczak/ESC-50. We changed the volume.\n\nIn SoundCraft’s web edition, one use of Normalize brought two clips to the same visible peak: the waveforms went from 14 and 27 pixels to 29 each. No audio measurement was made, and we do not claim equal perceived loudness.",
 };

@@ -39,12 +39,12 @@ export function EditorWindows({
   const offset = (windows.length - 1) * step;
   // A clip's credit takes the place of its still's. App pages credit every clip.
   const credited = windows.flatMap(
-    ({ name, shot, clip, galleryCreditHref, creditsClip }) => {
+    ({ name, shot, clip, galleryCreditHref, creditsClip }, i) => {
       const credit = pictureCredit(shot.src);
       if (!creditsClip && (!credit || credit.href === galleryCreditHref))
         return [];
       const src = clip ? (clip.src.split("?")[0] ?? clip.src) : shot.src;
-      return pictureCredit(src) ? [{ name, src }] : [];
+      return pictureCredit(src) ? [{ name, src, front: i === active }] : [];
     },
   );
   return (
@@ -121,10 +121,15 @@ export function EditorWindows({
         </div>
       )}
       {credited.length > 0 && (
-        <div className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm text-[var(--b-text-secondary)]">
-          {credited.map(({ name, src }) => (
-            <span key={src}>
-              {windows.length > 1 && name + " · "}
+        <div className="mt-2 grid grid-cols-1 text-center text-sm text-[var(--b-text-secondary)]">
+          {credited.map(({ name, src, front }) => (
+            <span
+              key={name}
+              aria-hidden={!front}
+              className={
+                "col-start-1 row-start-1" + (front ? "" : " invisible")
+              }
+            >
               <PictureCredit src={src} />
             </span>
           ))}

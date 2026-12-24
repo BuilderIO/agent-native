@@ -69,8 +69,7 @@ export const loomAlternatives: AlternativesGuide = {
           width: 1920,
           height: 960,
           alt: "Cap’s editor with a recording of a market’s web page, tools on the left, style settings on the right and a timeline below",
-          caption:
-            "A 51-second recording in Cap’s editor, made without signing in. The market is made up.",
+          caption: "The market is made up.",
         },
       ],
       review: {
@@ -127,8 +126,7 @@ export const loomAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/loom-alternatives/clips-recording.png",
           alt: "A checkout walkthrough playing in Agent-Native Clips, with a list of chapters below the video and two comments beside it",
-          caption:
-            "A recording in Agent-Native Clips with comments and chapters. The shop and the comments are made up.",
+          caption: "The shop and the comments are made up.",
         },
         {
           src: "/store-preview/guides/loom-alternatives/clips-copy-chapters.webp",

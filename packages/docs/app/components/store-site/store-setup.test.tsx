@@ -27,12 +27,17 @@ const release = {
       kind,
   })),
 };
-function show(ua: string, id = "filmcraft", type: "app" | "mod" = "app") {
+function show(
+  ua: string,
+  id = "filmcraft",
+  type: "app" | "mod" = "app",
+  options: { hidePublisherLink?: boolean } = {},
+) {
   vi.spyOn(navigator, "userAgent", "get").mockReturnValue(ua);
   render(
     <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
       <MemoryRouter>
-        <StoreActions type={type} id={id} />
+        <StoreActions type={type} id={id} {...options} />
       </MemoryRouter>
     </AgentNativeI18nProvider>,
   );
@@ -227,6 +232,22 @@ it.each([
     expect(screen.queryByRole("dialog")).toBeNull();
   },
 );
+
+it("keeps both Agent-Native paths without the publisher download on a Store listing", async () => {
+  vi.stubGlobal("fetch", async () => Response.json(release));
+  show("Linux x86_64", "ghostty", "app", { hidePublisherLink: true });
+  fireEvent.click(screen.getByRole("link", { name: "Get Ghostty" }));
+  const modal = within(screen.getByRole("dialog"));
+  await modal.findByRole("link", { name: "Get via Agent-Native" });
+  expect(
+    modal.queryByRole("link", { name: "Download from ghostty.org" }),
+  ).toBeNull();
+  expect(
+    modal
+      .getByRole("link", { name: "Open Ghostty’s listing" })
+      .getAttribute("href"),
+  ).toBe("agentnative-app://store/app/ghostty");
+});
 
 it("offers the official Ghostty download separately from the installer and returns to the same app", async () => {
   vi.stubGlobal("fetch", async () => Response.json(release));

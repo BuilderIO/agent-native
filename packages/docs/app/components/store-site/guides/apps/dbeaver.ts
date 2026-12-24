@@ -40,12 +40,10 @@ export const dbeaver: AppGuide = {
     {
       src: "/store-preview/guides/dbeaver/diagram-dbeaver.webp",
       alt: "Nine tables of an airline database in DBeaver, with lines between the linked ones.",
-      caption: "DBeaver draws the airline’s tables and how they connect.",
     },
     {
       src: "/store-preview/guides/dbeaver/preview-dbeaver.webp",
       alt: "A window in DBeaver showing the SQL that will change one flight to Delayed.",
-      caption: "DBeaver can show you the exact change before it’s made.",
     },
   ],
   originalLead: "/store-preview/guides/dbeaver/query-datagrip.webp",
@@ -69,7 +67,7 @@ export const dbeaver: AppGuide = {
   takeaway:
     "**Switch to DBeaver Community** if you need more than two tabs for everyday queries and edits, or want a free way to explore databases at work.\n\n**Keep DataGrip** if you often rename columns across queries or compare whole tables. It’s free for non-commercial use.\n\n**Keep TablePlus** if you like its simpler layout or often turn query results into charts.",
   feedback:
-    "This review covers DBeaver Community for Mac. The feature comparison uses DataGrip as the reference. DBeaver’s user feedback comes from Hacker News and Linux app store reviews.",
+    "This review covers DBeaver Community for Mac. We checked how it displayed 50,000 rows in PostgreSQL and ran a separate check with SQLite. The feature comparison uses DataGrip as the reference. DBeaver’s user feedback comes from Hacker News and Linux app store reviews.",
   method: [
     [
       "DBeaver’s Features and Overall grades both went from a C to a B because we now give half a point for features its maker sells in paid editions. The free version didn’t change.",
@@ -79,7 +77,7 @@ export const dbeaver: AppGuide = {
   studies: {
     "everyday-query": {
       heading: "Can DBeaver handle everyday queries?",
-      body: "Yes. **You can keep your query and the rows it returns in view together.** In the Mac app, you can read the top routes by revenue without leaving the SQL editor. DBeaver’s guide also explains how to get suggestions for table and column names as you type.",
+      body: "Yes. **You can keep your query and the rows it returns in view together.** In the Mac app, you can read the top routes by revenue without leaving the SQL editor. DBeaver’s guide also explains how to get suggestions for table and column names as you type. After we raised the row limit from 200 to 50,000, DBeaver Community 26.3.1 stopped responding for several seconds while displaying 50,000 rows. We saw this with PostgreSQL and SQLite.",
       images: [
         {
           label: "DBeaver",

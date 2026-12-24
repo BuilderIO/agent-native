@@ -7,6 +7,20 @@ const PRICES = "https://univer.ai/pricing/";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const googleSheets: GuideData = {
   slug: "google-sheets",
+  links: [
+    {
+      label: "Google Sheets: sheet operations",
+      href: "https://support.google.com/docs/answer/1218656?hl=en",
+    },
+    {
+      label: "Google Sheets: formula instructions",
+      href: "https://support.google.com/docs/answer/75943?hl=en",
+    },
+    {
+      label: "Univer Sheets: freeze selection command",
+      href: "https://github.com/dream-num/univer/blob/v1.6.3/packages/sheets-ui/src/commands/commands/set-frozen.command.ts#L117-L118",
+    },
+  ],
   grid: {
     apps: ["Google Sheets", "GridCraft", "Univer Sheets"],
     rows: [
@@ -34,6 +48,28 @@ export const googleSheets: GuideData = {
         tested: [2],
       },
       {
+        id: "freeze-panes",
+        name: "Freeze rows and columns",
+        values: ["verified", "verified", "verified"],
+        note: "All three freeze the header row and first column while you scroll. Google Sheets freezes up to the current row from the View menu.",
+        sources: [
+          "https://workforce.libretexts.org/Bookshelves/Information_Technology/Computer_Applications/Workplace_Software_and_Skills_(OpenStax)/09%3A_Working_with_Spreadsheets/9.08%3A_Formatting_and_Templates_in_Google_Sheets",
+          "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/parity-checklist.md",
+          "https://github.com/dream-num/univer/blob/v1.6.3/packages/sheets/src/facade/f-worksheet.ts#L1920-L1936",
+        ],
+      },
+      {
+        id: "several-sheets",
+        name: "Work across several sheets",
+        values: ["verified", "unknown", "unknown"],
+        note: "All three add, move and copy sheets. We confirmed a formula can read another sheet in Google Sheets.",
+        sources: [
+          "https://workforce.libretexts.org/Bookshelves/Information_Technology/Computer_Applications/Workplace_Software_and_Skills_(OpenStax)/09:_Working_with_Spreadsheets/9.05:_Google_Sheets_Basics",
+          "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/parity-checklist.md",
+          "https://github.com/dream-num/univer/blob/v1.6.3/packages/sheets/src/facade/f-workbook.ts#L387",
+        ],
+      },
+      {
         id: "sorting-and-filtering",
         name: "Sorting and filtering",
         values: ["verified", "verified", "verified"],
@@ -42,6 +78,17 @@ export const googleSheets: GuideData = {
           "https://support.google.com/docs/answer/3540681?hl=en",
           `${GRIDCRAFT}target-app-parity.md`,
           `${UNIVER}filter`,
+        ],
+      },
+      {
+        id: "conditional-formatting",
+        name: "Color cells by their value",
+        values: ["verified", "verified", "unknown"],
+        note: "Google Sheets and GridCraft change cell colors when values cross a threshold you set. In Univer Sheets we showed data bars, but we haven’t confirmed the threshold response.",
+        sources: [
+          "https://workforce.libretexts.org/Bookshelves/Information_Technology/Computer_Applications/Workplace_Software_and_Skills_(OpenStax)/09%3A_Working_with_Spreadsheets/9.08%3A_Formatting_and_Templates_in_Google_Sheets",
+          "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/target-app-parity.md#L309-L312",
+          "https://github.com/dream-num/univer/blob/v1.6.3/README.md",
         ],
       },
       {

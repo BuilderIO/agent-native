@@ -18,7 +18,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/ableton-live/ableton-live-main.webp",
         alt: "Session View in Ableton Live 12, with a grid of colored clips above a chain of devices",
         caption:
-          "Session View in Ableton Live 12.4. Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.",
+          "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.",
         source: "https://www.ableton.com/en/press/",
       },
     ],
@@ -157,14 +157,11 @@ export const abletonLiveAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/ableton-live/helio-main.webp",
           alt: "Four parts in different colors in Helio’s note editor, with A Dorian and A Ionian named along the top",
-          caption:
-            "Helio with the short tune it comes with. The scale is named along the top, and the rows behind the notes change when A Dorian becomes A Ionian.",
+          caption: "This short tune comes with Helio.",
         },
         {
           src: "/store-preview/guides/ableton-live/helio-versions.webp",
           alt: "Helio’s Versions page, with a list of changed tracks on the left and the project’s start on the right",
-          caption:
-            "Helio’s Versions page, with the changed tracks on the left and the start of the project on the right.",
         },
       ],
       review: {

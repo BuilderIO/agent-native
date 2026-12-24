@@ -396,7 +396,7 @@ export function CreditLine({ text, href, license }: Credit) {
   const t = useT();
   return (
     <>
-      {href ? <a href={href}>{text}</a> : text}
+      <bdi>{href ? <a href={href}>{text}</a> : text}</bdi>
       {license && (
         <>
           {" · "}

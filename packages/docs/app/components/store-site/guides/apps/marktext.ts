@@ -39,13 +39,10 @@ export const marktext: AppGuide = {
     {
       src: "/store-preview/guides/marktext/nord-marktext.webp",
       alt: "MarkText in a dark blue theme, with an outline beside the page",
-      caption: "MarkText on Linux in Nord, one of its dark themes.",
     },
     {
       src: "/store-preview/guides/marktext/equations-marktext.webp",
       alt: "MarkText showing two equations in a chapter about how far light can travel",
-      caption:
-        "MarkText 0.24.0 on Linux shows both equations in our sample chapter.",
       width: 2880,
       height: 1800,
     },

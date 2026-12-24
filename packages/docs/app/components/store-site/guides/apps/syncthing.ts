@@ -20,8 +20,6 @@ export const syncthing: AppGuide = {
       width: 1110,
       height: 864,
       alt: "Earth from Above in Syncthing, shared with Laptop and marked Up to Date",
-      caption:
-        "Syncthing shows which device shares this folder. Studio Mac sends and receives changes here.",
     },
     {
       src: "/store-preview/guides/dropbox/syncthing-dec23-ignore.png",
@@ -37,23 +35,20 @@ export const syncthing: AppGuide = {
       height: 816,
       alt: "Recent changes from Studio Mac, including three entries for Captions.txt and a deletion for Red Dunes.jpg",
       caption:
-        "Syncthing shows recent changes from Studio Mac. The three entries for Captions.txt cover the first sync and two later edits.",
+        "The three entries for Captions.txt cover the first sync and two later edits.",
     },
     {
       src: "/store-preview/guides/dropbox/syncthing-dec23-versioning.png",
       width: 1800,
       height: 1490,
       alt: "Staggered File Versioning with a maximum age of 365 days and a cleanup interval of 3,600 seconds",
-      caption:
-        "In the staggered versioning settings, we chose a maximum age of 365 days.",
     },
     {
       src: "/store-preview/guides/dropbox/syncthing-dec23-versions.png",
       width: 1800,
       height: 820,
       alt: "Restore Versions lists Captions.txt and Red Dunes.jpg with neither selected",
-      caption:
-        "Restore Versions lists the caption and the deleted JPEG. We didn’t restore either file.",
+      caption: "We didn’t restore either file.",
     },
     {
       src: "/store-preview/guides/dropbox/syncthing-dec23-receive-only.png",

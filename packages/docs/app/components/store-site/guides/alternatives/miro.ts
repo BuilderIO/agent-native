@@ -1,3 +1,4 @@
+import { clipSlide, excalidrawPlan } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -101,7 +102,7 @@ export const miroAlternatives: AlternativesGuide = {
     excalidraw: {
       intro:
         "Excalidraw is a free browser whiteboard where you can start drawing without signing up.",
-      slides: [],
+      slides: [clipSlide(excalidrawPlan)],
       review: {
         intro:
           "Excalidraw opens with a short row of tools and room to draw. **You can move one step without redrawing the plan.** In our three-box flowchart, both arrows followed the middle box.",
@@ -180,25 +181,19 @@ export const miroAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/miro-alternatives/sequence-mermaid.webp",
           alt: "A Mermaid Live Editor diagram of who tells whom when a flight is late, in order",
-          caption:
-            "Mermaid Live Editor is at its best when things happen in order.",
         },
         {
           src: "/store-preview/guides/miro-alternatives/board-mermaid.webp",
           alt: "The late flight plan in Mermaid Live Editor, with its text on the left and a lane each for operations, crew and passengers on the right",
-          caption:
-            "Mermaid Live Editor gives each team a lane when you ask for one.",
         },
         {
           src: "/store-preview/guides/miro-alternatives/database-mermaid.webp",
           alt: "The tables of an airline database and their links in Mermaid Live Editor",
-          caption:
-            "Mermaid Live Editor also draws database tables. These come from Postgres Professional’s Airlines demo.",
+          caption: "The data is Postgres Professional’s Airlines demo.",
         },
         {
           src: "/store-preview/guides/miro-alternatives/export-mermaid.webp",
           alt: "Mermaid Live Editor’s buttons for saving a diagram as a picture or text",
-          caption: "The export menu lists PNG, SVG and Mermaid text.",
         },
       ],
       review: {

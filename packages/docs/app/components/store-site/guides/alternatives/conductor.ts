@@ -13,8 +13,6 @@ export const conductorAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/conductor/conductor-workspace.webp",
         alt: "Conductor window with a list of workspaces, a finished request in the chat and a green Ready to merge bar",
-        caption:
-          "Conductor keeps workspaces on the left, the chat in the middle and the pull request on the right.",
         source: "https://www.conductor.build/",
         width: 2798,
         height: 1344,
@@ -22,8 +20,6 @@ export const conductorAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/conductor/conductor-artifact.webp",
         alt: "A checkout design open in Conductor with a comment on one step and a panel for publishing a link",
-        caption:
-          "Conductor can open a design an agent made, so you can comment on it or share a link.",
         source: "https://www.conductor.build/changelog",
         width: 2880,
         height: 1440,
@@ -108,15 +104,12 @@ export const conductorAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/conductor/t3-thread.webp",
           alt: "T3 Code with a list of threads on the left and a request being worked on by four agents",
-          caption:
-            "T3 Code lists threads on the left. Here, one request is shared among four agents.",
           source: "https://t3.codes/",
         },
         {
           src: "/store-preview/guides/conductor/t3-phone.webp",
           alt: "T3 Code on a desktop with a finished request, and a phone in front of it showing Allow and Decline buttons",
-          caption:
-            "The work runs on the computer. Here the phone shows a request for permission to run a command.",
+          caption: "The work runs on the computer.",
           source: "https://github.com/pingdotgg/t3code",
           width: 2000,
           height: 1367,
@@ -124,8 +117,6 @@ export const conductorAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/conductor/t3-tablet.webp",
           alt: "T3 Code on an iPad with conversations from several projects on the left and a task summary on the right",
-          caption:
-            "T3 Code’s iPad app puts chats from several projects next to the one you’re reading.",
           source:
             "https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824",
           width: 2752,
@@ -212,10 +203,16 @@ export const conductorAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/conductor/emdash-main.webp",
           alt: "Emdash with two tasks on the left, a changed checkout button in the middle and the list of changed files on the right",
-          caption:
-            "Each task has its own copy of the project. **Read the changes in the middle and commit them on the right.**",
           width: 2032,
           height: 1071,
+        },
+        {
+          src: "/store-preview/guides/conductor/emdash-tasks.webp",
+          alt: "Emdash’s task list with six tasks for a made-up shop and the number of lines added and removed in each",
+          caption:
+            "We made up this shop and its six tasks, and made the changes by hand, without an AI agent.",
+          width: 1920,
+          height: 1013,
         },
       ],
       review: {
