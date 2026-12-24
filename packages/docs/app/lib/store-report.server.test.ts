@@ -140,8 +140,8 @@ it("keeps the local OpenClaw edition distinct from upstream automation and names
     storeFieldwork("en-US", "manus")?.grid?.rows.find(
       (r) => r.id === "schedules",
     )?.values,
-    // oracle-change: The OpenClaw edition Get installs has schedules turned off.
-  ).toEqual(["verified", "partial"]);
+    // oracle-change: The OpenClaw edition Get installs has schedules turned off, and Hermes Agent, the page's new third app, has them.
+  ).toEqual(["verified", "partial", "verified"]);
   // oracle-change: The checked guide scores the full app and says what the Store edition leaves out.
   expect(guideData("manus")?.gridIntro).toContain(
     "with schedules and chat apps turned off",
@@ -221,6 +221,8 @@ it("counts missing recording and backup features against each alternative", () =
   // oracle-change: Features Get’s Immich turns off count as partly, and two we haven’t tried there are unknown. The added date row is a yes.
   expect(countsFor("google-photos")).toMatchObject([
     { app: "Immich", supported: 5, missing: 2 },
+    // oracle-change: Ente Photos is the page’s new second alternative.
+    { app: "Ente Photos", supported: 9, missing: 0 },
   ]);
   // oracle-change: The checked guide counts what the openDAW website records and says the Store version can’t.
   const live = storeFieldwork("en-US", "ableton-live")?.grid;

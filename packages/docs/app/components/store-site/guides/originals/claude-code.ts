@@ -29,11 +29,6 @@ export const claudeCode: OriginalGuide = {
     "Claude Code is included with Claude Pro at $20 a month or $200 a year, and with the $100 and $200 plans. API accounts pay by use. Checked December 2026.",
   choices: [
     [
-      "Codex CLI",
-      "https://github.com/openai/codex",
-      "for working in the terminal with OpenAI’s models",
-    ],
-    [
       "Antigravity CLI",
       "https://antigravity.google/product/antigravity-cli",
       "for working in the terminal with Google’s models",

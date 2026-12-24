@@ -189,6 +189,18 @@ const frFR = {
     univerLimit:
       "Cette édition d’Univer ne permet pas d’importer ni d’exporter des fichiers Excel.",
     modGuides: {
+      "actual-budget-check-balances": {
+        task: "Vérifie un export YNAB avant de l’importer",
+        workflow:
+          "Choisis Import my budget → nYNAB → Check balances without importing, puis sélectionne l’export JSON de ton plan. Les comptes dont le solde indiqué diffère de leurs opérations apparaissent en premier, avec la mention Different. Les totaux comprennent les opérations futures, donc un écart peut venir de la date de l’export. Rien n’est importé tant que tu ne reviens pas en arrière pour choisir à nouveau le fichier.",
+        alt: "La fenêtre Check balances affiche trois comptes. Everyday Card porte la mention Different et les deux autres la mention Matches.",
+      },
+      "actual-budget-find-repeats": {
+        task: "Trouve les paiements peut-être saisis deux fois",
+        workflow:
+          "Ouvre un compte, efface la recherche et les filtres, puis choisis Find possible duplicates dans le menu du compte. Les paiements ou dépôts ayant le même bénéficiaire, la même date et le même montant s’affichent l’un sous l’autre. Lis les notes avant de supprimer quoi que ce soit, car deux entrées identiques peuvent être réelles. Relance la vérification après une modification.",
+        alt: "Everyday Card filtré sur trois paires de paiements identiques à un cinéma, une station-service et une épicerie.",
+      },
       "figcraft-swatch-pinning": {
         task: "Garde les couleurs de ta marque à portée de clic",
         workflow:

@@ -141,6 +141,18 @@ const zhCN = {
     },
     univerLimit: "此版本的 Univer 无法导入或导出 Excel 文件。",
     modGuides: {
+      "actual-budget-check-balances": {
+        task: "导入前检查 YNAB 导出文件",
+        workflow:
+          "选择 Import my budget → nYNAB → Check balances without importing，然后选中预算计划的 JSON 导出文件。记录余额与交易总额不一致的账户会排在最前面，并标为 Different。总额包含未来日期的交易，因此差异可能与导出日期有关。返回并重新选择文件之前，不会导入任何内容。",
+        alt: "Check balances 窗口列出三个账户，Everyday Card 标为 Different，另外两个标为 Matches。",
+      },
+      "actual-budget-find-repeats": {
+        task: "找出可能重复录入的付款",
+        workflow:
+          "打开一个账户，清除搜索和筛选条件，然后在账户菜单中选择 Find possible duplicates。收款人、日期和金额都相同的付款或存款会上下相邻显示。两笔相同的交易可能都是真实的，删除前先查看备注。修改交易后，重新检查。",
+        alt: "Everyday Card 筛选出付给电影院、加油站和食品店的三组相同付款。",
+      },
       "figcraft-swatch-pinning": {
         task: "让品牌色一点即用",
         workflow:
