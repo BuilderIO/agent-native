@@ -66,10 +66,10 @@ export const gmail: GuideData = {
         id: "tabs",
         name: "Split up the inbox",
         values: ["verified", "verified"],
-        note: "Gmail has set tabs such as Promotions and Social. The picture on the Priority Inbox mod’s page shows Agent-Native Mail split into tabs.",
+        note: "Gmail has set tabs such as Promotions and Social. Agent-Native Mail has an Add Split button for making your own.",
         sources: [
           "https://support.google.com/mail/answer/3094499?hl=en",
-          "https://www.agent-native.com/apps/?tab=mods&mod=mail-priority-inbox",
+          "https://www.agent-native.com/apps/?tab=mods&mod=mail-split-pane",
         ],
       },
       {

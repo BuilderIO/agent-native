@@ -964,8 +964,8 @@ export const gradeReasons: Partial<
     "Agent-Native Calendar": {
       Compatibility: {
         sentence:
-          "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a return to Google Calendar.",
-        status: "Can't test yet",
+          "Agent-Native Calendar couldn’t import the four calendar files with repeating events that we made. We only give a letter for files that other people published.",
+        status: "Not graded",
       },
       Development: {
         sentence:
@@ -2708,8 +2708,8 @@ export const gradeReasons: Partial<
     "Agent-Native Calendar": {
       Compatibility: {
         sentence:
-          "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a return to Google Calendar.",
-        status: "Can't test yet",
+          "Agent-Native Calendar couldn’t import the four calendar files with repeating events that we made. We only give a letter for files that other people published.",
+        status: "Not graded",
       },
       Development: {
         sentence:

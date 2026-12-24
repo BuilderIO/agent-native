@@ -181,7 +181,7 @@ export const excalidraw: AppGuide = {
       "Miro’s free plan lets you edit three boards. Free Excalidraw keeps one drawing in the browser. Plus adds folders.",
     tasks: "Miro includes task boards.",
     tables:
-      "Miro lists tables as a feature. Excalidraw lists them on its roadmap.",
+      "Miro lists tables as a feature. In the Agent-Native version of Excalidraw, the Paste table mod turns copied spreadsheet cells into an editable table.",
     ai: "Excalidraw allows ten free requests a day.",
     offline:
       "Excalidraw lists offline support for its web app. We couldn’t verify offline editing in Miro.",

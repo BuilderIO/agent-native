@@ -113,7 +113,7 @@ export const miroAlternatives: AlternativesGuide = {
         bad: [
           "**You’ll run the workshop yourself.** Excalidraw’s free plan doesn’t list voting or a timer, so you count hands and watch the clock.",
           "**Save a file for each board.** Free Excalidraw keeps one drawing in the browser, and clearing its data can erase it. Excalidraw lists online folders under Plus.",
-          "**You lose Miro’s tables.** Excalidraw lists tables on its roadmap. If you track owners and deadlines in a table beside the notes, keep that list somewhere else.",
+          "**Tables need a mod.** Excalidraw itself lists them on its roadmap. In the Agent-Native version, the Paste table mod turns copied spreadsheet cells into an editable table. Without it, keep your list of owners and deadlines somewhere else.",
         ],
         quotes: [
           {
