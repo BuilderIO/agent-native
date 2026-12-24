@@ -136,6 +136,8 @@ export const lightroomAlternatives: AlternativesGuide = {
           alt: "darktable’s darkroom with a photo of a squirrel, a histogram and a list of editing tools",
           caption:
             "darktable’s darkroom, with editing tools on the right and your other photos below. The picture is from darktable’s manual and shows an older version.",
+          width: 1920,
+          height: 1080,
         },
       ],
       review: {
