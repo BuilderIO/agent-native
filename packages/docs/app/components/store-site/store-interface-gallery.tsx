@@ -15,18 +15,21 @@ export const publisherScreenshot = "Publisher image"; // i18n-ignore: English co
 export function InterfaceGallery({
   slides,
   name,
+  hero = Boolean(name),
 }: {
   name?: string;
+  /** The gallery opens the page, so its first picture loads at once. */
+  hero?: boolean;
   slides: {
     src: string;
     alt: string;
-    caption: string;
+    caption?: string | undefined;
     source?: string | undefined;
     credit?: Credit | undefined;
     width?: number | undefined;
     height?: number | undefined;
     /** Plays in place of the picture. `src` is then its poster. */
-    clip?: StudyClip | undefined;
+    clip?: Omit<StudyClip, "caption"> | undefined;
   }[];
 }) {
   const [selected, setSelected] = useState(0);
@@ -45,14 +48,16 @@ export function InterfaceGallery({
             key={clip.src}
             clip={clip}
             poster={clip.poster}
-            alt={clip.alt}
+            alt={slide.alt}
+            hero={hero}
+            zoom={false}
           />
         </div>
       ) : (
         <a href={slide.src} className="block cursor-zoom-in">
           <StoreScreenshot
             src={slide.src}
-            hero={Boolean(name)}
+            hero={hero}
             referrerPolicy="no-referrer"
             alt={slide.alt}
             width={width}
@@ -101,7 +106,7 @@ export function InterfaceGallery({
       <figcaption
         aria-live="polite"
         className={
-          "mt-3 leading-relaxed text-[var(--b-text-secondary)]" +
+          "mt-3 leading-relaxed text-[var(--b-text-secondary)] empty:hidden" +
           (name ? " text-sm" : "")
         }
       >
@@ -110,7 +115,7 @@ export function InterfaceGallery({
             {name}
           </span>
         )}
-        <Highlights text={slide.caption} />
+        {slide.caption && <Highlights text={slide.caption} />}
         {slide.credit && (
           <span className="mt-1 block text-sm [&_a]:underline! [&_a]:underline-offset-4">
             <CreditLine {...slide.credit} />

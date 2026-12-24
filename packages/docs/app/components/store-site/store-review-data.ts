@@ -1,3 +1,5 @@
+export const reviewLinkLabel = (name: string) => `Read our ${name} review`; // i18n-ignore: Only English pages link to the reviews.
+
 // The comparison and the individual reviews use the same test records.
 // These notes explain how those results affect a particular job.
 export const reviewCopy = {
