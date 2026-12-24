@@ -9,6 +9,11 @@ type Repo = {
 type Edit = { path: string; lines: readonly string[]; at: number; end: number };
 
 const isWord = (line = "") => /\w/.test(line);
+/** Neither blank nor only a comment. */
+const isCode = (line: string) =>
+  !/^\s*(?:$|\/\/|\/\*(?!.*\*\/\s*\S)|(?:\*|#)(?:\s[^{]*)?$|\*\/|<!--)/.test(
+    line,
+  );
 const indentOf = (line: string) => line.length - line.trimStart().length;
 
 /** The message for a change that was refused because of an uncertain place. */
@@ -70,7 +75,7 @@ function blocksAround({ lines, at, end }: Edit) {
   const found: string[] = [];
   for (let i = at - 1; i >= 0 && (indent > 0 || closes); i--) {
     const line = lines[i] ?? "";
-    if (!line.trim()) continue;
+    if (!isCode(line)) continue;
     if (closes ? indentOf(line) > indent : indentOf(line) >= indent) continue;
     indent = indentOf(line);
     found.push(line.trim());
@@ -79,7 +84,7 @@ function blocksAround({ lines, at, end }: Edit) {
     if (closes || isWord(line)) continue;
     // A bracket alone says nothing. The line that starts the block comes just before it,
     // and an entry of a list is known by its first line.
-    const previous = lines.slice(0, i).findLast((text) => text.trim()) ?? "";
+    const previous = lines.slice(0, i).findLast(isCode) ?? "";
     closes = indentOf(previous) === indent && !/[,;[\]{}]\s*$/.test(previous);
     if (!closes && indent > 0) found.push(lines[i + 1]?.trim() ?? "");
   }

@@ -164,7 +164,7 @@ const layouts = {
   ],
   "function with its bracket below": [
     functions,
-    (name, now) => list(name, now).replace("() {", "()\n{"),
+    (name, now) => list(name, now).replace("() {", "()\n// Opens it.\n{"),
   ],
   "entry of a list": [
     (first, last = "") =>
@@ -224,6 +224,19 @@ for (const composed of [true, false])
       const state = await edit(installed, { "a.ts": mine(texts[0]) });
       assert.equal(await read(await change(state, "remove")), mine(original));
       assert.equal(await read(await change(state, "update")), mine(texts[1]));
+    });
+
+    it("A comment above a file that is one block changes nothing", async (t) => {
+      const file = (first) => "{\n" + first + "}\n";
+      const one = (_name, now) => now.map((item) => `  "${item}",\n`).join("");
+      const { edit, read, original, texts, change, installed } = await setUp(
+        t,
+        file,
+        one,
+      );
+      const state = await edit(installed, { "a.ts": "// mine\n" + texts[0] });
+      const after = await read(await change(state, "remove"));
+      assert.equal(after, "// mine\n" + original);
     });
 
     const unclear = {
