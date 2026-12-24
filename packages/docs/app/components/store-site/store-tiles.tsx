@@ -121,10 +121,10 @@ export function FeatureCard({
   ) : (
     name
   );
-  const clip = video && (
+  const clip = video && image && (
     <StoreVideo
       clip={video}
-      poster={image ?? video.poster}
+      poster={image}
       alt=""
       tile
       hero={eager}
