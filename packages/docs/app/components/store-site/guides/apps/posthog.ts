@@ -24,7 +24,7 @@ export const posthog: AppGuide = {
     ],
     bad: [
       "**A simple dashboard comes with a long menu.** Charts share space with surveys, feature flags and error tracking. If you only need a visitor count, that can be a lot to learn.",
-      "**Hosting it yourself makes you the administrator.** You install it, keep it updated and fix it when it breaks, because PostHog doesn’t offer paid support for your own copy. Some features are missing too, such as grouping your numbers by customer company. Past about 100,000 events a month, PostHog recommends moving to its hosted service.",
+      "**Hosting it yourself makes you the administrator.** You install it, keep it updated and fix it when it breaks, because PostHog doesn’t offer paid support for your own copy. Some features are missing too, such as grouping your numbers by customer company. PostHog recommends its hosted service for most companies and says your own copy is unlikely to cope with more than a few hundred thousand events without a lot of extra work.",
       "**Moving your history takes more than a free account.** PostHog requires a paid plan to import Amplitude events, even though the import itself is free. You’ll need to rebuild saved charts and dashboards.",
     ],
   },
@@ -151,7 +151,7 @@ export const posthog: AppGuide = {
     ],
     [
       "Should I host PostHog myself?",
-      "**Only if you can look after the installation.** PostHog suggests a server with 16 GB of memory and recommends the cloud service above about 100,000 events a month. Its self-hosted version leaves out features such as group analytics and dashboard subscriptions.",
+      "**Only if you can look after the installation.** PostHog recommends its hosted service for most companies and says growing past a few hundred thousand events takes a lot of extra work. Its self-hosted version leaves out features such as group analytics and dashboard subscriptions.",
       "What to know before hosting PostHog",
       "https://posthog.com/docs/self-host/open-source/disclaimer",
     ],
