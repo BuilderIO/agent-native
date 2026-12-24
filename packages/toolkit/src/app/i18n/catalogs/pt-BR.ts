@@ -940,6 +940,12 @@ const messages: ToolkitAgentChatTranslation = {
   "message.regenerate": "Gerar resposta novamente",
   "message.restoreFailed": "Falha ao restaurar ({{status}}).",
   "message.restoreQuestion": "Restaurar até aqui?",
+  "message.revertChanged": "Serão alterados",
+  "message.revertAdded": "Voltarão",
+  "message.revertRemoved": "Serão removidos",
+  "message.revertByAgent": "Edição do agente",
+  "message.revertByUser": "Edição manual",
+  "message.revertPreviewFailed": "Não foi possível listar as alterações.",
   "message.revertQuestion":
     "Reverter para este ponto? As alterações feitas depois serão perdidas.",
   "message.restoreRequestFailed": "Falha na solicitação de restauração.",
