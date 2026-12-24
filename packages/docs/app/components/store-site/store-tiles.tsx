@@ -33,14 +33,17 @@ export function StoreScreenshot({
 const copyWidths = [640, 960, 1400];
 
 // Smaller copies sit next to the original as name-640.webp and so on. Only the
-// Featured and Mods header pictures have them.
+// Featured and Mods header pictures and the app clips' stills have them.
 export function smallerCopies(src: string, width: number) {
   const copies = copyWidths
     .filter((size) => size < width)
-    .map((size) => src.replace(".webp", `-${size}.webp`) + ` ${size}w`);
+    .map((size) => src.replace(/\.(webp|png)/, `-${size}.webp`) + ` ${size}w`);
   if (width <= 1400) copies.push(`${src} ${width}w`);
   return copies.join(", ");
 }
+
+const heroSizes = "(min-width: 1280px) 684px, (min-width: 480px) 52vw, 80vw";
+const cardSizes = "(min-width: 1280px) 310px, (min-width: 640px) 26vw, 47vw";
 
 export function AppIcon({
   app,
@@ -109,33 +112,65 @@ export function FeatureCard({
   badge?: ReactNode;
   action: string;
 }) {
+  // The playback button can't sit inside a link, so a card with a clip is
+  // covered by its title's link instead.
+  const title = video ? (
+    <Link
+      data-an-prefetch="viewport"
+      to={to}
+      className="text-inherit no-underline after:absolute after:inset-0 after:z-10 focus-visible:after:outline-2 focus-visible:after:-outline-offset-2"
+    >
+      {name}
+    </Link>
+  ) : (
+    name
+  );
   if (hero) {
-    return (
-      <Link
-        data-an-prefetch="viewport"
-        to={to}
-        data-art={theme.finish}
-        style={theme.style}
-        className="store-poster @container block h-full overflow-hidden rounded-[14px] no-underline hover:no-underline"
-      >
-        <div className="store-hero">
-          <h3>{name}</h3>
-          <p>{summary}</p>
-          <span className="store-hero-action">{action}</span>
+    const poster = {
+      "data-art": theme.finish,
+      style: theme.style,
+      className:
+        "store-poster group @container block h-full overflow-hidden rounded-[14px] no-underline hover:no-underline",
+    };
+    const content = (
+      <div className="store-hero">
+        <h3>{title}</h3>
+        <p>{summary}</p>
+        <span className="store-hero-action">{action}</span>
+        {video ? (
+          <div className="store-hero-picture pointer-events-none">
+            <StoreVideo
+              clip={video}
+              poster={image}
+              alt=""
+              tile
+              hero={eager}
+              zoom={false}
+              fill
+              srcSet={srcSet}
+              sizes={srcSet && heroSizes}
+            />
+          </div>
+        ) : (
           <StoreScreenshot
             hero={eager}
             fetchPriority={eager ? "high" : undefined}
             srcSet={srcSet}
-            sizes={
-              srcSet &&
-              "(min-width: 1280px) 684px, (min-width: 480px) 52vw, 80vw"
-            }
+            sizes={srcSet && heroSizes}
             src={image}
             width={dimensions?.width}
             height={dimensions?.height}
             alt={imageAlt}
+            className="store-hero-picture"
           />
-        </div>
+        )}
+      </div>
+    );
+    return video ? (
+      <div {...poster}>{content}</div>
+    ) : (
+      <Link data-an-prefetch="viewport" to={to} {...poster}>
+        {content}
       </Link>
     );
   }
@@ -156,17 +191,7 @@ export function FeatureCard({
       >
         <h3 className="m-0 flex items-center gap-3 text-[clamp(14px,5.5cqw,32px)] font-bold leading-[1.08] tracking-[-0.035em] [overflow-wrap:anywhere]">
           {closeUp && badge}
-          {video ? (
-            <Link
-              data-an-prefetch="viewport"
-              to={to}
-              className="text-inherit no-underline after:absolute after:inset-0 after:z-10 focus-visible:after:outline-2 focus-visible:after:-outline-offset-2"
-            >
-              {name}
-            </Link>
-          ) : (
-            name
-          )}
+          {title}
         </h3>
         <p className="m-0 text-[clamp(13px,3cqw,16px)] leading-snug">
           {summary}
@@ -192,6 +217,8 @@ export function FeatureCard({
               tile
               hero={eager}
               zoom={false}
+              srcSet={srcSet}
+              sizes={srcSet && cardSizes}
             />
           </div>
         ) : (
@@ -199,10 +226,7 @@ export function FeatureCard({
             <StoreScreenshot
               hero={eager}
               srcSet={srcSet}
-              sizes={
-                srcSet &&
-                "(min-width: 1280px) 310px, (min-width: 640px) 26vw, 47vw"
-              }
+              sizes={srcSet && cardSizes}
               src={image}
               width={dimensions?.width}
               height={dimensions?.height}
@@ -246,7 +270,7 @@ export function PromoTile({
   const t = useT();
   const path = useStorePath();
   const shot = appScreenshots(app).at(0);
-  const clip = hero ? undefined : appClip(app);
+  const clip = appClip(app);
   return (
     <FeatureCard
       to={path("/apps/store/" + app.id)}
@@ -257,9 +281,11 @@ export function PromoTile({
       video={clip}
       dimensions={shot}
       srcSet={
-        shot && homeCatalog.includes(app)
-          ? smallerCopies(shot.src, shot.width)
-          : undefined
+        clip
+          ? smallerCopies(clip.poster, clip.width)
+          : shot && homeCatalog.includes(app)
+            ? smallerCopies(shot.src, shot.width)
+            : undefined
       }
       eager={eager}
       carousel={carousel}

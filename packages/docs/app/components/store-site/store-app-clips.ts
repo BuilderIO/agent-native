@@ -88,6 +88,6 @@ const clips: Record<string, AppClip> = {
   },
 };
 
-export function appClip(app: App): AppClip | undefined {
+export function appClip(app: Pick<App, "id">): AppClip | undefined {
   return clips[app.id];
 }

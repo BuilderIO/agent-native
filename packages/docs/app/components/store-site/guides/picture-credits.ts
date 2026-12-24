@@ -583,7 +583,8 @@ credits.set("/store-preview/apps/lightcraft-clip.mp4", {
   prefix: "Photo by ",
   maker: "Tingwei Zhang on Unsplash",
   href: "https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw",
-  suffix: ". Cropped.",
+  suffix:
+    ". Cropped. Small demo pictures included with LightCraft, MIT or Apache-2.0.",
 });
 credits.set("/store-preview/guides/photocraft/photocraft-hue-clip.mp4", {
   prefix: "Photo: Flowers at the Desert Botanical Garden, Phoenix, Arizona. ",
@@ -719,3 +720,15 @@ credits.set(
 );
 
 export const pictureCredit = (src: string) => credits.get(src);
+
+/** Whether a clip's license asks for a credit. Public domain and our own work don't. */
+export function needsCredit(src: string) {
+  const {
+    prefix,
+    maker,
+    suffix = "",
+  } = credits.get(src.split("?")[0] ?? src) ?? {};
+  return /\b(MIT|Apache|BSD|GPL|CC BY)\b/.test(
+    [prefix, maker, suffix].join(""),
+  );
+}

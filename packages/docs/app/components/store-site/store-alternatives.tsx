@@ -26,6 +26,7 @@ import {
   guideApps,
   type Comparison,
 } from "./store-alternatives-data";
+import { appClip } from "./store-app-clips";
 import { AppReview } from "./store-app-review";
 import type { RankingRows } from "./store-benchmark-ranking";
 import { editorChoice } from "./store-choices";
@@ -692,11 +693,14 @@ function heroWindows({
 }): ComponentProps<typeof EditorWindows> {
   const { decision } = page;
   const words = page.locale === "en-US" ? alternativesGuide(slug) : undefined;
+  const loop = (app: { id: string }) =>
+    words?.apps[app.id]?.keepsWindow ? undefined : appClip(app);
   if (words && (words.outside || guideData(slug))) {
     const tour = [
       ...inPageOrder(slug, [...apps, ...(words.outside ?? [])]).map((app) => ({
         name: app.name,
         icon: appIcon(app),
+        clip: loop(app),
         slide: withoutPictures(app.id)
           ? undefined
           : (reviewFor(app.id)?.window ?? words.apps[app.id]?.slides?.[0]),
@@ -704,6 +708,7 @@ function heroWindows({
       {
         name: originalName,
         icon: brandIcon(slug),
+        clip: undefined,
         slide: originalGuide(slug)?.window ?? words.original.slides?.[0],
       },
     ];
@@ -715,7 +720,7 @@ function heroWindows({
               {
                 ...item,
                 shot: { width: 1600, height: 1000, ...slide },
-                alt: slide.alt,
+                alt: item.clip?.alt ?? slide.alt,
               },
             ]
           : [],
@@ -726,15 +731,20 @@ function heroWindows({
   const windows = apps
     .flatMap((app, i) => {
       const image = heroImage(page, slug, app, i);
-      return image
-        ? [
-            {
-              name: app.name,
-              icon: appIcon(app),
-              ...image,
-            },
-          ]
-        : [];
+      if (!image) return [];
+      // A caption describes its own picture, so that picture stays.
+      const clip = image.caption ? undefined : loop(app);
+      return [
+        {
+          name: app.name,
+          icon: appIcon(app),
+          ...image,
+          ...(clip && {
+            clip,
+            alt: page.locale === "en-US" ? clip.alt : app.name,
+          }),
+        },
+      ];
     })
     .slice(0, 4);
   if (decision) {

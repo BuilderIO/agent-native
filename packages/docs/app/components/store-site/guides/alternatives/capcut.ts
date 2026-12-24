@@ -438,6 +438,7 @@ export const capcutAlternatives: AlternativesGuide = {
       },
     },
     filmcraft: {
+      keepsWindow: true,
       intro:
         "FilmCraft uses panels much like Premiere Pro’s. Get installs the web edition. The pictures here show FilmCraft 0.21.1 for Mac.",
       slides: [

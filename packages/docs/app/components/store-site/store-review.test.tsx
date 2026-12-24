@@ -18,6 +18,7 @@ import { highlightsFor } from "./guides/highlights";
 import { inlineMarkdown, studyMarkdown } from "./guides/markdown";
 import { GuideStudies, InlineText } from "./guides/studies";
 import type { Inline } from "./guides/types";
+import { appClip } from "./store-app-clips";
 import { feedbackFor } from "./store-community-data";
 import { questionsFor } from "./store-comparison-questions";
 import { prices } from "./store-comparison-sources";
@@ -76,7 +77,14 @@ it.each(reviews)(
     // oracle-change: A review can bring its own matched pair of windows.
     const pair = review.pairs?.windows ?? [review.window, original.window];
     // oracle-change: The other app's window never stands alone, because one picture has no name under it.
-    const windows = pair[0] ? pair.flatMap((shot) => shot?.src ?? []) : [];
+    // oracle-change: An app's loop starts on its own first frame, in the place of its window.
+    // These two reviews say their pictures show the desktop app.
+    const clip = ["filmcraft", "pdfcraft"].includes(review.id)
+      ? undefined
+      : appClip(review);
+    const windows = pair[0]
+      ? pair.flatMap((shot, i) => (!i && clip?.poster) || (shot?.src ?? []))
+      : [];
     const header = html.split("</header>").at(0);
     // oracle-change: A review can have no picture we may show, and then its heading has none.
     expect(header?.includes("aspect-[8/5]")).toBe(windows.length > 0);

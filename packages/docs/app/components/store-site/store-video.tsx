@@ -12,7 +12,8 @@ import {
 
 // Several shelves can show the same clip at once. Share the in-flight request
 // and release its object URL when the last placement leaves the page.
-const clips = new Map<string, { users: number; url: Promise<string> }>();
+type SharedClip = { users: number; url: Promise<string> };
+const clips = new Map<string, SharedClip>();
 
 function sharedClip(src: string) {
   let entry = clips.get(src);
@@ -21,11 +22,26 @@ function sharedClip(src: string) {
       if (!response.ok) throw new Error("Store clip " + response.status);
       return URL.createObjectURL(await response.blob());
     });
-    entry = { users: 0, url };
-    clips.set(src, entry);
+    const next = { users: 0, url };
+    entry = next;
+    clips.set(src, next);
+    // A later try downloads again instead of getting the same failure back.
+    url.catch(() => forget(src, next));
   }
   entry.users++;
   return entry;
+}
+
+function forget(src: string, entry: SharedClip) {
+  if (clips.get(src) === entry) clips.delete(src);
+}
+
+function release(src: string, entry: SharedClip) {
+  if (--entry.users) return;
+  forget(src, entry);
+  void entry.url.then(URL.revokeObjectURL, () => {
+    // A failed download has no object URL to release.
+  });
 }
 
 export function StoreVideo({
@@ -35,6 +51,9 @@ export function StoreVideo({
   tile = false,
   hero = false,
   zoom = hero,
+  fill = false,
+  srcSet,
+  sizes,
 }: {
   clip: StoreClip;
   poster: string;
@@ -42,6 +61,11 @@ export function StoreVideo({
   tile?: boolean;
   hero?: boolean;
   zoom?: boolean;
+  /** Fills a frame of another shape from its top edge, like the still it replaces. */
+  fill?: boolean;
+  /** Smaller copies of the still. */
+  srcSet?: string | undefined;
+  sizes?: string | undefined;
 }) {
   const t = useT();
   const video = useRef<HTMLVideoElement>(null);
@@ -51,10 +75,15 @@ export function StoreVideo({
   useEffect(() => {
     const element = video.current;
     if (!element || !button.current) return;
-    let clip: ReturnType<typeof sharedClip> | undefined;
+    let clip: SharedClip | undefined;
     const detach = attachVideo(
       element,
-      () => (clip ??= sharedClip(src)).url,
+      () => {
+        const last = clip;
+        clip = sharedClip(src);
+        if (last) release(src, last);
+        return clip.url;
+      },
       button.current,
       (next) => {
         setPaused(next);
@@ -67,34 +96,35 @@ export function StoreVideo({
     );
     return () => {
       detach?.();
-      if (clip && --clip.users === 0) {
-        clips.delete(src);
-        void clip.url.then(URL.revokeObjectURL, () => {
-          // A failed download has no object URL to release.
-        });
-      }
+      if (clip) release(src, clip);
     };
   }, [src]);
+  const crop = fill ? "object-top" : "";
   // The player drops data-playing before React hears of the pause, so the
   // still depends on both and is back in the frame the video disappears.
   const image = (
     <img
+      srcSet={srcSet}
+      sizes={sizes}
       src={poster}
       alt={alt}
       loading={hero ? "eager" : "lazy"}
+      fetchPriority={hero ? "high" : undefined}
       decoding="async"
-      className={`absolute inset-0 size-full rounded-[inherit] object-cover ${covered ? "group-has-data-playing/clip:opacity-0" : ""}`}
+      className={`absolute inset-0 size-full rounded-[inherit] object-cover ${crop} ${covered ? "group-has-data-playing/clip:opacity-0" : ""}`}
     />
   );
   const Icon = paused ? IconPlayerPlayFilled : IconPlayerPauseFilled;
   return (
     <span
-      style={{ aspectRatio: width / height }}
-      className="group/clip relative block w-full rounded-[inherit]"
+      style={fill ? undefined : { aspectRatio: width / height }}
+      className={`group/clip block rounded-[inherit] ${fill ? "absolute inset-0" : "relative w-full"}`}
     >
       {zoom ? (
         <a
           href={poster}
+          target="_blank"
+          rel="noreferrer"
           className="absolute inset-0 cursor-zoom-in rounded-[inherit]"
         >
           {image}
@@ -116,7 +146,7 @@ export function StoreVideo({
           preload="none"
           disablePictureInPicture
           onEmptied={() => setCovered(false)}
-          className="absolute -inset-px size-[calc(100%+2px)] max-w-none object-cover opacity-0 data-playing:opacity-100"
+          className={`absolute -inset-px size-[calc(100%+2px)] max-w-none object-cover opacity-0 data-playing:opacity-100 ${crop}`}
         />
       </span>
       <button
@@ -126,7 +156,7 @@ export function StoreVideo({
         aria-label={t(
           paused ? "desktopHome.playFilm" : "desktopHome.pauseFilm",
         )}
-        className={`pointer-events-auto absolute end-2 top-2 z-20 grid size-8 cursor-pointer place-items-center rounded-full bg-black/75 text-white shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 ${tile ? "opacity-0 [@media(hover:none)]:opacity-100 group-hover:opacity-100 focus-visible:opacity-100" : ""}`}
+        className={`pointer-events-auto absolute end-2 top-2 z-20 grid size-8 cursor-pointer place-items-center rounded-full bg-black/75 text-white shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 ${tile ? "opacity-0 [@media(hover:none)]:opacity-100 group-hover:opacity-100 focus-visible:opacity-100 data-limited:opacity-100" : ""}`}
       >
         <Icon size={15} aria-hidden />
       </button>

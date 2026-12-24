@@ -4,7 +4,9 @@ import type { reviewReport } from "../../lib/store-review.server";
 import { Button } from "../website-redesign/ds/button";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { outsideApp, reviewOriginal, reviewSections } from "./guides";
+import { needsCredit } from "./guides/picture-credits";
 import { ClipFigure, GuideStudies, InlineText } from "./guides/studies";
+import { appClip } from "./store-app-clips";
 import { GoodAndBad } from "./store-app-review";
 import { FeedbackMethod, UserFeedback } from "./store-community";
 import { feedbackFor } from "./store-community-data";
@@ -49,6 +51,10 @@ const words = {
   alternatives: " alternatives side by side",
   verdict: "Would we switch?", // i18n-ignore: English review routes only.
 };
+
+// Reviews don't link to the app page, which credits every clip. These two show
+// their opening clip's credit further down, under a picture or another clip.
+const creditedBelow = new Set(["lightcraft", "vectorcraft"]);
 
 export function StoreReview({
   review,
@@ -129,7 +135,15 @@ export function StoreReview({
       first?.src === shot.src && first.credit?.license
         ? first.credit.href
         : undefined;
-    return [{ name, icon, shot, alt: shot.alt, galleryCreditHref }];
+    const loop = name === app.name ? appClip(app) : undefined;
+    const clip =
+      loop &&
+      !review.keepsWindow &&
+      (!needsCredit(loop.src) || creditedBelow.has(app.id))
+        ? loop
+        : undefined;
+    const alt = clip?.alt ?? shot.alt;
+    return [{ name, icon, shot, alt, galleryCreditHref, clip }];
   });
   const galleries = editors.filter(({ slides }) => slides.length > 0);
   const { verdict } = review;

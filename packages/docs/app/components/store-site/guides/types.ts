@@ -183,6 +183,8 @@ export type AppGuide = {
   reason: string;
   /** The full app window. Leave out when there’s no picture we may show. */
   window?: GuideWindow;
+  /** The page says what this window shows, so the app's loop doesn't replace it. */
+  keepsWindow?: boolean;
   slides: GuideSlide[];
   /** Shown under the close-ups. */
   clip?: StudyClip;
@@ -266,6 +268,8 @@ export type ProductSection = {
   bad?: string;
   /** Replaces the gallery from the app’s review or listing. */
   slides?: GuideSlide[];
+  /** The page says what this window shows, so the app's loop doesn't replace it. */
+  keepsWindow?: boolean;
   /** Replaces `unique`, `good` and `bad`, and draws the review layout. */
   review?: AppReviewText;
 };

@@ -255,6 +255,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
       },
     },
     filmcraft: {
+      keepsWindow: true,
       intro:
         "FilmCraft is a track-based editor its makers still call an alpha. Get installs the web edition, and our pictures show FilmCraft 0.21.1 for Mac.",
       slides: [
