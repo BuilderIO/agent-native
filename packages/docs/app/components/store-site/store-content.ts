@@ -1138,6 +1138,7 @@ const unreleased = new Set([
   "excalidraw-run-diagram",
   "figcraft-explode-layers",
   "notecraft",
+  "vscode-agent-workbench",
 ]);
 export const isReleased = (id: string) => !unreleased.has(id);
 
