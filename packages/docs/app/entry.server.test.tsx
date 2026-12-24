@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import handleRequest from "./entry.server";
 
 const DOCUMENT =
-  "<html><head><title>Docs</title></head><body><main></main></body></html>";
+  '<html><head><link rel="modulepreload" href="/assets/entry.js"/><link rel="stylesheet" href="/assets/global.css"/></head><body><main></main></body></html>';
 
 vi.mock("react-dom/server.browser", () => ({
   default: {
@@ -57,6 +57,18 @@ describe("docs document entry", () => {
       "agentNativeGtag('config',\"G-UNITTEST123\",{send_page_view:false});",
     );
     expect(html.indexOf("gtm.js?id=")).toBeLessThan(html.indexOf("</head>"));
+  });
+
+  it("installs stale-asset recovery before the first asset is requested", async () => {
+    const response = await render("https://www.agent-native.com/apps/");
+    const html = await response.text();
+
+    expect(count(html, "data-agent-native-chunk-recovery-bootstrap")).toBe(1);
+    expect(
+      html.startsWith(
+        "<html><head><script data-agent-native-chunk-recovery-bootstrap>",
+      ),
+    ).toBe(true);
   });
 
   it("injects the tags into docs pages", async () => {

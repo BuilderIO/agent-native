@@ -36,6 +36,7 @@ function installBootstrap(
   userAgent = "Mozilla/5.0",
   sessionStorageThrows = false,
   onLine = true,
+  readyState: DocumentReadyState = "loading",
 ) {
   const windowListeners = new Map<string, () => void>();
   let onError: ((event: BootstrapResourceError) => void) | undefined;
@@ -63,6 +64,7 @@ function installBootstrap(
     URLSearchParams,
     window: windowState,
     document: {
+      readyState,
       addEventListener: (
         _type: string,
         listener: (event: BootstrapResourceError) => void,
@@ -109,7 +111,65 @@ function moduleScriptFailure(): BootstrapResourceError {
   };
 }
 
+function stylesheetFailure(href: string): BootstrapResourceError {
+  return {
+    target: {
+      getAttribute: (name) => (name === "rel" ? "stylesheet" : null),
+      hasAttribute: () => false,
+      href,
+      rel: "stylesheet",
+      tagName: "LINK",
+    },
+    stopImmediatePropagation: vi.fn(),
+  };
+}
+
 describe("route chunk recovery bootstrap", () => {
+  it("loads a fresh page once when the build's stylesheet is gone", () => {
+    const { assign, onError } = installBootstrap();
+
+    onError(stylesheetFailure("https://example.test/assets/global-1a2b.css"));
+    onError(stylesheetFailure("https://example.test/assets/tokens-3c4d.css"));
+
+    expect(assign).toHaveBeenCalledOnce();
+    expect(new URL(assign.mock.calls[0]?.[0]).pathname).toBe(
+      `/apps${CHUNK_RECOVERY_PATH_SUFFIX}`,
+    );
+  });
+
+  it("does not retry a missing stylesheet on the recovery page", () => {
+    const { assign, onError } = installBootstrap(
+      `https://example.test/apps${CHUNK_RECOVERY_PATH_SUFFIX}`,
+    );
+
+    onError(stylesheetFailure("https://example.test/assets/global-1a2b.css"));
+
+    expect(assign).not.toHaveBeenCalled();
+  });
+
+  it("ignores stylesheets that are not the build's own", () => {
+    const { assign, onError } = installBootstrap();
+
+    onError(stylesheetFailure("https://example.test/theme.css"));
+    onError(stylesheetFailure("https://cdn.example/assets/global-1a2b.css"));
+
+    expect(assign).not.toHaveBeenCalled();
+  });
+
+  it("does not reload a page already in use for a late stylesheet", () => {
+    const { assign, onError } = installBootstrap(
+      undefined,
+      undefined,
+      false,
+      true,
+      "complete",
+    );
+
+    onError(stylesheetFailure("https://example.test/assets/dialog-1a2b.css"));
+
+    expect(assign).not.toHaveBeenCalled();
+  });
+
   it("keeps the page offline and retries the original URL once back online", () => {
     const {
       assign,

@@ -27,6 +27,7 @@ interface AppWindow extends Window {
 
 const deploy = vi.hoisted(() => ({
   live: "A" as "A" | "B",
+  styled: false,
   render: (_request: Request): Response => new Response(null),
 }));
 
@@ -105,6 +106,8 @@ describe("stale chunk recovery in a real browser", () => {
     switch (pathname) {
       case `/assets/entry-${deploy.live}.js`:
         return entries[deploy.live];
+      case `/assets/main-${deploy.live}.css`:
+        return "body { color: rgb(1, 2, 3); }";
       case `/assets/panel-${deploy.live}.js`:
       case `/assets/settings-${deploy.live}.js`:
         return `export const build = ${JSON.stringify(deploy.live)};`;
@@ -116,9 +119,13 @@ describe("stale chunk recovery in a real browser", () => {
   async function respond(url: URL, res: ServerResponse): Promise<void> {
     const script = asset(url.pathname);
     if (script !== undefined) {
+      const isStylesheet = url.pathname.endsWith(".css");
       res.writeHead(200, {
-        "content-type": "text/javascript",
-        "cache-control": "public, max-age=31536000, immutable",
+        "content-type": isStylesheet ? "text/css" : "text/javascript",
+        // Stylesheets are never kept, so a cached page has to ask for its own.
+        "cache-control": isStylesheet
+          ? "no-store"
+          : "public, max-age=31536000, immutable",
       });
       res.end(script);
       return;
@@ -136,7 +143,7 @@ describe("stale chunk recovery in a real browser", () => {
   beforeAll(async () => {
     deploy.render = () =>
       new Response(
-        `<!doctype html><html><head><script>${ROUTE_CHUNK_RECOVERY_BOOTSTRAP_SCRIPT}</script><script type="module" src="/assets/entry-${deploy.live}.js"></script></head><body><button>Panel</button><a href="/settings">Settings</a></body></html>`,
+        `<!doctype html><html><head><script>${ROUTE_CHUNK_RECOVERY_BOOTSTRAP_SCRIPT}</script>${deploy.styled ? `<link rel="stylesheet" href="/assets/main-${deploy.live}.css">` : ""}<script type="module" src="/assets/entry-${deploy.live}.js"></script></head><body><button>Panel</button><a href="/settings">Settings</a></body></html>`,
         { headers: { "content-type": "text/html; charset=utf-8" } },
       );
     [entries.A, entries.B] = await Promise.all([
@@ -166,6 +173,7 @@ describe("stale chunk recovery in a real browser", () => {
 
   beforeEach(async () => {
     deploy.live = "A";
+    deploy.styled = false;
     documents = [];
     missing.clear();
     page = await (await browser.newContext()).newPage();
@@ -225,6 +233,56 @@ describe("stale chunk recovery in a real browser", () => {
 
     await waitForBuild(page, "B");
     expect(page.url()).toBe(`${origin}/settings`);
+  });
+
+  function textColor(): Promise<string> {
+    return page.evaluate(() => getComputedStyle(document.body).color);
+  }
+
+  it("restyles a browser-cached page whose stylesheet a deploy removed", async () => {
+    deploy.styled = true;
+    const address = `${origin}/inbox?tab=all#first`;
+    const earlierVisit = await page.context().newPage();
+    await earlierVisit.goto(address);
+    await waitForBuild(earlierVisit, "A");
+    await earlierVisit.close();
+    deploy.live = "B";
+
+    // The entry script is still cached, so only the stylesheet fails.
+    await page.goto(address).catch(() => null);
+
+    await waitForBuild(page, "B");
+    expect(await textColor()).toBe("rgb(1, 2, 3)");
+    expect(page.url()).toBe(address);
+    expect(documents).toEqual([
+      "A /inbox",
+      "B /inbox/__agent-native-chunk-recovery",
+    ]);
+  });
+
+  it("tries only once when the fresh page has no stylesheet either", async () => {
+    deploy.styled = true;
+    missing.add("/assets/main-A.css");
+
+    await page.goto(`${origin}/inbox`).catch(() => null);
+    await page.waitForURL(`${origin}/inbox`);
+    await waitForBuild(page, "A");
+    await page.waitForLoadState("networkidle");
+
+    expect(documents).toEqual([
+      "A /inbox",
+      "A /inbox/__agent-native-chunk-recovery",
+    ]);
+  });
+
+  it("requests a page with a working stylesheet once", async () => {
+    deploy.styled = true;
+    await page.goto(`${origin}/inbox`);
+    await waitForBuild(page, "A");
+    await page.waitForLoadState("networkidle");
+
+    expect(await textColor()).toBe("rgb(1, 2, 3)");
+    expect(documents).toEqual(["A /inbox"]);
   });
 
   it("asks for a missing file again after a reload", async () => {

@@ -42,6 +42,10 @@ export function isLegacyChunkRecoveryRequest(url: URL): boolean {
 // origin, or in an embed on the app origin embedApp records, because the embed
 // document runs on the host's. Inline module scripts have no src and are the
 // app's own.
+//
+// A stylesheet counts only while the document loads, and only from the build's
+// assets directory: another same-origin stylesheet that is always missing would
+// send every page load through recovery.
 export const ROUTE_CHUNK_RECOVERY_BOOTSTRAP_SCRIPT = `(()=>{
 const queryParam=${JSON.stringify(CHUNK_RECOVERY_QUERY_PARAM)};
 const queryValue=${JSON.stringify(CHUNK_RECOVERY_QUERY_VALUE)};
@@ -61,7 +65,8 @@ const target=event.target;
 const tag=target?.tagName?.toUpperCase();
 const failedModuleScript=tag==="SCRIPT"&&target.type?.toLowerCase()==="module";
 const failedModulePreload=tag==="LINK"&&/(?:^|\\s)modulepreload(?:\\s|$)/i.test(target.getAttribute?.("rel")||target.rel||"")&&!target.hasAttribute?.(warmupAttr);
-if(!failedModuleScript&&!failedModulePreload||/AgentNativeDesktop/i.test(navigator.userAgent))return;
+const failedStylesheet=tag==="LINK"&&/(?:^|\\s)stylesheet(?:\\s|$)/i.test(target.getAttribute?.("rel")||target.rel||"")&&/\\/assets\\/[^?#]+\\.css(?:[?#]|$)/.test(target.href||"")&&document.readyState!=="complete";
+if(!failedModuleScript&&!failedModulePreload&&!failedStylesheet||/AgentNativeDesktop/i.test(navigator.userAgent))return;
 const url=new URL(location.href);
 const embed=window[externalEmbedKey];
 const failedUrl=String((failedModuleScript?target.src:target.href)||"");
