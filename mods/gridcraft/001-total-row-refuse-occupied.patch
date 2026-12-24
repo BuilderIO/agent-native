@@ -1,16 +1,8 @@
-Refuse Table Design > Total Row when the row below the table is occupied.
-
-Adapted from upstream pull request storytold/gridcraft#1118
-(commit 1a6147e9020e499f31922f4e8175a02cb2e13302 by MarekSpodBiedry, fixing
-storytold/gridcraft#1029) onto pinned GridCraft v0.20.0
-(fc9fd456b70041e7beced6d295085b83349c3ea3), plus one undo regression test.
-Licensed under MIT OR Apache-2.0, matching GridCraft.
-
 diff --git a/crates/engine/src/cmd/insert.rs b/crates/engine/src/cmd/insert.rs
-index cb39a20..6a8822c 100644
+index cb39a20..07532bb 100644
 --- a/crates/engine/src/cmd/insert.rs
 +++ b/crates/engine/src/cmd/insert.rs
-@@ -794,4 +794,116 @@ mod tests {
+@@ -794,4 +794,160 @@ mod tests {
          };
          assert_eq!(stops, vec![(CfValueKind::Formula("$B$1".into()), Color::Rgb(0xABCABC)), (CfValueKind::Max, Color::Rgb(0xDEFDEF))]);
      }
@@ -84,7 +76,46 @@ index cb39a20..6a8822c 100644
 +    }
 +
 +    #[test]
-+    fn total_row_refusal_keeps_undo_clean_and_enabled_total_row_undoes() {
++    fn total_row_refuses_when_a_merge_is_below() {
++        let mut s = Session::new();
++        s.new_workbook();
++        s.execute("range.setValues", json!({"range": "A1", "values": [["H1", "H2", "H3"], ["1", "2", "3"], ["4", "5", "6"]]})).unwrap();
++        s.execute("insert.table", json!({"range": "A1:C3", "header": true})).unwrap();
++        s.execute("home.mergeCells", json!({"range": "B4:C4"})).unwrap();
++        s.execute("selection.set", json!({"range": "A2"})).unwrap();
++        assert!(s.execute("table.totalRow", json!({"on": true})).is_err());
++        let sh = s.doc().unwrap().wb.active().unwrap();
++        assert!(!sh.tables[0].totals_row);
++        assert_eq!(sh.tables[0].range.end.row, 2);
++        assert_eq!(sh.merges, vec![RangeRef::new(CellRef::new(3, 1), CellRef::new(3, 2))]);
++    }
++
++    #[test]
++    fn total_row_keeps_existing_fill_on_empty_row_below() {
++        let mut s = Session::new();
++        s.new_workbook();
++        s.execute("range.setValues", json!({"range": "A1", "values": [["H1", "H2", "H3"], ["1", "2", "3"], ["4", "5", "6"]]})).unwrap();
++        s.execute("insert.table", json!({"range": "A1:C3", "header": true})).unwrap();
++        s.execute("home.fillColor", json!({"range": "A4:C4", "color": "#FFFF00"})).unwrap();
++        let before: Vec<_> = {
++            let wb = &s.doc().unwrap().wb;
++            let sh = wb.active().unwrap();
++            (0..3).map(|col| wb.styles.get(sh.style_id(CellRef::new(3, col))).fill.clone()).collect()
++        };
++        s.execute("selection.set", json!({"range": "A2"})).unwrap();
++        s.execute("table.totalRow", json!({"on": true})).unwrap();
++        let wb = &s.doc().unwrap().wb;
++        let sh = wb.active().unwrap();
++        assert!(sh.tables[0].totals_row);
++        assert_eq!(sh.value(CellRef::new(3, 0)).display(), "Total");
++        assert_eq!(sh.value(CellRef::new(3, 2)).display(), "9");
++        for (col, expected_fill) in before.iter().enumerate() {
++            assert_eq!(&wb.styles.get(sh.style_id(CellRef::new(3, col as u32))).fill, expected_fill);
++        }
++    }
++
++    #[test]
++    fn total_row_refusal_keeps_undo_clean_and_toggle_off_undoes_in_one_step() {
 +        let mut s = Session::new();
 +        s.new_workbook();
 +        s.execute("range.setValues", json!({"range": "A1", "values": [["H1", "H2", "H3"], ["1", "2", "3"], ["4", "5", "6"]]})).unwrap();
@@ -106,32 +137,37 @@ index cb39a20..6a8822c 100644
 +            assert_eq!(sh.value(CellRef::new(3, 2)).display(), "");
 +        }
 +
-+        // Clearing the remaining cells allows Total Row, which records a workbook snapshot
-+        // so Undo restores the pre-Total-Row table range and cells cleanly.
++        // Clearing the remaining cells allows Total Row. Typing into the totals row and turning
++        // Total Row off clears its cells, and a single Undo restores Total Row and what was typed.
 +        s.execute("cell.set", json!({"cell": "A4", "input": ""})).unwrap();
 +        s.execute("cell.set", json!({"cell": "B4", "input": ""})).unwrap();
 +        s.execute("table.totalRow", json!({"on": true})).unwrap();
++        s.execute("cell.set", json!({"cell": "B4", "input": "custom"})).unwrap();
++        s.execute("selection.set", json!({"range": "A2"})).unwrap();
++        s.execute("table.totalRow", json!({"on": false})).unwrap();
 +        {
 +            let sh = s.doc().unwrap().wb.active().unwrap();
-+            assert!(sh.tables[0].totals_row);
-+            assert_eq!(sh.tables[0].range.end.row, 3);
-+            assert_eq!(sh.value(CellRef::new(3, 0)).display(), "Total");
-+            assert_eq!(sh.value(CellRef::new(3, 2)).display(), "9");
++            assert!(!sh.tables[0].totals_row);
++            assert_eq!(sh.tables[0].range.end.row, 2);
++            assert_eq!(sh.value(CellRef::new(3, 0)).display(), "");
++            assert_eq!(sh.value(CellRef::new(3, 1)).display(), "");
++            assert_eq!(sh.value(CellRef::new(3, 2)).display(), "");
 +        }
 +        let undone = s.execute("edit.undo", json!({})).unwrap();
 +        assert_eq!(undone["undone"], "Total Row");
 +        let sh = s.doc().unwrap().wb.active().unwrap();
-+        assert!(!sh.tables[0].totals_row);
-+        assert_eq!(sh.tables[0].range.end.row, 2);
-+        assert_eq!(sh.value(CellRef::new(3, 0)).display(), "");
-+        assert_eq!(sh.value(CellRef::new(3, 2)).display(), "");
++        assert!(sh.tables[0].totals_row);
++        assert_eq!(sh.tables[0].range.end.row, 3);
++        assert_eq!(sh.value(CellRef::new(3, 0)).display(), "Total");
++        assert_eq!(sh.value(CellRef::new(3, 1)).display(), "custom");
++        assert_eq!(sh.value(CellRef::new(3, 2)).display(), "9");
 +    }
  }
 diff --git a/crates/engine/src/cmd/insert/table.rs b/crates/engine/src/cmd/insert/table.rs
-index 9cb6b72..219f9ca 100644
+index 9cb6b72..839bd82 100644
 --- a/crates/engine/src/cmd/insert/table.rs
 +++ b/crates/engine/src/cmd/insert/table.rs
-@@ -164,6 +164,19 @@ pub(super) fn table_flag(s: &mut Session, p: &Json, which: &str) -> Result<Json>
+@@ -164,6 +164,22 @@ pub(super) fn table_flag(s: &mut Session, p: &Json, which: &str) -> Result<Json>
      let on = bool_param(p, "on");
      edit(s, |cx| {
          let sh = cx.sheet_mut(si)?;
@@ -147,7 +183,39 @@ index 9cb6b72..219f9ca 100644
 +            if used || sh.tables.iter().enumerate().any(|(i, o)| i != ti && o.range.intersects(&below)) {
 +                return Err(EngineError::Other("The row below the table is not empty, so there's no room for the total row.".into()));
 +            }
++            if sh.merges.iter().any(|m| m.intersects(&below)) {
++                return Err(EngineError::Other("The row below the table has merged cells, so there's no room for the total row.".into()));
++            }
 +        }
          let Some(t) = sh.tables.get_mut(ti) else { return Ok(Json::Null) };
          match which {
              "totals" => {
+@@ -229,8 +245,13 @@ fn write_totals(sh: &mut Sheet, ti: usize) {
+             );
+         } else if let Some(l) = &col.totals_label {
+             sh.set_value(c, gridcraft_core::Value::text(l.as_str()));
+-        } else {
+-            sh.remove_cell(c);
++        } else if let Some(cell) = sh.cell(c) {
++            if cell.style == gridcraft_model::StyleId::DEFAULT {
++                sh.remove_cell(c);
++            } else {
++                let style = cell.style;
++                sh.set_cell(c, Cell { style, ..Cell::default() });
++            }
+         }
+     }
+ }
+diff --git a/crates/ui-egui/src/dialogs/about.rs b/crates/ui-egui/src/dialogs/about.rs
+index c48c624..589e5e8 100644
+--- a/crates/ui-egui/src/dialogs/about.rs
++++ b/crates/ui-egui/src/dialogs/about.rs
+@@ -21,7 +21,7 @@ pub(super) fn about(ui: &mut egui::Ui, d: &mut Dialog) {
+                 ui.label(egui::RichText::new(format!("Built from {commit}")).small());
+             }
+             ui.add_space(4.0);
+-            ui.label("A clean-room, open-source, Rust-native spreadsheet. Part of ArtCraft.");
++            ui.label("Based on the open-source GridCraft project. Modified build.");
+             ui.hyperlink_to("getartcraft.com/apps/gridcraft", "https://getartcraft.com/apps/gridcraft");
+             ui.hyperlink_to("Join the ArtCraft Discord", "https://discord.gg/artcraft");
+         }

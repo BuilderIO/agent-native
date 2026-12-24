@@ -67,6 +67,10 @@ if [[ "$app" == gridcraft ]]; then
   cargo metadata --locked --no-deps --format-version 1 |
     jq -e '.packages[] | select(.name == "gridcraft-web") | .version == "0.20.0" and .license == "MIT OR Apache-2.0"'
 fi
+for patch in "$mods/$app/"*.patch; do
+  IFS= read -r first < "$patch"
+  [[ "$first" == "diff --git "* ]]
+done
 git apply "$mods/$app/"*.patch
 if [[ -n "${bindgen_version:-}" ]]; then
   # Catch transitive feature changes that would re-enable native threads on WASM.
