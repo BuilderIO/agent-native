@@ -74,6 +74,12 @@ const LEAD_FAILOVER_MS = PEER_SETTLE_MS * 2;
  */
 const DELETED_TEXT_WAIT_MS = 30_000;
 const DELETED_TEXT_CHECK_MS = 500;
+/**
+ * How long a deletion this editor showed is remembered. A saved copy of it
+ * comes within seconds; long after, the same text gone is a new deletion.
+ */
+const SHOWN_DELETION_MS = 60_000;
+const SHOWN_DELETIONS_LIMIT = 20;
 const CATCH_UP_ATTEMPTS = 3;
 const CATCH_UP_RETRY_MS = 2000;
 const ADOPTION_RETRY_MS = 1000;
@@ -356,6 +362,10 @@ export function useCollabReconcile({
     ydoc: null,
     texts: [],
   });
+  // The latest deletions this editor showed that its base doesn't have yet.
+  const shownDeletionsRef = useRef<
+    { before: string; after: string; at: number }[]
+  >([]);
   const lastTypedAtRef = useRef(0);
   const lastAppliedValueRef = useRef<string | null>(null);
   const lastAppliedSerializedRef = useRef<string | null>(null);
@@ -819,6 +829,13 @@ export function useCollabReconcile({
         ? { sent: save.sent, writtenOn, deletedSince: true }
         : null;
     };
+    // Once the base has a deletion, text put back differs from the base.
+    const forgetDeletionsIn = (body: string) => {
+      const holds = reconcileCallbacksRef.current.serverHoldsLiveChanges;
+      shownDeletionsRef.current = shownDeletionsRef.current.filter(
+        ({ before, after }) => !holds?.(before, body, after),
+      );
+    };
     // Whether a newer body only brings text this editor showed and no longer
     // has. Someone may have deleted it since, or put it back on purpose before
     // that arrived live, and this editor can't tell which.
@@ -1137,6 +1154,7 @@ export function useCollabReconcile({
           lastAppliedSerializedRef.current = currentMarkdown;
         }
         if (contentRevision) {
+          forgetDeletionsIn(value);
           authoritativeBaseRef.current = { value, revision: contentRevision };
           reportedConflictRevisionRef.current = null;
         }
@@ -1653,6 +1671,33 @@ export function useCollabReconcile({
               baseDoc = parse?.(editor, planBase) ?? null;
             }
           }
+          // This editor showed a deletion that this body has too, and shows the
+          // text again: it was put back since. That can make its text the same
+          // as the base, where the body's deletion would look like the only
+          // news, so the base takes the deletion in first.
+          let putBack = false;
+          if (!answered?.deletedSince) {
+            const live = scheduledCallbacks.getMarkdown(editor);
+            const holds = scheduledCallbacks.serverHoldsLiveChanges;
+            const deletions =
+              shownLiveRef.current.ydoc === ydoc
+                ? shownDeletionsRef.current
+                : [];
+            for (const { before, after, at } of deletions) {
+              if (Date.now() - at > SHOWN_DELETION_MS) continue;
+              if (!holds?.(before, value, after) || holds(before, live, after))
+                continue;
+              const beforeDoc = parse?.(editor, before) ?? null;
+              const afterDoc = parse?.(editor, after) ?? null;
+              if (!baseDoc || !beforeDoc || !afterDoc) continue;
+              const plan = planDocReconcile(baseDoc, beforeDoc, afterDoc, {
+                overlapPolicy,
+              });
+              if (plan.status !== "applied" || plan.setAside > 0) continue;
+              baseDoc = plan.mergedDoc;
+              putBack = true;
+            }
+          }
           const report = (status: "conflict" | "failed") => {
             if (reportedConflictRevisionRef.current === contentRevision) return;
             reportedConflictRevisionRef.current = contentRevision;
@@ -1680,6 +1725,7 @@ export function useCollabReconcile({
           };
           const settleMerged = () => {
             const merged = scheduledCallbacks.getMarkdown(editor);
+            forgetDeletionsIn(value);
             authoritativeBaseRef.current = { value, revision: contentRevision };
             reportedConflictRevisionRef.current = null;
             lastEmittedRef.current = merged;
@@ -1730,6 +1776,7 @@ export function useCollabReconcile({
           // loses nothing typed here.
           const serverHoldsLive = () =>
             !stillTyping() &&
+            !putBack &&
             !!scheduledCallbacks.serverHoldsLiveChanges?.(
               planBase,
               value,
@@ -1818,6 +1865,7 @@ export function useCollabReconcile({
           // The snapshot replaced the doc, so what is missing from it now was
           // not deleted by anyone.
           shownLiveRef.current.texts = [];
+          shownDeletionsRef.current = [];
           const serialized = scheduledCallbacks.getMarkdown(editor);
           lastEmittedRef.current = serialized;
           pushEmittedRing(recentEmittedRef.current, serialized);
@@ -1934,13 +1982,24 @@ export function useCollabReconcile({
 
   const recordShown = (markdown: string): void => {
     if (!serverHoldsLiveChanges) return;
-    if (shownLiveRef.current.ydoc !== ydoc)
+    if (shownLiveRef.current.ydoc !== ydoc) {
       shownLiveRef.current = { ydoc, texts: [] };
+      shownDeletionsRef.current = [];
+    }
     const { texts } = shownLiveRef.current;
     // A text that only grew makes the shorter one needless, so that typing
     // doesn't push older texts out.
     const last = texts.at(-1);
     if (last !== undefined && onlyInserts(last, markdown)) texts.pop();
+    else if (last !== undefined && last !== markdown) {
+      const deletions = shownDeletionsRef.current;
+      const latest = deletions.at(-1);
+      // Deleting on, as with Backspace held down, is one deletion.
+      if (latest?.after === last && onlyInserts(markdown, last))
+        Object.assign(latest, { after: markdown, at: Date.now() });
+      else deletions.push({ before: last, after: markdown, at: Date.now() });
+      if (deletions.length > SHOWN_DELETIONS_LIMIT) deletions.shift();
+    }
     pushEmittedRing(texts, markdown);
   };
 

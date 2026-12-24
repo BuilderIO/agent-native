@@ -281,6 +281,8 @@ function makeTabs(
     });
     return React.createElement("div");
   }
+  const reloads = docs.map(() => 0);
+  const keyOf = (index: number) => `${index}-${reloads[index]}`;
   const renderEach = (
     props: Array<{ value: string; revision: string; updatedAt: string }>,
   ) =>
@@ -290,8 +292,8 @@ function makeTabs(
         React.createElement(
           React.Fragment,
           null,
-          ...docs.map((_, index) =>
-            React.createElement(Tab, { ...props[index]!, index, key: index }),
+          ...props.map((tab, index) =>
+            React.createElement(Tab, { ...tab, index, key: keyOf(index) }),
           ),
         ),
       );
@@ -308,7 +310,7 @@ function makeTabs(
           React.Fragment,
           null,
           ...docs.map((_, index) =>
-            React.createElement(Tab, { ...props, index, key: index }),
+            React.createElement(Tab, { ...props, index, key: keyOf(index) }),
           ),
         ),
       );
@@ -391,6 +393,18 @@ function makeTabs(
       act(() => {
         editors[index]!.commands.deleteRange({ from, to });
       }),
+    undo: (index: number) =>
+      act(() => {
+        editors[index]?.commands.undo();
+      }),
+    redo: (index: number) =>
+      act(() => {
+        editors[index]?.commands.redo();
+      }),
+    /** The next render opens the page anew, as a reload or a page change does. */
+    reopen: (index: number) => {
+      reloads[index] = (reloads[index] ?? 0) + 1;
+    },
     /** Rewrites the paragraph reading `from`, or deletes it. */
     rewrite: (index: number, from: string, to: string | null) =>
       act(() => {
@@ -1332,6 +1346,249 @@ describe("useCollabReconcile — snapshot adoption", () => {
           ).not.toContain("revision-2");
           for (const text of tabs.markdown()) expect(text).toContain("WORD");
           expect(tabs.serverMarkdown()).toContain("WORD");
+        } finally {
+          tabs.dispose();
+        }
+      },
+    );
+
+    // The word typed again makes the text what it was on the last save read, so
+    // the other tab's saved deletion looks like the only change since.
+    it.each([
+      ["the sender", 0, false],
+      ["the sender, as the answer to its own save,", 0, true],
+      ["the deleting tab", 1, false],
+    ])(
+      "keeps the word typed again when %s takes in the saved deletion",
+      async (_who, sender, answers) => {
+        const { tabs, saved, seconds } = await pair();
+        const other = 1 - sender;
+        try {
+          tabs.type(sender, " WORD", 17);
+          tabs.push(sender);
+          const sent = saved(WORD, 2);
+          tabs.render(sent);
+          await seconds(4);
+          tabs.deleteRange(other, 17, 22);
+          tabs.push(other);
+          tabs.type(other, " more", 55);
+          tabs.push(other);
+          expect(tabs.markdown()).toEqual([DELETED, DELETED]);
+          tabs.type(sender, " WORD", 17);
+          tabs.push(sender);
+          expect(tabs.markdown()).toEqual([ANSWER, ANSWER]);
+
+          const deletion = saved(DELETED, 3);
+          if (answers)
+            tabs.setTabOptions(sender, {
+              mergedLocalSave: {
+                sent: ANSWER,
+                value: DELETED,
+                revision: deletion.revision,
+              },
+            });
+          tabs.render(deletion);
+          await seconds(20);
+          expect(tabs.markdown()).toEqual([ANSWER, ANSWER]);
+          expect(tabs.serverMarkdown()).toBe(ANSWER);
+
+          // Deleted once more after that, it goes, even before that is live.
+          tabs.render(saved(ANSWER, 4));
+          await seconds(4);
+          tabs.deleteRange(other, 17, 22);
+          tabs.render(saved(DELETED, 5));
+          await seconds(8);
+          // The lead takes it in; the other tab can wait for the live change.
+          expect(tabs.markdown()[0]).toBe(DELETED);
+          tabs.push(other);
+          await seconds(20);
+          expect(tabs.markdown()).toEqual([DELETED, DELETED]);
+          expect(tabs.serverMarkdown()).toBe(DELETED);
+        } finally {
+          tabs.dispose();
+        }
+      },
+    );
+
+    const agent = (body: string) =>
+      body.replace("Delta paragraph.", "Delta paragraph. agent");
+    const twice = (body: string) =>
+      body.replace("Echo paragraph.", "Echo paragraph. WORD");
+
+    // The first tab's word is saved, the second deletes it live, and the first
+    // types it again. No save with the deletion has been read yet.
+    const typedAgain = async (secondCopy = false) => {
+      const setup = await pair();
+      const { tabs, saved, seconds } = setup;
+      if (secondCopy)
+        tabs.rewrite(0, "Echo paragraph.", "Echo paragraph. WORD");
+      tabs.type(0, " WORD", 17);
+      tabs.push(0);
+      tabs.render(saved(secondCopy ? twice(WORD) : WORD, 2));
+      await seconds(4);
+      tabs.deleteRange(1, 17, 22);
+      tabs.push(1);
+      tabs.type(1, " more", 55);
+      tabs.push(1);
+      await seconds(1);
+      const again = () => {
+        tabs.type(0, " WORD", 17);
+        tabs.push(0);
+      };
+      return { ...setup, again };
+    };
+
+    it.each([
+      ["after the saved deletion was read", true],
+      ["before any save was read", false],
+    ])(
+      "takes in the deletion of another copy of the word %s",
+      async (_when, deletionRead) => {
+        const { tabs, saved, seconds, again } = await typedAgain(true);
+        try {
+          again();
+          expect(tabs.markdown()).toEqual([twice(ANSWER), twice(ANSWER)]);
+          if (deletionRead) {
+            tabs.render(saved(twice(DELETED), 3));
+            await seconds(8);
+            tabs.render(saved(twice(ANSWER), 4));
+            await seconds(4);
+          }
+          tabs.rewrite(1, "Echo paragraph. WORD", "Echo paragraph.");
+          tabs.render(saved(ANSWER, 5));
+          await seconds(8);
+          expect(tabs.markdown()).toEqual([ANSWER, ANSWER]);
+          tabs.push(1);
+          await seconds(20);
+          expect(tabs.markdown()).toEqual([ANSWER, ANSWER]);
+          expect(tabs.serverMarkdown()).toBe(ANSWER);
+        } finally {
+          tabs.dispose();
+        }
+      },
+    );
+
+    it.each<[string, (tabs: ReturnType<typeof makeTabs>) => void, string]>([
+      [
+        "gone when the other tab deletes it again",
+        (tabs) => {
+          tabs.deleteRange(1, 17, 22);
+          tabs.push(1);
+        },
+        DELETED,
+      ],
+      [
+        "gone when the tab that typed it deletes it again",
+        (tabs) => {
+          tabs.deleteRange(0, 17, 22);
+          tabs.push(0);
+        },
+        DELETED,
+      ],
+      [
+        "gone when typing it again is undone",
+        (tabs) => {
+          tabs.undo(0);
+          tabs.push(0);
+        },
+        DELETED,
+      ],
+      [
+        "there when typing it again is undone and redone",
+        (tabs) => {
+          tabs.undo(0);
+          tabs.push(0);
+          tabs.redo(0);
+          tabs.push(0);
+        },
+        ANSWER,
+      ],
+    ])("leaves the word %s", async (_what, change, expected) => {
+      const { tabs, saved, seconds, again } = await typedAgain();
+      try {
+        again();
+        expect(tabs.markdown()).toEqual([ANSWER, ANSWER]);
+        await seconds(1);
+        change(tabs);
+        expect(tabs.markdown()).toEqual([expected, expected]);
+        tabs.render(saved(DELETED, 3));
+        await seconds(20);
+        expect(tabs.markdown()).toEqual([expected, expected]);
+        expect(tabs.serverMarkdown()).toBe(expected);
+      } finally {
+        tabs.dispose();
+      }
+    });
+
+    it("keeps the word when the deletion itself is undone", async () => {
+      const { tabs, saved, seconds } = await typedAgain();
+      try {
+        tabs.undo(1);
+        tabs.undo(1);
+        tabs.push(1);
+        const undone = tabs.markdown();
+        expect(undone[0]).toContain("WORD");
+        tabs.render(saved(DELETED, 3));
+        await seconds(20);
+        for (const text of tabs.markdown()) expect(text).toContain("WORD");
+        expect(tabs.serverMarkdown()).toContain("WORD");
+      } finally {
+        tabs.dispose();
+      }
+    });
+
+    it.each([
+      ["an agent's edit is read before the word is typed again", "before"],
+      ["an agent's edit is read after the word is typed again", "after"],
+      ["the save of the word typed again is read first", "none"],
+    ])("keeps the word typed again when %s", async (_what, edit) => {
+      const { tabs, saved, seconds, again } = await typedAgain();
+      const page = edit === "none" ? (body: string) => body : agent;
+      try {
+        if (edit === "before") {
+          tabs.render(saved(agent(WORD), 3));
+          await seconds(6);
+        }
+        again();
+        if (edit !== "before") {
+          tabs.render(saved(page(edit === "after" ? WORD : ANSWER), 3));
+          await seconds(6);
+        }
+        expect(tabs.markdown()).toEqual([page(ANSWER), page(ANSWER)]);
+        tabs.render(saved(page(DELETED), 4));
+        await seconds(20);
+        expect(tabs.markdown()).toEqual([page(ANSWER), page(ANSWER)]);
+        expect(tabs.serverMarkdown()).toBe(page(ANSWER));
+      } finally {
+        tabs.dispose();
+      }
+    });
+
+    // A new deletion of the word, read from its save before it arrives live.
+    it.each([
+      ["a minute later", 61, false],
+      ["after the page was opened again", 1, true],
+    ])(
+      "forgets the first deletion and takes in a new one %s",
+      async (_when, wait, reopens) => {
+        const { tabs, saved, seconds, again } = await typedAgain();
+        try {
+          again();
+          if (reopens) {
+            tabs.reopen(0);
+            tabs.reopen(1);
+          }
+          tabs.render(saved(ANSWER, 3));
+          await seconds(wait);
+          expect(tabs.markdown()).toEqual([ANSWER, ANSWER]);
+          tabs.deleteRange(1, 17, 22);
+          tabs.render(saved(DELETED, 4));
+          await seconds(8);
+          expect(tabs.markdown()).toEqual([DELETED, DELETED]);
+          tabs.push(1);
+          await seconds(20);
+          expect(tabs.markdown()).toEqual([DELETED, DELETED]);
+          expect(tabs.serverMarkdown()).toBe(DELETED);
         } finally {
           tabs.dispose();
         }
