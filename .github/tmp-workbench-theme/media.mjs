@@ -19,6 +19,13 @@ export const published = {
     "inline-edit.png",
     "files-changed.png",
   ],
+  "levels-before": [],
+  levels: [
+    ...["codex-default", "codex-auto-review", "codex-full-access", "codex-sent"],
+    ...["claude-default", "claude-accept-edits", "claude-plan", "claude-auto", "claude-bypass"],
+    ...["local-default", "local-allow-all", "local-autopilot"],
+    ...["agents-claude-bypass", "agents-codex-full-access", "agents-codex-sent"],
+  ].map((name) => `level-${name}.png`),
   themes: [...both("quiet", "solarized"), "repo-agents.png"],
 };
 

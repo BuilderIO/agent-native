@@ -4145,6 +4145,89 @@ index 909836e164f97935e3a9bef6af3331668a065ebd..e0558a0c3b86b60b13d9b170977d3b40
  				),
  				id: MenuId.ChatInput,
  				group: 'navigation',
+diff --git a/src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostChatInputPicker.ts b/src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostChatInputPicker.ts
+index ef0ca6ed1011a43b9fd2226b7f4763ca8917703d..4af424a908fb2f279c34df607765b0cc82862bc3 100644
+--- a/src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostChatInputPicker.ts
++++ b/src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostChatInputPicker.ts
+@@ -490,6 +490,7 @@ export class AgentHostChatInputPicker extends Disposable {
+ 			}
+ 			if (e.affectsConfiguration(ChatConfiguration.GlobalAutoApprove)) {
+ 				this._hidePicker();
++				this._markPermissions();
+ 			}
+ 			const sandboxSettingId = this._getSandboxSettingId();
+ 			if (e.affectsConfiguration(AgentHostCustomTerminalToolEnabledSettingId)
+@@ -524,6 +525,7 @@ export class AgentHostChatInputPicker extends Disposable {
+ 
+ 	unrender(): void {
+ 		this._hidePicker();
++		delete this._container?.dataset.permissions;
+ 		this._container = undefined;
+ 		this._trigger = undefined;
+ 		this._splitTrigger.clear();
+@@ -764,6 +766,7 @@ export class AgentHostChatInputPicker extends Disposable {
+ 		if (!this._container || this._renderDisposables.isDisposed) {
+ 			return;
+ 		}
++		this._markPermissions();
+ 		const ctx = this._readContext();
+ 		if (ctx && this._trigger && this._splitTrigger.value && this._container.contains(this._trigger) && this._getModePickerPermissions()) {
+ 			this._renderTrigger(this._trigger, ctx.schema, ctx.value, false, this._isChatConfigResolving(ctx));
+@@ -890,7 +893,54 @@ export class AgentHostChatInputPicker extends Disposable {
+ 			: localize('agentHostChatInputPicker.triggerAria', "{0}: {1}", schema.title, accessibleLabel));
+ 	}
+ 
++	/**
++	 * Marks whether this picker's part of the permissions is known to be the default. Every other value, one this
++	 * window doesn't know and one that is still loading count as changed, so that a layout which hides the default
++	 * never hides them. There is no mark when the agent doesn't have this property, or for its usual mode.
++	 */
++	private _markPermissions(): void {
++		if (!this._container) {
++			return;
++		}
++		const permissions = this._readPermissions();
++		if (permissions) {
++			this._container.dataset.permissions = permissions;
++		} else {
++			delete this._container.dataset.permissions;
++		}
++	}
++
++	private _readPermissions(): 'default' | 'changed' | undefined {
++		const isMode = this._property === SessionConfigKey.Mode;
++		if (!isMode && this._property !== SessionConfigKey.AutoApprove && this._property !== ClaudeSessionConfigKey.PermissionMode && this._property !== CodexSessionConfigKey.PermissionsPreset) {
++			return undefined;
++		}
++		const ctx = this._readContext();
++		if (!ctx) {
++			return undefined;
++		}
++		const isCloudDraft = isCloudSandboxDraft(ctx.sessionResource);
++		if (!isCloudDraft && this._isChatConfigResolving(ctx)) {
++			return 'changed';
++		}
++		// The context fills a missing value in from the schema. That is a guess, not what the agent goes by.
++		const value = (isCloudDraft ? ctx.values : this._readCurrentValues())?.[ctx.key];
++		if (isMode) {
++			return value === 'interactive' ? undefined : 'changed';
++		}
++		if (this._configurationService.getValue(ChatConfiguration.GlobalAutoApprove) === true) {
++			return 'changed'; // This setting approves every tool, whatever the level says.
++		}
++		if (this._property === SessionConfigKey.AutoApprove) {
++			const approval = getSessionApprovalProperty(ctx.configSchema);
++			return approval && readSessionApprovalLevel(approval, value) === 'default'
++				&& readSessionApprovalLevel(approval, getEffectiveSessionApprovalValue(approval, ctx.configSchema, ctx.values)) === 'default' ? 'default' : 'changed';
++		}
++		return value === 'default' ? 'default' : 'changed';
++	}
++
+ 	private _refreshTrigger(): void {
++		this._markPermissions();
+ 		const trigger = this._trigger;
+ 		const ctx = this._readContext();
+ 		if (!trigger || !ctx) {
 diff --git a/src/vs/workbench/contrib/chat/browser/agentSessions/experiments/agentSessionsExperiments.contribution.ts b/src/vs/workbench/contrib/chat/browser/agentSessions/experiments/agentSessionsExperiments.contribution.ts
 index 7b38af228c8ce3b3475a6458387581486c90983d..90b48e5106126a9ca8a3f54aee8c0cfc9c17af0e 100644
 --- a/src/vs/workbench/contrib/chat/browser/agentSessions/experiments/agentSessionsExperiments.contribution.ts
@@ -5298,6 +5381,21 @@ index fe368fc78bf5e1c667f0f34424422d8f87919761..739605ad230af75488b1b3f4836f9684
  		}
  		const configVisible = !!this._configButton && this._configButton.style.display !== 'none';
  		this._domNode.classList.toggle('has-config', configVisible);
+diff --git a/src/vs/workbench/contrib/chat/browser/widget/input/permissionPickerActionItem.ts b/src/vs/workbench/contrib/chat/browser/widget/input/permissionPickerActionItem.ts
+index 9aec8745b81f7305b040b67975a3a80f64303346..4c405ce07c2b8ea78f2dde80cb6491ca87a337e1 100644
+--- a/src/vs/workbench/contrib/chat/browser/widget/input/permissionPickerActionItem.ts
++++ b/src/vs/workbench/contrib/chat/browser/widget/input/permissionPickerActionItem.ts
+@@ -460,6 +460,10 @@ export class PermissionPickerActionItem extends ChatInputPickerActionViewItem {
+ 		dom.reset(element, ...labelElements);
+ 		element.classList.toggle('warning', !ext && (level === ChatPermissionLevel.Autopilot || level === ChatPermissionLevel.Assisted));
+ 		element.classList.toggle('info', !ext && level === ChatPermissionLevel.AutoApprove);
++		// Only the built-in default is known to be the default. A layout may hide that one, and nothing else. The setting
++		// that approves every tool leaves the level alone, but then nothing asks.
++		element.dataset.permissions = !ext && level === ChatPermissionLevel.Default && !this.delegate.isResolving?.get()
++			&& this.configurationService.getValue(ChatConfiguration.GlobalAutoApprove) !== true ? 'default' : 'changed';
+ 
+ 		this._currentTooltip = tooltip;
+ 		const accessibleLabel = sandboxIcon ? localize('permissions.sandboxed.label', "{0} (sandboxed)", label) : label;
 diff --git a/src/vs/workbench/contrib/chat/browser/widget/media/chat.css b/src/vs/workbench/contrib/chat/browser/widget/media/chat.css
 index 7fc03238a2ae03ce51fb4d7c371d42a3ccbf1b51..7a75996295a664464a439701d62963bd7d893477 100644
 --- a/src/vs/workbench/contrib/chat/browser/widget/media/chat.css
@@ -5771,6 +5869,99 @@ index 38bebcdb15563b0830f9913bd2a6665fded9a08a..5532cc9b7d05b98546af922c73da8e9e
  		test('active notebook cell implicit context includes its stored output for Codex sessions', () => runWithFakedTimers({ useFakeTimers: true }, async () => {
  			const { sessionHandler, agentHostService, chatAgentService, chatWidgetService } = createContribution(disposables, { provider: 'codex' });
  			const sessionResource = URI.from({ scheme: 'agent-host-copilot', path: '/codex-implicit-notebook-cell' });
+diff --git a/src/vs/workbench/contrib/chat/test/browser/agentSessions/agentHostChatInputPicker.test.ts b/src/vs/workbench/contrib/chat/test/browser/agentSessions/agentHostChatInputPicker.test.ts
+index bf04e26d95f6c3fc46f8d7e0d5ce495deb708481..d6872ce7ea179489355d03bd4b9ffa7d6c914997 100644
+--- a/src/vs/workbench/contrib/chat/test/browser/agentSessions/agentHostChatInputPicker.test.ts
++++ b/src/vs/workbench/contrib/chat/test/browser/agentSessions/agentHostChatInputPicker.test.ts
+@@ -84,6 +84,8 @@ import { resetShownWarnings } from '../../../common/chatPermissionWarnings.js';
+ import { IOpenSettingsOptions, IPreferencesService } from '../../../../../services/preferences/common/preferences.js';
+ import '../../../browser/agentSessions/agentHost/media/agentHostChatInputPicker.css';
+ import '../../../browser/widget/media/chat.css';
++import '../../../../skin/browser/media/composer.css';
++import '../../../../skin/browser/media/editor.css';
+ import { testIWorkspace } from '../../../../../../platform/workspace/test/common/testWorkspace.js';
+ 
+ suite('AgentHostChatInputPicker - combined mode and permissions', () => {
+@@ -779,6 +781,79 @@ suite('AgentHostChatInputPicker - combined mode and permissions', () => {
+ 		assert.strictEqual(rig.permissionContainer.style.display, 'none');
+ 	});
+ 
++	test('Agent Workbench hides the row below the input only while the permissions are known to be the default', async () => {
++		const rig = setup(false);
++		const { sessionResource } = rig.widget.viewModel!;
++		const pickers = [rig.modePicker, rig.permissionPicker, rig.createPicker(ClaudeSessionConfigKey.PermissionMode), rig.createPicker(CodexSessionConfigKey.PermissionsPreset)];
++		const workbench = dom.append(document.body, dom.$('.monaco-workbench.skin.vs-dark'));
++		store.add(toDisposable(() => workbench.remove()));
++		const bar = dom.append(workbench, dom.$('.part.auxiliarybar'));
++		dom.append(bar, dom.$('.editor-chat-tabs'));
++		const pane = dom.append(bar, dom.$('.chat-viewpane-container'));
++		pane.style.width = '400px';
++		const row = dom.append(dom.append(dom.append(pane, dom.$('.interactive-session')), dom.$('.interactive-input-part')), dom.$('.chat-secondary-toolbar'));
++		dom.append(row, dom.$('span')).textContent = 'Agent';
++		for (const picker of pickers) {
++			picker.render(dom.append(row, dom.$('div')));
++		}
++		const select = (values: readonly string[]): SessionConfigPropertySchema => ({ type: 'string', title: 'Permissions', enum: [...values], default: values[0], sessionMutable: true });
++		const shown = (properties: Record<string, SessionConfigPropertySchema>, values: Record<string, unknown>) => {
++			for (const picker of pickers) {
++				picker['_initialResolved'] = { sessionResource, result: { schema: { type: 'object', properties }, values } };
++				picker['_renderChip']();
++			}
++			return row.checkVisibility({ checkVisibilityCSS: true }) && row.offsetHeight > 0;
++		};
++		const mode = select(['interactive', 'plan', 'autopilot']);
++		const levels = ['default', 'assisted', 'autoApprove'];
++		const copilot = (values: Record<string, unknown>) => shown({ mode, autoApprove: select(levels) }, values);
++		const native = (values: Record<string, unknown>) => shown({
++			approvalMode: select(['manual', 'assisted', 'allow-all']),
++			effectiveApprovalMode: { type: 'string', title: 'Effective permissions', readOnly: true },
++		}, values);
++		const claude = (value?: string) => shown({ permissionMode: select(['default', 'acceptEdits', 'plan', 'auto', 'bypassPermissions']) }, value ? { permissionMode: value } : {});
++		const codex = (value?: string) => shown({ [CodexSessionConfigKey.PermissionsPreset]: select(['default', 'auto-review', 'full-access']) }, value ? { [CodexSessionConfigKey.PermissionsPreset]: value } : {});
++		const hidden = {
++			copilot: copilot({ mode: 'interactive', autoApprove: 'default' }),
++			native: native({ approvalMode: 'manual' }),
++			claude: claude('default'),
++			codex: codex('default'),
++		};
++		const hiddenWidth = row.offsetWidth;
++		const visible = {
++			...Object.fromEntries(['assisted', 'autoApprove', 'autopilot', 'later-level'].map(level => [level, copilot({ mode: 'interactive', autoApprove: level })])),
++			missing: copilot({ mode: 'interactive' }),
++			...Object.fromEntries(['plan', 'autopilot', 'later-mode'].map(value => ['mode ' + value, copilot({ mode: value, autoApprove: 'default' })])),
++			customSchema: shown({ autoApprove: select(['default', 'custom']) }, { autoApprove: 'default' }),
++			...Object.fromEntries(['assisted', 'allow-all', 'later-level'].map(level => ['native ' + level, native({ approvalMode: level })])),
++			effective: native({ approvalMode: 'manual', effectiveApprovalMode: 'allow-all' }),
++			effectiveUnknown: native({ approvalMode: 'manual', effectiveApprovalMode: 'later-level' }),
++			...Object.fromEntries(['acceptEdits', 'plan', 'auto', 'bypassPermissions', 'later-mode', undefined].map(value => ['claude ' + value, claude(value)])),
++			...Object.fromEntries(['auto-review', 'full-access', 'later-preset', undefined].map(value => ['codex ' + value, codex(value)])),
++			noPermissions: shown({ mode }, { mode: 'interactive' }),
++		};
++		const shownWidth = row.offsetWidth;
++		const isResolving = pickers[3]['_isChatConfigResolving'];
++		pickers[3]['_isChatConfigResolving'] = () => true;
++		const loading = codex('default');
++		pickers[3]['_isChatConfigResolving'] = isResolving;
++		codex('default');
++		const hiddenHeight = row.offsetHeight;
++		await rig.configuration.setUserConfiguration(ChatConfiguration.GlobalAutoApprove, true);
++		const global = { copilot: copilot({ mode: 'interactive', autoApprove: 'default' }), claude: claude('default'), codex: codex('default') };
++		await rig.configuration.setUserConfiguration(ChatConfiguration.GlobalAutoApprove, false);
++		codex('default');
++		pane.classList.add('show-session-controls');
++		const asked = row.offsetHeight > 0;
++		pane.classList.remove('show-session-controls');
++		workbench.classList.remove('skin');
++		const withoutLook = codex('default');
++		assert.deepStrictEqual({ hidden, keepsWidth: hiddenWidth > 0 && hiddenWidth === shownWidth, hiddenHeight, notVisible: Object.keys(visible).filter(key => !visible[key as keyof typeof visible]), loading, global, asked, withoutLook }, {
++			hidden: { copilot: false, native: false, claude: false, codex: false },
++			keepsWidth: true, hiddenHeight: 0, notVisible: [], loading: true, global: { copilot: true, claude: true, codex: true }, asked: true, withoutLook: true,
++		});
++	});
++
+ 	test('native base-branch completions and selections retain baseBranch rather than the new branch name', async () => {
+ 		const rig = setup(false);
+ 		rig.config.schema.properties.target = { type: 'string', title: 'Target', enum: ['workspace', 'worktree'], sessionMutable: false };
 diff --git a/src/vs/workbench/contrib/chat/test/browser/attachments/implicitContextAttachment.test.ts b/src/vs/workbench/contrib/chat/test/browser/attachments/implicitContextAttachment.test.ts
 index de4f33bcdf0046ebed15eda4580692318887e5f7..a657a0580f8989beb26f96379f5892e9cd11b9cd 100644
 --- a/src/vs/workbench/contrib/chat/test/browser/attachments/implicitContextAttachment.test.ts
@@ -6593,6 +6784,77 @@ index 17f7dca359fbb1af6c9a5d6283c2f1a838fc18a8..f62f5104888b4cc1b4b8d3707f855233
  	test('uses the Sessions content gutter for composer layout', () => {
  		const followupsContainer = dom.$('div');
  		const editorLayouts: { width: number; height: number }[] = [];
+diff --git a/src/vs/workbench/contrib/chat/test/browser/widget/input/permissionPickerActionItem.test.ts b/src/vs/workbench/contrib/chat/test/browser/widget/input/permissionPickerActionItem.test.ts
+index 7f301027180378bc96e919c742e95e894ab12e0d..b3ee9aba662a45c8a5fb300e3170ce32765d4cde 100644
+--- a/src/vs/workbench/contrib/chat/test/browser/widget/input/permissionPickerActionItem.test.ts
++++ b/src/vs/workbench/contrib/chat/test/browser/widget/input/permissionPickerActionItem.test.ts
+@@ -163,7 +163,7 @@ suite('PermissionPickerActionItem', () => {
+ 		assert.strictEqual(fixture.toggle()?.checked, true);
+ 	});
+ 
+-	function setupPolicy(options: { readonly availableLevels?: readonly ChatPermissionLevel[]; readonly unavailableLevels?: readonly IUnavailablePermissionLevel[]; readonly legacyRestricted?: boolean }) {
++	function setupPolicy(options: { readonly level?: ChatPermissionLevel; readonly extension?: string; readonly globalAutoApprove?: boolean; readonly availableLevels?: readonly ChatPermissionLevel[]; readonly unavailableLevels?: readonly IUnavailablePermissionLevel[]; readonly legacyRestricted?: boolean }) {
+ 		const unavailableLevels = observableValue<readonly IUnavailablePermissionLevel[]>('unavailableLevels', options.unavailableLevels ?? []);
+ 		const writes: ChatPermissionLevel[] = [];
+ 		let items: readonly IActionListItem<IActionWidgetDropdownAction>[] = [];
+@@ -179,15 +179,16 @@ suite('PermissionPickerActionItem', () => {
+ 				const result = super.inspect<T>(key);
+ 				return { ...result, policyValue: options.legacyRestricted && key === ChatConfiguration.GlobalAutoApprove ? result.value : undefined };
+ 			}
+-		}({ [ChatConfiguration.GlobalAutoApprove]: false });
++		}({ [ChatConfiguration.GlobalAutoApprove]: options.globalAutoApprove ?? false });
+ 		store.add(configuration.onDidChangeConfigurationEmitter);
+ 		const action = new MenuItemAction({ id: 'test.permissions', title: 'Permissions' }, undefined, undefined, undefined, undefined,
+ 			new MockContextKeyService(), new class extends mock<ICommandService>() { }());
+ 		const picker = store.add(new PermissionPickerActionItem(
+ 			action,
+ 			{
+-				currentPermissionLevel: constObservable(ChatPermissionLevel.Default),
++				currentPermissionLevel: constObservable(options.level ?? ChatPermissionLevel.Default),
+ 				setPermissionLevel: level => { writes.push(level); },
++				getExtensionPermissions: () => options.extension ? { sessionType: 'test', groupId: 'permissions', items: [{ id: options.extension, name: options.extension, default: true }], selectedId: options.extension } : undefined,
+ 				get availableLevels() { return options.availableLevels?.filter(level => !unavailableLevels.get().some(entry => entry.level === level)); },
+ 				unavailableLevels: options.availableLevels ? unavailableLevels : undefined,
+ 			},
+@@ -202,7 +203,8 @@ suite('PermissionPickerActionItem', () => {
+ 			store.add(new InMemoryStorageService()),
+ 			{ ...NullHoverService },
+ 		));
+-		picker.render(document.createElement('div'));
++		const container = document.createElement('div');
++		picker.render(container);
+ 		const read = () => items.filter(item => item.item?.id.startsWith('chat.permissions.') && !['chat.permissions.sandbox', 'chat.permissions.learnMore'].includes(item.item.id)).map(item => ({
+ 			label: item.label,
+ 			badge: item.badge,
+@@ -210,7 +212,7 @@ suite('PermissionPickerActionItem', () => {
+ 			description: typeof item.description === 'object' ? item.description.value : item.description,
+ 			ariaDescription: item.ariaDescription,
+ 		}));
+-		return { picker, unavailableLevels, writes, read, items: () => items, hides: () => hides };
++		return { picker, container, unavailableLevels, writes, read, items: () => items, hides: () => hides };
+ 	}
+ 
+ 	const policy = {
+@@ -264,6 +266,19 @@ suite('PermissionPickerActionItem', () => {
+ 		});
+ 	});
+ 
++	test('marks only the built-in default level as the default', () => {
++		const mark = (options: Parameters<typeof setupPolicy>[0]) => setupPolicy(options).container.querySelector<HTMLElement>('.action-label')!.dataset.permissions;
++		assert.deepStrictEqual({
++			levels: [...Object.values(ChatPermissionLevel), 'later-level' as ChatPermissionLevel].map(level => [level, mark({ level })]),
++			extension: mark({ extension: 'default' }),
++			globalAutoApprove: mark({ globalAutoApprove: true }),
++		}, {
++			levels: [['default', 'default'], ['assisted', 'changed'], ['autoApprove', 'changed'], ['autopilot', 'changed'], ['later-level', 'changed']],
++			extension: 'changed',
++			globalAutoApprove: 'changed',
++		});
++	});
++
+ 	test('keeps unsupported levels hidden while explaining Local levels disabled by legacy policy', () => {
+ 		const unsupported = setupPolicy({ availableLevels: [ChatPermissionLevel.Default] });
+ 		unsupported.picker.show();
 diff --git a/src/vs/workbench/contrib/chat/test/browser/widgetHosts/viewPane/chatViewPane.test.ts b/src/vs/workbench/contrib/chat/test/browser/widgetHosts/viewPane/chatViewPane.test.ts
 index 7266e64491c1fd594ba53388e58b5514f1d5d7ad..5b5371165a67c6c633d3af5a0c47a3cfac97ffe0 100644
 --- a/src/vs/workbench/contrib/chat/test/browser/widgetHosts/viewPane/chatViewPane.test.ts
@@ -11248,10 +11510,10 @@ index 0000000000000000000000000000000000000000..7aaaa4b549b353f4cb56f58c37c6f331
 +}
 diff --git a/src/vs/workbench/contrib/skin/browser/media/editor.css b/src/vs/workbench/contrib/skin/browser/media/editor.css
 new file mode 100644
-index 0000000000000000000000000000000000000000..1a78f969f59a88c284296e786107a12734af6a40
+index 0000000000000000000000000000000000000000..3abcea25cee470b00ceb72b18b789dbabcdd2ee2
 --- /dev/null
 +++ b/src/vs/workbench/contrib/skin/browser/media/editor.css
-@@ -0,0 +1,598 @@
+@@ -0,0 +1,604 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -11543,8 +11805,14 @@ index 0000000000000000000000000000000000000000..1a78f969f59a88c284296e786107a127
 +	.chat-welcome-view-container:not(.chat-agent-empty-chat-message) > .chat-welcome-view > :is(.chat-welcome-view-icon, .chat-welcome-view-title) { display: none; }
 +
 +	> .content, .interactive-session { background-color: var(--skin-surface); }
-+	.chat-viewpane-container:not(.show-session-controls) .chat-secondary-toolbar:not(:has(.warning, .info, .chat-input-status-container .action-item)) {
-+		display: none;
++	/* This row is hidden only while the permissions are known to be the default. Any other level shows it, and so does
++	 * one that is unknown or still loading. It keeps its width, or its pickers would move into the overflow menu. */
++	.chat-viewpane-container:not(.show-session-controls) .chat-secondary-toolbar:has([data-permissions="default"]):not(:has([data-permissions="changed"], .warning, .info, .chat-input-status-container .action-item)) {
++		visibility: hidden;
++		height: 0;
++		margin: 0;
++		padding-block: 0;
++		overflow: hidden;
 +	}
 +
 +	.interactive-session .interactive-item-container.interactive-request:not(.editing, .system-initiated-request, .confirmation-message) {

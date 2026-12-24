@@ -384,6 +384,32 @@ export const openChat = inApp(`
   commands.executeCommand("workbench.action.chat.open");
 `);
 
+export const closeChat = inApp(`
+  const commands = await get("platform/commands/common/commands", "ICommandService");
+  await commands.executeCommand("workbench.action.closeAuxiliaryBar");
+`);
+/** The permission picker of the open chat: whether its row and its words are really there to be seen, by size and place. */
+export function level({ row, chip }) {
+  const shown = (el) => {
+    const r = el?.getBoundingClientRect();
+    return !!r && r.width > 0 && r.height > 0 && r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight &&
+      el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+  };
+  const bars = [...document.querySelectorAll(row)];
+  const bar = bars.find(shown) ?? bars[0];
+  const button = bar?.querySelector(chip);
+  const label = button?.querySelector(".agent-host-chat-input-picker-label,.chat-input-picker-label,.sessions-chat-dropdown-label");
+  const r = label?.getBoundingClientRect();
+  const top = r && document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+  return {
+    words: label?.textContent.trim() ?? "",
+    row: shown(bar),
+    label: shown(label) && !!top && (button.contains(top) || top.contains(button)),
+    height: Math.round(bar?.getBoundingClientRect().height ?? 0),
+    width: Math.round(r?.width ?? 0),
+  };
+}
+
 /** How many models Codex and Claude offer in this window. */
 export const agentModels = inApp(`
   const models = await get("workbench/contrib/chat/common/languageModels", "ILanguageModelsService");

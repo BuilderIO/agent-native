@@ -13,6 +13,8 @@
 //   windows:    a start in light, a draft while the Mac switches, Start Over, inline edit, changed files, and a light theme from
 //               an extension
 //   themes:     buttons for the branch, Quiet Light and Solarized Light. Its numbers for Solarized Light come from `plain-chat`.
+//   levels:     every permission level that can be chosen here, with the session controls hidden, before and after the chat was closed
+//   levels-before: the same steps with the patch before that fix, where the row must be missing
 // A wrong number, or a state that doesn't come while the app is well, ends red but lets the other cases of its part measure, without
 // another picture. Anything else ends the part there: a dialog or notice, a crash, no answer, an unproven step or cleanup.
 import assert from "node:assert/strict";
@@ -43,6 +45,7 @@ const { mod, vscode } = JSON.parse(fs.readFileSync(join(import.meta.dirname, "..
 const versions = {
   new: { patch: resolve(patchArg), sha: mod.patchSha256 },
   old: { patch: resolve(oldArg), sha: "46b9442fa6fdb2e70248561bbde4e3f397b435f7511bd770e2d3e55639220182" },
+  before: { patch: join(import.meta.dirname, "before.patch"), sha: "f7fc91eea24591af28572ee6566c9cc74aa680ac1d1edc65050e08d61a47f4ce" },
   none: { sha: "none" },
 };
 const program = join(src, ".build/electron/My Code.app/Contents/MacOS/My Code");
@@ -93,9 +96,9 @@ function verifyBuild() {
   verifySource({ src, commit: vscode.commit, patch, sha, index: join(out, "verify-index"), product: vscode.productIdentity });
   for (const file of ["workbench/workbench.common.main.js", "sessions/sessions.common.main.js"])
     assert.equal(fs.readFileSync(join(src, "out/vs", file), "utf8").includes("/contrib/skin/"), !!patch);
-  // Only the new patch has the person's own setting.
+  // The old patch doesn't have the person's own setting.
   const skin = join(src, "out/vs/workbench/contrib/skin/common/skin.js");
-  if (patch) assert.equal(fs.readFileSync(skin, "utf8").includes(choice), version === "new");
+  if (patch) assert.equal(fs.readFileSync(skin, "utf8").includes(choice), version !== "old");
   log("BUILD_IS", { phase, version, sha256: sha });
 }
 /** Behind the firewall like everything here. Only the client's changed files are compiled. */
@@ -418,16 +421,19 @@ const choices =
   ".action-widget .monaco-list-row:visible,.quick-input-widget .monaco-list-row:visible,.context-view [role=option]:visible,.context-view .monaco-list-row:visible";
 /** With the look, the editor keeps the row with the agent picker behind its menu, whose items ignore a click in their first 100 ms. */
 async function showPicker(page) {
-  if (await until(() => picker(page).isVisible(), 5000).catch(() => false)) return;
+  const seen = () => picker(page).isVisible();
+  if (!(await until(seen, 5000).catch(() => false))) await toggleControls(page, seen);
+}
+async function toggleControls(page, done) {
   const entry = page.locator(".monaco-menu .action-label:visible").filter({ hasText: "Toggle Session Controls" }).first();
   await until(async () => {
-    if (await picker(page).isVisible()) return true;
+    if (await done()) return true;
     try {
       await page.locator(pane + " .composite.title .codicon-toolbar-more").first().click({ timeout: 3000 });
       await entry.waitFor({ timeout: 1500 });
       await delay(300);
       await entry.click({ timeout: 1500 });
-      return await until(() => picker(page).isVisible(), 2000);
+      return await until(done, 2000);
     } catch {}
     await page.keyboard.press("Escape");
   }, 25_000);
@@ -461,7 +467,7 @@ async function pickAgent(page, view, name, offers) {
     await picker(page).click({ timeout: 3000 });
     await page
       .locator(choices)
-      .filter({ hasText: name === "Local" ? /^\s*Local\b/ : /\bCodex\b/ })
+      .filter({ hasText: name === "Local" ? /^\s*Local\b/ : RegExp(`\\b${name}\\b`) })
       .first()
       .click({ timeout: 2500 })
       .catch(() => page.keyboard.press("Escape"));
@@ -553,6 +559,14 @@ async function send(page, view, asked, next) {
   page.chat = { asked, typed: next };
   await type(page, prompts[next]);
 }
+async function modelReady(page, view) {
+  stage = "MODELS";
+  const models = page
+    .locator(view === "editor" ? pane : ".new-chat-widget-container:visible")
+    .locator(".model-picker-name:visible,.model-picker-item:visible:not(:has(.model-picker-name))")
+    .last();
+  await until(async () => /Reef|Tide/i.test(await models.evaluate((el) => el.innerText + " " + el.ariaLabel)), 40_000);
+}
 /** Starts a chat with Codex, which is the offline stand-in here. */
 async function startChat(page, view, offers = false) {
   stage = "CHAT";
@@ -580,12 +594,7 @@ async function startChat(page, view, offers = false) {
     await until(async () => /\btide-clock\b/i.test(await welcome.innerText()), 25_000);
   }
   await pickAgent(page, view, "Codex", offers);
-  stage = "MODELS";
-  const models = page
-    .locator(view === "editor" ? pane : ".new-chat-widget-container:visible")
-    .locator(".model-picker-name:visible,.model-picker-item:visible:not(:has(.model-picker-name))")
-    .last();
-  await until(async () => /Reef|Tide/i.test(await models.evaluate((el) => el.innerText + " " + el.ariaLabel)), 40_000);
+  await modelReady(page, view);
   if (steps) {
     stage = "PANE_WIDTH_BACK";
     for (; steps; steps--) {
@@ -1039,11 +1048,177 @@ const cases = {
     await shot(page, "files-changed");
   },
 
+  /** With the session controls hidden, no level but the default may be hidden with them. */
+  async levels() {
+    const page = await levelsStart();
+    await eachLevel(page, async (agent, name, first, again) => {
+      const right = name === "default" ? missing : there;
+      check(`level_${agent}_${name.replaceAll("-", "_")}_${name === "default" ? "hidden" : "visible"}`, right(first) && right(again), { again });
+      await shot(page, `level-${agent}-${name}`);
+    });
+    // The same in a chat that has started, where VS Code reads the level from the running session.
+    await pickAgent(page, "editor", "Codex", false);
+    await chooseLevel(page, "Codex", levels.Codex["full-access"]);
+    await hideControls(page);
+    await modelReady(page, "editor");
+    await type(page, prompts.first);
+    await send(page, "editor", "first", "settingOff");
+    await closeAndOpenChat(page);
+    const sent = await seenLevel(page, "Codex", levels.Codex["full-access"]);
+    check("level_codex_sent_visible", there(sent), sent);
+    await shot(page, "level-codex-sent");
+  },
+  /** VS Code's setting that approves every tool leaves the level of a chat at its default. The row has to come back for it. */
+  async levelsSetting() {
+    const page = await levelsStart();
+    const words = levels.Local.default;
+    await pickAgent(page, "editor", "Local", false);
+    await chooseLevel(page, "Local", words);
+    await hideControls(page);
+    for (const [name, value, right] of [["off", undefined, missing], ["on", true, there], ["off_again", undefined, missing]]) {
+      setSetting("chat.tools.global.autoApprove", value);
+      stage = "LEVEL";
+      await until(async () => (await levelNow(page, "Local")).row === (value === true), 8000).catch(() => {});
+      const now = await seenLevel(page, "Local", words);
+      check("level_approve_everything_" + name, right(now), now);
+    }
+  },
+  /** The Agents window has nothing to hide its row with. Its new chat and its open chat have to show the level too. */
+  async levelsAgents() {
+    const page = await levelsStart();
+    const agents = await openAgents(page, true);
+    await become(agents, "dark", true);
+    await agents.evaluate(inPage.addDefaultAgent);
+    await until(async () => Object.values(await agents.evaluate(inPage.registered)).every(Boolean), 60_000);
+    for (const agent of ["Claude", "Codex"]) {
+      await pickAgent(agents, "agents", agent, false);
+      for (const [name, words] of Object.entries(levels[agent])) {
+        await quiet(agents);
+        await chooseLevel(agents, agent, words);
+        const now = await seenLevel(agents, agent, words);
+        check(`level_agents_${agent.toLowerCase()}_${name.replaceAll("-", "_")}_visible`, there(now), now);
+      }
+      await shot(agents, agent === "Claude" ? "level-agents-claude-bypass" : "level-agents-codex-full-access");
+    }
+    await modelReady(agents, "agents");
+    await type(agents, prompts.first);
+    await send(agents, "agents", "first", "settingOff");
+    const sent = await seenLevel(agents, "Codex", levels.Codex["full-access"]);
+    check("level_agents_codex_sent_visible", there(sent), sent);
+    await shot(agents, "level-agents-codex-sent");
+  },
+  /** The patch before that fix, with the same steps and the same check. VS Code marks the levels of a local chat, so those were there. */
+  async levelsBefore() {
+    const page = await levelsStart();
+    const found = {};
+    await eachLevel(page, async (agent, name, first, again) => {
+      found[`${agent}_${name}`] = there(first) && there(again) ? "visible" : missing(first) && missing(again) ? "missing" : "unclear";
+    });
+    const wanted = Object.fromEntries(Object.keys(found).map((name) => [name, /^local_a/.test(name) ? "visible" : "missing"]));
+    check("rule_before_is_caught", Object.keys(found).length === 11 && JSON.stringify(found) === JSON.stringify(wanted), found);
+  },
+
   /** VS Code's buttons for the branch and the place of work under an open chat, in a folder with Git. */
   repo: () => inRepo("repo"),
   plainSolarized,
   oldRepo: () => inRepo("old-repo"),
 };
+/**
+ * The permission levels that can be chosen in this app, with the words that VS Code shows for them. The first of each agent is its
+ * default. Copilot needs an account, so its levels are only in the unit tests, like a value that VS Code doesn't know.
+ */
+const levels = {
+  Codex: { default: "Default Permissions", "auto-review": "Auto-Review", "full-access": "Full Access" },
+  Claude: {
+    default: "Ask Before Edits",
+    "accept-edits": "Edit Automatically",
+    plan: "Plan Mode",
+    auto: "Auto Mode",
+    bypass: "Bypass Permissions",
+  },
+  Local: { default: "Default permissions", "allow-all": "Allow all", autopilot: "Autopilot (Preview)" },
+};
+const chips = {
+  Codex: '[class~="agent-host-chat-input-picker-host-codex.permissionsPreset"] .action-label',
+  Claude: ".agent-host-chat-input-picker-host-permissionMode .action-label",
+  Local: '.action-label[aria-label^="Permission picker"]',
+};
+/** Where the level is: under the input in the editor window and in an open chat, and in the new chat of the Agents window. */
+const placeOf = (page, agent) => {
+  if (page !== profile.agents) return { row: pane + " .chat-secondary-toolbar", chip: chips[agent] };
+  return { row: page.chat ? ".chat-secondary-toolbar" : ".new-chat-widget-container", chip: '.action-label[aria-label^="Pick Approvals"]' };
+};
+const levelNow = (page, agent) => page.evaluate(inPage.level, placeOf(page, agent));
+async function chooseLevel(page, agent, words) {
+  stage = "LEVEL";
+  const { row, chip } = placeOf(page, agent);
+  const button = page.locator(`${row} ${chip}:visible`).first();
+  const seen = () => button.isVisible();
+  const chosen = async () => (await levelNow(page, agent)).words === words;
+  await until(async () => (await levelNow(page, agent)).words, 40_000);
+  if (await chosen()) return;
+  if (page !== profile.agents && !(await until(seen, 2000).catch(() => false))) await toggleControls(page, seen);
+  await until(async () => {
+    if (await chosen()) return true;
+    await button.click({ timeout: 3000 });
+    const item = page.locator(".action-widget .monaco-list-row:visible").filter({ hasText: words }).first();
+    if (!(await item.click({ timeout: 2500 }).then(() => true, () => false))) return void (await page.keyboard.press("Escape"));
+    // VS Code asks once before a local chat may act without asking.
+    const enable = page.locator(".monaco-dialog-box:visible .monaco-button:visible").filter({ hasText: /^\s*Enable\s*$/ });
+    if (agent === "Local" && (await until(() => enable.isVisible(), 2000).catch(() => false))) await enable.click();
+    return until(chosen, 3000).catch(() => false);
+  }, 40_000);
+}
+/** The session controls as they are by themselves: hidden. */
+async function hideControls(page) {
+  stage = "CONTROLS";
+  const open = () => page.locator(pane + " .chat-viewpane-container.show-session-controls").count();
+  if (await open()) await toggleControls(page, async () => !(await open()));
+}
+async function closeAndOpenChat(page) {
+  stage = "CHAT_AGAIN";
+  const there = () => page.locator(pane + " .chat-viewpane-container:visible").count();
+  await page.evaluate(inPage.closeChat);
+  await until(async () => !(await there()), 8000);
+  await page.evaluate(inPage.openChat);
+  await until(there, 8000);
+}
+/** What a person sees of the level, by its size and place and in the pixels on screen. */
+async function seenLevel(page, agent, words) {
+  await settle(page);
+  stage = "LEVEL_SEEN";
+  await quiet(page);
+  const now = await levelNow(page, agent);
+  const { row, chip } = placeOf(page, agent);
+  const { text } = await page.evaluate(inPage.texts, { text: { places: `${row} ${chip}`, words } });
+  const { measured, ratio } = judge(text, now.label && text.box && painted(await page.screenshot({ clip: text.box })));
+  return { right: now.words === words, row: now.row, label: now.label, painted: measured, ratio, height: now.height, width: now.width };
+}
+const missing = (now) => now.right && !now.row && !now.label && now.height === 0;
+const there = (now) => now.right && now.row && now.label && now.painted;
+/** Chooses each level in the editor window, hides the session controls, and closes and opens the chat. */
+async function eachLevel(page, visit) {
+  for (const agent of Object.keys(levels)) {
+    await pickAgent(page, "editor", agent, false);
+    for (const [name, words] of Object.entries(levels[agent])) {
+      await quiet(page);
+      await chooseLevel(page, agent, words);
+      await hideControls(page);
+      const first = await seenLevel(page, agent, words);
+      await closeAndOpenChat(page);
+      const again = await seenLevel(page, agent, words);
+      log("LEVEL", { case: caseName, agent, level: name, first, again });
+      await visit(agent.toLowerCase(), name, first, again);
+    }
+  }
+}
+async function levelsStart() {
+  const page = await launch({ chat: true });
+  await become(page, "dark", true);
+  await page.evaluate(inPage.addDefaultAgent);
+  await until(async () => Object.values(await page.evaluate(inPage.registered)).every(Boolean), 60_000);
+  return page;
+}
 /** Class names from VS Code's own style sheets, the only ones that may be named in the log. */
 let classes;
 function knownClasses() {
@@ -1203,7 +1378,7 @@ async function closeApp() {
 /** Stages that wait for something to show, where only that thing is missing when the time is up. */
 const waits = [
   ...["THEME", "MODELS", "PANE_WIDTH", "PANE_WIDTH_BACK", "AGENT", "ADD_ANSWER", "INLINE_MODELS", "INLINE_EDIT"],
-  ...["START_OVER", "START_OVER_ASKS", "START_OVER_AT_ONCE"],
+  ...["START_OVER", "START_OVER_ASKS", "START_OVER_AT_ONCE", "LEVEL", "CONTROLS", "CHAT_AGAIN"],
 ];
 /** Whether a case only missed something, with the app and every window as they should be. Anything else ends the part. */
 async function onlyMissed(error) {
@@ -1247,6 +1422,8 @@ const phases = {
   old: { version: "old", names: ["old", "oldRepo"], after: "plain-chat" },
   windows: { version: "new", names: ["light", "inline", "paper", "files", "draft"] },
   themes: { version: "new", names: ["repo", "quiet", "solarized"], after: "plain-chat" },
+  "levels-before": { version: "before", names: ["levelsBefore"] },
+  levels: { version: "new", names: ["levels", "levelsSetting", "levelsAgents"], after: "levels-before" },
 };
 try {
   assert.equal(process.env.GITHUB_ACTIONS, "true");

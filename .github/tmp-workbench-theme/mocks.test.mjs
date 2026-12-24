@@ -358,6 +358,6 @@ test("every picture that look.mjs takes for publishing is on a list", () => {
   const all = Object.values(published).flat();
   assert.equal(new Set(all).size, all.length);
   const names = [...source.matchAll(/ shot\(.*, "([a-z-]+)"(, false)?\);/g)].map((match) => match[1]);
-  assert.equal(names.length, 8);
+  assert.equal(names.length, 10);
   for (const name of names) assert(all.includes(name + ".png"), name);
 });
