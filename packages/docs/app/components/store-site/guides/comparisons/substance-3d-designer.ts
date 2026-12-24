@@ -69,7 +69,7 @@ export const substance3dDesigner: GuideData = {
         id: "adjust-in-painter",
         name: "Adjusting a material in a painting app",
         values: ["verified", "partial", "partial"],
-        note: "Designer’s sliders work in Substance 3D Painter. MaterialCraft’s work in TextureCraft’s desktop app, but the browser edition of TextureCraft only shows them. After reconnecting the color control, we changed the bricks from yellow to blue inside Material Maker. It crashed once in our test on Linux, then worked when we ran it again. We haven’t moved an adjustable material from it to another app.",
+        note: "Designer’s sliders work in Substance 3D Painter. MaterialCraft’s work in TextureCraft’s desktop app if both apps are installed, but the browser edition of TextureCraft only shows them. After reconnecting the color control, we changed the bricks from yellow to blue inside Material Maker. It crashed once in our test on Linux, then worked when we ran it again. We haven’t moved an adjustable material from it to another app.",
         sources: [
           "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/manage-parameters/exposing-a-parameter",
           "https://github.com/storytold/texturecraft/blob/v0.7.4/crates/engine/tests/it/materialcraft_link.rs",
@@ -244,7 +244,7 @@ export const substance3dDesigner: GuideData = {
   questions: [
     [
       "Can someone else adjust the material I make?",
-      "**If your team works with SBSAR files, stay with Designer.** It publishes a file with only the controls you choose. Material Maker exports finished images. One of its material types also exports a live shader for Godot, Unity and Unreal, but your own sliders become fixed values in the Godot and Unity versions. MaterialCraft has its own format, and its makers say that keeps the sliders working in TextureCraft’s desktop app.",
+      "**If your team works with SBSAR files, stay with Designer.** It publishes a file with only the controls you choose. Material Maker exports finished images. One of its material types also exports a live shader for Godot, Unity and Unreal, but your own sliders become fixed values in the Godot and Unity versions. MaterialCraft has its own format, and its makers say that keeps the sliders working in TextureCraft’s desktop app if both apps are installed.",
       "Material Maker’s live shaders",
       "https://rodzill4.github.io/material-maker/doc/node_material_dynamic.html",
     ],
