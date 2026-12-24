@@ -35,11 +35,6 @@ export const gradeReasons: Partial<
       },
     },
     openDAW: {
-      Compatibility: {
-        sentence:
-          "We didn’t have MIDI files exported from Ableton Live to check how edits in openDAW held up.",
-        status: "Can't test yet",
-      },
       Development: {
         sentence:
           "We found release dates for parts of openDAW but none for the music app itself.",
@@ -3982,11 +3977,6 @@ export const gradeReasons: Partial<
       },
     },
     openDAW: {
-      Compatibility: {
-        sentence:
-          "We didn’t have MIDI files exported from Ableton Live to check how edits in openDAW held up.",
-        status: "Can't test yet",
-      },
       Development: {
         sentence:
           "We found release dates for parts of openDAW but none for the music app itself.",

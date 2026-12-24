@@ -142,6 +142,16 @@
       "Excalidraw": "Can’t open OmniGraffle files"
     }
   },
+  "ableton-live": {
+    "label": "Ableton Live Sets (.als)",
+    "total": 1,
+    "passed": {
+      "openDAW": 0
+    },
+    "instead": {
+      "openDAW": "Can’t open Ableton Live Sets"
+    }
+  },
   "substance-3d-painter": {
     "label": "Substance 3D Painter projects (.spp)",
     "total": 1,

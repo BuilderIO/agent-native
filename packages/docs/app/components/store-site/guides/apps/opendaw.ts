@@ -38,7 +38,7 @@ export const opendaw: AppGuide = {
     "**Recording a singer is where the difference shows.** Ableton’s guide describes how to piece together one vocal from the best lines of several takes. The openDAW manual says the website puts each take on a separate track. The Agent-Native version blocks microphone input altogether.",
   compatibility: {
     heading: "Can I open my Ableton Live songs in openDAW?",
-    body: "**Keep the Live Set and export the parts you need.** For a bass line you want to rewrite, export its clip as MIDI. To keep the sound of the synth, export the track as audio. Give every audio track the same starting point so you can line them up in openDAW. The original devices and scene grid stay in Live.",
+    body: "**No, openDAW can’t open Ableton Live Sets.** Keep the Live Set and export the parts you need. For a bass line you want to rewrite, export its clip as MIDI. To keep the sound of the synth, export the track as audio. Give every audio track the same starting point so you can line them up in openDAW. The original devices and scene grid stay in Live.",
     evidence: {
       label: "Exporting audio and MIDI from Ableton Live",
       href: "https://www.ableton.com/en/manual/managing-files-and-sets/",
