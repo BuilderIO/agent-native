@@ -1009,9 +1009,16 @@ export function modImage(mod: Mod) {
   return "width" in mod ? modPicture(mod.id) : undefined;
 }
 
-/** The still a card or row shows before the mod's clip plays. */
+/** The full-size still that goes with the mod's clip. */
 export function modPoster(mod: Mod) {
   return modVideo(mod)?.alone?.poster ?? modImage(mod);
+}
+
+/** Cards and rows show an 800 pixel copy of that still. Export it again with the still. */
+export function modCardPoster(mod: Mod) {
+  return (
+    modVideo(mod)?.alone?.poster.replace(".webp", "-800.webp") ?? modImage(mod)
+  );
 }
 
 export const illustratedMods = [

@@ -30,6 +30,7 @@ import {
   featuredMods,
   illustratedMods,
   modImage,
+  modCardPoster,
   modPoster,
   modVideo,
   modIcon,
@@ -84,7 +85,7 @@ function ModTile({ mod, theme }: { mod: Mod; theme: TileTheme }) {
   const path = useStorePath();
   const copy = useModCopy();
   const t = useT();
-  const image = modPoster(mod);
+  const image = modCardPoster(mod);
   const detail = modArtwork(mod);
   return image ? (
     <FeatureCard
@@ -196,7 +197,7 @@ export function ModPreview({
   children: ReactNode;
 }) {
   const clip = modVideo(mod);
-  const poster = modPoster(mod);
+  const poster = modCardPoster(mod);
   return clip && poster ? (
     <StoreVideo clip={clip} poster={poster} alt="" />
   ) : (

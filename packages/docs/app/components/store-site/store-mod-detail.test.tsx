@@ -17,7 +17,13 @@ import {
 } from "./store-mod-details";
 import { modExample } from "./store-mod-examples";
 import { ModPromoGrid, ModRows, ModsBrowser } from "./store-mods";
-import { modImage, modPicture, mods, modVideo } from "./store-mods-data";
+import {
+  modCardPoster,
+  modImage,
+  modPicture,
+  mods,
+  modVideo,
+} from "./store-mods-data";
 import { StoreVideo } from "./store-video";
 
 const page = vi.hoisted(() => ({ locale: "en-US" }));
@@ -308,7 +314,7 @@ it("frames feature close-ups within the original Store captures", () => {
     if (!art) throw new Error(`Missing artwork for ${mod.id}`);
     const { focus, width, height, screenshot } = art;
     // oracle-change: a card with a clip that plays alone shows the clip's still.
-    const image = modVideo(mod)?.alone?.poster ?? screenshot;
+    const image = modVideo(mod)?.alone ? modCardPoster(mod) : screenshot;
     expect(container.querySelector(`img[src="${image}"]`)).toBeTruthy();
     expect(missingFiles([screenshot])).toEqual([]);
     const origins = [focus.after, focus.before ?? focus.after];
@@ -348,6 +354,9 @@ it.each(mods.filter((mod) => modVideo(mod)?.alone).map((mod) => mod.id))(
     const credit = pictureCredit(clip.src.split("?")[0] ?? "");
     expect(!credit || container.textContent.includes(credit.maker)).toBe(true);
 
+    const small = modCardPoster(mod) ?? "";
+    expect(small).toContain("-800.webp?v=");
+    expect(missingFiles([small])).toEqual([]);
     for (const list of [
       <ModPromoGrid key="cards" list={[mod]} />,
       <ModRows key="rows" list={[mod]} thumbnails />,
@@ -357,7 +366,7 @@ it.each(mods.filter((mod) => modVideo(mod)?.alone).map((mod) => mod.id))(
         shelf
           .querySelector("video")
           ?.parentElement?.parentElement?.querySelector("img")?.src,
-      ).toContain(clip.alone.poster);
+      ).toContain(small);
       expect(shelf.querySelector(`img[src="${modImage(mod)}"]`)).toBeNull();
     }
   },

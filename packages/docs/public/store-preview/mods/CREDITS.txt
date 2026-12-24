@@ -4,6 +4,7 @@ Most images are captures of the apps listed below with optional Agent-Native mod
 Images listed as illustrations are drawings with made-up content, not screenshots.
 Product names and marks identify the software shown. No endorsement is implied.
 The app license notices are in ../apps/CREDITS.txt.
+Files ending in -800 are smaller copies of the picture with the same name.
 
 FigCraft · Classic UI
 https://github.com/storytold/figcraft
