@@ -97,8 +97,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We don't have a common way to time when the same layers are ready to edit or when a preview frame finishes drawing.",
-        status: "Can't test yet",
+          "We haven’t timed this, because we don’t have one project that the apps all open.",
+        status: "Not tested",
       },
     },
     EffectCraft: {
@@ -119,8 +119,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We don't have a common way to time when the same layers are ready to edit or when a preview frame finishes drawing.",
-        status: "Can't test yet",
+          "We haven’t timed this, because we don’t have one project that the apps all open.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -136,8 +136,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We don't have a common way to time when the same layers are ready to edit or when a preview frame finishes drawing.",
-        status: "Can't test yet",
+          "We haven’t timed this, because we don’t have one project that the apps all open.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -589,6 +589,11 @@ export const gradeReasons: Partial<
         sentence:
           "These editors work directly on your source files, so there’s no editor project to convert.",
         status: "Doesn't apply",
+      },
+      Performance: {
+        sentence:
+          "We stopped before timing VS Code (OSS) because macOS showed a prompt we couldn’t identify after we started Agent-Native, the app it runs in.",
+        status: "Can't test yet",
       },
       "User feedback": {
         sentence:
@@ -3355,8 +3360,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We don't have a common way to time when the same layers are ready to edit or when a preview frame finishes drawing.",
-        status: "Can't test yet",
+          "We haven’t timed this, because we don’t have one project that both apps open.",
+        status: "Not tested",
       },
     },
     HyperFrames: {
@@ -3367,8 +3372,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We don't have a common way to time when the same layers are ready to edit or when a preview frame finishes drawing.",
-        status: "Can't test yet",
+          "We haven’t timed this, because we don’t have one project that both apps open.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:

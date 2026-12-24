@@ -13,7 +13,7 @@
     "total": 20,
     "passed": {},
     "counts": {
-      "EffectCraft": "0 of 20 projects opened correctly. We made the projects ourselves."
+      "EffectCraft": "0 of 20 projects opened correctly. We made the projects ourselves, and we couldn’t find 20 by other people that we’re allowed to use."
     }
   },
   "dbdiagram-io": {
@@ -62,7 +62,7 @@
       "Shotcut": "No way to open Premiere Pro projects"
     },
     "counts": {
-      "FilmCraft": "0 of 12 timelines exported from Premiere opened correctly in FilmCraft’s web edition. We made the timelines ourselves.",
+      "FilmCraft": "0 of 12 timelines exported from Premiere opened correctly in FilmCraft’s web edition. We made the timelines ourselves, and we don’t have 20 by other people that we’re allowed to use.",
       "Kdenlive": "0 of 12 timelines exported from Premiere came back right after a small edit in Kdenlive. We made the timelines ourselves."
     }
   },
@@ -207,7 +207,7 @@
     "passed": {},
     "counts": {
       "AFFiNE": "0 of 22 pages looked right in the app and back in Notion. We made the pages ourselves.",
-      "AppFlowy": "0 of 12 pages looked right once they were back in Notion. We made the pages ourselves."
+      "AppFlowy": "0 of 12 pages looked right once they were back in Notion. We made the pages ourselves, and we don’t have 20 by other people that we’re allowed to use."
     }
   },
   "word": {
