@@ -135,7 +135,7 @@ function createHarness() {
       content.set(FILE_ID, collabContent.current ?? "");
     },
     setCollabContentFileId: () => {},
-    setOutOfDateFileId: () => {},
+    setFileOutOfDate: () => {},
     setContentRenderRevision: () => {},
     setHoveredElement: () => {},
     setSelectedElement: () => {},

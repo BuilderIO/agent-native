@@ -15,7 +15,9 @@ export type OutOfDateMerge =
 
 const NODE_ID_ATTRIBUTE = "data-agent-native-node-id";
 const NODE_SELECTOR = `[${NODE_ID_ATTRIBUTE}]`;
-const CHILD_REF = "agent-native-ref";
+const CHILD_REF = "child-ref";
+// Parsed HTML can never land in this namespace, so authored tags cannot collide.
+const REF_NAMESPACE = "urn:agent-native";
 
 function nodesById(html: string) {
   const doc = new DOMParser().parseFromString(html, "text/html");
@@ -33,20 +35,25 @@ function nodesById(html: string) {
 function ownContent(el: Element): Element {
   const shell = el.cloneNode(true) as Element;
   for (const child of shell.querySelectorAll(NODE_SELECTOR)) {
-    const ref = shell.ownerDocument.createElement(CHILD_REF);
+    const ref = shell.ownerDocument.createElementNS(REF_NAMESPACE, CHILD_REF);
     ref.setAttribute("data-id", child.getAttribute(NODE_ID_ATTRIBUTE) ?? "");
     child.replaceWith(ref);
   }
   return shell;
 }
 
+const childRefs = (content: Element) => [
+  ...content.getElementsByTagNameNS(REF_NAMESPACE, CHILD_REF),
+];
+
 const childIds = (content: Element) =>
-  [...content.querySelectorAll(CHILD_REF)].map((ref) =>
-    ref.getAttribute("data-id"),
-  );
+  childRefs(content).map((ref) => ref.getAttribute("data-id") ?? "");
+
+const parentId = (el: Element | undefined) =>
+  el?.parentElement?.closest(NODE_SELECTOR)?.getAttribute(NODE_ID_ATTRIBUTE);
 
 function fillRefs(content: Element, nodes: Map<string, Element>) {
-  for (const ref of content.querySelectorAll(CHILD_REF)) {
+  for (const ref of childRefs(content)) {
     const child = nodes.get(ref.getAttribute("data-id") ?? "");
     if (child) ref.replaceWith(child);
     else ref.remove();
@@ -85,6 +92,10 @@ export function mergeLocalEditOverNewerFrame({
     return { blocked: "page-conflict" };
   }
   const replaced: ReplacedNode[] = [];
+  // Read before the loop below starts moving the newer elements around.
+  const newerParents = new Map(
+    [...newerParsed.nodes].map(([id, el]) => [id, parentId(el)]),
+  );
   for (const [id, baseEl] of baseParsed.nodes) {
     const baseOwn = ownContent(baseEl);
     const localEl = localParsed.nodes.get(id);
@@ -127,6 +138,16 @@ export function mergeLocalEditOverNewerFrame({
       if (childIds(newerOwn).some((child) => !baseChildren.includes(child))) {
         return { blocked: "newer-change" };
       }
+      // Placing a child the newer frame moved elsewhere would move it back.
+      const movedAway = childIds(localOwn).some((child) => {
+        const parent = newerParents.get(child);
+        return (
+          newerParents.has(child) &&
+          parent !== id &&
+          parent !== parentId(baseParsed.nodes.get(child))
+        );
+      });
+      if (movedAway) return { blocked: "newer-change" };
       const content = newerParsed.doc.importNode(localOwn, true);
       fillRefs(content, newerParsed.nodes);
       target.replaceChildren(...content.childNodes);

@@ -12,8 +12,6 @@ describe("reloadOutOfDateFrame", () => {
     const newer = page("one", "agent");
     await reloadOutOfDateFrame({
       fileId: "badged",
-      activeFileId: "selected",
-      ydoc: null,
       readLiveFileContent: async () => newer,
       pendingLocalFileContentsRef: {
         current: new Map([
@@ -30,7 +28,7 @@ describe("reloadOutOfDateFrame", () => {
       cancelQueuedFileContentSave: vi.fn(),
       queueFileContentSave: vi.fn(),
       applyFileContentUpdate,
-      setOutOfDateFileId: vi.fn(),
+      setFileOutOfDate: vi.fn(),
     });
     expect(applyFileContentUpdate).toHaveBeenCalledWith(
       "badged",
@@ -47,8 +45,6 @@ describe("reloadOutOfDateFrame", () => {
     const queueFileContentSave = vi.fn();
     await reloadOutOfDateFrame({
       fileId: "f",
-      activeFileId: "f",
-      ydoc: null,
       readLiveFileContent: async () => page("one", "agent"),
       pendingLocalFileContentsRef: {
         current: new Map([
@@ -65,7 +61,7 @@ describe("reloadOutOfDateFrame", () => {
       cancelQueuedFileContentSave: () => queued as never,
       queueFileContentSave,
       applyFileContentUpdate: () => ({ status: "refused" }),
-      setOutOfDateFileId: vi.fn(),
+      setFileOutOfDate: vi.fn(),
     });
     expect(queueFileContentSave).toHaveBeenCalledWith(
       "f",

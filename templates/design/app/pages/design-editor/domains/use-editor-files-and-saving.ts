@@ -32,6 +32,7 @@ import {
   useRef,
   useMemo,
   type Dispatch,
+  type RefObject,
   type SetStateAction,
 } from "react";
 import { useNavigate } from "react-router";
@@ -173,12 +174,14 @@ export function useEditorFilesAndSaving({
   editorCore,
   editorHistory,
   editorGenerationAndAccess,
-  setOutOfDateFileId,
+  setFileOutOfDate,
+  outOfDateMarksRef,
 }: {
   editorCore: EditorCore;
   editorHistory: EditorHistory;
   editorGenerationAndAccess: EditorGenerationAndAccess;
-  setOutOfDateFileId: Dispatch<SetStateAction<string | null>>;
+  setFileOutOfDate: (fileId: string, outOfDate: boolean) => void;
+  outOfDateMarksRef: RefObject<Map<string, number>>;
 }) {
   const {
     t,
@@ -701,6 +704,8 @@ export function useEditorFilesAndSaving({
       outboxJournalPromise?: Promise<boolean>,
       onPersistedContent?: (acceptedContent: string) => void,
     ) => {
+      // A frame marked while this save was in flight is newer than what it wrote.
+      const marksAtStart = outOfDateMarksRef.current.get(pending.id);
       const completion = await runSaveFileContent(
         {
           acknowledgeOutboxEntry,
@@ -718,9 +723,9 @@ export function useEditorFilesAndSaving({
           readLiveFileContent: id ? readLiveFileContent : undefined,
           onPersistedFileVersion: (fileId, file) => {
             sourceLoader?.prime(fileId, file);
-            setOutOfDateFileId((current) =>
-              current === fileId ? null : current,
-            );
+            if (outOfDateMarksRef.current.get(fileId) === marksAtStart) {
+              setFileOutOfDate(fileId, false);
+            }
           },
           queryClient,
           setPatchProof,
@@ -751,6 +756,8 @@ export function useEditorFilesAndSaving({
       t,
       updateFile,
       warnChangesWillRetry,
+      outOfDateMarksRef,
+      setFileOutOfDate,
     ],
   );
 

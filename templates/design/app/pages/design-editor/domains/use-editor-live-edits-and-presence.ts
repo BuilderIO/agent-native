@@ -90,7 +90,7 @@ export function useEditorLiveEditsAndPresence({
   editorFilesAndSaving,
   editorActiveScreenAndGeometry,
   editorCanvasAndScreens,
-  setOutOfDateFileId,
+  setFileOutOfDate,
 }: {
   editorCore: EditorCore;
   editorHistory: EditorHistory;
@@ -98,7 +98,7 @@ export function useEditorLiveEditsAndPresence({
   editorFilesAndSaving: EditorFilesAndSaving;
   editorActiveScreenAndGeometry: EditorActiveScreenAndGeometry;
   editorCanvasAndScreens: EditorCanvasAndScreens;
-  setOutOfDateFileId: Dispatch<SetStateAction<string | null>>;
+  setFileOutOfDate: (fileId: string, outOfDate: boolean) => void;
 }) {
   const {
     t,
@@ -267,7 +267,7 @@ export function useEditorLiveEditsAndPresence({
       setCollabContent,
       setCollabContentFileId,
       setContentRenderRevision,
-      setOutOfDateFileId,
+      setFileOutOfDate,
       ydoc,
     });
   }, [
@@ -311,7 +311,7 @@ export function useEditorLiveEditsAndPresence({
         replacePreviewContent,
         setCollabContent,
         setCollabContentFileId,
-        setOutOfDateFileId,
+        setFileOutOfDate,
         setContentRenderRevision,
         setHoveredElement,
         setSelectedElement,
@@ -427,7 +427,7 @@ export function useEditorLiveEditsAndPresence({
       setCollabContent,
       setCollabContentFileId,
       setContentRenderRevision,
-      setOutOfDateFileId,
+      setFileOutOfDate,
       staleAgentCollabRecoveryTimerRef,
     });
   }, [

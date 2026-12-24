@@ -87,7 +87,7 @@ function makeSeedHarness(ydoc: Y.Doc) {
     setCollabContent,
     setCollabContentFileId,
     setContentRenderRevision: vi.fn(),
-    setOutOfDateFileId: vi.fn(),
+    setFileOutOfDate: vi.fn(),
     setHoveredElement: vi.fn(),
     setSelectedElement: vi.fn(),
     staleAgentCollabRecoveryTimerRef: ref<number | null>(null),
@@ -172,7 +172,7 @@ it.each([
       },
       setCollabContent: vi.fn(),
       setCollabContentFileId: vi.fn(),
-      setOutOfDateFileId: vi.fn(),
+      setFileOutOfDate: vi.fn(),
       setContentRenderRevision: vi.fn(),
       setHoveredElement: vi.fn(),
       setSelectedElement: vi.fn(),
@@ -217,7 +217,7 @@ it.each([
       runSeedCollabContent(args);
     }
     expect(painted).toBe(next);
-    expect(args.setOutOfDateFileId.mock.calls.length > 0).toBe(
+    expect(args.setFileOutOfDate.mock.calls.length > 0).toBe(
       path !== "pending seed",
     );
     cleanup?.();

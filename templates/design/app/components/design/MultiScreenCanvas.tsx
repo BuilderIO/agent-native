@@ -893,7 +893,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
   hiddenScreenIds = EMPTY_SCREEN_IDS,
   lockedScreenIds = EMPTY_SCREEN_IDS,
   appFrameLabels,
-  outOfDateScreenId = null,
+  outOfDateScreenIds,
   onReloadOutOfDateScreen,
   liveBuilding = false,
   liveFrameId = null,
@@ -13793,7 +13793,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
               onReviewPendingScreen={onReviewPendingScreen}
               appFramePage={appFrameLabels?.[screen.id]?.page}
               appFramePreview={appFrameLabels?.[screen.id]?.preview}
-              outOfDate={screen.id === outOfDateScreenId}
+              outOfDate={outOfDateScreenIds?.has(screen.id) ?? false}
               onReloadOutOfDate={onReloadOutOfDateScreen}
               isLive={screen.id === liveFrameId}
               liveBuilding={liveBuilding}
@@ -15346,7 +15346,7 @@ interface ScreenProps {
   appFramePage?: string | undefined;
   appFramePreview?: AppFramePreview | undefined;
   outOfDate?: boolean;
-  onReloadOutOfDate?: () => void;
+  onReloadOutOfDate?: (screenId: string) => void;
   isLive?: boolean;
   liveBuilding?: boolean;
   readOnly: boolean;
@@ -15908,7 +15908,7 @@ const Screen = memo(function Screen({
                   onClick={(event) => {
                     event.preventDefault();
                     event.stopPropagation();
-                    onReloadOutOfDate();
+                    onReloadOutOfDate(screen.id);
                   }}
                   onMouseDown={(event) => event.stopPropagation()}
                 >

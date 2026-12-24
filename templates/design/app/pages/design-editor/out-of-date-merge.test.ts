@@ -54,4 +54,27 @@ describe("mergeLocalEditOverNewerFrame", () => {
       }),
     ).toEqual({ blocked: "newer-change" });
   });
+
+  it("refuses to move back a child the newer frame reparented, and keeps authored ref-like elements", () => {
+    const frame = (inner: string) =>
+      `<!DOCTYPE html>\n<html><head></head><body>${inner}</body></html>`;
+    const div = (id: string, inner: string) =>
+      `<div data-agent-native-node-id="${id}">${inner}</div>`;
+    const child = '<b data-agent-native-node-id="c">c</b>';
+    expect(
+      mergeLocalEditOverNewerFrame({
+        base: frame(div("x", `one${child}`) + div("y", "")),
+        local: frame(div("x", `two${child}`) + div("y", "")),
+        newer: frame(div("x", "one") + div("y", child)),
+      }),
+    ).toEqual({ blocked: "newer-change" });
+    const authored = '<child-ref data-id="z">kept</child-ref>';
+    expect(
+      mergeLocalEditOverNewerFrame({
+        base: frame(div("x", `one${authored}`)),
+        local: frame(div("x", `two${authored}`)),
+        newer: frame(div("x", `one${authored}`)),
+      }),
+    ).toEqual({ content: frame(div("x", `two${authored}`)), replaced: [] });
+  });
 });

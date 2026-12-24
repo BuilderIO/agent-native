@@ -120,8 +120,8 @@ export function useEditorContentAndComponents({
   editorActiveScreenAndGeometry,
   editorCanvasAndScreens,
   editorLiveEditsAndPresence,
-  outOfDateFileId,
-  setOutOfDateFileId,
+  outOfDateFileIds,
+  setFileOutOfDate,
 }: {
   editorCore: EditorCore;
   editorHistory: EditorHistory;
@@ -130,8 +130,8 @@ export function useEditorContentAndComponents({
   editorActiveScreenAndGeometry: EditorActiveScreenAndGeometry;
   editorCanvasAndScreens: EditorCanvasAndScreens;
   editorLiveEditsAndPresence: EditorLiveEditsAndPresence;
-  outOfDateFileId: string | null;
-  setOutOfDateFileId: Dispatch<SetStateAction<string | null>>;
+  outOfDateFileIds: ReadonlySet<string>;
+  setFileOutOfDate: (fileId: string, outOfDate: boolean) => void;
 }) {
   const {
     t,
@@ -831,20 +831,17 @@ export function useEditorContentAndComponents({
     ],
   );
 
-  const reloadOutOfDate = async () => {
-    if (!outOfDateFileId) return;
+  const reloadOutOfDate = async (fileId: string) => {
     let merged: Awaited<ReturnType<typeof reloadOutOfDateFrame>>;
     try {
       merged = await reloadOutOfDateFrame({
-        fileId: outOfDateFileId,
-        activeFileId,
-        ydoc,
+        fileId,
         readLiveFileContent,
         pendingLocalFileContentsRef,
         cancelQueuedFileContentSave,
         queueFileContentSave,
         applyFileContentUpdate,
-        setOutOfDateFileId,
+        setFileOutOfDate,
       });
     } catch (error) {
       toast.add({
@@ -875,7 +872,7 @@ export function useEditorContentAndComponents({
   const reloadOutOfDateRef = useRef(reloadOutOfDate);
   reloadOutOfDateRef.current = reloadOutOfDate;
   const reloadOutOfDateScreen = useCallback(
-    () => void reloadOutOfDateRef.current(),
+    (fileId: string) => void reloadOutOfDateRef.current(fileId),
     [],
   );
 
@@ -1347,7 +1344,7 @@ export function useEditorContentAndComponents({
 
   return {
     reloadOutOfDateScreen,
-    outOfDateFileId,
+    outOfDateFileIds,
     requestLocalhostWriteRef,
     uiHidden,
     setUiHidden,

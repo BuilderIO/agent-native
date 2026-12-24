@@ -40,7 +40,7 @@ export interface AdoptDbFileContentArgs {
   setCollabContent: Dispatch<SetStateAction<string | null>>;
   setCollabContentFileId: Dispatch<SetStateAction<string | null>>;
   setContentRenderRevision: Dispatch<SetStateAction<number>>;
-  setOutOfDateFileId: Dispatch<SetStateAction<string | null>>;
+  setFileOutOfDate: (fileId: string, outOfDate: boolean) => void;
   staleAgentCollabRecoveryTimerRef: RefObject<number | null>;
 }
 
@@ -65,7 +65,7 @@ export function runAdoptDbFileContent({
   setCollabContent,
   setCollabContentFileId,
   setContentRenderRevision,
-  setOutOfDateFileId,
+  setFileOutOfDate,
   staleAgentCollabRecoveryTimerRef,
 }: AdoptDbFileContentArgs) {
   if (!activeFile || !isSynced) return;
@@ -82,10 +82,7 @@ export function runAdoptDbFileContent({
     );
   const dbUpdatedAt = activeFile.updatedAt ?? null;
   // Drawing the stored source leaves no newer version held back.
-  const clearOutOfDate = () =>
-    setOutOfDateFileId((current) =>
-      current === activeFile.id ? null : current,
-    );
+  const clearOutOfDate = () => setFileOutOfDate(activeFile.id, false);
   const activeScopedCollabContent =
     collabContentFileId === activeFile.id ? collabContent : null;
   if (

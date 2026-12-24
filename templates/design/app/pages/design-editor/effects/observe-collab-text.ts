@@ -52,7 +52,7 @@ export interface ObserveCollabTextArgs {
   ) => PreviewContentReplaceResult;
   setCollabContent: Dispatch<SetStateAction<string | null>>;
   setCollabContentFileId: Dispatch<SetStateAction<string | null>>;
-  setOutOfDateFileId: Dispatch<SetStateAction<string | null>>;
+  setFileOutOfDate: (fileId: string, outOfDate: boolean) => void;
   setContentRenderRevision: Dispatch<SetStateAction<number>>;
   setHoveredElement: Dispatch<SetStateAction<ElementInfo | null>>;
   setSelectedElement: Dispatch<SetStateAction<ElementInfo | null>>;
@@ -77,7 +77,7 @@ export function runObserveCollabText({
   replacePreviewContent,
   setCollabContent,
   setCollabContentFileId,
-  setOutOfDateFileId,
+  setFileOutOfDate,
   setContentRenderRevision,
   setHoveredElement,
   setSelectedElement,
@@ -106,7 +106,7 @@ export function runObserveCollabText({
       setCollabContent(pendingLocalContent);
       setCollabContentFileId(fileId);
       // The agent write is newer than the frame on screen, which keeps the local edit.
-      setOutOfDateFileId(fileId);
+      setFileOutOfDate(fileId, true);
       lastLocalContentRef.current = pendingLocalContent;
       latestActiveContentRef.current = pendingLocalContent;
       if (
@@ -140,7 +140,7 @@ export function runObserveCollabText({
     setCollabContent(next);
     setCollabContentFileId(fileId);
     if (!isLocalEdit) {
-      setOutOfDateFileId((current) => (current === fileId ? null : current));
+      setFileOutOfDate(fileId, false);
     }
     latestActiveContentRef.current = next;
     if (isLocalEdit) {
@@ -192,8 +192,6 @@ export function runObserveCollabText({
 
 export interface ReloadOutOfDateFrameArgs {
   fileId: string;
-  activeFileId: string | null;
-  ydoc: Y.Doc | null;
   readLiveFileContent: (fileId: string) => Promise<string>;
   pendingLocalFileContentsRef: RefObject<Map<string, PendingLocalFileContent>>;
   cancelQueuedFileContentSave: (
@@ -214,26 +212,21 @@ export interface ReloadOutOfDateFrameArgs {
       immediateSave: boolean;
     },
   ) => { status: string };
-  setOutOfDateFileId: Dispatch<SetStateAction<string | null>>;
+  setFileOutOfDate: (fileId: string, outOfDate: boolean) => void;
 }
 
 // Returns null when the save path refused the frame; it reports why itself.
 export async function reloadOutOfDateFrame({
   fileId,
-  activeFileId,
-  ydoc,
   readLiveFileContent,
   pendingLocalFileContentsRef,
   cancelQueuedFileContentSave,
   queueFileContentSave,
   applyFileContentUpdate,
-  setOutOfDateFileId,
+  setFileOutOfDate,
 }: ReloadOutOfDateFrameArgs): Promise<OutOfDateMerge | null> {
-  // The collab doc only holds the active file.
-  const newer =
-    fileId === activeFileId && ydoc
-      ? ydoc.getText("content").toJSON()
-      : await readLiveFileContent(fileId);
+  // A disconnected collab doc still reports synced, so only the server is current.
+  const newer = await readLiveFileContent(fileId);
   const pending = pendingLocalFileContentsRef.current.get(fileId);
   if (!pending || pending.baseContent === undefined) {
     return { blocked: "newer-change" };
@@ -262,6 +255,6 @@ export async function reloadOutOfDateFrame({
     pendingLocalFileContentsRef.current.set(fileId, pending);
     return null;
   }
-  setOutOfDateFileId((current) => (current === fileId ? null : current));
+  setFileOutOfDate(fileId, false);
   return merged;
 }

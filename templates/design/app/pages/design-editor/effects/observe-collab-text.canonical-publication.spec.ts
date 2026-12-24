@@ -124,7 +124,7 @@ describe("runObserveCollabText canonical publication", () => {
         setRef(collabContentRef, next),
       setCollabContentFileId: (next: SetStateAction<string | null>) =>
         setRef(collabContentFileIdRef, next),
-      setOutOfDateFileId: vi.fn(),
+      setFileOutOfDate: vi.fn(),
       setContentRenderRevision: (next: SetStateAction<number>) =>
         setRef(renderRevisionRef, next),
       setHoveredElement: vi.fn(),
@@ -267,7 +267,7 @@ describe("runObserveCollabText canonical publication", () => {
       replacePreviewContent,
       setCollabContent: (next) => setRef(collabContentRef, next),
       setCollabContentFileId: (next) => setRef(collabContentFileIdRef, next),
-      setOutOfDateFileId: vi.fn(),
+      setFileOutOfDate: vi.fn(),
       setContentRenderRevision: (next) => setRef(renderRevisionRef, next),
       setHoveredElement: vi.fn(),
       setSelectedElement: vi.fn(),
