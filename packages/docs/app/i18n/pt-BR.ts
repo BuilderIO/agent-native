@@ -380,6 +380,17 @@ const ptBR = {
         alt: "Uma tela de pedido de café ao lado de uma versão mais longa com acentos cujo título e texto do botão não cabem mais.",
         link: "Como equipes de design verificam layouts em vários idiomas",
       },
+      "zed-test-screenshot": {
+        requires:
+          "Somente para Mac com chip da Apple. Requer as Command Line Tools da Apple, Rust, CMake, Node.js 22.18 ou mais recente e 16 GB livres. A primeira instalação pode levar 20 minutos. Os logins e as chaves de IA são salvos sem criptografia. Feito a partir do código-fonte do Zed. Sem vínculo com o Zed.",
+        task: "Ver o que um teste de captura encontrou",
+        workflow:
+          "Em um projeto com Playwright e capturas de referência salvas, clique no triângulo ao lado de um teste. Se a página mudou, a imagem aparece abaixo da linha que falhou. Arraste sobre ela para comparar ou mostre só os pixels alterados. Corrija a página e rode o teste de novo para a imagem sumir.",
+        beforeAlt:
+          "Um arquivo de teste no Zed com a imagem de uma loja de luminárias abaixo da linha que falhou. O botão Buy now aparece no lado esperado e falta no lado obtido.",
+        alt: "O mesmo teste só com os pixels alterados. A forma do botão Buy now que falta se destaca em vermelho.",
+        clipNote: "O vídeo está acelerado.",
+      },
       "ghostty-tag-agent": {
         requires:
           "Somente para Mac com chip da Apple. Requer Xcode 26 com a toolchain do Metal, Zig 0.17.0, gettext, Node.js 22.18 ou mais recente, 3 GB livres e Claude Code ou Codex com login feito.",
@@ -673,6 +684,7 @@ const ptBR = {
       "cadcraft-group-circles": "Agrupar círculos",
       "filmcraft-copy-chapters": "Copiar capítulos",
       "filmcraft-zoom-clicks": "Zoom nos cliques",
+      "zed-test-screenshot": "Captura abaixo do teste",
       "ghostty-tag-agent": "Mencione seu agente",
       "soundcraft-select-alternates": "Selecionar notas alternadas",
       "soundcraft-strum-chords": "Dedilhar acordes",
@@ -796,6 +808,8 @@ const ptBR = {
         "Visualize os marcadores da linha do tempo como capítulos do YouTube e copie os tempos.",
       "filmcraft-zoom-clicks":
         "Transforme cliques gravados em quadros-chave de zoom editáveis em um clipe de vídeo.",
+      "zed-test-screenshot":
+        "Veja a captura que falhou logo abaixo do teste do Playwright e arraste para comparar.",
       "ghostty-tag-agent":
         "Pergunte ao @claude ou ao @codex sobre um erro no terminal e peça mudanças no comando sugerido.",
       "soundcraft-select-alternates":
