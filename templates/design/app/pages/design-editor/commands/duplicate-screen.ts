@@ -11,13 +11,11 @@ import {
   getDuplicateScreenGeometry,
   getFirstFreeDuplicateGeometry,
 } from "@shared/duplicate-screen-geometry";
-import { appFrameScope } from "@shared/interact-location";
 import { annotateScreenHtmlForPersist } from "@shared/screen-annotation";
 import {
   screenFrameTypeForCopy,
   STORED_SCREEN_FRAME_TYPES,
 } from "@shared/screen-frame-type";
-import { normalizeDesignSourceType } from "@shared/source-mode";
 import type { QueryClient } from "@tanstack/react-query";
 import type { RefObject } from "react";
 
@@ -638,15 +636,8 @@ export function runDuplicateScreen(
   const sourceType = sourceMetadata.sourceType;
   const carriesRuntimeMetadata =
     sourceType === "localhost" || sourceType === "fusion";
-  // A copy of the live frame must not keep its Fusion type, or the copy is locked too.
-  const copyOfLiveFrame =
-    normalizeDesignSourceType(sourceType) === "fusion" &&
-    appFrameScope(sourceMetadata) === null;
   const metadataToCopy = carriesRuntimeMetadata
-    ? {
-        ...sourceMetadata,
-        ...(copyOfLiveFrame ? { sourceType: "inline" } : {}),
-      }
+    ? sourceMetadata
     : Object.fromEntries(
         [
           "sourceType",
