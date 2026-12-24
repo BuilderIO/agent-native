@@ -632,7 +632,7 @@ export const gradeReasons: Partial<
   "alternatives/dbdiagram-io": {
     "dbdiagram.io": {
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
       "User feedback": {
@@ -653,7 +653,7 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1623,11 +1623,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/omnigraffle": {
     Excalidraw: {
-      Compatibility: {
-        sentence:
-          "OmniGraffle Pro exports SVG, but we haven’t confirmed a way for Excalidraw to edit individual shapes from it.",
-        status: "Can't test yet",
-      },
       Development: {
         sentence:
           "The dated releases we found cover Excalidraw’s drawing library and paid service, leaving no dated record for the free web app.",
@@ -3032,7 +3027,7 @@ export const gradeReasons: Partial<
   "reviews/drawdb": {
     "dbdiagram.io": {
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
       "User feedback": {
@@ -3053,7 +3048,7 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
       "User feedback": {

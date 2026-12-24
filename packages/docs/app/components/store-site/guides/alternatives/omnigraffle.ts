@@ -125,7 +125,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**There’s no drawing scale.** Excalidraw has no rulers or measurement units for checking whether a floor plan will fit.",
-          "**Keep your OmniGraffle files.** We haven’t verified that you can edit their layers and shapes in Excalidraw.",
+          "**Keep your OmniGraffle files.** Excalidraw can’t open them. When we dropped in an SVG saved from OmniGraffle, it arrived as one flat picture, so its shapes couldn’t be edited.",
           "**Free Excalidraw keeps one drawing in the browser.** Use a frame for each topic or save separate files. Clearing browser data can erase the current drawing.",
         ],
         quotes: [
