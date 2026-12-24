@@ -72,7 +72,7 @@ export const notecraft: AppGuide = {
       kind: "images",
       id: "typing-anywhere-in-notecraft",
       heading: "Can I type anywhere on a NoteCraft page?",
-      body: "Yes. **Click an empty spot in NoteCraft and start typing.** Each piece of text sits in its own box, which you can move, and pictures go wherever you like.",
+      body: "Yes. **Click an empty spot in NoteCraft and start typing.** Each piece of text sits in its own box, which you can move, and pictures go wherever you like.\n\nNoteCraft felt buggy in our tests. In its web edition, version 0.0.34, pasting text stopped the app, and so did clicking File. Anything typed after pasting was lost.",
       images: [
         {
           label: "NoteCraft, a new note in an empty spot",
