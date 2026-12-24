@@ -1581,7 +1581,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We stopped timing these apps before we had results we could compare.",
+          "We haven’t timed Notion, AppFlowy or AFFiNE, because we haven’t yet shown that Notion can finish three test jobs without waiting for its servers.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1598,7 +1598,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We stopped timing these apps before we had results we could compare.",
+          "We haven’t timed Notion, AppFlowy or AFFiNE, because we haven’t yet shown that Notion can finish three test jobs without waiting for its servers.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1615,7 +1615,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We stopped timing these apps before we had results we could compare.",
+          "We haven’t timed Notion, AppFlowy or AFFiNE, because we haven’t yet shown that Notion can finish three test jobs without waiting for its servers.",
         status: "Not tested",
       },
     },
@@ -2598,7 +2598,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We stopped timing these apps before we had results we could compare.",
+          "We haven’t timed Notion or AppFlowy, because we haven’t yet shown that Notion can finish three test jobs without waiting for its servers.",
         status: "Not tested",
       },
       "User feedback": {
@@ -2615,7 +2615,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We stopped timing these apps before we had results we could compare.",
+          "We haven’t timed Notion or AppFlowy, because we haven’t yet shown that Notion can finish three test jobs without waiting for its servers.",
         status: "Not tested",
       },
     },
