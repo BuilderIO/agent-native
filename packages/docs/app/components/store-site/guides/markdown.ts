@@ -60,7 +60,13 @@ export const creditText = (src: string) => {
 
 export function galleryMarkdown(
   pictures: (
-    | { src: string; alt: string; caption?: string; credit?: Credit }
+    | {
+        src: string;
+        alt: string;
+        caption?: string;
+        credit?: Credit;
+        clip?: StudyClip;
+      }
     | undefined
   )[],
 ) {
@@ -68,7 +74,11 @@ export function galleryMarkdown(
   const entries = new Map<string, string>();
   for (const picture of pictures) {
     if (!picture) continue;
-    const { src, alt, caption, credit } = picture;
+    const { src, alt, caption, credit, clip } = picture;
+    if (clip) {
+      entries.set(src, clipMarkdown(clip));
+      continue;
+    }
     const maker = pictureCredit(src);
     if (!maker) continue;
     let line = link(caption || alt, src);

@@ -1,3 +1,4 @@
+import { clipSlide } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -113,18 +114,15 @@ export const figmaAlternatives: AlternativesGuide = {
       intro:
         "FigCraft is a free design app that covers **drawing, prototypes and developer handoff offline**, with no account.",
       slides: [
-        {
-          src: img + "mountain-weather-figcraft.webp",
-          width: 2880,
-          height: 1800,
-          alt: "FigCraft with a poster, a programme cover and a ticket on the canvas, all showing Hokusai's print of Mount Fuji. The poster is selected, with layers on the left and its size and colors on the right.",
+        clipSlide({
+          src: img + "figcraft-sun-clip.mp4?v=9d686d32b8",
+          poster: img + "figcraft-sun-clip.webp?v=f5d0ac152c",
+          width: 1280,
+          height: 800,
+          alt: "FigCraft with a flat poster called First light, a yellow sun behind purple hills. The pointer drags the sun up into the sky and then back down behind the hills.",
           caption:
-            "FigCraft in the browser with a poster selected. This is our own build with nine mods in it and Classic tools switched off, not an untouched download.",
-          credit: {
-            text: "Designs made by us for an invented museum. Art: Katsushika Hokusai, Rain Below the Mountain, early 1830s, The Cleveland Museum of Art, Bequest of James Parmelee, 1940.1002, CC0.",
-            license: "https://creativecommons.org/publicdomain/zero/1.0/",
-          },
-        },
+            "Drag the sun up from behind the hills in FigCraft. This is our own build with mods in it, not an untouched download.",
+        }),
       ],
       review: {
         intro:

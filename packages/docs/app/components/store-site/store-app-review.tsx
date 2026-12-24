@@ -1,6 +1,7 @@
 import { IconChevronDown } from "@tabler/icons-react";
 import { Fragment, useState, type ReactNode } from "react";
 
+import { clipSlide } from "./guides/clips";
 import type { AppReviewText, ReviewQuote, Verdict } from "./guides/types";
 import { Highlights } from "./store-highlights";
 import { InterfaceGallery } from "./store-interface-gallery";
@@ -265,9 +266,7 @@ export function AppReview({
   };
   const quoted = quotes.quotes.length > 0;
   const { clip } = text;
-  const gallery = clip
-    ? [{ ...clip, src: clip.poster, clip }, ...slides]
-    : slides;
+  const gallery = clip ? [clipSlide(clip), ...slides] : slides;
   return (
     <div className="mt-6 flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,540px)_minmax(0,1fr)] lg:grid-rows-[auto_auto_1fr] lg:items-start lg:gap-x-11">
       {gallery.length > 0 && (

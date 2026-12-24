@@ -1,3 +1,4 @@
+import { clipSlide } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -92,14 +93,16 @@ export const indesignAlternatives: AlternativesGuide = {
       intro:
         "A free page layout app for Mac, Windows, Linux and the browser that follows InDesign closely.",
       slides: [
-        {
-          src: "/store-preview/guides/designcraft/coastal-light.png",
-          width: 1440,
-          height: 900,
-          alt: "A lighthouse photo on the left page of Coastal light and two columns of text on the right, with one text frame selected in DesignCraft",
+        clipSlide({
+          src: "/store-preview/guides/indesign/designcraft-sun-clip.mp4?v=b4ad0f01fe",
+          poster:
+            "/store-preview/guides/indesign/designcraft-sun-clip.webp?v=8acbd43e7b",
+          width: 1280,
+          height: 800,
+          alt: "DesignCraft with a magazine spread called First light, a Japanese print of Mount Fuji. The pointer drags a red sun up from behind the mountain and back down.",
           caption:
-            "Our sample spread in DesignCraft 0.22.0 on the web. The type settings for the column under “The tower” appear on the right.",
-        },
+            "Drag the sun up from behind the mountain in DesignCraft 0.22.0 on the web.",
+        }),
       ],
       review: {
         intro:
