@@ -229,6 +229,16 @@ const siteClips: Record<string, ModClip> = {
       alt: "LightCraft showing the Matterhorn side by side in black and white and in color. Blink Compare alternates the two at full size in the same spot, then returns to side by side.",
     },
   },
+  "pdfcraft-find-blanks": {
+    src: "/store-preview/mods/pdfcraft-find-blanks.mp4?v=5dc700228f",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/pdfcraft-find-blanks-result.webp?v=ca49042ed8",
+      alt: "A PDF of landscape pictures in PdfCraft. Find blank pages in the Edit menu selects two blank pages, and page 3 gets a blue frame in the thumbnails. Then the first page is selected again.",
+    },
+  },
 };
 
 export function modVideo(mod: Mod): ModClip | undefined {
