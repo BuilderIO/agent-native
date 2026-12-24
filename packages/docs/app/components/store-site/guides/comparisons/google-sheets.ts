@@ -70,7 +70,7 @@ export const googleSheets: GuideData = {
         id: "conditional-formatting",
         name: "Color cells by their value",
         values: ["verified", "verified", "unknown"],
-        note: "Google Sheets and GridCraft change cell colors when values cross a threshold you set. In Univer Sheets we added data bars from the Data menu.",
+        note: "Google Sheets and GridCraft change cell colors when values cross a threshold you set. In Univer Sheets we showed data bars, but we haven’t confirmed the threshold response.",
         sources: [
           "https://workforce.libretexts.org/Bookshelves/Information_Technology/Computer_Applications/Workplace_Software_and_Skills_(OpenStax)/09%3A_Working_with_Spreadsheets/9.08%3A_Formatting_and_Templates_in_Google_Sheets",
           "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/target-app-parity.md#L309-L312",
