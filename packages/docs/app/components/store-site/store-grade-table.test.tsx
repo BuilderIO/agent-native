@@ -8,6 +8,7 @@ import { methodologyMarkdown } from "./benchmark-methodology";
 import { reviews } from "./guides";
 import { comparedFiles, standardFor } from "./guides/formats";
 import { alternatives } from "./store-alternatives-data";
+import { prices } from "./store-comparison-sources";
 import { EvenIcon } from "./store-even-icon";
 import { fileGrade, guideScore } from "./store-file-results";
 import { display, letterGrade } from "./store-grade";
@@ -100,7 +101,7 @@ const cells = (view: ReturnType<typeof render>, name: string) => {
     .map((cell) => cell.textContent);
 };
 
-it("wraps a price between words only", () => {
+it("wraps a price between words and after hyphens, but never inside an amount", () => {
   const view = render(
     <GradeTable
       products={["Adobe Illustrator", "DataGrip"].map((name) =>
@@ -112,13 +113,17 @@ it("wraps a price between words only", () => {
     const line = view.getByRole("rowheader", { name }).closest("tr");
     const price = line?.querySelector('a[href="#prices"]');
     const parts = [...(price?.querySelectorAll(".whitespace-nowrap") ?? [])];
-    expect(price?.textContent).toBe(
-      parts.map((part) => part.textContent).join(" "),
-    );
+    expect(price?.textContent).toBe(prices[name]?.label);
     return parts.map((part) => part.textContent);
   };
   expect(words("Adobe Illustrator")).toEqual(["$22.99/mo"]);
-  expect(words("DataGrip")).toEqual(["Free", "for", "non-commercial", "use"]);
+  expect(words("DataGrip")).toEqual([
+    "Free",
+    "for",
+    "non-",
+    "commercial",
+    "use",
+  ]);
 });
 
 it("gives a letter only to a product graded in every category that counts", () => {

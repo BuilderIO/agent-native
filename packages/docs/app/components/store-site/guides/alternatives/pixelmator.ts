@@ -219,14 +219,6 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       bad: "**Its makers call it early alpha, so save often and keep copies.** In the Mac app, one click left much of the background around an owl. There's also no AI enlarging. If you never learned Photoshop, all those panels can feel like more than you asked for.",
       slides: [
         {
-          src: "/store-preview/guides/photocraft/photocraft-color-off.webp",
-          alt: "The Bug Nebula in turquoise in PhotoCraft, with adjustment settings and a long list of layers on the right",
-          caption:
-            "A layered photo of the Bug Nebula in PhotoCraft’s Mac app. The settings for the selected layer sit above the list.",
-          width: 2000,
-          height: 1250,
-        },
-        {
           src: "/store-preview/guides/photocraft/photocraft-cutout-box.webp",
           alt: "The owl in PhotoCraft after drawing a box around it, with background left behind the head and between the ears",
           caption:
@@ -248,6 +240,16 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           "**Cutouts need cleanup.** In PhotoCraft’s Mac app, one click left much of the background around an owl. Drawing a box around the owl still left some behind its head and between its ear tufts.",
           "**It can feel crowded.** If you never learned Photoshop, all those panels are a lot to take in.",
         ],
+        clip: {
+          src: "/store-preview/guides/photocraft/photocraft-black-white-clip.mp4?v=b680f686d4",
+          poster:
+            "/store-preview/guides/photocraft/photocraft-black-white-clip.webp?v=ae3e0dea08",
+          width: 1280,
+          height: 800,
+          alt: "Snapdragon flowers in PhotoCraft turn black and white with a Black & White adjustment layer, then return to color.",
+          caption:
+            "In PhotoCraft’s web edition, a Black & White adjustment layer takes the color out of the photo. Remove the layer, and the color comes back.",
+        },
         quotes: [
           {
             kind: "good",

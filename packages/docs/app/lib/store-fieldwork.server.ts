@@ -1078,7 +1078,7 @@ const reports: Partial<Record<string, Report>> = {
       timing: { kind: "diagnostic", apps: ["Zen"] },
       metric: "Restoring a pinned tab in Zen",
       summary:
-        "The pinned tab returned on **all three restarts**. We stopped the timer when the pin appeared in the sidebar and checked the page afterward. We pinned the tab by hand, so this leaves importing Arc Spaces untested.",
+        "The pinned tab returned on **all three restarts**. We stopped the timer when the pin appeared in the sidebar and checked the page afterward. A script pinned the tab, so this leaves importing Arc Spaces untested.",
       method:
         "December 19, 2026 · Apple M4 Max · macOS 27.2 · Zen 1.27.1b. Three fresh profiles, each restarted once. Timed from relaunch setup until Zen’s sidebar reported a pinned Field guide tab with nonzero height, including automation startup and polling. We checked the local page after timing. Local load and caches were uncontrolled.",
       source: "zen/README.md",
