@@ -1,3 +1,4 @@
+import { clipSlide, excalidrawPlan } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -114,7 +115,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
     excalidraw: {
       intro:
         "Excalidraw is a free browser whiteboard for drawing with colleagues on other computers. It gets a D overall because we found no way to open OmniGraffle files in it.",
-      slides: [],
+      slides: [clipSlide(excalidrawPlan)],
       review: {
         intro:
           "Excalidraw opens with one short row of tools across the top. **Most of the window belongs to the drawing.** Select a box and the choices for its lines, fill and lettering appear beside it.",

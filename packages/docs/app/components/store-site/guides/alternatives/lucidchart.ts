@@ -1,3 +1,4 @@
+import { clipSlide, excalidrawPlan } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -88,7 +89,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
     excalidraw: {
       intro:
         "Excalidraw is a free browser whiteboard for sketching a process together.",
-      slides: [],
+      slides: [clipSlide(excalidrawPlan)],
       review: {
         intro:
           "Excalidraw opens to a blank canvas with a short row of tools. **You decide where every step goes.** Select a box to change its color, lines or font.",

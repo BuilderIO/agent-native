@@ -1,8 +1,10 @@
 import type { StoreClip } from "../../../../mods/desktop/store/videoPlayback";
 import {
   effectcraftIntro,
+  excalidrawPlan,
   hyperframesFilm,
   solidcraftPlate,
+  squooshColors,
   wordcraftReport,
 } from "./guides/clips";
 import type { AppGuide, GuideWindow } from "./guides/types";
@@ -38,13 +40,7 @@ const clips: Record<string, AppClip> = {
     alt: "drawDB with a made-up botanic garden database of eleven linked tables. The plants table is dragged up between two others, its lines follow, and then it goes back.",
   },
   effectcraft: effectcraftIntro,
-  excalidraw: {
-    src: "/store-preview/apps/excalidraw-clip.mp4?v=9d0694b9b6",
-    poster: "/store-preview/apps/excalidraw-clip.webp?v=cdcca68efa",
-    width: 1280,
-    height: 800,
-    alt: "A launch plan in Excalidraw. The Build box is dragged to the right and back, and its arrows stay attached.",
-  },
+  excalidraw: excalidrawPlan,
   figcraft: {
     src: "/store-preview/apps/figcraft-clip.mp4?v=f50ee5e1e0",
     poster: "/store-preview/apps/figcraft-clip.webp?v=7faade169a",
@@ -89,13 +85,7 @@ const clips: Record<string, AppClip> = {
     height: 744,
     alt: "SoundCraft audio editor with six waveform tracks playing; the playhead moves across the tracks and returns to the beginning. Cropped.",
   },
-  squoosh: {
-    src: "/store-preview/apps/squoosh-clip.mp4?v=5c92f30186",
-    poster: "/store-preview/apps/squoosh-clip.webp?v=51c7c9d930",
-    width: 1280,
-    height: 800,
-    alt: "A butterfly on green and pink leaves in Squoosh. The comparison line moves left to show the photo in eight colors, then right to show the original, and back to the middle.",
-  },
+  squoosh: squooshColors,
   vectorcraft: {
     src: "/store-preview/apps/vectorcraft-clip.mp4?v=8b81ab9565",
     poster: "/store-preview/apps/vectorcraft-clip.webp?v=89019d21a9",

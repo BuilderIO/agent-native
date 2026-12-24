@@ -98,6 +98,14 @@ export const auditionAlternatives: AlternativesGuide = {
           caption:
             "A podcast episode in Audacity 4. The green line on the theme is its volume, pulled down while the narrator speaks. Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
         },
+        {
+          src: "/store-preview/guides/audacity/sibilance-audacity.webp",
+          alt: "The Tame sibilance window in Audacity, set to start at 5,500 hertz",
+          caption:
+            "This is the Tame sibilance mod. It doesn’t come with Audacity.",
+          width: 1344,
+          height: 736,
+        },
       ],
       review: {
         intro:

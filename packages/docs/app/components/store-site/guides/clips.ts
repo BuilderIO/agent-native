@@ -9,6 +9,25 @@ export const clipSlide = (clip: StudyClip): GuideSlide => ({
   clip,
 });
 
+export const excalidrawPlan: StudyClip = {
+  src: "/store-preview/apps/excalidraw-clip.mp4?v=9d0694b9b6",
+  poster: "/store-preview/apps/excalidraw-clip.webp?v=cdcca68efa",
+  width: 1280,
+  height: 800,
+  alt: "A launch plan in Excalidraw. The Build box is dragged to the right and back, and its arrows stay attached.",
+  caption: "The launch plan is made up.",
+};
+
+export const squooshColors: StudyClip = {
+  src: "/store-preview/apps/squoosh-clip.mp4?v=5c92f30186",
+  poster: "/store-preview/apps/squoosh-clip.webp?v=51c7c9d930",
+  width: 1280,
+  height: 800,
+  alt: "A butterfly on green and pink leaves in Squoosh. The comparison line moves left to show the photo in eight colors, then right to show the original, and back to the middle.",
+  caption:
+    "The right side is cut to eight colors, so the difference is easy to see.",
+};
+
 export const wordcraftReport: StudyClip = {
   src: "/store-preview/guides/word/wordcraft-report-clip.mp4?v=988079ec08",
   poster: "/store-preview/guides/word/wordcraft-report-clip.webp?v=2d0ae3614f",
