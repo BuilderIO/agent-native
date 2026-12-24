@@ -642,12 +642,13 @@ export function ModHost({ mod }: { mod: Mod }) {
           </h2>
           <p className="m-0 max-w-prose text-base leading-relaxed">
             {summary}{" "}
-            {product && !notPlainlyOpenSource.has(host.id)
-              ? t("store.modDetail.alternativeInfo", {
-                  app: host.name,
-                  product,
-                })
-              : t("store.modDetail.appInfo", { app: host.name })}
+            {isReleased(host.id) &&
+              (product && !notPlainlyOpenSource.has(host.id)
+                ? t("store.modDetail.alternativeInfo", {
+                    app: host.name,
+                    product,
+                  })
+                : t("store.modDetail.appInfo", { app: host.name }))}
           </p>
         </div>
       </section>
