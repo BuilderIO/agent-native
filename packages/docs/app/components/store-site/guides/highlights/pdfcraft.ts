@@ -10,16 +10,4 @@ export const pdfcraftHighlights: ReviewQuote[] = [
     source: "Hacker News, 2026",
     url: "https://news.ycombinator.com/item?id=50065902",
   },
-  {
-    kind: "good",
-    text: "Pdfcraft replaced Acrobat, it can sign, it can stamp, it can do pretty much everything most people need already.",
-    source: "Lemmy, 2026",
-    url: "https://lemmy.world/comment/26723815",
-  },
-  {
-    kind: "good",
-    text: "PdfCraft which allows pdf form preparation. Its also lightning fast compared to the acrobat pro software.",
-    source: "Bluesky, 2026",
-    url: "https://bsky.app/profile/watcherdm.com/post/3mzqvckhe5c2p",
-  },
 ];

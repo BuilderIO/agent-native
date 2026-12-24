@@ -137,7 +137,7 @@ export const forms = table("forms", {
 });
 ```
 
-Cette définition décrit la table sans la créer. Ajoutez aussi une [migration](/docs/server-database#migrations). Une fois la migration exécutée et après une première connexion à l’application, arrêtez `pnpm dev` pour examiner la base de données locale.
+Cette définition décrit la table sans la créer. Ajoutez aussi une [migration](/docs/server-database#migrations). Une fois la migration exécutée et après une première connexion à l’application, examinez la base de données locale. Vous pouvez laisser `pnpm dev` en cours d’exécution.
 
 ```bash
 pnpm action db-schema
@@ -218,7 +218,7 @@ Une fonctionnalité qui se limite à une page reste invisible pour l’agent. N�
 
 Dans une application déployée, l’agent travaille avec les actions et les données. Il ne peut modifier le code source que si vous lui donnez expressément un espace de travail et des outils d’écriture de fichiers. Vous modifiez le code vous-même ou avec un agent de programmation.
 
-Les [extensions](/docs/extensions) permettent à un agent d’ajouter de petits blocs personnalisés sans toucher au code source. Elles restent désactivées tant que l’application ne les active pas.
+Si vous avez une copie du code de l’application, vous pouvez [enregistrer une modification sous forme de mod](/docs/mod-your-app). Vous pourrez ainsi l’annuler, la partager ou l’appliquer à une autre copie de l’application.
 
 ## PostgreSQL par défaut {#hosting-agnostic}
 

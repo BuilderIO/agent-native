@@ -4,6 +4,8 @@ We opened ten RAW files with the command-line tool inside [PhotoCraft 0.24.6](ht
 
 PhotoCraft's [file format notes](https://github.com/storytold/photocraft/blob/v0.24.6/docs/file-format-parity.md) for this version still list CR3 as unsupported. The app developed all six CR3 files we tried.
 
+This page covers the command-line tool. We also tried [one photo in the web edition](camera-raw-web.md).
+
 | Camera                  | Format | Image size  | SHA-256 of the file                                                |
 | ----------------------- | ------ | ----------- | ------------------------------------------------------------------ |
 | Canon EOS M50           | CR3    | 4000 × 4000 | `15384b775867ec4c42b11882837f1e368cedc0561832ffab271221e6bb80be4c` |

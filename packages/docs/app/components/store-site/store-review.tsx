@@ -4,7 +4,9 @@ import type { reviewReport } from "../../lib/store-review.server";
 import { Button } from "../website-redesign/ds/button";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { outsideApp, reviewOriginal, reviewSections } from "./guides";
-import { GuideStudies, InlineText } from "./guides/studies";
+import { needsCredit } from "./guides/picture-credits";
+import { ClipFigure, GuideStudies, InlineText } from "./guides/studies";
+import { appClip } from "./store-app-clips";
 import { GoodAndBad } from "./store-app-review";
 import { FeedbackMethod, UserFeedback } from "./store-community";
 import { feedbackFor } from "./store-community-data";
@@ -15,7 +17,7 @@ import { development } from "./store-development";
 import { Development } from "./store-development-chart";
 import { EditorLabel } from "./store-editor-label";
 import { EditorPerformance } from "./store-editor-performance";
-import { EditorWindows } from "./store-editor-windows";
+import { EditorWindows, heroGrid, heroText } from "./store-editor-windows";
 import { appIcon, EvenIcon } from "./store-even-icon";
 import { PsdFidelity } from "./store-file-fidelity";
 import { guideScore } from "./store-file-results";
@@ -37,7 +39,6 @@ import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
 import { evidenceUrl } from "./store-photo-report-data";
 import { reviewCopy as copy } from "./store-review-data";
-import { appValues, missingGrades } from "./store-scoring";
 
 const text =
   "m-0 max-w-[72ch] text-base leading-relaxed text-[var(--b-text-secondary)]";
@@ -50,6 +51,10 @@ const words = {
   alternatives: " alternatives side by side",
   verdict: "Would we switch?", // i18n-ignore: English review routes only.
 };
+
+// Reviews don't link to the app page, which credits every clip. These two show
+// their opening clip's credit further down, under a picture or another clip.
+const creditedBelow = new Set(["lightcraft", "vectorcraft"]);
 
 export function StoreReview({
   review,
@@ -121,6 +126,25 @@ export function StoreReview({
           ),
     },
   ];
+  // One picture has no name under it, so the other app's never stands alone.
+  const hero = editors.flatMap(({ name, icon, shot, slides }) => {
+    if (!windows[0] || !shot) return [];
+    // A licensed opening slide already shows the maker and license below.
+    const first = slides.at(0);
+    const galleryCreditHref =
+      first?.src === shot.src && first.credit?.license
+        ? first.credit.href
+        : undefined;
+    const loop = name === app.name ? appClip(app) : undefined;
+    const clip =
+      loop &&
+      !review.keepsWindow &&
+      (!needsCredit(loop.src) || creditedBelow.has(app.id))
+        ? loop
+        : undefined;
+    const alt = clip?.alt ?? shot.alt;
+    return [{ name, icon, shot, alt, galleryCreditHref, clip }];
+  });
   const galleries = editors.filter(({ slides }) => slides.length > 0);
   const { verdict } = review;
   const products = [
@@ -146,8 +170,8 @@ export function StoreReview({
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges" className="overflow-clip!">
         <GridInner className="flex flex-col gap-10 px-[var(--b-hero-px)] py-[var(--spacing-12)] md:gap-14">
-          <header className="grid items-center gap-8 md:grid-cols-2">
-            <div className="flex min-w-0 flex-col gap-5">
+          <header className={heroGrid(hero.length)}>
+            <div className={heroText(hero.length)}>
               <EvenIcon src={appIcon(app)} size={72} />
               <h1 className="m-0 text-balance text-[clamp(2.25rem,4.5vw,4.5rem)] font-medium leading-[1.06] tracking-[-0.04em]">
                 {app.name}
@@ -177,14 +201,9 @@ export function StoreReview({
                 )}
               </div>
             </div>
-            <EditorWindows
-              windows={editors.flatMap(({ name, icon, shot }) =>
-                shot ? [{ name, icon, shot, alt: shot.alt }] : [],
-              )}
-            />
+            {hero.length > 0 && <EditorWindows windows={hero} />}
           </header>
           <GradeTable
-            note={missingGrades(review.name, appValues(guideScore(score)))}
             products={products}
             panels={
               verdict &&
@@ -226,7 +245,12 @@ export function StoreReview({
               <Highlights text={review.body} />
             </p>
             {galleries.length > 0 && (
-              <div className="grid min-w-0 gap-6 md:grid-cols-2">
+              <div
+                className={
+                  "grid min-w-0 gap-6 " +
+                  (galleries.length > 1 ? "md:grid-cols-2" : "")
+                }
+              >
                 {galleries.map(({ name, slides }) => (
                   <div className="min-w-0" key={name}>
                     <h3 className="mt-0 mb-3 font-medium">
@@ -236,6 +260,12 @@ export function StoreReview({
                   </div>
                 ))}
               </div>
+            )}
+            {review.clip && <ClipFigure clip={review.clip} />}
+            {original.interfaceLink && (
+              <a className={link} href={original.interfaceLink.href}>
+                {original.interfaceLink.text}
+              </a>
             )}
             <p className={text}>
               <Highlights text={review.result} />

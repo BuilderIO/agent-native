@@ -49,6 +49,7 @@ export async function loader({ params, request }: LoaderFunctionArgs) {
           title: schema.recordings.title,
           description: schema.recordings.description,
           editsJson: schema.recordings.editsJson,
+          ownerEmail: schema.recordings.ownerEmail,
           thumbnailUrl: schema.recordings.thumbnailUrl,
           animatedThumbnailUrl: schema.recordings.animatedThumbnailUrl,
           visibility: schema.recordings.visibility,
@@ -302,7 +303,11 @@ export default function EmbedRoute() {
         <p className="text-sm">
           {dataQ.data?.data?.viewerCopy === "preparing"
             ? t("sharePage.preparingCopy")
-            : t("embedRoute.unavailable")}
+            : t(
+                dataQ.data?.data?.viewerCopy === "failed"
+                  ? "sharePage.failedCopy"
+                  : "embedRoute.unavailable",
+              )}
         </p>
       </div>
     );

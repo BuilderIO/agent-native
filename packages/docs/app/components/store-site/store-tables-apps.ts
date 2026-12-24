@@ -261,7 +261,7 @@ export const appsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Continue on your phone",
-        "The Store edition keeps your plan on this device.",
+        "The Agent-Native version keeps your plan on this device.",
         "Sign in to the same Todoist account on both devices",
       ],
     ],

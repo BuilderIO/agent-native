@@ -49,6 +49,7 @@ import {
   sendClipsTransactionalEmail,
   type ClipsTransactionalEmailInput,
 } from "../lib/transactional-email-templates.js";
+import { viewerCuts } from "../lib/viewer-cuts.js";
 
 const JOB_INTERVAL_MS = 60_000;
 const RECONCILIATION_BATCH_SIZE = 100;
@@ -73,6 +74,7 @@ type DirectShare = {
 };
 
 type RecordingState = {
+  editsJson: string;
   id: string;
   meetingId: string | null;
   meetingVisibility: string | null;
@@ -523,6 +525,7 @@ function defaultRepository(): TransactionalEmailRepository {
           organizationId: schema.recordings.organizationId,
           ownerEmail: schema.recordings.ownerEmail,
           title: schema.recordings.title,
+          editsJson: schema.recordings.editsJson,
           titleSource: schema.recordings.titleSource,
           sourceAppName: schema.recordings.sourceAppName,
           createdAt: schema.recordings.createdAt,
@@ -570,6 +573,7 @@ function defaultRepository(): TransactionalEmailRepository {
           organizationId: schema.recordings.organizationId,
           ownerEmail: schema.recordings.ownerEmail,
           title: schema.recordings.title,
+          editsJson: schema.recordings.editsJson,
           titleSource: schema.recordings.titleSource,
           sourceAppName: schema.recordings.sourceAppName,
           createdAt: schema.recordings.createdAt,
@@ -1060,6 +1064,9 @@ async function makeSendInput(
 
   if (job.type === "two-clips") {
     if (
+      recordings.some(
+        (r) => viewerCuts(r.editsJson, r.ownerEmail) !== "original",
+      ) ||
       (await repository.recipientOwnsRecording(recipient)) ||
       !(await repository.recipientHasShares(recipient, job.recordingIds))
     ) {

@@ -173,7 +173,7 @@ return { message: `Welcome, ${name}.` };
 
 **`Directory "my-app" already exists.`** दूसरा नाम चुनें या अगर फ़ोल्डर की ज़रूरत नहीं है तो उसे मिटा दें।
 
-**`PGlite database directory "./data/pglite" is already owned by process`.** एक समय में एक ही प्रोग्राम स्थानीय डेटाबेस खोल सकता है। उसी ऐप के लिए दूसरी बार `pnpm dev` चलाने पर पता तो दिखता है, लेकिन पेज काम नहीं करते। पहले टर्मिनल पर लौटें या वहाँ `Ctrl+C` से प्रक्रिया रोकें। डेटाबेस पढ़ने वाले कमांड, जैसे `pnpm action db-schema`, के लिए भी `pnpm dev` रोकना ज़रूरी है।
+**`PGlite database directory "./data/pglite" is already owned by process`.** एक समय में एक ही प्रोग्राम स्थानीय डेटाबेस खोल सकता है। उसी ऐप के लिए दूसरी बार `pnpm dev` चलाने पर पता तो दिखता है, लेकिन पेज काम नहीं करते। पहले टर्मिनल पर लौटें या वहाँ `Ctrl+C` से प्रक्रिया रोकें। `pnpm dev` चल रहा हो, तब भी `pnpm action db-schema` और `pnpm action db-query` काम करते हैं।
 
 **`Port 8080 was in use`.** कोई दूसरा प्रोग्राम उस पोर्ट का इस्तेमाल कर रहा है। टर्मिनल में दिखा पता इस्तेमाल करें।
 

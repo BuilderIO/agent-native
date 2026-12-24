@@ -16,10 +16,4 @@ export const memosHighlights: ReviewQuote[] = [
     source: "Hacker News, 2024",
     url: "https://news.ycombinator.com/item?id=40926553",
   },
-  {
-    kind: "good",
-    text: "It's straightforward, has a Docker image, and the API is comprehensible enough",
-    source: "Bluesky, 2025",
-    url: "https://bsky.app/profile/mark.mastodon.fixermark.com.ap.brid.gy/post/3li5bi4xapkx2",
-  },
 ];

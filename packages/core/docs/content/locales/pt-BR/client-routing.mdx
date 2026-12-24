@@ -63,7 +63,7 @@ No Chat, `rootAuth: true` pode servir o login em `/` antes de o React Router che
 | -------------------------- | ---------------------- | -------------------------------------------------------------------------------------- |
 | `_index.tsx`               | `/`                    | Rota de índice                                                                         |
 | `dashboard.tsx`            | `/dashboard`           | Página simples                                                                         |
-| `extensions.$id.tsx`       | `/extensions/:id`      | Aninha dentro do `<Outlet/>` de `extensions.tsx`. `$` é um parâmetro dinâmico          |
+| `reports.$id.tsx`          | `/reports/:id`         | Aninha dentro do `<Outlet/>` de `reports.tsx`. `$` é um parâmetro dinâmico             |
 | `dashboard_.$ticketId.tsx` | `/dashboard/:ticketId` | O `_` no final pula o aninhamento sob `dashboard.tsx`, então esta é sua própria página |
 | `_app.tsx`                 | (sem segmento de URL)  | Layout sem caminho. Prefixe com `_`                                                    |
 | `inbox/route.tsx`          | `/inbox`               | Formato de pasta. `route.tsx` é o índice                                               |

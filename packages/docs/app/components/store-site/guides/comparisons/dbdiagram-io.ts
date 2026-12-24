@@ -10,18 +10,18 @@ export const dbdiagramIo: GuideData = {
         id: "type-to-draw",
         name: "Type to draw",
         values: ["verified", "verified"],
-        note: "Both draw the diagram from DBML text as you type.",
+        note: "dbdiagram.io documents how to write tables in DBML. In drawDB, the diagram updates as you type the same text.",
         sources: [
           "https://docs.dbdiagram.io/basic-editing-experience",
           "https://github.com/drawdb-io/drawdb/blob/main/src/components/EditorSidePanel/DBMLEditor.jsx",
         ],
-        tested: [0, 1],
+        tested: [1],
       },
       {
         id: "mouse",
         name: "Build tables with the mouse",
         values: ["partial", "verified"],
-        note: "In dbdiagram.io you can drag to link two tables, but you add tables and columns in text. drawDB does all of it with buttons and menus.",
+        note: "In dbdiagram.io, you link tables with the mouse and add tables in text. In drawDB, you can click Add table.",
         sources: [
           "https://docs.dbdiagram.io/relationships",
           "https://www.drawdb.app/",
@@ -51,18 +51,17 @@ export const dbdiagramIo: GuideData = {
         id: "export-sql",
         name: "Export SQL",
         values: ["verified", "verified"],
-        note: "Both export SQL for free. dbdiagram.io needs you to sign in.",
+        note: "Both free plans include SQL export. drawDB’s PostgreSQL export code writes foreign keys for links between tables.",
         sources: [
           "https://dbdiagram.io/pricing",
-          "https://www.drawdb.app/pricing",
+          "https://github.com/drawdb-io/drawdb/blob/main/src/utils/exportSQL/postgres.js#L103-L139",
         ],
-        tested: [1],
       },
       {
         id: "export-image",
         name: "Export pictures and PDF",
         values: ["verified", "verified"],
-        note: "Both save PNG, SVG and PDF for free. dbdiagram.io needs you to sign in.",
+        note: "Both free plans include PNG, SVG and PDF export.",
         sources: [
           "https://dbdiagram.io/pricing",
           "https://github.com/drawdb-io/drawdb/blob/main/src/components/EditorHeader/ControlPanel.jsx",
@@ -72,18 +71,18 @@ export const dbdiagramIo: GuideData = {
         id: "no-account",
         name: "Export without an account",
         values: ["missing", "verified"],
-        note: "dbdiagram.io asks you to sign in before any export. drawDB doesn’t.",
+        note: "One dbdiagram.io user reports needing to sign in to export. We saved a PNG from drawDB without an account.",
         sources: [
           "https://news.ycombinator.com/item?id=43810270",
           "https://www.drawdb.app/pricing",
         ],
-        tested: [0, 1],
+        tested: [1],
       },
       {
         id: "export-mermaid",
         name: "Export to Mermaid",
         values: ["missing", "verified"],
-        note: "Mermaid text can go straight into a README. dbdiagram.io exports SQL, PDF, PNG and SVG.",
+        note: "drawDB’s export code includes Mermaid. dbdiagram.io lists SQL, PDF, PNG and SVG.",
         sources: [
           "https://dbdiagram.io/pricing",
           "https://github.com/drawdb-io/drawdb/blob/main/src/utils/exportAs/mermaid.js",
@@ -93,9 +92,9 @@ export const dbdiagramIo: GuideData = {
         id: "auto-arrange",
         name: "Arrange tables for you",
         values: ["verified", "verified"],
-        note: "dbdiagram.io offers four layouts and drawDB five. Both can arrange tables by group.",
+        note: "In drawDB, we used a layered layout to arrange linked tables. In dbdiagram.io, we tried the Left-right layout on a small diagram with four tables, without signing in. It rearranged them. We didn’t try it on a larger diagram.",
         sources: [
-          "https://community.dbdiagram.io/t/improvements-to-auto-arrange-feature/2551",
+          "",
           "https://github.com/drawdb-io/drawdb/blob/main/src/utils/autoArrange.js",
         ],
         tested: [0, 1],
@@ -103,7 +102,7 @@ export const dbdiagramIo: GuideData = {
       {
         id: "groups",
         name: "Table groups",
-        values: ["verified", "verified"],
+        values: ["partial", "verified"],
         note: "dbdiagram.io needs Personal Pro for groups. They’re free in drawDB, which calls them subject areas.",
         sources: [
           "https://docs.dbdiagram.io/table-groups",
@@ -113,7 +112,7 @@ export const dbdiagramIo: GuideData = {
       {
         id: "notes",
         name: "Sticky notes on the diagram",
-        values: ["verified", "verified"],
+        values: ["partial", "verified"],
         note: "dbdiagram.io needs Personal Pro for sticky notes. They’re free in drawDB.",
         sources: [
           "https://docs.dbdiagram.io/sticky-notes",
@@ -123,7 +122,7 @@ export const dbdiagramIo: GuideData = {
       {
         id: "colors",
         name: "Color your tables",
-        values: ["verified", "verified"],
+        values: ["partial", "verified"],
         note: "dbdiagram.io needs Personal Pro for table colors. They’re free in drawDB.",
         sources: [
           "https://docs.dbdiagram.io/table-header-color",
@@ -154,7 +153,7 @@ export const dbdiagramIo: GuideData = {
       {
         id: "migrations",
         name: "SQL for what changed",
-        values: ["missing", "verified"],
+        values: ["missing", "partial"],
         note: "drawDB writes the SQL that updates a database from one saved version to the next. It lists saved versions in a paid plan, Solo Pro. It’s an open request for dbdiagram.io’s text format.",
         sources: [
           "https://github.com/holistics/dbml/issues/61",
@@ -164,7 +163,7 @@ export const dbdiagramIo: GuideData = {
       {
         id: "live-editing",
         name: "Edit together live",
-        values: ["verified", "verified"],
+        values: ["partial", "partial"],
         note: "Both charge for it. dbdiagram.io includes a few free guests in Personal Pro. drawDB needs a Team Pro seat for each person.",
         sources: [
           "https://docs.dbdiagram.io/collaborations",
@@ -174,7 +173,7 @@ export const dbdiagramIo: GuideData = {
       {
         id: "history",
         name: "Version history",
-        values: ["verified", "verified"],
+        values: ["partial", "partial"],
         note: "Both list it in a paid plan: dbdiagram.io’s Personal Pro and drawDB’s Solo Pro.",
         sources: [
           "https://docs.dbdiagram.io/version-history",
@@ -184,7 +183,7 @@ export const dbdiagramIo: GuideData = {
       {
         id: "password",
         name: "Password-protected links",
-        values: ["verified", "missing"],
+        values: ["partial", "missing"],
         note: "dbdiagram.io needs Personal Pro. drawDB’s Team Pro sets who can open each diagram, but its plans don’t list passwords.",
         sources: [
           "https://docs.dbdiagram.io/password-private",
@@ -234,17 +233,14 @@ export const dbdiagramIo: GuideData = {
       {
         id: "self-host",
         name: "Run it on your own server",
-        values: ["missing", "verified"],
-        note: "People have asked for a self-hosted dbdiagram.io. drawDB runs with Docker, without its paid features.",
-        sources: [
-          "https://community.dbdiagram.io/t/feature-request-self-hosted-version/1506",
-          "https://www.drawdb.app/pricing",
-        ],
+        values: ["unknown", "verified"],
+        note: "You can run drawDB on your own server with Docker, without its paid features. We couldn’t verify whether dbdiagram.io offers that option.",
+        sources: ["", "https://www.drawdb.app/pricing"],
       },
       {
         id: "ai-chat",
         name: "Design by chatting with AI",
-        values: ["verified", "verified"],
+        values: ["partial", "partial"],
         note: "Both charge for it, in dbdiagram.io’s Personal Pro and drawDB’s Solo Pro.",
         sources: [
           "https://docs.dbdiagram.io/ai-assistant",
@@ -263,18 +259,13 @@ export const dbdiagramIo: GuideData = {
   feedback: [
     {
       name: "dbdiagram.io",
-      love: "**People find dbdiagram.io’s text easy to pick up**, and like keeping it with their code.",
-      miss: "**The complaints vary.** They include having to sign in to export, trouble bringing in SQL, and tables that move after you’ve arranged them.",
+      love: "**One person enjoyed learning DBML with dbdiagram.io**. Another liked how easy it was to keep DBML in version control.",
+      miss: "**Export and layout.** One user reported needing to sign in to export. Another said the layout sometimes changed unexpectedly.",
       quotes: [
         {
           text: "I enjoyed learning dbml with dbdiagram.io.",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=43827863",
-        },
-        {
-          text: "I use dbdiagram.io as a focused way to design DB schemas.",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/chiroptical.dev/post/3lsrghq5cis2q",
         },
         {
           text: "that one is kinda slow and sometimes messes up the organization just because it felt like it.",
@@ -290,18 +281,12 @@ export const dbdiagramIo: GuideData = {
     },
     {
       name: "drawDB",
-      love: "**One person chose drawDB after finding ten-table limits on free plans elsewhere.**",
-      miss: "**Importing can go wrong.** On drawDB’s GitHub page, people report SQL files that wouldn’t open, and one hit an error exporting to MySQL after bringing in DBML. Keeping one diagram open in two tabs can also erase newer work.",
+      miss: "**Importing can go wrong.** On drawDB’s GitHub page, people report SQL files that wouldn’t open. Keeping one diagram open in two tabs can also erase newer work.",
       quotes: [
         {
           text: "But I have been happy with what it offers so far.",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=44078255",
-        },
-        {
-          text: "this Project does it astoundingly well",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/tomellm.bsky.social/post/3lnvj3wjbxk2l",
         },
       ],
     },
@@ -309,38 +294,37 @@ export const dbdiagramIo: GuideData = {
   questions: [
     [
       "Can drawDB open my dbdiagram.io diagram?",
-      "**Yes. Save the text from dbdiagram.io as a file, then import the DBML into drawDB.** Use Auto arrange if the tables land in an awkward spot. You’ll need to add table groups and sticky notes again, and replace each many-to-many link with a table in between.",
+      "Sometimes. In our test, 4 of 12 files didn’t open in the drawDB edition Get installs, so keep your original DBML. In earlier examples in drawDB’s web editor, table colors and notes on tables and columns came through, but groups and sticky notes didn’t.",
       "How dbdiagram.io’s text works",
       "https://dbml.dbdiagram.io/docs/",
     ],
     [
       "Is it safe to share a private design from free drawDB?",
-      "**Send a file instead.** Free drawDB puts a copy online as soon as you open its Share window, and you may not be able to take it down. dbdiagram.io keeps new diagrams private until you publish a link.",
-      "Private diagrams in dbdiagram.io",
-      "https://docs.dbdiagram.io/password-private",
+      "**Send a file directly to the people who need it.** drawDB’s code shows that opening Share can put a copy online before you send the link. dbdiagram.io says new diagrams start out private.",
+      "How drawDB shares a diagram",
+      "https://github.com/drawdb-io/drawdb/blob/main/src/components/EditorHeader/Modal/Share.jsx",
     ],
     [
       "Where does free drawDB keep my work?",
-      "**In the browser you used.** Clearing that browser’s data can erase it. Export a DBML file before you switch computers or clean up, and keep each diagram in one tab.",
+      "**In the browser you used.** Clearing that browser’s data can erase it. Save a drawDB project file before you switch computers or clear the browser. Keep each diagram in one tab.",
       "The two-tab bug",
       "https://github.com/drawdb-io/drawdb/issues/1250",
     ],
     [
       "What does it cost to work on diagrams with a team?",
-      "**For a small group, dbdiagram.io can cost less.** One person on Personal Pro, at $14 a month, can edit with up to four people who don’t pay. drawDB charges $17 a month for each person. Both cost less if you pay yearly.",
+      "**For a small group, dbdiagram.io can cost less.** With annual billing, Personal Pro costs $8 a month and lets you invite up to four free editors to a diagram. drawDB’s Team Pro costs $14 a month per editor on an annual plan.",
       "Who can edit in dbdiagram.io",
       "https://docs.dbdiagram.io/collaborations",
     ],
     [
       "Who should stay with dbdiagram.io?",
-      "**Stay if colleagues open your diagrams, or if DBML files live in your project.** Its sharing, VS Code extension and documentation site all work from the same text. drawDB can sync with GitHub too, on Solo Pro. Switch to drawDB if you design alone, want SQL without signing up, or like to mix typing with clicking.",
+      "**Stay if colleagues open your diagrams, or if DBML files live in your project.** Its sharing, VS Code extension and documentation site all work from the same text. Switch to drawDB if you design alone, want SQL without signing up, or like to mix typing with clicking.",
       "Try drawDB without an account",
       "https://www.drawdb.app/editor",
     ],
   ],
   takeaway:
-    "**Switch to drawDB** if you design databases on your own, want SQL without signing up, or like to mix typing with clicking. It’s free, and your DBML comes with you.\n\n**Stay with dbdiagram.io** if you work on diagrams with a few colleagues, keep DBML files in VS Code, or publish documentation from the same text. For a small group, one paid account there can cost less than a drawDB seat for everyone.\n\nNot sure? Bring one real diagram into drawDB. You don’t need an account to find out.",
+    "**Switch to drawDB** if you design databases on your own, want SQL without signing up, or like to mix typing with clicking. It’s free. Keep your original DBML until you’ve checked your copy: 4 of the 12 files we tried didn’t open in the drawDB edition Get installs.\n\n**Stay with dbdiagram.io** if you work on diagrams with a few colleagues, keep DBML files in VS Code, or publish documentation from the same text. For a small group, one paid account there can cost less than a drawDB seat for everyone.\n\nNot sure? Bring one real diagram into drawDB. You don’t need an account to find out.",
   method:
-    "We opened the same airline database in both apps, in windows of the same size. It’s the Airlines demo by Postgres Professional, simplified to nine tables. Quotes link to the original posts. Prices come from each maker’s own page.",
-  recordedTimings: true,
+    "dbdiagram.io sets the standard for its own files, so we didn’t measure its A for compatibility.\n\nWe added tables to a made-up database in drawDB’s web editor without signing in. We also imported a PostgreSQL file and saved a diagram as a PNG. For dbdiagram.io’s features, we used its documentation, pricing page and user reports, and tried its automatic layout ourselves. We couldn’t verify whether dbdiagram.io can run on your own server, so we gave no point for that. Its Features grade is a C either way.\n\nWe used a script to turn the database designs from 12 of our apps into SQL. We imported each SQL file into dbdiagram.io and saved the DBML text from its editor, because its Export menu doesn’t offer DBML. We checked whether we could import the DBML into drawDB, rename a column, export the DBML and reopen it in both editors without losing anything else in the database structure. We report the count without a letter because these files came from our script.\n\ndrawDB’s Features grade went from a B to a C because we now give half a point for features its maker sells in paid plans. The free version didn’t change. We count dbdiagram.io’s paid features the same way.",
 };

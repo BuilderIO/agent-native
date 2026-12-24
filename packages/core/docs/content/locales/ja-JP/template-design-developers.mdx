@@ -461,31 +461,7 @@ Design は、複数画面の作業では概要表示を最初に使います。�
 自動フィットのグリッド列) によって幅に適応します。デバイスフレームやサイズを
 変更した画面は、その同じドキュメントを別の幅でプレビューします。
 
-## エディター拡張機能
-
-エディターには **調整** の後に **拡張機能** インスペクター タブがあります。
-これは Design 専用のプラグイン レーンのように動作します。ユーザーは
-**+ 拡張機能** をクリックしてエージェントに拡張機能の作成を依頼するか、
-Design 専用の action ではなく、フレームワークの `create-extension`、
-`add-extension-slot-target`、`install-extension` の各 action を使って
-`design.editor.inspector` スロットを宣言する拡張機能をインストールできます。
-
-Design の拡張機能は、標準の拡張機能サンドボックスを通じて、アートボードの
-横にインラインで表示されます。ホストは `window.slotContext` と
-`window.onSlotContext(...)` の更新として、現在の `designId`、アクティブな
-ファイル、画面一覧、選択中の画面 id、選択中の要素のメタデータ、表示モード、
-ズーム、アクティブなツール、調整の値を渡します。これにより、拡張機能は
-現在の選択に関する情報を表示したり、スタイルのコントロールを提供したり、
-開いているデザインの周辺にコンパクトなワークフローを構築したりできます。
-
-決定的な処理では、拡張機能は拡張機能ブリッジを通じてアプリの actions を
-呼び出せます。AI 主導の変更では、選択中の要素のセレクター/ソース id と
-要求された変更を添えて、拡張機能に `agentNative.chat.send(...)` を呼び出させて
-ください。エージェントはまず `view-screen` を呼び出し、要素のスタイル、
-クラス、テキスト、移動の変更には `apply-visual-edit` を、アートボードの配置
-変更には `canvasFrames` を伴う `update-design` / `generate-design` を使うべき
-です。サンドボックス、永続状態、ブリッジ API については
-[拡張機能](/docs/extensions#capabilities) を参照してください。
+エージェントはデザインを編集する際、まず `view-screen` で現在の選択範囲を確認します。`apply-visual-edit` は要素のテキスト、スタイル、クラス、位置を変更します。`update-design` は `canvasFrames` に対して `dataOperations` を実行して既存の画面を移動します。`generate-design` は `canvasFrames` を受け取って新しい画面を配置します。
 
 ## ルート リファレンス
 
@@ -528,7 +504,7 @@ Design の拡張機能は、標準の拡張機能サンドボックスを通じ�
 />
 
 `templates/design/app/routes/` 配下のその他のルート: `examples.tsx`、
-`extensions.tsx` とそのネストされたルート、`observability.tsx`、それに
+`observability.tsx`、それに
 `settings.tsx` と `team.tsx`。
 
 ## カスタマイズする
@@ -554,4 +530,3 @@ Design は完全な、複製可能なテンプレートです。実践的な拡�
 - [**マルチアプリ ワークスペースでの Design のクロスアプリ利用**](/docs/template-design-integrations) — これらの action が他のアプリや外部エージェントにどのように公開されるか
 - [**Actions**](/docs/actions-overview) — このテンプレートが構築されている action システム
 - [**共有**](/docs/sharing) — `design_shares` が使う共有権限モデル
-- [**拡張機能**](/docs/extensions) — エディターの拡張機能スロットの裏にあるサンドボックスとブリッジ API

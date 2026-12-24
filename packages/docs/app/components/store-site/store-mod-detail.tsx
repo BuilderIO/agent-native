@@ -9,11 +9,18 @@ import {
   type ModArtwork,
   type ModComparisonDetail,
 } from "./store-mod-details";
-import { modExample, type ModExample } from "./store-mod-examples";
+import {
+  exerciseSample,
+  modExample,
+  stepsSample,
+  type ModExample,
+} from "./store-mod-examples";
+import { type HostApp, hostApp, installCommand } from "./store-mod-hosts";
 import { useModCopy } from "./store-mods-copy";
 import { modIcon, modImage, modVideo, type Mod } from "./store-mods-data";
 import { StoreActions } from "./store-open";
 import { storeModPath } from "./store-pages";
+import { ClipCredit } from "./store-picture-credit";
 import { useStorePath } from "./store-site-flag";
 import { AppIcon, StoreScreenshot } from "./store-tiles";
 import { StoreVideo } from "./store-video";
@@ -28,24 +35,6 @@ export function ModCloseUp({
   src?: string;
 }) {
   const { focus } = detail;
-  if ("closeUps" in focus) {
-    return (
-      <span
-        className="block overflow-hidden rounded-xl ring-1 ring-[var(--b-border-subtle)]"
-        aria-hidden="true"
-      >
-        <img
-          src={before ? focus.closeUps.before : focus.closeUps.after}
-          width={focus.width}
-          height={focus.height}
-          className="block h-auto w-full"
-          loading="lazy"
-          decoding="async"
-          alt=""
-        />
-      </span>
-    );
-  }
   const [x, y] = before && focus.before ? focus.before : focus.after;
   return (
     <span
@@ -71,20 +60,37 @@ export function ModCloseUp({
   );
 }
 
+const hostStyle =
+  "mt-1 inline-flex items-center gap-1.5 text-sm text-[var(--b-text-secondary)]";
+
 export function StoreModDetail({ mod }: { mod: Mod }) {
   const t = useT();
   const path = useStorePath();
   const copy = useModCopy();
   const { locale } = useLocale();
   const example = modExample(mod.id, locale);
+  const sample = stepsSample(mod.id);
   const detail = modDetail(mod);
-  const app = apps.find((entry) => entry.id === mod.app);
+  const app = hostApp(mod.app);
   if (!detail || !app) return null;
 
   const name = copy.name(mod.id);
+  const listed = apps.some((entry) => entry.id === app.id);
+  const host = (
+    <>
+      <AppIcon app={app} size={18} />
+      {app.name}
+    </>
+  );
   const video = modVideo(mod);
 
+  const intro =
+    "id" in detail &&
+    (detail.intro
+      ? t(`store.modGuides.${detail.id}.intro`, { defaultValue: detail.intro })
+      : example?.intro);
   const secondary = "id" in detail ? detail.secondary : undefined;
+  const singleFrame = "id" in detail && !detail.before && !secondary;
   const frames =
     "id" in detail && secondary
       ? ([
@@ -106,7 +112,12 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
   const sibling = sister && apps.find((entry) => entry.id === sister.app);
   return (
     <article className="flex min-w-0 flex-col gap-6">
-      <header className="flex flex-wrap items-center justify-between gap-5">
+      <header
+        className={
+          "flex flex-wrap justify-between gap-5 " +
+          (installCommand(mod) ? "items-start" : "items-center")
+        }
+      >
         <div className="flex min-w-0 items-center gap-4">
           <img
             src={modIcon(mod)}
@@ -121,13 +132,16 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
             <h1 className="m-0 text-balance text-[length:var(--b-t-heading-3)] font-medium leading-tight tracking-[-0.035em]">
               {name}
             </h1>
-            <Link
-              className="mt-1 inline-flex items-center gap-1.5 text-sm text-[var(--b-text-secondary)] underline-offset-4 hover:underline"
-              to={path(`/apps/store/${app.id}`)}
-            >
-              <AppIcon app={app} size={18} />
-              {app.name}
-            </Link>
+            {listed ? (
+              <Link
+                className={hostStyle + " underline-offset-4 hover:underline"}
+                to={path(`/apps/store/${app.id}`)}
+              >
+                {host}
+              </Link>
+            ) : (
+              <span className={hostStyle}>{host}</span>
+            )}
           </div>
         </div>
         <div className="flex min-w-0 flex-col items-start gap-2 sm:ms-auto sm:items-end">
@@ -139,10 +153,10 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
           )}
         </div>
       </header>
-      {"id" in detail && example && (
-        <p className="m-0 max-w-3xl text-lg leading-relaxed">{example.intro}</p>
+      {intro && (
+        <p className="m-0 max-w-3xl text-lg leading-relaxed">{intro}</p>
       )}
-      {video && (
+      {video && !singleFrame && !video.alone && (
         <div className="mx-auto w-full max-w-4xl rounded-xl">
           <StoreVideo
             clip={video}
@@ -153,41 +167,71 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
       )}
       {"id" in detail ? (
         <>
-          <ModGallery
-            key={mod.id}
-            name={name}
-            compare={!!detail.before}
-            thumbnails={frames}
-          >
-            {(before) => {
-              const frame = before
-                ? (detail.before ?? secondary ?? detail)
-                : detail;
-              return (
-                <a
-                  href={frame.screenshot}
-                  className="block min-w-0 cursor-zoom-in rounded-xl"
-                >
-                  <StoreScreenshot
-                    hero
-                    src={frame.screenshot}
-                    width={frame.width}
-                    height={frame.height}
-                    alt={
-                      frames?.[before ? 1 : 0].alt ??
-                      t(
-                        `store.modGuides.${detail.id}.${before ? "beforeAlt" : "alt"}`,
-                        { defaultValue: frame.alt },
-                      )
-                    }
-                    className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)]"
-                  />
-                </a>
-              );
-            }}
-          </ModGallery>
+          {video?.alone && (
+            <div className="mx-auto w-full max-w-4xl rounded-xl">
+              <StoreVideo
+                hero
+                clip={video}
+                poster={video.alone.poster}
+                alt={locale === "en-US" ? video.alone.alt : name}
+              />
+              <ClipCredit src={video.src} className="mt-2" />
+            </div>
+          )}
+          {detail.id !== "svgedit-merge-shades" && !video?.alone && (
+            <ModGallery
+              key={mod.id}
+              name={name}
+              compare={!!detail.before}
+              thumbnails={frames}
+            >
+              {(before) => {
+                if (video && singleFrame)
+                  return (
+                    <div className="rounded-xl">
+                      <StoreVideo
+                        hero
+                        clip={video}
+                        poster={detail.screenshot}
+                        alt={t(`store.modGuides.${detail.id}.alt`, {
+                          defaultValue: detail.alt,
+                        })}
+                      />
+                      <ClipCredit src={detail.screenshot} className="mt-2" />
+                    </div>
+                  );
+                const frame = before
+                  ? (detail.before ?? secondary ?? detail)
+                  : detail;
+                return (
+                  <>
+                    <a
+                      href={frame.screenshot}
+                      className="block min-w-0 cursor-zoom-in rounded-xl"
+                    >
+                      <StoreScreenshot
+                        hero
+                        src={frame.screenshot}
+                        width={frame.width}
+                        height={frame.height}
+                        alt={
+                          frames?.[before ? 1 : 0].alt ??
+                          t(
+                            `store.modGuides.${detail.id}.${before ? "beforeAlt" : "alt"}`,
+                            { defaultValue: frame.alt },
+                          )
+                        }
+                        className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)]"
+                      />
+                    </a>
+                    <ClipCredit src={frame.screenshot} className="mt-2" />
+                  </>
+                );
+              }}
+            </ModGallery>
+          )}
           <section className="mt-2 flex min-w-0 max-w-3xl flex-col items-start gap-3">
-            <h2 className="m-0 text-balance text-2xl font-medium leading-tight">
+            <h2 className="m-0 text-balance text-2xl font-medium leading-tight [&:lang(ja)]:[word-break:auto-phrase]">
               {t(`store.modGuides.${detail.id}.task`, {
                 defaultValue: detail.task,
               })}
@@ -197,6 +241,10 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
                 defaultValue: detail.workflow,
               })}
             </p>
+            {sample && <CodeSample>{sample}</CodeSample>}
+            {sample && example && (
+              <CopySample key={mod.id} sample={sample} code />
+            )}
             {mod.app === "univer" && (
               <p className="m-0 text-sm text-[var(--b-text-secondary)]">
                 {t("store.univerLimit")}
@@ -233,7 +281,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
         </>
       ) : (
         <>
-          <h2 className="m-0 max-w-prose text-balance text-2xl font-medium leading-tight">
+          <h2 className="m-0 max-w-prose text-balance text-2xl font-medium leading-tight [&:lang(ja)]:[word-break:auto-phrase]">
             {copy.summary(mod.id)}
           </h2>
           <ModComparison key={mod.id} detail={detail} name={name} app={app} />
@@ -244,9 +292,44 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
   );
 }
 
-function WorkedExample({ value }: { value: ModExample }) {
+function CodeSample({ children }: { children: ReactNode }) {
+  return (
+    <pre
+      dir="ltr"
+      className="m-0 max-w-full overflow-x-auto rounded-xl bg-[var(--b-bg-raised)] p-4 text-sm"
+    >
+      <code>{children}</code>
+    </pre>
+  );
+}
+
+/** Its labels are English, so only pages with an English exercise show it. */
+function CopySample({ sample, code }: { sample: string; code: boolean }) {
   const [copied, setCopied] = useState<boolean>();
-  const { sample } = value;
+  return (
+    <>
+      <button
+        type="button"
+        className="cursor-pointer rounded-lg border border-solid border-[var(--b-border-default)] px-4 py-2 text-sm font-medium hover:bg-[var(--b-bg-raised)]"
+        onClick={() => {
+          void copyText(sample).then(setCopied);
+        }}
+      >
+        {code ? "Copy code" : "Copy sample data"}
+      </button>
+      <span role="status" className="w-full empty:hidden text-sm">
+        {copied === undefined
+          ? null
+          : copied
+            ? "Copied"
+            : "Select the example and copy it manually."}
+      </span>
+    </>
+  );
+}
+
+function WorkedExample({ value }: { value: ModExample }) {
+  const sample = exerciseSample(value);
   const rows = value.language
     ? undefined
     : sample?.split("\n").map((row) => row.split("\t"));
@@ -256,31 +339,10 @@ function WorkedExample({ value }: { value: ModExample }) {
         <h2 className="m-0 text-balance text-2xl font-medium leading-tight">
           {value.heading}
         </h2>
-        {sample && (
-          <button
-            type="button"
-            className="cursor-pointer rounded-lg border border-solid border-[var(--b-border-default)] px-4 py-2 text-sm font-medium hover:bg-[var(--b-bg-raised)]"
-            onClick={() => {
-              void copyText(sample).then(setCopied);
-            }}
-          >
-            {value.language ? "Copy code" : "Copy sample data"}
-          </button>
-        )}
-        <span role="status" className="w-full empty:hidden text-sm">
-          {copied === undefined
-            ? null
-            : copied
-              ? "Copied"
-              : "Select the example and copy it manually."}
-        </span>
+        {sample && <CopySample sample={sample} code={!!value.language} />}
       </div>
       <div className="flex min-w-0 flex-col gap-4">
-        {value.language && (
-          <pre className="m-0 max-w-full overflow-x-auto rounded-xl bg-[var(--b-bg-raised)] p-4 text-sm">
-            <code>{sample}</code>
-          </pre>
-        )}
+        {sample && value.language && <CodeSample>{sample}</CodeSample>}
         {rows && (
           <div className="overflow-x-auto rounded-xl border border-solid border-[var(--b-border-subtle)]">
             <table
@@ -390,7 +452,7 @@ function ModComparison({
 }: {
   detail: ModComparisonDetail;
   name: string;
-  app: (typeof apps)[number];
+  app: HostApp;
 }) {
   const t = useT();
   return (
@@ -401,24 +463,12 @@ function ModComparison({
             `store.modImages.${detail.key}.${before ? "before" : "after"}`,
           );
           const step = before ? "before" : "screenshot";
-          const shots = detail.otherTheme
-            ? [
-                { src: detail[step], theme: detail.theme },
-                {
-                  src: detail.otherTheme[step],
-                  theme: detail.theme === "light" ? "dark" : "light",
-                },
-              ]
-            : [{ src: detail[step], theme: undefined }];
+          const src = detail[step];
 
-          return shots.map(({ src, theme }) => (
-            <a
-              key={theme ?? "default"}
-              href={src}
-              className={`block min-w-0 cursor-zoom-in rounded-xl ${theme ? "theme-img-" + theme : ""}`}
-            >
+          return (
+            <a href={src} className="block min-w-0 cursor-zoom-in rounded-xl">
               <StoreScreenshot
-                hero={theme !== "dark"}
+                hero
                 src={src}
                 width={detail.width}
                 height={detail.height}
@@ -432,18 +482,13 @@ function ModComparison({
                 <ModCloseUp detail={detail} src={src} before={before} />
               </span>
             </a>
-          ));
+          );
         }}
       </ModGallery>
       <div className="max-w-3xl text-base leading-relaxed">
         {t(`store.modDetail.${detail.key}`, {
           defaultValue: detail.workflow,
         })}
-        {detail.key === "hyperframes" && (
-          <span className="mt-2 block text-sm text-[var(--b-text-secondary)]">
-            {t("store.modDetail.narrationExample")}
-          </span>
-        )}
         {detail.discussion && (
           <a
             href={detail.discussion.url}

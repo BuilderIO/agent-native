@@ -354,6 +354,31 @@ describe("agent-native app config", () => {
     expect(() => normalizeAgentNativeConfig(config)).toThrow();
   });
 
+  it.each([true, false, "hosted"])(
+    "accepts diagnostics.failOnBuild %s in config and the environment",
+    (failOnBuild) => {
+      const config = { diagnostics: { failOnBuild } };
+      expect(normalizeAgentNativeConfig(config)).toEqual(config);
+      expect(
+        readAgentNativeConfigEnv({
+          AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD: String(failOnBuild),
+        }),
+      ).toEqual(config);
+    },
+  );
+
+  it("rejects unknown build settings policies without echoing the input", () => {
+    const reason = 'diagnostics.failOnBuild must be true, false, or "hosted"';
+    expect(() =>
+      normalizeAgentNativeConfig({ diagnostics: { failOnBuild: "sometimes" } }),
+    ).toThrow(new Error(`agent-native config.${reason}`));
+    expect(() =>
+      readAgentNativeConfigEnv({
+        AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD: "sometimes",
+      }),
+    ).toThrow(new Error(`Agent-Native config environment.${reason}`));
+  });
+
   it("rejects unsupported onboarding modes", () => {
     expect(() =>
       normalizeAgentNativeConfig({

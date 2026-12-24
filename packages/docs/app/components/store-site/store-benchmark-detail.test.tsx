@@ -7,7 +7,7 @@ import markdownNegotiation from "../../../netlify/edge-functions/markdown-negoti
 import nitro from "../../../nitro.config";
 import choices from "../../../scripts/store-evidence/ranking.json";
 import { docsI18nCatalog } from "../../i18n";
-import { benchmarkRows } from "../../lib/store-report.server";
+import { benchmarkRows, guideScores } from "../../lib/store-report.server";
 import { reviewReport } from "../../lib/store-review.server";
 import { loader as guide } from "../../routes/apps.alternatives.$slug";
 import { loader as legacyReport } from "../../routes/apps.alternatives.report";
@@ -15,6 +15,8 @@ import { loader } from "../../routes/oss-benchmarks.$app";
 import { benchmarkHref, benchmarkIndex } from "./benchmark-pages";
 import { reviewFor } from "./guides";
 import { StoreAlternatives } from "./store-alternatives";
+import { alternatives } from "./store-alternatives-data";
+import { development } from "./store-development";
 import { decodeHtml } from "./store-test-pages";
 
 const site = "https://www.agent-native.com";
@@ -121,9 +123,8 @@ it("ranks each app against the original picked for it", () => {
     });
   const ids = rows.map(({ id }) => id);
   expect(ids).toEqual(expect.arrayContaining(choices.fileTestInProgress));
-  expect(ids).toEqual(
-    expect.arrayContaining(Object.keys(choices.noReleaseDates)),
-  );
+  // oracle-change: Release eligibility now comes from the same product records as the grades.
+  for (const row of rows) expect(development(row.app)).toBeDefined();
 });
 
 // oracle-change: The guide now owns the full matrix, interfaces and scores for all candidates.
@@ -135,10 +136,8 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
     expect(html).toContain('href="' + benchmarkIndex.path + '"');
     expect(html).toContain('href="/oss-benchmarks/methodology/');
     expect(html).not.toMatch(/href="\/oss-benchmarks\/(?!methodology\/)[a-z]/);
-    for (const { own, testing: _, whyMissing: __, ...row } of rows.filter(
-      (r) => r.slug === slug,
-    )) {
-      expect(own).toBe(["clips", "design"].includes(row.id));
+    for (const row of rows.filter((r) => r.slug === slug)) {
+      expect(row.own).toBe(["clips", "design"].includes(row.id));
       // oracle-change: An app with its own review has the grades and link from there.
       // oracle-change: A review against another original isn’t where the ranked grades are.
       const reviewed = reviewFor(row.id);
@@ -151,7 +150,9 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
       // Only a review can bring an app its guide doesn’t list.
       expect(listed || review).toBeTruthy();
       if (!listed) continue;
-      expect(page.scores).toContainEqual(row);
+      // oracle-change: Only the explanation can differ between a review and its guide.
+      const { reasons: _reasons, ...score } = row;
+      expect(page.scores).toContainEqual(expect.objectContaining(score));
       expect(html.split('id="score-' + row.id + '"')).toHaveLength(2);
       expect(decodeHtml(html)).toContain(row.app);
     }
@@ -162,8 +163,8 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   expect(photo).toContain('id="file-compatibility"');
   // oracle-change: Show full editor timings instead of the decoder microbenchmark.
   expect(photo).not.toContain('id="psd-reader"');
-  expect(photo).toContain("Open a 340 MB PSD");
-  expect(photo).toContain("Write PNG after Save");
+  // oracle-change: No photo editor has a speed grade, so the guide shows no times.
+  expect(photo).not.toMatch(/Open a 340 MB PSD|Write PNG after Save/);
   // oracle-change: The checked Claude Code guide leaves out timings of a trivial fix.
   expect(pages.get("claude-code")).not.toContain("Scripted CLI speed");
   expect(pages.get("claude-code")).toContain("https://claude.com/");
@@ -176,14 +177,55 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   // oracle-change: The checked VS Code guide compares extensions in its feature rows instead of the old catalog chart.
   expect(code).toContain("Extensions with their own panels");
   expect(code).not.toContain("ms-vscode.extension-test-runner");
-  expect(code).toContain("VS Code (OSS) · Features");
-  // oracle-change: Every product has an Overall cell. It reads "Not yet graded" until every category has a grade.
-  // oracle-change: Compatibility doesn’t apply to Zed, so it now has a grade in every category that does.
-  // oracle-change: Performance no longer counts toward Overall, so these editors have an overall grade without timings.
+  const ossRow = code?.split('id="score-code-server"')[1]?.split("</tr>")[0];
+  // oracle-change: All three withheld grades, Overall, Features and Performance, must be visible in the editor’s score row.
+  expect(ossRow?.match(/Can’t test yet/g)).toHaveLength(3);
+  // oracle-change: 16 of 28 unconfirmed features prevent a VS Code (OSS) Features grade.
+  expect(code).not.toContain('aria-label="VS Code (OSS) · Features');
+  // oracle-change: A missing Features grade also withholds Overall for VS Code (OSS).
+  expect(code).not.toContain('aria-label="VS Code (OSS) · Overall');
+  const guideText = code?.replace(/<[^>]+>/g, "");
+  // oracle-change: The guide names the features we could not verify in the installed edition.
+  expect(guideText).toContain(
+    "Features (VS Code (OSS)): We couldn’t confirm whether the version Get installs includes Copilot or supports notebooks, debugging and tests.",
+  );
+  // oracle-change: Readers also get the reason that VS Code (OSS) has no Overall grade.
+  expect(guideText).toContain(
+    "Overall (VS Code (OSS)): VS Code (OSS) has no overall grade yet because its features grade is missing.",
+  );
+  // oracle-change: VS Code (OSS) keeps its Can't test yet Performance reason because timing stopped before it started.
+  expect(guideText).toContain(
+    "Performance (VS Code (OSS)): We stopped before timing VS Code (OSS) because macOS showed a prompt we couldn’t identify after we started Agent-Native, the app it runs in.",
+  );
+  // oracle-change: Zed still has every grade that counts toward Overall. Speed does not count toward Overall, so its letter stays B.
   expect(code).toMatch(/aria-label="Zed · Overall · B · /);
-  expect(code).not.toMatch(/aria-label="[^"]+ · Performance · /);
+  // oracle-change: The VS Code guide now has a speed grade for VS Code and Zed. The page rounds the scores to one decimal.
+  expect(code).toContain(
+    'aria-label="Visual Studio Code · Performance · C · 51.3/100"',
+  );
+  // oracle-change: The underlying scores are 51.29 and 89.65 before the page rounds them to one decimal.
+  const vsGuide = alternatives.find(({ slug }) => slug === "vs-code");
+  if (!vsGuide) throw new Error("Missing comparison: vs-code");
+  expect(guideScores(vsGuide).originalScores.performance?.toFixed(2)).toBe(
+    "51.29",
+  );
+  expect(
+    guideScores(vsGuide)
+      .rows.find((r) => r.app === "Zed")
+      ?.performance?.toFixed(2),
+  ).toBe("89.65");
+  // oracle-change: Leaving out one round can lift Zed from B to A, so its grade is borderline.
+  expect(code).toContain(
+    'aria-label="Zed · Performance · B · 89.7/100, borderline (89 to 90 with one round left out)"',
+  );
+  // oracle-change: VS Code (OSS) was not timed, so it has no graded Performance label and keeps its Can't test yet reason.
+  expect(code).not.toContain('aria-label="VS Code (OSS) · Performance · C ·');
+  expect(code).not.toContain('aria-label="VS Code (OSS) · Performance · B ·');
+  expect(code).not.toContain('aria-label="VS Code (OSS) · Performance · A ·');
+  expect(code).not.toContain('aria-label="VS Code (OSS) · Performance · D ·');
   // oracle-change: No speed test is planned for these editors, so the note no longer promises one.
-  expect(code).toContain("Performance isn’t graded.");
+  // oracle-change: Approved reasons replace the blanket sentence.
+  expect(code).not.toContain("Performance isn’t graded.");
   // oracle-change: The OpenCode study is gone, so related guides link to the Conductor guide itself.
   expect(pages.get("claude-code")).toContain(
     'href="/apps/alternatives/conductor/"',
@@ -194,16 +236,27 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
     [photo, "Adobe Photoshop"],
   ]) {
     expect(html).toContain('id="option-original"');
-    // oracle-change: No guide has a speed grade yet, so none has a Performance column.
-    expect(html).not.toContain(original + " · Performance");
-    // oracle-change: Photoshop’s reports have been rechecked, so it has a letter again.
-    expect(html).toContain(original + " · User feedback · ");
+    // oracle-change: The VS Code guide now has a Performance column for VS Code and Zed. Photoshop still has none.
+    expect(html?.includes(original + " · Performance")).toBe(
+      original === "Visual Studio Code",
+    );
+    // oracle-change: Photoshop has a report link in its own section and no feedback letter.
+    expect(html).toContain(original + " User feedback ");
+    expect(html?.includes(original + " · User feedback · ")).toBe(
+      original === "Visual Studio Code",
+    );
     const panels = [...(html ?? "").matchAll(/href="#(reports-[^"]+)"/g)];
-    // oracle-change: Only a product with a User feedback grade links to its reports from the table.
+    // oracle-change: At 20 reports the product links to feedback even without a grade.
     const graded = html?.match(/ · User feedback · [A-D] · /g) ?? [];
-    // oracle-change: PhotoCraft’s reports were rechecked, so the Photoshop page has a User feedback grade too.
-    expect(graded.length).toBeGreaterThan(0);
-    expect(new Set(panels.map((panel) => panel[1])).size).toBe(graded.length);
+    const editor = original === "Visual Studio Code";
+    expect(graded).toHaveLength(editor ? 2 : 1);
+    expect(new Set(panels.map((panel) => panel[1]))).toEqual(
+      new Set(
+        editor
+          ? ["reports-original", "reports-code-server", "reports-zed"]
+          : ["reports-original", "reports-photocraft"],
+      ),
+    );
     for (const panel of panels) expect(html).toContain('id="' + panel[1] + '"');
   }
   const fig = pages.get("figma");

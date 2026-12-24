@@ -36,9 +36,9 @@ export const notion: GuideData = {
         sources: [
           "https://www.notion.com/help/create-delete-and-switch-workspaces",
           "https://github.com/AppFlowy-IO/AppFlowy",
-          "https://affine.pro/download",
+          "https://github.com/toeverything/AFFiNE/blob/v0.27.4/packages/frontend/core/src/desktop/dialogs/create-workspace/index.tsx#L139-L171",
         ],
-        tested: [1, 2],
+        tested: [1],
       },
       {
         id: "page-access",
@@ -91,10 +91,10 @@ export const notion: GuideData = {
         sources: [
           "https://www.notion.com/help/embed-and-connect-other-apps",
           "https://github.com/AppFlowy-IO/AppFlowy",
-          "https://affine.pro/download",
+          "https://github.com/toeverything/AFFiNE/blob/v0.27.4/packages/frontend/core/src/blocksuite/block-suite-mode-switch/index.tsx#L38-L100",
         ],
         note: "In AFFiNE, one button switches a page to its whiteboard. Notion can show a board from another app, such as Miro.",
-        tested: [1, 2],
+        tested: [1],
       },
       {
         id: "import-files",
@@ -103,10 +103,10 @@ export const notion: GuideData = {
         sources: [
           "https://www.notion.com/help/import-data-into-notion",
           "https://docs.appflowy.io/docs/guides/import-from-notion",
-          "https://affine.pro/blog/import-your-data-from-notion-into-affine",
+          "https://github.com/toeverything/AFFiNE/blob/v0.27.4/packages/frontend/core/src/desktop/dialogs/import/index.tsx#L151-L284",
         ],
         note: "AFFiNE opens Markdown, but its import window has no CSV.",
-        tested: [1, 2],
+        tested: [1],
       },
       {
         id: "export-pdf",
@@ -115,10 +115,10 @@ export const notion: GuideData = {
         sources: [
           "https://www.notion.com/help/export-your-content",
           "https://appflowy.com/pricing",
-          "https://affine.pro/download",
+          "https://github.com/toeverything/AFFiNE/blob/v0.27.4/packages/frontend/core/src/components/page-list/operation-menu-items/export.tsx#L62-L76",
         ],
         note: "In AFFiNE you print the page to a PDF.",
-        tested: [1, 2],
+        tested: [1],
       },
       {
         id: "linux",
@@ -133,13 +133,13 @@ export const notion: GuideData = {
       {
         id: "own-server",
         name: "Run it on your own server",
-        values: ["missing", "partial", "verified"],
+        values: ["missing", "partial", "partial"],
         sources: [
           "https://www.notion.com/pricing",
           "https://github.com/AppFlowy-IO/AppFlowy-SelfHost-Commercial",
           "https://docs.affine.pro/self-host-affine/features/basic-user-quota",
         ],
-        note: "AppFlowy’s free server takes one person and up to three guests, and doesn’t work with the desktop or phone apps. AFFiNE’s is free for up to ten people, under its own license.",
+        note: "AppFlowy’s free server takes one person and up to three guests, and doesn’t work with the desktop or phone apps. AFFiNE’s server is a separate edition you install yourself. It’s free for up to ten people.",
       },
       {
         id: "open-source",
@@ -172,7 +172,7 @@ export const notion: GuideData = {
           "https://appflowy.com/pricing",
           "https://affine.pro/pricing",
         ],
-        note: "Notion’s free plan takes ten guests and limits how much you can add. AppFlowy’s free cloud plan is for one person, and its free server takes one person and up to three guests. AFFiNE’s free cloud takes three people, and its own server takes ten for free.",
+        note: "Notion’s free plan lets you invite up to ten guests. AppFlowy’s free cloud plan is for one person, and its free server takes one person and up to three guests. AFFiNE’s free cloud takes three people, and its own server takes ten for free.",
       },
       {
         id: "comments",
@@ -192,9 +192,9 @@ export const notion: GuideData = {
         sources: [
           "https://www.notion.com/help/intro-to-databases",
           "https://github.com/AppFlowy-IO/AppFlowy",
-          "https://docs.affine.pro/core-concepts/elements-of-affine/blocks-with-databases",
+          "https://github.com/toeverything/AFFiNE/blob/v0.27.4/blocksuite/affine/data-view/src/property-presets/index.ts#L13-L22",
         ],
-        tested: [1, 2],
+        tested: [1],
       },
       {
         id: "boards",
@@ -203,9 +203,9 @@ export const notion: GuideData = {
         sources: [
           "https://www.notion.com/help/intro-to-databases",
           "https://github.com/AppFlowy-IO/AppFlowy",
-          "https://docs.affine.pro/core-concepts/elements-of-affine/blocks-with-databases",
+          "https://github.com/toeverything/AFFiNE/blob/v0.27.4/blocksuite/affine/blocks/database/src/configs/slash-menu.ts#L80-L110",
         ],
-        tested: [1, 2],
+        tested: [1],
       },
       {
         id: "calendar",
@@ -226,9 +226,9 @@ export const notion: GuideData = {
         sources: [
           "https://www.notion.com/help/export-your-content",
           "https://github.com/AppFlowy-IO/AppFlowy",
-          "https://affine.pro/download",
+          "https://github.com/toeverything/AFFiNE/blob/v0.27.4/packages/frontend/core/src/components/page-list/operation-menu-items/export.tsx#L107-L113",
         ],
-        tested: [1, 2],
+        tested: [1],
       },
       {
         id: "history",
@@ -256,55 +256,35 @@ export const notion: GuideData = {
   feedback: [
     {
       name: "Notion",
-      love: "**Notion keeps everything in one linked place.** People love how far its databases bend, and that a whole team can work in it.",
-      miss: "**Typing can lag in Notion.** Some iPhone and iPad users also say the AI features get in the way. AppFlowy and AFFiNE have AI too, so switching won’t end that.",
+      love: "**Working together.** One person finds Notion’s collaboration tools “really powerful”.",
+      miss: "**An easier way around.** One person finds Notion clunky to move through once pages sit under other pages.",
       quotes: [
         {
-          text: "Notion is so good to me, and it gets better every year. It's also easy & intuitive. And free.",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/breadsticc.art/post/3macqh2gscc2s",
+          text: "The collaborative components feel really powerful.",
+          source: "Hacker News, 2025",
+          href: "https://news.ycombinator.com/item?id=43378851",
         },
         {
-          text: "The lag when typing has become incredibly slow. From what I can tell, I'm not alone in finding Notion painfully slow.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/cruftbox.com/post/3mkljptoedc22",
-        },
-        {
-          text: "It was great before they put all their AI features front and center.",
-          source: "App Store (iPhone and iPad), 2026",
-          href: "https://apps.apple.com/us/app/id1232780281?see-all=reviews",
-        },
-        {
-          text: "Limiting our blocks now on the free plan, huh? Time to move on to another app, then. I suggest Obsidian.",
-          source: "App Store (iPhone and iPad), 2026",
-          href: "https://apps.apple.com/us/app/id1232780281?see-all=reviews",
+          text: "Everything is in your face and navigation seems clunky when you organise things one under the other.",
+          source: "Hacker News, 2025",
+          href: "https://news.ycombinator.com/item?id=45214412",
         },
       ],
     },
     {
       name: "AppFlowy",
-      love: "**AppFlowy feels familiar to people coming from Notion.** They also like that it’s free, open source and works offline.",
-      miss: "**AppFlowy’s iPad layout frustrates people**, and one finds editing on mobile clunky. In the bug reports we read, lost or unsynced work came up most, so keep copies of anything important.",
+      love: "**Plans and to-do lists.** In 2024, one person found AppFlowy easy to use and good for “making plans, todo lists” and organizing a project.",
+      miss: "**Updates that don’t break it.** In June 2026, one Linux user said AppFlowy “completely broke” after the latest update, and reinstalling didn’t help. Keep copies of anything important.",
       quotes: [
         {
-          text: "If you’re familiar with Notion you’ll be right at home.",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/amayasnep.bsky.social/post/3lmlveglpyc2x",
+          text: "Good for making plans, todo lists, orginize project and so on.",
+          source: "Linux app store, 2024",
+          href: "https://odrs.gnome.org/1.0/reviews/api/app/io.appflowy.AppFlowy#616803",
         },
         {
-          text: "Clean UI, multi platform, free, open source. It's even offline compatible. This is amazing.",
-          source: "App Store (iPhone and iPad), 2025",
-          href: "https://apps.apple.com/us/app/id6457261352?see-all=reviews",
-        },
-        {
-          text: "Block editing and reorganizing is overall quite clunky on the mobile applications as well.",
-          source: "App Store (iPhone and iPad), 2026",
-          href: "https://apps.apple.com/us/app/id6457261352?see-all=reviews",
-        },
-        {
-          text: "leaving Notion for something open source and/or AI-free hasn't gone well, as AppFlowy doesn't have the features I need.",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/zoy.merveilles.town.ap.brid.gy/post/3m2p432tmma32",
+          text: "It used to work well, but after the most recent update it completely broke on my system, and doing a purge and reinstall did not solve the problem.",
+          source: "Linux app store, 2026",
+          href: "https://odrs.gnome.org/1.0/reviews/api/app/io.appflowy.AppFlowy#675981",
         },
       ],
     },
@@ -313,9 +293,9 @@ export const notion: GuideData = {
   questions: [
     [
       "Is Notion free?",
-      "For one person, up to a point. You can add others to try it out. The free plan holds a limited number of blocks, and every paragraph, list item and table row counts as one. Notion’s help pages don’t give the number, but Settings → Upgrade plan shows how many you’ve used. After that you can edit but not add, until you pay for Plus at $10 a person each month, paid yearly.",
-      "Notion on block limits",
-      "https://www.notion.com/help/understanding-block-usage",
+      "Yes. You can use Notion for free on your own. Plus costs $10 per person a month when you pay yearly.",
+      "Notion’s pricing",
+      "https://www.notion.com/pricing",
     ],
     [
       "What is the best free Notion alternative?",
@@ -337,13 +317,13 @@ export const notion: GuideData = {
     ],
     [
       "Can I move my Notion databases?",
-      "Mostly. AFFiNE rebuilds them from Notion’s HTML export. AppFlowy imports each one as CSV and recognizes tags, dates and checkboxes, though our dates landed a day early on a Mac set to US Pacific time. Links and formulas don’t come across. You can set them up again in AppFlowy. AFFiNE has neither.",
+      "AFFiNE’s guide recommends Notion’s HTML export for databases. When we tried that on a Mac without internet, the databases on all three of our pages that had one were missing in AFFiNE. AppFlowy imports each one as CSV and recognizes tags, dates and checkboxes, though the dates in our own sample CSV files landed a day early on a Mac set to US Pacific time. Relations between tables and working formulas don’t come across. You can set them up again in AppFlowy. AFFiNE has neither.",
       "AFFiNE’s Notion import guide",
       "https://affine.pro/blog/import-your-data-from-notion-into-affine",
     ],
   ],
   takeaway:
-    "**Switch to AppFlowy** if you want Notion’s mix of pages and databases on your own computer, and you mostly work alone at a desk.\n\n**Switch to AFFiNE** if you think in sketches and boards as much as in documents, or a few of you want to share without paying for each person.\n\n**Who should stay with Notion?** Stay if other people depend on your workspace. Shared databases, permissions and comments are what you’d miss first. Stay, too, if the free plan has room for everything you keep and you’re happy with your work being online.",
+    "**Switch to AppFlowy** if you want Notion’s mix of pages and databases on your own computer, and you mostly work alone at a desk.\n\n**Switch to AFFiNE** if you think in sketches and boards as much as in documents, or a few of you want to share without paying for each person. Plan to start with new pages, because ours lost their headings and bullet lists when we imported them from Notion.\n\n**Who should stay with Notion?** Stay if other people depend on your workspace. Shared databases, permissions and comments are what you’d miss first. If you work alone and you’re happy keeping your notes online, you can stay on Notion’s free plan.",
   method:
-    "We used AFFiNE in a browser, and AppFlowy 0.15.3 on a Mac set to US Pacific time, without an account. For AFFiNE we brought in two real Notion exports that other people had shared publicly. The prints in its pictures come from a file we made ourselves in Notion’s format. For AppFlowy we used our own Markdown and CSV files, laid out the way Notion writes them, not a real export. We haven’t signed in to Notion, so what we say about it comes from its help pages, its price page and the people who use it. The Notion picture is its maker’s own.\n\nEach report is one person describing their own use. They were picked from Hacker News, Bluesky, app stores, review sites and blogs, so they show patterns, not what everyone thinks. The score counts praise as one and mixed feelings as half, so 100 would mean praise from everyone. An app only gets a grade once we have 40 reports about it, and lists of bug reports never count, because people go there when something breaks. The App Store reviews are about the iPhone and iPad apps.\n\nThe exhibition in our pictures is a sample plan. The prints are real works by Katsushika Hokusai, from The Met’s Open Access collection.",
+    "Notion’s Development grade fell from A to B after we checked its full release list and found no entries for June or November.\n\nAFFiNE’s Development grade fell from C to D after we excluded previews, mobile updates and version numbers without release notes.\n\nWe checked AFFiNE’s features against its public code and guides.\n\nFor AFFiNE’s file test, we made 22 pages and exported them from Notion as HTML. We opened them in AFFiNE 0.27.4, using its own Notion import, which it marks as experimental. Twenty-one of them, including all three with databases, ran on a rented Mac, without an account and without internet. The first page ran on our own Mac with internet, and we didn’t record whether AFFiNE was signed in there. On each page we changed a short phrase, exported the page as HTML and imported it back into Notion. The page with pictures went back as a ZIP file, and for the page with two subpages we brought back only the main page. AFFiNE and the browser we used for Notion ran with a stand-in keychain instead of the Mac’s own password store. A page passed if it looked right in AFFiNE and again in Notion, with our edit in place. Two different AI models judged pictures of every page, which we keep private. We didn’t test AFFiNE’s other import commands.\n\nFor AppFlowy’s file test, we used 12 of the same 22 pages, this time exported from Notion as Markdown. We settled on the 12 before the two judges saw any of AppFlowy’s pages. We opened them in AppFlowy 0.15.3. Eleven ran on a rented Mac, without an account and with the app’s internet access blocked. The first ran on our own Mac, which was online, and we didn’t record whether AppFlowy itself went online or was signed in. On each main page we changed a short phrase, exported the page as Markdown and imported it back into Notion. We gave Notion the ZIP file exactly as AppFlowy saved it. We didn’t try unpacking it and importing the Markdown file by itself. The browser we used for Notion ran with a stand-in keychain instead of the Mac’s own password store. One page has a database, which we brought in as CSV and judged only inside AppFlowy. Another has two subpages, and we judged only its main page. We imported those parts later than planned, so we didn’t hold it against AppFlowy that they appeared as separate pages. None of the 12 pages had pictures. The pass rule was the same as for AFFiNE. In both tests, a title that appeared twice or picked up extra text from the file’s name didn’t fail a page by itself. The judges were two different AI models. They looked at pictures of every page, which we keep private. AppFlowy’s count is out of 12 and AFFiNE’s is out of 22, and the two apps started from different file formats, so don’t compare the counts directly.\n\nFor AppFlowy’s features and pictures, we used version 0.15.3 on a Mac set to US Pacific time, without an account. For those, the Markdown and CSV files were our own, laid out the way Notion writes them, not a real export. We didn’t sign in to Notion to check its features. What we say about Notion comes from its help pages, its price page and the people who use it. The Notion picture is its maker’s own. AFFiNE’s Features grade went from a B to a C because we now give it half credit for running on your own server. That takes a separate edition you install yourself.\n\nEach report is one person describing their own use. They were picked from Hacker News, Linux app store reviews and SoftwareSuggest, so they show patterns, not what everyone thinks. The score counts praise as one and mixed feelings as half, so 100 would mean praise from everyone. An app only gets a grade once we have 40 reports about it, and lists of bug reports never count, because people go there when something breaks.\n\nThe exhibition in our pictures is a sample plan. The prints are real works by Katsushika Hokusai, from The Met’s Open Access collection.",
 };

@@ -3,9 +3,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const typoraAlternatives: AlternativesGuide = {
   slug: "typora",
-  lead: "Typora made writing in Markdown feel like writing on a page. You type, the symbols melt away, and what’s left is your text. It costs $14.99 once, which is hard to resent. The better reasons to look around are open source and tools for longer work.",
+  lead: "Typora shows your Markdown as a finished page while you write. Can **MarkText** or **Zettlr** give you that same view for free and leave the rest of your file alone when you edit it?",
   overview:
-    "MarkText is the free app that shares Typora’s idea. Zettlr goes further, with citations, reference managers and whole projects for people writing papers and books. **If you only want a calm page to write on, Typora is still the one to beat.**",
+    "**MarkText feels closest to Typora**, but save a copy first. On Linux, changing a heading made us lose text in a table we hadn’t touched. **Zettlr kept the text intact** and adds tools for citations and chapters. Some tables still looked like code in Zettlr.",
   original: {
     intro:
       "Typora is a paid Markdown editor where your writing takes its finished shape as you type.",
@@ -29,22 +29,22 @@ export const typoraAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/typora/official-typora.webp",
         alt: "Typora with matching files in the sidebar and the search word highlighted in the open document",
         caption:
-          "Typora, searching a folder of notes. This is the maker’s own picture.",
+          "Typora highlights the search term and lists the matching files.",
         source: "https://typora.io/presskit.zip",
       },
     ],
     review: {
       intro:
-        "Typora is one clean page. Type # and a space, and your line becomes a heading. Click back into it and the # reappears so you can change it. There’s no second pane showing a preview, because the page you’re typing on is the preview.",
+        "Typora’s guide shows how the page changes as you write. Start a line with # and a space and it becomes a heading. Click back into a bold word and the marks around it return so you can edit them.",
       good: [
-        "**It stays out of your way.** People keep coming back to how little is on the screen. One calls it their default when they just want to write some notes “without having any bloat.”",
-        "**Tables and math don’t break the spell.** Drag to resize a table, or type a formula and see it set like a textbook. One graduate student said it had replaced LaTeX for assignments.",
-        "**You pay once.** It’s $14.99 before tax, for three devices, with 15 days to try it first. One person says a subscription was probably the main reason they left Bear for Typora.",
+        "**You can see the page as you write.** Our exhibition plan showed pictures and a checklist together on the page. Typora’s guide shows how to type straight into table cells.",
+        "**You can rearrange a table without retyping it.** Typora’s table guide shows how to drag columns into a new order.",
+        "**You pay once.** We used Typora’s free trial on a Mac. Typora lists a price of $14.99 before tax for one person on three devices. You can try it free for 15 days.",
       ],
       bad: [
-        "**It’s an editor, not a notebook.** You get a list of folders and a search box. If you want help organizing hundreds of notes, people say it falls short.",
-        "**References are left to you.** There’s no built-in link to Zotero, so a paper full of citations is awkward to write here.",
-        "**Some editing tools are missing.** One person who keeps coming back to Typora misses using several cursors at once and selecting a column of text.",
+        "**A folder of chapters stays separate.** Typora’s guide shows how to search the folder. The request to export all the chapters as one document is still open.",
+        "**Connecting Zotero takes extra setup.** Typora has no built-in link. A free add-on calls for a separate plugin system and Better BibTeX in Zotero. We haven’t tried it.",
+        "**Count the columns before editing a table.** In Typora’s free trial on a Mac, editing a cell and saving erased text in a row with more cells than headings. Editing the paragraph below the table left the extra text alone.",
       ],
       quotes: [
         {
@@ -69,7 +69,7 @@ export const typoraAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Will my pictures still show if I leave Typora?",
-          a: "It depends on where they’re stored. A Markdown file only points to its pictures. If Typora has been copying them into a folder beside your writing, move that folder too and they’ll show up.",
+          a: "A Markdown file usually points to its pictures. If Typora copied them into a folder beside your writing, move that folder too. Keep the same names and check a page with pictures in the new editor.",
           sources: [["Typora’s guide", "https://support.typora.io/Images/"]],
         },
         {
@@ -89,61 +89,50 @@ export const typoraAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/typora/table-marktext.webp",
           alt: "MarkText in a dark theme with a heading, a table, a block of code and a formula on one page",
           caption:
-            "MarkText, with a table and code in place. This is the maker’s own picture.",
+            "MarkText shows a table and a block of code on the same page.",
           source: "https://github.com/marktext/marktext",
         },
         {
-          src: "/store-preview/guides/typora/outline-marktext.webp",
-          alt: "MarkText in a light theme with headings, code and a quote, and an outline of the page on the left",
+          src: "/store-preview/guides/marktext/restored-marktext.webp",
+          alt: "MarkText in a dark theme with files and section headings beside a draft about tides",
           caption:
-            "MarkText, with an outline of the page beside it. This is the maker’s own picture.",
-          source: "https://github.com/marktext/marktext",
+            "MarkText 0.24.0 on Linux shows the files and the outline to the left of the page.",
+          width: 1920,
+          height: 1200,
         },
       ],
       review: {
         intro:
-          "MarkText looks like Typora’s free cousin: a white page, your words, and formatting that appears as you type. Files open in tabs across the top, with your folder down the side. We’ve used it on Linux but not on a Mac, so much of this comes from its maker’s guide and the people who use it.",
+          "MarkText puts your files in tabs across the top and your folder down the side. On Linux, we could write a heading or a list and see it take shape on the page, just as in Typora.",
         good: [
-          "**You keep the part you like about Typora.** The # and * marks fade once you’ve typed them, and you can switch to the plain source when you need it.",
-          "**It helps you concentrate.** Focus mode fades everything but the line you’re on. Typewriter mode keeps that line in the middle of the screen.",
+          "**You can switch to the Markdown source.** Most formatting marks disappear as you type. If a table looks wrong, switch to source view before saving.",
+          "**It helps you concentrate.** Focus mode fades everything but the paragraph you’re on, and Typewriter mode moves that paragraph toward the middle of the screen.",
           "**It’s free, with nothing to unlock.** There’s no trial or license to move between computers, and anyone can read or change its code.",
         ],
         bad: [
-          "**It dropped text from two of our 20 files.** We changed only the titles on Linux, but saving cut the ends off 212 table rows in one file, about 8,000 words, and two rows in the other. Both had the | sign inside a cell, which normally separates columns.",
-          "**Try your longest file first.** In early 2025, someone writing 50,000-word tutorials said it lost their place and took “worryingly long” to undo. Version 0.24.0 includes fixes for large documents, but we haven’t tested them.",
-          "**You can’t hand someone a Word file.** It saves to PDF and web pages, and that’s all. If an editor or teacher wants Word, you’ll need another app.",
-          "**A Mac may stop you at the door.** Apple hasn’t checked the app, so your Mac may refuse to open it the first time. MarkText’s release notes give a Terminal command that allows it.",
+          "**It can lose table text without warning.** On Linux, MarkText 0.24.0 hid extra cells in table rows wider than their headings. Changing only the title on the formatted page and saving erased them, and Undo didn’t bring them back. Work on copies first. The cells stayed intact when we edited and saved in source view (Ctrl+E on Linux).",
+          "**Check a web page before publishing it.** A page we exported on Linux linked to a picture on our own computer. Anyone opening that page elsewhere would need a copy of the picture and a link that points to it.",
+          "**A Word file takes extra setup.** MarkText’s guide says to install a free tool called Pandoc and switch on its menu in settings.",
+          "**Your Mac may block the first launch.** A Mac’s own command-line check rejected our download. We tested MarkText on Linux.",
         ],
         quotes: [
           {
             kind: "good",
-            text: "I switched to MarkText for now, which seems like a worthy FOSS alternative",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/pabischoff.bsky.social/post/3mgcvaq7iic2o",
-          },
-          {
-            kind: "good",
-            text: "MarkText can help with cleaning up markdown, it's a good editor.",
-            source: "Bluesky, 2025",
-            url: "https://bsky.app/profile/ninohardt.bsky.social/post/3lh2z7qzoj22y",
+            text: "I switch between VS Code and MarkText. It does the job perfectly.",
+            source: "Hacker News, 2025",
+            url: "https://news.ycombinator.com/item?id=44097718",
           },
           {
             kind: "bad",
-            text: "Unfortunately, MarkText can't deal with properly long documents (I write long-form 50k+ word tutorials), and gets confused, skipping to the top of the document instead of start of the line, and undo/redo takes worryingly long.",
-            source: "Bluesky, 2025",
-            url: "https://bsky.app/profile/therealpomax.bsky.social/post/3lidoqrghdc2g",
-          },
-          {
-            kind: "bad",
-            text: "…it refuses to save any file location properly I tell it to for images…",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/outrun2019.neocities.org/post/3mjhnhkcss22a",
+            text: "Mark Text is rather buggy and has frustrated me too many times with lost data to recommend it.",
+            source: "Hacker News, 2021",
+            url: "https://news.ycombinator.com/item?id=29703314",
           },
         ],
         questions: [
           {
             q: "Is MarkText still being updated?",
-            a: "Yes. It went more than four years without a release, from March 2022 to May 2026. Updates have come often since, and version 0.24.0 arrived on December 1, 2026.",
+            a: "Yes. After a gap of more than four years, MarkText resumed releasing finished versions in May 2026. Version 0.24.0 came out on December 1, 2026.",
             sources: [
               [
                 "MarkText’s releases",
@@ -191,14 +180,14 @@ export const typoraAlternatives: AlternativesGuide = {
         intro:
           "Zettlr looks more like a workshop than a blank page. Your folders are on the left, your writing is in the middle, and your sources and outline can sit on the right. It’s built for a thesis or a book, where the hard part is keeping track of it all.",
         good: [
-          "**A folder can become a book.** Keep each chapter in its own file, turn the folder into a project, and Zettlr joins them in the order you choose, as one finished document.",
-          "**Your sources come with you.** Point it at a file from Zotero or another reference manager. Zettlr then suggests citations as you type and builds the list of references.",
-          "**Word files need nothing extra.** Typora asks you to install a helper called Pandoc for that. Zettlr has it inside, and it can turn Word documents into Markdown too.",
+          "**A folder can become a book.** Zettlr’s guide says you can keep each chapter in its own file, turn the folder into a project, and save them in the order you choose as one finished document.",
+          "**You can cite a book as you write.** On Linux, typing @ and part of an author’s name brought up a book from our sample library. Zettlr’s guide explains how to use a library exported from Zotero.",
+          "**Word export needs no extra installation.** Zettlr’s guide says it includes Pandoc, the tool you’d have to install separately for Typora. It can also turn Word documents into Markdown.",
         ],
         bad: [
-          "**The first PDF is a chore.** You have to install a separate typesetting program first, usually LaTeX. Until you do, you’ll get an error instead of a PDF.",
+          "**A PDF laid out like a printed paper takes extra setup.** Zettlr’s guide says it makes a simple PDF on its own. For more control over the layout, you usually need a free program called LaTeX.",
           "**It takes some learning.** Citations, projects and export profiles each have their own settings. If all you want is a page to write on, that’s a lot to walk past.",
-          "**It can trip over files that change behind its back.** One fan says it crashes when another program edits a file that’s open. That matters if you sync the same folder or edit it elsewhere.",
+          "**A table can look unfinished.** On Linux, Zettlr showed some of our tables as plain text. Check a chapter with tables before you switch.",
         ],
         quotes: [
           {
@@ -206,12 +195,6 @@ export const typoraAlternatives: AlternativesGuide = {
             text: "I am not the primary intended audience, but I wrote my last sci-fi novel (The Grandmaster's Gamble) entirely using Zettlr and pandoc.",
             source: "Hacker News, 2024",
             url: "https://news.ycombinator.com/item?id=41326193",
-          },
-          {
-            kind: "good",
-            text: "Zettlr is an open-source writing tool that I've used for years. It's great.",
-            source: "Bluesky, 2025",
-            url: "https://bsky.app/profile/noaharroyo.bsky.social/post/3m2xybcmags2l",
           },
           {
             kind: "bad",
@@ -225,17 +208,11 @@ export const typoraAlternatives: AlternativesGuide = {
             source: "Hacker News, 2024",
             url: "https://news.ycombinator.com/item?id=41326879",
           },
-          {
-            kind: "bad",
-            text: "Zettlr was good for me on the old laptop but malfunctioned in my main PC somehow…",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/pseudomon.bsky.social/post/3mzg4yhx3ks2p",
-          },
         ],
         questions: [
           {
             q: "Does Zettlr hide the Markdown the way Typora does?",
-            a: "Yes, mostly. Links, pictures and formulas appear in finished form, and you choose which ones in settings. Some marks stay, such as the # in front of a heading.",
+            a: "Mostly. You can choose which elements to display in finished form. Some Markdown symbols stayed visible in our files, and a picture sized with an HTML tag appeared as code. Try a chapter with pictures and tables before you switch.",
             sources: [
               [
                 "Zettlr’s guide",
@@ -245,17 +222,17 @@ export const typoraAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I use Zettlr without knowing LaTeX?",
-            a: "Yes. You write in ordinary Markdown and can save to Word or a web page without it. LaTeX only comes up for PDFs, and even then you install it and let Zettlr do the rest.",
+            a: "Yes. You write in ordinary Markdown and can save to Word or a web page without it. Zettlr makes simple PDFs on its own. For a PDF laid out like a printed paper, you usually need LaTeX.",
             sources: [
               [
                 "Zettlr’s guide",
-                "https://docs.zettlr.com/en/export/pdf-engine.html",
+                "https://docs.zettlr.com/en/first-time-users/exporting-files.html",
               ],
             ],
           },
           {
             q: "Will Zettlr update my Zotero references by itself?",
-            a: "Yes, with a free Zotero plugin called Better BibTeX. It keeps a copy of your library up to date in a file, and Zettlr notices when that file changes. Without it, you’d export again after every new source.",
+            a: "Yes, with a free Zotero plugin called Better BibTeX. Choose “Keep updated” when you export your library. The plugin then keeps a copy of your library up to date in a file, and Zettlr notices when that file changes. Without it, you’d export again after every new source.",
             sources: [
               [
                 "Zettlr’s guide",

@@ -1,0 +1,137 @@
+---
+title: "Mod your own app"
+description: "Save a change to an app you built as a mod. Add it to another copy, undo it, or add it again after an update."
+---
+
+# Mod your own app
+
+A mod saves one change to an app's code as a small package. You can add it to another copy of the app, take it out again, or stack it with other mods. This works for apps you build with Agent-Native, even if they aren't in Apps & Mods.
+
+<Callout tone="info">
+  **Looking for extensions?** They're deprecated, so don't use them for new
+  work. The ones you already have keep working. They run in a sandboxed frame,
+  and you can share them within your organization but not publicly. If you have
+  the app's code, make new changes there and save them as mods.
+</Callout>
+
+## What you need {#requirements}
+
+- **A copy of the app's code** on your computer, in a Git repository. The people who add your mod need one too.
+- **The app's GitHub address,** set as `origin` before you save the mod. Every copy you add the mod to needs the same address as its `origin` or `upstream`.
+- **Node.js 22.18 or later.** You run each step with the [`an-mod` command](/docs/mod-cli/), or your coding agent can run it for you.
+
+<Callout tone="info">
+  You can't mod a hosted app from inside it yet. Agent-Native Desktop can't
+  install mods for apps outside Apps & Mods either, so use the command line for
+  your own app.
+</Callout>
+
+The examples add a word counter to an app called `my-app`, made with the [Chat template](/docs/template-chat).
+
+## 1. Make the change {#make}
+
+Commit your current work first, and check the app's GitHub address.
+
+```bash
+git remote get-url origin
+```
+
+If there isn't one yet, add it with `git remote add origin https://github.com/YOUR-NAME/my-app.git`.
+
+Then ask your coding agent for one change:
+
+> Create a `count-words` action in `actions/count-words.ts`. Add a text field and a Count words button to the home page, and show the action's result there.
+
+Try it in the running app, and leave the change uncommitted.
+
+New apps come with an `AGENTS.md` file and skills that show coding agents how the app is built. When a feature is an [action](/docs/actions-overview), one mod can add the button and the agent's tool together.
+
+## 2. Save it as a mod {#save}
+
+Run these in the app's folder. Git leaves new files out of a diff until you stage them, so add yours first.
+
+```bash
+git add actions/count-words.ts
+git diff HEAD --stat
+npx an-mod@latest init count-words --base HEAD
+```
+
+Check that the list shows every file you changed. The mod is now in `.agent-native/mods/count-words/`. In its `mod.json`, fill in `title`, `summary`, `description`, `author` and `metadata.intent`, as shown in [Create and publish mods](/docs/mod-cli-publish/#package). Then check it.
+
+```bash
+npx an-mod@latest validate .agent-native/mods/count-words
+```
+
+## 3. Add it to a clean copy {#add}
+
+Clone the app into a second folder. If you clone from a folder on your computer, set the GitHub address again. Use the one from step 1.
+
+```bash
+cd ..
+git clone my-app my-app-copy
+git -C my-app-copy remote set-url origin https://github.com/YOUR-NAME/my-app.git
+npx an-mod@latest add ./my-app/.agent-native/mods/count-words --repo ./my-app-copy
+```
+
+`add` puts the result on its own local branch and leaves the files in `my-app-copy` as they were. It prints the branch name. To run the app with the mod, open that branch in a separate folder. Replace `BRANCH` with the name you saw.
+
+```bash
+git -C my-app-copy worktree add --detach ../my-app-with-mods BRANCH
+```
+
+Install the packages in `my-app-with-mods` and start the app there as usual. For the next steps, open another terminal in the folder that holds `my-app` and `my-app-copy`.
+
+To share the mod, give someone its folder. They run the same `add` command with their own copy of the app's code.
+
+## 4. Undo it {#undo}
+
+`remove` takes out one mod and keeps the others. The folder with the running app doesn't change by itself, so switch it to the new result and check that the word counter is gone. `BRANCH` is the same name as in step 3.
+
+```bash
+npx an-mod@latest remove count-words --repo ./my-app-copy
+git -C my-app-with-mods switch --detach BRANCH
+```
+
+`rollback` undoes the whole last step. Right after `remove`, it brings the mod back.
+
+```bash
+npx an-mod@latest rollback --repo ./my-app-copy
+git -C my-app-with-mods switch --detach BRANCH
+```
+
+## 5. Update the app {#update}
+
+Mods don't move to a new version on their own. Start from the new version and add them again.
+
+- **In a fresh copy,** clone the new version and run `add` as in step 3.
+- **In a copy that already has mods,** pull the new version. `npx an-mod@latest status --repo ./my-app-copy` then stops with exit code `3`, because the app has changed since you added the mods. Make a branch there and add every mod again.
+
+```bash
+git -C my-app-copy switch -c updated
+npx an-mod@latest add ./my-app/.agent-native/mods/count-words --repo ./my-app-copy
+```
+
+When `add` succeeds, it prints the name of a new branch. Open that one in your test folder, install any changed packages, restart the app and try it.
+
+```bash
+git -C my-app-with-mods switch --detach NEW-BRANCH
+```
+
+### When the mod no longer fits {#conflicts}
+
+If the update changed the same lines as the mod, `add` stops with exit code `4` and saves a repair folder. The message shows the folder and an operation ID.
+
+1. Open the listed files in the repair folder. Keep both changes and delete the conflict markers. You can ask your coding agent to do this.
+2. Run the two commands below. Replace `OPERATION` with the ID. Commit only after you see `verified`.
+3. Open the branch that `--commit` prints in your test folder, as above, and try both features.
+
+```bash
+npx an-mod@latest resolve OPERATION --repo ./my-app-copy --verify
+npx an-mod@latest resolve OPERATION --repo ./my-app-copy --commit
+```
+
+## Next steps
+
+- [Find and stack mods](/docs/mod-cli-stack/) explains plans, stacks and repairs in more detail.
+- [Mod CLI reference](/docs/mod-cli-reference/) lists every command and exit code.
+- [Customize an app with mods](/docs/mods/) covers apps from Apps & Mods.

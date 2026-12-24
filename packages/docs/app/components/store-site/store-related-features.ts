@@ -16,7 +16,7 @@ export const relatedFeatures: Record<
     ],
     curves: [
       "partial",
-      "Compositor reads Curves adjustments but leaves adjustment layers out of a PSD export.",
+      "Compositor’s code reads Curves adjustments, but in our sample file they made no visible difference. It leaves adjustment layers out of a PSD export.",
       "https://github.com/robbietilton/Compositor/blob/e2b9831308bbfbaa5cd955f1e86c9e56e61139ba/Compositor/IO/PSD/PSDWriter.swift#L4-L41",
     ],
     "smart-filters": [
@@ -68,7 +68,7 @@ export const relatedFeatures: Record<
     ],
     libraries: [
       "partial",
-      "OpenPencil supports local libraries. The Store edition excludes hosted libraries, and we haven’t verified updates across local files.",
+      "OpenPencil supports local libraries. The Agent-Native version excludes hosted libraries, and we haven’t verified updates across local files.",
       "https://openpencil.dev/user-guide/component-libraries",
     ],
     prototypes: [
@@ -78,12 +78,12 @@ export const relatedFeatures: Record<
     ],
     collaboration: [
       "missing",
-      "Store OpenPencil can’t connect to a collaboration room.",
+      "The Agent-Native version of OpenPencil can’t connect to a collaboration room.",
       "https://openpencil.dev/overview/privacy",
     ],
     inspection: [
       "partial",
-      "In OpenPencil, inspect a selection and copy its code locally. The Store edition can’t create a hosted review link.",
+      "In OpenPencil, inspect a selection and copy its code locally. The Agent-Native version can’t create a hosted review link.",
       "https://openpencil.dev/user-guide/specs",
     ],
     pdf: [

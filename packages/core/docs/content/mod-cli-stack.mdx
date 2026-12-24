@@ -47,12 +47,12 @@ Run the `git diff HEAD ...` command shown in `next` after `add`. For an installe
 
 Don't commit or switch branches in a copy that has mods. The CLI ties your mods to the branch or commit you started from.
 
-- A copy made by `install` isn't on a branch. After a commit there, `status` and `open` no longer find your mods. Run `git switch -c my-changes` before you commit. The new branch starts without mods.
-- In your own clone, a commit after adding mods makes later commands stop with `Checkout changed since publication`.
+- A copy made by `install` isn't on a branch. After a commit there, your mods are no longer active. `status` and `open` tell you so and print a command that saves your commit on a new branch and brings your mods back. To keep the two apart from the start, run `git switch -c my-changes` before you commit. The new branch starts without mods.
+- In your own clone, a commit after adding mods makes later commands stop with `Your saved mods are not active here`. They print the same kind of command.
 
 ## Install a mod from a GitHub URL {#github}
 
-A mod doesn't need a Store listing. This example targets Ghostty on macOS.
+A mod doesn't need a listing. This example targets Ghostty on macOS.
 
 ```bash
 npx an-mod@latest info https://github.com/BuilderIO/agent-native/tree/main/mods/ghostty-natural-language-terminal --json

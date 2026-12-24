@@ -4,9 +4,11 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
+import { appClip } from "./components/store-site/store-app-clips";
 import {
   appScreenshots,
   homeCatalog,
+  storeApps,
 } from "./components/store-site/store-content";
 import { smallerCopies } from "./components/store-site/store-tiles";
 
@@ -35,6 +37,10 @@ describe("docs image loading", () => {
         const storeScreenshot =
           file === path.join(appDir, "components/store-site/store-tiles.tsx") &&
           image.includes('loading={hero ? "eager" : "lazy"}');
+        // oracle-change: The Store video poster loads immediately only in the hero slot.
+        const storeVideoPoster =
+          file === path.join(appDir, "components/store-site/store-video.tsx") &&
+          image.includes('loading={hero ? "eager" : "lazy"}');
         // oracle-change: film posters are eager only for the hero film, which renders above the fold.
         const filmPoster =
           file === path.join(appDir, "components/store-site/home-media.tsx") &&
@@ -43,6 +49,7 @@ describe("docs image loading", () => {
           (eagerHeroArtwork && image.includes('loading="lazy"')) ||
           (!eagerHeroArtwork &&
             !storeScreenshot &&
+            !storeVideoPoster &&
             !filmPoster &&
             !image.includes('loading="lazy"')) ||
           !image.includes('decoding="async"')
@@ -63,6 +70,10 @@ describe("docs image loading", () => {
         .slice(0, 1)
         .map((shot) => smallerCopies(shot.src, shot.width)),
     );
+    for (const app of storeApps) {
+      const clip = appClip(app);
+      if (clip) sets.push(smallerCopies(clip.poster, clip.width));
+    }
     for (const step of ["before", "after"])
       sets.push(
         smallerCopies(

@@ -50,6 +50,7 @@ import {
   UNRECLAIMED_URLS_KEY,
   unreclaimedUrls,
 } from "../server/lib/screenshot-edits.js";
+import { assertReadableTimeline } from "../server/lib/viewer-cuts.js";
 import { redactedTitle } from "./burn-recording-redactions.js";
 import {
   decodeScreenshotDataUrl,
@@ -302,6 +303,7 @@ export default defineAction({
     // hold, on the row. Finish that first: no save may lift the hold while
     // the unredacted file is still in storage.
     let finishedEarlierBurn = false;
+    assertReadableTimeline(existing.editsJson);
     const leftover = burnInProgressUrls(existing.editsJson);
     if (leftover) {
       const left = await deleteAll(args.recordingId, leftover);

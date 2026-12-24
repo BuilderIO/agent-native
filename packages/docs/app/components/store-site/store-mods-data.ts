@@ -4,18 +4,242 @@ import {
   type AppGroupId,
   apps,
   canPromote,
+  isReleased,
   groupForApp,
 } from "./store-content";
+import { unlistedHosts } from "./store-mod-hosts";
 
-export function modVideo(mod: Mod): StoreClip | undefined {
+/**
+ * A clip with `alone` plays by itself on its mod page in place of the before
+ * and after pictures, over a still of its finished result. Cards and rows start on
+ * that still too, so the picture matches the clip.
+ */
+export type ModClip = StoreClip & { alone?: { poster: string; alt: string } };
+
+const siteClips: Record<string, ModClip> = {
+  "excalidraw-code-window": {
+    src: "/store-preview/mods/excalidraw-code-window.mp4?v=158e9852ac",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/excalidraw-code-window-result.webp?v=7c0572676f",
+      alt: "Oregon coast trip board in Excalidraw. A dark code window opens, its sample code is replaced with a short TypeScript trip list, and then the window is removed.",
+    },
+  },
+  "excalidraw-dark": {
+    src: "/store-preview/mods/excalidraw-dark.mp4?v=87fb791157",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster: "/store-preview/mods/excalidraw-dark-result.webp?v=f55d5250fe",
+      alt: "An Excalidraw board for a lighthouse coast trip switches from dark to light and back. In dark mode the canvas is true black, and the photo of Point Montara keeps its colors in both.",
+    },
+  },
+  "excalidraw-highlight-words": {
+    src: "/store-preview/mods/excalidraw-highlight-words.mp4?v=29facd1a13",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/excalidraw-highlight-words-result.webp?v=a6e154922b",
+      alt: "On the Oregon coast board, the words Friday 3pm in Leave Friday 3pm, bring the camera are highlighted yellow.",
+    },
+  },
+  "excalidraw-paste-table": {
+    src: "/store-preview/mods/excalidraw-paste-table.mp4?v=e7868dc063",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/excalidraw-paste-table-result.webp?v=d659a0d052",
+      alt: "A Day/Stop/Plan table appears in the empty middle of the Oregon coast board.",
+    },
+  },
+  "excalidraw-select-branch": {
+    src: "/store-preview/mods/excalidraw-select-branch.mp4?v=3bc345fcbb",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/excalidraw-select-branch-result.webp?v=74c7e72ead",
+      alt: "Excalidraw coast board: the Newport and Crab lunch boxes turn light yellow, then pink again.",
+    },
+  },
+  "excalidraw-tidy-diagram": {
+    src: "/store-preview/mods/excalidraw-tidy-diagram-coast.mp4?v=e13fd28413",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/excalidraw-tidy-diagram-coast-result.webp?v=e544b94d94",
+      alt: "Oregon coast board: scattered boxes with crossing arrows become a tidy tree, with Leave Friday above Cannon Beach, Newport and Heceta Head, and Sunset walk, Crab lunch and Lighthouse below.",
+    },
+  },
+  "figcraft-simulate-colorblindness": {
+    src: "/store-preview/mods/figcraft-simulate-colorblindness.mp4?v=20cb5a65cb",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/figcraft-simulate-colorblindness-result.webp?v=4f7d946655",
+      alt: "Weekly sales chart with four panels: Online, Pickup, Delivery and Wholesale. With deuteranopia simulated, the red, green and orange panels all turn similar olive tones.",
+    },
+  },
+  "figcraft-stress-test-text": {
+    src: "/store-preview/mods/figcraft-stress-test-text.mp4?v=19b2e1c3d9",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/figcraft-stress-test-text-result.webp?v=7101d1413b",
+      alt: "FigCraft canvas: a coffee item screen beside its stressed copy, where longer accented text runs into the price and past the edge.",
+    },
+  },
+  "opendaw-strip-silence": {
+    src: "/store-preview/mods/opendaw-strip-silence.mp4?v=a4d38783a8",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/opendaw-strip-silence-result.webp?v=74b3d69857",
+      alt: "In openDAW, Strip silence splits one audio clip into three phrases without the gaps. Undo then restores the clip.",
+    },
+  },
+  "openpencil-simulate-colorblindness": {
+    src: "/store-preview/mods/openpencil-simulate-colorblindness.mp4?v=9dfb98deae",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/openpencil-simulate-colorblindness-result.webp?v=ba519e1a6b",
+      alt: "In OpenPencil, choosing Deuteranopia under View > Color vision turns a poster's red poppies and green leaves olive and brown. Choosing Normal brings the colors back.",
+    },
+  },
+  "openpencil-preview-breakpoints": {
+    src: "/store-preview/mods/openpencil-preview-breakpoints.mp4?v=e1b9d7e0ba",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/openpencil-preview-breakpoints-result.webp?v=c21c7d9105",
+      alt: "Preview breakpoints showing a shop page at phone, tablet and desktop widths side by side; the phone view stacks its cards in one column, then the preview closes back to the editor.",
+    },
+  },
+  "photocraft-darkroom": {
+    src: "/store-preview/mods/photocraft-darkroom.mp4?v=39edee143c",
+    width: 1280,
+    height: 720,
+  },
+  "photocraft-separate-texture": {
+    src: "/store-preview/mods/photocraft-separate-texture.mp4?v=f2c38596fc",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/photocraft-separate-texture-result.webp?v=02c82076af",
+      alt: "In PhotoCraft, a generated picture of an orange with water drops and leaves is split into Tone and Texture layers, then the step is undone.",
+    },
+  },
+  "photocraft-check-fringes": {
+    src: "/store-preview/mods/photocraft-check-fringes.mp4?v=41dd111f3f",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/photocraft-check-fringes-result.webp?v=0588d83e6d",
+      alt: "In PhotoCraft's Select and Mask, Check fringes is ticked and blue boxes outline the light halo along the Heceta Head coastline. Then the window closes and the photo looks as before.",
+    },
+  },
+  "vectorcraft-compare-gaps": {
+    src: "/store-preview/mods/vectorcraft-compare-gaps.mp4?v=2b2179b3d5",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/vectorcraft-compare-gaps-result.webp?v=015e9b245e",
+      alt: "In VectorCraft, an orange band marks the wide gap between two of six selected trail badges, labelled 48 pixels against a typical 24.",
+    },
+  },
+  "squoosh-batch-compression": {
+    src: "/store-preview/mods/squoosh-batch-compression.mp4?v=73abc4e07a",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/squoosh-batch-compression-result.webp?v=3f0a64ed62",
+      alt: "In Squoosh, three compressed pictures, snapdragons, a butterfly drawing and a mountain, each show their savings. The start page appears, then all three are compressed again.",
+    },
+  },
+  "squoosh-crop-freely": {
+    src: "/store-preview/mods/squoosh-crop-freely.mp4?v=24d1f2de82",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/squoosh-crop-freely-result.webp?v=25b375c82a",
+      alt: "In Squoosh, a mountain photo is cropped to a 640 by 440 section of the ridge, then restored.",
+    },
+  },
+  "squoosh-limit-size": {
+    src: "/store-preview/mods/squoosh-limit-size.mp4?v=42542388a8",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster: "/store-preview/mods/squoosh-limit-size-result.webp?v=a0c14bc44d",
+      alt: "In Squoosh, a snapdragons photo with a 50 KB limit drops to quality 21 and 49.9 kB, then returns to its earlier settings.",
+    },
+  },
+  "squoosh-presets": {
+    src: "/store-preview/mods/squoosh-presets.mp4?v=9ae3950a90",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster: "/store-preview/mods/squoosh-presets-result.webp?v=438fc9035b",
+      alt: "A lighthouse photo in Squoosh goes through the Web hero, Avatar and Tiny PNG compression recipes in turn. The format, settings and file size shown change with each recipe, then it returns to Web hero.",
+    },
+  },
+  "super-productivity-focus3": {
+    src: "/store-preview/mods/super-productivity-focus3.mp4?v=47521b0b4c",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/super-productivity-focus3-result.webp?v=1df6d9631b",
+      alt: "Super Productivity's Today list with ten tasks, two of them starred. Starring a third leaves only the three starred tasks open; removing its star brings the full list back.",
+    },
+  },
+  "openpencil-remap-fonts": {
+    src: "/store-preview/mods/openpencil-remap-fonts.mp4?v=9c429c6204",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/openpencil-remap-fonts-result.webp?v=a46304f45e",
+      alt: "A Mountain Weather poster in OpenPencil. The Remap fonts dialog changes the handwritten title to Inter, then Undo restores it.",
+    },
+  },
+  "lightcraft-blink-compare": {
+    src: "/store-preview/mods/lightcraft-blink-compare.mp4?v=59d6e8979c",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/lightcraft-blink-compare-result.webp?v=257cd1ed24",
+      alt: "LightCraft showing the Matterhorn side by side in black and white and in color. Blink Compare alternates the two at full size in the same spot, then returns to side by side.",
+    },
+  },
+};
+
+export function modVideo(mod: Mod): ModClip | undefined {
   const clips: Record<string, StoreClip> = videos;
-  return clips[mod.id];
+  return siteClips[mod.id] ?? clips[mod.id];
 }
 
 export const mods = [
   { id: "simple-sidebar", app: "t3", width: 960, height: 600 },
   { id: "mail-priority-inbox", app: "mail", width: 1440, height: 900 },
-  { id: "figcraft-classic-tools", app: "figcraft", width: 1280, height: 800 },
+  { id: "figcraft-classic-tools", app: "figcraft", width: 2880, height: 1800 },
   {
     id: "calendar-conflict-preview",
     app: "calendar",
@@ -27,26 +251,26 @@ export const mods = [
   {
     id: "excalidraw-code-window",
     app: "excalidraw",
-    width: 2720,
-    height: 1588,
+    width: 2880,
+    height: 1800,
   },
   { id: "inbox", app: "t3", width: 960, height: 600 },
   {
     id: "photocraft-history-wipe",
     app: "photocraft",
-    width: 1440,
-    height: 900,
+    width: 1280,
+    height: 800,
   },
   { id: "calendar-focus-blocks", app: "calendar", width: 1860, height: 1215 },
   { id: "mail-compose-dock", app: "mail", width: 1440, height: 900 },
   { id: "mail-unanswered-questions", app: "mail", width: 1440, height: 900 },
-  { id: "calendar-meeting-briefs", app: "calendar", width: 1860, height: 1215 },
+  { id: "calendar-meeting-briefs", app: "calendar" },
   { id: "pdfcraft-compare-ocr", app: "pdfcraft", width: 1280, height: 800 },
   {
     id: "hyperframes-linked-narration",
     app: "hyperframes",
-    width: 1440,
-    height: 900,
+    width: 2880,
+    height: 1800,
   },
   { id: "squoosh-batch-compression", app: "squoosh", width: 1170, height: 942 },
   {
@@ -58,15 +282,15 @@ export const mods = [
   {
     id: "super-productivity-focus3",
     app: "super-productivity",
-    width: 2160,
-    height: 1440,
+    width: 2880,
+    height: 1800,
   },
   { id: "dbeaver-assistant", app: "dbeaver", width: 1600, height: 1116 },
-  { id: "excalidraw-slides", app: "excalidraw", width: 2560, height: 1600 },
-  { id: "excalidraw-dark", app: "excalidraw", width: 2720, height: 1720 },
+  { id: "excalidraw-slides", app: "excalidraw", width: 2880, height: 1800 },
+  { id: "excalidraw-dark", app: "excalidraw", width: 2880, height: 1800 },
   { id: "last-project", app: "t3", width: 1280, height: 800 },
   { id: "opencode-review", app: "opencode", width: 960, height: 600 },
-  { id: "photocraft-darkroom", app: "photocraft", width: 2408, height: 1708 },
+  { id: "photocraft-darkroom", app: "photocraft", width: 1280, height: 720 },
   { id: "figcraft-original-tabs", app: "figcraft", width: 2920, height: 1800 },
   { id: "appflowy-assistant", app: "appflowy", width: 1680, height: 1268 },
   { id: "figcraft-agent-mentions", app: "figcraft", width: 1200, height: 800 },
@@ -125,36 +349,49 @@ export const mods = [
   {
     id: "excalidraw-export-grid",
     app: "excalidraw",
-    width: 2144,
-    height: 1340,
+    width: 2880,
+    height: 1800,
   },
   {
     id: "excalidraw-highlight-words",
     app: "excalidraw",
-    width: 1664,
-    height: 1040,
+    width: 2880,
+    height: 1800,
   },
   {
     id: "excalidraw-insert-equation",
     app: "excalidraw",
-    width: 1536,
-    height: 960,
+    width: 2048,
+    height: 1280,
   },
-  { id: "excalidraw-paste-table", app: "excalidraw", width: 1536, height: 960 },
-  { id: "figcraft-compare-gaps", app: "figcraft", width: 1472, height: 920 },
+  {
+    id: "excalidraw-paste-table",
+    app: "excalidraw",
+    width: 2880,
+    height: 1800,
+  },
+  { id: "figcraft-compare-gaps", app: "figcraft", width: 2880, height: 1800 },
   { id: "figcraft-export-presets", app: "figcraft", width: 2160, height: 1440 },
   { id: "figcraft-merge-shades", app: "figcraft", width: 1920, height: 1200 },
   {
     id: "figcraft-simulate-colorblindness",
     app: "figcraft",
-    width: 1728,
-    height: 1080,
+    width: 2880,
+    height: 1800,
   },
+  { id: "vscode-canvas", app: "vscode", width: 2400, height: 1500 },
+  {
+    id: "vscode-live-component",
+    app: "vscode",
+    width: 1656,
+    height: 1570,
+  },
+  { id: "figcraft-explode-layers", app: "figcraft", width: 2720, height: 1700 },
   {
     id: "figcraft-stress-test-text",
     app: "figcraft",
-    width: 1440,
-    height: 900,
+    width: 2880,
+    height: 1800,
   },
   { id: "figcraft-swatch-pinning", app: "figcraft", width: 1024, height: 640 },
   {
@@ -178,6 +415,7 @@ export const mods = [
     height: 960,
     openApp: true,
   },
+  { id: "ghostty-tag-agent", app: "ghostty", width: 1600, height: 1000 },
   {
     id: "ghostty-toggle-tabs",
     app: "ghostty",
@@ -240,8 +478,13 @@ export const mods = [
     openApp: true,
   },
   { id: "opencode-diff-bookmarks", app: "opencode", width: 1920, height: 1200 },
-  { id: "opendaw-select-alternates", app: "opendaw", width: 832, height: 520 },
-  { id: "opendaw-strip-silence", app: "opendaw", width: 1440, height: 900 },
+  {
+    id: "opendaw-select-alternates",
+    app: "opendaw",
+    width: 2560,
+    height: 1600,
+  },
+  { id: "opendaw-strip-silence", app: "opendaw", width: 2880, height: 1800 },
   {
     id: "openpencil-agent-mentions",
     app: "openpencil",
@@ -264,8 +507,8 @@ export const mods = [
   {
     id: "openpencil-spacing-guides",
     app: "openpencil",
-    width: 1848,
-    height: 1280,
+    width: 2880,
+    height: 1880,
   },
   {
     id: "openpencil-stress-test-text",
@@ -279,17 +522,22 @@ export const mods = [
     width: 1920,
     height: 1200,
   },
-  { id: "openslide-loop-slides", app: "openslide", width: 2240, height: 1400 },
+  { id: "openslide-loop-slides", app: "openslide", width: 2880, height: 1800 },
   {
     id: "openslide-print-handouts",
     app: "openslide",
-    width: 2240,
-    height: 1400,
+    width: 2880,
+    height: 1800,
   },
   { id: "openslide-skip-slides", app: "openslide", width: 2400, height: 1500 },
-  { id: "openslide-speaker-notes", app: "openslide", width: 898, height: 780 },
+  {
+    id: "openslide-speaker-notes",
+    app: "openslide",
+    width: 2400,
+    height: 1600,
+  },
   { id: "pdfcraft-agent-mentions", app: "pdfcraft", width: 1600, height: 1000 },
-  { id: "pdfcraft-find-blanks", app: "pdfcraft", width: 896, height: 560 },
+  { id: "pdfcraft-find-blanks", app: "pdfcraft", width: 2560, height: 1600 },
   {
     id: "photocraft-separate-texture",
     app: "photocraft",
@@ -438,16 +686,22 @@ export const mods = [
   { id: "comfyui-compare-workflows", app: "comfyui", width: 1280, height: 800 },
   { id: "comfyui-trace-inputs", app: "comfyui", width: 1280, height: 800 },
   {
+    id: "excalidraw-run-diagram",
+    app: "excalidraw",
+    width: 2560,
+    height: 1520,
+  },
+  {
     id: "excalidraw-select-branch",
     app: "excalidraw",
-    width: 1440,
-    height: 900,
+    width: 2880,
+    height: 1800,
   },
   {
     id: "excalidraw-tidy-diagram",
     app: "excalidraw",
-    width: 1440,
-    height: 900,
+    width: 2880,
+    height: 1800,
   },
   {
     id: "gridcraft-compare-sheets",
@@ -464,8 +718,8 @@ export const mods = [
   {
     id: "hyperframes-copy-chapters",
     app: "hyperframes",
-    width: 1600,
-    height: 1000,
+    width: 2880,
+    height: 1800,
   },
   {
     id: "mailspring-split-inbox",
@@ -484,8 +738,8 @@ export const mods = [
   {
     id: "super-productivity-quick-capture",
     app: "super-productivity",
-    width: 1600,
-    height: 1000,
+    width: 2880,
+    height: 1800,
   },
   {
     id: "univer-highlight-duplicates",
@@ -505,17 +759,22 @@ export const mods = [
   { id: "immich-compare-details", app: "immich", width: 1408, height: 880 },
   { id: "immich-rank-sharpness", app: "immich", width: 1408, height: 880 },
   { id: "posthog-pin-baseline", app: "posthog", width: 1600, height: 1000 },
-  { id: "univer-keep-latest", app: "univer", width: 1280, height: 800 },
+  { id: "univer-keep-latest", app: "univer", width: 2880, height: 1800 },
   { id: "clips-copy-chapters", app: "clips", width: 1184, height: 740 },
   { id: "clips-loop-selection", app: "clips", width: 1216, height: 760 },
   { id: "design-check-tap-zones", app: "design", width: 1056, height: 660 },
   { id: "design-stress-text", app: "design", width: 1472, height: 920 },
   { id: "drawdb-copy-join", app: "drawdb", width: 1280, height: 800 },
   { id: "drawdb-find-unindexed-keys", app: "drawdb", width: 1280, height: 800 },
-  { id: "stackedit-paste-table", app: "stackedit", width: 1280, height: 800 },
-  { id: "stackedit-check-anchors", app: "stackedit", width: 1568, height: 980 },
-  { id: "mermaid-rename-node", app: "mermaid", width: 1360, height: 850 },
-  { id: "mermaid-number-edges", app: "mermaid", width: 1360, height: 850 },
+  { id: "stackedit-paste-table", app: "stackedit", width: 2880, height: 1800 },
+  {
+    id: "stackedit-check-anchors",
+    app: "stackedit",
+    width: 2880,
+    height: 1800,
+  },
+  { id: "mermaid-rename-node", app: "mermaid", width: 2880, height: 1800 },
+  { id: "mermaid-number-edges", app: "mermaid", width: 2880, height: 1800 },
   {
     id: "plannotator-check-overlaps",
     app: "plannotator",
@@ -543,20 +802,20 @@ export const mods = [
   {
     id: "svgedit-select-matching-paint",
     app: "svgedit",
-    width: 1280,
-    height: 800,
+    width: 2880,
+    height: 1800,
   },
-  { id: "svgedit-merge-shades", app: "svgedit", width: 1280, height: 800 },
-  { id: "graphviz-trace-branch", app: "graphviz", width: 1280, height: 800 },
-  { id: "graphviz-shortest-route", app: "graphviz", width: 1280, height: 800 },
+  { id: "svgedit-merge-shades", app: "svgedit", width: 2880, height: 1800 },
+  { id: "graphviz-trace-branch", app: "graphviz", width: 2880, height: 1800 },
+  { id: "graphviz-shortest-route", app: "graphviz", width: 2880, height: 1800 },
   { id: "jsoncrack-create-patch", app: "jsoncrack", width: 1280, height: 800 },
   { id: "jsoncrack-find-outliers", app: "jsoncrack", width: 1280, height: 800 },
   { id: "dbeaver-compare-results", app: "dbeaver", width: 1440, height: 900 },
   {
     id: "figcraft-check-tap-zones",
     app: "figcraft",
-    width: 1600,
-    height: 1000,
+    width: 2880,
+    height: 1800,
   },
   {
     id: "openpencil-preview-breakpoints",
@@ -567,14 +826,14 @@ export const mods = [
   {
     id: "openslide-speaker-teleprompter",
     app: "openslide",
-    width: 1600,
-    height: 1000,
+    width: 2880,
+    height: 1800,
   },
   {
     id: "hyperframes-zoom-clicks",
     app: "hyperframes",
-    width: 1440,
-    height: 900,
+    width: 2880,
+    height: 1800,
   },
   {
     id: "pdfcraft-interleave-scans",
@@ -583,8 +842,8 @@ export const mods = [
     height: 1600,
   },
   { id: "pdfcraft-split-spreads", app: "pdfcraft", width: 2560, height: 1600 },
-  { id: "jspaint-mirror-brush", app: "jspaint", width: 1280, height: 800 },
-  { id: "jspaint-tile-preview", app: "jspaint", width: 1280, height: 800 },
+  { id: "jspaint-mirror-brush", app: "jspaint", width: 2880, height: 1800 },
+  { id: "jspaint-tile-preview", app: "jspaint", width: 1920, height: 1200 },
   {
     id: "deckcraft-estimate-pacing",
     app: "deckcraft",
@@ -597,12 +856,12 @@ export const mods = [
     width: 2208,
     height: 1380,
   },
-  { id: "wordcraft-find-repeats", app: "wordcraft", width: 2360, height: 1475 },
+  { id: "wordcraft-find-repeats", app: "wordcraft", width: 2720, height: 1700 },
   {
     id: "wordcraft-check-acronyms",
     app: "wordcraft",
-    width: 2360,
-    height: 1475,
+    width: 2720,
+    height: 1700,
   },
   {
     id: "designcraft-size-cover",
@@ -623,8 +882,8 @@ export const mods = [
   {
     id: "soundcraft-select-alternates",
     app: "soundcraft",
-    width: 1280,
-    height: 800,
+    width: 2560,
+    height: 1600,
   },
   {
     id: "soundcraft-strum-chords",
@@ -678,14 +937,14 @@ export const mods = [
   {
     id: "vectorcraft-compare-gaps",
     app: "vectorcraft",
-    width: 1280,
-    height: 800,
+    width: 2880,
+    height: 1800,
   },
   {
     id: "vectorcraft-flag-fractional-edges",
     app: "vectorcraft",
-    width: 1280,
-    height: 800,
+    width: 2880,
+    height: 1800,
   },
   {
     id: "lightcraft-focus-peaking",
@@ -743,8 +1002,13 @@ export const mods = [
     height: 820,
   },
   { id: "presenton-comments", app: "presenton", width: 1440, height: 1020 },
-  { id: "presenton-flag-overflow", app: "presenton", width: 1344, height: 840 },
-  { id: "pireel-import-captions", app: "pireel", width: 700, height: 438 },
+  {
+    id: "presenton-flag-overflow",
+    app: "presenton",
+    width: 2880,
+    height: 1800,
+  },
+  { id: "pireel-import-captions", app: "pireel", width: 2560, height: 1600 },
   { id: "pireel-correct-all", app: "pireel", width: 706, height: 652 },
   {
     id: "musescore-find-parallels",
@@ -756,29 +1020,93 @@ export const mods = [
   {
     id: "musescore-check-page-turns",
     app: "musescore",
-    width: 1600,
-    height: 1000,
+    width: 1920,
+    height: 960,
     openApp: true,
   },
   {
     id: "audacity-detect-plosives",
     app: "audacity",
-    width: 1600,
-    height: 1000,
+    width: 3456,
+    height: 2160,
     openApp: true,
   },
   {
     id: "audacity-tame-sibilance",
     app: "audacity",
-    width: 1344,
-    height: 840,
+    width: 1920,
+    height: 960,
     openApp: true,
   },
 ] as const;
 export type Mod = (typeof mods)[number];
+
+export const isReleasedMod = (mod: Mod) =>
+  isReleased(mod.id) && isReleased(mod.app);
 export type ModAppId = Mod["app"];
 
+// Replaced pictures keep their paths. The start of the file hash refreshes caches.
+export const pictureRevisions: Record<string, string> = {
+  "audacity-detect-plosives": "9ee3e362ff",
+  "audacity-tame-sibilance": "73ad9d3980",
+  "excalidraw-code-window": "2b126e2582",
+  "excalidraw-dark": "54384f867c",
+  "excalidraw-export-grid": "10dedf9868",
+  "excalidraw-highlight-words": "82b83dbe9c",
+  "excalidraw-paste-table": "5ec2bb5eeb",
+  "excalidraw-select-branch": "03fccef039",
+  "excalidraw-slides": "12e18accae",
+  "excalidraw-tidy-diagram": "a6ab39d893",
+  "excalidraw-tidy-diagram-before": "b835285028",
+  "figcraft-check-tap-zones": "220730f9da",
+  "figcraft-classic-tools": "b55497cfde",
+  "figcraft-compare-gaps": "36da55f0eb",
+  "figcraft-simulate-colorblindness": "aec3ab0e8c",
+  "figcraft-simulate-colorblindness-before": "6631c4d747",
+  "figcraft-stress-test-text": "884ce6fec4",
+  "graphviz-shortest-route": "3edcc9c64f",
+  "graphviz-trace-branch": "7d65edc257",
+  "hyperframes-copy-chapters": "7ac7d81b6a",
+  "hyperframes-linked-narration": "43edf933a8",
+  "hyperframes-linked-narration-after": "f433b257c5",
+  "hyperframes-zoom-clicks": "8fe4df8a83",
+  "jspaint-mirror-brush": "aa5f44a7a7",
+  "jspaint-tile-preview": "8847d6c6ca",
+  "mermaid-number-edges": "20d32fe235",
+  "mermaid-rename-node": "e0632d44ee",
+  "musescore-check-page-turns": "3eb62763dd",
+  "opendaw-strip-silence": "409be65642",
+  "openslide-loop-slides": "cec0c91b7b",
+  "openslide-print-handouts": "b93e83da6b",
+  "openslide-print-handouts-detail": "931acd1141",
+  "openslide-speaker-teleprompter": "6ce9462039",
+  "pdfcraft-find-blanks": "9b53f249a6",
+  "pireel-import-captions": "d456ab5dc8",
+  "soundcraft-select-alternates": "b63d1911f2",
+  "squoosh-choose-background": "acb10bcec8",
+  "stackedit-check-anchors": "f7a121b7fb",
+  "stackedit-paste-table": "8cb6250f3c",
+  "super-productivity-focus3": "2963374cc7",
+  "super-productivity-quick-capture": "3a736056ff",
+  "svgedit-merge-shades": "e4bef10ce9",
+  "svgedit-select-matching-paint": "894589ae45",
+  "univer-keep-latest": "840f7ff892",
+  "vectorcraft-compare-gaps": "15c4840271",
+  "vectorcraft-flag-fractional-edges": "41d151e55d",
+  "wordcraft-check-acronyms": "15656729a3",
+  "wordcraft-find-repeats": "ea407ac482",
+};
+
+export function modPicture(name: string) {
+  const revision = pictureRevisions[name];
+  return `/store-preview/mods/${name}.webp${revision ? "?v=" + revision : ""}`;
+}
+
 export function modImage(mod: Mod) {
+  if (mod.id === "photocraft-darkroom")
+    return "/store-preview/mods/photocraft-darkroom.webp?v=b9eda91446";
+  if (mod.id === "photocraft-history-wipe")
+    return "/store-preview/mods/photocraft-history-wipe.webp?v=3e33b6e4da";
   if (mod.id === "helio-custom-scale") return "/store-preview/apps/helio.webp";
   if (mod.id === "squoosh-batch-compression")
     return "/store-preview/mods/squoosh-batch-compression-detail.webp";
@@ -787,10 +1115,29 @@ export function modImage(mod: Mod) {
     mod.id === "storybook-viewport-bar"
   )
     return "/store-preview/mods/" + mod.id + ".webp?v=7e0c4a20a2";
-  return "width" in mod ? "/store-preview/mods/" + mod.id + ".webp" : undefined;
+  if (mod.id === "mail-compose-dock" || mod.id === "calendar-conflict-preview")
+    return "/store-preview/mods/" + mod.id + "-2.webp";
+  return "width" in mod ? modPicture(mod.id) : undefined;
 }
+
+/** The full-size still that goes with the mod's clip. */
+export function modPoster(mod: Mod) {
+  return modVideo(mod)?.alone?.poster ?? modImage(mod);
+}
+
+/** Cards and rows show an 800 pixel copy of that still. Export it again with the still. */
+export function modCardPoster(mod: Mod) {
+  return (
+    modVideo(mod)?.alone?.poster.replace(".webp", "-800.webp") ?? modImage(mod)
+  );
+}
+
 export const illustratedMods = [
+  "vscode-canvas",
+  "vscode-live-component",
+  "ghostty-tag-agent",
   "photocraft-darkroom",
+  "figcraft-explode-layers",
   "pdfcraft-find-blanks",
   "zed-open-workspace",
   "opendaw-strip-silence",
@@ -827,7 +1174,7 @@ export const illustratedMods = [
   "figcraft-classic-tools",
   "figcraft-compare-gaps",
   "figcraft-stress-test-text",
-  "excalidraw-dark",
+  "excalidraw-tidy-diagram",
   "excalidraw-code-window",
   "simple-sidebar",
   "browser-element-picker",
@@ -915,14 +1262,14 @@ export const illustratedMods = [
 ].flatMap((id) => mods.find((mod) => mod.id === id) ?? []);
 
 export const featuredMods = illustratedMods.filter(
-  (mod) => canPromote(mod.app) && modImage(mod),
+  (mod) => isReleased(mod.app) && canPromote(mod.app) && modImage(mod),
 );
 
 // Lead each shelf with a mod that makes sense without knowing the app's field.
 export const everydayMods = [
   "excalidraw-tidy-diagram",
   "figcraft-classic-tools",
-  "excalidraw-dark",
+  "excalidraw-code-window",
   "simple-sidebar",
   "browser-element-picker",
   "zed-open-workspace",
@@ -952,7 +1299,10 @@ export const modAppIds = [...new Set(mods.map((mod) => mod.app))];
 export const modsForApp = (app: string) =>
   mods.filter((mod) => mod.app === app);
 
-const groups = new Map(apps.map((app) => [app.id, groupForApp(app)]));
+const groups = new Map([
+  ...apps.map((app) => [app.id, groupForApp(app)] as const),
+  ...unlistedHosts.map((host) => [host.id, host.group] as const),
+]);
 export const modsInGroup = (id: AppGroupId) =>
   mods.filter((mod) => groups.get(mod.app) === id);
 

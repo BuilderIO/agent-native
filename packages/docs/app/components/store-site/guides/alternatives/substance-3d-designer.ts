@@ -16,7 +16,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/substance-3d-designer/stone-designer.webp",
         alt: "A stone material in Substance 3D Designer, shown as connected blocks, on a cylinder and as a flat image",
         caption:
-          "A stone wall in Substance 3D Designer: the blocks that build it, the result on a model, and the flat image. Adobe’s own picture.",
+          "A stone wall in Substance 3D Designer: the blocks that build it, the result on a model, and the flat image.",
         source:
           "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/home",
       },
@@ -26,39 +26,11 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
         "In Substance 3D Designer you never paint a brick wall. You connect blocks: one makes the brick pattern, another chips the edges, another adds dirt. Change a block near the start and everything after it follows. It’s satisfying when it works and bewildering when the web of lines gets big.",
       good: [
         "**Nothing you make is final.** Change the size of the pattern a week later, and the wear you added on top stays.",
-        "**It’s hard to outgrow.** One artist uses it for seamless materials of just about any complexity. Another makes whole sets of leaf shapes in it without sculpting one.",
         "**Your materials keep their controls in Painter.** Whoever paints with your material can still move the sliders you chose to share.",
       ],
       bad: [
-        "**Big materials turn into noodle soup.** That’s one person’s name for the tangle of lines, and the reason they never got on with it. Name and group your blocks from the start.",
-        "**Simple things can take several steps.** One person needed three blocks to draw a rectangle with rounded corners.",
-        "**Buying it doesn’t always feel like owning it.** People complain most about it belonging to Adobe. One says they bought a lifetime license before Adobe took over and then saw the app go subscription-only.",
-      ],
-      quotes: [
-        {
-          text: "Personally I use substance designer since its ideal for making seamless materials of just about every complexity",
-          source: "Bluesky, 2025",
-          url: "https://bsky.app/profile/7hrone.bsky.social/post/3lmdflvtaoc2q",
-          kind: "good",
-        },
-        {
-          text: "Oh substance designer, I forgot about your learning curve but love the results you give back",
-          source: "Bluesky, 2024",
-          url: "https://bsky.app/profile/cryptidmutt.bsky.social/post/3lco452ftp22a",
-          kind: "good",
-        },
-        {
-          text: "The problem is that I'm a bear of little brain and once it gets to noodle soup territory, my synapses go on strike.",
-          source: "Bluesky, 2025",
-          url: "https://bsky.app/profile/owenrichardscgi.bsky.social/post/3ltr62xnans2w",
-          kind: "bad",
-        },
-        {
-          text: "Is it weird to anyone else that, in Substance Designer, to make something as simple as a rectangle shape with rounded corners, I need to use 3 different nodes?",
-          source: "Bluesky, 2023",
-          url: "https://bsky.app/profile/viridianth.bsky.social/post/3kbb77mu6js2x",
-          kind: "bad",
-        },
+        "**Big materials take work.** One artist says complex materials take a lot of effort to make. Name and group your blocks from the start.",
+        "**Adobe sells it only as part of a subscription.** Steam still sells a one-time version.",
       ],
       link: [
         "Visit Substance 3D Designer",
@@ -80,30 +52,12 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
           ],
         },
         {
-          q: "Is Substance 3D Designer hard to learn?",
-          a: "**It depends on what you want to make.** One person made several usable textures for their models after a single day. On day two, another was enjoying it but lost among too many blocks.",
-          sources: [
-            [
-              "One user on learning Designer in a day",
-              "https://bsky.app/profile/met4l-h4ven.bsky.social/post/3mgmgnov53c2i",
-            ],
-            [
-              "A user on Designer",
-              "https://bsky.app/profile/alveria.bsky.social/post/3lggqqgstx22v",
-            ],
-          ],
-        },
-        {
           q: "Does Substance 3D Designer work on Linux?",
-          a: "**Yes, but one person found it mostly unusable.** Steam lists a Linux version. Theirs started fine, then crashed at random when they used certain blocks.",
+          a: "**Yes, through Steam.** Steam lists a Linux version.",
           sources: [
             [
               "Designer on Steam",
               "https://store.steampowered.com/app/4329280/",
-            ],
-            [
-              "Another user on Designer",
-              "https://bsky.app/profile/haffisnatten.bsky.social/post/3lw2b7ckkdc26",
             ],
           ],
         },
@@ -126,11 +80,9 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Material Maker is built on the same idea as Designer. You drop in a pattern, connect it to a color or a noise, and watch the result on a model. It’s built with the Godot game engine.",
+          "Material Maker is built on the same idea as Designer. You drop in a pattern, connect it to a color or a noise, and watch the result on a model. It’s built with the Godot game engine. One person found it easier and more enjoyable than Designer.",
         good: [
-          "**One person likes it better than Designer.** They tried it after Adobe’s takeover, found it easier and more enjoyable, and called Designer clumsy.",
-          "**You can end up making textures for fun.** One game maker only wanted help with bumpy surfaces, then found that making whole textures from scratch was fun.",
-          "**It suits stylized games as well as realistic ones.** One person used it for fake pixel art, so they can change the pattern or colors and the details follow.",
+          "**See the pattern on a model as you work.** Material Maker shows the flat image alongside it, so you can spot a repeat that looks odd around a corner.",
         ],
         bad: [
           "**Painter won’t get your sliders.** Material Maker doesn’t make the SBSAR files Designer hands over, so whoever paints with your material gets finished images.",
@@ -147,12 +99,6 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
             text: "It's free and fabulous.",
             source: "Hacker News, 2025",
             url: "https://news.ycombinator.com/item?id=44663316",
-            kind: "good",
-          },
-          {
-            text: "I honestly only got Material Maker to help me out with making some normal maps but it turns out making your own textures from scratch is actually pretty fun",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/youmegravity.itch.io/post/3myhiq3lzws2m",
             kind: "good",
           },
         ],
@@ -187,34 +133,33 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
     materialcraft: {
       intro:
         "A free app laid out like Designer, with a large library and a lot still being finished.",
-      good: "**It can rebuild a Designer project from its SBS file.** We opened eight finished materials that people had shared, and five gave usable images. The window is laid out like Designer’s too.",
-      bad: "**Detailed materials can stop with an error.** A bark and a stone floor did, and some wood planks were still running after seven minutes. Colors from a Designer project can also come out pale until you change one export setting.",
+      good: "**Build a tile from simple shapes.** Get installs the web edition. We made the glazed tile below with MaterialCraft’s command-line tool on a Mac.",
+      bad: "**Check fine detail at the size you need.** Dirt 4 gave us an error at 1024 pixels with MaterialCraft’s Mac command-line tool. Try a smaller pattern before committing to a large surface.",
       slides: [
         {
           src: "/store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp",
           alt: "A glazed green tile in MaterialCraft, with its connected blocks at the top, the tile on a rounded cube and one of its images below",
           caption:
-            "A glazed tile in MaterialCraft 0.5.0, with its connected blocks at the top.",
+            "A glazed tile in MaterialCraft 0.5.0 on Mac, with its connected blocks at the top.",
         },
         {
           src: "/store-preview/guides/substance-3d-designer/tile-render-materialcraft.webp",
           alt: "A glazed green tile material on a preview ball, rendered in MaterialCraft",
           caption:
-            "A glazed tile built from connected blocks in MaterialCraft.",
+            "A glazed tile rendered with MaterialCraft’s command-line tool on a Mac.",
         },
       ],
       review: {
         intro:
-          "MaterialCraft puts things where Designer users expect them: a library on the left, connected blocks in the middle and the model beside them. It’s only weeks old. You’ll recognize how it works long before you can rely on it.",
+          "MaterialCraft puts things where Designer users expect them: a library on the left, connected blocks in the middle and the model below them. It’s only weeks old. You’ll recognize how it works long before you can rely on it.",
         good: [
           "**Your habits carry over.** Its documentation describes the same way of working: search for a block with the space bar, connect it, and adjust it in a panel on the right.",
-          "**Most of its library works.** We tried all 180 ready-made patterns, noises and materials with its command-line tool. At a common texture size, 163 of them worked.",
+          "**Most of its library works.** With the Mac command-line tool, 163 of 180 patterns, noises and materials worked at 1024 pixels.",
           "**An AI agent can build a material for you.** The makers say an agent can use every command in the app, so you can describe a surface and then change the blocks yourself.",
         ],
         bad: [
-          "**Bought SBS files are still hit and miss.** In version 0.5, one owner’s test material worked at 512 pixels, though too bright, and failed at 1024.",
-          "**Some ready-made noises break at larger sizes.** Dirt 4, for example, shows an error above 512 pixels, and most game textures are larger than that.",
-          "**Its future shape isn’t settled.** The makers have already replaced the whole library once. The materials pictured on its project page came from the old one.",
+          "**Some ready-made noises break at larger sizes.** A pattern that looks right in a small preview can fail when you increase the resolution.",
+          "**The project page shows an earlier library.** Check the current list before counting on a particular material.",
         ],
         quotes: [
           {
@@ -227,7 +172,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Is a bright pink block in MaterialCraft my mistake?",
-            a: "**No, it means the block failed.** Some noises hit a built-in limit. Dirt 4 works at 512 pixels and fails at 1024, so try a smaller size or a different noise.",
+            a: "**No, it means the block failed.** Some noises hit a built-in limit. One user reported that Dirt 4 worked at 512 pixels and failed at 1024. Try a smaller size or a different noise.",
             sources: [
               [
                 "MaterialCraft issue 409",
@@ -241,15 +186,15 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
           },
           {
             q: "Can someone adjust my MaterialCraft material without MaterialCraft?",
-            a: "**Yes, but only in TextureCraft’s desktop app.** The makers say your sliders stay live there. Painter can’t read the file, so send finished images to anyone who uses it.",
+            a: "**No.** TextureCraft’s guide says you can adjust a linked material in its desktop app, but only if MaterialCraft is installed too. Painter can’t read the file, so send finished images to anyone who doesn’t have both apps.",
             sources: [
               [
                 "MaterialCraft’s documentation",
                 "https://github.com/storytold/materialcraft/blob/v0.5.0/README.md",
               ],
               [
-                "TextureCraft’s roadmap",
-                "https://github.com/storytold/texturecraft/blob/v0.7.4/ROADMAP.md",
+                "TextureCraft’s guide to linked materials",
+                "https://github.com/storytold/texturecraft/blob/v0.7.4/docs/features.md#layers-masks-and-smart-materials",
               ],
             ],
           },
@@ -268,7 +213,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
   ],
   compatibility: {
     heading: "Can I bring my Designer projects?",
-    body: "**Open a copy, and trust your eyes more than the file name.** A material can open and still look different. MaterialCraft gave us usable images from five of the eight shared SBS projects we tried. Two stopped with an error and one didn’t finish. Its makers don’t promise that a project survives the trip there and back, so don’t delete the original. Material Maker doesn’t list SBS projects among the files it opens, so you’d rebuild them.\n\nA published SBSAR is different. It holds the sliders, not the steps, so ask for the SBS project if you need to change how a material was built.",
+    body: "**We tried 12 Designer projects in MaterialCraft’s web edition. All 12 opened in MaterialCraft, 7 of the 12 saved copies opened in Designer with our change in place and no repair, and 4 of those 7 looked right to both of our AI readers.** The five that came back without our change are metals built from the same blocks. Keep the original SBS project and its resources folder together, and try a copy before you give up Designer. Material Maker doesn’t list SBS projects among the files it opens, so you’d rebuild them.\n\nA published SBSAR is different. It holds the sliders, not the steps, so ask for the SBS project if you need to change how a material was built.",
     evidence: {
       label: "Adobe on SBSAR files",
       href: "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/publishing-substance-3d-asset-files-sbsar",

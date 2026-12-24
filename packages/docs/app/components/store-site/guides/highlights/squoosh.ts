@@ -12,12 +12,6 @@ export const squooshHighlights: ReviewQuote[] = [
   },
   {
     kind: "good",
-    text: "I use squoosh to compress images for my website because I like that it lets me fiddle around with things while also showing an instant preview.",
-    source: "Bluesky, 2026",
-    url: "https://bsky.app/profile/mrnnki.com/post/3mwnyjdc26s25",
-  },
-  {
-    kind: "good",
     text: "I love squoosh! It’s been one of the few PWAs I have installed and actually use regularly.",
     source: "Hacker News, 2025",
     url: "https://news.ycombinator.com/item?id=46279333",

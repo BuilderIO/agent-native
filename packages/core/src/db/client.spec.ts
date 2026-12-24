@@ -188,13 +188,13 @@ describe("PGlite dev reloads", () => {
     try {
       writeLock("live");
       await expect(getPgliteClient(`pglite:${dataDir}`)).rejects.toThrow(
-        /already owned by process/,
+        /already owned by process[\s\S]*Close `pnpm dev` first/,
       );
       expect(readLock().token).toBe("live");
 
       writeLock("taken-while-probing");
       await expect(getPgliteClient(`pglite:${dataDir}`)).rejects.toThrow(
-        /already owned by process/,
+        /already owned by process[\s\S]*Close `pnpm dev` first/,
       );
       expect(readLock().token).toBe("racer");
 

@@ -142,7 +142,7 @@ import { ssrfSafeFetch } from "@agent-native/core/extensions/url-safety";
 const res = await ssrfSafeFetch(userProvidedUrl, {}, { maxRedirects: 3 });
 ```
 
-`ssrfSafeFetch` 阻止私人/內部目標，在連線時重新檢查解析的 IP（DNS 重新綁定），並重新驗證每個重新導向躍點，以便公開 URL 無法重新導向到私人網路。擴充功能 iframe 代理、`upload-image` 和設計權杖匯入器都透過它進行路由。對於僅飛行前檢查，請使用 `isBlockedExtensionUrlWithDns(url)` 和 `redirect: "manual"`。
+`ssrfSafeFetch` 阻止私人/內部目標，在連線時重新檢查解析的 IP（DNS 重新綁定），並重新驗證每個重新導向躍點，以便公開 URL 無法重新導向到私人網路。`upload-image` 和設計權杖匯入器都透過它進行路由。對於僅飛行前檢查，請使用 `isBlockedExtensionUrlWithDns(url)` 和 `redirect: "manual"`。
 
 ## 資料範圍 {#data-scoping}
 

@@ -173,7 +173,7 @@ return { message: `Welcome, ${name}.` };
 
 **`Directory "my-app" already exists.`** اختر اسمًا آخر أو احذف المجلد إذا لم تعد بحاجة إليه.
 
-**`PGlite database directory "./data/pglite" is already owned by process`.** لا يمكن فتح قاعدة البيانات المحلية إلا ببرنامج واحد في كل مرة. إذا شغّلت `pnpm dev` مرة ثانية للتطبيق نفسه، فسيظهر عنوان لكن الصفحات لن تعمل. عُد إلى الطرفية الأولى أو أوقف العملية فيها بالضغط على `Ctrl+C`. تتطلب أوامر قراءة قاعدة البيانات مثل `pnpm action db-schema` أيضًا إيقاف `pnpm dev`.
+**`PGlite database directory "./data/pglite" is already owned by process`.** لا يمكن فتح قاعدة البيانات المحلية إلا ببرنامج واحد في كل مرة. إذا شغّلت `pnpm dev` مرة ثانية للتطبيق نفسه، فسيظهر عنوان لكن الصفحات لن تعمل. عُد إلى الطرفية الأولى أو أوقف العملية فيها بالضغط على `Ctrl+C`. يعمل الأمران `pnpm action db-schema` و`pnpm action db-query` حتى أثناء تشغيل `pnpm dev`.
 
 **`Port 8080 was in use`.** يستخدم برنامج آخر هذا المنفذ. استخدم العنوان الظاهر في الطرفية.
 

@@ -14,9 +14,9 @@ export const photoshop: OriginalGuide = {
   slides: [
     {
       src: "/store-preview/samples/curves-photoshop-window.webp",
-      alt: "The same sunset in Photoshop with the Curves properties open",
+      alt: "A sunset in Photoshop with the Curves properties open",
       caption:
-        "Photoshop puts Curves in the same spot with a shorter graph, so more of the layer list stays in view.",
+        "Photoshop shows the Curves graph above the Layers panel. The adjustment sits on its own layer above the photo.",
     },
     {
       src: "/store-preview/samples/riviera-photoshop.webp",
@@ -41,30 +41,12 @@ export const photoshop: OriginalGuide = {
     ],
   ],
   guideLink: "Compare free Photoshop alternatives",
-  performance: {
-    summary:
-      "Photoshop wrote the PNG in about half the time of either alternative. PhotoCraft came close to Photoshop when opening the large PSD, while Compositor 1.9.5 needed just over a second.",
-    scope:
-      "Opening, saving and exporting a 340 MB PSD, plus blurring a separate 4K PNG, on one M4 Max. We haven’t timed saving or blur in Compositor.",
-    method:
-      "We haven’t graded speed yet. The apps ran in a fixed order, and some times varied by more than 15% from run to run. We’ll grade it once we’ve timed the same four tasks in Photoshop, PhotoCraft and Compositor, taking turns. The times here are medians of at least three runs, and each small chart compares speed within one task.",
-    limits:
-      "We tested on one M4 Max with warm caches. Compositor’s times are from version 1.9.5. The fixed order, different zoom levels and low scratch space may have affected the results. PNG timing starts at the final Save confirmation, so it excludes earlier preparation. Photoshop showed a scratch space warning at every launch, and the launch times include that delay.",
-    evidence: "Test files and measurements",
-    extraEvidence: "Layer shortcut tests",
-    shortLabels: {
-      "Open a 340 MB PSD": "Open PSD",
-      "Write PNG after Save": "Write PNG",
-      "Save a layered PSD": "Save PSD",
-      "Repeat a 20 px Gaussian blur on a separate 4K PNG": "Blur",
-    },
-  },
   studies: [
     {
       kind: "images",
       id: "color-adjustments",
       heading: "How closely do the colors match?",
-      body: "All three editors kept the 12 layers in this Hubble photograph. Only two kept its colors. Photoshop reproduced the original exactly, and we could barely tell PhotoCraft’s version apart. Compositor turned the nebula yellow. Every pixel in its PNG had a blue value of zero.",
+      body: "All three Mac apps kept the 12 layers in this Hubble photograph. Only two kept its colors. Photoshop reproduced the original exactly, and we could barely tell PhotoCraft’s version apart. Compositor turned the nebula yellow. Every pixel in its PNG had a blue value of zero.",
       images: [
         {
           label: "Photoshop",
@@ -114,7 +96,7 @@ export const photoshop: OriginalGuide = {
       id: "template-test",
       heading: "Can you keep editing a Photoshop template?",
       result:
-        "A travel poster ought to be easy to reuse. Change the city, keep the design. When we changed Nice to Lyon on this poster, Photoshop and PhotoCraft exported the full name. Compositor’s PNG stopped at LYO.",
+        "A travel poster ought to be easy to reuse. Change the city, keep the design. When we changed Nice to Lyon in the Mac apps, Photoshop and PhotoCraft exported the full name. Compositor’s PNG stopped at LYO.",
       advice:
         "A missing font can change a layout in Photoshop, too. Here, Arial Bold was installed on the same Mac for all three apps. PhotoCraft’s PSD kept the name editable in Photoshop. Compositor 1.9.5 turned it into an image, missing letter and all.",
       original: {
@@ -146,7 +128,7 @@ export const photoshop: OriginalGuide = {
       },
       more: {
         heading: "Layers and Smart Objects",
-        body: "If a client needs to swap a product shot next week, a Smart Object keeps the original artwork available inside the layout. PhotoCraft preserved all 14 Smart Object placements in a 271-layer illustration we brought back to Photoshop. In a separate template, Compositor turned all 12 into ordinary image layers. You can still move the pictures, but you lose the link to the originals.",
+        body: "If a client needs to swap a product shot next week, a Smart Object keeps the original artwork available inside the layout. PhotoCraft’s Mac app kept all 14 Smart Object placements when we hid a group in an illustration and reopened the PSD in Photoshop. In a different template, Compositor turned all 12 Smart Objects into ordinary image layers. You can still move the pictures, but you lose the link to the originals.",
         label: "See the layer comparison",
         href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/template-edits.md#opening-photocrafts-revision-in-photoshop",
       },

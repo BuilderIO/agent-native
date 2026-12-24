@@ -18,7 +18,7 @@ description: "Slack, Microsoft Teams, Discord इंटरैक्शन, ई�
 - **अपने एजेंट को ईमेल करें** जैसे पते पर `agent@yourcompany.com` - यह थ्रेड में ही उत्तर देता है, बिल्कुल एक सहकर्मी की तरह।
 - **अपने एजेंट को एक थ्रेड पर भेजें** - यह आपके पूछने पर पढ़ेगा और तुरंत शामिल हो जाएगा।
 - **एजेंट को Slack** पर DM करें, या इसे किसी भी चैनल में `@mention` करें।
-- \*\*एजेंट को अपने फोन से टेलीग्राम या व्हाट्सएप पर संदेश भेजें।
+- एजेंट को अपने फोन से **टेलीग्राम या व्हाट्सएप पर संदेश भेजें।**
 - **वही एजेंट, वही मेमोरी।** आप इसे Slack पर जो भी बताते हैं वह बाद में ईमेल करने पर याद रखा जाता है। वेब चैट और बाहरी संदेश एक थ्रेड इतिहास साझा करते हैं।
 - **एक संदेश से दूसरे टूल पर कार्रवाई करें।** एक @mention Notion में एक पंक्ति, Jira में एक इश्यू या HubSpot में एक रिकॉर्ड बन सकता है — पूरा उदाहरण [Slack में @mention → Notion में पंक्ति](#slack-to-notion) में देखें।
 - एकतरफ़ा इन-ऐप अलर्ट (घंटी आइकन, webhooks) के लिए [Notifications](/docs/notifications) देखें।
@@ -93,7 +93,7 @@ description: "Slack, Microsoft Teams, Discord इंटरैक्शन, ई�
     - `SLACK_ALLOWED_API_APP_IDS` - मल्टी-वर्कस्पेस ऐप्स के लिए अनुशंसित; अल्पविराम से अलग किए गए Slack ऐप आईडी को इस हस्ताक्षर रहस्य का उपयोग करने की अनुमति है
 6.  Slack में वापस, **इवेंट सब्सक्रिप्शन** खोलें, इसे चालू करें, और इस अनुरोध URL को पेस्ट करें:
 
-    ```पाठ
+    ```text
     https://your-app.example.com/_agent-native/integrations/slack/webhook
     ```
 
@@ -381,7 +381,7 @@ export default defineAction({
    - `TELEGRAM_BOT_TOKEN` - BotFather की ओर से टोकन
 4. तैनाती के बाद, वेबहुक को `POST`ing द्वारा अपने ऐप पर पंजीकृत करें:
 
-   ```पाठ
+   ```text
    POST https://your-app.example.com/_agent-native/integrations/telegram/setup
    ```
 
@@ -407,7 +407,7 @@ export default defineAction({
    - **ब्रांडेड:** पुनः भेजें के **डोमेन** पृष्ठ में एक कस्टम डोमेन (जैसे `yourcompany.com`) जोड़ें और DNS चरणों का पालन करें।
 3. पुनः भेजें में, **Webhooks** → **एंडपॉइंट जोड़ें** खोलें और इसे यहां इंगित करें:
 
-   ```पाठ
+   ```text
    https://your-app.example.com/_agent-native/integrations/email/webhook
    ```
 
@@ -424,12 +424,12 @@ export default defineAction({
 
 1. **[sendgrid.com](https://sendgrid.com)** पर साइन अप करें।
 2. अपने डोमेन के लिए एमएक्स रिकॉर्ड जोड़ें ताकि इनबाउंड मेल सेंडग्रिड में प्रवाहित हो:
-   ```पाठ
+   ```text
    MX yourcompany.com → mx.sendgrid.net (प्राथमिकता 10)
    ```
 3. **सेटिंग्स → इनबाउंड पार्स** खोलें, **होस्ट और URL जोड़ें** पर क्लिक करें, और गंतव्य को यहां सेट करें:
 
-```पाठ
+```text
 https://your-app.example.com/_agent-native/integrations/email/webhook
 ```
 
@@ -471,7 +471,7 @@ https://your-app.example.com/_agent-native/integrations/email/webhook
    - `WHATSAPP_VERIFY_TOKEN` - आपके द्वारा चुनी गई यादृच्छिक स्ट्रिंग
 6. मेटा के व्हाट्सएप कॉन्फ़िगरेशन में वापस, वेबहुक अनुभाग खोलें और सेट करें:
 
-   ```पाठ
+   ```text
    कॉलबैक URL: https://your-app.example.com/_agent-native/integrations/whatsapp/webhook
    टोकन सत्यापित करें: वही यादृच्छिक स्ट्रिंग जिसे आपने WHATSAPP_VERIFY_TOKEN के रूप में सेट किया है
    ```

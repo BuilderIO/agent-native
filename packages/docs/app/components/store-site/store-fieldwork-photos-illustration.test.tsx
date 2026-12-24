@@ -11,7 +11,7 @@ it.each(["lightroom", "indesign", "illustrator", "google-photos", "tinypng"])(
     assert.isDefined(data?.grid);
     expect(data.trial).toBeUndefined();
     expect(data.additionalTrials).toBeUndefined();
-    expect(speedRatios(data.grid.apps, data.trial, slug)).toEqual(
+    expect(speedRatios(data.grid.apps, data.trial)).toEqual(
       data.grid.apps.map(() => null),
     );
   },

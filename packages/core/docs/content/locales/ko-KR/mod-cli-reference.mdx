@@ -50,7 +50,7 @@ T3 Code는 별도 데이터를 사용해 브라우저에서 열리므로 기존 
 | `shortcut add <app>`             | `~/Applications`에 macOS 실행기를 만듭니다. `--dir` 옵션을 사용할 수 있습니다.                                                                                               |
 | `shortcut remove <app>`          | 실행기를 제거하고 체크아웃은 유지합니다. `--dir` 옵션을 사용할 수 있습니다.                                                                                                  |
 | `search [query]`, `find [query]` | ID, 제목, 요약, 앱 이름을 검색합니다. 검색어를 생략하면 목록을 둘러볼 수 있습니다. `--repo`로 필터링합니다.                                                                  |
-| `info <ref>`                     | 스토어 ID, 소스 ID, 로컬 패키지 또는 GitHub 모드의 세부 정보를 확인합니다.                                                                                                   |
+| `info <ref>`                     | 앱 및 모드의 ID, 소스 ID, 로컬 패키지 또는 GitHub 모드의 세부 정보를 확인합니다.                                                                                             |
 | `skills install`                 | [스킬 다섯 개](/docs/skills/#skills)를 설치합니다. `--agent <name>`으로 에이전트를 선택하세요. `--yes`는 질문을 건너뛰며 `--global`을 추가하지 않으면 프로젝트에 설치합니다. |
 
 ## 스택 명령 {#stack}
@@ -65,7 +65,7 @@ T3 Code는 별도 데이터를 사용해 브라우저에서 열리므로 기존 
 | `remove <id>...`      | 설치된 모드의 ID를 지정해 1~100개를 제거합니다.                                                                                                        |
 | `rollback`            | 새 커밋으로 마지막 스택 변경을 되돌립니다.                                                                                                             |
 
-`add`는 스토어 ID, 로컬 패키지 폴더, `owner/repo/path@ref`, [GitHub 링크](/docs/mod-cli-stack/#github)를 받습니다. `--repo`를 생략하면 현재 체크아웃을 확인하기 전에 일치하는 설치본을 먼저 찾습니다.
+`add`는 앱 및 모드의 ID, 로컬 패키지 폴더, `owner/repo/path@ref`, [GitHub 링크](/docs/mod-cli-stack/#github)를 받습니다. `--repo`를 생략하면 현재 체크아웃을 확인하기 전에 일치하는 설치본을 먼저 찾습니다.
 
 ## 모드 작성 {#authoring}
 
@@ -83,7 +83,7 @@ npx an-mod@latest update --check
 npx an-mod@latest updates status
 ```
 
-`update --check`는 CLI 설치본과 해당 스토어 모드를 카탈로그와 비교합니다. 사용하지 않는 앱도 포함하며 커밋하지 않은 변경 사항이 있는 사본 등 건너뛴 사본도 알려 줍니다. 업데이트를 적용하지는 않습니다.
+`update --check`는 CLI 설치본과 등록된 모드를 카탈로그와 비교합니다. 사용하지 않는 앱도 포함하며 커밋하지 않은 변경 사항이 있는 사본 등 건너뛴 사본도 알려 줍니다. 업데이트를 적용하지는 않습니다.
 
 `updates enable`은 현지 시간으로 매일(`--daily`) 또는 매주 월요일(`--weekly`) 오전 10시에 업데이트를 확인하도록 예약합니다. 설치된 Node 런타임과 CLI 사본을 사용합니다. 스케줄러는 `--scheduled`를 전달해 예정 시각이 되지 않은 검사를 건너뛰고 지난 30일 동안 CLI나 해당 실행기로 연 앱만 확인합니다.
 
@@ -95,7 +95,7 @@ npx an-mod@latest updates status
 
 기본적으로 `install`은 원본 프로젝트에서 시작합니다. `--desktop-base`를 사용하면 카탈로그에 Desktop 패치가 있는 경우 새 CLI 사본에 적용합니다. Desktop 사본은 그대로 유지됩니다.
 
-`desktop:excalidraw`로 Desktop 설치본을 선택하세요. macOS에서 `open`은 기본 Desktop 프로필로 실행을 요청할 수 있습니다. 일치하는 스토어 모드 하나를 지정하면 `add`는 `requires_desktop`과 링크를 반환합니다. Desktop에서 변경을 마무리하세요.
+`desktop:excalidraw`로 Desktop 설치본을 선택하세요. macOS에서 `open`은 기본 Desktop 프로필로 실행을 요청할 수 있습니다. 일치하는 등록 모드 하나를 지정하면 `add`는 `requires_desktop`과 링크를 반환합니다. Desktop에서 변경을 마무리하세요.
 
 ## 종료 코드 {#exit-codes}
 

@@ -141,14 +141,9 @@ Wenn ein Buchungslink erforderliche Co-Hosts hat, bietet der Agent (und die Ober
 
 Die integrierten Aktionen (`list-events`, `search-events`, `find-a-time` und so weiter) decken die alltägliche Terminplanung ab. Manche Anfragen brauchen einen genauen Google Calendar-Endpunkt, Filter oder Paginierungsmodus, den die Aktionen nicht anbieten, etwa das Durchsuchen jedes Termins über sechs Monate für einen Bericht, oder eine ungewöhnliche Kalenderlisten-Abfrage. Dafür kann der Agent die echte Google Calendar API direkt aufrufen, statt die Antwort durch eine zu enge Aktion zu zwingen. Bei großen Scans legt er die Ergebnisse in einem Scratch-Dataset ab und arbeitet mit einer kompakten Zusammenfassung, statt Tausende von Terminen in die Konversation zu kippen. Das erkennen Sie meist daran, dass er sagt „lass mich das direkt aus Google Calendar holen“, bei Anfragen, die über eine normale Terminfrage hinausgehen.
 
-## Erweiterungen
-
-Kalender unterstützt Erweiterungen: kleine, isolierte Widgets, die Sie oder der Agent bauen und in die App einfügen können. Das Termin-Detailpanel stellt am unteren Rand einen Slot bereit, in dem eine Erweiterung rendern kann, wobei ihr die ID, der Titel, die Zeiten, Zeitzonen, der Ort, die Teilnehmer und das Konto des Termins bereits zur Verfügung stehen. Wie Sie eine solche bauen, erfahren Sie unter [Erweiterungen](/docs/extensions).
-
 ## Wie geht es weiter?
 
 - [**Kalender**](/docs/template-calendar) — der Überblick und die ersten Schritte
 - [**Funktionen**](/docs/template-calendar-features) — Ansichten, Verfügbarkeit, Terminsuche und Buchungslinks, jeweils mit Einrichtungsschritten
 - [**Kalender in einem Multi-App-Arbeitsbereich**](/docs/template-calendar-integrations) — Integrationsstrategien und die Verbindung zu Dispatch
 - [**Entwicklerhandbuch**](/docs/template-calendar-developers) — jede Aktion, das Datenmodell und wie Sie die App erweitern
-- [**Erweiterungen**](/docs/extensions) — einen Widget für den Termin-Detail-Slot bauen

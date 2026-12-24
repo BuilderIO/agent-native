@@ -15,15 +15,14 @@ import {
   reviewStudies,
 } from "./guides";
 import { highlightsFor } from "./guides/highlights";
-import { inlineMarkdown } from "./guides/markdown";
-import { InlineText } from "./guides/studies";
+import { inlineMarkdown, studyMarkdown } from "./guides/markdown";
+import { GuideStudies, InlineText } from "./guides/studies";
 import type { Inline } from "./guides/types";
+import { appClip } from "./store-app-clips";
 import { feedbackFor } from "./store-community-data";
 import { questionsFor } from "./store-comparison-questions";
 import { prices } from "./store-comparison-sources";
-import { storeApps } from "./store-content";
-import { dataDate } from "./store-data-date";
-import { matchedTasks } from "./store-fieldwork";
+import { isReleased, storeApps } from "./store-content";
 import { Prices } from "./store-guide-parts";
 import { listingGuides } from "./store-pages";
 import { StoreReview } from "./store-review";
@@ -71,21 +70,30 @@ it.each(reviews)(
     ])
       expect(html).toContain('id="' + id + '"');
     const listed = storeApps.some(({ id }) => id === review.id);
+    // oracle-change: A held app has no download link until its fix ships.
     expect(html.includes('href="/download/#store=app/' + review.id + '"')).toBe(
-      listed,
+      listed && isReleased(review.id),
     );
     // oracle-change: A review can bring its own matched pair of windows.
-    const windows = review.pairs?.windows.map(({ src }) => src) ?? [
-      review.window.src,
-      ...(original.window ? [original.window.src] : []),
-    ];
-    const hero = html
-      .split(">")
-      .find((tag) => tag.includes(`src="${windows[0]}"`));
-    expect(hero).toContain('loading="eager"');
-    for (const src of windows)
-      expect(html.split("</header>")[0]).toContain(src);
-    expect(hero).toContain('decoding="async"');
+    const pair = review.pairs?.windows ?? [review.window, original.window];
+    // oracle-change: The other app's window never stands alone, because one picture has no name under it.
+    // oracle-change: An app's loop starts on its own first frame, in the place of its window.
+    // These two reviews say their pictures show the desktop app.
+    const clip = ["filmcraft", "pdfcraft"].includes(review.id)
+      ? undefined
+      : appClip(review);
+    const windows = pair[0]
+      ? pair.flatMap((shot, i) => (!i && clip?.poster) || (shot?.src ?? []))
+      : [];
+    const header = html.split("</header>").at(0);
+    // oracle-change: A review can have no picture we may show, and then its heading has none.
+    expect(header?.includes("aspect-[8/5]")).toBe(windows.length > 0);
+    for (const src of windows) expect(header).toContain(src);
+    for (const src of windows.slice(0, 1)) {
+      const hero = html.split(">").find((tag) => tag.includes(`src="${src}"`));
+      expect(hero).toContain('loading="eager"');
+      expect(hero).toContain('decoding="async"');
+    }
     expect(shown).toContain(review.headline);
     const intro = html.split('id="interface"')[1]?.split("</p>")[0];
     expect(intro).toContain("<strong");
@@ -200,7 +208,10 @@ it.each(reviews)(
         ["Users love", "love"],
         ["Users miss", "miss"],
       ] as const)
-        expect(output?.match(new RegExp(label + "\\b", "g"))).toHaveLength(
+        // oracle-change: A page with no summary of that kind has no matches, which counts as zero.
+        expect(
+          output?.match(new RegExp(label + "\\b", "g")) ?? [],
+        ).toHaveLength(
           [review.name, original.name].filter(
             (name) => feedbackFor(report, name)?.[field],
           ).length,
@@ -251,55 +262,29 @@ it.each(reviews)(
     expect(html).not.toContain("Median read");
     if (!photos) return;
 
-    const speed = html.split('id="performance"')[1]?.split("</section>")[0];
-    assert.isDefined(speed);
-    expect(speed.match(/<details/g)).toHaveLength(1);
-    expect(speed.split("</details>")[1]).toContain(dataDate("performance"));
-    expect(speed).toContain("Show all timings");
-    expect(speed).toContain("Open a 340 MB PSD");
-    expect(
-      md?.split("## Performance")[1]?.split("## What does it cost?")[0],
-    ).toContain(dataDate("performance"));
     expect(html).toContain("creativecommons.org/licenses/by/4.0/");
     const photo = review.id === "photocraft";
-    // oracle-change: Both have every grade that counts, so the line about what’s missing is gone.
     for (const output of [html, md])
-      expect(output).not.toContain("No overall grade");
+      // oracle-change: Without a file grade, Overall is “so far”, or held when the count would move it too far.
+      expect(output?.includes("Scores marked “so far”")).toBe(true);
     // oracle-change: The teaser leads into paired workspaces, then one expandable speed chart before the verdict.
     expect(html).toContain(
-      photo ? "curves-photoshop-window.webp" : "riviera-photoshop.webp",
+      photo ? "photoshop-brush.webp" : "riviera-photoshop.webp",
     );
-    expect(csv).not.toContain(photo ? "Compositor" : "PhotoCraft");
-    expect(html.includes("Duplicate a layer")).toBe(!photo);
-    expect(html.includes("Save a layered PSD")).toBe(photo);
     // The review and the alternatives page read the same grade.
     const { score: overall, values } = guideScore(report.score);
     // oracle-change: Performance no longer counts toward Overall, so the other weights grow in proportion.
-    expect(overall?.toFixed(1)).toBe(photo ? "77.6" : "48.2");
-    // oracle-change: The timings stay, but no page shows a speed grade for now.
+    // oracle-change: Both apps are new and have no file grade, so only Features is left.
+    expect(overall?.toFixed(1)).toBe(photo ? "72.2" : "38.9");
+    // oracle-change: No photo editor has a speed grade, so neither review shows a time.
     expect(values[2]).toBeNull();
-    // The names run in the trial’s order, not the review’s.
-    const legend = speed.split("<details")[0]?.replace(/<[^>]+>/g, "");
-    expect(legend).toMatch(
-      photo ? /PhotoshopPhotoCraft$/ : /PhotoshopCompositor$/,
-    );
-    expect(speed).not.toMatch(/Not yet graded|97\.9/);
     expect(md).not.toContain("- Performance · ");
     expect(html.includes("New: first released October 2026")).toBe(photo);
-    const trial = report.trials[0];
-    assert(trial);
-    expect(
-      matchedTasks(
-        trial.runs.map((run) => run.app),
-        trial,
-      )[0],
-    ).toEqual({
-      task: "Open a 340 MB PSD",
-      values: [
-        expect.closeTo(378.908, 3),
-        expect.closeTo(photo ? 418.804 : 1209.352, 3),
-      ],
-    });
+    expect(timed).toBe(false);
+    expect(html + md).not.toMatch(
+      /(id|value)="performance"|href="#performance"|340 MB|four tenths|three times as long|Launch to Open dialog|Duplicate a layer|Save a layered PSD|Write PNG after Save/,
+    );
+    expect(html + md).not.toContain("large-psd.md");
   },
 );
 it("does not route unknown apps to a default review", () => {
@@ -339,6 +324,8 @@ it.each(reviews.filter(({ id }) => storeApps.some((app) => app.id === id)))(
         {
           dbeaver: "tableplus",
           filmcraft: "final-cut-pro",
+          // oracle-change: Mail’s listing names Superhuman, and its new review compares it with Gmail.
+          mail: "superhuman",
           openslide: "pitch",
           univer: "google-sheets",
           zed: "cursor",
@@ -349,10 +336,70 @@ it.each(reviews.filter(({ id }) => storeApps.some((app) => app.id === id)))(
 );
 
 it("shows quotes only for an app with both a good one and a bad one", () => {
-  expect(highlightsFor("photocraft")).toHaveLength(6);
+  // oracle-change: Two of the four quotes were taken off the page, so one is left on each side.
+  expect(highlightsFor("photocraft").map(({ kind }) => kind)).toEqual([
+    "good",
+    "bad",
+  ]);
   expect(highlightsFor("notecraft")).toEqual([]);
   expect(highlightsFor("rustyfiles")).toEqual([]);
   expect(highlightsFor("unknown")).toEqual([]);
+});
+
+it("shows a study’s clip as a still with its caption and credit", () => {
+  const photocraft = reviews.find(({ id }) => id === "photocraft");
+  assert.isDefined(photocraft);
+  const study = reviewSections(photocraft).find(
+    ({ id }) => id === "color-adjustments",
+  );
+  assert(study?.kind === "images" && study.clip);
+  const { clip } = study;
+  const html = renderToStaticMarkup(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <GuideStudies studies={[study]} />
+    </AgentNativeI18nProvider>,
+  );
+  expect(html).toContain(`src="${clip.poster}"`);
+  expect(html.match(/<video/g)).toHaveLength(1);
+  // The clip downloads only once it scrolls into view.
+  expect(html).not.toContain(clip.src);
+  const credit = "https://www.loc.gov/item/2011634320/";
+  for (const page of [decodeHtml(html), studyMarkdown(study)]) {
+    expect(page).toContain(clip.caption);
+    expect(page).toContain(credit);
+  }
+});
+
+it("shows a review’s own clip under its pictures, with its caption and credit", () => {
+  const siteUrl = "https://www.agent-native.com";
+  const review = reviews.find(({ id }) => id === "lightcraft");
+  assert(review?.clip);
+  const { clip, path } = review;
+  const report = loader({
+    params: { slug: review.id },
+    request: new Request(siteUrl + path),
+  });
+  assert("score" in report);
+  const html = renderToStaticMarkup(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter initialEntries={[path]}>
+        <StoreReview {...report} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  const part = decodeHtml(html)
+    .split('id="interface"')[1]
+    ?.split("</section>")[0];
+  assert.isDefined(part);
+  expect(part).toContain(`src="${clip.poster}"`);
+  expect(part).not.toContain(clip.src);
+  const page = buildReviewPages(guideScore, siteUrl).find(
+    (entry) => entry.path === path,
+  );
+  for (const text of [part, page?.markdown]) {
+    expect(text).toContain(clip.caption);
+    expect(text).toContain("https://www.loc.gov/item/2011634320/");
+  }
 });
 
 it("separates two links in a row and leaves a sentence with links alone", () => {

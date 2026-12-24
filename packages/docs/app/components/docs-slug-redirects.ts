@@ -11,6 +11,7 @@ export const DOCS_SLUG_REDIRECTS: Record<string, string> = {
   secrets: "security",
   workspace: "agent-resources",
   faq: "what-is-agent-native",
+  extensions: "mod-your-app",
   "visual-plans": "template-plan",
   "toolkit-app-adapters": "toolkit-ui",
   "toolkit-shell-hooks": "toolkit-ui",

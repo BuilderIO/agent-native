@@ -135,7 +135,7 @@ export const forms = table("forms", {
 });
 ```
 
-Esse código só descreve a tabela. Para criá-la, adicione também uma [migração](/docs/server-database#migrations). Depois de executar a migração e entrar no app uma vez, pare `pnpm dev` e use os comandos abaixo para consultar o banco local.
+Esse código só descreve a tabela. Para criá-la, adicione também uma [migração](/docs/server-database#migrations). Depois de executar a migração e entrar no app uma vez, use os comandos abaixo para consultar o banco local. Você pode deixar `pnpm dev` em execução.
 
 ```bash
 pnpm action db-schema
@@ -216,7 +216,7 @@ Uma funcionalidade que só tem página fica invisível para o agente. Pule uma �
 
 Depois do deploy, o agente do app trabalha com ações e dados. Ele só pode editar o código-fonte se você fornecer explicitamente um espaço de trabalho e ferramentas que gravem arquivos. Você altera o código por conta própria ou com um agente de programação.
 
-As [extensões](/docs/extensions) permitem que um agente adicione pequenos blocos personalizados sem alterar o código-fonte. Elas ficam desativadas até o app ativá-las.
+Se você tem uma cópia do código do app, pode [salvar uma alteração como mod](/docs/mod-your-app). Assim, você pode desfazê-la, compartilhá-la ou aplicá-la a outra cópia do app.
 
 ## PostgreSQL por padrão {#hosting-agnostic}
 

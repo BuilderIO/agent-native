@@ -3,60 +3,24 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const tinypngAlternatives: AlternativesGuide = {
   slug: "tinypng",
-  lead: "A slow website often comes down to a few heavy pictures. TinyPNG shrinks them with one drag and nothing to set. Squoosh asks you to look, one picture at a time, and never sends that picture anywhere. **One decides how far to shrink each picture. The other gives you control and keeps your pictures private.**",
+  lead: "TinyPNG shrinks a whole batch of pictures in one go. **Squoosh lets you see what you’re giving up for a smaller file**, one picture at a time, without uploading it.",
   overview:
-    "TinyPNG’s free website gives you a list of results for up to 20 pictures at once. Squoosh fills your browser with one picture and puts a line down the middle. **Drag the line to see what changes as you adjust the quality.**",
+    "TinyPNG chooses the settings for you. **Squoosh lets you adjust the quality** and compare your original with the smaller copy.",
   original: {
     intro:
       "A website that shrinks a batch of pictures for you, with nothing to set.",
-    slides: [
-      {
-        src: "/store-preview/guides/tinypng/batch-tinypng.webp",
-        alt: "TinyPNG after shrinking 20 pictures by 69 percent, with a list of the results",
-        caption:
-          "TinyPNG lists each picture with its new size, **and one button downloads them all**.",
-        width: 2200,
-        height: 1375,
-        credit: {
-          text: "Birds: NASA/Glenn Benson. Pattern: Connected Interaction Kit, TU Delft",
-          href: "https://github.com/id-studiolab/Connected-Interaction-Kit",
-          license:
-            "https://github.com/id-studiolab/Connected-Interaction-Kit/blob/main/LICENSE",
-        },
-      },
-      {
-        src: "/store-preview/guides/tinypng/butterfly-tinypng.webp",
-        alt: "A butterfly photo in TinyPNG's results, 84 percent smaller at 220 KB",
-        caption:
-          "Drop a photo on TinyPNG and you see **its new size and how much it shrank**.",
-        width: 2200,
-        height: 1375,
-        credit: {
-          text: "Photo: Wilfredo Rodríguez, public domain",
-          href: "https://commons.wikimedia.org/wiki/File:Chlosyne_lacinia.jpg",
-        },
-      },
-      {
-        src: "/store-preview/guides/tinypng/formats-tinypng.webp",
-        alt: "TinyPNG's format choices: AVIF, JXL, WebP, JPEG and PNG",
-        caption:
-          "Turn on conversion in TinyPNG and **pick one or more of five formats**. JXL is short for JPEG XL.",
-        width: 2200,
-        height: 1375,
-      },
-    ],
     review: {
       intro:
-        "TinyPNG is a panda, a box and not much else. You drop your pictures on the box, watch the percentages appear and download smaller copies. **There’s no quality setting to puzzle over.**",
+        "TinyPNG compresses a batch of pictures for you. **There’s no quality setting to adjust.**",
       good: [
-        "**A whole batch takes one drag.** Drop in up to 20 pictures and download them together. Ours came back 69% smaller. For a page of product photos, that’s most of the job.",
-        "**PNGs shrink a lot.** The nine see-through graphics we tried came out 50% to 61% smaller.",
-        "**It can work while you don’t.** With the WordPress plug-in, each picture you add to your site is made smaller on its own.",
+        "**A whole batch takes one drag.** TinyPNG’s free website takes up to 20 pictures at once. Download them together when they’re done.",
+        "**Keep a logo’s background transparent.** TinyPNG reduces the number of colors in a PNG. Check the edges of your logo before you publish.",
+        "**Shrink pictures as you publish.** TinyPNG’s WordPress plug-in can compress each new picture as you add it to your site.",
       ],
       bad: [
-        "**Large photos get turned away.** The free page takes up to 5 MB a picture, and plenty of cameras go past that.",
-        "**You can’t argue with the result.** It cuts the number of colors to save space. If you don’t like what comes back, there’s no slider to put it right.",
-        "**Your pictures leave your computer.** They can stay on its servers for up to 48 hours. That’s fine for a blog photo, and less so for a client’s unreleased product.",
+        "**The free website stops at 5 MB per picture.** A larger photo needs another tool or a paid plan.",
+        "**There’s no quality slider.** If a color or an edge looks wrong, you can’t ask TinyPNG to compress the picture a little less.",
+        "**Your pictures leave your computer.** TinyPNG says it can keep uploads for up to 48 hours. Check with your client before uploading an unreleased design.",
       ],
       quotes: [
         {
@@ -65,21 +29,14 @@ export const tinypngAlternatives: AlternativesGuide = {
           source: "Hacker News, 2023",
           url: "https://news.ycombinator.com/item?id=36964597",
         },
-        {
-          kind: "good",
-          text: "I usually use a shortcut on my mobile to scale pictures down to 1200x and run it through TinyPNG. This process brings down file sizes from 3-4 MB to 200 kb.",
-          source: "Bluesky, 2025",
-          url: "https://bsky.app/profile/fischr.org/post/3lsgrpozfm22q",
-        },
-        {
-          kind: "bad",
-          text: "ohhhhh, i just realize putting my Quest Dialogue images through TinyPNG hac actually been making the text transparent",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/memor-x.bsky.social/post/3muchk27sbk2r",
-        },
       ],
       link: ["Visit TinyPNG", "https://tinypng.com/"],
       questions: [
+        {
+          q: "Can I convert a whole batch to WebP for free?",
+          a: "TinyPNG’s free website lets you compress up to 20 images per session, but only three conversions are included. That limit is shared across formats.",
+          sources: [["TinyPNG’s web plans", "https://tinypng.com/pricing/web"]],
+        },
         {
           q: "Will TinyPNG make my pictures look worse?",
           a: "It depends on the picture. TinyPNG calls the change nearly invisible. Zoom in on sharp edges and strong contrast. Keep your original, because the lost detail doesn’t come back.",
@@ -102,56 +59,18 @@ export const tinypngAlternatives: AlternativesGuide = {
     squoosh: {
       intro:
         "A free web app that shrinks one picture on your own computer while you compare before and after.",
-      slides: [
-        {
-          src: "/store-preview/guides/tinypng/butterfly-squoosh.webp",
-          alt: "A butterfly photo in Squoosh, split between the original and the smaller copy",
-          caption:
-            "Squoosh puts the original on the left and the smaller copy on the right. **Drag the line between them to compare.**",
-          width: 2200,
-          height: 1375,
-          credit: {
-            text: "Photo: Wilfredo Rodríguez, public domain",
-            href: "https://commons.wikimedia.org/wiki/File:Chlosyne_lacinia.jpg",
-          },
-        },
-        {
-          src: "/store-preview/guides/squoosh/resize-squoosh.webp",
-          alt: "Squoosh's Resize settings open beside a butterfly photo, with the width set to 1200",
-          caption:
-            "Squoosh can also make the picture smaller in pixels. **Type in the width you need.**",
-          width: 2200,
-          height: 1375,
-          credit: {
-            text: "Photo: Wilfredo Rodríguez, public domain",
-            href: "https://commons.wikimedia.org/wiki/File:Chlosyne_lacinia.jpg",
-          },
-        },
-        {
-          src: "/store-preview/guides/tinypng/formats-squoosh.webp",
-          alt: "The butterfly photo saved as AVIF in Squoosh, at 61.6 KB",
-          caption:
-            "Switch to AVIF in Squoosh and **the new size appears in the corner**.",
-          width: 2200,
-          height: 1375,
-          credit: {
-            text: "Photo: Wilfredo Rodríguez, public domain",
-            href: "https://commons.wikimedia.org/wiki/File:Chlosyne_lacinia.jpg",
-          },
-        },
-      ],
       review: {
         intro:
-          "Squoosh fills your browser window with one picture and draws a line down the middle. The original is on the left and the smaller copy is on the right. **Slide the line, change a setting and watch both the picture and the file size move.**",
+          "Squoosh lets you **compare two versions of a picture** before you save. Try a lower quality setting and look closely at fine details.",
         good: [
           "**You see the damage before you save.** Zoom in on hair, leaves or a face and lower the quality until it shows. Then go back up a little.",
-          "**The savings can be huge.** Our 1.36 MB butterfly photo came down to 122 KB with the settings Squoosh starts on. Made 1,200 pixels wide, it was 52 KB.",
-          "**Your picture stays with you.** Nothing is uploaded, and after the first visit it works with the internet off. That makes it safe for photos you can’t share yet.",
+          "**Resize a photo for the page.** If the original is wider than you need, enter the width in pixels and check the new file size before you download.",
+          "**Your picture stays with you.** Squoosh works in your browser, even offline once it’s loaded. Its privacy notes say it reports file sizes to Google Analytics.",
         ],
         bad: [
-          "**Twenty pictures means twenty rounds.** Open, adjust, save, repeat. A free mod in our Store lets you add several at once, but plain Squoosh doesn’t.",
-          "**It can make a file bigger.** Push the quality to 100%, or save a plain white PNG as a JPEG, and the new file can be the larger one. Check the size in the corner.",
-          "**It isn’t getting new things.** The main app hasn’t changed in more than two years, though it still works well.",
+          "**Twenty pictures means twenty rounds.** The free Compress multiple images mod adds batch processing to Squoosh in Agent-Native, but it saves only JPEGs.",
+          "**Check the file size before you save.** A high quality setting can leave you with a bigger file than the original.",
+          "**Logos need an extra step.** JPEG can’t keep a transparent background. Choose WebP or OxiPNG instead.",
         ],
         quotes: [
           {
@@ -192,7 +111,7 @@ export const tinypngAlternatives: AlternativesGuide = {
           },
           {
             q: "Do I have to understand all those settings?",
-            a: "No. For a photo, leave it on MozJPEG at quality 75, which is where it starts. For a website, make the picture narrower first, because that often saves more than anything else.",
+            a: "No. For a photo, start with MozJPEG. If the picture is wider than your page needs, try Resize before lowering the quality.",
             sources: [
               [
                 "Squoosh’s JPEG settings",
@@ -202,7 +121,7 @@ export const tinypngAlternatives: AlternativesGuide = {
           },
           {
             q: "Will my logo keep its see-through background in Squoosh?",
-            a: "It depends on the format you save. Squoosh starts on JPEG, which can’t be see-through, so switch to WebP or PNG before you download.",
+            a: "It depends on the format you save. JPEG can’t keep a transparent background. Choose WebP or PNG instead.",
             sources: [
               [
                 "Mozilla on image formats",
@@ -216,7 +135,7 @@ export const tinypngAlternatives: AlternativesGuide = {
   },
   compatibility: {
     heading: "Can Squoosh open iPhone photos and other formats?",
-    body: "It depends on your browser. **Safari can open an iPhone's HEIC photos in Squoosh. Chrome can't**, so export a JPEG first or switch browser. JPEG, PNG, WebP and AVIF aren't a problem. An SVG drawing comes out as an ordinary picture, so keep the original.",
+    body: "Squoosh relies on your browser to read HEIC photos. **If a photo won’t open, export a JPEG copy first.** For an SVG logo, keep the original drawing. Squoosh saves a picture made of pixels, so you can’t enlarge it indefinitely without losing sharpness.",
     evidence: {
       label: "Why HEIC depends on your browser",
       href: "https://github.com/GoogleChromeLabs/squoosh/issues/1466",

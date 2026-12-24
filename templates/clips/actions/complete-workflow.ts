@@ -6,7 +6,9 @@ import {
 import { assertAccess } from "@agent-native/core/sharing";
 import { z } from "zod";
 
+import { canViewWhileRedacting } from "../server/lib/pending-redactions.js";
 import { assertRecordingNotExpired } from "../server/lib/recording-read-access.js";
+import { viewerCuts } from "../server/lib/viewer-cuts.js";
 import {
   matchesWorkflowRequest,
   WorkflowKindSchema,
@@ -47,10 +49,20 @@ export default defineAction({
   }),
   mcpTool: "search",
   run: async ({ recordingId, requestedAt, requestId, content }) => {
-    assertRecordingNotExpired(
+    const access = assertRecordingNotExpired(
       await assertAccess("recording", recordingId, "viewer"),
     );
 
+    if (
+      !canViewWhileRedacting(access.role) &&
+      viewerCuts(access.resource.editsJson, access.resource.ownerEmail) !==
+        "original"
+    ) {
+      fail("This clip isn't available right now.", {
+        statusCode: 409,
+        errorCode: "workflow_unavailable",
+      });
+    }
     const stateKey = `clips-workflow-${recordingId}`;
     const current = await readAppState(stateKey);
     if (current === null) {

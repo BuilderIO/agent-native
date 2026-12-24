@@ -7,24 +7,26 @@ export const dbeaver: AppGuide = {
   path: "/apps/reviews/dbeaver/",
   title: "DBeaver review: Can it replace DataGrip or TablePlus?",
   description:
-    "DBeaver suits people who work with many kinds of database and want one free app. Keep DataGrip if you write SQL all day or often compare databases.",
+    "DBeaver Community suits people who work with several kinds of SQL database. Keep DataGrip for renaming columns across queries or TablePlus for charts and a tidier window.",
+  intro:
+    "DBeaver Community has room for two tables and the query that joins them. That’s one tab more than free TablePlus allows. If you’re switching from DataGrip, what happens when you need to rename a column across several queries?",
   edition:
     "Tested December 2026 · DBeaver Community 26.3.1 · On a Mac, with PostgreSQL",
-  choice: "A free, open source app for almost any SQL database",
+  choice: "A free, open source SQL editor for Mac, Windows and Linux",
   reason:
-    "DBeaver gives you diagrams, query plans and careful editing without a subscription, across more kinds of database than most people will ever meet. The price is a crowded window.",
+    "DBeaver draws the links between tables and lets you check an edit before you save it. The window is busier than TablePlus, and DataGrip offers more help with changes across queries.",
   verdict: {
     intro:
-      "DBeaver is the app to have when you never know which database the next project will use. The free Community edition handles the daily work, and you can use it at your job without paying. You put up with a crowded window in return, and a few jobs cost extra.",
+      "**DBeaver Community is a good fit if you switch between databases at work.** You can explore a PostgreSQL database, edit a row and read a query plan in one free app. The harder choice comes if you regularly change a database’s structure or turn query results into charts.",
     good: [
-      "**One app opens nearly every SQL database.** DBeaver connects to around a hundred kinds, so what you learn on PostgreSQL still helps when a client uses MySQL or Oracle. Unlike free TablePlus, it lets you open as many tabs as you like.",
-      "**It helps you understand a database for free.** DBeaver draws a map of the tables and the links between them. It can also list the steps of a query with the cost of each, for PostgreSQL, MySQL and Oracle but not SQL Server.",
-      "**It gives you a chance to catch a mistake.** Change a value and nothing reaches the database until you press Save. You can also read the SQL before it runs. Label your live database as Production on day one. New connections don’t ask before a change. Production ones do, and they wait for you to commit it.",
+      "**You can keep related tables open.** Check both sides of a join while you work on the query in a third tab. Free TablePlus stops at two tabs.",
+      "**You can find your way around a new database.** DBeaver draws a line between related tables. On PostgreSQL you can also see the steps the database plans to take when it runs your query.",
+      "**You can catch a mistake before you save.** In the SQL preview, SET shows the new value and WHERE identifies the row. In the flight example, you can check both the new status and the flight ID before the change reaches the database.",
     ],
     bad: [
-      "**The screen is busy.** Toolbars and panels surround every query, and people complain about popups too. You can hide the parts you never use, but don’t expect it to feel as calm as TablePlus.",
-      "**A few jobs need a paid edition.** To open MongoDB or chart the answer to a query, you need Lite, at $113 a year. Checking whether two tables hold the same rows takes Enterprise, at $255. Free DBeaver can still show you how two databases are built differently. DataGrip’s single paid edition does all of this, so compare the two before you upgrade.",
-      "**DataGrip helps more while you write SQL.** Both apps suggest names and finish joins. DataGrip can also rename a column in every place that uses it, and DBeaver has no match for that. It matters most if SQL fills your day.",
+      "**The screen is busy.** Toolbars surround both the SQL editor and the results. If you like the space TablePlus leaves for your query, try hiding the buttons you rarely use.",
+      "**Some familiar tools cost extra.** DBeaver lists charts of query results and MongoDB support in Lite, at $113 a year. Comparing the rows in two whole tables takes Enterprise, at $255 a year, or Ultimate.",
+      "**Renaming a column takes more care.** JetBrains shows how DataGrip lists the queries a rename would affect. We couldn’t find an equivalent in DBeaver, so check your saved SQL for the old name.",
     ],
   },
   window: {
@@ -47,30 +49,35 @@ export const dbeaver: AppGuide = {
   ],
   originalLead: "/store-preview/guides/dbeaver/query-datagrip.webp",
   headline: "How does DBeaver feel next to DataGrip and TablePlus?",
-  body: "You’ll know your way around. Your databases are on the left, your SQL is on top and the answer is below. **DBeaver puts far more buttons around them**, so give yourself a day or two to learn which ones to ignore. If you chose TablePlus for its tidy window, this will be the hardest part of moving.",
+  body: "**Your tables are on the left, your SQL is on top and the answer is below.** The difference is most obvious next to TablePlus. DBeaver gives the editor and the results grid separate rows of buttons.",
   result:
-    "What you get in return is reach. One free app opens almost any SQL database, so a new job or client rarely means learning a new tool. Diagrams, query plans, imports and backups come with it.",
-  snag: "DataGrip does more to help you write and tidy SQL. It can rename a column everywhere it’s used. In DBeaver, even renaming a nickname inside one script is still a request. Turning a query result into a chart and opening MongoDB both cost extra in DBeaver. DataGrip and TablePlus include them. Free DBeaver does have a dashboard with ready-made charts of how some databases are running. To chart your own data there, you write a query.",
+    "The diagram is a good place to start. Follow the line from bookings to tickets and you can see which columns to use in a join.",
+  snag: "If you usually turn the result into a chart, TablePlus puts that option beside the grid. DBeaver reserves charts of query results for its paid editions.",
   comparison: "Features",
   tradeoff:
-    "DBeaver covers the daily jobs: writing queries, fixing rows, moving data in and out, and backing up. **The gaps are around the edges**: turning a result into a chart, MongoDB, and comparing the data in two tables. It can list how two databases differ in structure, but it won’t write the script that makes them match. If you need one of those often, compare prices before you upgrade. DataGrip has them all for $109 in the first year if you pay for it yourself, or $259 a year for a company seat. In DBeaver, comparing data takes the Enterprise edition, at $255 a year.",
+    "**Look closely at what you need to compare.** DBeaver’s guide says Community can show where two schemas differ. Generating a script to make them match or checking whether the tables hold the same rows requires Enterprise or Ultimate. JetBrains documents both tools in DataGrip.",
   compatibility: {
     heading: "Can you bring your DataGrip or TablePlus setup to DBeaver?",
-    body: "Your data doesn’t move. It stays in the database, so you can keep your old app open while you try DBeaver. **DBeaver can import your connections from DataGrip**: open File, then Import, and choose your DataGrip project. Passwords and SSH keys don’t come along, so have them ready. TablePlus isn’t on DBeaver’s import list, so you’d set those connections up again.",
+    body: "Your data stays in the database, so you can try DBeaver alongside your current app. **DBeaver’s import guide lists DataGrip projects.** Choose File, then Import, and select the project folder. You’ll need to supply passwords and SSH keys separately. TablePlus isn’t on the list, so plan to set up those connections again.",
     evidence: {
       label: "How DBeaver imports connections",
       href: "https://github.com/dbeaver/dbeaver/wiki/How-to-import-Connections-from-External-Tools",
     },
   },
   takeaway:
-    "**Switch to DBeaver if your work jumps between different databases**, or if you’re paying for DataGrip and mostly look things up and fix the odd row. **Stay with DataGrip if you write SQL all day** or compare databases often. DataGrip is also free for personal projects. **Stay with TablePlus if you’d miss its calm window**, its charts or its iPhone app. If you use TablePlus for free and keep hitting its limit on open tabs, DBeaver has no such limit.",
+    "**Switch to DBeaver Community** if you need more than two tabs for everyday queries and edits, or want a free way to explore databases at work.\n\n**Keep DataGrip** if you often rename columns across queries or compare whole tables. It’s free for non-commercial use.\n\n**Keep TablePlus** if you like its simpler layout or often turn query results into charts.",
   feedback:
-    "This review covers DBeaver’s free Community edition. Most of the user feedback comes from Hacker News, where most people are programmers. Speed isn’t graded yet. Compatibility doesn’t apply, because there are no files to compare.",
+    "This review covers DBeaver Community for Mac. The feature comparison uses DataGrip as the reference. DBeaver’s user feedback comes from Hacker News and Linux app store reviews.",
+  method: [
+    [
+      "DBeaver’s Features and Overall grades both went from a C to a B because we now give half a point for features its maker sells in paid editions. The free version didn’t change.",
+    ],
+  ],
   original: "datagrip",
   studies: {
     "everyday-query": {
       heading: "Can DBeaver handle everyday queries?",
-      body: "Yes. DBeaver suggests tables and columns as you type, and it can finish a join from the links between your tables. **DataGrip’s fans still praise its suggestions more than anything else**, so try your own longest query in DBeaver before you cancel.",
+      body: "Yes. **You can keep your query and the rows it returns in view together.** In the Mac app, you can read the top routes by revenue without leaving the SQL editor. DBeaver’s guide also explains how to get suggestions for table and column names as you type.",
       images: [
         {
           label: "DBeaver",
@@ -106,7 +113,7 @@ export const dbeaver: AppGuide = {
     },
     "fixing-data": {
       heading: "Can DBeaver stop me breaking live data?",
-      body: "It helps a lot, once you tell it which database is live. A changed cell waits until you save, and you can read the SQL first. **Mark a connection as Production and DBeaver turns it red, asks before each change and waits for you to commit.** One person who works this way says, “I sorta stopped making unrecoverable mistakes.” What to watch: new connections start as Development, where Save changes the database without asking. Fix that before your first edit. DataGrip and TablePlus hold your edits back too. TablePlus can warn you or ask for a password first, and DataGrip can make a connection read-only.",
+      body: "It helps a lot, once you tell it which database is live. A changed cell waits until you save, and you can read the SQL first. **DBeaver’s guide says the Production setting marks the connection in red and asks you to confirm changes.** One person who works this way says, “I sorta stopped making unrecoverable mistakes.” Check the connection type before you edit live data. DataGrip and TablePlus also hold table edits until you submit them.",
       images: [
         {
           label: "DBeaver, a change waiting",
@@ -159,7 +166,7 @@ export const dbeaver: AppGuide = {
     },
     "database-diagram": {
       heading: "Can DBeaver show how my tables connect?",
-      body: "Yes, for free, and it’s a good reason to keep DBeaver around even if you work in something else. Open a database you didn’t build and DBeaver draws the tables with a line between the linked ones. **You can also make a diagram of just the tables you need**, add notes and save it as a picture. Do that for a big database, because one person found the full drawing falls apart at that size. DataGrip and TablePlus draw one too. TablePlus gives linked tables the same color.",
+      body: "Yes. **Follow the lines to see which columns connect two tables.** In the airline database, tickets link back to bookings. That gives you the columns to use when you join those tables. DataGrip and TablePlus draw those links too.",
       images: [
         {
           label: "DBeaver",
@@ -178,18 +185,12 @@ export const dbeaver: AppGuide = {
         {
           label: "TablePlus",
           src: "/store-preview/guides/dbeaver/diagram-tableplus.webp",
-          alt: "The airline’s tables in TablePlus, with linked tables in one color.",
+          alt: "A TablePlus diagram with lines connecting the airline’s tables.",
           width: 2880,
           height: 1800,
         },
       ],
       credit: [
-        "The report about big databases is ",
-        {
-          text: "a comment on Hacker News",
-          href: "https://news.ycombinator.com/item?id=41251742",
-        },
-        ". ",
         "The airline is the Airlines demo database by ",
         {
           text: "Postgres Professional",
@@ -200,7 +201,7 @@ export const dbeaver: AppGuide = {
     },
     "slow-query": {
       heading: "Can DBeaver tell me why a query is slow?",
-      body: "Partly. DBeaver breaks a query into steps and shows what each one costs, so you can look for the expensive one. **You have to spot it yourself.** The colored row in DBeaver’s picture is an index lookup, one of the cheapest steps, not the slow one. DataGrip gives you a similar list and can draw it as a diagram. TablePlus doesn’t have a view for this yet. Check your database first: free DBeaver does this for PostgreSQL, MySQL and Oracle, but not for SQL Server or ClickHouse.",
+      body: "DBeaver shows the plan PostgreSQL intends to use. **The costs beside the steps are estimates.** Use them to decide where to investigate. DataGrip shows a similar tree. A visual query plan is still an open request in TablePlus. DBeaver’s guide says SQL Server and ClickHouse plans require a paid edition.",
       images: [
         {
           label: "DBeaver",
@@ -232,37 +233,37 @@ export const dbeaver: AppGuide = {
   questions: [
     [
       "Is DBeaver really free for work?",
-      "**Yes. DBeaver Community is open source and free for any use.** You’d only pay for extras: DBeaver Lite adds charts of query results, MongoDB and Redis for $113 a year, and Enterprise adds comparing data for $255. DataGrip costs $109 for your first year of paid work if you buy it yourself, or $259 a year for a company seat. On February 1, 2027, those rise to $119 and $285. A TablePlus license is $99 once for one computer.",
+      "**Yes. DBeaver Community is free and open source, including for commercial use.** The paid editions add tools such as charts of query results. You can keep using Community without a subscription.",
       "DBeaver’s editions and prices",
       "https://dbeaver.com/edition/",
     ],
     [
       "Can I use DBeaver with MongoDB or Redis?",
-      "**Not in the free edition.** You’d need DBeaver Lite or above. DbGate opens both for free, and DataGrip and TablePlus include them.",
-      "DbGate’s supported databases",
-      "https://github.com/dbgate/dbgate#readme",
+      "**DBeaver lists both in Lite and higher editions.** If you use MongoDB in DataGrip or either database in TablePlus, allow for a paid DBeaver license before switching.",
+      "DBeaver’s editions",
+      "https://dbeaver.com/edition/",
     ],
     [
       "Is DBeaver good for SQLite and DuckDB files?",
-      "**It opens both for free, and people seem happier with it for DuckDB.** Several use the two together regularly, and one joins CSV and Excel files that way as if they were tables. With SQLite, one person uses DBeaver every day. Others say it doesn’t suit SQLite well: one finds opening one file after another awkward, and another has to refresh to see changes.",
-      "One person on SQLite in DBeaver",
-      "https://news.ycombinator.com/item?id=42240341",
+      "**DBeaver Community opens both.** One user describes connecting to DuckDB to join CSV and Excel files with SQL. For SQLite, one user reports having to refresh the connection to see changes.",
+      "A user’s experience with SQLite",
+      "https://news.ycombinator.com/item?id=45014439",
     ],
     [
       "Can I make DBeaver less cluttered?",
-      "**Yes. You can close the panels you don’t use and hide toolbar buttons.** Look for Customize Perspective in DBeaver’s Window menu. If it still feels like too much, Beekeeper Studio is a calmer free app for looking things up and fixing the odd row.",
+      "**Yes. You can hide toolbar buttons you don’t use.** DBeaver’s guide shows where to find Customize Perspective in the Window menu.",
       "Customizing DBeaver’s toolbar",
       "https://github.com/dbeaver/dbeaver/wiki/Toolbar-Customization",
     ],
     [
       "Can DBeaver write SQL for me?",
-      "**Yes, if you connect an AI.** Free DBeaver has a chat that turns a plain question into SQL. It works with OpenAI, GitHub Copilot, or a model on your own computer through Ollama. The free edition forgets the chat when you close DBeaver.",
+      "**Yes, if you connect an AI service or a local model.** DBeaver’s guide lists OpenAI, GitHub Copilot and Ollama as options for turning a question into SQL.",
       "DBeaver’s AI chat",
       "https://github.com/dbeaver/dbeaver/wiki/AI-chat",
     ],
     [
       "What can mods add to DBeaver?",
-      "**Compare results finds the cells that changed between two results you have open.** It checks only the rows already loaded and needs a column with unique values, so it’s no match for DataGrip’s full comparison. Another mod, Copy Mermaid, turns your tables into a diagram you can paste into a README.",
+      "**Compare results shows what changed between two open results.** It checks only the rows already loaded. Choose a column with unique values and no nulls in either result. Copy Mermaid turns selected tables and their links into a diagram you can paste into a README.",
       "Mods for DBeaver",
       "https://www.agent-native.com/apps/store/dbeaver/",
     ],
@@ -270,8 +271,8 @@ export const dbeaver: AppGuide = {
   reports: [
     {
       name: "DataGrip",
-      love: "**DataGrip’s fans talk about its suggestions more than anything else.** Several keep paying for it after dropping JetBrains’ other apps.",
-      miss: "**They wish DataGrip were lighter.** Many call it heavy, and a few mention slow starts, memory use or crashes.",
+      love: "**DataGrip gets praise for its SQL suggestions.**",
+      miss: "**One user compares starting DataGrip to cranking an old car.**",
       quotes: [
         {
           text: "Switched from DBeaver to DataGrip and I couldn't be happier.",
@@ -287,8 +288,8 @@ export const dbeaver: AppGuide = {
     },
     {
       name: "TablePlus",
-      love: "**People love how TablePlus looks and how quick it feels.** Many are glad they could pay once and keep it.",
-      miss: "**The free version’s limits annoy some people**, starting with how few tabs they can open.",
+      love: "**One user praises TablePlus for its design and how fast it feels.**",
+      miss: "**One user finds the free version’s tab limit annoying.**",
       quotes: [
         {
           text: "I've been using TablePlus for some years now and really like it. Well designed and fast.",
@@ -304,8 +305,8 @@ export const dbeaver: AppGuide = {
     },
     {
       name: "DBeaver",
-      love: "**People like that one free app opens whatever database they’re given.** Several came from pgAdmin and stayed.",
-      miss: "**DBeaver can feel cluttered.** People complain about popups, too many clicks and a dated look. A few also call it heavy or laggy, or run out of memory.",
+      love: "**One user likes being able to connect to different databases in DBeaver.**",
+      miss: "**DBeaver can feel cluttered.** People complain about popups and too many clicks.",
       quotes: [
         {
           text: "Datagrip was and probably still is very powerful with top intellisense. Now I'm using DBeaver and it's very solid.",

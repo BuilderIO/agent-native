@@ -9,13 +9,15 @@ import {
 } from "../../app/lib/timestamp-mapping.js";
 import { readEditsRecord } from "./pending-redactions.js";
 
-export function viewerCopiesEnabled(ownerEmail?: string | null) {
-  const enabled = process.env.CLIPS_VIEWER_COPIES?.trim().toLowerCase();
+export function viewerCopiesEnabled(ownerEmail: string | null | undefined) {
+  // Only release after verifying rendered playback for both generations.
+  const active = process.env.CLIPS_VIEWER_COPIES;
+  const hold = process.env.CLIPS_VIEWER_COPY_HOLD;
   return (
-    enabled === "1" ||
-    Boolean(
-      enabled?.includes("@") && enabled === ownerEmail?.trim().toLowerCase(),
-    )
+    Boolean(ownerEmail?.trim()) &&
+    hold === "release-verified" &&
+    active === "1" &&
+    process.env.CLIPS_RENDER_EXISTING_TRIMS === "1"
   );
 }
 
@@ -24,9 +26,8 @@ export function saveViewerCuts(
   next: EditsJson,
   ownerEmail: string | null | undefined,
 ) {
-  if (!viewerCopiesEnabled(ownerEmail)) return serializeEdits(next);
-  if (viewerCuts(previous, ownerEmail) === "invalid")
-    throw new Error("Saved trims could not be read.");
+  if (!ownerEmail?.trim()) throw new Error("Recording owner is required.");
+  assertReadableTimeline(previous);
   const before = JSON.stringify(cutRangesOf(parseEdits(previous)));
   const cuts = cutRangesOf(next);
   if (JSON.stringify(cuts) !== before) {
@@ -38,26 +39,23 @@ export function saveViewerCuts(
 
 export function viewerCuts(
   raw: string | null | undefined,
-  ownerEmail?: string | null,
+  ownerEmail: string | null | undefined,
 ) {
-  const rollout = process.env.CLIPS_VIEWER_COPIES?.trim();
-  if (
-    rollout !== "1" &&
-    !(
-      rollout?.includes("@") &&
-      (ownerEmail === undefined || viewerCopiesEnabled(ownerEmail))
-    )
-  )
-    return "original";
+  const policy = storedCuts(raw);
+  return policy === "copy" && !viewerCopiesEnabled(ownerEmail)
+    ? "invalid"
+    : policy;
+}
+
+export function assertReadableTimeline(raw: string | null | undefined) {
+  if (storedCuts(raw) === "invalid")
+    throw new Error("Saved trims could not be read.");
+}
+
+function storedCuts(raw: string | null | undefined) {
+  if (!raw) return "invalid";
   const record = readEditsRecord(raw);
-  if (!record) return "original";
-  if (
-    record.viewerCopyId === undefined &&
-    (process.env.CLIPS_RENDER_EXISTING_TRIMS !== "1" ||
-      !viewerCopiesEnabled(ownerEmail) ||
-      !cutRangesOf(parseEdits(raw)).length)
-  )
-    return "original";
+  if (!record) return "invalid";
   if (
     (record.version !== undefined && record.version !== 1) ||
     (record.trims !== undefined &&
@@ -73,9 +71,10 @@ export function viewerCuts(
         )))
   )
     return "invalid";
-  if (record.viewerCopyId === undefined) return "copy";
+  if (record.viewerCopyId === undefined)
+    return cutRangesOf(parseEdits(raw)).length ? "copy" : "original";
   return typeof record.viewerCopyId === "string" &&
-    record.viewerCopyId.length > 0 &&
+    record.viewerCopyId.trim().length > 0 &&
     cutRangesOf(parseEdits(raw)).length
     ? "copy"
     : "invalid";
@@ -87,7 +86,7 @@ export async function syncViewerCopy(
   next: string,
   ownerEmail: string | null | undefined,
 ) {
-  if (!viewerCopiesEnabled(ownerEmail)) return;
+  if (!ownerEmail?.trim()) return;
   if (
     readEditsRecord(previous)?.viewerCopyId ===
     readEditsRecord(next)?.viewerCopyId
@@ -95,7 +94,7 @@ export async function syncViewerCopy(
     return;
   if (viewerCuts(next, ownerEmail) === "copy")
     await viewerCopyFor(id, next, ownerEmail);
-  if (viewerCuts(previous, ownerEmail) === "copy") {
+  if (storedCuts(previous) === "copy") {
     const { discardCopies } = await import("./viewer-copy.js");
     await discardCopies(id, previous);
   }
@@ -132,7 +131,7 @@ export async function viewerCopyFor(
 export function viewerMessage(state: "preparing" | "failed") {
   return state === "preparing"
     ? "Preparing this clip. It will play when it’s ready."
-    : "This clip is unavailable. Its owner can try again.";
+    : "This clip isn't available right now.";
 }
 
 export async function playerCopy(
@@ -145,7 +144,7 @@ export async function playerCopy(
   const ready = !editor && copy?.state === "ready" ? copy : null;
   const edits = ready ? parseEdits(raw) : null;
   return {
-    state: copy?.state,
+    state: editor && !viewerCopiesEnabled(ownerEmail) ? undefined : copy?.state,
     media: <T extends { id: string }>(rec: T) =>
       ready
         ? {

@@ -2,11 +2,10 @@ import { IconChevronDown } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
 
 import macApps from "../../../scripts/store-evidence/psd-import/mac-apps/results.json";
-import psds from "../../../scripts/store-evidence/psd-import/metrics.json";
+import psds from "../../../scripts/store-evidence/psd-import/sources.json";
 import { benchmarkMethodology } from "./benchmark-pages";
 import { DataDate } from "./store-data-date";
 import { EditorLabel } from "./store-editor-label";
-import { Grade } from "./store-grade";
 import { evidenceUrl } from "./store-photo-report-data";
 
 export type FileView = {
@@ -179,33 +178,6 @@ export function FileDetails({
     </details>
   );
 }
-const summit: FileView = {
-  anchor: "psd-summit",
-  name: "Mountain landscape", // i18n-ignore: English editorial edition only.
-  source: evidenceUrl.replace(
-    "/README.md",
-    "/psd-import/README.md#a-larger-file",
-  ),
-  sourceLabel: "Recreate this PSD",
-  result:
-    "The two landscapes look almost identical, even in the fine texture of the rock. The third picture magnifies the color differences 100 times so you can see where they are.",
-  images: [
-    {
-      editor: "Photoshop",
-      label: "Photoshop",
-      src: "/store-preview/samples/psd/summit-photoshop.webp",
-    },
-    {
-      editor: "PhotoCraft",
-      label: "PhotoCraft web", // i18n-ignore: English editorial edition only.
-      src: "/store-preview/samples/psd/summit-photocraft.webp",
-    },
-    {
-      label: "Differences amplified 100×", // i18n-ignore: English editorial edition only.
-      src: "/store-preview/samples/psd/summit-diff.webp",
-    },
-  ],
-};
 const attribution = {
   omega: "Messier 17", // i18n-ignore: English editorial image credit.
   cropCredit: "Cropped and color adjusted", // i18n-ignore: English editorial image credit.
@@ -216,7 +188,7 @@ const omegaNebula: FileView = {
   source: "https://esahubble.org/projects/fits_liberator/m17data/",
   sourceLabel: "Download the Hubble project",
   result:
-    "The warm dust clouds turn blue when the red adjustment is hidden. The two edits look alike, though the largest color difference here was six levels, compared with one in the Bug Nebula.",
+    "We hid the adjustment on the red exposure. The warm dust clouds turned blue in both editors. The two exports differed by at most six levels per color channel.",
   credit: (
     <>
       {attribution.omega} · <a href="https://www.esa.int/">ESA</a>,{" "}
@@ -235,12 +207,12 @@ const omegaNebula: FileView = {
     },
     {
       editor: "PhotoCraft",
-      label: "PhotoCraft",
+      label: "PhotoCraft for Mac", // i18n-ignore: English editorial edition only.
       src: "/store-preview/samples/psd/m17-pc-off.webp",
     },
   ],
 };
-export const psdExamples = [summit, omegaNebula];
+export const psdExamples = [omegaNebula];
 
 const psdTolerance = 8;
 type MacResult = { maxDelta?: number; returned?: { maxDelta?: number } };
@@ -262,8 +234,15 @@ const gradePsds = (app: "photocraft" | "compositor") => ({
 export const psdGrade = gradePsds("photocraft");
 export const compositorPsdGrade = gradePsds("compositor");
 // i18n-ignore: English benchmark edition.
-export const compositorPsdNote =
+export const compositorPsdDetail =
   "Five of those nine came back less editable: a color adjustment was dropped, or Smart Objects, shapes or fill layers became plain pixels.";
+/** What the small samples show, now that they don’t count toward a grade. */
+// i18n-ignore: English benchmark edition.
+export const psdNote = `These ${psdGrade.total} small sample files come from an open-source test set and don’t count toward a grade. They show whether individual Photoshop features look right, not how large real projects open.`;
+/** How we counted the templates behind the line under the grades. */
+// i18n-ignore: English benchmark edition.
+export const templateMethod =
+  "We used free Photoshop templates from two design sites with PhotoCraft’s web edition, version 0.24.6, and Compositor 1.9.5. We compared how each template looked in the app and in Photoshop. Then we made one edit in the app, saved a PSD and compared it in Photoshop with the same edit made there. A script checked that each edit was there. Two AI reviewers compared the pictures without knowing which app made them. When they disagreed, a third one decided. We’d planned 20 templates, but only 19 passed our checks. A grade needs 20, so this is only a count. One download was larger than our usual 100 MB limit. After others had dropped out, we raised the limit to 250 MB to include it. Main problems in the templates that failed in PhotoCraft: texture, shine or shading that was missing or flatter when the file opened (3). In all three, the saved copy looked right in Photoshop. Main problems in the templates that failed in Compositor: texture, light or shading that was missing or flatter (7) and clearly different colors (2).";
 
 function PixelBenchmark() {
   return (
@@ -318,13 +297,13 @@ const psdsByDifference = psds
   .map((row) => {
     const mac = macApps.find(({ id }) => id === row.id);
     if (!mac) throw new Error("Missing Mac app result: " + row.id);
-    return { ...row, mac };
+    return { ...row, mac, over8Percent: mac.photocraft.over8Percent };
   })
   .sort((a, b) => (b.over8Percent ?? -1) - (a.over8Percent ?? -1));
 
 function GradingLinks({ folder }: { folder: "psd-import" }) {
   return (
-    <>
+    <div className="mb-4 flex flex-wrap gap-x-6 gap-y-2">
       <a
         className="underline! underline-offset-4"
         href={benchmarkMethodology.path + "#evidence"}
@@ -337,7 +316,7 @@ function GradingLinks({ folder }: { folder: "psd-import" }) {
       >
         {article.compareCode}
       </a>
-    </>
+    </div>
   );
 }
 
@@ -374,11 +353,15 @@ export function PsdFidelity({
       <h2 className="m-0 text-2xl font-medium tracking-tight">
         {solo?.heading ?? article.psdHeading}
       </h2>
+      {!solo && (
+        <p className="mt-3 mb-0 leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
+          {templateMethod}
+        </p>
+      )}
       <p className="mt-3 mb-0 leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
         {solo?.body ?? article.comparison}
       </p>
       <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-        {solo && <Grade value={(psdGrade.passed * 100) / psdGrade.total} />}
         <span>{solo ? article.soloGrade : article.gradeLabel}</span>
       </p>
       <PixelBenchmark />
@@ -388,9 +371,9 @@ export function PsdFidelity({
         </p>
       )}
       <p className="mb-3 mt-6 max-w-[74ch] text-sm text-[var(--b-text-secondary)]">
-        {solo ? article.soloExample : article.exampleScope}
+        {article.exampleScope}
       </p>
-      <FileGallery files={solo ? [summit] : psdExamples} />
+      <FileGallery files={psdExamples} />
       <p
         id="psd-handoff"
         className="mt-5 max-w-[72ch] scroll-mt-36 leading-relaxed text-[var(--b-text-secondary)]"
@@ -405,12 +388,6 @@ export function PsdFidelity({
           )}
         >
           {article.handoff}
-        </a>
-        <a download href="/store-preview/samples/psd/results.csv">
-          {article.csv}
-        </a>
-        <a href={evidenceUrl.replace("/README.md", "/psd-import/README.md")}>
-          {article.evidence}
         </a>
       </div>
       <FileDetails summary={psds.length + " " + article.resultFiles}>
@@ -468,7 +445,7 @@ export function PsdFidelity({
                       />
                     </span>
                   )}
-                  {row.changedPixels === 0
+                  {row.mac.photocraft.maxDelta === 0
                     ? "Exact"
                     : row.over8Percent === undefined
                       ? row.depth === 8
@@ -499,14 +476,16 @@ const article = {
   resultFiles: "files and results",
   psdHeading: "PSD compatibility",
   exampleScope:
-    "These larger projects show what the differences look like in real artwork. We tested them separately from the graded files.",
+    "We also tried a layered photo of the Omega Nebula in both Mac apps. This example is separate from the 22 files we counted.",
   gradeLabel:
     "PhotoCraft passed 17 of the 22 files we could compare. Compositor passed nine. " +
-    compositorPsdNote,
+    compositorPsdDetail +
+    " " +
+    psdNote,
   // i18n-ignore: English review only.
   soloGrade:
-    "Most of our sample files came out identical or very close. In one of them, a Hue/Saturation layer turned pink and green areas gray.",
-  soloExample: "Here’s a layered landscape you’d struggle to tell apart.",
+    psdNote +
+    " Most came out identical or very close. In one of them, a Hue/Saturation layer turned pink and green areas gray.",
   soloHandoff:
     "Going the other way works too. All 26 PSDs we saved in PhotoCraft’s Mac app opened in Photoshop with their layers. We only added an empty layer, so this doesn’t test changing a mask, text or a filter. If a brand color has to match exactly, proof it against the original before you send it.",
   handoff: "Results in both Mac apps",
@@ -515,7 +494,7 @@ const article = {
   breakdown: "How closely did PhotoCraft match Photoshop?",
   // i18n-ignore: English editorial edition only.
   uncounted:
-    "The other four of our 26 files aren’t counted here. Three are 32-bit images, which need a different kind of color comparison. The fourth has an artboard, and PhotoCraft exported it at a larger size than Photoshop did.",
+    "The other four of our 26 files aren’t counted here. Three are 32-bit images, which need a different kind of color comparison. The fourth has an artboard, and we couldn’t compare the two exports at the same size.",
   identical: "Identical",
   accepted: "Small differences",
   outside: "Larger differences",
@@ -523,21 +502,19 @@ const article = {
   compositorPsdGrade: "Compositor · Max difference",
   pass: "Pass",
   fail: "Fail",
-  unscored: "Unscored",
+  unscored: "Not compared",
   rejected: "Rejected",
-  gradeMethod: "How we grade imports",
+  gradeMethod: "How we checked these files",
   compareCode: "Pixel comparison code",
-  csv: "Download all 26 results (CSV)",
   comparison:
-    "We tried the same 26 small PSDs in the PhotoCraft 0.24.6 and Compositor 2.1.1 Mac apps. Each isolates a feature such as a blend mode or a color adjustment. To pass, a file has to look right in the app, then open in Photoshop from a saved copy with our edit in place and still look right.",
+    "We also tried the same 26 small PSDs in the PhotoCraft 0.24.6 and Compositor 2.1.1 Mac apps. Each isolates a feature such as a blend mode or a color adjustment. To pass, a file has to look right in the app, then open in Photoshop from a saved copy with our edit in place and still look right.",
   compositor:
     "Compositor opened 23 of the same 26 files and turned down the three 32-bit ones. Before importing most of them, it listed what it would change or leave out. Color adjustments caused most of its misses. It skipped Brightness/Contrast, Exposure, Invert and Threshold layers, and Curves made no visible difference.",
   psdMethod:
-    "We compared the red, green and blue values of every pixel on a scale of 0 to 255. A difference of up to eight levels in each channel counted as small. The percentages below show how much of PhotoCraft’s picture exceeded that limit. The number under Pass or Fail is the largest difference we found, in the app or in Photoshop after saving. We excluded three 32-bit files and one artboard with a different crop. These small compatibility samples are separate from the Mac performance tests and the artwork above.",
+    "We compared the red, green and blue values of every pixel on a scale of 0 to 255. A difference of up to eight levels in each channel counted as small. The percentages below show how much of the picture exported by PhotoCraft’s Mac app exceeded that limit. The number under Pass or Fail is the largest difference we found, in the app or in Photoshop after saving. We excluded three 32-bit files and one artboard with a different crop. These small compatibility samples are separate from the artwork above.",
   compositorCopies:
     "We didn’t save copies of files that already looked wrong in Compositor.",
   psdFile: "Source PSD",
   threshold: "PhotoCraft · Area outside tolerance",
-  evidence: "Test files, code and results",
   sample: "Choose a sample file",
 };

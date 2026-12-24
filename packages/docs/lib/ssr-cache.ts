@@ -110,7 +110,7 @@ function stripReactRouterDataSuffix(pathname: string): string {
   return pathname;
 }
 
-function stripChunkRecoveryPathSuffix(pathname: string): string {
+export function stripChunkRecoveryPathSuffix(pathname: string): string {
   const suffixWithTrailingSlash = `${CHUNK_RECOVERY_PATH_SUFFIX}/`;
   if (pathname.endsWith(suffixWithTrailingSlash)) {
     const routePath = pathname.slice(0, -suffixWithTrailingSlash.length);
@@ -163,7 +163,7 @@ export function applyCommunityAppSsrCacheHeaders(
   }
 }
 
-function isChunkRecoveryAliasPathname(pathname: string): boolean {
+export function isChunkRecoveryAliasPathname(pathname: string): boolean {
   const routePath = stripReactRouterDataSuffix(pathname).replace(/\/+$/, "");
   return routePath.endsWith(CHUNK_RECOVERY_PATH_SUFFIX);
 }

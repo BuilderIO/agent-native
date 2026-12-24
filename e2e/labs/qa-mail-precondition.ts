@@ -10,6 +10,7 @@ export function mailContentTarget(
     expectAttr?: string;
     expectValue?: string;
     click?: string;
+    ifVisible?: string;
   },
   app: string,
 ): string | null {
@@ -19,7 +20,8 @@ export function mailContentTarget(
     step.expectAttr ??
     step.expectValue ??
     step.expectText ??
-    step.click;
+    step.click ??
+    step.ifVisible;
   if (
     !target ||
     target.includes(MAIL_DISCONNECTED_TEXT) ||
@@ -86,7 +88,10 @@ export async function assertMailConnected(
         throw error;
       },
     );
-  if (!appeared) throw new MailPreconditionStateUnreadableError();
+  if (!appeared) {
+    if (step.ifVisible !== undefined) return false;
+    throw new MailPreconditionStateUnreadableError();
+  }
   if (await disconnected.first().isVisible())
     throw mailDisconnectedPreconditionError();
   return true;

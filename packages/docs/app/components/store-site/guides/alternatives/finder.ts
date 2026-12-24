@@ -3,67 +3,36 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const finderAlternatives: AlternativesGuide = {
   slug: "finder",
-  lead: "Finder is on every Mac, and most people never think about replacing it. Then one day you’re moving files between two windows for the tenth time. Is there something better, and can you trust it with your files?",
+  lead: "When you’re sorting photos in Finder, you can switch tabs or line up two windows to see what’s already in the other folder. **RustyFiles** puts both folders in one window, but can you trust it with the whole project?",
   overview:
-    "RustyFiles puts two folders side by side, opens ZIP files like folders and shows what’s filling your disk. **It’s young, though, and your files are a serious thing to hand to a young app.** The good news is that you don’t have to choose. It runs beside Finder.",
+    "Finder and RustyFiles share your folders and color tags. **RustyFiles also lets you browse a ZIP like a folder** without unpacking it first.",
   original: {
     intro:
       "The file manager built into every Mac, connected to AirDrop, iCloud and your other Apple devices.",
-    good: "**It’s already there, and it’s part of the Mac.** Press Space to preview nearly anything, follow a project through columns, save a search as a Smart Folder, or send a file to a phone with AirDrop.",
-    bad: "**One window shows one folder at a time.** Comparing or moving between two folders means juggling windows. You also have to unpack a ZIP before you can see inside, and search often reaches well beyond the folder you’re in.",
+    good: "**Finder comes with your Mac.** Apple’s guide shows how to preview a file, save a search as a Smart Folder or send a file with AirDrop.",
+    bad: "**Finder has tabs but no split view.** To see two unrelated folders side by side, line up two windows. Double-clicking a ZIP unpacks it.",
     slides: [
       {
-        src: "/store-preview/guides/finder/finder-browse.webp",
-        alt: "Finder, a folder of documents as icons, with color tags in the sidebar",
-        caption:
-          "Finder, a folder of documents as icons, with color tags in the sidebar. Picture by Apple",
-        source:
-          "https://support.apple.com/guide/mac-help/organize-your-files-in-the-finder-mchlp2605/mac",
-        width: 1224,
-        height: 806,
-      },
-      {
-        src: "/store-preview/guides/finder/finder-preview.webp",
-        alt: "Finder, a list of files with a preview of the selected one",
-        caption:
-          "Finder, a list of files with a preview of the selected one. Picture by Apple",
-        source:
-          "https://support.apple.com/guide/mac-help/use-the-preview-pane-in-the-finder-on-mac-mchl1e4644c2/mac",
-        width: 1224,
-        height: 976,
-      },
-      {
-        src: "/store-preview/guides/finder/finder-gallery-view.webp",
-        alt: "Finder, gallery view with one large photograph and its details",
-        caption:
-          "Finder, gallery view with one large photograph and its details. Picture by Apple",
-        source:
-          "https://support.apple.com/guide/mac-help/change-folders-displayed-finder-mac-mchldaafb302/mac",
-        width: 1224,
-        height: 1030,
-      },
-      {
-        src: "/store-preview/guides/finder/finder-search.webp",
-        alt: "Finder, choosing where to search and what kind of file to find",
-        caption:
-          "Finder, choosing where to search and what kind of file to find. Picture by Apple",
-        source:
-          "https://support.apple.com/guide/mac-help/narrow-search-results-in-finder-mh15155/mac",
-        width: 1224,
-        height: 344,
+        src: "/store-preview/workflows/finder-finder.webp",
+        alt: "Finder in list view with Sample1 and Sample1 copy in the Run1 folder",
+        width: 1620,
+        height: 800,
+        caption: "Finder lists the copy below the original folder.",
+        credit: {
+          text: "Our screenshot of Finder 26.4 on a Mac.",
+        },
       },
     ],
     review: {
       intro:
-        "Finder is the window you get when you click the smiling face in the Dock. It’s calm, it’s everywhere on your Mac, and it does most things once you know the trick. Learning the tricks is the hard part, because some only appear while you hold down the Option key.",
+        "When you’re picking photos for a project, Finder lets you preview a shot, tag the ones you like and rename the whole batch.",
       good: [
-        "**You can look without opening.** Press Space on a photo, a PDF or a video, and it appears in front of you. Press it again and it’s gone.",
-        "**Columns show you how you got there.** Each folder opens to the right of the last one, so you never lose your place in a deep project.",
-        "**It behaves like the rest of your Mac.** The shortcuts you know from other apps work here too, and AirDrop, iCloud and color tags are built in.",
+        "**You can look without opening.** Apple’s Quick Look guide says to select the file and press Space for a preview.",
+        "**You can keep your color tags.** The tags from Finder showed up in RustyFiles too, so you can use both apps on the same project.",
       ],
       bad: [
-        "**Search can miss what you know is there.** One Mac user of more than 15 years says finding a file still seems to need magic words.",
-        "**Simple things hide.** One longtime Mac user is still waiting to right-click a folder and make a new one inside it. Moving a file by keyboard means copying it, then pressing Option-Command-V.",
+        "**Search can stray outside your folder.** One person looking for a file by name got matches from unrelated emails.",
+        "**Simple things hide.** One Mac user is still waiting to right-click a folder and make a new one inside it.",
         "**Moving things around means juggling.** Seeing two folders side by side takes two windows, and you line them up yourself.",
       ],
       quotes: [
@@ -81,12 +50,6 @@ export const finderAlternatives: AlternativesGuide = {
         },
         {
           kind: "bad",
-          text: "I’ve been a Mac user for more than 15 years, but searching for a file using Finder still is something that seems to require some magic incantations.",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/peterfriese.dev/post/3mey6khgzxk2i",
-        },
-        {
-          kind: "bad",
           text: "Until the day when I can right-click on a folder and create a folder inside that folder, I'll consider the Finder inferior to the Windows 98 explorer.",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=45260959",
@@ -94,32 +57,32 @@ export const finderAlternatives: AlternativesGuide = {
       ],
       questions: [
         {
-          q: "Can Finder search only the folder you’re in?",
-          a: "Yes. Open Finder’s settings, choose Advanced, and change what happens when you search to the current folder. From then on it starts there, not with your whole Mac.",
+          q: "How do I rename a batch of photos in Finder?",
+          a: "Select the photos, choose Rename, then choose Replace Text to change the part of the name they share.",
           sources: [
             [
-              "Apple on Finder settings",
-              "https://support.apple.com/guide/mac-help/change-finder-settings-on-mac-mchlp2803/mac",
+              "Apple on renaming files",
+              "https://support.apple.com/guide/mac-help/mchlp1144/mac",
             ],
           ],
         },
         {
-          q: "Can Finder show where a file is?",
-          a: "Yes. Press Option-Command-P and a path appears along the bottom of the window, from your disk down to the folder you’re in.",
+          q: "Can I save a search in Finder?",
+          a: "Yes. Save it as a Smart Folder. You can edit the search in Finder later.",
           sources: [
             [
-              "Apple’s list of Mac shortcuts",
-              "https://support.apple.com/102650",
+              "Apple on Smart Folders",
+              "https://support.apple.com/guide/mac-help/mchlp2804/mac",
             ],
           ],
         },
         {
-          q: "Can Finder merge two folders with the same name?",
-          a: "Yes, but it’s easy to miss. Hold Option while you drag one folder to where the other one is, and choose Merge. If you don’t see Merge, stop, because Replace overwrites the folder that’s already there with the one you dragged.",
+          q: "Can I browse a ZIP without unpacking it?",
+          a: "Finder unpacks the whole ZIP when you open it. We could browse inside the ZIP in RustyFiles.",
           sources: [
             [
-              "Apple on organizing files in folders",
-              "https://support.apple.com/guide/mac-help/mh26885/mac",
+              "Apple on opening ZIP files",
+              "https://support.apple.com/guide/mac-help/zip-and-unzip-files-and-folders-on-mac-mchlp2528/mac",
             ],
           ],
         },
@@ -129,88 +92,96 @@ export const finderAlternatives: AlternativesGuide = {
   apps: {
     rustyfiles: {
       intro:
-        "A free, open source file manager with two panes, tabs and a look inside ZIP files. Its Mac version is a first beta.",
-      good: "**Jobs that take two Finder windows take one here.** Both folders sit side by side, and you can pull a single file out of a ZIP. Renaming a batch shows every new name before anything changes. It picks up the color tags you already use in Finder.",
-      bad: "**It can fail without telling you.** ZIPs it makes on a Mac leave out linked files, and programs inside them may not run afterward. Nothing on screen says so. An open bug report says unpacking has the same fault, so use Finder for software. It lists other actions that skip a file in silence, too.",
+        "RustyFiles is a free, open-source file manager that lets you browse two folders at once.",
+      good: "**Jobs that take two Finder windows take one here.** Both folders sit side by side, and you can browse a ZIP without unpacking it. Renaming a batch shows every new name before anything changes. It picks up the color tags you already use in Finder.",
+      bad: "**Its ZIPs leave out linked files, and we saw no message.** An open bug report says unpacking does the same, and lists other actions that skip a file in silence.",
       slides: [
         {
           src: "/store-preview/guides/finder/rustyfiles-dual.webp",
           alt: "RustyFiles, a folder of photographs beside the whole project",
           caption:
-            "RustyFiles, a folder of photographs beside the whole project",
+            "RustyFiles shows the photographs on the left and the project folders on the right. Photos by NASA.",
         },
         {
           src: "/store-preview/guides/finder/rustyfiles-zip.webp",
           alt: "RustyFiles, looking inside a ZIP without unpacking it",
-          caption: "RustyFiles, looking inside a ZIP without unpacking it",
+          caption: "In RustyFiles, select the one photo you want from the ZIP.",
         },
         {
           src: "/store-preview/guides/finder/rustyfiles-rename.webp",
           alt: "RustyFiles, checking new names before it changes them",
-          caption: "RustyFiles, checking new names before it changes them",
+          caption: "RustyFiles shows each old name beside its replacement.",
         },
         {
           src: "/store-preview/guides/finder/rustyfiles-usage.webp",
           alt: "RustyFiles, what takes up the most space in a folder",
-          caption: "RustyFiles, what takes up the most space in a folder",
+          caption: "In RustyFiles, larger blocks mean more disk space.",
         },
         {
           src: "/store-preview/guides/finder/rustyfiles-gallery.webp",
-          alt: "RustyFiles, the same NASA photographs",
-          caption: "RustyFiles, the same NASA photographs",
+          alt: "RustyFiles showing NASA photos as thumbnails",
+          caption: "RustyFiles shows the NASA photos as a grid of thumbnails.",
         },
       ],
       review: {
         intro:
-          "RustyFiles is for the days when Finder feels like working through a keyhole. Two folders sit next to each other, files go from one to the other, and a ZIP opens as if it were just another folder. It’s also only weeks old on the Mac, and now and then you can tell.",
+          "Keep your photos on one side and the folder you’re sending to a client on the other. You can see what’s already there before you drag anything across. The Mac app is still in beta.",
         good: [
-          "**A big sorting job stays in one window.** Keep the messy folder on one side and the tidy one on the other, and drag across.",
-          "**You see new names before they’re real.** Rename a whole batch and you can read the full list first, with any clashes in red.",
+          "**You can browse a ZIP before unpacking it.** Double-click the archive to see what’s inside. RustyFiles’ source code also shows how it copies out a single file.",
+          "**You see every new name before you rename a batch.** If you change your mind afterward, one undo restores all the original names.",
           "**It shows where your space went.** The biggest folders come first, and you can keep opening them until you find the culprit.",
         ],
         bad: [
-          "**It can leave files out without a word.** On a Mac, the ZIPs it makes skip linked files, and programs inside may not run afterward. Use Finder to zip anything you’re handing over.",
-          "**The Mac version is a first beta.** One person couldn’t drag files at all on their Mac, and another couldn’t in the tile view, though dragging worked on ours.",
-          "**Your fingers have to relearn a key.** Return opens a file here. In Finder it renames one.",
+          "**Its ZIPs leave out linked files, and we saw no message.** These links point to other files or folders. Without them, an app or a code project can stop working.",
+          "**Check the destination after a move.** Dragging worked on our Mac. You can also copy files to the other pane from the menu.",
+          "**Return does something different.** RustyFiles’ Mac keyboard shortcuts list Return for opening a file. In Finder it starts a rename.",
         ],
         quotes: [
           {
             kind: "good",
-            text: "I didn’t expect to get excited about a file manager, but I absolutely love rustyfiles!",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/musicvano.bsky.social/post/3n44fwbylo22h",
+            text: "I opened one of my photo folders, and the thumbnails appeared almost instantly as I scrolled through the large collection.",
+            source: "How-To Geek, 2026, on Windows",
+            url: "https://www.howtogeek.com/windows-file-explorer-boring-switching-to-free-open-source-file-manager/",
           },
           {
             kind: "bad",
-            text: "On the light theme with the default glass material I genuinely cannot tell which file is selected.",
-            source: "GitHub, 2026",
-            url: "https://github.com/gelenmedya/rustyfiles/issues/4830",
-          },
-          {
-            kind: "bad",
-            text: "Try to copy(move) a file(bunch of files) to an folder(folder in different tab, folder in finder) via drag'n'drop and it didn't work at all.",
-            source: "GitHub, 2026",
-            url: "https://github.com/gelenmedya/rustyfiles/issues/4706",
+            text: "Initiating a drag operation on files or folders intermittently fails.",
+            source: "GitHub, 2026, on Windows 11",
+            url: "https://github.com/gelenmedya/rustyfiles/issues/1067",
           },
         ],
         questions: [
           {
-            q: "Does RustyFiles update itself?",
-            a: "It depends on where you got it. The version from its own site does. The one from our Store doesn’t check for updates by itself, so look in the Store for a newer one.",
+            q: "Can RustyFiles replace Finder on my Mac?",
+            a: "It runs alongside Finder on macOS 26 or later. RustyFiles’ source code shows it can open existing Smart Folders.",
             sources: [
               [
-                "RustyFiles’s own guide",
+                "RustyFiles on the Mac",
                 "https://github.com/gelenmedya/rustyfiles#readme",
               ],
               [
-                "Our notes on the Store version",
+                "How RustyFiles opens Smart Folders",
+                "https://github.com/gelenmedya/rustyfiles/blob/v1.3.3/macos/Sources/RustyFiles/Finderlike.swift",
+              ],
+            ],
+          },
+          {
+            q: "Does RustyFiles update itself?",
+            a: "RustyFiles’ guide says the Mac download checks for updates. The Agent-Native version turns off automatic checks, so look in Apps & Mods (called Store in older versions) for a newer version.",
+            sources: [
+              [
+                "RustyFiles’ own guide",
+                "https://github.com/gelenmedya/rustyfiles#readme",
+              ],
+              [
+                "Our notes on the Agent-Native version",
                 "https://github.com/BuilderIO/agent-native/tree/main/mods/rustyfiles",
               ],
             ],
           },
           {
             q: "Can you undo a batch rename?",
-            a: "Yes. One undo puts all the old names back. It works on one folder at a time, and it won’t start while two files would end up with the same name.",
+            a: "Yes. One undo puts all the old names back. RustyFiles’ rename code also checks for duplicate names before it starts.",
             sources: [
               [
                 "The rename code",

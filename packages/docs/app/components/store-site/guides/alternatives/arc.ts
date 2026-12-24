@@ -3,20 +3,19 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const arcAlternatives: AlternativesGuide = {
   slug: "arc",
-  lead: "Arc is gone. You can’t sign in, and it no longer opens websites. If your spaces, pinned tabs and folders are still inside it, where can they go?",
+  lead: "Arc no longer opens websites on a Mac or Windows PC, but you may still have years of tabs on your computer. Can **Zen** or **Brave** bring back the way you worked?",
   overview:
-    "Zen comes closest to the way Arc worked, and it can bring your spaces across. Brave gives up more of that feel but keeps your Chrome extensions. **Whatever you choose, don’t delete Arc yet. You need it there to move your tabs.**",
+    "**Keep Arc installed until you’ve checked your new browser.** Open Arc’s signed-out screen and save your list of links. Zen says it can import your spaces, folders and pinned tabs. Brave lets you use Chrome extensions, but plan to rebuild your spaces as tab groups.",
   original: {
     intro:
-      "The browser that put your tabs down the side and sorted them into spaces. **Its Mac and Windows apps stopped working on December 22, 2026.**",
+      "Arc put tabs in a sidebar and sorted them into spaces. **The Mac and Windows apps stopped working on December 22, 2026.**",
     good: "**It made a tab something you keep or let go.** Pinned tabs stayed, the rest cleared themselves away, and each part of your life had its own space.",
     bad: "**It needed an account, and its maker moved on.** Active development stopped long before the end. A few people never got past the sign-up screen.",
     slides: [
       {
         src: "/store-preview/guides/arc/arc-library.webp",
-        alt: "Arc, its Library panel, with Easels, Spaces and Boosts",
-        caption:
-          "Arc, its Library panel, with Easels, Spaces and Boosts. Picture by The Browser Company",
+        alt: "Arc’s Library with Downloads selected and Easels, Spaces and Boosts in the sidebar",
+        caption: "Arc’s Library with Downloads selected.",
         source: "https://arc.net/",
         width: 2568,
         height: 1824,
@@ -24,14 +23,14 @@ export const arcAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Arc treated a tab as something you keep or let go. Your tabs sat in a sidebar, sorted into a space for each part of your life, and the ones you ignored cleared themselves away. The Mac and Windows apps now open to a signed-out screen that can only save your tabs as a list of links.",
+        "Arc kept the sites you used every day above a line in the sidebar and cleared away the tabs below it. If you still have Arc, save the list of links from its signed-out screen. It’s a way to find pages again even if your new browser skips a tab.",
       good: [
         "**Old tabs tidied themselves.** Drag a tab above the line and it stayed. Leave it below and Arc put it away after a time you chose.",
         "**Links knew where to open.** You could send every GitHub link to your work space, for example, and it would always open there.",
         "**A quick look didn’t become another tab.** A link from your mail or another app opened in a small separate window, which you could keep or close.",
       ],
       bad: [
-        "**It’s over.** Accounts closed on December 22, 2026, and there are no more updates. Its maker says it deletes personal data tied to an account within 30 days.",
+        "**Your account is closed.** The Browser Company says it deletes personal data tied to an account within 30 days. That leaves you with what Arc saved on your computer.",
         "**You needed an account just to browse.** Some people gave up at the sign-up screen, and one person who used it as their main browser left when it became required.",
         "**It stopped growing long before it closed.** The company had turned to its next browser. The Windows version lagged behind the Mac one, and Linux never got one.",
       ],
@@ -61,10 +60,11 @@ export const arcAlternatives: AlternativesGuide = {
           url: "https://news.ycombinator.com/item?id=37755051",
         },
       ],
+      link: ["Visit Arc", "https://arc.net/"],
       questions: [
         {
           q: "Can you rescue the passwords you saved in Arc?",
-          a: "Yes, if Arc is still installed. Dia’s import brings them along. Zen’s code covers passwords too, but we couldn’t try it. The export on Arc’s signed-out screen leaves them out, so check your new browser before you remove Arc.",
+          a: "Arc’s list of links leaves passwords out. The Browser Company says Dia can import them from an installed copy of Arc. Zen’s import code also covers passwords, but we couldn’t try it. Check that you can sign in to the sites you need before removing Arc.",
           sources: [
             ["Arc’s farewell page", "https://arc.net/"],
             [
@@ -84,7 +84,7 @@ export const arcAlternatives: AlternativesGuide = {
         },
         {
           q: "Is Dia just Arc with a new name?",
-          a: "No, but it’s from the same people and borrows a lot. Your spaces become profiles, folders become tab groups, and the rules that sent links to the right space come over too. The sidebar is there if you choose it.",
+          a: "No. The Browser Company says Dia turns Arc spaces into profiles and folders into tab groups. It also brings over your rules for opening links. You can turn on a sidebar if you prefer it.",
           sources: [["Arc’s farewell page", "https://arc.net/"]],
         },
       ],
@@ -94,42 +94,22 @@ export const arcAlternatives: AlternativesGuide = {
     zen: {
       intro:
         "An open source browser built on Firefox, with a sidebar, spaces and link previews that Arc users will recognize.",
-      good: "**Your old habits mostly still work.** Zen imports your spaces, pinned tabs, folders and the names you gave them. It keeps separate sign-ins for work and home, previews a link without leaving the page, and sends chosen sites to the right space.",
-      bad: "**Your Chrome extensions stay behind**, because Zen uses Firefox add-ons. Netflix, Prime Video and similar services don’t play on Mac or Windows in the current release, though a fix has reached the preview version. There’s no phone app.",
-      slides: [
-        {
-          src: "/store-preview/guides/arc/zen-gallery.webp",
-          alt: "Zen, NASA’s Earth Observatory in one space",
-          caption: "Zen, NASA’s Earth Observatory in one space",
-        },
-        {
-          src: "/store-preview/guides/arc/zen-workspaces.webp",
-          alt: "Zen, a second space for another project",
-          caption: "Zen, a second space for another project",
-        },
-        {
-          src: "/store-preview/guides/arc/zen-split.webp",
-          alt: "Zen, two pages side by side",
-          caption: "Zen, two pages side by side",
-        },
-        {
-          src: "/store-preview/guides/arc/zen-glance.webp",
-          alt: "Zen, a link opened in Glance over the current page",
-          caption: "Zen, a link opened in Glance over the current page",
-        },
-      ],
+      good: "**Your projects can keep their spaces.** Zen says it imports Arc’s spaces, pinned tabs, folders and tab names. You can give each space its own sign-ins and open a link over the page you’re reading.",
+      bad: "**Your Chrome extensions stay behind.** Zen uses Firefox add-ons and has no phone app. Zen says protected video such as Netflix won’t play in the Mac and Windows release we reviewed.",
+      slides: [],
       review: {
         intro:
           "Open Zen and much of it is where Arc left it: tabs in a sidebar, a space for each project, a link you can peek at without leaving the page. Underneath it’s Firefox, so your Chrome extensions and a few websites won’t carry over as neatly as your habits.",
         good: [
-          "**It can bring your spaces across.** Pinned tabs, folders and the names you gave your tabs are part of the import, as long as Arc is still on your computer. We couldn’t try it ourselves, because Arc had already closed.",
-          "**Links still go where they belong.** Pick a site and the space it should open in, as you did with Arc’s Air Traffic Control.",
-          "**Quick looks stay quick.** From a pinned tab, a link to another site opens over the page, as Peek did. Links from other apps can open in a small window called Little Zen, much like Little Arc.",
+          "**Your pinned tabs can come with you.** Zen’s release notes and code describe an import for spaces, pinned tabs, folders and tab names. It skips unpinned tabs, so save Arc’s list of links too. We couldn’t try the import ourselves.",
+          "**Links still go where they belong.** Zen’s release notes describe how to send a site to a chosen space, much like Arc’s Air Traffic Control.",
+          "**You can still peek at a link.** In a pinned tab, a link to another site opens over the page. Close the panel to return to what you were reading.",
+          "**You can start with an ad blocker.** Zen offers to install the full uBlock Origin during setup. It’s preselected when available, and you can say no.",
         ],
         bad: [
           "**Your Chrome extensions stay behind.** Many have a Firefox version, but not all. One person who moved and stayed says the extensions are sometimes worse.",
-          "**Streaming needs another browser for now.** Netflix, Disney+, Prime Video and Spotify’s web player don’t work in the current release on Mac or Windows. The maker’s notes say a fix is in the preview version.",
-          "**Some sites don’t look or behave as they did.** One person used Zen for a year, then went back to Arc because interactive sites looked bad. Others complain about memory, though recent updates fixed several leaks.",
+          "**Keep a second browser for Netflix.** Zen says Netflix, Disney+, Prime Video and Spotify’s web player don’t work in the Mac and Windows release we reviewed. Its notes put the fix in the preview version.",
+          "**Check the sites you use every day.** One person went back to Arc because interactive sites looked wrong in Zen. Another says Zen sometimes uses up their memory.",
         ],
         quotes: [
           {
@@ -162,12 +142,15 @@ export const arcAlternatives: AlternativesGuide = {
             q: "Does Zen clear away old tabs like Arc did?",
             a: "Not by itself. Pinned tabs and loose tabs are kept apart, but the loose ones stay until you close them. Our Archive idle tabs mod finds the ones you haven’t used and puts them away once you agree.",
             sources: [
-              ["Archive idle tabs", "https://www.agent-native.com/apps/mods"],
+              [
+                "Archive idle tabs",
+                "https://www.agent-native.com/apps/?tab=mods&mod=zen-tab-cleanup",
+              ],
             ],
           },
           {
             q: "Do your separate work and personal sign-ins come across?",
-            a: "Partly. They stay apart, but expect to sign in again, because we found nothing in Zen’s import that carries sign-ins over. Choose “All profiles” when Zen asks, and every profile except your main one gets its own container. They share one history and one set of extensions.",
+            a: "Plan to sign in again. Zen’s import code shows that choosing “All profiles” gives each extra Arc profile its own container. That keeps sign-ins separate, but the containers share history and extensions.",
             sources: [
               [
                 "Zen’s import code",
@@ -181,7 +164,7 @@ export const arcAlternatives: AlternativesGuide = {
           },
           {
             q: "Can Zen share anything with your phone?",
-            a: "Yes, by way of Firefox. There’s no Zen phone app, but sign in to the same free Mozilla account in Zen and in Firefox on your phone, and they share bookmarks, passwords and history.",
+            a: "Zen has no phone app. Its FAQ says you can share bookmarks, passwords and history with Firefox on your phone by using the same Mozilla account in both.",
             sources: [
               ["Zen’s FAQ on syncing", "https://docs.zen-browser.app/faq"],
             ],
@@ -192,42 +175,21 @@ export const arcAlternatives: AlternativesGuide = {
     brave: {
       intro:
         "An open source browser on the same engine as Arc and Chrome, with ad blocking built in.",
-      good: "**Your extensions come with you, and sites behave the way they did in Arc.** Tabs can go down the side, two pages can share the window, and streaming works after you allow it once. It’s on your phone too.",
-      bad: "**There are no spaces.** Named tab groups and separate profile windows cover part of the job. You may also want to hide extras such as a crypto wallet and rewards.",
-      slides: [
-        {
-          src: "/store-preview/guides/google-chrome/brave-vertical.webp",
-          alt: "Brave with its tabs down the side and in a named group",
-          caption: "Brave with its tabs down the side and in a named group",
-        },
-        {
-          src: "/store-preview/guides/google-chrome/brave-split.webp",
-          alt: "Brave, two pages side by side",
-          caption: "Brave, two pages side by side",
-        },
-        {
-          src: "/store-preview/guides/google-chrome/brave-gallery.webp",
-          alt: "Brave with its tabs along the top",
-          caption: "Brave with its tabs along the top",
-        },
-        {
-          src: "/store-preview/guides/google-chrome/brave-privacy.webp",
-          alt: "Brave, what Shields blocked on this site",
-          caption: "Brave, what Shields blocked on this site",
-        },
-      ],
+      good: "**You can install Chrome extensions again.** Brave also lets you put tabs down the side and open two pages side by side.",
+      bad: "**You’ll need to rebuild your spaces on Mac.** Brave’s code lists what its Mac importer brings over, and Arc spaces aren’t on it. You can group your tabs by project instead.",
+      slides: [],
       review: {
         intro:
-          "Brave is the practical move. It runs on the same engine Arc did, so sites and extensions behave the way you’re used to. You can put your tabs down the side, but they’re ordinary tabs in groups. The feeling that Arc was organizing things for you is gone.",
+          "If a Chrome extension is the one thing you can’t give up, Brave lets you install it from the same store Arc used. You can put your tabs down the side and group them by project.",
         good: [
-          "**You keep your Chrome extensions.** Brave uses the same Chrome Web Store as Arc. It also supplies the original uBlock Origin itself.",
-          "**It’s on your phone as well.** Link your devices and they can share bookmarks, history, passwords and open tabs.",
-          "**Streaming works.** Netflix and similar services play once you’ve allowed them. Brave asks the first time.",
+          "**You can use the Chrome Web Store.** Brave also offers the original uBlock Origin in its own extension settings.",
+          "**You can use Brave on your phone too.** Brave says linked devices can share bookmarks, history, passwords and open tabs.",
+          "**You don’t need an extension to block ads.** Brave says Shields blocks third-party ads and trackers by default.",
         ],
         bad: [
-          "**There are no spaces.** You can name a tab group for each project, but nothing gives each one a place of its own the way a space did.",
-          "**Your Arc tabs have to be moved by hand.** Brave has no import for Arc’s spaces. You’d open the pages you need from Arc’s exported list of links and group them again.",
-          "**The first new tab is busy.** You’ll see sponsored pictures, an invitation to a news feed and an offer for a VPN. All of it can be switched off.",
+          "**Check how you open work links.** Brave can send a link to a container, but only after you turn on its experimental “Enable Traffic Control” flag, which is off by default.",
+          "**Keep a copy of your links.** Use Arc’s list to reopen the pages you need in Brave and put them into groups.",
+          "**You may still see ads on the start page.** One person says that was enough to make them leave.",
         ],
         quotes: [
           {
@@ -258,7 +220,7 @@ export const arcAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Do you need an account to use Brave?",
-            a: "No, not even to sync. Arc made you sign up before you could browse. Brave gives you a private code that links your devices instead, and what they share is encrypted before it leaves each one.",
+            a: "No. Brave says you can even sync without an account. A private code links your devices, and each one encrypts what it shares before sending it.",
             sources: [
               [
                 "How Brave’s sync works",

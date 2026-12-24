@@ -121,7 +121,7 @@ Times below are milliseconds. Each row covers both commands in both editors.
 
 ### Why there’s no Midjourney speed comparison
 
-[Midjourney’s terms](https://docs.midjourney.com/hc/en-us/articles/32083055291277-Terms-of-Service) prohibit automated interaction with the service. That rules out our scripted input timing method even for edits to an unsent prompt. We recorded no Midjourney timings. The ComfyUI graph above uses no image model and cannot establish how long either app takes to generate an image.
+We don't have a paid Midjourney plan, so we couldn't compare their speed. We recorded no Midjourney timings. The ComfyUI graph above uses no image model and cannot establish how long either app takes to generate an image.
 
 ## Prompt editing on December 20
 

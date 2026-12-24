@@ -47,7 +47,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "apple-notes": {
-    lead: "Try Memos for a private recipe collection you search by tag on your Mac. Keep a shared shopping list in Apple Notes if you check off items on your phone. We opened a public memo while signed out of a separate Memos server. We didn’t test moving private photos into the Store app.",
+    lead: "Try Memos for a private recipe collection you search by tag on your Mac. Keep a shared shopping list in Apple Notes if you check off items on your phone. We opened a public memo while signed out of a separate Memos server. We didn’t test moving private photos into the Agent-Native version.",
     options: {
       memos: {
         fit: "Find personal notes by tag or search.",
@@ -106,7 +106,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   onenote: {
-    lead: "Use OneNote for a shared notebook. NoteCraft for Mac kept our local text pages after we quit. If you’re sketching in the browser demo, save a copy before closing the tab.",
+    lead: "Use OneNote for a shared notebook. NoteCraft’s own Mac app kept our local text pages after we quit. If you’re sketching in the browser demo, save a copy before closing the tab.",
     options: {
       notecraft: {
         fit: "Sketch beside a paragraph during a call.",
@@ -144,7 +144,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       {
         title: "What will the events cost?", // i18n-ignore: English editorial edition only.
         detail:
-          "This Store edition requires a PostHog Cloud account. If you already pay for Amplitude, budget for the overlap while both tools collect events. PostHog charges for usage above its free allowances.",
+          "The Agent-Native version requires a PostHog Cloud account. If you already pay for Amplitude, budget for the overlap while both tools collect events. PostHog charges for usage above its free allowances.",
         label: "PostHog Cloud pricing", // i18n-ignore: English editorial edition only.
         url: "https://posthog.com/pricing",
       },
@@ -156,7 +156,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       drawdb: {
         fit: "Draw relationships and inspect the resulting SQL.",
         detail:
-          "A reading list can start with two tables for books and authors. A book with two authors changes the design. Add a third table linking each book to its authors, then inspect both foreign keys in the SQL. The Store saves diagrams in your local profile. Export a copy before moving to another computer.",
+          "A reading list can start with two tables for books and authors. A book with two authors changes the design. Add a third table linking each book to its authors, then inspect both foreign keys in the SQL. The Agent-Native version saves diagrams in your local profile. Export a copy before moving to another computer.",
       },
     },
     notes: [
@@ -170,7 +170,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "ableton-live": {
-    lead: "Use openDAW to mix audio and MIDI or Helio to write melodies. For live sets, openDAW can launch grouped clips together. We tested WAV export and haven’t checked whether you can delay one part while the others play.",
+    lead: "Use openDAW to mix audio and MIDI or Helio to write melodies. For live sets, openDAW can launch grouped clips together. We haven’t checked whether you can delay one part while the others play.",
     options: {
       opendaw: {
         fit: "Arrange recorded takes alongside software instruments.",
@@ -266,7 +266,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   excel: {
-    lead: "GridCraft is a free, open-source Excel alternative for updating budgets and charts. Keep the original XLSM in Excel for VBA. GridCraft’s Store download is an XLSX copy without the macros. Univer Sheets is an embeddable spreadsheet editor. This edition can’t open or save XLSX files.",
+    lead: "GridCraft is a free, open-source Excel alternative for updating budgets and charts. Keep the original XLSM in Excel for VBA. Save As in the Agent-Native version of GridCraft downloads an XLSX copy without the macros. Univer Sheets is an embeddable spreadsheet editor. This edition can’t open or save XLSX files.",
     options: {
       gridcraft: {
         fit: "Track a budget with a chart that changes as you edit.",
@@ -320,7 +320,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       stackedit: {
         fit: "Check the source and preview side by side.",
         detail:
-          "Paste this table into StackEdit. Add another row in the source and watch which column the price lands in. The Store edition keeps drafts on this device. Use Workspace backups to save a separate JSON copy of your files and folders. Check that you can reopen important Markdown files before clearing local data. Before moving a folder of drafts, check a page with a relative image link in the browser and again where you’ll publish it.",
+          "Paste this table into StackEdit. Add another row in the source and watch which column the price lands in. The Agent-Native version keeps drafts on this device. Use Workspace backups to save a separate JSON copy of your files and folders. Check that you can reopen important Markdown files before clearing local data. Before moving a folder of drafts, check a page with a relative image link in the browser and again where you’ll publish it.",
         example: "| Item | Price |\n| --- | ---: |\n| Tea | 3 |",
       },
     },
