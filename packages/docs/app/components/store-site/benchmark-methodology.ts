@@ -75,7 +75,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: topic(4),
         explanation:
-          "A grade needs 40 firsthand reports in total. Positive reports earn one point, mixed reports half a point and negative reports zero. We average the points and multiply by 100. We leave out each source in turn. If at least 20 reports remain and the letter moves by more than one grade, we show no letter. If the letter moves that far but fewer than 20 reports remain, we keep the grade and name the main source beside it. We also name the source when it accounts for every report. With 40 reports, the score is good to about 15 points either way. We changed the rule on December 22, 2026, because a few posts could switch a whole source on or off. On December 23, we added the 20-report minimum for this check, because a handful of reports can’t show that a source changes the grade. One source can now cost an app its feedback grade only if at least 20 reports remain without it. So a grade can change even when the app hasn't. People with strong opinions may be overrepresented.",
+          "A grade needs 40 firsthand reports in total. Positive reports earn one point, mixed reports half a point and negative reports zero. We average the points and multiply by 100. We leave out each source in turn. If at least 20 reports remain and the letter moves by more than one grade, we show no letter. If the letter moves that far but fewer than 20 reports remain, we keep the grade and name the main source under “About these grades”. We also name the source when it accounts for every report. With 40 reports, the score is good to about 15 points either way. We changed the rule on December 22, 2026, because a few posts could switch a whole source on or off. On December 23, we added the 20-report minimum for this check, because a handful of reports can’t show that a source changes the grade. One source can now cost an app its feedback grade only if at least 20 reports remain without it. So a grade can change even when the app hasn't. People with strong opinions may be overrepresented.",
         sources: [
           [
             "Source counts",
@@ -96,13 +96,13 @@ export const methodSections: MethodSection[] = [
       },
       {
         topic: "Overall grades",
-        explanation: `${weightsText()} Our guides and reviews use the same rule and weights, so scores there can say “so far” too. Compatibility doesn’t apply when there are no work files to move, as with a browser, so we leave it out and share its weight among the rest. A browser with 100 for features and 90 for development scores (100 × 40 + 90 × 10) ÷ 50 = 98. The other grades still have their own columns once an app has one.`,
+        explanation: `${weightsText()} Our guides and reviews use the same rule and weights, so a score there can change too when a missing grade comes in. Compatibility doesn’t apply when there are no work files to move, as with a browser, so we leave it out and share its weight among the rest. A browser with 100 for features and 90 for development scores (100 × 40 + 90 × 10) ÷ 50 = 98. The other grades still have their own columns once an app has one.`,
         sources: [["Grading code", components + "store-scoring.ts"]],
       },
       {
         topic: "Places in the ranking",
         explanation:
-          "We rank eligible open source alternatives that have a features grade. The ranking page explains why some apps don’t have a place yet. When a grade that counts is missing, the score is a weighted average of the others and says “so far”. A letter waits for every grade that applies and counts. We hold our own apps until they have a letter. We also hold a score when our file tests suggest it could change by more than 10 points. If we withdraw a file test result, we hide any overall score or ranking place that depends on it until we have a new result. Guides and reviews hold back the same scores and say why. Each page checks the features people need when switching from that original, so an app we compare with several has several features grades. The ranking uses one: the original whose main job is closest to what the app’s own maker says it is. That choice doesn’t depend on the scores. Apps that show the same score share a place, and a complete grade is listed before one “so far”.",
+          "We rank eligible open source alternatives that have a features grade. The ranking page explains why some apps don’t have a place yet. When a grade that counts is missing, the score is a weighted average of the others and can still change. The letter always follows the score. We hold our own apps until every counted grade is in. We also hold a score when our file tests suggest it could change by more than 10 points. If we withdraw a file test result, we hide any overall score or ranking place that depends on it until we have a new result. Guides and reviews hold back the same scores and say why. Each page checks the features people need when switching from that original, so an app we compare with several has several features grades. The ranking uses one: the original whose main job is closest to what the app’s own maker says it is. That choice doesn’t depend on the scores. Apps that show the same score share a place, and an app with every counted grade is listed before one that’s missing a grade.",
         sources: [
           ["Ranked apps", docs + "app/lib/store-report.server.ts"],
           ["Ranking rule", components + "store-scoring.ts"],
@@ -115,6 +115,15 @@ export const methodSections: MethodSection[] = [
         sources: [
           ["Ranking code", components + "store-benchmark-ranking.tsx"],
           ["Adjust the weights", benchmarkIndex.path],
+        ],
+      },
+      {
+        topic: "Colors in the grade table",
+        explanation:
+          "A and B are green, C is yellow and D is red. A free app’s price is green. A paid one is yellow, or red from $20 a month or $100 for a one-time purchase. We divide yearly prices by 12, and when an app has several prices, the one in the table counts. For customization, open source code is green, extensions are yellow and settings alone are red. Price and customization don’t count toward the overall grade.",
+        sources: [
+          ["Color rules", components + "store-comparison-sources.ts"],
+          ["Recorded prices", evidence + "prices.json"],
         ],
       },
     ],

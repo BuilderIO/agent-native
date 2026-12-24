@@ -164,7 +164,7 @@ function AppsMenu({
         className="inset-auto m-0 max-h-[calc(100vh-8rem)] w-72 overflow-y-auto rounded-lg border border-border bg-popover p-1.5 text-sm text-popover-foreground shadow-xl"
       >
         <ul className="m-0 list-none p-0">
-          {apps.map(({ name, icon, overall, pending, href }) => (
+          {apps.map(({ name, icon, overall, href }) => (
             <li key={name}>
               <a
                 href={href}
@@ -174,7 +174,7 @@ function AppsMenu({
               >
                 {icon}
                 <span className="min-w-0 flex-1 truncate">{name}</span>
-                <Grade value={overall} soFar={Boolean(pending)} />
+                <Grade value={overall} />
               </a>
             </li>
           ))}

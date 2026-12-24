@@ -148,10 +148,10 @@ type Hold = "own" | "testing" | "features";
 
 /**
  * The one rule behind every Overall, on guides, reviews and the ranking. The
- * score is a weighted average of the grades an app has. It’s complete, and gets
- * a letter, once all counted grades are in and there are at least two. Until
- * then it’s “so far”, or held back. A category that doesn’t apply shares its
- * weight among the rest.
+ * score is a weighted average of the grades an app has. It’s complete once all
+ * counted grades are in and there are at least two. Until then the page says it
+ * can change, or it’s held back. A category that doesn’t apply shares its weight
+ * among the rest.
  */
 function overallGrade(
   values: readonly (number | null)[],
@@ -238,7 +238,7 @@ const shownScore = ({ score }: { score: number | null }) =>
 
 /**
  * Every app has a place unless its score is held back. Equal scores share a
- * rank, with a complete one listed before one “so far”. An app the weights
+ * rank, with a complete one listed before an unfinished one. An app the weights
  * leave nothing for goes last without one.
  */
 export function rankApps(
@@ -335,7 +335,7 @@ export type GradeValue = {
   fileResult?: FileResult | undefined;
   /** Why this is an A by definition. Unset when we measured the grade. */
   standard?: string | undefined;
-  /** A score without every grade that counts. It has no letter. */
+  /** A score without every grade that counts, so it can still change. */
   soFar?: boolean | undefined;
   /** Held back until its file test is finished. */
   testing?: boolean | undefined;
@@ -542,7 +542,7 @@ export function weightsText(left = notCounted) {
     left.includes("Performance")
       ? "Too few apps have a speed grade to count it."
       : undefined,
-    `An app needs a features grade to get a score. When we can’t grade development, the other grades share its weight in the same proportions. A score says “so far” until we have at least two grades and every category that counts has a grade. We hold back the score of an app we make until every counted grade is in, and of an app whose file test could still change it a lot. A score of 90 earns an A, 75 a B and 50 a C. Anything lower is a D.`,
+    `An app needs a features grade to get a score. When we can’t grade development, the other grades share its weight in the same proportions. When another grade that counts is missing, the score leaves it out in the same way and can still change. We hold back the score of an app we make until every counted grade is in, and of an app whose file test could still change it a lot. A score of 90 earns an A, 75 a B and 50 a C. Anything lower is a D.`,
   ]
     .filter(Boolean)
     .join(" ");
@@ -555,7 +555,8 @@ export const featuresText = (original?: string) =>
     : "Each page scores the features people need when switching from that app") +
   ", so an app’s score can differ from page to page.";
 
-const soFarNote = "Scores marked “so far” use only the grades we have.";
+const soFarNote =
+  "When a grade that counts is missing, the overall score can still change.";
 /** What to know before reading the ranking, while some scores are unfinished. */
 export const rankingNote = ({ ranked }: ReturnType<typeof rankApps>) =>
   ranked.some((row) => row.rank !== null && !row.complete)
@@ -583,7 +584,7 @@ export function unrankedNote({ ungraded, own }: ReturnType<typeof rankApps>) {
 const isUngraded = (names: readonly string[]) =>
   (names.length > 1 ? " aren’t" : " isn’t") + " graded.";
 
-/** The grades a score “so far” is waiting for, or why one isn’t coming. */
+/** The grades an unfinished score is waiting for, or why one isn’t coming. */
 export function waitingFor(
   missing: readonly string[],
   why: Reasons = {},
@@ -614,7 +615,7 @@ const holdNotes: Record<Hold, (names: readonly string[]) => string> = {
 /** Says what an unfinished score leaves out, or why there isn’t one. */
 export function pendingText({ waiting, why, hold }: Pending, name: string) {
   if (!hold && !waiting.length)
-    return "Only one grade counts so far. An overall letter needs at least two.";
+    return "Only one grade counts here, so this score can still change.";
   return hold
     ? holdNotes[hold]([name])
     : waitingFor(waiting, why) +
@@ -649,20 +650,27 @@ const hasResult = (cell?: {
 }) => cell?.value != null || cell?.count !== undefined;
 
 /** Name the affected apps within each grade, then share the sentence across grades. */
-function gradeReasons(products: ProductGrades[]) {
+function bySentence(
+  products: ProductGrades[],
+  read: (
+    item: GradeValue,
+    product: ProductGrades,
+    column: number,
+  ) => (string | undefined)[],
+) {
   const labels = new Map<string, string[]>();
   gradeColumns.forEach((grade, i) => {
     const groups = new Map<string, string[]>();
     for (const product of products) {
       const item = everyGrade(product).at(i);
-      if (!item || item.value != null || !product.name) continue;
-      const sentence = (
-        item.gap === "split" ? item.count?.reason : item.reason?.sentence
-      )?.replaceAll("'", "’");
-      if (!sentence) continue;
-      const names = groups.get(sentence) ?? [];
-      names.push(product.name);
-      groups.set(sentence, names);
+      if (!item || !product.name) continue;
+      for (const text of read(item, product, i)) {
+        const sentence = text?.replaceAll("'", "’");
+        if (!sentence) continue;
+        const names = groups.get(sentence) ?? [];
+        names.push(product.name);
+        groups.set(sentence, names);
+      }
     }
     for (const [sentence, names] of groups) {
       const grades = labels.get(sentence) ?? [];
@@ -679,6 +687,28 @@ function gradeReasons(products: ProductGrades[]) {
     sentence,
   }));
 }
+
+const gradeReasons = (products: ProductGrades[]) =>
+  bySentence(products, ({ value, gap, count, reason }) =>
+    value == null ? [gap === "split" ? count?.reason : reason?.sentence] : [],
+  );
+
+/** What the table leaves out about the grades it shows. The text edition says it beside each grade. */
+const gradeDetails = (products: ProductGrades[], shown: boolean[]) =>
+  bySentence(products, (item, { name = "", pending }, i) => {
+    if (!shown[i]) return [];
+    if (item.value == null) return [item.count && countText(item.count) + "."];
+    return [
+      // The reasons below already say why a grade is missing.
+      item.soFar && pending
+        ? pendingText({ ...pending, why: undefined }, name)
+        : undefined,
+      item.sourceNote,
+      item.standard,
+      item.range &&
+        `This grade is ${borderline}. The score runs from ${rangeText(item.range)} ${roundOmitted}.`,
+    ];
+  });
 
 /**
  * What the files behind these letters are, or an app’s count without a letter.
@@ -815,6 +845,7 @@ export function gradeCoverage(products: ProductGrades[], left = notCounted) {
   return {
     shown,
     files: fileNotes(products),
+    details: gradeDetails(products, shown),
     reasons: gradeReasons(products),
     note: [...new Set(notes.filter(Boolean))].join(" ") || undefined,
   };
@@ -829,7 +860,6 @@ export function gradeText({
   applies,
   gone,
   standard,
-  soFar,
   testing,
   range,
   count,
@@ -838,7 +868,6 @@ export function gradeText({
     return [gradeStatusLabel(reason.status), count && countText(count)]
       .filter(Boolean)
       .join(" · ");
-  if (value != null && soFar) return display(value) + "/100 so far";
   return value == null
     ? gone
       ? discontinued

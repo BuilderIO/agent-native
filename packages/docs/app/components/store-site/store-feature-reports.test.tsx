@@ -534,7 +534,8 @@ it("lists the apps in the section menu and marks the one being read", async () =
   }
 });
 
-it("shows an unfinished score in the section menu without a letter", async () => {
+// oracle-change: An unfinished score has its letter here too.
+it("shows an unfinished score in the section menu like any other", async () => {
   const { SectionNav } = await import("./store-guide-parts");
   const view = render(
     <SectionNav
@@ -551,7 +552,7 @@ it("shows an unfinished score in the section menu without a letter", async () =>
     />,
   );
   expect(view.container.querySelector("[popover] a")?.textContent).toBe(
-    "Kdenlive84 so far",
+    "KdenliveB84",
   );
 });
 
