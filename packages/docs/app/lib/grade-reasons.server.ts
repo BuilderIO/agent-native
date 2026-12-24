@@ -555,6 +555,11 @@ export const gradeReasons: Partial<
           "We couldn’t confirm whether the version Get installs includes Copilot or supports notebooks, debugging and tests.",
         status: "Can't test yet",
       },
+      Overall: {
+        sentence:
+          "We haven’t been able to grade its features, and we don’t work out an Overall grade from development alone.",
+        status: "Can't test yet",
+      },
       Compatibility: {
         sentence:
           "These editors work directly on your source files, so there’s no editor project to convert.",
@@ -2424,6 +2429,11 @@ export const gradeReasons: Partial<
           "We couldn’t confirm whether the version Get installs includes Copilot or supports notebooks, debugging and tests.",
         status: "Can't test yet",
       },
+      Overall: {
+        sentence:
+          "We haven’t been able to grade its features, and we don’t work out an Overall grade from development alone.",
+        status: "Can't test yet",
+      },
       Compatibility: {
         sentence:
           "These editors work directly on your source files, so there’s no editor project to convert.",
@@ -2683,6 +2693,11 @@ export const gradeReasons: Partial<
       Features: {
         sentence:
           "We couldn’t confirm whether the version Get installs includes Copilot or supports notebooks, debugging and tests.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We haven’t been able to grade its features, and we don’t work out an Overall grade from development alone.",
         status: "Can't test yet",
       },
       Compatibility: {

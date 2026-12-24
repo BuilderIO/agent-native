@@ -237,10 +237,11 @@ it("explains a borderline speed grade and an ungraded report count when you sele
   );
 });
 
-// oracle-change: These 20 apps had no place before December 24, 2026. Steve approved showing every app with a grade that counts.
+// oracle-change: These 19 apps had no place before December 24, 2026. Steve approved showing every app with a grade that counts.
 it("ranks the apps whose scores were on hold", () => {
   const { ranked, ungraded } = rankApps(benchmarkRows().map(guideScore));
-  expect(ungraded).toEqual([]);
+  // oracle-change: Development alone doesn’t make an Overall.
+  expect(ungraded).toEqual(["VS Code (OSS)"]);
   expect(ranked.map(({ app }) => app)).toEqual(
     expect.arrayContaining([
       "AFFiNE",
@@ -259,7 +260,6 @@ it("ranks the apps whose scores were on hold", () => {
       "ONLYOFFICE Document Editor",
       "Scribus",
       "TextureCraft",
-      "VS Code (OSS)",
       "WordCraft",
       "Zettlr",
       "drawDB",
@@ -364,8 +364,8 @@ it("filters the ranking and the chart, and links to the methodology", () => {
     view.getByRole("link", { name: "How we score apps" }).getAttribute("href"),
   ).toBe("/oss-benchmarks/methodology/");
   const all = ranking(view).map(({ app }) => app);
-  // oracle-change: Its Development grade counts, so VS Code (OSS) has a place without a Features grade.
-  expect(all).toContain("VS Code (OSS)");
+  // oracle-change: Development alone doesn’t make an Overall, so VS Code (OSS) has no place.
+  expect(all).not.toContain("VS Code (OSS)");
   const seen: string[] = [];
   for (const [tab, includes, excludes] of [
     // oracle-change: Zed still has a Features grade and appears under Coding tools.

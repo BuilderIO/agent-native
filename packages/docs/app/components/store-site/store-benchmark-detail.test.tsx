@@ -336,20 +336,19 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   expect(code).toContain("Extensions with their own panels");
   expect(code).not.toContain("ms-vscode.extension-test-runner");
   const ossRow = code?.split('id="score-code-server"')[1]?.split("</tr>")[0];
-  // oracle-change: VS Code (OSS) gets an Overall from Development, so only Features is withheld in the editor’s score row.
-  expect(ossRow?.match(/Can’t test yet/g)).toHaveLength(1);
+  // oracle-change: Development alone doesn’t make an Overall, so both cells say so.
+  expect(ossRow?.match(/Can’t test yet/g)).toHaveLength(2);
   // oracle-change: 16 of 28 unconfirmed features prevent a VS Code (OSS) Features grade.
   expect(code).not.toContain('aria-label="VS Code (OSS) · Features');
-  // oracle-change: A missing Features grade no longer withholds Overall.
-  expect(ossRow?.replace(/<[^>]+>/g, "")).toContain("A100");
+  expect(code).not.toContain('aria-label="VS Code (OSS) · Overall');
   const guideText = code?.replace(/<[^>]+>/g, "");
   // oracle-change: The guide names the features we could not verify in the installed edition.
   expect(guideText).toContain(
     "Features (VS Code (OSS)): We couldn’t confirm whether the version Get installs includes Copilot or supports notebooks, debugging and tests.",
   );
-  // oracle-change: The page says which grade the Overall comes from.
+  // oracle-change: The page says why Development alone isn’t enough.
   expect(guideText).toContain(
-    "Overall (VS Code (OSS)): Only development counts for now, so the score can still change.",
+    "Overall (VS Code (OSS)): We haven’t been able to grade its features, and we don’t work out an Overall grade from development alone.",
   );
   // oracle-change: VS Code (OSS) was timed on December 24, 2026, so the reason it had no speed grade is gone.
   expect(guideText).not.toContain("Performance (VS Code (OSS)):");

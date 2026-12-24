@@ -168,8 +168,17 @@ function overallGrade(
       values[i] == null &&
       (i !== 1 || compares),
   );
+  // Development alone says nothing about what an app can do.
+  const enough = values.some(
+    (value, i) =>
+      value != null &&
+      weights[i] !== undefined &&
+      benchmarkFields[i] !== "Development",
+  );
   const counts = (value: number | null, i: number) =>
-    value !== null && !(early && benchmarkFields[i] === "Development");
+    enough &&
+    value !== null &&
+    !(early && benchmarkFields[i] === "Development");
   const used = values.map((value, i) =>
     counts(value, i) ? (weights[i] ?? 0) : 0,
   );
@@ -517,7 +526,7 @@ export function weightsText(left = notCounted) {
     left.includes("Performance")
       ? "Too few apps have a speed grade to count it."
       : undefined,
-    `An app gets a score as soon as it has one grade that counts. When we can’t grade development, or an app has fewer than six full months on record, the other grades share its weight in the same proportions. When another grade that counts is missing, the score leaves it out in the same way and can still change. A file count without a letter doesn’t count. A score of 90 earns an A, 75 a B and 50 a C. Anything lower is a D.`,
+    `An app needs a features or file compatibility grade to get a score. When we can’t grade development, or an app has fewer than six full months on record, the other grades share its weight in the same proportions. When another grade that counts is missing, the score leaves it out in the same way and can still change. A file count without a letter doesn’t count. A score of 90 earns an A, 75 a B and 50 a C. Anything lower is a D.`,
   ]
     .filter(Boolean)
     .join(" ");
@@ -541,8 +550,8 @@ export const rankingNote = ({ ranked }: ReturnType<typeof rankApps>) =>
 /** Why an app has no score at all. */
 const noGrades = (names: readonly string[]) =>
   names.length > 1
-    ? `${listed(names)} don’t have a grade that counts toward the overall score yet.`
-    : `${listed(names)} doesn’t have a grade that counts toward the overall score yet.`;
+    ? `${listed(names)} don’t have a features or file compatibility grade yet, so they have no overall score.`
+    : `${listed(names)} doesn’t have a features or file compatibility grade yet, so it has no overall score.`;
 /** The apps without a place yet, by name, and why. */
 export const unrankedNote = ({ ungraded }: ReturnType<typeof rankApps>) =>
   ungraded.length ? "Not ranked yet: " + noGrades(ungraded) : undefined;

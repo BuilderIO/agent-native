@@ -426,27 +426,18 @@ it("shows an Overall from the first grade that counts", () => {
   const own = graded({ ...page, app: "Agent-Native Clips" });
   const files = graded({ ...page, app: "Zettlr", slug: "typora" });
   const releases = graded({ ...page, app: "LibreCAD", features: null });
-  for (const product of [own, files, releases])
-    expect(product.overall).not.toBeNull();
+  for (const product of [own, files]) expect(product.overall).not.toBeNull();
   expect(overallLine(own)).toMatch(/^- Overall · [A-D] · /);
   expect(gradeCoverage([own]).shown[0]).toBe(true);
-  // LibreCAD has only its release history here, and the page says so.
-  expect(overallLine(releases)).toContain(
-    "This score comes from its development grade alone.",
-  );
-  expect(gradeCoverage([own, releases]).details).toContainEqual(
-    expect.objectContaining({
-      sentence:
-        "Only development counts for now, so the score can still change.",
-    }),
-  );
+  // LibreCAD has only its release history here, which isn’t enough.
+  expect(releases.overall).toBeNull();
   // MaterialCraft came out too recently for its releases to count.
   const none = graded({ ...page, app: "MaterialCraft", features: null });
   expect(none.overall).toBeNull();
   expect(overallLine(none)).toBe("- Overall · Not tested");
   expect(gradeCoverage([none]).shown[0]).toBe(false);
   expect(note(none)).toContain(
-    "MaterialCraft doesn’t have a grade that counts toward the overall score yet.",
+    "MaterialCraft doesn’t have a features or file compatibility grade yet, so it has no overall score.",
   );
   // One app with a score brings the column, the original included.
   const original = originalValues({
@@ -471,14 +462,7 @@ it("gives every app and original with a grade that counts an Overall", () => {
         originalValues(originalScores),
         ...rows.map((item) => appValues(guideScore(item))),
       ]) {
-        const [features, files, releases] = [0, 1, 4].map((i) =>
-          product.cells.at(i),
-        );
-        const counts = [
-          features?.value,
-          files?.value,
-          releases?.early ? null : releases?.value,
-        ].some((value) => value != null);
+        const counts = [0, 1].some((i) => product.cells.at(i)?.value != null);
         expect([guide.slug, product.name, product.overall !== null]).toEqual([
           guide.slug,
           product.name,
@@ -490,7 +474,9 @@ it("gives every app and original with a grade that counts an Overall", () => {
   expect(checked).toBeGreaterThan(200);
   const rows = benchmarkRows();
   const { ranked, ungraded } = rankApps(rows.map(guideScore));
-  expect(ranked.length + ungraded.length).toBe(rows.length);
+  // Its Features grade was withdrawn, and Development alone isn’t enough.
+  expect(ungraded).toEqual(["VS Code (OSS)"]);
+  expect(ranked).toHaveLength(rows.length - 1);
   for (const { rank, score } of ranked) {
     expect(rank).not.toBeNull();
     expect(score).not.toBeNull();
@@ -797,10 +783,10 @@ it("can leave categories out of the overall grade with one setting", () => {
   );
   expect(weightsText([])).toMatch(
     // oracle-change: Extension support counts under Features, so only files are named here.
-    // oracle-change: Any one grade that counts is enough for a score now.
+    // oracle-change: A Features or file compatibility grade is enough for a score now.
     // oracle-change: An unfinished score has a letter, and the text says it can change.
     // oracle-change: A Development grade from a short record shows, but doesn’t count yet.
-    /^Features count for 40%, file compatibility for 20%, performance for 20%, development for 10% and user feedback for 10%\. An app gets a score as soon as it has one grade that counts\. When we can’t grade development, or an app has fewer than six full months on record, the other grades share its weight in the same proportions\. When another grade that counts is missing, the score leaves it out in the same way and can still change\./,
+    /^Features count for 40%, file compatibility for 20%, performance for 20%, development for 10% and user feedback for 10%\. An app needs a features or file compatibility grade to get a score\. When we can’t grade development, or an app has fewer than six full months on record, the other grades share its weight in the same proportions\. When another grade that counts is missing, the score leaves it out in the same way and can still change\./,
   );
 });
 
@@ -877,7 +863,7 @@ it("ranks every app on the grades it has, and our own only when they’re comple
   );
   // oracle-change: Only an app without any grade that counts has no place.
   expect(unrankedNote({ ...result, ungraded: ["A", "B"] })).toBe(
-    "Not ranked yet: A and B don’t have a grade that counts toward the overall score yet.",
+    "Not ranked yet: A and B don’t have a features or file compatibility grade yet, so they have no overall score.",
   );
   expect(unrankedNote({ ...result, ungraded: [] })).toBeUndefined();
   // All the weight on a grade it doesn’t have leaves an app nothing to rank on.
