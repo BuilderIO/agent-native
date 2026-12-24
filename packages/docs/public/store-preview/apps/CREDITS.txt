@@ -5,6 +5,19 @@ their respective owners and identify the pictured software. No endorsement is im
 
 AppFlowy 0.15.3 with our own sample page (our own picture, Dec 23, 2026).
 
+Clips on app pages, recorded by us on Dec 23, 2026. Each poster is the clip's first frame.
+  /store-preview/apps/excalidraw-clip.mp4, excalidraw-clip.webp
+  Excalidraw as published, without our mods, on a sample launch plan board.
+  /store-preview/apps/figcraft-clip.mp4, figcraft-clip.webp
+  Sample design: Ridgeline app, an example file from FigCraft. Copyright (c) 2026 ArtCraft Team and the FigCraft contributors, MIT License.
+  https://github.com/storytold/figcraft
+  /store-preview/apps/lightcraft-clip.mp4, lightcraft-clip.webp
+  Photo by Tingwei Zhang on Unsplash. Cropped.
+  https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw
+  /store-preview/apps/photocraft-clip.mp4, photocraft-clip.webp
+  Katsushika Hokusai, Under the Wave off Kanagawa. Public domain, Metropolitan Museum of Art reproduction via Wikimedia Commons.
+  https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg
+
 OpenPencil (MIT), copyright (c) 2026 Danila Poyarkov and OpenPencil contributors.
 OpenPencil is a trademark of its authors. No endorsement or trademark license is implied.
 The unmodified app-icon SVG identifies OpenPencil and is generated from assets/brand/mark.svg at commit c67206c77864d0c4cf45d5852e217cc20943f676:
