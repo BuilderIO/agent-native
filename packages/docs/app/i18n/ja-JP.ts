@@ -138,6 +138,11 @@ const jaJP = {
       "⌘S を押し、フォルダを選んで保存します。キャンセルしたら再度 ⌘S を押します。ファイルを閉じ、File → Open で図形を確認します。",
   },
   store: {
+    resizedPreview: "。プレビューは縮小してトリミングしています。",
+    comfyResizeAlt:
+      "ComfyUI のサイズ変更ステップと、その横に表示された縮小後の蝶の写真",
+    comfyResizeCaption:
+      "ComfyUI で蝶の写真のサイズを変更し、結果を表示しています。モデルは使用していません。",
     clipsChaptersAlt:
       "Clips の「Copy chapters」Mod に表示された 5 つのチャプターのタイトルと開始時刻。",
     clipsLoopAlt:
@@ -172,6 +177,36 @@ const jaJP = {
     univerLimit:
       "このバージョンの Univer は Excel ファイルの読み込みと書き出しに対応していません。",
     modGuides: {
+      "squoosh-presets": {
+        task: "Web ページのバナー用に写真を軽くする",
+        workflow:
+          "写真を開いて、Compress の横のメニューから Web hero を選びます。Squoosh が品質 48 の AVIF に切り替わり、2.85 MB の灯台の写真は 212 kB まで小さくなります。Avatar は品質 80 の WebP を使い、406 kB になります。木々の上で境界線をドラッグして細部を比べます。Quality スライダーを動かすと、メニューの表示は Custom に変わります。",
+        alt: "Squoosh のレッサーパンダの写真で Web hero レシピが選ばれ、品質 48 の AVIF で、ファイルは元より 82% 小さくなっています。",
+      },
+      "openpencil-preview-breakpoints": {
+        task: "ショップページがスマートフォンにどう収まるか確認する",
+        workflow:
+          "ページを含むフレームを選んで View → Preview breakpoints を選びます。ショップページが 390、768、1280 ピクセルの幅で表示されます。4 つの商品は、デスクトップでは 1 行に並び、タブレットでは 2 行になり、スマートフォンでは 1 列に縦積みされます。それぞれの幅で Add to bag ボタンを確認してから、Esc を押して編集に戻ります。",
+        alt: "会計ページが 390、768、1280 ピクセルのスマートフォン、タブレット、デスクトップ幅で横に並んでいます。",
+      },
+      "excalidraw-code-window": {
+        task: "図の横に関数を表示する",
+        workflow:
+          "ツールバーのコードウィンドウボタンをクリックします。サンプルコードの入ったウィンドウが、ボードの空いている場所に現れます。たとえばこの例では、Build と Ship の箱の下です。コードをダブルクリックしてすべて選択し、自分のコードを入力します。Esc を押して入力を終えると、シンタックスカラーが表示されます。ウィンドウを削除するには、選択して Delete を押します。",
+        alt: "写真アップロードの Excalidraw の図の横に、空き容量を確認して写真を保存する TypeScript の関数が入ったダークテーマのコードウィンドウがあります。",
+      },
+      "photocraft-history-wipe": {
+        task: "編集結果を元の写真と比べる",
+        workflow:
+          "History パネルを開きます。上部のリストでは、最初はファイルを開いた時点のスナップショットが選ばれています。Pin Wipe をクリックします。左側には青緑と黄色の元のポスター、右側には白黒のポスターが表示されます。タイトルの上でハンドルをドラッグして、文字の見え方を比べます。Esc を押すと比較が閉じ、編集内容はそのまま残ります。",
+        alt: "PhotoCraft のサーフ映画のポスターが境界線で分割され、左に青緑と黄色の元の画像、右に白黒に編集した画像が表示されています。",
+      },
+      "excalidraw-slides": {
+        task: "ホワイトボードからロードトリップを発表する",
+        workflow:
+          "ボードのうち見せたい部分を、それぞれフレームで囲みます。Alt+P（Mac では Option+P）を押して、矢印キーでフレーム間を移動します。このロードトリップにはフレームが 4 つあり、隅のカウンターは Point Montara で 2 / 4 を示します。特定の立ち寄り先から始めるには、先にそのフレームを選択します。Esc を押すとボードに戻ります。",
+        alt: "4 枚中 2 枚目のスライドに Point Montara の灯台と「Start here. Arrive an hour before sunset.」というメモが表示されています。",
+      },
       "photocraft-darkroom": {
         task: "写真の色に集中する",
         workflow:
@@ -285,7 +320,7 @@ const jaJP = {
       "openpencil-simulate-colorblindness": {
         task: "色覚の違いでデザインをプレビューする",
         workflow:
-          "View → Color vision を選んで同じグラフで Protanopia と Tritanopia を比べます。オンラインと店頭の系列がまだ区別できるか確認します。Normal を選ぶと元に戻ります。プレビューはドキュメントの塗りと輪郭を変えません。",
+          "View → Color vision → Deuteranopia を選んで、デザインのうち色だけで区別している部分を確認します。赤と緑は、よく似たオリーブ色や茶色になることがあります。Protanopia と Tritanopia も試してから、Normal を選んで元の色に戻します。プレビューはドキュメントの塗りと輪郭を変えません。",
         alt: "2 型色覚のシミュレーションでは月別注文数を示す 2 本の線がほぼ同じ色に見えます。",
         beforeAlt:
           "月次注文グラフの横にある Color vision メニューと、赤と緑の系列。",

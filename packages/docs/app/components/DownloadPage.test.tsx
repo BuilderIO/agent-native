@@ -187,7 +187,13 @@ describe("DownloadPage", () => {
       "mod/excalidraw-code-window",
       "Open Code window",
       "mod/excalidraw-code-window",
-      "/apps/?tab=mods&mod=excalidraw-code-window",
+      "/apps/mods/excalidraw-code-window/",
+    ],
+    [
+      "mod/excalidraw-agent-mentions",
+      "Open Agent mentions",
+      "mod/excalidraw-agent-mentions",
+      "/apps/?tab=mods&mod=excalidraw-agent-mentions",
     ],
     [
       "mod/ghostty-toggle-tabs",

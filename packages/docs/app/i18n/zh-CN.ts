@@ -109,6 +109,10 @@ const zhCN = {
       "按 ⌘S，选择文件夹并确认保存。若取消，请再按 ⌘S。关闭文件，通过 File → Open 查看刚才的图形。",
   },
   store: {
+    resizedPreview: "。预览图已缩小并裁剪。",
+    comfyResizeAlt: "ComfyUI 中的尺寸调整步骤和旁边缩小后的蝴蝶照片",
+    comfyResizeCaption:
+      "ComfyUI 调整一张蝴蝶照片的尺寸并显示结果。这个过程没有使用模型。",
     clipsChaptersAlt:
       "Clips 的“Copy chapters”模组显示五个章节的标题和起始时间。",
     clipsLoopAlt:
@@ -137,6 +141,36 @@ const zhCN = {
     },
     univerLimit: "此版本的 Univer 无法导入或导出 Excel 文件。",
     modGuides: {
+      "squoosh-presets": {
+        task: "把照片压缩成网页横幅图",
+        workflow:
+          "打开一张照片，在 Compress 旁的菜单中选择 Web hero。Squoosh 会切换到质量 48 的 AVIF，这张 2.85 MB 的灯塔照片降到 212 kB。Avatar 使用质量 80 的 WebP，结果为 406 kB。拖动分隔线划过树木，对比细节。如果移动 Quality 滑块，菜单会变为 Custom。",
+        alt: "Squoosh 中的小熊猫照片，已选中 Web hero 配方，格式为质量 48 的 AVIF，文件比原图小 82%。",
+      },
+      "openpencil-preview-breakpoints": {
+        task: "检查商店页面在手机上的排版",
+        workflow:
+          "选中承载页面的框架，选择 View → Preview breakpoints。商店页面会以 390、768 和 1280 像素显示。页面上的四件商品在桌面端排成一行，在平板上分成两行，在手机上叠成一列。在每个宽度下检查 Add to bag 按钮，然后按 Escape 键返回编辑。",
+        alt: "结账页面以 390、768 和 1280 像素的手机、平板和桌面宽度并排显示。",
+      },
+      "excalidraw-code-window": {
+        task: "在图表旁展示一个函数",
+        workflow:
+          "点击工具栏中的代码窗口按钮。画布的空白处会出现一个带示例代码的窗口，比如这里的 Build 和 Ship 方框下方。双击代码，全选后输入你自己的代码。按 Escape 键结束编辑，即可看到语法高亮。要移除窗口，选中它后按 Delete 键。",
+        alt: "Excalidraw 中的照片上传流程图，旁边是深色代码窗口，里面的 TypeScript 函数会检查剩余空间并保存照片。",
+      },
+      "photocraft-history-wipe": {
+        task: "将编辑结果与原照片对比",
+        workflow:
+          "打开 History 面板。顶部的列表默认选中打开文件时的快照。点击 Pin Wipe。左侧显示青色和黄色的原版海报，右侧显示黑白版本。把手柄拖过标题，对比文字效果。按 Escape 键关闭对比，你的编辑会保留。",
+        alt: "PhotoCraft 中的冲浪电影海报，由分隔线一分为二：左边是青色和黄色的原版，右边是黑白编辑版。",
+      },
+      "excalidraw-slides": {
+        task: "用白板演示一场公路旅行",
+        workflow:
+          "在画布上想展示的每个部分外绘制一个画框。按 Alt+P（Mac 上按 Option+P），然后用方向键在画框之间切换。这趟公路旅行有四个画框，停在 Point Montara 时，角落的计数器显示 2 / 4。若要从某一站开始，请先选中它的画框。按 Escape 键返回画布。",
+        alt: "四张幻灯片中的第二张展示 Point Montara 灯塔，附有便条“Start here. Arrive an hour before sunset.”",
+      },
       "photocraft-darkroom": {
         task: "专注照片的色彩",
         workflow:
@@ -248,7 +282,7 @@ const zhCN = {
       "openpencil-simulate-colorblindness": {
         task: "用不同色觉预览设计",
         workflow:
-          "选择 View → Color vision，在同一图表上比较 Protanopia 与 Tritanopia。检查在线与店内两组数据是否仍能分清。选择 Normal 恢复视图。预览不会改动文档的填充和描边。",
+          "选择 View → Color vision → Deuteranopia，查看设计中只靠颜色区分的部分。红色和绿色可能变成相近的橄榄色和棕色。再试试 Protanopia 和 Tritanopia，然后选择 Normal 恢复原来的颜色。预览不会改动文档的填充和描边。",
         alt: "模拟绿色盲时，表示每月订单量的两条曲线颜色几乎相同。",
         beforeAlt: "月度订单图表旁的 Color vision 菜单，带红色和绿色系列。",
         link: "设计工作中色觉预览的讨论",

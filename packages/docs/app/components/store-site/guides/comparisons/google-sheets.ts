@@ -91,6 +91,7 @@ export const googleSheets: GuideData = {
         id: "pivots",
         name: "PivotTables",
         values: ["verified", "partial", "mod"],
+        mod: "Quick pivot",
         note: "A PivotTable sums up a long list by group. A simple one we made in GridCraft’s Mac app gave the right totals. GridCraft doesn’t support calculated items. Univer Sheets can make a one-time summary with the Quick pivot mod.",
         sources: [
           "https://support.google.com/docs/answer/1272900?hl=en",

@@ -612,7 +612,7 @@ new file mode 100644
 index 0000000..9c83245
 --- /dev/null
 +++ b/src/client/lazy-app/Compress/crop.ts
-@@ -0,0 +1,26 @@
+@@ -0,0 +1,47 @@
 +export interface Crop {
 +  x: number;
 +  y: number;
@@ -639,6 +639,27 @@ index 0000000..9c83245
 +  }
 +  return result;
 +}
++
++interface Size {
++  width: number;
++  height: number;
++}
++
++// Keep a chosen width, but follow the shape of the new crop.
++export function resizeForCrop(
++  { enabled, width, height }: Size & { enabled: boolean },
++  from: Size,
++  to: Size,
++): Size {
++  if (!enabled) return { width: to.width, height: to.height };
++  const keptAspect = Math.abs((width * from.height) / from.width - height) <= 1;
++  return {
++    width,
++    height: keptAspect
++      ? Math.max(1, Math.round((width * to.height) / to.width))
++      : height,
++  };
++}
 diff --git a/src/client/lazy-app/Compress/index.tsx b/src/client/lazy-app/Compress/index.tsx
 index 104a4c5..bf41024 100644
 --- a/src/client/lazy-app/Compress/index.tsx
@@ -646,7 +667,7 @@ index 104a4c5..bf41024 100644
 @@ -23,4 +23,5 @@ import {
    EncoderOptions,
  } from '../feature-meta';
-+import { cropImage, Crop } from './crop';
++import { cropImage, resizeForCrop, Crop } from './crop';
  import Output from './Output';
  import Options from './Options';
 @@ -39,4 +40,5 @@ export interface SourceImage {
@@ -721,11 +742,12 @@ index 104a4c5..bf41024 100644
 +
    private onPreprocessorChange = async (
      preprocessorState: PreprocessorState,
-@@ -547,23 +585,57 @@ export default class Compress extends Component<Props, State> {
+@@ -547,23 +585,58 @@ export default class Compress extends Component<Props, State> {
      const orientationChanged = oldRotate % 180 !== newRotate % 180;
  
 +    const { crop } = preprocessorState;
-+    const cropChanged = crop !== this.state.preprocessorState.crop;
++    const oldCrop = this.state.preprocessorState.crop;
++    const cropChanged = crop !== oldCrop;
 +    if (crop && orientationChanged) {
 +      preprocessorState = {
 +        ...preprocessorState,
@@ -764,15 +786,15 @@ index 104a4c5..bf41024 100644
 +              const currentResizeSettings =
 +                side.latestSettings.processorState.resize;
 +              if (cropChanged) {
-+                const size = crop || source.full;
 +                return cleanMerge(
 +                  side,
 +                  'latestSettings.processorState.resize',
 +                  {
-+                    ...(!currentResizeSettings.enabled && {
-+                      width: size.width,
-+                      height: size.height,
-+                    }),
++                    ...resizeForCrop(
++                      currentResizeSettings,
++                      oldCrop || source.full,
++                      crop || source.full,
++                    ),
 +                    ...(currentResizeSettings.method === 'vector' && crop
 +                      ? {
 +                          method: 'lanczos3',
@@ -795,14 +817,14 @@ index 104a4c5..bf41024 100644
 +            }) as [Side, Side]),
      }));
    };
-@@ -742,5 +814,5 @@ export default class Compress extends Component<Props, State> {
+@@ -742,5 +815,5 @@ export default class Compress extends Component<Props, State> {
          });
  
 -        const preprocessed = await preprocessImage(
 +        const full = await preprocessImage(
            mainSignal,
            decoded,
-@@ -750,5 +822,10 @@ export default class Compress extends Component<Props, State> {
+@@ -750,5 +823,10 @@ export default class Compress extends Component<Props, State> {
          );
  
 +        const preprocessed = cropImage(
@@ -813,13 +835,13 @@ index 104a4c5..bf41024 100644
 +          full,
            decoded,
            vectorImage,
-@@ -923,4 +1000,5 @@ export default class Compress extends Component<Props, State> {
+@@ -923,4 +1001,5 @@ export default class Compress extends Component<Props, State> {
      { loading, sides, source, mobileView, preprocessorState }: State,
    ) {
 +    const cropping = !!source && !!this.state.cropping;
      const [leftSide, rightSide] = sides;
      const [leftImageData, rightImageData] = sides.map((i) => i.data);
-@@ -931,4 +1009,7 @@ export default class Compress extends Component<Props, State> {
+@@ -931,4 +1010,7 @@ export default class Compress extends Component<Props, State> {
          source={source}
          mobileView={mobileView}
 +        onCrop={this.startCrop}
@@ -827,7 +849,7 @@ index 104a4c5..bf41024 100644
 +        loading={loading}
          processorState={side.latestSettings.processorState}
          encoderState={side.latestSettings.encoderState}
-@@ -975,6 +1056,8 @@ export default class Compress extends Component<Props, State> {
+@@ -975,6 +1057,8 @@ export default class Compress extends Component<Props, State> {
            source={source}
            mobileView={mobileView}
 -          leftCompressed={leftImageData}
@@ -838,7 +860,7 @@ index 104a4c5..bf41024 100644
 +          rightCompressed={cropping ? source!.full : rightImageData}
            leftImgContain={leftImgContain}
            rightImgContain={rightImgContain}
-@@ -982,18 +1065,20 @@ export default class Compress extends Component<Props, State> {
+@@ -982,18 +1066,20 @@ export default class Compress extends Component<Props, State> {
            onPreprocessorChange={this.onPreprocessorChange}
          />
 -        <button class={style.back} onClick={onBack}>

@@ -74,6 +74,12 @@ univer-keep-latest.webp
 super-productivity-focus3.webp and super-productivity-quick-capture.webp
   Local Super Productivity build with a made-up task list.
 
+squoosh-crop-freely.webp
+squoosh-limit-size.webp
+squoosh-presets.webp
+  Squoosh: local captures with its built-in Large photo sample (demo-large-photo.jpg), from the Squoosh repository, Apache License 2.0. No photographer is named there.
+  https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/shared/prerendered-app/Intro/imgs/demos/demo-large-photo.jpg
+
 squoosh-choose-background.webp
   Teapot with Begonias by Seifu Yohei III, with the background removed by us
   The Cleveland Museum of Art, 2022.168, CC0, https://clevelandart.org/art/2022.168
@@ -122,6 +128,7 @@ photocraft-darkroom-after.webp
 
 excalidraw-tidy-diagram.mp4
 excalidraw-code-window.mp4
+excalidraw-code-window-result.webp
   Excalidraw with each mod on our own sample release and Launch plan diagrams. The code in the window is made up.
 
 figcraft-simulate-colorblindness.mp4
@@ -138,6 +145,18 @@ openpencil-simulate-colorblindness.mp4
 openpencil-simulate-colorblindness-result.webp
   OpenPencil with Color vision on our own poster. The poster is the finished result from the clip.
   Poster drawn by us. Lettering: Inter, SIL Open Font License 1.1. https://github.com/rsms/inter
+
+openpencil-preview-breakpoints.mp4
+openpencil-preview-breakpoints-result.webp
+  OpenPencil with Preview breakpoints on our own shop page; the shop and prices are made up. The poster is the finished result from the clip.
+  Product photos: Cleveland Museum of Art, CC0 (2018.261, 1982.5, 1955.40.1, 2022.168).
+  https://clevelandart.org/art/2018.261
+
+squoosh-presets.mp4
+squoosh-presets-result.webp
+  Squoosh with the Presets mod. The poster is the first frame of the clip, with Web hero selected.
+  Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011630340/
 
 photocraft-separate-texture.mp4
 photocraft-separate-texture-result.webp

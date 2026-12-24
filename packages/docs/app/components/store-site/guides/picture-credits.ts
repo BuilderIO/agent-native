@@ -6,6 +6,7 @@ type Credit = {
   href?: string;
   prefix: string;
   suffix?: string;
+  suffixKey?: "store.resizedPreview";
   lightBackground?: boolean;
 };
 
@@ -425,12 +426,14 @@ credit(
   "https://github.com/storytold/texturecraft/tree/v0.7.4/docs/images",
   "/store-preview/guides/texturecraft-review/workspace-texturecraft.webp",
 );
-credit(
-  "ComfyUI",
-  "https://docs.comfy.org/",
-  "/store-preview/apps/comfyui.webp",
-  "/store-preview/apps/comfyui-2.webp",
-);
+for (const view of ["", "-2"])
+  credits.set(`/store-preview/apps/comfyui-butterfly${view}.webp`, {
+    prefix: "Photo: ",
+    maker: "Wilfredo Rodríguez (CC0)",
+    href: "https://commons.wikimedia.org/wiki/File:Chlosyne_lacinia.jpg",
+    suffix: ". Preview resized and cropped.",
+    suffixKey: "store.resizedPreview",
+  });
 credit(
   "Warp",
   "https://docs.warp.dev/terminal/blocks/",
@@ -492,6 +495,18 @@ credits.set("/store-preview/mods/figcraft-stress-test-text.mp4", {
 credits.set("/store-preview/mods/photocraft-separate-texture.mp4", {
   prefix: "",
   maker: "Generated picture.",
+});
+credits.set("/store-preview/mods/openpencil-preview-breakpoints.mp4", {
+  prefix: "Shop and prices made up. Product photos: ",
+  maker: "Cleveland Museum of Art",
+  href: "https://clevelandart.org/art/2018.261",
+  suffix: ", CC0 (2018.261, 1982.5, 1955.40.1, 2022.168).",
+});
+credits.set("/store-preview/mods/squoosh-presets.mp4", {
+  prefix: "Photo: Heceta Head Lighthouse, Yachats, Oregon. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011630340/",
+  suffix: ", Prints and Photographs Division. Cropped.",
 });
 for (const clip of [
   "excalidraw-tidy-diagram-coast",

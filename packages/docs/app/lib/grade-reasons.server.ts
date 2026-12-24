@@ -272,16 +272,6 @@ export const gradeReasons: Partial<
       },
     },
     Brave: {
-      Features: {
-        sentence:
-          "We couldn’t confirm whether Brave clears old tabs, previews links or opens links in a chosen space.",
-        status: "Not tested",
-      },
-      Overall: {
-        sentence:
-          "We couldn’t grade enough of Brave’s features to give it an overall grade against Arc.",
-        status: "Not tested",
-      },
       Compatibility: {
         sentence:
           "These browsers open websites directly, so there’s no browser project file to exchange.",
@@ -1958,16 +1948,6 @@ export const gradeReasons: Partial<
       },
     },
     "Microsoft PowerPoint": {
-      Overall: {
-        sentence:
-          "PowerPoint has no Features grade, and an app needs one to get an Overall score.",
-        status: "Can't test yet",
-      },
-      Features: {
-        sentence:
-          "We couldn't confirm enough of its features to give a fair grade.",
-        status: "Can't test yet",
-      },
       Development: {
         sentence:
           "We couldn't check a full year of dated releases for PowerPoint.",
@@ -2540,20 +2520,12 @@ export const gradeReasons: Partial<
           "Both terminals run shell commands, so there’s no terminal project file to convert.",
         status: "Doesn't apply",
       },
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
     },
     Warp: {
       Compatibility: {
         sentence:
           "Both terminals run shell commands, so there’s no terminal project file to convert.",
         status: "Doesn't apply",
-      },
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
       },
     },
   },
@@ -2594,16 +2566,6 @@ export const gradeReasons: Partial<
       Development: {
         sentence: "We couldn't check a full year of dated releases for Word.",
         status: "No public record",
-      },
-      Features: {
-        sentence:
-          "We couldn't confirm enough of its features to give a fair grade.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "Word has no features grade, and an app needs one to get an Overall score.",
-        status: "Can't test yet",
       },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
@@ -3039,16 +3001,6 @@ export const gradeReasons: Partial<
       },
     },
     "Microsoft PowerPoint": {
-      Overall: {
-        sentence:
-          "PowerPoint has no Features grade, and an app needs one to get an Overall score.",
-        status: "Can't test yet",
-      },
-      Features: {
-        sentence:
-          "We couldn't confirm enough of its features to give a fair grade.",
-        status: "Can't test yet",
-      },
       Development: {
         sentence:
           "We couldn't check a full year of dated releases for PowerPoint.",
@@ -3328,20 +3280,12 @@ export const gradeReasons: Partial<
           "Both terminals run shell commands, so there’s no terminal project file to convert.",
         status: "Doesn't apply",
       },
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
     },
     Warp: {
       Compatibility: {
         sentence:
           "Both terminals run shell commands, so there’s no terminal project file to convert.",
         status: "Doesn't apply",
-      },
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
       },
     },
   },
@@ -3939,16 +3883,6 @@ export const gradeReasons: Partial<
         sentence: "We couldn't check a full year of dated releases for Word.",
         status: "No public record",
       },
-      Features: {
-        sentence:
-          "We couldn't confirm enough of its features to give a fair grade.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "Word has no features grade, and an app needs one to get an Overall score.",
-        status: "Can't test yet",
-      },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
@@ -4118,16 +4052,6 @@ export const gradeReasons: Partial<
   },
   "reviews/openslide": {
     "Microsoft PowerPoint": {
-      Overall: {
-        sentence:
-          "PowerPoint has no Features grade, and an app needs one to get an Overall score.",
-        status: "Can't test yet",
-      },
-      Features: {
-        sentence:
-          "We couldn't confirm enough of its features to give a fair grade.",
-        status: "Can't test yet",
-      },
       Development: {
         sentence:
           "We couldn't check a full year of dated releases for PowerPoint.",
@@ -4692,16 +4616,6 @@ export const gradeReasons: Partial<
       Development: {
         sentence: "We couldn't check a full year of dated releases for Word.",
         status: "No public record",
-      },
-      Features: {
-        sentence:
-          "We couldn't confirm enough of its features to give a fair grade.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "Word has no features grade, and an app needs one to get an Overall score.",
-        status: "Can't test yet",
       },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",

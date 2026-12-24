@@ -136,16 +136,12 @@ export const midjourneyAlternatives: AlternativesGuide = {
       bad: "**There’s more to set up.** To make pictures from words in the Agent-Native version, you supply the model files. A single download can take several gigabytes.",
       slides: [
         {
-          src: "/store-preview/apps/comfyui.webp",
-          alt: "A list of finished pictures in ComfyUI beside the connected steps that made one, a purple bottle",
+          src: "/store-preview/apps/comfyui-butterfly-2.webp",
+          alt: "ComfyUI’s resize step beside the smaller butterfly photo",
           caption:
-            "Each box in ComfyUI is one step. The lines carry the work from the model and the words to the finished picture.",
-          width: 1200,
-          height: 952,
-          credit: {
-            text: "Picture: ComfyUI’s tutorials",
-            href: "https://docs.comfy.org/",
-          },
+            "ComfyUI resizes a butterfly photo and shows the result. No model is used.",
+          width: 2880,
+          height: 1800,
         },
       ],
       review: {

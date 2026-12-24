@@ -2,8 +2,8 @@
 
 Flip between two shots at the exact same pan and zoom so small focus and exposure shifts stand out.
 
-- In Compare, choose **View > Before/After > Blink Compare**. The Select and the Candidate alternate in one pane about every half second with a small label naming the shot on screen.
-- Both shots share the same pan and zoom, so a zoomed 100% crop lines up exactly. Clicks are inert while it runs, so nothing is rated, flagged or edited by accident.
+- In Compare, choose **View > Before/After > Blink Compare**. The Select and the Candidate alternate in one pane about every 0.6 seconds with a small label naming the shot on screen.
+- Both shots share the same pan and zoom, so a zoomed 100% crop lines up exactly. Double-click to switch between Fit and 100%. Clicks never rate, flag or edit a photo while it runs.
 - Press **Esc** to stop and restore the side-by-side Compare view.
 
 ## Source and verification

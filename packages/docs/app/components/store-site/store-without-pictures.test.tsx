@@ -1,10 +1,13 @@
-import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
+import {
+  AgentNativeI18nProvider,
+  type LocaleMessages,
+} from "@agent-native/core/client/i18n";
 import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import { afterEach, assert, beforeEach, expect, it } from "vitest";
 
-import { docsI18nCatalog } from "../../i18n";
+import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { reviewReport } from "../../lib/store-review.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
 import { meta } from "../../routes/apps.reviews.$slug";
@@ -61,9 +64,17 @@ afterEach(() => {
   }
 });
 
-const render = (page: ReactNode, locale: DocsLocale = "en-US") =>
+const render = (
+  page: ReactNode,
+  locale: DocsLocale = "en-US",
+  messages: LocaleMessages | null = null,
+) =>
   renderToStaticMarkup(
-    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale={locale}>
+    <AgentNativeI18nProvider
+      catalog={docsI18nCatalog}
+      initialLocale={locale}
+      initialMessages={messages}
+    >
       <MemoryRouter>{page}</MemoryRouter>
     </AgentNativeI18nProvider>,
   );
@@ -81,7 +92,11 @@ async function guide(slug: string, locale?: string) {
   assert("items" in page);
   return {
     page,
-    html: render(<StoreAlternatives page={page} />, page.locale),
+    html: render(
+      <StoreAlternatives page={page} />,
+      page.locale,
+      await loadDocsMessages(page.locale),
+    ),
   };
 }
 const part = (html: string, id: string) =>
@@ -187,6 +202,19 @@ it("keeps maker windows out of sharing tags and article images", () => {
     expect(tags.data).toContain('"image":"' + DEFAULT_SOCIAL_IMAGE + '"');
     expect(tags.data).not.toContain(review.window.src);
   }
+});
+
+it("captions the ComfyUI resize step in French", async () => {
+  const { html } = await guide("midjourney", "fr-fr");
+  const section = part(html, "option-comfyui");
+  expect(heading(html)).toContain("/store-preview/apps/comfyui-butterfly.webp");
+  expect(section).toContain("/store-preview/apps/comfyui-butterfly-2.webp");
+  expect(section).toContain("ComfyUI redimensionne une photo de papillon");
+  expect(section).toContain("Aucun modèle n’est utilisé.");
+  expect(section).toContain("Wilfredo Rodríguez");
+  expect(section).toContain("Aperçu redimensionné et recadré.");
+  expect(html).not.toContain("Preview resized and cropped.");
+  expect(section).not.toContain("No model is used.");
 });
 
 it("credits both VectorCraft pictures on the translated Illustrator guide", async () => {
