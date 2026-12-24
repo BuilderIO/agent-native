@@ -104,10 +104,21 @@ export const indesignAlternatives: AlternativesGuide = {
             license: "https://creativecommons.org/licenses/by/2.0/",
           },
         },
+        {
+          src: "/store-preview/guides/indesign/export-scribus.webp",
+          alt: "Scribus’s Save as PDF window beside the newsletter, with crop marks, registration marks, color bars and page information switched on",
+          caption:
+            "Scribus can add crop marks and color bars to the PDF you send to a printer.",
+          credit: {
+            text: "Eagle owl: indygnome, CC BY 2.0. Heath: Kees, CC0",
+            href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
+            license: "https://creativecommons.org/licenses/by/2.0/",
+          },
+        },
       ],
       review: {
         intro:
-          "Scribus gives you pages, frames and styles in a traditional desktop window. Its makers recommend the stable version for almost all production work. **We made the newsletter in the picture with it and opened 20 InDesign layouts. The rest comes from its makers’ manual and feature list.**",
+          "Scribus gives you pages, frames and styles in a traditional desktop window. Its makers recommend the stable version for almost all production work. **We made the newsletter in the pictures with it and opened 20 InDesign layouts. The rest comes from its makers’ manual and feature list.**",
         good: [
           "**It’s free, and so is its code.** Its files are plain text too, so your layouts aren’t locked in.",
           "**It’s built for the printer.** Its makers list the three common PDF types for printers (PDF/X-1a, PDF/X-3 and PDF/X-4) and a check for problems before you export. Collect for Output gathers the layout, linked pictures and fonts in one folder.",
