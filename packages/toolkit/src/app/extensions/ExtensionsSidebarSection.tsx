@@ -77,6 +77,7 @@ import {
   useExtensionPopularity,
 } from "./extension-popularity.js";
 import { ExtensionQueryErrorState } from "./ExtensionQueryErrorState.js";
+import { extensionsQueryOptions } from "./extensions-query.js";
 
 interface Extension {
   id: string;
@@ -670,20 +671,9 @@ export function ExtensionsSidebarSection() {
   const [showAllExtensions, setShowAllExtensions] = useState(false);
   const [showGloballyHidden, setShowGloballyHidden] = useState(false);
 
-  const extensionsQuery = useQuery<Extension[]>({
-    queryKey: ["extensions", { includeGloballyHidden: showGloballyHidden }],
-    queryFn: async () => {
-      const res = await fetch(
-        agentNativePath(
-          showGloballyHidden
-            ? "/_agent-native/extensions?includeGloballyHidden=true"
-            : "/_agent-native/extensions",
-        ),
-      );
-      if (!res.ok) throw new Error(`Failed to load extensions (${res.status})`);
-      return res.json();
-    },
-  });
+  const extensionsQuery = useQuery(
+    extensionsQueryOptions<Extension>(showGloballyHidden),
+  );
   const extensions = extensionsQuery.data;
 
   const toggleFavorite = useCallback((id: string) => {

@@ -250,8 +250,17 @@ function clicked(event: MouseEvent) {
   if (link) capture(link);
 }
 
+// Opening any page with ?an_internal=1 marks this browser's visits as internal. ?an_internal=0 undoes it.
+function rememberInternal() {
+  const choice = new URLSearchParams(location.search).get("an_internal");
+  if (choice !== "1" && choice !== "0") return;
+  const maxAge = choice === "1" ? 365 * 24 * 60 * 60 : 0;
+  document.cookie = `an_internal=1; path=/; max-age=${maxAge}; samesite=lax`;
+}
+
 let installed = false;
 export function trackSitePage() {
+  rememberInternal();
   if (excluded()) {
     lastPage = undefined;
     return;
