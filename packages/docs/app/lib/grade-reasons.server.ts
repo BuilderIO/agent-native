@@ -642,21 +642,21 @@ export const gradeReasons: Partial<
     DBeaver: {
       Compatibility: {
         sentence:
-          "Both apps connect to your database, so you can switch without moving it into another file format.",
+          "All three apps connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
       },
     },
     DataGrip: {
       Compatibility: {
         sentence:
-          "Both apps connect to your database, so you can switch without moving it into another file format.",
+          "All three apps connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
       },
     },
     DbGate: {
       Compatibility: {
         sentence:
-          "Both apps connect to your database, so you can switch without moving it into another file format.",
+          "All three apps connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
       },
       Performance: {
@@ -2497,21 +2497,21 @@ export const gradeReasons: Partial<
     DBeaver: {
       Compatibility: {
         sentence:
-          "Both apps connect to your database, so you can switch without moving it into another file format.",
+          "All three apps connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
       },
     },
     TablePlus: {
       Compatibility: {
         sentence:
-          "Both apps connect to your database, so you can switch without moving it into another file format.",
+          "All three apps connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
       },
     },
     DbGate: {
       Compatibility: {
         sentence:
-          "Both apps connect to your database, so you can switch without moving it into another file format.",
+          "All three apps connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
       },
       Performance: {
