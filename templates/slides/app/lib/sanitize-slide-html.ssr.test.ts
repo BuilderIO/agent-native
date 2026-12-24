@@ -1,14 +1,14 @@
 // @vitest-environment node
 // The sibling suite runs in happy-dom, which only ever exercises the DOMParser
-// branch. Public deck, share, and present pages are server-rendered, where
-// DOMParser is undefined and sanitizeSlideHtml falls back to its regex twin —
-// so that branch needs its own environment to be covered at all.
+// branch. Actions and HTML export run on the server, where DOMParser is
+// undefined and sanitizeSlideHtml walks a parse5 tree instead — so that branch
+// needs its own environment to be covered at all.
 import { describe, expect, it } from "vitest";
 
 import { sanitizeSlideHtml } from "./sanitize-slide-html";
 
 describe("sanitizeSlideHtml without DOMParser (SSR)", () => {
-  it("takes the regex path", () => {
+  it("runs without a DOM", () => {
     expect(typeof DOMParser).toBe("undefined");
   });
 
@@ -50,7 +50,7 @@ describe("sanitizeSlideHtml without DOMParser (SSR)", () => {
   });
 });
 
-describe("sanitizeSlideHtml regex fallback, verified against the SSR path", () => {
+describe("sanitizeSlideHtml markup without DOMParser", () => {
   it("keeps a slide's <style> block and everything after it", () => {
     const html = sanitizeSlideHtml(
       '<div class="fmd-slide"><style>.a{color:red}</style><h1>Title</h1><p>Body</p></div>',
@@ -146,6 +146,22 @@ describe("sanitizeSlideHtml regex fallback, verified against the SSR path", () =
     expect(html).toContain("onerror=logo.png");
   });
 
+  it("keeps the known attributes however the markup is spaced", () => {
+    expect(
+      sanitizeSlideHtml(
+        '<p class="a"foo="b">One</p><!--><p id="c"\nfoo=d>Two</p>-->',
+      ),
+    ).toBe('<p class="a">One</p><p id="c">Two</p>--&gt;');
+  });
+
+  it("keeps a stylesheet in one block", () => {
+    const html = sanitizeSlideHtml(
+      "<style>.a{color:red}</sty@import x;le>.b{color:blue}</style><p>T</p>",
+    );
+    expect(html.match(/<\/style/g)).toHaveLength(1);
+    expect(html).toContain("<p>T</p>");
+  });
+
   it("leaves an ordinary styled slide alone", () => {
     const html = sanitizeSlideHtml(
       '<div class="fmd-slide"><h1 style="font-size:64px">Growth</h1><ul><li>One</li></ul></div>',
@@ -169,7 +185,9 @@ describe("sanitizeSlideHtml regex fallback, verified against the SSR path", () =
       `<video aria-label='Use autoplay="false" literally' title="Keep loop='false' as text" controls="false" muted='false'></video>`,
     );
 
-    expect(html).toContain(`aria-label='Use autoplay="false" literally'`);
+    expect(html).toContain(
+      `aria-label="Use autoplay=&quot;false&quot; literally"`,
+    );
     expect(html).toContain(`title="Keep loop='false' as text"`);
     expect(html).not.toContain('controls="false"');
     expect(html).not.toContain("muted='false'");

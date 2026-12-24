@@ -34,6 +34,7 @@ import type { Slide } from "@/context/DeckContext";
 import { type AspectRatio, getAspectRatioDims } from "@/lib/aspect-ratios";
 import { extractMermaidBlocks } from "@/lib/mermaid-blocks";
 import {
+  cleanMarkdownTree,
   sanitizeCssValue,
   sanitizeSlideHtml,
   sanitizeSlideUrl,
@@ -189,7 +190,7 @@ const markdownComponents = {
   },
 };
 
-const markdownRehypePlugins = [rehypeRaw];
+const markdownRehypePlugins = [rehypeRaw, () => cleanMarkdownTree];
 
 /**
  * Parsing Markdown is the costliest part of re-rendering a slide, and its

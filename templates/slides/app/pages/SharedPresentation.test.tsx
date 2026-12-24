@@ -244,8 +244,9 @@ describe("SharedPresentation deep link", () => {
   it("server markup is the same shell whatever the ?slide= query", () => {
     const markup = renderToStaticMarkup(tree("/share/snapshot-token?slide=2"));
 
-    expect(markup).toContain("1 / 3");
-    expect(markup).not.toContain("2 / 3");
+    expect(markup).toBe(renderToStaticMarkup(tree("/share/snapshot-token")));
+    expect(markup).toContain("skeleton-shimmer");
+    expect(markup).not.toContain("fmd-slide");
   });
 
   it("opens ?slide=2 on slide 2 with its reveals hidden", () => {
