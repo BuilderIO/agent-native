@@ -1,0 +1,85 @@
+name: Temporary check of all FigCraft mods together
+on:
+  push:
+    branches: [steve8708/tmp-figcraft-ten-level]
+permissions:
+  contents: read
+jobs:
+  web:
+    if: github.run_attempt == '1' && github.repository == 'BuilderIO/agent-native'
+    runs-on: macos-15
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: all-ten
+            commit: ""
+            use: classic stress
+            mods: figcraft-stress-test-text figcraft-merge-shades figcraft-simulate-colorblindness figcraft-check-tap-zones figcraft-explode-layers figcraft-compare-gaps figcraft-pdf-page-order figcraft-export-presets figcraft-swatch-pinning figcraft-classic
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: |
+            .github/tmp-figcraft-all
+            mods/figcraft
+            packages/mods/desktop
+      - name: Build it the way Desktop does
+        shell: bash
+        run: |
+          set -euo pipefail
+          code="$GITHUB_WORKSPACE"
+          if [ -n "${{ matrix.commit }}" ]; then
+            code="$RUNNER_TEMP/public"; mkdir "$code"
+            git archive "$(git rev-parse '${{ matrix.commit }}')" mods/figcraft packages/mods/desktop | tar -x -C "$code"
+          fi
+          node --version
+          bash .github/tmp-figcraft-all/web.sh "$GITHUB_WORKSPACE" "${{ matrix.mods }}" "$RUNNER_TEMP/site" "$code"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: site-${{ matrix.name }}
+          path: ${{ runner.temp }}/site
+          retention-days: 2
+      - name: Use the mods in a clean browser
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/browser"; cp .github/tmp-figcraft-all/check.mjs "$RUNNER_TEMP/browser/"; cd "$RUNNER_TEMP/browser"
+          npm init -y >/dev/null; npm install --no-audit --no-fund playwright-core@1.56.1
+          node check.mjs "$RUNNER_TEMP/site" "$RUNNER_TEMP/pictures" "${{ matrix.use }}"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: pictures-${{ matrix.name }}
+          path: ${{ runner.temp }}/pictures
+          if-no-files-found: ignore
+          retention-days: 2
+  tests:
+    if: github.run_attempt == '1' && github.repository == 'BuilderIO/agent-native'
+    runs-on: macos-15
+    timeout-minutes: 75
+    env:
+      CARGO_PROFILE_DEV_DEBUG: "0"
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/tmp-figcraft-all
+            mods/figcraft
+            packages/mods/desktop
+      - name: FigCraft's own tests with all ten mods
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal && rustup default 1.95.0
+          git init -q "$RUNNER_TEMP/figcraft"; cd "$RUNNER_TEMP/figcraft"
+          git fetch -q --depth 1 https://github.com/storytold/figcraft.git 7caa0f2a188a0ce83e7d50562dfff50d81705d20
+          git checkout -q FETCH_HEAD
+          git init -q "$RUNNER_TEMP/fonts"; git -C "$RUNNER_TEMP/fonts" fetch -q --depth 1 https://github.com/storytold/craft-fonts.git 24784f1552471dad877558495d2f3acfc50430c5
+          git -C "$RUNNER_TEMP/fonts" checkout -q FETCH_HEAD; export CRAFT_FONTS_DIR="$RUNNER_TEMP/fonts"
+          node "$GITHUB_WORKSPACE/.github/tmp-figcraft-all/compose.mjs" "$GITHUB_WORKSPACE" "$PWD" "figcraft-classic figcraft-stress-test-text figcraft-swatch-pinning figcraft-explode-layers figcraft-simulate-colorblindness figcraft-check-tap-zones figcraft-merge-shades figcraft-pdf-page-order figcraft-compare-gaps figcraft-export-presets"
+          cargo test --locked --no-fail-fast -p figcraft-engine -p figcraft-ui-egui 2>&1 | grep -vE '^test .* ok$|^ +Compiling|^ +Download'
