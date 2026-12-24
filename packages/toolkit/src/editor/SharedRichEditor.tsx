@@ -92,6 +92,27 @@ export interface SharedRichEditorProps {
   unstyled?: boolean;
 }
 
+// `useEditorState` snapshots keep the previous editor after a swap until the new
+// one has a transaction.
+function useIsEditorEmpty(
+  editor: import("@tiptap/react").Editor | null,
+): boolean {
+  const subscribe = useCallback(
+    (notify: () => void) => {
+      editor?.on("transaction", notify);
+      return () => {
+        editor?.off("transaction", notify);
+      };
+    },
+    [editor],
+  );
+  return useSyncExternalStore(
+    subscribe,
+    () => editor?.isEmpty ?? true,
+    () => true,
+  );
+}
+
 export function SharedRichEditor({
   value,
   onChange,
@@ -259,23 +280,7 @@ export function SharedRichEditor({
   });
   guardsRef.current = collabState;
 
-  // Read from the current editor, not `useEditorState`: that keeps the previous
-  // editor's value after a swap until the new one has a transaction.
-  const subscribeToEditor = useCallback(
-    (notify: () => void) => {
-      editor?.on("transaction", notify);
-      return () => {
-        editor?.off("transaction", notify);
-      };
-    },
-    [editor],
-  );
-  const isEditorEmpty = () => editor?.isEmpty ?? true;
-  const editorIsEmpty = useSyncExternalStore(
-    subscribeToEditor,
-    isEditorEmpty,
-    isEditorEmpty,
-  );
+  const editorIsEmpty = useIsEditorEmpty(editor);
 
   useEffect(() => {
     if (!editor || editor.isDestroyed) return;

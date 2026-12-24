@@ -280,10 +280,6 @@ describe("SharedRichEditor remote collaboration updates", () => {
       const fallback = () => container.querySelector("[data-testid=fallback]");
       const surface = () =>
         container.querySelector<HTMLElement>(".an-rich-md-wrapper");
-      const settle = () =>
-        act(async () => {
-          await new Promise((resolve) => setTimeout(resolve, 50));
-        });
       const renderWith = (liveDoc: Y.Doc | null) =>
         act(() =>
           root.render(
@@ -300,20 +296,25 @@ describe("SharedRichEditor remote collaboration updates", () => {
         );
       try {
         renderWith(null);
-        await settle();
         expect(fallback()).toBeNull();
         expect(surface()?.textContent).toContain("Hello");
 
         renderWith(ydoc);
         expect(fallback()).not.toBeNull();
-        await settle();
-        expect(requestInitialSeed).toHaveBeenCalledOnce();
+        await act(() =>
+          vi.waitFor(() => expect(requestInitialSeed).toHaveBeenCalledOnce()),
+        );
         expect(fallback()).not.toBeNull();
         expect(surface()?.style.display).toBe("none");
 
-        if (source === "the server's seed") deliverSeed(filled);
-        else act(() => Y.applyUpdate(ydoc, filled, "remote"));
-        await settle();
+        await act(async () => {
+          if (source === "the server's seed") {
+            deliverSeed(filled);
+            await seed;
+          } else {
+            Y.applyUpdate(ydoc, filled, "remote");
+          }
+        });
         expect(fallback()).toBeNull();
         expect(surface()?.style.display).toBe("");
         expect(surface()?.textContent).toContain("Hello");
