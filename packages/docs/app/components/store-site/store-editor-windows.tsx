@@ -15,6 +15,8 @@ type EditorWindow = {
   alt: string;
   caption?: string | undefined;
   galleryCreditHref?: string | undefined;
+  /** Credits the clip here even when the picture it replaces needs no credit. */
+  creditsClip?: boolean | undefined;
   /** Plays in place of the picture while its window is in front. */
   clip?: AppClip | undefined;
 };
@@ -37,9 +39,10 @@ export function EditorWindows({
   const offset = (windows.length - 1) * step;
   // A clip's credit takes the place of its still's. App pages credit every clip.
   const credited = windows.flatMap(
-    ({ name, shot, clip, galleryCreditHref }) => {
+    ({ name, shot, clip, galleryCreditHref, creditsClip }) => {
       const credit = pictureCredit(shot.src);
-      if (!credit || credit.href === galleryCreditHref) return [];
+      if (!creditsClip && (!credit || credit.href === galleryCreditHref))
+        return [];
       const src = clip ? (clip.src.split("?")[0] ?? clip.src) : shot.src;
       return pictureCredit(src) ? [{ name, src }] : [];
     },

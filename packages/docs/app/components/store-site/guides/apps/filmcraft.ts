@@ -35,12 +35,11 @@ export const filmcraft: AppGuide = {
   intro:
     "FilmCraft puts a familiar pair of monitors above the timeline and lets you edit for free. If you already cut in Premiere Pro, how much of your work can you bring with you?",
   edition:
-    "FilmCraft 0.21.1 · December 2026 · Get installs the web edition. The pictures show the standalone Mac app.",
+    "FilmCraft 0.21.1 · December 2026 · Get installs the web edition, shown in the clip. The pictures show the standalone Mac app.",
   choice:
     "A free, open-source video editor for people who already know Premiere Pro",
   reason:
     "FilmCraft’s familiar layout makes it a good candidate for a new short video. Check your camera files and a finished export before you take on a deadline.",
-  keepsWindow: true,
   window: {
     src: `${shared}/main-filmcraft.webp`,
     width: 3200,
