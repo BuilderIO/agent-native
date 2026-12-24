@@ -66,6 +66,7 @@ jobs:
           mkdir "$RUNNER_TEMP/rust" && printf '[toolchain]\nchannel = "1.100.0"\n' > "$RUNNER_TEMP/rust/rust-toolchain.toml"
           (cd "$RUNNER_TEMP/rust" && PATH="$README_PATH" RUSTUP_AUTO_INSTALL=0 cargo --version) || true
           swiftc "$CHECK/ui.swift" -o "$RUNNER_TEMP/ui"
+          swift "$CHECK/screen.swift"
           node "$CHECK/check.ts" prepare
       - id: cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0

@@ -190,6 +190,13 @@ for line in script.split(separator: "\n").map(String.init) {
     case "down": calm(); mouse(.leftMouseDown, at); spin(0.05)
     case "drag": glide(point(p[0], p[1]), Double(p[2])! / 1000, .leftMouseDragged)
     case "up": mouse(.leftMouseUp, at)
+    case "size": // Drags the bottom right corner.
+        guard let f = window()?.frame else { fail("no window") }
+        glide(CGPoint(x: f.maxX - 2, y: f.maxY - 2), 0.4); spin(0.2); calm()
+        mouse(.leftMouseDown, at); spin(0.1)
+        glide(CGPoint(x: f.minX + Double(p[0])! - 2, y: f.minY + Double(p[1])! - 2), 1, .leftMouseDragged); spin(0.2)
+        mouse(.leftMouseUp, at); spin(0.5)
+        print("window", window()?.frame ?? .zero)
     case "shot": _ = capture(rest)
     case "cream": print("cream", cream())
     case "until": // until shown|gone <seconds>

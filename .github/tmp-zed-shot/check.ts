@@ -230,7 +230,7 @@ const phases: Record<string, () => void> = {
     writeFileSync(join(demo, ".zed/tasks.json"), task);
   },
   open() {
-    writeFileSync(settings, '{ "theme": "One Dark" }\n');
+    writeFileSync(settings, '{ "theme": "One Dark", "enable_language_server": false }\n');
     const before = statSync(
       JSON.parse(readFileSync(saved, "utf8")).launch[0],
     ).mtimeMs;
@@ -245,6 +245,7 @@ const phases: Record<string, () => void> = {
       "open",
       "front",
       "wait 5000",
+      "size 1280 800",
       "shot @02-reopened.png",
       "key cmd o",
       "wait 2500",
