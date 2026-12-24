@@ -9,19 +9,10 @@ describe("changedFrameTargets", () => {
     expect(changedFrameTargets(before, after)).toEqual(["|content"]);
   });
 
-  it("counts whitespace inside pre but not formatting between elements", () => {
-    expect(changedFrameTargets("<pre>a  b</pre>", "<pre>a b</pre>")).toEqual([
+  it("counts a whitespace-only save, which CSS can make visible", () => {
+    expect(changedFrameTargets("<div>a  b</div>", "<div>a b</div>")).toEqual([
       "|content",
     ]);
-    expect(
-      changedFrameTargets("<p>a</p><p>b</p>", "<p>a</p>\n  <p>b</p>"),
-    ).toEqual([]);
-    expect(
-      changedFrameTargets(
-        "<span>a</span><span>b</span>",
-        "<span>a</span> <span>b</span>",
-      ),
-    ).toEqual(["|content"]);
   });
 
   it("lists the edited element and style rule but not an untouched sibling", () => {

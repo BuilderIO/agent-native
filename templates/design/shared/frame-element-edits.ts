@@ -5,9 +5,6 @@ import {
 } from "parse5";
 
 const NODE_ID_ATTRIBUTE = "data-agent-native-node-id";
-// shortcut: goes by tag name, so CSS that makes these inline is not seen.
-const BLOCK_TAG_SPACING =
-  / ?(<\/?(?:address|article|aside|blockquote|body|br|dd|div|dl|dt|figcaption|figure|footer|form|h[1-6]|head|header|hr|html|li|main|nav|ol|p|section|table|tbody|td|tfoot|th|thead|tr|ul)\b[^>]*>) ?/g;
 const SKIPPED_TAGS = new Set(["script", "style", "link", "meta", "title"]);
 
 function elementSignatures(root: Tree.DocumentFragment): Map<string, string> {
@@ -68,16 +65,6 @@ function stripNodeIds(html: string): string {
   return html.replace(/\s+data-agent-native-node-id="[^"]*"/g, "");
 }
 
-function normalized(tree: Tree.DocumentFragment): string {
-  // Odd parts are pre/textarea blocks, where whitespace is content.
-  return stripNodeIds(serialize(tree))
-    .split(/(<(?:pre|textarea)\b[\s\S]*?<\/(?:pre|textarea)>)/)
-    .map((part, i) =>
-      i % 2 ? part : part.replace(/\s+/g, " ").replace(BLOCK_TAG_SPACING, "$1"),
-    )
-    .join("");
-}
-
 /** Node ids, and `selector|property` for style rules, that differ between two saves of one frame. */
 export function changedFrameTargets(before: string, after: string): string[] {
   // The editor stamps node ids on first open; that is not an edit by anyone.
@@ -98,9 +85,10 @@ export function changedFrameTargets(before: string, after: string): string[] {
   }
   // Elements added without node ids match nothing above, yet the save still needs
   // an author. The "|" keeps this out of the per-element protection.
+  // Whitespace counts: CSS can make any of it visible.
   if (
     targets.length === 0 &&
-    normalized(beforeTree) !== normalized(afterTree)
+    stripNodeIds(serialize(beforeTree)) !== stripNodeIds(serialize(afterTree))
   ) {
     targets.push("|content");
   }
