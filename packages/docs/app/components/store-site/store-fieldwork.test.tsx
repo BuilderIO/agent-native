@@ -247,6 +247,7 @@ it("keeps sources and feature cells aligned with the products in each English gu
         // oracle-change: The Apple Notes, PowerPoint and Finder guides cite it for features we tried in those apps.
         // oracle-change: The Google Sheets and Notion guides cite it for features we tried in Univer Sheets and Notion.
         // oracle-change: The Word guide cites it for opening and printing documents, which we tried in the apps.
+        // oracle-change: The Excel guide leaves a source empty where the evidence is our own test, backed by its tested list.
         else if (
           [
             "premiere-pro",
