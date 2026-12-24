@@ -324,7 +324,7 @@ it("gives an unfinished score its letter, and says what it’s missing", () => {
       "so far",
     );
     expect(view.container.querySelector("details")?.textContent).toContain(
-      "Overall (PhotoCraft): Compatibility isn’t graded.",
+      "Overall (PhotoCraft): Only features count for now, so the score can still change.",
     );
     expect(cell).toMatch(/^PhotoCraft Overall A90/);
     expect(cell).toContain(reason);
@@ -529,7 +529,7 @@ it("shows a column once one of the alternatives has a grade in it", () => {
       // oracle-change: PhotoCraft has a score “so far”, so Overall isn’t in this list.
       // oracle-change: User feedback has its own column now, so only the two hidden grades are named.
       // oracle-change: The note says what the hidden compatibility grade adds to Photoshop’s Overall.
-      "Only Adobe Photoshop has compatibility and performance grades. Its compatibility counts as 100 toward its overall grade. User feedback doesn’t count toward the overall grade yet. When a grade that counts is missing, the overall score can still change.",
+      "Only Adobe Photoshop has compatibility and performance grades. Its compatibility counts as 100 toward its overall grade. User feedback doesn’t count toward the overall grade yet.",
     ),
   ).toBeTruthy();
   cleanup();
@@ -1044,7 +1044,7 @@ it("keeps every explanation in one fold under the table", () => {
     "Compatibility (App 0) and Performance (App 0): We haven’t checked App 0.",
   );
   expect(fold?.textContent).toContain("We haven’t checked App 4.");
-  expect(fold?.textContent).toContain("the overall score can still change");
+  expect(fold?.textContent).toContain("so the score can still change");
   expect(fold?.nextElementSibling).toBeNull();
   expect(
     gradeNotesMarkdown(gradeCoverage([scored, ...products])).match(

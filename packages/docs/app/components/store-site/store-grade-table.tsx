@@ -143,14 +143,16 @@ export function GradeTable({
   panels?: ((product: GradedProduct) => GradePanels) | undefined;
 }) {
   const { shown, files, details, note, reasons } = gradeCoverage(products);
-  const explanations = [...details, ...reasons].map(({ label, sentence }) => (
-    <p
-      key={label + sentence}
-      className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]"
-    >
-      <strong className="font-medium">{label}:</strong> {sentence}
-    </p>
-  ));
+  const lines = (notes: typeof reasons) =>
+    notes.map(({ label, sentence }) => (
+      <p
+        key={label + sentence}
+        className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]"
+      >
+        <strong className="font-medium">{label}:</strong> {sentence}
+      </p>
+    ));
+  const about = details.length + files.length + reasons.length > 0 || note;
   const labels = copy.columns.filter((_, i) => shown[i] ?? true);
   return (
     <div>
@@ -196,9 +198,10 @@ export function GradeTable({
           </tbody>
         </table>
       </div>
-      {(files.length > 0 || explanations.length > 0 || note) && (
+      {about && (
         <GuideQuestion question={copy.about}>
           <div className="pb-6">
+            {lines(details)}
             {files.map((text) => (
               <p
                 key={text}
@@ -207,7 +210,7 @@ export function GradeTable({
                 {text}
               </p>
             ))}
-            {explanations}
+            {lines(reasons)}
             {note && (
               <p className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]">
                 {note}

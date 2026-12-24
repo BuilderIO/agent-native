@@ -266,7 +266,7 @@ it.each(reviews)(
     const photo = review.id === "photocraft";
     for (const output of [html, md])
       // oracle-change: Without a file grade, Overall can still change, or it’s held when the count would move it too far.
-      expect(output).toContain("the overall score can still change");
+      expect(output).toContain("score can still change");
     // oracle-change: The teaser leads into paired workspaces, then one expandable speed chart before the verdict.
     expect(html).toContain(
       photo ? "photoshop-brush.webp" : "riviera-photoshop.webp",

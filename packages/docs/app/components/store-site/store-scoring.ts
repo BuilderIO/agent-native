@@ -695,13 +695,17 @@ const gradeReasons = (products: ProductGrades[]) =>
 
 /** What the table leaves out about the grades it shows. The text edition says it beside each grade. */
 const gradeDetails = (products: ProductGrades[], shown: boolean[]) =>
-  bySentence(products, (item, { name = "", pending }, i) => {
+  bySentence(products, (item, { cells }, i) => {
     if (!shown[i]) return [];
     if (item.value == null) return [item.count && countText(item.count) + "."];
+    const counted = gradeColumns.filter(
+      (label, at) =>
+        at > 0 && cells[at - 1]?.value != null && !notCounted.includes(label),
+    );
     return [
-      // The reasons below already say why a grade is missing.
-      item.soFar && pending
-        ? pendingText({ ...pending, why: undefined }, name)
+      // The reasons after this say why the other grades are missing.
+      item.soFar
+        ? `Only ${listed(lower(counted))} count for now, so the score can still change.`
         : undefined,
       item.sourceNote,
       item.standard,
@@ -743,11 +747,12 @@ export function gradeNotesMarkdown({
   files,
   reasons,
   note,
+  unfinished,
 }: ReturnType<typeof gradeCoverage>) {
   return [
     ...files,
     ...reasons.map(({ label, sentence }) => `**${label}:** ${sentence}`),
-    note,
+    [note, unfinished].filter(Boolean).join(" "),
   ]
     .filter(Boolean)
     .join("\n\n");
@@ -838,9 +843,6 @@ export function gradeCoverage(products: ProductGrades[], left = notCounted) {
       );
       return names.length ? [holdNotes[hold](names)] : [];
     }),
-    products.some((product) => overallValue(product).soFar)
-      ? soFarNote
-      : undefined,
   ];
   return {
     shown,
@@ -848,6 +850,9 @@ export function gradeCoverage(products: ProductGrades[], left = notCounted) {
     details: gradeDetails(products, shown),
     reasons: gradeReasons(products),
     note: [...new Set(notes.filter(Boolean))].join(" ") || undefined,
+    unfinished: products.some((product) => overallValue(product).soFar)
+      ? soFarNote
+      : undefined,
   };
 }
 
