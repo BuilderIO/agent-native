@@ -12,12 +12,16 @@ export const windowTool = join(tmp, "window");
 mkdirSync(out, { recursive: true });
 
 export function run(cwd, command, ...args) {
-  return execFileSync(command, args, {
-    cwd,
-    encoding: "utf8",
-    maxBuffer: 64 * 1024 * 1024,
-    env: { ...process.env, GIT_TERMINAL_PROMPT: "0" },
-  }).trim();
+  try {
+    return execFileSync(command, args, {
+      cwd,
+      encoding: "utf8",
+      maxBuffer: 64 * 1024 * 1024,
+      env: { ...process.env, GIT_TERMINAL_PROMPT: "0" },
+    }).trim();
+  } catch (error) {
+    throw Error(`${args.slice(0, 6).join(" ")} failed: ${String(error.stdout).slice(-1500)} ${String(error.stderr).slice(-1500)}`);
+  }
 }
 
 let failures = 0;
@@ -33,7 +37,7 @@ export async function step(name, work) {
   } catch (error) {
     failures++;
     line = "FAILED";
-    note = String(error.message ?? error).slice(0, 700);
+    note = String(error.message ?? error).slice(0, 3500);
     if (shown)
       await shown
         .screenshot({ path: join(out, "failed-" + failures + ".png") })

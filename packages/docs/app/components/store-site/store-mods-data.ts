@@ -401,6 +401,8 @@ export const mods = [
     height: 1570,
   },
   { id: "vscode-agent-workbench", app: "vscode", width: 1440, height: 900 },
+  { id: "vscode-pr-map", app: "vscode", width: 1280, height: 800 },
+  { id: "vscode-peel-stack", app: "vscode", width: 1280, height: 800 },
   { id: "figcraft-explode-layers", app: "figcraft", width: 2720, height: 1700 },
   {
     id: "figcraft-stress-test-text",
@@ -1151,6 +1153,8 @@ export const illustratedMods = [
   "vscode-canvas",
   "vscode-live-component",
   "vscode-agent-workbench",
+  "vscode-pr-map",
+  "vscode-peel-stack",
   "ghostty-tag-agent",
   "photocraft-darkroom",
   "figcraft-explode-layers",

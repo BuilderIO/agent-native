@@ -436,6 +436,26 @@ const frFR = {
           "Appuyez sur Commande-I pour ouvrir le chat. Sélectionnez du code et appuyez sur Commande-L pour le joindre. Appuyez sur Commande-E pour passer de l’éditeur à la fenêtre Agents et inversement. Le projet affiché est fictif.",
         alt: "L’éditeur dans une présentation sombre et compacte, avec un projet fictif nommé tide-clock. Les fichiers sont à gauche, tide.ts au centre et un chat vide à droite.",
       },
+      "vscode-pr-map": {
+        intro:
+          "Ouvrez une pull request et voyez chaque fichier modifié sous forme de tuile, groupé par dossier. Plus la modification est importante, plus la tuile est grande.",
+        requires:
+          "Mac uniquement. Nécessite les Xcode Command Line Tools, Node.js 22.18 ou version ultérieure, Git et 12 Go d’espace libre. La première installation prend environ 5 minutes. Les pull requests privées ne s’ouvrent pas depuis leur adresse. Comparez plutôt les branches sur votre Mac.",
+        task: "Se repérer dans une grande pull request",
+        workflow:
+          "Choisissez Pull Request Map: Open Comparison dans la palette de commandes et collez l’adresse d’une pull request publique. Appuyez sur Contrôle-Commande-M pour voir la carte. Cliquez sur une tuile pour ouvrir son diff, puis appuyez sur Option-Commande-R pour marquer le fichier comme relu.",
+        alt: "Une carte des 192 fichiers modifiés dans une pull request de VS Code, groupés par dossier. Le nom throwIfCanceled est sélectionné et les fichiers qui l’utilisent restent clairs. L’un d’eux s’ouvre en diff, puis la carte revient.",
+      },
+      "vscode-peel-stack": {
+        intro:
+          "Voyez une pile de pull requests comme un seul diff, puis ce que chacune a modifié à elle seule.",
+        requires:
+          "Mac uniquement. Nécessite les Xcode Command Line Tools, Node.js 22.18 ou version ultérieure, Git et 12 Go d’espace libre. La première installation prend environ 5 minutes. Les pull requests privées ne s’ouvrent pas depuis leur adresse. Comparez plutôt les branches sur votre Mac.",
+        task: "Relire des pull requests qui s’appuient les unes sur les autres",
+        workflow:
+          "Choisissez Git: Peel the Stack dans la palette de commandes et collez l’adresse d’une pull request publique de la pile. Appuyez sur Entrée pour voir le diff combiné. Tirez un numéro vers la droite, puis vers le bas, pour parcourir les pull requests une par une.",
+        alt: "Une liste de 21 pull requests de PyTorch se replie en un seul diff combiné. Le pointeur sort le premier numéro et descend, et le diff montre une pull request à la fois. Puis la liste s’ouvre de nouveau.",
+      },
       "vscode-canvas": {
         requires:
           "Mac uniquement. Nécessite les Xcode Command Line Tools, Node.js 22.18 ou version ultérieure, Git et 12 Go d’espace libre. La première installation prend environ 5 minutes.",
@@ -657,6 +677,8 @@ const frFR = {
       "wordcraft-check-acronyms": "Vérifier les sigles",
       "vscode-live-component": "Composant en direct",
       "vscode-agent-workbench": "Espace de travail des agents",
+      "vscode-pr-map": "Carte de pull request",
+      "vscode-peel-stack": "Déplier la pile",
       "designcraft-size-cover": "Dimensionner la couverture",
       "designcraft-weigh-copies": "Peser les exemplaires",
       "cadcraft-total-paths": "Additionner les tracés",
@@ -771,6 +793,10 @@ const frFR = {
         "Faites glisser un nombre dans le code React et observez le composant changer juste en dessous.",
       "vscode-agent-workbench":
         "Gardez le chat à côté du code et passez à la fenêtre Agents dans une présentation sombre et compacte.",
+      "vscode-pr-map":
+        "Voyez chaque fichier d’une pull request sous forme de tuile et zoomez sur son diff.",
+      "vscode-peel-stack":
+        "Lisez une pile de pull requests comme un seul diff, puis sortez-en une.",
       "designcraft-size-cover":
         "Calculez le dos, les plis et les dimensions de la couverture d’un livre à dos carré collé.",
       "designcraft-weigh-copies":

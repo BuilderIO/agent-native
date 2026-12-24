@@ -26,6 +26,8 @@ jobs:
         lane: [map, peel, all, film-map, film-peel]
     env:
       LANE: ${{ matrix.lane }}
+      # The public list gets these mods with the merge.
+      AGENT_NATIVE_MODS_CATALOG: ${{ github.workspace }}/packages/mods/dist/catalog.json
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
