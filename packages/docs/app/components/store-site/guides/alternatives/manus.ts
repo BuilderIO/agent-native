@@ -88,6 +88,13 @@ export const manusAlternatives: AlternativesGuide = {
           width: 1920,
           height: 959,
         },
+        {
+          src: "/store-preview/guides/manus/hermes-agent-routine.webp",
+          alt: "A Hermes Agent routine called Monday supplier check, set for every Monday at 8:00 AM and not run yet",
+          caption: "We made up this routine and never ran it.",
+          width: 1920,
+          height: 1012,
+        },
       ],
       review: {
         intro:
