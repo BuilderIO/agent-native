@@ -140,6 +140,8 @@ it("counts only the apps with a score at the chosen weights", () => {
   // oracle-change: Comparison pages keep adding apps, so the expected count comes from the ranking itself.
   const { ranked } = rankApps(benchmarkRows().map(guideScore));
   expect(ranked.length).toBeGreaterThan(12);
+  // An app outside the Store, on two pages, ranked against its fixed original.
+  expect(ranked.find(({ id }) => id === "dbgate")?.slug).toBe("datagrip");
   expect(text()).toContain(`Showing 12 of ${ranked.length} ranked apps`);
   compatibility();
   fireEvent.click(view.getByRole("button", { name: "Coding tools" }));

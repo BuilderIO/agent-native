@@ -636,6 +636,23 @@ export const gradeReasons: Partial<
         status: "Doesn't apply",
       },
     },
+    DbGate: {
+      Compatibility: {
+        sentence:
+          "Both apps connect to your database, so you can switch without moving it into another file format.",
+        status: "Doesn't apply",
+      },
+      Performance: {
+        sentence:
+          "We added DbGate on December 24, 2026, and haven’t timed it yet.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for DbGate.",
+        status: "Too few reports",
+      },
+    },
   },
   "alternatives/dbdiagram-io": {
     "dbdiagram.io": {
@@ -2353,6 +2370,23 @@ export const gradeReasons: Partial<
         status: "Doesn't apply",
       },
     },
+    DbGate: {
+      Compatibility: {
+        sentence:
+          "Both apps connect to your database, so you can switch without moving it into another file format.",
+        status: "Doesn't apply",
+      },
+      Performance: {
+        sentence:
+          "We added DbGate on December 24, 2026, and haven’t timed it yet.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for DbGate.",
+        status: "Too few reports",
+      },
+    },
   },
   "alternatives/tinypng": {
     Squoosh: {
@@ -2429,8 +2463,7 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       Performance: {
-        sentence:
-          "We couldn’t sign in to Todoist for testing, so we couldn’t finish timing these apps.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
     },
@@ -2441,8 +2474,7 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       Performance: {
-        sentence:
-          "We couldn’t sign in to Todoist for testing, so we couldn’t finish timing these apps.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
     },
@@ -2453,8 +2485,7 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence:
-          "We couldn’t sign in to Todoist for testing, so we couldn’t finish timing these apps.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
       "User feedback": {
@@ -4401,8 +4432,7 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       Performance: {
-        sentence:
-          "We couldn’t sign in to Todoist for testing, so we couldn’t finish timing these apps.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
     },
@@ -4413,8 +4443,7 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       Performance: {
-        sentence:
-          "We couldn’t sign in to Todoist for testing, so we couldn’t finish timing these apps.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
     },
@@ -4591,8 +4620,7 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       Performance: {
-        sentence:
-          "We haven’t timed these task apps on the same project and batch of tasks yet.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
     },
@@ -4608,8 +4636,7 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       Performance: {
-        sentence:
-          "We haven’t timed these task apps on the same project and batch of tasks yet.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
       "User feedback": {

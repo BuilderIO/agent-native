@@ -654,6 +654,11 @@
     "note": "Concat’s code is public, so you can change it and build your own copy.",
     "url": "https://github.com/jub0t/Concat"
   },
+  "DbGate": {
+    "level": "source",
+    "note": "Install DbGate plug-ins for more database drivers and file formats, or modify the GPL-3.0 source.",
+    "url": "https://github.com/dbgate/dbgate/blob/v7.4.0/README.md"
+  },
   "ChartDB": {
     "level": "source",
     "note": "ChartDB’s code is public, so you can change it and run your own copy.",

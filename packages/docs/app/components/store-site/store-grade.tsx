@@ -7,7 +7,7 @@ export const gradeStatusLabel = (status: string) =>
 export const gradeColors: Record<string, string> = {
   A: "text-emerald-300 light:text-emerald-800",
   B: "text-emerald-300 light:text-emerald-800",
-  C: "text-amber-300 light:text-amber-800",
+  C: "text-amber-300 light:text-[#8a6500]",
   D: "text-rose-300 light:text-rose-800",
 };
 
