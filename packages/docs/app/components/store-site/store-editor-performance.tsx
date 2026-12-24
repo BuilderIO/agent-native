@@ -47,13 +47,7 @@ export function EditorPerformance({
     }));
   };
   const gradedExtras = extras.filter((t) => t.graded);
-  const extraApps = [
-    ...new Set(
-      gradedExtras
-        .flatMap((t) => t.runs.map((r) => r.app))
-        .filter((name) => !names.includes(name)),
-    ),
-  ];
+  const hasGradedExtras = gradedExtras.length > 0;
   const roundsOf = (t: Trial) => t.runs[0]?.tasks[0]?.ms.length ?? 0;
   return (
     <section
@@ -78,21 +72,6 @@ export function EditorPerformance({
             <EditorLabel name={name} compact="inline" />
           </li>
         ))}
-        {extraApps.map((name) => {
-          const panel =
-            gradedExtras
-              .find((t) => t.runs.some((r) => r.app === name))
-              ?.runs.map((r) => r.app) ?? names;
-          return (
-            <li key={name} className="flex items-center gap-2">
-              <span
-                aria-hidden
-                className={"size-3 rounded-sm " + timingColor(panel, name)}
-              />
-              <EditorLabel name={name} compact="inline" />
-            </li>
-          );
-        })}
       </ul>
       {notes.map((note) => (
         <p
@@ -155,11 +134,17 @@ export function EditorPerformance({
             />
           </span>
         </summary>
-        <p className="pt-4 text-sm font-medium">
-          {names.join(" and ")} · {roundsOf(trial)}{" "}
-          {roundsOf(trial) === 1 ? "round" : "rounds"}
-        </p>
-        <TimingChart names={names} rows={rowsFor(trial)} showAll />
+        {hasGradedExtras && (
+          <p className="pt-4 text-sm font-medium">
+            {names.join(" and ")} · {roundsOf(trial)}{" "}
+            {roundsOf(trial) === 1 ? "round" : "rounds"}
+          </p>
+        )}
+        <TimingChart
+          names={names}
+          rows={[trial, ...extras.filter((t) => !t.graded)].flatMap(rowsFor)}
+          showAll
+        />
         <div className="mt-5 max-w-[78ch] space-y-3 text-sm leading-relaxed text-[var(--b-text-secondary)]">
           <p>{text.method}</p>
           <p>{text.limits}</p>
@@ -179,13 +164,19 @@ export function EditorPerformance({
 
           <div className="flex flex-wrap gap-x-5 gap-y-2 underline underline-offset-4">
             <a href={trial.source}>
-              {names.join(" and ")} {text.evidence}
+              {hasGradedExtras
+                ? names.join(" and ") + " " + text.evidence
+                : text.evidence}
             </a>
             {extras
               .filter((t) => t.source.split("#")[0] !== trial.source)
               .map((extra) => (
                 <a key={extra.source} href={extra.source}>
-                  {extra.runs.map((r) => r.app).join(" and ")} {text.evidence}
+                  {extra.graded
+                    ? extra.runs.map((r) => r.app).join(" and ") +
+                      " " +
+                      text.evidence
+                    : text.evidence}
                 </a>
               ))}
             <MeasurementsDownload

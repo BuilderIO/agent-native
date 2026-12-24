@@ -416,8 +416,7 @@ export function MeasurementsDownload({
   fieldwork: Fieldwork;
   slug: string;
 }) {
-  const severalTests =
-    !!fieldwork.trial && (fieldwork.additionalTrials?.length ?? 0) > 0;
+  const severalTests = (fieldwork.additionalTrials ?? []).some((t) => t.graded);
   const data = [fieldwork.trial, ...(fieldwork.additionalTrials ?? [])].flatMap(
     (trial) =>
       trial?.runs.flatMap((run) =>

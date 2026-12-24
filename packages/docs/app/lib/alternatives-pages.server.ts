@@ -184,9 +184,11 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
       );
     lines.push(...separate);
     const timedInGradedExtras = new Set(
-      (guideData(slug)?.additionalTrials ?? [])
-        .filter((t) => t.graded)
-        .flatMap((t) => t.runs.map((r) => r.app)),
+      alternatives.flatMap((guide) =>
+        (guideData(guide.slug)?.additionalTrials ?? [])
+          .filter((t) => t.graded)
+          .flatMap((t) => t.runs.map((r) => r.app)),
+      ),
     );
     const missing = missingTimings(names, trial).filter(
       (name) => !timedInGradedExtras.has(name),
@@ -478,6 +480,15 @@ export function buildAlternativesPages(
                   ];
                 }),
                 gradeNotesMarkdown(coverage),
+                ...(() => {
+                  const found = fieldwork?.trial
+                    ? separateTests(
+                        fieldwork.trial,
+                        fieldwork.additionalTrials ?? [],
+                      )
+                    : null;
+                  return found ? [found.sentence, ""] : [];
+                })(),
                 "",
                 link(
                   benchmarkMethodology.title,
@@ -874,15 +885,6 @@ export function buildAlternativesPages(
             : []),
           ...(slug
             ? [
-                ...(() => {
-                  const found = fieldwork?.trial
-                    ? separateTests(
-                        fieldwork.trial,
-                        fieldwork.additionalTrials ?? [],
-                      )
-                    : null;
-                  return found ? [found.sentence, ""] : [];
-                })(),
                 ...performance(slug, trialNames(fieldwork), fieldwork?.trial),
                 ...(fieldwork?.additionalTrials ?? []).flatMap((t) =>
                   performance(
