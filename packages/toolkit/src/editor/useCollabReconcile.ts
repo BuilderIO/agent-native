@@ -125,6 +125,11 @@ export interface UseCollabReconcileOptions {
   value: string;
   contentUpdatedAt?: string | null;
   contentRevision?: string | null;
+  /**
+   * How many saved bodies `first` is ahead of `second`: negative when it is
+   * older, null when the two can't be compared. 1 must mean that no other body
+   * was saved between them.
+   */
   compareContentRevisions?: (first: string, second: string) => number | null;
   acknowledgedLocalSnapshot?: {
     value: string;
@@ -333,6 +338,14 @@ export function useCollabReconcile({
   // The saved body each registered text was written on. A newer one can become
   // the base while the save of that text is still out.
   const emittedOnRef = useRef(new Map<string, string>());
+  // What other editors' live changes made this editor show, and every body saved
+  // since the first of it, with none missing. Text shown here that none of them
+  // holds was never saved.
+  const shownUnsavedRef = useRef<{
+    ydoc: YDoc | null;
+    bodies: Array<{ value: string; revision: string }>;
+    shown: string[];
+  }>({ ydoc: null, bodies: [], shown: [] });
   const lastTypedAtRef = useRef(0);
   const lastAppliedValueRef = useRef<string | null>(null);
   const lastAppliedSerializedRef = useRef<string | null>(null);
@@ -674,6 +687,25 @@ export function useCollabReconcile({
     initialSeedRetry,
   ]);
 
+  const recentlyShown = () => {
+    const base = authoritativeBaseRef.current;
+    const known = shownUnsavedRef.current;
+    const last = known.bodies[known.bodies.length - 1];
+    if (!base || (known.ydoc === ydoc && last?.revision === base.revision))
+      return known;
+    const follows =
+      known.ydoc === ydoc &&
+      !!last &&
+      known.bodies.length < EMITTED_RING_MAX &&
+      compareContentRevisions?.(base.revision, last.revision) === 1;
+    shownUnsavedRef.current = {
+      ydoc: ydoc ?? null,
+      bodies: follows ? [...known.bodies, base] : [base],
+      shown: follows ? known.shown : [],
+    };
+    return shownUnsavedRef.current;
+  };
+
   const syncedBeforeAdoptRef = useRef<string | null>(null);
   const adoptionInFlightRef = useRef(false);
   const adoptionRebasesRef = useRef<{ revision: string; count: number }>({
@@ -794,6 +826,29 @@ export function useCollabReconcile({
         ? { sent: save.sent, writtenOn, deletedSince: true }
         : null;
     };
+    // The same for another editor's save. This one can't know what was sent, but
+    // it knows the text was deleted since when it showed all this snapshot
+    // brings, and no body saved before it held that. A body it missed might
+    // have, and a restore of that one must come through.
+    const shownThenDeleted = (): ReturnType<typeof answeredSave> => {
+      const base = authoritativeBaseRef.current;
+      const { serverHoldsLiveChanges: holds, getMarkdown: read } =
+        reconcileCallbacksRef.current;
+      const { bodies, shown } = recentlyShown();
+      if (
+        !base ||
+        !holds ||
+        !contentRevision ||
+        shown.length === 0 ||
+        compareContentRevisions?.(contentRevision, base.revision) !== 1 ||
+        holds(base.value, read(editor), value) ||
+        bodies.some((body) => holds(base.value, body.value, value)) ||
+        !shown.some((text) => holds(base.value, text, value))
+      )
+        return null;
+      return { sent: value, writtenOn: base.value, deletedSince: true };
+    };
+    const accountedFor = () => answeredSave() ?? shownThenDeleted();
     const apply = (deferred = false) => {
       if (cancelled || editor.isDestroyed) return;
       const callbacks = reconcileCallbacksRef.current;
@@ -1054,11 +1109,11 @@ export function useCollabReconcile({
           !contentUpdatedAt ||
           contentUpdatedAt > lastAppliedUpdatedAtRef.current);
 
-      // Only the editor that sent the text can tell that it was deleted since.
-      // Any other would take it for new and put it back, so this one doesn't
-      // leave the snapshot to the lead or wait for its peers to settle.
+      // Only an editor that sent or showed the text can tell that it was deleted
+      // since. Any other would take it for new and put it back, so this one
+      // doesn't leave the snapshot to the lead or wait for its peers to settle.
       const deletedSinceSave =
-        !!requestSnapshotAdoption && !!answeredSave()?.deletedSince;
+        !!requestSnapshotAdoption && !!accountedFor()?.deletedSince;
 
       if (collab && !isLeadClient && !deletedSinceSave) {
         peerWait.deadline = null;
@@ -1443,7 +1498,7 @@ export function useCollabReconcile({
           authoritativeBase.revision !== contentRevision
         ) {
           const serverDoc = parse?.(editor, value) ?? null;
-          let answered = answeredSave();
+          let answered = accountedFor();
           let planBase = answered?.sent ?? authoritativeBase.value;
           let baseDoc = parse?.(editor, planBase) ?? null;
           // This editor took in a newer body while the save was out. What that
@@ -1658,6 +1713,9 @@ export function useCollabReconcile({
           return;
         }
         const settleApplied = () => {
+          // The snapshot replaced the doc, so what is missing from it now was
+          // not deleted by anyone.
+          shownUnsavedRef.current.shown = [];
           const serialized = scheduledCallbacks.getMarkdown(editor);
           lastEmittedRef.current = serialized;
           pushEmittedRing(recentEmittedRef.current, serialized);
@@ -1784,7 +1842,11 @@ export function useCollabReconcile({
     ) {
       return;
     }
-    onRemoteSnapshotChange?.(getMarkdown(editor));
+    if (!onRemoteSnapshotChange && !serverHoldsLiveChanges) return;
+    const markdown = getMarkdown(editor);
+    if (serverHoldsLiveChanges)
+      pushEmittedRing(recentlyShown().shown, markdown);
+    onRemoteSnapshotChange?.(markdown);
   };
 
   const registerEmitted = (markdown: string): boolean => {

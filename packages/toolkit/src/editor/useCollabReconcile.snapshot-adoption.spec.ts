@@ -1094,6 +1094,73 @@ describe("useCollabReconcile — snapshot adoption", () => {
       }
     });
 
+    // The tab that deleted the word reads the save before its sender hears the
+    // answer, so it has to tell a late save from a restore by itself.
+    it.each([
+      ["keeps it deleted when the next save brings it", [DELETED], 3, DELETED],
+      [
+        "takes it back when an earlier save held it, as in a restore",
+        [WORD, DELETED],
+        4,
+        ANSWER,
+      ],
+      ["takes it back when a save in between was missed", [DELETED], 4, ANSWER],
+    ])("%s", async (_what, saves, next, expected) => {
+      vi.useFakeTimers();
+      const tabs = makeTabs(2, {
+        visible: true,
+        adoption: "server",
+        seed: SEED,
+      });
+      const turns = async (count: number) => {
+        for (let turn = 0; turn < count; turn += 1) {
+          await act(async () => vi.advanceTimersByTimeAsync(1000));
+          tabs.settleAdoptions();
+        }
+      };
+      try {
+        tabs.setOptions({
+          isEditorFocused: () => false,
+          serverHoldsLiveChanges: holds,
+          compareContentRevisions: (first, second) =>
+            Number(first.split("-")[1]) - Number(second.split("-")[1]),
+        });
+        const saved = (value: string, revision: number) => ({
+          value,
+          revision: `revision-${revision}`,
+          updatedAt: `2024-01-01T00:00:0${revision}.000Z`,
+        });
+        const first = saved(SEED, 1);
+        tabs.render(first);
+        await act(async () => vi.advanceTimersByTimeAsync(30));
+        tabs.type(1, " WORD", 17);
+        tabs.push(1);
+        expect(tabs.markdown()).toEqual([WORD, WORD]);
+        if (saves[0] === WORD) {
+          tabs.saveRevision("revision-2");
+          tabs.renderEach([saved(WORD, 2), first]);
+          await turns(1);
+        }
+        tabs.deleteRange(0, 17, 22);
+        tabs.type(0, " more", 55);
+        tabs.push(0);
+        const deletion = saved(DELETED, saves.length + 1);
+        tabs.saveRevision(deletion.revision);
+        tabs.renderEach([deletion, first]);
+        await turns(1);
+        expect(tabs.markdown()).toEqual([DELETED, DELETED]);
+
+        const late = saved(ANSWER, next);
+        tabs.saveRevision(late.revision);
+        tabs.renderEach([late, first]);
+        await turns(8);
+        expect(tabs.markdown()).toEqual([expected, expected]);
+        expect(tabs.serverMarkdown()).toBe(expected);
+      } finally {
+        tabs.dispose();
+      }
+    });
+
     it("takes in sent text the tab never showed, which nobody deleted", async () => {
       const { tabs } = await deleteWhileSaving(false);
       try {
