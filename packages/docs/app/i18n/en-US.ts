@@ -1181,6 +1181,7 @@ const enUS = {
       "Build with the Agent-Native framework so people and agents can use the same tools, work on the same data, and customize the app together.",
     download: "Download for macOS",
     apps: "Apps",
+    reviews: "Reviews",
     intro: "Explore free, open-source apps you can customize any part of.",
     search: "Search apps",
     results: "Results",

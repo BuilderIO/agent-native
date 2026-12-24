@@ -1195,6 +1195,7 @@ const ptBR = {
       "Com o framework Agent-Native, pessoas e agentes usam as mesmas ferramentas e dados para personalizar o aplicativo juntos.",
     download: "Baixar para macOS",
     apps: "Aplicativos",
+    reviews: "Críticas",
     intro:
       "Explore apps gratuitos de código aberto em que você pode personalizar qualquer parte.",
     search: "Buscar aplicativos",
@@ -1428,14 +1429,14 @@ const ptBR = {
     sourcesMethod: "Metodologia e fontes",
     evidence: "Ler os relatos",
     countedOne:
-      "Contamos o relatório de uma pessoa. Uma nota precisa de {{reportsNeeded}}.",
+      "Contamos o relato de uma pessoa. Uma nota precisa de {{reportsNeeded}}.",
     countedMany:
-      "Contamos os relatórios de {{count}} pessoas. Uma nota precisa de {{reportsNeeded}}.",
-    reportsCount: "{{total}} relatórios",
-    reportsCountOne: "{{total}} relatório",
+      "Contamos os relatos de {{count}} pessoas. Uma nota precisa de {{reportsNeeded}}.",
+    reportsCount: "{{total}} relatos",
+    reportsCountOne: "{{total}} relato",
     noReports:
-      "Não encontramos relatórios de usuários que pudéssemos contar nos fóruns públicos que verificamos.",
-    fewReports: "Uma nota precisa de {{reportsNeeded}} relatórios.",
+      "Não encontramos relatos de usuários que pudéssemos contar nos fóruns públicos que verificamos.",
+    fewReports: "Uma nota precisa de {{reportsNeeded}} relatos.",
   },
   demoVideo: {
     visualPlanningAria: "Demonstração de planejamento visual do Agent-Native",
