@@ -16,7 +16,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { describe, it, test } from "node:test";
 
-import { createModComposer } from "../desktop/AdaptedMods.ts";
+import { carryAdapted, createModComposer } from "../desktop/AdaptedMods.ts";
 import { createTransaction } from "../desktop/transaction.ts";
 
 // These change the same behavior, so the installer leaves them to a person or an agent.
@@ -152,6 +152,23 @@ async function editor(t, files) {
     base,
     run,
     save,
+    // The person edits the installed app.
+    async edit(state, changes) {
+      const next = await save({ ...files, ...changes });
+      const repo = {
+        indexed: git,
+        tree,
+        patch: (from, to) =>
+          git(["diff", "--no-renames", "--full-index", from, to]),
+      };
+      const mods = await carryAdapted(
+        state.saved.mods,
+        repo,
+        next,
+        state.saved.tree,
+      );
+      return { saved: { tree: next, mods } };
+    },
     treeOf: (state) => state.saved?.tree ?? base,
     read: (state, path) => git(["show", `${state.saved.tree}:${path}`]),
     // The same change as a shipped patch.
@@ -479,6 +496,50 @@ describe("Sharing a place", { concurrency: 6 }, () => {
           }
         }
       }
+  });
+
+  it("A mod comes off after its lines moved", async (t) => {
+    const calls = (name, count) =>
+      Array.from({ length: count }, (_, i) => `  ${name}${i}();\n`).join("");
+    const block = (name, body) => `function ${name}() {\n${body}}\n`;
+    const other = block("other", calls("other", 20));
+    const shown = calls("menu", 8);
+    const print = shown.replace("menu3();\n", "menu3();\n  print();\n");
+    const start = block("menu", shown) + other + "one();\ntwo();\nlast();\n";
+    const { base, run, save, edit, treeOf, mod } = await editor(t, {
+      "a.ts": start,
+    });
+    const item = await mod("print", {
+      "a.ts": start.replace(shown, print),
+    });
+    const near = await mod("near", {
+      "a.ts": start.replace("last();\n", "last();\nnear();\n"),
+    });
+    // The person moves the whole function, before or after adding the mods.
+    const moved = (body, end = "") =>
+      other + block("menu", body) + "one();\ntwo();\nlast();\n" + end;
+    const own = await save({ "a.ts": moved(shown) });
+    const plain = { saved: { tree: own, mods: [] } };
+    const later = await edit(await run({}, "install", item), {
+      "a.ts": moved(print),
+    });
+    for (const state of [await run(plain, "install", item), later]) {
+      assert.equal(treeOf(state), await save({ "a.ts": moved(print) }));
+      assert.equal(treeOf(await run(state, "remove", item)), own);
+      const both = await run(state, "install", near);
+      const left = await run(both, "remove", item);
+      assert.equal(
+        treeOf(left),
+        await save({ "a.ts": moved(shown, "near();\n") }),
+      );
+      assert.equal(treeOf(await run(left, "remove", near)), own);
+    }
+    // An agent puts the mod's line somewhere else.
+    const elsewhere = await mod("print", {
+      "a.ts": start.replace("other3();\n", "other3();\n  print();\n"),
+    });
+    const adapted = await run({}, "install", item, elsewhere);
+    assert.equal(treeOf(await run(adapted, "remove", item)), base);
   });
 
   it("Mods with the same lines in one place stay apart, whatever else a person changed", async (t) => {

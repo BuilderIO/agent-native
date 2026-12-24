@@ -215,6 +215,22 @@ function editsIn(patch: string) {
   return edits.toSorted().join("\0");
 }
 
+/** The lines a patch adds or removes on balance, per file. One that only moves isn't among them. */
+function linesIn(patch: string) {
+  const balance = new Map<string, number>();
+  for (const edit of editsIn(patch).split("\0")) {
+    const [, file, sign, text] = /^(.*)\n([+-])(.*)$/s.exec(edit) ?? [];
+    if (file === undefined) continue;
+    const line = `${file}\n${text}`;
+    balance.set(line, (balance.get(line) ?? 0) + (sign === "+" ? 1 : -1));
+  }
+  return JSON.stringify(
+    [...balance]
+      .filter(([, count]) => count)
+      .toSorted(([a], [b]) => (a < b ? -1 : 1)),
+  );
+}
+
 /** A mod's published patch. */
 const sourceOf = (mod: AdaptedMod) => mod.standalone ?? mod.patch;
 
@@ -461,14 +477,16 @@ export function createModComposer<App extends string>({
             : addition
               ? await applyTo(repo, before, addition.patch)
               : await onBase(repo, base, without, source));
-        // Taking a mod out must leave the known files plus exactly the person's own edits.
+        // Taking a mod out from between others must leave their lines and the person's own.
+        // Its lines can have moved since, by the person's hand or an agent's.
         if (
           removing &&
           !known &&
+          others.length &&
           now &&
           next &&
-          editsIn(await repo.patch(now, before)) !==
-            editsIn(await repo.patch(next, after))
+          linesIn(await repo.patch(now, before)) !==
+            linesIn(await repo.patch(next, after))
         )
           throw inseparable();
         const delta = await repo.patch(before, after);
