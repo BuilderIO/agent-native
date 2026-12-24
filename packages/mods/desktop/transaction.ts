@@ -1,3 +1,5 @@
+import { isOwnPlace, placesOf, unclearPlace } from "./place.ts";
+
 // A failed git process alone is not evidence of a source conflict. In particular
 // an index lock, permission error or full disk must never start an automatic edit.
 export function patchMismatch(cause: unknown) {
@@ -24,6 +26,8 @@ export interface ReviewedChange {
     replacement?: { id: string; patch: string };
   }[];
   signal: AbortSignal;
+  /** The patches were made from the saved source itself, so their places are certain. */
+  exact?: boolean;
   beforePublish?: () => void;
   combinedIds?: readonly string[];
 }
@@ -149,9 +153,38 @@ export function createTransaction(errors: {
       } else {
         await repo.indexed(["read-tree", before]);
       }
+      let present = before;
       for (const { id, name, patch, replacement } of changes) {
+        if ((removing || operation === "update") && !change.exact) {
+          const shipped = patches.find((item) => item.name === name)?.patch;
+          const on = async (tree: string, reverse: boolean) => {
+            await repo.indexed(["read-tree", tree]);
+            await apply(shipped ?? patch, reverse);
+            return repo.tree();
+          };
+          const absent = await on(present, true).catch(patchMismatch);
+          const alone = await on(base, false).catch(patchMismatch);
+          const places = alone ? await placesOf(repo, base, alone) : undefined;
+          // The other mods are still in here, so look at more of the surroundings.
+          if (
+            absent &&
+            !(await isOwnPlace(
+              repo,
+              { base, before: present, after: absent },
+              places,
+              8,
+            ))
+          )
+            throw errors.conflict({
+              modId: id,
+              message: unclearPlace(name, removing ? "remove" : "update"),
+              cause: undefined,
+            });
+          await repo.indexed(["read-tree", present]);
+        }
         try {
           await apply(patch, removing);
+          present = await repo.tree();
           if (operation === "update" && replacement)
             await repo.indexed(
               ["apply", "--cached", "--reverse", "--check", "-"],
