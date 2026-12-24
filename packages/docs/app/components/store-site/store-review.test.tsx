@@ -86,16 +86,6 @@ it.each(reviews)(
       expect(hero).toContain('decoding="async"');
     }
     expect(shown).toContain(review.headline);
-    if (review.clip) {
-      const part = shown.split('id="interface"')[1]?.split("</section>")[0];
-      expect(part).toContain(review.clip.caption);
-      expect(part).toContain(`src="${review.clip.poster}"`);
-      const { markdown } =
-        buildReviewPages(guideScore, siteUrl).find(
-          ({ path }) => path === review.path,
-        ) ?? {};
-      expect(markdown).toContain(review.clip.caption);
-    }
     const intro = html.split('id="interface"')[1]?.split("</p>")[0];
     expect(intro).toContain("<strong");
     expect(intro).not.toContain("**");
@@ -368,6 +358,38 @@ it("shows a study’s clip as a still with its caption and credit", () => {
   for (const page of [decodeHtml(html), studyMarkdown(study)]) {
     expect(page).toContain(clip.caption);
     expect(page).toContain(credit);
+  }
+});
+
+it("shows a review’s own clip under its pictures, with its caption and credit", () => {
+  const siteUrl = "https://www.agent-native.com";
+  const review = reviews.find(({ id }) => id === "lightcraft");
+  assert(review?.clip);
+  const { clip, path } = review;
+  const report = loader({
+    params: { slug: review.id },
+    request: new Request(siteUrl + path),
+  });
+  assert("score" in report);
+  const html = renderToStaticMarkup(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter initialEntries={[path]}>
+        <StoreReview {...report} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  const part = decodeHtml(html)
+    .split('id="interface"')[1]
+    ?.split("</section>")[0];
+  assert.isDefined(part);
+  expect(part).toContain(`src="${clip.poster}"`);
+  expect(part).not.toContain(clip.src);
+  const page = buildReviewPages(guideScore, siteUrl).find(
+    (entry) => entry.path === path,
+  );
+  for (const text of [part, page?.markdown]) {
+    expect(text).toContain(clip.caption);
+    expect(text).toContain("https://www.loc.gov/item/2011634320/");
   }
 });
 
