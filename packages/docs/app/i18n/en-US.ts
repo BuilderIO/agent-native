@@ -250,13 +250,13 @@ const enUS = {
         task: "Find the one loose badge in a row",
         workflow:
           "Select the six badges in the middle row and choose Object → Align → Compare Gaps. An orange band fills the wide space, labeled “Gap 48 px, typical 24 px”, and the status bar places it at gap 4 of 5. Press Esc to clear the band. Your shapes and selection stay as they were.",
-        alt: "Six colored tiles selected in a row in VectorCraft, with an orange band in one wide space labeled Gap 72 px, typical 24 px.",
+        alt: "Six colored tiles selected in a row in VectorCraft, with an orange band in one wide space labeled Gap 48 px, typical 24 px.",
       },
       "vectorcraft-flag-fractional-edges": {
         task: "Catch half-pixel edges before a PNG export",
         workflow:
-          "With nothing selected, choose File → Export → Flag Fractional Edges to check the whole drawing. Here the status bar reads “7 objects have fractional edges at 1x”. Hover it for the list. Labels name each problem, such as “Button: right 0.25 px”. Nothing gets moved. Press Esc to clear the marks.",
-        alt: "Shapes in VectorCraft with dashed orange outlines and labels giving fractional edges, and a list of seven objects above the status bar.",
+          "With nothing selected, choose File → Export → Flag Fractional Edges to check the whole drawing. Here the status bar reads “3 objects have fractional edges at 1x”. Hover it for the list. Labels name each problem, such as “Cafe: left, right 0.5 px”. Nothing gets moved. Press Esc to clear the marks.",
+        alt: "Three rows of colored icon badges in VectorCraft, with dashed orange outlines and fractional edge labels on three of them.",
       },
       "squoosh-presets": {
         task: "Shrink a photo for a web page banner",

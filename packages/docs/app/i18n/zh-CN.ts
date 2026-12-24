@@ -205,13 +205,13 @@ const zhCN = {
         task: "找出一行中间距过宽的徽章",
         workflow:
           "选中中间一行的六个徽章，选择 Object → Align → Compare Gaps。过宽的间距会被橙色色带填满，标签为“Gap 48 px, typical 24 px”，状态栏显示它是 5 个间隙中的第 4 个。按 Esc 键清除色带。图形和选区保持原样。",
-        alt: "VectorCraft 中一行六个选中的彩色色块，一处较宽的间距中有橙色色带，标签为 Gap 72 px, typical 24 px。",
+        alt: "VectorCraft 中一行六个选中的彩色色块，一处较宽的间距中有橙色色带，标签为 Gap 48 px, typical 24 px。",
       },
       "vectorcraft-flag-fractional-edges": {
         task: "导出 PNG 前揪出半像素边缘",
         workflow:
-          "不选中任何对象，选择 File → Export → Flag Fractional Edges 检查整幅图。此时状态栏显示“7 objects have fractional edges at 1x”。将鼠标悬停在上面可查看列表。标签会指明每处问题，例如“Button: right 0.25 px”。图形不会被移动。按 Esc 键清除标记。",
-        alt: "VectorCraft 中的图形带有橙色虚线轮廓和标明小数像素边缘的标签，状态栏上方列出七个对象。",
+          "不选中任何对象，选择 File → Export → Flag Fractional Edges 检查整幅图。此时状态栏显示“3 objects have fractional edges at 1x”。将鼠标悬停在上面可查看列表。标签会指明每处问题，例如“Cafe: left, right 0.5 px”。图形不会被移动。按 Esc 键清除标记。",
+        alt: "VectorCraft 中的三行彩色图标徽章，其中三个带有橙色虚线轮廓和标明小数像素边缘的标签。",
       },
       "squoosh-presets": {
         task: "把照片压缩成网页横幅图",
