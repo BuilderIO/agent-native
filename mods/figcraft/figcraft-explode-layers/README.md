@@ -2,7 +2,7 @@
 
 Select something in a frame and press **Shift+3**. The frame tilts back and its layers spread apart. Hover a layer to see its name. Click to return to the canvas with that layer selected.
 
-Shift+U does the same, for keyboards where Shift+3 already has another job (Hungarian, Bulgarian, Canadian French PC, Thai Pattachote, Polish and Dvorak-Left).
+Shift+U does the same, for Mac keyboard layouts where Shift+3 already has another job (Hungarian, Bulgarian – Standard, Canadian – PC, Thai – Pattachote, Polish – QWERTZ and Dvorak – Left-Handed).
 
 If another layer covers your selection, the picked layer and its children stay on top for a moment. A click or key press ends the reveal. The layer order in your file stays the same, and inspecting layers adds nothing to Undo.
 
@@ -20,15 +20,15 @@ The first build took 20 minutes and 3.7 GB on a standard GitHub Mac with an M-se
 
 ## Controls
 
-| Action                           | Input                                                                |
-| -------------------------------- | -------------------------------------------------------------------- |
-| Open or close                    | Shift+3, View > Explode layers, or search Actions for Explode layers |
-| Orbit                            | Drag or use the arrow keys. Hold Shift for larger keyboard steps     |
-| Change separation                | Scroll, drag Spread, or press `[` or `]`                             |
-| Zoom                             | Pinch or hold Ctrl or Cmd while scrolling                            |
-| Pan                              | Middle-drag, right-drag, or hold Space and drag                      |
-| Reset the camera                 | Press 0, double-click empty canvas, or click Reset                   |
-| Leave with the current selection | Escape or Close                                                      |
+| Action                           | Input                                                                           |
+| -------------------------------- | ------------------------------------------------------------------------------- |
+| Open or close                    | Shift+3 or Shift+U, View > Explode layers, or search Actions for Explode layers |
+| Orbit                            | Drag or use the arrow keys. Hold Shift for larger keyboard steps                |
+| Change separation                | Scroll, drag Spread, or press `[` or `]`                                        |
+| Zoom                             | Pinch or hold Ctrl or Cmd while scrolling                                       |
+| Pan                              | Middle-drag, right-drag, or hold Space and drag                                 |
+| Reset the camera                 | Press 0, double-click empty canvas, or click Reset                              |
+| Leave with the current selection | Escape or Close                                                                 |
 
 Turn on reduced motion in FigCraft to skip the springs and the selection reveal.
 
