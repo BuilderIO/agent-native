@@ -64,8 +64,8 @@ export const amplitude: GuideData = {
       {
         id: "export-data",
         name: "Export chart data",
-        values: ["verified", "verified", "partial"],
-        note: "Amplitude and PostHog export a chart’s numbers as a CSV file. Umami exports the collected analytics data for a website, such as page views and events.",
+        values: ["verified", "verified", "unknown"],
+        note: "Amplitude and PostHog export a chart’s numbers as a CSV file. Umami Cloud exports a site’s raw data. We haven’t confirmed an export of the numbers behind one chart.",
         sources: [
           "https://amplitude.com/docs/analytics/charts/review-chart-data",
           "https://posthog.com/docs/getting-started/data-import-export",

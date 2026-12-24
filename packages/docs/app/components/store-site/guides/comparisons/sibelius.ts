@@ -35,17 +35,21 @@ export const sibelius: GuideData = {
         note: "All three add chord symbols and lyrics that stay with the notes. LilyPond writes them in code, MuseScore Studio and Sibelius attach them to the notes you select.",
         sources: [
           "https://sibaccess.github.io/Part-I-Opening-and-Editing-a-Score/",
+          "https://sibaccess.github.io/Part-III-Writing-for-Keyboard-Guitar-and-Drums/",
           "https://handbook.musescore.org/text/chord-symbols",
+          "https://handbook.musescore.org/text/lyrics",
           "https://github.com/lilypond/lilypond/blob/v2.26.0/Documentation/en/notation/chords.itely",
+          "https://github.com/lilypond/lilypond/blob/v2.26.0/Documentation/en/notation/vocal.itely",
         ],
       },
       {
         id: "playing-marks",
         name: "Dynamics, slurs and articulations",
         values: ["verified", "verified", "verified"],
-        note: "All three add dynamics, slurs and articulations to notes. LilyPond writes them as commands after notes, while MuseScore Studio and Sibelius attach them from palettes or the keypad.",
+        note: "All three add dynamics, slurs and articulations to notes. LilyPond writes them as commands after notes. In Sibelius you can select a note and use text styles, shortcuts or the keypad.",
         sources: [
           "https://sibaccess.github.io/Part-I-Opening-and-Editing-a-Score/",
+          "https://sibaccess.github.io/Part-II-Creating-a-Score-and-Parts/",
           "https://handbook.musescore.org/notation/expressive-markings/dynamics-and-hairpins",
           "https://github.com/lilypond/lilypond/blob/v2.26.0/Documentation/en/notation/expressive.itely",
         ],

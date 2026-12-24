@@ -57,8 +57,8 @@ export const googleChrome: GuideData = {
       {
         id: "profiles",
         name: "Keep people or work apart",
-        values: ["verified", "verified", "unknown"],
-        note: "Chrome and Brave keep separate profiles with their own bookmarks, history and sign-ins.",
+        values: ["verified", "unknown", "unknown"],
+        note: "Chrome keeps bookmarks, history and sign-ins separate. We haven’t confirmed all three in Brave or Zen.",
         sources: [
           "https://taboverview.com/blog/chrome-profiles",
           "https://community.brave.com/t/move-brave-profiles-to-a-new-computer/110393",
@@ -79,11 +79,12 @@ export const googleChrome: GuideData = {
       {
         id: "reading-list",
         name: "Save a page to read later",
-        values: ["verified", "verified", "partial"],
-        note: "Chrome and Brave have a separate reading list for pages saved to read later. Zen saves ordinary bookmarks instead.",
+        values: ["verified", "verified", "unknown"],
+        note: "Chrome and Brave have a separate reading list for pages saved to read later. Zen saves bookmarks. We haven’t confirmed a separate reading list.",
         sources: [
           "https://www.tabrecap.com/guides/save-tabs-in-chrome",
           "https://github.com/brave/brave-core/pull/13769",
+          "https://brave.com/features/",
           "https://docs.zen-browser.app/user-manual/bookmarks",
         ],
       },

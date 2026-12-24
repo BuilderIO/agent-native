@@ -35,7 +35,7 @@ export const powerpoint: GuideData = {
         id: "themes",
         name: "Give a whole deck one look",
         values: ["verified", "verified", "partial"],
-        note: "Microsoft PowerPoint and DeckCraft give a whole deck one look with a theme or master that sets colors, fonts and layouts. In Open Slide, a theme is a recipe its agent follows when writing slides.",
+        note: "Microsoft PowerPoint and DeckCraft give a whole deck one look with a theme or master that sets colors, fonts and layouts. In Open Slide’s terminal version, name a theme and the agent uses its fonts and colors throughout the deck.",
         sources: [
           "https://workforce.libretexts.org/Bookshelves/Information_Technology/Computer_Applications/Workplace_Software_and_Skills_(OpenStax)/06:_Preparing_Presentations/6.02:_Designing_a_Presentation_in_Microsoft_PowerPoint",
           "https://github.com/storytold/deckcraft/blob/v0.20.0/README.md",
@@ -57,8 +57,8 @@ export const powerpoint: GuideData = {
       {
         id: "shapes",
         name: "Draw and line up shapes",
-        values: ["verified", "verified", "partial"],
-        note: "Microsoft PowerPoint and DeckCraft add shapes with text, align them, and change which is in front. Open Slide adds shapes, aligns them and stacks them, but does not show text inside a shape.",
+        values: ["verified", "verified", "unknown"],
+        note: "Microsoft PowerPoint and DeckCraft add shapes with text, align them, and change which is in front. Open Slide aligns and stacks shapes. We haven’t confirmed typing inside one.",
         sources: [
           "https://workforce.libretexts.org/Courses/Coalinga_College/Introduction_to_Computers_in_Agriculture_(C-ID_AG-AB_108_108)/06%3A_Presentation_Management_Applications_in_Agriculture/6.02%3A_Chapter_Learning_Objectives/6.2.09%3A_Inserting_and_Modifying_Shapes",
           "https://github.com/storytold/deckcraft/blob/v0.20.0/docs/parity-checklist.md",
@@ -68,8 +68,8 @@ export const powerpoint: GuideData = {
       {
         id: "tables",
         name: "Add tables",
-        values: ["verified", "verified", "partial"],
-        note: "Microsoft PowerPoint and DeckCraft insert an editable table on a slide. Open Slide writes slides with its agent and editor, with no table you insert and edit yourself.",
+        values: ["verified", "verified", "unknown"],
+        note: "Microsoft PowerPoint and DeckCraft insert an editable table on a slide. We haven’t confirmed an editable table in Open Slide.",
         sources: [
           "https://workforce.libretexts.org/Bookshelves/Information_Technology/Computer_Applications/Workplace_Software_and_Skills_(OpenStax)/06:_Preparing_Presentations/6.04:_Adding_Visuals_and_Features_to_Microsoft_PowerPoint_Slides",
           "https://github.com/storytold/deckcraft/blob/v0.20.0/docs/parity-checklist.md",
