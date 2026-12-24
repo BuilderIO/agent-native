@@ -130,7 +130,7 @@ Assets 是一個 Agent-Native 工作區，用於建立和管理品牌一致的�
 
 ## 從編碼代理中使用它
 
-生成並選取品牌媒體，無需留下 Codex、Claude 程式碼、Claude 或 ChatGPT。
+生成並選取品牌媒體，無需離開 Codex、Claude Code、Claude 或 ChatGPT。
 
 1. **安裝一次。** 這會新增技能說明並一起註冊託管的 MCP 連線器：
 
@@ -151,7 +151,7 @@ Assets 是一個 Agent-Native 工作區，用於建立和管理品牌一致的�
    單指令設定。
 
 2. **索要圖片。** 在代理的聊天中：“從 Acme 產品照片生成三個部落格英雄選項。”代理會開啟包含候選圖片的選取器，您可以重新生成、重新調整（提示、方面、計數）並從中進行選取。
-3. **選取。** 在行內主機（ChatGPT、Claude.ai、Claude 桌面主聊天）中，選取器直接在聊天中呈現 - 點選候選項，選取會自動返回。在 CLI/僅連結主機（Codex、Claude 程式碼、Claude 桌面“程式碼”分頁）上，您會獲得 **“在資產中開啟 →”** 連結；開啟它，在瀏覽器中進行選取，然後將複製的交接摘要貼上回聊天中 - 或者只是說“使用圖片 A”。
+3. **選取。** 在行內主機（ChatGPT、Claude.ai、Claude Desktop 主聊天）中，選取器直接在聊天中呈現 - 點選候選項，選取會自動返回。在 CLI/僅連結主機（Codex、Claude Code、Claude Desktop 的“Code”分頁）上，您會獲得 **“在資產中開啟 →”** 連結；開啟它，在瀏覽器中進行選取，然後將複製的交接摘要貼上回聊天中 - 或者只是說“使用圖片 A”。
 
    ```text
    將此選取貼上回您的聊天中，以便代理可以使用它。
@@ -477,7 +477,7 @@ import { EmbeddedApp } from "@agent-native/embedding";
 返回聊天，以便外部代理可以使用所選媒體 URL 和
 資產中繼資料。
 
-Codex、Claude 程式碼和 Claude 桌面程式碼應被視為連結輸出主機
+Codex、Claude Code 和 Claude Desktop Code 應被視為連結輸出主機
 對於此流程。他們可能不會行內渲染 MCP 應用程式和遠端 CDN markdown
 圖片可能無法在聊天紀錄中可靠顯示。代理應保留
 資產連結作為事實來源；當需要可見的內嵌預覽時
@@ -527,7 +527,7 @@ claude plugin install agent-native-assets@agent-native-apps
 
 Claude 市場轉接器包含 `.claude-plugin/marketplace.json`
 目錄和帶有 `skills/assets/SKILL.md` plus 的 `agent-native-assets` 外掛
-託管的 `.mcp.json`。在互動式 Claude 程式碼中，可以使用相同的流程
+託管的 `.mcp.json`。在互動式 Claude Code 中，可以使用相同的流程
 為 `/plugin marketplace add ./dist/assets-skill/adapters/claude-marketplace`，
 `/plugin install agent-native-assets@agent-native-apps`、`/reload-plugins` 和
 `/mcp` 用於 MCP 驗證。

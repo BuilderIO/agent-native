@@ -5,13 +5,13 @@ description: "Un partage familier et cohérent, intégré au framework. Chaque r
 
 # Partage et confidentialité
 
-Chaque ressource qu'un utilisateur crée dans une application native d'agent (un document, un tableau de bord, une conception, une présentation, un enregistrement d'écran, une transcription de réunion, un formulaire, un lien de réservation) est **privée par défaut pour le créateur**. Les autres personnes ne le voient que lorsque le créateur le partage explicitement ou modifie sa visibilité en `org` ou `public`.
+Chaque ressource qu'un utilisateur crée dans une application Agent-Native (un document, un tableau de bord, une conception, une présentation, un enregistrement d'écran, une transcription de réunion, un formulaire, un lien de réservation) est **privée par défaut pour le créateur**. Les autres personnes ne le voient que lorsque le créateur le partage explicitement ou modifie sa visibilité en `org` ou `public`.
 
 C'est un modèle de partage familier partout : le même bouton de partage, la même boîte de dialogue, le même modèle de visibilité à trois niveaux et les mêmes autorisations par utilisateur et par organisation, dans chaque modèle, sans réinvention par application.
 
 ## Pourquoi un modèle {#why}
 
-La plupart des frameworks d'applications font du partage un projet par fonctionnalité. Le résultat : chaque surface de type document se retrouve avec sa propre boîte de dialogue de partage, son propre schéma d'autorisations, ses propres bogues de contrôle d'accès. Dans l'agent natif, le partage est une **primitive de framework**. Les colonnes de schéma, les assistants de vérification d'accès, le popover de partage et le partage appelable par agent actions sont tous livrés avec le noyau. Un nouveau modèle obtient l'histoire de partage complète en ajoutant deux colonnes et une ligne d'inscription.
+La plupart des frameworks d'applications font du partage un projet par fonctionnalité. Le résultat : chaque surface de type document se retrouve avec sa propre boîte de dialogue de partage, son propre schéma d'autorisations, ses propres bogues de contrôle d'accès. Dans Agent-Native, le partage est une **primitive de framework**. Les colonnes de schéma, les assistants de vérification d'accès, le popover de partage et le partage appelable par agent actions sont tous livrés avec le noyau. Un nouveau modèle obtient l'histoire de partage complète en ajoutant deux colonnes et une ligne d'inscription.
 
 Cela signifie également que l'agent n'a jamais besoin d'apprendre un nouveau modèle de partage par application. Dites à l'agent "Partagez ceci avec Alice en tant qu'éditeur" dans n'importe quel modèle et la même action `share-resource` se déclenche.
 
@@ -110,7 +110,7 @@ Chacun d'entre eux utilise le même assistant de schéma `ownableColumns()`, la 
 Quelques zones sont intentionnellement en dehors du système de partage :
 
 - **Applications de données personnelles** comme le courrier : conçues pour l'utilisateur. Il n'y a pas de concept « partager ma boîte de réception ».
-- **Applications externes de source de vérité** : le contrôle d'accès réside dans le système en amont, et non dans l'application native de l'agent.
+- **Applications externes de source de vérité** : le contrôle d'accès réside dans le système en amont, et non dans l'application Agent-Native.
 - **URL publics anonymes** — les slugs de publication de formulaire et les slugs de lien de réservation qui exposent un URL aux utilisateurs déconnectés constituent un axe distinct. Ils vivent à côté du système de partage, pas au-dessus.
 
 ## Le partage UI {#share-ui}

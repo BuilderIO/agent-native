@@ -479,7 +479,7 @@ export default defineAction({
 
 ## 使用 Dispatch 作为客服人员的中央收件箱 {#dispatch}
 
-如果您正在运行多个代理本机应用（邮件、日历、分析等），建议的模式是在 **[Dispatch](/docs/dispatch)**（另请参阅 [template reference](/docs/template-dispatch)）上设置消息传递，并让它通过 [A2A](/docs/a2a-protocol) 将工作路由到您的域应用。
+如果您正在运行多个 Agent-Native 应用（邮件、日历、分析等），建议的模式是在 **[Dispatch](/docs/dispatch)**（另请参阅 [template reference](/docs/template-dispatch)）上设置消息传递，并让它通过 [A2A](/docs/a2a-protocol) 将工作路由到您的域应用。
 
 为什么这很好：
 
@@ -689,7 +689,7 @@ POST /_agent-native/integrations/telegram/setup
 
 ### 线程和身份 {#threading-and-identity}
 
-每个外部对话都映射到代理本机数据库中的持久线程：
+每个外部对话都映射到 Agent-Native 数据库中的持久线程：
 
 - **Slack 私信** → 每个 Slack 用户一个线程。
 - **Slack 通道 @mention** → 每个通道一个线程。

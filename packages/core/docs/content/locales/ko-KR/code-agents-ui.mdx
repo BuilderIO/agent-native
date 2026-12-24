@@ -1,9 +1,9 @@
 ---
-title: "Agent-Native 코드 UI"
-description: "공유 UI 패키지, 데스크탑 호스트 브리지 및 CLI 실행 스토어를 사용하여 Agent-Native 코드 표면을 구축하고 사용자 정의하세요."
+title: "Agent-Native Code UI"
+description: "공유 UI 패키지, 데스크탑 호스트 브리지 및 CLI 실행 스토어를 사용하여 Agent-Native Code 표면을 구축하고 사용자 정의하세요."
 ---
 
-# Agent-Native 코드 UI
+# Agent-Native Code UI
 
 > **대상:** 코딩 작업 공간을 구축하거나 사용자 정의하는 호스트 작성자
 > 공유 코드 UI 패키지의 표면(CLI, 데스크톱 또는 브라우저 템플릿)
@@ -12,12 +12,12 @@ description: "공유 UI 패키지, 데스크탑 호스트 브리지 및 CLI 실�
 
 | 원하는 것은...                                                           | 사용                                   |
 | ------------------------------------------------------------------------ | -------------------------------------- |
-| Claude-Code/Codex 스타일 **코딩 작업 공간 UI** 렌더링                    | **Agent-Native 코드 UI** (이 페이지)   |
+| Claude-Code/Codex 스타일 **코딩 작업 공간 UI** 렌더링                    | **Agent-Native Code UI** (이 페이지)   |
 | 자체 루프와 도구를 사용하여 Claude Code / Codex / Pi **에이전트**로 실행 | [Harness Agents](/docs/harness-agents) |
 | 에이전트의 **`run-code` 도구**를 실행하는 백엔드 교체                    | [Adapters](/docs/sandbox-adapters)     |
 | 상담원이 통화할 수 있도록 CLI 도구(`gh`, `ffmpeg`)를 래핑합니다.         | [Adapters](/docs/sandbox-adapters)     |
 
-Agent-Native 코드는 코딩 세션, 슬래시 명령, 마이그레이션, 감사, 기록, 실행 제어 및 후속 작업을 위한 로컬 Claude 코드/Codex 스타일 작업 공간인 Agent-Native 코딩 표면입니다. 기본 `npx @agent-native/core@latest` 명령으로 이 작업 공간이 열립니다. `npx @agent-native/core@latest code`는 동일한 경험에 대한 명시적 하위 명령입니다.
+Agent-Native Code는 코딩 세션, 슬래시 명령, 마이그레이션, 감사, 기록, 실행 제어 및 후속 작업을 위한 로컬 Claude Code/Codex 스타일 작업 공간인 Agent-Native 코딩 표면입니다. 기본 `npx @agent-native/core@latest` 명령으로 이 작업 공간이 열립니다. `npx @agent-native/core@latest code`는 동일한 경험에 대한 명시적 하위 명령입니다.
 
 3개의 레이어가 있습니다:
 
@@ -90,7 +90,7 @@ Agent-Native 코드는 코딩 세션, 슬래시 명령, 마이그레이션, 감�
 
 </Diagram>
 
-현재 분할은 의도적으로 수렴됩니다. 표준 에이전트 사이드바와 에이전트 팀은 핵심 `run-manager` 수명 주기에서 실행되는 반면, Agent-Native 코드는 파일 기반 코드 실행 저장소와 공유 백그라운드 실행 컨트롤러 어휘가 지원하는 로컬 장기 실행 세션을 사용합니다.
+현재 분할은 의도적으로 수렴됩니다. 표준 에이전트 사이드바와 에이전트 팀은 핵심 `run-manager` 수명 주기에서 실행되는 반면, Agent-Native Code는 파일 기반 코드 실행 저장소와 공유 백그라운드 실행 컨트롤러 어휘가 지원하는 로컬 장기 실행 세션을 사용합니다.
 
 공유 UI는 호스트 기반입니다. Electron, 브라우저 템플릿 또는 향후 호스팅 셸에서 실행 중인지 알 수 없습니다. 호스트는 `CodeAgentsHost` 구현을 제공합니다.
 
@@ -118,7 +118,7 @@ export function CodeSurface() {
 }
 ```
 
-호스트는 동일한 목록에서 실행 소스를 혼합할 수 있습니다. 로컬 Agent-Native 코드 세션
+호스트는 동일한 목록에서 실행 소스를 혼합할 수 있습니다. 로컬 Agent-Native Code 세션
 에이전트 팀 또는 기타 백그라운드 실행 어댑터 옆에 나타날 수 있습니다
 항목은 `CodeAgentRun`로 정규화됩니다. 호스트가 `sourceLabel`를 제공하면
 `source` 또는 `kind`, 허브는 "지역 코드"와 같은 작은 소스 라벨을 렌더링합니다.
@@ -141,7 +141,7 @@ export function CodeSurface() {
 
 ## Codex CLI 인증 {#codex-cli-auth}
 
-Agent-Native 코드는 OpenAI API 키 대신 로컬 Codex CLI 로그인을 사용할 수 있습니다.
+Agent-Native Code는 OpenAI API 키 대신 로컬 Codex CLI 로그인을 사용할 수 있습니다.
 `PATH`에 Codex CLI를 설치하고 한 번 로그인한 다음 데스크톱 또는 데스크톱을 다시 시작하세요.
 이미 열려 있는 경우 코드 UI:
 
@@ -186,7 +186,7 @@ CLI에서 사용하는 파일 지원 실행 저장소 및 실행기
 
 ## CLI 실행 제어
 
-최상위 CLI는 Claude 코드 또는 Codex처럼 동작합니다.
+최상위 CLI는 Claude Code 또는 Codex처럼 동작합니다.
 
 ```bash
 npx @agent-native/core@latest
@@ -234,7 +234,7 @@ npx @agent-native/core@latest code ui
 | **계획 모드** | `--plan`   | 파일을 작성하거나 변형을 실행하지 않고도 검사하고 계획하고 설명할 수 있습니다.                                 |
 | **자동 모드** | `--auto`   | 파일을 편집하고, 검사를 실행하고, 실제로 파괴적인 파일, git, 게시 또는 데이터 작업에 대해서만 일시 중지하세요. |
 
-자동 모드는 로컬 Agent-Native 코드 세션의 기본값입니다. 계획 모드를 사용하세요:
+자동 모드는 로컬 Agent-Native Code 세션의 기본값입니다. 계획 모드를 사용하세요:
 평가, 아키텍처, 검토 또는 제안을 원하는 모든 작업
 수정.
 
@@ -270,7 +270,7 @@ Agent Teams 실행을 위한 공유된 배경 기록 이벤트.
 
 ## 스토어 실행
 
-로컬 Agent-Native 코드 실행은 다음 위치에 저장됩니다:
+로컬 Agent-Native Code 실행은 다음 위치에 저장됩니다:
 
 ```text
 ~/.agent-native/code-agents
@@ -304,7 +304,7 @@ AGENT_NATIVE_CODE_AGENTS_HOME=./data/code-agents pnpm dev
 
 ## 공유 작곡가
 
-Agent-Native 코드는 동일한 `AgentComposerFrame` + `PromptComposer` /
+Agent-Native Code는 동일한 `AgentComposerFrame` + `PromptComposer` /
 `@agent-native/toolkit/app/chat/composer`에서 내보낸 `TiptapComposer` 스택
 프레임워크 에이전트 사이드바. 별도의 포크를 사용하지 마세요
 텍스트 영역, 코딩 도구 선택기, 업로드 선택기, 음성 버튼, 모델 선택기 또는 Enter-submit
@@ -318,7 +318,7 @@ Brain의 Ask 경로는 이미 지원되는 `AgentChatSurface`를 사용합니다
 
 ## 공유 코딩 도구
 
-사이드바 개발 에이전트와 Agent-Native 코드는 모두 동일한 최소값을 사용합니다
+사이드바 개발 에이전트와 Agent-Native Code는 모두 동일한 최소값을 사용합니다
 코딩 도구 프로필: `bash`, `read`, `edit` 및 `write`. `bash`가 기본값입니다
 파일 나열/검색, 테스트 실행, 프로젝트 CLI 호출 `read`
 줄 번호가 지정된 파일 조각을 표시합니다. `edit`는 정확한 텍스트 대체를 적용합니다. 그리고
@@ -345,7 +345,7 @@ Brain의 Ask 경로는 이미 지원되는 `AgentChatSurface`를 사용합니다
 
 ## 슬래시 명령
 
-Agent-Native 코드는 마이그레이션을 별도의 앱 카테고리가 아닌 기능으로 취급합니다. `/migrate`는 내장된 목표, 프로젝트 명령 또는 동일한 호스트 계약 위에 있는 사용자 정의 지침 팩이 될 수 있습니다.
+Agent-Native Code는 마이그레이션을 별도의 앱 카테고리가 아닌 기능으로 취급합니다. `/migrate`는 내장된 목표, 프로젝트 명령 또는 동일한 호스트 계약 위에 있는 사용자 정의 지침 팩이 될 수 있습니다.
 
 ### `/migrate`를 사용하여 Agent-Native로 마이그레이션 {#migrate}
 
@@ -374,7 +374,7 @@ npx @agent-native/core@latest migrate ./my-next-app --out ../migrated-app   # sh
 .agents/skills/*/SKILL.md
 ```
 
-호스트가 `listCodePacks`를 구현하면 공유 UI는 레일에 프로젝트 명령과 skills를 표시합니다. 명령 행에는 `/<command>`가 삽입되고, 기술 행에는 집중된 "`<skill>` 기술 사용…" 프롬프트가 삽입되어 레일이 실행 가능한 상태로 유지됩니다. 내장된 슬래시 목표 `/migrate` 및 `/audit`는 `status` 및 `resume`와 같은 실행 제어 이름과 마찬가지로 전역 Agent-Native 코드 컨트롤용으로 예약되어 있습니다. 이러한 이름은 슬래시 목표가 아닌 슬래시 없이 호출되는 하위 명령(`npx @agent-native/core@latest code status`, `npx @agent-native/core@latest code resume`)입니다.
+호스트가 `listCodePacks`를 구현하면 공유 UI는 레일에 프로젝트 명령과 skills를 표시합니다. 명령 행에는 `/<command>`가 삽입되고, 기술 행에는 집중된 "`<skill>` 기술 사용…" 프롬프트가 삽입되어 레일이 실행 가능한 상태로 유지됩니다. 내장된 슬래시 목표 `/migrate` 및 `/audit`는 `status` 및 `resume`와 같은 실행 제어 이름과 마찬가지로 전역 Agent-Native Code 컨트롤용으로 예약되어 있습니다. 이러한 이름은 슬래시 목표가 아닌 슬래시 없이 호출되는 하위 명령(`npx @agent-native/core@latest code status`, `npx @agent-native/core@latest code resume`)입니다.
 
 새 코드 호스트에 대해 별도의 슬래시 명령 레지스트리를 생성하지 마십시오. 프로젝트
 명령 및 skills는 `.agents/commands/*.md` 및

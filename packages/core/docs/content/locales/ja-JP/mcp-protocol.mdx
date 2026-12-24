@@ -1,6 +1,6 @@
 ---
 title: "MCP プロトコル"
-description: "エージェント ネイティブ アプリをリモート MCP サーバーとして公開すると、Claude、ChatGPT、Claude コード、カーソル、その他の AI ツールがアプリの actions を直接呼び出すことができます。"
+description: "エージェント ネイティブ アプリをリモート MCP サーバーとして公開すると、Claude、ChatGPT、Claude Code、Cursor、その他の AI ツールがアプリの actions を直接呼び出すことができます。"
 ---
 
 # MCP プロトコル
@@ -14,7 +14,7 @@ description: "エージェント ネイティブ アプリをリモート MCP �
 | Claude/ChatGPT でレンダリングするインライン UI を構築する                    | [MCP Apps](/docs/mcp-apps)               |
 | 下位レベルの MCP サーバー参照 (認証、ツール、カスタム マウント)              | **このページ** — MCP プロトコル          |
 
-すべてのエージェント ネイティブ アプリはリモート MCP (モデル コンテキスト プロトコル) サーバーを自動的に公開するため、Claude、ChatGPT カスタム MCP アプリ、Claude コード、カーソル、Codex、VS コード GitHub Copilot などの外部 AI ツールは、アプリの actions を検出して直接呼び出すことができます。追加のコードが必要です。目的が、これらのホストの 1 つをホストされたアプリに「接続」することである場合、[External Agents](/docs/external-agents) は、推奨される単一のディスパッチ コネクタ、アプリごとの URL、OAuth、MCP アプリ インライン UI、およびディープ リンクをカバーします。このページには、その下にあるものについて説明します。
+すべてのエージェント ネイティブ アプリはリモート MCP (モデル コンテキスト プロトコル) サーバーを自動的に公開するため、Claude、ChatGPT カスタム MCP アプリ、Claude Code、Cursor、Codex、VS Code GitHub Copilot などの外部 AI ツールは、アプリの actions を検出して直接呼び出すことができます。追加のコードが必要です。目的が、これらのホストの 1 つをホストされたアプリに「接続」することである場合、[External Agents](/docs/external-agents) は、推奨される単一のディスパッチ コネクタ、アプリごとの URL、OAuth、MCP アプリ インライン UI、およびディープ リンクをカバーします。このページには、その下にあるものについて説明します。
 
 ## 概要 {#overview}
 
@@ -89,16 +89,16 @@ MCP は、AI ツールを外部機能に接続するための標準プロトコ�
 
 両方のプロトコルは自動マウントされます。ユースケースに合ったものを使用してください:
 
-|                    | MCP                                                                                | A2A                                                  |
-| ------------------ | ---------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| **最適な用途**     | アプリを呼び出す外部ツール                                                         | エージェント間のコミュニケーション                   |
-| **プロトコル**     | MCP ストリーミング可能な HTTP                                                      | JSON-RPC 2.0                                         |
-| **ツールの発見**   | `tools/list`                                                                       | `/.well-known/agent-card.json` のエージェント カード |
-| **エンドポイント** | `/mcp`                                                                             | `/_agent-native/a2a`                                 |
-| **サポート対象**   | Claude、ChatGPT、Claude コード、カーソル、Codex、Cowork、およびその他の MCP ホスト | その他のエージェントネイティブ アプリ                |
-| **実行**           | 直接ツール呼び出し (追加の LLM なし)                                               | 完全なエージェント ループ (LLM 推論)                 |
+|                    | MCP                                                                            | A2A                                                  |
+| ------------------ | ------------------------------------------------------------------------------ | ---------------------------------------------------- |
+| **最適な用途**     | アプリを呼び出す外部ツール                                                     | エージェント間のコミュニケーション                   |
+| **プロトコル**     | MCP ストリーミング可能な HTTP                                                  | JSON-RPC 2.0                                         |
+| **ツールの発見**   | `tools/list`                                                                   | `/.well-known/agent-card.json` のエージェント カード |
+| **エンドポイント** | `/mcp`                                                                         | `/_agent-native/a2a`                                 |
+| **サポート対象**   | Claude、ChatGPT、Claude Code、Cursor、Codex、Cowork、およびその他の MCP ホスト | その他のエージェントネイティブ アプリ                |
+| **実行**           | 直接ツール呼び出し (追加の LLM なし)                                           | 完全なエージェント ループ (LLM 推論)                 |
 
-`ask-agent` MCP ツールを使用して、両方の長所を活用することもできます。Claude コードから呼び出して、アプリのエージェントに複雑なタスクを推論させます。
+`ask-agent` MCP ツールを使用して、両方の長所を活用することもできます。Claude Code から呼び出して、アプリのエージェントに複雑なタスクを推論させます。
 
 ## 手動 MCP クライアント構成 {#manual-config}
 
@@ -122,7 +122,7 @@ claude mcp add --transport http mail https://mail.example.com/mcp
 }
 ```
 
-次に、Claude コードで `/mcp` を実行し、**認証** を選択します。リモート MCP OAuth を実行できないクライアントの場合は、[接続] ページまたは `headers.Authorization` の静的ベアラー トークン エントリを使用します。認証されると、アプリのツールを自然に使用できるようになります。
+次に、Claude Code で `/mcp` を実行し、**認証** を選択します。リモート MCP OAuth を実行できないクライアントの場合は、[接続] ページまたは `headers.Authorization` の静的ベアラー トークン エントリを使用します。認証されると、アプリのツールを自然に使用できるようになります。
 
 ```
 > draft an email to John about the Q3 report
@@ -352,7 +352,7 @@ WWW-Authenticate: Bearer resource_metadata="https://dispatch.agent-native.com/.w
 | `mcp:write` | actions と `ask-agent` を変更します         |
 | `mcp:apps`  | MCP アプリ リソース (`ui://` HTML リソース) |
 
-リフレッシュ トークンはハッシュとしてのみ保存され、ローテーションされません。リフレッシュすると同じトークンが返され、リフレッシュ権限に固定の有効期限はありません。リクエストとリフレッシュのたびに、ユーザーがトークンの組織にまだ所属しているかを再確認するため、削除されたメンバーは次のリクエストで MCP へのアクセスを失います。 `npx @agent-native/core@latest connect` は、デフォルトで、Claude コード クライアントに対してこの URL 専用の OAuth エントリを書き込みます。接続ページ、`npx @agent-native/core@latest connect --token <token>`、ローカル stdio プロキシ、古いクライアント、緊急/デバッグ フロー用の静的ベアラー設定を保持します。
+リフレッシュ トークンはハッシュとしてのみ保存され、ローテーションされません。リフレッシュすると同じトークンが返され、リフレッシュ権限に固定の有効期限はありません。リクエストとリフレッシュのたびに、ユーザーがトークンの組織にまだ所属しているかを再確認するため、削除されたメンバーは次のリクエストで MCP へのアクセスを失います。 `npx @agent-native/core@latest connect` は、デフォルトで、Claude Code クライアントに対してこの URL 専用の OAuth エントリを書き込みます。接続ページ、`npx @agent-native/core@latest connect --token <token>`、ローカル stdio プロキシ、古いクライアント、緊急/デバッグ フロー用の静的ベアラー設定を保持します。
 
 新しい認可コードとリフレッシュトークンは、発行時の所有者バインディングを維持します。所有者に紐付いていない古い認可や所有者の不一致は `invalid_grant` を返します。取り消された、または削除された認可の更新は、更新対象の行がない場合でも `invalid_grant` を返します。更新の書き込みに失敗した場合は、再試行可能な HTTP 503 と `Retry-After: 5` を返します。どちらの失敗でもアクセストークンは発行されません。
 
@@ -385,9 +385,9 @@ export default defineNitroPlugin(async (nitro) => {
 });
 ```
 
-## 例: Claude コードからの分析 {#example}
+## 例: Claude Code からの分析 {#example}
 
-`analytics.example.com` に分析アプリがデプロイされています。 Claude コードから:
+`analytics.example.com` に分析アプリがデプロイされています。 Claude Code から:
 
 ```bash
 claude mcp add --transport http analytics https://analytics.example.com/mcp
@@ -407,7 +407,7 @@ claude mcp add --transport http analytics https://analytics.example.com/mcp
 }
 ```
 
-Claude コードでは次のようになります。
+Claude Code では次のようになります。
 
 ```
 > How many signups did we get last week?

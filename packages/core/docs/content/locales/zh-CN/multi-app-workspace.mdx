@@ -1,6 +1,6 @@
 ---
 title: "多应用工作区"
-description: "在一个单一存储库中托管许多代理本机应用程序，并具有共享身份验证、RBAC、指令、skills、组件和凭据。"
+description: "在一个单一存储库中托管许多 Agent-Native 应用程序，并具有共享身份验证、RBAC、指令、skills、组件和凭据。"
 ---
 
 # 多应用工作区
@@ -15,7 +15,7 @@ description: "在一个单一存储库中托管许多代理本机应用程序，
 
 那时，每个应用程序都有自己的 `AGENTS.md`、自己的身份验证插件、自己的复制粘贴布局组件、自己的硬编码 Slack 令牌、自己关于“组织”是什么的想法。合规规则的变更意味着十个 PR。轮换 API 密钥意味着十次重新部署。品牌刷新意味着十个不同的标题变得不同步。原本让构建它们变得容易的事情现在却让它们变得难以管理。
 
-**多应用程序工作区**模式是代理本机解决此问题的方式。您可以将所有应用程序与私有 `packages/shared` 包一起托管在一个单一存储库中。该框架拥有通用的默认值； `packages/shared` 仅适用于真正针对您的工作区定制的代码、指令、skills、组件或插件覆盖。每个应用程序都缩小到少数几个屏幕和 actions，这使其独一无二。
+**多应用程序工作区**模式是 Agent-Native 解决此问题的方式。您可以将所有应用程序与私有 `packages/shared` 包一起托管在一个单一存储库中。该框架拥有通用的默认值； `packages/shared` 仅适用于真正针对您的工作区定制的代码、指令、skills、组件或插件覆盖。每个应用程序都缩小到少数几个屏幕和 actions，这使其独一无二。
 
 ## 分享什么内容 {#what-gets-shared}
 
@@ -39,7 +39,7 @@ description: "在一个单一存储库中托管许多代理本机应用程序，
 
 ## 开始使用 {#getting-started}
 
-工作区是代理本机项目的默认形状。脚手架一具有：
+工作区是 Agent-Native 项目的默认形状。脚手架一具有：
 
 ```bash
 npx --yes @agent-native/core@latest create my-company-platform
@@ -138,7 +138,7 @@ pnpm dev
 
 ## 您在何处覆盖内容 {#layering}
 
-工作区中的代理本机应用程序按以下顺序从三个位置解析横切行为：
+工作区中的 Agent-Native 应用程序按以下顺序从三个位置解析横切行为：
 
 1. **应用程序本地** — `apps/<name>/` 内的文件（最高优先级）
 2. **工作空间共享** — `packages/shared/`（共享中间层）内的文件
@@ -226,7 +226,7 @@ pnpm dev
 
 ## 身份验证和RBAC {#auth-and-rbac}
 
-每个代理本机应用程序都已附带 [Better Auth](/docs/authentication) 以及框架的内置组织系统。在工作区中，您可以在每个应用程序中免费获得该功能，并由同一数据库支持。有关完整的多租户模型（组织、角色、数据隔离），请参阅 [Multi-Tenancy](/docs/multi-tenancy)。
+每个 Agent-Native 应用程序都已附带 [Better Auth](/docs/authentication) 以及框架的内置组织系统。在工作区中，您可以在每个应用程序中免费获得该功能，并由同一数据库支持。有关完整的多租户模型（组织、角色、数据隔离），请参阅 [Multi-Tenancy](/docs/multi-tenancy)。
 
 对于特定于企业的规则（允许列表域、SSO 强制执行、额外角色检查），请从 `packages/shared/src/server/index.ts` 导出 `authPlugin`。现在，工作区中的每个应用程序都会强制执行这些规则。
 

@@ -1,11 +1,11 @@
 ---
 title: "Clients MCP"
-description: "Connectez votre application native d'agent aux serveurs MCP locaux (claude-in-chrome, système de fichiers, dramaturge, etc.) afin que l'agent dispose de ses outils."
+description: "Connectez votre application Agent-Native aux serveurs MCP locaux (claude-in-chrome, système de fichiers, Playwright, etc.) afin que l'agent dispose de ses outils."
 ---
 
 # Clients MCP
 
-**Cette page : donnez plus d'outils à votre agent.** Pointez une application native d'agent vers les serveurs MCP (locaux ou distants) afin que leurs outils s'affichent dans le chat de l'agent. Il s'agit de la direction _client_, l'image miroir de [MCP Protocol](/docs/mcp-protocol) (qui fait de votre application un _serveur_ MCP).
+**Cette page : donnez plus d'outils à votre agent.** Pointez une application Agent-Native vers les serveurs MCP (locaux ou distants) afin que leurs outils s'affichent dans le chat de l'agent. Il s'agit de la direction _client_, l'image miroir de [MCP Protocol](/docs/mcp-protocol) (qui fait de votre application un _serveur_ MCP).
 
 | Si vous voulez…                                                                               | Lire                                     |
 | --------------------------------------------------------------------------------------------- | ---------------------------------------- |
@@ -14,7 +14,7 @@ description: "Connectez votre application native d'agent aux serveurs MCP locaux
 | Créez des UI en ligne qui s'affichent dans Claude/ChatGPT                                     | [MCP Apps](/docs/mcp-apps)               |
 | Référence du serveur MCP de niveau inférieur (authentification, outils, montage personnalisé) | [MCP Protocol](/docs/mcp-protocol)       |
 
-Avec un seul fichier de configuration, chaque application native d'agent de votre espace de travail a accès aux outils fournis par les serveurs MCP sur votre machine : `claude-in-chrome` pour l'automatisation du navigateur, `@modelcontextprotocol/server-filesystem` pour la lecture de fichiers, `@playwright/mcp` pour les tests du navigateur et tout ce qui parle de MCP.
+Avec un seul fichier de configuration, chaque application Agent-Native de votre espace de travail a accès aux outils fournis par les serveurs MCP sur votre machine : `claude-in-chrome` pour l'automatisation du navigateur, `@modelcontextprotocol/server-filesystem` pour la lecture de fichiers, `@playwright/mcp` pour les tests du navigateur et tout ce qui parle de MCP.
 
 Vous pouvez également utiliser [connect remote (HTTP) MCP servers at runtime](#remote-via-ui) (utilisateurs individuels ou organisations entières) sans modifier de fichier de configuration.
 
@@ -100,7 +100,7 @@ Chaque source se résout en un seul **gestionnaire MCP** d'exécution, et chaque
 
 ## Navigateur intégré et fonctionnalités d'utilisation de l'ordinateur {#built-in-capabilities}
 
-L'agent natif inclut des options de développement local pour les serveurs standard MCP courants.
+Agent-Native inclut des options de développement local pour les serveurs standard MCP courants.
 Ils sont désactivés par défaut et peuvent être activés par utilisateur ou par organisation uniquement
 lorsque l'application s'exécute localement. Ignorer les environnements d'exécution sans serveur de production et hébergés
 ces éléments intégrés même si d'anciennes lignes de paramètres existent, ainsi que les ressources de l'espace de travail
@@ -109,7 +109,7 @@ l'arborescence ne les affiche pas comme ressources `mcp-servers/*.json` par déf
 | Capacité                       | ID du serveur     | Commande                                                                |
 | ------------------------------ | ----------------- | ----------------------------------------------------------------------- |
 | Outils de développement Chrome | `chrome-devtools` | `npx -y chrome-devtools-mcp@latest --autoConnect --no-usage-statistics` |
-| Navigateur de dramaturge       | `playwright`      | `npx -y @playwright/mcp@latest`                                         |
+| Navigateur de Playwright       | `playwright`      | `npx -y @playwright/mcp@latest`                                         |
 | Utilisation de l'ordinateur    | `computer-use`    | `npx -y computer-use-mcp@latest`                                        |
 
 Une seule fonctionnalité de navigateur peut être activée dans une étendue à la fois. L'activation de Chrome DevTools désactive Playwright pour ce même utilisateur ou cette même organisation, et l'activation de Playwright désactive Chrome DevTools.
@@ -237,9 +237,9 @@ normalement.
 
 ## Détection automatique : `claude-in-chrome` {#autodetect}
 
-Si vous n'avez **pas** de `mcp.config.json` et que le binaire `claude-in-chrome-mcp` se trouve sur `PATH` (ou dans l'emplacement d'installation bien connu `~/.claude-in-chrome/bin/claude-in-chrome-mcp`), l'agent natif l'enregistre automatiquement en tant que serveur MCP par défaut. Configurez `AGENT_NATIVE_DISABLE_MCP_AUTODETECT=1` pour vous désinscrire.
+Si vous n'avez **pas** de `mcp.config.json` et que le binaire `claude-in-chrome-mcp` se trouve sur `PATH` (ou dans l'emplacement d'installation bien connu `~/.claude-in-chrome/bin/claude-in-chrome-mcp`), Agent-Native l'enregistre automatiquement en tant que serveur MCP par défaut. Configurez `AGENT_NATIVE_DISABLE_MCP_AUTODETECT=1` pour vous désinscrire.
 
-Cela signifie que les utilisateurs qui ont installé l'extension claude-in-chrome obtiennent le contrôle du navigateur sur chaque application native d'agent qu'ils ouvrent sans aucune modification de configuration.
+Cela signifie que les utilisateurs qui ont installé l'extension claude-in-chrome obtiennent le contrôle du navigateur sur chaque application Agent-Native qu'ils ouvrent sans aucune modification de configuration.
 
 ## Serveurs MCP distants via les paramètres UI {#remote-via-ui}
 
@@ -300,7 +300,7 @@ Les serveurs Stdio ne fonctionnent toujours pas en dehors des environnements d'e
 
 ## Serveurs MCP partagés via un hub {#hub}
 
-Si votre espace de travail exécute plusieurs applications natives d'agent (par exemple, dispatch + mail + clips), vous pouvez configurer **une** application comme hub et demander aux autres d'extraire automatiquement ses serveurs MCP de portée organisationnelle. Pas de copier-coller par application des URL et des jetons au porteur. Voir [Multi-App Workspace](/docs/multi-app-workspace) pour l'approche canonique utilisant les ressources MCP de l'espace de travail Dispatch.
+Si votre espace de travail exécute plusieurs applications Agent-Native (par exemple, dispatch + mail + clips), vous pouvez configurer **une** application comme hub et demander aux autres d'extraire automatiquement ses serveurs MCP de portée organisationnelle. Pas de copier-coller par application des URL et des jetons au porteur. Voir [Multi-App Workspace](/docs/multi-app-workspace) pour l'approche canonique utilisant les ressources MCP de l'espace de travail Dispatch.
 
 Dispatch est le hub conventionnel : il assure déjà la coordination entre les applications.
 
@@ -481,7 +481,7 @@ Les pannes individuelles du serveur MCP ne mettent jamais l'agent hors service 
 - Le MCP SDK est absent du `node_modules` → toutes les fonctionnalités du MCP sont ignorées avec un avertissement ; Le chat d'agent continue de fonctionner sans aucun outil MCP.
 - S'exécuter dans un environnement d'exécution Edge → Le client MCP ne fonctionne pas.
 
-L'agent natif démarrera toujours ; une configuration MCP cassée signifie simplement moins d'outils.
+Agent-Native démarrera toujours ; une configuration MCP cassée signifie simplement moins d'outils.
 
 ## Sécurité {#security}
 

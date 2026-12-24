@@ -5,11 +5,11 @@ description: "Claude: personalización a nivel de código por usuario (skills, m
 
 # Recursos del Agente
 
-Cada aplicación nativa del agente viene con **recursos del agente**: la capa de personalización que hace suyo al agente. Contiene instrucciones de equipo (`AGENTS.md`), aprendizajes compartidos (`LEARNINGS.md`), memoria estructurada personal (`memory/MEMORY.md`), skills que el agente utiliza según demanda, subagentes personalizados, trabajos programados y servidores MCP conectados: todo lo que esperarías de una configuración de código Claude/Codex.
+Cada aplicación Agent-Native viene con **recursos del agente**: la capa de personalización que hace suyo al agente. Contiene instrucciones de equipo (`AGENTS.md`), aprendizajes compartidos (`LEARNINGS.md`), memoria estructurada personal (`memory/MEMORY.md`), skills que el agente utiliza según demanda, subagentes personalizados, trabajos programados y servidores MCP conectados: todo lo que esperarías de una configuración de Claude Code/Codex.
 
 El giro: **son filas PostgreSQL/PGlite, no archivos del sistema de archivos.** Cada usuario obtiene su propio conjunto de recursos del agente almacenado en la base de datos. No hay una caja de desarrollo que activar, ni un contenedor por usuario, ni archivos que montar. Un SaaS multiinquilino puede brindar a cada usuario un agente totalmente personalizable de forma esencialmente gratuita, porque todo son filas (memoria personal, servidores MCP personales, skills personal, subagentes personales) y el código base compartido los aloja todos a la vez.
 
-<Diagram id="doc-block-1v2thml" title="Una configuración de Claude-Code, pero almacenada como recursos del agente en PostgreSQL/PGlite" summary={"La misma capa de personalización (instrucciones, habilidades, memoria, agentes, trabajos, MCP) excepto que cada archivo es una fila en una base de datos compartida de múltiples inquilinos."}>
+<Diagram id="doc-block-1v2thml" title="Una configuración de Claude Code, pero almacenada como recursos del agente en PostgreSQL/PGlite" summary={"La misma capa de personalización (instrucciones, habilidades, memoria, agentes, trabajos, MCP) excepto que cada archivo es una fila en una base de datos compartida de múltiples inquilinos."}>
 
 ```html
 <div class="ws-map">
@@ -26,7 +26,7 @@ El giro: **son filas PostgreSQL/PGlite, no archivos del sistema de archivos.** C
   </div>
   <div class="diagram-arrow diagram-muted" aria-hidden="true">&rarr;</div>
   <div class="diagram-card an">
-    <span class="diagram-pill accent">Recursos nativos del agente</span
+    <span class="diagram-pill accent">Recursos Agent-Native</span
     ><small class="diagram-muted"
       >rows in one base de datos PostgreSQL/PGlite</small
     >
@@ -73,7 +73,7 @@ El giro: **son filas PostgreSQL/PGlite, no archivos del sistema de archivos.** C
 
 </Diagram>
 
-| Código Claude / Codex                           | Recursos nativos del agente                                         |
+| Claude Code / Codex                             | Recursos Agent-Native                                               |
 | ----------------------------------------------- | ------------------------------------------------------------------- |
 | Archivos en su disco local                      | Filas en una base de datos PostgreSQL/PGlite compartida             |
 | Una base de código por desarrollador            | Una base de código, muchos usuarios                                 |

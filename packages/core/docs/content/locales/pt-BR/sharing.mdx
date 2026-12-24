@@ -5,13 +5,13 @@ description: "Compartilhamento familiar e consistente, integrado ao framework. C
 
 # Compartilhamento e privacidade
 
-Cada recurso que um usuário cria em um aplicativo nativo do agente — um documento, um painel, um design, uma apresentação, uma gravação de tela, uma transcrição de reunião, um formulário, um link de reserva — é **privado para o criador por padrão**. Outras pessoas só o veem quando o criador o compartilha explicitamente ou altera sua visibilidade para `org` ou `public`.
+Cada recurso que um usuário cria em um aplicativo Agent-Native — um documento, um painel, um design, uma apresentação, uma gravação de tela, uma transcrição de reunião, um formulário, um link de reserva — é **privado para o criador por padrão**. Outras pessoas só o veem quando o criador o compartilha explicitamente ou altera sua visibilidade para `org` ou `public`.
 
 É um único modelo de compartilhamento familiar em todos os lugares: o mesmo botão, a mesma caixa de diálogo, o mesmo modelo de visibilidade em três níveis e as mesmas concessões por usuário e organização, em todos os modelos e sem reinvenção por aplicativo.
 
 ## Por que um modelo {#why}
 
-A maioria das estruturas de aplicativos torna o compartilhamento um projeto por recurso. O resultado: cada superfície semelhante a um documento termina com sua própria caixa de diálogo de compartilhamento, seu próprio esquema de permissões, seus próprios bugs de verificação de acesso. No agente nativo, o compartilhamento é uma **estrutura primitiva**. As colunas de esquema, os auxiliares de verificação de acesso, o popover de compartilhamento e o compartilhamento que pode ser chamado pelo agente actions são fornecidos com o núcleo. Um novo modelo obtém a história completa de compartilhamento adicionando duas colunas e uma linha de registro.
+A maioria das estruturas de aplicativos torna o compartilhamento um projeto por recurso. O resultado: cada superfície semelhante a um documento termina com sua própria caixa de diálogo de compartilhamento, seu próprio esquema de permissões, seus próprios bugs de verificação de acesso. No Agent-Native, o compartilhamento é uma **estrutura primitiva**. As colunas de esquema, os auxiliares de verificação de acesso, o popover de compartilhamento e o compartilhamento que pode ser chamado pelo agente actions são fornecidos com o núcleo. Um novo modelo obtém a história completa de compartilhamento adicionando duas colunas e uma linha de registro.
 
 Isso também significa que o agente nunca precisará aprender um novo modelo de compartilhamento por aplicativo. Diga ao agente "compartilhe isso com Alice como editora" em qualquer modelo e a mesma ação `share-resource` será acionada.
 
@@ -110,7 +110,7 @@ Cada um deles usa o mesmo auxiliar de esquema `ownableColumns()`, a mesma ação
 Algumas áreas estão intencionalmente fora do sistema de compartilhamento:
 
 - **Aplicativos de dados pessoais** como o Mail — com escopo definido pelo usuário por design. Não existe o conceito de "compartilhar minha caixa de entrada".
-- **Aplicativos externos de fonte de verdade** — o controle de acesso reside no sistema upstream, não no aplicativo nativo do agente.
+- **Aplicativos externos de fonte de verdade** — o controle de acesso reside no sistema upstream, não no aplicativo Agent-Native.
 - **URLs públicos anônimos** — slugs de publicação de formulário e slugs de link de reserva que expõem um URL a usuários desconectados são um eixo separado. Eles vivem ao lado do sistema de compartilhamento, e não em cima dele.
 
 ## O compartilhamento UI {#share-ui}

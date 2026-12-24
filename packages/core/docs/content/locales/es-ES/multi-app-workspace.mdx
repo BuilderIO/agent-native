@@ -1,6 +1,6 @@
 ---
 title: "Espacios de trabajo multiaplicación"
-description: "Aloje muchas aplicaciones nativas del agente en un monorepo con autenticación compartida, RBAC, instrucciones, skills, componentes y credenciales."
+description: "Aloje muchas aplicaciones Agent-Native en un monorepo con autenticación compartida, RBAC, instrucciones, skills, componentes y credenciales."
 ---
 
 # Espacios de trabajo multiaplicación
@@ -15,7 +15,7 @@ Cuando codificar una herramienta interna requiere una tarde, no te detienes en u
 
 En ese momento, cada aplicación tiene su propio `AGENTS.md`, su propio complemento de autenticación, su propio componente de diseño copiado y pegado, su propio token Slack codificado y su propia idea de lo que es una "organización". Un cambio de regla de cumplimiento significa diez RP. Girar una clave API significa diez redespliegues. Una actualización de marca significa que diez encabezados diferentes no están sincronizados. Lo que facilitó su creación ahora dificulta su gestión.
 
-El patrón **espacio de trabajo de aplicaciones múltiples** es la forma en que el agente nativo resuelve esto. Alojas todas tus aplicaciones en un monorepo junto con un paquete `packages/shared` privado. El marco posee los valores predeterminados comunes; `packages/shared` es solo para el código, las instrucciones, skills, los componentes o las anulaciones de complementos que sean genuinamente personalizados para su espacio de trabajo. Cada aplicación se reduce a un puñado de pantallas y actions que la hacen única.
+El patrón **espacio de trabajo de aplicaciones múltiples** es la forma en que Agent-Native resuelve esto. Alojas todas tus aplicaciones en un monorepo junto con un paquete `packages/shared` privado. El marco posee los valores predeterminados comunes; `packages/shared` es solo para el código, las instrucciones, skills, los componentes o las anulaciones de complementos que sean genuinamente personalizados para su espacio de trabajo. Cada aplicación se reduce a un puñado de pantallas y actions que la hacen única.
 
 ## Qué se comparte {#what-gets-shared}
 
@@ -39,7 +39,7 @@ Ese mismo límite se aplica cuando su aplicación quiere utilizar otra aplicaci�
 
 ## Empezando {#getting-started}
 
-El espacio de trabajo es la forma predeterminada de un proyecto nativo del agente. Andamio uno con:
+El espacio de trabajo es la forma predeterminada de un proyecto Agent-Native. Andamio uno con:
 
 ```bash
 npx --yes @agent-native/core@latest create my-company-platform
@@ -138,7 +138,7 @@ Eso es todo. La nueva aplicación tiene las mismas instrucciones de inicio de se
 
 ## Qué anulas y dónde {#layering}
 
-Las aplicaciones nativas del agente dentro de un espacio de trabajo resuelven el comportamiento transversal desde tres lugares, en este orden:
+Las aplicaciones Agent-Native dentro de un espacio de trabajo resuelven el comportamiento transversal desde tres lugares, en este orden:
 
 1. **Aplicación local**: archivos dentro de `apps/<name>/` (prioridad más alta)
 2. **Espacio de trabajo compartido**: archivos dentro de `packages/shared/` (la capa intermedia compartida)
@@ -226,7 +226,7 @@ Los recursos de envío tienen el alcance **Todas las aplicaciones** (cada aplica
 
 ## Autenticación y RBAC {#auth-and-rbac}
 
-Cada aplicación nativa del agente ya viene con [Better Auth](/docs/authentication) más el sistema de organización integrado del marco. En un espacio de trabajo, lo obtienes de forma gratuita en cada aplicación, respaldada por la misma base de datos. Para conocer el modelo multiinquilino completo (organizaciones, roles, aislamiento de datos), consulte [Multi-Tenancy](/docs/multi-tenancy).
+Cada aplicación Agent-Native ya viene con [Better Auth](/docs/authentication) más el sistema de organización integrado del marco. En un espacio de trabajo, lo obtienes de forma gratuita en cada aplicación, respaldada por la misma base de datos. Para conocer el modelo multiinquilino completo (organizaciones, roles, aislamiento de datos), consulte [Multi-Tenancy](/docs/multi-tenancy).
 
 Para reglas específicas de la empresa (dominios de lista permitida, aplicación de SSO, comprobaciones de funciones adicionales), exporte un `authPlugin` desde `packages/shared/src/server/index.ts`. Ahora todas las aplicaciones del espacio de trabajo aplican esas reglas.
 

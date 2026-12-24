@@ -1,11 +1,11 @@
 ---
 title: "Routage"
-description: "Routage basé sur des fichiers pour les applications natives d'agent avec React Router v8 : pages, paramètres dynamiques, et navigation."
+description: "Routage basé sur des fichiers pour les applications Agent-Native avec React Router v8 : pages, paramètres dynamiques, et navigation."
 ---
 
 # Routage
 
-Les applications natives d'agent utilisent **React Router v8** avec un routage basé sur des fichiers via `flatRoutes()` de `@react-router/fs-routes`. Chaque fichier dans `app/routes/` devient une URL. Les modèles utilisent la convention de notation par points. Les points séparent les segments d'URL à l'intérieur d'un seul nom de fichier.
+Les applications Agent-Native utilisent **React Router v8** avec un routage basé sur des fichiers via `flatRoutes()` de `@react-router/fs-routes`. Chaque fichier dans `app/routes/` devient une URL. Les modèles utilisent la convention de notation par points. Les points séparent les segments d'URL à l'intérieur d'un seul nom de fichier.
 
 Cette page couvre les routes client, les pages rendues dans le navigateur à partir de `app/routes/`. Les routes serveur sont un système distinct : les fichiers de routes Nitro sous `server/routes/`, plus les points de terminaison propres au framework `/_agent-native/*`. Ceux-ci vivent sur la page [Routes](/docs/server-routes). Les deux ne partagent ni répertoire, ni convention de nommage, ni routeur, donc un fichier de `server/routes/` ne devient jamais une page ici et un fichier de `app/routes/` ne devient jamais un point de terminaison serveur.
 

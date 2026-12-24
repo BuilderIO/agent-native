@@ -1,11 +1,11 @@
 ---
 title: "بروتوكول MCP"
-description: "اكشف عن تطبيق الوكيل الأصلي كخادم MCP عن بعد حتى تتمكن Claude وChatGPT وClaude Code وCursor وأدوات الذكاء الاصطناعي الأخرى من الاتصال بـ actions لتطبيقك مباشرة."
+description: "اكشف عن تطبيق Agent-Native كخادم MCP عن بعد حتى تتمكن Claude وChatGPT وClaude Code وCursor وأدوات الذكاء الاصطناعي الأخرى من الاتصال بـ actions لتطبيقك مباشرة."
 ---
 
 # بروتوكول MCP
 
-**هذه الصفحة: مرجع خادم MCP ذي المستوى الأدنى.** كيف يكشف كل تطبيق أصلي للوكيل عن actions الخاص به عبر MCP - نقطة النهاية المثبتة تلقائيًا، وأوضاع المصادقة، وسطح `tools/call` / `ask-agent`، والتثبيت المخصص. يمكنك الوصول إليه عندما تحتاج إلى الأجزاء الداخلية للخادم؛ لتوصيل المضيف، ابدأ بـ [External Agents](/docs/external-agents).
+**هذه الصفحة: مرجع خادم MCP ذي المستوى الأدنى.** كيف يكشف كل تطبيق Agent-Native عن actions الخاص به عبر MCP - نقطة النهاية المثبتة تلقائيًا، وأوضاع المصادقة، وسطح `tools/call` / `ask-agent`، والتثبيت المخصص. يمكنك الوصول إليه عندما تحتاج إلى الأجزاء الداخلية للخادم؛ لتوصيل المضيف، ابدأ بـ [External Agents](/docs/external-agents).
 
 | إذا كنت تريد...                                                     | اقرأ                                     |
 | ------------------------------------------------------------------- | ---------------------------------------- |
@@ -14,11 +14,11 @@ description: "اكشف عن تطبيق الوكيل الأصلي كخادم MCP 
 | إنشاء UI المضمنة التي يتم عرضها في Claude/ChatGPT                   | [MCP Apps](/docs/mcp-apps)               |
 | مرجع خادم MCP ذو المستوى الأدنى (المصادقة، الأدوات، التثبيت المخصص) | **هذه الصفحة** — بروتوكول MCP            |
 
-يكشف كل تطبيق أصلي للوكيل تلقائيًا عن خادم MCP (بروتوكول سياق النموذج) عن بعد، لذلك يمكن لأدوات الذكاء الاصطناعي الخارجية مثل Claude وتطبيقات ChatGPT المخصصة MCP ورمز Claude وCursor وCodex وVS Code GitHub Copilot اكتشاف actions الخاص بتطبيقك واستدعاءه مباشرةً — بدون تعليمات برمجية إضافية مطلوب. إذا كان هدفك هو _ربط_ أحد هؤلاء المضيفين بتطبيق مستضاف، فإن [External Agents](/docs/external-agents) يغطي موصل Dispatch الفردي الموصى به، وتطبيقات URL، وOAuth، وMCP المضمنة، وUI، والروابط العميقة. توثق هذه الصفحة ما يكمن تحت ذلك.
+يكشف كل تطبيق Agent-Native تلقائيًا عن خادم MCP (بروتوكول سياق النموذج) عن بعد، لذلك يمكن لأدوات الذكاء الاصطناعي الخارجية مثل Claude وتطبيقات ChatGPT المخصصة MCP وClaude Code وCursor وCodex وVS Code GitHub Copilot اكتشاف actions الخاص بتطبيقك واستدعاءه مباشرةً — بدون تعليمات برمجية إضافية مطلوب. إذا كان هدفك هو _ربط_ أحد هؤلاء المضيفين بتطبيق مستضاف، فإن [External Agents](/docs/external-agents) يغطي موصل Dispatch الفردي الموصى به، وتطبيقات URL، وOAuth، وMCP المضمنة، وUI، والروابط العميقة. توثق هذه الصفحة ما يكمن تحت ذلك.
 
 ## نظرة عامة {#overview}
 
-MCP هو البروتوكول القياسي لتوصيل أدوات الذكاء الاصطناعي بالإمكانات الخارجية. عندما تقوم بنشر تطبيق وكيل أصلي، فإنه يقوم تلقائيًا بتثبيت نقطة نهاية MCP إلى جانب نقطة نهاية A2A الحالية. يمكن لأي عميل متوافق مع MCP الاتصال بأدوات تطبيقك واستخدامها.
+MCP هو البروتوكول القياسي لتوصيل أدوات الذكاء الاصطناعي بالإمكانات الخارجية. عندما تقوم بنشر تطبيق Agent-Native، فإنه يقوم تلقائيًا بتثبيت نقطة نهاية MCP إلى جانب نقطة نهاية A2A الحالية. يمكن لأي عميل متوافق مع MCP الاتصال بأدوات تطبيقك واستخدامها.
 
 المفاهيم الأساسية:
 
@@ -122,7 +122,7 @@ claude mcp add --transport http mail https://mail.example.com/mcp
 }
 ```
 
-ثم قم بتشغيل `/mcp` في رمز Claude واختر **Authenticate**. بالنسبة للعملاء الذين لا يمكنهم تنفيذ MCP OAuth عن بعد، استخدم صفحة الاتصال أو إدخال الرمز المميز لحامل ثابت مع `headers.Authorization`. بمجرد المصادقة، يمكنك استخدام أدوات تطبيقك بشكل طبيعي:
+ثم قم بتشغيل `/mcp` في Claude Code واختر **Authenticate**. بالنسبة للعملاء الذين لا يمكنهم تنفيذ MCP OAuth عن بعد، استخدم صفحة الاتصال أو إدخال الرمز المميز لحامل ثابت مع `headers.Authorization`. بمجرد المصادقة، يمكنك استخدام أدوات تطبيقك بشكل طبيعي:
 
 ```
 > draft an email to John about the Q3 report
@@ -140,7 +140,7 @@ POST https://your-app.example.com/mcp
 
 يدعم الخادم مصافحة MCP القياسية: `initialize` → `initialized` → `tools/list` → `tools/call`.
 
-<Endpoint id="doc-block-17mmuo8" title={"MCP نقطة النهاية"} summary={"نقطة نهاية Streamable HTTP المثبتة تلقائيًا والتي يكشفها كل تطبيق أصلي للوكيل."} method="POST" path="/mcp" summary={"MCP نقطة النهاية HTTP القابلة للبث"} auth="Standard remote MCP OAuth (Bearer access token), connect-minted JWT, or static ACCESS_TOKEN/ACCESS_TOKENS" params={[
+<Endpoint id="doc-block-17mmuo8" title={"MCP نقطة النهاية"} summary={"نقطة نهاية Streamable HTTP المثبتة تلقائيًا والتي يكشفها كل تطبيق Agent-Native."} method="POST" path="/mcp" summary={"MCP نقطة النهاية HTTP القابلة للبث"} auth="Standard remote MCP OAuth (Bearer access token), connect-minted JWT, or static ACCESS_TOKEN/ACCESS_TOKENS" params={[
   {
     "name": "Authorization",
     "in": "header",
@@ -382,9 +382,9 @@ export default defineNitroPlugin(async (nitro) => {
 });
 ```
 
-## مثال: التحليلات من كود Claude {#example}
+## مثال: التحليلات من Claude Code {#example}
 
-لديك تطبيق تحليلات منشور على `analytics.example.com`. من كود Claude:
+لديك تطبيق تحليلات منشور على `analytics.example.com`. من Claude Code:
 
 ```bash
 claude mcp add --transport http analytics https://analytics.example.com/mcp
@@ -404,7 +404,7 @@ claude mcp add --transport http analytics https://analytics.example.com/mcp
 }
 ```
 
-الآن في كود Claude:
+الآن في Claude Code:
 
 ```
 > How many signups did we get last week?

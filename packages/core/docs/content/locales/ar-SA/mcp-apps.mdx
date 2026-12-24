@@ -14,7 +14,7 @@ description: "قم بتأليف تطبيقات MCP التفاعلية UI وتض�
 | إنشاء UI المضمنة التي يتم عرضها في Claude/ChatGPT                   | **هذه الصفحة** — تطبيقات MCP             |
 | مرجع خادم MCP ذو المستوى الأدنى (المصادقة، الأدوات، التثبيت المخصص) | [MCP Protocol](/docs/mcp-protocol)       |
 
-تطبيقات MCP هي امتداد `io.modelcontextprotocol/ui` الرسمي الذي يتيح للمضيفين المتوافقين - Claude وClaude Desktop وChatGPT وVS Code GitHub Copilot وGoose وPostman وMCPJam وCursor - عرض UI التفاعلية في الدردشة. في التطبيقات الأصلية للوكيل، يكون كل تطبيق MCP **مسار React حقيقي**، وليس عنصر واجهة مستخدم عادي منفصل لـ HTML.
+تطبيقات MCP هي امتداد `io.modelcontextprotocol/ui` الرسمي الذي يتيح للمضيفين المتوافقين - Claude وClaude Desktop وChatGPT وVS Code GitHub Copilot وGoose وPostman وMCPJam وCursor - عرض UI التفاعلية في الدردشة. في التطبيقات Agent-Native، يكون كل تطبيق MCP **مسار React حقيقي**، وليس عنصر واجهة مستخدم عادي منفصل لـ HTML.
 
 داخل الدردشة الخاصة بتطبيق Agent-Native، تفضل [native chat renderers](/docs/native-chat-ui) لعناصر واجهة المستخدم الخاصة بالطرف الأول مثل الجداول والمخططات والنتائج المكتوبة وتكاليف الموافقة. استخدم تطبيقات MCP للمضيف الخارجي/المضيف المضمن UI في Claude، وChatGPT، وCopilot، وCursor، والمضيفين المتوافقين الآخرين، مع الإجراء `link` باعتباره الإجراء الاحتياطي العالمي للارتباط العميق.
 
@@ -228,7 +228,7 @@ export default function PageView() {
 
 تضمينات تطبيق MCP عبارة عن تضمينات للمسار، وليست منتجات صغيرة منفصلة. يبدأ `embedApp()` من هدف `link` للإجراء، وينشئ جلسة تضمين قصيرة الأجل، ويطلق مسار التطبيق الموقع. يمكن لمضيفي MCP Apps القياسيين التنقل في إطار تطبيق MCP نفسه عندما يتمكن المضيف من ترطيب المسار مباشرة.
 
-<Diagram id="doc-block-1cj04tu" title={"مساران للجسر المضيف، وطريق واحد موقّع"} summary={"يقوم كلود بزرع المسار المائي ويستخدم ui/_bridge المباشر؛ يحصل ChatGPT على إطار iframe يتم التحكم فيه عبر window.openai ويقوم بترحيل إجراءات المضيف عبر postMessage. كلاهما يشيران إلى نفس مسار التطبيق الموقع."}>
+<Diagram id="doc-block-1cj04tu" title={"مساران للجسر المضيف، وطريق واحد موقّع"} summary={"يقوم Claude بزرع المسار المائي ويستخدم ui/_bridge المباشر؛ يحصل ChatGPT على إطار iframe يتم التحكم فيه عبر window.openai ويقوم بترحيل إجراءات المضيف عبر postMessage. كلاهما يشيران إلى نفس مسار التطبيق الموقع."}>
 
 ```html
 <div class="diagram-bridge">
@@ -329,7 +329,7 @@ export default function PageView() {
 
 تشمل المضيفات التي تعرض MCP Apps داخل المحادثة دردشة Claude على الويب وسطح المكتب والهاتف، بالإضافة إلى علامة تبويب [Code](https://github.com/anthropics/claude-code/issues/103809) في Claude Desktop؛ ChatGPT; VS Code GitHub Copilot (1.109+); Microsoft 365 Copilot; Cursor (2.6+); Goose; Postman; MCPJam; Codex Desktop (26.616+); T3 Code (Codex). يختلف الدعم حسب الخطة وقناة الإصدار وإصدار العميل؛ راجع [MCP extension support matrix](https://modelcontextprotocol.io/extensions/client-matrix). تتوفر تطبيقات ChatGPT المخصصة MCP من خلال وضع المطور لمساحات عمل Business وEnterprise/Edu على الويب ChatGPT؛ راجع ملاحظات OpenAI على [developer mode and MCP apps](https://help.openai.com/en/articles/12584461-developer-mode-and-full-mcp-apps-in-chatgpt-beta).
 
-استخدم الرابط العميق البديل في طرفية Claude Code وCowork وCode على claude.ai وفي Codex CLI. [لا يعلن Cowork عن دعم MCP Apps حتى الآن، وقد يؤدي استخدامه على الموصل نفسه إلى اختفاء التطبيقات المضمنة في Chat حتى تعيد توصيل الموصل.](https://github.com/anthropics/claude-code/issues/103924) يظل الرابط العميق هو الحل الاحتياطي الموثوق به عندما يختار المضيف عدم عرض إطار iframe. من الناحية العملية، يجب تأليف كل تطبيق أصلي للوكيل باستخدام كليهما: تطبيقات MCP للمراجعة/التحرير المضمن في الأجهزة المضيفة القادرة، و`link` للعودة الشاملة إلى التطبيق الكامل.
+استخدم الرابط العميق البديل في طرفية Claude Code وCowork وCode على claude.ai وفي Codex CLI. [لا يعلن Cowork عن دعم MCP Apps حتى الآن، وقد يؤدي استخدامه على الموصل نفسه إلى اختفاء التطبيقات المضمنة في Chat حتى تعيد توصيل الموصل.](https://github.com/anthropics/claude-code/issues/103924) يظل الرابط العميق هو الحل الاحتياطي الموثوق به عندما يختار المضيف عدم عرض إطار iframe. من الناحية العملية، يجب تأليف كل تطبيق Agent-Native باستخدام كليهما: تطبيقات MCP للمراجعة/التحرير المضمن في الأجهزة المضيفة القادرة، و`link` للعودة الشاملة إلى التطبيق الكامل.
 
 يمكن لـ Claude وChatGPT تخزين البيانات التعريفية للأداة والموارد لموصل مخصص موجود. بعد تغيير البيانات التعريفية لتطبيق MCP، تحقق من خلال استدعاء أداة جديدة؛ إذا كان المضيف لا يزال يستخدم الواصف القديم، فأعد توصيل موصل Claude أو أعد فحص/مراجعة موصل ChatGPT حتى يتم تحديث الكتالوج. إذا سجل Claude تحذيرًا بشأن `_meta.ui.csp` أو `_meta.ui.permissions` الموجود في واصف الأداة بعد النشر، فإن هذا الموصل يستخدم بيانات تعريف قديمة: احذف/أعد توصيل موصل Claude وابدأ محادثة جديدة.
 

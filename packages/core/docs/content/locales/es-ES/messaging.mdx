@@ -493,7 +493,7 @@ El correo electrónico es la integración más poderosa: su agente obtiene su pr
 
 ## Utilice Dispatch como la bandeja de entrada central de su agente {#dispatch}
 
-Si está ejecutando varias aplicaciones nativas del agente (correo, calendario, análisis, etc.), el patrón recomendado es configurar la mensajería en **[Dispatch](/docs/dispatch)** (consulte también [template reference](/docs/template-dispatch)) y dejar que enrute el trabajo a las aplicaciones de su dominio a través de [A2A](/docs/a2a-protocol).
+Si está ejecutando varias aplicaciones Agent-Native (correo, calendario, análisis, etc.), el patrón recomendado es configurar la mensajería en **[Dispatch](/docs/dispatch)** (consulte también [template reference](/docs/template-dispatch)) y dejar que enrute el trabajo a las aplicaciones de su dominio a través de [A2A](/docs/a2a-protocol).
 
 Por qué esto es bueno:
 
@@ -703,7 +703,7 @@ Los adaptadores de runtime integrados son **Slack**, **Telegram**, **WhatsApp Cl
 
 ### Subprocesos e identidad {#threading-and-identity}
 
-Cada conversación externa se asigna a un hilo persistente en la base de datos nativa del agente:
+Cada conversación externa se asigna a un hilo persistente en la base de datos Agent-Native:
 
 - **DM de Slack** → un hilo por usuario de Slack.
 - **canal Slack @mención** → un hilo por canal.
