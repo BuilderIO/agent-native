@@ -19,13 +19,6 @@ type EditorWindow = {
   clip?: AppClip | undefined;
 };
 
-/** The picture to show, and the file its credit is under. */
-function shown({ shot, clip }: EditorWindow) {
-  return clip
-    ? { ...clip, src: clip.poster, credited: clip.src.split("?")[0] ?? "" }
-    : { ...shot, credited: shot.src };
-}
-
 /** The page heading: beside its pictures, or one column when it has none. */
 export const heroGrid = (pictures: number) =>
   "grid items-center gap-8" + (pictures ? " md:grid-cols-2" : "");
@@ -42,18 +35,18 @@ export function EditorWindows({
   const [active, setActive] = useState(0);
   const step = 13 / Math.max(1, windows.length - 1);
   const offset = (windows.length - 1) * step;
-  const credited = windows.filter((window) => {
-    const credit = pictureCredit(shown(window).credited);
-    return credit && (window.clip || credit.href !== window.galleryCreditHref);
+  // A clip's credit is on its app's page.
+  const credited = windows.filter(({ shot, clip, galleryCreditHref }) => {
+    const credit = pictureCredit(shot.src);
+    return !clip && credit && credit.href !== galleryCreditHref;
   });
   return (
     <div className="min-w-0">
       <div className="relative aspect-[8/5]">
-        {windows.map((window, i) => {
-          const { name, alt, clip } = window;
-          const { src, width: across, height: down } = shown(window);
+        {windows.map(({ name, shot, alt, clip }, i) => {
+          const picture = clip ? { ...clip, src: clip.poster } : shot;
           const depth = (i - active + windows.length) % windows.length;
-          const ratio = across / down / (8 / 5);
+          const ratio = picture.width / picture.height / (8 / 5);
           const frame = 100 - offset;
           const width = frame * Math.min(1, ratio);
           const height = frame * Math.min(1, 1 / ratio);
@@ -72,14 +65,14 @@ export function EditorWindows({
           };
           const still = (
             <StoreScreenshot
-              src={src}
-              width={across}
-              height={down}
+              src={picture.src}
+              width={picture.width}
+              height={picture.height}
               hero
               alt={alt}
               className={
                 "h-full w-full rounded-lg object-contain" +
-                (pictureCredit(src)?.lightBackground ? " bg-white" : "")
+                (pictureCredit(picture.src)?.lightBackground ? " bg-white" : "")
               }
             />
           );
@@ -87,7 +80,7 @@ export function EditorWindows({
           return clip ? (
             <div key={name} {...box}>
               {depth === 0 ? (
-                <StoreVideo hero clip={clip} poster={src} alt={alt} />
+                <StoreVideo hero clip={clip} poster={picture.src} alt={alt} />
               ) : (
                 still
               )}
@@ -95,7 +88,7 @@ export function EditorWindows({
           ) : (
             <a
               key={name}
-              href={depth === 0 ? src : undefined}
+              href={depth === 0 ? picture.src : undefined}
               target="_blank"
               rel="noreferrer"
               {...box}
@@ -128,10 +121,10 @@ export function EditorWindows({
       )}
       {credited.length > 0 && (
         <div className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm text-[var(--b-text-secondary)]">
-          {credited.map((window) => (
-            <span key={window.name}>
-              {windows.length > 1 && window.name + " · "}
-              <PictureCredit src={shown(window).credited} />
+          {credited.map(({ name, shot }) => (
+            <span key={shot.src}>
+              {windows.length > 1 && name + " · "}
+              <PictureCredit src={shot.src} />
             </span>
           ))}
         </div>

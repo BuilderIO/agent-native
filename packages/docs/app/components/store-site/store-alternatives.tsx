@@ -692,12 +692,15 @@ function heroWindows({
 }): ComponentProps<typeof EditorWindows> {
   const { decision } = page;
   const words = page.locale === "en-US" ? alternativesGuide(slug) : undefined;
+  // A note or caption describes the pictures it sits under, so those stay.
+  const loop = (app: { id: string }) =>
+    words?.heroNote ? undefined : appClip(app);
   if (words && (words.outside || guideData(slug))) {
     const tour = [
       ...inPageOrder(slug, [...apps, ...(words.outside ?? [])]).map((app) => ({
         name: app.name,
         icon: appIcon(app),
-        clip: appClip(app),
+        clip: loop(app),
         slide: withoutPictures(app.id)
           ? undefined
           : (reviewFor(app.id)?.window ?? words.apps[app.id]?.slides?.[0]),
@@ -729,8 +732,7 @@ function heroWindows({
     .flatMap((app, i) => {
       const image = heroImage(page, slug, app, i);
       if (!image) return [];
-      // A caption describes its own picture, so that picture stays.
-      const clip = image.caption ? undefined : appClip(app);
+      const clip = image.caption ? undefined : loop(app);
       return [
         {
           name: app.name,

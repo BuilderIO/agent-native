@@ -16,7 +16,6 @@ import {
   alternatives,
   alternativesForApp,
 } from "./store-alternatives-data";
-import { appClip } from "./store-app-clips";
 import { feedbackMarkdown } from "./store-community-data";
 import { appScreenshots, storeApps } from "./store-content";
 import { hasGuideTimings } from "./store-fieldwork";
@@ -78,13 +77,17 @@ it("keeps app links and visible switching advice in the generated guides", async
       </MemoryRouter>
     </AgentNativeI18nProvider>,
   );
-  // oracle-change: PhotoCraft's loop plays in its window, starting on its own first frame.
-  const poster = appClip({ id: "photocraft" })?.poster;
-  assert.isDefined(poster);
+  // oracle-change: Both Mac apps show the same Bug Nebula edit.
   const hero = html
     .split(">")
-    .find((image) => image.includes('src="' + poster));
+    .find((image) =>
+      image.includes(
+        'src="/store-preview/guides/photocraft/photocraft-color-off.webp"',
+      ),
+    );
   expect(hero).toContain('loading="eager"');
+  // The note under the pictures says they come from the Mac app.
+  expect(html.split('id="interface"')[0]).not.toContain("<video");
   expect(html).toContain("lake-compositor.webp");
   expect(html).toContain("photoshop-color-off.webp");
   // oracle-change: A three-way comparison offers both reviews without a single-app hero.
@@ -295,9 +298,8 @@ it.each([
         ? 'href="/apps/reviews/photocraft/"'
         : 'href="/download/#store=app/' + app + '"',
     );
-    // oracle-change: The featured editor's loop takes the place of its picture.
-    const poster = appClip({ id: app })?.poster;
-    expect(html).toContain('src="' + (poster ?? page.shot?.src));
+    // oracle-change: Use the editor showing the same file readers can download.
+    expect(html).toContain('src="' + page.shot?.src);
     for (const content of [html, markdown]) {
       expect(content).toContain(source);
       expect(content).toContain(mod);
