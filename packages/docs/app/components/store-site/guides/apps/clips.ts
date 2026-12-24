@@ -59,7 +59,7 @@ export const clips: AppGuide = {
     "What we say about Loom’s features and plans comes from ScreenOtter’s review of December 10, 2026. ScreenOtter makes a rival recorder, and its author tried Loom on a trial. We didn’t check Loom’s price list ourselves. For Agent-Native Clips we used its public documentation and code. We haven’t used a Loom account. We make Agent-Native Clips.",
   method: [
     [
-      "We gave Loom a D for Development after its release list showed web or Mac updates in only three of the past 12 months.",
+      "We gave Loom a D for Development. Its release list, which we read on December 22, 2026, showed web or Mac updates in only three of the 12 months from December 2025 to November 2026.",
     ],
   ],
   original: "loom",
