@@ -1,3 +1,5 @@
+import { ok } from "node:assert/strict";
+
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
@@ -7,16 +9,23 @@ import markdownNegotiation from "../../../netlify/edge-functions/markdown-negoti
 import nitro from "../../../nitro.config";
 import choices from "../../../scripts/store-evidence/ranking.json";
 import { docsI18nCatalog } from "../../i18n";
-import { benchmarkRows, guideScores } from "../../lib/store-report.server";
+import {
+  benchmarkRows,
+  guideScores,
+  scoreOrder,
+} from "../../lib/store-report.server";
 import { reviewReport } from "../../lib/store-review.server";
 import { loader as guide } from "../../routes/apps.alternatives.$slug";
 import { loader as legacyReport } from "../../routes/apps.alternatives.report";
 import { loader } from "../../routes/oss-benchmarks.$app";
 import { benchmarkHref, benchmarkIndex } from "./benchmark-pages";
-import { reviewFor } from "./guides";
+import { alternativesGuide, reviewFor } from "./guides";
 import { StoreAlternatives } from "./store-alternatives";
 import { alternatives } from "./store-alternatives-data";
 import { development } from "./store-development";
+import { guideScore } from "./store-file-results";
+import { display } from "./store-grade";
+import { appValues } from "./store-scoring";
 import { decodeHtml } from "./store-test-pages";
 
 const site = "https://www.agent-native.com";
@@ -97,15 +106,22 @@ it("moves each old study and its Markdown mirror to its guide before content neg
   });
 });
 
-async function renderGuide(slug: string) {
-  const path = "/apps/alternatives/" + slug + "/";
+async function renderGuide(slug: string, locale?: "fr-FR") {
+  const path =
+    (locale ? "/" + locale.toLowerCase() : "") +
+    "/apps/alternatives/" +
+    slug +
+    "/";
   const page = await guide({
     request: new Request(site + path),
-    params: { slug },
+    params: { slug, ...(locale && { locale: locale.toLowerCase() }) },
   });
   if (!("items" in page)) throw Error(path);
   const html = renderToStaticMarkup(
-    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+    <AgentNativeI18nProvider
+      catalog={docsI18nCatalog}
+      initialLocale={locale ?? "en-US"}
+    >
       <MemoryRouter initialEntries={[path]}>
         <StoreAlternatives page={page} />
       </MemoryRouter>
@@ -113,6 +129,144 @@ async function renderGuide(slug: string) {
   );
   return { page, html };
 }
+
+it("puts the app with the best Overall first on every comparison page", async () => {
+  for (const guideEntry of alternatives) {
+    const { slug } = guideEntry;
+    const { rows, order = [] } = guideScores(guideEntry);
+    const own = Object.keys(alternativesGuide(slug)?.apps ?? {});
+    const shown = (ids: readonly string[]) =>
+      ids.map((id) => {
+        const row = rows.find((item) => item.id === id);
+        const overall = row ? appValues(guideScore(row)).overall : null;
+        return overall === null ? null : Number(display(overall));
+      });
+    const graded = shown(order).filter((score) => score !== null);
+    expect({ slug, graded }).toEqual({
+      slug,
+      graded: [...graded].sort((a, b) => b - a),
+    });
+    // An app without an Overall keeps its place.
+    const moved = order.filter(
+      (id, i) => shown([id])[0] === null && own[i] !== id,
+    );
+    expect({ slug, moved }).toEqual({ slug, moved: [] });
+    // When the tests are over, those apps go after the graded ones.
+    const last = shown(scoreOrder(slug, rows, true));
+    expect(last.slice(graded.length).every((score) => score === null)).toBe(
+      true,
+    );
+    const { page, html } = await renderGuide(slug);
+    const sections = [...html.matchAll(/id="option-([^"]+)"/g)]
+      .map((match) => match.at(1) ?? "")
+      .filter((id) => order.includes(id));
+    expect({ slug, sections }).toEqual({
+      slug,
+      sections: order.filter((id) => sections.includes(id)),
+    });
+    // The feature table has the same order, with the original in its own column.
+    const columns = (page.fieldwork?.grid?.apps ?? []).flatMap(
+      (app) => rows.find((row) => row.app === app)?.id ?? [],
+    );
+    expect({ slug, columns }).toEqual({
+      slug,
+      columns: order.filter((id) => columns.includes(id)),
+    });
+  }
+}, 60_000);
+
+it.each([undefined, "fr-FR"] as const)(
+  "keeps each app’s link, description and mods with it in every list (%s)",
+  async (locale) => {
+    let described = 0;
+    let lists = 0;
+    for (const guideEntry of alternatives) {
+      const { slug } = guideEntry;
+      const { order = [] } = guideScores(guideEntry);
+      const { page, html } = await renderGuide(slug, locale);
+      expect(page.locale).toBe(locale ?? "en-US");
+      const inOrder = (ids: readonly string[]) =>
+        expect({ slug, ids }).toEqual({
+          slug,
+          ids: [
+            ...order.filter((id) => ids.includes(id)),
+            ...ids.filter((id) => !order.includes(id)),
+          ],
+        });
+      const ids = page.items.map(({ path }) => path.split("/").at(3) ?? "");
+      inOrder(ids);
+      inOrder([...new Set(page.tasks.map(({ mod }) => mod.app))]);
+      const linked = (part: string, pattern: RegExp) => [
+        ...new Set(
+          [...part.matchAll(pattern)]
+            .map((match) => match.at(1) ?? "")
+            .filter((id) => ids.includes(id)),
+        ),
+      ];
+      inOrder(linked(html, /href="#option-([^"]+)"/g));
+      // The lists of links to the Store. In the sections, an app with a review
+      // links to that instead, so those links are checked one by one below.
+      for (const [nav] of html.matchAll(/<nav\b.*?<\/nav>/gs)) {
+        const list = linked(nav, /href="[^"]*\/apps\/store\/([^/"]+)\/"/g);
+        inOrder(list);
+        if (list.length > 1) lists += 1;
+      }
+      const sections = html.split('id="option-').slice(1);
+      for (const [i, id] of ids.entries()) {
+        const section = sections.find((part) => part.startsWith(id + '"'));
+        ok(section, slug + " has no section for " + id);
+        const links = [
+          ...(section.split("</section>").at(0) ?? "").matchAll(
+            /href="[^"]*\/apps\/store\/([^/"]+)\/"/g,
+          ),
+        ].map((match) => match.at(1));
+        expect({ slug, id, links }).toEqual({
+          slug,
+          id,
+          links: links.map(() => id),
+        });
+        // Other languages first list the apps with their descriptions.
+        const description = page.items.at(i)?.description ?? "";
+        const listed = html
+          .split('href="#option-' + id + '"')
+          .slice(1)
+          .map((part) => decodeHtml(part.split("</a>").at(0) ?? ""))
+          .filter((part) => part.includes("↓"));
+        described += listed.length;
+        expect(listed.filter((part) => !part.includes(description))).toEqual(
+          [],
+        );
+      }
+    }
+    expect(described > 0).toBe(locale === "fr-FR");
+    // The English pages have those lists.
+    expect(lists > 0 || locale !== undefined).toBe(true);
+  },
+  60_000,
+);
+
+it("keeps an app without an Overall in its place beside a graded one", () => {
+  const guide = alternatives.find(({ slug }) => slug === "indesign");
+  ok(guide);
+  // Scribus is first in the guide. Its file test holds its Overall back.
+  const rows = guideScores(guide).rows.map((row) =>
+    row.id === "scribus"
+      ? { ...row, compatibility: undefined, testing: true }
+      : row,
+  );
+  const overall = (id: string) => {
+    const row = rows.find((item) => item.id === id);
+    ok(row);
+    return appValues(guideScore(row)).overall;
+  };
+  expect(overall("scribus")).toBeNull();
+  expect(overall("designcraft")).not.toBeNull();
+  expect(scoreOrder("indesign", rows)).toEqual(["scribus", "designcraft"]);
+  expect(scoreOrder("indesign", rows, true)).toEqual([
+    "designcraft",
+    "scribus",
+  ]);
+});
 
 it("ranks each app against the original picked for it", () => {
   const rows = benchmarkRows();
