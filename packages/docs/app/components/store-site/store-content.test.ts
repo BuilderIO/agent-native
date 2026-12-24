@@ -18,6 +18,7 @@ import {
   relatedApps,
 } from "./store-content";
 import { readStoreDestination, storeDestination } from "./store-destination";
+import { hostApp, installCommand } from "./store-mod-hosts";
 import {
   featuredMods,
   illustratedMods,
@@ -198,7 +199,13 @@ it("ships every advertised screenshot and unique mod destination", () => {
   );
   // oracle-change: Desktop still promotes mods for existing Mailspring installations.
   const targets = new Set([...storeApps.map((app) => app.id), "mailspring"]);
-  for (const mod of mods) expect(targets).toContain(mod.app);
+  // oracle-change: a mod installed by command can change an app without a listing.
+  const byCommand = mods.filter((mod) => installCommand(mod));
+  const inDesktop = mods.filter((mod) => !installCommand(mod));
+  expect(byCommand).not.toHaveLength(0);
+  expect(inDesktop).not.toHaveLength(0);
+  for (const mod of byCommand) expect(hostApp(mod.app)).toBeTruthy();
+  for (const mod of inDesktop) expect(targets).toContain(mod.app);
   for (const mod of illustratedMods) expect(modImage(mod)).toBeTruthy();
   for (const mod of featuredMods)
     expect(mod.app in firstPartyNames).toBe(false);
@@ -215,15 +222,20 @@ it("ships every advertised screenshot and unique mod destination", () => {
 });
 
 it("keeps download selections routable and rejects retired offers", () => {
-  for (const mod of mods.filter((entry) => entry.app === "mailspring")) {
+  // oracle-change: Desktop can't install the mods that come with a command.
+  const retired = mods.filter(
+    (entry) => entry.app === "mailspring" || installCommand(entry),
+  );
+  for (const mod of retired) {
     expect(storeDestination({ type: "mod", id: mod.id })).toBeUndefined();
+    expect(readStoreDestination("#store=mod/" + mod.id)).toBeUndefined();
   }
   for (const mod of mods.filter((entry) => !isReleasedMod(entry))) {
     expect(storeDestination({ type: "mod", id: mod.id })).toBeUndefined();
     expect(readStoreDestination("#store=mod/" + mod.id)).toBeUndefined();
   }
   for (const mod of mods.filter(
-    (entry) => entry.app !== "mailspring" && isReleasedMod(entry),
+    (entry) => !retired.includes(entry) && isReleasedMod(entry),
   )) {
     const target = storeDestination({ type: "mod", id: mod.id });
     if (!target) throw new Error(`Missing download destination for ${mod.id}`);

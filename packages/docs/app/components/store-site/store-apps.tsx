@@ -40,6 +40,7 @@ import {
   screenshotAlt,
   useListingCopy,
 } from "./store-listing-copy";
+import { unlistedHosts } from "./store-mod-hosts";
 import { DiscoverMods, ModRows, StoreMods } from "./store-mods";
 import { mods, modsForApp } from "./store-mods-data";
 import { StoreActions } from "./store-open";
@@ -108,20 +109,25 @@ export function StoreApps() {
   const term = query.trim().toLowerCase();
   const matchesMod = useModSearch(term);
   const catalog = category ? appsInGroup(category.id) : storeApps;
+  const hosts = [
+    ...catalog,
+    ...unlistedHosts.filter((host) => !category || host.group === category.id),
+  ];
   const named = term
-    ? catalog.filter((app) => {
+    ? hosts.filter((app) => {
         const name = app.name.toLowerCase();
         return name === term || name.startsWith(term + " ");
       })
     : [];
-  const candidates = named.length ? named : catalog;
+  const candidates = named.length ? named : hosts;
   const matchingMods = term
     ? mods.filter(
         (mod) =>
           candidates.some((app) => app.id === mod.app) && matchesMod(mod),
       )
     : [];
-  const results = candidates
+  const results = catalog
+    .filter((app) => candidates.includes(app))
     .filter(
       (app) =>
         !term ||
@@ -188,11 +194,13 @@ export function StoreApps() {
             {term ? (
               <section className="flex flex-col gap-4">
                 <h2 aria-live="polite" className={storeTitle}>
-                  {t("store.results") + " · " + results.length}
+                  {t("store.results") +
+                    " · " +
+                    (results.length || matchingMods.length)}
                 </h2>
-                {results.length ? (
+                {results.length || matchingMods.length ? (
                   <>
-                    <AppRows list={results} />
+                    {results.length > 0 && <AppRows list={results} />}
                     {matchingMods.length > 0 && (
                       <Shelf title={t("guides.mods")}>
                         <ModRows list={matchingMods} showApp />

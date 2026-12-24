@@ -2761,6 +2761,7 @@ void test("bundled Excalidraw, VS Code and FigCraft mods plan offline against th
       writeFileSync(join(objects, digest), bytes);
     }
     const plan = call([app, id, "--plan"]);
+    assert.equal(plan.app, app);
     assert.equal(plan.mod.id, id);
     assert.equal(plan.mod.base, source.base);
     assert.equal(plan.repo, repo);

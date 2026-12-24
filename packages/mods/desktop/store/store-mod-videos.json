@@ -1,7 +1,7 @@
 {
   "excalidraw-run-diagram": {
     "id": "excalidraw-run-diagram",
-    "src": "/store-preview/mods/excalidraw-run-diagram.mp4?v=bc6d2f9200",
+    "src": "/store-preview/mods/excalidraw-run-diagram.mp4?v=9b05ab8058",
     "width": 1280,
     "height": 760
   },
@@ -15,6 +15,18 @@
     "id": "photocraft-history",
     "src": "/store-preview/mods/photocraft-history-wipe.mp4?v=52ff890ddd",
     "width": 1280,
+    "height": 800
+  },
+  "vscode-canvas": {
+    "id": "vscode-canvas",
+    "src": "/store-preview/mods/vscode-canvas.mp4?v=0287792eb7",
+    "width": 1280,
+    "height": 800
+  },
+  "vscode-live-component": {
+    "id": "vscode-live-component",
+    "src": "/store-preview/mods/vscode-live-component.mp4?v=e269f38df8",
+    "width": 844,
     "height": 800
   }
 }

@@ -7,7 +7,9 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, assert, expect, it, onTestFinished, vi } from "vitest";
 
+import { SnackbarProvider } from "../website-redesign/ds/snackbar";
 import { pictureCredit } from "./guides/picture-credits";
+import { InstallCommand } from "./store-command";
 import { StoreModDetail } from "./store-mod-detail";
 import {
   hasModDetail,
@@ -16,7 +18,14 @@ import {
   modDetail,
 } from "./store-mod-details";
 import { modExample } from "./store-mod-examples";
-import { ModPromoGrid, ModRows, ModsBrowser, ReviewMods } from "./store-mods";
+import { installCommand } from "./store-mod-hosts";
+import {
+  ModHost,
+  ModPromoGrid,
+  ModRows,
+  ModsBrowser,
+  ReviewMods,
+} from "./store-mods";
 import {
   isReleasedMod,
   modCardPoster,
@@ -52,7 +61,7 @@ function missingFiles(images: string[]) {
   );
 }
 
-it.each(mods.filter(hasModDetail))(
+it.each(mods.filter((mod) => hasModDetail(mod) && !installCommand(mod)))(
   "links $id to its host and exact Desktop entry",
   (mod) => {
     const { container } = render(
@@ -113,6 +122,103 @@ it.each(mods.filter(hasModDetail))(
     expect(shown).toEqual(expected);
   },
 );
+
+it.each(mods.filter((mod) => installCommand(mod)))(
+  "gives $id a command to copy and no way into Desktop, on phones too",
+  async (mod) => {
+    const command = "npx an-mod@latest " + mod.app + " " + mod.id;
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    const original = Object.getOwnPropertyDescriptor(navigator, "clipboard");
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+    const agent = vi
+      .spyOn(navigator, "userAgent", "get")
+      .mockReturnValue("iPhone Mobile");
+    try {
+      const { container } = render(
+        <SnackbarProvider>
+          <MemoryRouter>
+            <StoreModDetail mod={mod} />
+            <ModHost mod={mod} />
+          </MemoryRouter>
+        </SnackbarProvider>,
+      );
+      expect(container.querySelector("header code")?.textContent).toBe(
+        "$ " + command,
+      );
+      fireEvent.click(screen.getByRole("button", { name: "common.copyCode" }));
+      await screen.findByText("common.copied");
+      expect(writeText).toHaveBeenCalledWith(command);
+      expect(
+        container.querySelector(
+          'a[href^="agentnative-app:"], a[href*="/download"]',
+        ),
+      ).toBeNull();
+      expect(screen.queryByText("store.modDetail.get")).toBeNull();
+      expect(screen.queryByText("downloadPage.makeMod")).toBeNull();
+    } finally {
+      agent.mockRestore();
+      if (original) Object.defineProperty(navigator, "clipboard", original);
+      else Reflect.deleteProperty(navigator, "clipboard");
+    }
+  },
+);
+
+it("says what a mod needs under its command and nothing when it has no such line", () => {
+  const line =
+    "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, Git and 12 GB free. The first install takes about 5 minutes.";
+  for (const id of ["vscode-canvas", "vscode-live-component"]) {
+    const { container, unmount } = render(
+      <SnackbarProvider>
+        <MemoryRouter>
+          <StoreModDetail mod={findMod(id)} />
+        </MemoryRouter>
+      </SnackbarProvider>,
+    );
+    expect(
+      container.querySelector('header [role="group"] + p')?.textContent,
+    ).toBe(
+      id === "vscode-canvas"
+        ? line
+        : line + " Works with React projects that use Vite.",
+    );
+    unmount();
+  }
+  const bare = render(
+    <SnackbarProvider>
+      <InstallCommand command="npx an-mod@latest ghostty example" />
+    </SnackbarProvider>,
+  );
+  expect(bare.container.querySelector("code")).toBeTruthy();
+  expect(bare.container.querySelector("p")).toBeNull();
+  bare.unmount();
+  const desktop = render(
+    <MemoryRouter>
+      <StoreModDetail mod={findMod("ghostty-toggle-tabs")} />
+    </MemoryRouter>,
+  );
+  expect(desktop.container.querySelector("header")?.textContent).not.toContain(
+    "Mac only",
+  );
+});
+
+it("names VS Code as Canvas's app without linking to VS Code (OSS) and credits its photographs", () => {
+  const { container } = render(
+    <SnackbarProvider>
+      <MemoryRouter>
+        <StoreModDetail mod={findMod("vscode-canvas")} />
+      </MemoryRouter>
+    </SnackbarProvider>,
+  );
+  expect(container.querySelector("header")?.textContent).toContain("VS Code");
+  expect(container.querySelector("header a")).toBeNull();
+  expect(container.innerHTML).not.toContain("/apps/store/");
+  expect(container.textContent).toContain(
+    "Photos: Point Montara, Heceta Head and Point Arena lighthouses. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped, darkened and lettered.",
+  );
+});
 
 it("offers View mod for Explode layers and Get mod for FigCraft's other mods", () => {
   render(
@@ -343,6 +449,29 @@ it.each([
   const credit = picture?.nextElementSibling;
   expect(credit?.textContent).toBe(text);
   expect(credit?.querySelector("a")?.getAttribute("href")).toBe(link);
+});
+
+const credited = mods.flatMap((mod) => {
+  const picture = modDetail(mod)?.screenshot.split("?")[0] ?? "";
+  const credit = pictureCredit(picture);
+  return credit && !modVideo(mod)?.alone ? [{ id: mod.id, credit }] : [];
+});
+
+it("covers the credit under a clip and under a still", () => {
+  expect(credited.map(({ id }) => id)).toEqual(
+    expect.arrayContaining(["vscode-canvas", "excalidraw-dark"]),
+  );
+});
+
+it.each(credited)("shows the photo credit of $id once", ({ id, credit }) => {
+  const { container } = render(
+    <SnackbarProvider>
+      <MemoryRouter>
+        <StoreModDetail mod={findMod(id)} />
+      </MemoryRouter>
+    </SnackbarProvider>,
+  );
+  expect(container.textContent.split(credit.maker)).toHaveLength(2);
 });
 
 // These two mods have no page of their own, so the list is the only place for a credit.

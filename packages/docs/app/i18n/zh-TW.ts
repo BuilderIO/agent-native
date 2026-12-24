@@ -274,6 +274,12 @@ const messages = {
         alt: "三張燈塔照片下方的便條中，before Friday 14 May 以黃色高亮顯示。",
         link: "想要詞級高亮的 Excalidraw 使用者",
       },
+      "excalidraw-run-diagram": {
+        task: "逐步查看照片上傳流程",
+        workflow:
+          "點一下 Originals，再按旁邊出現的播放按鈕。光點會沿著箭頭移動，在 Upload topic 分開，到達 Gallery 和 Photo index。把指向 Gallery 的箭頭尖端拖到 Review，再按一次播放按鈕。這次光點會到達 Review。按 Escape 可提前停止。",
+        alt: "在 Excalidraw 中，一張照片上傳流程圖逐步播放。箭頭從 Gallery 拖到 Review 後，流程圖會沿著新路徑再播放一次。",
+      },
       "excalidraw-paste-table": {
         task: "把試算表儲存格貼為表格",
         workflow:
@@ -358,6 +364,14 @@ const messages = {
         alt: "模擬綠色盲時，表示每月訂單量的兩條線顏色幾乎相同。",
         beforeAlt: "月度訂單圖表旁的 Color vision 選單，帶紅色和綠色系列。",
         link: "設計工作中色覺預覽的討論",
+      },
+      "vscode-canvas": {
+        requires:
+          "僅支援 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更新版本、Git 和 12 GB 可用空間。首次安裝約需 5 分鐘。",
+        task: "沿著連線找到匯入的檔案",
+        workflow:
+          "按 Control-Command-M。沿著連線找到匯入的檔案，直接在卡片上編輯。再按一次相同的快速鍵即可回到分頁。",
+        alt: "在 VS Code 中，三張燈塔海報和三個程式碼檔案排列在同一塊畫布上。連線將 index.html 與它載入的兩個檔案連在一起。畫面放大到 Heceta Head 海報，然後再縮小。",
       },
       "openpencil-spacing-guides": {
         task: "檢查定價方案的間距",
@@ -479,6 +493,16 @@ const messages = {
         alt: "旅行文章，帶明天和下週和自訂時間和 Wake now 操作的選擇。",
         link: "一位 Zen 使用者延期分頁的做法",
       },
+      "vscode-live-component": {
+        intro: "在程式碼行正下方查看 React 元件。拖曳數字，元件就會即時變化。",
+        requires:
+          "僅支援 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更新版本、Git 和 12 GB 可用空間。首次安裝約需 5 分鐘。適用於使用 Vite 的 React 專案。",
+        task: "調整 JSX 標籤中的值",
+        workflow:
+          "在信任的 Vite 專案中啟動元件伺服器。將游標移到 JSX 標籤內，選擇「Toggle Live Component」。按住 Command 鍵左右拖曳數字。復原一次就能回到拖曳前的值。",
+        beforeAlt: "編輯器中含有數值的 JSX 標籤。",
+        alt: "JSX 標籤正下方顯示算繪出的 React 元件。",
+      },
       "code-server-vertical-tabs": {
         task: "在垂直分頁清單中找已開啟的編輯器",
         workflow:
@@ -524,6 +548,7 @@ const messages = {
       },
     },
     modNames: {
+      "excalidraw-run-diagram": "播放圖表",
       "drawdb-copy-join": "複製 JOIN",
       "drawdb-find-unindexed-keys": "查找未建索引的鍵",
       "stackedit-paste-table": "貼上表格",
@@ -550,9 +575,11 @@ const messages = {
       "jspaint-mirror-brush": "鏡像畫筆",
       "jspaint-tile-preview": "平鋪預覽",
       "deckcraft-estimate-pacing": "估算講解時間",
+      "vscode-canvas": "畫布",
       "deckcraft-flag-overflow": "標記溢出",
       "wordcraft-find-repeats": "查找重復段落",
       "wordcraft-check-acronyms": "檢查縮寫",
+      "vscode-live-component": "即時元件",
       "designcraft-size-cover": "計算封面尺寸",
       "designcraft-weigh-copies": "估算印刷重量",
       "cadcraft-total-paths": "匯總路徑長度",
@@ -592,6 +619,7 @@ const messages = {
       "audacity-tame-sibilance": "抑制齒音",
     },
     modSummaries: {
+      "excalidraw-run-diagram": "按下播放按鈕，觀察光點沿著圖中的箭頭移動。",
       "mailspring-check-recipients":
         "適用於已安裝 Mailspring 的使用者。寄出前確認是否會回覆所有人，並可改為只回覆寄件者。",
       "mailspring-palette":
@@ -644,9 +672,13 @@ const messages = {
         "在繪制中心圖塊的同時，在實時 3x3 網格中預覽無縫圖案。",
       "deckcraft-estimate-pacing":
         "找出朗讀演講者備注所需時間超過設定時長的投影片。",
+      "vscode-canvas":
+        "在卡片上編輯已開啟的檔案，透過連線查看檔案間的匯入關係。",
       "deckcraft-flag-overflow": "跳轉到自動調整後文字仍超出邊框的文字框。",
       "wordcraft-find-repeats": "在文檔中內容相同的段落之間跳轉。",
       "wordcraft-check-acronyms": "找出在寫明全稱之前就已使用的縮寫。",
+      "vscode-live-component":
+        "拖曳 React 程式碼中的數字，就能在下方看到元件的變化。",
       "designcraft-size-cover":
         "計算膠裝書的書脊寬度、折線位置和完整封面尺寸。",
       "designcraft-weigh-copies": "估算單本或整批印刷品的紙張重量。",

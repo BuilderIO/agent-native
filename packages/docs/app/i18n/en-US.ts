@@ -319,6 +319,12 @@ const enUS = {
         alt: "The words before Friday 14 May highlighted in yellow in a note below three lighthouse photos.",
         link: "Why Excalidraw users wanted word-level highlighting",
       },
+      "excalidraw-run-diagram": {
+        task: "Follow a photo upload through a pipeline",
+        workflow:
+          "Click Originals and press the play button that appears beside it. A pulse runs along the arrows, splits at Upload topic and reaches Gallery and Photo index. Drag the tip of the Gallery arrow to Review and press play again. This time it reaches Review instead of Gallery. Press Escape to stop a run early.",
+        alt: "In Excalidraw, a photo upload diagram plays step by step. An arrow is dragged from Gallery to Review, and the diagram runs again along the new path.",
+      },
       "excalidraw-paste-table": {
         task: "Spreadsheet cells as an editable table",
         workflow:
@@ -406,6 +412,14 @@ const enUS = {
         beforeAlt:
           "The Color vision menu beside a monthly orders chart with red and green series.",
         link: "A discussion of color vision previews in design work",
+      },
+      "vscode-canvas": {
+        requires:
+          "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, Git and 12 GB free. The first install takes about 5 minutes.",
+        task: "Follow an import between open files",
+        workflow:
+          "Press Control-Command-M. Follow a line to the imported file and edit it on its card. Press the same shortcut to return to tabs.",
+        alt: "In VS Code, three lighthouse posters and three code files sit on one canvas. Lines join index.html to the two files it loads. The view zooms in on the Heceta Head poster and back out.",
       },
       "openpencil-spacing-guides": {
         task: "Measure the gaps between pricing cards",
@@ -530,6 +544,17 @@ const enUS = {
         alt: "A travel article with choices for tomorrow, next week or a custom time and a Wake now action.",
         link: "A Zen user’s approach to snoozing tabs",
       },
+      "vscode-live-component": {
+        intro:
+          "See your React component right below its line of code. Drag a number and it changes live.",
+        requires:
+          "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, Git and 12 GB free. The first install takes about 5 minutes. Works with React projects that use Vite.",
+        task: "Adjust a value in a JSX tag",
+        workflow:
+          "Start the component server in your trusted Vite project. Place the caret inside a JSX tag and choose Toggle Live Component. Hold Command and drag a number left or right. Undo once to reverse the whole drag.",
+        beforeAlt: "A JSX tag with a numeric value in the editor.",
+        alt: "The rendered React component just below the tag.",
+      },
       "code-server-vertical-tabs": {
         task: "Find an open editor in a vertical tab list",
         workflow:
@@ -576,6 +601,7 @@ const enUS = {
       },
     },
     modNames: {
+      "excalidraw-run-diagram": "Run diagram",
       "drawdb-copy-join": "Copy join",
       "drawdb-find-unindexed-keys": "Find unindexed keys",
       "stackedit-paste-table": "Paste table",
@@ -602,9 +628,11 @@ const enUS = {
       "jspaint-mirror-brush": "Mirror brush",
       "jspaint-tile-preview": "Tile preview",
       "deckcraft-estimate-pacing": "Estimate pacing",
+      "vscode-canvas": "Canvas",
       "deckcraft-flag-overflow": "Flag overflow",
       "wordcraft-find-repeats": "Find repeats",
       "wordcraft-check-acronyms": "Check acronyms",
+      "vscode-live-component": "Live Component",
       "designcraft-size-cover": "Size cover",
       "designcraft-weigh-copies": "Weigh copies",
       "cadcraft-total-paths": "Total paths",
@@ -644,6 +672,8 @@ const enUS = {
       "audacity-tame-sibilance": "Tame sibilance",
     },
     modSummaries: {
+      "excalidraw-run-diagram":
+        "Press play to follow a pulse along the arrows in a diagram.",
       "mailspring-check-recipients":
         "For existing Mailspring installs. Catch a reply headed to the whole group and switch to the sender before sending.",
       "mailspring-palette":
@@ -703,12 +733,15 @@ const enUS = {
         "Preview seamless patterns in a live 3x3 grid while painting the center tile.",
       "deckcraft-estimate-pacing":
         "Spot slides whose speaker notes take longer to read than the time you set.",
+      "vscode-canvas": "Edit open files on cards connected by their imports.",
       "deckcraft-flag-overflow":
         "Jump to text boxes that still spill past their edges after auto-fit.",
       "wordcraft-find-repeats":
         "Jump between copies of the same paragraph in your document.",
       "wordcraft-check-acronyms":
         "Find acronyms used before you spell them out.",
+      "vscode-live-component":
+        "Drag a number in React code and watch the component change just below it.",
       "designcraft-size-cover":
         "Calculate the spine, folds and full cover size for a perfect-bound book.",
       "designcraft-weigh-copies":
