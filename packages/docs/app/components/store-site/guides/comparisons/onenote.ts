@@ -154,13 +154,13 @@ export const onenote: GuideData = {
       {
         id: "take-out",
         name: "Take a whole notebook out",
-        values: ["partial", "verified", "partial"],
+        values: ["partial", "partial", "partial"],
         sources: [
           "https://support.microsoft.com/en-us/office/export-and-import-onenote-notebooks-a4b60da5-8f33-464e-b1ba-b95ce540f309",
           "https://github.com/AlienTechSoftware/notecraft",
           "https://github.com/toeverything/AFFiNE/blob/canary/packages/frontend/core/src/desktop/dialogs/setting/workspace-setting/storage/export.tsx",
         ],
-        note: "OneNote’s web export works only for notebooks in a personal OneDrive. In NoteCraft’s own desktop app, each page has its own folder of files. AFFiNE saves single pages as ordinary files, and its desktop app can back up a whole workspace.",
+        note: "OneNote’s web export works only for notebooks in a personal OneDrive. In NoteCraft’s own desktop app, each page has its own folder of files. In Agent-Native, clicking File stopped the app in our tests. AFFiNE saves single pages as ordinary files, and its desktop app can back up a whole workspace.",
         tested: [1],
       },
       {
