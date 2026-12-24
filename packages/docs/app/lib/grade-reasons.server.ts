@@ -637,21 +637,21 @@ export const gradeReasons: Partial<
     DBeaver: {
       Compatibility: {
         sentence:
-          "Both apps connect to your database, so you can switch without moving it into another file format.",
+          "All three apps connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
       },
     },
     DataGrip: {
       Compatibility: {
         sentence:
-          "Both apps connect to your database, so you can switch without moving it into another file format.",
+          "All three apps connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
       },
     },
     DbGate: {
       Compatibility: {
         sentence:
-          "Both apps connect to your database, so you can switch without moving it into another file format.",
+          "All three apps connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
       },
       Performance: {
@@ -700,10 +700,15 @@ export const gradeReasons: Partial<
       },
     },
     ChartDB: {
+      Overall: {
+        sentence:
+          "We made the test files ourselves, so they don’t earn a grade. Counting them would change the Overall score a lot, so we’re holding it back.",
+        status: "Not graded",
+      },
       Compatibility: {
         sentence:
-          "We added ChartDB on December 24, 2026, and haven’t tested moving a dbdiagram.io file into it yet.",
-        status: "Not tested",
+          "We can’t give a letter because a script generated the SQL from our own apps’ designs.",
+        status: "Not graded",
       },
       Performance: {
         sentence:
@@ -1337,7 +1342,7 @@ export const gradeReasons: Partial<
     "Adobe InDesign": {
       Performance: {
         sentence:
-          "We haven't timed opening, editing and exporting the same booklet in both apps yet.",
+          "We haven't timed opening, editing and exporting the same booklet in InDesign and DesignCraft yet.",
         status: "Not tested",
       },
     },
@@ -1354,7 +1359,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven't timed opening, editing and exporting the same booklet in both apps yet.",
+          "We haven't timed opening, editing and exporting the same booklet in InDesign and DesignCraft yet.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1364,6 +1369,11 @@ export const gradeReasons: Partial<
       },
     },
     Scribus: {
+      Overall: {
+        sentence:
+          "None of the 14 layouts we counted came in unchanged. Counting them would change the Overall score a lot, so we’re holding it back.",
+        status: "Not graded",
+      },
       Compatibility: {
         sentence:
           "We give a letter only when at least 20 layouts have a clear result. Here 14 did, and none of them came in unchanged.",
@@ -1390,7 +1400,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven't timed importing, adjusting and exporting the same set of raw photos in both apps yet.",
+          "We haven't timed importing, adjusting and exporting the same set of raw photos in Lightroom and LightCraft yet.",
         status: "Not tested",
       },
     },
@@ -1407,7 +1417,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven't timed importing, adjusting and exporting the same set of raw photos in both apps yet.",
+          "We haven't timed importing, adjusting and exporting the same set of raw photos in Lightroom and LightCraft yet.",
         status: "Not tested",
       },
       "User feedback": {
@@ -2202,7 +2212,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We don’t have a common way to time how long both apps take to transpose and lay out the same score.",
+          "We don’t have a common way to time how long each app takes to transpose and lay out the same score.",
         status: "Can't test yet",
       },
     },
@@ -2214,7 +2224,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We don’t have a common way to time how long both apps take to transpose and lay out the same score.",
+          "We don’t have a common way to time how long each app takes to transpose and lay out the same score.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -2487,21 +2497,21 @@ export const gradeReasons: Partial<
     DBeaver: {
       Compatibility: {
         sentence:
-          "Both apps connect to your database, so you can switch without moving it into another file format.",
+          "All three apps connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
       },
     },
     TablePlus: {
       Compatibility: {
         sentence:
-          "Both apps connect to your database, so you can switch without moving it into another file format.",
+          "All three apps connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
       },
     },
     DbGate: {
       Compatibility: {
         sentence:
-          "Both apps connect to your database, so you can switch without moving it into another file format.",
+          "All three apps connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
       },
       Performance: {

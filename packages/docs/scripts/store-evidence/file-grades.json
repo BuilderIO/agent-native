@@ -17,11 +17,12 @@
     }
   },
   "dbdiagram-io": {
-    "label": "Diagrams moved between dbdiagram.io and drawDB",
+    "label": "Diagrams moved out of dbdiagram.io",
     "total": 12,
     "passed": {},
     "counts": {
-      "drawDB": "0 of 12 diagrams came back complete. Four didn’t open in the drawDB edition Get installs, two couldn’t be reopened there, and six lost a setting for empty text fields. We made the files from our own apps’ database designs."
+      "drawDB": "0 of 12 diagrams came back complete. Four didn’t open in the drawDB edition Get installs, two couldn’t be reopened there, and six lost a setting for empty text fields. We made the files from our own apps’ database designs.",
+      "ChartDB": "0 of 12 diagrams came back complete. Six didn’t open, and six lost a setting for empty text fields. We made the files from our own apps’ database designs."
     }
   },
   "audition": {
