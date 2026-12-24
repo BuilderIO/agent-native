@@ -3234,6 +3234,38 @@
         "patch": "a400059e129f494705f5e23dd4b7750c6ddd2ec0a3c3af276e37e747166d386e",
         "identity": "a400059e129f494705f5e23dd4b7750c6ddd2ec0a3c3af276e37e747166d386e"
       }
+    },
+    {
+      "id": "vscode-peel-stack",
+      "app": "vscode",
+      "title": "Peel the Stack",
+      "summary": "Read a stack of pull requests as one diff, then pull out any one of them.",
+      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/vscode/vscode-peel-stack",
+      "status": "source",
+      "source": {
+        "id": "vscode-peel-stack",
+        "version": 1,
+        "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+        "manifest": "2801381d4bb81b5abc3fd1c3753d21ba3469e2eee2e05a3dff5ff800d733d493",
+        "patch": "7cfae28c42499cc24009f36543611c9d621856953a64f62f356a41800863895e",
+        "identity": "7cfae28c42499cc24009f36543611c9d621856953a64f62f356a41800863895e"
+      }
+    },
+    {
+      "id": "vscode-pr-map",
+      "app": "vscode",
+      "title": "Pull Request Map",
+      "summary": "See every file in a pull request as a tile and zoom into its diff.",
+      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/vscode/vscode-pr-map",
+      "status": "source",
+      "source": {
+        "id": "vscode-pr-map",
+        "version": 1,
+        "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+        "manifest": "e13c834a56df8e60af28f172eb8a3d855b00e717140a0d30aceb3871a2618a80",
+        "patch": "cb586f2d079e83055ad5f4f95fdbeee1d10ac1114a20b0d6e092d97fb106d1ae",
+        "identity": "cb586f2d079e83055ad5f4f95fdbeee1d10ac1114a20b0d6e092d97fb106d1ae"
+      }
     }
   ]
 }

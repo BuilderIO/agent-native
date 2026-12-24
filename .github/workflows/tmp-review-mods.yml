@@ -1,0 +1,63 @@
+name: Temporary review mods check
+
+on:
+  push:
+    branches: [steve8708/tmp-review-mods]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tmp-review-mods-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    if: >-
+      github.repository == 'BuilderIO/agent-native' &&
+      github.event.repository.private == false &&
+      github.ref == 'refs/heads/steve8708/tmp-review-mods'
+    name: ${{ matrix.lane }}
+    runs-on: macos-15
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [map, peel, all, film-map, film-peel]
+    env:
+      LANE: ${{ matrix.lane }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/tmp-review-mods
+            packages/mods
+            packages/docs/public/mods
+            mods
+            skills
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24.22.3"
+          package-manager-cache: false
+      - name: Build the installer and the small helpers
+        run: |
+          npm install --prefix "$RUNNER_TEMP/tools" --ignore-scripts --no-audit --no-fund @typescript/typescript6@6.0.2 @types/node@25.9.3
+          cd packages/mods
+          "$RUNNER_TEMP/tools/node_modules/.bin/tsc6" --typeRoots "$RUNNER_TEMP/tools/node_modules/@types"
+          node scripts/snapshot.ts
+          cd ../../.github/tmp-review-mods
+          swiftc window.swift -o "$RUNNER_TEMP/window"
+          swiftc -parse-as-library record.swift -o "$RUNNER_TEMP/record"
+          git config --global user.name Fixture
+          git config --global user.email fixture@example.com
+      - name: Build My Code and try the mods
+        run: node .github/tmp-review-mods/check.mjs
+      - name: Save pictures and results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.lane }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/evidence/
+          if-no-files-found: error
+          retention-days: 14
