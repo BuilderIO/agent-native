@@ -64,7 +64,7 @@ export const audition: GuideData = {
       },
       {
         id: "loudness",
-        name: "Match loudness between recordings",
+        name: "Match loudness or peak level across clips",
         values: ["verified", "unknown", "verified"],
         note: "Adobe Audition matches loudness across several clips at once. In SoundCraft’s web edition, one use of Normalize brought two clips to the same visible peak. Audacity applies one gain change to the selection you make.",
         sources: [
