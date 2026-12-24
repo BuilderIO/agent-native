@@ -1,7 +1,17 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import type { DbExec } from "@agent-native/core/db";
+import {
+  beforeAll,
+  afterAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 
 const mocks = vi.hoisted(() => ({
   execute: vi.fn(),
+  local: vi.fn(),
   exportRun: vi.fn(),
   runWithRequestContext: vi.fn(),
   writeAppState: vi.fn(),
@@ -11,9 +21,20 @@ vi.mock("@agent-native/core/application-state", () => ({
   writeAppState: mocks.writeAppState,
 }));
 
-vi.mock("@agent-native/core/db", () => ({
-  getDbExec: () => ({ execute: mocks.execute }),
-}));
+vi.mock(import("@agent-native/core/db"), async (importOriginal) => {
+  const db = await importOriginal();
+  return {
+    ...db,
+    getDbExec: (): DbExec => ({
+      execute: mocks.execute,
+      transaction: async (fn) =>
+        fn({
+          execute: (q) =>
+            typeof q === "string" ? mocks.local(q) : mocks.execute(q),
+        }),
+    }),
+  };
+});
 
 vi.mock("@agent-native/core/server", () => ({
   runWithRequestContext: mocks.runWithRequestContext,
@@ -33,7 +54,35 @@ vi.mock("../lib/rich-track-recovery.js", () => ({
 
 import { runBrainExportSweepOnce } from "./brain-export.js";
 
+function barrier() {
+  let resolve!: () => void;
+  const promise = new Promise<void>((done) => {
+    resolve = done;
+  });
+  return { promise, resolve };
+}
+
 describe("Brain export recovery sweep", () => {
+  const core = vi.importActual<typeof import("@agent-native/core/db")>(
+    "@agent-native/core/db",
+  );
+
+  beforeAll(async () => {
+    vi.stubEnv("DATABASE_URL", "pglite:memory");
+    await (
+      await core
+    )
+      .getDbExec()
+      .execute(
+        "CREATE TABLE clips_backfill_leases (lease_key text PRIMARY KEY, holder text, expires_at bigint)",
+      );
+  });
+
+  afterAll(async () => {
+    await (await core).closeDbExec();
+    vi.unstubAllEnvs();
+  });
+
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.runWithRequestContext.mockImplementation(
@@ -65,6 +114,110 @@ describe("Brain export recovery sweep", () => {
       expect(mocks.writeAppState).not.toHaveBeenCalled();
     },
   );
+
+  it("admits one sweep across workers and releases on failure without stealing a successor's lease", async () => {
+    const db = (await core).getDbExec();
+    const entered = barrier();
+    const finish = barrier();
+    let scans = 0;
+    try {
+      mocks.execute.mockImplementation(async () => {
+        scans++;
+        if (scans === 1) {
+          entered.resolve();
+          await finish.promise;
+          throw new Error("synthetic discovery failure");
+        }
+        return { rows: [] };
+      });
+      const first = runBrainExportSweepOnce();
+      await entered.promise;
+      await Promise.all(
+        Array.from({ length: 8 }, () => runBrainExportSweepOnce()),
+      );
+      const concurrentScans = scans;
+      finish.resolve();
+      await expect(first).rejects.toThrow("synthetic discovery failure");
+      expect(concurrentScans).toBe(1);
+      expect(
+        (await db.execute("SELECT holder FROM clips_backfill_leases")).rows,
+      ).toEqual([]);
+      await db.execute(
+        "INSERT INTO clips_backfill_leases VALUES ('brain-export', 'dead', 0)",
+      );
+      await runBrainExportSweepOnce();
+      expect(scans).toBe(3);
+      expect(mocks.local).toHaveBeenCalledTimes(3);
+      expect(mocks.local).toHaveBeenCalledWith(
+        "SET LOCAL max_parallel_workers_per_gather = 0",
+      );
+      expect(
+        (await db.execute("SELECT holder FROM clips_backfill_leases")).rows,
+      ).toEqual([]);
+      mocks.execute.mockImplementation(async () => {
+        await db.execute(
+          "UPDATE clips_backfill_leases SET holder = 'new-worker'",
+        );
+        return { rows: [] };
+      });
+      await expect(runBrainExportSweepOnce()).rejects.toThrow(/lease/i);
+      expect(
+        (await db.execute("SELECT holder FROM clips_backfill_leases")).rows,
+      ).toEqual([{ holder: "new-worker" }]);
+    } finally {
+      finish.resolve();
+      mocks.execute.mockReset();
+      await db.execute("DELETE FROM clips_backfill_leases");
+    }
+  });
+
+  it("keeps a slow export exclusive and leaves a successor's receipt alone after takeover", async () => {
+    const db = (await core).getDbExec();
+    const pending = (id: string) => ({
+      id,
+      owner_email: "owner@example.test",
+      session_id: "owner@example.test",
+      org_id: "org-example",
+      edits_json: "{}",
+      value: JSON.stringify({
+        recordingId: id,
+        status: "pending",
+        attempts: 0,
+        updatedAt: "2026-01-01T00:00:00Z",
+      }),
+    });
+    vi.useFakeTimers({ toFake: ["Date", "setInterval", "clearInterval"] });
+    try {
+      mocks.execute
+        .mockResolvedValueOnce({ rows: [] })
+        .mockResolvedValueOnce({ rows: [pending("one"), pending("two")] })
+        .mockResolvedValue({ rows: [] });
+      mocks.exportRun.mockImplementationOnce(async () => {
+        for (let minute = 0; minute < 6; minute++) {
+          await vi.advanceTimersByTimeAsync(60_000);
+          // Drain the heartbeat on the same PGlite connection.
+          await db.execute("SELECT 1");
+        }
+        await runBrainExportSweepOnce();
+        await db.execute(
+          "UPDATE clips_backfill_leases SET holder = 'successor' WHERE lease_key = 'brain-export'",
+        );
+        throw new Error("synthetic export failure");
+      });
+      await expect(runBrainExportSweepOnce()).rejects.toThrow(/lease/i);
+      expect(mocks.execute).toHaveBeenCalledTimes(2);
+      expect(mocks.exportRun).toHaveBeenCalledOnce();
+      expect(mocks.writeAppState).not.toHaveBeenCalled();
+      expect(
+        (await db.execute("SELECT holder FROM clips_backfill_leases")).rows,
+      ).toEqual([{ holder: "successor" }]);
+      expect(vi.getTimerCount()).toBe(0);
+    } finally {
+      vi.useRealTimers();
+      mocks.execute.mockReset();
+      await db.execute("DELETE FROM clips_backfill_leases");
+    }
+  });
 
   it("bounds pending work and records an attempt when an item throws", async () => {
     mocks.execute

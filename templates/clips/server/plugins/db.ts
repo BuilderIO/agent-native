@@ -1553,6 +1553,13 @@ export const migrations = runMigrations(
       name: "search-vectors-1024",
     }),
     viewerCopyMigration,
+    {
+      version: 122,
+      name: "clips-brain-export-discovery",
+      sql: `CREATE INDEX IF NOT EXISTS clips_brain_export_discovery_idx
+        ON application_state (updated_at, key, session_id)
+        WHERE key LIKE 'clips-brain-export-%'`,
+    },
   ]),
   { table: "clips_migrations" },
 );

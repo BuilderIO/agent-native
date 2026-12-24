@@ -1,4 +1,4 @@
-import { getDbExec } from "@agent-native/core/db";
+import { getDbExec, type DbExecQuery } from "@agent-native/core/db";
 import { runWithRequestContext } from "@agent-native/core/server";
 
 import exportToBrain from "../../actions/export-to-brain.js";
@@ -7,6 +7,12 @@ import {
   parseBrainExportState,
   writeBrainExportState,
 } from "../lib/brain-export-state.js";
+import {
+  claimLease,
+  releaseLease,
+  renewLease,
+  type RecordingLease,
+} from "../lib/recording-leases.js";
 import { recoverIdleTrackUploads } from "../lib/rich-track-recovery.js";
 import { reapExpiredUploads } from "../lib/upload-lease.js";
 import { viewerCuts } from "../lib/viewer-cuts.js";
@@ -52,10 +58,30 @@ async function* eligibleRecordings(
   }
 }
 
-async function seedRecentBrainExports(): Promise<void> {
+const SWEEP_LEASE_MS = 5 * 60_000;
+
+async function renewSweep(lease: RecordingLease) {
+  if (!(await renewLease(lease, SWEEP_LEASE_MS)))
+    throw new Error("Brain export sweep lost its lease");
+}
+
+// Limit parallelism only for the discovery queries. Never hold a connection
+// or transaction across a call to Brain.
+async function readPage(lease: RecordingLease, query: DbExecQuery) {
+  await renewSweep(lease);
+  const db = getDbExec();
+  if (!db.transaction)
+    throw new Error("Brain export discovery requires transactions");
+  return db.transaction(async (tx) => {
+    await tx.execute("SET LOCAL max_parallel_workers_per_gather = 0");
+    return tx.execute(query);
+  });
+}
+
+async function seedRecentBrainExports(lease: RecordingLease): Promise<void> {
   const now = new Date();
   const candidates = eligibleRecordings((limit, offset) =>
-    getDbExec().execute({
+    readPage(lease, {
       sql: `SELECT recordings.id, recordings.owner_email, recordings.org_id, recordings.edits_json
       FROM recordings
       INNER JOIN recording_transcripts
@@ -91,6 +117,7 @@ async function seedRecentBrainExports(): Promise<void> {
     if (batch.length === DISCOVERY_LIMIT) break;
   }
   for (const { recordingId, ownerEmail, orgId } of batch) {
+    await renewSweep(lease);
     await runWithRequestContext({ userEmail: ownerEmail, orgId }, () =>
       writeBrainExportState({
         recordingId,
@@ -104,16 +131,47 @@ async function seedRecentBrainExports(): Promise<void> {
 }
 
 export async function runBrainExportSweepOnce(): Promise<void> {
-  await seedRecentBrainExports();
+  // Scheduled requests can land on different workers sharing the same DB.
+  const lease = await claimLease("brain-export", SWEEP_LEASE_MS);
+  if (!lease) return;
+  // Keep ownership during a slow page or export. Never queue heartbeat
+  // queries behind one another when the database is under pressure.
+  let renewing: Promise<void> | undefined;
+  const heartbeat = setInterval(() => {
+    if (renewing) return;
+    renewing = renewSweep(lease)
+      .catch(() => {
+        clearInterval(heartbeat);
+        // The synchronous check before the next item or failure receipt
+        // will stop the sweep if it no longer owns the lease.
+        console.warn("[brain-export] Could not renew sweep lease");
+      })
+      .finally(() => {
+        renewing = undefined;
+      });
+  }, SWEEP_INTERVAL_MS);
+  try {
+    await seedRecentBrainExports(lease);
+    await retryBrainExports(lease);
+  } finally {
+    clearInterval(heartbeat);
+    await renewing;
+    await releaseLease(lease);
+  }
+}
+
+async function retryBrainExports(lease: RecordingLease) {
   const candidates = eligibleRecordings((limit, offset) =>
-    getDbExec().execute({
+    readPage(lease, {
       sql: `SELECT recordings.id, recordings.owner_email, recordings.org_id,
             recordings.edits_json, application_state.session_id, application_state.value
       FROM application_state
       INNER JOIN recordings
-        ON application_state.key = $1 || recordings.id
+        ON recordings.id = substr(application_state.key, length($1::text) + 1)
+        AND application_state.key = $1 || recordings.id
         AND LOWER(TRIM(application_state.session_id)) = LOWER(recordings.owner_email)
-      WHERE recordings.status = 'ready'
+      WHERE application_state.key LIKE 'clips-brain-export-%'
+        AND recordings.status = 'ready'
         AND recordings.trashed_at IS NULL
         AND (application_state.value LIKE $2 OR application_state.value LIKE $3)
       ORDER BY application_state.updated_at ASC, application_state.key, application_state.session_id
@@ -156,11 +214,14 @@ export async function runBrainExportSweepOnce(): Promise<void> {
     if (batch.length === SWEEP_LIMIT) break;
   }
   for (const { ownerEmail, recordingId, orgId, sessionId, state } of batch) {
+    await renewSweep(lease);
     try {
       await runWithRequestContext({ userEmail: ownerEmail, orgId }, () =>
         exportToBrain.run({ recordingId, retryAttempt: state.attempts + 1 }),
       );
     } catch (error) {
+      // A successor can retry the pending receipt. Never overwrite its work.
+      await renewSweep(lease);
       const attempts = state.attempts + 1;
       // The owner match ignores case, but the existing receipt key is exact.
       await runWithRequestContext({ userEmail: sessionId, orgId }, () =>
