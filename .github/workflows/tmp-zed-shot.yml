@@ -96,6 +96,9 @@ jobs:
             ${{ runner.temp }}/opened.json
             ${{ runner.temp }}/evidence/facts.json
           key: ${{ steps.cache.outputs.cache-primary-key }}
+      - name: Install again with the cached build
+        if: steps.cache.outputs.cache-hit == 'true'
+        run: node "$CHECK/check.ts" again
       - name: Make a project with a screenshot test
         run: node "$CHECK/check.ts" project
       - name: Reopen without a rebuild and open the project

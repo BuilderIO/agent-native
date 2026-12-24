@@ -207,6 +207,12 @@ const phases: Record<string, () => void> = {
       join(folder, "changes.patch"),
     );
   },
+  // With a cached build, the install command must find it and only open it.
+  again() {
+    const app = open(command(/zed zed-test-screenshot$/));
+    note({ againSeconds: app.seconds });
+    ui("again", "front", "wait 3000", "quit");
+  },
   first() {
     ui("first", "front", "wait 6000", "windows", "shot @01-first.png", "quit");
   },
