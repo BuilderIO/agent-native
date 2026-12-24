@@ -17,11 +17,12 @@
     }
   },
   "dbdiagram-io": {
-    "label": "Diagrams moved between dbdiagram.io and drawDB",
+    "label": "Diagrams moved out of dbdiagram.io",
     "total": 12,
     "passed": {},
     "counts": {
-      "drawDB": "0 of 12 diagrams came back complete. Four didn’t open in the drawDB edition Get installs, two couldn’t be reopened there, and six lost a setting for empty text fields. We made the files from our own apps’ database designs."
+      "drawDB": "0 of 12 diagrams came back complete. Four didn’t open in the drawDB edition Get installs, two couldn’t be reopened there, and six lost a setting for empty text fields. We made the files from our own apps’ database designs.",
+      "ChartDB": "0 of 12 diagrams came back complete. Six didn’t open, and six lost a setting for empty text fields. We made the files from our own apps’ database designs."
     }
   },
   "audition": {
@@ -249,7 +250,8 @@
     "total": 16,
     "passed": {},
     "counts": {
-      "DesignCraft": "5 of 16 layouts passed. We give a letter only when at least 20 layouts have a clear result. Here 16 did. Of the eleven that failed, three shifted colors, two lost front pages, two broke lines differently, one moved a frame or picture, one brought italic words back upright, one lost the space between paragraphs, and one crashed InDesign both times we opened the file DesignCraft saved. Four of the five layouts that passed come from the same project. None of the five layouts that passed had linked pictures, and all nine judged layouts with linked pictures failed, not always because of the pictures."
+      "DesignCraft": "5 of 16 layouts passed. We give a letter only when at least 20 layouts have a clear result. Here 16 did. Of the eleven that failed, three shifted colors, two lost front pages, two broke lines differently, one moved a frame or picture, one brought italic words back upright, one lost the space between paragraphs, and one crashed InDesign both times we opened the file DesignCraft saved. Four of the five layouts that passed come from the same project. None of the five layouts that passed had linked pictures, and all nine judged layouts with linked pictures failed, not always because of the pictures.",
+      "Scribus": "0 of 14 layouts came in unchanged. Thirteen had mistakes and one was empty. We only opened these files, because Scribus can’t save IDML. We give a letter only when at least 20 layouts have a clear result."
     }
   }
 }
