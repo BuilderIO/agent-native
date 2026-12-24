@@ -377,7 +377,7 @@ function checkZedTools(cwd: string, env: NodeJS.ProcessEnv) {
   const missing: string[] = [];
   const cargo = run("cargo", "--version");
   // rustup downloads the version that Zed asks for when the build starts.
-  const rustup = /toolchain .* is not installed/.test(cargo.stderr ?? "");
+  const rustup = cargo.status !== 0 && /toolchain/.test(cargo.stderr ?? "");
   const found = /^cargo 1\.(\d+)/.exec(cargo.stdout ?? "")?.[1];
   if (!rustup && Number(found ?? 0) < Number(needed))
     missing.push(

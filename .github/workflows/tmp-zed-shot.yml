@@ -60,6 +60,11 @@ jobs:
           chmod +x "$RUNNER_TEMP/bin/npx"
       - name: Prepare
         run: |
+          command -v rustup cargo || true
+          ls -l "$HOME/.cargo/bin" | sed "s#$HOME#HOME#g" || true
+          rustup toolchain list || true
+          mkdir "$RUNNER_TEMP/rust" && printf '[toolchain]\nchannel = "1.100.0"\n' > "$RUNNER_TEMP/rust/rust-toolchain.toml"
+          (cd "$RUNNER_TEMP/rust" && PATH="$README_PATH" RUSTUP_AUTO_INSTALL=0 cargo --version) || true
           swiftc "$CHECK/ui.swift" -o "$RUNNER_TEMP/ui"
           node "$CHECK/check.ts" prepare
       - id: cache
