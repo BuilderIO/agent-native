@@ -6,11 +6,11 @@ import { fireEvent, render, cleanup, within } from "@testing-library/react";
 import { it, expect, afterEach, vi } from "vitest";
 
 import feedbackCounts from "../../../scripts/store-evidence/community/december/feedback-counts.json";
-import fileGrades from "../../../scripts/store-evidence/file-grades.json";
 import readable from "../../../scripts/store-evidence/editors/readable/trials.json";
 import saves from "../../../scripts/store-evidence/editors/save/results.json";
 import designImports from "../../../scripts/store-evidence/fig-import/results.json";
 import designExports from "../../../scripts/store-evidence/figexports/chart-input.json";
+import fileGrades from "../../../scripts/store-evidence/file-grades.json";
 import { guideData } from "./guides/comparisons";
 import { alternatives } from "./store-alternatives-data";
 import { feedbackFor, pilotIds } from "./store-community-data";
