@@ -23,7 +23,7 @@ import {
   isModIndexable,
   modDetail,
 } from "./store-mod-details";
-import { modExample, stepsSample } from "./store-mod-examples";
+import { exerciseSample, modExample, stepsSample } from "./store-mod-examples";
 import { modName, modSummary } from "./store-mods-copy";
 import { mods, modsForApp, type Mod } from "./store-mods-data";
 import { reviewCopy } from "./store-review-data";
@@ -106,7 +106,8 @@ function modMarkdown(
   locale: DocsLocale,
 ) {
   const example = modExample(mod.id, locale);
-  const sample = stepsSample(mod.id, locale);
+  const sample = stepsSample(mod.id);
+  const exercise = example && exerciseSample(example);
   const path = (href: string) => sitePathForLocale(href, locale);
   const sister = "id" in detail ? detail.sister : undefined;
   const sibling = sister && storeApps.find((entry) => entry.id === sister.app);
@@ -129,7 +130,7 @@ function modMarkdown(
     ...(example ? ["", example.intro] : []),
     "",
     detail.workflow,
-    ...(sample ? ["", "~~~", sample, "~~~"] : []),
+    ...(sample ? ["", "~~~" + (example?.language ?? ""), sample, "~~~"] : []),
     ...(mod.app === "univer" ? ["", messages.store.univerLimit] : []),
     "",
     ...(example
@@ -138,8 +139,8 @@ function modMarkdown(
           "",
           example.example,
           "",
-          ...(example.sample
-            ? ["~~~" + (example.language ?? "tsv"), example.sample, "~~~", ""]
+          ...(exercise
+            ? ["~~~" + (example.language ?? "tsv"), exercise, "~~~", ""]
             : []),
         ]
       : []),

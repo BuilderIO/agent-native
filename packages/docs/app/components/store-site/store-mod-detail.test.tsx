@@ -515,6 +515,24 @@ it("shows the code that the translated steps mention", () => {
   ]);
   expect(code[0]?.dir).toBe("ltr");
   expect(container.textContent).not.toContain(example?.heading);
+  expect(screen.queryByRole("button", { name: "Copy code" })).toBeNull();
+});
+
+it("keeps the equation and its copy button with the steps that mention it", () => {
+  const mod = findMod("excalidraw-insert-equation");
+  const { container } = render(
+    <MemoryRouter>
+      <StoreModDetail mod={mod} />
+    </MemoryRouter>,
+  );
+  const code = container.querySelectorAll("pre");
+  const button = screen.getByRole("button", { name: "Copy code" });
+  const steps = code[0]?.closest("section");
+  expect(code).toHaveLength(1);
+  expect(steps?.textContent).toContain("with the sample below");
+  expect(steps?.contains(button)).toBe(true);
+  expect(steps?.textContent).not.toContain("variance");
+  expect(container.textContent).toContain("Turn it into the variance formula");
 });
 
 it.each([720, 800])(

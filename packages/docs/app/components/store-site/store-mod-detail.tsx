@@ -9,7 +9,12 @@ import {
   type ModArtwork,
   type ModComparisonDetail,
 } from "./store-mod-details";
-import { modExample, stepsSample, type ModExample } from "./store-mod-examples";
+import {
+  exerciseSample,
+  modExample,
+  stepsSample,
+  type ModExample,
+} from "./store-mod-examples";
 import { useModCopy } from "./store-mods-copy";
 import { modIcon, modImage, modVideo, type Mod } from "./store-mods-data";
 import { StoreActions } from "./store-open";
@@ -60,7 +65,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
   const copy = useModCopy();
   const { locale } = useLocale();
   const example = modExample(mod.id, locale);
-  const sample = stepsSample(mod.id, locale);
+  const sample = stepsSample(mod.id);
   const detail = modDetail(mod);
   const app = apps.find((entry) => entry.id === mod.app);
   if (!detail || !app) return null;
@@ -212,6 +217,9 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
               })}
             </p>
             {sample && <CodeSample>{sample}</CodeSample>}
+            {sample && example && (
+              <CopySample key={mod.id} sample={sample} code />
+            )}
             {mod.app === "univer" && (
               <p className="m-0 text-sm text-[var(--b-text-secondary)]">
                 {t("store.univerLimit")}
@@ -270,9 +278,33 @@ function CodeSample({ children }: { children: ReactNode }) {
   );
 }
 
-function WorkedExample({ value }: { value: ModExample }) {
+/** Its labels are English, so only pages with an English exercise show it. */
+function CopySample({ sample, code }: { sample: string; code: boolean }) {
   const [copied, setCopied] = useState<boolean>();
-  const { sample } = value;
+  return (
+    <>
+      <button
+        type="button"
+        className="cursor-pointer rounded-lg border border-solid border-[var(--b-border-default)] px-4 py-2 text-sm font-medium hover:bg-[var(--b-bg-raised)]"
+        onClick={() => {
+          void copyText(sample).then(setCopied);
+        }}
+      >
+        {code ? "Copy code" : "Copy sample data"}
+      </button>
+      <span role="status" className="w-full empty:hidden text-sm">
+        {copied === undefined
+          ? null
+          : copied
+            ? "Copied"
+            : "Select the example and copy it manually."}
+      </span>
+    </>
+  );
+}
+
+function WorkedExample({ value }: { value: ModExample }) {
+  const sample = exerciseSample(value);
   const rows = value.language
     ? undefined
     : sample?.split("\n").map((row) => row.split("\t"));
@@ -282,27 +314,10 @@ function WorkedExample({ value }: { value: ModExample }) {
         <h2 className="m-0 text-balance text-2xl font-medium leading-tight">
           {value.heading}
         </h2>
-        {sample && (
-          <button
-            type="button"
-            className="cursor-pointer rounded-lg border border-solid border-[var(--b-border-default)] px-4 py-2 text-sm font-medium hover:bg-[var(--b-bg-raised)]"
-            onClick={() => {
-              void copyText(sample).then(setCopied);
-            }}
-          >
-            {value.language ? "Copy code" : "Copy sample data"}
-          </button>
-        )}
-        <span role="status" className="w-full empty:hidden text-sm">
-          {copied === undefined
-            ? null
-            : copied
-              ? "Copied"
-              : "Select the example and copy it manually."}
-        </span>
+        {sample && <CopySample sample={sample} code={!!value.language} />}
       </div>
       <div className="flex min-w-0 flex-col gap-4">
-        {value.language && <CodeSample>{sample}</CodeSample>}
+        {sample && value.language && <CodeSample>{sample}</CodeSample>}
         {rows && (
           <div className="overflow-x-auto rounded-xl border border-solid border-[var(--b-border-subtle)]">
             <table

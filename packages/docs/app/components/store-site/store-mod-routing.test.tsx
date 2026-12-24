@@ -8,6 +8,7 @@ import sourceLock from "../../../../../mods/source-lock.json" with { type: "json
 import index from "../../../public/mods/index.json" with { type: "json" };
 import { socialCards } from "../../../scripts/social-cards";
 import deDE from "../../i18n/de-DE";
+import enUS from "../../i18n/en-US";
 import Detail, { loader, meta } from "../../routes/apps.mods.$slug";
 import { agentNativeSocialImageUrl } from "../../seo";
 import { canonicalPathForPath } from "../docs-seo";
@@ -155,6 +156,15 @@ it("adds the code that the translated steps mention to their markdown", () => {
   const path = "/de-de/apps/mods/excalidraw-insert-equation/";
   const page = buildModPages("de-DE", deDE).find((item) => item.path === path);
   expect(page?.markdown).toContain("~~~\n\\sigma = \\sqrt{");
+});
+
+it("puts the equation before the exercise in the English markdown", () => {
+  const path = "/apps/mods/excalidraw-insert-equation/";
+  const page = buildModPages("en-US", enUS).find((item) => item.path === path);
+  const parts = page?.markdown.split("~~~latex\n\\sigma = \\sqrt{");
+  expect(parts).toHaveLength(2);
+  expect(parts?.[0]).not.toContain("## Turn it into the variance formula");
+  expect(parts?.[1]).toContain("## Turn it into the variance formula");
 });
 
 it("keeps the SVG-Edit catalog guide accessible but out of search", () => {
