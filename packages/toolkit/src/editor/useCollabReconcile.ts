@@ -1448,8 +1448,18 @@ export function useCollabReconcile({
           let baseDoc = parse?.(editor, planBase) ?? null;
           // This editor took in a newer body while the save was out. What that
           // body brought was on screen too, so an edit made to it since is as
-          // new as one made to the sent text: the base holds both.
-          if (answered && answered.writtenOn !== authoritativeBase.value) {
+          // new as one made to the sent text: the base holds both. A sent text
+          // that builds on that body, as on this editor's own earlier save,
+          // holds both already.
+          if (
+            answered &&
+            answered.writtenOn !== authoritativeBase.value &&
+            !scheduledCallbacks.serverHoldsLiveChanges?.(
+              answered.writtenOn,
+              answered.sent,
+              authoritativeBase.value,
+            )
+          ) {
             const writtenOnDoc = parse?.(editor, answered.writtenOn) ?? null;
             const takenInDoc = parse?.(editor, authoritativeBase.value) ?? null;
             const plan =

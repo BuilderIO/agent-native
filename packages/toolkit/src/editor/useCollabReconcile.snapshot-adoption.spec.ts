@@ -1021,6 +1021,79 @@ describe("useCollabReconcile — snapshot adoption", () => {
       },
     );
 
+    it("stays deleted when an earlier save of the same paragraph is answered first", async () => {
+      vi.useFakeTimers();
+      const tabs = makeTabs(1, {
+        visible: true,
+        adoption: "server",
+        seed: SEED,
+      });
+      tabs.registerTyping();
+      const byAgent = (body: string) =>
+        body.replace("Echo paragraph.", "Echo paragraph. Agent.");
+      try {
+        tabs.setOptions({
+          isEditorFocused: () => false,
+          serverHoldsLiveChanges: holds,
+        });
+        const first = { ...FIRST, value: SEED };
+        tabs.render(first);
+        await act(async () => vi.advanceTimersByTimeAsync(30));
+        tabs.type(0, " Hel", 17);
+        const early = SEED.replace("Alpha paragraph.", "Alpha paragraph. Hel");
+        expect(tabs.markdown()).toEqual([early]);
+        tabs.type(0, "lo WORD", 21);
+        const sent = early.replace("Hel", "Hello WORD");
+        expect(tabs.markdown()).toEqual([sent]);
+
+        tabs.setTabOptions(0, {
+          acknowledgedLocalSnapshot: {
+            value: early,
+            revision: "revision-2",
+            updatedAt: "2024-01-01T00:00:02.000Z",
+            sequence: 1,
+          },
+        });
+        tabs.saveRevision("revision-2");
+        tabs.render({
+          value: early,
+          revision: "revision-2",
+          updatedAt: "2024-01-01T00:00:02.000Z",
+        });
+        await act(async () => vi.advanceTimersByTimeAsync(1000));
+        tabs.rewrite(
+          0,
+          "Alpha paragraph. Hello WORD",
+          "Alpha paragraph. Hello",
+        );
+        tabs.rewrite(0, "Charlie paragraph.", "Charlie paragraph. more");
+
+        const answer = {
+          value: byAgent(sent),
+          revision: "revision-3",
+          updatedAt: "2024-01-01T00:00:03.000Z",
+        };
+        tabs.setTabOptions(0, {
+          mergedLocalSave: {
+            sent,
+            value: answer.value,
+            revision: answer.revision,
+          },
+        });
+        tabs.saveRevision(answer.revision);
+        tabs.render(answer);
+        for (let turn = 0; turn < 8; turn += 1) {
+          await act(async () => vi.advanceTimersByTimeAsync(1000));
+          tabs.settleAdoptions();
+        }
+        expect(tabs.markdown()).toEqual([
+          byAgent(typed(early.replace("Hel", "Hello"))),
+        ]);
+      } finally {
+        tabs.dispose();
+      }
+    });
+
     it("takes in sent text the tab never showed, which nobody deleted", async () => {
       const { tabs } = await deleteWhileSaving(false);
       try {
