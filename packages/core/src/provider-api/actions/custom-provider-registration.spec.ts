@@ -28,6 +28,7 @@ it("asks a person before saving, and names the address and keys", async () => {
   ) => boolean | Promise<boolean>;
 
   expect(action.allowPersistentApproval).toBe(false);
+  expect(action.approvalProof).toBe("review-page");
   expect(await needsApproval(upsert)).toBe(true);
   for (const operation of ["list", "get", "delete"]) {
     expect(await needsApproval({ ...upsert, operation })).toBe(false);

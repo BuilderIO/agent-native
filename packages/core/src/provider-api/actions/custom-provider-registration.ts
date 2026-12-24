@@ -130,7 +130,10 @@ export function createCustomProviderRegistrationAction<
         (args as RegistrationArgs).operation,
       ),
     allowPersistentApproval: false,
+    approvalProof: "review-page",
     approvalLabel: (args) =>
+      registrationApprovalLabel(args as RegistrationArgs),
+    approvalNotice: (args) =>
       registrationApprovalLabel(args as RegistrationArgs),
     description:
       options.description ??

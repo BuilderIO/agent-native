@@ -1701,6 +1701,39 @@ describe("provider API runtime", () => {
     },
   );
 
+  it("keeps an https custom provider's key off plain http", async () => {
+    const fetchMock = vi.mocked(globalThis.fetch);
+    resolveCredential.mockResolvedValue("partner-token");
+    await expect(
+      createProviderApiRuntime({
+        appId: "analytics",
+        providerIds: ["grafana"],
+        getCredentialContext: () => credentialContext,
+        getCustomProviders: async () => [
+          {
+            id: "partner-api",
+            scope: "org",
+            scopeId: "org-1",
+            label: "Partner API",
+            baseUrl: "https://partner-api.example.test",
+            auth: { type: "bearer", credentialKey: "PARTNER_TOKEN" },
+            docsUrls: [],
+            allowedHostSuffixes: ["files.example.test"],
+            defaultHeaders: {},
+            notes: "",
+            createdAt: 0,
+            updatedAt: 0,
+            addressApproved: true,
+          },
+        ],
+      }).executeRequest({
+        provider: "partner-api",
+        path: "http://files.example.test/records",
+      }),
+    ).rejects.toMatchObject({ errorCode: "key_needs_https" });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it.each([
     {
       description: "a different workspace connection",

@@ -3917,13 +3917,23 @@ async function executeCustomProviderApiRequest(
 
 /**
  * A key goes to an address its own settings allow. A key without address
- * settings goes only to an address a person approved for this provider.
+ * settings goes only to an address a person approved for this provider. An
+ * https provider's keys never go out over plain http, on any allowed host.
  */
 async function assertCustomProviderAddress(
   customConfig: CustomProviderConfig,
   credential: Omit<ProviderApiResolvedCredential, "value">,
   url: URL,
 ): Promise<void> {
+  if (
+    url.protocol !== "https:" &&
+    new URL(customConfig.baseUrl).protocol === "https:"
+  ) {
+    fail(
+      `The key "${credential.key}" is only sent over https to "${customConfig.label}". Use https://${url.host} instead.`,
+      { errorCode: "key_needs_https", statusCode: 403 },
+    );
+  }
   const policy = await keyAddressPolicy(
     {
       name: credential.key,

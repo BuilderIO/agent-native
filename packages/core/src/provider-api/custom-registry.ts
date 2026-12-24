@@ -135,6 +135,11 @@ export async function validateCustomBaseUrl(rawUrl: string): Promise<URL> {
       `Custom provider base URL must use https: or http: (got ${url.protocol})`,
     );
   }
+  if (url.username || url.password) {
+    throw new Error(
+      "Custom provider base URL can't contain a username or password. Save them as keys and use basic auth.",
+    );
+  }
   if (await isBlockedExtensionUrlWithDns(url.href)) {
     throw new Error(
       `Custom provider base URL resolves to a private/internal address — SSRF not allowed.`,

@@ -338,9 +338,10 @@ export async function getResolvedKeyAllowlist(
 }
 
 /**
- * What a key's address settings say about sending it to `url`. "unlisted"
- * means nobody chose addresses for this key and `url` isn't the key's known
- * provider, so the caller needs its own approval to send it there.
+ * What a key's address settings say about sending it to `url`. "refused"
+ * means a person chose addresses for this key and `url` isn't one of them.
+ * "unlisted" means `url` is outside the key's known provider and no choice
+ * rules it out, so the caller needs its own approval to send it there.
  */
 export async function keyAddressPolicy(
   ref: ResolvedKeyReference,
@@ -355,10 +356,9 @@ export async function keyAddressPolicy(
   if (validateUrlAllowlist(url, effectiveUrlAllowlist(ref.name, stored))) {
     return "allowed";
   }
-  const chosen = stored?.length
-    ? stored
-    : getRequiredSecret(ref.name)?.urlAllowlist;
-  return chosen?.length ? "refused" : "unlisted";
+  return stored?.length && !validateUrlAllowlist(url, stored)
+    ? "refused"
+    : "unlisted";
 }
 
 function getWorkspaceScopeId(userScopeId: string): string {

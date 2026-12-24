@@ -541,6 +541,12 @@ describe("keyAddressPolicy", () => {
       "https://github.example.test",
       "refused",
     ],
+    [
+      "GITHUB_TOKEN",
+      ["https://github.example.test"],
+      "https://github.example.test",
+      "unlisted",
+    ],
   ])(
     "%s with addresses %j sent to %s is %s",
     async (name, stored, url, policy) => {
