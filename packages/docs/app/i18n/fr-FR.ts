@@ -1171,7 +1171,8 @@ const frFR = {
       "Avec le framework Agent-Native, utilisateurs et agents partagent outils et données pour personnaliser l’application ensemble.",
     download: "Télécharger pour macOS",
     apps: "Applications",
-    intro: "Découvrez des applications gratuites et open source dont vous pouvez personnaliser chaque partie.",
+    intro:
+      "Découvrez des applications gratuites et open source dont vous pouvez personnaliser chaque partie.",
     search: "Rechercher une application",
     results: "Résultats",
     more: "Autres applications",

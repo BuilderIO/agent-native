@@ -1156,7 +1156,8 @@ const ptBR = {
       "Com o framework Agent-Native, pessoas e agentes usam as mesmas ferramentas e dados para personalizar o aplicativo juntos.",
     download: "Baixar para macOS",
     apps: "Aplicativos",
-    intro: "Explore apps gratuitos de código aberto em que você pode personalizar qualquer parte.",
+    intro:
+      "Explore apps gratuitos de código aberto em que você pode personalizar qualquer parte.",
     search: "Buscar aplicativos",
     results: "Resultados",
     more: "Mais aplicativos",
