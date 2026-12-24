@@ -792,12 +792,10 @@ export const pictureCredit = (src: string) => credits.get(src);
 
 /** Whether a clip's license asks for a credit. Public domain and our own work don't. */
 export function needsCredit(src: string) {
-  const {
-    prefix,
-    maker,
-    suffix = "",
-  } = credits.get(src.split("?")[0] ?? src) ?? {};
-  return /\b(MIT|Apache|BSD|GPL|CC BY)\b/.test(
-    [prefix, maker, suffix].join(""),
+  const credit = credits.get(src.split("?")[0] ?? src);
+  if (!credit) return false;
+  return [credit, ...(credit.more ?? [])].some(
+    ({ prefix, maker, suffix = "" }) =>
+      /\b(MIT|Apache|BSD|GPL|CC BY)\b/.test(prefix + maker + suffix),
   );
 }
