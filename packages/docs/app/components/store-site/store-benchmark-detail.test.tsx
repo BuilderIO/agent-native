@@ -179,6 +179,7 @@ it.each([undefined, "fr-FR"] as const)(
   "keeps each app’s link, description and mods with it in every list (%s)",
   async (locale) => {
     let described = 0;
+    let lists = 0;
     for (const guideEntry of alternatives) {
       const { slug } = guideEntry;
       const { order = [] } = guideScores(guideEntry);
@@ -195,18 +196,21 @@ it.each([undefined, "fr-FR"] as const)(
       const ids = page.items.map(({ path }) => path.split("/").at(3) ?? "");
       inOrder(ids);
       inOrder([...new Set(page.tasks.map(({ mod }) => mod.app))]);
-      // The links to the Store below the page, and the ones to each section.
-      for (const pattern of [
-        /href="[^"]*\/apps\/store\/([^/"]+)\/"/g,
-        /href="#option-([^"]+)"/g,
-      ])
-        inOrder([
-          ...new Set(
-            [...html.matchAll(pattern)]
-              .map((match) => match.at(1) ?? "")
-              .filter((id) => ids.includes(id)),
-          ),
-        ]);
+      const linked = (part: string, pattern: RegExp) => [
+        ...new Set(
+          [...part.matchAll(pattern)]
+            .map((match) => match.at(1) ?? "")
+            .filter((id) => ids.includes(id)),
+        ),
+      ];
+      inOrder(linked(html, /href="#option-([^"]+)"/g));
+      // The lists of links to the Store. In the sections, an app with a review
+      // links to that instead, so those links are checked one by one below.
+      for (const [nav] of html.matchAll(/<nav\b.*?<\/nav>/gs)) {
+        const list = linked(nav, /href="[^"]*\/apps\/store\/([^/"]+)\/"/g);
+        inOrder(list);
+        if (list.length > 1) lists += 1;
+      }
       const sections = html.split('id="option-').slice(1);
       for (const [i, id] of ids.entries()) {
         const section = sections.find((part) => part.startsWith(id + '"'));
@@ -235,6 +239,7 @@ it.each([undefined, "fr-FR"] as const)(
       }
     }
     expect(described > 0).toBe(locale === "fr-FR");
+    if (!locale) expect(lists).toBeGreaterThan(0);
   },
   60_000,
 );
