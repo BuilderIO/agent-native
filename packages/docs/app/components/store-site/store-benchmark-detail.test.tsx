@@ -1,3 +1,5 @@
+import { ok } from "node:assert/strict";
+
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
@@ -156,6 +158,29 @@ it("puts the app with the best Overall first on every comparison page", async ()
     expect(columns, slug).toEqual(order.filter((id) => columns.includes(id)));
   }
 }, 60_000);
+
+it("keeps an app without an Overall in its place beside a graded one", () => {
+  const guide = alternatives.find(({ slug }) => slug === "indesign");
+  ok(guide);
+  // Scribus is first in the guide. Its file test holds its Overall back.
+  const rows = guideScores(guide).rows.map((row) =>
+    row.id === "scribus"
+      ? { ...row, compatibility: undefined, testing: true }
+      : row,
+  );
+  const overall = (id: string) => {
+    const row = rows.find((item) => item.id === id);
+    ok(row);
+    return appValues(guideScore(row)).overall;
+  };
+  expect(overall("scribus")).toBeNull();
+  expect(overall("designcraft")).not.toBeNull();
+  expect(scoreOrder("indesign", rows)).toEqual(["scribus", "designcraft"]);
+  expect(scoreOrder("indesign", rows, true)).toEqual([
+    "designcraft",
+    "scribus",
+  ]);
+});
 
 it("ranks each app against the original picked for it", () => {
   const rows = benchmarkRows();
