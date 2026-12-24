@@ -6,6 +6,7 @@ import {
 } from "react-router";
 
 import { sitePathForLocale } from "../components/docs-locale";
+import { searchTitles } from "../components/store-site/search-titles";
 import { AppDetail } from "../components/store-site/store-apps";
 import { apps, appScreenshots } from "../components/store-site/store-content";
 import {
@@ -49,7 +50,13 @@ export const meta: MetaFunction<typeof loader, { root: typeof rootLoader }> = ({
   const messages = matches.at(0)?.loaderData.messages;
   const copy = (messages?.store as typeof enUS.store | undefined) ?? enUS.store;
   const { path, title, description, listed } = storeAppPage(app, copy);
-  const tags = pageMeta(title, app.name, description, loaderData.card);
+  const searchTitle = params.locale ? undefined : searchTitles[path];
+  const tags = pageMeta(
+    searchTitle ?? title,
+    app.name,
+    description,
+    loaderData.card,
+  );
   if (!listed || !STORE_SITE_ENABLED || params.locale) {
     return [...tags, { name: "robots", content: "noindex" }];
   }

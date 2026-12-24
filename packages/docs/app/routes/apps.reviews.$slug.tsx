@@ -7,6 +7,7 @@ import {
 
 import { reviewFor } from "../components/store-site/guides";
 import { makerWindows } from "../components/store-site/guides/maker-windows";
+import { searchTitles } from "../components/store-site/search-titles";
 import { StoreReview } from "../components/store-site/store-review";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import { socialCard } from "../lib/social-card.server";
@@ -31,14 +32,15 @@ export function loader({
 export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
   if (!loaderData) return [{ name: "robots", content: "noindex" }];
   const { title, description, path, window, name } = loaderData.review;
+  const searchTitle = searchTitles[path] ?? title;
   const url = SITE_URL + path;
   const useDefault = window && makerWindows.has(window.src);
   return withDefaultSocialImage([
-    { title },
+    { title: searchTitle },
     { name: "description", content: description },
     { name: "robots", content: "max-image-preview:large" },
     { property: "og:type", content: "article" },
-    { property: "og:title", content: title },
+    { property: "og:title", content: searchTitle },
     { property: "og:description", content: description },
     ...storeSocialImageMeta(loaderData.card, title),
     {
