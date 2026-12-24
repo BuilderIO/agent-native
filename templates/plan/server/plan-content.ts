@@ -1,5 +1,8 @@
 import {
+  defaultTreeAdapter,
+  html as htmlSpec,
   parse as parseHtmlDocument,
+  parseFragment as parseHtmlFragment,
   serialize as serializeHtml,
   type DefaultTreeAdapterTypes,
   type Token,
@@ -695,27 +698,28 @@ function filterHtmlChildren(
   return changed;
 }
 
-function findChildElement(
-  parent: DefaultTreeAdapterTypes.ParentNode | undefined,
-  tagName: string,
-): DefaultTreeAdapterTypes.Element | undefined {
-  return parent?.childNodes.find(
-    (child): child is DefaultTreeAdapterTypes.Element =>
-      "tagName" in child && child.tagName === tagName,
+function parseBlockHtml(
+  value: string,
+): DefaultTreeAdapterTypes.DocumentFragment {
+  const container = defaultTreeAdapter.createElement(
+    "div",
+    htmlSpec.NS.HTML,
+    [],
   );
+  return parseHtmlFragment(container, value);
 }
 
 // Markup that needs no change comes back as authored, not reserialized, so
 // stored blocks and text patches against them keep matching.
 function filterHtmlFragment(value: string, filter: HtmlFilter): string {
   let out = value;
-  for (let pass = 0; pass < STORED_HTML_MAX_PASSES; pass += 1) {
-    const document = parseHtmlDocument(out);
-    if (!filterHtmlChildren(document, filter)) return out;
-    const body = findChildElement(findChildElement(document, "html"), "body");
-    out = body ? serializeHtml(body) : "";
+  for (let pass = 0; pass <= STORED_HTML_MAX_PASSES; pass += 1) {
+    const fragment = parseBlockHtml(out);
+    if (!filterHtmlChildren(fragment, filter)) return out;
+    out = serializeHtml(fragment);
   }
-  throw new Error("Plan block HTML did not settle after sanitizing.");
+  console.warn("[plan-content] dropped block html that did not settle");
+  return "";
 }
 
 export function sanitizeStoredPlanHtml(value: string): string {
@@ -781,9 +785,9 @@ function sanitizeStoredWireframeHtml(
   value: string,
   renderMode?: PlanWireframeBlock["data"]["renderMode"],
 ): string {
-  const sanitized = sanitizeCustomHtml(value);
-  if (renderMode === "design") return sanitized;
-  return sanitizeWireframeHtmlClasses(sanitized);
+  return sanitizeCustomHtml(
+    renderMode === "design" ? value : sanitizeWireframeHtmlClasses(value),
+  );
 }
 
 function sanitizeBlock(block: PlanBlock): PlanBlock {
@@ -3578,9 +3582,14 @@ function renderXRayMeterHtml(compact: boolean) {
 
 function renderDiagramHtml(data: PlanDiagramBlock["data"]) {
   if (data.html?.trim()) {
+    // Reserialized so markup left open in the block can't absorb what follows.
+    const html = filterHtmlFragment(
+      serializeHtml(parseBlockHtml(data.html)),
+      DIAGRAM_HTML_FILTER,
+    );
     return `<div class="standalone-diagram-fragment">
       ${data.css ? `<style>${data.css}</style>` : ""}
-      ${data.html}
+      ${html}
       ${data.caption ? `<p class="caption">${escapeHtml(data.caption)}</p>` : ""}
     </div>`;
   }

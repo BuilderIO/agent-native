@@ -207,10 +207,9 @@ export function sanitizeWireframeHtml(
   if (typeof DOMParser === "undefined" || typeof document === "undefined") {
     return fallbackStrip(html, { stripWireframeThemeClasses });
   }
-  const doc = new DOMParser().parseFromString(html, "text/html");
-  doc.querySelectorAll(BLOCKED_TAGS).forEach((el) => el.remove());
-  sanitizeElementAttributes(doc.body, { stripWireframeThemeClasses });
-  return doc.body.innerHTML;
+  return sanitizeFragment(html, (root) =>
+    sanitizeTree(root, BLOCKED_TAGS, { stripWireframeThemeClasses }),
+  );
 }
 
 export function sanitizeDiagramHtml(html: string | undefined): string {
@@ -225,11 +224,13 @@ export function sanitizeDiagramHtml(html: string | undefined): string {
         ),
     );
   }
-  const doc = new DOMParser().parseFromString(html, "text/html");
-  doc.querySelectorAll(DIAGRAM_BLOCKED_TAGS).forEach((el) => el.remove());
-  sanitizeElementAttributes(doc.body, { stripRuntimeDirectives: true });
-  normalizeDiagramArrows(doc.body);
-  return doc.body.innerHTML;
+  return sanitizeFragment(html, (root) => {
+    const changed = sanitizeTree(root, DIAGRAM_BLOCKED_TAGS, {
+      stripRuntimeDirectives: true,
+    });
+    normalizeDiagramArrows(root);
+    return changed;
+  });
 }
 
 export function sanitizeWireframeCss(css: string | undefined): string {
@@ -330,39 +331,39 @@ function splitSelectorList(selectors: string): string[] {
   return parts;
 }
 
-function sanitizeElementAttributes(
+function sanitizeTree(
   root: ParentNode,
+  blockedTags: string,
   options?: SanitizeElementOptions,
-) {
+): boolean {
+  let changed = false;
+  root.querySelectorAll(blockedTags).forEach((el) => {
+    el.remove();
+    changed = true;
+  });
   root.querySelectorAll<HTMLElement>("*").forEach((el) => {
     if (animatesLinkTarget(el)) {
       el.remove();
+      changed = true;
       return;
     }
     for (const attr of Array.from(el.attributes)) {
       const name = attr.name.toLowerCase();
-      if (name.startsWith("on")) {
-        el.removeAttribute(attr.name);
-        continue;
-      }
+      const isRuntimeDirective =
+        name.startsWith("@") ||
+        name.startsWith("x-on:") ||
+        name.startsWith(":on") ||
+        name.startsWith("x-bind:on") ||
+        name === ":style" ||
+        name === "x-bind:style";
       if (
-        options?.stripRuntimeDirectives &&
-        (name.startsWith("@") ||
-          name.startsWith("x-on:") ||
-          name.startsWith(":on") ||
-          name.startsWith("x-bind:on") ||
-          name === ":style" ||
-          name === "x-bind:style")
+        name.startsWith("on") ||
+        (options?.stripRuntimeDirectives && isRuntimeDirective) ||
+        (URL_ATTRS.has(name) && !isSafeUrl(attr.value)) ||
+        (name === "style" && DANGEROUS_STYLE.test(attr.value))
       ) {
         el.removeAttribute(attr.name);
-        continue;
-      }
-      if (URL_ATTRS.has(name) && !isSafeUrl(attr.value)) {
-        el.removeAttribute(attr.name);
-        continue;
-      }
-      if (name === "style" && DANGEROUS_STYLE.test(attr.value)) {
-        el.removeAttribute(attr.name);
+        changed = true;
         continue;
       }
       if (name === "class" && options?.stripWireframeThemeClasses) {
@@ -375,7 +376,29 @@ function sanitizeElementAttributes(
       }
     }
     if (el instanceof HTMLTemplateElement) {
-      sanitizeElementAttributes(el.content, options);
+      if (sanitizeTree(el.content, blockedTags, options)) changed = true;
     }
   });
+  return changed;
+}
+
+const MAX_SANITIZE_PASSES = 5;
+
+// Serializing a tree and parsing it again can produce a different tree, so the
+// returned string is one whose own parse needed no change. The inert <div>
+// parses it exactly as the block's innerHTML will.
+function sanitizeFragment(
+  html: string,
+  sanitize: (root: HTMLElement) => boolean,
+): string {
+  const inert = new DOMParser().parseFromString("<!doctype html>", "text/html");
+  let out = html;
+  for (let pass = 0; pass <= MAX_SANITIZE_PASSES; pass += 1) {
+    const root = inert.createElement("div");
+    root.innerHTML = out;
+    const changed = sanitize(root);
+    if (pass > 0 && !changed) return out;
+    out = root.innerHTML;
+  }
+  return "";
 }

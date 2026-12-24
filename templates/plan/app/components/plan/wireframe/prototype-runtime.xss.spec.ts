@@ -64,9 +64,10 @@ describe("prototype runtime — attribute-binding XSS (CRITICAL)", () => {
     const screen = `<div x-data='{ "a": "\\u0001javascript:run()", "b": "docs/page.html" }'><a :href="a">One</a><a :href="b">Two</a></div>`;
     const { root, cleanup } = mount(screen);
     await flush();
-    const [first, second] = Array.from(root.querySelectorAll("a"));
-    expect(first.getAttribute("href")).toBeNull();
-    expect(second.getAttribute("href")).toBe("docs/page.html");
+    const hrefs = Array.from(root.querySelectorAll("a"), (link) =>
+      link.getAttribute("href"),
+    );
+    expect(hrefs).toEqual([null, "docs/page.html"]);
     cleanup();
   });
 });
