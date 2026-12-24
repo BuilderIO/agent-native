@@ -2,6 +2,8 @@
 
 Select something in a frame and press **Shift+3**. The frame tilts back and its layers spread apart. Hover a layer to see its name. Click to return to the canvas with that layer selected.
 
+Shift+U does the same, for keyboards where Shift+3 already has another job (Hungarian, Bulgarian, Canadian French PC, Thai Pattachote, Polish and Dvorak-Left).
+
 If another layer covers your selection, the picked layer and its children stay on top for a moment. A click or key press ends the reveal. The layer order in your file stays the same, and inspecting layers adds nothing to Undo.
 
 With no selection, FigCraft uses the frame at the centre of the canvas or the nearest frame. A page of loose layers works too.

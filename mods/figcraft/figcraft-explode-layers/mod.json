@@ -3,7 +3,7 @@
   "id": "figcraft-explode-layers",
   "app": "figcraft",
   "title": "Explode layers",
-  "description": "Tilt the current frame in 3D on the canvas and spread its layers with soft shadows to inspect and select buried layers without changing the document.",
+  "description": "Tilt the current frame in 3D on the canvas and spread its layers with soft shadows to inspect and select buried layers without changing the document. Shift+U does the same as Shift+3, for keyboards where Shift+3 already has another job (Hungarian, Bulgarian, Canadian French PC, Thai Pattachote, Polish and Dvorak-Left).",
   "summary": "Pull the current frame's layers apart in 3D on the canvas.",
   "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
   "version": 2,
