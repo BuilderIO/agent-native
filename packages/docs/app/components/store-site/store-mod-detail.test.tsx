@@ -358,12 +358,12 @@ const withPage = aloneMods.filter((mod) => {
   return !!detail && "id" in detail;
 });
 
-// oracle-change: Batch has no page of its own, so only its listing and cards
-// play the clip.
-it("gives every clip that plays alone a page, except Batch", () => {
+// oracle-change: Batch and Today three have no page of their own, so only their
+// listings and cards play the clip.
+it("gives every clip that plays alone a page, except Batch and Today three", () => {
   expect(
     aloneMods.filter((mod) => !withPage.includes(mod)).map((mod) => mod.id),
-  ).toEqual(["squoosh-batch-compression"]);
+  ).toEqual(["squoosh-batch-compression", "super-productivity-focus3"]);
 });
 
 it.each(withPage.map((mod) => mod.id))(

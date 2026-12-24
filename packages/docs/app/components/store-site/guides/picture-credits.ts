@@ -633,5 +633,26 @@ credits.set("/store-preview/guides/lightroom/lightcraft-temp-clip.mp4", {
   suffix:
     ", Prints and Photographs Division. Small demo pictures included with LightCraft, MIT or Apache-2.0.",
 });
+for (const app of ["deckcraft", "pdfcraft"]) {
+  credits.set(`/store-preview/apps/${app}-clip.mp4`, {
+    prefix:
+      "Photos: Heceta Head Lighthouse, Yachats, Oregon; Point Montara Lighthouse, Montara, California; Point Arena Lighthouse in California; Flowers at the Desert Botanical Garden, Phoenix, Arizona; and Sunset over the desert, Yuma County, Arizona. ",
+    maker: "Carol M. Highsmith Archive, Library of Congress",
+    href: "https://www.loc.gov/item/2011630340/",
+    suffix:
+      ", Prints and Photographs Division. Matterhorn photo by Tingwei Zhang on Unsplash. All cropped.",
+  });
+}
+credits.set("/store-preview/apps/effectcraft-clip.mp4", {
+  prefix: "Sample project: EffectCraft Intro, included with ",
+  maker: "EffectCraft",
+  href: "https://github.com/storytold/effectcraft",
+  suffix:
+    ". Copyright (c) 2026 ArtCraft Team and the EffectCraft contributors, MIT License.",
+});
+credits.set("/store-preview/mods/super-productivity-focus3.mp4", {
+  prefix: "",
+  maker: "Sample tasks made up by us.",
+});
 
 export const pictureCredit = (src: string) => credits.get(src);

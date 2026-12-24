@@ -188,6 +188,16 @@ const siteClips: Record<string, ModClip> = {
       alt: "A lighthouse photo in Squoosh goes through the Web hero, Avatar and Tiny PNG compression recipes in turn. The format, settings and file size shown change with each recipe, then it returns to Web hero.",
     },
   },
+  "super-productivity-focus3": {
+    src: "/store-preview/mods/super-productivity-focus3.mp4?v=47521b0b4c",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/super-productivity-focus3-result.webp?v=1df6d9631b",
+      alt: "Super Productivity's Today list with ten tasks, two of them starred. Starring a third leaves only the three starred tasks open; removing its star brings the full list back.",
+    },
+  },
 };
 
 export function modVideo(mod: Mod): ModClip | undefined {
