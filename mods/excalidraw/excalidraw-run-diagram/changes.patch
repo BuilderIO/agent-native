@@ -46,17 +46,17 @@ index 000000000..8ae2c315d
 +    getRunOrigins(app, state).length > 0,
 +});
 diff --git a/packages/excalidraw/actions/index.ts b/packages/excalidraw/actions/index.ts
-index a556bfbea..9b9213c67 100644
+index a556bfbea..2b609eca3 100644
 --- a/packages/excalidraw/actions/index.ts
 +++ b/packages/excalidraw/actions/index.ts
-@@ -6,6 +6,7 @@ export {
-   actionSendToBack,
- } from "./actionZindex";
- export { actionSelectAll } from "./actionSelectAll";
+@@ -84,6 +84,7 @@ export { actionToggleObjectsSnapMode } from "./actionToggleObjectsSnapMode";
+ export { actionToggleStats } from "./actionToggleStats";
+ export { actionUnbindText, actionBindText } from "./actionBoundText";
+ export { actionLink } from "./actionLink";
 +export { actionRunDiagram } from "./actionRunDiagram";
- export { actionDuplicateSelection } from "./actionDuplicateSelection";
- export {
-   actionChangeStrokeColor,
+ export { actionToggleElementLock } from "./actionElementLock";
+ export { actionToggleLinearEditor } from "./actionLinearEditor";
+ 
 diff --git a/packages/excalidraw/actions/shortcuts.ts b/packages/excalidraw/actions/shortcuts.ts
 index 451609dff..08c981792 100644
 --- a/packages/excalidraw/actions/shortcuts.ts
@@ -78,29 +78,29 @@ index 451609dff..08c981792 100644
    duplicateSelection: [
      getShortcutKey("CtrlOrCmd+D"),
 diff --git a/packages/excalidraw/actions/types.ts b/packages/excalidraw/actions/types.ts
-index 71ac9f4ab..85e435260 100644
+index 71ac9f4ab..37895c4f2 100644
 --- a/packages/excalidraw/actions/types.ts
 +++ b/packages/excalidraw/actions/types.ts
-@@ -53,6 +53,7 @@ export type ActionName =
-   | "bringToFront"
-   | "copyStyles"
-   | "selectAll"
-+  | "runDiagram"
-   | "pasteStyles"
-   | "gridMode"
+@@ -58,6 +58,7 @@ export type ActionName =
    | "zenMode"
+   | "objectsSnapMode"
+   | "stats"
++  | "runDiagram"
+   | "changeStrokeColor"
+   | "changeBackgroundColor"
+   | "changeFillStyle"
 diff --git a/packages/excalidraw/components/App.tsx b/packages/excalidraw/components/App.tsx
-index cf2ef3ca6..ed20c3f7c 100644
+index cf2ef3ca6..3301aeb2a 100644
 --- a/packages/excalidraw/components/App.tsx
 +++ b/packages/excalidraw/components/App.tsx
-@@ -27,6 +27,7 @@ import {
-   actionSendToBack,
-   actionToggleGridMode,
-   actionToggleStats,
+@@ -35,6 +35,7 @@ import {
+   actionToggleElementLock,
+   actionToggleLinearEditor,
+   actionToggleObjectsSnapMode,
 +  actionRunDiagram,
-   actionToggleZenMode,
-   actionUnbindText,
-   actionBindText,
+   actionToggleCropEditor,
+ } from "../actions";
+ import { createRedoAction, createUndoAction } from "../actions/actionHistory";
 @@ -408,9 +409,13 @@ import {
  } from "../cursor";
  import { Emitter } from "../emitter";
@@ -150,7 +150,7 @@ index cf2ef3ca6..ed20c3f7c 100644
  
      return (
        <div
-@@ -1703,6 +1721,26 @@ class App extends React.Component<AppProps, AppState> {
+@@ -1652,6 +1670,26 @@ class App extends React.Component<AppProps, AppState> {
                                />
                              </ElementCanvasButtons>
                            )}
@@ -174,9 +174,9 @@ index cf2ef3ca6..ed20c3f7c 100644
 +                              />
 +                            </ElementCanvasButtons>
 +                          )}
-                         {this.state.toast !== null && (
-                           <Toast
-                             message={this.state.toast.message}
+                         {selectedElements.length === 1 &&
+                           isIframeElement(firstSelectedElement) &&
+                           firstSelectedElement.customData?.generationData
 @@ -1749,6 +1787,7 @@ class App extends React.Component<AppProps, AppState> {
                                this.flowChartCreator.pendingNodes,
                            }}
@@ -185,16 +185,16 @@ index cf2ef3ca6..ed20c3f7c 100644
                          {this.state.newElement && (
                            <NewElementCanvas
                              appState={this.state}
-@@ -10908,6 +10947,9 @@ class App extends React.Component<AppProps, AppState> {
-       actionFlipHorizontal,
+@@ -10909,6 +10948,9 @@ class App extends React.Component<AppProps, AppState> {
        actionFlipVertical,
        CONTEXT_MENU_SEPARATOR,
+       actionToggleLinearEditor,
 +      ...(this.actionManager.isActionEnabled(actionRunDiagram)
 +        ? [actionRunDiagram]
 +        : []),
-       actionToggleLinearEditor,
        CONTEXT_MENU_SEPARATOR,
        actionLink,
+       actionCopyElementLink,
 diff --git a/packages/excalidraw/components/icons.tsx b/packages/excalidraw/components/icons.tsx
 index 073d7a9f7..e2a68444c 100644
 --- a/packages/excalidraw/components/icons.tsx
