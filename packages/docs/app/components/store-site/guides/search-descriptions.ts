@@ -9,7 +9,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   "ableton-live":
     "openDAW suits arranging audio and MIDI in a browser. Helio suits writing melodies. Keep Ableton Live if you build a performance from several takes.",
   acrobat:
-    "PdfCraft suits reading, commenting, combining and filling in PDFs. Keep Acrobat if you need trusted timestamps. Don’t use PdfCraft for sensitive redactions.",
+    "PdfCraft suits plain PDF work on your computer. ONLYOFFICE suits people who also live in Word files. Keep Acrobat for trusted timestamps.",
   "after-effects":
     "EffectCraft suits titles you animate by hand. HyperFrames suits charts made with code and a command line. Keep After Effects if clients revise your AEP files.",
   amplitude:

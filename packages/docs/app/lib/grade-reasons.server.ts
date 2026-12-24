@@ -82,6 +82,23 @@ export const gradeReasons: Partial<
         status: "Too few reports",
       },
     },
+    "ONLYOFFICE Document Editor": {
+      Compatibility: {
+        sentence:
+          "We added ONLYOFFICE on December 24, 2026, and haven’t opened our test PDFs in it yet.",
+        status: "Not tested",
+      },
+      Performance: {
+        sentence:
+          "We added ONLYOFFICE on December 24, 2026, and haven’t timed it yet.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We verified fewer than 40 firsthand opinions about editing documents in ONLYOFFICE, so we haven’t graded user feedback.",
+        status: "Too few reports",
+      },
+    },
   },
   "alternatives/after-effects": {
     "Adobe After Effects": {
