@@ -4447,6 +4447,26 @@ const frFR = {
   features: {
     showAllFeatures: "Afficher toutes les {{count}} fonctionnalités",
     showAllTasks: "Afficher toutes les {{count}} tâches",
+    heading: "Comparatif des fonctionnalités",
+    feature: "Fonctionnalité",
+    supported: "Pris en charge",
+    partial: "Partiel",
+    unavailable: "Indisponible",
+    unverified: "Non vérifié",
+    withMod: "Avec un mod",
+    showSummary: "Afficher le résumé",
+    seeFullReport: "Voir le rapport complet",
+    permalink: "Lien vers cette fonctionnalité",
+    scroll:
+      "Faites défiler le tableau horizontalement pour voir toutes les applications.",
+    method: "Comment nous vérifions les fonctionnalités",
+    diagramTests: "Tests de la bibliothèque de diagrammes",
+    handsOn: "Essai pratique",
+    source: "Source",
+    mod: "Mod",
+    additionalHeading: "Fonctionnalités supplémentaires",
+    showFirstFeatures: "Afficher les {{limit}} premières fonctionnalités",
+    showFirstTasks: "Afficher les {{limit}} premières tâches",
   },
 } satisfies PluralLocaleMessages;
 

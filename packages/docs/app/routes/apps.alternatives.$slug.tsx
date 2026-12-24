@@ -19,6 +19,7 @@ import {
 import { comparisonPage } from "../components/store-site/store-comparison";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import { loadDocsMessages } from "../i18n";
+import { localizedFeatureRows } from "../lib/feature-rows.server";
 import { localeAlternates } from "../lib/site-content-seo";
 import { socialCard } from "../lib/social-card.server";
 import { guideScores, pageOrders } from "../lib/store-report.server";
@@ -37,6 +38,10 @@ export async function loader({
   const messages = await loadDocsMessages(locale);
   if (!messages) throw new Error("Missing catalog for " + locale);
   const report = guide ? guideScores(guide) : undefined;
+  const localized =
+    guide && locale !== "en-US"
+      ? localizedFeatureRows(locale, guide.slug, report?.fieldwork?.grid)
+      : {};
   return {
     card: socialCard(guide?.path ?? alternativesPath),
     ...comparisonPage(locale, messages, guide, pageOrders()),
@@ -46,6 +51,8 @@ export async function loader({
         : report?.fieldwork,
     scores: report?.rows,
     originalScores: report?.originalScores,
+    featureNames: localized.featureNames,
+    appendixNames: localized.appendixNames,
   };
 }
 
