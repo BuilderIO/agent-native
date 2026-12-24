@@ -25,7 +25,7 @@ The look is made for dark themes. In light and high contrast themes, both window
 
 In the Agents window with the look on:
 
-- **Permissions.** A running chat doesn't show its permission and agent mode buttons. Turn the look off to bring them back.
+- **Permissions.** A running chat doesn't show its permission and agent mode buttons, not even when the agent has full access. VS Code still uses the level you chose. To see or change it, turn the look off.
 - **Earlier messages.** Clicking an earlier message to edit it opens the box without a text field. Send a new message instead, or commit your work and turn the look off to edit the old one.
 
 Commit or copy your work before you edit an earlier message or use **Start Over**. VS Code can put the files the agent changed back to how they were, and you lose anything you changed in those files afterwards. VS Code does this without the mod too.
