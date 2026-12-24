@@ -1,0 +1,11 @@
+[
+  {
+    "label": "Check screenshot",
+    "command": "./node_modules/.bin/playwright",
+    "args": ["test", "\"$ZED_RELATIVE_FILE:$ZED_ROW\"", "--reporter=line,json"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "tags": ["ts-test", "js-test", "tsx-test"],
+    "reveal": "never",
+    "save": "current"
+  }
+]

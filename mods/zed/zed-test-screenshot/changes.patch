@@ -1,0 +1,1044 @@
+diff --git a/crates/editor/src/code_actions.rs b/crates/editor/src/code_actions.rs
+index 2c64b1e3571ce2e9b74e4360a733269e5604481c..d5a55f409b084f4606dc4946e0658f284941ed90 100644
+--- a/crates/editor/src/code_actions.rs
++++ b/crates/editor/src/code_actions.rs
+@@ -212,15 +212,16 @@ impl Editor {
+         let workspace = self.workspace()?;
+ 
+         match action {
+-            CodeActionsItem::Task(task_source_kind, resolved_task) => {
+-                if let Some((buffer_id, buffer_row)) = runnable_task_key {
++            CodeActionsItem::Task(task_source_kind, mut resolved_task) => {
++                let screenshot = runnable_task_key.and_then(|(buffer_id, buffer_row)| {
+                     self.set_runnable_task_status(
+                         buffer_id,
+                         buffer_row,
+                         RunnableTaskStatus::Running,
+                         cx,
+                     );
+-                }
++                    self.begin_screenshot(&mut resolved_task, buffer_id, buffer_row, cx)
++                });
+                 let editor = cx.weak_entity();
+                 workspace.update(cx, |workspace, cx| {
+                     if let Some((buffer_id, buffer_row)) = runnable_task_key {
+@@ -231,10 +232,11 @@ impl Editor {
+                             move |result, cx| {
+                                 editor
+                                     .update(cx, |editor, cx| {
+-                                        editor.set_runnable_task_status(
++                                        editor.finish_runnable(
+                                             buffer_id,
+                                             buffer_row,
+-                                            RunnableTaskStatus::from(result),
++                                            result.into(),
++                                            screenshot,
+                                             cx,
+                                         );
+                                     })
+diff --git a/crates/editor/src/display_map/block_map.rs b/crates/editor/src/display_map/block_map.rs
+index f8c6ad2796dbbe42bf7d4a467fd32b3b7cf9010d..10c6a67ed098c51b7776c069b7f0cb4b52d2f0c5 100644
+--- a/crates/editor/src/display_map/block_map.rs
++++ b/crates/editor/src/display_map/block_map.rs
+@@ -324,6 +324,8 @@ pub struct BlockContext<'a, 'b> {
+     pub app: &'b mut App,
+     pub anchor_x: Pixels,
+     pub max_width: Pixels,
++    /// Visible text area, excluding the gutter and any horizontal overflow.
++    pub viewport_width: Pixels,
+     pub margins: &'b EditorMargins,
+     pub em_width: Pixels,
+     pub line_height: Pixels,
+diff --git a/crates/editor/src/element.rs b/crates/editor/src/element.rs
+index 018c8f71265ff5c9e93f23b97dcf8b789976b115..b8b20c4a77ad6adcfc6697d53f7bdf9ac5c76063 100644
+--- a/crates/editor/src/element.rs
++++ b/crates/editor/src/element.rs
+@@ -3421,6 +3421,7 @@ impl EditorElement {
+                             height: custom.height.unwrap_or(1),
+                             selected,
+                             max_width: text_hitbox.size.width.max(*scroll_width),
++                            viewport_width: text_hitbox.size.width,
+                             editor_style: &self.style,
+                             indent_guide_padding: indent_guides
+                                 .as_ref()
+diff --git a/crates/editor/src/runnables.rs b/crates/editor/src/runnables.rs
+index 6b4da50e3b825b15baee818219b707d26fa9e757..277259b2d52763fbf60f618d935a212e3e633b7f 100644
+--- a/crates/editor/src/runnables.rs
++++ b/crates/editor/src/runnables.rs
+@@ -1,3 +1,5 @@
++mod screenshot;
++
+ use std::{collections::BTreeMap, ops::Range, sync::Arc};
+ 
+ use clock::Global;
+@@ -24,6 +26,7 @@ use crate::{
+ 
+ #[derive(Debug)]
+ pub(super) struct RunnableData {
++    screenshot: screenshot::State,
+     runnables: HashMap<BufferId, (Global, BTreeMap<BufferRow, RunnableTasks>)>,
+     task_statuses: HashMap<(BufferId, BufferRow), RunnableTaskStatus>,
+     invalidate_buffer_data: HashSet<BufferId>,
+@@ -33,6 +36,7 @@ pub(super) struct RunnableData {
+ impl RunnableData {
+     pub fn new() -> Self {
+         Self {
++            screenshot: screenshot::State::default(),
+             runnables: HashMap::default(),
+             task_statuses: HashMap::default(),
+             invalidate_buffer_data: HashSet::default(),
+@@ -374,7 +378,7 @@ impl Editor {
+             let resolved = &mut resolved_task.resolved;
+             resolved.reveal = reveal_strategy;
+ 
+-            editor
++            let screenshot = editor
+                 .update(cx, |editor, cx| {
+                     editor.set_runnable_task_status(
+                         buffer_id,
+@@ -382,8 +386,9 @@ impl Editor {
+                         RunnableTaskStatus::Running,
+                         cx,
+                     );
++                    editor.begin_screenshot(&mut resolved_task, buffer_id, buffer_row, cx)
+                 })
+-                .ok();
++                .ok()?;
+             workspace
+                 .update_in(cx, |workspace, window, cx| {
+                     workspace.schedule_resolved_task_with_completion(
+@@ -393,10 +398,11 @@ impl Editor {
+                         move |result, cx| {
+                             editor
+                                 .update(cx, |editor, cx| {
+-                                    editor.set_runnable_task_status(
++                                    editor.finish_runnable(
+                                         buffer_id,
+                                         buffer_row,
+-                                        RunnableTaskStatus::from(result),
++                                        result.into(),
++                                        screenshot,
+                                         cx,
+                                     );
+                                 })
+diff --git a/crates/editor/src/runnables/screenshot.rs b/crates/editor/src/runnables/screenshot.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..f9313008e8ecb14c28bdecf73e7b4aca384c7fda
+--- /dev/null
++++ b/crates/editor/src/runnables/screenshot.rs
+@@ -0,0 +1,618 @@
++mod report;
++
++use super::RunnableTaskStatus;
++use crate::{
++    Editor,
++    display_map::{BlockContext, BlockPlacement, BlockProperties, BlockStyle, CustomBlockId},
++};
++use clock::Global;
++use gpui::{
++    AccessibleAction, AnyElement, AppContext as _, Context, DragMoveEvent, Empty, Entity,
++    MouseButton, Pixels, RenderImage, Role, WeakEntity, img,
++};
++use language::Point;
++use parking_lot::Mutex;
++use rand::{TryRngCore as _, rngs::OsRng};
++use std::{path::PathBuf, sync::Arc};
++use task::ResolvedTask;
++use text::BufferId;
++use ui::{IconButton, IconName, IconSize, Tooltip, prelude::*};
++
++const COMPACT: u32 = 15;
++const LARGE: u32 = 26;
++const OUTPUT: &str = "PLAYWRIGHT_JSON_OUTPUT_FILE";
++
++#[derive(Debug, Default)]
++pub(super) struct State {
++    latest: Option<(u32, u64)>,
++    block: Option<CustomBlockId>,
++    pictures: Option<Entity<report::Pictures>>,
++}
++
++pub(crate) struct Run {
++    token: u64,
++    report: PathBuf,
++    file: PathBuf,
++    version: Global,
++    end_row: u32,
++}
++
++impl Drop for Run {
++    fn drop(&mut self) {
++        if let Err(error) = std::fs::remove_file(&self.report)
++            && error.kind() != std::io::ErrorKind::NotFound
++        {
++            log::warn!("Could not remove Playwright report: {error}");
++        }
++    }
++}
++
++impl Editor {
++    pub(crate) fn begin_screenshot(
++        &mut self,
++        task: &mut ResolvedTask,
++        id: BufferId,
++        row: u32,
++        cx: &mut Context<Self>,
++    ) -> Option<Run> {
++        let spawn = &mut task.resolved;
++        let command = std::path::Path::new(spawn.command.as_deref()?)
++            .file_name()?
++            .to_str()?;
++        let playwright =
++            command == "playwright" || spawn.args.iter().any(|arg| arg == "playwright");
++        if !playwright
++            || !spawn.args.iter().any(|arg| arg == "test")
++            || !spawn
++                .args
++                .iter()
++                .any(|arg| matches!(arg.as_str(), "--reporter=line,json" | "--reporter=json"))
++            || spawn.env.contains_key(OUTPUT)
++        {
++            return None;
++        }
++        let buffer = self.buffer.read(cx).as_singleton()?;
++        let buffer = buffer.read(cx);
++        if buffer.remote_id() != id {
++            return None;
++        }
++        let file = buffer.file()?.as_local()?.abs_path(cx);
++        let tasks = self.runnables.runnables((id, row))?;
++        let end = tasks.context_range.end.0;
++        if end > buffer.len() {
++            return None;
++        }
++        let end_row = buffer.snapshot().offset_to_point(end).row;
++        let version = buffer.version().clone();
++        let token = OsRng.try_next_u64().ok()?;
++        let report = std::env::temp_dir().join(format!("zed-playwright-{token:016x}.json"));
++        spawn
++            .env
++            .insert(OUTPUT.to_string(), report.to_str()?.to_string());
++        self.dismiss_screenshot(cx);
++        self.runnables.screenshot.latest = Some((row, token));
++        Some(Run {
++            token,
++            report,
++            file,
++            version,
++            end_row,
++        })
++    }
++
++    pub(crate) fn finish_runnable(
++        &mut self,
++        id: BufferId,
++        row: u32,
++        status: RunnableTaskStatus,
++        run: Option<Run>,
++        cx: &mut Context<Self>,
++    ) {
++        if let Some(run) = &run
++            && let Some((latest_row, token)) = self.runnables.screenshot.latest
++            && latest_row == row
++            && token != run.token
++        {
++            return;
++        }
++        self.set_runnable_task_status(id, row, status, cx);
++        let Some(run) = run.filter(|_| status == RunnableTaskStatus::Failed) else {
++            return;
++        };
++        let renderer = cx.svg_renderer();
++        cx.spawn(async move |editor, cx| {
++            let Some((run, comparison)) = cx
++                .background_spawn(async move {
++                    let comparison = report::load(&run.report, &run.file, row, renderer)?;
++                    Some((run, comparison))
++                })
++                .await
++            else {
++                return;
++            };
++            editor
++                .update(cx, |editor, cx| {
++                    if editor.runnables.screenshot.latest != Some((row, run.token))
++                        || comparison.row > run.end_row
++                    {
++                        return;
++                    }
++                    let Some(buffer) = editor.buffer.read(cx).as_singleton() else {
++                        return;
++                    };
++                    let buffer = buffer.read(cx);
++                    if buffer.remote_id() != id
++                        || buffer.version().changed_since(&run.version)
++                        || buffer.is_dirty()
++                        || buffer
++                            .file()
++                            .and_then(|f| f.as_local())
++                            .map(|f| f.abs_path(cx))
++                            .as_ref()
++                            != Some(&run.file)
++                        || comparison.row > buffer.max_point().row
++                    {
++                        return;
++                    }
++                    let buffer = buffer.snapshot();
++                    let start = Point::new(comparison.row, 0);
++                    let end = Point::new(comparison.row, buffer.line_len(comparison.row));
++                    let source = buffer.text_for_range(start..end).collect::<String>();
++                    if source.matches("toHaveScreenshot").count() == 1 {
++                        editor.show_screenshot(comparison, cx);
++                    }
++                })
++                .ok();
++        })
++        .detach();
++    }
++
++    fn dismiss_screenshot(&mut self, cx: &mut Context<Self>) {
++        self.runnables.screenshot.latest = None;
++        self.runnables.screenshot.pictures = None;
++        if let Some(id) = self.runnables.screenshot.block.take() {
++            self.remove_blocks([id].into_iter().collect(), None, cx);
++        }
++    }
++
++    fn show_screenshot(&mut self, comparison: report::Comparison, cx: &mut Context<Self>) {
++        let anchor = self
++            .buffer
++            .read(cx)
++            .snapshot(cx)
++            .anchor_after(Point::new(comparison.row, 0));
++        let editor = cx.weak_entity();
++        // The editor owns the pictures. Old display snapshots may retain
++        // render closures after dismissal, so those only get a weak handle.
++        let pictures = comparison.pictures.map(|pictures| {
++            cx.new(|cx: &mut Context<report::Pictures>| {
++                cx.on_release(|pictures, cx| {
++                    for image in [&pictures.expected, &pictures.actual, &pictures.diff] {
++                        cx.drop_image(image.clone(), None);
++                    }
++                })
++                .detach();
++                pictures
++            })
++        });
++        let height = if pictures.is_some() { COMPACT } else { 2 };
++        let wipe = Wipe {
++            pictures: pictures.as_ref().map(Entity::downgrade),
++            project: comparison.project.into(),
++            controls: Arc::default(),
++        };
++        let block = BlockProperties {
++            placement: BlockPlacement::Below(anchor),
++            height: Some(height),
++            style: BlockStyle::Sticky,
++            priority: 0,
++            render: Arc::new(move |cx| wipe.render(editor.clone(), cx)),
++        };
++        self.runnables.screenshot.pictures = pictures;
++        self.runnables.screenshot.block = self.insert_blocks([block], None, cx).into_iter().next();
++    }
++}
++
++struct Wipe {
++    pictures: Option<WeakEntity<report::Pictures>>,
++    project: SharedString,
++    controls: Arc<Mutex<Controls>>,
++}
++
++struct Controls {
++    split: f32,
++    diff: bool,
++    large: bool,
++}
++
++impl Default for Controls {
++    fn default() -> Self {
++        Self {
++            split: 0.66,
++            diff: false,
++            large: false,
++        }
++    }
++}
++
++struct Drag(Arc<Mutex<Controls>>);
++
++fn image_size(limit: Pixels, max_height: Pixels, aspect: f32) -> (Pixels, Pixels) {
++    let width = (max_height * aspect).min(limit).max(px(1.));
++    let height = (width / aspect).min(max_height).max(px(1.));
++    (width, height)
++}
++
++impl Controls {
++    fn drag_to(&mut self, x: Pixels, width: Pixels) {
++        if width > px(0.) {
++            let value = x / width;
++            if value.is_finite() {
++                self.split = value.clamp(0., 1.);
++            }
++        }
++    }
++}
++
++impl Wipe {
++    fn render(&self, editor: WeakEntity<Editor>, cx: &mut BlockContext) -> AnyElement {
++        let colors = cx.app.theme().colors();
++        let gutter = cx.margins.gutter.full_width();
++        let pane = editor.entity_id();
++        let close = IconButton::new(("close-shot", pane), IconName::Close)
++            .aria_label("Close comparison")
++            .icon_size(IconSize::Small)
++            .tooltip(Tooltip::text("Close comparison"))
++            .on_click(move |_, _, cx| {
++                editor.update(cx, Editor::dismiss_screenshot).ok();
++            });
++        let title = format!("Screenshot comparison for {}", self.project);
++        let Some(pictures) = self.pictures.as_ref().and_then(WeakEntity::upgrade) else {
++            let message = "Couldn’t display the screenshot.";
++            return h_flex()
++                .id(("playwright-error", pane))
++                .role(Role::Status)
++                .aria_label(message)
++                .pl(gutter)
++                .gap_2()
++                .h(cx.line_height * 2.)
++                .child(Label::new(message).size(LabelSize::Small))
++                .child(close)
++                .into_any();
++        };
++        let pictures = pictures.read(cx.app);
++        let Controls { split, diff, large } = *self.controls.lock();
++        let rows = if large { LARGE } else { COMPACT };
++        let toolbar = cx.line_height.max(px(26.));
++        let frame = toolbar + px(14.);
++        let available = (cx.viewport_width - px(20.)).max(px(1.));
++        let limit = if large {
++            available
++        } else {
++            (available * 0.82).max(px(350.)).min(available)
++        };
++        let (width, picture) = image_size(
++            limit,
++            (cx.line_height * rows as f32 - frame).max(px(1.)),
++            pictures.aspect,
++        );
++        let card_width = width.max(px(256.)).min(available);
++        let height = picture + frame;
++        let offset = width * split;
++        let controls = self.controls.clone();
++        let toggle = controls.clone();
++        let expand = controls.clone();
++        let image = |source: Arc<RenderImage>| img(source).w(width).h(picture).flex_none();
++        let preview = div()
++            .id(("playwright-wipe", pane))
++            .relative()
++            .w(width)
++            .h(picture)
++            .overflow_hidden()
++            .flex_none()
++            .when_else(
++                diff,
++                |el| {
++                    el.role(Role::Image)
++                        .aria_label("Screenshot difference")
++                        .child(image(pictures.diff.clone()))
++                },
++                |el| {
++                    let more = controls.clone();
++                    let less = controls.clone();
++                    el.role(Role::Slider)
++                        .aria_label("Expected image on the left, actual on the right")
++                        .aria_min_numeric_value(0.)
++                        .aria_max_numeric_value(100.)
++                        .aria_numeric_value((split * 100.).round() as f64)
++                        .aria_numeric_value_step(10.)
++                        .on_a11y_action(AccessibleAction::Increment, move |_, window, _| {
++                            let mut state = more.lock();
++                            state.split = (state.split + 0.1).min(1.);
++                            window.refresh();
++                        })
++                        .on_a11y_action(AccessibleAction::Decrement, move |_, window, _| {
++                            let mut state = less.lock();
++                            state.split = (state.split - 0.1).max(0.);
++                            window.refresh();
++                        })
++                        .cursor_col_resize()
++                        .child(image(pictures.actual.clone()))
++                        .child(
++                            div()
++                                .absolute()
++                                .top_0()
++                                .left_0()
++                                .w(offset)
++                                .h(picture)
++                                .overflow_hidden()
++                                .child(image(pictures.expected.clone())),
++                        )
++                        .child(
++                            div()
++                                .absolute()
++                                .left(offset - px(1.))
++                                .top_0()
++                                .h_full()
++                                .w(px(2.))
++                                .bg(colors.text_accent)
++                                .flex()
++                                .items_center()
++                                .justify_center()
++                                .child(
++                                    h_flex()
++                                        .flex_none()
++                                        .size(px(24.))
++                                        .rounded_full()
++                                        .justify_center()
++                                        .bg(colors.elevated_surface_background)
++                                        .border_1()
++                                        .border_color(colors.text_accent)
++                                        .child(
++                                            Icon::new(IconName::ArrowRightLeft)
++                                                .size(IconSize::Small)
++                                                .color(Color::Accent),
++                                        ),
++                                ),
++                        )
++                        .on_drag(Drag(controls.clone()), |_, _, _, cx| cx.new(|_| Empty))
++                        .on_drag_move(move |event: &DragMoveEvent<Drag>, window, cx| {
++                            if Arc::ptr_eq(&event.drag(cx).0, &controls) {
++                                let x = event.event.position.x - event.bounds.origin.x;
++                                controls.lock().drag_to(x, event.bounds.size.width);
++                                window.refresh();
++                            }
++                        })
++                },
++            );
++        let label = |id: &'static str, text: SharedString, color| {
++            div()
++                .id((id, pane))
++                .role(Role::Label)
++                .aria_label(text.clone())
++                .child(Label::new(text).color(color).size(LabelSize::Small))
++        };
++        let header = h_flex()
++            .h(toolbar)
++            .w(card_width)
++            .gap_1()
++            .flex_none()
++            .child(label(
++                "shot-left",
++                if diff { "Difference" } else { "Expected" }.into(),
++                Color::Default,
++            ))
++            .child(div().flex_1())
++            .when(width > px(370.), |el| {
++                el.child(label("shot-project", self.project.clone(), Color::Muted))
++            })
++            .child(div().flex_1())
++            .when(!diff, |el| {
++                el.child(label("shot-right", "Actual".into(), Color::Default))
++            })
++            .child(
++                IconButton::new(("show-diff", pane), IconName::Diff)
++                    .aria_label(if diff {
++                        "Show comparison"
++                    } else {
++                        "Show pixel difference"
++                    })
++                    .icon_size(IconSize::Small)
++                    .toggle_state(diff)
++                    .tooltip(Tooltip::text("Toggle pixel diff"))
++                    .on_click(move |_, window, _| {
++                        toggle.lock().diff = !diff;
++                        window.refresh();
++                    }),
++            )
++            .child(
++                IconButton::new(
++                    ("resize-shot", pane),
++                    if large {
++                        IconName::Minimize
++                    } else {
++                        IconName::Maximize
++                    },
++                )
++                .icon_size(IconSize::Small)
++                .aria_label(if large {
++                    "Shrink comparison"
++                } else {
++                    "Enlarge comparison"
++                })
++                .tooltip(Tooltip::text(if large { "Shrink" } else { "Enlarge" }))
++                .on_click(move |_, window, _| {
++                    expand.lock().large = !large;
++                    window.refresh();
++                }),
++            )
++            .child(close);
++        div()
++            .pl(gutter)
++            .pt_1()
++            .h(height)
++            .child(
++                v_flex()
++                    .id(("playwright-card", pane))
++                    .role(Role::Group)
++                    .aria_label(title)
++                    .w(card_width + px(10.))
++                    .px_1()
++                    .pb_1()
++                    .rounded_md()
++                    .overflow_hidden()
++                    .bg(colors.elevated_surface_background)
++                    .border_1()
++                    .border_color(colors.border)
++                    .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
++                    .child(header)
++                    .child(preview),
++            )
++            .into_any()
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::{
++        MultiBufferOffset, Undo, editor_tests::init_test, scroll::scroll_amount::ScrollAmount,
++    };
++    use gpui::TestAppContext;
++    use language::Buffer;
++
++    #[test]
++    fn drag_and_extreme_aspects_stay_bounded() {
++        let mut state = Controls::default();
++        state.drag_to(px(0.), px(0.));
++        assert_eq!(state.split, 0.66);
++        state.drag_to(px(f32::NAN), px(100.));
++        assert_eq!(state.split, 0.66);
++        state.drag_to(px(120.), px(100.));
++        assert_eq!(state.split, 1.);
++        for aspect in [1. / 16384., 16384., 2.] {
++            let (width, height) = image_size(px(500.), px(300.), aspect);
++            assert!((px(1.)..=px(500.)).contains(&width));
++            assert!((px(1.)..=px(300.)).contains(&height));
++        }
++    }
++
++    #[gpui::test]
++    fn comparison_accessibility_and_image_lifetime(cx: &mut TestAppContext) {
++        init_test(cx, |_| {});
++        let buffer = cx.new(|cx| Buffer::local("test()", cx));
++        let (editor, cx) =
++            cx.add_window_view(|window, cx| Editor::for_buffer(buffer, None, window, cx));
++        cx.simulate_accessibility_activation();
++        let weak = editor.update(cx, |editor, cx| {
++            let image = || {
++                gpui::Image::from_bytes(gpui::ImageFormat::Png, report::TEST_PNG.to_vec())
++                    .to_image_data(cx.svg_renderer())
++                    .expect("decode fixture")
++            };
++            let pictures = report::Pictures {
++                expected: image(),
++                actual: image(),
++                diff: image(),
++                aspect: 2.,
++            };
++            let weak = [&pictures.expected, &pictures.actual, &pictures.diff].map(Arc::downgrade);
++            editor.show_screenshot(
++                report::Comparison {
++                    row: 0,
++                    project: "test".into(),
++                    pictures: Some(pictures),
++                },
++                cx,
++            );
++            assert!(weak.iter().all(|layer| layer.upgrade().is_some()));
++            weak
++        });
++        let tree = |cx: &mut gpui::VisualTestContext| {
++            cx.run_until_parked();
++            cx.update(|window, cx| {
++                window.refresh();
++                window.draw(cx).clear(cx);
++                let tree = window.debug_a11y_tree_json().expect("accessibility tree");
++                serde_json::from_str::<serde_json::Value>(&tree).unwrap()
++            })
++        };
++        let snapshot = tree(cx);
++        let nodes = snapshot["nodes"].as_object().unwrap();
++        for (role, name) in [
++            ("Group", "Screenshot comparison for test"),
++            ("Label", "Expected"),
++            ("Label", "Actual"),
++            ("Label", "test"),
++            ("Button", "Show pixel difference"),
++            ("Button", "Enlarge comparison"),
++            ("Button", "Close comparison"),
++            ("Slider", "Expected image on the left, actual on the right"),
++        ] {
++            assert!(
++                nodes
++                    .values()
++                    .any(|n| n["aria"]["role"] == role && n["aria"]["label"] == name),
++                "missing {role} {name}: {snapshot}"
++            );
++        }
++        editor.update(cx, Editor::dismiss_screenshot);
++        tree(cx);
++        assert!(weak.iter().all(|layer| layer.upgrade().is_none()));
++        editor.update(cx, |editor, cx| {
++            editor.show_screenshot(
++                report::Comparison {
++                    row: 0,
++                    project: "test".into(),
++                    pictures: None,
++                },
++                cx,
++            )
++        });
++        assert!(
++            tree(cx)["nodes"]
++                .as_object()
++                .unwrap()
++                .values()
++                .any(|n| n["aria"]["role"] == "Status"
++                    && n["aria"]["label"] == "Couldn’t display the screenshot.")
++        );
++    }
++
++    #[gpui::test]
++    fn screenshot_is_an_anchored_decoration(cx: &mut TestAppContext) {
++        init_test(cx, |_| {});
++        let text = "test(() => {\n  expect(page).toHaveScreenshot()\n})\n";
++        let buffer = cx.new(|cx| Buffer::local(text, cx));
++        let editor = cx.add_window(|window, cx| Editor::for_buffer(buffer, None, window, cx));
++        editor
++            .update(cx, |editor, window, cx| {
++                let comparison = report::Comparison {
++                    row: 1,
++                    project: "chromium".to_string(),
++                    pictures: None,
++                };
++                editor.show_screenshot(comparison, cx);
++                let id = editor.runnables.screenshot.block.expect("inserted block");
++                assert_eq!(editor.row_for_block(id, cx).expect("row").0, 2);
++                assert_eq!(editor.text(cx), text);
++                editor.change_selections(Default::default(), window, cx, |s| {
++                    s.select_ranges([Point::new(0, 0)..Point::new(0, 0)]);
++                });
++                editor.insert("// context\n", window, cx);
++                assert_eq!(editor.row_for_block(id, cx).expect("moved").0, 3);
++                editor.undo(&Undo, window, cx);
++                assert_eq!(editor.text(cx), text);
++                assert_eq!(editor.row_for_block(id, cx).expect("restored").0, 2);
++                let range = MultiBufferOffset(11)..MultiBufferOffset(text.len() - 2);
++                editor.fold_ranges(vec![range.clone()], false, window, cx);
++                editor.scroll_screen(&ScrollAmount::Page(1.), window, cx);
++                editor.unfold_ranges(&[range], true, true, cx);
++                assert_eq!(editor.row_for_block(id, cx).expect("unfolded").0, 2);
++                editor.dismiss_screenshot(cx);
++                assert_eq!(editor.text(cx), text);
++                assert!(editor.runnables.screenshot.block.is_none());
++            })
++            .expect("update editor");
++    }
++}
+diff --git a/crates/editor/src/runnables/screenshot/report.rs b/crates/editor/src/runnables/screenshot/report.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..d29b610c5c38561998e83e02070b092f4556d715
+--- /dev/null
++++ b/crates/editor/src/runnables/screenshot/report.rs
+@@ -0,0 +1,291 @@
++use gpui::{Image, ImageFormat, RenderImage, SvgRenderer};
++use serde_json::Value;
++use std::sync::Arc;
++use std::{fs, io::Read, path::Path};
++
++pub(super) struct Comparison {
++    pub row: u32,
++    pub project: String,
++    pub pictures: Option<Pictures>,
++}
++
++pub(super) struct Pictures {
++    pub expected: Arc<RenderImage>,
++    pub actual: Arc<RenderImage>,
++    pub diff: Arc<RenderImage>,
++    pub aspect: f32,
++}
++
++fn read_limited(path: &Path, limit: u64) -> Option<Vec<u8>> {
++    let metadata = fs::symlink_metadata(path).ok()?;
++    if !metadata.is_file() || metadata.len() > limit {
++        return None;
++    }
++    let mut bytes = Vec::new();
++    fs::File::open(path)
++        .ok()?
++        .take(limit + 1)
++        .read_to_end(&mut bytes)
++        .ok()?;
++    (bytes.len() as u64 <= limit).then_some(bytes)
++}
++
++fn attachment_bytes(path: &Path, directory: &Path) -> Option<Vec<u8>> {
++    let path = path.canonicalize().ok()?;
++    if !path.starts_with(directory) {
++        return None;
++    }
++    read_limited(&path, 12 * 1024 * 1024)
++}
++
++fn dimensions(bytes: &[u8]) -> Option<(u32, u32)> {
++    if !bytes.starts_with(b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR") {
++        return None;
++    }
++    let width = u32::from_be_bytes(bytes.get(16..20)?.try_into().ok()?);
++    let height = u32::from_be_bytes(bytes.get(20..24)?.try_into().ok()?);
++    if !(1..=16_384).contains(&width)
++        || !(1..=16_384).contains(&height)
++        || width.checked_mul(height)? > 16_000_000
++    {
++        return None;
++    }
++    Some((width, height))
++}
++
++fn find_spec<'a>(
++    suites: &'a [Value],
++    root: &Path,
++    file: &Path,
++    line: u64,
++    found: &mut Option<&'a Value>,
++) -> Option<()> {
++    for suite in suites {
++        for spec in suite["specs"].as_array()? {
++            if spec["line"] == line
++                && root.join(spec["file"].as_str()?).canonicalize().ok()? == file
++            {
++                if found.replace(spec).is_some() {
++                    return None;
++                }
++            }
++        }
++        if let Some(children) = suite["suites"].as_array() {
++            find_spec(children, root, file, line, found)?;
++        }
++    }
++    Some(())
++}
++
++pub(super) fn load(
++    report: &Path,
++    file: &Path,
++    test_row: u32,
++    renderer: SvgRenderer,
++) -> Option<Comparison> {
++    let json: Value = serde_json::from_slice(&read_limited(report, 8 * 1024 * 1024)?).ok()?;
++    let config = &json["config"];
++    let root = Path::new(config["rootDir"].as_str()?).canonicalize().ok()?;
++    let file = file.canonicalize().ok()?;
++    if !file.starts_with(&root) {
++        return None;
++    }
++    let mut found = None;
++    find_spec(
++        json["suites"].as_array()?,
++        &root,
++        &file,
++        u64::from(test_row) + 1,
++        &mut found,
++    )?;
++    let mut failures = found?["tests"]
++        .as_array()?
++        .iter()
++        .filter(|test| test["status"] == "unexpected");
++    let test = failures.next()?;
++    if failures.next().is_some() || test["expectedStatus"] != "passed" {
++        return None;
++    }
++    let mut projects = config["projects"]
++        .as_array()?
++        .iter()
++        .filter(|project| project["id"] == test["projectId"]);
++    let project = projects.next()?;
++    if projects.next().is_some() || project["name"] != test["projectName"] {
++        return None;
++    }
++    let results = test["results"].as_array()?;
++    let result = results.last()?;
++    if result["status"] != "failed"
++        || result["errors"].as_array()?.len() != 1
++        || results
++            .iter()
++            .enumerate()
++            .any(|(index, result)| result["retry"] != index as u64)
++    {
++        return None;
++    }
++    let location = &result["errorLocation"];
++    if root.join(location["file"].as_str()?).canonicalize().ok()? != file {
++        return None;
++    }
++    let row = u32::try_from(location["line"].as_u64()?)
++        .ok()?
++        .checked_sub(1)?;
++    if row < test_row {
++        return None;
++    }
++    let output = Path::new(project["outputDir"].as_str()?)
++        .canonicalize()
++        .ok()?;
++    let attachments = result["attachments"].as_array()?;
++    let attachment = |suffix: &str| {
++        let mut matches = attachments
++            .iter()
++            .filter_map(|a| Some((a["name"].as_str()?.strip_suffix(suffix)?, a)));
++        let (stem, attachment) = matches.next()?;
++        if matches.next().is_some() || attachment["contentType"] != "image/png" {
++            return None;
++        }
++        Some((stem, Path::new(attachment["path"].as_str()?)))
++    };
++    let (stem, expected) = attachment("-expected.png")?;
++    let (actual_stem, actual) = attachment("-actual.png")?;
++    let (diff_stem, diff) = attachment("-diff.png")?;
++    if stem != actual_stem || stem != diff_stem || actual.parent()? != diff.parent()? {
++        return None;
++    }
++    let expected = attachment_bytes(expected, &root)?;
++    let actual = attachment_bytes(actual, &output)?;
++    let diff = attachment_bytes(diff, &output)?;
++    let mut comparison = Comparison {
++        row,
++        project: project["name"].as_str()?.to_owned(),
++        pictures: None,
++    };
++    let (Some(size), Some(actual_size), Some(diff_size)) = (
++        dimensions(&expected),
++        dimensions(&actual),
++        dimensions(&diff),
++    ) else {
++        return Some(comparison);
++    };
++    if size != actual_size || size != diff_size {
++        return None;
++    }
++    // Decode once on the worker. A failed layer must never expose the other
++    // side of the wipe as if it were a valid comparison.
++    let decode = |bytes| {
++        Image::from_bytes(ImageFormat::Png, bytes)
++            .to_image_data(renderer.clone())
++            .ok()
++    };
++    comparison.pictures = (|| {
++        Some(Pictures {
++            expected: decode(expected)?,
++            actual: decode(actual)?,
++            diff: decode(diff)?,
++            aspect: size.0 as f32 / size.1 as f32,
++        })
++    })();
++    Some(comparison)
++}
++
++#[cfg(test)]
++pub(super) const TEST_PNG: &[u8] = &[
++    137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82, 0, 0, 0, 2, 0, 0, 0, 1, 8, 2, 0,
++    0, 0, 123, 64, 232, 221, 0, 0, 0, 11, 73, 68, 65, 84, 120, 156, 99, 96, 0, 3, 0, 0, 7, 0, 1,
++    178, 134, 172, 244, 0, 0, 0, 0, 73, 69, 78, 68, 174, 66, 96, 130,
++];
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use serde_json::json;
++
++    #[test]
++    fn limits_both_texture_edges_and_area_before_decoding() {
++        for (width, height, allowed) in [
++            (1u32, 16_384u32, true),
++            (16_385, 1, false),
++            (1, 16_385, false),
++            (0, 1, false),
++            (4001, 4000, false),
++            (4000, 4000, true),
++        ] {
++            let mut header = TEST_PNG[..24].to_vec();
++            header[16..20].copy_from_slice(&width.to_be_bytes());
++            header[20..24].copy_from_slice(&height.to_be_bytes());
++            assert_eq!(dimensions(&header).is_some(), allowed);
++        }
++    }
++
++    #[test]
++    fn matches_only_an_unambiguous_final_failure() {
++        let dir = std::env::temp_dir().join(format!("zed-shot-test-{}", std::process::id()));
++        fs::create_dir_all(&dir).expect("test directory");
++        let file = dir.join("shop.spec.ts");
++        let report = dir.join("report.json");
++        fs::write(&file, "test(() => {\n  expect(page).toHaveScreenshot()\n})").expect("spec");
++        let attachments = ["expected", "actual", "diff"].map(|role| {
++            let name = format!("shop-{role}.png");
++            let path = dir.join(&name);
++            fs::write(&path, TEST_PNG).expect("PNG");
++            json!({"name":name, "path":path, "contentType":"image/png"})
++        });
++        let test = json!({
++            "projectId":"chrome", "projectName":"chrome", "status":"unexpected", "expectedStatus":"passed",
++            "results":[{"status":"failed","retry":0}, {
++                "status":"failed", "retry":1, "errors":[{}], "errorLocation":{"file":file, "line":2},
++                "attachments":attachments
++            }]
++        });
++        let mut document = json!({
++            "config":{"rootDir":dir,"projects":[{"id":"chrome","name":"chrome","outputDir":dir}]},
++            "suites":[{"specs":[],"suites":[{"specs":[{"file":"shop.spec.ts","line":1,
++            "tests":[{"status":"expected","projectId":"webkit"},test]}]}]}]
++        });
++        let read = |document: &Value| {
++            fs::write(&report, document.to_string()).expect("report");
++            load(&report, &file, 0, SvgRenderer::new(Arc::new(())))
++        };
++        let shot = read(&document).expect("final retry");
++        assert_eq!(
++            (shot.row, shot.pictures.expect("valid images").aspect),
++            (1, 2.0)
++        );
++        assert!(load(&report, &file, 1, SvgRenderer::new(Arc::new(()))).is_none());
++        for role in ["expected", "actual", "diff"] {
++            let path = dir.join(format!("shop-{role}.png"));
++            for broken in [&TEST_PNG[..10], &TEST_PNG[..24], &TEST_PNG[..45]] {
++                fs::write(&path, broken).expect("truncate image");
++                assert!(read(&document).expect("matched failure").pictures.is_none());
++            }
++            fs::write(&path, TEST_PNG).expect("restore image");
++        }
++        let tests = "/suites/0/suites/0/specs/0/tests";
++        for (path, replacement) in [
++            ("/1/status", json!("flaky")),
++            ("/1/results/1/status", json!("passed")),
++            ("/1/results/1/retry", json!(3)),
++            ("/1/projectId", json!("unknown")),
++            ("/1/results/1/errorLocation/file", json!(report)),
++            ("/1/results/1/attachments/2/name", json!("other-diff.png")),
++            ("/1/results/1/errors", json!([{}, {}])),
++        ] {
++            let mut changed = document.clone();
++            *changed
++                .pointer_mut(&format!("{tests}{path}"))
++                .expect("fixture") = replacement;
++            assert!(read(&changed).is_none(), "accepted {path}");
++        }
++        document
++            .pointer_mut(tests)
++            .expect("fixture")
++            .as_array_mut()
++            .expect("tests")
++            .push(test);
++        assert!(read(&document).is_none());
++        fs::remove_dir_all(dir).expect("cleanup");
++    }
++}

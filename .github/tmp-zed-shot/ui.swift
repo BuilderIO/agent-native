@@ -1,0 +1,205 @@
+import AVFoundation
+import AppKit
+import ScreenCaptureKit
+
+// ui <pid> <executable> <script>. Works on one My Zed only, on a disposable GitHub Mac. One command per line.
+// Points count from the window's top left. Any surprise ends the run.
+func fail(_ reason: String) -> Never { print("ui:", reason); exit(1) }
+let args = CommandLine.arguments
+guard args.count == 4, let pid = Int32(args[1]), ProcessInfo.processInfo.environment["GITHUB_ACTIONS"] == "true",
+      let app = NSRunningApplication(processIdentifier: pid), app.bundleIdentifier == "com.agentnative.myzed",
+      app.executableURL?.resolvingSymlinksInPath().path == URL(fileURLWithPath: args[2]).resolvingSymlinksInPath().path
+else { fail("not My Zed") }
+
+func spin(_ s: Double) { RunLoop.current.run(until: Date(timeIntervalSinceNow: s)) }
+func list() -> [[String: Any]] {
+    CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]] ?? []
+}
+func frame(_ w: [String: Any]) -> CGRect { CGRect(dictionaryRepresentation: w[kCGWindowBounds as String] as! CFDictionary) ?? .zero }
+func window() -> (id: Int, frame: CGRect)? {
+    let all = list().filter { $0[kCGWindowOwnerPID as String] as? Int32 == pid && $0[kCGWindowLayer as String] as? Int == 0 && frame($0).width >= 400 }
+    return all.first.map { ($0[kCGWindowNumber as String] as? Int ?? 0, frame($0)) }
+}
+let system = ["SecurityAgent", "CoreServicesUIAgent", "authorizationhost", "UserNotificationCenter", "universalAccessAuthWarn", "Problem Reporter"]
+func calm() {
+    for w in list() where system.contains(w[kCGWindowOwnerName as String] as? String ?? "") && frame(w).width >= 100 && frame(w).height >= 60 {
+        fail("macOS asks something: \(w[kCGWindowOwnerName as String] ?? "")")
+    }
+    guard !app.isTerminated else { fail("My Zed ended") }
+    // The Open panel belongs to a helper, but My Zed stays the active app.
+    guard NSWorkspace.shared.frontmostApplication?.processIdentifier == pid else { fail("not in front") }
+}
+let codes: [Character: CGKeyCode] = [
+    "a": 0, "s": 1, "d": 2, "f": 3, "h": 4, "g": 5, "z": 6, "x": 7, "c": 8, "v": 9, "b": 11, "q": 12, "w": 13, "e": 14, "r": 15, "y": 16, "t": 17,
+    "1": 18, "2": 19, "3": 20, "4": 21, "6": 22, "5": 23, "9": 25, "7": 26, "-": 27, "8": 28, "0": 29, "o": 31, "u": 32, "i": 34, "p": 35, "l": 37,
+    "j": 38, "k": 40, ",": 43, "/": 44, "n": 45, "m": 46, ".": 47, " ": 49, "_": 27, ":": 41,
+]
+let names: [String: CGKeyCode] = ["return": 36, "tab": 48, "escape": 53, "down": 125, "up": 126]
+func press(_ code: CGKeyCode, _ flags: CGEventFlags, _ text: String? = nil) {
+    calm()
+    for down in [true, false] {
+        guard let e = CGEvent(keyboardEventSource: nil, virtualKey: code, keyDown: down) else { fail("no key") }
+        e.flags = flags
+        if let text { let u = Array(text.utf16); e.keyboardSetUnicodeString(stringLength: u.count, unicodeString: u) }
+        e.post(tap: .cghidEventTap)
+        spin(0.02)
+    }
+}
+func mouse(_ type: CGEventType, _ p: CGPoint) {
+    guard let e = CGEvent(mouseEventSource: nil, mouseType: type, mouseCursorPosition: p, mouseButton: .left) else { fail("no mouse") }
+    e.setIntegerValueField(.mouseEventClickState, value: 1)
+    e.post(tap: .cghidEventTap)
+}
+var at = CGPoint(x: 600, y: 400)
+func ease(_ t: Double) -> Double { t * t * (3 - 2 * t) }
+func glide(_ to: CGPoint, _ seconds: Double, _ type: CGEventType = .mouseMoved) {
+    let from = at, start = Date()
+    while true {
+        let t = min(1, Date().timeIntervalSince(start) / max(seconds, 0.001)), k = ease(t)
+        at = CGPoint(x: from.x + (to.x - from.x) * k, y: from.y + (to.y - from.y) * k)
+        mouse(type, at)
+        if t >= 1 { return }
+        spin(0.012)
+    }
+}
+func point(_ x: String, _ y: String) -> CGPoint {
+    guard let w = window(), let x = Double(x), let y = Double(y) else { fail("no window") }
+    return CGPoint(x: w.frame.minX + x, y: w.frame.minY + y)
+}
+func capture(_ path: String) -> NSBitmapImageRep {
+    guard let w = window() else { fail("no window") }
+    let task = Process()
+    task.executableURL = URL(fileURLWithPath: "/usr/sbin/screencapture")
+    task.arguments = ["-x", "-o", "-l\(w.id)", path]
+    try? task.run()
+    task.waitUntilExit()
+    guard let data = try? Data(contentsOf: URL(fileURLWithPath: path)), let image = NSBitmapImageRep(data: data) else { fail("no picture") }
+    return image
+}
+/// How much of the window shows the shop's cream background, in thousandths. Nothing else in My Zed has this colour.
+func cream() -> Int {
+    let image = capture(NSTemporaryDirectory() + "cream.png")
+    var hits = 0, all = 0
+    for y in stride(from: 0, to: image.pixelsHigh, by: 4) {
+        for x in stride(from: 0, to: image.pixelsWide, by: 4) {
+            all += 1
+            guard let c = image.colorAt(x: x, y: y) else { continue }
+            let r = c.redComponent * 255, g = c.greenComponent * 255, b = c.blueComponent * 255
+            if abs(r - 250) < 5, abs(g - 248) < 5, abs(b - 242) < 5 { hits += 1 }
+        }
+    }
+    return hits * 1000 / max(all, 1)
+}
+
+final class Film: NSObject, SCStreamOutput {
+    var writer: AVAssetWriter!, input: AVAssetWriterInput!, pixels: AVAssetWriterInputPixelBufferAdaptor!
+    var stream: SCStream!, latest: CVPixelBuffer?, timer: DispatchSourceTimer?, count = 0
+    let queue = DispatchQueue(label: "film")
+    func stream(_ s: SCStream, didOutputSampleBuffer sample: CMSampleBuffer, of type: SCStreamOutputType) {
+        guard type == .screen, let info = CMSampleBufferGetSampleAttachmentsArray(sample, createIfNecessary: false) as? [[SCStreamFrameInfo: Any]],
+              info.first?[.status] as? Int == SCFrameStatus.complete.rawValue else { return }
+        latest = sample.imageBuffer
+    }
+    func start(_ path: String) async throws {
+        let content = try await SCShareableContent.excludingDesktopWindows(true, onScreenWindowsOnly: true)
+        guard let id = window()?.id, let w = content.windows.first(where: { $0.windowID == UInt32(id) }) else { fail("no window to film") }
+        let filter = SCContentFilter(desktopIndependentWindow: w)
+        let c = SCStreamConfiguration()
+        let scale = CGFloat(filter.pointPixelScale)
+        c.width = Int(w.frame.width * scale / 2) * 2
+        c.height = Int(w.frame.height * scale / 2) * 2
+        c.minimumFrameInterval = CMTime(value: 1, timescale: 60)
+        c.pixelFormat = kCVPixelFormatType_32BGRA
+        c.showsCursor = true
+        c.ignoreShadowsSingleWindow = true
+        stream = SCStream(filter: filter, configuration: c, delegate: nil)
+        try stream.addStreamOutput(self, type: .screen, sampleHandlerQueue: queue)
+        try? FileManager.default.removeItem(atPath: path)
+        writer = try AVAssetWriter(outputURL: URL(fileURLWithPath: path), fileType: .mp4)
+        input = AVAssetWriterInput(mediaType: .video, outputSettings: [
+            AVVideoCodecKey: AVVideoCodecType.h264, AVVideoWidthKey: c.width, AVVideoHeightKey: c.height,
+            AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: 24_000_000, AVVideoMaxKeyFrameIntervalKey: 30],
+        ])
+        input.expectsMediaDataInRealTime = true
+        pixels = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: input, sourcePixelBufferAttributes: nil)
+        writer.add(input)
+        guard writer.startWriting() else { fail("no encoder") }
+        writer.startSession(atSourceTime: .zero)
+        try await stream.startCapture()
+        for _ in 0..<200 where queue.sync(execute: { latest == nil }) { try await Task.sleep(nanoseconds: 25_000_000) }
+        let begin = DispatchTime.now(), t = DispatchSource.makeTimerSource(queue: queue)
+        t.schedule(deadline: begin, repeating: 1.0 / 30, leeway: .milliseconds(1))
+        t.setEventHandler { [self] in
+            guard let latest, input.isReadyForMoreMediaData else { return }
+            let i = Int64((Double(DispatchTime.now().uptimeNanoseconds - begin.uptimeNanoseconds) / 1e9 * 30).rounded())
+            if i >= count, pixels.append(latest, withPresentationTime: CMTime(value: i, timescale: 30)) { count = Int(i) + 1 }
+        }
+        t.resume()
+        timer = t
+    }
+    func stop() async throws {
+        timer?.cancel()
+        try await stream.stopCapture()
+        queue.sync { input.markAsFinished() }
+        await writer.finishWriting()
+        guard writer.status == .completed else { fail("clip not written") }
+        print("frames", count)
+    }
+}
+func wait(_ work: @escaping () async throws -> Void) {
+    var done = false
+    Task { do { try await work() } catch { fail("film \((error as NSError).code)") }; done = true }
+    while !done { spin(0.02) }
+}
+
+_ = NSApplication.shared
+let film = Film()
+guard let script = try? String(contentsOfFile: args[3], encoding: .utf8) else { fail("no script") }
+for line in script.split(separator: "\n").map(String.init) {
+    let w = line.split(separator: " ", maxSplits: 1).map(String.init), rest = w.count > 1 ? w[1] : ""
+    let p = rest.split(separator: " ").map(String.init)
+    switch w[0] {
+    case "front":
+        for _ in 0..<600 where window() == nil { if app.isTerminated { fail("My Zed ended") }; spin(0.1) }
+        guard window() != nil else { fail("no window") }
+        app.activate(options: [.activateAllWindows])
+        for _ in 0..<100 where NSWorkspace.shared.frontmostApplication?.processIdentifier != pid { spin(0.1) }
+        calm()
+    case "windows":
+        print("screen", NSScreen.main?.frame ?? .zero, NSScreen.main?.backingScaleFactor ?? 0)
+        for x in list() where frame(x).width > 60 { print(x[kCGWindowOwnerName as String] ?? "", x[kCGWindowLayer as String] ?? "", frame(x)) }
+    case "wait": spin(Double(rest)! / 1000)
+    case "key":
+        var flags: CGEventFlags = []
+        if p.contains("cmd") { flags.insert(.maskCommand) }
+        if p.contains("shift") { flags.insert(.maskShift) }
+        if p.contains("ctrl") { flags.insert(.maskControl) }
+        guard let code = names[p.last!] ?? codes[Character(p.last!)] else { fail("unknown key") }
+        press(code, flags)
+    case "type":
+        for (i, c) in rest.enumerated() {
+            let low = Character(c.lowercased())
+            press(codes[low] ?? 0, c.isUppercase || c == "_" || c == ":" ? .maskShift : [], String(c))
+            spin([0.05, 0.09, 0.06, 0.11, 0.04][i % 5])
+        }
+    case "move": glide(point(p[0], p[1]), Double(p[2])! / 1000)
+    case "click":
+        glide(point(p[0], p[1]), 0.35); spin(0.1); calm()
+        mouse(.leftMouseDown, at); spin(0.06); mouse(.leftMouseUp, at)
+    case "down": calm(); mouse(.leftMouseDown, at); spin(0.05)
+    case "drag": glide(point(p[0], p[1]), Double(p[2])! / 1000, .leftMouseDragged)
+    case "up": mouse(.leftMouseUp, at)
+    case "shot": _ = capture(rest)
+    case "cream": print("cream", cream())
+    case "until": // until shown|gone <seconds>
+        let end = Date(timeIntervalSinceNow: Double(p[1])!)
+        while (cream() > 30) != (p[0] == "shown") { if Date() > end { fail("picture not \(p[0])") }; spin(0.1) }
+    case "film": wait { try await film.start(rest) }
+    case "cut": wait { try await film.stop() }
+    case "quit":
+        guard app.terminate() else { fail("quit refused") }
+        for _ in 0..<200 where !app.isTerminated { spin(0.1) }
+        guard app.isTerminated else { fail("did not quit") }
+    default: fail("unknown command \(w[0])")
+    }
+}

@@ -1,0 +1,117 @@
+name: Temporary Zed screenshot mod check
+
+on:
+  push:
+    branches: [steve8708/tmp-zed-shot]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tmp-zed-shot
+  cancel-in-progress: true
+
+jobs:
+  app:
+    if: github.repository == 'BuilderIO/agent-native' && github.ref == 'refs/heads/steve8708/tmp-zed-shot'
+    runs-on: macos-26
+    timeout-minutes: 170
+    env:
+      CHECK: .github/tmp-zed-shot
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/tmp-zed-shot
+            mods
+            packages/mods
+            packages/docs/public/mods
+            skills
+      - name: Tools from the README
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/evidence" "$RUNNER_TEMP/bin"
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --location -o node.tar.gz https://nodejs.org/dist/v24.22.3/node-v24.22.3-darwin-arm64.tar.gz
+          echo "ff6e17d4874b76d272212b908cc020d6e815fba5a6c7eaaa06add725840307fd  node.tar.gz" | shasum -a 256 -c -
+          tar -xf node.tar.gz
+          node="$RUNNER_TEMP/node-v24.22.3-darwin-arm64/bin"
+          mkdir cmake && ln -s "$(command -v cmake)" cmake/cmake
+          echo "$node" >> "$GITHUB_PATH"
+          # Apple's Command Line Tools only, as the README asks. Full Xcode stays unselected.
+          sudo xcode-select --switch /Library/Developer/CommandLineTools
+          system=/usr/bin:/bin:/usr/sbin:/sbin
+          echo "BARE_PATH=$RUNNER_TEMP/bin:$node:$system" >> "$GITHUB_ENV"
+          echo "README_PATH=$RUNNER_TEMP/bin:$node:$HOME/.cargo/bin:$RUNNER_TEMP/cmake:$system" >> "$GITHUB_ENV"
+      - name: Build an-mod from this commit in place of the npm release
+        working-directory: packages/mods
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/build" --no-audit --no-fund --ignore-scripts typescript@5.9.3 @types/node@25.9.2
+          mv "$RUNNER_TEMP/build/node_modules" node_modules
+          node node_modules/typescript/bin/tsc
+          node scripts/snapshot.ts
+          cat > "$RUNNER_TEMP/bin/npx" <<SH
+          #!/bin/sh
+          if [ "\$1" = an-mod@latest ]; then shift; exec node "$PWD/dist/cli.js" "\$@"; fi
+          exec "$RUNNER_TEMP/node-v24.22.3-darwin-arm64/bin/npx" "\$@"
+          SH
+          chmod +x "$RUNNER_TEMP/bin/npx"
+      - name: Prepare
+        run: |
+          swiftc "$CHECK/ui.swift" -o "$RUNNER_TEMP/ui"
+          node "$CHECK/check.ts" prepare
+      - id: cache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            ~/.agent-native/apps
+            ${{ runner.temp }}/opened.json
+            ${{ runner.temp }}/evidence/facts.json
+          key: tmp-zed-shot-${{ hashFiles('mods/zed/zed-test-screenshot/changes.patch', 'packages/mods/src/native.ts') }}
+      - name: Stop with a list of missing tools
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: node "$CHECK/check.ts" missing
+      - name: Install by the README
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: node "$CHECK/check.ts" install
+      - name: Show the end of a failed build
+        if: failure()
+        run: tail -c 6000 "$HOME/.agent-native/apps/zed/.git/agent-native/zed/home/an-mod-build.log" | sed "s#$HOME#HOME#g" || true
+      - name: First launch
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: node "$CHECK/check.ts" first
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        if: success() && steps.cache.outputs.cache-hit != 'true'
+        with:
+          path: |
+            ~/.agent-native/apps
+            ${{ runner.temp }}/opened.json
+            ${{ runner.temp }}/evidence/facts.json
+          key: ${{ steps.cache.outputs.cache-primary-key }}
+      - name: Make a project with a screenshot test
+        run: node "$CHECK/check.ts" project
+      - name: Reopen without a rebuild and open the project
+        run: node "$CHECK/check.ts" open
+      - name: Failing test
+        run: node "$CHECK/check.ts" fail
+      - name: Record
+        run: node "$CHECK/check.ts" film
+      - name: Fixed test
+        run: node "$CHECK/check.ts" fixed
+      - name: Personal files and keychain
+        run: node "$CHECK/check.ts" after
+      - name: Remove
+        run: node "$CHECK/check.ts" remove
+      - name: Last picture and log lines after a failure
+        if: failure()
+        run: |
+          screencapture -x "$RUNNER_TEMP/evidence/screen.png" || true
+          grep -E 'ERROR|WARN' "$HOME/Library/Logs/My-Zed/My-Zed.log" | sed "s#$HOME#HOME#g" | cut -c1-240 | tail -20 || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: zed-shot-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/evidence/
+          retention-days: 7

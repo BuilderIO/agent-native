@@ -504,7 +504,9 @@
     {
       "id": "zed",
       "name": "Zed",
-      "repo": "zed-industries/zed"
+      "repo": "zed-industries/zed",
+      "base": "3b41dc26161f439597e42a189131869c46775d8c",
+      "recipe": []
     },
     {
       "id": "ghostty",
@@ -3233,6 +3235,22 @@
         "manifest": "49d925708141fe3117739778e7f3b34b775ccc0e104e0ed49caf27cefe7d5dba",
         "patch": "a400059e129f494705f5e23dd4b7750c6ddd2ec0a3c3af276e37e747166d386e",
         "identity": "a400059e129f494705f5e23dd4b7750c6ddd2ec0a3c3af276e37e747166d386e"
+      }
+    },
+    {
+      "id": "zed-test-screenshot",
+      "app": "zed",
+      "title": "Screenshot under the test",
+      "summary": "See the failed screenshot under the Playwright test that caught it, and drag to compare it.",
+      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/zed/zed-test-screenshot",
+      "status": "source",
+      "source": {
+        "id": "zed-test-screenshot",
+        "version": 1,
+        "base": "3b41dc26161f439597e42a189131869c46775d8c",
+        "manifest": "718eb3fde5209fc17529af717ecc4738e7d13cc9576cf99b7a3088d72910a48f",
+        "patch": "3e2f084cdb5042030e658ef40e3dbac9437b6c9d5748a0217220954dfa963439",
+        "identity": "3e2f084cdb5042030e658ef40e3dbac9437b6c9d5748a0217220954dfa963439"
       }
     }
   ]
