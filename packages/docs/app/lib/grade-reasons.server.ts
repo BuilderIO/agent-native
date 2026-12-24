@@ -709,7 +709,7 @@ export const gradeReasons: Partial<
     Dropbox: {
       Compatibility: {
         sentence:
-          "Both apps sync your existing files, so switching doesn’t require converting them.",
+          "All three sync your existing files, so switching doesn’t require converting them.",
         status: "Doesn't apply",
       },
       Development: {
@@ -726,7 +726,7 @@ export const gradeReasons: Partial<
     Syncthing: {
       Compatibility: {
         sentence:
-          "Both apps sync your existing files, so switching doesn’t require converting them.",
+          "All three sync your existing files, so switching doesn’t require converting them.",
         status: "Doesn't apply",
       },
       Performance: {
