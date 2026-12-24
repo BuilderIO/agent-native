@@ -977,8 +977,11 @@ it("keeps performance observations in the page when readers collapse longer char
 
 it("needs 20 files for a file grade above zero", () => {
   // An app that can’t open the file type gets its zero without a set of files.
-  for (const [slug, { total, passed }] of Object.entries(fileGrades))
-    for (const [app, count] of Object.entries(passed))
-      if (count > 0)
-        expect(total, app + " in " + slug).toBeGreaterThanOrEqual(20);
+  const tooFew = Object.entries(fileGrades).flatMap(
+    ([slug, { total, passed }]) =>
+      Object.entries(passed)
+        .filter(([, count]) => count > 0 && total < 20)
+        .map(([app]) => app + " in " + slug),
+  );
+  expect(tooFew).toEqual([]);
 });
