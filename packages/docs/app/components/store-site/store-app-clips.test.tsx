@@ -101,10 +101,12 @@ it("shows the credit for each app clip’s sample under the pictures", async () 
         <AppDetail app={app} />
       </MemoryRouter>,
     );
-    const link = [...container.querySelectorAll("a")].find(
-      (anchor) => anchor.textContent === credit.maker,
-    );
-    expect([app.id, link?.getAttribute("href")]).toEqual([app.id, credit.href]);
+    for (const { maker, href } of [credit, ...(credit.more ?? [])]) {
+      const link = [...container.querySelectorAll("a")].find(
+        (anchor) => anchor.textContent === maker,
+      );
+      expect([app.id, link?.getAttribute("href")]).toEqual([app.id, href]);
+    }
     cleanup();
   }
 });

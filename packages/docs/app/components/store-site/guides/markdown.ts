@@ -50,12 +50,12 @@ export function pointsMarkdown({ good, bad }: Verdict, level: string) {
 
 export const creditText = (src: string) => {
   const credit = pictureCredit(src);
-  return credit
-    ? " · " +
-        credit.prefix +
-        (credit.href ? link(credit.maker, credit.href) : credit.maker) +
-        (credit.suffix ?? "")
-    : "";
+  if (!credit) return "";
+  const sources = [credit, ...(credit.more ?? [])].map(
+    ({ prefix, maker, href, suffix = "" }) =>
+      prefix + (href ? link(maker, href) : maker) + suffix,
+  );
+  return " · " + sources.join("");
 };
 
 export function galleryMarkdown(
