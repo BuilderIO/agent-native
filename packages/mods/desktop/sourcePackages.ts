@@ -202,7 +202,10 @@ export const sourcePackages = {
   },
   "openpencil-remap-fonts": {
     manifest: openpencilRemapFonts,
-    patchId: "14a8a52194a041e8760a868f438cb489e168a5e9a7384c4277c7a6efbedaf264",
+    patchId: "d8c0531a968b1aabc245921f4b70dadfb65240f9ed4c03bdcf608d395269c1d1",
+    previousPatchIds: [
+      "14a8a52194a041e8760a868f438cb489e168a5e9a7384c4277c7a6efbedaf264",
+    ],
   },
   "openpencil-stress-test-text": {
     manifest: openpencilStressTestText,

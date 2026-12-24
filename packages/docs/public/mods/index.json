@@ -1428,11 +1428,11 @@
       "status": "source",
       "source": {
         "id": "openpencil-remap-fonts",
-        "version": 1,
+        "version": 2,
         "base": "c67206c77864d0c4cf45d5852e217cc20943f676",
-        "manifest": "3e3394b6695ef79add815ecc12dc5a578a9f99cb9dec8cd620b642be8f6344d4",
-        "patch": "14a8a52194a041e8760a868f438cb489e168a5e9a7384c4277c7a6efbedaf264",
-        "identity": "14a8a52194a041e8760a868f438cb489e168a5e9a7384c4277c7a6efbedaf264"
+        "manifest": "6a08b88da1b1059531725813b69a8fd63a9b23a18d3bcbf2d49eaa3ecd332129",
+        "patch": "d8c0531a968b1aabc245921f4b70dadfb65240f9ed4c03bdcf608d395269c1d1",
+        "identity": "d8c0531a968b1aabc245921f4b70dadfb65240f9ed4c03bdcf608d395269c1d1"
       }
     },
     {
