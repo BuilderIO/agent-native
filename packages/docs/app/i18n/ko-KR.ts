@@ -1172,6 +1172,7 @@ const koKR = {
       "Agent-Native 프레임워크로 사람과 에이전트가 같은 도구와 데이터를 사용해 함께 앱을 맞춤 설정합니다.",
     download: "macOS용 다운로드",
     apps: "앱",
+    reviews: "리뷰",
     intro: "어느 부분이든 맞춤 설정할 수 있는 무료 오픈 소스 앱을 둘러보세요.",
     search: "앱 검색",
     results: "검색 결과",

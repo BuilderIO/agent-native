@@ -1201,6 +1201,7 @@ const deDE = {
       "Mit dem Agent-Native Framework können Menschen und Agenten dieselben Werkzeuge und Daten nutzen und die App gemeinsam anpassen.",
     download: "Für macOS herunterladen",
     apps: "Anwendungen",
+    reviews: "Testberichte",
     intro:
       "Entdecke kostenlose Open-Source-Apps, bei denen du jeden Teil anpassen kannst.",
     search: "Apps suchen",
@@ -1434,14 +1435,15 @@ const deDE = {
     barMixed: "gemischt",
     barNegative: "negativ",
     countedOne:
-      "Wir haben den Bericht einer Person gezählt. Für eine Bewertung werden {{reportsNeeded}} benötigt.",
+      "Wir haben den Nutzerbericht einer Person gezählt. Für eine Bewertung werden {{reportsNeeded}} benötigt.",
     countedMany:
-      "Wir haben die Berichte von {{count}} Personen gezählt. Für eine Bewertung werden {{reportsNeeded}} benötigt.",
-    reportsCount: "{{total}} Berichte",
-    reportsCountOne: "{{total}} Bericht",
+      "Wir haben die Nutzerberichte von {{count}} Personen gezählt. Für eine Bewertung werden {{reportsNeeded}} benötigt.",
+    reportsCount: "{{total}} Nutzerberichte",
+    reportsCountOne: "{{total}} Nutzerbericht",
     noReports:
       "In den öffentlichen Foren, die wir geprüft haben, fanden wir keine Nutzerberichte, die wir zählen konnten.",
-    fewReports: "Eine Benotung braucht {{reportsNeeded}} Berichte.",
+    fewReports:
+      "Für eine Benotung werden {{reportsNeeded}} Nutzerberichte benötigt.",
   },
   demoVideo: {
     visualPlanningAria: "Agent-Native Demo für visuelle Planung",

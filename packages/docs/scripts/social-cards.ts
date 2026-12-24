@@ -6,6 +6,7 @@ import {
   benchmarkMethodology,
 } from "../app/components/store-site/benchmark-pages";
 import { outsideApp, reviews } from "../app/components/store-site/guides";
+import { reviewsDirectory } from "../app/components/store-site/reviews-directory";
 import {
   alternatives,
   alternativesPath,
@@ -214,6 +215,22 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
               : null,
     };
   }
+  const directoryCover = reviews.find(
+    (review) =>
+      storeApps.some((app) => app.id === review.id) &&
+      !textOnlyKeys.has("apps/" + review.id),
+  );
+  yield {
+    path: reviewsDirectory.path,
+    key: "reviews/index",
+    title: reviewsDirectory.title,
+    subtitle:
+      reviews
+        .slice(0, 2)
+        .map((review) => review.name)
+        .join(", ") + " and more",
+    pictures: directoryCover ? [picture(directoryCover.id)] : null,
+  };
   for (const guide of [undefined, ...alternatives]) {
     const candidates = guide
       ? [guide.cover, ...guide.apps]
@@ -271,7 +288,7 @@ export function socialCardPaths(pages: readonly { path: string }[]) {
   return pages
     .map((page) => page.path)
     .filter((path) =>
-      /^\/(?:apps\/(?:(?:mods|store|reviews)\/[^/]+|alternatives(?:\/[^/]+)?)|oss-benchmarks(?:\/methodology)?|framework)\/$/.test(
+      /^\/(?:apps\/(?:(?:mods|store)\/[^/]+|reviews(?:\/[^/]+)?|alternatives(?:\/[^/]+)?)|oss-benchmarks(?:\/methodology)?|framework)\/$/.test(
         path,
       ),
     );

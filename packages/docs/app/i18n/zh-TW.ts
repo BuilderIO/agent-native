@@ -1077,6 +1077,7 @@ const messages = {
       "透過 Agent-Native 框架，讓人與代理共用工具和資料，一起自訂應用程式。",
     download: "下載 macOS 版",
     apps: "應用程式",
+    reviews: "評測",
     intro: "探索免費開源應用程式，任何部分都能自訂。",
     search: "搜尋應用程式",
     results: "結果",
@@ -1285,13 +1286,14 @@ const messages = {
     barPositive: "正面",
     barMixed: "正面與負面混合",
     barNegative: "負面",
-    countedOne: "我們已計算一人的報告。評級需要 {{reportsNeeded}} 份報告。",
+    countedOne:
+      "我們已計算一人的使用者貼文。評級需要 {{reportsNeeded}} 則使用者貼文。",
     countedMany:
-      "我們已計算 {{count}} 人的意見。評級需要 {{reportsNeeded}} 則意見。",
-    reportsCount: "{{total}} 則意見",
-    reportsCountOne: "{{total}} 則意見",
-    noReports: "在我們查看的公開論壇中，沒有找到可以計入的使用者意見。",
-    fewReports: "需要 {{reportsNeeded}} 則意見才能給予評級。",
+      "我們已計算 {{count}} 人的使用者貼文。評級需要 {{reportsNeeded}} 則使用者貼文。",
+    reportsCount: "{{total}} 則使用者貼文",
+    reportsCountOne: "{{total}} 則使用者貼文",
+    noReports: "在我們查看的公開論壇中，沒有找到可以計入的使用者貼文。",
+    fewReports: "需要 {{reportsNeeded}} 則使用者貼文才能給予評級。",
   },
   demoVideo: {
     visualPlanningAria: "Agent-Native 視覺化規劃示範",

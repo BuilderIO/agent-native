@@ -1063,6 +1063,7 @@ const zhCN = {
       "使用 Agent-Native 框架，让人和智能体共享工具和数据，一起定制应用。",
     download: "下载 macOS 版",
     apps: "应用",
+    reviews: "评测",
     intro: "探索免费开源应用，任何部分都可以自定义。",
     search: "搜索应用",
     results: "结果",
