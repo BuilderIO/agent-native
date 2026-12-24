@@ -831,7 +831,7 @@ export function useEditorContentAndComponents({
     ],
   );
 
-  const reloadOutOfDateScreen = useCallback(async () => {
+  const reloadOutOfDate = async () => {
     if (!outOfDateFileId) return;
     let merged: Awaited<ReturnType<typeof reloadOutOfDateFrame>>;
     try {
@@ -842,6 +842,7 @@ export function useEditorContentAndComponents({
         readLiveFileContent,
         pendingLocalFileContentsRef,
         cancelQueuedFileContentSave,
+        queueFileContentSave,
         applyFileContentUpdate,
         setOutOfDateFileId,
       });
@@ -869,16 +870,14 @@ export function useEditorContentAndComponents({
       }),
       timeout: 8000,
     });
-  }, [
-    outOfDateFileId,
-    activeFileId,
-    ydoc,
-    readLiveFileContent,
-    cancelQueuedFileContentSave,
-    applyFileContentUpdate,
-    setOutOfDateFileId,
-    t,
-  ]);
+  };
+  // Stable so the canvas can keep its screens memoized.
+  const reloadOutOfDateRef = useRef(reloadOutOfDate);
+  reloadOutOfDateRef.current = reloadOutOfDate;
+  const reloadOutOfDateScreen = useCallback(
+    () => void reloadOutOfDateRef.current(),
+    [],
+  );
 
   const applyFileContentUpdateRef = useRef(applyFileContentUpdate);
   applyFileContentUpdateRef.current = applyFileContentUpdate;

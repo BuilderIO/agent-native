@@ -341,7 +341,7 @@ export function renderOverviewCanvas({
           appFramePreview,
         )}
         outOfDateScreenId={outOfDateFileId}
-        onReloadOutOfDateScreen={() => void reloadOutOfDateScreen()}
+        onReloadOutOfDateScreen={reloadOutOfDateScreen}
         liveBuilding={editorModes.liveBuilding}
         liveFrameId={editorModes.appScreenId}
         onEditLiveFrame={editorModes.editLiveFrame}

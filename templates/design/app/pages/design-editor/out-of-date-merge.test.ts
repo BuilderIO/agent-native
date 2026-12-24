@@ -33,4 +33,25 @@ describe("mergeLocalEditOverNewerFrame", () => {
       replaced: [{ id: "h", label: "h1" }],
     });
   });
+
+  it("keeps what only the newer frame has through a rename, and refuses to drop its new child", () => {
+    const frame = (inner: string) =>
+      `<!DOCTYPE html>\n<html><head></head><body>${inner}</body></html>`;
+    const node = (tag: string, attrs: string, text: string) =>
+      frame(`<${tag} data-agent-native-node-id="a"${attrs}>${text}</${tag}>`);
+    expect(
+      mergeLocalEditOverNewerFrame({
+        base: node("p", "", "hi"),
+        local: node("h2", "", "hi"),
+        newer: node("p", ' title="agent"', "hi"),
+      }),
+    ).toEqual({ content: node("h2", ' title="agent"', "hi"), replaced: [] });
+    expect(
+      mergeLocalEditOverNewerFrame({
+        base: node("div", "", "hi"),
+        local: node("div", "", "mine"),
+        newer: node("div", "", 'hi<b data-agent-native-node-id="n">new</b>'),
+      }),
+    ).toEqual({ blocked: "newer-change" });
+  });
 });

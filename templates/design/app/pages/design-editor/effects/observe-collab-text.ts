@@ -13,7 +13,10 @@ import type {
   PendingLocalFileContent,
   PreviewContentReplaceResult,
 } from "@/pages/design-editor/editor-state";
-import { previewContentReplaceNeedsRenderFallback } from "@/pages/design-editor/editor-state";
+import {
+  previewContentReplaceNeedsRenderFallback,
+  type FileContentSaveRequest,
+} from "@/pages/design-editor/editor-state";
 import type { ContentHistoryChange } from "@/pages/design-editor/history";
 
 import {
@@ -193,7 +196,14 @@ export interface ReloadOutOfDateFrameArgs {
   ydoc: Y.Doc | null;
   readLiveFileContent: (fileId: string) => Promise<string>;
   pendingLocalFileContentsRef: RefObject<Map<string, PendingLocalFileContent>>;
-  cancelQueuedFileContentSave: (fileId: string) => void;
+  cancelQueuedFileContentSave: (
+    fileId: string,
+  ) => FileContentSaveRequest | undefined;
+  queueFileContentSave: (
+    fileId: string,
+    content: string,
+    options: FileContentSaveRequest,
+  ) => unknown;
   applyFileContentUpdate: (
     fileId: string,
     content: string,
@@ -215,6 +225,7 @@ export async function reloadOutOfDateFrame({
   readLiveFileContent,
   pendingLocalFileContentsRef,
   cancelQueuedFileContentSave,
+  queueFileContentSave,
   applyFileContentUpdate,
   setOutOfDateFileId,
 }: ReloadOutOfDateFrameArgs): Promise<OutOfDateMerge | null> {
@@ -234,7 +245,7 @@ export async function reloadOutOfDateFrame({
   });
   if (merged.blocked) return merged;
   // A queued save would lend the merged one its outdated expected version.
-  cancelQueuedFileContentSave(fileId);
+  const canceled = cancelQueuedFileContentSave(fileId);
   // A later merge must diff against this frame, not the one before it.
   pendingLocalFileContentsRef.current.set(fileId, {
     ...pending,
@@ -247,6 +258,7 @@ export async function reloadOutOfDateFrame({
     immediateSave: true,
   });
   if (status !== "accepted") {
+    if (canceled) queueFileContentSave(fileId, canceled.content, canceled);
     pendingLocalFileContentsRef.current.set(fileId, pending);
     return null;
   }

@@ -28,6 +28,7 @@ describe("reloadOutOfDateFrame", () => {
         ]),
       },
       cancelQueuedFileContentSave: vi.fn(),
+      queueFileContentSave: vi.fn(),
       applyFileContentUpdate,
       setOutOfDateFileId: vi.fn(),
     });
@@ -38,6 +39,38 @@ describe("reloadOutOfDateFrame", () => {
         sourceBaseContent: newer,
         immediateSave: true,
       }),
+    );
+  });
+
+  it("puts the queued save back when the save path refuses the frame", async () => {
+    const queued = { id: "f", content: page("mine", "two") };
+    const queueFileContentSave = vi.fn();
+    await reloadOutOfDateFrame({
+      fileId: "f",
+      activeFileId: "f",
+      ydoc: null,
+      readLiveFileContent: async () => page("one", "agent"),
+      pendingLocalFileContentsRef: {
+        current: new Map([
+          [
+            "f",
+            {
+              content: queued.content,
+              baseContent: page("one", "two"),
+              startedAt: 0,
+            },
+          ],
+        ]),
+      },
+      cancelQueuedFileContentSave: () => queued as never,
+      queueFileContentSave,
+      applyFileContentUpdate: () => ({ status: "refused" }),
+      setOutOfDateFileId: vi.fn(),
+    });
+    expect(queueFileContentSave).toHaveBeenCalledWith(
+      "f",
+      queued.content,
+      queued,
     );
   });
 });

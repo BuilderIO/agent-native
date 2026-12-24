@@ -40,6 +40,11 @@ function ownContent(el: Element): Element {
   return shell;
 }
 
+const childIds = (content: Element) =>
+  [...content.querySelectorAll(CHILD_REF)].map((ref) =>
+    ref.getAttribute("data-id"),
+  );
+
 function fillRefs(content: Element, nodes: Map<string, Element>) {
   for (const ref of content.querySelectorAll(CHILD_REF)) {
     const child = nodes.get(ref.getAttribute("data-id") ?? "");
@@ -96,6 +101,12 @@ export function mergeLocalEditOverNewerFrame({
     if (localOwn.tagName !== baseOwn.tagName) {
       overwrote = conflicts((el) => el.tagName);
       const renamed = newerParsed.doc.importNode(localEl, false);
+      for (const { name } of [...renamed.attributes]) {
+        renamed.removeAttribute(name);
+      }
+      for (const { name, value } of [...target.attributes]) {
+        renamed.setAttribute(name, value);
+      }
       renamed.append(...target.childNodes);
       target.replaceWith(renamed);
       newerParsed.nodes.set(id, (target = renamed));
@@ -111,9 +122,12 @@ export function mergeLocalEditOverNewerFrame({
     }
     if (localOwn.innerHTML !== baseOwn.innerHTML) {
       overwrote ||= conflicts((el) => el.innerHTML);
+      // Writing the local content here would drop children only the newer frame has.
+      const baseChildren = childIds(baseOwn);
+      if (childIds(newerOwn).some((child) => !baseChildren.includes(child))) {
+        return { blocked: "newer-change" };
+      }
       const content = newerParsed.doc.importNode(localOwn, true);
-      // shortcut: a tagged child the agent added here is lost when the user
-      // also edited this element's own content; merge child lists if reported.
       fillRefs(content, newerParsed.nodes);
       target.replaceChildren(...content.childNodes);
     }
