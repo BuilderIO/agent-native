@@ -1436,9 +1436,9 @@ const esES = {
     countedMany:
       "Hemos contado los informes de {{count}} personas. Una calificación necesita {{reportsNeeded}}.",
     reportsCount: "{{total}} informes",
-    reportsCountOne: "{{total}} informe",
+    reportsCountOne: "{{total}} publicación",
     noReports:
-      "No encontramos informes de usuarios que pudiéramos contar en los foros públicos que revisamos.",
+      "No encontramos publicaciones de usuarios que pudiéramos contar en los foros públicos que revisamos.",
     fewReports: "Una nota necesita {{reportsNeeded}} informes.",
   },
   demoVideo: {

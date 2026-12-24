@@ -1429,9 +1429,9 @@ const ptBR = {
     countedMany:
       "Contamos os relatórios de {{count}} pessoas. Uma nota precisa de {{reportsNeeded}}.",
     reportsCount: "{{total}} relatórios",
-    reportsCountOne: "{{total}} relato",
+    reportsCountOne: "{{total}} relatório",
     noReports:
-      "Não encontramos relatos de usuários que pudéssemos contar nos fóruns públicos que verificamos.",
+      "Não encontramos relatórios de usuários que pudéssemos contar nos fóruns públicos que verificamos.",
     fewReports: "Uma nota precisa de {{reportsNeeded}} relatórios.",
   },
   demoVideo: {
