@@ -410,6 +410,13 @@ export function level({ row, chip }) {
   };
 }
 
+/** Whether the open chat is a local one and its content is there. */
+export const localChatReady = inApp(`
+  const widgets = await get("workbench/contrib/chat/browser/chat", "IChatWidgetService");
+  const chats = await get("workbench/contrib/chat/common/chatService/chatService", "IChatService");
+  const session = widgets.getWidgetsByLocations("panel")[0]?.viewModel?.sessionResource;
+  return session?.scheme === "vscode-chat-session" && !!chats.getSession(session);
+`);
 /** Whether Claude's stand-in is in use: only that has this model. */
 export const claudeReady = inApp(`
   const models = await get("workbench/contrib/chat/common/languageModels", "ILanguageModelsService");

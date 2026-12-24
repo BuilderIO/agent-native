@@ -467,7 +467,10 @@ async function pickAgent(page, view, name, offers) {
     check(`${view}_offers_agents`, listed > 0, { rows: listed, codex: true, claude });
     await delay(500);
   }
+  let picked = false;
   await until(async () => {
+    // With the look, picking an agent with default permissions in the visible row hides that row again, and this button with it.
+    if (!(await until(() => picker(page).isVisible(), 1500).catch(() => false))) await showPicker(page);
     if (await chosen()) return true;
     await picker(page).click({ timeout: 3000 });
     await page
@@ -475,10 +478,16 @@ async function pickAgent(page, view, name, offers) {
       .filter({ hasText: name === "Local" ? /^\s*Local\b/ : RegExp(`\\b${name}\\b`) })
       .first()
       .click({ timeout: 2500 })
-      .catch(() => page.keyboard.press("Escape"));
+      .then(
+        () => (picked = true),
+        () => page.keyboard.press("Escape"),
+      );
     await delay(800);
-    return chosen();
-  }, 60_000);
+    return (await picker(page).isVisible()) && chosen();
+  }, 60_000).catch(async (error) => {
+    log("NOT_PICKED", { case: caseName, view, agent: name, button: await picker(page).isVisible().catch(() => false), picked });
+    throw error;
+  });
 }
 /** The box to type in: in the chat pane, in a new chat of the Agents window, or in its open chat. */
 function composer(page) {
@@ -1044,6 +1053,8 @@ const cases = {
     await become(page, "dark", true);
     await pickAgent(page, "editor", "Local", false);
     stage = "ADD_ANSWER";
+    // The button names the new agent a moment before its chat is there.
+    await until(() => page.evaluate(inPage.localChatReady), 20_000);
     await page.evaluate(inPage.addAnswer, {
       question: "Show the next low tide too",
       answer: "The clock now shows the next low tide below the high one.",
