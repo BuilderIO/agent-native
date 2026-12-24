@@ -340,7 +340,8 @@ it("gives an unfinished score its letter, and says what it’s missing", () => {
 
 it("excludes incomplete Office release histories on guides and their reviews", () => {
   const expected = new Map([
-    ["Microsoft Word", "97.2"],
+    // oracle-change: Printing and Word files are new confirmed features, so Overall is 97.4.
+    ["Microsoft Word", "97.4"],
     ["Microsoft Excel", "100"],
     // oracle-change: Pictures and charts are a new confirmed feature, so Features is 11 of 12 and Overall 94.4.
     ["Microsoft PowerPoint", "94.4"],
