@@ -17,8 +17,8 @@ import readable from "../../../scripts/store-evidence/editors/readable/trials.js
 import saves from "../../../scripts/store-evidence/editors/save/results.json";
 import designImports from "../../../scripts/store-evidence/fig-import/results.json";
 import designExports from "../../../scripts/store-evidence/figexports/chart-input.json";
-import { docsI18nCatalog } from "../../i18n";
 import fileGrades from "../../../scripts/store-evidence/file-grades.json";
+import { docsI18nCatalog } from "../../i18n";
 import { guideData } from "./guides/comparisons";
 import { alternatives } from "./store-alternatives-data";
 import { feedbackFor, pilotIds } from "./store-community-data";
