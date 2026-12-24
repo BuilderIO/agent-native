@@ -6,6 +6,7 @@ import type {
   Inline,
   StoryStudy,
   Study,
+  StudyClip,
   Verdict,
 } from "./types";
 
@@ -82,6 +83,9 @@ export function galleryMarkdown(
   return Array.from(entries.values());
 }
 
+const clipMarkdown = ({ caption, src }: StudyClip) =>
+  link(caption, src) + creditText(src.split("?")[0] ?? src);
+
 export function studyMarkdown(study: Study | StoryStudy) {
   if (study.kind === "story")
     return [
@@ -98,6 +102,7 @@ export function studyMarkdown(study: Study | StoryStudy) {
             ),
       ),
       ...(study.credit ? [inlineMarkdown(study.credit)] : []),
+      ...(study.clip ? [clipMarkdown(study.clip)] : []),
     ].join("\n\n");
   return (
     study.kind === "edit"
@@ -128,6 +133,7 @@ export function studyMarkdown(study: Study | StoryStudy) {
               link(image.label + " detail", image.src) + creditText(image.src),
           ),
           inlineMarkdown(study.credit),
+          ...(study.clip ? [clipMarkdown(study.clip)] : []),
         ]
   ).join("\n\n");
 }

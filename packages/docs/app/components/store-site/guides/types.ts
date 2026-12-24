@@ -16,6 +16,17 @@ export type GuideImage = {
   height?: number;
 };
 
+/** A silent loop under a study's pictures. File its credit under the MP4. */
+export type StudyClip = {
+  src: string;
+  /** The clip's own first frame. */
+  poster: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+};
+
 /** One image per product from the same job. Use it for color, export or AI output. */
 export type ImageStudy = {
   kind: "images";
@@ -30,6 +41,7 @@ export type ImageStudy = {
   pairs?: boolean;
   images: GuideImage[];
   credit: Inline[];
+  clip?: StudyClip;
 };
 
 /** An original file, each product's edit of it and what happened. */
@@ -61,6 +73,7 @@ export type StoryStudy = {
   heading: string;
   blocks: ({ text: Inline[] } | { images: StoryImage[]; wide?: boolean })[];
   credit?: Inline[];
+  clip?: StudyClip;
 };
 
 export type PerformanceText = {

@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 
 import { expect, it } from "vitest";
 
+import { reviews, reviewSections } from "./guides";
 import { appClip } from "./store-app-clips";
 import { apps, appScreenshots } from "./store-content";
 import { mods, modVideo } from "./store-mods-data";
@@ -24,6 +25,10 @@ it("finds the file behind every Store clip", () => {
     }),
     ...apps.flatMap((app) => {
       const clip = appClip(app);
+      return clip ? [clip.src, clip.poster] : [];
+    }),
+    ...reviews.flatMap(reviewSections).flatMap((study) => {
+      const clip = "clip" in study ? study.clip : undefined;
       return clip ? [clip.src, clip.poster] : [];
     }),
   ];
