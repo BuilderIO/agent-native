@@ -2453,8 +2453,8 @@ export const gradeReasons: Partial<
     Todoist: {
       Compatibility: {
         sentence:
-          "A sign-in check stopped us from testing whether Todoist could reopen exported projects with edits intact.",
-        status: "Can't test yet",
+          "We haven’t graded this. We didn’t test saving and reopening files in Todoist.",
+        status: "Not tested",
       },
       Performance: {
         sentence: "We haven’t timed these apps.",
@@ -2464,8 +2464,8 @@ export const gradeReasons: Partial<
     Vikunja: {
       Compatibility: {
         sentence:
-          "We found no documented way to export edited tasks from this app in a format Todoist can import.",
-        status: "Not graded",
+          "We haven’t graded this. Vikunja can bring in Todoist tasks, but its guide doesn’t list an export that Todoist can open.",
+        status: "Not tested",
       },
       Performance: {
         sentence: "We haven’t timed these apps.",
@@ -4422,8 +4422,8 @@ export const gradeReasons: Partial<
     Todoist: {
       Compatibility: {
         sentence:
-          "A sign-in check stopped us from testing whether Todoist could reopen exported projects with edits intact.",
-        status: "Can't test yet",
+          "We haven’t graded this. We didn’t test saving and reopening files in Todoist.",
+        status: "Not tested",
       },
       Performance: {
         sentence: "We haven’t timed these apps.",
@@ -4594,8 +4594,8 @@ export const gradeReasons: Partial<
     Todoist: {
       Compatibility: {
         sentence:
-          "A sign-in check stopped us from testing whether Todoist could reopen exported projects with edits intact.",
-        status: "Can't test yet",
+          "We haven’t graded this. We didn’t test saving and reopening files in Todoist.",
+        status: "Not tested",
       },
       Overall: {
         sentence:
@@ -4610,8 +4610,8 @@ export const gradeReasons: Partial<
     Vikunja: {
       Compatibility: {
         sentence:
-          "We found no documented way to export edited tasks from this app in a format Todoist can import.",
-        status: "Not graded",
+          "We haven’t graded this. Vikunja can bring in Todoist tasks, but its guide doesn’t list an export that Todoist can open.",
+        status: "Not tested",
       },
       Overall: {
         sentence:
