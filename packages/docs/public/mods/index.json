@@ -1207,8 +1207,8 @@
         "version": 1,
         "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
         "manifest": "3c9a3b590e1f5ad6d19b0e637df60bc00d16f29a770c95753312c0386f71a775",
-        "patch": "3ce02c7b83087abccb2a3bf1ddda8570084a747cf9be152ef3f27edb38215e8d",
-        "identity": "3ce02c7b83087abccb2a3bf1ddda8570084a747cf9be152ef3f27edb38215e8d"
+        "patch": "02b4e5a56574054f77c63f0b7634ac5b9ac63a7972d7dc54856cceca954664a4",
+        "identity": "02b4e5a56574054f77c63f0b7634ac5b9ac63a7972d7dc54856cceca954664a4"
       }
     },
     {

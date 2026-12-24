@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 
+import { compare as foldCompare } from "./fold.mjs";
 import {
   publicRepo,
   readAll,
@@ -95,6 +96,8 @@ export function fixture(name) {
         ...start,
         "big/a.txt": text(filler(0, 60000)),
         "big/b.txt": text("end"),
+        "long/a.txt": text(filler(0, 12100)),
+        "long/b.txt": text("end"),
       },
     ],
     [
@@ -119,6 +122,13 @@ export function fixture(name) {
       },
     ],
     ["plain", { "src/label.ts": text("// Labels", "added();") }],
+    [
+      "long",
+      {
+        "long/a.txt": text(filler(0, 100)),
+        "long/b.txt": text(filler(100, 12000), "end"),
+      },
+    ],
     [
       "big",
       {
@@ -184,11 +194,17 @@ export async function moveLocal(app) {
     },
   );
   await step("move: the file name goes to the other end", async () => {
-    await rows(page)
+    const name = rows(page)
       .filter({ hasText: "Moved to label.ts" })
       .getByText("Moved to label.ts")
-      .first()
-      .click();
+      .first();
+    // Rows below the window aren't drawn yet.
+    for (let i = 0; i < 20; i++) {
+      if ((await name.count()) && (await name.boundingBox()).y < 700) break;
+      await page.mouse.wheel(0, 120);
+      await sleep(200);
+    }
+    await name.click();
     await sleep(900);
     await s.shot("move-local-jump");
     assert(!(await names(page)).some((name) => name.includes("label.ts, 4")));
@@ -263,17 +279,34 @@ export async function moveLocal(app) {
   });
   s.save({ "diffEditor.renderSideBySide": true });
   await sleep(1000);
-  await step("move: 59,900 lines between two files", async () => {
+  await step("move: 12,000 lines between two files", async () => {
     const begin = Date.now();
-    await s.compare(compare, "main", "big");
+    await s.compare(compare, "main", "long");
     await button(page).waitFor({ timeout: 90000 });
     const ready = Date.now() - begin;
     await page.keyboard.press("Alt+F7");
     await flight(page).waitFor({ timeout: 30000 });
     await landed(page);
     await s.shot("move-big");
-    assert((await names(page)).some((name) => /59,?900 lines/.test(name)));
-    return `ready after ${ready} ms. ${(await names(page)).join(" | ")}`;
+    assert((await names(page)).some((name) => /12,?000 lines/.test(name)));
+    await page.keyboard.press("Alt+F7");
+    await back(page);
+    return `ready after ${ready} ms.`;
+  });
+  await step("move: says when files are too large to compare", async () => {
+    await s.compare(compare, "main", "big");
+    const text = page.getByText("too large to verify moves").first();
+    await until(
+      async () => {
+        await page.keyboard.press("Alt+F7");
+        await sleep(900);
+        return text.isVisible();
+      },
+      "the message",
+      60,
+    );
+    assert.equal(await rows(page).count(), 0);
+    await s.shot("move-too-large");
   });
   await s.close();
 
@@ -338,12 +371,17 @@ export async function firstLine(app, name) {
       `large comparison, ${side ? "side by side" : "inline"} (${name})`,
       async () => {
         const begin = Date.now();
-        await s.compare(compare, "main", "big");
+        // This command comes with the other mod, so it is there both times.
+        await s.compare(foldCompare, "main", "big");
         for (;;) {
           const lines = await visibleLines(s.page, ".multiDiffEntry");
           const ms = Date.now() - begin;
-          if (lines.length) return `first line after ${ms} ms`;
-          if (ms > 150000) return "no line within 150 s";
+          if (lines.length || ms > 60000) {
+            await sleep(30000);
+            const later = await visibleLines(s.page, ".multiDiffEntry");
+            await s.shot(`${name}-${side ? "side" : "inline"}`);
+            return `${lines.length} lines after ${ms} ms, ${later.length} lines 30 s later`;
+          }
           await sleep(500);
         }
       },

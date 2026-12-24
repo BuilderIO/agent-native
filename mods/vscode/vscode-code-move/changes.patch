@@ -142,23 +142,25 @@ index 56d3850c..05cc6735 100644
  
 diff --git a/src/vs/editor/browser/widget/multiDiffEditor/codeMoveController.ts b/src/vs/editor/browser/widget/multiDiffEditor/codeMoveController.ts
 new file mode 100644
-index 00000000..d4e9d7b0
+index 00000000..a52812de
 --- /dev/null
 +++ b/src/vs/editor/browser/widget/multiDiffEditor/codeMoveController.ts
-@@ -0,0 +1,236 @@
+@@ -0,0 +1,263 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
 + *--------------------------------------------------------------------------------------------*/
 +
 +import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '../../../../base/common/lifecycle.js';
-+import { autorun, IObservable, transaction } from '../../../../base/common/observable.js';
++import { autorun, IObservable, ITransaction, transaction } from '../../../../base/common/observable.js';
 +import { localize } from '../../../../nls.js';
 +import { IAccessibilityService } from '../../../../platform/accessibility/common/accessibility.js';
 +import { IContextKeyService, RawContextKey } from '../../../../platform/contextkey/common/contextkey.js';
 +import { INotificationService } from '../../../../platform/notification/common/notification.js';
++import { LineRange } from '../../../common/core/ranges/lineRange.js';
 +import { Range } from '../../../common/core/range.js';
-+import { findCodeMoves, ICodeMove, ICodeMoveFile } from '../../../common/diff/codeMoves.js';
++import { Selection } from '../../../common/core/selection.js';
++import { findCodeMoves, ICodeMove, ICodeMoveFile, visibleLineNear } from '../../../common/diff/codeMoves.js';
 +import { CodeMoveScan } from '../../../common/diff/codeMoveScan.js';
 +import { ITextModel } from '../../../common/model.js';
 +import { codeMoveFolds, ICodeMoveFold } from './codeMoveFolds.js';
@@ -365,9 +367,34 @@ index 00000000..d4e9d7b0
 +		}
 +		transaction(tx => {
 +			for (const [item, entries] of byItem) {
++				this.leaveFolds(item, entries.filter(fold => fold.side === 'modified').flatMap(fold => fold.match.runs.map(run => run.modified)), tx);
 +				codeMoveFolds(item).set(entries, tx);
 +			}
 +		});
++	}
++
++	/**
++	 * A cursor must not stay in lines that nobody can see. The list also sets the
++	 * saved cursor again when a file scrolls back into view, which would look like a jump.
++	 */
++	private leaveFolds(item: DocumentDiffItemViewModel, hidden: readonly LineRange[], tx: ITransaction): void {
++		const move = (selections: readonly Selection[]) => {
++			if (!selections.some(s => hidden.some(range => range.intersectsStrict(LineRange.fromRangeInclusive(s))))) {
++				return undefined;
++			}
++			const line = visibleLineNear(selections[0].positionLineNumber, hidden, item.diffEditorViewModel.model.modified.getLineCount());
++			return [new Selection(line, 1, line, 1)];
++		};
++		const data = item.lastTemplateData.get();
++		const saved = data.selections && move(data.selections);
++		if (saved) {
++			item.lastTemplateData.set({ ...data, selections: saved }, tx);
++		}
++		const editor = item.modifiedUri && this.widget.tryGetCodeEditor(item.modifiedUri)?.editor;
++		const live = editor && move(editor.getSelections() ?? []);
++		if (live) {
++			editor.setSelections(live);
++		}
 +	}
 +
 +	private reveal(item: DocumentDiffItemViewModel, side: 'original' | 'modified', line: number, highlight: boolean): void {
@@ -957,10 +984,10 @@ index 00000000..54ebff96
 +}
 diff --git a/src/vs/editor/common/diff/codeMoves.ts b/src/vs/editor/common/diff/codeMoves.ts
 new file mode 100644
-index 00000000..f9040626
+index 00000000..a109b747
 --- /dev/null
 +++ b/src/vs/editor/common/diff/codeMoves.ts
-@@ -0,0 +1,184 @@
+@@ -0,0 +1,201 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -984,6 +1011,23 @@ index 00000000..f9040626
 +	readonly move: MovedText;
 +	/** Only these verbatim runs may be hidden. */
 +	readonly runs: readonly LineRangeMapping[];
++}
++
++/** The nearest line before the hidden ones, or after them when nothing is left before. */
++export function visibleLineNear(line: number, hidden: readonly LineRange[], lineCount: number): number {
++	const covers = (n: number) => hidden.some(range => range.contains(n));
++	let before = line;
++	while (before > 0 && covers(before)) {
++		before--;
++	}
++	if (before > 0) {
++		return before;
++	}
++	let after = line;
++	while (after < lineCount && covers(after)) {
++		after++;
++	}
++	return after;
 +}
 +
 +interface ISeed {
@@ -1147,10 +1191,10 @@ index 00000000..f9040626
 +}
 diff --git a/src/vs/editor/test/common/diff/codeMoves.test.ts b/src/vs/editor/test/common/diff/codeMoves.test.ts
 new file mode 100644
-index 00000000..9b29d651
+index 00000000..2aecf469
 --- /dev/null
 +++ b/src/vs/editor/test/common/diff/codeMoves.test.ts
-@@ -0,0 +1,141 @@
+@@ -0,0 +1,148 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -1162,7 +1206,7 @@ index 00000000..9b29d651
 +import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../base/test/common/utils.js';
 +import { LineRange } from '../../../common/core/ranges/lineRange.js';
 +import { CodeMoveScan } from '../../../common/diff/codeMoveScan.js';
-+import { findCodeMoves as scanMoves, ICodeMoveFile } from '../../../common/diff/codeMoves.js';
++import { findCodeMoves as scanMoves, ICodeMoveFile, visibleLineNear } from '../../../common/diff/codeMoves.js';
 +import { LineRangeMapping } from '../../../common/diff/rangeMapping.js';
 +
 +suite('Multi-file code moves', () => {
@@ -1187,6 +1231,13 @@ index 00000000..9b29d651
 +			changes: [new LineRangeMapping(LineRange.ofLength(1, original.length), LineRange.ofLength(1, modified.length))]
 +		};
 +	}
++
++	test('the cursor leaves folded lines for the nearest visible one', () => {
++		const hidden = [new LineRange(2, 5), new LineRange(6, 9)];
++		assert.deepStrictEqual([1, 2, 4, 5, 7].map(line => visibleLineNear(line, hidden, 12)), [1, 1, 1, 5, 5]);
++		// The whole file moved. Only its last line stays.
++		assert.strictEqual(visibleLineNear(3, [new LineRange(1, 9)], 9), 9);
++	});
 +
 +	test('the title action waits for a unique move and cancels stale idle scans', () => {
 +		const pending = new Set<(deadline: IdleDeadline) => void>();

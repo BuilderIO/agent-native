@@ -149,27 +149,64 @@ export async function film(mod, app) {
       await sleep(8);
     }
   }
-  /** Brings a line of code to a height in the window. */
-  async function bring(text, y) {
-    const find = () =>
-      page.evaluate((text) => {
+  /** Where a line of code is now. Takes the match closest to the wanted height. */
+  async function find(text, y) {
+    return page.evaluate(
+      ([text, wanted]) => {
+        let best;
         for (const line of document.querySelectorAll(
-          ".multiDiffEntry .view-line, .multiDiffEntry .line-delete > div",
+          ".multiDiffEntry .view-line",
         ))
           if (line.textContent.replaceAll("\u00a0", " ").includes(text)) {
             // Editors that wait for reuse are kept far outside the window.
             const { y, height } = line.getBoundingClientRect();
-            if (height && y > -400 && y < innerHeight + 400) return y;
+            if (!height || y < -400 || y > innerHeight + 400) continue;
+            if (
+              best === undefined ||
+              Math.abs(y - wanted) < Math.abs(best - wanted)
+            )
+              best = y;
           }
-      }, text);
-    if ((await find()) === undefined) await toTop(page);
-    for (let i = 0; i < 400; i++) {
-      const now = await find();
-      if (now !== undefined && Math.abs(now - y) < 6) return;
-      await page.mouse.wheel(0, now === undefined ? 320 : Math.round(now - y));
-      await sleep(90);
+        return best;
+      },
+      [text, y],
+    );
+  }
+  /** The same, once the last scroll is drawn. */
+  async function settled(text, y) {
+    let before = await find(text, y);
+    for (let i = 0; i < 20; i++) {
+      await sleep(60);
+      const now = await find(text, y);
+      if (now === before) return now;
+      before = now;
     }
-    throw Error("Not found: " + text);
+    return before;
+  }
+  /** Brings a line of code to a height in the window. Returns how far the wheel turned. */
+  async function bring(text, y, fromTop = true) {
+    // The wheel only reaches the code when the pointer is over it.
+    await put(...rest);
+    if (fromTop && (await settled(text, y)) === undefined) await toTop(page);
+    let turned = 0;
+    let gain = 1;
+    const path = [];
+    for (let i = 0; i < 300; i++) {
+      const now = await settled(text, y);
+      if (now !== undefined && Math.abs(now - y) < 2) return turned;
+      const step =
+        now === undefined
+          ? 320
+          : Math.round((now - y) / gain) || Math.sign(now - y);
+      await page.mouse.wheel(0, step);
+      turned += step;
+      await sleep(60);
+      const after = await settled(text, y);
+      path.push([now, step, after].map((n) => Math.round(n ?? -1)).join(" "));
+      if (now !== undefined && after !== undefined && after !== now)
+        gain = Math.min(3, Math.max(0.2, (now - after) / step));
+    }
+    throw Error(`Not reached: ${text}. ${path.slice(-12).join(", ")}`);
   }
 
   async function foldScene() {
@@ -180,9 +217,11 @@ export async function film(mod, app) {
       )
       .first();
     await button.waitFor({ timeout: 90000 });
-    await page.mouse.move(...rest);
-    await bring("@microsoft/copilot-sdk-darwin-arm64", 300);
+    // Around this line, a dozen files in a row change nothing but the new name.
+    const line = "export function isLastAssistantMessageChunk";
+    await bring(line, 300);
     await sleep(800);
+    still("open");
     const row = page.locator(
       ".multi-diff-editor-with-file-list-editor > .repeated-edits .repeated-row",
     );
@@ -200,7 +239,7 @@ export async function film(mod, app) {
     await row.locator(".repeat-unfold").click();
     await row.waitFor({ state: "detached" });
     await sleep(900);
-    await bring("@microsoft/copilot-sdk-darwin-arm64", 300);
+    await bring(line, 300);
     return async () => {
       await sleep(300);
       await move(...(await center(button)), 800);
@@ -224,7 +263,7 @@ export async function film(mod, app) {
       .locator('.editor-actions [aria-label*="Watch Code Move"]:visible')
       .first();
     await button.waitFor({ timeout: 90000 });
-    await page.mouse.move(...rest);
+    const line = "export class SessionsFlatList";
     const landed = page.locator(".code-move-row.destination:visible").first();
     const gone = async () => {
       await page
@@ -239,7 +278,7 @@ export async function film(mod, app) {
     still("pair");
     await page.keyboard.press("Escape");
     await gone();
-    await bring("export class SessionsFlatList", 300);
+    await bring(line, 300);
     still("diff");
     await button.click();
     await page.locator(".code-move-motion").waitFor();
@@ -250,20 +289,22 @@ export async function film(mod, app) {
     await button.click();
     await gone();
     still("back");
-    await bring("export class SessionsFlatList", 300);
+    const down = await bring(line, 300, false);
     return async () => {
-      await sleep(400);
-      await move(...(await center(button)), 700);
+      await sleep(200);
+      await move(...(await center(button)), 650);
       await press();
       await move(...rest, 900);
       await page.locator(".code-move-motion").waitFor({ state: "detached" });
-      await sleep(1300);
-      await move(...(await center(button)), 700);
+      await sleep(1000);
+      await move(...(await center(button)), 650);
       await press();
-      await move(...rest, 700);
-      await sleep(900);
-      await bring("export class SessionsFlatList", 300);
-      await sleep(500);
+      await move(...rest, 650);
+      await scroll(down, 900);
+      const off = await settled(line, 300);
+      if (off !== undefined) await scroll(off - 300, 300);
+      await bring(line, 300, false);
+      await sleep(400);
     };
   }
 }

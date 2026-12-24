@@ -30,7 +30,7 @@ If moved code was also edited, the edited lines stay visible in both files and t
 
 At least three lines in a row must be exactly the same in both places and appear only once on each side of the comparison. Together, three of those lines need at least 24 characters without spaces. Code that was copied, indented differently or saved with other line endings isn't shown as moved. Neither is a move inside one changed block. All of that stays in the diff as usual.
 
-Comparisons over 200,000 lines or 12 million characters, counting both sides, are too large to check. The editor tells you when you press the shortcut. While moves are folded, the files involved show side by side. Review comments on folded lines are hidden until you show the lines again.
+Comparisons over 200,000 lines or 12 million characters, counting both sides, are too large to check. So are files that VS Code itself stops comparing after five seconds, which can happen when tens of thousands of lines move at once. The editor tells you when you press the shortcut. While moves are folded, the files involved show side by side. Review comments on folded lines are hidden until you show the lines again.
 
 ## Privacy
 
