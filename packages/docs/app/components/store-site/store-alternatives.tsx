@@ -31,7 +31,7 @@ import { appClip, openingWindow } from "./store-app-clips";
 import { AppReview } from "./store-app-review";
 import type { RankingRows } from "./store-benchmark-ranking";
 import { editorChoice } from "./store-choices";
-import { UserFeedback } from "./store-community";
+import { FeedbackCounts, UserFeedback } from "./store-community";
 import { feedbackFor } from "./store-community-data";
 import { modGuide, guideTitle, type comparisonPage } from "./store-comparison";
 import { ComparisonQuestions } from "./store-comparison-questions";
@@ -1224,18 +1224,23 @@ function AppSections({
                 text={text.review}
                 slides={slides}
                 grades={
-                  own && (
-                    <PreviewGrades
-                      product={own}
-                      products={grades}
-                      grid={grid}
-                      trials={trials}
-                      reports={reports}
-                      results={page.scores}
-                      taskLabels={
-                        originalGuide(guide.slug)?.performance?.shortLabels
-                      }
-                    />
+                  (own || reports) && (
+                    <div className="grid gap-5">
+                      {own && (
+                        <PreviewGrades
+                          product={own}
+                          products={grades}
+                          grid={grid}
+                          trials={trials}
+                          reports={reports}
+                          results={page.scores}
+                          taskLabels={
+                            originalGuide(guide.slug)?.performance?.shortLabels
+                          }
+                        />
+                      )}
+                      {reports && <FeedbackCounts reports={reports} />}
+                    </div>
                   )
                 }
                 feedbackId={"reports-" + id}

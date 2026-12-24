@@ -1289,6 +1289,8 @@ const messages = {
     countedMany:
       "我們已計算 {{count}} 人的意見。評級需要 {{reportsNeeded}} 則意見。",
     reportsCount: "{{total}} 則意見",
+    reportsCountOne: "{{total}} 則意見",
+    noReports: "在我們查看的公開論壇中，沒有找到可以計入的使用者意見。",
     fewReports: "需要 {{reportsNeeded}} 則意見才能給予評級。",
   },
   demoVideo: {
@@ -4105,7 +4107,6 @@ const messages = {
     notYetGraded: "尚未評分",
     noLongerAvailable: "不再提供",
     doesNotApply: "不適用",
-    waitingForFileGrade: "等待檔案評分",
     setsTheStandard: "樹立標準",
     borderline: "臨界",
     roundOmitted: "略去一輪",

@@ -33,7 +33,7 @@ import {
   communitySample,
   feedbackMarkdown,
   feedbackMeaning,
-  minimumVisibleReports,
+  feedbackFor,
   pilotIds,
 } from "../components/store-site/store-community-data";
 import {
@@ -348,7 +348,23 @@ export function buildAlternativesPages(
           ? localizedFeatureRows(locale, guide.slug, localizedGrid)
           : {};
       const names = grid?.apps ?? [];
-      const feedback = fieldwork?.feedback ?? pilotFeedback(names);
+      const written = fieldwork?.feedback ?? pilotFeedback(names);
+      // The page also shows the counts of apps without a text of their own.
+      const feedback = [
+        ...written,
+        ...names.flatMap((name) => {
+          const known = [
+            name,
+            name + " Browser",
+            "Adobe " + name,
+            "Microsoft " + name,
+          ];
+          const counted = written.some((item) => known.includes(item.name))
+            ? undefined
+            : feedbackFor(undefined, ...known);
+          return counted ? [{ period: "", ...counted }] : [];
+        }),
+      ];
       const reviewQuotes = words
         ? [words.original, ...Object.values(words.apps)].flatMap(
             ({ review }) => review?.quotes ?? [],
@@ -443,7 +459,7 @@ export function buildAlternativesPages(
                               : ""),
                         ]
                       : []),
-                    ...(row.reports >= minimumVisibleReports
+                    ...(row.reports > 0
                       ? ["- Scored reports · " + row.reports]
                       : []),
                     "",

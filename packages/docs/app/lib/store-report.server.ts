@@ -20,10 +20,7 @@ import {
   benchmarkFeedback,
   currentReports,
 } from "../components/store-site/store-community-data";
-import {
-  firstPartyNames,
-  storeApps,
-} from "../components/store-site/store-content";
+import { storeApps } from "../components/store-site/store-content";
 import { development } from "../components/store-site/store-development";
 import {
   type Feedback,
@@ -213,10 +210,6 @@ const speedGraded = new Set<string>(ranking.speedGrades);
 
 /** Why a grade isn’t coming, for the apps where we know. */
 const noFileTest = new Map<string, string>(Object.entries(ranking.noFileTest));
-// Guides where the unfinished file test can’t change an app’s Overall much, or doesn’t count at all.
-const holdLifted = new Map<string, string[]>(
-  Object.entries(ranking.fileHoldLifted),
-);
 
 function feedbackSource(
   { score, singleSource, swayingSource }: ReturnType<typeof benchmarkFeedback>,
@@ -333,10 +326,6 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
         feedbackSource: feedbackSource(feedback, sources),
         feedbackCount: feedback.count,
         reports: feedback.total,
-        own: Object.hasOwn(firstPartyNames, id),
-        testing:
-          ranking.fileTestInProgress.includes(id) &&
-          !holdLifted.get(guide.slug)?.includes(id),
         whyMissing: {
           Compatibility: noFileTest.get(id),
         },

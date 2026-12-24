@@ -1275,6 +1275,8 @@ const zhCN = {
     countedMany:
       "我们已计入 {{count}} 位用户的反馈。评分需要 {{reportsNeeded}} 条反馈。",
     reportsCount: "{{total}} 条反馈",
+    reportsCountOne: "{{total}} 条反馈",
+    noReports: "在我们查看的公开论坛中，没有找到可以计入的用户反馈。",
     fewReports: "评分需要 {{reportsNeeded}} 条反馈。",
   },
   demoVideo: {
@@ -4089,7 +4091,6 @@ const zhCN = {
     notYetGraded: "尚未评分",
     noLongerAvailable: "不再提供",
     doesNotApply: "不适用",
-    waitingForFileGrade: "等待文件评分",
     setsTheStandard: "树立标准",
     borderline: "处于临界",
     roundOmitted: "省略一轮计时",

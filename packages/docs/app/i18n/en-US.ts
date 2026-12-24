@@ -1397,6 +1397,9 @@ const enUS = {
     countedMany:
       "We’ve counted {{count}} people’s reports. A grade needs {{reportsNeeded}}.",
     reportsCount: "{{total}} reports",
+    reportsCountOne: "{{total}} report",
+    noReports:
+      "We found no user reports we could count in the public forums we checked.",
     fewReports: "A grade needs {{reportsNeeded}} reports.",
   },
   demoVideo: {
@@ -4294,7 +4297,6 @@ const enUS = {
     notYetGraded: "Not yet graded",
     noLongerAvailable: "No longer available",
     doesNotApply: "Doesn’t apply",
-    waitingForFileGrade: "Waiting for a file grade",
     setsTheStandard: "Sets the standard",
     borderline: "borderline",
     roundOmitted: "with one round left out",

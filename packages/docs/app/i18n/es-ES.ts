@@ -1436,6 +1436,9 @@ const esES = {
     countedMany:
       "Hemos contado las publicaciones de {{count}} personas. Una calificación necesita {{reportsNeeded}} publicaciones.",
     reportsCount: "{{total}} publicaciones",
+    reportsCountOne: "{{total}} publicación",
+    noReports:
+      "No encontramos publicaciones de usuarios que pudiéramos contar en los foros públicos que revisamos.",
     fewReports: "Una calificación necesita {{reportsNeeded}} publicaciones.",
   },
   demoVideo: {
@@ -4368,7 +4371,6 @@ const esES = {
     notYetGraded: "Aún sin nota",
     noLongerAvailable: "Ya no está disponible",
     doesNotApply: "No se aplica",
-    waitingForFileGrade: "A la espera de una nota de archivos",
     setsTheStandard: "Marca el estándar",
     borderline: "en el límite",
     roundOmitted: "con una ronda omitida",

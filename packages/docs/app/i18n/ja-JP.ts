@@ -1404,6 +1404,9 @@ const jaJP = {
     countedMany:
       "{{count}}人のレポートを確認しました。評価には{{reportsNeeded}}件のレポートが必要です。",
     reportsCount: "{{total}} 件のレポート",
+    reportsCountOne: "{{total}} 件のレポート",
+    noReports:
+      "確認した公開フォーラムでは、集計できるユーザーレポートが見つかりませんでした。",
     fewReports: "評価には {{reportsNeeded}} 件のレポートが必要です。",
   },
   demoVideo: {
@@ -4314,7 +4317,6 @@ const jaJP = {
     notYetGraded: "まだ評価されていません",
     noLongerAvailable: "提供終了",
     doesNotApply: "該当なし",
-    waitingForFileGrade: "ファイル評価待ち",
     setsTheStandard: "基準となります",
     borderline: "境界上",
     roundOmitted: "1ラウンドを除く",

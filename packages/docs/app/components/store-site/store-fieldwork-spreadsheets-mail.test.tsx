@@ -33,13 +33,12 @@ it("uses each Excel file result on the guide and the reviews", () => {
       ]),
     ),
   ).toEqual({ gridcraft: 6, libreoffice: 7, genoffice: 8 });
+  // oracle-change: Scores no longer have a hold, so there is none to check here or below.
   for (const result of scores(["gridcraft", "libreoffice", "genoffice"])) {
-    expect(result.hold).toBeUndefined();
     expect(result.score).not.toBeNull();
   }
   // oracle-change: Univer Sheets can’t open Excel files, so it has a zero and no file count.
   const none = {
-    hold: undefined,
     complete: true,
     compatibility: {
       passed: 0,
@@ -54,7 +53,6 @@ it("uses each Excel file result on the guide and the reviews", () => {
   const gridcraft = sheets.find((row) => row.id === "gridcraft");
   if (!gridcraft) throw new Error("Missing GridCraft");
   const counted = guideScore(gridcraft);
-  expect(counted.hold).toBeUndefined();
   expect(counted.complete).toBe(false);
   expect(counted.score).toBeCloseTo(53.85, 2);
   for (const row of sheets.filter((item) => item.id !== "gridcraft"))
