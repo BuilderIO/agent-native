@@ -137,8 +137,10 @@ it("counts only the apps with a score at the chosen weights", () => {
     fireEvent.change(view.getByRole("slider", { name: "Compatibility" }), {
       target: { value: "100" },
     });
-  // oracle-change: Memos is on hold until its file check is finished.
-  expect(text()).toContain("Showing 12 of 52 ranked apps");
+  // oracle-change: Comparison pages keep adding apps, so the expected count comes from the ranking itself.
+  const { ranked } = rankApps(benchmarkRows().map(guideScore));
+  expect(ranked.length).toBeGreaterThan(12);
+  expect(text()).toContain(`Showing 12 of ${ranked.length} ranked apps`);
   compatibility();
   fireEvent.click(view.getByRole("button", { name: "Coding tools" }));
   expect(chart(view)).toEqual([]);
@@ -177,9 +179,9 @@ it("says how many ranked apps have a score when fewer than 12 do", () => {
   const scored = chart(view).length;
   expect(scored).toBe(3);
   expect(scored).toBeLessThan(12);
-  // oracle-change: Changing weights still uses the same 52 ranked apps.
+  // oracle-change: Changing weights still uses the same ranked apps, however many pages add.
   expect(view.container.textContent).toContain(
-    `${scored} of 52 apps have a score with these weights.`,
+    `${scored} of ${rankApps(rows).ranked.length} apps have a score with these weights.`,
   );
 });
 
