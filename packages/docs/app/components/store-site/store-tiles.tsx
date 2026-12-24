@@ -90,6 +90,7 @@ export function FeatureCard({
   eager = false,
   hero = false,
   badge,
+  badgeEnd = false,
   action,
 }: {
   to: string;
@@ -103,6 +104,7 @@ export function FeatureCard({
   eager?: boolean;
   hero?: boolean;
   badge?: ReactNode;
+  badgeEnd?: boolean;
   action: string;
 }) {
   // The playback button can't sit inside a link, so a card with a clip is
@@ -151,7 +153,13 @@ export function FeatureCard({
       >
         {clip}
         {still}
-        {badge && <div className="absolute -bottom-3 start-4">{badge}</div>}
+        {badge && (
+          <div
+            className={`absolute -bottom-3 ${badgeEnd ? "end-4" : "start-4"}`}
+          >
+            {badge}
+          </div>
+        )}
       </div>
       <div
         className={`store-poster flex flex-1 flex-col items-start gap-2.5 ${hero ? "store-hero-text" : "rounded-b-2xl border-t-0! p-5 pt-6"}`}
