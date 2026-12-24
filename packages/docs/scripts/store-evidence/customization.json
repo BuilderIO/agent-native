@@ -655,7 +655,7 @@
     "url": "https://github.com/jub0t/Concat"
   },
   "DbGate": {
-    "level": "extensions",
+    "level": "source",
     "note": "Install DbGate plug-ins for more database drivers and file formats, or modify the GPL-3.0 source.",
     "url": "https://github.com/dbgate/dbgate/blob/v7.4.0/README.md"
   },
