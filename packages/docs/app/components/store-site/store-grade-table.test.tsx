@@ -888,7 +888,8 @@ it("shows User feedback when only the original has that grade, and says why the 
   const product = (
     name: string,
     feedback: number | null,
-    gap?: "few" | "unsearched" | "checking",
+    // oracle-change: One rule for every app leaves one reason.
+    gap?: "few",
     original?: boolean,
   ) => ({
     name,

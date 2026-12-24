@@ -224,70 +224,66 @@ it("counts bug reports and support posts apart from user feedback", async () => 
     text: "43 reports",
     plus: "plus 66 reports from app makers’ own communities on Reddit, 40 bug reports on GitHub and 1 support post on Adobe Community, which we don’t score",
   });
-  expect(benchmarkFeedback(reports.sources)).toEqual({ total: 40, score: 63 });
-  expect(
-    benchmarkFeedback([
-      { label: "Hacker News", counts: [40, 0, 0], graded: false },
-    ]).score,
-  ).toBeNull();
+  // oracle-change: One rule for every app: all 43 reports count, not only the source with 40.
+  expect(benchmarkFeedback(reports.sources)).toEqual({
+    total: 43,
+    score: (100 * 25) / 43,
+  });
 });
 
 it("prints the feedback score in Markdown at the same precision as the guide", async () => {
   const { feedbackMarkdown } = await import("./store-community-data");
   const report = feedbackMarkdown({
     name: "Example",
-    sources: [{ label: "Hacker News", counts: [21, 0, 20], rechecked: true }],
+    sources: [{ label: "Hacker News", counts: [21, 0, 20] }],
   });
   expect(report).toContain("C (51.2) · 41 reports");
 });
 
 // oracle-change: A source that sways the letter is named, and no longer withholds it.
-it("grades a rechecked app on 40 reports in total and names a source that sways it", async () => {
+it("grades an app on 40 reports in total and names a source that sways it", async () => {
   const { benchmarkFeedback } = await import("./store-community-data");
   type Counts = [number, number, number];
-  const grade = (rechecked: boolean, ...counts: Counts[]) =>
+  const grade = (...counts: Counts[]) =>
     benchmarkFeedback(
       counts.map((item, i) => ({
         label: "Source " + i,
         counts: item,
-        rechecked,
       })),
     );
-  expect(grade(true, [15, 4, 1], [16, 2, 2])).toEqual({ total: 40, score: 85 });
-  expect(grade(true, [15, 4, 1], [16, 2, 1])).toMatchObject({
+  expect(grade([15, 4, 1], [16, 2, 2])).toEqual({ total: 40, score: 85 });
+  expect(grade([15, 4, 1], [16, 2, 1])).toMatchObject({
     score: null,
     gap: "few",
   });
-  expect(grade(true, [90, 0, 0], [5, 0, 5])).toEqual({
+  expect(grade([90, 0, 0], [5, 0, 5])).toEqual({
     total: 100,
     score: 95,
     swayingSource: "Source 0",
   });
-  expect(grade(true, [90, 0, 0], [10, 0, 9])).toMatchObject({
+  expect(grade([90, 0, 0], [10, 0, 9])).toMatchObject({
     swayingSource: "Source 0",
   });
-  const swayed = grade(true, [90, 0, 0], [10, 0, 10]);
+  const swayed = grade([90, 0, 0], [10, 0, 10]);
   expect(swayed.score).toBeCloseTo(90.9, 1);
   expect(swayed.swayingSource).toBe("Source 0");
   // One letter apart is close enough, and a single source has nothing to leave out.
-  const stable = grade(true, [80, 0, 20], [6, 0, 4]);
+  const stable = grade([80, 0, 20], [6, 0, 4]);
   expect(stable.score).toBeCloseTo(78.2, 1);
   expect(stable.swayingSource).toBeUndefined();
-  expect(grade(true, [30, 5, 5]).score).toBeCloseTo(81.25);
-  expect(grade(true, [0, 0, 0], [30, 5, 5])).toEqual({
+  expect(grade([30, 5, 5]).score).toBeCloseTo(81.25);
+  expect(grade([0, 0, 0], [30, 5, 5])).toEqual({
     total: 40,
     score: 81.25,
     singleSource: { label: "Source 1", total: 40 },
   });
-  // An app that hasn’t been rechecked can’t gain a letter under the new rule.
-  expect(grade(false, [15, 4, 1], [16, 2, 2])).toMatchObject({
-    score: null,
-    gap: "checking",
+  // oracle-change: One rule for every app, so 40 reports from one source no longer stand alone.
+  expect(grade([30, 5, 5], [0, 0, 39])).toMatchObject({
+    total: 79,
+    swayingSource: "Source 1",
   });
-  expect(grade(false, [30, 5, 5], [0, 0, 39])).toEqual({
-    total: 40,
-    score: 81,
-  });
+  // An app with no reports has no score to work out.
+  expect(benchmarkFeedback([])).toEqual({ total: 0, score: null, gap: "few" });
 });
 
 it("flags iPhone and iPad reviews at one fifth of the counted reports", async () => {
@@ -308,7 +304,7 @@ it("flags iPhone and iPad reviews at one fifth of the counted reports", async ()
   expect(note(7)).toBeUndefined();
 });
 
-it("names phone app reviews for what they are and holds unchecked letters", async () => {
+it("names phone app reviews for what they are and grades every app by one rule", async () => {
   const { currentReports, feedbackSummary, benchmarkFeedback } =
     await import("./store-community-data");
   const reports = (name: string) => currentReports({ name, sources: [] });
@@ -344,22 +340,23 @@ it("names phone app reviews for what they are and holds unchecked letters", asyn
     total,
     score: (100 * (positive + mixed / 2)) / total,
   });
-  const held = currentReports({
+  const enough = currentReports({
     name: "Example",
-    sources: [{ label: "Hacker News", counts: [20, 5, 15], graded: false }],
+    sources: [{ label: "Hacker News", counts: [20, 5, 15] }],
   });
-  expect(benchmarkFeedback(held.sources)).toMatchObject({
-    score: null,
-    gap: "checking",
+  // oracle-change: One rule for every app, so 40 reports always get a letter.
+  expect(benchmarkFeedback(enough.sources)).toMatchObject({
+    total: 40,
+    score: 56.25,
   });
-  expect(feedbackSummary(held).counts).toEqual([20, 5, 15]);
+  expect(feedbackSummary(enough).counts).toEqual([20, 5, 15]);
   // Every report about GenOffice Docs is a bug report, so nothing is left to count.
   const none = reports("GenOffice Docs");
   expect(benchmarkFeedback(none.sources)).toEqual({
     total: 0,
     score: null,
-    // oracle-change: Nobody has searched for its reports under the new rule, so the app isn’t short of them yet.
-    gap: "unsearched",
+    // oracle-change: One rule for every app, so no reports means too few.
+    gap: "few",
   });
   // oracle-change: Below 20 counted reports we omit unscored totals as well.
   expect(feedbackCounts["GenOffice Docs"].bugReports.GitHub).toBe(46);

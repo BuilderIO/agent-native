@@ -42,7 +42,6 @@ const reports = (finalCheck: boolean, ...counts: Counts[]): Reports => ({
   sources: counts.map((item, i) => ({
     label: "Source " + i,
     counts: item,
-    rechecked: true,
     finalCheck,
   })),
 });
