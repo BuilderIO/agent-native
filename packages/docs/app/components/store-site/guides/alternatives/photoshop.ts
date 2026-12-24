@@ -115,6 +115,16 @@ export const photoshopAlternatives: AlternativesGuide = {
           "**Quick strokes with a small, hard brush can have corners.** In the Mac app, a fast mouse stroke came out as short straight lines. Try your favorite brushes before you switch.",
           "**Cutouts need cleaning up.** In its Mac app, one click left much of the background around an owl. Photoshop’s came out clean. For hair, fur or feathers, you’d be finishing the mask by hand.",
         ],
+        clip: {
+          src: "/store-preview/guides/photocraft/photocraft-blend-clip.mp4?v=9bcfecc682",
+          poster:
+            "/store-preview/guides/photocraft/photocraft-blend-clip.webp?v=74cbb22b28",
+          width: 1280,
+          height: 800,
+          alt: "Matterhorn photo layered over the Heceta Head coast in PhotoCraft. Choosing Screen in the blend mode menu lets the coast and lighthouse show through, then the layer goes back to Normal.",
+          caption:
+            "In PhotoCraft’s web edition, you change a layer’s blend mode in the Layers panel. Screen lets the coast show through the mountain. Back on Normal, only the mountain shows.",
+        },
         quotes: [
           {
             kind: "good",

@@ -3,7 +3,8 @@ import { resolve } from "node:path";
 
 import { expect, it } from "vitest";
 
-import { reviews, reviewSections } from "./guides";
+import { alternativesGuide, reviews, reviewSections } from "./guides";
+import { alternatives } from "./store-alternatives-data";
 import { appClip } from "./store-app-clips";
 import { apps } from "./store-content";
 import { mods, modVideo } from "./store-mods-data";
@@ -33,6 +34,12 @@ it("finds the file behind every Store clip", () => {
         const clip = "clip" in part ? part.clip : undefined;
         return clip ? [clip.src, clip.poster] : [];
       }),
+    ...alternatives.flatMap(({ slug }) => {
+      const guide = alternativesGuide(slug);
+      return Object.values(guide?.apps ?? {}).flatMap(({ review }) =>
+        review?.clip ? [review.clip.src, review.clip.poster] : [],
+      );
+    }),
   ];
   expect(missingFiles(files)).toEqual([]);
 });

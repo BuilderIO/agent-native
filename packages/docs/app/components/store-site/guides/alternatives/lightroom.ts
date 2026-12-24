@@ -128,7 +128,7 @@ export const lightroomAlternatives: AlternativesGuide = {
   apps: {
     lightcraft: {
       intro:
-        "LightCraft is a free photo editor and organizer. **Get installs the 0.22.0 web edition. Our pictures show LightCraft 0.23.0 for Mac.**",
+        "LightCraft is a free photo editor and organizer. **Get installs the 0.22.0 web edition. Our clip shows the web edition, and our pictures show LightCraft 0.23.0 for Mac.**",
       slides: [
         {
           src: "/store-preview/guides/lightroom/edit-lightcraft.webp",
@@ -174,6 +174,16 @@ export const lightroomAlternatives: AlternativesGuide = {
           "**Check the edges of automatic masks.** On a lake photo in the web edition, Sky selected part of the mountains too. For more control, draw a gradient by hand.",
           "**Keep a backup.** LightCraft’s makers call it alpha software. It doesn’t keep a second copy of your library online.",
         ],
+        clip: {
+          src: "/store-preview/guides/lightroom/lightcraft-temp-clip.mp4?v=22227f614c",
+          poster:
+            "/store-preview/guides/lightroom/lightcraft-temp-clip.webp?v=d4fbe877a8",
+          width: 1280,
+          height: 800,
+          alt: "LightCraft photo editor showing four horses in a Texas field. The Temp slider moves from cool blue to warm and back.",
+          caption:
+            "In LightCraft’s web edition, dragging Temp to the right turns a cool blue photo warm. Dragging it back brings back the blue.",
+        },
         quotes: [
           {
             kind: "bad",
