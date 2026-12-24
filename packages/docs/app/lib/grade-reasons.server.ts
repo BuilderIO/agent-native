@@ -76,11 +76,6 @@ export const gradeReasons: Partial<
           "We haven’t graded Adobe Acrobat and PdfCraft for speed. We timed three jobs in five rounds, but the result changed with how we counted two things: work the apps did between our steps, and small late changes on screen.",
         status: "Not graded",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for PdfCraft.",
-        status: "Too few reports",
-      },
     },
     "ONLYOFFICE Document Editor": {
       Compatibility: {
@@ -92,11 +87,6 @@ export const gradeReasons: Partial<
         sentence:
           "We added ONLYOFFICE on December 24, 2026, and haven’t timed it yet.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about editing documents in ONLYOFFICE, so we haven’t graded user feedback.",
-        status: "Too few reports",
       },
     },
   },
@@ -150,11 +140,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t timed this, because we don’t have one project that the apps all open.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for HyperFrames.",
-        status: "Too few reports",
       },
     },
   },
@@ -222,11 +207,6 @@ export const gradeReasons: Partial<
         sentence:
           "We didn’t have the same set of notes in each app to check that every search covered the whole collection.",
         status: "Can't test yet",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for AFFiNE.",
-        status: "Too few reports",
       },
     },
     "Apple Notes": {
@@ -334,11 +314,6 @@ export const gradeReasons: Partial<
           "We couldn’t read a complete dated record of updates to Adobe Audition on desktop.",
         status: "No public record",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Adobe Audition.",
-        status: "Too few reports",
-      },
     },
     SoundCraft: {
       Performance: {
@@ -389,22 +364,12 @@ export const gradeReasons: Partial<
           "We haven't timed the same drawing edits across these apps yet.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We verified 10 firsthand opinions about LibreCAD, short of the 40 needed for a grade.",
-        status: "Too few reports",
-      },
     },
     "QCAD Community": {
       Performance: {
         sentence:
           "We haven't timed the same drawing edits across these apps yet.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about QCAD Community Edition, so we haven’t graded user feedback.",
-        status: "Too few reports",
       },
     },
     AutoCAD: {
@@ -436,11 +401,6 @@ export const gradeReasons: Partial<
         sentence:
           "We don't have a fair way to time opening a project or jumping to frames across these video editors.",
         status: "Can't test yet",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for CapCut.",
-        status: "Too few reports",
       },
     },
     Concat: {
@@ -481,11 +441,6 @@ export const gradeReasons: Partial<
           "We don't have a fair way to time opening a project or jumping to frames across these video editors.",
         status: "Can't test yet",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for FilmCraft.",
-        status: "Too few reports",
-      },
     },
     Kdenlive: {
       Compatibility: {
@@ -518,11 +473,6 @@ export const gradeReasons: Partial<
         sentence:
           "The two apps can use different AI models and servers, which changes how long you wait for a reply.",
         status: "Can't test yet",
-      },
-      "User feedback": {
-        sentence:
-          "Hacker News capped searches starting September 10, 2023 and March 10, 2024, leaving 37 verified ChatGPT opinions, short of the 40 needed.",
-        status: "Too few reports",
       },
     },
     "Open WebUI": {
@@ -618,11 +568,6 @@ export const gradeReasons: Partial<
         sentence:
           "We stopped before timing VS Code (OSS) because macOS showed a prompt we couldn’t identify after we started Agent-Native, the app it runs in.",
         status: "Can't test yet",
-      },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about the open source version of VS Code, so we haven’t graded user feedback.",
-        status: "Too few reports",
       },
     },
     Zed: {
@@ -789,11 +734,6 @@ export const gradeReasons: Partial<
           "GridCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
       },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about working with spreadsheets in GridCraft, so we haven’t graded user feedback.",
-        status: "Too few reports",
-      },
     },
     "Microsoft Excel": {
       Development: {
@@ -895,11 +835,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t timed enough shared jobs in these apps for a speed grade yet.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for FilmCraft.",
-        status: "Too few reports",
       },
     },
     "Final Cut Pro": {
@@ -1190,11 +1125,6 @@ export const gradeReasons: Partial<
           "We couldn’t time opening, editing and exporting the same long report the same way in the browser and the desktop editors.",
         status: "Can't test yet",
       },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about editing documents in ONLYOFFICE, so we haven’t graded user feedback.",
-        status: "Too few reports",
-      },
     },
     WordCraft: {
       Compatibility: {
@@ -1211,11 +1141,6 @@ export const gradeReasons: Partial<
         sentence:
           "We couldn’t time opening, editing and exporting the same long report the same way in the browser and the desktop editors.",
         status: "Can't test yet",
-      },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about editing documents in WordCraft, so we haven’t graded user feedback.",
-        status: "Too few reports",
       },
     },
   },
@@ -1279,11 +1204,6 @@ export const gradeReasons: Partial<
           "GridCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
       },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about working with spreadsheets in GridCraft, so we haven’t graded user feedback.",
-        status: "Too few reports",
-      },
     },
     "Univer Sheets": {
       Performance: {
@@ -1326,11 +1246,6 @@ export const gradeReasons: Partial<
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for VectorCraft.",
-        status: "Too few reports",
-      },
     },
   },
   "alternatives/indesign": {
@@ -1356,11 +1271,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven't timed opening, editing and exporting the same booklet in both apps yet.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for DesignCraft.",
-        status: "Too few reports",
       },
     },
     Scribus: {
@@ -1409,11 +1319,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven't timed importing, adjusting and exporting the same set of raw photos in both apps yet.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for LightCraft.",
-        status: "Too few reports",
       },
     },
     darktable: {
@@ -1514,11 +1419,6 @@ export const gradeReasons: Partial<
           "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn’t be doing the same job.",
         status: "Can't test yet",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Lucidchart.",
-        status: "Too few reports",
-      },
     },
     "Mermaid Live Editor": {
       Compatibility: {
@@ -1577,11 +1477,6 @@ export const gradeReasons: Partial<
           "We couldn’t give the two assistants the same tools and AI model on the same computer.",
         status: "Can't test yet",
       },
-      "User feedback": {
-        sentence:
-          "We verified 33 firsthand opinions about Manus, short of the 40 needed for a grade.",
-        status: "Too few reports",
-      },
     },
     OpenClaw: {
       Compatibility: {
@@ -1593,11 +1488,6 @@ export const gradeReasons: Partial<
         sentence:
           "We couldn’t give the two assistants the same tools and AI model on the same computer.",
         status: "Can't test yet",
-      },
-      "User feedback": {
-        sentence:
-          "Hacker News capped one OpenClaw search at the newest 1,000 matches, leaving fewer than 40 verified opinions to grade.",
-        status: "Too few reports",
       },
     },
   },
@@ -1722,11 +1612,6 @@ export const gradeReasons: Partial<
           "We haven’t timed Notion, AppFlowy or AFFiNE, because we don’t have a Notion test account signed in on a Mac we can use for timing.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for AFFiNE.",
-        status: "Too few reports",
-      },
     },
     AppFlowy: {
       Overall: {
@@ -1738,11 +1623,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t timed Notion, AppFlowy or AFFiNE, because we don’t have a Notion test account signed in on a Mac we can use for timing.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for AppFlowy.",
-        status: "Too few reports",
       },
     },
     Notion: {
@@ -1799,11 +1679,6 @@ export const gradeReasons: Partial<
           "Graphviz Online lays out diagrams from text while visual editors place shapes, so changing a label involves different work.",
         status: "Can't test yet",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for OmniGraffle.",
-        status: "Too few reports",
-      },
     },
   },
   "alternatives/onenote": {
@@ -1817,11 +1692,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t timed this, because we don’t have the same notebook set up in each app.",
         status: "Can't test yet",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for AFFiNE.",
-        status: "Too few reports",
       },
     },
     "Microsoft OneNote": {
@@ -2145,11 +2015,6 @@ export const gradeReasons: Partial<
           "We haven’t finished timing these video editors on the same project.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for FilmCraft.",
-        status: "Too few reports",
-      },
     },
     Kdenlive: {
       Compatibility: {
@@ -2216,11 +2081,6 @@ export const gradeReasons: Partial<
         sentence:
           "We don’t have a common way to time how long both apps take to transpose and lay out the same score.",
         status: "Can't test yet",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Sibelius.",
-        status: "Too few reports",
       },
     },
     "LilyPond and Frescobaldi": {
@@ -2290,11 +2150,6 @@ export const gradeReasons: Partial<
         sentence: "We haven’t timed these apps on the same material.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Material Maker.",
-        status: "Too few reports",
-      },
     },
     MaterialCraft: {
       Development: {
@@ -2324,11 +2179,6 @@ export const gradeReasons: Partial<
           "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about Substance 3D Designer, so we haven’t graded user feedback.",
-        status: "Too few reports",
-      },
     },
   },
   "alternatives/substance-3d-painter": {
@@ -2343,21 +2193,11 @@ export const gradeReasons: Partial<
           "We tried our own build of ArmorPaint on Linux. We haven’t bought the Mac app or timed it against Painter.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for ArmorPaint.",
-        status: "Too few reports",
-      },
     },
     "Material Maker": {
       Performance: {
         sentence: "We haven’t timed these apps on the same model.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Material Maker.",
-        status: "Too few reports",
       },
     },
     "Substance 3D Painter": {
@@ -2365,11 +2205,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven't verified the 40 firsthand opinions needed to grade user feedback for Substance 3D Painter.",
-        status: "Too few reports",
       },
     },
     TextureCraft: {
@@ -2459,11 +2294,6 @@ export const gradeReasons: Partial<
           "We haven’t timed these apps, because we don’t have a paid Superhuman account for testing.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about the Superhuman email app, so we haven’t graded user feedback.",
-        status: "Too few reports",
-      },
     },
     Thunderbird: {
       Compatibility: {
@@ -2528,11 +2358,6 @@ export const gradeReasons: Partial<
           "TinyPNG uploads pictures for compression while Squoosh works in your browser, so the comparison would include upload time for only one app.",
         status: "Can't test yet",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Squoosh.",
-        status: "Too few reports",
-      },
     },
     TinyPNG: {
       Compatibility: {
@@ -2549,11 +2374,6 @@ export const gradeReasons: Partial<
         sentence:
           "TinyPNG uploads pictures for compression while Squoosh works in your browser, so the comparison would include upload time for only one app.",
         status: "Can't test yet",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for TinyPNG.",
-        status: "Too few reports",
       },
     },
   },
@@ -2593,11 +2413,6 @@ export const gradeReasons: Partial<
           "We added AFFiNE on December 24, 2026, and haven’t timed it yet.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for AFFiNE.",
-        status: "Too few reports",
-      },
     },
   },
   "alternatives/todoist": {
@@ -2633,11 +2448,6 @@ export const gradeReasons: Partial<
         sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We verified 21 firsthand opinions about Vikunja, short of the 40 needed for a grade.",
-        status: "Too few reports",
-      },
     },
   },
   "alternatives/typora": {
@@ -2646,11 +2456,6 @@ export const gradeReasons: Partial<
         sentence:
           "MarkText’s release notes say the Mac download is unsigned, and a Mac’s own command-line check rejected our copy, so we didn’t time it.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We verified 4 firsthand opinions about MarkText, short of the 40 needed for a grade.",
-        status: "Too few reports",
       },
     },
     Typora: {
@@ -2673,11 +2478,6 @@ export const gradeReasons: Partial<
       Performance: {
         sentence: "We haven’t timed these apps.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We verified 32 firsthand opinions about Zettlr, short of the 40 needed for a grade.",
-        status: "Too few reports",
       },
     },
   },
@@ -2702,11 +2502,6 @@ export const gradeReasons: Partial<
         sentence:
           "We stopped before timing VS Code (OSS) because macOS showed a prompt we couldn’t identify after we started Agent-Native, the app it runs in.",
         status: "Can't test yet",
-      },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about the open source version of VS Code, so we haven’t graded user feedback.",
-        status: "Too few reports",
       },
     },
     "Visual Studio Code": {
@@ -2793,11 +2588,6 @@ export const gradeReasons: Partial<
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about editing documents in ONLYOFFICE, so we haven’t graded user feedback.",
-        status: "Too few reports",
-      },
     },
     WordCraft: {
       Development: {
@@ -2814,11 +2604,6 @@ export const gradeReasons: Partial<
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about editing documents in WordCraft, so we haven’t graded user feedback.",
-        status: "Too few reports",
-      },
     },
   },
   "reviews/appflowy": {
@@ -2832,11 +2617,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t timed Notion or AppFlowy, because we don’t have a Notion test account signed in on a Mac we can use for timing.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for AppFlowy.",
-        status: "Too few reports",
       },
     },
     Notion: {
@@ -2863,11 +2643,6 @@ export const gradeReasons: Partial<
         sentence:
           "We couldn’t read a complete dated record of updates to Adobe Audition on desktop.",
         status: "No public record",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Adobe Audition.",
-        status: "Too few reports",
       },
     },
     Audacity: {
@@ -3027,11 +2802,6 @@ export const gradeReasons: Partial<
           "We stopped before timing VS Code (OSS) because macOS showed a prompt we couldn’t identify after we started Agent-Native, the app it runs in.",
         status: "Can't test yet",
       },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about the open source version of VS Code, so we haven’t graded user feedback.",
-        status: "Too few reports",
-      },
     },
     "Visual Studio Code": {
       Compatibility: {
@@ -3127,11 +2897,6 @@ export const gradeReasons: Partial<
         sentence:
           "We don't have a fair way to time opening a project or jumping to frames across these video editors.",
         status: "Can't test yet",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for CapCut.",
-        status: "Too few reports",
       },
     },
     Concat: {
@@ -3232,11 +2997,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven't timed opening, editing and exporting the same booklet in both apps yet.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for DesignCraft.",
-        status: "Too few reports",
       },
     },
   },
@@ -3409,11 +3169,6 @@ export const gradeReasons: Partial<
           "We haven’t finished timing these video editors on the same project.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for FilmCraft.",
-        status: "Too few reports",
-      },
     },
     "Premiere Pro": {
       Development: {
@@ -3499,11 +3254,6 @@ export const gradeReasons: Partial<
           "Graphviz Online lays out diagrams from text while visual editors place shapes, so changing a label involves different work.",
         status: "Can't test yet",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for OmniGraffle.",
-        status: "Too few reports",
-      },
     },
   },
   "reviews/gridcraft": {
@@ -3512,11 +3262,6 @@ export const gradeReasons: Partial<
         sentence:
           "GridCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
-      },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about working with spreadsheets in GridCraft, so we haven’t graded user feedback.",
-        status: "Too few reports",
       },
     },
     "Microsoft Excel": {
@@ -3580,11 +3325,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t timed this, because we don’t have one project that both apps open.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for HyperFrames.",
-        status: "Too few reports",
       },
     },
   },
@@ -3657,11 +3397,6 @@ export const gradeReasons: Partial<
           "We haven't timed the same drawing edits across these apps yet.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We verified 10 firsthand opinions about LibreCAD, short of the 40 needed for a grade.",
-        status: "Too few reports",
-      },
     },
     AutoCAD: {
       Performance: {
@@ -3699,11 +3434,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven't timed importing, adjusting and exporting the same set of raw photos in both apps yet.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for LightCraft.",
-        status: "Too few reports",
       },
     },
   },
@@ -3816,11 +3546,6 @@ export const gradeReasons: Partial<
           "MarkText’s release notes say the Mac download is unsigned, and a Mac’s own command-line check rejected our copy, so we didn’t time it.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We verified 4 firsthand opinions about MarkText, short of the 40 needed for a grade.",
-        status: "Too few reports",
-      },
     },
     Typora: {
       Performance: {
@@ -3862,11 +3587,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about Substance 3D Designer, so we haven’t graded user feedback.",
-        status: "Too few reports",
       },
     },
   },
@@ -3948,11 +3668,6 @@ export const gradeReasons: Partial<
           "Adding a table can mean editing text or drawing shapes, so the apps wouldn’t be doing the same job.",
         status: "Can't test yet",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Lucidchart.",
-        status: "Too few reports",
-      },
     },
     "Mermaid Live Editor": {
       Compatibility: {
@@ -4005,11 +3720,6 @@ export const gradeReasons: Partial<
         sentence:
           "We don’t have a common way to time how long both apps take to transpose and lay out the same score.",
         status: "Can't test yet",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Sibelius.",
-        status: "Too few reports",
       },
     },
   },
@@ -4085,11 +3795,6 @@ export const gradeReasons: Partial<
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about editing documents in ONLYOFFICE, so we haven’t graded user feedback.",
-        status: "Too few reports",
-      },
     },
   },
   "reviews/open-webui": {
@@ -4103,11 +3808,6 @@ export const gradeReasons: Partial<
         sentence:
           "The two apps can use different AI models and servers, which changes how long you wait for a reply.",
         status: "Can't test yet",
-      },
-      "User feedback": {
-        sentence:
-          "Hacker News capped searches starting September 10, 2023 and March 10, 2024, leaving 37 verified ChatGPT opinions, short of the 40 needed.",
-        status: "Too few reports",
       },
     },
     "Open WebUI": {
@@ -4140,11 +3840,6 @@ export const gradeReasons: Partial<
           "We couldn’t give the two assistants the same tools and AI model on the same computer.",
         status: "Can't test yet",
       },
-      "User feedback": {
-        sentence:
-          "We verified 33 firsthand opinions about Manus, short of the 40 needed for a grade.",
-        status: "Too few reports",
-      },
     },
     OpenClaw: {
       Compatibility: {
@@ -4156,11 +3851,6 @@ export const gradeReasons: Partial<
         sentence:
           "We couldn’t give the two assistants the same tools and AI model on the same computer.",
         status: "Can't test yet",
-      },
-      "User feedback": {
-        sentence:
-          "Hacker News capped one OpenClaw search at the newest 1,000 matches, leaving fewer than 40 verified opinions to grade.",
-        status: "Too few reports",
       },
     },
   },
@@ -4282,11 +3972,6 @@ export const gradeReasons: Partial<
           "We haven’t graded Adobe Acrobat and PdfCraft for speed. We timed three jobs in five rounds, but the result changed with how we counted two things: work the apps did between our steps, and small late changes on screen.",
         status: "Not graded",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for PdfCraft.",
-        status: "Too few reports",
-      },
     },
   },
   "reviews/photocraft": {
@@ -4345,11 +4030,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven't timed the same drawing edits across these apps yet.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about QCAD Community Edition, so we haven’t graded user feedback.",
-        status: "Too few reports",
       },
     },
     AutoCAD: {
@@ -4465,11 +4145,6 @@ export const gradeReasons: Partial<
           "We couldn’t read a complete dated record of updates to Adobe Audition on desktop.",
         status: "No public record",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Adobe Audition.",
-        status: "Too few reports",
-      },
     },
     SoundCraft: {
       Performance: {
@@ -4501,11 +4176,6 @@ export const gradeReasons: Partial<
           "TinyPNG uploads pictures for compression while Squoosh works in your browser, so the comparison would include upload time for only one app.",
         status: "Can't test yet",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Squoosh.",
-        status: "Too few reports",
-      },
     },
     TinyPNG: {
       Compatibility: {
@@ -4522,11 +4192,6 @@ export const gradeReasons: Partial<
         sentence:
           "TinyPNG uploads pictures for compression while Squoosh works in your browser, so the comparison would include upload time for only one app.",
         status: "Can't test yet",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for TinyPNG.",
-        status: "Too few reports",
       },
     },
   },
@@ -4661,11 +4326,6 @@ export const gradeReasons: Partial<
           "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We haven't verified the 40 firsthand opinions needed to grade user feedback for Substance 3D Painter.",
-        status: "Too few reports",
-      },
     },
     TextureCraft: {
       Compatibility: {
@@ -4732,11 +4392,6 @@ export const gradeReasons: Partial<
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for VectorCraft.",
-        status: "Too few reports",
-      },
     },
   },
   "reviews/vikunja": {
@@ -4760,11 +4415,6 @@ export const gradeReasons: Partial<
       Performance: {
         sentence: "We haven’t timed these apps.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We verified 21 firsthand opinions about Vikunja, short of the 40 needed for a grade.",
-        status: "Too few reports",
       },
     },
   },
@@ -4793,11 +4443,6 @@ export const gradeReasons: Partial<
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about editing documents in WordCraft, so we haven’t graded user feedback.",
-        status: "Too few reports",
       },
     },
   },
@@ -4874,11 +4519,6 @@ export const gradeReasons: Partial<
       Performance: {
         sentence: "We haven’t timed these apps.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We verified 32 firsthand opinions about Zettlr, short of the 40 needed for a grade.",
-        status: "Too few reports",
       },
     },
   },
