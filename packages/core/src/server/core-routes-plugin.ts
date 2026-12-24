@@ -2179,6 +2179,9 @@ export interface CoreRoutesPluginOptions {
    * POST /_agent-native/extensions (and the legacy /tools alias).
    * Existing extension runtime, read, edit, and deep-link routes stay mounted
    * when this is false. Default: false.
+   *
+   * @deprecated Extensions are deprecated. New apps should leave this off and
+   * customize the app with mods. Existing extensions keep working.
    */
   extensionTools?: boolean;
   /** Route path for the SSE endpoint. Default: "/_agent-native/events" */

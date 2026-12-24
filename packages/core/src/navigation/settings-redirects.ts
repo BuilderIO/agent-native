@@ -160,7 +160,8 @@ const TAB_REDIRECTS: Readonly<Record<string, SettingsRedirect>> = {
   organization: { page: "org" },
   team: { page: "members" },
   workspace: { page: "infra" },
-  // Only apps that pass `extensionTools` (forms, plan, tasks) have the page.
+  // Forms, Plan and Tasks have the page, for someone who already has an
+  // extension.
   extensions: { page: "extensions", fallbackPage: "app" },
   library: { page: "creative-context" },
   experiments: { page: "labs" },

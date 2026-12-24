@@ -107,6 +107,7 @@ import React, {
 } from "react";
 
 import { AgentWorkspaceContent } from "../agent-page/AgentWorkspaceContent.js";
+import { useMayHaveExtensions } from "../extensions/extensions-query.js";
 import { TeamPage } from "../org/TeamPage.js";
 import { useOrgSwitcherAppLinks } from "../org/workspace-app-links.js";
 import { PrimitiveButton as Button } from "../PrimitiveButton.js";
@@ -3311,7 +3312,11 @@ export interface SettingsPanelProps {
 
 export interface AgentSettingsTabsOptions {
   appName?: string;
-  extensionTools?: boolean;
+  /**
+   * Show the Extensions page. `true` always shows it. `"existing"` shows it only
+   * to someone who already has an extension, for apps that no longer create them.
+   */
+  extensionTools?: boolean | "existing";
   agentAdditionalContent?: React.ReactNode;
   agentAdditionalTabFactories?: AgentSettingsTabFactory[];
   usageAppId?: string | null;
@@ -3332,7 +3337,9 @@ export type AgentSettingsTabFactory = (
 export function areExtensionSettingsEnabled(
   options: AgentSettingsTabsOptions = {},
 ): boolean {
-  return options.extensionTools === true;
+  return (
+    options.extensionTools === true || options.extensionTools === "existing"
+  );
 }
 
 function CapabilityStatusRow({
@@ -4308,7 +4315,12 @@ export function useAgentSettingsTabs(
   const locale = useOptionalLocale()?.locale ?? "en-US";
   const canManageOrg =
     !org?.orgId || org.role === "owner" || org.role === "admin";
-  const extensionToolsEnabled = areExtensionSettingsEnabled(options);
+  const mayHaveExtensions = useMayHaveExtensions(
+    options.extensionTools === "existing",
+  );
+  const extensionToolsEnabled =
+    areExtensionSettingsEnabled(options) &&
+    (options.extensionTools !== "existing" || mayHaveExtensions);
   const appName = options.appName;
   const agentAdditionalContent = options.agentAdditionalContent;
   const agentAdditionalTabFactories = options.agentAdditionalTabFactories ?? [];
