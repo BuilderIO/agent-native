@@ -1086,7 +1086,7 @@
       "app": "figcraft",
       "title": "Export sets",
       "summary": "Three PNG sizes in one step",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=figcraft-export-presets",
+      "url": "https://www.agent-native.com/apps/mods/figcraft-export-presets/",
       "status": "source",
       "source": {
         "id": "figcraft-export-presets",
@@ -1166,7 +1166,7 @@
       "app": "figcraft",
       "title": "Pinned Swatches",
       "summary": "Pin favorite color swatches in the color picker and reuse them across files.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=figcraft-swatch-pinning",
+      "url": "https://www.agent-native.com/apps/mods/figcraft-swatch-pinning/",
       "status": "source",
       "source": {
         "id": "figcraft-swatch-pinning",
@@ -1822,7 +1822,7 @@
       "app": "code-server",
       "title": "Modern Workbench",
       "summary": "Move the toolbar above the sidebar and press Cmd+K to ask an agent about selected code.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=code-server-modern-workbench",
+      "url": "https://www.agent-native.com/apps/mods/code-server-modern-workbench/",
       "status": "desktop"
     },
     {

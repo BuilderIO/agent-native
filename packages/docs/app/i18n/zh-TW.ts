@@ -141,6 +141,24 @@ const messages = {
     },
     univerLimit: "此版本的 Univer 無法匯入或匯出 Excel 檔案。",
     modGuides: {
+      "figcraft-swatch-pinning": {
+        task: "讓品牌色一點就能套用",
+        workflow:
+          "選取一個圖層，開啟它的 Fill 檢色器。在色票上按右鍵，選擇 Pin swatch。釘選的色票會移到最前面並加上外框，就像這裡的藍綠色、靛藍色和紅色。點選任一色票即可套用。若要取消釘選，在它上面按右鍵並選擇 Unpin swatch。",
+        alt: "檢色器的色票格開頭有三個加了外框的釘選色票，並開啟了 Pin swatch 選單。",
+      },
+      "figcraft-export-presets": {
+        task: "以三種 PNG 尺寸匯出海報",
+        workflow:
+          "選取 Festival poster，按一下 Export 旁的 +。開啟 Presets，選擇 PNG 1x, 2x, 3x。會得到三列設定，較大的兩個尺寸帶有 @2x 和 @3x 後綴。點選 Export Festival poster。若要移除這組設定，再次選擇已勾選的項目，或復原上一次的選擇。",
+        alt: "選取的節慶海報，收合的 Presets 按鈕下方有 1x、2x 和 3x 三列 PNG 匯出設定。",
+      },
+      "code-server-modern-workbench": {
+        task: "不離開程式碼就能詢問一個迴圈",
+        workflow:
+          "反白 route.ts 的第 22–28 行，按 Cmd+K，在 Windows 和 Linux 上按 Ctrl+K。輸入你的問題，確認 @route.ts:22-28 標籤，然後按 Return 鍵。Agents 面板會開啟並填好你的問題，等你送出。按 Esc 鍵關閉提問框。",
+        alt: "反白迴圈上方的提問框，標有 @route.ts:22-28，要求防範長度為零的線段。",
+      },
       "excalidraw-select-branch": {
         task: "幫公路旅行流程圖中的一站換顏色",
         workflow:

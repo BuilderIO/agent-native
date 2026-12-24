@@ -177,6 +177,24 @@ const jaJP = {
     univerLimit:
       "このバージョンの Univer は Excel ファイルの読み込みと書き出しに対応していません。",
     modGuides: {
+      "figcraft-swatch-pinning": {
+        task: "ブランドカラーをワンクリックで使えるようにする",
+        workflow:
+          "レイヤーを選択して、その Fill のカラーピッカーを開きます。色見本を右クリックして Pin swatch を選びます。固定した色見本は先頭に移動し、ここにあるティール、インディゴ、赤のように枠線が付きます。色見本をクリックすると適用されます。固定を解除するには、右クリックして Unpin swatch を選びます。",
+        alt: "カラーピッカーのグリッドの先頭に、枠線の付いた固定済みの色見本が 3 つ並び、Pin swatch のメニューが開いています。",
+      },
+      "figcraft-export-presets": {
+        task: "ポスターを 3 つの PNG サイズで書き出す",
+        workflow:
+          "Festival poster を選択して、Export の横の + をクリックします。Presets を開いて PNG 1x, 2x, 3x を選びます。3 つの行が追加され、大きいサイズには @2x と @3x の接尾辞が付きます。Export Festival poster をクリックします。このセットを取り除くには、チェックの付いた項目をもう一度選ぶか、直前の選択を元に戻します。",
+        alt: "Festival poster が選択され、閉じた状態の Presets ボタンの下に、1x、2x、3x の PNG 書き出し行が並んでいます。",
+      },
+      "code-server-modern-workbench": {
+        task: "エディターを離れずにループについて質問する",
+        workflow:
+          "route.ts の 22〜28 行目を選択して Cmd+K（Windows と Linux では Ctrl+K）を押します。質問を入力し、@route.ts:22-28 のラベルを確認してから Return を押します。質問が入力された状態で Agents パネルが開くので、そのまま送信できます。Esc を押すと入力欄が閉じます。",
+        alt: "ハイライトされたループの上に質問の入力欄があり、@route.ts:22-28 のラベルが付いています。長さがゼロの線分への対策を依頼する内容です。",
+      },
       "excalidraw-select-branch": {
         task: "ロードトリップのフローチャートで立ち寄り先の 1 つの色を変える",
         workflow:

@@ -186,6 +186,24 @@ const enUS = {
     },
     univerLimit: "This edition of Univer cannot import or export Excel files.",
     modGuides: {
+      "figcraft-swatch-pinning": {
+        task: "Keep your brand colors one click away",
+        workflow:
+          "Select a layer and open its Fill color picker. Right-click a swatch and choose Pin swatch. Pinned swatches move to the front and gain an outline, like the teal, indigo and red ones here. Click any swatch to apply it. To drop a pin, right-click it and choose Unpin swatch.",
+        alt: "A color picker with three outlined pinned swatches at the start of the grid and a Pin swatch menu open.",
+      },
+      "figcraft-export-presets": {
+        task: "Export a poster at three PNG sizes",
+        workflow:
+          "Select Festival poster and click + beside Export. Open Presets and choose PNG 1x, 2x, 3x. You get three rows, with @2x and @3x suffixes on the larger sizes. Click Export Festival poster. To take the set out, choose its checked entry again, or Undo your last choice.",
+        alt: "A festival poster selected, with 1x, 2x and 3x PNG export rows under a closed Presets button.",
+      },
+      "code-server-modern-workbench": {
+        task: "Ask about a loop without leaving it",
+        workflow:
+          "Highlight lines 22–28 of route.ts and press Cmd+K, or Ctrl+K on Windows and Linux. Type your question, check the @route.ts:22-28 label, then press Return. The Agents panel opens with your question filled in, ready for you to send. Esc closes the box.",
+        alt: "A question box over a highlighted loop, labeled @route.ts:22-28, asking to guard against zero-length segments.",
+      },
       "excalidraw-select-branch": {
         task: "Recolor one stop on a road trip flowchart",
         workflow:

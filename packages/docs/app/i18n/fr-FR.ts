@@ -189,6 +189,24 @@ const frFR = {
     univerLimit:
       "Cette édition d’Univer ne permet pas d’importer ni d’exporter des fichiers Excel.",
     modGuides: {
+      "figcraft-swatch-pinning": {
+        task: "Garde les couleurs de ta marque à portée de clic",
+        workflow:
+          "Sélectionne un calque et ouvre son sélecteur de couleur Fill. Fais un clic droit sur une pastille et choisis Pin swatch. Les pastilles épinglées passent en tête et gagnent un contour, comme ici celles en bleu canard, indigo et rouge. Clique sur n’importe quelle pastille pour appliquer sa couleur. Pour retirer une épingle, fais un clic droit sur la pastille et choisis Unpin swatch.",
+        alt: "Un sélecteur de couleur avec trois pastilles épinglées et entourées au début de la grille, et un menu Pin swatch ouvert.",
+      },
+      "figcraft-export-presets": {
+        task: "Exporte une affiche en trois tailles PNG",
+        workflow:
+          "Sélectionne Festival poster et clique sur + à côté d’Export. Ouvre Presets et choisis PNG 1x, 2x, 3x. Tu obtiens trois lignes, avec les suffixes @2x et @3x pour les plus grandes tailles. Clique sur Export Festival poster. Pour retirer le lot, choisis de nouveau son entrée cochée, ou annule ton dernier choix avec Undo.",
+        alt: "Une affiche de festival sélectionnée, avec des lignes d’export PNG en 1x, 2x et 3x sous un bouton Presets fermé.",
+      },
+      "code-server-modern-workbench": {
+        task: "Pose une question sur une boucle sans la quitter",
+        workflow:
+          "Surligne les lignes 22–28 de route.ts et appuie sur Cmd+K, ou Ctrl+K sous Windows et Linux. Tape ta question, vérifie l’étiquette @route.ts:22-28, puis appuie sur Return. Le panneau Agents s’ouvre avec ta question déjà saisie, prête à être envoyée. Échap ferme la boîte.",
+        alt: "Une boîte de question au-dessus d’une boucle surlignée, étiquetée @route.ts:22-28, qui demande de se protéger contre les segments de longueur nulle.",
+      },
       "excalidraw-select-branch": {
         task: "Recolore une étape d’un organigramme de road trip",
         workflow:

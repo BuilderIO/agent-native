@@ -141,6 +141,24 @@ const zhCN = {
     },
     univerLimit: "此版本的 Univer 无法导入或导出 Excel 文件。",
     modGuides: {
+      "figcraft-swatch-pinning": {
+        task: "让品牌色一点即用",
+        workflow:
+          "选中一个图层，打开它的 Fill 取色器。右键点击一个色板，选择 Pin swatch。固定的色板会移到最前面并加上描边，就像这里的蓝绿色、靛蓝色和红色。点击任意色板即可应用。要取消固定，右键点击它并选择 Unpin swatch。",
+        alt: "取色器的色板网格开头有三个带描边的固定色板，并打开了 Pin swatch 菜单。",
+      },
+      "figcraft-export-presets": {
+        task: "以三种 PNG 尺寸导出海报",
+        workflow:
+          "选中 Festival poster，点击 Export 旁的 +。打开 Presets，选择 PNG 1x, 2x, 3x。会得到三行设置，较大的两个尺寸带有 @2x 和 @3x 后缀。点击 Export Festival poster。要移除这组设置，再次选择已勾选的那一项，或撤销上一次选择。",
+        alt: "选中的节日海报，收起的 Presets 按钮下方有 1x、2x 和 3x 三行 PNG 导出设置。",
+      },
+      "code-server-modern-workbench": {
+        task: "不离开代码就能询问一个循环",
+        workflow:
+          "选中 route.ts 的第 22–28 行，按 Cmd+K，在 Windows 和 Linux 上按 Ctrl+K。输入你的问题，确认 @route.ts:22-28 标签，然后按 Return 键。Agents 面板会打开并填好你的问题，等你发送。按 Esc 键关闭提问框。",
+        alt: "高亮循环上方的提问框，标有 @route.ts:22-28，请求防范长度为零的线段。",
+      },
       "excalidraw-select-branch": {
         task: "给公路旅行流程图中的一站换颜色",
         workflow:

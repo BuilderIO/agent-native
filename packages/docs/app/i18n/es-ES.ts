@@ -186,6 +186,24 @@ const esES = {
     univerLimit:
       "Esta edición de Univer no permite importar ni exportar archivos de Excel.",
     modGuides: {
+      "figcraft-swatch-pinning": {
+        task: "Ten los colores de tu marca a un clic",
+        workflow:
+          "Selecciona una capa y abre su selector de color de Fill. Haz clic derecho en una muestra y elige Pin swatch. Las muestras fijadas pasan al principio y ganan un contorno, como las de color verde azulado, índigo y rojo de aquí. Haz clic en cualquier muestra para aplicarla. Para dejar de fijar una, haz clic derecho en ella y elige Unpin swatch.",
+        alt: "Un selector de color con tres muestras fijadas y con contorno al principio de la cuadrícula, y el menú Pin swatch abierto.",
+      },
+      "figcraft-export-presets": {
+        task: "Exporta un póster en tres tamaños PNG",
+        workflow:
+          "Selecciona Festival poster y haz clic en + junto a Export. Abre Presets y elige PNG 1x, 2x, 3x. Obtienes tres filas, con los sufijos @2x y @3x en los tamaños mayores. Haz clic en Export Festival poster. Para quitar el conjunto, vuelve a elegir su entrada marcada, o deshaz tu última elección.",
+        alt: "Un póster de festival seleccionado, con filas de exportación PNG a 1x, 2x y 3x bajo un botón Presets cerrado.",
+      },
+      "code-server-modern-workbench": {
+        task: "Pregunta por un bucle sin salir de él",
+        workflow:
+          "Resalta las líneas 22–28 de route.ts y pulsa Cmd+K, o Ctrl+K en Windows y Linux. Escribe tu pregunta, comprueba la etiqueta @route.ts:22-28 y pulsa Return. El panel Agents se abre con tu pregunta ya escrita, lista para que la envíes. Esc cierra el cuadro.",
+        alt: "Un cuadro de preguntas sobre un bucle resaltado, con la etiqueta @route.ts:22-28, que pide protegerse contra segmentos de longitud cero.",
+      },
       "excalidraw-select-branch": {
         task: "Cambia el color de una parada en el diagrama de un viaje por carretera",
         workflow:

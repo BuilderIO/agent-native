@@ -18,6 +18,13 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "Export a release plan with a page for each milestone. Your teammate can edit the checklists in any text editor, and your original pages stay in AppFlowy.",
   },
+  "code-server-modern-workbench": {
+    intro:
+      "Select some code and press Cmd+K, or Ctrl+K on Windows and Linux, to ask an agent about it without leaving the editor.",
+    heading: "Use another Cmd+K shortcut on selected code", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Say you want to comment out lines 22–28 with Cmd+K, then Cmd+C. The first shortcut opens the question box. Leave it empty and press Cmd+C: the box closes and your shortcut runs. Use Ctrl in place of Cmd on Windows and Linux. With nothing selected, the question box never opens.",
+  },
   "code-server-vertical-tabs": {
     intro: "A searchable sidebar lists open files by editor group.",
     heading: "Find the tests you already have open", // i18n-ignore: English exercise, gated by modExample.
@@ -112,6 +119,13 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "If a list has three 8-pixel gaps and one 16-pixel gap, the wider gap appears in red. With two gaps of each size, neither size is more common, so all four measurements stay neutral.",
   },
+  "figcraft-export-presets": {
+    intro:
+      "Add 1x, 2x and 3x PNG export settings together from one Presets menu, which also offers SVG and WebP 2x.",
+    heading: "Keep a renamed export beside the set", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Say your 1x row has the suffix _print. Choosing PNG 1x, 2x, 3x leaves it alone and adds plain 1x, 2x and 3x rows, four in total. Choose the set again and only _print remains. If you meant _print to be your 1x file, remove the extra plain row with its minus button.",
+  },
   "figcraft-merge-shades": {
     intro:
       "Merge shades lets you choose which color to keep in each group of similar swatches.",
@@ -139,6 +153,13 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     heading: "Leave room for a second button", // i18n-ignore: English exercise, gated by modExample.
     example:
       "Longer translations of “Continue to payment” can crowd the Back button. Press Escape to dismiss the temporary copy, then try stacking the buttons in the original layout.",
+  },
+  "figcraft-swatch-pinning": {
+    intro:
+      "Pin the colors you keep reaching for, and they lead the color picker’s swatch grid in every file you open.",
+    heading: "Move your main color to the front", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Your pins read teal, indigo, red, but indigo 6366F1 is now the main brand color. Shift+click its pin and the order becomes indigo, teal, red. A plain click would only apply it. The grid holds 24 pins, so pinning a 25th drops the last one.",
   },
   "ghostty-toggle-tabs": {
     intro:

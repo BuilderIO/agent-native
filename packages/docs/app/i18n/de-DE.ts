@@ -186,6 +186,24 @@ const deDE = {
     univerLimit:
       "Diese Version von Univer kann keine Excel-Dateien importieren oder exportieren.",
     modGuides: {
+      "figcraft-swatch-pinning": {
+        task: "Deine Markenfarben mit einem Klick erreichbar halten",
+        workflow:
+          "Wähle eine Ebene aus und öffne ihre Farbauswahl unter Fill. Klicke mit der rechten Maustaste auf ein Farbfeld und wähle Pin swatch. Angeheftete Farbfelder rücken nach vorne und erhalten einen Umriss, wie hier die in Petrol, Indigo und Rot. Klicke auf ein beliebiges Farbfeld, um die Farbe anzuwenden. Um eine Anheftung zu entfernen, klicke mit der rechten Maustaste darauf und wähle Unpin swatch.",
+        alt: "Eine Farbauswahl mit drei umrandeten, angehefteten Farbfeldern am Anfang des Rasters und einem geöffneten Menü mit Pin swatch.",
+      },
+      "figcraft-export-presets": {
+        task: "Ein Plakat in drei PNG-Größen exportieren",
+        workflow:
+          "Wähle Festival poster aus und klicke auf + neben Export. Öffne Presets und wähle PNG 1x, 2x, 3x. Du erhältst drei Zeilen, bei den größeren Größen mit den Suffixen @2x und @3x. Klicke auf Export Festival poster. Um den Satz zu entfernen, wähle seinen markierten Eintrag erneut oder mache deine letzte Auswahl mit Undo rückgängig.",
+        alt: "Ein ausgewähltes Festivalplakat mit PNG-Exportzeilen in 1x, 2x und 3x unter einer geschlossenen Schaltfläche Presets.",
+      },
+      "code-server-modern-workbench": {
+        task: "Eine Frage zu einer Schleife stellen, ohne sie zu verlassen",
+        workflow:
+          "Markiere die Zeilen 22–28 von route.ts und drücke Cmd+K, unter Windows und Linux Ctrl+K. Tippe deine Frage ein, prüfe die Angabe @route.ts:22-28 und drücke dann Return. Das Panel Agents öffnet sich mit deiner bereits eingetragenen Frage, die du nur noch abschicken musst. Escape schließt das Feld.",
+        alt: "Ein Fragefeld über einer markierten Schleife, beschriftet mit @route.ts:22-28, mit der Bitte, Segmente der Länge null abzufangen.",
+      },
       "excalidraw-select-branch": {
         task: "Eine Station in einem Roadtrip-Flussdiagramm umfärben",
         workflow:

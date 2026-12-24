@@ -176,6 +176,24 @@ const koKR = {
     univerLimit:
       "이 버전의 Univer에서는 Excel 파일을 가져오거나 내보낼 수 없습니다.",
     modGuides: {
+      "figcraft-swatch-pinning": {
+        task: "브랜드 색상을 클릭 한 번으로 쓰기",
+        workflow:
+          "레이어를 선택하고 Fill 색상 선택기를 엽니다. 색상 견본을 마우스 오른쪽 버튼으로 클릭하고 Pin swatch를 선택합니다. 고정한 견본은 맨 앞으로 이동하고, 여기의 청록색, 남색, 빨간색처럼 윤곽선이 생깁니다. 견본을 클릭하면 적용됩니다. 고정을 해제하려면 견본을 마우스 오른쪽 버튼으로 클릭하고 Unpin swatch를 선택합니다.",
+        alt: "색상 선택기의 격자 맨 앞에 윤곽선이 있는 고정 견본 세 개가 있고, Pin swatch 메뉴가 열려 있습니다.",
+      },
+      "figcraft-export-presets": {
+        task: "포스터를 세 가지 PNG 크기로 내보내기",
+        workflow:
+          "Festival poster를 선택하고 Export 옆의 +를 클릭합니다. Presets를 열고 PNG 1x, 2x, 3x를 선택합니다. 행 세 개가 생기고, 큰 크기에는 @2x와 @3x 접미사가 붙습니다. Export Festival poster를 클릭합니다. 이 세트를 빼려면 체크된 항목을 다시 선택하거나 마지막 선택을 실행 취소합니다.",
+        alt: "Festival poster가 선택되어 있고, 닫힌 Presets 버튼 아래에 1x, 2x, 3x PNG 내보내기 행이 있습니다.",
+      },
+      "code-server-modern-workbench": {
+        task: "편집기를 벗어나지 않고 반복문에 대해 질문하기",
+        workflow:
+          "route.ts의 22–28행을 선택하고 Cmd+K를 누릅니다(Windows와 Linux에서는 Ctrl+K). 질문을 입력하고 @route.ts:22-28 라벨을 확인한 뒤 Return을 누릅니다. 질문이 채워진 상태로 Agents 패널이 열리며, 바로 보낼 수 있습니다. Esc를 누르면 입력 상자가 닫힙니다.",
+        alt: "강조 표시된 반복문 위에 @route.ts:22-28 라벨이 붙은 질문 상자가 있으며, 길이가 0인 선분에 대한 방어 처리를 요청하는 내용입니다.",
+      },
       "excalidraw-select-branch": {
         task: "자동차 여행 순서도에서 경유지 하나의 색 바꾸기",
         workflow:
