@@ -1030,7 +1030,7 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [9, 5, 26]
+        "counts": [9, 4, 26]
       },
       {
         "label": "Mac Power Users",
@@ -1181,7 +1181,7 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [30, 1, 8]
+        "counts": [28, 2, 8]
       },
       {
         "label": "Level1Techs",
@@ -1439,7 +1439,7 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [30, 1, 3]
+        "counts": [30, 0, 3]
       },
       {
         "label": "Linux app store reviews",
@@ -1522,7 +1522,7 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [3, 0, 0]
+        "counts": [2, 0, 0]
       },
       {
         "label": "Linux app store reviews",

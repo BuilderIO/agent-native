@@ -1423,7 +1423,8 @@ it.each([
     "zed",
     "vs-code",
     "B",
-    "Zed’s letter comes from our test against VS Code. Cursor wasn’t in that test.",
+    // oracle-change: VS Code (OSS) was timed in the same test now, so one note covers both.
+    "VS Code (OSS) and Zed got their speed letters in our test with VS Code. Cursor wasn’t in that test.",
   ],
   [
     "google-sheets",

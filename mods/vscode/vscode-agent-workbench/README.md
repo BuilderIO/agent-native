@@ -13,7 +13,7 @@ The command builds [Code - OSS 1.151.1](https://github.com/microsoft/vscode/tree
 ## What changes
 
 - **Editor.** The dark theme, smaller text, narrower toolbars and hidden activity bar and minimap make room for chat. Files open in permanent tabs and long lines wrap by default.
-- **Chat.** Press **Command+I** to open chat. Select code and press **Command+L** to attach it. Press **Command+K** in the editor to start an inline edit. In the editor window, the row with the agent and its permissions is hidden while the permissions are at their default. To show it, choose **Toggle Session Controls** in the chat's **…** menu. In that window, it stays visible with any other permissions, in modes such as Plan, while the permissions load, and when `chat.tools.global.autoApprove` is on.
+- **Chat.** Press **Command+I** to open chat. Select code and press **Command+L** to attach it. Press **Command+K** in the editor to start an inline edit. In the editor window, the row with the agent and its permissions is hidden while the permissions are at their default. To show it, choose **Toggle Session Controls** in the chat's **…** menu. In that window, it stays visible with any other permissions, in modes such as Plan, while the permissions load, while remote connections are on, and when `chat.tools.global.autoApprove` is on.
 - **Shortcuts.** In the editor window, VS Code's own **Command+K** combinations start with **Command+R** instead, because **Command+K** starts an inline edit. For example, Keyboard Shortcuts is **Command+R Command+S**.
 - **Agents.** Press **Command+E** to switch windows. The Agents window groups sessions and shows their status. Models that offer reasoning effort can show that choice next to the model name.
 
@@ -23,14 +23,9 @@ The look is made for dark themes. In light and high contrast themes, both window
 
 ## Known problems
 
-In the Agents window with the look on:
-
-- **Permissions.** A running chat doesn't show its permission and agent mode buttons, not even when the agent has full access. VS Code still uses the level you chose. To see or change it, turn the look off.
-- **Earlier messages.** Clicking an earlier message to edit it opens the box without a text field. Send a new message instead, or commit your work and turn the look off to edit the old one.
-
 Commit or copy your work before you edit an earlier message or use **Start Over**. VS Code can put the files the agent changed back to how they were, and you lose anything you changed in those files afterwards. VS Code does this without the mod too.
 
-- **Edited messages.** In the Agents window with the look off, sending an edited message puts those files back without asking.
+- **Edited messages.** In the Agents window, sending an edited message puts those files back without asking, with the look on or off.
 - **Start Over.** With the look on or off, VS Code asks once. It then puts those files back and deletes the files the agent created. Your other files stay as they are.
 
 ## What goes to the agent
@@ -42,6 +37,17 @@ Commit or copy your work before you edit an earlier message or use **Start Over*
 ## Turn the look off
 
 In Settings, search for `@id:workbench.agentWorkbench` and clear **Workbench: Agent Workbench**. You can also set `"workbench.agentWorkbench": false` in User Settings JSON. Turning it off brings back VS Code's standard look and settings. Pane sizes, open panes and the current chat's agent can stay as they are. You don't need to rebuild. Set it to `true` to turn the look back on.
+
+## Get a newer version
+
+A new version of the mod doesn't install by itself. Save your work, quit My Code and replace the mod:
+
+```sh
+npx an-mod@latest remove vscode-agent-workbench --repo vscode
+npx an-mod@latest vscode vscode-agent-workbench
+```
+
+Your My Code settings and extensions stay. If you changed VS Code's source yourself, those changes stay where you made them. Only changes you committed to the mod's branch become part of the new build.
 
 ## Remove the mod
 
