@@ -155,9 +155,10 @@ async function editor(t, files) {
     treeOf: (state) => state.saved?.tree ?? base,
     read: (state, path) => git(["show", `${state.saved.tree}:${path}`]),
     // The same change as a shipped patch.
-    async mod(id, changes) {
+    async mod(id, changes, before = {}) {
+      const from = await save({ ...files, ...before });
       const to = await save({ ...files, ...changes });
-      return { id, name: id, patch: await git(["diff", base, to]) };
+      return { id, name: id, patch: await git(["diff", from, to]) };
     },
   };
 }
@@ -227,12 +228,16 @@ test(
                 for (const [gone, kept] of [
                   [a, b],
                   [b, a],
-                ])
+                ]) {
+                  const how = `${first.id}, then ${second.id}, without ${gone.id}`;
+                  const left = await run(both, "remove", gone);
+                  assert.equal(treeOf(left), treeOf(alone.get(kept)), how);
                   assert.equal(
-                    treeOf(await run(both, "remove", gone)),
-                    treeOf(alone.get(kept)),
-                    `${first.id}, then ${second.id}, without ${gone.id}`,
+                    treeOf(await run(left, "remove", kept)),
+                    base,
+                    how,
                   );
+                }
               }
               assert.equal(trees[0], trees[1], "The order changes the result");
               if (!trees[0]) refused.push(`${app}: ${a.id} + ${b.id}`);
@@ -244,6 +249,9 @@ test(
     assert.deepEqual([...outdated], ["packages/excalidraw/components/App.tsx"]);
   },
 );
+
+// Refusing is fine. Installing something that can't be undone is not.
+const refusal = /conflicts with existing|cannot be separated safely/;
 
 const menu = "menu([\n  open,\n  save,\n]);\n\nstart();\n";
 
@@ -432,6 +440,100 @@ describe("Sharing a place", { concurrency: 6 }, () => {
     assert.equal(treeOf(state), own, await read(state, "a.txt"));
   });
 
+  it("An edit two mods share goes when both are gone, unless a person made it too", async (t) => {
+    const start = Array.from({ length: 40 }, (_, i) => `line ${i};\n`);
+    const changed = (edits) =>
+      start.map((line, i) => edits[i] ?? line).join("");
+    const plus = (at, line) => ({ [at]: `line ${at};\n${line}\n` });
+    for (const shared of [
+      plus(10, 'import s from "s";'),
+      { 10: "LIMIT = 9;\n" },
+      { 10: "" },
+    ])
+      for (const [near, far] of [
+        [plus(12, "near();"), plus(30, "far();")],
+        [plus(12, "above();"), plus(8, "below();")],
+      ]) {
+        const { run, save, treeOf, mod } = await editor(t, {
+          "a.ts": start.join(""),
+        });
+        const mods = [
+          await mod("a", { "a.ts": changed({ ...shared, ...near }) }),
+          await mod("b", { "a.ts": changed({ ...shared, ...far }) }),
+        ];
+        for (const text of [start.join(""), changed(shared)]) {
+          const own = await save({ "a.ts": text });
+          for (const order of orders(mods)) {
+            let all = { saved: { tree: own, mods: [] } };
+            try {
+              for (const item of order) all = await run(all, "install", item);
+            } catch (error) {
+              assert.match(error.message, refusal);
+              continue;
+            }
+            for (const back of orders(mods)) {
+              let state = all;
+              for (const item of back) state = await run(state, "remove", item);
+              assert.equal(treeOf(state), own);
+            }
+          }
+        }
+      }
+  });
+
+  it("A mod whose lines an agent moved never stays behind in part", async (t) => {
+    const start = Array.from({ length: 40 }, (_, i) => `line ${i};\n`);
+    const text = (edits) =>
+      start.map((line, i) => line + (edits[i] ?? "")).join("");
+    const one = "const one = 1;\n";
+    const two = "const two = 2;\n";
+    const c = "const c = 3;\n";
+    for (const moved of [20, 22, 24, 26]) {
+      const { base, run, treeOf, mod } = await editor(t, {
+        "a.ts": start.join(""),
+      });
+      const a = await mod("a", { "a.ts": text({ 10: one, 20: two }) });
+      const third = await mod("c", { "a.ts": text({ 20: c }) });
+      const b = await mod("b", { "a.ts": text({ 10: "const b = 4;\n" }) });
+      let all;
+      try {
+        all = await run({}, "install", third);
+        const adapted = await mod(
+          "a",
+          {
+            "a.ts": text(
+              moved === 20
+                ? { 10: one, 20: c + two }
+                : { 10: one, 20: c, [moved]: two },
+            ),
+          },
+          { "a.ts": text({ 20: c }) },
+        );
+        all = await run(all, "install", a, adapted);
+      } catch (error) {
+        assert.match(error.message, refusal);
+        continue;
+      }
+      const installed = [a, third];
+      try {
+        all = await run(all, "install", b);
+        installed.push(b);
+      } catch (error) {
+        assert.match(error.message, refusal);
+      }
+      for (const back of orders(installed)) {
+        let state = all;
+        try {
+          for (const item of back) state = await run(state, "remove", item);
+        } catch (error) {
+          assert.match(error.message, refusal);
+          continue;
+        }
+        assert.equal(treeOf(state), base);
+      }
+    }
+  });
+
   it("Joined mods stay together with a person's own edits", async (t) => {
     const { run, save, read, treeOf, mod } = await editor(t, { "a.ts": menu });
     const add = (line) => menu.replace("  save,\n", `  save,\n  ${line},\n`);
@@ -535,7 +637,19 @@ describe("Sharing a place", { concurrency: 6 }, () => {
       ],
       ["a.ts", "x = {\n", "};\n", "  size: 1,\n", '  "size": 2,\n'],
       ["a.ts", "x = {\n", "};\n", "  a: 1, size: 1,\n", "  size: 2,\n"],
+      ["a.json", "{\n", "}\n", '  "@x/a": "1",\n', '  "@x/a": "2",\n'],
+      ["a.json", "{\n", "}\n", '  "Save as": "a",\n', '  "Save as": "b",\n'],
+      [
+        "a.rs",
+        "use a;\n",
+        "go();\n",
+        "use std::fmt;\n",
+        "use std::fmt::{self, Display};\n",
+      ],
       // Read by position, so the second one would get another meaning.
+      ["a.ts", "function f([\n  a,\n", "]) {}\n", "  b,\n", "  c,\n"],
+      ["a.ts", "const [[\n  a,\n", "], z] = load();\n", "  b,\n", "  c,\n"],
+      ["a.ts", "enum E {\n  A,\n", "}\n", "  B,\n", "  C,\n"],
       ["a.ts", "open(\n  file,\n", ");\n", "  readOnly,\n", "  callback,\n"],
       ["a.ts", "const [\n  a,\n", "] = load();\n", "  b,\n", "  c,\n"],
       ["a.ts", "run(([\n  a,\n", "]) => a);\n", "  b,\n", "  c,\n"],

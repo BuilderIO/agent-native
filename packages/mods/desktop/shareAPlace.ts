@@ -95,7 +95,11 @@ function takesEntries(path: string, before: string, after: string) {
     const char = text[at] ?? "";
     if (")]}".includes(char)) depth++;
     if (!"([{".includes(char) || depth-- > 0) continue;
-    if (char !== "[") return char === "{";
+    // The entries of a plain enum are numbered by their position.
+    if (char !== "[")
+      return (
+        char === "{" && !/\benum [\w$]+$/.test(text.slice(0, at).trimEnd())
+      );
     const rest = bare(path, after);
     let open = 1;
     let end = 0;
@@ -109,7 +113,7 @@ function takesEntries(path: string, before: string, after: string) {
       /(?:[=:([,?]|=>|\breturn|\bdefault)$|^$/.test(
         text.slice(0, at).trimEnd(),
       ) &&
-      !/^\s*(?:=(?!=)|(?::[^,;]*)?[,\s\w}\])]*\)\s*(?::[^=]*)?=>|\sof\b)/.test(
+      !/^\s*(?:=(?!=)|(?::[^,;]*)?[,\s\w}\])]*(?:=(?![=>])|\)\s*(?::[^=]*)?(?:=>|\{))|\sof\b)/.test(
         rest.slice(end),
       )
     );
@@ -156,7 +160,11 @@ function introduces(path: string, piece: string, isEntry: boolean) {
     const use = /^(?:pub )?use ([^;]+);$/.exec(piece);
     // `a::{B, c::D}` brings in B and D.
     const leaves = use?.[1]?.match(/\w+(?!\w|\s*::)/g);
-    if (leaves && !use?.[1]?.includes("*")) return leaves;
+    // `a::{self, B}` brings in a itself.
+    const parents = leaves?.includes("self")
+      ? (use?.[1]?.match(/\w+(?=\s*::)/g) ?? [])
+      : [];
+    if (leaves && !use?.[1]?.includes("*")) return [...leaves, ...parents];
     const item =
       /^(?:pub(?:\([\w: ]+\))? )?(?:mod|(?:async )?fn|struct|enum|const|static) (\w+)/.exec(
         piece,
@@ -169,8 +177,12 @@ function introduces(path: string, piece: string, isEntry: boolean) {
   }
   // One entry of a list or object. The comma keeps it apart from the next one.
   if (isEntry && /^[^,]*,$/.test(top)) {
-    const key = /^["']?([\w$.-]+)["']?(?=[:(!,]|$)/.exec(piece)?.[1];
-    if (key) return [key];
+    const key =
+      /^(?:"((?:\\.|[^"\\])*)"|'((?:\\.|[^'\\])*)'|([\w$.-]+))(?=\s*[:(!,]|$)/.exec(
+        piece,
+      );
+    const name = key?.[1] ?? key?.[2] ?? key?.[3];
+    if (name) return [name];
     if (/^[{["']/.test(piece)) return [piece];
   }
   return;

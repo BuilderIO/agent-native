@@ -196,12 +196,31 @@ async function onBase(
   return mergeChange(repo, base, current, await applyTo(repo, base, patch));
 }
 
-/** What a patch adds and removes, without its surroundings or line numbers. */
-const editedLines = (patch: string) =>
-  patch
-    .split("\n")
-    .filter((line) => /^(?:[+-]|diff |Binary |literal |delta )/.test(line))
-    .join("\n");
+/** Every line a patch adds and removes, per file, wherever it sits. */
+function editsIn(patch: string) {
+  const edits: string[] = [];
+  let file = "";
+  let inHunk = false;
+  for (const line of patch.split("\n")) {
+    if (line.startsWith("diff --git ")) {
+      file = line;
+      inHunk = false;
+      edits.push(file);
+    } else if (line.startsWith("@@ ")) inHunk = true;
+    else if (inHunk ? /^[+-]/.test(line) : /^(?:new|old|deleted) /.test(line))
+      edits.push(`${file}\n${line}`);
+    else if (!inHunk && /^(?:Binary |GIT binary |literal |delta )/.test(line))
+      edits.push(`${file}\n${line}`);
+  }
+  return edits.toSorted().join("\0");
+}
+
+/** A mod's published patch. */
+const sourceOf = (mod: AdaptedMod) => mod.standalone ?? mod.patch;
+
+/** Whether a receipt still holds all of the mod's own edits, so removing it leaves nothing. */
+const isWhole = (mod: AdaptedMod, receipt = mod.patch) =>
+  !mod.draftPatch && editsIn(receipt) === editsIn(sourceOf(mod));
 
 /**
  * The original source with a set of published mods. It depends only on the set, so every
@@ -346,28 +365,18 @@ export function createModComposer<App extends string>({
     const mods = [...receipts];
     const patches: ReviewedChange["patches"][number][] = [];
     const together = publishedMods(repo, base);
-    // An agent's own version of a mod is not a published patch.
-    const published = (list: readonly AdaptedMod[]) =>
-      list.some((mod) => mod.draftPatch)
-        ? Promise.resolve(undefined)
-        : together(list.map((mod) => mod.standalone ?? mod.patch));
-    // Whether a mod is in there exactly as published. An adapted one, or one that shares an
-    // edit with the person, must come off by its own receipt.
-    const isPublished = async (
-      list: readonly AdaptedMod[],
-      mod: AdaptedMod,
-    ) => {
-      const all = await published(list);
-      const rest = await published(list.filter((other) => other !== mod));
-      return (
-        all !== undefined &&
-        rest !== undefined &&
-        editedLines(await repo.patch(rest, all)) === editedLines(mod.patch)
-      );
-    };
-    const allPublished = async (list: readonly AdaptedMod[]) => {
-      for (const mod of list) if (!(await isPublished(list, mod))) return false;
-      return true;
+    // The original with these mods, when each of them can be taken out again whole. An edit
+    // that two mods share belongs to neither, and one a person made too must stay theirs.
+    const combined = async (list: readonly AdaptedMod[]) => {
+      if (!list.every((mod) => isWhole(mod))) return;
+      const sources = list.map(sourceOf);
+      const all = await together(sources);
+      if (!all) return;
+      for (const [index, mod] of list.entries()) {
+        const rest = await together(sources.toSpliced(index, 1));
+        if (!rest || !isWhole(mod, await repo.patch(rest, all))) return;
+      }
+      return all;
     };
     let before = saved;
     for (const item of change.patches) {
@@ -379,19 +388,19 @@ export function createModComposer<App extends string>({
       const updating = change.operation === "update";
       const source = item.replacement?.patch ?? item.patch;
       try {
-        const present = [...mods];
         const others = mods.filter((mod) => mod !== old);
-        const incoming = removing ? [] : [{ id, patch: source }];
-        const rest = addition ? undefined : await published(others);
-        const next = rest && (await published([...others, ...incoming]));
+        const incoming = removing
+          ? []
+          : [{ id, patch: source, version: NodeCrypto.hash("sha256", source) }];
+        const now = addition ? undefined : await combined(mods);
+        const rest = now && (old ? await together(others.map(sourceOf)) : now);
+        const next = rest && (await combined([...others, ...incoming]));
         // Without edits of a person's own, the result only depends on the mods in it.
         const exact =
-          next &&
-          (removing || updating) === Boolean(old) &&
-          (await published(mods)) === before &&
-          (!old || (await isPublished(mods, old)))
+          now === before && (removing || updating) === Boolean(old)
             ? next
             : undefined;
+        const added = { besideOthers: false };
         const without =
           exact && rest
             ? rest
@@ -409,19 +418,29 @@ export function createModComposer<App extends string>({
                     patchMismatch(cause);
                     // Bring in only what this mod adds to the others. Git still refuses
                     // when that touches anything the person changed.
-                    if (!rest || !next || updating) throw cause;
-                    if (!(await allPublished(present))) throw cause;
-                    return applyTo(
+                    if (!rest || !next || updating || old) throw cause;
+                    const tree = await applyTo(
                       repo,
                       before,
                       await repo.patch(rest, next),
                       false,
                       true,
                     );
+                    added.besideOthers = true;
+                    return tree;
                   },
                 ));
         const delta = await repo.patch(before, after);
         if (!delta) throw reviewedBlock("no-change");
+        if (
+          added.besideOthers &&
+          !isWhole({ id, patch: source, version }, delta)
+        )
+          throw conflict({
+            modId: id,
+            message: "These changes cannot be separated safely.",
+            cause: undefined,
+          });
         if (updating && /^deleted file mode /m.test(delta))
           throw reviewedBlock("deletion-prevented");
         for (const [index, mod] of mods.entries()) {
@@ -432,15 +451,18 @@ export function createModComposer<App extends string>({
               ?.some((header) => delta.includes(header + "\n"))
           )
             continue;
-          if (await applyTo(repo, after, mod.patch, true).catch(patchMismatch))
-            continue;
           const left =
             next &&
-            (await published([
-              ...others.filter((other) => other !== mod),
-              ...incoming,
-            ]));
-          if (exact && left && (await isPublished(present, mod))) {
+            (await together(
+              [...others.filter((other) => other !== mod), ...incoming].map(
+                sourceOf,
+              ),
+            ));
+          const off = await applyTo(repo, after, mod.patch, true).catch(
+            patchMismatch,
+          );
+          if (off && (!exact || off === left)) continue;
+          if (exact && left) {
             mods[index] = {
               ...mod,
               patch: await repo.patch(left, after),
@@ -452,14 +474,17 @@ export function createModComposer<App extends string>({
           let without = await mergeChange(repo, before, after, absent).catch(
             patchMismatch,
           );
-          if (!without && next && left && (await allPublished(present)))
-            without = await applyTo(
+          if (!without && next && left) {
+            const taken = await applyTo(
               repo,
               after,
               await repo.patch(next, left),
               false,
               true,
             ).catch(patchMismatch);
+            if (taken && isWhole(mod, await repo.patch(taken, after)))
+              without = taken;
+          }
           if (!without && addition && !addition.draftPatch && !mod.draftPatch) {
             const independent = updating
               ? await applyTo(repo, absent, old?.standalone ?? item.patch, true)
@@ -468,7 +493,12 @@ export function createModComposer<App extends string>({
           }
           if (!without && removing && mod.standalone)
             without = await applyTo(repo, after, mod.standalone, true);
-          if (!without || without === after)
+          if (
+            !without ||
+            without === after ||
+            (added.besideOthers &&
+              !isWhole(mod, await repo.patch(without, after)))
+          )
             throw conflict({
               modId: id,
               message: "These changes cannot be separated safely.",
