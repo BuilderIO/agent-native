@@ -41,6 +41,7 @@ describe("save-analysis action", () => {
     upsertAnalysis.mockReset();
     hasDataQueryAttempt.mockClear();
     hasDataQueryAttempt.mockReturnValue(true);
+    runContext.toolResults = [{ name: "hubspot-deals" }];
   });
 
   it.each([
