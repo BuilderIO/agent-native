@@ -1203,14 +1203,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     return "";
   }
 
-  function isEditorOwnedHeadNode(node: Element): boolean {
-    var attrs = node.attributes;
-    for (var i = 0; i < attrs.length; i += 1) {
-      if (attrs[i].name.indexOf("data-agent-native-") === 0) return true;
-    }
-    return false;
-  }
-
   function findHeadNodeBySignature(signature: string): Element | null {
     var children = document.head ? document.head.children : null;
     if (!children) return null;
@@ -1227,19 +1219,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   ): void {
     if (!document.head) return;
     var stale = document.createElement("head");
-    // With no previous source head, the live non-editor nodes are what the
-    // first source patch must replace; the srcdoc head is not a source baseline.
-    if (previousSourceHtml === null) {
-      Array.prototype.forEach.call(
-        document.head.children,
-        function (node: Element) {
-          if (!isEditorOwnedHeadNode(node))
-            stale.appendChild(node.cloneNode(true));
-        },
-      );
-    } else {
-      stale.innerHTML = previousSourceHtml;
-    }
+    stale.innerHTML = previousSourceHtml || "";
     var staleCounts: Record<string, number> = {};
     Array.prototype.forEach.call(stale.children, function (node: Element) {
       var key = node.outerHTML;
@@ -9194,8 +9174,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       // or token write, neither of which reloads the frame any more),
       // adopting means that stylesheet never reaches the live document and
       // every later diff is measured against a head that was never applied.
-      // Replace the srcdoc head rather than merge into it: a rule the source
-      // dropped must not keep applying.
+      // Insert only what is genuinely new; replaceSourceHeadNodes skips nodes
+      // already present.
       replaceSourceHeadNodes(null, nextHeadHtml);
       lastSourceHeadHtml = nextHeadHtml;
     }

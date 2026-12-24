@@ -4558,13 +4558,6 @@ export const editorChromeBridgeScript: string = `"use strict";
       }
       return "";
     }
-    function isEditorOwnedHeadNode(node) {
-      var attrs = node.attributes;
-      for (var i = 0; i < attrs.length; i += 1) {
-        if (attrs[i].name.indexOf("data-agent-native-") === 0) return true;
-      }
-      return false;
-    }
     function findHeadNodeBySignature(signature) {
       var children = document.head ? document.head.children : null;
       if (!children) return null;
@@ -4577,17 +4570,7 @@ export const editorChromeBridgeScript: string = `"use strict";
     function replaceSourceHeadNodes(previousSourceHtml, nextSourceHtml) {
       if (!document.head) return;
       var stale = document.createElement("head");
-      if (previousSourceHtml === null) {
-        Array.prototype.forEach.call(
-          document.head.children,
-          function(node) {
-            if (!isEditorOwnedHeadNode(node))
-              stale.appendChild(node.cloneNode(true));
-          }
-        );
-      } else {
-        stale.innerHTML = previousSourceHtml;
-      }
+      stale.innerHTML = previousSourceHtml || "";
       var staleCounts = {};
       Array.prototype.forEach.call(stale.children, function(node) {
         var key = node.outerHTML;
