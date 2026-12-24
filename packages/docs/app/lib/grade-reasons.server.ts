@@ -2488,6 +2488,23 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
     },
+    AFFiNE: {
+      Compatibility: {
+        sentence:
+          "We added AFFiNE on December 24, 2026, and haven’t tested how its boards transfer to or from tldraw and Excalidraw.",
+        status: "Not tested",
+      },
+      Performance: {
+        sentence:
+          "We added AFFiNE on December 24, 2026, and haven’t timed it yet.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for AFFiNE.",
+        status: "Too few reports",
+      },
+    },
   },
   "alternatives/todoist": {
     "Super Productivity": {

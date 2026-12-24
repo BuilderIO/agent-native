@@ -3,9 +3,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const tldrawAlternatives: AlternativesGuide = {
   slug: "tldraw",
-  lead: "Open **tldraw** or **Excalidraw** in a browser and you can start sketching for free. What changes when you invite someone in or come back to the board next week?",
+  lead: "Open **tldraw** or **Excalidraw** in a browser and you can start sketching for free. **AFFiNE** keeps the board in a workspace with your docs. What changes when you invite someone in or come back to the board next week?",
   overview:
-    "**Excalidraw turns a typed flowchart into boxes you can move.** In tldraw you can split one board into pages. Its free account adds comments and a list of boards.",
+    "**Excalidraw turns a typed flowchart into boxes you can move.** In tldraw you can split one board into pages. AFFiNE keeps the drawing and your written notes in one doc.",
   compatibility: {
     heading: "Can I keep editing a tldraw board if I paste it into Excalidraw?",
     body: "**Keep the original in tldraw.** Pasting into Excalidraw left only plain text. If you want to move a box or reconnect an arrow there, you’ll need to redraw it.",
@@ -181,5 +181,77 @@ export const tldrawAlternatives: AlternativesGuide = {
         ],
       },
     },
+    affine: {
+      intro:
+        "AFFiNE is a free workspace where each doc can switch between a page and a whiteboard, and the board keeps your notes, pictures and links together.",
+      slides: [
+        {
+          src: "/store-preview/guides/tldraw/board-affine.webp",
+          alt: "A board called Spring launch plan in AFFiNE, with three colored notes, a checklist, a photo of an old bus and three boxes joined by arrows",
+          caption:
+            "One AFFiNE board can hold notes, a checklist, a photo and boxes joined by arrows.",
+          credit: {
+            text: "Photo: Pablo Garcia Saldaña, CC0",
+            href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
+          },
+        },
+      ],
+      review: {
+        intro:
+          "AFFiNE puts the board inside your workspace. **Switch a doc to Edgeless, its whiteboard mode,** and the page becomes an endless canvas with frames, arrows and notes. We only made the board in the picture. The rest comes from its makers’ docs and code.",
+        good: [
+          "**Notes and sketches share one doc.** Turn a page into a whiteboard and back, so the plan and the drawing stay together.",
+          "**Your boards live in a workspace list.** They can stay on your computer, or up to three people can draw together live in a free cloud workspace.",
+          "**You can run it on your own server.** That’s free for up to ten people. Most of AFFiNE is open source under the MIT license, including the whiteboard. The server and some desktop parts have AFFiNE’s own license, and bigger teams need a paid one.",
+        ],
+        bad: [
+          "**Guests need an account to draw.** You invite them by email. A link alone only lets people look.",
+          "**AI is a paid add-on.** AFFiNE AI for docs and whiteboards costs $8.90 a month billed yearly.",
+          "**Templates, not shape libraries.** AFFiNE offers ready-made board templates to duplicate. Excalidraw has a public library of shape sets people share.",
+        ],
+        questions: [
+          {
+            q: "Can people draw on my AFFiNE board from a link?",
+            a: "Not without joining. Invite people by email to the workspace and they accept to become members. Anyone with the link can view a shared page while logged out.",
+            sources: [
+              [
+                "How AFFiNE workspaces work",
+                "https://docs.affine.pro/core-concepts/elements-of-affine/workspaces",
+              ],
+              [
+                "AFFiNE issue tracker on logged-out link viewing",
+                "https://github.com/toeverything/AFFiNE/issues/12821",
+              ],
+            ],
+          },
+          {
+            q: "Does AFFiNE work offline?",
+            a: "Its makers describe the desktop client as offline-enabled, with your data stored on your device.",
+            sources: [
+              ["AFFiNE’s download page", "https://affine.pro/download"],
+            ],
+          },
+          {
+            q: "Can I save an AFFiNE board as a PDF?",
+            a: "Yes. The editor saves a PDF of the board. The page holds a picture of the canvas, not editable shapes.",
+            sources: [
+              [
+                "AFFiNE editor’s board export code",
+                "https://github.com/toeverything/AFFiNE/blob/v0.27.4/blocksuite/affine/blocks/surface/src/extensions/export-manager/export-manager.ts",
+              ],
+            ],
+          },
+        ],
+      },
+    },
   },
+  outside: [
+    {
+      id: "affine",
+      name: "AFFiNE",
+      icon: "affine.png",
+      href: "https://affine.pro",
+      action: "Visit AFFiNE",
+    },
+  ],
 };

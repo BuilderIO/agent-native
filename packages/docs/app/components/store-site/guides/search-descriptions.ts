@@ -104,7 +104,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   tinypng:
     "Squoosh suits photos that have to stay on your device. TinyPNG is easier when you have a whole batch of images to shrink.",
   tldraw:
-    "Start a shared sketch without accounts in Excalidraw. Keep tldraw for boards with several pages, comments and view-only links.",
+    "Excalidraw suits instant sketching with people, no account needed. AFFiNE suits boards kept with notes in a workspace. Keep tldraw for pages and comments.",
   todoist:
     "Super Productivity suits people who track their time. Vikunja suits shared projects on your own server. Keep Todoist if you add most tasks from your phone.",
   typora:
