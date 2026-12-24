@@ -38,7 +38,6 @@ import {
   HUBSPOT_EMAIL_FRAME_TYPE,
   isHubSpotEmailHtml,
 } from "../shared/hubspot-email.js";
-import { appFrameScope } from "../shared/interact-location.js";
 import { getResponsiveBreakpointWidths } from "../shared/responsive-frame-layout.js";
 import { annotateScreenHtmlForPersist } from "../shared/screen-annotation.js";
 import {
@@ -50,7 +49,6 @@ import {
   withStoredScreenFrameType,
   type ScreenFrameType,
 } from "../shared/screen-frame-type.js";
-import { normalizeDesignSourceType } from "../shared/source-mode.js";
 import { assertDesignWidgetWriteScope } from "./widget-write-scope.js";
 
 const CREATED_SCREEN_WIDTH = 1440;
@@ -479,18 +477,9 @@ export default defineAction({
               : {};
             const sourceMetadata = currentMap[duplicateSourceFileId];
             if (!isRecord(sourceMetadata)) continue;
-            // A copy of the live frame must not inherit its Fusion type, or the copy is locked too.
-            const copyOfLiveFrame =
-              mapName === "screenMetadata" &&
-              normalizeDesignSourceType(sourceMetadata.sourceType) ===
-                "fusion" &&
-              appFrameScope(sourceMetadata) === null;
             nextData[mapName] = {
               ...currentMap,
-              [id]: {
-                ...sourceMetadata,
-                ...(copyOfLiveFrame ? { sourceType: "inline" } : {}),
-              },
+              [id]: { ...sourceMetadata },
             };
             copiedMetadata = true;
           }
