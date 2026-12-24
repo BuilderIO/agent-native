@@ -127,9 +127,14 @@ export const dropboxAlternatives: AlternativesGuide = {
       slides: [
         {
           src: "/store-preview/guides/dropbox/files-nextcloud.webp",
-          alt: "A folder called Portfolio in Nextcloud’s web page, with two folders and a PDF, and links to recent files, shares and deleted files on the left",
+          alt: "A folder in Nextcloud’s web page with photos of a fox, a bus and an owl and a text file, and links to recent files, shares and deleted files on the left",
           caption:
             "This is Nextcloud in a browser. Your files are on a server you choose, not with Nextcloud.",
+          credit: {
+            text: "Eagle owl: indygnome, CC BY 2.0. Fox: Jonatan Pie. Bus: Pablo Garcia Saldaña, both CC0",
+            href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
+            license: "https://creativecommons.org/licenses/by/2.0/",
+          },
         },
       ],
       review: {
