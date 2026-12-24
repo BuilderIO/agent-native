@@ -319,6 +319,12 @@ const deDE = {
         alt: "Die Wörter before Friday 14 May, gelb hervorgehoben, in einer Notiz unter drei Leuchtturmfotos.",
         link: "Warum Excalidraw-Nutzer Hervorhebung auf Wortebene wollten",
       },
+      "excalidraw-run-diagram": {
+        task: "Einem Foto-Upload durch die Pipeline folgen",
+        workflow:
+          "Klicke auf Originals und dann auf die Wiedergabetaste daneben. Ein Impuls läuft die Pfeile entlang, teilt sich bei Upload topic und erreicht Gallery und Photo index. Zieh die Spitze des Pfeils von Gallery zu Review und starte erneut. Diesmal erreicht der Impuls Review statt Gallery. Mit Escape brichst du einen Durchlauf ab.",
+        alt: "In Excalidraw läuft ein Diagramm für einen Foto-Upload Schritt für Schritt ab. Ein Pfeil wird von Gallery zu Review gezogen, dann läuft das Diagramm auf dem neuen Weg noch einmal ab.",
+      },
       "excalidraw-paste-table": {
         task: "Tabellenzellen als Tabelle einfügen",
         workflow:
@@ -596,6 +602,7 @@ const deDE = {
       },
     },
     modNames: {
+      "excalidraw-run-diagram": "Diagramm abspielen",
       "drawdb-copy-join": "JOIN kopieren",
       "drawdb-find-unindexed-keys": "Schlüssel ohne Index finden",
       "stackedit-paste-table": "Tabelle einfügen",
@@ -666,6 +673,8 @@ const deDE = {
       "audacity-tame-sibilance": "Zischlaute bändigen",
     },
     modSummaries: {
+      "excalidraw-run-diagram":
+        "Drücke auf die Wiedergabetaste und folge dem Impuls entlang der Pfeile.",
       "mailspring-check-recipients":
         "Für bestehende Mailspring-Installationen. Erkenne vor dem Senden, ob deine Antwort an alle geht, und antworte bei Bedarf nur dem Absender.",
       "mailspring-palette":

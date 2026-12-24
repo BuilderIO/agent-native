@@ -90,6 +90,13 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     sample:
       "Workstream\tOwner\tMilestone\tStatus\nOnboarding\tMina\tMay 06\tIn review\nMobile search\tLeon\tMay 09\tIn progress\nReporting\tAri\tMay 14\tReady\nHelp center\tNoor\tMay 21\tPlanned",
   },
+  "excalidraw-run-diagram": {
+    intro:
+      "Run diagram sends a pulse along your arrows, so you can see which steps a request reaches and where its path splits.",
+    heading: "Follow a retry loop", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Draw a decision with one arrow to the next step and another back to an earlier one. Select the first shape and press play. The pulse takes both arrows, but each shape passes it on only once, so the run ends instead of circling. An arrow whose tip isn’t attached to a shape ends in a spark.",
+  },
   "excalidraw-select-branch": {
     intro:
       "Select branch picks up a box together with the boxes its attached arrows lead to, so you can recolor or move that part of a flowchart at once.",

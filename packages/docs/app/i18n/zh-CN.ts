@@ -274,6 +274,12 @@ const zhCN = {
         alt: "三张灯塔照片下方的便条中，before Friday 14 May 以黄色高亮显示。",
         link: "想要词级高亮的 Excalidraw 用户",
       },
+      "excalidraw-run-diagram": {
+        task: "逐步查看照片上传流程",
+        workflow:
+          "点击 Originals，再按旁边出现的播放按钮。光点沿着箭头移动，在 Upload topic 处分开，到达 Gallery 和 Photo index。把指向 Gallery 的箭头尖端拖到 Review，再按一次播放按钮。这次光点会到达 Review。按 Escape 可提前停止。",
+        alt: "在 Excalidraw 中，一张照片上传流程图逐步运行。箭头从 Gallery 拖到 Review 后，流程图沿新路径再次运行。",
+      },
       "excalidraw-paste-table": {
         task: "把表格单元格粘贴为表格",
         workflow:
@@ -538,6 +544,7 @@ const zhCN = {
       },
     },
     modNames: {
+      "excalidraw-run-diagram": "运行图表",
       "drawdb-copy-join": "复制 JOIN",
       "drawdb-find-unindexed-keys": "查找未建索引的键",
       "stackedit-paste-table": "粘贴表格",
@@ -608,6 +615,7 @@ const zhCN = {
       "audacity-tame-sibilance": "抑制齿音",
     },
     modSummaries: {
+      "excalidraw-run-diagram": "按下播放按钮，观察光点沿图中的箭头移动。",
       "mailspring-check-recipients":
         "适用于已安装 Mailspring 的用户。发送前检查是否会回复所有人，并可改为仅回复发件人。",
       "mailspring-palette":

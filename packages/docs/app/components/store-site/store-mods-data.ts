@@ -675,6 +675,12 @@ export const mods = [
   { id: "comfyui-compare-workflows", app: "comfyui", width: 1280, height: 800 },
   { id: "comfyui-trace-inputs", app: "comfyui", width: 1280, height: 800 },
   {
+    id: "excalidraw-run-diagram",
+    app: "excalidraw",
+    width: 2560,
+    height: 1520,
+  },
+  {
     id: "excalidraw-select-branch",
     app: "excalidraw",
     width: 2880,
@@ -1025,7 +1031,10 @@ export const mods = [
 export type Mod = (typeof mods)[number];
 
 // Listed here before a Desktop release includes them. Remove an ID once it ships.
-const unreleasedMods = new Set<string>(["figcraft-explode-layers"]);
+const unreleasedMods = new Set<string>([
+  "excalidraw-run-diagram",
+  "figcraft-explode-layers",
+]);
 export const isReleasedMod = (mod: Mod) => !unreleasedMods.has(mod.id);
 export type ModAppId = Mod["app"];
 

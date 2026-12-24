@@ -319,6 +319,12 @@ const enUS = {
         alt: "The words before Friday 14 May highlighted in yellow in a note below three lighthouse photos.",
         link: "Why Excalidraw users wanted word-level highlighting",
       },
+      "excalidraw-run-diagram": {
+        task: "Follow a photo upload through a pipeline",
+        workflow:
+          "Click Originals and press the play button that appears beside it. A pulse runs along the arrows, splits at Upload topic and reaches Gallery and Photo index. Drag the tip of the Gallery arrow to Review and press play again. This time it reaches Review instead of Gallery. Press Escape to stop a run early.",
+        alt: "In Excalidraw, a photo upload diagram plays step by step. An arrow is dragged from Gallery to Review, and the diagram runs again along the new path.",
+      },
       "excalidraw-paste-table": {
         task: "Spreadsheet cells as an editable table",
         workflow:
@@ -595,6 +601,7 @@ const enUS = {
       },
     },
     modNames: {
+      "excalidraw-run-diagram": "Run diagram",
       "drawdb-copy-join": "Copy join",
       "drawdb-find-unindexed-keys": "Find unindexed keys",
       "stackedit-paste-table": "Paste table",
@@ -665,6 +672,8 @@ const enUS = {
       "audacity-tame-sibilance": "Tame sibilance",
     },
     modSummaries: {
+      "excalidraw-run-diagram":
+        "Press play to follow a pulse along the arrows in a diagram.",
       "mailspring-check-recipients":
         "For existing Mailspring installs. Catch a reply headed to the whole group and switch to the sender before sending.",
       "mailspring-palette":

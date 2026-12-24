@@ -309,6 +309,12 @@ const koKR = {
         alt: "등대 사진 세 장 아래의 메모에서 before Friday 14 May 부분이 노란색으로 강조되어 있습니다.",
         link: "단어 수준 강조를 원한 Excalidraw 사용자의 글",
       },
+      "excalidraw-run-diagram": {
+        task: "사진 업로드 과정을 단계별로 따라가기",
+        workflow:
+          "Originals를 클릭하고 옆에 나타나는 재생 버튼을 누르세요. 빛이 화살표를 따라 이동하다가 Upload topic에서 나뉘어 Gallery와 Photo index에 도착합니다. Gallery로 가는 화살표 끝을 Review로 드래그하고 다시 재생하세요. 이번에는 빛이 Gallery 대신 Review에 도착합니다. 중간에 멈추려면 Escape를 누르세요.",
+        alt: "Excalidraw에서 사진 업로드 다이어그램이 단계별로 재생됩니다. 화살표를 Gallery에서 Review로 드래그하자 다이어그램이 새 경로로 다시 재생됩니다.",
+      },
       "excalidraw-paste-table": {
         task: "스프레드시트 셀을 표로 붙여넣기",
         workflow:
@@ -583,6 +589,7 @@ const koKR = {
       },
     },
     modNames: {
+      "excalidraw-run-diagram": "다이어그램 실행",
       "drawdb-copy-join": "JOIN 복사",
       "drawdb-find-unindexed-keys": "인덱스 없는 키 찾기",
       "stackedit-paste-table": "표 붙여넣기",
@@ -653,6 +660,8 @@ const koKR = {
       "audacity-tame-sibilance": "치찰음 줄이기",
     },
     modSummaries: {
+      "excalidraw-run-diagram":
+        "재생 버튼을 눌러 화살표를 따라 움직이는 빛을 확인하세요.",
       "mailspring-check-recipients":
         "Mailspring이 이미 설치된 경우에 사용할 수 있습니다. 전체 답장인지 확인하고 보내기 전에 받는 사람을 원래 보낸 사람으로만 변경하세요.",
       "mailspring-palette":

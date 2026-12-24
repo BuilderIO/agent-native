@@ -318,6 +318,12 @@ const ptBR = {
         alt: "As palavras before Friday 14 May destacadas em amarelo em uma nota abaixo de três fotos de faróis.",
         link: "Por que usuários do Excalidraw queriam destaque por palavra",
       },
+      "excalidraw-run-diagram": {
+        task: "Acompanhar o envio de uma foto passo a passo",
+        workflow:
+          "Clique em Originals e pressione o botão de reprodução que aparece ao lado. Um pulso percorre as setas, se divide em Upload topic e chega a Gallery e Photo index. Arraste a ponta da seta de Gallery para Review e pressione o botão de novo. Desta vez, o pulso chega a Review em vez de Gallery. Pressione Escape para parar antes do fim.",
+        alt: "No Excalidraw, um diagrama de envio de fotos é executado passo a passo. Uma seta é arrastada de Gallery para Review, e o diagrama roda de novo pelo novo caminho.",
+      },
       "excalidraw-paste-table": {
         task: "Cole células de planilha como tabela",
         workflow:
@@ -594,6 +600,7 @@ const ptBR = {
       },
     },
     modNames: {
+      "excalidraw-run-diagram": "Executar diagrama",
       "drawdb-copy-join": "Copiar JOIN",
       "drawdb-find-unindexed-keys": "Encontrar chaves sem índice",
       "stackedit-paste-table": "Colar tabela",
@@ -664,6 +671,8 @@ const ptBR = {
       "audacity-tame-sibilance": "Domar a sibilância",
     },
     modSummaries: {
+      "excalidraw-run-diagram":
+        "Pressione o botão de reprodução e acompanhe um pulso pelas setas do diagrama.",
       "mailspring-check-recipients":
         "Para quem já tem o Mailspring instalado. Veja se você está respondendo ao grupo inteiro e mude para apenas o remetente antes de enviar.",
       "mailspring-palette":

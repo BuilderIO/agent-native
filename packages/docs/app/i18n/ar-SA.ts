@@ -299,6 +299,12 @@ const arSA = {
         alt: "عبارة before Friday 14 May مميزة باللون الأصفر في ملاحظة أسفل ثلاث صور لمنارات.",
         link: "لماذا أراد مستخدمو Excalidraw التمييز على مستوى الكلمة",
       },
+      "excalidraw-run-diagram": {
+        task: "تتبّع رفع صورة خطوة بخطوة",
+        workflow:
+          "انقر على Originals ثم اضغط على زر التشغيل الذي يظهر بجانبه. تسير نبضة مع الأسهم وتنقسم عند Upload topic وتصل إلى Gallery وPhoto index. اسحب رأس السهم من Gallery إلى Review واضغط على زر التشغيل مرة أخرى. تصل النبضة هذه المرة إلى Review بدلًا من Gallery. اضغط على Escape لإيقاف التشغيل مبكرًا.",
+        alt: "في Excalidraw، يعمل مخطط لرفع الصور خطوة بخطوة. يُسحب سهم من Gallery إلى Review، ثم يعمل المخطط مجددًا على المسار الجديد.",
+      },
       "excalidraw-paste-table": {
         task: "لصق خلايا جدول بيانات كجدول",
         workflow:
@@ -573,6 +579,7 @@ const arSA = {
       },
     },
     modNames: {
+      "excalidraw-run-diagram": "تشغيل المخطط",
       "drawdb-copy-join": "نسخ الربط",
       "drawdb-find-unindexed-keys": "العثور على مفاتيح بلا فهرس",
       "stackedit-paste-table": "لصق جدول",
@@ -643,6 +650,8 @@ const arSA = {
       "audacity-tame-sibilance": "تخفيف الصفير",
     },
     modSummaries: {
+      "excalidraw-run-diagram":
+        "اضغط على زر التشغيل لتتبّع نبضة تسير مع أسهم المخطط.",
       "mailspring-check-recipients":
         "لمن سبق لهم تثبيت Mailspring. تحقّق قبل الإرسال مما إذا كان ردّك موجّهًا إلى المجموعة كلها، وغيّر المستلم إلى المرسل وحده.",
       "mailspring-palette":

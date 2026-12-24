@@ -292,6 +292,12 @@ const hiIN = {
         alt: "तीन लाइटहाउस की तस्वीरों के नीचे लिखे नोट में before Friday 14 May पीले रंग में हाइलाइट है।",
         link: "Excalidraw उपयोगकर्ताओं ने शब्द स्तर की हाइलाइट क्यों चाही",
       },
+      "excalidraw-run-diagram": {
+        task: "फ़ोटो अपलोड का रास्ता कदम दर कदम देखें",
+        workflow:
+          "Originals पर क्लिक करें और उसके पास दिखने वाला प्ले बटन दबाएँ। रोशनी तीरों के साथ चलती है, Upload topic पर बँटती है और Gallery व Photo index तक पहुँचती है। Gallery वाले तीर की नोक को Review तक खींचें और प्ले बटन फिर दबाएँ। इस बार रोशनी Gallery की जगह Review तक पहुँचती है। बीच में रोकने के लिए Escape दबाएँ।",
+        alt: "Excalidraw में फ़ोटो अपलोड का डायग्राम कदम दर कदम चलता है। एक तीर को Gallery से Review तक खींचा जाता है और डायग्राम नए रास्ते पर फिर चलता है।",
+      },
       "excalidraw-paste-table": {
         task: "स्प्रेडशीट सेल को तालिका के रूप में पेस्ट करें",
         workflow:
@@ -567,6 +573,7 @@ const hiIN = {
       },
     },
     modNames: {
+      "excalidraw-run-diagram": "डायग्राम चलाएँ",
       "drawdb-copy-join": "जॉइन कॉपी करें",
       "drawdb-find-unindexed-keys": "बिना इंडेक्स की कुंजियाँ खोजें",
       "stackedit-paste-table": "तालिका चिपकाएँ",
@@ -637,6 +644,7 @@ const hiIN = {
       "audacity-tame-sibilance": "तीखी ध्वनियाँ घटाएँ",
     },
     modSummaries: {
+      "excalidraw-run-diagram": "प्ले बटन दबाएँ और तीरों के साथ आगे बढ़ती रोशनी देखें।",
       "mailspring-check-recipients":
         "उन लोगों के लिए जिनके पास Mailspring पहले से इंस्टॉल है। भेजने से पहले देखें कि जवाब पूरे समूह को तो नहीं जा रहा और चाहें तो सिर्फ़ भेजने वाले को जवाब दें।",
       "mailspring-palette":

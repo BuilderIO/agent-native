@@ -1930,6 +1930,22 @@
       "status": "desktop"
     },
     {
+      "id": "excalidraw-run-diagram",
+      "app": "excalidraw",
+      "title": "Run diagram",
+      "summary": "Press play to follow a pulse along the arrows in a diagram.",
+      "url": "https://www.agent-native.com/apps/mods/excalidraw-run-diagram/",
+      "status": "source",
+      "source": {
+        "id": "excalidraw-run-diagram",
+        "version": 2,
+        "base": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
+        "manifest": "8d4d4ee9781cd948a90856f6e9ae4b378a4e112442fd911818b7fbb750f628e8",
+        "patch": "79de35dce5c338f9b6659d036c5f2a2d5920b25c828939abe60164cbbfb3d442",
+        "identity": "79de35dce5c338f9b6659d036c5f2a2d5920b25c828939abe60164cbbfb3d442"
+      }
+    },
+    {
       "id": "excalidraw-select-branch",
       "app": "excalidraw",
       "title": "Select branch",
@@ -3103,22 +3119,6 @@
         "manifest": "f497f7823987650967591a0646ce73fa75053970091687e6aaeb2cb656dc2f5b",
         "patch": "5cd5d1f24c7e41a5e26d9ac0f2ebc981f10f4576ab6d547863b1d616d5d47ca0",
         "identity": "5cd5d1f24c7e41a5e26d9ac0f2ebc981f10f4576ab6d547863b1d616d5d47ca0"
-      }
-    },
-    {
-      "id": "excalidraw-run-diagram",
-      "app": "excalidraw",
-      "title": "Run diagram",
-      "summary": "Send a pulse through connected shapes to see where a request goes.",
-      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/excalidraw/excalidraw-run-diagram",
-      "status": "source",
-      "source": {
-        "id": "excalidraw-run-diagram",
-        "version": 2,
-        "base": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
-        "manifest": "8d4d4ee9781cd948a90856f6e9ae4b378a4e112442fd911818b7fbb750f628e8",
-        "patch": "79de35dce5c338f9b6659d036c5f2a2d5920b25c828939abe60164cbbfb3d442",
-        "identity": "79de35dce5c338f9b6659d036c5f2a2d5920b25c828939abe60164cbbfb3d442"
       }
     },
     {

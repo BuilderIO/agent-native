@@ -322,6 +322,12 @@ const frFR = {
         alt: "Les mots before Friday 14 May surlignés en jaune dans une note sous trois photos de phares.",
         link: "Pourquoi les utilisateurs d'Excalidraw voulaient un surlignage par mot",
       },
+      "excalidraw-run-diagram": {
+        task: "Suivre l’envoi d’une photo étape par étape",
+        workflow:
+          "Cliquez sur Originals, puis sur le bouton de lecture qui apparaît à côté. Une impulsion parcourt les flèches, se divise à Upload topic et atteint Gallery et Photo index. Faites glisser la pointe de la flèche de Gallery vers Review et relancez la lecture. Cette fois, l’impulsion atteint Review au lieu de Gallery. Appuyez sur Échap pour l’arrêter avant la fin.",
+        alt: "Dans Excalidraw, un diagramme d’envoi de photos se déroule étape par étape. Une flèche est déplacée de Gallery vers Review, puis le diagramme repart sur le nouveau chemin.",
+      },
       "excalidraw-paste-table": {
         task: "Coller des cellules de tableur comme tableau",
         workflow:
@@ -598,6 +604,7 @@ const frFR = {
       },
     },
     modNames: {
+      "excalidraw-run-diagram": "Lire le diagramme",
       "drawdb-copy-join": "Copier la jointure",
       "drawdb-find-unindexed-keys": "Trouver les clés sans index",
       "stackedit-paste-table": "Coller un tableau",
@@ -668,6 +675,8 @@ const frFR = {
       "audacity-tame-sibilance": "Atténuer les sifflantes",
     },
     modSummaries: {
+      "excalidraw-run-diagram":
+        "Appuyez sur le bouton de lecture pour suivre une impulsion le long des flèches.",
       "mailspring-check-recipients":
         "Pour les personnes qui ont déjà installé Mailspring. Repérez les réponses destinées à tout le groupe et choisissez de répondre uniquement à l’expéditeur avant l’envoi.",
       "mailspring-palette":
