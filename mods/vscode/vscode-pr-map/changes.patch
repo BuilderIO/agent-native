@@ -589,10 +589,10 @@ index 0000000000000000000000000000000000000000..c7ae82ba92d16426d9d314b9d556fb85
 +}
 diff --git a/src/vs/workbench/contrib/reviewMap/browser/reviewMap.ts b/src/vs/workbench/contrib/reviewMap/browser/reviewMap.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..562a16e48ae87413627a48cab389e6ad684c5645
+index 0000000000000000000000000000000000000000..d19763c48ba683b1669f25ee4b3580ab09e472cc
 --- /dev/null
 +++ b/src/vs/workbench/contrib/reviewMap/browser/reviewMap.ts
-@@ -0,0 +1,475 @@
+@@ -0,0 +1,476 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -774,6 +774,7 @@ index 0000000000000000000000000000000000000000..562a16e48ae87413627a48cab389e6ad
 +
 +	fit(): void {
 +		this.opening = undefined;
++		this.point();
 +		this.resize();
 +		void this.move(home, 300);
 +	}

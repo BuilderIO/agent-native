@@ -3,7 +3,7 @@ import { appendFileSync, readFileSync, writeFileSync, mkdirSync } from "node:fs"
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
-import { fixture, note, out, run, sleep, start, step, themes, tmp } from "./lib.mjs";
+import { clickWord, fixture, note, out, run, sleep, start, step, themes, tmp } from "./lib.mjs";
 
 const open = "Pull Request Map: Open Comparison";
 const parts = (page) => {
@@ -116,11 +116,7 @@ export async function mapLocal(app) {
     await p.symbol.click();
     await toggle(page);
     await p.map.waitFor({ state: "hidden" });
-    const line = page.locator(".view-line").filter({ hasText: "+export function readToken" }).first();
-    await line.locator("span span").filter({ hasText: "readToken" }).last().click({ position: { x: 4, y: 6 } }).catch(async () => {
-      const box = await line.boundingBox();
-      await page.mouse.click(box.x + 170, box.y + 8);
-    });
+    await clickWord(page, ".part.editor", "+export function readToken", "readToken");
     await p.map.waitFor();
     assert.match(await p.text(p.symbol), /readToken/);
     assert.equal(await p.text(p.count), "3 files");
@@ -332,21 +328,33 @@ export async function mapPublic(app) {
     await s.ask(open, "https://github.com/microsoft/vscode/pull/999999999");
     return s.message("GitHub found no public", "map-missing");
   });
-  await step("map: no connection", async () => {
-    offline(true);
-    try {
-      await sleep(6000);
-      await s.ask(open, pull);
-      const text = await s.message("Couldn't reach GitHub", "map-offline");
-      await p.count.click();
-      await s.input.fill("cancellation.ts");
-      await s.rows.first().click();
-      return text + " | file: " + (await s.message("Couldn't reach GitHub"));
-    } finally {
-      offline(false);
-    }
-  });
   await s.close();
+
+  // Connections stay open for a while, so each case gets a new window.
+  try {
+    const file = await start({ ...app, name: "map-offline-file" });
+    const f = parts(file.page);
+    await step("map: no connection for a file", async () => {
+      await file.ask(open, pull);
+      await f.bar.waitFor({ timeout: 90000 });
+      offline(true);
+      await sleep(6000);
+      await f.count.click();
+      await file.input.fill("cancellation.ts");
+      await file.rows.first().click();
+      return file.message("Couldn't reach GitHub", "map-offline-file");
+    });
+    await file.close();
+    offline(true);
+    const none = await start({ ...app, name: "map-offline" });
+    await step("map: no connection for a pull request", async () => {
+      await none.ask(open, pull);
+      return none.message("Couldn't reach GitHub", "map-offline");
+    });
+    await none.close();
+  } finally {
+    offline(false);
+  }
 }
 
 /** The main path, for the builds with other sets of mods. */

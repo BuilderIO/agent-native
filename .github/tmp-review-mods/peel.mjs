@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { fixture, note, sleep, start, step, themes, tmp } from "./lib.mjs";
+import { clickWord, fixture, note, sleep, start, step, themes, tmp, visibleLines } from "./lib.mjs";
 import { offline } from "./map.mjs";
 
 const open = "Git: Peel the Stack";
@@ -18,8 +18,7 @@ const parts = (page) => ({
   combined: page.locator(".peel-host:not(.peel-list):not(.peel-isolated)"),
   code: page.locator(".peel-host .monaco-diff-editor:visible"),
 });
-const code = (page) =>
-  page.locator(".peel-host .monaco-diff-editor .view-lines:visible").allInnerTexts().then((t) => t.join("\n").replaceAll("\u00a0", " "));
+const code = (page) => visibleLines(page, ".peel-host .monaco-diff-editor").then((t) => t.join("\n"));
 async function shows(page, text, wanted = true) {
   for (let i = 0; i < 60; i++) {
     if ((await code(page)).includes(text) === wanted) return;
@@ -106,12 +105,23 @@ export async function peelLocal(app) {
     await page.keyboard.press("Escape");
     await p.combined.waitFor();
   });
-  const line = (text) => page.locator(".peel-host .editor.modified .view-line").filter({ hasText: text }).first();
-  await step("stack: edit, undo, find, next change", async () => {
-    await line("words.map(readToken)").click();
+  /** One click at the end of a line, as a person would, and where the caret went. */
+  const caret = async (text, word) => {
+    await clickWord(page, ".peel-host .editor.modified", text, word);
+    await sleep(250);
+    const where = await page.evaluate(() => ({
+      focus: document.activeElement?.className,
+      status: document.querySelector('[id="status.editor.selection"]')?.textContent,
+    }));
     await page.keyboard.press("End");
+    return JSON.stringify(where);
+  };
+  await step("stack: edit, undo, find, next change", async () => {
+    const where = await caret("words.map(readToken)", "words");
     await page.keyboard.type(" // one");
-    await shows(page, "// one");
+    await shows(page, "// one").catch((error) => {
+      throw Error(error.message + " " + where);
+    });
     await page.keyboard.press("Meta+z");
     await shows(page, "// one", false);
     await page.keyboard.press("Meta+f");
@@ -130,8 +140,7 @@ export async function peelLocal(app) {
     return `Found ${count}. Caret at ${before}, then ${after}`;
   });
   await step("stack: save a review copy, checkout untouched", async () => {
-    await line("words.map(readToken)").click();
-    await page.keyboard.press("End");
+    await caret("words.map(readToken)", "words");
     await page.keyboard.type(" // saved");
     await page.keyboard.press("Meta+s");
     await sleep(1200);
@@ -147,8 +156,7 @@ export async function peelLocal(app) {
     await s.shot("peel-local-note");
   });
   await step("stack: quit with an unsaved edit", async () => {
-    await line("split(/").click();
-    await page.keyboard.press("End");
+    await caret("split(/", "words");
     await page.keyboard.type(" // unsaved");
     await shows(page, "// unsaved");
     await sleep(1500);
@@ -169,8 +177,13 @@ export async function peelLocal(app) {
   ({ page } = s);
   p = parts(page);
   await step("stack: after a restart", async () => {
-    await s.shot("peel-restart");
     const tabs = (await page.locator(".tabs-container .tab").allInnerTexts()).map((t) => t.trim());
+    const tab = page.locator(".tabs-container .tab").filter({ hasText: "parser.ts" }).first();
+    await tab.click();
+    await sleep(1500);
+    await s.shot("peel-restart");
+    const before = (await visibleLines(page, ".part.editor")).join("\n");
+    assert(before.includes("// unsaved"), "The unsaved edit is not in its tab: " + before.slice(0, 300));
     await s.command(open);
     await s.quick.locator('input[placeholder*="main..HEAD"]').waitFor();
     const last = await s.input.inputValue();
@@ -184,6 +197,17 @@ export async function peelLocal(app) {
     const unsaved = (await code(page)).includes("// unsaved");
     await s.clear();
     await s.shot("peel-restart-combined");
+    assert(unsaved, "The unsaved edit is not in the stack");
+    await caret("split(/", "words");
+    await page.keyboard.press("Meta+s");
+    await sleep(1500);
+    await s.shot("peel-restart-saved");
+    assert.equal(await page.locator(".notification-toast:visible").count(), 0, "Saving showed a message");
+    const folder = join(s.profile, "User/globalStorage/vscode.git/peel-edits");
+    const kept = readdirSync(folder).map((name) => readFileSync(join(folder, name), "utf8"));
+    assert(kept.some((text) => text.includes("// unsaved")), "The edit was not saved");
+    assert(kept.some((text) => text.includes("// saved")), "The other edit is gone");
+    assert.equal(f.git("status", "--porcelain"), "");
     return `Tabs ${JSON.stringify(tabs)}. Suggested "${last}". Saved edit is back. Unsaved edit ${unsaved ? "is back" : "is gone"}.`;
   });
   await step("stack: the note is back and can be deleted", async () => {

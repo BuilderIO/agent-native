@@ -142,11 +142,11 @@ export const sourcePackages = {
   },
   "vscode-pr-map": {
     manifest: vscodePrMap,
-    patchId: "cb586f2d079e83055ad5f4f95fdbeee1d10ac1114a20b0d6e092d97fb106d1ae",
+    patchId: "6da9d5b591d5777b54a823a23fe663e5d6d9f95080463be4f782087833921e53",
   },
   "vscode-peel-stack": {
     manifest: vscodePeelStack,
-    patchId: "61a7bc52ac0b85175a1460f34d15e621eee2ccba51398771be46d29bec2ec8e7",
+    patchId: "f5b07696e3c533b00251a63f8f90126699688391506c4578e67ecf4a6829fcdc",
   },
   "presenton-flag-overflow": {
     manifest: presentonFlagOverflow,

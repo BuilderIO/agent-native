@@ -19,11 +19,11 @@ jobs:
       github.ref == 'refs/heads/steve8708/tmp-review-mods'
     name: ${{ matrix.lane }}
     runs-on: macos-15
-    timeout-minutes: 75
+    timeout-minutes: 100
     strategy:
       fail-fast: false
       matrix:
-        lane: [map, peel, all, film-peel]
+        lane: [map, peel, all]
     env:
       LANE: ${{ matrix.lane }}
       # The public list gets these mods with the merge.

@@ -622,10 +622,10 @@ index 0000000000000000000000000000000000000000..b110614e36f547bc892c8c0cc6a5bc77
 +}
 diff --git a/extensions/git/src/peelStack.ts b/extensions/git/src/peelStack.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..c60a5adfa1e57495755111ba96659693c1c42bee
+index 0000000000000000000000000000000000000000..9d24e5dc3aa1c49a3ddc73c1b0839590f82a5ecb
 --- /dev/null
 +++ b/extensions/git/src/peelStack.ts
-@@ -0,0 +1,201 @@
+@@ -0,0 +1,221 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -656,38 +656,59 @@ index 0000000000000000000000000000000000000000..c60a5adfa1e57495755111ba96659693
 +	const edits = join(storage, 'peel-edits');
 +	const files = new Map<string, { data: Uint8Array; writable: boolean; mtime: number }>();
 +	const changes = new EventEmitter<FileChangeEvent[]>();
-+	const lookup = (uri: Uri) => {
-+		const file = files.get(uri.toString());
++	const readEdit = async (id: string) => {
++		const path = join(edits, id);
++		return { data: await fs.readFile(path), writable: true, mtime: Math.floor((await fs.stat(path)).mtimeMs) };
++	};
++	const writeEdit = async (id: string, data: Uint8Array, mtime: number, flag = 'w') => {
++		const path = join(edits, id);
++		await fs.mkdir(edits, { recursive: true });
++		await fs.writeFile(path, data, { flag });
++		await fs.utimes(path, mtime / 1000, mtime / 1000);
++	};
++	const lookup = async (uri: Uri) => {
++		// After a restart, a tab with unsaved edits comes back before its stack is open.
++		const file = files.get(uri.toString()) ??
++			(uri.scheme === scheme && /^[\da-f]{64}$/.test(uri.query) ? await readEdit(uri.query).catch(() => undefined) : undefined);
 +		if (!file) {
 +			throw FileSystemError.FileNotFound(uri);
 +		}
 +		return file;
 +	};
++	// Keep the text below an unsaved edit, so that its tab can open again after a restart.
++	const kept = new Map<string, Promise<void>>();
++	const keep = workspace.onDidChangeTextDocument(({ document: { uri, isDirty } }) => {
++		const file = uri.scheme === scheme && isDirty ? files.get(uri.toString()) : undefined;
++		if (file && !kept.has(uri.query)) {
++			kept.set(uri.query, writeEdit(uri.query, file.data, file.mtime, 'wx').catch(() => { /* a saved edit is already there */ }));
++		}
++	});
 +
 +	// Immutable sides need no file watchers, dirty tracking or backup working copies.
 +	const originals = workspace.registerTextDocumentContentProvider(baseScheme, {
-+		provideTextDocumentContent: uri => Buffer.from(lookup(uri).data).toString('utf8')
++		provideTextDocumentContent: async uri => Buffer.from((await lookup(uri)).data).toString('utf8')
 +	});
 +	const provider = workspace.registerFileSystemProvider(scheme, {
 +		onDidChangeFile: changes.event,
 +		watch: () => new Disposable(() => { }),
-+		stat: uri => {
++		stat: async uri => {
 +			if (!uri.query) {
 +				return { type: FileType.Directory, ctime: 0, mtime: 0, size: 0 };
 +			}
-+			const file = lookup(uri);
++			const file = await lookup(uri);
 +			return { type: FileType.File, ctime: 0, mtime: file.mtime, size: file.data.length, permissions: file.writable ? undefined : FilePermission.Readonly };
 +		},
-+		readFile: uri => lookup(uri).data,
++		readFile: async uri => (await lookup(uri)).data,
 +		writeFile: async (uri, data) => {
-+			const file = lookup(uri);
++			await kept.get(uri.query);
++			const file = await lookup(uri);
 +			if (!file.writable) {
 +				throw FileSystemError.NoPermissions(uri);
 +			}
-+			await fs.mkdir(edits, { recursive: true });
-+			await fs.writeFile(join(edits, uri.query), data);
++			const mtime = Date.now();
++			await writeEdit(uri.query, data, mtime);
 +			file.data = data;
-+			file.mtime = Date.now();
++			file.mtime = mtime;
 +			changes.fire([{ type: FileChangeType.Changed, uri }]);
 +		},
 +		readDirectory: () => [],
@@ -770,8 +791,7 @@ index 0000000000000000000000000000000000000000..c60a5adfa1e57495755111ba96659693
 +				const uri = Uri.from({ scheme: writable ? scheme : baseScheme, path: '/' + path, query });
 +				const name = uri.toString();
 +				if (!files.has(name)) {
-+					const data = writable && saved.has(query) ? await fs.readFile(join(edits, query)) : Buffer.from(text);
-+					files.set(name, { data, writable, mtime: Date.now() });
++					files.set(name, writable && saved.has(query) ? await readEdit(query) : { data: Buffer.from(text), writable, mtime: Date.now() });
 +					for (const note of notes.filter(n => n.uri === name)) {
 +						threads.set(controller.createCommentThread(uri, new Range(note.start, 0, note.end, 0), note.messages.map(makeComment)), note);
 +					}
@@ -825,7 +845,7 @@ index 0000000000000000000000000000000000000000..c60a5adfa1e57495755111ba96659693
 +			await commands.executeCommand('_workbench.openPeelStack', result);
 +		}
 +	});
-+	return Disposable.from(open, originals, provider, changes, controller, reply, remove);
++	return Disposable.from(open, originals, provider, keep, changes, controller, reply, remove);
 +}
 diff --git a/extensions/git/src/test/peelGitHub.test.ts b/extensions/git/src/test/peelGitHub.test.ts
 new file mode 100644
@@ -1206,10 +1226,10 @@ index 27c333ca1b43bf8a8d88845c9cd8633487bfdc02..4bac44780245137bd36325ec80ce892d
  		const lines = Array.from({ length: 400 }, (_, index) => `line ${index + 1}`);
 diff --git a/src/vs/workbench/contrib/multiDiffEditor/browser/media/peelStack.css b/src/vs/workbench/contrib/multiDiffEditor/browser/media/peelStack.css
 new file mode 100644
-index 0000000000000000000000000000000000000000..578c91e36ef1f58d1f2e488af130528d60833a97
+index 0000000000000000000000000000000000000000..086cf5d7ac8cafbea49abb27fb1db59f5da31dbc
 --- /dev/null
 +++ b/src/vs/workbench/contrib/multiDiffEditor/browser/media/peelStack.css
-@@ -0,0 +1,295 @@
+@@ -0,0 +1,296 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -1278,6 +1298,7 @@ index 0000000000000000000000000000000000000000..578c91e36ef1f58d1f2e488af130528d
 +		overflow: hidden;
 +		white-space: nowrap;
 +		text-overflow: ellipsis;
++		line-height: 1.4;
 +	}
 +
 +	.peel-heading {

@@ -187,6 +187,46 @@ function actions(page) {
   };
 }
 
+/** Lines a person can really see, not those of editors kept outside the view. */
+export const visibleLines = (page, scope) =>
+  page.evaluate((scope) => {
+    const seen = [];
+    for (const line of document.querySelectorAll(scope + " .view-line")) {
+      const text = line.firstElementChild?.getBoundingClientRect();
+      if (!text?.height) continue;
+      const hit = document.elementFromPoint(text.x + Math.min(6, text.width / 2), text.y + text.height / 2);
+      if (hit?.closest(".view-line") === line) seen.push({ text: line.textContent.replaceAll("\u00a0", " "), y: text.y });
+    }
+    return seen.sort((a, b) => a.y - b.y).map((l) => l.text);
+  }, scope);
+
+/** Clicks one word of a visible line, at the place where it is drawn. */
+export async function clickWord(page, scope, lineText, word) {
+  const at = await page.evaluate(
+    ([scope, lineText, word]) => {
+      for (const line of document.querySelectorAll(scope + " .view-line")) {
+        if (!line.textContent.replaceAll("\u00a0", " ").includes(lineText)) continue;
+        const walk = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
+        for (let node = walk.nextNode(); node; node = walk.nextNode()) {
+          const from = node.data.indexOf(word);
+          if (from < 0) continue;
+          const range = document.createRange();
+          range.setStart(node, from);
+          range.setEnd(node, from + word.length);
+          const r = range.getBoundingClientRect();
+          const x = r.x + r.width / 2;
+          const y = r.y + r.height / 2;
+          if (document.elementFromPoint(x, y)?.closest(".view-line") === line) return { x, y };
+        }
+      }
+    },
+    [scope, lineText, word],
+  );
+  assert(at, `"${word}" in "${lineText}" is not in view`);
+  await page.mouse.move(at.x, at.y, { steps: 4 });
+  await page.mouse.click(at.x, at.y);
+}
+
 /** Writes and saves a note through the gutter of an editor. */
 export async function note(page, editor, line, text) {
   const row = editor.locator(".view-line").nth(line);

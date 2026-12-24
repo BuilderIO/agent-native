@@ -104,12 +104,7 @@ function tests(cwd) {
 }
 
 const both = ["vscode-pr-map", "vscode-peel-stack"];
-if (lane.startsWith("film-")) {
-  const mod = lane === "film-map" ? both[0] : both[1];
-  const app = await need("install with the command from the README", () => open("vscode", mod));
-  await step("only this mod", () => holds(app.commit, mod));
-  await step("film", () => film(mod, app));
-} else if (lane === "all") {
+if (lane === "all") {
   const all = [...both, "vscode-canvas", "vscode-live-component", "vscode-agent-workbench"];
   await need("get VS Code", () => cli("install", "vscode"));
   await step("add all five", () => cli("add", ...all, "--repo", "vscode"));
@@ -142,6 +137,7 @@ if (lane.startsWith("film-")) {
       : [peelLocal, peelPublic, both[1], both[0], mapSmoke];
   await local(app);
   await open_(app);
+  await step("film", () => film(first, app));
   if (lane === "peel") await tests(app.cwd);
   await step("remove " + first, () => {
     cli("remove", first, "--repo", "vscode");
@@ -157,7 +153,10 @@ if (lane.startsWith("film-")) {
   await step("source is Microsoft's again", () => {
     assert.deepEqual(changed("HEAD"), []);
   });
-  if (lane === "map") await need("build and open without mods", () => open("open", "vscode"));
+  if (lane === "map") {
+    const app = await need("the command from the README, map alone", () => open("vscode", first));
+    await step("only this mod", () => holds(app.commit, first));
+  }
 }
 await step("no system prompt appeared", () => assert.equal(run(tmp, windowTool, "prompts"), "0"));
 console.log(failed(), "failed");
