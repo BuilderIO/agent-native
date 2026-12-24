@@ -1,12 +1,13 @@
 import { expect, it } from "vitest";
 
 import { loader, meta } from "../../../routes/apps.alternatives.$slug";
+import { searchTitles } from "../search-titles";
 import { alternatives } from "../store-alternatives-data";
 import { searchDescriptions } from "./search-descriptions";
 
 const origin = "https://www.agent-native.com";
 
-it("titles every English comparison with its heading and says who each app suits", async () => {
+it("titles English comparisons with their heading or search title and says who each app suits", async () => {
   expect(Object.keys(searchDescriptions).sort()).toEqual(
     alternatives.map((guide) => guide.slug).sort(),
   );
@@ -22,7 +23,10 @@ it("titles every English comparison with its heading and says who each app suits
     } as unknown as Parameters<typeof meta>[0]);
     const ending =
       slug === "photoshop" ? "PhotoCraft vs. Compositor" : "Agent-Native";
-    expect(tags).toContainEqual({ title: page.title + " | " + ending });
+    // oracle-change: A page in searchTitles has that title instead of its heading.
+    expect(tags).toContainEqual({
+      title: searchTitles[path] ?? page.title + " | " + ending,
+    });
     const content = searchDescriptions[slug];
     expect(tags).toContainEqual({ name: "description", content });
     // Google cuts longer descriptions off.
