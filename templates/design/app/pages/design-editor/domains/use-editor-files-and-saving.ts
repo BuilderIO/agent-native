@@ -25,7 +25,14 @@ import {
 import { normalizeDesignSourceType } from "@shared/source-mode";
 import { sourceContentHash } from "@shared/source-workspace";
 import type { VisualEditHandoffRecord } from "@shared/visual-edit-handoff";
-import { useState, useEffect, useCallback, useRef, useMemo } from "react";
+import {
+  useState,
+  useEffect,
+  useCallback,
+  useRef,
+  useMemo,
+  type RefObject,
+} from "react";
 import { useNavigate } from "react-router";
 
 import { type DocumentColorSourceFile } from "@/components/design/EditPanel";
@@ -166,10 +173,14 @@ export function useEditorFilesAndSaving({
   editorCore,
   editorHistory,
   editorGenerationAndAccess,
+  setFileOutOfDate,
+  outOfDateMarksRef,
 }: {
   editorCore: EditorCore;
   editorHistory: EditorHistory;
   editorGenerationAndAccess: EditorGenerationAndAccess;
+  setFileOutOfDate: (fileId: string, outOfDate: boolean) => void;
+  outOfDateMarksRef: RefObject<Map<string, number>>;
 }) {
   const {
     t,
@@ -681,6 +692,7 @@ export function useEditorFilesAndSaving({
       if (entry) {
         void discardDesignSaveOutboxEntry(entry).catch(() => {});
       }
+      return pending;
     },
     [createFileSaveOutboxEntry, warnChangesWillRetry],
   );
@@ -691,6 +703,8 @@ export function useEditorFilesAndSaving({
       outboxJournalPromise?: Promise<boolean>,
       onPersistedContent?: (acceptedContent: string) => void,
     ) => {
+      // A frame marked while this save was in flight is newer than what it wrote.
+      const marksAtStart = outOfDateMarksRef.current.get(pending.id);
       const completion = await runSaveFileContent(
         {
           acknowledgeOutboxEntry,
@@ -708,6 +722,18 @@ export function useEditorFilesAndSaving({
           readLiveFileContent: id ? readLiveFileContent : undefined,
           onPersistedFileVersion: (fileId, file) => {
             sourceLoader?.prime(fileId, file);
+            // Our own write must not read as someone else's newer frame.
+            const local = pendingLocalFileContentsRef.current.get(fileId);
+            if (local && local.content !== file.content) {
+              pendingLocalFileContentsRef.current.set(fileId, {
+                ...local,
+                baseContent: file.content,
+                baseUpdatedAt: file.updatedAt,
+              });
+            }
+            if (outOfDateMarksRef.current.get(fileId) === marksAtStart) {
+              setFileOutOfDate(fileId, false);
+            }
           },
           queryClient,
           setPatchProof,
@@ -738,6 +764,8 @@ export function useEditorFilesAndSaving({
       t,
       updateFile,
       warnChangesWillRetry,
+      outOfDateMarksRef,
+      setFileOutOfDate,
     ],
   );
 
@@ -2018,6 +2046,7 @@ export function useEditorFilesAndSaving({
     acknowledgeOutboxEntry,
     retryDesignSaveOutbox,
     noteSaveLeftQueued,
+    readLiveFileContent,
     cancelQueuedFileContentSave,
     queueFileContentSave,
     publishCanonicalContent,

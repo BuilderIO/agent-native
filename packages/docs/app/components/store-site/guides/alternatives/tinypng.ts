@@ -59,7 +59,21 @@ export const tinypngAlternatives: AlternativesGuide = {
     mazanoke: {
       intro:
         "A free web app that shrinks a batch of pictures in your browser, on your own device, with no account and nothing to upload.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/guides/tinypng/batch-mazanoke.webp",
+          width: 1440,
+          height: 1006,
+          alt: "Five finished photos in MAZANOKE, each with its new file size, the percentage saved and a Download button, and Download all above them",
+          caption:
+            "Five photos after one run in MAZANOKE, with the new size and the saving beside each one.",
+          credit: {
+            text: "Eagle owl: indygnome, CC BY 2.0. Both heath photos: Kees, CC0. Fox: Jonatan Pie, CC0. Bus: Pablo Garcia Saldaña, CC0",
+            href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
+            license: "https://creativecommons.org/licenses/by/2.0/",
+          },
+        },
+      ],
       review: {
         intro:
           "MAZANOKE shrinks **many pictures in one run**, in your browser and on your own device. Set a quality, a target file size, or a limit in pixels for the longer side, then download the finished pictures.",
@@ -69,11 +83,21 @@ export const tinypngAlternatives: AlternativesGuide = {
           "**Ask for a target.** Set a quality number, a largest file size, or a limit in pixels for the longer side, and the same settings apply to the whole batch. It can open iPhone HEIC photos too.",
         ],
         bad: [
-          "**You cannot watch the picture change as you move the slider.** MAZANOKE shows each finished smaller copy with its old and new sizes after the run. To try a different quality, change the setting and run the pictures again.",
+          "**You cannot watch the picture change as you move the slider.** MAZANOKE shows each finished copy with its old and new sizes after the run. To try a different quality, change the setting and run the pictures again.",
           "**No AVIF or JPEG XL save option.** MAZANOKE saves JPG, PNG, WebP or ICO. A picture in AVIF or JPEG XL can go in, but there is no choice to save it back in that format.",
           "**A logo drawing does not stay a drawing.** MAZANOKE turns an SVG file into a PNG picture, so it cannot be enlarged forever without losing sharpness. Keep the original SVG for logos.",
         ],
         questions: [
+          {
+            q: "How much smaller do pictures get in MAZANOKE?",
+            a: "It depends on the picture. With the standard settings, our five photos came out 8% to 62% smaller. Four small symbols, saved as PNGs with at most 256 colors, came out 9% to 20% bigger. Check the saving in the list before you download.",
+            sources: [
+              [
+                "The MAZANOKE version we tried",
+                "https://github.com/civilblur/mazanoke/blob/v1.1.7/README.md",
+              ],
+            ],
+          },
           {
             q: "Do my pictures leave my device in MAZANOKE?",
             a: "No. MAZANOKE’s makers say the processing happens on your device and the pictures never leave it. There is no account in the app.",

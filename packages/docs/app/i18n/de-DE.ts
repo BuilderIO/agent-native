@@ -383,6 +383,17 @@ const deDE = {
         alt: "Ein Bestellbildschirm für Kaffee neben einer längeren, akzentuierten Fassung, deren Titel und Schaltflächentext nicht mehr passen.",
         link: "Wie Designteams Layouts für mehrere Sprachen prüfen",
       },
+      "zed-test-screenshot": {
+        requires:
+          "Nur für Macs mit Apple-Chip. Benötigt Apples Command Line Tools, Rust, CMake, Node.js 22.18 oder neuer und 16 GB freien Speicher. Die erste Installation kann 20 Minuten dauern. Anmeldungen und KI-Schlüssel werden unverschlüsselt gespeichert. Aus dem Quellcode von Zed gebaut. Nicht mit Zed verbunden.",
+        task: "Sehen, was ein Screenshot-Test gefunden hat",
+        workflow:
+          "Klick in einem Projekt mit Playwright und gespeicherten Referenz-Screenshots auf das Dreieck neben einem Test. Hat sich die Seite geändert, erscheint das Bild unter der fehlgeschlagenen Zeile. Zieh darüber, um zu vergleichen, oder zeig nur die geänderten Pixel. Korrigiere die Seite und starte den Test erneut, dann verschwindet das Bild.",
+        beforeAlt:
+          "Eine Testdatei in Zed mit dem Bild eines Lampen-Shops unter der fehlgeschlagenen Zeile. Auf der erwarteten Seite ist die Schaltfläche „Buy now“ zu sehen, auf der tatsächlichen fehlt sie.",
+        alt: "Derselbe Test nur mit den geänderten Pixeln. Die Form der fehlenden Schaltfläche „Buy now“ ist rot hervorgehoben.",
+        clipNote: "Das Video ist beschleunigt.",
+      },
       "ghostty-tag-agent": {
         requires:
           "Nur für Macs mit Apple-Chip. Benötigt Xcode 26 mit der Metal-Toolchain, Zig 0.17.0, gettext, Node.js 22.18 oder neuer, 3 GB freien Speicher und ein angemeldetes Claude Code oder Codex.",
@@ -441,7 +452,7 @@ const deDE = {
         intro:
           "Der Chat bleibt neben deinem Code, und die Sitzungen deiner Agenten findest du in einem eigenen Fenster. Das Aussehen ist für dunkle Themes gemacht. Bei hellen Themes und Themes mit hohem Kontrast siehst du das Standardaussehen von VS Code.",
         requires:
-          "Nur für Mac. Benötigt Xcode Command Line Tools, Node.js 22.18 oder neuer, Git und 12 GB freien Speicher. Für den Chat brauchst du einen eigenen Agenten. Bei den meisten musst du dich anmelden. Bekanntes Problem: Ein laufender Chat im Fenster „Agents“ zeigt die Schaltflächen für Berechtigungen und Agentenmodus nur, wenn das Aussehen des Mods ausgeschaltet ist. Committe deine Arbeit, bevor du „Start Over“ verwendest oder eine frühere Nachricht bearbeitest: VS Code kann die Dateiänderungen des Agenten rückgängig machen und damit auch alles, was du danach in diesen Dateien geändert hast.",
+          "Nur für Mac. Benötigt Xcode Command Line Tools, Node.js 22.18 oder neuer, Git und 12 GB freien Speicher. Für den Chat brauchst du einen eigenen Agenten. Bei den meisten musst du dich anmelden. Committe deine Arbeit, bevor du „Start Over“ verwendest oder eine frühere Nachricht bearbeitest: VS Code kann die Dateiänderungen des Agenten rückgängig machen und damit auch alles, was du danach in diesen Dateien geändert hast. Zum Aktualisieren beendest du My Code, führst npx an-mod@latest remove vscode-agent-workbench --repo vscode aus und danach noch einmal den Installationsbefehl.",
         task: "Fragen zum Code stellen, den du gerade liest",
         workflow:
           "Öffne den Chat mit Command-I. Markiere Code und hänge ihn mit Command-L an. Mit Command-E wechselst du zwischen dem Editor und dem Fenster „Agents“. Das gezeigte Projekt ist erfunden.",
@@ -676,6 +687,7 @@ const deDE = {
       "cadcraft-group-circles": "Kreise gruppieren",
       "filmcraft-copy-chapters": "Kapitel kopieren",
       "filmcraft-zoom-clicks": "Klicks heranzoomen",
+      "zed-test-screenshot": "Screenshot unter dem Test",
       "ghostty-tag-agent": "Agenten ansprechen",
       "soundcraft-select-alternates": "Jede n-te Note auswählen",
       "soundcraft-strum-chords": "Akkorde anschlagen",
@@ -800,6 +812,8 @@ const deDE = {
         "Sieh dir die Zeitachsenmarken als YouTube-Kapitel an und kopiere die Zeitstempel.",
       "filmcraft-zoom-clicks":
         "Erstelle aus aufgezeichneten Klicks bearbeitbare Zoom-Keyframes für einen Videoclip.",
+      "zed-test-screenshot":
+        "Sieh den fehlgeschlagenen Screenshot direkt unter dem Playwright-Test und vergleiche ihn durch Ziehen.",
       "ghostty-tag-agent":
         "Frag @claude oder @codex nach einem Fehler im Terminal und lass den vorgeschlagenen Befehl bei Bedarf ändern.",
       "soundcraft-select-alternates":

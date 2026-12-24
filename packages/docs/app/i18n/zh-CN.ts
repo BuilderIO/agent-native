@@ -337,6 +337,17 @@ const zhCN = {
         alt: "咖啡点单界面旁是更长的重音版本，标题和按钮文字已放不下。",
         link: "谈论如何跨语言检查版式的设计团队",
       },
+      "zed-test-screenshot": {
+        requires:
+          "仅适用于搭载 Apple 芯片的 Mac。需要 Apple 的 Command Line Tools、Rust、CMake、Node.js 22.18 或更高版本，以及 16 GB 可用空间。首次安装可能需要 20 分钟。登录信息和 AI 密钥以未加密形式保存。基于 Zed 源代码构建，与 Zed 无关联。",
+        task: "查看截图测试发现了什么",
+        workflow:
+          "在装有 Playwright 并保存了参考截图的项目中，点击测试旁的三角形。如果页面有变化，图片会出现在失败的那一行下方。拖动即可对比，也可以只显示有变化的像素。修好页面后重新运行测试，图片就会消失。",
+        beforeAlt:
+          "Zed 中的测试文件，失败的那一行下方显示一家灯具店的图片。预期一侧有 Buy now 按钮，实际一侧没有。",
+        alt: "同一个测试，只显示有变化的像素。缺失的 Buy now 按钮以红色轮廓突出显示。",
+        clipNote: "视频已加速播放。",
+      },
       "ghostty-tag-agent": {
         requires:
           "仅适用于搭载 Apple 芯片的 Mac。需要 Xcode 26（含 Metal 工具链）、Zig 0.17.0、gettext、Node.js 22.18 或更高版本、3 GB 可用空间，以及已登录的 Claude Code 或 Codex。",
@@ -392,7 +403,7 @@ const zhCN = {
         intro:
           "在代码旁聊天，并在独立窗口中查看智能体会话。这套外观专为深色主题设计。使用浅色或高对比度主题时，会显示 VS Code 的标准外观。",
         requires:
-          "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git 和 12 GB 可用空间。聊天需要使用你自己的智能体，其中大多数需要登录。已知问题：在 Agents 窗口中，只有关闭此模组的外观后，正在进行的聊天才会显示权限和智能体模式按钮。使用 Start Over 或编辑之前的消息前，请先用 Git 提交你的工作：VS Code 可能会撤销智能体对文件的更改，你之后在这些文件中所做的更改也会一并丢失。",
+          "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git 和 12 GB 可用空间。聊天需要使用你自己的智能体，其中大多数需要登录。使用 Start Over 或编辑之前的消息前，请先用 Git 提交你的工作：VS Code 可能会撤销智能体对文件的更改，你之后在这些文件中所做的更改也会一并丢失。要更新，请退出 My Code，运行 npx an-mod@latest remove vscode-agent-workbench --repo vscode，然后再次运行安装命令。",
         task: "就正在阅读的代码提问",
         workflow:
           "按 Command-I 打开聊天。选中代码后按 Command-L，即可将其附加到聊天中。按 Command-E 可在编辑器和 Agents 窗口之间切换。画面中的项目是虚构的。",
@@ -618,6 +629,7 @@ const zhCN = {
       "cadcraft-group-circles": "分组圆形",
       "filmcraft-copy-chapters": "复制章节",
       "filmcraft-zoom-clicks": "点击缩放",
+      "zed-test-screenshot": "测试下方的截图",
       "ghostty-tag-agent": "提及智能体",
       "soundcraft-select-alternates": "隔一个音符选择一次",
       "soundcraft-strum-chords": "和弦扫弦",
@@ -726,6 +738,8 @@ const zhCN = {
         "将时间线标记预览为 YouTube 章节并复制时间戳。",
       "filmcraft-zoom-clicks":
         "将录制的点击转换为视频片段上可编辑的缩放关键帧。",
+      "zed-test-screenshot":
+        "在 Playwright 测试下方直接查看未通过的截图，拖动即可对比。",
       "ghostty-tag-agent":
         "向 @claude 或 @codex 询问终端报错，还可以继续要求修改建议的命令。",
       "soundcraft-select-alternates":

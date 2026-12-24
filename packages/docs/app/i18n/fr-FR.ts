@@ -385,6 +385,17 @@ const frFR = {
         alt: "Un écran de commande de café à côté d'une version plus longue avec accents dont le titre et le texte du bouton ne tiennent plus.",
         link: "Comment les équipes design vérifient les mises en page dans plusieurs langues",
       },
+      "zed-test-screenshot": {
+        requires:
+          "Uniquement pour les Mac avec puce Apple. Nécessite les Command Line Tools d’Apple, Rust, CMake, Node.js 22.18 ou version ultérieure et 16 Go d’espace libre. La première installation peut prendre 20 minutes. Les connexions et les clés d’IA sont enregistrées sans chiffrement. Compilé à partir du code source de Zed. Sans lien avec Zed.",
+        task: "Voir ce qu’un test de capture a détecté",
+        workflow:
+          "Dans un projet avec Playwright et des captures de référence enregistrées, cliquez sur le triangle à côté d’un test. Si la page a changé, l’image apparaît sous la ligne en échec. Faites glisser le séparateur pour comparer ou affichez seulement les pixels modifiés. Corrigez la page et relancez le test pour que l’image disparaisse.",
+        beforeAlt:
+          "Un fichier de test dans Zed avec l’image d’une boutique de lampes sous la ligne en échec. Le bouton Buy now est visible du côté attendu et manque du côté obtenu.",
+        alt: "Le même test avec seulement les pixels modifiés. La forme du bouton Buy now manquant ressort en rouge.",
+        clipNote: "La vidéo est accélérée.",
+      },
       "ghostty-tag-agent": {
         requires:
           "Uniquement pour les Mac avec puce Apple. Nécessite Xcode 26 avec la chaîne d’outils Metal, Zig 0.17.0, gettext, Node.js 22.18 ou version ultérieure, 3 Go d’espace libre, et Claude Code ou Codex avec une session ouverte.",
@@ -443,7 +454,7 @@ const frFR = {
         intro:
           "Gardez le chat à côté du code et parcourez les sessions de vos agents dans leur propre fenêtre. Cette apparence est conçue pour les thèmes sombres. Avec un thème clair ou à contraste élevé, vous retrouvez l’apparence standard de VS Code.",
         requires:
-          "Mac uniquement. Nécessite les Xcode Command Line Tools, Node.js 22.18 ou version ultérieure, Git et 12 Go d’espace libre. Pour le chat, il vous faut votre propre agent, et la plupart demandent de se connecter. Problème connu : dans la fenêtre Agents, un chat en cours n’affiche les boutons d’autorisations et de mode de l’agent que lorsque l’apparence du mod est désactivée. Avant d’utiliser Start Over ou de modifier un message précédent, faites un commit de votre travail : VS Code peut annuler les modifications apportées aux fichiers par l’agent, ainsi que tout ce que vous avez changé ensuite dans ces fichiers.",
+          "Mac uniquement. Nécessite les Xcode Command Line Tools, Node.js 22.18 ou version ultérieure, Git et 12 Go d’espace libre. Pour le chat, il vous faut votre propre agent, et la plupart demandent de se connecter. Avant d’utiliser Start Over ou de modifier un message précédent, faites un commit de votre travail : VS Code peut annuler les modifications apportées aux fichiers par l’agent, ainsi que tout ce que vous avez changé ensuite dans ces fichiers. Pour mettre à jour, quittez My Code, exécutez npx an-mod@latest remove vscode-agent-workbench --repo vscode, puis relancez la commande d’installation.",
         task: "Poser une question sur le code que vous lisez",
         workflow:
           "Appuyez sur Commande-I pour ouvrir le chat. Sélectionnez du code et appuyez sur Commande-L pour le joindre. Appuyez sur Commande-E pour passer de l’éditeur à la fenêtre Agents et inversement. Le projet affiché est fictif.",
@@ -678,6 +689,7 @@ const frFR = {
       "cadcraft-group-circles": "Grouper les cercles",
       "filmcraft-copy-chapters": "Copier les chapitres",
       "filmcraft-zoom-clicks": "Zoom sur les clics",
+      "zed-test-screenshot": "Capture sous le test",
       "ghostty-tag-agent": "Interpeller son agent",
       "soundcraft-select-alternates": "Sélectionner une note sur deux",
       "soundcraft-strum-chords": "Gratter les accords",
@@ -802,6 +814,8 @@ const frFR = {
         "Affichez les marqueurs de la timeline sous forme de chapitres YouTube et copiez les horodatages.",
       "filmcraft-zoom-clicks":
         "Transformez les clics enregistrés en images clés de zoom modifiables sur un clip vidéo.",
+      "zed-test-screenshot":
+        "Voyez la capture en échec sous le test Playwright concerné et faites glisser pour comparer.",
       "ghostty-tag-agent":
         "Interrogez @claude ou @codex sur une erreur du terminal, puis demandez une autre commande si besoin.",
       "soundcraft-select-alternates":

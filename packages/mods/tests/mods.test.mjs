@@ -18,7 +18,7 @@ import {
 } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { basename, join, resolve } from "node:path";
 import { test } from "node:test";
 import { pathToFileURL } from "node:url";
 
@@ -2808,6 +2808,148 @@ printf '%s\\n' "$@" > "$TEST_ROOT/args"
   assert.match(call(args, 2).error, /different Ghostty app/);
 });
 
+test("My Editor keeps its own identity, settings and sign-in store", (t) => {
+  if (process.platform !== "darwin" || process.arch !== "arm64")
+    return t.skip("Apple silicon bundle fixture");
+  const { home, env, call, repo } = setup(t);
+  const stock = {
+    "crates/zed_credentials_provider/src/zed_credentials_provider.rs":
+      "if use_development_provider {",
+    "crates/paths/src/paths.rs": 'pub const APP_NAME: &str = "Zed";',
+    "crates/release_channel/src/lib.rs":
+      'ReleaseChannel::Dev => "Zed Dev",\nReleaseChannel::Dev => "dev.zed.Zed-Dev",',
+    "crates/zed/Cargo.toml":
+      'name = "zed"\ndefault-run = "zed"\n[[bin]]\nname = "zed"\n',
+    "crates/zed/src/main.rs":
+      "if let Some(directory) = args.user_data_dir.as_deref() {",
+    "crates/zed/src/zed.rs":
+      'Some("About Zed".into()) img(self.app_icon.clone()).size_16()',
+    "assets/images/zed_logo.svg": "<svg/>",
+    "crates/zed/src/zed/app_menus.rs":
+      'name: "Zed".into(), "About Zed" "Hide Zed" "Quit Zed"',
+    "crates/onboarding/src/onboarding.rs": '"Welcome to Zed"',
+    "crates/workspace/src/welcome.rs": '"Welcome back to Zed" "Welcome to Zed"',
+    "rust-toolchain.toml": '[toolchain]\nchannel = "1.100.0"\n',
+  };
+  for (const [file, text] of Object.entries(stock)) {
+    mkdirSync(resolve(repo, file, ".."), { recursive: true });
+    writeFileSync(join(repo, file), text);
+  }
+  git(repo, "add", ".");
+  execFileSync("git", ["commit", "-qm", "Zed"], { cwd: repo, env });
+  git(home, "clone", "-q", "--bare", repo, "zed.git");
+  env.GIT_CONFIG_VALUE_0 = "https://github.com/zed-industries/";
+  const app = call([
+    "install",
+    "zed-industries/zed@" + git(repo, "rev-parse", "HEAD"),
+  ]);
+  const args = ["open", "zed", "--foreground"];
+  const profile = join(app.root, ".git/agent-native/zed");
+  Object.assign(env, {
+    PATH: home + ":" + env.PATH,
+    TEST_ROOT: home,
+    ZED_RELEASE_CHANNEL: "stable",
+    ZED_DEVELOPMENT_USE_KEYCHAIN: "1",
+  });
+  const tool = (name, script) =>
+    writeFileSync(join(home, name), "#!/bin/sh\n" + script + "\n", {
+      mode: 0o755,
+    });
+  // A new Mac gets the whole list before anything is built.
+  const missing = () =>
+    [...call(args, 2).error.matchAll(/^- ([\w']+)/gm)].map((m) => m[1]);
+  for (const name of ["cargo", "xcrun", "cmake"]) tool(name, "exit 1");
+  assert.deepEqual(missing(), ["Rust", "Apple's", "CMake"]);
+  for (const name of ["xcrun", "cmake"]) tool(name, "exit 0");
+  tool("cargo", "echo 'cargo 1.99.1'");
+  assert.deepEqual(missing(), ["Rust"]);
+  // rustup without the version that Zed asks for downloads it in the build.
+  tool(
+    "cargo",
+    `if [ "$1" = --version ]; then
+  echo "error: toolchain '1.100.0' is not installed" >&2
+  exit 1
+fi
+[ "$HOME" != "$TEST_ROOT" ] || exit 2
+mkdir -p "$CARGO_TARGET_DIR/debug"
+[ ! -e "$TEST_ROOT/broken" ] || exit 1
+[ ! -e "$TEST_ROOT/stopped" ] || kill -INT $$
+echo "$*" >> "$TEST_ROOT/builds"
+out="$CARGO_TARGET_DIR/aarch64-apple-darwin/debug"
+mkdir -p "$out"
+cat > "$out/my-editor" <<'SCRIPT'
+#!/bin/sh
+{ printf '%s\\n' "$HOME" "$@"; env | grep '^ZED_'; } > "$TEST_ROOT/args"
+SCRIPT
+chmod +x "$out/my-editor"`,
+  );
+  writeFileSync(join(home, "broken"), "");
+  assert.match(call(args, 1).error, /Building My Editor.*failed/);
+  rmSync(join(home, "broken"));
+  // Control-C leaves no gigabytes behind.
+  assert.equal(existsSync(join(profile, "target")), true);
+  writeFileSync(join(home, "stopped"), "");
+  assert.match(call(args, 130).error, /Building My Editor.*stopped/);
+  assert.equal(existsSync(join(profile, "target")), false);
+  rmSync(join(home, "stopped"));
+  // Usage data is off at first, and the person's later choice stays.
+  const settings = join(profile, "data/config/settings.json");
+  assert.deepEqual(JSON.parse(readFileSync(settings, "utf8")), {
+    telemetry: { diagnostics: false, metrics: false },
+  });
+  writeFileSync(settings, "{}");
+  // A personal Cargo target puts the finished program in another folder.
+  mkdirSync(join(home, ".cargo"));
+  writeFileSync(
+    join(home, ".cargo/config.toml"),
+    '[build]\ntarget = "wasm32-wasip2"\n',
+  );
+  const { cwd } = call(args);
+  assert.deepEqual(
+    readFileSync(join(home, "args"), "utf8").trim().split("\n"),
+    [home, "--user-data-dir", join(profile, "data"), "ZED_RELEASE_CHANNEL=dev"],
+  );
+  assert.equal(statSync(join(profile, "data")).mode & 0o777, 0o700);
+  assert.equal(readFileSync(settings, "utf8"), "{}");
+  assert.equal(existsSync(join(profile, "target")), false);
+  // Only the launch checkout is renamed.
+  for (const [file, text] of Object.entries(stock))
+    assert.equal(readFileSync(join(app.root, file), "utf8"), text);
+  const source = (file) => readFileSync(join(cwd, "crates", file), "utf8");
+  assert.match(
+    source("zed_credentials_provider/src/zed_credentials_provider.rs"),
+    /use_development_provider \|\| paths::APP_NAME == "My-Editor"/,
+  );
+  assert.match(
+    source("release_channel/src/lib.rs"),
+    /com\.agentnative\.myeditor/,
+  );
+  // Opening it again never builds.
+  assert.equal(call(args).cwd, cwd);
+  assert.equal(
+    readFileSync(join(home, "builds"), "utf8").trim().split("\n").length,
+    1,
+  );
+  const info = join(
+    profile,
+    "built",
+    basename(cwd),
+    "My Editor.app/Contents/Info.plist",
+  );
+  const plist = readFileSync(info, "utf8");
+  writeFileSync(info, plist.replace("com.agentnative.myeditor", "dev.zed.Zed"));
+  assert.match(call(args, 2).error, /different My Editor app/);
+  writeFileSync(info, plist);
+  writeFileSync(
+    join(cwd, "crates/paths/src/paths.rs"),
+    stock["crates/paths/src/paths.rs"],
+  );
+  assert.match(call(args, 2).error, /Unexpected My Editor identity/);
+  renameSync(join(profile, "data"), join(profile, "saved"));
+  symlinkSync(home, join(profile, "data"));
+  assert.match(call(args, 2).error, /redirected My Editor profile/);
+});
+
 test("native catalog targets stay separate from host-only mods", (t) => {
   const { call, home } = setup(t);
   const data = catalogData(
@@ -2820,6 +2962,7 @@ test("native catalog targets stay separate from host-only mods", (t) => {
       "83fb95624b0439ee660c2679b43b38c8b63769cd",
     ],
     ["vscode", "microsoft/vscode", "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d"],
+    ["zed", "zed-industries/zed", "3b41dc26161f439597e42a189131869c46775d8c"],
   ]) {
     const app = data.apps.find((a) => a.id === id);
     assert.equal(app.repo, repo);
@@ -2872,7 +3015,7 @@ test("one-command source plans require each listing's own pinned app revision", 
   const data = JSON.parse(
     readFileSync("../docs/public/mods/index.json", "utf8"),
   );
-  for (const id of ["vscode", "ghostty"]) {
+  for (const id of ["vscode", "ghostty", "zed"]) {
     const app = data.apps.find((a) => a.id === id);
     assert.ok(app.base);
     const text = JSON.stringify({
@@ -2929,7 +3072,7 @@ test("one-command source plans require each listing's own pinned app revision", 
   }
 });
 
-void test("bundled Excalidraw, Ghostty, VS Code and FigCraft mods plan offline against their pinned sources", (t) => {
+void test("bundled Excalidraw, Ghostty, VS Code, Zed and FigCraft mods plan offline against their pinned sources", (t) => {
   const { home, call } = setup(t);
   const data = catalogData(
     JSON.parse(readFileSync("../docs/public/mods/index.json", "utf8")),
@@ -2942,6 +3085,7 @@ void test("bundled Excalidraw, Ghostty, VS Code and FigCraft mods plan offline a
     ["vscode", "vscode-agent-workbench", "microsoft/vscode"],
     ["vscode", "vscode-canvas", "microsoft/vscode"],
     ["vscode", "vscode-live-component", "microsoft/vscode"],
+    ["zed", "zed-test-screenshot", "zed-industries/zed"],
     ["figcraft", "figcraft-compare-gaps", "storytold/figcraft"],
     ["figcraft", "figcraft-explode-layers", "storytold/figcraft"],
   ]) {

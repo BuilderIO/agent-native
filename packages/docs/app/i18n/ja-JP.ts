@@ -372,6 +372,17 @@ const jaJP = {
         alt: "コーヒーの注文画面と、タイトルとボタンの文字が収まらなくなった長いアクセント付きバージョン。",
         link: "言語ごとにレイアウトを確認する方法を語るデザインチーム",
       },
+      "zed-test-screenshot": {
+        requires:
+          "Appleシリコン搭載Mac専用です。AppleのCommand Line Tools、Rust、CMake、Node.js 22.18以降と、16 GBの空き容量が必要です。初回のインストールには20分ほどかかることがあります。サインイン情報とAIキーは暗号化されずに保存されます。Zedのソースコードからビルドしたもので、Zedとは提携していません。",
+        task: "スクリーンショットテストが見つけた変化を見る",
+        workflow:
+          "Playwright と保存済みの基準スクリーンショットがあるプロジェクトで、テストの横の三角をクリックします。ページが変わっていると、失敗した行の下に画像が表示されます。ドラッグして比較するか、変わったピクセルだけを表示します。ページを直してテストをもう一度実行すると、画像は消えます。",
+        beforeAlt:
+          "Zed のテストファイルで、失敗した行の下に照明ショップの画像が表示されています。期待される側には Buy now ボタンがあり、実際の側にはありません。",
+        alt: "同じテストで、変わったピクセルだけを表示しています。消えた Buy now ボタンの形が赤く目立ちます。",
+        clipNote: "動画は早送りしています。",
+      },
       "ghostty-tag-agent": {
         requires:
           "Appleシリコン搭載Mac専用です。Xcode 26（Metalツールチェーンを含む）、Zig 0.17.0、gettext、Node.js 22.18以降、3 GBの空き容量と、サインイン済みのClaude CodeまたはCodexが必要です。",
@@ -430,7 +441,7 @@ const jaJP = {
         intro:
           "コードの横でチャットし、エージェントのセッションは専用のウィンドウで確認できます。この表示はダークテーマ向けです。ライトテーマとハイコントラストテーマでは、VS Codeの標準の表示になります。",
         requires:
-          "Mac専用です。Xcode Command Line Tools、Node.js 22.18以降、Git、12 GBの空き容量が必要です。チャットにはご自分のエージェントが必要です。ほとんどのエージェントではサインインが必要です。既知の問題：Agentsウィンドウで進行中のチャットに権限とエージェントモードのボタンが表示されるのは、このModの表示をオフにしているときだけです。Start Overを使う前や以前のメッセージを編集する前に、作業内容をコミットしてください。VS Codeがエージェントによるファイルの変更を取り消し、その後にご自分で同じファイルに加えた変更も失われることがあります。",
+          "Mac専用です。Xcode Command Line Tools、Node.js 22.18以降、Git、12 GBの空き容量が必要です。チャットにはご自分のエージェントが必要です。ほとんどのエージェントではサインインが必要です。Start Overを使う前や以前のメッセージを編集する前に、作業内容をコミットしてください。VS Codeがエージェントによるファイルの変更を取り消し、その後にご自分で同じファイルに加えた変更も失われることがあります。更新するには、My Codeを終了して npx an-mod@latest remove vscode-agent-workbench --repo vscode を実行し、その後もう一度インストールコマンドを実行してください。",
         task: "読んでいるコードについて質問する",
         workflow:
           "Command＋I を押してチャットを開きます。コードを選択して Command＋L を押すと、チャットに添付できます。Command＋E でエディターとAgentsウィンドウを切り替えます。表示されているのは架空のプロジェクトです。",
@@ -665,6 +676,7 @@ const jaJP = {
       "cadcraft-group-circles": "円をグループ化",
       "filmcraft-copy-chapters": "チャプターをコピー",
       "filmcraft-zoom-clicks": "クリックを拡大",
+      "zed-test-screenshot": "テストの下にスクリーンショット",
       "ghostty-tag-agent": "エージェントを呼び出す",
       "soundcraft-select-alternates": "1つおきに選択",
       "soundcraft-strum-chords": "コードをストラム",
@@ -787,6 +799,8 @@ const jaJP = {
         "タイムラインのマーカーを YouTube のチャプターとしてプレビューし、タイムスタンプをコピーします。",
       "filmcraft-zoom-clicks":
         "記録したクリックを動画クリップ上の編集可能なズームキーフレームに変換します。",
+      "zed-test-screenshot":
+        "失敗したスクリーンショットを Playwright テストのすぐ下に表示し、ドラッグして比較できます。",
       "ghostty-tag-agent":
         "ターミナルのエラーを @claude や @codex に質問し、提案されたコマンドの変更も頼めます。",
       "soundcraft-select-alternates":

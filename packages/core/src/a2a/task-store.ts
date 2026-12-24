@@ -158,6 +158,7 @@ export interface A2AApprovalRecord {
   status: A2AApprovalStatus;
   result: string | null;
   expiresAt: number;
+  createdAt: number;
 }
 
 async function withDbTransaction<T>(
@@ -189,6 +190,7 @@ function approvalFromRow(row: any): A2AApprovalRecord {
     status: a2aApprovalMachine.parseState(row.status),
     result: row.result ? String(row.result) : null,
     expiresAt: Number(row.expires_at),
+    createdAt: Number(row.created_at),
   };
 }
 
@@ -226,6 +228,7 @@ export async function createA2AApproval(input: {
     status: a2aApprovalMachine.initial,
     result: null,
     expiresAt,
+    createdAt: now,
   };
 }
 

@@ -3,6 +3,12 @@
 All notable user-facing changes to Agent-Native Slides are documented here. Open it any
 time from the command menu (Cmd+K → "What's new").
 
+## 2026-12-24
+
+### Fixed
+
+- Shared presentations and HTML exports now format slides the same way as the editor.
+
 ## 2026-12-22
 
 ### Fixed
@@ -1460,12 +1466,5 @@ time from the command menu (Cmd+K → "What's new").
 - Duplicated slides now stay in the deck after the editor saves the change.
 - PDF and PowerPoint imports now work reliably in hosted decks
 - The agent chat sidebar stays closed until you open it or start a chat handoff.
-
-## 2026-07-16
-
-### Added
-
-- The Agent workspace now includes a Library for reusing verified creative context and choosing when it applies to presentations.
-- Google Slides references can now be cloned as editable slides with their original layout, text, shapes, tables, and images intact.
 
 For the full list of updates, see the [changelog folder](./changelog/).

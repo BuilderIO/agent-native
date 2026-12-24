@@ -31,11 +31,17 @@ export function outsideApp(name: string) {
     .find((app) => app.name === name);
 }
 
+/** App ids by guide, for the pages whose scores change the guide’s own order. */
+export type PageOrders = Partial<Record<string, readonly string[]>>;
+
+/** Every list of a page’s apps goes through here. The scores set the order. */
 export function inPageOrder<T extends { id: string }>(
   slug: string,
   apps: readonly T[],
+  orders: PageOrders,
 ) {
-  const order = Object.keys(alternativesGuide(slug)?.apps ?? {});
+  const order =
+    orders[slug] ?? Object.keys(alternativesGuide(slug)?.apps ?? {});
   const place = ({ id }: T) => {
     const index = order.indexOf(id);
     return index < 0 ? order.length : index;

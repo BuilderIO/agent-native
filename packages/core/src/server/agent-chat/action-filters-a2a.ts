@@ -14,6 +14,7 @@ import type {
   AgentSkill,
 } from "../../a2a/types.js";
 import {
+  actionCallIntent,
   isActionExposedToExternalAgents,
   isMcpToolServed,
 } from "../../action.js";
@@ -41,6 +42,7 @@ import {
   isAutoReadExcludedActionName,
 } from "../../mcp/build-server.js";
 export { hasRawQueryInput } from "../../mcp/action-eligibility.js";
+import { approvalNoticeFor } from "../../mcp/execute-action-call.js";
 import type { ExternalAgentPolicy } from "../../mcp/external-agent-policy.js";
 import type { ReasoningEffort } from "../../shared/reasoning-effort.js";
 import { withConfiguredAppBasePath } from "../app-base-path.js";
@@ -674,6 +676,32 @@ export function a2aActionResult(
       ? {}
       : { completedSideEffect: result.completedSideEffect }),
   };
+}
+
+/** The action's `approvalNotice` for the tool call an A2A task paused on. */
+export async function a2aApprovalNotice(
+  approval: A2AApprovalExecution & { createdAt: number },
+  options: {
+    actions: Record<string, ActionEntry | undefined>;
+    appId?: string | undefined;
+    signal: AbortSignal;
+  },
+): Promise<string | undefined> {
+  const entry = options.actions[approval.tool];
+  if (!entry?.approvalNotice) return undefined;
+  const intent = await actionCallIntent(entry, approval.input);
+  if (!intent.valid) throw intent.error;
+  return approvalNoticeFor(entry, intent, {
+    caller: "tool",
+    userEmail: approval.ownerEmail,
+    orgId: approval.orgId ?? null,
+    ...(options.appId ? { appId: options.appId } : {}),
+    actionName: approval.tool,
+    networkProtocol: "a2a",
+    networkId: approval.taskId,
+    signal: options.signal,
+    askedAt: approval.createdAt,
+  });
 }
 
 /**

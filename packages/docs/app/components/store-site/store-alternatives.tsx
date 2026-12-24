@@ -12,6 +12,7 @@ import { benchmarkIndex } from "./benchmark-pages";
 import {
   alternativesGuide,
   inPageOrder,
+  type PageOrders,
   originalGuide,
   reviewFor,
   withoutPictures,
@@ -23,7 +24,7 @@ import {
   alternatives,
   alternativesPath,
   guideAppNames,
-  guideApps,
+  orderedApps,
   type Comparison,
 } from "./store-alternatives-data";
 import { appClip, openingWindow } from "./store-app-clips";
@@ -193,7 +194,14 @@ function GuideIcon({ guide }: { guide: Comparison }) {
 
 const resourceRow =
   "flex min-w-0 items-center gap-3 rounded-xl p-2.5 text-[var(--b-text-primary)] no-underline hover:bg-[var(--b-bg-raised)] hover:no-underline";
-export function GuideLinks({ list }: { list: Comparison[] }) {
+export function GuideLinks({
+  list,
+  orders = {},
+}: {
+  list: Comparison[];
+  /** Left out where the scores aren’t loaded, so names keep the guide’s own order. */
+  orders?: PageOrders;
+}) {
   const titleFor = useGuideTitle();
   const path = useStorePath();
   const { locale } = useLocale();
@@ -207,7 +215,7 @@ export function GuideLinks({ list }: { list: Comparison[] }) {
               {titleFor(guide)}
             </span>
             <span className="block text-sm text-[var(--b-text-secondary)]">
-              {guideAppNames(guide, locale)}
+              {guideAppNames(guide, locale, orders)}
             </span>
           </span>
           <IconArrowRight
@@ -223,9 +231,11 @@ export function GuideLinks({ list }: { list: Comparison[] }) {
 
 function GuideCards({
   list,
+  orders,
   eager = false,
 }: {
   list: Comparison[];
+  orders: PageOrders;
   eager?: boolean;
 }) {
   const path = useStorePath();
@@ -249,7 +259,7 @@ function GuideCards({
             dimensions={item.shot}
             srcSet={clip && smallerCopies(clip.poster, clip.width)}
             eager={eager}
-            summary={guideAppNames(item, locale)}
+            summary={guideAppNames(item, locale, orders)}
             to={path(item.path)}
           />
         );
@@ -278,7 +288,7 @@ function Hub({ page }: { page: Page }) {
           </div>
         )}
       </div>
-      <GuideCards list={featured} eager />
+      <GuideCards list={featured} orders={page.orders} eager />
       {appGroups.map((group) => {
         const list = alternatives.filter(
           (guide) =>
@@ -299,8 +309,11 @@ function Hub({ page }: { page: Page }) {
         const pair = cards.length === 2 ? cards : [];
         return list.length ? (
           <Shelf key={group.id} title={t(`store.${group.id}`)}>
-            {pair.length > 0 && <GuideCards list={pair} />}
-            <GuideLinks list={list.filter((entry) => !pair.includes(entry))} />
+            {pair.length > 0 && <GuideCards list={pair} orders={page.orders} />}
+            <GuideLinks
+              list={list.filter((entry) => !pair.includes(entry))}
+              orders={page.orders}
+            />
           </Shelf>
         ) : null;
       })}
@@ -595,7 +608,6 @@ function heroImage(
   page: Page,
   slug: string,
   app: Comparison["apps"][number],
-  index: number,
 ):
   | { shot: NonNullable<Page["shot"]>; alt: string; caption?: string }
   | undefined {
@@ -610,10 +622,11 @@ function heroImage(
       return review.window && { shot: review.window, alt: review.window.alt };
   }
   const shots = appScreenshots(app);
-  const shot = index === 0 ? page.shot : shots.at(0);
+  const primary = app.id === page.primaryId;
+  const shot = primary ? page.shot : shots.at(0);
   if (!shot) return;
   if (page.locale !== "en-US" || page.decision)
-    return { shot, alt: index === 0 ? page.imageAlt : app.name };
+    return { shot, alt: primary ? page.imageAlt : app.name };
 
   if (app.id === "openslide" && slug === "pitch" && shots[2])
     return {
@@ -693,6 +706,10 @@ function heroImage(
   return { shot, alt: description ? app.name + ". " + description : app.name };
 }
 
+/** An app’s own link and description, wherever it stands on the page. */
+const storeItem = (page: Page, id: string) =>
+  page.items.find(({ path }) => path === "/apps/store/" + id + "/");
+
 /** The pictures beside a guide’s heading. A guide can have none. */
 function heroWindows({
   apps,
@@ -711,7 +728,11 @@ function heroWindows({
     words?.apps[app.id]?.keepsWindow ? undefined : appClip(app);
   if (words && (words.outside || guideData(slug))) {
     const tour = [
-      ...inPageOrder(slug, [...apps, ...(words.outside ?? [])]).map((app) => {
+      ...inPageOrder(
+        slug,
+        [...apps, ...(words.outside ?? [])],
+        page.orders,
+      ).map((app) => {
         const review = reviewFor(app.id);
         const opening = review && openingWindow(review);
         const slide =
@@ -749,8 +770,8 @@ function heroWindows({
   }
 
   const windows = apps
-    .flatMap((app, i) => {
-      const image = heroImage(page, slug, app, i);
+    .flatMap((app) => {
+      const image = heroImage(page, slug, app);
       if (!image) return [];
       // A caption describes its own picture, so that picture stays.
       const clip = image.caption ? undefined : loop(app);
@@ -803,7 +824,7 @@ export function guideScreens(
     { src: string; alt: string; caption: string }[]
   >();
   const { decision } = page;
-  const primary = apps.at(0);
+  const primary = apps.find(({ id }) => id === page.primaryId);
   const highlight = page.tasks.find(({ mod }) => mod.id === decision?.mod)?.mod;
   const roster =
     page.fieldwork?.grid?.apps ??
@@ -997,14 +1018,18 @@ function AppSections({
   const words = english ? alternativesGuide(guide.slug) : undefined;
   const { captures, displayName, highlight, reference, decision } = screens;
   const products = [
-    ...inPageOrder(guide.slug, [
-      ...apps.map((app) => ({ id: app.id, app, outside: undefined })),
-      ...(words?.outside ?? []).map((outside) => ({
-        id: outside.id,
-        app: undefined,
-        outside,
-      })),
-    ]).map(({ id, app, outside }) => ({
+    ...inPageOrder(
+      guide.slug,
+      [
+        ...apps.map((app) => ({ id: app.id, app, outside: undefined })),
+        ...(words?.outside ?? []).map((outside) => ({
+          id: outside.id,
+          app: undefined,
+          outside,
+        })),
+      ],
+      page.orders,
+    ).map(({ id, app, outside }) => ({
       id,
       name: app?.name ?? outside?.name ?? "",
       app,
@@ -1045,8 +1070,7 @@ function AppSections({
       )}
       {products.map(({ id, name, app, outside, text, slides }) => {
         const listed = app ?? outside;
-        const i = app ? apps.indexOf(app) : -1;
-        const item = app && page.items.at(i);
+        const item = app && storeItem(page, app.id);
         if (app && !item)
           throw new Error("Missing comparison item for " + app.id);
         const found = english ? reviewFor(id) : undefined;
@@ -1304,12 +1328,8 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const t = useT();
   const { decision } = page;
 
-  const listed = guideApps(guide, page.locale);
-  const primary =
-    listed.find((app) => app.id === page.primaryId) ?? listed.at(0);
-  const apps = primary
-    ? [primary, ...listed.filter((app) => app !== primary)]
-    : [];
+  const apps = orderedApps(guide, page.locale, page.orders);
+  const primary = apps.find(({ id }) => id === page.primaryId);
   const screens = guideScreens(guide, apps, page);
   const hero = heroWindows({
     slug: guide.slug,
@@ -1324,8 +1344,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const extra = additional.at(0);
   const hasPrimary = hasGuideTimings(page.fieldwork?.trial);
   const extras = hasPrimary ? additional : additional.slice(1);
-  const first = page.items.at(0);
-  if (primary && !first)
+  if (apps.length > 0 && !primary)
     throw new Error("Missing comparison items for " + guide.slug);
   const verdict =
     page.reading?.takeaway ??
@@ -1352,10 +1371,11 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       ? "#option-original"
       : undefined,
   );
-  const options = inPageOrder(guide.slug, [
-    ...apps,
-    ...((english && alternativesGuide(guide.slug)?.outside) || []),
-  ]).map((app) =>
+  const options = inPageOrder(
+    guide.slug,
+    [...apps, ...((english && alternativesGuide(guide.slug)?.outside) || [])],
+    page.orders,
+  ).map((app) =>
     appGrades(
       app,
       screens.displayName(app.name),
@@ -1588,7 +1608,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                   : "grid gap-x-8 sm:grid-cols-2"
               }
             >
-              {apps.map((app, i) => (
+              {apps.map((app) => (
                 <a
                   key={app.id}
                   href={"#option-" + app.id}
@@ -1600,7 +1620,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                       {app.name} ↓
                     </span>
                     <span className="mt-1 block leading-relaxed text-[var(--b-text-secondary)]">
-                      {page.items[i]?.description}
+                      {storeItem(page, app.id)?.description}
                     </span>
                   </span>
                 </a>
@@ -1828,9 +1848,12 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       )}
       {verdict && <Recommendation heading={article.verdict} text={verdict} />}
       {page.locale === "en-US" && <ComparisonQuestions slug={guide.slug} />}
-      {!decision && page.choice && primary && first && (
+      {!decision && page.choice && primary && (
         <>
-          <Link className={link + " self-start"} to={path(first.path)}>
+          <Link
+            className={link + " self-start"}
+            to={path("/apps/store/" + primary.id + "/")}
+          >
             <EvenIcon src={appIcon(primary)} size={32} />
             {t("store.modDetail.about", { app: primary.name })}
             <IconArrowRight size={15} aria-hidden />
@@ -1845,7 +1868,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             name: titleFor(entry),
             path: entry.path,
             icon: <GuideIcon guide={entry} />,
-            detail: guideAppNames(entry, page.locale),
+            detail: guideAppNames(entry, page.locale, page.orders),
           }))}
         />
       )}

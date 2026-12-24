@@ -761,11 +761,12 @@ it("gives every English comparison a table and sourced questions that start clos
             grades.some(({ cells }) => cells[i + 1]?.value != null),
           ] as const,
       ),
-      // oracle-change: User feedback shows with any app’s grade or plain count, the original included.
+      // oracle-change: User feedback shows with any app’s grade or 20 reports, the original included.
       [
         "User feedback",
         [originalValues(page.originalScores), ...grades].some(
-          ({ cells }) => cells[3]?.value != null || Boolean(cells[3]?.count),
+          ({ cells }) =>
+            cells[3]?.value != null || (cells[3]?.count ?? 0) >= 20,
         ),
       ],
       ["Development", true],
@@ -878,9 +879,9 @@ it.each(["tinypng", "lucidchart", "miro", "outlook"])(
       (match) => match[0],
     );
     // oracle-change: Mermaid opens the Miro guide. Mermaid and drawDB open the Lucidchart guide.
-    // oracle-change: Neither TinyPNG nor Squoosh has a cleared opening picture.
+    // oracle-change: MAZANOKE opens the TinyPNG guide. Neither TinyPNG nor Squoosh has a cleared opening picture.
     // oracle-change: Thunderbird adds a third screenshot to the Outlook guide.
-    const count = { tinypng: 0, lucidchart: 2, miro: 1, outlook: 3 }[slug];
+    const count = { tinypng: 1, lucidchart: 2, miro: 1, outlook: 3 }[slug];
     expect(screenshots).toHaveLength(count ?? 0);
     expect(Boolean(screenshots[0]?.includes("/mermaid-review/"))).toBe(
       slug === "miro" || slug === "lucidchart",

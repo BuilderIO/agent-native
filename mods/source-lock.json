@@ -115,9 +115,10 @@
   "univer/univer-unpivot-columns": "5fa324362da7b46221e82048444d36c5b638050ed8d4a06c202d6b4ff2a91ac2",
   "vectorcraft/vectorcraft-compare-gaps": "d93b26b309edf666e8e23c2ab9225ff6dc0f49126bae2a629b1930e4db09ca8d",
   "vectorcraft/vectorcraft-flag-fractional-edges": "9103790a402048c93afa84c86704cbbae40ca6ab06ebbddff78c8575d27cfc7a",
-  "vscode/vscode-agent-workbench": "b6c486f0d8cf1b74a463070db003d6ad2c0d6b715545b98f33c7c43d1bd15b4c",
+  "vscode/vscode-agent-workbench": "d0d063f6970fa2cd9867805d2eb5c166c9621c778a5f8c9f2b37fcc75ae4f51e",
   "vscode/vscode-canvas": "831cd876b7c19b095e408fe73c1de2f34c2cc9a02451cc824d8d2202e63702ef",
   "vscode/vscode-live-component": "dcc4b51b62c2d717cfc8b96cdf5503fde401ae2368ba6dc02390907ef4278fbc",
   "wordcraft/wordcraft-check-acronyms": "9c6a0df3d88dffef4e3e8ee7138015f948ef6bf879609354d8426e44f3d41cc0",
-  "wordcraft/wordcraft-find-repeats": "f4ace88ae77ca5704314e2d269ecc4b8e855a03f9d329b8517a2afe0d15e9387"
+  "wordcraft/wordcraft-find-repeats": "f4ace88ae77ca5704314e2d269ecc4b8e855a03f9d329b8517a2afe0d15e9387",
+  "zed/zed-test-screenshot": "45e97ccc33ba06c54386177fbb9a95a483520dbfaa0ab817b125c4f708512044"
 }

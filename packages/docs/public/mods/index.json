@@ -516,7 +516,9 @@
     {
       "id": "zed",
       "name": "Zed",
-      "repo": "zed-industries/zed"
+      "repo": "zed-industries/zed",
+      "base": "3b41dc26161f439597e42a189131869c46775d8c",
+      "recipe": []
     },
     {
       "id": "ghostty",
@@ -1172,11 +1174,11 @@
       "status": "source",
       "source": {
         "id": "vscode-agent-workbench",
-        "version": 1,
+        "version": 2,
         "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
-        "manifest": "9116f3e6ea0144ac85672d48604e6b701a7e1c71dd472a8d2eeaad95e3afcbef",
-        "patch": "68cbad176d0675f9b3d8430eca798a484c39e05f08d6469d61a0e1f7dbff9658",
-        "identity": "68cbad176d0675f9b3d8430eca798a484c39e05f08d6469d61a0e1f7dbff9658"
+        "manifest": "df70a36d04e259261f5a11ad5c09ce94da706978ead0548c6e58bb3003c9adad",
+        "patch": "17dc4bd028d09d59363d1a5c7f19778f610562ab5f58c3ab35769c6211ef39c9",
+        "identity": "17dc4bd028d09d59363d1a5c7f19778f610562ab5f58c3ab35769c6211ef39c9"
       }
     },
     {
@@ -1793,6 +1795,22 @@
         "manifest": "ce962360978bec40303c8bef8c546641aa4f1f3a5418d7dd4766edf430ca2a9d",
         "patch": "d07700f016566d98eaf5775f08d04f543ab3cbfeee57286c0e8dc864277d2ea1",
         "identity": "d07700f016566d98eaf5775f08d04f543ab3cbfeee57286c0e8dc864277d2ea1"
+      }
+    },
+    {
+      "id": "zed-test-screenshot",
+      "app": "zed",
+      "title": "Screenshot under the test",
+      "summary": "See the failed screenshot under the Playwright test that caught it, and drag to compare it.",
+      "url": "https://www.agent-native.com/apps/mods/zed-test-screenshot/",
+      "status": "source",
+      "source": {
+        "id": "zed-test-screenshot",
+        "version": 1,
+        "base": "3b41dc26161f439597e42a189131869c46775d8c",
+        "manifest": "b399073be5554fd970191a1c57584a4e8695532142aef42d94ade0cd188ae000",
+        "patch": "a25d9e011353cfaaf81c0b05df859ec86227fdecd2e4623a4209f77330f9e178",
+        "identity": "a25d9e011353cfaaf81c0b05df859ec86227fdecd2e4623a4209f77330f9e178"
       }
     },
     {

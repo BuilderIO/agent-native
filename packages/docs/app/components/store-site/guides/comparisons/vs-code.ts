@@ -1,3 +1,4 @@
+import { vsCodeTrial } from "../vs-code-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -397,56 +398,7 @@ export const vsCode: GuideData = {
       ],
     },
   ],
-  trial: {
-    summary:
-      "In our test with a file of 520,000 lines, Zed sorted the lines almost eight times as fast as VS Code and changed 10,000 matches at once in about two thirds of the time. VS Code replaced 260,000 matches faster.",
-    method:
-      "December 23, 2026 · We ran these tests on a rented Mac, not on one of our own: a Mac mini with M4, 16 GB, macOS 26.6.2. VS Code 1.151.1 and Zed 1.33.0, signed out, with no extensions. Three rounds, taking turns to go first. Each time runs from the first key press to the saved file.",
-    source: "/oss-benchmarks/methodology/",
-    runs: [
-      {
-        app: "VS Code",
-        tasks: [
-          {
-            task: "Replace 260,000 matches and save",
-            ms: [756.5, 737.4, 701.1],
-            rounds: [1, 2, 3],
-          },
-          {
-            task: "Sort 520,000 lines and save",
-            ms: [1864.7, 1887.6, 1844.3],
-            rounds: [1, 2, 3],
-          },
-          {
-            task: "Change 10,000 matches at once and save",
-            ms: [1534.2, 1521.6, 1514.8],
-            rounds: [1, 2, 3],
-          },
-        ],
-      },
-      {
-        app: "Zed",
-        tasks: [
-          {
-            task: "Replace 260,000 matches and save",
-            ms: [1159.5, 1163.3, 1162.1],
-            rounds: [1, 2, 3],
-          },
-          {
-            task: "Sort 520,000 lines and save",
-            ms: [257.3, 241.3, 233.6],
-            rounds: [1, 2, 3],
-          },
-          {
-            task: "Change 10,000 matches at once and save",
-            ms: [1055.3, 1021.9, 959.7],
-            rounds: [1, 2, 3],
-          },
-        ],
-      },
-    ],
-    images: [],
-  },
+  trial: vsCodeTrial,
   questions: [
     [
       "Isn’t VS Code already open source?",
@@ -480,7 +432,7 @@ export const vsCode: GuideData = {
     ],
   ],
   takeaway:
-    "If VS Code has started to feel slow or crowded, **look at Zed first**. Its users praise its speed and its Vim mode, and it still has the big features. If you like VS Code and want one you can open up and change, **go with VS Code (OSS)**.\n\nLeave VS Code installed for the first few weeks. Some people who’ve tried Zed still **go back to VS Code for its extensions**.\n\nStay put if you rely on Pylance or Microsoft’s remote tools. If you rely on Jupyter notebooks, keep VS Code installed.",
+    "If VS Code has started to feel slow or crowded, **look at Zed first**. Its users praise its speed and its Vim mode, and it still has the big features. If you like VS Code and want one you can open up and change, **go with VS Code (OSS)**. In our tests with very large files, it took about 1.8 to 4.3 times as long as VS Code.\n\nLeave VS Code installed for the first few weeks. Some people who’ve tried Zed still **go back to VS Code for its extensions**.\n\nStay put if you rely on Pylance or Microsoft’s remote tools. If you rely on Jupyter notebooks, keep VS Code installed.",
   method:
     "For VS Code (OSS), we compared the Agent-Native version, which runs code-server 4.150.0. We withdrew the Features and Overall grades for VS Code (OSS) because we couldn’t verify enough features in the version Get installs. Features marked unknown may still work.\n\nFeatures come from each project’s documentation, source code and extension pages. All three are checked against the same 28 features, including ones people ask for in their comments. An editor gets a full point for each one it has and half a point for partial support.\n\nWe took the pictures of VS Code and Zed. The VS Code (OSS) picture comes from the listing of the Vertical Tabs mod. For VS Code (OSS), we checked extension listings in Open VSX.\n\nDevelopment tracks months with a dated public release from December 2025 through November 2026. The charts show changes to the code, which aren’t graded.\n\nUser feedback comes from people describing their own use in public posts and comments. Positive ones count in full and mixed ones as half. An editor needs at least 40 reports in total to get a grade.\n\nClaude drafted this guide, GPT edited it, and Gemini and Muse helped sort the user reports. Their makers, Anthropic, OpenAI, Google and Meta, all make coding agents that compete with GitHub Copilot, one of the coding agents in VS Code.",
 };

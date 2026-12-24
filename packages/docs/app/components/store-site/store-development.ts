@@ -6,7 +6,7 @@ import { display, gradeStatusLabel, letterGrade } from "./store-grade";
 export const { months } = snapshot;
 export const developmentTitle = "Active development";
 export const developmentRule =
-  "We count the share of full months with at least one dated release in the past year, starting when the app came out. We need at least six full months and a record covering every month. A month with no release counts as zero.";
+  "We count the share of full months with at least one dated release in the past year, starting when the app came out. We need a record covering every month, and a month with no release counts as zero. An app with fewer than six full months also needs at least two public updates after its first release, two weeks or more apart. Its grade shows right away and counts toward Overall after six full months.";
 export const developmentLimits =
   "We use the maker’s dated release notes for the app, with or without version numbers, including Mac App Store histories for Mac apps. We exclude blog posts, partial rollouts, previews, nightly builds, phone and tablet updates, community roundups, code changes and releases of a library or package alone.";
 
@@ -15,6 +15,8 @@ type Releases = {
   secondSource?: string;
   discontinued?: boolean;
   first?: string;
+  /** Two public updates after the first release. Records under six full months need them. */
+  updates?: string[];
   counted: number;
   released: number;
   unknown?: number;
@@ -32,10 +34,24 @@ const siteNames: Partial<Record<string, string>> = {
   "ONLYOFFICE Spreadsheet Editor": "ONLYOFFICE",
 };
 
+const twoWeeks = 14 * 24 * 60 * 60 * 1000;
+/** Two updates after the first release, at least two weeks apart. */
+function steady({ first, updates = [] }: Releases) {
+  const [one, two] = updates;
+  return Boolean(
+    first &&
+    one &&
+    two &&
+    first < one &&
+    Date.parse(two) - Date.parse(one) >= twoWeeks,
+  );
+}
+
 function releaseStatus(record: Releases | undefined) {
   if (record?.discontinued) return "No longer available";
   if (record?.unversioned) return "No dated releases";
-  if (record && record.counted < 6) return "New";
+  if (record && (!record.counted || (record.counted < 6 && !steady(record))))
+    return "New";
   if (!record || record.unknown) return "No public record";
   return undefined;
 }
@@ -103,16 +119,42 @@ export function development(product: string) {
 }
 export type ProductDevelopment = NonNullable<ReturnType<typeof development>>;
 
-export function newSince({ releases }: ProductDevelopment) {
-  if (!releases?.first || releases.counted >= 6) return;
-  const month = releases.first.slice(0, 7);
-  return `New: first released ${monthLabel(month)} ${month.slice(0, 4)}`;
+const fullRecord = 6;
+/** A grade from fewer than six full months shows, but doesn’t count toward Overall yet. */
+export function tooEarlyForOverall(product: string) {
+  const releases = development(product)?.releases;
+  return releases !== undefined && releases.counted < fullRecord;
+}
+
+/** When an app with a short record came out, and how short the record is. */
+export function newSince({ releases, score }: ProductDevelopment) {
+  if (!releases?.first || releases.counted >= fullRecord) return;
+  const { first, counted, released } = releases;
+  const day = new Date(first + "T00:00:00Z").toLocaleDateString("en-US", {
+    dateStyle: "long",
+    timeZone: "UTC",
+  });
+  const since = `First released on ${day}.`;
+  if (!counted) return since + " It has no full month on record yet.";
+  if (score === null) return since;
+  const record =
+    counted === 1 && released === 1
+      ? "a public update in its only full month"
+      : "public updates in " +
+        (released < counted
+          ? `${released} of its ${counted} full months`
+          : counted === 2
+            ? "both of its full months"
+            : `all ${counted} of its full months`);
+  return `${since} It had ${record} so far. This grade counts toward Overall after six full months.`;
 }
 
 export function releaseMonths(project: ProductDevelopment | undefined) {
   if (!project?.releases || project.score === null) return;
   const { counted, released } = project.releases;
-  return `${released} of ${counted} months`;
+  return counted < 6
+    ? `${released} of ${counted} full month${counted === 1 ? "" : "s"}`
+    : `${released} of ${counted} months`;
 }
 
 export const releaseGradeNotes: Partial<Record<string, string>> = {
@@ -150,6 +192,8 @@ export function releaseSummary({
   const from = new Date(lastMonth + "-01T00:00:00Z");
   from.setUTCMonth(from.getUTCMonth() - counted + 1);
   const period = periodFrom(from.toISOString().slice(0, 7));
+  if (counted < 6)
+    return `public releases in ${released} of ${counted} full month${counted === 1 ? "" : "s"}, ${period}`;
   return every
     ? `a public release in all ${counted} of its full months, ${period}`
     : `public releases in ${released} of its ${counted} full months, ${period}`;

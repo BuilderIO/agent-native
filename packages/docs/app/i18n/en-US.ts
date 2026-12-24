@@ -382,6 +382,17 @@ const enUS = {
         alt: "A coffee order screen beside a longer accented version whose title and button text no longer fit.",
         link: "How design teams check layouts across languages",
       },
+      "zed-test-screenshot": {
+        requires:
+          "Apple silicon Mac only. Needs Apple’s Command Line Tools, Rust, CMake, Node.js 22.18 or newer and 16 GB free. The first install can take 20 minutes. Sign-ins and AI keys are saved unencrypted. Built from Zed’s source. Not affiliated with Zed.",
+        task: "See what a failed screenshot test caught",
+        workflow:
+          "In a project with Playwright and saved reference screenshots, click the triangle next to a test. If the page has changed, the picture appears under the failing line. Drag across it to compare, or show only the changed pixels. Fix the page and run the test again, and the picture goes away.",
+        beforeAlt:
+          "A test file in Zed with a picture of a lamp shop under the failing line. The Buy now button shows on the expected side and is missing on the actual side.",
+        alt: "The same test with only the changed pixels. The shape of the missing Buy now button stands out in red.",
+        clipNote: "The clip is sped up.",
+      },
       "ghostty-tag-agent": {
         requires:
           "Apple silicon Mac only. Needs Xcode 26 with the Metal toolchain, Zig 0.17.0, gettext, Node.js 22.18 or newer, 3 GB free, and Claude Code or Codex signed in.",
@@ -440,7 +451,7 @@ const enUS = {
         intro:
           "Keep chat beside your code and browse agent sessions in their own window. The look is made for dark themes. In light and high contrast themes, you see VS Code’s standard look.",
         requires:
-          "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, Git and 12 GB free. Chat needs your own agent, and most need you to sign in. Known problem: a running chat in the Agents window shows its permission and agent mode buttons only with the mod’s look off. Commit your work before you use Start Over or edit an earlier message: VS Code can undo the agent’s file changes, along with anything you changed in those files afterwards.",
+          "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, Git and 12 GB free. Chat needs your own agent, and most need you to sign in. Commit your work before you use Start Over or edit an earlier message: VS Code can undo the agent’s file changes, along with anything you changed in those files afterwards. To update, quit My Code, run npx an-mod@latest remove vscode-agent-workbench --repo vscode and then the install command again.",
         task: "Ask about the code you’re reading",
         workflow:
           "Press Command-I to open chat. Select code and press Command-L to attach it. Press Command-E to switch between the editor and the Agents window. The project shown is made up.",
@@ -675,6 +686,7 @@ const enUS = {
       "cadcraft-group-circles": "Group circles",
       "filmcraft-copy-chapters": "Copy chapters",
       "filmcraft-zoom-clicks": "Zoom clicks",
+      "zed-test-screenshot": "Screenshot under the test",
       "ghostty-tag-agent": "Tag your agent",
       "soundcraft-select-alternates": "Select alternates",
       "soundcraft-strum-chords": "Strum chords",
@@ -797,6 +809,8 @@ const enUS = {
         "Preview timeline markers as YouTube chapters and copy the timestamps.",
       "filmcraft-zoom-clicks":
         "Turn recorded clicks into editable zoom keyframes on a video clip.",
+      "zed-test-screenshot":
+        "See the failed screenshot under the Playwright test that caught it, and drag to compare it.",
       "ghostty-tag-agent":
         "Ask @claude or @codex about a terminal error, then follow up to change the suggested command.",
       "soundcraft-select-alternates":

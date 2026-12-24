@@ -611,11 +611,22 @@ credits.set("/store-preview/apps/filmcraft-clip.mp4", {
   suffix: ", by the FilmCraft contributors, MIT or Apache-2.0.",
 });
 credits.set("/store-preview/apps/figcraft-clip.mp4", {
-  prefix: "Sample design: Ridgeline app, an example file from ",
-  maker: "FigCraft",
-  href: "https://github.com/storytold/figcraft",
-  suffix:
-    ". Copyright (c) 2026 ArtCraft Team and the FigCraft contributors, MIT License.",
+  prefix: "Photos: ",
+  maker: "saguaro at sunset",
+  href: "https://www.loc.gov/item/2018703803/",
+  suffix: "",
+  more: [
+    { prefix: ", ", ...heceta },
+    { prefix: ", ", ...flowers },
+    {
+      prefix: " and ",
+      maker: "Houston at night",
+      href: "https://www.loc.gov/item/2011630476/",
+      suffix:
+        highsmith +
+        ". All cropped. The clip shows our own build of FigCraft with mods in it, not an untouched download.",
+    },
+  ],
 });
 credits.set("/store-preview/apps/hyperframes-clip.mp4", {
   prefix: "Footage: ",

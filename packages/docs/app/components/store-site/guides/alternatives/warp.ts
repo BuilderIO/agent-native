@@ -3,7 +3,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const warpAlternatives: AlternativesGuide = {
   slug: "warp",
-  lead: "In **Warp**, you can send a teammate a link to a failed command and its output. **Ghostty** comes first because it covers more in our table and runs on Mac and Linux, and **iTerm2** is for Mac users who want settings they can click through. Neither Ghostty nor iTerm2 sends a viewable link to your output, so you will copy the output or save it to a file instead.",
+  lead: "In **Warp**, you can send a teammate a link to a failed command and its output. **Ghostty** covers more in our table and runs on Mac and Linux, and **iTerm2** is for Mac users who want settings they can click through. Neither Ghostty nor iTerm2 sends a viewable link to your output, so you will copy the output or save it to a file instead.",
   overview:
     "**The difference shows up when you go back to an old command.** Warp gives each result its own box, with a menu to copy or share it. With Ghostty you select what one command printed. With iTerm2 you can click a command and search only its output. Its Share button sends a link that runs the command elsewhere, so your output isn’t in it.",
   original: {
@@ -195,7 +195,24 @@ export const warpAlternatives: AlternativesGuide = {
     iterm2: {
       intro:
         "iTerm2 is a free, open-source, Mac-only terminal with settings you can click through and a searchable command history.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/guides/warp/iterm2-command.webp",
+          alt: "iTerm2 with a finished test run picked out as one block, with a row of buttons at its top right, and the Git log above it dimmed",
+          caption:
+            "With shell integration on, one click in iTerm2 selects a command and everything it printed.",
+          width: 1920,
+          height: 960,
+        },
+        {
+          src: "/store-preview/guides/warp/iterm2-split.webp",
+          alt: "An iTerm2 window with two panes, a Git log and a test run on the left and the details of one commit on the right",
+          caption:
+            "iTerm2 with two panes open side by side in the same project.",
+          width: 1920,
+          height: 960,
+        },
+      ],
       review: {
         intro:
           "Open iTerm2 and you get a familiar Mac window with tabs, panes and a Settings window full of switches and menus. Install its shell integration once and it learns your prompts and command history, so it can mark each command, suggest commands as you type and let you click a command to search only inside its output. Where Ghostty stays quiet and asks you to edit a settings file, iTerm2 puts the controls in front of you.",

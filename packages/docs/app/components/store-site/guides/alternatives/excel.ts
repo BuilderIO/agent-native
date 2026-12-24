@@ -69,6 +69,92 @@ export const excelAlternatives: AlternativesGuide = {
     },
   },
   apps: {
+    libreoffice: {
+      intro:
+        "The spreadsheet in LibreOffice, a free office suite, and **the only free app here that tries to run Excel macros**.",
+      slides: [
+        {
+          src: "/store-preview/guides/excel/dash-libreoffice.webp",
+          alt: "The same Project Planner file open in LibreOffice Calc",
+          caption:
+            "The same Excel file opened in **LibreOffice Calc**. The bars and numbers carry over, under a different set of toolbars. Striped bars are filled in solid here too.",
+        },
+      ],
+      review: {
+        intro:
+          "LibreOffice Calc gives you two rows of small buttons and a sidebar where Excel has a ribbon. **Much of what you need is there, but not where you’d reach for it.** If you never got on with the ribbon, that may suit you fine.",
+        good: [
+          "**You get a whole office suite for free,** with a word processor and slides beside the spreadsheet.",
+          "**It’s the only free app here that can run Excel macros,** though not all of them.",
+          "**It’s less eager to make dates.** When a script entered the part number 1-2 in Calc, it stayed as text. Excel for Mac and GenOffice Sheets treated it as a date.",
+        ],
+        bad: [
+          "**Check the copy in Excel.** We saved workbooks in Calc with a script. Of 20 copies, seven kept our edit and looked right in both apps.",
+          "**Large sheets can slow it down.** One person found Calc slow with many rows and prone to crashes.",
+          "**Some newer charts don’t work.** A Pareto chart stayed blank in our test, and a funnel chart came out slanted.",
+        ],
+        quotes: [
+          {
+            kind: "good",
+            text: "For my use case, mainly science stuff, works like a charm. I find Calc better because I could never get used to the ribbon, and it's also way faster.",
+            source: "Hacker News, 2026",
+            url: "https://news.ycombinator.com/item?id=50490446",
+          },
+          {
+            kind: "bad",
+            text: "Calc is a poor man's version of Excel: I've found it slow with many rows of data and crash-prone (Office is surprisingly solid).",
+            source: "Hacker News, 2025",
+            url: "https://news.ycombinator.com/item?id=44257684",
+          },
+        ],
+        questions: [
+          {
+            q: "Can you give LibreOffice Calc a ribbon like Excel’s?",
+            a: "Close to it. Choose View, then User Interface, and pick Tabbed. The tools move into tabs, much like Microsoft Office. Our pictures show the standard toolbars.",
+            sources: [
+              [
+                "LibreOffice’s guide to its layouts",
+                "https://help.libreoffice.org/latest/en-US/text/shared/01/notebook_bar.html",
+              ],
+            ],
+          },
+          {
+            q: "Do Excel macros really run in LibreOffice Calc?",
+            a: "Some do. LibreOffice’s documentation says it supports part of Excel’s macro language. Your security settings determine which macros can run. When we changed and saved a workbook in LibreOffice with a script, the macros were still there, but LibreOffice had rewritten that part of the file. We haven’t checked that they still run in Excel, so keep the original.",
+            sources: [
+              [
+                "LibreOffice on Microsoft Office files",
+                "https://help.libreoffice.org/latest/en-US/text/shared/guide/ms_import_export_limitations.html",
+              ],
+              [
+                "LibreOffice on macro security",
+                "https://help.libreoffice.org/latest/en-US/text/shared/optionen/macrosecurity_sl.html",
+              ],
+            ],
+          },
+          {
+            q: "Can LibreOffice Calc replace Power Query?",
+            a: "Only for simple jobs. Its Data Provider imports web pages, CSV and XML files, and can split, merge and sort what comes in. It can’t run the queries already in your Excel workbook.",
+            sources: [
+              [
+                "LibreOffice’s Data Provider",
+                "https://help.libreoffice.org/latest/en-US/text/scalc/01/data_provider.html",
+              ],
+            ],
+          },
+          {
+            q: "Can several people edit one LibreOffice Calc file?",
+            a: "Yes, but not live. Keep the file in a folder everyone can reach and turn on Share Document, then everyone opens the same file. You see other people’s changes only when you save, and if two of you changed the same cell, you choose which one to keep.",
+            sources: [
+              [
+                "LibreOffice on sharing a spreadsheet",
+                "https://help.libreoffice.org/latest/en-US/text/shared/guide/collab.html",
+              ],
+            ],
+          },
+        ],
+      },
+    },
     gridcraft: {
       intro:
         "A free, open-source spreadsheet that looks **so much like Excel you may check the title bar**.",
@@ -162,92 +248,6 @@ export const excelAlternatives: AlternativesGuide = {
               [
                 "GridCraft’s file format notes",
                 "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/file-format-parity.md",
-              ],
-            ],
-          },
-        ],
-      },
-    },
-    libreoffice: {
-      intro:
-        "The spreadsheet in LibreOffice, a free office suite, and **the only free app here that tries to run Excel macros**.",
-      slides: [
-        {
-          src: "/store-preview/guides/excel/dash-libreoffice.webp",
-          alt: "The same Project Planner file open in LibreOffice Calc",
-          caption:
-            "The same Excel file opened in **LibreOffice Calc**. The bars and numbers carry over, under a different set of toolbars. Striped bars are filled in solid here too.",
-        },
-      ],
-      review: {
-        intro:
-          "LibreOffice Calc gives you two rows of small buttons and a sidebar where Excel has a ribbon. **Much of what you need is there, but not where you’d reach for it.** If you never got on with the ribbon, that may suit you fine.",
-        good: [
-          "**You get a whole office suite for free,** with a word processor and slides beside the spreadsheet.",
-          "**It’s the only free app here that can run Excel macros,** though not all of them.",
-          "**It’s less eager to make dates.** When a script entered the part number 1-2 in Calc, it stayed as text. Excel for Mac and GenOffice Sheets treated it as a date.",
-        ],
-        bad: [
-          "**Check the copy in Excel.** We saved workbooks in Calc with a script. Of 20 copies, seven kept our edit and looked right in both apps.",
-          "**Large sheets can slow it down.** One person found Calc slow with many rows and prone to crashes.",
-          "**Some newer charts don’t work.** A Pareto chart stayed blank in our test, and a funnel chart came out slanted.",
-        ],
-        quotes: [
-          {
-            kind: "good",
-            text: "For my use case, mainly science stuff, works like a charm. I find Calc better because I could never get used to the ribbon, and it's also way faster.",
-            source: "Hacker News, 2026",
-            url: "https://news.ycombinator.com/item?id=50490446",
-          },
-          {
-            kind: "bad",
-            text: "Calc is a poor man's version of Excel: I've found it slow with many rows of data and crash-prone (Office is surprisingly solid).",
-            source: "Hacker News, 2025",
-            url: "https://news.ycombinator.com/item?id=44257684",
-          },
-        ],
-        questions: [
-          {
-            q: "Can you give LibreOffice Calc a ribbon like Excel’s?",
-            a: "Close to it. Choose View, then User Interface, and pick Tabbed. The tools move into tabs, much like Microsoft Office. Our pictures show the standard toolbars.",
-            sources: [
-              [
-                "LibreOffice’s guide to its layouts",
-                "https://help.libreoffice.org/latest/en-US/text/shared/01/notebook_bar.html",
-              ],
-            ],
-          },
-          {
-            q: "Do Excel macros really run in LibreOffice Calc?",
-            a: "Some do. LibreOffice’s documentation says it supports part of Excel’s macro language. Your security settings determine which macros can run. When we changed and saved a workbook in LibreOffice with a script, the macros were still there, but LibreOffice had rewritten that part of the file. We haven’t checked that they still run in Excel, so keep the original.",
-            sources: [
-              [
-                "LibreOffice on Microsoft Office files",
-                "https://help.libreoffice.org/latest/en-US/text/shared/guide/ms_import_export_limitations.html",
-              ],
-              [
-                "LibreOffice on macro security",
-                "https://help.libreoffice.org/latest/en-US/text/shared/optionen/macrosecurity_sl.html",
-              ],
-            ],
-          },
-          {
-            q: "Can LibreOffice Calc replace Power Query?",
-            a: "Only for simple jobs. Its Data Provider imports web pages, CSV and XML files, and can split, merge and sort what comes in. It can’t run the queries already in your Excel workbook.",
-            sources: [
-              [
-                "LibreOffice’s Data Provider",
-                "https://help.libreoffice.org/latest/en-US/text/scalc/01/data_provider.html",
-              ],
-            ],
-          },
-          {
-            q: "Can several people edit one LibreOffice Calc file?",
-            a: "Yes, but not live. Keep the file in a folder everyone can reach and turn on Share Document, then everyone opens the same file. You see other people’s changes only when you save, and if two of you changed the same cell, you choose which one to keep.",
-            sources: [
-              [
-                "LibreOffice on sharing a spreadsheet",
-                "https://help.libreoffice.org/latest/en-US/text/shared/guide/collab.html",
               ],
             ],
           },
@@ -383,8 +383,8 @@ export const excelAlternatives: AlternativesGuide = {
         "How we saved it",
       ],
       rows: [
-        { app: "GridCraft", cells: [20, 11, 6, "Web version"] },
         { app: "LibreOffice Calc", cells: [14, 9, 7, "Script"] },
+        { app: "GridCraft", cells: [20, 11, 6, "Web version"] },
         {
           app: "GenOffice Sheets",
           cells: [19, 19, 8, "Command-line tool"],

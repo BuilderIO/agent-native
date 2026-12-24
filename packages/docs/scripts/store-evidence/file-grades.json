@@ -17,11 +17,12 @@
     }
   },
   "dbdiagram-io": {
-    "label": "Diagrams moved between dbdiagram.io and drawDB",
+    "label": "Diagrams moved out of dbdiagram.io",
     "total": 12,
     "passed": {},
     "counts": {
-      "drawDB": "0 of 12 diagrams came back complete. Four didn’t open in the drawDB edition Get installs, two couldn’t be reopened there, and six lost a setting for empty text fields. We made the files from our own apps’ database designs."
+      "drawDB": "0 of 12 diagrams came back complete. Four didn’t open in the drawDB edition Get installs, two couldn’t be reopened there, and six lost a setting for empty text fields. We made the files from our own apps’ database designs.",
+      "ChartDB": "0 of 12 diagrams came back complete. Six didn’t open, and six lost a setting for empty text fields. We made the files from our own apps’ database designs."
     }
   },
   "audition": {
@@ -106,7 +107,8 @@
     "total": 23,
     "passed": {},
     "counts": {
-      "PdfCraft": "10 of 23 documents passed with PdfCraft. We give a letter only when at least 20 files have a clear result. Here 16 did. All 23 kept both page changes. In 10 the pages looked right, six failed, and for seven our AI readers couldn’t tell. Three were already PDFs, and we saved the other 20 as PDFs from their published presentations. All 23 were published by other people."
+      "PdfCraft": "10 of 23 documents passed with PdfCraft. We give a letter only when at least 20 files have a clear result. Here 16 did. All 23 kept both page changes. In 10 the pages looked right, six failed, and for seven our AI readers couldn’t tell. Three were already PDFs, and we saved the other 20 as PDFs from their published presentations. All 23 were published by other people.",
+      "ONLYOFFICE Document Editor": "In our test on the same 23 PDFs, ONLYOFFICE’s saved copies all kept both page changes. The remaining pages matched the originals in two other programs. We give no letter, because we looked only at the first page and the small page previews in ONLYOFFICE and didn’t open the copies in Acrobat. PdfCraft’s copies were compared in both."
     }
   },
   "tldraw": {
@@ -249,7 +251,8 @@
     "total": 16,
     "passed": {},
     "counts": {
-      "DesignCraft": "5 of 16 layouts passed. We give a letter only when at least 20 layouts have a clear result. Here 16 did. Of the eleven that failed, three shifted colors, two lost front pages, two broke lines differently, one moved a frame or picture, one brought italic words back upright, one lost the space between paragraphs, and one crashed InDesign both times we opened the file DesignCraft saved. Four of the five layouts that passed come from the same project. None of the five layouts that passed had linked pictures, and all nine judged layouts with linked pictures failed, not always because of the pictures."
+      "DesignCraft": "5 of 16 layouts passed. We give a letter only when at least 20 layouts have a clear result. Here 16 did. Of the eleven that failed, three shifted colors, two lost front pages, two broke lines differently, one moved a frame or picture, one brought italic words back upright, one lost the space between paragraphs, and one crashed InDesign both times we opened the file DesignCraft saved. Four of the five layouts that passed come from the same project. None of the five layouts that passed had linked pictures, and all nine judged layouts with linked pictures failed, not always because of the pictures.",
+      "Scribus": "0 of 14 layouts came in unchanged. Thirteen had mistakes and one was empty. We only opened these files, because Scribus can’t save IDML. We give a letter only when at least 20 layouts have a clear result."
     }
   }
 }

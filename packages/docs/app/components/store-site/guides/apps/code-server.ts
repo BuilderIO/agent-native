@@ -1,4 +1,5 @@
 import type { AppGuide } from "../types";
+import { vsCodePerformance } from "../vs-code-performance";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const codeServer: AppGuide = {
@@ -229,6 +230,7 @@ export const codeServer: AppGuide = {
       ],
     },
   ],
+  performance: vsCodePerformance.summary,
   compatibility: {
     heading: "Does your VS Code setup work in VS Code (OSS)?",
     body: "Both editors open the same project files. The code-server guide explains how to reuse your VS Code settings and keyboard shortcuts. **Extensions need a separate check.** If Open VSX doesn’t list one, see whether the publisher offers a .vsix file for other editors.",

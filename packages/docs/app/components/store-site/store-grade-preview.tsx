@@ -4,8 +4,6 @@ import { comparedFiles } from "./guides/formats";
 import {
   fewReports,
   feedbackSummary,
-  type FeedbackCount,
-  type FeedbackGap,
   type Reports,
 } from "./store-community-data";
 import {
@@ -44,7 +42,9 @@ const copy = {
   noReleases: "We haven’t found a public release history for {{app}}.",
   tooFewMonths: "We couldn’t check every month of {{app}}’s release history.",
   noVersions: "We found no dated release notes for {{app}}.",
-  noMonth: "{{app}} has fewer than six full months of releases to check.",
+  noMonth: "{{app}} has no full month of releases to check yet.",
+  fewUpdates:
+    "{{app}} is new, and we haven’t confirmed two updates at least two weeks apart.",
   changes:
     "Changes to its public code each month, {{period}}, automated ones included. ",
   scale: "All line charts use the same scale. ",
@@ -63,13 +63,13 @@ const copy = {
   times: "How long each task took",
   faster: "Lower is faster.",
   fewReports: fewReports,
-  held: "We’re still checking how we sorted these reports, so there’s no grade yet.",
   oneSource: "The reports we counted come from {{source}}.",
   reports: "What people say about {{app}}",
   overall: "How {{app}}’s overall grade adds up",
   weight: "{{n}}% of the grade",
   soFar: "How {{app}}’s score adds up for now",
   weightSoFar: "{{n}}% of the score",
+  early: "Not counted yet",
   gone: "{{app}} is no longer available, so it has no overall score.",
   method: "How we grade",
 };
@@ -310,6 +310,7 @@ function DevelopmentPanel({
 }) {
   const item = development(product.name) ?? development(product.listed);
   if (!item) return <p className={line}>{about(copy.noReleases, product)}</p>;
+  const since = newSince(item);
   const charted = hasChanges(item) ? item : undefined;
   const charts = products
     .flatMap(
@@ -322,6 +323,9 @@ function DevelopmentPanel({
         {product.cells.at(4)?.reason?.sentence ??
           about(releaseLine(item), product)}
       </p>
+      {item.score !== null && since && (
+        <p className={line + " mt-1.5"}>{since}</p>
+      )}
       {charted && (
         <>
           <div className="mt-3">
@@ -365,7 +369,8 @@ function releaseLine(item: ProductDevelopment) {
   if (item.score !== null) return copy.releases + releaseSummary(item);
   if (item.status === "No dated releases") return copy.noVersions;
   if (!item.releases) return copy.noReleases;
-  return item.status === "New" ? copy.noMonth : copy.tooFewMonths;
+  if (item.status !== "New") return copy.tooFewMonths;
+  return item.releases.counted ? copy.fewUpdates : copy.noMonth;
 }
 
 /** Medians for the tasks this app and the original both ran. */
@@ -452,23 +457,13 @@ function shortTime(ms: number, smallest: number) {
   return ms.toFixed(smallest >= 10 ? 0 : 1) + " ms";
 }
 
-const gapText = {
-  few: copy.fewReports,
-  unsearched: copy.fewReports,
-  checking: copy.held,
-} satisfies Record<FeedbackGap, string>;
-
 function FeedbackPanel({
   product,
   graded,
-  gap = "few",
-  count,
   reports,
 }: {
   product: GradedProduct;
   graded: boolean;
-  gap?: FeedbackGap | undefined;
-  count?: FeedbackCount | undefined;
   reports: Reports | undefined;
 }) {
   const explanation = product.cells
@@ -519,7 +514,7 @@ function FeedbackPanel({
         {graded ? (
           <p className={line}>{copy.share}</p>
         ) : (
-          <p className={line}>{explanation ?? count?.reason ?? gapText[gap]}</p>
+          <p className={line}>{explanation ?? copy.fewReports}</p>
         )}
       </div>
     </>
@@ -553,8 +548,8 @@ function OverallPanel({
     );
   }
   const counted = grades.filter(({ label }) => weightOf[label] !== undefined);
-  const weights = counted.map(({ label, value }) =>
-    value === null ? 0 : (weightOf[label] ?? 0),
+  const weights = counted.map(({ label, value, early }) =>
+    value === null || early ? 0 : (weightOf[label] ?? 0),
   );
   const sum = weights.reduce((a, b) => a + b, 0);
   return (
@@ -564,17 +559,19 @@ function OverallPanel({
       </p>
       <table className={"my-0 w-full text-sm " + muted}>
         <tbody>
-          {counted.map(({ label, value, standard, reason }, i) => (
+          {counted.map(({ label, value, standard, reason, early }, i) => (
             <tr key={label}>
               <th scope="row" className="py-1 text-start font-normal">
                 {label}
               </th>
               <td className="py-1 text-end">
                 {value !== null &&
-                  (pending ? copy.weightSoFar : copy.weight).replace(
-                    "{{n}}",
-                    String(Math.round((100 * (weights[i] ?? 0)) / sum)),
-                  )}
+                  (early
+                    ? copy.early
+                    : (pending ? copy.weightSoFar : copy.weight).replace(
+                        "{{n}}",
+                        String(Math.round((100 * (weights[i] ?? 0)) / sum)),
+                      ))}
               </td>
               <td className="py-1 ps-3 text-end">
                 {value === null ? (
@@ -628,6 +625,7 @@ export function gradePanels({
             value: cell.value ?? null,
             reason: cell.reason,
             standard: cell.standard,
+            early: cell.early,
             range: cell.range,
             note: cell.value == null ? undefined : cell.note,
             count: cell.count,
@@ -638,7 +636,6 @@ export function gradePanels({
       : [];
   });
   const files = product.cells.at(1);
-  const feedback = product.cells.at(3);
   const row = results?.find(({ id }) => id === product.id);
   const compatibility =
     files?.fileResult ?? (row && guideScore(row).compatibility);
@@ -727,8 +724,6 @@ export function gradePanels({
                 <FeedbackPanel
                   product={product}
                   graded={value !== null}
-                  gap={feedback?.gap}
-                  count={count}
                   reports={reports}
                 />
               ) : (
@@ -780,7 +775,7 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
               <span className="mt-0.5 flex min-h-7 items-center">
                 {value === null ? (
                   <span className={"text-xs " + muted}>
-                    {gradeText({ value, count, reason })}
+                    {gradeText({ value, reason })}
                   </span>
                 ) : (
                   <Grade

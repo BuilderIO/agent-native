@@ -119,16 +119,21 @@ import vscodeCanvas from "../../../mods/vscode/vscode-canvas/mod.json" with { ty
 import vscodeLiveComponent from "../../../mods/vscode/vscode-live-component/mod.json" with { type: "json" };
 import wordcraftCheckAcronyms from "../../../mods/wordcraft/wordcraft-check-acronyms/mod.json" with { type: "json" };
 import wordcraftFindRepeats from "../../../mods/wordcraft/wordcraft-find-repeats/mod.json" with { type: "json" };
+import zedTestScreenshot from "../../../mods/zed/zed-test-screenshot/mod.json" with { type: "json" };
 
 // The installed identity remains SHA-256(base + patch) for T3 and SHA-256(patch) for editors.
 export const sourcePackages = {
+  "zed-test-screenshot": {
+    manifest: zedTestScreenshot,
+    patchId: "a25d9e011353cfaaf81c0b05df859ec86227fdecd2e4623a4209f77330f9e178",
+  },
   "ghostty-tag-agent": {
     manifest: ghosttyTagAgent,
     patchId: "baf53ede01434592c859e251c59b18e065313e3cff10930097e3c565f5388baf",
   },
   "vscode-agent-workbench": {
     manifest: vscodeAgentWorkbench,
-    patchId: "68cbad176d0675f9b3d8430eca798a484c39e05f08d6469d61a0e1f7dbff9658",
+    patchId: "17dc4bd028d09d59363d1a5c7f19778f610562ab5f58c3ab35769c6211ef39c9",
   },
   "vscode-canvas": {
     manifest: vscodeCanvas,

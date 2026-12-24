@@ -200,11 +200,15 @@ it("says what a Development grade measures under the ranking", () => {
   expect(view.container.textContent).toContain(
     "Development is the share of recent months with a release.",
   );
-  // oracle-change: Short histories have a label in place of a grade.
-  expect(line("PhotoCraft")).toContain("New");
+  // oracle-change: A short history with proof of updates has a grade. Without a full month it has a label instead.
+  expect(line("PhotoCraft")).toContain("A100");
+  expect(line("PhotoCraft")).not.toMatch(/New|month/);
   expect(line("RustyFiles")).toContain("New");
   expect(line("MaterialCraft")).toContain("New");
   expect(line("Helio")).toContain("No dated releases");
+  // OpenCode has 39 reports and no stored reason.
+  expect(line("OpenCode")).toContain("Too few reports");
+  expect(line("OpenCode")).not.toContain("Not graded");
 });
 
 it("explains a borderline speed grade and an ungraded report count when you select them", () => {
@@ -215,7 +219,7 @@ it("explains a borderline speed grade and an ungraded report count when you sele
       performance: 90,
       performanceRange: [89, 91] as [number, number],
       feedback: null,
-      feedbackCount: { positive: 12, total: 20, reason: "Too few." },
+      feedbackCount: 20,
     }));
   const view = show(
     <Ranking rows={rows} notes={[]}>
@@ -226,7 +230,10 @@ it("explains a borderline speed grade and an ungraded report count when you sele
   expect(page).toContain(
     "This grade is borderline. The score runs from 89 to 91 with one round left out.",
   );
-  expect(page).toContain("12 of 20 positive.");
+  // oracle-change: The details say how many people’s reports we counted, not the share that are positive.
+  expect(page).toContain(
+    "We’ve counted 20 people’s reports. A grade needs 40.",
+  );
 });
 
 it("shows only the grades that count for an app on hold", () => {
@@ -237,13 +244,15 @@ it("shows only the grades that count for an app on hold", () => {
   );
   expect(rows.filter((row) => row.testing && row.feedback === 75)).toHaveLength(
     // oracle-change: Memos is on hold until its file check is finished.
-    15,
+    // oracle-change: ChartDB and Scribus have a file count without a letter, so they’re on hold too.
+    17,
   );
   const { testing } = rankApps(rows.map(guideScore));
-  // oracle-change: The same apps, plus Memos.
+  // oracle-change: The same apps, plus Memos, ChartDB and Scribus.
   expect(testing.map(({ app }) => app).sort()).toEqual([
     "AFFiNE",
     "AppFlowy",
+    "ChartDB",
     "EffectCraft",
     "FilmCraft",
     "GenOffice Docs",
@@ -253,6 +262,7 @@ it("shows only the grades that count for an app on hold", () => {
     "Memos",
     "MuseScore Studio",
     "ONLYOFFICE Document Editor",
+    "Scribus",
     "TextureCraft",
     "WordCraft",
     "Zettlr",
@@ -553,7 +563,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     reports: 80,
   });
   expect(rows.filter((r) => r.feedback !== null).map((r) => r.app)).toEqual(
-    expect.arrayContaining(["Immich", "Brave", "OpenCode"]),
+    // oracle-change: OpenCode has 39 reports after a second reading, one short of a grade.
+    expect.arrayContaining(["Immich", "Brave"]),
   );
   // oracle-change: Brave and Zen now share the three-browser test, even on the Arc page.
   expect(
@@ -562,7 +573,9 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     ),
   ).toEqual([
     ["OpenCode", "38.8"],
-    ["Zed", "89.7"],
+    // oracle-change: The December 24 test timed VS Code (OSS) for the first time and Zed again.
+    ["VS Code (OSS)", "15.7"],
+    ["Zed", "87.9"],
     // oracle-change: Warp and Ghostty have been timed too. Warp isn’t ranked.
     ["Ghostty", "100.0"],
     // oracle-change: DBeaver has been timed against DataGrip.
@@ -588,14 +601,14 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     });
   // oracle-change: Performance no longer counts toward Overall, so the other weights grow in proportion.
   expect(weights()).toEqual([57, 29, 14]);
-  // oracle-change: SoundCraft is too new for Development. Its other two grades keep their relative weights. It gained a yes for cutting clips.
+  // oracle-change: SoundCraft’s record is too short for Development to count. Its other two grades keep their relative weights. It gained a yes for cutting clips.
   expect(find("SoundCraft")?.score).toBe("C74.4");
   // oracle-change: Neither has a weight to adjust while it doesn’t count.
   for (const name of ["Performance", "User feedback"])
     expect(view.queryByRole("slider", { name })).toBeNull();
   slide("Development");
   expect(weights()).toEqual([0, 0, 100]);
-  // oracle-change: Only apps with a full release record can rank on Development alone.
+  // oracle-change: Only apps with six full months on record can rank on Development alone.
   expect(find("SoundCraft")?.score).toBe("No score");
   expect(value("Brave")).toBe(development("Brave")?.score);
   slide("Compatibility");
@@ -622,7 +635,7 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(chart(view)).not.toContain("FigCraft");
   fireEvent.click(view.getByRole("button", { name: "Reset" }));
   expect(weights()).toEqual([57, 29, 14]);
-  // oracle-change: SoundCraft is too new for Development. Its other two grades keep their relative weights. It gained a yes for cutting clips.
+  // oracle-change: SoundCraft’s record is too short for Development to count. Its other two grades keep their relative weights. It gained a yes for cutting clips.
   expect(find("SoundCraft")?.score).toBe("C74.4");
 });
 

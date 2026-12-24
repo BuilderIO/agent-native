@@ -381,6 +381,17 @@ const esES = {
         alt: "Una pantalla de pedido de café junto a una versión más larga con acentos cuyo título y texto del botón ya no caben.",
         link: "Cómo los equipos de diseño comprueban diseños en varios idiomas",
       },
+      "zed-test-screenshot": {
+        requires:
+          "Solo para Mac con chip de Apple. Necesita las Command Line Tools de Apple, Rust, CMake, Node.js 22.18 o posterior y 16 GB libres. La primera instalación puede tardar 20 minutos. Los inicios de sesión y las claves de IA se guardan sin cifrar. Creado a partir del código fuente de Zed. Sin relación con Zed.",
+        task: "Ver qué detectó una prueba de captura",
+        workflow:
+          "En un proyecto con Playwright y capturas de referencia guardadas, haz clic en el triángulo junto a una prueba. Si la página ha cambiado, la imagen aparece debajo de la línea que falló. Arrastra sobre ella para comparar o muestra solo los píxeles cambiados. Corrige la página y repite la prueba para que la imagen desaparezca.",
+        beforeAlt:
+          "Un archivo de prueba en Zed con la imagen de una tienda de lámparas debajo de la línea que falló. El botón Buy now aparece en el lado esperado y falta en el lado real.",
+        alt: "La misma prueba solo con los píxeles cambiados. La forma del botón Buy now que falta destaca en rojo.",
+        clipNote: "El vídeo está acelerado.",
+      },
       "ghostty-tag-agent": {
         requires:
           "Solo para Mac con chip de Apple. Necesita Xcode 26 con la toolchain de Metal, Zig 0.17.0, gettext, Node.js 22.18 o posterior, 3 GB libres y Claude Code o Codex con la sesión iniciada.",
@@ -439,7 +450,7 @@ const esES = {
         intro:
           "Ten el chat junto al código y consulta las sesiones de tus agentes en su propia ventana. El aspecto está pensado para temas oscuros. Con temas claros o de alto contraste, verás el aspecto estándar de VS Code.",
         requires:
-          "Solo para Mac. Requiere Xcode Command Line Tools, Node.js 22.18 o posterior, Git y 12 GB libres. Para el chat necesitas tu propio agente y, en la mayoría de los casos, iniciar sesión. Problema conocido: un chat en curso en la ventana Agents solo muestra los botones de permisos y de modo del agente con el aspecto del mod desactivado. Antes de usar Start Over o editar un mensaje anterior, haz un commit de tu trabajo: VS Code puede deshacer los cambios del agente en los archivos y, con ellos, todo lo que hayas cambiado después en esos archivos.",
+          "Solo para Mac. Requiere Xcode Command Line Tools, Node.js 22.18 o posterior, Git y 12 GB libres. Para el chat necesitas tu propio agente y, en la mayoría de los casos, iniciar sesión. Antes de usar Start Over o editar un mensaje anterior, haz un commit de tu trabajo: VS Code puede deshacer los cambios del agente en los archivos y, con ellos, todo lo que hayas cambiado después en esos archivos. Para actualizar, cierra My Code, ejecuta npx an-mod@latest remove vscode-agent-workbench --repo vscode y después vuelve a ejecutar el comando de instalación.",
         task: "Preguntar por el código que estás leyendo",
         workflow:
           "Pulsa Comando-I para abrir el chat. Selecciona código y pulsa Comando-L para adjuntarlo. Pulsa Comando-E para cambiar entre el editor y la ventana Agents. El proyecto que se muestra es inventado.",
@@ -674,6 +685,7 @@ const esES = {
       "cadcraft-group-circles": "Agrupar círculos",
       "filmcraft-copy-chapters": "Copiar capítulos",
       "filmcraft-zoom-clicks": "Acercar clics",
+      "zed-test-screenshot": "Captura bajo la prueba",
       "ghostty-tag-agent": "Menciona a tu agente",
       "soundcraft-select-alternates": "Seleccionar notas alternas",
       "soundcraft-strum-chords": "Rasguear acordes",
@@ -797,6 +809,8 @@ const esES = {
         "Previsualiza los marcadores de la línea de tiempo como capítulos de YouTube y copia las marcas de tiempo.",
       "filmcraft-zoom-clicks":
         "Convierte los clics grabados en fotogramas clave de zoom editables en un clip de vídeo.",
+      "zed-test-screenshot":
+        "Mira la captura que falló justo debajo de la prueba de Playwright y arrastra para compararla.",
       "ghostty-tag-agent":
         "Pregunta a @claude o @codex por un error del terminal y pide cambios en el comando sugerido.",
       "soundcraft-select-alternates":

@@ -590,6 +590,7 @@ export const mods = [
   { id: "univer-match-names", app: "univer", width: 1280, height: 800 },
   { id: "univer-split-rows", app: "univer", width: 2240, height: 1400 },
   { id: "univer-unpivot-columns", app: "univer", width: 1280, height: 800 },
+  { id: "zed-test-screenshot", app: "zed", width: 1280, height: 800 },
   {
     id: "zed-agent-tasks",
     app: "zed",
@@ -1171,6 +1172,7 @@ export const illustratedMods = [
   "vscode-live-component",
   "vscode-agent-workbench",
   "ghostty-tag-agent",
+  "zed-test-screenshot",
   "photocraft-darkroom",
   "figcraft-explode-layers",
   "pdfcraft-find-blanks",

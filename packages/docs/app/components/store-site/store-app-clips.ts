@@ -45,6 +45,13 @@ const clips: Record<string, AppClip> = {
     height: 800,
     alt: "A launch plan in Excalidraw. The Build box is dragged to the right and back, and its arrows stay attached.",
   },
+  figcraft: {
+    src: "/store-preview/apps/figcraft-clip.mp4?v=f50ee5e1e0",
+    poster: "/store-preview/apps/figcraft-clip.webp?v=7faade169a",
+    width: 1280,
+    height: 800,
+    alt: "FigCraft with a travel page called Where to next? and four photo cards: Desert, Coast, Garden and City. The pointer drags the Desert card to third place, the other cards move over, and then it goes back.",
+  },
   filmcraft: {
     src: "/store-preview/apps/filmcraft-clip.mp4?v=306d3bedc7",
     poster: "/store-preview/apps/filmcraft-clip.png?v=aa783feb07",
