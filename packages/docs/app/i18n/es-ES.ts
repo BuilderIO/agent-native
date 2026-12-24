@@ -186,6 +186,36 @@ const esES = {
     univerLimit:
       "Esta edición de Univer no permite importar ni exportar archivos de Excel.",
     modGuides: {
+      "photocraft-check-fringes": {
+        task: "Encuentra halos alrededor de un recorte",
+        workflow:
+          "En Select and Mask, marca Check fringes en View Mode. Este recorte de una cámara indica «4 light · 3 dark halo regions». Haz clic en «Dark halo · 1426 px» para ampliar ese borde sobre un fondo claro, donde aparece teñido de magenta. Desmarca Check fringes para volver a la vista anterior. La comprobación no modifica ningún píxel.",
+        alt: "Select and Mask en PhotoCraft con Check fringes activado: el recorte de una cámara sobre un fondo oscuro, las zonas con halo enmarcadas en cian y magenta, y la lista de regiones.",
+      },
+      "lightcraft-focus-peaking": {
+        task: "Comprueba qué detalles han salido nítidos",
+        workflow:
+          "Abre una foto en Loupe y elige View → Loupe Overlay → Focus Peaking. En este paisaje de los Teton, el color ámbar recorre las cumbres, los bordes de las nubes y la orilla del río. Pulsa Z para ampliar y vuelve a pulsarla para alejar. Las marcas siguen el desplazamiento y el zoom. Pulsa Esc para desactivarlas. La foto y sus ediciones no cambian.",
+        alt: "Una foto en blanco y negro de la cordillera Teton bajo nubes densas, con finas marcas de color ámbar en las cumbres, las crestas, los bordes de las nubes y el río.",
+      },
+      "lightcraft-blink-compare": {
+        task: "Alterna entre dos versiones de la foto de una flor",
+        workflow:
+          "Con dos fotos seleccionadas, elige View → Compare y después View → Before/After → Blink Compare. Las dos se van turnando en el mismo sitio y una etiqueta indica cuál se está viendo, en este caso «Candidate · LC01249.JPG». Fíjate en si los pétalos y el tallo se mueven. Pulsa Esc para volver a la vista en paralelo. El parpadeo no puntúa ni edita nada.",
+        alt: "LightCraft muestra una foto de una flor morada en un único panel, con la etiqueta Candidate · LC01249.JPG, sobre una tira de miniaturas con dos versiones de esa foto.",
+      },
+      "vectorcraft-compare-gaps": {
+        task: "Encuentra la única ficha descolocada de una fila",
+        workflow:
+          "Selecciona las seis fichas y elige Object → Align → Compare Gaps. Una banda naranja rellena el espacio ancho, con la etiqueta «Gap 72 px, typical 24 px», y la barra de estado lo sitúa en el hueco 4 de 5. Pulsa Esc para quitar la banda. Tus formas y la selección se quedan como estaban.",
+        alt: "Seis fichas de colores seleccionadas en fila en VectorCraft, con una banda naranja en un espacio ancho y la etiqueta Gap 72 px, typical 24 px.",
+      },
+      "vectorcraft-flag-fractional-edges": {
+        task: "Detecta bordes de medio píxel antes de exportar un PNG",
+        workflow:
+          "Sin nada seleccionado, elige File → Export → Flag Fractional Edges para revisar todo el dibujo. Aquí la barra de estado indica «7 objects have fractional edges at 1x». Pasa el cursor por encima para ver la lista. Las etiquetas describen cada problema, como «Button: right 0.25 px». Nada se mueve. Pulsa Esc para borrar las marcas.",
+        alt: "Formas en VectorCraft con contornos naranjas discontinuos y etiquetas que indican los bordes fraccionarios, y una lista de siete objetos encima de la barra de estado.",
+      },
       "squoosh-presets": {
         task: "Reduce el peso de una foto para el banner de una web",
         workflow:

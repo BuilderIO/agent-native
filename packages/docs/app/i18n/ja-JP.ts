@@ -177,6 +177,36 @@ const jaJP = {
     univerLimit:
       "このバージョンの Univer は Excel ファイルの読み込みと書き出しに対応していません。",
     modGuides: {
+      "photocraft-check-fringes": {
+        task: "切り抜きの縁に出たハローを見つける",
+        workflow:
+          "Select and Mask の View Mode で Check fringes にチェックを入れます。このカメラの切り抜きでは「4 light · 3 dark halo regions」と表示されます。「Dark halo · 1426 px」をクリックすると、明るいマット上でその縁がズーム表示され、該当部分はマゼンタに色づきます。Check fringes のチェックを外すと、元の表示に戻ります。このチェックでピクセルが編集されることはありません。",
+        alt: "PhotoCraft の Select and Mask で Check fringes をオンにした画面です。暗いマット上にカメラの切り抜きがあり、ハローの領域がシアンとマゼンタの枠で囲まれ、領域の一覧が表示されています。",
+      },
+      "lightcraft-focus-peaking": {
+        task: "どのディテールがシャープに写ったか確認する",
+        workflow:
+          "写真を Loupe で開き、View → Loupe Overlay → Focus Peaking を選びます。このティトンの風景では、山頂、雲の縁、川岸がアンバー色の線でなぞられます。Z を押すと拡大し、もう一度押すと縮小します。マークは画面の移動や拡大縮小に追従します。Esc を押すとオフになります。写真とその編集内容は変わりません。",
+        alt: "厚い雲に覆われたティトン山脈のモノクロ写真で、山頂、尾根、雲の縁、川に沿って細いアンバー色のマークが付いています。",
+      },
+      "lightcraft-blink-compare": {
+        task: "花の写真の 2 つのバージョンを切り替えて見比べる",
+        workflow:
+          "2 枚の写真を選択した状態で View → Compare を選び、続けて View → Before/After → Blink Compare を選びます。2 枚が同じ位置で交互に入れ替わり、表示中の写真の名前がラベルに出ます。この例では「Candidate · LC01249.JPG」です。花びらと茎にずれがないか注意して見ます。Esc を押すと左右に並べた表示に戻ります。点滅表示でレーティングや編集内容が変わることはありません。",
+        alt: "LightCraft の 1 つの画面に紫の花の写真が 1 枚表示され、Candidate · LC01249.JPG というラベルが付いています。下のフィルムストリップには、その写真の 2 つのバージョンが並んでいます。",
+      },
+      "vectorcraft-compare-gaps": {
+        task: "1 列の中で間隔がずれたタイルを見つける",
+        workflow:
+          "6 枚のタイルをすべて選択し、Object → Align → Compare Gaps を選びます。広すぎる間隔がオレンジの帯で塗られ、「Gap 72 px, typical 24 px」というラベルが付きます。ステータスバーには、5 か所ある間隔の 4 番目だと示されます。Esc を押すと帯が消えます。図形と選択状態は元のままです。",
+        alt: "VectorCraft で色の付いた 6 枚のタイルが 1 列に選択され、広い間隔の 1 か所に Gap 72 px, typical 24 px というラベルの付いたオレンジの帯があります。",
+      },
+      "vectorcraft-flag-fractional-edges": {
+        task: "PNG を書き出す前に半ピクセルの端を見つける",
+        workflow:
+          "何も選択していない状態で File → Export → Flag Fractional Edges を選ぶと、図面全体が確認されます。この例では、ステータスバーに「7 objects have fractional edges at 1x」と表示されます。ステータスバーにポインターを重ねると一覧が出ます。「Button: right 0.25 px」のように、ラベルが問題の箇所を示します。何も移動されません。Esc を押すとマークが消えます。",
+        alt: "VectorCraft の図形にオレンジの破線の輪郭と、端の端数を示すラベルが付き、ステータスバーの上に 7 個のオブジェクトの一覧が表示されています。",
+      },
       "squoosh-presets": {
         task: "Web ページのバナー用に写真を軽くする",
         workflow:

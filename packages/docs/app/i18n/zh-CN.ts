@@ -141,6 +141,36 @@ const zhCN = {
     },
     univerLimit: "此版本的 Univer 无法导入或导出 Excel 文件。",
     modGuides: {
+      "photocraft-check-fringes": {
+        task: "找出抠图边缘的光晕",
+        workflow:
+          "在 Select and Mask 中，勾选 View Mode 下的 Check fringes。这张相机抠图显示“4 light · 3 dark halo regions”。点击“Dark halo · 1426 px”，即可在浅色衬底上放大查看该处边缘，边缘会染成洋红色。取消勾选 Check fringes 可回到之前的视图。这项检查不会修改任何像素。",
+        alt: "PhotoCraft 的 Select and Mask 中开启了 Check fringes：深色衬底上的相机抠图，光晕区域用青色和洋红色框出，并列出各个区域。",
+      },
+      "lightcraft-focus-peaking": {
+        task: "检查哪些细节拍清楚了",
+        workflow:
+          "在 Loupe 中打开一张照片，选择 View → Loupe Overlay → Focus Peaking。在这张提顿山风景中，琥珀色线条勾出山峰、云边和河岸。按 Z 放大，再按一次缩小。标记会随平移和缩放移动。按 Esc 键关闭标记。照片和已做的编辑保持不变。",
+        alt: "乌云密布下的提顿山脉黑白照片，山峰、山脊、云层边缘和河流上有细细的琥珀色标记。",
+      },
+      "lightcraft-blink-compare": {
+        task: "在两版花卉照片之间来回切换",
+        workflow:
+          "选中两张照片后，选择 View → Compare，再选择 View → Before/After → Blink Compare。两张照片会在同一位置不断交替，标签会标明当前显示的是哪一张，这里是“Candidate · LC01249.JPG”。留意花瓣和花茎是否有偏移。按 Esc 键回到并排视图。闪烁对比不会打分，也不会修改任何内容。",
+        alt: "LightCraft 在单个窗格中显示一张紫色花朵照片，标有 Candidate · LC01249.JPG，下方的胶片条中有这张照片的两个版本。",
+      },
+      "vectorcraft-compare-gaps": {
+        task: "找出一行中间距过宽的色块",
+        workflow:
+          "选中全部六个色块，选择 Object → Align → Compare Gaps。过宽的间距会被橙色色带填满，标签为“Gap 72 px, typical 24 px”，状态栏显示它是 5 个间隙中的第 4 个。按 Esc 键清除色带。图形和选区保持原样。",
+        alt: "VectorCraft 中一行六个选中的彩色色块，一处较宽的间距中有橙色色带，标签为 Gap 72 px, typical 24 px。",
+      },
+      "vectorcraft-flag-fractional-edges": {
+        task: "导出 PNG 前揪出半像素边缘",
+        workflow:
+          "不选中任何对象，选择 File → Export → Flag Fractional Edges 检查整幅图。此时状态栏显示“7 objects have fractional edges at 1x”。将鼠标悬停在上面可查看列表。标签会指明每处问题，例如“Button: right 0.25 px”。图形不会被移动。按 Esc 键清除标记。",
+        alt: "VectorCraft 中的图形带有橙色虚线轮廓和标明小数像素边缘的标签，状态栏上方列出七个对象。",
+      },
       "squoosh-presets": {
         task: "把照片压缩成网页横幅图",
         workflow:

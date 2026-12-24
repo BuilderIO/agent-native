@@ -128,6 +128,20 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "Suppose a line starts at 00:12 and the next one starts at 00:15. A four-second take would overlap the next cue by a second. Trim the lead-in or record a shorter line, then listen across the transition to catch a clipped final word.",
   },
+  "lightcraft-blink-compare": {
+    intro:
+      "Blink compare alternates your Select and Candidate in one pane at the same pan and zoom, so small differences catch your eye.",
+    heading: "Judge focus at 100% while the shots alternate", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Choose View → Zoom 100% and watch one petal edge. If it looks soft in only one of the shots, the label tells you which one. The Candidate here is a copy of LC01249 with Exposure at +0.55. Judge the edge by its detail, because the shots may also differ in brightness.",
+  },
+  "lightcraft-focus-peaking": {
+    intro:
+      "Focus peaking draws amber marks over the sharpest edges of a photo in the Loupe, so you can see where to check focus.",
+    heading: "Compare two takes without counting amber", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "A softer take can still light up, because each photo is marked against its own edges, up to about 8% of the frame. Choose View → Zoom 100% and compare the same ridge in both takes. “No sharp edges found” means nothing in that frame was sharp enough to mark.",
+  },
   "opendaw-strip-silence": {
     intro:
       "Cut quiet gaps out of a recording while keeping each remaining clip at its original position on the timeline.",
@@ -197,6 +211,13 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     heading: "Keep the signed back of a form", // i18n-ignore: English exercise, gated by modExample.
     example:
       "If a page marked as blank has faint initials on the back, Command-click its thumbnail on Mac or Ctrl-click it on Windows to keep it. Delete the remaining blank pages together.",
+  },
+  "photocraft-check-fringes": {
+    intro:
+      "Check fringes previews a cutout on dark and light mattes and outlines edge halos, so you can inspect them before clicking OK.",
+    heading: "Trim a halo you want gone", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "The list shows six of the seven regions, and Next takes you to the last one. Click “Light halo · 906 px”, pick the paintbrush, third from the top on the left, and the − button beside Size. Paint along that edge, then check whether the region is still listed. If you trim too much, switch to + and paint it back.",
   },
   "photocraft-darkroom": {
     intro:
@@ -281,6 +302,20 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Keep Studio as the identifier and name the new columns Workshop and Attendance. Filter the five rows by Drawing to see the 12 attendees from North and 7 from South. South’s blank Pottery entry drops out.",
     sample:
       "Studio\tDrawing\tPottery\tPrinting\nNorth\t12\t8\t6\nSouth\t7\t\t9",
+  },
+  "vectorcraft-compare-gaps": {
+    intro:
+      "Compare gaps marks the spacing that stands out in a selected row or column and shows its size beside the typical one.",
+    heading: "Close the space, then measure again", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "The 72 px gap needs to lose 48 px. Select the two tiles to its right and lower X by 48, taking the row from 600 to 552 px wide. Select all six and run Compare Gaps again. It should report “Gaps are even: 24 px”. Otherwise, recheck the X value.",
+  },
+  "vectorcraft-flag-fractional-edges": {
+    intro:
+      "Flag fractional edges outlines shapes whose edges fall between whole pixels at your export scale, so you can fix them before exporting.",
+    heading: "Nudge Dot Offset onto the pixel grid", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Dot Offset reads “left, right 0.5 px”. Select it, add 0.5 to X in Properties and run the command again. With only that shape selected, it should report “No fractional edges at 1x”. Then deselect everything and run the command once more. Six shapes should be left on the list.",
   },
   "zed-compare-syntax": {
     intro:

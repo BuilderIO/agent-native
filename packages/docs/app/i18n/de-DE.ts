@@ -186,6 +186,36 @@ const deDE = {
     univerLimit:
       "Diese Version von Univer kann keine Excel-Dateien importieren oder exportieren.",
     modGuides: {
+      "photocraft-check-fringes": {
+        task: "Halo-Säume rund um einen Freisteller finden",
+        workflow:
+          "Aktiviere in Select and Mask unter View Mode die Option Check fringes. Dieser Freisteller einer Kamera meldet „4 light · 3 dark halo regions“. Klicke auf „Dark halo · 1426 px“, um auf einer hellen Matte zu dieser Kante zu zoomen, wo sie magenta eingefärbt ist. Deaktiviere Check fringes, um zu deiner vorherigen Ansicht zurückzukehren. Die Prüfung verändert keine Pixel.",
+        alt: "Select and Mask in PhotoCraft mit aktiviertem Check fringes: ein Kamera-Freisteller auf dunkler Matte, Halo-Bereiche in Cyan und Magenta umrahmt und eine Liste der Bereiche.",
+      },
+      "lightcraft-focus-peaking": {
+        task: "Prüfen, welche Details scharf geworden sind",
+        workflow:
+          "Öffne ein Foto in der Loupe und wähle View → Loupe Overlay → Focus Peaking. In dieser Teton-Szene zeichnen bernsteinfarbene Linien die Gipfel, Wolkenränder und das Flussufer nach. Drücke Z, um hineinzuzoomen, und noch einmal, um wieder herauszuzoomen. Die Markierungen folgen beim Schwenken und Zoomen. Drücke Escape, um sie auszuschalten. Dein Foto und seine Bearbeitungen bleiben unverändert.",
+        alt: "Ein Schwarzweißfoto der Teton-Bergkette unter schweren Wolken, mit feinen bernsteinfarbenen Markierungen entlang von Gipfeln, Graten, Wolkenrändern und dem Fluss.",
+      },
+      "lightcraft-blink-compare": {
+        task: "Zwischen zwei Versionen einer Blumenaufnahme wechseln",
+        workflow:
+          "Wähle bei zwei ausgewählten Aufnahmen View → Compare und danach View → Before/After → Blink Compare. Die Aufnahmen wechseln sich immer wieder an derselben Stelle ab, und eine Beschriftung nennt die gerade gezeigte, hier „Candidate · LC01249.JPG“. Achte auf Verschiebungen an Blütenblättern und Stiel. Drücke Escape, um zur Ansicht nebeneinander zurückzukehren. Das Blinken bewertet und bearbeitet nichts.",
+        alt: "LightCraft zeigt ein Foto einer violetten Blume in einem einzigen Bereich, beschriftet mit Candidate · LC01249.JPG, über einem Filmstreifen mit zwei Versionen dieser Aufnahme.",
+      },
+      "vectorcraft-compare-gaps": {
+        task: "Die eine verrutschte Kachel in einer Reihe finden",
+        workflow:
+          "Wähle alle sechs Kacheln aus und dann Object → Align → Compare Gaps. Ein orangefarbenes Band füllt den breiten Zwischenraum, beschriftet mit „Gap 72 px, typical 24 px“, und die Statusleiste verortet ihn bei Lücke 4 von 5. Drücke Escape, um das Band auszublenden. Deine Formen und die Auswahl bleiben, wie sie waren.",
+        alt: "Sechs farbige, in einer Reihe ausgewählte Kacheln in VectorCraft, mit einem orangefarbenen Band in einem breiten Zwischenraum, beschriftet mit Gap 72 px, typical 24 px.",
+      },
+      "vectorcraft-flag-fractional-edges": {
+        task: "Kanten auf halben Pixeln vor dem PNG-Export aufspüren",
+        workflow:
+          "Wähle ohne aktive Auswahl File → Export → Flag Fractional Edges, um die ganze Zeichnung zu prüfen. Hier zeigt die Statusleiste „7 objects have fractional edges at 1x“. Fahre mit der Maus darüber, um die Liste zu sehen. Beschriftungen benennen jedes Problem, zum Beispiel „Button: right 0.25 px“. Nichts wird verschoben. Drücke Escape, um die Markierungen zu entfernen.",
+        alt: "Formen in VectorCraft mit gestrichelten orangefarbenen Umrissen und Beschriftungen zu Kanten auf Pixelbruchteilen sowie eine Liste mit sieben Objekten über der Statusleiste.",
+      },
       "squoosh-presets": {
         task: "Ein Foto für ein Webseiten-Banner verkleinern",
         workflow:

@@ -189,6 +189,36 @@ const frFR = {
     univerLimit:
       "Cette édition d’Univer ne permet pas d’importer ni d’exporter des fichiers Excel.",
     modGuides: {
+      "photocraft-check-fringes": {
+        task: "Repère les franges de halo autour d’un détourage",
+        workflow:
+          "Dans Select and Mask, coche Check fringes sous View Mode. Ce détourage d’appareil photo indique « 4 light · 3 dark halo regions ». Clique sur « Dark halo · 1426 px » pour zoomer sur ce bord sur un cache clair, où il est teinté en magenta. Décoche Check fringes pour revenir à ta vue précédente. La vérification ne modifie aucun pixel.",
+        alt: "Select and Mask dans PhotoCraft avec Check fringes activé : un appareil photo détouré sur un cache sombre, des zones de halo encadrées en cyan et magenta, et la liste des zones.",
+      },
+      "lightcraft-focus-peaking": {
+        task: "Vérifie quels détails sont nets",
+        workflow:
+          "Ouvre une photo dans la Loupe et choisis View → Loupe Overlay → Focus Peaking. Dans cette scène des Tetons, des traits ambrés suivent les sommets, le pourtour des nuages et la berge. Appuie sur Z pour zoomer, puis de nouveau pour dézoomer. Les marques suivent tes déplacements et ton zoom. Appuie sur Échap pour les désactiver. Ta photo et ses retouches restent inchangées.",
+        alt: "Une photo en noir et blanc de la chaîne des Tetons sous de lourds nuages, avec de fines marques ambrées le long des sommets, des crêtes, du bord des nuages et de la rivière.",
+      },
+      "lightcraft-blink-compare": {
+        task: "Alterne entre deux versions d’une photo de fleur",
+        workflow:
+          "Avec deux photos sélectionnées, choisis View → Compare, puis View → Before/After → Blink Compare. Elles se remplacent sans arrêt au même endroit, et une étiquette nomme celle qui est affichée, ici « Candidate · LC01249.JPG ». Guette les décalages sur les pétales et la tige. Appuie sur Échap pour revenir à l’affichage côte à côte. Le clignotement ne note et ne modifie rien.",
+        alt: "LightCraft affiche une photo de fleur violette dans un seul volet, étiquetée Candidate · LC01249.JPG, au-dessus d’une pellicule avec deux versions de cette photo.",
+      },
+      "vectorcraft-compare-gaps": {
+        task: "Trouve la tuile décalée dans une rangée",
+        workflow:
+          "Sélectionne les six tuiles et choisis Object → Align → Compare Gaps. Une bande orange remplit le grand espace, avec l’étiquette « Gap 72 px, typical 24 px », et la barre d’état le situe à l’écart 4 sur 5. Appuie sur Échap pour effacer la bande. Tes formes et ta sélection restent telles quelles.",
+        alt: "Six tuiles colorées sélectionnées en rangée dans VectorCraft, avec une bande orange dans un grand espace, étiquetée Gap 72 px, typical 24 px.",
+      },
+      "vectorcraft-flag-fractional-edges": {
+        task: "Repère les bords au demi-pixel avant un export PNG",
+        workflow:
+          "Sans rien sélectionner, choisis File → Export → Flag Fractional Edges pour vérifier tout le dessin. Ici, la barre d’état indique « 7 objects have fractional edges at 1x ». Survole-la pour afficher la liste. Des étiquettes nomment chaque problème, par exemple « Button: right 0.25 px ». Rien n’est déplacé. Appuie sur Échap pour effacer les marques.",
+        alt: "Des formes dans VectorCraft avec des contours orange en pointillés et des étiquettes indiquant les bords fractionnaires, et une liste de sept objets au-dessus de la barre d’état.",
+      },
       "squoosh-presets": {
         task: "Allège une photo pour la bannière d’une page web",
         workflow:

@@ -186,6 +186,36 @@ const enUS = {
     },
     univerLimit: "This edition of Univer cannot import or export Excel files.",
     modGuides: {
+      "photocraft-check-fringes": {
+        task: "Find halo fringes around a cutout",
+        workflow:
+          "In Select and Mask, tick Check fringes under View Mode. This camera cutout reports “4 light · 3 dark halo regions”. Click “Dark halo · 1426 px” to zoom to that edge on a light matte, where it is tinted magenta. Untick Check fringes to return to your earlier view. The check edits no pixels.",
+        alt: "Select and Mask in PhotoCraft with Check fringes on: a camera cutout on a dark matte, halo areas boxed in cyan and magenta, and regions listed.",
+      },
+      "lightcraft-focus-peaking": {
+        task: "Check which details came out sharp",
+        workflow:
+          "Open a photo in the Loupe and choose View → Loupe Overlay → Focus Peaking. In this Teton scene, amber traces the peaks, cloud rims and riverbank. Press Z to zoom in, and again to zoom back out. The marks follow your pan and zoom. Press Esc to turn them off. Your photo and its edits stay unchanged.",
+        alt: "A black and white photo of the Teton range under heavy clouds, with thin amber marks along peaks, ridges, cloud edges and the river.",
+      },
+      "lightcraft-blink-compare": {
+        task: "Flip between two versions of a flower shot",
+        workflow:
+          "With two shots selected, choose View → Compare, then View → Before/After → Blink Compare. They keep trading places in the same spot, and a label names the one showing, here “Candidate · LC01249.JPG”. Watch the petals and stem for shifts. Press Esc to return to side by side. Blinking rates and edits nothing.",
+        alt: "LightCraft showing one purple flower photo in a single pane, labeled Candidate · LC01249.JPG, above a filmstrip with two versions of that shot.",
+      },
+      "vectorcraft-compare-gaps": {
+        task: "Find the one loose tile in a row",
+        workflow:
+          "Select all six tiles and choose Object → Align → Compare Gaps. An orange band fills the wide space, labeled “Gap 72 px, typical 24 px”, and the status bar places it at gap 4 of 5. Press Esc to clear the band. Your shapes and selection stay as they were.",
+        alt: "Six colored tiles selected in a row in VectorCraft, with an orange band in one wide space labeled Gap 72 px, typical 24 px.",
+      },
+      "vectorcraft-flag-fractional-edges": {
+        task: "Catch half-pixel edges before a PNG export",
+        workflow:
+          "With nothing selected, choose File → Export → Flag Fractional Edges to check the whole drawing. Here the status bar reads “7 objects have fractional edges at 1x”. Hover it for the list. Labels name each problem, such as “Button: right 0.25 px”. Nothing gets moved. Press Esc to clear the marks.",
+        alt: "Shapes in VectorCraft with dashed orange outlines and labels giving fractional edges, and a list of seven objects above the status bar.",
+      },
       "squoosh-presets": {
         task: "Shrink a photo for a web page banner",
         workflow:
