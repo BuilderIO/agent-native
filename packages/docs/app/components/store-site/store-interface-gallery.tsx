@@ -121,7 +121,9 @@ export function InterfaceGallery({
                 referrerPolicy="no-referrer"
                 className={
                   "max-w-full rounded-md object-contain " +
-                  (side ? "aspect-[8/5] w-full" : "aspect-[5/3] w-16")
+                  (side
+                    ? "aspect-[8/5] w-full border border-[var(--b-border-default)]"
+                    : "aspect-[5/3] w-16")
                 }
               />
               {item.clip && (
