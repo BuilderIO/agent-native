@@ -35,11 +35,15 @@ export function EditorWindows({
   const [active, setActive] = useState(0);
   const step = 13 / Math.max(1, windows.length - 1);
   const offset = (windows.length - 1) * step;
-  // A clip's credit is on its app's page.
-  const credited = windows.filter(({ shot, clip, galleryCreditHref }) => {
-    const credit = pictureCredit(shot.src);
-    return !clip && credit && credit.href !== galleryCreditHref;
-  });
+  // A clip's credit takes the place of its still's. App pages credit every clip.
+  const credited = windows.flatMap(
+    ({ name, shot, clip, galleryCreditHref }) => {
+      const credit = pictureCredit(shot.src);
+      if (!credit || credit.href === galleryCreditHref) return [];
+      const src = clip ? (clip.src.split("?")[0] ?? clip.src) : shot.src;
+      return pictureCredit(src) ? [{ name, src }] : [];
+    },
+  );
   return (
     <div className="min-w-0">
       <div className="relative aspect-[8/5]">
@@ -121,10 +125,10 @@ export function EditorWindows({
       )}
       {credited.length > 0 && (
         <div className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm text-[var(--b-text-secondary)]">
-          {credited.map(({ name, shot }) => (
-            <span key={shot.src}>
+          {credited.map(({ name, src }) => (
+            <span key={src}>
               {windows.length > 1 && name + " · "}
-              <PictureCredit src={shot.src} />
+              <PictureCredit src={src} />
             </span>
           ))}
         </div>
