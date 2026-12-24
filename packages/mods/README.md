@@ -60,13 +60,15 @@ npx an-mod@latest zed zed-test-screenshot
 
 The CLI builds **My Editor** from Zed's source, as a separate app with its own settings. It isn't affiliated with Zed. It needs an-mod 0.2.5 or later. Have 16 GB of free disk space. The first install took 20 minutes and up to 13 GB on a standard GitHub Mac with an M-series chip. About 4 GB stay. When a Playwright screenshot test fails, the picture appears under the failing line. Drag across it to compare. Sign-ins and AI keys are saved unencrypted. [Setup steps](../../mods/zed/zed-test-screenshot/README.md). The editor changes are [GPL-3.0-or-later](../../mods/zed/SOURCE.md), not MIT. Reopen it with `npx an-mod@latest open zed`.
 
-### Install Agent Workbench, Canvas or Live Component for VS Code on macOS
+### Install VS Code mods on macOS
 
 The first build takes about 5 minutes. Each command fetches the pinned Code - OSS source, applies the selected mod and runs the build scripts. Add `--plan` to inspect the package first.
 
 ```sh
 npx an-mod@latest vscode vscode-agent-workbench
 npx an-mod@latest vscode vscode-canvas
+npx an-mod@latest vscode vscode-code-move
+npx an-mod@latest vscode vscode-fold-repeats
 npx an-mod@latest vscode vscode-live-component
 ```
 
@@ -75,6 +77,10 @@ npx an-mod@latest vscode vscode-live-component
 [Live Component](../../mods/vscode/vscode-live-component/README.md) renders React components inside the editor. Paste the server command printed by the installer into a terminal at the root of a trusted Vite project. Open a JSX or TSX file, run **Toggle Live Component**, then Command-drag a number to update the preview.
 
 [Canvas](../../mods/vscode/vscode-canvas/README.md) turns tabs into editable cards. Press **Control-Command-M** on Mac or **Ctrl+Alt+Space** elsewhere to open or close the map.
+
+[Fold the Boring Changes](../../mods/vscode/vscode-fold-repeats/README.md) folds a replacement that repeats across a diff into one row that says how often and in how many files. Press **Command+F7** in a diff with several files.
+
+[Watch Code Move](../../mods/vscode/vscode-code-move/README.md) shows moved code traveling to its new file and folds the lines that didn't change. Press **Option+F7** in a diff with several files.
 
 You can also supply a trusted local package path or a GitHub package path such as `owner/repo/path@commit`. Repeat the command to reuse a completed build. For a managed install, `npx an-mod@latest open vscode` reopens the current mod stack without fetching the package again.
 

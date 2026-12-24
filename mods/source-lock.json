@@ -117,6 +117,8 @@
   "vectorcraft/vectorcraft-flag-fractional-edges": "9103790a402048c93afa84c86704cbbae40ca6ab06ebbddff78c8575d27cfc7a",
   "vscode/vscode-agent-workbench": "d0d063f6970fa2cd9867805d2eb5c166c9621c778a5f8c9f2b37fcc75ae4f51e",
   "vscode/vscode-canvas": "831cd876b7c19b095e408fe73c1de2f34c2cc9a02451cc824d8d2202e63702ef",
+  "vscode/vscode-code-move": "6219be63839e1a72dbd8f94f5d95d517fd0bcac5ad75c9e3a74aeefbf024ed42",
+  "vscode/vscode-fold-repeats": "498526f92d2a797222227ccd9502c8e6d603c7849178958c67586e990b527e2c",
   "vscode/vscode-live-component": "dcc4b51b62c2d717cfc8b96cdf5503fde401ae2368ba6dc02390907ef4278fbc",
   "wordcraft/wordcraft-check-acronyms": "9c6a0df3d88dffef4e3e8ee7138015f948ef6bf879609354d8426e44f3d41cc0",
   "wordcraft/wordcraft-find-repeats": "f4ace88ae77ca5704314e2d269ecc4b8e855a03f9d329b8517a2afe0d15e9387",

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "kind": "source",
+  "id": "vscode-code-move",
+  "app": "vscode",
+  "title": "Watch Code Move",
+  "summary": "Watch moved code travel to its new file, then read only the edits.",
+  "description": "Press Option-F7 on Mac or Alt+F7 elsewhere in a diff with several files. The moved block slides to its new place and folds into a row that links both ends. Lines that also changed stay visible.",
+  "author": "Agent-Native",
+  "defaultOn": false,
+  "version": 1,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "video": "assets/demo.mp4",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+  "target": {
+    "repo": "microsoft/vscode",
+    "subdir": "."
+  },
+  "metadata": {
+    "intent": "Connect exact, unique moves across the files of a comparison. Fold only lines that are the same on both sides, keep every edit visible and bring everything back on request.",
+    "checks": [
+      {
+        "file": "src/vs/editor/common/diff/codeMoves.ts",
+        "includes": "findCodeMoves"
+      },
+      {
+        "file": "src/vs/editor/browser/widget/multiDiffEditor/codeMoveFolds.ts",
+        "includes": "moveEdited"
+      },
+      {
+        "file": "src/vs/workbench/contrib/multiDiffEditor/browser/watchCodeMove.ts",
+        "includes": "multiDiffEditor.watchCodeMove"
+      }
+    ]
+  }
+}

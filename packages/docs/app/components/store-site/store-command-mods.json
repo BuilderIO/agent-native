@@ -26,6 +26,8 @@
   "vscode-canvas",
   "vscode-live-component",
   "vscode-agent-workbench",
+  "vscode-fold-repeats",
+  "vscode-code-move",
   "figcraft-explode-layers",
   "figcraft-stress-test-text",
   "figcraft-swatch-pinning",

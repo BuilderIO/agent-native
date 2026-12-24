@@ -41,6 +41,18 @@
     "width": 1280,
     "height": 800
   },
+  "vscode-code-move": {
+    "id": "vscode-code-move",
+    "src": "/store-preview/mods/vscode-code-move.mp4?v=1f5a65a21c",
+    "width": 1280,
+    "height": 800
+  },
+  "vscode-fold-repeats": {
+    "id": "vscode-fold-repeats",
+    "src": "/store-preview/mods/vscode-fold-repeats.mp4?v=3182892de8",
+    "width": 1280,
+    "height": 800
+  },
   "vscode-live-component": {
     "id": "vscode-live-component",
     "src": "/store-preview/mods/vscode-live-component.mp4?v=e269f38df8",

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "kind": "source",
+  "id": "vscode-fold-repeats",
+  "app": "vscode",
+  "title": "Fold the Boring Changes",
+  "summary": "Fold a replacement that repeats across a large diff into one row.",
+  "description": "Press Command-F7 on Mac or Ctrl+F7 elsewhere in a diff with several files. The row says what was replaced, how often and in how many files. Open it to see every line, or unfold with one click.",
+  "author": "Agent-Native",
+  "defaultOn": false,
+  "version": 1,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "video": "assets/demo.mp4",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+  "target": {
+    "repo": "microsoft/vscode",
+    "subdir": "."
+  },
+  "metadata": {
+    "intent": "Fold exact repeats of the same word replacement in the multi-file diff. Always say what is folded and how much, keep numbers, versions and conditions visible, and never change a file.",
+    "checks": [
+      {
+        "file": "src/vs/editor/browser/widget/multiDiffEditor/repeatedEdits.ts",
+        "includes": "findRepeatedEdits"
+      },
+      {
+        "file": "src/vs/editor/browser/widget/multiDiffEditor/repeatedEditFolding.ts",
+        "includes": "countFiles("
+      },
+      {
+        "file": "src/vs/workbench/contrib/multiDiffEditor/browser/toggleRepeatedEdits.ts",
+        "includes": "multiDiffEditor.toggleRepeatedEdits"
+      }
+    ]
+  }
+}
