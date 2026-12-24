@@ -1,4 +1,5 @@
 import type { FrameCaptureScope, FrameLocation } from "./app-frames.js";
+import { normalizeDesignSourceType } from "./source-mode";
 
 export const INTERACT_LOCATION_KEY = "design-interact-location";
 export const STATE_PARAM = "an-state";
@@ -69,6 +70,15 @@ export function appFrameScope(metadata: unknown): FrameCaptureScope | null {
     typeof (scope as { nodeId?: unknown }).nodeId === "string"
     ? { nodeId: (scope as { nodeId: string }).nodeId }
     : null;
+}
+
+// Only the screen's own type counts: an untyped screen inherits the design's
+// Fusion type, and treating it as live would lock screens the server accepts.
+export function isLiveAppFrame(metadata: unknown): boolean {
+  const sourceType = normalizeDesignSourceType(
+    (metadata as { sourceType?: unknown } | null)?.sourceType,
+  );
+  return sourceType === "fusion" && appFrameScope(metadata) === null;
 }
 
 export function frameRoute(

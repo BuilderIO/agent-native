@@ -8,6 +8,7 @@ import { getFrameGroupBounds } from "@shared/canvas-math";
 import { type CodeLayerNode } from "@shared/code-layer";
 import {
   appFrameScope,
+  isLiveAppFrame,
   frameRoute,
   routeWithState,
 } from "@shared/interact-location";
@@ -57,10 +58,7 @@ import {
   getScreenFrameOriginCanvas,
   shouldPopToOverviewOnZoomChange,
 } from "../overview-camera";
-import {
-  discardPendingLiveEditCollections,
-  resolveOverviewScreenSourceType,
-} from "../pending-edits";
+import { discardPendingLiveEditCollections } from "../pending-edits";
 import { cancelPrototypeNavigationTransition } from "../prototype-navigation-transition";
 import {
   computeInteractZoomToFit,
@@ -666,12 +664,10 @@ export function useEditorModes({
   });
   const appScreenId = useMemo(
     () =>
-      overviewScreens.find(
-        (screen) =>
-          resolveOverviewScreenSourceType(screen, designSourceType) ===
-            "fusion" && !appFrameScope(screenMetadata[screen.id]),
+      overviewScreens.find((screen) =>
+        isLiveAppFrame(screenMetadata[screen.id]),
       )?.id ?? null,
-    [overviewScreens, designSourceType, screenMetadata],
+    [overviewScreens, screenMetadata],
   );
   const openAppFrameInInteract = useCallback(
     (frameId: string) => {

@@ -730,7 +730,7 @@ export default defineAction({
               height: frameSize.height,
               heightMode: fixedHeight ? "fixed" : "hug",
               heightPinned: fixedHeight,
-              // A copy without its own type inherits the design's Fusion type and reads as the live frame.
+              // Typed inline so the copy renders as a snapshot, not as the design's Fusion app frame.
               ...(refreshed ? {} : { sourceType: "inline" }),
               ...(savedCapture
                 ? {

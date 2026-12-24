@@ -25,7 +25,7 @@ import {
 } from "../shared/html-integrity.js";
 import { assertHubSpotEmailFileType } from "../shared/hubspot-email-authoring.js";
 import { isHubSpotEmailHtml } from "../shared/hubspot-email.js";
-import { appFrameScope } from "../shared/interact-location.js";
+import { isLiveAppFrame } from "../shared/interact-location.js";
 import { assertLockedLayersPreserved } from "../shared/locked-layers.js";
 import {
   SOURCE_FILE_NOT_FOUND_ERROR_CODE,
@@ -40,10 +40,7 @@ import {
   withScreenFrameTypeLayout,
   type StoredScreenFrameType,
 } from "../shared/screen-frame-type.js";
-import {
-  designSourceTypeFromData,
-  normalizeDesignSourceType,
-} from "../shared/source-mode.js";
+import { designSourceTypeFromData } from "../shared/source-mode.js";
 import type { DesignSourceType } from "../shared/source-mode.js";
 import {
   languageForSourcePath,
@@ -645,13 +642,7 @@ function refuseLiveFrameWrite(
     screenMetadata && typeof screenMetadata === "object"
       ? (screenMetadata as Record<string, unknown>)[fileId]
       : undefined;
-  // Only the screen's own type marks the live frame. A screen with no type
-  // inherits the design's Fusion type, and copies made from the live frame
-  // never get one, so they stay writable.
-  const sourceType = normalizeDesignSourceType(
-    (metadata as { sourceType?: unknown } | undefined)?.sourceType,
-  );
-  if (sourceType !== "fusion" || appFrameScope(metadata) !== null) return;
+  if (!isLiveAppFrame(metadata)) return;
   fail(
     "This is the live app and can't be edited. Copy it first: call navigate with copyLiveFrame: true, then edit the copy.",
     { errorCode: "live_frame_locked", statusCode: 409 },
