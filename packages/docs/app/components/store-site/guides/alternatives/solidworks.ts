@@ -91,7 +91,15 @@ export const solidworksAlternatives: AlternativesGuide = {
     solidcraft: {
       intro:
         "SolidCraft is a free, open-source modeler with a timeline of edits you can revisit in a browser.",
-      slides: [clipSlide(solidcraftPlate)],
+      slides: [
+        clipSlide(solidcraftPlate),
+        {
+          src: "/store-preview/guides/solidworks/cutaway-solidcraft.webp",
+          width: 1559,
+          height: 899,
+          alt: "A part in SolidCraft cut open to show its inside, with the cut faces hatched",
+        },
+      ],
       review: {
         intro:
           "If the next bracket needs a wider hole, will you be editing a sketch or working from a finished shape? SolidCraft’s guides describe both ways to start.",
