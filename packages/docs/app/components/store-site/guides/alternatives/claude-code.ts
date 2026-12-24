@@ -213,7 +213,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/claude-code/codex-session.webp",
           alt: "Codex CLI in a terminal with a request to test a currency function, eight passing tests and a short answer",
           caption:
-            "Codex CLI wrote and ran eight tests with a small AI model on the same Mac. Our first try failed: it broke the shop’s code. The shop is made up.",
+            "Codex CLI wrote and ran eight tests with a small AI model on the same Mac. Earlier tries failed, and one broke the shop’s code. The shop is made up.",
           width: 1920,
           height: 948,
         },
