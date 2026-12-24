@@ -29,6 +29,29 @@ export const appleNotes: GuideData = {
         note: "Memos has Spaces, which keep groups of notes apart, but no folders inside them.",
       },
       {
+        id: "same-notes-everywhere",
+        name: "Same notes on your phone and computer",
+        values: ["verified", "partial", "verified"],
+        note: "Changes appear on your other devices by themselves once sync is on. AFFiNE's free cloud plan covers up to 3 login devices, and the Memos copy we offer keeps notes on one Mac.",
+        sources: [
+          "https://apps.apple.com/us/app/notes/id1110145109",
+          "https://github.com/BuilderIO/agent-native-desktop/blob/6ac2ceae04dee9a441ae0492efcfe989985a38af/apps/desktop/src/electron/localWeb/memos.ts#L34-L42",
+          "https://github.com/toeverything/AFFiNE/blob/v0.27.4/README.md",
+        ],
+      },
+      {
+        id: "format-text",
+        name: "Format text",
+        values: ["verified", "verified", "verified"],
+        note: "All three have headings, bold text and lists. Memos has a formatting toolbar and shortcuts as well as Markdown.",
+        sources: [
+          "#scoring",
+          "https://usememos.com/docs/usage/writing-markdown",
+          "https://docs.affine.pro/core-concepts/elements-of-affine/blocks",
+        ],
+        tested: [0],
+      },
+      {
         id: "pictures",
         name: "Pictures inside a note",
         values: ["verified", "verified", "verified"],
@@ -299,5 +322,5 @@ export const appleNotes: GuideData = {
   takeaway:
     "**Switch to Memos** if you want a private stream of notes on your own server and enjoy running one.\n\n**Switch to AFFiNE** if you use Windows or Android too, or your notes keep turning into projects.\n\n**Who should stay with Apple Notes?** Most people with an iPhone and a Mac. It’s free, it’s already there, and it scans, records and takes handwriting. We found nothing here that does all of that. If your only worry is being locked in, export your most important notes as Markdown a few times a year.",
   method:
-    "We removed Apple Notes’ Features grade because we couldn’t confirm Windows and Linux use, offline use, or keeping notes on your own server.\n\nWe removed the Development grade for Apple Notes because Apple’s security updates date macOS releases without saying when Notes changed.\n\nAFFiNE’s Development grade fell from C to D after we excluded previews, mobile updates and version numbers without release notes.\n\nFor Memos we used its documentation, published code and user reports. Its picture shows our own made-up note in version 26.11.3.\n\nOn a Mac, we selected Markdown files, including architecture.md, for import into Apple Notes. For each note we could export, we edited the heading in AFFiNE’s desktop app and imported its Markdown export back into Apple Notes. We used Apple’s App Store description, its Mac import and export guide and reports from people who use Notes. We made the checklist and tagged notes in Apple Notes 4.13 on a Mac.\n\nEach report is one person describing their own use. We count Hacker News comments for Apple Notes and AFFiNE. We also count Linux app store reviews for AFFiNE. Lists of bug reports are never scored, because people go there when something breaks.",
+    "We removed Apple Notes’ Features grade because we couldn’t confirm Windows and Linux use, offline use, or keeping notes on your own server.\n\nWe removed the Development grade for Apple Notes because Apple’s security updates date macOS releases without saying when Notes changed.\n\nAFFiNE’s Development grade fell from C to D after we excluded previews, mobile updates and version numbers without release notes.\n\nFor Memos we used its documentation, published code and user reports. Its picture shows our own made-up note in version 26.11.3.\n\nOn a Mac, we selected Markdown files, including architecture.md, for import into Apple Notes. For each note we could export, we edited the heading in AFFiNE’s desktop app and imported its Markdown export back into Apple Notes. We used Apple’s App Store description, its Mac import and export guide and reports from people who use Notes. We made the checklist, tagged notes, and made a heading, bold text and a bulleted list in Apple Notes 4.13 on a Mac.\n\nEach report is one person describing their own use. We count Hacker News comments for Apple Notes and AFFiNE. We also count Linux app store reviews for AFFiNE. Lists of bug reports are never scored, because people go there when something breaks.",
 };
