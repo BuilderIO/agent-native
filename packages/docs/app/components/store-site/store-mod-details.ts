@@ -190,6 +190,12 @@ const comparisons: Partial<
     height: 1800,
     verifiedInApp: true,
   },
+  "figcraft-explode-layers": {
+    step: "after",
+    width: 2720,
+    height: 1700,
+    verifiedInApp: true,
+  },
   "openpencil-simulate-colorblindness": {
     step: "before",
     width: 1280,

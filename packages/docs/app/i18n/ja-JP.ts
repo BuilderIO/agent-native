@@ -225,6 +225,13 @@ const jaJP = {
         alt: "Merge shades パネルに灰色と紫と緑の似たスウォッチのグループが見える金融ダッシュボード。",
         link: "ほぼ同じ色の扱いを語る Figma デザイナー",
       },
+      "figcraft-explode-layers": {
+        task: "奥に隠れたレイヤーを選択する",
+        workflow:
+          "現在のフレームを傾けてレイヤーの間隔を広げます。隙間から見えたレイヤーを選びます。ドキュメントの内容は変わりません。",
+        beforeAlt: "平面表示でフレーム内のレイヤーが重なっています。",
+        alt: "同じフレームが 3D で傾き、レイヤーの間に隙間ができています。",
+      },
       "figcraft-simulate-colorblindness": {
         task: "グラフの色が区別できるか確認する",
         workflow:
@@ -498,6 +505,7 @@ const jaJP = {
       "notecraft-find-broken-links": "リンク切れを探す",
       "mailcraft-split-inbox": "受信トレイを分ける",
       "mailcraft-check-audience": "宛先を確認",
+      "figcraft-explode-layers": "レイヤーの分解表示",
       "vectorcraft-compare-gaps": "間隔を比較",
       "vectorcraft-flag-fractional-edges": "端数のあるエッジを検出",
       "lightcraft-focus-peaking": "ピーキング表示",
@@ -616,6 +624,8 @@ const jaJP = {
         "受信トレイ内でメーリングリストや自動通知を直接のやり取りから分けます。",
       "mailcraft-check-audience":
         "全員に返信する際、前回の返信以降に追加された宛先を外部・類似アドレス確認と合わせて強調表示します。",
+      "figcraft-explode-layers":
+        "フレームを 3D で傾け、レイヤーの間を広げて下にあるものを確認できます。",
       "vectorcraft-compare-gaps":
         "選択した図形の並びの中で、1つだけ間隔が不揃いな箇所をキャンバス上で直接マークします。",
       "vectorcraft-flag-fractional-edges":

@@ -235,6 +235,13 @@ const enUS = {
         alt: "A finance dashboard with groups of similar gray, purple and green swatches in the Merge shades panel.",
         link: "How Figma designers deal with near-identical colors",
       },
+      "figcraft-explode-layers": {
+        task: "Select a layer hidden behind another",
+        workflow:
+          "Tilt the current frame and spread its layers apart. Select the layer that was hidden. The document stays unchanged.",
+        beforeAlt: "Overlapping layers in a flat view of the frame.",
+        alt: "The same frame tilted in 3D with space between its layers.",
+      },
       "figcraft-simulate-colorblindness": {
         task: "Check whether chart colors stay distinguishable",
         workflow:
@@ -508,6 +515,7 @@ const enUS = {
       "notecraft-find-broken-links": "Find broken links",
       "mailcraft-split-inbox": "Split inbox",
       "mailcraft-check-audience": "Check audience",
+      "figcraft-explode-layers": "Explode layers",
       "vectorcraft-compare-gaps": "Compare gaps",
       "vectorcraft-flag-fractional-edges": "Flag fractional edges",
       "lightcraft-focus-peaking": "Focus peaking",
@@ -627,6 +635,8 @@ const enUS = {
         "Separate mailing lists and automated notices from direct conversations inside your Inbox.",
       "mailcraft-check-audience":
         "Highlight recipients added since the previous reply alongside external and lookalike checks on Reply All.",
+      "figcraft-explode-layers":
+        "Tilt a frame in 3D and pull its layers apart to see what’s underneath.",
       "vectorcraft-compare-gaps":
         "Mark the one uneven gap in a row of selected shapes right on the canvas.",
       "vectorcraft-flag-fractional-edges":

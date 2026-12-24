@@ -189,6 +189,7 @@ export const mods = [
     width: 2880,
     height: 1800,
   },
+  { id: "figcraft-explode-layers", app: "figcraft", width: 2720, height: 1700 },
   {
     id: "figcraft-stress-test-text",
     app: "figcraft",
@@ -909,6 +910,7 @@ export function modImage(mod: Mod) {
 }
 export const illustratedMods = [
   "photocraft-darkroom",
+  "figcraft-explode-layers",
   "pdfcraft-find-blanks",
   "zed-open-workspace",
   "opendaw-strip-silence",

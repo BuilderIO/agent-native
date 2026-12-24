@@ -234,6 +234,14 @@ const deDE = {
         alt: "Ein Finanz-Dashboard mit Gruppen ähnlicher grauer, violetter und grüner Farbflächen im Panel Merge shades.",
         link: "Wie Figma-Designer mit fast identischen Farben umgehen",
       },
+      "figcraft-explode-layers": {
+        task: "Eine verdeckte Ebene auswählen",
+        workflow:
+          "Kippe den aktuellen Frame und zieh seine Ebenen auseinander. Wähle die freigelegte Ebene aus. Das Dokument bleibt unverändert.",
+        beforeAlt:
+          "Übereinanderliegende Ebenen in der flachen Ansicht des Frames.",
+        alt: "Der gekippte Frame mit Abstand zwischen den Ebenen in 3D.",
+      },
       "figcraft-simulate-colorblindness": {
         task: "Prüfen, ob Diagrammfarben unterscheidbar bleiben",
         workflow:
@@ -507,6 +515,7 @@ const deDE = {
       "notecraft-find-broken-links": "Defekte Links finden",
       "mailcraft-split-inbox": "Geteilter Posteingang",
       "mailcraft-check-audience": "Empfänger prüfen",
+      "figcraft-explode-layers": "Ebenen auseinanderziehen",
       "vectorcraft-compare-gaps": "Abstände vergleichen",
       "vectorcraft-flag-fractional-edges": "Gebrochene Kanten markieren",
       "lightcraft-focus-peaking": "Schärfe-Peaking",
@@ -627,6 +636,8 @@ const deDE = {
         "Trenne Mailinglisten und automatische Benachrichtigungen im Posteingang sauber von direkten Unterhaltungen.",
       "mailcraft-check-audience":
         "Hebe bei Allen antworten seit der letzten Antwort hinzugefügte Empfänger samt Prüfungen auf externe und ähnliche Adressen hervor.",
+      "figcraft-explode-layers":
+        "Kippe einen Frame in 3D und zieh die Ebenen auseinander, um darunterzuschauen.",
       "vectorcraft-compare-gaps":
         "Markiere direkt auf der Zeichenfläche den einen ungleichmäßigen Abstand in einer Reihe ausgewählter Formen.",
       "vectorcraft-flag-fractional-edges":
