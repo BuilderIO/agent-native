@@ -50,10 +50,10 @@ index a5c2ceb4cc6c3f62ec1a20a81bebde7ca5d2a9b8..a51d071a604f86fab7c55ea2fbb2a027
  	const onRepository = () => commands.executeCommand('setContext', 'gitOpenRepositoryCount', `${model.repositories.length}`);
 diff --git a/extensions/git/src/peelGitHub.ts b/extensions/git/src/peelGitHub.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..dd01e148b9af9211bf84b1fec305881020a03ed4
+index 0000000000000000000000000000000000000000..5f5faf22d002d3a172b2f7d4d2d16bc9f0087b5d
 --- /dev/null
 +++ b/extensions/git/src/peelGitHub.ts
-@@ -0,0 +1,163 @@
+@@ -0,0 +1,184 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -128,15 +128,36 @@ index 0000000000000000000000000000000000000000..dd01e148b9af9211bf84b1fec3058810
 +	return { id: '#' + pr.number, title: pr.title, base: pr.base.sha, head: pr.head.sha };
 +}
 +
-+// The named pull refs are partial clones. Negotiating them as "have" can make
-+// upload-pack omit explicitly requested blobs that are reachable but absent locally.
-+// Use this only for object IDs already checked as missing, never for branch refs.
++export function fetchFailure(error: unknown): 'timeout' | 'missingRef' | 'failed' {
++	const detail = error as { stderr?: string; message?: string; code?: string } | undefined;
++	const text = (detail?.stderr ?? '') + ' ' + (detail?.message ?? '');
++	if (detail?.code === 'ETIMEDOUT' || /timed? out|timeout|too slow|curl 28\b/i.test(text)) {
++		return 'timeout';
++	}
++	return /couldn't find remote ref refs\/heads\/gh\//i.test(text) ? 'missingRef' : 'failed';
++}
++
++// Recheck the local object store on each explicit open. A failed transfer may
++// have delivered some objects, but the comparison needs all of them.
 +export async function fetchMissingObjects(exec: (args: string[], input: string) => Promise<string>, ids: string[], kind: 'commit' | 'blob'): Promise<void> {
 +	if (!ids.length) {
 +		return;
 +	}
++	const missing = async (wanted: string[]) => {
++		const info = await exec(['cat-file', '--batch-check=%(objectname)'], wanted.join('\n') + '\n');
++		const rows = info.trim().split('\n');
++		return wanted.filter((id, i) => rows[i] !== id);
++	};
++	const pending = await missing(ids);
++	if (!pending.length) {
++		return;
++	}
++	// Partial pull heads can otherwise suppress blobs that are missing locally.
 +	const depth = kind === 'commit' ? ['--depth=1'] : [];
-+	await exec(['fetch', '--no-tags', '--no-write-fetch-head', '--refetch', ...depth, '--filter=blob:none', '--no-auto-maintenance', '--stdin', 'origin'], ids.join('\n') + '\n');
++	await exec(['fetch', '--no-tags', '--no-write-fetch-head', '--refetch', ...depth, '--filter=blob:none', '--no-auto-maintenance', '--stdin', 'origin'], pending.join('\n') + '\n');
++	if ((await missing(pending)).length) {
++		throw new Error('GitHub did not send the whole stack. Run Peel the Stack again to resume the download.');
++	}
 +}
 +
 +interface Head {
@@ -372,10 +393,10 @@ index 0000000000000000000000000000000000000000..18f3121b4466cffa40c5d287cfd5b87c
 +}
 diff --git a/extensions/git/src/peelSource.ts b/extensions/git/src/peelSource.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..27c337b6e1d1e95cba38184aafb59e6c4fa24438
+index 0000000000000000000000000000000000000000..f1417726fb4ab1d39c298462c53ebb6956fc9f39
 --- /dev/null
 +++ b/extensions/git/src/peelSource.ts
-@@ -0,0 +1,248 @@
+@@ -0,0 +1,255 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -386,9 +407,11 @@ index 0000000000000000000000000000000000000000..27c337b6e1d1e95cba38184aafb59e6c
 +import { join, basename } from 'path';
 +import { devNull } from 'os';
 +import { authentication, CancellationError, CancellationToken, l10n, Progress, window } from 'vscode';
-+import { discover, fetchMissingObjects, fromPull, readResponse, sessionToken, withSavedStack } from './peelGitHub';
++import { discover, fetchFailure, fetchMissingObjects, fromPull, readResponse, sessionToken, withSavedStack } from './peelGitHub';
 +import type { Git } from './git';
 +import { parseStack, PeelHistory, StackLayer } from './peelHistory';
++
++class MissingRemoteRef extends Error { }
 +
 +type Report = Progress<{ message: string }>;
 +type RunGit = (...args: string[]) => Promise<string>;
@@ -466,7 +489,7 @@ index 0000000000000000000000000000000000000000..27c337b6e1d1e95cba38184aafb59e6c
 +			try {
 +				await fetchRefs(['+refs/heads/' + ref + ':' + dest], count);
 +			} catch (error) {
-+				if (token.isCancellationRequested) {
++				if (token.isCancellationRequested || !(error instanceof MissingRemoteRef)) {
 +					throw error;
 +				}
 +				return [];
@@ -549,7 +572,17 @@ index 0000000000000000000000000000000000000000..27c337b6e1d1e95cba38184aafb59e6c
 +				GIT_HTTP_LOW_SPEED_LIMIT: '1', GIT_HTTP_LOW_SPEED_TIME: '60'
 +			} : { GIT_NO_LAZY_FETCH: '1' }
 +		}).catch(error => {
-+			throw token.isCancellationRequested || args[0] !== 'fetch' ? error : new Error(l10n.t('Couldn\'t download the commits from GitHub. Try again.'));
++			if (token.isCancellationRequested || args[0] !== 'fetch') {
++				throw error;
++			}
++			switch (fetchFailure(error)) {
++				case 'timeout':
++					throw new Error(l10n.t('The GitHub download timed out. Check your connection and run Peel the Stack again to resume.'));
++				case 'missingRef':
++					throw new MissingRemoteRef(l10n.t('The original stack branch is no longer available.'));
++				default:
++					throw new Error(l10n.t('Couldn\'t download the stack from GitHub. Check your connection and try again.'));
++			}
 +		});
 +		return result.stdout;
 +	};
@@ -575,15 +608,8 @@ index 0000000000000000000000000000000000000000..27c337b6e1d1e95cba38184aafb59e6c
 +		if (!layers.length || !layers.every(layer => [layer.base, layer.head].every(sha => /^[0-9a-f]{40}$/.test(sha)))) {
 +			throw new Error(l10n.t('Invalid GitHub revision.'));
 +		}
-+		const missing = async (ids: string[]) => {
-+			if (!ids.length) {
-+				return [];
-+			}
-+			const info = await exec(['cat-file', '--batch-check=%(objectname)'], ids.join('\n') + '\n');
-+			return info.trim().split('\n').filter(line => line.endsWith(' missing')).map(line => line.split(' ')[0]);
-+		};
-+		const pending = await missing([...new Set(layers.flatMap(layer => [layer.base, layer.head]))]);
-+		await fetchMissingObjects(exec, pending, 'commit');
++		const commits = [...new Set(layers.flatMap(layer => [layer.base, layer.head]))];
++		await fetchMissingObjects(exec, commits, 'commit');
 +		// Also resume after an interrupted blob fetch without requesting objects already on disk.
 +		const blobs = new Set<string>();
 +		for (const { base, head } of layers) {
@@ -598,8 +624,7 @@ index 0000000000000000000000000000000000000000..27c337b6e1d1e95cba38184aafb59e6c
 +			}
 +		}
 +		blobs.delete('0'.repeat(40));
-+		const needed = await missing([...blobs]);
-+		await fetchMissingObjects(exec, needed, 'blob');
++		await fetchMissingObjects(exec, [...blobs], 'blob');
 +	} else {
 +		layers = await localLayers(spec, run);
 +	}
@@ -617,6 +642,9 @@ index 0000000000000000000000000000000000000000..27c337b6e1d1e95cba38184aafb59e6c
 +			previousTree = head;
 +		}
 +		history.append(await run('diff', '--no-color', '--no-renames', '--no-ext-diff', '--no-textconv', '--patch-with-raw', '-z', '--unified=100000000', layer.base, layer.head, '--'));
++	}
++	if (token.isCancellationRequested) {
++		throw new CancellationError();
 +	}
 +	if (github && fresh) {
 +		const file = join(folder, 'stack-' + Number(github[2]) + '.json');
@@ -853,17 +881,17 @@ index 0000000000000000000000000000000000000000..9d24e5dc3aa1c49a3ddc73c1b0839590
 +}
 diff --git a/extensions/git/src/test/peelGitHub.test.ts b/extensions/git/src/test/peelGitHub.test.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..d6a77f1230085d4de42896a05f5160edaf358344
+index 0000000000000000000000000000000000000000..df2063c2e43d140f727d5801fbdb09bf97cf757d
 --- /dev/null
 +++ b/extensions/git/src/test/peelGitHub.test.ts
-@@ -0,0 +1,121 @@
+@@ -0,0 +1,145 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
 + *--------------------------------------------------------------------------------------------*/
 +
 +import * as assert from 'assert';
-+import { discover, fetchMissingObjects, GitHubLimit, readResponse, sessionToken, withSavedStack } from '../peelGitHub';
++import { discover, fetchFailure, fetchMissingObjects, GitHubLimit, readResponse, sessionToken, withSavedStack } from '../peelGitHub';
 +
 +suite('Peel the Stack • GitHub', () => {
 +	const parent = {
@@ -876,20 +904,44 @@ index 0000000000000000000000000000000000000000..d6a77f1230085d4de42896a05f5160ed
 +	const heads = async (ids: number[]) => ids.map(id => ({ sha: id === 8 ? 'b' : 'c', tree: String(id) }));
 +	const originals = async () => [];
 +
-+	test('missing blobs bypass negotiation with partial pull heads in one fetch', async () => {
-+		const calls: string[][] = [];
++	test('a stalled download stops the open, then a manual retry requests only missing objects', async () => {
 +		const ids = ['a'.repeat(40), 'b'.repeat(40)];
++		const fetched: string[][] = [];
++		const local = new Set<string>();
++		const stall = Object.assign(new Error('git failed'), { stderr: 'curl 28 Operation too slow' });
 +		const exec = async (args: string[], input: string) => {
-+			calls.push(args);
-+			assert.strictEqual(input, ids.join('\n') + '\n');
++			const wanted = input.trim().split('\n');
++			if (args[0] === 'cat-file') {
++				return wanted.map(id => local.has(id) ? id : id + ' missing').join('\n');
++			}
++			assert.ok(args.includes('--refetch') && args.includes('--stdin') && args.includes('--depth=1'));
++			fetched.push(wanted);
++			local.add(wanted[0]);
++			if (fetched.length === 1) {
++				throw stall;
++			}
 +			return '';
 +		};
-+		await fetchMissingObjects(exec, [], 'blob');
-+		await fetchMissingObjects(exec, ids, 'blob');
-+		assert.strictEqual(calls.length, 1);
-+		assert.ok(calls[0].includes('--refetch') && calls[0].includes('--stdin'));
++		assert.strictEqual(fetchFailure(stall), 'timeout');
++		await assert.rejects(fetchMissingObjects(exec, ids, 'commit'), (error: unknown) => error === stall);
++		assert.deepStrictEqual(fetched, [ids]);
 +		await fetchMissingObjects(exec, ids, 'commit');
-+		assert.ok(calls[1].includes('--depth=1') && calls[1].includes('--filter=blob:none'));
++		await fetchMissingObjects(exec, ids, 'commit');
++		assert.deepStrictEqual(fetched, [ids, [ids[1]]]);
++	});
++
++	test('a successful Git exit with missing blobs cannot produce a partial stack', async () => {
++		const id = 'a'.repeat(40);
++		let calls = 0;
++		await assert.rejects(fetchMissingObjects(async args => {
++			if (args[0] === 'cat-file') {
++				return id + ' missing\n';
++			}
++			assert.ok(args.includes('--refetch') && !args.includes('--depth=1'));
++			calls++;
++			return '';
++		}, [id], 'blob'), /whole stack/);
++		assert.strictEqual(calls, 1);
 +	});
 +
 +	test('a missing provider or a signed-out profile allows anonymous access', async () => {

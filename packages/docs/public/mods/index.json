@@ -1206,9 +1206,9 @@
         "id": "vscode-peel-stack",
         "version": 1,
         "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
-        "manifest": "2801381d4bb81b5abc3fd1c3753d21ba3469e2eee2e05a3dff5ff800d733d493",
-        "patch": "9a92c72140c1caa9f1c19801b0d03565779a6810c9bff6741c34ae7b317da777",
-        "identity": "9a92c72140c1caa9f1c19801b0d03565779a6810c9bff6741c34ae7b317da777"
+        "manifest": "6232e21a9b7d255f7a800c74be864d6a507e6ade58beb811fec57d353e6b20cd",
+        "patch": "e6fb3858ddc36d758e342e1636e1f5fe2104f5a31a870cee6ce1cd64a1ba7f4c",
+        "identity": "e6fb3858ddc36d758e342e1636e1f5fe2104f5a31a870cee6ce1cd64a1ba7f4c"
       }
     },
     {

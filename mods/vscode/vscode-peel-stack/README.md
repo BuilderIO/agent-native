@@ -7,7 +7,7 @@ See a stack of pull requests as one diff. Then pull a number out of the strip to
 
 ## Install on macOS
 
-Have **12 GB of free disk space**. The first install takes about **5 minutes** and uses about 7 GB, measured on a standard GitHub Mac with an M-series chip. Opening it again takes a few seconds. The CLI compiles [Code - OSS 1.151.1](https://github.com/microsoft/vscode/tree/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d) from source under its MIT license. You need internet access, Git with an author identity, Node.js 22.18 or newer, npm and Xcode Command Line Tools. The build uses Node 24 and pnpm 12.26.0, which the CLI caches through npm if needed. The build also downloads files from GitHub. If it reports GitHub's hourly download limit, wait an hour or set `GITHUB_TOKEN`, then run the command again.
+Installing both review mods together took **5 minutes** on a GitHub-hosted Mac. The build used **5.8 GiB** in addition to the source and downloads. The CLI compiles [Code - OSS 1.151.1](https://github.com/microsoft/vscode/tree/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d) from source under its MIT license. You need internet access, Git with an author identity, Node.js 22.18 or newer, npm and Xcode Command Line Tools. The build uses Node 24 and pnpm 12.26.0, which the CLI caches through npm if needed. The build also downloads files from GitHub. If it reports GitHub's hourly download limit, wait an hour or set `GITHUB_TOKEN`, then run the command again.
 
 ```sh
 npx an-mod@latest vscode vscode-peel-stack
@@ -40,7 +40,7 @@ Click into the code to select, edit, undo or use Find. **⌥F5** and **⇧⌥F5*
 
 For a pull request, the editor reads the public details from `api.github.com` and downloads the commits from `github.com` with Git. If you're already signed in to GitHub in the editor, it uses that sign-in for the details without asking. Otherwise [GitHub's limit for signed-out requests](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) applies. If you reach it, the editor shows when to try again, or opens the last saved version of the stack.
 
-Opening the 21 pull requests in the PyTorch example took about SECONDS seconds on a standard GitHub Mac. The editor keeps the downloaded commits and reuses a stack for an hour.
+The 21 pull requests in the PyTorch example opened in about 13 seconds on one GitHub-hosted Mac. On another run the download timed out. If that happens, check your connection and run **Git: Peel the Stack** again. The editor keeps downloaded objects and reuses a complete stack for an hour.
 
 Local stacks don't use the network. They need a trusted folder and the built-in Git extension.
 
