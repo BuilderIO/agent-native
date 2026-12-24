@@ -37,6 +37,9 @@ function installBootstrap(
   sessionStorageThrows = false,
   onLine = true,
   readyState: DocumentReadyState = "loading",
+  fetchRecovery: () => Promise<{ status: number }> = async () => ({
+    status: 200,
+  }),
 ) {
   const windowListeners = new Map<string, () => void>();
   let onError: ((event: BootstrapResourceError) => void) | undefined;
@@ -50,8 +53,10 @@ function installBootstrap(
   };
   const assign = vi.fn();
   const reload = vi.fn();
+  const replace = vi.fn();
   const location = {
     assign,
+    replace,
     reload,
     href,
     hostname: new URL(href).hostname,
@@ -62,6 +67,7 @@ function installBootstrap(
     Date: { now: () => 2_000_000 },
     URL,
     URLSearchParams,
+    fetch: fetchRecovery,
     window: windowState,
     document: {
       readyState,
@@ -94,6 +100,7 @@ function installBootstrap(
     location,
     onError,
     reload,
+    replace,
     sessionValues,
     windowListeners,
     windowState,
@@ -125,39 +132,71 @@ function stylesheetFailure(href: string): BootstrapResourceError {
 }
 
 describe("route chunk recovery bootstrap", () => {
-  it("loads a fresh page once when the build's stylesheet is gone", () => {
-    const { assign, onError } = installBootstrap();
+  it("loads a fresh page once when the build's stylesheet is gone", async () => {
+    const { onError, replace } = installBootstrap();
 
     onError(stylesheetFailure("https://example.test/assets/global-1a2b.css"));
     onError(stylesheetFailure("https://example.test/assets/tokens-3c4d.css"));
 
-    expect(assign).toHaveBeenCalledOnce();
-    expect(new URL(assign.mock.calls[0]?.[0]).pathname).toBe(
+    await vi.waitFor(() => expect(replace).toHaveBeenCalledOnce());
+    expect(new URL(replace.mock.calls[0]?.[0]).pathname).toBe(
       `/apps${CHUNK_RECOVERY_PATH_SUFFIX}`,
     );
   });
 
-  it("does not retry a missing stylesheet on the recovery page", () => {
-    const { assign, onError } = installBootstrap(
+  it.each([
+    ["answers with an error", async () => ({ status: 500 })],
+    [
+      "can't be reached",
+      async () => {
+        throw new TypeError("Failed to fetch");
+      },
+    ],
+  ])(
+    "keeps the readable page when the fresh one %s",
+    async (_name, fetchRecovery) => {
+      const { assign, onError, replace, windowState } = installBootstrap(
+        undefined,
+        undefined,
+        false,
+        true,
+        "loading",
+        fetchRecovery,
+      );
+
+      onError(stylesheetFailure("https://example.test/assets/global-1a2b.css"));
+      expect(windowState[STALE_CHUNK_NAVIGATING_AT_KEY]).toBeDefined();
+
+      await vi.waitFor(() =>
+        expect(windowState[STALE_CHUNK_NAVIGATING_AT_KEY]).toBeUndefined(),
+      );
+      expect(assign).not.toHaveBeenCalled();
+      expect(replace).not.toHaveBeenCalled();
+    },
+  );
+
+  it("does not retry a missing stylesheet on the recovery page, even once its address is restored", () => {
+    const { location, onError, sessionValues } = installBootstrap(
       `https://example.test/apps${CHUNK_RECOVERY_PATH_SUFFIX}`,
     );
+    location.href = "https://example.test/apps";
 
     onError(stylesheetFailure("https://example.test/assets/global-1a2b.css"));
 
-    expect(assign).not.toHaveBeenCalled();
+    expect(sessionValues.has(STALE_CHUNK_RELOAD_AT_KEY)).toBe(false);
   });
 
   it("ignores stylesheets that are not the build's own", () => {
-    const { assign, onError } = installBootstrap();
+    const { onError, sessionValues } = installBootstrap();
 
     onError(stylesheetFailure("https://example.test/theme.css"));
     onError(stylesheetFailure("https://cdn.example/assets/global-1a2b.css"));
 
-    expect(assign).not.toHaveBeenCalled();
+    expect(sessionValues.has(STALE_CHUNK_RELOAD_AT_KEY)).toBe(false);
   });
 
   it("does not reload a page already in use for a late stylesheet", () => {
-    const { assign, onError } = installBootstrap(
+    const { onError, sessionValues } = installBootstrap(
       undefined,
       undefined,
       false,
@@ -167,7 +206,7 @@ describe("route chunk recovery bootstrap", () => {
 
     onError(stylesheetFailure("https://example.test/assets/dialog-1a2b.css"));
 
-    expect(assign).not.toHaveBeenCalled();
+    expect(sessionValues.has(STALE_CHUNK_RELOAD_AT_KEY)).toBe(false);
   });
 
   it("keeps the page offline and retries the original URL once back online", () => {

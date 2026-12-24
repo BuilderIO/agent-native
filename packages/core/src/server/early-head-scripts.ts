@@ -22,7 +22,7 @@ export function installEarlyHeadScripts(
 
         if (!injected) {
           const headOpenMatch = HEAD_OPEN_PATTERN.exec(pending);
-          if (!headOpenMatch || headOpenMatch.index === undefined) return;
+          if (!headOpenMatch) return;
 
           const headEnd = headOpenMatch.index + headOpenMatch[0].length;
           controller.enqueue(encoder.encode(pending.slice(0, headEnd) + tags));
@@ -37,19 +37,6 @@ export function installEarlyHeadScripts(
       },
       flush(controller) {
         pending += decoder.decode();
-
-        if (!injected) {
-          const headOpenMatch = HEAD_OPEN_PATTERN.exec(pending);
-          if (headOpenMatch && headOpenMatch.index !== undefined) {
-            const headEnd = headOpenMatch.index + headOpenMatch[0].length;
-            controller.enqueue(
-              encoder.encode(pending.slice(0, headEnd) + tags),
-            );
-            pending = pending.slice(headEnd);
-            injected = true;
-          }
-        }
-
         if (pending) controller.enqueue(encoder.encode(pending));
       },
     }),

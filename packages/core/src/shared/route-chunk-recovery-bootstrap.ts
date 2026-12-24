@@ -45,7 +45,9 @@ export function isLegacyChunkRecoveryRequest(url: URL): boolean {
 //
 // A stylesheet counts only while the document loads, and only from the build's
 // assets directory: another same-origin stylesheet that is always missing would
-// send every page load through recovery.
+// send every page load through recovery. The page is still readable without it,
+// so recovery first checks that the fresh page loads, and a page that is itself
+// the result of recovery never tries again.
 export const ROUTE_CHUNK_RECOVERY_BOOTSTRAP_SCRIPT = `(()=>{
 const queryParam=${JSON.stringify(CHUNK_RECOVERY_QUERY_PARAM)};
 const queryValue=${JSON.stringify(CHUNK_RECOVERY_QUERY_VALUE)};
@@ -60,12 +62,14 @@ const offlineKey=${JSON.stringify(OFFLINE_RETRY_KEY)};
 const offlineListeningKey=${JSON.stringify(OFFLINE_RETRY_LISTENING_KEY)};
 const exhaustedKey=${JSON.stringify(STALE_CHUNK_EXHAUSTED_KEY)};
 const exhaustedEvent=${JSON.stringify(STALE_CHUNK_RECOVERY_EXHAUSTED_EVENT)};
+const startedAt=new URL(location.href);
+const startedOnRecovery=startedAt.pathname.endsWith(pathSuffix)||startedAt.pathname.endsWith(pathSuffix+"/")||startedAt.searchParams.get(queryParam)===queryValue;
 document.addEventListener("error",event=>{
 const target=event.target;
 const tag=target?.tagName?.toUpperCase();
 const failedModuleScript=tag==="SCRIPT"&&target.type?.toLowerCase()==="module";
 const failedModulePreload=tag==="LINK"&&/(?:^|\\s)modulepreload(?:\\s|$)/i.test(target.getAttribute?.("rel")||target.rel||"")&&!target.hasAttribute?.(warmupAttr);
-const failedStylesheet=tag==="LINK"&&/(?:^|\\s)stylesheet(?:\\s|$)/i.test(target.getAttribute?.("rel")||target.rel||"")&&/\\/assets\\/[^?#]+\\.css(?:[?#]|$)/.test(target.href||"")&&document.readyState!=="complete";
+const failedStylesheet=!startedOnRecovery&&tag==="LINK"&&/(?:^|\\s)stylesheet(?:\\s|$)/i.test(target.getAttribute?.("rel")||target.rel||"")&&/\\/assets\\/[^?#]+\\.css(?:[?#]|$)/.test(target.href||"")&&document.readyState!=="complete";
 if(!failedModuleScript&&!failedModulePreload&&!failedStylesheet||/AgentNativeDesktop/i.test(navigator.userAgent))return;
 const url=new URL(location.href);
 const embed=window[externalEmbedKey];
@@ -118,6 +122,15 @@ const recoveryHash=new URLSearchParams();
 recoveryHash.set(cacheBusterParam,now.toString(36));
 recoveryHash.set(originalHashParam,originalHash);
 url.hash=recoveryHash.toString();
+if(failedStylesheet){
+const from=location.href;
+event.stopImmediatePropagation();
+fetch(url.href,{cache:"no-store"}).then(response=>{
+if(response.status<500&&location.href===from)location.replace(url.href);
+else delete window[navigatingKey];
+}).catch(()=>{delete window[navigatingKey];});
+return;
+}
 try{location.assign(url.href);}catch(error){delete window[navigatingKey];throw error;}
 event.stopImmediatePropagation();
 },true);

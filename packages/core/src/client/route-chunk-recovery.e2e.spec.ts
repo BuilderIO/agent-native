@@ -254,10 +254,26 @@ describe("stale chunk recovery in a real browser", () => {
     await waitForBuild(page, "B");
     expect(await textColor()).toBe("rgb(1, 2, 3)");
     expect(page.url()).toBe(address);
+    // The check that the fresh page loads, then the page itself.
     expect(documents).toEqual([
       "A /inbox",
       "B /inbox/__agent-native-chunk-recovery",
+      "B /inbox/__agent-native-chunk-recovery",
     ]);
+  });
+
+  it("keeps the readable page when the fresh one fails to load", async () => {
+    deploy.styled = true;
+    missing.add("/assets/main-A.css");
+    const recovery = page.waitForRequest(/__agent-native-chunk-recovery/);
+    await page.route(/__agent-native-chunk-recovery/, (route) => route.abort());
+
+    await page.goto(`${origin}/inbox`);
+    await recovery;
+    await page.waitForLoadState("networkidle");
+
+    expect(await page.textContent("button")).toBe("Panel");
+    expect(documents).toEqual(["A /inbox"]);
   });
 
   it("tries only once when the fresh page has no stylesheet either", async () => {
@@ -265,12 +281,14 @@ describe("stale chunk recovery in a real browser", () => {
     missing.add("/assets/main-A.css");
 
     await page.goto(`${origin}/inbox`).catch(() => null);
+    await expect.poll(() => documents.length).toBe(3);
     await page.waitForURL(`${origin}/inbox`);
     await waitForBuild(page, "A");
     await page.waitForLoadState("networkidle");
 
     expect(documents).toEqual([
       "A /inbox",
+      "A /inbox/__agent-native-chunk-recovery",
       "A /inbox/__agent-native-chunk-recovery",
     ]);
   });

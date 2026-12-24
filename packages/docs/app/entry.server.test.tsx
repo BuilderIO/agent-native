@@ -46,7 +46,9 @@ describe("docs document entry", () => {
     const response = await render("https://www.agent-native.com/");
     const html = await response.text();
 
-    expect(response.headers.get("content-type")).toBe("text/html");
+    expect(response.headers.get("content-type")).toBe(
+      "text/html; charset=utf-8",
+    );
     expect(count(html, "gtm.js?id=")).toBe(1);
     expect(html).toContain('"GTM-UNITTEST123"');
     expect(count(html, "data-agent-native-consent>")).toBe(1);

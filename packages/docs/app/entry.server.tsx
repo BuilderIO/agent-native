@@ -63,7 +63,7 @@ export default async function handleRequest(
       await body.allReady;
     }
 
-    responseHeaders.set("Content-Type", "text/html");
+    responseHeaders.set("Content-Type", "text/html; charset=utf-8");
     const shell = installEarlyHeadScripts(body, CHUNK_RECOVERY_BOOTSTRAP_TAG);
     // Prerendering calls this handler directly, never the Nitro page route,
     // so the analytics tags must be injected here or every static page ships
