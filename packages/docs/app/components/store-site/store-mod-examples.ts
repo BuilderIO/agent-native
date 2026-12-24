@@ -5,7 +5,9 @@ export type ModExample = {
   heading: string;
   example: string;
   sample?: string;
-  language?: "typescript" | "json";
+  language?: "typescript" | "json" | "latex";
+  /** The steps mention the sample, so translated pages show it too. */
+  sampleInSteps?: true;
 };
 
 const examples: Partial<Record<Mod["id"], ModExample>> = {
@@ -15,6 +17,13 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     heading: "Give a teammate a release plan they can edit", // i18n-ignore: English exercise, gated by modExample.
     example:
       "Export a release plan with a page for each milestone. Your teammate can edit the checklists in any text editor, and your original pages stay in AppFlowy.",
+  },
+  "code-server-modern-workbench": {
+    intro:
+      "Select some code and press Cmd+K, or Ctrl+K on Windows and Linux, to ask an agent about it without leaving the editor.",
+    heading: "Use another Cmd+K shortcut on selected code", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Say you want to comment out lines 22–28 with Cmd+K, then Cmd+C. The first shortcut opens the question box. Leave it empty and press Cmd+C: the box closes and your shortcut runs. Use Ctrl in place of Cmd on Windows and Linux. With nothing selected, the question box never opens.",
   },
   "code-server-vertical-tabs": {
     intro: "A searchable sidebar lists open files by editor group.",
@@ -36,6 +45,13 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "Select the window and find Code Window in the panel on the left. Change TypeScript to Python, and a title that still says app.ts becomes main.py. Switch Code theme from Dark to Light for a handout that will be printed. If a long line wraps, drag the window wider. The language list also has JavaScript, Rust, JSON, Bash and CSS.",
   },
+  "excalidraw-dark": {
+    intro:
+      "Fixed Dark Mode follows Desktop’s theme with a true black canvas, keeps photos true to color and matches six-digit hex colors in the picker.",
+    heading: "Check a color before you share the board", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Open the menu, find Canvas background and click the current color. In dark mode, the Hex code field shows the color as it looks in the dark, so a white canvas should read 000000. If you pick a new color, use all six digits, then switch Desktop to light and check the board there too.",
+  },
   "excalidraw-export-grid": {
     intro:
       "Include the background grid when you export a drawing or copy it as an image.",
@@ -49,6 +65,16 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "In “Send the final drawings by Friday at noon,” highlight “Friday at noon” in yellow. The highlight stays with the deadline as you edit the sentence or resize the text box.",
   },
+  "excalidraw-insert-equation": {
+    intro:
+      "Insert equation turns LaTeX you type into a sharp equation on your board, one you can reopen and edit later.",
+    heading: "Turn it into the variance formula", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Right-click the formula and choose Edit equation. Replace the text with \\sigma^2 = \\frac{1}{N}\\sum_{i=1}^{N}(x_i - \\mu)^2 and click Apply. If you see “Check the LaTeX and try again.”, look for a missing brace or a stray dollar sign. Undo brings back the previous formula.",
+    language: "latex",
+    sample: "\\sigma = \\sqrt{\\frac{1}{N}\\sum_{i=1}^{N}(x_i - \\mu)^2}",
+    sampleInSteps: true,
+  },
   "excalidraw-paste-table": {
     intro:
       "The grid is made of editable shapes and labels. You can move it as a group, ungroup it to rearrange cells, or keep editing it after removing the mod.",
@@ -57,6 +83,13 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Paste the table beside your roadmap. If Mobile search slips to May 12, edit the date directly on the canvas. If you don’t see Table when you paste, use a rectangular range with at most 1,000 cells.",
     sample:
       "Workstream\tOwner\tMilestone\tStatus\nOnboarding\tMina\tMay 06\tIn review\nMobile search\tLeon\tMay 09\tIn progress\nReporting\tAri\tMay 14\tReady\nHelp center\tNoor\tMay 21\tPlanned",
+  },
+  "excalidraw-select-branch": {
+    intro:
+      "Select branch picks up a box together with the boxes its attached arrows lead to, so you can recolor or move that part of a flowchart at once.",
+    heading: "When Select branch is missing from the menu", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Right-click Sunset walk and the option isn’t there, because no arrow starts at that box. Try Cannon Beach, one step up. If it still doesn’t appear, check that only one box is selected and that both ends of its arrow are attached. The arrow and the next box must be unlocked, with no second arrow pointing to that box.",
   },
   "excalidraw-slides": {
     intro:
@@ -86,6 +119,13 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "If a list has three 8-pixel gaps and one 16-pixel gap, the wider gap appears in red. With two gaps of each size, neither size is more common, so all four measurements stay neutral.",
   },
+  "figcraft-export-presets": {
+    intro:
+      "Add 1x, 2x and 3x PNG export settings together from one Presets menu, which also offers SVG and WebP 2x.",
+    heading: "Keep a renamed export beside the set", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Say your 1x row has the suffix _print. Choosing PNG 1x, 2x, 3x leaves it alone and adds plain 1x, 2x and 3x rows, four in total. Choose the set again and only _print remains. If you meant _print to be your 1x file, remove the extra plain row with its minus button.",
+  },
   "figcraft-merge-shades": {
     intro:
       "Merge shades lets you choose which color to keep in each group of similar swatches.",
@@ -114,6 +154,13 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "Longer translations of “Continue to payment” can crowd the Back button. Press Escape to dismiss the temporary copy, then try stacking the buttons in the original layout.",
   },
+  "figcraft-swatch-pinning": {
+    intro:
+      "Pin the colors you keep reaching for, and they lead the color picker’s swatch grid in every file you open.",
+    heading: "Move your main color to the front", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Your pins read teal, indigo, red, but indigo 6366F1 is now the main brand color. Shift+click its pin and the order becomes indigo, teal, red. A plain click would only apply it. The grid holds 24 pins, so pinning a 25th drops the last one.",
+  },
   "ghostty-toggle-tabs": {
     intro:
       "A keyboard shortcut switches between the two tabs you used most recently in a window.",
@@ -127,6 +174,20 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     heading: "Fit a correction between two cues", // i18n-ignore: English exercise, gated by modExample.
     example:
       "Suppose a line starts at 00:12 and the next one starts at 00:15. A four-second take would overlap the next cue by a second. Trim the lead-in or record a shorter line, then listen across the transition to catch a clipped final word.",
+  },
+  "lightcraft-blink-compare": {
+    intro:
+      "Blink compare alternates your Select and Candidate in one pane at the same pan and zoom, so small differences catch your eye.",
+    heading: "Judge focus at 100% while the shots alternate", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Choose View → Zoom 100% and watch one petal edge. If it looks soft in only one of the shots, the label tells you which one. The Candidate here is a copy of LC01249 with Exposure at +0.55. Judge the edge by its detail, because the shots may also differ in brightness.",
+  },
+  "lightcraft-focus-peaking": {
+    intro:
+      "Focus peaking draws amber marks over the sharpest edges of a photo in the Loupe, so you can see where to check focus.",
+    heading: "Compare two takes without counting amber", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "A softer take can still light up, because each photo is marked against its own edges, up to about 8% of the frame. Choose View → Zoom 100% and compare the same ridge in both takes. “No sharp edges found” means nothing in that frame was sharp enough to mark.",
   },
   "opendaw-strip-silence": {
     intro:
@@ -198,6 +259,13 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "If a page marked as blank has faint initials on the back, Command-click its thumbnail on Mac or Ctrl-click it on Windows to keep it. Delete the remaining blank pages together.",
   },
+  "photocraft-check-fringes": {
+    intro:
+      "Check fringes previews a cutout on dark and light mattes and outlines edge halos, so you can inspect them before clicking OK.",
+    heading: "Trim a halo you want gone", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "The list shows six of the seven regions, and Next takes you to the last one. Click “Light halo · 906 px”, pick the paintbrush, third from the top on the left, and the − button beside Size. Paint along that edge, then check whether the region is still listed. If you trim too much, switch to + and paint it back.",
+  },
   "photocraft-darkroom": {
     intro:
       "A dark workspace gives the photo more room by floating the Layers and Color Adjustments panels over the canvas.",
@@ -218,6 +286,13 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     heading: "Even out a patch of color without smoothing the peel", // i18n-ignore: English exercise, gated by modExample.
     example:
       "To brighten a shadow on an orange, edit the Tone layer and leave Texture alone. The dimples in the peel stay visible. If the outline of the fruit appears in the Texture preview, try a smaller radius.",
+  },
+  "squoosh-crop-freely": {
+    intro:
+      "Crop freely lets you frame the part of a photo you want to keep, then compare two compression settings on exactly that area.",
+    heading: "Loosen a crop you already applied", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "If the face turns out too tight, click Crop again. The full photo returns with your frame on it, so you can pull an edge outward to bring back some of the leaves. Click Apply once more, then compare both sides. To start over with the whole photo, click Reset and then Apply.",
   },
   "squoosh-limit-size": {
     intro:
@@ -282,6 +357,20 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     sample:
       "Studio\tDrawing\tPottery\tPrinting\nNorth\t12\t8\t6\nSouth\t7\t\t9",
   },
+  "vectorcraft-compare-gaps": {
+    intro:
+      "Compare gaps marks the spacing that stands out in a selected row or column and shows its size beside the typical one.",
+    heading: "Close the space, then measure again", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "The 72 px gap needs to lose 48 px. Select the two tiles to its right and lower X by 48, taking the row from 600 to 552 px wide. Select all six and run Compare Gaps again. It should report “Gaps are even: 24 px”. Otherwise, recheck the X value.",
+  },
+  "vectorcraft-flag-fractional-edges": {
+    intro:
+      "Flag fractional edges outlines shapes whose edges fall between whole pixels at your export scale, so you can fix them before exporting.",
+    heading: "Nudge Dot Offset onto the pixel grid", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Dot Offset reads “left, right 0.5 px”. Select it, add 0.5 to X in Properties and run the command again. With only that shape selected, it should report “No fractional edges at 1x”. Then deselect everything and run the command once more. Six shapes should be left on the list.",
+  },
   "zed-compare-syntax": {
     intro:
       "Syntax comparison highlights code changes inside a file that’s been reformatted.",
@@ -313,4 +402,12 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
 
 export function modExample(id: Mod["id"], locale: string) {
   return locale === "en-US" ? examples[id] : undefined;
+}
+
+/** Translated pages have no English exercise, only the sample that their steps need. */
+export function stepsSample(id: Mod["id"], locale: string) {
+  const example = examples[id];
+  return locale !== "en-US" && example?.sampleInSteps
+    ? example.sample
+    : undefined;
 }

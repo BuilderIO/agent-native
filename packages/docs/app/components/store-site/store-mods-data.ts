@@ -16,13 +16,13 @@ export type ModClip = StoreClip & { alone?: { poster: string; alt: string } };
 
 const siteClips: Record<string, ModClip> = {
   "excalidraw-code-window": {
-    src: "/store-preview/mods/excalidraw-code-window.mp4?v=4f567c591e",
+    src: "/store-preview/mods/excalidraw-code-window.mp4?v=158e9852ac",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/excalidraw-code-window-result.webp?v=18c84a5dbf",
-      alt: "A dark code window with sample code appears on a launch plan board. The sample is selected, a short function is typed in its place, and the window is removed.",
+        "/store-preview/mods/excalidraw-code-window-result.webp?v=7c0572676f",
+      alt: "Oregon coast trip board in Excalidraw. A dark code window opens, its sample code is replaced with a short TypeScript trip list, and then the window is removed.",
     },
   },
   "excalidraw-highlight-words": {
@@ -43,6 +43,16 @@ const siteClips: Record<string, ModClip> = {
       poster:
         "/store-preview/mods/excalidraw-paste-table-result.webp?v=d659a0d052",
       alt: "A Day/Stop/Plan table appears in the empty middle of the Oregon coast board.",
+    },
+  },
+  "excalidraw-select-branch": {
+    src: "/store-preview/mods/excalidraw-select-branch.mp4?v=3bc345fcbb",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/excalidraw-select-branch-result.webp?v=74c7e72ead",
+      alt: "Excalidraw coast board: the Newport and Crab lunch boxes turn light yellow, then pink again.",
     },
   },
   "excalidraw-tidy-diagram": {
@@ -999,9 +1009,16 @@ export function modImage(mod: Mod) {
   return "width" in mod ? modPicture(mod.id) : undefined;
 }
 
-/** The still a card or row shows before the mod's clip plays. */
+/** The full-size still that goes with the mod's clip. */
 export function modPoster(mod: Mod) {
   return modVideo(mod)?.alone?.poster ?? modImage(mod);
+}
+
+/** Cards and rows show an 800 pixel copy of that still. Export it again with the still. */
+export function modCardPoster(mod: Mod) {
+  return (
+    modVideo(mod)?.alone?.poster.replace(".webp", "-800.webp") ?? modImage(mod)
+  );
 }
 
 export const illustratedMods = [

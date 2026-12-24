@@ -841,7 +841,7 @@
       "app": "excalidraw",
       "title": "Fixed Dark Mode",
       "summary": "Keep ink and photo colors true.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=excalidraw-dark",
+      "url": "https://www.agent-native.com/apps/mods/excalidraw-dark/",
       "status": "source",
       "source": {
         "id": "excalidraw-dark",
@@ -1033,7 +1033,7 @@
       "app": "excalidraw",
       "title": "Insert equation",
       "summary": "Type a LaTeX fraction and get a sharp equation you can reopen and edit on the board.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=excalidraw-insert-equation",
+      "url": "https://www.agent-native.com/apps/mods/excalidraw-insert-equation/",
       "status": "source",
       "source": {
         "id": "excalidraw-insert-equation",
@@ -1086,7 +1086,7 @@
       "app": "figcraft",
       "title": "Export sets",
       "summary": "Three PNG sizes in one step",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=figcraft-export-presets",
+      "url": "https://www.agent-native.com/apps/mods/figcraft-export-presets/",
       "status": "source",
       "source": {
         "id": "figcraft-export-presets",
@@ -1166,7 +1166,7 @@
       "app": "figcraft",
       "title": "Pinned Swatches",
       "summary": "Pin favorite color swatches in the color picker and reuse them across files.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=figcraft-swatch-pinning",
+      "url": "https://www.agent-native.com/apps/mods/figcraft-swatch-pinning/",
       "status": "source",
       "source": {
         "id": "figcraft-swatch-pinning",
@@ -1566,7 +1566,7 @@
       "app": "squoosh",
       "title": "Crop freely",
       "summary": "Drag a crop around the face you want to keep and compare both encoders on that exact image.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=squoosh-crop-freely",
+      "url": "https://www.agent-native.com/apps/mods/squoosh-crop-freely/",
       "status": "source",
       "source": {
         "id": "squoosh-crop-freely",
@@ -1822,7 +1822,7 @@
       "app": "code-server",
       "title": "Modern Workbench",
       "summary": "Move the toolbar above the sidebar and press Cmd+K to ask an agent about selected code.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=code-server-modern-workbench",
+      "url": "https://www.agent-native.com/apps/mods/code-server-modern-workbench/",
       "status": "desktop"
     },
     {
@@ -1902,7 +1902,7 @@
       "app": "excalidraw",
       "title": "Select branch",
       "summary": "Move an entire decision branch in one drag without disturbing the rest of the flowchart.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=excalidraw-select-branch",
+      "url": "https://www.agent-native.com/apps/mods/excalidraw-select-branch/",
       "status": "source",
       "source": {
         "id": "excalidraw-select-branch",
@@ -2758,7 +2758,7 @@
       "app": "vectorcraft",
       "title": "Compare gaps",
       "summary": "Mark the one uneven gap in a row of selected shapes right on the canvas.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=vectorcraft-compare-gaps",
+      "url": "https://www.agent-native.com/apps/mods/vectorcraft-compare-gaps/",
       "status": "source",
       "source": {
         "id": "vectorcraft-compare-gaps",
@@ -2774,7 +2774,7 @@
       "app": "vectorcraft",
       "title": "Flag fractional edges",
       "summary": "List shapes whose edges land between whole pixels at your export scale before you export.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=vectorcraft-flag-fractional-edges",
+      "url": "https://www.agent-native.com/apps/mods/vectorcraft-flag-fractional-edges/",
       "status": "source",
       "source": {
         "id": "vectorcraft-flag-fractional-edges",
@@ -2790,7 +2790,7 @@
       "app": "lightcraft",
       "title": "Focus peaking",
       "summary": "Highlight sharp edges to check focus.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=lightcraft-focus-peaking",
+      "url": "https://www.agent-native.com/apps/mods/lightcraft-focus-peaking/",
       "status": "source",
       "source": {
         "id": "lightcraft-focus-peaking",
@@ -2806,7 +2806,7 @@
       "app": "lightcraft",
       "title": "Blink compare",
       "summary": "Flip between two shots at the exact same pan and zoom so small focus and exposure shifts stand out.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=lightcraft-blink-compare",
+      "url": "https://www.agent-native.com/apps/mods/lightcraft-blink-compare/",
       "status": "source",
       "source": {
         "id": "lightcraft-blink-compare",
@@ -2886,7 +2886,7 @@
       "app": "photocraft",
       "title": "Check fringes",
       "summary": "Spot white and dark matte halo fringes in Select and Mask.",
-      "url": "https://www.agent-native.com/apps/?tab=mods&mod=photocraft-check-fringes",
+      "url": "https://www.agent-native.com/apps/mods/photocraft-check-fringes/",
       "status": "source",
       "source": {
         "id": "photocraft-check-fringes",

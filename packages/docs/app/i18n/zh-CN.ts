@@ -141,6 +141,78 @@ const zhCN = {
     },
     univerLimit: "此版本的 Univer 无法导入或导出 Excel 文件。",
     modGuides: {
+      "figcraft-swatch-pinning": {
+        task: "让品牌色一点即用",
+        workflow:
+          "选中一个图层，打开它的 Fill 取色器。右键点击一个色板，选择 Pin swatch。固定的色板会移到最前面并加上描边，就像这里的蓝绿色、靛蓝色和红色。点击任意色板即可应用。要取消固定，右键点击它并选择 Unpin swatch。",
+        alt: "取色器的色板网格开头有三个带描边的固定色板，并打开了 Pin swatch 菜单。",
+      },
+      "figcraft-export-presets": {
+        task: "以三种 PNG 尺寸导出海报",
+        workflow:
+          "选中 Festival poster，点击 Export 旁的 +。打开 Presets，选择 PNG 1x, 2x, 3x。会得到三行设置，较大的两个尺寸带有 @2x 和 @3x 后缀。点击 Export Festival poster。要移除这组设置，再次选择已勾选的那一项，或撤销上一次选择。",
+        alt: "选中的节日海报，收起的 Presets 按钮下方有 1x、2x 和 3x 三行 PNG 导出设置。",
+      },
+      "code-server-modern-workbench": {
+        task: "不离开代码就能询问一个循环",
+        workflow:
+          "选中 route.ts 的第 22–28 行，按 Cmd+K，在 Windows 和 Linux 上按 Ctrl+K。输入你的问题，确认 @route.ts:22-28 标签，然后按 Return 键。Agents 面板会打开并填好你的问题，等你发送。按 Esc 键关闭提问框。",
+        alt: "高亮循环上方的提问框，标有 @route.ts:22-28，请求防范长度为零的线段。",
+      },
+      "excalidraw-select-branch": {
+        task: "给公路旅行流程图中的一站换颜色",
+        workflow:
+          "右键点击 Newport 方框，选择“选择分支”。Newport、Crab lunch 以及两者之间的箭头会被选中。在“背景”一行中点击黄色色块，两个方框都会变成浅黄色。点击“撤销”可恢复粉色。你也可以拖动选中内容，点击画布空白处则取消选择。",
+        alt: "照片上传的 Excalidraw 流程图，Receive photo 方框及其下方的所有方框作为一个分支被选中。",
+      },
+      "excalidraw-dark": {
+        task: "在夜里查看灯塔之旅画板",
+        workflow:
+          "将 Desktop 切换为深色主题并打开画板。画布变为黑色，文字变为浅色，而 Point Montara、Point Arena 和 Heceta Head 的照片保持自然色彩。便条框显示为深蓝色、绿色和棕色。已保存的颜色保持不变，将 Desktop 切回浅色主题，画板也会恢复浅色。",
+        alt: "一张黑色的灯塔公路旅行 Excalidraw 画板：三张带编号、色彩自然的海岸照片，下方是深蓝、绿色和棕色的便条框。",
+      },
+      "excalidraw-insert-equation": {
+        task: "把标准差公式放到画板上",
+        workflow:
+          "打开工具栏中的“更多工具”，选择 Equation。将 LaTeX 框中的示例替换为下面的范例。预览出现后，按 Enter。公式会落在画板上，包含 σ、一个长根号和从 i = 1 到 N 的求和。如果想关闭输入框而不添加任何内容，点击“取消”。",
+        alt: "标题为 Population standard deviation 的深色 Excalidraw 画板，一个关于分数的蓝色问题下方是用大号排版的带根号的 sigma 公式。",
+      },
+      "squoosh-crop-freely": {
+        task: "把小熊猫照片裁到脸部",
+        workflow:
+          "在 Edit 面板中点击 Crop。拖动裁剪框的角和边，让它框住脸部，或在框内拖动以移动它。在框外拖动会画出一个新框。留意下方的尺寸，例如 1024 × 896 px。点击 Apply 裁剪两侧画面，或按 Escape 键保持照片原样。Reset 会重新选中整张照片。",
+        alt: "小熊猫照片脸部周围有带网格的裁剪框，下方是尺寸 1024 × 896 px 以及 Reset、Cancel 和 Apply 按钮。",
+      },
+      "photocraft-check-fringes": {
+        task: "找出抠图边缘的光晕",
+        workflow:
+          "在 Select and Mask 中，勾选 View Mode 下的 Check fringes。这张相机抠图显示“4 light · 3 dark halo regions”。点击“Dark halo · 1426 px”，即可在浅色衬底上放大查看该处边缘，边缘会染成洋红色。取消勾选 Check fringes 可回到之前的视图。这项检查不会修改任何像素。",
+        alt: "PhotoCraft 的 Select and Mask 中开启了 Check fringes：深色衬底上的相机抠图，光晕区域用青色和洋红色框出，并列出各个区域。",
+      },
+      "lightcraft-focus-peaking": {
+        task: "检查哪些细节拍清楚了",
+        workflow:
+          "在 Loupe 中打开一张照片，选择 View → Loupe Overlay → Focus Peaking。在这张提顿山风景中，琥珀色线条勾出山峰、云边和河岸。按 Z 放大，再按一次缩小。标记会随平移和缩放移动。按 Esc 键关闭标记。照片和已做的编辑保持不变。",
+        alt: "乌云密布下的提顿山脉黑白照片，山峰、山脊、云层边缘和河流上有细细的琥珀色标记。",
+      },
+      "lightcraft-blink-compare": {
+        task: "在两版花卉照片之间来回切换",
+        workflow:
+          "选中两张照片后，选择 View → Compare，再选择 View → Before/After → Blink Compare。两张照片会在同一位置不断交替，标签会标明当前显示的是哪一张，这里是“Candidate · LC01249.JPG”。留意花瓣和花茎是否有偏移。按 Esc 键回到并排视图。闪烁对比不会打分，也不会修改任何内容。",
+        alt: "LightCraft 在单个窗格中显示一张紫色花朵照片，标有 Candidate · LC01249.JPG，下方的胶片条中有这张照片的两个版本。",
+      },
+      "vectorcraft-compare-gaps": {
+        task: "找出一行中间距过宽的色块",
+        workflow:
+          "选中全部六个色块，选择 Object → Align → Compare Gaps。过宽的间距会被橙色色带填满，标签为“Gap 72 px, typical 24 px”，状态栏显示它是 5 个间隙中的第 4 个。按 Esc 键清除色带。图形和选区保持原样。",
+        alt: "VectorCraft 中一行六个选中的彩色色块，一处较宽的间距中有橙色色带，标签为 Gap 72 px, typical 24 px。",
+      },
+      "vectorcraft-flag-fractional-edges": {
+        task: "导出 PNG 前揪出半像素边缘",
+        workflow:
+          "不选中任何对象，选择 File → Export → Flag Fractional Edges 检查整幅图。此时状态栏显示“7 objects have fractional edges at 1x”。将鼠标悬停在上面可查看列表。标签会指明每处问题，例如“Button: right 0.25 px”。图形不会被移动。按 Esc 键清除标记。",
+        alt: "VectorCraft 中的图形带有橙色虚线轮廓和标明小数像素边缘的标签，状态栏上方列出七个对象。",
+      },
       "squoosh-presets": {
         task: "把照片压缩成网页横幅图",
         workflow:
@@ -156,7 +228,7 @@ const zhCN = {
       "excalidraw-code-window": {
         task: "在图表旁展示一个函数",
         workflow:
-          "点击工具栏中的代码窗口按钮。画布的空白处会出现一个带示例代码的窗口，比如这里的 Build 和 Ship 方框下方。双击代码，全选后输入你自己的代码。按 Escape 键结束编辑，即可看到语法高亮。要移除窗口，选中它后按 Delete 键。",
+          "点击工具栏中的代码窗口按钮。画布的空白处会出现一个带示例代码的窗口，这里是在行李清单和照片之间。双击代码，全选后输入你自己的代码。按 Escape 键结束编辑，即可看到语法高亮。要移除窗口，选中它后按 Delete 键。",
         alt: "Excalidraw 中的照片上传流程图，旁边是深色代码窗口，里面的 TypeScript 函数会检查剩余空间并保存照片。",
       },
       "photocraft-history-wipe": {
@@ -168,7 +240,7 @@ const zhCN = {
       "excalidraw-slides": {
         task: "用白板演示一场公路旅行",
         workflow:
-          "在画布上想展示的每个部分外绘制一个画框。按 Alt+P（Mac 上按 Option+P），然后用方向键在画框之间切换。这趟公路旅行有四个画框，停在 Point Montara 时，角落的计数器显示 2 / 4。若要从某一站开始，请先选中它的画框。按 Escape 键返回画布。",
+          "在画布上想展示的每个部分外绘制一个画框。按 Alt+P（Mac 上按 Option+P），然后用方向键在画框之间切换。这趟公路旅行有四个画框，停在 Point Montara 时，角落的计数器显示 2 / 4。若要从某一站开始，请先选中它的画框。按 Escape 键返回画布。",
         alt: "四张幻灯片中的第二张展示 Point Montara 灯塔，附有便条“Start here. Arrive an hour before sunset.”",
       },
       "photocraft-darkroom": {

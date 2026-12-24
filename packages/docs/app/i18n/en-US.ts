@@ -186,6 +186,78 @@ const enUS = {
     },
     univerLimit: "This edition of Univer cannot import or export Excel files.",
     modGuides: {
+      "figcraft-swatch-pinning": {
+        task: "Keep your brand colors one click away",
+        workflow:
+          "Select a layer and open its Fill color picker. Right-click a swatch and choose Pin swatch. Pinned swatches move to the front and gain an outline, like the teal, indigo and red ones here. Click any swatch to apply it. To drop a pin, right-click it and choose Unpin swatch.",
+        alt: "A color picker with three outlined pinned swatches at the start of the grid and a Pin swatch menu open.",
+      },
+      "figcraft-export-presets": {
+        task: "Export a poster at three PNG sizes",
+        workflow:
+          "Select Festival poster and click + beside Export. Open Presets and choose PNG 1x, 2x, 3x. You get three rows, with @2x and @3x suffixes on the larger sizes. Click Export Festival poster. To take the set out, choose its checked entry again, or Undo your last choice.",
+        alt: "A festival poster selected, with 1x, 2x and 3x PNG export rows under a closed Presets button.",
+      },
+      "code-server-modern-workbench": {
+        task: "Ask about a loop without leaving it",
+        workflow:
+          "Highlight lines 22–28 of route.ts and press Cmd+K, or Ctrl+K on Windows and Linux. Type your question, check the @route.ts:22-28 label, then press Return. The Agents panel opens with your question filled in, ready for you to send. Esc closes the box.",
+        alt: "A question box over a highlighted loop, labeled @route.ts:22-28, asking to guard against zero-length segments.",
+      },
+      "excalidraw-select-branch": {
+        task: "Recolor one stop on a road trip flowchart",
+        workflow:
+          "Right-click the Newport box and choose Select branch. Newport, Crab lunch and the arrow between them are selected. In the Background row, click the yellow swatch and both boxes turn light yellow. Click Undo to bring back the pink. You can also drag the selection, and clicking empty canvas clears it.",
+        alt: "An Excalidraw flowchart of a photo upload with the Receive photo box and every box below it selected as one branch.",
+      },
+      "excalidraw-dark": {
+        task: "Look over a lighthouse trip board at night",
+        workflow:
+          "Switch Desktop to its dark theme and open your board. The canvas turns black and the writing turns light, while the photos of Point Montara, Point Arena and Heceta Head keep their natural colors. The note boxes show as dark blue, green and brown. Your saved colors stay the same, and switching Desktop back to light returns the light board.",
+        alt: "A black Excalidraw board for a lighthouse road trip: three numbered coast photos in natural color above dark blue, green and brown note boxes.",
+      },
+      "excalidraw-insert-equation": {
+        task: "Put the standard deviation formula on a board",
+        workflow:
+          "Open More tools in the toolbar and choose Equation. Replace the example in the LaTeX box with the sample below. Once the preview appears, press Enter. The formula lands on your board with σ, a long square root and a sum running from i = 1 to N. To close the box without adding anything, click Cancel.",
+        alt: "A dark Excalidraw board titled Population standard deviation, with the square root formula for sigma typeset large beneath a blue question about scores.",
+      },
+      "squoosh-crop-freely": {
+        task: "Crop a red panda photo to its face",
+        workflow:
+          "In the Edit panel, click Crop. Drag the corners and edges of the frame to fit the face, or drag inside it to move it. A drag outside it draws a new frame. Watch the size below, such as 1024 × 896 px. Click Apply to crop both sides, or press Escape to leave the photo as it was. Reset selects the whole photo again.",
+        alt: "A red panda photo with a crop frame and grid around its face, above the size 1024 × 896 px and Reset, Cancel and Apply buttons.",
+      },
+      "photocraft-check-fringes": {
+        task: "Find halo fringes around a cutout",
+        workflow:
+          "In Select and Mask, tick Check fringes under View Mode. This camera cutout reports “4 light · 3 dark halo regions”. Click “Dark halo · 1426 px” to zoom to that edge on a light matte, where it is tinted magenta. Untick Check fringes to return to your earlier view. The check edits no pixels.",
+        alt: "Select and Mask in PhotoCraft with Check fringes on: a camera cutout on a dark matte, halo areas boxed in cyan and magenta, and regions listed.",
+      },
+      "lightcraft-focus-peaking": {
+        task: "Check which details came out sharp",
+        workflow:
+          "Open a photo in the Loupe and choose View → Loupe Overlay → Focus Peaking. In this Teton scene, amber traces the peaks, cloud rims and riverbank. Press Z to zoom in, and again to zoom back out. The marks follow your pan and zoom. Press Esc to turn them off. Your photo and its edits stay unchanged.",
+        alt: "A black and white photo of the Teton range under heavy clouds, with thin amber marks along peaks, ridges, cloud edges and the river.",
+      },
+      "lightcraft-blink-compare": {
+        task: "Flip between two versions of a flower shot",
+        workflow:
+          "With two shots selected, choose View → Compare, then View → Before/After → Blink Compare. They keep trading places in the same spot, and a label names the one showing, here “Candidate · LC01249.JPG”. Watch the petals and stem for shifts. Press Esc to return to side by side. Blinking rates and edits nothing.",
+        alt: "LightCraft showing one purple flower photo in a single pane, labeled Candidate · LC01249.JPG, above a filmstrip with two versions of that shot.",
+      },
+      "vectorcraft-compare-gaps": {
+        task: "Find the one loose tile in a row",
+        workflow:
+          "Select all six tiles and choose Object → Align → Compare Gaps. An orange band fills the wide space, labeled “Gap 72 px, typical 24 px”, and the status bar places it at gap 4 of 5. Press Esc to clear the band. Your shapes and selection stay as they were.",
+        alt: "Six colored tiles selected in a row in VectorCraft, with an orange band in one wide space labeled Gap 72 px, typical 24 px.",
+      },
+      "vectorcraft-flag-fractional-edges": {
+        task: "Catch half-pixel edges before a PNG export",
+        workflow:
+          "With nothing selected, choose File → Export → Flag Fractional Edges to check the whole drawing. Here the status bar reads “7 objects have fractional edges at 1x”. Hover it for the list. Labels name each problem, such as “Button: right 0.25 px”. Nothing gets moved. Press Esc to clear the marks.",
+        alt: "Shapes in VectorCraft with dashed orange outlines and labels giving fractional edges, and a list of seven objects above the status bar.",
+      },
       "squoosh-presets": {
         task: "Shrink a photo for a web page banner",
         workflow:
@@ -201,7 +273,7 @@ const enUS = {
       "excalidraw-code-window": {
         task: "Show a function next to your diagram",
         workflow:
-          "Click the code window button in the toolbar. A window with sample code appears in a clear spot on the board, such as below the Build and Ship boxes here. Double-click the code, select it all and type your own. Press Escape to finish and see the syntax colors. To remove the window, select it and press Delete.",
+          "Click the code window button in the toolbar. A window with sample code appears in a clear spot on the board, here between the packing list and the photo. Double-click the code, select it all and type your own. Press Escape to finish and see the syntax colors. To remove the window, select it and press Delete.",
         alt: "An Excalidraw diagram of a photo upload beside a dark code window with a TypeScript function that checks the free space and saves the photo.",
       },
       "photocraft-history-wipe": {
@@ -213,7 +285,7 @@ const enUS = {
       "excalidraw-slides": {
         task: "Present a road trip from your whiteboard",
         workflow:
-          "Draw a frame around each part of the board you want to show. Press Alt+P, or Option+P on a Mac, and move between frames with the arrow keys. This road trip has four, and the counter in the corner reads 2 / 4 at Point Montara. To start from a certain stop, select its frame first. Press Escape to return to the board.",
+          "Draw a frame around each part of the board you want to show. Press Alt+P, or Option+P on a Mac, and move between frames with the arrow keys. This road trip has four, and the counter in the corner reads 2 / 4 at Point Montara. To start from a certain stop, select its frame first. Press Escape to return to the board.",
         alt: "The second of four slides shows Point Montara lighthouse with the note “Start here. Arrive an hour before sunset.”",
       },
       "photocraft-darkroom": {

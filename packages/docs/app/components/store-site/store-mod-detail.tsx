@@ -9,7 +9,7 @@ import {
   type ModArtwork,
   type ModComparisonDetail,
 } from "./store-mod-details";
-import { modExample, type ModExample } from "./store-mod-examples";
+import { modExample, stepsSample, type ModExample } from "./store-mod-examples";
 import { useModCopy } from "./store-mods-copy";
 import { modIcon, modImage, modVideo, type Mod } from "./store-mods-data";
 import { StoreActions } from "./store-open";
@@ -60,6 +60,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
   const copy = useModCopy();
   const { locale } = useLocale();
   const example = modExample(mod.id, locale);
+  const sample = stepsSample(mod.id, locale);
   const detail = modDetail(mod);
   const app = apps.find((entry) => entry.id === mod.app);
   if (!detail || !app) return null;
@@ -173,25 +174,28 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
                   ? (detail.before ?? secondary ?? detail)
                   : detail;
                 return (
-                  <a
-                    href={frame.screenshot}
-                    className="block min-w-0 cursor-zoom-in rounded-xl"
-                  >
-                    <StoreScreenshot
-                      hero
-                      src={frame.screenshot}
-                      width={frame.width}
-                      height={frame.height}
-                      alt={
-                        frames?.[before ? 1 : 0].alt ??
-                        t(
-                          `store.modGuides.${detail.id}.${before ? "beforeAlt" : "alt"}`,
-                          { defaultValue: frame.alt },
-                        )
-                      }
-                      className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)]"
-                    />
-                  </a>
+                  <>
+                    <a
+                      href={frame.screenshot}
+                      className="block min-w-0 cursor-zoom-in rounded-xl"
+                    >
+                      <StoreScreenshot
+                        hero
+                        src={frame.screenshot}
+                        width={frame.width}
+                        height={frame.height}
+                        alt={
+                          frames?.[before ? 1 : 0].alt ??
+                          t(
+                            `store.modGuides.${detail.id}.${before ? "beforeAlt" : "alt"}`,
+                            { defaultValue: frame.alt },
+                          )
+                        }
+                        className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)]"
+                      />
+                    </a>
+                    <ClipCredit src={frame.screenshot} className="mt-2" />
+                  </>
                 );
               }}
             </ModGallery>
@@ -207,6 +211,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
                 defaultValue: detail.workflow,
               })}
             </p>
+            {sample && <CodeSample>{sample}</CodeSample>}
             {mod.app === "univer" && (
               <p className="m-0 text-sm text-[var(--b-text-secondary)]">
                 {t("store.univerLimit")}
@@ -254,6 +259,17 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
   );
 }
 
+function CodeSample({ children }: { children: ReactNode }) {
+  return (
+    <pre
+      dir="ltr"
+      className="m-0 max-w-full overflow-x-auto rounded-xl bg-[var(--b-bg-raised)] p-4 text-sm"
+    >
+      <code>{children}</code>
+    </pre>
+  );
+}
+
 function WorkedExample({ value }: { value: ModExample }) {
   const [copied, setCopied] = useState<boolean>();
   const { sample } = value;
@@ -286,11 +302,7 @@ function WorkedExample({ value }: { value: ModExample }) {
         </span>
       </div>
       <div className="flex min-w-0 flex-col gap-4">
-        {value.language && (
-          <pre className="m-0 max-w-full overflow-x-auto rounded-xl bg-[var(--b-bg-raised)] p-4 text-sm">
-            <code>{sample}</code>
-          </pre>
-        )}
+        {value.language && <CodeSample>{sample}</CodeSample>}
         {rows && (
           <div className="overflow-x-auto rounded-xl border border-solid border-[var(--b-border-subtle)]">
             <table
