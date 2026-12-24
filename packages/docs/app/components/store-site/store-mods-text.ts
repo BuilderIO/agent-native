@@ -138,10 +138,12 @@ const names: Record<Mod["id"], string> = {
   "syncthing-sync-help": "Copy a sync report",
 };
 const summaries: Partial<Record<Mod["id"], string>> = {
-  "excalidraw-dark": "Keep ink and photo colors true.",
+  "excalidraw-dark":
+    "Work on a true black canvas in dark mode while your photos keep their colors.",
   "chrome-devtools-quick-ports":
-    "Fill common localhost ports (Vite, Next.js, Astro, Storybook) in one click without scanning.",
-  "zen-smart-history": "Search a site within a date range from your keyboard.",
+    "Fill in the localhost address for Vite, Next.js, Astro or Storybook in one click. It doesn’t scan your ports.",
+  "zen-smart-history":
+    "Search your history for one site within a date range, from the keyboard.",
   "immich-library-shortcuts":
     "Press Alt + Shift + 1, 2 or 3 to open Photos, Albums or Favorites.",
   ...enUS.store.modSummaries,

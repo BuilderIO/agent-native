@@ -347,7 +347,7 @@ const jaJP = {
       "figcraft-simulate-colorblindness": {
         task: "グラフの色が区別できるか確認する",
         workflow:
-          "View → Color vision を開いて Deuteranopia を選びます。左側の棒と右側の棒を比べます。似すぎて見える場合は、模様や直接ラベルを加えます。元の配色を確認するには Normal に戻します。",
+          "View → Color vision を開いて Deuteranopia を選びます。4つのパネルを比べます。似すぎて見える場合は、模様や直接ラベルを加えます。元の配色を確認するには Normal に戻します。",
         alt: "Deuteranopia プレビューで緑の棒が灰色に見える日別売上グラフ。",
         beforeAlt:
           "Normal モードの元の日別売上グラフ。前半は灰色、後半は緑の棒です。",
@@ -963,7 +963,8 @@ const jaJP = {
       "photocraft-darkroom": "PhotoCraft で画面端まで使って編集できます。",
       "photocraft-agent-mentions":
         "写真へのコメントで Claude や Codex をメンションします。",
-      "brave-ask-my-tabs": "質問を共有する前に、出典と表現を確認します。",
+      "brave-ask-my-tabs":
+        "選んだタブを1つの質問にまとめ、共有する前に出典と表現を確認します。",
       "compositor-compare-edits":
         "メニューバーから、保存済みの2つのプロジェクトや画像を、仕切りをドラッグして比較します。",
       "helio-arpeggio-patterns":
@@ -977,7 +978,7 @@ const jaJP = {
       "squoosh-crop-freely":
         "残したい部分の周りに切り取り枠をドラッグし、切り取った画像そのもので両方のエンコーダーを比較します。",
       "squoosh-limit-size":
-        "画質スライダーを手探りで動かさずに、JPEG を 200 KB 未満に収めます。",
+        "画質スライダーを手探りで動かさずに、JPEG を 50 KB などの上限サイズに収めます。",
       "squoosh-presets":
         "Web 画像、アバター、SNS 投稿向けのレシピを選んでから画質を微調整します。",
       "zen-agent-split-view":
@@ -1046,7 +1047,7 @@ const jaJP = {
       "opencode-diff-bookmarks":
         "後で見返したい diff ハンクを固定し、ワークスペース全体でレビュー済みのファイルを把握できます。",
       "zed-agent-tasks":
-        "Zed のタスクランナーから、選択したコードをファイル名と行番号付きで保存します。",
+        "選択したコードをファイル名と行番号付きで保存し、アシスタントに質問できるようにします。",
       "code-server-ask-selection":
         "選択したコードをファイル名と一緒にコピーして、チャットで質問できます。",
       "code-server-modern-workbench":

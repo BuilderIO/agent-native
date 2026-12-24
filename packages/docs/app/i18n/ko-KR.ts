@@ -346,7 +346,7 @@ const koKR = {
       "figcraft-simulate-colorblindness": {
         task: "차트 색상을 여전히 구분할 수 있는지 확인하기",
         workflow:
-          "View → Color vision을 열고 Deuteranopia를 선택합니다. 왼쪽 막대와 오른쪽 막대를 비교합니다. 너무 비슷해 보이면 무늬나 직접 라벨을 추가합니다. 원래 팔레트를 확인하려면 Normal로 돌아갑니다.",
+          "View → Color vision을 열고 Deuteranopia를 선택합니다. 네 패널을 비교합니다. 너무 비슷해 보이면 무늬나 직접 라벨을 추가합니다. 원래 팔레트를 확인하려면 Normal로 돌아갑니다.",
         alt: "Deuteranopia 미리보기에서 초록색 막대가 회색으로 보이는 일일 매출 차트.",
         beforeAlt:
           "Normal 모드의 원래 일일 매출 차트. 앞쪽은 회색 막대, 뒤쪽은 초록색 막대입니다.",
@@ -959,7 +959,8 @@ const koKR = {
         "PhotoCraft에서 화면 끝에서 끝까지 채워 편집하세요.",
       "photocraft-agent-mentions":
         "사진 댓글에서 Claude 또는 Codex를 태그하세요.",
-      "brave-ask-my-tabs": "질문을 공유하기 전에 출처와 표현을 확인하세요.",
+      "brave-ask-my-tabs":
+        "선택한 탭을 하나의 질문으로 모으고, 공유하기 전에 출처와 표현을 확인하세요.",
       "compositor-compare-edits":
         "메뉴 막대에서 저장된 프로젝트나 이미지 두 개를 구분선을 드래그하며 비교하세요.",
       "helio-arpeggio-patterns":
@@ -973,7 +974,7 @@ const koKR = {
       "squoosh-crop-freely":
         "유지할 부분에 맞춰 자르기 영역을 드래그하고, 잘라낸 바로 그 이미지로 두 인코더를 비교하세요.",
       "squoosh-limit-size":
-        "품질 슬라이더를 이리저리 맞춰 보지 않고도 JPEG를 200KB 미만으로 줄이세요.",
+        "품질 슬라이더를 이리저리 맞춰 보지 않고도 JPEG를 50KB 같은 크기 제한에 맞추세요.",
       "squoosh-presets":
         "웹 이미지, 아바타 또는 소셜 게시물용 레시피를 선택한 뒤 품질을 미세 조정하세요.",
       "zen-agent-split-view":
@@ -1042,7 +1043,7 @@ const koKR = {
       "opencode-diff-bookmarks":
         "나중에 다시 볼 diff 조각을 고정하고 워크스페이스 전체에서 검토한 파일을 추적하세요.",
       "zed-agent-tasks":
-        "Zed의 작업 실행기에서 선택한 코드를 파일 이름과 줄 번호와 함께 저장하세요.",
+        "선택한 코드를 파일 이름과 줄 번호와 함께 저장해 어시스턴트에게 물어보세요.",
       "code-server-ask-selection":
         "선택한 코드와 파일 이름을 복사해 채팅에 사용하세요.",
       "code-server-modern-workbench":

@@ -326,7 +326,7 @@ export const localWebModListings: readonly LocalWebModListing[] = [
     promoId: "chrome-devtools-quick-ports",
     name: msg("Quick Dev Server Presets"),
     summary: msg(
-      "Fill common localhost ports (Vite, Next.js, Astro, Storybook) in one click without scanning.",
+      "Fill in the localhost address for Vite, Next.js, Astro or Storybook in one click. It doesn’t scan your ports.",
     ),
   },
   {

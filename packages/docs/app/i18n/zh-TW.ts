@@ -312,7 +312,7 @@ const messages = {
       "figcraft-simulate-colorblindness": {
         task: "檢查圖表顏色是否仍可區分",
         workflow:
-          "打開 View → Color vision 並選擇 Deuteranopia。對比左側和右側的長條。如果看起來太相似，就加上圖案或直接標籤。切回 Normal 檢查原始配色。",
+          "打開 View → Color vision 並選擇 Deuteranopia。對比四個面板。如果看起來太相似，就加上圖案或直接標籤。切回 Normal 檢查原始配色。",
         alt: "Deuteranopia 預覽下的每日營收圖表，綠色長條看起來變成了灰色。",
         beforeAlt:
           "Normal 模式下的原始每日營收圖表，前半段是灰色長條，後半段是綠色長條。",
@@ -881,7 +881,8 @@ const messages = {
       "super-productivity-freshstart": "將錯過的計畫一起改期，不更動截止日期。",
       "photocraft-darkroom": "在 PhotoCraft 中進行邊到邊的全幅編輯。",
       "photocraft-agent-mentions": "在照片留言中標記 Claude 或 Codex。",
-      "brave-ask-my-tabs": "分享問題前，先檢查來源與用語。",
+      "brave-ask-my-tabs":
+        "將選取的分頁彙整成一個問題，分享前先檢查來源與用語。",
       "compositor-compare-edits":
         "透過選單列比較兩個已儲存的專案或圖片，拖曳分隔線即可對照檢視。",
       "helio-arpeggio-patterns": "在選取的和弦上試用五種琶音模式。",
@@ -894,7 +895,7 @@ const messages = {
       "squoosh-crop-freely":
         "拖曳裁剪框圍住要保留的部分，並用這張裁剪後的圖片比較兩種編碼器。",
       "squoosh-limit-size":
-        "不必反覆試調品質滑桿，即可將 JPEG 控制在 200 KB 以下。",
+        "不必反覆試調品質滑桿，即可將 JPEG 控制在指定大小以內，例如 50 KB。",
       "squoosh-presets": "為網頁圖片、頭像或社群貼文選擇配方，然後微調品質。",
       "zen-agent-split-view": "將 Zen 並排在完整的 Agent-Native 聊天視窗旁邊。",
       "zen-ask-my-tabs": "選擇頁面，並精確編輯送給助理的內容。",
@@ -949,7 +950,7 @@ const messages = {
       "opencode-diff-bookmarks":
         "釘選 diff 區塊以便稍後查看，並追蹤整個工作區中已檢閱的檔案。",
       "zed-agent-tasks":
-        "透過 Zed 的工作執行器，將選取的程式碼連同檔案名稱和行號一起儲存。",
+        "將選取的程式碼連同檔案名稱和行號一起儲存，方便向助理提問。",
       "code-server-ask-selection":
         "複製選取的程式碼及其檔案名稱，用於聊天提問。",
       "code-server-modern-workbench":

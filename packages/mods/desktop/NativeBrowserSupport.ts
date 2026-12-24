@@ -185,7 +185,8 @@ const ZEN_MOD_SPECS: readonly NativeExternalModSpec[] = [
   {
     id: "smart-history",
     name: "Find a past visit",
-    summary: "Search a site within a date range from your keyboard.",
+    summary:
+      "Search your history for one site within a date range, from the keyboard.",
   },
   {
     id: "snooze-tabs",
@@ -272,7 +273,8 @@ const BRAVE_MOD_SPECS: readonly NativeExternalModSpec[] = [
   {
     id: "ask-my-tabs",
     name: "Compare selected tabs",
-    summary: "Check the sources and wording before sharing a question.",
+    summary:
+      "Put the tabs you choose into one question, and check the sources and wording before you share it.",
   },
   {
     id: "vertical-tabs",
