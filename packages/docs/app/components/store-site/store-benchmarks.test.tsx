@@ -244,7 +244,7 @@ it("shows only the grades that count for an app on hold", () => {
   );
   expect(rows.filter((row) => row.testing && row.feedback === 75)).toHaveLength(
     // oracle-change: Memos is on hold until its file check is finished.
-    // oracle-change: ChartDB and Scribus have a file count without a letter, so they’re on hold too.
+    // oracle-change: ChartDB has a file count without a letter, so it’s on hold too. Scribus is still listed as being tested, so its row counts here, but its letter ends the hold below.
     17,
   );
   const { testing } = rankApps(rows.map(guideScore));
