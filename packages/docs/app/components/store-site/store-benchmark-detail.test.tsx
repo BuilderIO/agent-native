@@ -239,7 +239,8 @@ it.each([undefined, "fr-FR"] as const)(
       }
     }
     expect(described > 0).toBe(locale === "fr-FR");
-    if (!locale) expect(lists).toBeGreaterThan(0);
+    // The English pages have those lists.
+    expect(lists > 0 || locale !== undefined).toBe(true);
   },
   60_000,
 );
