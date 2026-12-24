@@ -127,8 +127,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
           width: 1440,
           height: 900,
           alt: "The photo library in Ente Photos in a web browser, with 18 photos of animals, landscapes, plants and nebulas sorted by date",
-          caption:
-            "The library in Ente Photos’ web app sorts photos by the day they were taken.",
+          caption: "Photos sorted by date in Ente Photos’ web app.",
           credit: {
             text: "Eagle owl: indygnome, CC BY 2.0. Bug Nebula: ESA/NASA and Albert Zijlstra, CC BY 4.0. Omega Nebula: ESA, NASA and J. Hester (Arizona State University), CC BY 4.0. All other photos: CC0",
             href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
