@@ -134,10 +134,10 @@ export const warp: GuideData = {
         id: "windows",
         name: "Runs on Windows",
         values: ["verified", "missing", "missing"],
-        note: "A Windows version of Ghostty is planned. iTerm2 works on Macs only. We found no Windows version.",
+        note: "Ghostty’s makers have dropped their plans for a Windows version. iTerm2 works on Macs only.",
         sources: [
           "https://docs.warp.dev/getting-started/installation-and-setup/",
-          "https://ghostty.org/docs/features",
+          "https://ghostty.org/docs/install/release-notes/1-4-0",
           "https://iterm2.com/index.html",
         ],
       },
