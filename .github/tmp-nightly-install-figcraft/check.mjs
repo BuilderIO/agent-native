@@ -150,7 +150,12 @@ async function open(modded) {
   assert.deepEqual(launch, [binary]);
   assert.equal(run("git", "-C", cwd, "rev-parse", "HEAD"), commit);
   assert.equal(json(join(root, ".git/agent-native/base.json")).base, base);
-  stack(json(join(cwd, ".agent-native/mods.lock.json")), modded);
+  const lock = json(join(cwd, ".agent-native/mods.lock.json"));
+  report({
+    code: "INSTALLED_PATCHES",
+    digests: lock.mods.map((m) => /^[a-f0-9]{64}$/.exec(m.digest)?.[0]),
+  });
+  stack(lock, modded);
   assert.equal(binaryHasCommand(readFileSync(binary)), modded);
   if (!modded) {
     assert.equal(

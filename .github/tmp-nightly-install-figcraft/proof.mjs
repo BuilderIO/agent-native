@@ -7,6 +7,9 @@ export const base = "7caa0f2a188a0ce83e7d50562dfff50d81705d20";
 export const mod = "figcraft-explode-layers";
 const patch =
   "28a9fc02977987de620f05797a257a0f22a578ea7870aee786e914304e35e27b";
+// The command reads the live list, which moved to this patch in #11752 after 0.2.3 was packed.
+const livePatch =
+  "b3ab3d1f67b85da63e7c78400423de361c9b6c6c9e89d55d7f68e9e443b89195";
 const manifest =
   "7886fa84269c9bc9e3e99227925cf2e1278f5b83239b1bd8c685bc180f8f956c";
 
@@ -32,7 +35,7 @@ export function stack(state, modded) {
   assert.equal(state.upstream, base);
   assert.deepEqual(
     state.mods.map((m) => [m.id, m.digest]),
-    modded ? [[mod, patch]] : [],
+    modded ? [[mod, livePatch]] : [],
   );
 }
 export const binaryHasCommand = (binary) =>

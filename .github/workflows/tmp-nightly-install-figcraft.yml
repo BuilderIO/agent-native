@@ -2,13 +2,13 @@ name: Temporary public My FigCraft install with real key presses
 
 on:
   push:
-    branches: [steve8708/tmp-explode-keys]
+    branches: [steve8708/tmp-explode-keys-2]
 
 permissions:
   contents: read
 
 concurrency:
-  group: tmp-explode-keys-${{ github.ref_name }}
+  group: tmp-explode-keys-2-${{ github.ref_name }}
   cancel-in-progress: true
 
 jobs:
@@ -17,9 +17,9 @@ jobs:
       github.event.created && github.run_attempt == '1' &&
       github.repository == 'BuilderIO/agent-native' &&
       github.event.repository.private == false &&
-      github.ref == 'refs/heads/steve8708/tmp-explode-keys'
+      github.ref == 'refs/heads/steve8708/tmp-explode-keys-2'
     runs-on: macos-15
-    # Earlier Explode layers run on macos-15: 23m10s for install and 19m34s for stock.
+    # Earlier Explode layers run on macos-15: 25m for install and 22m for stock.
     timeout-minutes: 60
     steps:
       - name: Keep this runner away from raw.githubusercontent.com
