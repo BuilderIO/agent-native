@@ -9,16 +9,6 @@ export const warp: GuideData = {
     apps: ["Warp", "Ghostty"],
     rows: [
       {
-        id: "command-blocks",
-        name: "Treat each command and its output as one block",
-        values: ["verified", "partial"],
-        note: "Ghostty can select one command’s output. It has no blocks to filter or share.",
-        sources: [
-          "https://docs.warp.dev/terminal/blocks/",
-          "https://ghostty.org/docs/features/shell-integration",
-        ],
-      },
-      {
         id: "edit-commands",
         name: "Edit a command like text",
         values: ["verified", "partial"],
@@ -29,44 +19,13 @@ export const warp: GuideData = {
         ],
       },
       {
-        id: "share-output",
-        name: "Share output as a link",
-        values: ["verified", "missing"],
-        note: "Ghostty can save output to a file instead.",
+        id: "command-blocks",
+        name: "Treat each command and its output as one block",
+        values: ["verified", "partial"],
+        note: "Ghostty can select one command’s output. It has no blocks to filter or share.",
         sources: [
-          "https://docs.warp.dev/terminal/blocks/block-sharing/",
-          "https://ghostty.org/docs/config/keybind/reference",
-        ],
-      },
-      {
-        id: "any-shell",
-        name: "Run any shell",
-        values: ["partial", "verified"],
-        note: "Warp runs bash, zsh, fish and PowerShell, and switches to one of those if you use something else.",
-        sources: [
-          "https://docs.warp.dev/getting-started/supported-shells/",
+          "https://docs.warp.dev/terminal/blocks/",
           "https://ghostty.org/docs/features/shell-integration",
-        ],
-      },
-      {
-        id: "plain-english",
-        name: "Get a command from plain English",
-        values: ["verified", "mod"],
-        note: "Ghostty gets this from the Suggest commands mod, on Mac only.",
-        sources: [
-          "https://docs.warp.dev/",
-          "https://github.com/BuilderIO/agent-native/tree/main/mods/ghostty-natural-language-terminal",
-        ],
-        mod: "Suggest commands",
-      },
-      {
-        id: "windows",
-        name: "Runs on Windows",
-        values: ["verified", "missing"],
-        note: "A Windows version of Ghostty is planned.",
-        sources: [
-          "https://docs.warp.dev/getting-started/installation-and-setup/",
-          "https://ghostty.org/docs/features",
         ],
       },
       {
@@ -90,14 +49,15 @@ export const warp: GuideData = {
         ],
       },
       {
-        id: "finish-alerts",
-        name: "Alert when a command finishes",
-        values: ["verified", "verified"],
-        note: "In Ghostty, you turn this on in the settings file.",
+        id: "plain-english",
+        name: "Get a command from plain English",
+        values: ["verified", "mod"],
+        note: "Ghostty gets this from the Suggest commands mod, on Mac only.",
         sources: [
-          "https://docs.warp.dev/terminal/more-features/notifications/",
-          "https://ghostty.org/docs/config/reference",
+          "https://docs.warp.dev/",
+          "https://github.com/BuilderIO/agent-native/tree/main/mods/ghostty-natural-language-terminal",
         ],
+        mod: "Suggest commands",
       },
       {
         id: "command-palette",
@@ -110,6 +70,36 @@ export const warp: GuideData = {
         ],
       },
       {
+        id: "finish-alerts",
+        name: "Alert when a command finishes",
+        values: ["verified", "verified"],
+        note: "In Ghostty, you turn this on in the settings file.",
+        sources: [
+          "https://docs.warp.dev/terminal/more-features/notifications/",
+          "https://ghostty.org/docs/config/reference",
+        ],
+      },
+      {
+        id: "any-shell",
+        name: "Run any shell",
+        values: ["partial", "verified"],
+        note: "Warp runs bash, zsh, fish and PowerShell, and switches to one of those if you use something else.",
+        sources: [
+          "https://docs.warp.dev/getting-started/supported-shells/",
+          "https://ghostty.org/docs/features/shell-integration",
+        ],
+      },
+      {
+        id: "share-output",
+        name: "Share output as a link",
+        values: ["verified", "missing"],
+        note: "Ghostty can save output to a file instead.",
+        sources: [
+          "https://docs.warp.dev/terminal/blocks/block-sharing/",
+          "https://ghostty.org/docs/config/keybind/reference",
+        ],
+      },
+      {
         id: "hotkey-window",
         name: "Terminal on a shortcut, over other apps",
         values: ["verified", "verified"],
@@ -117,6 +107,16 @@ export const warp: GuideData = {
         sources: [
           "https://docs.warp.dev/terminal/windows/global-hotkey/",
           "https://ghostty.org/docs/config/keybind/reference",
+        ],
+      },
+      {
+        id: "windows",
+        name: "Runs on Windows",
+        values: ["verified", "missing"],
+        note: "A Windows version of Ghostty is planned.",
+        sources: [
+          "https://docs.warp.dev/getting-started/installation-and-setup/",
+          "https://ghostty.org/docs/features",
         ],
       },
       {

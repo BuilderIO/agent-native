@@ -7,17 +7,6 @@ export const tldraw: GuideData = {
     apps: ["tldraw", "Excalidraw"],
     rows: [
       {
-        id: "no-account",
-        name: "Draw without an account",
-        values: ["verified", "verified"],
-        note: "Both open straight to a blank canvas.",
-        sources: [
-          "https://tldraw.dev/blog/whats-new-2025",
-          "https://plus.excalidraw.com/pricing",
-        ],
-        tested: [0, 1],
-      },
-      {
         id: "pen",
         name: "Pen that responds to pressure",
         values: ["verified", "verified"],
@@ -25,16 +14,6 @@ export const tldraw: GuideData = {
         sources: [
           "https://tldraw.dev/sdk-features/draw-shape",
           "https://github.com/excalidraw/excalidraw/blob/master/packages/excalidraw/actions/actionProperties.tsx",
-        ],
-      },
-      {
-        id: "any-color",
-        name: "Pick any color",
-        values: ["missing", "verified"],
-        note: "tldraw has a set palette. Excalidraw accepts a color code.",
-        sources: [
-          "https://tldraw.dev/sdk-features/styles",
-          "https://github.com/excalidraw/excalidraw/blob/master/packages/excalidraw/components/ColorPicker/ColorInput.tsx",
         ],
       },
       {
@@ -69,6 +48,37 @@ export const tldraw: GuideData = {
         ],
       },
       {
+        id: "images",
+        name: "Add images",
+        values: ["verified", "verified"],
+        note: "Drop a picture onto either canvas.",
+        sources: [
+          "https://tldraw.dev/examples/local-images",
+          "https://github.com/excalidraw/excalidraw#readme",
+        ],
+      },
+      {
+        id: "live",
+        name: "Draw together live",
+        values: ["verified", "verified"],
+        note: "Guests don’t need an account in either app.",
+        sources: [
+          "https://tldraw.dev/blog/whats-new-2025",
+          "https://github.com/excalidraw/excalidraw/blob/master/excalidraw-app/collab/Collab.tsx#L605-L668",
+        ],
+      },
+      {
+        id: "export-image",
+        name: "Save as PNG or SVG",
+        values: ["verified", "verified"],
+        note: "We saved an SVG in tldraw. Its menu also offered PNG. Excalidraw’s menu offered both formats.",
+        sources: [
+          "https://tldraw.dev/sdk-features/image-export",
+          "https://github.com/excalidraw/excalidraw#readme",
+        ],
+        tested: [0],
+      },
+      {
         id: "pages",
         name: "Several pages in one file",
         values: ["verified", "missing"],
@@ -76,6 +86,16 @@ export const tldraw: GuideData = {
         sources: [
           "https://tldraw.dev/sdk-features/pages",
           "https://github.com/excalidraw/excalidraw/issues/6460",
+        ],
+      },
+      {
+        id: "any-color",
+        name: "Pick any color",
+        values: ["missing", "verified"],
+        note: "tldraw has a set palette. Excalidraw accepts a color code.",
+        sources: [
+          "https://tldraw.dev/sdk-features/styles",
+          "https://github.com/excalidraw/excalidraw/blob/master/packages/excalidraw/components/ColorPicker/ColorInput.tsx",
         ],
       },
       {
@@ -89,14 +109,65 @@ export const tldraw: GuideData = {
         ],
       },
       {
-        id: "images",
-        name: "Add images",
-        values: ["verified", "verified"],
-        note: "Drop a picture onto either canvas.",
+        id: "libraries",
+        name: "Shape libraries",
+        values: ["missing", "verified"],
+        note: "Excalidraw has a large public collection made by its users. tldraw is still building its own.",
         sources: [
-          "https://tldraw.dev/examples/local-images",
+          "https://github.com/tldraw/tldraw/pull/11707",
+          "https://libraries.excalidraw.com",
+        ],
+      },
+      {
+        id: "comments",
+        name: "Comments",
+        values: ["verified", "partial"],
+        note: "Excalidraw keeps comments for Plus.",
+        sources: [
+          "https://tldraw.dev/blog/building-with-the-tldraw-mcp",
+          "https://plus.excalidraw.com/pricing",
+        ],
+      },
+      {
+        id: "view-only",
+        name: "Look-only links",
+        values: ["verified", "partial"],
+        note: "Free Excalidraw sends a fixed copy. A look-only link that stays up to date needs Plus.",
+        sources: [
+          "https://tldraw.dev/blog/whats-new-2025",
           "https://github.com/excalidraw/excalidraw#readme",
         ],
+      },
+      {
+        id: "board-list",
+        name: "A saved list of your boards",
+        values: ["verified", "partial"],
+        note: "Free Excalidraw keeps one drawing in your browser. Plus adds unlimited drawings and folders.",
+        sources: [
+          "https://tldraw.dev/blog/whats-new-2025",
+          "https://plus.excalidraw.com/pricing",
+        ],
+      },
+      {
+        id: "export-pdf",
+        name: "Save as PDF",
+        values: ["missing", "partial"],
+        note: "It’s an open request for tldraw. Excalidraw keeps it for Plus.",
+        sources: [
+          "https://github.com/tldraw/tldraw/issues/10545",
+          "https://plus.excalidraw.com/pricing",
+        ],
+      },
+      {
+        id: "mermaid",
+        name: "Turn Mermaid text into shapes",
+        values: ["verified", "verified"],
+        note: "Paste Mermaid text into either app and edit the result.",
+        sources: [
+          "https://tldraw.dev/blog/turning-mermaid-code-into-shapes",
+          "https://github.com/excalidraw/excalidraw#readme",
+        ],
+        tested: [1],
       },
       {
         id: "videos",
@@ -119,27 +190,6 @@ export const tldraw: GuideData = {
         ],
       },
       {
-        id: "libraries",
-        name: "Shape libraries",
-        values: ["missing", "verified"],
-        note: "Excalidraw has a large public collection made by its users. tldraw is still building its own.",
-        sources: [
-          "https://github.com/tldraw/tldraw/pull/11707",
-          "https://libraries.excalidraw.com",
-        ],
-      },
-      {
-        id: "mermaid",
-        name: "Turn Mermaid text into shapes",
-        values: ["verified", "verified"],
-        note: "Paste Mermaid text into either app and edit the result.",
-        sources: [
-          "https://tldraw.dev/blog/turning-mermaid-code-into-shapes",
-          "https://github.com/excalidraw/excalidraw#readme",
-        ],
-        tested: [1],
-      },
-      {
         id: "ai",
         name: "Draw from a written description",
         values: ["partial", "partial"],
@@ -160,26 +210,6 @@ export const tldraw: GuideData = {
         ],
       },
       {
-        id: "live",
-        name: "Draw together live",
-        values: ["verified", "verified"],
-        note: "Guests don’t need an account in either app.",
-        sources: [
-          "https://tldraw.dev/blog/whats-new-2025",
-          "https://github.com/excalidraw/excalidraw/blob/master/excalidraw-app/collab/Collab.tsx#L605-L668",
-        ],
-      },
-      {
-        id: "live-no-account",
-        name: "Start a live session without an account",
-        values: ["partial", "verified"],
-        note: "tldraw’s website needs the owner to sign in. Its desktop app can share with people on the same network, no account needed.",
-        sources: [
-          "https://github.com/tldraw/tldraw-office/releases/tag/v1.13.0",
-          "https://github.com/excalidraw/excalidraw/blob/master/excalidraw-app/collab/Collab.tsx#L605-L668",
-        ],
-      },
-      {
         id: "encrypted",
         name: "Drawings the server can’t read",
         values: ["missing", "verified"],
@@ -190,57 +220,6 @@ export const tldraw: GuideData = {
         ],
       },
       {
-        id: "view-only",
-        name: "Look-only links",
-        values: ["verified", "partial"],
-        note: "Free Excalidraw sends a fixed copy. A look-only link that stays up to date needs Plus.",
-        sources: [
-          "https://tldraw.dev/blog/whats-new-2025",
-          "https://github.com/excalidraw/excalidraw#readme",
-        ],
-      },
-      {
-        id: "comments",
-        name: "Comments",
-        values: ["verified", "partial"],
-        note: "Excalidraw keeps comments for Plus.",
-        sources: [
-          "https://tldraw.dev/blog/building-with-the-tldraw-mcp",
-          "https://plus.excalidraw.com/pricing",
-        ],
-      },
-      {
-        id: "board-list",
-        name: "A saved list of your boards",
-        values: ["verified", "partial"],
-        note: "Free Excalidraw keeps one drawing in your browser. Plus adds unlimited drawings and folders.",
-        sources: [
-          "https://tldraw.dev/blog/whats-new-2025",
-          "https://plus.excalidraw.com/pricing",
-        ],
-      },
-      {
-        id: "export-image",
-        name: "Save as PNG or SVG",
-        values: ["verified", "verified"],
-        note: "We saved an SVG in tldraw. Its menu also offered PNG. Excalidraw’s menu offered both formats.",
-        sources: [
-          "https://tldraw.dev/sdk-features/image-export",
-          "https://github.com/excalidraw/excalidraw#readme",
-        ],
-        tested: [0],
-      },
-      {
-        id: "export-pdf",
-        name: "Save as PDF",
-        values: ["missing", "partial"],
-        note: "It’s an open request for tldraw. Excalidraw keeps it for Plus.",
-        sources: [
-          "https://github.com/tldraw/tldraw/issues/10545",
-          "https://plus.excalidraw.com/pricing",
-        ],
-      },
-      {
         id: "offline",
         name: "Work offline",
         values: ["verified", "verified"],
@@ -248,6 +227,27 @@ export const tldraw: GuideData = {
         sources: [
           "https://tldraw.dev/blog/tldraw-office",
           "https://github.com/excalidraw/excalidraw#readme",
+        ],
+      },
+      {
+        id: "no-account",
+        name: "Draw without an account",
+        values: ["verified", "verified"],
+        note: "Both open straight to a blank canvas.",
+        sources: [
+          "https://tldraw.dev/blog/whats-new-2025",
+          "https://plus.excalidraw.com/pricing",
+        ],
+        tested: [0, 1],
+      },
+      {
+        id: "live-no-account",
+        name: "Start a live session without an account",
+        values: ["partial", "verified"],
+        note: "tldraw’s website needs the owner to sign in. Its desktop app can share with people on the same network, no account needed.",
+        sources: [
+          "https://github.com/tldraw/tldraw-office/releases/tag/v1.13.0",
+          "https://github.com/excalidraw/excalidraw/blob/master/excalidraw-app/collab/Collab.tsx#L605-L668",
         ],
       },
       {

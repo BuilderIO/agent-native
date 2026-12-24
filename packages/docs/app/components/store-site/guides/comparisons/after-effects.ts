@@ -7,28 +7,6 @@ export const afterEffects: GuideData = {
     apps: ["Adobe After Effects", "EffectCraft", "HyperFrames"],
     rows: [
       {
-        id: "open-aep",
-        name: "Opens After Effects projects",
-        values: ["verified", "partial", "missing"],
-        note: "EffectCraft’s import guide says it reads .aep and .aepx files and lists unsupported features before opening them. HyperFrames can’t read them, so render the pieces you need first or rebuild the animation.",
-        sources: [
-          "https://helpx.adobe.com/after-effects/desktop/work-with-projects/after-effects-projects/projects.html",
-          "https://github.com/storytold/effectcraft/blob/main/docs/aep-import.md",
-          "https://github.com/heygen-com/hyperframes/blob/929059f380980ee733dcf44edc1784ac25eabab1/packages/cli/src/utils/project.ts#L46-L72",
-        ],
-      },
-      {
-        id: "tracking",
-        name: "Motion tracking",
-        values: ["verified", "verified", "partial"],
-        note: "HyperFrames can follow a hand and find a face, but it has no general tracker. EffectCraft can apply tracked movement to a layer.",
-        sources: [
-          "https://helpx.adobe.com/after-effects/desktop/animate-in-after-effects/track-motion/tracking-stabilizing-motion-cs5.html",
-          "https://github.com/storytold/effectcraft/blob/main/crates/engine/src/cmd/track.rs",
-          "https://github.com/heygen-com/hyperframes/blob/929059f380980ee733dcf44edc1784ac25eabab1/packages/cli/src/commands/measure/hands.ts#L35-L78",
-        ],
-      },
-      {
         id: "titles",
         name: "Animated titles",
         values: ["verified", "verified", "verified"],
@@ -51,25 +29,14 @@ export const afterEffects: GuideData = {
         ],
       },
       {
-        id: "expressions",
-        name: "Layer expressions",
-        values: ["verified", "verified", "missing"],
-        note: "HyperFrames animates with JavaScript timelines. Expressions such as wiggle and loopOut have to be rewritten.",
+        id: "tracking",
+        name: "Motion tracking",
+        values: ["verified", "verified", "partial"],
+        note: "HyperFrames can follow a hand and find a face, but it has no general tracker. EffectCraft can apply tracked movement to a layer.",
         sources: [
-          "https://helpx.adobe.com/after-effects/desktop/work-with-expressions/expression-basics/expression-basics.html",
-          "https://github.com/storytold/effectcraft",
-          "https://hyperframes.heygen.com/guides/gsap-animation",
-        ],
-      },
-      {
-        id: "cameras",
-        name: "3D cameras",
-        values: ["verified", "verified", "verified"],
-        note: "EffectCraft has cameras and lights for 3D layers. HyperFrames builds camera moves with Three.js.",
-        sources: [
-          "https://helpx.adobe.com/after-effects/desktop/work-with-layers/camera-layer/cameras-lights-points-interest.html",
-          "https://github.com/storytold/effectcraft",
-          "https://github.com/heygen-com/hyperframes/blob/929059f380980ee733dcf44edc1784ac25eabab1/docs/prompting/color-grading.mdx?plain=1#L557",
+          "https://helpx.adobe.com/after-effects/desktop/animate-in-after-effects/track-motion/tracking-stabilizing-motion-cs5.html",
+          "https://github.com/storytold/effectcraft/blob/main/crates/engine/src/cmd/track.rs",
+          "https://github.com/heygen-com/hyperframes/blob/929059f380980ee733dcf44edc1784ac25eabab1/packages/cli/src/commands/measure/hands.ts#L35-L78",
         ],
       },
       {
@@ -84,14 +51,14 @@ export const afterEffects: GuideData = {
         ],
       },
       {
-        id: "mp4",
-        name: "MP4 export",
-        values: ["verified", "partial", "partial"],
-        note: "EffectCraft’s source code lists H.264 MP4 export. We couldn’t confirm it in the 0.26.0 web edition Get installs. HyperFrames’ rendering guide describes how to make an MP4 from the command line. We couldn’t confirm MP4 export in the HyperFrames editor Get installs.",
+        id: "cameras",
+        name: "3D cameras",
+        values: ["verified", "verified", "verified"],
+        note: "EffectCraft has cameras and lights for 3D layers. HyperFrames builds camera moves with Three.js.",
         sources: [
-          "https://helpx.adobe.com/after-effects/desktop/render-and-export/export-h-264-from-the-after-effects/exporting-h264-from-the-after-effects-render-queue.html",
-          "https://github.com/storytold/effectcraft/blob/c9339144c4ed1c5fc58292273b1c2c81c6116b58/crates/project/src/render_queue.rs#L518-L522",
-          "https://hyperframes.heygen.com/guides/rendering",
+          "https://helpx.adobe.com/after-effects/desktop/work-with-layers/camera-layer/cameras-lights-points-interest.html",
+          "https://github.com/storytold/effectcraft",
+          "https://github.com/heygen-com/hyperframes/blob/929059f380980ee733dcf44edc1784ac25eabab1/docs/prompting/color-grading.mdx?plain=1#L557",
         ],
       },
       {
@@ -106,6 +73,17 @@ export const afterEffects: GuideData = {
         ],
       },
       {
+        id: "mp4",
+        name: "MP4 export",
+        values: ["verified", "partial", "partial"],
+        note: "EffectCraft’s source code lists H.264 MP4 export. We couldn’t confirm it in the 0.26.0 web edition Get installs. HyperFrames’ rendering guide describes how to make an MP4 from the command line. We couldn’t confirm MP4 export in the HyperFrames editor Get installs.",
+        sources: [
+          "https://helpx.adobe.com/after-effects/desktop/render-and-export/export-h-264-from-the-after-effects/exporting-h264-from-the-after-effects-render-queue.html",
+          "https://github.com/storytold/effectcraft/blob/c9339144c4ed1c5fc58292273b1c2c81c6116b58/crates/project/src/render_queue.rs#L518-L522",
+          "https://hyperframes.heygen.com/guides/rendering",
+        ],
+      },
+      {
         id: "nesting",
         name: "Nested compositions",
         values: ["verified", "verified", "verified"],
@@ -114,6 +92,28 @@ export const afterEffects: GuideData = {
           "https://helpx.adobe.com/after-effects/desktop/work-with-compositions/precomposing-and-nesting/precomposing-nesting-pre-rendering.html",
           "https://github.com/storytold/effectcraft/blob/c9339144c4ed1c5fc58292273b1c2c81c6116b58/README.md?plain=1#L102",
           "https://github.com/heygen-com/hyperframes/blob/929059f380980ee733dcf44edc1784ac25eabab1/docs/concepts/compositions.mdx",
+        ],
+      },
+      {
+        id: "presets",
+        name: "Animation presets",
+        values: ["verified", "partial", "partial"],
+        note: "Neither free app loads After Effects .ffx presets. EffectCraft includes 76 of its own, and HyperFrames has a large catalog of ready-made titles, transitions and effects.",
+        sources: [
+          "https://helpx.adobe.com/after-effects/desktop/apply-effects-and-animation-presets/effects-and-animation-presets/effects-animation-presets-overview.html",
+          "https://github.com/storytold/effectcraft/blob/c9339144c4ed1c5fc58292273b1c2c81c6116b58/docs/gaps.md?plain=1#L66",
+          "https://hyperframes.heygen.com/llms.txt",
+        ],
+      },
+      {
+        id: "expressions",
+        name: "Layer expressions",
+        values: ["verified", "verified", "missing"],
+        note: "HyperFrames animates with JavaScript timelines. Expressions such as wiggle and loopOut have to be rewritten.",
+        sources: [
+          "https://helpx.adobe.com/after-effects/desktop/work-with-expressions/expression-basics/expression-basics.html",
+          "https://github.com/storytold/effectcraft",
+          "https://hyperframes.heygen.com/guides/gsap-animation",
         ],
       },
       {
@@ -128,14 +128,14 @@ export const afterEffects: GuideData = {
         ],
       },
       {
-        id: "presets",
-        name: "Animation presets",
-        values: ["verified", "partial", "partial"],
-        note: "Neither free app loads After Effects .ffx presets. EffectCraft includes 76 of its own, and HyperFrames has a large catalog of ready-made titles, transitions and effects.",
+        id: "open-aep",
+        name: "Opens After Effects projects",
+        values: ["verified", "partial", "missing"],
+        note: "EffectCraft’s import guide says it reads .aep and .aepx files and lists unsupported features before opening them. HyperFrames can’t read them, so render the pieces you need first or rebuild the animation.",
         sources: [
-          "https://helpx.adobe.com/after-effects/desktop/apply-effects-and-animation-presets/effects-and-animation-presets/effects-animation-presets-overview.html",
-          "https://github.com/storytold/effectcraft/blob/c9339144c4ed1c5fc58292273b1c2c81c6116b58/docs/gaps.md?plain=1#L66",
-          "https://hyperframes.heygen.com/llms.txt",
+          "https://helpx.adobe.com/after-effects/desktop/work-with-projects/after-effects-projects/projects.html",
+          "https://github.com/storytold/effectcraft/blob/main/docs/aep-import.md",
+          "https://github.com/heygen-com/hyperframes/blob/929059f380980ee733dcf44edc1784ac25eabab1/packages/cli/src/utils/project.ts#L46-L72",
         ],
       },
       {

@@ -20,17 +20,6 @@ export const arc: GuideData = {
     apps: ["Arc", "Zen", "Brave"],
     rows: [
       {
-        id: "your-arc-spaces-imported",
-        name: "Your Arc spaces, imported",
-        values: ["unknown", "verified", "missing"],
-        note: "Brave’s code lists what its Mac importer brings over, and Arc spaces aren’t on it. Arc: this was about leaving Arc, so it doesn’t apply.",
-        sources: [
-          "",
-          "https://zen-browser.app/release-notes/",
-          "https://github.com/brave/brave-core/blob/v1.101.67/common/importer/chrome_importer_utils.cc#L227-L266",
-        ],
-      },
-      {
         id: "a-space-for-each-project",
         name: "A space for each project",
         values: ["verified", "verified", "partial"],
@@ -64,19 +53,6 @@ export const arc: GuideData = {
         ],
       },
       {
-        id: "old-tabs-cleared-away",
-        name: "Old tabs cleared away",
-        values: ["verified", "mod", "missing"],
-        note: "Zen: Archive idle tabs. We searched Brave’s settings for “archive”, “close” and “inactive” and found no option that closes or archives old tabs by itself. Memory Saver frees a tab’s memory but keeps the tab.",
-        tested: [2],
-        sources: [
-          "https://news.ycombinator.com/item?id=38147071",
-          "https://www.agent-native.com/apps/?tab=mods&mod=zen-tab-cleanup",
-          "",
-        ],
-        mod: "Archive idle tabs",
-      },
-      {
         id: "peek-at-a-link-without-leaving-the-page",
         name: "Peek at a link without leaving the page",
         values: ["verified", "verified", "unknown"],
@@ -98,6 +74,41 @@ export const arc: GuideData = {
         ],
         tested: [2],
         note: "Brave: only behind an experimental flag that’s off by default. One rule sent our test link to the right container.",
+      },
+      {
+        id: "old-tabs-cleared-away",
+        name: "Old tabs cleared away",
+        values: ["verified", "mod", "missing"],
+        note: "Zen: Archive idle tabs. We searched Brave’s settings for “archive”, “close” and “inactive” and found no option that closes or archives old tabs by itself. Memory Saver frees a tab’s memory but keeps the tab.",
+        tested: [2],
+        sources: [
+          "https://news.ycombinator.com/item?id=38147071",
+          "https://www.agent-native.com/apps/?tab=mods&mod=zen-tab-cleanup",
+          "",
+        ],
+        mod: "Archive idle tabs",
+      },
+      {
+        id: "pinned-tabs-that-stay-put",
+        name: "Pinned tabs that stay put",
+        values: ["verified", "verified", "partial"],
+        sources: [
+          "https://resources.arc.net/hc/en-us/articles/44413129117591-Move-from-Arc-to-Dia",
+          "https://zen-browser.app/release-notes/",
+          "https://github.com/brave/brave-core/pull/41994",
+        ],
+        note: "Brave: The close shortcut also closes a pinned tab. A change is on the way.",
+      },
+      {
+        id: "two-pages-side-by-side",
+        name: "Two pages side by side",
+        values: ["verified", "verified", "verified"],
+        note: "Zen: up to four.",
+        sources: [
+          "https://resources.arc.net/hc/en-us/articles/44413577819159-Arc-Sunset-Frequently-Asked-Questions",
+          "https://docs.zen-browser.app/user-manual/split-view",
+          "https://github.com/brave/brave-browser/blob/master/CHANGELOG_DESKTOP.md",
+        ],
       },
       {
         id: "change-how-a-site-looks",
@@ -144,25 +155,14 @@ export const arc: GuideData = {
         note: "",
       },
       {
-        id: "pinned-tabs-that-stay-put",
-        name: "Pinned tabs that stay put",
-        values: ["verified", "verified", "partial"],
+        id: "your-arc-spaces-imported",
+        name: "Your Arc spaces, imported",
+        values: ["unknown", "verified", "missing"],
+        note: "Brave’s code lists what its Mac importer brings over, and Arc spaces aren’t on it. Arc: this was about leaving Arc, so it doesn’t apply.",
         sources: [
-          "https://resources.arc.net/hc/en-us/articles/44413129117591-Move-from-Arc-to-Dia",
+          "",
           "https://zen-browser.app/release-notes/",
-          "https://github.com/brave/brave-core/pull/41994",
-        ],
-        note: "Brave: The close shortcut also closes a pinned tab. A change is on the way.",
-      },
-      {
-        id: "two-pages-side-by-side",
-        name: "Two pages side by side",
-        values: ["verified", "verified", "verified"],
-        note: "Zen: up to four.",
-        sources: [
-          "https://resources.arc.net/hc/en-us/articles/44413577819159-Arc-Sunset-Frequently-Asked-Questions",
-          "https://docs.zen-browser.app/user-manual/split-view",
-          "https://github.com/brave/brave-browser/blob/master/CHANGELOG_DESKTOP.md",
+          "https://github.com/brave/brave-core/blob/v1.101.67/common/importer/chrome_importer_utils.cc#L227-L266",
         ],
       },
     ],

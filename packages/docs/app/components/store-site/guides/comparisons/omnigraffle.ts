@@ -7,28 +7,6 @@ export const omnigraffle: GuideData = {
     apps: ["OmniGraffle", "Excalidraw", "Graphviz Online"],
     rows: [
       {
-        id: "any-computer",
-        name: "Use it on any computer",
-        values: ["missing", "verified", "verified"],
-        note: "OmniGraffle runs on Mac, iPhone and iPad only.",
-        sources: [
-          "https://www.omnigroup.com/omnigraffle/buy/",
-          "https://github.com/excalidraw/excalidraw",
-          "https://dreampuf.github.io/GraphvizOnline/",
-        ],
-      },
-      {
-        id: "free",
-        name: "Free to use",
-        values: ["missing", "verified", "verified"],
-        note: "OmniGraffle has a 14-day trial.",
-        sources: [
-          "https://www.omnigroup.com/omnigraffle",
-          "https://plus.excalidraw.com/pricing",
-          "https://github.com/dreampuf/GraphvizOnline",
-        ],
-      },
-      {
         id: "place-shapes",
         name: "Drag shapes into place",
         values: ["verified", "verified", "missing"],
@@ -65,16 +43,15 @@ export const omnigraffle: GuideData = {
         tested: [2],
       },
       {
-        id: "from-text",
-        name: "Make a diagram from text",
-        values: ["partial", "verified", "verified"],
-        note: "Graphviz Online reads a language called DOT, and Excalidraw reads Mermaid. OmniGraffle opens DOT files but understands only part of the language.",
+        id: "layers",
+        name: "Layers",
+        values: ["verified", "missing", "missing"],
+        note: "OmniGraffle can show, hide and lock each layer.",
         sources: [
-          "https://support.omnigroup.com/documentation/omnigraffle/mac/7.19/en/opening-and-importing-files-in-omnigraffle/",
+          "https://www.omnigroup.com/omnigraffle/specs/",
           "https://github.com/excalidraw/excalidraw",
-          "https://dreampuf.github.io/GraphvizOnline/",
+          "https://github.com/dreampuf/GraphvizOnline",
         ],
-        tested: [1, 2],
       },
       {
         id: "canvases",
@@ -83,17 +60,6 @@ export const omnigraffle: GuideData = {
         note: "In Excalidraw, you’d put each topic in its own frame on one large canvas.",
         sources: [
           "https://www.omnigroup.com/omnigraffle/features/",
-          "https://github.com/excalidraw/excalidraw",
-          "https://github.com/dreampuf/GraphvizOnline",
-        ],
-      },
-      {
-        id: "layers",
-        name: "Layers",
-        values: ["verified", "missing", "missing"],
-        note: "OmniGraffle can show, hide and lock each layer.",
-        sources: [
-          "https://www.omnigroup.com/omnigraffle/specs/",
           "https://github.com/excalidraw/excalidraw",
           "https://github.com/dreampuf/GraphvizOnline",
         ],
@@ -110,25 +76,25 @@ export const omnigraffle: GuideData = {
         ],
       },
       {
-        id: "together",
-        name: "Draw together live",
-        values: ["missing", "verified", "missing"],
-        note: "OmniGraffle’s pages don’t list this, and one former user gives it as a reason for leaving.",
+        id: "pdf",
+        name: "Save as PDF",
+        values: ["verified", "partial", "missing"],
+        note: "Excalidraw’s PDF export needs Plus.",
         sources: [
-          "https://news.ycombinator.com/item?id=23505476",
+          "https://www.omnigroup.com/omnigraffle/specs/",
           "https://plus.excalidraw.com/pricing",
-          "https://github.com/dreampuf/GraphvizOnline",
+          "https://github.com/dreampuf/GraphvizOnline/blob/master/index.html",
         ],
       },
       {
-        id: "png",
-        name: "Save as PNG",
-        values: ["verified", "verified", "verified"],
-        note: "All three make a picture you can put anywhere.",
+        id: "present",
+        name: "Present step by step",
+        values: ["partial", "partial", "missing"],
+        note: "OmniGraffle needs Pro and Excalidraw needs Plus. In the Agent-Native version of Excalidraw, the Present frames mod lets you step through frames.",
         sources: [
           "https://www.omnigroup.com/omnigraffle/specs/",
-          "https://github.com/excalidraw/excalidraw",
-          "https://github.com/dreampuf/GraphvizOnline/blob/master/index.html",
+          "https://plus.excalidraw.com/pricing",
+          "https://github.com/dreampuf/GraphvizOnline",
         ],
       },
       {
@@ -143,14 +109,37 @@ export const omnigraffle: GuideData = {
         ],
       },
       {
-        id: "pdf",
-        name: "Save as PDF",
-        values: ["verified", "partial", "missing"],
-        note: "Excalidraw’s PDF export needs Plus.",
+        id: "png",
+        name: "Save as PNG",
+        values: ["verified", "verified", "verified"],
+        note: "All three make a picture you can put anywhere.",
         sources: [
           "https://www.omnigroup.com/omnigraffle/specs/",
-          "https://plus.excalidraw.com/pricing",
+          "https://github.com/excalidraw/excalidraw",
           "https://github.com/dreampuf/GraphvizOnline/blob/master/index.html",
+        ],
+      },
+      {
+        id: "from-text",
+        name: "Make a diagram from text",
+        values: ["partial", "verified", "verified"],
+        note: "Graphviz Online reads a language called DOT, and Excalidraw reads Mermaid. OmniGraffle opens DOT files but understands only part of the language.",
+        sources: [
+          "https://support.omnigroup.com/documentation/omnigraffle/mac/7.19/en/opening-and-importing-files-in-omnigraffle/",
+          "https://github.com/excalidraw/excalidraw",
+          "https://dreampuf.github.io/GraphvizOnline/",
+        ],
+        tested: [1, 2],
+      },
+      {
+        id: "together",
+        name: "Draw together live",
+        values: ["missing", "verified", "missing"],
+        note: "OmniGraffle’s pages don’t list this, and one former user gives it as a reason for leaving.",
+        sources: [
+          "https://news.ycombinator.com/item?id=23505476",
+          "https://plus.excalidraw.com/pricing",
+          "https://github.com/dreampuf/GraphvizOnline",
         ],
       },
       {
@@ -162,17 +151,6 @@ export const omnigraffle: GuideData = {
           "https://support.omnigroup.com/documentation/omnigraffle/mac/7.19/en/opening-and-importing-files-in-omnigraffle/",
           "https://plus.excalidraw.com/pricing",
           "https://github.com/dreampuf/GraphvizOnline/blob/master/index.html",
-        ],
-      },
-      {
-        id: "present",
-        name: "Present step by step",
-        values: ["partial", "partial", "missing"],
-        note: "OmniGraffle needs Pro and Excalidraw needs Plus. In the Agent-Native version of Excalidraw, the Present frames mod lets you step through frames.",
-        sources: [
-          "https://www.omnigroup.com/omnigraffle/specs/",
-          "https://plus.excalidraw.com/pricing",
-          "https://github.com/dreampuf/GraphvizOnline",
         ],
       },
       {
@@ -195,6 +173,28 @@ export const omnigraffle: GuideData = {
           "https://www.omnigroup.com/omnigraffle/buy/",
           "https://github.com/excalidraw/excalidraw#readme",
           "https://graphviz.org/download/",
+        ],
+      },
+      {
+        id: "any-computer",
+        name: "Use it on any computer",
+        values: ["missing", "verified", "verified"],
+        note: "OmniGraffle runs on Mac, iPhone and iPad only.",
+        sources: [
+          "https://www.omnigroup.com/omnigraffle/buy/",
+          "https://github.com/excalidraw/excalidraw",
+          "https://dreampuf.github.io/GraphvizOnline/",
+        ],
+      },
+      {
+        id: "free",
+        name: "Free to use",
+        values: ["missing", "verified", "verified"],
+        note: "OmniGraffle has a 14-day trial.",
+        sources: [
+          "https://www.omnigroup.com/omnigraffle",
+          "https://plus.excalidraw.com/pricing",
+          "https://github.com/dreampuf/GraphvizOnline",
         ],
       },
       {

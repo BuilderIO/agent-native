@@ -7,111 +7,6 @@ export const acrobat: GuideData = {
     apps: ["Adobe Acrobat", "PdfCraft"],
     rows: [
       {
-        id: "edit-text",
-        name: "Change existing text",
-        values: ["verified", "partial"],
-        tested: [0],
-        note: "PdfCraft’s command-line tool replaced a word in our test, but bullets and indents shifted on one page. It wouldn’t change a signed file. PdfCraft’s makers list reliable text editing as thin or missing. In Acrobat Pro, we replaced one word in ordinary text and the change stayed after saving and reopening, with the same line breaks. We didn’t try columns, tables or scanned pages.",
-        sources: [
-          "",
-          "https://github.com/storytold/pdfcraft/blob/v0.23.2/README.md",
-        ],
-      },
-      {
-        id: "word-export",
-        name: "Export to Word",
-        values: ["verified", "partial"],
-        tested: [0],
-        note: "PdfCraft’s Word files lose the layout, so expect to tidy up. We exported one simple two-page document from Acrobat Pro and opened it in Word. The text was editable and the line breaks and numbered list came through. The bold title line moved into the page header with automatic page numbers, so you change it there, not in the body. Our document had no columns, tables, pictures or scans.",
-        sources: [
-          "",
-          "https://github.com/storytold/pdfcraft/blob/main/docs/gaps.md",
-        ],
-      },
-      {
-        id: "permanent-redaction",
-        name: "Permanent redaction",
-        values: ["verified", "partial"],
-        note: "In our test, PdfCraft took the word off the pages. Its Mac app also deleted a photo behind the word, and in a copy made with its command-line tool the word was still in hidden picture descriptions. Avoid it for scans, photos and anything truly sensitive. Acrobat kept the photo. With its normal cleanup on, it cleared the hidden word too, but turned most pages into pictures with no selectable text. With the cleanup off, the hidden word stayed.",
-        sources: [
-          "https://helpx.adobe.com/acrobat/desktop/protect-documents/redact-pdfs/redacting-sanitizing.html",
-          "https://github.com/storytold/pdfcraft/issues/283",
-        ],
-        tested: [0, 1],
-      },
-      {
-        id: "ocr-corrections",
-        name: "Correct misread words",
-        values: ["verified", "partial"],
-        note: "Acrobat points out words it was unsure of. PdfCraft colors them too, but only if you install Tesseract, a free text reader.",
-        sources: [
-          "https://helpx.adobe.com/nz/acrobat/desktop/create-documents/scan-documents-to-pdfs/fix-scanned-text.html",
-          "https://github.com/storytold/pdfcraft/blob/v0.23.2/crates/ocr/README.md",
-        ],
-      },
-      {
-        id: "accented-text-recognition",
-        name: "Accented letters in scans",
-        values: ["verified", "partial"],
-        note: "PdfCraft’s built-in reader misses accents, so check names like José. Installing Tesseract, a free text reader, adds more languages.",
-        sources: [
-          "https://helpx.adobe.com/acrobat/web/share-review-and-export/export-and-print/ocr-supported-languages.html",
-          "https://github.com/storytold/pdfcraft/blob/v0.23.2/crates/ocr/README.md",
-        ],
-      },
-      {
-        id: "compare-versions",
-        name: "Compare two versions",
-        values: ["verified", "partial"],
-        note: "PdfCraft shows two versions side by side but lumps images, comments and formatting together.",
-        sources: [
-          "https://helpx.adobe.com/acrobat/desktop/share-and-review-documents/review-documents/compare-documents.html",
-          "https://github.com/storytold/pdfcraft/blob/1955e5635f37405e001a086eb00f06762d3296a7/docs/gaps.md?plain=1#L401-L408",
-        ],
-      },
-      {
-        id: "trusted-timestamps",
-        name: "Trusted timestamps",
-        values: ["verified", "missing"],
-        note: "PdfCraft can’t ask a timestamp server to confirm when you signed.",
-        sources: [
-          "https://helpx.adobe.com/acrobat/desktop/e-sign-documents/fill-sign-documents/add-time-stamps.html",
-          "https://github.com/storytold/pdfcraft/blob/1955e5635f37405e001a086eb00f06762d3296a7/crates/engine/src/catalog.rs#L383-L398",
-        ],
-      },
-      {
-        id: "direct-scanning",
-        name: "Scan straight from a scanner",
-        values: ["verified", "missing"],
-        note: "Scan with another app first, then open the PDF in PdfCraft.",
-        sources: [
-          "https://helpx.adobe.com/acrobat/desktop/create-documents/scan-documents-to-pdfs/scan.html",
-          "https://github.com/storytold/pdfcraft/blob/1955e5635f37405e001a086eb00f06762d3296a7/docs/gaps.md?plain=1#L395-L398",
-        ],
-      },
-      {
-        id: "combine-pdfs",
-        name: "Combine PDFs",
-        values: ["verified", "verified"],
-        note: "In our test, PdfCraft’s command-line tool gave each file a bookmark and kept the file’s own bookmarks underneath.",
-        sources: [
-          "https://helpx.adobe.com/acrobat/desktop/edit-documents/combine-files/combine-files.html",
-          "https://github.com/storytold/pdfcraft#readme",
-        ],
-        tested: [1],
-      },
-      {
-        id: "organize-pages",
-        name: "Rearrange, extract and split pages",
-        values: ["verified", "verified"],
-        note: "In PdfCraft, nothing changes in your file until you save.",
-        sources: [
-          "https://helpx.adobe.com/acrobat/desktop/edit-documents/organize-pages/extract-pages.html",
-          "https://github.com/storytold/pdfcraft/blob/1955e5635f37405e001a086eb00f06762d3296a7/README.md?plain=1#L202-L207",
-        ],
-        tested: [1],
-      },
-      {
         id: "fill-forms",
         name: "Fill in forms",
         values: ["verified", "verified"],
@@ -131,12 +26,45 @@ export const acrobat: GuideData = {
         tested: [1],
       },
       {
+        id: "edit-text",
+        name: "Change existing text",
+        values: ["verified", "partial"],
+        tested: [0],
+        note: "PdfCraft’s command-line tool replaced a word in our test, but bullets and indents shifted on one page. It wouldn’t change a signed file. PdfCraft’s makers list reliable text editing as thin or missing. In Acrobat Pro, we replaced one word in ordinary text and the change stayed after saving and reopening, with the same line breaks. We didn’t try columns, tables or scanned pages.",
+        sources: [
+          "",
+          "https://github.com/storytold/pdfcraft/blob/v0.23.2/README.md",
+        ],
+      },
+      {
         id: "review-comments",
         name: "Comments and markup",
         values: ["verified", "verified"],
         note: "Both let reviewers mark up a draft. A note and a highlight added with PdfCraft’s command-line tool showed up in another PDF reader.",
         sources: [
           "https://helpx.adobe.com/acrobat/desktop/share-and-review-documents/review-documents/add-comments.html",
+          "https://github.com/storytold/pdfcraft#readme",
+        ],
+        tested: [1],
+      },
+      {
+        id: "organize-pages",
+        name: "Rearrange, extract and split pages",
+        values: ["verified", "verified"],
+        note: "In PdfCraft, nothing changes in your file until you save.",
+        sources: [
+          "https://helpx.adobe.com/acrobat/desktop/edit-documents/organize-pages/extract-pages.html",
+          "https://github.com/storytold/pdfcraft/blob/1955e5635f37405e001a086eb00f06762d3296a7/README.md?plain=1#L202-L207",
+        ],
+        tested: [1],
+      },
+      {
+        id: "combine-pdfs",
+        name: "Combine PDFs",
+        values: ["verified", "verified"],
+        note: "In our test, PdfCraft’s command-line tool gave each file a bookmark and kept the file’s own bookmarks underneath.",
+        sources: [
+          "https://helpx.adobe.com/acrobat/desktop/edit-documents/combine-files/combine-files.html",
           "https://github.com/storytold/pdfcraft#readme",
         ],
         tested: [1],
@@ -149,6 +77,78 @@ export const acrobat: GuideData = {
         sources: [
           "https://www.adobe.com/acrobat/online/ocr-pdf.html",
           "https://github.com/storytold/pdfcraft/blob/1955e5635f37405e001a086eb00f06762d3296a7/crates/ui-egui/src/workflows/ocr_web.rs#L444-L519",
+        ],
+      },
+      {
+        id: "word-export",
+        name: "Export to Word",
+        values: ["verified", "partial"],
+        tested: [0],
+        note: "PdfCraft’s Word files lose the layout, so expect to tidy up. We exported one simple two-page document from Acrobat Pro and opened it in Word. The text was editable and the line breaks and numbered list came through. The bold title line moved into the page header with automatic page numbers, so you change it there, not in the body. Our document had no columns, tables, pictures or scans.",
+        sources: [
+          "",
+          "https://github.com/storytold/pdfcraft/blob/main/docs/gaps.md",
+        ],
+      },
+      {
+        id: "direct-scanning",
+        name: "Scan straight from a scanner",
+        values: ["verified", "missing"],
+        note: "Scan with another app first, then open the PDF in PdfCraft.",
+        sources: [
+          "https://helpx.adobe.com/acrobat/desktop/create-documents/scan-documents-to-pdfs/scan.html",
+          "https://github.com/storytold/pdfcraft/blob/1955e5635f37405e001a086eb00f06762d3296a7/docs/gaps.md?plain=1#L395-L398",
+        ],
+      },
+      {
+        id: "ocr-corrections",
+        name: "Correct misread words",
+        values: ["verified", "partial"],
+        note: "Acrobat points out words it was unsure of. PdfCraft colors them too, but only if you install Tesseract, a free text reader.",
+        sources: [
+          "https://helpx.adobe.com/nz/acrobat/desktop/create-documents/scan-documents-to-pdfs/fix-scanned-text.html",
+          "https://github.com/storytold/pdfcraft/blob/v0.23.2/crates/ocr/README.md",
+        ],
+      },
+      {
+        id: "compare-versions",
+        name: "Compare two versions",
+        values: ["verified", "partial"],
+        note: "PdfCraft shows two versions side by side but lumps images, comments and formatting together.",
+        sources: [
+          "https://helpx.adobe.com/acrobat/desktop/share-and-review-documents/review-documents/compare-documents.html",
+          "https://github.com/storytold/pdfcraft/blob/1955e5635f37405e001a086eb00f06762d3296a7/docs/gaps.md?plain=1#L401-L408",
+        ],
+      },
+      {
+        id: "accented-text-recognition",
+        name: "Accented letters in scans",
+        values: ["verified", "partial"],
+        note: "PdfCraft’s built-in reader misses accents, so check names like José. Installing Tesseract, a free text reader, adds more languages.",
+        sources: [
+          "https://helpx.adobe.com/acrobat/web/share-review-and-export/export-and-print/ocr-supported-languages.html",
+          "https://github.com/storytold/pdfcraft/blob/v0.23.2/crates/ocr/README.md",
+        ],
+      },
+      {
+        id: "permanent-redaction",
+        name: "Permanent redaction",
+        values: ["verified", "partial"],
+        note: "In our test, PdfCraft took the word off the pages. Its Mac app also deleted a photo behind the word, and in a copy made with its command-line tool the word was still in hidden picture descriptions. Avoid it for scans, photos and anything truly sensitive. Acrobat kept the photo. With its normal cleanup on, it cleared the hidden word too, but turned most pages into pictures with no selectable text. With the cleanup off, the hidden word stayed.",
+        sources: [
+          "https://helpx.adobe.com/acrobat/desktop/protect-documents/redact-pdfs/redacting-sanitizing.html",
+          "https://github.com/storytold/pdfcraft/issues/283",
+        ],
+        tested: [0, 1],
+      },
+      {
+        id: "trusted-timestamps",
+        name: "Trusted timestamps",
+        values: ["verified", "missing"],
+        note: "PdfCraft can’t ask a timestamp server to confirm when you signed.",
+        sources: [
+          "https://helpx.adobe.com/acrobat/desktop/e-sign-documents/fill-sign-documents/add-time-stamps.html",
+          "https://github.com/storytold/pdfcraft/blob/1955e5635f37405e001a086eb00f06762d3296a7/crates/engine/src/catalog.rs#L383-L398",
         ],
       },
     ],

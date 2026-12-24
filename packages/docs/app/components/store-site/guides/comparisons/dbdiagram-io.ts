@@ -68,27 +68,6 @@ export const dbdiagramIo: GuideData = {
         ],
       },
       {
-        id: "no-account",
-        name: "Export without an account",
-        values: ["missing", "verified"],
-        note: "One dbdiagram.io user reports needing to sign in to export. We saved a PNG from drawDB without an account.",
-        sources: [
-          "https://news.ycombinator.com/item?id=43810270",
-          "https://www.drawdb.app/pricing",
-        ],
-        tested: [1],
-      },
-      {
-        id: "export-mermaid",
-        name: "Export to Mermaid",
-        values: ["missing", "verified"],
-        note: "drawDB’s export code includes Mermaid. dbdiagram.io lists SQL, PDF, PNG and SVG.",
-        sources: [
-          "https://dbdiagram.io/pricing",
-          "https://github.com/drawdb-io/drawdb/blob/main/src/utils/exportAs/mermaid.js",
-        ],
-      },
-      {
         id: "auto-arrange",
         name: "Arrange tables for you",
         values: ["verified", "verified"],
@@ -161,6 +140,16 @@ export const dbdiagramIo: GuideData = {
         ],
       },
       {
+        id: "history",
+        name: "Version history",
+        values: ["partial", "partial"],
+        note: "Both list it in a paid plan: dbdiagram.io’s Personal Pro and drawDB’s Solo Pro.",
+        sources: [
+          "https://docs.dbdiagram.io/version-history",
+          "https://www.drawdb.app/pricing",
+        ],
+      },
+      {
         id: "live-editing",
         name: "Edit together live",
         values: ["partial", "partial"],
@@ -171,13 +160,13 @@ export const dbdiagramIo: GuideData = {
         ],
       },
       {
-        id: "history",
-        name: "Version history",
-        values: ["partial", "partial"],
-        note: "Both list it in a paid plan: dbdiagram.io’s Personal Pro and drawDB’s Solo Pro.",
+        id: "export-mermaid",
+        name: "Export to Mermaid",
+        values: ["missing", "verified"],
+        note: "drawDB’s export code includes Mermaid. dbdiagram.io lists SQL, PDF, PNG and SVG.",
         sources: [
-          "https://docs.dbdiagram.io/version-history",
-          "https://www.drawdb.app/pricing",
+          "https://dbdiagram.io/pricing",
+          "https://github.com/drawdb-io/drawdb/blob/main/src/utils/exportAs/mermaid.js",
         ],
       },
       {
@@ -231,13 +220,6 @@ export const dbdiagramIo: GuideData = {
         ],
       },
       {
-        id: "self-host",
-        name: "Run it on your own server",
-        values: ["unknown", "verified"],
-        note: "You can run drawDB on your own server with Docker, without its paid features. We couldn’t verify whether dbdiagram.io offers that option.",
-        sources: ["", "https://www.drawdb.app/pricing"],
-      },
-      {
         id: "ai-chat",
         name: "Design by chatting with AI",
         values: ["partial", "partial"],
@@ -253,6 +235,24 @@ export const dbdiagramIo: GuideData = {
         values: ["verified", "partial"],
         note: "An agent can edit your dbdiagram.io file and update the diagram for free. drawDB’s paid connection lets an agent read your diagrams, but not change them.",
         sources: ["https://docs.dbdiagram.io/cli", "https://www.drawdb.app/"],
+      },
+      {
+        id: "self-host",
+        name: "Run it on your own server",
+        values: ["unknown", "verified"],
+        note: "You can run drawDB on your own server with Docker, without its paid features. We couldn’t verify whether dbdiagram.io offers that option.",
+        sources: ["", "https://www.drawdb.app/pricing"],
+      },
+      {
+        id: "no-account",
+        name: "Export without an account",
+        values: ["missing", "verified"],
+        note: "One dbdiagram.io user reports needing to sign in to export. We saved a PNG from drawDB without an account.",
+        sources: [
+          "https://news.ycombinator.com/item?id=43810270",
+          "https://www.drawdb.app/pricing",
+        ],
+        tested: [1],
       },
     ],
   },

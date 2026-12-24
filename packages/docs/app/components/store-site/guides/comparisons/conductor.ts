@@ -7,36 +7,6 @@ export const conductor: GuideData = {
     apps: ["Conductor", "T3 Code"],
     rows: [
       {
-        id: "laptop-closed",
-        name: "Keep working with your laptop closed",
-        values: ["partial", "partial"],
-        note: "Conductor Cloud requires a paid Pro, Team or Enterprise plan. T3 Code needs another machine that stays on.",
-        sources: [
-          "https://www.conductor.build/docs/cloud/faq",
-          "https://github.com/pingdotgg/t3code/blob/main/docs/user/remote-access.md",
-        ],
-      },
-      {
-        id: "shared-chat",
-        name: "Work together in one chat",
-        values: ["partial", "partial"],
-        note: "Conductor lets Pro users share a workspace. Working together live needs a Team plan, which is invite-only. In T3 Code, a guest can suggest messages and you approve them.",
-        sources: [
-          "https://www.conductor.build/docs/cloud/faq",
-          "https://github.com/pingdotgg/t3code/blob/main/docs/user/guest-links.md",
-        ],
-      },
-      {
-        id: "windows-linux",
-        name: "Runs on Windows and Linux",
-        values: ["missing", "verified"],
-        note: "Conductor is a Mac app.",
-        sources: [
-          "https://www.conductor.build/docs/installation",
-          "https://github.com/pingdotgg/t3code/blob/main/docs/user/install.md",
-        ],
-      },
-      {
         id: "separate-copies",
         name: "A separate copy of the project for each task",
         values: ["verified", "verified"],
@@ -87,16 +57,6 @@ export const conductor: GuideData = {
         ],
       },
       {
-        id: "browser",
-        name: "Built-in browser",
-        values: ["verified", "verified"],
-        note: "Both open web pages beside the chat.",
-        sources: [
-          "https://www.conductor.build/changelog",
-          "https://github.com/pingdotgg/t3code/blob/main/docs/user/browser.md",
-        ],
-      },
-      {
         id: "setup-scripts",
         name: "Set up each copy automatically",
         values: ["verified", "verified"],
@@ -107,13 +67,13 @@ export const conductor: GuideData = {
         ],
       },
       {
-        id: "phone",
-        name: "Control it from your phone",
+        id: "browser",
+        name: "Built-in browser",
         values: ["verified", "verified"],
-        note: "Conductor has an iPhone app. T3 Code has iPhone and Android apps.",
+        note: "Both open web pages beside the chat.",
         sources: [
           "https://www.conductor.build/changelog",
-          "https://github.com/pingdotgg/t3code/blob/main/docs/user/install.md",
+          "https://github.com/pingdotgg/t3code/blob/main/docs/user/browser.md",
         ],
       },
       {
@@ -124,6 +84,46 @@ export const conductor: GuideData = {
         sources: [
           "https://www.conductor.build/changelog",
           "https://github.com/pingdotgg/t3code/blob/main/docs/user/multi-repo-projects.md",
+        ],
+      },
+      {
+        id: "shared-chat",
+        name: "Work together in one chat",
+        values: ["partial", "partial"],
+        note: "Conductor lets Pro users share a workspace. Working together live needs a Team plan, which is invite-only. In T3 Code, a guest can suggest messages and you approve them.",
+        sources: [
+          "https://www.conductor.build/docs/cloud/faq",
+          "https://github.com/pingdotgg/t3code/blob/main/docs/user/guest-links.md",
+        ],
+      },
+      {
+        id: "laptop-closed",
+        name: "Keep working with your laptop closed",
+        values: ["partial", "partial"],
+        note: "Conductor Cloud requires a paid Pro, Team or Enterprise plan. T3 Code needs another machine that stays on.",
+        sources: [
+          "https://www.conductor.build/docs/cloud/faq",
+          "https://github.com/pingdotgg/t3code/blob/main/docs/user/remote-access.md",
+        ],
+      },
+      {
+        id: "windows-linux",
+        name: "Runs on Windows and Linux",
+        values: ["missing", "verified"],
+        note: "Conductor is a Mac app.",
+        sources: [
+          "https://www.conductor.build/docs/installation",
+          "https://github.com/pingdotgg/t3code/blob/main/docs/user/install.md",
+        ],
+      },
+      {
+        id: "phone",
+        name: "Control it from your phone",
+        values: ["verified", "verified"],
+        note: "Conductor has an iPhone app. T3 Code has iPhone and Android apps.",
+        sources: [
+          "https://www.conductor.build/changelog",
+          "https://github.com/pingdotgg/t3code/blob/main/docs/user/install.md",
         ],
       },
     ],

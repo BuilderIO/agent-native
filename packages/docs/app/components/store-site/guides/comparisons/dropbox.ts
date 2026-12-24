@@ -29,6 +29,16 @@ export const dropbox: GuideData = {
         note: "Syncthing shares folders between paired devices. A client can’t download a file just by opening a link.",
       },
       {
+        id: "work-offline",
+        name: "Work offline",
+        values: ["verified", "verified"],
+        sources: [
+          "https://help.dropbox.com/sync/access-files-offline",
+          "https://docs.syncthing.net/users/faq.html",
+        ],
+        note: "Syncthing keeps a local copy. You can work on it offline and sync changes when the devices reconnect.",
+      },
+      {
         id: "earlier-versions-and-deleted-files",
         name: "Earlier versions and deleted files",
         values: ["verified", "partial"],
@@ -36,6 +46,16 @@ export const dropbox: GuideData = {
         sources: [
           "https://help.dropbox.com/delete-restore/version-history-overview",
           "https://docs.syncthing.net/users/versioning.html",
+        ],
+      },
+      {
+        id: "share-without-letting-others-make-changes",
+        name: "Share without letting others make changes",
+        values: ["verified", "verified"],
+        note: "Syncthing: between paired devices. Their edits never reach your copy.",
+        sources: [
+          "https://help.dropbox.com/share/share-outside-dropbox",
+          "https://docs.syncthing.net/users/foldertypes.html",
         ],
       },
       {
@@ -47,6 +67,16 @@ export const dropbox: GuideData = {
           "https://docs.syncthing.net/users/contrib.html",
         ],
         note: "Syncthing: No online-only files. Synctrain, a separate Mac app, lets you download only the files you choose. We haven’t tried it.",
+      },
+      {
+        id: "choose-what-each-computer-keeps",
+        name: "Choose what each computer keeps",
+        values: ["verified", "verified"],
+        note: "Syncthing: with a list of rules.",
+        sources: [
+          "https://help.dropbox.com/sync/selective-sync-overview",
+          "https://docs.syncthing.net/users/ignoring.html",
+        ],
       },
       {
         id: "iphone-and-ipad-app",
@@ -69,14 +99,14 @@ export const dropbox: GuideData = {
         ],
       },
       {
-        id: "files-stay-off-a-companys-servers",
-        name: "Files stay off a company’s servers",
-        values: ["missing", "verified"],
+        id: "straight-across-your-home-or-office-network",
+        name: "Straight across your home or office network",
+        values: ["partial", "verified"],
+        note: "Dropbox: Not in the Mac version Dropbox recommends.",
         sources: [
-          "https://help.dropbox.com/security/physical-location-data-storage",
-          "https://syncthing.net/",
+          "https://help.dropbox.com/sync/lan-sync-overview",
+          "https://docs.syncthing.net/users/security.html",
         ],
-        note: "",
       },
       {
         id: "no-storage-limit",
@@ -89,44 +119,14 @@ export const dropbox: GuideData = {
         note: "",
       },
       {
-        id: "straight-across-your-home-or-office-network",
-        name: "Straight across your home or office network",
-        values: ["partial", "verified"],
-        note: "Dropbox: Not in the Mac version Dropbox recommends.",
+        id: "files-stay-off-a-companys-servers",
+        name: "Files stay off a company’s servers",
+        values: ["missing", "verified"],
         sources: [
-          "https://help.dropbox.com/sync/lan-sync-overview",
-          "https://docs.syncthing.net/users/security.html",
+          "https://help.dropbox.com/security/physical-location-data-storage",
+          "https://syncthing.net/",
         ],
-      },
-      {
-        id: "choose-what-each-computer-keeps",
-        name: "Choose what each computer keeps",
-        values: ["verified", "verified"],
-        note: "Syncthing: with a list of rules.",
-        sources: [
-          "https://help.dropbox.com/sync/selective-sync-overview",
-          "https://docs.syncthing.net/users/ignoring.html",
-        ],
-      },
-      {
-        id: "work-offline",
-        name: "Work offline",
-        values: ["verified", "verified"],
-        sources: [
-          "https://help.dropbox.com/sync/access-files-offline",
-          "https://docs.syncthing.net/users/faq.html",
-        ],
-        note: "Syncthing keeps a local copy. You can work on it offline and sync changes when the devices reconnect.",
-      },
-      {
-        id: "share-without-letting-others-make-changes",
-        name: "Share without letting others make changes",
-        values: ["verified", "verified"],
-        note: "Syncthing: between paired devices. Their edits never reach your copy.",
-        sources: [
-          "https://help.dropbox.com/share/share-outside-dropbox",
-          "https://docs.syncthing.net/users/foldertypes.html",
-        ],
+        note: "",
       },
     ],
   },

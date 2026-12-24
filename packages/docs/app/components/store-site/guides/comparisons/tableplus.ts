@@ -49,6 +49,36 @@ export const tableplus: GuideData = {
         ],
       },
       {
+        id: "common-databases",
+        name: "PostgreSQL, MySQL, SQLite, SQL Server, Oracle and DuckDB",
+        values: ["verified", "verified"],
+        note: "Both connect to all six, and free TablePlus doesn’t hold any of them back.",
+        sources: [
+          "https://tableplus.com/",
+          "https://github.com/dbeaver/dbeaver#readme",
+        ],
+      },
+      {
+        id: "import-csv",
+        name: "Import a CSV file",
+        values: ["verified", "verified"],
+        note: "Both load a CSV into a table.",
+        sources: [
+          "https://tableplus.com/docs/gui-tools/import-and-export",
+          "https://github.com/dbeaver/dbeaver/wiki/Data-import",
+        ],
+      },
+      {
+        id: "export-text",
+        name: "Export to CSV and JSON",
+        values: ["verified", "verified"],
+        note: "Both export a table or a query result.",
+        sources: [
+          "https://tableplus.com/docs/gui-tools/import-and-export",
+          "https://github.com/dbeaver/dbeaver/wiki/Data-transfer",
+        ],
+      },
+      {
         id: "diagrams",
         name: "Database diagrams",
         values: ["verified", "verified"],
@@ -81,6 +111,26 @@ export const tableplus: GuideData = {
         tested: [1],
       },
       {
+        id: "compare-data",
+        name: "Compare the data in two tables",
+        values: ["missing", "partial"],
+        note: "It’s an open request for TablePlus, and DBeaver keeps it for Enterprise and Ultimate. For free DBeaver, the Compare results mod covers two open results, using only the rows already loaded.",
+        sources: [
+          "https://github.com/TablePlus/TablePlus/issues/2213",
+          "https://github.com/dbeaver/dbeaver/wiki/Data-compare",
+        ],
+      },
+      {
+        id: "compare-structure",
+        name: "Compare two database structures",
+        values: ["missing", "partial"],
+        note: "It’s an open request for TablePlus. DBeaver lists the differences for free. The script that makes two databases match needs Enterprise or Ultimate.",
+        sources: [
+          "https://github.com/TablePlus/TablePlus/issues/3930",
+          "https://github.com/dbeaver/dbeaver/wiki/Simple-Structure-Compare",
+        ],
+      },
+      {
         id: "result-charts",
         name: "Turn a result into a chart",
         values: ["verified", "partial"],
@@ -99,56 +149,6 @@ export const tableplus: GuideData = {
         sources: [
           "https://tableplus.com/docs/gui-tools/metrics-board",
           "https://github.com/dbeaver/dbeaver/wiki/Dashboards",
-        ],
-      },
-      {
-        id: "common-databases",
-        name: "PostgreSQL, MySQL, SQLite, SQL Server, Oracle and DuckDB",
-        values: ["verified", "verified"],
-        note: "Both connect to all six, and free TablePlus doesn’t hold any of them back.",
-        sources: [
-          "https://tableplus.com/",
-          "https://github.com/dbeaver/dbeaver#readme",
-        ],
-      },
-      {
-        id: "nosql",
-        name: "MongoDB and Redis",
-        values: ["verified", "partial"],
-        note: "DBeaver connects to them in Lite and higher editions.",
-        sources: [
-          "https://tableplus.com/",
-          "https://github.com/dbeaver/dbeaver#readme",
-        ],
-      },
-      {
-        id: "less-common-databases",
-        name: "Firebird and Teradata",
-        values: ["missing", "verified"],
-        note: "Firebird is one of the most requested additions to TablePlus, and neither database is on its list. Free DBeaver lists both.",
-        sources: [
-          "https://tableplus.com/",
-          "https://github.com/dbeaver/dbeaver#readme",
-        ],
-      },
-      {
-        id: "import-csv",
-        name: "Import a CSV file",
-        values: ["verified", "verified"],
-        note: "Both load a CSV into a table.",
-        sources: [
-          "https://tableplus.com/docs/gui-tools/import-and-export",
-          "https://github.com/dbeaver/dbeaver/wiki/Data-import",
-        ],
-      },
-      {
-        id: "export-text",
-        name: "Export to CSV and JSON",
-        values: ["verified", "verified"],
-        note: "Both export a table or a query result.",
-        sources: [
-          "https://tableplus.com/docs/gui-tools/import-and-export",
-          "https://github.com/dbeaver/dbeaver/wiki/Data-transfer",
         ],
       },
       {
@@ -172,6 +172,16 @@ export const tableplus: GuideData = {
         ],
       },
       {
+        id: "ssh",
+        name: "Connect through SSH",
+        values: ["verified", "verified"],
+        note: "Both reach a private database through an SSH tunnel.",
+        sources: [
+          "https://tableplus.com/docs/gui-tools/manage-connections",
+          "https://github.com/dbeaver/dbeaver/wiki/SSH-Configuration",
+        ],
+      },
+      {
         id: "backups",
         name: "Back up a database",
         values: ["verified", "verified"],
@@ -189,6 +199,16 @@ export const tableplus: GuideData = {
         sources: [
           "https://tableplus.com/docs/gui-tools/schedule-tasks",
           "https://github.com/dbeaver/dbeaver/wiki/Task-Scheduler",
+        ],
+      },
+      {
+        id: "plugins",
+        name: "Plug-ins",
+        values: ["verified", "verified"],
+        note: "TablePlus plug-ins are written in JavaScript. DBeaver’s come from the Eclipse world.",
+        sources: [
+          "https://tableplus.com/docs/utilities/plugin",
+          "https://github.com/dbeaver/dbeaver/wiki/Eclipse-extensions",
         ],
       },
       {
@@ -212,13 +232,23 @@ export const tableplus: GuideData = {
         ],
       },
       {
-        id: "ssh",
-        name: "Connect through SSH",
-        values: ["verified", "verified"],
-        note: "Both reach a private database through an SSH tunnel.",
+        id: "nosql",
+        name: "MongoDB and Redis",
+        values: ["verified", "partial"],
+        note: "DBeaver connects to them in Lite and higher editions.",
         sources: [
-          "https://tableplus.com/docs/gui-tools/manage-connections",
-          "https://github.com/dbeaver/dbeaver/wiki/SSH-Configuration",
+          "https://tableplus.com/",
+          "https://github.com/dbeaver/dbeaver#readme",
+        ],
+      },
+      {
+        id: "less-common-databases",
+        name: "Firebird and Teradata",
+        values: ["missing", "verified"],
+        note: "Firebird is one of the most requested additions to TablePlus, and neither database is on its list. Free DBeaver lists both.",
+        sources: [
+          "https://tableplus.com/",
+          "https://github.com/dbeaver/dbeaver#readme",
         ],
       },
       {
@@ -227,36 +257,6 @@ export const tableplus: GuideData = {
         values: ["verified", "missing"],
         note: "DBeaver runs on Mac, Windows and Linux only.",
         sources: ["https://tableplus.com/", "https://dbeaver.io/download/"],
-      },
-      {
-        id: "compare-data",
-        name: "Compare the data in two tables",
-        values: ["missing", "partial"],
-        note: "It’s an open request for TablePlus, and DBeaver keeps it for Enterprise and Ultimate. For free DBeaver, the Compare results mod covers two open results, using only the rows already loaded.",
-        sources: [
-          "https://github.com/TablePlus/TablePlus/issues/2213",
-          "https://github.com/dbeaver/dbeaver/wiki/Data-compare",
-        ],
-      },
-      {
-        id: "compare-structure",
-        name: "Compare two database structures",
-        values: ["missing", "partial"],
-        note: "It’s an open request for TablePlus. DBeaver lists the differences for free. The script that makes two databases match needs Enterprise or Ultimate.",
-        sources: [
-          "https://github.com/TablePlus/TablePlus/issues/3930",
-          "https://github.com/dbeaver/dbeaver/wiki/Simple-Structure-Compare",
-        ],
-      },
-      {
-        id: "plugins",
-        name: "Plug-ins",
-        values: ["verified", "verified"],
-        note: "TablePlus plug-ins are written in JavaScript. DBeaver’s come from the Eclipse world.",
-        sources: [
-          "https://tableplus.com/docs/utilities/plugin",
-          "https://github.com/dbeaver/dbeaver/wiki/Eclipse-extensions",
-        ],
       },
     ],
   },

@@ -7,13 +7,13 @@ export const sibelius: GuideData = {
     apps: ["Sibelius", "MuseScore Studio"],
     rows: [
       {
-        id: "musicxml",
-        name: "Sharing scores as MusicXML",
+        id: "midi-entry",
+        name: "MIDI keyboard entry",
         values: ["verified", "verified"],
-        note: "Check the notes, spacing and page turns after import. In Sibelius you need a paid edition to export MusicXML. The free one can only open it.",
+        note: "MuseScore Studio takes pitches one at a time or as you play. Sibelius calls playing along Flexi-time.",
         sources: [
-          "https://resources.avid.com/SupportFiles/Sibelius/2024.3/Sibelius_Reference.pdf#page=16",
-          "https://handbook.musescore.org/en_gb/file-management/working-with-musicxml-files",
+          "https://resources.avid.com/SupportFiles/Sibelius/2024.3/Sibelius_Reference.pdf#page=285",
+          "https://handbook.musescore.org/en_gb/basics/alternative-note-input-methods",
         ],
       },
       {
@@ -37,16 +37,6 @@ export const sibelius: GuideData = {
         ],
       },
       {
-        id: "midi-entry",
-        name: "MIDI keyboard entry",
-        values: ["verified", "verified"],
-        note: "MuseScore Studio takes pitches one at a time or as you play. Sibelius calls playing along Flexi-time.",
-        sources: [
-          "https://resources.avid.com/SupportFiles/Sibelius/2024.3/Sibelius_Reference.pdf#page=285",
-          "https://handbook.musescore.org/en_gb/basics/alternative-note-input-methods",
-        ],
-      },
-      {
         id: "pdf-parts",
         name: "Printing parts as PDF",
         values: ["verified", "verified"],
@@ -54,6 +44,16 @@ export const sibelius: GuideData = {
         sources: [
           "https://resources.avid.com/SupportFiles/Sibelius/2024.3/Sibelius_Reference.pdf#page=16",
           "https://handbook.musescore.org/en_gb/basics/parts",
+        ],
+      },
+      {
+        id: "audio-export",
+        name: "Practice recordings as MP3 or WAV",
+        values: ["verified", "verified"],
+        note: "In Sibelius this takes a paid edition.",
+        sources: [
+          "https://resources.avid.com/SupportFiles/Sibelius/2024.3/Sibelius_Reference.pdf#page=16",
+          "https://handbook.musescore.org/en_gb/file-management/file-export",
         ],
       },
       {
@@ -67,14 +67,36 @@ export const sibelius: GuideData = {
         ],
       },
       {
-        id: "audio-export",
-        name: "Practice recordings as MP3 or WAV",
+        id: "musicxml",
+        name: "Sharing scores as MusicXML",
         values: ["verified", "verified"],
-        note: "In Sibelius this takes a paid edition.",
+        note: "Check the notes, spacing and page turns after import. In Sibelius you need a paid edition to export MusicXML. The free one can only open it.",
         sources: [
           "https://resources.avid.com/SupportFiles/Sibelius/2024.3/Sibelius_Reference.pdf#page=16",
-          "https://handbook.musescore.org/en_gb/file-management/file-export",
+          "https://handbook.musescore.org/en_gb/file-management/working-with-musicxml-files",
         ],
+      },
+      {
+        id: "page-turns",
+        name: "Warns about awkward page turns",
+        values: ["partial", "mod"],
+        note: "Sibelius Ultimate can break the page after a rest by itself and print a warning where a turn is hard. In MuseScore Studio, the Check page turns mod jumps to every page where a player has too little rest.",
+        sources: [
+          "https://resources.avid.com/SupportFiles/Sibelius/2024.3/Sibelius_Reference.pdf#page=660",
+          "https://www.agent-native.com/apps/store/musescore/",
+        ],
+        mod: "Check page turns",
+      },
+      {
+        id: "parallels",
+        name: "Finds parallel fifths and octaves",
+        values: ["partial", "mod"],
+        note: "Sibelius does this with a plug-in that comes with its Ultimate edition. In MuseScore Studio, the Find parallels mod steps through them between two parts.",
+        sources: [
+          "https://resources.avid.com/SupportFiles/Sibelius/2024.3/Sibelius_Reference.pdf",
+          "https://www.agent-native.com/apps/store/musescore/",
+        ],
+        mod: "Find parallels",
       },
       {
         id: "sib-files",
@@ -105,28 +127,6 @@ export const sibelius: GuideData = {
           "https://www.avid.com/sibelius/comparison",
           "https://musescore.org/en/download",
         ],
-      },
-      {
-        id: "page-turns",
-        name: "Warns about awkward page turns",
-        values: ["partial", "mod"],
-        note: "Sibelius Ultimate can break the page after a rest by itself and print a warning where a turn is hard. In MuseScore Studio, the Check page turns mod jumps to every page where a player has too little rest.",
-        sources: [
-          "https://resources.avid.com/SupportFiles/Sibelius/2024.3/Sibelius_Reference.pdf#page=660",
-          "https://www.agent-native.com/apps/store/musescore/",
-        ],
-        mod: "Check page turns",
-      },
-      {
-        id: "parallels",
-        name: "Finds parallel fifths and octaves",
-        values: ["partial", "mod"],
-        note: "Sibelius does this with a plug-in that comes with its Ultimate edition. In MuseScore Studio, the Find parallels mod steps through them between two parts.",
-        sources: [
-          "https://resources.avid.com/SupportFiles/Sibelius/2024.3/Sibelius_Reference.pdf",
-          "https://www.agent-native.com/apps/store/musescore/",
-        ],
-        mod: "Find parallels",
       },
     ],
   },
