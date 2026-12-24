@@ -303,8 +303,10 @@ it("loads the first app screenshot eagerly and defers the rest", () => {
   const shots = container.querySelectorAll(
     'img[src^="/store-preview/apps/photocraft"]',
   );
+  // oracle-change: one large picture, then a thumbnail for each.
   expect(Array.from(shots, (shot) => shot.getAttribute("loading"))).toEqual([
     "eager",
+    "lazy",
     "lazy",
     "lazy",
   ]);
@@ -677,15 +679,16 @@ it("keeps Get on phones and links to Remap fonts only in Mods", () => {
   expect(links[0]?.closest("#mods")).toBeTruthy();
 });
 
-it("keeps all three OpenPencil screenshots in one horizontal Store rail", () => {
-  const app = storeApps.find((entry) => entry.id === "openpencil");
-  if (!app) throw new Error("Missing OpenPencil");
+it("keeps an app’s three screenshots in one horizontal Store rail", () => {
+  // oracle-change: OpenPencil now has four pictures, which open as a gallery.
+  const app = storeApps.find((entry) => entry.id === "gridcraft");
+  if (!app) throw new Error("Missing GridCraft");
   render(
     <MemoryRouter>
       <AppDetail app={app} />
     </MemoryRouter>,
   );
-  const gallery = screen.getByAltText("OpenPencil 1/3").closest("ul");
+  const gallery = screen.getByAltText("GridCraft 1/3").closest("ul");
   expect(gallery?.classList.contains("snap-x")).toBe(true);
   expect(gallery?.querySelectorAll("li img")).toHaveLength(3);
   expect(gallery?.classList.contains("grid-rows-1")).toBe(true);

@@ -23,7 +23,10 @@ const { appClip, page } = vi.hoisted(() => ({
   appClip: vi.fn<() => AppClip | undefined>(),
   page: { locale: "en-US" },
 }));
-vi.mock("./store-app-clips", () => ({ appClip }));
+vi.mock("./store-app-clips", async (original) => ({
+  ...(await original<typeof import("./store-app-clips")>()),
+  appClip,
+}));
 vi.mock("@agent-native/core/client/i18n", async (original) => ({
   ...(await original<typeof import("@agent-native/core/client/i18n")>()),
   useLocale: () => ({ locale: page.locale }),
@@ -76,7 +79,8 @@ it("plays an app’s clip in place of its first picture only", () => {
   const { shots } = photocraft();
   const page = renderPage();
   const stills = page.querySelectorAll(`img[src="${clip.poster}"]`);
-  expect(stills).toHaveLength(1);
+  // oracle-change: the large picture and its thumbnail.
+  expect(stills).toHaveLength(2);
   const still = stills.item(0);
   expect(still.getAttribute("alt")).toBe(clip.alt);
   expect(still.getAttribute("loading")).toBe("eager");
@@ -415,4 +419,30 @@ it("keeps the button on show while a clip someone asked for is tried again", asy
   expect(button.hidden).toBe(false);
   await settle(1000);
   expect(moving(videos)).toEqual([true]);
+});
+
+it("opens FigCraft on one picture at a time, with every clip’s credit", async () => {
+  const real =
+    await vi.importActual<typeof import("./store-app-clips")>(
+      "./store-app-clips",
+    );
+  const app = apps.find(({ id }) => id === "figcraft");
+  if (!app) throw new Error("FigCraft is missing from the Store apps");
+  appClip.mockReturnValue(real.appClip(app));
+  const { container } = render(
+    <MemoryRouter>
+      <AppDetail app={app} />
+    </MemoryRouter>,
+  );
+  const figure = container.querySelector("figure");
+  const thumbnails = container.querySelectorAll<HTMLElement>(
+    "figure button[aria-pressed]",
+  );
+  expect(thumbnails).toHaveLength(4);
+  const resize = thumbnails.item(1);
+  fireEvent.click(resize);
+  expect(resize.getAttribute("aria-pressed")).toBe("true");
+  expect(figure?.textContent).toContain("store.ownBuild");
+  expect(figure?.textContent).toContain("Cleveland Museum of Art");
+  screen.getByRole("link", { name: "Read our FigCraft review" });
 });

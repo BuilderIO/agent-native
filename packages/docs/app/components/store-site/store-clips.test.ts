@@ -6,6 +6,7 @@ import { expect, it } from "vitest";
 import { alternativesGuide, reviews, reviewSections } from "./guides";
 import { alternatives } from "./store-alternatives-data";
 import { appClip } from "./store-app-clips";
+import { appPictures } from "./store-app-pictures";
 import { apps } from "./store-content";
 import { mods, modVideo } from "./store-mods-data";
 
@@ -95,6 +96,10 @@ it("gives every clip's still the clip's own shape", () => {
       return clip?.alone ? [{ clip, still: clip.alone.poster }] : [];
     }),
     ...guideClips.map((clip) => ({ clip, still: clip.poster })),
+    ...apps.flatMap(appPictures).map(({ src, width = 0, height = 0 }) => ({
+      clip: { width, height },
+      still: src,
+    })),
   ];
   expect(stills.length).toBeGreaterThan(0);
   const misshapen = stills.filter(({ clip, still }) => {
