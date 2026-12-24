@@ -38,7 +38,7 @@ export const loomAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "How much does Loom cost?",
-          a: "The free plan covers 25 videos of up to five minutes each. Business costs $18 per person a month, and Business + AI costs $24. Paying by the year is cheaper. These prices come from a review of December 10, 2026, so check Loom’s own price list before you pay.",
+          a: "The free plan covers 25 videos of up to five minutes each. Business costs $18 per person a month, and Business + AI costs $24 per person a month. Paying by the year is cheaper. These prices come from a review of December 10, 2026, so check Loom’s own price list before you pay.",
           sources: [
             [
               "ScreenOtter’s Loom review, December 10, 2026. ScreenOtter makes a rival recorder",

@@ -152,7 +152,7 @@ export const loom: GuideData = {
         id: "logs",
         name: "Attach browser logs to a bug report",
         values: ["partial", "verified", "missing"],
-        note: "Loom needs its Business + AI plan and its Chrome extension. Agent-Native Clips needs its free Chrome extension. We found no way to attach browser console or network logs in Cap. Its Chrome extension is a screen recorder, and we found no log capture in its code or its docs.",
+        note: "Loom needs its Business + AI or Enterprise plan and its Chrome extension. Agent-Native Clips needs its free Chrome extension. We found no way to attach browser console or network logs in Cap. Its Chrome extension is a screen recorder, and we found no log capture in its code or its docs.",
         sources: [
           "https://screenotter.com/blog/loom-review",
           "https://www.agent-native.com/docs/template-clips-features",

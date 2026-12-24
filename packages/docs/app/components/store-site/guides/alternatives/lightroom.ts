@@ -195,7 +195,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           },
           {
             q: "Will my RAW photos look the same in darktable?",
-            a: "**Not exactly.** In our test, 19 of 20 photos came out darker than the preview the camera had saved in the file, and one was much darker. Part of that was our choice: we set the exposure to +0.5, and darktable itself started at +0.7 where we checked. Two photos also looked less warm. Adjust one photo to your taste, then copy those edits to the rest of the shoot.",
+            a: "**Not exactly.** In our test, 19 of 20 photos came out darker than the preview the camera had saved in the file, and one was much darker. Part of that was our choice: we set the exposure to +0.5, and darktable itself started at +0.7 where we checked. Two photos also looked clearly less warm. Adjust one photo to your taste, then copy those edits to the rest of the shoot.",
             sources: [
               ["Where our RAW photos came from", "https://raw.pixls.us/"],
             ],
