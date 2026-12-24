@@ -19,8 +19,7 @@ export const publisherScreens: Partial<
     maker: "Ableton",
     src: "/store-preview/interfaces/ableton-live-12.4-session-view.png",
     // Documentation only. Omit hero dimensions to keep the press image out of the decorative stack.
-    alt: // i18n-ignore: Credited English-edition interface picture.
-      "In Session View, the scene controls on the right launch a whole row of clips.",
+    alt: "In Session View, the scene controls on the right launch a whole row of clips.", // i18n-ignore: Credited English-edition interface picture.
     caption: // i18n-ignore: Credited English-edition interface caption.
       "Image from Ableton’s Live 12.4 press kit. Ableton AG has not authorized, sponsored or approved this independent guide. Ableton and Live are trademarks of Ableton AG.",
     source: "https://www.ableton.com/en/press/",
@@ -29,8 +28,7 @@ export const publisherScreens: Partial<
     app: "VS Code",
     maker: "Microsoft",
     src: "/store-preview/interfaces/devui-vs-code.png",
-    alt: // i18n-ignore: Credited English-edition interface picture.
-      "Visual Studio Code splits the workspace into editor groups. Here, two source files sit beside a Markdown preview.",
+    alt: "Visual Studio Code splits the workspace into editor groups. Here, two source files sit beside a Markdown preview.", // i18n-ignore: Credited English-edition interface picture.
     caption: // i18n-ignore: Credited English-edition interface caption.
       "Side-by-side editor. © Microsoft Corporation. Creative Commons Attribution 3.0 United States (creativecommons.org/licenses/by/3.0/us). Unchanged PNG.",
     source:
@@ -50,8 +48,7 @@ export const publisherScreens: Partial<
     app: "Google Chrome",
     maker: "Google",
     src: "/store-preview/interfaces/devui-google-chrome.webp",
-    alt: // i18n-ignore: Credited English-edition interface picture.
-      "Google shows Gemini alongside a recipe in Chrome, with the phone view on the left.",
+    alt: "Google shows Gemini alongside a recipe in Chrome, with the phone view on the left.", // i18n-ignore: Credited English-edition interface picture.
     caption: // i18n-ignore: Credited English-edition interface caption.
       "Google Chrome is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
     width: 2020,
@@ -62,8 +59,7 @@ export const publisherScreens: Partial<
     app: "ChatGPT",
     maker: "OpenAI",
     src: "/store-preview/interfaces/devui-chatgpt.webp",
-    alt: // i18n-ignore: Credited English-edition interface picture.
-      "A custom GPT answers a question about embedding models after consulting an external service.",
+    alt: "A custom GPT answers a question about embedding models after consulting an external service.", // i18n-ignore: Credited English-edition interface picture.
     source:
       "https://github.com/openai/openai-cookbook/blob/main/images/azure-rag-quickstart-gpt.png",
   },
@@ -71,8 +67,7 @@ export const publisherScreens: Partial<
     app: "Notion",
     maker: "Notion Labs",
     src: "/store-preview/interfaces/notesui-notion.webp",
-    alt: // i18n-ignore: Credited English-edition interface picture.
-      "Notion keeps the marketing calendar in view while the fall campaign opens in a side panel.",
+    alt: "Notion keeps the marketing calendar in view while the fall campaign opens in a side panel.", // i18n-ignore: Credited English-edition interface picture.
     source:
       "https://notion.notion.site/Media-Kit-205535b1d9c4440497a3d7a2ac096286",
   },
@@ -80,8 +75,7 @@ export const publisherScreens: Partial<
     app: "Microsoft OneNote",
     maker: "Microsoft",
     src: "/store-preview/interfaces/notesui-onenote.webp",
-    alt: // i18n-ignore: Credited English-edition interface picture.
-      "Microsoft OneNote for Mac shows handwritten annotations beside a hummingbird diagram.",
+    alt: "Microsoft OneNote for Mac shows handwritten annotations beside a hummingbird diagram.", // i18n-ignore: Credited English-edition interface picture.
     source:
       "https://support.microsoft.com/en-us/onenote/media/on16-onenote2016-mac-screenshot.png",
   },
@@ -89,16 +83,14 @@ export const publisherScreens: Partial<
     app: "Typora",
     maker: "Typora",
     src: "/store-preview/interfaces/notesui-typora.webp",
-    alt: // i18n-ignore: Credited English-edition interface picture.
-      "Typora lists matching files in the sidebar and highlights the search term in the open document.",
+    alt: "Typora lists matching files in the sidebar and highlights the search term in the open document.", // i18n-ignore: Credited English-edition interface picture.
     source: "https://typora.io/presskit.zip",
   },
   pitch: {
     app: "Pitch",
     maker: "Pitch",
     src: "/store-preview/interfaces/notesui-pitch.webp",
-    alt: // i18n-ignore: Credited English-edition interface picture.
-      "Pitch shows slide thumbnails on the left and the steps Pitch Agent took to build the deck on the right.",
+    alt: "Pitch shows slide thumbnails on the left and the steps Pitch Agent took to build the deck on the right.", // i18n-ignore: Credited English-edition interface picture.
     source:
       "https://drive.google.com/file/d/1iZXivKBsQzALrYzYz5JOjJCyhx-tHrSF/view",
   },
@@ -106,8 +98,7 @@ export const publisherScreens: Partial<
     app: "Microsoft Outlook",
     maker: "Microsoft",
     src: "/store-preview/interfaces/notesui-outlook.webp",
-    alt: // i18n-ignore: Credited English-edition interface picture.
-      "Microsoft Outlook’s Message List settings show where to split incoming mail into Focused and Other.",
+    alt: "Microsoft Outlook’s Message List settings show where to split incoming mail into Focused and Other.", // i18n-ignore: Credited English-edition interface picture.
     source:
       "https://support.microsoft.com/en-us/outlook/media/email-settings-focused-updated.png",
   },

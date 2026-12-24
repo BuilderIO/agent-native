@@ -139,14 +139,12 @@ const docsNavigation: RecordedTrial = {
     {
       app: "Google Docs",
       src: "/store-preview/workflows/office-google-docs.webp",
-      alt:
-        "Google Docs shows the edited heading in both the document outline and the pasted survey.",
+      alt: "Google Docs shows the edited heading in both the document outline and the pasted survey.",
     },
     {
       app: "WordCraft",
       src: "/store-preview/workflows/office-wordcraft.webp",
-      alt:
-        "The saved DOCX reopened in WordCraft with “Annual” in the heading and a warning about a missing font.",
+      alt: "The saved DOCX reopened in WordCraft with “Annual” in the heading and a warning about a missing font.",
       caption:
         "The saved DOCX reopened in WordCraft with “Annual” in the heading and a warning about a missing font.",
     },
@@ -248,8 +246,7 @@ const reports: Partial<Record<string, Report>> = {
         {
           app: "Helio",
           src: "/store-preview/workflows/helio-mac-position.webp",
-          alt:
-            "The same note starts half a beat later and keeps its original length.",
+          alt: "The same note starts half a beat later and keeps its original length.",
           caption:
             "The same note starts half a beat later and keeps its original length.",
         },
@@ -379,8 +376,7 @@ const reports: Partial<Record<string, Report>> = {
         {
           app: "PdfCraft",
           src: "/store-preview/workflows/office-pdfcraft-reopened.webp",
-          alt:
-            "The saved PDF reopened with only the first page turned clockwise.",
+          alt: "The saved PDF reopened with only the first page turned clockwise.",
           caption:
             "The saved PDF reopened with only the first page turned clockwise.",
         },
@@ -439,8 +435,7 @@ const reports: Partial<Record<string, Report>> = {
           {
             app: "Adobe Acrobat",
             src: "/store-preview/workflows/acrobat-window.webp",
-            alt:
-              "Acrobat Pro shows station 01 on the first page of the 32-page field guide.",
+            alt: "Acrobat Pro shows station 01 on the first page of the 32-page field guide.",
           },
         ],
       },
@@ -628,8 +623,7 @@ const reports: Partial<Record<string, Report>> = {
           {
             app: "Adobe After Effects",
             src: "/store-preview/workflows/after-effects-window.webp",
-            alt:
-              "After Effects shows the opening frame and one video layer in the composition.",
+            alt: "After Effects shows the opening frame and one video layer in the composition.",
           },
         ],
       },
@@ -913,8 +907,7 @@ const reports: Partial<Record<string, Report>> = {
         {
           app: "Memos",
           src: "/store-preview/workflows/notes-memos.webp",
-          alt:
-            "A synthetic public memo on the signed-out Memos timeline, served locally.",
+          alt: "A synthetic public memo on the signed-out Memos timeline, served locally.",
           caption: "The memo is made up.",
         },
       ],
@@ -1104,8 +1097,7 @@ const reports: Partial<Record<string, Report>> = {
         {
           app: "Zen",
           src: "/store-preview/workflows/zen-restored.webp",
-          alt:
-            "After restart, selecting the Field guide pin in Zen’s sidebar reopened the Point Reyes test page.",
+          alt: "After restart, selecting the Field guide pin in Zen’s sidebar reopened the Point Reyes test page.",
           caption:
             "After restart, selecting the Field guide pin in Zen’s sidebar reopened the Point Reyes test page.",
         },
@@ -1274,8 +1266,7 @@ const reports: Partial<Record<string, Report>> = {
         {
           app: "SoundCraft",
           src: "/store-preview/workflows/media-soundcraft.webp",
-          alt:
-            "In SoundCraft, the recording starts about two seconds into the timeline.",
+          alt: "In SoundCraft, the recording starts about two seconds into the timeline.",
         },
       ],
     },
@@ -1330,8 +1321,7 @@ const reports: Partial<Record<string, Report>> = {
           {
             app: "Adobe Audition",
             src: "/store-preview/workflows/audition-desktop.webp",
-            alt:
-              "Audition shows the stereo waveform and selection readouts for the 30-second recording.",
+            alt: "Audition shows the stereo waveform and selection readouts for the 30-second recording.",
           },
         ],
       },
@@ -1474,8 +1464,7 @@ const reports: Partial<Record<string, Report>> = {
         {
           app: "CADCraft",
           src: "/store-preview/workflows/cad-drawing.webp",
-          alt:
-            "A separate drawing in the web editor with a rectangular outline and one circle.",
+          alt: "A separate drawing in the web editor with a rectangular outline and one circle.",
           caption:
             "A separate drawing in the web editor with a rectangular outline and one circle.",
         },
@@ -1614,8 +1603,7 @@ const reports: Partial<Record<string, Report>> = {
         {
           app: "FilmCraft",
           src: "/store-preview/workflows/filmcraft-mac-caption.webp",
-          alt:
-            "FilmCraft for Mac reopened the corrected caption on track C1. Its text and timing are still editable.",
+          alt: "FilmCraft for Mac reopened the corrected caption on track C1. Its text and timing are still editable.",
           caption:
             "FilmCraft for Mac reopened the corrected caption on track C1. Its text and timing are still editable.",
         },
@@ -1668,8 +1656,7 @@ const reports: Partial<Record<string, Report>> = {
           {
             app: "CapCut",
             src: "/store-preview/workflows/capcut-desktop.webp",
-            alt:
-              "CapCut for Mac shows the number 002 in the vertical video during setup, with the clip on the timeline below.",
+            alt: "CapCut for Mac shows the number 002 in the vertical video during setup, with the clip on the timeline below.",
           },
         ],
       },
@@ -1824,8 +1811,7 @@ const reports: Partial<Record<string, Report>> = {
         {
           app: "Open WebUI",
           src: "/store-preview/workflows/dev-18785.webp",
-          alt:
-            "An earlier restore check in standalone Open WebUI 0.14.3. A script supplied these three replies. We used the Agent-Native version for the typing test.",
+          alt: "An earlier restore check in standalone Open WebUI 0.14.3. A script supplied these three replies. We used the Agent-Native version for the typing test.",
           caption:
             "An earlier restore check in standalone Open WebUI 0.14.3. A script supplied these three replies. We used the Agent-Native version for the typing test.",
         },
@@ -1968,21 +1954,18 @@ const reports: Partial<Record<string, Report>> = {
         {
           app: "Claude Code",
           src: "/store-preview/workflows/claude-code-shipping.webp",
-          alt:
-            "Claude Code printed DONE in bare mode. A separate diff shows the one-line fix to the free shipping calculation.",
+          alt: "Claude Code printed DONE in bare mode. A separate diff shows the one-line fix to the free shipping calculation.",
         },
         {
           app: "OpenCode",
           src: "/store-preview/workflows/opencode-shipping.webp",
-          alt:
-            "OpenCode showed the same fix inline. Both clients applied a change supplied by a script.",
+          alt: "OpenCode showed the same fix inline. Both clients applied a change supplied by a script.",
           caption: "Both clients applied a change supplied by a script.",
         },
         {
           app: "Claude Code",
           src: "/store-preview/workflows/claude-plugin.webp",
-          alt:
-            "A recorded terminal session shows Claude Code validating a local plugin and listing its skill and agent.",
+          alt: "A recorded terminal session shows Claude Code validating a local plugin and listing its skill and agent.",
         },
       ],
     },
@@ -2099,8 +2082,7 @@ const reports: Partial<Record<string, Report>> = {
         {
           app: "T3 Code",
           src: "/store-preview/workflows/dev-t3-workspace.webp",
-          alt:
-            "T3 Code’s terminal shows the two paid orders totaling $34.50 beneath an empty chat.",
+          alt: "T3 Code’s terminal shows the two paid orders totaling $34.50 beneath an empty chat.",
         },
       ],
     },
@@ -2263,8 +2245,7 @@ const reports: Partial<Record<string, Report>> = {
         {
           app: "Zed",
           src: "/store-preview/workflows/dev-zed.webp",
-          alt:
-            "In a separate launch check, Zed 1.33.0 opened the order calculation at line eight in restricted mode.",
+          alt: "In a separate launch check, Zed 1.33.0 opened the order calculation at line eight in restricted mode.",
           caption:
             "In a separate launch check, Zed 1.33.0 opened the order calculation at line eight in restricted mode.",
         },
@@ -2454,14 +2435,12 @@ const reports: Partial<Record<string, Report>> = {
           {
             app: "DataGrip",
             src: "/store-preview/workflows/sql-dg-after.webp",
-            alt:
-              "DataGrip shows the 20 regions after export. Each has 5,000 orders.",
+            alt: "DataGrip shows the 20 regions after export. Each has 5,000 orders.",
           },
           {
             app: "DBeaver",
             src: "/store-preview/workflows/sql-db-after.webp",
-            alt:
-              "DBeaver groups 100,000 orders by region. Each row shows the order count and sales in cents.",
+            alt: "DBeaver groups 100,000 orders by region. Each row shows the order count and sales in cents.",
           },
         ],
       },
@@ -2808,38 +2787,33 @@ const reports: Partial<Record<string, Report>> = {
         {
           app: "Microsoft Excel",
           src: "/store-preview/interfaces/local-excel.webp",
-          alt:
-            "Excel for Mac · Excel and GridCraft both show 158 in C6 and a recalculated annual total of 488.",
+          alt: "Excel for Mac · Excel and GridCraft both show 158 in C6 and a recalculated annual total of 488.",
           caption:
             "Excel for Mac · Excel and GridCraft both show 158 in C6 and a recalculated annual total of 488.",
         },
         {
           app: "GridCraft",
           src: "/store-preview/interfaces/local-gridcraft.webp",
-          alt:
-            "GridCraft in Chrome · Excel and GridCraft both show 158 in C6 and a recalculated annual total of 488.",
+          alt: "GridCraft in Chrome · Excel and GridCraft both show 158 in C6 and a recalculated annual total of 488.",
           caption:
             "GridCraft in Chrome · Excel and GridCraft both show 158 in C6 and a recalculated annual total of 488.",
         },
         {
           app: "Excel for the web",
           src: "/store-preview/workflows/office-excel.webp",
-          alt:
-            "Excel shows the original survey after filling the annual totals down to Inlet. Its four counts add up to 344.",
+          alt: "Excel shows the original survey after filling the annual totals down to Inlet. Its four counts add up to 344.",
         },
         {
           app: "GridCraft",
           src: "/store-preview/workflows/office-gridcraft.webp",
-          alt:
-            "Changing the estuary’s summer count from 148 to 158 raised its annual total to 488.",
+          alt: "Changing the estuary’s summer count from 148 to 158 raised its annual total to 488.",
           caption:
             "Changing the estuary’s summer count from 148 to 158 raised its annual total to 488.",
         },
         {
           app: "Univer Sheets",
           src: "/store-preview/workflows/office-univer.webp",
-          alt:
-            "The original counts in Univer Sheets Core add up to 2,631 across the eight stations.",
+          alt: "The original counts in Univer Sheets Core add up to 2,631 across the eight stations.",
         },
       ],
     },
@@ -3044,8 +3018,7 @@ const reports: Partial<Record<string, Report>> = {
         {
           app: "FilmCraft",
           src: "/store-preview/workflows/filmcraft-mac-options.webp",
-          alt:
-            "In FilmCraft for Mac, expand Captions to choose whether to leave out the text, burn it into the movie or save it separately.",
+          alt: "In FilmCraft for Mac, expand Captions to choose whether to leave out the text, burn it into the movie or save it separately.",
         },
       ],
     },
@@ -3854,14 +3827,12 @@ const reports: Partial<Record<string, Report>> = {
         {
           app: "Google Sheets",
           src: "/store-preview/workflows/office-google-sheets.webp",
-          alt:
-            "Google Sheets shows the filled formula for Inlet. Its four seasonal counts add up to 344.",
+          alt: "Google Sheets shows the filled formula for Inlet. Its four seasonal counts add up to 344.",
         },
         {
           app: "Univer Sheets",
           src: "/store-preview/workflows/office-univer.webp",
-          alt:
-            "The original counts in Univer Sheets Core add up to 2,631 across the eight stations.",
+          alt: "The original counts in Univer Sheets Core add up to 2,631 across the eight stations.",
         },
       ],
     },
@@ -4128,8 +4099,7 @@ const reports: Partial<Record<string, Report>> = {
           {
             app: "Adobe InDesign",
             src: "/store-preview/workflows/indesign-window.webp",
-            alt:
-              "InDesign shows selection handles around the center square in the nine-frame IDML layout.",
+            alt: "InDesign shows selection handles around the center square in the nine-frame IDML layout.",
           },
         ],
       },
@@ -4282,8 +4252,7 @@ const reports: Partial<Record<string, Report>> = {
           {
             app: "Adobe Lightroom",
             src: "/store-preview/workflows/lightroom-desktop.webp",
-            alt:
-              "Lightroom’s Local view shows the test JPEG with the rating stars and flags below it.",
+            alt: "Lightroom’s Local view shows the test JPEG with the rating stars and flags below it.",
           },
         ],
       },
@@ -4402,8 +4371,7 @@ const reports: Partial<Record<string, Report>> = {
         {
           app: "Agent-Native Clips",
           src: "/store-preview/workflows/comms-clips.webp",
-          alt:
-            "The transcript panel groups lines for reading. The downloaded SRT keeps each cue separate.",
+          alt: "The transcript panel groups lines for reading. The downloaded SRT keeps each cue separate.",
           caption: "The downloaded SRT keeps each cue separate.",
         },
       ],
@@ -4576,14 +4544,12 @@ const reports: Partial<Record<string, Report>> = {
         {
           app: "Mermaid Live Editor",
           src: "/store-preview/workflows/db-mermaid.webp",
-          alt:
-            "Mermaid Live Editor drew the same branches from four lines of text.",
+          alt: "Mermaid Live Editor drew the same branches from four lines of text.",
         },
         {
           app: "Graphviz Online",
           src: "/store-preview/workflows/db-graphviz.webp",
-          alt:
-            "Graphviz Online placed both outcomes to the right of the stock check. The DOT source sets the direction.",
+          alt: "Graphviz Online placed both outcomes to the right of the stock check. The DOT source sets the direction.",
         },
       ],
     },
@@ -5012,8 +4978,7 @@ const reports: Partial<Record<string, Report>> = {
         {
           app: "StackEdit",
           src: "/store-preview/workflows/notes-stack.webp",
-          alt:
-            "StackEdit shows the Markdown on the left and the formatted checklist on the right while offline.",
+          alt: "StackEdit shows the Markdown on the left and the formatted checklist on the right while offline.",
           caption: "StackEdit was offline here.",
         },
       ],
@@ -5189,8 +5154,7 @@ const reports: Partial<Record<string, Report>> = {
         {
           app: "Graphviz Online",
           src: "/store-preview/workflows/db-graphviz.webp",
-          alt:
-            "Graphviz Online placed both outcomes to the right of the stock check. The DOT source sets the direction.",
+          alt: "Graphviz Online placed both outcomes to the right of the stock check. The DOT source sets the direction.",
         },
       ],
     },
@@ -5338,15 +5302,13 @@ const reports: Partial<Record<string, Report>> = {
         {
           app: "NoteCraft",
           src: "/store-preview/workflows/notes-note.webp",
-          alt:
-            "The 0.0.39 browser demo shows the new page title before reloading.",
+          alt: "The 0.0.39 browser demo shows the new page title before reloading.",
           caption: "This is the 0.0.39 browser demo.",
         },
         {
           app: "NoteCraft",
           src: "/store-preview/workflows/notecraft-mac-search.webp",
-          alt:
-            "After relaunch, NoteCraft for Mac found buoy in the body of Harbor survey.",
+          alt: "After relaunch, NoteCraft for Mac found buoy in the body of Harbor survey.",
           caption:
             "After relaunch, NoteCraft for Mac found buoy in the body of Harbor survey.",
         },
@@ -5452,8 +5414,7 @@ const reports: Partial<Record<string, Report>> = {
         {
           app: "MailCraft",
           src: "/store-preview/workflows/comms-mailcraft-after.webp",
-          alt:
-            "The reading pane shows the new review time alongside the rest of the inbox.",
+          alt: "The reading pane shows the new review time alongside the rest of the inbox.",
         },
       ],
     },
@@ -5564,8 +5525,7 @@ const reports: Partial<Record<string, Report>> = {
         {
           app: "Open Slide",
           src: "/store-preview/workflows/office-openslide.webp",
-          alt:
-            "The new title and subtitle in Open Slide appeared again after reloading the page.",
+          alt: "The new title and subtitle in Open Slide appeared again after reloading the page.",
           caption:
             "The new title and subtitle in Open Slide appeared again after reloading the page.",
         },
@@ -5618,8 +5578,7 @@ const reports: Partial<Record<string, Report>> = {
           {
             app: "Pitch",
             src: "/store-preview/workflows/pitch-desktop.webp",
-            alt:
-              "Pitch for Mac shows all three thumbnails beside North ridge. The subtitle Amber marker wraps onto two lines.",
+            alt: "Pitch for Mac shows all three thumbnails beside North ridge. The subtitle Amber marker wraps onto two lines.",
           },
         ],
       },
@@ -6089,37 +6048,32 @@ const reports: Partial<Record<string, Report>> = {
         {
           app: "Microsoft PowerPoint",
           src: "/store-preview/interfaces/local-powerpoint.webp",
-          alt:
-            "PowerPoint for Mac · The coastal survey deck exported with all three pages and six lines of text in order.",
+          alt: "PowerPoint for Mac · The coastal survey deck exported with all three pages and six lines of text in order.",
           caption:
             "PowerPoint for Mac · The coastal survey deck exported with all three pages and six lines of text in order.",
         },
         {
           app: "DeckCraft",
           src: "/store-preview/interfaces/local-deckcraft.webp",
-          alt:
-            "DeckCraft in Chrome · The coastal survey deck exported with all three pages and six lines of text in order.",
+          alt: "DeckCraft in Chrome · The coastal survey deck exported with all three pages and six lines of text in order.",
           caption:
             "DeckCraft in Chrome · The coastal survey deck exported with all three pages and six lines of text in order.",
         },
         {
           app: "PowerPoint for the web",
           src: "/store-preview/workflows/office-powerpoint.webp",
-          alt:
-            "PowerPoint for the web shows the second slide, with the estuary count highlighted in yellow.",
+          alt: "PowerPoint for the web shows the second slide, with the estuary count highlighted in yellow.",
         },
         {
           app: "DeckCraft",
           src: "/store-preview/workflows/office-deckcraft.webp",
-          alt:
-            "Slide two in DeckCraft highlights the estuary’s summer count. The PDF included all three slides.",
+          alt: "Slide two in DeckCraft highlights the estuary’s summer count. The PDF included all three slides.",
           caption: "The PDF included all three slides.",
         },
         {
           app: "Open Slide",
           src: "/store-preview/workflows/office-openslide.webp",
-          alt:
-            "The new title and subtitle in Open Slide appeared again after reloading the page.",
+          alt: "The new title and subtitle in Open Slide appeared again after reloading the page.",
           caption:
             "The new title and subtitle in Open Slide appeared again after reloading the page.",
         },
@@ -6255,8 +6209,7 @@ const reports: Partial<Record<string, Report>> = {
         {
           app: "FilmCraft",
           src: "/store-preview/workflows/filmcraft-mac-caption.webp",
-          alt:
-            "The selected caption in FilmCraft for Mac spans three seconds. The Properties panel shows the edited words and the start and end frames.",
+          alt: "The selected caption in FilmCraft for Mac spans three seconds. The Properties panel shows the edited words and the start and end frames.",
         },
       ],
     },
@@ -6310,8 +6263,7 @@ const reports: Partial<Record<string, Report>> = {
           {
             app: "Premiere Pro",
             src: "/store-preview/workflows/premiere-pro-window.webp",
-            alt:
-              "Premiere Pro shows frame 000 of the six-second sequence above its timeline.",
+            alt: "Premiere Pro shows frame 000 of the six-second sequence above its timeline.",
           },
         ],
       },
@@ -6734,14 +6686,12 @@ const reports: Partial<Record<string, Report>> = {
         {
           app: "MaterialCraft",
           src: "/store-preview/workflows/materialcraft-mac-graph.webp",
-          alt:
-            "MaterialCraft for Mac shows the Atomic graph above the cube and height previews.",
+          alt: "MaterialCraft for Mac shows the Atomic graph above the cube and height previews.",
         },
         {
           app: "MaterialCraft",
           src: "/store-preview/workflows/materialcraft-mac-export.webp",
-          alt:
-            "We selected both outputs at 16 bits. Height produced a PNG. Brightness Value produced no separate image.",
+          alt: "We selected both outputs at 16 bits. Height produced a PNG. Brightness Value produced no separate image.",
           caption:
             "We selected both outputs at 16 bits. Height produced a PNG. Brightness Value produced no separate image.",
         },
@@ -6844,15 +6794,13 @@ const reports: Partial<Record<string, Report>> = {
         {
           app: "TextureCraft",
           src: "/store-preview/workflows/cad-blank.webp",
-          alt:
-            "The sample tile in the web editor before painting, shown in 3D and UV views.",
+          alt: "The sample tile in the web editor before painting, shown in 3D and UV views.",
           caption: "This is the sample tile in the web editor.",
         },
         {
           app: "TextureCraft",
           src: "/store-preview/workflows/cad-stroke.webp",
-          alt:
-            "In the web editor, a single light stroke appears along the right edge in both views.",
+          alt: "In the web editor, a single light stroke appears along the right edge in both views.",
           caption: "This is the web editor.",
         },
       ],
@@ -7114,14 +7062,12 @@ const reports: Partial<Record<string, Report>> = {
         {
           app: "DBeaver",
           src: "/store-preview/workflows/sql-db-after.webp",
-          alt:
-            "DBeaver groups 100,000 orders by region. Each row shows the order count and sales in cents.",
+          alt: "DBeaver groups 100,000 orders by region. Each row shows the order count and sales in cents.",
         },
         {
           app: "TablePlus",
           src: "/store-preview/workflows/sql-tp-query.webp",
-          alt:
-            "TablePlus shows the same regional totals without thousands separators.",
+          alt: "TablePlus shows the same regional totals without thousands separators.",
         },
       ],
     },
@@ -7507,16 +7453,14 @@ const reports: Partial<Record<string, Report>> = {
         {
           app: "tldraw",
           src: "/store-preview/workflows/db-tldraw.webp",
-          alt:
-            "tldraw reopened the order flow with all three labels and both arrows.",
+          alt: "tldraw reopened the order flow with all three labels and both arrows.",
           caption:
             "tldraw reopened the order flow with all three labels and both arrows.",
         },
         {
           app: "Excalidraw",
           src: "/store-preview/workflows/db-excalidraw.webp",
-          alt:
-            "Excalidraw restored the same five objects in the original browser.",
+          alt: "Excalidraw restored the same five objects in the original browser.",
           caption:
             "Excalidraw restored the same five objects in the original browser.",
         },
@@ -7620,8 +7564,7 @@ const reports: Partial<Record<string, Report>> = {
         {
           app: "Super Productivity",
           src: "/store-preview/workflows/notes-super.webp",
-          alt:
-            "Today shows the three survey tasks in a separate replay with the onboarding hint dismissed.",
+          alt: "Today shows the three survey tasks in a separate replay with the onboarding hint dismissed.",
           caption:
             "This is a separate replay with the onboarding hint dismissed.",
         },
@@ -7832,8 +7775,7 @@ const reports: Partial<Record<string, Report>> = {
           {
             app: "StackEdit",
             src: "/store-preview/workflows/notes-stack.webp",
-            alt:
-              "StackEdit shows the Markdown on the left and the formatted checklist on the right while offline.",
+            alt: "StackEdit shows the Markdown on the left and the formatted checklist on the right while offline.",
             caption: "StackEdit was offline here.",
           },
         ],
@@ -7964,8 +7906,7 @@ const reports: Partial<Record<string, Report>> = {
         {
           app: "Ghostty",
           src: "/store-preview/workflows/dev-ghostty.webp",
-          alt:
-            "Ghostty shows all three orders and the $34.50 total for the two paid ones.",
+          alt: "Ghostty shows all three orders and the $34.50 total for the two paid ones.",
         },
       ],
     },
@@ -8114,30 +8055,26 @@ const reports: Partial<Record<string, Report>> = {
         {
           app: "Microsoft Word",
           src: "/store-preview/interfaces/local-word.webp",
-          alt:
-            "Word for Mac · The revised title begins with “Annual” and the saved text matches the original with that one addition.",
+          alt: "Word for Mac · The revised title begins with “Annual” and the saved text matches the original with that one addition.",
           caption:
             "Word for Mac · The revised title begins with “Annual” and the saved text matches the original with that one addition.",
         },
         {
           app: "WordCraft",
           src: "/store-preview/interfaces/local-wordcraft.webp",
-          alt:
-            "WordCraft in Chrome · The revised title begins with “Annual” and the saved text matches the original with that one addition.",
+          alt: "WordCraft in Chrome · The revised title begins with “Annual” and the saved text matches the original with that one addition.",
           caption:
             "WordCraft in Chrome · The revised title begins with “Annual” and the saved text matches the original with that one addition.",
         },
         {
           app: "Word for the web",
           src: "/store-preview/workflows/office-word.webp",
-          alt:
-            "Word for the web shows the revised heading and the survey’s two section headings.",
+          alt: "Word for the web shows the revised heading and the survey’s two section headings.",
         },
         {
           app: "WordCraft",
           src: "/store-preview/workflows/office-wordcraft.webp",
-          alt:
-            "The saved DOCX reopened in WordCraft with “Annual” in the heading and a warning about a missing font.",
+          alt: "The saved DOCX reopened in WordCraft with “Annual” in the heading and a warning about a missing font.",
           caption:
             "The saved DOCX reopened in WordCraft with “Annual” in the heading and a warning about a missing font.",
         },
