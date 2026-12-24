@@ -998,9 +998,8 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       Performance: {
-        sentence:
-          "Google Calendar searches on Google’s servers, but Agent-Native Calendar’s search box only filters events it has already loaded, so the times wouldn’t compare.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these apps.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -1020,9 +1019,8 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence:
-          "Google Calendar searches on Google’s servers, but Agent-Native Calendar’s search box only filters events it has already loaded, so the times wouldn’t compare.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these apps.",
+        status: "Not tested",
       },
     },
   },
@@ -2781,9 +2779,8 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       Performance: {
-        sentence:
-          "Google Calendar searches on Google’s servers, but Agent-Native Calendar’s search box only filters events it has already loaded, so the times wouldn’t compare.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these apps.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -2803,9 +2800,8 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence:
-          "Google Calendar searches on Google’s servers, but Agent-Native Calendar’s search box only filters events it has already loaded, so the times wouldn’t compare.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these apps.",
+        status: "Not tested",
       },
     },
   },
