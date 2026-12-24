@@ -26,6 +26,17 @@ export interface AssistantChatHistoryMessage {
   hasCompletedSideEffect: boolean;
 }
 
+export interface AssistantChatRestorePreviewItem {
+  name: string;
+  lastWriter: "user" | "agent" | null;
+}
+
+export interface AssistantChatRestorePreview {
+  changed: readonly AssistantChatRestorePreviewItem[];
+  added: readonly AssistantChatRestorePreviewItem[];
+  removed: readonly AssistantChatRestorePreviewItem[];
+}
+
 export interface AssistantChatHistoryConfig<
   TListResult = unknown,
   TVersion extends AssistantChatHistoryVersion = AssistantChatHistoryVersion,
@@ -46,6 +57,8 @@ export interface AssistantChatHistoryConfig<
       version: TVersion,
     ) => Record<string, unknown> | Promise<Record<string, unknown>>;
     beforeRestore?: () => void | Promise<void>;
+    /** Lists what restoring would do, shown in the confirmation. */
+    preview?: (version: TVersion) => Promise<AssistantChatRestorePreview>;
     onRestored?: (
       result: TRestoreResult,
       version: TVersion,
