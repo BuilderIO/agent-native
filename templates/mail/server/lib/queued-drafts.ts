@@ -524,13 +524,13 @@ export async function claimQueuedDraftForSending(
     )
     .returning();
 
-  const row = claimed.at(0);
+  const row = claimed.length > 0 ? claimed[0] : undefined;
   if (row) {
     const draft = serializeQueuedDraft(row);
     return { claimed: true, ctx, draft, claimId, priorStatus };
   }
 
-  const [current] = await getDb()
+  const rows = await getDb()
     .select({
       status: schema.queuedEmailDrafts.status,
       sendClaimId: schema.queuedEmailDrafts.sendClaimId,
@@ -543,6 +543,7 @@ export async function claimQueuedDraftForSending(
       ),
     )
     .limit(1);
+  const current = rows.length > 0 ? rows[0] : undefined;
   if (current?.status === "queued" || current?.status === "in_review") {
     return {
       claimed: false,

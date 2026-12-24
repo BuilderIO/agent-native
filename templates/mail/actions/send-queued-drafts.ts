@@ -70,16 +70,15 @@ function draftsVersion(drafts: QueuedEmailDraft[]): string {
 // The last change stands for what the notice doesn't show of a draft: its body
 // and the sending account.
 function draftsNotice(all: boolean, drafts: QueuedEmailDraft[]): string {
-  const first = drafts.at(0);
-  const inactive =
-    !all && (first?.status === "sent" || first?.status === "dismissed");
+  const single = all ? undefined : drafts[0];
+  const inactive = single?.status === "sent" || single?.status === "dismissed";
   const heading = all
     ? `Sends the queued drafts assigned to you (${drafts.length} now):`
     : inactive
-      ? `This draft is already ${first.status}, so nothing will be sent:`
+      ? `This draft is already ${single.status}, so nothing will be sent:`
       : "Sends this queued draft:";
   const notice = emailApprovalNotice(heading, drafts);
-  if (!first) return notice;
+  if (drafts.length === 0) return notice;
   const changed = Math.max(...drafts.map((draft) => draft.updatedAt));
   const time = new Date(changed).toISOString().replace(/T(.*)Z/, " $1 UTC");
   const version = all ? ` (version ${draftsVersion(drafts)})` : "";
@@ -169,7 +168,12 @@ export default defineAction({
   },
   mcpTool: "search",
   run: async (args, ctx) => {
-    if (!args.all && !args.id) throw new Error("Provide id, or set all=true.");
+    if (!args.all && !args.id) {
+      fail("Provide id, or set all=true.", {
+        errorCode: "queued_draft_required",
+        statusCode: 400,
+      });
+    }
     const drafts = await readDrafts(args);
     const approved = matchesApprovedNotice(() =>
       draftsNotice(args.all === true, drafts),

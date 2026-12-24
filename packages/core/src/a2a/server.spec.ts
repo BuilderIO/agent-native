@@ -794,7 +794,7 @@ describe("mountA2A auth", () => {
     approvalNotice.mockRejectedValue(new Error("Lunch"));
     const unread = await open({});
     expect(unread).toContain(
-      "Details about this action couldn&#39;t be loaded.",
+      "Details about this action couldn&#39;t be loaded, so it can&#39;t be approved right now.",
     );
     expect(unread).toContain('<button id="approve" disabled>');
     expect(unread).not.toContain("Lunch");
