@@ -63,6 +63,16 @@ Clip on the Compositor app page, recorded by us on Dec 23, 2026. The poster is t
   Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
   https://www.loc.gov/item/2011630340/
 
+Clip on the HyperFrames app page, recorded by us on Dec 24, 2026. The poster is the clip's first frame.
+  /store-preview/apps/hyperframes-clip.mp4, hyperframes-clip.webp
+  Footage: "Aerial imagery of fjords and rivers in Arctic Norway" by anotherview, CC BY 3.0. Shortened, darkened, with titles and a chart added by us.
+  https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm
+  https://creativecommons.org/licenses/by/3.0/
+
+Clip on the SolidCraft app page, recorded by us on Dec 24, 2026. The poster is the clip's first frame.
+  /store-preview/apps/solidcraft-clip.mp4, solidcraft-clip.webp
+  Part modeled by us in SolidCraft.
+
 Clip of drawDB, recorded by us on Dec 24, 2026. The poster is the clip's first frame.
   /store-preview/apps/drawdb-clip.mp4, drawdb-clip.webp
   Sample database made up by us. The time in "Last saved" was held still.

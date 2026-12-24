@@ -52,6 +52,13 @@ const clips: Record<string, AppClip> = {
     height: 800,
     alt: "FilmCraft editor: dragging the playhead turns the ocean sunset in the Program monitor into an aurora, then back to the sunset.",
   },
+  hyperframes: {
+    src: "/store-preview/apps/hyperframes-clip.mp4?v=82292a3368",
+    poster: "/store-preview/apps/hyperframes-clip.webp?v=e45d350d90",
+    width: 1280,
+    height: 800,
+    alt: "A film about Arctic Norway in HyperFrames. Dragging the playhead moves it from the title over a snowy river to a chart of daylight hours in Tromsø, then back to the title.",
+  },
   lightcraft: {
     src: "/store-preview/apps/lightcraft-clip.mp4?v=de748f05ca",
     poster: "/store-preview/apps/lightcraft-clip.webp?v=a69272d8d9",
@@ -72,6 +79,13 @@ const clips: Record<string, AppClip> = {
     width: 1280,
     height: 800,
     alt: "Hokusai's great wave print in PhotoCraft. Dragging a point on the curve makes the print lighter, then darker, then it returns to the start.",
+  },
+  solidcraft: {
+    src: "/store-preview/apps/solidcraft-clip.mp4?v=4cb7f431c6",
+    poster: "/store-preview/apps/solidcraft-clip.webp?v=a9c3225a85",
+    width: 1280,
+    height: 800,
+    alt: "A gray plate with a raised cylinder and two holes in SolidCraft. Dragging turns the view a quarter of the way around the part, then back to where it started.",
   },
   soundcraft: {
     src: "/store-preview/apps/soundcraft-clip.mp4?v=ce4bbe5ca6",
