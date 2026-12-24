@@ -111,7 +111,7 @@ import {
   palettes,
 } from "../components/store-site/store-trial-data";
 import { storeMessages as messages } from "./store-messages.server";
-import { guideScores } from "./store-report.server";
+import { guideScores, pageOrders } from "./store-report.server";
 
 export { guideScore };
 
@@ -316,7 +316,7 @@ export function buildAlternativesPages(
         decision,
         reading,
         reverse,
-      } = comparisonPage(locale, messages[locale], guide);
+      } = comparisonPage(locale, messages[locale], guide, pageOrders());
       const report =
         locale === "en-US" && guide ? guideScores(guide) : undefined;
       const fieldwork = report?.fieldwork;
@@ -461,14 +461,18 @@ export function buildAlternativesPages(
             : []),
           ...(slug && words
             ? [
-                ...inPageOrder(slug, [
-                  ...(guide?.apps ?? []).map(({ id, name }) => ({
-                    id,
-                    name,
-                    href: url("/apps/store/" + id + "/"),
-                  })),
-                  ...(words.outside ?? []),
-                ]),
+                ...inPageOrder(
+                  slug,
+                  [
+                    ...(guide?.apps ?? []).map(({ id, name }) => ({
+                      id,
+                      name,
+                      href: url("/apps/store/" + id + "/"),
+                    })),
+                    ...(words.outside ?? []),
+                  ],
+                  pageOrders(),
+                ),
                 { id: "original", name: guide?.name ?? "", href: undefined },
               ].flatMap(({ id, name, href }) => {
                 const text = productText(words, id);

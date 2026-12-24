@@ -1,6 +1,6 @@
 import type en from "../../i18n/en-US";
 import type { DocsLocale } from "../docs-locale";
-import { alternativesGuide, withoutPictures } from "./guides";
+import { alternativesGuide, type PageOrders, withoutPictures } from "./guides";
 import { guideData } from "./guides/comparisons";
 import { searchDescriptions } from "./guides/search-descriptions";
 import { alternativeGuide } from "./store-alternative-guides";
@@ -9,6 +9,7 @@ import {
   alternativesPath,
   guideAppNames,
   guideApps,
+  orderedApps,
   type Comparison,
 } from "./store-alternatives-data";
 import { editorChoice } from "./store-choices";
@@ -52,6 +53,7 @@ export function comparisonPage(
   locale: DocsLocale,
   messages: Pick<typeof en, "store" | "alternatives">,
   guide?: Comparison,
+  orders: PageOrders = {},
 ) {
   const { alternatives: copy, store } = messages;
   const path = guide?.path ?? alternativesPath;
@@ -69,7 +71,7 @@ export function comparisonPage(
     );
   const cover = guide ?? alternatives.at(0);
   if (!cover) throw new Error("The alternatives hub needs a featured guide");
-  const listed = guideApps(cover, locale);
+  const listed = orderedApps(cover, locale, orders);
   const primary =
     listed.find((app) => app.id === decision?.app) ?? listed.at(0);
   const title = guide
@@ -106,10 +108,7 @@ export function comparisonPage(
       : (lead ?? choice?.lead ?? reading?.lead ?? trial);
   const guideCopy: Partial<Record<string, { task: string }>> = store.modGuides;
   const summaries: Partial<Record<string, string>> = store.modSummaries;
-  const apps =
-    guide && primary
-      ? [primary, ...listed.filter((app) => app !== primary)]
-      : [];
+  const apps = guide ? listed : [];
   const tasks = apps.flatMap((app) => {
     const available = modsForApp(app.id).flatMap((mod) => {
       const summary =
@@ -145,7 +144,7 @@ export function comparisonPage(
     : alternatives.map((entry) => ({
         name: titleFor(entry, copy.linkTitle),
         path: entry.path,
-        description: guideAppNames(entry, locale),
+        description: guideAppNames(entry, locale, orders),
         features: undefined,
         image:
           (guideApps(entry, locale).length
@@ -170,6 +169,7 @@ export function comparisonPage(
     path,
 
     items,
+    orders,
     tasks,
     locale,
     choice,
@@ -179,6 +179,7 @@ export function comparisonPage(
       guide?.slug === "tldraw" && choice
         ? "Keep the original Excalidraw file if you plan to revise the diagram. Pasting either version back into Excalidraw gave us the labels in a single text box. The boxes and arrows were only editable when we pasted into tldraw."
         : undefined,
+    /** The app `shot` and `imageAlt` belong to. */
     primaryId: primary?.id,
     /** Unset when the first app has no picture we may show. */
     shot,

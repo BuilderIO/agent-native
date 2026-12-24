@@ -5,7 +5,7 @@ export const manusAlternatives: AlternativesGuide = {
   slug: "manus",
   lead: "Manus says it can keep working on a research job in the cloud while your laptop is closed. **Hermes Agent** and **OpenClaw** run on a computer you choose, so you decide which machine stays on.",
   overview:
-    "**Manus shows how to edit slides** before downloading a presentation. **Hermes Agent’s guide covers schedules, chat apps and skills** in the version you install yourself, and **OpenClaw’s guide explains how to schedule recurring work** on a computer you manage. Hermes Agent comes first because its published version already includes schedules and chat apps. The Agent-Native version of OpenClaw leaves out schedules and chat apps.",
+    "**Manus shows how to edit slides** before downloading a presentation. **Hermes Agent’s guide covers schedules, chat apps and skills** in the version you install yourself, and **OpenClaw’s guide explains how to schedule recurring work** on a computer you manage. The published version of Hermes Agent already includes schedules and chat apps. The Agent-Native version of OpenClaw leaves out schedules and chat apps.",
   original: {
     intro:
       "Manus is a hosted assistant. Its guide shows it planning a job and working through it on a cloud computer.",

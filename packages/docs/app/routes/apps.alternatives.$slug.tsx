@@ -21,7 +21,7 @@ import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import { loadDocsMessages } from "../i18n";
 import { localeAlternates } from "../lib/site-content-seo";
 import { socialCard } from "../lib/social-card.server";
-import { guideScores } from "../lib/store-report.server";
+import { guideScores, pageOrders } from "../lib/store-report.server";
 import { SITE_URL, storeSocialImageMeta, withDefaultSocialImage } from "../seo";
 
 export async function loader({
@@ -39,7 +39,7 @@ export async function loader({
   const report = guide ? guideScores(guide) : undefined;
   return {
     card: socialCard(guide?.path ?? alternativesPath),
-    ...comparisonPage(locale, messages, guide),
+    ...comparisonPage(locale, messages, guide, pageOrders()),
     fieldwork:
       report?.fieldwork && locale !== "en-US"
         ? { ...report.fieldwork, trial: undefined, additionalTrials: [] }
