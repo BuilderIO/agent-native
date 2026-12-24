@@ -374,7 +374,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
     },
     shotcut: {
       intro:
-        "Shotcut is a free video editor for Mac, Windows and Linux that uses filters for tasks like adding text and resizing shots. It gets a D overall because we found no way to open Final Cut Pro projects in it.",
+        "Shotcut is a free video editor for Mac, Windows and Linux that uses filters for tasks like adding text and resizing shots. We found no way to open Final Cut Pro projects in it.",
       slides: [
         {
           src: "/store-preview/guides/final-cut-pro/main-shotcut.webp",
