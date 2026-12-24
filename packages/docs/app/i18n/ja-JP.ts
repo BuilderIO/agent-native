@@ -1405,7 +1405,7 @@ const jaJP = {
     reportsCount: "{{total}} 件のレポート",
     reportsCountOne: "{{total}} 件のレポート",
     noReports:
-      "確認した公開フォーラムには、集計できるユーザーの声がありませんでした。",
+      "確認した公開フォーラムでは、集計できるユーザーレポートが見つかりませんでした。",
     fewReports: "A評価には {{reportsNeeded}} 件のレポートが必要です。",
   },
   demoVideo: {

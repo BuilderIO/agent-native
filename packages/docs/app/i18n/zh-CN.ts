@@ -1274,7 +1274,7 @@ const zhCN = {
     countedMany:
       "我们已计入 {{count}} 人的举报。评分需要 {{reportsNeeded}} 人举报。",
     reportsCount: "{{total}} 份报告",
-    reportsCountOne: "{{total}} 份反馈",
+    reportsCountOne: "{{total}} 条反馈",
     noReports: "在我们查看的公开论坛中，没有找到可以计入的用户反馈。",
     fewReports: "评级需要 {{reportsNeeded}} 份报告。",
   },
