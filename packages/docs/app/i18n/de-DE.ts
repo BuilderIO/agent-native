@@ -241,22 +241,22 @@ const deDE = {
         alt: "Ein Schwarzweißfoto der Teton-Bergkette unter schweren Wolken, mit feinen bernsteinfarbenen Markierungen entlang von Gipfeln, Graten, Wolkenrändern und dem Fluss.",
       },
       "lightcraft-blink-compare": {
-        task: "Zwischen zwei Versionen einer Blumenaufnahme wechseln",
+        task: "Zwischen zwei Versionen eines Bergfotos wechseln",
         workflow:
-          "Wähle bei zwei ausgewählten Aufnahmen View → Compare und danach View → Before/After → Blink Compare. Die Aufnahmen wechseln sich immer wieder an derselben Stelle ab, und eine Beschriftung nennt die gerade gezeigte, hier „Candidate · LC01249.JPG“. Achte auf Verschiebungen an Blütenblättern und Stiel. Drücke Escape, um zur Ansicht nebeneinander zurückzukehren. Das Blinken bewertet und bearbeitet nichts.",
+          "Wähle bei zwei ausgewählten Aufnahmen View → Compare und danach View → Before/After → Blink Compare. Die Aufnahmen wechseln sich immer wieder an derselben Stelle ab, und eine Beschriftung nennt die gerade gezeigte, hier „Candidate · Matterhorn.png“. Achte auf Verschiebungen an Grat und Wolken. Drücke Escape, um zur Ansicht nebeneinander zurückzukehren. Das Blinken bewertet und bearbeitet nichts.",
         alt: "LightCraft zeigt ein Foto einer violetten Blume in einem einzigen Bereich, beschriftet mit Candidate · LC01249.JPG, über einem Filmstreifen mit zwei Versionen dieser Aufnahme.",
       },
       "vectorcraft-compare-gaps": {
         task: "Das eine verrutschte Abzeichen in einer Reihe finden",
         workflow:
           "Wähle die sechs Abzeichen in der mittleren Reihe aus und dann Object → Align → Compare Gaps. Ein orangefarbenes Band füllt den breiten Zwischenraum, beschriftet mit „Gap 48 px, typical 24 px“, und die Statusleiste verortet ihn bei Lücke 4 von 5. Drücke Escape, um das Band auszublenden. Deine Formen und die Auswahl bleiben, wie sie waren.",
-        alt: "Sechs farbige, in einer Reihe ausgewählte Kacheln in VectorCraft, mit einem orangefarbenen Band in einem breiten Zwischenraum, beschriftet mit Gap 72 px, typical 24 px.",
+        alt: "Sechs farbige, in einer Reihe ausgewählte Kacheln in VectorCraft, mit einem orangefarbenen Band in einem breiten Zwischenraum, beschriftet mit Gap 48 px, typical 24 px.",
       },
       "vectorcraft-flag-fractional-edges": {
         task: "Kanten auf halben Pixeln vor dem PNG-Export aufspüren",
         workflow:
-          "Wähle ohne aktive Auswahl File → Export → Flag Fractional Edges, um die ganze Zeichnung zu prüfen. Hier zeigt die Statusleiste „7 objects have fractional edges at 1x“. Fahre mit der Maus darüber, um die Liste zu sehen. Beschriftungen benennen jedes Problem, zum Beispiel „Button: right 0.25 px“. Nichts wird verschoben. Drücke Escape, um die Markierungen zu entfernen.",
-        alt: "Formen in VectorCraft mit gestrichelten orangefarbenen Umrissen und Beschriftungen zu Kanten auf Pixelbruchteilen sowie eine Liste mit sieben Objekten über der Statusleiste.",
+          "Wähle ohne aktive Auswahl File → Export → Flag Fractional Edges, um die ganze Zeichnung zu prüfen. Hier zeigt die Statusleiste „3 objects have fractional edges at 1x“. Fahre mit der Maus darüber, um die Liste zu sehen. Beschriftungen benennen jedes Problem, zum Beispiel „Cafe: left, right 0.5 px“. Nichts wird verschoben. Drücke Escape, um die Markierungen zu entfernen.",
+        alt: "Drei Reihen farbiger Symbol-Kacheln in VectorCraft, drei davon mit gestrichelten orangefarbenen Umrissen und Beschriftungen zu Kanten auf Pixelbruchteilen.",
       },
       "squoosh-presets": {
         task: "Ein Foto für ein Webseiten-Banner verkleinern",

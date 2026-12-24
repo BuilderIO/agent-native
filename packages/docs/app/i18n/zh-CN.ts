@@ -196,22 +196,22 @@ const zhCN = {
         alt: "乌云密布下的提顿山脉黑白照片，山峰、山脊、云层边缘和河流上有细细的琥珀色标记。",
       },
       "lightcraft-blink-compare": {
-        task: "在两版花卉照片之间来回切换",
+        task: "在两版山景照片之间来回切换",
         workflow:
-          "选中两张照片后，选择 View → Compare，再选择 View → Before/After → Blink Compare。两张照片会在同一位置不断交替，标签会标明当前显示的是哪一张，这里是“Candidate · LC01249.JPG”。留意花瓣和花茎是否有偏移。按 Esc 键回到并排视图。闪烁对比不会打分，也不会修改任何内容。",
+          "选中两张照片后，选择 View → Compare，再选择 View → Before/After → Blink Compare。两张照片会在同一位置不断交替，标签会标明当前显示的是哪一张，这里是“Candidate · Matterhorn.png”。留意山脊和云层是否有偏移。按 Esc 键回到并排视图。闪烁对比不会打分，也不会修改任何内容。",
         alt: "LightCraft 在单个窗格中显示一张紫色花朵照片，标有 Candidate · LC01249.JPG，下方的胶片条中有这张照片的两个版本。",
       },
       "vectorcraft-compare-gaps": {
         task: "找出一行中间距过宽的徽章",
         workflow:
           "选中中间一行的六个徽章，选择 Object → Align → Compare Gaps。过宽的间距会被橙色色带填满，标签为“Gap 48 px, typical 24 px”，状态栏显示它是 5 个间隙中的第 4 个。按 Esc 键清除色带。图形和选区保持原样。",
-        alt: "VectorCraft 中一行六个选中的彩色色块，一处较宽的间距中有橙色色带，标签为 Gap 72 px, typical 24 px。",
+        alt: "VectorCraft 中一行六个选中的彩色色块，一处较宽的间距中有橙色色带，标签为 Gap 48 px, typical 24 px。",
       },
       "vectorcraft-flag-fractional-edges": {
         task: "导出 PNG 前揪出半像素边缘",
         workflow:
-          "不选中任何对象，选择 File → Export → Flag Fractional Edges 检查整幅图。此时状态栏显示“7 objects have fractional edges at 1x”。将鼠标悬停在上面可查看列表。标签会指明每处问题，例如“Button: right 0.25 px”。图形不会被移动。按 Esc 键清除标记。",
-        alt: "VectorCraft 中的图形带有橙色虚线轮廓和标明小数像素边缘的标签，状态栏上方列出七个对象。",
+          "不选中任何对象，选择 File → Export → Flag Fractional Edges 检查整幅图。此时状态栏显示“3 objects have fractional edges at 1x”。将鼠标悬停在上面可查看列表。标签会指明每处问题，例如“Cafe: left, right 0.5 px”。图形不会被移动。按 Esc 键清除标记。",
+        alt: "VectorCraft 中的三行彩色图标徽章，其中三个带有橙色虚线轮廓和标明小数像素边缘的标签。",
       },
       "squoosh-presets": {
         task: "把照片压缩成网页横幅图",

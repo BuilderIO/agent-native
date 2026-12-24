@@ -244,22 +244,22 @@ const frFR = {
         alt: "Une photo en noir et blanc de la chaîne des Tetons sous de lourds nuages, avec de fines marques ambrées le long des sommets, des crêtes, du bord des nuages et de la rivière.",
       },
       "lightcraft-blink-compare": {
-        task: "Alterne entre deux versions d’une photo de fleur",
+        task: "Alterne entre deux versions d’une photo de montagne",
         workflow:
-          "Avec deux photos sélectionnées, choisis View → Compare, puis View → Before/After → Blink Compare. Elles se remplacent sans arrêt au même endroit, et une étiquette nomme celle qui est affichée, ici « Candidate · LC01249.JPG ». Guette les décalages sur les pétales et la tige. Appuie sur Échap pour revenir à l’affichage côte à côte. Le clignotement ne note et ne modifie rien.",
+          "Avec deux photos sélectionnées, choisis View → Compare, puis View → Before/After → Blink Compare. Elles se remplacent sans arrêt au même endroit, et une étiquette nomme celle qui est affichée, ici « Candidate · Matterhorn.png ». Guette les décalages sur l’arête et les nuages. Appuie sur Échap pour revenir à l’affichage côte à côte. Le clignotement ne note et ne modifie rien.",
         alt: "LightCraft affiche une photo de fleur violette dans un seul volet, étiquetée Candidate · LC01249.JPG, au-dessus d’une pellicule avec deux versions de cette photo.",
       },
       "vectorcraft-compare-gaps": {
         task: "Trouve le badge décalé dans une rangée",
         workflow:
           "Sélectionne les six badges de la rangée du milieu et choisis Object → Align → Compare Gaps. Une bande orange remplit le grand espace, avec l’étiquette « Gap 48 px, typical 24 px », et la barre d’état le situe à l’écart 4 sur 5. Appuie sur Échap pour effacer la bande. Tes formes et ta sélection restent telles quelles.",
-        alt: "Six tuiles colorées sélectionnées en rangée dans VectorCraft, avec une bande orange dans un grand espace, étiquetée Gap 72 px, typical 24 px.",
+        alt: "Six tuiles colorées sélectionnées en rangée dans VectorCraft, avec une bande orange dans un grand espace, étiquetée Gap 48 px, typical 24 px.",
       },
       "vectorcraft-flag-fractional-edges": {
         task: "Repère les bords au demi-pixel avant un export PNG",
         workflow:
-          "Sans rien sélectionner, choisis File → Export → Flag Fractional Edges pour vérifier tout le dessin. Ici, la barre d’état indique « 7 objects have fractional edges at 1x ». Survole-la pour afficher la liste. Des étiquettes nomment chaque problème, par exemple « Button: right 0.25 px ». Rien n’est déplacé. Appuie sur Échap pour effacer les marques.",
-        alt: "Des formes dans VectorCraft avec des contours orange en pointillés et des étiquettes indiquant les bords fractionnaires, et une liste de sept objets au-dessus de la barre d’état.",
+          "Sans rien sélectionner, choisis File → Export → Flag Fractional Edges pour vérifier tout le dessin. Ici, la barre d’état indique « 3 objects have fractional edges at 1x ». Survole-la pour afficher la liste. Des étiquettes nomment chaque problème, par exemple « Cafe: left, right 0.5 px ». Rien n’est déplacé. Appuie sur Échap pour effacer les marques.",
+        alt: "Trois rangées de badges d’icônes colorés dans VectorCraft, dont trois ont un contour orange en pointillés et une étiquette indiquant les bords fractionnaires.",
       },
       "squoosh-presets": {
         task: "Allège une photo pour la bannière d’une page web",

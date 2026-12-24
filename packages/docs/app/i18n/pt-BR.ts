@@ -240,22 +240,22 @@ const ptBR = {
         alt: "Uma foto em preto e branco da cordilheira Teton sob nuvens carregadas, com finas marcas âmbar nos picos, nas cristas, nas bordas das nuvens e no rio.",
       },
       "lightcraft-blink-compare": {
-        task: "Alterne entre duas versões da foto de uma flor",
+        task: "Alterne entre duas versões da foto de uma montanha",
         workflow:
-          "Com duas fotos selecionadas, escolha View → Compare e depois View → Before/After → Blink Compare. Elas se revezam no mesmo lugar, e um rótulo indica qual está na tela, aqui “Candidate · LC01249.JPG”. Observe se as pétalas e o caule se deslocam. Pressione Esc para voltar à visualização lado a lado. A alternância não classifica nem edita nada.",
+          "Com duas fotos selecionadas, escolha View → Compare e depois View → Before/After → Blink Compare. Elas se revezam no mesmo lugar, e um rótulo indica qual está na tela, aqui “Candidate · Matterhorn.png”. Observe se a crista e as nuvens se deslocam. Pressione Esc para voltar à visualização lado a lado. A alternância não classifica nem edita nada.",
         alt: "O LightCraft mostra a foto de uma flor roxa em um único painel, com o rótulo Candidate · LC01249.JPG, acima de uma tira de miniaturas com duas versões dessa foto.",
       },
       "vectorcraft-compare-gaps": {
         task: "Encontre o único emblema fora do lugar em uma linha",
         workflow:
           "Selecione os seis emblemas da linha do meio e escolha Object → Align → Compare Gaps. Uma faixa laranja preenche o espaço largo, com o rótulo “Gap 48 px, typical 24 px”, e a barra de status o localiza no intervalo 4 de 5. Pressione Esc para remover a faixa. Suas formas e a seleção continuam como estavam.",
-        alt: "Seis blocos coloridos selecionados em linha no VectorCraft, com uma faixa laranja em um espaço largo e o rótulo Gap 72 px, typical 24 px.",
+        alt: "Seis blocos coloridos selecionados em linha no VectorCraft, com uma faixa laranja em um espaço largo e o rótulo Gap 48 px, typical 24 px.",
       },
       "vectorcraft-flag-fractional-edges": {
         task: "Pegue bordas de meio pixel antes de exportar um PNG",
         workflow:
-          "Sem nada selecionado, escolha File → Export → Flag Fractional Edges para verificar o desenho inteiro. Aqui a barra de status informa “7 objects have fractional edges at 1x”. Passe o cursor sobre ela para ver a lista. Os rótulos descrevem cada problema, como “Button: right 0.25 px”. Nada sai do lugar. Pressione Esc para limpar as marcas.",
-        alt: "Formas no VectorCraft com contornos laranja tracejados e rótulos indicando as bordas fracionárias, e uma lista de sete objetos acima da barra de status.",
+          "Sem nada selecionado, escolha File → Export → Flag Fractional Edges para verificar o desenho inteiro. Aqui a barra de status informa “3 objects have fractional edges at 1x”. Passe o cursor sobre ela para ver a lista. Os rótulos descrevem cada problema, como “Cafe: left, right 0.5 px”. Nada sai do lugar. Pressione Esc para limpar as marcas.",
+        alt: "Três linhas de selos coloridos com ícones no VectorCraft, três deles com contornos laranja tracejados e rótulos indicando as bordas fracionárias.",
       },
       "squoosh-presets": {
         task: "Reduza o tamanho de uma foto para o banner de um site",

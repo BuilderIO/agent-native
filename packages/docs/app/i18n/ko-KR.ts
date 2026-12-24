@@ -231,22 +231,22 @@ const koKR = {
         alt: "짙은 구름 아래 티턴 산맥을 담은 흑백 사진에 봉우리, 능선, 구름 가장자리, 강을 따라 가는 호박색 표시가 있습니다.",
       },
       "lightcraft-blink-compare": {
-        task: "꽃 사진의 두 버전을 번갈아 보기",
+        task: "산 사진의 두 버전을 번갈아 보기",
         workflow:
-          "사진 두 장을 선택한 상태에서 View → Compare를 선택한 다음 View → Before/After → Blink Compare를 선택합니다. 두 사진이 같은 자리에서 계속 번갈아 나타나고, 라벨에 지금 보이는 사진의 이름이 표시됩니다. 여기서는 “Candidate · LC01249.JPG”입니다. 꽃잎과 줄기가 달라지는 부분을 살펴봅니다. Esc를 누르면 나란히 보기로 돌아갑니다. 깜박임 비교는 별점을 매기거나 사진을 편집하지 않습니다.",
+          "사진 두 장을 선택한 상태에서 View → Compare를 선택한 다음 View → Before/After → Blink Compare를 선택합니다. 두 사진이 같은 자리에서 계속 번갈아 나타나고, 라벨에 지금 보이는 사진의 이름이 표시됩니다. 여기서는 “Candidate · Matterhorn.png”입니다. 능선과 구름이 어긋나는 부분이 있는지 살펴봅니다. Esc를 누르면 나란히 보기로 돌아갑니다. 깜박임 비교는 별점을 매기거나 사진을 편집하지 않습니다.",
         alt: "LightCraft의 단일 화면에 Candidate · LC01249.JPG 라벨이 붙은 보라색 꽃 사진 한 장이 있고, 아래 필름스트립에는 그 사진의 두 버전이 있습니다.",
       },
       "vectorcraft-compare-gaps": {
         task: "한 줄에서 간격이 벌어진 배지 찾기",
         workflow:
           "가운데 줄의 배지 여섯 개를 선택하고 Object → Align → Compare Gaps를 선택합니다. 넓은 간격이 주황색 띠로 채워지고 “Gap 48 px, typical 24 px” 라벨이 붙으며, 상태 표시줄에는 간격 5개 중 4번째라고 표시됩니다. Esc를 누르면 띠가 사라집니다. 도형과 선택 상태는 그대로입니다.",
-        alt: "VectorCraft에서 색색의 타일 여섯 개가 한 줄로 선택되어 있고, 넓은 간격 한 곳에 Gap 72 px, typical 24 px 라벨이 붙은 주황색 띠가 있습니다.",
+        alt: "VectorCraft에서 색색의 타일 여섯 개가 한 줄로 선택되어 있고, 넓은 간격 한 곳에 Gap 48 px, typical 24 px 라벨이 붙은 주황색 띠가 있습니다.",
       },
       "vectorcraft-flag-fractional-edges": {
         task: "PNG로 내보내기 전에 반 픽셀 가장자리 잡아내기",
         workflow:
-          "아무것도 선택하지 않은 상태에서 File → Export → Flag Fractional Edges를 선택하면 전체 그림을 검사합니다. 여기서는 상태 표시줄에 “7 objects have fractional edges at 1x”라고 표시됩니다. 그 위에 마우스를 올리면 목록이 나타납니다. “Button: right 0.25 px”처럼 라벨이 각 문제를 알려 줍니다. 아무것도 이동하지 않습니다. Esc를 누르면 표시가 지워집니다.",
-        alt: "VectorCraft의 도형에 주황색 점선 윤곽선과 가장자리의 소수점 값을 알려 주는 라벨이 있고, 상태 표시줄 위에 객체 일곱 개의 목록이 있습니다.",
+          "아무것도 선택하지 않은 상태에서 File → Export → Flag Fractional Edges를 선택하면 전체 그림을 검사합니다. 여기서는 상태 표시줄에 “3 objects have fractional edges at 1x”라고 표시됩니다. 그 위에 마우스를 올리면 목록이 나타납니다. “Cafe: left, right 0.5 px”처럼 라벨이 각 문제를 알려 줍니다. 아무것도 이동하지 않습니다. Esc를 누르면 표시가 지워집니다.",
+        alt: "VectorCraft에 색색의 아이콘 배지가 세 줄로 놓여 있고, 그중 세 개에 주황색 점선 윤곽선과 가장자리의 소수점 값을 알려 주는 라벨이 있습니다.",
       },
       "squoosh-presets": {
         task: "웹 페이지 배너에 쓸 사진 용량 줄이기",
