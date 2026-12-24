@@ -11,6 +11,7 @@ import {
   docsLocaleFromSegment,
   sitePathForLocale,
 } from "../components/docs-locale";
+import { searchTitles } from "../components/store-site/search-titles";
 import { StoreAlternatives } from "../components/store-site/store-alternatives";
 import {
   alternatives,
@@ -55,12 +56,14 @@ export const meta: MetaFunction<typeof loader> = ({
 }) => {
   if (!page) return [{ name: "robots", content: "noindex" }];
   const { title, searchDescription: description, path, locale, items } = page;
-  // The search title is the page's heading. Only the ending may differ.
+  const searchTitle = locale === "en-US" ? searchTitles[path] : undefined;
+  // Without its own search title, a page uses its heading and an ending.
   const ending =
     locale === "en-US" && params.slug === "photoshop"
       ? "PhotoCraft vs. Compositor"
       : "Agent-Native";
-  const documentTitle = title + " | " + ending;
+  const documentTitle = searchTitle ?? title + " | " + ending;
+  const sharedTitle = searchTitle ?? title;
   const url = (path: string) => SITE_URL + sitePathForLocale(path, locale);
   const crumbs: [string, string][] = [
     [page.appsLabel, "/apps"],
@@ -98,7 +101,7 @@ export const meta: MetaFunction<typeof loader> = ({
     { title: documentTitle },
     { name: "description", content: description },
     { name: "robots", content: "max-image-preview:large" },
-    { property: "og:title", content: title },
+    { property: "og:title", content: sharedTitle },
     { property: "og:type", content: params.slug ? "article" : "website" },
     { property: "og:locale", content: locale.replace("-", "_") },
     ...DOCS_LOCALES.filter((other) => other !== locale).map((other) => ({
@@ -106,7 +109,7 @@ export const meta: MetaFunction<typeof loader> = ({
       content: other.replace("-", "_"),
     })),
     ...storeSocialImageMeta(page.card, title),
-    { name: "twitter:title", content: title },
+    { name: "twitter:title", content: sharedTitle },
     { name: "twitter:description", content: description },
     {
       tagName: "link",
