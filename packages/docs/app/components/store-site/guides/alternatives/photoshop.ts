@@ -100,6 +100,7 @@ export const photoshopAlternatives: AlternativesGuide = {
   },
   apps: {
     photocraft: {
+      keepsWindow: true,
       intro:
         "PhotoCraft will feel familiar if you spend your day in Photoshop. Its tools, shortcuts and layer controls cover much of the same ground.",
       review: {

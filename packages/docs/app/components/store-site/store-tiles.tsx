@@ -33,14 +33,17 @@ export function StoreScreenshot({
 const copyWidths = [640, 960, 1400];
 
 // Smaller copies sit next to the original as name-640.webp and so on. Only the
-// Featured and Mods header pictures have them.
+// Featured and Mods header pictures and the app clips' stills have them.
 export function smallerCopies(src: string, width: number) {
   const copies = copyWidths
     .filter((size) => size < width)
-    .map((size) => src.replace(".webp", `-${size}.webp`) + ` ${size}w`);
+    .map((size) => src.replace(/\.(webp|png)/, `-${size}.webp`) + ` ${size}w`);
   if (width <= 1400) copies.push(`${src} ${width}w`);
   return copies.join(", ");
 }
+
+const heroSizes = "(min-width: 1280px) 684px, (min-width: 480px) 52vw, 80vw";
+const cardSizes = "(min-width: 1280px) 310px, (min-width: 640px) 26vw, 47vw";
 
 export function AppIcon({
   app,
@@ -144,6 +147,8 @@ export function FeatureCard({
               hero={eager}
               zoom={false}
               fill
+              srcSet={srcSet}
+              sizes={srcSet && heroSizes}
             />
           </div>
         ) : (
@@ -151,10 +156,7 @@ export function FeatureCard({
             hero={eager}
             fetchPriority={eager ? "high" : undefined}
             srcSet={srcSet}
-            sizes={
-              srcSet &&
-              "(min-width: 1280px) 684px, (min-width: 480px) 52vw, 80vw"
-            }
+            sizes={srcSet && heroSizes}
             src={image}
             width={dimensions?.width}
             height={dimensions?.height}
@@ -215,6 +217,8 @@ export function FeatureCard({
               tile
               hero={eager}
               zoom={false}
+              srcSet={srcSet}
+              sizes={srcSet && cardSizes}
             />
           </div>
         ) : (
@@ -222,10 +226,7 @@ export function FeatureCard({
             <StoreScreenshot
               hero={eager}
               srcSet={srcSet}
-              sizes={
-                srcSet &&
-                "(min-width: 1280px) 310px, (min-width: 640px) 26vw, 47vw"
-              }
+              sizes={srcSet && cardSizes}
               src={image}
               width={dimensions?.width}
               height={dimensions?.height}
@@ -280,9 +281,11 @@ export function PromoTile({
       video={clip}
       dimensions={shot}
       srcSet={
-        shot && homeCatalog.includes(app)
-          ? smallerCopies(shot.src, shot.width)
-          : undefined
+        clip
+          ? smallerCopies(clip.poster, clip.width)
+          : shot && homeCatalog.includes(app)
+            ? smallerCopies(shot.src, shot.width)
+            : undefined
       }
       eager={eager}
       carousel={carousel}

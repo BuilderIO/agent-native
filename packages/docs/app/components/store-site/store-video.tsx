@@ -52,6 +52,8 @@ export function StoreVideo({
   hero = false,
   zoom = hero,
   fill = false,
+  srcSet,
+  sizes,
 }: {
   clip: StoreClip;
   poster: string;
@@ -61,6 +63,9 @@ export function StoreVideo({
   zoom?: boolean;
   /** Fills a frame of another shape from its top edge, like the still it replaces. */
   fill?: boolean;
+  /** Smaller copies of the still. */
+  srcSet?: string | undefined;
+  sizes?: string | undefined;
 }) {
   const t = useT();
   const video = useRef<HTMLVideoElement>(null);
@@ -99,6 +104,8 @@ export function StoreVideo({
   // still depends on both and is back in the frame the video disappears.
   const image = (
     <img
+      srcSet={srcSet}
+      sizes={sizes}
       src={poster}
       alt={alt}
       loading={hero ? "eager" : "lazy"}
@@ -116,6 +123,8 @@ export function StoreVideo({
       {zoom ? (
         <a
           href={poster}
+          target="_blank"
+          rel="noreferrer"
           className="absolute inset-0 cursor-zoom-in rounded-[inherit]"
         >
           {image}

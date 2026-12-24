@@ -16,6 +16,7 @@ import {
   alternatives,
   alternativesForApp,
 } from "./store-alternatives-data";
+import { appClip } from "./store-app-clips";
 import { feedbackMarkdown } from "./store-community-data";
 import { appScreenshots, storeApps } from "./store-content";
 import { hasGuideTimings } from "./store-fieldwork";
@@ -944,3 +945,28 @@ it("says which edition of Pixelmator Pro has the grade", async () => {
   expect(html.split('id="option-original"')[0]).toContain(edition);
   expect(markdown).toContain(edition);
 });
+
+it.each([
+  ["photoshop", "photocraft"],
+  ["premiere-pro", "filmcraft"],
+  ["final-cut-pro", "filmcraft"],
+  ["capcut", "filmcraft"],
+  ["powerpoint", "deckcraft"],
+])(
+  "keeps the %s guide’s %s window, which its text describes",
+  async (slug, id) => {
+    const request = new Request(siteUrl + "/apps/alternatives/" + slug + "/");
+    const page = await loader({ params: { slug }, request });
+    if (!("title" in page)) throw new Error("Expected a comparison");
+    const html = renderToStaticMarkup(
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <MemoryRouter>
+          <StoreAlternatives page={page} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+    const poster = appClip({ id })?.poster;
+    assert.isDefined(poster);
+    expect(html).not.toContain(poster);
+  },
+);

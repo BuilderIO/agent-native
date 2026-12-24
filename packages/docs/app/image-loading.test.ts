@@ -4,9 +4,11 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
+import { appClip } from "./components/store-site/store-app-clips";
 import {
   appScreenshots,
   homeCatalog,
+  storeApps,
 } from "./components/store-site/store-content";
 import { smallerCopies } from "./components/store-site/store-tiles";
 
@@ -68,6 +70,10 @@ describe("docs image loading", () => {
         .slice(0, 1)
         .map((shot) => smallerCopies(shot.src, shot.width)),
     );
+    for (const app of storeApps) {
+      const clip = appClip(app);
+      if (clip) sets.push(smallerCopies(clip.poster, clip.width));
+    }
     for (const step of ["before", "after"])
       sets.push(
         smallerCopies(

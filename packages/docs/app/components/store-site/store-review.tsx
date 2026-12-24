@@ -137,7 +137,9 @@ export function StoreReview({
         : undefined;
     const loop = name === app.name ? appClip(app) : undefined;
     const clip =
-      loop && (!needsCredit(loop.src) || creditedBelow.has(app.id))
+      loop &&
+      !review.keepsWindow &&
+      (!needsCredit(loop.src) || creditedBelow.has(app.id))
         ? loop
         : undefined;
     const alt = clip?.alt ?? shot.alt;

@@ -13,6 +13,7 @@ export const pdfcraft: AppGuide = {
   choice: "A free PDF editor that feels like Acrobat",
   reason:
     "PdfCraft lets you combine PDFs and rearrange pages for free. Check the result carefully if you change text or remove private details.",
+  keepsWindow: true,
   window: {
     src: "/store-preview/guides/pdfcraft-review/document-pdfcraft.webp",
     width: 2000,

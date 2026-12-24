@@ -40,6 +40,7 @@ export const filmcraft: AppGuide = {
     "A free, open-source video editor for people who already know Premiere Pro",
   reason:
     "FilmCraft’s familiar layout makes it a good candidate for a new short video. Check your camera files and a finished export before you take on a deadline.",
+  keepsWindow: true,
   window: {
     src: `${shared}/main-filmcraft.webp`,
     width: 3200,
