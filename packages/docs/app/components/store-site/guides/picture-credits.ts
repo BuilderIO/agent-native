@@ -493,6 +493,18 @@ credits.set("/store-preview/mods/photocraft-separate-texture.mp4", {
   prefix: "",
   maker: "Generated picture.",
 });
+for (const clip of [
+  "excalidraw-tidy-diagram-coast",
+  "excalidraw-highlight-words",
+  "excalidraw-paste-table",
+]) {
+  credits.set(`/store-preview/mods/${clip}.mp4`, {
+    prefix: "Photo: Heceta Head Lighthouse, Yachats, Oregon. ",
+    maker: "Carol M. Highsmith Archive, Library of Congress",
+    href: "https://www.loc.gov/item/2011630340/",
+    suffix: ", Prints and Photographs Division. Cropped.",
+  });
+}
 credits.set("/store-preview/apps/figcraft-clip.mp4", {
   prefix: "Sample design: Ridgeline app, an example file from ",
   maker: "FigCraft",
