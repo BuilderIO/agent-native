@@ -1131,6 +1131,11 @@ export function supportsLargeCards(appId: string) {
   return !compactOnly.has(appId);
 }
 
+// Listed here before a Desktop release includes them, or while Get waits for a
+// fix. An app ID also holds its mods. Remove an ID to bring Get back.
+const unreleased = new Set(["figcraft-explode-layers", "notecraft"]);
+export const isReleased = (id: string) => !unreleased.has(id);
+
 // Never drawn for a large or featured card. Its own page keeps its pictures.
 const rowOnly = new Set(["jspaint"]);
 
@@ -1143,7 +1148,9 @@ export function canPromote(appId: string) {
   );
 }
 export function eligibleApp(app: App) {
-  return canPromote(app.id) && appScreenshots(app).length > 0;
+  return (
+    isReleased(app.id) && canPromote(app.id) && appScreenshots(app).length > 0
+  );
 }
 
 // Keep compact rows and related links in editorial order, independent of

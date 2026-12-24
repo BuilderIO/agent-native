@@ -4,6 +4,7 @@ import {
   type AppGroupId,
   apps,
   canPromote,
+  isReleased,
   groupForApp,
 } from "./store-content";
 
@@ -1016,9 +1017,8 @@ export const mods = [
 ] as const;
 export type Mod = (typeof mods)[number];
 
-// Listed here before a Desktop release includes them. Remove an ID once it ships.
-const unreleasedMods = new Set<string>(["figcraft-explode-layers"]);
-export const isReleasedMod = (mod: Mod) => !unreleasedMods.has(mod.id);
+export const isReleasedMod = (mod: Mod) =>
+  isReleased(mod.id) && isReleased(mod.app);
 export type ModAppId = Mod["app"];
 
 // Replaced pictures keep their paths. The start of the file hash refreshes caches.
@@ -1231,7 +1231,7 @@ export const illustratedMods = [
 ].flatMap((id) => mods.find((mod) => mod.id === id) ?? []);
 
 export const featuredMods = illustratedMods.filter(
-  (mod) => canPromote(mod.app) && modImage(mod),
+  (mod) => isReleased(mod.app) && canPromote(mod.app) && modImage(mod),
 );
 
 // Lead each shelf with a mod that makes sense without knowing the app's field.

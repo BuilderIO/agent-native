@@ -39,7 +39,7 @@ export const onenote: GuideData = {
           "https://github.com/AlienTechSoftware/notecraft",
           "https://github.com/toeverything/AFFiNE/blob/canary/packages/frontend/core/src/desktop/dialogs/setting/workspace-setting/storage/export.tsx",
         ],
-        note: "OneNote’s web export works only for notebooks in a personal OneDrive. In NoteCraft’s desktop app, each page has its own folder of files. AFFiNE saves single pages as ordinary files, and its desktop app can back up a whole workspace.",
+        note: "OneNote’s web export works only for notebooks in a personal OneDrive. In NoteCraft’s own desktop app, each page has its own folder of files. AFFiNE saves single pages as ordinary files, and its desktop app can back up a whole workspace.",
         tested: [1],
       },
       {
@@ -52,7 +52,7 @@ export const onenote: GuideData = {
           "https://affine.pro/download",
         ],
         tested: [1],
-        note: "NoteCraft’s desktop app keeps each page in a folder on your computer. The Agent-Native version loses your notes when you close the tab.",
+        note: "NoteCraft’s own desktop app keeps each page in a folder on your computer. The Agent-Native version loses your notes when you close the tab.",
       },
       {
         id: "no-account",
@@ -288,7 +288,7 @@ export const onenote: GuideData = {
     ],
     [
       "What is the best free OneNote alternative?",
-      "NoteCraft if you have old notebooks or love OneNote’s layout. AFFiNE for a fresh start.",
+      "NoteCraft’s own desktop app if you have old notebooks or love OneNote’s layout. AFFiNE for a fresh start.",
       "NoteCraft, feature by feature",
       "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/feature-parity.md",
     ],
@@ -300,13 +300,13 @@ export const onenote: GuideData = {
     ],
     [
       "Is NoteCraft safe for important notes?",
-      "Use NoteCraft’s desktop app for notes you want to keep. The Agent-Native version keeps edits only until you close the tab. Keep a backup too, because it’s early software and its makers say so. The desktop app stores your notes as ordinary files, so copying them is easy.",
+      "Use NoteCraft’s own desktop app for notes you want to keep. The Agent-Native version keeps edits only until you close the tab. Keep a backup too, because it’s early software and its makers say so. NoteCraft’s own desktop app stores your notes as ordinary files, so copying them is easy.",
       "NoteCraft on what’s missing",
       "https://github.com/AlienTechSoftware/notecraft#status-and-what-is-missing",
     ],
   ],
   takeaway:
-    "**Switch to NoteCraft’s desktop app** if you want your notes as files on your own computer, or need to open old OneNote notebooks. The Agent-Native version keeps edits only until you close the tab. Keep the originals until you trust the copy.\n\n**Switch to AFFiNE** if you’re starting fresh and like to sketch as well as write.\n\n**Who should stay with OneNote?** Stay if you write by hand or share notebooks with others. If your notebooks belong to your school or employer, check whether you can take a copy before you switch.",
+    "**Switch to NoteCraft’s own desktop app** if you want your notes as files on your own computer, or need to open old OneNote notebooks. The Agent-Native version keeps edits only until you close the tab. Keep the originals until you trust the copy.\n\n**Switch to AFFiNE** if you’re starting fresh and like to sketch as well as write.\n\n**Who should stay with OneNote?** Stay if you write by hand or share notebooks with others. If your notebooks belong to your school or employer, check whether you can take a copy before you switch.",
   method:
     "We removed OneNote’s Features grade because we couldn’t confirm 13 features, including audio recording and password protection.\n\nNoteCraft gets a C for Features because the edition we offer loses notes when you close the tab. That edition also lacks audio recording and section locks.\n\nWe couldn’t verify a full year of dated releases for OneNote, so we removed its Development grade.\n\nAFFiNE’s Development grade fell from C to D after we excluded previews, mobile updates and version numbers without release notes.\n\nWe used NoteCraft 0.0.42 on a Mac with notes of our own. We also ran its import tool on five real course notebooks that students had shared publicly, and opened one of the five in NoteCraft. Because those notebooks belong to other people, we don’t show them. For AFFiNE we used its published code and documentation. We haven’t signed in to OneNote, so what we say about it comes from Microsoft’s help pages and the people who use it. The OneNote picture is Microsoft’s own.\n\nEach report is one person describing their own use. We count Hacker News comments for OneNote and AFFiNE. We also count Linux app store reviews for AFFiNE. The score counts praise as one and mixed feelings as half, so 100 would mean praise from everyone. An app only gets a grade once we have 40 reports about it, and lists of bug reports never count, because people go there when something breaks.\n\nThe exhibition in our pictures is a sample plan. The prints are real works by Katsushika Hokusai, from The Met’s Open Access collection.",
 };

@@ -2,7 +2,7 @@ import { useT } from "@agent-native/core/client/i18n";
 
 import { Button } from "../website-redesign/ds/button";
 import { DesktopLinkDialog } from "./desktop-link";
-import { isLinuxOnly } from "./store-content";
+import { isLinuxOnly, isReleased } from "./store-content";
 import { storeDestination, type StoreTarget } from "./store-destination";
 import { StoreSetup } from "./store-setup";
 import {
@@ -128,6 +128,7 @@ export function MakeModAction({ appId }: { appId: string }) {
     ? storeDestination({ type: "app", id: appId })
     : undefined;
   const hash = target?.hash ?? "";
+  if (!isReleased(appId)) return null;
   return (
     <div className="flex justify-start">
       {mobile ? (

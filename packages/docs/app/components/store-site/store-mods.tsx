@@ -21,6 +21,7 @@ import {
   type AppGroupId,
   apps,
   isLinuxOnly,
+  isReleased,
   supportsLargeCards,
 } from "./store-content";
 import { listingCopy, listingText } from "./store-listing-copy";
@@ -719,11 +720,17 @@ export function ReviewMods({ appId }: { appId: string }) {
       </div>
       <p className="mt-4 mb-0 max-w-[72ch] leading-relaxed text-[var(--b-text-secondary)]">
         <span className="text-[var(--b-text-primary)]">{reviewMods.lead}</span>
-        {reviewMods.get}
-        <Link className={link} to="/docs/mods/#make-your-own-mod">
-          {reviewMods.make}
-        </Link>
-        {reviewMods.describe}
+        {isReleased(appId) ? (
+          <>
+            {reviewMods.get}
+            <Link className={link} to="/docs/mods/#make-your-own-mod">
+              {reviewMods.make}
+            </Link>
+            {reviewMods.describe}
+          </>
+        ) : (
+          " "
+        )}
         <Link className={link} to={path(modsHub.path)}>
           {reviewMods.what}
         </Link>

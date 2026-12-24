@@ -106,7 +106,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   onenote: {
-    lead: "Use OneNote for a shared notebook. NoteCraft for Mac kept our local text pages after we quit. If you’re sketching in the browser demo, save a copy before closing the tab.",
+    lead: "Use OneNote for a shared notebook. NoteCraft’s own Mac app kept our local text pages after we quit. If you’re sketching in the browser demo, save a copy before closing the tab.",
     options: {
       notecraft: {
         fit: "Sketch beside a paragraph during a call.",
