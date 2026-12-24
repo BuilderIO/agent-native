@@ -55,7 +55,8 @@ it("uses each Excel file result on the guide and the reviews", () => {
   const counted = guideScore(gridcraft);
   expect(counted.hold).toBeUndefined();
   expect(counted.complete).toBe(false);
-  expect(counted.score).toBeCloseTo(50, 5);
+  // oracle-change: GridCraft has a Development grade now, so its score so far rises from 50 to 60.
+  expect(counted.score).toBeCloseTo(60, 5);
   for (const row of sheets.filter((item) => item.id !== "gridcraft"))
     expect(guideScore(row)).toMatchObject(none);
   const scoreOf = (id: string) => {

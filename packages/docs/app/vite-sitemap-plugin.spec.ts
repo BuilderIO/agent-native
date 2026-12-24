@@ -197,8 +197,11 @@ describe("docs agent web generation", () => {
     expect(held?.join()).not.toMatch(
       /; (Performance|User feedback|Compatibility) · /,
     );
-    // oracle-change: A single full month no longer earns a Development grade.
+    // oracle-change: A single full month earns a Development grade with proof of updates. RustyFiles has no full month yet.
     expect(index).toContain("Development · New");
+    expect(index).toContain(
+      "Development · A · 100/100 (a release in 1 of 1 full month)",
+    );
     expect(index).toContain(
       "Development · A · 100/100 (a release in 12 of 12 months)",
     );
@@ -219,11 +222,11 @@ describe("docs agent web generation", () => {
       expect(review).toContain(filesNote);
       // oracle-change: No photo editor has a speed grade, so neither review shows a time.
       expect(review).not.toContain("Open a 340 MB PSD");
-      // oracle-change: Both editors have fewer than six full months, so Development drops out of Overall.
+      // oracle-change: Both editors have fewer than six full months, and both have a Development grade from them.
       expect(review).toContain(
         editor === "photocraft"
-          ? "- Overall · C · 72.2/100. "
-          : "- Overall · D · 38.9/100. ",
+          ? "- Overall · B · 77.8/100. "
+          : "- Overall · C · 51.1/100. ",
       );
     }
     const pilot = "/apps/alternatives/conductor/";

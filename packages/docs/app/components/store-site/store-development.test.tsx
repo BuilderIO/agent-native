@@ -30,7 +30,9 @@ it("grades fully checked months, and short records only with proof of updates", 
   const updates = ["2026-08-04", "2026-08-18"];
   expect(releaseScore({ ...short, updates })).toBe(100);
   expect(releaseScore({ ...short, released: 1, updates })).toBeCloseTo(33.3, 1);
-  expect(releaseScore({ ...short, released: 2, unknown: 1, updates })).toBeNull();
+  expect(
+    releaseScore({ ...short, released: 2, unknown: 1, updates }),
+  ).toBeNull();
   // One update, two updates 13 days apart, or the first release itself prove too little.
   expect(releaseScore({ ...short, updates: ["2026-08-04"] })).toBeNull();
   expect(
@@ -40,7 +42,9 @@ it("grades fully checked months, and short records only with proof of updates", 
     releaseScore({ ...short, updates: ["2026-08-02", "2026-08-18"] }),
   ).toBeNull();
   // No full month, no division by zero.
-  expect(releaseScore({ ...short, counted: 0, released: 0, updates })).toBeNull();
+  expect(
+    releaseScore({ ...short, counted: 0, released: 0, updates }),
+  ).toBeNull();
   expect(releaseScore({ counted: 6, released: 6 })).toBe(100);
   expect(releaseScore({ counted: 12, released: 0 })).toBe(0);
   expect(releaseScore({ counted: 0, released: 0 })).toBeNull();

@@ -302,10 +302,10 @@ it("gives an unfinished score its letter, and says what it’s missing", () => {
     features: 90,
     whyMissing: { Compatibility: "We can’t open its files." },
   });
-  // oracle-change: PhotoCraft has fewer than six full months, leaving Features alone.
+  // oracle-change: PhotoCraft has a Development grade now, so it counts beside Features.
   const reason =
     "Compatibility isn’t graded. We can’t open its files. This score is a weighted average of its other grades that count.";
-  expect(overallLine(unfinished)).toBe("- Overall · A · 90/100. " + reason);
+  expect(overallLine(unfinished)).toBe("- Overall · A · 92/100. " + reason);
   const product = {
     ...appGrades(app, "PhotoCraft", full, undefined, "reports"),
     ...unfinished,
@@ -320,23 +320,22 @@ it("gives an unfinished score its letter, and says what it’s missing", () => {
   ]) {
     const view = render(<GradeTable products={products} panels={panels} />);
     const cell = cells(view, "PhotoCraft").at(0);
-    expect(view.container.querySelector("table")?.textContent).not.toContain(
-      "so far",
-    );
+    // oracle-change: The Development details may say “so far” about a short record. The score itself never does.
+    expect(cell).not.toContain("so far");
     expect(view.container.querySelector("details")?.textContent).toContain(
-      "Overall (PhotoCraft): Only features count for now, so the score can still change.",
+      "Overall (PhotoCraft): Only features and development count for now, so the score can still change.",
     );
-    expect(cell).toMatch(/^PhotoCraft Overall A90/);
+    expect(cell).toMatch(/^PhotoCraft Overall A92/);
     expect(cell).toContain(reason);
     cleanup();
   }
   const panel = gradePanels({ product, products }).at(0)?.panel;
   const text = render(<>{panel}</>).container.textContent;
   expect(text).toContain("How PhotoCraft’s score adds up for now");
-  expect(text).toContain("Features100% of the scoreA90");
+  expect(text).toContain("Features80% of the scoreA90");
   // oracle-change: Use typographic apostrophes in grade labels and reasons.
   expect(text).toContain("CompatibilityCan’t test yet");
-  expect(text).toContain("DevelopmentNew");
+  expect(text).toContain("Development20% of the scoreA100");
 });
 
 it("excludes incomplete Office release histories on guides and their reviews", () => {
@@ -686,13 +685,13 @@ it("can leave categories out of the overall grade with one setting", () => {
   const silent = { ...measured, feedback: null, performance: null };
   // oracle-change: A missing grade makes the score “so far”, not empty.
   expect(fitScore(silent, on).complete).toBe(false);
-  // oracle-change: Development is excluded for PhotoCraft. Features and files keep their 40 : 20 ratio.
+  // oracle-change: PhotoCraft has a Development grade now, so all three count at 40 : 20 : 10.
   const [features = 0, files = 0] = measured.values.map((value) => value ?? 0);
-  const expected = (features * 4 + files * 2) / 6;
+  const expected = (features * 4 + files * 2 + 100) / 7;
   expect(fitScore(silent, off).score).toBeCloseTo(expected);
   expect(fitScore(measured, off).score).toBeCloseTo(expected);
   // The grades themselves still show, and every other category is still needed.
-  expect(fitScore(measured, off).values.slice(2)).toEqual([83, null, 51]);
+  expect(fitScore(measured, off).values.slice(2)).toEqual([83, 100, 51]);
   expect(fitScore({ ...silent, features: null }, off).score).toBeNull();
 
   const original = {
@@ -734,8 +733,8 @@ it("shows performance and user feedback beside the overall grade, not as a share
     assert.isDefined(panel);
     return render(<>{panel}</>).container.textContent;
   };
-  // oracle-change: PhotoCraft is too new for a Development grade.
-  expect(text("Overall")).toContain("DevelopmentNew");
+  // oracle-change: PhotoCraft has a Development grade now.
+  expect(text("Overall")).toContain("Development14% of the gradeA100");
   expect(text("Overall")).not.toMatch(/User feedback|Performance/);
   for (const name of ["Performance", "User feedback"])
     expect(text(name)).toContain(
