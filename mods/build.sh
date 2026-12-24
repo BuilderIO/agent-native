@@ -28,6 +28,12 @@ case "$1" in
     rev=c9339144c4ed1c5fc58292273b1c2c81c6116b58
     fonts=b076417b5880bd4154bd22f00695b1d28c6bea83
     ;;
+  lightcraft)
+    bindgen_version=0.2.129
+    bindgen_sha=82d12bb940e2d4e72e0d5605387fc1b8ca179044e012b620f0ce4e7440e8320e
+    rev=4ddea79fae78d10b3d2b86ac108a26fa9ed01581
+    fonts=b076417b5880bd4154bd22f00695b1d28c6bea83
+    ;;
   photocraft)
     trunk_version=0.21.14
     trunk_sha=f2b4680cd239693a646a2795e4633c625328d7b2a044fbe749fa3a2fe9e7036b
@@ -66,20 +72,39 @@ if [[ "$app" == gridcraft ]]; then
   echo 'a87109bbb1ad43ca3920a5d7ff3806863b7e8470a73f4ded97a1447ac93333f5  LICENSE-MIT' | sha256sum -c -
   cargo metadata --locked --no-deps --format-version 1 |
     jq -e '.packages[] | select(.name == "gridcraft-web") | .version == "0.20.0" and .license == "MIT OR Apache-2.0"'
+elif [[ "$app" == lightcraft ]]; then
+  # Verify the pinned v0.23.0 license before applying local patches under MIT.
+  echo '1470a5d44a88a9d385d9530763ea411ca199670d07f561a61d54256323972b92  LICENSE-MIT' | sha256sum -c -
+  cargo metadata --locked --no-deps --format-version 1 |
+    jq -e '.packages[] | select(.name == "lightcraft-web") | .version == "0.23.0" and .license == "MIT OR Apache-2.0"'
+  git apply "$mods/$app/"*.patch
 else
   git apply "$mods/$app/"*.patch
 fi
 if [[ -n "${bindgen_version:-}" ]]; then
-  # Catch transitive feature changes that would re-enable native threads on WASM.
-  # EffectCraft's browser export uses its own copy of the encoder package.
-  encoder='^craft-video '
-  if [[ "$app" == effectcraft ]]; then encoder='^craft-video .*rev=a4db799563c9ccd7217e1731ec34c58f6ba57248'; fi
-  cargo tree --locked --target wasm32-unknown-unknown -p "$app-web" --prefix none --format '{p} {f}' > "$work/features"
-  grep "$encoder" "$work/features" | grep 'h264-encode' > "$work/encoder"
-  if grep -w threads "$work/encoder"; then exit 1; fi
-  # The app's own web task emits its audio worklet and WASM loader.
+  if [[ "$app" != lightcraft ]]; then
+    # Catch transitive feature changes that would re-enable native threads on WASM.
+    # EffectCraft's browser export uses its own copy of the encoder package.
+    encoder='^craft-video '
+    if [[ "$app" == effectcraft ]]; then encoder='^craft-video .*rev=a4db799563c9ccd7217e1731ec34c58f6ba57248'; fi
+    cargo tree --locked --target wasm32-unknown-unknown -p "$app-web" --prefix none --format '{p} {f}' > "$work/features"
+    grep "$encoder" "$work/features" | grep 'h264-encode' > "$work/encoder"
+    if grep -w threads "$work/encoder"; then exit 1; fi
+  fi
+  # The app's own web task emits its worker and WASM loader.
   PATH="$work/$cli:$PATH" CARGO_TARGET_DIR="$work/target" cargo xtask web
-  dist="$work/target/web/dist"
+  if [[ "$app" == lightcraft ]]; then
+    dist="$work/target/web-site"
+    grep -Fq 'id="lightcraft_canvas"' "$dist/index.html"
+    for asset in lightcraft_web.js lightcraft_web_bg.wasm worker.js; do
+      test -s "$dist/$asset"
+    done
+    grep -Fq 'lightcraft_web.js' "$dist/index.html"
+    cp docs/brand/LICENSE-brand.txt "$dist/"
+    printf '%s\n' 0.23.0 > "$dist/VERSION"
+  else
+    dist="$work/target/web/dist"
+  fi
 else
   (cd "apps/$app-web" && "$work/trunk" build --release)
   dist=dist/web
@@ -110,11 +135,15 @@ if [[ "$app" == photocraft ]]; then
     sed 's/ | Jpan,Latn | / | Jpan,Hans,Latn | /' > "$out/fonts/manifest.txt"
   grep -Fq ' | Jpan,Hans,Latn | ' "$out/fonts/manifest.txt"
 fi
-cp NOTICE LICENSE-* ATTRIBUTION.md "$out/"
+if test -f ATTRIBUTION.md; then
+  cp NOTICE LICENSE-* ATTRIBUTION.md "$out/"
+else
+  cp NOTICE LICENSE-* assets/ATTRIBUTION.md "$out/"
+fi
 if test -d licenses; then cp -R licenses "$out/"; fi
 cp "$CRAFT_FONTS_DIR"/{ATTRIBUTION.md,LICENSE-*} "$out/font-notices/"
 (cd "$CRAFT_FONTS_DIR" && find fonts -name '*.txt' -exec cp --parents '{}' "$out/font-notices/" \;)
-if [[ "$app" == gridcraft ]]; then
+if [[ "$app" == gridcraft || "$app" == lightcraft ]]; then
   for notice in NOTICE LICENSE-MIT LICENSE-APACHE LICENSE-brand.txt ATTRIBUTION.md font-notices/ATTRIBUTION.md; do
     test -s "$out/$notice"
   done

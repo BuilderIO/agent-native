@@ -1,0 +1,2100 @@
+Lower full-size export peak memory, isolate batch export failures, and add a
+WebAssembly memory safety net for pinned LightCraft v0.23.0
+(4ddea79fae78d10b3d2b86ac108a26fa9ed01581).
+
+- Consume the decoded full-size source in place when possible (`render_owned` +
+  `RenderJob::discard_loaded`) and drop prepared pipeline planes right after
+  `finish` / `finish_deep`, avoiding three simultaneous 12 B/px copies.
+  Includes the `prepare_cpu` uncached `sampled` ownership fix from upstream
+  `storytold/lightcraft` `main`.
+- Run luminance, legacy colour, and joint colour noise reduction in aligned
+  horizontal strips (`crates/pipeline/src/local.rs`) so peak working memory
+  scales with image width rather than total pixels while staying bit-for-bit
+  identical.
+- Band `gaussian_taps` (`crates/raster/src/blur.rs`) and port upstream
+  `storytold/lightcraft` commit 7ed12e06 (banded in-place output sharpening,
+  `crates/engine/src/export/encoding.rs`), plus in-place `encode_rendered_owned`.
+- Free cached decoded sources before rendered exports on `wasm32`, pre-allocate
+  batch `Placer` bookkeeping to avoid mid-batch heap fragmentation, call
+  `memory::release()` between batch photos, and adapt upstream
+  `storytold/lightcraft` commit c0bd4cc1 (`all_failed` + per-photo failure
+  isolation on foreground batches) alongside `prepare_batch_tolerant`.
+- Teach `memory::total_ram()` WebAssembly's usable 3 GiB ceiling and use a
+  realistic per-photo memory estimate (`export_memory_bytes` +
+  `too_big_for_memory_limit`) so exports that still cannot fit fail with
+  LightCraft's clear "choose a smaller size" message instead of aborting.
+
+Adapted upstream portions from `storytold/lightcraft` are licensed under
+MIT OR Apache-2.0, matching LightCraft.
+
+diff --git a/crates/engine/src/export.rs b/crates/engine/src/export.rs
+index 8d0472c..4d43f55 100644
+--- a/crates/engine/src/export.rs
++++ b/crates/engine/src/export.rs
+@@ -24,10 +24,10 @@ mod watermark;
+ 
+ #[cfg(test)]
+ use batch::run_batch_with;
+-pub use batch::{export_parallelism, run_batch};
++pub use batch::{all_failed, export_parallelism, run_batch, run_batch_sequential};
+ pub use encoding::{
+-    encode_deep, encode_gain_map_jpeg, encode_image, encode_rendered, encode_with_metadata, export_metadata, named_space, output_sharpen,
+-    output_sharpen_deep, removes_location, srgb8_in,
++    encode_deep, encode_gain_map_jpeg, encode_image, encode_rendered, encode_rendered_owned, encode_with_metadata, export_metadata, named_space,
++    output_sharpen, output_sharpen_deep, removes_location, srgb8_in,
+ };
+ pub use options::{
+     Conflict, DestinationMode, ExportFormat, ExportPreset, HdrCurve, MAX_ENLARGED_PIXELS, MetadataPolicy, Resize, ResizeMode, RightsOverride,
+@@ -43,7 +43,8 @@ pub use place::{Disk, clean_album_name, clean_subfolder, expand_subfolder, write
+ pub use prepare::{
+     AfterExport, Destination, DngCompression, Exported, PreparedExport, SUBFOLDER_ALBUM_NAME_EMPTY_PART, SUBFOLDER_ALBUM_NAME_EMPTY_TO_FOLDER,
+     SUBFOLDER_ALBUM_NAME_EMPTY_TO_ORIGINALS, SUBFOLDER_ALBUM_WARNINGS, SUBFOLDER_NO_ALBUM_PART, SUBFOLDER_NO_ALBUM_TO_FOLDER,
+-    SUBFOLDER_NO_ALBUM_TO_ORIGINALS, export_batch, export_photo, output_size, prepare_batch, prepare_export, subfolder_album_warning,
++    SUBFOLDER_NO_ALBUM_TO_ORIGINALS, export_batch, export_memory_bytes, export_photo, output_size, prepare_batch, prepare_batch_tolerant,
++    prepare_export, subfolder_album_warning, too_big_for_memory_limit,
+ };
+ #[cfg(test)]
+ use prepare::{render_weight, too_big_for_memory};
+diff --git a/crates/engine/src/export/batch.rs b/crates/engine/src/export/batch.rs
+index 75138b9..3adcd35 100644
+--- a/crates/engine/src/export/batch.rs
++++ b/crates/engine/src/export/batch.rs
+@@ -29,7 +29,37 @@ pub fn run_batch(
+     progress: &mut dyn FnMut(usize, &str) -> bool,
+ ) -> Result<Vec<serde_json::Value>, String> {
+     let lanes = export_parallelism(items.len());
+-    run_batch_with(items, &mut Placer::new(o, to, write, disk, stop_on_error), progress, lanes)
++    let count = items.len();
++    run_batch_with(items, &mut Placer::with_capacity(o, to, write, disk, stop_on_error, count), progress, lanes)
++}
++
++/// [`run_batch`] with a single lane (the `wasm32` execution path), for deterministic batch
++/// memory-cleanup tests.
++#[doc(hidden)]
++pub fn run_batch_sequential(
++    items: Vec<PreparedExport>,
++    o: &ExportOptions,
++    to: &Destination,
++    write: &mut dyn FnMut(&str, &[u8]) -> Result<(), String>,
++    disk: Disk<'_>,
++    stop_on_error: bool,
++    progress: &mut dyn FnMut(usize, &str) -> bool,
++) -> Result<Vec<serde_json::Value>, String> {
++    let count = items.len();
++    run_batch_with(items, &mut Placer::with_capacity(o, to, write, disk, stop_on_error, count), progress, 1)
++}
++
++/// The error of a batch of several photos whose results `files` ([`run_batch`]) are all errors: it
++/// is no success, however many photos it reports (adapted from upstream LightCraft MIT commit
++/// c0bd4cc1). `None` when at least one photo was exported or skipped.
++pub fn all_failed(files: &[serde_json::Value]) -> Option<String> {
++    let [first, _, ..] = files else { return None };
++    if files.iter().any(|f| f.get("error").is_none()) {
++        return None;
++    }
++    let (file, error) = (first["file"].as_str().unwrap_or_default(), first["error"].as_str().unwrap_or_default());
++    let first = if error.contains(file) { error.to_string() } else { format!("{file}: {error}") };
++    Some(format!("every photo of the export failed ({}); the first: {first}", files.len()))
+ }
+ 
+ /// How many photos of a batch of `n` render side by side. Each render already spreads its rows
+@@ -59,6 +89,7 @@ pub(super) fn run_batch_with(
+             let (photo, name, guard, source_dir, subfolder) =
+                 (item.photo, item.file_name.clone(), item.guard.clone(), item.source_dir.clone(), item.subfolder.clone());
+             placer.place(photo, name, source_dir.as_deref(), Some(&subfolder), &guard, run_gated(item))?;
++            crate::memory::release();
+         }
+         return Ok(std::mem::take(&mut placer.out));
+     }
+@@ -86,6 +117,7 @@ pub(super) fn run_batch_with(
+                 }
+                 let e = queue.result(i);
+                 placer.place(photo, name, source_dir.as_deref(), Some(&subfolder), &guard, e)?;
++                crate::memory::release();
+             }
+             Ok::<_, String>(())
+         };
+diff --git a/crates/engine/src/export/encoding.rs b/crates/engine/src/export/encoding.rs
+index f2cdc57..ba477f1 100644
+--- a/crates/engine/src/export/encoding.rs
++++ b/crates/engine/src/export/encoding.rs
+@@ -8,47 +8,31 @@ use std::borrow::Cow;
+ 
+ /// Output sharpening of an 8-bit image: an unsharp mask on its luma ([`unsharp`]).
+ pub fn output_sharpen(img: &mut Rgba8, target: SharpenFor, amount: SharpenAmount) {
+-    if !sharpens(img.width, img.height, target) {
+-        return;
+-    }
+-    let src: Vec<[f32; 3]> = img.data.iter().map(|p| [p[0] as f32, p[1] as f32, p[2] as f32]).collect();
+-    if let Some(out) = unsharp(img.width, img.height, &src, target, amount) {
+-        for (p, v) in img.data.iter_mut().zip(out) {
+-            for c in 0..3 {
+-                p[c] = v[c].round().clamp(0.0, 255.0) as u8;
+-            }
++    let load = |p: &[u8; 4]| [p[0] as f32, p[1] as f32, p[2] as f32];
++    unsharp(&mut img.data, img.width, img.height, target, amount, load, |p, v| {
++        for c in 0..3 {
++            p[c] = v[c].round().clamp(0.0, 255.0) as u8;
+         }
+-    }
++    });
+ }
+ 
+ /// [`output_sharpen`] on a high-bit-depth image (float images are sharpened in linear light).
+ pub fn output_sharpen_deep(img: &mut DeepImage, target: SharpenFor, amount: SharpenAmount) {
+     let (w, h) = (img.width, img.height);
+-    if !sharpens(w, h, target) {
+-        return;
+-    }
+     match &mut img.samples {
+         DeepSamples::U16(v) => {
+-            let src: Vec<[f32; 3]> = v.as_chunks::<3>().0.iter().map(|c| [c[0] as f32, c[1] as f32, c[2] as f32]).collect();
+-            if let Some(out) = unsharp(w, h, &src, target, amount) {
+-                for (d, s) in v.iter_mut().zip(out.as_flattened()) {
+-                    *d = s.round().clamp(0.0, 65535.0) as u16;
+-                }
+-            }
++            let load = |p: &[u16; 3]| p.map(|x| x as f32);
++            unsharp(v.as_chunks_mut::<3>().0, w, h, target, amount, load, |p, v| *p = v.map(|s| s.round().clamp(0.0, 65535.0) as u16));
+         }
+         DeepSamples::F32(v) => {
+             // A NaN or infinite sample would poison its neighbours' blur and local range; treat it as black.
+-            let src: Vec<[f32; 3]> = v.as_chunks::<3>().0.iter().map(|c| [c[0], c[1], c[2]].map(|x| if x.is_finite() { x } else { 0.0 })).collect();
+-            if let Some(out) = unsharp(w, h, &src, target, amount) {
+-                for (d, s) in v.iter_mut().zip(out.as_flattened()) {
+-                    *d = s.max(0.0);
+-                }
+-            }
++            let load = |p: &[f32; 3]| p.map(|x| if x.is_finite() { x } else { 0.0 });
++            unsharp(v.as_chunks_mut::<3>().0, w, h, target, amount, load, |p, v| *p = v.map(|s| s.max(0.0)));
+         }
+     }
+ }
+ 
+-/// Whether output sharpening for `target` changes a `w × h` image ([`unsharp`] returns `None` otherwise).
++/// Whether output sharpening for `target` changes a `w × h` image ([`unsharp`] leaves it as it is otherwise).
+ fn sharpens(w: usize, h: usize, target: SharpenFor) -> bool {
+     target != SharpenFor::None && w >= 3 && h >= 3
+ }
+@@ -58,13 +42,30 @@ fn sharpens(w: usize, h: usize, target: SharpenFor) -> bool {
+ /// a plain unsharp mask draws along strong edges.
+ const SHARPEN_OVERSHOOT: f32 = 0.1;
+ 
+-/// The sharpened values of `src` (`w × h`), or `None` when nothing is to be done: an unsharp mask
+-/// at the output's own pixel scale (a Gaussian of radius `sigma` output pixels), on luma only (no
+-/// colour fringes), with its overshoot past the local range limited ([`SHARPEN_OVERSHOOT`]). Print
+-/// media blur more than a screen and get a wider, stronger mask. The values may be on any scale.
+-fn unsharp(w: usize, h: usize, src: &[[f32; 3]], target: SharpenFor, amount: SharpenAmount) -> Option<Vec<[f32; 3]>> {
++/// Rows [`unsharp`] sharpens at a time (adapted from upstream LightCraft MIT commit 7ed12e06).
++const SHARPEN_BAND: usize = 512;
++
++/// Sharpen `px` (`w × h`) in place, reading and writing pixels as RGB with `load` and `store`: an
++/// unsharp mask at the output's own pixel scale (a Gaussian of radius `sigma` output pixels), on luma
++/// only (no colour fringes), with its overshoot past the local range limited ([`SHARPEN_OVERSHOOT`]).
++/// Print media blur more than a screen and get a wider, stronger mask. The values may be on any scale.
++///
++/// Works down the image a band of [`SHARPEN_BAND`] rows at a time, so its memory does not grow with
++/// the height.
++fn unsharp<P: Send + Sync>(
++    px: &mut [P],
++    w: usize,
++    h: usize,
++    target: SharpenFor,
++    amount: SharpenAmount,
++    load: impl Fn(&P) -> [f32; 3] + Sync + Send,
++    store: impl Fn(&mut P, [f32; 3]) + Sync + Send,
++) {
++    if !sharpens(w, h, target) {
++        return;
++    }
+     let (sigma, base) = match target {
+-        SharpenFor::None => return None,
++        SharpenFor::None => return,
+         SharpenFor::Screen => (0.7f32, 0.65f32),
+         SharpenFor::Glossy => (0.8, 0.85),
+         SharpenFor::Matte => (1.0, 1.05),
+@@ -75,50 +76,63 @@ fn unsharp(w: usize, h: usize, src: &[[f32; 3]], target: SharpenFor, amount: Sha
+             SharpenAmount::Standard => 1.0,
+             SharpenAmount::High => 1.6,
+         };
+-    if w < 3 || h < 3 {
+-        return None;
+-    }
+-    let luma: Vec<f32> = src.iter().map(|p| 0.299 * p[0] + 0.587 * p[1] + 0.114 * p[2]).collect();
+-    let r = (3.0 * sigma).ceil() as isize;
+-    let taps: Vec<f32> = (-r..=r).map(|d| (-((d * d) as f32) / (2.0 * sigma * sigma)).exp()).collect();
++    let r = (3.0 * sigma).ceil() as usize;
++    let taps: Vec<f32> = (-(r as isize)..=r as isize).map(|d| (-((d * d) as f32) / (2.0 * sigma * sigma)).exp()).collect();
+     let norm: f32 = taps.iter().sum();
+     let taps: Vec<f32> = taps.iter().map(|t| t / norm).collect();
+-    let gauss = |acc: f32, d: isize, v: f32| acc + v * taps[(d + r) as usize];
+-    let blur = separable(&separable(&luma, w, h, r, true, 0.0, gauss), w, h, r, false, 0.0, gauss);
+-    let lo = |acc: f32, _: isize, v: f32| acc.min(v);
+-    let hi = |acc: f32, _: isize, v: f32| acc.max(v);
+-    let lo = separable(&separable(&luma, w, h, 1, true, f32::INFINITY, lo), w, h, 1, false, f32::INFINITY, lo);
+-    let hi = separable(&separable(&luma, w, h, 1, true, f32::NEG_INFINITY, hi), w, h, 1, false, f32::NEG_INFINITY, hi);
+-    Some(
+-        src.iter()
+-            .enumerate()
+-            .map(|(i, p)| {
+-                let (y, margin) = (luma[i], (hi[i] - lo[i]) * SHARPEN_OVERSHOOT);
++
++    // The band's rows and `r` more on either side, edges repeated: `lines` row `i` is image row `y0 + i - r`.
++    let len = (SHARPEN_BAND.min(h) + 2 * r) * w;
++    let mut lines = vec![Line::default(); len];
++    for y0 in (0..h).step_by(SHARPEN_BAND) {
++        let band = SHARPEN_BAND.min(h - y0);
++        // The rows shared with the band above come from `lines`: that band has overwritten some of them in `px`.
++        let kept = if y0 == 0 { 0 } else { 2 * r };
++        lines.copy_within(len - kept * w.., 0);
++        let src = &*px;
++        lightcraft_raster::par_rows(&mut lines[kept * w..(band + 2 * r) * w], w, |i, line| {
++            let y = (y0 + kept + i).saturating_sub(r).min(h - 1);
++            filter_line(&src[y * w..][..w], line, &taps, &load);
++        });
++        lightcraft_raster::par_rows(&mut px[y0 * w..][..band * w], w, |i, row| {
++            for (x, p) in row.iter_mut().enumerate() {
++                let at = |j: usize| &lines[(i + j) * w + x];
++                let blur = taps.iter().enumerate().fold(0.0, |acc, (j, t)| acc + at(j).blur * t);
++                let lo = (r - 1..=r + 1).fold(f32::INFINITY, |acc, j| acc.min(at(j).lo));
++                let hi = (r - 1..=r + 1).fold(f32::NEG_INFINITY, |acc, j| acc.max(at(j).hi));
++                let (y, margin) = (at(r).luma, (hi - lo) * SHARPEN_OVERSHOOT);
+                 // max/min rather than clamp: never panics, even on bounds a non-finite input left inverted or NaN.
+-                let sharp = (y + (y - blur[i]) * k).max(lo[i] - margin).min(hi[i] + margin);
+-                p.map(|v| v + sharp - y)
+-            })
+-            .collect(),
+-    )
++                let sharp = (y + (y - blur) * k).max(lo - margin).min(hi + margin);
++                let rgb = load(p).map(|v| v + sharp - y);
++                store(p, rgb);
++            }
++        });
++    }
+ }
+ 
+-/// One pass of a separable filter over a `w × h` plane: each value folds (`f(acc, offset, value)`,
+-/// from `init`) its neighbours up to `reach` away along a row (`horizontal`) or a column, edges repeated.
+-fn separable(inp: &[f32], w: usize, h: usize, reach: isize, horizontal: bool, init: f32, f: impl Fn(f32, isize, f32) -> f32 + Sync) -> Vec<f32> {
+-    let mut out = vec![0.0; inp.len()];
+-    lightcraft_raster::par_rows(&mut out, w, |y, row| {
+-        for (x, o) in row.iter_mut().enumerate() {
+-            *o = (-reach..=reach).fold(init, |acc, d| {
+-                let i = if horizontal {
+-                    y * w + (x as isize + d).clamp(0, w as isize - 1) as usize
+-                } else {
+-                    (y as isize + d).clamp(0, h as isize - 1) as usize * w + x
+-                };
+-                f(acc, d, inp[i])
+-            });
+-        }
+-    });
+-    out
++/// A pixel's luma, and the blur and range of the luma along its row.
++#[derive(Clone, Copy, Default)]
++struct Line {
++    luma: f32,
++    blur: f32,
++    lo: f32,
++    hi: f32,
++}
++
++/// The horizontal pass of [`unsharp`] over one row, edges repeated.
++fn filter_line<P>(src: &[P], line: &mut [Line], taps: &[f32], load: impl Fn(&P) -> [f32; 3]) {
++    for (l, p) in line.iter_mut().zip(src) {
++        let p = load(p);
++        l.luma = 0.299 * p[0] + 0.587 * p[1] + 0.114 * p[2];
++    }
++    let (r, last) = (taps.len() / 2, src.len() - 1);
++    for x in 0..src.len() {
++        let at = |j: usize| line[(x + j).saturating_sub(r).min(last)].luma;
++        let blur = taps.iter().enumerate().fold(0.0, |acc, (j, t)| acc + at(j) * t);
++        let lo = (r - 1..=r + 1).fold(f32::INFINITY, |acc, j| acc.min(at(j)));
++        let hi = (r - 1..=r + 1).fold(f32::NEG_INFINITY, |acc, j| acc.max(at(j)));
++        line[x] = Line { luma: line[x].luma, blur, lo, hi };
++    }
+ }
+ 
+ /// Encode a rendered display-referred image according to `o` (its pixels must already be in
+@@ -131,6 +145,10 @@ pub fn encode_image(img: &Rgba8, o: &ExportOptions) -> Result<Vec<u8>, String> {
+ /// Like [`encode_image`], embedding `meta` (already filtered by the policy) as EXIF + XMP.
+ pub fn encode_with_metadata(img: &Rgba8, o: &ExportOptions, meta: Option<&Metadata>) -> Result<Vec<u8>, String> {
+     let img = finish_8bit(img, o);
++    encode_8bit_ready(&img, o, meta)
++}
++
++fn encode_8bit_ready(img: &Rgba8, o: &ExportOptions, meta: Option<&Metadata>) -> Result<Vec<u8>, String> {
+     let space = o.effective_space();
+     let profile = icc::write_named(named_space(space));
+     let exif = meta.map(lightcraft_meta::write_exif);
+@@ -143,7 +161,7 @@ pub fn encode_with_metadata(img: &Rgba8, o: &ExportOptions, meta: Option<&Metada
+     .then(|| img.data.iter().flat_map(|p| p.iter().take(3).copied()).collect());
+     let e = match &rgb {
+         Some(data) => EncodeImage::new(img.width as u32, img.height as u32, 3, Samples::U8(data)),
+-        None => EncodeImage::rgba8(&img),
++        None => EncodeImage::rgba8(img),
+     };
+     let r = match o.format {
+         ExportFormat::Jpeg => {
+@@ -184,6 +202,23 @@ fn encode_jpeg_with_limit(o: &ExportOptions, jpeg: impl Fn(u8) -> lightcraft_cod
+     best.ok_or_else(|| format!("cannot fit within {kb} KB"))
+ }
+ 
++fn apply_8bit_in_place(img: &mut Rgba8, o: &ExportOptions) {
++    output_sharpen(img, o.sharpen, o.sharpen_amount);
++    let space = o.effective_space();
++    if let Some(wm) = &o.watermark {
++        let wm = Watermark { color: srgb8_in(space, wm.color), target: Some(space), ..wm.clone() };
++        draw_watermark(img, &wm);
++    }
++}
++
++fn apply_deep_in_place(img: &mut DeepImage, o: &ExportOptions) {
++    output_sharpen_deep(img, o.sharpen, o.sharpen_amount);
++    if let Some(wm) = &o.watermark {
++        let wm = Watermark { color: srgb8_in(img.space, wm.color), target: Some(img.space), ..wm.clone() };
++        draw_watermark_deep(img, &wm);
++    }
++}
++
+ /// Output sharpening and the watermark on an 8-bit render in `o.effective_space()`: the render itself when
+ /// there is neither (a copy is ~100 MB at 24 MP).
+ fn finish_8bit<'a>(img: &'a Rgba8, o: &ExportOptions) -> Cow<'a, Rgba8> {
+@@ -191,12 +226,7 @@ fn finish_8bit<'a>(img: &'a Rgba8, o: &ExportOptions) -> Cow<'a, Rgba8> {
+         return Cow::Borrowed(img);
+     }
+     let mut img = img.clone();
+-    output_sharpen(&mut img, o.sharpen, o.sharpen_amount);
+-    let space = o.effective_space();
+-    if let Some(wm) = &o.watermark {
+-        let wm = Watermark { color: srgb8_in(space, wm.color), target: Some(space), ..wm.clone() };
+-        draw_watermark(&mut img, &wm);
+-    }
++    apply_8bit_in_place(&mut img, o);
+     Cow::Owned(img)
+ }
+ 
+@@ -206,11 +236,7 @@ fn finish_deep<'a>(img: &'a DeepImage, o: &ExportOptions) -> Cow<'a, DeepImage>
+         return Cow::Borrowed(img);
+     }
+     let mut img = img.clone();
+-    output_sharpen_deep(&mut img, o.sharpen, o.sharpen_amount);
+-    if let Some(wm) = &o.watermark {
+-        let wm = Watermark { color: srgb8_in(img.space, wm.color), target: Some(img.space), ..wm.clone() };
+-        draw_watermark_deep(&mut img, &wm);
+-    }
++    apply_deep_in_place(&mut img, o);
+     Cow::Owned(img)
+ }
+ 
+@@ -218,9 +244,20 @@ fn finish_deep<'a>(img: &'a DeepImage, o: &ExportOptions) -> Cow<'a, DeepImage>
+ /// and the HDR rendition `hdr` (float linear, same space and size). The gain map is measured
+ /// against the base as written, so its 8-bit rounding is handed back by the map.
+ pub fn encode_gain_map_jpeg(sdr: &Rgba8, hdr: &DeepImage, o: &ExportOptions, meta: Option<&Metadata>) -> Result<Vec<u8>, String> {
+-    use lightcraft_codecs::gainmap;
+     let base = finish_8bit(sdr, o);
+     let hdr = finish_deep(hdr, o);
++    encode_gain_map_ready(&base, &hdr, o, meta)
++}
++
++/// Like [`encode_gain_map_jpeg`], sharpening and watermarking `sdr` and `hdr` in place.
++pub(super) fn encode_gain_map_jpeg_owned(mut sdr: Rgba8, mut hdr: DeepImage, o: &ExportOptions, meta: Option<&Metadata>) -> Result<Vec<u8>, String> {
++    apply_8bit_in_place(&mut sdr, o);
++    apply_deep_in_place(&mut hdr, o);
++    encode_gain_map_ready(&sdr, &hdr, o, meta)
++}
++
++fn encode_gain_map_ready(base: &Rgba8, hdr: &DeepImage, o: &ExportOptions, meta: Option<&Metadata>) -> Result<Vec<u8>, String> {
++    use lightcraft_codecs::gainmap;
+     let DeepSamples::F32(hv) = &hdr.samples else {
+         return Err("HDR export needs a float HDR render".into());
+     };
+@@ -238,7 +275,7 @@ pub fn encode_gain_map_jpeg(sdr: &Rgba8, hdr: &DeepImage, o: &ExportOptions, met
+     let xmp = meta.map(|m| lightcraft_meta::write_xmp(m, None));
+     let em = EncodeMeta { icc: Some(&profile), exif: exif.as_deref(), xmp: xmp.as_deref(), ppi: Some(o.ppi) };
+     let sub = if o.limit_kb.is_some() { ChromaSubsampling::S420 } else { ChromaSubsampling::S444 };
+-    encode_jpeg_with_limit(o, |q| gainmap::encode_jpeg(&EncodeImage::rgba8(&base), &map, &gm, q, sub, &em))
++    encode_jpeg_with_limit(o, |q| gainmap::encode_jpeg(&EncodeImage::rgba8(base), &map, &gm, q, sub, &em))
+ }
+ 
+ /// The codecs' name of an output space (for its ICC profile).
+@@ -275,10 +312,31 @@ pub fn encode_rendered(r: &lightcraft_pipeline::Rendered, o: &ExportOptions, met
+     }
+ }
+ 
++/// Like [`encode_rendered`], taking ownership of `r` so sharpening and watermarking work in place
++/// without cloning the full-resolution image buffer.
++pub fn encode_rendered_owned(mut r: lightcraft_pipeline::Rendered, o: &ExportOptions, meta: Option<&Metadata>) -> Result<Vec<u8>, String> {
++    match r.deep {
++        Some(mut d) if o.effective_depth() != OutputDepth::U8 => {
++            drop(r.image);
++            apply_deep_in_place(&mut d, o);
++            encode_deep_ready(&d, o, meta)
++        }
++        _ => {
++            r.deep = None;
++            apply_8bit_in_place(&mut r.image, o);
++            encode_8bit_ready(&r.image, o, meta)
++        }
++    }
++}
++
+ /// Encode a high-bit-depth image (see [`encode_rendered`]).
+ pub fn encode_deep(img: &DeepImage, o: &ExportOptions, meta: Option<&Metadata>) -> Result<Vec<u8>, String> {
+-    let meta_src = meta;
+     let img = finish_deep(img, o);
++    encode_deep_ready(&img, o, meta)
++}
++
++fn encode_deep_ready(img: &DeepImage, o: &ExportOptions, meta: Option<&Metadata>) -> Result<Vec<u8>, String> {
++    let meta_src = meta;
+     let profile = match img.samples {
+         DeepSamples::F32(_) => icc::write_matrix_trc(&img.space.rgb_space(), &lightcraft_codecs::Trc::Linear),
+         DeepSamples::U16(_) => icc::write_named(named_space(img.space)),
+diff --git a/crates/engine/src/export/place.rs b/crates/engine/src/export/place.rs
+index b82697b..2a3d094 100644
+--- a/crates/engine/src/export/place.rs
++++ b/crates/engine/src/export/place.rs
+@@ -219,6 +219,7 @@ pub(super) fn local_now() -> Option<chrono::NaiveDateTime> {
+ }
+ 
+ impl<'a> Placer<'a> {
++    #[cfg(test)]
+     pub(super) fn new(
+         o: &'a ExportOptions,
+         to: &'a Destination,
+@@ -226,8 +227,30 @@ impl<'a> Placer<'a> {
+         disk: Disk<'a>,
+         stop_on_error: bool,
+     ) -> Placer<'a> {
+-        let (taken, taken_folded) = Default::default();
+-        Placer { o, to, single: false, taken, taken_folded, out: Vec::new(), write, disk, stop_on_error }
++        Self::with_capacity(o, to, write, disk, stop_on_error, 0)
++    }
++
++    /// Like [`Self::new`], reserving the per-photo bookkeeping collections before the first photo
++    /// runs so they do not grow in the middle of a large batch and fragment WebAssembly memory.
++    pub(super) fn with_capacity(
++        o: &'a ExportOptions,
++        to: &'a Destination,
++        write: &'a mut dyn FnMut(&str, &[u8]) -> Result<(), String>,
++        disk: Disk<'a>,
++        stop_on_error: bool,
++        count: usize,
++    ) -> Placer<'a> {
++        Placer {
++            o,
++            to,
++            single: false,
++            taken: std::collections::HashSet::with_capacity(count),
++            taken_folded: std::collections::HashMap::with_capacity(count),
++            out: Vec::with_capacity(count),
++            write,
++            disk,
++            stop_on_error,
++        }
+     }
+ 
+     /// The folder photo `name` (its original in `source_dir`) is written to: the batch's folder or
+diff --git a/crates/engine/src/export/prepare.rs b/crates/engine/src/export/prepare.rs
+index 1fc8fb7..2a66667 100644
+--- a/crates/engine/src/export/prepare.rs
++++ b/crates/engine/src/export/prepare.rs
+@@ -1,5 +1,5 @@
+ use super::batch::run_batch;
+-use super::encoding::{encode_gain_map_jpeg, encode_rendered, export_metadata, removes_location};
++use super::encoding::{encode_gain_map_jpeg_owned, encode_rendered_owned, export_metadata, removes_location};
+ use super::options::{DestinationMode, ExportFormat};
+ use super::params::apple_photos_unsupported;
+ use super::{ExportOptions, Metadata, OutputDepth};
+@@ -80,6 +80,9 @@ enum Work {
+         label: String,
+         size: (usize, usize),
+     },
++    /// Preparation failed for this photo in a multi-photo batch: reported as this photo's error
++    /// when the batch runs so the remaining photos still export.
++    Failed(String),
+ }
+ 
+ /// What the Export Subfolder template's `{album}` expands to: the name of the album the library
+@@ -180,6 +183,38 @@ pub fn prepare_batch(session: &mut crate::Session, ids: &[lightcraft_catalog::Ph
+     ids.iter().enumerate().map(|(i, id)| prepare_guarded(session, *id, o, i + 1, guard.clone(), now, album_name.as_deref())).collect()
+ }
+ 
++/// Like [`prepare_batch`], but in a batch of several photos a per-photo preparation failure (for
++/// example, one oversized photo that does not fit memory) becomes that photo's error item instead
++/// of aborting the rest of the batch. A single-photo export still returns the error directly.
++pub fn prepare_batch_tolerant(
++    session: &mut crate::Session,
++    ids: &[lightcraft_catalog::PhotoId],
++    o: &ExportOptions,
++) -> Result<Vec<PreparedExport>, String> {
++    if ids.len() <= 1 {
++        return prepare_batch(session, ids, o);
++    }
++    let guard = std::sync::Arc::new(session.original_guard());
++    let now = super::place::local_now();
++    let album_name = export_album_name(session);
++    let subfolder = super::place::expand_subfolder(&o.subfolder, album_name.as_deref(), now);
++    Ok(ids
++        .iter()
++        .enumerate()
++        .map(|(i, &id)| match prepare_guarded(session, id, o, i + 1, guard.clone(), now, album_name.as_deref()) {
++            Ok(item) => item,
++            Err(err) => {
++                let (file_name, source_dir) = session
++                    .catalog
++                    .photo(id)
++                    .map(|p| (o.file_name_for(p, i + 1), original_folder(&p.source)))
++                    .unwrap_or_else(|| (format!("photo {}", id.0), None));
++                PreparedExport { photo: id, file_name, source_dir, subfolder: subfolder.clone(), work: Work::Failed(err), guard: guard.clone(), weight: 0 }
++            }
++        })
++        .collect())
++}
++
+ fn prepare_guarded(
+     session: &mut crate::Session,
+     id: lightcraft_catalog::PhotoId,
+@@ -189,8 +224,8 @@ fn prepare_guarded(
+     now: Option<chrono::NaiveDateTime>,
+     album: Option<&str>,
+ ) -> Result<PreparedExport, String> {
+-    let p = session.catalog.photo(id).ok_or("no such photo")?;
+-    let file_name = o.file_name_for(p, seq);
++    let p = session.catalog.photo(id).ok_or("no such photo")?.clone();
++    let file_name = o.file_name_for(&p, seq);
+     let source_dir = original_folder(&p.source);
+     let subfolder = super::place::expand_subfolder(&o.subfolder, album, now);
+     // HDR output only for photos edited in HDR; the rest of the batch exports as usual
+@@ -210,23 +245,25 @@ fn prepare_guarded(
+     } else {
+         o
+     };
+-    let (full_px, long) = ((p.width as usize).saturating_mul(p.height as usize), p.width.max(p.height) as usize);
++    let full_px = (p.width as usize).saturating_mul(p.height as usize);
+     let (work, weight) = if o.format.is_rendered() {
+-        let (w, h) = output_size(p, o);
++        let (w, h) = output_size(&p, o);
+         let (nw, nh) = lightcraft_pipeline::native_output_size(p.width.max(1) as usize, p.height.max(1) as usize, &p.develop);
+         let native_px = (nw.round().max(1.0) * nh.round().max(1.0)) as usize;
+         let label = p.file_name.clone();
+-        let meta = export_metadata(p, &session.catalog, o);
++        let meta = export_metadata(&p, &session.catalog, o);
+         let gain_map = o.hdr_output() && o.format == ExportFormat::Jpeg;
+-        let mut job = session.export_job(id, w, h, o.effective_space(), o.effective_depth())?;
++        let mut job = session.export_job(id, w, h, o.effective_space(), o.effective_depth())?.discard_loaded();
+         job.request.exact_size = true;
+         job.key ^= 0x86e2_fadc_0917_b435;
+-        let weight = render_weight(full_px, long, job.level, w.saturating_mul(h));
+-        if let Some(why) = too_big_for_memory((w, h), native_px, weight, crate::memory::total_ram()) {
++        let weight_bytes = export_memory_bytes(&p, job.level, (w, h), o, gain_map);
++        let weight = usize::try_from(weight_bytes).unwrap_or(usize::MAX);
++        let ram = crate::memory::total_ram().map(|r| r as u64);
++        if let Some(why) = too_big_for_memory_limit((w, h), native_px, weight_bytes, ram, cfg!(target_arch = "wasm32")) {
+             return Err(format!("{label}: {why}"));
+         }
+         let hdr_job = if gain_map {
+-            let mut hdr = session.export_job(id, w, h, o.effective_space(), OutputDepth::F32Hdr)?;
++            let mut hdr = session.export_job(id, w, h, o.effective_space(), OutputDepth::F32Hdr)?.discard_loaded();
+             hdr.request.exact_size = true;
+             hdr.key ^= 0x86e2_fadc_0917_b435;
+             Some(hdr)
+@@ -244,14 +281,14 @@ fn prepare_guarded(
+         let work = Work::File {
+             path: path.clone(),
+             read: session.media.file_bytes.clone(),
+-            packet: crate::sidecar::sidecar_packet_with(p, &session.catalog, removes_location(p, &session.catalog, o), o.rights.as_deref()),
++            packet: crate::sidecar::sidecar_packet_with(&p, &session.catalog, removes_location(&p, &session.catalog, o), o.rights.as_deref()),
+             dng,
+             quality: o.quality,
+             lossy_edge: o.resize.is_some().then(|| {
+-                let (w, h) = output_size(p, o);
++                let (w, h) = output_size(&p, o);
+                 u32::try_from(w.max(h)).unwrap_or(u32::MAX)
+             }),
+-            remove_location: removes_location(p, &session.catalog, o),
++            remove_location: removes_location(&p, &session.catalog, o),
+             label: p.file_name.clone(),
+             size: (p.width as usize, p.height as usize),
+         };
+@@ -275,13 +312,23 @@ fn original_folder(source: &lightcraft_catalog::Source) -> Option<String> {
+ /// can't be made on a computer with `ram` bytes, given its working memory `weight`: an export
+ /// enlarged past the photo's size that needs more memory than the computer has would fail to
+ /// allocate, which ends the process rather than the export. Full-size and smaller exports, and
+-/// computers whose memory isn't known, are never refused.
++/// computers whose memory isn't known, are never refused unless `hard_limit` is set (WebAssembly,
++/// where exceeding the 4 GiB address space aborts the page without a Rust panic).
++#[cfg(test)]
+ pub(super) fn too_big_for_memory(out: (usize, usize), native_px: usize, weight: usize, ram: Option<usize>) -> Option<String> {
++    too_big_for_memory_limit(out, native_px, weight as u64, ram.map(|r| r as u64), false)
++}
++
++/// [`too_big_for_memory`] in `u64` bytes with an explicit `hard_limit` flag (true on `wasm32`,
++/// where even a full-size export must fit within the usable address space).
++#[doc(hidden)]
++pub fn too_big_for_memory_limit(out: (usize, usize), native_px: usize, weight: u64, ram: Option<u64>, hard_limit: bool) -> Option<String> {
+     let ram = ram?;
+-    if out.0.saturating_mul(out.1) <= native_px || weight <= ram {
++    let enlarged = (out.0 as u64).saturating_mul(out.1 as u64) > native_px as u64;
++    if (!hard_limit && !enlarged) || weight <= ram {
+         return None;
+     }
+-    let gb = |b: usize| b as f64 / (1u64 << 30) as f64;
++    let gb = |b: u64| b as f64 / (1u64 << 30) as f64;
+     Some(format!(
+         "exporting at {} × {} needs about {:.0} GB of memory, more than this computer has ({:.0} GB); choose a smaller size",
+         out.0,
+@@ -295,6 +342,7 @@ pub(super) fn too_big_for_memory(out: (usize, usize), native_px: usize, weight:
+ /// `level` into `out_px` output pixels: the decoded source (linear RGB f32, 12 B/px) plus the
+ /// pipeline's planes and the encoded output (~36 B per output pixel). Measured: a 24 MP export
+ /// peaks at ~1.2 GB, one at 2048 px from the 2560 px preview at ~150 MB.
++#[cfg(test)]
+ pub(super) fn render_weight(full_px: usize, long: usize, level: crate::media::SourceLevel, out_px: usize) -> usize {
+     let edge = level.max_edge().min(long.max(1));
+     let scale = edge as f64 / long.max(1) as f64;
+@@ -302,24 +350,125 @@ pub(super) fn render_weight(full_px: usize, long: usize, level: crate::media::So
+     src_px.saturating_mul(12).saturating_add(out_px.saturating_mul(36))
+ }
+ 
++/// Realistic peak working memory (bytes, in `u64` so 32-bit targets never saturate early) of
++/// rendering and encoding `p` at `out` (`w`, `h`) from `level` under `o`.
++#[doc(hidden)]
++pub fn export_memory_bytes(
++    p: &lightcraft_catalog::Photo,
++    level: crate::media::SourceLevel,
++    out: (usize, usize),
++    o: &ExportOptions,
++    gain_map: bool,
++) -> u64 {
++    let full_px = u64::from(p.width).saturating_mul(u64::from(p.height));
++    let long = u64::from(p.width.max(p.height)).max(1);
++    let edge = (level.max_edge() as u64).min(long);
++    let scale = edge as f64 / long as f64;
++    let src_px = (full_px as f64 * scale * scale).round() as u64;
++    let out_px = (out.0 as u64).saturating_mul(out.1 as u64);
++
++    let effective = p.develop.effective();
++    let frame = lightcraft_pipeline::geometry::Frame::new(p.width.max(1) as usize, p.height.max(1) as usize, &effective, true);
++    let identity_copy = frame.orient == lightcraft_geom::Orientation::Normal
++        && frame.warp.is_none()
++        && frame.crop.is_identity()
++        && !frame.flip_h
++        && !frame.flip_v
++        && src_px == out_px;
++    let raw_decode = if p.kind == lightcraft_catalog::MediaKind::Raw { full_px.saturating_mul(16) } else { 0 };
++    let stage_sample = if identity_copy {
++        src_px.saturating_mul(12).max(raw_decode)
++    } else {
++        src_px.saturating_mul(12).saturating_add(out_px.saturating_mul(12)).max(raw_decode)
++    };
++
++    // Stripped noise reduction keeps `img` (12 B/px) plus a strip whose height is bounded by the
++    // diffusion halo + strip rows, independent of total image height.
++    let detail_scale = (frame.output_long(out.0, out.1) as f64 / long as f64) as f32;
++    let (nr_lum, nr_col) = lightcraft_pipeline::local::nr_params(&effective, detail_scale);
++    let stage_denoise = if nr_lum.is_some() || nr_col.is_some() {
++        let strip_bytes = (out.0 as u64).saturating_mul(540).saturating_mul(68).min(out_px.saturating_mul(68));
++        out_px.saturating_mul(12).saturating_add(strip_bytes)
++    } else {
++        out_px.saturating_mul(12)
++    };
++
++    let px_per_long = frame.px_per_long(out.0);
++    let sigmas = lightcraft_pipeline::local::plane_sigmas(&effective, px_per_long, long as f64, lightcraft_pipeline::Quality::Full, false);
++    let mut planes_bpp = 16u64; // img (12) + log_l (4)
++    if sigmas.sharpen.is_some() {
++        planes_bpp += 4;
++    }
++    if sigmas.base.is_some() {
++        planes_bpp += 4;
++    }
++    if sigmas.clarity.is_some() {
++        planes_bpp += 4;
++    }
++    if sigmas.texture.is_some() {
++        planes_bpp += 4;
++    }
++    if sigmas.dark.is_some() {
++        planes_bpp += 4;
++    }
++    if sigmas.chroma.is_some() {
++        planes_bpp += 12;
++    }
++    let active_masks = effective.masks.iter().filter(|m| m.visible && !m.components.is_empty()).count().min(8) as u64;
++    planes_bpp += active_masks.saturating_mul(4);
++    let blur_scratch_bpp = if sigmas.chroma.is_some() {
++        12u64
++    } else if sigmas.dark.is_some() || sigmas.texture.is_some() || sigmas.base.is_some() {
++        4u64
++    } else {
++        0u64
++    };
++    let out_bpp = match o.effective_depth() {
++        OutputDepth::U8 => 4u64,
++        OutputDepth::U16 => 6u64,
++        _ => 12u64,
++    };
++    let stage_prepare = if gain_map {
++        // Gain map JPEG keeps the 8-bit SDR base (4 B/px) alive while rendering the float HDR pass.
++        out_px.saturating_mul(planes_bpp.saturating_add(12u64.max(blur_scratch_bpp)).saturating_add(4))
++    } else {
++        out_px.saturating_mul(planes_bpp.saturating_add(out_bpp.max(blur_scratch_bpp)))
++    };
++
++    let stage_encode = if gain_map {
++        // SDR base (4) + HDR float (12) + linear SDR (12) + gain map (4)
++        out_px.saturating_mul(32)
++    } else {
++        let codec_scratch = match o.format {
++            ExportFormat::Tiff | ExportFormat::Png | ExportFormat::Psd => out_bpp.saturating_mul(2),
++            _ => 8,
++        };
++        out_px.saturating_mul(out_bpp.saturating_add(codec_scratch))
++    };
++
++    stage_sample.max(stage_denoise).max(stage_prepare).max(stage_encode)
++}
++
+ impl PreparedExport {
+     pub fn run(self) -> Result<Exported, String> {
+         let file_name = self.file_name;
+         match self.work {
++            Work::Failed(err) => Err(err),
+             Work::Render(w) => {
+                 let RenderWork { job, hdr_job, meta, opts } = *w;
+                 let result = job.run();
+                 let r = result.rendered?;
+                 let gpu_fallback = result.gpu_fallback;
++                let (width, height) = (r.image.width, r.image.height);
+                 let bytes = match hdr_job {
+                     Some(hj) => {
+                         let hr = hj.run().rendered?;
+                         let hdr = hr.deep.ok_or("the HDR render has no float samples")?;
+-                        encode_gain_map_jpeg(&r.image, &hdr, &opts, meta.as_ref())?
++                        encode_gain_map_jpeg_owned(r.image, hdr, &opts, meta.as_ref())?
+                     }
+-                    None => encode_rendered(&r, &opts, meta.as_ref())?,
++                    None => encode_rendered_owned(r, &opts, meta.as_ref())?,
+                 };
+-                Ok(Exported { file_name, bytes, width: r.image.width, height: r.image.height, sidecars: Vec::new(), gpu_fallback })
++                Ok(Exported { file_name, bytes, width, height, sidecars: Vec::new(), gpu_fallback })
+             }
+             Work::File { path, read, packet, dng, quality, lossy_edge, label, size, remove_location } => {
+                 let bytes = match &read {
+diff --git a/crates/engine/src/import/job.rs b/crates/engine/src/import/job.rs
+index 332edd8..1133d6f 100644
+--- a/crates/engine/src/import/job.rs
++++ b/crates/engine/src/import/job.rs
+@@ -739,6 +739,7 @@ impl Session {
+             ai_defringe: None,
+             curve_input: None,
+             cache_only: None,
++            discard_loaded: false,
+         };
+         let embedded = match (&self.media.preview_loader, c.kind) {
+             (Some(l), MediaKind::Raw) => Some((c.path.clone(), l.clone(), edge)),
+diff --git a/crates/engine/src/media/render.rs b/crates/engine/src/media/render.rs
+index bc1a575..ea16df1 100644
+--- a/crates/engine/src/media/render.rs
++++ b/crates/engine/src/media/render.rs
+@@ -55,6 +55,10 @@ pub struct RenderJob {
+     /// makes the cloud client download it ([`crate::Session::thumb_job`]). It is asked on the worker, and only
+     /// when no picture is kept, so the grid's thread never looks at a file.
+     pub cache_only: Option<CacheOnly>,
++    /// Consume the decoded source in place when possible and omit `RenderResult::loaded`: an export
++    /// does not cache the decoded full-size original, so keeping it alive alongside the render and
++    /// encoder wastes 12 bytes per pixel.
++    pub discard_loaded: bool,
+ }
+ 
+ /// Whether the file at a path is online only ([`crate::cloud_files::path_is_placeholder`]).
+@@ -251,6 +255,13 @@ impl RenderJob {
+         self
+     }
+ 
++    /// Consume the decoded source in place when possible and do not return it in
++    /// [`RenderResult::loaded`] (used by exports).
++    pub fn discard_loaded(mut self) -> Self {
++        self.discard_loaded = true;
++        self
++    }
++
+     /// Render for a monitor profile: into the display's primaries (its gamut, not sRGB's), ready
+     /// to show ([`RenderResult::display`]). The histogram and the cached view preview stay sRGB.
+     /// Gets its own result key. Thumbnail jobs (rendered-thumbnail cache) are left as they are:
+@@ -432,6 +443,17 @@ impl RenderJob {
+         };
+         match source {
+             Ok(source) => {
++                if self.discard_loaded
++                    && self.stages.is_none()
++                    && self.cache.is_none()
++                    && self.view_cache.is_none()
++                    && self.display.is_none()
++                    && self.curve_input.is_none()
++                    && !self.on_screen
++                    && self.request.overlay == lightcraft_pipeline::Overlay::None
++                {
++                    return self.run_discard_loaded(source);
++                }
+                 // the plain picture, or (Denoise amount above 0 and a denoised picture cached) the mix the amount asks for
+                 let src = &source.image_for(self.settings.denoise_amount());
+                 // …with AI Defringe's correction
+@@ -591,6 +613,49 @@ impl RenderJob {
+             Err(e) => self.failed(e),
+         }
+     }
++
++    /// Render an export job without keeping the decoded source alive through the pipeline or
++    /// returning it in [`RenderResult::loaded`].
++    fn run_discard_loaded(self, source: DecodedSource) -> RenderResult {
++        let base_src = source.image_for(self.settings.denoise_amount());
++        let src_arc = match &self.ai_defringe {
++            Some(a) => match a.apply(&base_src) {
++                Ok(img) => img,
++                Err(e) => return self.failed(e),
++            },
++            None => base_src,
++        };
++        let info = source.info_or(self.info.clone());
++        // Drop the `DecodedSource` before rendering so `Arc::try_unwrap` can take ownership of the
++        // decoded pixels when nothing else holds them.
++        drop(source);
++        if let Err(e) = lightcraft_pipeline::check_brush_budget(&src_arc, &info, &self.settings, &self.request) {
++            return self.failed(e);
++        }
++        let (mut rendered, gpu_fallback) = develop_owned(src_arc, &info, &self.settings, &self.request);
++        if let Some((fw, fh)) = self.display_fit
++            && self.request.quality == Quality::Full
++        {
++            let (w, h) = (rendered.image.width, rendered.image.height);
++            if w > fw.max(1) || h > fh.max(1) {
++                rendered.image = fit_for_display(&rendered.image, fw, fh);
++            }
++        }
++        RenderResult {
++            request_id: self.request_id,
++            source_key: self.source_key,
++            photo: self.photo,
++            level: self.level,
++            key: self.key,
++            rendered: Ok(rendered),
++            gpu_fallback,
++            loaded: None,
++            quick: None,
++            display: None,
++            frame: None,
++            slide_photo: None,
++        }
++    }
+ }
+ 
+ /// `img` fitted into `max_w × max_h` (its aspect kept), when it is big enough to need no
+@@ -699,6 +764,30 @@ fn develop_image(
+     (rendered, fallback)
+ }
+ 
++/// Like [`develop_reporting`] without a stage cache, taking ownership of `src` so the CPU pipeline
++/// can reuse or drop the source pixels in place.
++fn develop_owned(src: Arc<Rgb32f>, info: &SourceInfo, s: &DevelopSettings, req: &RenderRequest) -> (Rendered, Option<String>) {
++    let fallback = match lightcraft_gpu::try_render(&src, info, s, req, None) {
++        Ok(mut r) => {
++            if let Some(h) = lightcraft_pipeline::hdr_histogram(&src, info, s, req) {
++                r.histogram = h;
++            }
++            return (r, None);
++        }
++        Err(lightcraft_gpu::Fallback::Failed(why)) => Some(why),
++        Err(lightcraft_gpu::Fallback::NotTried) => None,
++    };
++    let hdr_hist = lightcraft_pipeline::hdr_histogram(&src, info, s, req);
++    let mut rendered = match Arc::try_unwrap(src) {
++        Ok(owned) => lightcraft_pipeline::render_owned(owned, info, s, req),
++        Err(shared) => lightcraft_pipeline::render(&shared, info, s, req),
++    };
++    if let Some(h) = hdr_hist {
++        rendered.histogram = h;
++    }
++    (rendered, fallback)
++}
++
+ /// What [`develop_on_screen`] made.
+ enum OnScreen {
+     /// A texture on the window's device, and the histogram (never in the browser build).
+diff --git a/crates/engine/src/media/session.rs b/crates/engine/src/media/session.rs
+index c5b598c..33278a2 100644
+--- a/crates/engine/src/media/session.rs
++++ b/crates/engine/src/media/session.rs
+@@ -147,6 +147,7 @@ impl crate::Session {
+             ai_defringe,
+             curve_input: None,
+             cache_only,
++            discard_loaded: false,
+         })
+     }
+ 
+@@ -263,6 +264,7 @@ impl crate::Session {
+             ai_defringe,
+             curve_input: None,
+             cache_only: None,
++            discard_loaded: false,
+         })
+     }
+ 
+@@ -328,6 +330,7 @@ impl crate::Session {
+             ai_defringe,
+             curve_input: None,
+             cache_only: None,
++            discard_loaded: false,
+         })
+     }
+ 
+diff --git a/crates/engine/src/memory.rs b/crates/engine/src/memory.rs
+index 61a41f9..f05f959 100644
+--- a/crates/engine/src/memory.rs
++++ b/crates/engine/src/memory.rs
+@@ -33,6 +33,11 @@ pub fn default_budget() -> usize {
+     }
+ }
+ 
++/// Usable memory budget on `wasm32` (3 GiB out of WebAssembly's 4 GiB linear address space,
++/// leaving headroom for the binary, UI state, browser caches and allocator fragmentation).
++#[cfg_attr(not(target_arch = "wasm32"), allow(dead_code))]
++pub(crate) const WASM_MEMORY_LIMIT: usize = 3 << 30;
++
+ /// Physical memory (bytes), when the platform tells us without native calls.
+ pub(crate) fn total_ram() -> Option<usize> {
+     #[cfg(target_os = "linux")]
+@@ -51,7 +56,11 @@ pub(crate) fn total_ram() -> Option<usize> {
+         let out = std::process::Command::new("/sbin/sysctl").args(["-n", "hw.physmem"]).output().ok()?;
+         String::from_utf8_lossy(&out.stdout).trim().parse().ok()
+     }
+-    #[cfg(not(any(target_os = "linux", target_os = "macos", target_os = "freebsd")))]
++    #[cfg(target_arch = "wasm32")]
++    {
++        Some(WASM_MEMORY_LIMIT)
++    }
++    #[cfg(not(any(target_os = "linux", target_os = "macos", target_os = "freebsd", target_arch = "wasm32")))]
+     {
+         None
+     }
+diff --git a/crates/engine/tests/export_memory.rs b/crates/engine/tests/export_memory.rs
+new file mode 100644
+index 0000000..c662dc3
+--- /dev/null
++++ b/crates/engine/tests/export_memory.rs
+@@ -0,0 +1,588 @@
++//! Tests for full-size export peak memory, bit-for-bit output parity, batch cleanup & failure
++//! isolation, and the web memory safety net.
++#![allow(unsafe_code, clippy::unwrap_used, clippy::expect_used)]
++
++use std::alloc::{GlobalAlloc, Layout, System};
++use std::sync::atomic::{AtomicUsize, Ordering};
++use std::sync::{Arc, Mutex};
++
++use lightcraft_catalog::{MediaKind, Op, Photo, PhotoId, Source};
++use lightcraft_develop::{DevelopSettings, ProcessVersion};
++use lightcraft_engine::Session;
++use lightcraft_engine::export::{
++    Destination, Disk, ExportFormat, ExportOptions, SharpenAmount, SharpenFor, all_failed, encode_rendered, encode_rendered_owned,
++    export_memory_bytes, export_photo, output_sharpen, prepare_batch_tolerant, run_batch, run_batch_sequential, too_big_for_memory_limit,
++};
++use lightcraft_engine::media::SourceLevel;
++use lightcraft_geom::{Orientation, Rect};
++use lightcraft_pipeline::{RenderRequest, SourceInfo, local, nrc_joint, render, render_owned};
++use lightcraft_raster::blur::{gauss_taps, gaussian_taps};
++use lightcraft_raster::{Plane, Rgb32f, Rgba8};
++
++struct CountingAlloc;
++
++static LIVE_BYTES: AtomicUsize = AtomicUsize::new(0);
++static PEAK_BYTES: AtomicUsize = AtomicUsize::new(0);
++static HEAP_LOCK: Mutex<()> = Mutex::new(());
++
++#[global_allocator]
++static ALLOC: CountingAlloc = CountingAlloc;
++
++fn add_bytes(n: usize) {
++    let now = LIVE_BYTES.fetch_add(n, Ordering::Relaxed).saturating_add(n);
++    PEAK_BYTES.fetch_max(now, Ordering::Relaxed);
++}
++
++fn sub_bytes(n: usize) {
++    let mut cur = LIVE_BYTES.load(Ordering::Relaxed);
++    while LIVE_BYTES.compare_exchange_weak(cur, cur.saturating_sub(n), Ordering::Relaxed, Ordering::Relaxed).is_err() {
++        cur = LIVE_BYTES.load(Ordering::Relaxed);
++    }
++}
++
++fn raw_defaults() -> DevelopSettings {
++    DevelopSettings::for_raw(5500.0, 0.0)
++}
++
++unsafe impl GlobalAlloc for CountingAlloc {
++    unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
++        let p = unsafe { System.alloc(layout) };
++        if !p.is_null() {
++            add_bytes(layout.size());
++        }
++        p
++    }
++
++    unsafe fn dealloc(&self, ptr: *mut u8, layout: Layout) {
++        sub_bytes(layout.size());
++        unsafe { System.dealloc(ptr, layout) };
++    }
++
++    unsafe fn alloc_zeroed(&self, layout: Layout) -> *mut u8 {
++        let p = unsafe { System.alloc_zeroed(layout) };
++        if !p.is_null() {
++            add_bytes(layout.size());
++        }
++        p
++    }
++
++    unsafe fn realloc(&self, ptr: *mut u8, layout: Layout, new_size: usize) -> *mut u8 {
++        let p = unsafe { System.realloc(ptr, layout, new_size) };
++        if !p.is_null() {
++            if new_size >= layout.size() {
++                add_bytes(new_size - layout.size());
++            } else {
++                sub_bytes(layout.size() - new_size);
++            }
++        }
++        p
++    }
++}
++
++fn live_bytes() -> usize {
++    LIVE_BYTES.load(Ordering::SeqCst)
++}
++
++fn reset_peak() -> usize {
++    let now = live_bytes();
++    PEAK_BYTES.store(now, Ordering::SeqCst);
++    now
++}
++
++fn peak_bytes() -> usize {
++    PEAK_BYTES.load(Ordering::SeqCst)
++}
++
++/// Deterministic synthetic linear-float photo with edges, gradients, fine texture and chroma noise.
++fn synthetic_rgb(w: usize, h: usize, seed: u32) -> Rgb32f {
++    Rgb32f::from_fn(w, h, |x, y| {
++        let mut hsh = (x as u32).wrapping_mul(0x9e37_79b1) ^ (y as u32).wrapping_mul(0x85eb_ca77) ^ seed.wrapping_mul(0xc2b2_ae3d);
++        hsh ^= hsh >> 15;
++        hsh = hsh.wrapping_mul(0x2c1b_3c6d);
++        hsh ^= hsh >> 12;
++        let n0 = ((hsh & 0xff) as f32 / 255.0 - 0.5) * 0.04;
++        let n1 = (((hsh >> 8) & 0xff) as f32 / 255.0 - 0.5) * 0.04;
++        let n2 = (((hsh >> 16) & 0xff) as f32 / 255.0 - 0.5) * 0.04;
++        let gx = x as f32 / w.max(1) as f32;
++        let gy = y as f32 / h.max(1) as f32;
++        let step = if (x / 24 + y / 24) % 2 == 0 { 0.14 } else { 0.0 };
++        let r = (0.12 + 0.45 * gx + step + n0).max(0.0);
++        let g = (0.10 + 0.35 * gy + step * 0.8 + n1).max(0.0);
++        let b = (0.08 + 0.40 * (1.0 - gx) + step * 0.5 + n2).max(0.0);
++        [r, g, b]
++    })
++}
++
++/// Reference two-pass `gaussian_taps` (pre-patch algorithm) to verify banded `gaussian_taps`.
++fn reference_gaussian_taps(img: &Plane, taps: &[f32]) -> Plane {
++    let (w, h) = (img.width, img.height);
++    let r = (taps.len() / 2) as isize;
++    let mut a = Plane::new(w, h);
++    for y in 0..h {
++        for x in 0..w {
++            let mut acc = 0.0f32;
++            for (k, &t) in taps.iter().enumerate() {
++                let xi = (x as isize + k as isize - r).clamp(0, w as isize - 1) as usize;
++                acc += img.data[y * w + xi] * t;
++            }
++            a.data[y * w + x] = acc;
++        }
++    }
++    let mut b = Plane::new(w, h);
++    for y in 0..h {
++        for x in 0..w {
++            let mut acc = 0.0f32;
++            for (k, &t) in taps.iter().enumerate() {
++                let yi = (y as isize + k as isize - r).clamp(0, h as isize - 1) as usize;
++                acc += a.data[yi * w + x] * t;
++            }
++            b.data[y * w + x] = acc;
++        }
++    }
++    b
++}
++
++/// Reference whole-image `output_sharpen` (pre-patch algorithm) to verify banded `output_sharpen`.
++fn reference_output_sharpen(img: &Rgba8, target: SharpenFor, amount: SharpenAmount) -> Rgba8 {
++    let (w, h) = (img.width, img.height);
++    let (sigma, base) = match target {
++        SharpenFor::None => return img.clone(),
++        SharpenFor::Screen => (0.7f32, 0.65f32),
++        SharpenFor::Glossy => (0.8, 0.85),
++        SharpenFor::Matte => (1.0, 1.05),
++    };
++    let k = base
++        * match amount {
++            SharpenAmount::Low => 0.5,
++            SharpenAmount::Standard => 1.0,
++            SharpenAmount::High => 1.6,
++        };
++    let src: Vec<[f32; 3]> = img.data.iter().map(|p| [p[0] as f32, p[1] as f32, p[2] as f32]).collect();
++    let luma: Vec<f32> = src.iter().map(|p| 0.299 * p[0] + 0.587 * p[1] + 0.114 * p[2]).collect();
++    let r = (3.0 * sigma).ceil() as isize;
++    let taps: Vec<f32> = (-r..=r).map(|d| (-((d * d) as f32) / (2.0 * sigma * sigma)).exp()).collect();
++    let norm: f32 = taps.iter().sum();
++    let taps: Vec<f32> = taps.iter().map(|t| t / norm).collect();
++    let sep = |inp: &[f32], reach: isize, horiz: bool, init: f32, f: fn(f32, isize, f32, &[f32], isize) -> f32| -> Vec<f32> {
++        let mut out = vec![0.0; inp.len()];
++        for y in 0..h {
++            for x in 0..w {
++                out[y * w + x] = (-reach..=reach).fold(init, |acc, d| {
++                    let i = if horiz {
++                        y * w + (x as isize + d).clamp(0, w as isize - 1) as usize
++                    } else {
++                        (y as isize + d).clamp(0, h as isize - 1) as usize * w + x
++                    };
++                    f(acc, d, inp[i], &taps, reach)
++                });
++            }
++        }
++        out
++    };
++    let gauss = |acc: f32, d: isize, v: f32, t: &[f32], reach: isize| acc + v * t[(d + reach) as usize];
++    let min_f = |acc: f32, _: isize, v: f32, _: &[f32], _: isize| acc.min(v);
++    let max_f = |acc: f32, _: isize, v: f32, _: &[f32], _: isize| acc.max(v);
++    let blur = sep(&sep(&luma, r, true, 0.0, gauss), r, false, 0.0, gauss);
++    let lo = sep(&sep(&luma, 1, true, f32::INFINITY, min_f), 1, false, f32::INFINITY, min_f);
++    let hi = sep(&sep(&luma, 1, true, f32::NEG_INFINITY, max_f), 1, false, f32::NEG_INFINITY, max_f);
++    let mut out = img.clone();
++    for (i, (p, s)) in out.data.iter_mut().zip(&src).enumerate() {
++        let (y, margin) = (luma[i], (hi[i] - lo[i]) * 0.1);
++        let sharp = (y + (y - blur[i]) * k).max(lo[i] - margin).min(hi[i] + margin);
++        for c in 0..3 {
++            p[c] = (s[c] + sharp - y).round().clamp(0.0, 255.0) as u8;
++        }
++    }
++    out
++}
++
++#[test]
++fn banded_blur_stripped_denoise_and_owned_render_are_bit_identical() {
++    // 1. Banded gaussian_taps matches the reference two-pass blur bit-for-bit across multiple bands.
++    let plane = Plane::from_fn(128, 600, |x, y| ((x * 17 + y * 31) % 257) as f32 / 257.0);
++    for sigma in [0.6f32, 1.2, 2.5] {
++        let taps = gauss_taps(sigma);
++        let got = gaussian_taps(&plane, &taps);
++        let want = reference_gaussian_taps(&plane, &taps);
++        assert_eq!(got.data.len(), want.data.len());
++        for (i, (a, b)) in got.data.iter().zip(&want.data).enumerate() {
++            assert_eq!(a.to_bits(), b.to_bits(), "gaussian_taps mismatch at sigma={sigma} px={i}: {a} vs {b}");
++        }
++    }
++
++    // 2. Stripped denoise (joint colour NR + luminance NR + legacy colour NR) matches whole-image
++    //    denoise bit-for-bit across multiple horizontal strips.
++    let img = synthetic_rgb(256, 900, 7);
++    let noise = nrc_joint::noise_of_tiles(std::slice::from_ref(&img));
++    let mut lum_only = raw_defaults();
++    lum_only.detail.nr_color = 0.0;
++    lum_only.detail.nr_luminance = 25.0;
++    lum_only.detail.nr_contrast = 35.0;
++
++    let mut color_only = raw_defaults();
++    color_only.detail.nr_luminance = 0.0;
++
++    let mut default_raw = raw_defaults();
++    default_raw.detail.nr_luminance = 25.0;
++    default_raw.detail.nr_contrast = 35.0;
++
++    let mut max_nr = raw_defaults();
++    max_nr.detail.nr_color = 100.0;
++    max_nr.detail.nr_color_smoothness = 100.0;
++    max_nr.detail.nr_luminance = 40.0;
++
++    let mut legacy = raw_defaults();
++    legacy.process = ProcessVersion::V1;
++    legacy.detail.nr_color = 40.0;
++    legacy.detail.nr_luminance = 20.0;
++
++    for (label, settings, cn) in [
++        ("lum only", &lum_only, None),
++        ("v19 color only", &color_only, Some(&noise)),
++        ("v19 default raw", &default_raw, Some(&noise)),
++        ("v19 max color nr", &max_nr, Some(&noise)),
++        ("v18 legacy nr", &legacy, None),
++    ] {
++        let mut stripped = img.clone();
++        let mut whole = img.clone();
++        local::denoise(&mut stripped, settings, 1.0, cn);
++        local::denoise_unstripped(&mut whole, settings, 1.0, cn);
++        for (i, (a, b)) in stripped.data.iter().zip(&whole.data).enumerate() {
++            let bits_a = a.map(f32::to_bits);
++            let bits_b = b.map(f32::to_bits);
++            assert_eq!(bits_a, bits_b, "{label}: pixel {i} (x={}, y={}) differs ({a:?} vs {b:?})", i % img.width, i / img.width);
++        }
++    }
++
++    // 3. render_owned matches render bit-for-bit across identity, rotated/cropped, and edited shots.
++    let src = synthetic_rgb(320, 240, 42);
++    let info = SourceInfo { raw: true, native_long: Some(320), ..SourceInfo::default() };
++    let req = RenderRequest { exact_size: true, ..RenderRequest::fit(320, 240) };
++
++    let mut edited = raw_defaults();
++    edited.light.exposure = 0.4;
++    edited.light.highlights = -35.0;
++    edited.light.shadows = 30.0;
++    edited.effects.clarity = 20.0;
++    edited.effects.texture = 15.0;
++    edited.effects.dehaze = 12.0;
++
++    let mut cropped = raw_defaults();
++    cropped.orientation = Orientation::Rotate90;
++    cropped.crop.flip_h = true;
++    cropped.crop.geometry.rect = Rect::new(0.1, 0.1, 0.85, 0.9);
++
++    for (label, s, r) in [
++        ("raw defaults full-size", raw_defaults(), req),
++        ("edited full-size", edited, req),
++        ("rotated+cropped", cropped, RenderRequest { exact_size: true, ..RenderRequest::fit(192, 180) }),
++    ] {
++        let borrowed = render(&src, &info, &s, &r);
++        let owned = render_owned(src.clone(), &info, &s, &r);
++        assert_eq!(borrowed.image.width, owned.image.width, "{label}");
++        assert_eq!(borrowed.image.height, owned.image.height, "{label}");
++        assert_eq!(borrowed.image.data, owned.image.data, "{label}: pixels differ");
++        assert_eq!(borrowed.histogram, owned.histogram, "{label}: histogram differs");
++    }
++
++    // 4. Banded output_sharpen matches reference unsharp across >512 rows, and encode_rendered_owned
++    //    matches encode_rendered byte-for-byte.
++    let tall = Rgba8::from_fn(120, 620, |x, y| {
++        let v = ((x * 13 + y * 29) % 256) as u8;
++        let e = if (x / 16 + y / 16) % 2 == 0 { 40 } else { 0 };
++        [v.saturating_add(e), v.saturating_sub(e / 2), v, 255]
++    });
++    for target in [SharpenFor::Screen, SharpenFor::Glossy, SharpenFor::Matte] {
++        let mut banded = tall.clone();
++        output_sharpen(&mut banded, target, SharpenAmount::Standard);
++        let want = reference_output_sharpen(&tall, target, SharpenAmount::Standard);
++        assert_eq!(banded.data, want.data, "output_sharpen {target:?} mismatch");
++    }
++
++    let opts = ExportOptions {
++        format: ExportFormat::Jpeg,
++        quality: 90,
++        sharpen: SharpenFor::Screen,
++        sharpen_amount: SharpenAmount::Standard,
++        ..Default::default()
++    };
++    let rendered = render(&src, &info, &raw_defaults(), &req);
++    let b_borrowed = encode_rendered(&rendered, &opts, None).unwrap();
++    let b_owned = encode_rendered_owned(rendered, &opts, None).unwrap();
++    assert_eq!(b_borrowed, b_owned, "encode_rendered_owned differs from encode_rendered");
++}
++
++fn synthetic_session(specs: &[(&str, usize, usize, u32, bool)]) -> (Session, Vec<PhotoId>) {
++    let mut session = Session::new();
++    let mut ids = Vec::new();
++    let mut table: std::collections::HashMap<String, (usize, usize, u32, bool)> = std::collections::HashMap::new();
++    for &(name, w, h, seed, fail) in specs {
++        let path = format!("/synthetic/{name}");
++        let id = session.catalog.alloc_photo_id();
++        let mut p = Photo::new(id, Source::File { path: path.clone() }, name, "ARW", w as u32, h as u32, "2026-01-01T00:00:00Z");
++        p.kind = MediaKind::Raw;
++        p.develop = Arc::new(raw_defaults());
++        session.catalog.apply(Op::AddPhoto { photo: Box::new(p) }).unwrap();
++        ids.push(id);
++        table.insert(path, (w, h, seed, fail));
++    }
++    let table = Arc::new(table);
++    session.media.file_loader = Some(Arc::new(move |path: &str, _max_edge: usize, _raw: lightcraft_engine::media::RawDecode<'_>| {
++        let &(w, h, seed, fail) = table.get(path).ok_or_else(|| format!("{path}: not found"))?;
++        if fail {
++            return Err(format!("{path}: simulated decode failure"));
++        }
++        let img = synthetic_rgb(w, h, seed);
++        let info = SourceInfo { raw: true, native_long: Some(w.max(h)), ..SourceInfo::default() };
++        Ok((img, info))
++    }));
++    (session, ids)
++}
++
++#[test]
++fn measured_peak_memory_is_far_below_old_80_bytes_per_pixel() {
++    let _guard = HEAP_LOCK.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
++    lightcraft_gpu::set_enabled(false);
++
++    // 1600 × 2000 = 3.2 MP: large enough that `nrc_joint::tiles` selects multi-tile frame noise
++    // (activating stripped `nrc_joint`), `gaussian_taps` spans 8 bands, and `output_sharpen` spans
++    // 4 bands — exercising the exact same code path as 45/51/60 MP RAW full-size exports.
++    let (w, h) = (1600usize, 2000usize);
++    let pixels = w * h;
++    let (mut session, ids) = synthetic_session(&[("TEST_0001.ARW", w, h, 11, false)]);
++    let opts = ExportOptions {
++        format: ExportFormat::Jpeg,
++        quality: 90,
++        sharpen: SharpenFor::Screen,
++        sharpen_amount: SharpenAmount::Standard,
++        ..Default::default()
++    };
++
++    // Warm up global thread-pool/allocator metadata with a tiny export first.
++    let (mut warm_s, warm_ids) = synthetic_session(&[("WARM.ARW", 64, 64, 1, false)]);
++    let _ = export_photo(&mut warm_s, warm_ids[0], &opts, 1).unwrap();
++    drop(warm_s);
++
++    let baseline = reset_peak();
++    let exported = export_photo(&mut session, ids[0], &opts, 1).unwrap();
++    let peak = peak_bytes();
++    assert_eq!((exported.width, exported.height), (w, h));
++    assert!(!exported.bytes.is_empty());
++    drop(exported);
++
++    let delta = peak.saturating_sub(baseline);
++    let bpp = delta as f64 / pixels as f64;
++    // Before this patch, default RAW full-size export peaked at ~80 B/px (~256 MB at 3.2 MP,
++    // ~3.9 GiB at 51 MP, ~4.6 GiB at 60 MP). With owned source, stripped NR, and banded blurs,
++    // 3.2 MP peaks well below 48 B/px (and scales down to ~24 B/px at 45–60 MP).
++    assert!(bpp < 48.0, "expected peak < 48 B/px on 3.2 MP full-size RAW export, got {bpp:.1} B/px ({delta} bytes)");
++}
++
++#[test]
++fn batch_frees_memory_between_photos_and_isolates_failures() {
++    let _guard = HEAP_LOCK.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
++    lightcraft_gpu::set_enabled(false);
++
++    let (w, h) = (800usize, 600usize);
++    let (mut session, ids) = synthetic_session(&[
++        ("BATCH_01.ARW", w, h, 1, false),
++        ("BATCH_02.ARW", w, h, 2, false),
++        ("BATCH_03_BAD.ARW", w, h, 3, true),
++        ("BATCH_04.ARW", w, h, 4, false),
++        ("BATCH_05.ARW", w, h, 5, false),
++    ]);
++    let opts = ExportOptions { format: ExportFormat::Jpeg, quality: 85, ..Default::default() };
++    let to = Destination { dir: "/out".into(), exact: None };
++
++    let items = prepare_batch_tolerant(&mut session, &ids, &opts).unwrap();
++    let mut written: Vec<String> = Vec::new();
++    let mut live_at_start: Vec<usize> = Vec::new();
++
++    let files = run_batch_sequential(
++        items,
++        &opts,
++        &to,
++        &mut |path, bytes| {
++            assert!(!bytes.is_empty());
++            written.push(path.to_string());
++            Ok(())
++        },
++        Disk::with_exists(&|_| false),
++        false,
++        &mut |_done, _name| {
++            live_at_start.push(live_bytes());
++            true
++        },
++    )
++    .unwrap();
++
++    // The 4 good photos exported; the failing photo recorded its error without stopping the rest.
++    assert_eq!(files.len(), 5);
++    assert_eq!(written.len(), 4);
++    assert!(files[0].get("path").is_some());
++    assert!(files[1].get("path").is_some());
++    assert!(files[2].get("error").and_then(|v| v.as_str()).is_some_and(|e| e.contains("simulated decode failure")));
++    assert!(files[3].get("path").is_some());
++    assert!(files[4].get("path").is_some());
++    assert_eq!(all_failed(&files), None);
++
++    // Live heap does not accumulate across photos: one 800×600 Rgb32f alone is ~5.8 MB, so growth
++    // between photo 2 and photo 5 stays tiny (each photo's buffers are freed before the next runs).
++    let after_first = live_at_start[1];
++    let before_last = live_at_start[4];
++    let growth = before_last.saturating_sub(after_first);
++    let one_rgb = w * h * 12;
++    assert!(
++        growth < one_rgb / 2,
++        "batch leaked memory across photos: live grew by {growth} bytes (one Rgb32f is {one_rgb} bytes); samples={live_at_start:?}"
++    );
++
++    // Prepare-time failures (e.g. a missing photo id in a multi-photo batch) also stay isolated.
++    let mixed = vec![ids[0], PhotoId(999_999), ids[1]];
++    let items2 = prepare_batch_tolerant(&mut session, &mixed, &opts).unwrap();
++    let mut written2 = 0usize;
++    let files2 = run_batch(
++        items2,
++        &opts,
++        &to,
++        &mut |_, _| {
++            written2 += 1;
++            Ok(())
++        },
++        Disk::with_exists(&|_| false),
++        false,
++        &mut |_, _| true,
++    )
++    .unwrap();
++    assert_eq!(written2, 2);
++    assert!(files2[1].get("error").is_some(), "prepare failure must become per-photo error");
++    assert_eq!(all_failed(&files2), None);
++
++    // When every photo fails, `all_failed` reports the batch error.
++    let only_bad = vec![ids[2], PhotoId(999_999)];
++    let items3 = prepare_batch_tolerant(&mut session, &only_bad, &opts).unwrap();
++    let files3 = run_batch(items3, &opts, &to, &mut |_, _| Ok(()), Disk::with_exists(&|_| false), false, &mut |_, _| true).unwrap();
++    let err = all_failed(&files3).expect("all-failed batch must return an error");
++    assert!(err.contains("every photo of the export failed (2)"), "{err}");
++
++    // A 20-photo mixed-size batch (mirroring smaller photos followed by a larger one every 5th
++    // frame) frees each photo's buffers before starting the next: live heap stays flat from photo
++    // 2 through photo 20 and peak stays bounded by a single large photo, never growing with count.
++    let mut specs20: Vec<(String, usize, usize, u32, bool)> = Vec::with_capacity(20);
++    for i in 0..20usize {
++        let (pw, ph) = if (i + 1) % 5 == 0 { (1200, 900) } else { (640, 480) };
++        specs20.push((format!("MIX_{:02}.ARW", i + 1), pw, ph, 100 + i as u32, false));
++    }
++    let spec_refs: Vec<(&str, usize, usize, u32, bool)> =
++        specs20.iter().map(|(n, pw, ph, seed, fail)| (n.as_str(), *pw, *ph, *seed, *fail)).collect();
++    let (mut session20, ids20) = synthetic_session(&spec_refs);
++    let items20 = prepare_batch_tolerant(&mut session20, &ids20, &opts).unwrap();
++    let mut live20: Vec<usize> = Vec::with_capacity(20);
++    let mut written20 = 0usize;
++    let files20 = run_batch_sequential(
++        items20,
++        &opts,
++        &to,
++        &mut |_, bytes| {
++            assert!(!bytes.is_empty());
++            written20 += 1;
++            Ok(())
++        },
++        Disk::with_exists(&|_| false),
++        false,
++        &mut |_done, _name| {
++            live20.push(live_bytes());
++            true
++        },
++    )
++    .unwrap();
++    let live_after20 = live_bytes();
++    assert_eq!(written20, 20);
++    assert_eq!(files20.len(), 20);
++    assert_eq!(all_failed(&files20), None);
++    let max_live_between = live20[1..].iter().copied().max().unwrap_or(0);
++    let growth20 = max_live_between.max(live_after20).saturating_sub(live20[1]);
++    let one_large_rgb = 1200 * 900 * 12;
++    assert!(
++        growth20 < one_large_rgb / 10,
++        "20-photo sequential batch retained memory across photos: max growth {growth20} bytes (one large Rgb32f is {one_large_rgb} bytes); samples={live20:?}, after={live_after20}"
++    );
++    drop(files20);
++
++    // Multi-lane `run_batch` also returns live heap to baseline once the batch finishes.
++    let items_par = prepare_batch_tolerant(&mut session20, &ids20[..5], &opts).unwrap();
++    let before_par = live_bytes();
++    let files_par = run_batch(items_par, &opts, &to, &mut |_, _| Ok(()), Disk::with_exists(&|_| false), false, &mut |_, _| true).unwrap();
++    assert_eq!(files_par.len(), 5);
++    drop(files_par);
++    let after_par = live_bytes();
++    let par_growth = after_par.saturating_sub(before_par);
++    assert!(
++        par_growth < one_large_rgb / 10,
++        "parallel batch retained memory after finish: grew by {par_growth} bytes"
++    );
++}
++
++#[test]
++fn memory_safety_net_knows_web_limit_and_refuses_only_unfit_exports() {
++    let web_ram = Some(3u64 << 30); // 3 GiB usable web limit
++    let jpeg = ExportOptions { format: ExportFormat::Jpeg, quality: 90, ..Default::default() };
++
++    let make_raw = |w: u32, h: u32, develop: DevelopSettings| -> Photo {
++        let mut p = Photo::new(PhotoId(1), Source::File { path: "/p.arw".into() }, "p.arw", "ARW", w, h, "2026-01-01T00:00:00Z");
++        p.kind = MediaKind::Raw;
++        p.develop = Arc::new(develop);
++        p
++    };
++
++    // Every size that works today (24–42 MP) plus 45, 51 and 60 MP default RAWs must be allowed.
++    for (label, w, h) in [
++        ("24 MP", 6000u32, 4000u32),
++        ("42 MP", 7952, 5304),
++        ("45 MP", 8192, 5464),
++        ("51 MP", 8256, 6192),
++        ("60 MP", 9504, 6336),
++    ] {
++        let p = make_raw(w, h, raw_defaults());
++        let out = (w as usize, h as usize);
++        let weight = export_memory_bytes(&p, SourceLevel::Full, out, &jpeg, false);
++        let native_px = out.0 * out.1;
++        assert_eq!(
++            too_big_for_memory_limit(out, native_px, weight, web_ram, true),
++            None,
++            "{label} default RAW must not be refused on web (estimated {:.2} GiB)",
++            weight as f64 / (1u64 << 30) as f64
++        );
++    }
++
++    // A 60 MP heavily edited RAW still fits under the 3 GiB web limit.
++    let mut heavy = raw_defaults();
++    heavy.light.highlights = -50.0;
++    heavy.light.shadows = 50.0;
++    heavy.effects.clarity = 30.0;
++    heavy.effects.texture = 25.0;
++    heavy.effects.dehaze = 20.0;
++    let p60_heavy = make_raw(9504, 6336, heavy);
++    let w60_heavy = export_memory_bytes(&p60_heavy, SourceLevel::Full, (9504, 6336), &jpeg, false);
++    assert_eq!(too_big_for_memory_limit((9504, 6336), 9504 * 6336, w60_heavy, web_ram, true), None);
++
++    // An oversized full-size photo (150 MP panorama) that cannot fit WebAssembly's memory is
++    // refused on web with LightCraft's own clear "choose a smaller size" message.
++    let p150 = make_raw(15000, 10000, raw_defaults());
++    let w150 = export_memory_bytes(&p150, SourceLevel::Full, (15000, 10000), &jpeg, false);
++    let why = too_big_for_memory_limit((15000, 10000), 15000 * 10000, w150, web_ram, true)
++        .expect("150 MP full-size export must be refused under 3 GiB web hard limit");
++    assert!(why.contains("15000 × 10000"), "{why}");
++    assert!(why.contains("3 GB"), "{why}");
++    assert!(why.contains("choose a smaller size"), "{why}");
++
++    // On native (hard_limit = false), full-size exports are still never refused.
++    assert_eq!(too_big_for_memory_limit((15000, 10000), 15000 * 10000, w150, web_ram, false), None);
++
++    // A 60 MP photo enlarged 2x (240 MP) is refused on web as well.
++    let p60 = make_raw(9504, 6336, raw_defaults());
++    let w240 = export_memory_bytes(&p60, SourceLevel::Full, (19008, 12672), &jpeg, false);
++    let why2 = too_big_for_memory_limit((19008, 12672), 9504 * 6336, w240, web_ram, true)
++        .expect("240 MP enlarged export must be refused on web");
++    assert!(why2.contains("choose a smaller size"), "{why2}");
++}
+diff --git a/crates/pipeline/src/colorops.rs b/crates/pipeline/src/colorops.rs
+index b2b0ebf..3636d58 100644
+--- a/crates/pipeline/src/colorops.rs
++++ b/crates/pipeline/src/colorops.rs
+@@ -34,7 +34,7 @@ pub fn sample(
+     let rendition = crate::settings_for(&effective, &req);
+     crate::check_brush_budget(src, info, &rendition, &req)?;
+     let plan = crate::plan(src, info, &rendition, &req);
+-    let p = crate::prepare_cpu(&crate::Src::Borrowed(src), info, &plan, &req, None, &mut None);
++    let p = crate::prepare_cpu(&mut crate::Src::Borrowed(src), info, &plan, &req, None, &mut None);
+     let (w, h) = (plan.w, plan.h);
+     let mut fp = FinishParams::new(FinishParamsInput {
+         settings: &plan.settings,
+diff --git a/crates/pipeline/src/lib.rs b/crates/pipeline/src/lib.rs
+index 0dbf010..79ef804 100644
+--- a/crates/pipeline/src/lib.rs
++++ b/crates/pipeline/src/lib.rs
+@@ -892,6 +892,13 @@ pub fn render(src: &Rgb32f, info: &SourceInfo, s: &DevelopSettings, req: &Render
+     render_impl(Src::Borrowed(src), info, s, req, None, None)
+ }
+ 
++/// [`render`], taking ownership of `src` so a full-size export can reuse or drop the source
++/// buffer instead of keeping it alive alongside the pipeline's working planes. The output is
++/// identical to [`render`]'s.
++pub fn render_owned(src: Rgb32f, info: &SourceInfo, s: &DevelopSettings, req: &RenderRequest) -> Rendered {
++    render_impl(Src::Owned(Some(src)), info, s, req, None, None)
++}
++
+ /// [`render`], reusing (and refreshing) the intermediate results in `cache`. The output is
+ /// identical to [`render`]'s.
+ pub fn render_cached(src: &Arc<Rgb32f>, info: &SourceInfo, s: &DevelopSettings, req: &RenderRequest, cache: &StageCache) -> Rendered {
+@@ -901,15 +908,29 @@ pub fn render_cached(src: &Arc<Rgb32f>, info: &SourceInfo, s: &DevelopSettings,
+ enum Src<'a> {
+     Borrowed(&'a Rgb32f),
+     Shared(&'a Arc<Rgb32f>),
++    Owned(Option<Rgb32f>),
+ }
+ 
+ impl Src<'_> {
+-    fn image(&self) -> &Rgb32f {
++    fn image(&self) -> Option<&Rgb32f> {
+         match self {
+-            Src::Borrowed(r) => r,
+-            Src::Shared(a) => a,
++            Src::Borrowed(r) => Some(r),
++            Src::Shared(a) => Some(a),
++            Src::Owned(o) => o.as_ref(),
++        }
++    }
++}
++
++/// Sample `src` into `w × h`, reusing `src` directly when the frame is an unoriented identity copy
++/// and dropping `src` immediately after sampling otherwise.
++fn take_or_sample(src: Rgb32f, frame: &geometry::Frame, w: usize, h: usize) -> Rgb32f {
++    if frame.orient == lightcraft_geom::Orientation::Normal {
++        let sp = frame.sample_plan(src.width, src.height, w, h);
++        if sp.prefilter.is_none() && matches!(sp.mode, geometry::SampleMode::Copy) {
++            return src;
+         }
+     }
++    frame.sample(&src, w, h)
+ }
+ 
+ // `Instant::now()` panics on wasm32-unknown-unknown: only read the clock when profiling.
+@@ -921,47 +942,69 @@ fn lap(what: &str, t: &mut Option<std::time::Instant>) {
+ }
+ 
+ fn prepare_cpu(
+-    src: &Src<'_>,
++    src: &mut Src<'_>,
+     info: &SourceInfo,
+     plan: &Plan<'_>,
+     req: &RenderRequest,
+     cache: Option<&StageCache>,
+     t: &mut Option<std::time::Instant>,
+ ) -> Prepared {
+-    let src_img = src.image();
+     let Plan { ref frame, w, h, px_per_long, detail_scale, geo, lin_key, .. } = *plan;
+     let s = &*plan.settings;
+ 
+-    let shared = match (src, cache) {
++    let shared = match (&*src, cache) {
+         (Src::Shared(a), Some(c)) => Some((*a, c)),
+         _ => None,
+     };
+     let cached = shared.and_then(|(a, c)| c.get(a, geo));
+-    let sampled = match &cached {
+-        Some(e) => e.sampled.clone(),
+-        None => Arc::new(frame.sample(src_img, w, h)),
+-    };
+-    lap("sample", t);
+ 
+     let mut colour_noise = cached.as_ref().and_then(|e| e.colour_noise).filter(|(k, _)| *k == plan.noise_key);
+     let mut black = cached.as_ref().and_then(|e| e.black_noise).filter(|(k, _)| *k == plan.noise_key);
+-    let lin = match cached.as_ref().and_then(|e| e.lin.clone()).filter(|(k, _)| *k == lin_key) {
+-        Some((_, img)) => img,
+-        None => {
+-            // Without a cache the resampled buffer is ours: work on it in place.
+-            let mut img = if shared.is_some() { (*sampled).clone() } else { Arc::unwrap_or_clone(sampled.clone()) };
+-            let (_, b) = *black.get_or_insert_with(|| (plan.noise_key, black_noise(src_img, info, plan)));
+-            lin_cpu(&mut img, info, plan, b);
+-            if colour_noise.is_none() {
+-                colour_noise = self::colour_noise(src_img, info, plan).map(|n| (plan.noise_key, n));
+-            }
+-            local::denoise(&mut img, s, detail_scale, colour_noise.as_ref().map(|c| &c.1));
+-            if plan.signed_nr {
+-                local::clamp_after_nr(&mut img);
+-            }
+-            lens_blur::apply_with(&mut img, s, frame, px_per_long, plan.mattes.as_deref(), plan.lens_subject.as_deref());
+-            Arc::new(img)
++
++    let (sampled_for_cache, lin) = if let Some(c_lin) = cached.as_ref().and_then(|e| e.lin.clone()).filter(|(k, _)| *k == lin_key) {
++        let sampled = cached.as_ref().map(|e| e.sampled.clone());
++        (sampled, c_lin.1)
++    } else if let Some((a, _)) = shared {
++        let sampled = match &cached {
++            Some(e) => e.sampled.clone(),
++            None => Arc::new(frame.sample(a, w, h)),
++        };
++        lap("sample", t);
++        let mut img = (*sampled).clone();
++        let (_, b) = *black.get_or_insert_with(|| (plan.noise_key, black_noise(a, info, plan)));
++        lin_cpu(&mut img, info, plan, b);
++        if colour_noise.is_none() {
++            colour_noise = self::colour_noise(a, info, plan).map(|n| (plan.noise_key, n));
++        }
++        local::denoise(&mut img, s, detail_scale, colour_noise.as_ref().map(|c| &c.1));
++        if plan.signed_nr {
++            local::clamp_after_nr(&mut img);
++        }
++        lens_blur::apply_with(&mut img, s, frame, px_per_long, plan.mattes.as_deref(), plan.lens_subject.as_deref());
++        (Some(sampled), Arc::new(img))
++    } else {
++        // Without a cache, measure noise from the source first so an owned source can be moved
++        // straight into `img` (or dropped right after sampling) without keeping a second copy.
++        let b = src.image().and_then(|src_img| black_noise(src_img, info, plan));
++        let cn = src.image().and_then(|src_img| self::colour_noise(src_img, info, plan));
++        let mut img = match src {
++            Src::Owned(slot) if req.overlay != Overlay::HdrRange => match slot.take() {
++                Some(owned) => take_or_sample(owned, frame, w, h),
++                None => Rgb32f::new(w, h),
++            },
++            _ => match src.image() {
++                Some(src_img) => frame.sample(src_img, w, h),
++                None => Rgb32f::new(w, h),
++            },
++        };
++        lap("sample", t);
++        lin_cpu(&mut img, info, plan, b);
++        local::denoise(&mut img, s, detail_scale, cn.as_ref());
++        if plan.signed_nr {
++            local::clamp_after_nr(&mut img);
+         }
++        lens_blur::apply_with(&mut img, s, frame, px_per_long, plan.mattes.as_deref(), plan.lens_subject.as_deref());
++        (None, Arc::new(img))
+     };
+     lap("wb/spots/nr", t);
+     let mut planes = match cached.map(|e| e.planes) {
+@@ -978,14 +1021,14 @@ fn prepare_cpu(
+         prep.air = a;
+     }
+     lap("prepare", t);
+-    if let Some((a, c)) = shared {
++    if let (Some((a, c)), Some(sampled)) = (shared, sampled_for_cache) {
+         c.put(CacheEntry { src: Arc::downgrade(a), geo, sampled, lin: Some((lin_key, lin)), colour_noise, black_noise: black, planes });
+     }
+     prep
+ }
+ 
+ fn render_impl(
+-    src: Src<'_>,
++    mut src: Src<'_>,
+     info: &SourceInfo,
+     s: &DevelopSettings,
+     req: &RenderRequest,
+@@ -998,9 +1041,13 @@ fn render_impl(
+     let rendition = settings_for(edit, req);
+     let s: &DevelopSettings = &rendition;
+     let mut t = profiling().then(std::time::Instant::now);
+-    let src_img = src.image();
++    let Some(src_img) = src.image() else {
++        let image = Rgba8 { width: 0, height: 0, data: Vec::new() };
++        let histogram = Histogram::of_srgb8(&image);
++        return Rendered { image, histogram, deep: None };
++    };
+     let plan = plan(src_img, info, s, req);
+-    let prep = prepare_cpu(&src, info, &plan, req, cache, &mut t);
++    let prep = prepare_cpu(&mut src, info, &plan, req, cache, &mut t);
+     let frame = &plan.frame;
+     let s = &*plan.settings;
+     if let Some(input) = input {
+@@ -1008,6 +1055,7 @@ fn render_impl(
+     }
+     if req.depth != OutputDepth::U8 {
+         let deep = finish::finish_deep(&prep, s, frame, info, req);
++        drop(prep);
+         let deep = match plan.keep {
+             Some(k) => deep.crop(k.x, k.y, k.w, k.h),
+             None => deep,
+@@ -1019,6 +1067,16 @@ fn render_impl(
+     }
+     let image = finish::finish(&prep, s, frame, info, req);
+     lap("finish", &mut t);
++    if req.overlay == Overlay::None {
++        drop(prep);
++        let image = match plan.keep {
++            Some(k) => image.crop(k.x, k.y, k.w, k.h),
++            None => image,
++        };
++        let histogram = Histogram::of_srgb8(&image);
++        lap("histogram", &mut t);
++        return Rendered { image, histogram, deep: None };
++    }
+     let cut = |i: &Rgba8| match plan.keep {
+         Some(k) => i.crop(k.x, k.y, k.w, k.h),
+         None => i.clone(),
+@@ -1034,7 +1092,10 @@ fn render_impl(
+     let refs: Option<Vec<&Plane>> = masks.as_ref().map(|m| m.iter().map(|c| c.as_ref()).collect());
+     visualize::apply_borrowed(&mut image, req.overlay, &plan, mask.as_ref(), refs.as_deref());
+     let mut image = if plan.keep.is_some() { cut(&image) } else { image };
+-    if req.overlay == Overlay::HdrRange && edit.hdr.enabled {
++    if req.overlay == Overlay::HdrRange
++        && edit.hdr.enabled
++        && let Some(src_img) = src.image()
++    {
+         // the HDR rendition of the same request says how far above SDR white each pixel goes
+         let hreq = RenderRequest { depth: OutputDepth::F32Hdr, overlay: Overlay::None, proof: None, ..*req };
+         if let Some(hdr) = render(src_img, info, edit, &hreq).deep {
+diff --git a/crates/pipeline/src/local.rs b/crates/pipeline/src/local.rs
+index 7cc7d13..a60376f 100644
+--- a/crates/pipeline/src/local.rs
++++ b/crates/pipeline/src/local.rs
+@@ -154,17 +154,57 @@ pub fn nr_lum_keep(delta: f32, contrast: f32) -> f32 {
+     1.0 - ((delta.abs() - knee) / knee).clamp(0.0, 1.0)
+ }
+ 
+-/// Luminance noise reduction with the contrast weight applied to the residual.
++/// Output rows per horizontal strip when running local noise reduction in bands so working
++/// memory scales with image width rather than total pixels.
++const NR_STRIP_ROWS: usize = 256;
++
++/// Run a row-local in-place filter `f` over `img` in horizontal strips with vertical overlap
++/// (`top_halo` rows above, `bottom_halo` rows below).
+ ///
+-/// The guide is the log luminance of the pixel clamped to black, and a pixel whose luminance is at
+-/// or below zero keeps a gain of 1: both only matter for the signed samples process V19 keeps for
+-/// joint colour noise reduction (`Plan::signed_nr`). On nonnegative pixels (every process before
+-/// V19, and V19 without joint RAW colour noise reduction) this is the historical filter, bit for
+-/// bit. With the signed log luminance as the guide, a pixel at or below zero read as about 21 stops
+-/// below black (a pixel just above zero almost as far), the filter pulled it toward its
+-/// neighbours, and a gain of many stops multiplied whatever channel was positive into a bright
+-/// speck (#2598).
+-fn apply_luminance(img: &mut Rgb32f, nr: NrLum, contrast: f32) {
++/// Strip origins are aligned down to a multiple of [`lightcraft_raster::blur::BAND`] so vertical
++/// box blurs inside `f` re-prime their running sums on the exact same image rows as a whole-image
++/// pass, keeping the output bit-for-bit identical. `top_halo` includes one extra `BAND` per
++/// vertical box-blur pass so clamped-edge rounding inside a strip's first band never reaches the
++/// strip's output rows.
++fn apply_in_strips(img: &mut Rgb32f, top_halo: usize, bottom_halo: usize, min_strip_h: usize, mut f: impl FnMut(&mut Rgb32f)) {
++    let band = lightcraft_raster::blur::BAND;
++    let (w, h) = (img.width, img.height);
++    let step = min_strip_h.max(top_halo + band).div_ceil(band) * band;
++    if w == 0 || h <= step + bottom_halo + band {
++        f(img);
++        return;
++    }
++    let mut prev_tail: Vec<[f32; 3]> = Vec::new();
++    let mut strip = Rgb32f { width: w, height: 0, data: Vec::new() };
++    let mut y0 = 0usize;
++    while y0 < h {
++        let y1 = (y0 + step).min(h);
++        let src_y0 = (y0.saturating_sub(top_halo) / band) * band;
++        let src_y1 = (y1 + bottom_halo).min(h);
++        let top_rows = y0 - src_y0;
++        let strip_h = src_y1 - src_y0;
++        strip.width = w;
++        strip.height = strip_h;
++        strip.data.clear();
++        strip.data.reserve(strip_h * w);
++        if top_rows > 0 {
++            strip.data.extend_from_slice(&prev_tail[..top_rows * w]);
++        }
++        strip.data.extend_from_slice(&img.data[y0 * w..src_y1 * w]);
++        f(&mut strip);
++        // Save the untouched source rows the next strip's top halo will need before overwriting them.
++        if y1 < h {
++            let next_src_y0 = (y1.saturating_sub(top_halo) / band) * band;
++            prev_tail.clear();
++            prev_tail.extend_from_slice(&img.data[next_src_y0 * w..y1 * w]);
++        }
++        img.data[y0 * w..y1 * w].copy_from_slice(&strip.data[top_rows * w..(top_rows + (y1 - y0)) * w]);
++        y0 = y1;
++    }
++}
++
++/// Luminance noise reduction on a whole buffer (or one strip of it).
++fn apply_luminance_whole(img: &mut Rgb32f, nr: NrLum, contrast: f32) {
+     let w = img.width;
+     let l = img.map(|p| log_lum(p.map(|v| v.max(0.0))));
+     let f = guided(&l, nr.sigma, nr.eps);
+@@ -182,19 +222,92 @@ fn apply_luminance(img: &mut Rgb32f, nr: NrLum, contrast: f32) {
+     });
+ }
+ 
++/// Luminance noise reduction with the contrast weight applied to the residual.
++///
++/// The guide is the log luminance of the pixel clamped to black, and a pixel whose luminance is at
++/// or below zero keeps a gain of 1: both only matter for the signed samples process V19 keeps for
++/// joint colour noise reduction (`Plan::signed_nr`). On nonnegative pixels (every process before
++/// V19, and V19 without joint RAW colour noise reduction) this is the historical filter, bit for
++/// bit. With the signed log luminance as the guide, a pixel at or below zero read as about 21 stops
++/// below black (a pixel just above zero almost as far), the filter pulled it toward its
++/// neighbours, and a gain of many stops multiplied whatever channel was positive into a bright
++/// speck (#2598).
++fn apply_luminance(img: &mut Rgb32f, nr: NrLum, contrast: f32) {
++    let (w, h) = (img.width, img.height);
++    if let Some(radii) = lightcraft_raster::blur::radii_for(nr.sigma, w, h) {
++        let passes = radii.iter().filter(|&&r| r > 0).count();
++        let halo = 2 * radii.iter().sum::<usize>() + 2;
++        let top_halo = halo + 2 * passes * lightcraft_raster::blur::BAND;
++        if nr.sigma <= (w.max(NR_STRIP_ROWS) as f32 * 2.0) {
++            apply_in_strips(img, top_halo, halo, NR_STRIP_ROWS, |strip| apply_luminance_whole(strip, nr, contrast));
++            return;
++        }
++    }
++    apply_luminance_whole(img, nr, contrast);
++}
++
++fn denoise_colour_whole(img: &mut Rgb32f, rest: &DevelopSettings, scale: f32, colour_noise: Option<&crate::nrc_joint::JointNoise>) {
++    let mut craft = crate::bridge::take_craft_rgb32f(img);
++    craft_develop::local::denoise(&mut craft, &crate::bridge::to_craft_settings(rest), scale, colour_noise);
++    crate::bridge::put_craft_rgb32f(img, craft);
++}
++
+ pub fn denoise(img: &mut Rgb32f, s: &DevelopSettings, scale: f32, colour_noise: Option<&crate::nrc_joint::JointNoise>) {
+     // The shared developer's blend with its luminance step here ([`apply_luminance`]: at Contrast 0
+     // the same filter, which also keeps V19's signed samples from turning into specks), then its
+     // colour step, unchanged, including joint colour NR.
+-    let (lum, _) = nr_params(s, scale);
++    let (lum, col) = nr_params(s, scale);
+     if let Some(nr) = lum {
+         apply_luminance(img, nr, nr_contrast_weight(s));
+     }
++    let Some(nr_col) = col else {
++        return;
++    };
+     let mut rest = s.clone();
+     rest.detail.nr_luminance = 0.0;
+-    let mut craft = crate::bridge::take_craft_rgb32f(img);
+-    craft_develop::local::denoise(&mut craft, &crate::bridge::to_craft_settings(&rest), scale, colour_noise);
+-    crate::bridge::put_craft_rgb32f(img, craft);
++    let (w, h) = (img.width, img.height);
++    if joint_colour_nr(s) {
++        // When a pre-measured frame noise model is given, joint colour NR is strictly local:
++        // despeck (2 rows) + pilot (1 row, 1 vertical box-blur pass) + 2 vertical diffusion
++        // passes per dyadic scale.
++        if let (Some(noise), Some(p)) = (colour_noise, nrc_params(s, scale)) {
++            let sigma = p.passes.last().map_or(0.0, |pass| pass.sigma);
++            let plan = crate::nrc_joint::scale_plan(sigma, w, h);
++            let sum_deltas: usize = plan.iter().map(|&(d, _)| d).sum();
++            let max_delta: usize = plan.iter().map(|&(d, _)| d).max().unwrap_or(0);
++            let halo = 2 * sum_deltas + 4;
++            let top_halo = halo + lightcraft_raster::blur::BAND;
++            let strip_h = NR_STRIP_ROWS.max(top_halo + lightcraft_raster::blur::BAND);
++            if w.max(strip_h) >= max_delta {
++                apply_in_strips(img, top_halo, halo, NR_STRIP_ROWS, |strip| denoise_colour_whole(strip, &rest, scale, Some(noise)));
++                return;
++            }
++        }
++    } else if let Some(radii) = lightcraft_raster::blur::radii_for(nr_col.sigma, w, h) {
++        let passes = radii.iter().filter(|&&r| r > 0).count();
++        let halo = radii.iter().sum::<usize>() + 2;
++        let top_halo = halo + passes * lightcraft_raster::blur::BAND;
++        if nr_col.sigma <= (w.max(NR_STRIP_ROWS) as f32 * 2.0) {
++            apply_in_strips(img, top_halo, halo, NR_STRIP_ROWS, |strip| denoise_colour_whole(strip, &rest, scale, None));
++            return;
++        }
++    }
++    denoise_colour_whole(img, &rest, scale, colour_noise);
++}
++
++/// Whole-image [`denoise`] without horizontal stripping, for bit-for-bit parity tests.
++#[doc(hidden)]
++pub fn denoise_unstripped(img: &mut Rgb32f, s: &DevelopSettings, scale: f32, colour_noise: Option<&crate::nrc_joint::JointNoise>) {
++    let (lum, col) = nr_params(s, scale);
++    if let Some(nr) = lum {
++        apply_luminance_whole(img, nr, nr_contrast_weight(s));
++    }
++    if col.is_none() {
++        return;
++    }
++    let mut rest = s.clone();
++    rest.detail.nr_luminance = 0.0;
++    denoise_colour_whole(img, &rest, scale, colour_noise);
+ }
+ 
+ /// Luminance noise reduction for the colour-noise model ([`apply_luminance`]).
+diff --git a/crates/raster/src/blur.rs b/crates/raster/src/blur.rs
+index c038340..914b706 100644
+--- a/crates/raster/src/blur.rs
++++ b/crates/raster/src/blur.rs
+@@ -151,34 +151,53 @@ pub fn gauss_taps(sigma: f32) -> Vec<f32> {
+     t
+ }
+ 
++/// Rows [`gaussian_taps`] blurs horizontally at a time before the vertical pass consumes them.
++const GAUSS_TAPS_BAND: usize = 256;
++
+ /// Separable blur with odd-length symmetric `taps` (clamped edges), see [`gauss_taps`].
++///
++/// Works in horizontal bands so the horizontal scratch stays bounded by [`GAUSS_TAPS_BAND`] rows
++/// instead of allocating a second full-image plane.
+ pub fn gaussian_taps<T: Pixel>(img: &Image<T>, taps: &[f32]) -> Image<T> {
+     let (w, h) = (img.width, img.height);
+     if w == 0 || h == 0 || taps.len() < 3 {
+         return img.clone();
+     }
+-    let r = (taps.len() / 2) as isize;
+-    let mut a = Image::<T>::new(w, h);
+-    par_rows(&mut a.data, w, |y, row| {
+-        let src = &img.data[y * w..(y + 1) * w];
+-        for (x, o) in row.iter_mut().enumerate() {
+-            let mut acc = T::zero();
+-            for (k, t) in taps.iter().enumerate() {
+-                let xi = (x as isize + k as isize - r).clamp(0, w as isize - 1) as usize;
+-                acc = acc.madd(src[xi], *t);
+-            }
+-            *o = acc;
+-        }
+-    });
++    let r_u = taps.len() / 2;
++    let r = r_u as isize;
++    let band_h = GAUSS_TAPS_BAND.min(h);
++    let mut a = vec![T::zero(); (band_h + 2 * r_u) * w];
+     let mut b = Image::<T>::new(w, h);
+-    par_rows(&mut b.data, w, |y, row| {
+-        for (k, t) in taps.iter().enumerate() {
+-            let yi = (y as isize + k as isize - r).clamp(0, h as isize - 1) as usize;
+-            for (o, v) in row.iter_mut().zip(&a.data[yi * w..(yi + 1) * w]) {
+-                *o = o.madd(*v, *t);
++    for y0 in (0..h).step_by(band_h) {
++        let rows = band_h.min(h - y0);
++        let need = rows + 2 * r_u;
++        let kept = if y0 > 0 && r_u > 0 {
++            a.copy_within(band_h * w..(band_h + 2 * r_u) * w, 0);
++            2 * r_u
++        } else {
++            0
++        };
++        par_rows(&mut a[kept * w..need * w], w, |j, row| {
++            let yi = ((y0 + kept + j) as isize - r).clamp(0, h as isize - 1) as usize;
++            let src = &img.data[yi * w..(yi + 1) * w];
++            for (x, o) in row.iter_mut().enumerate() {
++                let mut acc = T::zero();
++                for (k, t) in taps.iter().enumerate() {
++                    let xi = (x as isize + k as isize - r).clamp(0, w as isize - 1) as usize;
++                    acc = acc.madd(src[xi], *t);
++                }
++                *o = acc;
+             }
+-        }
+-    });
++        });
++        par_rows(&mut b.data[y0 * w..(y0 + rows) * w], w, |i, row| {
++            for (k, t) in taps.iter().enumerate() {
++                let a_row = &a[(i + k) * w..(i + k + 1) * w];
++                for (o, v) in row.iter_mut().zip(a_row) {
++                    *o = o.madd(*v, *t);
++                }
++            }
++        });
++    }
+     b
+ }
+ 
+diff --git a/crates/ui-egui/src/control.rs b/crates/ui-egui/src/control.rs
+index 5bfd0de..1298820 100644
+--- a/crates/ui-egui/src/control.rs
++++ b/crates/ui-egui/src/control.rs
+@@ -623,7 +623,7 @@ pub fn default_export_dir() -> String {
+ /// [`lightcraft_engine::export::ExportOptions::from_json`], plus `dir` (output folder) or `path`
+ /// (exact output file, single photo), `ids` (default: the selection, else the active photo).
+ pub fn export_active(app: &mut LightcraftApp, p: &Value) -> Result<Value, String> {
+-    use lightcraft_engine::export::{Destination, ExportOptions, export_batch};
++    use lightcraft_engine::export::{Destination, ExportOptions, all_failed, prepare_batch_tolerant, run_batch};
+     let p = &app.session.export_params(p)?;
+     // the format follows `path` (JPEG when it names none), and `bitDepth` is checked against it
+     let opts = ExportOptions::from_params(p).map_err(|e| e.to_string())?;
+@@ -673,12 +673,34 @@ pub fn export_active(app: &mut LightcraftApp, p: &Value) -> Result<Value, String
+     // `{album}` in the subfolder that comes out empty: in the result, and in what the background export says when
+     // it ends (the Export dialog, Export with Previous, Export with Preset)
+     let warning = lightcraft_engine::export::subfolder_album_warning(&app.session, &opts, Some(&to), ids.len());
++    // On wasm32, drop cached decoded full/preview sources before preparing a rendered export so
++    // an on-screen original is not pinned inside WebAssembly's 4 GiB address space alongside the
++    // export pipeline (originals remain in browser storage for decoding).
++    if cfg!(target_arch = "wasm32") && opts.format.is_rendered() {
++        app.session.media.clear_sources();
++    }
+     let mut out = if background {
+-        let items = lightcraft_engine::export::prepare_batch(&mut app.session, &ids, &opts)?;
++        let items = prepare_batch_tolerant(&mut app.session, &ids, &opts)?;
+         crate::export_task::start(app, items, opts, to, after, warning.clone())?
+     } else {
++        // Adapted from upstream LightCraft MIT commit c0bd4cc1: in a multi-photo foreground
++        // batch (including web exports), one failing photo records its error instead of ending
++        // the rest of the batch; fail only when every photo failed.
++        let items = prepare_batch_tolerant(&mut app.session, &ids, &opts)?;
++        let single = items.len() == 1;
+         let w = app.services.write.as_mut().ok_or("no writer")?;
+-        let files = export_batch(&mut app.session, &ids, &opts, &to, &mut |path, bytes| w(path, bytes), lightcraft_engine::export::Disk::native())?;
++        let files = run_batch(
++            items,
++            &opts,
++            &to,
++            &mut |path, bytes| w(path, bytes),
++            lightcraft_engine::export::Disk::native(),
++            single,
++            &mut |_, _| true,
++        )?;
++        if let Some(err) = all_failed(&files) {
++            return Err(err);
++        }
+         let mut out = json!({"files": files});
+         // Photos may take minutes (and waits for the permission prompt): in the desktop app on a
+         // worker, never on this (UI) thread; the app announces the outcome and
