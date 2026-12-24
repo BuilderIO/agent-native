@@ -28,7 +28,7 @@ async function shows(page, text, wanted = true) {
 }
 
 export async function peelLocal(app) {
-  const f = fixture(join(tmp, "work", "words"));
+  const f = fixture(join(tmp, "work", "stack", "words"));
   const go = (settings = trusted) => start({ ...app, name: "peel-local", folder: f.root, settings });
   let s = await go();
   let { page } = s;

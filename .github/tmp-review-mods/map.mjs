@@ -137,13 +137,20 @@ export async function mapLocal(app) {
     assert.equal(await p.text(p.left), "6 left");
     const title = async () => (await page.locator(".tab.active").innerText()).trim();
     const first = await title();
-    await page.keyboard.press("Alt+BracketRight");
-    await page.waitForFunction((t) => document.querySelector(".tab.active")?.innerText.trim() !== t, first);
+    // A binary file says so and stays behind. The next press goes on from there.
+    const go = async (key, from) => {
+      for (let i = 0; i < 3; i++) {
+        await page.keyboard.press(key);
+        await sleep(1200);
+        if ((await title()) !== from) return;
+      }
+      throw Error(key + " stays on " + from);
+    };
+    await go("Alt+BracketRight", first);
     const second = await title();
     await p.button("Toggle Reviewed").click();
     assert.equal(await p.text(p.left), "5 left");
-    await page.keyboard.press("Alt+BracketLeft");
-    await page.waitForFunction((t) => document.querySelector(".tab.active")?.innerText.trim() !== t, second);
+    await go("Alt+BracketLeft", second);
     assert(![first, second].includes(await title()), "A reviewed file came back");
     return `${first}, ${second}, ${await title()}`;
   });
