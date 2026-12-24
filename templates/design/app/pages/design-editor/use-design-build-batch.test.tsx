@@ -49,9 +49,10 @@ let root: ReturnType<typeof createRoot> | undefined;
 afterEach(() => act(() => root?.unmount()));
 
 it("picks up a build started from chat when no chat run events reach this tab", async () => {
-  root = createRoot(document.createElement("div"));
+  const mounted = createRoot(document.createElement("div"));
+  root = mounted;
   await act(async () =>
-    root!.render(
+    mounted.render(
       <QueryClientProvider client={new QueryClient()}>
         <Harness />
       </QueryClientProvider>,
