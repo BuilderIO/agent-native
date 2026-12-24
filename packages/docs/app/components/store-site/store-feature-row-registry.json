@@ -1407,7 +1407,7 @@
       },
       "freeze-panes": {
         "english": "Freeze rows and columns",
-        "name": "Congelar filas y columnas"
+        "name": "Inmovilizar filas y columnas"
       },
       "several-sheets": {
         "english": "Work across several sheets",
@@ -11391,7 +11391,7 @@
       },
       "freeze-panes": {
         "english": "Freeze rows and columns",
-        "name": "Zeilen und Spalten einfrieren"
+        "name": "Zeilen und Spalten fixieren"
       },
       "several-sheets": {
         "english": "Work across several sheets",
@@ -11423,7 +11423,7 @@
       },
       "split-column": {
         "english": "Split a column in two",
-        "name": "Spalte in zwei teilen"
+        "name": "Spalte in zwei Spalten teilen"
       },
       "dropdowns": {
         "english": "Drop-down lists in cells",
@@ -21363,7 +21363,7 @@
       },
       "format-cells": {
         "english": "Format numbers and cells",
-        "name": "格式化数字和单元格"
+        "name": "设置数字和单元格格式"
       },
       "freeze-panes": {
         "english": "Freeze rows and columns",
@@ -21379,7 +21379,7 @@
       },
       "print-sheet": {
         "english": "Print a sheet",
-        "name": "打印表格"
+        "name": "打印工作表"
       },
       "lookups": {
         "english": "Look up a value in another list",
@@ -26465,7 +26465,7 @@
       },
       "format-cells": {
         "english": "Format numbers and cells",
-        "name": "格式化數字與儲存格"
+        "name": "設定數字與儲存格格式"
       },
       "freeze-panes": {
         "english": "Freeze rows and columns",
@@ -26485,7 +26485,7 @@
       },
       "lookups": {
         "english": "Look up a value in another list",
-        "name": "在其他清單中查找值"
+        "name": "在另一個清單中尋找值"
       },
       "conditional-totals": {
         "english": "Add up only matching rows",
@@ -31359,7 +31359,7 @@
       },
       "dropdowns": {
         "english": "Drop-down lists in cells",
-        "name": "セルにドロップダウンリスト"
+        "name": "セル内のドロップダウンリスト"
       },
       "named-ranges": {
         "english": "Name cells and use the names",
@@ -36317,7 +36317,7 @@
       },
       "dropdowns": {
         "english": "Drop-down lists in cells",
-        "name": "셀에 드롭다운 목록"
+        "name": "셀 내 드롭다운 목록"
       },
       "named-ranges": {
         "english": "Name cells and use the names",
@@ -41239,7 +41239,7 @@
       },
       "format-cells": {
         "english": "Format numbers and cells",
-        "name": "संख्याएँ और सेल फ़ॉर्मेट करना"
+        "name": "संख्याएँ और सेल फ़ॉर्मेट करें"
       },
       "freeze-panes": {
         "english": "Freeze rows and columns",
@@ -41255,7 +41255,7 @@
       },
       "print-sheet": {
         "english": "Print a sheet",
-        "name": "शीट छापना"
+        "name": "शीट प्रिंट करें"
       },
       "lookups": {
         "english": "Look up a value in another list",
@@ -41263,7 +41263,7 @@
       },
       "conditional-totals": {
         "english": "Add up only matching rows",
-        "name": "केवल मेल खाने वाली पंक्तियाँ जोड़ें"
+        "name": "केवल मेल खाने वाली पंक्तियों का योग करें"
       },
       "csv": {
         "english": "Open a CSV file",
@@ -41271,7 +41271,7 @@
       },
       "tables": {
         "english": "Tables with a total row",
-        "name": "कुल पंक्ति वाली तालिकाएँ"
+        "name": "योग पंक्ति वाली तालिकाएँ"
       },
       "split-column": {
         "english": "Split a column in two",
@@ -41279,11 +41279,11 @@
       },
       "dropdowns": {
         "english": "Drop-down lists in cells",
-        "name": "कक्षों में ड्रॉप-डाउन सूचियाँ"
+        "name": "सेल में ड्रॉप-डाउन सूचियाँ"
       },
       "named-ranges": {
         "english": "Name cells and use the names",
-        "name": "कक्षों को नाम दें और नामों का उपयोग करें"
+        "name": "सेल को नाम दें और नामों का उपयोग करें"
       }
     },
     "figma": {
@@ -46293,7 +46293,7 @@
       },
       "tables": {
         "english": "Tables with a total row",
-        "name": "جداول مع صف إجمالي"
+        "name": "جداول تتضمن صف الإجمالي"
       },
       "split-column": {
         "english": "Split a column in two",
