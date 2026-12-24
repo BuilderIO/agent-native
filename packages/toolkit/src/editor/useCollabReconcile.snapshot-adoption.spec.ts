@@ -824,7 +824,11 @@ describe("useCollabReconcile — snapshot adoption", () => {
       });
     };
 
-    async function deleteWhileSaving(registers: boolean, value = ANSWER) {
+    async function deleteWhileSaving(
+      registers: boolean,
+      value = ANSWER,
+      hearsDeletionFirst = false,
+    ) {
       vi.useFakeTimers();
       const tabs = makeTabs(2, {
         visible: true,
@@ -865,7 +869,7 @@ describe("useCollabReconcile — snapshot adoption", () => {
         updatedAt: "2024-01-01T00:00:02.000Z",
       };
       tabs.setTabOptions(0, { isEditorClean: () => true });
-      tabs.renderEach([deletion, first]);
+      tabs.renderEach([deletion, hearsDeletionFirst ? deletion : first]);
       await act(async () => vi.advanceTimersByTimeAsync(100));
       tabs.renderEach([deletion, answer]);
       await act(async () => vi.advanceTimersByTimeAsync(1000));
@@ -880,8 +884,12 @@ describe("useCollabReconcile — snapshot adoption", () => {
       return { tabs, firstShown };
     }
 
-    it("stays deleted in both tabs", async () => {
-      const { tabs } = await deleteWhileSaving(true);
+    it.each([
+      ["before it hears of the deletion's save", false],
+      // As when both tabs are visible: the saved deletion is its base by then.
+      ["after it took in the deletion's save", true],
+    ])("stays deleted in both tabs, answered %s", async (_when, hears) => {
+      const { tabs } = await deleteWhileSaving(true, ANSWER, hears);
       try {
         expect(tabs.markdown()).toEqual([DELETED, DELETED]);
         expect(tabs.serverMarkdown()).toBe(DELETED);

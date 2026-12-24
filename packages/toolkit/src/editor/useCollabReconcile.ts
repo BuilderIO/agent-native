@@ -330,6 +330,9 @@ export function useCollabReconcile({
   const lastEmittedRef = useRef("");
   const lastRegisteredLocalEmissionRef = useRef<string | null>(null);
   const recentEmittedRef = useRef<string[]>([]);
+  // The saved body each registered text was written on. A newer one can become
+  // the base while the save of that text is still out.
+  const emittedOnRef = useRef(new Map<string, string>());
   const lastTypedAtRef = useRef(0);
   const lastAppliedValueRef = useRef<string | null>(null);
   const lastAppliedSerializedRef = useRef<string | null>(null);
@@ -776,11 +779,12 @@ export function useCollabReconcile({
         !holds ||
         !save ||
         save.revision !== contentRevision ||
-        save.value !== value ||
-        !holds(base.value, value, save.sent)
+        save.value !== value
       )
         return null;
-      if (holds(base.value, read(editor), save.sent))
+      const writtenOn = emittedOnRef.current.get(save.sent) ?? base.value;
+      if (!holds(writtenOn, value, save.sent)) return null;
+      if (holds(writtenOn, read(editor), save.sent))
         return { sent: save.sent, deletedSince: false };
       return recentEmittedRef.current.includes(save.sent)
         ? { sent: save.sent, deletedSince: true }
@@ -1753,6 +1757,11 @@ export function useCollabReconcile({
     if (collab && !markdown.trim()) return false;
     lastEmittedRef.current = markdown;
     pushEmittedRing(recentEmittedRef.current, markdown);
+    const writtenOn = authoritativeBaseRef.current?.value;
+    const emittedOn = emittedOnRef.current;
+    if (writtenOn !== undefined) emittedOn.set(markdown, writtenOn);
+    for (const text of emittedOn.keys())
+      if (!recentEmittedRef.current.includes(text)) emittedOn.delete(text);
     lastRegisteredLocalEmissionRef.current = markdown;
     return true;
   };
