@@ -35,7 +35,7 @@ const STATUS_HISTORY_LIMIT = 1000;
 export async function readStatusByKey(
   designId: string,
   frameId?: string,
-): Promise<Record<string, BuildRow["status"]>> {
+): Promise<Partial<Record<string, BuildRow["status"]>>> {
   // guard:allow-unscoped — callers assert access to designId first (viewer to list, editor to build)
   const history = await getDb()
     .select({
