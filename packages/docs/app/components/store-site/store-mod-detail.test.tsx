@@ -465,7 +465,7 @@ const credited = mods.flatMap((mod) => {
 
 it("covers the credit under a clip and under a still", () => {
   expect(credited.map(({ id }) => id)).toEqual(
-    expect.arrayContaining(["vscode-canvas", "excalidraw-dark"]),
+    expect.arrayContaining(["vscode-canvas", "excalidraw-slides"]),
   );
 });
 
