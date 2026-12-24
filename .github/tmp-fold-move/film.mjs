@@ -8,7 +8,7 @@ import { compare as foldCompare, foldRepo } from "./fold.mjs";
 import {
   out,
   run,
-  sleep,
+  sleep as wait,
   start,
   tmp,
   toTop,
@@ -17,7 +17,13 @@ import {
 } from "./lib.mjs";
 import { compare as moveCompare, moveRepo } from "./move.mjs";
 
+// The runner draws too few pictures a second. The takes are played and filmed eight times
+// slower, animations included, and put back to normal speed afterwards.
+let slow = 1;
+const sleep = (ms) => wait(ms * slow);
+
 export async function film(mod, app) {
+  slow = 1;
   const isFold = mod === "vscode-fold-repeats";
   const folder = isFold ? foldRepo() : moveRepo();
   const s = await start({
@@ -29,7 +35,8 @@ export async function film(mod, app) {
       "window.title": isFold
         ? "VS Code: new SDK name"
         : "VS Code: session list",
-      "window.zoomLevel": 1,
+      "window.zoomLevel": isFold ? 1 : 0,
+      "workbench.hover.delay": 60000,
       "workbench.activityBar.location": "hidden",
       "workbench.statusBar.visible": false,
       "workbench.layoutControl.enabled": false,
@@ -56,7 +63,15 @@ export async function film(mod, app) {
   const pid = s.app.process().pid;
   const id = run(tmp, windowTool, "window", String(pid));
   const still = (name) =>
-    run(tmp, "screencapture", "-x", "-o", "-l", id, join(out, name + ".png"));
+    run(
+      tmp,
+      "screencapture",
+      "-x",
+      "-o",
+      "-l",
+      id,
+      join(out, mod + "-" + name + ".png"),
+    );
 
   // The drawn pointer follows the pointer that the page gets, at the same places.
   const inner = await page.evaluate(() => [
@@ -81,14 +96,14 @@ export async function film(mod, app) {
     const begin = performance.now();
     const bend = Math.min(24, Math.hypot(x - from.x, y - from.y) * 0.08);
     for (;;) {
-      const t = Math.min(1, (performance.now() - begin) / ms);
+      const t = Math.min(1, (performance.now() - begin) / (ms * slow));
       const e = t * t * t * (t * (6 * t - 15) + 10);
       await put(
         from.x + (x - from.x) * e,
         from.y + (y - from.y) * e - Math.sin(Math.PI * e) * bend,
       );
       if (t === 1) return;
-      await sleep(8);
+      await wait(8);
     }
   }
   const press = async () => {
@@ -116,11 +131,24 @@ export async function film(mod, app) {
   still("preview-1");
   // One take for practice, so that everything it loads is ready, then the takes to choose from.
   await play();
-  for (const take of [1, 2, 3]) {
-    const ready = join(tmp, "ready-" + take);
+  slow = 8;
+  const session = await page.context().newCDPSession(page);
+  await session.send("Animation.enable");
+  await session.send("Animation.setPlaybackRate", { playbackRate: 1 / slow });
+  await page.evaluate((slow) => {
+    const now = performance.now.bind(performance);
+    const frame = requestAnimationFrame.bind(window);
+    const start = now();
+    const slower = (t) => start + (t - start) / slow;
+    performance.now = () => slower(now());
+    window.requestAnimationFrame = (work) => frame((t) => work(slower(t)));
+  }, slow);
+  page.setDefaultTimeout(60000);
+  for (const take of [1, 2]) {
+    const ready = join(tmp, `ready-${mod}-${take}`);
     const child = spawn(
       join(tmp, "record"),
-      [id, join(out, `take-${take}.mp4`), ready, "13", String(pid)],
+      [id, join(out, `${mod}-take-${take}.mp4`), ready, "85", String(pid)],
       { stdio: "inherit" },
     );
     const done = once(child, "close");
@@ -129,9 +157,9 @@ export async function film(mod, app) {
       i < 400 && !existsSync(ready) && child.exitCode === null;
       i++
     )
-      await sleep(50);
+      await wait(50);
     assert(existsSync(ready), "The recorder did not start");
-    await sleep(700);
+    await wait(1500);
     const begin = performance.now();
     await play();
     console.log(
@@ -150,12 +178,12 @@ export async function film(mod, app) {
     const begin = performance.now();
     let done = 0;
     for (;;) {
-      const t = Math.min(1, (performance.now() - begin) / ms);
+      const t = Math.min(1, (performance.now() - begin) / (ms * slow));
       const next = Math.round(distance * t * t * t * (t * (6 * t - 15) + 10));
       if (next !== done) await wheel(page, at.x, at.y, next - done);
       done = next;
       if (t === 1) return;
-      await sleep(8);
+      await wait(8);
     }
   }
   /** Where a line of code is now. Takes the match closest to the wanted height. */
@@ -185,7 +213,7 @@ export async function film(mod, app) {
   async function settled(text, y) {
     let before = await find(text, y);
     for (let i = 0; i < 20; i++) {
-      await sleep(60);
+      await wait(60);
       const now = await find(text, y);
       if (now === before) return now;
       before = now;
@@ -209,7 +237,7 @@ export async function film(mod, app) {
           : Math.round((now - y) / gain) || Math.sign(now - y);
       await wheel(page, at.x, at.y, step);
       turned += step;
-      await sleep(60);
+      await wait(60);
       const after = await settled(text, y);
       path.push([now, step, after].map((n) => Math.round(n ?? -1)).join(" "));
       if (now !== undefined && after !== undefined && after !== now)
@@ -272,6 +300,9 @@ export async function film(mod, app) {
       .locator('.editor-actions [aria-label*="Watch Code Move"]:visible')
       .first();
     await button.waitFor({ timeout: 90000 });
+    // More room for the code that moves.
+    await s.command("Toggle Files");
+    await sleep(700);
     const line = "export class SessionsFlatList";
     const landed = page.locator(".code-move-row.destination:visible").first();
     const gone = async () => {
@@ -305,13 +336,14 @@ export async function film(mod, app) {
       await press();
       await move(...rest, 900);
       await page.locator(".code-move-motion").waitFor({ state: "detached" });
-      await sleep(1000);
+      await sleep(900);
       await move(...(await center(button)), 650);
       await press();
       await move(...rest, 650);
-      await scroll(down, 900);
+      await scroll(down, 800);
       const off = await settled(line, 300);
-      if (off !== undefined) await scroll(off - 300, 300);
+      if (off !== undefined && Math.abs(off - 300) > 2)
+        await scroll(off - 300, 200);
       await bring(line, 300, false);
       await sleep(400);
     };

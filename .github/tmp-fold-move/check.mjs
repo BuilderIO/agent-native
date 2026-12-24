@@ -168,7 +168,15 @@ function tests(cwd) {
 }
 
 const both = ["vscode-fold-repeats", "vscode-code-move"];
-if (lane === "all") {
+if (lane === "film") {
+  await need("get VS Code", () => cli("install", "vscode"));
+  for (const mod of both)
+    await step("add " + mod, () => {
+      cli("add", mod, "--repo", "vscode");
+    });
+  const app = await need("build both", () => open("open", "vscode"));
+  for (const mod of both) await step("film " + mod, () => film(mod, app));
+} else if (lane === "all") {
   const all = [
     ...both,
     ...sisters,
