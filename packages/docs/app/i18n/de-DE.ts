@@ -1105,6 +1105,8 @@ const deDE = {
       },
     },
     freeAlternative: "Kostenlose Open-Source-Alternative zu {{product}}",
+    getPaused:
+      "Der Download ist pausiert, bis wir einen Absturz bei RAW-Fotos behoben haben.",
     excalidrawIntro:
       "Skizziere ein Flussdiagramm auf einem gemeinsamen Whiteboard. Füge Tidy diagram hinzu, um verbundene Formen auszurichten, oder füge Zellen aus einer Tabellenkalkulation als bearbeitbare Tabelle ein.",
     otherAlternatives: "Weitere Alternativen zu {{product}}",

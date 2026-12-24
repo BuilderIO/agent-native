@@ -1077,6 +1077,8 @@ const koKR = {
       },
     },
     freeAlternative: "{{product}}의 무료 오픈 소스 대안",
+    getPaused:
+      "RAW 사진에서 발생하는 충돌을 수정하는 동안 받기를 일시 중지했습니다.",
     excalidrawIntro:
       "공유 화이트보드에 순서도를 그려 보세요. Tidy diagram을 추가해 연결된 도형을 정렬하거나 스프레드시트의 셀을 편집 가능한 표로 붙여넣을 수 있습니다.",
     otherAlternatives: "{{product}}의 다른 대안",

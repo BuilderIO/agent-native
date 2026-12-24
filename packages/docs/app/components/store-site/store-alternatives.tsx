@@ -41,6 +41,7 @@ import {
   canPromote,
   groupForApp,
   isListed,
+  isPaused,
   isReleased,
 } from "./store-content";
 import { Customization } from "./store-customization";
@@ -1094,7 +1095,10 @@ function AppSections({
             : undefined;
         const actions = (
           <>
-            {app && <StoreActions type="app" id={app.id} />}
+            {/* The English text already says why Get is paused. */}
+            {app && (!english || isReleased(app.id)) && (
+              <StoreActions type="app" id={app.id} />
+            )}
             {found && (
               <Link to={found.path} className={outlined}>
                 {sectionCopy.full.replace("{{app}}", name)}
@@ -1410,7 +1414,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
               }
             />
           </p>
-          {single && primary && (
+          {single && primary && !isPaused(primary.id) && (
             <div className="flex flex-wrap items-center gap-5 self-start">
               <StoreActions type="app" id={primary.id} />
               {page.locale === "en-US" && primary.source && (
