@@ -35,8 +35,10 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
   matches the table's own generated total is removed too, and Undo restores it
   in one step). Changing one column's total function only touches that column's
   cell. Resizing a table with a Total Row moves its own total cells to the new
-  bottom row and refuses without mutating if the new total row is occupied or
-  has merged cells.
+  bottom row, keeps renamed columns' total formulas pointing to their new names
+  without copying totals onto newly added columns, updates the table's filter
+  range so the resized total row is never left hidden, and refuses without
+  mutating if the new total row is occupied or has merged cells.
 - Updates the About dialog description line so the modified build says it is
   based on the open-source GridCraft project rather than "Part of ArtCraft",
   while keeping the makers' names, licenses, and links.

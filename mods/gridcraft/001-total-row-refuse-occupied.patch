@@ -1,5 +1,31 @@
+diff --git a/crates/engine/src/cmd/data.rs b/crates/engine/src/cmd/data.rs
+index b53db3d..fa40eb8 100644
+--- a/crates/engine/src/cmd/data.rs
++++ b/crates/engine/src/cmd/data.rs
+@@ -26,7 +26,7 @@ mod validation;
+ pub use filter::{
+     FilterChoice, filter_by_cell_params, filter_choices, filter_choices_params, filter_choices_selection, filter_selection, filter_values,
+ };
+-pub(crate) use filter::{apply_filter, grow_autofilter, migrate_loaded_autofilters, slicer_identity_token, slicer_tile_text};
++pub(crate) use filter::{apply_criteria_range, apply_filter, grow_autofilter, migrate_loaded_autofilters, slicer_identity_token, slicer_tile_text};
+ use filter::{clear_filter, filter_by, reapply, toggle_filter};
+ use grouping::{detail, group, outline_settings, show_levels, subtotal};
+ pub use sort::sort_context;
+diff --git a/crates/engine/src/cmd/data/filter.rs b/crates/engine/src/cmd/data/filter.rs
+index 518edf8..3ea3744 100644
+--- a/crates/engine/src/cmd/data/filter.rs
++++ b/crates/engine/src/cmd/data/filter.rs
+@@ -706,7 +706,7 @@ pub(crate) fn apply_filter(wb: &mut Workbook, sheet: usize) {
+ }
+ 
+ /// Evaluates `criteria` over `af_range` on `sheet` and updates row visibility.
+-fn apply_criteria_range(wb: &mut Workbook, sheet: usize, af_range: RangeRef, criteria: &[(u32, FilterCriterion)]) {
++pub(crate) fn apply_criteria_range(wb: &mut Workbook, sheet: usize, af_range: RangeRef, criteria: &[(u32, FilterCriterion)]) {
+     let hide: Vec<(u32, bool)> = if let Some(sh) = wb.sheet(sheet) {
+         let prepared = PreparedFilter::new(sh, af_range, criteria);
+         (prepared.range.start.row.saturating_add(1)..=prepared.range.end.row).map(|row| (row, !prepared.row_passes(wb, sh, row, false))).collect()
 diff --git a/crates/engine/src/cmd/extra/data.rs b/crates/engine/src/cmd/extra/data.rs
-index cc4490e..38265a6 100644
+index cc4490e..578c411 100644
 --- a/crates/engine/src/cmd/extra/data.rs
 +++ b/crates/engine/src/cmd/extra/data.rs
 @@ -34,6 +34,31 @@ pub(super) fn table_resize(s: &mut Session, p: &Json) -> Result<Json> {
@@ -34,7 +60,44 @@ index cc4490e..38265a6 100644
          // Header text per new column (`None`: empty). Without a header row, a column that stays
          // keeps its name.
          let texts: Vec<Option<String>> = (r.start.col..=r.end.col)
-@@ -90,6 +115,28 @@ pub(super) fn table_resize(s: &mut Session, p: &Json) -> Result<Json> {
+@@ -54,20 +79,24 @@ pub(super) fn table_resize(s: &mut Session, p: &Json) -> Result<Json> {
+         let old = t.range;
+         let old_cols = t.columns.clone();
+         let header_row = t.header_row;
++        let hosts_af = sheet.autofilter.as_ref().is_some_and(|af| af.range.start.row == old.start.row && af.range.intersects(&old));
++        let had_table_filter = !t.filter.is_empty();
++        let old_filtered_rows: Vec<u32> = if hosts_af
++            && let Some(af) = &sheet.autofilter
++            && !af.criteria.is_empty()
++        {
++            (af.range.start.row.saturating_add(1)..=af.range.end.row).filter(|&row| sheet.is_row_hidden(row)).collect()
++        } else if had_table_filter && let Some(dr) = t.data_range() {
++            (dr.start.row..=dr.end.row).filter(|&row| sheet.is_row_hidden(row)).collect()
++        } else {
++            Vec::new()
++        };
+         let mut cols = Vec::with_capacity(names.len());
+         for (c, name) in (r.start.col..=r.end.col).zip(&names) {
+-            // A column that stays keeps its settings (totals, calculated formula): with a header
+-            // row it's found by name, without one by position.
+-            let existing = if header_row {
+-                // A header that was normalized into a generated name keeps the settings of the
+-                // column at its address, not of whichever column already has that name.
+-                let raw = texts.get((c - r.start.col) as usize).and_then(|x| x.as_deref());
+-                if c >= old.start.col && c <= old.end.col && raw != Some(name.as_str()) {
+-                    old_cols.get((c - old.start.col) as usize)
+-                } else {
+-                    old_cols.iter().find(|x| x.name.eq_ignore_ascii_case(name))
+-                }
+-            } else if c >= old.start.col && c <= old.end.col {
++            // A column that stays keeps the settings (totals, calculated formula) of the column
++            // at its address; a newly added column starts fresh so a duplicate header name never
++            // steals a kept column's total or formula.
++            let existing = if c >= old.start.col && c <= old.end.col {
+                 old_cols.get((c - old.start.col) as usize)
+             } else {
+                 None
+@@ -90,9 +119,85 @@ pub(super) fn table_resize(s: &mut Session, p: &Json) -> Result<Json> {
                  }
              }
          }
@@ -54,17 +117,74 @@ index cc4490e..38265a6 100644
 +                }
 +                for (i, col) in cols.iter().enumerate() {
 +                    let c = r.start.col + i as u32;
++                    let at = CellRef::new(r.end.row, c);
 +                    if c < old.start.col || c > old.end.col {
-+                        crate::cmd::insert::write_total_cell(sheet, &table_name, CellRef::new(r.end.row, c), col);
++                        crate::cmd::insert::write_total_cell(sheet, &table_name, at, col);
++                    } else if let Some(old_col) = old_cols.get((c - old.start.col) as usize)
++                        && old_col.name != col.name
++                        && crate::cmd::insert::is_table_written_total(sheet, &table_name, old_col, at)
++                    {
++                        crate::cmd::insert::write_total_cell(sheet, &table_name, at, col);
 +                    }
 +                }
 +            }
 +        }
++        let new_filter_range = if header_row {
++            r.end.row.checked_sub(u32::from(totals_row)).filter(|&end| end >= r.start.row).map(|end| RangeRef::new(r.start, CellRef::new(end, r.end.col)))
++        } else {
++            None
++        };
++        let remap_criteria = |criteria: Vec<(u32, gridcraft_model::FilterCriterion)>, old_start: u32, new_start: u32, new_end: u32| {
++            criteria
++                .into_iter()
++                .filter_map(|(off, crit)| {
++                    let abs_col = old_start.checked_add(off)?;
++                    (abs_col >= new_start && abs_col <= new_end).then(|| (abs_col - new_start, crit))
++                })
++                .collect::<Vec<_>>()
++        };
          let t = sheet.tables.get_mut(ti).ok_or_else(|| bad("table", "gone"))?;
          t.columns = cols;
          t.range = r;
++        let updated_table_filter = if had_table_filter {
++            t.filter = remap_criteria(std::mem::take(&mut t.filter), old.start.col, r.start.col, r.end.col);
++            (!t.filter.is_empty()).then(|| t.filter.clone())
++        } else {
++            None
++        };
++        if hosts_af {
++            if let Some(af) = sheet.autofilter.as_mut() {
++                if let Some(new_af_range) = new_filter_range {
++                    let old_af_start = af.range.start.col;
++                    af.criteria = remap_criteria(std::mem::take(&mut af.criteria), old_af_start, new_af_range.start.col, new_af_range.end.col);
++                    af.range = new_af_range;
++                } else {
++                    sheet.autofilter = None;
++                }
++            }
++        }
++        for row in &old_filtered_rows {
++            if let Some(info) = sheet.rows.get_mut(row) {
++                info.hidden = false;
++            }
++        }
++        if hosts_af {
++            crate::cmd::data::apply_filter(&mut cx.wb, si);
++        } else if let Some(criteria) = updated_table_filter
++            && let Some(range) = new_filter_range
++        {
++            crate::cmd::data::apply_criteria_range(&mut cx.wb, si, range, &criteria);
++        }
++        if totals_row
++            && let Some(info) = cx.sheet_mut(si)?.rows.get_mut(&r.end.row)
++        {
++            info.hidden = false;
++        }
+         cx.structural = true;
+         Ok(Json::Null)
+     })
 diff --git a/crates/engine/src/cmd/insert.rs b/crates/engine/src/cmd/insert.rs
-index cb39a20..7e6f727 100644
+index cb39a20..529ec34 100644
 --- a/crates/engine/src/cmd/insert.rs
 +++ b/crates/engine/src/cmd/insert.rs
 @@ -28,6 +28,7 @@ use chart::{chart_delete, chart_set, chart_switch, insert_chart};
@@ -75,7 +195,7 @@ index cb39a20..7e6f727 100644
  use table::{format_as_table, insert_table, table_convert, table_flag, table_rename, table_style, table_total_fn};
  pub fn specs() -> Vec<CommandSpec> {
      vec![
-@@ -794,4 +795,325 @@ mod tests {
+@@ -794,4 +795,532 @@ mod tests {
          };
          assert_eq!(stops, vec![(CfValueKind::Formula("$B$1".into()), Color::Rgb(0xABCABC)), (CfValueKind::Max, Color::Rgb(0xDEFDEF))]);
      }
@@ -399,6 +519,213 @@ index cb39a20..7e6f727 100644
 +        let sh = s.doc().unwrap().wb.active().unwrap();
 +        assert_eq!(sh.tables[0].range, RangeRef::parse("A1:B4").unwrap());
 +        assert_eq!(sh.value(CellRef::new(3, 2)).display(), "keep");
++    }
++
++    #[test]
++    fn table_resize_renamed_column_updates_subtotal_and_neighbors() {
++        let mut s = Session::new();
++        s.new_workbook();
++        s.execute("range.setValues", json!({"range": "B1", "values": [["H1", "H2", "Cost"], ["1", "2", "3"], ["4", "5", "6"]]})).unwrap();
++        s.execute("insert.table", json!({"range": "B1:D3", "header": true, "name": "T"})).unwrap();
++        s.execute("selection.set", json!({"range": "B2"})).unwrap();
++        s.execute("table.totalRow", json!({"on": true})).unwrap();
++
++        // Growing left with a duplicate header renames D1 to Cost2: D4's subtotal must follow Cost2,
++        // A4 must stay empty (not steal D's total), and turning totals off must clear D4 cleanly.
++        s.execute("cell.set", json!({"cell": "A1", "input": "Cost"})).unwrap();
++        s.execute("table.resize", json!({"table": "T", "range": "A1:D4"})).unwrap();
++        {
++            let sh = s.doc().unwrap().wb.active().unwrap();
++            assert_eq!(sh.tables[0].range, RangeRef::parse("A1:D4").unwrap());
++            assert_eq!(sh.value(CellRef::new(0, 0)).display(), "Cost");
++            assert_eq!(sh.value(CellRef::new(0, 3)).display(), "Cost2");
++            assert_eq!(sh.value(CellRef::new(3, 0)).display(), "");
++            assert_eq!(sh.value(CellRef::new(3, 1)).display(), "Total");
++            assert_eq!(sh.value(CellRef::new(3, 3)).display(), "9");
++            assert_eq!(
++                sh.cell(CellRef::new(3, 3)).and_then(|c| c.formula.as_ref()).map(|f| f.text.as_str()),
++                Some("SUBTOTAL(109,T[Cost2])")
++            );
++        }
++        s.execute("table.totalRow", json!({"table": "T", "on": false})).unwrap();
++        {
++            let sh = s.doc().unwrap().wb.active().unwrap();
++            assert_eq!(sh.value(CellRef::new(3, 1)).display(), "");
++            assert_eq!(sh.value(CellRef::new(3, 3)).display(), "");
++        }
++        // Undo turning totals off, then Undo the resize: names, range, and formula all come back.
++        s.execute("edit.undo", json!({})).unwrap();
++        let undone = s.execute("edit.undo", json!({})).unwrap();
++        assert_eq!(undone["undone"], "Resize Table");
++        {
++            let sh = s.doc().unwrap().wb.active().unwrap();
++            assert_eq!(sh.tables[0].range, RangeRef::parse("B1:D4").unwrap());
++            assert_eq!(sh.value(CellRef::new(0, 0)).display(), "Cost");
++            assert_eq!(sh.value(CellRef::new(0, 3)).display(), "Cost");
++            assert_eq!(sh.value(CellRef::new(3, 0)).display(), "");
++            assert_eq!(sh.value(CellRef::new(3, 1)).display(), "Total");
++            assert_eq!(sh.value(CellRef::new(3, 3)).display(), "9");
++            assert_eq!(
++                sh.cell(CellRef::new(3, 3)).and_then(|c| c.formula.as_ref()).map(|f| f.text.as_str()),
++                Some("SUBTOTAL(109,T[Cost])")
++            );
++        }
++
++        // Growing on both sides with two columns matching "Cost" keeps D's total on Cost2 and leaves
++        // both new columns' total cells empty.
++        s.execute("cell.set", json!({"cell": "E1", "input": "Cost"})).unwrap();
++        s.execute("table.resize", json!({"table": "T", "range": "A1:E4"})).unwrap();
++        {
++            let sh = s.doc().unwrap().wb.active().unwrap();
++            let names: Vec<&str> = sh.tables[0].columns.iter().map(|c| c.name.as_str()).collect();
++            assert_eq!(names, ["Cost", "H1", "H2", "Cost2", "Cost3"]);
++            assert_eq!(sh.value(CellRef::new(3, 0)).display(), "");
++            assert_eq!(sh.value(CellRef::new(3, 1)).display(), "Total");
++            assert_eq!(sh.value(CellRef::new(3, 3)).display(), "9");
++            assert_eq!(sh.value(CellRef::new(3, 4)).display(), "");
++        }
++
++        // Shrinking from both sides removes dropped columns' totals without touching kept ones.
++        s.execute("table.resize", json!({"table": "T", "range": "C1:D4"})).unwrap();
++        {
++            let sh = s.doc().unwrap().wb.active().unwrap();
++            assert_eq!(sh.tables[0].range, RangeRef::parse("C1:D4").unwrap());
++            assert_eq!(sh.value(CellRef::new(3, 1)).display(), "");
++            assert_eq!(sh.value(CellRef::new(3, 3)).display(), "9");
++        }
++
++        // Growing left and down together with a duplicate header clears old totals and writes the
++        // renamed column's subtotal on the new row without giving the new column a total.
++        s.execute("edit.undo", json!({})).unwrap();
++        s.execute("edit.undo", json!({})).unwrap();
++        s.execute("table.resize", json!({"table": "T", "range": "A1:D5"})).unwrap();
++        {
++            let sh = s.doc().unwrap().wb.active().unwrap();
++            assert_eq!(sh.tables[0].range, RangeRef::parse("A1:D5").unwrap());
++            assert_eq!(sh.value(CellRef::new(3, 1)).display(), "");
++            assert_eq!(sh.value(CellRef::new(3, 3)).display(), "");
++            assert_eq!(sh.value(CellRef::new(4, 0)).display(), "");
++            assert_eq!(sh.value(CellRef::new(4, 1)).display(), "Total");
++            assert_eq!(sh.value(CellRef::new(4, 3)).display(), "9");
++            assert_eq!(
++                sh.cell(CellRef::new(4, 3)).and_then(|c| c.formula.as_ref()).map(|f| f.text.as_str()),
++                Some("SUBTOTAL(109,T[Cost2])")
++            );
++        }
++    }
++
++    #[test]
++    fn table_resize_with_filter_never_leaves_total_row_hidden() {
++        let mut s = Session::new();
++        s.new_workbook();
++        s.execute("range.setValues", json!({"range": "B1", "values": [["Item", "Note", "Cost"], ["a", "x", "3"], ["b", "y", "6"]]})).unwrap();
++        s.execute("insert.table", json!({"range": "B1:D3", "header": true, "name": "T"})).unwrap();
++        s.execute("selection.set", json!({"range": "B2"})).unwrap();
++        s.execute("table.totalRow", json!({"on": true})).unwrap();
++        s.execute("table.resize", json!({"table": "T", "range": "B1:D7"})).unwrap();
++
++        // Filter column B to exclude blanks: empty data rows 4..=6 (0-based 3..=5) are hidden,
++        // while the total row 7 (0-based 6) stays visible.
++        s.execute("selection.set", json!({"range": "B1"})).unwrap();
++        s.execute("data.filterBy", json!({"column": 0, "values": ["a", "b"], "blanks": false})).unwrap();
++        {
++            let sh = s.doc().unwrap().wb.active().unwrap();
++            assert!(sh.is_row_hidden(3) && sh.is_row_hidden(4) && sh.is_row_hidden(5));
++            assert!(!sh.is_row_hidden(6));
++        }
++
++        // Shrinking to B1:D5 moves the total row to row 5 (0-based 4): it must not stay hidden,
++        // row 6 (now outside the table) must be revealed, and row 4 stays filtered out.
++        s.execute("table.resize", json!({"table": "T", "range": "B1:D5"})).unwrap();
++        {
++            let sh = s.doc().unwrap().wb.active().unwrap();
++            assert_eq!(sh.tables[0].range, RangeRef::parse("B1:D5").unwrap());
++            assert_eq!(sh.value(CellRef::new(4, 3)).display(), "9");
++            assert!(sh.is_row_hidden(3), "blank data row inside the resized table stays hidden");
++            assert!(!sh.is_row_hidden(4), "the resized total row must not be hidden");
++            assert!(!sh.is_row_hidden(5), "row below the shrunk table should not remain hidden by the filter");
++        }
++        // Reapplying the filter still leaves the total row visible.
++        s.execute("data.reapply", json!({})).unwrap();
++        {
++            let sh = s.doc().unwrap().wb.active().unwrap();
++            assert!(!sh.is_row_hidden(4), "reapplying the filter must not hide the total row");
++        }
++
++        // One Undo after the shrink (undoing reapply first) restores the larger table and hidden rows.
++        s.execute("edit.undo", json!({})).unwrap();
++        let undone = s.execute("edit.undo", json!({})).unwrap();
++        assert_eq!(undone["undone"], "Resize Table");
++        {
++            let sh = s.doc().unwrap().wb.active().unwrap();
++            assert_eq!(sh.tables[0].range, RangeRef::parse("B1:D7").unwrap());
++            assert!(sh.is_row_hidden(3) && sh.is_row_hidden(4) && sh.is_row_hidden(5));
++            assert!(!sh.is_row_hidden(6));
++            assert_eq!(sh.value(CellRef::new(6, 3)).display(), "9");
++        }
++
++        // Filter on the totals column (Cost = 3): row 3 ("6") and blank rows 4..=6 are hidden,
++        // subtotal is 3. Shrinking to B1:D5 keeps row 5 visible with subtotal 3.
++        s.execute("data.filterBy", json!({"column": 0, "clear": true})).unwrap();
++        s.execute("data.filterBy", json!({"column": 2, "values": ["3"], "blanks": false})).unwrap();
++        assert_eq!(s.doc().unwrap().wb.active().unwrap().value(CellRef::new(6, 3)).display(), "3");
++        s.execute("table.resize", json!({"table": "T", "range": "B1:D5"})).unwrap();
++        {
++            let sh = s.doc().unwrap().wb.active().unwrap();
++            assert!(sh.is_row_hidden(2) && sh.is_row_hidden(3));
++            assert!(!sh.is_row_hidden(4));
++            assert!(!sh.is_row_hidden(5));
++            assert_eq!(sh.value(CellRef::new(4, 3)).display(), "3");
++        }
++
++        // Growing left while filtered on the totals column keeps the filter on Cost (col D)
++        // and keeps row 5 visible; one Undo restores B1:D5 and its filter/rows.
++        s.execute("cell.set", json!({"cell": "A1", "input": "Extra"})).unwrap();
++        s.execute("table.resize", json!({"table": "T", "range": "A1:D5"})).unwrap();
++        s.execute("data.reapply", json!({})).unwrap();
++        {
++            let sh = s.doc().unwrap().wb.active().unwrap();
++            assert_eq!(sh.tables[0].range, RangeRef::parse("A1:D5").unwrap());
++            assert!(sh.is_row_hidden(2) && sh.is_row_hidden(3));
++            assert!(!sh.is_row_hidden(4));
++            assert_eq!(sh.value(CellRef::new(4, 3)).display(), "3");
++        }
++        s.execute("edit.undo", json!({})).unwrap();
++        let undone = s.execute("edit.undo", json!({})).unwrap();
++        assert_eq!(undone["undone"], "Resize Table");
++        {
++            let sh = s.doc().unwrap().wb.active().unwrap();
++            assert_eq!(sh.tables[0].range, RangeRef::parse("B1:D5").unwrap());
++            assert!(sh.is_row_hidden(2) && sh.is_row_hidden(3));
++            assert!(!sh.is_row_hidden(4));
++            assert_eq!(sh.value(CellRef::new(4, 3)).display(), "3");
++        }
++
++        // Growing down while filtered hides the newly exposed blank data row 5 and keeps the new
++        // total row 6 visible; shrinking horizontally to drop the filtered Cost column reveals the
++        // filtered rows and one Undo brings everything back.
++        s.execute("table.resize", json!({"table": "T", "range": "B1:D6"})).unwrap();
++        {
++            let sh = s.doc().unwrap().wb.active().unwrap();
++            assert!(sh.is_row_hidden(2) && sh.is_row_hidden(3) && sh.is_row_hidden(4));
++            assert!(!sh.is_row_hidden(5));
++            assert_eq!(sh.value(CellRef::new(5, 3)).display(), "3");
++        }
++        s.execute("table.resize", json!({"table": "T", "range": "B1:C6"})).unwrap();
++        {
++            let sh = s.doc().unwrap().wb.active().unwrap();
++            assert!(!sh.is_row_hidden(2) && !sh.is_row_hidden(3) && !sh.is_row_hidden(4) && !sh.is_row_hidden(5));
++            assert_eq!(sh.value(CellRef::new(5, 3)).display(), "");
++        }
++        let undone = s.execute("edit.undo", json!({})).unwrap();
++        assert_eq!(undone["undone"], "Resize Table");
++        {
++            let sh = s.doc().unwrap().wb.active().unwrap();
++            assert_eq!(sh.tables[0].range, RangeRef::parse("B1:D6").unwrap());
++            assert!(sh.is_row_hidden(2) && sh.is_row_hidden(3) && sh.is_row_hidden(4));
++            assert!(!sh.is_row_hidden(5));
++            assert_eq!(sh.value(CellRef::new(5, 3)).display(), "3");
++        }
 +    }
  }
 diff --git a/crates/engine/src/cmd/insert/table.rs b/crates/engine/src/cmd/insert/table.rs
