@@ -128,8 +128,6 @@ export function StoreVideo({
       {zoom ? (
         <a
           href={poster}
-          target="_blank"
-          rel="noreferrer"
           className="absolute inset-0 cursor-zoom-in rounded-[inherit]"
         >
           {image}

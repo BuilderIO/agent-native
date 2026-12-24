@@ -1,6 +1,12 @@
 // @vitest-environment jsdom
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
-import { cleanup, fireEvent, render, within } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render as testingRender,
+  within,
+} from "@testing-library/react";
+import type { ReactNode } from "react";
 import { afterEach, expect, it } from "vitest";
 
 import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
@@ -15,6 +21,14 @@ import { InterfaceGallery } from "./store-interface-gallery";
 import { PictureCredit } from "./store-picture-credit";
 
 afterEach(cleanup);
+
+function render(ui: ReactNode) {
+  return testingRender(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      {ui}
+    </AgentNativeI18nProvider>,
+  );
+}
 
 it("keeps the maker link with a translated picture label", async () => {
   const messages = await loadDocsMessages("fr-FR");

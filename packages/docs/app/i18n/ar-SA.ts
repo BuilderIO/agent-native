@@ -1085,6 +1085,7 @@ const arSA = {
       },
     },
     freeAlternative: "بديل مجاني ومفتوح المصدر لـ {{product}}",
+    terminalInstall: "التثبيت من الطرفية",
     getPaused: "التنزيل متوقف مؤقتًا إلى أن نصلح عطلًا يحدث مع صور RAW.",
     excalidrawIntro:
       "ارسم مخططًا انسيابيًا على سبورة مشتركة. أضف Tidy diagram لمحاذاة الأشكال المتصلة أو الصق خلايا من جدول بيانات على هيئة جدول قابل للتعديل.",
@@ -1374,14 +1375,14 @@ const arSA = {
     love: "يحبّ المستخدمون",
     miss: "يفتقده المستخدمون",
     countedOne:
-      "لقد احتسبنا بلاغاً من شخص واحد. تحتاج الدرجة إلى {{reportsNeeded}}.",
+      "لقد احتسبنا تعليقًا من شخص واحد. تحتاج الدرجة إلى {{reportsNeeded}} تعليقًا.",
     countedMany:
-      "لقد احتسبنا {{count}} من بلاغات الأشخاص. تحتاج الدرجة إلى {{reportsNeeded}}.",
-    reportsCount: "{{total}} تقارير",
+      "لقد احتسبنا {{count}} من التعليقات. تحتاج الدرجة إلى {{reportsNeeded}} تعليقًا.",
+    reportsCount: "{{total}} من التعليقات",
     reportsCountOne: "{{total}} تعليق",
     noReports:
       "لم نجد أي تعليقات من المستخدمين يمكن احتسابها في المنتديات العامة التي راجعناها.",
-    fewReports: "تحتاج الدرجة إلى {{reportsNeeded}} تقارير.",
+    fewReports: "تحتاج الدرجة إلى {{reportsNeeded}} تعليقًا.",
   },
   demoVideo: {
     visualPlanningAria: "عرض Agent-Native للتخطيط المرئي",

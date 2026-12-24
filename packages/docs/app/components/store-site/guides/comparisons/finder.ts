@@ -190,7 +190,7 @@ export const finder: GuideData = {
         note: "RustyFiles needs the Compare folders mod for this. muCommander: Comparing the two folders is built in.",
         sources: [
           "",
-          "https://www.agent-native.com/apps/?tab=mods&mod=rustyfiles-compare-folders",
+          "https://www.agent-native.com/apps/mods/rustyfiles-compare-folders/",
           "https://github.com/mucommander/mucommander/blob/1.6.2-1/mucommander-core/src/main/java/com/mucommander/ui/action/impl/CompareFoldersAction.java#L35",
         ],
         mod: "Compare folders",

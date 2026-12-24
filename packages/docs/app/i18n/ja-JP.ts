@@ -1107,6 +1107,7 @@ const jaJP = {
       },
     },
     freeAlternative: "{{product}} に代わる無料のオープンソースアプリ",
+    terminalInstall: "ターミナルからインストール",
     getPaused:
       "RAW 写真でクラッシュする問題を修正しているため、入手を一時停止しています。",
     excalidrawIntro:
@@ -1406,7 +1407,7 @@ const jaJP = {
     reportsCountOne: "{{total}} 件のレポート",
     noReports:
       "確認した公開フォーラムでは、集計できるユーザーレポートが見つかりませんでした。",
-    fewReports: "A評価には {{reportsNeeded}} 件のレポートが必要です。",
+    fewReports: "評価には {{reportsNeeded}} 件のレポートが必要です。",
   },
   demoVideo: {
     visualPlanningAria: "Agent-Native ビジュアルプランニングのデモ",

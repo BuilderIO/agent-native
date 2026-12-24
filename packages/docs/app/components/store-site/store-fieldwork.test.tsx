@@ -1,7 +1,16 @@
 // @vitest-environment jsdom
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
+<<<<<<< HEAD
 import { render, cleanup, within } from "@testing-library/react";
 import type { ComponentProps } from "react";
+=======
+import {
+  cleanup,
+  render as testingRender,
+  within,
+} from "@testing-library/react";
+import type { ReactNode } from "react";
+>>>>>>> 71a60dfc3aebd2113924da764b2f71e26196965e
 import { afterEach, assert, it, expect } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
@@ -23,12 +32,22 @@ import {
 
 afterEach(cleanup);
 
+<<<<<<< HEAD
 const showFeedback = (props: ComponentProps<typeof UserFeedback>) =>
   render(
     <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
       <UserFeedback {...props} />
     </AgentNativeI18nProvider>,
   );
+=======
+function render(ui: ReactNode) {
+  return testingRender(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      {ui}
+    </AgentNativeI18nProvider>,
+  );
+}
+>>>>>>> 71a60dfc3aebd2113924da764b2f71e26196965e
 
 it("gives an app with only bug reports no bar and no grade", () => {
   // oracle-change: RustyFiles now has user reports, so this uses an app with bug reports alone.

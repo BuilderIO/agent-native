@@ -945,11 +945,13 @@ function Grades({
   shown: boolean[];
 }) {
   const t = useT();
-  const grades = [0, 4, 2].flatMap((i) =>
-    shown[i + 1] && product.cells[i]?.value != null
-      ? [[gradeColumns[i + 1], product.cells[i].value] as const]
-      : [],
-  );
+  const grades = [0, 4, 2].flatMap((i) => {
+    const column = gradeColumns.at(i + 1);
+    const value = product.cells[i]?.value;
+    return column !== undefined && shown[i + 1] && value != null
+      ? [[column, value] as const]
+      : [];
+  });
   if (!grades.length) return null;
   return (
     <dl className="m-0 flex flex-wrap gap-x-6 gap-y-3 text-sm">

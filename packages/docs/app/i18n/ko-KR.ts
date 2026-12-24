@@ -1103,6 +1103,7 @@ const koKR = {
       },
     },
     freeAlternative: "{{product}}의 무료 오픈 소스 대안",
+    terminalInstall: "터미널에서 설치",
     getPaused:
       "RAW 사진에서 발생하는 충돌을 수정하는 동안 받기를 일시 중지했습니다.",
     excalidrawIntro:
@@ -1383,14 +1384,14 @@ const koKR = {
     love: "사용자가 좋아하는 점",
     miss: "사용자가 아쉬워하는 점",
     countedOne:
-      "한 사람의 신고를 집계했습니다. 등급 산정 기준은 {{reportsNeeded}}건입니다.",
+      "한 사람의 후기 1건을 집계했습니다. 등급을 받으려면 {{reportsNeeded}}개의 후기가 필요합니다.",
     countedMany:
-      "{{count}}명의 신고를 집계했습니다. 등급 산정 기준은 {{reportsNeeded}}건입니다.",
-    reportsCount: "{{total}}개 신고",
+      "{{count}}명의 후기를 집계했습니다. 등급을 받으려면 {{reportsNeeded}}개의 후기가 필요합니다.",
+    reportsCount: "후기 {{total}}개",
     reportsCountOne: "후기 {{total}}개",
     noReports:
       "저희가 확인한 공개 포럼에서 집계할 수 있는 사용자 후기를 찾지 못했습니다.",
-    fewReports: "등급을 받으려면 신고 {{reportsNeeded}}개가 필요합니다.",
+    fewReports: "등급을 받으려면 {{reportsNeeded}}개의 후기가 필요합니다.",
   },
   demoVideo: {
     visualPlanningAria: "Agent-Native 시각적 계획 데모",

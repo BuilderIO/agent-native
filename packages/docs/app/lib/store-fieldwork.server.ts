@@ -7122,7 +7122,7 @@ const reports: Partial<Record<string, Report>> = {
           note: "TinyPNG takes 20 pictures a session on the free plan. Squoosh opens one. The free Compress multiple images mod adds it to the copy of Squoosh you run in Agent-Native, and saves JPEGs only.",
           sources: [
             "https://tinypng.com/pricing/web",
-            "https://www.agent-native.com/apps/?tab=mods&mod=squoosh-batch-compression",
+            "https://www.agent-native.com/apps/mods/squoosh-batch-compression/",
           ],
           mod: "Compress multiple images",
         },

@@ -1136,6 +1136,7 @@ const frFR = {
       },
     },
     freeAlternative: "Alternative gratuite et open source à {{product}}",
+    terminalInstall: "Installer depuis le terminal",
     getPaused:
       "Le téléchargement est suspendu le temps de corriger un plantage avec les photos RAW.",
     excalidrawIntro:
@@ -1447,14 +1448,14 @@ const frFR = {
     love: "Ce que les utilisateurs adorent",
     miss: "Ce que les utilisateurs regrettent",
     countedOne:
-      "Nous avons pris en compte le signalement d’une personne. Une note nécessite {{reportsNeeded}}.",
+      "Nous avons pris en compte l’avis d’une personne. Une note nécessite {{reportsNeeded}}.",
     countedMany:
-      "Nous avons pris en compte les signalements de {{count}} personnes. Une note nécessite {{reportsNeeded}}.",
-    reportsCount: "{{total}} signalements",
+      "Nous avons pris en compte les avis de {{count}} personnes. Une note nécessite {{reportsNeeded}}.",
+    reportsCount: "{{total}} avis",
     reportsCountOne: "{{total}} avis",
     noReports:
       "Nous n’avons trouvé aucun avis d’utilisateur à comptabiliser dans les forums publics que nous avons consultés.",
-    fewReports: "Une note requiert {{reportsNeeded}} signalements.",
+    fewReports: "Une note requiert {{reportsNeeded}} avis.",
   },
   demoVideo: {
     visualPlanningAria: "Démo de planification visuelle Agent-Native",
