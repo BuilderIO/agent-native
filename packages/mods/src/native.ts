@@ -117,7 +117,13 @@ function buildCode(cwd: string, env: NodeJS.ProcessEnv) {
       version +
       ". Check npm access and try again.",
   );
-  const buildEnv = { ...env, PATH: tools.PATH };
+  // Only VS Code's own web tests use this 171 MB browser, and its download
+  // is refused in some places.
+  const buildEnv = {
+    ...env,
+    PATH: tools.PATH,
+    PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1",
+  };
   buildStep(cwd, buildEnv, "Installing dependencies", [
     "pnpm",
     "install",
