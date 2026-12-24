@@ -17,7 +17,7 @@ import {
   withoutPictures,
 } from "./guides";
 import { guideData, sharedEntry } from "./guides/comparisons";
-import { pictureCredit } from "./guides/picture-credits";
+import { needsCredit, pictureCredit } from "./guides/picture-credits";
 import { GuideStudies } from "./guides/studies";
 import {
   alternatives,
@@ -741,6 +741,7 @@ function heroWindows({
           ...image,
           ...(clip && {
             clip,
+            creditsClip: needsCredit(clip.src),
             alt: page.locale === "en-US" ? clip.alt : app.name,
           }),
         },
