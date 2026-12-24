@@ -33,6 +33,17 @@ export const googleChrome: GuideData = {
         ],
       },
       {
+        id: "translate",
+        name: "Translate a page",
+        values: ["verified", "verified", "verified"],
+        note: "Chrome, Brave and Zen translate a whole page without an add-on.",
+        sources: [
+          "https://library.etbi.ie/ps/it/browsers2",
+          "https://brave.com/blog/brave-translate-expansion/",
+          "https://docs.zen-browser.app/user-manual/translate",
+        ],
+      },
+      {
         id: "import-your-bookmarks",
         name: "Import your bookmarks",
         values: ["verified", "verified", "verified"],
@@ -44,6 +55,17 @@ export const googleChrome: GuideData = {
         note: "",
       },
       {
+        id: "profiles",
+        name: "Keep people or work apart",
+        values: ["verified", "verified", "unknown"],
+        note: "Chrome and Brave keep separate profiles with their own bookmarks, history and sign-ins.",
+        sources: [
+          "https://taboverview.com/blog/chrome-profiles",
+          "https://community.brave.com/t/move-brave-profiles-to-a-new-computer/110393",
+          "",
+        ],
+      },
+      {
         id: "tab-groups",
         name: "Tab groups",
         values: ["verified", "verified", "verified"],
@@ -52,6 +74,17 @@ export const googleChrome: GuideData = {
           "https://github.com/chromium/chromium/blob/ed314cdfeffb12f31d1c58212da593393b58576e/chrome/browser/ui/views/tabs/tab_group_header.cc",
           "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md",
           "https://github.com/zen-browser/desktop/blob/1.27.1b/src/zen/folders/ZenFolders.mjs#L455-L478",
+        ],
+      },
+      {
+        id: "reading-list",
+        name: "Save a page to read later",
+        values: ["verified", "verified", "partial"],
+        note: "Chrome and Brave have a separate reading list for pages saved to read later. Zen saves ordinary bookmarks instead.",
+        sources: [
+          "https://www.tabrecap.com/guides/save-tabs-in-chrome",
+          "https://github.com/brave/brave-core/pull/13769",
+          "https://docs.zen-browser.app/user-manual/bookmarks",
         ],
       },
       {

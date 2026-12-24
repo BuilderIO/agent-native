@@ -34,6 +34,28 @@ export const googleSheets: GuideData = {
         tested: [2],
       },
       {
+        id: "freeze-panes",
+        name: "Freeze rows and columns",
+        values: ["verified", "verified", "verified"],
+        note: "All three freeze the header row and first column while you scroll. Google Sheets freezes up to the current row from the View menu.",
+        sources: [
+          "https://workforce.libretexts.org/Bookshelves/Information_Technology/Computer_Applications/Workplace_Software_and_Skills_(OpenStax)/09%3A_Working_with_Spreadsheets/9.08%3A_Formatting_and_Templates_in_Google_Sheets",
+          "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/parity-checklist.md",
+          "https://github.com/dream-num/univer/blob/v1.6.3/packages/sheets/src/facade/f-worksheet.ts#L1920-L1936",
+        ],
+      },
+      {
+        id: "several-sheets",
+        name: "Work across several sheets",
+        values: ["verified", "verified", "verified"],
+        note: "All three add sheets and move or copy them, and a formula on one sheet can read another sheet.",
+        sources: [
+          "https://workforce.libretexts.org/Bookshelves/Information_Technology/Computer_Applications/Workplace_Software_and_Skills_(OpenStax)/09:_Working_with_Spreadsheets/9.05:_Google_Sheets_Basics",
+          "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/parity-checklist.md",
+          "https://github.com/dream-num/univer/blob/v1.6.3/packages/sheets/src/facade/f-workbook.ts#L387",
+        ],
+      },
+      {
         id: "sorting-and-filtering",
         name: "Sorting and filtering",
         values: ["verified", "verified", "verified"],
@@ -42,6 +64,17 @@ export const googleSheets: GuideData = {
           "https://support.google.com/docs/answer/3540681?hl=en",
           `${GRIDCRAFT}target-app-parity.md`,
           `${UNIVER}filter`,
+        ],
+      },
+      {
+        id: "conditional-formatting",
+        name: "Color cells by their value",
+        values: ["verified", "verified", "verified"],
+        note: "All three color entries by their values with a rule you set, such as more than 100. The matching entries change color when values change.",
+        sources: [
+          "https://workforce.libretexts.org/Bookshelves/Information_Technology/Computer_Applications/Workplace_Software_and_Skills_(OpenStax)/09%3A_Working_with_Spreadsheets/9.08%3A_Formatting_and_Templates_in_Google_Sheets",
+          "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/parity-checklist.md",
+          "https://github.com/dream-num/univer/blob/v1.6.3/README.md",
         ],
       },
       {

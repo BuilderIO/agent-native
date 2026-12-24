@@ -29,6 +29,28 @@ export const pitch: GuideData = {
         ],
       },
       {
+        id: "themes",
+        name: "Give a whole deck one look",
+        values: ["verified", "partial", "verified"],
+        note: "Pitch and DeckCraft give a whole deck one look with themes or slide styles that set colors and fonts. In Open Slide, a theme is a recipe the agent follows when it writes slides, so the look comes from the recipe rather than a switch you flip.",
+        sources: [
+          "https://help.pitch.com/en/articles/4059534-create-your-own-slide-style",
+          "https://open-slide.dev/docs/core-feature/themes",
+          "https://github.com/storytold/deckcraft/blob/v0.20.0/README.md",
+        ],
+      },
+      {
+        id: "share-link",
+        name: "Share a deck with a link",
+        values: ["partial", "partial", "partial"],
+        note: "Pitch shares a deck by link, but that needs a paid plan, and the sender can ask viewers for their email. DeckCraft and Open Slide export files or a static site instead of a viewing link.",
+        sources: [
+          "https://help.pitch.com/en/articles/3748926-share-an-external-link-to-your-presentation",
+          "https://github.com/open-slide/open-slide#readme",
+          "https://github.com/storytold/deckcraft/blob/v0.20.0/README.md",
+        ],
+      },
+      {
         id: "speaker-view",
         name: "Speaker view",
         values: ["verified", "verified", "partial"],
@@ -50,6 +72,17 @@ export const pitch: GuideData = {
           "https://github.com/storytold/deckcraft/blob/v0.20.0/README.md",
         ],
         tested: [0],
+      },
+      {
+        id: "tables-and-charts",
+        name: "Add tables and charts",
+        values: ["verified", "partial", "partial"],
+        note: "Pitch adds an editable table and an editable chart whose numbers you type in. DeckCraft inserts tables and charts, but editing chart data is limited. Open Slide has no chart tool you click; its agent writes slides page by page.",
+        sources: [
+          "https://help.pitch.com/en/articles/4156744-create-and-edit-tables",
+          "https://github.com/open-slide/open-slide#readme",
+          "https://github.com/storytold/deckcraft/blob/v0.20.0/docs/parity-checklist.md",
+        ],
       },
       {
         id: "pdf-export",

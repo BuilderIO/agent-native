@@ -29,6 +29,17 @@ export const audition: GuideData = {
         ],
       },
       {
+        id: "fades",
+        name: "Fades and crossfades",
+        values: ["verified", "verified", "verified"],
+        note: "All three fade a clip in and out and crossfade two clips where they meet. SoundCraft draws fades from the clip corners in five shapes.",
+        sources: [
+          "https://guides.lib.utc.edu/audition",
+          "https://www.audacityteam.org/manual/effects/fading/",
+          "https://github.com/storytold/soundcraft/blob/v0.21.0/README.md",
+        ],
+      },
+      {
         id: "multitrack",
         name: "Mixing several tracks",
         values: ["verified", "verified", "verified"],
@@ -49,6 +60,17 @@ export const audition: GuideData = {
           "https://helpx.adobe.com/audition/desktop/effects-reference/noise-reduction-restoration-effects.html",
           "https://www.audacityteam.org/manual/effects/noise-removal-and-repair/noise-reduction",
           "https://github.com/storytold/soundcraft/blob/v0.21.0/docs/plugin-parity.md",
+        ],
+      },
+      {
+        id: "loudness",
+        name: "Match loudness between recordings",
+        values: ["verified", "partial", "unknown"],
+        note: "Adobe Audition matches loudness across several clips at once. Audacity applies one gain change to the selection you make, so you match clips one selection at a time.",
+        sources: [
+          "https://guides.lib.utc.edu/audition",
+          "https://www.audacityteam.org/manual/effects/volume-and-compression/loudness-normalisation/",
+          "",
         ],
       },
       {

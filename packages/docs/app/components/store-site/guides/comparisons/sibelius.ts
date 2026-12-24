@@ -29,6 +29,28 @@ export const sibelius: GuideData = {
         ],
       },
       {
+        id: "chords-and-lyrics",
+        name: "Chord symbols and lyrics",
+        values: ["verified", "verified", "verified"],
+        note: "All three add chord symbols and lyrics that stay with the notes. LilyPond writes them in code, MuseScore Studio and Sibelius attach them to the notes you select.",
+        sources: [
+          "https://sibaccess.github.io/Part-I-Opening-and-Editing-a-Score/",
+          "https://handbook.musescore.org/text/chord-symbols",
+          "https://github.com/lilypond/lilypond/blob/v2.26.0/Documentation/en/notation/chords.itely",
+        ],
+      },
+      {
+        id: "playing-marks",
+        name: "Dynamics, slurs and articulations",
+        values: ["verified", "verified", "verified"],
+        note: "All three add dynamics, slurs and articulations to notes. LilyPond writes them as commands after notes, while MuseScore Studio and Sibelius attach them from palettes or the keypad.",
+        sources: [
+          "https://sibaccess.github.io/Part-I-Opening-and-Editing-a-Score/",
+          "https://handbook.musescore.org/notation/expressive-markings/dynamics-and-hairpins",
+          "https://github.com/lilypond/lilypond/blob/v2.26.0/Documentation/en/notation/expressive.itely",
+        ],
+      },
+      {
         id: "breaks",
         name: "Choosing page and line breaks",
         values: ["verified", "verified", "verified"],
@@ -40,6 +62,17 @@ export const sibelius: GuideData = {
         ],
       },
       {
+        id: "repeats",
+        name: "Repeats and rehearsal marks",
+        values: ["verified", "verified", "verified"],
+        note: "All three add repeat bars, first and second endings and rehearsal marks.",
+        sources: [
+          "https://online.berklee.edu/courses/music-notation-and-score-preparation-using-sibelius-ultimate",
+          "https://handbook.musescore.org/notation/repeats/repeat-signs",
+          "https://github.com/lilypond/lilypond/blob/v2.26.0/Documentation/en/notation/repeats.itely",
+        ],
+      },
+      {
         id: "pdf-parts",
         name: "Printing parts as PDF",
         values: ["verified", "verified", "verified"],
@@ -48,6 +81,17 @@ export const sibelius: GuideData = {
           "https://resources.avid.com/SupportFiles/Sibelius/2024.3/Sibelius_Reference.pdf#page=16",
           "https://handbook.musescore.org/en_gb/basics/parts",
           "https://github.com/lilypond/lilypond/blob/v2.26.0/Documentation/en/notation/input.itely",
+        ],
+      },
+      {
+        id: "transpose",
+        name: "Transpose a score or part",
+        values: ["unknown", "verified", "verified"],
+        note: "LilyPond transposes music by an interval in code. MuseScore Studio transposes a selection, or the whole score if nothing is selected.",
+        sources: [
+          "",
+          "https://handbook.musescore.org/notation/pitch/transposition",
+          "https://github.com/lilypond/lilypond/blob/v2.26.0/Documentation/en/notation/pitches.itely",
         ],
       },
       {
