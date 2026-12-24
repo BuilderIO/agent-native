@@ -204,6 +204,7 @@ it("keeps sources and feature cells aligned with the products in each English gu
         // oracle-change: The Premiere Pro and Final Cut Pro guides cite the scoring section for our own FilmCraft checks.
         // oracle-change: The Apple Notes, PowerPoint and Finder guides cite it for features we tried in those apps.
         // oracle-change: The Google Sheets and Notion guides cite it for features we tried in Univer Sheets and Notion.
+        // oracle-change: The Word guide cites it for opening and printing documents, which we tried in the apps.
         else if (
           [
             "premiere-pro",
@@ -213,6 +214,7 @@ it("keeps sources and feature cells aligned with the products in each English gu
             "finder",
             "google-sheets",
             "notion",
+            "word",
           ].includes(guide.slug) &&
           url.startsWith("#")
         )
