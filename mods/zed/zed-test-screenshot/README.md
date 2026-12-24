@@ -97,6 +97,6 @@ To remove everything, delete these as well:
 - `~/.agent-native/apps/zed`, about 1.3 GB. It holds the source, the app, its settings and any saved sign-ins.
 - `~/Library/Logs/My-Editor` and `~/Library/Caches/My-Editor`
 - `~/.cargo/registry` and `~/.cargo/git`, about 1.5 GB of downloaded Rust packages. Other Rust projects use them too and download them again.
-- Rust 1.100.0, unless you use it elsewhere: `rustup toolchain uninstall 1.100.0`
+- Rust 1.100.0, about 1 GB, unless you use it elsewhere: `rustup toolchain uninstall 1.100.0`
 
 The editor changes use [Zed's GPL-3.0-or-later license](https://github.com/zed-industries/zed/blob/3b41dc26161f439597e42a189131869c46775d8c/LICENSE-GPL). [Source and license details](../SOURCE.md).
