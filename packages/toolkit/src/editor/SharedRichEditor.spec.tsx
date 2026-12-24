@@ -258,6 +258,59 @@ describe("SharedRichEditor remote collaboration updates", () => {
     vi.unstubAllGlobals();
   });
 
+  it("keeps the fallback on screen until the server's seed arrives", async () => {
+    const ydoc = new Y.Doc();
+    const seedDoc = new Y.Doc();
+    const seedEditor = new CoreEditor({
+      extensions: createRichMarkdownExtensions({
+        dialect: "gfm",
+        ydoc: seedDoc,
+      }),
+    });
+    seedEditor.commands.setContent("Hello");
+    seedEditor.destroy();
+    let deliverSeed!: (state: Uint8Array) => void;
+    const seed = new Promise<Uint8Array>((resolve) => {
+      deliverSeed = resolve;
+    });
+    const requestInitialSeed = vi.fn(() => seed);
+    const surface = () =>
+      container.querySelector<HTMLElement>(".an-rich-md-wrapper");
+    const settle = () =>
+      act(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      });
+    try {
+      act(() =>
+        root.render(
+          <SharedRichEditor
+            value="Hello"
+            onChange={() => undefined}
+            ydoc={ydoc}
+            collabSynced
+            requestInitialSeed={requestInitialSeed}
+            seedFallback={<p data-testid="fallback">Hello</p>}
+            dragHandle={false}
+          />,
+        ),
+      );
+      expect(container.querySelector("[data-testid=fallback]")).not.toBeNull();
+      await settle();
+      expect(requestInitialSeed).toHaveBeenCalledOnce();
+      expect(container.querySelector("[data-testid=fallback]")).not.toBeNull();
+      expect(surface()?.style.display).toBe("none");
+
+      deliverSeed(Y.encodeStateAsUpdate(seedDoc));
+      await settle();
+      expect(container.querySelector("[data-testid=fallback]")).toBeNull();
+      expect(surface()?.style.display).toBe("");
+      expect(surface()?.textContent).toContain("Hello");
+    } finally {
+      seedDoc.destroy();
+      ydoc.destroy();
+    }
+  });
+
   it("reports a collaborator's text arriving through the live document", async () => {
     const ydoc = new Y.Doc();
     const peerDoc = new Y.Doc();

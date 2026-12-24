@@ -49,6 +49,7 @@ import {
   useRef,
   useState,
   type MutableRefObject,
+  type ReactNode,
 } from "react";
 import { toast } from "sonner";
 import { encodeStateAsUpdate } from "yjs";
@@ -710,6 +711,7 @@ export function PlanDocumentEditor({
   onBlocksChange,
   onVisualQuestionsSubmit,
   sharedCollabDoc,
+  readingView,
   blocksReaderRef,
   documentWriterRef,
 }: {
@@ -747,6 +749,8 @@ export function PlanDocumentEditor({
     UseCollaborativeDocResult,
     "ydoc" | "awareness" | "isSynced" | "initialization" | "requestSync"
   >;
+  /** Stays on screen until the live document has its content. */
+  readingView?: ReactNode;
 }) {
   const t = useT();
   const { uploadImage, storagePrompt } = usePlanImageUpload(planId);
@@ -1553,6 +1557,7 @@ export function PlanDocumentEditor({
           requestCollabSync={ydoc ? requestCollabSync : undefined}
           onRemoteSnapshotChange={handleRemoteDocChange}
           onInitialSeedError={onInitialSeedError}
+          seedFallback={readingView}
           initialAppliedUpdatedAt={null}
           wrapperClassName={WRAPPER_CLASS}
           className="plan-document-editor-surface"
