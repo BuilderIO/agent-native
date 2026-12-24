@@ -154,8 +154,8 @@ const index = {
         title: modName(id),
         summary: modSummary(id),
         url:
-          "https://www.agent-native.com/apps/" +
-          (hasPublicModPage(mod) ? "mods/" + id + "/" : "?tab=mods&mod=" + id),
+          "https://www.agent-native.com/apps/mods/" +
+          (hasPublicModPage(mod) ? id + "/" : ""),
         status: packages.has(id) ? "source" : "desktop",
         source: packages.get(id),
       };
@@ -178,18 +178,13 @@ async function formatted(file: string, value: unknown) {
 }
 const output = "../docs/public/mods/index.json";
 const code = await formatted(output, index);
-// The website shows a command for these instead of a link to Desktop.
+// The website shows a terminal command for these.
 const commandMods = "../docs/app/components/store-site/store-command-mods.json";
 writeFileSync(
   commandMods,
   await formatted(
     commandMods,
-    mods
-      .filter(
-        ({ id, app }) =>
-          packages.has(id) && nativeApps.some((native) => native.id === app),
-      )
-      .map(({ id }) => id),
+    mods.filter(({ id }) => packages.has(id)).map(({ id }) => id),
   ),
 );
 writeFileSync(

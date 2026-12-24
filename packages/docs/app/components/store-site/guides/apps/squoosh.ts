@@ -99,7 +99,7 @@ export const squoosh: AppGuide = {
         "Mod: ",
         {
           text: "Compress multiple images",
-          href: "https://www.agent-native.com/apps/?tab=mods&mod=squoosh-batch-compression",
+          href: "https://www.agent-native.com/apps/mods/squoosh-batch-compression/",
         },
         ". Photos: ",
         {

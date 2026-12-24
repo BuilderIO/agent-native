@@ -367,7 +367,7 @@ export const tldraw: GuideData = {
       "Does Excalidraw have pages?",
       "**No.** Put each topic in its own frame on one large canvas. The Present frames mod lets you step through them with the arrow keys. Plus lets you keep separate drawings in folders.",
       "Get the Present frames mod",
-      "https://www.agent-native.com/apps/?tab=mods&mod=excalidraw-slides",
+      "https://www.agent-native.com/apps/mods/excalidraw-slides/",
     ],
     [
       "Where do my Excalidraw drawings live?",

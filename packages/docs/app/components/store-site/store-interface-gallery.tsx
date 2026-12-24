@@ -49,12 +49,7 @@ export function InterfaceGallery({
           />
         </div>
       ) : (
-        <a
-          href={slide.src}
-          target="_blank"
-          rel="noreferrer"
-          className="block cursor-zoom-in"
-        >
+        <a href={slide.src} className="block cursor-zoom-in">
           <StoreScreenshot
             src={slide.src}
             hero={Boolean(name)}
