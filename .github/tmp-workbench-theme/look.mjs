@@ -2,7 +2,7 @@
 // Runs only inside the offline firewall group on a disposable GitHub Mac. The chats go to an offline stand-in, never to an
 // account. The public log gets fixed names, numbers and yes or no, each line with the patch it is about. Everything written
 // here stays on the runner: stage.mjs later picks the named pictures of a part that passed.
-// The parts run one after another, and nothing follows one that didn't pass:
+// The parts run one after another, and nothing follows one that didn't pass. `unit` has a workflow and a Mac of its own:
 //   unit:     types, unit tests, and the new tests with the old rule put back
 //   chat:     both windows with a chat, a typed draft and every kind of theme. The setting off and on.
 //   themes:   starts in light, in high contrast and by the Mac's setting
@@ -1134,7 +1134,7 @@ const runAll = (names) =>
 /** `after` is the part that has to be over and green before this one starts. */
 const phases = {
   unit: { version: "new", names: [] },
-  chat: { version: "new", names: ["still", "chat"], after: "unit" },
+  chat: { version: "new", names: ["still", "chat"] },
   themes: { version: "new", names: ["light", "compare", "mac"], after: "chat" },
   old: { version: "old", names: ["old"], after: "themes" },
   plain: { version: "none", names: ["plain", "plainSolarized"], after: "old" },

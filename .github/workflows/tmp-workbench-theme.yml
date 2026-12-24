@@ -71,14 +71,8 @@ jobs:
 
       # Every step from here on needs all steps before it. After a failure there is no other part and no other picture.
 
-      - name: Check types and run the unit tests, also with the old rule, offline
-        id: unit
-        timeout-minutes: 23
-        run: bash "$LOOK/offline.sh" unit
-
       - name: Follow both windows with a chat through every kind of theme, offline
         id: chat
-        if: ${{ steps.unit.outputs.network_restored == 'true' }}
         timeout-minutes: 23
         run: bash "$LOOK/offline.sh" chat
       - name: Pick the pictures of "chat"
@@ -181,4 +175,4 @@ jobs:
       # A skipped part leaves the job green, so this counts them.
       - name: Every part passed
         run: |
-          for part in unit chat themes old plain more old-repo; do test "$(cat "$RUNNER_TEMP/local/$part.ok")" = "$part"; done
+          for part in chat themes old plain more old-repo; do test "$(cat "$RUNNER_TEMP/local/$part.ok")" = "$part"; done
