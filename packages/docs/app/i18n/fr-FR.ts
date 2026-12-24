@@ -276,7 +276,7 @@ const frFR = {
       "excalidraw-code-window": {
         task: "Montre une fonction à côté de ton schéma",
         workflow:
-          "Clique sur le bouton Code Window dans la barre d’outils. Une fenêtre avec un exemple de code apparaît à un endroit libre du tableau, par exemple sous les blocs Build et Ship ici. Double-clique sur le code, sélectionne tout et tape le tien. Appuie sur Échap pour terminer et voir la coloration syntaxique. Pour retirer la fenêtre, sélectionne-la et appuie sur Suppr.",
+          "Clique sur le bouton Code Window dans la barre d’outils. Une fenêtre avec un exemple de code apparaît à un endroit libre du tableau, ici entre la liste des affaires à emporter et la photo. Double-clique sur le code, sélectionne tout et tape le tien. Appuie sur Échap pour terminer et voir la coloration syntaxique. Pour retirer la fenêtre, sélectionne-la et appuie sur Suppr.",
         alt: "Un schéma Excalidraw d’un envoi de photo à côté d’une fenêtre de code sombre contenant une fonction TypeScript qui vérifie l’espace libre et enregistre la photo.",
       },
       "photocraft-history-wipe": {

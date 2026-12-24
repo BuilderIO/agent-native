@@ -273,7 +273,7 @@ const esES = {
       "excalidraw-code-window": {
         task: "Muestra una función junto a tu diagrama",
         workflow:
-          "Haz clic en el botón de ventana de código de la barra de herramientas. Aparece una ventana con código de ejemplo en un espacio libre del lienzo, como aquí, debajo de las cajas Build y Ship. Haz doble clic en el código, selecciónalo todo y escribe el tuyo. Pulsa Escape para terminar y ver los colores de sintaxis. Para quitar la ventana, selecciónala y pulsa Supr.",
+          "Haz clic en el botón de ventana de código de la barra de herramientas. Aparece una ventana con código de ejemplo en un espacio libre del lienzo, aquí entre la lista de equipaje y la foto. Haz doble clic en el código, selecciónalo todo y escribe el tuyo. Pulsa Escape para terminar y ver los colores de sintaxis. Para quitar la ventana, selecciónala y pulsa Supr.",
         alt: "Un diagrama de Excalidraw sobre la subida de una foto junto a una ventana de código oscura con una función de TypeScript que comprueba el espacio libre y guarda la foto.",
       },
       "photocraft-history-wipe": {

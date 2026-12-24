@@ -492,6 +492,12 @@ credits.set("/store-preview/mods/excalidraw-select-branch.mp4", {
   href: "https://www.loc.gov/item/2011630340/",
   suffix: ", Prints and Photographs Division. Cropped.",
 });
+credits.set("/store-preview/mods/excalidraw-code-window.mp4", {
+  prefix: "Photo: Heceta Head Lighthouse, Yachats, Oregon. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011630340/",
+  suffix: ", Prints and Photographs Division. Cropped.",
+});
 credits.set("/store-preview/mods/openpencil-preview-breakpoints.mp4", {
   prefix: "Shop and prices made up. Product photos: ",
   maker: "Cleveland Museum of Art",

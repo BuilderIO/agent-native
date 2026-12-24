@@ -16,13 +16,13 @@ export type ModClip = StoreClip & { alone?: { poster: string; alt: string } };
 
 const siteClips: Record<string, ModClip> = {
   "excalidraw-code-window": {
-    src: "/store-preview/mods/excalidraw-code-window.mp4?v=4f567c591e",
+    src: "/store-preview/mods/excalidraw-code-window.mp4?v=158e9852ac",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/excalidraw-code-window-result.webp?v=18c84a5dbf",
-      alt: "A dark code window with sample code appears on a launch plan board. The sample is selected, a short function is typed in its place, and the window is removed.",
+        "/store-preview/mods/excalidraw-code-window-result.webp?v=7c0572676f",
+      alt: "Oregon coast trip board in Excalidraw. A dark code window opens, its sample code is replaced with a short TypeScript trip list, and then the window is removed.",
     },
   },
   "excalidraw-highlight-words": {

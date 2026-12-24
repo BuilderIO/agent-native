@@ -273,7 +273,7 @@ const deDE = {
       "excalidraw-code-window": {
         task: "Eine Funktion neben deinem Diagramm zeigen",
         workflow:
-          "Klicke in der Werkzeugleiste auf die Schaltfläche Code Window. Ein Fenster mit Beispielcode erscheint an einer freien Stelle auf der Zeichenfläche, hier zum Beispiel unter den Feldern Build und Ship. Doppelklicke den Code, markiere alles und tippe deinen eigenen ein. Drücke Escape, um abzuschließen und die Syntaxfarben zu sehen. Um das Fenster zu entfernen, wähle es aus und drücke Entf.",
+          "Klicke in der Werkzeugleiste auf die Schaltfläche Code Window. Ein Fenster mit Beispielcode erscheint an einer freien Stelle auf der Zeichenfläche, hier zwischen der Packliste und dem Foto. Doppelklicke den Code, markiere alles und tippe deinen eigenen ein. Drücke Escape, um abzuschließen und die Syntaxfarben zu sehen. Um das Fenster zu entfernen, wähle es aus und drücke Entf.",
         alt: "Ein Excalidraw-Diagramm eines Foto-Uploads neben einem dunklen Codefenster mit einer TypeScript-Funktion, die den freien Speicherplatz prüft und das Foto speichert.",
       },
       "photocraft-history-wipe": {

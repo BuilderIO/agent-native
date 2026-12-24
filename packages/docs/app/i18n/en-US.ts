@@ -273,7 +273,7 @@ const enUS = {
       "excalidraw-code-window": {
         task: "Show a function next to your diagram",
         workflow:
-          "Click the code window button in the toolbar. A window with sample code appears in a clear spot on the board, such as below the Build and Ship boxes here. Double-click the code, select it all and type your own. Press Escape to finish and see the syntax colors. To remove the window, select it and press Delete.",
+          "Click the code window button in the toolbar. A window with sample code appears in a clear spot on the board, here between the packing list and the photo. Double-click the code, select it all and type your own. Press Escape to finish and see the syntax colors. To remove the window, select it and press Delete.",
         alt: "An Excalidraw diagram of a photo upload beside a dark code window with a TypeScript function that checks the free space and saves the photo.",
       },
       "photocraft-history-wipe": {
