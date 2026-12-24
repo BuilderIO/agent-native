@@ -578,7 +578,10 @@ export const sourcePackages = {
   },
   "squoosh-crop-freely": {
     manifest: squooshCropFreely,
-    patchId: "418ee2fe2434a0e290fa9a49f832ecd4f82a00f9fbd544507aae839a02423e17",
+    patchId: "1c32082950068c39ba008cde0c5d7b63b15f5d2af01fb3aca5abc496d74b86ea",
+    previousPatchIds: [
+      "418ee2fe2434a0e290fa9a49f832ecd4f82a00f9fbd544507aae839a02423e17",
+    ],
   },
   "squoosh-choose-background": {
     manifest: squooshChooseBackground,
