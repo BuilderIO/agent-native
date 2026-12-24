@@ -380,7 +380,7 @@ const zhCN = {
         intro:
           "在代码旁聊天，并在独立窗口中查看智能体会话。这套外观专为深色主题设计。使用浅色或高对比度主题时，会显示 VS Code 的标准外观。",
         requires:
-          "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git 和 12 GB 可用空间。首次安装大约需要 5 分钟。聊天需要使用你自己的智能体，其中大多数需要登录。",
+          "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git 和 12 GB 可用空间。聊天需要使用你自己的智能体，其中大多数需要登录。已知问题：在 Agents 窗口中，只有关闭此模组的外观后，正在进行的聊天才会显示权限和智能体模式按钮。使用 Start Over 或编辑之前的消息前，请先用 Git 提交你的工作：VS Code 可能会撤销智能体对文件的更改，你之后在这些文件中所做的更改也会一并丢失。",
         task: "就正在阅读的代码提问",
         workflow:
           "按 Command-I 打开聊天。选中代码后按 Command-L，即可将其附加到聊天中。按 Command-E 可在编辑器和 Agents 窗口之间切换。画面中的项目是虚构的。",
@@ -568,6 +568,8 @@ const zhCN = {
       "excalidraw-run-diagram": "运行图表",
       "drawdb-copy-join": "复制 JOIN",
       "drawdb-find-unindexed-keys": "查找未建索引的键",
+      "actual-budget-check-balances": "核对余额",
+      "actual-budget-find-repeats": "查找可能的重复交易",
       "stackedit-paste-table": "粘贴表格",
       "stackedit-check-anchors": "检查锚点",
       "mermaid-rename-node": "预览重命名",
@@ -649,6 +651,10 @@ const zhCN = {
         "适用于已安装 Mailspring 的用户。专注查看与他人的往来邮件，将订阅简报留在单独的视图中稍后阅读。",
       "drawdb-copy-join": "复制两个表之间最短的 SQL JOIN。",
       "drawdb-find-unindexed-keys": "查找没有匹配索引的外键。",
+      "actual-budget-check-balances":
+        "导入前，将 YNAB 文件中的余额与交易总额进行比较。",
+      "actual-budget-find-repeats":
+        "列出账户、收款人、日期和金额都相同的交易。",
       "stackedit-paste-table":
         "将电子表格中的单元格区域粘贴到编辑器中，生成 Markdown 表格。",
       "stackedit-check-anchors":
@@ -1110,6 +1116,7 @@ const zhCN = {
       mermaid: "将文字转换为流程图和时序图。",
       squoosh: "压缩图片并比较画质。",
       jsoncrack: "以交互图形式查看 JSON。",
+      "actual-budget": "制定每月预算，数据只留在你的电脑上。",
       stackedit: "编写 Markdown 并实时预览。",
       svgedit: "绘制图标并编辑 SVG。",
       jspaint: "用经典像素画笔绘画。",
