@@ -106,7 +106,16 @@ export const chatgptAlternatives: AlternativesGuide = {
     "open-webui": {
       intro:
         "Open WebUI is a chat app you run yourself, with a model on your computer or one you pay a provider to run.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/apps/open-webui.webp",
+          alt: "A chat in Open WebUI with a question about Python and an answer with two blocks of code, and earlier chats listed on the left",
+          caption:
+            "We wrote this sample chat in Open WebUI 0.14.0. It isn’t an answer from a model.",
+          width: 2176,
+          height: 1360,
+        },
+      ],
       review: {
         intro:
           "Open WebUI’s guide shows how to change models halfway through a chat. If you switch to a hosted model, the messages you send it go to its provider.",
