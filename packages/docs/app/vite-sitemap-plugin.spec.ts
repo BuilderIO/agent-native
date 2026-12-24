@@ -314,9 +314,6 @@ describe("docs agent web generation", () => {
         expect(page?.title).toContain(guide.task);
         expect(page?.markdown).toContain(guide.workflow);
         expect(page?.markdown).toContain("![" + guide.alt + "]");
-        if ("intro" in guide) expect(page?.markdown).toContain(guide.intro);
-        if ("requires" in guide)
-          expect(page?.markdown).toContain(guide.requires);
         const discussion =
           "link" in guide ? "[" + guide.link + "](https://" : undefined;
         const sources =
@@ -331,6 +328,19 @@ describe("docs agent web generation", () => {
           "](" + sitePathForLocale("/apps/mods/", locale) + ")",
         );
       }
+      const extras = Object.entries(published).map(([id, guide]) => ({
+        path: sitePathForLocale("/apps/mods/" + id + "/", locale),
+        intro: "intro" in guide ? guide.intro : undefined,
+        requires: "requires" in guide ? guide.requires : undefined,
+      }));
+      const introduced = extras.filter(({ intro }) => intro);
+      const demanding = extras.filter(({ requires }) => requires);
+      expect(introduced).not.toHaveLength(0);
+      expect(demanding).not.toHaveLength(0);
+      for (const { path, intro } of introduced)
+        expect(byPath.get(path)?.markdown).toContain(intro);
+      for (const { path, requires } of demanding)
+        expect(byPath.get(path)?.markdown).toContain(requires);
     }
   });
 
