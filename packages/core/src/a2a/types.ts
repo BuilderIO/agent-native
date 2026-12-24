@@ -253,6 +253,15 @@ export interface A2AConfig {
     options: { signal: AbortSignal; threadId: string; turnId: string },
   ) => Promise<A2AActionExecutionResult>;
   /**
+   * What the approval page says about the call beyond its arguments, such as
+   * which email it deletes. Runs as the owner each time they open the page.
+   * The text can hold their private content: never log or store it.
+   */
+  approvalNotice?: (
+    approval: A2AApprovalExecution & { createdAt: number },
+    options: { signal: AbortSignal },
+  ) => Promise<string | undefined>;
+  /**
    * Runs one direct action call from a verified user: an exposed read, or a
    * write whose action sets `publicAgent.directWrite`.
    */

@@ -1695,6 +1695,11 @@ interface DefineActionWithSchema<
    * time as when the person was asked. Returning nothing shows the
    * arguments alone; a throw, or text over 2,000 characters, fails the call
    * rather than ask without it.
+   *
+   * The approval page of a paused A2A task shows it too. There it is computed
+   * each time the signed-in owner opens the page and stored nowhere, so it may
+   * show content they can already open, such as an email's subject. When it
+   * throws or takes too long, the page says the details couldn't be loaded.
    */
   approvalNotice?: (
     args: StandardSchemaV1.InferOutput<TSchema>,

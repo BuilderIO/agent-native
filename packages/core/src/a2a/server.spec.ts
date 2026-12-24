@@ -747,6 +747,57 @@ describe("mountA2A auth", () => {
     );
   });
 
+  it("shows the action's notice on a pending approval and says when it can't", async () => {
+    const owner = { email: "owner@example.com", orgId: "org-1" };
+    getBrowserCookieSessionMock.mockResolvedValue(owner);
+    const approval = {
+      id: "approval-1",
+      taskId: "task-1",
+      ownerEmail: owner.email,
+      orgId: null,
+      tool: "delete-email",
+      input: { id: "message-1" },
+      status: "pending",
+      result: null,
+      expiresAt: Date.now() + 10_000,
+      createdAt: Date.now(),
+    };
+    const approvalNotice = vi.fn(
+      async () => "Deletes this email:\n“<b>Lunch</b>”",
+    );
+    const handler = await mountedA2AApprovalHandler({
+      ...config,
+      approvalNotice,
+    });
+    const open = (record: Record<string, unknown>) => {
+      getApprovalMock.mockResolvedValue({ ...approval, ...record });
+      return handler({
+        method: "GET",
+        path: "/approval-1",
+        headers: { cookie: "an_session=test-browser-session" },
+        context: {},
+      });
+    };
+
+    expect(await open({})).toContain(
+      "Deletes this email:\n“&lt;b&gt;Lunch&lt;/b&gt;”",
+    );
+    // A personal task's notice reads in its own scope, not the open workspace.
+    expect(runWithRequestContextMock).toHaveBeenLastCalledWith(
+      { userEmail: owner.email, orgScope: "personal" },
+      expect.any(Function),
+    );
+
+    await open({ status: "completed", result: "Done" });
+    expect(approvalNotice).toHaveBeenCalledTimes(1);
+
+    approvalNotice.mockRejectedValue(new Error("Lunch"));
+    const unread = await open({});
+    expect(unread).toContain("Details about this action couldn't be loaded.");
+    expect(unread).toContain("Approve and run");
+    expect(unread).not.toContain("Lunch");
+  });
+
   it("makes an interrupted processing approval available for safe recovery", async () => {
     getBrowserCookieSessionMock.mockResolvedValue({
       email: "owner@example.com",

@@ -72,10 +72,60 @@ import {
   a2aTaskLeaseThreadId,
   getA2AApprovalForOwner,
   settleA2AApproval,
+  type A2AApprovalRecord,
 } from "./task-store.js";
 import type { A2AConfig, AgentSkill } from "./types.js";
 
 const A2A_TOKEN_ALGORITHMS = ["HS256"];
+
+// The approval must open even when what its notice reads doesn't answer.
+const APPROVAL_NOTICE_TIMEOUT_MS = 8_000;
+const APPROVAL_NOTICE_UNAVAILABLE =
+  "Details about this action couldn't be loaded. Check the request below before you approve it.";
+
+/**
+ * Runs in the scope the approval's task ran in, not the browser's active
+ * workspace: a personal task's action stays personal.
+ */
+async function runWithApprovalScope<T>(
+  approval: { orgId: string | null },
+  userEmail: string,
+  run: () => Promise<T>,
+): Promise<T> {
+  const { runWithRequestContext } =
+    await import("../server/request-context.js");
+  return runWithRequestContext(
+    {
+      userEmail,
+      ...(approval.orgId
+        ? { orgId: approval.orgId }
+        : { orgScope: "personal" as const }),
+    },
+    run,
+  );
+}
+
+/**
+ * The failure is shown to the owner and not logged: the notice and its errors
+ * can carry their private content.
+ */
+async function readApprovalNotice(
+  read: NonNullable<A2AConfig["approvalNotice"]>,
+  approval: A2AApprovalRecord,
+): Promise<string | undefined> {
+  const signal = AbortSignal.timeout(APPROVAL_NOTICE_TIMEOUT_MS);
+  const late = new Promise<never>((_, reject) => {
+    signal.addEventListener("abort", () => reject(signal.reason), {
+      once: true,
+    });
+  });
+  try {
+    return await Promise.race([read(approval, { signal }), late]);
+  } catch {
+    // coercion-ok: the page says the details are missing instead of hiding it.
+    return APPROVAL_NOTICE_UNAVAILABLE;
+  }
+}
 
 let _warnedUnauthA2A = false;
 function warnA2AUnauthOnce(): void {
@@ -962,10 +1012,16 @@ export function mountA2A(
         setResponseHeader(event, "referrer-policy", "no-referrer");
         const expired = approval.expiresAt <= Date.now();
         const pending = approval.status === "pending" && !expired;
+        const notice =
+          pending && config.approvalNotice
+            ? await runWithApprovalScope(approval, session.email, () =>
+                readApprovalNotice(config.approvalNotice!, approval),
+              )
+            : undefined;
         const active = pending || approval.status === "processing";
         const displayStatus = expired ? "expired" : approval.status;
         // guard:allow-raw-color — this standalone approval page has no app theme stylesheet to consume.
-        return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Review agent action</title><style>body{font:15px/1.5 ui-sans-serif,system-ui;background:#f7f7f5;color:#171717;margin:0}.card{max-width:680px;margin:8vh auto;background:white;border:1px solid #ddd;border-radius:14px;padding:28px;box-shadow:0 12px 36px #0001}h1{font-size:22px;margin:0 0 8px}p{color:#555}pre{white-space:pre-wrap;word-break:break-word;background:#f4f4f2;padding:16px;border-radius:9px;max-height:45vh;overflow:auto}button{background:#171717;color:white;border:0;border-radius:8px;padding:11px 16px;font-weight:650;cursor:pointer}button[disabled]{opacity:.5;cursor:default}#status{margin-left:10px;color:#555}</style></head><body><main class="card"><h1>Review agent action</h1>${pending ? "<p>This action is paused until you approve it. Approval can be used once.</p>" : ""}<h2>${esc(approval.tool)}</h2><pre>${esc(safeInput)}</pre><button id="approve" ${active ? "" : "disabled"}>${pending ? "Approve and run" : esc(displayStatus)}</button><span id="status">${pending || approval.status === "processing" ? "" : esc(approval.result ?? displayStatus)}</span><script>const approvalPending=${pending};document.getElementById('approve').onclick=async function(){this.disabled=true;document.getElementById('status').textContent='Running…';try{const r=await fetch(location.href,{method:'POST',credentials:'include',headers:{'content-type':'application/json'}});const j=await r.json();document.getElementById('status').textContent=j.output||j.error||'Done';if(r.status===409)this.disabled=false;}catch(e){document.getElementById('status').textContent='Could not run the action.';if(!approvalPending)this.disabled=false;}}</script></main></body></html>`;
+        return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Review agent action</title><style>body{font:15px/1.5 ui-sans-serif,system-ui;background:#f7f7f5;color:#171717;margin:0}.card{max-width:680px;margin:8vh auto;background:white;border:1px solid #ddd;border-radius:14px;padding:28px;box-shadow:0 12px 36px #0001}h1{font-size:22px;margin:0 0 8px}p{color:#555}.notice{color:#171717;white-space:pre-line;overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#f4f4f2;padding:16px;border-radius:9px;max-height:45vh;overflow:auto}button{background:#171717;color:white;border:0;border-radius:8px;padding:11px 16px;font-weight:650;cursor:pointer}button[disabled]{opacity:.5;cursor:default}#status{margin-left:10px;color:#555}</style></head><body><main class="card"><h1>Review agent action</h1>${pending ? "<p>This action is paused until you approve it. Approval can be used once.</p>" : ""}<h2>${esc(approval.tool)}</h2>${notice ? `<p class="notice">${esc(notice)}</p>` : ""}<pre>${esc(safeInput)}</pre><button id="approve" ${active ? "" : "disabled"}>${pending ? "Approve and run" : esc(displayStatus)}</button><span id="status">${pending || approval.status === "processing" ? "" : esc(approval.result ?? displayStatus)}</span><script>const approvalPending=${pending};document.getElementById('approve').onclick=async function(){this.disabled=true;document.getElementById('status').textContent='Running…';try{const r=await fetch(location.href,{method:'POST',credentials:'include',headers:{'content-type':'application/json'}});const j=await r.json();document.getElementById('status').textContent=j.output||j.error||'Done';if(r.status===409)this.disabled=false;}catch(e){document.getElementById('status').textContent='Could not run the action.';if(!approvalPending)this.disabled=false;}}</script></main></body></html>`;
       }
 
       if (getMethod(event) !== "POST") {
@@ -1037,27 +1093,16 @@ export function mountA2A(
           };
         }
 
-        const { runWithRequestContext } =
-          await import("../server/request-context.js");
         let execution: import("./types.js").A2AActionExecutionResult;
         try {
-          // The action runs in the scope its task ran in, not the browser's
-          // active workspace: a personal task's action stays personal.
-          execution = await runWithRequestContext(
-            {
-              userEmail: session.email,
-              ...(approval.orgId
-                ? { orgId: approval.orgId }
-                : { orgScope: "personal" as const }),
-            },
-            () =>
-              withExecutionFence(fence, () =>
-                config.executeApproval!(approval, {
-                  signal: controller.signal,
-                  threadId: fence.threadId,
-                  turnId: fence.turnId,
-                }),
-              ),
+          execution = await runWithApprovalScope(approval, session.email, () =>
+            withExecutionFence(fence, () =>
+              config.executeApproval!(approval, {
+                signal: controller.signal,
+                threadId: fence.threadId,
+                turnId: fence.turnId,
+              }),
+            ),
           );
         } catch (error) {
           execution = {

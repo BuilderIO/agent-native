@@ -4,6 +4,7 @@ import { getCredentialContext } from "@agent-native/core/server/request-context"
 import { z } from "zod";
 
 import { requiresEmailSendApproval } from "../server/lib/automation-settings.js";
+import { gmailRequestNotice } from "../server/lib/gmail-request-notice.js";
 import {
   MAIL_APP_ID,
   MAIL_PROVIDER_API_IDS,
@@ -337,6 +338,12 @@ export default createProviderApiRequestAction(
         if (!isGmailSendWrite(method, request)) return true;
       }
       return requiresEmailSendApproval(ctx);
+    },
+    approvalNotice: async (args, ctx) => {
+      if (args.provider !== "gmail") return undefined;
+      const request = gmailRequestShape(args.path);
+      if (!request || request.upload) return undefined;
+      return gmailRequestNotice(args, request.segments, ctx.userEmail);
     },
   },
 );
