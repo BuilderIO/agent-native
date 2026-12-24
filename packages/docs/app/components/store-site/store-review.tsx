@@ -5,6 +5,7 @@ import { Button } from "../website-redesign/ds/button";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { outsideApp, reviewOriginal, reviewSections } from "./guides";
 import { ClipFigure, GuideStudies, InlineText } from "./guides/studies";
+import { appClip } from "./store-app-clips";
 import { GoodAndBad } from "./store-app-review";
 import { FeedbackMethod, UserFeedback } from "./store-community";
 import { feedbackFor } from "./store-community-data";
@@ -129,7 +130,9 @@ export function StoreReview({
       first?.src === shot.src && first.credit?.license
         ? first.credit.href
         : undefined;
-    return [{ name, icon, shot, alt: shot.alt, galleryCreditHref }];
+    const clip = name === app.name ? appClip(app) : undefined;
+    const alt = clip?.alt ?? shot.alt;
+    return [{ name, icon, shot, alt, galleryCreditHref, clip }];
   });
   const galleries = editors.filter(({ slides }) => slides.length > 0);
   const { verdict } = review;
