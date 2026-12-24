@@ -9,7 +9,11 @@ import type { ReactNode } from "react";
 import { afterEach, assert, expect, it, vi } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
-import { benchmarkRows, guideScores } from "../../lib/store-report.server";
+import {
+  benchmarkRows,
+  guideScores,
+  pageOrders,
+} from "../../lib/store-report.server";
 import { reviewReport } from "../../lib/store-review.server";
 import { methodologyMarkdown } from "./benchmark-methodology";
 import { inPageOrder, reviews } from "./guides";
@@ -1500,7 +1504,7 @@ it("shows localized grade labels with the original first", async () => {
       scores.originalScores,
       "reports-original",
     ),
-    ...inPageOrder("lightroom", guide.apps).map((app) =>
+    ...inPageOrder("lightroom", guide.apps, pageOrders()).map((app) =>
       appGrades(
         app,
         app.name,

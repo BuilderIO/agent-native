@@ -1409,8 +1409,10 @@ const ptBR = {
     from: "De {{sources}}",
     sourcesMethod: "Metodologia e fontes",
     evidence: "Ler os relatos",
-    countedOne: "Contamos o relatório de uma pessoa. Uma nota precisa de {{reportsNeeded}}.",
-    countedMany: "Contamos os relatórios de {{count}} pessoas. Uma nota precisa de {{reportsNeeded}}.",
+    countedOne:
+      "Contamos o relatório de uma pessoa. Uma nota precisa de {{reportsNeeded}}.",
+    countedMany:
+      "Contamos os relatórios de {{count}} pessoas. Uma nota precisa de {{reportsNeeded}}.",
   },
   demoVideo: {
     visualPlanningAria: "Demonstração de planejamento visual do Agent-Native",

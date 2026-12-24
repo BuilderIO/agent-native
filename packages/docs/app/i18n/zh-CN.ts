@@ -1257,7 +1257,8 @@ const zhCN = {
     barMixed: "中立",
     barNegative: "负面",
     countedOne: "我们已计入一人的举报。评分需要 {{reportsNeeded}} 人举报。",
-    countedMany: "我们已计入 {{count}} 人的举报。评分需要 {{reportsNeeded}} 人举报。",
+    countedMany:
+      "我们已计入 {{count}} 人的举报。评分需要 {{reportsNeeded}} 人举报。",
   },
   demoVideo: {
     visualPlanningAria: "Agent-Native 可视化规划演示",

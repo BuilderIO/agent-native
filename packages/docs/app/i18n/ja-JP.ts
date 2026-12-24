@@ -1384,8 +1384,10 @@ const jaJP = {
     evidence: "レポートを読む",
     love: "ユーザーが評価する点",
     miss: "ユーザーが惜しむ点",
-    countedOne: "1人のレポートを確認しました。評価には{{reportsNeeded}}件のレポートが必要です。",
-    countedMany: "{{count}}人のレポートを確認しました。評価には{{reportsNeeded}}件のレポートが必要です。",
+    countedOne:
+      "1人のレポートを確認しました。評価には{{reportsNeeded}}件のレポートが必要です。",
+    countedMany:
+      "{{count}}人のレポートを確認しました。評価には{{reportsNeeded}}件のレポートが必要です。",
   },
   demoVideo: {
     visualPlanningAria: "Agent-Native ビジュアルプランニングのデモ",

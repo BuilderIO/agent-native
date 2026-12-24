@@ -1377,8 +1377,10 @@ const enUS = {
     sourcesMethod: "Methodology and sources",
     title: "What people say about {{name}}",
     from: "From {{sources}}",
-    countedOne: "We’ve counted one person’s report. A grade needs {{reportsNeeded}}.",
-    countedMany: "We’ve counted {{count}} people’s reports. A grade needs {{reportsNeeded}}.",
+    countedOne:
+      "We’ve counted one person’s report. A grade needs {{reportsNeeded}}.",
+    countedMany:
+      "We’ve counted {{count}} people’s reports. A grade needs {{reportsNeeded}}.",
   },
   demoVideo: {
     visualPlanningAria: "Agent-Native visual planning demo",

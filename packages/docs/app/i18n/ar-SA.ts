@@ -1359,8 +1359,10 @@ const arSA = {
     evidence: "اقرأ التقارير",
     love: "يحبّ المستخدمون",
     miss: "يفتقده المستخدمون",
-    countedOne: "لقد احتسبنا بلاغاً من شخص واحد. تحتاج الدرجة إلى {{reportsNeeded}}.",
-    countedMany: "لقد احتسبنا {{count}} من بلاغات الأشخاص. تحتاج الدرجة إلى {{reportsNeeded}}.",
+    countedOne:
+      "لقد احتسبنا بلاغاً من شخص واحد. تحتاج الدرجة إلى {{reportsNeeded}}.",
+    countedMany:
+      "لقد احتسبنا {{count}} من بلاغات الأشخاص. تحتاج الدرجة إلى {{reportsNeeded}}.",
   },
   demoVideo: {
     visualPlanningAria: "عرض Agent-Native للتخطيط المرئي",

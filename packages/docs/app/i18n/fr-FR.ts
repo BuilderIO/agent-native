@@ -1432,8 +1432,10 @@ const frFR = {
     barNegative: "négatif",
     love: "Ce que les utilisateurs adorent",
     miss: "Ce que les utilisateurs regrettent",
-    countedOne: "Nous avons pris en compte le signalement d’une personne. Une note nécessite {{reportsNeeded}}.",
-    countedMany: "Nous avons pris en compte les signalements de {{count}} personnes. Une note nécessite {{reportsNeeded}}.",
+    countedOne:
+      "Nous avons pris en compte le signalement d’une personne. Une note nécessite {{reportsNeeded}}.",
+    countedMany:
+      "Nous avons pris en compte les signalements de {{count}} personnes. Une note nécessite {{reportsNeeded}}.",
   },
   demoVideo: {
     visualPlanningAria: "Démo de planification visuelle Agent-Native",

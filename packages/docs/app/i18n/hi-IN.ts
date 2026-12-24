@@ -1340,8 +1340,10 @@ const hiIN = {
     barPositive: "सकारात्मक",
     barMixed: "मिश्रित",
     barNegative: "नकारात्मक",
-    countedOne: "हमने एक व्यक्ति की रिपोर्ट गिन ली है। ग्रेड के लिए {{reportsNeeded}} रिपोर्टों की आवश्यकता होती है।",
-    countedMany: "हमने {{count}} लोगों की रिपोर्टें गिन ली हैं। ग्रेड के लिए {{reportsNeeded}} रिपोर्टों की आवश्यकता होती है।",
+    countedOne:
+      "हमने एक व्यक्ति की रिपोर्ट गिन ली है। ग्रेड के लिए {{reportsNeeded}} रिपोर्टों की आवश्यकता होती है।",
+    countedMany:
+      "हमने {{count}} लोगों की रिपोर्टें गिन ली हैं। ग्रेड के लिए {{reportsNeeded}} रिपोर्टों की आवश्यकता होती है।",
   },
   demoVideo: {
     visualPlanningAria: "Agent-Native विज़ुअल प्लानिंग डेमो",

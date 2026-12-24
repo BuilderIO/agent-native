@@ -55,7 +55,6 @@ const statusTextKeys: Record<string, string> = {
   "No dated releases": "status.noDatedReleases",
   "No public record": "status.couldntCheck",
   "No longer available": "status.noLongerAvailable",
-
 };
 
 type GradePanels = ReturnType<typeof gradePanels>;

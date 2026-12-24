@@ -124,13 +124,9 @@ export function UserFeedback({
             {english
               ? countedReports(count)
               : t(
-                  count === 1
-                    ? "feedback.countedOne"
-                    : "feedback.countedMany",
+                  count === 1 ? "feedback.countedOne" : "feedback.countedMany",
                   { count, reportsNeeded: 40 },
                 )}
-          </p>
-        )}
           </p>
         )}
         {summary.counts && sources.length > 0 && (

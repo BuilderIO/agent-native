@@ -1368,8 +1368,10 @@ const koKR = {
     evidence: "보고서 읽기",
     love: "사용자가 좋아하는 점",
     miss: "사용자가 아쉬워하는 점",
-    countedOne: "한 사람의 신고를 집계했습니다. 등급 산정 기준은 {{reportsNeeded}}건입니다.",
-    countedMany: "{{count}}명의 신고를 집계했습니다. 등급 산정 기준은 {{reportsNeeded}}건입니다.",
+    countedOne:
+      "한 사람의 신고를 집계했습니다. 등급 산정 기준은 {{reportsNeeded}}건입니다.",
+    countedMany:
+      "{{count}}명의 신고를 집계했습니다. 등급 산정 기준은 {{reportsNeeded}}건입니다.",
   },
   demoVideo: {
     visualPlanningAria: "Agent-Native 시각적 계획 데모",
