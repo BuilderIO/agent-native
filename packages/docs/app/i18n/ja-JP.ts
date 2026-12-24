@@ -1693,7 +1693,7 @@ const jaJP = {
       a2aHandoffs: "A2A ハンドオフ",
       humanHandoff: "人間による引き継ぎ",
       agentContext: "エージェントのコンテキスト",
-      durableResume: "耐久性のある履歴書",
+      durableResume: "永続的な再開",
       extensions: "拡張機能",
       sharingPrivacy: "共有とプライバシー",
       realTimeCollaboration: "リアルタイムのコラボレーション",

@@ -1562,7 +1562,7 @@ const zhCN = {
       a2aHandoffs: "A2A 切换",
       humanHandoff: "人工切换",
       agentContext: "代理上下文",
-      durableResume: "持久的简历",
+      durableResume: "持久恢复",
       extensions: "扩展",
       sharingPrivacy: "分享与隐私",
       realTimeCollaboration: "实时协作",

@@ -1,29 +1,27 @@
 ---
-title: "وكلاء تسخير"
-description: "قم بتشغيل Claude Code، وCodex، وPi، وغيرها من أدوات الترميز الكاملة كوكلاء مضمنين داخل Agent-Native، مع الحلقة الخاصة بهم، ووضع الحماية، والأدوات الأصلية، وجلسات SQL المدعومة القابلة للاستئناف."
-search: "وكلاء تسخير AgentHarness ai-sdk رمز HarnessAgent Claude Codex Pi Cursor Mastra وكيل الترميز المضمن ResolveAgentHarness startAgentHarnessRun أدوات مضيف وضع الحماية للجلسة القابلة للاستئناف"
+title: "وكلاء Harness"
+description: "شغّل Claude Code وCodex وPi وغيرها من بيئات harness الكاملة للبرمجة كوكلاء مضمنين داخل Agent-Native، ولكل منها حلقته الخاصة وصندوق حماية وأدوات أصلية وجلسات محفوظة في SQL وقابلة للاستئناف."
+search: "وكلاء Harness AgentHarness ai-sdk HarnessAgent Claude Code Codex Pi Cursor Mastra وكيل برمجة مضمن resolveAgentHarness startAgentHarnessRun جلسات قابلة للاستئناف صندوق حماية أدوات المضيف"
 ---
 
-# وكلاء تسخير
+# وكلاء Harness
 
-> **من هو هذا:** المؤلفون المضيفون يقومون بتوصيل وقت تشغيل كامل للترميز (رمز Claude،
-> Codex, Pi) إلى Agent-Native كوكيل. بناء التطبيق؟ ابدأ بـ
+> **لمن هذه الصفحة:** لمطوري التطبيقات المضيفة الذين يربطون وقت تشغيل كاملًا للبرمجة (Claude Code
+> وCodex وPi) بـ Agent-Native كوكيل. هل تنشئ تطبيقًا؟ ابدأ بـ
 > [Creating Templates](/docs/creating-templates).
 
-وكيل التسخير هو وقت تشغيل كامل للوكيل — رمز Claude، وCodex، وPi، وما شابه ذلك —
-يمتلك حلقة خاصة به، ومساحة عمل، وأدوات ملفات أصلية، وحالة الجلسة، والضغط،
-نموذج الموافقة وسلوك وضع الحماية. يقوم Agent-Native بتشغيل هذه من خلال
-**`AgentHarness`** الركيزة في `@agent-native/core/agent/harness`، تتدفق
-تدرج الأحداث في النص العادي، وتستمر في جلستها الأصلية بحيث تكون سلسلة رسائل
-يمكن إيقافه مؤقتًا واستئنافه.
+الـ harness هو البرنامج الذي يشغّل الوكيل. ووكيل harness هو وقت تشغيل كامل للوكيل — مثل Claude Code
+وCodex وPi وما شابهها — يمتلك حلقته الخاصة ومساحة عمله وأدوات الملفات الأصلية وحالة الجلسة وضغط
+السياق ونموذج الموافقة وسلوك صندوق الحماية. يشغّل Agent-Native هذه الوكلاء من خلال الطبقة الأساسية
+**`AgentHarness`** في `@agent-native/core/agent/harness`، ويبث أحداثها إلى سجل المحادثة العادي،
+ويحفظ جلستها الأصلية بحيث يمكن إيقاف سلسلة المحادثة مؤقتًا واستئنافها.
 
-يختلف هذا عن وكيل الدردشة المدمج وعن إحضار الدردشة الخاصة بك
-وقت التشغيل. الوكيل المدمج و`AgentEngine` مخصصان لنموذج واحد ذهابًا وإيابًا
-أسفل `runAgentLoop`. الحزام ليس مزود `AgentEngine` - فهو يقوم بتشغيل
-حلقة خاصة بها من البداية إلى النهاية، لذا فإن Agent-Native يقودها كجلسة، وليس كجلسة واحدة
-استدعاء النموذج.
+يختلف هذا عن وكيل الدردشة المدمج وعن استخدام وقت تشغيل دردشة خاص بك. فالوكيل المدمج و`AgentEngine`
+مخصصان لجولة واحدة ذهابًا وإيابًا مع النموذج أسفل `runAgentLoop`. أما الـ harness فليس مزود
+`AgentEngine`، بل يشغّل حلقته الخاصة من البداية إلى النهاية، لذا يتعامل معه Agent-Native كجلسة، وليس
+كاستدعاء واحد للنموذج.
 
-<Diagram id="doc-block-1q7je8a" title={"يمتلك الحزام حلقته. Agent-Native يقود الجلسة"} summary={"تقوم الركيزة AgentHarness creates/resumes بالجلسة الأصلية، بتدفق أحداثها إلى النص العادي، وتستمر في حالة الاستئناف في SQL بين المنعطفات."}>
+<Diagram id="doc-block-1q7je8a" title={"يمتلك الـ harness حلقته؛ ويقود Agent-Native الجلسة"} summary={"تنشئ الطبقة الأساسية AgentHarness الجلسة الأصلية أو تستأنفها، وتبث أحداثها إلى سجل المحادثة العادي، وتحفظ resumeState في SQL بين الدورات."}>
 
 ```html
 <div class="diagram-harness">
@@ -71,63 +69,60 @@ search: "وكلاء تسخير AgentHarness ai-sdk رمز HarnessAgent Claude Co
 
 </Diagram>
 
-## ما هو مستند البرمجة الذي أريده؟ {#which-doc}
+## أي مستند برمجة أحتاج إليه؟ {#which-doc}
 
-| تريد...                                                                        | استخدام                                      |
-| ------------------------------------------------------------------------------ | -------------------------------------------- |
-| تشغيل Claude Code / Codex / Pi **كوكيل**، باستخدام الحلقة + الأدوات الخاصة بهم | **وكلاء الاستفادة** (هذه الصفحة)             |
-| عرض نمط Claude/Codex **مساحة عمل الترميز UI**                                  | [Agent-Native Code UI](/docs/code-agents-ui) |
-| قم بتبديل الواجهة الخلفية التي تقوم بتشغيل **أداة `run-code`**                 | [Adapters](/docs/sandbox-adapters)           |
-| قم بلف أداة CLI (`gh`، `ffmpeg`) ليتصل بها الوكيل                              | [Adapters](/docs/sandbox-adapters)           |
+| تريد...                                                             | استخدم                                       |
+| ------------------------------------------------------------------- | -------------------------------------------- |
+| تشغيل Claude Code / Codex / Pi **كوكيل**، بحلقته وأدواته الخاصة     | **وكلاء Harness** (هذه الصفحة)               |
+| عرض **واجهة مساحة عمل برمجية** على نمط Claude Code/Codex            | [Agent-Native Code UI](/docs/code-agents-ui) |
+| تبديل الواجهة الخلفية التي تشغّل **أداة `run-code`** الخاصة بالوكيل | [Adapters](/docs/sandbox-adapters)           |
+| تغليف أداة CLI (`gh`، `ffmpeg`) ليتمكن الوكيل من استدعائها          | [Adapters](/docs/sandbox-adapters)           |
 
-الأسطح المجاورة: ضع الوكيل الذي أنشأته في مكان آخر خلف دردشة Agent-Native
-UI مع [`AgentChatRuntime`](/docs/native-chat-ui#byo-agent-runtimes)؛ دع
-مكالمة مضيف MCP خارجية إلى تطبيقك عبر [External Agents](/docs/external-agents)؛
-يتم تشغيل الخلفية/الوكيل الفرعي باستخدام [Custom Agents & Teams](/docs/agent-teams).
+واجهات ذات صلة: لوضع وكيل أنشأته في مكان آخر خلف واجهة دردشة Agent-Native، استخدم
+[`AgentChatRuntime`](/docs/native-chat-ui#byo-agent-runtimes)؛ وللسماح لمضيف MCP خارجي باستدعاء
+تطبيقك، راجع [External Agents](/docs/external-agents)؛ ولبدء تشغيلات في الخلفية أو تشغيلات وكلاء
+فرعيين، راجع [Custom Agents & Teams](/docs/agent-teams).
 
-## أدوات مساعدة مدمجة {#built-in}
+## بيئات harness المدمجة {#built-in}
 
-يسجل `registerBuiltinAgentHarnesses()` ثلاثة محولات مدعومة بـ AI SDK
-`HarnessAgent`:
+يسجل `registerBuiltinAgentHarnesses()` ثلاثة محولات تعتمد على `HarnessAgent` من
+AI SDK:
 
-| الاسم                        | وقت التشغيل | وضع الحماية | الموافقات |
-| ---------------------------- | ----------- | ----------- | --------- |
-| `ai-sdk-harness:claude-code` | رمز Claude  | نعم         | نعم       |
-| `ai-sdk-harness:codex`       | Codex       | نعم         | لا        |
-| `ai-sdk-harness:pi`          | باي         | لا          | نعم       |
+| الاسم                        | وقت التشغيل | صندوق الحماية | الموافقات |
+| ---------------------------- | ----------- | ------------- | --------- |
+| `ai-sdk-harness:claude-code` | Claude Code | نعم           | نعم       |
+| `ai-sdk-harness:codex`       | Codex       | نعم           | لا        |
+| `ai-sdk-harness:pi`          | Pi          | لا            | نعم       |
 
-حزم وقت التشغيل الخاصة بها هي **تبعيات نظير اختيارية** ويتم تحميلها ببطء، لذا
-التطبيق الذي لا يستخدم أداة التثبيت مطلقًا لا يدفع ثمنه. يحمل كل محول
-تلميح `installPackage` (على سبيل المثال `@ai-sdk/harness@latest
-@ai-sdk/harness-codex@latest`); `resolveAgentHarness` يُجري تثبيتًا واضحًا
-خطأ إذا كانت الحزم مفقودة، و`isAgentHarnessPackageInstalled(entry)`
-يتيح لك التحقق أولاً.
+حزم وقت التشغيل الخاصة بها هي **تبعيات نظيرة اختيارية** ولا تُحمَّل إلا عند الحاجة، لذا لا يتحمل
+التطبيق الذي لا يستخدم harness أي عبء إضافي. يحمل كل محول تلميح `installPackage` (على سبيل المثال
+`@ai-sdk/harness@latest @ai-sdk/harness-codex@latest`)؛ وإذا كانت الحزم مفقودة، يُصدر
+`resolveAgentHarness` خطأ تثبيت واضحًا، ويتيح لك `isAgentHarnessPackageInstalled(entry)` التحقق
+أولاً.
 
-يسجل `registerBuiltinAgentHarnesses()` أيضًا أحزمة [ACP](#acp)
+يسجل `registerBuiltinAgentHarnesses()` أيضًا بيئات harness الخاصة بـ [ACP](#acp)
 (`acp`, `acp:gemini`, `acp:claude-code`).
 
 ## وكلاء ACP {#acp}
 
-يمكن أن يعمل Agent-Native كعميل [ACP](https://agentclientprotocol.com) (العميل
-البروتوكول) **العميل** وقيادة وكيل الترميز المحلي — Gemini CLI، Claude Code،
-أو أي وكيل متوافق مع ACP — من خلال نفس الركيزة. يعمل الوكيل باعتباره
-عملية فرعية محلية تتحدث JSON-RPC مفصولة بسطر جديد عبر stdio؛ محرر ACP
-↔ نموذج الوكيل هو هذا الشكل بالضبط.
+يمكن أن يعمل Agent-Native **كعميل** [ACP](https://agentclientprotocol.com) (Agent Client Protocol)
+وأن يقود وكيل برمجة محليًا — Gemini CLI أو Claude Code أو أي وكيل متوافق مع ACP — من خلال الطبقة
+الأساسية نفسها. يعمل الوكيل كعملية فرعية محلية تتبادل JSON-RPC مفصولًا بأسطر جديدة عبر stdio؛
+ونموذج المحرر ↔ الوكيل في ACP له هذا الشكل بالضبط.
 
-تم تحديد نطاق هذا المحول لـ **الترميز المحلي**. ترث العملية الفرعية
-البيئة الأصلية، لذلك يقوم الوكيل بإعادة استخدام أي معلومات تسجيل دخول CLI محلية لديه بالفعل
-(على سبيل المثال، مصادقة `gemini` أو `claude` في الدليل الرئيسي للمستخدم). إنها ليست
-نقل مستضاف أو في وضع الحماية، وهو ليس وسيلة نقل للدردشة/A2A - بالنسبة لهؤلاء،
-راجع [Agent Surfaces](/docs/agent-surfaces).
+يقتصر نطاق هذا المحول على **البرمجة المحلية**. ترث العملية الفرعية بيئة العملية الأصلية، لذلك يعيد
+الوكيل استخدام أي تسجيل دخول محلي لـ CLI لديه بالفعل (على سبيل المثال، مصادقة `gemini` أو `claude` في
+الدليل الرئيسي للمستخدم). وهو ليس وسيلة نقل مستضافة أو داخل صندوق حماية، وليس وسيلة نقل للدردشة/A2A؛
+لهذه الحالات، راجع [Agent Surfaces](/docs/agent-surfaces).
 
 | الاسم             | الأمر الافتراضي                                | قابل للاستئناف\* |
 | ----------------- | ---------------------------------------------- | ---------------- |
-| `acp`             | _(توريد `command`/`args` عبر التكوين)_         | نعم              |
+| `acp`             | _(حدد `command`/`args` عبر التكوين)_           | نعم              |
 | `acp:gemini`      | `npx -y @google/gemini-cli --experimental-acp` | نعم              |
 | `acp:claude-code` | `npx -y @zed-industries/claude-code-acp`       | نعم              |
 
-\*تعمل السيرة الذاتية عندما يعلن الوكيل عن قدرة `loadSession` و
-سيتدهور إلى جلسة جديدة.
+\*يعمل الاستئناف عندما يعلن الوكيل دعمه لإمكانية `loadSession`،
+وإلا فتبدأ جلسة جديدة بدلًا من ذلك.
 
 ```ts
 import {
@@ -147,22 +142,19 @@ const custom = resolveAgentHarness("acp", {
 });
 ```
 
-يعد نقل البروتوكول (`@zed-industries/agent-client-protocol`) اختياريًا
-يتم تحميل التبعيات ببطء من خلال تلميح `installPackage`، تمامًا مثل AI SDK
-يسخر. الوكيل الثنائي نفسه (`@google/gemini-cli`،
-`@zed-industries/claude-code-acp`,...) هو CLI خارجي منفصل؛ الإعدادات المسبقة
-قم بتشغيله من خلال `npx` وسيظل الأمر/الوسائط قابلة للتجاوز لأن الوكيل ACP
-لا تزال إشارات الإدخال تتطور.
+نقل البروتوكول (`@zed-industries/agent-client-protocol`) تبعية اختيارية تُحمَّل عند الحاجة من خلال تلميح
+`installPackage`، تمامًا مثل بيئات harness الخاصة بـ AI SDK. أما الملف التنفيذي للوكيل نفسه
+(`@google/gemini-cli`، `@zed-industries/claude-code-acp`، …) فهو CLI خارجي منفصل؛ تشغّله الإعدادات
+المسبقة من خلال `npx`، ويظل الأمر والوسيطات قابلة للتجاوز لأن خيارات بدء ACP لدى الوكلاء لا تزال
+تتغير.
 
-يتم تعيين `permissionMode` إلى ACP `session/request_permission` باستخدام استدعاء الأداة
-اكتب تقارير الوكيل: يتم تشغيل القراءات دائمًا، ويتم تشغيل التعديلات ضمن `allow-edits`، و
-كل شيء محفوف بالمخاطر يطالب إلا `allow-all`. تظهر الموافقات كالمعتاد
-أحداث `approval-request`. يخدم المحول `fs/read_text_file` و
-`fs/write_text_file` مقابل مساحة عمل الجلسة (رفض المسارات التي تهرب
-it) ويكتب أحداث `file-change`؛ لا يتم الإعلان عن الطرق الطرفية،
-لذلك يستخدم الوكيل غلافه الخاص.
+يُربط `permissionMode` بـ `session/request_permission` في ACP حسب نوع استدعاء الأداة الذي يبلغ عنه
+الوكيل: تعمل القراءات دائمًا، وتعمل التعديلات ضمن `allow-edits`، ويطلب كل إجراء محفوف بالمخاطر الموافقة
+ما لم يُستخدم `allow-all`. تظهر الموافقات كأحداث `approval-request` عادية. يعالج المحول
+`fs/read_text_file` و`fs/write_text_file` ضمن مساحة عمل الجلسة (ويرفض المسارات التي تخرج منها)، وتُصدر
+عمليات الكتابة أحداث `file-change`؛ ولا تُتاح أساليب الطرفية، لذلك يستخدم الوكيل الصدفة (shell) الخاصة به.
 
-## مصادقة Codex: الكود UI مقابل محولات أدوات الحماية {#codex-auth}
+## مصادقة Codex: واجهة Code مقابل محولات Harness {#codex-auth}
 
 هناك سطحان لـ Codex:
 
@@ -191,23 +183,21 @@ registerBuiltinAgentHarnesses();
 const adapter = resolveAgentHarness("ai-sdk-harness:codex");
 ```
 
-ترجع `resolveAgentHarness(name, config?)` `AgentHarnessAdapter`. ال
-تتم إعادة توجيه `config` الاختياري إلى مصنع المحولات — لمحولات AI SDK
-الذي يتم تعيينه إلى `AiSdkHarnessAdapterOptions` (`label`، `description`،
-`permissionMode`، و`harnessOptions`، و`agentOptions`). استخدم
-`listAgentHarnesses()` لتعداد ما تم تسجيله من أجله منتقي.
+يعيد `resolveAgentHarness(name, config?)` كائن `AgentHarnessAdapter`. ويُمرَّر `config` الاختياري إلى
+مصنع المحول؛ وفي محولات AI SDK يقابل ذلك `AiSdkHarnessAdapterOptions` (`label` و`description`
+و`permissionMode` و`harnessOptions` و`agentOptions`). استخدم `listAgentHarnesses()` لسرد بيئات harness
+المسجلة، مثلًا لعرضها في أداة اختيار.
 
-بالنسبة إلى أحزمة Agent-Native المضمنة التي تستخدم صندوق حماية، مرر موفر صندوق
+بالنسبة إلى بيئات harness المضمنة التي تستخدم صندوق حماية، مرر موفر صندوق
 الحماية عبر `agentOptions.sandbox` عند تسجيلها. يجب أن يطبق الموفر
 `resumeSession` لإعادة تهيئة الجلسة بعد إعادة تشغيل العملية؛ جلسة `sandbox` التي
 يملكها المستدعي تغطي الإنشاء الأولي فقط.
 
-## أجري دورة {#run-a-turn}
+## تشغيل دورة {#run-a-turn}
 
-`startAgentHarnessRun` بتوصيل جلسة تسخير إلى مدير التشغيل المشترك
-دورة الحياة. فهو ينشئ (أو يعيد استخدام) الجلسة الأصلية، ويستمر فيها، ويبث
-يحول كل حدث تسخير ويترجمه إلى أحداث نصية ويفصل
-حالة قابلة للاستئناف عند اكتمال الدور.
+يربط `startAgentHarnessRun` جلسة harness بدورة حياة مدير التشغيل المشترك. فهو ينشئ الجلسة الأصلية (أو
+يعيد استخدامها)، ويحفظها، ويبث الدورة، ويحوّل كل حدث harness إلى أحداث في سجل المحادثة، ويفصل الحالة
+القابلة للاستئناف عند اكتمال الدورة.
 
 ```ts
 import { startAgentHarnessRun } from "@agent-native/core/agent/harness";
@@ -230,19 +220,17 @@ const run = startAgentHarnessRun({
 });
 ```
 
-يرجع `startAgentHarnessRun` `ActiveRun` من مدير التشغيل، وبالتالي فإن الدور
-يظهر من خلال مسارات التشغيل الحالية والنص والإلغاء تمامًا مثل
-تشغيل أي وكيل آخر. قم بتمرير `session` الذي تم إنشاؤه بالفعل بدلاً من `createSession`
-لمتابعة الجلسة التي تحتفظ بها في الذاكرة.
+يعيد `startAgentHarnessRun` كائن `ActiveRun` من مدير التشغيل، لذا تظهر الدورة من خلال مسارات التشغيل
+وسجل المحادثة والإلغاء الحالية، تمامًا مثل أي تشغيل وكيل آخر. مرر `session` تم إنشاؤها بالفعل بدلاً من
+`createSession` لمتابعة جلسة تحتفظ بها في الذاكرة.
 
 ## الجلسات والاستئناف {#sessions}
 
-يمتلك الحزام حالة جلسة أصلية طويلة الأمد. يستمر Agent-Native في SQL
-حتى يتمكن الخيط من البقاء عبر المنعطفات والعمليات والنشر. `resumeState`
-**غير شفاف** — يقوم Agent-Native بتخزينه وإعادته، ولكن لا يتم فحصه أو فحصه مطلقًا
-يفسرها.
+يمتلك الـ harness حالة جلسة أصلية طويلة الأمد. يحفظها Agent-Native في SQL حتى تستمر سلسلة المحادثة عبر
+الدورات والعمليات وعمليات النشر. و`resumeState` **مبهمة**: يخزنها Agent-Native ويعيدها، لكنه لا يفحصها
+ولا يفسرها أبدًا.
 
-<Diagram id="doc-block-23lsu4" title={"الاستئناف عبر المنعطفات والعمليات والنشر"} summary={"يقوم كل دور بفصل حالة السيرة الذاتية المبهمة إلى SQL؛ المنعطف التالي يعيده مرة أخرى إلى createSession بدلاً من إعادة تشغيل سجل الدردشة."}>
+<Diagram id="doc-block-23lsu4" title={"الاستئناف عبر الدورات والعمليات وعمليات النشر"} summary={"تفصل كل دورة resumeState المبهمة وتحفظها في SQL؛ وتعيدها الدورة التالية إلى createSession بدلاً من إعادة تشغيل سجل الدردشة."}>
 
 ```html
 <div class="diagram-resume">
@@ -252,7 +240,7 @@ const run = startAgentHarnessRun({
   <div class="diagram-arrow diagram-muted" aria-hidden="true">&rarr;</div>
   <div class="diagram-box" data-rough>
     detach &rarr; resumeState<br /><small class="diagram-muted"
-      >معتم · جلسة حاضنة SQL</small
+      >مبهم · جلسة harness في SQL</small
     >
   </div>
   <div class="diagram-arrow diagram-muted" aria-hidden="true">&rarr;</div>
@@ -289,61 +277,54 @@ const last = await getLatestAgentHarnessSessionForThread(threadId);
 // Feed last?.resumeState into createSession.resumeState on the next turn.
 ```
 
-يكشف المتجر أيضًا عن `saveAgentHarnessSession`، `updateAgentHarnessSession`،
-`getAgentHarnessSession`, `getAgentHarnessSessionByRunId`,
-`markAgentHarnessSessionStopped`، و`ensureAgentHarnessSessionTables`.
-`startAgentHarnessRun` يستدعي مسارات الحفظ/التحديث/الإيقاف نيابةً عنك؛ الوصول إليهم
-مباشرة فقط في مضيف مخصص.
+يتيح المخزن أيضًا `saveAgentHarnessSession` و`updateAgentHarnessSession`
+و`getAgentHarnessSession` و`getAgentHarnessSessionByRunId`
+و`markAgentHarnessSessionStopped` و`ensureAgentHarnessSessionTables`.
+يستدعي `startAgentHarnessRun` مسارات الحفظ والتحديث والإيقاف نيابةً عنك؛ فلا تستخدمها مباشرةً إلا في
+مضيف مخصص.
 
-## أدوات وأذونات المضيف {#host-tools}
+## أدوات المضيف والأذونات {#host-tools}
 
-يجلب الحزام أدواته الأصلية (القراءة، والتحرير، والكتابة، والصدفة، وما إلى ذلك)، وهكذا
-**لا** يمكنك إعادة عرض تحرير الملفات كأدوات مضيفة. قم بتمرير **ضيق فقط،
-المجموعة المقصودة** من Agent-Native actions حتى `createSession.tools` عندما
-تريد أن يصل الحزام إلى عمليات تطبيق معينة - واحتفظ بـ `defineAction`
-المصادقة وسياق الطلب والمهلات والاقتطاع وبيانات التعريف للقراءة فقط سليمة عندما
-أنت تفعل ذلك.
+يجلب الـ harness أدواته الأصلية (القراءة والتحرير والكتابة وshell وما إلى ذلك)، لذا **لا** تُعد إتاحة
+تحرير الملفات كأدوات للمضيف. مرر فقط **مجموعة صغيرة ومختارة بعناية** من إجراءات Agent-Native عبر
+`createSession.tools` عندما تريد أن يصل الـ harness إلى عمليات محددة في التطبيق، وحافظ عند ذلك على
+المصادقة وسياق الطلب والمهلات والاقتطاع وبيانات القراءة فقط الوصفية الخاصة بـ `defineAction` كما هي.
 
-يحدد `permissionMode` ما قد يفعله الحزام دون موافقة:
+يحدد `permissionMode` ما يمكن أن يفعله الـ harness دون موافقة:
 
 | الوضع         | المعنى                                                               |
 | ------------- | -------------------------------------------------------------------- |
-| `allow-reads` | افتراضي. تشغيل القراءات؛ التعديلات ومطالبة actions المحفوفة بالمخاطر |
-| `allow-edits` | تشغيل عمليات القراءة والتحرير؛ موجه actions الخطير الآخر             |
+| `allow-reads` | الافتراضي. تعمل القراءات؛ وتطلب التعديلات والإجراءات الخطرة الموافقة |
+| `allow-edits` | تعمل القراءات والتعديلات؛ وتطلب الإجراءات الخطرة الأخرى الموافقة     |
 | `allow-all`   | لا توجد بوابة موافقة                                                 |
 
-عندما يتوقف الحزام مؤقتًا للموافقة عليه، فإنه يصدر حدث `approval-request` و
-تم وضع علامة `idle` على الجلسة مع تسجيل الموافقة المعلقة، لذا يمكن لـ UI
-أبرزها واستأنفها بناءً على قرار المستخدم. انظر
-[Human Approval](/docs/actions-access-control#needs-approval) لسطح الموافقة.
+عندما يتوقف الـ harness مؤقتًا في انتظار الموافقة، يُصدر حدث `approval-request` وتوضع على الجلسة علامة
+`idle` مع تسجيل الموافقة المعلقة، حتى تتمكن الواجهة من عرضها والاستئناف بناءً على قرار المستخدم. راجع
+[Human Approval](/docs/actions-access-control#needs-approval) لمعرفة واجهة الموافقة.
 
 ## الأحداث {#events}
 
-تقوم جلسة تسخير ببث قيم `AgentHarnessEvent`، والتي Agent-Native
-يترجم إلى دفق `AgentChatEvent` القياسي باستخدام
-`agentHarnessEventToAgentChatEvents`. The event union covers `text-delta`,
-`thinking-delta`، `activity`، `tool-start`، `tool-done` (والتي يمكنها حمل
-حمولة `mcpApp` للأدوات الأصلية)، `approval-request`، `file-change`،
-`compaction`، و`usage`، و`error`، و`done`. لأن نتائج الأداة تتدفق عبر
-نفس الترجمة، ولا تزال الأدوات الأصلية التي تم الإعلان عنها عن إجراء تعرض - راجع
+تبث جلسة harness قيم `AgentHarnessEvent`، ويحوّلها Agent-Native إلى دفق `AgentChatEvent` القياسي باستخدام
+`agentHarnessEventToAgentChatEvents`. وتشمل أنواع الأحداث `text-delta` و`thinking-delta` و`activity`
+و`tool-start` و`tool-done` (الذي يمكن أن يحمل حمولة `mcpApp` لعناصر الواجهة الأصلية) و`approval-request`
+و`file-change` و`compaction` و`usage` و`error` و`done`. ولأن نتائج الأدوات تمر عبر التحويل نفسه، تظل
+عناصر الواجهة الأصلية التي تعلنها الإجراءات معروضة؛ راجع
 [Native واجهة الدردشة](/docs/native-chat-ui).
 
-## يعمل في الخلفية وUI {#background-runs}
+## التشغيل في الخلفية والواجهة {#background-runs}
 
-يقوم Harness بتشغيل المشروع في شكل `BackgroundAgentRun` المشترك مع
-`createAgentHarnessBackgroundAgentController()` ومتاح من خلال
-مسارات التشغيل الموجودة كـ `goalId=agent-harness`. وهذا يعني Claude طويل الأمد
-تظهر جلسة التعليمات البرمجية أو Codex في نفس أسطح التشغيل في الخلفية والنص
-مثل فرق الوكلاء والمحولات الأخرى، باستخدام `listAgentHarnessBackgroundRuns`،
-`listAgentHarnessBackgroundTranscriptEvents`، `getAgentHarnessBackgroundRun`، و
-`stopAgentHarnessBackgroundRun` متاح للمضيفين المخصصين.
+تُحوَّل تشغيلات harness إلى الشكل المشترك `BackgroundAgentRun` باستخدام
+`createAgentHarnessBackgroundAgentController()`، وتتوفر عبر مسارات التشغيل الحالية باسم
+`goalId=agent-harness`. وهذا يعني أن جلسة Claude Code أو Codex طويلة الأمد تظهر في واجهات التشغيل في
+الخلفية وسجل المحادثة نفسها التي تظهر فيها Agent Teams والمحولات الأخرى. وتتوفر للمضيفين المخصصين
+`listAgentHarnessBackgroundRuns` و`listAgentHarnessBackgroundTranscriptEvents`
+و`getAgentHarnessBackgroundRun` و`stopAgentHarnessBackgroundRun`.
 
 ## المحولات المخصصة {#custom-adapters}
 
-لتغليف وقت تشغيل ليس أحد العناصر المضمنة، قم بتنفيذ
-`AgentHarnessAdapter` وقم بتسجيله. يعلن المحول عن إمكانياته و
-ينشئ جلسات؛ تعرض الجلسة `streamTurn` و`continueTurn` الاختيارية،
-`approve`، و`detach`، و`stop`، و`destroy`.
+لتغليف وقت تشغيل ليس من العناصر المدمجة، نفّذ `AgentHarnessAdapter` وسجّله. يعلن المحول عن إمكانياته
+وينشئ الجلسات؛ وتتيح الجلسة `streamTurn`، واختياريًا `continueTurn` و`approve` و`detach` و`stop`
+و`destroy`.
 
 ```ts
 import {
@@ -379,30 +360,26 @@ registerAgentHarness({
 });
 ```
 
-احتفظ بحزمة وقت التشغيل اختيارية من خلال الاستيراد الديناميكي في `createSession` و
-تلميح `installPackage`. بالنسبة إلى أدوات الترميز المدعومة بالجسر، يلزم وجود
-موفر وضع الحماية/مساحة العمل بدلاً من تشغيل وكيل ترميز عشوائي في
-عملية المضيف — راجع [Sandbox Adapters](/docs/sandbox-adapters). محول AI SDK
-(`createAiSdkHarnessAdapter`، مدعوم بـ `HarnessAgent` من `@ai-sdk/harness`) هو
-تنفيذ واحد لهذا العقد، وليس التجريد العام.
+أبقِ حزمة وقت التشغيل اختيارية باستخدام استيراد ديناميكي في `createSession` وتلميح `installPackage`.
+وبالنسبة إلى بيئات harness البرمجية التي تعمل عبر جسر، اشترط وجود موفر فعلي لصندوق الحماية/مساحة العمل
+بدلاً من تشغيل وكيل برمجة عشوائي في عملية المضيف؛ راجع [Sandbox Adapters](/docs/sandbox-adapters). ومحول
+AI SDK (`createAiSdkHarnessAdapter`، المعتمد على `HarnessAgent` من `@ai-sdk/harness`) هو أحد تطبيقات هذا
+العقد، وليس التجريد العام نفسه.
 
-## لا تفعل ذلك {#donts}
+## ما يجب تجنبه {#donts}
 
-- لا تقم بإضافة رمز Claude أو Codex أو Cursor أو Mastra أو Pi كـ `AgentEngine`. هم
-  تملك الحلقة الخاصة بهم؛ يؤدي تشغيل واحدة تحت `AgentEngine.stream()` إلى تشغيل الحلقة بشكل مزدوج
-  ويفقد دلالات دورة حياة الجلسة.
-- لا تقم بإعادة تشغيل سجل الدردشة Agent-Native الكامل في كل دورة. استئناف
-  جلسة الحزام باستخدام `resumeState` بدلاً من ذلك.
-- لا تقم بتخزين `resumeState` في `application_state`. إنه ينتمي إلى الحزام
-  جدول SQL للجلسة.
-- لا تعرض كل إجراء من إجراءات التطبيق لكل جلسة استخدام بشكل افتراضي. سلمها
-  مجموعة أدوات صغيرة ومتعمدة.
+- لا تضف Claude Code أو Codex أو Cursor أو Mastra أو Pi كـ `AgentEngine`. فلكل منها حلقته الخاصة؛ وتشغيل
+  أحدها تحت `AgentEngine.stream()` يضاعف الحلقة ويُفقد دلالات دورة حياة الجلسة.
+- لا تُعد تشغيل سجل دردشة Agent-Native الكامل في الـ harness في كل دورة. استأنف جلسة harness باستخدام
+  `resumeState` بدلاً من ذلك.
+- لا تخزّن `resumeState` في `application_state`. فمكانها جدول SQL الخاص بجلسات harness.
+- لا تُتح كل إجراءات التطبيق لكل جلسة harness بشكل افتراضي. قدّم لها مجموعة أدوات صغيرة ومختارة بعناية.
 
 ## المستندات ذات الصلة {#related-docs}
 
-- [Native واجهة الدردشة](/docs/native-chat-ui) — ضع وكيلك الخاص خلف الدردشة UI مع `AgentChatRuntime`.
-- [Agent Surfaces](/docs/agent-surfaces) - اختر التطبيق بلا رأس، أو الدردشة، أو السيارة الجانبية، أو التطبيق الكامل.
-- [Agent-Native Code UI](/docs/code-agents-ui) — سطح مساحة عمل البرمجة القابلة لإعادة الاستخدام.
-- [Custom Agents & Teams](/docs/agent-teams) — عمليات التشغيل في الخلفية وتفويض الوكيل الفرعي.
-- [Sandbox Adapters](/docs/sandbox-adapters) — واجهات خلفية قابلة للتنفيذ لأدوات البرمجة.
-- [Human Approval](/docs/actions-access-control#needs-approval) — يتم استخدام مجموعة أحزمة السطح المعتمدة.
+- [Native واجهة الدردشة](/docs/native-chat-ui) — ضع وكيلك الخاص خلف واجهة الدردشة باستخدام `AgentChatRuntime`.
+- [Agent Surfaces](/docs/agent-surfaces) — اختر بين التشغيل بلا واجهة، أو الدردشة، أو الشريط الجانبي، أو التطبيق الكامل.
+- [Agent-Native Code UI](/docs/code-agents-ui) — واجهة مساحة عمل برمجية قابلة لإعادة الاستخدام.
+- [Custom Agents & Teams](/docs/agent-teams) — عمليات التشغيل في الخلفية وتفويض الوكلاء الفرعيين.
+- [Sandbox Adapters](/docs/sandbox-adapters) — واجهات تنفيذ خلفية قابلة للتبديل لبيئات harness البرمجية.
+- [Human Approval](/docs/actions-access-control#needs-approval) — واجهة الموافقة التي تستخدمها تشغيلات harness.

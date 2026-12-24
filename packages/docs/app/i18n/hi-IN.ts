@@ -1649,7 +1649,7 @@ const hiIN = {
       a2aHandoffs: "A2A हैंडऑफ़",
       humanHandoff: "मानव हैंडऑफ़",
       agentContext: "एजेंट प्रसंग",
-      durableResume: "टिकाऊ बायोडाटा",
+      durableResume: "टिकाऊ पुनरारंभ",
       extensions: "एक्सटेंशन",
       sharingPrivacy: "साझाकरण एवं गोपनीयता",
       realTimeCollaboration: "वास्तविक समय सहयोग",

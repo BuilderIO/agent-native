@@ -1678,7 +1678,7 @@ const koKR = {
       a2aHandoffs: "A2A 핸드오프",
       humanHandoff: "인간 핸드오프",
       agentContext: "상담원 컨텍스트",
-      durableResume: "튼튼한 이력서",
+      durableResume: "내구성 있는 재개",
       extensions: "확장",
       sharingPrivacy: "공유 및 개인정보 보호",
       realTimeCollaboration: "실시간 협업",
