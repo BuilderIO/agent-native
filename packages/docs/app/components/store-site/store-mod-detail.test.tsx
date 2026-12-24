@@ -186,6 +186,17 @@ it("says what a mod needs under its command and nothing when it has no such line
     );
     unmount();
   }
+  const workbench = render(
+    <SnackbarProvider>
+      <MemoryRouter>
+        <StoreModDetail mod={findMod("vscode-agent-workbench")} />
+      </MemoryRouter>
+    </SnackbarProvider>,
+  );
+  expect(
+    workbench.container.querySelector('header [role="group"] + p')?.textContent,
+  ).toContain("Chat needs your own agent, and most need you to sign in.");
+  workbench.unmount();
   const bare = render(
     <SnackbarProvider>
       <InstallCommand command="npx an-mod@latest ghostty example" />

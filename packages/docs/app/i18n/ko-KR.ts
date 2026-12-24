@@ -411,6 +411,16 @@ const koKR = {
           "빨간색과 녹색 시리즈가 있는 월간 주문 차트 옆 Color vision 메뉴.",
         link: "디자인 작업의 색각 미리보기에 대한 논의",
       },
+      "vscode-agent-workbench": {
+        intro:
+          "코드 옆에 채팅을 두고 에이전트 세션은 별도 창에서 살펴보세요. 이 디자인은 어두운 테마용입니다. 밝은 테마와 고대비 테마에서는 VS Code의 기본 디자인이 표시됩니다.",
+        requires:
+          "Mac 전용입니다. Xcode Command Line Tools, Node.js 22.18 이상, Git, 12GB의 여유 공간이 필요합니다. 첫 설치에는 약 5분이 걸립니다. 채팅하려면 사용할 에이전트를 직접 준비해야 하며, 대부분 로그인이 필요합니다.",
+        task: "읽고 있는 코드에 관해 질문하기",
+        workflow:
+          "Command-I를 눌러 채팅을 여세요. 코드를 선택하고 Command-L을 누르면 채팅에 첨부됩니다. Command-E를 누르면 편집기와 Agents 창 사이를 전환합니다. 영상에 나오는 프로젝트는 가상의 예시입니다.",
+        alt: "어둡고 간결한 레이아웃의 편집기에 tide-clock이라는 가상의 프로젝트가 열려 있습니다. 왼쪽에 파일 목록, 가운데에 tide.ts, 오른쪽에 빈 채팅이 있습니다. 이어서 이 디자인이 꺼지며 VS Code의 기본 레이아웃이 나타났다가 다시 켜집니다.",
+      },
       "vscode-canvas": {
         requires:
           "Mac 전용입니다. Xcode Command Line Tools, Node.js 22.18 이상, Git, 12GB의 여유 공간이 필요합니다. 첫 설치에는 약 5분이 걸립니다.",
@@ -630,6 +640,7 @@ const koKR = {
       "wordcraft-find-repeats": "중복 단락 찾기",
       "wordcraft-check-acronyms": "약어 확인",
       "vscode-live-component": "실시간 컴포넌트",
+      "vscode-agent-workbench": "에이전트 작업 공간",
       "designcraft-size-cover": "표지 크기 계산",
       "designcraft-weigh-copies": "인쇄물 무게 계산",
       "cadcraft-total-paths": "경로 길이 합산",
@@ -740,6 +751,8 @@ const koKR = {
         "전체 명칭을 설명하기 전에 사용한 약어를 찾습니다.",
       "vscode-live-component":
         "React 코드에서 숫자를 드래그하면 바로 아래에서 컴포넌트가 바뀝니다.",
+      "vscode-agent-workbench":
+        "코드 옆에 채팅을 두고, 어둡고 간결한 레이아웃 그대로 별도의 Agents 창으로 전환하세요.",
       "designcraft-size-cover":
         "무선 제본 책의 책등 너비, 접는 위치와 표지 전체 크기를 계산합니다.",
       "designcraft-weigh-copies":

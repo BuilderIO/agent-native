@@ -1,1 +1,6 @@
-["vscode-canvas", "vscode-live-component", "ghostty-tag-agent"]
+[
+  "vscode-canvas",
+  "vscode-live-component",
+  "vscode-agent-workbench",
+  "ghostty-tag-agent"
+]

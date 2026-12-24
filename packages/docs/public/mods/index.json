@@ -1164,6 +1164,22 @@
       }
     },
     {
+      "id": "vscode-agent-workbench",
+      "app": "vscode",
+      "title": "Agent Workbench",
+      "summary": "Keep chat beside your code and switch to a separate Agents window in a compact dark layout.",
+      "url": "https://www.agent-native.com/apps/mods/vscode-agent-workbench/",
+      "status": "source",
+      "source": {
+        "id": "vscode-agent-workbench",
+        "version": 1,
+        "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+        "manifest": "9116f3e6ea0144ac85672d48604e6b701a7e1c71dd472a8d2eeaad95e3afcbef",
+        "patch": "68cbad176d0675f9b3d8430eca798a484c39e05f08d6469d61a0e1f7dbff9658",
+        "identity": "68cbad176d0675f9b3d8430eca798a484c39e05f08d6469d61a0e1f7dbff9658"
+      }
+    },
+    {
       "id": "figcraft-explode-layers",
       "app": "figcraft",
       "title": "Explode layers",

@@ -29,6 +29,12 @@
     "width": 1280,
     "height": 800
   },
+  "vscode-agent-workbench": {
+    "id": "vscode-agent-workbench",
+    "src": "/store-preview/mods/vscode-agent-workbench.mp4?v=50e670fe97",
+    "width": 1280,
+    "height": 800
+  },
   "vscode-canvas": {
     "id": "vscode-canvas",
     "src": "/store-preview/mods/vscode-canvas.mp4?v=0287792eb7",
