@@ -155,6 +155,13 @@ const messages = {
           "開啟一個帳戶，清除搜尋和篩選條件，然後在帳戶選單中選擇 Find possible duplicates。收款人、日期和金額都相同的付款或存款會上下相鄰顯示。兩筆相同的交易可能都是真實的，刪除前先查看備註。修改交易後，重新檢查。",
         alt: "Everyday Card 篩選出付給電影院、加油站和食品店的三組相同付款。",
       },
+      "mailcraft-split-inbox": {
+        task: "先讀私人郵件，稍後再看電子報",
+        workflow:
+          "開啟郵件清單上方的 By Date 選單，選擇 Split inbox。接著在收件匣頂端切換 Direct 和 Lists。先讀私人郵件，再看電子報和自動通知。按 Esc 即可重新顯示所有郵件。郵件的位置不會改變。",
+        alt: "MailCraft 範例收件匣的 Direct 分頁，只有同事寄來的郵件，沒有電子報。",
+        detailAlt: "同一收件匣的 Lists 分頁，顯示電子報和自動通知。",
+      },
       "figcraft-swatch-pinning": {
         task: "讓品牌色一點就能套用",
         workflow:

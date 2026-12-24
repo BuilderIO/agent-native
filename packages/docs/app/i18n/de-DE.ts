@@ -201,6 +201,14 @@ const deDE = {
           "Öffne ein Konto, entferne Suche und Filter und wähle im Kontomenü Find possible duplicates. Zahlungen oder Eingänge mit gleichem Empfänger, Datum und Betrag stehen direkt untereinander. Lies die Notizen, bevor du etwas löschst, denn auch zwei gleiche Einträge können beide stimmen. Starte die Prüfung nach einer Änderung erneut.",
         alt: "Everyday Card, gefiltert auf drei Paare gleicher Zahlungen an ein Kino, eine Tankstelle und ein Lebensmittelgeschäft.",
       },
+      "mailcraft-split-inbox": {
+        task: "Erst persönliche Nachrichten lesen, Newsletter später",
+        workflow:
+          "Öffne über deinen Nachrichten das Menü By Date und wähle Split inbox. Oben im Posteingang wechselst du dann zwischen Direct und Lists. Lies zuerst persönliche Nachrichten und danach Newsletter und automatische Benachrichtigungen. Mit Esc siehst du wieder alles zusammen. Deine Nachrichten bleiben, wo sie sind.",
+        alt: "Ein Beispiel-Posteingang in MailCraft mit geöffnetem Tab Direct: Nachrichten von Kollegen, keine Newsletter.",
+        detailAlt:
+          "Derselbe Posteingang mit geöffnetem Tab Lists: Newsletter und automatische Benachrichtigungen.",
+      },
       "figcraft-swatch-pinning": {
         task: "Deine Markenfarben mit einem Klick erreichbar halten",
         workflow:
