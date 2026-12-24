@@ -6,7 +6,7 @@ export const indesignAlternatives: AlternativesGuide = {
   slug: "indesign",
   lead: "Your menu needs a new price, but your InDesign subscription has expired. **Scribus** and **DesignCraft** are both free. Which one can open your old layout, and can either still send the job to the printer?",
   overview:
-    "**Scribus suits new print work.** Its makers recommend the stable version for almost all production work, while DesignCraft’s makers still call theirs pre-alpha. Scribus can’t open .indd files, and all 14 exported layouts we tried came in with mistakes. **DesignCraft suits a menu or newsletter you already made.** It can open InDesign files, but a heading can disappear if the original font is missing. Keep InDesign if a client needs an editable .indd file back.",
+    "**Scribus suits new print work.** Its makers recommend the stable version for almost all production work, while DesignCraft’s makers still call theirs pre-alpha. Scribus can’t open .indd files. In version 1.6.3, all 14 layouts we tried in InDesign’s exchange format arrived damaged or empty. **DesignCraft suits a menu or newsletter you already made.** It can open InDesign files, but a heading can disappear if the original font is missing. Keep InDesign if a client needs an editable .indd file back.",
   original: {
     intro:
       "The professional standard for books, magazines, catalogs and anything else with many pages going to print.",
@@ -114,14 +114,14 @@ export const indesignAlternatives: AlternativesGuide = {
           "**The everyday layout tools are there.** Its feature list has pages you design once and reuse, text styles, tables with merged cells, text that flows from frame to frame and a table of contents.",
         ],
         bad: [
-          "**Your InDesign layouts will need repairs.** Scribus can’t open .indd files, so export IDML from InDesign first. We opened 14 IDML layouts with their fonts installed. Eleven came in with text in the wrong font, three had grey or brown shapes turned red, and one was empty.",
+          "**Expect to repair your InDesign layouts.** Scribus can’t open .indd files, so export IDML from InDesign first. We opened 14 IDML layouts in Scribus 1.6.3 with their fonts installed. Eleven showed text in the wrong font, three had gray or brown shapes turned red, and one was empty.",
           "**It can’t save a layout for InDesign.** It has its own .sla format and can’t save IDML either. If a client needs an editable InDesign file back, don’t switch for that job.",
           "**Sharing means sending files.** Its feature list has no review links or online teamwork. Send a PDF for comments.",
         ],
         questions: [
           {
             q: "Can Scribus open my InDesign files?",
-            a: "Not .indd files. In InDesign, export the layout as IDML and open that in Scribus. Expect repairs: none of the 14 layouts we tried came in unchanged. Compare every page with a PDF from InDesign before you change anything.",
+            a: "Not .indd files. In InDesign, export the layout as IDML and open that in Scribus. Expect repairs: none of the 14 layouts we tried in version 1.6.3 came in unchanged. Compare every page with a PDF from InDesign before you change anything.",
             sources: [
               [
                 "Scribus’s manual on InDesign files",
