@@ -15,8 +15,8 @@ import {
   reviewStudies,
 } from "./guides";
 import { highlightsFor } from "./guides/highlights";
-import { inlineMarkdown } from "./guides/markdown";
-import { InlineText } from "./guides/studies";
+import { inlineMarkdown, studyMarkdown } from "./guides/markdown";
+import { GuideStudies, InlineText } from "./guides/studies";
 import type { Inline } from "./guides/types";
 import { feedbackFor } from "./store-community-data";
 import { questionsFor } from "./store-comparison-questions";
@@ -335,6 +335,62 @@ it("shows quotes only for an app with both a good one and a bad one", () => {
   expect(highlightsFor("notecraft")).toEqual([]);
   expect(highlightsFor("rustyfiles")).toEqual([]);
   expect(highlightsFor("unknown")).toEqual([]);
+});
+
+it("shows a study’s clip as a still with its caption and credit", () => {
+  const photocraft = reviews.find(({ id }) => id === "photocraft");
+  assert.isDefined(photocraft);
+  const study = reviewSections(photocraft).find(
+    ({ id }) => id === "color-adjustments",
+  );
+  assert(study?.kind === "images" && study.clip);
+  const { clip } = study;
+  const html = renderToStaticMarkup(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <GuideStudies studies={[study]} />
+    </AgentNativeI18nProvider>,
+  );
+  expect(html).toContain(`src="${clip.poster}"`);
+  expect(html.match(/<video/g)).toHaveLength(1);
+  // The clip downloads only once it scrolls into view.
+  expect(html).not.toContain(clip.src);
+  const credit = "https://www.loc.gov/item/2011634320/";
+  for (const page of [decodeHtml(html), studyMarkdown(study)]) {
+    expect(page).toContain(clip.caption);
+    expect(page).toContain(credit);
+  }
+});
+
+it("shows a review’s own clip under its pictures, with its caption and credit", () => {
+  const siteUrl = "https://www.agent-native.com";
+  const review = reviews.find(({ id }) => id === "lightcraft");
+  assert(review?.clip);
+  const { clip, path } = review;
+  const report = loader({
+    params: { slug: review.id },
+    request: new Request(siteUrl + path),
+  });
+  assert("score" in report);
+  const html = renderToStaticMarkup(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter initialEntries={[path]}>
+        <StoreReview {...report} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  const part = decodeHtml(html)
+    .split('id="interface"')[1]
+    ?.split("</section>")[0];
+  assert.isDefined(part);
+  expect(part).toContain(`src="${clip.poster}"`);
+  expect(part).not.toContain(clip.src);
+  const page = buildReviewPages(guideScore, siteUrl).find(
+    (entry) => entry.path === path,
+  );
+  for (const text of [part, page?.markdown]) {
+    expect(text).toContain(clip.caption);
+    expect(text).toContain("https://www.loc.gov/item/2011634320/");
+  }
 });
 
 it("separates two links in a row and leaves a sentence with links alone", () => {

@@ -8,6 +8,7 @@ import {
 } from "../components/store-site/guides";
 import { highlightsFor } from "../components/store-site/guides/highlights";
 import {
+  clipMarkdown,
   fileTableMarkdown,
   galleryMarkdown,
   inlineMarkdown,
@@ -231,6 +232,7 @@ export function buildReviewPages(
       "## " + review.headline,
       review.body,
       ...galleryMarkdown([...(windows[0] ? windows : []), ...slides]),
+      ...(review.clip ? [clipMarkdown(review.clip)] : []),
       ...(original.interfaceLink
         ? [inlineMarkdown([original.interfaceLink])]
         : []),

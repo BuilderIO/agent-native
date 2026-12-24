@@ -553,5 +553,19 @@ credits.set("/store-preview/apps/lightcraft-clip.mp4", {
   href: "https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw",
   suffix: ". Cropped.",
 });
+credits.set("/store-preview/guides/photocraft/photocraft-hue-clip.mp4", {
+  prefix: "Photo: Flowers at the Desert Botanical Garden, Phoenix, Arizona. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011634320/",
+  suffix: ", Prints and Photographs Division. Cropped.",
+});
+credits.set("/store-preview/guides/lightroom/lightcraft-grid-clip.mp4", {
+  prefix:
+    "Photos: Flowers at the Desert Botanical Garden, Phoenix, Arizona, and Heceta Head Lighthouse, Yachats, Oregon. ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011634320/",
+  suffix:
+    ", Prints and Photographs Division. Matterhorn photo by Tingwei Zhang on Unsplash. Cropped. Small demo pictures included with LightCraft, MIT or Apache-2.0.",
+});
 
 export const pictureCredit = (src: string) => credits.get(src);

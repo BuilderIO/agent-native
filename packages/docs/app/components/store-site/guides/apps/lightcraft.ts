@@ -70,6 +70,16 @@ export const lightcraft: AppGuide = {
       },
     },
   ],
+  clip: {
+    src: "/store-preview/guides/lightroom/lightcraft-grid-clip.mp4?v=483c3f6cc9",
+    poster:
+      "/store-preview/guides/lightroom/lightcraft-grid-clip.webp?v=22061caa89",
+    width: 1280,
+    height: 800,
+    alt: "LightCraft's photo grid shows snapdragons, the Matterhorn and a lighthouse on the coast. The Matterhorn opens large above a strip of small pictures, then the grid returns.",
+    caption:
+      "In LightCraft’s web edition, a photo opens large with thumbnails along the bottom, then the grid comes back.",
+  },
   headline: "How does LightCraft feel next to Lightroom?",
   body: "LightCraft for Mac puts thumbnails along the bottom and the editing panels on the right. **Light, color, effects and detail follow much the same order as in Lightroom.** LightCraft’s makers still call it alpha software.",
   result:
