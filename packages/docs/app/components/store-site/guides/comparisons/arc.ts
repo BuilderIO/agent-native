@@ -64,16 +64,15 @@ export const arc: GuideData = {
         ],
       },
       {
-        id: "links-that-open-in-the-right-space",
-        name: "Links that open in the right space",
-        values: ["verified", "verified", "partial"],
+        id: "chrome-extensions",
+        name: "Chrome extensions",
+        values: ["verified", "missing", "verified"],
+        note: "Zen: It uses Firefox add-ons.",
         sources: [
           "https://resources.arc.net/hc/en-us/articles/44413577819159-Arc-Sunset-Frequently-Asked-Questions",
-          "https://zen-browser.app/release-notes/",
-          "",
+          "https://docs.zen-browser.app/faq",
+          "https://brave.com/compare/chrome-vs-brave/",
         ],
-        tested: [2],
-        note: "Brave: only behind an experimental flag that’s off by default. One rule sent our test link to the right container.",
       },
       {
         id: "old-tabs-cleared-away",
@@ -100,6 +99,18 @@ export const arc: GuideData = {
         note: "Brave: The close shortcut also closes a pinned tab. A change is on the way.",
       },
       {
+        id: "links-that-open-in-the-right-space",
+        name: "Links that open in the right space",
+        values: ["verified", "verified", "partial"],
+        sources: [
+          "https://resources.arc.net/hc/en-us/articles/44413577819159-Arc-Sunset-Frequently-Asked-Questions",
+          "https://zen-browser.app/release-notes/",
+          "",
+        ],
+        tested: [2],
+        note: "Brave: only behind an experimental flag that’s off by default. One rule sent our test link to the right container.",
+      },
+      {
         id: "two-pages-side-by-side",
         name: "Two pages side by side",
         values: ["verified", "verified", "verified"],
@@ -118,17 +129,6 @@ export const arc: GuideData = {
         sources: [
           "https://www.engadget.com/the-arc-internet-browser-lets-you-customize-or-vandalize-any-website-130010555.html",
           "https://zen-browser.app/release-notes/",
-          "https://brave.com/compare/chrome-vs-brave/",
-        ],
-      },
-      {
-        id: "chrome-extensions",
-        name: "Chrome extensions",
-        values: ["verified", "missing", "verified"],
-        note: "Zen: It uses Firefox add-ons.",
-        sources: [
-          "https://resources.arc.net/hc/en-us/articles/44413577819159-Arc-Sunset-Frequently-Asked-Questions",
-          "https://docs.zen-browser.app/faq",
           "https://brave.com/compare/chrome-vs-brave/",
         ],
       },

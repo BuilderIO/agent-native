@@ -41,13 +41,13 @@ export const googleCalendar: GuideData = {
         sources: ["https://support.google.com/calendar/answer/37161?hl=en", ""],
       },
       {
-        id: "conflicts",
-        name: "Check several calendars before a booking",
-        values: ["partial", "unknown"],
-        note: "Google Calendar includes this on some plans, such as Google One Premium and Workspace Business Standard.",
+        id: "booking",
+        name: "Booking page",
+        values: ["verified", "verified"],
+        note: "A free personal Google account gets one booking page, but Workspace Frontline and Essentials don’t include any. Our listing says guests can choose from your bookable hours in Agent-Native Calendar.",
         sources: [
           "https://support.google.com/calendar/answer/16287038?hl=en",
-          "",
+          "https://www.agent-native.com/apps/store/calendar/",
         ],
       },
       {
@@ -64,6 +64,16 @@ export const googleCalendar: GuideData = {
         note: "Google Calendar lets you keep tasks alongside events.",
         sources: [
           "https://support.google.com/calendar/answer/9901136?hl=en",
+          "",
+        ],
+      },
+      {
+        id: "conflicts",
+        name: "Check several calendars before a booking",
+        values: ["partial", "unknown"],
+        note: "Google Calendar includes this on some plans, such as Google One Premium and Workspace Business Standard.",
+        sources: [
+          "https://support.google.com/calendar/answer/16287038?hl=en",
           "",
         ],
       },
@@ -96,16 +106,6 @@ export const googleCalendar: GuideData = {
         sources: [
           "https://support.google.com/calendar/answer/16287038?hl=en",
           "",
-        ],
-      },
-      {
-        id: "booking",
-        name: "Booking page",
-        values: ["verified", "verified"],
-        note: "A free personal Google account gets one booking page, but Workspace Frontline and Essentials don’t include any. Our listing says guests can choose from your bookable hours in Agent-Native Calendar.",
-        sources: [
-          "https://support.google.com/calendar/answer/16287038?hl=en",
-          "https://www.agent-native.com/apps/store/calendar/",
         ],
       },
       {

@@ -7,16 +7,6 @@ export const tldraw: GuideData = {
     apps: ["tldraw", "Excalidraw"],
     rows: [
       {
-        id: "pen",
-        name: "Pen that responds to pressure",
-        values: ["verified", "verified"],
-        note: "Excalidraw’s code includes a pressure setting for freehand lines.",
-        sources: [
-          "https://tldraw.dev/sdk-features/draw-shape",
-          "https://github.com/excalidraw/excalidraw/blob/master/packages/excalidraw/actions/actionProperties.tsx",
-        ],
-      },
-      {
         id: "arrows",
         name: "Arrows that stay attached",
         values: ["verified", "verified"],
@@ -35,6 +25,16 @@ export const tldraw: GuideData = {
         sources: [
           "https://tldraw.dev/sdk-features/note-shape",
           "https://github.com/excalidraw/excalidraw#readme",
+        ],
+      },
+      {
+        id: "rich-text",
+        name: "Bold, lists and links in text",
+        values: ["verified", "missing"],
+        note: "It’s an open request for Excalidraw. The Highlight words mod can mark a few words in yellow.",
+        sources: [
+          "https://tldraw.dev/sdk-features/rich-text",
+          "https://github.com/excalidraw/excalidraw/issues/6678",
         ],
       },
       {
@@ -79,6 +79,16 @@ export const tldraw: GuideData = {
         tested: [0],
       },
       {
+        id: "pen",
+        name: "Pen that responds to pressure",
+        values: ["verified", "verified"],
+        note: "Excalidraw’s code includes a pressure setting for freehand lines.",
+        sources: [
+          "https://tldraw.dev/sdk-features/draw-shape",
+          "https://github.com/excalidraw/excalidraw/blob/master/packages/excalidraw/actions/actionProperties.tsx",
+        ],
+      },
+      {
         id: "pages",
         name: "Several pages in one file",
         values: ["verified", "missing"],
@@ -96,16 +106,6 @@ export const tldraw: GuideData = {
         sources: [
           "https://tldraw.dev/sdk-features/styles",
           "https://github.com/excalidraw/excalidraw/blob/master/packages/excalidraw/components/ColorPicker/ColorInput.tsx",
-        ],
-      },
-      {
-        id: "rich-text",
-        name: "Bold, lists and links in text",
-        values: ["verified", "missing"],
-        note: "It’s an open request for Excalidraw. The Highlight words mod can mark a few words in yellow.",
-        sources: [
-          "https://tldraw.dev/sdk-features/rich-text",
-          "https://github.com/excalidraw/excalidraw/issues/6678",
         ],
       },
       {
