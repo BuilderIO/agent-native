@@ -2011,7 +2011,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed these apps, because the Sibelius trial didn’t activate in our setup.",
+          "We haven’t run our speed test on Sibelius and MuseScore Studio, because the Sibelius trial didn’t activate in our setup.",
         status: "Not tested",
       },
     },
@@ -2023,7 +2023,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed these apps, because the Sibelius trial didn’t activate in our setup.",
+          "We haven’t run our speed test on Sibelius and MuseScore Studio, because the Sibelius trial didn’t activate in our setup.",
         status: "Not tested",
       },
     },
@@ -3517,7 +3517,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed these apps, because the Sibelius trial didn’t activate in our setup.",
+          "We haven’t run our speed test on Sibelius and MuseScore Studio, because the Sibelius trial didn’t activate in our setup.",
         status: "Not tested",
       },
     },
@@ -3529,7 +3529,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed these apps, because the Sibelius trial didn’t activate in our setup.",
+          "We haven’t run our speed test on Sibelius and MuseScore Studio, because the Sibelius trial didn’t activate in our setup.",
         status: "Not tested",
       },
     },
