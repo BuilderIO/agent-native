@@ -77,6 +77,7 @@ export function atomic(file: string, data: string) {
 }
 export const save = (file: string, data: unknown) =>
   atomic(file, JSON.stringify(data, null, 2) + "\n");
+const emptyTree = "4b825dc642cb6eb9a060e54bf8d69288fbee4904";
 export function command(
   cwd: string,
   program: string,
@@ -102,6 +103,13 @@ export function command(
   env.GIT_TERMINAL_PROMPT = "0";
   if (program === "git") env.LC_ALL = "C";
   env.GIT_OPTIONAL_LOCKS = "0";
+  // Some apps commit files that their own LFS rules would rewrite. Read
+  // candidates without attributes so they hold exactly what was committed.
+  if (
+    program === "git" &&
+    [cwd, ...args].some((a) => /[\\/]agent-native[\\/]candidates[\\/]/.test(a))
+  )
+    env.GIT_ATTR_SOURCE = emptyTree;
   const result = spawnSync(program, args, {
     cwd,
     env,

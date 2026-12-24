@@ -30,7 +30,7 @@ import { job } from "../src/updates.ts";
 const cli = resolve("src/cli.ts");
 const git = (cwd, ...args) =>
   execFileSync("git", args, { cwd, encoding: "utf8" }).trim();
-function setup(t, runnable = false) {
+function setup(t, runnable = false, files = {}) {
   const home = realpathSync(mkdtempSync(join(tmpdir(), "an-mods-")));
   t.after(() => rmSync(home, { recursive: true, force: true }));
   const repo = join(home, "fixture");
@@ -39,6 +39,8 @@ function setup(t, runnable = false) {
   const file = join(repo, "item.txt");
   writeFileSync(file, "original\n");
   writeFileSync(join(repo, "README.md"), "baseline\n");
+  for (const [name, text] of Object.entries(files))
+    writeFileSync(join(repo, name), text);
   if (runnable) {
     writeFileSync(
       join(repo, "package.json"),
@@ -210,6 +212,28 @@ test("clone, plan, apply, edit a real conflict, verify, remove and roll back wit
     git(root, "show", one.branch + ":item.txt"),
     "first and second changed",
   );
+});
+test("apps can commit files that their own filter rules would rewrite", (t) => {
+  const { home, call, mod, base } = setup(t, false, {
+    ".gitattributes": "*.bin filter=media -text\n",
+    "clip.bin": "raw\n",
+  });
+  const { root } = call([
+    "install",
+    "example/fixture@" + base,
+    "--dir",
+    join(home, "my apps"),
+  ]);
+  git(root, "config", "filter.media.clean", "sed s/raw/pointer/");
+  git(root, "config", "filter.media.required", "true");
+  const run = (args, code) => call(args, code, root);
+  const one = run(["add", mod("first")]);
+  const clash = run(["add", mod("second")], 4);
+  writeFileSync(join(clash.candidate, "item.txt"), "first and second\n");
+  run(["resolve", clash.operation, "--verify"]);
+  const two = run(["resolve", clash.operation, "--commit"]);
+  assert.equal(git(root, "show", two.commit + ":clip.bin"), "raw");
+  assert.equal(run(["remove", "second"]).payload, one.payload);
 });
 test("conflict resolution preserves separately staged edits in the detached candidate", (t) => {
   const { repo, call, mod, home, env } = setup(t);
