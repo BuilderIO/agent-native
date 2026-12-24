@@ -304,6 +304,8 @@ const frFR = {
         link: "Une discussion sur les aperçus de vision des couleurs en design",
       },
       "vscode-canvas": {
+        requires:
+          "Mac uniquement. Nécessite les Xcode Command Line Tools, Node.js 22.18 ou version ultérieure, Git et 12 Go d’espace libre. La première installation prend environ 5 minutes.",
         task: "Suivre un import entre deux fichiers ouverts",
         workflow:
           "Appuyez sur Contrôle-Commande-M sur Mac ou sur Ctrl+Alt+Espace ailleurs. Suivez le trait jusqu’au fichier importé et modifiez-le dans sa carte. Répétez le raccourci pour revenir aux onglets.",
@@ -433,6 +435,10 @@ const frFR = {
         link: "L'approche d'un utilisateur Zen pour reporter des onglets",
       },
       "vscode-live-component": {
+        intro:
+          "Voyez votre composant React juste sous sa ligne de code. Faites glisser un nombre et il change en direct.",
+        requires:
+          "Mac uniquement. Nécessite les Xcode Command Line Tools, Node.js 22.18 ou version ultérieure, Git et 12 Go d’espace libre. La première installation prend environ 5 minutes. Fonctionne avec les projets React qui utilisent Vite.",
         task: "Ajuster une valeur dans une balise JSX",
         workflow:
           "Démarrez le serveur de composants dans un projet Vite de confiance. Placez le curseur dans une balise JSX et choisissez Toggle Live Component. Maintenez Commande et faites glisser un nombre horizontalement. Annulez une seule fois pour retrouver la valeur de départ.",

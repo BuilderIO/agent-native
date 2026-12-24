@@ -254,6 +254,8 @@ const zhCN = {
         link: "设计工作中色觉预览的讨论",
       },
       "vscode-canvas": {
+        requires:
+          "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git 和 12 GB 可用空间。首次安装大约需要 5 分钟。",
         task: "沿着连线找到导入的文件",
         workflow:
           "在 Mac 上按 Control-Command-M，其他系统按 Ctrl+Alt+空格键。沿着连线找到导入的文件，直接在卡片中编辑。再按一次相同的快捷键即可返回标签页。",
@@ -380,6 +382,9 @@ const zhCN = {
         link: "一位 Zen 用户延期标签的做法",
       },
       "vscode-live-component": {
+        intro: "在代码行正下方查看 React 组件。拖动数字，组件会实时变化。",
+        requires:
+          "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git 和 12 GB 可用空间。首次安装大约需要 5 分钟。适用于使用 Vite 的 React 项目。",
         task: "调整 JSX 标签中的值",
         workflow:
           "在可信的 Vite 项目中启动组件服务器。把光标放在 JSX 标签内，选择“Toggle Live Component”。按住 Command 键左右拖动数字。撤销一次即可恢复到拖动前的值。",

@@ -302,6 +302,8 @@ const enUS = {
         link: "A discussion of color vision previews in design work",
       },
       "vscode-canvas": {
+        requires:
+          "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, Git and 12 GB free. The first install takes about 5 minutes.",
         task: "Follow an import between open files",
         workflow:
           "Press Control-Command-M on Mac or Ctrl+Alt+Space elsewhere. Follow a line to the imported file and edit it on its card. Press the same shortcut to return to tabs.",
@@ -431,6 +433,10 @@ const enUS = {
         link: "A Zen user’s approach to snoozing tabs",
       },
       "vscode-live-component": {
+        intro:
+          "See your React component right below its line of code. Drag a number and it changes live.",
+        requires:
+          "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, Git and 12 GB free. The first install takes about 5 minutes. Works with React projects that use Vite.",
         task: "Adjust a value in a JSX tag",
         workflow:
           "Start the component server in your trusted Vite project. Place the caret inside a JSX tag and choose Toggle Live Component. Hold Command and drag a number left or right. Undo once to reverse the whole drag.",

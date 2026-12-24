@@ -281,6 +281,8 @@ function workflowGuide(mod: Mod, copy: typeof enUS.store) {
     task: guide.task,
     alt: guide.alt,
     workflow: guide.workflow,
+    intro: "intro" in guide ? guide.intro : undefined,
+    requires: "requires" in guide ? guide.requires : undefined,
     discussion: url && "link" in guide ? { url, label: guide.link } : undefined,
     sister: sister && mods.find((entry) => entry.id === sister),
   };

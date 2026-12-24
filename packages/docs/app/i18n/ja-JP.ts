@@ -292,6 +292,8 @@ const jaJP = {
         link: "デザイン作業での色覚プレビューについての議論",
       },
       "vscode-canvas": {
+        requires:
+          "Mac専用です。Xcode Command Line Tools、Node.js 22.18以降、Git、12 GBの空き容量が必要です。初回のインストールには約5分かかります。",
         task: "インポート先のファイルをたどる",
         workflow:
           "Mac では Control＋Command＋M、それ以外では Ctrl＋Alt＋Space を押します。線をたどってインポート先のカードでファイルを編集します。同じショートカットでタブ表示に戻ります。",
@@ -421,6 +423,10 @@ const jaJP = {
         link: "タブのスヌーズへの Zen ユーザーのアプローチ",
       },
       "vscode-live-component": {
+        intro:
+          "Reactコンポーネントをコード行のすぐ下に表示します。数値をドラッグすると、その場で変化します。",
+        requires:
+          "Mac専用です。Xcode Command Line Tools、Node.js 22.18以降、Git、12 GBの空き容量が必要です。初回のインストールには約5分かかります。Viteを使うReactプロジェクトに対応しています。",
         task: "JSX タグ内の値を調整する",
         workflow:
           "信頼できる Vite プロジェクトでコンポーネントサーバーを起動します。JSX タグにカーソルを置き、「Toggle Live Component」を選びます。Command キーを押しながら数値を左右にドラッグします。「元に戻す」1 回でドラッグ前の値に戻ります。",

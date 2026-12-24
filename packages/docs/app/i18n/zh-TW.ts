@@ -254,6 +254,8 @@ const messages = {
         link: "設計工作中色覺預覽的討論",
       },
       "vscode-canvas": {
+        requires:
+          "僅支援 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更新版本、Git 和 12 GB 可用空間。首次安裝約需 5 分鐘。",
         task: "沿著連線找到匯入的檔案",
         workflow:
           "在 Mac 上按 Control-Command-M，其他系統則按 Ctrl+Alt+空白鍵。沿著連線找到匯入的檔案，直接在卡片上編輯。再按一次相同的快速鍵即可回到分頁。",
@@ -380,6 +382,9 @@ const messages = {
         link: "一位 Zen 使用者延期分頁的做法",
       },
       "vscode-live-component": {
+        intro: "在程式碼行正下方查看 React 元件。拖曳數字，元件就會即時變化。",
+        requires:
+          "僅支援 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更新版本、Git 和 12 GB 可用空間。首次安裝約需 5 分鐘。適用於使用 Vite 的 React 專案。",
         task: "調整 JSX 標籤中的值",
         workflow:
           "在信任的 Vite 專案中啟動元件伺服器。將游標移到 JSX 標籤內，選擇「Toggle Live Component」。按住 Command 鍵左右拖曳數字。復原一次就能回到拖曳前的值。",

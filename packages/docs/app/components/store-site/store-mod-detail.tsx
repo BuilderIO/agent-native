@@ -11,7 +11,7 @@ import {
   type ModComparisonDetail,
 } from "./store-mod-details";
 import { modExample, type ModExample } from "./store-mod-examples";
-import { type HostApp, hostApp } from "./store-mod-hosts";
+import { type HostApp, hostApp, installCommand } from "./store-mod-hosts";
 import { useModCopy } from "./store-mods-copy";
 import { modIcon, modImage, modVideo, type Mod } from "./store-mods-data";
 import { StoreActions } from "./store-open";
@@ -79,6 +79,11 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
   );
   const video = modVideo(mod);
 
+  const intro =
+    "id" in detail &&
+    (detail.intro
+      ? t(`store.modGuides.${detail.id}.intro`, { defaultValue: detail.intro })
+      : example?.intro);
   const secondary = "id" in detail ? detail.secondary : undefined;
   const singleFrame = "id" in detail && !detail.before && !secondary;
   const frames =
@@ -102,7 +107,12 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
   const sibling = sister && apps.find((entry) => entry.id === sister.app);
   return (
     <article className="flex min-w-0 flex-col gap-6">
-      <header className="flex flex-wrap items-center justify-between gap-5">
+      <header
+        className={
+          "flex flex-wrap justify-between gap-5 " +
+          (installCommand(mod) ? "items-start" : "items-center")
+        }
+      >
         <div className="flex min-w-0 items-center gap-4">
           <img
             src={modIcon(mod)}
@@ -138,8 +148,8 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
           )}
         </div>
       </header>
-      {"id" in detail && example && (
-        <p className="m-0 max-w-3xl text-lg leading-relaxed">{example.intro}</p>
+      {intro && (
+        <p className="m-0 max-w-3xl text-lg leading-relaxed">{intro}</p>
       )}
       {video && !singleFrame && !video.alone && (
         <div className="mx-auto w-full max-w-4xl rounded-xl">

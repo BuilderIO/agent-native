@@ -291,6 +291,8 @@ const koKR = {
         link: "디자인 작업의 색각 미리보기에 대한 논의",
       },
       "vscode-canvas": {
+        requires:
+          "Mac 전용입니다. Xcode Command Line Tools, Node.js 22.18 이상, Git, 12GB의 여유 공간이 필요합니다. 첫 설치에는 약 5분이 걸립니다.",
         task: "연결선을 따라 가져온 파일 찾기",
         workflow:
           "Mac에서는 Control-Command-M을, 다른 환경에서는 Ctrl+Alt+Space를 누르세요. 선을 따라 가져온 파일로 이동해 카드에서 편집하세요. 같은 단축키를 다시 누르면 탭으로 돌아갑니다.",
@@ -419,6 +421,10 @@ const koKR = {
         link: "탭 스누즈에 대한 Zen 사용자의 방식",
       },
       "vscode-live-component": {
+        intro:
+          "React 컴포넌트를 해당 코드 줄 바로 아래에서 확인하세요. 숫자를 드래그하면 실시간으로 바뀝니다.",
+        requires:
+          "Mac 전용입니다. Xcode Command Line Tools, Node.js 22.18 이상, Git, 12GB의 여유 공간이 필요합니다. 첫 설치에는 약 5분이 걸립니다. Vite를 사용하는 React 프로젝트에서 작동합니다.",
         task: "JSX 태그 안에서 값 조정하기",
         workflow:
           "신뢰할 수 있는 Vite 프로젝트에서 컴포넌트 서버를 시작하세요. JSX 태그 안에 커서를 놓고 Toggle Live Component를 선택하세요. Command를 누른 채 숫자를 좌우로 드래그하세요. 실행 취소를 한 번 하면 드래그 전 값으로 돌아갑니다.",

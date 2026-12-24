@@ -302,6 +302,8 @@ const deDE = {
         link: "Eine Diskussion über Vorschauen für Farbsehen in der Designarbeit",
       },
       "vscode-canvas": {
+        requires:
+          "Nur für Mac. Benötigt Xcode Command Line Tools, Node.js 22.18 oder neuer, Git und 12 GB freien Speicher. Die erste Installation dauert etwa 5 Minuten.",
         task: "Einem Import zur nächsten Datei folgen",
         workflow:
           "Drücke auf dem Mac Control-Command-M, sonst Strg+Alt+Leertaste. Folge der Linie zur importierten Datei und bearbeite sie direkt auf der Karte. Mit demselben Kürzel kehrst du zu den Tabs zurück.",
@@ -431,6 +433,10 @@ const deDE = {
         link: "Der Ansatz eines Zen-Nutzers zum Zurückstellen von Tabs",
       },
       "vscode-live-component": {
+        intro:
+          "Sieh deine React-Komponente direkt unter ihrer Codezeile. Zieh an einer Zahl und sie ändert sich live.",
+        requires:
+          "Nur für Mac. Benötigt Xcode Command Line Tools, Node.js 22.18 oder neuer, Git und 12 GB freien Speicher. Die erste Installation dauert etwa 5 Minuten. Funktioniert mit React-Projekten, die Vite nutzen.",
         task: "Einen Wert im JSX-Tag anpassen",
         workflow:
           "Starte den Komponentenserver in einem vertrauenswürdigen Vite-Projekt. Setze die Einfügemarke in ein JSX-Tag und wähle „Toggle Live Component“. Halte die Befehlstaste gedrückt und zieh eine Zahl nach links oder rechts. Einmal „Rückgängig“ setzt den Wert zurück.",

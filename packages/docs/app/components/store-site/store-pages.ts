@@ -114,6 +114,7 @@ function modMarkdown(
   const example = modExample(mod.id, locale);
   const path = (href: string) => sitePathForLocale(href, locale);
   const command = installCommand(mod);
+  const intro = ("id" in detail && detail.intro) || example?.intro;
   const host = storeApps.some((entry) => entry.id === app.id)
     ? `[${app.name}](${path(storeAppPage(app).path)})`
     : app.name;
@@ -132,7 +133,7 @@ function modMarkdown(
       ("id" in detail
         ? detail.task
         : (summaries[mod.id] ?? modSummary(mod.id))),
-    ...(example ? ["", example.intro] : []),
+    ...(intro ? ["", intro] : []),
     "",
     detail.workflow,
     ...(mod.app === "univer" ? ["", messages.store.univerLimit] : []),
@@ -157,7 +158,10 @@ function modMarkdown(
         ]
       : []),
     command
-      ? "~~~sh\n" + command + "\n~~~"
+      ? "~~~sh\n" +
+        command +
+        "\n~~~" +
+        ("id" in detail && detail.requires ? "\n\n" + detail.requires : "")
       : `[${messages.store.modDetail.get}](${path("/download/") + storeDownloadHash({ type: "mod", id: mod.id })})`,
     "",
     ...("id" in detail && detail.before

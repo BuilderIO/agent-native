@@ -4,6 +4,7 @@ import { Button } from "../website-redesign/ds/button";
 import { DesktopLinkDialog } from "./desktop-link";
 import { InstallCommand } from "./store-command";
 import { storeDestination, type StoreTarget } from "./store-destination";
+import { modDetail } from "./store-mod-details";
 import { installCommand } from "./store-mod-hosts";
 import { mods } from "./store-mods-data";
 import { StoreSetup } from "./store-setup";
@@ -26,7 +27,19 @@ export function StoreActions({
       ? mods.find((entry) => entry.id === target.id)
       : undefined;
   const command = listed && installCommand(listed);
-  if (command) return <InstallCommand command={command} />;
+  if (command) {
+    const detail = modDetail(listed);
+    const requires = detail && "id" in detail ? detail.requires : undefined;
+    return (
+      <InstallCommand
+        command={command}
+        requires={
+          requires &&
+          t(`store.modGuides.${listed.id}.requires`, { defaultValue: requires })
+        }
+      />
+    );
+  }
   if (!destination) return null;
   const { app, mod, directMod, search } = destination;
   if (mobile)

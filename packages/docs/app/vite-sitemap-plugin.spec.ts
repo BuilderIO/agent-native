@@ -314,6 +314,9 @@ describe("docs agent web generation", () => {
         expect(page?.title).toContain(guide.task);
         expect(page?.markdown).toContain(guide.workflow);
         expect(page?.markdown).toContain("![" + guide.alt + "]");
+        if ("intro" in guide) expect(page?.markdown).toContain(guide.intro);
+        if ("requires" in guide)
+          expect(page?.markdown).toContain(guide.requires);
         const discussion =
           "link" in guide ? "[" + guide.link + "](https://" : undefined;
         const sources =

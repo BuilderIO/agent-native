@@ -60,16 +60,30 @@ export function Command({
 }
 
 /** Takes the place of Get for a mod that Desktop can't install. */
-export function InstallCommand({ command }: { command: string }) {
+export function InstallCommand({
+  command,
+  requires,
+}: {
+  command: string;
+  requires?: string | undefined;
+}) {
   const t = useT();
   return (
-    <div
-      role="group"
-      aria-label={t("store.cliTerminal")}
-      className="flex max-w-full items-center gap-3 rounded-xl border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-inset)] py-1.5 ps-4 pe-1.5"
-    >
-      <Command prompt>{command}</Command>
-      <CopySnippet label={t("common.copyCode")} value={command} />
+    <div className="flex max-w-full flex-col gap-2 sm:mt-3">
+      <div
+        role="group"
+        aria-label={t("store.cliTerminal")}
+        className="flex max-w-full items-center gap-3 rounded-xl border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-inset)] py-1.5 ps-4 pe-1.5"
+      >
+        <Command prompt>{command}</Command>
+        <CopySnippet label={t("common.copyCode")} value={command} />
+      </div>
+      {/* Wraps within the command's width instead of widening it. */}
+      {requires && (
+        <p className="m-0 w-0 min-w-full text-sm text-[var(--b-text-secondary)]">
+          {requires}
+        </p>
+      )}
     </div>
   );
 }

@@ -8,6 +8,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, assert, expect, it, vi } from "vitest";
 
 import { SnackbarProvider } from "../website-redesign/ds/snackbar";
+import { InstallCommand } from "./store-command";
 import { StoreModDetail } from "./store-mod-detail";
 import {
   hasModDetail,
@@ -145,6 +146,44 @@ it.each(mods.filter((mod) => installCommand(mod)))(
     }
   },
 );
+
+it("says what a mod needs under its command and nothing when it has no such line", () => {
+  const line =
+    "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, Git and 12 GB free. The first install takes about 5 minutes.";
+  for (const id of ["vscode-canvas", "vscode-live-component"]) {
+    const { container, unmount } = render(
+      <SnackbarProvider>
+        <MemoryRouter>
+          <StoreModDetail mod={findMod(id)} />
+        </MemoryRouter>
+      </SnackbarProvider>,
+    );
+    expect(
+      container.querySelector('header [role="group"] + p')?.textContent,
+    ).toBe(
+      id === "vscode-canvas"
+        ? line
+        : line + " Works with React projects that use Vite.",
+    );
+    unmount();
+  }
+  const bare = render(
+    <SnackbarProvider>
+      <InstallCommand command="npx an-mod@latest ghostty example" />
+    </SnackbarProvider>,
+  );
+  expect(bare.container.querySelector("code")).toBeTruthy();
+  expect(bare.container.querySelector("p")).toBeNull();
+  bare.unmount();
+  const desktop = render(
+    <MemoryRouter>
+      <StoreModDetail mod={findMod("ghostty-toggle-tabs")} />
+    </MemoryRouter>,
+  );
+  expect(desktop.container.querySelector("header")?.textContent).not.toContain(
+    "Mac only",
+  );
+});
 
 it("names VS Code as Canvas's app without linking to VS Code (OSS) and credits its photographs", () => {
   const { container } = render(

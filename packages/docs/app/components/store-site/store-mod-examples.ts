@@ -1,7 +1,8 @@
 import type { Mod } from "./store-mods-data";
 
 export type ModExample = {
-  intro: string;
+  /** English only. A translated one belongs in the mod's guide texts. */
+  intro?: string;
   heading: string;
   example: string;
   sample?: string;
@@ -17,7 +18,6 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Export a release plan with a page for each milestone. Your teammate can edit the checklists in any text editor, and your original pages stay in AppFlowy.",
   },
   "vscode-live-component": {
-    intro: "Your Vite project renders the JSX tag between the lines of code.",
     heading: "Try a different corner radius", // i18n-ignore: English exercise, gated by modExample.
     example:
       "Drag the number in a button’s border radius until the corners look right. Press Escape during the drag to keep the original value.",

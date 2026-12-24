@@ -301,6 +301,8 @@ const esES = {
         link: "Un debate sobre vistas previas de visión del color en diseño",
       },
       "vscode-canvas": {
+        requires:
+          "Solo para Mac. Requiere Xcode Command Line Tools, Node.js 22.18 o posterior, Git y 12 GB libres. La primera instalación tarda unos 5 minutos.",
         task: "Seguir una importación entre archivos abiertos",
         workflow:
           "Pulsa Control-Comando-M en Mac o Ctrl+Alt+Espacio en los demás sistemas. Sigue la línea hasta el archivo importado y edítalo en su tarjeta. Vuelve a pulsar el mismo atajo para regresar a las pestañas.",
@@ -430,6 +432,10 @@ const esES = {
         link: "El enfoque de un usuario de Zen para posponer pestañas",
       },
       "vscode-live-component": {
+        intro:
+          "Mira tu componente de React justo debajo de su línea de código. Arrastra un número y cambia al instante.",
+        requires:
+          "Solo para Mac. Requiere Xcode Command Line Tools, Node.js 22.18 o posterior, Git y 12 GB libres. La primera instalación tarda unos 5 minutos. Funciona con proyectos de React que usan Vite.",
         task: "Ajustar un valor en una etiqueta JSX",
         workflow:
           "Inicia el servidor de componentes en un proyecto de Vite de confianza. Coloca el cursor en una etiqueta JSX y elige Toggle Live Component. Mantén pulsada la tecla Comando y arrastra un número hacia un lado. Basta con deshacer una vez para recuperar el valor inicial.",

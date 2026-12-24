@@ -300,6 +300,8 @@ const ptBR = {
         link: "Uma discussão sobre pré-visualizações de visão de cores no design",
       },
       "vscode-canvas": {
+        requires:
+          "Somente para Mac. Requer Xcode Command Line Tools, Node.js 22.18 ou mais recente, Git e 12 GB livres. A primeira instalação leva cerca de 5 minutos.",
         task: "Seguir uma importação entre arquivos abertos",
         workflow:
           "Pressione Control-Command-M no Mac ou Ctrl+Alt+Espaço nos outros sistemas. Siga a linha até o arquivo importado e edite o código no cartão. Repita o atalho para voltar às abas.",
@@ -429,6 +431,10 @@ const ptBR = {
         link: "A abordagem de um usuário do Zen para adiar guias",
       },
       "vscode-live-component": {
+        intro:
+          "Veja seu componente React logo abaixo da linha de código dele. Arraste um número e ele muda ao vivo.",
+        requires:
+          "Somente para Mac. Requer Xcode Command Line Tools, Node.js 22.18 ou mais recente, Git e 12 GB livres. A primeira instalação leva cerca de 5 minutos. Funciona com projetos React que usam Vite.",
         task: "Ajustar um valor em uma tag JSX",
         workflow:
           "Inicie o servidor de componentes em um projeto Vite de confiança. Posicione o cursor dentro de uma tag JSX e escolha Toggle Live Component. Segure Command e arraste um número para a esquerda ou a direita. Desfaça uma vez para voltar ao valor inicial.",
