@@ -129,6 +129,19 @@ export const dropboxAlternatives: AlternativesGuide = {
             license: "https://creativecommons.org/licenses/by/2.0/",
           },
         },
+        {
+          src: "/store-preview/guides/dropbox/share-nextcloud.webp",
+          alt: "A photo of an old bus selected in Nextcloud, with a panel on the right for sharing it by link, where a password and an end date are switched on",
+          caption:
+            "We made up this folder on a test server. The password and end date weren’t saved yet.",
+          width: 1920,
+          height: 1200,
+          credit: {
+            text: "Eagle owl: indygnome, CC BY 2.0. Fox: Jonatan Pie, CC0. Bus: Pablo Garcia Saldaña, CC0",
+            href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
+            license: "https://creativecommons.org/licenses/by/2.0/",
+          },
+        },
       ],
       review: {
         intro:

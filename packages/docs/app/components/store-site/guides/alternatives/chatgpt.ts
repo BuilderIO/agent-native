@@ -191,7 +191,7 @@ export const chatgptAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/chatgpt/models-jan.webp",
           width: 1552,
-          height: 1013,
+          height: 1012,
           alt: "Jan’s Hub with three of its own models to download, their sizes, and one of them opened out to more versions",
           caption: "“Fits” is Jan’s own mark for our Mac with 16 GB of memory.",
         },
