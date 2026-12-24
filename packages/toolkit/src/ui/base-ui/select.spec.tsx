@@ -140,8 +140,8 @@ describe("Select", () => {
     expect(document.activeElement).toBe(apple);
   });
 
-  it("hides a closed list from role queries while it is still mounted", async () => {
-    // jsdom has no exit animations, so hold Base UI in its closing phase.
+  // jsdom has no exit animations, so hold Base UI in its closing phase.
+  async function openHeldList(finalFocus?: SelectPopupProps["finalFocus"]) {
     render(
       <Select
         items={ITEMS}
@@ -151,7 +151,7 @@ describe("Select", () => {
         <SelectTrigger aria-label="Fruit">
           <SelectValue />
         </SelectTrigger>
-        <SelectPopup>
+        <SelectPopup finalFocus={finalFocus}>
           <SelectItem value="apple">Apple</SelectItem>
         </SelectPopup>
       </Select>,
@@ -159,8 +159,16 @@ describe("Select", () => {
     const trigger = screen.getByRole("combobox", { name: "Fruit" });
     await act(async () => press(trigger));
     const apple = await screen.findByRole("option", { name: "Apple" });
+    const popup = apple.closest<HTMLElement>(".select-popup")!;
+    return { trigger, apple, popup, positioner: popup.parentElement! };
+  }
+
+  it("returns focus on item press and hides the still mounted list from role queries", async () => {
+    const { trigger, apple } = await openHeldList();
+    await act(async () => apple.focus());
     await act(async () => press(apple));
     expect(trigger.getAttribute("aria-expanded")).toBe("false");
+    expect(document.activeElement).toBe(trigger);
     expect(apple.isConnected).toBe(true);
     expect(screen.queryByRole("listbox")).toBeNull();
     expect(screen.queryByRole("option")).toBeNull();
@@ -168,75 +176,48 @@ describe("Select", () => {
 
   // The popup itself holds focus once the pointer leaves an option.
   it.each(["option", "popup"])(
-    "moves focus from the %s to the trigger before hiding the list on Escape",
+    "hides a list closed by Escape only after focus leaves its %s",
     async (target) => {
-      render(
-        <Select
-          items={ITEMS}
-          defaultValue="banana"
-          onOpenChange={(_, details) => details.preventUnmountOnClose()}
-        >
-          <SelectTrigger aria-label="Fruit">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectPopup>
-            <SelectItem value="apple">Apple</SelectItem>
-          </SelectPopup>
-        </Select>,
-      );
-      const trigger = screen.getByRole("combobox", { name: "Fruit" });
-      await act(async () => press(trigger));
-      const apple = await screen.findByRole("option", { name: "Apple" });
-      const focused =
-        target === "option"
-          ? apple
-          : apple.closest<HTMLElement>(".select-popup")!;
+      const { trigger, apple, popup, positioner } = await openHeldList();
+      const focused = target === "option" ? apple : popup;
       await act(async () => focused.focus());
-      expect(document.activeElement).toBe(focused);
-      // Chrome refuses aria-hidden around the focused element, so focus can't move later.
-      fireEvent.keyDown(focused, { key: "Escape" });
-      expect(document.activeElement).toBe(trigger);
+      await act(async () => {
+        fireEvent.keyDown(focused, { key: "Escape" });
+      });
       expect(trigger.getAttribute("aria-expanded")).toBe("false");
-      expect(apple.isConnected).toBe(true);
+      expect(document.activeElement).toBe(focused);
+      expect(positioner.hasAttribute("aria-hidden")).toBe(false);
+      // A window losing focus blurs the element but leaves it focused.
+      fireEvent.focusOut(focused);
+      expect(positioner.hasAttribute("aria-hidden")).toBe(false);
+
+      await act(async () =>
+        target === "option" ? trigger.focus() : focused.blur(),
+      );
+      expect(positioner.getAttribute("aria-hidden")).toBe("true");
       expect(screen.queryByRole("listbox")).toBeNull();
       expect(screen.queryByRole("option")).toBeNull();
     },
   );
 
-  it("reports one Escape close when the list is aligned with the trigger", async () => {
-    // jsdom has no layout, and Base UI drops the alignment without room around the trigger.
-    const rect = vi
-      .spyOn(Element.prototype, "getBoundingClientRect")
-      .mockReturnValue(new DOMRect(100, 100, 100, 24));
-    const height = vi
-      .spyOn(document.documentElement, "clientHeight", "get")
-      .mockReturnValue(800);
-    const onOpenChange = vi.fn();
-    render(
-      <Select items={ITEMS} defaultValue="banana" onOpenChange={onOpenChange}>
-        <SelectTrigger aria-label="Fruit">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectPopup alignItemWithTrigger>
-          <SelectItem value="apple">Apple</SelectItem>
-        </SelectPopup>
-      </Select>,
-    );
-    const trigger = screen.getByRole("combobox", { name: "Fruit" });
-    await act(async () => press(trigger));
-    const apple = await screen.findByRole("option", { name: "Apple" });
-    await act(async () => apple.focus());
-    onOpenChange.mockClear();
-    await act(async () => {
-      fireEvent.keyDown(apple, { key: "Escape" });
-    });
-    expect(
-      onOpenChange.mock.calls.map(([, details]) => details.reason),
-    ).toEqual(["escape-key"]);
-    expect(document.activeElement).toBe(trigger);
-    rect.mockRestore();
-    height.mockRestore();
-  });
+  it.each(["Escape", "item press"])(
+    "leaves focus in the list on %s when finalFocus is false",
+    async (close) => {
+      const { trigger, apple, positioner } = await openHeldList(false);
+      await act(async () => apple.focus());
+      await act(async () => {
+        if (close === "Escape") fireEvent.keyDown(apple, { key: "Escape" });
+        else press(apple);
+      });
+      expect(trigger.getAttribute("aria-expanded")).toBe("false");
+      expect(document.activeElement).toBe(apple);
+      expect(positioner.hasAttribute("aria-hidden")).toBe(false);
+
+      await act(async () => apple.blur());
+      expect(positioner.getAttribute("aria-hidden")).toBe("true");
+      expect(screen.queryByRole("option")).toBeNull();
+    },
+  );
 
   it("writes the trigger's variant, color and radius", () => {
     render(
