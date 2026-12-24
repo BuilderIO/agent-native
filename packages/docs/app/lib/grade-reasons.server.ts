@@ -483,11 +483,6 @@ export const gradeReasons: Partial<
       },
     },
     Shotcut: {
-      Compatibility: {
-        sentence:
-          "We haven’t verified how edits to exported videos and captions hold up when the files go back into CapCut.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We haven’t finished a speed test of Shotcut. It quit twice while we were setting up, each time when it opened our second test project.",
