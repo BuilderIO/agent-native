@@ -682,6 +682,11 @@
     "counted": 1,
     "released": 1
   },
+  "Thunderbird": {
+    "source": "https://github.com/thunderbird/thunderbird-desktop/releases",
+    "counted": 12,
+    "released": 12
+  },
   "TinyPNG": {
     "source": "https://tinypng.com/blog",
     "counted": 12,
@@ -704,6 +709,11 @@
     "counted": 12,
     "released": 2,
     "unknown": 10
+  },
+  "Umami": {
+    "source": "https://github.com/umami-software/umami/releases",
+    "counted": 12,
+    "released": 7
   },
   "Univer Sheets": {
     "source": "https://github.com/dream-num/univer/releases",
