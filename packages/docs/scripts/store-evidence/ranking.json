@@ -50,7 +50,8 @@
     "onlyoffice",
     "genoffice-docs",
     "appflowy",
-    "affine"
+    "affine",
+    "memos"
   ],
   "noFileTest": {
     "solidcraft": "We can’t open the edited STEP files in SOLIDWORKS to check them.",
