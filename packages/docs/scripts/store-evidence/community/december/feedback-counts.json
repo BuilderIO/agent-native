@@ -230,6 +230,10 @@
       {
         "label": "Mac Power Users",
         "counts": [11, 0, 0]
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [3, 0, 0]
       }
     ]
   },
@@ -406,6 +410,10 @@
       },
       {
         "label": "Mac Power Users",
+        "counts": [2, 0, 0]
+      },
+      {
+        "label": "TidBITS Talk",
         "counts": [2, 0, 0]
       }
     ]
