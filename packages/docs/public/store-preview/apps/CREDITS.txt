@@ -27,7 +27,7 @@ Clip in the LightCraft review, recorded by us on Dec 23, 2026. The poster is the
   /store-preview/guides/lightroom/lightcraft-grid-clip.mp4, lightcraft-grid-clip.webp
   Photos: Flowers at the Desert Botanical Garden, Phoenix, Arizona, and Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Matterhorn photo by Tingwei Zhang on Unsplash. Cropped. Small demo pictures included with LightCraft, MIT or Apache-2.0.
   https://www.loc.gov/item/2011634320/
-  https://www.loc.gov/item/2013632217/
+  https://www.loc.gov/item/2011630340/
   https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw
 
 OpenPencil (MIT), copyright (c) 2026 Danila Poyarkov and OpenPencil contributors.
