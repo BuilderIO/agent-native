@@ -63,6 +63,7 @@ import {
   hasGuideTimings,
   trialNames,
   matchedTasks,
+  separateTests,
   type Feedback,
   type Trial,
 } from "../components/store-site/store-fieldwork";
@@ -134,26 +135,6 @@ const compatibility: Partial<Record<string, string>> = {
     templateMethod,
 };
 
-function separateTestWarning(fieldwork?: {
-  trial?: Trial;
-  additionalTrials?: Trial[];
-}) {
-  const trial = fieldwork?.trial;
-  const extras = (fieldwork?.additionalTrials ?? []).filter((t) => t.graded);
-  if (!trial || extras.length === 0) return null;
-  const names = trial.runs.map((r) => r.app);
-  const shared = names.find((name) =>
-    extras.some((t) => t.runs.some((r) => r.app === name)),
-  );
-  const other = names.find((name) => name !== shared);
-  const extra = extras
-    .flatMap((t) => t.runs.map((r) => r.app))
-    .find((name) => !names.includes(name));
-  return shared && other && extra
-    ? `We tested ${shared} twice. Its grade comes from the ${other} test. ${extra}’s grade comes from a separate test against ${shared}.`
-    : null;
-}
-
 function performance(slug: string, names: readonly string[], trial?: Trial) {
   const lines: string[] = [];
   const methods: string[] = [];
@@ -202,7 +183,14 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
         "",
       );
     lines.push(...separate);
-    const missing = missingTimings(names, trial);
+    const timedInGradedExtras = new Set(
+      (guideData(slug)?.additionalTrials ?? [])
+        .filter((t) => t.graded)
+        .flatMap((t) => t.runs.map((r) => r.app)),
+    );
+    const missing = missingTimings(names, trial).filter(
+      (name) => !timedInGradedExtras.has(name),
+    );
     if (missing.length)
       lines.push("", "No timing available for " + missing.join(", ") + ".");
     methods.push(
@@ -887,8 +875,13 @@ export function buildAlternativesPages(
           ...(slug
             ? [
                 ...(() => {
-                  const warning = separateTestWarning(fieldwork);
-                  return warning ? [warning, ""] : [];
+                  const found = fieldwork?.trial
+                    ? separateTests(
+                        fieldwork.trial,
+                        fieldwork.additionalTrials ?? [],
+                      )
+                    : null;
+                  return found ? [found.sentence, ""] : [];
                 })(),
                 ...performance(slug, trialNames(fieldwork), fieldwork?.trial),
                 ...(fieldwork?.additionalTrials ?? []).flatMap((t) =>

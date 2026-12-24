@@ -390,6 +390,25 @@ function sampleCount({ ms, attempts }: Measurement) {
     : [ms.length, copy.of, attempts, copy.validated].join(" ");
 }
 
+export function separateTests(trial: Trial, extras: Trial[]) {
+  const names = trial.runs.map((r) => r.app);
+  const graded = extras.filter((t) => t.graded);
+  const shared = names.find((name) =>
+    graded.some((t) => t.runs.some((r) => r.app === name)),
+  );
+  const other = names.find((name) => name !== shared);
+  const extra = graded
+    .flatMap((t) => t.runs.map((r) => r.app))
+    .find((name) => !names.includes(name));
+  if (!shared || !other || !extra) return null;
+  return {
+    shared,
+    other,
+    extra,
+    sentence: `We tested ${shared} twice. Its grade comes from the ${other} test. ${extra}’s grade comes from a separate test against ${shared}.`,
+  };
+}
+
 export function MeasurementsDownload({
   fieldwork,
   slug,
@@ -397,6 +416,8 @@ export function MeasurementsDownload({
   fieldwork: Fieldwork;
   slug: string;
 }) {
+  const severalTests =
+    !!fieldwork.trial && (fieldwork.additionalTrials?.length ?? 0) > 0;
   const data = [fieldwork.trial, ...(fieldwork.additionalTrials ?? [])].flatMap(
     (trial) =>
       trial?.runs.flatMap((run) =>
@@ -404,7 +425,9 @@ export function MeasurementsDownload({
           .filter(validSeries)
           .flatMap(({ task, ms }) =>
             ms.map((time, i) => [
-              trial.metric ?? copy.timing,
+              severalTests
+                ? trial.runs.map((r) => r.app).join(" and ")
+                : (trial.metric ?? copy.timing),
               run.app,
               task,
               i + 1,

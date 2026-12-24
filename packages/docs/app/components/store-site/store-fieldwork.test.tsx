@@ -184,6 +184,37 @@ it("grades speed on three shared tasks, combined with a geometric mean", () => {
     null,
     null,
   ]);
+
+  it("keeps each app's first graded test when a second test reverses the result", () => {
+    const run = (app: string, ...times: number[]) => ({
+      app,
+      tasks: times.map((s, i) => ({
+        task: "Task " + i,
+        ms: [s * 1000, s * 1000, s * 1000],
+      })),
+    });
+    const first = {
+      summary: "",
+      method: "",
+      source: "",
+      images: [],
+      graded: true,
+      runs: [run("A", 1, 1, 1), run("B", 2, 2, 2)],
+    };
+    const second = {
+      ...first,
+      runs: [run("A", 2, 2, 2), run("B", 1, 1, 1)],
+    };
+    // oracle-change: The first complete graded test wins, so reversing the order reverses the grades.
+    expect(speedRatios(["A", "B"], first, [second])).toEqual([
+      1,
+      expect.closeTo((2 / 1.1) ** (1 / 3), 10),
+    ]);
+    expect(speedRatios(["A", "B"], second, [first])).toEqual([
+      expect.closeTo((2 / 1.1) ** (1 / 3), 10),
+      1,
+    ]);
+  });
   // Two valid runs of one task aren’t enough, so only two tasks are left.
   const short = {
     ...trial,

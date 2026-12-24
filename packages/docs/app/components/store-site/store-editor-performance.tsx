@@ -47,17 +47,13 @@ export function EditorPerformance({
     }));
   };
   const gradedExtras = extras.filter((t) => t.graded);
-  const sharedApp = names.find((name) =>
-    gradedExtras.some((t) => t.runs.some((r) => r.app === name)),
-  );
-  const otherApp = names.find((name) => name !== sharedApp);
-  const extraApp = gradedExtras
-    .flatMap((t) => t.runs.map((r) => r.app))
-    .find((name) => !names.includes(name));
-  const separateTests =
-    sharedApp && otherApp && extraApp
-      ? `We tested ${sharedApp} twice. Its grade comes from the ${otherApp} test. ${extraApp}’s grade comes from a separate test against ${sharedApp}.`
-      : null;
+  const extraApps = [
+    ...new Set(
+      gradedExtras
+        .flatMap((t) => t.runs.map((r) => r.app))
+        .filter((name) => !names.includes(name)),
+    ),
+  ];
   const roundsOf = (t: Trial) => t.runs[0]?.tasks[0]?.ms.length ?? 0;
   return (
     <section
@@ -82,12 +78,22 @@ export function EditorPerformance({
             <EditorLabel name={name} compact="inline" />
           </li>
         ))}
+        {extraApps.map((name) => {
+          const panel =
+            gradedExtras
+              .find((t) => t.runs.some((r) => r.app === name))
+              ?.runs.map((r) => r.app) ?? names;
+          return (
+            <li key={name} className="flex items-center gap-2">
+              <span
+                aria-hidden
+                className={"size-3 rounded-sm " + timingColor(panel, name)}
+              />
+              <EditorLabel name={name} compact="inline" />
+            </li>
+          );
+        })}
       </ul>
-      {separateTests && (
-        <p className="mt-0 mb-5 max-w-[74ch] text-sm font-medium">
-          {separateTests}
-        </p>
-      )}
       {notes.map((note) => (
         <p
           key={note}
@@ -172,12 +178,14 @@ export function EditorPerformance({
           })}
 
           <div className="flex flex-wrap gap-x-5 gap-y-2 underline underline-offset-4">
-            <a href={trial.source}>{text.evidence}</a>
+            <a href={trial.source}>
+              {names.join(" and ")} {text.evidence}
+            </a>
             {extras
               .filter((t) => t.source.split("#")[0] !== trial.source)
               .map((extra) => (
                 <a key={extra.source} href={extra.source}>
-                  {text.evidence}
+                  {extra.runs.map((r) => r.app).join(" and ")} {text.evidence}
                 </a>
               ))}
             <MeasurementsDownload
