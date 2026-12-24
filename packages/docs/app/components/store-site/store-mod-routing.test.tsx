@@ -10,15 +10,16 @@ import index from "../../../public/mods/index.json" with { type: "json" };
 import { socialCards } from "../../../scripts/social-cards";
 import deDE from "../../i18n/de-DE";
 import enUS from "../../i18n/en-US";
+import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
 import Detail, { loader, meta } from "../../routes/apps.mods.$slug";
 import { agentNativeSocialImageUrl } from "../../seo";
 import { canonicalPathForPath } from "../docs-seo";
 import { SnackbarProvider } from "../website-redesign/ds/snackbar";
 import commandMods from "./store-command-mods.json" with { type: "json" };
-import { storeApps } from "./store-content";
+import { isReleased, storeApps } from "./store-content";
 import { storeModMeta } from "./store-meta";
 import * as eligibility from "./store-mod-details";
-import { installCommand, publicHost, unreleasedMods } from "./store-mod-hosts";
+import { installCommand, publicHost } from "./store-mod-hosts";
 import { modName, modSummary } from "./store-mods-copy";
 import { isReleasedMod, modPicture, mods, modsForApp } from "./store-mods-data";
 import {
@@ -219,7 +220,7 @@ it("lists every source mod of a native app as installed by command", () => {
     const page = pages.find((entry) => entry.path === "/apps/mods/" + id + "/");
     // oracle-change: a page shows its command once a release includes the mod.
     expect(page?.markdown.includes("~~~sh\nnpx an-mod@latest ")).toBe(
-      !unreleasedMods.has(id),
+      isReleased(id),
     );
     expect(page?.markdown).not.toContain("/download/");
     expect(index.mods.find((mod) => mod.id === id)?.url).toBe(
@@ -487,4 +488,15 @@ it("indexes each pinned source mod once and routes unlisted packages to GitHub",
       url: `https://github.com/BuilderIO/agent-native/tree/main/mods/${entry.app}/${entry.id}`,
     });
   }
+});
+
+it("leaves NoteCraft's download links out of every plain-text page", () => {
+  const text = [
+    ...buildStorePages(undefined),
+    ...buildAlternativesPages("true"),
+  ]
+    .map((page) => page.markdown)
+    .join("\n");
+  expect(text).toContain("#store=app/appflowy");
+  expect(text).not.toMatch(/#store=(app|mod)\/notecraft/);
 });

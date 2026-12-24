@@ -47,7 +47,10 @@ import {
   prices,
   desktopSuites,
 } from "../components/store-site/store-comparison-sources";
-import { isLinuxOnly } from "../components/store-site/store-content";
+import {
+  isLinuxOnly,
+  isReleased,
+} from "../components/store-site/store-content";
 import { dataDate } from "../components/store-site/store-data-date";
 import { storeDownloadHash } from "../components/store-site/store-destination";
 import {
@@ -515,7 +518,7 @@ export function buildAlternativesPages(
                 : choice
                   ? []
                   : (item.features?.map((feature) => "- " + feature) ?? [])),
-              ...(app
+              ...(app && isReleased(app.id)
                 ? [
                     "[" +
                       (isLinuxOnly(app.id)
@@ -867,9 +870,17 @@ export function buildAlternativesPages(
                     modGuide.name,
                     url(modGuide.about.path) + modGuide.about.hash,
                   ) +
-                    modGuide.intro +
-                    link(modGuide.action, url(modGuide.path) + modGuide.hash) +
-                    modGuide.end,
+                    modGuide.lead +
+                    (tasks.some(
+                      (t) => t.host === host && !isReleased(t.mod.app),
+                    )
+                      ? ""
+                      : modGuide.intro +
+                        link(
+                          modGuide.action,
+                          url(modGuide.path) + modGuide.hash,
+                        ) +
+                        modGuide.end),
                   "",
                 ]
               : []),

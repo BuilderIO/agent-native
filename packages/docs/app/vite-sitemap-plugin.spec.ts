@@ -28,12 +28,9 @@ import {
   appDescriptions,
   appHighlights,
 } from "./components/store-site/store-app-descriptions";
-import { storeApps } from "./components/store-site/store-content";
+import { isReleased, storeApps } from "./components/store-site/store-content";
 import { listingCopy } from "./components/store-site/store-listing-copy";
-import {
-  unlistedHosts,
-  unreleasedMods,
-} from "./components/store-site/store-mod-hosts";
+import { unlistedHosts } from "./components/store-site/store-mod-hosts";
 import { modSummary } from "./components/store-site/store-mods-copy";
 import { mods } from "./components/store-site/store-mods-data";
 import { buildStorePages } from "./components/store-site/store-pages";
@@ -337,9 +334,7 @@ describe("docs agent web generation", () => {
         intro: "intro" in guide ? guide.intro : undefined,
         // oracle-change: the requirements appear together with the command.
         requires:
-          "requires" in guide && !unreleasedMods.has(id)
-            ? guide.requires
-            : undefined,
+          "requires" in guide && isReleased(id) ? guide.requires : undefined,
       }));
       const introduced = extras.filter(({ intro }) => intro);
       const demanding = extras.filter(({ requires }) => requires);

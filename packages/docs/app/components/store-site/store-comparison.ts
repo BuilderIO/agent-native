@@ -25,7 +25,8 @@ import { modsHub, modsIntroId } from "./store-pages";
 export const modGuide = {
   name: "Mods",
   about: { path: modsHub.path, hash: "#" + modsIntroId },
-  intro: " change how an app looks or works. Install one below or ",
+  lead: " change how an app looks or works.",
+  intro: " Install one below or ",
   action: "make your own",
   end: " by describing the change you want.",
   path: "/docs/mods",
