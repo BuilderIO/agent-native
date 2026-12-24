@@ -1,6 +1,6 @@
 # Crop freely
 
-Drag a crop around the face you want to keep and compare both encoders on that exact image.
+Drag a crop around the part you want to keep and compare both encoders on that exact image.
 
 ## Source and adaptation
 

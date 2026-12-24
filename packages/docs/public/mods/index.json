@@ -1565,14 +1565,14 @@
       "id": "squoosh-crop-freely",
       "app": "squoosh",
       "title": "Crop freely",
-      "summary": "Drag a crop around the face you want to keep and compare both encoders on that exact image.",
+      "summary": "Drag a crop around the part you want to keep and compare both encoders on that exact image.",
       "url": "https://www.agent-native.com/apps/mods/squoosh-crop-freely/",
       "status": "source",
       "source": {
         "id": "squoosh-crop-freely",
         "version": 2,
         "base": "e8d35e0fb66eb16eff6fe8fc773eabcbb7128de3",
-        "manifest": "ec9138047a79d684076eed70309dd68f434b6032997d05c9701916cb587b983f",
+        "manifest": "2671d67ab41413452e70d67209460f7ae5602a2cd64853b0c04774074f49fadf",
         "patch": "1c32082950068c39ba008cde0c5d7b63b15f5d2af01fb3aca5abc496d74b86ea",
         "identity": "1c32082950068c39ba008cde0c5d7b63b15f5d2af01fb3aca5abc496d74b86ea"
       }
