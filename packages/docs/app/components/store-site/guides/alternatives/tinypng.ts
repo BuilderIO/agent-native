@@ -73,6 +73,14 @@ export const tinypngAlternatives: AlternativesGuide = {
             license: "https://creativecommons.org/licenses/by/2.0/",
           },
         },
+        {
+          src: "/store-preview/guides/tinypng/settings-mazanoke.webp",
+          width: 1600,
+          height: 933,
+          alt: "MAZANOKE’s settings, with a quality slider at 80%, a choice to keep or limit the dimensions, and JPG, PNG, WebP and ICO to convert to",
+          caption:
+            "MAZANOKE’s settings: choose the quality, limit the size in pixels, or convert to another format.",
+        },
       ],
       review: {
         intro:

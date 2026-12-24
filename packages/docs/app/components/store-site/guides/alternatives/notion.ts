@@ -171,7 +171,20 @@ export const notionAlternatives: AlternativesGuide = {
     affine: {
       intro:
         "AFFiNE is a free workspace where a page can turn into a whiteboard and back again.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/guides/tldraw/board-affine.webp",
+          width: 1920,
+          height: 959,
+          alt: "A board called Spring launch plan in AFFiNE, with three colored notes, a checklist, a photo of an old bus and three boxes joined by arrows",
+          caption:
+            "AFFiNE’s whiteboard side, with notes, a checklist, a photo and boxes joined by arrows. The launch plan is made up.",
+          credit: {
+            text: "Photo: Pablo Garcia Saldaña, CC0",
+            href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
+          },
+        },
+      ],
       review: {
         intro:
           "AFFiNE lets you switch between a document and a whiteboard on the same page. If you use Notion for writing and Miro for planning, AFFiNE puts both jobs in one window.",
