@@ -121,7 +121,6 @@ export function EditorWindows({
         </div>
       )}
       {credited.length > 0 && (
-        // Only the front picture's credit shows. The others share its place, so the page doesn't move.
         <div className="mt-2 grid text-center text-sm text-[var(--b-text-secondary)]">
           {credited.map(({ name, src, front }) => (
             <span

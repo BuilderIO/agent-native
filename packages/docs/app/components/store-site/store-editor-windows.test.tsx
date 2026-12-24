@@ -19,7 +19,6 @@ import { StoreReview } from "./store-review";
 
 type Props = ComponentProps<typeof Windows>;
 
-// Collects the pictures each real page passes in, so every tab can be tried.
 const { shown } = vi.hoisted(() => ({ shown: [] as unknown[] }));
 vi.mock("./store-editor-windows", async (original) => ({
   ...(await original<typeof import("./store-editor-windows")>()),
@@ -64,7 +63,6 @@ const creditsIn = (root: HTMLElement) => [
 const visibleCredits = (root: HTMLElement) =>
   creditsIn(root).filter((line) => !line.classList.contains("invisible"));
 
-/** Selects every tab in turn and returns how many credits the pictures have. */
 function checkTabs(page: string, props: Props) {
   const { container, unmount } = render(inSite(<EditorWindows {...props} />));
   const check = (item: Props["windows"][number]) => {
@@ -98,7 +96,6 @@ function checkTabs(page: string, props: Props) {
       check(item);
       note();
     }
-  // Every credit is still on the page, and each one shows with its own tab.
   const all = new Set(creditsIn(container).map((line) => line.innerHTML));
   expect([page, seen]).toEqual([page, all]);
   unmount();
@@ -136,7 +133,6 @@ it("doesn’t show DesignCraft’s photo credit while Scribus is selected", asyn
   select("DesignCraft");
   const credit = text();
   expect(credit).toContain("Highsmith");
-  // The tab already names the app.
   expect(credit).not.toContain("DesignCraft");
   select("Scribus");
   expect(text()).toBe("");

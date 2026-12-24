@@ -333,7 +333,6 @@ function Row({
   methodLabel: string;
   levelLabels: Record<string, string>;
   columnLabels: string[];
-  /** Fills a cell we have no answer for, as in the feature table. */
   unverified: string;
   matrixLive?: boolean;
 }) {
