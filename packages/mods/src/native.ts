@@ -179,12 +179,98 @@ export function codeLaunch(
   ];
 }
 
+function ghosttyLaunch(cwd: string, common: string, env: NodeJS.ProcessEnv) {
+  check(
+    process.platform === "darwin" && process.arch === "arm64",
+    "Ghostty Tag requires Apple silicon, full Xcode and Zig 0.17.0.",
+  );
+  // A stock checkout after removal must never open the user's terminal.
+  const project = "macos/Ghostty.xcodeproj";
+  check(
+    readFileSync(join(cwd, project, "project.pbxproj"), "utf8").includes(
+      "PRODUCT_BUNDLE_IDENTIFIER = com.agentnative.ghosttytag;",
+    ),
+    "No isolated Ghostty build in this checkout. Install ghostty-tag-agent first.",
+  );
+  const profile = join(common, "agent-native", "ghostty");
+  const home = join(profile, "home");
+  mkdirSync(home, { recursive: true });
+  check(realpathSync(home) === home, "Refusing a redirected Ghostty profile.");
+  // Launching from an existing terminal can pass its config and resource paths.
+  for (const key of Object.keys(env))
+    if (key.startsWith("GHOSTTY_")) delete env[key];
+  const products = join(cwd, "macos/build");
+  const bundle = join(products, "ReleaseLocal/GhosttyTag.app/Contents");
+  const executable = join(bundle, "MacOS/ghostty");
+  const marker = join(profile, "built", basename(cwd));
+  return withLease(common, () => {
+    if (!existsSync(marker) || !existsSync(executable)) {
+      rmSync(marker, { force: true });
+      const buildEnv = { ...env, ...privateHome(home) };
+      buildStep(cwd, buildEnv, "Building GhosttyKit with Zig 0.17.0", [
+        "zig",
+        "build",
+        "-Doptimize=ReleaseFast",
+        "-Demit-macos-app=false",
+        "-Dxcframework-target=native",
+      ]);
+      buildStep(cwd, buildEnv, "Building Ghostty Tag with Xcode", [
+        "/usr/bin/xcodebuild",
+        "-project",
+        project,
+        "-scheme",
+        "Ghostty",
+        "-configuration",
+        "ReleaseLocal",
+        "-derivedDataPath",
+        join(cwd, ".dd"),
+        "SYMROOT=" + products,
+        "ARCHS=arm64",
+        "ONLY_ACTIVE_ARCH=YES",
+        "-quiet",
+        "build",
+      ]);
+    }
+    const plist = join(bundle, "Info.plist");
+    check(
+      realpathSync(executable) === executable && realpathSync(plist) === plist,
+      "Refusing a redirected Ghostty app.",
+    );
+    const info = JSON.parse(
+      command(cwd, "/usr/bin/plutil", ["-convert", "json", "-o", "-", plist]),
+    );
+    check(
+      info.CFBundleIdentifier === "com.agentnative.ghosttytag" &&
+        info.CFBundleName === "GhosttyTag" &&
+        info.CFBundleDisplayName === "Ghostty Tag" &&
+        info.CFBundleExecutable === "ghostty",
+      "Refusing to open a different Ghostty app.",
+    );
+    // Keep the normal shell and agent login, but isolate the terminal settings.
+    const config = join(profile, "config.ghostty");
+    if (!existsSync(config)) closeSync(openSync(config, "wx", 0o600));
+    check(
+      realpathSync(config) === config,
+      "Refusing a redirected Ghostty config.",
+    );
+    if (!existsSync(marker)) save(marker, true);
+    // Release builds ignore GHOSTTY_CONFIG_PATH. Read this file and no other.
+    return [
+      executable,
+      "--config-default-files=false",
+      "--config-file=" + config,
+      "--working-directory=" + process.cwd(),
+    ];
+  });
+}
+
 export function nativeLaunch(
   id: string,
   cwd: string,
   common: string,
   env: NodeJS.ProcessEnv,
 ) {
+  if (id === "ghostty") return ghosttyLaunch(cwd, common, env);
   check(
     id === "vscode" && process.platform === "darwin",
     "VS Code builds require macOS.",

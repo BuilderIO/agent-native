@@ -509,7 +509,9 @@
     {
       "id": "ghostty",
       "name": "Ghostty",
-      "repo": "ghostty-org/ghostty"
+      "repo": "ghostty-org/ghostty",
+      "base": "83fb95624b0439ee660c2679b43b38c8b63769cd",
+      "recipe": []
     },
     {
       "id": "openclaw",
@@ -3103,6 +3105,22 @@
         "manifest": "04dc98e2344f9a9484d3f54e504ce836781bbea489be9438123b77bada57c597",
         "patch": "ec8f0689b34dd70cbaa0157d7cd5b5ce481a394214efd8fc1662b307d3d70a8f",
         "identity": "ec8f0689b34dd70cbaa0157d7cd5b5ce481a394214efd8fc1662b307d3d70a8f"
+      }
+    },
+    {
+      "id": "ghostty-tag-agent",
+      "app": "ghostty",
+      "title": "Tag your agent",
+      "summary": "Type @claude or @codex at an empty prompt to ask about a terminal error, then follow up.",
+      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/ghostty/ghostty-tag-agent",
+      "status": "source",
+      "source": {
+        "id": "ghostty-tag-agent",
+        "version": 1,
+        "base": "83fb95624b0439ee660c2679b43b38c8b63769cd",
+        "manifest": "8a120bf739c125919f2fe88c83062fc1c4fb58010ce18b875cd8c1932f464b0a",
+        "patch": "f28820f22425bfee5ddf517b4af256c600a3217550079c793c76d1b187f22a4d",
+        "identity": "f28820f22425bfee5ddf517b4af256c600a3217550079c793c76d1b187f22a4d"
       }
     },
     {
