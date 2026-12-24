@@ -1175,6 +1175,8 @@ test("checks the Builder Code starter scaffold for core and Chat changes", () =>
     "packages/core/src/cli/workspacify.ts",
     "packages/core/src/agent/engine/ai-sdk-engine.ts",
     "packages/core/src/shared/workspace-app-id.ts",
+    "packages/core/src/vite/action-types-plugin.ts",
+    "packages/core/tsconfig.base.json",
   ]) {
     const scope = classifyChangedPaths([path]);
     assert.equal(scope.checks.scaffold, true, path);
