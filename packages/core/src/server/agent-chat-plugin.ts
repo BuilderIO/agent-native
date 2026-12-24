@@ -578,6 +578,7 @@ import {
   DEFAULT_DELEGATED_MAX_ITERATIONS,
   DEFAULT_DELEGATED_MAX_RUN_INPUT_TOKENS,
   DEFAULT_DELEGATED_MAX_TOOL_RESULT_CHARS,
+  describeA2AApproval,
   executeApprovedA2AToolCall,
   filterAgentTools,
   filterDelegatedRegistry,
@@ -2795,6 +2796,13 @@ export function createAgentChatPlugin(
       );
 
       const { mountA2A } = await import("../a2a/server.js");
+      const a2aApprovalActions = () =>
+        filterDelegatedRegistry(
+          preferMcpAppActions(
+            externalFullActions ?? externalActions,
+            templateScripts,
+          ),
+        );
       const localA2AConfig: import("../a2a/types.js").A2AConfig = {
         appId: options?.appId,
         name: options?.appId
@@ -2847,14 +2855,14 @@ export function createAgentChatPlugin(
           }
           return a2aActionResult(result);
         },
+        describeApproval: (approval) =>
+          describeA2AApproval(approval, {
+            actions: a2aApprovalActions(),
+            appId: options?.appId,
+          }),
         executeApproval: (approval, { signal, threadId, turnId }) =>
           executeApprovedA2AToolCall(approval, {
-            actions: filterDelegatedRegistry(
-              preferMcpAppActions(
-                externalFullActions ?? externalActions,
-                templateScripts,
-              ),
-            ),
+            actions: a2aApprovalActions(),
             appId: options?.appId,
             signal,
             threadId,

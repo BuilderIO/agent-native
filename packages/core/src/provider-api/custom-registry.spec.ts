@@ -48,6 +48,7 @@ const {
   deleteCustomProvider,
   getCustomProvider,
   upsertCustomProvider,
+  validateCustomBaseUrl,
 } = await import("./custom-registry.js");
 
 describe("assertCanMutateCustomProviderScope", () => {
@@ -110,6 +111,12 @@ describe("upsertCustomProvider / deleteCustomProvider — defense in depth", () 
         orgRole: "member",
       }),
     ).rejects.toThrow(CustomProviderAuthError);
+  });
+
+  it("refuses a base URL that carries a username or password", async () => {
+    await expect(
+      validateCustomBaseUrl("https://user:pass@api.example.test"),
+    ).rejects.toThrow(/can't contain a username or password/);
   });
 
   it("rejects an org-scope delete from a non-admin before any table access", async () => {

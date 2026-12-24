@@ -3930,7 +3930,7 @@ async function assertCustomProviderAddress(
     new URL(customConfig.baseUrl).protocol === "https:"
   ) {
     fail(
-      `The key "${credential.key}" is only sent over https to "${customConfig.label}". Use https://${url.host} instead.`,
+      `The key "${credential.key}" is only sent to "${customConfig.label}" over https, and this request goes to ${url.origin}. Change the request to an https address.`,
       { errorCode: "key_needs_https", statusCode: 403 },
     );
   }
@@ -3945,8 +3945,12 @@ async function assertCustomProviderAddress(
   );
   if (policy === "allowed") return;
   if (policy === "refused") {
+    const howToAllow =
+      url.protocol === "https:"
+        ? `add ${url.origin} to that key's allowed addresses in Settings, or clear that list`
+        : "change this provider to an https address and add that to the key's allowed addresses in Settings, or clear that list";
     fail(
-      `The key "${credential.key}" can't be sent to ${url.origin}, because its allowed addresses don't include it. To allow it, add ${url.origin} to that key's allowed addresses in Settings, or clear that list.`,
+      `The key "${credential.key}" can't be sent to ${url.origin}, because its allowed addresses don't include it. To allow it, ${howToAllow}.`,
       { errorCode: "key_address_not_allowed", statusCode: 403 },
     );
   }

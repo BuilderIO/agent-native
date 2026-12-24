@@ -1576,6 +1576,7 @@ describe("provider API runtime", () => {
             notes: "",
             createdAt: 0,
             updatedAt: 0,
+            addressApproved: true,
           },
         ],
         resolveCredential: async ({ key }) => ({
@@ -1638,101 +1639,89 @@ describe("provider API runtime", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it.each([
-    { policy: "allowed", addressApproved: false, error: null },
-    { policy: "unlisted", addressApproved: true, error: null },
-    {
-      policy: "unlisted",
-      addressApproved: false,
-      error: "provider_address_approval_required",
-    },
-    {
-      policy: "refused",
-      addressApproved: true,
-      error: "key_address_not_allowed",
-    },
-  ])(
-    "sends a custom provider key by its address settings: $policy, approved $addressApproved",
-    async ({ policy, addressApproved, error }) => {
-      keyAddressPolicy.mockResolvedValueOnce(policy);
-      const fetchMock = vi.mocked(globalThis.fetch);
-      const request = createProviderApiRuntime({
-        appId: "analytics",
-        providerIds: ["grafana"],
-        getCredentialContext: () => credentialContext,
-        getCustomProviders: async () => [
-          {
-            id: "partner-api",
-            scope: "org",
-            scopeId: "org-1",
-            label: "Partner API",
-            baseUrl: "https://partner-api.example.test",
-            auth: { type: "bearer", credentialKey: "PARTNER_TOKEN" },
-            docsUrls: [],
-            allowedHostSuffixes: [],
-            defaultHeaders: {},
-            notes: "",
-            createdAt: 0,
-            updatedAt: 0,
-            addressApproved,
-          },
-        ],
-        resolveCredential: async ({ key }) => ({
-          key,
-          value: "partner-token",
-          source: "app_local",
-          provider: "partner-api",
+  function requestPartner(
+    provider: { baseUrl?: string; addressApproved?: boolean },
+    path = "/records",
+  ) {
+    return createProviderApiRuntime({
+      appId: "analytics",
+      providerIds: ["grafana"],
+      getCredentialContext: () => credentialContext,
+      getCustomProviders: async () => [
+        {
+          id: "partner-api",
           scope: "org",
           scopeId: "org-1",
-        }),
-      }).executeRequest({ provider: "partner-api", path: "/records" });
+          label: "Partner API",
+          baseUrl: "https://partner-api.example.test",
+          auth: { type: "bearer", credentialKey: "PARTNER_TOKEN" },
+          docsUrls: [],
+          allowedHostSuffixes: ["files.example.test"],
+          defaultHeaders: {},
+          notes: "",
+          createdAt: 0,
+          updatedAt: 0,
+          addressApproved: true,
+          ...provider,
+        },
+      ],
+      resolveCredential: async ({ key }) => ({
+        key,
+        value: "partner-token",
+        source: "app_local",
+        provider: "partner-api",
+        scope: "org",
+        scopeId: "org-1",
+      }),
+    }).executeRequest({ provider: "partner-api", path });
+  }
 
-      if (error) {
-        await expect(request).rejects.toMatchObject({ errorCode: error });
-        expect(fetchMock).not.toHaveBeenCalled();
-      } else {
-        await request;
-        expect(fetchMock).toHaveBeenCalledTimes(1);
-      }
+  it.each([
+    ["allowed", "https://partner-api.example.test", false],
+    ["unlisted", "https://partner-api.example.test", true],
+    ["unlisted", "http://partner-api.example.test", true],
+  ])(
+    "sends a custom provider key when its address is %s: %s, approved %s",
+    async (policy, baseUrl, addressApproved) => {
+      keyAddressPolicy.mockResolvedValueOnce(policy);
+      await requestPartner({ baseUrl, addressApproved });
+      expect(vi.mocked(globalThis.fetch)).toHaveBeenCalledTimes(1);
       expect(keyAddressPolicy).toHaveBeenCalledWith(
         { name: "PARTNER_TOKEN", scope: "org", scopeId: "org-1" },
-        "https://partner-api.example.test/records",
+        `${baseUrl}/records`,
       );
     },
   );
 
-  it("keeps an https custom provider's key off plain http", async () => {
-    const fetchMock = vi.mocked(globalThis.fetch);
-    resolveCredential.mockResolvedValue("partner-token");
-    await expect(
-      createProviderApiRuntime({
-        appId: "analytics",
-        providerIds: ["grafana"],
-        getCredentialContext: () => credentialContext,
-        getCustomProviders: async () => [
-          {
-            id: "partner-api",
-            scope: "org",
-            scopeId: "org-1",
-            label: "Partner API",
-            baseUrl: "https://partner-api.example.test",
-            auth: { type: "bearer", credentialKey: "PARTNER_TOKEN" },
-            docsUrls: [],
-            allowedHostSuffixes: ["files.example.test"],
-            defaultHeaders: {},
-            notes: "",
-            createdAt: 0,
-            updatedAt: 0,
-            addressApproved: true,
-          },
-        ],
-      }).executeRequest({
-        provider: "partner-api",
-        path: "http://files.example.test/records",
-      }),
-    ).rejects.toMatchObject({ errorCode: "key_needs_https" });
-    expect(fetchMock).not.toHaveBeenCalled();
-  });
+  it.each([
+    {
+      policy: "unlisted",
+      addressApproved: false,
+      path: "/records",
+      errorCode: "provider_address_approval_required",
+    },
+    {
+      policy: "refused",
+      addressApproved: true,
+      path: "/records",
+      errorCode: "key_address_not_allowed",
+    },
+    {
+      policy: "unlisted",
+      addressApproved: true,
+      path: "http://files.example.test/records",
+      errorCode: "key_needs_https",
+    },
+  ])(
+    "keeps a custom provider key back with $errorCode",
+    async ({ policy, addressApproved, path, errorCode }) => {
+      keyAddressPolicy.mockResolvedValue(policy);
+      await expect(
+        requestPartner({ addressApproved }, path),
+      ).rejects.toMatchObject({ errorCode });
+      expect(vi.mocked(globalThis.fetch)).not.toHaveBeenCalled();
+    },
+  );
 
   it.each([
     {

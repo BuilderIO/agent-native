@@ -3,6 +3,10 @@ import { z, type ZodTypeAny } from "zod";
 import { defineAction } from "../../action.js";
 import { getCredentialContext } from "../../server/request-context.js";
 import {
+  validateAllowedHostSuffixes,
+  validateAuth,
+} from "../custom-registry.js";
+import {
   assertCanMutateCustomProviderScope,
   customProviderKeyNames,
   deleteCustomProvider,
@@ -91,12 +95,18 @@ const OPERATIONS_WITHOUT_APPROVAL: readonly string[] = [
   "get",
 ];
 
+/** Throws only where saving would, so an unclear address is never asked about. */
 function registrationApprovalLabel(args: RegistrationArgs): string {
-  const origin = new URL(args.baseUrl ?? "").origin;
-  const hosts = args.allowedHostSuffixes?.length
-    ? ` and any address under ${args.allowedHostSuffixes.join(", ")}`
+  if (!args.baseUrl)
+    throw new Error("baseUrl is required for upsert operation.");
+  if (!args.auth) throw new Error("auth is required for upsert operation.");
+  validateAuth(args.auth);
+  const origin = new URL(args.baseUrl).origin;
+  const suffixes = validateAllowedHostSuffixes(args.allowedHostSuffixes ?? []);
+  const hosts = suffixes.length
+    ? ` and any address under ${suffixes.join(", ")}`
     : "";
-  const keys = args.auth ? customProviderKeyNames(args.auth) : [];
+  const keys = customProviderKeyNames(args.auth);
   if (keys.length === 0) return `Connect to ${origin}${hosts} without a key?`;
   return `Send the ${keys.length > 1 ? "keys" : "key"} ${keys.join(" and ")} to ${origin}${hosts}?`;
 }

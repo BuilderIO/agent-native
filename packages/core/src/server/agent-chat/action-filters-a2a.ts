@@ -14,8 +14,10 @@ import type {
   AgentSkill,
 } from "../../a2a/types.js";
 import {
+  actionCallIntent,
   isActionExposedToExternalAgents,
   isMcpToolServed,
+  preparedCallApprovalLabel,
 } from "../../action.js";
 import { resolveMainChatMaxOutputTokens } from "../../agent/engine/output-tokens.js";
 import type { EngineTool } from "../../agent/engine/types.js";
@@ -674,6 +676,25 @@ export function a2aActionResult(
       ? {}
       : { completedSideEffect: result.completedSideEffect }),
   };
+}
+
+/** The action's own approval question for the call an A2A task paused on. */
+export async function describeA2AApproval(
+  approval: A2AApprovalExecution,
+  options: { actions: Record<string, ActionEntry>; appId?: string },
+): Promise<string | undefined> {
+  const entry = options.actions[approval.tool];
+  if (!entry?.approvalLabel) return undefined;
+  const intent = await actionCallIntent(entry, approval.input);
+  if (!intent.valid) return undefined;
+  return preparedCallApprovalLabel(entry, intent, {
+    userEmail: approval.ownerEmail,
+    orgId: approval.orgId ?? null,
+    ...(options.appId ? { appId: options.appId } : {}),
+    caller: "tool",
+    networkProtocol: "a2a",
+    networkId: approval.taskId,
+  });
 }
 
 /**

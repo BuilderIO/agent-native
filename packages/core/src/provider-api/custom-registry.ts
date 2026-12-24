@@ -156,7 +156,10 @@ function validateProviderId(id: string): void {
   }
 }
 
-function validateAuth(auth: CustomProviderAuthKind): void {
+export function validateAuth(auth: CustomProviderAuthKind): void {
+  if (customProviderKeyNames(auth).some((key) => /[\s\p{C}]/u.test(key))) {
+    throw new Error("Key names can't contain spaces or invisible characters.");
+  }
   if (auth.type === "bearer") {
     if (!auth.credentialKey)
       throw new Error("bearer auth requires credentialKey");
