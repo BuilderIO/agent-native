@@ -302,10 +302,10 @@ it("gives an unfinished score its letter, and says what it’s missing", () => {
     features: 90,
     whyMissing: { Compatibility: "We can’t open its files." },
   });
-  // oracle-change: PhotoCraft has a Development grade now, so it counts beside Features.
+  // oracle-change: PhotoCraft has fewer than six full months, leaving Features alone.
   const reason =
     "Compatibility isn’t graded. We can’t open its files. This score is a weighted average of its other grades that count.";
-  expect(overallLine(unfinished)).toBe("- Overall · A · 92/100. " + reason);
+  expect(overallLine(unfinished)).toBe("- Overall · A · 90/100. " + reason);
   const product = {
     ...appGrades(app, "PhotoCraft", full, undefined, "reports"),
     ...unfinished,
@@ -323,19 +323,20 @@ it("gives an unfinished score its letter, and says what it’s missing", () => {
     // oracle-change: The Development details may say “so far” about a short record. The score itself never does.
     expect(cell).not.toContain("so far");
     expect(view.container.querySelector("details")?.textContent).toContain(
-      "Overall (PhotoCraft): Only features and development count for now, so the score can still change.",
+      "Overall (PhotoCraft): Only features count for now, so the score can still change.",
     );
-    expect(cell).toMatch(/^PhotoCraft Overall A92/);
+    expect(cell).toMatch(/^PhotoCraft Overall A90/);
     expect(cell).toContain(reason);
     cleanup();
   }
   const panel = gradePanels({ product, products }).at(0)?.panel;
   const text = render(<>{panel}</>).container.textContent;
   expect(text).toContain("How PhotoCraft’s score adds up for now");
-  expect(text).toContain("Features80% of the scoreA90");
+  expect(text).toContain("Features100% of the scoreA90");
   // oracle-change: Use typographic apostrophes in grade labels and reasons.
   expect(text).toContain("CompatibilityCan’t test yet");
-  expect(text).toContain("Development20% of the scoreA100");
+  // oracle-change: PhotoCraft has a Development grade now, but its record is too short to count.
+  expect(text).toContain("DevelopmentNot counted yetA100");
 });
 
 it("excludes incomplete Office release histories on guides and their reviews", () => {
@@ -686,9 +687,9 @@ it("can leave categories out of the overall grade with one setting", () => {
   const silent = { ...measured, feedback: null, performance: null };
   // oracle-change: A missing grade makes the score “so far”, not empty.
   expect(fitScore(silent, on).complete).toBe(false);
-  // oracle-change: PhotoCraft has a Development grade now, so all three count at 40 : 20 : 10.
+  // oracle-change: Development is excluded for PhotoCraft. Features and files keep their 40 : 20 ratio.
   const [features = 0, files = 0] = measured.values.map((value) => value ?? 0);
-  const expected = (features * 4 + files * 2 + 100) / 7;
+  const expected = (features * 4 + files * 2) / 6;
   expect(fitScore(silent, off).score).toBeCloseTo(expected);
   expect(fitScore(measured, off).score).toBeCloseTo(expected);
   // The grades themselves still show, and every other category is still needed.
@@ -722,7 +723,8 @@ it("can leave categories out of the overall grade with one setting", () => {
     // oracle-change: Extension support counts under Features, so only files are named here.
     // oracle-change: It names the two kinds of app whose score waits, which the old sentence denied.
     // oracle-change: An unfinished score has a letter, and the text says it can change.
-    /^Features count for 40%, file compatibility for 20%, performance for 20%, development for 10% and user feedback for 10%\. An app needs a features grade to get a score\. When we can’t grade development, the other grades share its weight in the same proportions\. When another grade that counts is missing, the score leaves it out in the same way and can still change\./,
+    // oracle-change: A Development grade from a short record shows, but doesn’t count yet.
+    /^Features count for 40%, file compatibility for 20%, performance for 20%, development for 10% and user feedback for 10%\. An app needs a features grade to get a score\. When we can’t grade development, or an app has fewer than six full months on record, the other grades share its weight in the same proportions\. When another grade that counts is missing, the score leaves it out in the same way and can still change\./,
   );
 });
 
@@ -734,8 +736,8 @@ it("shows performance and user feedback beside the overall grade, not as a share
     assert.isDefined(panel);
     return render(<>{panel}</>).container.textContent;
   };
-  // oracle-change: PhotoCraft has a Development grade now.
-  expect(text("Overall")).toContain("Development14% of the gradeA100");
+  // oracle-change: PhotoCraft has a Development grade now, but its record is too short to count.
+  expect(text("Overall")).toContain("DevelopmentNot counted yetA100");
   expect(text("Overall")).not.toMatch(/User feedback|Performance/);
   for (const name of ["Performance", "User feedback"])
     expect(text(name)).toContain(

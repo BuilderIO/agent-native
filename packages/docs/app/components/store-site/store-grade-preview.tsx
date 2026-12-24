@@ -72,6 +72,7 @@ const copy = {
   weight: "{{n}}% of the grade",
   soFar: "How {{app}}’s score adds up for now",
   weightSoFar: "{{n}}% of the score",
+  early: "Not counted yet",
   gone: "{{app}} is no longer available, so it has no overall score.",
   method: "How we grade",
 };
@@ -561,8 +562,8 @@ function OverallPanel({
     );
   }
   const counted = grades.filter(({ label }) => weightOf[label] !== undefined);
-  const weights = counted.map(({ label, value }) =>
-    value === null ? 0 : (weightOf[label] ?? 0),
+  const weights = counted.map(({ label, value, early }) =>
+    value === null || early ? 0 : (weightOf[label] ?? 0),
   );
   const sum = weights.reduce((a, b) => a + b, 0);
   return (
@@ -572,17 +573,19 @@ function OverallPanel({
       </p>
       <table className={"my-0 w-full text-sm " + muted}>
         <tbody>
-          {counted.map(({ label, value, standard, reason }, i) => (
+          {counted.map(({ label, value, standard, reason, early }, i) => (
             <tr key={label}>
               <th scope="row" className="py-1 text-start font-normal">
                 {label}
               </th>
               <td className="py-1 text-end">
                 {value !== null &&
-                  (pending ? copy.weightSoFar : copy.weight).replace(
-                    "{{n}}",
-                    String(Math.round((100 * (weights[i] ?? 0)) / sum)),
-                  )}
+                  (early
+                    ? copy.early
+                    : (pending ? copy.weightSoFar : copy.weight).replace(
+                        "{{n}}",
+                        String(Math.round((100 * (weights[i] ?? 0)) / sum)),
+                      ))}
               </td>
               <td className="py-1 ps-3 text-end">
                 {value === null ? (
@@ -636,6 +639,7 @@ export function gradePanels({
             value: cell.value ?? null,
             reason: cell.reason,
             standard: cell.standard,
+            early: cell.early,
             range: cell.range,
             note: cell.value == null ? undefined : cell.note,
             count: cell.count,

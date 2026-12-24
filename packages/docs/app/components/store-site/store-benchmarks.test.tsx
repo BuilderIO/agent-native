@@ -589,16 +589,15 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     });
   // oracle-change: Performance no longer counts toward Overall, so the other weights grow in proportion.
   expect(weights()).toEqual([57, 29, 14]);
-  // oracle-change: SoundCraft has a Development grade now, so all three grades count.
-  expect(find("SoundCraft")?.score).toBe("B76.2");
+  // oracle-change: SoundCraft’s record is too short for Development to count. Its other two grades keep their relative weights.
+  expect(find("SoundCraft")?.score).toBe("C72.2");
   // oracle-change: Neither has a weight to adjust while it doesn’t count.
   for (const name of ["Performance", "User feedback"])
     expect(view.queryByRole("slider", { name })).toBeNull();
   slide("Development");
   expect(weights()).toEqual([0, 0, 100]);
-  // oracle-change: Only apps with a Development grade can rank on it alone. RustyFiles has no full month yet.
-  expect(find("SoundCraft")?.score).toBe("A100");
-  expect(find("RustyFiles")?.score).toBe("No score");
+  // oracle-change: Only apps with six full months on record can rank on Development alone.
+  expect(find("SoundCraft")?.score).toBe("No score");
   expect(value("Brave")).toBe(development("Brave")?.score);
   slide("Compatibility");
   expect(weights()).toEqual([0, 100, 0]);
@@ -624,8 +623,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(chart(view)).not.toContain("FigCraft");
   fireEvent.click(view.getByRole("button", { name: "Reset" }));
   expect(weights()).toEqual([57, 29, 14]);
-  // oracle-change: SoundCraft has a Development grade now, so all three grades count.
-  expect(find("SoundCraft")?.score).toBe("B76.2");
+  // oracle-change: SoundCraft’s record is too short for Development to count. Its other two grades keep their relative weights.
+  expect(find("SoundCraft")?.score).toBe("C72.2");
 });
 
 it("switches AppFlowy screenshots, captions and full-size links together", async () => {

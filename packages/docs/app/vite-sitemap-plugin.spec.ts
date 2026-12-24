@@ -222,11 +222,11 @@ describe("docs agent web generation", () => {
       expect(review).toContain(filesNote);
       // oracle-change: No photo editor has a speed grade, so neither review shows a time.
       expect(review).not.toContain("Open a 340 MB PSD");
-      // oracle-change: Both editors have fewer than six full months, and both have a Development grade from them.
+      // oracle-change: Both editors have fewer than six full months, so Development doesn’t count toward Overall yet.
       expect(review).toContain(
         editor === "photocraft"
-          ? "- Overall · B · 77.8/100. "
-          : "- Overall · C · 51.1/100. ",
+          ? "- Overall · C · 72.2/100. "
+          : "- Overall · D · 38.9/100. ",
       );
     }
     const pilot = "/apps/alternatives/conductor/";

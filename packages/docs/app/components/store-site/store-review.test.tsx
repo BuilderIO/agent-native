@@ -272,15 +272,15 @@ it.each(reviews)(
     // The review and the alternatives page read the same grade.
     const { score: overall, values } = guideScore(report.score);
     // oracle-change: Performance no longer counts toward Overall, so the other weights grow in proportion.
-    // oracle-change: Neither has a file grade, and both now have a Development grade beside Features.
-    expect(overall?.toFixed(1)).toBe(photo ? "77.8" : "51.1");
+    // oracle-change: Both apps are new and have no file grade, so only Features counts.
+    expect(overall?.toFixed(1)).toBe(photo ? "72.2" : "38.9");
     // oracle-change: No photo editor has a speed grade, so neither review shows a time.
     expect(values[2]).toBeNull();
     expect(md).not.toContain("- Performance · ");
     // oracle-change: The page gives the full release date and says how short the record is.
     expect(
       html.includes(
-        "First released on October 2, 2026. It had public updates in its only full month so far.",
+        "First released on October 2, 2026. It had a public update in its only full month so far. This grade counts toward Overall after six full months.",
       ),
     ).toBe(photo);
     expect(timed).toBe(false);

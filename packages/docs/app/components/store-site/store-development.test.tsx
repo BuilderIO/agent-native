@@ -92,13 +92,13 @@ it("grades originals and alternatives by the same rule, under either name", () =
 it("says when an app with a short record came out", () => {
   // oracle-change: The line gives the full date and says how short the record is.
   expect(newSince(required("GridCraft"))).toBe(
-    "First released on October 8, 2026. It had public updates in its only full month so far.",
+    "First released on October 8, 2026. It had a public update in its only full month so far. This grade counts toward Overall after six full months.",
   );
   expect(newSince(required("Compositor"))).toBe(
-    "First released on September 16, 2026. It had public updates in both of its full months so far.",
+    "First released on September 16, 2026. It had public updates in both of its full months so far. This grade counts toward Overall after six full months.",
   );
   expect(newSince(required("GenOffice Sheets"))).toBe(
-    "First released on August 2, 2026. It had public updates in all 3 of its full months so far.",
+    "First released on August 2, 2026. It had public updates in all 3 of its full months so far. This grade counts toward Overall after six full months.",
   );
   expect(newSince(required("MaterialCraft"))).toBe(
     "First released on November 3, 2026. It has no full month on record yet.",
@@ -187,7 +187,7 @@ it("puts the grades and the charts in Markdown", () => {
   expect(text).toContain("Microsoft Excel · Couldn’t check");
   // oracle-change: GridCraft has a grade now, with its first release and its short record beside it.
   expect(text).toContain(
-    "A (100) · public releases in 1 of 1 full month, November 2026 · First released on October 8, 2026. It had public updates in its only full month so far.",
+    "A (100) · public releases in 1 of 1 full month, November 2026 · First released on October 8, 2026. It had a public update in its only full month so far. This grade counts toward Overall after six full months.",
   );
   expect(text).toMatch(
     /\[GridCraft\]\(https:\/\/github\.com\S+\): Oct [\d,]+, Nov/,
