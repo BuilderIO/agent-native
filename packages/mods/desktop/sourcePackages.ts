@@ -147,7 +147,7 @@ export const sourcePackages = {
   },
   "vscode-pr-map": {
     manifest: vscodePrMap,
-    patchId: "c162cfc210b05f5874f31a4d93abd3cf442fc2018fecf35d3535d072ef035308",
+    patchId: "f65069dcb10a7cfa2952d4181b1fb387ff533c6a54e25dcb7ef198264f3488e8",
   },
   "vscode-peel-stack": {
     manifest: vscodePeelStack,

@@ -589,10 +589,10 @@ index 0000000000000000000000000000000000000000..c7ae82ba92d16426d9d314b9d556fb85
 +}
 diff --git a/src/vs/workbench/contrib/reviewMap/browser/reviewMap.ts b/src/vs/workbench/contrib/reviewMap/browser/reviewMap.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..d19763c48ba683b1669f25ee4b3580ab09e472cc
+index 0000000000000000000000000000000000000000..d7256d9f39cc960ac54a5bca1249d0306e33a8c5
 --- /dev/null
 +++ b/src/vs/workbench/contrib/reviewMap/browser/reviewMap.ts
-@@ -0,0 +1,476 @@
+@@ -0,0 +1,490 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -644,7 +644,7 @@ index 0000000000000000000000000000000000000000..d19763c48ba683b1669f25ee4b3580ab
 +	private drag?: { x: number; y: number; start: Camera; moved: boolean };
 +	private ratio = 1;
 +	private frame = 0;
-+	private tween?: { start: number; from: Camera; to: Camera; duration: number; entering: boolean; resolve: () => void };
++	private tween?: { start: number; from: Camera; to: Camera; duration: number; entering: boolean; timeout?: number; resolve: () => void };
 +	private colors = this.palette();
 +
 +	constructor(
@@ -789,10 +789,24 @@ index 0000000000000000000000000000000000000000..d19763c48ba683b1669f25ee4b3580ab
 +		const width = this.canvas.clientWidth;
 +		const height = this.canvas.clientHeight;
 +		const scale = Math.max(width / tile.width, height / tile.height);
-+		await this.move({ scale, x: width / 2 - (tile.x + tile.width / 2) * scale, y: height / 2 - (tile.y + tile.height / 2) * scale }, 390);
++		const duration = 390;
++		const motion = this.move({ scale, x: width / 2 - (tile.x + tile.width / 2) * scale, y: height / 2 - (tile.y + tile.height / 2) * scale }, duration);
++		// A hidden or throttled window may stop delivering animation frames.
++		const tween = this.tween;
++		if (tween) {
++			tween.timeout = this.win.setTimeout(() => {
++				if (this.tween === tween) {
++					this.stop();
++				}
++			}, duration + 100);
++		}
++		await motion;
 +	}
 +
 +	private stop(): void {
++		if (this.tween?.timeout !== undefined) {
++			this.win.clearTimeout(this.tween.timeout);
++		}
 +		this.tween?.resolve();
 +		this.tween = undefined;
 +	}
@@ -1071,10 +1085,10 @@ index 0000000000000000000000000000000000000000..d19763c48ba683b1669f25ee4b3580ab
 +}
 diff --git a/src/vs/workbench/contrib/reviewMap/browser/reviewView.ts b/src/vs/workbench/contrib/reviewMap/browser/reviewView.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..b0fa4be30ec06bcab891d73a53ba3a3d687e9e4f
+index 0000000000000000000000000000000000000000..6f6db360323d5bf5eb7b03d2e278095c8e6bfa94
 --- /dev/null
 +++ b/src/vs/workbench/contrib/reviewMap/browser/reviewView.ts
-@@ -0,0 +1,406 @@
+@@ -0,0 +1,414 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -1116,6 +1130,7 @@ index 0000000000000000000000000000000000000000..b0fa4be30ec06bcab891d73a53ba3a3d
 +	readonly symbols: [string, number][];
 +	readonly reviewed: Set<string>;
 +	current?: ReviewFile;
++	navigation?: symbol;
 +	/** Only the last public diff. Local files must be checked again for unsaved changes. */
 +	lastPublicDiff?: { file: ReviewFile; before: Snapshot; after: Snapshot };
 +	symbol?: string;
@@ -1315,6 +1330,7 @@ index 0000000000000000000000000000000000000000..b0fa4be30ec06bcab891d73a53ba3a3d
 +
 +	toggle(): void {
 +		// A read for a map that just closed must not block or reset the next map.
++		this.session.navigation = undefined;
 +		this.opening = undefined;
 +		if (this.map.value) {
 +			this.map.clear();
@@ -1428,6 +1444,7 @@ index 0000000000000000000000000000000000000000..b0fa4be30ec06bcab891d73a53ba3a3d
 +			return;
 +		}
 +		const request = this.opening = Symbol();
++		this.session.navigation = request;
 +		const { comparison, symbol, coverage } = this.session;
 +		try {
 +			if (file.binary) {
@@ -1443,7 +1460,7 @@ index 0000000000000000000000000000000000000000..b0fa4be30ec06bcab891d73a53ba3a3d
 +				cached?.file === file ? cached.after : this.snapshot(comparison.head, file.path),
 +				map?.zoom(file)
 +			]);
-+			if (this.opening !== request || this._store.isDisposed || map !== this.map.value) {
++			if (this.session.navigation !== request || this._store.isDisposed || map !== this.map.value) {
 +				return;
 +			}
 +			if (comparison.repo) {
@@ -1464,13 +1481,18 @@ index 0000000000000000000000000000000000000000..b0fa4be30ec06bcab891d73a53ba3a3d
 +				original: { resource: original }, modified, label: nameOf(file).split('/').pop(),
 +				options: { pinned: copy, selection: new Range(line, 1, line, 1) }
 +			}, this.group);
++			// Activating the diff can dispose this view before openEditor resolves.
++			// Only an explicit toggle or a newer navigation supersedes the result.
++			if (this.session.navigation !== request) {
++				return;
++			}
 +			if (pane?.input) {
 +				this.bind(pane.input, file, after.text);
 +			} else {
 +				map?.fit();
 +			}
 +		} catch (error) {
-+			if (this.opening === request && !this._store.isDisposed) {
++			if (this.session.navigation === request && !this._store.isDisposed) {
 +				this.map.value?.fit();
 +				this.notifications.error(error);
 +			}
