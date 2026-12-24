@@ -17,6 +17,7 @@ import {
   pilotIds,
   communitySample,
   benchmarkFeedback,
+  currentReports,
 } from "../components/store-site/store-community-data";
 import {
   firstPartyNames,
@@ -120,7 +121,9 @@ function readGuide(guide: Comparison, review?: AppGuide) {
       ? communitySample(id).sources
       : (fieldwork?.feedback?.find(
           (item) => item.name === product || item.name === product + " Browser",
-        )?.sources ?? []);
+        )?.sources ??
+        // An app can have checked reports without a feedback text of its own.
+        currentReports({ name: product, sources: [] }).sources);
     return { product, sources };
   });
   return {
