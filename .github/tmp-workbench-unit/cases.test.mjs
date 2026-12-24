@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import test from "node:test";
 
-import { casesOf, ending, locate, outcome, reasonOf, typeErrors } from "./cases.mjs";
+import { casesOf, ending, locate, outcome, reasonOf, typeErrors, values } from "./cases.mjs";
 
 const a = "src/vs/a/one.test.ts";
 const b = "src/vs/b/two.test.ts";
@@ -99,4 +99,22 @@ test("what became of a test in another run", () => {
   const run = { report: "COMPLETE", passed: [{ fullTitle: "p" }], failed: [{ fullTitle: "f" }] };
   assert.deepEqual(["p", "f", "x"].map((title) => outcome(run, title)), ["PASSED", "FAILED", "NOT_THERE"]);
   assert.equal(outcome({ ...run, report: "REPORT_NOT_FINISHED" }, "p"), "NO_REPORT");
+});
+test("a failed comparison shows both sides, but only what is fixed test data", () => {
+  const source = "assert.deepStrictEqual({ heights, name }, { heights: [0, 44, 44, 44, 0], name: 'compact' });";
+  // As VS Code's reporter writes it: the values, and beside them the text that Mocha makes of them.
+  const written = (value) => JSON.stringify(value, null, 2);
+  const err = "Expected values to be strictly deep-equal";
+  const compare = (expected, actual) => values(fail({ err, expected: written(expected), actual: written(actual), expectedJSON: expected, actualJSON: actual }), source);
+  assert.deepEqual(compare({ heights: [0, 44], name: "compact" }, { heights: [0, 0], name: "compact" }), {
+    expected: { heights: [0, 44], name: "compact" },
+    actual: { heights: [0, 0], name: "compact" },
+  });
+  const hidden = compare({ [secret]: secret, name: null }, [secret, true, undefined, { someone: "words" }]);
+  assert.deepEqual(hidden, { expected: { KEY1: "TEXT", name: null }, actual: ["TEXT", true, "NOTHING", { KEY1: "TEXT" }] });
+  assert.equal(values(fail({}), source), undefined);
+  assert.equal(values(fail({ err: "Timeout of 5000ms exceeded", expected: "[undefined]", expectedJSON: "[undefined]" }), source), undefined);
+  assert.deepEqual(compare(null, false), { expected: null, actual: false });
+  assert.deepEqual(compare(Array(2000).fill(44), 1), { tooLong: true });
+  assert.deepEqual(values(fail({ err, expected: "words" }), source), { expected: "TEXT", actual: "NOTHING" });
 });

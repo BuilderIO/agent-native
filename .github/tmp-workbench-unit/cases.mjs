@@ -80,6 +80,28 @@ export function locate(event, sources) {
   return { known: false, ...common };
 }
 
+/**
+ * Both sides of a failed comparison, as far as they are fixed test data: numbers, yes or no, and words that the source of the
+ * test has in quotes. A name from run time becomes "KEY" and any other text "TEXT". Nothing for a failure of another kind.
+ */
+export function values(event, source) {
+  const known = (text) => text.length <= 80 && !/[\/\\@]/.test(text) && ["'", '"', "`"].some((quote) => source.includes(quote + text + quote));
+  const word = (text) => /^[A-Za-z_$][\w$]{0,40}$/.test(text) && new RegExp(`(?<![\\w$])${text.replaceAll("$", "\\$")}(?![\\w$])`).test(source);
+  const show = (value, depth = 0) => {
+    if (value === null || typeof value === "boolean" || Number.isFinite(value)) return value;
+    if (typeof value === "string") return value === "" || known(value) ? value : "TEXT";
+    if (typeof value !== "object") return "NOTHING";
+    if (depth > 5) return "DEEPER";
+    if (Array.isArray(value)) return value.map((one) => show(one, depth + 1));
+    return Object.fromEntries(Object.entries(value).map(([key, one], n) => [word(key) || known(key) ? key : `KEY${n + 1}`, show(one, depth + 1)]));
+  };
+  if (reasonOf(event.err) !== "COMPARISON") return;
+  // Mocha has turned `expected` and `actual` into text by now. VS Code's runner keeps the values beside them.
+  const side = (name) => show(Object.hasOwn(event, name + "JSON") ? event[name + "JSON"] : event[name]);
+  const both = { expected: side("expected"), actual: side("actual") };
+  return JSON.stringify(both).length > 3000 ? { tooLong: true } : both;
+}
+
 const signals = ["SIGKILL", "SIGTERM", "SIGABRT", "SIGSEGV", "SIGBUS", "SIGTRAP", "SIGILL", "SIGINT", "SIGHUP", "SIGPIPE"];
 /** Why a command ended, in fixed words. */
 export function ending({ error, signal, status }) {

@@ -15,7 +15,7 @@ import { dirname, join, resolve } from "node:path";
 import { IdentityError, plainGit, verifySource } from "../tmp-workbench-theme/identity.mjs";
 import { read } from "../tmp-workbench-theme/report.mjs";
 import { onlyThese } from "../tmp-workbench-theme/verdict.mjs";
-import { ending, locate, outcome, typeErrors } from "./cases.mjs";
+import { ending, locate, outcome, typeErrors, values } from "./cases.mjs";
 
 const minute = 60_000;
 // The wrapper stops a phase after 21 minutes. Every limit in here ends before that, so that a slow command is stopped and
@@ -98,7 +98,11 @@ const good = (result, least) => done(result) && result.report === "COMPLETE" && 
 function name(where, result, files) {
   const sources = Object.fromEntries(files.map((file) => [file, fs.readFileSync(join(src, file), "utf8")]));
   const places = result.failed.slice(0, 20).map((test) => ({ test, place: locate(test, sources) }));
-  for (const { test, place } of places) log("FAILED_TEST", { where, ...place, seconds: Math.round((test.duration ?? 0) / 100) / 10 });
+  for (const { test, place } of places) {
+    log("FAILED_TEST", { where, ...place, seconds: Math.round((test.duration ?? 0) / 100) / 10 });
+    const compared = place.known && values(test, sources[place.file]);
+    if (compared) log("COMPARED", { where, file: place.file, case: place.case, ...compared });
+  }
   if (result.failed.length > places.length) log("MORE_FAILED_TESTS", { where, count: result.failed.length - places.length });
   return places;
 }

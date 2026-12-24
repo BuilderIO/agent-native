@@ -1342,7 +1342,7 @@ index a004ca13eaca14c585c57c1a54025193efd1457d..6bd4bc80aa3ddf7684a471387ebfdf38
  		const session = Object.create(null) as ISession;
  		const bannerSessions: Array<ISession | undefined> = [];
 diff --git a/src/vs/sessions/contrib/chat/test/browser/runScriptAction.test.ts b/src/vs/sessions/contrib/chat/test/browser/runScriptAction.test.ts
-index 4a7c60c3466b033f8e0115f3d6f4f85bc5ffe0c0..b97cb9b498399bd06d0776a3ce9f0750b13c751d 100644
+index 4a7c60c3466b033f8e0115f3d6f4f85bc5ffe0c0..a9cd793d0d41dbdb8c751613bed9048e7235be2c 100644
 --- a/src/vs/sessions/contrib/chat/test/browser/runScriptAction.test.ts
 +++ b/src/vs/sessions/contrib/chat/test/browser/runScriptAction.test.ts
 @@ -19,6 +19,7 @@ import { DisposableStore, toDisposable } from '../../../../../base/common/lifecy
@@ -1373,7 +1373,7 @@ index 4a7c60c3466b033f8e0115f3d6f4f85bc5ffe0c0..b97cb9b498399bd06d0776a3ce9f0750
 +		const items = MenuRegistry.getMenuItems(titleBarSessionMenu).filter(item => isISubmenuItem(item) && item.submenu === RunScriptDropdownMenuId);
 +		assert.strictEqual(items.length, 1);
 +		const context = new Context(1, null);
-+		// High contrast takes the look away and leaves its setting on
++		// Light and high contrast themes take the look away and leave its setting on
 +		context.setValue('config.workbench.skin', true);
 +		const shows = (look: boolean, auxiliary = false) => {
 +			context.setValue(SkinVisibleContext.key, look);
@@ -3361,7 +3361,7 @@ index 35a306c2cc7affbb71ebbdbad122c47a1dae1810..3e280fa0e4b66455a34420d2adc3f4d6
  		const store = disposables.add(new DisposableStore());
  		const { instantiationService, configurationService } = createSessionViewTestServices(store);
 diff --git a/src/vs/sessions/test/browser/titlebarPart.test.ts b/src/vs/sessions/test/browser/titlebarPart.test.ts
-index cfb26765ae6ee59dc65523e698817b2f275ad987..26a5677233da4d93e089641bd2f4d5b4637f2d45 100644
+index cfb26765ae6ee59dc65523e698817b2f275ad987..ebaafc74623fdbbe52d8d050dbcf9194f974781c 100644
 --- a/src/vs/sessions/test/browser/titlebarPart.test.ts
 +++ b/src/vs/sessions/test/browser/titlebarPart.test.ts
 @@ -27,12 +27,16 @@ import { IMenu, IMenuChangeEvent, IMenuService, MenuId, MenuItemAction } from '.
@@ -3386,7 +3386,7 @@ index cfb26765ae6ee59dc65523e698817b2f275ad987..26a5677233da4d93e089641bd2f4d5b4
  		});
  	});
  
-+	test('the main title bar has a row of its own in high contrast, where the look does not show', async () => {
++	test('the main title bar has a row of its own in light and high contrast themes, where the look does not show', async () => {
 +		const { configuration, instantiationService } = createTitlebar();
 +		await configuration.setUserConfiguration(SKIN_SETTING_ID, true);
 +		const themes = new TestThemeService();
@@ -3401,7 +3401,7 @@ index cfb26765ae6ee59dc65523e698817b2f275ad987..26a5677233da4d93e089641bd2f4d5b4
 +			heights.push(part.minimumHeight);
 +		}
 +
-+		assert.deepStrictEqual({ heights, changes }, { heights: [0, 44, 44, 0, 0], changes: 2 });
++		assert.deepStrictEqual({ heights, changes }, { heights: [0, 44, 44, 44, 0], changes: 2 });
 +	});
 +
  	test('the last shown actions of a chat window\'s title bar keep its inset to the window\'s edge: its layout actions, or its session actions while the layout actions show in its Session Activity Bar; the main window\'s title bar marks none', () => {
