@@ -361,6 +361,7 @@ export function useCollabReconcile({
   const shownCheckRef = useRef<{
     revision: string;
     baseRevision: string;
+    live: string;
     deletedSince: boolean;
   } | null>(null);
   const declinedDeletionRef = useRef<string | null>(null);
@@ -848,15 +849,17 @@ export function useCollabReconcile({
         shown.texts.length === 0
       )
         return null;
+      const live = read(editor);
       let checked = shownCheckRef.current;
       if (
         checked?.revision !== contentRevision ||
-        checked.baseRevision !== base.revision
+        checked.baseRevision !== base.revision ||
+        checked.live !== live
       ) {
-        const live = read(editor);
         checked = {
           revision: contentRevision,
           baseRevision: base.revision,
+          live,
           deletedSince:
             onlyInserts(base.value, value) &&
             !holds(base.value, live, value) &&
