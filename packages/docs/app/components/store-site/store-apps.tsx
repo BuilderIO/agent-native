@@ -483,7 +483,12 @@ export function AppDetail({ app }: { app: App }) {
               </div>
               {canOpenInDesktop && isListed(app.id) && (
                 <div className="max-w-full sm:ms-auto">
-                  <StoreActions type="app" id={app.id} align="end" />
+                  <StoreActions
+                    type="app"
+                    id={app.id}
+                    align="end"
+                    hidePublisherLink
+                  />
                 </div>
               )}
             </div>

@@ -30,6 +30,7 @@ type SetupProps = (
   | { makeMod: true; app: App | undefined; search?: never }
   | { makeMod?: false; app: App; search: boolean }
 ) & {
+  hidePublisherLink?: boolean;
   desktop: string;
   download: string;
 };
@@ -92,6 +93,7 @@ function PublisherLink({ app }: { app: App }) {
 
 function SetupSteps({
   makeMod,
+  hidePublisherLink,
   app,
   desktop,
   download,
@@ -242,7 +244,7 @@ function SetupSteps({
         {multiple && choosing && (
           <div className="mt-5 text-center">{installer}</div>
         )}
-        <PublisherLink app={app} />
+        {!hidePublisherLink && <PublisherLink app={app} />}
         <div className={centered}>
           <span>{t("downloadPage.alreadyInstalled")}</span>
           <a
