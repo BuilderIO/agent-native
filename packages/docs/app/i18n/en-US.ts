@@ -285,7 +285,7 @@ const enUS = {
       "excalidraw-slides": {
         task: "Present a road trip from your whiteboard",
         workflow:
-          "Draw a frame around each part of the board you want to show. Press Alt+P, or Option+P on a Mac, and move between frames with the arrow keys. This road trip has four, and the counter in the corner reads 2 / 4 at Point Montara. To start from a certain stop, select its frame first. Press Escape to return to the board.",
+          "Draw a frame around each part of the board you want to show. Press Alt+P, or Option+P on a Mac, and move between frames with the arrow keys. This road trip has four, and the counter in the corner reads 2 / 4 at Point Montara. To start from a certain stop, select its frame first. Press Escape to return to the board.",
         alt: "The second of four slides shows Point Montara lighthouse with the note “Start here. Arrive an hour before sunset.”",
       },
       "photocraft-darkroom": {

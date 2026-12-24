@@ -275,7 +275,7 @@ const koKR = {
       "excalidraw-slides": {
         task: "화이트보드로 자동차 여행 발표하기",
         workflow:
-          "보드에서 보여주려는 부분마다 프레임을 그립니다. Alt+P를 누르고(Mac에서는 Option+P) 화살표 키로 프레임 사이를 이동합니다. 이 자동차 여행에는 프레임이 네 개 있고, 구석의 카운터는 Point Montara에서 2 / 4를 표시합니다. 특정 경유지부터 시작하려면 먼저 해당 프레임을 선택합니다. Esc를 누르면 보드로 돌아갑니다.",
+          "보드에서 보여주려는 부분마다 프레임을 그립니다. Alt+P를 누르고(Mac에서는 Option+P) 화살표 키로 프레임 사이를 이동합니다. 이 자동차 여행에는 프레임이 네 개 있고, 구석의 카운터는 Point Montara에서 2 / 4를 표시합니다. 특정 경유지부터 시작하려면 먼저 해당 프레임을 선택합니다. Esc를 누르면 보드로 돌아갑니다.",
         alt: "슬라이드 네 장 중 두 번째에 Point Montara 등대와 “Start here. Arrive an hour before sunset.”라는 메모가 보입니다.",
       },
       "photocraft-darkroom": {

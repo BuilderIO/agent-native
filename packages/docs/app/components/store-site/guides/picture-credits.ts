@@ -522,6 +522,17 @@ for (const clip of [
     suffix: ", Prints and Photographs Division. Cropped.",
   });
 }
+// These mod pages show a still, not a clip.
+credits.set("/store-preview/mods/excalidraw-dark.webp", {
+  prefix: "Photos: ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  suffix: ", Prints and Photographs Division.",
+});
+credits.set("/store-preview/mods/excalidraw-slides.webp", {
+  prefix: "Photo: ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011630359/",
+});
 credits.set("/store-preview/apps/figcraft-clip.mp4", {
   prefix: "Sample design: Ridgeline app, an example file from ",
   maker: "FigCraft",

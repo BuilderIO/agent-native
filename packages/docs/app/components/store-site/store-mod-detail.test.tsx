@@ -301,6 +301,30 @@ it("pairs the Classic toolbar close-up with a populated editor", () => {
   ]);
 });
 
+it.each([
+  [
+    "excalidraw-slides",
+    "Photo: Carol M. Highsmith Archive, Library of Congress",
+    "https://www.loc.gov/item/2011630359/",
+  ],
+  [
+    "excalidraw-dark",
+    "Photos: Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division.",
+    undefined,
+  ],
+])("credits the photos under the still picture of %s", (id, text, link) => {
+  const mod = findMod(id);
+  const { container } = render(
+    <MemoryRouter>
+      <StoreModDetail mod={mod} />
+    </MemoryRouter>,
+  );
+  const picture = container.querySelector(`a[href="${modImage(mod)}"]`);
+  const credit = picture?.nextElementSibling;
+  expect(credit?.textContent).toBe(text);
+  expect(credit?.querySelector("a")?.getAttribute("href")).toBe(link);
+});
+
 it("frames feature close-ups within the original Store captures", () => {
   const featured = mods.filter((mod) => modArtwork(mod));
   expect(featured.length).toBeGreaterThanOrEqual(7);

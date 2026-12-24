@@ -174,25 +174,28 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
                   ? (detail.before ?? secondary ?? detail)
                   : detail;
                 return (
-                  <a
-                    href={frame.screenshot}
-                    className="block min-w-0 cursor-zoom-in rounded-xl"
-                  >
-                    <StoreScreenshot
-                      hero
-                      src={frame.screenshot}
-                      width={frame.width}
-                      height={frame.height}
-                      alt={
-                        frames?.[before ? 1 : 0].alt ??
-                        t(
-                          `store.modGuides.${detail.id}.${before ? "beforeAlt" : "alt"}`,
-                          { defaultValue: frame.alt },
-                        )
-                      }
-                      className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)]"
-                    />
-                  </a>
+                  <>
+                    <a
+                      href={frame.screenshot}
+                      className="block min-w-0 cursor-zoom-in rounded-xl"
+                    >
+                      <StoreScreenshot
+                        hero
+                        src={frame.screenshot}
+                        width={frame.width}
+                        height={frame.height}
+                        alt={
+                          frames?.[before ? 1 : 0].alt ??
+                          t(
+                            `store.modGuides.${detail.id}.${before ? "beforeAlt" : "alt"}`,
+                            { defaultValue: frame.alt },
+                          )
+                        }
+                        className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)]"
+                      />
+                    </a>
+                    <ClipCredit src={frame.screenshot} className="mt-2" />
+                  </>
                 );
               }}
             </ModGallery>

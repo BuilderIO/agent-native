@@ -240,7 +240,7 @@ const zhCN = {
       "excalidraw-slides": {
         task: "用白板演示一场公路旅行",
         workflow:
-          "在画布上想展示的每个部分外绘制一个画框。按 Alt+P（Mac 上按 Option+P），然后用方向键在画框之间切换。这趟公路旅行有四个画框，停在 Point Montara 时，角落的计数器显示 2 / 4。若要从某一站开始，请先选中它的画框。按 Escape 键返回画布。",
+          "在画布上想展示的每个部分外绘制一个画框。按 Alt+P（Mac 上按 Option+P），然后用方向键在画框之间切换。这趟公路旅行有四个画框，停在 Point Montara 时，角落的计数器显示 2 / 4。若要从某一站开始，请先选中它的画框。按 Escape 键返回画布。",
         alt: "四张幻灯片中的第二张展示 Point Montara 灯塔，附有便条“Start here. Arrive an hour before sunset.”",
       },
       "photocraft-darkroom": {

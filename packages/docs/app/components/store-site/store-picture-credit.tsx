@@ -24,22 +24,27 @@ export function PictureCredit({ src }: { src: string }) {
   const t = useT();
   const credit = pictureCredit(src);
   if (!credit) return null;
+  const translated =
+    locale &&
+    locale !== "en-US" &&
+    (credit.prefix === picturePrefix ||
+      (src.startsWith("/store-preview/apps/") && !src.endsWith(".mp4")));
+  // The English part keeps its own direction on right-to-left pages.
   return (
     <span className="text-sm font-normal">
-      {locale &&
-      locale !== "en-US" &&
-      (credit.prefix === picturePrefix ||
-        (src.startsWith("/store-preview/apps/") && !src.endsWith(".mp4")))
-        ? t("templateLanding.assets.imageCredits") + " · "
-        : credit.prefix}
-      {credit.href ? (
-        <a href={credit.href} className="underline! underline-offset-4">
-          {credit.maker}
-        </a>
-      ) : (
-        credit.maker
-      )}
-      {credit.suffixKey ? t(credit.suffixKey) : credit.suffix}
+      {translated && t("templateLanding.assets.imageCredits") + " · "}
+      <bdi>
+        {!translated && credit.prefix}
+        {credit.href ? (
+          <a href={credit.href} className="underline! underline-offset-4">
+            {credit.maker}
+          </a>
+        ) : (
+          credit.maker
+        )}
+        {!credit.suffixKey && credit.suffix}
+      </bdi>
+      {credit.suffixKey && t(credit.suffixKey)}
     </span>
   );
 }
