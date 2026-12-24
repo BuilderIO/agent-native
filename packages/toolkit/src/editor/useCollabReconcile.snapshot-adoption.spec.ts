@@ -223,8 +223,14 @@ function makeTabs(
       }),
       onUpdate: ({ transaction }) => {
         const guards = guardsRef.current;
-        if (guards && !guards.shouldIgnoreUpdate(transaction) && emitsTyping) {
-          guards.registerEmitted(getEditorMarkdown(editors[index]!));
+        const typedIn = editors[index];
+        if (
+          guards &&
+          typedIn &&
+          !guards.shouldIgnoreUpdate(transaction) &&
+          emitsTyping
+        ) {
+          guards.registerEmitted(getEditorMarkdown(typedIn));
         }
         guards?.reportRemoteUpdate(transaction);
       },
@@ -805,15 +811,17 @@ describe("useCollabReconcile — snapshot adoption", () => {
     const DELETED = typed(SEED);
     const ANSWER = typed(WORD);
     const holds = (base: string, holder: string, other: string) => {
-      const [before, held, changed] = [base, holder, other].map((body) =>
-        body.split("\n\n"),
-      );
-      return changed!.every(
-        (line, index) =>
-          line === before![index] ||
-          held![index] === line ||
-          (line.startsWith(before![index]!) && held![index]!.startsWith(line)),
-      );
+      const before = base.split("\n\n");
+      const held = holder.split("\n\n");
+      return other.split("\n\n").every((line, index) => {
+        const was = before[index] ?? "";
+        const has = held[index] ?? "";
+        return (
+          line === was ||
+          has === line ||
+          (line.startsWith(was) && has.startsWith(line))
+        );
+      });
     };
 
     async function deleteWhileSaving(registers: boolean, value = ANSWER) {
