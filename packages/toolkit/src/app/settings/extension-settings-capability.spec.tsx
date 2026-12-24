@@ -110,6 +110,10 @@ describe("the Extensions settings page", () => {
       expect(extensionRequests).toHaveLength(count);
       expect(queryClient.isFetching({ queryKey: ["extensions"] })).toBe(0);
     });
+    // React Query tells components about a finished request in a later timer.
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
   }
 
   it("is hidden from someone without extensions", async () => {
