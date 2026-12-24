@@ -1,0 +1,24 @@
+import { expect, it } from "vitest";
+
+import { searchTitles } from "./search-titles";
+import { storeApps } from "./store-content";
+import { storeAppPage } from "./store-pages";
+
+it("says what each Store app does when its usual title is only its name", () => {
+  const nameOnly = storeApps.flatMap((app) => {
+    const { path, title } = storeAppPage(app);
+    // Excalidraw keeps its usual title so the others can be compared with it.
+    return title.replace(" · Agent-Native", "") === app.name &&
+      app.id !== "excalidraw"
+      ? { name: app.name, path }
+      : [];
+  });
+  expect(
+    Object.keys(searchTitles)
+      .filter((path) => path.startsWith("/apps/store/"))
+      .sort(),
+  ).toEqual(nameOnly.map(({ path }) => path).sort());
+  for (const { name, path } of nameOnly) {
+    expect(searchTitles[path]?.startsWith(name + " - "), path).toBe(true);
+  }
+});
