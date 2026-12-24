@@ -70,7 +70,7 @@ export const rustyfiles: AppGuide = {
       "We removed Finder’s Development grade because Apple’s security updates date macOS releases without saying when Finder changed.",
     ],
     [
-      "Last updated December 2026, for RustyFiles 1.3.3 on macOS 26. Agent-Native installs 1.3.0. In 1.3.3, we copied, moved, renamed and compressed files, opened a ZIP, used Undo and measured a folder. Other answers come from its documentation, public source and open bug reports, and our Finder notes draw on Apple’s Mac User Guide and reports from Mac users. We couldn’t verify folder sizes, desktop icons, column view or connections to a server. That left too few answers to grade Finder’s features, so we removed that grade. RustyFiles 1.3.3 skips linked files when it makes a ZIP, as ",
+      "Last updated December 2026, for RustyFiles 1.3.3 on macOS 26. Agent-Native installs 1.3.0. In 1.3.3, we copied, moved, renamed and compressed files, opened a ZIP, used Undo and measured a folder. Other answers come from its documentation, public source and open bug reports, and our Finder notes draw on Apple’s Mac User Guide and reports from Mac users. We also tried four things ourselves in Finder 26.3 on macOS 26.3.1: sorting folders by size, opening nested folders in columns, giving a file a color tag, and previewing a file on the desktop and moving it into a new folder. We couldn’t confirm connecting to a server in Finder. RustyFiles 1.3.3 skips linked files when it makes a ZIP, as ",
       {
         text: "its public code",
         href: "https://github.com/gelenmedya/rustyfiles/blob/v1.3.3/crates/rf-archive/src/lib.rs#L1835",
