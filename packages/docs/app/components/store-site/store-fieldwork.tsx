@@ -46,10 +46,7 @@ export type Feedback = {
     label: string;
     counts: [number, number, number];
     reviewYears?: string;
-    graded?: boolean;
-    /** Collected and labeled again under the final grade rule. */
-    rechecked?: boolean;
-    /** Passed the last check too, so a page can show its count without a grade. */
+    /** Passed the last check, so a page can show its count without a grade. */
     finalCheck?: boolean;
   }[];
   bugReports?: Record<string, number>;
