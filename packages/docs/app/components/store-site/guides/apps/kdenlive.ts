@@ -111,7 +111,7 @@ export const kdenlive: AppGuide = {
   takeaway:
     "**Choose Kdenlive if you make your own videos from start to finish** and want to stop renting an editor. It’s also the natural next step when a simple editor starts to feel small. Make one real video in it before you cancel anything.\n\n**Stay with Premiere Pro if clients or coworkers send you its projects**, or if your work leans on After Effects. **Stay with Final Cut Pro if you love its magnetic timeline**, because Kdenlive has nothing like it. **Stay with CapCut if you edit on your phone** or start from its ready-made videos.",
   feedback:
-    "Kdenlive’s user feedback comes from Hacker News and Linux app store reviews.",
+    "Each app’s user feedback sources are listed with its reports.",
   original: "premiere-pro",
   studies: {},
   method: [
