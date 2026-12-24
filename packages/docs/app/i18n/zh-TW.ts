@@ -1287,9 +1287,9 @@ const messages = {
     barNegative: "負面",
     countedOne: "我們已計算一人的報告。評級需要 {{reportsNeeded}} 份報告。",
     countedMany:
-      "我們已計算 {{count}} 人的報告。評級需要 {{reportsNeeded}} 份報告。",
-    reportsCount: "{{total}} 份報告",
-    fewReports: "需要 {{reportsNeeded}} 份報告才能給予評級。",
+      "我們已計算 {{count}} 人的意見。評級需要 {{reportsNeeded}} 則意見。",
+    reportsCount: "{{total}} 則意見",
+    fewReports: "需要 {{reportsNeeded}} 則意見才能給予評級。",
   },
   demoVideo: {
     visualPlanningAria: "Agent-Native 視覺化規劃示範",
@@ -4152,6 +4152,25 @@ const messages = {
   features: {
     showAllFeatures: "顯示全部 {{count}} 個功能",
     showAllTasks: "顯示全部 {{count}} 項任務",
+    heading: "功能比較",
+    feature: "功能",
+    supported: "支援",
+    partial: "部分支援",
+    unavailable: "不支援",
+    unverified: "未驗證",
+    withMod: "可透過模組",
+    showSummary: "顯示摘要",
+    seeFullReport: "查看完整報告",
+    permalink: "連結至此功能",
+    scroll: "左右滑動表格以查看所有應用程式。",
+    method: "我們如何驗證功能",
+    diagramTests: "圖表庫測試",
+    handsOn: "親自實測",
+    source: "來源",
+    mod: "模組",
+    additionalHeading: "額外功能",
+    showFirstFeatures: "顯示前 {{limit}} 個功能",
+    showFirstTasks: "顯示前 {{limit}} 個任務",
   },
 };
 

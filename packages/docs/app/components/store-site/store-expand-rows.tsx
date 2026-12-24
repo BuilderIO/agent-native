@@ -7,6 +7,8 @@ export function ExpandRows({
   limit,
   noun,
   target,
+  collapsedLabel,
+  expandedLabel,
 }: {
   expanded: boolean;
   onToggle: () => void;
@@ -14,6 +16,8 @@ export function ExpandRows({
   limit: number;
   noun: "features" | "tasks";
   target: string;
+  collapsedLabel?: string;
+  expandedLabel?: string;
 }) {
   if (count <= limit) return null;
   return (
@@ -25,8 +29,8 @@ export function ExpandRows({
       className="mt-2 flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-[var(--b-border-default)] px-3 text-sm font-medium hover:bg-white/5"
     >
       {expanded
-        ? "Show first " + limit + " " + noun
-        : "Show all " + count + " " + noun}
+        ? (expandedLabel ?? "Show first " + limit + " " + noun)
+        : (collapsedLabel ?? "Show all " + count + " " + noun)}
       <IconChevronDown
         aria-hidden
         size={16}

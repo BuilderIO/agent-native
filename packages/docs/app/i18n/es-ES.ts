@@ -1432,11 +1432,11 @@ const esES = {
     barMixed: "mixtos",
     barNegative: "negativos",
     countedOne:
-      "Hemos contado el informe de una persona. Una calificación necesita {{reportsNeeded}}.",
+      "Hemos contado la publicación de una persona. Una calificación necesita {{reportsNeeded}} publicaciones.",
     countedMany:
-      "Hemos contado los informes de {{count}} personas. Una calificación necesita {{reportsNeeded}}.",
-    reportsCount: "{{total}} informes",
-    fewReports: "Una nota necesita {{reportsNeeded}} informes.",
+      "Hemos contado las publicaciones de {{count}} personas. Una calificación necesita {{reportsNeeded}} publicaciones.",
+    reportsCount: "{{total}} publicaciones",
+    fewReports: "Una calificación necesita {{reportsNeeded}} publicaciones.",
   },
   demoVideo: {
     visualPlanningAria: "Demo de planificación visual de Agent-Native",
@@ -4415,6 +4415,25 @@ const esES = {
   features: {
     showAllFeatures: "Mostrar todas las {{count}} funciones",
     showAllTasks: "Mostrar todas las {{count}} tareas",
+    heading: "Comparativa de funciones",
+    feature: "Función",
+    supported: "Compatible",
+    partial: "Parcial",
+    unavailable: "No disponible",
+    unverified: "Sin verificar",
+    withMod: "Con mod",
+    showSummary: "Mostrar resumen",
+    seeFullReport: "Ver el informe completo",
+    permalink: "Enlace a esta función",
+    scroll: "Desliza la tabla para ver todas las apps.",
+    method: "Cómo verificamos las funciones",
+    diagramTests: "Pruebas de la biblioteca de diagramas",
+    handsOn: "Prueba práctica",
+    source: "Fuente",
+    mod: "Mod",
+    additionalHeading: "Funciones adicionales",
+    showFirstFeatures: "Mostrar las primeras {{limit}} funciones",
+    showFirstTasks: "Mostrar las primeras {{limit}} tareas",
   },
 } satisfies PluralLocaleMessages;
 
