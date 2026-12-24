@@ -145,3 +145,7 @@ src/assets/logo.png
 darktable.png
 GPL-3.0, resized. Identifies darktable in our comparison.
 https://github.com/darktable-org/darktable/blob/f3d053079ad7634bb614d9fa5f51ea6f181600a2/data/pixmaps/256x256/darktable.png
+
+umami.png
+MIT, resized. Identifies Umami in our comparison.
+https://github.com/umami-software/umami/blob/v3.5.1/public/apple-touch-icon.png
