@@ -34,6 +34,8 @@ export function AgentNativeDemoVideo({
         controls
         preload="auto"
         onLoadedData={() => setIsLoaded(true)}
+        onCanPlay={() => setIsLoaded(true)}
+        onPlaying={() => setIsLoaded(true)}
         className="block h-full w-full object-cover"
       />
       <div

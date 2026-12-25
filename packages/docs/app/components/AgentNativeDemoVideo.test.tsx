@@ -39,3 +39,13 @@ it("lifts the loading cover when the video loaded before the page was ready", ()
   vi.spyOn(HTMLMediaElement.prototype, "readyState", "get").mockReturnValue(4);
   expect(show().cover()).toContain("opacity-0");
 });
+
+it("lifts the loading cover when a stalled video resumes, and keeps it off", () => {
+  vi.spyOn(HTMLMediaElement.prototype, "readyState", "get").mockReturnValue(1);
+  const { video, cover } = show();
+  expect(cover()).toContain("opacity-100");
+  fireEvent.playing(video);
+  expect(cover()).toContain("opacity-0");
+  fireEvent.waiting(video);
+  expect(cover()).toContain("opacity-0");
+});
