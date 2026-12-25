@@ -197,7 +197,7 @@ export const premiereProAlternatives: AlternativesGuide = {
           "**Check the picture as you grade.** Color wheels sit beside the scopes, so you can see where bright areas risk losing detail.",
         ],
         bad: [
-          "**Plan the move out of Premiere.** We found no documented way to open a Premiere project file in Kdenlive. Its manual lists OpenTimelineIO import, so try that with a short sequence first.",
+          "**Plan the move out of Premiere.** Kdenlive 26.12.0 on Mac can’t open Premiere project files (.prproj). Its manual lists OpenTimelineIO import, but none of our 12 exported timelines came through intact, so try a short sequence first.",
           "**Speech recognition takes setup.** Kdenlive’s manual calls for Python and a speech model. It gives Python instructions for Windows and Linux, with none for Mac.",
         ],
         quotes: kdenliveHighlights,
