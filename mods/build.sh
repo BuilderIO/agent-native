@@ -34,6 +34,13 @@ case "$1" in
     rev=3d66f4ef4448acd3ff969884df052d4b8cacf2f7
     fonts=cc9269cd8d8258785dac603fba3122e5d2556795
     ;;
+  mailcraft)
+    trunk_version=0.22.2
+    trunk_sha=26fca8a9952e46cd7d8b8b9a2e2c1786c090fc14b8e10b6678ab4d0f9f1a385f
+    repo=UCSLabs/mailcraft
+    rev=6fb3439400eccf50ff2627dd4f4383fc1e433c46
+    fonts=b076417b5880bd4154bd22f00695b1d28c6bea83
+    ;;
   *) exit 2 ;;
 esac
 app=$1
@@ -54,11 +61,11 @@ else
 fi
 checkout() {
   git init -q "$work/$1"
-  git -C "$work/$1" fetch -q --depth=1 "https://github.com/storytold/$1.git" "$2"
-  git -C "$work/$1" checkout -q --detach "$2"
+  git -C "$work/$1" fetch -q --depth=1 "https://github.com/$2.git" "$3"
+  git -C "$work/$1" checkout -q --detach "$3"
 }
-checkout "$app" "$rev"
-checkout craft-fonts "$fonts"
+checkout "$app" "${repo:-storytold/$app}" "$rev"
+checkout craft-fonts "storytold/craft-fonts" "$fonts"
 export CRAFT_FONTS_DIR="$work/craft-fonts" CRAFT_FONTS_REQUIRED=1
 cd "$work/$app"
 if [[ "$app" == gridcraft ]]; then
@@ -66,6 +73,11 @@ if [[ "$app" == gridcraft ]]; then
   echo 'a87109bbb1ad43ca3920a5d7ff3806863b7e8470a73f4ded97a1447ac93333f5  LICENSE-MIT' | sha256sum -c -
   cargo metadata --locked --no-deps --format-version 1 |
     jq -e '.packages[] | select(.name == "gridcraft-web") | .version == "0.20.0" and .license == "MIT OR Apache-2.0"'
+elif [[ "$app" == mailcraft ]]; then
+  # Verify the pinned v0.17.1 license before applying local patches under MIT.
+  echo '9c7e8b3316a8abbe63353308206dfb3b4c354ec191c1f3068a0549fc61fc3a5e  LICENSE-MIT' | sha256sum -c -
+  cargo metadata --locked --no-deps --format-version 1 |
+    jq -e '.packages[] | select(.name == "mailcraft-web") | .version == "0.17.1" and .license == "MIT OR Apache-2.0"'
 fi
 for patch in "$mods/$app/"*.patch; do
   IFS= read -r first < "$patch" || exit 1
@@ -94,6 +106,13 @@ else
     done
     cp docs/brand/LICENSE-brand.txt "$dist/"
     printf '%s\n' 0.20.0 > "$dist/VERSION"
+  elif [[ "$app" == mailcraft ]]; then
+    grep -Fq 'id="mailcraft_canvas"' "$dist/index.html"
+    for asset in "$dist"/*.js "$dist"/*.wasm; do
+      test -s "$asset"
+      grep -Fq "${asset##*/}" "$dist/index.html"
+    done
+    printf '%s\n' 0.17.1 > "$dist/VERSION"
   else
     test -s "$dist/agent-native.js"
   fi
@@ -119,6 +138,10 @@ cp "$CRAFT_FONTS_DIR"/{ATTRIBUTION.md,LICENSE-*} "$out/font-notices/"
 (cd "$CRAFT_FONTS_DIR" && find fonts -name '*.txt' -exec cp --parents '{}' "$out/font-notices/" \;)
 if [[ "$app" == gridcraft ]]; then
   for notice in NOTICE LICENSE-MIT LICENSE-APACHE LICENSE-brand.txt ATTRIBUTION.md font-notices/ATTRIBUTION.md; do
+    test -s "$out/$notice"
+  done
+elif [[ "$app" == mailcraft ]]; then
+  for notice in NOTICE LICENSE-MIT LICENSE-APACHE ATTRIBUTION.md font-notices/ATTRIBUTION.md; do
     test -s "$out/$notice"
   done
 fi
