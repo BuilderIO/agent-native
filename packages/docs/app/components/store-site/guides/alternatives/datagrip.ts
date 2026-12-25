@@ -268,7 +268,6 @@ export const datagripAlternatives: AlternativesGuide = {
                 "DbGate Community downloads",
                 "https://www.dbgate.io/download-community/",
               ],
-              ,
               [
                 "DbGate’s changelog",
                 "https://github.com/dbgate/dbgate/blob/v7.4.0/CHANGELOG.md",
