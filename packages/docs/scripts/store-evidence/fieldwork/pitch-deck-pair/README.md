@@ -8,11 +8,11 @@ Counted rounds: 3 for opening and replacing pictures, and 5 for the PDF export. 
 
 Median times:
 
-| Job | Open Slide | DeckCraft |
-|---|---|---|
-| Open a 93-slide deck | 0.91 seconds | 1.13 seconds |
+| Job                              | Open Slide   | DeckCraft    |
+| -------------------------------- | ------------ | ------------ |
+| Open a 93-slide deck             | 0.91 seconds | 1.13 seconds |
 | Replace eight pictures, added up | 1.10 seconds | 3.48 seconds |
-| Export 93 pages as a PDF | 7.8 seconds | 42.0 seconds |
+| Export 93 pages as a PDF         | 7.8 seconds  | 42.0 seconds |
 
 Opening ends when the slide and the previews beside it stop changing. In Open Slide, it starts with the click on the deck. In DeckCraft, it starts when the file is chosen. DeckCraft opened the deck from an editor that was already running, which may help it. Open Slide started from its deck list, freshly loaded.
 
