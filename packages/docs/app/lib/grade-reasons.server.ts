@@ -1022,7 +1022,7 @@ export const gradeReasons: Partial<
     "GenOffice Docs": {
       Compatibility: {
         sentence:
-          "We didn’t reopen the edited documents in Google Docs to check how they looked.",
+          "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
         status: "Not tested",
       },
       Performance: {
@@ -1038,7 +1038,7 @@ export const gradeReasons: Partial<
     "Google Docs": {
       Compatibility: {
         sentence:
-          "We haven’t checked enough Word files exported from Google Docs to tell whether formatting and edits survive when they return.",
+          "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
         status: "Can't test yet",
       },
       Development: {
@@ -1055,7 +1055,7 @@ export const gradeReasons: Partial<
     "LibreOffice Writer": {
       Compatibility: {
         sentence:
-          "We didn’t reopen the edited documents in Google Docs to check how they looked.",
+          "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
         status: "Not tested",
       },
       Performance: {
@@ -1066,7 +1066,7 @@ export const gradeReasons: Partial<
     "ONLYOFFICE Document Editor": {
       Compatibility: {
         sentence:
-          "We didn’t reopen the edited documents in Google Docs to check how they looked.",
+          "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
         status: "Not tested",
       },
       Performance: {
@@ -1077,7 +1077,7 @@ export const gradeReasons: Partial<
     WordCraft: {
       Compatibility: {
         sentence:
-          "We didn’t reopen the edited documents in Google Docs to check how they looked.",
+          "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
         status: "Not tested",
       },
       Performance: {
