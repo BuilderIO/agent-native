@@ -164,6 +164,8 @@ const esES = {
     cliSkills: "Habilidades del agente",
     macApp: "App para Mac.",
     ownBuild: "Nuestra propia compilación con mods.",
+    testServer:
+      "El servidor completo de Immich, configurado por nosotros para hacer pruebas. Algunas fechas son inventadas.",
     fullComparison: "Leer la comparación completa",
     modsIntro:
       "Los mods te permiten añadir funciones o cambiar el aspecto y el funcionamiento de la app.",

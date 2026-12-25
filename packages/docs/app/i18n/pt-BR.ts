@@ -163,6 +163,8 @@ const ptBR = {
     cliSkills: "Habilidades do agente",
     macApp: "App para Mac.",
     ownBuild: "Nossa própria compilação com mods.",
+    testServer:
+      "O servidor completo do Immich, configurado por nós para testes. Algumas datas são inventadas.",
     fullComparison: "Ler a comparação completa",
     modsIntro:
       "Com os mods, você pode adicionar recursos ou mudar a aparência e o funcionamento do app.",

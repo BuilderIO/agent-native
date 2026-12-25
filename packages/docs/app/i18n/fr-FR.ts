@@ -166,6 +166,8 @@ const frFR = {
     cliSkills: "Compétences de l’agent",
     macApp: "App Mac.",
     ownBuild: "Notre propre version, avec des mods.",
+    testServer:
+      "Le serveur Immich complet, installé par nos soins pour des tests. Certaines dates sont inventées.",
     fullComparison: "Lire le comparatif complet",
     modsIntro:
       "Les mods permettent d’ajouter des fonctionnalités ou de modifier l’apparence et le fonctionnement de l’application.",

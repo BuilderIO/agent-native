@@ -153,6 +153,8 @@ const koKR = {
     cliSkills: "에이전트 스킬",
     macApp: "Mac 앱입니다.",
     ownBuild: "모드를 추가한 자체 빌드입니다.",
+    testServer:
+      "테스트용으로 직접 설정한 전체 버전 Immich 서버입니다. 일부 날짜는 임의로 지정했습니다.",
     fullComparison: "전체 비교 보기",
     modsIntro:
       "모드로 기능을 추가하거나 앱의 디자인과 작동 방식을 바꿀 수 있습니다.",

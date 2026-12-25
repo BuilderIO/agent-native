@@ -163,6 +163,8 @@ const deDE = {
     cliSkills: "Agenten-Skills",
     macApp: "Mac-App.",
     ownBuild: "Unser eigener Build mit Mods.",
+    testServer:
+      "Der vollständige Immich-Server, von uns zum Testen eingerichtet. Einige Datumsangaben sind erfunden.",
     fullComparison: "Vollständigen Vergleich lesen",
     modsIntro:
       "Mit Mods kannst du Funktionen hinzufügen oder das Aussehen und Verhalten der App ändern.",

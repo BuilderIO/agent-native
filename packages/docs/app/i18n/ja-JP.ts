@@ -155,6 +155,8 @@ const jaJP = {
     cliSkills: "エージェントスキル",
     macApp: "Mac版アプリ。",
     ownBuild: "MODを加えた独自ビルドです。",
+    testServer:
+      "テスト用に用意した、全機能版のImmichサーバーです。日付の一部は架空のものです。",
     fullComparison: "詳しい比較を見る",
     modsIntro:
       "Mod を使うと、機能を追加したり、アプリの見た目や動作を変えたりできます。",

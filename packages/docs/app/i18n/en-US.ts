@@ -165,6 +165,8 @@ const enUS = {
     cliSkills: "Agent Skills",
     macApp: "Mac app.",
     ownBuild: "Our own build with mods in it.",
+    testServer:
+      "The full Immich server, set up by us for testing. Some dates are made up.",
     fullComparison: "Read the full comparison",
     modsIntro:
       "Mods let you add features or change how the app looks and works.",
