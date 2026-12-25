@@ -19,6 +19,7 @@ import {
   communitySample,
   benchmarkFeedback,
   currentReports,
+  reportsNeeded,
 } from "../components/store-site/store-community-data";
 import { storeApps } from "../components/store-site/store-content";
 import { development } from "../components/store-site/store-development";
@@ -32,7 +33,7 @@ import {
   fileGrade,
   guideScore,
 } from "../components/store-site/store-file-results";
-import { display } from "../components/store-site/store-grade";
+import { display, letterGrade } from "../components/store-site/store-grade";
 import { featureReport } from "../components/store-site/store-photo-report-data";
 import {
   comparesFiles,
@@ -211,8 +212,25 @@ const speedGraded = new Set<string>(ranking.speedGrades);
 /** Why a grade isn’t coming, for the apps where we know. */
 const noFileTest = new Map<string, string>(Object.entries(ranking.noFileTest));
 
+/** Apps whose posts on X all come from a day or two. */
+const xDates = new Map([
+  ["Codex CLI", " from December 20 and 21, 2026"],
+  ["Hermes Agent", " from December 21, 2026"],
+]);
+/** Forums whose reports change an app’s letter. */
+const decidingForums = new Map([
+  ["darktable", "Cameraderie"],
+  ["Thunderbird", "Talk Photography"],
+]);
+
 function feedbackSource(
-  { score, singleSource, swayingSource }: ReturnType<typeof benchmarkFeedback>,
+  name: string,
+  {
+    total,
+    score,
+    singleSource,
+    swayingSource,
+  }: ReturnType<typeof benchmarkFeedback>,
   sources: Feedback["sources"],
 ) {
   if (score == null) return undefined;
@@ -223,9 +241,23 @@ function feedbackSource(
   }
   if (singleSource)
     return `All ${singleSource.total} reports come from ${singleSource.label}.`;
-  if (!swayingSource) return undefined;
   const reports = (items: Feedback["sources"]) =>
     items.flatMap(({ counts }) => counts).reduce((a, b) => a + b, 0);
+  const onX = reports(sources.filter(({ label }) => label === "X"));
+  if (onX > 0 && total - onX < reportsNeeded)
+    return `${onX} of the ${total} reports are posts on X${xDates.get(name) ?? ""}. Without them, there wouldn’t be enough for a grade.`;
+  const forum = decidingForums.get(name);
+  const [positive, mixed, negative] = [0, 1, 2].map((kind) =>
+    sources
+      .filter(({ label }) => label !== forum)
+      .reduce((sum, { counts }) => sum + (counts[kind] ?? 0), 0),
+  ) as [number, number, number];
+  const rest = positive + mixed + negative;
+  if (forum && rest < total) {
+    const without = (100 * (positive + mixed / 2)) / rest;
+    return `Without the ${total - rest} reports from ${forum}, ${name} would score ${without.toFixed(1)} (${letterGrade(without)}) from ${rest} reports.`;
+  }
+  if (!swayingSource) return undefined;
   const swaying = sources.filter(({ label }) => label === swayingSource);
   return reports(swaying) * 2 > reports(sources)
     ? `Most of these reports come from ${swayingSource}.`
@@ -329,7 +361,7 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
         ...speed(index),
         feedback: feedback.score,
         feedbackGap: feedback.gap,
-        feedbackSource: feedbackSource(feedback, sources),
+        feedbackSource: feedbackSource(row.app, feedback, sources),
         feedbackCount: feedback.count,
         reports: feedback.total,
         whyMissing: {
@@ -347,7 +379,7 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
     ...speed(original),
     feedback: feedback.score,
     feedbackGap: feedback.gap,
-    feedbackSource: feedbackSource(feedback, originalSources),
+    feedbackSource: feedbackSource(guide.name, feedback, originalSources),
     feedbackCount: feedback.count,
     development: development(guide.name)?.score ?? null,
     compares: comparesFiles(guide.slug),
