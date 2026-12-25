@@ -480,6 +480,16 @@ const ptBR = {
           "Abra um diff com vários arquivos e pressione Option-F7. As linhas movidas se recolhem em uma linha nos dois arquivos. Clique no nome de um arquivo para ir à outra ponta. Linhas que também foram editadas continuam visíveis.",
         alt: "Uma comparação no VS Code em que uma classe foi para um arquivo próprio. O bloco desliza do arquivo antigo para o novo e se recolhe em uma linha que diz de onde veio. Depois as linhas voltam.",
       },
+      "vscode-pr-map": {
+        intro:
+          "Abra um pull request e veja cada arquivo alterado como um bloco, agrupado por pasta. Quanto maior a mudança, maior o bloco.",
+        requires:
+          "Somente para Mac. Requer Xcode Command Line Tools, Node.js 22.18 ou mais recente, e Git. A instalação dos dois mods de revisão levou 5 minutos. A compilação ocupou 5,8 GiB além do código-fonte e dos downloads. Pull requests privados não abrem pelo endereço. Nesse caso, compare os branches no seu Mac.",
+        task: "Se localizar em um pull request grande",
+        workflow:
+          "Escolha Pull Request Map: Open Comparison na paleta de comandos e cole o endereço de um pull request público. Pressione Control-Command-M para ver o mapa. Clique em um bloco para abrir o diff e pressione Option-Command-R para marcar o arquivo como revisado.",
+        alt: "Um mapa dos 192 arquivos alterados em um pull request do VS Code, agrupados por pasta. O nome throwIfCanceled está escolhido e os arquivos que o usam continuam claros. Um deles abre como diff e depois o mapa volta.",
+      },
       "vscode-canvas": {
         requires:
           "Somente para Mac. Requer Xcode Command Line Tools, Node.js 22.18 ou mais recente, Git e 12 GB livres. A primeira instalação leva cerca de 5 minutos.",
@@ -704,6 +714,7 @@ const ptBR = {
       "wordcraft-check-acronyms": "Verificar siglas",
       "vscode-live-component": "Componente ao vivo",
       "vscode-agent-workbench": "Espaço dos agentes",
+      "vscode-pr-map": "Mapa de pull request",
       "designcraft-size-cover": "Dimensionar capa",
       "designcraft-weigh-copies": "Pesar exemplares",
       "cadcraft-total-paths": "Somar caminhos",
@@ -824,6 +835,8 @@ const ptBR = {
         "Arraste um número no código React e veja o componente mudar logo abaixo.",
       "vscode-agent-workbench":
         "Deixe o chat ao lado do código e alterne para a janela separada Agents em um layout escuro e compacto.",
+      "vscode-pr-map":
+        "Veja cada arquivo de um pull request como um bloco e amplie o diff.",
       "designcraft-size-cover":
         "Calcule a lombada, as dobras e o tamanho total da capa de um livro com encadernação colada.",
       "designcraft-weigh-copies":

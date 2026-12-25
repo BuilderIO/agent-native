@@ -431,6 +431,16 @@ const zhCN = {
           "打开包含多个文件的差异，然后按 Option-F7。移动的行会在两个文件中各折叠成一行。点击文件名可跳到另一端。同时被修改的行保持可见。",
         alt: "VS Code 中的一个比较，其中一个类被移到单独的文件。代码块从旧文件滑到新文件，并折叠成一行，标明它来自哪里。随后这些行恢复显示。",
       },
+      "vscode-pr-map": {
+        intro:
+          "打开一个拉取请求，每个更改的文件都会显示为方块，并按文件夹分组。更改越多，方块越大。",
+        requires:
+          "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git。两个审查模组一起安装耗时 5 分钟。除源码和下载文件外，构建还占用了 5.8 GiB。私有拉取请求无法通过地址打开。请改为在你的 Mac 上比较分支。",
+        task: "快速了解大型拉取请求",
+        workflow:
+          "在命令面板中选择 Pull Request Map: Open Comparison，然后粘贴公开拉取请求的地址。按 Control-Command-M 查看地图。点击方块打开差异，然后按 Option-Command-R 将文件标记为已审查。",
+        alt: "地图上按文件夹排列着 VS Code 某个拉取请求中更改的 192 个文件。选中名称 throwIfCanceled 后，使用它的文件保持明亮。其中一个文件以差异视图打开，随后返回地图。",
+      },
       "vscode-canvas": {
         requires:
           "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git 和 12 GB 可用空间。首次安装大约需要 5 分钟。",
@@ -646,6 +656,7 @@ const zhCN = {
       "wordcraft-check-acronyms": "检查缩写",
       "vscode-live-component": "实时组件",
       "vscode-agent-workbench": "智能体工作台",
+      "vscode-pr-map": "拉取请求地图",
       "designcraft-size-cover": "计算封面尺寸",
       "designcraft-weigh-copies": "估算印刷重量",
       "cadcraft-total-paths": "汇总路径长度",
@@ -753,6 +764,7 @@ const zhCN = {
         "拖动 React 代码中的数字，直接在下方查看组件的变化。",
       "vscode-agent-workbench":
         "在代码旁聊天，并在紧凑的深色布局中切换到独立的 Agents 窗口。",
+      "vscode-pr-map": "将拉取请求中的每个文件显示为方块，并放大查看差异。",
       "designcraft-size-cover":
         "计算胶装书的书脊宽度、折线位置和完整封面尺寸。",
       "designcraft-weigh-copies": "估算单本或整批印刷品的纸张重量。",

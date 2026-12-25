@@ -1216,6 +1216,22 @@
       }
     },
     {
+      "id": "vscode-pr-map",
+      "app": "vscode",
+      "title": "Pull Request Map",
+      "summary": "See every file in a pull request as a tile and zoom into its diff.",
+      "url": "https://www.agent-native.com/apps/mods/vscode-pr-map/",
+      "status": "source",
+      "source": {
+        "id": "vscode-pr-map",
+        "version": 1,
+        "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+        "manifest": "6176f4e84ab0861ab3fb5edfdc7ef737b6b7772fdebde40520d531253c0d69e1",
+        "patch": "84c51f8770a67dfa2f1fbc044e850e8adbab631874c9cfe4e26c533821112b93",
+        "identity": "84c51f8770a67dfa2f1fbc044e850e8adbab631874c9cfe4e26c533821112b93"
+      }
+    },
+    {
       "id": "figcraft-explode-layers",
       "app": "figcraft",
       "title": "Explode layers",

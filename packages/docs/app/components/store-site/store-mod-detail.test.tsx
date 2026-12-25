@@ -185,6 +185,7 @@ it("says what a mod needs with its command and nothing when it has no such line"
   for (const [id, needs] of [
     ["vscode-canvas", line],
     ["vscode-code-move", line],
+    ["vscode-pr-map", "The build used 5.8 GiB"],
     [
       "vscode-live-component",
       line + " Works with React projects that use Vite.",

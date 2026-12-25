@@ -481,6 +481,16 @@ const enUS = {
           "Open a diff with several files and press Option-F7. The moved lines fold into a row in both files. Click a file name to go to the other end. Lines that were also edited stay visible.",
         alt: "A VS Code comparison where a class moved to its own file. The block slides from the old file to the new one and folds into a row that says where it came from. Then the lines come back.",
       },
+      "vscode-pr-map": {
+        intro:
+          "Open a pull request and see every changed file as a tile, grouped by folder. Bigger changes get bigger tiles.",
+        requires:
+          "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, and Git. Installing both review mods took 5 minutes. The build used 5.8 GiB in addition to the source and downloads. Private pull requests don’t open from their address. Compare the branches on your Mac instead.",
+        task: "Find your way through a large pull request",
+        workflow:
+          "Choose Pull Request Map: Open Comparison in the Command Palette and paste the address of a public pull request. Press Control-Command-M to see the map. Click a tile to open its diff, then press Option-Command-R to mark the file reviewed.",
+        alt: "A map of the 192 changed files in a VS Code pull request, grouped by folder. The name throwIfCanceled is chosen and the files that use it stay bright. One of them opens as a diff, then the map returns.",
+      },
       "vscode-canvas": {
         requires:
           "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, Git and 12 GB free. The first install takes about 5 minutes.",
@@ -705,6 +715,7 @@ const enUS = {
       "wordcraft-check-acronyms": "Check acronyms",
       "vscode-live-component": "Live Component",
       "vscode-agent-workbench": "Agent Workbench",
+      "vscode-pr-map": "Pull Request Map",
       "designcraft-size-cover": "Size cover",
       "designcraft-weigh-copies": "Weigh copies",
       "cadcraft-total-paths": "Total paths",
@@ -824,6 +835,8 @@ const enUS = {
         "Drag a number in React code and watch the component change just below it.",
       "vscode-agent-workbench":
         "Keep chat beside your code and switch to a separate Agents window in a compact dark layout.",
+      "vscode-pr-map":
+        "See every file in a pull request as a tile and zoom into its diff.",
       "designcraft-size-cover":
         "Calculate the spine, folds and full cover size for a perfect-bound book.",
       "designcraft-weigh-copies":
