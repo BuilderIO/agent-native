@@ -267,7 +267,7 @@ export const amplitudeAlternatives: AlternativesGuide = {
     {
       id: "umami",
       name: "Umami",
-      icon: "umami.png",
+      icon: "umami.png?v=690c9f7baf",
       href: "https://umami.is/",
       action: "Visit Umami",
     },

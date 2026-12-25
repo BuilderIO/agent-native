@@ -28,14 +28,14 @@ export const materialcraft: AppGuide = {
     ],
   },
   window: {
-    src: "/store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp",
+    src: "/store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp?v=273cd3dbfc",
     width: 1628,
     height: 1350,
     alt: "Connected blocks and a glazed green tile on a rounded cube in MaterialCraft on Mac",
   },
   slides: [
     {
-      src: "/store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp",
+      src: "/store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp?v=273cd3dbfc",
       alt: "A green glazed tile and the blocks that build it in MaterialCraft on Mac",
       caption: "This is MaterialCraft 0.5.0 on Mac.",
     },

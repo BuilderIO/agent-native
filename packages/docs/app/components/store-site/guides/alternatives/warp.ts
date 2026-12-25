@@ -256,7 +256,7 @@ export const warpAlternatives: AlternativesGuide = {
     {
       id: "iterm2",
       name: "iTerm2",
-      icon: "iterm2.png",
+      icon: "iterm2.png?v=5d0ce1c0ec",
       href: "https://iterm2.com/",
       action: "Visit iTerm2",
     },
