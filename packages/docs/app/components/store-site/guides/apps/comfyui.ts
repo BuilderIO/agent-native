@@ -37,7 +37,38 @@ export const comfyui: AppGuide = {
     "Midjourney lets you start with a few words and steer the style by ranking pictures. In ComfyUI you choose the model to suit the job, whether you’re drawing a comic, enlarging a photo or making a video.",
   compatibility: {
     heading: "Can you use your Midjourney pictures in ComfyUI?",
-    body: "Yes, as finished pictures. **You can start a new edit with a Midjourney download.** You’ll have to build the steps yourself, though. A Midjourney picture doesn’t carry a ComfyUI recipe.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "You can edit finished Midjourney downloads in ComfyUI, but you’ll need to build the steps yourself and supply any AI models they use.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Midjourney image",
+          cells: [
+            { status: "partial", text: "Finished picture only" },
+            "You can start a new edit from a Midjourney download, but it carries no ComfyUI workflow to reopen.",
+          ],
+        },
+        {
+          app: "ComfyUI PNG with workflow",
+          cells: [
+            { status: "unknown", text: "Documented, not tested" },
+            "ComfyUI’s guide says dragging a workflow PNG onto the canvas restores its steps if you still have the source photos, models and add-ons.",
+          ],
+        },
+        {
+          app: "Text-to-image models",
+          cells: [
+            { status: "missing", text: "Not bundled" },
+            "The Agent-Native starter example uses no model; generating pictures from words requires supplying model files separately.",
+          ],
+        },
+      ],
+      caption:
+        "Based on ComfyUI 0.49.0 documentation; we didn’t buy a Midjourney plan or test the Agent-Native modified copy.",
+    },
+    body: "**Keep your source photos and model files as well as the PNGs** if you might reopen a job later.",
     evidence: {
       label: "How ComfyUI saves a workflow",
       href: "https://docs.comfy.org/basic-concepts/workflow",

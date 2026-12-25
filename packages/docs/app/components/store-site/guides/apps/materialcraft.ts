@@ -8,15 +8,15 @@ export const materialcraft: AppGuide = {
   title:
     "MaterialCraft review: A free app for making 3D materials, compared with Substance 3D Designer",
   description:
-    "MaterialCraft suits people who make their own materials and only need the finished images. Keep Substance 3D Designer if others adjust your materials.",
+    "MaterialCraft builds repeating 3D materials from blocks you can adjust with sliders, and renders the finished images. See what it cannot hand to another app.",
   edition:
     "Tested December 2026 · MaterialCraft 0.5.0 on the web, on Mac and with its command-line tool",
   choice: "A free, open-source Substance 3D Designer alternative",
   reason:
-    "**Build a surface once and change it with sliders.** Get installs the web edition of MaterialCraft. Keep Designer if your team needs adjustable SBSAR materials.",
+    "**Build a surface once and change it with sliders.** Get installs the web edition of MaterialCraft, and anyone can open your project in a browser with no account.",
   verdict: {
     intro:
-      "**Try MaterialCraft for a wall, a floor or a repeating fabric.** You can change the pattern and see it wrap around a model. Check the detail at the size you plan to use before you build a whole scene around it.",
+      "MaterialCraft builds a surface from blocks you connect and adjust with sliders, then renders the finished images. The tradeoff is at the edges: detailed patterns can stop with an error, and there is no SBSAR output for other apps to adjust.",
     good: [
       "**You’ll know where everything is.** The blocks sit in the middle, the 3D and flat previews below them and the settings on the right, just as they do in Designer.",
       "**A slider can change a whole wall.** Make the stones smaller and the pattern updates on the model.",
@@ -55,7 +55,32 @@ export const materialcraft: AppGuide = {
     "**MaterialCraft has the basic tools and a big library of ready-made parts.** Designer still wins on what happens afterward. Its SBSAR files carry your sliders into other apps. It also gives you more freedom with fonts.",
   compatibility: {
     heading: "Can it open my Designer projects?",
-    body: "**We tried 12 Designer projects in MaterialCraft’s web edition. All 12 opened in MaterialCraft, 7 of the 12 saved copies opened in Designer with our change in place and no repair, and 4 of those 7 looked right to both of our AI readers.** The five that came back without our change are metals built from the same blocks. Keep the original SBS project and its resources folder together. MaterialCraft’s makers don’t promise you can take every change back to Designer. If you only have a published SBSAR, ask for the SBS project so you can edit the blocks.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Keep the original .sbs project and its resources folder together, and check a copy back in Designer.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Designer projects (.sbs)",
+          cells: [
+            {
+              status: "partial",
+              text: "7 of 12 kept our change, 4 looked right",
+            },
+            "We tried 12 Designer projects in the web edition. All 12 opened, 7 of the 12 saved copies reopened in Designer with our change and no repair, and 4 of those 7 looked right to both of our AI readers. The five that came back without our change are metals built from the same blocks.",
+          ],
+        },
+        {
+          app: "Published SBSAR",
+          cells: [
+            { status: "missing", text: "Can’t open it" },
+            "MaterialCraft can’t open an SBSAR, or make one for Painter or a game engine’s Substance plug-in. If you only have a published SBSAR, ask for the SBS project so you can edit the blocks.",
+          ],
+        },
+      ],
+    },
+    body: "**MaterialCraft’s makers don’t promise you can take every change back to Designer.** Check the pattern at the size you need: with the Mac command-line tool, Dirt 4 gave an error at 1024 pixels.",
     evidence: {
       label: "MaterialCraft’s file formats",
       href: "https://github.com/storytold/materialcraft/blob/v0.5.0/README.md",

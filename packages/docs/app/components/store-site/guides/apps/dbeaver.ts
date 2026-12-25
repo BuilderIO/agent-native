@@ -8,7 +8,7 @@ export const dbeaver: AppGuide = {
   path: "/apps/reviews/dbeaver/",
   title: "DBeaver review: Can it replace DataGrip or TablePlus?",
   description:
-    "DBeaver Community suits people who work with several kinds of SQL database. Keep DataGrip for renaming columns across queries or TablePlus for charts and a tidier window.",
+    "DBeaver Community is a free SQL editor that keeps several databases in one window. It draws links between tables and previews edits as SQL before they run. Renaming a column across queries needs care, and charts of query results are a paid extra.",
   intro:
     "DBeaver Community has room for two tables and the query that joins them. That’s one tab more than free TablePlus allows. If you’re switching from DataGrip, what happens when you need to rename a column across several queries?",
   edition:
@@ -18,7 +18,7 @@ export const dbeaver: AppGuide = {
     "DBeaver draws the links between tables and lets you check an edit before you save it. The window is busier than TablePlus, and DataGrip offers more help with changes across queries.",
   verdict: {
     intro:
-      "**DBeaver Community is a good fit if you switch between databases at work.** You can explore a PostgreSQL database, edit a row and read a query plan in one free app. The harder choice comes if you regularly change a database’s structure or turn query results into charts.",
+      "**Explore a PostgreSQL database, edit a row and read a query plan without leaving the app.** DBeaver Community does all three for free. The harder choice comes if you often change a database’s structure or turn query results into charts.",
     good: [
       "**You can keep related tables open.** Check both sides of a join while you work on the query in a third tab. Free TablePlus stops at two tabs.",
       "**You can find your way around a new database.** DBeaver draws a line between related tables. On PostgreSQL you can also see the steps the database plans to take when it runs your query.",
@@ -58,7 +58,36 @@ export const dbeaver: AppGuide = {
   performance: datagripPerformance.summary,
   compatibility: {
     heading: "Can you bring your DataGrip or TablePlus setup to DBeaver?",
-    body: "Your data stays in the database, so you can try DBeaver alongside your current app. **DBeaver’s import guide lists DataGrip projects.** Choose File, then Import, and select the project folder. You’ll need to supply passwords and SSH keys separately. TablePlus isn’t on the list, so plan to set up those connections again.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Your data stays in the database, so DBeaver can run alongside your current app until the connections are set up.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "DataGrip project",
+          cells: [
+            { status: "partial", text: "Listed in DBeaver’s import guide" },
+            "The guide covers connections. You’ll need to supply passwords and SSH keys separately. We haven’t tried the import.",
+          ],
+        },
+        {
+          app: "TablePlus connections",
+          cells: [
+            { status: "unknown", text: "Not on the import list" },
+            "Plan to set up those connections again in DBeaver.",
+          ],
+        },
+        {
+          app: "Saved SQL after a column rename",
+          cells: [
+            { status: "unknown", text: "No affected-queries list found" },
+            "Search your saved SQL for the old name yourself.",
+          ],
+        },
+      ],
+    },
+    body: "**To bring in a DataGrip project**, choose File, then Import, and select the project folder.",
     evidence: {
       label: "How DBeaver imports connections",
       href: "https://github.com/dbeaver/dbeaver/wiki/How-to-import-Connections-from-External-Tools",
@@ -67,7 +96,7 @@ export const dbeaver: AppGuide = {
   takeaway:
     "**Switch to DBeaver Community** if you need more than two tabs for everyday queries and edits, or want a free way to explore databases at work.\n\n**Keep DataGrip** if you often rename columns across queries or compare whole tables. It’s free for non-commercial use.\n\n**Keep TablePlus** if you like its simpler layout or often turn query results into charts.",
   feedback:
-    "This review covers DBeaver Community for Mac. We checked how it displayed 50,000 rows in PostgreSQL and ran a separate check with SQLite. The feature comparison uses DataGrip as the reference. Most of DBeaver’s user feedback comes from Hacker News.",
+    "This review covers DBeaver Community for Mac. We checked how version 26.3.1 displayed 50,000 rows after we raised the limit from 200. We measured one pause with PostgreSQL and two with SQLite. The feature comparison uses DataGrip as the reference. Most of DBeaver’s user feedback comes from Hacker News.",
   method: [
     [
       "DBeaver’s Features and Overall grades both went from a C to a B because we now give half a point for features its maker sells in paid editions. The free version didn’t change.",
@@ -77,7 +106,7 @@ export const dbeaver: AppGuide = {
   studies: {
     "everyday-query": {
       heading: "Can DBeaver handle everyday queries?",
-      body: "Yes. **You can keep your query and the rows it returns in view together.** In the Mac app, you can read the top routes by revenue without leaving the SQL editor. DBeaver’s guide also explains how to get suggestions for table and column names as you type. After we raised the row limit from 200 to 50,000, DBeaver Community 26.3.1 stopped responding for several seconds while displaying 50,000 rows. We saw this with PostgreSQL and SQLite.",
+      body: "Yes. **You can keep your query and the rows it returns in view together.** In the Mac app, you can read the top routes by revenue without leaving the SQL editor. DBeaver’s guide explains how to get suggestions for table and column names as you type. **Showing 50,000 rows can pause the app.** After we raised the row limit from its usual 200, DBeaver paused for about 20 seconds with PostgreSQL and about eight with SQLite, then recovered on its own. Raise the limit only as far as you need.",
       images: [
         {
           label: "DBeaver",

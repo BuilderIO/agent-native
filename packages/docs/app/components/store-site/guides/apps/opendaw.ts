@@ -16,7 +16,7 @@ export const opendaw: AppGuide = {
   slides: [],
   verdict: {
     intro:
-      "You can build a beat in openDAW without installing a synth. **Use the website if you want to play the bass line on a MIDI keyboard.** The Agent-Native version blocks hardware input and keeps its own copy of your projects.",
+      "openDAW is a free browser-based music studio with built-in instruments and clip launching across Mac, Windows and Linux. Unlike Ableton Live, it can’t load VST plug-ins, and **the Agent-Native edition blocks microphone and MIDI keyboard input** while keeping its own copy of your projects.",
     good: [
       "**The instruments are free.** Start with a drum pattern and add a bass line using the sounds that come with openDAW.",
       "**The same studio runs on Linux.** If your class uses a mix of Linux, Mac and Windows computers, everyone can work in the browser. On the openDAW website, you can export a bundle to take a project with you.",
@@ -28,8 +28,8 @@ export const opendaw: AppGuide = {
       "**The website and the Agent-Native version keep separate copies.** The Agent-Native version saves projects in its own profile. Its Mac app can’t save a project bundle (.odb) until we fix saving.",
     ],
   },
-  headline: "Can openDAW replace Ableton Live?",
-  body: "**Try two bass lines against the same drum pattern.** Put each bass line in a separate clip. Both openDAW and Live let you launch a group of clips together, so you can plan which parts come in at the chorus.",
+  headline: "How does openDAW work next to Ableton Live?",
+  body: "Like Ableton Live’s Session View, **openDAW lets you arrange parts as clips and launch groups of clips together**, so you can test competing bass lines against a drum pattern and plan which parts come in at the chorus.",
   result:
     "To send a singer a backing track, export the mix as audio. Keep the openDAW project too, in case the singer wants you to change the key or tempo.",
   snag: "A VST instrument won’t appear in openDAW’s instrument list. Its manual describes a different plug-in format called WebCLAP, made for browsers.",
@@ -38,7 +38,36 @@ export const opendaw: AppGuide = {
     "**Recording a singer is where the difference shows.** Ableton’s guide describes how to piece together one vocal from the best lines of several takes. The openDAW manual says the website puts each take on a separate track. The Agent-Native version blocks microphone input altogether.",
   compatibility: {
     heading: "Can I open my Ableton Live songs in openDAW?",
-    body: "**No, openDAW can’t open Ableton Live Sets.** Keep the Live Set and export the parts you need. For a bass line you want to rewrite, export its clip as MIDI. To keep the sound of the synth, export the track as audio. Give every audio track the same starting point so you can line them up in openDAW. The original devices and scene grid stay in Live.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Keep your Ableton Live Set and move parts over as MIDI and aligned audio tracks.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Ableton Live Sets (.als)",
+          cells: [
+            { status: "missing", text: "Not supported" },
+            "openDAW can’t open Live Sets; original devices and the scene grid stay in Live.",
+          ],
+        },
+        {
+          app: "VST plug-ins",
+          cells: [
+            { status: "missing", text: "Not supported" },
+            "openDAW’s manual describes WebCLAP plug-ins instead, which are made for browsers.",
+          ],
+        },
+        {
+          app: "Project bundle (.odb)",
+          cells: [
+            { status: "partial", text: "Website only" },
+            "Export a bundle on the openDAW website to move between computers; the Agent-Native Mac app can’t save one until we fix saving.",
+          ],
+        },
+      ],
+    },
+    body: "For a bass line you want to rewrite, export its clip from Live as MIDI. To keep a synth’s sound, export the track as audio and give every audio track the same starting point so they line up in openDAW.",
     evidence: {
       label: "Exporting audio and MIDI from Ableton Live",
       href: "https://www.ableton.com/en/manual/managing-files-and-sets/",
@@ -60,12 +89,12 @@ export const opendaw: AppGuide = {
   stories: [
     {
       kind: "story",
-      id: "beats",
-      heading: "How can I give a drum pattern more bounce?",
+      id: "vst-instruments",
+      heading: "Can I keep the sound of a VST synth?",
       blocks: [
         {
           text: [
-            "Try softening every other hi-hat hit. With the Select alternates mod installed, right-click a hi-hat in the Piano Roll and choose Select alternates, then Every 2nd. Drag one selected point down in the Velocity lane to soften those hits together.",
+            "Save two copies of the part in Live. Export audio to keep the sound and MIDI to keep the notes editable. You can give the notes a new instrument in openDAW, but to change the original synth settings you’ll need the Live Set.",
           ],
         },
       ],
@@ -84,12 +113,12 @@ export const opendaw: AppGuide = {
     },
     {
       kind: "story",
-      id: "vst-instruments",
-      heading: "Can I keep the sound of a VST synth?",
+      id: "beats",
+      heading: "How can I give a drum pattern more bounce?",
       blocks: [
         {
           text: [
-            "Save two copies of the part in Live. Export audio to keep the sound and MIDI to keep the notes editable. You can give the notes a new instrument in openDAW, but to change the original synth settings you’ll need the Live Set.",
+            "Try softening every other hi-hat hit. With the Select alternates mod installed, you can select every second hi-hat in the Piano Roll at once and lower their velocities together instead of adjusting each note by hand.",
           ],
         },
       ],

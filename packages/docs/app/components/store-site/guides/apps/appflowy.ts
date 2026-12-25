@@ -44,8 +44,8 @@ export const appflowy: AppGuide = {
       "**You can get your work back out.** Save a page as a PDF, a web page or Markdown, and a table as a CSV file. The Export Markdown mod in Apps & Mods saves a folder of pages at once. Keep separate copies of attachments, chats and databases.",
     ],
     bad: [
-      "**Check dates and pictures before you switch.** On a Mac set to US Pacific time, every date in our sample tables appeared a day early. Pictures stored beside our Markdown pages didn’t appear. Try a small project first and compare it with the original.",
-      "**Check each page if you move back to Notion.** AppFlowy exports Markdown with almost no blank lines. When we imported its ZIP into Notion, headings below the title, quotes and tables showed up as raw text, with marks such as ##, > and |. Our edits came back to Notion on all 12 pages.",
+      "**Check dates and pictures before you switch.** On a Mac set to US Pacific time, every date in our sample tables appeared a day early. Pictures stored beside our Markdown pages didn’t load. Try a small project first and compare it with the original.",
+      "**Check each page if you move back to Notion.** AppFlowy exports Markdown with almost no blank lines. Importing its ZIP into Notion left headings below the title, quotes and tables as raw text, with marks such as ##, > and |, even though our edits came back on all 12 pages.",
       "**A team pays more than on Notion Plus.** AppFlowy lists Pro at $12 per person a month with annual billing. Notion Plus costs $10 on the same terms. AppFlowy’s cloud requires Pro to add members or use a timeline.",
       "**You need a second copy of important work.** In June 2026, one Linux user said AppFlowy “completely broke” after an update, and reinstalling didn’t help. Export any page you couldn’t replace.",
     ],
@@ -60,7 +60,45 @@ export const appflowy: AppGuide = {
     "AppFlowy gives you Notion’s mix of pages and tables on your own computer. Sharing takes more setup. AppFlowy publishes its app as open source and licenses its sync server separately.",
   compatibility: {
     heading: "Can you bring your Notion pages into AppFlowy?",
-    body: "**For a local copy, choose Markdown and CSV when you export from Notion.** Unzip the download and import the pages and tables separately. In our sample files, dates shifted and pictures went missing. For a whole workspace, AppFlowy’s guide describes a separate import through its cloud.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Try one small Notion project first and compare its dates, pictures and round-trip Markdown formatting.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Markdown pages (local)",
+          cells: [
+            { status: "partial", text: "Opens; images missing" },
+            "In our sample files, local pictures stayed on “Loading image…” until given the full file path.",
+          ],
+        },
+        {
+          app: "CSV tables (local)",
+          cells: [
+            { status: "partial", text: "Imports; dates shifted" },
+            "In our test on US Pacific time, dates moved a day early (March 4 became March 3). Formulas arrive as results, so you’ll need to rebuild them.",
+          ],
+        },
+        {
+          app: "Markdown ZIP back to Notion",
+          cells: [
+            { status: "missing", text: "0 of 12 looked right" },
+            "Our edits returned on all 12 pages, but subheadings, quotes and tables appeared as raw ##, > and | text.",
+          ],
+        },
+        {
+          app: "Whole Notion workspace",
+          cells: [
+            { status: "unknown", text: "Cloud import documented" },
+            "AppFlowy’s guide describes a separate cloud import; we didn’t test it.",
+          ],
+        },
+      ],
+      caption:
+        "Local tests used AppFlowy 0.15.3 on a Mac without an account; the 12-page Notion round trip had no pictures.",
+    },
+    body: "**For a local copy, export Markdown and CSV from Notion**, unzip the download and import the pages and tables separately. In our test, the dates were still a day early when we exported the table again, so check deadlines before moving a live schedule.",
     evidence: {
       label: "How to move from Notion to AppFlowy’s cloud",
       href: "https://docs.appflowy.io/docs/guides/import-from-notion",
@@ -73,30 +111,9 @@ export const appflowy: AppGuide = {
   stories: [
     {
       kind: "images",
-      id: "tables-boards-and-calendars-in-appflowy",
-      heading: "Can one AppFlowy table be a board and a calendar too?",
-      body: "**You can group the prints by status without making a second list.** We added a board to the table of prints and used a calendar to see when loans were due. AppFlowy lists the timeline on its Pro plan.",
-      images: [
-        {
-          label: "AppFlowy board",
-          src: "/store-preview/guides/notion/board-appflowy.webp",
-          alt: "AppFlowy with the same prints as cards, grouped by framed, at conservation and to frame",
-        },
-        {
-          label: "AppFlowy calendar",
-          src: "/store-preview/guides/notion/calendar-appflowy.webp",
-          alt: "AppFlowy with exhibition tasks on a calendar for March 2027",
-        },
-      ],
-      credit: [
-        "A sample exhibition plan with made-up rooms, dates and amounts",
-      ],
-    },
-    {
-      kind: "images",
       id: "moving-dates-and-pictures-to-appflowy",
       heading: "Will my dates and pictures survive the move to AppFlowy?",
-      body: "AppFlowy recognized the dates in our sample CSV files, but **a loan due on March 4 appeared on March 3**. Our Mac was set to US Pacific time. The earlier date was still there when we exported the table as CSV. Pictures stored beside our Markdown pages stayed on “Loading image…”. They appeared when we gave AppFlowy the full path to each file. Compare a few deadlines and open a page with pictures before moving the rest.",
+      body: "AppFlowy recognized dates from our sample CSV files, but in US Pacific time **a loan due on March 4 imported as March 3** and stayed a day early when exported back to CSV. Pictures stored beside Markdown pages got stuck on “Loading image…” until given the full path to each file. Compare a few deadlines and open a page with pictures before moving the rest.",
       images: [
         {
           label: "AppFlowy, dates a day early",
@@ -117,7 +134,7 @@ export const appflowy: AppGuide = {
       kind: "images",
       id: "getting-work-out-of-appflowy",
       heading: "Can you get your work out of AppFlowy again?",
-      body: "**Choose PDF, a web page or Markdown from the page’s Export menu.** Our Markdown file came with its pictures in a folder beside it. A table saves as PDF or CSV. To export a whole workspace, the Export Markdown mod creates a file for each document and folders for nested pages. It skips attachments, chats and databases.",
+      body: "**Individual pages export as PDF, HTML or Markdown.** Our Markdown file came with its pictures in a folder beside it. Tables save as PDF or CSV. To export a whole workspace, the Export Markdown mod creates a file for each document and folders for nested pages. It skips attachments, chats and databases.",
       images: [
         {
           label: "AppFlowy export menu",
@@ -130,6 +147,27 @@ export const appflowy: AppGuide = {
           text: "What each AppFlowy plan can export",
           href: "https://appflowy.com/pricing",
         },
+      ],
+    },
+    {
+      kind: "images",
+      id: "tables-boards-and-calendars-in-appflowy",
+      heading: "Can one AppFlowy table be a board and a calendar too?",
+      body: "**You can group the prints by status without making a second list.** We added a board to the table of prints and used a calendar to see when loans were due. AppFlowy lists the timeline on its Pro plan.",
+      images: [
+        {
+          label: "AppFlowy board",
+          src: "/store-preview/guides/notion/board-appflowy.webp",
+          alt: "AppFlowy with the same prints as cards, grouped by framed, at conservation and to frame",
+        },
+        {
+          label: "AppFlowy calendar",
+          src: "/store-preview/guides/notion/calendar-appflowy.webp",
+          alt: "AppFlowy with exhibition tasks on a calendar for March 2027",
+        },
+      ],
+      credit: [
+        "A sample exhibition plan with made-up rooms, dates and amounts",
       ],
     },
   ],

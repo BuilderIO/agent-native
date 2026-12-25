@@ -16,7 +16,7 @@ export const gmailAlternatives: AlternativesGuide = {
   ],
   lead: "Gmail sorts promotions and social updates into tabs. **Would a free app on your computer suit you better, or a quieter inbox in the browser?**",
   overview:
-    "**Try Thunderbird first if you want a desktop app for your Gmail account.** It is free, works offline and brings several accounts together. Agent-Native Mail is the lighter web option, and it is still in alpha. Keep Gmail if you rely on its phone apps.",
+    "Thunderbird is a free desktop app that connects to your Gmail account, works offline and brings several accounts together. Agent-Native Mail is the lighter web option, and it is still in alpha. If you rely on Gmail’s phone apps, there’s less reason to leave.",
   original: {
     intro:
       "Gmail is Google’s free mail, with spam filtering, labels and automatic sorting built in.",

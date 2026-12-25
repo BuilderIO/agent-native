@@ -265,7 +265,36 @@ export const opencode: AppGuide = {
     "**In our scripted terminal test, OpenCode took much longer than Claude Code and Codex CLI to read and change files. Searching was close across all three.** Reading and editing 40 files took OpenCode 13.1 seconds and the other two 4.2 each, counting only the apps’ own time. Reading 200 files took 30.1 seconds against 11.1 for each of the others. Finding 100 phrases took OpenCode 4.9 seconds, Claude Code 4.8 and Codex CLI 4.5. No AI model ran, and a model’s thinking time would come on top.",
   compatibility: {
     heading: "Does your Claude Code setup work in OpenCode?",
-    body: "Your project files stay where they are. OpenCode’s guide says it reads CLAUDE.md unless the same folder has an AGENTS.md file, and it can find skills in your .claude folder. **Connecting through Claude Agent is different.** That mode skips your Claude Code settings, instructions and skills. Check your permissions in OpenCode before you let it change anything.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Your project files stay where they are, but not all of your Claude Code setup carries over.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Project files, CLAUDE.md & .claude skills",
+          cells: [
+            { status: "unknown", text: "Documented, untested" },
+            "OpenCode’s guide says it reads CLAUDE.md (unless AGENTS.md is in the same folder) and can find skills in your .claude folder.",
+          ],
+        },
+        {
+          app: "Claude plan via Claude Agent mode",
+          cells: [
+            { status: "partial", text: "Skips Claude Code setup" },
+            "OpenCode’s guide says Claude Agent runs Claude Code after sign-in, but skips your Claude Code settings, CLAUDE.md, hooks, skills, memory and MCP servers.",
+          ],
+        },
+        {
+          app: "Overnight scheduled jobs",
+          cells: [
+            { status: "partial", text: "Needs a computer left on" },
+            "OpenCode’s guide explains how to run its server on a computer that stays on. Anthropic runs Claude Code’s cloud jobs for you.",
+          ],
+        },
+      ],
+    },
+    body: "Before you let OpenCode change a real project, set separate permission rules for file edits and commands. The last matching rule wins.",
     evidence: {
       label: "How OpenCode reads project instructions",
       href: "https://opencode.ai/docs/instructions/",

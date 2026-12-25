@@ -14,7 +14,7 @@ export const openclaw: AppGuide = {
     "**You control the schedule and permissions.** The Agent-Native version leaves out schedules and chat apps.",
   verdict: {
     intro:
-      "One traveler used OpenClaw to post daily plans in a WhatsApp group. Before you put it in charge of a job, **check what it can reach**. OpenClaw’s guide explains which settings allow file changes and commands.",
+      "OpenClaw’s documentation describes an assistant you run yourself with your own local or hosted models, keeping memory in files you can read and edit. Manus runs tasks in the cloud for you. With OpenClaw, **you look after the computer, the model bill and what the assistant can reach**.",
     good: [
       "**The full version can run recurring jobs.** OpenClaw’s guide explains how to put a task on a schedule. One person gets the price of silver every morning. The Agent-Native version leaves out schedules and chat apps.",
       "**You choose where the model runs.** OpenClaw’s guide describes using a local model or a hosted provider. The full version lists WhatsApp, iMessage and Discord among its chat connections.",
@@ -49,10 +49,39 @@ export const openclaw: AppGuide = {
   snag: "OpenClaw’s setup guide asks you to choose a model and connect the chat apps you want. You also need to decide which permissions to give it.",
   comparison: "Features: can OpenClaw replace Manus?",
   tradeoff:
-    "OpenClaw’s Features and Overall grades went from an A to a B because the edition Get installs has schedules and chat apps turned off. OpenClaw from its own site has both. Manus also shows how to edit slides and websites in the app. We couldn’t find a comparable editor in OpenClaw’s guide.",
+    "The edition Get installs turns off schedules and chat apps, while OpenClaw’s own download includes both. Manus’s documentation also shows how to edit slides and websites in the app, but we couldn’t find a comparable editor in OpenClaw’s guide.",
   compatibility: {
     heading: "Can you bring your work from Manus?",
-    body: "Download your reports, slides and notes from Manus and put them in OpenClaw’s working folder. Both apps use the same format for skills, but a skill that relies on a Manus tool needs editing. **Plan to reconnect your accounts and set up schedules again.** A finished report doesn’t carry over the task that made it.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Download your finished files from Manus, then plan to reconnect accounts and rebuild schedules in OpenClaw.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Finished reports, slides & notes",
+          cells: [
+            { status: "partial", text: "Manual download" },
+            "Download files from Manus into OpenClaw’s working folder; a finished report doesn’t carry over the task that made it.",
+          ],
+        },
+        {
+          app: "Skills (SKILL.md)",
+          cells: [
+            { status: "unknown", text: "Documented, not tested" },
+            "Both makers document the same format, so you can reuse simple instructions. A skill that relies on a Manus tool needs editing.",
+          ],
+        },
+        {
+          app: "Connected accounts & schedules",
+          cells: [
+            { status: "missing", text: "Must rebuild" },
+            "Reconnect accounts and set up schedules again; the Agent-Native version turns schedules and chat apps off.",
+          ],
+        },
+      ],
+    },
+    body: "Check permissions and read any third-party skill before turning it on, and test one recurring routine before moving the rest.",
     evidence: {
       label: "How OpenClaw skills work",
       href: "https://docs.openclaw.ai/tools/skills",

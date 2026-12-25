@@ -34,7 +34,7 @@ export const indesign: GuideData = {
         id: "paragraph-and-character-styles",
         name: "Paragraph and character styles",
         values: ["verified", "verified", "verified"],
-        note: "In DesignCraft, changing a style updated the text that used it. InDesign and DesignCraft also document styling text by pattern, such as every price. Scribus has paragraph styles for a whole paragraph and character styles for the selected text.",
+        note: "Changing a style in DesignCraft updates the text that uses it. InDesign and DesignCraft also document styling text by pattern, such as every price. Scribus has paragraph styles for a whole paragraph and character styles for the selected text.",
         sources: [
           "https://helpx.adobe.com/indesign/desktop/format-and-style-text/text-styles/create-grep-styles.html",
           "https://github.com/storytold/designcraft/blob/main/docs/target-app-parity.md",
@@ -191,7 +191,7 @@ export const indesign: GuideData = {
     ],
   },
   gridIntro:
-    "The daily tools match up well. **The gaps are in long books, big tables and working with other people.** We tried linked frames, styles, data merge and EPUB in the web edition Get installs. We tried opening .indd files and PDF/X only with DesignCraft’s command-line tool. **Apart from the 20 layouts we opened, the answers for Scribus come from its makers’ manual and feature list.**",
+    "The daily tools match up well. **The gaps are in long books, big tables and working with other people.** Linked frames, styles, data merge and EPUB were checked in the web edition Get installs; opening .indd files and PDF/X only in DesignCraft’s command-line tool. **Apart from the 20 layouts opened, the answers for Scribus come from its makers’ manual and feature list.**",
   feedback: [
     {
       name: "Adobe InDesign",

@@ -16,7 +16,7 @@ export const googleCalendarAlternatives: AlternativesGuide = {
   ],
   lead: "Google Calendar already lets people book time with you. **Thunderbird** is a free calendar app that can show your Google events on your computer. We make **Agent-Native Calendar**, which works with those same calendars. **What do you gain by opening a second app, and when is Google Calendar enough?**",
   overview:
-    "Try Thunderbird first if you want a free desktop calendar that can show your Google events, with no new account. Try Agent-Native Calendar if you’re curious about its mods and can use a Google account with nothing important in it. Stay with Google Calendar if clients book you, you charge for appointments or you plan mostly from your phone.",
+    "Thunderbird is a free desktop calendar that can show your Google events, with no new account. Agent-Native Calendar works with the same calendars and can be changed with mods. It’s an alpha, so try it with a Google account that has nothing important in it. There’s less reason to leave Google Calendar if clients book you, you charge for appointments or you plan mostly from your phone.",
   original: {
     intro:
       "People use Google Calendar to share schedules at home and at work, and there’s a free version.",

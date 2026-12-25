@@ -19,11 +19,11 @@ export const qcad: AppGuide = {
     good: [
       "**Stay on the keyboard.** We drew a slot by typing coordinates, lengths and angles. You can start a line with L and tell QCAD exactly where the next corner should go.",
       "**Edit a detail once.** We added a circle to the block for one bolt hole. All eight positions changed, and the circles were still there when we reopened the drawing.",
-      "**Make a plan to scale.** We switched from fitting the page to a fixed scale in Print Preview. A script measured a known span in the PDF to within a fraction of a millimeter of its intended length.",
+      "**Make a plan to scale.** We switched from fitting the page to a fixed scale in Print Preview. In our PDF, a 13.6 m span measured 272.1 mm, against 272 mm expected at 1:50.",
     ],
     bad: [
       "**DWG needs the paid edition.** Our free build reported that it couldn’t find a DWG importer. QCAD lists DWG support under Professional, so opening a client file during the trial can give you the wrong impression.",
-      "**A drawing can look right and lose information.** On a build plate, a script found five attributes that were still in the saved DXF but no longer belonged to their block. Check the values attached to symbols before using them in a parts list.",
+      "**A drawing can look right and lose information.** On a build plate, five attributes were still in the saved DXF but no longer belonged to their block. Check the values attached to symbols before using them in a parts list.",
       "**Keep the original sheets.** The plan images we put in two paper spaces vanished when we reopened the file. QCAD also reserves viewports for the paid edition.",
     ],
   },
@@ -64,7 +64,36 @@ export const qcad: AppGuide = {
     "**The free edition covers a single drawing best.** We could trim edges, hatch a ring and rotate copies around a center. QCAD lists references to other drawings, named dimension styles and sheet viewports under Professional. If your plan depends on linked files, ask for a self-contained copy. Many of the missing rows are AutoCAD’s tools for 3D work, linked tables and projects with many sheets. For a floor plan or a flat part, look at layers, blocks, snaps and DXF first.",
   compatibility: {
     heading: "Can I send an edited drawing back to AutoCAD?",
-    body: "**Agree on DXF 2000 first.** Our free build opened some drawings saved as DXF 2018, but Save As offered only DXF 2000, also called R15. None of the older R14 DWGs opened, even on a second attempt.\n\n**Check the page tabs, too.** We tested 20 public drawings. In 12, the drawing itself looked right in both QCAD and AutoCAD. But none of the 20 passed our exact-copy check. AutoCAD couldn’t open one of the copies QCAD saved. QCAD had added an empty page tab to 14 copies, including those 12, and unused line types, which are spare line styles stored in the file, to 17 of the 18 it saved.\n\nAn orange mark we put on a keyboard plate stayed in place after we reopened the DXF in QCAD. On another drawing, a script found a subtler change. Five labels were now separate from the block they described. The same thing happened on a second save from the original.\n\nSend one edited DXF with a PDF of each sheet. **Ask the recipient to switch layouts, check the block attributes and edit the changed object** before you send the rest of the job.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Agree on DXF 2000 with the recipient before sending drawings back.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "DWG drawing from a client",
+          cells: [
+            { status: "missing", text: "No importer in the free edition" },
+            "None of the R14 DWGs we tried opened, even on a second attempt. QCAD lists DWG as a Professional feature.",
+          ],
+        },
+        {
+          app: "Newer DXF, including DXF 2018",
+          cells: [
+            { status: "partial", text: "Some open" },
+            "Our free build opened some drawings saved as DXF 2018. Save As offered only DXF 2000 (R15), so check the recipient can accept that version back.",
+          ],
+        },
+        {
+          app: "Edited DXF back to AutoCAD",
+          cells: [
+            { status: "partial", text: "0 of 20 exact copies" },
+            "QCAD opened 18 of 20 public drawings. The other two were DWGs. In 12, the drawing itself looked right in both apps. AutoCAD couldn’t open one copy QCAD saved. QCAD added an empty page tab to 14 copies and unused line types to 17.",
+          ],
+        },
+      ],
+    },
+    body: "**Send one edited DXF with a PDF of each sheet.** Ask the recipient to switch layouts, check block attributes and edit the changed object before the rest of the job. Five labels on one drawing had come loose from their block, so check values attached to symbols too.",
     evidence: {
       label: "Compare the file formats in QCAD’s two editions",
       href: "https://qcad.org/en/features/",
@@ -120,7 +149,7 @@ export const qcad: AppGuide = {
       kind: "images",
       id: "scaled-sheets",
       heading: "Can I print a floor plan to scale?",
-      body: "Yes, for a single sheet. We chose A3, centered the plan and set the scale to 1:50. A script measured a 13.6 m span at 272.1 mm in the PDF, against 272 mm expected. Check the frame after switching from Fit to a fixed scale. Ours extends past the blue margin in the preview. We didn’t print it on paper.\n\n**A PDF and an editable sheet are different deliveries.** We placed images of the plan in two paper spaces. They looked fine until we saved and reopened the DXF. Both spaces were empty, and a script confirmed the objects were gone.",
+      body: "Yes, for a single sheet. Choose A3, center the plan and set the scale to 1:50. In our PDF, a 13.6 m span measured 272.1 mm, against 272 mm expected. Check the frame after switching from Fit to a fixed scale. Ours extends past the blue margin in the preview. We didn’t print it on paper.\n\n**A PDF and an editable sheet are different deliveries.** We placed images of the plan in two paper spaces. They looked fine until we saved and reopened the DXF. Both spaces were empty, and the objects were gone.",
       images: [
         {
           label: "QCAD, A3 print preview",
@@ -175,7 +204,7 @@ export const qcad: AppGuide = {
     ],
     [
       "Can I recover a drawing after a crash?",
-      "**Try opening the original drawing again.** We set autosave to one minute, waited for a backup and forced QCAD to close from the command line. Opening the original brought up the recovery prompt. We recovered both unsaved inserts and saved a new copy.",
+      "**Try opening the original drawing again.** We set autosave to one minute, waited for a backup and forced QCAD to close. Opening the original brought up the recovery prompt. We got both unsaved inserts back and saved a new copy.",
       "QCAD’s project site",
       "https://qcad.org/en/",
     ],

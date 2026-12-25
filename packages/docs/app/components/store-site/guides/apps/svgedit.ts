@@ -7,11 +7,11 @@ export const svgedit: AppGuide = {
   path: "/apps/reviews/svgedit/",
   title: "SVG-Edit review: A quick, free fix for SVG files in 2027",
   description:
-    "SVG-Edit suits small fixes to an icon or logo, such as a color, a curve or a typo. Use VectorCraft or Illustrator for new artwork, .ai files and print.",
+    "SVG-Edit is a small, free SVG editor in your browser for quick repairs to an icon or logo. New artwork, .ai files and print are where bigger editors differ.",
   edition: "Tested December 2026 · SVG-Edit 7.5.0",
   choice: "A small, free SVG editor that runs in your browser",
   reason:
-    "SVG-Edit is all you need to put a wrong color right. Open it in your browser, fix the icon and save. There's nothing to install and no account to make.",
+    "Open an icon in your browser and put a wrong color right. There’s nothing to install and no account to make.",
   window: {
     src: "/store-preview/apps/svgedit.webp",
     alt: "A poster of a sailboat at sunset in SVG-Edit",
@@ -78,7 +78,43 @@ export const svgedit: AppGuide = {
     "SVG-Edit covers shapes, curves, text, layers and gradients. It can't cut one shape out of another, trace a picture or work on several artboards. For a new logo, use VectorCraft or Illustrator.",
   compatibility: {
     heading: "Can SVG-Edit open an Illustrator file?",
-    body: "Not an .ai file. Export an SVG from Illustrator first. **If the font matters, convert the text into shapes before you export**, because SVG-Edit uses whatever fonts it can find. Going back is easier, because Illustrator opens SVG files. For print, start somewhere else, since SVG-Edit's PDF is only a picture of your drawing. In our test on exported SVGs, most failures were wrong colors or shading.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Ask for an SVG copy first, and keep the original with its live text.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Illustrator file (.ai) in",
+          cells: [
+            { status: "missing", text: "Cannot open .ai" },
+            "Export an SVG from Illustrator first.",
+          ],
+        },
+        {
+          app: "Edited drawing back out as .ai",
+          cells: [
+            { status: "missing", text: "Can’t save .ai" },
+            "Its PDF is no substitute. It holds a flat picture of the drawing, with no PDF/X option.",
+          ],
+        },
+        {
+          app: "SVG with text in it",
+          cells: [
+            { status: "partial", text: "Depends on the font" },
+            "If the font is missing, another one shows. For a logo, turn letters into outlines in Illustrator before exporting, and keep a copy with live text.",
+          ],
+        },
+        {
+          app: "Exported SVGs edited and returned to Illustrator",
+          cells: [
+            { status: "partial", text: "13 of 20 passed" },
+            "In our test on exported SVGs, most failures were wrong colors or shading. One drawing had already failed before we edited it.",
+          ],
+        },
+      ],
+    },
+    body: "For print, start somewhere else.",
     evidence: {
       label: "The code SVG-Edit uses to open files",
       href: "https://github.com/SVG-Edit/svgedit/blob/v7.5.0/src/editor/extensions/ext-opensave/ext-opensave.js",

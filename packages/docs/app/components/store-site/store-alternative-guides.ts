@@ -64,7 +64,7 @@ const guides: Partial<Record<string, Reading>> = {
       {
         title: "Import from the original computer", // i18n-ignore: English editorial edition only.
         detail:
-          "On Mac, open Settings → General → Import Data in Zen and choose Arc. Select a profile or All profiles, then choose Spaces and pinned tabs. Check Essentials for Favorites and look for overflow among the pins. Split views arrive as separate tabs. Compare nested folders with your saved links before removing Arc. We haven’t tested this import since Arc shut down.",
+          "Zen can import Spaces and pinned tabs directly from an Arc profile on the same Mac. Check Essentials for Favorites and look for overflow among the pins; split views arrive as separate tabs. Compare nested folders with your saved links before removing Arc. We haven’t tested this import since Arc shut down.",
         label: "How Zen imports Arc profiles", // i18n-ignore: English editorial edition only.
         url: "https://github.com/zen-browser/desktop/blob/1.26b/src/zen/migration/ZenProfileMigrators.sys.mjs#L89-L96",
       },

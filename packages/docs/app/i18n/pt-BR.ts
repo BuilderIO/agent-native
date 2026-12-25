@@ -685,10 +685,10 @@ const ptBR = {
       },
       pireel: {
         overview:
-          "Corte e organize clipes na linha do tempo, formate legendas e exporte em MP4. Esta versão não inclui IA hospedada nem transcrição.",
+          "Corte e organize clipes na linha do tempo, adicione legendas à mão ao primeiro clipe de vídeo e exporte em MP4. Esta versão não inclui IA hospedada nem transcrição automática.",
         features: {
           "0": "Importar clipes de vídeo",
-          "1": "Formatar legendas",
+          "1": "Editar o texto das legendas",
           "2": "Exportar em MP4",
         },
       },
@@ -922,7 +922,7 @@ const ptBR = {
       "texturecraft-budget-maps":
         "Compare quanta memória gráfica suas texturas precisam em resolução total e pela metade.",
       "photocraft-keep-the-warp":
-        "Manter a curva ao trocar a imagem em um objeto inteligente deformado.",
+        "Mantenha uma distorção de 4 × 2, 2 × 4 ou 4 × 4 ao usar Replace Contents em um objeto inteligente.",
       "photocraft-check-fringes":
         "Encontre halos claros ou escuros em volta de um recorte e vá para cada um no Select and Mask.",
       "photocraft-smooth-brush":
@@ -938,7 +938,7 @@ const ptBR = {
       "pireel-import-captions":
         "Importe um SRT como legendas editáveis na linha do tempo.",
       "pireel-correct-all":
-        "Corrija um nome ou frase nas legendas sem alterar os tempos.",
+        "Substitua o texto repetido dentro de cada legenda sem alterar os tempos.",
       "musescore-find-parallels":
         "Percorra as quintas e oitavas paralelas entre duas partes selecionadas.",
       "musescore-check-page-turns":

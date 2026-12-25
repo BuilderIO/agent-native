@@ -59,6 +59,86 @@ export const codeServer: AppGuide = {
   stories: [
     {
       kind: "story",
+      id: "extensions",
+      heading: "Do VS Code extensions work in VS Code (OSS)?",
+      blocks: [
+        {
+          text: [
+            "VS Code (OSS) uses Open VSX, a different catalog from Microsoft’s. A listing tells you where to find an extension. It doesn’t guarantee the extension will work in this editor.",
+          ],
+        },
+        {
+          text: [
+            "**On the plus side:** Open VSX listed 36 of the 50 most installed VS Code extensions we checked, including GitLens, Prettier and ESLint.",
+          ],
+        },
+        {
+          text: [
+            "**Falls short:** Open VSX didn’t list Pylance, Microsoft’s C# and C++ tools, Live Share or Remote SSH. Look up your everyday extensions before you move.",
+          ],
+        },
+      ],
+      credit: [
+        "Sources: ",
+        {
+          text: "Why it can’t use Microsoft’s catalog",
+          href: "https://coder.com/docs/code-server/FAQ#why-cant-code-server-use-microsofts-extension-marketplace",
+        },
+        ", ",
+        {
+          text: "Search Open VSX",
+          href: "https://open-vsx.org/",
+        },
+        ", ",
+        {
+          text: "Chose VS Code instead",
+          href: "https://news.ycombinator.com/item?id=37402015",
+        },
+        ".",
+      ],
+    },
+    {
+      kind: "story",
+      id: "feel",
+      heading: "Can you keep your VS Code shortcuts?",
+      blocks: [
+        {
+          text: [
+            "Coder’s guide explains how to copy your shortcuts from VS Code. If you host code-server yourself, the browser can intercept some of them.",
+          ],
+        },
+        {
+          text: [
+            "**On the plus side:** One person who uses the editor in a browser says even the shortcuts work perfectly.",
+          ],
+        },
+        {
+          text: [
+            "**Falls short:** Browsers keep some shortcuts for themselves, such as the one that closes a tab. Installing VS Code (OSS) as an app from Chrome gets around that. In other browsers you may have to pick new shortcuts for a few things.",
+          ],
+        },
+      ],
+      credit: [
+        "Sources: ",
+        {
+          text: "Fixing keyboard shortcuts",
+          href: "https://coder.com/docs/code-server/FAQ#how-do-i-make-my-keyboard-shortcuts-work",
+        },
+        ", ",
+        {
+          text: "Shortcuts work",
+          href: "https://news.ycombinator.com/item?id=43183357",
+        },
+        ", ",
+        {
+          text: "Reusing your VS Code settings",
+          href: "https://coder.com/docs/code-server/FAQ#how-can-i-reuse-my-vs-code-configuration",
+        },
+        ".",
+      ],
+    },
+    {
+      kind: "story",
       id: "own-server",
       heading: "Can you run VS Code (OSS) on your own server?",
       blocks: [
@@ -152,91 +232,42 @@ export const codeServer: AppGuide = {
         ".",
       ],
     },
-    {
-      kind: "story",
-      id: "extensions",
-      heading: "Do VS Code extensions work in VS Code (OSS)?",
-      blocks: [
-        {
-          text: [
-            "VS Code (OSS) uses Open VSX, a different catalog from Microsoft’s. A listing tells you where to find an extension. It doesn’t guarantee the extension will work in this editor.",
-          ],
-        },
-        {
-          text: [
-            "**On the plus side:** Open VSX listed 36 of the 50 most installed VS Code extensions we checked, including GitLens, Prettier and ESLint.",
-          ],
-        },
-        {
-          text: [
-            "**Falls short:** Open VSX didn’t list Pylance, Microsoft’s C# and C++ tools, Live Share or Remote SSH. Look up your everyday extensions before you move.",
-          ],
-        },
-      ],
-      credit: [
-        "Sources: ",
-        {
-          text: "Why it can’t use Microsoft’s catalog",
-          href: "https://coder.com/docs/code-server/FAQ#why-cant-code-server-use-microsofts-extension-marketplace",
-        },
-        ", ",
-        {
-          text: "Search Open VSX",
-          href: "https://open-vsx.org/",
-        },
-        ", ",
-        {
-          text: "Chose VS Code instead",
-          href: "https://news.ycombinator.com/item?id=37402015",
-        },
-        ".",
-      ],
-    },
-    {
-      kind: "story",
-      id: "feel",
-      heading: "Can you keep your VS Code shortcuts?",
-      blocks: [
-        {
-          text: [
-            "Coder’s guide explains how to copy your shortcuts from VS Code. If you host code-server yourself, the browser can intercept some of them.",
-          ],
-        },
-        {
-          text: [
-            "**On the plus side:** One person who uses the editor in a browser says even the shortcuts work perfectly.",
-          ],
-        },
-        {
-          text: [
-            "**Falls short:** Browsers keep some shortcuts for themselves, such as the one that closes a tab. Installing VS Code (OSS) as an app from Chrome gets around that. In other browsers you may have to pick new shortcuts for a few things.",
-          ],
-        },
-      ],
-      credit: [
-        "Sources: ",
-        {
-          text: "Fixing keyboard shortcuts",
-          href: "https://coder.com/docs/code-server/FAQ#how-do-i-make-my-keyboard-shortcuts-work",
-        },
-        ", ",
-        {
-          text: "Shortcuts work",
-          href: "https://news.ycombinator.com/item?id=43183357",
-        },
-        ", ",
-        {
-          text: "Reusing your VS Code settings",
-          href: "https://coder.com/docs/code-server/FAQ#how-can-i-reuse-my-vs-code-configuration",
-        },
-        ".",
-      ],
-    },
   ],
   performance: vsCodePerformance.summary,
   compatibility: {
     heading: "Does your VS Code setup work in VS Code (OSS)?",
-    body: "Both editors open the same project files. The code-server guide explains how to reuse your VS Code settings and keyboard shortcuts. **Extensions need a separate check.** If Open VSX doesn’t list one, see whether the publisher offers a .vsix file for other editors.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Your project files work as they are, but some extensions may be missing.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Project files",
+          cells: [
+            { status: "verified", text: "Same files" },
+            "Both editors open the same local folders and Git repositories without converting project files.",
+          ],
+        },
+        {
+          app: "Settings & shortcuts",
+          cells: [
+            { status: "unknown", text: "Documented, not tested" },
+            "Coder’s guide explains how to copy them from VS Code; self-hosted browser tabs can intercept some shortcuts.",
+          ],
+        },
+        {
+          app: "VS Code extensions",
+          cells: [
+            { status: "partial", text: "36 of 50 listed" },
+            "Open VSX listed 36 of the 50 most installed VS Code extensions we checked (including GitLens, Prettier and ESLint); Pylance, Live Share, Remote SSH, Dev Containers and Microsoft C#/C++ were missing.",
+          ],
+        },
+      ],
+      caption:
+        "We counted listings in Open VSX. We didn’t test whether the extensions work in the Agent-Native version.",
+    },
+    body: "**Check for .vsix packages if an extension is missing.** If Open VSX doesn’t list one you depend on, see whether the publisher offers a .vsix download for other editors.",
     evidence: {
       label: "Reusing your VS Code settings",
       href: "https://coder.com/docs/code-server/FAQ#how-can-i-reuse-my-vs-code-configuration",

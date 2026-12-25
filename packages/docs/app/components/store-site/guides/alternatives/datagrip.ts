@@ -10,7 +10,7 @@ export const datagripAlternatives: AlternativesGuide = {
   ],
   lead: "**DataGrip** is free for non-commercial use, but a subscription adds up if you only need it for the occasional query at work. Could **DBeaver Community** or **DbGate Community** take its place when you need to change a table or untangle a query?",
   overview:
-    "**Both free apps are free for paid work too.** DBeaver covers the most kinds of database, and you can check the SQL behind an edit before you save it. DbGate includes MongoDB for free and writes the matching join from your table links. Keep DataGrip if you often change the structure of a database and want help updating the queries that depend on it.",
+    "**Both alternatives are free to use at paid work.** DBeaver covers the most kinds of database, and you can check the SQL behind an edit before you save it. DbGate includes MongoDB for free and writes the matching join from your table links. DataGrip itself needs a subscription for paid work, and its edge is around schema change: it lists the queries a rename touches and writes the script that brings two schemas into line.",
   original: {
     intro:
       "DataGrip is JetBrains’ SQL editor, free for non-commercial use and available by subscription for paid work.",
@@ -161,7 +161,7 @@ export const datagripAlternatives: AlternativesGuide = {
         bad: [
           "**The window gets busy.** Toolbars surround the editor and the results. If you only want a list of tables, try Simple view, covered in the questions below.",
           "**Free comparisons stop at structure.** DBeaver’s guide says Community can list differences between schemas. Comparing the rows in two whole tables takes Enterprise or Ultimate.",
-          "**A rename takes more checking.** We couldn’t find a DBeaver equivalent to DataGrip’s list of affected queries. Check your saved SQL for the old column name.",
+          "**A rename leaves saved SQL behind.** DataGrip lists the queries that use a column before you rename it. We found no equivalent list in DBeaver, so search your saved SQL for the old name after a rename.",
         ],
         quotes: [
           {
@@ -198,7 +198,7 @@ export const datagripAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can DBeaver import my DataGrip connections?",
-            a: "DBeaver’s import guide says to choose File, then Import, and select your DataGrip project folder. You’ll need to supply passwords and SSH keys separately.",
+            a: "Yes. Choose File, then Import, and select your DataGrip project folder. Passwords and SSH keys don’t come across, so have those handy.",
             sources: [
               [
                 "DBeaver on importing connections",
@@ -260,19 +260,19 @@ export const datagripAlternatives: AlternativesGuide = {
         intro:
           "**DbGate keeps your tables, your query and the results in one window, in a free edition you can use at paid work.** Table editing with a SQL preview, a diagram of your tables and imports and exports are all in it.",
         good: [
-          "**MongoDB is free.** DbGate lists MongoDB, DuckDB and Firebird among its supported databases with no Premium mark, so MongoDB is free here where DBeaver holds it back for paid editions.",
+          "**MongoDB is free.** DbGate lists MongoDB, DuckDB and Firebird among the databases its free edition supports, where DBeaver keeps MongoDB for paid editions.",
           "**You can check a change before it runs.** Held edits sit in a change list, and DbGate previews the SQL script before you save.",
           "**It writes the join for you.** Insert SQL Join fills in the matching columns from the foreign key between your tables.",
         ],
         bad: [
           "**Comparing databases needs Premium.** DbGate’s compare tool moved to its paid Premium edition, so checking two databases against each other costs extra.",
-          "**There is no plan view of its own.** You can run EXPLAIN yourself and read the result as text. A built-in plan display is still an open request in DbGate’s issue list, so slow-query work stays in another app.",
+          "**There is no plan view of its own.** Run EXPLAIN yourself and read the result as text, as the picture shows. To read a query plan as a tree with costs, use DataGrip or DBeaver.",
           "**Renaming does not update your saved SQL.** We found no way to update saved queries that use the old column name. Search your saved SQL for it after a rename.",
         ],
         questions: [
           {
             q: "Is DbGate free to use at work?",
-            a: "Yes. DbGate Community is GPL-3.0 and free for any purpose, its maker says. Premium adds features such as database compare, charts and the AI assistant.",
+            a: "Yes. DbGate Community is GPL-3.0 and free for any purpose. Premium adds features such as database compare, charts and the AI assistant.",
             sources: [
               [
                 "DbGate’s README",
@@ -320,6 +320,49 @@ export const datagripAlternatives: AlternativesGuide = {
           },
         ],
       },
+    },
+  },
+  compatibility: {
+    heading: "Can DBeaver or DbGate open my DataGrip work?",
+    table: {
+      takeaway:
+        "Your data stays in your database; what changes is connection handling and which compare features are free.",
+      columns: [
+        "Connections and SQL files",
+        "Schema and data compare",
+        "What to expect",
+      ],
+      rows: [
+        {
+          app: "DataGrip",
+          cells: [
+            { status: "verified", text: "Source" },
+            { status: "verified", text: "Compare and script" },
+            "Lists the queries a rename touches before you rename, and writes the script that brings two schemas into line. Subscription for paid work.",
+          ],
+        },
+        {
+          app: "DBeaver",
+          cells: [
+            { status: "verified", text: "Both open" },
+            { status: "partial", text: "Structure listed free" },
+            "Import the DataGrip project folder (File, then Import); passwords and SSH keys come separately. Matching script and whole-table data compare need Enterprise or Ultimate.",
+          ],
+        },
+        {
+          app: "DbGate",
+          cells: [
+            { status: "unknown", text: "SQL files open; connections unknown" },
+            { status: "missing", text: "Compare is Premium" },
+            "We haven’t checked whether DbGate can import DataGrip connections. Have your server addresses, user names and passwords handy.",
+          ],
+        },
+      ],
+    },
+    body: "**After a rename, search your saved SQL.** DataGrip lists the queries that use a column before you rename it. We found no list like that in DBeaver or DbGate.",
+    evidence: {
+      label: "How DBeaver imports connections",
+      href: "https://github.com/dbeaver/dbeaver/wiki/How-to-import-Connections-from-External-Tools",
     },
   },
   outside: [

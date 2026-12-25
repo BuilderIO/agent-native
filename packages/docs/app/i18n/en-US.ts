@@ -687,10 +687,10 @@ const enUS = {
       },
       pireel: {
         overview:
-          "Trim and arrange clips on a timeline, style captions and export an MP4. Hosted AI and transcription are unavailable in this build.",
+          "Trim and arrange clips on a timeline, add captions by hand to the first video clip and export an MP4. This build has no hosted AI or automatic transcription.",
         features: {
           "0": "Import video clips",
-          "1": "Style captions",
+          "1": "Edit caption text",
           "2": "Export an MP4",
         },
       },
@@ -922,7 +922,7 @@ const enUS = {
       "texturecraft-budget-maps":
         "Compare how much graphics memory your textures need at full and half resolution.",
       "photocraft-keep-the-warp":
-        "Keep the bend when swapping pictures in a warped smart object.",
+        "Keep a 4 × 2, 2 × 4 or 4 × 4 warp when you use Replace Contents on a smart object.",
       "photocraft-check-fringes":
         "Find light or dark halos around a cutout and jump to each one in Select and Mask.",
       "photocraft-smooth-brush":
@@ -938,7 +938,7 @@ const enUS = {
       "pireel-import-captions":
         "Bring an SRT file onto the timeline as editable captions.",
       "pireel-correct-all":
-        "Correct a name or phrase across captions without changing their timing.",
+        "Replace repeated text within each caption without changing its timing.",
       "musescore-find-parallels":
         "Step through parallel fifths and octaves between two selected parts.",
       "musescore-check-page-turns":

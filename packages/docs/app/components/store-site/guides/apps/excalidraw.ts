@@ -8,7 +8,7 @@ export const excalidraw: AppGuide = {
   path: "/apps/reviews/excalidraw/",
   title: "Excalidraw review 2027: Can it replace Miro?",
   description:
-    "Excalidraw turns a short flowchart into boxes you can move. Miro offers voting and a timer for workshops on paid plans.",
+    "Excalidraw is a free whiteboard with a hand-drawn look that turns a short flowchart into boxes you can move. Miro offers voting and a timer for workshops on paid plans.",
   intro:
     "You’re on a call about a late flight that changes the crew’s plans. Can you move one step in the diagram without redrawing the connections? And where will you find the drawing after the call?",
   edition: "December 23, 2026 · Free Excalidraw web editor",
@@ -19,10 +19,10 @@ export const excalidraw: AppGuide = {
     intro:
       "Excalidraw opens without an account, with one short row of tools above the drawing. **Move a step in a flowchart and its arrows follow.** For a workshop with timed rounds and voting, Miro’s paid plans cover more of the meeting.",
     good: [
-      "**You can start with text.** We typed a short flight plan into the Mermaid tool and got three boxes joined by two arrows.",
-      "**One step can stand out.** We turned the middle box blue, straightened its edges and switched to a plain font. The other boxes kept their style.",
-      "**Search finds a step by name.** Searching for “crew” picked out one box in our plan.",
-      "**The browser remembers your work.** When we reloaded online, the middle box was still in its new position and both arrows were attached.",
+      "**You can start with text.** Type a short plan into the Mermaid tool and it comes back as boxes joined by arrows.",
+      "**One step can stand out.** Turn one box blue, straighten its edges and switch to a plain font, and the other boxes keep their style.",
+      "**Search finds a step by name.** Searching for “crew” picked out one box in our flight plan.",
+      "**The browser remembers your work.** When we reloaded online, the box we’d moved was still in its new position and both arrows were attached.",
     ],
     bad: [
       "**Save a file before you start another board.** Free Excalidraw keeps one drawing in the browser, and clearing browser data can erase it. Excalidraw offers online folders with Plus.",
@@ -33,7 +33,7 @@ export const excalidraw: AppGuide = {
   },
   slides: [clipSlide(excalidrawStroke)],
   headline: "How does Excalidraw feel next to Miro?",
-  body: "**Select a box and its color, line and font controls appear.** Click away and the space goes back to the drawing. Miro lists tables and documents among its board tools. In Excalidraw you’ll need another place to track tasks after the meeting.",
+  body: "**Select a box and its color, line and font controls appear.** Deselect and the space goes back to the drawing. Miro lists tables and documents among its board tools. In Excalidraw you’ll need another place to track tasks after the meeting.",
   result:
     "Arrows in Excalidraw hold on to their boxes, so you can rearrange a plan without redrawing the lines.",
   snag: "One user reports arrows attaching to the wrong box. Excalidraw’s own tool hint suggests holding Ctrl to stop that.",
@@ -42,7 +42,36 @@ export const excalidraw: AppGuide = {
     "**Excalidraw covers the drawing part of a meeting.** Its project page lists shared drawing and sticky notes. Miro lists templates, task boards and slides as well, with voting and a timer from Starter up.",
   compatibility: {
     heading: "Can a teammate pick up your Excalidraw drawing?",
-    body: "**Keep the drawing file for your teammate.** The export menu offered PNG and SVG, with an option to include drawing data in the PNG. We didn’t check whether the picture would reopen for editing.\n\nWe haven’t tested Miro’s own files in Excalidraw, because our test account could only join an existing Miro team.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Send the drawing file itself, because we didn’t check whether an exported picture reopens for editing.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Drawing sent to a teammate (PNG/SVG export)",
+          cells: [
+            { status: "unknown", text: "Reopening not checked" },
+            "Export offers PNG and SVG, with an option to include drawing data in the PNG.",
+          ],
+        },
+        {
+          app: "Miro board files",
+          cells: [
+            { status: "unknown", text: "Not tested" },
+            "Our test account could only join an existing Miro team, so Miro files were not tested in Excalidraw.",
+          ],
+        },
+        {
+          app: "Mermaid text source after editing the drawing",
+          cells: [
+            { status: "missing", text: "Source didn’t update" },
+            "We changed a label in a check with Excalidraw’s conversion library, and the original Mermaid text stayed the same.",
+          ],
+        },
+      ],
+    },
+    body: "",
     evidence: {
       label: "What each Excalidraw plan can export",
       href: "https://plus.excalidraw.com/pricing",
@@ -96,7 +125,7 @@ export const excalidraw: AppGuide = {
         },
         {
           text: [
-            "**Works well:** We moved the middle box in a three-step flowchart. Both arrows followed it.",
+            "**Works well:** Move the middle box in a three-step flowchart and both arrows follow it.",
           ],
         },
         {

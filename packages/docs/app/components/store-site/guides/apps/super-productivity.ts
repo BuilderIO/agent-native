@@ -8,12 +8,12 @@ export const superProductivity: AppGuide = {
   path: "/apps/reviews/super-productivity/",
   title: "Super Productivity review: does Todoist know how long your day is?",
   description:
-    "Super Productivity suits people who overfill their days or track their time. Keep Todoist if you add most tasks from your phone or share lists.",
+    "Super Productivity is a free to-do list with a timer and a daily planner that adds up your estimates. Adding tasks from your phone all day and shared projects are where Todoist differs.",
   edition:
     "Super Productivity · Mac, Windows, Linux, iPhone, iPad, Android and web",
   choice: "A free, open-source to‑do list with a timer",
   reason:
-    "Super Productivity suits people who overfill their days. **Give each task a time estimate and the planner adds them up.**",
+    "Give each task a time estimate and the planner adds them up, so you can spot an overfilled day before it starts.",
   opensWithClip: true,
   slides: [clipSlide(superProductivityPriority)],
   verdict: {
@@ -28,7 +28,7 @@ export const superProductivity: AppGuide = {
     bad: [
       "**The Agent-Native version keeps tasks on one computer.** To see the same list on your phone, get Super Productivity from its maker and set up syncing on each device.",
       "**An iPhone reminder can arrive too late.** Super Productivity’s guide says you need to open the app on your phone before it picks up a reminder set on another device.",
-      "**It isn’t for shared projects.** The team feature is a test version that relies on a separate service. If you plan work with other people, stay with Todoist.",
+      "**It isn’t for shared projects.** The team feature is a test version that relies on a separate service, so stay with Todoist if you plan work with other people.",
     ],
   },
   headline: "How does Super Productivity help you plan a day?",
@@ -41,7 +41,36 @@ export const superProductivity: AppGuide = {
     "Super Productivity adds a timer, a daily plan and free reminders. Todoist syncs when you sign in and lets you assign tasks to other people.",
   compatibility: {
     heading: "Can you bring your Todoist tasks into Super Productivity?",
-    body: "Super Productivity’s guide says the importer connects to your account with a key you copy from Todoist’s settings. Treat that key like a password. The importer can’t read CSV files. **Projects, tasks, labels and due dates come across, and most repeating tasks written in English keep repeating.** Sections, reminders, attached files, finished tasks and labels on subtasks stay behind. Priorities come across only if you choose how. Super Productivity shows you what it found before adding anything. We haven’t moved a real account, so check a project or two before you cancel Todoist.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Check a small project first, and keep Todoist until the importer result looks right.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Todoist projects, tasks, labels and due dates",
+          cells: [
+            { status: "partial", text: "Most comes across" },
+            "Super Productivity’s guide says sections, reminders, attached files, finished tasks and labels on subtasks stay behind. Priorities come across only if you choose how. The importer can’t read CSV files.",
+          ],
+        },
+        {
+          app: "Repeating tasks written in English",
+          cells: [
+            { status: "partial", text: "Most keep repeating" },
+            "That’s what the guide says. We haven’t tried it.",
+          ],
+        },
+        {
+          app: "A real Todoist account moved",
+          cells: [
+            { status: "unknown", text: "Not tried" },
+            "We haven’t moved a real account.",
+          ],
+        },
+      ],
+    },
+    body: "The importer connects to your account with a key you copy from Todoist’s settings. **Treat that key like a password.** Super Productivity shows you what it found before adding anything.",
     evidence: {
       label: "What Super Productivity imports from Todoist",
       href: "https://super-productivity.com/docs/how-to/import-from-todoist/",

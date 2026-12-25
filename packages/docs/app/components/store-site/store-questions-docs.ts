@@ -218,7 +218,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I reopen a NoteCraft sketch tomorrow to keep drawing?",
-      "**Yes, on the same Mac.** In Agent-Native Desktop, NoteCraft keeps your notes on your Mac between starts. Our pen line was still there after we quit and reopened it, and we could draw another. Don’t click File, because it stops the app and anything you type after that is lost.",
+      "**Yes, on the same Mac.** In Agent-Native Desktop, NoteCraft keeps your notes on your Mac between starts. Our pen line was still there after we quit and reopened it, and we could draw another.",
       "How the app stores NoteCraft pages",
       "https://github.com/BuilderIO/agent-native-desktop/blob/dd099032b55b13b37e2228d987d3d7eaa51f42d2/apps/desktop/src/electron/NoteFilesGuest.ts",
     ],
@@ -338,7 +338,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I bring in the bass while the drums keep looping in openDAW?",
-      "**openDAW can launch a group of clips together.** We haven’t verified whether you can bring in the bass independently. Rehearse that transition before moving your live set.",
+      "**openDAW can launch a group of clips together.** We haven’t checked whether the bass can come in on its own, so rehearse that before moving your live set.",
       "How Session View launches clips",
       "https://www.ableton.com/en/manual/session-view/",
     ],
@@ -456,7 +456,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "What should I send a client who wants to revise a HyperFrames animation?",
-      "**Send the HTML project and its assets** so the next editor can change the labels. Include a review movie if you have one. Studio needs FFmpeg and a browser to render. On our Mac, the Agent-Native version couldn’t download Chrome Headless Shell, so neither export produced a movie.",
+      "**Send the HTML project and its assets** so the next editor can change the labels. Include a review movie if you have one. Studio needs FFmpeg and a browser to render. On our Mac, the Agent-Native version couldn’t download the browser it needs, so we couldn’t export a movie.",
       "How HyperFrames Studio checks for FFmpeg",
       "https://github.com/heygen-com/hyperframes/blob/929059f380980ee733dcf44edc1784ac25eabab1/packages/studio/src/components/renders/RenderQueue.tsx#L395-L405",
     ],
@@ -546,7 +546,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Will a client be able to edit my DeckCraft chart in PowerPoint?",
-      "**Keep the original deck if your client needs the embedded Excel workbook.** Editing a chart in DeckCraft can remove that workbook when you save. We changed chart data in another tool. Before delivery, open a copy in PowerPoint, choose Edit Data and check that the spreadsheet opens.",
+      "**Keep the original deck if your client needs the embedded Excel workbook.** Editing a chart in DeckCraft can remove that workbook when you save. Before delivery, open a copy in PowerPoint, choose Edit Data and check that the spreadsheet opens.",
       "DeckCraft’s tests for embedded workbooks",
       "https://github.com/storytold/deckcraft/blob/99f845c691382f9d6e38d224cd19b617ac49096d/crates/pptx/tests/it/chart_embed.rs#L94-L144",
     ],

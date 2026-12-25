@@ -686,10 +686,10 @@ const deDE = {
       },
       pireel: {
         overview:
-          "Schneide und sortiere Clips auf der Zeitleiste, gestalte Untertitel und exportiere eine MP4-Datei. Gehostete KI und Transkription sind hier nicht verfügbar.",
+          "Schneide und sortiere Clips auf der Zeitleiste, füge dem ersten Videoclip Untertitel von Hand hinzu und exportiere eine MP4-Datei. Gehostete KI und automatische Transkription gibt es hier nicht.",
         features: {
           "0": "Videoclips importieren",
-          "1": "Untertitel gestalten",
+          "1": "Untertiteltext bearbeiten",
           "2": "Als MP4 exportieren",
         },
       },
@@ -924,7 +924,7 @@ const deDE = {
       "texturecraft-budget-maps":
         "Vergleiche, wie viel Grafikspeicher deine Texturen in voller und halber Auflösung brauchen.",
       "photocraft-keep-the-warp":
-        "Die Biegung beim Austauschen von Bildern in einem gekrümmten Smart-Objekt behalten.",
+        "Eine 4 × 2-, 2 × 4- oder 4 × 4-Verkrümmung behalten, wenn du bei einem Smart-Objekt „Replace Contents“ verwendest.",
       "photocraft-check-fringes":
         "Finde helle oder dunkle Säume um einen Freisteller und springe in Select and Mask zu jedem.",
       "photocraft-smooth-brush":
@@ -940,7 +940,7 @@ const deDE = {
       "pireel-import-captions":
         "SRT-Datei als bearbeitbare Untertitel in die Zeitleiste laden.",
       "pireel-correct-all":
-        "Namen oder Ausdrücke in allen Untertiteln korrigieren, ohne die Zeiten zu ändern.",
+        "Mehrfach vorkommenden Text innerhalb jedes Untertitels ersetzen, ohne die Zeiten zu ändern.",
       "musescore-find-parallels":
         "Gehe parallele Quinten und Oktaven zwischen zwei ausgewählten Stimmen durch.",
       "musescore-check-page-turns":

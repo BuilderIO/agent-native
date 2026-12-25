@@ -52,7 +52,7 @@ export const dropboxAlternatives: AlternativesGuide = {
       intro:
         "You can work in a folder on your computer and open the same files on the web. Dropbox’s help pages explain how to share them, save space and recover from mistakes.",
       good: [
-        "**Clients can open a link without signing up.** Dropbox says a view-only link lets them read a file without changing your copy.",
+        "**Clients can open a link without signing up.** A view-only link lets them read a file without changing your copy.",
         "**You get a second chance after a deletion.** Dropbox says even the free Basic plan lets you restore a deleted file for 30 days.",
         "**You can free up space on a small drive.** Dropbox’s Make online-only option leaves the folder in Finder so you can open it later with an internet connection.",
       ],
@@ -101,7 +101,7 @@ export const dropboxAlternatives: AlternativesGuide = {
         },
         {
           q: "Can two people edit the same file in Dropbox?",
-          a: "Dropbox says that if two people edit separate copies before they sync, you can end up with a “conflicted copy”. Compare the two files and bring the edits together by hand.",
+          a: "If two people edit separate copies before they sync, you can end up with a “conflicted copy”. Compare the two files and bring the edits together by hand.",
           sources: [
             [
               "Dropbox on conflicted copies",
@@ -153,7 +153,7 @@ export const dropboxAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Nextcloud is two parts. The server program holds your files and their earlier versions. The desktop app on your computer keeps a matching folder, or, on a Mac, shows your files online and downloads them when you open them. People you share with can open a public link in a browser, with no account. We ran the server once and opened our files in a browser. The rest comes from Nextcloud’s manuals. Everything here is in the free version, not the paid Enterprise edition.",
+          "Nextcloud is two parts. The server program holds your files and their earlier versions. The desktop app on your computer keeps a matching folder, or, on a Mac, shows your files online and downloads them when you open them. People you share with can open a public link in a browser, with no account. We opened our files in a browser on a test server; the rest follows Nextcloud’s manuals. Everything here is in the free version, not the paid Enterprise edition.",
         good: [
           "**You can send people a link.** A client can view and download without an account, and can’t change your copy unless you allow it.",
           "**Your computers can be off.** The server holds the online copy, and deleted files wait in a trash bin you can restore from.",
@@ -220,7 +220,7 @@ export const dropboxAlternatives: AlternativesGuide = {
       bad: "**Two devices have to be online together to sync.** If you close your laptop too soon, the changes wait. Syncthing has no download link to send a client.",
       review: {
         intro:
-          "We used a script to pair two copies of Syncthing 2.2.0 on one Mac and share three folders. We called the two copies Studio and Laptop. Studio appears as “Studio Mac” in the pictures. A blank test JPEG and its caption matched on both copies. We added a draft to a receive-only folder on Laptop. Eleven seconds after the draft was added, it was absent from Studio.",
+          "You can set a folder to receive changes without sending any back. We paired two copies of Syncthing 2.2.0 on one Mac and called them Studio and Laptop. Studio appears as “Studio Mac” in the pictures. A blank test JPEG and its caption matched on both. We then added a draft to a receive-only folder on Laptop, and eleven seconds later it was still absent from Studio.",
         good: [
           "**Your files stay on your devices.** Syncthing says it encrypts transfers, even when a relay has to pass the data along.",
           "**There’s no storage subscription.** Your drives set the limit. Share a photo library with your desktop and leave it off your laptop if space is tight.",
@@ -271,7 +271,7 @@ export const dropboxAlternatives: AlternativesGuide = {
           },
           {
             q: "Can Syncthing replace your backup?",
-            a: "No. Syncthing’s FAQ warns that a deletion can spread to the other devices. Turn on file versioning to recover earlier copies and keep a separate backup.",
+            a: "No. A deletion can spread to your other devices. Turn on file versioning to recover earlier copies and keep a separate backup.",
             sources: [
               [
                 "Syncthing’s FAQ on backups",
@@ -285,7 +285,7 @@ export const dropboxAlternatives: AlternativesGuide = {
           },
           {
             q: "Can you keep big folders off your laptop?",
-            a: "Yes. Share only the folders you need on that laptop. Syncthing also documents how to skip files within a shared folder by listing them in a .stignore file on that laptop. If you want to see a file in Finder and download it when you open it, Dropbox offers that option.",
+            a: "Yes. Share only the folders you need on that laptop. You can also skip files within a shared folder by listing them in a .stignore file on that laptop. If you want to see a file in Finder and download it when you open it, Dropbox offers that option.",
             sources: [
               [
                 "Syncthing on ignoring files",
@@ -299,6 +299,49 @@ export const dropboxAlternatives: AlternativesGuide = {
           },
         ],
       },
+    },
+  },
+  compatibility: {
+    heading: "Can I move my files to Nextcloud or Syncthing?",
+    table: {
+      takeaway:
+        "None of the three replaces a separate backup, so set one up on the same day you move.",
+      columns: [
+        "Online copy and links",
+        "Deleted and earlier versions",
+        "What to expect",
+      ],
+      rows: [
+        {
+          app: "Dropbox",
+          cells: [
+            { status: "verified", text: "Online, link sharing" },
+            { status: "verified", text: "30 days on Basic" },
+            "Free Basic space is limited to 2 GB. Deleted files can be restored from the web within the window.",
+          ],
+        },
+        {
+          app: "Syncthing",
+          cells: [
+            { status: "missing", text: "No online copy or link" },
+            { status: "partial", text: "Versioning you turn on" },
+            "Devices sync only while both are online. A deletion can spread to your other devices, so turn on versioning for that folder on the receiving device to keep a recovery copy.",
+          ],
+        },
+        {
+          app: "Nextcloud",
+          cells: [
+            { status: "verified", text: "On your server" },
+            { status: "verified", text: "Trash and versions" },
+            "You run the server at home or pay a hosting company. Public links need no account. Nextcloud’s manual says Android two-way sync can’t yet fully keep a folder matched.",
+          ],
+        },
+      ],
+    },
+    body: "**Try one folder first.** Make it available offline, copy it out of your Dropbox folder, share that copy for a week, and use it before you cancel anything. If you share by link from Nextcloud, set a password and an end date.",
+    evidence: {
+      label: "Nextcloud on public link shares",
+      href: "https://docs.nextcloud.com/server/latest/user_manual/en/files/sharing.html",
     },
   },
   outside: [

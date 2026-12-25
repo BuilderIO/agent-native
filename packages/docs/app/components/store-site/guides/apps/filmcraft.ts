@@ -87,14 +87,14 @@ export const filmcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "FilmCraft’s trim tools should look familiar if you know Premiere. Bringing an unfinished edit across is harder. The timeline can open with clips offline.",
+      "FilmCraft’s trim tools should look familiar if you know Premiere. The web edition can’t open Premiere projects directly. It opened our exported timelines, but the footage stayed offline.",
     good: [
       "**Your source and your cut stay in view.** FilmCraft has separate monitors for both, with the timeline below. The makers list familiar ripple, roll, slip and slide tools.",
       "**Keep a separate subtitle file.** FilmCraft’s web edition can import and save SRT subtitles. In the standalone Mac app, you can reopen the project and keep editing your corrections.",
       "**You can adjust the mix as you listen.** FilmCraft’s guide describes recording fader moves during playback, then editing them on the timeline.",
     ],
     bad: [
-      "**A Premiere project needs preparation.** We found no documented way to open a .prproj file in FilmCraft 0.21.1. Export a sequence while you still have access to Premiere, and keep a reference movie for checking the result.",
+      "**A timeline export can leave you rebuilding the edit.** FilmCraft’s web edition (0.21.1) can’t open .prproj files, and the clips in our exported timelines stayed offline. Save a reference movie while you still have access to Premiere.",
       "**Check your camera settings.** FilmCraft’s makers list camera RAW as unsupported. They say 10-bit 4:2:2 H.264 and HEVC files need a compatible Mac in this release.",
       "**The makers still call it an alpha.** Try a complete video with your own footage before taking on paid work.",
     ],
@@ -102,7 +102,7 @@ export const filmcraft: AppGuide = {
   headline: "What will feel familiar from Premiere Pro?",
   body: "**The project bin, source monitor and program monitor are where a Premiere editor would look for them.** Switch to Color and the scopes sit beside the shot. For a phone video, the Vertical workspace gives the tall picture more room.",
   result:
-    "**Allow time for another export if you work in 4K.** FilmCraft’s web edition stopped once while we jumped along the timeline and once at the end of an export, leaving no file. Other attempts with the same settings worked.",
+    "**Leave time to retry a 4K export.** FilmCraft’s web edition, version 0.21.1, stopped in two sessions with 4K clips on our M5 Pro MacBook with 48 GB of memory and macOS 27.2. Once we were jumping along the timeline. The other time, an H.264 export reached the end but left no file. All eight jumps worked in a fresh session, and another export with the same settings succeeded.",
   snag: "We haven’t cut a full film by hand in FilmCraft or tested how it recovers after a crash, so start with a short project and keep copies.",
   comparison: "Features",
   tradeoff:
@@ -118,15 +118,15 @@ export const filmcraft: AppGuide = {
         {
           app: "Premiere project (.prproj)",
           cells: [
-            { status: "unknown", text: "No documented import" },
-            "We haven’t tested opening a native project directly in FilmCraft 0.21.1.",
+            { status: "missing", text: "Not supported" },
+            "FilmCraft web 0.21.1 says it doesn’t recognize the format. Its makers describe partial support in a later test build we haven’t tried.",
           ],
         },
         {
           app: "Exported timeline (OpenTimelineIO)",
           cells: [
             { status: "missing", text: "0 of 12 intact" },
-            "The web edition opened all 12 timelines we made in Premiere but couldn’t link the footage.",
+            "The web edition opened all 12 timelines but couldn’t link the footage. We made these timelines ourselves, so they don’t count toward the grade.",
           ],
         },
         {
@@ -204,7 +204,7 @@ export const filmcraft: AppGuide = {
   studies: {},
   notes: {
     prproj:
-      "FilmCraft 0.21.1 requires an exported sequence. The makers describe partial project import in later test builds, which we haven’t tried.",
+      "FilmCraft web 0.21.1 doesn’t support Premiere project files. Its makers describe partial import in a later test build we haven’t tried.",
     multicam:
       "FilmCraft’s documentation describes multicam editing. We found the multicam controls in Premiere but didn’t cut between cameras.",
     nest: "FilmCraft’s guide describes nested sequences. In Premiere we checked the controls for nesting clips.",
@@ -227,6 +227,9 @@ export const filmcraft: AppGuide = {
       "We tried Premiere’s wheels and scopes. We saw the scopes in FilmCraft and checked its color wheels in the documentation.",
   },
   method: [
+    [
+      "For Compatibility, we checked the formats FilmCraft web 0.21.1 accepts and tried three public Premiere projects on macOS 26.6.2. The importer doesn’t support .prproj files. All three gave a format error before any clips appeared. That’s why the grade is D. The separate OpenTimelineIO results below don’t affect it.",
+    ],
     [
       "Get installs FilmCraft 0.21.1’s web edition. We ran it in Chrome on a Mac outside the desktop app. We planned 20 different timelines using public video clips and built them with a script. In an order we’d set beforehand, we exported timelines from Premiere Pro and tested the first 12 in FilmCraft. They aren’t projects downloaded from other people. None of the 12 opened correctly in FilmCraft’s web edition: the timelines opened but their clips stayed missing, even after we used FilmCraft’s Locate command to find them. You can replace a missing shot by hand, one at a time. FilmCraft has two commands for that, and From Bin started the third shot of one project at the clip’s start instead of 16 seconds, while Match Frame got all four shots right after we set each position in the app. We gave FilmCraft half a point for timeline exchange. In our scripted check on a Mac, we imported an eight-second OpenTimelineIO file we made ourselves. FilmCraft kept the cut at four seconds but couldn’t link the two clips, even when we loaded them first. We didn’t test a round trip to Premiere in this check. That half point, instead of a full point, dropped FilmCraft’s Features grade here from B to C. A script imported two SRT captions, saved them as a separate file and burned them into ten-second MP4 and MOV exports with test tones. We checked the words and sound at two and seven seconds. The two 4K interruptions were in the web edition of FilmCraft 0.21.1. We also checked Ultra Key in the preview and exported MOV. We edited a caption in the standalone FilmCraft 0.21.1 Mac app and checked its silent MP4 and MOV exports. We built the pictured projects with FilmCraft’s command-line tool and opened them in the Mac app. We used that tool to enlarge and reposition the aurora footage. It also opened one short film exported from Kdenlive as OpenTimelineIO and treated three unrecognized transitions as crossfades. Separately, we used it to export one FilmCraft edit as Final Cut Pro 7 XML and AAF and reopen both files. We checked the other FilmCraft features in its workspaces and versioned documentation. In Premiere Pro 27.0.1 we tried captions, SRT files, color controls, keyframes, a mask on one frame and timeline import. We checked its other controls in menus and documentation.",
     ],

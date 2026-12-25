@@ -237,7 +237,30 @@ export const tinypngAlternatives: AlternativesGuide = {
   ],
   compatibility: {
     heading: "Can Squoosh open iPhone photos and other formats?",
-    body: "Squoosh relies on your browser to read HEIC photos. **If a photo won’t open, export a JPEG copy first.** For an SVG logo, keep the original drawing. Squoosh saves a picture made of pixels, so you can’t enlarge it indefinitely without losing sharpness. MAZANOKE opens HEIC photos itself and can save them as JPG, PNG or WebP. An SVG logo also comes out of MAZANOKE as a PNG picture, so keep the original drawing there too.",
+    table: {
+      takeaway: "Keep the original SVG for logos either way.",
+      columns: ["HEIC photo", "SVG logo", "What to expect"],
+      rows: [
+        {
+          app: "MAZANOKE",
+          cells: [
+            { status: "verified", text: "Opens HEIC itself" },
+            { status: "partial", text: "Saved back as PNG" },
+            "Saves JPG, PNG, WebP or ICO. An SVG comes out as a PNG picture, so it cannot be enlarged indefinitely.",
+          ],
+        },
+        {
+          app: "Squoosh",
+          cells: [
+            { status: "partial", text: "Browser dependent" },
+            { status: "partial", text: "Saved back as pixels" },
+            "You compare the original with the smaller copy in your browser before you download.",
+          ],
+        },
+      ],
+      caption: "HEIC opening in Squoosh depends on your browser.",
+    },
+    body: "**If a photo will not open in Squoosh, export a JPEG copy first.** Neither app saves an SVG logo back as a drawing.",
     evidence: {
       label: "Why HEIC depends on your browser",
       href: "https://github.com/GoogleChromeLabs/squoosh/issues/1466",

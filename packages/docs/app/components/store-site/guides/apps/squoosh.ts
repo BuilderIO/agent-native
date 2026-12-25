@@ -8,7 +8,7 @@ export const squoosh: AppGuide = {
   path: "/apps/reviews/squoosh/",
   title: "Squoosh review: Can it replace TinyPNG in 2027?",
   description:
-    "Squoosh suits anyone who wants one picture small and still sharp, without uploading it. Keep TinyPNG if you have a whole folder of pictures to shrink.",
+    "Squoosh is a free picture shrinker that works in your browser, with the before-and-after side by side. Shrinking a whole folder is where TinyPNG differs.",
   verdict: {
     intro:
       "How small can you make the photo at the top of your page before its edges start to blur? **Squoosh lets you check before you save.** TinyPNG chooses the settings for you and can shrink a whole batch at once.",
@@ -26,7 +26,7 @@ export const squoosh: AppGuide = {
   edition: "December 2026 · Squoosh web app",
   choice: "A free, open-source picture shrinker that works in your browser",
   reason:
-    "Squoosh shows you what you lose before you save, and your picture stays on your computer. That makes it the better choice for the pictures you care about most.",
+    "Squoosh shows what you lose before you save, and your picture stays on your computer. One picture at a time is the price of that control.",
   slides: [clipSlide(squooshQuality), clipSlide(squooshResize)],
   headline: "How much control do you want over file size?",
   body: "TinyPNG picks the settings for you. In Squoosh, **adjust the quality and compare the two versions** before you save. MozJPEG saves a JPEG and OxiPNG saves a PNG.",
@@ -38,7 +38,36 @@ export const squoosh: AppGuide = {
     "Squoosh gives you control over quality, dimensions and format. **TinyPNG can also remove backgrounds and compress pictures as you add them to WordPress.**",
   compatibility: {
     heading: "Can Squoosh open iPhone photos and other formats?",
-    body: "Squoosh relies on your browser to open HEIC photos. **If a photo won’t open, export a JPEG copy first.** Keep the original if you open an SVG logo, too. Squoosh saves a picture made of pixels instead of an editable drawing.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Keep the original, and export a JPEG copy first when a photo won’t open.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "iPhone HEIC photo in",
+          cells: [
+            { status: "partial", text: "Browser-dependent" },
+            "Squoosh relies on your browser to open HEIC photos.",
+          ],
+        },
+        {
+          app: "SVG logo in, saved out",
+          cells: [
+            { status: "partial", text: "Saved as pixels" },
+            "Squoosh saves a picture made of pixels instead of an editable drawing.",
+          ],
+        },
+        {
+          app: "Transparent picture out",
+          cells: [
+            { status: "verified", text: "OxiPNG/WebP keep transparency" },
+            "JPEG cannot keep a transparent background. If Reduce palette is on, check edges and colors before saving.",
+          ],
+        },
+      ],
+    },
+    body: "",
     evidence: {
       label: "Why HEIC depends on your browser",
       href: "https://github.com/GoogleChromeLabs/squoosh/issues/1466",
@@ -80,7 +109,7 @@ export const squoosh: AppGuide = {
       blocks: [
         {
           text: [
-            "Not on its own. This is the best reason to keep TinyPNG, which takes 20 pictures a session for free. **The free Compress multiple images mod works in Agent-Native.** Open several photos, check each one and save them together. It saves JPEGs only, so do everything else one by one.",
+            "Not on its own. Batch shrinking is where TinyPNG pulls ahead: 20 pictures a session for free. **The free Compress multiple images mod works in Agent-Native.** Open several photos, check each one and save them together. It saves JPEGs only, so do everything else one by one.",
           ],
         },
         {
