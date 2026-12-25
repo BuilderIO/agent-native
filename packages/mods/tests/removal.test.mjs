@@ -105,6 +105,7 @@ async function editor(t, files) {
   };
   return {
     base,
+    indexed: git,
     run,
     save,
     // The person edits the installed app.
@@ -391,4 +392,35 @@ it("A mod an agent placed elsewhere comes off after more edits", async (t) => {
   state = await edit(state, { "a.ts": "import mine;\n" + mine(added) });
   state = await run(state, "remove", mod);
   assert.equal(await read(state), "import mine;\n" + mine(items));
+});
+
+it("A draft can move a whole function but cannot substitute a commented copy", async (t) => {
+  const { changesBetween, doesOnly } = await import("../desktop/place.ts");
+  const original = list("menu", items);
+  const modified = list("menu", added);
+  const { base, save, indexed } = await editor(t, { "a.ts": original });
+  const tree = (text) => save({ "a.ts": text });
+  const repo = { indexed };
+  const changes = await changesBetween(
+    repo,
+    base,
+    await tree(modified),
+    "draft",
+  );
+  for (const [wrap, expected] of [
+    [(text) => "// moved\n" + text, true],
+    [(text) => "/*\n" + text + "*/\n" + list("menu", ["mine"]), false],
+    [(text) => text + "/*\n" + original + "*/\n", false],
+    [(text) => text + "function other() {\n" + original + "}\n", false],
+  ]) {
+    assert.equal(
+      await doesOnly(
+        repo,
+        await tree(wrap(original)),
+        await tree(wrap(modified)),
+        changes,
+      ),
+      expected,
+    );
+  }
 });
