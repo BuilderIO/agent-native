@@ -4,6 +4,11 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const afterEffectsAlternatives: AlternativesGuide = {
   slug: "after-effects",
+  credits: [
+    {
+      text: "EffectCraft Speed Graph picture: EffectCraft 0.26.0, our own motion with the Speed Graph open.",
+    },
+  ],
   lead: "EffectCraft puts layers and keyframes on a timeline much like the one in After Effects, while HyperFrames builds the animation from a web page. **What happens when a client wants the project file as well as the finished film?**",
   overview:
     "Choose EffectCraft if you make titles and layered graphics for your own channel or company. Choose HyperFrames if you make the same video over and over with new words or numbers. **Stay with After Effects if clients send you .aep files or your look depends on paid plug-ins.**",
@@ -88,7 +93,15 @@ export const afterEffectsAlternatives: AlternativesGuide = {
         "**EffectCraft’s import guide lists support for .aep and .aepx projects.** It describes a warning before import so you can check which effects you’ll need to rebuild. When we chose the missing clips again and saved our 20 test projects, every one lost video layers or showed color bars in After Effects.",
       good: "EffectCraft’s documentation lists track mattes, motion blur, tracking, keying and 3D cameras. We used EffectCraft’s 0.27.0 command-line tool on a Mac to export **a transparent ProRes 4444 title**.",
       bad: "**EffectCraft’s makers call it an alpha and don’t recommend it for paid client work yet.** It can’t run After Effects plug-ins or load .ffx presets, so a look built on a paid plug-in or a preset pack needs rebuilding. Memory use while rendering is a known sore spot too.",
-      slides: [clipSlide(effectcraftIntro)],
+      slides: [
+        clipSlide(effectcraftIntro),
+        {
+          src: "/store-preview/guides/after-effects/effectcraft-graph.webp?v=e81e04fa06",
+          width: 1440,
+          height: 900,
+          alt: "EffectCraft 0.26.0 showing the Signal Sweep animation with the Speed graph and velocity handles open below the timeline",
+        },
+      ],
       review: {
         intro:
           "EffectCraft uses the same basic tools as After Effects. You arrange layers on a timeline and set keyframes to move them. Its makers still call it an alpha, so try a personal project first.",

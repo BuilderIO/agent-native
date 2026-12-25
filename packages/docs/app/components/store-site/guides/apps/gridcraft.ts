@@ -123,11 +123,11 @@ export const gridcraft: AppGuide = {
           images: [
             {
               label: "GridCraft",
-              detail: "Mac app",
-              src: "/store-preview/guides/gridcraft/pivot-gridcraft.webp",
+              detail: "Web edition 0.20.0",
+              src: "/store-preview/guides/gridcraft/pivot-gridcraft.webp?v=71e189e418",
               alt: "A PivotTable in GridCraft adding up sales by region and month, with the list of fields beside it",
-              width: 2660,
-              height: 1800,
+              width: 1440,
+              height: 900,
             },
             {
               label: "Microsoft Excel",

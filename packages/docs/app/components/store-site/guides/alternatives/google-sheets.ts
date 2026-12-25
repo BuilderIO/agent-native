@@ -8,7 +8,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       text: "Univer Sheets bird-counts picture: Univer Sheets 1.6.3 in a plain test page of ours. The version from our Store looks a little different. The bird counts are made up.",
     },
     {
-      text: "GridCraft pictures: the bird-counts table is GridCraft in Chrome and the counts are made up. The PivotTable picture is GridCraft’s Mac app; our Store installs the web version, and the sales list is made up.",
+      text: "GridCraft pictures: the bird-counts table is GridCraft in Chrome and the counts are made up. The PivotTable picture is GridCraft web 0.20.0 (the edition our Store installs), and the sales list is made up.",
     },
   ],
   lead: "Google Sheets lets a team edit one spreadsheet from a single link. What happens to your formulas and the people you share with if you move to a file on your computer in **GridCraft**, or build **Univer Sheets** into your own app?",
@@ -108,12 +108,11 @@ export const googleSheetsAlternatives: AlternativesGuide = {
           height: 920,
         },
         {
-          src: "/store-preview/guides/gridcraft/pivot-gridcraft.webp",
+          src: "/store-preview/guides/gridcraft/pivot-gridcraft.webp?v=71e189e418",
           alt: "A PivotTable in GridCraft adding up sales by region and month, with the list of fields beside it",
-          caption:
-            "This is GridCraft’s Mac app. Our Store installs the web version. The sales list is made up.",
-          width: 2660,
-          height: 1800,
+          caption: "Made-up sales list in GridCraft web 0.20.0.",
+          width: 1440,
+          height: 900,
         },
       ],
       review: {
