@@ -18,6 +18,26 @@ export const autocad: OriginalGuide = {
       height: 668,
     },
   ],
-  studies: [],
+  studies: [
+    {
+      kind: "images",
+      id: "librecad-stretch-dimensions",
+      heading: "Does a new measurement mean the part still fits?",
+      body: "**Check the outline as well as the number.** Our first stretch in LibreCAD left the old measurement in place. The next changed 37 to 47, but the upright edges now sloped. Include the points that define the dimension when selecting what to stretch.",
+      images: [
+        {
+          label: "LibreCAD, before stretching",
+          src: "/store-preview/guides/librecad-review/hub.webp",
+          alt: "The section on the right in LibreCAD has an upright step and a dimension of 37",
+        },
+        {
+          label: "LibreCAD, after stretching",
+          src: "/store-preview/guides/librecad-review/recovery.webp",
+          alt: "The section in LibreCAD now reads 47, with sloping shoulders where the step used to be square",
+        },
+      ],
+      credit: ["Our own drawing, CC0."],
+    },
+  ],
   choices: [],
 };

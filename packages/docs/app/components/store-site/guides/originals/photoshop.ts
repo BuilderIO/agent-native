@@ -131,5 +131,98 @@ export const photoshop: OriginalGuide = {
         href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/template-edits.md#opening-photocrafts-revision-in-photoshop",
       },
     },
+    {
+      kind: "images",
+      id: "photocraft-cutouts",
+      heading: "Which cutout keeps the fine feathers?",
+      body: "Photoshop kept the wispy feathers around the owl’s face in one click. **PhotoCraft left much of the background in place.** Drawing a box around the owl helped but clipped fine feathers. Compositor removed nearly all the background, leaving a thin rim and a patch between the ear feathers. These are the Mac apps, PhotoCraft 0.24.6 and Compositor 2.1.1.",
+      images: [
+        {
+          label: "Photoshop, one click",
+          src: "/store-preview/guides/photocraft/photoshop-cutout.webp",
+          alt: "An owl cut out cleanly in Photoshop, with its layer mask showing in the Properties panel",
+          width: 2000,
+          height: 1250,
+        },
+        {
+          label: "PhotoCraft, one click",
+          src: "/store-preview/guides/photocraft/photocraft-cutout.webp",
+          alt: "The same owl in PhotoCraft after one click, with most of the background still attached",
+          width: 2000,
+          height: 1250,
+        },
+        {
+          label: "PhotoCraft, with a box",
+          src: "/store-preview/guides/photocraft/photocraft-cutout-box.webp",
+          alt: "The owl in PhotoCraft after drawing a box around it, with background left behind the head and between the ears",
+          width: 2000,
+          height: 1250,
+        },
+        {
+          label: "Compositor, Remove Background, Basic",
+          src: "/store-preview/guides/compositor/cutout.webp",
+          alt: "The same owl cut out in Compositor, with a patch of background left between the feathers of the left ear",
+          width: 2000,
+          height: 1250,
+        },
+      ],
+      credit: [
+        "Photo: ",
+        {
+          text: "Bubo bubo portrait",
+          href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
+        },
+        " by indygnome, ",
+        {
+          text: "CC BY 2.0",
+          href: "https://creativecommons.org/licenses/by/2.0/",
+        },
+        ". Background removed.",
+      ],
+    },
+    {
+      kind: "images",
+      id: "compositor-removing-objects",
+      heading: "How much work is left after removing a large object?",
+      body: "**Look at the hillside behind the bus.** Photoshop filled in the desert convincingly. Compositor cut the hill off sharply and smudged the sky. PhotoCraft repeated patches of rock and left an outline to clean up. Small bright stars against a soft background came out cleanly in all three Mac apps.",
+      images: [
+        {
+          label: "Original",
+          src: "/store-preview/guides/compositor/remove-before.webp",
+          alt: "An abandoned bus in the desert, outlined with the Lasso in Compositor",
+          width: 2000,
+          height: 1250,
+        },
+        {
+          label: "Photoshop",
+          src: "/store-preview/guides/photocraft/photoshop-remove-after.webp",
+          alt: "The bus replaced with desert ground in Photoshop",
+          width: 2000,
+          height: 1250,
+        },
+        {
+          label: "Compositor",
+          src: "/store-preview/guides/compositor/remove-after.webp",
+          alt: "The bus replaced with desert ground in Compositor, with a hill cut off sharply and a pale, smudged patch of sky",
+          width: 2000,
+          height: 1250,
+        },
+        {
+          label: "PhotoCraft",
+          src: "/store-preview/guides/photocraft/photocraft-remove-after.webp",
+          alt: "The bus covered with rough, repeated rock in PhotoCraft",
+          width: 2000,
+          height: 1250,
+        },
+      ],
+      credit: [
+        "Photo: ",
+        {
+          text: "Abandoned bus in San Pedro de Atacama",
+          href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
+        },
+        " by Pablo Garcia Saldaña, CC0, cropped and retouched.",
+      ],
+    },
   ],
 };

@@ -66,5 +66,64 @@ export const lightroom: OriginalGuide = {
     ],
   ],
   guideLink: "Compare free Lightroom alternatives",
-  studies: [],
+  studies: [
+    {
+      kind: "images",
+      id: "lightcraft-darken-the-sky",
+      heading: "Can you darken the sky without touching the flowers?",
+      body: "**A gradient lets the adjustment fade out above the flowers.** The red overlay in LightCraft for Mac shows where the sky will darken. We placed a similar gradient by hand in Lightroom, so the two masks cover slightly different areas.",
+      images: [
+        {
+          label: "LightCraft for Mac",
+          src: "/store-preview/guides/lightroom/mask-lightcraft.webp",
+          alt: "The heath photo in LightCraft with a red overlay across the sky and a panel of mask tools",
+          width: 2160,
+          height: 1350,
+        },
+      ],
+      credit: [
+        "Photo: ",
+        {
+          text: "Kees, CC0",
+          href: "https://discuss.pixls.us/t/13804",
+        },
+        ". Small photos: ",
+        {
+          text: "eagle owl by indygnome",
+          href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
+        },
+        " (",
+        {
+          text: "CC BY 2.0",
+          href: "https://creativecommons.org/licenses/by/2.0/",
+        },
+        "), ",
+        {
+          text: "Omega Nebula by ESA, NASA, J. Hester (Arizona State University)",
+          href: "https://esahubble.org/images/heic0305a/",
+        },
+        " and ",
+        {
+          text: "Bug Nebula by ESA/NASA & Albert Zijlstra",
+          href: "https://esahubble.org/images/heic0407a/",
+        },
+        " (both ",
+        {
+          text: "CC BY 4.0",
+          href: "https://creativecommons.org/licenses/by/4.0/",
+        },
+        "), ",
+        {
+          text: "desert bus by Pablo Garcia Saldaña",
+          href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
+        },
+        " and ",
+        {
+          text: "arctic fox by Jonatan Pie",
+          href: "https://commons.wikimedia.org/wiki/File:Vulpes_lagopus_in_Iceland.jpg",
+        },
+        " (both CC0).",
+      ],
+    },
+  ],
 };
