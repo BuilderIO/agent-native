@@ -238,6 +238,19 @@ test("NoteCraft 0.0.42 base patch fixes web export and stays within Desktop path
     "001-web-build.patch must patch vendor/eframe/src/web/events.rs",
   );
   assert.match(eframeEventsDiff, /!event\.is_trusted\(\)/);
+  // The web runner must finish queued edits before the next shortcut or press.
+  assert.match(
+    eframeEventsDiff,
+    /finish_pending_edits\(runner\);\n\+    }\n +runner\.input\.set_modifiers/,
+  );
+  assert.match(
+    eframeEventsDiff,
+    /finish_pending_edits\(runner\);\n +let modifiers = modifiers_from_mouse_event/,
+  );
+  assert.match(
+    eframeEventsDiff,
+    /finish_pending_edits\(runner\);\n\+ +push_touches\(runner, egui::TouchPhase::Start/,
+  );
 
   const containersDiff = patchSection(
     patch,

@@ -4420,7 +4420,7 @@ index 2e86d5c..e33835f 100644
  components = ["clippy", "rustfmt"]
  profile = "minimal"
 diff --git a/vendor/eframe/src/web/events.rs b/vendor/eframe/src/web/events.rs
-index ace7ed5..ca8ce88 100644
+index ace7ed5..84b33f4 100644
 --- a/vendor/eframe/src/web/events.rs
 +++ b/vendor/eframe/src/web/events.rs
 @@ -92,6 +92,7 @@ pub(crate) fn install_event_handlers(runner_ref: &WebRunner) -> Result<(), JsVal
@@ -4431,7 +4431,51 @@ index ace7ed5..ca8ce88 100644
      install_mouseleave(runner_ref, &canvas)?;
  
      install_touchstart(runner_ref, &canvas)?;
-@@ -368,8 +369,8 @@ fn install_copy_cut_paste(runner_ref: &WebRunner, target: &EventTarget) -> Resul
+@@ -143,6 +144,29 @@ fn install_blur_focus(runner_ref: &WebRunner, target: &EventTarget) -> Result<()
+     Ok(())
+ }
+
++// A press can move focus or save before the old text field sees this frame's input.
++// Run the pending edits with their original focus and modifiers first.
++fn finish_pending_edits(runner: &mut AppRunner) {
++    use egui::{Event, Key};
++
++    if runner.input.raw.events.iter().any(|event| {
++        matches!(
++            event,
++            Event::Text(_)
++                | Event::Paste(_)
++                | Event::Cut
++                | Event::Ime(_)
++                | Event::Key {
++                    key: Key::Backspace | Key::Delete,
++                    pressed: true,
++                    ..
++                }
++        )
++    }) {
++        runner.logic();
++    }
++}
++
+ fn install_keydown(runner_ref: &WebRunner, target: &EventTarget) -> Result<(), JsValue> {
+     runner_ref.add_event_listener(
+         target,
+@@ -191,9 +215,12 @@ pub(crate) fn on_keydown(event: web_sys::KeyboardEvent, runner: &mut AppRunner)
+     }
+
+     let modifiers = modifiers_from_kb_event(&event);
++    let key = event.key();
++    if modifiers.command || matches!(key.as_str(), "Tab" | "Escape") {
++        finish_pending_edits(runner);
++    }
+     runner.input.set_modifiers(modifiers);
+
+-    let key = event.key();
+     let logical_key = translate_key(&key);
+     let physical_key = translate_key(&event.code());
+
+@@ -368,8 +395,8 @@ fn install_copy_cut_paste(runner_ref: &WebRunner, target: &EventTarget) -> Resul
      })?;
  
      runner_ref.add_event_listener(target, "cut", |event: web_sys::ClipboardEvent, runner| {
@@ -4442,7 +4486,7 @@ index ace7ed5..ca8ce88 100644
          }
  
          runner.input.raw.events.push(egui::Event::Cut);
-@@ -392,8 +393,8 @@ fn install_copy_cut_paste(runner_ref: &WebRunner, target: &EventTarget) -> Resul
+@@ -392,8 +419,8 @@ fn install_copy_cut_paste(runner_ref: &WebRunner, target: &EventTarget) -> Resul
      })?;
  
      runner_ref.add_event_listener(target, "copy", |event: web_sys::ClipboardEvent, runner| {
@@ -4453,7 +4497,7 @@ index ace7ed5..ca8ce88 100644
          }
  
          runner.input.raw.events.push(egui::Event::Copy);
-@@ -531,17 +532,79 @@ fn prevent_default_and_stop_propagation(
+@@ -531,17 +558,80 @@ fn prevent_default_and_stop_propagation(
      Ok(())
  }
  
@@ -4521,6 +4565,7 @@ index ace7ed5..ca8ce88 100644
 +            if event.pointer_type() == "touch" {
 +                return;
 +            }
++            finish_pending_edits(runner);
              let modifiers = modifiers_from_mouse_event(&event);
              runner.input.set_modifiers(modifiers);
              let mut should_stop_propagation = true;
@@ -4533,7 +4578,7 @@ index ace7ed5..ca8ce88 100644
                  let egui_event = egui::Event::PointerButton {
                      pos,
                      button,
-@@ -573,6 +636,9 @@ fn install_pointerup(runner_ref: &WebRunner, target: &EventTarget) -> Result<(),
+@@ -573,6 +663,9 @@ fn install_pointerup(runner_ref: &WebRunner, target: &EventTarget) -> Result<(),
          target,
          "pointerup",
          |event: web_sys::PointerEvent, runner| {
@@ -4543,7 +4588,7 @@ index ace7ed5..ca8ce88 100644
              let modifiers = modifiers_from_mouse_event(&event);
              runner.input.set_modifiers(modifiers);
  
-@@ -584,6 +650,9 @@ fn install_pointerup(runner_ref: &WebRunner, target: &EventTarget) -> Result<(),
+@@ -584,6 +677,9 @@ fn install_pointerup(runner_ref: &WebRunner, target: &EventTarget) -> Result<(),
              ) && let Some(button) = button_from_mouse_event(&event)
              {
                  let modifiers = runner.input.modifiers;
@@ -4553,15 +4598,16 @@ index ace7ed5..ca8ce88 100644
                  let egui_event = egui::Event::PointerButton {
                      pos,
                      button,
-@@ -702,6 +771,7 @@ fn install_touchstart(runner_ref: &WebRunner, target: &EventTarget) -> Result<()
+@@ -702,6 +798,8 @@ fn install_touchstart(runner_ref: &WebRunner, target: &EventTarget) -> Result<()
          |event: web_sys::TouchEvent, runner| {
              let mut should_stop_propagation = true;
              let mut should_prevent_default = true;
++            finish_pending_edits(runner);
 +            push_touches(runner, egui::TouchPhase::Start, &event);
              if let Some((pos, _)) = primary_touch_pos(runner, &event) {
                  let egui_event = egui::Event::PointerButton {
                      pos,
-@@ -713,8 +783,6 @@ fn install_touchstart(runner_ref: &WebRunner, target: &EventTarget) -> Result<()
+@@ -713,8 +811,6 @@ fn install_touchstart(runner_ref: &WebRunner, target: &EventTarget) -> Result<()
                  should_prevent_default = (runner.web_options.should_prevent_default)(&egui_event);
                  runner.input.raw.events.push(egui_event);
              }
@@ -4570,7 +4616,7 @@ index ace7ed5..ca8ce88 100644
              runner.needs_repaint.repaint_asap();
  
              // Use web options to tell if the web event should be propagated to parent elements based on the egui event.
-@@ -737,12 +805,11 @@ fn install_touchmove(runner_ref: &WebRunner, target: &EventTarget) -> Result<(),
+@@ -737,12 +833,11 @@ fn install_touchmove(runner_ref: &WebRunner, target: &EventTarget) -> Result<(),
                  egui::pos2(touch.client_x() as f32, touch.client_y() as f32),
              )
          {
@@ -4584,7 +4630,7 @@ index ace7ed5..ca8ce88 100644
              runner.needs_repaint.repaint();
  
              // Use web options to tell if the web event should be propagated to parent elements based on the egui event.
-@@ -768,6 +835,7 @@ fn install_touchend(runner_ref: &WebRunner, target: &EventTarget) -> Result<(),
+@@ -768,6 +863,7 @@ fn install_touchend(runner_ref: &WebRunner, target: &EventTarget) -> Result<(),
              // First release mouse to click:
              let mut should_stop_propagation = true;
              let mut should_prevent_default = true;
@@ -4592,7 +4638,7 @@ index ace7ed5..ca8ce88 100644
              let egui_event = egui::Event::PointerButton {
                  pos,
                  button: egui::PointerButton::Primary,
-@@ -784,8 +852,6 @@ fn install_touchend(runner_ref: &WebRunner, target: &EventTarget) -> Result<(),
+@@ -784,8 +880,6 @@ fn install_touchend(runner_ref: &WebRunner, target: &EventTarget) -> Result<(),
                  (runner.web_options.should_prevent_default)(&egui::Event::PointerGone);
              runner.input.raw.events.push(egui::Event::PointerGone);
  
