@@ -46,11 +46,6 @@ export const reviewCardPictures: Partial<Record<string, CardPicture>> = {
     width: 2880,
     height: 1800,
   },
-  univer: {
-    src: "/store-preview/workflows/office-univer.webp",
-    width: 1440,
-    height: 915,
-  },
   zen: {
     src: "/store-preview/apps/zen.webp",
     width: 2176,

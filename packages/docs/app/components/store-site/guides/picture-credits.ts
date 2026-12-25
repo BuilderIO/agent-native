@@ -757,7 +757,7 @@ credits.set("/store-preview/apps/jsoncrack-clip.mp4", {
 credits.set("/store-preview/mods/univer-split-rows.mp4", {
   prefix: "",
   maker:
-    "Recorded in our pinned open-source Univer Sheets build with the Agent-Native Split rows mod (both Apache-2.0) using invented event and guest rows. The pointer in the clip was drawn in and follows the real mouse.",
+    "Univer Sheets with our Split rows mod (both Apache-2.0). The events and guests are made up. The pointer was drawn in and follows the real mouse.",
 });
 credits.set("/store-preview/apps/soundcraft-clip.mp4", {
   prefix: "",

@@ -105,14 +105,14 @@ const clips: Record<string, AppClip> = {
     poster: "/store-preview/apps/opendesign-clip.webp?v=ff17aec567",
     width: 1280,
     height: 800,
-    alt: "A Sonoran Studio hero page in OpenDesign with the Hero inspector open. The hero frame moves smoothly across the canvas and back to its starting position.",
+    alt: "A Sonoran Studio hero page in OpenDesign with the Hero inspector open. The hero photo slides down and right behind the text, then back.",
   },
   univer: {
     src: "/store-preview/mods/univer-split-rows.mp4?v=b61c3b32d5",
-    poster: "/store-preview/mods/univer-split-rows-result.webp?v=16afe460c4",
+    poster: "/store-preview/apps/univer-clip.webp?v=16afe460c4",
     width: 1280,
     height: 800,
-    alt: "Univer Sheets with comma-separated guest lists in one column. Running Split rows puts each guest on its own row in a new Split rows sheet, then returns to Sheet1.",
+    alt: "Univer Sheets with comma-separated guest lists in one column. Six of the seven lists are selected, and Split rows puts each of those guests on their own row in a new sheet. Then Sheet1 comes back.",
   },
   wordcraft: wordcraftReport,
 };

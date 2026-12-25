@@ -2559,3 +2559,7 @@ Clip on the OpenDesign app page, recorded by us on Dec 24, 2026. The poster is t
 Clip on the JSON Crack app page, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
   /store-preview/apps/jsoncrack-clip.mp4, jsoncrack-clip.webp
   Recorded on jsoncrack.com/editor with JSON Crack's built-in "fruits" sample dataset (Apache-2.0, github.com/AykutSarac/jsoncrack.com).
+
+Still for the clip on the Univer Sheets app page, the first frame of /store-preview/mods/univer-split-rows.mp4.
+  /store-preview/apps/univer-clip.webp
+  Univer Sheets with our Split rows mod (both Apache-2.0). The events and guests are made up. The pointer was drawn in and follows the real mouse.

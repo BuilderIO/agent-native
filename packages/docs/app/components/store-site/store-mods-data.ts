@@ -246,8 +246,8 @@ const siteClips: Record<string, ModClip> = {
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/univer-split-rows-result.webp?v=16afe460c4",
-      alt: "Univer Sheets with comma-separated guest lists in one column. Running Split rows puts each guest on its own row in a new Split rows sheet, then returns to Sheet1.",
+        "/store-preview/mods/univer-split-rows-result.webp?v=0ff2fc2add",
+      alt: "Univer Sheets with comma-separated guest lists in one column. Six of the seven lists are selected, and Split rows puts each of those guests on their own row in a new sheet. Then Sheet1 comes back.",
     },
   },
   "vscode-agent-workbench": {
