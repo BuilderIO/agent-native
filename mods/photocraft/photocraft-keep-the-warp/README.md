@@ -4,11 +4,11 @@ Replace the picture in a warped smart object and keep the bend.
 
 ## Behavior and checks
 
-Select the warped smart object in a PSD and choose **Replace Contents**. Pick a new picture. Check that it follows the same curve. Undo and redo the swap, then save and reopen the PSD. Repeat with a flat smart object.
+Select the warped smart object in a PSD and choose **Replace Contents**. Pick a new picture with different dimensions. Check that it follows the same curve. Undo and redo the swap, then save and reopen the PSD. Repeat with a flat smart object.
 
-The wave uses a 4 × 2 mesh. The patch also handles 2 × 4 meshes and the standard 4 × 4 mesh. Eight-point meshes with other dimensions are unsupported: they behave exactly as in stock PhotoCraft (the warp is not read). No other warp styles are changed.
+The wave uses a 4 × 2 mesh. The patch also handles 2 × 4 meshes and the standard 4 × 4 mesh. Eight-point meshes with other dimensions are unsupported: they behave exactly as in stock PhotoCraft (the warp is not read). The resize adjustment applies to Replace Contents. Relinking a file or saving edits to its contents uses PhotoCraft’s usual behavior.
 
-Run `cargo test --locked -p photocraft-io --lib linear_axis_in_a_custom_patch` and `cargo test --locked -p photocraft-engine-core --lib replacement_fits`.
+Run `cargo test --locked -p photocraft-io --lib linear_axis` and `cargo test --locked -p photocraft-engine-core --lib smart_cmds`.
 
 ## Source and adaptation
 
