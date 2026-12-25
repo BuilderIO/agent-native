@@ -1,4 +1,13 @@
 app,task,round,ms
+Codex CLI,Read and edit 40 files,1,4124.753
+Codex CLI,Read and edit 40 files,2,4167.491
+Codex CLI,Read and edit 40 files,3,4184.685
+Codex CLI,Read 200 files,1,11070.621
+Codex CLI,Read 200 files,2,11084.044
+Codex CLI,Read 200 files,3,11015.815
+Codex CLI,Search for 100 phrases,1,4467.619
+Codex CLI,Search for 100 phrases,2,4563.11
+Codex CLI,Search for 100 phrases,3,4487.123
 Claude Code,Read and edit 40 files,1,4228.430912999982
 Claude Code,Read and edit 40 files,2,4162.346171000019
 Claude Code,Read and edit 40 files,3,4166.841457999995
