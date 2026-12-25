@@ -1,4 +1,4 @@
-name: Temporary Zed screenshot mod check
+name: Temporary public Zed screenshot mod check
 
 on:
   push:
@@ -18,6 +18,7 @@ jobs:
     timeout-minutes: 170
     env:
       CHECK: .github/tmp-zed-shot
+      PUBLIC: "1"
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
@@ -47,20 +48,8 @@ jobs:
           system=/usr/bin:/bin:/usr/sbin:/sbin
           echo "BARE_PATH=$RUNNER_TEMP/bin:$node:$system" >> "$GITHUB_ENV"
           echo "README_PATH=$RUNNER_TEMP/bin:$node:$HOME/.cargo/bin:$RUNNER_TEMP/cmake:$system" >> "$GITHUB_ENV"
-      - name: Build an-mod from this commit in place of the npm release
-        working-directory: packages/mods
-        run: |
-          set -euo pipefail
-          npm install --prefix "$RUNNER_TEMP/build" --no-audit --no-fund --ignore-scripts typescript@5.9.3 @types/node@25.9.2
-          mv "$RUNNER_TEMP/build/node_modules" node_modules
-          node node_modules/typescript/bin/tsc
-          node scripts/snapshot.ts
-          cat > "$RUNNER_TEMP/bin/npx" <<SH
-          #!/bin/sh
-          if [ "\$1" = an-mod@latest ]; then shift; exec node "$PWD/dist/cli.js" "\$@"; fi
-          exec "$RUNNER_TEMP/node-v24.22.3-darwin-arm64/bin/npx" "\$@"
-          SH
-          chmod +x "$RUNNER_TEMP/bin/npx"
+      - name: Versions on npm
+        run: npm view an-mod@latest version && npm view @agent-native/mod@latest version
       - name: Prepare
         run: |
           mkdir "$RUNNER_TEMP/rust" && printf '[toolchain]\nchannel = "1.100.0"\n' > "$RUNNER_TEMP/rust/rust-toolchain.toml"
@@ -68,42 +57,21 @@ jobs:
           swiftc "$CHECK/ui.swift" -o "$RUNNER_TEMP/ui"
           swift "$CHECK/screen.swift"
           node "$CHECK/check.ts" prepare
-      - id: cache
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            ~/.agent-native
-            ${{ runner.temp }}/opened.json
-            ${{ runner.temp }}/evidence/facts.json
-          key: tmp-zed-shot-b-${{ hashFiles('mods/zed/zed-test-screenshot/changes.patch', 'packages/mods/src/native.ts') }}
       - name: Stop with a list of missing tools
-        if: steps.cache.outputs.cache-hit != 'true'
         run: node "$CHECK/check.ts" missing
       - name: Install by the README
-        if: steps.cache.outputs.cache-hit != 'true'
         run: node "$CHECK/check.ts" install
       - name: Show the end of a failed build
         if: failure()
         run: tail -c 6000 "$HOME/.agent-native/apps/zed/.git/agent-native/zed/home/an-mod-build.log" | sed "s#$HOME#HOME#g" || true
       - name: First launch
-        if: steps.cache.outputs.cache-hit != 'true'
         run: node "$CHECK/check.ts" first
-      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        if: success() && steps.cache.outputs.cache-hit != 'true'
-        with:
-          path: |
-            ~/.agent-native
-            ${{ runner.temp }}/opened.json
-            ${{ runner.temp }}/evidence/facts.json
-          key: ${{ steps.cache.outputs.cache-primary-key }}
       - name: Make a project with a screenshot test
         run: node "$CHECK/check.ts" project
       - name: Reopen without a rebuild and open the project
         run: node "$CHECK/check.ts" open
       - name: Failing test
         run: node "$CHECK/check.ts" fail
-      - name: Record
-        run: node "$CHECK/check.ts" film
       - name: Fixed test
         run: node "$CHECK/check.ts" fixed
       - name: Test folder and screenshot folder from the Playwright docs
