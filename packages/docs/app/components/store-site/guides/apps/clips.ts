@@ -30,14 +30,7 @@ export const clips: AppGuide = {
     alt: "The Copy chapters mod in Agent-Native Clips showing a list of chapter times and names",
     caption: "Shown with the Copy chapters mod.",
   },
-  slides: [
-    {
-      src: "/store-preview/mods/clips-loop-selection.webp",
-      alt: "The Loop selection mod in Agent-Native Clips showing a highlighted line of a transcript and a Stop looping button",
-      caption:
-        "The Loop selection mod for Agent-Native Clips repeats the part of the transcript you pick.",
-    },
-  ],
+  slides: [],
   headline: "Does Agent-Native Clips feel like Loom?",
   body: "As in Loom, you record your screen, stop and send a link. **Each recording has its own page** where people can react or leave a comment at a particular moment in the video.",
   result:
@@ -96,7 +89,7 @@ export const clips: AppGuide = {
   ],
   credits: [
     {
-      text: "Pictures: The Loop selection mod for Agent-Native Clips repeats the part of the transcript you pick. One picture is shown with the Copy chapters mod.",
+      text: "Pictures: One picture is shown with the Copy chapters mod.",
     },
   ],
   original: "loom",
@@ -111,6 +104,48 @@ export const clips: AppGuide = {
     linux:
       "Loom has a Chrome extension but no Linux app. On Linux, Clips records your microphone but can’t capture the computer’s own sound.",
   },
+  stories: [
+    {
+      kind: "story",
+      id: "comments",
+      heading: "Can people comment on one moment in your video?",
+      blocks: [
+        {
+          text: [
+            "Yes. **Each comment keeps its place in the recording.** In this made-up checkout walkthrough, one comment is at 0:10 and another at 0:15. Small markers on the timeline show where they are, and you can mark each one as resolved.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Agent-Native Clips",
+              src: "/store-preview/guides/loom-alternatives/clips-recording.png",
+              alt: "A checkout walkthrough playing in Agent-Native Clips, with a list of chapters below the video and two comments beside it",
+              width: 2880,
+              height: 1800,
+            },
+          ],
+        },
+        {
+          text: [
+            "The chapters are listed below the video. If you write up a recording somewhere else, the Copy chapters mod puts their times and names on your clipboard. AI titles, summaries and chapters can use credits.",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
+      id: "repeat",
+      heading: "Can you replay one part until you’ve got it?",
+      blocks: [
+        {
+          text: [
+            "Yes, with the Loop selection mod. Highlight a line of the transcript and **that part of the video repeats until you stop it.** It’s handy when you’re following steps or writing down exactly what someone said.",
+          ],
+        },
+      ],
+    },
+  ],
   studies: {},
   questions: [
     [
