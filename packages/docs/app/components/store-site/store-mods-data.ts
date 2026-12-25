@@ -191,6 +191,16 @@ const siteClips: Record<string, ModClip> = {
       alt: "In Squoosh, a snapdragons photo with a 50 KB limit drops to quality 21 and 49.9 kB, then returns to its earlier settings.",
     },
   },
+  "squoosh-choose-background": {
+    src: "/store-preview/mods/squoosh-choose-background.mp4?v=c9ea03110c",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/squoosh-choose-background-result.webp?v=4e677be96b",
+      alt: "A made-up harbor-logo.png image with a transparent top band in Squoosh, rendered black on the MozJPEG side. Turning Background on with #88C8F9 fills the transparent top with light blue and brings the output from 3.56 kB to 3.45 kB, then turning Background off restores the start.",
+    },
+  },
   "squoosh-presets": {
     src: "/store-preview/mods/squoosh-presets.mp4?v=9ae3950a90",
     width: 1280,

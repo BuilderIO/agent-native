@@ -522,3 +522,7 @@ openslide-loop-slides.mp4
 openslide-loop-slides-result.webp
 openslide-loop-slides-result-800.webp
   Recorded in Open Slide (MIT), Agent-Native version, with our Loop slides mod. We made the sample deck, and its claims and numbers are made up. We added the pointer and smoothed the playback.
+
+squoosh-choose-background.mp4
+squoosh-choose-background-result.webp
+  Recorded in Squoosh (Apache-2.0) with our Choose background mod on a sample logo we made. We added the pointer and trimmed pauses between clicks.

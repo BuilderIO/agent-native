@@ -1,3 +1,4 @@
+import { clipSlide, syncthingFolder } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -5,6 +6,7 @@ export const syncthing: AppGuide = {
   id: "syncthing",
   name: "Syncthing",
   path: "/apps/reviews/syncthing/",
+  opensWithClip: true,
   title: "Syncthing review 2027: Can it replace Dropbox?",
   description:
     "Syncthing suits people who want their own devices kept in step, with no account and no storage bill. Keep Dropbox if you send clients links.",
@@ -15,6 +17,7 @@ export const syncthing: AppGuide = {
   reason:
     "Syncthing keeps folders the same across your own computers, with no account and no storage bill.",
   slides: [
+    clipSlide(syncthingFolder),
     {
       src: "/store-preview/guides/dropbox/syncthing-dec23-folder-cropped.png",
       width: 1110,

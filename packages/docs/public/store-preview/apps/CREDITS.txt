@@ -2635,3 +2635,15 @@ code-server-fold-clip.webp
 code-server-fold-clip-640.webp
 code-server-fold-clip-960.webp
   Code-folding clip recorded in code-server 4.150.0 (MIT) on a sample TypeScript file we made. We added the pointer and trimmed pauses between actions.
+
+syncthing-clip.mp4
+syncthing-clip.webp
+  Recorded in Syncthing 2.2.0 (MPL-2.0) with a made-up Harbor notes folder. We added the pointer.
+
+openslide-notes-clip.mp4
+openslide-notes-clip.webp
+  Speaker-notes clip recorded in Open Slide (MIT), Agent-Native version. We made the sample deck, and its claims and numbers are made up. We added the pointer.
+
+Clip of adding a column in drawDB. The poster is the clip's first frame.
+  /store-preview/guides/drawdb/drawdb-edit-clip.mp4, drawdb-edit-clip.webp
+  Recorded in drawDB 0.20.0 (AGPL-3.0, https://github.com/drawdb-io/drawdb), Agent-Native version, with a botanic garden database we made up. We added the pointer and smoothed the playback.

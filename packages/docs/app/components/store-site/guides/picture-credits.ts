@@ -1129,10 +1129,22 @@ for (const file of [
   "/store-preview/guides/drawdb/drawdb-schema-clip.webp",
 ]) {
   credits.set(file, {
-    prefix: "Recorded in ",
+    prefix: "Schema-overview clip recorded in ",
     maker: "drawDB",
     href: "https://github.com/drawdb-io/drawdb",
     suffix: " (AGPL-3.0) using its built-in Airbnb database schema example.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/drawdb/drawdb-edit-clip.mp4",
+  "/store-preview/guides/drawdb/drawdb-edit-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Add-column clip recorded in ",
+    maker: "drawDB 0.20.0",
+    href: "https://github.com/drawdb-io/drawdb",
+    suffix:
+      " (AGPL-3.0), Agent-Native version, with a botanic garden database we made up. We added the pointer and smoothed the playback.",
   });
 }
 
@@ -1215,11 +1227,35 @@ for (const file of [
   "/store-preview/apps/openslide-clip.webp",
 ]) {
   credits.set(file, {
-    prefix: "Recorded in ",
+    prefix: "Slide-switching clip recorded in ",
     maker: "Open Slide",
     href: "https://github.com/open-slide/open-slide",
     suffix:
       " (MIT), Agent-Native version. We made the sample deck, and its claims and numbers are made up. We added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/openslide-notes-clip.mp4",
+  "/store-preview/apps/openslide-notes-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Speaker-notes clip recorded in ",
+    maker: "Open Slide",
+    href: "https://github.com/open-slide/open-slide",
+    suffix:
+      " (MIT), Agent-Native version. We made the sample deck, and its claims and numbers are made up. We added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/syncthing-clip.mp4",
+  "/store-preview/apps/syncthing-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Syncthing 2.2.0",
+    href: "https://github.com/syncthing/syncthing",
+    suffix:
+      " (MPL-2.0) with a made-up Harbor notes folder. We added the pointer.",
   });
 }
 for (const file of [
@@ -1363,6 +1399,18 @@ for (const file of [
     href: "https://github.com/open-slide/open-slide",
     suffix:
       " (MIT), Agent-Native version, with our Loop slides mod. We made the sample deck, and its claims and numbers are made up. We added the pointer and smoothed the playback.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/squoosh-choose-background.mp4",
+  "/store-preview/mods/squoosh-choose-background-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Squoosh",
+    href: "https://github.com/GoogleChromeLabs/squoosh",
+    suffix:
+      " (Apache-2.0) with our Choose background mod and a sample logo we made. We added the pointer and trimmed pauses between clicks.",
   });
 }
 

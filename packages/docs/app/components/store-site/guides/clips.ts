@@ -245,3 +245,27 @@ export const superProductivityPriority: StudyClip = {
   alt: "Three made-up tasks in Super Productivity’s Today view. Opening the detail panel for Draft field report sets its priority to High, then sets it back to None and closes the panel.",
   caption: "The tasks are made up.",
 };
+
+export const syncthingFolder: StudyClip = {
+  src: "/store-preview/apps/syncthing-clip.mp4?v=407a52c8ca",
+  poster: "/store-preview/apps/syncthing-clip.webp?v=dd578f4b04",
+  width: 1280,
+  height: 800,
+  alt: "Syncthing 2.2.0 on Studio Mac with no folders yet. Adding a made-up Harbor notes folder at /tmp/harbor-notes shows the new folder card, expands its details, then removes it to return to the start.",
+};
+
+export const drawdbEdit: StudyClip = {
+  src: "/store-preview/guides/drawdb/drawdb-edit-clip.mp4?v=1cf077bccc",
+  poster: "/store-preview/guides/drawdb/drawdb-edit-clip.webp?v=dcf2868a61",
+  width: 1280,
+  height: 800,
+  alt: "The made-up Botanic garden schema in drawDB. Expanding the gardens table in the sidebar and clicking Add column adds a fifth row to the table card and raises Problems from 0 to 2, then undoing and collapsing returns the schema to the start.",
+};
+
+export const openslideNotes: StudyClip = {
+  src: "/store-preview/apps/openslide-notes-clip.mp4?v=55460922e7",
+  poster: "/store-preview/apps/openslide-notes-clip.webp?v=bcb5874b44",
+  width: 1280,
+  height: 800,
+  alt: "Open Slide with the built-in Product Launch Brief sample deck. Opening the Notes bar shows speaker notes for slide 1, appends Ship Feb 18. to the end, removes that addition, and closes the Notes panel.",
+};

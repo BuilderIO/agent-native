@@ -1,3 +1,4 @@
+import { clipSlide, openslideNotes } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -14,6 +15,7 @@ export const openslide: AppGuide = {
   reason:
     "**Start with a new talk.** The Agent-Native version opens with a sample deck. For the AI agent, install Open Slide from a terminal.",
   slides: [
+    clipSlide(openslideNotes),
     {
       src: "/store-preview/guides/openslide-review/agent-openslide.webp",
       alt: "Open Slide’s Agent panel, where a request to make the cover feel warmer is being carried out by Claude Code",
