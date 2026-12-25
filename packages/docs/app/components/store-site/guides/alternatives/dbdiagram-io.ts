@@ -14,6 +14,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
     "drawDB redraws the diagram as you type DBML, the format dbdiagram.io uses, and lets you save a picture without signing in. ChartDB can start from SQL or a live database and writes SQL again, without an account. The risk in switching is losing a key or relationship you depend on, and a moved copy needs checking against the original DBML. Several people editing one diagram is where dbdiagram.io differs: a Personal Pro subscriber can invite up to four free editors to a diagram.",
   compatibility: {
     heading:
+      "Can you edit a diagram in drawDB or ChartDB and take it back to dbdiagram.io?",
     table: {
       takeaway: "Keep your original DBML until the moved copy reopens complete in both editors.",
       columns: ["DBML from dbdiagram.io", "Saving and reopening", "What to expect"],
@@ -32,7 +33,6 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
         },
       ],
     },
-      "Can you edit a diagram in drawDB or ChartDB and take it back to dbdiagram.io?",
     body: "**Keep a copy of your original DBML.** Table and column notes survive in drawDB’s DBML export; areas and sticky notes do not. In two drawDB exports an index still referred to a renamed column’s old name.",
     evidence: {
       label: "How we check file compatibility",
