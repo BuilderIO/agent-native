@@ -109,12 +109,12 @@ export const materialcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Only if they use MaterialCraft too.** You can turn settings into sliders, and anyone can open your project in a browser without an account. That works well for a small team that agrees on one app.",
+            "**Teammates can adjust your material in MaterialCraft or in TextureCraft’s desktop app.** Anyone can open your project in a browser without an account. To use the sliders in TextureCraft, they need both desktop apps installed.",
           ],
         },
         {
           text: [
-            "It won’t reach people working in Painter or a game engine. Designer’s SBSAR files carry the sliders into those apps, and MaterialCraft can’t make one. They’d get finished images, so every change comes back to you.",
+            "MaterialCraft can’t export an SBSAR file, so you can’t pass those sliders on to someone using Substance 3D Painter or a game engine plug-in. You can send finished texture images instead.",
           ],
         },
       ],
