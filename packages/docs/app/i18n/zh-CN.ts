@@ -567,10 +567,9 @@ const zhCN = {
       "univer-unpivot-columns": {
         task: "把月度列 Unpivot 成行",
         workflow:
-          "选择销售表，在上下文菜单中选择 Unpivot columns。保留 Customer 和 Region 作标识符。把两个新列命名为 Date 和 Sales，创建工作表前先看预览。现在每个月都有自己一行，客户仍附在旁边。",
-        alt: "新的销售工作表中，每位客户每月各占一行。",
-        beforeAlt:
-          "月度销售列旁是 Customer 和 Region 和 Date 和 Sales 字段的预览。",
+          "选择表格，在上下文菜单中选择 Unpivot columns。保留 Item 作标识符，查看实时预览，然后点击 Create sheet。现在每个月在新工作表中都有自己的一行，包含 Item、Date 和 Value，原表保持不变。",
+        alt: "新工作表中，每件物品每月各占一行，包含 Item、Date 和 Value 列。",
+        beforeAlt: "月度列旁是带预览的 Unpivot columns 面板。",
         link: "谈论把月度报表变成行的 Excel 讨论",
       },
       "zed-compare-syntax": {

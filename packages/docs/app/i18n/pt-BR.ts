@@ -617,10 +617,10 @@ const ptBR = {
       "univer-unpivot-columns": {
         task: "Transforme colunas mensais em linhas",
         workflow:
-          "Selecione a tabela de vendas e escolha Unpivot columns no menu de contexto. Mantenha Customer e Region como identificadores. Nomeie as duas novas colunas Date e Sales e verifique a pré-visualização antes de criar a planilha. Cada mês agora tem sua própria linha com o cliente ainda anexado.",
-        alt: "Na nova planilha de vendas, cada cliente tem uma linha por mês.",
+          "Selecione a tabela e escolha Unpivot columns no menu de contexto. Mantenha Item como identificador, verifique a pré-visualização ao vivo e clique em Create sheet. Cada mês agora tem sua própria linha com Item, Date e Value em uma nova planilha, e a original não muda.",
+        alt: "Na nova planilha, cada item tem uma linha por mês com as colunas Item, Date e Value.",
         beforeAlt:
-          "Colunas mensais de vendas ao lado de uma pré-visualização dos campos Customer, Region, Date e Sales.",
+          "Colunas mensais ao lado do painel Unpivot columns com sua pré-visualização.",
         link: "Uma discussão no Excel sobre transformar relatórios mensais em linhas",
       },
       "zed-compare-syntax": {

@@ -622,10 +622,10 @@ const frFR = {
       "univer-unpivot-columns": {
         task: "Transforme les colonnes mensuelles en lignes",
         workflow:
-          "Sélectionne le tableau des ventes et choisis Unpivot columns dans le menu contextuel. Garde Customer et Region comme identifiants. Nomme les deux nouvelles colonnes Date et Sales, puis vérifie l'aperçu avant de créer la feuille. Chaque mois a maintenant sa propre ligne avec le client toujours associé.",
-        alt: "Dans la nouvelle feuille de ventes, chaque client a une ligne par mois.",
+          "Sélectionne le tableau et choisis Unpivot columns dans le menu contextuel. Garde Item comme identifiant, vérifie l’aperçu en direct, puis clique sur Create sheet. Chaque mois a maintenant sa propre ligne avec Item, Date et Value sur une nouvelle feuille, et l’original ne change pas.",
+        alt: "Dans la nouvelle feuille, chaque article a une ligne par mois avec les colonnes Item, Date et Value.",
         beforeAlt:
-          "Colonnes de ventes mensuelles à côté d'un aperçu des champs Customer, Region, Date et Sales.",
+          "Colonnes mensuelles à côté du panneau Unpivot columns et de son aperçu.",
         link: "Une discussion Excel sur la transformation de rapports mensuels en lignes",
       },
       "zed-compare-syntax": {
