@@ -87,6 +87,7 @@ import {
 } from "../components/store-site/store-interface-sources";
 import { isModIndexable } from "../components/store-site/store-mod-details";
 import { modIntro } from "../components/store-site/store-mod-ideas";
+import { modsInOrder } from "../components/store-site/store-mod-order";
 import { modName } from "../components/store-site/store-mods-copy";
 import { storeModPath } from "../components/store-site/store-pages";
 import {
@@ -988,8 +989,10 @@ export function buildAlternativesPages(
             ...(decision && host === choice?.columns[0]
               ? [decision.example, ""]
               : []),
-            ...tasks
-              .filter((t) => t.host === host)
+            ...modsInOrder(
+              tasks.flatMap((t) => (t.host === host ? [t.mod] : [])),
+            )
+              .flatMap((mod) => tasks.filter((t) => t.mod === mod))
               .map(({ mod, summary }) => {
                 const name = modName(mod.id);
                 const label = isModIndexable(mod)

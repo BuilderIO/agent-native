@@ -14,6 +14,7 @@ import {
   storeFieldwork,
 } from "../../lib/store-fieldwork.server";
 import { guideScores } from "../../lib/store-report.server";
+import { reviews } from "./guides";
 import { guideData } from "./guides/comparisons";
 import { alternatives } from "./store-alternatives-data";
 import { UserFeedback } from "./store-community";
@@ -373,6 +374,35 @@ it("grades the four timed word processors on Word and leaves GenOffice Docs ungr
   expect(speed("GenOffice Docs")).toBeNull();
 });
 
+// oracle-change: AutoCAD and CADCraft completed the December 25 test. LibreCAD and QCAD weren’t in it.
+it("grades AutoCAD and CADCraft on one heavy drawing and leaves LibreCAD and QCAD ungraded", () => {
+  const guide = alternatives.find((page) => page.slug === "autocad");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeCloseTo(32.24, 2);
+  expect(originalScores).not.toHaveProperty("performanceRange");
+  const speed = (app: string) =>
+    rows.find((row) => row.app === app)?.performance;
+  expect(speed("CADCraft")).toBe(100);
+  expect(speed("LibreCAD")).toBeNull();
+  expect(speed("QCAD Community")).toBeNull();
+  expect(fieldwork?.trial?.runs.map(({ tasks }) => tasks.length)).toEqual([
+    4, 4,
+  ]);
+  const noteOn = (id: string) =>
+    guideScores(
+      guide,
+      reviews.find((review) => review.id === id),
+    ).originalScores.performanceNote;
+  // AutoCAD’s grade shows in these reviews too, so they say where it’s from.
+  for (const id of ["librecad", "qcad"])
+    expect(noteOn(id)).toBe(
+      "AutoCAD’s speed grade comes from our comparison with CADCraft. We haven’t timed LibreCAD or QCAD.",
+    );
+  expect(noteOn("cadcraft")).toBeUndefined();
+  expect(originalScores.performanceNote).toBeUndefined();
+});
+
 // oracle-change: The Sibelius comparison covers First only, separate from the full product grid.
 it.each([
   // oracle-change: The Excel guide dropped its old timings. It has none until the new ones are measured.
@@ -411,7 +441,7 @@ it.each([
 
 it.each([
   // oracle-change: The Excel guide has no timing section until its new timings are measured.
-  // oracle-change: The checked AutoCAD, SOLIDWORKS and Substance 3D Painter guides have no timing section, because nothing in them is timed.
+  // oracle-change: The checked SOLIDWORKS and Substance 3D Painter guides have no timing section, because nothing in them is timed.
   // oracle-change: Gmail, Superhuman and Google Calendar tests covered older app versions and were removed.
   // oracle-change: The checked Loom and Outlook guides have no timing section.
   // oracle-change: The checked Manus guide has no timing section at all, which is tested below.
@@ -504,12 +534,11 @@ it("grades VectorCraft and SVG-Edit on Illustrator and leaves Illustrator ungrad
   expect(timed[1]?.performance).toBeCloseTo(80.895, 2);
 });
 
-// oracle-change: These guides now bring their own checked page file, which has no timings.
+// oracle-change: These guides now bring their own checked page file, which has no timings. AutoCAD left this list when it was timed on December 25.
 it.each([
   "acrobat",
   "amplitude",
   "apple-notes",
-  "autocad",
   "notion",
   "onenote",
   "powerpoint",

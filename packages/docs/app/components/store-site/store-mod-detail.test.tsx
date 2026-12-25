@@ -29,7 +29,6 @@ import {
   modPicture,
   modPoster,
   mods,
-  modsForApp,
   modVideo,
   publicMods,
 } from "./store-mods-data";
@@ -246,9 +245,8 @@ it("offers View mod for Explode layers and Get mod for FigCraft's other mods", (
   expect(
     screen.getAllByText("View mod").map((link) => link.getAttribute("href")),
   ).toEqual(["/apps/mods/figcraft-explode-layers/"]);
-  expect(screen.getAllByText("Get mod")).toHaveLength(
-    modsForApp("figcraft").length - 1,
-  );
+  // oracle-change: FigCraft's other mods are icons under its four large ones.
+  expect(screen.getAllByText("Get mod")).toHaveLength(3);
 });
 
 it("shows NoteCraft's mods without Get buttons or an invitation to install", () => {
