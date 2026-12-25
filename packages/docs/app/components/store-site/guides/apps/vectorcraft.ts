@@ -32,12 +32,6 @@ export const vectorcraft: AppGuide = {
         license: "/store-preview/apps/CREDITS.txt",
       },
     },
-    {
-      src: "/store-preview/guides/illustrator/vectorcraft-logo.webp",
-      width: 1440,
-      height: 900,
-      alt: "VectorCraft 0.25.3 with a geometric mountain-and-sun logo selected and the Pathfinder panel open beside the artboard",
-    },
   ],
   credits: [
     {
@@ -149,6 +143,34 @@ export const vectorcraft: AppGuide = {
   original: "illustrator",
   studies: {},
   stories: [
+    {
+      kind: "story",
+      id: "logo",
+      heading: "Can you build a logo out of simple shapes?",
+      blocks: [
+        {
+          text: [
+            "Yes. Our logo has two mountains and a sun inside a ring. **Each part is still its own shape**, so you can move the sun or recolor one mountain without redrawing the rest. When you want a single outline, Pathfinder joins shapes together or cuts one out of another. The panel has the name Illustrator users will look for.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "VectorCraft",
+              src: "/store-preview/guides/illustrator/vectorcraft-logo.webp",
+              alt: "VectorCraft 0.25.3 with a geometric mountain-and-sun logo selected and the Pathfinder panel open beside the artboard",
+              width: 1440,
+              height: 900,
+            },
+          ],
+        },
+        {
+          text: [
+            "Send the finished logo as an SVG or PDF. VectorCraft can save an .ai file too, but its makers warn that layers and live effects may not survive.",
+          ],
+        },
+      ],
+    },
     {
       kind: "images",
       id: "trace-a-photo",

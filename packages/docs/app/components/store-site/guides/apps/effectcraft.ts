@@ -15,14 +15,7 @@ export const effectcraft: AppGuide = {
   reason:
     "EffectCraft’s documentation describes layers, keyframes and a Graph Editor much like After Effects. Your plug-ins don’t come with you.",
   opensWithClip: true,
-  slides: [
-    {
-      src: "/store-preview/guides/after-effects/effectcraft-graph.webp?v=e81e04fa06",
-      width: 1440,
-      height: 900,
-      alt: "EffectCraft 0.26.0 showing the Signal Sweep animation with the Speed graph and velocity handles open below the timeline",
-    },
-  ],
+  slides: [],
   credits: [
     {
       text: "EffectCraft Speed Graph picture: EffectCraft 0.26.0, our own motion with the Speed Graph open.",
@@ -92,6 +85,51 @@ export const effectcraft: AppGuide = {
     ],
   ],
   original: "after-effects",
+  stories: [
+    {
+      kind: "story",
+      id: "easing",
+      heading: "Can you make a movement speed up and slow down?",
+      blocks: [
+        {
+          text: [
+            "Yes. EffectCraft has a Graph Editor, and it sits below the picture as it does in After Effects. **The line shows how fast something is moving at each moment.** In our example, a dot slides across the screen. The peak in the middle is where it’s going fastest, and the flat ends are where it starts and stops.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "EffectCraft",
+              src: "/store-preview/guides/after-effects/effectcraft-graph.webp?v=e81e04fa06",
+              alt: "EffectCraft 0.26.0 with an orange dot halfway along a line, and a graph of its speed peaking at the same moment below",
+              width: 1440,
+              height: 900,
+            },
+            {
+              label: "After Effects",
+              src: "/store-preview/guides/after-effects/after-effects-graph.webp",
+              alt: "After Effects with a bar chart of daylight hours, and a curve below showing one bar growing to full height",
+              width: 3200,
+              height: 2000,
+            },
+          ],
+        },
+        {
+          text: [
+            "The two pictures show different animations and different graphs. After Effects is showing the size of one bar as it grows, not its speed. If you don’t want to touch a graph at all, EffectCraft’s documentation lists Easy Ease, which softens the start and end for you.",
+          ],
+        },
+      ],
+      credit: [
+        "Source: ",
+        {
+          text: "what EffectCraft supports",
+          href: "https://github.com/storytold/effectcraft/blob/main/README.md",
+        },
+        ".",
+      ],
+    },
+  ],
   studies: {},
   verdict: {
     intro:
