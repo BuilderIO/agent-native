@@ -400,6 +400,36 @@ const siteClips: Record<string, ModClip> = {
       alt: "A made-up table in Univer Sheets with items and monthly columns. Right-clicking the selection and choosing Unpivot columns opens a preview, and Create sheet adds Unpivoted Sheet1 with 12 rows of Item, Date and Value. Then the new sheet is removed and the original table is unchanged.",
     },
   },
+  "effectcraft-find-busy-frames": {
+    src: "/store-preview/mods/effectcraft-find-busy-frames.mp4?v=393fa68395",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/effectcraft-find-busy-frames-result.webp?v=5069de4b61",
+      alt: "EffectCraft’s built-in sample composition. Choosing Find busy frames from the timeline’s context menu lists three stretches by how many layers overlap. Clicking the busiest, frames 150 to 284 with 7 layers, moves the playhead to its start.",
+    },
+  },
+  "svgedit-merge-shades": {
+    src: "/store-preview/mods/svgedit-merge-shades.mp4?v=b11a34e8a4",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/svgedit-merge-shades-result.webp?v=37ecbcf912",
+      alt: "A made-up drawing in SVG-Edit with five shapes in three close blues and a red circle. Choosing Merge shades from the menu previews one blue for all five, and Merge applies it. Then undo brings back the original shades.",
+    },
+  },
+  "openpencil-spacing-guides": {
+    src: "/store-preview/mods/openpencil-spacing-guides.mp4?v=95161d9481",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/openpencil-spacing-guides-result.webp?v=a29a17396c",
+      alt: "Four colored squares in a row in OpenPencil. With all four selected, Compare gaps shows two gray labels of 24 pixels and a red one of 40 where the gap is wider. Then the labels are hidden and the squares are deselected.",
+    },
+  },
   "openslide-loop-slides": {
     src: "/store-preview/mods/openslide-loop-slides.mp4?v=6c343f584d",
     width: 1280,

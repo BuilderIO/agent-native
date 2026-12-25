@@ -514,10 +514,10 @@ const koKR = {
         alt: "VS Code에서 등대 포스터 세 장과 코드 파일 세 개가 하나의 캔버스에 놓여 있습니다. index.html과 이 파일이 불러오는 두 파일이 선으로 연결되어 있습니다. 화면이 Heceta Head 포스터로 확대되었다가 다시 축소됩니다.",
       },
       "openpencil-spacing-guides": {
-        task: "가격 플랜 전체에서 간격 확인하기",
+        task: "한 줄로 놓인 도형 사이의 간격 측정하기",
         workflow:
-          "가격 카드를 함께 선택하고 View → Compare gaps를 선택하거나 Alt+Shift+R을 누릅니다. 인접한 카드 사이 픽셀 거리를 읽습니다. 대부분이 일치하면 예외가 눈에 띕니다. 추천 플랜 양쪽 공간을 비교한 뒤 이동합니다.",
-        alt: "Pro 플랜이 강조되어 함께 선택된 가격 카드 네 장의 줄.",
+          "도형을 함께 선택하고 View → Compare gaps를 선택하거나 Alt+Shift+R을 누릅니다. 인접한 도형 사이 픽셀 거리를 읽습니다. 같은 간격의 라벨은 회색이고 다른 간격의 라벨은 빨간색입니다. 옮기기 전에 어떤 도형이 어긋났는지 확인합니다.",
+        alt: "한 줄로 선택된 색깔 있는 정사각형 네 개. 24픽셀 간격 두 곳에는 회색 라벨, 40픽셀 간격에는 빨간색 라벨이 있습니다.",
       },
       "openpencil-stress-test-text": {
         task: "번역된 레이아웃에서 넘치는 텍스트 찾기",
@@ -564,7 +564,7 @@ const koKR = {
         task: "SVG에서 거의 같은 채우기 색상 통합하기",
         workflow:
           "SVG-Edit 메뉴에서 Merge shades를 선택하세요. 미리 보기에서 따로 유지하려는 단색 채우기의 체크를 해제하세요. Merge를 눌러 선택한 그룹을 적용하거나 Esc로 취소하세요. 실행 취소 한 번으로 모든 색상이 복원됩니다.",
-        alt: "SVG-Edit의 Merge shades 대화 상자에 May Milton 포스터의 비슷한 색이 묶여 있습니다.",
+        alt: "SVG-Edit의 Merge shades 대화 상자에 비슷한 파란색 세 가지로 된 도형 다섯 개가 묶여 있습니다.",
       },
       "squoosh-limit-size": {
         task: "50 KB 제한에 맞게 JPEG 압축하기",
@@ -1034,7 +1034,7 @@ const koKR = {
       "openpencil-remap-fonts":
         "서체를 바꾸고 없는 글꼴 굵기를 대신할 글꼴을 선택하세요.",
       "openpencil-spacing-guides":
-        "요소를 옮기기 전에 가격 카드 사이의 간격을 픽셀 단위로 측정하세요.",
+        "요소를 옮기기 전에 도형 사이의 간격을 픽셀 단위로 측정하세요.",
       "openpencil-stress-test-text":
         "프레임 사본에서 악센트 부호가 붙은 더 긴 레이블을 미리 보고, 번역 전에 잘리는 텍스트를 찾아내세요.",
       "openslide-agent-mentions":

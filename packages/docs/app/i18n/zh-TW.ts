@@ -476,10 +476,10 @@ const messages = {
         alt: "在 VS Code 中，三張燈塔海報和三個程式碼檔案排列在同一塊畫布上。連線將 index.html 與它載入的兩個檔案連在一起。畫面放大到 Heceta Head 海報，然後再縮小。",
       },
       "openpencil-spacing-guides": {
-        task: "檢查定價方案的間距",
+        task: "測量一排圖形之間的間距",
         workflow:
-          "把定價卡片一起選中，選擇 View → Compare gaps，或按 Alt+Shift+R。讀取相鄰卡片之間的像素距離。大多數一致時例外會很顯眼。移動前比較特價方案兩邊的間距。",
-        alt: "四張定價卡片選在一起，其中 Pro 方案被突出顯示。",
+          "把圖形一起選中，選擇 View → Compare gaps，或按 Alt+Shift+R。讀取相鄰圖形之間的像素距離。相同的間距顯示灰色標籤，不同的間距顯示紅色標籤。移動前先看清哪個圖形的位置不對。",
+        alt: "一排選取的四個彩色正方形，兩處 24 像素的間距帶灰色標籤，一處 40 像素的間距帶紅色標籤。",
       },
       "openpencil-stress-test-text": {
         task: "查找翻譯版式中溢出的文字",
@@ -526,7 +526,7 @@ const messages = {
         task: "合併 SVG 中幾乎相同的填色",
         workflow:
           "在 SVG-Edit 選單中選擇 Merge shades。查看預覽，取消勾選想分開保留的純色填色。按一下 Merge 套用勾選的群組，或按 Esc 取消。復原一次即可還原所有原色。",
-        alt: "SVG-Edit 的 Merge shades 對話框將 May Milton 海報中相近的顏色歸為一組。",
+        alt: "SVG-Edit 的 Merge shades 對話框將三種相近藍色的五個圖形歸為一組。",
       },
       "squoosh-limit-size": {
         task: "把 JPEG 壓縮到 50 KB 限制內",
@@ -957,7 +957,7 @@ const messages = {
         "在設計留言中標記 @Claude 或 @ChatGPT，請它編輯文字或版面。",
       "openpencil-remap-fonts": "更換字型，並為缺少的字重選擇替代。",
       "openpencil-spacing-guides":
-        "在搬動任何元素前，以像素為單位測量定價卡之間的間距。",
+        "在搬動任何元素前，以像素為單位測量圖形之間的間距。",
       "openpencil-stress-test-text":
         "在畫框的副本上預覽更長且帶重音符號的標籤，在翻譯前發現被截斷的文字。",
       "openslide-agent-mentions":
