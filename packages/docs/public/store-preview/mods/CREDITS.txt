@@ -582,3 +582,23 @@ lightcraft-focus-peaking.mp4
 lightcraft-focus-peaking-result.webp
 lightcraft-focus-peaking-result-800.webp
   Recorded in LightCraft 0.23.0 (MIT or Apache-2.0), Agent-Native web edition, with our Focus peaking mod (and our Darkroom theme mod active in this build), using LightCraft's built-in synthetic sample photo. We trimmed pauses and added the pointer.
+
+univer-unpivot-columns.mp4
+univer-unpivot-columns-result.webp
+univer-unpivot-columns-result-800.webp
+  Recorded in Univer Sheets 1.6.3 (Apache-2.0), Agent-Native web edition, with our Unpivot columns mod (other Agent-Native Univer mod items also appear in the right-click menu in this build), using made-up sample table data. We trimmed pauses and added the pointer.
+
+graphviz-trace-branch.mp4
+graphviz-trace-branch-result.webp
+graphviz-trace-branch-result-800.webp
+  Recorded in Graphviz Online 2026.12.18 (BSD 3-Clause), Agent-Native web edition, with our Trace branch mod, using its built-in cluster sample from Graphviz (Eclipse Public License). We trimmed pauses and added the pointer.
+
+graphviz-shortest-route.mp4
+graphviz-shortest-route-result.webp
+graphviz-shortest-route-result-800.webp
+  Recorded in Graphviz Online 2026.12.18 (BSD 3-Clause), Agent-Native web edition, with our Shortest route mod, using its built-in cluster sample from Graphviz (Eclipse Public License). We trimmed pauses and added the pointer.
+
+openslide-speaker-notes.mp4
+openslide-speaker-notes-result.webp
+openslide-speaker-notes-result-800.webp
+  Recorded in OpenSlide 2.6.0 (MIT), Agent-Native web edition, with our Rehearse slide timing mod, using the built-in Product Launch Brief starter deck. We trimmed pauses and added the pointer.

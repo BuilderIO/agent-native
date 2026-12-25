@@ -606,10 +606,9 @@ const koKR = {
       "univer-unpivot-columns": {
         task: "월별 열을 행으로 Unpivot하기",
         workflow:
-          "판매 표를 선택하고 상황에 맞는 메뉴에서 Unpivot columns를 선택합니다. Customer와 Region을 식별자로 유지합니다. 새 열 두 개를 Date와 Sales로 이름 짓고 시트를 만들기 전에 미리보기를 확인합니다. 이제 각 월이 한 행이 되고 고객 정보가 붙어 있습니다.",
-        alt: "새 매출 시트에는 고객별로 매월 한 행씩 표시됩니다.",
-        beforeAlt:
-          "Customer와 Region과 Date와 Sales 필드 미리보기 옆 월별 판매 열.",
+          "표를 선택하고 상황에 맞는 메뉴에서 Unpivot columns를 선택합니다. Item을 식별자로 유지하고 실시간 미리보기를 확인한 다음 Create sheet를 클릭합니다. 이제 새 시트에서 각 월이 Item, Date, Value가 있는 한 행이 되고 원본은 그대로 유지됩니다.",
+        alt: "새 시트에는 품목별로 매월 한 행씩 Item, Date, Value 열과 함께 표시됩니다.",
+        beforeAlt: "미리보기가 있는 Unpivot columns 패널 옆 월별 열.",
         link: "월간 보고서를 행으로 바꾸는 것에 대한 Excel 논의",
       },
       "zed-compare-syntax": {

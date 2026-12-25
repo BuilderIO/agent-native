@@ -618,10 +618,10 @@ const deDE = {
       "univer-unpivot-columns": {
         task: "Monatsspalten in Zeilen umformen",
         workflow:
-          "Wähle die Verkaufstabelle und wähle Unpivot columns im Kontextmenü. Behalte Customer und Region als Kennungen. Benenne die beiden neuen Spalten Date und Sales und prüfe dann die Vorschau vor dem Erstellen des Blatts. Jeder Monat erhält nun eine eigene Zeile mit zugeordnetem Kunden.",
-        alt: "Im neuen Umsatzblatt hat jeder Kunde eine Zeile pro Monat.",
+          "Wähle die Tabelle aus und dann Unpivot columns im Kontextmenü. Behalte Item als Kennung, prüfe die Live-Vorschau und klicke auf Create sheet. Jeder Monat hat nun auf einem neuen Blatt eine eigene Zeile mit Item, Date und Value, und das Original bleibt unverändert.",
+        alt: "Im neuen Blatt hat jeder Artikel eine Zeile pro Monat mit den Spalten Item, Date und Value.",
         beforeAlt:
-          "Monatliche Verkaufsspalten neben einer Vorschau der Felder Customer, Region, Date und Sales.",
+          "Monatsspalten neben dem Bereich Unpivot columns mit seiner Vorschau.",
         link: "Eine Excel-Diskussion zum Umformen monatlicher Berichte in Zeilen",
       },
       "zed-compare-syntax": {

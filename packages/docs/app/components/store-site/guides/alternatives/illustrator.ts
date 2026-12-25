@@ -104,7 +104,6 @@ export const illustratorAlternatives: AlternativesGuide = {
           "**Going back to Illustrator is the weak spot.** VectorCraft can save .ai, but its makers don’t call that reliable yet.",
           "**It isn’t finished, and its makers say so.** They call it an alpha, about 70% ready for real work. People have reported crashes on its public bug list.",
           "**Drawing tablets are hit and miss.** Its public bug list has reports of pens that don’t click or don’t change the width of a line.",
-          "**A large drawing may not get recovery data in the browser.** VectorCraft’s web version warned that browser storage was full or turned off for our 35 MB drawing, so a crash could lose unsaved work there. Recovery after a crash was not tested. The SVG saved kept all 19,533 shapes in five rounds.",
         ],
         clip: {
           src: "/store-preview/guides/illustrator/vectorcraft-sail-clip.mp4?v=a49047375f",

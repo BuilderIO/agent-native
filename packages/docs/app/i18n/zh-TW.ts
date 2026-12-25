@@ -567,10 +567,9 @@ const messages = {
       "univer-unpivot-columns": {
         task: "把月度欄位 Unpivot 成列",
         workflow:
-          "選擇銷售表，在上下文選單中選擇 Unpivot columns。保留 Customer 和 Region 作識別碼。把兩個新欄命名為 Date 和 Sales，建立工作表前先看預覽。現在每個月份都有自己一列，客戶仍附在旁邊。",
-        alt: "新的銷售工作表中，每位客戶每月各占一列。",
-        beforeAlt:
-          "月度銷售欄位旁是 Customer 和 Region 和 Date 和 Sales 欄位的預覽。",
+          "選擇表格，在上下文選單中選擇 Unpivot columns。保留 Item 作識別碼，查看即時預覽，然後點選 Create sheet。現在每個月份在新工作表中都有自己的一列，包含 Item、Date 和 Value，原表保持不變。",
+        alt: "新工作表中，每件物品每月各占一列，包含 Item、Date 和 Value 欄位。",
+        beforeAlt: "月度欄位旁是帶有預覽的 Unpivot columns 面板。",
         link: "談論把月度報表變成列的 Excel 討論",
       },
       "zed-compare-syntax": {
