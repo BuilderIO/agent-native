@@ -112,8 +112,9 @@ export const comparesFiles = (slug: string) => slug !== "tinypng";
  * The one rule behind every Overall, on guides, reviews and the ranking. It’s a
  * weighted average of the grades an app has, and it needs a Features grade. A
  * missing grade shares its weight among the rest, and so does a file count
- * without a letter. `measured` says how much of the weight has a grade. A
- * category that doesn’t apply isn’t part of that.
+ * without a letter. `measured` says how much of the weight we’ve tested. A
+ * category that doesn’t apply isn’t part of that, and an assumed grade counts
+ * as untested.
  */
 function overallGrade(
   values: readonly (number | null)[],
@@ -121,10 +122,13 @@ function overallGrade(
   {
     compares,
     early,
+    assumed,
   }: {
     compares: boolean;
     /** Its Development grade covers too few months to count yet. */
     early?: boolean;
+    /** Its Compatibility grade is the reference’s 100, which we didn’t measure. */
+    assumed?: boolean;
   },
 ) {
   const applies = (i: number) => i !== 1 || compares;
@@ -152,7 +156,8 @@ function overallGrade(
     counted: benchmarkFields.filter((_, i) => enough && has(i)),
     complete: missing.length === 0,
     /** How much of the grade we’ve tested, from 0 to 100. Moving a weight doesn’t change it. */
-    measured: (share(has) * 100) / share(applies),
+    measured:
+      (share((i) => has(i) && !(assumed && i === 1)) * 100) / share(applies),
     parts,
     score: sum ? parts.reduce((a, b) => a + b, 0) : null,
   };
@@ -237,7 +242,7 @@ export type OriginalScores = {
   compares: boolean;
   /** Includes count-only results, which have no grade. */
   compatibility?: FileResult | undefined;
-  /** Why the original is the reference for files in its own format, which has no letter and counts as 100. */
+  /** Why a paid original is the reference for its own file format. Without a measured result it counts as 100 in Overall, but not as tested. */
   standard?: string | undefined;
   discontinued?: boolean | undefined;
 };
@@ -375,6 +380,7 @@ export function originalValues(
   const result = overallGrade(values, weights, {
     compares: scores?.compares ?? true,
     early,
+    assumed: Boolean(standard),
   });
   return explain(
     {
@@ -489,7 +495,7 @@ export const weightsText = () =>
       ),
     ),
   ).replace(" for ", " count for ") +
-  ". An app needs a features grade to get a score. When another grade is missing, the others share its weight in the same proportions, and the score can still change. We never fill in a missing grade. “70% tested” means the grades we have make up 70% of the full weight. Development doesn’t count until an app has six full months on record. A file count without a letter doesn’t count. A starts at 90, B at 75 and C at 50. Lower scores get D, except that a Compatibility score of exactly zero gets F.";
+  ". An app needs a features grade to get a score. Missing grades share their weight among the available grades. A paid reference app gets 100 for its own file format when there’s no measured result. That credit doesn’t count toward the percentage tested. Ranked apps never get this credit. A score can still change when a missing grade comes in. “70% tested” means the grades we have make up 70% of the full weight. Development doesn’t count until an app has six full months on record. A file count without a letter doesn’t count. A starts at 90, B at 75 and C at 50. Lower scores get D, except that a Compatibility score of exactly zero gets F.";
 
 /** Why an app's Features score can differ between pages. A review names the app it replaces. */
 export const featuresText = (original?: string) =>
@@ -671,7 +677,7 @@ export function fileNotes(products: ProductGrades[]) {
 
 /** What the dash in the table means. The web page has it in the reader’s language. */
 export const referenceNote =
-  "Reference app (—): we compare the other apps with its own file format, so it has no letter for Compatibility. It counts as full marks (100) in Overall.";
+  "Reference app (—). This app defines the file format. Its Compatibility score of 100 counts toward Overall, but it isn’t a test result and doesn’t count toward the percentage tested.";
 
 export function gradeNotesMarkdown({
   files,

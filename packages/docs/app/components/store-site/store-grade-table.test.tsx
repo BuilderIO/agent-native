@@ -13,6 +13,7 @@ import {
   benchmarkRows,
   guideScores,
   pageOrders,
+  referenceStandard,
 } from "../../lib/store-report.server";
 import { reviewReport } from "../../lib/store-review.server";
 import { methodologyMarkdown } from "./benchmark-methodology";
@@ -408,7 +409,9 @@ it("excludes incomplete Office release histories on guides and their reviews", (
       expect(product.overall?.toFixed(6) ?? null).toBe(
         withheld ? null : (sum / weight).toFixed(6),
       );
-      expect(withheld || product.measured === weight).toBe(true);
+      // oracle-change: The reference’s 100 counts toward Overall, but not as tested.
+      const assumed = product.cells.at(1)?.standard ? 20 : 0;
+      expect(withheld || product.measured === weight - assumed).toBe(true);
       // oracle-change: The original’s own file format isn’t enough without a Features grade.
       expect(
         originalValues({ ...originalScores, features: null }).overall,
@@ -712,6 +715,26 @@ it("calls the original the reference for its own file format, without a letter",
   const own = originalValues({ ...scores, standard });
   expect(own.overall).toBeCloseTo(32 + 20 + 18 + 10 + 6);
   expect(own.pending).toBeUndefined();
+  // oracle-change: The assumed 100 isn’t a test result, so it isn’t part of the percentage tested.
+  expect(own.measured).toBe(80);
+  // A measured result takes its place, a zero included.
+  for (const [passed, overall] of [
+    [0, 66],
+    [20, 86],
+  ] as const) {
+    const measured = originalValues({
+      ...scores,
+      standard,
+      compatibility: { passed, total: 20, label: "Files" },
+    });
+    expect(measured.overall).toBeCloseTo(overall);
+    expect(measured.measured).toBe(100);
+    expect(measured.cells.at(1)?.standard).toBeUndefined();
+  }
+  // Without a Features grade, the reference alone doesn’t make a score.
+  expect(originalValues({ ...scores, standard, features: null })).toMatchObject(
+    { overall: null, measured: undefined },
+  );
   // oracle-change: Features and Compatibility suffice when Development is excluded.
   expect(
     originalValues({ ...scores, standard, development: null }).pending,
@@ -724,9 +747,9 @@ it("calls the original the reference for its own file format, without a letter",
     measured: 87.5,
     pending: undefined,
   });
-  expect(gradesMarkdown(own, Array(6).fill(true))).toContain(
-    "- Compatibility · Reference app. " + standard,
-  );
+  const lines = gradesMarkdown(own, Array(6).fill(true));
+  expect(lines).toContain("- Compatibility · Reference app. " + standard);
+  expect(lines[0]).toBe("- Overall · B · 86/100 · 80% tested");
 
   const product = originalGrades(
     "Photoshop",
@@ -751,8 +774,11 @@ it("calls the original the reference for its own file format, without a letter",
   );
   // oracle-change: The original isn’t graded on its own files. Its reason is a tap away and under the table.
   expect(cell).toContain("—Reference app");
-  expect(cell).toContain(standard);
-  expect(cell).not.toContain("100");
+  // oracle-change: Its panel says where the 100 comes from. The format is under the table.
+  expect(cell).toContain(
+    "Photoshop defines this file format. Its Compatibility score of 100 comes from that role. Files saved by Photoshop haven’t been graded separately.",
+  );
+  expect(cells(view, "Photoshop").at(0)).toContain("80% tested");
   cleanup();
   // The guides’ table has no other panels, and still gives the reason.
   const guide = render(<GradeTable products={products} />);
@@ -770,6 +796,31 @@ it("calls the original the reference for its own file format, without a letter",
   expect(await french.findByText(/^Application de référence \(—\)/)).toBe(
     document.querySelector("details p"),
   );
+});
+
+it("gives the reference’s 100 only to paid originals that define their format", () => {
+  const credited = alternatives.flatMap((guide) => {
+    const { originalScores, rows } = guideScores(guide);
+    // The free apps never get it.
+    for (const row of rows)
+      expect(appValues(guideScore(row)).cells.at(1)?.standard).toBeUndefined();
+    return originalValues(originalScores).cells.at(1)?.standard
+      ? [guide.slug]
+      : [];
+  });
+  // tldraw is free. Every other original with its own format has a paid plan.
+  const defined = Object.entries(comparedFiles)
+    .filter(([slug, files]) => files?.own && slug !== "tldraw")
+    .map(([slug]) => slug);
+  expect(new Set(credited)).toEqual(new Set(defined));
+  expect(referenceStandard("photoshop", "Adobe Photoshop")).toBeDefined();
+  // A ranked app is graded on its results, also as a guide’s original.
+  for (const { app } of benchmarkRows())
+    expect([app, referenceStandard("photoshop", app)]).toEqual([
+      app,
+      undefined,
+    ]);
+  expect(referenceStandard("photoshop", "libreoffice-writer")).toBeUndefined();
 });
 
 it("records which files every guide compares", () => {
@@ -843,7 +894,7 @@ it("shares the weight of a missing grade among the grades an app has", () => {
     "/100 · 60% tested. Performance and user feedback aren’t graded. This score is a weighted average of its other grades.",
   );
   expect(weightsText()).toMatch(
-    /^Features count for 40%, compatibility for 20%, performance for 20%, development for 10% and user feedback for 10%\. An app needs a features grade to get a score\. When another grade is missing, the others share its weight in the same proportions, and the score can still change\. We never fill in a missing grade\./,
+    /^Features count for 40%, compatibility for 20%, performance for 20%, development for 10% and user feedback for 10%\. An app needs a features grade to get a score\. Missing grades share their weight among the available grades\. A paid reference app gets 100 for its own file format when there’s no measured result\. That credit doesn’t count toward the percentage tested\. Ranked apps never get this credit\./,
   );
 });
 

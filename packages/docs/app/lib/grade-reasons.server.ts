@@ -2253,6 +2253,11 @@ export const gradeReasons: Partial<
       },
     },
     tldraw: {
+      Compatibility: {
+        sentence:
+          "We used tldraw’s own boards to test Excalidraw and haven’t graded tldraw itself on them.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "The release notes we found cover tools for developers, so they can’t tell us when the tldraw web app changed.",

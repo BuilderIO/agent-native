@@ -21,6 +21,7 @@ import {
   currentReports,
   reportsNeeded,
 } from "../components/store-site/store-community-data";
+import { prices } from "../components/store-site/store-comparison-sources";
 import { storeApps } from "../components/store-site/store-content";
 import { development } from "../components/store-site/store-development";
 import {
@@ -299,6 +300,34 @@ function sourceSpeed(slug: string, name: string) {
   return { result, note: source?.trial?.gradeNotes?.[name] };
 }
 
+const identity = (name: string) =>
+  name.toLowerCase().replaceAll(/[^a-z0-9]/g, "");
+/** Every open source app we compare, under each name it goes by. */
+const comparedApps = new Set(
+  [
+    ...alternatives.flatMap(({ apps, slug }) => [
+      ...apps.flatMap(({ aliases = [] }) => aliases),
+      ...[...apps, ...(alternativesGuide(slug)?.outside ?? [])].flatMap(
+        ({ id, name }) => [id, name],
+      ),
+    ]),
+    ...reviews.flatMap(({ id, name }) => [id, name]),
+  ].map(identity),
+);
+/**
+ * Why an original counts as 100 on files we haven’t measured. Only a paid app
+ * that defines its own format does. A free one, or one that we rank, is graded
+ * on its results alone.
+ */
+export function referenceStandard(slug: string, name: string) {
+  const compared = [slug, name].some((label) =>
+    comparedApps.has(identity(label)),
+  );
+  return compared || prices[name]?.label === "Free"
+    ? undefined
+    : standardFor(slug, name);
+}
+
 // Both editions use the same fieldwork snapshot for scores and observations.
 // A review can add an app the guide leaves out.
 export function guideScores(guide: Comparison, review?: AppGuide) {
@@ -387,7 +416,7 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
     development: development(guide.name)?.score ?? null,
     compares: comparesFiles(guide.slug),
     compatibility: fileGrade(guide.slug, guide.name),
-    standard: standardFor(guide.slug, guide.name),
+    standard: referenceStandard(guide.slug, guide.name),
     discontinued: originalGuide(guide.slug)?.discontinued,
   };
   if (review) return { rows, fieldwork, grid, original, originalScores };
