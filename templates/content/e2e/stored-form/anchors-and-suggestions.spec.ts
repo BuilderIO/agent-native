@@ -22,7 +22,7 @@ import {
   TabSet,
   typeAtParagraphEnd,
 } from "../helpers";
-import { enterGateArm, knownLossOnArm } from "../live-body-gate";
+import { enterGateArm } from "../live-body-gate";
 
 // SF-05: comment anchors and pending suggestions survive concurrent edits and
 // the stored-form migration.
@@ -507,13 +507,6 @@ async function editAround(
   return { id, tabs, first, second, markers, threadId, accepted, rejected };
 }
 
-const AGENT_EDIT_ON_SWITCHED_PAGE = {
-  lane: "L3",
-  outcome: "SF-05",
-  reason:
-    "On a switched page the agent's edit-document writes the stored body, not the live copy, so the server answers both tabs' next collab updates not_derived (not_live_copy); they go back to update-document saves, which go to History with recovery notices and error toasts. No text is lost.",
-} as const;
-
 test.describe(
   "SF-05 comment anchors and pending suggestions",
   { tag: "@SF-05" },
@@ -526,7 +519,6 @@ test.describe(
 
     test(
       "a comment and pending suggestions stay put while two tabs and an agent edit around them",
-      knownLossOnArm({ on: AGENT_EDIT_ON_SWITCHED_PAGE }),
       async ({ page, context }) => {
         const scene = await editAround(
           page,
@@ -679,7 +671,6 @@ test.describe(
 
     test(
       "rejecting a suggestion after the edits leaves the body byte for byte",
-      knownLossOnArm({ on: AGENT_EDIT_ON_SWITCHED_PAGE }),
       async ({ page, context }) => {
         const scene = await editAround(
           page,

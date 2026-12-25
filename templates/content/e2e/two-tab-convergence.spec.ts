@@ -47,25 +47,6 @@ const BUILD = process.env.CONTENT_CONVERGENCE_BUILD ?? "local";
 // reports every run without failing the PR. The PR that fixes one drops its
 // tag, which moves the scenario into the required gate.
 
-// A build with L3's switch but not L4b's outbox fails these on the gate-on
-// arm, and L4b's head passes them.
-const NO_OUTBOX_LOSS = knownLossOnArm({
-  on: {
-    lane: "L4b",
-    outcome: "SF-01",
-    reason:
-      "Until L4b a switched page keeps no outbox, so an update cut off by a refresh, refused by the server, or aborted by leaving the page is never resent, and a tab that returns mid-save asks which version to keep.",
-  },
-});
-const SLOW_UPDATE_LOSS = knownLossOnArm({
-  on: {
-    lane: "L4b",
-    outcome: "SF-01",
-    reason:
-      'Until L4b a switched page also saves through update-document, and while its collab updates take the 2 s save latency those saves fail with "Your latest page edits could not be saved". The same scenarios pass with no latency.',
-  },
-});
-
 // SESSION_RESULT_LIFETIME_MS in core's client-status-requests.ts.
 const SESSION_LIFETIME_MS = 30_000;
 
@@ -614,7 +595,14 @@ test.describe(
     // populated live copy (useCollabReconcile) drops this tag.
     test(
       "a tab opened while another tab's save is on its way keeps that tab's word once",
-      { tag: "@known-loss" },
+      knownLossOnArm({
+        off: {
+          lane: "unowned",
+          outcome: "SF-01",
+          reason:
+            "On the legacy SQL save path, a third tab opened while another tab's save is on its way can apply the older stored body over the live copy.",
+        },
+      }),
       async ({ context }, testInfo) => {
         await runScenario(
           "open-during-peer-save-text",
@@ -843,7 +831,6 @@ test.describe(
 
     test(
       "leaving with a save pending and returning before the session is known keeps the text",
-      NO_OUTBOX_LOSS,
       async ({ context }, testInfo) => {
         await runScenario(
           "leave-return-session-pending",
@@ -913,7 +900,6 @@ test.describe(
 
     test(
       "refreshing after a save was cut off reopens the editor without asking which version to keep",
-      NO_OUTBOX_LOSS,
       async ({ context }, testInfo) => {
         await runScenario("refresh-mid-save", testInfo, context, async (s) => {
           if (BODY_SAVES === "collab-update") return refreshMidUpdate(s);
@@ -1418,7 +1404,6 @@ test.describe(
 
     test(
       "an update the server refuses lands after a reload, with the title another tab gave the page",
-      NO_OUTBOX_LOSS,
       async ({ context }, testInfo) => {
         test.skip(BODY_SAVES === "update-document", LEGACY_KEEPS_A_DRAFT);
         await runScenario("peer-title-outbox", testInfo, context, (s) =>
@@ -1429,7 +1414,6 @@ test.describe(
 
     test(
       "a one-time outbox write failure still lands the update after a reload",
-      NO_OUTBOX_LOSS,
       async ({ context }, testInfo) => {
         test.skip(BODY_SAVES === "update-document", LEGACY_KEEPS_A_DRAFT);
         await runScenario("peer-title-outbox-storage", testInfo, context, (s) =>
@@ -1440,7 +1424,6 @@ test.describe(
 
     test(
       "alternating edits in different paragraphs keep both tabs' text",
-      SLOW_UPDATE_LOSS,
       async ({ context }, testInfo) => {
         await runScenario("alternating", testInfo, context, alternate);
       },
@@ -1448,7 +1431,6 @@ test.describe(
 
     test(
       "alternating edits on a page an agent wrote keep both tabs' text",
-      SLOW_UPDATE_LOSS,
       async ({ context }, testInfo) => {
         await runScenario(
           "alternating-agent-page",
@@ -1462,7 +1444,6 @@ test.describe(
 
     test(
       "simultaneous edits in different paragraphs keep both tabs' text",
-      SLOW_UPDATE_LOSS,
       async ({ context }, testInfo) => {
         await runScenario("simultaneous", testInfo, context, async (s) => {
           const { first, second } = await openPair(s);
@@ -1488,7 +1469,6 @@ test.describe(
 
     test(
       "typing across the 500 ms autosave pause keeps every word",
-      SLOW_UPDATE_LOSS,
       async ({ context }, testInfo) => {
         await runScenario("autosave-boundary", testInfo, context, async (s) => {
           const { first, second } = await openPair(s);
@@ -1558,14 +1538,6 @@ test.describe(
 
     test(
       "an agent edit between two open tabs keeps every author's text",
-      knownLossOnArm({
-        on: {
-          lane: "L3",
-          outcome: "SF-01",
-          reason:
-            "After an agent's edit-document on a switched page, the server answers both tabs' collab updates not_derived (not_live_copy), so they go back to update-document saves, one of which goes to History with recovery notices; no text is lost.",
-        },
-      }),
       async ({ context }, testInfo) => {
         await runScenario("agent-edit", testInfo, context, async (s) => {
           const { first, second } = await openPair(s);

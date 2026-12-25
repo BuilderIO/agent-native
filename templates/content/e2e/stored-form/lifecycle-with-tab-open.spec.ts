@@ -1,6 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
 
-import { knownLossSpec } from "../../acceptance/known-loss";
 import {
   ACTION_HEADERS,
   AgentClient,
@@ -11,7 +10,7 @@ import {
   noiseFailures,
   postAction,
 } from "../helpers";
-import { enterGateArm } from "../live-body-gate";
+import { enterGateArm, knownLossOnArm } from "../live-body-gate";
 
 // SF-03: restoring a page, from Trash or from History, brings back what it
 // held while a tab has it open, and a page in Trash takes no edits. Moving a
@@ -161,11 +160,13 @@ test.describe(
   () => {
     test(
       "trash then restore keeps body, revision, comments, suggestions, block IDs and sibling order, and the open tab shows it",
-      knownLossSpec({
-        lane: "unowned",
-        outcome: "SF-03",
-        reason:
-          "At beta's 12 s poll cadence, a tab open on the page keeps showing “This page is in the trash” for about 150 s after restore-document brings the page back.",
+      knownLossOnArm({
+        off: {
+          lane: "unowned",
+          outcome: "SF-03",
+          reason:
+            "At beta's 12 s poll cadence, a tab open on the page keeps showing “This page is in the trash” for about 150 s after restore-document brings the page back.",
+        },
       }),
       async ({ page, context }) => {
         const tabs = await TabSet.create(context);
@@ -258,11 +259,13 @@ test.describe(
 
     test(
       "a version restore writes one History checkpoint and reaches the open tab",
-      knownLossSpec({
-        lane: "L3",
-        outcome: "SF-03",
-        reason:
-          "With a tab open on the page, restore-document-version answers 500 because the open editor never acknowledges the flush the action waits 4 s for (“The open document editor did not finish saving before sync timed out”).",
+      knownLossOnArm({
+        off: {
+          lane: "L3",
+          outcome: "SF-03",
+          reason:
+            "With a tab open on the page, restore-document-version answers 500 because the open editor never acknowledges the flush the action waits 4 s for (“The open document editor did not finish saving before sync timed out”).",
+        },
       }),
       async ({ page, context }) => {
         const tabs = await TabSet.create(context);
@@ -341,11 +344,13 @@ test.describe(
 
     test(
       "an edit to a trashed page is refused as get-document refuses to read it",
-      knownLossSpec({
-        lane: "L5a",
-        outcome: "SF-03",
-        reason:
-          "edit-document applies an edit to a trashed page (applied 1 of 1, body revision 0 to 1) that get-document refuses to read as not found, and the edit is still there after restore.",
+      knownLossOnArm({
+        off: {
+          lane: "L5a",
+          outcome: "SF-03",
+          reason:
+            "edit-document applies an edit to a trashed page (applied 1 of 1, body revision 0 to 1) that get-document refuses to read as not found, and the edit is still there after restore.",
+        },
       }),
       async ({ page, context }) => {
         const tabs = await TabSet.create(context);

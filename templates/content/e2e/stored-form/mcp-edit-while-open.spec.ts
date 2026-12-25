@@ -1,7 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import type { Editor } from "@tiptap/core";
 
-import { knownLossSpec } from "../../acceptance/known-loss";
 import {
   ACTIVE_EDITOR,
   AGENT_MARKDOWN_BODY,
@@ -244,17 +243,7 @@ test.describe(
       agent = AgentClient.shared(page);
     });
 
-    test(
-      "no tab is open",
-      knownLossOnArm({
-        on: {
-          lane: "L3",
-          outcome: "SF-02",
-          reason:
-            "On a switched page the agent's edit-document writes the stored body, not the live copy, so a tab opened just after the edit can load a live copy without it and never show it (intermittent: 2 of 14 runs on L4b's head).",
-        },
-      }),
-      async ({ page, context }) => {
+    test("no tab is open", async ({ page, context }) => {
         const tabs = await TabSet.create(context);
         const markers = new Markers();
         const id = await createPage(page, "SF-02 no tab", EDITOR_BODY);
@@ -300,17 +289,7 @@ test.describe(
       expectNoRecoveryNoise(tabs);
     });
 
-    test(
-      "a tab is typing and its save is still on the way",
-      knownLossOnArm({
-        on: {
-          lane: "L3",
-          outcome: "SF-02",
-          reason:
-            "On a switched page the agent's edit-document writes the stored body, not the live copy, so the server answers the typing tab's held collab update not_derived (not_live_copy) and the tab goes back to an update-document save, which shows \"This page changed elsewhere\". No text is lost.",
-        },
-      }),
-      async ({ page, context }) => {
+    test("a tab is typing and its save is still on the way", async ({ page, context }) => {
         const tabs = await TabSet.create(context);
         const markers = new Markers();
         const id = await createPage(page, "SF-02 save held", EDITOR_BODY);
@@ -349,14 +328,18 @@ test.describe(
     ]) {
       test(
         `a tab keeps typing in ${shape.name} through the sync interval`,
-        knownLossOnArm({
-          on: {
-            lane: "L3",
-            outcome: "SF-02",
-            reason:
-              "On a switched page the agent's edit-document writes the stored body, not the live copy, so the typing tab's held collab update is answered not_derived (not_live_copy) and the tab falls back to an update-document save that shows \"This page changed elsewhere\".",
-          },
-        }),
+        knownLossOnArm(
+          shape.name === "a toggle"
+            ? {
+                on: {
+                  lane: "L3",
+                  outcome: "SF-02",
+                  reason:
+                    "While a tab keeps typing inside a toggle on a switched page, the agent's edit-document on another paragraph is refused with STALE_BASE_REVISION.",
+                },
+              }
+            : {},
+        ),
         async ({ page, context }) => {
           const tabs = await TabSet.create(context);
           const markers = new Markers();
@@ -457,17 +440,7 @@ test.describe(
         stallMs: STALLED_POST_MS,
       },
     ]) {
-      test(
-        variant.name,
-        knownLossOnArm({
-          on: {
-            lane: "L3",
-            outcome: "SF-02",
-            reason:
-              "On a switched page the agent's edit-document writes the stored body, not the live copy, so the typing tab's held collab update is answered not_derived (not_live_copy) and the tab falls back to an update-document save that shows \"This page changed elsewhere\".",
-          },
-        }),
-        async ({ page, context }) => {
+      test(variant.name, async ({ page, context }) => {
           const tabs = await TabSet.create(context);
           const markers = new Markers();
           const id = await createPage(page, variant.title, EDITOR_BODY);
@@ -522,11 +495,13 @@ test.describe(
 
     test(
       "two tabs are typing",
-      knownLossSpec({
-        lane: "L5b",
-        outcome: "SF-02",
-        reason:
-          "The agent's edit-document and a tab's save lock the page row and its collection membership in opposite orders, so an agent edit made while tabs save can deadlock and come back as an untyped Failed query error with the edit dropped.",
+      knownLossOnArm({
+        off: {
+          lane: "L5b",
+          outcome: "SF-02",
+          reason:
+            "The agent's edit-document and a tab's save lock the page row and its collection membership in opposite orders, so an agent edit made while tabs save can deadlock and come back as an untyped Failed query error with the edit dropped.",
+        },
       }),
       async ({ page, context }) => {
         const tabs = await TabSet.create(context);

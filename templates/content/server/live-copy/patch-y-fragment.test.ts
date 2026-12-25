@@ -1,0 +1,552 @@
+import {
+  initProseMirrorDoc,
+  updateYFragment,
+  yXmlFragmentToProseMirrorRootNode,
+} from "@tiptap/y-tiptap";
+import { describe, expect, it } from "vitest";
+import * as Y from "yjs";
+
+import { commentAnchorTextOf } from "../../shared/comment-reanchor.js";
+import { createContentEditorStructuralSchema } from "../../shared/content-editor-structural-schema.js";
+import { LIVE_BODY_FIELD } from "../../shared/live-body.js";
+import { nfmToDoc } from "../../shared/nfm.js";
+import { APPLY_SUGGESTION_EDIT } from "./apply-suggestion-edit.js";
+import {
+  comparePatchVsMain,
+  docMarkdown,
+  hasLoneSurrogate,
+  leafTextNodes,
+  must,
+  paragraphText,
+  runComparativePatchVsMain,
+  runGeneratedLiveCopyChains,
+  runTask,
+  spliceParagraph,
+} from "./patch-y-fragment.generated-chains.js";
+import { patchYFragment } from "./patch-y-fragment.js";
+
+const schema = createContentEditorStructuralSchema();
+
+describe("patchYFragment and live-copy granular edits", () => {
+  it("keeps concurrent typing in the changed block across all five structural agent edits (never worse than main, and fixes add-before+edit)", () => {
+    const typeAtEndOfBlock1 = (peer: Y.Doc) => {
+      const p1 = paragraphText(peer, 1);
+      return spliceParagraph(peer, 1, p1.length, p1.length, " PERSON");
+    };
+
+    // 1. Edits paragraph 2 and adds one after it.
+    const r1 = comparePatchVsMain({
+      initial: "First paragraph.\n\nSecond paragraph old text.\n\nThird paragraph.",
+      target:
+        "First paragraph.\n\nSecond paragraph new text.\n\nBrand new fourth paragraph.\n\nThird paragraph.",
+      peerEdit: typeAtEndOfBlock1,
+    });
+    expect(r1.main[1]).toContain("PERSON");
+    expect(r1.patch[1]).toBe("Second paragraph new text. PERSON");
+
+    // 2. Edits paragraph 2 and removes the next one.
+    const r2 = comparePatchVsMain({
+      initial: "First paragraph.\n\nSecond paragraph old text.\n\nThird paragraph to remove.",
+      target: "First paragraph.\n\nSecond paragraph new text.",
+      peerEdit: typeAtEndOfBlock1,
+    });
+    expect(r2.main[1]).toContain("PERSON");
+    expect(r2.patch[1]).toBe("Second paragraph new text. PERSON");
+
+    // 3. Splits a paragraph in two.
+    const r3 = comparePatchVsMain({
+      initial: "First paragraph.\n\nAlpha beta gamma delta.",
+      target: "First paragraph.\n\nAlpha beta.\n\nGamma delta.",
+      peerEdit: typeAtEndOfBlock1,
+    });
+    expect(r3.mainMd).toContain("PERSON");
+    expect(r3.patchMd).toContain("PERSON");
+
+    // 4. Edits two paragraphs and adds one.
+    const r4 = comparePatchVsMain({
+      initial: "First old line.\n\nSecond old line.",
+      target: "First new line.\n\nSecond new line.\n\nThird added line.",
+      peerEdit: typeAtEndOfBlock1,
+    });
+    expect(r4.main[1]).toContain("PERSON");
+    expect(r4.patch[1]).toBe("Second new line. PERSON");
+
+    // 5. Adds one before paragraph 2 and edits paragraph 2:
+    // main drops PERSON into the newly added paragraph; patch keeps PERSON in
+    // the edited paragraph 2 where the person actually typed it!
+    const r5 = comparePatchVsMain({
+      initial: "First paragraph.\n\nSecond paragraph old text.",
+      target:
+        "First paragraph.\n\nInserted before paragraph.\n\nSecond paragraph new text.",
+      peerEdit: typeAtEndOfBlock1,
+    });
+    expect(r5.main[1]).toContain("PERSON");
+    expect(r5.patch[1]).toBe("Inserted before paragraph.");
+    expect(r5.patch[2]).toBe("Second paragraph new text. PERSON");
+
+    // 6. Removes blocks on BOTH sides of a kept block ([A, B, C] -> [B]):
+    const r6 = comparePatchVsMain({
+      initial: "Block A.\n\nBlock B text.\n\nBlock C.",
+      target: "Block B text.",
+      peerEdit: typeAtEndOfBlock1,
+    });
+    expect(r6.patch).toEqual(["Block B text. PERSON"]);
+
+    // 7. Adds blocks on BOTH sides of an edited block ([A, B, C] -> [New1, B', New2]):
+    const r7 = comparePatchVsMain({
+      initial: "Block A.\n\nBlock B old text.\n\nBlock C.",
+      target: "New before.\n\nBlock B new text.\n\nNew after.",
+      peerEdit: typeAtEndOfBlock1,
+    });
+    expect(r7.patch).toEqual([
+      "New before.",
+      "Block B new text. PERSON",
+      "New after.",
+    ]);
+
+    // 8. Fully rewritten paragraph between anchors ([A, "cat", C] -> [A, "dog", C]):
+    const r8 = comparePatchVsMain({
+      initial: "Alpha.\n\ncat\n\nGamma.",
+      target: "Alpha.\n\ndog\n\nGamma.",
+      peerEdit: typeAtEndOfBlock1,
+    });
+    expect(r8.patch[1]).toBe("dog PERSON");
+  });
+
+  it("keeps concurrent typing in the right block across headings, bullet lists, and tables", () => {
+    const res = comparePatchVsMain({
+      initial: [
+        "## Old Heading",
+        "",
+        "- First item alpha",
+        "- Second item beta",
+        "",
+        "| Name | Status |",
+        "| --- | --- |",
+        "| Row1 | oldA keep oldB |",
+        "| Row2 | steady |",
+      ].join("\n"),
+      target: [
+        "Inserted intro.",
+        "",
+        "## New Heading",
+        "",
+        "- Added bullet first",
+        "- First item alpha",
+        "- Second item gamma",
+        "",
+        "| Name | Status |",
+        "| --- | --- |",
+        "| Row1 | newA keep newB |",
+        "| Row2 | steady |",
+      ].join("\n"),
+      peerEdit: (peer) => {
+        const leaves = leafTextNodes(peer);
+        const cellLeaf = must(
+          leaves.find((lt) => lt.toString().includes("oldA keep oldB")),
+          "cellLeaf",
+        );
+        const sv = Y.encodeStateVector(peer);
+        const at = cellLeaf.toString().indexOf("keep");
+        peer.transact(() => {
+          cellLeaf.delete(at, 4);
+          cellLeaf.insert(at, "LIVE");
+        });
+        return Y.encodeStateAsUpdate(peer, sv);
+      },
+    });
+    expect(res.patchMd).toContain("newA LIVE newB");
+    expect(res.patchMd).not.toContain("oldA");
+    expect(res.patchMd).not.toContain("oldB");
+  });
+
+  it("keeps a concurrent word deletion in the changed block across structural agent edits (never worse than main)", () => {
+    const deleteKeepWord = (peer: Y.Doc) => {
+      const p1 = paragraphText(peer, 1);
+      const at = p1.indexOf("removeMe ");
+      return spliceParagraph(peer, 1, at, at + "removeMe ".length, "");
+    };
+
+    const cases = [
+      {
+        name: "edit + add after",
+        initial: "Intro.\n\nstart oldA removeMe oldB end.\n\nTail.",
+        target: "Intro.\n\nstart newA removeMe newB end.\n\nInserted after.\n\nTail.",
+      },
+      {
+        name: "edit + remove next",
+        initial: "Intro.\n\nstart oldA removeMe oldB end.\n\nRemoved next.",
+        target: "Intro.\n\nstart newA removeMe newB end.",
+      },
+      {
+        name: "add before + edit",
+        initial: "Intro.\n\nstart oldA removeMe oldB end.",
+        target: "Intro.\n\nInserted before.\n\nstart newA removeMe newB end.",
+      },
+    ];
+
+    for (const c of cases) {
+      const res = comparePatchVsMain({
+        initial: c.initial,
+        target: c.target,
+        peerEdit: deleteKeepWord,
+      });
+      expect(res.patchMd, `${c.name}: deleted word returned`).not.toContain(
+        "removeMe",
+      );
+      expect(res.patchMd, `${c.name}: newA missing`).toContain("newA");
+      expect(res.patchMd, `${c.name}: newB missing`).toContain("newB");
+    }
+  });
+
+  it("rebase-body applies two edits in one paragraph without disturbing concurrent retype between them", async () => {
+    const source = "aone ctwo btwo done dtwo";
+    const seed = await runTask("liveCopy.seed", { state: null, source });
+    expect(seed.kind).toBe("changed");
+
+    const seedState = must(seed.state, "seed.state");
+    const tab = new Y.Doc();
+    Y.applyUpdate(tab, seedState);
+    const delAt = source.indexOf("btwo");
+    const uDel = spliceParagraph(tab, 0, delAt, delAt + 4, "");
+    const uRetype = spliceParagraph(tab, 0, delAt, delAt, "btwo");
+
+    const candidate = source
+      .replace("ctwo", "AGENTx")
+      .replace("done", "AGENTy");
+    const agent = await runTask("liveCopy.edit", {
+      state: seedState,
+      edit: "rebase-body",
+      input: {
+        base: source,
+        candidate,
+        authored: [
+          { start: source.indexOf("ctwo"), end: source.indexOf("ctwo") + 4 },
+          { start: source.indexOf("done"), end: source.indexOf("done") + 4 },
+        ],
+      },
+    });
+    expect(agent.kind).toBe("changed");
+
+    const mergedServer = await runTask("liveCopy.apply", {
+      state: must(agent.state, "agent.state"),
+      update: Y.mergeUpdates([uDel, uRetype]),
+    });
+    expect(mergedServer.kind).not.toBe("failed");
+    Y.applyUpdate(tab, must(agent.update, "agent.update"));
+
+    const expected = "aone AGENTx btwo AGENTy dtwo";
+    expect(docMarkdown(tab)).toBe(expected);
+    expect(mergedServer.text ?? agent.text).toBe(expected);
+    tab.destroy();
+  });
+
+  it("replace-body (History restore) patches two changed places in a paragraph while keeping concurrent text between them", async () => {
+    const current = "start oldA middle oldB end";
+    const restored = "start newA middle newB end";
+    const seed = await runTask("liveCopy.seed", { state: null, source: current });
+
+    const seedState = must(seed.state, "seed.state");
+    const tab = new Y.Doc();
+    Y.applyUpdate(tab, seedState);
+    const midAt = current.indexOf("middle");
+    const uTab = spliceParagraph(tab, 0, midAt, midAt + 6, "edited");
+
+    const res = await runTask("liveCopy.edit", {
+      state: seedState,
+      edit: "replace-body",
+      input: { content: restored, expected: current },
+    });
+    expect(res.kind).toBe("changed");
+
+    const applied = await runTask("liveCopy.apply", {
+      state: must(res.state, "res.state"),
+      update: uTab,
+    });
+    Y.applyUpdate(tab, must(res.update, "res.update"));
+
+    const expected = "start newA edited newB end";
+    expect(docMarkdown(tab)).toBe(expected);
+    expect(applied.text).toBe(expected);
+    tab.destroy();
+  });
+
+  it("append-body leaves earlier paragraphs untouched so concurrent edits there merge cleanly", async () => {
+    const source = "First alpha beta.\n\nSecond paragraph.";
+    const seed = await runTask("liveCopy.seed", { state: null, source });
+
+    const seedState = must(seed.state, "seed.state");
+    const tab = new Y.Doc();
+    Y.applyUpdate(tab, seedState);
+    const uTab = spliceParagraph(tab, 0, 6, 11, "gamma");
+
+    const res = await runTask("liveCopy.edit", {
+      state: seedState,
+      edit: "append-body",
+      input: { blocks: "Third appended." },
+    });
+    expect(res.kind).toBe("changed");
+
+    const applied = await runTask("liveCopy.apply", {
+      state: must(res.state, "res.state"),
+      update: uTab,
+    });
+    Y.applyUpdate(tab, must(res.update, "res.update"));
+
+    const expected = "First gamma beta.\n\nSecond paragraph.\n\nThird appended.";
+    expect(docMarkdown(tab)).toBe(expected);
+    expect(applied.text).toBe(expected);
+    tab.destroy();
+  });
+
+  it("applySuggestionEdit patches two changed places in a paragraph while keeping concurrent edits between them", async () => {
+    const source = "alpha first mid second omega";
+    const after = "alpha ONE mid TWO omega";
+    const seed = await runTask("liveCopy.seed", { state: null, source });
+
+    const seedState = must(seed.state, "seed.state");
+    const tab = new Y.Doc();
+    Y.applyUpdate(tab, seedState);
+    const midAt = source.indexOf("mid");
+    const uTab = spliceParagraph(tab, 0, midAt, midAt + 3, "LIVE");
+
+    const res = await runTask("liveCopy.edit", {
+      state: seedState,
+      edit: APPLY_SUGGESTION_EDIT,
+      input: {
+        steps: [
+          {
+            operation: {
+              before: { markdown: source },
+              after: { markdown: after },
+            },
+            acceptedSiblingRanges: [],
+          },
+        ],
+      },
+    });
+    expect(res.kind).toBe("changed");
+
+    const applied = await runTask("liveCopy.apply", {
+      state: must(res.state, "res.state"),
+      update: uTab,
+    });
+    Y.applyUpdate(tab, must(res.update, "res.update"));
+
+    const expected = "alpha ONE LIVE TWO omega";
+    expect(docMarkdown(tab)).toBe(expected);
+    expect(applied.text).toBe(expected);
+    tab.destroy();
+  });
+
+  it("swapping a similar emoji (shared surrogate) keeps surrogate pairs whole alone and with another change", () => {
+    const alone = comparePatchVsMain({
+      initial: "Status 😀 ready",
+      target: "Status 😄 ready",
+      peerEdit: (peer) => {
+        const p = paragraphText(peer, 0);
+        return spliceParagraph(peer, 0, p.length, p.length, " now");
+      },
+    });
+    expect(alone.patch[0]).toBe("Status 😄 ready now");
+    expect(hasLoneSurrogate(alone.patchMd)).toBe(false);
+
+    const combo = comparePatchVsMain({
+      initial: "Status 😀 middle tailOld",
+      target: "Status 😄 middle tailNew",
+      peerEdit: (peer) => {
+        const p = paragraphText(peer, 0);
+        const at = p.indexOf("middle");
+        return spliceParagraph(peer, 0, at, at + 6, "LIVE");
+      },
+    });
+    expect(combo.patch[0]).toBe("Status 😄 LIVE tailNew");
+    expect(hasLoneSurrogate(combo.patchMd)).toBe(false);
+  });
+
+  it("patches a long paragraph deterministically across two distant edits with concurrent typing between them", () => {
+    const filler = Array.from({ length: 400 }, (_, i) => `word${i}`).join(" ");
+    const initial = `startOld ${filler} middleKeep ${filler} endOld`;
+    const target = `startNew ${filler} middleKeep ${filler} endNew`;
+    expect(initial.length).toBeGreaterThan(5000);
+
+    const res = comparePatchVsMain({
+      initial,
+      target,
+      peerEdit: (peer) => {
+        const p = paragraphText(peer, 0);
+        const at = p.indexOf("middleKeep");
+        return spliceParagraph(peer, 0, at, at + "middleKeep".length, "CONCURRENT");
+      },
+    });
+    expect(res.patch[0]).toContain("startNew");
+    expect(res.patch[0]).toContain("CONCURRENT");
+    expect(res.patch[0]).toContain("endNew");
+    expect(res.patch[0]).not.toContain("middleKeep");
+  });
+
+  it("preserves formatting, links, code marks, comments anchor text, mentions, and table cells", async () => {
+    const source = [
+      "Intro **bold** and *italic* and `code` and [Builder](https://builder.io) tail",
+      "",
+      "| Name | Status |",
+      "| --- | --- |",
+      "| Alpha | one keep two |",
+    ].join("\n");
+    const seed = await runTask("liveCopy.seed", { state: null, source });
+    expect(seed.kind).toBe("changed");
+
+    const candidate = source
+      .replace("Intro", "Opening")
+      .replace("tail", "ending")
+      .replace("one keep two", "1 keep 2");
+    const res = await runTask("liveCopy.edit", {
+      state: must(seed.state, "seed.state"),
+      edit: "rebase-body",
+      input: { base: source, candidate },
+    });
+    expect(res.kind).toBe("changed");
+    expect(res.text).toBe(candidate);
+
+    const doc = new Y.Doc();
+    Y.applyUpdate(doc, must(res.state, "res.state"));
+    const anchor = commentAnchorTextOf(
+      yXmlFragmentToProseMirrorRootNode(
+        doc.getXmlFragment(LIVE_BODY_FIELD),
+        schema,
+      ).toJSON(),
+    );
+    expect(anchor).toContain("bold and italic and code and Builder");
+    expect(anchor).toContain("1 keep 2");
+
+    const mentionDoc = new Y.Doc();
+    const frag = mentionDoc.getXmlFragment(LIVE_BODY_FIELD);
+    const mentionBefore = schema.nodeFromJSON({
+      type: "doc",
+      content: [
+        {
+          type: "paragraph",
+          content: [
+            { type: "text", text: "left1 keepL " },
+            {
+              type: "contentReference",
+              attrs: {
+                kind: "page",
+                documentId: "doc-1",
+                label: "Spec",
+                href: "/page/doc-1",
+              },
+            },
+            { type: "text", text: " keepR right1" },
+          ],
+        },
+      ],
+    });
+    const { meta } = initProseMirrorDoc(frag, schema);
+    updateYFragment(mentionDoc, frag, mentionBefore, meta);
+    const paraBefore = frag.get(0) as Y.XmlElement;
+    const mentionElBefore = paraBefore.get(1);
+
+    const mentionAfter = schema.nodeFromJSON({
+      type: "doc",
+      content: [
+        {
+          type: "paragraph",
+          content: [
+            { type: "text", text: "LEFT2 keepL " },
+            {
+              type: "contentReference",
+              attrs: {
+                kind: "page",
+                documentId: "doc-1",
+                label: "Spec",
+                href: "/page/doc-1",
+              },
+            },
+            { type: "text", text: " keepR RIGHT2" },
+          ],
+        },
+      ],
+    });
+    patchYFragment(mentionDoc, frag, mentionAfter);
+    const paraAfter = frag.get(0) as Y.XmlElement;
+    expect(paraAfter.get(1)).toBe(mentionElBefore);
+    expect(
+      yXmlFragmentToProseMirrorRootNode(frag, schema).child(0).textContent,
+    ).toBe("LEFT2 keepL  keepR RIGHT2");
+
+    doc.destroy();
+    mentionDoc.destroy();
+  });
+
+  it("falls back via updateYFragment for an unmatchable block only, leaving sibling blocks patched granularly and untouched", () => {
+    const doc = new Y.Doc();
+    const frag = doc.getXmlFragment(LIVE_BODY_FIELD);
+    const initial = schema.nodeFromJSON(
+      nfmToDoc(
+        "aone ctwo btwo done dtwo\n\nUntouched middle block\n\nFallback block text",
+      ),
+    );
+    patchYFragment(doc, frag, initial);
+
+    const peer = new Y.Doc();
+    Y.applyUpdate(peer, Y.encodeStateAsUpdate(doc));
+
+    const btwoAt = "aone ctwo ".length;
+    const uPeer = Y.mergeUpdates([
+      spliceParagraph(peer, 0, btwoAt, btwoAt + 4, ""),
+      spliceParagraph(peer, 0, btwoAt, btwoAt, "btwo"),
+    ]);
+
+    const block1Before = frag.get(1);
+    const block2 = frag.get(2) as Y.XmlElement;
+    const block2Text = block2.get(0) as Y.XmlText;
+    doc.transact(() => {
+      block2Text.insertEmbed(0, { customEmbed: "unmatchable" });
+    });
+
+    const sv = Y.encodeStateVector(doc);
+    const target = schema.nodeFromJSON(
+      nfmToDoc(
+        "aone AGENTx btwo AGENTy dtwo\n\nUntouched middle block\n\nFallback block updated",
+      ),
+    );
+    patchYFragment(doc, frag, target);
+    const serverUpdate = Y.encodeStateAsUpdate(doc, sv);
+
+    expect(frag.get(1)).toBe(block1Before);
+    expect(paragraphText(doc, 2)).toBe("Fallback block updated");
+
+    Y.applyUpdate(doc, uPeer);
+    Y.applyUpdate(peer, serverUpdate);
+    expect(paragraphText(doc, 0)).toBe("aone AGENTx btwo AGENTy dtwo");
+    expect(paragraphText(peer, 0)).toBe("aone AGENTx btwo AGENTy dtwo");
+    expect(paragraphText(peer, 1)).toBe("Untouched middle block");
+    expect(paragraphText(peer, 2)).toBe("Fallback block updated");
+
+    doc.destroy();
+    peer.destroy();
+  });
+
+  it("passes 150 generated multi-tab, delayed/repeated, stale-base, structural, restore, close, and flag-off chains", async () => {
+    const stats = await runGeneratedLiveCopyChains(150, 1);
+    expect(stats.failures, JSON.stringify(stats.firstFailure)).toBe(0);
+    expect(stats.runs).toBe(150);
+    expect(stats.agentApplied).toBeGreaterThan(0);
+    expect(stats.structuralApplied).toBeGreaterThan(0);
+    expect(stats.appendsApplied).toBeGreaterThan(0);
+    expect(stats.flagOffSwitches).toBeGreaterThan(0);
+    expect(stats.tabsClosed).toBeGreaterThan(0);
+  });
+
+  it("beats main on 200 comparative structural chains across paragraphs, headings, lists, and tables", () => {
+    const stats = runComparativePatchVsMain(200, 1);
+    expect(stats.wrongWithoutTyping, JSON.stringify(stats.samples)).toBe(0);
+    expect(
+      stats.lostAlthoughMainKeepsIt,
+      JSON.stringify(stats.samples),
+    ).toBe(0);
+    expect(stats.patchLost).toBeLessThanOrEqual(stats.mainLost);
+    expect(stats.patchWrongBlock).toBeLessThanOrEqual(stats.mainWrongBlock);
+  });
+});

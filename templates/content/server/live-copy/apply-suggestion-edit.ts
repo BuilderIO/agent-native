@@ -25,6 +25,7 @@ import {
   type MarkdownSuggestionOperationLike,
 } from "../../shared/suggestion-apply.js";
 import { resolveMarkdownSuggestionRange } from "../../shared/suggestion-rebase.js";
+import { patchYFragment } from "./patch-y-fragment.js";
 
 // The live-copy edit that accepts suggestions. It runs in the bounded worker
 // that hosts Content's live-copy tasks, so it must stay free of database and
@@ -328,7 +329,7 @@ function rewriteChildren(
       children.length !== old.childCount ||
       children.some((child) => !(child instanceof Y.XmlElement))
     ) {
-      updateYFragment(scratch, element, node, meta);
+      patchYFragment(scratch, element, node);
       continue;
     }
     updateAttributes(element, node);
