@@ -256,7 +256,7 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I export a full set of texture maps from MaterialCraft in a browser?",
-      "**No browser download appeared in three attempts.** A separate Mac test exported one 16-bit height PNG, with no second image for the other value. Verify a full set of maps before committing to the export.",
+      "**No browser download appeared in three attempts.** In a separate Mac test, we exported one height map as a 16-bit PNG. We haven’t verified a full set of maps.",
       "MaterialCraft bitmap export results",
       "#matrix",
     ],

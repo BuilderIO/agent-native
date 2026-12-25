@@ -31,7 +31,7 @@ const recommendations: Record<string, string> = {
   sibelius:
     "MuseScore Studio kept **every transposed note** when a short score was reopened as MusicXML. Use it to share a transposed part. Keep the Sibelius parts for rehearsal until you’ve checked the page turns.",
   audition:
-    "For steady fan noise, use Audacity’s noise profile or keep Audition for your usual plug-ins. For music under narration, try SoundCraft and **check the exported level**. SoundCraft exports ran 3 dB below the original mono track, so check the exported level.",
+    "For steady fan noise, use Audacity’s noise profile or keep Audition for your usual plug-ins. For music under narration, try SoundCraft and **check the exported level**. In three exports from SoundCraft 0.21.0’s web version, each channel was 3 dB below the original mono track.",
   "after-effects":
     "Try **EffectCraft for layered titles** or HyperFrames for a chart you update every week. Check MP4 export in the edition Get installs before you commit. Keep After Effects if a client needs an editable .aep.",
   "final-cut-pro":

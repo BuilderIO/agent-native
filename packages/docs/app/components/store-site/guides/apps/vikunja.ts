@@ -94,7 +94,7 @@ export const vikunja: AppGuide = {
       kind: "images",
       id: "sharing-in-vikunja",
       heading: "Can I share a project in Vikunja?",
-      body: "Yes. **You can share with a person, with a team, or by a link that works without an account.** You decide whether each one can only look or can add tasks too. This comes from Vikunja’s guide, because no haven’t shared a project ourselves. You can put a password on a link, and deleting the link ends access for everyone who has it. You can also give a task to someone by name. Todoist shares for free too, with up to five people in each of five personal projects, and five team projects on top. Vikunja makes sense when you outgrow that, or want the tasks on your own server, where sharing is free for any number of people. On its paid hosting, the €4 plan shares only by link. Sharing between accounts starts at €10 a month for up to five people.",
+      body: "Yes. **You can share with a person, with a team, or by a link that works without an account.** You decide whether each one can only look or can add tasks too. This comes from Vikunja’s guide, because we haven’t shared a project ourselves. You can put a password on a link, and deleting the link ends access for everyone who has it. You can also give a task to someone by name. Todoist shares for free too, with up to five people in each of five personal projects, and five team projects on top. Vikunja makes sense when you outgrow that, or want the tasks on your own server, where sharing is free for any number of people. On its paid hosting, the €4 plan shares only by link. Sharing between accounts starts at €10 a month for up to five people.",
       images: [],
       credit: [
         {

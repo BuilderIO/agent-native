@@ -179,14 +179,14 @@ export const lightroomAlternatives: AlternativesGuide = {
           },
           {
             q: "Will my RAW photos look the same in darktable?",
-            a: "**Not exactly.** Photos came out darker than the preview saved in the file in 19 of 20 cases, one much darker, even with exposure set to +0.5 (darktable itself started at +0.7). Two also looked clearly less warm. Adjust one photo to your taste, then copy those edits to the rest of the shoot.",
+            a: "**Not exactly.** Photos came out darker than the preview saved in the file in 19 of 20 cases, one much darker. Part of that was our choice: we set exposure to +0.5, while darktable itself started at +0.7. Two also looked clearly less warm. Adjust one photo to your taste, then copy those edits to the rest of the shoot.",
             sources: [
               ["Where our RAW photos came from", "https://raw.pixls.us/"],
             ],
           },
           {
             q: "Can darktable select the sky or a person for me?",
-            a: "**Yes, after some setup.** Turn on its AI features, download a model, then selecting the sky or the person outlines it in darktable. It can’t find hair, skin or teeth for you.",
+            a: "**Yes, after some setup.** Turn on its AI features, download a model, then click the sky or the person and darktable outlines it. It can’t find hair, skin or teeth for you.",
             sources: [
               [
                 "darktable’s AI masking page",

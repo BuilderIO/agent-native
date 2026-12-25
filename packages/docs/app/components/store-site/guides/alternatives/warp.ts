@@ -208,7 +208,7 @@ export const warpAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "With shell integration, it learns your prompts and command history, so it can mark each command and suggest commands as you type. Where Ghostty asks you to edit a settings file, iTerm2 puts the controls in front of you.",
+          "With shell integration, iTerm2 learns your prompts and command history, so it can mark each command and suggest commands as you type. Where Ghostty asks you to edit a settings file, iTerm2 puts the controls in front of you.",
         good: [
           "**Settings you can click through.** Profiles, keys, colors and alerts sit in Settings windows you open with the mouse, unlike Ghostty, where a change means editing a text file.",
           "**History that suggests, and one command selected on its own.** With shell integration, iTerm2 records your command history and can show suggestions as you type. Click a command and it draws a line around the command and its output, then restricts Find, Filter and Select All to that region. Ghostty can select one command’s output, but it has no such click-to-restrict region.",

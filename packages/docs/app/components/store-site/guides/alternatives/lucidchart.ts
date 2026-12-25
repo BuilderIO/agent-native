@@ -20,7 +20,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
   ],
   lead: "A flowchart for a meeting, a diagram in a manual and a database plan all fit in Lucidchart. What happens to each when you move to **Excalidraw**, **Mermaid Live Editor** or **drawDB**?",
   overview:
-    "In Excalidraw, you move each box by hand. In Mermaid Live Editor, you change the text and the diagram rearranges itself. In drawDB, you add tables and link them. Visio files trade through Lucidchart, though exporting one needs a paid plan.",
+    "In Excalidraw, you move each box by hand. In Mermaid Live Editor, you change the text and the diagram rearranges itself. In drawDB, you add tables and link them. If you trade Visio files, Lucidchart can export them on a paid plan.",
   original: {
     intro:
       "Lucidchart is a web app for polished diagrams of almost every kind, built for teams.",

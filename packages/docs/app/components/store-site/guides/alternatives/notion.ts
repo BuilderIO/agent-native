@@ -114,7 +114,7 @@ export const notionAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "The difference is where the work lives. It stays on your computer, with no sign-in needed to start.",
+          "AppFlowy differs from Notion in where the work lives. It stays on your computer, with no sign-in needed to start.",
         good: [
           "**One list can do several jobs.** In AppFlowy we turned a table of prints into a board grouped by status. Dated tasks can go on a calendar, too.",
           "**You can take your work out one page at a time.** AppFlowy offers PDF, web page and Markdown exports. AppFlowy saved the pictures alongside the Markdown file and exported tables as CSV.",

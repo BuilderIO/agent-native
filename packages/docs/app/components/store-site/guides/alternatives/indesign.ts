@@ -121,7 +121,7 @@ export const indesignAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Its makers recommend the stable version for almost all production work. We used Scribus for the pictured newsletter and opened 20 IDML layouts. Other features come from the makers’ manual and feature list.",
+          "Scribus’s makers recommend the stable version for almost all production work. We used Scribus for the pictured newsletter and opened 20 IDML layouts. Other features come from the makers’ manual and feature list.",
         good: [
           "**It’s free, and so is its code.** Its files are plain text too, so your layouts aren’t locked in.",
           "**It’s built for the printer.** Its makers list the three common PDF types for printers (PDF/X-1a, PDF/X-3 and PDF/X-4) and a check for problems before you export. Collect for Output gathers the layout, linked pictures and fonts in one folder.",

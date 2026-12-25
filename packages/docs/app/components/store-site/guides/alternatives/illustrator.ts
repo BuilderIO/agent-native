@@ -96,7 +96,7 @@ export const illustratorAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**Your habits come with you**, down to many of the shortcuts. It’s also only months old, so save as you go.",
+          "**Your habits come with you**, down to many of the shortcuts. VectorCraft is only months old, so save as you go.",
         good: [
           "**VectorCraft’s makers list .ai support.** You can try opening the original before asking for an SVG copy.",
           "**It has the tools you’d miss first.** Its makers list Pathfinder, gradient mesh, image tracing and several artboards in one file. The browser version means you can look around before you install anything.",

@@ -185,7 +185,7 @@ export const googlePhotos: GuideData = {
     ],
   },
   gridIntro:
-    "Google Photos covers most of these features in full. Ente Photos covers more of the list in full than Immich, which has more partial support.",
+    "Google Photos covers most of these features in full. Ente Photos covers every feature at least in part. Immich covers fewer in full, and some are missing or unconfirmed.",
   feedback: [
     {
       name: "Google Photos",

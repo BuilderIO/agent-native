@@ -296,7 +296,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   pixelmator: {
-    lead: "Keep your original Pixelmator Pro project. Export a PSD copy and open that in PhotoCraft to check the text and masks. If you sort photos in LightCraft, try a full-size export first. the web edition crashed in 6 of 8 batch exports containing a 42-megapixel RAW photo and on every single-photo export of 45 megapixels or more. If you mainly assemble finished images into a layout, try Compositor.",
+    lead: "Keep your original Pixelmator Pro project. Export a PSD copy and open that in PhotoCraft to check the text and masks. If you sort photos in LightCraft, try a full-size export first. LightCraft’s 0.23.0 web edition crashed in 6 of 8 batch exports containing a 42-megapixel RAW photo and on every single-photo export of 45 megapixels or more. If you mainly assemble finished images into a layout, try Compositor.",
     options: {
       compositor: {
         fit: "Arrange finished images in layers.",
@@ -353,7 +353,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "google-docs": {
-    lead: "WordCraft lets you review **tracked changes** in a returned file. Try a commented draft before moving a review out of Docs, since a heading-only check does not prove comments survive. Keep Google Docs if two people need to write in the same document at once; this edition has no live coauthoring.",
+    lead: "WordCraft lets you review **tracked changes** in a returned file. Try a commented draft before moving a review out of Docs, since a heading-only check does not prove comments survive. Keep Google Docs if two people need to write in the same document at once. WordCraft 0.21.0 has no live coauthoring.",
     options: {
       wordcraft: {
         fit: "Review one revision at a time.",

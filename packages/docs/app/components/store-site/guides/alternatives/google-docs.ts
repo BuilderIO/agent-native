@@ -405,7 +405,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Its makers say you can ask its assistant to rewrite a section. It’s a desktop app, so your documents are files on your computer and not links.",
+          "GenOffice Docs’ makers say you can ask its assistant to rewrite a section. It’s a desktop app, so your documents are files on your computer and not links.",
         good: [
           "**The AI’s edits arrive like a colleague’s.** Its makers say that with Track Changes on, they show up as tracked changes, much like suggestions in Docs. You accept the good ones and throw out the rest.",
           "**You pick whose AI it is.** Its makers say you can sign in with Genspark, add your own API key for OpenAI, Claude or Gemini, or use a model running on your own computer. In Docs, it’s Gemini.",

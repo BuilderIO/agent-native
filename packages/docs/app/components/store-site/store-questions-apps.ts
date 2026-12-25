@@ -28,7 +28,7 @@ export const appsQuestions: Record<string, Question[]> = {
     ],
     [
       "How do I open a single saved message without importing a whole mailbox?",
-      "**Open the .eml file in standalone MailCraft.** For a folder of messages saved together, Standalone MailCraft also accepts .mbox files.",
+      "**Open the .eml file in standalone MailCraft.** For a folder of messages saved together, it also accepts .mbox files.",
       "MailCraft’s message formats",
       "https://github.com/UCSLabs/mailcraft/tree/v0.17.1#readme",
     ],

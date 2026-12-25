@@ -274,7 +274,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "The formula results come from small workbooks made to match a Google Sheets download and opened with GridCraft’s command-line tool; Get installs its web edition.",
+        "The formula results come from small workbooks we made to match a Google Sheets download and opened with GridCraft’s command-line tool; Get installs its web edition.",
     },
     body: "**The link stays behind.** Sharing, version history and Apps Script macros stay with the Google original, because the Excel download is only a copy.",
     evidence: {

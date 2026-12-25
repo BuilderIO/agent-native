@@ -157,7 +157,7 @@ export const texturecraft: AppGuide = {
       kind: "images",
       id: "painting-by-hand",
       heading: "Can I paint on the model by hand?",
-      body: "Painting directly on the model is in TextureCraft’s guide. **Painting on the flat texture shows where the stroke lands.** In TextureCraft 0.7.3 on Mac, a checkmark drawn in the flat view appeared on the model. It appeared on the model and in the exported color and roughness maps. TextureCraft’s guide says strokes cross seams and stay off the back of the model.\n\nTry your own pen before switching. TextureCraft’s release notes say Mac and Linux gained pressure support in 0.7.3, but its guide rules out pressure in desktop browsers. One person says it’s hard to change brush size with a pen without also changing hardness. Adobe documents pressure for size and flow in Painter. We haven’t tested a tablet in either app.",
+      body: "Painting directly on the model is in TextureCraft’s guide. **Painting on the flat texture shows where the stroke lands.** In TextureCraft 0.7.3 on Mac, a checkmark drawn in the flat view appeared on the model and in the exported color and roughness maps. TextureCraft’s guide says strokes cross seams and stay off the back of the model.\n\nTry your own pen before switching. TextureCraft’s release notes say Mac and Linux gained pressure support in 0.7.3, but its guide rules out pressure in desktop browsers. One person says it’s hard to change brush size with a pen without also changing hardness. Adobe documents pressure for size and flow in Painter. We haven’t tested a tablet in either app.",
       images: [
         {
           label: "TextureCraft, the makers’ example from an early version",
@@ -266,7 +266,7 @@ export const texturecraft: AppGuide = {
     "layer-masks":
       "Use a mask to limit a layer to part of the model. TextureCraft’s command-line tool kept leather below the camera’s metal top.",
     "smart-materials":
-      "Adobe documents a Metal Edge Wear generator. Its command-line tool used an edge wear mask to expose nickel around the lens.",
+      "Adobe documents a Metal Edge Wear generator. TextureCraft’s command-line tool used an edge wear mask to expose nickel around the lens.",
     "mesh-map-baking":
       "Baking records details such as the curvature of a surface so a mask can follow its edges. The camera was baked with TextureCraft’s command-line tool.",
     "export-presets":

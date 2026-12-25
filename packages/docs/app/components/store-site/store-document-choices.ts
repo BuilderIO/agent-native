@@ -19,7 +19,7 @@ export const documentChoices = {
       ],
       [
         "Writing together",
-        "Share a file and take turns editing. WordCraft has **no live coauthoring** in this edition.",
+        "Share a file and take turns editing. WordCraft 0.21.0 has **no live coauthoring**.",
         "Save to OneDrive or SharePoint and invite everyone to the same document. **Authors can edit together** in the browser or desktop app.",
       ],
       [

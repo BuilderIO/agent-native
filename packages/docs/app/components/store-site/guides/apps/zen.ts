@@ -37,7 +37,7 @@ export const zen: AppGuide = {
       "Zen’s release notes describe how to send a site to a chosen space, much like Arc’s Air Traffic Control.",
     "change-how-a-site-looks": "Zen also calls this Boosts.",
     "netflix-and-other-protected-video":
-      "Protected video won’t play on Mac or Windows in the release reviewed, by Zen. This is unconfirmed for Arc.",
+      "Zen says protected video won’t play on Mac or Windows in the release we reviewed. This is unconfirmed for Arc.",
     "pinned-tabs-that-stay-put": "Zen’s import includes pinned tabs.",
   },
   comparison: "Features",
@@ -190,7 +190,7 @@ export const zen: AppGuide = {
     ],
     [
       "Coming from Chrome instead?",
-      "It imports Chrome bookmarks and history, by Zen’s release notes. If you rely on Google to sync open tabs, check how you’ll share them with your phone before switching.",
+      "Zen’s release notes say it imports Chrome bookmarks and history. If you rely on Google to sync open tabs, check how you’ll share them with your phone before switching.",
       "Best Google Chrome alternatives",
       "/apps/alternatives/google-chrome/",
     ],

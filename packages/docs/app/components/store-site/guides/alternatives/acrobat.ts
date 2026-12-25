@@ -94,7 +94,7 @@ export const acrobatAlternatives: AlternativesGuide = {
         },
         {
           q: "Does blacking out a name in Acrobat Pro remove it everywhere?",
-          a: "**Check the hidden information too.** With Acrobat Pro’s cleanup off, the name can stay in hidden picture descriptions. With cleanup on, the name disappears, but 155 of 200 pages can lose selectable text.",
+          a: "**Check the hidden information too.** With Acrobat Pro’s cleanup off, the name can stay in hidden picture descriptions. With cleanup on, the name disappeared everywhere we checked, but 155 of 200 pages lost selectable text.",
           sources: [
             [
               "Adobe on redaction and cleanup",

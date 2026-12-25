@@ -57,14 +57,14 @@ const guides: Partial<Record<string, Reading>> = {
       {
         title: "Save a copy of your sidebar", // i18n-ignore: English editorial edition only.
         detail:
-          "Arc for Mac and Windows stopped working on December 22, 2026, and every Arc account was deactivated. Its maker says the app still opens to a signed-out screen where you can export your data as a list of links. Do that before you remove Arc, and keep the file private.",
+          "Arc for Mac and Windows stopped working on December 22, 2026, and every Arc account was deactivated. Its maker says the app still opens to a signed-out screen where you can export your data as a list of links. Do that before you remove Arc, and keep the file private. We haven’t tested the export since the shutdown.",
         label: "What Arc’s maker says still works", // i18n-ignore: English editorial edition only.
         url: "https://arc.net/",
       },
       {
         title: "Import from the original computer", // i18n-ignore: English editorial edition only.
         detail:
-          "Zen can import Spaces and pinned tabs directly from an Arc profile on the same Mac. Check Essentials for Favorites and look for overflow among the pins; split views arrive as separate tabs. Compare nested folders with your saved links before removing Arc.",
+          "Zen can import Spaces and pinned tabs directly from an Arc profile on the same Mac. Check Essentials for Favorites and look for overflow among the pins; split views arrive as separate tabs. Compare nested folders with your saved links before removing Arc. We haven’t tested this import since Arc shut down.",
         label: "How Zen imports Arc profiles", // i18n-ignore: English editorial edition only.
         url: "https://github.com/zen-browser/desktop/blob/1.26b/src/zen/migration/ZenProfileMigrators.sys.mjs#L89-L96",
       },

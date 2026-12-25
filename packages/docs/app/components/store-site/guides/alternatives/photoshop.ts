@@ -120,7 +120,7 @@ export const photoshopAlternatives: AlternativesGuide = {
           "**You can go back to a cutout.** In PhotoCraft’s Mac app, we reopened a saved project and painted on the same mask again.",
         ],
         bad: [
-          "**Bugs can cost you time or work.** People report crashes and menus that take seconds to open. Save often and keep the original.",
+          "**Bugs can cost you time or work.** People report crashes, and one found that menus took seconds to open. Save often and keep the original.",
           "**Quick strokes with a small, hard brush can have corners.** In the Mac app, a fast mouse stroke came out as short straight lines. Try your favorite brushes before you switch.",
           "**Cutouts need cleaning up.** In its Mac app, one click left much of the background around an owl. Photoshop’s came out clean. For hair, fur or feathers, you’d be finishing the mask by hand.",
         ],

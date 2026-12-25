@@ -194,7 +194,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   audition: {
-    lead: "Audacity offers offline speech cleanup with built-in effects. Allow time for it to finish checking plug-ins on first launch, and compare cleanup on your own recording before relying on it for a deadline. If you’re mixing a podcast in SoundCraft, record the narration elsewhere and import the WAV.",
+    lead: "Audacity offers offline speech cleanup with built-in effects. Version 4.0.2 stalled while checking plug-ins on our Mac, so make sure it opens and compare cleanup on your own recording before a deadline. If you’re mixing a podcast in SoundCraft, record the narration elsewhere and import the WAV.",
     options: {
       audacity: {
         fit: "Edit speech with built-in effects on an Apple silicon Mac.",
