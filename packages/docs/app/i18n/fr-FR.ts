@@ -706,6 +706,10 @@ const frFR = {
           "2": "Vérifier le plan",
         },
       },
+      lightcraft: {
+        overview:
+          "LightCraft est une alternative gratuite et open source à Lightroom pour trier une séance et retoucher des photos sans modifier les originaux. Zoomez sur deux prises de vue à la fois ou alternez entre elles avec le mod facultatif Comparaison clignotante pour voir laquelle est la plus nette. Vous pouvez imprimer votre sélection sur une planche-contact avec les noms de fichiers.\n\nPour des fichiers RAW ou un catalogue Lightroom Classic, utilisez la version autonome de LightCraft. Les collections dynamiques deviennent des albums ordinaires qui ne se mettent plus à jour automatiquement. Nous avons suspendu le téléchargement après des plantages répétés de l’édition web lors de l’export de gros fichiers RAW.",
+      },
     },
     modNames: {
       "excalidraw-run-diagram": "Lire le diagramme",

@@ -701,6 +701,10 @@ const ptBR = {
           "2": "Revisar a estrutura",
         },
       },
+      lightcraft: {
+        overview:
+          "O LightCraft é uma alternativa gratuita e de código aberto ao Lightroom para organizar um ensaio e editar fotos sem alterar os originais. Amplie duas fotos ao mesmo tempo ou alterne entre elas com o mod opcional Comparação intermitente para ver qual está mais nítida. Você pode imprimir suas escolhidas em uma folha de contato com os nomes dos arquivos.\n\nPara arquivos RAW ou um catálogo do Lightroom Classic, use a versão independente do LightCraft. As coleções inteligentes viram álbuns comuns que não se atualizam mais automaticamente. Pausamos o download depois que a edição web travou várias vezes ao exportar arquivos RAW grandes.",
+      },
     },
     modNames: {
       "excalidraw-run-diagram": "Executar diagrama",

@@ -643,6 +643,10 @@ const zhCN = {
           "在本地版 Presenton 中手动制作幻灯片，或使用自行配置的模型生成幻灯片。",
         features: { "0": "编辑幻灯片文字", "1": "更改布局", "2": "审阅大纲" },
       },
+      lightcraft: {
+        overview:
+          "LightCraft 是免费开源的 Lightroom 替代品，可用来整理一次拍摄的照片并进行编辑，而不改动原片。你可以同时放大两张照片，或用可选模组“闪烁对比”在两者之间来回切换，看看哪张更清晰。选好的照片可以打印成带文件名的联系表。\n\n处理 RAW 文件或 Lightroom Classic 目录时，请使用独立版 LightCraft。智能收藏夹会变成普通相册，不再自动更新。由于网页版在导出大型 RAW 文件时多次崩溃，我们已暂停提供获取。",
+      },
     },
     modNames: {
       "excalidraw-run-diagram": "运行图表",

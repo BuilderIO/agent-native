@@ -702,6 +702,10 @@ const deDE = {
           "2": "Gliederung prüfen",
         },
       },
+      lightcraft: {
+        overview:
+          "LightCraft ist eine kostenlose Open-Source-Alternative zu Lightroom, mit der du ein Shooting sortierst und Fotos bearbeitest, ohne die Originale zu verändern. Zoome in zwei Aufnahmen gleichzeitig hinein oder wechsle mit der optionalen Mod Blinkvergleich zwischen ihnen, um zu sehen, welche schärfer ist. Deine Auswahl kannst du als Kontaktabzug mit Dateinamen drucken.\n\nFür RAW-Dateien oder einen Katalog aus Lightroom Classic nimmst du das eigenständige LightCraft. Smartsammlungen werden dabei zu normalen Alben, die sich nicht mehr automatisch aktualisieren. Wir haben den Download pausiert, weil die Web-Version beim Export großer RAW-Dateien wiederholt abgestürzt ist.",
+      },
     },
     modNames: {
       "excalidraw-run-diagram": "Diagramm abspielen",

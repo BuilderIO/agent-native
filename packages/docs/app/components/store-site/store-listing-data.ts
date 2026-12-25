@@ -704,8 +704,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   },
   lightcraft: {
     alternative: "Adobe Lightroom",
-    overview:
-      "LightCraft is a free, open-source alternative to Adobe Lightroom for organizing and developing photos from entire shoots. Your originals stay untouched, so you can try a look on a whole series and still fine-tune single photos.",
+    overview: enUS.store.listing.lightcraft.overview,
     features: [
       "Import a whole shoot into one collection",
       "Choose the strongest frames from a series",

@@ -647,6 +647,10 @@ const messages = {
           "2": "檢閱大綱",
         },
       },
+      lightcraft: {
+        overview:
+          "LightCraft 是免費開源的 Lightroom 替代方案，可用來整理一次拍攝的相片並進行編輯，而不更動原始檔。你可以同時放大兩張相片，或用選用模組「閃爍對比」在兩者之間來回切換，看看哪張更清晰。選好的相片可以列印成有檔案名稱的縮圖目錄。\n\n處理 RAW 檔案或 Lightroom Classic 目錄時，請使用獨立版 LightCraft。智慧型收藏集會變成一般相簿，不再自動更新。由於網頁版在匯出大型 RAW 檔案時多次當機，我們已暫停提供取得。",
+      },
     },
     modNames: {
       "excalidraw-run-diagram": "播放圖表",
