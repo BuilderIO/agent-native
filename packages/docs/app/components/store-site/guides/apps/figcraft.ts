@@ -103,7 +103,7 @@ export const figcraft: AppGuide = {
       ". We haven’t tried them.",
     ],
     [
-      "FigCraft Red hour picture: This is our own build with mods in it, not an untouched download.",
+      "Frederic Edwin Church, Twilight in the Wilderness, 1860. Cleveland Museum of Art, CC0 (1965.233). Cropped. This is our own build with mods in it, not an untouched download. The pointer in the clip was drawn in and follows the real mouse.",
     ],
   ],
   original: "figma",
