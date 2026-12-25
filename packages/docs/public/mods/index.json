@@ -273,12 +273,7 @@
       "name": "EffectCraft",
       "repo": "storytold/effectcraft",
       "base": "c9339144c4ed1c5fc58292273b1c2c81c6116b58",
-      "recipe": [
-        {
-          "file": "001-wasm-h264.patch",
-          "digest": "170e508ed32e8df26e6ec347780f39078d356328a0e1c5a514ececf432492262"
-        }
-      ]
+      "recipe": []
     },
     {
       "id": "designcraft",
@@ -320,12 +315,7 @@
       "name": "GridCraft",
       "repo": "storytold/gridcraft",
       "base": "fc9fd456b70041e7beced6d295085b83349c3ea3",
-      "recipe": [
-        {
-          "file": "001-total-row-refuse-occupied.patch",
-          "digest": "cd050f3c57a39d7bc67abda358dfa158bb401535bd515f71f61cec9b610a677d"
-        }
-      ]
+      "recipe": []
     },
     {
       "id": "texturecraft",
