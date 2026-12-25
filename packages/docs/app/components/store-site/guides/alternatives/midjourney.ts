@@ -8,7 +8,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
       text: "Midjourney pictures: Chikorita made the panorama and the cub with an older version, Midjourney 4. Dennis Sylvester Hurd shared the finished town image.",
     },
     {
-      text: "InvokeAI pictures: Made on a Mac in InvokeAI (Apache-2.0) with the Juggernaut XL v9 SDXL model. The first picture asks for a blue enamel kettle in soft window light; the second shows an AI-generated inpaint preview (result pending acceptance) for a white ceramic bowl with lemons.",
+      text: "InvokeAI pictures: We made both on a Mac in InvokeAI (Apache-2.0) with the Juggernaut XL v9 SDXL model. For the first, we asked for a blue enamel kettle in soft window light. The second starts from another kettle picture we made. We painted a mask and asked for a white ceramic bowl with lemons. The AI-generated preview is showing, but we hadn’t pressed “Accept to layer” yet.",
     },
     {
       text: "ComfyUI picture: No AI model is used here.",
@@ -155,7 +155,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
         },
         {
           src: "/store-preview/guides/midjourney/invoke-inpaint.webp",
-          alt: "InvokeAI canvas editing the kettle picture with a masked inpaint preview replacing the bowl with a white ceramic bowl of lemons, showing two inpaint masks above the image layer and the Accept to layer button",
+          alt: "InvokeAI’s canvas with a blue kettle and a white bowl of lemons on a wooden table, two inpaint masks in the layer list and an Accept to layer button",
           width: 2032,
           height: 1073,
         },
