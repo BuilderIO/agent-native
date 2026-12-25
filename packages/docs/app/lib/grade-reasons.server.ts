@@ -944,12 +944,12 @@ export const gradeReasons: Partial<
       Features: {
         sentence:
           "We couldn’t verify enough features to grade Agent-Native Calendar, including booking reminders and checks for conflicts across calendars.",
-        status: "Can't test yet",
+        status: "Not graded",
       },
       Overall: {
         sentence:
           "We couldn’t grade Agent-Native Calendar’s features, file compatibility or development, so it has no overall grade.",
-        status: "Can't test yet",
+        status: "Not graded",
       },
       Performance: {
         sentence: "We haven’t timed these apps.",
@@ -965,7 +965,7 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a return to Google Calendar.",
-        status: "Can't test yet",
+        status: "Not graded",
       },
       Development: {
         sentence:
@@ -981,7 +981,7 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a move to Thunderbird.",
-        status: "Can't test yet",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -2575,12 +2575,12 @@ export const gradeReasons: Partial<
       Features: {
         sentence:
           "We couldn’t verify enough features to grade Agent-Native Calendar, including booking reminders and checks for conflicts across calendars.",
-        status: "Can't test yet",
+        status: "Not graded",
       },
       Overall: {
         sentence:
           "We couldn’t grade Agent-Native Calendar’s features, file compatibility or development, so it has no overall grade.",
-        status: "Can't test yet",
+        status: "Not graded",
       },
       Performance: {
         sentence: "We haven’t timed these apps.",
@@ -2596,7 +2596,7 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a return to Google Calendar.",
-        status: "Can't test yet",
+        status: "Not graded",
       },
       Development: {
         sentence:
