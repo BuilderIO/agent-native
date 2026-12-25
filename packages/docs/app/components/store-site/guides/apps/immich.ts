@@ -7,22 +7,22 @@ export const immich: AppGuide = {
   path: "/apps/reviews/immich/",
   title: "Immich review: Can it replace Google Photos in 2027?",
   description:
-    "Immich keeps your original photos on a server you run, with phone backup and search by face or description. See what moving a Google Photos library takes.",
+    "The full version of Immich backs up phone photos to a server you run and lets you find them by face or description.",
   edition: "December 2026 · Immich 4.0.1 · Full version, from its guides",
   choice:
     "A free, open-source Google Photos alternative that runs on your own computer",
   reason:
-    "Your originals stay on your own drive, with phone backup, face and description search, and albums and sharing you control.",
+    "The full version puts your originals on a drive you own. You can give each family member a separate library on the same server.",
   verdict: {
     intro:
-      "Immich puts your originals on a server you run, searchable by face and description, with no storage subscription. The tradeoff is upkeep: you look after the drive, updates, backups and the remote access that sharing needs.",
+      "**Immich suits a family with a large photo collection and someone willing to look after it.** You supply the storage, install updates and keep backups. For phone backup and search by face or description, choose the full version. The Agent-Native edition is for browsing on one Linux computer.",
     good: [
-      "**You choose where to keep your photos.** Immich’s guides explain how to back up phone photos and search by face or description on your server. Your library doesn't depend on one company's account rules or prices.",
+      "**You can find a photo without remembering the date.** Immich’s guides describe how to name a face or search for a scene on your own server.",
       "**There’s no subscription for storage on your own drive.** As your library grows, you can add more space. Allow for the cost of the computer, the drives and the electricity.",
       "**Give each person a library.** Each family member can have an account on the same server. If you turn on partner sharing in Immich, you share your whole library. Google Photos also lets you limit what a partner sees by date or by who’s in the picture.",
     ],
     bad: [
-      "**You look after updates.** Immich’s upgrade guide recommends checking the release notes first. One user had to restore a database from a backup after an update.",
+      "**You look after updates.** One user could see their photos again only after restoring a database backup and going back to an older version of Immich.",
       "**Back up the albums, too.** Immich keeps albums and people’s names in a database. Back that up as well as the files on your drive.",
       "**Editing is limited.** The web editor has crop, rotate and flip controls. Google Photos also lets you adjust light and color.",
     ],
@@ -60,7 +60,7 @@ export const immich: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Keep your Google Photos library until you’ve checked the copy in Immich.",
+        "Keep Google Photos until you’ve checked that your pictures, albums and captions made the trip. We haven’t tested the move.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -79,7 +79,7 @@ export const immich: AppGuide = {
         },
       ],
     },
-    body: "**Before you delete anything, compare your albums.** Check the dates and captions on photos you changed in Google Photos against the imported copies.",
+    body: "**Check every download before you delete anything.** Takeout can split a large library into several files. Compare dates and captions on photos you edited, and look for a few older pictures you’d hate to lose.",
     evidence: {
       label: "Immich's advice on Google exports",
       href: "https://docs.immich.app/features/command-line-interface",
@@ -116,7 +116,7 @@ export const immich: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes for people and scenes, but Google Photos answers harder questions.** Immich’s guides say you can name a face to find photos of that person, or try a short description like “sunrise on the beach”. On supported phones, Google’s Ask Photos can also answer questions like “Where did we eat in Lisbon?”",
+            "**The full version can find people and scenes.** Immich’s guides say you can name a face or search for a scene like “sunrise on the beach”. The Agent-Native edition has both features turned off. On supported phones, Google’s Ask Photos can also answer questions like “Where did we eat in Lisbon?”",
           ],
         },
         {
@@ -201,7 +201,7 @@ export const immich: AppGuide = {
     ],
     [
       "Do Immich updates break things?",
-      "They can. One user says an update left them unable to view photos until they restored their database. **Read the release notes and back up your photos and database before updating.**",
+      "They can. One user says an update left them unable to view photos. They restored a database backup and went back to the older version of Immich to get the library working again. **Read the release notes and back up your photos and database before updating.**",
       "Immich's upgrade guide",
       "https://docs.immich.app/install/upgrading",
     ],
@@ -228,7 +228,7 @@ export const immich: AppGuide = {
     {
       name: "Google Photos",
       love: "**Finding old photos and sharing with family.** One parent’s album adds pictures of their daughter automatically.",
-      miss: "**A clean way out.** Large libraries leave as piles of zip files, sometimes with photos missing.",
+      miss: "**Getting a whole library out.** Google Takeout can split it across several downloads. One person reported missing photos.",
       quotes: [
         {
           text: "I have a Google Photos album (shared with a few close family members) that automatically adds photos of my daughter and syncs them with the Aura frames her grandparents have.",

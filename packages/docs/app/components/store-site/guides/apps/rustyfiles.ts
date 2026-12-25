@@ -8,7 +8,7 @@ export const rustyfiles: AppGuide = {
   path: "/apps/reviews/rustyfiles/",
   title: "RustyFiles review 2027: Should your Mac have a second Finder?",
   description:
-    "RustyFiles suits people who move files between two folders or browse ZIPs before unpacking them. Its Mac version is a beta, so keep using Finder too.",
+    "RustyFiles puts two folders side by side on a Mac and lets you browse a ZIP before unpacking it, but a ZIP it creates can leave out linked files.",
   edition: "Tested December 2026 · RustyFiles 1.3.3 · macOS 26 or later",
   choice: "A free, open-source file manager with two panes",
   reason:
@@ -49,7 +49,7 @@ export const rustyfiles: AppGuide = {
   snag: "Watch the Return key. RustyFiles’ Mac keyboard shortcuts list Return for opening a file. In Finder it starts a rename.",
   comparison: "Features",
   tradeoff:
-    "RustyFiles lets you check a whole batch of new names before applying them. Its public code shows it can open existing Smart Folders.",
+    "**RustyFiles saves a step when you’re looking for a file in a ZIP.** Finder unpacks the whole archive when you open it. RustyFiles lets you browse first. Its public code also shows it can open existing Smart Folders.",
   performance: finderPerformance.summary,
   compatibility: {
     heading: "Using it beside Finder",
@@ -69,7 +69,7 @@ export const rustyfiles: AppGuide = {
           app: "ZIP made in RustyFiles",
           cells: [
             { status: "partial", text: "Linked files left out" },
-            "RustyFiles left a linked file out of our ZIP, and we saw no message. A program in the same ZIP wouldn’t run after unpacking, so check apps and code projects before handing them off.",
+            "RustyFiles 1.3.3 left out a linked file without warning. A program in the same ZIP wouldn’t run after unpacking. The version Agent-Native installs, 1.3.0, has the same code for skipping links.",
           ],
         },
         {
@@ -173,7 +173,7 @@ export const rustyfiles: AppGuide = {
         },
         {
           text: [
-            "**Don’t use it to pack up an app or a code project.** A ZIP we made in RustyFiles on our Mac left out a linked file, and a program inside wouldn’t run after unpacking. Whatever you use, unpack a copy and run it before you hand it off.",
+            "**Use another tool to pack up an app or a code project.** A ZIP we made in RustyFiles 1.3.3 on a Mac left out a linked file without warning. A program in the archive wouldn’t run after unpacking. Test an unpacked copy of your own project before you hand it off.",
           ],
         },
       ],
@@ -198,7 +198,7 @@ export const rustyfiles: AppGuide = {
         },
         {
           text: [
-            "**Yes, and it’s hard to get wrong.** New names appear beside the old ones as you type, and one undo puts them all back. You can replace a word, add a number, change the case or put something in front of every name.",
+            "**You can check every new name before you commit to the batch.** Replace a word, add a number, change the case or put something in front of each name. The new names appear beside the old ones as you type, and one Undo puts them all back.",
           ],
         },
         {
@@ -320,7 +320,7 @@ export const rustyfiles: AppGuide = {
   ],
   verdict: {
     intro:
-      "If you sort photos for a client, **RustyFiles lets you keep the whole shoot in one pane and your picks in the other.** It works alongside Finder, but can you trust the ZIP you send?",
+      "**RustyFiles is worth keeping beside Finder if you sort a lot of photos.** Keep the whole shoot in one pane and your picks in the other. We’d use it to look inside a ZIP, but choose another tool to make one if the contents include linked files.",
     good: [
       "**You can see both ends of a move.** Turn on the second pane, then drag a file across or send it from the menu. If you copy the wrong thing, Undo takes it back. In Finder you’d line up two windows.",
       "**You can look around a ZIP before you unpack it.** Double-click and browse the files inside. That’s handy when you’re trying to find which download has the photo you need.",

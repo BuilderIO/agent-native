@@ -13,11 +13,11 @@ export const zettlr: AppGuide = {
     "Zettlr is a free Markdown editor for longer work, with tools for citations, chapters, linked notes and Word files.",
   verdict: {
     intro:
-      "Zettlr suits theses, papers and books, and it’s free, with sources, chapters and notes in one place. **Turn on autosave before you start, because it’s off at first.** If you link notes to each other, check the finished document before you send it. Zettlr’s code shows that the default export settings remove both the links and the names.",
+      "**Zettlr earns its place when a draft grows into chapters and a bibliography.** You can keep each chapter in its own file and look up a source without leaving the page. For a short piece, Typora gives you fewer settings to think about. In Zettlr, start by turning on autosave.",
     good: [
       "**Citing a source takes a few letters.** Type @ and part of a name, pick the book, and Zettlr builds the list of references. Zettlr’s guide shows how to use a library saved from Zotero. Typora has no Zotero link of its own.",
       "**Separate chapters become one document.** Its guide says you put them in a project, choose their order and save them all as one file.",
-      "**It leaves the rest of your file alone.** When we edited headings and saved on Linux, nothing else changed. Your files stay ordinary Markdown, so you can still open them in Typora.",
+      "**Our heading edits left the rest of the text alone.** On Linux we compared the files before and after saving. The words stayed intact, even in files that looked different on screen.",
     ],
     bad: [
       "**Autosave is off at first.** A forced quit on Linux lost our unsaved sentence. Turn autosave on before you write anything.",
@@ -53,11 +53,11 @@ export const zettlr: AppGuide = {
   headline: "How does Zettlr feel next to Typora?",
   body: "The page itself is familiar. **Zettlr shows headings, pictures and tables as you type, but some symbols stay visible and some tables appear as plain text.** What’s around the page is different. Zettlr can show your files on one side, an outline on the other and a row of buttons on top. It has a distraction-free mode for when you want them gone. Typora leaves you nearly alone with your words from the start.",
   result:
-    "Writing in Zettlr feels much like Typora. Finding your way around takes longer.",
-  snag: "Zettlr asks more of you. There are panels to learn, autosave starts off, and you have to check what an export does to linked notes.",
+    "The outline is useful when you need to jump between sections of a long chapter. For a single page, you may prefer Typora’s simpler view.",
+  snag: "Check a page with a complicated table before you move a whole folder. Zettlr can leave the file intact and still make it hard to read.",
   comparison: "Features",
   tradeoff:
-    "Zettlr costs nothing, and it handles citations, whole books and linked notes. You give up some of Typora’s calm, and you’ll spend longer setting it up.",
+    "**Zettlr has a head start if your final draft goes to an editor in Word.** It includes Pandoc, the program Typora asks you to install separately for Word export. For a typeset PDF, Zettlr’s guide recommends adding LaTeX.",
   compatibility: {
     heading: "Can Zettlr open my Typora files?",
     table: {
@@ -127,7 +127,7 @@ export const zettlr: AppGuide = {
       kind: "images",
       id: "chapters-in-zettlr",
       heading: "Can Zettlr turn chapters into one document?",
-      body: "**Yes, and Typora has nothing like it.** Turn a folder into a project, choose the files and their order, and Zettlr exports them as one document. You can keep notes and drafts in the same folder and leave them out. If you add or rename a chapter later, you have to update the list yourself. People have asked for this in Typora, and the request is still open.",
+      body: "**Zettlr’s guide describes how to make a book from a folder of chapters.** Choose the files and their order in a project. You can leave out notes and earlier drafts even if they’re in the same folder. If you rename a chapter or add one, update the list yourself.\n\nWe looked at the export window on a Mac but didn’t export a finished book. Typora users have asked for a way to combine files, and the request is still open.",
       images: [
         {
           label: "A chapter open in Preview in Zettlr 4.11.1 on Linux",
@@ -194,8 +194,8 @@ export const zettlr: AppGuide = {
     {
       kind: "images",
       id: "learning-zettlr",
-      heading: "Is Zettlr hard to learn?",
-      body: "**It depends on what you want to export.** Zettlr’s guides say a web page, a Word document or a simple PDF needs nothing extra. For a PDF laid out like a printed paper, you usually install a free program called LaTeX. Turn on autosave in the settings before you start, because it’s off at first. Twice on Linux, a forced quit lost a new sentence. People report crashes too. One Mac user reported nine crashes in versions 4.7 and 4.8, some within 15 minutes of opening Zettlr. The last two, in October 2026, came while writing in a chapter with about 300 pictures. The report is still open. Zettlr didn’t crash on its own while we used it on Linux.",
+      heading: "What should I set up before I start a long draft?",
+      body: "**Turn on autosave first.** It starts off, and twice on Linux we lost a new sentence when we forced Zettlr to quit. It never crashed on its own during our Linux test. One Mac user reported nine crashes in versions 4.7 and 4.8, some within 15 minutes of opening the app. The last two, in October 2026, came while writing in a chapter with about 300 pictures. That report is still open.\n\n**Try one chapter in the format you’ll submit.** Zettlr’s guides say a web page, Word document or simple PDF needs no extra software. For a PDF laid out like a printed paper, you’ll usually need a free program called LaTeX.",
       images: [
         {
           label: "Zettlr, the export window among its panels",

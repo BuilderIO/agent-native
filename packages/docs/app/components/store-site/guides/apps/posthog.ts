@@ -7,7 +7,7 @@ export const posthog: AppGuide = {
   path: "/apps/reviews/posthog/",
   title: "PostHog review: Can it replace Amplitude?",
   description:
-    "PostHog combines funnels, session replays, error tracking and feature flags in a mostly open-source platform for engineering teams, trading Amplitude’s simpler dashboards and larger free replay allowance for broader tools.",
+    "PostHog helps engineers trace a drop in signups from a chart to a recorded visit and assign an error to a teammate.",
   edition:
     "Reviewed December 2026 · PostHog Cloud · Documentation and user reports",
   choice: "A mostly open source Amplitude alternative for engineering teams",
@@ -16,7 +16,7 @@ export const posthog: AppGuide = {
   slides: [],
   verdict: {
     intro:
-      "Signups fall after a release. Was it a broken form or a change people didn’t like? **PostHog puts the signup funnel, recorded visits and error reports in one place.** That helps engineers investigate, though the long menu can take time to learn.",
+      "**PostHog is a good fit if the people who watch your signup numbers also fix the signup form.** Both PostHog and Amplitude let you go from a funnel to a recording. PostHog also groups errors into issues your team can assign. If you’re moving from Amplitude, budget time to rebuild your dashboards.",
     good: [
       "**You can assign an error to an engineer.** Both services let you jump from a funnel to session recordings, and PostHog also groups errors into assignable issues.",
       "**You can start without a card.** Collection stops at the free limit with no card on file, preventing surprise bills (though new events are dropped until the allowance renews).",
@@ -29,10 +29,10 @@ export const posthog: AppGuide = {
     ],
   },
   headline: "Will PostHog feel like home after Amplitude?",
-  body: "You’ll recognize the funnels, retention charts and paths. PostHog puts them in a menu that also includes recordings, errors and feature flags. **Start with the funnel to see where signups fell.**",
+  body: "**The charts will look familiar to Amplitude users.** The harder part is finding them among PostHog’s tools for recordings, errors and feature flags.",
   result:
-    "A recording can show what happened on the page just before someone gave up. The error tracker gives engineers a place to follow up.",
-  snag: "One user who persuaded their team to switch to PostHog for its simplicity later struggled to find the controls and asked Claude to make changes. Before moving, have someone who uses your Amplitude dashboard try rebuilding a chart.",
+    "If signups fall after a release, start with the funnel. Find the step where people left, then watch a recording to see what happened just before they gave up.",
+  snag: "One user who had recommended PostHog for its simplicity later found it easier to ask Claude to make changes than to find the controls. Ask a teammate who uses Amplitude every day to try rebuilding one chart in PostHog.",
   comparison: "Features",
   tradeoff:
     "**Consider which people you want to follow.** PostHog’s free plan lets you save groups based on what people did, such as visiting the signup page without finishing. Amplitude lists saved groups on Plus. PostHog’s free plan has basic paths. Advanced path features, such as grouping similar pages, need the paid plan, so check whether the basic view shows the journey you want to see.",
@@ -41,14 +41,14 @@ export const posthog: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Your events can move, but plan time to rebuild your charts, dashboards and saved groups.",
+        "You’ll need a paid PostHog plan to bring over past events. Even then, you’ll have to rebuild charts, dashboards and saved groups.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Historical Amplitude events",
           cells: [
             { status: "partial", text: "Paid plan required" },
-            "PostHog’s migration guide says each import covers up to a year and requires a paid plan (the import itself is free); large projects may need a manual export.",
+            "PostHog’s migration guide says the import itself is free and covers up to a year at a time. Large projects may need a manual export.",
           ],
         },
         {

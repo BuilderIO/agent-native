@@ -9,9 +9,9 @@ export const syncthing: AppGuide = {
   opensWithClip: true,
   title: "Syncthing review 2027: Can it replace Dropbox?",
   description:
-    "Syncthing is a free, open-source way to keep your own devices in step, with no account and no storage bill. Sending clients a link to read is where Dropbox differs.",
+    "Syncthing keeps folders in sync between your own devices for free. Both devices need to be online together, and there’s no Dropbox-style link to send a client.",
   intro:
-    "If you only use Dropbox to keep two computers in sync, Syncthing can do that for free. What happens if you close your laptop before the other computer gets the file?",
+    "Syncthing can keep a folder on your laptop and desktop up to date for free, provided the two computers spend some time online together.",
   edition: "Syncthing 2.2.0 on Mac · December 2026",
   choice: "A free, open-source way to keep your own devices in step",
   reason:
@@ -65,7 +65,7 @@ export const syncthing: AppGuide = {
   headline: "How do I share a folder?",
   body: "**Start with the two computers you want to connect.** Syncthing’s setup guide says to add the laptop’s device ID on the desktop and the desktop’s ID on the laptop. Share a folder from one computer, then accept it on the other and choose where to save it.\n\nDropbox is simpler when a file has to reach a client. On a Mac, you can copy a link from Finder, and the client can open it in a browser.",
   result:
-    "Edits and deletions both travel. When we changed a caption and deleted a JPEG in one copy of Syncthing, both changes reached the other. We ran the two copies on one Mac, not on separate computers.",
+    "**A deletion travels just like an edit.** If you delete a photo on one computer, it can disappear from the other too. Keep a separate backup.",
   snag: "For someone who just wants to read a PDF, pairing devices is a lot to ask.",
   comparison: "Features",
   tradeoff:
@@ -89,21 +89,21 @@ export const syncthing: AppGuide = {
           app: "Folder shared by two copies of Syncthing on one Mac",
           cells: [
             { status: "verified", text: "Edits and a deletion came across" },
-            "Two caption edits and a deleted JPEG on Studio all reached Laptop. Two separate computers were not tested. Both would need to be online at the same time.",
+            "We ran two copies of Syncthing on one Mac. Two edits to a caption and the deletion of a JPEG all reached the second copy. We didn’t test separate computers.",
           ],
         },
         {
           app: "Draft added to a receive-only folder",
           cells: [
             { status: "verified", text: "Stayed off the other copy" },
-            "A receive-only folder doesn’t send its own changes back. Eleven seconds after a draft was added on Laptop, it was absent from Studio.",
+            "A receive-only folder can take changes without sending local edits back. In our test on one Mac, a new draft was still absent from the other copy after eleven seconds.",
           ],
         },
         {
           app: "Recovery of a deleted file",
           cells: [
             { status: "partial", text: "Versioning must be on first" },
-            "Turn on versioning for each folder on the receiving device before you need it. A deletion on that device does not go into its own version history.",
+            "Turn on versioning for each folder on the receiving device. It won’t save its own deletions. Syncthing listed an older copy of the JPEG we deleted, but we didn’t try restoring it.",
           ],
         },
       ],
@@ -244,7 +244,7 @@ export const syncthing: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, which is useful for a copy nobody should change.** Syncthing’s guide to folder types describes a receive-only folder. It gets changes from other devices without sending its own edits back.",
+            "**Yes. A receive-only folder keeps your local edits from spreading to the other computers.** It still takes updates from those devices.",
           ],
         },
         {
@@ -295,7 +295,7 @@ export const syncthing: AppGuide = {
   reports: [
     {
       name: "Syncthing",
-      love: "**It keeps going for years** with hardly any attention.",
+      love: "**One person reports years of trouble-free use.** Another found syncing easy.",
       miss: "**A device that’s always on**, and less to sort out when edits to the same note conflict.",
       quotes: [
         {
@@ -323,7 +323,7 @@ export const syncthing: AppGuide = {
   ],
   verdict: {
     intro:
-      "Syncthing keeps folders in sync across your own computers. Unlike Dropbox, it doesn’t give you a link you can send to a client.",
+      "**Syncthing is a good fit if you use Dropbox mostly to move files between your own computers.** Keep Dropbox if clients need to open a link in a browser or you want to reach your files when your computers are off.",
     good: [
       "**Your files stay local.** Syncthing’s FAQ explains how each device keeps its own copy. You can edit files offline and sync later.",
       "**You supply the storage.** Syncthing is free and needs no account. Your drives set the limit, and Syncthing says the files are encrypted in transit.",

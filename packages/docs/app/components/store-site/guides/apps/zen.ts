@@ -55,7 +55,7 @@ export const zen: AppGuide = {
           app: "Arc spaces, folders and pinned tabs",
           cells: [
             { status: "unknown", text: "Documented, not tried here" },
-            "Zen’s release notes and code say folders more than five levels deep get flattened. Choose “All profiles” if you used more than one. We couldn’t try the import ourselves.",
+            "Zen’s release notes and code describe this import. Choose “All profiles” if you used more than one. We couldn’t try the import ourselves.",
           ],
         },
         {
@@ -321,7 +321,6 @@ export const zen: AppGuide = {
       "**You can peek at a link and keep your place.** Glance opens it in a panel over what you’re reading. In an ordinary tab, hold Shift and click. In a pinned tab, links to other sites do it without the shortcut.",
       "**You can compare pages in one window.** Zen’s split view fits up to four pages. For reading two drafts side by side, start with two.",
       "**You can start with an ad blocker.** Zen offers to install the full uBlock Origin during setup. It’s preselected when available, and you can say no.",
-      "**Zen’s importer is designed to bring over Arc spaces, folders and pinned tabs.** We haven’t tried it with Arc. It skips unpinned tabs, so open Arc’s signed-out screen and export your links too.",
     ],
     bad: [
       "**Plan on another browser for streaming.** Zen says Netflix, Disney+, Prime Video and Spotify’s web player don’t work in the Mac and Windows release we reviewed.",

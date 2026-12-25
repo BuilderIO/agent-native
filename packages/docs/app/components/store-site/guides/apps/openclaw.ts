@@ -7,17 +7,17 @@ export const openclaw: AppGuide = {
   path: "/apps/reviews/openclaw/",
   title: "OpenClaw review: Should you run your own assistant in 2027?",
   description:
-    "OpenClaw suits people who want to set up recurring jobs on a computer they manage. Manus hosts the assistant for you.",
+    "OpenClaw runs an AI assistant on a computer you manage, and the edition you choose determines whether it can work on a schedule.",
   edition: "Documentation reviewed December 2026",
   choice: "A free assistant you run yourself",
   reason:
-    "**You control the schedule and permissions.** The Agent-Native version leaves out schedules and chat apps.",
+    "OpenClaw’s own download can run jobs on a schedule and send the results to a chat app. The Agent-Native edition turns both features off.",
   verdict: {
     intro:
-      "OpenClaw’s documentation describes an assistant you run yourself with your own local or hosted models, keeping memory in files you can read and edit. Manus runs tasks in the cloud for you. With OpenClaw, **you look after the computer, the model bill and what the assistant can reach**.",
+      "**For recurring jobs, choose OpenClaw’s own download.** The edition you get in Agent-Native has schedules and chat apps turned off. With either edition you choose the model, pay any usage charges and decide what the assistant can reach. Manus takes care of the computer for you.",
     good: [
-      "**The full version runs recurring jobs.** Scheduled tasks can post updates automatically (one user pulls daily silver prices each morning). The Agent-Native version turns schedules and chat apps off.",
-      "**You choose where the model runs.** Supports local models or hosted providers, with WhatsApp, iMessage and Discord connections documented in the full version.",
+      "**The full version can send updates to chat apps.** OpenClaw documents connections to WhatsApp, iMessage and Discord.",
+      "**You choose where the model runs.** OpenClaw’s guide covers models on your own computer and ones a provider hosts for you.",
       "**You can read and edit its memory.** OpenClaw keeps notes in files you control, so you can track changes in version control.",
     ],
     bad: [
@@ -43,10 +43,10 @@ export const openclaw: AppGuide = {
     },
   ],
   headline: "What does the finished work look like?",
-  body: "Manus’s example puts a finished video beside a list of files. OpenClaw’s example shows a conversation about unpaid invoices **beside a dashboard for tracking them**.",
+  body: "**OpenClaw can keep the result beside the conversation.** In its invoice example, you can check the customer list and chart against what you asked for.",
   result:
-    "OpenClaw’s example shows the customer list and chart alongside the request that produced them.",
-  snag: "Before running real jobs, you must choose a model, connect your chat apps and configure file and command permissions.",
+    "Manus shows a finished video alongside the files it made. For slides and websites, it also gives you an editor to make changes yourself.",
+  snag: "We couldn’t find a similar editor in OpenClaw’s documentation. If you often make the final changes by hand, Manus is the better fit.",
   comparison: "Features: can OpenClaw replace Manus?",
   tradeoff:
     "The edition Get installs turns off schedules and chat apps, while OpenClaw’s own download includes both. Manus’s documentation also shows how to edit slides and websites in the app, but we couldn’t find a comparable editor in OpenClaw’s guide.",
@@ -55,7 +55,7 @@ export const openclaw: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Download your finished files from Manus, then plan to reconnect accounts and rebuild schedules in OpenClaw.",
+        "You can keep the files Manus made. To run the same jobs on a schedule, you’ll need OpenClaw’s own download and time to set them up again.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -69,7 +69,7 @@ export const openclaw: AppGuide = {
           app: "Skills (SKILL.md)",
           cells: [
             { status: "unknown", text: "Documented, not tested" },
-            "Both makers document the same format, so you can reuse simple instructions. A skill that relies on a Manus tool needs editing.",
+            "Both makers document the same format. We haven’t tested moving skills between the two. Expect to edit any that use a Manus tool.",
           ],
         },
         {
@@ -134,7 +134,7 @@ export const openclaw: AppGuide = {
         },
         {
           text: [
-            "In OpenClaw’s example, the fare alert appears in the same conversation as the trip comparison.",
+            "If you want the follow-up fare alerts in a chat app, you’ll need OpenClaw’s own download and a computer that stays on.",
           ],
         },
         {
@@ -220,7 +220,7 @@ export const openclaw: AppGuide = {
         },
         {
           text: [
-            "“Ask me” still permits editing files in the working folder and running previously allowed commands. One owner reported it spent a marketing budget on fake followers within minutes.",
+            "**“Ask me” still allows some changes.** OpenClaw’s guide says it can edit files in the working folder and run commands you’ve already allowed. Check scheduled jobs separately. One owner said the assistant spent a marketing budget on fake followers within minutes. We can’t say which permissions were in effect.",
           ],
         },
       ],
@@ -250,7 +250,7 @@ export const openclaw: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, if you’re happy to edit a text file.** OpenClaw keeps reusable instructions in a file called SKILL.md, a format Manus documents too. Simple ones carry over between the two, while skills that call Manus-only tools need editing.",
+            "**Yes, if you’re comfortable writing instructions in a text file.** OpenClaw and Manus both document a file called SKILL.md. A simple set of instructions is a good place to start. If a step calls a tool only Manus has, you’ll need to rewrite it.",
           ],
         },
         {

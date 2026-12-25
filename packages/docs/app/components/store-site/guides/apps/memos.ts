@@ -32,7 +32,7 @@ export const memos: AppGuide = {
   originalLead: "/store-preview/guides/apple-notes/notes-checklist-photo.webp",
   verdict: {
     intro:
-      "Memos is a stream of short notes with checklists and tags, free to run on a computer or server you look after. We found no way to import Apple Notes, and one user reported that people they shared a checklist with couldn’t tick off items.",
+      "**Memos works best as a running notebook for one person.** A recipe, a shopping list and a photo can share one note. You decide where those notes live, but who runs the server matters. Its operator can read even the notes you mark private.",
     good: [
       "**Keep a recipe and its shopping list together.** A note can hold a checklist, a table and pictures.",
       "**Narrow a search with tags.** Add #dinner to a recipe, then search within that tag for an ingredient.",
@@ -46,13 +46,13 @@ export const memos: AppGuide = {
     ],
   },
   headline: "How does Memos feel next to Apple Notes?",
-  body: "**Memos sorts with tags instead of folders.** Apple Notes has both. In Memos, your notes run in one stream, and a recipe tagged #dinner and #vegetarian turns up under either tag.",
+  body: "**A note can turn up in several places without making copies.** Tag a recipe #dinner and #vegetarian and you’ll find it under either heading. Apple Notes has tags too, plus folders for the recipes you want to keep together.",
   result:
-    "Add a word with a # in front, and Memos turns it into a tag in the sidebar.",
-  snag: "If your notes are long documents that you return to and rework, the Memos stream can feel like a pile.",
+    "In Memos the tags sit in the sidebar, alongside a single stream of notes.",
+  snag: "If you use folders to separate work from home, think about how you’d find those notes by tag instead.",
   comparison: "Features",
   tradeoff:
-    "Memos covers checklists, tables, pictures, tags and search. You give up Apple Notes’ scanner, its full handwriting tools and easy shared lists.",
+    "**A photo of a page is easy to keep in Memos.** We found no scanner in its guide. The guide describes drawing in a separate sketch or on a picture, which we haven’t tried. Apple Notes lets you scan paper and write directly in a note.",
   compatibility: {
     heading: "Can I bring my Apple Notes into Memos?",
     table: {
@@ -96,12 +96,12 @@ export const memos: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, if you remember to tag things.** One note can carry several tags, so you can search for an ingredient within #dinner. Apple Notes has tags too, so this alone isn’t a reason to switch.",
+            "**Yes, if you can remember a detail about it.** Suppose you want a recipe that used lentils. Search within #dinner for the ingredient and you can ignore the rest of your notes. Apple Notes also lets you use tags, so that alone is little reason to switch.",
           ],
         },
         {
           text: [
-            "Memos suits short notes you look up now and then. If you return to the same long documents and rework them, a stream of notes can feel like a pile, and Apple Notes’ folders are easier to live with.",
+            "For a few short notes you look up occasionally, a stream works well. If you keep revising the same long documents, Apple Notes’ folders make it easier to return to them.",
           ],
         },
       ],
@@ -130,12 +130,12 @@ export const memos: AppGuide = {
       blocks: [
         {
           text: [
-            "**More than Apple Notes, which asks nothing of you.** You need a computer that stays on, and your phone can’t reach your notes when it’s off. Back up the database and attachments before each update, because the export leaves out accounts and settings. One person couldn’t open Memos after skipping a version it required.",
+            "**If you run Memos yourself, your phone’s browser depends on that computer being on.** When it’s off, the browser can’t reach your notes. Before an update, back up the database and attachments. The export leaves out accounts and settings. Check the upgrade guide, too. One person couldn’t open Memos after skipping a required version.",
           ],
         },
         {
           text: [
-            "The Agent-Native version avoids the setup, but it keeps your notes on one Mac.",
+            "The Agent-Native version avoids the setup, but your notes stay on one Mac. If you export them, check that the file actually arrived.",
           ],
         },
       ],

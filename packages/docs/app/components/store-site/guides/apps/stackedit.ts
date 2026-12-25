@@ -13,7 +13,7 @@ export const stackedit: AppGuide = {
     "StackEdit is a free Markdown editor that runs in your browser. Unlike Typora, it shows the writing pane and the finished page side by side.",
   verdict: {
     intro:
-      "StackEdit works for short notes, blog posts and pages of math. **Keep a copy outside your browser.**",
+      "**StackEdit suits a short post you can finish in a browser tab.** Keep the original of anything longer. Two files we imported lost everything after character 250,000, and a saved copy won’t bring the missing ending back.",
     good: [
       "**You see your text and the finished page side by side.** The preview keeps up as you type, and the two sides scroll together, so mistakes are easy to spot.",
       "**There’s nothing to install, and you can start without an account.** It’s free to write in and to save as Markdown or a web page. Saving a PDF or a Word document needs a Google sign-in and a sponsorship, from $5 for three months, while Typora costs $14.99 once.",
@@ -40,7 +40,7 @@ export const stackedit: AppGuide = {
   snag: "If you import a Markdown file, pictures stored beside it don’t come with it.",
   comparison: "Features",
   tradeoff:
-    "StackEdit lets you write for free in a browser with a preview beside your text. Typora’s guides show how to edit tables directly and keep pictures beside the files in your own folders.",
+    "**For a table you’ll edit often, Typora is easier.** Its guide shows how to edit cells directly. StackEdit can insert an empty table, but you type between the vertical bars to fill it in.",
   compatibility: {
     heading: "Can StackEdit open my Typora files?",
     table: {
@@ -53,7 +53,7 @@ export const stackedit: AppGuide = {
           app: "Markdown files",
           cells: [
             { status: "partial", text: "11 of 20 passed" },
-            "A small edit was made, each file exported as Markdown and reopened in StackEdit.",
+            "We made a small edit, exported each file as Markdown and opened it again. A pass also required the copy to look at least as good in Typora as the original. We used 20 files here. The Typora, MarkText and Zettlr counts cover 18 of those files.",
           ],
         },
         {
@@ -138,7 +138,7 @@ export const stackedit: AppGuide = {
       blocks: [
         {
           text: [
-            "**StackEdit’s math extension turns LaTeX commands into formulas beside your text.** One person reported that a shortcut defined in one formula didn’t carry over to the next.",
+            "**Yes, but check the result before sharing a page of math.** StackEdit’s math extension turns LaTeX commands into formulas beside your text. In one of our files an error message appeared where a formula belonged. One user also reported that a shortcut defined in one equation didn’t work in the next.",
           ],
         },
       ],
@@ -160,7 +160,7 @@ export const stackedit: AppGuide = {
       blocks: [
         {
           text: [
-            "**Choose Save on for each document you want to sync.** StackEdit’s welcome page describes how to do this. Its sync menu lists Google Drive, Dropbox, GitHub and GitLab. People have reported Google blocking access to Drive. Keep a separate copy until you’ve opened the saved file and checked it.",
+            "**StackEdit lists both, but check the first copy before relying on sync.** Its welcome page says to choose “Save on” for each document. The menu lists Google Drive, Dropbox, GitHub and GitLab. Some users reported that Google blocked Drive access. Open a short note from the destination before moving more work.",
           ],
         },
       ],
@@ -178,7 +178,7 @@ export const stackedit: AppGuide = {
       blocks: [
         {
           text: [
-            "**Keep a copy outside your browser.** StackEdit’s code limits each document to 250,000 characters. Save a Markdown copy before clearing your browser’s data or switching computers.",
+            "**A backup helps only if it contains the whole document.** StackEdit’s public code sets a limit of 250,000 characters, exactly where two of our exported files ended. Check the last paragraph against the original before replacing it.\n\nStackEdit keeps notes in the browser where you wrote them. Save a Markdown copy elsewhere before you clear browser data or switch computers.",
           ],
         },
       ],

@@ -8,10 +8,10 @@ export const squoosh: AppGuide = {
   path: "/apps/reviews/squoosh/",
   title: "Squoosh review: Can it replace TinyPNG in 2027?",
   description:
-    "Squoosh is a free picture shrinker that works in your browser, with the before-and-after side by side. Shrinking a whole folder is where TinyPNG differs.",
+    "Squoosh lets you shrink a photo in your browser and see how much detail you lose before you save it. TinyPNG handles up to 20 pictures per free session.",
   verdict: {
     intro:
-      "How small can you make the photo at the top of your page before its edges start to blur? **Squoosh lets you check before you save.** TinyPNG chooses the settings for you and can shrink a whole batch at once.",
+      "**Choose Squoosh for the photo at the top of your page.** You can judge how much smaller to make it while the details are still sharp. For a whole catalog of product photos, TinyPNG saves you the work of choosing settings for each one.",
     good: [
       "**You see the damage before you save.** In the web app, change the quality, format or size to see the effect on your photo. You can stop just before it starts to look bad, instead of finding out on your website.",
       "**Your pictures stay on your computer.** Squoosh does the work in your browser, which suits client work and family photos. TinyPNG keeps uploads for up to 48 hours. Squoosh does report file sizes to Google Analytics.",
@@ -48,7 +48,7 @@ export const squoosh: AppGuide = {
           app: "iPhone HEIC photo in",
           cells: [
             { status: "partial", text: "Browser-dependent" },
-            "Squoosh relies on your browser to open HEIC photos.",
+            "Squoosh relies on your browser to open HEIC photos. If a photo won’t open in Chrome, try Safari before converting it to JPEG.",
           ],
         },
         {
@@ -92,12 +92,29 @@ export const squoosh: AppGuide = {
   stories: [
     {
       kind: "story",
+      id: "quality",
+      heading: "How small can you make a photo before it looks blurry?",
+      blocks: [
+        {
+          text: [
+            "**Start with the width you need on the page.** If the original is wider, resize it first. Then lower the quality and watch a sharp edge, such as a roof against the sky. If it starts to blur, move the slider back a little.",
+          ],
+        },
+        {
+          text: [
+            "TinyPNG chooses the settings for you. Squoosh shows the picture changing as you move the slider, so you can decide whether the smaller file is worth the loss of detail.",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
       id: "transparent",
       heading: "Can Squoosh shrink a picture with a transparent background?",
       blocks: [
         {
           text: [
-            "**Yes, as long as you save it as a PNG.** Choose OxiPNG, because JPEG can’t store transparency. If you turn on Reduce palette to save more space, check the edges and colors first, especially around a logo or soft shadow.",
+            "**Yes. Choose OxiPNG or WebP to keep the background transparent.** JPEG can’t store transparency. If you turn on Reduce palette for a smaller PNG, check the edges of the logo and any soft shadows before you save.",
           ],
         },
       ],
@@ -109,7 +126,7 @@ export const squoosh: AppGuide = {
       blocks: [
         {
           text: [
-            "**Not on its own, so use TinyPNG for a folder of pictures.** TinyPNG takes 20 a session for free. The free Compress multiple images mod narrows the gap in Agent-Native: open several photos, check each one and save them together. It saves JPEGs only, so do everything else one by one.",
+            "**TinyPNG is easier for a batch.** Its free website takes up to 20 pictures per session. Squoosh’s web app opens one at a time. In Agent-Native, the free Compress multiple images mod lets you check several pictures and save them together, but only as JPEGs. For transparent logos, stick to individual exports.",
           ],
         },
         {
