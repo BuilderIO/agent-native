@@ -9,16 +9,20 @@ import { PictureCredit } from "./store-picture-credit";
  * The credits for an app page’s pictures, which show no text themselves. Each
  * line starts with the places of its pictures in the gallery, such as 2/5.
  */
+type Line = {
+  credit: AppPicture["credit"] | undefined;
+  note: AppPicture["note"] | undefined;
+  shared: string | undefined;
+  places: string[];
+};
+
 export function AppCredits({
   pictures,
 }: {
   pictures: Pick<AppPicture, "src" | "clip" | "credit" | "note">[];
 }) {
   const t = useT();
-  const lines = new Map<
-    string,
-    Pick<AppPicture, "credit" | "note"> & { shared?: string; places: string[] }
-  >();
+  const lines = new Map<string, Line>();
   for (const [index, { src, clip, credit, note }] of pictures.entries()) {
     // A clip's credit is filed under its MP4 without the `?v=` version.
     const file = clip?.src.split("?")[0] ?? src;
@@ -31,7 +35,7 @@ export function AppCredits({
         : undefined;
     if (!credit && !shared && !note) continue;
     const key = JSON.stringify([credit, shared && filed, note]);
-    const line = lines.get(key) ?? { credit, shared, note, places: [] };
+    const line: Line = lines.get(key) ?? { credit, shared, note, places: [] };
     line.places.push(`${index + 1}/${pictures.length}`);
     lines.set(key, line);
   }
