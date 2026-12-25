@@ -52,6 +52,7 @@ export function storeHubMeta(
   isMods: boolean,
   locale?: string,
   catalog?: Pick<typeof enUS, "guides" | "store"> | null,
+  card?: string,
 ) {
   const messages = catalog ?? enUS;
   const hub = modsHubPage(messages);
@@ -61,12 +62,14 @@ export function storeHubMeta(
         hub.title,
         socialImageTitle(messages.guides.mods, enUS.guides.mods),
         hub.description,
+        card,
       )
-    : locale
+    : locale || card
       ? pageMeta(
           messages.store.apps + " · Agent-Native",
           socialImageTitle(messages.store.apps, apps),
           messages.store.intro,
+          card,
         )
       : STORE_META.apps;
   if (

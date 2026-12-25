@@ -5,6 +5,7 @@ import {
   benchmarkIndex,
   benchmarkMethodology,
 } from "../app/components/store-site/benchmark-pages";
+import { darkroomExample } from "../app/components/store-site/darkroom-example";
 import { outsideApp, reviews } from "../app/components/store-site/guides";
 import { reviewsDirectory } from "../app/components/store-site/reviews-directory";
 import {
@@ -27,6 +28,7 @@ import {
 } from "../app/components/store-site/store-listing-copy";
 import { modImage, mods } from "../app/components/store-site/store-mods-data";
 import {
+  modsHub,
   publicMod,
   storeAppPage,
   storeModPage,
@@ -134,6 +136,7 @@ export const titleOnlyGuides = new Set([
   "warp",
   "word",
 ]);
+const galleryApps = ["photocraft", "figcraft", "vectorcraft", "filmcraft"];
 const benchmarkApps = ["photocraft", "vectorcraft", "figcraft", "mailcraft"];
 const frameworkPicture = "/store-preview/framework/calendar/family.webp";
 /** The app’s first listing picture. */
@@ -167,11 +170,25 @@ function appSubtitle(id: string) {
 export const maxTextSubtitle = 60;
 
 export function* socialCards(publicDir: string): Generator<SocialCard> {
-  for (const id of benchmarkApps) {
+  for (const id of new Set([...galleryApps, ...benchmarkApps])) {
     if (textOnlyKeys.has("apps/" + id)) {
-      throw new Error(`Benchmark cards cannot use text-only app: ${id}`);
+      throw new Error(`Gallery cards cannot use excluded app: ${id}`);
     }
   }
+  yield {
+    path: "/apps/",
+    key: "apps/index",
+    title: "Find your\nnext app",
+    subtitle: "Explore alternatives to Photoshop, Figma and more.",
+    pictures: galleryApps.map(picture),
+  };
+  yield {
+    path: modsHub.path,
+    key: "mods/index",
+    title: "Mods for\nyour apps",
+    subtitle: "Add new tools or change how an app looks.",
+    pictures: [darkroomExample.before, darkroomExample.after],
+  };
   for (const app of storeApps) {
     yield {
       path: storeAppPage(app).path,
@@ -273,7 +290,12 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
         featured.length > 2
           ? names.join(", ") + " and more"
           : names.join(" and ") || undefined,
-      icon: icon && existsSync(join(publicDir, icon)) ? icon : undefined,
+      icon:
+        icon && existsSync(join(publicDir, icon))
+          ? icon
+          : guide && !cover
+            ? appIcon(guide.cover)
+            : undefined,
       pictures: cover ? [picture(cover.id)] : null,
       kept,
     };
@@ -283,7 +305,14 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
       path: page.path,
       key:
         page === benchmarkIndex ? "benchmarks/index" : "benchmarks/methodology",
-      title: "Open source\napp benchmarks",
+      title:
+        page === benchmarkIndex
+          ? "Open source\napp benchmarks"
+          : "How we\ngrade apps",
+      subtitle:
+        page === benchmarkIndex
+          ? "Compare features, speed and compatibility."
+          : "What goes into each score and how we test it.",
       pictures: benchmarkApps.map(picture),
     };
   }
@@ -299,7 +328,7 @@ export function socialCardPaths(pages: readonly { path: string }[]) {
   return pages
     .map((page) => page.path)
     .filter((path) =>
-      /^\/(?:apps\/(?:(?:mods|store)\/[^/]+|reviews(?:\/[^/]+)?|alternatives(?:\/[^/]+)?)|oss-benchmarks(?:\/methodology)?|framework)\/$/.test(
+      /^\/(?:apps|apps\/mods|apps\/(?:(?:mods|store)\/[^/]+|reviews(?:\/[^/]+)?|alternatives(?:\/[^/]+)?)|oss-benchmarks(?:\/methodology)?|framework)\/$/.test(
         path,
       ),
     );

@@ -10,7 +10,6 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { makerWindows } from "../app/components/store-site/guides/maker-windows";
-import { agentNativeSocialImageUrl } from "../app/seo";
 import { buildAgentWebPages } from "../app/vite-sitemap-plugin";
 import { cardVersion, renderCard } from "./render-social-card";
 import {
@@ -32,7 +31,7 @@ const manifest: Record<string, string> = {};
 const start = performance.now();
 let bytes = 0;
 let count = 0;
-const retiredComparisons: string[] = [];
+
 const cards = Array.from(socialCards(publicDir));
 const keys = new Set(cards.map((card) => card.key));
 for (const key of textOnlyKeys) {
@@ -56,18 +55,11 @@ for (const card of cards) {
           `Expected a subtitle of 1–${maxTextSubtitle} characters for ${card.path}`,
         );
       }
-      manifest[card.path] = agentNativeSocialImageUrl(
-        card.title,
-        card.subtitle,
-      );
-      if (card.path.startsWith("/apps/alternatives/"))
-        retiredComparisons.push(card.key);
-      console.log("Text card", card.path);
-      continue;
     }
-    const maker = card.pictures.find((src) => makerWindows.has(src));
+    const sources = card.pictures ?? [];
+    const maker = sources.find((src) => makerWindows.has(src));
     if (maker) throw new Error("Maker picture on a share card: " + maker);
-    const pictures = card.pictures.map(read);
+    const pictures = sources.map(read);
     const icon = card.icon ? read(card.icon) : undefined;
     const hash = cardVersion(card, pictures, icon);
     const jpg = await renderCard(card, pictures, icon);
@@ -86,10 +78,6 @@ for (const card of cards) {
 }
 for (const path of socialCardPaths(buildAgentWebPages(root))) {
   if (!manifest[path]) throw new Error("Missing social card for " + path);
-}
-// Keep old comparison links alive while their new shares use the text endpoint.
-for (const key of retiredComparisons) {
-  copyFileSync(join(output, "index.jpg"), join(output, key + ".jpg"));
 }
 // Legacy links for the retired report and individual benchmark pages.
 for (const key of [

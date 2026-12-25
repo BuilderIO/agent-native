@@ -43,7 +43,7 @@ function measure(value: string, weight: number) {
   return width;
 }
 
-export function fitText(value: string, weight: 400 | 600) {
+export function fitText(value: string, weight: 400 | 600, column = 340) {
   const title = weight === 600;
   const paragraphs = value.split("\n").map((line) => line.trim().split(/\s+/));
   function wrap(limit: number) {
@@ -64,10 +64,10 @@ export function fitText(value: string, weight: 400 | 600) {
     return lines;
   }
   for (const size of title ? [72, 64, 58, 52, 48, 44, 40, 36] : [28, 26, 24]) {
-    let lines = wrap(34000 / size);
+    let lines = wrap((column * 100) / size);
     if (!lines || lines.length > (title ? 4 : 3)) continue;
     for (
-      let width = 339;
+      let width = column - 1;
       width > 0 && lines.length > paragraphs.length;
       width--
     ) {
@@ -137,15 +137,35 @@ export async function renderCard(
   pictures: Buffer[],
   icon?: Buffer,
 ) {
-  const title = fitText(card.title, 600);
-  const subtitle = card.subtitle ? fitText(card.subtitle, 400) : undefined;
+  // Where no shareable screenshot exists, make the product mark the hero.
+  const emblem = pictures.length === 0;
+  const column = emblem ? 580 : 340;
+  const title = fitText(card.title, 600, column);
+  const subtitle = card.subtitle
+    ? fitText(card.subtitle, 400, column)
+    : undefined;
   const height =
-    (icon ? 102 : 0) + title.height + (subtitle ? 26 + subtitle.height : 0);
+    (icon && !emblem ? 102 : 0) +
+    title.height +
+    (subtitle ? 26 + subtitle.height : 0);
   const top = Math.max(116, (630 - height) / 2);
   if (top + height > 630) throw new Error("Text overflows card");
-  const y = top + (icon ? 102 : 0);
+  const y = top + (icon && !emblem ? 102 : 0);
   const layers: OverlayOptions[] = [];
-  if (icon) {
+  let artwork = "";
+  if (emblem) {
+    if (!icon) throw new Error("Missing product mark for " + card.path);
+    const { data, info } = await fitPicture(icon, 246, 246);
+    artwork = `<g fill="none" stroke="#353535">
+      <circle cx="902" cy="315" r="272"/><circle cx="902" cy="315" r="224"/>
+      <rect x="730" y="143" width="344" height="344" rx="78" fill="#f6f5f1"/>
+    </g>`;
+    layers.push({
+      input: data,
+      left: 902 - Math.round(info.width / 2),
+      top: 315 - Math.round(info.height / 2),
+    });
+  } else if (icon) {
     const { data, info } = await fitPicture(icon, 72, 72);
     layers.push({
       input: data,
@@ -155,17 +175,27 @@ export async function renderCard(
   }
   let shadows = "";
   const grid = pictures.length === 4;
+  const pair = pictures.length === 2;
   for (const [i, input] of pictures.entries()) {
-    const w = grid ? 356 : 728,
-      h = grid ? 227 : 534,
+    const w = grid ? 356 : pair ? (i === 0 ? 512 : 592) : 728,
+      h = grid ? 227 : pair ? (i === 0 ? 320 : 370) : 534,
       r = grid ? 8 : 12;
     const {
       data,
       info: { width, height },
     } = await fitPicture(input, w, h);
-    const left = 432 + (i % 2) * 368 + Math.round((w - width) / (grid ? 2 : 1));
-    const top =
-      (grid ? 82 : 48) + Math.floor(i / 2) * 239 + Math.round((h - height) / 2);
+    const left = pair
+      ? i === 0
+        ? 432
+        : 564
+      : 432 + (i % 2) * 368 + Math.round((w - width) / (grid ? 2 : 1));
+    const top = pair
+      ? i === 0
+        ? 48
+        : 208
+      : (grid ? 82 : 48) +
+        Math.floor(i / 2) * 239 +
+        Math.round((h - height) / 2);
     const rect = `width="${width}" height="${height}" rx="${r}"`;
     shadows += `<rect x="${left}" y="${top + 14}" ${rect} fill="black" opacity=".5" filter="url(#shadow)"/>`;
     const mask = svg(`<rect ${rect}/>`, width, height).render().asPng();
@@ -189,7 +219,7 @@ export async function renderCard(
  <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
  </defs><rect width="1200" height="630" fill="#0A0A0A"/>
  <g transform="translate(56 52) scale(1.12)">${logo}</g>
- ${title.draw(y)}${subtitle?.draw(y + title.height + 26) ?? ""}${shadows}`).render();
+ ${artwork}${title.draw(y)}${subtitle?.draw(y + title.height + 26) ?? ""}${shadows}`).render();
   return sharp(background.pixels, {
     raw: { width: 1200, height: 630, channels: 4 },
   })
