@@ -1824,9 +1824,8 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence:
-          "We added DeckCraft to this page on December 24, 2026, and haven’t timed it against Pitch yet.",
-        status: "Not tested",
+        sentence: "We couldn’t finish a fair speed test of these apps.",
+        status: "Not compared",
       },
       "User feedback": {
         sentence:
@@ -1836,9 +1835,8 @@ export const gradeReasons: Partial<
     },
     "Open Slide": {
       Performance: {
-        sentence:
-          "We can’t finish timing these apps without a Pitch test account.",
-        status: "Not tested",
+        sentence: "We couldn’t finish a fair speed test of these apps.",
+        status: "Not compared",
       },
       "User feedback": {
         sentence:
@@ -1853,9 +1851,8 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       Performance: {
-        sentence:
-          "We can’t finish timing these apps without a Pitch test account.",
-        status: "Not tested",
+        sentence: "We couldn’t finish a fair speed test of these apps.",
+        status: "Not compared",
       },
       "User feedback": {
         sentence:
