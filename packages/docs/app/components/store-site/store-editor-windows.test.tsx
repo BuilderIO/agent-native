@@ -186,3 +186,20 @@ it("doesn’t show DesignCraft’s photo credit while Scribus is selected", asyn
   select("DesignCraft");
   expect(text()).toBe(credit);
 });
+
+// oracle-change: a credit without a link still shows in the review top window; only a matching gallery link dedupes it.
+it("shows drawDB’s linkless credit in the top window", () => {
+  const review = reviews.find(({ id }) => id === "drawdb");
+  assert(review);
+  const props = windowsOf(<StoreReview {...reviewReport(review)} />);
+  assert(props);
+  const names = props.windows.map(({ name }) => name);
+  assert(names.includes("drawDB"));
+  const { container } = render(inSite(<EditorWindows {...props} />));
+  fireEvent.click(within(container).getByRole("button", { name: "drawDB" }));
+  expect(
+    visibleCredits(container)
+      .map((line) => line.textContent)
+      .join(),
+  ).toContain("Sample database made up by us.");
+});
