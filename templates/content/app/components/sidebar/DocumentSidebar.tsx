@@ -133,9 +133,11 @@ import {
   useTrashedDocuments,
   useUpdateDocument,
   isDocumentUpdateConflict,
+  isDocumentUpdateDisplacedPreserved,
   isDocumentUpdatePreservationRequired,
   isDocumentUpdateSuperseded,
   type DocumentUpdateRequestWithCas,
+  type DocumentUpdateResult,
   documentQueryFilter,
   removeCreatedDocumentNavigation,
   rollbackOptimisticCreatedDocument,
@@ -449,6 +451,46 @@ export function prepareCreatedDraftReplay(
           }
         : {}),
     },
+  };
+}
+
+export type CreatedDraftReplayOutcome =
+  | {
+      kind: "confirmed";
+      document: Document;
+      displacedPreservedToHistory: boolean;
+    }
+  | { kind: "retryable-failure" };
+
+export function resolveCreatedDraftReplayOutcome(
+  result: DocumentUpdateResult,
+  snapshot: Pick<PageDraftJournalSnapshot, "title" | "content">,
+): CreatedDraftReplayOutcome {
+  if (
+    isDocumentUpdateConflict(result) ||
+    isDocumentUpdatePreservationRequired(result) ||
+    isDocumentUpdateSuperseded(result)
+  ) {
+    return { kind: "retryable-failure" };
+  }
+  if (isDocumentUpdateDisplacedPreserved(result)) {
+    return {
+      kind: "confirmed",
+      document: result,
+      displacedPreservedToHistory: true,
+    };
+  }
+  const confirmsBodyIntent = result.bodyIntentOutcome?.status === "applied";
+  if (
+    result.title !== snapshot.title ||
+    (result.content !== snapshot.content && !confirmsBodyIntent)
+  ) {
+    return { kind: "retryable-failure" };
+  }
+  return {
+    kind: "confirmed",
+    document: result,
+    displacedPreservedToHistory: false,
   };
 }
 
@@ -2262,6 +2304,7 @@ export function DocumentSidebar({
                     }),
                 );
                 let confirmedDocument: Document = created;
+                let displacedPreservedToHistory = false;
                 if (draft) {
                   const replay = prepareCreatedDraftReplay(created, draft);
                   if (replay) {
@@ -2289,34 +2332,18 @@ export function DocumentSidebar({
                         const result = await updateDocumentAsync(
                           finalReplay.request,
                         );
-                        if (
-                          isDocumentUpdateConflict(result) ||
-                          isDocumentUpdatePreservationRequired(result) ||
-                          isDocumentUpdateSuperseded(result)
-                        ) {
+                        const outcome = resolveCreatedDraftReplayOutcome(
+                          result,
+                          finalReplay.snapshot,
+                        );
+                        if (outcome.kind !== "confirmed") {
                           throw new Error(
                             t("editor.pageSaveBeforeNavigationFailed"),
                           );
                         }
-                        const intentOutcome = (
-                          result as Document & {
-                            bodyIntentOutcome?: {
-                              status: "applied" | "displaced-preserved";
-                            };
-                          }
-                        ).bodyIntentOutcome;
-                        const confirmsBodyIntent =
-                          intentOutcome?.status === "applied";
-                        if (
-                          result.title !== finalReplay.snapshot.title ||
-                          (result.content !== finalReplay.snapshot.content &&
-                            !confirmsBodyIntent)
-                        ) {
-                          throw new Error(
-                            t("editor.pageSaveBeforeNavigationFailed"),
-                          );
-                        }
-                        confirmedDocument = result;
+                        confirmedDocument = outcome.document;
+                        displacedPreservedToHistory =
+                          outcome.displacedPreservedToHistory;
                         clearPageDraftJournal(
                           draft.scope,
                           finalReplay.snapshot,
@@ -2361,7 +2388,18 @@ export function DocumentSidebar({
                     error,
                   );
                 }
-                if (locationRef.current.pathname !== `/page/${created.id}`) {
+                if (displacedPreservedToHistory) {
+                  seedCreatedDocumentNavigation(
+                    queryClient,
+                    confirmedDocument,
+                    intent.filesDatabaseId ?? null,
+                  );
+                  if (locationRef.current.pathname !== `/page/${created.id}`) {
+                    navigateToDocument(created.id);
+                  }
+                } else if (
+                  locationRef.current.pathname !== `/page/${created.id}`
+                ) {
                   clearDocumentCreationConfirmed(queryClient, {
                     id: created.id,
                   });
@@ -2381,6 +2419,9 @@ export function DocumentSidebar({
                   });
                 }
                 toast.dismiss(retryToastId);
+                if (displacedPreservedToHistory) {
+                  toast.success(t("editor.previewDraftSavedToHistory"));
+                }
               } catch (error) {
                 const currentDraft = readCreateRecoveryDraft(() =>
                   readPageDraftJournal(draftScope),
@@ -2457,6 +2498,7 @@ export function DocumentSidebar({
     }
   }, [
     createDocumentAsync,
+    navigateToDocument,
     queryClient,
     session?.email,
     session?.orgId,

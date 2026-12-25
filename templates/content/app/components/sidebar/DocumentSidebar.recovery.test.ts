@@ -14,6 +14,7 @@ import {
   prepareCreatedDraftReplay,
   readDocumentBeforeCreateDiscard,
   readReplayableDraft,
+  resolveCreatedDraftReplayOutcome,
   retryCreateAfterDraftRead,
   retryCreateAfterIntentWrite,
 } from "./DocumentSidebar";
@@ -227,6 +228,76 @@ describe("document sidebar create recovery", () => {
       baseRevision: "original-revision",
       authoredBaseRevision: "original-revision",
       authoredBaseContent: "Previously saved body",
+    });
+  });
+
+  it("confirms a displaced-preserved replay answer so the created page opens with a History notice instead of looping Retry", () => {
+    const serverDoc = {
+      ...createdDocument({
+        title: "Recovered title",
+        content: "Agent version",
+      }),
+      urlPath: "/page/page-1",
+      softDeletedDatabaseIds: [] as string[],
+    };
+    const displacedByOutcome = {
+      ...serverDoc,
+      bodyIntentOutcome: {
+        status: "displaced-preserved" as const,
+        displacedCheckpointId: "cp-1",
+      },
+    };
+    const displacedByReceipt = {
+      ...serverDoc,
+      browserSaveAttempt: {
+        attemptId: "attempt-1",
+        result: "displaced-preserved" as const,
+        revision: "body:2:sha256:server",
+        updatedAt: serverDoc.updatedAt,
+        displacedCheckpointId: "cp-1",
+      },
+    };
+    const snapshot = {
+      title: "Recovered title",
+      content: "Recovered body",
+    };
+
+    expect(
+      resolveCreatedDraftReplayOutcome(displacedByOutcome, snapshot),
+    ).toEqual({
+      kind: "confirmed",
+      document: displacedByOutcome,
+      displacedPreservedToHistory: true,
+    });
+    expect(
+      resolveCreatedDraftReplayOutcome(displacedByReceipt, snapshot),
+    ).toEqual({
+      kind: "confirmed",
+      document: displacedByReceipt,
+      displacedPreservedToHistory: true,
+    });
+
+    // Normal applied merge confirms without the displaced History notice.
+    const mergedDoc = {
+      ...serverDoc,
+      content: "Agent version + Recovered body",
+      bodyIntentOutcome: { status: "applied" as const },
+    };
+    expect(resolveCreatedDraftReplayOutcome(mergedDoc, snapshot)).toEqual({
+      kind: "confirmed",
+      document: mergedDoc,
+      displacedPreservedToHistory: false,
+    });
+
+    // Genuine conflicts or mismatched body without applied/displaced remain retryable.
+    expect(
+      resolveCreatedDraftReplayOutcome(
+        { conflict: true, id: serverDoc.id, document: serverDoc },
+        snapshot,
+      ),
+    ).toEqual({ kind: "retryable-failure" });
+    expect(resolveCreatedDraftReplayOutcome(serverDoc, snapshot)).toEqual({
+      kind: "retryable-failure",
     });
   });
 

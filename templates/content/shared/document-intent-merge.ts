@@ -97,6 +97,7 @@ type TextHunk = { from: number; to: number; insert: string };
 function textHunks(before: string, after: string): TextHunk[] {
   const differ = new DiffMatchPatch();
   const diffs = differ.diff_main(before, after, true);
+  const rawDiffCount = diffs.length;
   differ.diff_cleanupSemantic(diffs);
   const hunks: TextHunk[] = [];
   let offset = 0;
@@ -136,7 +137,82 @@ function textHunks(before: string, after: string): TextHunk[] {
       grouped.push({ ...hunk });
     }
   }
-  return grouped;
+  if (diffs.length >= rawDiffCount) return grouped;
+  return grouped.flatMap((hunk) =>
+    peelSemanticBoundaryInsertions(differ, before, hunk),
+  );
+}
+
+// `diff_cleanupSemantic` can swallow a short unchanged phrase like " here"
+// between a word replacement and an insertion at the edge of a paragraph,
+// turning two separate hunks into one replacement touching that edge. Peel
+// back any edge insertion separated from the replacement by unchanged text at
+// a word boundary so later saves match the insertion directly.
+function peelSemanticBoundaryInsertions(
+  differ: DiffMatchPatch,
+  before: string,
+  hunk: TextHunk,
+): TextHunk[] {
+  if (hunk.from === hunk.to || !hunk.insert) return [hunk];
+  const removed = before.slice(hunk.from, hunk.to);
+  if (removed.includes("\n") || /^[\p{L}\p{N}_]+$/u.test(removed))
+    return [hunk];
+  const raw = differ.diff_main(removed, hunk.insert, false);
+  if (raw.length < 3) return [hunk];
+
+  const leading: TextHunk[] = [];
+  const trailing: TextHunk[] = [];
+  let start = 0;
+  let end = raw.length;
+  let from = hunk.from;
+  let to = hunk.to;
+
+  const first = raw[start];
+  const second = raw[start + 1];
+  if (
+    end - start >= 3 &&
+    first &&
+    second &&
+    first[0] === DIFF_INSERT &&
+    second[0] === DIFF_EQUAL &&
+    first[1].length > 0 &&
+    second[1].length > 0 &&
+    !/[\p{L}\p{N}_]$/u.test(second[1])
+  ) {
+    leading.push({ from, to: from, insert: first[1] });
+    from += second[1].length;
+    start += 2;
+  }
+
+  const last = raw[end - 1];
+  const prev = raw[end - 2];
+  if (
+    end - start >= 3 &&
+    last &&
+    prev &&
+    last[0] === DIFF_INSERT &&
+    prev[0] === DIFF_EQUAL &&
+    last[1].length > 0 &&
+    prev[1].length > 0 &&
+    !/^[\p{L}\p{N}_]/u.test(prev[1])
+  ) {
+    trailing.push({ from: to, to, insert: last[1] });
+    to -= prev[1].length;
+    end -= 2;
+  }
+
+  if (!leading.length && !trailing.length) return [hunk];
+
+  let middleInsert = "";
+  for (let i = start; i < end; i += 1) {
+    const entry = raw[i];
+    if (entry && entry[0] !== DIFF_DELETE) middleInsert += entry[1];
+  }
+  const middle: TextHunk[] =
+    from !== to || middleInsert.length > 0
+      ? [{ from, to, insert: middleInsert }]
+      : [];
+  return [...leading, ...middle, ...trailing];
 }
 
 const EMPTY_BLOCK = "<empty-block/>";
@@ -251,15 +327,127 @@ function textHunksOverlap(left: TextHunk, right: TextHunk): boolean {
   return left.from < right.to && right.from < left.to;
 }
 
+function insertionExtends(longer: string, shorter: string): boolean {
+  if (longer.length < shorter.length) return false;
+  if (longer.startsWith(shorter) || longer.endsWith(shorter)) return true;
+  let prefix = 0;
+  while (prefix < shorter.length && longer[prefix] === shorter[prefix]) {
+    prefix += 1;
+  }
+  let suffix = 0;
+  while (
+    suffix < shorter.length - prefix &&
+    longer[longer.length - 1 - suffix] === shorter[shorter.length - 1 - suffix]
+  ) {
+    suffix += 1;
+  }
+  return prefix > 0 && suffix > 0 && prefix + suffix === shorter.length;
+}
+
 // Collaboration delivers a peer's typing as it happens, so a body can hold the
 // start of an insertion the other body finished. That is one insertion, not
 // two competing ones; returns the hunk that holds all of it.
 function heldInsertion(left: TextHunk, right: TextHunk): TextHunk | null {
   if (left.from !== left.to || right.from !== right.to) return null;
   if (left.from !== right.from) return null;
-  if (left.insert.startsWith(right.insert)) return left;
-  if (right.insert.startsWith(left.insert)) return right;
+  if (insertionExtends(left.insert, right.insert)) return left;
+  if (insertionExtends(right.insert, left.insert)) return right;
   return null;
+}
+
+function longestSuffixPrefixOverlap(left: string, right: string): number {
+  const max = Math.min(left.length, right.length);
+  for (let len = max; len >= 1; len -= 1) {
+    if (left.endsWith(right.slice(0, len))) return len;
+  }
+  return 0;
+}
+
+function longestPrefixSuffixOverlap(left: string, right: string): number {
+  const max = Math.min(left.length, right.length);
+  for (let len = max; len >= 1; len -= 1) {
+    if (left.startsWith(right.slice(right.length - len))) return len;
+  }
+  return 0;
+}
+
+// A replacement hunk can absorb an earlier stale-base insertion from the same
+// writer right at its edge (for example when an agent replaced the last word
+// and a browser saved typing after it). Match that edge overlap so later saves
+// naming the old base extend the same insertion once instead of doubling it.
+function mergeBoundarySameWriterInsertion(
+  hunk: TextHunk,
+  other: TextHunk,
+  hasNewerSameWriter: boolean,
+): { status: "merged"; replacement: TextHunk } | { status: "displaced" } {
+  if (other.to === hunk.from) {
+    const overlap = longestSuffixPrefixOverlap(other.insert, hunk.insert);
+    if (overlap > 0) {
+      return {
+        status: "merged",
+        replacement: {
+          from: other.from,
+          to: other.to,
+          insert: `${other.insert.slice(0, other.insert.length - overlap)}${hunk.insert}`,
+        },
+      };
+    }
+    if (hasNewerSameWriter && other.insert.includes(hunk.insert)) {
+      return { status: "merged", replacement: other };
+    }
+    return { status: "displaced" };
+  }
+
+  const prefixSuffix = longestPrefixSuffixOverlap(other.insert, hunk.insert);
+  let commonPrefix = 0;
+  while (
+    commonPrefix < other.insert.length &&
+    commonPrefix < hunk.insert.length &&
+    other.insert[commonPrefix] === hunk.insert[commonPrefix]
+  ) {
+    commonPrefix += 1;
+  }
+  let splitMatch = 0;
+  if (commonPrefix > 0 && commonPrefix < hunk.insert.length) {
+    const maxSuffix = Math.min(
+      other.insert.length - commonPrefix,
+      hunk.insert.length - commonPrefix,
+    );
+    for (let len = maxSuffix; len >= 1; len -= 1) {
+      const tail = hunk.insert.slice(hunk.insert.length - len);
+      if (other.insert.startsWith(tail, commonPrefix)) {
+        splitMatch = commonPrefix + len;
+        break;
+      }
+    }
+  }
+  const trailingSpace = /\s$/.test(hunk.insert)
+    ? (hunk.insert[hunk.insert.length - 1] ?? null)
+    : null;
+  const usableCommonPrefix =
+    trailingSpace === null ||
+    (commonPrefix > 0 && other.insert[commonPrefix - 1] === trailingSpace)
+      ? commonPrefix
+      : 0;
+  const matchedPrefixLen = Math.max(
+    prefixSuffix,
+    splitMatch,
+    usableCommonPrefix,
+  );
+  if (matchedPrefixLen > 0) {
+    return {
+      status: "merged",
+      replacement: {
+        from: other.from,
+        to: other.to,
+        insert: `${hunk.insert}${other.insert.slice(matchedPrefixLen)}`,
+      },
+    };
+  }
+  if (hasNewerSameWriter && other.insert.includes(hunk.insert)) {
+    return { status: "merged", replacement: other };
+  }
+  return { status: "displaced" };
 }
 
 function blockSpans(
@@ -461,12 +649,75 @@ function plainParagraphText(block: PMNode): string | null {
   return block.content.map((node) => node.text ?? "").join("");
 }
 
+function unslideGapInsertion(
+  before: string,
+  hunk: TextHunk,
+  acceptedCurrent: Set<TextHunk>,
+): {
+  replacement: TextHunk;
+  priorInsertion: TextHunk;
+  original: TextHunk;
+} | null {
+  if (hunk.from !== hunk.to || !hunk.insert) return null;
+  for (const other of acceptedCurrent) {
+    if (other.from >= other.to || !other.insert) continue;
+    if (other.to < hunk.from) {
+      const gap = before.slice(other.to, hunk.from);
+      if (
+        gap.length > 0 &&
+        other.insert.endsWith(gap) &&
+        hunk.insert.startsWith(gap)
+      ) {
+        let trimmed = other.insert;
+        let peeled = "";
+        while (
+          trimmed.endsWith(gap) &&
+          hunk.insert.startsWith(`${peeled}${gap}`)
+        ) {
+          trimmed = trimmed.slice(0, trimmed.length - gap.length);
+          peeled = `${gap}${peeled}`;
+        }
+        return {
+          original: other,
+          replacement: { from: other.from, to: other.to, insert: trimmed },
+          priorInsertion: { from: hunk.from, to: hunk.to, insert: peeled },
+        };
+      }
+    } else if (hunk.to < other.from) {
+      const gap = before.slice(hunk.to, other.from);
+      if (
+        gap.length > 0 &&
+        other.insert.startsWith(gap) &&
+        hunk.insert.endsWith(gap)
+      ) {
+        let trimmed = other.insert;
+        let peeled = "";
+        while (
+          trimmed.startsWith(gap) &&
+          hunk.insert.endsWith(`${gap}${peeled}`)
+        ) {
+          trimmed = trimmed.slice(gap.length);
+          peeled = `${peeled}${gap}`;
+        }
+        return {
+          original: other,
+          replacement: { from: other.from, to: other.to, insert: trimmed },
+          priorInsertion: { from: hunk.from, to: hunk.to, insert: peeled },
+        };
+      }
+    }
+  }
+  return null;
+}
+
 function mergePlainParagraph(
   base: PMNode,
   candidate: PMNode,
   current: PMNode,
   incomingWins: boolean,
   appendStaleSameWriterInsertions = false,
+  hasPriorSameWriter = false,
+  hasNewerSameWriter = false,
 ): { block: PMNode; displaced: boolean } | null {
   const before = plainParagraphText(base);
   const desired = plainParagraphText(candidate);
@@ -502,7 +753,41 @@ function mergePlainParagraph(
         insert: `${overlaps[0].insert}${hunk.insert}`,
       });
     } else if (!overlaps.length) {
-      acceptedIncoming.push(hunk);
+      const unslid = hasPriorSameWriter
+        ? unslideGapInsertion(before, hunk, acceptedCurrent)
+        : null;
+      if (unslid) {
+        const gapHeld = heldInsertion(hunk, unslid.priorInsertion);
+        if (gapHeld) {
+          acceptedCurrent.delete(unslid.original);
+          acceptedCurrent.add(unslid.replacement);
+          acceptedIncoming.push(gapHeld);
+          continue;
+        }
+      }
+      const boundaryReplacement =
+        hasPriorSameWriter && hunk.from === hunk.to && hunk.insert.length > 0
+          ? [...acceptedCurrent].find(
+              (other) =>
+                other.from < other.to &&
+                (other.to === hunk.from || other.from === hunk.to),
+            )
+          : undefined;
+      if (boundaryReplacement) {
+        const boundaryResult = mergeBoundarySameWriterInsertion(
+          hunk,
+          boundaryReplacement,
+          hasNewerSameWriter,
+        );
+        if (boundaryResult.status === "merged") {
+          acceptedCurrent.delete(boundaryReplacement);
+          acceptedCurrent.add(boundaryResult.replacement);
+        } else {
+          displaced = true;
+        }
+      } else {
+        acceptedIncoming.push(hunk);
+      }
     } else if (incomingWins) {
       for (const other of overlaps) acceptedCurrent.delete(other);
       acceptedIncoming.push(hunk);
@@ -682,6 +967,19 @@ export function mergeDocumentBodyIntents(args: {
       (order) =>
         order === "incoming-after" || order === "incoming-concurrent-wins",
     );
+    const hasPriorSameWriter = touching.some(
+      (prior) =>
+        prior.writerId === args.incoming.writerId &&
+        args.incoming.authoredBaseRevision < prior.committedRevision,
+    );
+    const hasNewerSameWriter = touching.some(
+      (prior) =>
+        prior.writerId === args.incoming.writerId &&
+        args.incoming.generation !== undefined &&
+        prior.generation !== undefined &&
+        prior.generation > args.incoming.generation &&
+        args.incoming.authoredBaseRevision < prior.committedRevision,
+    );
     const appendStaleSameWriterInsertions = touching.every(
       (prior) =>
         prior.writerId === args.incoming.writerId &&
@@ -696,6 +994,8 @@ export function mergeDocumentBodyIntents(args: {
       current[index],
       incomingWins,
       appendStaleSameWriterInsertions,
+      hasPriorSameWriter,
+      hasNewerSameWriter,
     );
     if (paragraph) {
       merged[index] = paragraph.block;
