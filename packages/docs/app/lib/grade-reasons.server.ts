@@ -1851,7 +1851,7 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1873,7 +1873,7 @@ export const gradeReasons: Partial<
     },
     "Pixelmator Pro": {
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
     },
