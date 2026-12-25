@@ -1022,8 +1022,8 @@ export const gradeReasons: Partial<
     "GenOffice Docs": {
       Compatibility: {
         sentence:
-          "We didn’t reopen the edited documents in Google Docs to check how they looked.",
-        status: "Not tested",
+          "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
+        status: "Not graded",
       },
       Performance: {
         sentence: "We haven’t timed these editors against Google Docs.",
@@ -1038,8 +1038,8 @@ export const gradeReasons: Partial<
     "Google Docs": {
       Compatibility: {
         sentence:
-          "We haven’t checked enough Word files exported from Google Docs to tell whether formatting and edits survive when they return.",
-        status: "Can't test yet",
+          "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
+        status: "Not graded",
       },
       Development: {
         sentence:
@@ -1055,8 +1055,8 @@ export const gradeReasons: Partial<
     "LibreOffice Writer": {
       Compatibility: {
         sentence:
-          "We didn’t reopen the edited documents in Google Docs to check how they looked.",
-        status: "Not tested",
+          "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
+        status: "Not graded",
       },
       Performance: {
         sentence: "We haven’t timed these editors against Google Docs.",
@@ -1066,8 +1066,8 @@ export const gradeReasons: Partial<
     "ONLYOFFICE Document Editor": {
       Compatibility: {
         sentence:
-          "We didn’t reopen the edited documents in Google Docs to check how they looked.",
-        status: "Not tested",
+          "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
+        status: "Not graded",
       },
       Performance: {
         sentence: "We haven’t timed these editors against Google Docs.",
@@ -1077,8 +1077,8 @@ export const gradeReasons: Partial<
     WordCraft: {
       Compatibility: {
         sentence:
-          "We didn’t reopen the edited documents in Google Docs to check how they looked.",
-        status: "Not tested",
+          "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
+        status: "Not graded",
       },
       Performance: {
         sentence:
@@ -1139,7 +1139,7 @@ export const gradeReasons: Partial<
     "Google Sheets": {
       Compatibility: {
         sentence:
-          "We haven’t tested whether Google Sheets keeps number formatting when it reopens its own Excel exports.",
+          "We didn’t repeat the file test because we couldn’t verify that our script would remove only our own files from Google Drive.",
         status: "Not tested",
       },
       Development: {
@@ -1156,7 +1156,7 @@ export const gradeReasons: Partial<
     GridCraft: {
       Compatibility: {
         sentence:
-          "We removed our file test because of a problem with how we set up the browser, so GridCraft has no count here for now.",
+          "We didn’t repeat the file test because we couldn’t verify that our script would remove only our own files from Google Drive.",
         status: "Not tested",
       },
     },
