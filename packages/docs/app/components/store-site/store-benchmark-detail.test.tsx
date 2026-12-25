@@ -405,7 +405,7 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
     expect(new Set(panels.map((panel) => panel[1]))).toEqual(
       new Set(
         editor
-          ? ["reports-original", "reports-zed"]
+          ? ["reports-original", "reports-zed", "reports-code-server"]
           : ["reports-original", "reports-photocraft"],
       ),
     );
