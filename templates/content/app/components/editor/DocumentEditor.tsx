@@ -4190,6 +4190,13 @@ function PageEditorSessionBody({
     updatedAt: null,
     revision: undefined,
   });
+  // Latest body reported by VisualEditor; replayed once DocumentEditor
+  // initializes lastSavedContentRef (React runs child effects before parent).
+  const lastObservedEditorBodyRef = useRef<{
+    documentId: string;
+    content: string;
+    synced: boolean;
+  } | null>(null);
   const editorBlockIdsRef = useRef<{
     markdown: string;
     ids: EditorBlockIds;
@@ -4771,6 +4778,9 @@ function PageEditorSessionBody({
       historySessionRef.current.reset();
       ownContentSaveLineageRef.current.clear();
       authoredContentBaseRef.current.reset();
+      if (lastObservedEditorBodyRef.current?.documentId !== documentId) {
+        lastObservedEditorBodyRef.current = null;
+      }
       unansweredTitleRef.current = null;
       prevDocIdRef.current = documentId;
       isInitializedRef.current = false;
@@ -4800,6 +4810,17 @@ function PageEditorSessionBody({
         revision: document.revision,
       };
       isInitializedRef.current = true;
+      const observedBody = lastObservedEditorBodyRef.current;
+      if (observedBody && observedBody.documentId === documentId) {
+        authoredContentBaseRef.current.observed(
+          observedBody.content,
+          lastSavedContentRef.current,
+          {
+            adoptedBase: readCollabAdoptedBase(ydocRef.current),
+            synced: observedBody.synced,
+          },
+        );
+      }
       if (!document.title) {
         shouldFocusTitleRef.current = true;
       }
@@ -5886,11 +5907,9 @@ function PageEditorSessionBody({
             recoveryDraft: {
               title,
               content: result.localDraft,
-              baseContent: result.document.content,
-              baseUpdatedAt: result.document.updatedAt,
-              ...(result.document.revision !== undefined
-                ? { baseRevision: result.document.revision }
-                : {}),
+              baseContent: result.base.content,
+              baseUpdatedAt: result.base.updatedAt,
+              baseRevision: result.base.revision,
             },
           };
         }
@@ -6047,14 +6066,26 @@ function PageEditorSessionBody({
       deferredReason: "conflict" | null,
       editorSessionId: string,
       editGeneration: number,
-      contentBase: DocumentContentBase = lastSavedContentRef.current,
+      contentBase?: DocumentContentBase,
       supersedable = false,
     ) => {
       // The hash is awaited, so take the base as it was when this draft was
       // written; a save can move the watermark meanwhile.
-      const base = { ...contentBase };
-      const baseContentHash = await documentContentHash(base.content);
+      // Reconciliation can retain the same draft again after observing the
+      // winner. The second write must not give those words a new base.
       const current = recoveryDraftRef.current;
+      const sameDraft =
+        current?.editorSessionId === editorSessionId &&
+        current.editGeneration === editGeneration &&
+        current.content === content;
+      const base = {
+        ...(sameDraft
+          ? current.contentBase
+          : (contentBase ?? lastSavedContentRef.current)),
+      };
+      if (sameDraft && current.deferredReason === "conflict")
+        deferredReason = "conflict";
+      const baseContentHash = await documentContentHash(base.content);
       const result = await updatePreviewDocumentDraftRef.current({
         operation: "upsert",
         documentId,
@@ -6471,7 +6502,10 @@ function PageEditorSessionBody({
                   snapshotChanged
                     ? localContentRef.current
                     : (recovery?.content ?? content),
-                  reason,
+                  result?.outcome === "displaced_preserved" ||
+                    result?.outcome === "pending_preservation"
+                    ? "conflict"
+                    : reason,
                   editorSessionId,
                   snapshotChanged
                     ? editorEditGenerationRef.current
@@ -9478,6 +9512,7 @@ function PageEditorSessionBody({
 
   const handleEditorBodyObserved = useCallback(
     (content: string, { synced }: { synced: boolean }) => {
+      lastObservedEditorBodyRef.current = { documentId, content, synced };
       authoredContentBaseRef.current.observed(
         content,
         lastSavedContentRef.current,
@@ -9487,7 +9522,7 @@ function PageEditorSessionBody({
         },
       );
     },
-    [],
+    [documentId],
   );
 
   const handleImmediateContentChange = useCallback(

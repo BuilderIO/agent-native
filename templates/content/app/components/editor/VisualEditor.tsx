@@ -34,10 +34,7 @@ import type { EditorBlockIds } from "@shared/block-identity-ids";
 import { isContentClipUploadMimeType } from "@shared/clips-peer-contract";
 import { hasSemanticCollaborationContent } from "@shared/collab-seed";
 import { COMMENT_TABLE_ID_BLOCK_TYPES } from "@shared/comment-block-anchor";
-import {
-  bodyHoldsChanges,
-  bodyHoldsSavedContent,
-} from "@shared/document-intent-merge";
+import { bodyHoldsChanges } from "@shared/document-intent-merge";
 import type { EditorMountMode } from "@shared/editor-mount-outcomes";
 import { CLIP_EMBED_FLAG } from "@shared/feature-flags";
 import { isMarkdownFilePath } from "@shared/import/paths";
@@ -2399,9 +2396,7 @@ export function liveBodyHoldsSavedSnapshot(
   live: string,
   saved: string,
 ): boolean {
-  return (
-    bodyHoldsSavedContent(live, saved) || bodyHoldsChanges(base, live, saved)
-  );
+  return bodyHoldsChanges(base, live, saved);
 }
 
 export function parseNfmForCollabReconcile(
@@ -6112,6 +6107,7 @@ export function VisualEditor({
     collabSynced,
     collabFromLocalCopy,
     collabState.initialSeedPending,
+    contentRevision,
     getCollabMarkdown,
   ]);
   useEffect(() => {

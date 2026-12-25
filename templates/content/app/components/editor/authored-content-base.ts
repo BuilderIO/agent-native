@@ -1,7 +1,4 @@
-import {
-  bodyHoldsChanges,
-  bodyHoldsSavedContent,
-} from "@shared/document-intent-merge";
+import { bodyHoldsChanges } from "@shared/document-intent-merge";
 import { canonicalizeNfm } from "@shared/nfm";
 
 export interface AuthoredContentBase {
@@ -82,8 +79,6 @@ export function createAuthoredContentBase() {
   let lastSavedCanonical: string | null = null;
   let lastAdoptedRaw: string | null = null;
   let lastAdoptedCanonical: string | null = null;
-  let observedOnce = false;
-  let editedBeforeObserve = false;
   const canonicalOfSaved = (saved: AuthoredContentBase): string => {
     if (lastSavedRaw === saved.content && lastSavedCanonical !== null) {
       return lastSavedCanonical;
@@ -136,7 +131,6 @@ export function createAuthoredContentBase() {
     base: AuthoredContentBase,
   ) =>
     matchesExact(content, saved) ||
-    bodyHoldsSavedContent(content, saved.content) ||
     bodyHoldsChanges(base.content, content, saved.content);
   return {
     saved(args: {
@@ -178,7 +172,6 @@ export function createAuthoredContentBase() {
     },
     /** The editor reported its text after an edit here. */
     edited(content: string) {
-      if (!observedOnce) editedBeforeObserve = true;
       editorContent = content;
       lastEditedContent = content;
     },
@@ -198,7 +191,6 @@ export function createAuthoredContentBase() {
       const synced = options?.synced ?? true;
       const adoptedBase = options?.adoptedBase ?? null;
       const adoptedRevision = adoptedBase?.revision ?? null;
-      observedOnce = true;
       editorContent = content;
       if (synced) {
         seen.push(content);
@@ -310,27 +302,11 @@ export function createAuthoredContentBase() {
         unheld = { revision: saved.revision, base: matchedKnown };
         return;
       }
-      if (bodyHoldsSavedContent(content, saved.content)) {
-        if (synced) {
-          unheld = null;
-          shownRevision = saved.revision;
-          localMatchedRevision = null;
-          lastConfirmedAdoptedRevision = adoptedRevision;
-          rememberSaved(saved);
-        } else {
-          localMatchedRevision = saved.revision;
-        }
-        return;
-      }
       const localEditOnMatchedCopy =
         localMatchedRevision === saved.revision &&
         lastEditedContent !== null &&
         content === lastEditedContent;
-      if (
-        shownRevision !== saved.revision &&
-        !editedBeforeObserve &&
-        !localEditOnMatchedCopy
-      ) {
+      if (shownRevision !== saved.revision && !localEditOnMatchedCopy) {
         unheld = { revision: saved.revision, base: { content } };
       }
     },
@@ -352,8 +328,6 @@ export function createAuthoredContentBase() {
       lastSavedCanonical = null;
       lastAdoptedRaw = null;
       lastAdoptedCanonical = null;
-      observedOnce = false;
-      editedBeforeObserve = false;
       knownSaved.clear();
       knownSavedByRaw.clear();
     },

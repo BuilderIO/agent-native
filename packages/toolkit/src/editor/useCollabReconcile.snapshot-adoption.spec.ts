@@ -2182,4 +2182,139 @@ describe("useCollabReconcile — browser local copy never counts as server-synce
       tabs.dispose();
     }
   });
+
+  it("adopts a saved paragraph deletion when the live doc still holds the marker rev 1 body and never calls liveHoldsSnapshot without an older marker", async () => {
+    vi.useFakeTimers();
+    const body1 = "A\n\nB\n\nC";
+    const body2 = "A\n\nC";
+    const rev1 = {
+      value: body1,
+      revision: "body:1:r1",
+      updatedAt: "2024-01-01T00:00:01.000Z",
+    };
+    const rev2 = {
+      value: body2,
+      revision: "body:2:r2",
+      updatedAt: "2024-01-01T00:00:02.000Z",
+    };
+
+    // Part 1: Marker rev 1 ("A / B / C"), saved rev 2 deleted B ("A / C"),
+    // live body still "A / B / C" -> must adopt the deletion.
+    const withMarker = makeTabs(1, {
+      visible: true,
+      adoption: "server",
+      seed: body1,
+    });
+    const markerChecks: Array<{ base: string; live: string; saved: string }> =
+      [];
+    try {
+      withMarker.adoptElsewhere(body1, rev1.revision);
+      await act(async () => withMarker.deliverServerTo(0));
+      withMarker.setOptions({
+        compareContentRevisions: (a, b) => {
+          const num = (r: string) => Number(r.split(":")[1] ?? 0);
+          return num(a) - num(b);
+        },
+        liveHoldsSnapshot: (base, live, saved) => {
+          markerChecks.push({ base, live, saved });
+          // Base-aware check: deleting B from base means live still holding B
+          // does not hold the deletion.
+          return base !== body1 && live === saved;
+        },
+      });
+      withMarker.saveRevision(rev2.revision);
+      withMarker.render(rev2);
+      await act(async () => vi.advanceTimersByTimeAsync(500));
+      expect(withMarker.adoptionCalls.length).toBeGreaterThanOrEqual(1);
+      await act(async () => withMarker.settleAdoptions());
+      await act(async () => vi.advanceTimersByTimeAsync(500));
+
+      expect(markerChecks).toHaveLength(1);
+      expect(markerChecks[0]?.base).toBe(body1);
+      expect(withMarker.markdown()).toEqual([body2]);
+      expect(withMarker.serverMarkdown()).toBe(body2);
+    } finally {
+      withMarker.dispose();
+    }
+
+    // Part 2: No adoption marker, saved rev 2 deleted B ("A / C"), live body
+    // still "A / B / C" -> liveHoldsSnapshot must NOT be called with value as
+    // its own base, and the deletion must be adopted.
+    const noMarker = makeTabs(1, {
+      visible: true,
+      adoption: "server",
+      seed: body1,
+    });
+    const noMarkerChecks: Array<{ base: string; live: string; saved: string }> =
+      [];
+    try {
+      noMarker.setOptions({
+        compareContentRevisions: (a, b) => {
+          const num = (r: string) => Number(r.split(":")[1] ?? 0);
+          return num(a) - num(b);
+        },
+        liveHoldsSnapshot: (base, live, saved) => {
+          noMarkerChecks.push({ base, live, saved });
+          return true;
+        },
+      });
+      noMarker.saveRevision(rev2.revision);
+      noMarker.render(rev2);
+      await act(async () => vi.advanceTimersByTimeAsync(500));
+      expect(noMarkerChecks).toHaveLength(0);
+      expect(noMarker.adoptionCalls.length).toBeGreaterThanOrEqual(1);
+      await act(async () => noMarker.settleAdoptions());
+      await act(async () => vi.advanceTimersByTimeAsync(500));
+
+      expect(noMarker.markdown()).toEqual([body2]);
+      expect(noMarker.serverMarkdown()).toBe(body2);
+    } finally {
+      noMarker.dispose();
+    }
+  });
+
+  it("adopts an agent addition made while no tab was open when no adoption marker exists", async () => {
+    vi.useFakeTimers();
+    const oldBody = "Alpha paragraph.\n\nBravo paragraph.";
+    const agentBody =
+      "Alpha paragraph.\n\nBravo paragraph.\n\nAgent sentence added while closed.";
+    const rev1 = {
+      value: agentBody,
+      revision: "body:1:agent1",
+      updatedAt: "2024-01-01T00:00:01.000Z",
+    };
+    const tabs = makeTabs(1, {
+      visible: true,
+      adoption: "server",
+      seed: oldBody,
+    });
+    const checks: Array<{ base: string; live: string; saved: string }> = [];
+    try {
+      tabs.setOptions({
+        compareContentRevisions: (a, b) => {
+          const num = (r: string) => Number(r.split(":")[1] ?? 0);
+          return num(a) - num(b);
+        },
+        // Mirrors bodyHoldsChanges(base, live, saved): when base === saved there
+        // are zero base->saved changes, so it vacuously returns true.
+        liveHoldsSnapshot: (base, live, saved) => {
+          checks.push({ base, live, saved });
+          return base === saved;
+        },
+      });
+      tabs.saveRevision(rev1.revision);
+      tabs.render(rev1);
+      await act(async () => vi.advanceTimersByTimeAsync(500));
+
+      expect(checks).toHaveLength(0);
+      expect(tabs.adoptionCalls.length).toBeGreaterThanOrEqual(1);
+      await act(async () => tabs.settleAdoptions());
+      await act(async () => vi.advanceTimersByTimeAsync(500));
+
+      expect(tabs.markdown()).toEqual([agentBody]);
+      expect(tabs.serverMarkdown()).toBe(agentBody);
+    } finally {
+      tabs.dispose();
+    }
+  });
 });

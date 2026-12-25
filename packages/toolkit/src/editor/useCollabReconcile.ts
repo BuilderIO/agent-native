@@ -541,20 +541,21 @@ export function useCollabReconcile({
       !!contentRevision &&
       adoptedMarker.revision !== contentRevision &&
       (markerOrder === undefined || markerOrder === null || markerOrder <= 0);
-    const currentMarkdownAtSeed = getMarkdown(editor);
     const liveAlreadyHoldsSnapshot =
-      !!contentRevision &&
-      (reconcileCallbacksRef.current.normalizeValue(currentMarkdownAtSeed) ===
-        reconcileCallbacksRef.current.normalizeValue(value) ||
-        Boolean(
+      markerOlderThanSnapshot &&
+      adoptedMarker.body !== null &&
+      (() => {
+        const currentMarkdownAtSeed = getMarkdown(editor);
+        const normalize = reconcileCallbacksRef.current.normalizeValue;
+        if (normalize(currentMarkdownAtSeed) === normalize(value)) return true;
+        return Boolean(
           reconcileCallbacksRef.current.liveHoldsSnapshot?.(
-            markerOlderThanSnapshot && adoptedMarker.body !== null
-              ? adoptedMarker.body
-              : value,
+            adoptedMarker.body,
             currentMarkdownAtSeed,
             value,
           ),
-        ));
+        );
+      })();
     if (
       markerOlderThanSnapshot &&
       !liveAlreadyHoldsSnapshot &&
@@ -582,10 +583,8 @@ export function useCollabReconcile({
       if (!keepTypedLocalBase) {
         authoritativeBaseRef.current = { value, revision: contentRevision };
         reportedConflictRevisionRef.current = null;
-        if (liveAlreadyHoldsSnapshot) {
-          if (adoptedMarker.revision !== null) {
-            seenAdoptionRef.current = adoptedMarker.revision;
-          }
+        if (liveAlreadyHoldsSnapshot && adoptedMarker.revision !== null) {
+          seenAdoptionRef.current = adoptedMarker.revision;
           lastAppliedValueRef.current = value;
           if (contentUpdatedAt) {
             lastAppliedUpdatedAtRef.current = contentUpdatedAt;
