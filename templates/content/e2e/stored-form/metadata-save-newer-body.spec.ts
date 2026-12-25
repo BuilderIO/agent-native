@@ -24,7 +24,7 @@ import {
   writeScenarioRecord,
   type ScenarioRecord,
 } from "../helpers";
-import { knownLossOnArm } from "../live-body-gate";
+import { enterGateArm } from "../live-body-gate";
 
 // SF-02: an agent's edit lands while a tab saves something other than the
 // body. The title save answers with the page's current body revision, which
@@ -86,6 +86,7 @@ async function titleSaveAfterAgentEdit(
   const tabs = await TabSet.create(context);
   const reader = await context.newPage();
   const id = await createPage(reader, `SF-02 ${name}`, EDITOR_BODY);
+  await enterGateArm(reader, id);
   const markers = new Markers();
   const notes: Record<string, unknown> = {};
   const tab = await tabs.open("A", id);
@@ -171,22 +172,12 @@ async function finish(
   ).toEqual([]);
 }
 
-const AGENT_EDIT_GATE_ON = {
-  on: {
-    lane: "L3",
-    outcome: "SF-02",
-    reason:
-      "This scenario creates its page without an explicit per-page switch. In the gate-on run, typing after the metadata save reports live-copy:not_derived:not_live_copy. The routing limitation remains tracked in L3; this case does not establish switched-page coverage. Gate off remains required.",
-  },
-} as const;
-
 test.describe(
   "SF-02 a title save answers with an agent's newer body",
   { tag: "@SF-02" },
   () => {
     test(
       "the tab shows the agent's edit once its read lands, and typing after it saves",
-      knownLossOnArm(AGENT_EDIT_GATE_ON),
       async ({ context }, testInfo) => {
         const started = Date.now();
         const scenario = await titleSaveAfterAgentEdit(
@@ -216,7 +207,6 @@ test.describe(
 
     test(
       "typing while the read lands leaves the tab on the agent's body",
-      knownLossOnArm(AGENT_EDIT_GATE_ON),
       async ({ context }, testInfo) => {
         const started = Date.now();
         const scenario = await titleSaveAfterAgentEdit(

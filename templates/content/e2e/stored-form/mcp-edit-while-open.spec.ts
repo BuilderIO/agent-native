@@ -5,6 +5,7 @@ import {
   ACTIVE_EDITOR,
   AGENT_MARKDOWN_BODY,
   AgentClient,
+  BODY_SAVES,
   EDITOR,
   EDITOR_BODY,
   Markers,
@@ -328,18 +329,6 @@ test.describe(
     ]) {
       test(
         `a tab keeps typing in ${shape.name} through the sync interval`,
-        knownLossOnArm(
-          shape.name === "a toggle"
-            ? {
-                on: {
-                  lane: "L3",
-                  outcome: "SF-02",
-                  reason:
-                    "While a tab keeps typing inside a toggle on a switched page, the agent's edit-document on another paragraph is refused with STALE_BASE_REVISION.",
-                },
-              }
-            : {},
-        ),
         async ({ page, context }) => {
           const tabs = await TabSet.create(context);
           const markers = new Markers();
@@ -379,14 +368,6 @@ test.describe(
 
     test(
       "a tab keeps typing through slow saves as the agent's edit lands",
-      knownLossOnArm({
-        on: {
-          lane: "L3",
-          outcome: "SF-02",
-          reason:
-            "On a switched page the agent's edit-document writes the stored body, not the live copy, so the typing tab's held collab update is answered not_derived (not_live_copy) and the tab falls back to an update-document save that shows \"This page changed elsewhere\".",
-        },
-      }),
       async ({ page, context }) => {
         const tabs = await TabSet.create(context);
         const markers = new Markers();
@@ -396,7 +377,10 @@ test.describe(
         await tabs.quiet();
         let slowed = 0;
         await typing.route(
-          (url) => url.pathname === "/_agent-native/actions/update-document",
+          (url) =>
+            BODY_SAVES === "collab-update"
+              ? /^\/_agent-native\/collab\/[^/]+\/update$/.test(url.pathname)
+              : url.pathname === "/_agent-native/actions/update-document",
           async (route) => {
             slowed += 1;
             // fixed-sleep-ok: holds each page save the way beta's slower saves do

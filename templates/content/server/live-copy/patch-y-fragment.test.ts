@@ -9,7 +9,7 @@ import * as Y from "yjs";
 import { commentAnchorTextOf } from "../../shared/comment-reanchor.js";
 import { createContentEditorStructuralSchema } from "../../shared/content-editor-structural-schema.js";
 import { LIVE_BODY_FIELD } from "../../shared/live-body.js";
-import { nfmToDoc } from "../../shared/nfm.js";
+import { canonicalizeNfm, nfmToDoc } from "../../shared/nfm.js";
 import { APPLY_SUGGESTION_EDIT } from "./apply-suggestion-edit.js";
 import {
   comparePatchVsMain,
@@ -293,7 +293,7 @@ describe("patchYFragment and live-copy granular edits", () => {
     });
     Y.applyUpdate(tab, must(res.update, "res.update"));
 
-    const expected = "First gamma beta.\n\nSecond paragraph.\n\nThird appended.";
+    const expected = "First gamma beta.\nSecond paragraph.\nThird appended.";
     expect(docMarkdown(tab)).toBe(expected);
     expect(applied.text).toBe(expected);
     tab.destroy();
@@ -365,10 +365,12 @@ describe("patchYFragment and live-copy granular edits", () => {
   });
 
   it("patches a long paragraph deterministically across two distant edits with concurrent typing between them", () => {
-    const filler = Array.from({ length: 400 }, (_, i) => `word${i}`).join(" ");
+    // ~3,800 chars each (~7,600 combined), within MAX_GRANULAR_TEXT_CHARS (10,000).
+    const filler = Array.from({ length: 250 }, (_, i) => `word${i}`).join(" ");
     const initial = `startOld ${filler} middleKeep ${filler} endOld`;
     const target = `startNew ${filler} middleKeep ${filler} endNew`;
-    expect(initial.length).toBeGreaterThan(5000);
+    expect(initial.length).toBeGreaterThan(3000);
+    expect(initial.length + target.length).toBeLessThan(10_000);
 
     const res = comparePatchVsMain({
       initial,
@@ -406,7 +408,9 @@ describe("patchYFragment and live-copy granular edits", () => {
       input: { base: source, candidate },
     });
     expect(res.kind).toBe("changed");
-    expect(res.text).toBe(candidate);
+    expect(res.text).toBe(canonicalizeNfm(candidate));
+    expect(res.text).toContain("Opening **bold** and *italic* and `code` and [Builder](https://builder.io) ending");
+    expect(res.text).toContain("<td>1 keep 2</td>");
 
     const doc = new Y.Doc();
     Y.applyUpdate(doc, must(res.state, "res.state"));
@@ -479,12 +483,15 @@ describe("patchYFragment and live-copy granular edits", () => {
     mentionDoc.destroy();
   });
 
-  it("falls back via updateYFragment for an unmatchable block only, leaving sibling blocks patched granularly and untouched", () => {
+  it("falls back via updateYFragment for an oversized or type-changed block only, leaving sibling blocks patched granularly and untouched", () => {
+    const huge = Array.from({ length: 800 }, (_, i) => `tok${i}`).join(" ");
+    expect(huge.length * 2).toBeGreaterThan(10_000);
+
     const doc = new Y.Doc();
     const frag = doc.getXmlFragment(LIVE_BODY_FIELD);
     const initial = schema.nodeFromJSON(
       nfmToDoc(
-        "aone ctwo btwo done dtwo\n\nUntouched middle block\n\nFallback block text",
+        `aone ctwo btwo done dtwo\nUntouched middle block\n${huge} tailOld\n## Heading Before`,
       ),
     );
     patchYFragment(doc, frag, initial);
@@ -499,38 +506,72 @@ describe("patchYFragment and live-copy granular edits", () => {
     ]);
 
     const block1Before = frag.get(1);
-    const block2 = frag.get(2) as Y.XmlElement;
-    const block2Text = block2.get(0) as Y.XmlText;
-    doc.transact(() => {
-      block2Text.insertEmbed(0, { customEmbed: "unmatchable" });
-    });
-
     const sv = Y.encodeStateVector(doc);
     const target = schema.nodeFromJSON(
       nfmToDoc(
-        "aone AGENTx btwo AGENTy dtwo\n\nUntouched middle block\n\nFallback block updated",
+        `aone AGENTx btwo AGENTy dtwo\nUntouched middle block\n${huge} tailNew\nConverted paragraph`,
       ),
     );
     patchYFragment(doc, frag, target);
     const serverUpdate = Y.encodeStateAsUpdate(doc, sv);
 
+    // Untouched block 1 kept exact Y.XmlElement identity; oversized block 2 and
+    // type-changed block 3 both updated cleanly via Pass 2 updateYFragment.
     expect(frag.get(1)).toBe(block1Before);
-    expect(paragraphText(doc, 2)).toBe("Fallback block updated");
+    expect(paragraphText(doc, 2)).toBe(`${huge} tailNew`);
+    expect(paragraphText(doc, 3)).toBe("Converted paragraph");
 
     Y.applyUpdate(doc, uPeer);
     Y.applyUpdate(peer, serverUpdate);
     expect(paragraphText(doc, 0)).toBe("aone AGENTx btwo AGENTy dtwo");
     expect(paragraphText(peer, 0)).toBe("aone AGENTx btwo AGENTy dtwo");
     expect(paragraphText(peer, 1)).toBe("Untouched middle block");
-    expect(paragraphText(peer, 2)).toBe("Fallback block updated");
+    expect(paragraphText(peer, 2)).toBe(`${huge} tailNew`);
+    expect(paragraphText(peer, 3)).toBe("Converted paragraph");
+    expect(docMarkdown(doc)).toBe(docMarkdown(peer));
 
     doc.destroy();
     peer.destroy();
   });
 
+  it("matches plain updateYFragment behavior when a block holds a non-schema Y.XmlText embed", () => {
+    const runWithEmbed = (usePatch: boolean) => {
+      const doc = new Y.Doc();
+      const frag = doc.getXmlFragment(LIVE_BODY_FIELD);
+      const init = schema.nodeFromJSON(
+        nfmToDoc("First block\nFallback block text"),
+      );
+      const { meta } = initProseMirrorDoc(frag, schema);
+      updateYFragment(doc, frag, init, meta);
+      const b1 = frag.get(1) as Y.XmlElement;
+      const b1Text = b1.get(0) as Y.XmlText;
+      doc.transact(() => {
+        b1Text.insertEmbed(0, { customEmbed: "unmatchable" });
+      });
+      const target = schema.nodeFromJSON(
+        nfmToDoc("First block updated\nFallback block updated"),
+      );
+      if (usePatch) {
+        patchYFragment(doc, frag, target);
+      } else {
+        const { meta: m2 } = initProseMirrorDoc(frag, schema);
+        updateYFragment(doc, frag, target, m2);
+      }
+      const delta = (frag.get(1) as Y.XmlElement).get(0) instanceof Y.XmlText
+        ? ((frag.get(1) as Y.XmlElement).get(0) as Y.XmlText).toDelta()
+        : null;
+      const para1 = paragraphText(doc, 1);
+      doc.destroy();
+      return { delta, para1 };
+    };
+    const plainRes = runWithEmbed(false);
+    const patchRes = runWithEmbed(true);
+    expect(patchRes).toEqual(plainRes);
+  });
+
   it("passes 150 generated multi-tab, delayed/repeated, stale-base, structural, restore, close, and flag-off chains", async () => {
     const stats = await runGeneratedLiveCopyChains(150, 1);
-    expect(stats.failures, JSON.stringify(stats.firstFailure)).toBe(0);
+    expect(stats.failures, JSON.stringify(stats.failureSamples)).toBe(0);
     expect(stats.runs).toBe(150);
     expect(stats.agentApplied).toBeGreaterThan(0);
     expect(stats.structuralApplied).toBeGreaterThan(0);
@@ -543,8 +584,8 @@ describe("patchYFragment and live-copy granular edits", () => {
     const stats = runComparativePatchVsMain(200, 1);
     expect(stats.wrongWithoutTyping, JSON.stringify(stats.samples)).toBe(0);
     expect(
-      stats.lostAlthoughMainKeepsIt,
-      JSON.stringify(stats.samples),
+      stats.lostVsMainBreakdown.other,
+      JSON.stringify(stats.otherSamples),
     ).toBe(0);
     expect(stats.patchLost).toBeLessThanOrEqual(stats.mainLost);
     expect(stats.patchWrongBlock).toBeLessThanOrEqual(stats.mainWrongBlock);

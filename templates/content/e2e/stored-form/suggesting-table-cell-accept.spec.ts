@@ -7,7 +7,7 @@ import {
   expectEditorReady,
   getDocument,
 } from "../helpers";
-import { enterGateArm, knownLossOnArm } from "../live-body-gate";
+import { enterGateArm } from "../live-body-gate";
 
 test.describe.configure({ retries: 0, timeout: 120_000 });
 
@@ -130,13 +130,6 @@ const statusOf = (page: Page, name: string) =>
 
 test(
   "accepts a suggestion typed into an empty cell of a resized table",
-  knownLossOnArm({
-    on: {
-      lane: "L7",
-      reason:
-        "On a switched page the live-copy writer refuses the accept as suggestion_unmappable (block layout), because the editor's empty line after a table that ends the page has no span in the stored Markdown; without that line it accepts, but rebuilds the table from Markdown and drops its column widths.",
-    },
-  }),
   async ({ page }) => {
     const id = await createPage(
       page,

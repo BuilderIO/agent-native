@@ -10,6 +10,7 @@ import {
 import {
   canonicalizeNfm,
   docToNfm,
+  isEditorTerminalFiller,
   nfmToDoc,
   type PMNode,
 } from "../../shared/nfm.js";
@@ -161,7 +162,25 @@ function changedRange(
   return { from: prefix, to: current.length - suffix };
 }
 
-const nodeKey = (node: ProseMirrorNode) => JSON.stringify(node.toJSON());
+function stripMarkdownDroppedAttrs(node: PMNode): PMNode {
+  const nextAttrs =
+    (node.type === "tableCell" || node.type === "tableHeader") &&
+    node.attrs &&
+    "colwidth" in node.attrs
+      ? Object.fromEntries(
+          Object.entries(node.attrs).filter(([key]) => key !== "colwidth"),
+        )
+      : node.attrs;
+  const nextContent = node.content?.map(stripMarkdownDroppedAttrs);
+  return {
+    ...node,
+    ...(nextAttrs !== undefined ? { attrs: nextAttrs } : {}),
+    ...(nextContent !== undefined ? { content: nextContent } : {}),
+  };
+}
+
+const nodeKey = (node: ProseMirrorNode) =>
+  JSON.stringify(stripMarkdownDroppedAttrs(node.toJSON() as PMNode));
 
 type UpdateMeta = Parameters<typeof updateYFragment>[3];
 
@@ -216,13 +235,22 @@ function locateChildren(
 /** Gives `element` the attributes of `node`, as updateYFragment does. */
 function updateAttributes(element: Y.XmlElement, node: ProseMirrorNode) {
   const attributes = element.getAttributes();
+  const isTableCell =
+    node.type.name === "tableCell" || node.type.name === "tableHeader";
   for (const [key, value] of Object.entries(node.attrs)) {
-    if (value === null) element.removeAttribute(key);
-    else if (key !== "ychange" && attributes[key] !== value)
+    if (value === null) {
+      if (isTableCell && key === "colwidth" && attributes[key] != null) {
+        continue;
+      }
+      element.removeAttribute(key);
+    } else if (key !== "ychange" && attributes[key] !== value) {
       element.setAttribute(key, value as string);
+    }
   }
-  for (const key of Object.keys(attributes))
+  for (const key of Object.keys(attributes)) {
+    if (isTableCell && key === "colwidth") continue;
     if (node.attrs[key] === undefined) element.removeAttribute(key);
+  }
 }
 
 /**
@@ -329,7 +357,14 @@ function rewriteChildren(
       children.length !== old.childCount ||
       children.some((child) => !(child instanceof Y.XmlElement))
     ) {
+      const savedColwidth =
+        element.nodeName === "tableCell" || element.nodeName === "tableHeader"
+          ? element.getAttribute("colwidth")
+          : undefined;
       patchYFragment(scratch, element, node);
+      if (savedColwidth != null && element.getAttribute("colwidth") == null) {
+        element.setAttribute("colwidth", savedColwidth);
+      }
       continue;
     }
     updateAttributes(element, node);
@@ -370,10 +405,18 @@ function rewriteBlocks(
 ): string | ApplySuggestionRefusal {
   const current = live.markdown;
   const liveJson = live.root.toJSON() as PMNode;
-  const blocks = liveJson.content ?? [];
+  const rawBlocks = liveJson.content ?? [];
+  const hasTerminalFiller =
+    rawBlocks.length >= 2 &&
+    isEditorTerminalFiller(
+      rawBlocks[rawBlocks.length - 1],
+      rawBlocks[rawBlocks.length - 2],
+    );
+  const blocks = hasTerminalFiller ? rawBlocks.slice(0, -1) : rawBlocks;
   const spans = locateBlocks(blocks, current);
   const elements = fragment.toArray();
-  if (!spans?.length || elements.length !== spans.length)
+  const mappedElements = hasTerminalFiller ? elements.slice(0, -1) : elements;
+  if (!spans?.length || mappedElements.length !== spans.length)
     return refused("suggestion_unmappable", "block layout");
 
   // The blocks whose span meets the change, ends included, plus one neighbor

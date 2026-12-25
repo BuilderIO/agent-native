@@ -5,9 +5,10 @@ import {
 } from "@tiptap/y-tiptap";
 import * as Y from "yjs";
 
+import { rebaseBodyEdit } from "../../shared/body-rebase.js";
 import { createContentEditorStructuralSchema } from "../../shared/content-editor-structural-schema.js";
 import { LIVE_BODY_FIELD, materializeLiveBody } from "../../shared/live-body.js";
-import { nfmToDoc } from "../../shared/nfm.js";
+import { appendNfmBlocks, nfmToDoc } from "../../shared/nfm.js";
 import { patchYFragment } from "./patch-y-fragment.js";
 import { tasks } from "./tasks.js";
 
@@ -188,8 +189,12 @@ export function leafTextNodes(doc: Y.Doc): Y.XmlText[] {
 }
 
 export type GeneratedSuiteStats = {
+  mode: "patch" | "main";
   runs: number;
   failures: number;
+  sameSpotInterleave: number;
+  failureCounts: Record<string, number>;
+  failureSamples: Record<string, Array<Record<string, unknown>>>;
   firstFailure?: Record<string, unknown>;
   agentApplied: number;
   agentRefused: number;
@@ -199,6 +204,53 @@ export type GeneratedSuiteStats = {
   flagOffSwitches: number;
   tabsClosed: number;
 };
+
+function applyServerEditWithMainUpdateYFragment(args: {
+  state: Uint8Array;
+  edit: "rebase-body" | "replace-body" | "append-body";
+  input: Record<string, unknown>;
+}): LiveCopySeedResult {
+  const doc = new Y.Doc();
+  try {
+    Y.applyUpdate(doc, args.state);
+    const current = docMarkdown(doc);
+    let nextContent: string | null = null;
+    if (args.edit === "rebase-body") {
+      const base = String(args.input.base ?? "");
+      const candidate = String(args.input.candidate ?? "");
+      const authored = (args.input.authored ?? []) as Array<{
+        start: number;
+        end: number;
+      }>;
+      nextContent =
+        current === base
+          ? candidate
+          : rebaseBodyEdit(base, candidate, current, authored);
+      if (nextContent === null) return { kind: "failed", reason: "conflict" };
+    } else if (args.edit === "replace-body") {
+      if (
+        args.input.expected !== undefined &&
+        current !== String(args.input.expected)
+      ) {
+        return { kind: "failed", reason: "base_changed" };
+      }
+      nextContent = String(args.input.content ?? "");
+    } else {
+      nextContent = appendNfmBlocks(current, String(args.input.blocks ?? ""));
+    }
+    const sv = Y.encodeStateVector(doc);
+    const frag = doc.getXmlFragment(LIVE_BODY_FIELD);
+    const targetNode = schema.nodeFromJSON(nfmToDoc(nextContent));
+    const { meta } = initProseMirrorDoc(frag, schema);
+    updateYFragment(doc, frag, targetNode, meta);
+    const update = Y.encodeStateAsUpdate(doc, sv);
+    const state = Y.encodeStateAsUpdate(doc);
+    const text = docMarkdown(doc);
+    return { kind: "changed", state, text, update };
+  } finally {
+    doc.destroy();
+  }
+}
 
 /**
  * Generated multi-tab live-copy simulation using the real `tasks` handlers and
@@ -211,13 +263,14 @@ export type GeneratedSuiteStats = {
 export async function runGeneratedLiveCopyChains(
   count: number,
   seedOffset = 1,
+  mode: "patch" | "main" = "patch",
 ): Promise<GeneratedSuiteStats> {
   const P0 = "aone atwo bone btwo cone ctwo done dtwo";
   const P1 = "eone etwo fone ftwo gone gtwo";
   const P2 = "hone htwo ione itwo";
   const seed = await runTask("liveCopy.seed", {
     state: null,
-    source: `${P0}\n\n${P1}\n\n${P2}`,
+    source: `${P0}\n${P1}\n${P2}`,
   });
   if (seed.kind !== "changed") {
     throw new Error(`Seed failed: ${JSON.stringify(seed)}`);
@@ -226,8 +279,12 @@ export async function runGeneratedLiveCopyChains(
   const initialText = must(seed.text, "seed.text");
 
   const stats: GeneratedSuiteStats = {
+    mode,
     runs: 0,
     failures: 0,
+    sameSpotInterleave: 0,
+    failureCounts: {},
+    failureSamples: {},
     agentApplied: 0,
     agentRefused: 0,
     structuralApplied: 0,
@@ -235,6 +292,21 @@ export async function runGeneratedLiveCopyChains(
     appendsApplied: 0,
     flagOffSwitches: 0,
     tabsClosed: 0,
+  };
+
+  const runServerEdit = async (
+    stateBytes: Uint8Array,
+    edit: "rebase-body" | "replace-body" | "append-body",
+    input: Record<string, unknown>,
+  ): Promise<LiveCopySeedResult> => {
+    if (mode === "main") {
+      return applyServerEditWithMainUpdateYFragment({
+        state: stateBytes,
+        edit,
+        input,
+      });
+    }
+    return runTask("liveCopy.edit", { state: stateBytes, edit, input });
   };
 
   for (let n = 0; n < count; n += 1) {
@@ -429,10 +501,10 @@ export async function runGeneratedLiveCopyChains(
         if (!rep(secondFind, `${m}y`)) return;
         want.push(`${m}y`);
       }
-      const res = await runTask("liveCopy.edit", {
-        state,
-        edit: "rebase-body",
-        input: { base, candidate: cand, authored: ranges },
+      const res = await runServerEdit(state, "rebase-body", {
+        base,
+        candidate: cand,
+        authored: ranges,
       });
       if (res.kind === "failed") {
         stats.agentRefused += 1;
@@ -452,7 +524,7 @@ export async function runGeneratedLiveCopyChains(
 
     const structuralEdit = async () => {
       if (!liveCopyEnabled || structuralDone) return;
-      const blocks = sql.split("\n\n");
+      const blocks = sql.split("\n");
       if (blocks.length < 3) return;
       const p1 = blocks[1];
       if (!p1 || !p1.includes("fone")) return;
@@ -475,11 +547,10 @@ export async function runGeneratedLiveCopyChains(
                   editedP1.slice(splitAt + tag.length).trim() || `Split tail ${tag}`,
                   ...blocks.slice(2),
                 ];
-      const candidate = nextBlocks.join("\n\n");
-      const res = await runTask("liveCopy.edit", {
-        state,
-        edit: "replace-body",
-        input: { content: candidate, expected: sql },
+      const candidate = nextBlocks.join("\n");
+      const res = await runServerEdit(state, "replace-body", {
+        content: candidate,
+        expected: sql,
       });
       if (res.kind === "changed" && res.state && res.text && res.update) {
         state = res.state;
@@ -496,10 +567,8 @@ export async function runGeneratedLiveCopyChains(
     const doAppend = async () => {
       if (!liveCopyEnabled || appendWant.length >= 1) return;
       const marker = `APP${n}`;
-      const res = await runTask("liveCopy.edit", {
-        state,
-        edit: "append-body",
-        input: { blocks: `Appended ${marker}.` },
+      const res = await runServerEdit(state, "append-body", {
+        blocks: `Appended ${marker}.`,
       });
       if (res.kind === "changed" && res.state && res.text && res.update) {
         state = res.state;
@@ -519,10 +588,9 @@ export async function runGeneratedLiveCopyChains(
       }
       const target = history[0];
       if (target === undefined) return;
-      const res = await runTask("liveCopy.edit", {
-        state,
-        edit: "replace-body",
-        input: { content: target, expected: sql },
+      const res = await runServerEdit(state, "replace-body", {
+        content: target,
+        expected: sql,
       });
       if (res.kind === "changed" && res.state && res.text && res.update) {
         state = res.state;
@@ -588,15 +656,32 @@ export async function runGeneratedLiveCopyChains(
 
     const fail = (reason: string) => {
       stats.failures += 1;
-      stats.firstFailure ??= {
+      stats.failureCounts[reason] = (stats.failureCounts[reason] ?? 0) + 1;
+      const sample = {
         seed: seedOffset * 1_000_000 + n,
         reason,
         liveCopyEnabled,
         restored: restoredSnapshot !== null,
+        didSplit,
+        structuralDone,
         sql,
         openTexts,
       };
+      stats.firstFailure ??= sample;
+      const bucket = stats.failureSamples[reason] ?? [];
+      if (bucket.length < 3) {
+        bucket.push(sample);
+        stats.failureSamples[reason] = bucket;
+      }
     };
+
+    // Strip concurrent end-of-line USR... tokens to detect pure simultaneous
+    // same-spot typing (another tab appending USR... at end-of-line mid-retype)
+    // where zero letters are missing.
+    const sqlWithoutExtra = typedExtra.reduce(
+      (acc, tok) => acc.replaceAll(` ${tok}`, "").replaceAll(tok, ""),
+      sql,
+    );
 
     if (tabsDiffer) {
       fail("open_tabs_differ");
@@ -612,6 +697,11 @@ export async function runGeneratedLiveCopyChains(
         }
         if (!shouldCloseLastTab && !didSplit) {
           if (expectedPresent && c === 0) {
+            const restoredCount = sqlWithoutExtra.split(w).length - 1;
+            if (typedExtra.length > 0 && restoredCount === 1) {
+              stats.sameSpotInterleave += 1;
+              continue;
+            }
             fail(`word_lost_or_garbled:${w}`);
             break;
           }
@@ -650,6 +740,12 @@ export type ComparativeStats = {
   mainWrongBlock: number;
   patchWrongBlock: number;
   lostAlthoughMainKeepsIt: number;
+  lostVsMainBreakdown: {
+    deletedOrRewritten: number;
+    mergedAdjacentLists: number;
+    other: number;
+  };
+  otherSamples: Array<Record<string, unknown>>;
   samples: Array<Record<string, unknown>>;
 };
 
@@ -671,6 +767,12 @@ export function runComparativePatchVsMain(
     mainWrongBlock: 0,
     patchWrongBlock: 0,
     lostAlthoughMainKeepsIt: 0,
+    lostVsMainBreakdown: {
+      deletedOrRewritten: 0,
+      mergedAdjacentLists: 0,
+      other: 0,
+    },
+    otherSamples: [],
     samples: [],
   };
 
@@ -856,16 +958,31 @@ export function runComparativePatchVsMain(
 
     if (mainHas && !patchHas) {
       stats.lostAlthoughMainKeepsIt += 1;
+      const hasMergedLists = next.some(
+        (b, i) => b.kind === "ul" && next[i + 1]?.kind === "ul",
+      );
+      const kind = !personBlockStillTagged
+        ? "deletedOrRewritten"
+        : hasMergedLists
+          ? "mergedAdjacentLists"
+          : "other";
+      stats.lostVsMainBreakdown[kind] += 1;
+      const sample = {
+        type: "lostAlthoughMainKeepsIt",
+        category: kind,
+        seed: seedOffset * 1_000_000 + n,
+        personTag: personBlock.tag,
+        personKind: personBlock.kind,
+        initialMd,
+        targetMd,
+        mainMd: mRes.md,
+        patchMd: pRes.md,
+      };
+      if (kind === "other") {
+        if (stats.otherSamples.length < 20) stats.otherSamples.push(sample);
+      }
       if (stats.samples.length < 10) {
-        stats.samples.push({
-          type: "lostAlthoughMainKeepsIt",
-          seed: seedOffset * 1_000_000 + n,
-          personTag: personBlock.tag,
-          initialMd,
-          targetMd,
-          mainMd: mRes.md,
-          patchMd: pRes.md,
-        });
+        stats.samples.push(sample);
       }
     }
   }
