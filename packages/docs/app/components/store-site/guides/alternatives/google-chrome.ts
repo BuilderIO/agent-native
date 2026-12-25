@@ -114,6 +114,17 @@ export const googleChromeAlternatives: AlternativesGuide = {
             ],
           ],
         },
+        {
+          q: "Should you look at Firefox too?",
+          a: "We haven’t tested it for this guide. Firefox is free. Mozilla says it blocks known trackers automatically. To sync across devices, you’ll need a Mozilla account.",
+          sources: [
+            ["Mozilla on tracker blocking", "https://www.firefox.com/en-US/"],
+            [
+              "Mozilla’s terms for Firefox",
+              "https://www.mozilla.org/en-US/about/legal/terms/firefox/",
+            ],
+          ],
+        },
       ],
     },
   },
