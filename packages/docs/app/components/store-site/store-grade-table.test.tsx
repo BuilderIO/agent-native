@@ -813,14 +813,20 @@ it("gives the reference’s 100 only to paid originals that define their format"
     .filter(([slug, files]) => files?.own && slug !== "tldraw")
     .map(([slug]) => slug);
   expect(new Set(credited)).toEqual(new Set(defined));
-  expect(referenceStandard("photoshop", "Adobe Photoshop")).toBeDefined();
-  // A ranked app is graded on its results, also as a guide’s original.
+  // It takes a paid plan in our prices. An app without a price there gets nothing.
+  const own = (name: string, price?: string) =>
+    Boolean(referenceStandard("photoshop", name, price));
+  expect(own("Adobe Photoshop")).toBe(true);
+  expect(own("Unlisted Editor")).toBe(false);
+  expect(own("Unlisted Editor", "$20/mo")).toBe(true);
+  expect(own("Unlisted Editor", "Free tier")).toBe(true);
+  for (const price of ["Free", "Unavailable", "Included with Mac"])
+    expect([price, own("Unlisted Editor", price)]).toEqual([price, false]);
+  // A ranked app is graded on its results, even if it had a paid plan.
   for (const { app } of benchmarkRows())
-    expect([app, referenceStandard("photoshop", app)]).toEqual([
-      app,
-      undefined,
-    ]);
-  expect(referenceStandard("photoshop", "libreoffice-writer")).toBeUndefined();
+    expect([app, own(app, "$20/mo")]).toEqual([app, false]);
+  for (const alias of ["libreoffice-writer", "Visual Studio Code"])
+    expect([alias, own(alias, "$20/mo")]).toEqual([alias, false]);
 });
 
 it("records which files every guide compares", () => {

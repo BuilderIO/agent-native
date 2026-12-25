@@ -314,18 +314,24 @@ const comparedApps = new Set(
     ...reviews.flatMap(({ id, name }) => [id, name]),
   ].map(identity),
 );
+const priceOf = (name: string) =>
+  (prices[name] ?? prices[name.replace(/^Adobe /, "")])?.label;
 /**
- * Why an original counts as 100 on files we haven’t measured. Only a paid app
- * that defines its own format does. A free one, or one that we rank, is graded
- * on its results alone.
+ * Why an original counts as 100 on files we haven’t measured. Only an app with
+ * a paid plan that defines its own format does, and the plan has to be in our
+ * prices. “Free tier” is one with paid plans beside it. An app we compare is
+ * graded on its results alone.
  */
-export function referenceStandard(slug: string, name: string) {
+export function referenceStandard(
+  slug: string,
+  name: string,
+  price = priceOf(name),
+) {
   const compared = [slug, name].some((label) =>
     comparedApps.has(identity(label)),
   );
-  return compared || prices[name]?.label === "Free"
-    ? undefined
-    : standardFor(slug, name);
+  const paid = price?.startsWith("$") || price === "Free tier";
+  return paid && !compared ? standardFor(slug, name) : undefined;
 }
 
 // Both editions use the same fieldwork snapshot for scores and observations.
