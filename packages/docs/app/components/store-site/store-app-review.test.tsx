@@ -272,3 +272,49 @@ it.each([
   expect([...stacks].map((stack) => stack?.children.length)).toEqual(columns);
   expect(container.textContent).toBe("0123".slice(0, count));
 });
+
+// oracle-change: With no picture the section keeps the old two-column layout;
+// only sections with a gallery move grades and quote beside the words.
+it("keeps grades and quote on the left when there is no picture", () => {
+  const view = render(
+    <AppReview
+      text={text([quote("good", "Nice work.")])}
+      slides={[]}
+      feedbackId="reports-app"
+      grades={<div>Grades here</div>}
+      actions={null}
+    />,
+  );
+  expect(view.container.querySelector("figure")).toBeNull();
+  expect(screen.getByText("Grades here").parentElement?.className).toContain(
+    "lg:col-start-1",
+  );
+  expect(view.container.querySelector("#reports-app")?.className).toContain(
+    "lg:col-start-1",
+  );
+});
+
+// oracle-change: The measured-fit ref is a callback ref, so a gallery that
+// mounts after the first render is still observed and can stick.
+it("sticks a gallery that mounts late", () => {
+  const view = render(
+    <AppReview
+      text={text([])}
+      slides={[]}
+      feedbackId="reports-app"
+      actions={null}
+    />,
+  );
+  view.rerender(
+    <AppReview
+      text={text([])}
+      slides={[{ src: "/late.webp", alt: "Late picture" }]}
+      feedbackId="reports-app"
+      actions={null}
+    />,
+  );
+  const figure = view.container.querySelector("figure");
+  expect(figure?.querySelector("img")?.getAttribute("src")).toBe("/late.webp");
+  const sticky = figure?.parentElement;
+  expect(sticky?.className).toContain("lg:sticky");
+});
