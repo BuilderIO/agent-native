@@ -191,11 +191,9 @@ describe("patchYFragment and live-copy granular edits", () => {
         target: c.target,
         peerEdit: deleteKeepWord,
       });
-      expect(res.patchMd, `${c.name}: deleted word returned`).not.toContain(
-        "removeMe",
-      );
-      expect(res.patchMd, `${c.name}: newA missing`).toContain("newA");
-      expect(res.patchMd, `${c.name}: newB missing`).toContain("newB");
+      expect(res.patchMd).not.toContain("removeMe");
+      expect(res.patchMd).toContain("newA");
+      expect(res.patchMd).toContain("newB");
     }
   });
 
@@ -587,7 +585,10 @@ describe("patchYFragment and live-copy granular edits", () => {
 
   it("passes 150 generated multi-tab, delayed/repeated, stale-base, structural, restore, close, and flag-off chains", async () => {
     const stats = await runGeneratedLiveCopyChains(150, 1);
-    expect(stats.failures, JSON.stringify(stats.failureSamples)).toBe(0);
+    expect({
+      failures: stats.failures,
+      samples: stats.failureSamples,
+    }).toEqual({ failures: 0, samples: {} });
     expect(stats.runs).toBe(150);
     expect(stats.agentApplied).toBeGreaterThan(0);
     expect(stats.structuralApplied).toBeGreaterThan(0);
@@ -598,11 +599,11 @@ describe("patchYFragment and live-copy granular edits", () => {
 
   it("beats main on 200 comparative structural chains across paragraphs, headings, lists, and tables", () => {
     const stats = runComparativePatchVsMain(200, 1);
-    expect(stats.wrongWithoutTyping, JSON.stringify(stats.samples)).toBe(0);
-    expect(
-      stats.lostVsMainBreakdown.other,
-      JSON.stringify(stats.otherSamples),
-    ).toBe(0);
+    expect({
+      wrongWithoutTyping: stats.wrongWithoutTyping,
+      other: stats.lostVsMainBreakdown.other,
+      otherSamples: stats.otherSamples,
+    }).toEqual({ wrongWithoutTyping: 0, other: 0, otherSamples: [] });
     expect(stats.patchLost).toBeLessThanOrEqual(stats.mainLost);
     expect(stats.patchWrongBlock).toBeLessThanOrEqual(stats.mainWrongBlock);
   });

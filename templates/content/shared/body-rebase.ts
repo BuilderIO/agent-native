@@ -366,19 +366,14 @@ function rebaseContainerChildren(
   for (let index = 0; index < edit.length; index += 1) {
     const eHunk = edit[index];
     const eRange = editRanges[index];
-    if (!eHunk || !eRange || shared.has(eHunk)) continue;
-    const overlappingOthers = others.filter((oHunk, oIdx) => {
-      const oRange = otherRanges[oIdx];
-      return (
-        oRange !== undefined &&
-        !shared.has(oHunk) &&
-        rangesOverlap(eRange, oRange)
-      );
-    });
+    if (shared.has(eHunk)) continue;
+    const overlappingOthers = others.filter(
+      (oHunk, oIdx) =>
+        !shared.has(oHunk) && rangesOverlap(eRange, otherRanges[oIdx]),
+    );
     if (overlappingOthers.length !== 1) continue;
     const oHunk = overlappingOthers[0];
     if (
-      !oHunk ||
       eHunk.to - eHunk.from !== 1 ||
       eHunk.insert.length !== 1 ||
       oHunk.from !== eHunk.from ||
@@ -401,12 +396,9 @@ function rebaseContainerChildren(
     }
     let probeBlock: PMNode[] | undefined;
     if (probeBlocks) {
-      const probeNode =
-        probeBlocks.length === baseBlocks.length
-          ? probeBlocks[eHunk.from]
-          : undefined;
+      if (probeBlocks.length !== baseBlocks.length) return null;
+      const probeNode = probeBlocks[eHunk.from];
       if (
-        !probeNode ||
         !sameContainerShell(baseBlock, probeNode) ||
         !Array.isArray(probeNode.content)
       ) {
@@ -441,11 +433,11 @@ function rebaseContainerChildren(
   for (let index = 0; index < edit.length; index += 1) {
     const eHunk = edit[index];
     const eRange = editRanges[index];
-    if (!eHunk || !eRange || resolvedEdit.has(eHunk)) continue;
+    if (resolvedEdit.has(eHunk)) continue;
     for (let other = 0; other < others.length; other += 1) {
       const oHunk = others[other];
       const oRange = otherRanges[other];
-      if (!oHunk || !oRange || resolvedOther.has(oHunk)) continue;
+      if (resolvedOther.has(oHunk)) continue;
       if (shared.has(eHunk) && sameHunk(eHunk, oHunk)) continue;
       if (rangesOverlap(eRange, oRange)) return null;
     }
@@ -464,11 +456,12 @@ function rebaseContainerChildren(
       insertion: hunk.from === hunk.to,
     }));
     const othersTouch = others.some((other, index) => {
-      const oRange = otherRanges[index];
-      if (!oRange || shared.has(other) || resolvedOther.has(other)) {
+      if (shared.has(other) || resolvedOther.has(other)) {
         return false;
       }
-      return touchedRanges.some((range) => rangesOverlap(range, oRange));
+      return touchedRanges.some((range) =>
+        rangesOverlap(range, otherRanges[index]),
+      );
     });
     if (othersTouch) return null;
   }
@@ -536,10 +529,10 @@ export function rebaseBodyEdit(
   // delegate to recursive container rebase (checking authored child ranges too).
   const hasContainerOverlap = edit.some((eHunk, index) => {
     const eRange = editRanges[index];
-    if (!eRange || shared.has(eHunk)) return false;
+    if (shared.has(eHunk)) return false;
     return others.some((oHunk, oIdx) => {
       const oRange = otherRanges[oIdx];
-      if (!oRange || shared.has(oHunk)) return false;
+      if (shared.has(oHunk)) return false;
       if (!rangesOverlap(eRange, oRange)) return false;
       if (
         eHunk.to - eHunk.from !== 1 ||

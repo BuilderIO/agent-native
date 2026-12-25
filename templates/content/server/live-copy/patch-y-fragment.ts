@@ -116,7 +116,7 @@ function keepSurrogatePairsWhole(raw: readonly Diff[]): Diff[] {
   const diffs: Diff[] = raw.map(([op, text]) => [op, text]);
   for (let i = 0; i < diffs.length; i += 1) {
     const cur = diffs[i];
-    if (!cur || cur[0] !== DIFF_EQUAL || cur[1].length === 0) continue;
+    if (cur[0] !== DIFF_EQUAL || cur[1].length === 0) continue;
     if (isHighSurrogate(cur[1].charCodeAt(cur[1].length - 1))) {
       const ch = cur[1].slice(-1);
       cur[1] = cur[1].slice(0, -1);
@@ -190,13 +190,12 @@ function patchYText(
     const newSlices = sliceOps(newOps, newOff, newOff + text.length);
     let oi = 0;
     let ni = 0;
-    let oRem = oldSlices[0]?.text.length ?? 0;
-    let nRem = newSlices[0]?.text.length ?? 0;
+    let oRem = oldSlices.length > 0 ? oldSlices[0].text.length : 0;
+    let nRem = newSlices.length > 0 ? newSlices[0].text.length : 0;
     let subOff = 0;
     while (oi < oldSlices.length && ni < newSlices.length) {
       const oSlice = oldSlices[oi];
       const nSlice = newSlices[ni];
-      if (!oSlice || !nSlice) break;
       const step = Math.min(oRem, nRem);
       const delta = attrDiff(oSlice.attrs, nSlice.attrs);
       if (delta) liveText.format(pos + subOff, step, delta);
@@ -204,8 +203,14 @@ function patchYText(
       subOff += step;
       oRem -= step;
       nRem -= step;
-      if (oRem === 0) oRem = oldSlices[++oi]?.text.length ?? 0;
-      if (nRem === 0) nRem = newSlices[++ni]?.text.length ?? 0;
+      if (oRem === 0) {
+        oi += 1;
+        oRem = oi < oldSlices.length ? oldSlices[oi].text.length : 0;
+      }
+      if (nRem === 0) {
+        ni += 1;
+        nRem = ni < newSlices.length ? newSlices[ni].text.length : 0;
+      }
     }
     pos += text.length;
     oldOff += text.length;
@@ -296,17 +301,17 @@ function alignGapIndices(
   for (let i = m - 1; i >= 0; i -= 1) {
     for (let j = n - 1; j >= 0; j -= 1) {
       const idx = i * cols + j;
-      let best = dp[(i + 1) * cols + j] ?? 0;
+      let best = dp[(i + 1) * cols + j];
       let pick = 1; // skip live[i]
-      const skipTarget = dp[i * cols + (j + 1)] ?? 0;
+      const skipTarget = dp[i * cols + (j + 1)];
       if (skipTarget > best) {
         best = skipTarget;
         pick = 2; // skip target[j]
       }
       if (sameKind(liveKids[lStart + i], targetKids[tStart + j])) {
-        const sim = textSimilarity(liveTexts[i] ?? "", targetTexts[j] ?? "");
+        const sim = textSimilarity(liveTexts[i], targetTexts[j]);
         if (sim > 0) {
-          const take = sim + (dp[(i + 1) * cols + (j + 1)] ?? 0);
+          const take = sim + dp[(i + 1) * cols + (j + 1)];
           if (take >= best) {
             best = take;
             pick = 3; // pair (i, j)
@@ -322,7 +327,7 @@ function alignGapIndices(
   let i = 0;
   let j = 0;
   while (i < m && j < n) {
-    const pick = choice[i * cols + j] ?? 1;
+    const pick = choice[i * cols + j];
     if (pick === 3) {
       anchors.push([lStart + i, tStart + j]);
       i += 1;

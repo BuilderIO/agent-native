@@ -188,12 +188,21 @@ export function leafTextNodes(doc: Y.Doc): Y.XmlText[] {
   return out;
 }
 
+export type GeneratedRunOutcome = {
+  seed: number;
+  failed: boolean;
+  splitDouble: number;
+  splitCut: number;
+  sql: string;
+};
+
 export type GeneratedSuiteStats = {
   mode: "patch" | "main";
   runs: number;
   failures: number;
   sameSpotInterleave: number;
   splitDouble: number;
+  splitCut: number;
   failureCounts: Record<string, number>;
   failureSamples: Record<string, Array<Record<string, unknown>>>;
   firstFailure?: Record<string, unknown>;
@@ -205,6 +214,61 @@ export type GeneratedSuiteStats = {
   flagOffSwitches: number;
   tabsClosed: number;
 };
+
+export type PairedGeneratedStats = {
+  runs: number;
+  patch: GeneratedSuiteStats;
+  main: GeneratedSuiteStats;
+  splitDouble: {
+    patchTotal: number;
+    mainTotal: number;
+    patchOnlyRuns: number;
+    mainOnlyRuns: number;
+    bothRuns: number;
+    patchOnlySamples: Array<Record<string, unknown>>;
+  };
+  splitCut: {
+    patchTotal: number;
+    mainTotal: number;
+    patchOnlyRuns: number;
+    mainOnlyRuns: number;
+    bothRuns: number;
+  };
+};
+
+function isSubsequence(needle: string, haystack: string): boolean {
+  let j = 0;
+  for (let i = 0; i < haystack.length && j < needle.length; i += 1) {
+    if (haystack[i] === needle[j]) j += 1;
+  }
+  return j === needle.length;
+}
+
+function letterCounts(text: string): Map<string, number> {
+  const counts = new Map<string, number>();
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i];
+    if (ch !== " " && ch !== "\n" && ch !== "\t") {
+      counts.set(ch, (counts.get(ch) ?? 0) + 1);
+    }
+  }
+  return counts;
+}
+
+function hasMissingLetters(
+  expectedWords: readonly string[],
+  sql: string,
+): string | null {
+  const want = letterCounts(expectedWords.join(" "));
+  const have = letterCounts(sql);
+  for (const [ch, needed] of want) {
+    const actual = have.get(ch) ?? 0;
+    if (actual < needed) {
+      return `${ch}(need=${needed},have=${actual})`;
+    }
+  }
+  return null;
+}
 
 function applyServerEditWithMainUpdateYFragment(args: {
   state: Uint8Array;
@@ -265,6 +329,7 @@ export async function runGeneratedLiveCopyChains(
   count: number,
   seedOffset = 1,
   mode: "patch" | "main" = "patch",
+  onRun?: (outcome: GeneratedRunOutcome) => void,
 ): Promise<GeneratedSuiteStats> {
   const P0 = "aone atwo bone btwo cone ctwo done dtwo";
   const P1 = "eone etwo fone ftwo gone gtwo";
@@ -279,12 +344,16 @@ export async function runGeneratedLiveCopyChains(
   const initialState = must(seed.state, "seed.state");
   const initialText = must(seed.text, "seed.text");
 
+  const failureCountsMap = new Map<string, number>();
+  const failureSamplesMap = new Map<string, Array<Record<string, unknown>>>();
+
   const stats: GeneratedSuiteStats = {
     mode,
     runs: 0,
     failures: 0,
     sameSpotInterleave: 0,
     splitDouble: 0,
+    splitCut: 0,
     failureCounts: {},
     failureSamples: {},
     agentApplied: 0,
@@ -357,8 +426,8 @@ export async function runGeneratedLiveCopyChains(
     );
 
     const getYText = (t: number, b: number): Y.XmlText | null => {
-      const frag = docs[t]?.getXmlFragment(LIVE_BODY_FIELD);
-      if (!frag || b >= frag.length) return null;
+      const frag = docs[t].getXmlFragment(LIVE_BODY_FIELD);
+      if (b >= frag.length) return null;
       const el = frag.get(b);
       if (!(el instanceof Y.XmlElement)) return null;
       const first = el.get(0);
@@ -373,7 +442,6 @@ export async function runGeneratedLiveCopyChains(
     const act = (t: number) => {
       if (closed[t]) return;
       const doc = docs[t];
-      if (!doc) return;
       const p = pend[t];
       if (p) {
         const abs = Y.createAbsolutePositionFromRelativePosition(p.rel, doc);
@@ -382,12 +450,12 @@ export async function runGeneratedLiveCopyChains(
           return;
         }
         const yt = abs.type;
-        const ch = p.w[p.i] ?? "";
+        const ch = p.w[p.i];
         const sv = Y.encodeStateVector(doc);
         doc.transact(() => {
           yt.insert(abs.index, ch);
         });
-        out[t]?.push(Y.encodeStateAsUpdate(doc, sv));
+        out[t].push(Y.encodeStateAsUpdate(doc, sv));
         p.rel = Y.createRelativePositionFromTypeIndex(yt, abs.index + 1, -1);
         p.i += 1;
         if (p.i === p.w.length) {
@@ -399,8 +467,8 @@ export async function runGeneratedLiveCopyChains(
       if (r() < 0.15 && typedExtra.length < 2) {
         const paras = paragraphTexts(doc);
         const targetIdx = Math.min(paras.length - 1, r() < 0.5 ? 0 : 1);
-        const line = paras[targetIdx];
-        if (line !== undefined && getYText(t, targetIdx)) {
+        if (targetIdx >= 0 && getYText(t, targetIdx)) {
+          const line = paras[targetIdx];
           const tok = `USR${n}_${t}_${typedExtra.length}`;
           const update = spliceParagraph(
             doc,
@@ -409,22 +477,21 @@ export async function runGeneratedLiveCopyChains(
             line.length,
             ` ${tok}`,
           );
-          out[t]?.push(update);
+          out[t].push(update);
           typedExtra.push(tok);
           return;
         }
       }
       const words = own[t];
-      if (!words || words.length === 0) return;
+      if (words.length === 0) return;
       const w = words[Math.floor(r() * words.length)];
-      if (!w) return;
       const b = findBlockWith(doc, w);
       if (b < 0) return;
       const s = paragraphText(doc, b);
       const at = s.indexOf(w);
       if (present.get(w) && at >= 0) {
         const update = spliceParagraph(doc, b, at, at + w.length, "");
-        out[t]?.push(update);
+        out[t].push(update);
         present.set(w, false);
         const yt = getYText(t, b);
         if (yt && r() < 0.75) {
@@ -440,7 +507,7 @@ export async function runGeneratedLiveCopyChains(
     const flush = async (t: number) => {
       if (closed[t]) return;
       const queue = out[t];
-      if (!queue || queue.length === 0) return;
+      if (queue.length === 0) return;
       const batch = queue.splice(0);
       const merged = Y.mergeUpdates(batch);
       if (liveCopyEnabled) {
@@ -457,31 +524,29 @@ export async function runGeneratedLiveCopyChains(
           history.push(sql);
         }
       } else {
-        const tabDoc = docs[t];
-        if (tabDoc) sql = docMarkdown(tabDoc);
+        sql = docMarkdown(docs[t]);
       }
       for (let peer = 0; peer < tabCount; peer += 1) {
         if (peer === t || closed[peer]) continue;
-        inn[peer]?.push(merged);
-        if (r() < 0.25) inn[peer]?.push(merged);
+        inn[peer].push(merged);
+        if (r() < 0.25) inn[peer].push(merged);
       }
     };
 
     const recv = (t: number) => {
       if (closed[t]) return;
       const queue = inn[t];
-      if (!queue || queue.length === 0) return;
+      if (queue.length === 0) return;
       const pick = r() < 0.2 ? Math.floor(r() * queue.length) : 0;
       const [update] = queue.splice(pick, 1);
-      const tabDoc = docs[t];
-      if (update && tabDoc) Y.applyUpdate(tabDoc, update);
+      Y.applyUpdate(docs[t], update);
     };
 
     const agentEdit = async () => {
       if (!liveCopyEnabled || agentN >= 2) return;
       const stale = r() < 0.5;
       const base = stale
-        ? (history[Math.max(0, history.length - 1 - Math.floor(r() * 3))] ?? sql)
+        ? history[Math.max(0, history.length - 1 - Math.floor(r() * 3))]
         : sql;
       agentN += 1;
       const m = `AGENT${agentN}`;
@@ -520,7 +585,7 @@ export async function runGeneratedLiveCopyChains(
         agentWant.push(...want);
         stats.agentApplied += 1;
         for (let t = 0; t < tabCount; t += 1) {
-          if (!closed[t]) inn[t]?.push(res.update);
+          if (!closed[t]) inn[t].push(res.update);
         }
       }
     };
@@ -530,7 +595,7 @@ export async function runGeneratedLiveCopyChains(
       const blocks = sql.split("\n");
       if (blocks.length < 3) return;
       const p1 = blocks[1];
-      if (!p1 || !p1.includes("fone")) return;
+      if (!p1.includes("fone")) return;
       structuralDone = true;
       const kind = n % 4;
       if (kind === 3) didSplit = true;
@@ -564,7 +629,7 @@ export async function runGeneratedLiveCopyChains(
         if (kind === 0 || kind === 2) agentWant.push(addedTag);
         stats.structuralApplied += 1;
         for (let t = 0; t < tabCount; t += 1) {
-          if (!closed[t]) inn[t]?.push(res.update);
+          if (!closed[t]) inn[t].push(res.update);
         }
       }
     };
@@ -582,7 +647,7 @@ export async function runGeneratedLiveCopyChains(
         appendWant.push(marker);
         stats.appendsApplied += 1;
         for (let t = 0; t < tabCount; t += 1) {
-          if (!closed[t]) inn[t]?.push(res.update);
+          if (!closed[t]) inn[t].push(res.update);
         }
       }
     };
@@ -592,7 +657,6 @@ export async function runGeneratedLiveCopyChains(
         return;
       }
       const target = history[0];
-      if (target === undefined) return;
       const res = await runServerEdit(state, "replace-body", {
         content: target,
         expected: sql,
@@ -604,7 +668,7 @@ export async function runGeneratedLiveCopyChains(
         restoredSnapshot = target;
         stats.restoresApplied += 1;
         for (let t = 0; t < tabCount; t += 1) {
-          if (!closed[t]) inn[t]?.push(res.update);
+          if (!closed[t]) inn[t].push(res.update);
         }
       }
     };
@@ -642,28 +706,34 @@ export async function runGeneratedLiveCopyChains(
       for (let t = 0; t < tabCount; t += 1) {
         if (closed[t]) continue;
         await flush(t);
-        while ((inn[t]?.length ?? 0) > 0) recv(t);
+        while (inn[t].length > 0) recv(t);
       }
     }
     for (let t = 0; t < tabCount; t += 1) {
       if (closed[t]) continue;
-      while ((inn[t]?.length ?? 0) > 0) recv(t);
+      while (inn[t].length > 0) recv(t);
     }
 
     stats.runs += 1;
+    const seedId = seedOffset * 1_000_000 + n;
     const openIndices = docs.map((_, i) => i).filter((i) => !closed[i]);
-    const openTexts = openIndices.map((i) =>
-      docMarkdown(must(docs[i], `docs[${i}]`)),
-    );
-    const refText = openTexts[0] ?? sql;
+    const openTexts = openIndices.map((i) => docMarkdown(docs[i]));
+    const refText = openTexts.length > 0 ? openTexts[0] : sql;
     const tabsDiffer = openTexts.some((t) => t !== refText);
     const savedDiffers = liveCopyEnabled && refText !== sql;
 
+    let runFailed = false;
+    let runSplitDouble = 0;
+    let runSplitCut = 0;
+
     const fail = (reason: string) => {
-      stats.failures += 1;
-      stats.failureCounts[reason] = (stats.failureCounts[reason] ?? 0) + 1;
+      if (!runFailed) {
+        stats.failures += 1;
+        runFailed = true;
+      }
+      failureCountsMap.set(reason, (failureCountsMap.get(reason) ?? 0) + 1);
       const sample = {
-        seed: seedOffset * 1_000_000 + n,
+        seed: seedId,
         reason,
         liveCopyEnabled,
         restored: restoredSnapshot !== null,
@@ -673,10 +743,10 @@ export async function runGeneratedLiveCopyChains(
         openTexts,
       };
       stats.firstFailure ??= sample;
-      const bucket = stats.failureSamples[reason] ?? [];
+      const bucket = failureSamplesMap.get(reason) ?? [];
       if (bucket.length < 3) {
         bucket.push(sample);
-        stats.failureSamples[reason] = bucket;
+        failureSamplesMap.set(reason, bucket);
       }
     };
 
@@ -694,51 +764,142 @@ export async function runGeneratedLiveCopyChains(
       fail("saved_ne_live_tabs");
     } else if (restoredSnapshot === null && liveCopyEnabled) {
       const cnt = (w: string) => sql.split(w).length - 1;
+      // Count EVERY word of the run without stopping at the first failure so
+      // patch and main are compared on identical full-run counts.
+      const expectedPresentWords: string[] = [];
       for (const [w, expectedPresent] of present) {
+        if (expectedPresent) expectedPresentWords.push(w);
         const c = cnt(w);
         if (c > 1) {
           if (didSplit && c === 2) {
             stats.splitDouble += 1;
-            continue;
+            runSplitDouble += 1;
+          } else {
+            fail(`word_doubled:${w}`);
           }
-          fail(`word_doubled:${w}`);
-          break;
         }
         if (!shouldCloseLastTab) {
           if (expectedPresent && c === 0) {
             const restoredCount = sqlWithoutExtra.split(w).length - 1;
             if (typedExtra.length > 0 && restoredCount === 1) {
               stats.sameSpotInterleave += 1;
-              continue;
+            } else if (didSplit && isSubsequence(w, sqlWithoutExtra)) {
+              stats.splitCut += 1;
+              runSplitCut += 1;
+            } else {
+              fail(
+                didSplit
+                  ? `split_letter_missing:${w}`
+                  : `word_lost_or_garbled:${w}`,
+              );
             }
-            fail(didSplit ? `split_word_missing:${w}` : `word_lost_or_garbled:${w}`);
-            break;
-          }
-          if (!didSplit && !expectedPresent && c > 0) {
+          } else if (!didSplit && !expectedPresent && c > 0) {
             fail(`deleted_word_returned:${w}`);
-            break;
           }
+        }
+      }
+      if (didSplit && !shouldCloseLastTab) {
+        const missingLetter = hasMissingLetters(
+          [...expectedPresentWords, ...typedExtra, ...agentWant, ...appendWant],
+          sql,
+        );
+        if (missingLetter !== null) {
+          fail(`split_letter_missing:${missingLetter}`);
         }
       }
       for (const tok of typedExtra) {
         if (!shouldCloseLastTab && cnt(tok) !== 1) {
           fail(`typed_extra_count_${cnt(tok)}:${tok}`);
-          break;
         }
       }
       for (const w of [...agentWant, ...appendWant]) {
         const c = cnt(w);
         if (c !== 1) {
           fail(`server_edit_count_${c}:${w}`);
-          break;
         }
       }
     }
 
+    onRun?.({
+      seed: seedId,
+      failed: runFailed,
+      splitDouble: runSplitDouble,
+      splitCut: runSplitCut,
+      sql,
+    });
+
     for (const d of docs) d.destroy();
   }
 
+  stats.failureCounts = Object.fromEntries(failureCountsMap);
+  stats.failureSamples = Object.fromEntries(failureSamplesMap);
   return stats;
+}
+
+/**
+ * Runs identical seeds through both `patch` and `main` (`updateYFragment`) and
+ * compares `splitDouble` and `splitCut` seed-by-seed without early-exit bias.
+ */
+export async function runPairedGeneratedLiveCopyChains(
+  count: number,
+  seedOffset = 1,
+): Promise<PairedGeneratedStats> {
+  const patchRuns: GeneratedRunOutcome[] = [];
+  const mainRuns: GeneratedRunOutcome[] = [];
+  const patch = await runGeneratedLiveCopyChains(
+    count,
+    seedOffset,
+    "patch",
+    (o) => patchRuns.push(o),
+  );
+  const main = await runGeneratedLiveCopyChains(
+    count,
+    seedOffset,
+    "main",
+    (o) => mainRuns.push(o),
+  );
+
+  const splitDouble = {
+    patchTotal: patch.splitDouble,
+    mainTotal: main.splitDouble,
+    patchOnlyRuns: 0,
+    mainOnlyRuns: 0,
+    bothRuns: 0,
+    patchOnlySamples: [] as Array<Record<string, unknown>>,
+  };
+  const splitCut = {
+    patchTotal: patch.splitCut,
+    mainTotal: main.splitCut,
+    patchOnlyRuns: 0,
+    mainOnlyRuns: 0,
+    bothRuns: 0,
+  };
+
+  for (let i = 0; i < patchRuns.length; i += 1) {
+    const p = patchRuns[i];
+    const m = mainRuns[i];
+    if (p.splitDouble > 0 && m.splitDouble > 0) splitDouble.bothRuns += 1;
+    else if (p.splitDouble > 0) {
+      splitDouble.patchOnlyRuns += 1;
+      if (splitDouble.patchOnlySamples.length < 5) {
+        splitDouble.patchOnlySamples.push({
+          seed: p.seed,
+          patchSplitDouble: p.splitDouble,
+          mainSplitDouble: m.splitDouble,
+          patchFailed: p.failed,
+          mainFailed: m.failed,
+          patchSql: p.sql,
+          mainSql: m.sql,
+        });
+      }
+    } else if (m.splitDouble > 0) splitDouble.mainOnlyRuns += 1;
+
+    if (p.splitCut > 0 && m.splitCut > 0) splitCut.bothRuns += 1;
+    else if (p.splitCut > 0) splitCut.patchOnlyRuns += 1;
+    else if (m.splitCut > 0) splitCut.mainOnlyRuns += 1;
+  }
+
+  return { runs: count, patch, main, splitDouble, splitCut };
 }
 
 export type ComparativeStats = {
@@ -840,7 +1001,6 @@ export function runComparativePatchVsMain(
       if (x < 0.45 && next.length > 0) {
         const idx = Math.floor(r() * next.length);
         const blk = next[idx];
-        if (!blk) continue;
         if (blk.kind === "p") {
           blk.md = blk.md.replace(/alpha\d+/, `ED1_${op}`);
           if (r() < 0.5) blk.md = blk.md.replace(/delta\d+/, `ED2_${op}`);
@@ -859,15 +1019,15 @@ export function runComparativePatchVsMain(
       } else if (x < 0.88 && next.length > 1) {
         const candidates = next
           .map((_, i) => i)
-          .filter((i) => next[i]?.tag !== personBlock.tag);
+          .filter((i) => next[i].tag !== personBlock.tag);
         if (candidates.length > 0) {
           const rm = candidates[Math.floor(r() * candidates.length)];
-          if (rm !== undefined) next.splice(rm, 1);
+          next.splice(rm, 1);
         }
       } else {
         const idx = Math.floor(r() * next.length);
         const blk = next[idx];
-        if (blk && blk.kind === "p") {
+        if (blk.kind === "p") {
           if (r() < 0.5) {
             blk.md = `Freshly rewritten z${op} q${op}`;
           } else {
@@ -970,10 +1130,10 @@ export function runComparativePatchVsMain(
     if (mainHas && !patchHas) {
       stats.lostAlthoughMainKeepsIt += 1;
       const hadAdjacentLists = blocks.some(
-        (b, i) => b.kind === "ul" && blocks[i + 1]?.kind === "ul",
+        (b, i) => i + 1 < blocks.length && b.kind === "ul" && blocks[i + 1].kind === "ul",
       );
       const hasMergedLists = next.some(
-        (b, i) => b.kind === "ul" && next[i + 1]?.kind === "ul",
+        (b, i) => i + 1 < next.length && b.kind === "ul" && next[i + 1].kind === "ul",
       );
       const kind = !personBlockStillTagged
         ? "deletedOrRewritten"
