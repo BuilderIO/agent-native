@@ -54,6 +54,9 @@ afterEach(() => {
 it.each([
   ["app", "lightcraft", "a crash with RAW photos"],
   ["mod", "lightcraft-focus-peaking", "a crash with RAW photos"],
+  ["app", "opendaw", "saving in the Mac app"],
+  ["mod", "opendaw-select-alternates", "saving in the Mac app"],
+  ["mod", "opendaw-strip-silence", "saving in the Mac app"],
   ["app", "svgedit", "saving in the Mac app"],
   ["mod", "svgedit-merge-shades", "saving in the Mac app"],
   ["mod", "svgedit-select-matching-paint", "saving in the Mac app"],
@@ -61,6 +64,7 @@ it.each([
   show("Macintosh; Intel Mac OS X", id, type);
   expect(screen.getByText(`Get is paused while we fix ${fix}.`)).toBeTruthy();
   expect(screen.queryByRole("link")).toBeNull();
+  expect(screen.queryByRole("button")).toBeNull();
 });
 // oracle-change: the Get dialog now names Agent-Native before download and opens the selected listing after installation.
 it("keeps FilmCraft selected from the installer chooser through the Desktop link", async () => {
@@ -438,8 +442,8 @@ it("gives every released mod the way into Desktop that fits it", () => {
       Object.entries(kinds).map(([kind, ids]) => [kind, ids.length]),
     ),
   ).toEqual({
-    // oracle-change: Get is paused for the two SVG-Edit mods.
-    mod: 156,
+    // oracle-change: Get is paused for the openDAW and SVG-Edit mods, two each.
+    mod: 154,
     app: 27,
     search: 6,
     terminal: terminal.length,

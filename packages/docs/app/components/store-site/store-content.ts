@@ -1159,6 +1159,7 @@ const unreleased = new Set([
 // stay. Remove an ID once a Desktop release installs the fixed version.
 const paused = new Map([
   ["lightcraft", "store.getPaused"],
+  ["opendaw", "store.getPausedSaving"],
   ["svgedit", "store.getPausedSaving"],
 ]);
 export const isPaused = (id: string) => paused.has(id);
