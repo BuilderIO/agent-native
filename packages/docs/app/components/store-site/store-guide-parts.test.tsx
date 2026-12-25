@@ -7,7 +7,7 @@ import {
   within,
 } from "@testing-library/react";
 import type { ReactNode } from "react";
-import { afterEach, assert, expect, it, vi } from "vitest";
+import { afterEach, assert, expect, it } from "vitest";
 
 import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { alternativesGuide, originalGuide, reviews } from "./guides";
@@ -19,6 +19,7 @@ import {
 import { omnigraffle } from "./guides/originals/omnigraffle";
 import { pictureCredit } from "./guides/picture-credits";
 import { alternatives } from "./store-alternatives-data";
+import { AppCredits } from "./store-app-credits";
 import { appPictures } from "./store-app-pictures";
 import { apps } from "./store-content";
 import { Credits, FileCompatibility } from "./store-guide-parts";
@@ -324,30 +325,30 @@ it("keeps every caption-carried licence visible somewhere on the page", () => {
   expect(uncredited).toEqual([]);
 });
 
-// oracle-change: Store (side) galleries render their figcaption credits, so
-// every credited Store picture shows its credit on the page.
-it("shows each credited Store picture's credit in the Store gallery", () => {
-  vi.stubGlobal("fetch", () => new Promise(() => {}));
-  try {
-    const credited: string[] = [];
-    for (const app of apps) {
-      for (const picture of appPictures(app)) {
-        const maker =
-          picture.credit?.text ??
-          pictureCredit(picture.clip?.src.split("?")[0] ?? picture.src)?.maker;
-        if (!maker) continue;
-        const view = render(
-          <InterfaceGallery side name={app.name} slides={[picture]} />,
-        );
-        expect(view.container.textContent).toContain(maker);
-        view.unmount();
-        credited.push(picture.src);
-      }
-    }
-    expect(credited.length).toBeGreaterThan(0);
-  } finally {
-    vi.unstubAllGlobals();
+// oracle-change: Store galleries show no text; every credited Store
+// picture's credit is in the page's bottom credits list instead.
+it("shows each credited Store picture's credit in the credits list", () => {
+  const credited: string[] = [];
+  for (const app of apps) {
+    const pictures = appPictures(app);
+    const expected = pictures.flatMap((picture) => {
+      const filed = pictureCredit(
+        picture.clip?.src.split("?")[0] ?? picture.src,
+      );
+      const makers = [
+        picture.credit?.text,
+        filed && filed.href !== picture.credit?.href ? filed.maker : undefined,
+      ];
+      return makers.filter((maker) => maker !== undefined);
+    });
+    if (!expected.length) continue;
+    const view = render(<AppCredits pictures={pictures} />);
+    for (const maker of expected)
+      expect(view.container.textContent).toContain(maker);
+    view.unmount();
+    credited.push(...expected);
   }
+  expect(credited.length).toBeGreaterThan(0);
 });
 
 // oracle-change: Switching pictures swaps the visible required line and

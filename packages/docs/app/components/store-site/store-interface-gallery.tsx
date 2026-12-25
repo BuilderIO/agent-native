@@ -316,7 +316,7 @@ export function InterfaceGallery({
               onClick={() => setSelected(i)}
               className={
                 (side
-                  ? "w-[calc((100%-1rem)/3)] max-w-28 @min-[1160px]:w-full @min-[1160px]:max-w-none "
+                  ? "w-[calc((100%-1rem)/3)] max-w-24 sm:max-w-28 @min-[1160px]:w-full @min-[1160px]:max-w-none "
                   : "opacity-65 transition-opacity hover:opacity-100 aria-pressed:opacity-100 ") +
                 "min-w-0 cursor-pointer rounded-md aria-pressed:ring-2 aria-pressed:ring-[var(--b-text-primary)] aria-pressed:ring-offset-2 aria-pressed:ring-offset-[var(--b-bg-page)]" +
                 (item.clip ? " relative" : "") +
@@ -348,47 +348,52 @@ export function InterfaceGallery({
           ))}
         </div>
       )}
-      <figcaption
-        aria-live="polite"
-        className={
-          "mt-3 leading-relaxed text-[var(--b-text-secondary)] empty:hidden" +
-          (name ? " text-sm" : "")
-        }
-      >
-        {name && (
-          <span className="mb-1 block font-medium text-[var(--b-text-primary)]">
-            {name}
-          </span>
-        )}
-        {slide.caption &&
-          (side || visibleCaptions.has(captionBasename(slide.src) ?? "") ? (
-            <Highlights text={slide.caption} />
-          ) : (
-            <span className="sr-only">
-              <Highlights text={slide.caption} />
+      {!side && (
+        <figcaption
+          aria-live="polite"
+          className={
+            "mt-3 leading-relaxed text-[var(--b-text-secondary)] empty:hidden" +
+            (name ? " text-sm" : "")
+          }
+        >
+          {name && (
+            <span className="mb-1 block font-medium text-[var(--b-text-primary)]">
+              {name}
             </span>
-          ))}
-        {slide.credit && (
-          <span className="mt-1 block text-sm [&_a]:underline! [&_a]:underline-offset-4">
-            <CreditLine {...slide.credit} />
-          </span>
-        )}
-        {attribution && attribution.href !== slide.credit?.href ? (
-          <span className="mt-1 block">
-            <PictureCredit src={credited} />
-          </span>
-        ) : (
-          slide.source &&
-          !slide.credit && (
-            <>
-              {" "}
-              <a className="underline! underline-offset-4" href={slide.source}>
-                {publisherScreenshot}
-              </a>
-            </>
-          )
-        )}
-      </figcaption>
+          )}
+          {slide.caption &&
+            (visibleCaptions.has(captionBasename(slide.src) ?? "") ? (
+              <Highlights text={slide.caption} />
+            ) : (
+              <span className="sr-only">
+                <Highlights text={slide.caption} />
+              </span>
+            ))}
+          {slide.credit && (
+            <span className="mt-1 block text-sm [&_a]:underline! [&_a]:underline-offset-4">
+              <CreditLine {...slide.credit} />
+            </span>
+          )}
+          {attribution && attribution.href !== slide.credit?.href ? (
+            <span className="mt-1 block">
+              <PictureCredit src={credited} />
+            </span>
+          ) : (
+            slide.source &&
+            !slide.credit && (
+              <>
+                {" "}
+                <a
+                  className="underline! underline-offset-4"
+                  href={slide.source}
+                >
+                  {publisherScreenshot}
+                </a>
+              </>
+            )
+          )}
+        </figcaption>
+      )}
     </figure>
   );
   return side ? <div className="@container">{figure}</div> : figure;
