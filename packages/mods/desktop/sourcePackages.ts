@@ -404,7 +404,7 @@ export const sourcePackages = {
   },
   "photocraft-smooth-brush": {
     manifest: photocraftSmoothBrush,
-    patchId: "a334566dd7b54301395d1cbc06e383507fe799ae18a2bb5717a6d1aad3699cc9",
+    patchId: "93ffccfe304d4324114606ba76caa954d308a8e8d992e8b56a2bc2c4173059fb",
   },
   "pdfcraft-agent-mentions": {
     manifest: pdfcraftAgentMentions,

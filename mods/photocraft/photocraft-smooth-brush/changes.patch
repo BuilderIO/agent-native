@@ -74,12 +74,13 @@ index 56b7167e03..832b08a4e5 100644
          }
      }
  
-@@ -1140,17 +1172,79 @@ impl DabGenerator {
+@@ -1140,17 +1172,81 @@ impl DabGenerator {
              if !p.pressure_present {
                  p = resolve_no_pen(&self.builder.brush, p);
              }
 -            self.smoother.push(p, &mut sm);
 +            if self.curve.is_some() {
++                if !p.x.is_finite() || !p.y.is_finite() || !p.time.is_finite() { continue; }
 +                let raw_time = p.time;
 +                let Some(time) = self.clock.time(&p) else {
 +                    // A repeat the clock still holds: only its real time is owed to the
@@ -87,6 +88,7 @@ index 56b7167e03..832b08a4e5 100644
 +                    self.held_raw = Some(p);
 +                    continue;
 +                };
++                self.held_raw = None;
 +                p.time = time;
 +                let start = sm.len();
 +                self.smooth(p, &mut sm);
@@ -157,7 +159,7 @@ index 56b7167e03..832b08a4e5 100644
          self.walker.finish(&mut |s| self.builder.build_step(s, dabs));
          if let (Some(w), Some(db)) = (self.dual_walker.as_mut(), self.dual.as_mut()) {
              w.finish(&mut |s| db.build(&s, dual));
-@@ -1435,3 +1529,395 @@ mod smoothing_long_stroke_lag_tests;
+@@ -1435,3 +1531,424 @@ mod smoothing_long_stroke_lag_tests;
  #[cfg(test)]
  #[path = "pen_tilt_angle_tests.rs"]
  mod pen_tilt_angle_tests;
@@ -507,8 +509,37 @@ index 56b7167e03..832b08a4e5 100644
 +    }
 +
 +    #[test]
++    fn changing_cadences_track_stock() {
++        for tail in [
++            &[(60.,64.),(40.,64.),(25.,64.),(15.,64.),(10.,64.)][..],
++            &[(80.,16.),(60.,16.),(40.,32.),(25.,32.),(15.,64.),(10.,64.)],
++            &[(10.,16.),(10.,32.),(10.,48.),(10.,64.),(10.,80.),(10.,96.)],
++            &[(80.,32.),(60.,30.),(40.,64.),(25.,62.),(15.,96.)],
++        ] {
++            let mut feed = vec![pt(0.,0.,0.)];
++            let (mut x,mut t) = (0.,0.);
++            for (dx,dt) in [(100.,8.);7].into_iter().chain(tail.iter().copied()) {
++                x += dx;
++                t += dt;
++                feed.push(pt(x,0.,t));
++            }
++            assert_decel_lag(&feed, "cadence change");
++        }
++    }
++
++    #[test]
++    fn invalid_point_does_not_poison_the_clock() {
++        let mut brush = BrushSettings::default();
++        brush.smoothing.amount = 0.5;
++        let mut feed = vec![pt(0.,0.,0.), pt(60.,0.,16.), pt(120.,0.,32.), pt(180.,0.,48.)];
++        let expected = centers(&run(&brush,&feed,true));
++        feed.insert(2,pt(f64::NAN,0.,f64::NAN));
++        assert_eq!(centers(&run(&brush,&feed,true)),expected);
++    }
++
++    #[test]
 +    fn timed_modes_keep_stock_repeats_and_catch_up() {
-+        for (spacing, spray, aliased) in [(false,false,false), (true,true,false), (false,false,true)] {
++        for (spacing, spray, aliased) in [(false,false,false), (true,true,false), (false,false,true), (true,false,true)] {
 +            let mut brush = BrushSettings::default();
 +            brush.spacing_enabled = spacing;
 +            brush.build_up = spray;
@@ -558,7 +589,7 @@ new file mode 100644
 index 0000000000..33fb1f9004
 --- /dev/null
 +++ b/crates/paint/src/dynamics/clock.rs
-@@ -0,0 +1,142 @@
+@@ -0,0 +1,153 @@
 +use super::StrokePoint;
 +
 +const WINDOW: usize = 8;
@@ -581,7 +612,7 @@ index 0000000000..33fb1f9004
 +    len: usize,
 +    held: Option<StrokePoint>,
 +    resting: bool,
-+    last_beat: f64,
++    timed: bool,
 +}
 +
 +impl EvenClock {
@@ -592,41 +623,39 @@ index 0000000000..33fb1f9004
 +            return Some(p.time);
 +        };
 +        let still = StrokePoint { time: q.time, ..*p } == q;
++        if still && p.time == q.time { return None; }
 +        if still && !self.resting && p.time > q.time && p.time - q.time < HOLD_MS {
 +            self.held = Some(*p);
 +            return None;
 +        }
-+        self.held = None;
++        let late = self.held.take().is_some();
 +        self.resting = still;
 +        let (dt, distance) = (p.time - q.time, (p.x - q.x).hypot(p.y - q.y));
-+        let step = if distance > 0.0 && distance.is_finite() && (0.0..=PAUSE_MS).contains(&dt) {
++        self.timed |= dt > 0.0;
++        let mut next = p.time;
++        if distance > 0.0 && distance.is_finite() && (0.0..=PAUSE_MS).contains(&dt) {
 +            self.recent.rotate_right(1);
 +            self.recent[0] = (dt, distance);
 +            self.len = (self.len + 1).min(WINDOW);
-+            // A shorter interval can be real, e.g. a short last segment
-+            // at constant speed. Keep the elapsed time when consecutive
-+            // samples agree on speed. Otherwise average the frame intervals
-+            // without compressing a slowing stroke's tail by distance.
 +            let recent = &self.recent[..self.len];
-+            let uniform = self.len >= 3 && dt > 0.0 && recent.iter().all(|&(ms, px)| {
-+                ms > 0.0 && (px * dt - distance * ms).abs() <= 1e-6 * distance * ms
-+            });
-+            // When events get farther apart as the hand slows, the old
-+            // faster cadence no longer describes the current motion.
-+            let slowing = self.len >= 3 && dt > recent[1].0 && recent[1].0 >= recent[2].0 && distance < recent[1].1 * 0.99;
++            // Only smooth frame jitter on similar-length moves. On a change
++            // of pace or sparse input, use the actual pointer timestamp.
++            let even_motion = recent.iter().all(|&(_, px)| (px - distance).abs() <= 0.1 * distance);
 +            let mean = recent.iter().map(|r| r.0).sum::<f64>() / self.len as f64;
-+            if dt > 0.0 { self.last_beat = dt; }
-+            if uniform || slowing { dt } else if mean > 0.0 { mean } else {
-+                // A long batch may outlast the entire window. Only advance
-+                // if this stroke has actually received timed movement.
-+                self.last_beat / WINDOW as f64
++            if (even_motion || late || dt == 0.0) && dt <= 32.0 && mean > 0.0 {
++                next = (clock + mean).clamp(p.time - 16.0, p.time + 16.0);
 +            }
 +        } else {
 +            self.len = 0;
-+            dt
-+        };
-+        self.last = Some((*p, clock + step));
-+        Some(clock + step)
++        }
++        // Keep a strict ordering inside a timed batch without accumulating
++        // extra frames. When the window empties, advance one floating-point
++        // tick until the real timestamp catches up. Untimed lines stay untimed.
++        if self.timed && dt >= 0.0 && next <= clock {
++            next = clock.next_up();
++        }
++        self.last = Some((*p, next));
++        Some(next)
 +    }
 +
 +    /// The repeat the stroke ended on, if it was still waiting.
@@ -681,6 +710,19 @@ index 0000000000..33fb1f9004
 +    }
 +
 +    #[test]
++    fn large_batches_stay_within_a_frame_and_resume_after_a_pause() {
++        for count in [10,12,16,64] {
++            let input: Vec<_> = (0..10*count).map(|i| (i as f64,(i/count) as f64 * 16.)).collect();
++            let out = times(&input);
++            for (&t, &(_,raw)) in out.iter().zip(&input) {
++                assert!((t-raw).abs() <= 16.000001);
++            }
++        }
++        let out = times(&[(0.,0.),(30.,120.),(60.,120.),(90.,120.),(120.,120.)]);
++        assert!(out.windows(2).all(|w| w[1]>w[0]));
++    }
++
++    #[test]
 +    fn two_moves_in_one_frame_still_advance() {
 +        let out = times(&[(0., 0.), (10., 16.), (20., 32.), (30., 32.), (40., 64.)]);
 +        assert!(out.windows(2).all(|w| w[1] - w[0] >= 8.0 && w[1] - w[0] < 20.0));
@@ -706,57 +748,50 @@ new file mode 100644
 index 0000000000..041cd07039
 --- /dev/null
 +++ b/crates/paint/src/dynamics/freehand.rs
-@@ -0,0 +1,191 @@
-+use super::clock::EvenClock;
+@@ -0,0 +1,195 @@
 +use super::{StrokePoint, lerp_pt};
 +
 +// A timed freehand stroke needs one following sample to know the tangent at
 +// the end of the current span. StrokeRenderer::tail_preview already draws
 +// finish() on a copy every frame, so the pending span stays under the cursor.
 +//
-+// Order is decided on the clock's evened times, carried alongside each point:
-+// two moves can share one real stamp (a frame batching them) yet still be
-+// successive moves. The points emitted downstream keep their real times.
++// Input order already establishes the path. Once mouse time has advanced,
++// moves sharing a frame stamp are still consecutive samples.
 +#[derive(Clone, Debug, Default)]
 +pub(super) struct Freehand {
-+    before: Option<(StrokePoint, f64)>,
-+    start: Option<(StrokePoint, f64)>,
-+    end: Option<(StrokePoint, f64)>,
-+    clock: EvenClock,
++    before: Option<StrokePoint>,
++    start: Option<StrokePoint>,
++    end: Option<StrokePoint>,
++    timed: bool,
 +}
 +
 +impl Freehand {
 +    pub(super) fn push(&mut self, p: StrokePoint, mut emit: impl FnMut(StrokePoint)) {
-+        // The smoother already handled raw repeats. A stationary sample here
-+        // ends the pending span and becomes the next span's time origin.
-+        let eq = self.clock.time(&p).unwrap_or(p.time);
-+        let Some((a, a_eq)) = self.start else {
-+            self.start = Some((p, eq));
++        let Some(a) = self.start else {
++            self.start = Some(p);
 +            emit(p);
 +            return;
 +        };
-+        let (last, last_eq) = self.end.unwrap_or((a, a_eq));
-+        if eq <= last_eq || (p.x, p.y) == (last.x, last.y) {
-+            // Untimed geometry (including Shift-click), a pause or a repeated
-+            // position breaks the curve. Preserve the original pose/time event.
-+            // The clock keeps its history: a break mid-stroke is not a new stroke.
++        let last = self.end.unwrap_or(a);
++        self.timed |= p.time > last.time;
++        if !self.timed || p.time < last.time || (p.x, p.y) == (last.x, last.y) {
 +            self.break_span(&mut emit);
 +            emit(p);
-+            self.start = Some((p, eq));
++            self.start = Some(p);
 +            self.end = None;
 +            self.before = None;
 +            return;
 +        }
-+        if let Some((b, b_eq)) = self.end.replace((p, eq)) {
-+            Self::span(self.before.map(|(q, _)| q), a, b, Some(p), &mut emit);
-+            self.before = Some((a, a_eq));
-+            self.start = Some((b, b_eq));
++        if let Some(b) = self.end.replace(p) {
++            Self::span(self.before, a, b, Some(p), &mut emit);
++            self.before = Some(a);
++            self.start = Some(b);
 +        }
 +    }
 +
 +    fn break_span(&mut self, emit: impl FnMut(StrokePoint)) {
-+        if let (Some((a, _)), Some((b, _))) = (self.start, self.end) {
-+            Self::span(self.before.map(|(q, _)| q), a, b, None, emit);
++        if let (Some(a), Some(b)) = (self.start, self.end) {
++            Self::span(self.before, a, b, None, emit);
 +        }
 +    }
 +
@@ -823,6 +858,17 @@ index 0000000000..041cd07039
 +        assert!(points.iter().any(|q| q.x < 32. && q.y < -0.5));
 +        assert!(input.iter().all(|p| points.contains(p)));
 +        assert!(points.iter().all(|q| (q.pressure - (q.time / 40.) as f32).abs() < 1e-6));
++    }
++
++    #[test]
++    fn a_resumed_move_starts_a_new_span_after_convergence() {
++        let mut path = Freehand::default();
++        for t in [0.,16.,32.,152.,168.,184.,200.,216.,232.,248.,264.] {
++            path.push(sample((t * 1.25_f64).min(40.),0.,t), |_| {});
++        }
++        let resumed = sample(80.,20.,280.);
++        path.push(resumed, |_| {});
++        assert_eq!(path.end, Some(resumed));
 +    }
 +
 +    #[test]
