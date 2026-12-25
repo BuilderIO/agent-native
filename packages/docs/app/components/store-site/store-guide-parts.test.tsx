@@ -357,6 +357,35 @@ it("shows each credited Store picture's credit in the credits list", () => {
   expect(credited.length).toBeGreaterThan(0);
 });
 
+// oracle-change: The drawDB clip's credit line carries the made-up fact, so
+// its caption stays offstage and the credit shows exactly once either way.
+it("shows the drawDB credit line once, with or without a caption", () => {
+  const slide = {
+    src: "/store-preview/apps/drawdb-clip.webp",
+    alt: "Database diagram",
+  };
+  const noCaption = render(<InterfaceGallery slides={[slide]} />);
+  expect(noCaption.container.textContent).toContain(
+    "Sample database made up by us.",
+  );
+  noCaption.unmount();
+  const withCaption = render(
+    <InterfaceGallery
+      slides={[{ ...slide, caption: "The database is made up." }]}
+    />,
+  );
+  const occurrences = withCaption.container.textContent?.split(
+    "Sample database made up by us.",
+  ).length;
+  expect(occurrences).toBe(2);
+  const offstage = [
+    ...withCaption.container.querySelectorAll("figcaption .sr-only"),
+  ]
+    .map((element) => element.textContent ?? "")
+    .join(" ");
+  expect(offstage).toContain("The database is made up.");
+});
+
 // oracle-change: Switching pictures swaps the visible required line and
 // credit with the selected picture; the previous picture's line clears.
 it("shows each switched picture's required line and credit", () => {
