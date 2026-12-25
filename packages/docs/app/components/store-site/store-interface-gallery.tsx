@@ -95,10 +95,17 @@ export function InterfaceGallery({
     >
       {clip ? (
         <div
+          style={
+            largeThumbs && !side && clip.width && clip.height
+              ? ({
+                  "--clip-aspect": `${clip.width / clip.height}`,
+                } as CSSProperties)
+              : undefined
+          }
           className={
             "rounded-xl" +
-            (largeThumbs
-              ? " lg:max-h-[calc(100dvh-330px)] [&>span]:max-h-[calc(100dvh-330px)]"
+            (largeThumbs && !side
+              ? " mx-auto lg:max-w-[calc(max(340px,calc(100dvh-330px))*var(--clip-aspect))]"
               : "")
           }
         >
@@ -120,12 +127,22 @@ export function InterfaceGallery({
             alt={slide.alt}
             width={width}
             height={height}
+            style={
+              largeThumbs && !side
+                ? ({
+                    "--pic-aspect":
+                      width && height ? `${width / height}` : "1.6",
+                  } as CSSProperties)
+                : undefined
+            }
             className={
               "w-full rounded-xl object-contain " +
               (width ? "h-auto" : "aspect-[8/5]") +
               (border ? " border border-[var(--b-border-subtle)]" : "") +
               (attribution?.lightBackground ? " bg-white" : "") +
-              (largeThumbs ? " lg:max-h-[calc(100dvh-330px)]" : "")
+              (largeThumbs && !side
+                ? " mx-auto lg:max-w-[calc(max(340px,calc(100dvh-330px))*var(--pic-aspect))]"
+                : "")
             }
           />
         </a>
