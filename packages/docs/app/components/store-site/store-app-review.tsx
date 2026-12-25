@@ -4,7 +4,7 @@ import { Fragment, useState, type ReactNode } from "react";
 import { clipSlide } from "./guides/clips";
 import type { AppReviewText, ReviewQuote, Verdict } from "./guides/types";
 import { Highlights } from "./store-highlights";
-import { InterfaceGallery } from "./store-interface-gallery";
+import { InterfaceGallery, useMeasuredFit } from "./store-interface-gallery";
 import { QuestionColumns } from "./store-question-columns";
 
 // i18n-ignore: English comparison guides.
@@ -267,6 +267,8 @@ export function AppReview({
   const quoted = quotes.quotes.length > 0;
   const { clip } = text;
   const gallery = clip ? [clipSlide(clip), ...slides] : slides;
+  const { ref: galleryRef, fits: galleryFits } =
+    useMeasuredFit<HTMLDivElement>();
   return (
     <div className="mt-6 flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,540px)_minmax(0,1fr)] lg:items-start lg:gap-x-11">
       {/* On desktop only the picture sticks on the left, below the 64px
@@ -276,7 +278,10 @@ export function AppReview({
           picture, grades, words, quotes, button last. */}
       {gallery.length > 0 && (
         <div className="min-w-0 lg:col-start-1 lg:self-stretch">
-          <div className="lg:top-[130px] [@media(min-height:700px)]:lg:sticky">
+          <div
+            ref={galleryRef}
+            className={galleryFits ? "lg:sticky lg:top-[130px]" : undefined}
+          >
             <InterfaceGallery slides={gallery} largeThumbs />
           </div>
         </div>
