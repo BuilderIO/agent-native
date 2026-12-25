@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 # Build only on a disposable worker without signing or publishing permissions.
 set -euo pipefail
+# Match Cargo.lock and Trunk's release optimizer for the pinned editors.
+bindgen_version=0.2.129
+bindgen_sha=82d12bb940e2d4e72e0d5605387fc1b8ca179044e012b620f0ce4e7440e8320e
+binaryen=version_131
+binaryen_sha=b5bf1f0eaf17c63ee588ff7a5954dc8f6ce2c26989051c66f24dfe9ece3e46db
+trunk_version=
 case "$1" in
   gridcraft)
     trunk_version=0.22.2
@@ -30,24 +36,22 @@ case "$1" in
     export CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUSTFLAGS="-Ctarget-feature=+simd128 -Zlocation-detail=none"
     ;;
   filmcraft)
-    bindgen_version=0.2.129
-    bindgen_sha=82d12bb940e2d4e72e0d5605387fc1b8ca179044e012b620f0ce4e7440e8320e
     rev=b2853f13f27f3bafdaf96666f9c5f121bf98f7df
     fonts=b076417b5880bd4154bd22f00695b1d28c6bea83
     ;;
   effectcraft)
-    bindgen_version=0.2.129
-    bindgen_sha=82d12bb940e2d4e72e0d5605387fc1b8ca179044e012b620f0ce4e7440e8320e
     rev=c9339144c4ed1c5fc58292273b1c2c81c6116b58
     fonts=b076417b5880bd4154bd22f00695b1d28c6bea83
     ;;
   lightcraft)
-    bindgen_version=0.2.129
-    bindgen_sha=82d12bb940e2d4e72e0d5605387fc1b8ca179044e012b620f0ce4e7440e8320e
     rev=4ddea79fae78d10b3d2b86ac108a26fa9ed01581
     fonts=b076417b5880bd4154bd22f00695b1d28c6bea83
     ;;
   photocraft)
+    bindgen_version=0.2.130
+    bindgen_sha=9687f3bb551b9f66f37ed32a40d7913a00f7962db653054e56857bc306c3227f
+    binaryen=version_123
+    binaryen_sha=e959f2170af4c20c552e9de3a0253704d6a9d2766e8fdb88e4d6ac4bae9388fe
     trunk_version=0.21.14
     trunk_sha=f2b4680cd239693a646a2795e4633c625328d7b2a044fbe749fa3a2fe9e7036b
     rev=3d66f4ef4448acd3ff969884df052d4b8cacf2f7
@@ -61,6 +65,7 @@ case "$1" in
     fonts=b076417b5880bd4154bd22f00695b1d28c6bea83
     ;;
   notecraft)
+    binaryen="" # data-wasm-opt="0"
     trunk_version=0.22.2
     trunk_sha=26fca8a9952e46cd7d8b8b9a2e2c1786c090fc14b8e10b6678ab4d0f9f1a385f
     repo=AlienTechSoftware/notecraft
@@ -75,16 +80,26 @@ mods=$(cd "$(dirname "$0")" && pwd)
 out=$PWD/apps/desktop/prod-resources/editor-defaults/$app
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-# Pin each toolchain to the version used by its corresponding editor.
-if [[ -n "${bindgen_version:-}" ]]; then
-  cli=wasm-bindgen-$bindgen_version-x86_64-unknown-linux-musl
-  curl -fsSL --retry 3 "https://github.com/wasm-bindgen/wasm-bindgen/releases/download/$bindgen_version/$cli.tar.gz" -o "$work/cli.tgz"
-  echo "$bindgen_sha  $work/cli.tgz" | sha256sum -c -
-  tar -xzf "$work/cli.tgz" -C "$work" "$cli/wasm-bindgen"
-else
-  curl -fsSL --retry 3 "https://github.com/trunk-rs/trunk/releases/download/v$trunk_version/trunk-x86_64-unknown-linux-gnu.tar.gz" -o "$work/trunk.tgz"
-  echo "$trunk_sha  $work/trunk.tgz" | sha256sum -c -
-  tar -xzf "$work/trunk.tgz" -C "$work" trunk
+install_tool() {
+  local url=$1 sha=$2 member=$3
+  local archive="$work/${url##*/}" tool="$work/bin/${member##*/}"
+  curl -fsSL --retry 3 "$url" -o "$archive"
+  echo "$sha  $archive" | sha256sum -c -
+  tar -xOzf "$archive" "$member" > "$tool"
+  test -s "$tool"
+  chmod 755 "$tool"
+}
+mkdir "$work/bin"
+cli=wasm-bindgen-$bindgen_version-x86_64-unknown-linux-musl
+install_tool "https://github.com/wasm-bindgen/wasm-bindgen/releases/download/$bindgen_version/$cli.tar.gz" \
+  "$bindgen_sha" "$cli/wasm-bindgen"
+if [[ -n "$trunk_version" ]]; then
+  install_tool "https://github.com/trunk-rs/trunk/releases/download/v$trunk_version/trunk-x86_64-unknown-linux-gnu.tar.gz" \
+    "$trunk_sha" trunk
+  if [[ -n "$binaryen" ]]; then
+    install_tool "https://github.com/WebAssembly/binaryen/releases/download/$binaryen/binaryen-$binaryen-x86_64-linux.tar.gz" \
+      "$binaryen_sha" "binaryen-$binaryen/bin/wasm-opt"
+  fi
 fi
 checkout() {
   git init -q "$work/$1"
@@ -140,7 +155,7 @@ for patch in "$mods/$app/"*.patch; do
   [[ "$first" == "diff --git "* ]] || exit 1
 done
 git apply "$mods/$app/"*.patch
-if [[ -n "${bindgen_version:-}" ]]; then
+if [[ -z "$trunk_version" ]]; then
   if [[ "$app" != lightcraft ]]; then
     # Catch transitive feature changes that would re-enable native threads on WASM.
     # EffectCraft's browser export uses its own copy of the encoder package.
@@ -151,7 +166,7 @@ if [[ -n "${bindgen_version:-}" ]]; then
     if grep -w threads "$work/encoder"; then exit 1; fi
   fi
   # The app's own web task emits its worker and WASM loader.
-  PATH="$work/$cli:$PATH" CARGO_TARGET_DIR="$work/target" cargo xtask web
+  PATH="$work/bin:$PATH" CARGO_TARGET_DIR="$work/target" cargo xtask web
   if [[ "$app" == lightcraft ]]; then
     dist="$work/target/web-site"
     grep -Fq 'id="lightcraft_canvas"' "$dist/index.html"
@@ -165,7 +180,12 @@ if [[ -n "${bindgen_version:-}" ]]; then
     dist="$work/target/web/dist"
   fi
 else
-  (cd "apps/$app-web" && "$work/trunk" build --release)
+  # Trunk's offline flag also applies to Cargo. Fetch locked dependencies first.
+  (
+    cd "apps/$app-web"
+    cargo fetch --locked --target wasm32-unknown-unknown
+    PATH="$work/bin:$PATH" "$work/bin/trunk" build --release --offline
+  )
   dist=dist/web
   if [[ "$app" == notecraft ]]; then dist=apps/notecraft-web/dist; fi
   if [[ "$app" == gridcraft ]]; then
