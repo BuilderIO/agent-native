@@ -6,7 +6,7 @@ editor (`v0.20.0`, commit `99f845c691382f9d6e38d224cd19b617ac49096d`). It is
 not an official ArtCraft product.
 
 DeckCraft is dual-licensed under the MIT License or the Apache License, Version
-2.0 (`MIT OR Apache-2.0`). The local patch in this folder is licensed under
+2.0 (`MIT OR Apache-2.0`). The local patches in this folder are licensed under
 `MIT OR Apache-2.0` as well, and `mods/build.sh` builds and distributes the
 editor under the MIT License while retaining upstream `LICENSE-MIT`,
 `LICENSE-APACHE`, `NOTICE`, `LICENSE-brand.txt`, `ATTRIBUTION.md`, and the
@@ -15,7 +15,9 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
 - Upstream app: https://github.com/storytold/deckcraft
 - Pinned release: `v0.20.0`
 - Pinned revision: `99f845c691382f9d6e38d224cd19b617ac49096d`
-- Base patch: `001-hidden-unsaved-presentation-notice.patch`
+- Base patches:
+  - `001-hidden-unsaved-presentation-notice.patch`
+  - `002-confirm-desktop-presentation-saves.patch`
 
 ## What `001-hidden-unsaved-presentation-notice.patch` changes
 
@@ -38,3 +40,15 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
   multiple hidden unsaved presentations, long filenames at 420 px width
   (including clicking **Show**), untouched blank presentations, dismissal, and
   switching back to hidden presentations.
+
+## What `002-confirm-desktop-presentation-saves.patch` changes
+
+- In Desktop, Save and Save As wait for a matching completed download before
+  clearing **Edited**. The saved version belongs to the presentation that
+  produced the bytes, even if another presentation is now in front.
+- Later edits stay unsaved. Undo back to the written version clears **Edited**.
+  A newer successful save supersedes older replies for that presentation.
+- Cancelled, failed and unanswered downloads leave the saved version alone.
+  A save window can stay open without a time limit. Closing the presentation
+  drops its pending requests. Exports, ordinary browser downloads and saves to
+  a hosting page keep their existing behavior.
