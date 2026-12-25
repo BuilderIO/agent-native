@@ -450,6 +450,16 @@ const siteClips: Record<string, ModClip> = {
       alt: "A made-up drawing in SVG-Edit with five shapes in three close blues and a red circle. Choosing Merge shades from the menu previews one blue for all five, and Merge applies it. Then undo brings back the original shades.",
     },
   },
+  "hyperframes-zoom-clicks": {
+    src: "/store-preview/mods/hyperframes-zoom-clicks.mp4?v=a624e51bad",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/hyperframes-zoom-clicks-result.webp?v=539a62297e",
+      alt: "A made-up ferry app recording in HyperFrames. After Zoom clicks reads a click log, the preview at three seconds zooms in on the Book ticket button that was clicked, with new marks on the timeline. Then the playhead goes back and undo removes the zoom.",
+    },
+  },
   "openpencil-spacing-guides": {
     src: "/store-preview/mods/openpencil-spacing-guides.mp4?v=95161d9481",
     width: 1280,
