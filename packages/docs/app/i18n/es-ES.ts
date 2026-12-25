@@ -1228,7 +1228,7 @@ const esES = {
     photocraftIntro:
       "Edita fotos con capas y máscaras. Añade a PhotoCraft en Agent-Native un separador que puedes arrastrar para comparar tus cambios con una versión anterior.",
     modDetail: {
-      about: "Más sobre {{app}}",
+      about: "Sobre {{app}}",
       more: "Más mods para {{app}}",
       alternativeInfo:
         "{{app}} es una alternativa de código abierto a {{product}}. Descárgala gratis y personalízala con Agent-Native.",

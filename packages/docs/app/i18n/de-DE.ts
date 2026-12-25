@@ -1229,7 +1229,7 @@ const deDE = {
     photocraftIntro:
       "Bearbeite Fotos mit Ebenen und Masken. Ergänze PhotoCraft in Agent-Native um eine verschiebbare Trennlinie, um deine Änderungen mit einer früheren Version zu vergleichen.",
     modDetail: {
-      about: "Mehr über {{app}}",
+      about: "Über {{app}}",
       more: "Weitere Mods für {{app}}",
       alternativeInfo:
         "{{app}} ist eine Open-Source-Alternative zu {{product}}. Lade die App kostenlos herunter und passe sie mit Agent-Native an.",

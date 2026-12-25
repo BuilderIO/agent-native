@@ -1224,7 +1224,7 @@ const ptBR = {
     photocraftIntro:
       "Edite fotos com camadas e máscaras. No Agent-Native, adicione ao PhotoCraft uma divisória que você pode arrastar para comparar suas edições com uma versão anterior.",
     modDetail: {
-      about: "Mais sobre {{app}}",
+      about: "Sobre {{app}}",
       more: "Mais mods para {{app}}",
       alternativeInfo:
         "{{app}} é uma alternativa de código aberto ao {{product}}. Baixe de graça e personalize com o Agent-Native.",

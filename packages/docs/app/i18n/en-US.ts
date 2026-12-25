@@ -1212,7 +1212,8 @@ const enUS = {
     photocraftIntro:
       "Edit photos with layers and masks. Customize PhotoCraft in Agent-Native with a draggable divider that compares your edits with an earlier version.",
     modDetail: {
-      about: "More about {{app}}",
+      // i18n-copy-ignore: Japanese, Korean and Chinese already say "About"; the other locales change here too
+      about: "About {{app}}",
       more: "More mods for {{app}}",
       alternativeInfo:
         "{{app}} is an open-source alternative to {{product}}. Download it for free and customize it with Agent-Native.",
