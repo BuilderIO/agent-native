@@ -47,6 +47,14 @@ case "$1" in
     rev=6fb3439400eccf50ff2627dd4f4383fc1e433c46
     fonts=b076417b5880bd4154bd22f00695b1d28c6bea83
     ;;
+  notecraft)
+    trunk_version=0.22.2
+    trunk_sha=26fca8a9952e46cd7d8b8b9a2e2c1786c090fc14b8e10b6678ab4d0f9f1a385f
+    repo=AlienTechSoftware/notecraft
+    rev=54e9c1ff76c9c4844569d90e18003cf6104edfe5
+    export CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUSTFLAGS="-Ctarget-feature=+simd128"
+    export TRUNK_TOOLS_WASM_BINDGEN=0.2.129
+    ;;
   *) exit 2 ;;
 esac
 app=$1
@@ -68,11 +76,15 @@ fi
 checkout() {
   git init -q "$work/$1"
   git -C "$work/$1" fetch -q --depth=1 "https://github.com/$2.git" "$3"
-  git -C "$work/$1" checkout -q --detach "$3"
+  git -C "$work/$1" \
+    -c filter.lfs.process= -c filter.lfs.smudge=cat -c filter.lfs.clean=cat -c filter.lfs.required=false \
+    checkout -q --detach "$3"
 }
 checkout "$app" "${repo:-storytold/$app}" "$rev"
-checkout craft-fonts "storytold/craft-fonts" "$fonts"
-export CRAFT_FONTS_DIR="$work/craft-fonts" CRAFT_FONTS_REQUIRED=1
+if [[ -n "${fonts:-}" ]]; then
+  checkout craft-fonts "storytold/craft-fonts" "$fonts"
+  export CRAFT_FONTS_DIR="$work/craft-fonts" CRAFT_FONTS_REQUIRED=1
+fi
 cd "$work/$app"
 if [[ "$app" == gridcraft ]]; then
   # Verify the pinned v0.20.0 license before applying local patches under MIT.
@@ -89,6 +101,11 @@ elif [[ "$app" == mailcraft ]]; then
   echo '9c7e8b3316a8abbe63353308206dfb3b4c354ec191c1f3068a0549fc61fc3a5e  LICENSE-MIT' | sha256sum -c -
   cargo metadata --locked --no-deps --format-version 1 |
     jq -e '.packages[] | select(.name == "mailcraft-web") | .version == "0.17.1" and .license == "MIT OR Apache-2.0"'
+elif [[ "$app" == notecraft ]]; then
+  # Verify the pinned v0.0.42 license before applying local patches under MIT.
+  echo '4071a61b6906ad3ad81a48b048c51dd5f6f482dec8f5ba0cbacc13b4586d9e9e  LICENSE-MIT' | sha256sum -c -
+  cargo metadata --locked --no-deps --format-version 1 |
+    jq -e '.packages[] | select(.name == "notecraft-ui-egui") | .version == "0.0.42" and .license == "MIT OR Apache-2.0"'
 fi
 for patch in "$mods/$app/"*.patch; do
   IFS= read -r first < "$patch" || exit 1
@@ -109,6 +126,7 @@ if [[ -n "${bindgen_version:-}" ]]; then
 else
   (cd "apps/$app-web" && "$work/trunk" build --release)
   dist=dist/web
+  if [[ "$app" == notecraft ]]; then dist=apps/notecraft-web/dist; fi
   if [[ "$app" == gridcraft ]]; then
     grep -Fq 'id="gridcraft_canvas"' "$dist/index.html"
     for asset in "$dist"/*.js "$dist"/*.wasm; do
@@ -132,6 +150,13 @@ else
       grep -Fq "${asset##*/}" "$dist/index.html"
     done
     printf '%s\n' 0.17.1 > "$dist/VERSION"
+  elif [[ "$app" == notecraft ]]; then
+    grep -Fq 'id="notecraft_canvas"' "$dist/index.html"
+    for asset in "$dist"/*.js "$dist"/*.wasm; do
+      test -s "$asset"
+      grep -Fq "${asset##*/}" "$dist/index.html"
+    done
+    printf '%s\n' 0.0.42 > "$dist/VERSION"
   else
     test -s "$dist/agent-native.js"
   fi
@@ -153,14 +178,23 @@ if [[ "$app" == photocraft ]]; then
 fi
 cp NOTICE LICENSE-* ATTRIBUTION.md "$out/"
 if test -d licenses; then cp -R licenses "$out/"; fi
-cp "$CRAFT_FONTS_DIR"/{ATTRIBUTION.md,LICENSE-*} "$out/font-notices/"
-(cd "$CRAFT_FONTS_DIR" && find fonts -name '*.txt' -exec cp --parents '{}' "$out/font-notices/" \;)
+if [[ -n "${CRAFT_FONTS_DIR:-}" ]]; then
+  cp "$CRAFT_FONTS_DIR"/{ATTRIBUTION.md,LICENSE-*} "$out/font-notices/"
+  (cd "$CRAFT_FONTS_DIR" && find fonts -name '*.txt' -exec cp --parents '{}' "$out/font-notices/" \;)
+elif [[ "$app" == notecraft ]]; then
+  cp assets/fonts/OFL-NotoSansCJKsc.txt "$out/"
+  cp assets/fonts/OFL-*.txt assets/fonts/LICENSE-* "$out/font-notices/"
+fi
 if [[ "$app" == gridcraft || "$app" == deckcraft ]]; then
   for notice in NOTICE LICENSE-MIT LICENSE-APACHE LICENSE-brand.txt ATTRIBUTION.md font-notices/ATTRIBUTION.md; do
     test -s "$out/$notice"
   done
 elif [[ "$app" == mailcraft ]]; then
   for notice in NOTICE LICENSE-MIT LICENSE-APACHE ATTRIBUTION.md font-notices/ATTRIBUTION.md; do
+    test -s "$out/$notice"
+  done
+elif [[ "$app" == notecraft ]]; then
+  for notice in NOTICE LICENSE-MIT LICENSE-APACHE ATTRIBUTION.md OFL-NotoSansCJKsc.txt licenses/PDF-RENDERING-NOTICES.txt; do
     test -s "$out/$notice"
   done
 fi

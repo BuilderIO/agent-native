@@ -1,8 +1,8 @@
 diff --git a/Cargo.lock b/Cargo.lock
-index 6729b11..953138e 100644
+index 5791a3c..00a5a47 100644
 --- a/Cargo.lock
 +++ b/Cargo.lock
-@@ -2207,9 +2207,11 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -2382,9 +2382,11 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "899def5c37c4fd7b2664648c28120ecec138e4d395b459e5ca34f9cce2dd77fd"
  dependencies = [
   "cfg-if",
@@ -14,15 +14,15 @@ index 6729b11..953138e 100644
  ]
  
  [[package]]
-@@ -3812,6 +3814,7 @@ name = "notecraft-ocr"
- version = "0.0.34"
+@@ -4049,6 +4051,7 @@ name = "notecraft-ocr"
+ version = "0.0.42"
  dependencies = [
   "image",
 + "notecraft-model",
   "ocrs",
   "rten",
   "serde_json",
-@@ -3913,9 +3916,11 @@ dependencies = [
+@@ -4150,9 +4153,11 @@ dependencies = [
   "epaint",
   "flate2",
   "fontdb",
@@ -34,7 +34,7 @@ index 6729b11..953138e 100644
   "jxl-oxide",
   "log",
   "notecraft-diagram",
-@@ -3942,11 +3947,31 @@ dependencies = [
+@@ -4180,11 +4185,31 @@ dependencies = [
   "unicode-bidi-mirroring",
   "unicode-segmentation",
   "ureq",
@@ -47,7 +47,7 @@ index 6729b11..953138e 100644
  
 +[[package]]
 +name = "notecraft-web"
-+version = "0.0.34"
++version = "0.0.42"
 +dependencies = [
 + "eframe",
 + "egui",
@@ -67,7 +67,7 @@ index 6729b11..953138e 100644
  name = "ntapi"
  version = "0.4.3"
 diff --git a/Cargo.toml b/Cargo.toml
-index ae83510..3c2f6a7 100644
+index eef6001..0bdda4c 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
 @@ -124,3 +124,9 @@ codegen-units = 16
@@ -127,10 +127,10 @@ index 0000000..0b57fe8
 +filehash = true
 diff --git a/apps/notecraft-web/index.html b/apps/notecraft-web/index.html
 new file mode 100644
-index 0000000..54ec5c1
+index 0000000..c1d7f50
 --- /dev/null
 +++ b/apps/notecraft-web/index.html
-@@ -0,0 +1,26 @@
+@@ -0,0 +1,40 @@
 +<!DOCTYPE html>
 +<html lang="en">
 +<head>
@@ -138,7 +138,7 @@ index 0000000..54ec5c1
 +  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 +  <title>NoteCraft</title>
 +  <link data-trunk rel="icon" href="../../assets/brand/notecraft-64.png" />
-+  <link data-trunk rel="rust" data-bin="notecraft-web" data-wasm-opt="0" data-cargo-profile="release" />
++  <link data-trunk rel="rust" data-bin="notecraft-web" data-wasm-opt="0" data-cargo-profile="playground-web" />
 +  <!-- The CJK face, loaded when a page needs it (src/main.rs), with its licence -->
 +  <link data-trunk rel="copy-file" href="../../assets/fonts/NotoSansCJKsc-Regular.otf" />
 +  <link data-trunk rel="copy-file" href="../../assets/fonts/OFL-NotoSansCJKsc.txt" />
@@ -146,7 +146,8 @@ index 0000000..54ec5c1
 +    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #f3f1f8; }
 +    #notecraft_canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 +    #notecraft_loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-+      color: #555; font: 14px system-ui, sans-serif; pointer-events: none; }
++      color: #555; font: 16px system-ui, sans-serif; flex-direction: column; text-align: center; gap: 12px; padding: 16px; }
++    #notecraft_retry { font: inherit; padding: 10px 18px; }
 +    .notecraft_sr_only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 +    @media (prefers-color-scheme: dark) { html, body { background: #1d1b22; } #notecraft_loading { color: #bbb; } }
 +  </style>
@@ -154,15 +155,28 @@ index 0000000..54ec5c1
 +<body>
 +  <canvas id="notecraft_canvas" aria-describedby="notecraft_storage_notice"></canvas>
 +  <p id="notecraft_storage_notice" class="notecraft_sr_only" role="status" aria-live="polite"></p>
-+  <div id="notecraft_loading">Loading NoteCraft&hellip;</div>
++  <div id="notecraft_loading">
++    <div id="notecraft_stage" role="status">Downloading NoteCraft&hellip;</div>
++    <div id="notecraft_wait" role="status" aria-atomic="true"></div>
++    <button id="notecraft_retry" type="button" hidden>Retry</button>
++  </div>
++  <script>
++    const retry = document.getElementById("notecraft_retry");
++    retry.addEventListener("click", () => location.reload());
++    setTimeout(() => {
++      if (!retry.isConnected || !retry.hidden) return;
++      document.getElementById("notecraft_wait").textContent = "Taking longer than expected. Check your connection and choose Retry, or keep waiting.";
++      retry.hidden = false;
++    }, 12000);
++  </script>
 +</body>
 +</html>
 diff --git a/apps/notecraft-web/src/main.rs b/apps/notecraft-web/src/main.rs
 new file mode 100644
-index 0000000..c884040
+index 0000000..2281cbb
 --- /dev/null
 +++ b/apps/notecraft-web/src/main.rs
-@@ -0,0 +1,621 @@
+@@ -0,0 +1,658 @@
 +// SPDX-License-Identifier: MIT OR Apache-2.0
 +//! NoteCraft in the browser, for Playground (patches/onenote.yaml in github.com/daijro/openplayground): the desktop
 +//! window (crates/ui-egui) on the page's canvas.
@@ -217,6 +231,7 @@ index 0000000..c884040
 +
 +    enum Face {
 +        Wanted,
++        RetryAfter(f64),
 +        Loading,
 +        Arrived(Vec<u8>),
 +        Added,
@@ -284,8 +299,8 @@ index 0000000..c884040
 +                    (first == format && second.len() == 5 && second.as_bytes()[0].is_ascii_digit()).then_some(second.to_owned())
 +                })
 +                .collect::<std::collections::HashSet<_>>();
-+            if languages.len() != 16 {
-+                return Err(format!("The {format} Welcome notebook has {} language folders; expected 16", languages.len()));
++            if languages.len() != 18 {
++                return Err(format!("The {format} Welcome notebook has {} language folders; expected 18", languages.len()));
 +            }
 +        }
 +        WELCOME.with_borrow_mut(|w| *w = files);
@@ -501,15 +516,26 @@ index 0000000..c884040
 +        /// window's faces (after the window has put its own in, which would replace it).
 +        fn faces(&mut self) {
 +            let ready = CJK.with_borrow_mut(|face| match face {
-+                Face::Wanted => {
++                Face::RetryAfter(deadline) if js_sys::Date::now() < *deadline => None,
++                Face::Wanted | Face::RetryAfter(_) => {
 +                    fn titles(n: &notecraft_store::tree::Node) -> bool {
 +                        cjk(&n.info.title) || n.children.iter().any(titles)
 +                    }
-+                    if self.app.body().is_some_and(cjk) || self.app.session().tree().iter().any(titles) {
++                    if notecraft_ui_egui::language_flag::needs_cjk() || self.app.body().is_some_and(cjk) || self.app.session().tree().iter().any(titles) {
 +                        *face = Face::Loading;
 +                        wasm_bindgen_futures::spawn_local(async {
 +                            let bytes = fetch(CJK_FILE).await;
-+                            CJK.set(bytes.map_or(Face::Added, Face::Arrived));
++                            if let Some(bytes) = bytes.filter(|data| !data.is_empty()) {
++                                CJK.set(Face::Arrived(bytes));
++                            } else {
++                                // Never retry on each frame when offline. Recheck demand after the cooldown.
++                                CJK.set(Face::RetryAfter(js_sys::Date::now() + 30_000.0));
++                                CTX.with(|c| {
++                                    if let Some(ctx) = c.get() {
++                                        ctx.request_repaint_after(std::time::Duration::from_secs(30));
++                                    }
++                                });
++                            }
 +                            repaint();
 +                        });
 +                    }
@@ -605,11 +631,18 @@ index 0000000..c884040
 +        fn ui(&mut self, ui: &mut egui::Ui, _: &mut eframe::Frame) {
 +            self.app.enable_file_downloads();
 +            self.app.show(ui);
++            self.app.take_egui_clipboard_commands(ui.ctx());
 +            for file in self.app.take_file_downloads() {
 +                if let Err(error) = download_picture(&file) {
 +                    let error = error.as_string().unwrap_or_else(|| format!("{error:?}"));
-+                    let message = notecraft_ui_egui::i18n::format_message_id("ui.cannot_write_the_picture_error", &[("error", &error)]);
-+                    self.app.alert("picture-download", notecraft_ui_egui::i18n::t_id("ui.save_picture_2"), &message);
++                    if file.mime == "application/zip" {
++                        let message = notecraft_ui_egui::portable::download_error_message(&error);
++                        self.app.export_download_failed(&message);
++                        self.app.alert("export-download", notecraft_ui_egui::i18n::t_id("ui.file_share_and_export"), &message);
++                    } else {
++                        let message = notecraft_ui_egui::i18n::format_message_id("ui.cannot_write_the_picture_error", &[("error", &error)]);
++                        self.app.alert("picture-download", notecraft_ui_egui::i18n::t_id("ui.save_picture_2"), &message);
++                    }
 +                    ui.ctx().request_repaint();
 +                }
 +            }
@@ -715,6 +748,13 @@ index 0000000..c884040
 +        });
 +        call("onOpen", &[open.into_js_value()]);
 +        wasm_bindgen_futures::spawn_local(async {
++            let document = web_sys::window().and_then(|w| w.document()).expect("no document");
++            let stage = |message: &str| {
++                if let Some(label) = document.get_element_by_id("notecraft_stage") {
++                    label.set_text_content(Some(message));
++                }
++            };
++            stage("Opening notebooks...");
 +            let persist = !invited() && ["files", "write", "remove"].iter().all(|m| api().is_some_and(|a| get(&a, m).is_function()));
 +            let local_settings = !persist && !invited();
 +            if persist {
@@ -723,8 +763,10 @@ index 0000000..c884040
 +            if !persist && !invited() {
 +                load_browser_settings();
 +            }
++            if !invited() {
++                stage("Loading the Welcome notebook...");
++            }
 +            let welcome_page = if !invited() { Some(ensure_welcome_notebook().await) } else { None };
-+            let document = web_sys::window().and_then(|w| w.document()).expect("no document");
 +            if !persist && let Some(notice) = document.get_element_by_id("notecraft_storage_notice") {
 +                notice.set_text_content(Some(notecraft_ui_egui::i18n::t_id("ui.session_only_storage_notice")));
 +            }
@@ -732,6 +774,7 @@ index 0000000..c884040
 +                .get_element_by_id("notecraft_canvas")
 +                .and_then(|c| c.dyn_into::<web_sys::HtmlCanvasElement>().ok())
 +                .expect("no #notecraft_canvas");
++            stage("Starting the editor...");
 +            let started = eframe::WebRunner::new()
 +                .start(
 +                    canvas,
@@ -773,7 +816,15 @@ index 0000000..c884040
 +            if let Some(loading) = document.get_element_by_id("notecraft_loading") {
 +                match started {
 +                    Ok(()) => loading.remove(),
-+                    Err(e) => loading.set_text_content(Some(&format!("NoteCraft could not start: {e:?}"))),
++                    Err(e) => {
++                        stage(&format!("NoteCraft could not start: {e:?}"));
++                        if let Some(retry) = document.get_element_by_id("notecraft_retry") {
++                            let _ = retry.remove_attribute("hidden");
++                        }
++                        if let Some(wait) = document.get_element_by_id("notecraft_wait") {
++                            wait.remove();
++                        }
++                    }
 +                }
 +            }
 +        });
@@ -785,10 +836,10 @@ index 0000000..c884040
 +    web::start();
 +}
 diff --git a/crates/engine/src/commands.rs b/crates/engine/src/commands.rs
-index cbe7d3f..0babe77 100644
+index 43d1726..ba1fad0 100644
 --- a/crates/engine/src/commands.rs
 +++ b/crates/engine/src/commands.rs
-@@ -2914,3 +2914,6 @@ mod tests {
+@@ -3154,3 +3154,6 @@ mod tests {
          assert_eq!(json["clips"][0]["start"], "00:02:03");
      }
  }
@@ -806,17 +857,6 @@ index b6d1aec..77a9883 100644
 +
 +// Playground's browser build: files (patches/onenote.yaml).
 +#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
-diff --git a/crates/model/Cargo.toml b/crates/model/Cargo.toml
-index 150e30d..7225714 100644
---- a/crates/model/Cargo.toml
-+++ b/crates/model/Cargo.toml
-@@ -13,3 +13,6 @@ workspace = true
- [dependencies]
- # SystemTime::now() panics on wasm32-unknown-unknown; see the workspace Cargo.toml.
- web-time = { workspace = true }
-+
-+[target.'cfg(all(target_arch = "wasm32"))'.dependencies]
-+web-time = "1"
 diff --git a/crates/model/src/id.rs b/crates/model/src/id.rs
 index d87995a..fa16668 100644
 --- a/crates/model/src/id.rs
@@ -829,22 +869,22 @@ index d87995a..fa16668 100644
 +// Playground's browser build: the clock (patches/onenote.yaml).
 +#[cfg(target_arch = "wasm32")] use crate::playground::std;
 diff --git a/crates/model/src/lib.rs b/crates/model/src/lib.rs
-index f5244cf..1ed3a5c 100644
+index 276ea4f..ccb9411 100644
 --- a/crates/model/src/lib.rs
 +++ b/crates/model/src/lib.rs
-@@ -27,3 +27,6 @@ pub use format::{FormatError, PageFormat};
- pub use kind::NodeKind;
+@@ -29,3 +29,6 @@ pub use kind::NodeKind;
+ pub use styles::{StyleDef, StyleKind, StylePreset, StyleSet};
  pub use tag::{CustomTag, Tag};
  pub use text::{Dir, direction, direction_in};
 +
 +// Playground's browser build (patches/onenote.yaml): files and the clock in the browser.
-+#[cfg(target_arch = "wasm32")] #[doc(hidden)] pub mod playground;
++#[doc(hidden)] pub mod playground;
 diff --git a/crates/model/src/playground.rs b/crates/model/src/playground.rs
 new file mode 100644
-index 0000000..16fd9de
+index 0000000..ba6a68d
 --- /dev/null
 +++ b/crates/model/src/playground.rs
-@@ -0,0 +1,327 @@
+@@ -0,0 +1,371 @@
 +// SPDX-License-Identifier: MIT OR Apache-2.0
 +//! NoteCraft's browser build in Playground (patches/onenote.yaml in github.com/daijro/openplayground).
 +//! wasm32-unknown-unknown has no files and no clock, so the modules that use them take `std` from here instead (one
@@ -1124,6 +1164,7 @@ index 0000000..16fd9de
 +            metadata(&p).map(|_| p)
 +        }
 +
++        #[derive(Clone, Copy)]
 +        pub struct Metadata(Option<u64>);
 +        impl Metadata {
 +            pub fn len(&self) -> u64 {
@@ -1135,6 +1176,12 @@ index 0000000..16fd9de
 +            pub fn is_dir(&self) -> bool {
 +                self.0.is_none()
 +            }
++            pub fn is_symlink(&self) -> bool {
++                false
++            }
++            pub fn file_type(&self) -> Self {
++                *self
++            }
 +        }
 +
 +        pub fn metadata<P: AsRef<Path>>(p: P) -> io::Result<Metadata> {
@@ -1143,6 +1190,10 @@ index 0000000..16fd9de
 +                Some(Entry::Dir) => Ok(Metadata(None)),
 +                None => Err(missing(p.as_ref())),
 +            })
++        }
++
++        pub fn symlink_metadata<P: AsRef<Path>>(p: P) -> io::Result<Metadata> {
++            metadata(p)
 +        }
 +
 +        pub struct DirEntry(PathBuf);
@@ -1172,13 +1223,46 @@ index 0000000..16fd9de
 +        }
 +    }
 +}
++
++#[cfg(test)]
++#[allow(clippy::expect_used)]
++mod tests {
++    use super::std::fs;
++    use ::std::io::Read;
++    use ::std::path::Path;
++
++    #[test]
++    fn virtual_fs_supports_symlink_metadata_and_file_open_for_export() {
++        let root = Path::new("/playground-export-test");
++        let file = root.join("section/page/assets/pic.png");
++        fs::write(&file, b"png-bytes").expect("write virtual file");
++
++        let file_meta = fs::symlink_metadata(&file).expect("file symlink_metadata");
++        assert!(file_meta.is_file());
++        assert!(!file_meta.is_dir());
++        assert!(!file_meta.file_type().is_symlink());
++        assert_eq!(file_meta.len(), 9);
++
++        let dir_meta = fs::symlink_metadata(root.join("section")).expect("dir symlink_metadata");
++        assert!(dir_meta.is_dir());
++        assert!(!dir_meta.file_type().is_symlink());
++
++        let mut reader = fs::File::open(&file).expect("open virtual file");
++        let mut bytes = Vec::new();
++        reader.read_to_end(&mut bytes).expect("read virtual file");
++        assert_eq!(bytes, b"png-bytes");
++
++        assert!(fs::symlink_metadata(root.join("missing")).is_err());
++        fs::remove_dir_all(root).expect("clean virtual root");
++    }
++}
 diff --git a/crates/model/src/time.rs b/crates/model/src/time.rs
-index 5ef14f5..135fe90 100644
+index 7952da6..194164d 100644
 --- a/crates/model/src/time.rs
 +++ b/crates/model/src/time.rs
-@@ -487,3 +487,6 @@ fn custom_stamp_patterns_support_literals_and_reject_invalid_directives() {
-     assert_eq!(format_time_pattern("%d", (17, 8)), None);
-     assert_eq!(StampFormats::default().display(stamp), format_stamp(stamp));
+@@ -528,3 +528,6 @@ fn numbers_can_drop_their_leading_zero_and_the_separator_is_the_persons() {
+     assert!(dash.display(FORMAT_EXAMPLE).ends_with(" - 17:08"), "{}", dash.display(FORMAT_EXAMPLE));
+     assert_eq!(StampFormats::default().display(FORMAT_EXAMPLE), format_stamp(FORMAT_EXAMPLE), "empty is the comma it always was");
  }
 +
 +// Playground's browser build: the clock (patches/onenote.yaml).
@@ -1207,10 +1291,10 @@ index 27359f8..e12f8f5 100644
 +// Playground's browser build: files (patches/onenote.yaml).
 +#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
 diff --git a/crates/store/src/assets.rs b/crates/store/src/assets.rs
-index 62def73..659090e 100644
+index c90ef26..dd4dc81 100644
 --- a/crates/store/src/assets.rs
 +++ b/crates/store/src/assets.rs
-@@ -513,7 +513,7 @@ pub fn list(page_dir: &Path) -> Vec<(String, u64)> {
+@@ -622,7 +622,7 @@ pub fn list(page_dir: &Path) -> Vec<(String, u64)> {
      let mut out: Vec<(String, u64)> = match fs::read_dir(page_dir.join("assets")) {
          Ok(rd) => rd
              .filter_map(|e| e.ok())
@@ -1219,18 +1303,222 @@ index 62def73..659090e 100644
              .map(|e| (e.file_name().to_string_lossy().into_owned(), e.metadata().map(|m| m.len()).unwrap_or(0)))
              .filter(|(name, _)| !owners.owns(page_dir, name))
              .collect(),
-@@ -919,3 +919,6 @@ mod tests {
+@@ -1106,3 +1106,6 @@ mod tests {
          assert_eq!(media_kind("noext"), MediaKind::Other);
      }
  }
 +
 +// Playground's browser build: files (patches/onenote.yaml).
 +#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
+diff --git a/crates/store/src/export.rs b/crates/store/src/export.rs
+index d9acdb1..3b0aef9 100644
+--- a/crates/store/src/export.rs
++++ b/crates/store/src/export.rs
+@@ -137,7 +137,7 @@ impl Prepared {
+     /// already exclusive to this call and removed whole on failure, so a rename added nothing.
+     pub fn write(&self, folder: &Path) -> Result<PathBuf> {
+         let folder = canonical(folder)?;
+-        if !folder.is_dir() || folder.starts_with(&self.notebook) {
++        if !fs::metadata(&folder).is_ok_and(|m| m.is_dir()) || folder.starts_with(&self.notebook) {
+             return Err(StoreError::invalid("choose a destination folder outside the source notebook"));
+         }
+         let base = format!("{}-export", tree::folder_name(&self.notebook));
+@@ -276,7 +276,7 @@ impl Prepared {
+                     {
+                         return Err(StoreError::invalid("export refuses references through symbolic links"));
+                     }
+-                    let target = if target.exists() { canonical(&target)? } else { target };
++                    let target = if fs::metadata(&target).is_ok() { canonical(&target)? } else { target };
+                     if !exportable_relative(&target, &self.notebook) {
+                         return Err(StoreError::invalid("a local reference leaves the exportable notebook content"));
+                     }
+@@ -345,7 +345,7 @@ mod tests {
+         fs::write(nb.join(".git/config"), "not content").expect("config");
+         let file = page.join("index.html");
+         let original = fs::read(&file).expect("source");
+-        let permissions = fs::metadata(&file).expect("metadata").permissions();
++        let permissions = ::std::fs::metadata(&file).expect("metadata").permissions();
+         let mut readonly = permissions.clone();
+         readonly.set_readonly(true);
+         fs::set_permissions(&file, readonly).expect("read only");
+@@ -566,4 +566,147 @@ mod tests {
+         assert_eq!(fs::read(&file).expect("unchanged"), b"keep");
+         assert!(!nb.join("book-export").exists());
+     }
++
++    #[test]
++    fn notebook_written_by_0_0_34_opens_and_exports_with_all_its_text() {
++        let t = TempDir::new("compat-0-0-34");
++        let root = t.path().join("notebooks");
++        let nb = root.join("legacy-notes");
++        let section = nb.join("field-notes");
++        let html_page = section.join("trip-log");
++        let md_page = section.join("checklist");
++        fs::create_dir_all(html_page.join("assets")).expect("html page dir");
++        fs::create_dir_all(md_page.join("assets")).expect("md page dir");
++        fs::write(
++            nb.join("_node.toml"),
++            "kind = \"notebook\"\ntitle = \"Legacy Notes\"\nid = \"nb-0034\"\nformat = \"html\"\ncreated = \"2026-03-01T10:00:00Z\"\n",
++        )
++        .expect("notebook node");
++        fs::write(
++            section.join("_node.toml"),
++            "kind = \"section\"\ntitle = \"Field Notes\"\nid = \"sec-0034\"\norder = 10\ncreated = \"2026-03-01T10:00:00Z\"\n",
++        )
++        .expect("section node");
++        fs::write(
++            html_page.join("index.html"),
++            "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">\n<title>Trip Log</title>\n<meta name=\"notecraft:id\" content=\"pg-html-0034\">\n<meta name=\"notecraft:created\" content=\"2026-03-01T10:05:00Z\">\n</head>\n<body>\n<h1>Trip Log</h1>\n<p>First line written in 0.0.34.</p>\n<p>Second line with <strong>emphasis</strong> and a picture.</p>\n<img src=\"assets/map.png\">\n</body></html>\n",
++        )
++        .expect("html page");
++        fs::write(html_page.join("assets/map.png"), b"\x89PNG\r\n\x1a\nmap-bytes").expect("picture");
++        fs::write(
++            md_page.join("index.md"),
++            "---\ntitle: \"Checklist\"\nid: \"pg-md-0034\"\ncreated: \"2026-03-01T10:10:00Z\"\n---\n\n- Pack camera\n- Bring charger\n",
++        )
++        .expect("md page");
++
++        let tree = tree::load_notebooks(&root);
++        assert_eq!(tree.len(), 1);
++        assert_eq!(tree[0].info.title, "Legacy Notes");
++        assert_eq!(tree[0].children.len(), 1);
++        assert_eq!(tree[0].children[0].info.title, "Field Notes");
++        assert_eq!(tree[0].children[0].children.len(), 2);
++
++        let loaded_html = page::load_page(&html_page).expect("load 0.0.34 html page");
++        assert_eq!(loaded_html.title, "Trip Log");
++        assert!(loaded_html.body.contains("First line written in 0.0.34."));
++        assert!(loaded_html.body.contains("Second line with <strong>emphasis</strong> and a picture."));
++        assert!(loaded_html.body.contains("assets/map.png"));
++
++        let loaded_md = page::load_page(&md_page).expect("load 0.0.34 markdown page");
++        assert_eq!(loaded_md.title, "Checklist");
++        assert!(loaded_md.body.contains("- Pack camera"));
++        assert!(loaded_md.body.contains("- Bring charger"));
++
++        let prepared = prepare(&html_page, None).expect("export 0.0.34 page");
++        let files: BTreeMap<_, _> = prepared.entries().collect();
++        assert_eq!(files.get(Path::new("field-notes/trip-log/assets/map.png")).copied(), Some(&b"\x89PNG\r\n\x1a\nmap-bytes"[..]));
++    }
++
++    #[cfg(not(target_arch = "wasm32"))]
++    #[test]
++    fn virtual_fs_exports_page_with_picture_and_path_based_notecraft_link() {
++        let virtual_root = PathBuf::from("/NoteCraft-virtual-export-test");
++        assert!(!virtual_root.exists(), "virtual root must not exist on the real OS disk");
++        let nb = virtual_root.join("field-book");
++        let section = nb.join("00-section");
++        let page = section.join("main-page");
++        let target = section.join("linked-target");
++        let out_parent = PathBuf::from("/NoteCraft-virtual-export-out");
++        let picture = b"\x89PNG\r\n\x1a\nvirtual-picture-bytes";
++
++        crate::test_std::fs::with_playground(|| {
++            let _ = fs::remove_dir_all(&virtual_root);
++            let _ = fs::remove_dir_all(&out_parent);
++            fs::create_dir_all(page.join("assets")).expect("page assets");
++            fs::create_dir_all(target.join("assets")).expect("target assets");
++            fs::create_dir_all(&out_parent).expect("out parent");
++            fs::write(nb.join("_node.toml"), "kind = \"notebook\"\ntitle = \"Field Book\"\nid = \"nb-vfs\"\n").expect("nb node");
++            fs::write(section.join("_node.toml"), "kind = \"section\"\ntitle = \"Notes\"\nid = \"sec-vfs\"\norder = 1\n")
++                .expect("section node");
++            fs::write(page.join("assets/photo.png"), picture).expect("picture");
++            fs::write(
++                target.join("index.html"),
++                "<!DOCTYPE html>\n<html><head><meta charset=\"utf-8\"><title>Linked Target</title>\n<meta name=\"notecraft:id\" content=\"pg-target\">\n</head><body><p>Target body.</p></body></html>\n",
++            )
++            .expect("target page");
++            fs::write(
++                page.join("index.html"),
++                "<!DOCTYPE html>\n<html><head><meta charset=\"utf-8\"><title>Main Page</title>\n<meta name=\"notecraft:id\" content=\"pg-main\">\n</head><body><p>Virtual note with <a href=\"notecraft:field-book/00-section/linked-target\">Linked Target</a> and <a href=\"notecraft:field-book/00-section/main-page/assets/photo.png\">Photo</a>.</p><p><img src=\"assets/photo.png\" alt=\"photo\"></p></body></html>\n",
++            )
++            .expect("main page");
++
++            // Path-based notecraft: links (without ?id=) must resolve through the in-memory FS,
++            // both for node folders (links.rs:207) and attached files (links.rs:210).
++            assert_eq!(
++                links::resolve_in(std::slice::from_ref(&virtual_root), &page, "notecraft:field-book/00-section/linked-target"),
++                links::Link::Node(target.clone())
++            );
++            assert_eq!(
++                links::resolve_in(
++                    std::slice::from_ref(&virtual_root),
++                    &page,
++                    "notecraft:field-book/00-section/main-page/assets/photo.png"
++                ),
++                links::Link::File(page.join("assets/photo.png"))
++            );
++
++            // Real export::prepare through playground::std::fs must succeed and include text,
++            // picture bytes, and the transitively linked target page.
++            let prepared = prepare(&page, None).expect("virtual fs export::prepare");
++            let entries: BTreeMap<_, _> = prepared.entries().collect();
++            assert!(
++                entries
++                    .get(Path::new("00-section/main-page/index.html"))
++                    .is_some_and(|raw| String::from_utf8_lossy(raw).contains("Virtual note with")),
++                "main page HTML missing"
++            );
++            assert_eq!(
++                entries.get(Path::new("00-section/main-page/assets/photo.png")).copied(),
++                Some(&picture[..]),
++                "picture bytes missing"
++            );
++            assert!(
++                entries
++                    .get(Path::new("00-section/linked-target/index.html"))
++                    .is_some_and(|raw| String::from_utf8_lossy(raw).contains("Target body.")),
++                "linked target page missing"
++            );
++
++            // Writing the prepared export into a virtual folder must also succeed completely.
++            let written = prepared.write(&out_parent).expect("virtual fs export::write");
++            assert_eq!(fs::read(written.join("00-section/main-page/assets/photo.png")).expect("written picture"), picture);
++            assert!(
++                fs::read_to_string(written.join("00-section/linked-target/index.html"))
++                    .expect("written target")
++                    .contains("Target body.")
++            );
++
++            let _ = fs::remove_dir_all(&virtual_root);
++            let _ = fs::remove_dir_all(&out_parent);
++        });
++    }
+ }
++
++// Playground's browser build: files (patches/onenote.yaml).
++#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
++#[cfg(all(not(target_arch = "wasm32"), test))] use crate::test_std as std;
+diff --git a/crates/store/src/fingerprint.rs b/crates/store/src/fingerprint.rs
+index 5858204..107688c 100644
+--- a/crates/store/src/fingerprint.rs
++++ b/crates/store/src/fingerprint.rs
+@@ -102,3 +102,6 @@ mod tests {
+         assert!(of_file(&file).is_err(), "a file that is gone has no hash");
+     }
+ }
++
++// Playground's browser build: files and the clock (patches/onenote.yaml).
++#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
+diff --git a/crates/store/src/lib.rs b/crates/store/src/lib.rs
+index 2a72d5d..aa964f2 100644
+--- a/crates/store/src/lib.rs
++++ b/crates/store/src/lib.rs
+@@ -11,6 +11,9 @@
+ //! settings, search, and a checker for the folder rules. It does not know about any
+ //! user interface. The layout is described in `docs/folder-format.md`.
+ 
++#[cfg(all(not(target_arch = "wasm32"), test))]
++pub(crate) mod test_std;
++
+ pub mod assets;
+ pub mod authors;
+ pub mod backup;
 diff --git a/crates/store/src/links.rs b/crates/store/src/links.rs
-index 66b9f05..3ae4495 100644
+index 6391b01..66f1bfe 100644
 --- a/crates/store/src/links.rs
 +++ b/crates/store/src/links.rs
-@@ -162,9 +162,9 @@ pub fn resolve_in(roots: &[PathBuf], page_dir: &Path, href: &str) -> Link {
+@@ -178,9 +178,9 @@ fn resolve_target(roots: &[PathBuf], page_dir: &Path, href: &str, find_page_ids:
      if !roots.iter().any(|r| full.starts_with(r)) {
          return Link::Outside;
      }
@@ -1242,38 +1530,53 @@ index 66b9f05..3ae4495 100644
          Link::File(full)
      } else {
          Link::Missing(full)
-@@ -526,3 +526,6 @@ mod tests {
+@@ -204,10 +204,10 @@ fn resolve_scheme_path(roots: &[PathBuf], decoded: &str) -> Link {
+                 // A link that climbs out of this notebook; it may still be in another.
+                 continue;
+             }
+-            if full.is_dir() {
++            if std::fs::metadata(&full).is_ok_and(|m| m.is_dir()) {
+                 return if read_node(&full).is_some() { Link::Node(full) } else { Link::File(full) };
+             }
+-            if full.is_file() {
++            if std::fs::metadata(&full).is_ok_and(|m| m.is_file()) {
+                 return Link::File(full);
+             }
+             inside_somewhere.get_or_insert(full);
+@@ -553,3 +553,7 @@ mod tests {
          assert_eq!(percent_decode("%FF"), "%FF", "not UTF-8: kept as written");
      }
  }
 +
 +// Playground's browser build: files (patches/onenote.yaml).
 +#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
++#[cfg(all(not(target_arch = "wasm32"), test))] use crate::test_std as std;
 diff --git a/crates/store/src/ops.rs b/crates/store/src/ops.rs
-index dace61f..7356148 100644
+index f247588..d039a03 100644
 --- a/crates/store/src/ops.rs
 +++ b/crates/store/src/ops.rs
-@@ -608,7 +608,7 @@ pub fn save_copy(node: &Path, folder: &Path) -> Result<PathBuf> {
+@@ -604,7 +604,7 @@ pub fn save_copy(node: &Path, folder: &Path) -> Result<PathBuf> {
  fn drop_records(dir: &Path) -> std::io::Result<()> {
      for entry in fs::read_dir(dir)? {
          let entry = entry?;
 -        if entry.file_type()?.is_dir() {
 +        if fs::metadata(entry.path()).is_ok_and(|m| m.is_dir()) {
-             if entry.file_name() == ".notecraft" {
+             let name = entry.file_name();
+             if name == ".notecraft" {
                  fs::remove_dir_all(entry.path())?;
-             } else {
-@@ -1519,3 +1519,6 @@ mod tests {
-         assert!(!nb.exists());
+@@ -1681,3 +1681,7 @@ mod tests {
+         assert_eq!(read_node(&book).expect("node").title, "Work");
      }
  }
 +
 +// Playground's browser build: files (patches/onenote.yaml).
 +#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
++#[cfg(all(not(target_arch = "wasm32"), test))] use crate::test_std as std;
 diff --git a/crates/store/src/page.rs b/crates/store/src/page.rs
-index c11b351..061804e 100644
+index 4f65d30..e5b3e53 100644
 --- a/crates/store/src/page.rs
 +++ b/crates/store/src/page.rs
-@@ -1899,3 +1899,6 @@ mod tests {
+@@ -1921,3 +1921,6 @@ mod tests {
          assert_eq!(load_page(&dir2).expect("load").body, "<p>second</p>", "the words are the same");
      }
  }
@@ -1281,18 +1584,294 @@ index c11b351..061804e 100644
 +// Playground's browser build: files and the clock (patches/onenote.yaml).
 +#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
 diff --git a/crates/store/src/settings.rs b/crates/store/src/settings.rs
-index 03334d1..231651f 100644
+index 19e351f..d8148c1 100644
 --- a/crates/store/src/settings.rs
 +++ b/crates/store/src/settings.rs
-@@ -304,3 +304,6 @@ mod tests {
-         s.reset().expect("reset missing settings");
+@@ -545,3 +545,6 @@ mod tests {
+         assert_eq!(loaded, custom);
      }
  }
 +
 +// Playground's browser build: files (patches/onenote.yaml).
 +#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
+diff --git a/crates/store/src/test_std.rs b/crates/store/src/test_std.rs
+new file mode 100644
+index 0000000..8d6273f
+--- /dev/null
++++ b/crates/store/src/test_std.rs
+@@ -0,0 +1,270 @@
++//! Test-only filesystem switch so native `cargo test` can run real `export`, `links`, `tree`,
++//! and `ops` code directly through `notecraft_model::playground::std::fs`.
++
++pub use ::std::*;
++
++#[allow(dead_code)]
++pub mod fs {
++    pub use ::std::fs::{OpenOptions, read_link, set_permissions};
++    use ::std::{
++        cell::Cell,
++        ffi::OsString,
++        io,
++        path::{Path, PathBuf},
++        time::SystemTime,
++    };
++    use notecraft_model::playground::std::fs as vfs;
++
++    thread_local! {
++        static USE_PLAYGROUND: Cell<bool> = const { Cell::new(false) };
++    }
++
++    fn active() -> bool {
++        USE_PLAYGROUND.with(Cell::get)
++    }
++
++    pub(crate) fn with_playground<T>(f: impl FnOnce() -> T) -> T {
++        struct Reset(bool);
++        impl Drop for Reset {
++            fn drop(&mut self) {
++                USE_PLAYGROUND.with(|flag| flag.set(self.0));
++            }
++        }
++        let prev = USE_PLAYGROUND.with(|flag| {
++            let prev = flag.get();
++            flag.set(true);
++            prev
++        });
++        let _reset = Reset(prev);
++        f()
++    }
++
++    pub enum File {
++        Real(::std::fs::File),
++        Virtual(vfs::File),
++    }
++
++    impl File {
++        pub fn open<P: AsRef<Path>>(path: P) -> io::Result<Self> {
++            if active() {
++                vfs::File::open(path).map(Self::Virtual)
++            } else {
++                ::std::fs::File::open(path).map(Self::Real)
++            }
++        }
++    }
++
++    impl io::Read for File {
++        fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
++            match self {
++                Self::Real(f) => f.read(buf),
++                Self::Virtual(f) => f.read(buf),
++            }
++        }
++    }
++
++    impl io::Seek for File {
++        fn seek(&mut self, pos: io::SeekFrom) -> io::Result<u64> {
++            match self {
++                Self::Real(f) => f.seek(pos),
++                Self::Virtual(f) => f.seek(pos),
++            }
++        }
++    }
++
++    pub enum FileType {
++        Real(::std::fs::FileType),
++        Virtual(vfs::Metadata),
++    }
++
++    impl FileType {
++        pub fn is_file(&self) -> bool {
++            match self {
++                Self::Real(t) => t.is_file(),
++                Self::Virtual(m) => m.is_file(),
++            }
++        }
++
++        pub fn is_dir(&self) -> bool {
++            match self {
++                Self::Real(t) => t.is_dir(),
++                Self::Virtual(m) => m.is_dir(),
++            }
++        }
++
++        pub fn is_symlink(&self) -> bool {
++            match self {
++                Self::Real(t) => t.is_symlink(),
++                Self::Virtual(m) => m.is_symlink(),
++            }
++        }
++    }
++
++    pub enum Metadata {
++        Real(::std::fs::Metadata),
++        Virtual(vfs::Metadata),
++    }
++
++    impl Metadata {
++        pub fn len(&self) -> u64 {
++            match self {
++                Self::Real(m) => m.len(),
++                Self::Virtual(m) => m.len(),
++            }
++        }
++
++        pub fn is_file(&self) -> bool {
++            match self {
++                Self::Real(m) => m.is_file(),
++                Self::Virtual(m) => m.is_file(),
++            }
++        }
++
++        pub fn is_dir(&self) -> bool {
++            match self {
++                Self::Real(m) => m.is_dir(),
++                Self::Virtual(m) => m.is_dir(),
++            }
++        }
++
++        pub fn is_symlink(&self) -> bool {
++            match self {
++                Self::Real(m) => m.is_symlink(),
++                Self::Virtual(m) => m.is_symlink(),
++            }
++        }
++
++        pub fn file_type(&self) -> FileType {
++            match self {
++                Self::Real(m) => FileType::Real(m.file_type()),
++                Self::Virtual(m) => FileType::Virtual(m.file_type()),
++            }
++        }
++
++        pub fn modified(&self) -> io::Result<SystemTime> {
++            match self {
++                Self::Real(m) => m.modified(),
++                Self::Virtual(_) => Ok(SystemTime::UNIX_EPOCH),
++            }
++        }
++    }
++
++    pub enum DirEntry {
++        Real(::std::fs::DirEntry),
++        Virtual(vfs::DirEntry),
++    }
++
++    impl DirEntry {
++        pub fn path(&self) -> PathBuf {
++            match self {
++                Self::Real(e) => e.path(),
++                Self::Virtual(e) => e.path(),
++            }
++        }
++
++        pub fn file_name(&self) -> OsString {
++            match self {
++                Self::Real(e) => e.file_name(),
++                Self::Virtual(e) => e.file_name(),
++            }
++        }
++
++        pub fn metadata(&self) -> io::Result<Metadata> {
++            match self {
++                Self::Real(e) => e.metadata().map(Metadata::Real),
++                Self::Virtual(e) => e.metadata().map(Metadata::Virtual),
++            }
++        }
++
++        pub fn file_type(&self) -> io::Result<FileType> {
++            match self {
++                Self::Real(e) => e.file_type().map(FileType::Real),
++                Self::Virtual(e) => e.file_type().map(FileType::Virtual),
++            }
++        }
++    }
++
++    pub enum ReadDir {
++        Real(::std::fs::ReadDir),
++        Virtual(::std::vec::IntoIter<io::Result<vfs::DirEntry>>),
++    }
++
++    impl Iterator for ReadDir {
++        type Item = io::Result<DirEntry>;
++
++        fn next(&mut self) -> Option<Self::Item> {
++            match self {
++                Self::Real(it) => it.next().map(|res| res.map(DirEntry::Real)),
++                Self::Virtual(it) => it.next().map(|res| res.map(DirEntry::Virtual)),
++            }
++        }
++    }
++
++    pub fn metadata<P: AsRef<Path>>(path: P) -> io::Result<Metadata> {
++        if active() {
++            vfs::metadata(path).map(Metadata::Virtual)
++        } else {
++            ::std::fs::metadata(path).map(Metadata::Real)
++        }
++    }
++
++    pub fn symlink_metadata<P: AsRef<Path>>(path: P) -> io::Result<Metadata> {
++        if active() {
++            vfs::symlink_metadata(path).map(Metadata::Virtual)
++        } else {
++            ::std::fs::symlink_metadata(path).map(Metadata::Real)
++        }
++    }
++
++    pub fn read_dir<P: AsRef<Path>>(path: P) -> io::Result<ReadDir> {
++        if active() {
++            vfs::read_dir(path).map(ReadDir::Virtual)
++        } else {
++            ::std::fs::read_dir(path).map(ReadDir::Real)
++        }
++    }
++
++    pub fn read<P: AsRef<Path>>(path: P) -> io::Result<Vec<u8>> {
++        if active() { vfs::read(path) } else { ::std::fs::read(path) }
++    }
++
++    pub fn read_to_string<P: AsRef<Path>>(path: P) -> io::Result<String> {
++        if active() { vfs::read_to_string(path) } else { ::std::fs::read_to_string(path) }
++    }
++
++    pub fn write<P: AsRef<Path>, C: AsRef<[u8]>>(path: P, contents: C) -> io::Result<()> {
++        if active() { vfs::write(path, contents) } else { ::std::fs::write(path, contents) }
++    }
++
++    pub fn create_dir<P: AsRef<Path>>(path: P) -> io::Result<()> {
++        if active() { vfs::create_dir(path) } else { ::std::fs::create_dir(path) }
++    }
++
++    pub fn create_dir_all<P: AsRef<Path>>(path: P) -> io::Result<()> {
++        if active() { vfs::create_dir_all(path) } else { ::std::fs::create_dir_all(path) }
++    }
++
++    pub fn remove_dir<P: AsRef<Path>>(path: P) -> io::Result<()> {
++        if active() { vfs::remove_dir(path) } else { ::std::fs::remove_dir(path) }
++    }
++
++    pub fn remove_dir_all<P: AsRef<Path>>(path: P) -> io::Result<()> {
++        if active() { vfs::remove_dir_all(path) } else { ::std::fs::remove_dir_all(path) }
++    }
++
++    pub fn remove_file<P: AsRef<Path>>(path: P) -> io::Result<()> {
++        if active() { vfs::remove_file(path) } else { ::std::fs::remove_file(path) }
++    }
++
++    pub fn rename<P: AsRef<Path>, Q: AsRef<Path>>(from: P, to: Q) -> io::Result<()> {
++        if active() { vfs::rename(from, to) } else { ::std::fs::rename(from, to) }
++    }
++
++    pub fn canonicalize<P: AsRef<Path>>(path: P) -> io::Result<PathBuf> {
++        if active() { vfs::canonicalize(path) } else { ::std::fs::canonicalize(path) }
++    }
++
++    pub fn copy<P: AsRef<Path>, Q: AsRef<Path>>(from: P, to: Q) -> io::Result<u64> {
++        if active() { vfs::copy(from, to) } else { ::std::fs::copy(from, to) }
++    }
++}
 diff --git a/crates/store/src/tree.rs b/crates/store/src/tree.rs
-index c8529d7..79a4b42 100644
+index c8529d7..b2f75a5 100644
 --- a/crates/store/src/tree.rs
 +++ b/crates/store/src/tree.rs
 @@ -88,7 +88,7 @@ pub(crate) fn raw_title(format: PageFormat, text: &str) -> Option<String> {
@@ -1313,15 +1892,16 @@ index c8529d7..79a4b42 100644
              .map(|p| (folder_name(&p), p))
              .filter(|(n, _)| n != "assets" && !n.starts_with('.'))
              .map(|(n, p)| (read_node(&p).map(|i| i.order).unwrap_or(0), n, p))
-@@ -310,3 +310,6 @@ mod tests {
+@@ -310,3 +310,7 @@ mod tests {
          assert_eq!(branches.len(), 11);
      }
  }
 +
 +// Playground's browser build: files (patches/onenote.yaml).
 +#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
++#[cfg(all(not(target_arch = "wasm32"), test))] use crate::test_std as std;
 diff --git a/crates/text/src/lib.rs b/crates/text/src/lib.rs
-index 96884af..7938a39 100644
+index 7956a2e..a1a383a 100644
 --- a/crates/text/src/lib.rs
 +++ b/crates/text/src/lib.rs
 @@ -43,7 +43,8 @@ pub mod fonts {
@@ -1335,10 +1915,10 @@ index 96884af..7938a39 100644
      /// Twemoji Mozilla, 1.4 MB: the emoji in colour. It is the last resort for a machine with no emoji
      /// font of its own; it is registered apart from [`ALL`], ahead of those faces.
 diff --git a/crates/ui-egui/Cargo.toml b/crates/ui-egui/Cargo.toml
-index e0473da..d30ebe0 100644
+index e977ae0..6384640 100644
 --- a/crates/ui-egui/Cargo.toml
 +++ b/crates/ui-egui/Cargo.toml
-@@ -75,7 +75,6 @@ clipboard-win = "5.4.1"
+@@ -76,7 +76,6 @@ same-file = "1.0.6"
  # `clipboard.android.rs`, `filepicker.android.rs` and `java.android.rs`).
  [target.'cfg(not(target_os = "android"))'.dependencies]
  rfd = { workspace = true }
@@ -1346,7 +1926,7 @@ index e0473da..d30ebe0 100644
  
  # The APK's Java activity (android/java), reached with safe calls only: android-activity sets up
  # this version's JavaVM singleton and the app's class loader before android_main runs, so no
-@@ -118,3 +117,13 @@ egui-wgpu = "0.37"
+@@ -119,3 +118,13 @@ egui-wgpu = "0.37"
  # build dependencies, which download nothing.
  [target.'cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))'.dependencies]
  craft-print = { git = "https://github.com/storytold/craft-libs", rev = "60ede99985ef1e5df87a2aca66ed538eb23dec99" }
@@ -1361,10 +1941,84 @@ index e0473da..d30ebe0 100644
 +js-sys = "0.3"
 +getrandom = { version = "0.3", features = ["wasm_js"] }
 diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
-index 87475e4..cb65c92 100644
+index 24b226d..0b73de4 100644
 --- a/crates/ui-egui/src/app.rs
 +++ b/crates/ui-egui/src/app.rs
-@@ -3091,7 +3091,7 @@ impl NoteCraftApp {
+@@ -1341,6 +1341,7 @@ struct PendingFormat {
+ }
+ 
+ struct Editor {
++    editor_id: u64,
+     #[cfg(target_os = "android")]
+     drop_identity: u64,
+     /// Keep the blank-page inset stable as the first text box or ink stroke appears.
+@@ -2321,6 +2322,42 @@ const HIDE_AUTHORS_KEY: &str = "hide_authors";
+ /// The version `--new-version` shows when no version is given. It is never downloaded.
+ pub const SIMULATED_NEW_VERSION: &str = "0.0.99";
+ 
++enum PendingCutTarget {
++    Across(pageedit::Across),
++    Caret {
++        block: usize,
++        cell: Option<(usize, usize)>,
++        span: Option<(usize, usize)>,
++        selection: (usize, usize),
++        text: String,
++    },
++    Container(crate::containers::ContainerCut),
++}
++
++struct PendingCut {
++    token: u64,
++    editor_id: u64,
++    page_dir: PathBuf,
++    generation: u64,
++    body: String,
++    blocks: Vec<notecraft_formats::Block>,
++    boxes: Vec<notecraft_model::container::Container>,
++    across: Option<pageedit::Across>,
++    target: PendingCutTarget,
++}
++
++#[derive(Clone, PartialEq)]
++struct PendingPaste {
++    editor_id: u64,
++    page_dir: PathBuf,
++    generation: u64,
++    body: String,
++    blocks: Vec<notecraft_formats::Block>,
++    boxes: Vec<notecraft_model::container::Container>,
++    across: Option<pageedit::Across>,
++    caret: Option<(usize, Option<(usize, usize)>, Option<(usize, usize)>, (usize, usize), String)>,
++}
++
+ pub struct NoteCraftApp {
+     window_requests: Vec<crate::windows::Request>,
+     secondary_window: bool,
+@@ -2682,6 +2719,12 @@ pub struct NoteCraftApp {
+     pending_copy: Option<String>,
+     /// Matching HTML flavor for the same copied item, when one is available.
+     pending_copy_html: Option<String>,
++    /// Deferred Cut waiting for an async browser clipboard write to succeed before deleting text.
++    pending_cut: Option<PendingCut>,
++    /// Token of an in-flight async browser Copy so status only reports "Copied" on success.
++    pending_copy_token: Option<u64>,
++    /// Target snapshot for an in-flight async browser Paste so it never lands after moving away.
++    pending_paste: Option<PendingPaste>,
+     keyboard_paste_requested: bool,
+     /// The queued paste is Ctrl+Shift+V, the text only (issue #535).
+     keyboard_paste_plain: bool,
+@@ -3029,6 +3072,9 @@ impl NoteCraftApp {
+             theme_window: false,
+             pending_copy: None,
+             pending_copy_html: None,
++            pending_cut: None,
++            pending_copy_token: None,
++            pending_paste: None,
+             keyboard_paste_requested: false,
+             keyboard_paste_plain: false,
+             backstage: None,
+@@ -3315,7 +3361,7 @@ impl NoteCraftApp {
          } else {
              self.session.root().join(saved.replace('/', std::path::MAIN_SEPARATOR_STR))
          };
@@ -1373,16 +2027,102 @@ index 87475e4..cb65c92 100644
              return;
          }
          // NoteCraft closed while this page was being shown, last time: opening it again would
-@@ -8178,7 +8178,7 @@ impl NoteCraftApp {
-                     if let Some(session) = std::fs::read_dir(&root)
-                         .ok()
-                         .and_then(|r| r.filter_map(Result::ok).find(|e| e.file_type().map(|t| t.is_dir()).unwrap_or(false)))
+@@ -4789,6 +4835,35 @@ impl NoteCraftApp {
+     /// Tells the user about a problem. The status line always says it. A box says it too, unless
+     /// the user has asked not to see alerts with this `key` again this session; a box that is
+     /// already open is not replaced, the next alert waits its turn in a queue.
++    /// Clears the "handed to your browser for download" notice and records the error inline when
++    /// the browser rejects an export download.
++    fn queue_portable_download(&mut self, portable: &mut crate::portable::Choice) {
++        if let Some(downloads) = self.file_downloads.as_mut()
++            && let Some(prepared) = self.session.reviewed_export()
++        {
++            match crate::portable::archive(prepared) {
++                Ok(bytes) => {
++                    downloads.push(FileDownload {
++                        name: format!("{}-export.zip", prepared.notebook_name()),
++                        mime: "application/zip",
++                        bytes,
++                    });
++                    portable.selection.result = None;
++                    portable.downloaded = true;
++                }
++                Err(e) => {
++                    portable.downloaded = false;
++                    portable.selection.result = Some(Err(e.to_string()));
++                }
++            }
++        }
++    }
++
++    pub fn export_download_failed(&mut self, message: &str) {
++        self.portable.downloaded = false;
++        self.portable.selection.result = Some(Err(message.to_string()));
++    }
++
+     pub fn alert(&mut self, key: &str, title: &str, message: &str) {
+         self.status = message.to_string();
+         self.status_is_error = true;
+@@ -6293,7 +6368,15 @@ impl NoteCraftApp {
+             self.ink_text_tap = None;
+             self.ink_text_targets.clear();
+             self.touch.cancel_text_taps();
++            let cut_cancelled = self.pending_cut.take().is_some();
++            self.pending_paste = None;
++            let editor_id = {
++                use std::sync::atomic::{AtomicU64, Ordering};
++                static NEXT_EDITOR_ID: AtomicU64 = AtomicU64::new(1);
++                NEXT_EDITOR_ID.fetch_add(1, Ordering::Relaxed)
++            };
+             self.editor = Some(Editor {
++                editor_id,
+                 #[cfg(target_os = "android")]
+                 drop_identity: {
+                     use std::sync::atomic::{AtomicU64, Ordering};
+@@ -6392,7 +6475,9 @@ impl NoteCraftApp {
+             if refresh_tags {
+                 self.refresh_tags();
+             }
+-            if migrated.is_ok() {
++            if cut_cancelled {
++                self.say(Self::cut_cancelled_message());
++            } else if migrated.is_ok() {
+                 self.say(crate::tl_id!("ui.opened"));
+             }
+             self.page_revision = crate::windows::Revision::read(dir).ok();
+@@ -8971,7 +9056,7 @@ impl NoteCraftApp {
+                 }
+                 backstage::Act::ExportTelemetry(session) => {
+                     if let Some(id) = session.file_name()
 -                        && let Some(destination) = rfd::FileDialog::new()
 +                        && let Some(destination) = playground_rfd::FileDialog::new()
                              .set_title(crate::tl_id!("ui.export_telemetry_zip"))
-                             .set_file_name(format!("notecraft-{}-telemetry.zip", session.file_name().to_string_lossy()))
+                             .set_file_name(format!("notecraft-{}-telemetry.zip", id.to_string_lossy()))
                              .save_file()
-@@ -8471,7 +8471,7 @@ impl NoteCraftApp {
+@@ -9027,20 +9112,8 @@ impl NoteCraftApp {
+                     }
+                 }
+                 crate::portable::Act::Write => {
+-                    if let Some(downloads) = self.file_downloads.as_mut() {
+-                        if let Some(prepared) = self.session.reviewed_export() {
+-                            match crate::portable::archive(prepared) {
+-                                Ok(bytes) => {
+-                                    downloads.push(FileDownload {
+-                                        name: format!("{}-export.zip", prepared.notebook_name()),
+-                                        mime: "application/zip",
+-                                        bytes,
+-                                    });
+-                                    portable.downloaded = true;
+-                                }
+-                                Err(e) => portable.selection.result = Some(Err(e.to_string())),
+-                            }
+-                        }
++                    if self.file_downloads.is_some() {
++                        self.queue_portable_download(&mut portable);
+                     } else {
+                         portable.selection.result =
+                             Some(match self.session.run("export.write", &params(&[("folder", portable.selection.folder.trim())])) {
+@@ -9271,7 +9344,7 @@ impl NoteCraftApp {
              return;
          }
          let Some(picked) =
@@ -1391,7 +2131,7 @@ index 87475e4..cb65c92 100644
          else {
              return;
          };
-@@ -8568,7 +8568,7 @@ impl NoteCraftApp {
+@@ -9380,7 +9453,7 @@ impl NoteCraftApp {
              self.browse(crate::tl_id!("ui.choose_a_onenote_notebook_folder"), crate::browse::Want::Folder, None, Picked::Import);
              return;
          }
@@ -1400,7 +2140,7 @@ index 87475e4..cb65c92 100644
          if let Some(backup) = notecraft_import::discover::default_source() {
              dialog = dialog.set_directory(backup);
          }
-@@ -8581,7 +8581,7 @@ impl NoteCraftApp {
+@@ -9393,7 +9466,7 @@ impl NoteCraftApp {
              self.browse(crate::tl_id!("ui.choose_a_file_to_import"), crate::browse::Want::File(Vec::new()), None, Picked::Import);
              return;
          }
@@ -1409,7 +2149,16 @@ index 87475e4..cb65c92 100644
          if let Some(backup) = notecraft_import::discover::default_source() {
              dialog = dialog.set_directory(backup);
          }
-@@ -9545,7 +9545,7 @@ impl NoteCraftApp {
+@@ -9454,7 +9527,7 @@ impl NoteCraftApp {
+             self.browse(crate::tl_id!("ui.choose_an_obsidian_vault_folder"), crate::browse::Want::Folder, None, Picked::ImportObsidian);
+             return;
+         }
+-        let dialog = rfd::FileDialog::new().set_title(crate::tl_id!("ui.choose_an_obsidian_vault_folder"));
++        let dialog = playground_rfd::FileDialog::new().set_title(crate::tl_id!("ui.choose_an_obsidian_vault_folder"));
+         let Some(source) = dialog.pick_folder() else { return };
+         self.import_obsidian_source(source);
+     }
+@@ -10446,7 +10519,7 @@ impl NoteCraftApp {
                      self.browse(crate::tl_id!("ui.choose_a_pdf_or_office_document_to_print_out"), want, None, Picked::Printout { dir });
                      return;
                  }
@@ -1418,7 +2167,7 @@ index 87475e4..cb65c92 100644
                      crate::tl_id!("ui.pdf_and_office_documents"),
                      &["pdf", "doc", "docx", "ppt", "pptx", "xls", "xlsx", "odt", "odp", "ods", "rtf"],
                  );
-@@ -9568,7 +9568,7 @@ impl NoteCraftApp {
+@@ -10469,7 +10542,7 @@ impl NoteCraftApp {
                      self.browse(title, want, None, Picked::Attach { dir });
                      return;
                  }
@@ -1427,15 +2176,562 @@ index 87475e4..cb65c92 100644
                      crate::tl_id!("ui.choose_a_picture")
                  } else {
                      crate::tl_id!("ui.choose_a_file_to_attach")
-@@ -10160,6 +10160,7 @@ impl NoteCraftApp {
+@@ -10704,7 +10777,7 @@ impl NoteCraftApp {
+                 self.status_is_error = false;
+             }
+             ribbon::Act::Tag(tag) => self.apply_tag(tag),
+-            ribbon::Act::Clipboard(which) => self.clipboard(which),
++            ribbon::Act::Clipboard(which) => self.clipboard_now(which),
+             ribbon::Act::Paste => self.paste_here(),
+             ribbon::Act::PastePlain => self.paste_plain(),
+             ribbon::Act::PasteMerge => self.paste_merged(),
+@@ -11080,6 +11153,12 @@ impl NoteCraftApp {
      /// clipper never arrived and Ctrl+V did nothing at all. The clipboard is read here
      /// directly instead.
      fn paste_here(&mut self) {
-+        #[cfg(target_arch = "wasm32")] if let Some(note) = crate::clipboard::arboard::ask() { return self.say(note); }
++        #[cfg(target_arch = "wasm32")]
++        if let Some(note) = crate::clipboard::arboard::ask() {
++            self.pending_paste = self.snapshot_pending_paste();
++            return self.say(note);
++        }
++        self.pending_paste = None;
          let Some(dir) = self.editor.as_ref().map(|e| e.dir.clone()) else {
              self.say(crate::tl_id!("ui.open_a_page_first"));
              return;
-@@ -16827,7 +16828,7 @@ impl NoteCraftApp {
+@@ -14214,7 +14293,7 @@ impl NoteCraftApp {
+                         && !matches!(e, egui::Event::Key { key: Key::C | Key::X, modifiers, .. } if modifiers.command || modifiers.ctrl)
+                 })
+             });
+-            self.clipboard(if cut || cut_event { "cut" } else { "copy" });
++            self.clipboard_now(if cut || cut_event { "cut" } else { "copy" });
+             if !(paste || all) {
+                 return;
+             }
+@@ -14240,10 +14319,10 @@ impl NoteCraftApp {
+         }
+         let ours = self.words_are_ours();
+         if copy && ours && !handled_page_clipboard {
+-            self.clipboard("copy");
++            self.clipboard_now("copy");
+         }
+         if cut && ours && !handled_page_clipboard {
+-            self.clipboard("cut");
++            self.clipboard_now("cut");
+         }
+         // A screenshot has no text for egui's text widget to consume. Route every Ctrl+V
+         // through the same paste path; it reads the image clipboard exactly once. Probing
+@@ -14460,8 +14539,285 @@ impl NoteCraftApp {
+         self.say(crate::tl_id!("ui.paragraph_selected"));
+     }
+ 
+-    fn clipboard(&mut self, which: &str) {
++    /// Writes copied content to the clipboard, reporting whether it finished synchronously,
++    /// started asynchronously, or failed immediately.
++    fn deliver_copy(&mut self, html: Option<&str>, text: &str) -> crate::clipboard::WriteOutcome {
++        self.clipboard.write_copy(html, text)
++    }
++
++    fn apply_across_cut(&mut self, open: pageedit::Across) {
+         let Some(ed) = self.editor.as_mut() else { return };
++        // The page before the cut is a step of its own, widths and justification with
++        // it, so Undo puts them back with the paragraphs.
++        Self::remember_step(ed);
++        let before = ed.blocks.len();
++        let (block, at) = pageedit::delete_span(&mut ed.blocks, open);
++        let marks = ed.blocks_removed(block + 1..block + 1 + before.saturating_sub(ed.blocks.len()));
++        let text = ed.blocks.get(block).map(pageedit::caret_text).unwrap_or_default();
++        ed.caret =
++            Some(pageedit::Caret { block, text, focus: true, selection: (at, at), place: Some(at), cell: None, span: None, inline: None });
++        ed.across = None;
++        ed.rebuild_body();
++        Self::mark_dirty_from_blocks(ed);
++        Self::remember_edit(ed);
++        self.save_block_marks(marks);
++    }
++
++    fn apply_caret_cut(&mut self) {
++        let Some(ed) = self.editor.as_mut() else { return };
++        Self::remember_step(ed);
++        let Some(caret) = ed.caret.as_mut() else { return };
++        let (text, at) = pageedit::insert_at_caret(&caret.text, caret.selection, "");
++        caret.text = text;
++        caret.selection = (at, at);
++        caret.place = Some(at);
++        caret.focus = true;
++        if let Some(b) = ed.blocks.get_mut(caret.block) {
++            caret.write(b);
++        }
++        ed.rebuild_body();
++        Self::mark_dirty_from_blocks(ed);
++        Self::remember_edit(ed);
++    }
++
++    fn cut_cancelled_message() -> String {
++        crate::tl!("Cut did not remove anything because the page or selection changed; the text may already be on the clipboard.").to_string()
++    }
++
++    fn copy_failed_message() -> String {
++        crate::tl!("Could not copy to the clipboard.").to_string()
++    }
++
++    fn container_cut_matches_editor(ed: &Editor, cut: &crate::containers::ContainerCut) -> bool {
++        ed.boxes.get(cut.index) == Some(&cut.container)
++            && ed.blocks.get(notecraft_model::container::blocks_of(&ed.boxes, cut.index)) == Some(cut.blocks.as_slice())
++    }
++
++    fn apply_container_cut(&mut self, ctx: Option<&egui::Context>, cut: &crate::containers::ContainerCut) -> bool {
++        let Some(ed) = self.editor.as_mut() else { return false };
++        if !ed.writable || ed.locked || !Self::container_cut_matches_editor(ed, cut) {
++            return false;
++        }
++        Self::remember_step(ed);
++        let gone = notecraft_model::container::blocks_of(&ed.boxes, cut.index);
++        if !crate::containers::remove_container(&mut ed.blocks, &mut ed.boxes, cut.index) {
++            return false;
++        }
++        let cols_changed = ed.columns.remove_blocks(gone.clone());
++        let justified_changed = ed.justified.remove_blocks(gone);
++        ed.caret = None;
++        ed.across = None;
++        ed.arranged = true;
++        if let Some(ctx) = ctx {
++            crate::containers::select_boxes(ctx, &ed.dir, &[]);
++        }
++        let (_, (cols_ink, just_ink)) = Self::name_ink(ed);
++        ed.rebuild_body();
++        Self::mark_dirty_from_blocks(ed);
++        Self::remember_edit(ed);
++        let path = ed.dir.to_string_lossy().into_owned();
++        let save_cols = (cols_changed || cols_ink).then(|| (path.clone(), notecraft_model::tablecols::write(&ed.columns)));
++        let save_justified = (justified_changed || just_ink).then(|| (path, notecraft_model::justify::write(&ed.justified)));
++        if let Some((path, line)) = save_cols {
++            self.run("page.columns", &params(&[("path", &path), ("widths", &line)]));
++        }
++        if let Some((path, line)) = save_justified {
++            self.run("page.justified", &params(&[("path", &path), ("blocks", &line)]));
++        }
++        true
++    }
++
++    fn snapshot_pending_paste(&self) -> Option<PendingPaste> {
++        let ed = self.editor.as_ref()?;
++        Some(PendingPaste {
++            editor_id: ed.editor_id,
++            page_dir: ed.dir.clone(),
++            generation: ed.generation,
++            body: ed.body.clone(),
++            blocks: ed.blocks.clone(),
++            boxes: ed.boxes.clone(),
++            across: ed.across,
++            caret: ed.caret.as_ref().map(|c| (c.block, c.cell, c.span, c.selection, c.text.clone())),
++        })
++    }
++
++    fn pending_paste_matches(&self, ctx: Option<&egui::Context>, pending: &PendingPaste) -> bool {
++        if ctx.is_some_and(|c| c.input(|i| !i.focused)) {
++            return false;
++        }
++        if self.dialog.is_some() || self.own_modal_open() || self.custom_tags.is_some() || self.backstage.is_some() || self.show_source {
++            return false;
++        }
++        let Some(ed) = self.editor.as_ref() else { return false };
++        ed.writable
++            && !ed.locked
++            && ed.editor_id == pending.editor_id
++            && ed.dir == pending.page_dir
++            && ed.generation == pending.generation
++            && ed.body == pending.body
++            && ed.blocks == pending.blocks
++            && ed.boxes == pending.boxes
++            && ed.across == pending.across
++            && ed.caret.as_ref().map(|c| (c.block, c.cell, c.span, c.selection, c.text.clone())) == pending.caret
++    }
++
++    #[cfg_attr(not(target_arch = "wasm32"), allow(dead_code))]
++    fn finish_arrived_paste(&mut self, ctx: Option<&egui::Context>) -> bool {
++        let Some(pending) = self.pending_paste.take() else {
++            return false;
++        };
++        if !self.pending_paste_matches(ctx, &pending) {
++            return false;
++        }
++        self.paste_here();
++        true
++    }
++
++    fn pending_cut_matches(&self, ctx: Option<&egui::Context>, pending: &PendingCut) -> bool {
++        if ctx.is_some_and(|c| c.input(|i| !i.focused)) {
++            return false;
++        }
++        if self.dialog.is_some() || self.own_modal_open() || self.custom_tags.is_some() || self.backstage.is_some() || self.show_source {
++            return false;
++        }
++        let Some(ed) = self.editor.as_ref() else { return false };
++        if !ed.writable
++            || ed.locked
++            || ed.editor_id != pending.editor_id
++            || ed.dir != pending.page_dir
++            || ed.generation != pending.generation
++            || ed.body != pending.body
++            || ed.blocks != pending.blocks
++            || ed.boxes != pending.boxes
++            || ed.across != pending.across
++        {
++            return false;
++        }
++        match &pending.target {
++            PendingCutTarget::Across(open) => ed.across == Some(*open),
++            PendingCutTarget::Caret { block, cell, span, selection, text } => {
++                ed.caret.as_ref().is_some_and(|c| {
++                    c.block == *block
++                        && c.cell == *cell
++                        && c.span == *span
++                        && c.selection == *selection
++                        && c.text == *text
++                })
++            }
++            PendingCutTarget::Container(cut) => {
++                ed.caret.is_none()
++                    && Self::container_cut_matches_editor(ed, cut)
++                    && ctx.is_none_or(|c| crate::containers::selected_boxes(c, &ed.dir) == [cut.index])
++            }
++        }
++    }
++
++    fn drop_stale_pending_cut(&mut self, ctx: Option<&egui::Context>) {
++        if self.pending_cut.as_ref().is_some_and(|pending| !self.pending_cut_matches(ctx, pending)) {
++            self.pending_cut = None;
++            self.say(Self::cut_cancelled_message());
++        }
++        if self.pending_paste.as_ref().is_some_and(|pending| !self.pending_paste_matches(ctx, pending)) {
++            self.pending_paste = None;
++        }
++    }
++
++    fn finish_pending_cut(&mut self, ctx: Option<&egui::Context>, pending: PendingCut) {
++        if !self.pending_cut_matches(ctx, &pending) {
++            self.say(Self::cut_cancelled_message());
++            return;
++        }
++        match pending.target {
++            PendingCutTarget::Across(open) => {
++                self.apply_across_cut(open);
++                self.say(crate::tl_id!("ui.cut"));
++            }
++            PendingCutTarget::Caret { .. } => {
++                self.apply_caret_cut();
++                self.say(crate::tl_id!("ui.cut"));
++            }
++            PendingCutTarget::Container(ref cut) => {
++                if self.apply_container_cut(ctx, cut) {
++                    self.say(crate::tl_id!("ui.cut"));
++                } else {
++                    self.say(Self::cut_cancelled_message());
++                }
++            }
++        }
++    }
++
++    /// Routes egui's own clipboard commands (such as title/search TextEdit CopyText) through
++    /// this app's single clipboard writer so every copy or cut advances the same generation counter.
++    pub fn take_egui_clipboard_commands(&mut self, ctx: &egui::Context) {
++        let mut copy_text: Option<String> = None;
++        let mut saw_copy_image = false;
++        ctx.output_mut(|o| {
++            o.commands.retain(|cmd| match cmd {
++                egui::OutputCommand::CopyText(text) => {
++                    copy_text = Some(text.clone());
++                    false
++                }
++                egui::OutputCommand::CopyImage(_) => {
++                    saw_copy_image = true;
++                    true
++                }
++                _ => true,
++            });
++        });
++        if let Some(text) = copy_text {
++            self.pending_cut = None;
++            self.pending_copy_token = None;
++            match self.deliver_copy(None, &text) {
++                crate::clipboard::WriteOutcome::Written => {}
++                crate::clipboard::WriteOutcome::Pending(token) => {
++                    self.pending_copy_token = Some(token);
++                }
++                crate::clipboard::WriteOutcome::Failed => {
++                    self.complain(&Self::copy_failed_message());
++                }
++            }
++        } else if saw_copy_image {
++            self.pending_cut = None;
++            self.pending_copy_token = None;
++            #[cfg(target_arch = "wasm32")]
++            crate::clipboard::arboard::advance_generation();
++        }
++    }
++
++    fn poll_clipboard_writes(&mut self, ctx: Option<&egui::Context>) {
++        self.drop_stale_pending_cut(ctx);
++        while let Some(result) = self.clipboard.take_write_result() {
++            if self.pending_cut.as_ref().is_some_and(|pending| pending.token == result.token) {
++                let pending = self.pending_cut.take();
++                if result.ok {
++                    if let Some(pending) = pending {
++                        self.finish_pending_cut(ctx, pending);
++                    }
++                } else {
++                    self.complain(&Self::copy_failed_message());
++                }
++            } else if self.pending_copy_token == Some(result.token) {
++                self.pending_copy_token = None;
++                if result.ok {
++                    self.say(crate::tl_id!("ui.copied"));
++                } else {
++                    self.complain(&Self::copy_failed_message());
++                }
++            }
++        }
++    }
++
++    #[cfg(test)]
++    fn clipboard(&mut self, which: &str) {
++        self.clipboard_with_delivery(which, false);
++    }
++
++    fn clipboard_now(&mut self, which: &str) {
++        self.clipboard_with_delivery(which, true);
++    }
++
++    fn clipboard_with_delivery(&mut self, which: &str, deliver_now: bool) {
++        let Some(ed) = self.editor.as_ref() else { return };
+         let cut = which == "cut" && ed.writable && !ed.locked;
+         // A selection that runs across blocks is not any one block's, so it is taken from
+         // the blocks themselves. Cut takes the words out and joins what is left.
+@@ -14472,23 +14828,53 @@ impl NoteCraftApp {
+                 return;
+             }
+             let Some(copied) = pageedit::copied_span(&ed.blocks, open) else { return };
+-            self.pending_copy = Some(notecraft_formats::render::blocks_to_text(&copied));
+-            self.pending_copy_html = Some(notecraft_formats::render::blocks_to_html(&copied));
++            let text = notecraft_formats::render::blocks_to_text(&copied);
++            let html = notecraft_formats::render::blocks_to_html(&copied);
++            let snapshot = cut.then(|| PendingCut {
++                token: 0,
++                editor_id: ed.editor_id,
++                page_dir: ed.dir.clone(),
++                generation: ed.generation,
++                body: ed.body.clone(),
++                blocks: ed.blocks.clone(),
++                boxes: ed.boxes.clone(),
++                across: ed.across,
++                target: PendingCutTarget::Across(open),
++            });
++            if deliver_now {
++                self.pending_copy = None;
++                self.pending_copy_html = None;
++                match self.deliver_copy(Some(&html), &text) {
++                    crate::clipboard::WriteOutcome::Written => {
++                        self.pending_cut = None;
++                        self.pending_copy_token = None;
++                    }
++                    crate::clipboard::WriteOutcome::Pending(token) => {
++                        if let Some(mut pending) = snapshot {
++                            pending.token = token;
++                            self.pending_cut = Some(pending);
++                            self.pending_copy_token = None;
++                        } else {
++                            self.pending_cut = None;
++                            self.pending_copy_token = Some(token);
++                        }
++                        return;
++                    }
++                    crate::clipboard::WriteOutcome::Failed => {
++                        self.pending_cut = None;
++                        self.pending_copy_token = None;
++                        self.complain(&Self::copy_failed_message());
++                        return;
++                    }
++                }
++            } else {
++                self.pending_cut = None;
++                self.pending_copy_token = None;
++                self.pending_copy = Some(text);
++                self.pending_copy_html = Some(html);
++            }
+             if cut {
+-                // The page before the cut is a step of its own, widths and justification with
+-                // it, so Undo puts them back with the paragraphs.
+-                Self::remember_step(ed);
+-                let before = ed.blocks.len();
+-                let (block, at) = pageedit::delete_span(&mut ed.blocks, open);
+-                let marks = ed.blocks_removed(block + 1..block + 1 + before.saturating_sub(ed.blocks.len()));
+-                let text = ed.blocks.get(block).map(pageedit::caret_text).unwrap_or_default();
+-                ed.caret =
+-                    Some(pageedit::Caret { block, text, focus: true, selection: (at, at), place: Some(at), cell: None, span: None, inline: None });
+-                ed.across = None;
+-                ed.rebuild_body();
+-                Self::mark_dirty_from_blocks(ed);
+-                Self::remember_edit(ed);
+-                self.save_block_marks(marks);
++                self.apply_across_cut(open);
+             }
+             self.say(if cut { crate::tl_id!("ui.cut") } else { crate::tl_id!("ui.copied") });
+             return;
+@@ -14506,22 +14892,59 @@ impl NoteCraftApp {
+             return;
+         }
+         let Some(copied) = ed.blocks.get(caret.block).and_then(|block| caret.copied_blocks(block)) else { return };
+-        self.pending_copy = Some(notecraft_formats::render::blocks_to_text(&copied));
+-        self.pending_copy_html = Some(notecraft_formats::render::blocks_to_html(&copied));
+-        if cut {
+-            Self::remember_step(ed);
+-            let Some(caret) = ed.caret.as_mut() else { return };
+-            let (text, at) = pageedit::insert_at_caret(&caret.text, caret.selection, "");
+-            caret.text = text;
+-            caret.selection = (at, at);
+-            caret.place = Some(at);
+-            caret.focus = true;
+-            if let Some(b) = ed.blocks.get_mut(caret.block) {
+-                caret.write(b);
++        let text = notecraft_formats::render::blocks_to_text(&copied);
++        let html = notecraft_formats::render::blocks_to_html(&copied);
++        let snapshot = cut.then(|| PendingCut {
++            token: 0,
++            editor_id: ed.editor_id,
++            page_dir: ed.dir.clone(),
++            generation: ed.generation,
++            body: ed.body.clone(),
++            blocks: ed.blocks.clone(),
++            boxes: ed.boxes.clone(),
++            across: ed.across,
++            target: PendingCutTarget::Caret {
++                block: caret.block,
++                cell: caret.cell,
++                span: caret.span,
++                selection: caret.selection,
++                text: caret.text.clone(),
++            },
++        });
++        if deliver_now {
++            self.pending_copy = None;
++            self.pending_copy_html = None;
++            match self.deliver_copy(Some(&html), &text) {
++                crate::clipboard::WriteOutcome::Written => {
++                    self.pending_cut = None;
++                    self.pending_copy_token = None;
++                }
++                crate::clipboard::WriteOutcome::Pending(token) => {
++                    if let Some(mut pending) = snapshot {
++                        pending.token = token;
++                        self.pending_cut = Some(pending);
++                        self.pending_copy_token = None;
++                    } else {
++                        self.pending_cut = None;
++                        self.pending_copy_token = Some(token);
++                    }
++                    return;
++                }
++                crate::clipboard::WriteOutcome::Failed => {
++                    self.pending_cut = None;
++                    self.pending_copy_token = None;
++                    self.complain(&Self::copy_failed_message());
++                    return;
++                }
+             }
+-            ed.rebuild_body();
+-            Self::mark_dirty_from_blocks(ed);
+-            Self::remember_edit(ed);
++        } else {
++            self.pending_cut = None;
++            self.pending_copy_token = None;
++            self.pending_copy = Some(text);
++            self.pending_copy_html = Some(html);
++        }
++        if cut {
++            self.apply_caret_cut();
+         }
+         self.say(if cut { crate::tl_id!("ui.cut") } else { crate::tl_id!("ui.copied") });
+     }
+@@ -17229,6 +17652,8 @@ impl NoteCraftApp {
+         let mut code = std::mem::take(&mut self.code);
+         let mut save_cols: Option<(String, String)> = None;
+         let mut save_justified: Option<(String, String)> = None;
++        let mut box_copy: Option<(String, String)> = None;
++        let mut box_cut: Option<crate::containers::ContainerCut> = None;
+         // A link clicked in the page this frame, followed once the page's borrow is over.
+         let mut follow: Option<String> = None;
+         // The drawing on this page is lent to the block that holds it, and written back
+@@ -17671,10 +18096,11 @@ impl NoteCraftApp {
+                             if let Some(pad) = pad.as_mut() {
+                                 widen_to_groups(ui.ctx(), &ed.dir, &ed.boxes, !ink_owns_canvas && ed.caret.is_some(), pad);
+                             }
+-                            if let Some((html, text)) = moved.copy.take()
+-                                && self.clipboard.set_html(&html, &text).is_err()
+-                            {
+-                                ui.ctx().copy_text(text);
++                            if let Some(copied) = moved.copy.take() {
++                                box_copy = Some(copied);
++                            }
++                            if let Some(cut_idx) = moved.cut_container.take() {
++                                box_cut = Some(cut_idx);
+                             }
+                             // The ink of a page sits over its words, anywhere on it, the
+                             // way a pen on paper does. It goes on after them so a press
+@@ -17902,6 +18328,53 @@ impl NoteCraftApp {
+             }
+         }
+         self.cursor = cursor;
++        if let Some((html, text)) = box_copy {
++            self.pending_cut = None;
++            self.pending_copy_token = None;
++            let cut_snapshot = box_cut.and_then(|cut| {
++                let ed = self.editor.as_ref()?;
++                (ed.writable && !ed.locked && Self::container_cut_matches_editor(ed, &cut)).then(|| PendingCut {
++                    token: 0,
++                    editor_id: ed.editor_id,
++                    page_dir: ed.dir.clone(),
++                    generation: ed.generation,
++                    body: ed.body.clone(),
++                    blocks: ed.blocks.clone(),
++                    boxes: ed.boxes.clone(),
++                    across: ed.across,
++                    target: PendingCutTarget::Container(cut),
++                })
++            });
++            match self.deliver_copy(Some(&html), &text) {
++                crate::clipboard::WriteOutcome::Written => {
++                    if let Some(PendingCut { target: PendingCutTarget::Container(ref cut), .. }) = cut_snapshot {
++                        if self.apply_container_cut(Some(ui.ctx()), cut) {
++                            self.say(crate::tl_id!("ui.cut"));
++                        } else {
++                            self.say(Self::cut_cancelled_message());
++                        }
++                    }
++                }
++                crate::clipboard::WriteOutcome::Pending(token) => {
++                    if let Some(mut pending) = cut_snapshot {
++                        pending.token = token;
++                        self.pending_cut = Some(pending);
++                    } else {
++                        self.pending_copy_token = Some(token);
++                    }
++                }
++                crate::clipboard::WriteOutcome::Failed => {
++                    #[cfg(not(target_arch = "wasm32"))]
++                    if cut_snapshot.is_none() {
++                        ui.ctx().copy_text(text);
++                    } else {
++                        self.complain(&Self::copy_failed_message());
++                    }
++                    #[cfg(target_arch = "wasm32")]
++                    self.complain(&Self::copy_failed_message());
++                }
++            }
++        }
+         if let Some((path, line)) = save_cols {
+             self.run("page.columns", &params(&[("path", &path), ("widths", &line)]));
+         }
+@@ -17949,7 +18422,7 @@ impl NoteCraftApp {
                      {
                          self.browse(crate::tl_id!("ui.add_file_to_this_page"), crate::browse::Want::File(Vec::new()), None, Picked::Attach { dir });
                      } else if let Some(dir) = self.editor.as_ref().map(|ed| ed.dir.clone())
@@ -1444,15 +2740,880 @@ index 87475e4..cb65c92 100644
                      {
                          self.dialog = Some(Dialog::FileOptions { dir, files: vec![file] });
                      }
-@@ -20560,6 +20561,7 @@ impl NoteCraftApp {
+@@ -21756,13 +22229,23 @@ impl NoteCraftApp {
              self.dock_pending = false;
              self.toggle_dock(ctx);
          }
-+        #[cfg(target_arch = "wasm32")] if crate::clipboard::arboard::arrived(ctx) { self.paste_here(); }
++        #[cfg(target_arch = "wasm32")] if crate::clipboard::arboard::arrived(ctx) { let _ = self.finish_arrived_paste(Some(ctx)); }
++        self.poll_clipboard_writes(Some(ctx));
          if let Some(text) = self.pending_copy.take() {
-             if let Some(html) = self.pending_copy_html.take() {
-                 if self.clipboard.set_html(&html, &text).is_err() {
-@@ -25108,3 +25110,24 @@ impl NoteCraftApp {
+-            if let Some(html) = self.pending_copy_html.take() {
+-                if self.clipboard.set_html(&html, &text).is_err() {
++            let html = self.pending_copy_html.take();
++            self.pending_cut = None;
++            self.pending_copy_token = None;
++            match self.deliver_copy(html.as_deref(), &text) {
++                crate::clipboard::WriteOutcome::Written => {}
++                crate::clipboard::WriteOutcome::Pending(token) => {
++                    self.pending_copy_token = Some(token);
++                }
++                crate::clipboard::WriteOutcome::Failed => {
++                    #[cfg(not(target_arch = "wasm32"))]
+                     ctx.copy_text(text);
++                    #[cfg(target_arch = "wasm32")]
++                    self.complain(&Self::copy_failed_message());
+                 }
+-            } else {
+-                ctx.copy_text(text);
+             }
+         }
+         // A search result's page opened from a synced folder: its words are found once it is in.
+@@ -21862,7 +22345,7 @@ impl NoteCraftApp {
+         // Taken before any widget sees them: a text box has an undo of its own that
+         // knows only about the letters in that one box, and the page's undo has to be the
+         // one that answers, or Ctrl+Z would mean two different things on one page.
+-        let ctrl_shift = Modifiers { ctrl: true, shift: true, command: true, ..Modifiers::NONE };
++        let ctrl_shift = Modifiers::COMMAND | Modifiers::SHIFT;
+         // Not while a dialog is open: it owns the keyboard, and the page behind it must not
+         // change unseen (issue #262: Ctrl+Z undid and saved an edit behind Insert symbol). A
+         // text box in the dialog keeps its own undo.
+@@ -25223,6 +25706,835 @@ mod literal_formatting_tests {
+         );
+     }
+ 
++    struct MockClipboard {
++        refuse_html: bool,
++        refuse_text: bool,
++        html: std::sync::Arc<std::sync::Mutex<Vec<(String, String)>>>,
++        text: std::sync::Arc<std::sync::Mutex<Vec<String>>>,
++    }
++
++    impl crate::clipboard::Board for MockClipboard {
++        fn text(&mut self) -> Option<String> {
++            self.text.lock().ok()?.last().cloned()
++        }
++        fn html(&mut self) -> Option<String> {
++            self.html.lock().ok()?.last().map(|(html, _)| html.clone())
++        }
++        fn picture(&mut self) -> Option<crate::clipboard::Picture> {
++            None
++        }
++        fn has_picture(&mut self) -> bool {
++            false
++        }
++        fn set_text(&mut self, text: &str) -> Result<(), String> {
++            if self.refuse_text {
++                return Err("plain copy refused".into());
++            }
++            if let Ok(mut items) = self.text.lock() {
++                items.push(text.to_string());
++            }
++            Ok(())
++        }
++        fn set_html(&mut self, html: &str, text: &str) -> Result<(), String> {
++            if self.refuse_html {
++                return Err("rich copy refused".into());
++            }
++            if let Ok(mut items) = self.html.lock() {
++                items.push((html.to_string(), text.to_string()));
++            }
++            Ok(())
++        }
++    }
++
++    #[test]
++    fn copy_event_delivers_in_same_frame_and_falls_back_to_plain_text() {
++        let html = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
++        let text = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
++        let blocks = vec![Block::Paragraph(vec![Span { text: "Hello world".into(), bold: true, ..Default::default() }], Vec::new())];
++        let (_temp, app, _path) = opened_literal_page(&blocks, notecraft_model::PageFormat::Html);
++        let mut app = app.with_clipboard(Box::new(MockClipboard {
++            refuse_html: true,
++            refuse_text: false,
++            html: std::sync::Arc::clone(&html),
++            text: std::sync::Arc::clone(&text),
++        }));
++        app.dialog = None;
++        let ed = app.editor.as_mut().expect("editor");
++        let source = pageedit::caret_text(&ed.blocks[0]);
++        ed.caret = Some(pageedit::Caret { selection: (0, source.chars().count()), text: source, ..Default::default() });
++
++        let ctx = egui::Context::default();
++        ctx.run_ui(egui::RawInput { events: vec![egui::Event::Copy], ..Default::default() }, |ui| {
++            app.clipboard_keys(ui.ctx());
++        })
++        .textures_delta
++        .clear();
++
++        assert!(app.pending_copy.is_none(), "copy must deliver within the same copy event");
++        assert!(html.lock().expect("html").is_empty());
++        assert_eq!(text.lock().expect("text").as_slice(), ["Hello world"]);
++        assert!(!app.status_is_error);
++        assert_eq!(app.status, crate::tl_id!("ui.copied"));
++    }
++
++    #[test]
++    fn failed_copy_and_cut_report_error_and_keep_page_text() {
++        let html = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
++        let text = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
++        let blocks = vec![
++            Block::Paragraph(vec![Span { text: "Keep these words".into(), ..Default::default() }], Vec::new()),
++            Block::Paragraph(vec![Span { text: "And this line".into(), ..Default::default() }], Vec::new()),
++        ];
++        let (_temp, app, _path) = opened_literal_page(&blocks, notecraft_model::PageFormat::Html);
++        let mut app = app.with_clipboard(Box::new(MockClipboard {
++            refuse_html: true,
++            refuse_text: true,
++            html: std::sync::Arc::clone(&html),
++            text: std::sync::Arc::clone(&text),
++        }));
++        app.dialog = None;
++        let ed = app.editor.as_mut().expect("editor");
++        let source = pageedit::caret_text(&ed.blocks[0]);
++        ed.caret = Some(pageedit::Caret { selection: (0, 4), text: source, ..Default::default() });
++
++        let ctx = egui::Context::default();
++        ctx.run_ui(egui::RawInput { events: vec![egui::Event::Copy], ..Default::default() }, |ui| {
++            app.clipboard_keys(ui.ctx());
++        })
++        .textures_delta
++        .clear();
++        assert!(app.status_is_error);
++        assert_ne!(app.status, crate::tl_id!("ui.copied"));
++
++        ctx.run_ui(egui::RawInput { events: vec![egui::Event::Cut], ..Default::default() }, |ui| {
++            app.clipboard_keys(ui.ctx());
++        })
++        .textures_delta
++        .clear();
++        let ed = app.editor.as_ref().expect("editor");
++        assert_eq!(ed.blocks, blocks, "single-block cut must not delete text when copy failed");
++        assert!(ed.dirty_since.is_none());
++        assert!(app.status_is_error);
++        assert_ne!(app.status, crate::tl_id!("ui.cut"));
++
++        let ed = app.editor.as_mut().expect("editor");
++        ed.across = Some(pageedit::Across { from: (0, 0), to: (1, 13) });
++        ctx.run_ui(egui::RawInput { events: vec![egui::Event::Cut], ..Default::default() }, |ui| {
++            app.clipboard_keys(ui.ctx());
++        })
++        .textures_delta
++        .clear();
++        let ed = app.editor.as_ref().expect("editor");
++        assert_eq!(ed.blocks, blocks, "multi-block cut must not delete text when copy failed");
++        assert!(ed.dirty_since.is_none());
++        assert!(app.status_is_error);
++        assert_ne!(app.status, crate::tl_id!("ui.cut"));
++    }
++
++    #[test]
++    fn cut_event_delivers_with_plain_fallback_and_removes_text_in_same_frame() {
++        let html = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
++        let text = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
++        let blocks = vec![Block::Paragraph(vec![Span { text: "Hello world".into(), ..Default::default() }], Vec::new())];
++        let (_temp, app, _path) = opened_literal_page(&blocks, notecraft_model::PageFormat::Html);
++        let mut app = app.with_clipboard(Box::new(MockClipboard {
++            refuse_html: true,
++            refuse_text: false,
++            html: std::sync::Arc::clone(&html),
++            text: std::sync::Arc::clone(&text),
++        }));
++        app.dialog = None;
++        let ed = app.editor.as_mut().expect("editor");
++        let source = pageedit::caret_text(&ed.blocks[0]);
++        ed.caret = Some(pageedit::Caret { selection: (0, 6), text: source, ..Default::default() });
++
++        let ctx = egui::Context::default();
++        ctx.run_ui(egui::RawInput { events: vec![egui::Event::Cut], ..Default::default() }, |ui| {
++            app.clipboard_keys(ui.ctx());
++        })
++        .textures_delta
++        .clear();
++
++        assert!(app.pending_copy.is_none());
++        assert_eq!(text.lock().expect("text").as_slice(), ["Hello "]);
++        assert_eq!(pageedit::block_text(&app.editor.as_ref().expect("editor").blocks[0]), "world");
++        assert!(!app.status_is_error);
++        assert_eq!(app.status, crate::tl_id!("ui.cut"));
++    }
++
++    #[test]
++    fn export_download_failed_clears_downloaded_flag_and_records_error() {
++        let blocks = vec![Block::Paragraph(vec![Span { text: "Export test".into(), ..Default::default() }], Vec::new())];
++        let (_temp, mut app, path) = opened_literal_page(&blocks, notecraft_model::PageFormat::Html);
++        app.enable_file_downloads();
++        let params = params(&[("path", &path.to_string_lossy())]);
++        app.session.run("export.prepare", &params).expect("prepare export");
++        app.portable.downloaded = true;
++        let message = crate::portable::download_error_message("download blocked");
++        app.export_download_failed(&message);
++        assert!(!app.portable.downloaded, "failed download must clear the handed-to-browser notice");
++        assert_eq!(app.portable.selection.result, Some(Err(message)));
++
++        // A successful retry through the real download handler must clear the old error.
++        let mut portable = std::mem::take(&mut app.portable);
++        app.queue_portable_download(&mut portable);
++        app.portable = portable;
++        assert!(app.portable.downloaded);
++        assert_eq!(app.portable.selection.result, None, "successful retry must clear the old download error");
++        assert_eq!(app.take_file_downloads().len(), 1);
++    }
++
++    #[test]
++    fn async_ribbon_cut_waits_for_write_result_and_aborts_if_failed_or_page_changed() {
++        use crate::clipboard::{WriteOutcome, WriteResult};
++        use std::collections::VecDeque;
++        use std::sync::{Arc, Mutex};
++
++        struct AsyncBoard {
++            next_token: Arc<Mutex<u64>>,
++            results: Arc<Mutex<VecDeque<WriteResult>>>,
++            writes: Arc<Mutex<Vec<String>>>,
++        }
++
++        impl crate::clipboard::Board for AsyncBoard {
++            fn text(&mut self) -> Option<String> { None }
++            fn html(&mut self) -> Option<String> { None }
++            fn picture(&mut self) -> Option<crate::clipboard::Picture> { None }
++            fn has_picture(&mut self) -> bool { false }
++            fn set_text(&mut self, _text: &str) -> Result<(), String> { Err("async only".into()) }
++            fn set_html(&mut self, _html: &str, _text: &str) -> Result<(), String> { Err("async only".into()) }
++            fn write_copy(&mut self, _html: Option<&str>, text: &str) -> WriteOutcome {
++                self.writes.lock().expect("writes").push(text.to_string());
++                let mut next = self.next_token.lock().expect("token");
++                *next += 1;
++                WriteOutcome::Pending(*next)
++            }
++            fn take_write_result(&mut self) -> Option<WriteResult> {
++                self.results.lock().expect("results").pop_front()
++            }
++        }
++
++        let next_token = Arc::new(Mutex::new(0_u64));
++        let results = Arc::new(Mutex::new(VecDeque::new()));
++        let writes = Arc::new(Mutex::new(Vec::new()));
++        let blocks = vec![
++            Block::Paragraph(vec![Span { text: "Alpha beta".into(), ..Default::default() }], Vec::new()),
++            Block::Paragraph(vec![Span { text: "Gamma delta".into(), ..Default::default() }], Vec::new()),
++        ];
++        let (_temp, app, _path) = opened_literal_page(&blocks, notecraft_model::PageFormat::Html);
++        let mut app = app.with_clipboard(Box::new(AsyncBoard {
++            next_token: Arc::clone(&next_token),
++            results: Arc::clone(&results),
++            writes: Arc::clone(&writes),
++        }));
++        app.dialog = None;
++
++        // 1. Ribbon Cut starts async write: text MUST NOT be deleted before the promise resolves.
++        {
++            let ed = app.editor.as_mut().expect("editor");
++            let source = pageedit::caret_text(&ed.blocks[0]);
++            ed.caret = Some(pageedit::Caret { block: 0, selection: (0, 6), text: source, ..Default::default() });
++        }
++        app.ribbon_act(ribbon::Act::Clipboard("cut"));
++        assert_eq!(app.editor.as_ref().expect("editor").blocks, blocks, "async ribbon Cut must not delete text while write is pending");
++
++        // 2. Async write fails -> text stays intact and error is reported.
++        results.lock().expect("results").push_back(WriteResult { token: 1, ok: false });
++        app.poll_clipboard_writes(None);
++        assert_eq!(app.editor.as_ref().expect("editor").blocks, blocks, "failed async Cut must keep page text");
++        assert!(app.status_is_error);
++        assert_ne!(app.status, crate::tl_id!("ui.cut"));
++
++        // 3. Page changes while async Cut is running -> even when write succeeds, delete NOTHING.
++        app.ribbon_act(ribbon::Act::Clipboard("cut"));
++        {
++            let ed = app.editor.as_mut().expect("editor");
++            ed.blocks[0] = Block::Paragraph(vec![Span { text: "Edited while writing".into(), ..Default::default() }], Vec::new());
++            ed.rebuild_body();
++            ed.generation = ed.generation.wrapping_add(1);
++        }
++        results.lock().expect("results").push_back(WriteResult { token: 2, ok: true });
++        app.poll_clipboard_writes(None);
++        assert_eq!(
++            pageedit::block_text(&app.editor.as_ref().expect("editor").blocks[0]),
++            "Edited while writing",
++            "Cut must delete nothing if the page changed while the async clipboard write was running"
++        );
++        assert!(!app.status_is_error);
++        assert_eq!(app.status, NoteCraftApp::cut_cancelled_message());
++
++        // 4. Unchanged page + async Cut succeeds -> deletes exact selection and reports Cut.
++        {
++            let ed = app.editor.as_mut().expect("editor");
++            ed.blocks = blocks.clone();
++            ed.rebuild_body();
++            let source = pageedit::caret_text(&ed.blocks[0]);
++            ed.caret = Some(pageedit::Caret { block: 0, selection: (0, 6), text: source, ..Default::default() });
++        }
++        app.ribbon_act(ribbon::Act::Clipboard("cut"));
++        assert_eq!(pageedit::block_text(&app.editor.as_ref().expect("editor").blocks[0]), "Alpha beta");
++        results.lock().expect("results").push_back(WriteResult { token: 3, ok: true });
++        app.poll_clipboard_writes(None);
++        assert_eq!(pageedit::block_text(&app.editor.as_ref().expect("editor").blocks[0]), "beta");
++        assert!(!app.status_is_error);
++        assert_eq!(app.status, crate::tl_id!("ui.cut"));
++
++        // 5. Across-blocks async Cut waits until write succeeds, then deletes span.
++        {
++            let ed = app.editor.as_mut().expect("editor");
++            ed.blocks = blocks.clone();
++            ed.rebuild_body();
++            ed.caret = None;
++            ed.across = Some(pageedit::Across { from: (0, 6), to: (1, 6) });
++        }
++        app.ribbon_act(ribbon::Act::Clipboard("cut"));
++        assert_eq!(app.editor.as_ref().expect("editor").blocks, blocks, "across-blocks async Cut must wait for write");
++        results.lock().expect("results").push_back(WriteResult { token: 4, ok: true });
++        app.poll_clipboard_writes(None);
++        assert_eq!(app.editor.as_ref().expect("editor").blocks.len(), 1);
++        assert_eq!(pageedit::block_text(&app.editor.as_ref().expect("editor").blocks[0]), "Alpha delta");
++        assert_eq!(app.status, crate::tl_id!("ui.cut"));
++    }
++
++    #[test]
++    fn delayed_cut_drops_without_deleting_when_caret_moves_to_another_cell_with_same_text() {
++        use crate::clipboard::{WriteOutcome, WriteResult};
++        use std::collections::VecDeque;
++        use std::sync::{Arc, Mutex};
++
++        struct PendingBoard {
++            next_token: Arc<Mutex<u64>>,
++            results: Arc<Mutex<VecDeque<WriteResult>>>,
++        }
++        impl crate::clipboard::Board for PendingBoard {
++            fn text(&mut self) -> Option<String> { None }
++            fn html(&mut self) -> Option<String> { None }
++            fn picture(&mut self) -> Option<crate::clipboard::Picture> { None }
++            fn has_picture(&mut self) -> bool { false }
++            fn set_text(&mut self, _text: &str) -> Result<(), String> { Err("async".into()) }
++            fn set_html(&mut self, _html: &str, _text: &str) -> Result<(), String> { Err("async".into()) }
++            fn write_copy(&mut self, _html: Option<&str>, _text: &str) -> WriteOutcome {
++                let mut next = self.next_token.lock().expect("token");
++                *next += 1;
++                WriteOutcome::Pending(*next)
++            }
++            fn take_write_result(&mut self) -> Option<WriteResult> {
++                self.results.lock().expect("results").pop_front()
++            }
++        }
++
++        let next_token = Arc::new(Mutex::new(0_u64));
++        let results = Arc::new(Mutex::new(VecDeque::new()));
++        let table = Block::Table {
++            head: vec![
++                vec![Span { text: "Same".into(), ..Default::default() }],
++                vec![Span { text: "Same".into(), ..Default::default() }],
++            ],
++            rows: vec![vec![
++                vec![Span { text: "RowA".into(), ..Default::default() }],
++                vec![Span { text: "RowB".into(), ..Default::default() }],
++            ]],
++            emoji: Vec::new(),
++        };
++        let (_temp, app, _path) = opened_literal_page(&[table], notecraft_model::PageFormat::Html);
++        let mut app = app.with_clipboard(Box::new(PendingBoard {
++            next_token: Arc::clone(&next_token),
++            results: Arc::clone(&results),
++        }));
++        app.dialog = None;
++
++        // Start async Cut in table cell (0, 0) ("Same").
++        {
++            let ed = app.editor.as_mut().expect("editor");
++            ed.caret = Some(pageedit::Caret {
++                block: 0,
++                text: "Same".into(),
++                selection: (0, 4),
++                cell: Some((0, 0)),
++                ..Default::default()
++            });
++        }
++        app.ribbon_act(ribbon::Act::Clipboard("cut"));
++
++        // Before the clipboard answers, move the caret to cell (0, 1), which has identical text and selection.
++        {
++            let ed = app.editor.as_mut().expect("editor");
++            ed.caret = Some(pageedit::Caret {
++                block: 0,
++                text: "Same".into(),
++                selection: (0, 4),
++                cell: Some((0, 1)),
++                ..Default::default()
++            });
++        }
++
++        results.lock().expect("results").push_back(WriteResult { token: 1, ok: true });
++        app.poll_clipboard_writes(None);
++
++        let ed = app.editor.as_ref().expect("editor");
++        assert_eq!(pageedit::cell_text(&ed.blocks[0], (0, 0)).as_deref(), Some("Same"), "original cell must stay intact");
++        assert_eq!(pageedit::cell_text(&ed.blocks[0], (0, 1)).as_deref(), Some("Same"), "second cell must NOT be emptied by a delayed Cut from another cell");
++        assert!(!app.status_is_error);
++        assert_eq!(app.status, NoteCraftApp::cut_cancelled_message());
++    }
++
++    #[test]
++    fn delayed_cut_drops_on_page_change_reload_blur_and_competing_copy() {
++        use crate::clipboard::{WriteOutcome, WriteResult};
++        use std::collections::VecDeque;
++        use std::sync::{Arc, Mutex};
++
++        struct PendingBoard {
++            next_token: Arc<Mutex<u64>>,
++            results: Arc<Mutex<VecDeque<WriteResult>>>,
++        }
++        impl crate::clipboard::Board for PendingBoard {
++            fn text(&mut self) -> Option<String> { None }
++            fn html(&mut self) -> Option<String> { None }
++            fn picture(&mut self) -> Option<crate::clipboard::Picture> { None }
++            fn has_picture(&mut self) -> bool { false }
++            fn set_text(&mut self, _text: &str) -> Result<(), String> { Err("async".into()) }
++            fn set_html(&mut self, _html: &str, _text: &str) -> Result<(), String> { Err("async".into()) }
++            fn write_copy(&mut self, _html: Option<&str>, _text: &str) -> WriteOutcome {
++                let mut next = self.next_token.lock().expect("token");
++                *next += 1;
++                WriteOutcome::Pending(*next)
++            }
++            fn take_write_result(&mut self) -> Option<WriteResult> {
++                self.results.lock().expect("results").pop_front()
++            }
++        }
++
++        let next_token = Arc::new(Mutex::new(0_u64));
++        let results = Arc::new(Mutex::new(VecDeque::new()));
++        let blocks = vec![Block::Paragraph(vec![Span { text: "Keep this word".into(), ..Default::default() }], Vec::new())];
++        let (_temp, app, path) = opened_literal_page(&blocks, notecraft_model::PageFormat::Html);
++        let mut app = app.with_clipboard(Box::new(PendingBoard {
++            next_token: Arc::clone(&next_token),
++            results: Arc::clone(&results),
++        }));
++        app.dialog = None;
++
++        let select_word = |app: &mut NoteCraftApp| {
++            let ed = app.editor.as_mut().expect("editor");
++            let source = pageedit::caret_text(&ed.blocks[0]);
++            ed.caret = Some(pageedit::Caret { block: 0, selection: (0, 4), text: source, ..Default::default() });
++        };
++
++        // 1. Reload of the EXACT same page (same dir, generation=0, body, blocks, and re-selected text):
++        //    must drop pending Cut because editor_id changed.
++        select_word(&mut app);
++        app.ribbon_act(ribbon::Act::Clipboard("cut"));
++        app.open_page(&path);
++        assert!(app.pending_cut.is_none(), "reloading the page must drop pending Cut immediately");
++        assert!(!app.status_is_error);
++        assert_eq!(app.status, NoteCraftApp::cut_cancelled_message());
++        select_word(&mut app);
++        results.lock().expect("results").push_back(WriteResult { token: 1, ok: true });
++        app.poll_clipboard_writes(None);
++        assert_eq!(pageedit::block_text(&app.editor.as_ref().expect("editor").blocks[0]), "Keep this word");
++
++        // 2. Page change (different page with identical text): must drop pending Cut and keep second page intact.
++        let sec = path.parent().expect("section").to_path_buf();
++        app.create_page_in(&sec);
++        let second = app.editor.as_ref().expect("second editor").dir.clone();
++        let body = notecraft_formats::boxes::write(notecraft_model::PageFormat::Html, &blocks, None);
++        app.session
++            .run("page.save", &params(&[("path", &second.to_string_lossy()), ("body", &body)]))
++            .expect("save second page");
++        app.open_page(&path);
++        select_word(&mut app);
++        app.ribbon_act(ribbon::Act::Clipboard("cut"));
++        app.open_page(&second);
++        select_word(&mut app);
++        results.lock().expect("results").push_back(WriteResult { token: 2, ok: true });
++        app.poll_clipboard_writes(None);
++        assert_eq!(pageedit::block_text(&app.editor.as_ref().expect("editor").blocks[0]), "Keep this word");
++
++        // 3. Window blur while Cut is pending: drops Cut with plain message; later ok result deletes nothing.
++        select_word(&mut app);
++        app.ribbon_act(ribbon::Act::Clipboard("cut"));
++        let ctx = egui::Context::default();
++        ctx.run_ui(egui::RawInput { focused: false, ..Default::default() }, |ui| {
++            app.poll_clipboard_writes(Some(ui.ctx()));
++        })
++        .textures_delta
++        .clear();
++        assert!(app.pending_cut.is_none(), "window blur must drop pending Cut");
++        assert!(!app.status_is_error);
++        assert_eq!(app.status, NoteCraftApp::cut_cancelled_message());
++        results.lock().expect("results").push_back(WriteResult { token: 3, ok: true });
++        ctx.run_ui(egui::RawInput { focused: true, ..Default::default() }, |ui| {
++            app.poll_clipboard_writes(Some(ui.ctx()));
++        })
++        .textures_delta
++        .clear();
++        assert_eq!(pageedit::block_text(&app.editor.as_ref().expect("editor").blocks[0]), "Keep this word");
++
++        // 4. Competing Copy while Cut is pending: drops pending Cut; older Cut write arriving later deletes nothing.
++        select_word(&mut app);
++        app.ribbon_act(ribbon::Act::Clipboard("cut")); // token 4
++        app.ribbon_act(ribbon::Act::Clipboard("copy")); // token 5 supersedes token 4
++        assert!(app.pending_cut.is_none(), "a newer Copy must drop any pending Cut");
++        results.lock().expect("results").push_back(WriteResult { token: 4, ok: true });
++        results.lock().expect("results").push_back(WriteResult { token: 5, ok: true });
++        app.poll_clipboard_writes(None);
++        assert_eq!(pageedit::block_text(&app.editor.as_ref().expect("editor").blocks[0]), "Keep this word");
++        assert_eq!(app.status, crate::tl_id!("ui.copied"));
++    }
++
++    #[test]
++    fn container_cut_waits_for_clipboard_write_and_keeps_box_on_failure() {
++        use crate::clipboard::{WriteOutcome, WriteResult};
++        use std::collections::VecDeque;
++        use std::sync::{Arc, Mutex};
++
++        struct PendingBoard {
++            next_token: Arc<Mutex<u64>>,
++            results: Arc<Mutex<VecDeque<WriteResult>>>,
++        }
++        impl crate::clipboard::Board for PendingBoard {
++            fn text(&mut self) -> Option<String> { None }
++            fn html(&mut self) -> Option<String> { None }
++            fn picture(&mut self) -> Option<crate::clipboard::Picture> { None }
++            fn has_picture(&mut self) -> bool { false }
++            fn set_text(&mut self, _text: &str) -> Result<(), String> { Err("async".into()) }
++            fn set_html(&mut self, _html: &str, _text: &str) -> Result<(), String> { Err("async".into()) }
++            fn write_copy(&mut self, _html: Option<&str>, _text: &str) -> WriteOutcome {
++                let mut next = self.next_token.lock().expect("token");
++                *next += 1;
++                WriteOutcome::Pending(*next)
++            }
++            fn take_write_result(&mut self) -> Option<WriteResult> {
++                self.results.lock().expect("results").pop_front()
++            }
++        }
++
++        let next_token = Arc::new(Mutex::new(0_u64));
++        let results = Arc::new(Mutex::new(VecDeque::new()));
++        let blocks = vec![Block::Paragraph(vec![Span { text: "Box text".into(), ..Default::default() }], Vec::new())];
++        let (_temp, app, _path) = opened_literal_page(&blocks, notecraft_model::PageFormat::Html);
++        let mut app = app.with_clipboard(Box::new(PendingBoard {
++            next_token: Arc::clone(&next_token),
++            results: Arc::clone(&results),
++        }));
++        app.dialog = None;
++
++        // Queue a pending Container Cut (same state produced when containers::show sets moved.cut_container = Some(0)).
++        let snapshot = {
++            let ed = app.editor.as_mut().expect("editor");
++            ed.caret = None;
++            ed.boxes = vec![notecraft_model::container::Container::new(0.0, 0.0, 400.0, ed.blocks.len())];
++            ed.arranged = true;
++            assert_eq!(ed.boxes.len(), 1);
++            let cut = crate::containers::ContainerCut {
++                index: 0,
++                container: ed.boxes[0],
++                blocks: ed.blocks.clone(),
++            };
++            PendingCut {
++                token: 1,
++                editor_id: ed.editor_id,
++                page_dir: ed.dir.clone(),
++                generation: ed.generation,
++                body: ed.body.clone(),
++                blocks: ed.blocks.clone(),
++                boxes: ed.boxes.clone(),
++                across: ed.across,
++                target: PendingCutTarget::Container(cut),
++            }
++        };
++        app.pending_cut = Some(snapshot);
++
++        // Failed clipboard write -> container stays intact and error is reported.
++        results.lock().expect("results").push_back(WriteResult { token: 1, ok: false });
++        app.poll_clipboard_writes(None);
++        assert_eq!(app.editor.as_ref().expect("editor").boxes.len(), 1, "failed container Cut must keep the box");
++        assert!(app.status_is_error);
++
++        // Succeeding clipboard write on unchanged page -> removes container cleanly.
++        let snapshot2 = {
++            let ed = app.editor.as_ref().expect("editor");
++            let cut = crate::containers::ContainerCut {
++                index: 0,
++                container: ed.boxes[0],
++                blocks: ed.blocks.clone(),
++            };
++            PendingCut {
++                token: 2,
++                editor_id: ed.editor_id,
++                page_dir: ed.dir.clone(),
++                generation: ed.generation,
++                body: ed.body.clone(),
++                blocks: ed.blocks.clone(),
++                boxes: ed.boxes.clone(),
++                across: ed.across,
++                target: PendingCutTarget::Container(cut),
++            }
++        };
++        app.pending_cut = Some(snapshot2);
++        results.lock().expect("results").push_back(WriteResult { token: 2, ok: true });
++        app.poll_clipboard_writes(None);
++        assert!(app.editor.as_ref().expect("editor").boxes.is_empty(), "confirmed container Cut must remove the box");
++        assert!(!app.status_is_error);
++        assert_eq!(app.status, crate::tl_id!("ui.cut"));
++    }
++
++    #[test]
++    fn same_frame_box_removal_does_not_delete_next_container_on_cut() {
++        let box_a_blocks = vec![Block::Paragraph(vec![Span { text: "Box A".into(), ..Default::default() }], Vec::new())];
++        let box_b_blocks = vec![Block::Paragraph(vec![Span { text: "Box B".into(), ..Default::default() }], Vec::new())];
++        let blocks = vec![box_a_blocks[0].clone(), box_b_blocks[0].clone()];
++        let (_temp, mut app, _path) = opened_literal_page(&blocks, notecraft_model::PageFormat::Html);
++        app.dialog = None;
++
++        let box_a = notecraft_model::container::Container::new(0.0, 0.0, 300.0, 1);
++        let box_b = notecraft_model::container::Container::new(0.0, 120.0, 300.0, 1);
++        {
++            let ed = app.editor.as_mut().expect("editor");
++            ed.boxes = vec![box_a, box_b];
++            ed.arranged = true;
++            ed.caret = None;
++        }
++
++        // Snapshot taken for box A at index 0 before Backspace removes box A in the same frame.
++        let cut_a = crate::containers::ContainerCut { index: 0, container: box_a, blocks: box_a_blocks };
++
++        // Simulate box A removed before the cut is applied -> box B shifts down into index 0.
++        {
++            let ed = app.editor.as_mut().expect("editor");
++            assert!(crate::containers::remove_container(&mut ed.blocks, &mut ed.boxes, 0));
++            assert_eq!(ed.boxes, vec![box_b]);
++        }
++
++        // Applying or matching box A's cut must NOT delete box B at index 0.
++        assert!(!app.apply_container_cut(None, &cut_a), "shifted neighbour box B must NEVER be deleted by box A's cut");
++        let ed = app.editor.as_ref().expect("editor");
++        assert_eq!(ed.boxes, vec![box_b]);
++        assert_eq!(pageedit::block_text(&ed.blocks[0]), "Box B");
++    }
++
++    #[test]
++    fn egui_copy_text_from_title_advances_clipboard_write_and_drops_pending_cut() {
++        use crate::clipboard::{WriteOutcome, WriteResult};
++        use std::collections::VecDeque;
++        use std::sync::{Arc, Mutex};
++
++        struct RecordingBoard {
++            next_token: Arc<Mutex<u64>>,
++            writes: Arc<Mutex<Vec<String>>>,
++            results: Arc<Mutex<VecDeque<WriteResult>>>,
++        }
++        impl crate::clipboard::Board for RecordingBoard {
++            fn text(&mut self) -> Option<String> { None }
++            fn html(&mut self) -> Option<String> { None }
++            fn picture(&mut self) -> Option<crate::clipboard::Picture> { None }
++            fn has_picture(&mut self) -> bool { false }
++            fn set_text(&mut self, _text: &str) -> Result<(), String> { Err("async".into()) }
++            fn set_html(&mut self, _html: &str, _text: &str) -> Result<(), String> { Err("async".into()) }
++            fn write_copy(&mut self, _html: Option<&str>, text: &str) -> WriteOutcome {
++                self.writes.lock().expect("writes").push(text.to_string());
++                let mut n = self.next_token.lock().expect("token");
++                *n += 1;
++                WriteOutcome::Pending(*n)
++            }
++            fn take_write_result(&mut self) -> Option<WriteResult> {
++                self.results.lock().expect("results").pop_front()
++            }
++        }
++
++        let next_token = Arc::new(Mutex::new(0_u64));
++        let writes = Arc::new(Mutex::new(Vec::new()));
++        let results = Arc::new(Mutex::new(VecDeque::new()));
++        let blocks = vec![Block::Paragraph(vec![Span { text: "Body word".into(), ..Default::default() }], Vec::new())];
++        let (_temp, app, _path) = opened_literal_page(&blocks, notecraft_model::PageFormat::Html);
++        let mut app = app.with_clipboard(Box::new(RecordingBoard {
++            next_token: Arc::clone(&next_token),
++            writes: Arc::clone(&writes),
++            results: Arc::clone(&results),
++        }));
++        app.dialog = None;
++
++        // Start a pending Cut in the body (token 1).
++        {
++            let ed = app.editor.as_mut().expect("editor");
++            let source = pageedit::caret_text(&ed.blocks[0]);
++            ed.caret = Some(pageedit::Caret { block: 0, selection: (0, 4), text: source, ..Default::default() });
++        }
++        app.ribbon_act(ribbon::Act::Clipboard("cut"));
++        assert!(app.pending_cut.is_some());
++
++        // Title TextEdit emits egui::OutputCommand::CopyText("Title copy").
++        let ctx = egui::Context::default();
++        let mut remaining_copy_cmds = 0usize;
++        ctx.run_ui(egui::RawInput::default(), |ui| {
++            ui.ctx().copy_text("Title copy".to_string());
++            app.take_egui_clipboard_commands(ui.ctx());
++            ui.ctx().output(|o| {
++                remaining_copy_cmds = o.commands.iter().filter(|c| matches!(c, egui::OutputCommand::CopyText(_))).count();
++            });
++        })
++        .textures_delta
++        .clear();
++
++        assert_eq!(remaining_copy_cmds, 0, "CopyText must be routed through NoteCraftApp's single clipboard path");
++        assert!(app.pending_cut.is_none(), "a title Copy must drop any pending body Cut");
++        assert_eq!(writes.lock().expect("writes").as_slice(), ["Body", "Title copy"]);
++
++        // Older body Cut write finishing later must delete NOTHING.
++        results.lock().expect("results").push_back(WriteResult { token: 1, ok: true });
++        app.poll_clipboard_writes(None);
++        assert_eq!(pageedit::block_text(&app.editor.as_ref().expect("editor").blocks[0]), "Body word");
++    }
++
++    #[test]
++    fn delayed_cut_drops_when_own_modal_opens() {
++        use crate::clipboard::{WriteOutcome, WriteResult};
++        use std::collections::VecDeque;
++        use std::sync::{Arc, Mutex};
++
++        struct PendingBoard {
++            next_token: Arc<Mutex<u64>>,
++            results: Arc<Mutex<VecDeque<WriteResult>>>,
++        }
++        impl crate::clipboard::Board for PendingBoard {
++            fn text(&mut self) -> Option<String> { None }
++            fn html(&mut self) -> Option<String> { None }
++            fn picture(&mut self) -> Option<crate::clipboard::Picture> { None }
++            fn has_picture(&mut self) -> bool { false }
++            fn set_text(&mut self, _text: &str) -> Result<(), String> { Err("async".into()) }
++            fn set_html(&mut self, _html: &str, _text: &str) -> Result<(), String> { Err("async".into()) }
++            fn write_copy(&mut self, _html: Option<&str>, _text: &str) -> WriteOutcome {
++                let mut n = self.next_token.lock().expect("token");
++                *n += 1;
++                WriteOutcome::Pending(*n)
++            }
++            fn take_write_result(&mut self) -> Option<WriteResult> {
++                self.results.lock().expect("results").pop_front()
++            }
++        }
++
++        let next_token = Arc::new(Mutex::new(0_u64));
++        let results = Arc::new(Mutex::new(VecDeque::new()));
++        let blocks = vec![Block::Paragraph(vec![Span { text: "Modal guard".into(), ..Default::default() }], Vec::new())];
++        let (_temp, app, _path) = opened_literal_page(&blocks, notecraft_model::PageFormat::Html);
++        let mut app = app.with_clipboard(Box::new(PendingBoard {
++            next_token: Arc::clone(&next_token),
++            results: Arc::clone(&results),
++        }));
++        app.dialog = None;
++
++        {
++            let ed = app.editor.as_mut().expect("editor");
++            let source = pageedit::caret_text(&ed.blocks[0]);
++            ed.caret = Some(pageedit::Caret { block: 0, selection: (0, 5), text: source, ..Default::default() });
++        }
++        app.ribbon_act(ribbon::Act::Clipboard("cut"));
++        assert!(app.pending_cut.is_some());
++
++        // Open Edit Styles modal (outside self.dialog, tracked by own_modal_open()).
++        app.ribbon_act(ribbon::Act::EditStyles);
++        assert!(app.own_modal_open());
++
++        results.lock().expect("results").push_back(WriteResult { token: 1, ok: true });
++        app.poll_clipboard_writes(None);
++
++        assert!(app.pending_cut.is_none());
++        assert_eq!(pageedit::block_text(&app.editor.as_ref().expect("editor").blocks[0]), "Modal guard");
++        assert!(!app.status_is_error);
++        assert_eq!(app.status, NoteCraftApp::cut_cancelled_message());
++        assert!(app.status.contains("may already be on the clipboard"));
++    }
++
++    #[test]
++    fn delayed_paste_drops_when_page_cell_or_modal_changes() {
++        let blocks = vec![Block::Paragraph(vec![Span { text: "Original".into(), ..Default::default() }], Vec::new())];
++        let (_temp, mut app, path) = opened_literal_page(&blocks, notecraft_model::PageFormat::Html);
++        app.dialog = None;
++        {
++            let ed = app.editor.as_mut().expect("editor");
++            let source = pageedit::caret_text(&ed.blocks[0]);
++            ed.caret = Some(pageedit::Caret { block: 0, selection: (0, 0), text: source, ..Default::default() });
++        }
++
++        // Snapshot pending paste, then open Edit Styles modal -> must drop without pasting.
++        app.pending_paste = app.snapshot_pending_paste();
++        app.ribbon_act(ribbon::Act::EditStyles);
++        assert!(!app.finish_arrived_paste(None), "delayed paste must not run while own_modal_open()");
++        app.edit_styles = None;
++
++        // Snapshot pending paste, then reload page -> must drop without pasting.
++        app.pending_paste = app.snapshot_pending_paste();
++        app.open_page(&path);
++        assert!(app.pending_paste.is_none(), "page reload must clear pending paste");
++        assert!(!app.finish_arrived_paste(None));
++    }
++
++    #[test]
++    fn cmd_shift_z_redoes_in_body_with_mac_modifiers() {
++        let initial = vec![Block::Paragraph(vec![Span { text: "Before".into(), ..Default::default() }], Vec::new())];
++        let (_temp, mut app, _path) = opened_literal_page(&initial, notecraft_model::PageFormat::Html);
++        app.dialog = None;
++
++        // Record an edit in body history so Undo/Redo have a real step.
++        {
++            let ed = app.editor.as_mut().expect("editor");
++            NoteCraftApp::remember_step(ed);
++            ed.blocks = vec![Block::Paragraph(vec![Span { text: "After".into(), ..Default::default() }], Vec::new())];
++            ed.rebuild_body();
++            NoteCraftApp::remember_edit(ed);
++        }
++        assert_eq!(pageedit::block_text(&app.editor.as_ref().expect("editor").blocks[0]), "After");
++
++        let ctx = egui::Context::default();
++        let mac_cmd = egui::Modifiers { mac_cmd: true, command: true, ctrl: false, shift: false, alt: false };
++        let mac_cmd_shift = egui::Modifiers { mac_cmd: true, command: true, ctrl: false, shift: true, alt: false };
++
++        // Mac Cmd+Z -> Undo
++        ctx.run_ui(
++            egui::RawInput {
++                events: vec![egui::Event::Key {
++                    key: egui::Key::Z,
++                    physical_key: Some(egui::Key::Z),
++                    pressed: true,
++                    repeat: false,
++                    modifiers: mac_cmd,
++                }],
++                ..Default::default()
++            },
++            |ui| {
++                app.show(ui);
++            },
++        )
++        .textures_delta
++        .clear();
++        assert_eq!(pageedit::block_text(&app.editor.as_ref().expect("editor").blocks[0]), "Before", "Mac Cmd+Z must undo");
++
++        // Mac Cmd+Shift+Z (command + shift, NO ctrl) -> Redo (must NOT fall through to Undo)
++        ctx.run_ui(
++            egui::RawInput {
++                events: vec![egui::Event::Key {
++                    key: egui::Key::Z,
++                    physical_key: Some(egui::Key::Z),
++                    pressed: true,
++                    repeat: false,
++                    modifiers: mac_cmd_shift,
++                }],
++                ..Default::default()
++            },
++            |ui| {
++                app.show(ui);
++            },
++        )
++        .textures_delta
++        .clear();
++        assert_eq!(
++            pageedit::block_text(&app.editor.as_ref().expect("editor").blocks[0]),
++            "After",
++            "Mac Cmd+Shift+Z (command + shift, no ctrl) must redo in the body"
++        );
++    }
++
+     #[test]
+     fn editor_review_fixes_unchanged_link_label_ending_in_backslash() {
+         let words = r"C:\Temp\";
+@@ -27521,3 +28833,24 @@ impl NoteCraftApp {
          Value::Null
      }
  }
@@ -1478,21 +3639,194 @@ index 87475e4..cb65c92 100644
 +    pub use ::rfd::FileDialog;
 +}
 diff --git a/crates/ui-egui/src/clipboard.rs b/crates/ui-egui/src/clipboard.rs
-index 068a9b8..fb04813 100644
+index 068a9b8..e6d44ca 100644
 --- a/crates/ui-egui/src/clipboard.rs
 +++ b/crates/ui-egui/src/clipboard.rs
-@@ -342,3 +342,6 @@ mod keyboard_paste_tests {
+@@ -18,6 +18,72 @@
+ #[path = "clipboard.android.rs"]
+ mod arboard;
+ 
++/// Whether a clipboard write finished synchronously, started asynchronously (browser Clipboard API),
++/// or failed immediately.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum WriteOutcome {
++    Written,
++    Pending(u64),
++    Failed,
++}
++
++/// Outcome of an asynchronous clipboard write once its browser promise settles.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub struct WriteResult {
++    pub token: u64,
++    pub ok: bool,
++}
++
++/// Holds a captured trusted browser `copy`/`cut` event across per-listener microtask checkpoints
++/// and releases it once dispatch ends (`eventPhase == 0`).
++#[cfg_attr(not(target_arch = "wasm32"), allow(dead_code))]
++#[derive(Default)]
++pub(crate) struct ActiveCopyEvent<E> {
++    event: Option<E>,
++}
++
++#[cfg_attr(not(target_arch = "wasm32"), allow(dead_code))]
++impl<E> ActiveCopyEvent<E> {
++    pub const fn new() -> Self {
++        Self { event: None }
++    }
++
++    pub fn capture(&mut self, event: E) {
++        self.event = Some(event);
++    }
++
++    pub fn active(&mut self, is_active: impl Fn(&E) -> bool) -> Option<&E> {
++        if self.event.as_ref().is_some_and(|e| !is_active(e)) {
++            self.event = None;
++        }
++        self.event.as_ref()
++    }
++}
++
++/// Monotonic generation counter for browser clipboard writes (both synchronous and asynchronous)
++/// so a delayed fallback from an older write cannot overwrite a newer copy or cut.
++#[cfg_attr(not(target_arch = "wasm32"), allow(dead_code))]
++#[derive(Default)]
++pub(crate) struct ClipboardWriteTracker {
++    generation: u64,
++}
++
++#[cfg_attr(not(target_arch = "wasm32"), allow(dead_code))]
++impl ClipboardWriteTracker {
++    pub const fn new() -> Self {
++        Self { generation: 0 }
++    }
++
++    pub fn next_generation(&mut self) -> u64 {
++        self.generation = self.generation.wrapping_add(1).max(1);
++        self.generation
++    }
++
++    pub fn is_latest(&self, token: u64) -> bool {
++        token != 0 && self.generation == token
++    }
++}
++
+ /// The clipboard as the app uses it. The app holds one of these, made at startup, so that the
+ /// system clipboard is the only place a platform's clipboard is reached.
+ pub trait Board {
+@@ -37,6 +103,24 @@ pub trait Board {
+     fn set_text(&mut self, text: &str) -> Result<(), String>;
+     /// Puts the same item on the clipboard as HTML and as plain text.
+     fn set_html(&mut self, html: &str, text: &str) -> Result<(), String>;
++    /// Writes HTML (falling back to plain text) and reports whether it finished synchronously,
++    /// started asynchronously, or failed immediately.
++    fn write_copy(&mut self, html: Option<&str>, text: &str) -> WriteOutcome {
++        if let Some(html) = html
++            && self.set_html(html, text).is_ok()
++        {
++            return WriteOutcome::Written;
++        }
++        if self.set_text(text).is_ok() {
++            WriteOutcome::Written
++        } else {
++            WriteOutcome::Failed
++        }
++    }
++    /// Pops the next completed asynchronous clipboard write result, if any.
++    fn take_write_result(&mut self) -> Option<WriteResult> {
++        None
++    }
+ }
+ 
+ /// The operating system's clipboard. On Windows this is the clipboard the user shares with
+@@ -66,6 +150,14 @@ impl Board for System {
+     fn set_html(&mut self, html: &str, text: &str) -> Result<(), String> {
+         set_html(html, text)
+     }
++    #[cfg(target_arch = "wasm32")]
++    fn write_copy(&mut self, html: Option<&str>, text: &str) -> WriteOutcome {
++        arboard::write_copy(html, text)
++    }
++    #[cfg(target_arch = "wasm32")]
++    fn take_write_result(&mut self) -> Option<WriteResult> {
++        arboard::take_write_result()
++    }
+ }
+ 
+ /// Opens the system clipboard once, at startup. An error says why it cannot be used, so the
+@@ -341,4 +433,66 @@ mod keyboard_paste_tests {
+         let mut events = vec![egui::Event::Text("v".into())];
          assert_eq!(take_keyboard_paste(&mut events), None);
      }
++
++    #[test]
++    fn active_copy_event_survives_microtask_checkpoint_until_event_phase_zero() {
++        use std::cell::Cell;
++        use std::rc::Rc;
++
++        struct FakeClipboardEvent {
++            phase: Rc<Cell<u16>>,
++            id: u32,
++        }
++
++        let phase = Rc::new(Cell::new(1)); // CAPTURING_PHASE on window
++        let mut slot = super::ActiveCopyEvent::new();
++        slot.capture(FakeClipboardEvent { phase: Rc::clone(&phase), id: 42 });
++
++        // Browser runs a microtask checkpoint after the window capture listener returns,
++        // before eframe's document bubble listener runs. The event is still dispatching (phase != 0).
++        phase.set(3); // BUBBLING_PHASE on document
++        assert_eq!(slot.active(|e| e.phase.get() != 0).map(|e| e.id), Some(42));
++
++        // Once dispatch finishes, eventPhase resets to 0 (NONE). Any later call must NOT reuse it.
++        phase.set(0);
++        assert!(slot.active(|e| e.phase.get() != 0).is_none());
++    }
++
++    #[test]
++    fn active_copy_event_rejects_untrusted_events() {
++        struct FakeClipboardEvent {
++            trusted: bool,
++            phase: u16,
++        }
++
++        let is_trusted_active = |e: &FakeClipboardEvent| e.trusted && e.phase != 0;
++        let mut slot = super::ActiveCopyEvent::new();
++        slot.capture(FakeClipboardEvent { trusted: false, phase: 2 });
++        assert!(
++            slot.active(is_trusted_active).is_none(),
++            "script-made untrusted copy/cut events must never be treated as active clipboard writes"
++        );
++
++        slot.capture(FakeClipboardEvent { trusted: true, phase: 3 });
++        assert!(slot.active(is_trusted_active).is_some());
++    }
++
++    #[test]
++    fn clipboard_write_tracker_blocks_stale_fallback_after_sync_or_async_newer_copy() {
++        let mut tracker = super::ClipboardWriteTracker::new();
++        let async_first = tracker.next_generation();
++        assert!(tracker.is_latest(async_first));
++
++        // A synchronous Cmd+C or newer async copy advances the generation counter.
++        let sync_second = tracker.next_generation();
++        assert!(!tracker.is_latest(async_first), "older async write must NOT run plain-text fallback after a newer sync copy");
++        assert!(tracker.is_latest(sync_second));
++
++        let async_third = tracker.next_generation();
++        assert!(!tracker.is_latest(sync_second));
++        assert!(tracker.is_latest(async_third));
++    }
  }
 +
 +// Playground's browser build: the browser's clipboard (patches/onenote.yaml).
 +#[cfg(target_arch = "wasm32")] #[path = "playground_clipboard.rs"] pub(crate) mod arboard;
 diff --git a/crates/ui-egui/src/codeview.rs b/crates/ui-egui/src/codeview.rs
-index 9d13ee0..efba2a7 100644
+index de63a6f..d19637d 100644
 --- a/crates/ui-egui/src/codeview.rs
 +++ b/crates/ui-egui/src/codeview.rs
-@@ -369,7 +369,7 @@ pub fn files(dir: &Path, page_file: &str, named: &[String]) -> Vec<Entry> {
+@@ -475,7 +475,7 @@ pub fn files(dir: &Path, roots: &[std::path::PathBuf], page_file: &str, named: &
      for (folder, prefix) in [(dir.to_path_buf(), ""), (dir.join("assets"), "assets/")] {
          let Ok(entries) = std::fs::read_dir(&folder) else { continue };
          for entry in entries.flatten() {
@@ -1501,25 +3835,88 @@ index 9d13ee0..efba2a7 100644
                  continue;
              }
              let file = entry.file_name().to_string_lossy().into_owned();
-@@ -1385,3 +1385,6 @@ mod tests {
+@@ -1591,3 +1591,6 @@ mod tests {
          }
      }
  }
 +
 +// Playground's browser build: files (patches/onenote.yaml).
 +#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
+diff --git a/crates/ui-egui/src/containers.rs b/crates/ui-egui/src/containers.rs
+index 1249bf2..c88ee9d 100644
+--- a/crates/ui-egui/src/containers.rs
++++ b/crates/ui-egui/src/containers.rs
+@@ -306,12 +306,23 @@ pub fn drop_if_blank(blocks: &mut Vec<Block>, boxes: &mut Vec<Container>, caret:
+     Some(range)
+ }
+ 
++/// Identity and content snapshot of a container queued for deferred Cut, taken before any
++/// same-frame deletion so a shifted neighbour can never be removed by index.
++#[derive(Clone, Debug, PartialEq)]
++pub struct ContainerCut {
++    pub index: usize,
++    pub container: Container,
++    pub blocks: Vec<Block>,
++}
++
+ /// What a frame of the canvas did.
+ #[derive(Default)]
+ pub struct Moved {
+     /// A copy the page asked for: the HTML and its plain text. The window puts it on the
+     /// clipboard it holds, and falls back to plain text when that fails.
+     pub copy: Option<(String, String)>,
++    /// Container snapshot to remove once `copy` has been written to the clipboard.
++    pub cut_container: Option<ContainerCut>,
+     pub changed: Changed,
+     /// True when a container was moved, resized, added or removed.
+     pub boxes: bool,
+@@ -1223,8 +1234,11 @@ pub fn show(
+             let html = notecraft_formats::render::blocks_to_html(held);
+             let text = notecraft_formats::render::blocks_to_text(held);
+             out.copy = Some((html, text));
+-            if cut_key {
+-                delete_at = Some(i);
++            if cut_key
++                && let Some(&container) = boxes.get(i)
++            {
++                let cut_blocks = blocks.get(container::blocks_of(boxes, i)).unwrap_or_default().to_vec();
++                out.cut_container = Some(ContainerCut { index: i, container, blocks: cut_blocks });
+             }
+         }
+     }
+@@ -1248,7 +1262,10 @@ pub fn show(
+             floating::menu_heading(menu, crate::tl_id!("ui.this_box"), t);
+             if floating::menu_row(menu, Some(Glyph::Mark(Mark::Cut)), crate::tl_id!("ui.cut"), t).clicked() {
+                 copy = true;
+-                delete_at = Some(i);
++                if let Some(&container) = boxes.get(i) {
++                    let cut_blocks = blocks.get(container::blocks_of(boxes, i)).unwrap_or_default().to_vec();
++                    out.cut_container = Some(ContainerCut { index: i, container, blocks: cut_blocks });
++                }
+                 picked = true;
+             }
+             if floating::menu_row(menu, Some(Glyph::Mark(Mark::Copy)), crate::tl_id!("ui.copy"), t).clicked() {
+@@ -1577,6 +1594,8 @@ pub fn show(
+         }
+     }
+     if deleted_selection {
++        // Any same-frame deletion renumbers boxes; never carry a stale cut target past it.
++        out.cut_container = None;
+         out.changed.blocks = true;
+         out.changed.caret = true;
+         out.boxes = true;
 diff --git a/crates/ui-egui/src/fonts.rs b/crates/ui-egui/src/fonts.rs
-index fd49642..7865474 100644
+index 0b47d32..43bd5ad 100644
 --- a/crates/ui-egui/src/fonts.rs
 +++ b/crates/ui-egui/src/fonts.rs
-@@ -350,6 +350,7 @@ fn definitions_with(chinese: Option<Vec<u8>>) -> egui::FontDefinitions {
-         fonts.font_data.insert(CHINESE_UI_NAME.to_owned(), Arc::new(egui::FontData::from_owned(bytes)));
+@@ -524,6 +524,7 @@ fn definitions_with_named(face: Option<egui::FontData>, face_name: &str) -> egui
+         fonts.font_data.insert(face_name.to_owned(), Arc::new(data));
      }
      for (name, bytes) in BUNDLED {
 +        #[cfg(target_arch = "wasm32")] if bytes.is_empty() { continue; }
-         if name == "noto-sans-cjk-sc" && fonts.font_data.contains_key(CHINESE_UI_NAME) {
+         if name == "noto-sans-cjk-sc" && fonts.font_data.contains_key(face_name) {
              for family in [egui::FontFamily::Proportional, egui::FontFamily::Monospace] {
-                 fonts.families.entry(family).or_default().push(CHINESE_UI_NAME.to_owned());
+                 fonts.families.entry(family).or_default().push(face_name.to_owned());
 diff --git a/crates/ui-egui/src/fscache.rs b/crates/ui-egui/src/fscache.rs
 index 19e36d9..9062242 100644
 --- a/crates/ui-egui/src/fscache.rs
@@ -1543,10 +3940,10 @@ index 80d8ade..0c3e823 100644
 +// Playground's browser build: the clock (patches/onenote.yaml).
 +#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
 diff --git a/crates/ui-egui/src/image_text.rs b/crates/ui-egui/src/image_text.rs
-index e96eac6..622e57c 100644
+index 1a62e69..1a8a296 100644
 --- a/crates/ui-egui/src/image_text.rs
 +++ b/crates/ui-egui/src/image_text.rs
-@@ -199,3 +199,6 @@ mod tests {
+@@ -242,3 +242,6 @@ mod tests {
          assert!(!showing(&ctx, page, 4), "another block is unaffected");
      }
  }
@@ -1554,10 +3951,10 @@ index e96eac6..622e57c 100644
 +// Playground's browser build: files (patches/onenote.yaml).
 +#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
 diff --git a/crates/ui-egui/src/inkpad.rs b/crates/ui-egui/src/inkpad.rs
-index b124214..8604583 100644
+index 669ba05..9dabcee 100644
 --- a/crates/ui-egui/src/inkpad.rs
 +++ b/crates/ui-egui/src/inkpad.rs
-@@ -2941,3 +2941,6 @@ mod tests {
+@@ -4354,3 +4354,6 @@ mod tests {
          }
      }
  }
@@ -1566,10 +3963,10 @@ index b124214..8604583 100644
 +#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
 diff --git a/crates/ui-egui/src/playground_clipboard.rs b/crates/ui-egui/src/playground_clipboard.rs
 new file mode 100644
-index 0000000..ce0201f
+index 0000000..de4ac38
 --- /dev/null
 +++ b/crates/ui-egui/src/playground_clipboard.rs
-@@ -0,0 +1,206 @@
+@@ -0,0 +1,349 @@
 +// SPDX-License-Identifier: MIT OR Apache-2.0
 +//! NoteCraft's browser build in Playground (patches/onenote.yaml in github.com/daijro/openplayground): the `arboard`
 +//! that crates/ui-egui/src/clipboard.rs reads (`mod arboard` there on wasm), answered from the browser's clipboard.
@@ -1578,11 +3975,15 @@ index 0000000..ce0201f
 +//! The browser hands its clipboard over asynchronously (navigator.clipboard.read, which may ask the person first), so
 +//! the ribbon's Paste asks for it ([`ask`], first thing in `paste_here`) and runs again once it has arrived
 +//! ([`arrived`], first thing in the window's frame): that run reads it here, picture or words, as the desktop reads
-+//! arboard. Copy, Cut and Ctrl+V never come here: egui and the browser carry those.
++//! arboard. Copy and Cut write synchronously into `event.clipboardData` while a browser `copy`/`cut` event is
++//! actively dispatching (`eventPhase != 0`), and fall back to async `navigator.clipboard` for ribbon/menu clicks.
 +
++use crate::clipboard::{ActiveCopyEvent, ClipboardWriteTracker, WriteOutcome, WriteResult};
++use js_sys::Promise;
 +use std::borrow::Cow;
-+use std::cell::RefCell;
-+use wasm_bindgen::{JsCast as _, JsValue};
++use std::cell::{Cell, RefCell};
++use std::collections::VecDeque;
++use wasm_bindgen::{JsCast as _, JsValue, closure::Closure};
 +
 +/// Nothing to hand over: no read has arrived for this Paste, or the clipboard has no such thing.
 +#[derive(Clone, Copy, PartialEq, Eq)]
@@ -1620,6 +4021,10 @@ index 0000000..ce0201f
 +thread_local! {
 +    static STATE: RefCell<State> = const { RefCell::new(State::Idle) };
 +    static CTX: RefCell<Option<egui::Context>> = const { RefCell::new(None) };
++    static ACTIVE_COPY_EVENT: RefCell<ActiveCopyEvent<JsValue>> = const { RefCell::new(ActiveCopyEvent::new()) };
++    static COPY_LISTENERS_INSTALLED: Cell<bool> = const { Cell::new(false) };
++    static WRITE_TRACKER: RefCell<ClipboardWriteTracker> = const { RefCell::new(ClipboardWriteTracker::new()) };
++    static WRITE_RESULTS: RefCell<VecDeque<WriteResult>> = const { RefCell::new(VecDeque::new()) };
 +}
 +
 +pub struct Clipboard;
@@ -1639,7 +4044,10 @@ index 0000000..ce0201f
 +
 +impl Set {
 +    pub fn html(self, html: String, alt: Option<String>) -> Result<(), Error> {
-+        write_html(&html, alt.as_deref().unwrap_or("")).ok_or(Error)
++        match write_copy(Some(&html), alt.as_deref().unwrap_or("")) {
++            WriteOutcome::Written | WriteOutcome::Pending(_) => Ok(()),
++            WriteOutcome::Failed => Err(Error),
++        }
 +    }
 +}
 +
@@ -1655,9 +4063,11 @@ index 0000000..ce0201f
 +        })
 +    }
 +
-+    /// Copying goes through egui and the browser, not here.
-+    pub fn set_text(&mut self, _text: String) -> Result<(), Error> {
-+        Err(Error)
++    pub fn set_text(&mut self, text: String) -> Result<(), Error> {
++        match write_copy(None, &text) {
++            WriteOutcome::Written | WriteOutcome::Pending(_) => Ok(()),
++            WriteOutcome::Failed => Err(Error),
++        }
 +    }
 +
 +    pub fn get_text(&mut self) -> Result<String, Error> {
@@ -1689,14 +4099,16 @@ index 0000000..ce0201f
 +                STATE.set(State::Arrived(read));
 +                CTX.with_borrow(|c| c.as_ref().map(egui::Context::request_repaint));
 +            });
-+            Some("Reading the clipboardâ€¦")
++            Some("Reading the clipboard…")
 +        }
-+        State::Reading | State::Arrived(_) => Some("Reading the clipboardâ€¦"),
++        State::Reading | State::Arrived(_) => Some("Reading the clipboard…"),
 +    })
 +}
 +
 +/// Each frame: true when the browser's clipboard has just arrived, so the Paste that asked runs again.
 +pub fn arrived(ctx: &egui::Context) -> bool {
++    install_copy_listeners();
++    ACTIVE_COPY_EVENT.with_borrow_mut(|slot| { let _ = slot.active(event_is_active); });
 +    CTX.with_borrow_mut(|c| { c.get_or_insert_with(|| ctx.clone()); });
 +    STATE.with_borrow_mut(|s| {
 +        let (next, again) = match std::mem::replace(s, State::Idle) {
@@ -1709,6 +4121,40 @@ index 0000000..ce0201f
 +    })
 +}
 +
++/// Pops the next completed asynchronous browser clipboard write result, if any.
++pub fn take_write_result() -> Option<WriteResult> {
++    WRITE_RESULTS.with_borrow_mut(VecDeque::pop_front)
++}
++
++fn event_is_active(event: &JsValue) -> bool {
++    get(event, "isTrusted").as_bool() == Some(true)
++        && get(event, "eventPhase").as_f64().is_some_and(|phase| phase != 0.0)
++}
++
++/// Captures the `ClipboardEvent` itself on `window` in capture phase before eframe's document listener
++/// runs `runner.logic()`. Kept without a microtask timer so per-listener microtask checkpoints cannot
++/// clear it early; `eventPhase != 0` ensures it is used strictly while the event is still dispatching.
++fn install_copy_listeners() {
++    COPY_LISTENERS_INSTALLED.with(|installed| {
++        if installed.replace(true) {
++            return;
++        }
++        let global = js_sys::global();
++        let Ok(add) = get(&global, "addEventListener").dyn_into::<js_sys::Function>() else {
++            return;
++        };
++        for kind in ["copy", "cut"] {
++            let on_event = Closure::<dyn FnMut(JsValue)>::new(|event: JsValue| {
++                if event_is_active(&event) {
++                    ACTIVE_COPY_EVENT.with_borrow_mut(|slot| slot.capture(event));
++                }
++            });
++            let _ = add.call3(&global, &JsValue::from_str(kind), on_event.as_ref().unchecked_ref(), &JsValue::from_bool(true));
++            on_event.forget();
++        }
++    });
++}
++
 +fn get(o: &JsValue, k: &str) -> JsValue {
 +    js_sys::Reflect::get(o, &k.into()).unwrap_or(JsValue::UNDEFINED)
 +}
@@ -1716,7 +4162,7 @@ index 0000000..ce0201f
 +/// `o[method](...args)`, awaited.
 +async fn call(o: &JsValue, method: &str, args: &[JsValue]) -> Option<JsValue> {
 +    let f = get(o, method).dyn_into::<js_sys::Function>().ok()?;
-+    let promise = f.apply(o, &args.iter().collect::<js_sys::Array>()).ok()?.dyn_into::<js_sys::Promise>().ok()?;
++    let promise = f.apply(o, &args.iter().collect::<js_sys::Array>()).ok()?.dyn_into::<Promise>().ok()?;
 +    wasm_bindgen_futures::JsFuture::from(promise).await.ok()
 +}
 +
@@ -1748,10 +4194,66 @@ index 0000000..ce0201f
 +    Some((text, html, picture))
 +}
 +
-+/// Writes both formats while the click's browser permission is active.
-+fn write_html(html: &str, text: &str) -> Option<()> {
-+    use js_sys::{Array, Function, Object, Promise, Reflect};
++fn next_generation() -> u64 {
++    WRITE_TRACKER.with_borrow_mut(ClipboardWriteTracker::next_generation)
++}
++
++/// Advances the clipboard write generation for writes that bypass `write_copy` (such as
++/// egui's `OutputCommand::CopyImage`), so older delayed fallbacks cannot overwrite them.
++pub fn advance_generation() {
++    let _ = next_generation();
++}
++
++fn is_latest_write(token: u64) -> bool {
++    WRITE_TRACKER.with_borrow(|tracker| tracker.is_latest(token))
++}
++
++fn finish_async_write(token: u64, ok: bool) {
++    WRITE_RESULTS.with_borrow_mut(|results| results.push_back(WriteResult { token, ok }));
++    CTX.with_borrow(|c| {
++        if let Some(ctx) = c.as_ref() {
++            ctx.request_repaint();
++        }
++    });
++}
++
++/// Writes synchronously into the active browser `copy`/`cut` event while `event.eventPhase != 0`.
++/// Returns `None` outside an active event, `Some(true)` if at least plain text was written,
++/// or `Some(false)` if the event refused even plain text.
++fn write_active_copy_event(html: Option<&str>, text: &str) -> Option<bool> {
++    let data = ACTIVE_COPY_EVENT.with_borrow_mut(|slot| {
++        let event = slot.active(event_is_active)?;
++        Some(get(event, "clipboardData"))
++    })?;
++    if !data.is_object() {
++        return Some(false);
++    }
++    let Ok(set_data) = get(&data, "setData").dyn_into::<js_sys::Function>() else {
++        return Some(false);
++    };
++    if let Some(html) = html {
++        let _ = set_data.call2(&data, &JsValue::from_str("text/html"), &JsValue::from_str(html));
++    }
++    Some(set_data.call2(&data, &JsValue::from_str("text/plain"), &JsValue::from_str(text)).is_ok())
++}
++
++fn start_write_text_promise(text: &str) -> Option<Promise> {
++    use js_sys::Function;
 +    let global = js_sys::global();
++    if get(&global, "isSecureContext").as_bool() != Some(true) {
++        return None;
++    }
++    let clipboard = get(&get(&global, "navigator"), "clipboard");
++    let write_text = get(&clipboard, "writeText").dyn_into::<Function>().ok()?;
++    write_text.call1(&clipboard, &JsValue::from_str(text)).ok()?.dyn_into::<Promise>().ok()
++}
++
++fn start_write_rich_promise(html: &str, text: &str) -> Option<Promise> {
++    use js_sys::{Array, Function, Object, Reflect};
++    let global = js_sys::global();
++    if get(&global, "isSecureContext").as_bool() != Some(true) {
++        return None;
++    }
 +    let blob_ctor = get(&global, "Blob").dyn_into::<Function>().ok()?;
 +    let make_blob = |data: &str, mime: &str| {
 +        let parts = Array::new();
@@ -1770,141 +4272,141 @@ index 0000000..ce0201f
 +    let item = Reflect::construct(&item_ctor, &Array::of1(&values)).ok()?;
 +    let clipboard = get(&get(&global, "navigator"), "clipboard");
 +    let write = get(&clipboard, "write").dyn_into::<Function>().ok()?;
-+    let promise = write.apply(&clipboard, &Array::of1(&Array::of1(&item))).ok()?.dyn_into::<Promise>().ok()?;
++    write.apply(&clipboard, &Array::of1(&Array::of1(&item))).ok()?.dyn_into::<Promise>().ok()
++}
++
++/// Writes synchronously inside an active trusted `copy`/`cut` event when one is dispatching, or
++/// starts an async browser Clipboard API write (with generation-guarded plain-text fallback) and
++/// returns `Pending(token)`.
++pub fn write_copy(html: Option<&str>, text: &str) -> WriteOutcome {
++    // Advance the generation on EVERY copy/cut, including synchronous ones, so a delayed
++    // plain-text fallback from an earlier write cannot overwrite this copy.
++    let token = next_generation();
++    if let Some(ok) = write_active_copy_event(html, text) {
++        return if ok { WriteOutcome::Written } else { WriteOutcome::Failed };
++    }
++    if let Some(html) = html
++        && let Some(promise) = start_write_rich_promise(html, text)
++    {
++        let fallback_text = text.to_owned();
++        wasm_bindgen_futures::spawn_local(async move {
++            let ok = if wasm_bindgen_futures::JsFuture::from(promise).await.is_ok() {
++                true
++            } else if is_latest_write(token)
++                && let Some(plain) = start_write_text_promise(&fallback_text)
++            {
++                wasm_bindgen_futures::JsFuture::from(plain).await.is_ok()
++            } else {
++                false
++            };
++            if is_latest_write(token) {
++                finish_async_write(token, ok);
++            }
++        });
++        return WriteOutcome::Pending(token);
++    }
++    let Some(promise) = start_write_text_promise(text) else {
++        return WriteOutcome::Failed;
++    };
 +    wasm_bindgen_futures::spawn_local(async move {
-+        let _ = wasm_bindgen_futures::JsFuture::from(promise).await;
++        let ok = wasm_bindgen_futures::JsFuture::from(promise).await.is_ok();
++        if is_latest_write(token) {
++            finish_async_write(token, ok);
++        }
 +    });
-+    Some(())
++    WriteOutcome::Pending(token)
++}
+diff --git a/crates/ui-egui/src/portable.rs b/crates/ui-egui/src/portable.rs
+index 082d4d7..16dd40e 100644
+--- a/crates/ui-egui/src/portable.rs
++++ b/crates/ui-egui/src/portable.rs
+@@ -192,6 +192,16 @@ fn reviewed(ui: &mut egui::Ui, choice: &Choice, review: &Prepared, t: &Tokens, a
+     }
+ }
+ 
++/// Plain message shown when a web host cannot trigger the browser download for an export ZIP.
++pub fn download_error_message(error: &str) -> String {
++    let reason = error.trim();
++    if reason.is_empty() {
++        "Could not save the export file. Try again.".to_string()
++    } else {
++        format!("Could not save the export file: {reason}")
++    }
++}
++
+ /// Download hosts receive the same reviewed files, wrapped in an ordinary ZIP archive.
+ pub fn archive(prepared: &Prepared) -> std::io::Result<Vec<u8>> {
+     let mut zip = zip::ZipWriter::new(Cursor::new(Vec::new()));
+@@ -203,3 +213,58 @@ pub fn archive(prepared: &Prepared) -> std::io::Result<Vec<u8>> {
+     }
+     Ok(zip.finish().map_err(std::io::Error::other)?.into_inner())
+ }
++
++#[cfg(test)]
++#[allow(clippy::expect_used)]
++mod tests {
++    use super::*;
++    use notecraft_model::{NodeKind, PageFormat};
++    use notecraft_store::{Settings, export, ops, page, testing::TempDir};
++    use std::io::Read;
++
++    #[test]
++    fn exported_page_with_text_and_picture_arrives_complete_in_zip() {
++        let t = TempDir::new("portable-zip-complete");
++        let settings = Settings::at(t.path().join("settings.toml"));
++        let nb = ops::create_notebook(&t.path().join("books"), "Field Notes", Some(PageFormat::Html), &settings).expect("notebook");
++        let section = ops::create_node(&nb, "Journal", NodeKind::Section, None, &settings).expect("section");
++        let note = ops::create_node(&section, "Morning", NodeKind::Page, None, &settings).expect("page");
++        let picture = b"\x89PNG\r\n\x1a\ncomplete-picture-bytes";
++        std::fs::write(note.join("assets/photo.png"), picture).expect("picture");
++        page::save_body(&note, "<p>Notes before coffee.</p><img src=\"assets/photo.png\">").expect("body");
++
++        let prepared = export::prepare(&note, None).expect("prepare export");
++        let bytes = archive(&prepared).expect("zip archive");
++        let mut zip = zip::ZipArchive::new(Cursor::new(bytes)).expect("valid zip");
++
++        let mut html = String::new();
++        zip.by_name("field-notes/journal/morning/index.html").expect("page html in zip").read_to_string(&mut html).expect("read html");
++        assert!(html.contains("Notes before coffee."));
++        assert!(html.contains("assets/photo.png"));
++
++        let mut extracted_picture = Vec::new();
++        zip.by_name("field-notes/journal/morning/assets/photo.png").expect("picture in zip").read_to_end(&mut extracted_picture).expect("read picture");
++        assert_eq!(extracted_picture, picture);
++        assert!(zip.by_name("field-notes/_node.toml").is_ok());
++        assert!(zip.by_name("field-notes/journal/_node.toml").is_ok());
++    }
++
++    #[test]
++    fn failed_export_shows_a_plain_message() {
++        let t = TempDir::new("portable-zip-failure");
++        let settings = Settings::at(t.path().join("settings.toml"));
++        let nb = ops::create_notebook(&t.path().join("books"), "Field Notes", Some(PageFormat::Html), &settings).expect("notebook");
++        let section = ops::create_node(&nb, "Journal", NodeKind::Section, None, &settings).expect("section");
++        let note = ops::create_node(&section, "Broken", NodeKind::Page, None, &settings).expect("page");
++        page::save_body(&note, "<p>See photo</p><img src=\"assets/missing.png\">").expect("body");
++
++        let err = export::prepare(&note, None).expect_err("missing picture must fail export").to_string();
++        assert!(err.contains("assets/missing.png"), "{err}");
++        assert!(!err.to_ascii_lowercase().contains("operation not supported"), "{err}");
++
++        let download_err = download_error_message("download blocked");
++        assert!(download_err.contains("export file"), "{download_err}");
++        assert!(!download_err.to_ascii_lowercase().contains("picture"), "{download_err}");
++        assert_eq!(download_error_message("   "), "Could not save the export file. Try again.");
++    }
 +}
 diff --git a/crates/ui-egui/src/preview.rs b/crates/ui-egui/src/preview.rs
-index acedb81..9d07541 100644
+index 92f23b2..082753a 100644
 --- a/crates/ui-egui/src/preview.rs
 +++ b/crates/ui-egui/src/preview.rs
-@@ -2325,3 +2325,6 @@ mod tests {
-         assert_eq!(corners, [egui::pos2(10.0, 10.0), egui::pos2(110.0, 10.0), egui::pos2(110.0, 60.0), egui::pos2(10.0, 60.0)]);
+@@ -2981,3 +2981,6 @@ mod code_glyph_tests {
+         assert!(missing.is_empty(), "these would not draw: {missing:?}");
      }
  }
 +
 +// Playground's browser build: files (patches/onenote.yaml).
 +#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
-diff --git a/crates/ui-egui/src/session_storage.rs b/crates/ui-egui/src/session_storage.rs
-new file mode 100644
-index 0000000..bea628b
---- /dev/null
-+++ b/crates/ui-egui/src/session_storage.rs
-@@ -0,0 +1,112 @@
-+//! Tracks changes which a session-only browser host will discard on close.
-+
-+use std::path::{Path, PathBuf};
-+
-+/// A dirty editor and a write to its virtual file both count as unsaved session
-+/// work. Once either happens, autosave must not turn the close warning off.
-+pub(crate) struct SessionChanges {
-+    root: PathBuf,
-+    changed: bool,
-+}
-+
-+impl SessionChanges {
-+    pub(crate) fn new(root: &Path) -> Self {
-+        Self { root: root.to_path_buf(), changed: false }
-+    }
-+
-+    pub(crate) fn observe_editor(&mut self, dirty: bool) {
-+        self.changed |= dirty;
-+    }
-+
-+    pub(crate) fn observe_file(&mut self, path: &Path) {
-+        if path != self.root && path.starts_with(&self.root) && !path.starts_with(self.root.join(".notecraft")) {
-+            self.changed = true;
-+        }
-+    }
-+
-+    pub(crate) fn needs_warning(&self) -> bool {
-+        self.changed
-+    }
-+}
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+    use std::fs;
-+    use std::sync::atomic::{AtomicU64, Ordering};
-+
-+    static NEXT: AtomicU64 = AtomicU64::new(0);
-+
-+    struct Files(PathBuf);
-+
-+    impl Files {
-+        fn new() -> Self {
-+            loop {
-+                let path =
-+                    std::env::temp_dir().join(format!("notecraft-session-storage-{}-{}", std::process::id(), NEXT.fetch_add(1, Ordering::Relaxed)));
-+                match fs::create_dir(&path) {
-+                    Ok(()) => return Self(path),
-+                    Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => continue,
-+                    Err(e) => panic!("temporary folder: {e}"),
-+                }
-+            }
-+        }
-+
-+        fn write(&self, relative: &str) -> PathBuf {
-+            let path = self.0.join(relative);
-+            fs::create_dir_all(path.parent().expect("parent")).expect("folder");
-+            fs::write(&path, "fixture").expect("file");
-+            path
-+        }
-+    }
-+
-+    impl Drop for Files {
-+        fn drop(&mut self) {
-+            let _ = fs::remove_dir_all(&self.0);
-+        }
-+    }
-+
-+    #[test]
-+    fn preferences_and_files_outside_the_notebook_root_do_not_arm_a_warning() {
-+        let files = Files::new();
-+        let root = files.0.join("NoteCraft");
-+        let settings = files.write("NoteCraft/.notecraft/settings.toml");
-+        let outside = files.write("NoteCraft-other/page.md");
-+        let mut changes = SessionChanges::new(&root);
-+        changes.observe_file(&root);
-+        changes.observe_file(&settings);
-+        changes.observe_file(&outside);
-+        changes.observe_editor(false);
-+        assert!(!changes.needs_warning(), "opening a clean demo or changing preferences is not lost note content");
-+    }
-+
-+    #[test]
-+    fn a_dirty_editor_arms_the_warning_before_autosave_and_keeps_it_afterwards() {
-+        let files = Files::new();
-+        let root = files.0.join("NoteCraft");
-+        let mut changes = SessionChanges::new(&root);
-+        changes.observe_editor(true);
-+        assert!(changes.needs_warning(), "typing needs protection before a virtual file is written");
-+        let page = files.write("NoteCraft/book/section/page/index.md");
-+        changes.observe_file(&page);
-+        changes.observe_editor(false);
-+        assert!(changes.needs_warning(), "autosave only wrote a transient virtual file");
-+    }
-+
-+    #[test]
-+    fn structural_changes_and_deletions_are_protected_without_a_dirty_editor() {
-+        let files = Files::new();
-+        let root = files.0.join("NoteCraft");
-+        let node = files.write("NoteCraft/book/section/new-page/_node.toml");
-+        let page = files.write("NoteCraft/book/section/old-page/index.html");
-+        let mut added = SessionChanges::new(&root);
-+        added.observe_file(&node);
-+        added.observe_editor(false);
-+        assert!(added.needs_warning(), "a newly created page may already be clean");
-+        let mut deleted = SessionChanges::new(&root);
-+        fs::remove_file(&page).expect("remove owned fixture");
-+        deleted.observe_file(&page);
-+        deleted.observe_editor(false);
-+        assert!(deleted.needs_warning(), "deletions also disappear on reload");
-+    }
-+}
 diff --git a/rust-toolchain.toml b/rust-toolchain.toml
 index 2e86d5c..e33835f 100644
 --- a/rust-toolchain.toml
@@ -1918,7 +4420,7 @@ index 2e86d5c..e33835f 100644
  components = ["clippy", "rustfmt"]
  profile = "minimal"
 diff --git a/vendor/eframe/src/web/events.rs b/vendor/eframe/src/web/events.rs
-index ace7ed5..176ab61 100644
+index ace7ed5..ca8ce88 100644
 --- a/vendor/eframe/src/web/events.rs
 +++ b/vendor/eframe/src/web/events.rs
 @@ -92,6 +92,7 @@ pub(crate) fn install_event_handlers(runner_ref: &WebRunner) -> Result<(), JsVal
@@ -1929,6 +4431,28 @@ index ace7ed5..176ab61 100644
      install_mouseleave(runner_ref, &canvas)?;
  
      install_touchstart(runner_ref, &canvas)?;
+@@ -368,8 +369,8 @@ fn install_copy_cut_paste(runner_ref: &WebRunner, target: &EventTarget) -> Resul
+     })?;
+ 
+     runner_ref.add_event_listener(target, "cut", |event: web_sys::ClipboardEvent, runner| {
+-        if !runner.input.raw.focused {
+-            return; // The eframe app is not interested
++        if !event.is_trusted() || !runner.input.raw.focused {
++            return; // Ignore untrusted script-made events or an unfocused app
+         }
+ 
+         runner.input.raw.events.push(egui::Event::Cut);
+@@ -392,8 +393,8 @@ fn install_copy_cut_paste(runner_ref: &WebRunner, target: &EventTarget) -> Resul
+     })?;
+ 
+     runner_ref.add_event_listener(target, "copy", |event: web_sys::ClipboardEvent, runner| {
+-        if !runner.input.raw.focused {
+-            return; // The eframe app is not interested
++        if !event.is_trusted() || !runner.input.raw.focused {
++            return; // Ignore untrusted script-made events or an unfocused app
+         }
+ 
+         runner.input.raw.events.push(egui::Event::Copy);
 @@ -531,17 +532,79 @@ fn prevent_default_and_stop_propagation(
      Ok(())
  }

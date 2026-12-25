@@ -199,5 +199,9 @@ export const solidcraft: AppGuide = {
       ],
     },
   ],
-  method: [["SOLIDWORKS picture: This needs the Premium plan, $4,716 a year."]],
+  credits: [
+    {
+      text: "SOLIDWORKS picture: This needs the Premium plan, $4,716 a year.",
+    },
+  ],
 };

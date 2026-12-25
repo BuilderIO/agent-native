@@ -304,11 +304,13 @@ export const opencode: AppGuide = {
       ".",
     ],
     [
-      "The screenshots come from the makers and show different projects. Some show earlier models.",
-    ],
-    [
       "Anthropic makes Claude Code and the Claude model that drafted this review. OpenAI’s GPT edited it. Google’s Gemini and Meta’s Muse helped sort user reports. OpenAI, Google and Meta also make coding tools.",
     ],
+  ],
+  credits: [
+    {
+      text: "The screenshots come from the makers and show different projects. Some show earlier models.",
+    },
   ],
   original: "claude-code",
   studies: {},

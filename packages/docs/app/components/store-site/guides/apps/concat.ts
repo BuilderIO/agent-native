@@ -234,9 +234,6 @@ export const concat: AppGuide = {
       "The Mac app showed “No templates yet” and offered to save a project as one. We used the default export settings and checked the beginning, middle and end for a watermark. User feedback is still ungraded. GitHub issues and discussions don’t count toward User feedback.",
     ],
     [
-      "The CapCut pictures are CapCut’s own, from its Mac App Store page. We cropped out the headlines and haven’t checked them against the current version.",
-    ],
-    [
       "We wrote and imported the caption lines for In Transit. It uses trimmed and color-adjusted footage from ",
       {
         text: "Intel IoT DevKit",
@@ -264,6 +261,11 @@ export const concat: AppGuide = {
       },
       " (CC BY 4.0).",
     ],
+  ],
+  credits: [
+    {
+      text: "The CapCut pictures are CapCut’s own, from its Mac App Store page. We cropped out the headlines and haven’t checked them against the current version.",
+    },
   ],
   original: "capcut",
   notes: {
