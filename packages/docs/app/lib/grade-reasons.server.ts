@@ -1027,7 +1027,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence: "We haven’t timed these editors against Google Docs.",
-        status: "Can't test yet",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -1049,7 +1049,7 @@ export const gradeReasons: Partial<
       Performance: {
         sentence:
           "We couldn’t time opening, editing and exporting the same long report the same way in the browser and the desktop editors.",
-        status: "Can't test yet",
+        status: "Not tested",
       },
     },
     "LibreOffice Writer": {
@@ -1060,7 +1060,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence: "We haven’t timed these editors against Google Docs.",
-        status: "Can't test yet",
+        status: "Not tested",
       },
     },
     "ONLYOFFICE Document Editor": {
@@ -1071,7 +1071,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence: "We haven’t timed these editors against Google Docs.",
-        status: "Can't test yet",
+        status: "Not tested",
       },
     },
     WordCraft: {
@@ -1083,7 +1083,7 @@ export const gradeReasons: Partial<
       Performance: {
         sentence:
           "We couldn’t time opening, editing and exporting the same long report the same way in the browser and the desktop editors.",
-        status: "Can't test yet",
+        status: "Not tested",
       },
     },
   },
