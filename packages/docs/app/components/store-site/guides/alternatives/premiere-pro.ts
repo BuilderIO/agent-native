@@ -1,3 +1,4 @@
+import { clipSlide, filmcraftDesktop } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -260,20 +261,9 @@ export const premiereProAlternatives: AlternativesGuide = {
     filmcraft: {
       keepsWindow: true,
       intro:
-        "FilmCraft is a free editor with a Premiere-style timeline and mixer. Get installs the web edition, and our pictures show FilmCraft 0.21.1 for Mac.",
+        "FilmCraft is a free editor with a Premiere-style timeline and mixer. Get installs the web edition, and our clip and pictures show FilmCraft 0.21.1 for Mac.",
       slides: [
-        {
-          src: "/store-preview/guides/premiere-pro/main-filmcraft.webp",
-          alt: "FilmCraft open with the Arctic Norway travel film",
-          caption: "FilmCraft for Mac.",
-          credit: {
-            text: "Footage by anotherview, CC BY 3.0",
-            href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
-            license: "https://creativecommons.org/licenses/by/3.0/",
-          },
-          width: 3200,
-          height: 2000,
-        },
+        clipSlide(filmcraftDesktop),
         {
           src: "/store-preview/guides/premiere-pro/color-filmcraft.webp",
           alt: "FilmCraft with its color tools beside a frozen waterfall",
@@ -512,7 +502,7 @@ export const premiereProAlternatives: AlternativesGuide = {
       text: "We used scripts to trim, color correct and title the clips, then opened the edits in each app.",
     },
     {
-      text: "FilmCraft pictures: FilmCraft for Mac.",
+      text: "FilmCraft clip and pictures: FilmCraft for Mac.",
     },
   ],
 };

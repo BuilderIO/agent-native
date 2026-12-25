@@ -12,6 +12,7 @@ export const openslide: AppGuide = {
   choice: "A free slide maker built around your AI agent",
   reason:
     "**Start with a new talk.** The Agent-Native version opens with a sample deck. For the AI agent, install Open Slide from a terminal.",
+  opensWithClip: true,
   slides: [
     {
       src: "/store-preview/guides/openslide-review/agent-openslide.webp",
@@ -72,7 +73,7 @@ export const openslide: AppGuide = {
   ],
   credits: [
     {
-      text: "Pictures: This is an earlier version of Open Slide’s terminal edition.",
+      text: "The opening clip shows Open Slide’s Agent-Native version. The Agent panel picture shows an earlier terminal version.",
     },
   ],
   original: "powerpoint",

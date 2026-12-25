@@ -89,3 +89,29 @@ export const figcraftResize: StudyClip = {
   caption:
     "Pull one corner and the painting grows behind the headline in FigCraft.",
 };
+
+export const graphvizEdit: StudyClip = {
+  src: "/store-preview/apps/graphviz-clip.mp4?v=b6c3777a07",
+  poster: "/store-preview/apps/graphviz-clip.webp?v=77e5ddb6a1",
+  width: 1280,
+  height: 800,
+  alt: "Graphviz Online with its sample diagram of two linked processes. The diagram slides right and back. Then the first group’s label changes from process #1 to process #1 revised, in the text and the drawing, and changes back.",
+};
+
+export const filmcraftDesktop: StudyClip = {
+  src: "/store-preview/guides/filmcraft/filmcraft-desktop-clip.mp4?v=d0e43255b4",
+  poster:
+    "/store-preview/guides/filmcraft/filmcraft-desktop-clip.webp?v=114703a6be",
+  width: 1280,
+  height: 800,
+  alt: "FilmCraft 0.21.1 for Mac with its built-in Demo Project. Dragging the playhead moves the preview from an ocean sunset to an aurora, then back to the sunset.",
+  caption: "FilmCraft for Mac.",
+};
+
+export const openslideDeck: StudyClip = {
+  src: "/store-preview/apps/openslide-clip.mp4?v=1b8e1b0e6e",
+  poster: "/store-preview/apps/openslide-clip.webp?v=b124004a0c",
+  width: 1280,
+  height: 800,
+  alt: "Open Slide with its Product Launch Brief demo deck. The pointer clicks the second slide thumbnail to show slide two, then clicks the first thumbnail to return to the opening slide.",
+};

@@ -76,15 +76,6 @@ export const reviewCardCredits: Partial<
       },
     ],
   },
-  "/store-preview/guides/graphviz-review/circle-graphviz.webp": {
-    credits: [
-      {
-        text: "Routes from the Airlines demo database by Postgres Professional",
-        href: "https://postgrespro.com/community/demodb",
-        license: "MIT",
-      },
-    ],
-  },
   "/store-preview/guides/musescore/score-musescore.webp": {
     credits: [
       {
@@ -100,9 +91,6 @@ export const reviewCardCredits: Partial<
         href: "https://www.metmuseum.org/art/collection/search/45434",
       },
     ],
-  },
-  "/store-preview/guides/openslide-review/agent-openslide.webp": {
-    note: "Earlier terminal version.",
   },
   "/store-preview/guides/posthog/dashboard-posthog.webp": {
     note: "Self-hosted version, demo data.",
