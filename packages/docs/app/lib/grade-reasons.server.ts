@@ -1201,8 +1201,7 @@ export const gradeReasons: Partial<
   "alternatives/indesign": {
     "Adobe InDesign": {
       Performance: {
-        sentence:
-          "We haven't timed opening, editing and exporting the same booklet in InDesign and DesignCraft yet.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
     },
@@ -1213,8 +1212,7 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence:
-          "We haven't timed opening, editing and exporting the same booklet in InDesign and DesignCraft yet.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
     },
@@ -2816,8 +2814,7 @@ export const gradeReasons: Partial<
   "reviews/designcraft": {
     "Adobe InDesign": {
       Performance: {
-        sentence:
-          "We haven't timed opening, editing and exporting the same booklet in InDesign and DesignCraft yet.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
     },
@@ -2828,8 +2825,7 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence:
-          "We haven't timed opening, editing and exporting the same booklet in InDesign and DesignCraft yet.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
     },
