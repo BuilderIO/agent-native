@@ -6,15 +6,18 @@ import { Link } from "react-router";
 import { benchmarkIndex, benchmarkMethodology } from "./benchmark-pages";
 import { reviews } from "./guides";
 import type { Compatibility, Credit } from "./guides/types";
-import { feedbackMeaning } from "./store-community-data";
+import { BesideTable } from "./store-beside-table";
+import { directory, feedbackMeaning } from "./store-community-data";
 import { editorPrice } from "./store-comparison-sources";
 import { storeApps } from "./store-content";
+import { DataDate } from "./store-data-date";
 import { storeDestination } from "./store-destination";
 import { FileTable } from "./store-file-table";
 import { Grade } from "./store-grade";
 import type { GradedProduct } from "./store-grade-table";
 import { Highlights } from "./store-highlights";
 import { StoreActions } from "./store-open";
+import { creditText } from "./store-picture-credit";
 import { featuresText, weightsText } from "./store-scoring";
 import { useStorePath } from "./store-site-flag";
 
@@ -37,8 +40,8 @@ const sectionLabels = {
   interface: "The apps",
   matrix: "Features",
   "file-compatibility": "Compatibility",
-  "extension-catalog": "Compatibility",
   performance: "Performance",
+  workflows: "Workflows",
   prices: "Price",
   reports: "User feedback",
   development: "Development",
@@ -54,8 +57,8 @@ const sectionTextKeys: Record<SectionId, string> = {
   interface: "section.interface",
   matrix: "section.matrix",
   "file-compatibility": "section.fileCompatibility",
-  "extension-catalog": "section.extensionCatalog",
   performance: "section.performance",
+  workflows: "section.workflows",
   prices: "section.prices",
   reports: "section.reports",
   development: "section.development",
@@ -351,6 +354,16 @@ export function Prices({
                 )}
               </dt>
               <dd className="m-0 flex flex-wrap items-center justify-end gap-x-4 gap-y-2 text-sm font-medium">
+                {free &&
+                  app &&
+                  storeDestination({ type: "app", id: app.id }) && (
+                    <StoreActions
+                      type="app"
+                      id={app.id}
+                      hidePublisherLink
+                      outline
+                    />
+                  )}
                 {free ? (
                   price.label
                 ) : (
@@ -358,11 +371,6 @@ export function Prices({
                     {price.label}
                   </a>
                 )}
-                {free &&
-                  app &&
-                  storeDestination({ type: "app", id: app.id }) && (
-                    <StoreActions type="app" id={app.id} hidePublisherLink />
-                  )}
               </dd>
               {english && (
                 <dd className="col-span-2 m-0 text-sm text-[var(--b-text-secondary)]">
@@ -382,11 +390,13 @@ export function FileCompatibility({
   table,
   body,
   evidence,
-}: Omit<Compatibility, "samples">) {
-  return (
-    <section id="file-compatibility" className={"grid gap-4 " + section}>
-      <h2 className={heading}>{title}</h2>
-      {table && <FileTable {...table} />}
+  children,
+}: Omit<Compatibility, "samples"> & {
+  /** More results, under the table. */
+  children?: ReactNode;
+}) {
+  const text = (
+    <>
       {(body ? body.split("\n\n") : []).map((paragraph) => (
         <p
           key={paragraph}
@@ -401,6 +411,32 @@ export function FileCompatibility({
       >
         {evidence.label}
       </a>
+    </>
+  );
+  return (
+    <section id="file-compatibility" className={"grid gap-4 " + section}>
+      <h2 className={heading}>{title}</h2>
+      {table ? (
+        <BesideTable
+          fits={table.columns.length < 4}
+          lead={
+            table.takeaway && (
+              <p className="m-0 max-w-[72ch] text-base leading-relaxed">
+                <Highlights text={table.takeaway} />
+              </p>
+            )
+          }
+          rest={text}
+        >
+          <FileTable {...table} />
+          {children}
+        </BesideTable>
+      ) : (
+        <>
+          {text}
+          {children}
+        </>
+      )}
     </section>
   );
 }
@@ -429,7 +465,12 @@ export function Credits({ items }: { items: Credit[] }) {
   return (
     <section id="credits" className={"grid gap-4 " + section}>
       <h2 className={heading}>{t("nav.credits")}</h2>
-      <ul className="m-0 list-none space-y-2 p-0 text-sm text-[var(--b-text-secondary)] [&_a]:underline! [&_a]:underline-offset-4">
+      <ul
+        className={
+          "m-0 list-none space-y-1.5 p-0 text-[var(--b-text-secondary)] " +
+          creditText
+        }
+      >
         {items.map((item) => (
           <li key={item.text}>
             <CreditLine {...item} />
@@ -473,7 +514,14 @@ export function HowWeGrade({
               <p className={text}>
                 <Highlights
                   text={`**User feedback.** ${feedbackMeaning} ${copy.feedback}`}
-                />
+                />{" "}
+                <a
+                  href={directory + "README.md"}
+                  className="underline! underline-offset-4"
+                >
+                  {t("feedback.sourcesMethod")}
+                </a>{" "}
+                · <DataDate section="sentiment" />
               </p>
             </>
           )}

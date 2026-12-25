@@ -562,20 +562,22 @@ export function WorkflowTrial({
       range={range}
       heading={trial.metric ?? copy.timing}
       summary={
-        singleApp
+        singleApp || rows.length
           ? trial.summary
-          : rows.length
-            ? (trial.scope ?? copy.matched)
-            : separate.length
-              ? scope
-              : copy.untimed
+          : separate.length
+            ? scope
+            : copy.untimed
       }
       method={trial.source}
       more={
         <div className="text-sm leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
           {!singleApp && (
             <p>
-              <Highlights text={trial.summary} />
+              {rows.length ? (
+                (trial.scope ?? copy.matched)
+              ) : (
+                <Highlights text={trial.summary} />
+              )}
             </p>
           )}
           <p>{trial.method}</p>

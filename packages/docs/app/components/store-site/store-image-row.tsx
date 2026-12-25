@@ -62,7 +62,11 @@ export function ImageRow({
           <figure key={src} className="m-0 grid min-w-0 content-end gap-2">
             <figcaption className="flex min-h-5 flex-wrap items-center gap-x-1.5 text-xs font-medium sm:text-sm">
               <EditorLabel name={label} /> {detail}
-              <PictureCredit src={src} />
+              {pictureCredit(src) && (
+                <span className="text-[var(--b-text-secondary)]">
+                  <PictureCredit src={src} />
+                </span>
+              )}
             </figcaption>
             <a
               href={src}

@@ -632,7 +632,7 @@ it("lets readers compare Miro alternatives before offering either app", async ()
           ? html.indexOf("/download/#store=app/" + app)
           : content.lastIndexOf(
               "/apps/store/" + app + "/",
-              content.indexOf("## Interface comparison"),
+              content.indexOf("## Pictures"),
             );
       // oracle-change: Each app's Get button now sits in its own section. The Markdown edition lists the apps before the comparison too.
       expect(get).toBeGreaterThan(
@@ -716,10 +716,10 @@ it.each(["capcut", "google-photos"])(
       slug === "capcut" ? "CapCut" : "Google Photos",
     );
     const table = html.indexOf('id="matrix"');
-    // oracle-change: Readers now see the interface before the matrix and the verdict after feedback.
+    // oracle-change: Features come first now, then the apps with their pictures. The verdict comes after feedback.
     const gallery = html.indexOf('id="interface"');
-    expect(gallery).toBeGreaterThan(firstAction);
-    expect(table).toBeGreaterThan(gallery);
+    expect(table).toBeGreaterThan(firstAction);
+    expect(gallery).toBeGreaterThan(table);
     expect(html.indexOf('id="recommendation"')).toBeGreaterThan(
       html.indexOf('id="reports"'),
     );
@@ -756,8 +756,9 @@ it.each(["capcut", "google-photos"])(
     for (const src of hidden) expect(above).not.toContain(src);
     const hero = bare ? firstAction : html.indexOf('src="' + heroSrc);
     expect(bare || firstAction < hero).toBe(true);
-    expect(hero).toBeLessThan(table);
-    expect(html.slice(hero, table)).not.toContain("optional Zoom clicks mod");
+    // oracle-change: The pictures follow the feature table.
+    expect(bare || hero > table).toBe(true);
+    expect(html.slice(table)).not.toContain("optional Zoom clicks mod");
     // oracle-change: A single app has Get in its own section and beside its free price. The CapCut guide also links to it from “Make your own mod”.
     expect(
       html.split("/download/#store=app/" + app.toLowerCase()),
@@ -816,9 +817,11 @@ it("keeps the CapCut and Shotcut speed grades together with the explanation in H
   expect(en.markdown).toContain("Performance · A");
   expect(en.markdown).toContain("Performance · D");
   expect(en.markdown).toContain("Shotcut includes the “Opening” message");
-  const introduction = en.html
-    .slice(en.html.indexOf("</table>"), en.html.indexOf('id="interface"'))
-    .replace(/<details\b[^>]*>[\s\S]*?<\/details>/g, "");
+  // oracle-change: The explanation is in “About these grades”, right under the table.
+  const introduction = en.html.slice(
+    en.html.indexOf("</table>"),
+    en.html.indexOf('id="interface"'),
+  );
   for (const text of [introduction, en.markdown])
     expect(text).toContain("B for CapCut and C for Shotcut");
   for (const locale of DOCS_LOCALES.filter((code) => code !== "en-US")) {
@@ -949,11 +952,13 @@ it("gives every English comparison a table and sourced questions that start clos
     for (const match of html.matchAll(/href="#([^"]+)"/g)) {
       expect(html).toContain('id="' + match[1] + '"');
     }
-    // oracle-change: User feedback now sits inside each app's section, before the matrix.
+    // oracle-change: Features lead, and User feedback stays inside each app's section after them.
     const ids = [
+      "matrix",
       "interface",
       ...(html.includes('id="reports"') ? ["reports"] : []),
-      "matrix",
+      // oracle-change: The recorded workflows share one section.
+      ...(html.includes('id="workflows"') ? ["workflows"] : []),
       // oracle-change: Every guide has public activity again, since Thunderbird joined the mail and calendar pages.
       "development",
       "customization",
@@ -971,7 +976,11 @@ it("gives every English comparison a table and sourced questions that start clos
     for (const row of page.scores ?? []) {
       expect(html.split('id="score-' + row.id + '"')).toHaveLength(2);
     }
-    if (timed) ids.splice(ids.indexOf("matrix") + 1, 0, "performance");
+    if (timed) {
+      // oracle-change: Performance comes after the apps and before the workflows.
+      const at = ids.indexOf("workflows");
+      ids.splice(at < 0 ? ids.indexOf("development") : at, 0, "performance");
+    }
     expect(html.includes('id="performance"')).toBe(timed);
     expect(html).not.toMatch(
       /href="#scoring" aria-label="[^"]+ · Performance"/,

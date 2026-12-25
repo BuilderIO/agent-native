@@ -1434,7 +1434,6 @@ const hiIN = {
     label: "फ़ीडबैक",
     placeholder: "बताएं कि ये दस्तावेज़ और बेहतर कैसे हो सकते हैं।",
     title: "{{name}} के बारे में लोग क्या कहते हैं",
-    quotes: "उनके शब्दों में",
     from: "स्रोत: {{sources}}",
     sourcesMethod: "विधि और स्रोत",
     evidence: "रिपोर्ट पढ़ें",
@@ -1449,8 +1448,7 @@ const hiIN = {
       "हमने {{count}} लोगों की रिपोर्टें गिन ली हैं। ग्रेड के लिए {{reportsNeeded}} रिपोर्टों की आवश्यकता होती है।",
     reportsCount: "{{total}} रिपोर्टें",
     reportsCountOne: "{{total}} रिपोर्ट",
-    noReports:
-      "हमने जो सार्वजनिक फ़ोरम देखे, उनमें हमें गिनने लायक कोई उपयोगकर्ता रिपोर्ट नहीं मिली।",
+    noReports: "इस नमूने में कोई रिपोर्ट नहीं गिनी गई।",
     fewReports: "ग्रेड के लिए {{reportsNeeded}} रिपोर्टें चाहिए।",
   },
   demoVideo: {
@@ -4335,7 +4333,9 @@ const hiIN = {
     notYetGraded: "अभी ग्रेड नहीं दिया गया",
     noLongerAvailable: "अब उपलब्ध नहीं",
     doesNotApply: "लागू नहीं होता",
-    setsTheStandard: "मानक तय करता है",
+    reference: "संदर्भ ऐप",
+    referenceNote:
+      "संदर्भ ऐप (—): हम बाकी ऐप की तुलना इसके अपने फ़ाइल फ़ॉर्मैट से करते हैं, इसलिए संगतता में इसका कोई अक्षर ग्रेड नहीं है। समग्र में इसे पूरे अंक (100) मिलते हैं।",
     borderline: "सीमा पर",
     roundOmitted: "एक राउंड छोड़कर",
     rangeTo: "से",
@@ -4364,8 +4364,8 @@ const hiIN = {
     interface: "ऐप्स",
     matrix: "सुविधाएँ",
     fileCompatibility: "संगतता",
-    extensionCatalog: "संगतता",
     performance: "प्रदर्शन",
+    workflows: "वर्कफ़्लो",
     prices: "मूल्य",
     reports: "उपयोगकर्ता प्रतिक्रिया",
     development: "डेवलपमेंट",

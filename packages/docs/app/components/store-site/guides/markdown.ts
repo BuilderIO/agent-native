@@ -135,10 +135,14 @@ export function galleryMarkdown(
 export const clipMarkdown = ({ alt, caption, src }: StudyClip) =>
   captioned(link(alt, src), caption) + creditText(src.split("?")[0] ?? src);
 
+/** The studies, under the heading the page gives them. */
+export const studiesMarkdown = (studies: (Study | StoryStudy)[]) =>
+  studies.length ? ["## Workflows", ...studies.map(studyMarkdown)] : [];
+
 export function studyMarkdown(study: Study | StoryStudy) {
   if (study.kind === "story")
     return [
-      "## " + study.heading,
+      "### " + study.heading,
       ...study.blocks.flatMap((block) =>
         "text" in block
           ? [inlineMarkdown(block.text)]
@@ -156,7 +160,7 @@ export function studyMarkdown(study: Study | StoryStudy) {
   return (
     study.kind === "edit"
       ? [
-          "## " + study.heading,
+          "### " + study.heading,
           study.result,
           study.advice,
           link(study.original.action, study.original.download),
@@ -166,14 +170,14 @@ export function studyMarkdown(study: Study | StoryStudy) {
           link(study.evidence.label, study.evidence.href),
           ...(study.more
             ? [
-                "### " + study.more.heading,
+                "#### " + study.more.heading,
                 study.more.body,
                 link(study.more.label, study.more.href),
               ]
             : []),
         ]
       : [
-          "## " + study.heading,
+          "### " + study.heading,
           ...(study.prompt ? ["> " + study.prompt] : []),
           study.body,
           ...(study.models ? [study.models] : []),

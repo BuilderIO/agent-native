@@ -7,7 +7,7 @@ import type { Credit, StudyClip } from "./guides/types";
 import { CreditLine } from "./store-guide-parts";
 import { Highlights } from "./store-highlights";
 import { pictureCopies } from "./store-picture-copies";
-import { PictureCredit } from "./store-picture-credit";
+import { creditText, PictureCredit } from "./store-picture-credit";
 import { StoreScreenshot } from "./store-tiles";
 import { pictureSizes, StoreVideo } from "./store-video";
 
@@ -242,7 +242,7 @@ export function InterfaceGallery({
         <figcaption
           aria-live="polite"
           className={
-            "mt-3 leading-relaxed text-[var(--b-text-secondary)] empty:hidden" +
+            "mt-2 leading-relaxed text-[var(--b-text-secondary)] empty:hidden" +
             (name ? " text-sm" : "")
           }
         >
@@ -260,7 +260,7 @@ export function InterfaceGallery({
               </span>
             ))}
           {slide.credit && (
-            <span className="mt-1 block text-sm [&_a]:underline! [&_a]:underline-offset-4">
+            <span className={"mt-1 block " + creditText}>
               <CreditLine {...slide.credit} />
             </span>
           )}
@@ -275,15 +275,9 @@ export function InterfaceGallery({
           ) : (
             slide.source &&
             !slide.credit && (
-              <>
-                {" "}
-                <a
-                  className="underline! underline-offset-4"
-                  href={slide.source}
-                >
-                  {publisherScreenshot}
-                </a>
-              </>
+              <span className={"mt-1 block " + creditText}>
+                <a href={slide.source}>{publisherScreenshot}</a>
+              </span>
             )
           )}
         </figcaption>

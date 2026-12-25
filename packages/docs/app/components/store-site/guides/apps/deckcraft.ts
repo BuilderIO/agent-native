@@ -94,7 +94,7 @@ export const deckcraft: AppGuide = {
     "Most of DeckCraft’s user reports come from its issue tracker, where people go when something breaks.",
   method: [
     [
-      "We assign PowerPoint an A for its own format without a separate compatibility test.",
+      "PowerPoint is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
       "On December 23, 2026, we tried macros, changing a font and printing handouts in PowerPoint for Mac 16.118. On December 24, we added a picture and a chart there. We couldn’t confirm editing a deck together live. It counts as zero, and either answer leaves its Features letter the same.",

@@ -273,8 +273,10 @@ export function DesktopLinkDialog({
   hash,
   label,
   makeMod = false,
+  outline = makeMod,
 }: {
   makeMod?: boolean;
+  outline?: boolean | undefined;
   hash: string;
   label: string;
 }) {
@@ -283,7 +285,7 @@ export function DesktopLinkDialog({
     <Dialog>
       <DialogTrigger
         className={buttonClassName({
-          variant: makeMod ? "secondary" : "cta",
+          variant: outline ? "secondary" : "cta",
           className: "max-w-full whitespace-normal! text-center",
         })}
       >

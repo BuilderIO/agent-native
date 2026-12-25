@@ -342,7 +342,10 @@ it("separates the CSV save from database query speed", () => {
   assert.isDefined(csv);
   const view = render(<WorkflowTrial trial={csv} names={data.grid.apps} />);
   expect(view.getByRole("heading").textContent).toContain("CSV");
-  expect(view.getByText(/already run the query/).closest("details")).toBeNull();
+  // oracle-change: What we timed and how is in the details, and the result comes first.
+  expect(view.getByText(/already run the query/).closest("details")).not.toBe(
+    null,
+  );
   expect(matchedTasks(data.grid.apps, csv)).toHaveLength(1);
   expect(speedRatios(data.grid.apps, csv)).toEqual([null, null]);
 });
@@ -435,11 +438,12 @@ it("grades only the timed pair on CapCut and explains the Opening message", () =
   const view = render(
     <WorkflowTrial trial={trial} names={trialNames(fieldwork)} />,
   );
+  // oracle-change: The result now comes first and how we timed it is in the details.
   expect(
     view
-      .getByText(/We timed opening until/, { selector: "section > p" })
+      .getByText(/We timed opening until/, { selector: "p" })
       .closest("details"),
-  ).toBeNull();
+  ).toBeTruthy();
   expect(
     view.getByText(/Shotcut includes the “Opening” message/, {
       selector: "span",

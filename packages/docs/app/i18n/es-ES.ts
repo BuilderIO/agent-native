@@ -1511,7 +1511,6 @@ const esES = {
     label: "Comentarios",
     placeholder: "Cuéntanos qué mejoraría esta documentación.",
     title: "Lo que dicen los usuarios sobre {{name}}",
-    quotes: "En sus palabras",
     from: "De {{sources}}",
     sourcesMethod: "Metodología y fuentes",
     evidence: "Leer las publicaciones",
@@ -1526,8 +1525,7 @@ const esES = {
       "Hemos contado las publicaciones de {{count}} personas. Una nota necesita {{reportsNeeded}} publicaciones.",
     reportsCount: "{{total}} publicaciones",
     reportsCountOne: "{{total}} publicación",
-    noReports:
-      "No encontramos publicaciones de usuarios que pudiéramos contar en los foros públicos que revisamos.",
+    noReports: "No se contó ninguna publicación en esta muestra.",
     fewReports: "Una nota necesita {{reportsNeeded}} publicaciones.",
   },
   demoVideo: {
@@ -4464,7 +4462,9 @@ const esES = {
     notYetGraded: "Aún sin nota",
     noLongerAvailable: "Ya no está disponible",
     doesNotApply: "No se aplica",
-    setsTheStandard: "Marca el estándar",
+    reference: "App de referencia",
+    referenceNote:
+      "App de referencia (—): comparamos las demás apps con su propio formato de archivo, por eso no tiene letra en Compatibilidad. En General cuenta con la puntuación máxima (100).",
     borderline: "en el límite",
     roundOmitted: "con una ronda omitida",
     rangeTo: "a",
@@ -4495,8 +4495,8 @@ const esES = {
     questions: "Preguntas frecuentes",
     matrix: "Funciones",
     fileCompatibility: "Compatibilidad",
-    extensionCatalog: "Compatibilidad",
     performance: "Rendimiento",
+    workflows: "Flujos de trabajo",
     prices: "Precio",
     reports: "Opiniones de los usuarios",
     development: "Desarrollo",

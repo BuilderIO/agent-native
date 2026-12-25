@@ -8,7 +8,7 @@ import { needsCredit, pictureCredit } from "./guides/picture-credits";
 import { ClipFigure, GuideStudies, InlineText } from "./guides/studies";
 import { appClip, openingWindow } from "./store-app-clips";
 import { GoodAndBad } from "./store-app-review";
-import { FeedbackMethod, UserFeedback } from "./store-community";
+import { UserFeedback } from "./store-community";
 import { feedbackFor } from "./store-community-data";
 import { ComparisonQuestions } from "./store-comparison-questions";
 import { englishTextExplainsPause, storeApps } from "./store-content";
@@ -40,6 +40,7 @@ import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
 import { evidenceUrl } from "./store-photo-report-data";
 import { reviewCopy as copy } from "./store-review-data";
+import { developmentReasons } from "./store-scoring";
 
 const text =
   "m-0 max-w-[72ch] text-base leading-relaxed text-[var(--b-text-secondary)]";
@@ -161,6 +162,7 @@ export function StoreReview({
   });
   const galleries = editors.filter(({ slides }) => slides.length > 0);
   const { verdict } = review;
+  const studies = reviewSections(review);
   const products = [
     appGrades(
       app,
@@ -251,6 +253,7 @@ export function StoreReview({
               matrix: true,
               "file-compatibility": true,
               performance: Boolean(timings),
+              workflows: studies.length > 0,
               prices: true,
               reports: reports.length > 0,
               development: Boolean(development(review.name)),
@@ -296,7 +299,7 @@ export function StoreReview({
           <FeatureReport
             slug={review.original}
             intro={
-              <div className="mt-3 mb-5 grid gap-3">
+              <div className="grid gap-3">
                 <p className={text}>
                   <Highlights text={review.tradeoff} />
                 </p>
@@ -316,10 +319,10 @@ export function StoreReview({
           ) : (
             <FileCompatibility {...compatibility} />
           )}
-          <GuideStudies studies={reviewSections(review)} />
           {timings && (
             <EditorPerformance {...timings} extras={extras} slug={review.id} />
           )}
+          <GuideStudies studies={studies} />
           <Prices names={grid.apps} plans={original.plans} />
           {reports.length > 0 && (
             <section id="reports" className={section}>
@@ -327,12 +330,12 @@ export function StoreReview({
               {reports.map(({ item, ...product }) => (
                 <UserFeedback key={product.id} {...product} reports={item} />
               ))}
-              <FeedbackMethod />
             </section>
           )}
           <Development
             names={[review.name, original.name]}
             note={review.activity}
+            reasons={developmentReasons(products)}
           />
           <Customization
             names={grid.apps}

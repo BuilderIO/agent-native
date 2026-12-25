@@ -44,7 +44,7 @@ export function display(value: number | null) {
 }
 
 // i18n-ignore: English comparison guides.
-export const setsTheStandard = "Sets the standard";
+export const referenceApp = "Reference app";
 
 export const borderline = "borderline"; // i18n-ignore: English comparison guides.
 export const roundOmitted = "with one round left out"; // i18n-ignore: English comparison guides.
@@ -54,30 +54,30 @@ export const rangeText = (range: ScoreRange, joiner = "to") =>
 export function Grade({
   value,
   field,
-  range,
-  standard = false,
-  bare = false,
+  reference,
   large = false,
 }: {
   value: number | null;
   /** The English column name. */
   field?: string | undefined;
-  /** Set when one round of timing could change the letter. */
-  range?: ScoreRange | undefined;
-  /** An A by definition, so there’s no measured number to show. */
-  standard?: boolean;
-  /** Only the letter and its score. The page explains the rest elsewhere. */
-  bare?: boolean;
+  /** Read out in place of a letter, when the others are only compared with this app. */
+  reference?: string | undefined;
   large?: boolean;
 }) {
   if (value === null) return null;
+  if (reference)
+    return (
+      <span className="text-lg text-[var(--b-text-secondary)]">
+        <span aria-hidden>—</span>
+        <span className="sr-only">{reference}</span>
+      </span>
+    );
   const letter = letterGrade(value, field);
   const tone = gradeColors[letter] ?? gradeColors.D;
-  const grade = (
+  return (
     <span
       className={
-        "inline-flex gap-1.5 whitespace-nowrap tabular-nums " +
-        (standard ? "items-center " : "items-baseline ") +
+        "inline-flex items-baseline gap-1.5 whitespace-nowrap tabular-nums " +
         tone
       }
     >
@@ -90,27 +90,13 @@ export function Grade({
       >
         {letter}
       </strong>
-      {!(standard && bare) && (
-        <span
-          className={
-            (large ? "text-base " : "text-xs ") +
-            (standard ? "max-w-14 leading-tight whitespace-normal " : "") +
-            "font-normal text-[var(--b-text-secondary)]"
-          }
-        >
-          {standard ? setsTheStandard : display(value)}
-        </span>
-      )}
-    </span>
-  );
-  if (!range || bare) return grade;
-  return (
-    <span className="inline-flex flex-col [&_strong]:leading-5">
-      {grade}
-      <span className="text-[11px] leading-tight text-[var(--b-text-secondary)] tabular-nums">
-        <span className="block">{borderline}</span>
-        <span className="block whitespace-nowrap">{rangeText(range)}</span>
-        <span className="block">{roundOmitted}</span>
+      <span
+        className={
+          (large ? "text-base " : "text-xs ") +
+          "font-normal text-[var(--b-text-secondary)]"
+        }
+      >
+        {display(value)}
       </span>
     </span>
   );

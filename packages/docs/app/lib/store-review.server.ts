@@ -14,7 +14,7 @@ import {
   inlineMarkdown,
   pointsMarkdown,
   priceMarkdown,
-  studyMarkdown,
+  studiesMarkdown,
 } from "../components/store-site/guides/markdown";
 import type { AppGuide } from "../components/store-site/guides/types";
 import {
@@ -45,6 +45,7 @@ import { reviewCopy } from "../components/store-site/store-review-data";
 import {
   appValues,
   featuresText,
+  developmentReasons,
   gradeCoverage,
   gradeNotesMarkdown,
   gradesMarkdown,
@@ -287,7 +288,6 @@ export function buildReviewPages(
         : []),
       `${review.compatibility.body} [${review.compatibility.evidence.label}](${review.compatibility.evidence.href})`.trim(),
       ...(review.compatibility.samples ? [psdNote] : []),
-      ...reviewSections(review).map(studyMarkdown),
       ...(trials.length ? ["## Performance", review.edition] : []),
       ...trials.flatMap((t) => [
         t.scope,
@@ -303,6 +303,7 @@ export function buildReviewPages(
         "[Measurements](" + t.source + ")",
       ]),
       ...(trials.length ? [dataDate("performance")] : []),
+      ...studiesMarkdown(reviewSections(review)),
       "## " + reviewCopy.cost,
       ...grid.apps.map((name) => {
         return priceMarkdown(name, editorPrice(name), canonical.origin);
@@ -331,7 +332,10 @@ export function buildReviewPages(
         ? [
             "## Development",
             review.activity,
-            developmentMarkdown([review.name, original.name]).join("\n"),
+            developmentMarkdown(
+              [review.name, original.name],
+              developmentReasons(grades),
+            ).join("\n"),
           ]
         : []),
       ...(modsForApp(review.id).length

@@ -7,6 +7,7 @@ import {
 import { useState, type ComponentProps, type ReactNode } from "react";
 import { Link } from "react-router";
 
+import { buttonClassName } from "../website-redesign/ds/button";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { benchmarkIndex } from "./benchmark-pages";
 import {
@@ -33,7 +34,7 @@ import { appClip, openingWindow } from "./store-app-clips";
 import { AppReview } from "./store-app-review";
 import type { RankingRows } from "./store-benchmark-ranking";
 import { editorChoice } from "./store-choices";
-import { FeedbackCounts, UserFeedback } from "./store-community";
+import { FeedbackBar, UserFeedback } from "./store-community";
 import { feedbackFor } from "./store-community-data";
 import { modGuide, guideTitle, type comparisonPage } from "./store-comparison";
 import { ComparisonQuestions } from "./store-comparison-questions";
@@ -116,6 +117,7 @@ import { PictureCredit } from "./store-picture-credit";
 import { recommendationFor } from "./store-recommendations";
 import { reviewCopy, reviewLinkLabel } from "./store-review-data";
 import {
+  developmentReasons,
   gradeColumns,
   gradeCoverage,
   type OriginalScores,
@@ -1008,8 +1010,10 @@ function originalSection(
     : [];
 }
 
-const outlined =
-  "inline-flex items-center gap-2 rounded-lg border border-[var(--b-border-default)] px-4 py-2 text-sm font-medium hover:border-[var(--b-text-secondary)]";
+const outlined = buttonClassName({
+  variant: "secondary",
+  className: "max-w-full whitespace-normal! text-center",
+});
 
 /** Fallback picture column: sticks only while its measured height fits. */
 function StickyMedia({ children }: { children: ReactNode }) {
@@ -1043,8 +1047,6 @@ function AppSections({
   grid: FeatureGrid | undefined;
 }) {
   const { shown } = gradeCoverage(grades);
-  if (page.fieldwork?.trial?.pairedGradeNotice)
-    shown[gradeColumns.indexOf("Performance")] = false;
   const path = useStorePath();
   const t = useT();
   const english = page.locale === "en-US";
@@ -1082,23 +1084,11 @@ function AppSections({
   const firstFeedback = products.find(({ name }) =>
     feedbackFor(page.fieldwork, name, displayName(name)),
   )?.name;
-  const overview = words?.overview ?? decision?.overview;
   const { trial, additionalTrials = [] } = page.fieldwork ?? {};
   const trials = [...(trial ? [trial] : []), ...additionalTrials];
   return (
     <section id="interface" className="scroll-mt-32 space-y-10">
-      {english && (
-        <div>
-          <h2 className="m-0 text-2xl font-medium tracking-tight">
-            {article.interface}
-          </h2>
-          {overview && (
-            <p className={body + " mt-4 mb-0"}>
-              <Highlights text={overview} />
-            </p>
-          )}
-        </div>
-      )}
+      <h2 className="sr-only">{t("section.interface")}</h2>
       {products.map(({ id, name, app, outside, text, slides }) => {
         const listed = app ?? outside;
         const item = app && storeItem(page, app.id);
@@ -1157,7 +1147,7 @@ function AppSections({
         const actions = (
           <>
             {app && !(english && englishTextExplainsPause(app.id)) && (
-              <StoreActions type="app" id={app.id} />
+              <StoreActions type="app" id={app.id} outline />
             )}
             {found && (
               <Link to={found.path} className={outlined}>
@@ -1248,25 +1238,21 @@ function AppSections({
                 text={text.review}
                 slides={slides}
                 grades={
-                  (own || reports) && (
-                    <div className="grid gap-5">
-                      {own && (
-                        <PreviewGrades
-                          product={own}
-                          products={grades}
-                          grid={grid}
-                          trials={trials}
-                          reports={reports}
-                          results={page.scores}
-                          taskLabels={
-                            originalGuide(guide.slug)?.performance?.shortLabels
-                          }
-                        />
-                      )}
-                      {reports && <FeedbackCounts reports={reports} />}
-                    </div>
+                  own && (
+                    <PreviewGrades
+                      product={own}
+                      products={grades}
+                      grid={grid}
+                      trials={trials}
+                      reports={reports}
+                      results={page.scores}
+                      taskLabels={
+                        originalGuide(guide.slug)?.performance?.shortLabels
+                      }
+                    />
                   )
                 }
+                feedback={reports && <FeedbackBar reports={reports} />}
                 feedbackId={"reports-" + id}
                 actions={actions}
               />
@@ -1387,13 +1373,11 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const english = page.locale === "en-US";
   const words = english ? alternativesGuide(guide.slug) : undefined;
   const psds = decision && guide.slug === "photoshop";
-  const sharing = psds || desktopEditors ? undefined : words?.compatibility;
-  const files =
-    psds || sharing
-      ? "file-compatibility"
-      : desktopEditors
-        ? "extension-catalog"
-        : undefined;
+  const sharing = psds ? undefined : words?.compatibility;
+  const files = Boolean(psds || sharing);
+  const overview =
+    words?.overview ?? (english ? decision?.overview : undefined);
+  const studies = english ? (original?.studies ?? []) : [];
   const graded = originalGrades(
     guide.name,
     screens.displayName(guide.name),
@@ -1490,21 +1474,16 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         <GradeTable
           products={products}
           {...(page.featureNames ? { matrixLive: true } : {})}
+          notes={[
+            page.fieldwork?.trial?.pairedGradeNotice,
+            page.separateTests &&
+              t("speed.separateTests", {
+                shared: page.separateTests.shared,
+                other: page.separateTests.other,
+                extra: page.separateTests.extra,
+              }),
+          ].filter((note) => typeof note === "string")}
         />
-      )}
-      {page.fieldwork?.trial?.pairedGradeNotice && (
-        <p className="mt-4 max-w-[74ch] text-sm font-medium">
-          {page.fieldwork.trial.pairedGradeNotice}
-        </p>
-      )}
-      {page.separateTests && (
-        <p className="mt-4 max-w-[74ch] text-sm font-medium">
-          {t("speed.separateTests", {
-            shared: page.separateTests.shared,
-            other: page.separateTests.other,
-            extra: page.separateTests.extra,
-          })}
-        </p>
       )}
       {(english || scores.length > 0) && (
         <SectionNav
@@ -1514,8 +1493,9 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
               ? {
                   interface: true,
                   matrix: true,
-                  [files ?? "file-compatibility"]: Boolean(files),
+                  "file-compatibility": files,
                   performance: desktopEditors || hasPrimary || Boolean(extra),
+                  workflows: studies.length > 0,
                   prices: true,
                   development: Boolean(scoreGrid) && named.some(development),
                   customization: true,
@@ -1524,7 +1504,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
               : {
                   interface: true,
                   matrix: Boolean(page.featureNames),
-                  [files ?? "file-compatibility"]: Boolean(files),
+                  "file-compatibility": files,
                   performance: false,
                   prices: Boolean(scoreGrid),
                   development: false,
@@ -1536,15 +1516,11 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           }
         />
       )}
-      <AppSections
-        guide={guide}
-        apps={apps}
-        page={page}
-        screens={screens}
-        grades={products}
-        grid={scoreGrid}
-      />
-
+      {overview && (
+        <p className={body + " m-0"}>
+          <Highlights text={overview} />
+        </p>
+      )}
       {page.locale === "en-US" ? (
         <FeatureReport
           slug={guide.slug}
@@ -1581,12 +1557,11 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         />
       )}
       {psds && <PsdFidelity />}
-      {sharing && <FileCompatibility {...sharing} />}
-      {desktopEditors && <ExtensionCatalog />}
-      {original && page.locale === "en-US" && (
-        <GuideStudies studies={original.studies} />
+      {sharing && (
+        <FileCompatibility {...sharing}>
+          {desktopEditors && <ExtensionCatalog />}
+        </FileCompatibility>
       )}
-
       {decision && guide.slug === "figma" && <DesignSamples />}
       {page.locale === "en-US" && guide.slug === "miro" && <BoardSamples />}
       {page.locale === "en-US" &&
@@ -1609,6 +1584,14 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         !(page.locale === "en-US" && guideData(guide.slug)) && (
           <DiagramTrial reverse={page.reverse} />
         )}
+      <AppSections
+        guide={guide}
+        apps={apps}
+        page={page}
+        screens={screens}
+        grades={products}
+        grid={scoreGrid}
+      />
       {desktopEditors && <EditorTiming />}
       {original?.performance &&
       page.locale === "en-US" &&
@@ -1664,6 +1647,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       {group && guide.slug === "miro" && !guideData(guide.slug) && (
         <DiagramTiming />
       )}
+      <GuideStudies studies={studies} />
       {page.locale !== "en-US" &&
         !group &&
         !page.choice &&
@@ -1736,7 +1720,9 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           </div>
         </section>
       )}
-      {english && scoreGrid && <Development names={named} />}
+      {english && scoreGrid && (
+        <Development names={named} reasons={developmentReasons(products)} />
+      )}
       {english && scoreGrid && (
         <Customization
           names={named}
@@ -2048,7 +2034,6 @@ const article = {
   suiteScope:
     "We checked one edit with the GenOffice command line and 20 unedited saves with LibreOffice’s command-line tool. The ONLYOFFICE example comes from its documentation. These separate checks don’t count toward the grades above.",
   samples: "Sample files",
-  interface: "Interface comparison",
   source: publisherScreenshot,
   more: "Learn more about ",
   view: "See the ",

@@ -126,6 +126,20 @@ export function tooEarlyForOverall(product: string) {
   return releases !== undefined && releases.counted < fullRecord;
 }
 
+/** The release line of one app, ending in a period only when more follows. */
+export function releaseLine(
+  item: ProductDevelopment,
+  reasons?: DevelopmentReasons,
+) {
+  const explained = item.score === null && reasons?.has(item.name);
+  // A reason already says when a new app came out.
+  const more = [explained ? undefined : newSince(item), item.changes?.scope]
+    .filter(Boolean)
+    .join(" ");
+  const summary = releaseSummary(item, reasons);
+  return more ? summary.replace(/\.$/, "") + ". " + more : summary;
+}
+
 /** When an app with a short record came out, and how short the record is. */
 export function newSince({ releases, score }: ProductDevelopment) {
   if (!releases?.first || releases.counted >= fullRecord) return;
@@ -169,14 +183,16 @@ const releaseNotes: Partial<Record<string, string>> = {
     "Adobe calls 27.11 its September release, but it came out on October 5.",
 };
 
-export function releaseSummary({
-  name,
-  score,
-  releases,
-  status,
-}: ProductDevelopment) {
+/** Why apps have no grade, by the name `development` gives them. */
+export type DevelopmentReasons = ReadonlyMap<string, string>;
+
+/** What we found. Without a grade that’s the reason, when there is one. */
+export function releaseSummary(
+  { name, score, releases, status }: ProductDevelopment,
+  reasons?: DevelopmentReasons,
+) {
   if (score === null || !releases)
-    return gradeStatusLabel(status ?? "No public record");
+    return reasons?.get(name) ?? gradeStatusLabel(status ?? "No public record");
   const { counted, released, first } = releases;
   const every = released === counted;
   if (counted >= 12 || !first) {
@@ -205,7 +221,10 @@ export function changesText({ changes }: ProductDevelopment) {
     .join(", ");
 }
 
-export function developmentMarkdown(names: readonly string[]) {
+export function developmentMarkdown(
+  names: readonly string[],
+  reasons?: DevelopmentReasons,
+) {
   const items = names.map(development).filter((item) => item !== undefined);
   const charted = items.flatMap((item) => {
     const line = changesText(item);
@@ -229,8 +248,10 @@ export function developmentMarkdown(names: readonly string[]) {
         item.score === null
           ? undefined
           : `${letterGrade(item.score)} (${display(item.score)})`,
-        releaseSummary(item),
-        newSince(item),
+        releaseSummary(item, reasons),
+        item.score === null && reasons?.has(item.name)
+          ? undefined
+          : newSince(item),
       ]
         .filter(Boolean)
         .join(" · "),

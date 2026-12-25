@@ -148,7 +148,7 @@ export const kdenlive: AppGuide = {
   studies: {},
   method: [
     [
-      "We assign Premiere Pro an A for its own format without a separate compatibility test.",
+      "Premiere Pro is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
       "For Kdenlive’s Compatibility grade, we tried three Premiere projects published for a file converter, with our own stand-in footage, in Kdenlive 26.12.0 on macOS 26.6.2. Each time it said it couldn’t open the file. A Kdenlive project and a movie both opened normally. The 12 exported timelines don’t count toward the grade.",

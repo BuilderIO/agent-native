@@ -59,10 +59,6 @@ export function EditorPerformance({
       <p className="mt-3 mb-4 max-w-[74ch] leading-relaxed text-[var(--b-text-secondary)]">
         <Highlights text={summary} />
       </p>
-      <div className="mt-3 mb-5 flex flex-wrap justify-between gap-2 text-sm text-[var(--b-text-secondary)]">
-        <span>{text.scope}</span>
-        <span>{copy.scale}</span>
-      </div>
       <ul className="m-0 mb-5 flex list-none flex-wrap gap-x-6 gap-y-2 p-0 text-sm">
         {names.map((name) => (
           <li key={name} className="flex items-center gap-2">
@@ -73,6 +69,7 @@ export function EditorPerformance({
             <EditorLabel name={name} compact="inline" />
           </li>
         ))}
+        <li className="ms-auto text-[var(--b-text-secondary)]">{copy.scale}</li>
       </ul>
       {notes.map((note) => (
         <p
@@ -150,6 +147,7 @@ export function EditorPerformance({
           showAll
         />
         <div className="mt-5 max-w-[78ch] space-y-3 text-sm leading-relaxed text-[var(--b-text-secondary)]">
+          <p>{text.scope}</p>
           <p>{text.method}</p>
           <p>{text.limits}</p>
           {gradedExtras.map((extra) => {
@@ -188,11 +186,9 @@ export function EditorPerformance({
               slug={slug}
             />
           </div>
+          <DataDate section="performance" />
         </div>
       </details>
-      <div className="mt-2">
-        <DataDate section="performance" />
-      </div>
     </section>
   );
 }

@@ -1480,7 +1480,6 @@ const jaJP = {
     barMixed: "賛否両論",
     barNegative: "否定的",
     title: "{{name}}について人々が語ること",
-    quotes: "ユーザーの言葉で",
     from: "出典: {{sources}}",
     sourcesMethod: "方法と出典",
     evidence: "レポートを読む",
@@ -1492,8 +1491,7 @@ const jaJP = {
       "{{count}}人のレポートを確認しました。評価には{{reportsNeeded}}件のレポートが必要です。",
     reportsCount: "{{total}} 件のレポート",
     reportsCountOne: "{{total}} 件のレポート",
-    noReports:
-      "確認した公開フォーラムでは、集計できるユーザーレポートが見つかりませんでした。",
+    noReports: "このサンプルで集計したレポートはありません。",
     fewReports: "評価には {{reportsNeeded}} 件のレポートが必要です。",
   },
   demoVideo: {
@@ -4408,7 +4406,9 @@ const jaJP = {
     notYetGraded: "まだ評価されていません",
     noLongerAvailable: "提供終了",
     doesNotApply: "該当なし",
-    setsTheStandard: "基準となります",
+    reference: "基準となるアプリ",
+    referenceNote:
+      "基準となるアプリ（—）：このアプリ独自のファイル形式を基準にほかのアプリを比べるため、互換性の評価文字はありません。総合では満点（100）として計算します。",
     borderline: "ボーダーライン",
     roundOmitted: "1ラウンドを除く",
     rangeTo: "〜",
@@ -4437,8 +4437,8 @@ const jaJP = {
     interface: "アプリ",
     matrix: "機能",
     fileCompatibility: "互換性",
-    extensionCatalog: "互換性",
     performance: "パフォーマンス",
+    workflows: "ワークフロー",
     prices: "料金",
     reports: "ユーザーからの評価",
     development: "開発",

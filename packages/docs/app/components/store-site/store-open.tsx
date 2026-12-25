@@ -18,8 +18,14 @@ import {
 export function StoreActions({
   align,
   hidePublisherLink,
+  outline,
   ...target
-}: StoreTarget & { align?: "start" | "end"; hidePublisherLink?: boolean }) {
+}: StoreTarget & {
+  align?: "start" | "end";
+  hidePublisherLink?: boolean;
+  /** Every Get below the one that opens the page. */
+  outline?: boolean;
+}) {
   const t = useT();
   const mobile = useMobileDevice();
   const destination = storeDestination(target);
@@ -62,6 +68,7 @@ export function StoreActions({
     <DesktopLinkDialog
       key={destination.hash}
       hash={destination.hash}
+      outline={outline}
       label={
         mod
           ? t("store.modDetail.get")
@@ -74,6 +81,7 @@ export function StoreActions({
       app={app}
       mod={mod}
       hidePublisherLink={hidePublisherLink}
+      outline={outline}
       search={search}
       desktop={destination.desktop}
       download={download}

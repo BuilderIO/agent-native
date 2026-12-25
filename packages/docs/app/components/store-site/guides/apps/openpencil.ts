@@ -126,7 +126,7 @@ export const openpencil: AppGuide = {
     "One person uses OpenPencil in place of Figma. Another found it slow for sketching.",
   method: [
     [
-      "We assign Figma an A for its own format without a separate compatibility test.",
+      "Figma is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
       "We checked files with OpenPencil’s command-line tool. We tried 21 Figma designs in OpenPencil. One attempt timed out, and we left the repeat out of the count. Figma opened all 20 returned copies without repair. The edited heading was exact, in place and still editable in each one. Apart from that edit, 19 of 20 matched the original in the views we checked in Figma. We could judge the first view in OpenPencil for only 11 of 20, and all eleven showed differences. We can’t say how often a design looked right both ways.",

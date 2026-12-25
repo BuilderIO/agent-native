@@ -31,7 +31,8 @@ type SetupProps = (
   | { makeMod: true; app: App | undefined; mod?: never; search?: never }
   | { makeMod?: false; app: App; mod?: Mod | undefined; search: boolean }
 ) & {
-  hidePublisherLink?: boolean;
+  hidePublisherLink?: boolean | undefined;
+  outline?: boolean | undefined;
   desktop: string;
   download: string;
 };
@@ -462,7 +463,7 @@ export function StoreSetup(props: SetupProps) {
         aria-haspopup="dialog"
         aria-expanded={open}
         className={buttonClassName({
-          variant: props.makeMod ? "secondary" : "cta",
+          variant: props.makeMod || props.outline ? "secondary" : "cta",
           className: "max-w-full whitespace-normal! text-center",
         })}
         href={props.download}
