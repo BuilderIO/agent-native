@@ -5334,10 +5334,10 @@ index 0000000000000000000000000000000000000000..4b006b1f20215c5abc3f20aa415e2d8a
 +	}
 +}
 diff --git a/src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSnapshotController.ts b/src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSnapshotController.ts
-index 29d15f312f0c05b4ac93a1ce16713984e1ed1b7d..3ec3fc68bd56cde59c226b0efef01ae09f128d40 100644
+index 29d15f312f0c05b4ac93a1ce16713984e1ed1b7d..d87ae9f54d65e439ca90394ba0ab764756453b17 100644
 --- a/src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSnapshotController.ts
 +++ b/src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSnapshotController.ts
-@@ -3,8 +3,10 @@
+@@ -3,8 +3,11 @@
   *  Licensed under the MIT License. See License.txt in the project root for license information.
   *--------------------------------------------------------------------------------------------*/
  
@@ -5345,11 +5345,12 @@ index 29d15f312f0c05b4ac93a1ce16713984e1ed1b7d..3ec3fc68bd56cde59c226b0efef01ae0
 +import { Limiter, raceCancellationError, Sequencer } from '../../../../../../base/common/async.js';
  import { VSBuffer } from '../../../../../../base/common/buffer.js';
 +import { CancellationToken } from '../../../../../../base/common/cancellation.js';
++import { distinct } from '../../../../../../base/common/arrays.js';
 +import { CancellationError } from '../../../../../../base/common/errors.js';
  import { Emitter, Event } from '../../../../../../base/common/event.js';
  import { Disposable, MutableDisposable } from '../../../../../../base/common/lifecycle.js';
  import { Schemas } from '../../../../../../base/common/network.js';
-@@ -17,14 +19,15 @@ import { toAgentHostContentUri } from '../../../../../../platform/agentHost/comm
+@@ -17,14 +20,15 @@ import { toAgentHostContentUri } from '../../../../../../platform/agentHost/comm
  import { IAgentConnection } from '../../../../../../platform/agentHost/common/agentService.js';
  import { normalizeFileEdit } from '../../../../../../platform/agentHost/common/fileEditDiff.js';
  import { FileEditKind, ToolCallStatus, type ISessionFileDiff, type ToolCallState } from '../../../../../../platform/agentHost/common/state/sessionState.js';
@@ -5367,7 +5368,7 @@ index 29d15f312f0c05b4ac93a1ce16713984e1ed1b7d..3ec3fc68bd56cde59c226b0efef01ae0
  import { fileEditsToExternalEdits, type IToolCallFileEdit } from './stateToProgressAdapter.js';
  
  const NO_ENTRIES: readonly IModifiedFileEntry[] = [];
-@@ -37,11 +40,25 @@ const NO_ENTRIES: readonly IModifiedFileEntry[] = [];
+@@ -37,11 +41,25 @@ const NO_ENTRIES: readonly IModifiedFileEntry[] = [];
  interface IAgentHostCheckpoint {
  	readonly requestId: string;
  	readonly edits: IToolCallFileEdit[];
@@ -5394,7 +5395,7 @@ index 29d15f312f0c05b4ac93a1ce16713984e1ed1b7d..3ec3fc68bd56cde59c226b0efef01ae0
  /**
   * A thin {@link IChatEditingSession} for agent host sessions. The agent host
   * has its own diff / changeset machinery and renders file edits via the
-@@ -174,7 +191,7 @@ export class AgentHostSnapshotController extends Disposable implements IChatEdit
+@@ -174,7 +192,7 @@ export class AgentHostSnapshotController extends Disposable implements IChatEdit
  			this._checkpoints.splice(currentIdx + 1);
  		}
  
@@ -5403,7 +5404,7 @@ index 29d15f312f0c05b4ac93a1ce16713984e1ed1b7d..3ec3fc68bd56cde59c226b0efef01ae0
  
  		// Advance the cursor to the new checkpoint. Otherwise the just-added
  		// request would appear in requestDisablement (it would sit forward of
-@@ -210,7 +227,7 @@ export class AgentHostSnapshotController extends Disposable implements IChatEdit
+@@ -210,7 +228,7 @@ export class AgentHostSnapshotController extends Disposable implements IChatEdit
  				toHydrate.add(requestId);
  			}
  			ordered.push(...(localsBefore.get(requestId) ?? []));
@@ -5412,7 +5413,7 @@ index 29d15f312f0c05b4ac93a1ce16713984e1ed1b7d..3ec3fc68bd56cde59c226b0efef01ae0
  		}
  		ordered.push(...localTail);
  		this._historyIds = history;
-@@ -247,35 +264,34 @@ export class AgentHostSnapshotController extends Disposable implements IChatEdit
+@@ -247,35 +265,34 @@ export class AgentHostSnapshotController extends Disposable implements IChatEdit
  		}
  		cp.seenToolCallIds.add(tc.toolCallId);
  
@@ -5468,7 +5469,7 @@ index 29d15f312f0c05b4ac93a1ce16713984e1ed1b7d..3ec3fc68bd56cde59c226b0efef01ae0
  			if (existingIdx < 0) {
  				cp.edits.push(entry);
  			} else {
-@@ -291,110 +307,152 @@ export class AgentHostSnapshotController extends Disposable implements IChatEdit
+@@ -291,116 +308,158 @@ export class AgentHostSnapshotController extends Disposable implements IChatEdit
  	}
  
  	async restoreSnapshot(requestId: string, _stopId: string | undefined): Promise<void> {
@@ -5584,7 +5585,13 @@ index 29d15f312f0c05b4ac93a1ce16713984e1ed1b7d..3ec3fc68bd56cde59c226b0efef01ae0
 +			const dirtyError = this._getDirtyError(plan);
 +			if (dirtyError) {
 +				throw dirtyError;
-+			}
+ 			}
+-			const boundaryIndex = this._checkpoints.indexOf(boundary);
+-			const target = targetIdx < 0 ? boundaryIndex - 1 : boundaryIndex;
+-			const current = this._currentCheckpointIndex.get();
+-			const start = Math.min(current, target) + 1;
+-			if (boundaryIndex < 0 || current - target !== currentIdx - targetIdx || !crossed.every((cp, i) => this._checkpoints[start + i] === cp)) {
+-				throw new Error(localize('agentHostSnapshot.historyChanged', "The chat history changed while restoring the checkpoint."));
 +			return { requests, boundary, beforeBoundary: targetIdx < 0, distance: currentIdx - targetIdx, plan };
 +		} finally {
 +			limiter.dispose();
@@ -5616,13 +5623,7 @@ index 29d15f312f0c05b4ac93a1ce16713984e1ed1b7d..3ec3fc68bd56cde59c226b0efef01ae0
 +		const locate = () => {
 +			if (this._store.isDisposed) {
 +				throw new CancellationError();
- 			}
--			const boundaryIndex = this._checkpoints.indexOf(boundary);
--			const target = targetIdx < 0 ? boundaryIndex - 1 : boundaryIndex;
--			const current = this._currentCheckpointIndex.get();
--			const start = Math.min(current, target) + 1;
--			if (boundaryIndex < 0 || current - target !== currentIdx - targetIdx || !crossed.every((cp, i) => this._checkpoints[start + i] === cp)) {
--				throw new Error(localize('agentHostSnapshot.historyChanged', "The chat history changed while restoring the checkpoint."));
++			}
 +			const location = this._locateRestore(restore);
 +			if (!location) {
 +				throw new ChatRestoreOutdatedError(historyChanged);
@@ -5672,12 +5673,12 @@ index 29d15f312f0c05b4ac93a1ce16713984e1ed1b7d..3ec3fc68bd56cde59c226b0efef01ae0
 +		const failures = [...failure?.errors ?? []];
 +		for (const error of failures) {
 +			this._logService.warn('[AgentHostSnapshotController] Failed to restore a file', error);
-+		}
-+		if (failure && !failure.isPartial) {
-+			// Every file is as it was, so the cursor stays and the same restore can be tried again.
-+			throw new Error(localize('agentHostSnapshot.nothingRestored', "Could not restore every file, so no files were changed. {0}", failures.map(error => error.message).join(' ')));
  		}
 -		const afterRestoreError = getDirtyError();
++		if (failure && !failure.isPartial) {
++			// Every file is as it was, so the cursor stays and the same restore can be tried again.
++			throw new Error(localize('agentHostSnapshot.nothingRestored', "Could not restore every file, so no files were changed.\n{0}", describeErrors(failures)));
++		}
 +		const afterRestoreError = this._getDirtyError(plan);
  		if (afterRestoreError) {
  			failures.push(afterRestoreError);
@@ -5696,7 +5697,14 @@ index 29d15f312f0c05b4ac93a1ce16713984e1ed1b7d..3ec3fc68bd56cde59c226b0efef01ae0
  			if (!undo || failures.length === 0) {
  				updateReview(tx);
  			}
-@@ -423,7 +481,10 @@ export class AgentHostSnapshotController extends Disposable implements IChatEdit
+ 		});
+ 		if (failures.length > 0) {
+-			throw new Error(localize('agentHostSnapshot.restoreFailed', "Could not restore every file. Use Undo or Redo to recover the checkpoint. {0}", failures.map(error => error.message).join(' ')));
++			throw new Error(localize('agentHostSnapshot.restoreFailed', "Could not restore every file. Use Undo or Redo to recover the checkpoint.\n{0}", describeErrors(failures)));
+ 		}
+ 	}
+ 
+@@ -423,7 +482,10 @@ export class AgentHostSnapshotController extends Disposable implements IChatEdit
  		if (!cp) {
  			return undefined;
  		}
@@ -5708,7 +5716,7 @@ index 29d15f312f0c05b4ac93a1ce16713984e1ed1b7d..3ec3fc68bd56cde59c226b0efef01ae0
  		const uriStr = uri.toString();
  		// Use the last edit for this file in the request — that's the
  		// "after-content" the diff viewer wants to display.
-@@ -518,144 +579,35 @@ export class AgentHostSnapshotController extends Disposable implements IChatEdit
+@@ -518,145 +580,36 @@ export class AgentHostSnapshotController extends Disposable implements IChatEdit
  
  	// ---- Private helpers ----------------------------------------------------
  
@@ -5737,8 +5745,9 @@ index 29d15f312f0c05b4ac93a1ce16713984e1ed1b7d..3ec3fc68bd56cde59c226b0efef01ae0
  					undoStopId: checkpoint.requestId,
  					diff: edit.diff,
 -				});
--			}
--		}
++				}));
+ 			}
+ 		}
 -		this._addCheckpointEdits(checkpoint, fileEdits, true);
 -		checkpoint.turnEditsResolved = true;
 -	}
@@ -5800,12 +5809,12 @@ index 29d15f312f0c05b4ac93a1ce16713984e1ed1b7d..3ec3fc68bd56cde59c226b0efef01ae0
 -			} catch (err) {
 -				this._logService.warn(`[AgentHostSnapshotController] Failed to ${direction === 'before' ? 'undo' : 'redo'} ${edit.kind} for ${edit.resource.toString()}`, err);
 -				throw err;
-+				}));
- 			}
+-			}
 -		});
 -		await Promises.settled(ops);
--	}
--
++		return fileEdits;
+ 	}
+ 
 -	private async _readCheckpointFile(resource: URI): Promise<VSBuffer | undefined> {
 -		try {
 -			return (await this._fileService.readFile(resource)).value;
@@ -5814,8 +5823,12 @@ index 29d15f312f0c05b4ac93a1ce16713984e1ed1b7d..3ec3fc68bd56cde59c226b0efef01ae0
 -				return undefined;
 -			}
 -			throw error;
--		}
--	}
++	private _setTurnEdits(checkpoint: IAgentHostCheckpoint, edits: readonly IToolCallFileEdit[]): void {
++		if (!checkpoint.net) {
++			checkpoint.net = edits;
++			this._mergeCheckpointEdits(checkpoint, edits, true);
+ 		}
+ 	}
 -
 -	private async _writeCheckpointFile(resource: URI, snapshot: URI): Promise<void> {
 -		const content = (await this._fileService.readFile(snapshot)).value;
@@ -5846,26 +5859,22 @@ index 29d15f312f0c05b4ac93a1ce16713984e1ed1b7d..3ec3fc68bd56cde59c226b0efef01ae0
 -				return false;
 -			}
 -			throw error;
- 		}
-+		return fileEdits;
- 	}
- 
+-		}
+-	}
+-
 -	private async _moveCheckpointFile(source: URI, target: URI, snapshot: URI | undefined): Promise<void> {
 -		if (snapshot && !await this._checkpointFileExists(source)) {
 -			const expected = (await this._fileService.readFile(snapshot)).value;
 -			if ((await this._readCheckpointFile(target))?.equals(expected)) {
 -				return;
 -			}
-+	private _setTurnEdits(checkpoint: IAgentHostCheckpoint, edits: readonly IToolCallFileEdit[]): void {
-+		if (!checkpoint.net) {
-+			checkpoint.net = edits;
-+			this._mergeCheckpointEdits(checkpoint, edits, true);
- 		}
+-		}
 -		await this._fileService.move(source, target, true);
- 	}
+-	}
  }
  
-@@ -666,8 +618,7 @@ export class AgentHostSnapshotController extends Disposable implements IChatEdit
+ /**
+@@ -666,8 +619,7 @@ export class AgentHostSnapshotController extends Disposable implements IChatEdit
   * exists at the start and end of the combined operation.
   *
   * A create-then-delete collapses to a no-op edit (no before, no after) — we
@@ -5875,7 +5884,7 @@ index 29d15f312f0c05b4ac93a1ce16713984e1ed1b7d..3ec3fc68bd56cde59c226b0efef01ae0
   */
  function mergeFileEdit(prev: IToolCallFileEdit, next: IToolCallFileEdit): IToolCallFileEdit {
  	const startsAbsent = prev.kind === FileEditKind.Create;
-@@ -680,6 +631,8 @@ function mergeFileEdit(prev: IToolCallFileEdit, next: IToolCallFileEdit): IToolC
+@@ -680,6 +632,8 @@ function mergeFileEdit(prev: IToolCallFileEdit, next: IToolCallFileEdit): IToolC
  		kind = FileEditKind.Create;
  	} else if (endsAbsent) {
  		kind = FileEditKind.Delete;
@@ -5884,6 +5893,20 @@ index 29d15f312f0c05b4ac93a1ce16713984e1ed1b7d..3ec3fc68bd56cde59c226b0efef01ae0
  	} else {
  		kind = FileEditKind.Edit;
  	}
+@@ -697,3 +651,13 @@ function mergeFileEdit(prev: IToolCallFileEdit, next: IToolCallFileEdit): IToolC
+ 		diff: next.diff ?? prev.diff,
+ 	};
+ }
++
++/** One line for each of the first few: a folder that can't be written fails once for every file in it. */
++function describeErrors(errors: readonly Error[]): string {
++	const messages = distinct(errors.map(error => error.message.replace(/^Error: /, '')));
++	const lines = messages.slice(0, 5);
++	if (messages.length > lines.length) {
++		lines.push(localize('agentHostSnapshot.moreErrors', "and {0} more", messages.length - lines.length));
++	}
++	return lines.join('\n');
++}
 diff --git a/src/vs/workbench/contrib/chat/browser/agentSessions/experiments/agentSessionsExperiments.contribution.ts b/src/vs/workbench/contrib/chat/browser/agentSessions/experiments/agentSessionsExperiments.contribution.ts
 index 7b38af228c8ce3b3475a6458387581486c90983d..90b48e5106126a9ca8a3f54aee8c0cfc9c17af0e 100644
 --- a/src/vs/workbench/contrib/chat/browser/agentSessions/experiments/agentSessionsExperiments.contribution.ts
@@ -6292,10 +6315,10 @@ index 1dcc97ea8290acecc1490aa2100f2ccd988ffb11..9a68270d3f897c1698f68b3876352a06
  		}));
 diff --git a/src/vs/workbench/contrib/chat/browser/chatEditing/chatRestoreConfirmation.ts b/src/vs/workbench/contrib/chat/browser/chatEditing/chatRestoreConfirmation.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..c199806f1ebb5465ce1f8bd87e34ca1eea8f1ec9
+index 0000000000000000000000000000000000000000..c66e2cc84d0847ea082390a7c73d54cd20383207
 --- /dev/null
 +++ b/src/vs/workbench/contrib/chat/browser/chatEditing/chatRestoreConfirmation.ts
-@@ -0,0 +1,238 @@
+@@ -0,0 +1,240 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -6303,7 +6326,7 @@ index 0000000000000000000000000000000000000000..c199806f1ebb5465ce1f8bd87e34ca1e
 +
 +import { raceCancellationError, raceTimeout } from '../../../../../base/common/async.js';
 +import { CancellationTokenSource } from '../../../../../base/common/cancellation.js';
-+import { isCancellationError } from '../../../../../base/common/errors.js';
++import { getErrorMessage, isCancellationError } from '../../../../../base/common/errors.js';
 +import { DisposableStore, toDisposable } from '../../../../../base/common/lifecycle.js';
 +import { waitForState } from '../../../../../base/common/observable.js';
 +import { isEqual } from '../../../../../base/common/resources.js';
@@ -6331,7 +6354,7 @@ index 0000000000000000000000000000000000000000..c199806f1ebb5465ce1f8bd87e34ca1e
 + * An answer counts only for the plan it was given for: when the chat or a file changes meanwhile, nothing is written and
 + * the question comes again.
 + *
-+ * @returns `false` when the person did not agree, and then nothing changed.
++ * @returns `false` when the person did not agree, and then nothing changed, or when it failed, which the person was told.
 + */
 +export async function restoreFilesWithConfirmation(accessor: ServicesAccessor, chatModel: IChatModel, target: ChatRestoreTarget, reason: ChatRestoreReason): Promise<boolean> {
 +	const configurationService = accessor.get(IConfigurationService);
@@ -6443,10 +6466,12 @@ index 0000000000000000000000000000000000000000..c199806f1ebb5465ce1f8bd87e34ca1e
 +			}
 +		}
 +	} catch (error) {
-+		if (isCancellationError(error)) {
-+			return false;
++		if (!isCancellationError(error)) {
++			// Not every way to get here shows what a command throws.
++			const [message, ...details] = getErrorMessage(error).split('\n');
++			await dialogService.prompt({ type: 'error', message, detail: details.join('\n') || undefined, custom: true });
 +		}
-+		throw error;
++		return false;
 +	} finally {
 +		store.dispose();
 +	}
@@ -8017,10 +8042,10 @@ index 2856e1d9c25650fc60c5de80150f82af6306605e..40bd51a1e75c4efaeb27cd70bb14a5af
  		this.hover?.update(hoverText);
 diff --git a/src/vs/workbench/contrib/chat/test/browser/agentHost/agentHostRestorePlan.test.ts b/src/vs/workbench/contrib/chat/test/browser/agentHost/agentHostRestorePlan.test.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..5fe318581a426af0dcef2e550b955c7356f92813
+index 0000000000000000000000000000000000000000..f1e16e8c0990c00cb75ac0ea6f42046d24b42b69
 --- /dev/null
 +++ b/src/vs/workbench/contrib/chat/test/browser/agentHost/agentHostRestorePlan.test.ts
-@@ -0,0 +1,439 @@
+@@ -0,0 +1,447 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -8099,7 +8124,7 @@ index 0000000000000000000000000000000000000000..5fe318581a426af0dcef2e550b955c73
 +
 +	override async delete(resource: URI, opts: IFileDeleteOptions): Promise<void> {
 +		if (this.deniedDeletes.has(resource.path)) {
-+			throw createFileSystemProviderError('delete denied', FileSystemProviderErrorCode.NoPermissions);
++			throw createFileSystemProviderError(`delete denied: ${resource.path}`, FileSystemProviderErrorCode.NoPermissions);
 +		}
 +		return super.delete(resource, opts);
 +	}
@@ -8417,7 +8442,7 @@ index 0000000000000000000000000000000000000000..5fe318581a426af0dcef2e550b955c73
 +			const t = await setup([edits], disk);
 +			t.provider.savedAfter.set(saved, 'new');
 +			t.provider.deniedWrites.add('/b');
-+			await assert.rejects((await t.undoAll()).apply(), /Use Undo or Redo to recover.*'a' was changed in the meantime and was left alone/);
++			await assert.rejects((await t.undoAll()).apply(), /Use Undo or Redo to recover[^]*\n'a' was changed in the meantime and was left alone/);
 +			assert.deepStrictEqual({ disk: await t.read(), cursor: t.cursor() }, { disk: left, cursor: atStart });
 +		});
 +	}
@@ -8431,6 +8456,14 @@ index 0000000000000000000000000000000000000000..5fe318581a426af0dcef2e550b955c73
 +		t.provider.deniedWrites.clear();
 +		await (await t.redoAll()).apply();
 +		assert.deepStrictEqual({ partial, recovered: await t.read() }, { partial: { disk: { '/a': 'a2', '/b': 'b1' }, cursor: atStart }, recovered: { '/a': 'a2', '/b': 'b2' } });
++	});
++
++	test('names only the first few of many files that fail', async () => {
++		const names = Array.from({ length: 8 }, (_, i) => `/new${i}`);
++		const t = await setup([names.map((name): Edit => [undefined, [name, 'new']])], Object.fromEntries(names.map(name => [name, 'new'])));
++		names.forEach(name => t.provider.deniedDeletes.add(name));
++		const message = await (await t.undoAll()).apply().then(() => '', error => String(error.message));
++		assert.deepStrictEqual({ lines: message.split('\n').length, last: message.split('\n').at(-1) }, { lines: 7, last: 'and 3 more' });
 +	});
 +
 +	test('a failed deletion moves the checkpoint only when something else changed', async () => {
@@ -9379,16 +9412,17 @@ index 36dc2a39107ca3701d9ee2526b3be40926194dea..9246c96dde2142dddd48ca83c4c10e30
  			const uri = URI.from({ scheme: 'test', path: 'auto-tier' });
 diff --git a/src/vs/workbench/contrib/chat/test/browser/chatEditing/chatRestoreConfirmation.test.ts b/src/vs/workbench/contrib/chat/test/browser/chatEditing/chatRestoreConfirmation.test.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..9ad805f3c7e6d2e86311327a1125c3a16614fc89
+index 0000000000000000000000000000000000000000..57d5bbd1ccdba37d4cfea4da6a8bb2c974128a62
 --- /dev/null
 +++ b/src/vs/workbench/contrib/chat/test/browser/chatEditing/chatRestoreConfirmation.test.ts
-@@ -0,0 +1,110 @@
+@@ -0,0 +1,122 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
 + *--------------------------------------------------------------------------------------------*/
 +
 +import assert from 'assert';
++import { CancellationError } from '../../../../../../base/common/errors.js';
 +import { Event } from '../../../../../../base/common/event.js';
 +import { constObservable } from '../../../../../../base/common/observable.js';
 +import { basename } from '../../../../../../base/common/resources.js';
@@ -9397,7 +9431,7 @@ index 0000000000000000000000000000000000000000..9ad805f3c7e6d2e86311327a1125c3a1
 +import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../../../base/test/common/utils.js';
 +import { IConfigurationService } from '../../../../../../platform/configuration/common/configuration.js';
 +import { TestConfigurationService } from '../../../../../../platform/configuration/test/common/testConfigurationService.js';
-+import { IConfirmation, IDialogService } from '../../../../../../platform/dialogs/common/dialogs.js';
++import { IConfirmation, IDialogService, IPrompt } from '../../../../../../platform/dialogs/common/dialogs.js';
 +import { TestInstantiationService } from '../../../../../../platform/instantiation/test/common/instantiationServiceMock.js';
 +import { ILabelService } from '../../../../../../platform/label/common/label.js';
 +import { IProgress, IProgressService, IProgressStep } from '../../../../../../platform/progress/common/progress.js';
@@ -9413,9 +9447,10 @@ index 0000000000000000000000000000000000000000..9ad805f3c7e6d2e86311327a1125c3a1
 +	const store = ensureNoDisposablesAreLeakedInTestSuite();
 +	const file = (name: string, otherChanges = ChatOtherChanges.None): IChatRestoredFile => ({ uri: URI.file(`/${name}`), deleted: false, otherChanges });
 +
-+	async function restore(files: readonly IChatRestoredFile[], options: { reason?: ChatRestoreReason; neverAsk?: boolean; incomplete?: boolean; answer?: { confirmed: boolean; checkboxChecked?: boolean } } = {}) {
++	async function restore(files: readonly IChatRestoredFile[], options: { reason?: ChatRestoreReason; neverAsk?: boolean; incomplete?: boolean; answer?: { confirmed: boolean; checkboxChecked?: boolean }; failure?: Error } = {}) {
 +		let question: IConfirmation | undefined;
 +		let applied = false;
++		const errors: unknown[][] = [];
 +		const settings: string[] = [];
 +		const services = store.add(new TestInstantiationService());
 +		services.set(IConfigurationService, new class extends TestConfigurationService {
@@ -9429,18 +9464,19 @@ index 0000000000000000000000000000000000000000..9ad805f3c7e6d2e86311327a1125c3a1
 +		});
 +		services.set(IDialogService, new class extends mock<IDialogService>() {
 +			override async confirm(confirmation: IConfirmation) { question = confirmation; return options.answer ?? { confirmed: false }; }
++			override async prompt<T>(prompt: IPrompt<T>): Promise<never> { errors.push([prompt.message, prompt.detail]); return {} as never; }
 +		});
 +		const model = upcastPartial<IChatModel>({
 +			sessionResource: URI.parse('test:/chat'),
 +			requestInProgress: constObservable(false),
 +			editingSession: upcastPartial<IChatEditingSession>({
 +				onDidDispose: Event.None,
-+				planRestore: async () => ({ files, incomplete: !!options.incomplete, apply: async () => { applied = true; } }),
++				planRestore: async () => ({ files, incomplete: !!options.incomplete, apply: async () => { if (options.failure) { throw options.failure; } applied = true; } }),
 +			}),
 +		});
 +		const restored = await services.invokeFunction(restoreFilesWithConfirmation, model, { before: 'request' }, options.reason ?? 'resend');
 +		assert.strictEqual(restored, applied);
-+		return { question: question && { detail: question.detail, canStopAsking: !!question.checkbox }, applied, settings };
++		return { question: question && { detail: question.detail, canStopAsking: !!question.checkbox }, applied, settings, errors };
 +	}
 +
 +	test('lists the files with other changes first and does not offer to stop asking', async () => {
@@ -9483,6 +9519,15 @@ index 0000000000000000000000000000000000000000..9ad805f3c7e6d2e86311327a1125c3a1
 +			nothing: [undefined, true],
 +			incomplete: 'No files will change.\n\nSome earlier contents weren\'t recorded, so some of the agent\'s changes stay as they are.',
 +		});
++	});
++
++	test('tells the person when it fails, and does not go on', async () => {
++		const failed = (failure: Error) => restore([], { failure }).then(({ applied, errors }) => ({ applied, errors }));
++		assert.deepStrictEqual([await failed(new Error('Could not restore.\none\ntwo')), await failed(new Error('No files were changed.')), await failed(new CancellationError())], [
++			{ applied: false, errors: [['Could not restore.', 'one\ntwo']] },
++			{ applied: false, errors: [['No files were changed.', undefined]] },
++			{ applied: false, errors: [] },
++		]);
 +	});
 +
 +	test('asks even when told not to when not everything was recorded', async () => {
