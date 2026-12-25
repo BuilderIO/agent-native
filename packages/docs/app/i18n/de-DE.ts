@@ -214,14 +214,14 @@ const deDE = {
       "figcraft-swatch-pinning": {
         task: "Deine Markenfarben mit einem Klick erreichbar halten",
         workflow:
-          "Wähle eine Ebene aus und öffne ihre Farbauswahl unter Fill. Klicke mit der rechten Maustaste auf ein Farbfeld und wähle Pin swatch. Angeheftete Farbfelder rücken nach vorne und erhalten einen Umriss, wie das graue im Clip. Klicke auf ein beliebiges Farbfeld, um die Farbe anzuwenden. Um eine Anheftung zu entfernen, klicke mit der rechten Maustaste darauf und wähle Unpin swatch.",
+          "Wähle eine Ebene aus und öffne ihre Farbauswahl unter Fill. Klicke mit der rechten Maustaste auf ein Farbfeld und wähle Pin swatch. Angeheftete Farbfelder rücken nach vorne und erhalten einen Umriss, wie hier die in Petrol, Indigo und Rot. Klicke auf ein beliebiges Farbfeld, um die Farbe anzuwenden. Um eine Anheftung zu entfernen, klicke mit der rechten Maustaste darauf und wähle Unpin swatch.",
         alt: "Eine Farbauswahl mit drei umrandeten, angehefteten Farbfeldern am Anfang des Rasters und einem geöffneten Menü mit Pin swatch.",
       },
       "figcraft-export-presets": {
-        task: "Exportformate über ein einziges Presets-Menü hinzufügen",
+        task: "Ein Plakat in drei PNG-Größen exportieren",
         workflow:
-          "Wähle eine Ebene aus und klicke auf + neben Export, um PNG 1x hinzuzufügen. Öffne Presets und wähle weitere Formate aus, die du brauchst, zum Beispiel SVG. Der Bereich Export zeigt dann deine gewählten Formate. Drücke Escape, um das Menü zu schließen, oder entferne die Exporteinstellungen mit Undo.",
-        alt: "Ein ausgewähltes graues Beispielrechteck in FigCraft, im Menü Presets unter Export sind PNG 1x und SVG aktiviert.",
+          "Wähle Festival poster aus und klicke auf + neben Export. Öffne Presets und wähle PNG 1x, 2x, 3x. Du erhältst drei Zeilen, bei den größeren Größen mit den Suffixen @2x und @3x. Klicke auf Export Festival poster. Um den Satz zu entfernen, wähle seinen markierten Eintrag erneut oder mache deine letzte Auswahl mit Undo rückgängig.",
+        alt: "Ein ausgewähltes Festivalplakat mit PNG-Exportzeilen in 1x, 2x und 3x unter einer geschlossenen Schaltfläche Presets.",
       },
       "code-server-modern-workbench": {
         task: "Eine Frage zu einer Funktion stellen, ohne sie zu verlassen",
@@ -377,14 +377,14 @@ const deDE = {
       "figcraft-compare-gaps": {
         task: "Abstände zwischen Karten messen",
         workflow:
-          "Wähle eine Reihe benachbarter Ebenen oder ihren Rahmen und wähle View → Compare gaps. Lies die Abstände zwischen benachbarten Ebenen ab. Im Clip beträgt der letzte Abstand 40 Pixel und die übrigen 24 Pixel, sodass du genau siehst, wo die Reihe ihren Rhythmus verliert.",
+          "Wähle eine Reihe benachbarter Ebenen oder ihren Rahmen und wähle View → Compare gaps. Lies die Abstände zwischen den Nachbarkarten ab. Hier beträgt der letzte Abstand 36 Pixel und die übrigen 24 Pixel, sodass du genau siehst, wo die Reihe ihren Rhythmus verliert.",
         alt: "Vier Produktkarten mit Abständen von 24, 24 und 36 Pixeln und dem letzten Abstand in Rot markiert.",
       },
       "figcraft-merge-shades": {
         task: "Fast identische Farben zusammenführen",
         workflow:
           "Wähle den Rahmen, den du bereinigen willst, und wähle Edit → Merge shades. FigCraft gruppiert ähnliche Farben und schlägt in jeder Gruppe den häufigsten Farbton vor. Wähle einen anderen Farbton, wenn dein Designsystem einen vorgibt, und prüfe die Gruppen vor dem Zusammenführen.",
-        alt: "Drei ausgewählte blaue Beispielrechtecke in FigCraft. Das Panel Merge shades zeigt 2 ähnliche Farbtöne (#2563EB ausgewählt) und lässt das hellere Blau außen vor.",
+        alt: "Ein Finanz-Dashboard mit Gruppen ähnlicher grauer, violetter und grüner Farbflächen im Panel Merge shades.",
         link: "Wie Figma-Designer mit fast identischen Farben umgehen",
       },
       "figcraft-explode-layers": {

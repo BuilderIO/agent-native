@@ -168,14 +168,14 @@ const zhCN = {
       "figcraft-swatch-pinning": {
         task: "让品牌色一点即用",
         workflow:
-          "选中一个图层，打开它的 Fill 取色器。右键点击一个色板，选择 Pin swatch。固定的色板会移到最前面并加上描边，就像片段中的灰色色板。点击任意色板即可应用。要取消固定，右键点击它并选择 Unpin swatch。",
+          "选中一个图层，打开它的 Fill 取色器。右键点击一个色板，选择 Pin swatch。固定的色板会移到最前面并加上描边，就像这里的蓝绿色、靛蓝色和红色。点击任意色板即可应用。要取消固定，右键点击它并选择 Unpin swatch。",
         alt: "取色器的色板网格开头有三个带描边的固定色板，并打开了 Pin swatch 菜单。",
       },
       "figcraft-export-presets": {
-        task: "从一个 Presets 菜单添加导出格式",
+        task: "以三种 PNG 尺寸导出海报",
         workflow:
-          "选中一个图层，点击 Export 旁的 + 添加 PNG 1x。打开 Presets，选择你还需要的其他格式，例如 SVG。Export 区域会随所选格式更新。按 Escape 关闭菜单，或用 Undo 移除导出设置。",
-        alt: "FigCraft 中选中的灰色示例矩形，Export 的 Presets 菜单中已启用 PNG 1x 和 SVG。",
+          "选中 Festival poster，点击 Export 旁的 +。打开 Presets，选择 PNG 1x, 2x, 3x。会得到三行设置，较大的两个尺寸带有 @2x 和 @3x 后缀。点击 Export Festival poster。要移除这组设置，再次选择已勾选的那一项，或撤销上一次选择。",
+        alt: "选中的节日海报，收起的 Presets 按钮下方有 1x、2x 和 3x 三行 PNG 导出设置。",
       },
       "code-server-modern-workbench": {
         task: "不离开代码就能询问一个函数",
@@ -331,14 +331,14 @@ const zhCN = {
       "figcraft-compare-gaps": {
         task: "测量卡片之间的间隙",
         workflow:
-          "选择一行同级图层或其外层框架，选择 View → Compare gaps。读取相邻图层之间的距离。在片段中，最后一个间隙是 40 像素，其他是 24 像素，所以能准确看出这一行节奏在哪里断了。",
+          "选择一行同级图层或其外层框架，选择 View → Compare gaps。读取相邻卡片之间的距离。最后一个间隙是 36 像素，其他是 24 像素，所以能准确看出这一行节奏在哪里断了。",
         alt: "四张商品卡片，间隙分别为 24、24 和 36 像素，红色标出最后一段距离。",
       },
       "figcraft-merge-shades": {
         task: "合并几乎相同的颜色",
         workflow:
           "选择要整理的框架，选择 Edit → Merge shades。FigCraft 会把相似颜色分组，并为每组推荐最常用色。设计系统有指定色就选别的色板，合并前先检查分组。",
-        alt: "FigCraft 中选中了三个蓝色示例矩形，Merge shades 面板显示 2 个相似色（已勾选 #2563EB），较浅的蓝色不在其中。",
+        alt: "带有相似灰色和紫色和绿色色板分组的 Merge shades 面板旁的财务仪表盘。",
         link: "谈论如何处理几乎相同颜色的 Figma 设计师",
       },
       "figcraft-explode-layers": {

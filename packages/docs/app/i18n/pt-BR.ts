@@ -214,14 +214,14 @@ const ptBR = {
       "figcraft-swatch-pinning": {
         task: "Deixe as cores da sua marca a um clique",
         workflow:
-          "Selecione uma camada e abra o seletor de cor de Fill. Clique com o botão direito em uma amostra e escolha Pin swatch. As amostras fixadas vão para o início e ganham um contorno, como a cinza do clipe. Clique em qualquer amostra para aplicá-la. Para soltar uma, clique nela com o botão direito e escolha Unpin swatch.",
+          "Selecione uma camada e abra o seletor de cor de Fill. Clique com o botão direito em uma amostra e escolha Pin swatch. As amostras fixadas vão para o início e ganham um contorno, como as de cor azul-petróleo, índigo e vermelha daqui. Clique em qualquer amostra para aplicá-la. Para soltar uma, clique nela com o botão direito e escolha Unpin swatch.",
         alt: "Um seletor de cor com três amostras fixadas e contornadas no início da grade e o menu Pin swatch aberto.",
       },
       "figcraft-export-presets": {
-        task: "Adicione formatos de exportação em um só menu Presets",
+        task: "Exporte um pôster em três tamanhos PNG",
         workflow:
-          "Selecione uma camada e clique em + ao lado de Export para adicionar PNG 1x. Abra Presets e escolha os outros formatos que quiser, como SVG. A seção Export é atualizada com os formatos escolhidos. Pressione Escape para fechar o menu, ou use Undo para remover as configurações de exportação.",
-        alt: "Um retângulo cinza de exemplo selecionado no FigCraft, com PNG 1x e SVG ativados no menu Presets de Export.",
+          "Selecione Festival poster e clique em + ao lado de Export. Abra Presets e escolha PNG 1x, 2x, 3x. Você recebe três linhas, com os sufixos @2x e @3x nos tamanhos maiores. Clique em Export Festival poster. Para retirar o conjunto, escolha de novo a opção marcada, ou desfaça sua última escolha.",
+        alt: "Um pôster de festival selecionado, com linhas de exportação PNG em 1x, 2x e 3x abaixo de um botão Presets fechado.",
       },
       "code-server-modern-workbench": {
         task: "Pergunte sobre uma função sem sair dela",
@@ -377,14 +377,14 @@ const ptBR = {
       "figcraft-compare-gaps": {
         task: "Meça os espaços entre os cartões",
         workflow:
-          "Selecione uma linha de camadas irmãs ou a moldura ao redor delas e escolha View → Compare gaps. Leia as distâncias entre camadas vizinhas. No clipe, o último espaço tem 40 pixels enquanto os outros têm 24, então você vê exatamente onde a linha perde o ritmo.",
+          "Selecione uma linha de camadas irmãs ou a moldura ao redor delas e escolha View → Compare gaps. Leia as distâncias entre cartões vizinhos. Aqui o último espaço tem 36 pixels enquanto os outros têm 24, então você vê exatamente onde a linha perde o ritmo.",
         alt: "Quatro cartões de produto com espaços de 24, 24 e 36 pixels e a última distância marcada em vermelho.",
       },
       "figcraft-merge-shades": {
         task: "Consolide cores quase idênticas",
         workflow:
           "Selecione a moldura que você quer limpar e escolha Edit → Merge shades. O FigCraft agrupa cores semelhantes e sugere o tom mais comum em cada grupo. Escolha outra amostra se o seu sistema de design especificar uma e revise os grupos antes de mesclar.",
-        alt: "Três retângulos azuis de exemplo selecionados no FigCraft, com o painel Merge shades mostrando 2 tons semelhantes (#2563EB marcado) e deixando de fora o azul mais claro.",
+        alt: "Um painel financeiro com grupos de amostras cinzentas, roxas e verdes semelhantes no painel Merge shades.",
         link: "Como designers do Figma lidam com cores quase idênticas",
       },
       "figcraft-explode-layers": {
