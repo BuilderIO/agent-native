@@ -109,8 +109,8 @@ export const figmaAlternatives: AlternativesGuide = {
         "FigCraft is a free design app that covers **drawing, prototypes and developer handoff offline**, with no account.",
       slides: [
         clipSlide({
-          src: img + "figcraft-sun-clip.mp4?v=9d686d32b8",
-          poster: img + "figcraft-sun-clip.webp?v=f5d0ac152c",
+          src: img + "figcraft-sun-clip.mp4?v=ff2540fac7",
+          poster: img + "figcraft-sun-clip.webp?v=1c34cedf1e",
           width: 1280,
           height: 800,
           alt: "FigCraft with a flat poster called First light, a yellow sun behind purple hills. The pointer drags the sun up into the sky and then back down behind the hills.",
@@ -331,7 +331,7 @@ export const figmaAlternatives: AlternativesGuide = {
       text: "Design pictures: This is our own product picture.",
     },
     {
-      text: "FigCraft sun picture: This is our own build with mods in it, not an untouched download.",
+      text: "FigCraft sun clip: This is our own build with mods in it, not an untouched download. We drew the pointer in; it follows the real mouse.",
     },
     {
       text: "OpenPencil Mountain Weather picture: This is our own build with our mods in it, not an untouched download. One mod shows: the “PNG 1x · 2x · 3x + SVG” export button.",
