@@ -1,8 +1,8 @@
 diff --git a/Cargo.lock b/Cargo.lock
-index 6729b11..953138e 100644
+index 5791a3c..00a5a47 100644
 --- a/Cargo.lock
 +++ b/Cargo.lock
-@@ -2207,9 +2207,11 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -2382,9 +2382,11 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "899def5c37c4fd7b2664648c28120ecec138e4d395b459e5ca34f9cce2dd77fd"
  dependencies = [
   "cfg-if",
@@ -14,15 +14,15 @@ index 6729b11..953138e 100644
  ]
  
  [[package]]
-@@ -3812,6 +3814,7 @@ name = "notecraft-ocr"
- version = "0.0.34"
+@@ -4049,6 +4051,7 @@ name = "notecraft-ocr"
+ version = "0.0.42"
  dependencies = [
   "image",
 + "notecraft-model",
   "ocrs",
   "rten",
   "serde_json",
-@@ -3913,9 +3916,11 @@ dependencies = [
+@@ -4150,9 +4153,11 @@ dependencies = [
   "epaint",
   "flate2",
   "fontdb",
@@ -34,7 +34,7 @@ index 6729b11..953138e 100644
   "jxl-oxide",
   "log",
   "notecraft-diagram",
-@@ -3942,11 +3947,31 @@ dependencies = [
+@@ -4180,11 +4185,31 @@ dependencies = [
   "unicode-bidi-mirroring",
   "unicode-segmentation",
   "ureq",
@@ -47,7 +47,7 @@ index 6729b11..953138e 100644
  
 +[[package]]
 +name = "notecraft-web"
-+version = "0.0.34"
++version = "0.0.42"
 +dependencies = [
 + "eframe",
 + "egui",
@@ -67,7 +67,7 @@ index 6729b11..953138e 100644
  name = "ntapi"
  version = "0.4.3"
 diff --git a/Cargo.toml b/Cargo.toml
-index ae83510..3c2f6a7 100644
+index eef6001..0bdda4c 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
 @@ -124,3 +124,9 @@ codegen-units = 16
@@ -127,10 +127,10 @@ index 0000000..0b57fe8
 +filehash = true
 diff --git a/apps/notecraft-web/index.html b/apps/notecraft-web/index.html
 new file mode 100644
-index 0000000..54ec5c1
+index 0000000..c1d7f50
 --- /dev/null
 +++ b/apps/notecraft-web/index.html
-@@ -0,0 +1,26 @@
+@@ -0,0 +1,40 @@
 +<!DOCTYPE html>
 +<html lang="en">
 +<head>
@@ -138,7 +138,7 @@ index 0000000..54ec5c1
 +  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 +  <title>NoteCraft</title>
 +  <link data-trunk rel="icon" href="../../assets/brand/notecraft-64.png" />
-+  <link data-trunk rel="rust" data-bin="notecraft-web" data-wasm-opt="0" data-cargo-profile="release" />
++  <link data-trunk rel="rust" data-bin="notecraft-web" data-wasm-opt="0" data-cargo-profile="playground-web" />
 +  <!-- The CJK face, loaded when a page needs it (src/main.rs), with its licence -->
 +  <link data-trunk rel="copy-file" href="../../assets/fonts/NotoSansCJKsc-Regular.otf" />
 +  <link data-trunk rel="copy-file" href="../../assets/fonts/OFL-NotoSansCJKsc.txt" />
@@ -146,7 +146,8 @@ index 0000000..54ec5c1
 +    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #f3f1f8; }
 +    #notecraft_canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 +    #notecraft_loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-+      color: #555; font: 14px system-ui, sans-serif; pointer-events: none; }
++      color: #555; font: 16px system-ui, sans-serif; flex-direction: column; text-align: center; gap: 12px; padding: 16px; }
++    #notecraft_retry { font: inherit; padding: 10px 18px; }
 +    .notecraft_sr_only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 +    @media (prefers-color-scheme: dark) { html, body { background: #1d1b22; } #notecraft_loading { color: #bbb; } }
 +  </style>
@@ -154,15 +155,28 @@ index 0000000..54ec5c1
 +<body>
 +  <canvas id="notecraft_canvas" aria-describedby="notecraft_storage_notice"></canvas>
 +  <p id="notecraft_storage_notice" class="notecraft_sr_only" role="status" aria-live="polite"></p>
-+  <div id="notecraft_loading">Loading NoteCraft&hellip;</div>
++  <div id="notecraft_loading">
++    <div id="notecraft_stage" role="status">Downloading NoteCraft&hellip;</div>
++    <div id="notecraft_wait" role="status" aria-atomic="true"></div>
++    <button id="notecraft_retry" type="button" hidden>Retry</button>
++  </div>
++  <script>
++    const retry = document.getElementById("notecraft_retry");
++    retry.addEventListener("click", () => location.reload());
++    setTimeout(() => {
++      if (!retry.isConnected || !retry.hidden) return;
++      document.getElementById("notecraft_wait").textContent = "Taking longer than expected. Check your connection and choose Retry, or keep waiting.";
++      retry.hidden = false;
++    }, 12000);
++  </script>
 +</body>
 +</html>
 diff --git a/apps/notecraft-web/src/main.rs b/apps/notecraft-web/src/main.rs
 new file mode 100644
-index 0000000..c884040
+index 0000000..749dbca
 --- /dev/null
 +++ b/apps/notecraft-web/src/main.rs
-@@ -0,0 +1,621 @@
+@@ -0,0 +1,656 @@
 +// SPDX-License-Identifier: MIT OR Apache-2.0
 +//! NoteCraft in the browser, for Playground (patches/onenote.yaml in github.com/daijro/openplayground): the desktop
 +//! window (crates/ui-egui) on the page's canvas.
@@ -217,6 +231,7 @@ index 0000000..c884040
 +
 +    enum Face {
 +        Wanted,
++        RetryAfter(f64),
 +        Loading,
 +        Arrived(Vec<u8>),
 +        Added,
@@ -284,8 +299,8 @@ index 0000000..c884040
 +                    (first == format && second.len() == 5 && second.as_bytes()[0].is_ascii_digit()).then_some(second.to_owned())
 +                })
 +                .collect::<std::collections::HashSet<_>>();
-+            if languages.len() != 16 {
-+                return Err(format!("The {format} Welcome notebook has {} language folders; expected 16", languages.len()));
++            if languages.len() != 18 {
++                return Err(format!("The {format} Welcome notebook has {} language folders; expected 18", languages.len()));
 +            }
 +        }
 +        WELCOME.with_borrow_mut(|w| *w = files);
@@ -501,15 +516,26 @@ index 0000000..c884040
 +        /// window's faces (after the window has put its own in, which would replace it).
 +        fn faces(&mut self) {
 +            let ready = CJK.with_borrow_mut(|face| match face {
-+                Face::Wanted => {
++                Face::RetryAfter(deadline) if js_sys::Date::now() < *deadline => None,
++                Face::Wanted | Face::RetryAfter(_) => {
 +                    fn titles(n: &notecraft_store::tree::Node) -> bool {
 +                        cjk(&n.info.title) || n.children.iter().any(titles)
 +                    }
-+                    if self.app.body().is_some_and(cjk) || self.app.session().tree().iter().any(titles) {
++                    if notecraft_ui_egui::language_flag::needs_cjk() || self.app.body().is_some_and(cjk) || self.app.session().tree().iter().any(titles) {
 +                        *face = Face::Loading;
 +                        wasm_bindgen_futures::spawn_local(async {
 +                            let bytes = fetch(CJK_FILE).await;
-+                            CJK.set(bytes.map_or(Face::Added, Face::Arrived));
++                            if let Some(bytes) = bytes.filter(|data| !data.is_empty()) {
++                                CJK.set(Face::Arrived(bytes));
++                            } else {
++                                // Never retry on each frame when offline. Recheck demand after the cooldown.
++                                CJK.set(Face::RetryAfter(js_sys::Date::now() + 30_000.0));
++                                CTX.with(|c| {
++                                    if let Some(ctx) = c.get() {
++                                        ctx.request_repaint_after(std::time::Duration::from_secs(30));
++                                    }
++                                });
++                            }
 +                            repaint();
 +                        });
 +                    }
@@ -608,8 +634,13 @@ index 0000000..c884040
 +            for file in self.app.take_file_downloads() {
 +                if let Err(error) = download_picture(&file) {
 +                    let error = error.as_string().unwrap_or_else(|| format!("{error:?}"));
-+                    let message = notecraft_ui_egui::i18n::format_message_id("ui.cannot_write_the_picture_error", &[("error", &error)]);
-+                    self.app.alert("picture-download", notecraft_ui_egui::i18n::t_id("ui.save_picture_2"), &message);
++                    if file.mime == "application/zip" {
++                        let message = notecraft_ui_egui::portable::download_error_message(&error);
++                        self.app.alert("export-download", notecraft_ui_egui::i18n::t_id("ui.file_share_and_export"), &message);
++                    } else {
++                        let message = notecraft_ui_egui::i18n::format_message_id("ui.cannot_write_the_picture_error", &[("error", &error)]);
++                        self.app.alert("picture-download", notecraft_ui_egui::i18n::t_id("ui.save_picture_2"), &message);
++                    }
 +                    ui.ctx().request_repaint();
 +                }
 +            }
@@ -715,6 +746,13 @@ index 0000000..c884040
 +        });
 +        call("onOpen", &[open.into_js_value()]);
 +        wasm_bindgen_futures::spawn_local(async {
++            let document = web_sys::window().and_then(|w| w.document()).expect("no document");
++            let stage = |message: &str| {
++                if let Some(label) = document.get_element_by_id("notecraft_stage") {
++                    label.set_text_content(Some(message));
++                }
++            };
++            stage("Opening notebooks...");
 +            let persist = !invited() && ["files", "write", "remove"].iter().all(|m| api().is_some_and(|a| get(&a, m).is_function()));
 +            let local_settings = !persist && !invited();
 +            if persist {
@@ -723,8 +761,10 @@ index 0000000..c884040
 +            if !persist && !invited() {
 +                load_browser_settings();
 +            }
++            if !invited() {
++                stage("Loading the Welcome notebook...");
++            }
 +            let welcome_page = if !invited() { Some(ensure_welcome_notebook().await) } else { None };
-+            let document = web_sys::window().and_then(|w| w.document()).expect("no document");
 +            if !persist && let Some(notice) = document.get_element_by_id("notecraft_storage_notice") {
 +                notice.set_text_content(Some(notecraft_ui_egui::i18n::t_id("ui.session_only_storage_notice")));
 +            }
@@ -732,6 +772,7 @@ index 0000000..c884040
 +                .get_element_by_id("notecraft_canvas")
 +                .and_then(|c| c.dyn_into::<web_sys::HtmlCanvasElement>().ok())
 +                .expect("no #notecraft_canvas");
++            stage("Starting the editor...");
 +            let started = eframe::WebRunner::new()
 +                .start(
 +                    canvas,
@@ -773,7 +814,15 @@ index 0000000..c884040
 +            if let Some(loading) = document.get_element_by_id("notecraft_loading") {
 +                match started {
 +                    Ok(()) => loading.remove(),
-+                    Err(e) => loading.set_text_content(Some(&format!("NoteCraft could not start: {e:?}"))),
++                    Err(e) => {
++                        stage(&format!("NoteCraft could not start: {e:?}"));
++                        if let Some(retry) = document.get_element_by_id("notecraft_retry") {
++                            let _ = retry.remove_attribute("hidden");
++                        }
++                        if let Some(wait) = document.get_element_by_id("notecraft_wait") {
++                            wait.remove();
++                        }
++                    }
 +                }
 +            }
 +        });
@@ -785,10 +834,10 @@ index 0000000..c884040
 +    web::start();
 +}
 diff --git a/crates/engine/src/commands.rs b/crates/engine/src/commands.rs
-index cbe7d3f..0babe77 100644
+index 43d1726..ba1fad0 100644
 --- a/crates/engine/src/commands.rs
 +++ b/crates/engine/src/commands.rs
-@@ -2914,3 +2914,6 @@ mod tests {
+@@ -3154,3 +3154,6 @@ mod tests {
          assert_eq!(json["clips"][0]["start"], "00:02:03");
      }
  }
@@ -806,17 +855,6 @@ index b6d1aec..77a9883 100644
 +
 +// Playground's browser build: files (patches/onenote.yaml).
 +#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
-diff --git a/crates/model/Cargo.toml b/crates/model/Cargo.toml
-index 150e30d..7225714 100644
---- a/crates/model/Cargo.toml
-+++ b/crates/model/Cargo.toml
-@@ -13,3 +13,6 @@ workspace = true
- [dependencies]
- # SystemTime::now() panics on wasm32-unknown-unknown; see the workspace Cargo.toml.
- web-time = { workspace = true }
-+
-+[target.'cfg(all(target_arch = "wasm32"))'.dependencies]
-+web-time = "1"
 diff --git a/crates/model/src/id.rs b/crates/model/src/id.rs
 index d87995a..fa16668 100644
 --- a/crates/model/src/id.rs
@@ -829,22 +867,22 @@ index d87995a..fa16668 100644
 +// Playground's browser build: the clock (patches/onenote.yaml).
 +#[cfg(target_arch = "wasm32")] use crate::playground::std;
 diff --git a/crates/model/src/lib.rs b/crates/model/src/lib.rs
-index f5244cf..1ed3a5c 100644
+index 276ea4f..df1695a 100644
 --- a/crates/model/src/lib.rs
 +++ b/crates/model/src/lib.rs
-@@ -27,3 +27,6 @@ pub use format::{FormatError, PageFormat};
- pub use kind::NodeKind;
+@@ -29,3 +29,6 @@ pub use kind::NodeKind;
+ pub use styles::{StyleDef, StyleKind, StylePreset, StyleSet};
  pub use tag::{CustomTag, Tag};
  pub use text::{Dir, direction, direction_in};
 +
 +// Playground's browser build (patches/onenote.yaml): files and the clock in the browser.
-+#[cfg(target_arch = "wasm32")] #[doc(hidden)] pub mod playground;
++#[cfg(any(target_arch = "wasm32", test))] #[doc(hidden)] pub mod playground;
 diff --git a/crates/model/src/playground.rs b/crates/model/src/playground.rs
 new file mode 100644
-index 0000000..16fd9de
+index 0000000..ba6a68d
 --- /dev/null
 +++ b/crates/model/src/playground.rs
-@@ -0,0 +1,327 @@
+@@ -0,0 +1,371 @@
 +// SPDX-License-Identifier: MIT OR Apache-2.0
 +//! NoteCraft's browser build in Playground (patches/onenote.yaml in github.com/daijro/openplayground).
 +//! wasm32-unknown-unknown has no files and no clock, so the modules that use them take `std` from here instead (one
@@ -1124,6 +1162,7 @@ index 0000000..16fd9de
 +            metadata(&p).map(|_| p)
 +        }
 +
++        #[derive(Clone, Copy)]
 +        pub struct Metadata(Option<u64>);
 +        impl Metadata {
 +            pub fn len(&self) -> u64 {
@@ -1135,6 +1174,12 @@ index 0000000..16fd9de
 +            pub fn is_dir(&self) -> bool {
 +                self.0.is_none()
 +            }
++            pub fn is_symlink(&self) -> bool {
++                false
++            }
++            pub fn file_type(&self) -> Self {
++                *self
++            }
 +        }
 +
 +        pub fn metadata<P: AsRef<Path>>(p: P) -> io::Result<Metadata> {
@@ -1143,6 +1188,10 @@ index 0000000..16fd9de
 +                Some(Entry::Dir) => Ok(Metadata(None)),
 +                None => Err(missing(p.as_ref())),
 +            })
++        }
++
++        pub fn symlink_metadata<P: AsRef<Path>>(p: P) -> io::Result<Metadata> {
++            metadata(p)
 +        }
 +
 +        pub struct DirEntry(PathBuf);
@@ -1172,13 +1221,46 @@ index 0000000..16fd9de
 +        }
 +    }
 +}
++
++#[cfg(test)]
++#[allow(clippy::expect_used)]
++mod tests {
++    use super::std::fs;
++    use ::std::io::Read;
++    use ::std::path::Path;
++
++    #[test]
++    fn virtual_fs_supports_symlink_metadata_and_file_open_for_export() {
++        let root = Path::new("/playground-export-test");
++        let file = root.join("section/page/assets/pic.png");
++        fs::write(&file, b"png-bytes").expect("write virtual file");
++
++        let file_meta = fs::symlink_metadata(&file).expect("file symlink_metadata");
++        assert!(file_meta.is_file());
++        assert!(!file_meta.is_dir());
++        assert!(!file_meta.file_type().is_symlink());
++        assert_eq!(file_meta.len(), 9);
++
++        let dir_meta = fs::symlink_metadata(root.join("section")).expect("dir symlink_metadata");
++        assert!(dir_meta.is_dir());
++        assert!(!dir_meta.file_type().is_symlink());
++
++        let mut reader = fs::File::open(&file).expect("open virtual file");
++        let mut bytes = Vec::new();
++        reader.read_to_end(&mut bytes).expect("read virtual file");
++        assert_eq!(bytes, b"png-bytes");
++
++        assert!(fs::symlink_metadata(root.join("missing")).is_err());
++        fs::remove_dir_all(root).expect("clean virtual root");
++    }
++}
 diff --git a/crates/model/src/time.rs b/crates/model/src/time.rs
-index 5ef14f5..135fe90 100644
+index 7952da6..194164d 100644
 --- a/crates/model/src/time.rs
 +++ b/crates/model/src/time.rs
-@@ -487,3 +487,6 @@ fn custom_stamp_patterns_support_literals_and_reject_invalid_directives() {
-     assert_eq!(format_time_pattern("%d", (17, 8)), None);
-     assert_eq!(StampFormats::default().display(stamp), format_stamp(stamp));
+@@ -528,3 +528,6 @@ fn numbers_can_drop_their_leading_zero_and_the_separator_is_the_persons() {
+     assert!(dash.display(FORMAT_EXAMPLE).ends_with(" - 17:08"), "{}", dash.display(FORMAT_EXAMPLE));
+     assert_eq!(StampFormats::default().display(FORMAT_EXAMPLE), format_stamp(FORMAT_EXAMPLE), "empty is the comma it always was");
  }
 +
 +// Playground's browser build: the clock (patches/onenote.yaml).
@@ -1207,10 +1289,10 @@ index 27359f8..e12f8f5 100644
 +// Playground's browser build: files (patches/onenote.yaml).
 +#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
 diff --git a/crates/store/src/assets.rs b/crates/store/src/assets.rs
-index 62def73..659090e 100644
+index c90ef26..dd4dc81 100644
 --- a/crates/store/src/assets.rs
 +++ b/crates/store/src/assets.rs
-@@ -513,7 +513,7 @@ pub fn list(page_dir: &Path) -> Vec<(String, u64)> {
+@@ -622,7 +622,7 @@ pub fn list(page_dir: &Path) -> Vec<(String, u64)> {
      let mut out: Vec<(String, u64)> = match fs::read_dir(page_dir.join("assets")) {
          Ok(rd) => rd
              .filter_map(|e| e.ok())
@@ -1219,18 +1301,114 @@ index 62def73..659090e 100644
              .map(|e| (e.file_name().to_string_lossy().into_owned(), e.metadata().map(|m| m.len()).unwrap_or(0)))
              .filter(|(name, _)| !owners.owns(page_dir, name))
              .collect(),
-@@ -919,3 +919,6 @@ mod tests {
+@@ -1106,3 +1106,6 @@ mod tests {
          assert_eq!(media_kind("noext"), MediaKind::Other);
      }
  }
 +
 +// Playground's browser build: files (patches/onenote.yaml).
 +#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
+diff --git a/crates/store/src/export.rs b/crates/store/src/export.rs
+index d9acdb1..778201c 100644
+--- a/crates/store/src/export.rs
++++ b/crates/store/src/export.rs
+@@ -137,7 +137,7 @@ impl Prepared {
+     /// already exclusive to this call and removed whole on failure, so a rename added nothing.
+     pub fn write(&self, folder: &Path) -> Result<PathBuf> {
+         let folder = canonical(folder)?;
+-        if !folder.is_dir() || folder.starts_with(&self.notebook) {
++        if !fs::metadata(&folder).is_ok_and(|m| m.is_dir()) || folder.starts_with(&self.notebook) {
+             return Err(StoreError::invalid("choose a destination folder outside the source notebook"));
+         }
+         let base = format!("{}-export", tree::folder_name(&self.notebook));
+@@ -276,7 +276,7 @@ impl Prepared {
+                     {
+                         return Err(StoreError::invalid("export refuses references through symbolic links"));
+                     }
+-                    let target = if target.exists() { canonical(&target)? } else { target };
++                    let target = if fs::metadata(&target).is_ok() { canonical(&target)? } else { target };
+                     if !exportable_relative(&target, &self.notebook) {
+                         return Err(StoreError::invalid("a local reference leaves the exportable notebook content"));
+                     }
+@@ -566,4 +566,62 @@ mod tests {
+         assert_eq!(fs::read(&file).expect("unchanged"), b"keep");
+         assert!(!nb.join("book-export").exists());
+     }
++
++    #[test]
++    fn notebook_written_by_0_0_34_opens_and_exports_with_all_its_text() {
++        let t = TempDir::new("compat-0-0-34");
++        let root = t.path().join("notebooks");
++        let nb = root.join("legacy-notes");
++        let section = nb.join("field-notes");
++        let html_page = section.join("trip-log");
++        let md_page = section.join("checklist");
++        fs::create_dir_all(html_page.join("assets")).expect("html page dir");
++        fs::create_dir_all(md_page.join("assets")).expect("md page dir");
++        fs::write(
++            nb.join("_node.toml"),
++            "kind = \"notebook\"\ntitle = \"Legacy Notes\"\nid = \"nb-0034\"\nformat = \"html\"\ncreated = \"2026-03-01T10:00:00Z\"\n",
++        )
++        .expect("notebook node");
++        fs::write(
++            section.join("_node.toml"),
++            "kind = \"section\"\ntitle = \"Field Notes\"\nid = \"sec-0034\"\norder = 10\ncreated = \"2026-03-01T10:00:00Z\"\n",
++        )
++        .expect("section node");
++        fs::write(
++            html_page.join("index.html"),
++            "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">\n<title>Trip Log</title>\n<meta name=\"notecraft:id\" content=\"pg-html-0034\">\n<meta name=\"notecraft:created\" content=\"2026-03-01T10:05:00Z\">\n</head>\n<body>\n<h1>Trip Log</h1>\n<p>First line written in 0.0.34.</p>\n<p>Second line with <strong>emphasis</strong> and a picture.</p>\n<img src=\"assets/map.png\">\n</body></html>\n",
++        )
++        .expect("html page");
++        fs::write(html_page.join("assets/map.png"), b"\x89PNG\r\n\x1a\nmap-bytes").expect("picture");
++        fs::write(
++            md_page.join("index.md"),
++            "---\ntitle: \"Checklist\"\nid: \"pg-md-0034\"\ncreated: \"2026-03-01T10:10:00Z\"\n---\n\n- Pack camera\n- Bring charger\n",
++        )
++        .expect("md page");
++
++        let tree = tree::load_notebooks(&root);
++        assert_eq!(tree.len(), 1);
++        assert_eq!(tree[0].info.title, "Legacy Notes");
++        assert_eq!(tree[0].children.len(), 1);
++        assert_eq!(tree[0].children[0].info.title, "Field Notes");
++        assert_eq!(tree[0].children[0].children.len(), 2);
++
++        let loaded_html = page::load_page(&html_page).expect("load 0.0.34 html page");
++        assert_eq!(loaded_html.title, "Trip Log");
++        assert!(loaded_html.body.contains("First line written in 0.0.34."));
++        assert!(loaded_html.body.contains("Second line with <strong>emphasis</strong> and a picture."));
++        assert!(loaded_html.body.contains("assets/map.png"));
++
++        let loaded_md = page::load_page(&md_page).expect("load 0.0.34 markdown page");
++        assert_eq!(loaded_md.title, "Checklist");
++        assert!(loaded_md.body.contains("- Pack camera"));
++        assert!(loaded_md.body.contains("- Bring charger"));
++
++        let prepared = prepare(&html_page, None).expect("export 0.0.34 page");
++        let files: BTreeMap<_, _> = prepared.entries().collect();
++        assert_eq!(files.get(Path::new("field-notes/trip-log/assets/map.png")).copied(), Some(&b"\x89PNG\r\n\x1a\nmap-bytes"[..]));
++    }
+ }
++
++// Playground's browser build: files (patches/onenote.yaml).
++#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
+diff --git a/crates/store/src/fingerprint.rs b/crates/store/src/fingerprint.rs
+index 5858204..107688c 100644
+--- a/crates/store/src/fingerprint.rs
++++ b/crates/store/src/fingerprint.rs
+@@ -102,3 +102,6 @@ mod tests {
+         assert!(of_file(&file).is_err(), "a file that is gone has no hash");
+     }
+ }
++
++// Playground's browser build: files and the clock (patches/onenote.yaml).
++#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
 diff --git a/crates/store/src/links.rs b/crates/store/src/links.rs
-index 66b9f05..3ae4495 100644
+index 6391b01..e56e5b1 100644
 --- a/crates/store/src/links.rs
 +++ b/crates/store/src/links.rs
-@@ -162,9 +162,9 @@ pub fn resolve_in(roots: &[PathBuf], page_dir: &Path, href: &str) -> Link {
+@@ -178,9 +178,9 @@ fn resolve_target(roots: &[PathBuf], page_dir: &Path, href: &str, find_page_ids:
      if !roots.iter().any(|r| full.starts_with(r)) {
          return Link::Outside;
      }
@@ -1242,7 +1420,7 @@ index 66b9f05..3ae4495 100644
          Link::File(full)
      } else {
          Link::Missing(full)
-@@ -526,3 +526,6 @@ mod tests {
+@@ -553,3 +553,6 @@ mod tests {
          assert_eq!(percent_decode("%FF"), "%FF", "not UTF-8: kept as written");
      }
  }
@@ -1250,30 +1428,30 @@ index 66b9f05..3ae4495 100644
 +// Playground's browser build: files (patches/onenote.yaml).
 +#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
 diff --git a/crates/store/src/ops.rs b/crates/store/src/ops.rs
-index dace61f..7356148 100644
+index f247588..0e0e049 100644
 --- a/crates/store/src/ops.rs
 +++ b/crates/store/src/ops.rs
-@@ -608,7 +608,7 @@ pub fn save_copy(node: &Path, folder: &Path) -> Result<PathBuf> {
+@@ -604,7 +604,7 @@ pub fn save_copy(node: &Path, folder: &Path) -> Result<PathBuf> {
  fn drop_records(dir: &Path) -> std::io::Result<()> {
      for entry in fs::read_dir(dir)? {
          let entry = entry?;
 -        if entry.file_type()?.is_dir() {
 +        if fs::metadata(entry.path()).is_ok_and(|m| m.is_dir()) {
-             if entry.file_name() == ".notecraft" {
+             let name = entry.file_name();
+             if name == ".notecraft" {
                  fs::remove_dir_all(entry.path())?;
-             } else {
-@@ -1519,3 +1519,6 @@ mod tests {
-         assert!(!nb.exists());
+@@ -1681,3 +1681,6 @@ mod tests {
+         assert_eq!(read_node(&book).expect("node").title, "Work");
      }
  }
 +
 +// Playground's browser build: files (patches/onenote.yaml).
 +#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
 diff --git a/crates/store/src/page.rs b/crates/store/src/page.rs
-index c11b351..061804e 100644
+index 4f65d30..e5b3e53 100644
 --- a/crates/store/src/page.rs
 +++ b/crates/store/src/page.rs
-@@ -1899,3 +1899,6 @@ mod tests {
+@@ -1921,3 +1921,6 @@ mod tests {
          assert_eq!(load_page(&dir2).expect("load").body, "<p>second</p>", "the words are the same");
      }
  }
@@ -1281,11 +1459,11 @@ index c11b351..061804e 100644
 +// Playground's browser build: files and the clock (patches/onenote.yaml).
 +#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
 diff --git a/crates/store/src/settings.rs b/crates/store/src/settings.rs
-index 03334d1..231651f 100644
+index 19e351f..d8148c1 100644
 --- a/crates/store/src/settings.rs
 +++ b/crates/store/src/settings.rs
-@@ -304,3 +304,6 @@ mod tests {
-         s.reset().expect("reset missing settings");
+@@ -545,3 +545,6 @@ mod tests {
+         assert_eq!(loaded, custom);
      }
  }
 +
@@ -1321,7 +1499,7 @@ index c8529d7..79a4b42 100644
 +// Playground's browser build: files (patches/onenote.yaml).
 +#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
 diff --git a/crates/text/src/lib.rs b/crates/text/src/lib.rs
-index 96884af..7938a39 100644
+index 7956a2e..a1a383a 100644
 --- a/crates/text/src/lib.rs
 +++ b/crates/text/src/lib.rs
 @@ -43,7 +43,8 @@ pub mod fonts {
@@ -1335,10 +1513,10 @@ index 96884af..7938a39 100644
      /// Twemoji Mozilla, 1.4 MB: the emoji in colour. It is the last resort for a machine with no emoji
      /// font of its own; it is registered apart from [`ALL`], ahead of those faces.
 diff --git a/crates/ui-egui/Cargo.toml b/crates/ui-egui/Cargo.toml
-index e0473da..d30ebe0 100644
+index e977ae0..6384640 100644
 --- a/crates/ui-egui/Cargo.toml
 +++ b/crates/ui-egui/Cargo.toml
-@@ -75,7 +75,6 @@ clipboard-win = "5.4.1"
+@@ -76,7 +76,6 @@ same-file = "1.0.6"
  # `clipboard.android.rs`, `filepicker.android.rs` and `java.android.rs`).
  [target.'cfg(not(target_os = "android"))'.dependencies]
  rfd = { workspace = true }
@@ -1346,7 +1524,7 @@ index e0473da..d30ebe0 100644
  
  # The APK's Java activity (android/java), reached with safe calls only: android-activity sets up
  # this version's JavaVM singleton and the app's class loader before android_main runs, so no
-@@ -118,3 +117,13 @@ egui-wgpu = "0.37"
+@@ -119,3 +118,13 @@ egui-wgpu = "0.37"
  # build dependencies, which download nothing.
  [target.'cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))'.dependencies]
  craft-print = { git = "https://github.com/storytold/craft-libs", rev = "60ede99985ef1e5df87a2aca66ed538eb23dec99" }
@@ -1361,10 +1539,10 @@ index e0473da..d30ebe0 100644
 +js-sys = "0.3"
 +getrandom = { version = "0.3", features = ["wasm_js"] }
 diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
-index 87475e4..cb65c92 100644
+index 24b226d..de29bdd 100644
 --- a/crates/ui-egui/src/app.rs
 +++ b/crates/ui-egui/src/app.rs
-@@ -3091,7 +3091,7 @@ impl NoteCraftApp {
+@@ -3315,7 +3315,7 @@ impl NoteCraftApp {
          } else {
              self.session.root().join(saved.replace('/', std::path::MAIN_SEPARATOR_STR))
          };
@@ -1373,16 +1551,16 @@ index 87475e4..cb65c92 100644
              return;
          }
          // NoteCraft closed while this page was being shown, last time: opening it again would
-@@ -8178,7 +8178,7 @@ impl NoteCraftApp {
-                     if let Some(session) = std::fs::read_dir(&root)
-                         .ok()
-                         .and_then(|r| r.filter_map(Result::ok).find(|e| e.file_type().map(|t| t.is_dir()).unwrap_or(false)))
+@@ -8971,7 +8971,7 @@ impl NoteCraftApp {
+                 }
+                 backstage::Act::ExportTelemetry(session) => {
+                     if let Some(id) = session.file_name()
 -                        && let Some(destination) = rfd::FileDialog::new()
 +                        && let Some(destination) = playground_rfd::FileDialog::new()
                              .set_title(crate::tl_id!("ui.export_telemetry_zip"))
-                             .set_file_name(format!("notecraft-{}-telemetry.zip", session.file_name().to_string_lossy()))
+                             .set_file_name(format!("notecraft-{}-telemetry.zip", id.to_string_lossy()))
                              .save_file()
-@@ -8471,7 +8471,7 @@ impl NoteCraftApp {
+@@ -9271,7 +9271,7 @@ impl NoteCraftApp {
              return;
          }
          let Some(picked) =
@@ -1391,7 +1569,7 @@ index 87475e4..cb65c92 100644
          else {
              return;
          };
-@@ -8568,7 +8568,7 @@ impl NoteCraftApp {
+@@ -9380,7 +9380,7 @@ impl NoteCraftApp {
              self.browse(crate::tl_id!("ui.choose_a_onenote_notebook_folder"), crate::browse::Want::Folder, None, Picked::Import);
              return;
          }
@@ -1400,7 +1578,7 @@ index 87475e4..cb65c92 100644
          if let Some(backup) = notecraft_import::discover::default_source() {
              dialog = dialog.set_directory(backup);
          }
-@@ -8581,7 +8581,7 @@ impl NoteCraftApp {
+@@ -9393,7 +9393,7 @@ impl NoteCraftApp {
              self.browse(crate::tl_id!("ui.choose_a_file_to_import"), crate::browse::Want::File(Vec::new()), None, Picked::Import);
              return;
          }
@@ -1409,7 +1587,16 @@ index 87475e4..cb65c92 100644
          if let Some(backup) = notecraft_import::discover::default_source() {
              dialog = dialog.set_directory(backup);
          }
-@@ -9545,7 +9545,7 @@ impl NoteCraftApp {
+@@ -9454,7 +9454,7 @@ impl NoteCraftApp {
+             self.browse(crate::tl_id!("ui.choose_an_obsidian_vault_folder"), crate::browse::Want::Folder, None, Picked::ImportObsidian);
+             return;
+         }
+-        let dialog = rfd::FileDialog::new().set_title(crate::tl_id!("ui.choose_an_obsidian_vault_folder"));
++        let dialog = playground_rfd::FileDialog::new().set_title(crate::tl_id!("ui.choose_an_obsidian_vault_folder"));
+         let Some(source) = dialog.pick_folder() else { return };
+         self.import_obsidian_source(source);
+     }
+@@ -10446,7 +10446,7 @@ impl NoteCraftApp {
                      self.browse(crate::tl_id!("ui.choose_a_pdf_or_office_document_to_print_out"), want, None, Picked::Printout { dir });
                      return;
                  }
@@ -1418,7 +1605,7 @@ index 87475e4..cb65c92 100644
                      crate::tl_id!("ui.pdf_and_office_documents"),
                      &["pdf", "doc", "docx", "ppt", "pptx", "xls", "xlsx", "odt", "odp", "ods", "rtf"],
                  );
-@@ -9568,7 +9568,7 @@ impl NoteCraftApp {
+@@ -10469,7 +10469,7 @@ impl NoteCraftApp {
                      self.browse(title, want, None, Picked::Attach { dir });
                      return;
                  }
@@ -1427,7 +1614,7 @@ index 87475e4..cb65c92 100644
                      crate::tl_id!("ui.choose_a_picture")
                  } else {
                      crate::tl_id!("ui.choose_a_file_to_attach")
-@@ -10160,6 +10160,7 @@ impl NoteCraftApp {
+@@ -11080,6 +11080,7 @@ impl NoteCraftApp {
      /// clipper never arrived and Ctrl+V did nothing at all. The clipboard is read here
      /// directly instead.
      fn paste_here(&mut self) {
@@ -1435,7 +1622,7 @@ index 87475e4..cb65c92 100644
          let Some(dir) = self.editor.as_ref().map(|e| e.dir.clone()) else {
              self.say(crate::tl_id!("ui.open_a_page_first"));
              return;
-@@ -16827,7 +16828,7 @@ impl NoteCraftApp {
+@@ -17949,7 +17950,7 @@ impl NoteCraftApp {
                      {
                          self.browse(crate::tl_id!("ui.add_file_to_this_page"), crate::browse::Want::File(Vec::new()), None, Picked::Attach { dir });
                      } else if let Some(dir) = self.editor.as_ref().map(|ed| ed.dir.clone())
@@ -1444,7 +1631,7 @@ index 87475e4..cb65c92 100644
                      {
                          self.dialog = Some(Dialog::FileOptions { dir, files: vec![file] });
                      }
-@@ -20560,6 +20561,7 @@ impl NoteCraftApp {
+@@ -21756,6 +21757,7 @@ impl NoteCraftApp {
              self.dock_pending = false;
              self.toggle_dock(ctx);
          }
@@ -1452,7 +1639,7 @@ index 87475e4..cb65c92 100644
          if let Some(text) = self.pending_copy.take() {
              if let Some(html) = self.pending_copy_html.take() {
                  if self.clipboard.set_html(&html, &text).is_err() {
-@@ -25108,3 +25110,24 @@ impl NoteCraftApp {
+@@ -27521,3 +27523,24 @@ impl NoteCraftApp {
          Value::Null
      }
  }
@@ -1489,10 +1676,10 @@ index 068a9b8..fb04813 100644
 +// Playground's browser build: the browser's clipboard (patches/onenote.yaml).
 +#[cfg(target_arch = "wasm32")] #[path = "playground_clipboard.rs"] pub(crate) mod arboard;
 diff --git a/crates/ui-egui/src/codeview.rs b/crates/ui-egui/src/codeview.rs
-index 9d13ee0..efba2a7 100644
+index de63a6f..d19637d 100644
 --- a/crates/ui-egui/src/codeview.rs
 +++ b/crates/ui-egui/src/codeview.rs
-@@ -369,7 +369,7 @@ pub fn files(dir: &Path, page_file: &str, named: &[String]) -> Vec<Entry> {
+@@ -475,7 +475,7 @@ pub fn files(dir: &Path, roots: &[std::path::PathBuf], page_file: &str, named: &
      for (folder, prefix) in [(dir.to_path_buf(), ""), (dir.join("assets"), "assets/")] {
          let Ok(entries) = std::fs::read_dir(&folder) else { continue };
          for entry in entries.flatten() {
@@ -1501,7 +1688,7 @@ index 9d13ee0..efba2a7 100644
                  continue;
              }
              let file = entry.file_name().to_string_lossy().into_owned();
-@@ -1385,3 +1385,6 @@ mod tests {
+@@ -1591,3 +1591,6 @@ mod tests {
          }
      }
  }
@@ -1509,17 +1696,17 @@ index 9d13ee0..efba2a7 100644
 +// Playground's browser build: files (patches/onenote.yaml).
 +#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
 diff --git a/crates/ui-egui/src/fonts.rs b/crates/ui-egui/src/fonts.rs
-index fd49642..7865474 100644
+index 0b47d32..43bd5ad 100644
 --- a/crates/ui-egui/src/fonts.rs
 +++ b/crates/ui-egui/src/fonts.rs
-@@ -350,6 +350,7 @@ fn definitions_with(chinese: Option<Vec<u8>>) -> egui::FontDefinitions {
-         fonts.font_data.insert(CHINESE_UI_NAME.to_owned(), Arc::new(egui::FontData::from_owned(bytes)));
+@@ -524,6 +524,7 @@ fn definitions_with_named(face: Option<egui::FontData>, face_name: &str) -> egui
+         fonts.font_data.insert(face_name.to_owned(), Arc::new(data));
      }
      for (name, bytes) in BUNDLED {
 +        #[cfg(target_arch = "wasm32")] if bytes.is_empty() { continue; }
-         if name == "noto-sans-cjk-sc" && fonts.font_data.contains_key(CHINESE_UI_NAME) {
+         if name == "noto-sans-cjk-sc" && fonts.font_data.contains_key(face_name) {
              for family in [egui::FontFamily::Proportional, egui::FontFamily::Monospace] {
-                 fonts.families.entry(family).or_default().push(CHINESE_UI_NAME.to_owned());
+                 fonts.families.entry(family).or_default().push(face_name.to_owned());
 diff --git a/crates/ui-egui/src/fscache.rs b/crates/ui-egui/src/fscache.rs
 index 19e36d9..9062242 100644
 --- a/crates/ui-egui/src/fscache.rs
@@ -1543,10 +1730,10 @@ index 80d8ade..0c3e823 100644
 +// Playground's browser build: the clock (patches/onenote.yaml).
 +#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
 diff --git a/crates/ui-egui/src/image_text.rs b/crates/ui-egui/src/image_text.rs
-index e96eac6..622e57c 100644
+index 1a62e69..1a8a296 100644
 --- a/crates/ui-egui/src/image_text.rs
 +++ b/crates/ui-egui/src/image_text.rs
-@@ -199,3 +199,6 @@ mod tests {
+@@ -242,3 +242,6 @@ mod tests {
          assert!(!showing(&ctx, page, 4), "another block is unaffected");
      }
  }
@@ -1554,10 +1741,10 @@ index e96eac6..622e57c 100644
 +// Playground's browser build: files (patches/onenote.yaml).
 +#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
 diff --git a/crates/ui-egui/src/inkpad.rs b/crates/ui-egui/src/inkpad.rs
-index b124214..8604583 100644
+index 669ba05..9dabcee 100644
 --- a/crates/ui-egui/src/inkpad.rs
 +++ b/crates/ui-egui/src/inkpad.rs
-@@ -2941,3 +2941,6 @@ mod tests {
+@@ -4354,3 +4354,6 @@ mod tests {
          }
      }
  }
@@ -1776,135 +1963,97 @@ index 0000000..ce0201f
 +    });
 +    Some(())
 +}
+diff --git a/crates/ui-egui/src/portable.rs b/crates/ui-egui/src/portable.rs
+index 082d4d7..16dd40e 100644
+--- a/crates/ui-egui/src/portable.rs
++++ b/crates/ui-egui/src/portable.rs
+@@ -192,6 +192,16 @@ fn reviewed(ui: &mut egui::Ui, choice: &Choice, review: &Prepared, t: &Tokens, a
+     }
+ }
+ 
++/// Plain message shown when a web host cannot trigger the browser download for an export ZIP.
++pub fn download_error_message(error: &str) -> String {
++    let reason = error.trim();
++    if reason.is_empty() {
++        "Could not save the export file. Try again.".to_string()
++    } else {
++        format!("Could not save the export file: {reason}")
++    }
++}
++
+ /// Download hosts receive the same reviewed files, wrapped in an ordinary ZIP archive.
+ pub fn archive(prepared: &Prepared) -> std::io::Result<Vec<u8>> {
+     let mut zip = zip::ZipWriter::new(Cursor::new(Vec::new()));
+@@ -203,3 +213,58 @@ pub fn archive(prepared: &Prepared) -> std::io::Result<Vec<u8>> {
+     }
+     Ok(zip.finish().map_err(std::io::Error::other)?.into_inner())
+ }
++
++#[cfg(test)]
++#[allow(clippy::expect_used)]
++mod tests {
++    use super::*;
++    use notecraft_model::{NodeKind, PageFormat};
++    use notecraft_store::{Settings, export, ops, page, testing::TempDir};
++    use std::io::Read;
++
++    #[test]
++    fn exported_page_with_text_and_picture_arrives_complete_in_zip() {
++        let t = TempDir::new("portable-zip-complete");
++        let settings = Settings::at(t.path().join("settings.toml"));
++        let nb = ops::create_notebook(&t.path().join("books"), "Field Notes", Some(PageFormat::Html), &settings).expect("notebook");
++        let section = ops::create_node(&nb, "Journal", NodeKind::Section, None, &settings).expect("section");
++        let note = ops::create_node(&section, "Morning", NodeKind::Page, None, &settings).expect("page");
++        let picture = b"\x89PNG\r\n\x1a\ncomplete-picture-bytes";
++        std::fs::write(note.join("assets/photo.png"), picture).expect("picture");
++        page::save_body(&note, "<p>Notes before coffee.</p><img src=\"assets/photo.png\">").expect("body");
++
++        let prepared = export::prepare(&note, None).expect("prepare export");
++        let bytes = archive(&prepared).expect("zip archive");
++        let mut zip = zip::ZipArchive::new(Cursor::new(bytes)).expect("valid zip");
++
++        let mut html = String::new();
++        zip.by_name("field-notes/journal/morning/index.html").expect("page html in zip").read_to_string(&mut html).expect("read html");
++        assert!(html.contains("Notes before coffee."));
++        assert!(html.contains("assets/photo.png"));
++
++        let mut extracted_picture = Vec::new();
++        zip.by_name("field-notes/journal/morning/assets/photo.png").expect("picture in zip").read_to_end(&mut extracted_picture).expect("read picture");
++        assert_eq!(extracted_picture, picture);
++        assert!(zip.by_name("field-notes/_node.toml").is_ok());
++        assert!(zip.by_name("field-notes/journal/_node.toml").is_ok());
++    }
++
++    #[test]
++    fn failed_export_shows_a_plain_message() {
++        let t = TempDir::new("portable-zip-failure");
++        let settings = Settings::at(t.path().join("settings.toml"));
++        let nb = ops::create_notebook(&t.path().join("books"), "Field Notes", Some(PageFormat::Html), &settings).expect("notebook");
++        let section = ops::create_node(&nb, "Journal", NodeKind::Section, None, &settings).expect("section");
++        let note = ops::create_node(&section, "Broken", NodeKind::Page, None, &settings).expect("page");
++        page::save_body(&note, "<p>See photo</p><img src=\"assets/missing.png\">").expect("body");
++
++        let err = export::prepare(&note, None).expect_err("missing picture must fail export").to_string();
++        assert!(err.contains("assets/missing.png"), "{err}");
++        assert!(!err.to_ascii_lowercase().contains("operation not supported"), "{err}");
++
++        let download_err = download_error_message("download blocked");
++        assert!(download_err.contains("export file"), "{download_err}");
++        assert!(!download_err.to_ascii_lowercase().contains("picture"), "{download_err}");
++        assert_eq!(download_error_message("   "), "Could not save the export file. Try again.");
++    }
++}
 diff --git a/crates/ui-egui/src/preview.rs b/crates/ui-egui/src/preview.rs
-index acedb81..9d07541 100644
+index 92f23b2..082753a 100644
 --- a/crates/ui-egui/src/preview.rs
 +++ b/crates/ui-egui/src/preview.rs
-@@ -2325,3 +2325,6 @@ mod tests {
-         assert_eq!(corners, [egui::pos2(10.0, 10.0), egui::pos2(110.0, 10.0), egui::pos2(110.0, 60.0), egui::pos2(10.0, 60.0)]);
+@@ -2981,3 +2981,6 @@ mod code_glyph_tests {
+         assert!(missing.is_empty(), "these would not draw: {missing:?}");
      }
  }
 +
 +// Playground's browser build: files (patches/onenote.yaml).
 +#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
-diff --git a/crates/ui-egui/src/session_storage.rs b/crates/ui-egui/src/session_storage.rs
-new file mode 100644
-index 0000000..bea628b
---- /dev/null
-+++ b/crates/ui-egui/src/session_storage.rs
-@@ -0,0 +1,112 @@
-+//! Tracks changes which a session-only browser host will discard on close.
-+
-+use std::path::{Path, PathBuf};
-+
-+/// A dirty editor and a write to its virtual file both count as unsaved session
-+/// work. Once either happens, autosave must not turn the close warning off.
-+pub(crate) struct SessionChanges {
-+    root: PathBuf,
-+    changed: bool,
-+}
-+
-+impl SessionChanges {
-+    pub(crate) fn new(root: &Path) -> Self {
-+        Self { root: root.to_path_buf(), changed: false }
-+    }
-+
-+    pub(crate) fn observe_editor(&mut self, dirty: bool) {
-+        self.changed |= dirty;
-+    }
-+
-+    pub(crate) fn observe_file(&mut self, path: &Path) {
-+        if path != self.root && path.starts_with(&self.root) && !path.starts_with(self.root.join(".notecraft")) {
-+            self.changed = true;
-+        }
-+    }
-+
-+    pub(crate) fn needs_warning(&self) -> bool {
-+        self.changed
-+    }
-+}
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+    use std::fs;
-+    use std::sync::atomic::{AtomicU64, Ordering};
-+
-+    static NEXT: AtomicU64 = AtomicU64::new(0);
-+
-+    struct Files(PathBuf);
-+
-+    impl Files {
-+        fn new() -> Self {
-+            loop {
-+                let path =
-+                    std::env::temp_dir().join(format!("notecraft-session-storage-{}-{}", std::process::id(), NEXT.fetch_add(1, Ordering::Relaxed)));
-+                match fs::create_dir(&path) {
-+                    Ok(()) => return Self(path),
-+                    Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => continue,
-+                    Err(e) => panic!("temporary folder: {e}"),
-+                }
-+            }
-+        }
-+
-+        fn write(&self, relative: &str) -> PathBuf {
-+            let path = self.0.join(relative);
-+            fs::create_dir_all(path.parent().expect("parent")).expect("folder");
-+            fs::write(&path, "fixture").expect("file");
-+            path
-+        }
-+    }
-+
-+    impl Drop for Files {
-+        fn drop(&mut self) {
-+            let _ = fs::remove_dir_all(&self.0);
-+        }
-+    }
-+
-+    #[test]
-+    fn preferences_and_files_outside_the_notebook_root_do_not_arm_a_warning() {
-+        let files = Files::new();
-+        let root = files.0.join("NoteCraft");
-+        let settings = files.write("NoteCraft/.notecraft/settings.toml");
-+        let outside = files.write("NoteCraft-other/page.md");
-+        let mut changes = SessionChanges::new(&root);
-+        changes.observe_file(&root);
-+        changes.observe_file(&settings);
-+        changes.observe_file(&outside);
-+        changes.observe_editor(false);
-+        assert!(!changes.needs_warning(), "opening a clean demo or changing preferences is not lost note content");
-+    }
-+
-+    #[test]
-+    fn a_dirty_editor_arms_the_warning_before_autosave_and_keeps_it_afterwards() {
-+        let files = Files::new();
-+        let root = files.0.join("NoteCraft");
-+        let mut changes = SessionChanges::new(&root);
-+        changes.observe_editor(true);
-+        assert!(changes.needs_warning(), "typing needs protection before a virtual file is written");
-+        let page = files.write("NoteCraft/book/section/page/index.md");
-+        changes.observe_file(&page);
-+        changes.observe_editor(false);
-+        assert!(changes.needs_warning(), "autosave only wrote a transient virtual file");
-+    }
-+
-+    #[test]
-+    fn structural_changes_and_deletions_are_protected_without_a_dirty_editor() {
-+        let files = Files::new();
-+        let root = files.0.join("NoteCraft");
-+        let node = files.write("NoteCraft/book/section/new-page/_node.toml");
-+        let page = files.write("NoteCraft/book/section/old-page/index.html");
-+        let mut added = SessionChanges::new(&root);
-+        added.observe_file(&node);
-+        added.observe_editor(false);
-+        assert!(added.needs_warning(), "a newly created page may already be clean");
-+        let mut deleted = SessionChanges::new(&root);
-+        fs::remove_file(&page).expect("remove owned fixture");
-+        deleted.observe_file(&page);
-+        deleted.observe_editor(false);
-+        assert!(deleted.needs_warning(), "deletions also disappear on reload");
-+    }
-+}
 diff --git a/rust-toolchain.toml b/rust-toolchain.toml
 index 2e86d5c..e33835f 100644
 --- a/rust-toolchain.toml

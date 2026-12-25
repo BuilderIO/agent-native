@@ -514,12 +514,16 @@ export const sourcePackages = {
   },
   "notecraft-show-backlinks": {
     manifest: notecraftShowBacklinks,
-    patchId: "62e4d21ea55fb05a1c07c34b884d2d1232b49c37595cb99890cb9220412bf15f",
+    patchId: "8223783ca366d60939604841e97b9c201a37d1b6edf4795e801eea486c1d24d0",
+    previousPatchIds: [
+      "62e4d21ea55fb05a1c07c34b884d2d1232b49c37595cb99890cb9220412bf15f",
+    ],
   },
   "notecraft-find-broken-links": {
     manifest: notecraftFindBrokenLinks,
-    patchId: "da18e42578d9ef948815b5ff86c71341b59e4f6dfc9e06644e74543f2d7b4f96",
+    patchId: "0d3d0ca58298bbb85e9ece844368c8da629e5afc00de468404cc7296ec9ac362",
     previousPatchIds: [
+      "da18e42578d9ef948815b5ff86c71341b59e4f6dfc9e06644e74543f2d7b4f96",
       "4916df6043c5dc2fc48c6898e540caabbedd4cb9d950f838310078ba67d0cf75",
     ],
   },

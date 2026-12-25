@@ -342,11 +342,11 @@
       "id": "notecraft",
       "name": "NoteCraft",
       "repo": "AlienTechSoftware/notecraft",
-      "base": "f3b267d4c2e13ea82058001ad140839b9d851b0e",
+      "base": "54e9c1ff76c9c4844569d90e18003cf6104edfe5",
       "recipe": [
         {
           "file": "001-web-build.patch",
-          "digest": "6188f10360ddae3f92e00216f4218751ce45111f88b560f7fa118497b6f4317e"
+          "digest": "9b5096280efc034261b0fd4c21c7deebe945c97f9f0ba379a8312477f16acd42"
         }
       ]
     },
@@ -2830,11 +2830,11 @@
       "status": "source",
       "source": {
         "id": "notecraft-show-backlinks",
-        "version": 1,
-        "base": "f3b267d4c2e13ea82058001ad140839b9d851b0e",
-        "manifest": "a3b252f7e5338a9a50690ae80e1fdf3e9b0ecdf9e1a31946ba2542902dfea965",
-        "patch": "62e4d21ea55fb05a1c07c34b884d2d1232b49c37595cb99890cb9220412bf15f",
-        "identity": "62e4d21ea55fb05a1c07c34b884d2d1232b49c37595cb99890cb9220412bf15f"
+        "version": 2,
+        "base": "54e9c1ff76c9c4844569d90e18003cf6104edfe5",
+        "manifest": "71e6e6e6d9d5ca81be006bc959ef9de1e546ce9bbfff87f4c451098ab1c90526",
+        "patch": "8223783ca366d60939604841e97b9c201a37d1b6edf4795e801eea486c1d24d0",
+        "identity": "8223783ca366d60939604841e97b9c201a37d1b6edf4795e801eea486c1d24d0"
       }
     },
     {
@@ -2846,11 +2846,11 @@
       "status": "source",
       "source": {
         "id": "notecraft-find-broken-links",
-        "version": 2,
-        "base": "f3b267d4c2e13ea82058001ad140839b9d851b0e",
-        "manifest": "3bb4825645e6e197dcbd313e1cdff6f7cded38eab6cc31fb00383c6d3109dcd6",
-        "patch": "da18e42578d9ef948815b5ff86c71341b59e4f6dfc9e06644e74543f2d7b4f96",
-        "identity": "da18e42578d9ef948815b5ff86c71341b59e4f6dfc9e06644e74543f2d7b4f96"
+        "version": 3,
+        "base": "54e9c1ff76c9c4844569d90e18003cf6104edfe5",
+        "manifest": "cce214c111d952dd4622f5176196a93b26d4ba88f364970420d8166d7cc3d42b",
+        "patch": "0d3d0ca58298bbb85e9ece844368c8da629e5afc00de468404cc7296ec9ac362",
+        "identity": "0d3d0ca58298bbb85e9ece844368c8da629e5afc00de468404cc7296ec9ac362"
       }
     },
     {
