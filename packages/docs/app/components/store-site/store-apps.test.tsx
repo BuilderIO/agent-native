@@ -47,6 +47,10 @@ vi.mock("@agent-native/core/client/i18n", async (original) => ({
   },
 }));
 
+// oracle-change: Some listing pictures are kept with our guides and samples.
+const appPictures =
+  'img[src^="/store-preview/"]:not([src^="/store-preview/icons/"])';
+
 afterEach(cleanup);
 // jsdom has no layout or scrolling methods.
 beforeEach(() => {
@@ -284,7 +288,7 @@ it("keeps Zen and Zed in large tiles and branded apps in rows after hydration", 
 
 it("defers app tiles outside the first visible pair", () => {
   const { container } = render(<StorePages at="/apps/?tab=apps" />);
-  const tiles = container.querySelectorAll('img[src^="/store-preview/apps/"]');
+  const tiles = container.querySelectorAll(appPictures);
   expect(tiles.length).toBeGreaterThan(2);
   tiles.forEach((image, index) => {
     expect(image.getAttribute("loading")).toBe(index < 2 ? "eager" : "lazy");
@@ -491,7 +495,7 @@ it("leads Discover with apps and links directly into a category", () => {
     storeApps.map((app) => "/fr-fr/apps/store/" + app.id + "/").sort(),
   );
   for (const section of categories) {
-    const images = section.querySelectorAll('img[src^="/store-preview/apps/"]');
+    const images = section.querySelectorAll(appPictures);
     // oracle-change: Communication has one eligible app, so it shows plain rows.
     const single =
       section.getAttribute("aria-labelledby") === "category-communication";
@@ -502,9 +506,8 @@ it("leads Discover with apps and links directly into a category", () => {
       );
   }
   const picks = (section: Element) =>
-    Array.from(
-      section.querySelectorAll('img[src^="/store-preview/apps/"]'),
-      (image) => image.closest("a")?.pathname,
+    Array.from(section.querySelectorAll(appPictures), (image) =>
+      image.closest("a")?.pathname,
     );
   const creativePicks = picks(
     screen.getByRole("region", { name: "store.creative" }),

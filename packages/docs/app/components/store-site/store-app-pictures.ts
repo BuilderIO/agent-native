@@ -243,7 +243,18 @@ const pictures: Record<string, AppPicture[]> = {
   deckcraft: [
     {
       note: "macApp",
-      src: "/store-preview/guides/powerpoint/sorter-deckcraft.webp",
+      src: "/store-preview/guides/powerpoint/edit-deckcraft.webp?v=1f86b9dfa22e",
+      width: 2000,
+      height: 1250,
+      alt: "A text box selected on a NASA slide in DeckCraft",
+      credit: {
+        text: "“Expanding Our View”, NASA and STScI",
+        href: "https://svs.gsfc.nasa.gov/14175",
+      },
+    },
+    {
+      note: "macApp",
+      src: "/store-preview/guides/powerpoint/sorter-deckcraft.webp?v=d5dace78210d",
       width: 2000,
       height: 1250,
       alt: "A NASA slideshow as a grid of thumbnails in DeckCraft",
@@ -252,15 +263,39 @@ const pictures: Record<string, AppPicture[]> = {
         href: "https://svs.gsfc.nasa.gov/14175",
       },
     },
+  ],
+  audacity: [
     {
-      note: "macApp",
-      src: "/store-preview/guides/powerpoint/edit-deckcraft.webp",
-      width: 2000,
-      height: 1250,
-      alt: "A text box selected on a NASA slide in DeckCraft",
+      src: "/store-preview/guides/audacity/main-audacity.webp?v=f310e5045c90",
+      width: 2200,
+      height: 1380,
+      alt: "A narrated episode in Audacity 4, with a colored track each for the narrator, theme, underscore and closing music",
       credit: {
-        text: "“Expanding Our View”, NASA and STScI",
-        href: "https://svs.gsfc.nasa.gov/14175",
+        text: "Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0",
+        href: "https://incompetech.com/",
+        license: "https://creativecommons.org/licenses/by/4.0/",
+      },
+    },
+  ],
+  notecraft: [
+    {
+      src: "/store-preview/guides/onenote/page-notecraft.webp?v=2414b1994c24",
+      width: 1920,
+      height: 1200,
+      alt: "NoteCraft with two Hokusai prints, typed notes and “hang higher” written in red pen on one page",
+      credit: {
+        text: "Prints by Katsushika Hokusai, from The Met’s Open Access collection",
+        href: "https://www.metmuseum.org/art/collection/search/45434",
+      },
+    },
+    {
+      src: "/store-preview/guides/onenote/checklist-notecraft.webp?v=26984aea91b4",
+      width: 1920,
+      height: 1200,
+      alt: "NoteCraft with a checklist, Hokusai’s Great Wave and a table of prints",
+      credit: {
+        text: "Prints by Katsushika Hokusai, from The Met’s Open Access collection",
+        href: "https://www.metmuseum.org/art/collection/search/45434",
       },
     },
   ],
@@ -367,7 +402,6 @@ const pictures: Record<string, AppPicture[]> = {
   ],
   zed: [
     {
-      lead: true,
       src: "/store-preview/guides/cursor/d-zed-main.webp",
       width: 1600,
       height: 1000,
@@ -388,17 +422,16 @@ const pictures: Record<string, AppPicture[]> = {
   ],
   ghostty: [
     {
-      src: "/store-preview/guides/warp/ghostty-search.webp",
-      width: 2236,
-      height: 1584,
-      alt: "Ghostty with a search box for reftable, one of four matches picked out in orange and the rest in yellow",
-    },
-    {
-      lead: true,
       src: "/store-preview/guides/warp/ghostty-splits.webp",
       width: 2600,
       height: 1600,
       alt: "One Ghostty window with a Git log on the left, a list of changed files at the top right and git status below it",
+    },
+    {
+      src: "/store-preview/guides/warp/ghostty-search.webp",
+      width: 2236,
+      height: 1584,
+      alt: "Ghostty with a search box for reftable, one of four matches picked out in orange and the rest in yellow",
     },
   ],
   openpencil: [

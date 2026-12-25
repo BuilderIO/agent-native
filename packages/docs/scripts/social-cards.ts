@@ -12,7 +12,10 @@ import {
   alternativesPath,
 } from "../app/components/store-site/store-alternatives-data";
 import { comparisonPage } from "../app/components/store-site/store-comparison";
-import { storeApps } from "../app/components/store-site/store-content";
+import {
+  appScreenshots,
+  storeApps,
+} from "../app/components/store-site/store-content";
 import {
   appIcon,
   brandIcon,
@@ -131,7 +134,13 @@ export const titleOnlyGuides = new Set([
 ]);
 const benchmarkApps = ["photocraft", "vectorcraft", "figcraft", "mailcraft"];
 const frameworkPicture = "/store-preview/framework/calendar/family.webp";
-const picture = (id: string) => "/store-preview/apps/" + id + ".webp";
+/** The app’s first listing picture. */
+function picture(id: string) {
+  const app = storeApps.find((entry) => entry.id === id);
+  const shot = app && appScreenshots(app).at(0);
+  if (!shot) throw new Error("Missing listing picture for " + id);
+  return shot.src.replace(/\?.*$/, "");
+}
 
 export interface SocialCard {
   path: string;

@@ -738,7 +738,8 @@ export const apps: App[] = [
 
 // Pixel size of each screenshot under /store-preview/apps, in order: the first
 // is {id}.webp, the rest {id}-2.webp and so on, so every image can reserve its
-// space before it loads. Apps without an entry have no screenshot.
+// space before it loads. Apps without an entry here or in guideShots have no
+// screenshot.
 // Replaced images keep their public paths. A content revision refreshes CDN and browser caches.
 type Shot = readonly [width: number, height: number, revision?: string];
 const shotSizes: Partial<Record<string, readonly Shot[]>> = {
@@ -749,10 +750,6 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [1600, 940],
   ],
   appflowy: [[1920, 960, "bffc6d60f579"]],
-  audacity: [
-    [1600, 1000],
-    [1600, 1000],
-  ],
   brave: [
     [1600, 1045],
     [1600, 999],
@@ -776,16 +773,7 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [2880, 1800],
     [2880, 1800],
   ],
-  compositor: [
-    [1280, 800],
-    [1440, 900],
-  ],
   dbeaver: [[2880, 1800, "0d06dbc19cd9"]],
-  deckcraft: [
-    [1600, 1000],
-    [1440, 900],
-    [1600, 1000],
-  ],
   design: [
     [1200, 750],
     [1200, 750],
@@ -814,10 +802,6 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [2360, 1584],
     [2360, 1584],
     [2360, 1584],
-  ],
-  ghostty: [
-    [1720, 996],
-    [1588, 996],
   ],
   graphviz: [
     [2880, 1800, "8cbc800a2598"],
@@ -885,11 +869,6 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [2880, 1800, "f7006a73aa4a"],
   ],
   musescore: [[1920, 960, "eb82334ccf3a"]],
-  notecraft: [
-    [1440, 900],
-    [1440, 900],
-    [1440, 900],
-  ],
   "open-webui": [[2176, 1360]],
   openclaw: [[2176, 1360, "8bd6b863db1b"]],
   opencode: [
@@ -993,7 +972,6 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [2880, 1800],
   ],
   worldmonitor: [[2880, 1800]],
-  zed: [[1700, 1067]],
   zen: [
     [2176, 1360, "e75162ffd283"],
     [1280, 859],
@@ -1002,6 +980,84 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
 };
 
 export type Screenshot = { src: string; width: number; height: number };
+
+// Listing pictures kept with our guides and samples instead of under
+// /store-preview/apps. A version sets apart one whose credit is filed for the
+// Store, because our guides credit the same file themselves.
+const guideShots: Partial<Record<string, readonly Screenshot[]>> = {
+  audacity: [
+    {
+      src: "/store-preview/guides/audacity/main-audacity.webp?v=f310e5045c90",
+      width: 2200,
+      height: 1380,
+    },
+  ],
+  compositor: [
+    {
+      src: "/store-preview/samples/riviera-compositor.webp",
+      width: 1300,
+      height: 816,
+    },
+    {
+      src: "/store-preview/samples/compositor-portrait.webp",
+      width: 2000,
+      height: 1191,
+    },
+  ],
+  deckcraft: [
+    {
+      src: "/store-preview/guides/powerpoint/edit-deckcraft.webp?v=1f86b9dfa22e",
+      width: 2000,
+      height: 1250,
+    },
+    {
+      src: "/store-preview/guides/powerpoint/sorter-deckcraft.webp?v=d5dace78210d",
+      width: 2000,
+      height: 1250,
+    },
+  ],
+  ghostty: [
+    {
+      src: "/store-preview/guides/warp/ghostty-splits.webp",
+      width: 2600,
+      height: 1600,
+    },
+    {
+      src: "/store-preview/guides/warp/ghostty-search.webp",
+      width: 2236,
+      height: 1584,
+    },
+  ],
+  notecraft: [
+    {
+      src: "/store-preview/guides/onenote/page-notecraft.webp?v=2414b1994c24",
+      width: 1920,
+      height: 1200,
+    },
+    {
+      src: "/store-preview/guides/onenote/checklist-notecraft.webp?v=26984aea91b4",
+      width: 1920,
+      height: 1200,
+    },
+  ],
+  zed: [
+    {
+      src: "/store-preview/guides/cursor/d-zed-main.webp",
+      width: 1600,
+      height: 1000,
+    },
+    {
+      src: "/store-preview/guides/cursor/d-zed-git.webp",
+      width: 1600,
+      height: 1000,
+    },
+    {
+      src: "/store-preview/guides/cursor/c-zed-agent.webp",
+      width: 1920,
+      height: 1199,
+    },
+  ],
+};
 
 export const clipsPreviews = [
   {
@@ -1023,10 +1079,15 @@ const shotNames: Partial<Record<string, string>> = {
 
 /** Listing pictures copied from a guide, by the guide file’s name, so no gallery shows both. */
 export const listingCopies: Partial<Record<string, string>> = {
+  audacity: "main-audacity.webp",
   dbeaver: "query-dbeaver.webp",
+  deckcraft: "edit-deckcraft.webp",
+  notecraft: "page-notecraft.webp",
 };
 export function appScreenshots(app: App): Screenshot[] {
   if (app.id === "clips") return [...clipsPreviews];
+  const fromGuides = guideShots[app.id];
+  if (fromGuides) return [...fromGuides];
   return (shotSizes[app.id] ?? []).map(([width, height, revision], index) => ({
     src: `/store-preview/apps/${shotNames[app.id] ?? app.id}${index ? "-" + (index + 1) : ""}.webp${revision ? "?v=" + revision : ""}`,
     width,
