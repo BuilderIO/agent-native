@@ -278,39 +278,22 @@ function hunkBlocks(
   return keys;
 }
 
-/**
- * Applies the blocks `candidate` changed from `base` to `current`, which
- * other writers moved on from `base`. Null unless that is unambiguous:
- * - each base block the edit removes, and each block beside an insertion,
- *   reads unlike every other block in `base` and `current`, or which one
- *   the edit meant would depend on how the diff aligned the bodies;
- * - no change another writer made overlaps the edit's changes, or borders
- *   its insertions, at any position either could slide to;
- * - no change another writer made touches a block the `authored` ranges of
- *   `base` touch, such as the text an edit's find replaced, though the diff
- *   may read some of those blocks as kept;
- * - no block of `base` either side removes or adds reads the same as one the
- *   other side removes or adds, since a move and a delete-and-retype read
- *   alike. A new block both add in different places is added twice.
- * A change both made at the same place is taken once, unless it could slide,
- * since they may have made it at different places.
- */
 const CONTAINER_BLOCK_TYPES = new Set([
   "notionToggle",
   "notionCallout",
   "blockquote",
-  "bulletList",
-  "orderedList",
-  "taskList",
-  "listItem",
-  "taskItem",
-  "columnList",
-  "column",
-  "table",
-  "tableRow",
-  "tableCell",
-  "tableHeader",
+  "notionColumns",
+  "notionColumn",
 ]);
+
+export type RebaseBodyOptions = {
+  /**
+   * Rebase non-overlapping child edits inside a single matching container
+   * block (toggle, callout, blockquote, columns). Off by default; only
+   * live-copy's `rebase-body` task opts in.
+   */
+  rebaseContainers?: boolean;
+};
 
 function isRebaseableContainer(node: PMNode | undefined): node is PMNode & {
   content: PMNode[];
@@ -327,6 +310,149 @@ function sameContainerShell(a: PMNode, b: PMNode): boolean {
   return (
     a.type === b.type &&
     JSON.stringify(a.attrs ?? null) === JSON.stringify(b.attrs ?? null)
+  );
+}
+
+function hunkTouchesBlockType(
+  hunk: BlockHunk,
+  baseBlocks: readonly PMNode[],
+  blockType: string,
+): boolean {
+  for (let k = hunk.from; k < hunk.to; k += 1) {
+    if (itemAt(baseBlocks, k)?.type === blockType) return true;
+  }
+  return hunk.insert.some((node) => node.type === blockType);
+}
+
+function isValidMergedContainer(
+  baseBlock: PMNode,
+  mergedKids: readonly PMNode[],
+): boolean {
+  if (mergedKids.length === 0) return false;
+  if (baseBlock.type === "notionToggle") {
+    const hadSummary =
+      itemAt(baseBlock.content ?? [], 0)?.type === "notionToggleSummary";
+    if (hadSummary) {
+      if (itemAt(mergedKids, 0)?.type !== "notionToggleSummary") return false;
+      if (mergedKids.length < 2) return false;
+    }
+  }
+  if (baseBlock.type === "notionColumns") {
+    if (mergedKids.length < 2) return false;
+    if (!mergedKids.every((child) => child.type === "notionColumn")) {
+      return false;
+    }
+  }
+  return true;
+}
+
+const ALL_BLOCK_CONTAINER_TYPES = new Set([
+  ...CONTAINER_BLOCK_TYPES,
+  "bulletList",
+  "orderedList",
+  "taskList",
+  "listItem",
+  "taskItem",
+  "table",
+  "tableRow",
+  "tableCell",
+  "tableHeader",
+  "notionSyncedBlock",
+]);
+
+function collectNodeAndDescendantKeys(node: PMNode, target: Set<string>): void {
+  target.add(JSON.stringify(node));
+  if (
+    ALL_BLOCK_CONTAINER_TYPES.has(node.type) &&
+    Array.isArray(node.content)
+  ) {
+    for (const child of node.content) {
+      collectNodeAndDescendantKeys(child, target);
+    }
+  }
+}
+
+function collectSideBlockChanges(
+  baseBlocks: readonly PMNode[],
+  afterBlocks: readonly PMNode[],
+  removed: Set<string>,
+  added: Set<string>,
+): boolean {
+  const baseKeys = baseBlocks.map((block) => JSON.stringify(block));
+  const afterKeys = afterBlocks.map((block) => JSON.stringify(block));
+  const codes = new Map<string, string>();
+  const hunks = blockHunks(baseKeys, afterKeys, afterBlocks, codes);
+  if (!hunks) return false;
+  for (const hunk of hunks) {
+    if (hunk.to - hunk.from === 1 && hunk.insert.length === 1) {
+      const baseBlock = itemAt(baseBlocks, hunk.from);
+      const afterBlock = itemAt(hunk.insert, 0);
+      if (
+        isRebaseableContainer(baseBlock) &&
+        isRebaseableContainer(afterBlock) &&
+        sameContainerShell(baseBlock, afterBlock)
+      ) {
+        if (
+          !collectSideBlockChanges(
+            baseBlock.content,
+            afterBlock.content,
+            removed,
+            added,
+          )
+        ) {
+          return false;
+        }
+        continue;
+      }
+    }
+    for (let k = hunk.from; k < hunk.to; k += 1) {
+      const node = itemAt(baseBlocks, k);
+      if (node !== undefined) collectNodeAndDescendantKeys(node, removed);
+    }
+    for (const node of hunk.insert) {
+      collectNodeAndDescendantKeys(node, added);
+    }
+  }
+  return true;
+}
+
+function setsIntersect(left: ReadonlySet<string>, right: ReadonlySet<string>): boolean {
+  for (const key of left) {
+    if (right.has(key)) return true;
+  }
+  return false;
+}
+
+function hasCrossLevelMove(
+  baseBlocks: readonly PMNode[],
+  candidateBlocks: readonly PMNode[],
+  currentBlocks: readonly PMNode[],
+): boolean {
+  const removedEdit = new Set<string>();
+  const addedEdit = new Set<string>();
+  const removedOther = new Set<string>();
+  const addedOther = new Set<string>();
+  if (
+    !collectSideBlockChanges(
+      baseBlocks,
+      candidateBlocks,
+      removedEdit,
+      addedEdit,
+    ) ||
+    !collectSideBlockChanges(
+      baseBlocks,
+      currentBlocks,
+      removedOther,
+      addedOther,
+    )
+  ) {
+    return true;
+  }
+  return (
+    setsIntersect(removedEdit, addedEdit) ||
+    setsIntersect(removedOther, addedOther) ||
+    setsIntersect(removedEdit, addedOther) ||
+    setsIntersect(removedOther, addedEdit)
   );
 }
 
@@ -354,9 +480,9 @@ function rebaseContainerChildren(
   const otherRanges = others.map((hunk) => slidRange(baseKeys, hunk));
   const shared = sharedHunks(edit, editRanges, others);
 
-  // Pair 1-to-1 overlapping edits on the same container block so edits inside
-  // different child blocks (e.g., two paragraphs in one <details> toggle)
-  // rebase cleanly while overlapping child edits still refuse.
+  // Pair 1-to-1 overlapping edits on the same container block only when
+  // neither side touches any other block of the same type at this level and
+  // neither replacement copies an existing base block.
   const recursiveMerges = new Map<
     number,
     { editHunk: BlockHunk; otherHunk: BlockHunk; merged: PMNode }
@@ -401,6 +527,24 @@ function rebaseContainerChildren(
     ) {
       continue;
     }
+    const candKey = itemAt(eHunk.keys, 0);
+    const currKey = itemAt(oHunk.keys, 0);
+    if (
+      (candKey !== undefined && counts.has(candKey)) ||
+      (currKey !== undefined && counts.has(currKey))
+    ) {
+      continue;
+    }
+    const containerType = baseBlock.type;
+    const otherSameTypeTouched =
+      edit.some(
+        (h) => h !== eHunk && hunkTouchesBlockType(h, baseBlocks, containerType),
+      ) ||
+      others.some(
+        (h) => h !== oHunk && hunkTouchesBlockType(h, baseBlocks, containerType),
+      );
+    if (otherSameTypeTouched) continue;
+
     let probeBlock: PMNode[] | undefined;
     if (probeBlocks) {
       if (probeBlocks.length !== baseBlocks.length) return null;
@@ -420,7 +564,9 @@ function rebaseContainerChildren(
       currBlock.content,
       probeBlock,
     );
-    if (!mergedKids) return null;
+    if (!mergedKids || !isValidMergedContainer(baseBlock, mergedKids)) {
+      return null;
+    }
     recursiveMerges.set(eHunk.from, {
       editHunk: eHunk,
       otherHunk: oHunk,
@@ -508,11 +654,34 @@ function rebaseContainerChildren(
   return merged;
 }
 
+/**
+ * Applies the blocks `candidate` changed from `base` to `current`, which
+ * other writers moved on from `base`. Null unless that is unambiguous:
+ * - each base block the edit removes, and each block beside an insertion,
+ *   reads unlike every other block in `base` and `current`, or which one
+ *   the edit meant would depend on how the diff aligned the bodies;
+ * - no change another writer made overlaps the edit's changes, or borders
+ *   its insertions, at any position either could slide to;
+ * - no change another writer made touches a block the `authored` ranges of
+ *   `base` touch, such as the text an edit's find replaced, though the diff
+ *   may read some of those blocks as kept;
+ * - no block of `base` either side removes or adds reads the same as one the
+ *   other side removes or adds, since a move and a delete-and-retype read
+ *   alike. A new block both add in different places is added twice.
+ * A change both made at the same place is taken once, unless it could slide,
+ * since they may have made it at different places.
+ *
+ * When `options.rebaseContainers` is true, non-overlapping edits inside a
+ * single matching toggle, callout, blockquote, or columns container may rebase
+ * recursively provided neither side touches another block of that same type at
+ * the same level, no block is moved across levels, and no container ends empty.
+ */
 export function rebaseBodyEdit(
   base: string,
   candidate: string,
   current: string,
   authored: readonly BodyTextRange[] = [],
+  options?: RebaseBodyOptions,
 ): string | null {
   const baseBlocks = nfmToDoc(base).content;
   const candidateBlocks = nfmToDoc(candidate).content;
@@ -535,62 +704,64 @@ export function rebaseBodyEdit(
   const otherRanges = others.map((hunk) => slidRange(baseKeys, hunk));
   const shared = sharedHunks(edit, editRanges, others);
 
-  let probeBlocks: PMNode[] | undefined;
-  if (authored.length) {
-    let word = "authoredrange";
-    while (base.includes(word)) word += "x";
-    let probe = base;
-    for (const range of [...authored].sort(
-      (left, right) => right.start - left.start,
-    )) {
-      probe = probe.slice(0, range.start) + word + probe.slice(range.end);
-    }
-    probeBlocks = nfmToDoc(probe).content;
-  }
+  if (options?.rebaseContainers === true) {
+    const hasContainerOverlap = edit.some((eHunk, index) => {
+      const eRange = itemAt(editRanges, index);
+      if (eRange === undefined || shared.has(eHunk)) return false;
+      return others.some((oHunk, oIdx) => {
+        const oRange = itemAt(otherRanges, oIdx);
+        if (oRange === undefined || shared.has(oHunk)) return false;
+        if (!rangesOverlap(eRange, oRange)) return false;
+        if (
+          eHunk.to - eHunk.from !== 1 ||
+          eHunk.insert.length !== 1 ||
+          oHunk.from !== eHunk.from ||
+          oHunk.to !== eHunk.to ||
+          oHunk.insert.length !== 1
+        ) {
+          return false;
+        }
+        const b = itemAt(baseBlocks, eHunk.from);
+        const c = itemAt(eHunk.insert, 0);
+        const u = itemAt(oHunk.insert, 0);
+        return (
+          isRebaseableContainer(b) &&
+          isRebaseableContainer(c) &&
+          isRebaseableContainer(u) &&
+          sameContainerShell(b, c) &&
+          sameContainerShell(b, u)
+        );
+      });
+    });
 
-  // If any top-level edit/other overlap sits on the exact same container block,
-  // delegate to recursive container rebase (checking authored child ranges too).
-  const hasContainerOverlap = edit.some((eHunk, index) => {
-    const eRange = itemAt(editRanges, index);
-    if (eRange === undefined || shared.has(eHunk)) return false;
-    return others.some((oHunk, oIdx) => {
-      const oRange = itemAt(otherRanges, oIdx);
-      if (oRange === undefined || shared.has(oHunk)) return false;
-      if (!rangesOverlap(eRange, oRange)) return false;
-      if (
-        eHunk.to - eHunk.from !== 1 ||
-        eHunk.insert.length !== 1 ||
-        oHunk.from !== eHunk.from ||
-        oHunk.to !== eHunk.to ||
-        oHunk.insert.length !== 1
-      ) {
-        return false;
+    if (hasContainerOverlap) {
+      if (hasCrossLevelMove(baseBlocks, candidateBlocks, currentBlocks)) {
+        return null;
       }
-      const b = itemAt(baseBlocks, eHunk.from);
-      const c = itemAt(eHunk.insert, 0);
-      const u = itemAt(oHunk.insert, 0);
-      return (
-        isRebaseableContainer(b) &&
-        isRebaseableContainer(c) &&
-        isRebaseableContainer(u) &&
-        sameContainerShell(b, c) &&
-        sameContainerShell(b, u)
+      let probeBlocks: PMNode[] | undefined;
+      if (authored.length) {
+        let word = "authoredrange";
+        while (base.includes(word)) word += "x";
+        let probe = base;
+        for (const range of [...authored].sort(
+          (left, right) => right.start - left.start,
+        )) {
+          probe = probe.slice(0, range.start) + word + probe.slice(range.end);
+        }
+        probeBlocks = nfmToDoc(probe).content;
+      }
+      const merged = rebaseContainerChildren(
+        baseBlocks,
+        candidateBlocks,
+        currentBlocks,
+        probeBlocks,
       );
-    });
-  });
-
-  if (hasContainerOverlap) {
-    const merged = rebaseContainerChildren(
-      baseBlocks,
-      candidateBlocks,
-      currentBlocks,
-      probeBlocks,
-    );
-    if (!merged) return null;
-    return docToNfm({
-      type: "doc",
-      content: merged.length ? merged : [{ type: "paragraph" }],
-    });
+      if (!merged) return null;
+      return docToNfm({
+        type: "doc",
+        content: merged.length ? merged : [{ type: "paragraph" }],
+      });
+    }
   }
 
   const editBlocks = hunkBlocks(edit, baseKeys, counts);
