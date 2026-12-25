@@ -208,7 +208,7 @@ export const gradeReasons: Partial<
       Performance: {
         sentence:
           "We haven’t graded Apple Notes and Memos for speed. In a trial run with 10,000 notes, we didn’t find three jobs long enough to time fairly.",
-        status: "Can't test yet",
+        status: "Not graded",
       },
     },
     Memos: {
@@ -220,7 +220,7 @@ export const gradeReasons: Partial<
       Performance: {
         sentence:
           "We haven’t graded Apple Notes and Memos for speed. In a trial run with 10,000 notes, we didn’t find three jobs long enough to time fairly.",
-        status: "Can't test yet",
+        status: "Not graded",
       },
       "User feedback": {
         sentence:
@@ -1888,7 +1888,7 @@ export const gradeReasons: Partial<
       Performance: {
         sentence:
           "We haven’t graded PowerPoint and DeckCraft for speed. In a trial run, two of the three jobs were too quick to time reliably.",
-        status: "Can't test yet",
+        status: "Not graded",
       },
       "User feedback": {
         sentence:
@@ -1905,7 +1905,7 @@ export const gradeReasons: Partial<
       Performance: {
         sentence:
           "We haven’t graded PowerPoint and DeckCraft for speed. In a trial run, two of the three jobs were too quick to time reliably.",
-        status: "Can't test yet",
+        status: "Not graded",
       },
     },
     "Open Slide": {
@@ -2792,7 +2792,7 @@ export const gradeReasons: Partial<
       Performance: {
         sentence:
           "We haven’t graded PowerPoint and DeckCraft for speed. In a trial run, two of the three jobs were too quick to time reliably.",
-        status: "Can't test yet",
+        status: "Not graded",
       },
       "User feedback": {
         sentence:
@@ -2809,7 +2809,7 @@ export const gradeReasons: Partial<
       Performance: {
         sentence:
           "We haven’t graded PowerPoint and DeckCraft for speed. In a trial run, two of the three jobs were too quick to time reliably.",
-        status: "Can't test yet",
+        status: "Not graded",
       },
     },
   },
@@ -3390,7 +3390,7 @@ export const gradeReasons: Partial<
       Performance: {
         sentence:
           "We haven’t graded Apple Notes and Memos for speed. In a trial run with 10,000 notes, we didn’t find three jobs long enough to time fairly.",
-        status: "Can't test yet",
+        status: "Not graded",
       },
     },
     Memos: {
@@ -3402,7 +3402,7 @@ export const gradeReasons: Partial<
       Performance: {
         sentence:
           "We haven’t graded Apple Notes and Memos for speed. In a trial run with 10,000 notes, we didn’t find three jobs long enough to time fairly.",
-        status: "Can't test yet",
+        status: "Not graded",
       },
       "User feedback": {
         sentence:
@@ -3687,7 +3687,7 @@ export const gradeReasons: Partial<
       Performance: {
         sentence:
           "In our PowerPoint trial, two of the three jobs were too quick to time reliably.",
-        status: "Can't test yet",
+        status: "Not graded",
       },
     },
     "Open Slide": {
