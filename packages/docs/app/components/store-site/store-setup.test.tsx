@@ -52,13 +52,14 @@ afterEach(() => {
   localStorage.clear();
 });
 it.each([
-  ["app", "lightcraft"],
-  ["mod", "lightcraft-focus-peaking"],
-] as const)("says why Get is paused on the %s page", (type, id) => {
+  ["app", "lightcraft", "a crash with RAW photos"],
+  ["mod", "lightcraft-focus-peaking", "a crash with RAW photos"],
+  ["app", "svgedit", "saving in the Mac app"],
+  ["mod", "svgedit-merge-shades", "saving in the Mac app"],
+  ["mod", "svgedit-select-matching-paint", "saving in the Mac app"],
+] as const)("says why Get is paused on the %s page of %s", (type, id, fix) => {
   show("Macintosh; Intel Mac OS X", id, type);
-  expect(
-    screen.getByText("Get is paused while we fix a crash with RAW photos."),
-  ).toBeTruthy();
+  expect(screen.getByText(`Get is paused while we fix ${fix}.`)).toBeTruthy();
   expect(screen.queryByRole("link")).toBeNull();
 });
 // oracle-change: the Get dialog now names Agent-Native before download and opens the selected listing after installation.

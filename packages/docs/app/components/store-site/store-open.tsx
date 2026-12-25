@@ -2,7 +2,7 @@ import { useT } from "@agent-native/core/client/i18n";
 
 import { DesktopLinkDialog } from "./desktop-link";
 import { TerminalInstall } from "./store-command";
-import { isLinuxOnly, isPaused, isReleased } from "./store-content";
+import { isLinuxOnly, isReleased, pauseReason } from "./store-content";
 import { storeDestination, type StoreTarget } from "./store-destination";
 import { modDetail } from "./store-mod-details";
 import { installCommand } from "./store-mod-hosts";
@@ -40,12 +40,13 @@ export function StoreActions({
       }
     />
   );
+  const paused = pauseReason(listed?.app ?? target.id);
   if (!destination)
     return terminal ? (
       terminal
-    ) : isPaused(listed?.app ?? target.id) ? (
+    ) : paused ? (
       <p className="m-0 max-w-[36ch] text-sm text-[var(--b-text-secondary)]">
-        {t("store.getPaused")}
+        {t(paused)}
       </p>
     ) : null;
   const { app, mod, search } = destination;

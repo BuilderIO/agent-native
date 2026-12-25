@@ -1144,6 +1144,8 @@ const ptBR = {
     terminalInstall: "Instalar pelo terminal",
     getPaused:
       "O download está pausado enquanto corrigimos uma falha com fotos RAW.",
+    getPausedSaving:
+      "O download está pausado enquanto corrigimos o salvamento no app para Mac.",
     excalidrawIntro:
       "Esboce um fluxograma em um quadro branco compartilhado. Adicione o Tidy diagram para alinhar as formas conectadas ou cole células de uma planilha como uma tabela editável.",
     otherAlternatives: "Outras alternativas ao {{product}}",

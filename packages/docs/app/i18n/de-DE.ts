@@ -1149,6 +1149,8 @@ const deDE = {
     terminalInstall: "Über das Terminal installieren",
     getPaused:
       "Der Download ist pausiert, bis wir einen Absturz bei RAW-Fotos behoben haben.",
+    getPausedSaving:
+      "Der Download ist pausiert, bis wir das Speichern in der Mac-App repariert haben.",
     excalidrawIntro:
       "Skizziere ein Flussdiagramm auf einem gemeinsamen Whiteboard. Füge Tidy diagram hinzu, um verbundene Formen auszurichten, oder füge Zellen aus einer Tabellenkalkulation als bearbeitbare Tabelle ein.",
     otherAlternatives: "Weitere Alternativen zu {{product}}",
