@@ -196,7 +196,7 @@ export function FeatureReport({
               {english
                 ? all
                   ? "Show summary"
-                  : "See the full report"
+                  : "See all features"
                 : t(all ? "features.showSummary" : "features.seeFullReport")}
             </button>
           </div>
@@ -461,7 +461,8 @@ export function FeatureReport({
             {english && combined && (
               <p id="additional-features" className="mt-0 mb-2 scroll-mt-36">
                 {article.counts[report.rows.length] ?? report.rows.length}{" "}
-                {article.core} {combined.rows.length} {article.extra}
+                {article.core} {combined.rows.length}{" "}
+                {article.extra[combined.rows.length === 1 ? 0 : 1]}
               </p>
             )}
             <div className="flex flex-wrap items-baseline justify-between gap-3">
@@ -511,8 +512,8 @@ export function FeatureReport({
 const article = {
   counts: { 9: "Nine" } as Record<number, string>,
   core: "core features count toward the grade. The other",
-  extra: "are extras worth knowing before you switch.",
-  method: "How we verify features",
+  extra: ["doesn’t affect it.", "don’t affect it."] as const,
+  method: "How we check feature support",
   scroll: "Swipe across the table to see all the apps.",
-  diagramTests: "Diagram library tests",
+  diagramTests: "Diagram library results",
 };

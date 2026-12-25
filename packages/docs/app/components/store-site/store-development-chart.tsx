@@ -23,7 +23,7 @@ const text = {
   lines: " All line charts use the same scale.",
   method: "How we grade development",
   charts:
-    "We count changes on each project’s main branch, including automated changes. These counts don’t affect the grade.",
+    "The chart counts changes on each project’s main branch, including automated changes. It doesn’t affect the grade.",
   source: "Data and method",
 };
 const muted = "text-[var(--b-text-secondary)]";

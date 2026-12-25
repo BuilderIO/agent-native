@@ -267,7 +267,8 @@ describe("docs agent web generation", () => {
       "scripts/store-evidence/psd-import/mac-apps/README.md",
     );
     expect(study).not.toContain("/store-preview/samples/psd/results.csv");
-    expect(study).not.toContain("/psd-import/handoff/README.md");
+    // oracle-change: What people can bring along includes the trip back to Photoshop.
+    expect(study).toContain("/psd-import/handoff/README.md");
   });
   it(
     "includes docs markdown mirrors for the start page and every section",

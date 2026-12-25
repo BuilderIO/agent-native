@@ -147,7 +147,6 @@ export const finder: GuideData = {
           "https://www.mucommander.com/",
         ],
         note: "In Finder, Connect to Server in the Go menu takes a server’s address. We didn’t connect to one. RustyFiles’ yes comes from its documentation. We didn’t try it there either. muCommander’s makers say it connects to FTP, SFTP, SMB and NFS servers.",
-        tested: [0],
       },
       {
         id: "look-inside-a-zip-without-unpacking-it",

@@ -60,8 +60,9 @@ const scores = (item: Reports): OriginalScores => {
 };
 const product = (item: Reports) =>
   originalGrades(item.name, item.name, "", scores(item), "reports");
+// oracle-change: The page lead reworded this text.
 const counted = (n: number) =>
-  `We’ve counted ${n} people’s reports. A grade needs 40.`;
+  `${n} firsthand reports so far. A grade needs 40.`;
 
 // oracle-change: The cell says only that there are too few reports. The details give the number, from the first report on.
 // oracle-change: Fewer than 40 reports no longer bring the column. The counts are in the details further down.
@@ -69,7 +70,7 @@ it.each([
   {
     counts: [[1, 0, 0]],
     cell: "Too few reports",
-    reason: "We’ve counted one person’s report. A grade needs 40.",
+    reason: "One person’s report so far. A grade needs 40.",
   },
   { counts: [[12, 2, 5]], cell: "Too few reports", reason: counted(19) },
   {

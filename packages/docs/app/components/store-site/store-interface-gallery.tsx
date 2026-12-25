@@ -1,9 +1,11 @@
 import { IconPlayerPlayFilled } from "@tabler/icons-react";
 import { type CSSProperties, useEffect, useState } from "react";
 
+import { creditsLink } from "./guides/markdown";
 import { pictureCredit } from "./guides/picture-credits";
 import { pictureFrame } from "./guides/picture-frames";
-import type { Credit, StudyClip } from "./guides/types";
+import { InlineText } from "./guides/studies";
+import type { Credit, Inline, StudyClip } from "./guides/types";
 import { CreditLine } from "./store-guide-parts";
 import { Highlights } from "./store-highlights";
 import { pictureCopies } from "./store-picture-copies";
@@ -11,7 +13,7 @@ import { creditText, PictureCredit } from "./store-picture-credit";
 import { StoreScreenshot } from "./store-tiles";
 import { pictureSizes, StoreVideo } from "./store-video";
 
-export const publisherScreenshot = "Publisher image"; // i18n-ignore: English comparison articles only.
+export const publisherScreenshot = "Image from the publisher"; // i18n-ignore: English comparison articles only.
 
 /**
  * True only while the measured box, plus the 64px header, 54px section bar
@@ -95,6 +97,7 @@ export function InterfaceGallery({
     caption?: string | undefined;
     source?: string | undefined;
     credit?: Credit | undefined;
+    credits?: Inline[] | undefined;
     width?: number | undefined;
     height?: number | undefined;
     /** Plays in place of the picture. `src` is then its poster. */
@@ -264,7 +267,13 @@ export function InterfaceGallery({
               <CreditLine {...slide.credit} />
             </span>
           )}
+          {slide.credits && slide.credits.length > 0 && (
+            <span className={"mt-1 block " + creditText}>
+              <InlineText parts={slide.credits} />
+            </span>
+          )}
           {attribution &&
+          !creditsLink(slide.credits, attribution.href) &&
           (!slide.credit ||
             (attribution.href
               ? attribution.href !== slide.credit.href
