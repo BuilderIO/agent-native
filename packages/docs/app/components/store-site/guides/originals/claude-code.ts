@@ -39,7 +39,7 @@ export const claudeCode: OriginalGuide = {
     method:
       "On December 25, 2026, we ran Claude Code 2.1.355 and OpenCode 2.6.7 in a terminal, one after the other. A small server on the same Mac gave both the same scripted replies. We timed from pressing Return to the end of the last reply, then took out the waiting time for those replies. We skip jobs that take every app less than a second and give full credit to any app within a tenth of a second of the fastest, counting only the extra wait beyond that.",
     limits:
-      "These times say nothing about how good the code is or how fast a model answers. In the two file jobs, each file read and each change was a separate step. This version of Claude Code offered no separate search tool, so our script had it run its built-in search program as a terminal command, once per phrase. Starting each one is part of its time. OpenCode used its built-in search and kept its undo snapshots on, as it comes.",
+      "These times say nothing about how good the code is or how fast a model answers. We didn’t time starting the apps or typing the prompt.",
     evidence: "How we timed it, and every run",
     shortLabels: {
       "Read and edit 40 files": "Change 40 files",
