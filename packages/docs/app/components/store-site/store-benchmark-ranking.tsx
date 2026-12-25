@@ -1,5 +1,8 @@
-import { Fragment, useState } from "react";
+import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
+import { Fragment, useEffect, useRef, useState } from "react";
 
+import { buttonClassName } from "../website-redesign/ds/button";
+import { CarouselIconButton } from "../website-redesign/ds/carousel-icon-button";
 import { benchmarkHref, connections } from "./benchmark-pages";
 import { outsideApp } from "./guides";
 import { fewReports } from "./store-community-data";
@@ -43,7 +46,14 @@ const text = {
   adjust: "Score weights",
   reset: "Reset",
   gap: "Adjust the weights above to match what matters to you.",
-  top: "Showing {{n}} of {{total}} ranked apps",
+  range: "Showing {{from}} to {{to}} of {{total}} apps",
+  page: "Page {{n}} of {{total}}",
+  previous: "Previous",
+  next: "Next",
+  previousBars: "Previous apps in the chart",
+  nextBars: "Next apps in the chart",
+  previousRows: "Previous page of the table",
+  nextRows: "Next page of the table",
   few: "{{n}} of {{total}} apps have a score with these weights.",
   none: "None of these apps has a grade in the categories you gave weight to.",
   rank: "Rank",
@@ -60,7 +70,26 @@ const text = {
 };
 const development = "Development";
 /** How many apps the chart has room for. */
-const charted = 12;
+const charted = 15;
+/** How many apps one page of the table shows. */
+const tabled = 12;
+const range = (page: number, size: number, total: number) =>
+  text.range
+    .replace("{{from}}", String(page * size + 1))
+    .replace("{{to}}", String(Math.min((page + 1) * size, total)))
+    .replace("{{total}}", String(total));
+/** A button at either end stays in place, so it keeps the focus. */
+const turn = (blocked: boolean, onTurn: () => void) => ({
+  "aria-disabled": blocked,
+  onClick: () => !blocked && onTurn(),
+});
+const turnStyle =
+  "aria-disabled:cursor-default aria-disabled:opacity-40 aria-disabled:hover:bg-transparent";
+const turnButton = buttonClassName({
+  variant: "secondary",
+  compact: true,
+  className: turnStyle + " max-md:min-h-11",
+});
 /** The grades that count come first, then the ones beside them. */
 const everyColumn = benchmarkFields
   .map((field, i) => ({ field, i, apart: notCounted.includes(field) }))
@@ -149,13 +178,27 @@ export function Ranking({
   const note = missing
     ? `${subject} ${missing === 1 ? "doesn't" : "don't"} have a grade for it yet. ${missing === 1 ? "Its score" : "Their scores"} could still change.`
     : rankingNote(result);
-  const top = scored.slice(0, charted);
+  // Another filter or weight starts the chart and the table over.
+  const list = [...rows.map(({ id }) => id), ...weights].join();
+  const start = { list, chart: 0, table: 0 };
+  const [at, setAt] = useState(start);
+  if (at.list !== list) setAt(start);
+  const table = useRef<HTMLTableElement>(null);
+  useEffect(() => {
+    for (const row of table.current?.querySelectorAll("details") ?? [])
+      row.open = false;
+  }, [at.table]);
+  const chartPages = Math.ceil(scored.length / charted);
+  const tablePages = Math.ceil(ranked.length / tabled);
+  const bars = scored.slice(at.chart * charted, (at.chart + 1) * charted);
   const caption = !scored.length
     ? text.none
-    : scored.length > top.length
-      ? text.top.replace("{{total}}", String(scored.length))
+    : chartPages > 1
+      ? range(at.chart, charted, scored.length)
       : scored.length < ranked.length
-        ? text.few.replace("{{total}}", String(ranked.length))
+        ? text.few
+            .replace("{{n}}", String(scored.length))
+            .replace("{{total}}", String(ranked.length))
         : undefined;
   return (
     <section className={rule + " pt-6"}>
@@ -172,7 +215,7 @@ export function Ranking({
               {note}
             </p>
           )}
-          {top.length > 0 && (
+          {bars.length > 0 && (
             <div className="relative mt-6 text-xs tabular-nums md:flex md:gap-1 md:ps-7">
               {[0, 25, 50, 75, 100].map((n) => (
                 <div
@@ -189,7 +232,7 @@ export function Ranking({
                   </span>
                 </div>
               ))}
-              {top.map((r) => (
+              {bars.map((r) => (
                 <a
                   key={r.id}
                   href={r.href}
@@ -200,7 +243,7 @@ export function Ranking({
                   <span className="flex w-28 shrink-0 items-center gap-2 md:order-last md:mt-3 md:w-full md:flex-col md:gap-1">
                     <AppIcon app={r.icon} size={22} />
                     <span
-                      className="line-clamp-2 max-w-full min-w-0 leading-tight group-hover:underline md:text-center md:text-[11px]"
+                      className="line-clamp-2 max-w-full min-w-0 leading-tight group-hover:underline md:min-h-[2lh] md:text-center md:text-[11px]"
                       title={r.app}
                     >
                       {r.app}
@@ -228,9 +271,33 @@ export function Ranking({
             </div>
           )}
           {ranked.length > 0 && caption && (
-            <p className={fine + " mt-4 mb-0"}>
-              {caption.replace("{{n}}", String(top.length))}
-            </p>
+            <div className="mt-4 flex items-center justify-between gap-4">
+              <p role="status" className={fine + " m-0"}>
+                {caption}
+              </p>
+              {chartPages > 1 && (
+                <div className="flex gap-2">
+                  <CarouselIconButton
+                    aria-label={text.previousBars}
+                    className={turnStyle + " max-md:size-11"}
+                    {...turn(at.chart === 0, () =>
+                      setAt({ ...at, chart: at.chart - 1 }),
+                    )}
+                  >
+                    <IconChevronLeft size={20} aria-hidden />
+                  </CarouselIconButton>
+                  <CarouselIconButton
+                    aria-label={text.nextBars}
+                    className={turnStyle + " max-md:size-11"}
+                    {...turn(at.chart === chartPages - 1, () =>
+                      setAt({ ...at, chart: at.chart + 1 }),
+                    )}
+                  >
+                    <IconChevronRight size={20} aria-hidden />
+                  </CarouselIconButton>
+                </div>
+              )}
+            </div>
           )}
         </div>
         {ranked.length > 0 && (
@@ -288,7 +355,10 @@ export function Ranking({
         )}
       </div>
       {ranked.length > 0 && (
-        <table className="mt-7 mb-0 w-full border-separate border-spacing-0 text-sm tabular-nums">
+        <table
+          ref={table}
+          className="mt-7 mb-0 w-full border-separate border-spacing-0 text-sm tabular-nums"
+        >
           <thead>
             <tr className={fine}>
               <th scope="col" className={head + " w-10 pe-3 text-start"}>
@@ -313,14 +383,50 @@ export function Ranking({
             </tr>
           </thead>
           <tbody>
-            {ranked.map((item) => (
-              <Fragment key={item.id}>
-                <Row columns={columns} item={item} />
-                <NarrowGrades columns={columns} item={item} />
-              </Fragment>
-            ))}
+            {/* Every app stays in the HTML, so search engines find them all. */}
+            {ranked.map((item, i) => {
+              const hidden = Math.floor(i / tabled) !== at.table;
+              return (
+                <Fragment key={item.id}>
+                  <Row columns={columns} item={item} hidden={hidden} />
+                  <NarrowGrades columns={columns} item={item} hidden={hidden} />
+                </Fragment>
+              );
+            })}
           </tbody>
         </table>
+      )}
+      {tablePages > 1 && (
+        <div className="mt-2 mb-6 flex items-center justify-between gap-4 text-sm tabular-nums md:justify-end">
+          <button
+            type="button"
+            aria-label={text.previousRows}
+            className={turnButton}
+            {...turn(at.table === 0, () =>
+              setAt({ ...at, table: at.table - 1 }),
+            )}
+          >
+            {text.previous}
+          </button>
+          <span>
+            {text.page
+              .replace("{{n}}", String(at.table + 1))
+              .replace("{{total}}", String(tablePages))}
+          </span>
+          <button
+            type="button"
+            aria-label={text.nextRows}
+            className={turnButton}
+            {...turn(at.table === tablePages - 1, () =>
+              setAt({ ...at, table: at.table + 1 }),
+            )}
+          >
+            {text.next}
+          </button>
+          <p role="status" className="sr-only">
+            {range(at.table, tabled, ranked.length)}
+          </p>
+        </div>
       )}
       {about.length > 0 && (
         <GuideQuestion question={text.about}>
@@ -411,9 +517,11 @@ function gradeCell(r: Listed, { field, i }: (typeof everyColumn)[number]) {
 function NarrowGrades({
   item: r,
   columns,
+  hidden,
 }: {
   item: Listed;
   columns: typeof everyColumn;
+  hidden: boolean;
 }) {
   const grades = columns.map((column) => ({
     ...column,
@@ -427,7 +535,7 @@ function NarrowGrades({
     );
   if (!grades.length) return null;
   return (
-    <tr className="lg:hidden">
+    <tr hidden={hidden} className="lg:hidden">
       <td />
       <td colSpan={2} className="pb-3">
         <details className={"group/grades " + fine}>
@@ -482,12 +590,14 @@ function NarrowGrades({
 function Row({
   item: r,
   columns,
+  hidden,
 }: {
   item: Listed;
   columns: typeof everyColumn;
+  hidden: boolean;
 }) {
   return (
-    <tr className="group relative hover:bg-black/5">
+    <tr hidden={hidden} className="group relative hover:bg-black/5">
       <td className={box + " pe-3 " + muted}>{r.rank ?? "—"}</td>
       <th scope="row" className={box + " text-start font-medium"}>
         <a

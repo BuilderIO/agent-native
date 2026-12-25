@@ -165,7 +165,8 @@ it("counts only the apps with a score at the chosen weights", () => {
   expect(ranked.length).toBeGreaterThan(12);
   // An app outside the Store, on two pages, ranked against its fixed original.
   expect(ranked.find(({ id }) => id === "dbgate")?.slug).toBe("datagrip");
-  expect(text()).toContain(`Showing 12 of ${ranked.length} ranked apps`);
+  // oracle-change: The chart shows 15 apps at a time and turns through the rest.
+  expect(text()).toContain(`Showing 1 to 15 of ${ranked.length} apps`);
   compatibility();
   fireEvent.click(view.getByRole("button", { name: "Coding tools" }));
   expect(chart(view)).toEqual([]);
@@ -216,7 +217,11 @@ it("says what a Development grade measures under the ranking", () => {
   const view = show(<StoreBenchmarks rows={rows} />);
   const line = (app: string) =>
     view
-      .getByRole("link", { name: new RegExp("^" + app + " Compared") })
+      // oracle-change: This app can be on a later page of the table.
+      .getByRole("link", {
+        hidden: true,
+        name: new RegExp("^" + app + " Compared"),
+      })
       .closest("tr")?.textContent;
   // oracle-change: Brave is no longer ranked; PostHog’s Development grade is also A 100.
   expect(line("PostHog")).toContain("A100");
@@ -271,6 +276,8 @@ it("says a file count without a letter is not part of the Overall", () => {
   const line = (app: string) =>
     view
       .getByRole("rowheader", {
+        // oracle-change: This app can be on a later page of the table.
+        hidden: true,
         name: (label) => label.startsWith(app + " Compared with"),
       })
       .closest("tr")?.textContent;
@@ -325,6 +332,8 @@ it("shows speed, feedback and report counts on narrow screens, with the reason f
   const below = (name: string) =>
     view
       .getByRole("rowheader", {
+        // oracle-change: This app can be on a later page of the table.
+        hidden: true,
         name: (label) => label.startsWith(name + " Compared with"),
       })
       .closest("tr")
@@ -384,6 +393,8 @@ it("shows a written Not graded file status beside the score", () => {
   const file = (name: string) =>
     view
       .getByRole("rowheader", {
+        // oracle-change: This app can be on a later page of the table.
+        hidden: true,
         name: (label) => label.startsWith(name + " Compared with"),
       })
       .closest("tr")
@@ -426,16 +437,17 @@ it("links from the methodology directly to each merged study and the evidence se
     expect(view.getByRole("link", { name }).getAttribute("href")).toBe(href);
 });
 
-/** The table’s rows: rank, app and score. */
+/** The table’s rows on every page: rank, app and score. */
 function ranking(view: ReturnType<typeof show>) {
   return (
     within(view.getByRole("table"))
-      .getAllByRole("row")
+      // oracle-change: The table shows 12 apps at a time and keeps the others hidden.
+      .getAllByRole("row", { hidden: true })
       .slice(1)
       // oracle-change: Below each app, narrow screens get a second row with the grades that have no column.
-      .filter((row) => within(row).queryByRole("rowheader"))
+      .filter((row) => within(row).queryByRole("rowheader", { hidden: true }))
       .map((row) => {
-        const cells = within(row).getAllByRole("cell");
+        const cells = within(row).getAllByRole("cell", { hidden: true });
         const rank = cells.at(0);
         const score = cells.at(1);
         if (!rank || !score) throw new Error("A ranking row has too few cells");
@@ -481,13 +493,117 @@ it("filters the ranking and the chart, and links to the methodology", () => {
     expect(chart(view)).toEqual(
       rows
         .filter(({ rank }) => rank !== "—")
-        .slice(0, 12)
+        // oracle-change: The chart has room for 15 apps now.
+        .slice(0, 15)
         .map(({ app }) => app),
     );
     seen.push(...names);
   }
   // Every app is under exactly one tab.
   expect(seen.sort()).toEqual(all.sort());
+});
+
+/** The apps on the open page of the table, with their places. */
+const page = (view: ReturnType<typeof show>) =>
+  view.getAllByRole("rowheader").map((header) => ({
+    rank: header.closest("tr")?.cells.item(0)?.textContent,
+    app: header.querySelector("a img + span > span")?.textContent,
+  }));
+const press = (view: ReturnType<typeof show>, name: string) =>
+  fireEvent.click(view.getByRole("button", { name }));
+const blocked = (view: ReturnType<typeof show>, name: string) =>
+  view.getByRole("button", { name }).getAttribute("aria-disabled") === "true";
+
+it("turns the pages of the table and keeps each app’s place in the whole ranking", () => {
+  const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
+  const all = ranking(view).map(({ rank, app }) => ({ rank, app }));
+  const last = Math.ceil(all.length / 12);
+  const next = view.getByRole("button", { name: "Next page of the table" });
+  expect(blocked(view, "Previous page of the table")).toBe(true);
+  expect(page(view)).toEqual(all.slice(0, 12));
+  const open = view.container.querySelector("details");
+  if (!open) throw new Error("No row opens");
+  open.open = true;
+  next.focus();
+  press(view, "Next page of the table");
+  expect(open.open).toBe(false);
+  expect(page(view)).toEqual(all.slice(12, 24));
+  expect(page(view)[0]?.rank).toBe("13");
+  expect(view.getByText(`Page 2 of ${last}`)).toBeTruthy();
+  expect(
+    view.getAllByRole("status").map((status) => status.textContent),
+  ).toContain(`Showing 13 to 24 of ${all.length} apps`);
+  for (let i = 2; i < last; i++) press(view, "Next page of the table");
+  expect(page(view)).toEqual(all.slice((last - 1) * 12));
+  expect(blocked(view, "Next page of the table")).toBe(true);
+  expect(document.activeElement).toBe(next);
+  // Another press at the end changes nothing.
+  press(view, "Next page of the table");
+  expect(page(view)).toEqual(all.slice((last - 1) * 12));
+});
+
+it("turns the chart through every app with a score, apart from the table", () => {
+  const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
+  const all = ranking(view).map(({ app }) => app);
+  expect(blocked(view, "Previous apps in the chart")).toBe(true);
+  const seen = chart(view);
+  while (!blocked(view, "Next apps in the chart")) {
+    press(view, "Next apps in the chart");
+    seen.push(...chart(view));
+  }
+  expect(seen).toEqual(all);
+  expect(page(view).map(({ app }) => app)).toEqual(all.slice(0, 12));
+  press(view, "Previous apps in the chart");
+  expect(blocked(view, "Next apps in the chart")).toBe(false);
+});
+
+it("starts both lists over after another filter or weight", () => {
+  const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
+  const starts = () => {
+    const all = ranking(view).map(({ rank, app }) => ({ rank, app }));
+    expect(page(view)).toEqual(all.slice(0, 12));
+    expect(chart(view)).toEqual(
+      all
+        .filter(({ rank }) => rank !== "—")
+        .slice(0, 15)
+        .map(({ app }) => app),
+    );
+    return all.map(({ app }) => app);
+  };
+  const turnBoth = () => {
+    press(view, "Next page of the table");
+    press(view, "Next apps in the chart");
+  };
+  const before = starts();
+  turnBoth();
+  fireEvent.click(view.getByRole("button", { name: "Creative" }));
+  // The filter looks through every app, not only the open page.
+  expect(starts().length).toBeLessThan(before.length);
+  fireEvent.click(view.getByRole("button", { name: "All" }));
+  turnBoth();
+  fireEvent.change(view.getByRole("slider", { name: "Development" }), {
+    target: { value: "100" },
+  });
+  expect(starts()).not.toEqual(before);
+  press(view, "Next page of the table");
+  fireEvent.click(view.getByRole("button", { name: "Reset" }));
+  expect(starts()).toEqual(before);
+});
+
+it("has no page buttons when everything fits or nothing is left", () => {
+  const rows = benchmarkRows().map(guideScore);
+  for (const count of [12, 0]) {
+    const few = rankApps(rows).ranked.slice(0, count);
+    const view = show(
+      <Ranking rows={few} notes={[]}>
+        {null}
+      </Ranking>,
+    );
+    expect(view.queryAllByRole("rowheader")).toHaveLength(count);
+    expect(view.queryByRole("button", { name: /table|chart/ })).toBeNull();
+    expect(view.container.textContent).not.toContain("Page 1");
+    view.unmount();
+  }
 });
 
 it("ranks every open source app once, with unfinished scores marked", () => {
@@ -508,7 +624,8 @@ it("ranks every open source app once, with unfinished scores marked", () => {
   expect(listed.length + result.ungraded.length).toBe(rows.length);
   for (const name of result.ungraded) expect(text).toContain(name);
   // After the rank, a missing grade says why in words.
-  for (const row of view.getAllByRole("row"))
+  // oracle-change: Hidden pages of the table count too.
+  for (const row of view.getAllByRole("row", { hidden: true }))
     for (const cell of [...row.querySelectorAll("td")].slice(1))
       expect(cell.textContent).not.toContain("—");
   const placed = result.ranked.map((row, i) => {
@@ -525,6 +642,8 @@ it("ranks every open source app once, with unfinished scores marked", () => {
     expect(row.score).toContain(letterGrade(score ?? 0) + display(score));
     expect(row.score).not.toContain("so far");
     const link = view.getByRole("link", {
+      // oracle-change: This app can be on a later page of the table.
+      hidden: true,
       name: (name) => name.startsWith(app + " Score"),
     });
     const panel = document.getElementById(
@@ -546,7 +665,8 @@ it("ranks every open source app once, with unfinished scores marked", () => {
     .getAllByRole("columnheader")
     .findIndex((header) => header.textContent === "Compatibility");
   const files = view
-    .getAllByRole("rowheader")
+    // oracle-change: Hidden pages of the table count too.
+    .getAllByRole("rowheader", { hidden: true })
     .map(
       (header) => header.closest("tr")?.cells.item(column)?.textContent ?? "",
     );
