@@ -73,14 +73,6 @@ export const reviewCardCredits: Partial<
       },
     ],
   },
-  "/store-preview/guides/musescore/score-musescore.webp": {
-    credits: [
-      {
-        text: "Beethoven, Grosse Fuge, Op. 133, from OpenScore String Quartets, CC0",
-        href: "https://musescore.com/user/37221589/scores/10502527",
-      },
-    ],
-  },
   "/store-preview/guides/onenote/page-notecraft.webp": {
     credits: [
       {
