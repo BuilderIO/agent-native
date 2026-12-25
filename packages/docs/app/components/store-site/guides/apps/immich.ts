@@ -65,7 +65,7 @@ export const immich: AppGuide = {
   takeaway:
     "**Choose Immich if you have a big library, a computer to run it on and a plan for backups.** Stay with Google Photos if you never want to think about any of that. Running both for a few months is a sensible way to find out.",
   feedback:
-    "This review draws on Immich’s guides, release notes and user reports. The phone, face and shared album pictures come from Immich. We took the three pictures at the top on our own test server.",
+    "This review draws on Immich’s guides, release notes and user reports. The phone, face and shared album pictures come from Immich. We took the timeline, album and lighthouse pictures on our own test server.",
   method: [
     [
       "A Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Photos.",
