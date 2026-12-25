@@ -693,7 +693,7 @@ const zhCN = {
       "stackedit-check-anchors":
         "在预览中右键点击标题链接，查找失效链接并跳转到对应的 Markdown 代码。",
       "mermaid-rename-node": "重命名节点 ID 前，查看所有受影响的行。",
-      "mermaid-number-edges": "点击流程图中带编号的箭头，跳转到对应的代码行。",
+      "mermaid-number-edges": "点击流程图中箭头旁的编号，跳转到对应的代码行。",
       "plannotator-check-overlaps":
         "发送反馈前，在涉及相同文字的修改之间跳转。",
       "plannotator-check-anchors": "从无效链接直接跳到它在 Markdown 中的位置。",
@@ -983,7 +983,7 @@ const zhCN = {
       "lapce-review-changes": "从菜单栏逐项查看代码变更，并标记已检查的内容。",
       "openclaw-prompt-preflight": "发送提示词前，先查看其中危险命令的警告。",
       "openclaw-session-brief-export":
-        "将你的首个请求和最近的回复复制为可编辑的交接内容。",
+        "将你的首个请求和最新消息的摘录复制为可编辑的交接内容。",
       "opencode-diff-bookmarks":
         "固定 diff 块以便稍后查看，并跟踪整个工作区中已审阅的文件。",
       "zed-agent-tasks": "将所选代码连同文件名和行号一起保存，以便向助手提问。",
