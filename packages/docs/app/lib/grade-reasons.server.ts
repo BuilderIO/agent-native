@@ -1903,11 +1903,6 @@ export const gradeReasons: Partial<
       },
     },
     Kdenlive: {
-      Compatibility: {
-        sentence:
-          "We only tried timelines we made ourselves, so Kdenlive has no Compatibility grade.",
-        status: "Not graded",
-      },
       Performance: {
         sentence: "We couldn’t finish a fair speed test of these apps.",
         status: "Not tested",
@@ -3125,11 +3120,6 @@ export const gradeReasons: Partial<
   },
   "reviews/kdenlive": {
     Kdenlive: {
-      Compatibility: {
-        sentence:
-          "We only tried timelines we made ourselves, so Kdenlive has no Compatibility grade.",
-        status: "Not graded",
-      },
       Performance: {
         sentence: "We couldn’t finish a fair speed test of these apps.",
         status: "Not tested",

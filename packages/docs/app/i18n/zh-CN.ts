@@ -168,14 +168,14 @@ const zhCN = {
       "figcraft-swatch-pinning": {
         task: "让品牌色一点即用",
         workflow:
-          "选中一个图层，打开它的 Fill 取色器。右键点击一个色板，选择 Pin swatch。固定的色板会移到最前面并加上描边，就像片段中的灰色色板。点击任意色板即可应用。要取消固定，右键点击它并选择 Unpin swatch。",
+          "选中一个图层，打开它的 Fill 取色器。右键点击一个色板，选择 Pin swatch。固定的色板会移到最前面并加上描边，就像这里的蓝绿色、靛蓝色和红色。点击任意色板即可应用。要取消固定，右键点击它并选择 Unpin swatch。",
         alt: "取色器的色板网格开头有三个带描边的固定色板，并打开了 Pin swatch 菜单。",
       },
       "figcraft-export-presets": {
-        task: "从一个 Presets 菜单添加导出格式",
+        task: "以三种 PNG 尺寸导出海报",
         workflow:
-          "选中一个图层，点击 Export 旁的 + 添加 PNG 1x。打开 Presets，选择你还需要的其他格式，例如 SVG。Export 区域会随所选格式更新。按 Escape 关闭菜单，或用 Undo 移除导出设置。",
-        alt: "FigCraft 中选中的灰色示例矩形，Export 的 Presets 菜单中已启用 PNG 1x 和 SVG。",
+          "选中 Festival poster，点击 Export 旁的 +。打开 Presets，选择 PNG 1x, 2x, 3x。会得到三行设置，较大的两个尺寸带有 @2x 和 @3x 后缀。点击 Export Festival poster。要移除这组设置，再次选择已勾选的那一项，或撤销上一次选择。",
+        alt: "选中的节日海报，收起的 Presets 按钮下方有 1x、2x 和 3x 三行 PNG 导出设置。",
       },
       "code-server-modern-workbench": {
         task: "不离开代码就能询问一个函数",
@@ -331,14 +331,14 @@ const zhCN = {
       "figcraft-compare-gaps": {
         task: "测量卡片之间的间隙",
         workflow:
-          "选择一行同级图层或其外层框架，选择 View → Compare gaps。读取相邻图层之间的距离。在片段中，最后一个间隙是 40 像素，其他是 24 像素，所以能准确看出这一行节奏在哪里断了。",
+          "选择一行同级图层或其外层框架，选择 View → Compare gaps。读取相邻卡片之间的距离。最后一个间隙是 36 像素，其他是 24 像素，所以能准确看出这一行节奏在哪里断了。",
         alt: "四张商品卡片，间隙分别为 24、24 和 36 像素，红色标出最后一段距离。",
       },
       "figcraft-merge-shades": {
         task: "合并几乎相同的颜色",
         workflow:
           "选择要整理的框架，选择 Edit → Merge shades。FigCraft 会把相似颜色分组，并为每组推荐最常用色。设计系统有指定色就选别的色板，合并前先检查分组。",
-        alt: "FigCraft 中选中了三个蓝色示例矩形，Merge shades 面板显示 2 个相似色（已勾选 #2563EB），较浅的蓝色不在其中。",
+        alt: "带有相似灰色和紫色和绿色色板分组的 Merge shades 面板旁的财务仪表盘。",
         link: "谈论如何处理几乎相同颜色的 Figma 设计师",
       },
       "figcraft-explode-layers": {
@@ -476,10 +476,10 @@ const zhCN = {
         alt: "在 VS Code 中，三张灯塔海报和三个代码文件排列在同一块画布上。连线将 index.html 与它加载的两个文件连在一起。画面放大到 Heceta Head 海报，然后再缩小。",
       },
       "openpencil-spacing-guides": {
-        task: "检查定价方案的间距",
+        task: "测量一排图形之间的间距",
         workflow:
-          "把定价卡片一起选中，选择 View → Compare gaps，或按 Alt+Shift+R。读取相邻卡片之间的像素距离。大多数一致时例外会很显眼。移动前比较特价方案两边的间距。",
-        alt: "四张定价卡片选在一起，其中 Pro 方案被突出显示。",
+          "把图形一起选中，选择 View → Compare gaps，或按 Alt+Shift+R。读取相邻图形之间的像素距离。相同的间距显示灰色标签，不同的间距显示红色标签。移动前先看清哪个图形的位置不对。",
+        alt: "一排选中的四个彩色正方形，两处 24 像素的间距带灰色标签，一处 40 像素的间距带红色标签。",
       },
       "openpencil-stress-test-text": {
         task: "查找翻译版式中溢出的文字",
@@ -526,7 +526,7 @@ const zhCN = {
         task: "合并 SVG 中几乎相同的填充色",
         workflow:
           "在 SVG-Edit 菜单中选择 Merge shades。查看预览，取消勾选想要分开保留的纯色填充。点击 Merge 应用选中的组，或按 Esc 取消。撤销一次即可恢复所有原色。",
-        alt: "SVG-Edit 的 Merge shades 对话框将 May Milton 海报中相近的颜色归为一组。",
+        alt: "SVG-Edit 的 Merge shades 对话框将三种相近蓝色的五个图形归为一组。",
       },
       "squoosh-limit-size": {
         task: "把 JPEG 压缩到 50 KB 限制内",
@@ -643,6 +643,10 @@ const zhCN = {
           "在本地版 Presenton 中手动制作幻灯片，或使用自行配置的模型生成幻灯片。",
         features: { "0": "编辑幻灯片文字", "1": "更改布局", "2": "审阅大纲" },
       },
+      lightcraft: {
+        overview:
+          "LightCraft 是免费开源的 Lightroom 替代品，可用来整理一次拍摄的照片并进行编辑，而不改动原片。你可以同时放大两张照片，或用可选模组“闪烁对比”在两者之间来回切换，看看哪张更清晰。选好的照片可以保存为带文件名的 PDF 联系表，随时可以打印。\n\n处理 RAW 文件或 Lightroom Classic 目录时，请使用独立版 LightCraft。智能收藏夹会变成普通相册，不再自动更新。由于网页版在导出大型 RAW 文件时多次崩溃，暂时无法获取。",
+      },
     },
     modNames: {
       "excalidraw-run-diagram": "运行图表",
@@ -738,9 +742,9 @@ const zhCN = {
       "drawdb-copy-join": "复制两个表之间最短的 SQL JOIN。",
       "drawdb-find-unindexed-keys": "查找没有匹配索引的外键。",
       "actual-budget-check-balances":
-        "导入前，将 YNAB 文件中的余额与交易总额进行比较。",
+        "导入前，将 YNAB 完整 JSON 导出文件中的账户余额与交易总额进行比较。",
       "actual-budget-find-repeats":
-        "列出账户、收款人、日期和金额都相同的交易。",
+        "按账户、收款人、日期和金额找出可能重复的付款和存款。",
       "stackedit-paste-table":
         "将电子表格中的单元格区域粘贴到编辑器中，生成 Markdown 表格。",
       "stackedit-check-anchors":
@@ -798,8 +802,9 @@ const zhCN = {
       "designcraft-size-cover":
         "计算胶装书的书脊宽度、折线位置和完整封面尺寸。",
       "designcraft-weigh-copies": "估算单本或整批印刷品的纸张重量。",
-      "cadcraft-total-paths": "按图层汇总路径长度，复制总数用于估算切割成本。",
-      "cadcraft-group-circles": "比较圆的直径，并按图层复制圆心坐标。",
+      "cadcraft-total-paths":
+        "按图层汇总直线、圆弧、圆和轻量多段线的长度，用于估算切割成本。块会被跳过。",
+      "cadcraft-group-circles": "按直径比较独立的圆，并按图层复制圆心坐标。",
       "filmcraft-copy-chapters":
         "将时间线标记预览为 YouTube 章节并复制时间戳。",
       "filmcraft-zoom-clicks":
@@ -815,9 +820,9 @@ const zhCN = {
       "materialcraft-find-dead-ends": "跳转到未连接任何材质输出的分支。",
       "materialcraft-trace-impact":
         "查看从所选节点到受其影响的各个输出的最短路径。",
-      "effectcraft-find-gaps":
-        "跳转到时间线上没有任何启用的视频或图像图层的区段。",
-      "effectcraft-find-busy-frames": "跳转到时间线上图层重叠最多的区段。",
+      "effectcraft-find-gaps": "查找工作区域中没有任何启用的可视图层的空缺。",
+      "effectcraft-find-busy-frames":
+        "跳转到工作区域中可视图层重叠最多的部分。",
       "notecraft-show-backlinks": "跳转到其他页面中链接到当前页面的段落。",
       "notecraft-find-broken-links":
         "在笔记本的当前搜索范围内，找出指向缺失页面的链接。",
@@ -841,7 +846,7 @@ const zhCN = {
       "texturecraft-check-seams":
         "找出不吻合的边缘，避免纹理重复时出现明显接缝。",
       "texturecraft-budget-maps":
-        "比较纹理在全分辨率和半分辨率下分别需要多少显存。",
+        "比较纹理在全分辨率和半分辨率下的预计显存用量。",
       "photocraft-keep-the-warp":
         "对智能对象使用 Replace Contents 时，保留 4 × 2、2 × 4 或 4 × 4 的变形。",
       "photocraft-check-fringes":
@@ -856,7 +861,7 @@ const zhCN = {
       "pireel-import-captions": "将 SRT 文件导入时间线，生成可编辑的字幕。",
       "pireel-correct-all": "替换每条字幕中重复出现的文字，不改变时间。",
       "musescore-find-parallels":
-        "逐一查看两个所选声部之间的平行五度和平行八度。",
+        "在两个声部同时起音且各奏单音的位置，查找平行五度和平行八度。",
       "musescore-check-page-turns": "找出演奏者翻页时间不足的位置。",
       "audacity-detect-plosives":
         "为语音录音中的爆破音和砰声添加标记，方便逐个修复。",
@@ -919,7 +924,7 @@ const zhCN = {
       "univer-quick-pivot":
         "选择如何按地区和月份对销售额分组，然后将总计放入新工作表。",
       "posthog-pin-baseline":
-        "固定仪表板上的数字，并查看刷新后每个数字的变化幅度。",
+        "固定已加载的数字卡片的数值，并查看刷新仪表板后有哪些变化。",
       "univer-keep-latest": "保留每个 ID 的最新行，并保存较旧的行以供参考。",
       "design-check-tap-zones": "高亮显示过小或重叠的触摸目标。",
       "design-stress-text": "在不改变设计的情况下将标签加长 35%。",
@@ -948,7 +953,7 @@ const zhCN = {
         "在设计评论中提及 @Claude 或 @ChatGPT，让其编辑文本或布局。",
       "openpencil-remap-fonts": "更换字体，并为缺失的字重选择替代。",
       "openpencil-spacing-guides":
-        "在移动任何元素前，以像素为单位测量定价卡之间的间距。",
+        "在移动任何元素前，以像素为单位测量图形之间的间距。",
       "openpencil-stress-test-text":
         "在画框的副本上预览更长且带重音符号的标签，在翻译前发现被截断的文本。",
       "openslide-agent-mentions":

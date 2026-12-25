@@ -450,7 +450,8 @@ export function AppDetail({ app }: { app: App }) {
   const alternative = (editorial || customIntro) && listing?.alternative;
   const intro = alternative || comparison ? summary : undefined;
   const description =
-    editorial ?? (listing ? [customIntro ?? listing.overview] : []);
+    editorial ??
+    (listing ? (customIntro ?? listing.overview).split("\n\n") : []);
 
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
@@ -556,24 +557,7 @@ export function AppDetail({ app }: { app: App }) {
           ) : shots.length > 1 ? (
             <Rail key={app.id}>{screenshots}</Rail>
           ) : null}
-          {readingPath && (
-            <Link
-              to={storePath(readingPath)}
-              className={buttonClassName({
-                variant: "secondary",
-                className:
-                  "self-start max-w-full whitespace-normal! text-start",
-              })}
-            >
-              {review ? reviewLinkLabel(app.name) : t("store.fullComparison")}
-              <IconChevronRight
-                size={16}
-                className="shrink-0 rtl:rotate-180"
-                aria-hidden
-              />
-            </Link>
-          )}
-          {description.length > 0 && (
+          {(description.length > 0 || readingPath) && (
             <Shelf title={t("store.modDetail.about", { app: app.name })}>
               <div className="flex max-w-[72ch] flex-col gap-4 text-base leading-relaxed">
                 {description.map((paragraph) => (
@@ -589,6 +573,25 @@ export function AppDetail({ app }: { app: App }) {
                   </ul>
                 )}
               </div>
+              {readingPath && (
+                <Link
+                  to={storePath(readingPath)}
+                  className={buttonClassName({
+                    variant: "secondary",
+                    className:
+                      "self-start max-w-full whitespace-normal! text-start",
+                  })}
+                >
+                  {review
+                    ? reviewLinkLabel(app.name)
+                    : t("store.fullComparison")}
+                  <IconChevronRight
+                    size={16}
+                    className="shrink-0 rtl:rotate-180"
+                    aria-hidden
+                  />
+                </Link>
+              )}
             </Shelf>
           )}
           <StoreMods appId={app.id} />

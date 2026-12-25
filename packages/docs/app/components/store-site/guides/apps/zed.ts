@@ -44,7 +44,7 @@ export const zed: AppGuide = {
   ],
   originalLead: "/store-preview/guides/vs-code/d-vs-main.webp",
   headline: "What is Zed like next to VS Code?",
-  body: "In our Mac project, Zed put the files on the right and gave most of the window to the code. VS Code kept its column of tools on the left. **The biggest difference comes when a change spans several files.** Zed lets you work through them in one view.",
+  body: "**Zed lets you work through changes across several files in one view.** In our Mac project, most of the window was left for code.",
   result:
     "Zed’s guide shows how to edit search results too. When a name changes in several files, you can check the surrounding lines and fix each occurrence without opening a row of tabs.",
   snag: "For a big change, one long list can be hard to follow. One developer preferred checking each file separately, especially after an agent had changed several at once.",
@@ -259,6 +259,79 @@ export const zed: AppGuide = {
           href: "https://code.visualstudio.com/docs/sourcecontrol/merge-conflicts",
         },
         ".",
+      ],
+    },
+    {
+      kind: "story",
+      id: "debugging",
+      heading: "Can you track down a bug in Zed?",
+      blocks: [
+        {
+          text: [
+            "Yes. Debuggers for eight languages, including Python and TypeScript, are built in. Click beside a line to set a breakpoint, and your code stops there when it runs. **Zed keeps everything in one panel under the code**: how you got to that line, your variables and a place to try an expression.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Zed",
+              src: "/store-preview/guides/vs-code/d-zed-debug.webp",
+              alt: "Zed paused on line 16 of a script, with the debugger’s frames, console and terminal in a row below the code",
+              width: 1600,
+              height: 1000,
+            },
+          ],
+        },
+        {
+          text: [
+            "We paused the same TypeScript script in both. VS Code puts the call stack and breakpoints down the left side instead. If your project needs an unusual language, check that Zed has a debugger for it before you switch.",
+          ],
+        },
+      ],
+      credit: [
+        "Source: ",
+        {
+          text: "Zed’s debugger",
+          href: "https://zed.dev/docs/debugger",
+        },
+        ".",
+      ],
+    },
+    {
+      kind: "story",
+      id: "two-files",
+      heading: "Can you work on two files at once in Zed?",
+      blocks: [
+        {
+          text: [
+            "Yes. Type part of a file’s name to open it, then split the window. **Each side keeps its own tabs**, so you can read the rules in one file while you change the code that uses them.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Zed",
+              detail: "finding a file",
+              src: "/store-preview/guides/vs-code/d-zed-find.webp",
+              alt: "Zed listing files that match the letters slot, with slots.ts second in the list",
+              width: 1600,
+              height: 1000,
+            },
+            {
+              label: "Zed",
+              detail: "two files open",
+              src: "/store-preview/guides/vs-code/d-zed-side.webp",
+              alt: "Zed with slots.ts on the left and rules.ts on the right, each side with its own tabs",
+              width: 1600,
+              height: 1000,
+            },
+          ],
+        },
+        {
+          text: [
+            "The list can be longer than you expect. For “slot”, it also offered looser matches such as time.ts. The file we wanted was second, just under the one we already had open.",
+          ],
+        },
       ],
     },
   ],

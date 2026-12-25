@@ -214,14 +214,14 @@ const deDE = {
       "figcraft-swatch-pinning": {
         task: "Deine Markenfarben mit einem Klick erreichbar halten",
         workflow:
-          "Wähle eine Ebene aus und öffne ihre Farbauswahl unter Fill. Klicke mit der rechten Maustaste auf ein Farbfeld und wähle Pin swatch. Angeheftete Farbfelder rücken nach vorne und erhalten einen Umriss, wie das graue im Clip. Klicke auf ein beliebiges Farbfeld, um die Farbe anzuwenden. Um eine Anheftung zu entfernen, klicke mit der rechten Maustaste darauf und wähle Unpin swatch.",
+          "Wähle eine Ebene aus und öffne ihre Farbauswahl unter Fill. Klicke mit der rechten Maustaste auf ein Farbfeld und wähle Pin swatch. Angeheftete Farbfelder rücken nach vorne und erhalten einen Umriss, wie hier die in Petrol, Indigo und Rot. Klicke auf ein beliebiges Farbfeld, um die Farbe anzuwenden. Um eine Anheftung zu entfernen, klicke mit der rechten Maustaste darauf und wähle Unpin swatch.",
         alt: "Eine Farbauswahl mit drei umrandeten, angehefteten Farbfeldern am Anfang des Rasters und einem geöffneten Menü mit Pin swatch.",
       },
       "figcraft-export-presets": {
-        task: "Exportformate über ein einziges Presets-Menü hinzufügen",
+        task: "Ein Plakat in drei PNG-Größen exportieren",
         workflow:
-          "Wähle eine Ebene aus und klicke auf + neben Export, um PNG 1x hinzuzufügen. Öffne Presets und wähle weitere Formate aus, die du brauchst, zum Beispiel SVG. Der Bereich Export zeigt dann deine gewählten Formate. Drücke Escape, um das Menü zu schließen, oder entferne die Exporteinstellungen mit Undo.",
-        alt: "Ein ausgewähltes graues Beispielrechteck in FigCraft, im Menü Presets unter Export sind PNG 1x und SVG aktiviert.",
+          "Wähle Festival poster aus und klicke auf + neben Export. Öffne Presets und wähle PNG 1x, 2x, 3x. Du erhältst drei Zeilen, bei den größeren Größen mit den Suffixen @2x und @3x. Klicke auf Export Festival poster. Um den Satz zu entfernen, wähle seinen markierten Eintrag erneut oder mache deine letzte Auswahl mit Undo rückgängig.",
+        alt: "Ein ausgewähltes Festivalplakat mit PNG-Exportzeilen in 1x, 2x und 3x unter einer geschlossenen Schaltfläche Presets.",
       },
       "code-server-modern-workbench": {
         task: "Eine Frage zu einer Funktion stellen, ohne sie zu verlassen",
@@ -377,14 +377,14 @@ const deDE = {
       "figcraft-compare-gaps": {
         task: "Abstände zwischen Karten messen",
         workflow:
-          "Wähle eine Reihe benachbarter Ebenen oder ihren Rahmen und wähle View → Compare gaps. Lies die Abstände zwischen benachbarten Ebenen ab. Im Clip beträgt der letzte Abstand 40 Pixel und die übrigen 24 Pixel, sodass du genau siehst, wo die Reihe ihren Rhythmus verliert.",
+          "Wähle eine Reihe benachbarter Ebenen oder ihren Rahmen und wähle View → Compare gaps. Lies die Abstände zwischen den Nachbarkarten ab. Hier beträgt der letzte Abstand 36 Pixel und die übrigen 24 Pixel, sodass du genau siehst, wo die Reihe ihren Rhythmus verliert.",
         alt: "Vier Produktkarten mit Abständen von 24, 24 und 36 Pixeln und dem letzten Abstand in Rot markiert.",
       },
       "figcraft-merge-shades": {
         task: "Fast identische Farben zusammenführen",
         workflow:
           "Wähle den Rahmen, den du bereinigen willst, und wähle Edit → Merge shades. FigCraft gruppiert ähnliche Farben und schlägt in jeder Gruppe den häufigsten Farbton vor. Wähle einen anderen Farbton, wenn dein Designsystem einen vorgibt, und prüfe die Gruppen vor dem Zusammenführen.",
-        alt: "Drei ausgewählte blaue Beispielrechtecke in FigCraft. Das Panel Merge shades zeigt 2 ähnliche Farbtöne (#2563EB ausgewählt) und lässt das hellere Blau außen vor.",
+        alt: "Ein Finanz-Dashboard mit Gruppen ähnlicher grauer, violetter und grüner Farbflächen im Panel Merge shades.",
         link: "Wie Figma-Designer mit fast identischen Farben umgehen",
       },
       "figcraft-explode-layers": {
@@ -525,10 +525,10 @@ const deDE = {
         alt: "In VS Code liegen drei Leuchtturm-Poster und drei Codedateien auf einer Arbeitsfläche. Linien verbinden index.html mit den beiden Dateien, die sie lädt. Die Ansicht zoomt auf das Poster von Heceta Head und wieder heraus.",
       },
       "openpencil-spacing-guides": {
-        task: "Abstände zwischen Preistarifen prüfen",
+        task: "Abstände zwischen Formen in einer Reihe messen",
         workflow:
-          "Wähle die Preis-Karten gemeinsam aus und wähle View → Compare gaps oder drücke Alt+Shift+R. Lies die Pixelabstände zwischen benachbarten Karten ab. Stimmen die meisten überein, fällt die Ausnahme auf. Vergleiche die Abstände auf beiden Seiten des hervorgehobenen Tarifs vor dem Verschieben.",
-        alt: "Eine Reihe von vier gemeinsam ausgewählten Preis-Karten mit betontem Pro plan.",
+          "Wähle die Formen gemeinsam aus und wähle View → Compare gaps oder drücke Alt+Shift+R. Lies die Pixelabstände zwischen benachbarten Formen ab. Gleiche Abstände sind grau beschriftet, ein abweichender rot. Prüfe vor dem Verschieben, welche Form nicht richtig sitzt.",
+        alt: "Vier farbige Quadrate, in einer Reihe ausgewählt, mit grauen Beschriftungen an zwei Abständen von 24 Pixeln und einer roten an einem Abstand von 40 Pixeln.",
       },
       "openpencil-stress-test-text": {
         task: "Überlauf in einem übersetzten Layout erkennen",
@@ -576,7 +576,7 @@ const deDE = {
         task: "Ähnliche Füllfarben in einer SVG-Datei zusammenführen",
         workflow:
           "Wähle im SVG-Edit-Menü die Option Merge shades. Prüfe die Vorschau und entferne die Häkchen bei einfarbigen Füllungen, die getrennt bleiben sollen. Mit Merge übernimmst du die Auswahl, mit Esc brichst du ab. Einmal Rückgängig stellt alle Farbtöne wieder her.",
-        alt: "Der Dialog „Merge shades“ in SVG-Edit fasst ähnliche Farbtöne eines May-Milton-Plakats zusammen.",
+        alt: "Der Dialog „Merge shades“ in SVG-Edit fasst fünf Formen in drei ähnlichen Blautönen zusammen.",
       },
       "squoosh-limit-size": {
         task: "Ein JPEG auf 50 KB komprimieren",
@@ -702,6 +702,10 @@ const deDE = {
           "2": "Gliederung prüfen",
         },
       },
+      lightcraft: {
+        overview:
+          "LightCraft ist eine kostenlose Open-Source-Alternative zu Lightroom, mit der du ein Shooting sortierst und Fotos bearbeitest, ohne die Originale zu verändern. Zoome in zwei Aufnahmen gleichzeitig hinein oder wechsle mit der optionalen Mod Blinkvergleich zwischen ihnen, um zu sehen, welche schärfer ist. Deine Auswahl kannst du als druckfertigen PDF-Kontaktabzug mit Dateinamen speichern.\n\nFür RAW-Dateien oder einen Katalog aus Lightroom Classic nimmst du das eigenständige LightCraft. Smart-Sammlungen werden dabei zu normalen Alben, die sich nicht mehr automatisch aktualisieren. Wir haben den Download pausiert, weil die Web-Version beim Export großer RAW-Dateien wiederholt abgestürzt ist.",
+      },
     },
     modNames: {
       "excalidraw-run-diagram": "Diagramm abspielen",
@@ -800,9 +804,9 @@ const deDE = {
       "drawdb-find-unindexed-keys":
         "Finde Fremdschlüssel ohne passenden Index.",
       "actual-budget-check-balances":
-        "Vergleiche vor dem Import die Kontostände einer YNAB-Datei mit ihren Buchungen.",
+        "Vergleiche vor dem Import die Kontostände in einem vollständigen JSON-Export aus YNAB mit den Buchungen.",
       "actual-budget-find-repeats":
-        "Zeige Buchungen mit gleichem Konto, Empfänger, Datum und Betrag.",
+        "Finde mögliche doppelte Zahlungen und Eingänge anhand von Konto, Empfänger, Datum und Betrag.",
       "stackedit-paste-table":
         "Füge kopierte Zellen aus einer Tabellenkalkulation als Markdown-Tabelle in den Editor ein.",
       "stackedit-check-anchors":
@@ -874,9 +878,9 @@ const deDE = {
       "designcraft-weigh-copies":
         "Schätze das Papiergewicht eines Exemplars oder der gesamten Auflage.",
       "cadcraft-total-paths":
-        "Addiere die Pfadlängen je Ebene und kopiere die Summen für die Schnittkalkulation.",
+        "Addiere die Längen von Linien, Bögen, Kreisen und leichten Polylinien je Ebene für die Schnittkalkulation. Blöcke werden übersprungen.",
       "cadcraft-group-circles":
-        "Vergleiche Kreisdurchmesser und kopiere die Mittelpunkte nach Ebene.",
+        "Vergleiche einzelne Kreise nach Durchmesser und kopiere ihre Mittelpunkte nach Ebene.",
       "filmcraft-copy-chapters":
         "Sieh dir die Zeitachsenmarken als YouTube-Kapitel an und kopiere die Zeitstempel.",
       "filmcraft-zoom-clicks":
@@ -894,9 +898,9 @@ const deDE = {
       "materialcraft-trace-impact":
         "Sieh den kürzesten Pfad vom ausgewählten Knoten zu jedem betroffenen Ausgang.",
       "effectcraft-find-gaps":
-        "Springe zu Abschnitten der Zeitleiste, in denen keine aktive Video- oder Bildebene läuft.",
+        "Finde Lücken im Arbeitsbereich, in denen keine sichtbare Ebene aktiv ist.",
       "effectcraft-find-busy-frames":
-        "Springe zu den Abschnitten, in denen sich auf der Zeitleiste die meisten Ebenen überlagern.",
+        "Springe zu den Stellen im Arbeitsbereich, an denen sich die meisten sichtbaren Ebenen überlagern.",
       "notecraft-show-backlinks":
         "Springe zu Absätzen auf anderen Seiten, die auf die aktuelle Seite verlinken.",
       "notecraft-find-broken-links":
@@ -922,7 +926,7 @@ const deDE = {
       "texturecraft-check-seams":
         "Finde Kanten, die nicht zusammenpassen und beim Kacheln einer Textur sichtbare Nähte hinterlassen könnten.",
       "texturecraft-budget-maps":
-        "Vergleiche, wie viel Grafikspeicher deine Texturen in voller und halber Auflösung brauchen.",
+        "Vergleiche den geschätzten Grafikspeicherbedarf deiner Texturen in voller und halber Auflösung.",
       "photocraft-keep-the-warp":
         "Eine 4 × 2-, 2 × 4- oder 4 × 4-Verkrümmung behalten, wenn du bei einem Smart-Objekt „Replace Contents“ verwendest.",
       "photocraft-check-fringes":
@@ -942,7 +946,7 @@ const deDE = {
       "pireel-correct-all":
         "Mehrfach vorkommenden Text innerhalb jedes Untertitels ersetzen, ohne die Zeiten zu ändern.",
       "musescore-find-parallels":
-        "Gehe parallele Quinten und Oktaven zwischen zwei ausgewählten Stimmen durch.",
+        "Finde parallele Quinten und Oktaven, wo zwei Stimmen gleichzeitig beginnende Einzelnoten spielen.",
       "musescore-check-page-turns":
         "Finde Stellen, an denen zum Umblättern zu wenig Zeit bleibt.",
       "audacity-detect-plosives":
@@ -1017,7 +1021,7 @@ const deDE = {
       "univer-quick-pivot":
         "Wähle, wie Umsätze nach Region und Monat gruppiert werden, und stelle die Summen in ein neues Blatt.",
       "posthog-pin-baseline":
-        "Hefte die Zahlen auf einem Dashboard an und sieh, wie stark sich jede einzelne nach dem Aktualisieren ändert.",
+        "Hefte die Werte geladener Zahlenkacheln an und sieh, was sich beim Aktualisieren des Dashboards ändert.",
       "univer-keep-latest":
         "Behalte die neueste Zeile für jede ID und speichere ältere Zeilen als Referenz.",
       "design-check-tap-zones":
@@ -1054,7 +1058,7 @@ const deDE = {
       "openpencil-remap-fonts":
         "Wechsle die Schriftart und wähle Ersatz für fehlende Schriftschnitte.",
       "openpencil-spacing-guides":
-        "Miss den Abstand zwischen Preiskarten in Pixeln, bevor du etwas verschiebst.",
+        "Miss den Abstand zwischen Formen in Pixeln, bevor du etwas verschiebst.",
       "openpencil-stress-test-text":
         "Sieh dir auf einer Kopie deines Frames längere Beschriftungen mit Akzentzeichen an, um abgeschnittenen Text vor der Übersetzung zu erkennen.",
       "openslide-agent-mentions":
@@ -1225,7 +1229,7 @@ const deDE = {
     photocraftIntro:
       "Bearbeite Fotos mit Ebenen und Masken. Ergänze PhotoCraft in Agent-Native um eine verschiebbare Trennlinie, um deine Änderungen mit einer früheren Version zu vergleichen.",
     modDetail: {
-      about: "Mehr über {{app}}",
+      about: "Über {{app}}",
       more: "Weitere Mods für {{app}}",
       alternativeInfo:
         "{{app}} ist eine Open-Source-Alternative zu {{product}}. Lade die App kostenlos herunter und passe sie mit Agent-Native an.",

@@ -15,7 +15,7 @@ export const arc: GuideData = {
     },
   },
   gridIntro:
-    "Here’s what some Arc users look for in another browser. **Zen covers how Arc worked. Brave runs Chrome extensions and has phone apps.**",
+    "**Zen feels closer to Arc.** Brave runs Chrome extensions and has phone apps.",
   grid: {
     apps: ["Arc", "Zen", "Brave"],
     rows: [

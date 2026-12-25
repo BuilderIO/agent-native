@@ -8,21 +8,21 @@ export const lucidchart: OriginalGuide = {
   slides: [],
   plans: "Lucidchart’s free plan lets you edit three diagrams.",
   choices: [
-    [
-      "draw.io",
-      "https://www.drawio.com/",
-      "for a free app that looks and works much more like Lucidchart",
-    ],
-    [
-      "Microsoft Visio",
-      "https://www.microsoft.com/microsoft-365/visio/flowchart-software",
-      "for offices that trade Visio files every day",
-    ],
-    [
-      "OmniGraffle",
-      "https://www.omnigroup.com/omnigraffle",
-      "for precise drawings on a Mac",
-    ],
+    {
+      name: "draw.io",
+      href: "https://www.drawio.com/",
+      fit: "for a free app that looks and works much more like Lucidchart",
+    },
+    {
+      name: "Microsoft Visio",
+      href: "https://www.microsoft.com/microsoft-365/visio/flowchart-software",
+      fit: "for offices that trade Visio files every day",
+    },
+    {
+      name: "OmniGraffle",
+      href: "https://www.omnigroup.com/omnigraffle",
+      fit: "for precise drawings on a Mac",
+    },
   ],
   guideLink: "See Lucidchart alternatives",
   studies: [],

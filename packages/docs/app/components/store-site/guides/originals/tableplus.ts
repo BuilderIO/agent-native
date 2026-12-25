@@ -31,26 +31,26 @@ export const tableplus: OriginalGuide = {
   plans:
     "A one-time TablePlus license costs **$99 for one computer** and includes a year of updates. You can keep using the last version it covers. The free version allows two tabs, two windows and two advanced filters at a time. Prices checked December 2026.",
   choices: [
-    [
-      "TablePro",
-      "https://tablepro.app/",
-      "for a Mac app with a spare layout and a diagram of your tables",
-    ],
-    [
-      "Sequel Ace",
-      "https://sequel-ace.com/",
-      "for MySQL on a Mac, if you’re comfortable saving an edit as you move to the next row",
-    ],
-    [
-      "Beekeeper Studio",
-      "https://www.beekeeperstudio.io/",
-      "for a simple view of your query and the rows it returns",
-    ],
-    [
-      "HeidiSQL",
-      "https://www.heidisql.com/",
-      "for editing MySQL tables on Windows, where moving to the next row saves your change",
-    ],
+    {
+      name: "TablePro",
+      href: "https://tablepro.app/",
+      fit: "for a Mac app with a spare layout and a diagram of your tables",
+    },
+    {
+      name: "Sequel Ace",
+      href: "https://sequel-ace.com/",
+      fit: "for MySQL on a Mac, if you’re comfortable saving an edit as you move to the next row",
+    },
+    {
+      name: "Beekeeper Studio",
+      href: "https://www.beekeeperstudio.io/",
+      fit: "for a simple view of your query and the rows it returns",
+    },
+    {
+      name: "HeidiSQL",
+      href: "https://www.heidisql.com/",
+      fit: "for editing MySQL tables on Windows, where moving to the next row saves your change",
+    },
   ],
   guideLink: "Compare TablePlus alternatives",
   performance: tableplusPerformance,

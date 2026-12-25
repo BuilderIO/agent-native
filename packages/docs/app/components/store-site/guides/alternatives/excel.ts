@@ -433,7 +433,7 @@ export const excelAlternatives: AlternativesGuide = {
       ],
       caption: "We finished 20 workbooks in each app.",
     },
-    body: "We changed one cell in each workbook and opened the saved copy in Excel. **Check a copy of your own workbook before you send it.** We saved copies with GridCraft’s web version, a script in LibreOffice Calc and GenOffice Sheets’ command-line tool. Saving from GenOffice Sheets’ window wasn’t tested.\n\nUniver lists Excel import and export as paid features.",
+    body: "**Check a copy in Excel before sending it.** Even a one-cell edit means saving the whole workbook. We reopened copies saved by GridCraft’s web edition, a script in LibreOffice Calc and GenOffice Sheets’ command-line tool. We didn’t test saving from the GenOffice Sheets window.\n\nUniver lists Excel import and export as paid features.",
     evidence: {
       label: "What Univer’s paid version adds",
       href: "https://univer.ai/pricing/",

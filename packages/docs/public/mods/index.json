@@ -1575,7 +1575,7 @@
       "id": "openpencil-spacing-guides",
       "app": "openpencil",
       "title": "Compare gaps",
-      "summary": "Measure the space between pricing cards in pixels before moving anything.",
+      "summary": "Measure the space between shapes in pixels before moving anything.",
       "url": "https://www.agent-native.com/apps/mods/openpencil-spacing-guides/",
       "status": "source",
       "source": {
@@ -2327,7 +2327,7 @@
       "id": "posthog-pin-baseline",
       "app": "posthog",
       "title": "Pin baseline",
-      "summary": "Pin the numbers on a dashboard and see how much each one changes after a refresh.",
+      "summary": "Pin the values of loaded number tiles and see what changes when you refresh the dashboard.",
       "url": "https://www.agent-native.com/apps/mods/posthog-pin-baseline/",
       "status": "source",
       "source": {
@@ -2359,7 +2359,7 @@
       "id": "actual-budget-check-balances",
       "app": "actual-budget",
       "title": "Check balances",
-      "summary": "Compare the balances in a YNAB file with its transactions before you import it.",
+      "summary": "Check account balances against transactions in a full YNAB JSON export before importing it.",
       "url": "https://www.agent-native.com/apps/mods/actual-budget-check-balances/",
       "status": "source",
       "source": {
@@ -2375,7 +2375,7 @@
       "id": "actual-budget-find-repeats",
       "app": "actual-budget",
       "title": "Find possible duplicates",
-      "summary": "List transactions with the same account, payee, date and amount.",
+      "summary": "Spot possible repeat payments and deposits by account, payee, date and amount.",
       "url": "https://www.agent-native.com/apps/mods/actual-budget-find-repeats/",
       "status": "source",
       "source": {
@@ -2783,7 +2783,7 @@
       "id": "cadcraft-total-paths",
       "app": "cadcraft",
       "title": "Total paths",
-      "summary": "Add up path lengths by layer and copy the totals for a cutting estimate.",
+      "summary": "Add up the lengths of lines, arcs, circles and lightweight polylines by layer for a cutting estimate. Blocks are skipped.",
       "url": "https://www.agent-native.com/apps/mods/cadcraft-total-paths/",
       "status": "source",
       "source": {
@@ -2799,7 +2799,7 @@
       "id": "cadcraft-group-circles",
       "app": "cadcraft",
       "title": "Group circles",
-      "summary": "Compare circle diameters and copy center coordinates by layer.",
+      "summary": "Compare standalone circles by diameter and copy their center coordinates by layer.",
       "url": "https://www.agent-native.com/apps/mods/cadcraft-group-circles/",
       "status": "source",
       "source": {
@@ -2911,7 +2911,7 @@
       "id": "effectcraft-find-gaps",
       "app": "effectcraft",
       "title": "Find gaps",
-      "summary": "Jump to stretches of the timeline where no active video or image layer plays.",
+      "summary": "Find gaps in the work area where no visual layer is active.",
       "url": "https://www.agent-native.com/apps/mods/effectcraft-find-gaps/",
       "status": "source",
       "source": {
@@ -2927,7 +2927,7 @@
       "id": "effectcraft-find-busy-frames",
       "app": "effectcraft",
       "title": "Find busy frames",
-      "summary": "Jump to the stretches where the most layers overlap on the timeline.",
+      "summary": "Jump to the parts of the work area where the most visual layers overlap.",
       "url": "https://www.agent-native.com/apps/mods/effectcraft-find-busy-frames/",
       "status": "source",
       "source": {
@@ -3119,7 +3119,7 @@
       "id": "texturecraft-budget-maps",
       "app": "texturecraft",
       "title": "Budget maps",
-      "summary": "Compare how much graphics memory your textures need at full and half resolution.",
+      "summary": "Compare estimated graphics memory use for your textures at full and half resolution.",
       "url": "https://www.agent-native.com/apps/mods/texturecraft-budget-maps/",
       "status": "source",
       "source": {
@@ -3295,7 +3295,7 @@
       "id": "musescore-find-parallels",
       "app": "musescore",
       "title": "Find parallels",
-      "summary": "Step through parallel fifths and octaves between two selected parts.",
+      "summary": "Find parallel fifths and octaves where two parts play single notes starting together.",
       "url": "https://www.agent-native.com/apps/mods/musescore-find-parallels/",
       "status": "desktop"
     },

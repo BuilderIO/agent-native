@@ -130,7 +130,7 @@ export const illustratorAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can VectorCraft turn a picture of my logo into a clean drawing?",
-            a: "Try Image Trace on a sharp, simple picture at the makers’ recommended 1,500 pixels wide or less. At 2,000 pixels wide with 16 Colors, orange in our test photo turned brown and fine details looked speckled. After Expand, one shape on the wing could be recolored.",
+            a: "Try Image Trace on a sharp, simple picture at the makers’ recommended 1,500 pixels wide or less. The butterfly example below shows what a larger photo can look like.",
             sources: [
               [
                 "VectorCraft compared with Illustrator",

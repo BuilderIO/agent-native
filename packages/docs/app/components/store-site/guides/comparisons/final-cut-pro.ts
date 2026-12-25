@@ -275,7 +275,7 @@ export const finalCutPro: GuideData = {
       unranked: true,
       metric: "Opening a project",
       summary:
-        "Shotcut showed a ten-minute project in 1.1 seconds and Kdenlive in 1.2. Final Cut Pro switched to a project in an open library, so we left it out of this comparison.",
+        "Shotcut and Kdenlive both showed the project in just over a second. Final Cut Pro switched projects in an open library, so its time isn’t comparable.",
       method:
         "December 22, 2026 · Three rounds each on an M5 Pro MacBook Pro. Kdenlive and Shotcut draw about the first minute.",
       source: speedNotes,

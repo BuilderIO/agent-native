@@ -58,14 +58,13 @@
     "total": 7,
     "passed": {
       "FilmCraft": 0,
+      "Kdenlive": 0,
       "Shotcut": 0
     },
     "instead": {
       "FilmCraft": "FilmCraft’s web edition (0.21.1) doesn’t support Premiere Pro projects (.prproj)",
+      "Kdenlive": "Kdenlive 26.12.0 on Mac doesn’t support opening Premiere Pro project files (.prproj) directly",
       "Shotcut": "No way to open Premiere Pro projects"
-    },
-    "counts": {
-      "Kdenlive": "0 of 12 timelines exported from Premiere came back right after a small edit in Kdenlive. We made the timelines ourselves. A letter needs files made by other people."
     }
   },
   "capcut": {

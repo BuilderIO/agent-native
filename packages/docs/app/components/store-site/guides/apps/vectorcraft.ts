@@ -32,12 +32,6 @@ export const vectorcraft: AppGuide = {
         license: "/store-preview/apps/CREDITS.txt",
       },
     },
-    {
-      src: "/store-preview/guides/illustrator/vectorcraft-logo.webp",
-      width: 1440,
-      height: 900,
-      alt: "VectorCraft 0.25.3 with a geometric mountain-and-sun logo selected and the Pathfinder panel open beside the artboard",
-    },
   ],
   credits: [
     {
@@ -58,7 +52,7 @@ export const vectorcraft: AppGuide = {
     ],
   },
   headline: "How does VectorCraft feel next to Illustrator?",
-  body: "Like sitting at a colleague's desk. VectorCraft's tools run down the left, and layers and properties sit on the right. **Many of the tools are in familiar places.** It's also young, and some people report crashes and pen strokes that don’t register.",
+  body: "Illustrator users will recognize many of the tools in VectorCraft. **Some users report missed pen strokes and crashes**, which can interrupt a drawing.",
   result:
     "We traced a butterfly photo and changed the color of one patch on its wing. The trace used 16 colors; the orange turned brown and fine details looked speckled.",
   snag: "Effects and some brushes arrive in VectorCraft as plain shapes. It can save .ai too, but layers and effects may not survive the trip. Its makers call it about 70% ready for professional work.",
@@ -149,6 +143,32 @@ export const vectorcraft: AppGuide = {
   original: "illustrator",
   studies: {},
   stories: [
+    {
+      kind: "story",
+      id: "logo",
+      heading: "Can you build a logo out of simple shapes?",
+      blocks: [
+        {
+          text: [
+            "Yes. Our logo has two mountains and a sun inside a ring. **Each part is still its own shape**, so you can move the sun or recolor one mountain without redrawing the rest. When you want a single outline, Pathfinder joins shapes together or cuts one out of another. The panel has the name Illustrator users will look for.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "VectorCraft",
+              src: "/store-preview/guides/illustrator/vectorcraft-logo.webp",
+              alt: "VectorCraft 0.25.3 with a geometric mountain-and-sun logo selected and the Pathfinder panel open beside the artboard",
+              width: 1440,
+              height: 900,
+            },
+          ],
+        },
+        {
+          text: ["Send the finished logo as an SVG or PDF."],
+        },
+      ],
+    },
     {
       kind: "images",
       id: "trace-a-photo",

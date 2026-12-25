@@ -215,14 +215,14 @@ const esES = {
       "figcraft-swatch-pinning": {
         task: "Ten los colores de tu marca a un clic",
         workflow:
-          "Selecciona una capa y abre su selector de color de Fill. Haz clic derecho en una muestra y elige Pin swatch. Las muestras fijadas pasan al principio y ganan un contorno, como la gris del clip. Haz clic en cualquier muestra para aplicarla. Para dejar de fijar una, haz clic derecho en ella y elige Unpin swatch.",
+          "Selecciona una capa y abre su selector de color de Fill. Haz clic derecho en una muestra y elige Pin swatch. Las muestras fijadas pasan al principio y ganan un contorno, como las de color verde azulado, índigo y rojo de aquí. Haz clic en cualquier muestra para aplicarla. Para dejar de fijar una, haz clic derecho en ella y elige Unpin swatch.",
         alt: "Un selector de color con tres muestras fijadas y con contorno al principio de la cuadrícula, y el menú Pin swatch abierto.",
       },
       "figcraft-export-presets": {
-        task: "Añade formatos de exportación desde un solo menú Presets",
+        task: "Exporta un póster en tres tamaños PNG",
         workflow:
-          "Selecciona una capa y haz clic en + junto a Export para añadir PNG 1x. Abre Presets y elige los demás formatos que quieras, como SVG. La sección Export se actualiza con los formatos elegidos. Pulsa Escape para cerrar el menú, o usa Undo para quitar los ajustes de exportación.",
-        alt: "Un rectángulo gris de muestra seleccionado en FigCraft, con PNG 1x y SVG activados en el menú Presets de Export.",
+          "Selecciona Festival poster y haz clic en + junto a Export. Abre Presets y elige PNG 1x, 2x, 3x. Obtienes tres filas, con los sufijos @2x y @3x en los tamaños mayores. Haz clic en Export Festival poster. Para quitar el conjunto, vuelve a elegir su entrada marcada, o deshaz tu última elección.",
+        alt: "Un póster de festival seleccionado, con filas de exportación PNG a 1x, 2x y 3x bajo un botón Presets cerrado.",
       },
       "code-server-modern-workbench": {
         task: "Pregunta por una función sin salir de ella",
@@ -379,14 +379,14 @@ const esES = {
       "figcraft-compare-gaps": {
         task: "Mide los espacios entre tarjetas",
         workflow:
-          "Selecciona una fila de capas hermanas o el marco que las rodea y elige View → Compare gaps. Lee las distancias entre capas vecinas. En el clip, el último espacio mide 40 píxeles mientras los demás miden 24, así ves exactamente dónde la fila pierde su ritmo.",
+          "Selecciona una fila de capas hermanas o el marco que las rodea y elige View → Compare gaps. Lee las distancias entre tarjetas vecinas. Aquí el último espacio mide 36 píxeles mientras los demás miden 24, así ves exactamente dónde la fila pierde su ritmo.",
         alt: "Cuatro tarjetas de producto con espacios de 24, 24 y 36 píxeles y la última distancia marcada en rojo.",
       },
       "figcraft-merge-shades": {
         task: "Unifica colores casi idénticos",
         workflow:
           "Selecciona el marco que quieres limpiar y elige Edit → Merge shades. FigCraft agrupa los colores similares y sugiere el tono más común de cada grupo. Elige otra muestra si tu sistema de diseño especifica una y revisa los grupos antes de fusionar.",
-        alt: "Tres rectángulos azules de muestra seleccionados en FigCraft, con el panel Merge shades mostrando 2 tonos similares (#2563EB marcado) y dejando aparte el azul más claro.",
+        alt: "Un panel financiero con grupos de muestras grises, moradas y verdes similares en el panel Merge shades.",
         link: "Cómo los diseñadores de Figma tratan los colores casi idénticos",
       },
       "figcraft-explode-layers": {
@@ -526,10 +526,10 @@ const esES = {
         alt: "En VS Code, tres carteles de faros y tres archivos de código comparten un lienzo. Unas líneas unen index.html con los dos archivos que carga. La vista se acerca al cartel de Heceta Head y vuelve a alejarse.",
       },
       "openpencil-spacing-guides": {
-        task: "Comprueba el espaciado entre planes de precios",
+        task: "Mide los espacios entre las formas de una fila",
         workflow:
-          "Selecciona juntas las tarjetas de precios y elige View → Compare gaps o pulsa Alt+Shift+R. Lee las distancias en píxeles entre tarjetas adyacentes. Si la mayoría coincide, la excepción destaca. Compara los espacios a ambos lados del plan destacado antes de moverlo.",
-        alt: "Una fila de cuatro tarjetas de precios seleccionadas juntas con el plan Pro destacado.",
+          "Selecciona juntas las formas y elige View → Compare gaps o pulsa Alt+Shift+R. Lee las distancias en píxeles entre formas contiguas. Los espacios iguales llevan etiquetas grises y el que es distinto, una roja. Comprueba qué forma está fuera de lugar antes de moverla.",
+        alt: "Cuatro cuadrados de colores seleccionados en fila, con etiquetas grises en dos espacios de 24 píxeles y una roja en uno de 40 píxeles.",
       },
       "openpencil-stress-test-text": {
         task: "Encuentra texto que desborda un diseño traducido",
@@ -577,7 +577,7 @@ const esES = {
         task: "Unificar colores de relleno casi idénticos en un SVG",
         workflow:
           "Elige Merge shades en el menú de SVG-Edit. Revisa la vista previa y desmarca los rellenos sólidos que quieras mantener separados. Pulsa Merge para aplicar los grupos marcados o Esc para cancelar. Con Deshacer recuperas todos los tonos en un paso.",
-        alt: "El cuadro Merge shades de SVG-Edit agrupa los colores similares de un cartel de May Milton.",
+        alt: "El cuadro Merge shades de SVG-Edit agrupa cinco formas de tres azules parecidos.",
       },
       "squoosh-limit-size": {
         task: "Comprime un JPEG para ajustarlo a un límite de 50 KB",
@@ -703,6 +703,10 @@ const esES = {
           "2": "Revisar el esquema",
         },
       },
+      lightcraft: {
+        overview:
+          "LightCraft es una alternativa gratuita y de código abierto a Lightroom para ordenar una sesión y editar fotos sin modificar los originales. Amplía dos tomas a la vez o alterna entre ellas con el mod opcional Comparación parpadeante para ver cuál es más nítida. Puedes guardar tus elegidas en una hoja de contactos en PDF con los nombres de archivo, lista para imprimir.\n\nPara archivos RAW o un catálogo de Lightroom Classic, usa la versión independiente de LightCraft. Las colecciones inteligentes pasan a ser álbumes normales que ya no se actualizan solos. Pusimos la descarga en pausa porque la edición web se cerró repetidamente al exportar archivos RAW grandes.",
+      },
     },
     modNames: {
       "excalidraw-run-diagram": "Reproducir diagrama",
@@ -800,9 +804,9 @@ const esES = {
       "drawdb-find-unindexed-keys":
         "Encuentra claves externas sin un índice que coincida.",
       "actual-budget-check-balances":
-        "Compara los saldos de un archivo de YNAB con sus movimientos antes de importarlo.",
+        "Compara los saldos de las cuentas con los movimientos en una exportación JSON completa de YNAB antes de importarla.",
       "actual-budget-find-repeats":
-        "Muestra movimientos con la misma cuenta, beneficiario, fecha e importe.",
+        "Detecta posibles pagos e ingresos repetidos por cuenta, beneficiario, fecha e importe.",
       "stackedit-paste-table":
         "Pega un rango de celdas en el editor para crear una tabla Markdown.",
       "stackedit-check-anchors":
@@ -874,9 +878,9 @@ const esES = {
       "designcraft-weigh-copies":
         "Estima el peso del papel de un ejemplar o de toda la tirada.",
       "cadcraft-total-paths":
-        "Suma las longitudes de los trazados por capa y copia los totales para presupuestar el corte.",
+        "Suma las longitudes de líneas, arcos, círculos y polilíneas ligeras por capa para presupuestar el corte. Los bloques se omiten.",
       "cadcraft-group-circles":
-        "Compara los diámetros de los círculos y copia las coordenadas de los centros por capa.",
+        "Compara los círculos sueltos por diámetro y copia las coordenadas de sus centros por capa.",
       "filmcraft-copy-chapters":
         "Previsualiza los marcadores de la línea de tiempo como capítulos de YouTube y copia las marcas de tiempo.",
       "filmcraft-zoom-clicks":
@@ -894,9 +898,9 @@ const esES = {
       "materialcraft-trace-impact":
         "Consulta la ruta más corta desde el nodo seleccionado hasta cada salida afectada.",
       "effectcraft-find-gaps":
-        "Salta a los tramos de la línea de tiempo donde no hay ninguna capa activa de vídeo o imagen.",
+        "Encuentra huecos en el área de trabajo donde no hay ninguna capa visual activa.",
       "effectcraft-find-busy-frames":
-        "Salta a los tramos de la línea de tiempo donde se superponen más capas.",
+        "Salta a las partes del área de trabajo donde se superponen más capas visuales.",
       "notecraft-show-backlinks":
         "Salta a los párrafos de otras páginas que enlazan con la página actual.",
       "notecraft-find-broken-links":
@@ -922,7 +926,7 @@ const esES = {
       "texturecraft-check-seams":
         "Encuentra bordes que no encajan y podrían dejar costuras visibles al repetir una textura.",
       "texturecraft-budget-maps":
-        "Compara cuánta memoria gráfica necesitan tus texturas a resolución completa y a la mitad.",
+        "Compara la memoria gráfica estimada que usan tus texturas a resolución completa y a la mitad.",
       "photocraft-keep-the-warp":
         "Mantén una deformación de 4 × 2, 2 × 4 o 4 × 4 al usar Replace Contents en un objeto inteligente.",
       "photocraft-check-fringes":
@@ -942,7 +946,7 @@ const esES = {
       "pireel-correct-all":
         "Reemplaza el texto repetido dentro de cada subtítulo sin alterar los tiempos.",
       "musescore-find-parallels":
-        "Recorre las quintas y octavas paralelas entre dos partes seleccionadas.",
+        "Encuentra quintas y octavas paralelas donde dos partes tocan notas sueltas que empiezan a la vez.",
       "musescore-check-page-turns":
         "Encuentra los cambios de página en los que el músico no tiene tiempo suficiente para pasarla.",
       "audacity-detect-plosives":
@@ -1017,7 +1021,7 @@ const esES = {
       "univer-quick-pivot":
         "Elige cómo agrupar las ventas por región y mes, y pon los totales en una hoja nueva.",
       "posthog-pin-baseline":
-        "Fija los números de un panel y consulta cuánto cambia cada uno tras una actualización.",
+        "Fija los valores de las tarjetas numéricas cargadas y mira qué cambia al actualizar el panel.",
       "univer-keep-latest":
         "Conserva la fila más reciente de cada ID y guarda las anteriores como referencia.",
       "design-check-tap-zones":
@@ -1055,7 +1059,7 @@ const esES = {
       "openpencil-remap-fonts":
         "Cambia de tipografía y elige sustitutos para los grosores que faltan.",
       "openpencil-spacing-guides":
-        "Mide el espacio entre tarjetas de precios en píxeles antes de mover nada.",
+        "Mide el espacio entre formas en píxeles antes de mover nada.",
       "openpencil-stress-test-text":
         "Previsualiza etiquetas más largas y con acentos en una copia de tu marco para detectar texto cortado antes de traducir.",
       "openslide-agent-mentions":
@@ -1224,7 +1228,7 @@ const esES = {
     photocraftIntro:
       "Edita fotos con capas y máscaras. Añade a PhotoCraft en Agent-Native un separador que puedes arrastrar para comparar tus cambios con una versión anterior.",
     modDetail: {
-      about: "Más sobre {{app}}",
+      about: "Sobre {{app}}",
       more: "Más mods para {{app}}",
       alternativeInfo:
         "{{app}} es una alternativa de código abierto a {{product}}. Descárgala gratis y personalízala con Agent-Native.",

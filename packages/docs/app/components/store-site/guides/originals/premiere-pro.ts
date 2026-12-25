@@ -54,17 +54,39 @@ export const premierePro: OriginalGuide = {
   plans:
     "Premiere Pro costs $22.99 a month in the US on a yearly plan, billed monthly. Checked December 2026.",
   choices: [
-    [
-      "Flowblade",
-      "https://github.com/jliljebl/flowblade",
-      "for a full editor on Linux",
-    ],
-    [
-      "LosslessCut",
-      "https://github.com/mifi/lossless-cut",
-      "for trimming long recordings without losing quality",
-    ],
+    {
+      name: "Flowblade",
+      href: "https://github.com/jliljebl/flowblade",
+      fit: "for a full editor on Linux",
+    },
+    {
+      name: "LosslessCut",
+      href: "https://github.com/mifi/lossless-cut",
+      fit: "for trimming long recordings without losing quality",
+    },
   ],
   guideLink: "Best free Premiere Pro alternatives in 2027",
-  studies: [],
+  studies: [
+    {
+      kind: "images",
+      id: "filmcraft-vertical",
+      heading: "Will the title and subject both fit a phone screen?",
+      body: "**Filling a vertical frame with a wide shot cuts away about two thirds of its width.** In FilmCraft for Mac, the Vertical workspace shows whether the title still fits. The makers call automatic reframing approximate, so check that the subject stays in view throughout.",
+      images: [
+        {
+          label: "FilmCraft for Mac",
+          src: "/store-preview/guides/filmcraft/vertical-filmcraft.webp",
+          alt: "A vertical aurora video in FilmCraft with a three-line title",
+        },
+      ],
+      credit: [
+        "Footage: ",
+        {
+          text: "Alexander Gerst's Earth timelapses",
+          href: "https://commons.wikimedia.org/wiki/File:Alexander_Gerst%E2%80%99s_Earth_timelapses_(2017_reissue).webm",
+        },
+        ", European Space Agency, CC BY-SA 3.0 IGO.",
+      ],
+    },
+  ],
 };

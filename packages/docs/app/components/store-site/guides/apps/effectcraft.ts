@@ -92,6 +92,33 @@ export const effectcraft: AppGuide = {
     ],
   ],
   original: "after-effects",
+  stories: [
+    {
+      kind: "story",
+      id: "easing",
+      heading: "Can you make a movement speed up and slow down?",
+      blocks: [
+        {
+          text: [
+            "Yes. EffectCraft has a Graph Editor, and it sits below the picture as it does in After Effects. **The line shows how fast something is moving at each moment.** In the EffectCraft picture near the top of this page, a dot slides across the screen. The peak in the middle is where it’s going fastest, and the flat ends are where it starts and stops.",
+          ],
+        },
+        {
+          text: [
+            "The After Effects graph beside it shows something else: the size of one bar as it grows, not its speed. If you don’t want to touch a graph at all, EffectCraft’s documentation lists Easy Ease, which softens the start and end for you.",
+          ],
+        },
+      ],
+      credit: [
+        "Source: ",
+        {
+          text: "what EffectCraft supports",
+          href: "https://github.com/storytold/effectcraft/blob/main/README.md",
+        },
+        ".",
+      ],
+    },
+  ],
   studies: {},
   verdict: {
     intro:
