@@ -12,13 +12,14 @@ export const datagrip: GuideData = {
       {
         id: "browse-tables",
         name: "Browse and filter table data",
-        values: ["unknown", "verified", "verified"],
-        note: "In DBeaver and DbGate, you can open a table, scroll its rows, and sort and filter them without writing SQL. We haven’t confirmed this in DataGrip.",
+        values: ["verified", "verified", "verified"],
+        note: "In DBeaver and DbGate, you can open a table, scroll its rows, and sort and filter them without writing SQL. In DataGrip 2026.3.2, the arrows in a column header sort the column (clicking the name only selects it), and a cell’s Filter by menu filters the whole table without typing SQL. Its header filter icon only filters the rows already loaded (500 in our check).",
         sources: [
           "",
           "https://github.com/dbeaver/dbeaver/wiki/Data-Editor",
           "https://github.com/dbgate/dbgate/blob/a2b36ee098b586811c89d5dcbe454c44023ee389/packages/web/src/datagrid/DataGridCore.svelte#L2448-L2520",
         ],
+        tested: [0],
       },
       {
         id: "completion",
