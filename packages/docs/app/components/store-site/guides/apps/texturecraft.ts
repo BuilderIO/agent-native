@@ -217,9 +217,11 @@ export const texturecraft: AppGuide = {
         href: "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/manage-parameters/parameter-presets",
       },
     ],
-    [
-      "Pictures: This is TextureCraft 0.7.4 on Mac; the other Mac pictures are rendered and baked with its command-line tool.",
-    ],
+  ],
+  credits: [
+    {
+      text: "Pictures: This is TextureCraft 0.7.4 on Mac; the other Mac pictures are rendered and baked with its command-line tool.",
+    },
   ],
   original: "substance-3d-painter",
   studies: {},
