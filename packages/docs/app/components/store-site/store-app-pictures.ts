@@ -11,7 +11,7 @@ import type { App } from "./store-content";
 
 export type AppPicture = Omit<GuideSlide, "caption" | "clip"> & {
   clip?: Omit<StudyClip, "caption">;
-  /** What the page has to say so the picture doesn’t mislead: it shows our own build with mods, or the Mac app when Get installs the web edition. */
+  /** Said with the credits: the picture shows our own build with mods, or the Mac app when Get installs the web edition. */
   note?: "ownBuild" | "macApp";
   /** Opens the gallery, ahead of the listing pictures. */
   lead?: boolean;
@@ -22,7 +22,7 @@ export type AppPicture = Omit<GuideSlide, "caption" | "clip"> & {
  * listing ones. Leave out failures, older versions, single mods and anything
  * that repeats a listing picture. An entry with a listing picture’s own address
  * gives that picture its description and credit. A credit written into a guide’s caption goes
- * in `credit` here, because the app page shows no captions.
+ * in `credit` here. The page lists it at the bottom.
  */
 const pictures: Record<string, AppPicture[]> = {
   figcraft: [

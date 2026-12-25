@@ -153,10 +153,8 @@ const jaJP = {
     cliSetup: "スキルと CLI のガイドを読む",
     cliTerminal: "ターミナル",
     cliSkills: "エージェントスキル",
-    macApp:
-      "これは Mac 版の {{app}} です。ストアからインストールされるのはウェブ版です。",
-    ownBuild:
-      "これは Mod を加えた当社独自ビルドの {{app}} で、配布されているそのままのものではありません。",
+    macApp: "Mac版アプリ。",
+    ownBuild: "MODを加えた独自ビルドです。",
     fullComparison: "詳しい比較を見る",
     modsIntro:
       "Mod を使うと、機能を追加したり、アプリの見た目や動作を変えたりできます。",

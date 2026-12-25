@@ -91,7 +91,7 @@ it("plays an app’s clip in place of its first picture only", () => {
     expect(page.querySelector(`img[src="${src}"]`)).not.toBeNull();
 });
 
-it("shows the credit for each app clip’s sample under the pictures", async () => {
+it("shows the credit for each app clip’s sample at the bottom of the page", async () => {
   const real =
     await vi.importActual<typeof import("./store-app-clips")>(
       "./store-app-clips",
@@ -418,7 +418,7 @@ it("keeps the button on show while a clip someone asked for is tried again", asy
   expect(moving(videos)).toEqual([true]);
 });
 
-it("opens FigCraft on one picture at a time, with every clip’s credit", async () => {
+it("opens FigCraft on one picture at a time, with its credits at the bottom", async () => {
   const real =
     await vi.importActual<typeof import("./store-app-clips")>(
       "./store-app-clips",
@@ -439,12 +439,20 @@ it("opens FigCraft on one picture at a time, with every clip’s credit", async 
   const cards = thumbnails.item(1);
   fireEvent.click(cards);
   expect(cards.getAttribute("aria-pressed")).toBe("true");
-  expect(figure?.textContent).toContain("store.ownBuild");
-  expect(figure?.textContent).toContain("horses near Venus, Texas");
+  // oracle-change: Pictures show no text. Their credits and notes are in the list at the bottom.
+  expect(figure?.textContent).toBe("");
   const resize = thumbnails.item(2);
   fireEvent.click(resize);
   expect(resize.getAttribute("aria-pressed")).toBe("true");
-  expect(figure?.textContent).toContain("store.ownBuild");
-  expect(figure?.textContent).toContain("Cleveland Museum of Art");
+  expect(figure?.textContent).toBe("");
+  const lines = [...container.querySelectorAll("li")].map(
+    (line) => line.textContent,
+  );
+  const cardsLine = lines.find((line) => line.startsWith("2/5"));
+  expect(cardsLine).toContain("horses near Venus, Texas");
+  expect(cardsLine).toContain("store.ownBuild");
+  const resizeLine = lines.find((line) => line.startsWith("3/5"));
+  expect(resizeLine).toContain("Cleveland Museum of Art");
+  expect(resizeLine).toContain("store.ownBuild");
   screen.getByRole("link", { name: "Read our FigCraft review" });
 });
