@@ -337,7 +337,7 @@ const siteClips: Record<string, ModClip> = {
     alone: {
       poster:
         "/store-preview/mods/openpencil-merge-shades-result.webp?v=f3c56f41af",
-      alt: "Three blue Harbor sample swatches selected in OpenPencil with an amber accent beside them. Choosing Edit and Merge shades unifies their mixed fills to 2563EB at 100%, then Undo restores the original shades.",
+      alt: "Three blue Harbor sample swatches in OpenPencil with an amber accent below them. Selecting all three and choosing Edit and Merge shades unifies their mixed fills to 2563EB at 100%, then Undo restores the original shades.",
     },
   },
   "excalidraw-export-grid": {
@@ -348,6 +348,16 @@ const siteClips: Record<string, ModClip> = {
       poster:
         "/store-preview/mods/excalidraw-export-grid-result.webp?v=1338ed23d3",
       alt: "A rounded rectangle and an ellipse in Excalidraw’s Export image preview. Turning on Include grid adds light grid lines behind the shapes, then turning it off removes them.",
+    },
+  },
+  "lightcraft-focus-peaking": {
+    src: "/store-preview/mods/lightcraft-focus-peaking.mp4?v=a398734287",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/lightcraft-focus-peaking-result.webp?v=904a30fa6c",
+      alt: "A sample photo of evergreen trees reflected in a lake, open in LightCraft’s Loupe. Choosing View, Loupe Overlay and Focus Peaking marks tree edges and water reflections in amber, then the marks are turned off.",
     },
   },
   "openslide-loop-slides": {

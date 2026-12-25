@@ -279,8 +279,8 @@ const esES = {
       "lightcraft-focus-peaking": {
         task: "Comprueba qué detalles han salido nítidos",
         workflow:
-          "Abre una foto en Loupe y elige View → Loupe Overlay → Focus Peaking. En este paisaje de los Teton, el color ámbar recorre las cumbres, los bordes de las nubes y la orilla del río. Pulsa Z para ampliar y vuelve a pulsarla para alejar. Las marcas siguen el desplazamiento y el zoom. Pulsa Esc para desactivarlas. La foto y sus ediciones no cambian.",
-        alt: "Una foto en blanco y negro de la cordillera Teton bajo nubes densas, con finas marcas de color ámbar en las cumbres, las crestas, los bordes de las nubes y el río.",
+          "Abre una foto en Loupe y elige View → Loupe Overlay → Focus Peaking. Las marcas de color ámbar recorren los bordes más nítidos de los árboles y los reflejos del agua, mientras que las zonas más suaves quedan sin marcar. Pulsa Esc para desactivarlas. La foto y sus ediciones no cambian.",
+        alt: "Una foto de paisaje en LightCraft con árboles de hoja perenne reflejados en un lago y marcas de enfoque de color ámbar en los bordes de los árboles y en los reflejos del agua.",
       },
       "lightcraft-blink-compare": {
         task: "Alterna entre dos versiones de la foto de una montaña",
