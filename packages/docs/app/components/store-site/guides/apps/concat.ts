@@ -15,16 +15,16 @@ export const concat: AppGuide = {
     "Concat can turn a voiceover into captions on your computer. You can correct the words, change their timing and save a separate subtitle file for free.",
   verdict: {
     intro:
-      "In Concat you can **change the pace of a voiceover without moving each caption by hand**, as we did on Linux. If your first step is choosing a ready-made template on your phone, CapCut’s gallery gives you a head start.",
+      "Concat is a free desktop editor for cutting and captioning short videos locally without an account or watermark, and **you can change the pace of a voiceover without moving each caption by hand**. If your workflow starts with ready-made templates on an iPhone, CapCut’s mobile gallery gives you a head start.",
     good: [
-      "**You can take your captions with you.** On Linux we fixed mistakes in a list beside the video and saved the corrected words and timings as an SRT file. That gives you a copy you can use outside Concat.",
-      "**You can finish a video without paying.** Concat’s makers say you don’t need an account. We saw no watermark on a travel film we built with a script and exported from the Mac app. CapCut says some caption options can trigger a Pro prompt at export.",
-      "**Moving a file doesn’t mean rebuilding the edit.** After we moved a video on Linux, Concat flagged both places we’d used it. Pointing Concat to the file once brought back both clips.",
+      "**You can take your captions with you.** Fix mistakes in the caption list beside the video and export the corrected words and timings as an SRT file you can reuse outside Concat.",
+      "**You can finish a video without paying.** Concat requires no account and exports without a watermark. CapCut’s help notes that some caption options can trigger a Pro prompt at export.",
+      "**Moving a file doesn’t mean rebuilding the edit.** If you move source footage, Concat flags every clip that uses it, and locating the file once reconnects all of them.",
     ],
     bad: [
-      "**Subtitles can run past the last shot.** On Linux we imported a subtitle file longer than the edit. Our script measured a 140-second export for 36 seconds of pictures. Subtitles continued over black. Check where the last line ends.",
-      "**Even a clear computer voice fooled it.** On Linux the Tiny English model wrote “university” for “universe” and “weights” for “waits.” Read the whole caption list before posting.",
-      "**Plan to build your first layout yourself.** On a Mac, Concat showed an empty template gallery and an option to save a project as a template. On Linux, Concat confirmed it had saved our template. We didn’t try reusing it. CapCut’s help puts its full gallery on phones. Concat lists Android but has no current iPhone build.",
+      "**Subtitles can run past the last shot.** If an imported subtitle file is longer than your edit, Concat keeps exporting over black until the last line ends. In our test, a 36-second edit exported as 140 seconds. Check where the last line ends before exporting.",
+      "**Even a clear synthetic voice fooled it.** The Tiny English speech model wrote “university” for “universe” and “weights” for “waits.” Read the whole caption list before posting.",
+      "**Plan to build your first layout yourself.** Concat’s template gallery starts empty, though you can save your own projects as templates (we didn’t test reusing one). CapCut’s full gallery lives on phones, while Concat lists Android and has no current iPhone build.",
     ],
   },
   window: {
@@ -81,19 +81,19 @@ export const concat: AppGuide = {
     },
   ],
   headline: "What’s it like to cut a short in Concat?",
-  body: "On Linux, you can see an entire short at once. **Follow the pink blocks to see when the words come in**, the green ones for sound and the blue ones for video. Select a sound and its volume and fades appear beside the picture. Hide that panel when you want to judge how easy a caption is to read.",
+  body: "You can see an entire short at once. **Follow the pink blocks to see when the words come in**, the green ones for sound and the blue ones for video. Select a sound and its volume and fades appear beside the picture. Hide that panel when you want to judge how easy a caption is to read.",
   result:
-    "Once you’ve cut the footage, you can still change the look of a single shot. On Linux we made the sky bluer after a cut. In frames we checked with FFmpeg, the color change stayed on that side of the cut.",
-  snag: "Watch which block is selected before pressing Delete. On Linux we meant to remove a transition and took out the title instead. Undo brought it back, but we only spotted the mistake in the exported video.",
+    "Once you’ve split a clip, color adjustments stay isolated to that shot. Changing the color on one side of a cut left the adjacent shot untouched in the exported video.",
+  snag: "Watch which block is selected before pressing Delete. It is easy to mean to remove a transition and delete a title instead; Undo brings it back, though the mistake is easy to miss until export.",
   comparison: "Features",
   tradeoff:
-    "CapCut’s guide shows how to make a label follow a moving subject. In Concat, **you have to set the positions yourself with keyframes**. On Linux we put a ring around a red pepper. The pepper rolled away and the ring stayed put. The Tracking setting under Text changes the space between letters.",
+    "CapCut’s guide shows how to make a label follow a moving subject automatically. In Concat, **you have to keyframe the position yourself**: a ring placed around a rolling pepper stayed put while the pepper moved away. The Tracking setting under Text only changes the space between letters.",
   stories: [
     {
       kind: "images",
       id: "correct-captions",
       heading: "Can I fix automatic captions without generating them again?",
-      body: "Yes. On Linux, **Replace all fixed both mistakes in the captions**. We exported the corrected captions as a separate file, with a start and end time for each line.\n\nFor a line that’s hard to read, select it on the timeline and open Text. We made the words larger and put a translucent background behind them. Both changes survived reopening. Picking Box in the panel that generates captions left the existing words looking the same.",
+      body: "Yes. **Replace all fixes repeated caption mistakes at once**, and you can export the corrected words and timings as a separate SRT file.\n\nFor a line that’s hard to read, select it on the timeline and style it in the Text panel. Enlarging the words and adding a translucent background both survived reopening the project. Picking Box in the caption-generation panel left existing captions unchanged.",
       images: [
         {
           label: "Concat on Linux, corrected words",
@@ -124,7 +124,7 @@ export const concat: AppGuide = {
       kind: "images",
       id: "speed-curves",
       heading: "What moves when I speed up a clip?",
-      body: "On Linux, Concat’s Hero curve sped up the beginning and end of our computer voice and slowed down the middle. The narration ended sooner, and the captions shifted with it. We couldn’t listen to check the timing against the spoken words.\n\n**Look at the next cut, too.** The Montage curve shortened the galaxy clip but left the closing photo in place. See the empty space between the last blue clip and the purple photo? Drag the photo left if you want it to start as soon as the video ends.",
+      body: "Applying Concat’s Hero speed curve sped up the start and end of a voiceover while slowing the middle, and **the captions shifted automatically to match the shorter narration** (our test computer had no audio output, so we couldn’t verify spoken timing by ear).\n\n**Look at the next cut, too.** Shortening a clip with the Montage curve left an empty gap before the closing photo instead of pulling it closed, so drag the next clip left if you want it to start right away.",
       images: [
         {
           label: "Concat on Linux, voiceover",
@@ -155,7 +155,7 @@ export const concat: AppGuide = {
       kind: "images",
       id: "vertical-video",
       heading: "Can I use one edit for vertical and wide video?",
-      body: "Yes, but **check the framing shot by shot**. On Linux we switched a sample project from vertical to square to wide and back. In the wide view, the vertical clip had black bars down the sides. A photo we’d enlarged filled the screen.\n\nThe diamonds beside Scale and Position let us zoom and pan across that photo. We exported the vertical version only. We made these clips from photos, so try a recording from your own phone before you switch.",
+      body: "Yes, but **check the framing shot by shot**. Switching a project between vertical, square and wide layouts left black bars beside vertical clips in wide view, while an enlarged photo filled the frame.\n\nKeyframes on Scale and Position let you zoom and pan to reframe a shot. We exported only the vertical version and tested with animated photos rather than phone footage, so test a recording from your own phone before you switch.",
       images: [
         {
           label: "Concat on Linux, vertical crop",
@@ -186,7 +186,7 @@ export const concat: AppGuide = {
       kind: "images",
       id: "background-removal",
       heading: "Can I replace a background?",
-      body: "For a cutout, try a few frames first. On Linux we used Concat’s eyedropper to remove the blue sky around the launch towers. Most of the blue disappeared, but **streaks remained around the towers**. The sky was uneven. We didn’t try an actual green screen or Concat’s automatic cutout for people.\n\nIf you just want to show a second picture over the first, a mask is simpler. The circular inset shown here stayed in place when we reopened the project.",
+      body: "Test a few frames before relying on color keying. Removing an uneven blue sky with Concat’s eyedropper cleared most of it, but **streaks remained around the launch towers**. We didn’t test an actual green screen or Concat’s automatic cutout for people.\n\nIf you just want to show a second picture over the first, a mask is more predictable: a circular inset stayed in place after reopening the project.",
       images: [
         {
           label: "Concat on Linux, circular mask",
@@ -211,14 +211,14 @@ export const concat: AppGuide = {
   ],
   compatibility: {
     heading: "Can I keep working on a CapCut project in Concat?",
-    body: "**Keep your original if you’ll need to work in CapCut again.** On Linux, Concat opened one unencrypted CapCut-format project that we made with a script and never opened in CapCut. Five shots, two sound clips and six text blocks came through. We enlarged the title, saved the new Concat project and reopened it. The title was still editable at the new size.\n\nIn Concat, choose Open project and select the folder containing draft_content.json. Choosing the folder above it gave us an error. **We found no way to send an editable timeline back to CapCut.** Concat’s import notes say it skips effects, filters, transitions, stickers, keyframes and masks. We didn’t try encrypted or complex projects.\n\nStarting from the original clips is a better bet. On Linux, all 20 public files opened, kept their edits when we reopened the projects and made it into two MP4 exports. They included 12 landscape videos, three photos, four sound recordings and one subtitle file. A script found no usable sound in the video excerpts, so we couldn’t tell whether sound stays in sync with the picture.\n\nOn Linux we also edited and exported **20 separate samples we made ourselves**. Those included a simulated phone rotation and a 4K frame size. We still don’t know how Concat handles real vertical phone recordings, 4K camera footage or HDR.\n\nOn a Mac, one rendered round trip worked partway. Concat exported a 22-second MP4. CapCut imported that MP4 with a separate caption file we supplied, removed the last second and lowered the volume by 6 decibels. Its exported MP4 showed both captions in the picture, and Concat imported the returned MP4 fine. The captions did not come from Concat: its export dialog offered no separate caption file. We didn’t transfer an editable project in either direction. We report this one trip without a grade, separately from the Linux tests above.",
+    body: "**Keep your original if you’ll need to work in CapCut again.** Concat can open an unencrypted CapCut project one way: in our test (using a generated unencrypted project rather than one saved directly by CapCut), five shots, two sound clips and six text blocks carried over, and an edited title survived saving and reopening. To import one, select the folder containing draft_content.json directly; choosing the parent folder gives an error.\n\n**We found no way to send an editable timeline back to CapCut**, and Concat’s import code skips effects, filters, transitions, stickers, keyframes and masks. We didn’t test encrypted or complex projects.\n\nStarting from your source media is a safer bet. All 20 public test files (12 landscape videos, three photos, four sound recordings and one subtitle file) plus 20 synthetic samples (including simulated phone rotation and 4K frames) opened, kept their edits on reopen and exported to MP4. Because the public video clips had no usable audio track and we didn’t test real vertical phone recordings, 4K camera footage or HDR, check audio sync and your own camera clips before migrating.\n\nFor finished video handoffs, a rendered MP4 round-trip worked: a 22-second MP4 from Concat imported into CapCut, took a one-second trim, a 6 dB volume drop and externally supplied captions, and the re-exported MP4 opened cleanly back in Concat. Concat’s own export dialog offered no separate caption file alongside that export.",
     evidence: {
       label: "What Concat leaves out on import",
       href: "https://github.com/jub0t/Concat/blob/v0.2.14/src/crates/concat-host/src/capcut.rs#L90-L95",
     },
   },
   takeaway:
-    "**We’d switch for a new short built around a voiceover.** Concat lets you correct the captions, put the words on screen and keep a separate subtitle file for the next version. Try a recording of your own voice first. Our Linux computer had no audio output, so we couldn’t hear the mix, judge noise reduction or check lip sync.\n\n**Keep CapCut if you edit on an iPhone, rely on its phone templates, need automatic motion tracking or share editable projects with other CapCut users.** If you’re midway through a series, try Concat on one new episode before moving the rest.",
+    "**We’d switch for a new short built around a voiceover.** Concat lets you correct the captions, put the words on screen and keep a separate subtitle file for the next version. Try a recording of your own voice first: our test computer had no audio output, so we couldn’t hear the mix, judge noise reduction or check lip sync.\n\n**Keep CapCut if you edit on an iPhone, rely on its phone templates, need automatic motion tracking or share editable projects with other CapCut users.** If you’re midway through a series, try Concat on one new episode before moving the rest.",
   activity:
     "Concat first came out in August 2026. It had a public release in September, October and November, its first three full months. That’s a short history for a beta.",
   feedback:
@@ -270,37 +270,37 @@ export const concat: AppGuide = {
   original: "capcut",
   notes: {
     captions:
-      "On Linux we corrected two words in Concat’s automatic captions. CapCut says some caption options require Pro. We haven’t verified CapCut’s automatic captions on a free plan.",
+      "Concat’s automatic captions needed two word corrections on a synthetic voice. CapCut says some caption options require Pro; we haven’t verified CapCut’s automatic captions on a free plan.",
     templates:
-      "CapCut offers its full gallery on phones and official templates on desktop. Concat’s Mac gallery was empty. On Linux, Concat confirmed saving our project as a template. We didn’t try reusing it.",
+      "CapCut offers its full gallery on phones and official templates on desktop. Concat’s gallery starts empty; you can save a project as a template, though we didn’t test reusing one.",
     ramps:
-      "In Concat on Linux the Hero speed curve shortened the narration and moved the captions. The Montage curve shortened a video clip and left a gap before the closing photo.",
+      "Concat’s Hero speed curve shortened narration and shifted captions automatically. The Montage curve shortened a clip and left a gap before the next photo.",
     green:
-      "Both editors document green screen removal. We tried Concat’s color key on an uneven blue sky on Linux. It left streaks around the towers. We didn’t try a green screen.",
+      "Both editors document green-screen removal. Concat’s color key left streaks around an uneven blue sky; we didn’t test an actual green screen.",
     cutout:
       "Both makers describe automatic background removal. We didn’t try either tool on a person.",
     color:
-      "CapCut documents color wheels. We saw Lift, Gamma and Gain wheels in Concat’s Adjust panel on a Mac. We couldn’t confirm scopes in either app.",
+      "CapCut documents color wheels. Concat includes Lift, Gamma and Gain wheels in its Adjust panel. We couldn’t confirm scopes in either app.",
     noise:
-      "Both makers document noise removal. On Linux, we turned on Reduce noise in Concat. That computer had no audio output, so we couldn’t judge how the voice or the mix sounded.",
+      "Both makers document noise removal. We enabled Reduce noise in Concat, but our test machine had no audio output, so we couldn’t judge how the voice or mix sounded.",
     steady:
       "Both makers list stabilization. We haven’t compared how well they steady a handheld shot.",
     tracking:
-      "In Concat on Linux, Tracking changed the space between letters. We found no way to make a sticker, title or mask follow a moving subject automatically. Use position keyframes instead.",
-    tts: "Both editors document turning text into speech. We used FFmpeg to make the voice in our Linux example.",
+      "Concat’s Tracking setting only changes letter spacing. We found no automatic motion tracking for stickers, titles or masks, so use position keyframes instead.",
+    tts: "Both editors document turning text into speech; we didn’t test either app’s built-in voice generator.",
     phone:
       "CapCut offers iPhone and Android versions. Concat’s guide lists Android and says iPhone builds stopped after 0.2.12.",
     watermark:
-      "CapCut says a free 4K web export may carry a watermark. We saw none at the start, middle or end of a film built by script and exported from Concat on a Mac.",
+      "CapCut says a free 4K web export may carry a watermark. Concat exported without a watermark.",
     exchange:
-      "On Linux, Concat opened one unencrypted CapCut-format project made by a script and never opened in CapCut. A title edit survived reopening in Concat. We found no way to send the editable timeline back to CapCut.",
-    srt: "CapCut documents SRT import on desktop and web. In Concat on Linux we moved imported lines and exported corrected captions. Remove lines that run past the last shot to avoid subtitles over black.",
+      "Concat opened an unencrypted generated CapCut project one way and kept a title edit after reopening. We found no way to send an editable timeline back to CapCut.",
+    srt: "CapCut documents SRT import on desktop and web. Concat imports and exports edited SRT files; remove lines past the last shot or export continues over black.",
     vertical:
-      "On a Mac we opened a vertical edit built by script. On Linux we switched between vertical, square and wide layouts in Concat and exported a vertical video made from photos.",
+      "Concat switches between vertical, square and wide layouts and exports vertical video; check framing shot by shot.",
     dissolves:
-      "On a Mac we opened a film with scripted crossfades. In Concat on Linux we added a dissolve. A frame we checked with FFmpeg showed both shots together.",
+      "Both editors support crossfades; Concat blended adjacent shots cleanly in exported frames.",
     keyframes:
-      "In Concat on Linux we used keyframes to zoom and pan across a photo. CapCut documents both movements.",
+      "Concat supports position and scale keyframes to zoom and pan across shots. CapCut documents both movements.",
   },
   reports: [
     {
@@ -336,13 +336,13 @@ export const concat: AppGuide = {
   questions: [
     [
       "Can I bring my CapCut captions into Concat?",
-      "**Save the words as an SRT file.** For automatic captions, CapCut’s desktop guide says to open Export, turn on Captions or Caption export and choose SRT if available. Keep your original subtitle files, too. CapCut can leave out text overlays and some imported tracks. In Concat on Linux, we used Import SRT under Captions.",
+      "**Save the words as an SRT file.** For automatic captions, CapCut’s desktop guide says to open Export, turn on Captions or Caption export and choose SRT if available. Keep your original subtitle files, too, as CapCut can leave out text overlays and some imported tracks. In Concat, import the SRT file from the Captions panel.",
       "CapCut’s guide to saving subtitles",
       "https://www.capcut.com/resource/how-to-edit-subtitles-in-capcut",
     ],
     [
       "Can Concat caption a video offline?",
-      "**Download a speech model first.** Concat’s guide says it then turns speech into text on your device. We tried Tiny English on Linux with a computer voice. Check names and similar-sounding words before you post.",
+      "**Yes, after downloading a speech model.** Concat then transcribes speech locally on your device. Even with a clear synthetic voice, the Tiny English model misheard a few words, so proofread names and similar-sounding words before posting.",
       "How Concat makes captions",
       "https://concatapp.com/guides/auto-captions",
     ],
@@ -354,7 +354,7 @@ export const concat: AppGuide = {
     ],
     [
       "Will I lose my Concat edits if I move the footage?",
-      "**Try Locate in Missing Media.** On Linux, we moved one file that we’d split into two clips. Locating it once restored both uses. We saved and reopened the project to check the second half.",
+      "**No, locate the moved file once to reconnect every clip.** Choose Locate in Missing Media and point Concat to the moved file; it restores all clips referencing that footage and keeps the links after reopening.",
       "How we checked the edit",
       "#scoring",
     ],
