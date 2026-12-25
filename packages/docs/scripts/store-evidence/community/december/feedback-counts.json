@@ -49,7 +49,7 @@
       },
       {
         "label": "X",
-        "counts": [1, 0, 0],
+        "counts": [2, 0, 0],
         "href": "https://x.com/"
       }
     ]
@@ -813,8 +813,13 @@
       },
       {
         "label": "YouTube",
-        "counts": [2, 0, 5],
+        "counts": [9, 6, 26],
         "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "X",
+        "counts": [0, 0, 6],
+        "href": "https://x.com/"
       }
     ]
   },
@@ -1658,7 +1663,7 @@
     "sources": [
       {
         "label": "YouTube",
-        "counts": [2, 0, 3],
+        "counts": [2, 1, 4],
         "href": "https://www.youtube.com/"
       },
       {
@@ -1718,6 +1723,11 @@
         "label": "Hacker News",
         "counts": [2, 0, 1],
         "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [1, 0, 2],
+        "href": "https://www.youtube.com/"
       },
       {
         "label": "X",
@@ -2617,6 +2627,11 @@
         "label": "YouTube",
         "counts": [2, 1, 1],
         "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "X",
+        "counts": [0, 1, 0],
+        "href": "https://x.com/"
       }
     ]
   },
@@ -3477,6 +3492,11 @@
         "label": "Mac Power Users",
         "counts": [1, 0, 0],
         "href": "https://talk.macpowerusers.com/"
+      },
+      {
+        "label": "X",
+        "counts": [7, 2, 0],
+        "href": "https://x.com/"
       }
     ]
   },
@@ -3668,12 +3688,12 @@
       },
       {
         "label": "YouTube",
-        "counts": [6, 0, 3],
+        "counts": [9, 2, 4],
         "href": "https://www.youtube.com/"
       },
       {
         "label": "X",
-        "counts": [4, 0, 0],
+        "counts": [5, 0, 0],
         "href": "https://x.com/"
       }
     ],
@@ -4261,7 +4281,7 @@
       },
       {
         "label": "X",
-        "counts": [0, 1, 2],
+        "counts": [1, 4, 11],
         "href": "https://x.com/"
       }
     ],
@@ -4396,12 +4416,12 @@
       },
       {
         "label": "YouTube",
-        "counts": [3, 0, 2],
+        "counts": [5, 0, 2],
         "href": "https://www.youtube.com/"
       },
       {
         "label": "X",
-        "counts": [2, 3, 1],
+        "counts": [3, 4, 3],
         "href": "https://x.com/"
       }
     ]
@@ -4841,7 +4861,7 @@
       },
       {
         "label": "YouTube",
-        "counts": [0, 2, 1],
+        "counts": [17, 12, 8],
         "href": "https://www.youtube.com/"
       },
       {
@@ -5067,6 +5087,11 @@
         "label": "Sublime Forum",
         "counts": [1, 0, 0],
         "href": "https://forum.sublimetext.com/"
+      },
+      {
+        "label": "X",
+        "counts": [6, 1, 1],
+        "href": "https://x.com/"
       }
     ]
   },
