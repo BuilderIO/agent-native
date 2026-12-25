@@ -405,24 +405,26 @@ it("links from the methodology directly to each merged study and the evidence se
 
 /** The table’s rows: rank, app and score. */
 function ranking(view: ReturnType<typeof show>) {
-  return within(view.getByRole("table"))
-    .getAllByRole("row")
-    .slice(1)
-    // oracle-change: Below each app, narrow screens get a second row with the grades that have no column.
-    .filter((row) => within(row).queryByRole("rowheader"))
-    .map((row) => {
-      const cells = within(row).getAllByRole("cell");
-      const rank = cells.at(0);
-      const score = cells.at(1);
-      if (!rank || !score) throw new Error("A ranking row has too few cells");
-      return {
-        rank: rank.textContent,
-        app: row.querySelector("th a img + span > span")?.textContent ?? "",
-        score:
-          score.querySelector("a")?.lastElementChild?.parentElement
-            ?.textContent ?? score.textContent,
-      };
-    });
+  return (
+    within(view.getByRole("table"))
+      .getAllByRole("row")
+      .slice(1)
+      // oracle-change: Below each app, narrow screens get a second row with the grades that have no column.
+      .filter((row) => within(row).queryByRole("rowheader"))
+      .map((row) => {
+        const cells = within(row).getAllByRole("cell");
+        const rank = cells.at(0);
+        const score = cells.at(1);
+        if (!rank || !score) throw new Error("A ranking row has too few cells");
+        return {
+          rank: rank.textContent,
+          app: row.querySelector("th a img + span > span")?.textContent ?? "",
+          score:
+            score.querySelector("a")?.lastElementChild?.parentElement
+              ?.textContent ?? score.textContent,
+        };
+      })
+  );
 }
 const chart = (view: ReturnType<typeof show>) =>
   view

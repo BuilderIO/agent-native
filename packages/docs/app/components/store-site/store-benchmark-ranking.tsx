@@ -432,7 +432,7 @@ function NarrowGrades({
       <td colSpan={2} className="pb-3">
         <details className={"group/grades " + fine}>
           <summary className="flex cursor-pointer list-none items-start gap-2 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 [&::-webkit-details-marker]:hidden">
-            <span className="grid min-w-0 flex-1 gap-x-4 gap-y-1 sm:flex sm:flex-wrap">
+            <span className="grid min-w-0 flex-1 gap-x-4 gap-y-1 sm:flex sm:flex-wrap sm:items-baseline">
               {grades
                 .filter(({ apart }) => apart)
                 .map((grade) => (
@@ -452,17 +452,20 @@ function NarrowGrades({
             />
           </summary>
           <dl className="m-0 mt-2 space-y-2">
-            {grades.map((grade) => (
-              <div key={grade.field}>
-                <div className="flex items-baseline justify-between gap-3">
-                  <dt>{grade.field}</dt>
-                  <dd className="m-0 text-end">{shown(grade)}</dd>
+            {grades
+              // The line above already shows the grades that stand apart.
+              .filter(({ apart, details }) => !apart || details)
+              .map((grade) => (
+                <div key={grade.field}>
+                  <div className="flex items-baseline justify-between gap-3">
+                    <dt>{grade.field}</dt>
+                    <dd className="m-0 text-end">{shown(grade)}</dd>
+                  </div>
+                  {grade.details && (
+                    <dd className="m-0 leading-relaxed">{grade.details}</dd>
+                  )}
                 </div>
-                {grade.details && (
-                  <dd className="m-0 leading-relaxed">{grade.details}</dd>
-                )}
-              </div>
-            ))}
+              ))}
           </dl>
         </details>
       </td>
