@@ -1166,10 +1166,35 @@ for (const file of [
   "/store-preview/apps/code-server-clip.webp",
 ]) {
   credits.set(file, {
-    prefix: "Recorded in ",
-    maker: "code-server 4.151.0",
+    prefix: "Search-and-edit clip recorded in ",
+    maker: "code-server 4.150.0",
     href: "https://github.com/coder/code-server",
-    suffix: " (MIT) with a made-up sample file. We added the pointer.",
+    suffix:
+      " (MIT) on a sample TypeScript file we made. We added the pointer and trimmed pauses between edits.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/code-server-fold-clip.mp4",
+  "/store-preview/apps/code-server-fold-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Code-folding clip recorded in ",
+    maker: "code-server 4.150.0",
+    href: "https://github.com/coder/code-server",
+    suffix:
+      " (MIT) on a sample TypeScript file we made. We added the pointer and trimmed pauses between actions.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/word/wordcraft-italic-clip.mp4",
+  "/store-preview/guides/word/wordcraft-italic-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Italic-formatting clip recorded in ",
+    maker: "WordCraft 0.21.0",
+    href: "https://github.com/storytold/wordcraft",
+    suffix:
+      " (MIT, Agent-Native web edition) using its built-in handbook template. We added the pointer and smoothed the playback.",
   });
 }
 for (const file of [
@@ -1311,6 +1336,10 @@ for (const [id, desc] of [
     "univer-quick-pivot",
     "Quick pivot mod on a sample warehouse sheet we made. We added the pointer and trimmed pauses between clicks.",
   ],
+  [
+    "univer-compare-sheets",
+    "Compare sheets mod on sample stock sheets we made. We added the pointer and trimmed pauses between clicks.",
+  ],
 ]) {
   for (const file of [
     `/store-preview/mods/${id}.mp4`,
@@ -1323,6 +1352,18 @@ for (const [id, desc] of [
       suffix: ` (Apache-2.0) with our ${desc}`,
     });
   }
+}
+for (const file of [
+  "/store-preview/mods/openslide-loop-slides.mp4",
+  "/store-preview/mods/openslide-loop-slides-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Open Slide",
+    href: "https://github.com/open-slide/open-slide",
+    suffix:
+      " (MIT), Agent-Native version, with our Loop slides mod. We made the sample deck, and its claims and numbers are made up. We added the pointer and smoothed the playback.",
+  });
 }
 
 /** A credit filed for one `?v=` version wins over the one for the file. */

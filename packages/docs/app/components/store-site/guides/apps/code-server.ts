@@ -1,4 +1,4 @@
-import { clipSlide, codeServerEdit } from "../clips";
+import { clipSlide, codeServerEdit, codeServerFold } from "../clips";
 import type { AppGuide } from "../types";
 import { vsCodePerformance } from "../vs-code-performance";
 
@@ -37,6 +37,7 @@ export const codeServer: AppGuide = {
   },
   slides: [
     clipSlide(codeServerEdit),
+    clipSlide(codeServerFold),
     {
       src: "/store-preview/mods/code-server-vertical-tabs-detail.webp",
       alt: "The Vertical Tabs mod in VS Code (OSS), with orbit.ts and planets.ts open side by side",

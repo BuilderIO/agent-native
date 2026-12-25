@@ -240,6 +240,26 @@ const siteClips: Record<string, ModClip> = {
       alt: "A PDF of landscape pictures in PdfCraft. Find blank pages in the Edit menu selects two blank pages, and page 3 gets a blue frame in the thumbnails. Then the first page is selected again.",
     },
   },
+  "openslide-loop-slides": {
+    src: "/store-preview/mods/openslide-loop-slides.mp4?v=6c343f584d",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/openslide-loop-slides-result.webp?v=cb14de601e",
+      alt: "Open Slide with a made-up Product Launch Brief deck. Opening the Present menu and turning on Loop slides reveals Loop from (Slide 1) and Advance every (5 sec), then turning it off closes the menu.",
+    },
+  },
+  "univer-compare-sheets": {
+    src: "/store-preview/mods/univer-compare-sheets.mp4?v=21b152ddf1",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/univer-compare-sheets-result.webp?v=03f53e51e3",
+      alt: "Univer Sheets with made-up week 1 and week 2 stock tables. Switching to the Comparison tab shows each item’s change (Rope 14 to 21, Diff 7; Brass cleat 9 to 4, Diff -5; Deck brush 17 to 19, Diff 2), then Sheet1 comes back.",
+    },
+  },
   "univer-formula-auditor": {
     src: "/store-preview/mods/univer-formula-auditor.mp4?v=2a62f6f8f8",
     width: 1280,

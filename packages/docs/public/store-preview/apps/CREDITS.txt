@@ -2590,7 +2590,7 @@ Clip of Super Productivity, recorded by us on Dec 25, 2026. The poster is the cl
 
 Clip of code-server, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
   /store-preview/apps/code-server-clip.mp4, code-server-clip.webp, code-server-clip-640.webp, code-server-clip-960.webp
-  Recorded in code-server 4.151.0 (MIT, github.com/coder/code-server) with a made-up sample file. We added the pointer.
+  Recorded in code-server 4.150.0 (MIT, github.com/coder/code-server) with a made-up sample file. We added the pointer.
 
 Second clip of Squoosh, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
   /store-preview/guides/squoosh/squoosh-quality-clip.mp4, squoosh-quality-clip.webp
@@ -2625,3 +2625,9 @@ gridcraft-clip.webp
 gridcraft-clip-640.webp
 gridcraft-clip-960.webp
   Recorded in GridCraft 0.20.0 (MIT or Apache-2.0, Agent-Native web edition) on a sample table we made. We added the pointer and trimmed pauses between edits.
+
+code-server-fold-clip.mp4
+code-server-fold-clip.webp
+code-server-fold-clip-640.webp
+code-server-fold-clip-960.webp
+  Code-folding clip recorded in code-server 4.150.0 (MIT) on a sample TypeScript file we made. We added the pointer and trimmed pauses between actions.

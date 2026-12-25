@@ -141,11 +141,27 @@ export const superProductivityTasks: StudyClip = {
 };
 
 export const codeServerEdit: StudyClip = {
-  src: "/store-preview/apps/code-server-clip.mp4?v=f12cc11e6c",
-  poster: "/store-preview/apps/code-server-clip.webp?v=d94766fc9f",
+  src: "/store-preview/apps/code-server-clip.mp4?v=44297f24a9",
+  poster: "/store-preview/apps/code-server-clip.webp?v=fdba94f67b",
   width: 1280,
   height: 800,
   alt: "A TypeScript file open in VS Code (OSS). Searching for the word morning highlights it on lines 1 and 4. A comment is typed at the bottom, then deleted, and the file is back to how it started.",
+};
+
+export const codeServerFold: StudyClip = {
+  src: "/store-preview/apps/code-server-fold-clip.mp4?v=fb6bf9f810",
+  poster: "/store-preview/apps/code-server-fold-clip.webp?v=22b7e57942",
+  width: 1280,
+  height: 800,
+  alt: "A TypeScript file open in VS Code (OSS). Moving to the plan function on line 6 and folding it collapses the function body on line 7, then unfolding restores line 7 and returns the cursor to line 1.",
+};
+
+export const wordcraftItalic: StudyClip = {
+  src: "/store-preview/guides/word/wordcraft-italic-clip.mp4?v=e7ce7f8907",
+  poster: "/store-preview/guides/word/wordcraft-italic-clip.webp?v=293d13e80b",
+  width: 1280,
+  height: 800,
+  alt: "The Open Studio Handbook template in WordCraft. Dragging across “share a studio?” in the heading and clicking Italic slants the selection, then clicking Italic again returns it to upright text.",
 };
 
 export const squooshQuality: StudyClip = {
