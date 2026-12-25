@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import type { DocsLocale } from "../components/docs-locale";
@@ -25,7 +25,12 @@ function bundlePath(
   slugOrId: string | undefined,
 ): string | null {
   if (!LOCALE_PATTERN.test(locale)) return null;
-  const root = fileURLToPath(new URL("../data/guides-i18n", import.meta.url));
+  const root = join(
+    dirname(fileURLToPath(import.meta.url)),
+    "..",
+    "data",
+    "guides-i18n",
+  );
   if (kind === "shared") return join(root, locale, "shared.json");
   if (!slugOrId || !SEGMENT_PATTERN.test(slugOrId)) return null;
   const folder = kind === "comparison" ? "comparisons" : "reviews";
@@ -39,7 +44,8 @@ function parseBundle(raw: string): GuideI18nBundle | null {
   } catch {
     return null;
   }
-  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed))
+    return null;
   const units = (parsed as { units?: unknown }).units;
   if (!units || typeof units !== "object" || Array.isArray(units)) return null;
   const bundle: GuideI18nBundle = {};
@@ -62,7 +68,12 @@ export function loadGuideI18n(
   slugOrId?: string,
 ): GuideI18nBundle | null {
   if (locale === "en-US") return null;
-  const path = bundlePath(locale, kind, slugOrId);
+  let path: string | null = null;
+  try {
+    path = bundlePath(locale, kind, slugOrId);
+  } catch {
+    return null;
+  }
   if (!path) return null;
   const cached = cache.get(path);
   if (cached !== undefined) return cached;

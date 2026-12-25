@@ -5,14 +5,14 @@ import {
   type MetaFunction,
 } from "react-router";
 
+import type { DocsLocale } from "../components/docs-locale";
 import { reviewFor } from "../components/store-site/guides";
 import { makerWindows } from "../components/store-site/guides/maker-windows";
 import { searchTitles } from "../components/store-site/search-titles";
 import { StoreReview } from "../components/store-site/store-review";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
-import { socialCard } from "../lib/social-card.server";
-import type { DocsLocale } from "../components/docs-locale";
 import { loadGuideI18n } from "../lib/guides-i18n.server";
+import { socialCard } from "../lib/social-card.server";
 import { reviewReport } from "../lib/store-review.server";
 import {
   DEFAULT_SOCIAL_IMAGE,

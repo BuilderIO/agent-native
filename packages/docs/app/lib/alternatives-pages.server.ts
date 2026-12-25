@@ -121,9 +121,9 @@ import {
   palettes,
 } from "../components/store-site/store-trial-data";
 import { localizedFeatureRows } from "./feature-rows.server";
+import { loadGuideI18n } from "./guides-i18n.server";
 import { storeMessages as messages } from "./store-messages.server";
 import { guideScores, pageOrders } from "./store-report.server";
-import { loadGuideI18n } from "./guides-i18n.server";
 
 export { guideScore };
 

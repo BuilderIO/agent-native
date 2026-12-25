@@ -88,11 +88,20 @@ describe("loadGuideI18n", () => {
     expect(m2.loadGuideI18n("fr-FR", "comparison", "finder")).toBeNull();
   });
 
-  it("rejects locale/slug path traversal", () => {
-    expect(loadGuideI18n("de-DE", "comparison", "../shared")).toBeNull();
+  it("rejects locale/slug path traversal without touching fs", async () => {
+    const m = await import("./guides-i18n.server");
+    fsMock.readFileSync.mockClear();
+    expect(m.loadGuideI18n("de-DE", "comparison", "../shared")).toBeNull();
+    expect(m.loadGuideI18n("de-DE", "comparison", "..\\..\\etc")).toBeNull();
+    expect(m.loadGuideI18n("de-DE", "review", "a/b")).toBeNull();
+    expect(m.loadGuideI18n("de-DE", "review", "finder\u0000evil")).toBeNull();
     expect(
-      loadGuideI18n("../../etc" as never, "comparison", "finder"),
+      m.loadGuideI18n("../../etc" as never, "comparison", "finder"),
     ).toBeNull();
+    expect(
+      m.loadGuideI18n("de_DE" as never, "comparison", "finder"),
+    ).toBeNull();
+    expect(fsMock.readFileSync).not.toHaveBeenCalled();
   });
 });
 
@@ -118,9 +127,10 @@ describe("completeness gate", () => {
 
   it("fails when a hash is stale", () => {
     const stale = bundle({
-      "u:bye": { h: sourceHash("Bye"), t: "Tschüss" },
+      "u:bye": { h: sourceHash("Bye!"), t: "Tschüss" },
     });
     expect(isPageTranslationComplete(stale, required)).toBe(false);
+    expect(resolveLocalizedMap(stale, required)).toBeNull();
   });
 
   it("fails when a text is empty", () => {
@@ -156,7 +166,13 @@ describe("assembled trial-finder shape compatibility", () => {
   });
 
   it("returns null when the English changed after assembly", () => {
-    expect(resolveUnit(deBundle, LEAD_ID, LEAD_EN.replace("switch tabs", "switch windows"))).toBeNull();
+    expect(
+      resolveUnit(
+        deBundle,
+        LEAD_ID,
+        LEAD_EN.replace("switch tabs", "switch windows"),
+      ),
+    ).toBeNull();
     expect(resolveUnit(jaBundle, LEAD_ID, "Different lead")).toBeNull();
   });
 });

@@ -51,8 +51,8 @@ import {
   gradesMarkdown,
   originalValues,
 } from "../components/store-site/store-scoring";
-import { ownReports } from "./store-fieldwork.server";
 import { loadGuideI18n } from "./guides-i18n.server";
+import { ownReports } from "./store-fieldwork.server";
 import { guideScores, reviewGrid } from "./store-report.server";
 
 function requiredCell<T>(cells: T[], index: number) {
