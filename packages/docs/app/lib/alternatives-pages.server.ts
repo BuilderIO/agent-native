@@ -25,6 +25,7 @@ import {
   fileTableMarkdown,
   galleryMarkdown,
   pointsMarkdown,
+  priceMarkdown,
   studyMarkdown,
 } from "../components/store-site/guides/markdown";
 import type { AppReviewText } from "../components/store-site/guides/types";
@@ -78,8 +79,8 @@ import {
   interfaceReferences,
 } from "../components/store-site/store-interface-sources";
 import { isModIndexable } from "../components/store-site/store-mod-details";
+import { modIntro } from "../components/store-site/store-mod-ideas";
 import { modName } from "../components/store-site/store-mods-copy";
-import { offersMods } from "../components/store-site/store-mods-data";
 import { storeModPath } from "../components/store-site/store-pages";
 import {
   medianMs,
@@ -814,10 +815,6 @@ export function buildAlternativesPages(
                 "",
               ]
             : []),
-          ...(original?.studies ?? []).flatMap((study) => [
-            studyMarkdown(study),
-            "",
-          ]),
           ...(!finding && words?.compatibility
             ? [
                 "## " + words.compatibility.heading,
@@ -871,6 +868,10 @@ export function buildAlternativesPages(
                 "",
               ]
             : []),
+          ...(original?.studies ?? []).flatMap((study) => [
+            studyMarkdown(study),
+            "",
+          ]),
           ...(slug === "miro" && !guideData(slug)
             ? [
                 "## AI generation comparison",
@@ -909,9 +910,11 @@ export function buildAlternativesPages(
                   return price
                     ? [
                         "- " +
-                          link(name + " · " + price.label, price.url) +
-                          " " +
-                          price.note,
+                          priceMarkdown(
+                            name,
+                            price,
+                            "https://www.agent-native.com",
+                          ),
                       ]
                     : [];
                 }),
@@ -947,25 +950,19 @@ export function buildAlternativesPages(
                 "",
               ]
             : []),
-          ...hosts.flatMap((host, i) => [
+          ...hosts.flatMap((host) => [
             ...(slug ? ["## Mods for " + host, ""] : []),
-            ...(slug && i === 0
+            ...(slug
               ? [
-                  link(
-                    modGuide.name,
-                    url(modGuide.about.path) + modGuide.about.hash,
+                  modIntro(
+                    tasks.find((t) => t.host === host)?.mod.app ?? "",
+                    host,
                   ) +
-                    modGuide.lead +
-                    (tasks.some(
-                      (t) => t.host === host && !offersMods(t.mod.app),
-                    )
-                      ? ""
-                      : modGuide.intro +
-                        link(
-                          modGuide.action,
-                          url(modGuide.path) + modGuide.hash,
-                        ) +
-                        modGuide.end),
+                    " " +
+                    link(
+                      modGuide.name,
+                      url(modGuide.about.path) + modGuide.about.hash,
+                    ),
                   "",
                 ]
               : []),

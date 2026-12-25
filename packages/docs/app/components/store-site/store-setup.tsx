@@ -25,7 +25,6 @@ import { Button, buttonClassName } from "../website-redesign/ds/button";
 import { type App, isLinuxOnly } from "./store-content";
 import { useModCopy } from "./store-mods-copy";
 import { modIcon, type Mod } from "./store-mods-data";
-import { useStorePath } from "./store-site-flag";
 import { AppIcon } from "./store-tiles";
 
 type SetupProps = (
@@ -448,7 +447,6 @@ function SetupSteps({
 }
 
 export function StoreSetup(props: SetupProps) {
-  const path = useStorePath();
   const t = useT();
   const [open, setOpen] = useState(false);
   const macKind = useMacInstaller();
@@ -467,11 +465,7 @@ export function StoreSetup(props: SetupProps) {
           variant: props.makeMod ? "secondary" : "cta",
           className: "max-w-full whitespace-normal! text-center",
         })}
-        href={
-          props.makeMod
-            ? path("/docs/mods") + "#make-your-own-mod"
-            : props.download
-        }
+        href={props.download}
         onClick={(event) => {
           if (
             event.defaultPrevented ||

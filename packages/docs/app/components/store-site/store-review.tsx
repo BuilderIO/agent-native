@@ -299,7 +299,7 @@ export function StoreReview({
                   <Highlights text={review.tradeoff} />
                 </p>
                 <Link
-                  to={`/apps/alternatives/${review.original}/#matrix`}
+                  to={`/apps/alternatives/${review.original}/`}
                   className={link}
                 >
                   {words.compare + original.name + words.alternatives}
@@ -309,12 +309,12 @@ export function StoreReview({
             grid={grid}
             score={guideScore(score).values[0] ?? null}
           />
-          <GuideStudies studies={reviewSections(review)} />
           {compatibility.samples ? (
             <PsdFidelity solo={compatibility} />
           ) : (
             <FileCompatibility {...compatibility} />
           )}
+          <GuideStudies studies={reviewSections(review)} />
           {timings && (
             <EditorPerformance {...timings} extras={extras} slug={review.id} />
           )}
@@ -342,7 +342,7 @@ export function StoreReview({
               )
             }
           />
-          <ReviewMods appId={app.id} />
+          <ReviewMods appId={app.id} name={review.name} />
           <Recommendation heading={words.verdict} text={review.takeaway} />
           <ComparisonQuestions slug={review.id} />
 
