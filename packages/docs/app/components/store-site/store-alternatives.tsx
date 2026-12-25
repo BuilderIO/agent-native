@@ -1245,7 +1245,7 @@ function AppSections({
             )}
             {text?.review ? (
               <AppReview
-                text={{ ...text.review, intro: text.intro ?? "" }}
+                text={{ ...text.review, intro: text.intro }}
                 slides={slides}
                 grades={
                   own && (

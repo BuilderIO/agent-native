@@ -120,7 +120,7 @@ export function galleryMarkdown(
     | {
         src: string;
         alt: string;
-        caption?: string;
+        caption?: string | undefined;
         credit?: Credit;
         credits?: Inline[];
         clip?: StudyClip;

@@ -97,7 +97,7 @@ it("prints each app’s review in the Markdown edition", () => {
   ]) {
     assert.isDefined(review);
     for (const line of [
-      intro ?? "",
+      intro,
       ...review.good,
       ...review.bad,
       ...(review.quotes ?? []).map(({ text }) => text),

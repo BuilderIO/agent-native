@@ -77,7 +77,7 @@ it("puts one sentence above the good points and Get after the review link", asyn
     for (const section of root.querySelectorAll('[id^="option-"]')) {
       const id = section.id.replace("option-", "");
       const app = id === "original" ? words?.original : words?.apps[id];
-      const intro = app?.intro?.replaceAll("**", "");
+      const intro = app?.intro.replaceAll("**", "");
       assert.isDefined(intro);
       expect(section.textContent).toContain(intro + "The good");
       const links = [...section.querySelectorAll("a")].map((a) =>
@@ -85,7 +85,8 @@ it("puts one sentence above the good points and Get after the review link", asyn
       );
       const review = links.findIndex((text) => text.startsWith("Read our "));
       const get = links.findIndex((text) => text.startsWith("Get "));
-      if (review >= 0 && get >= 0) expect(get).toBeGreaterThan(review);
+      // No Get button counts as last.
+      expect(get < 0 ? links.length : get).toBeGreaterThan(review);
     }
   }
 }, 60_000);
