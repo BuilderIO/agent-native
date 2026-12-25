@@ -992,11 +992,13 @@ credits.set("/store-preview/apps/dbeaver.webp?v=0d06dbc19cd9", {
   suffix: ", MIT",
 });
 
-export const pictureCredit = (src: string) => credits.get(src);
+/** A credit filed for one `?v=` version wins over the one for the file. */
+export const pictureCredit = (src: string) =>
+  credits.get(src) ?? credits.get(src.replace(/\?.*$/, ""));
 
 /** Whether a clip's license asks for a credit. Public domain and our own work don't. */
 export function needsCredit(src: string) {
-  const credit = credits.get(src.split("?")[0] ?? src);
+  const credit = pictureCredit(src);
   if (!credit) return false;
   return [credit, ...(credit.more ?? [])].some(
     ({ prefix, maker, suffix = "" }) =>
