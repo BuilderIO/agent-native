@@ -47,6 +47,7 @@ await test("passes the app-relative matcher to Playwright's URL wait", async () 
   );
 });
 
+// oracle-change: removed the Writing route rewrite, so targets keep the route they declare.
 await test("matches anchored app-relative route patterns", () => {
   for (const href of [
     "https://labs.agent-native.com/mail-2/settings/mail-settings-reminders",
