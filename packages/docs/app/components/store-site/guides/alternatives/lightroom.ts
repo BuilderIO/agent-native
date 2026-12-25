@@ -14,10 +14,8 @@ export const lightroomAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/lightroom/edit-lightroom.webp",
         alt: "A misty purple heath at sunrise in Lightroom with light and color sliders on the right",
-        caption:
-          "**This heath began as a RAW file.** Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
         credit: {
-          text: "Photo: Kees, CC0",
+          text: "Photo: Kees, CC0. This heath began as a RAW file. Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
           href: "https://discuss.pixls.us/t/13804",
         },
       },
@@ -140,20 +138,16 @@ export const lightroomAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/lightroom/mask-darktable.webp",
           alt: "The heath photo in darktable with a yellow overlay across the sky and a mask panel on the right",
-          caption:
-            "Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
           credit: {
-            text: "Photo: Kees, CC0",
+            text: "Photo: Kees, CC0. Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
             href: "https://discuss.pixls.us/t/13804",
           },
         },
         {
           src: "/store-preview/guides/lightroom/grid-darktable.webp",
           alt: "Seven photos in darktable’s grid with star ratings under each one",
-          caption:
-            "Photos: Kees, indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
           credit: {
-            text: "Photo: Kees, CC0",
+            text: "Photos: Kees, indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
             href: "https://discuss.pixls.us/t/13804",
           },
         },
@@ -238,10 +232,8 @@ export const lightroomAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/lightroom/edit-lightcraft.webp",
           alt: "The same misty heath in LightCraft with light and color sliders on the right",
-          caption:
-            "LightCraft for Mac. Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
           credit: {
-            text: "Photo: Kees, CC0",
+            text: "Photo: Kees, CC0. LightCraft for Mac. Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
             href: "https://discuss.pixls.us/t/13804",
           },
         },

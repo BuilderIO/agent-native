@@ -19,7 +19,7 @@ export const publisherScreenshot = "Publisher image"; // i18n-ignore: English co
  * Licence lines that lived only in a caption now live in `credit` instead.
  * Every other caption leaves the visible page and stays offstage below.
  */
-const visibleCaptions = new Set([
+export const visibleCaptions = new Set([
   "ableton-live-main",
   "agent-openslide",
   "audio-filmcraft",
@@ -92,10 +92,9 @@ const visibleCaptions = new Set([
   "wiring-solidworks",
   "office-univer",
   "working-together-google-docs",
-  "workspace-texturecraft",
 ]);
 
-function captionBasename(src: string) {
+export function captionBasename(src: string) {
   return src
     .split("?")[0]
     .split("/")
@@ -202,7 +201,7 @@ export function InterfaceGallery({
               onClick={() => setSelected(i)}
               className={
                 (side
-                  ? "w-[calc((100%-1rem)/3)] max-w-28 @min-[1160px]:w-full @min-[1160px]:max-w-none "
+                  ? "w-[calc((100%-1rem)/3)] max-w-24 sm:max-w-28 @min-[1160px]:w-full @min-[1160px]:max-w-none "
                   : "opacity-65 transition-opacity hover:opacity-100 aria-pressed:opacity-100 ") +
                 "min-w-0 cursor-pointer rounded-md aria-pressed:ring-2 aria-pressed:ring-[var(--b-text-primary)] aria-pressed:ring-offset-2 aria-pressed:ring-offset-[var(--b-bg-page)]" +
                 (item.clip ? " relative" : "") +
@@ -234,43 +233,48 @@ export function InterfaceGallery({
           ))}
         </div>
       )}
-      <figcaption
-        aria-live="polite"
-        className={
-          "mt-3 leading-relaxed text-[var(--b-text-secondary)] empty:hidden" +
-          (name ? " text-sm" : "")
-        }
-      >
-        {name && <span className="sr-only">{name}</span>}
-        {slide.caption &&
-          (visibleCaptions.has(captionBasename(slide.src) ?? "") ? (
-            <Highlights text={slide.caption} />
-          ) : (
-            <span className="sr-only">
+      {!side && (
+        <figcaption
+          aria-live="polite"
+          className={
+            "mt-3 leading-relaxed text-[var(--b-text-secondary)] empty:hidden" +
+            (name ? " text-sm" : "")
+          }
+        >
+          {name && <span className="sr-only">{name}</span>}
+          {slide.caption &&
+            (visibleCaptions.has(captionBasename(slide.src) ?? "") ? (
               <Highlights text={slide.caption} />
+            ) : (
+              <span className="sr-only">
+                <Highlights text={slide.caption} />
+              </span>
+            ))}
+          {slide.credit && (
+            <span className="mt-1 block text-sm [&_a]:underline! [&_a]:underline-offset-4">
+              <CreditLine {...slide.credit} />
             </span>
-          ))}
-        {slide.credit && (
-          <span className="mt-1 block text-sm [&_a]:underline! [&_a]:underline-offset-4">
-            <CreditLine {...slide.credit} />
-          </span>
-        )}
-        {attribution && attribution.href !== slide.credit?.href ? (
-          <span className="mt-1 block">
-            <PictureCredit src={credited} />
-          </span>
-        ) : (
-          slide.source &&
-          !slide.credit && (
-            <>
-              {" "}
-              <a className="underline! underline-offset-4" href={slide.source}>
-                {publisherScreenshot}
-              </a>
-            </>
-          )
-        )}
-      </figcaption>
+          )}
+          {attribution && attribution.href !== slide.credit?.href ? (
+            <span className="mt-1 block">
+              <PictureCredit src={credited} />
+            </span>
+          ) : (
+            slide.source &&
+            !slide.credit && (
+              <>
+                {" "}
+                <a
+                  className="underline! underline-offset-4"
+                  href={slide.source}
+                >
+                  {publisherScreenshot}
+                </a>
+              </>
+            )
+          )}
+        </figcaption>
+      )}
     </figure>
   );
   return side ? <div className="@container">{figure}</div> : figure;

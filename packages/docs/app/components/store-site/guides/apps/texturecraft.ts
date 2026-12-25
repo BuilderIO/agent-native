@@ -50,7 +50,9 @@ export const texturecraft: AppGuide = {
       width: 1600,
       height: 1000,
       alt: "A portable TV in TextureCraft, with its flat texture beside it and crayon layers on the right",
-      caption: "This early version is shown under the MIT license.",
+      credit: {
+        text: "This early version is shown under the MIT license.",
+      },
       source:
         "https://github.com/storytold/texturecraft/tree/v0.7.4/docs/images",
     },

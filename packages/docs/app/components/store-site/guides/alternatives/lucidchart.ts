@@ -176,7 +176,9 @@ export const lucidchartAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/lucidchart-alternatives/database-mermaid.webp",
           alt: "The tables of an airline database and their links in Mermaid Live Editor",
-          caption: "The data is Postgres Professional’s Airlines demo.",
+          credit: {
+            text: "Airlines demo database by Postgres Professional, MIT",
+          },
         },
         {
           src: "/store-preview/guides/lucidchart-alternatives/export-mermaid.webp",

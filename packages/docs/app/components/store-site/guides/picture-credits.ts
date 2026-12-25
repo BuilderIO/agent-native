@@ -642,6 +642,20 @@ credits.set("/store-preview/apps/hyperframes-clip.mp4", {
     },
   ],
 });
+credits.set("/store-preview/guides/kdenlive/main-kdenlive.webp", {
+  prefix: "Footage: ",
+  maker: "Aerial imagery of fjords and rivers in Arctic Norway",
+  href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+  suffix: " by anotherview, ",
+  more: [
+    {
+      prefix: "",
+      maker: "CC BY 3.0",
+      href: "https://creativecommons.org/licenses/by/3.0/",
+      suffix: ".",
+    },
+  ],
+});
 credits.set("/store-preview/apps/photocraft-clip.mp4", {
   prefix:
     "Katsushika Hokusai, Under the Wave off Kanagawa. Public domain, Metropolitan Museum of Art reproduction via ",

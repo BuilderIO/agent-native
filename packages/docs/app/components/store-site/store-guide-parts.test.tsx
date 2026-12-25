@@ -10,15 +10,21 @@ import type { ReactNode } from "react";
 import { afterEach, assert, expect, it } from "vitest";
 
 import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
-import { alternativesGuide } from "./guides";
+import { alternativesGuide, originalGuide, reviews } from "./guides";
 import {
   fileTableMarkdown,
   galleryMarkdown,
   studyMarkdown,
 } from "./guides/markdown";
 import { omnigraffle } from "./guides/originals/omnigraffle";
+import { pictureCredit } from "./guides/picture-credits";
+import { alternatives } from "./store-alternatives-data";
 import { Credits, FileCompatibility } from "./store-guide-parts";
-import { InterfaceGallery } from "./store-interface-gallery";
+import {
+  captionBasename,
+  InterfaceGallery,
+  visibleCaptions,
+} from "./store-interface-gallery";
 import { PictureCredit } from "./store-picture-credit";
 
 afterEach(cleanup);
@@ -283,4 +289,35 @@ it("shows how each app did with the test files, before the text", () => {
     "",
     "Out of 20.",
   ]);
+});
+
+// A caption that carries a licence must not disappear with the caption:
+// the licence has to show in the slide's own credit, in the shared picture
+// credits, or the caption itself stays visible (see visibleCaptions).
+// oracle-change: Gallery captions go offstage except the audited keep-visible set.
+it("keeps every caption-carried licence visible somewhere on the page", () => {
+  const licence =
+    /(CC BY|\bMIT\b|\bGPL\b|Apache|Footage by|Music:|Photo by|Photos:)/;
+  const slides = [
+    ...alternatives.flatMap(({ slug }) => {
+      const guide = alternativesGuide(slug);
+      return guide
+        ? [guide.original, ...Object.values(guide.apps)].flatMap(
+            (product) => product.slides ?? [],
+          )
+        : [];
+    }),
+    ...alternatives.flatMap(({ slug }) => originalGuide(slug)?.slides ?? []),
+    ...reviews.flatMap((review) => review.slides ?? []),
+  ];
+  const uncredited = slides
+    .filter((slide) => slide.caption && licence.test(slide.caption))
+    .filter(
+      (slide) =>
+        !slide.credit?.text &&
+        !pictureCredit(slide.src) &&
+        !visibleCaptions.has(captionBasename(slide.src) ?? ""),
+    )
+    .map((slide) => slide.src);
+  expect(uncredited).toEqual([]);
 });

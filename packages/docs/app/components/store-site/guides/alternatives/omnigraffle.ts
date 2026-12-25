@@ -193,7 +193,9 @@ export const omnigraffleAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/omnigraffle-alternatives/circle-graphviz.webp",
           alt: "Eighteen airports placed in a circle in Graphviz Online, with lines for the airline routes between them",
-          caption: "Routes from Postgres Professional’s Airlines demo.",
+          credit: {
+            text: "Airlines demo database by Postgres Professional, MIT",
+          },
         },
         {
           src: "/store-preview/guides/omnigraffle-alternatives/network-graphviz.webp",
