@@ -34,9 +34,12 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
 - Refuses **Table Design > Resize Table** (`table.resize`) without mutating when
   a table has a Total Row and the resize would change its bottom row ("Turn off
   the total row first, then resize the table."). Same-row horizontal resizes
-  never delete or overwrite existing content inside or outside the table, start
-  newly added columns with no total settings, and rewrite structured references
-  across the workbook when a kept column is renamed.
+  leave existing non-header cells untouched inside and outside the table (header
+  cells still follow upstream rules: duplicate names get suffixes like `Cost2`,
+  and formulas or numbers in headers become plain text), start newly added
+  columns with no total settings, and rewrite structured references in cell
+  formulas across the workbook when a kept column is renamed (defined names are
+  not rewritten, matching upstream).
 - Updates the About dialog description line so the modified build says it is
   based on the open-source GridCraft project rather than "Part of ArtCraft",
   while keeping the makers' names, licenses, and links.
