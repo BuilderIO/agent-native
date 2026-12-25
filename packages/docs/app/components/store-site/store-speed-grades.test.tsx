@@ -1,3 +1,5 @@
+import { renderToStaticMarkup } from "react-dom/server";
+import { MemoryRouter } from "react-router";
 import { expect, it } from "vitest";
 
 import {
@@ -6,8 +8,10 @@ import {
   speedRatios,
   speedScores,
   withoutQuickTasks,
+  WorkflowTrial,
   type Trial,
 } from "./store-fieldwork";
+import { gradePanels } from "./store-grade-preview";
 import { borderlineNote, gradeText } from "./store-scoring";
 
 type Rounds = readonly number[];
@@ -394,4 +398,30 @@ it("shows a borderline grade with its range", () => {
   expect(borderlineNote(range)).toBe(
     "This grade is borderline. The score runs from 88.7 to 90.5 with one round left out.",
   );
+  const product = {
+    name: "Fast",
+    listed: "Fast",
+    icon: null,
+    overall: null,
+    cells: [null, null, 89.43, null, null].map((value) => ({
+      value,
+      href: "performance",
+      ...(value && { range }),
+    })),
+  };
+  const panel = gradePanels({ product, products: [product] }).find(
+    ({ label }) => label === "Performance",
+  )?.panel;
+  expect(renderToStaticMarkup(<MemoryRouter>{panel}</MemoryRouter>)).toContain(
+    borderlineNote(range),
+  );
+  const [, details] = renderToStaticMarkup(
+    <WorkflowTrial
+      trial={three(pair(1, 2))}
+      names={names}
+      score={89.43}
+      range={range}
+    />,
+  ).split("<details");
+  expect(details).toContain(borderlineNote(range));
 });

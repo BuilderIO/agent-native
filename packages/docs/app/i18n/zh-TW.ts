@@ -4191,6 +4191,8 @@ const messages = {
     noLongerAvailable: "不再提供",
     doesNotApply: "不適用",
     reference: "基準應用程式",
+    referenceNote:
+      "基準應用程式（—）：我們以它自己的檔案格式為標準來比較其他應用程式，因此它在「相容性」一項沒有字母評分。在「整體」中以滿分（100）計算。",
     borderline: "臨界",
     roundOmitted: "略去一輪",
     rangeTo: "至",

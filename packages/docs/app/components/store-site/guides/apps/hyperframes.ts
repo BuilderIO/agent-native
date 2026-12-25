@@ -68,7 +68,7 @@ export const hyperframes: AppGuide = {
   studies: {},
   method: [
     [
-      "We assign After Effects an A for its own format without a separate compatibility test.",
+      "After Effects is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
       "We checked HyperFrames features against its documentation and source code.",

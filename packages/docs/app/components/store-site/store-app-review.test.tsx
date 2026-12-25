@@ -205,7 +205,15 @@ it("shows each app’s feedback bar once, from its first report on", async () =>
       `[id="${button?.getAttribute("aria-controls")}"]`,
     );
     expect(panel?.hasAttribute("hidden")).toBe(true);
-    expect(panel?.textContent).toMatch(/^From /);
+    // Every source says how many of the reports it has, and they add up.
+    const from = panel?.querySelector("p")?.textContent ?? "";
+    expect(from).toMatch(/^From .+ \(\d+\)/);
+    expect(
+      [...from.matchAll(/\((\d+)\)/g)].reduce(
+        (sum, [, n]) => sum + Number(n),
+        0,
+      ),
+    ).toBe(parseInt(button?.textContent ?? "", 10));
     expect(barsOf(panel)).toEqual([]);
   }
   expect(barsOf(root)).toHaveLength(

@@ -106,7 +106,7 @@ export const wordcraft: AppGuide = {
       "WordCraft’s Features grade went from a B to a C because PDF export and comparing two drafts now count as partly there. PDF export worked on a short document in the Mac app, but the web edition gave us no file. Comparing two drafts needs WordCraft’s desktop app.",
     ],
     [
-      "We assign Word an A for its own format without a separate compatibility test.",
+      "Word is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
       "We couldn’t verify a full year of dated releases for Word, so we removed its Development grade.",

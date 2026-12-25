@@ -4487,6 +4487,8 @@ const frFR = {
     noLongerAvailable: "Plus disponible",
     doesNotApply: "Sans objet",
     reference: "Application de référence",
+    referenceNote:
+      "Application de référence (—) : nous comparons les autres applications à son propre format de fichier, elle n’a donc pas de lettre en Compatibilité. Elle compte pour la note maximale (100) dans Global.",
     borderline: "limite",
     roundOmitted: "avec une série exclue",
     rangeTo: "à",

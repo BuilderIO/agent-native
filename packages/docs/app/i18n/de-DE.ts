@@ -4465,6 +4465,8 @@ const deDE = {
     noLongerAvailable: "Nicht mehr verfügbar",
     doesNotApply: "Entfällt",
     reference: "Referenz-App",
+    referenceNote:
+      "Referenz-App (—): Wir vergleichen die anderen Apps mit ihrem eigenen Dateiformat, deshalb hat sie bei Kompatibilität keine Note. In „Gesamt“ zählt sie mit voller Punktzahl (100).",
     borderline: "Grenzfall",
     roundOmitted: "mit einer ausgelassenen Runde",
     rangeTo: "bis",

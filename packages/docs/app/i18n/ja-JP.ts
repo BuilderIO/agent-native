@@ -4403,6 +4403,8 @@ const jaJP = {
     noLongerAvailable: "提供終了",
     doesNotApply: "該当なし",
     reference: "基準となるアプリ",
+    referenceNote:
+      "基準となるアプリ（—）：このアプリ独自のファイル形式を基準にほかのアプリを比べるため、互換性の評価文字はありません。総合では満点（100）として計算します。",
     borderline: "ボーダーライン",
     roundOmitted: "1ラウンドを除く",
     rangeTo: "〜",

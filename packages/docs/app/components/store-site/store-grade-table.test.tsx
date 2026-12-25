@@ -47,6 +47,7 @@ import {
   type RankingRows,
   rankApps,
   rankingNote,
+  referenceNote,
   unrankedNote,
   waitingFor,
   weightsText,
@@ -672,7 +673,7 @@ it("shows a column once one of the alternatives has a grade in it", () => {
   expect(headers(web)).toContain("Overall");
 });
 
-it("calls the original the reference for its own file format, without a letter", () => {
+it("calls the original the reference for its own file format, without a letter", async () => {
   const scores = {
     features: 80,
     performance: 90,
@@ -735,6 +736,17 @@ it("calls the original the reference for its own file format, without a letter",
   expect(
     cells(guide, "Photoshop").at(gradeColumns.indexOf("Compatibility")),
   ).toContain(standard);
+  // “About these grades” says what the dash means, in every language and in Markdown.
+  const about = () => document.querySelector("details")?.textContent;
+  expect(about()).toContain(referenceNote);
+  expect(gradeNotesMarkdown(gradeCoverage(products))).toContain(referenceNote);
+  const other = products.slice(1);
+  expect(gradeNotesMarkdown(gradeCoverage(other))).not.toContain(referenceNote);
+  cleanup();
+  const french = render(<GradeTable products={products} />, "fr-FR");
+  expect(await french.findByText(/^Application de référence \(—\)/)).toBe(
+    document.querySelector("details p"),
+  );
 });
 
 it("records which files every guide compares", () => {

@@ -120,7 +120,7 @@ export const figcraft: AppGuide = {
   feedback: "One reviewer kept finding tools where Figma keeps them.",
   method: [
     [
-      "We assign Figma an A for its own format without a separate compatibility test.",
+      "Figma is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
       "We tried 21 Figma designs in FigCraft. It crashed while importing two designs. Figma opened all 19 returned copies without repair. The edited heading was exact, in place and still editable in each one. Apart from that edit, 5 of 19 matched the original in the views we checked in Figma. We could judge the first view in FigCraft for only 6 of 19, and all six showed differences. We can’t say how often a design looked right both ways.",

@@ -199,7 +199,7 @@ export const freecad: AppGuide = {
     "An AI agent worked in FreeCAD 26.3.0’s own window on Linux for the carrier, threads, assembly, intersection, drawing, sheet metal and milling. A script inside FreeCAD edited and reopened 20 files in six formats. Seventeen passed the geometry checks. The agent repeated 12 of those checks in the app’s own window and 11 passed. The valve and printer toolhead were separate checks. A script checked IGES surfaces. OBJ, GLB, lofts, sweeps, surface thickness, rendering, AI and all SOLIDWORKS Design Standard features come from documentation.\n\nWe checked FreeCAD’s saved copies in FreeCAD itself. Those checks don’t tell us whether SOLIDWORKS would keep the edits. Each app’s user feedback sources are listed with its reports. Most of the Linux app store reviews we counted for FreeCAD were positive. Most of the Hacker News comments were negative. Last updated December 2026.",
   method: [
     [
-      "We assign SOLIDWORKS an A for its own format without a separate compatibility test.",
+      "SOLIDWORKS is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
   ],
   credits: [

@@ -300,7 +300,7 @@ export const gridcraft: AppGuide = {
     "Most of GridCraft’s user feedback comes from Hacker News and Linux app store reviews. Bug reports and its makers’ own Reddit community don’t count, because each leans one way.",
   method: [
     [
-      "We assign Excel an A for its own format without a separate compatibility test.",
+      "Excel is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
       "We couldn’t verify a full year of dated releases for Excel, so we removed its Development grade.",

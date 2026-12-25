@@ -106,7 +106,7 @@ export function useReportSources(reports: Reports | undefined) {
       {sources.length > 0 && (
         <p className={note}>
           {t("feedback.from", { sources: "" }).replace(/\s+$/, "") + " "}
-          {sources.map(({ label, href }, i) => (
+          {sources.map(({ label, href, counts }, i) => (
             <Fragment key={label}>
               {i > 0 && ", "}
               {evidenceLink(href) ? (
@@ -116,6 +116,7 @@ export function useReportSources(reports: Reports | undefined) {
               ) : (
                 label
               )}
+              {" (" + counts.reduce((sum, n) => sum + n, 0) + ")"}
             </Fragment>
           ))}
         </p>

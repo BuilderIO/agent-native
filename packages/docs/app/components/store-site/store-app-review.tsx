@@ -314,9 +314,10 @@ export function AppReview({
     >
       {/* On desktop only the picture sticks on the left, below the 64px
           header and 54px section bar (plus a gap), bounded by this app and
-          only while its measured height fits the window; grades, words and
-          quote scroll beside it. On a phone the wrappers are contents, so
-          the same order reads picture, grades, words, quotes, button last. */}
+          only while its measured height fits the window. Grades, words, user
+          feedback and buttons scroll beside it, and the questions follow
+          below both. On a phone the wrappers are contents, so the order is
+          picture, grades, words, feedback, questions, buttons. */}
       {hasGallery && (
         <div className="min-w-0 lg:col-start-1 lg:self-stretch">
           <div
@@ -328,9 +329,9 @@ export function AppReview({
         </div>
       )}
       {/*
-        With no picture the section keeps the old layout exactly: grades and
-        quote on the left, words on the right. With a picture the grades and
-        quote move into the right column, after the words in phone order.
+        With no picture, grades and user feedback are on the left and the
+        words on the right. With a picture, all of them share the right
+        column: grades, words, then feedback.
       */}
       {hasGallery ? (
         <div className="contents lg:col-start-2 lg:row-start-1 lg:block">

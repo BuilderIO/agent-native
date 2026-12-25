@@ -1484,23 +1484,16 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         <GradeTable
           products={products}
           {...(page.featureNames ? { matrixLive: true } : {})}
-          notes={
-            page.separateTests
-              ? [
-                  t("speed.separateTests", {
-                    shared: page.separateTests.shared,
-                    other: page.separateTests.other,
-                    extra: page.separateTests.extra,
-                  }),
-                ]
-              : []
-          }
+          notes={[
+            page.fieldwork?.trial?.pairedGradeNotice,
+            page.separateTests &&
+              t("speed.separateTests", {
+                shared: page.separateTests.shared,
+                other: page.separateTests.other,
+                extra: page.separateTests.extra,
+              }),
+          ].filter((note) => typeof note === "string")}
         />
-      )}
-      {page.fieldwork?.trial?.pairedGradeNotice && (
-        <p className="mt-4 max-w-[74ch] text-sm font-medium">
-          {page.fieldwork.trial.pairedGradeNotice}
-        </p>
       )}
       {(english || scores.length > 0) && (
         <SectionNav

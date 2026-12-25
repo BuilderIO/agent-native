@@ -4385,6 +4385,8 @@ const enUS = {
     noLongerAvailable: "No longer available",
     doesNotApply: "Doesn’t apply",
     reference: "Reference app",
+    referenceNote:
+      "Reference app (—): we compare the other apps with its own file format, so it has no letter for Compatibility. It counts as full marks (100) in Overall.",
     borderline: "borderline",
     roundOmitted: "with one round left out",
     rangeTo: "to",

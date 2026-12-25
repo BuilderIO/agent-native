@@ -816,9 +816,11 @@ it("keeps the CapCut and Shotcut speed grades together with the explanation in H
   expect(en.markdown).toContain("Performance · A");
   expect(en.markdown).toContain("Performance · D");
   expect(en.markdown).toContain("Shotcut includes the “Opening” message");
-  const introduction = en.html
-    .slice(en.html.indexOf("</table>"), en.html.indexOf('id="interface"'))
-    .replace(/<details\b[^>]*>[\s\S]*?<\/details>/g, "");
+  // oracle-change: The explanation is in “About these grades”, right under the table.
+  const introduction = en.html.slice(
+    en.html.indexOf("</table>"),
+    en.html.indexOf('id="interface"'),
+  );
   for (const text of [introduction, en.markdown])
     expect(text).toContain("B for CapCut and C for Shotcut");
   for (const locale of DOCS_LOCALES.filter((code) => code !== "en-US")) {

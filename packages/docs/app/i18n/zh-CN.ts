@@ -4173,6 +4173,8 @@ const zhCN = {
     noLongerAvailable: "不再提供",
     doesNotApply: "不适用",
     reference: "基准应用",
+    referenceNote:
+      "基准应用（—）：我们以它自己的文件格式为标准来比较其他应用，因此它在“兼容性”一项没有字母评分。在“总体”中按满分（100）计算。",
     borderline: "处于临界",
     roundOmitted: "省略一轮计时",
     rangeTo: "至",

@@ -94,7 +94,7 @@ export const musescore: AppGuide = {
     "**Choose MuseScore Studio if you teach, arrange for a school, church or community group, or are starting something new.** You’ll have everything you need to hand out parts. **Stay with Sibelius if a publisher or copyist expects Sibelius files**, if you rely on its automatic page layout, or if a concert is close and the parts are already on the stands. With a shelf of old scores, keep both for a while and move each piece when you next need it.",
   method: [
     [
-      "We assign Sibelius an A for its own format without a separate compatibility test.",
+      "Sibelius is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
   ],
   credits: [

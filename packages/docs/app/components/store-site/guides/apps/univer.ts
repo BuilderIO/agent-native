@@ -146,7 +146,7 @@ export const univer: AppGuide = {
   feedback: "We don’t count bug reports here.",
   method: [
     [
-      "We assign Excel an A for its own format without a separate compatibility test.",
+      "Excel is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
       "We couldn’t verify a full year of dated releases for Excel, so we removed its Development grade.",

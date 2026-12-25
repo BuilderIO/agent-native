@@ -4440,6 +4440,8 @@ const ptBR = {
     noLongerAvailable: "Não está mais disponível",
     doesNotApply: "Não se aplica",
     reference: "App de referência",
+    referenceNote:
+      "App de referência (—): comparamos os outros apps com o formato de arquivo dele, por isso ele não tem letra em Compatibilidade. Ele conta com a pontuação máxima (100) em Geral.",
     borderline: "no limite",
     roundOmitted: "com uma rodada omitida",
     rangeTo: "a",

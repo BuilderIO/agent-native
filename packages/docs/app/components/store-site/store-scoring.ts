@@ -294,7 +294,7 @@ export type OriginalScores = {
   compares: boolean;
   /** Includes count-only results, which have no grade. */
   compatibility?: FileResult | undefined;
-  /** Why the original gets an A for files in its own format. */
+  /** Why the original is the reference for files in its own format, which has no letter and counts as 100. */
   standard?: string | undefined;
   discontinued?: boolean | undefined;
 };
@@ -727,13 +727,19 @@ export function fileNotes(products: ProductGrades[]) {
   );
 }
 
+/** What the dash in the table means. The web page has it in the reader’s language. */
+export const referenceNote =
+  "Reference app (—): we compare the other apps with its own file format, so it has no letter for Compatibility. It counts as full marks (100) in Overall.";
+
 export function gradeNotesMarkdown({
   files,
   reasons,
   note,
   unfinished,
+  reference,
 }: ReturnType<typeof gradeCoverage>) {
   return [
+    reference && referenceNote,
     ...files,
     ...reasons.map(({ label, sentence }) => `**${label}:** ${sentence}`),
     [note, unfinished].filter(Boolean).join(" "),
@@ -823,6 +829,12 @@ export function gradeCoverage(products: ProductGrades[], left = notCounted) {
   ];
   return {
     shown,
+    /** Whether a grade on show is the reference app’s dash. */
+    reference: products.some((product) =>
+      everyGrade(product).some(
+        ({ value, standard }, i) => shown[i] && value != null && standard,
+      ),
+    ),
     files: fileNotes(products),
     details: gradeDetails(products, shown, left),
     reasons: gradeReasons(products),

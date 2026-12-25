@@ -4459,6 +4459,8 @@ const esES = {
     noLongerAvailable: "Ya no está disponible",
     doesNotApply: "No se aplica",
     reference: "App de referencia",
+    referenceNote:
+      "App de referencia (—): comparamos las demás apps con su propio formato de archivo, por eso no tiene letra en Compatibilidad. En General cuenta con la puntuación máxima (100).",
     borderline: "en el límite",
     roundOmitted: "con una ronda omitida",
     rangeTo: "a",

@@ -4361,6 +4361,8 @@ const koKR = {
     noLongerAvailable: "더 이상 사용할 수 없음",
     doesNotApply: "해당 없음",
     reference: "기준 앱",
+    referenceNote:
+      "기준 앱(—): 이 앱의 고유한 파일 형식을 기준으로 다른 앱을 비교하므로 호환성 등급 문자가 없습니다. 종합에서는 만점(100)으로 계산합니다.",
     borderline: "경계선상",
     roundOmitted: "한 회차를 제외함",
     rangeTo: "~",
