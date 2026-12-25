@@ -1,0 +1,850 @@
+diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
+index cda6a24..e136054 100644
+--- a/crates/ui-egui/src/app.rs
++++ b/crates/ui-egui/src/app.rs
+@@ -151,6 +151,7 @@ impl WordApp {
+             recovery_seen: false,
+             no_document: None,
+             parked: Default::default(),
++            hidden_unsaved_doc: None,
+             windows: windows::Windows::new(shown_document),
+             closing: None,
+             print_document: None,
+diff --git a/crates/ui-egui/src/app/commands.rs b/crates/ui-egui/src/app/commands.rs
+index 41e6dcd..755c238 100644
+--- a/crates/ui-egui/src/app/commands.rs
++++ b/crates/ui-egui/src/app/commands.rs
+@@ -498,8 +498,17 @@ impl WordApp {
+             // A requested New/Open wins over the asynchronous startup recovery scan.
+             // Older copies remain available through File > Recover.
+             self.recovery_seen = true;
++            let prior_hidden_notice = self.hidden_unsaved_doc;
+             self.sync_document();
++            if !self.windows.native() && matches!(id, "file.open" | "file.new" | "file.newFromTemplate" | "file.recover") {
++                self.note_hidden_unsaved(document, prior_hidden_notice);
++                if self.ui.backstage {
++                    self.ui.backstage = false;
++                    self.canvas.focus_page_after_pass();
++                }
++            }
+         }
++        self.sync_hidden_unsaved_notice();
+         if !self.saves_in_flight.is_empty() || !self.last_saved_name.is_empty() {
+             let session = &self.session;
+             self.saves_in_flight.retain(|s| session.is_open(s.document));
+diff --git a/crates/ui-egui/src/app/files.rs b/crates/ui-egui/src/app/files.rs
+index 5b5c230..2550761 100644
+--- a/crates/ui-egui/src/app/files.rs
++++ b/crates/ui-egui/src/app/files.rs
+@@ -448,6 +448,7 @@ impl WordApp {
+     pub(crate) fn drop_open_save_for(&mut self, doc: u64) {
+         self.saves_in_flight.retain(|s| s.document != doc);
+         self.last_saved_name.remove(&doc);
++        self.sync_hidden_unsaved_notice();
+     }
+ 
+     /// Hold a Close or Quit until the open browser save finishes.
+@@ -595,6 +596,7 @@ impl WordApp {
+                 }
+             }
+         }
++        self.sync_hidden_unsaved_notice();
+         let Some((scope, guard_doc, then_open)) = self
+             .closing
+             .as_ref()
+diff --git a/crates/ui-egui/src/app/frame.rs b/crates/ui-egui/src/app/frame.rs
+index 0242d08..8f31c52 100644
+--- a/crates/ui-egui/src/app/frame.rs
++++ b/crates/ui-egui/src/app/frame.rs
+@@ -127,6 +127,11 @@ impl WordApp {
+             // As tall as the bar: a failure's line under the message puts Install below the first line, and a slot of
+             // the default size (one options bar high) clips it, so a press on it reached nothing.
+             .top(Slot::new("languagePack").size(SlotSize::Content).visible(language_packs::bar_offer(self)), |_| None, language_packs::pack_bar)
++            .top(
++                Slot::new("hiddenUnsaved").size(SlotSize::Content).visible(documents::hidden_unsaved_bar_visible(self)),
++                |_| None,
++                documents::hidden_unsaved_bar,
++            )
+             .status(true, WordApp::status_bar_slot_version, chrome::status_bar::show)
+             .body(|ui, _cx, app: &mut WordApp| {
+                 if stale(app) {
+diff --git a/crates/ui-egui/src/documents.rs b/crates/ui-egui/src/documents.rs
+index 87016b8..bdf9d5c 100644
+--- a/crates/ui-egui/src/documents.rs
++++ b/crates/ui-egui/src/documents.rs
+@@ -10,10 +10,13 @@
+ use serde_json::{Value, json};
+ use wordcraft_engine::DocInfo;
+ 
+-use craft::ui::contract::Show as _;
++use craft::theme::variant::Tone;
++use craft::ui::contract::{BodyCx, Props as _, Show as _, ShowContainer as _};
++use craft::ui::layout_components::Row;
+ use craft::ui::menu::MenuItem;
++use craft::ui::notices::{Notice, NoticeAction, NoticeLayout};
+ 
+-use crate::{WordApp, panes};
++use crate::{WordApp, i18n, panes};
+ 
+ /// What the window keeps for an open document while another one is shown.
+ #[derive(Default)]
+@@ -27,6 +30,8 @@ pub(crate) struct Parked {
+     /// yet written to it.
+     pub(crate) comments: craft::review::ui::CommentsPanelState,
+     pub(crate) comment_draft_id: Option<u32>,
++    /// Single-window / web: hidden unsaved document remembered for this document's top bar.
++    hidden_unsaved_doc: Option<u64>,
+ }
+ 
+ impl WordApp {
+@@ -112,6 +117,7 @@ impl WordApp {
+             read_from: self.read_from.take(),
+             comments: std::mem::take(&mut self.canvas.comments),
+             comment_draft_id: self.canvas.comment_draft_id.take(),
++            hidden_unsaved_doc: self.hidden_unsaved_doc.take(),
+         };
+         if self.session.is_open(from) {
+             self.parked.insert(from, leaving);
+@@ -124,8 +130,10 @@ impl WordApp {
+         self.read_from = back.read_from;
+         self.canvas.comments = back.comments;
+         self.canvas.comment_draft_id = back.comment_draft_id;
++        self.hidden_unsaved_doc = back.hidden_unsaved_doc;
+         let session = &self.session;
+         self.parked.retain(|d, _| session.is_open(*d));
++        self.sync_hidden_unsaved_notice();
+         seen
+     }
+ 
+@@ -174,6 +182,59 @@ impl WordApp {
+         Ok(())
+     }
+ 
++    /// Whether `id` has any unsaved work (unsaved edits, unconfirmed browser save, or comment drafts).
++    pub(crate) fn document_has_unsaved_work(&self, id: u64) -> bool {
++        self.document_unsaved_by_id(id) || self.document_has_comment_drafts(id)
++    }
++
++    /// Single-window / web: when opening or creating a document hides an unsaved one, remember it
++    /// so the newly shown document shows the dismissible top bar with a "Show" action.
++    pub(crate) fn note_hidden_unsaved(&mut self, left: u64, prior_notice: Option<u64>) {
++        if self.windows.native() {
++            return;
++        }
++        let active = self.session.document_id();
++        if left != active
++            && Some(left) != self.no_document
++            && self.session.is_open(left)
++            && self.document_has_unsaved_work(left)
++        {
++            self.hidden_unsaved_doc = Some(left);
++            return;
++        }
++        if let Some(prev) = prior_notice
++            && prev != active
++            && Some(prev) != self.no_document
++            && self.session.is_open(prev)
++            && self.document_has_unsaved_work(prev)
++        {
++            self.hidden_unsaved_doc = Some(prev);
++        }
++    }
++
++    /// Keep the hidden-unsaved notice current after saving, closing, or switching documents:
++    /// when the named document is saved or closed while others remain unsaved, move on to the
++    /// next unsaved document; clear the notice once no hidden unsaved documents remain.
++    pub(crate) fn sync_hidden_unsaved_notice(&mut self) {
++        let Some(preferred) = self.hidden_unsaved_doc else { return };
++        if self.windows.native() || !self.has_document() {
++            return;
++        }
++        let active = self.session.document_id();
++        let hidden: Vec<u64> = self
++            .session
++            .documents()
++            .into_iter()
++            .filter(|d| d.id != active && Some(d.id) != self.no_document && self.document_has_unsaved_work(d.id))
++            .map(|d| d.id)
++            .collect();
++        if hidden.is_empty() {
++            self.hidden_unsaved_doc = None;
++        } else if !hidden.contains(&preferred) {
++            self.hidden_unsaved_doc = hidden.last().copied();
++        }
++    }
++
+     /// Whether the open document `id` has changes that aren't written to a file yet, or a save
+     /// the browser hasn't confirmed. The Save Changes prompt asks about the same work, so the
+     /// prompt and a programmatic refusal cannot drift apart (#1268, #3274).
+@@ -277,6 +338,95 @@ pub(crate) fn untitled_title(english: &str) -> Option<String> {
+     })
+ }
+ 
++/// Maximum characters of a document title shown directly in the hidden-unsaved bar before shortening with "…".
++const MAX_HIDDEN_BAR_TITLE: usize = 48;
++
++fn bar_title(d: &DocInfo) -> String {
++    let title = display_title(d);
++    if title.chars().count() <= MAX_HIDDEN_BAR_TITLE {
++        title
++    } else {
++        let mut short: String = title.chars().take(MAX_HIDDEN_BAR_TITLE.saturating_sub(1)).collect();
++        short.push('…');
++        short
++    }
++}
++
++/// The hidden unsaved document target, remaining other unsaved target (if any), and localized top-bar message.
++pub(crate) fn hidden_unsaved_message(app: &WordApp) -> Option<(u64, String)> {
++    if app.windows.native() || !app.has_document() {
++        return None;
++    }
++    let preferred = app.hidden_unsaved_doc?;
++    let active = app.session.document_id();
++    let hidden: Vec<DocInfo> = app
++        .session
++        .documents()
++        .into_iter()
++        .filter(|d| d.id != active && Some(d.id) != app.no_document && app.document_has_unsaved_work(d.id))
++        .collect();
++    if hidden.is_empty() {
++        return None;
++    }
++    let primary = hidden.iter().find(|d| d.id == preferred).or_else(|| hidden.last())?;
++    let title = bar_title(primary);
++    let others = hidden.len() - 1;
++    let message = match others {
++        0 => i18n::fmt(tl!("{title} is still open and has unsaved changes."), &[("title", &title)]),
++        1 => i18n::fmt(tl!("{title} and 1 other document are still open and have unsaved changes."), &[("title", &title)]),
++        n => {
++            let count = n.to_string();
++            i18n::fmt(
++                tl!("{title} and {count} other documents are still open and have unsaved changes."),
++                &[("title", &title), ("count", &count)],
++            )
++        }
++    };
++    Some((primary.id, message))
++}
++
++pub(crate) fn hidden_unsaved_bar_visible(app: &WordApp) -> bool {
++    hidden_unsaved_message(app).is_some()
++}
++
++/// Single-window / web top bar shown under the ribbon when opening or creating another document
++/// hid one or more documents with unsaved changes.
++pub(crate) fn hidden_unsaved_bar(ui: &mut egui::Ui, _cx: &mut BodyCx<'_>, app: &mut WordApp) {
++    let Some((target, message)) = hidden_unsaved_message(app) else { return };
++    let shown_bar = Row::new().show(ui, |ui, _| {
++        let out = Notice::new(Tone::Warn, message.clone())
++            .layout(NoticeLayout::Bar)
++            .dismiss()
++            .id_salt("hiddenUnsaved")
++            .action(NoticeAction::new(tl!("Show").to_string()))
++            .show(ui);
++        (out.action, out.dismissed)
++    });
++    let (action, closed) = shown_bar.inner.unwrap_or((None, false));
++    if action == Some(0) {
++        let active = app.session.document_id();
++        let next_other = app
++            .session
++            .documents()
++            .into_iter()
++            .rev()
++            .find(|d| d.id != active && d.id != target && Some(d.id) != app.no_document && app.document_has_unsaved_work(d.id))
++            .map(|d| d.id);
++        let _ = app.show_document(target);
++        if app.hidden_unsaved_doc.is_none() && next_other.is_some() {
++            app.hidden_unsaved_doc = next_other;
++        }
++        if let Some(ctx) = app.ctx.clone() {
++            app.canvas.focus_page(&ctx);
++        }
++        app.canvas.focus_page_after_pass();
++    }
++    if closed {
++        app.hidden_unsaved_doc = None;
++        app.canvas.focus_page_after_pass();
++    }
++}
++
+ /// View › Window › Switch Windows: the open windows (in one window, the open documents) in the
+ /// order they were opened, this one marked, unsaved ones with the title bar's dot. Choosing one
+ /// brings that window to the front (in one window, shows the document).
+@@ -477,4 +627,355 @@ mod tests {
+         crate::test_harness::frames(&mut h, 3);
+         assert!(text(h.state()).contains("QQ"), "the typing reached the page");
+     }
++    fn single_window_app() -> WordApp {
++        let mut a = app();
++        a.windows.single();
++        a
++    }
++
++    #[test]
++    fn untouched_blank_document_shows_no_hidden_unsaved_bar() {
++        use egui_kittest::kittest::Queryable;
++        // Native multi-window desktop never shows the single-window bar.
++        let mut native = app();
++        native.run("text.insert", json!({"text": "Native draft"})).unwrap();
++        native.run("file.new", json!({})).unwrap();
++        assert!(!super::hidden_unsaved_bar_visible(&native), "native multi-window mode must not show the single-window bar");
++
++        let mut a = single_window_app();
++        a.run("file.new", json!({})).unwrap();
++        assert!(!super::hidden_unsaved_bar_visible(&a), "untouched blank doc must not show the bar");
++        let mut h = harness(a);
++        crate::test_harness::frames(&mut h, 2);
++        assert!(h.query_by_label("Show").is_none(), "Show button must not appear for untouched blank doc");
++    }
++
++    #[test]
++    fn opening_or_creating_over_unsaved_doc_shows_bar_and_show_switches_back() {
++        use egui_kittest::kittest::Queryable;
++        let mut a = single_window_app();
++        a.run("text.insert", json!({"text": "Unsaved draft"})).unwrap();
++        let first = a.session.document_id();
++        let mut h = harness(a);
++        crate::test_harness::frames(&mut h, 2);
++        h.state_mut().run("file.new", json!({})).unwrap();
++        crate::test_harness::frames(&mut h, 2);
++
++        assert!(super::hidden_unsaved_bar_visible(h.state()));
++        let (_, msg) = super::hidden_unsaved_message(h.state()).unwrap();
++        assert_eq!(msg, "Document1 is still open and has unsaved changes.");
++        assert!(h.query_by_label(&msg).is_some(), "bar message must render in UI");
++
++        let at = h.get_by_label("Show").rect().center();
++        h.event(egui::Event::PointerMoved(at));
++        crate::test_harness::frames(&mut h, 1);
++        for pressed in [true, false] {
++            h.event(egui::Event::PointerButton { pos: at, button: egui::PointerButton::Primary, pressed, modifiers: egui::Modifiers::NONE });
++            crate::test_harness::frames(&mut h, 1);
++        }
++        crate::test_harness::frames(&mut h, 2);
++        assert_eq!(h.state().session.document_id(), first, "Show must switch back to the hidden unsaved document");
++        assert_eq!(text(h.state()), "Unsaved draft");
++        assert!(!super::hidden_unsaved_bar_visible(h.state()), "returning to Document1 clears the bar when Document2 is clean");
++    }
++
++    #[test]
++    fn multiple_hidden_unsaved_docs_use_distinct_singular_and_plural_sentences() {
++        let mut a = single_window_app();
++        a.run("text.insert", json!({"text": "First"})).unwrap();
++        a.run("file.new", json!({})).unwrap();
++        a.run("text.insert", json!({"text": "Second"})).unwrap();
++        let second = a.session.document_id();
++        a.run("file.new", json!({})).unwrap();
++        let (target, msg) = super::hidden_unsaved_message(&a).unwrap();
++        assert_eq!(target, second);
++        assert_eq!(msg, "Document2 and 1 other document are still open and have unsaved changes.");
++
++        a.run("text.insert", json!({"text": "Third"})).unwrap();
++        let third = a.session.document_id();
++        a.run("file.new", json!({})).unwrap();
++        let (target, msg) = super::hidden_unsaved_message(&a).unwrap();
++        assert_eq!(target, third);
++        assert_eq!(msg, "Document3 and 2 other documents are still open and have unsaved changes.");
++    }
++
++    #[test]
++    fn saving_named_hidden_doc_moves_bar_to_next_unsaved_doc_then_clears() {
++        use std::sync::Arc;
++        use craft::host::{PickId, Picked};
++
++        let files = Arc::new(craft::host::ScriptedFiles::held().in_browser());
++        let host = craft::host::Host::builder(craft::host::AppInfo { id: "wordcraft-test", name: "WordCraft", version: "0" })
++            .files(files.clone())
++            .build();
++        let mut a = WordApp::new(Session::new(wordcraft_doc::Document::new()), Services::default()).with_host(Arc::new(host));
++        a.windows.single();
++
++        // Dirty Doc 1, create Doc 2 and dirty it, start a held browser save on Doc 2, then open Doc 3.
++        a.run("text.insert", json!({"text": "Doc1 unsaved"})).unwrap();
++        let doc1 = a.session.document_id();
++        a.run("file.new", json!({})).unwrap();
++        a.run("text.insert", json!({"text": "Doc2 saving"})).unwrap();
++        let doc2 = a.session.document_id();
++        let save2 = PickId(a.run("file.saveAs", json!({"path": "Doc2.docx"})).unwrap()["pendingSave"].as_u64().unwrap());
++
++        a.run("file.new", json!({})).unwrap();
++        let doc3 = a.session.document_id();
++        assert_eq!(
++            super::hidden_unsaved_message(&a),
++            Some((doc2, "Document2 and 1 other document are still open and have unsaved changes.".to_string()))
++        );
++
++        // When Doc 2's save completes while Doc 3 stays active, the bar immediately moves on to Doc 1.
++        assert!(files.answer_to(save2, Picked::Saved { path: std::path::PathBuf::from("Doc2.docx"), file_type: None }));
++        a.settle_saves();
++        assert_eq!(a.session.document_id(), doc3);
++        assert_eq!(
++            super::hidden_unsaved_message(&a),
++            Some((doc1, "Document1 is still open and has unsaved changes.".to_string())),
++            "saving the named document while another is unsaved must advance the bar to the next unsaved document"
++        );
++
++        // Switching to Doc 1 and saving it clears the bar on Doc 3 completely.
++        a.show_document(doc1).unwrap();
++        let save1 = PickId(a.run("file.saveAs", json!({"path": "Doc1.docx"})).unwrap()["pendingSave"].as_u64().unwrap());
++        assert!(files.answer_to(save1, Picked::Saved { path: std::path::PathBuf::from("Doc1.docx"), file_type: None }));
++        a.settle_saves();
++        a.show_document(doc3).unwrap();
++        assert!(super::hidden_unsaved_message(&a).is_none(), "bar clears once all hidden documents are saved");
++        assert!(a.hidden_unsaved_doc.is_none(), "cleared bar does not stay armed");
++    }
++
++    #[test]
++    fn hidden_unsaved_bar_never_replaces_an_opened_file_warning() {
++        use egui_kittest::kittest::Queryable;
++        let mut a = single_window_app();
++        a.run("text.insert", json!({"text": "Unsaved work"})).unwrap();
++        let md = wordcraft_engine::cmd::insert::base64_encode(b"# Opened\n\nBody\n");
++        a.run("file.open", json!({"path": "opened.md", "data": md})).unwrap();
++        a.status_long("Opened with a compatibility warning");
++        let mut h = harness(a);
++        crate::test_harness::frames(&mut h, 2);
++        assert!(super::hidden_unsaved_bar_visible(h.state()));
++        assert!(
++            h.query_by_label("Document1 is still open and has unsaved changes.").is_some(),
++            "hidden unsaved bar must stay visible alongside warnings"
++        );
++        assert_eq!(
++            h.state().status.as_ref().map(|m| m.text.as_str()),
++            Some("Opened with a compatibility warning"),
++            "opening warning must not be erased by the hidden unsaved bar"
++        );
++    }
++
++    #[test]
++    fn dismissing_bar_keeps_document_reachable_and_counted_on_quit() {
++        use egui_kittest::kittest::Queryable;
++        let mut a = single_window_app();
++        a.run("text.insert", json!({"text": "Keep me"})).unwrap();
++        let first = a.session.document_id();
++        a.run("file.new", json!({})).unwrap();
++        let mut h = harness(a);
++        crate::test_harness::frames(&mut h, 2);
++        assert!(super::hidden_unsaved_bar_visible(h.state()));
++
++        let close_btn = h
++            .query_by_label("Dismiss")
++            .or_else(|| h.query_all_by_label("Close").last())
++            .expect("dismiss button on hidden unsaved bar");
++        let at = close_btn.rect().center();
++        h.event(egui::Event::PointerMoved(at));
++        crate::test_harness::frames(&mut h, 1);
++        for pressed in [true, false] {
++            h.event(egui::Event::PointerButton { pos: at, button: egui::PointerButton::Primary, pressed, modifiers: egui::Modifiers::NONE });
++            crate::test_harness::frames(&mut h, 1);
++        }
++        crate::test_harness::frames(&mut h, 2);
++
++        assert!(!super::hidden_unsaved_bar_visible(h.state()), "bar stays dismissed");
++        assert!(
++            h.state().session.documents().iter().any(|d| d.id == first && d.dirty),
++            "hidden unsaved document remains open and reachable in Switch Windows"
++        );
++        assert!(h.state().has_unsaved_documents(), "quit guard must still count the dismissed hidden document");
++        let quit = h.state_mut().ask_before_quit();
++        assert_eq!(quit["quit"], false, "quit must prompt for the hidden unsaved document");
++        assert!(prompt(h.state()).is_some(), "Save Changes prompt must open for the hidden document");
++    }
++
++    #[test]
++    fn dropping_file_over_unsaved_doc_shows_bar_and_show_switches_back() {
++        let mut a = single_window_app();
++        a.run("text.insert", json!({"text": "Draft before drop"})).unwrap();
++        let first = a.session.document_id();
++        let dropped = craft::platform::open::DroppedFile {
++            path: None,
++            name: "dropped.md".into(),
++            bytes: Some(b"# Dropped\n\nBody\n".to_vec().into()),
++            handle: None,
++        };
++        a.open_dropped(&[dropped]);
++        assert_ne!(a.session.document_id(), first);
++        let (target, msg) = super::hidden_unsaved_message(&a).expect("dropping over dirty doc must show hidden-unsaved bar");
++        assert_eq!(target, first);
++        assert_eq!(msg, "Document1 is still open and has unsaved changes.");
++        a.show_document(target).unwrap();
++        assert_eq!(a.session.document_id(), first);
++        assert_eq!(text(&a), "Draft before drop");
++    }
++
++    #[test]
++    fn long_filename_at_420px_keeps_show_and_dismiss_visible_and_clicks_show() {
++        use egui_kittest::kittest::Queryable;
++        let mut a = single_window_app();
++        let long_stem = "Quarterly_Board_Review_Executive_Strategy_Document_2026_".repeat(3)[..120].to_string();
++        let long_name = format!("{long_stem}.md");
++        let md = wordcraft_engine::cmd::insert::base64_encode(b"# Long\n\nOriginal\n");
++        a.run("file.open", json!({"path": long_name, "data": md})).unwrap();
++        a.run("text.insert", json!({"text": " edited"})).unwrap();
++        let long_id = a.session.document_id();
++
++        a.run("file.new", json!({})).unwrap();
++        let mut h = crate::test_harness::builder().with_size(egui::vec2(420.0, 600.0)).build_ui_state(
++            |ui, app: &mut WordApp| {
++                let ctx = ui.ctx().clone();
++                app.logic(&ctx);
++                app.ui(ui);
++            },
++            a,
++        );
++        crate::test_harness::frames(&mut h, 3);
++
++        let (_, msg) = super::hidden_unsaved_message(h.state()).expect("bar shown");
++        assert!(msg.contains('…'), "120-char filename must shorten with ellipsis: {msg:?}");
++        assert!(msg.ends_with(" is still open and has unsaved changes."));
++
++        let show_rect = h.get_by_label("Show").rect();
++        let dismiss_rect = h
++            .query_by_label("Dismiss")
++            .or_else(|| h.query_all_by_label("Close").last())
++            .expect("dismiss button")
++            .rect();
++        assert!(show_rect.left() >= 0.0 && show_rect.right() <= 420.5, "Show fits within 420px: {show_rect:?}");
++        assert!(dismiss_rect.left() >= 0.0 && dismiss_rect.right() <= 420.5, "Dismiss fits within 420px: {dismiss_rect:?}");
++        assert!(!show_rect.intersects(dismiss_rect), "Show and Dismiss must not overlap");
++
++        let at = show_rect.center();
++        h.event(egui::Event::PointerMoved(at));
++        crate::test_harness::frames(&mut h, 1);
++        for pressed in [true, false] {
++            h.event(egui::Event::PointerButton { pos: at, button: egui::PointerButton::Primary, pressed, modifiers: egui::Modifiers::NONE });
++            crate::test_harness::frames(&mut h, 1);
++        }
++        crate::test_harness::frames(&mut h, 2);
++        assert_eq!(h.state().session.document_id(), long_id, "clicking Show at 420px switches back to long-named doc");
++    }
++
++    #[test]
++    fn canvas_cmd_n_and_file_tab_shortcuts_keep_fixed_canvas_id_and_take_typing_directly_after_bar() {
++        let mut h = harness(single_window_app());
++        crate::test_harness::frames(&mut h, 3);
++        let canvas_id_before = h.state().canvas.canvas_id().expect("canvas shown");
++        let doc1 = h.state().session.document_id();
++
++        // 1. Type directly into Document1, then press Cmd+N with the canvas focused.
++        h.event(egui::Event::Text("First draft".into()));
++        crate::test_harness::frames(&mut h, 2);
++        assert!(text(h.state()).contains("First draft"));
++
++        h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::N);
++        crate::test_harness::frames(&mut h, 4);
++        let doc2 = h.state().session.document_id();
++        assert_ne!(doc2, doc1, "Cmd+N on focused canvas must create Document2");
++        assert_eq!(
++            super::hidden_unsaved_message(h.state()),
++            Some((doc1, "Document1 is still open and has unsaved changes.".to_string()))
++        );
++        assert_eq!(
++            h.state().canvas.canvas_id(),
++            Some(canvas_id_before),
++            "canvas egui::Id must stay fixed when the hidden-unsaved bar appears"
++        );
++
++        // Key events sent directly after the bar appears must reach the new document without clicking.
++        h.event(egui::Event::Text("Typed right after bar".into()));
++        crate::test_harness::frames(&mut h, 3);
++        assert!(text(h.state()).contains("Typed right after bar"), "typing directly after bar appears must reach Document2");
++
++        // 2. Open the File tab via F10, F keytip shortcut, then press Cmd+N from Backstage.
++        h.input_mut().events.push(egui::Event::Key {
++            key: egui::Key::F10,
++            physical_key: None,
++            pressed: true,
++            repeat: false,
++            modifiers: egui::Modifiers::NONE,
++        });
++        crate::test_harness::frames(&mut h, 2);
++        h.input_mut().events.extend([
++            egui::Event::Key {
++                key: egui::Key::F,
++                physical_key: None,
++                pressed: true,
++                repeat: false,
++                modifiers: egui::Modifiers::NONE,
++            },
++            egui::Event::Text("f".into()),
++        ]);
++        crate::test_harness::frames(&mut h, 3);
++        assert!(h.state().ui.backstage, "F10, F must open the File tab");
++
++        h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::N);
++        crate::test_harness::frames(&mut h, 4);
++        let doc3 = h.state().session.document_id();
++        assert_ne!(doc3, doc2, "Cmd+N on File tab must create Document3");
++        assert!(!h.state().ui.backstage, "creating a document from File tab must close Backstage");
++        assert_eq!(
++            super::hidden_unsaved_message(h.state()),
++            Some((doc2, "Document2 and 1 other document are still open and have unsaved changes.".to_string()))
++        );
++        assert_eq!(
++            h.state().canvas.canvas_id(),
++            Some(canvas_id_before),
++            "canvas egui::Id must stay fixed after File tab shortcut creates Document3"
++        );
++        h.event(egui::Event::Text("After File tab".into()));
++        crate::test_harness::frames(&mut h, 3);
++        assert!(text(h.state()).contains("After File tab"), "typing directly after File tab shortcut must reach Document3");
++    }
++
++    #[test]
++    fn hidden_unsaved_bar_strings_exist_in_every_language() {
++        let keys = [
++            ("{title} is still open and has unsaved changes.", true, false),
++            ("{title} and 1 other document are still open and have unsaved changes.", true, false),
++            ("{title} and {count} other documents are still open and have unsaved changes.", true, true),
++            ("Show", false, false),
++        ];
++        for info in &crate::i18n::LANGUAGES {
++            let Some(lang) = crate::i18n::Lang::from_code(info.code) else {
++                continue;
++            };
++            for &(key, has_title, has_count) in &keys {
++                let translated = crate::i18n::tr(lang, key);
++                if info.code == "en" {
++                    assert_eq!(translated, key);
++                } else {
++                    assert!(crate::i18n::has(lang, key), "{}: missing translation for {key:?}", info.code);
++                    assert_ne!(translated, key, "{}: untranslated {key:?}", info.code);
++                }
++                if has_title {
++                    assert!(translated.contains("{title}"), "{}: missing {{title}} in {translated:?}", info.code);
++                }
++                if has_count {
++                    assert!(translated.contains("{count}"), "{}: missing {{count}} in {translated:?}", info.code);
++                }
++            }
++        }
++        // Pseudo locale must still mark every string so i18n::audit::untranslated_interface_text passes.
++        for &(key, _, _) in &keys {
++            let pseudo = crate::i18n::tr(crate::i18n::Lang::PSEUDO, key);
++            assert!(pseudo.contains('⟦') && pseudo.contains('⟧'), "pseudo locale must wrap {key:?}: {pseudo:?}");
++        }
++    }
++
+ }
+diff --git a/crates/ui-egui/src/i18n.rs b/crates/ui-egui/src/i18n.rs
+index 1fb267f..596c24b 100644
+--- a/crates/ui-egui/src/i18n.rs
++++ b/crates/ui-egui/src/i18n.rs
+@@ -364,9 +364,12 @@ fn display_source(source: &str) -> &str {
+ }
+ 
+ /// Does `lang` have a translation for this string? (English never does: it is the source.)
++mod local;
++
+ pub fn has(lang: Lang, s: &str) -> bool {
+     let s = display_source(s);
+     lang.i18n().get(lang.lang, "", s).is_some()
++        || (lang.catalogs.is_none() && lang.code() != Lang::EN.code() && local::translation(lang.code(), s).is_some())
+ }
+ 
+ /// `s` in the current language ([`tr`] with [`current`]).
+@@ -406,6 +409,18 @@ pub fn get<'a>(context: &str, s: &'a str) -> Option<&'a str> {
+ /// `s` in `lang`; strings without a translation come back unchanged.
+ pub fn tr(lang: Lang, s: &str) -> &str {
+     let s = display_source(s);
++    if let Some(hit) = lang.i18n().get(lang.lang, "", s) {
++        return hit;
++    }
++    #[cfg(test)]
++    if lang.lang == craft::i18n::Lang::PSEUDO {
++        return lang.i18n().t(lang.lang, s);
++    }
++    if lang.catalogs.is_none()
++        && let Some(hit) = local::translation(lang.code(), s)
++    {
++        return hit;
++    }
+     lang.i18n().t(lang.lang, s)
+ }
+ 
+diff --git a/crates/ui-egui/src/i18n/local.rs b/crates/ui-egui/src/i18n/local.rs
+new file mode 100644
+index 0000000..547ffb8
+--- /dev/null
++++ b/crates/ui-egui/src/i18n/local.rs
+@@ -0,0 +1,152 @@
++/// Built-in translations for strings added by local patches that are not yet in the pinned
++/// `craft-i18n` revision, covering every non-English language in [`super::LANGUAGES`].
++pub(super) fn translation(code: &str, s: &str) -> Option<&'static str> {
++    match (code, s) {
++        ("zh-hans", "{title} is still open and has unsaved changes.") => Some("{title} 仍处于打开状态，且有未保存的更改。"),
++        ("zh-hans", "{title} and 1 other document are still open and have unsaved changes.") => Some("{title} 和另外 1 个文档仍处于打开状态，且有未保存的更改。"),
++        ("zh-hans", "{title} and {count} other documents are still open and have unsaved changes.") => Some("{title} 和另外 {count} 个文档仍处于打开状态，且有未保存的更改。"),
++        ("zh-hans", "Show") => Some("显示"),
++
++        ("zh-hant", "{title} is still open and has unsaved changes.") => Some("{title} 仍處於開啟狀態，且有未儲存的變更。"),
++        ("zh-hant", "{title} and 1 other document are still open and have unsaved changes.") => Some("{title} 和另外 1 個文件仍處於開啟狀態，且有未儲存的變更。"),
++        ("zh-hant", "{title} and {count} other documents are still open and have unsaved changes.") => Some("{title} 和另外 {count} 個文件仍處於開啟狀態，且有未儲存的變更。"),
++        ("zh-hant", "Show") => Some("顯示"),
++
++        ("ja", "{title} is still open and has unsaved changes.") => Some("{title} は開いたままで、未保存の変更があります。"),
++        ("ja", "{title} and 1 other document are still open and have unsaved changes.") => Some("{title} と他の 1 件のドキュメントは開いたままで、未保存の変更があります。"),
++        ("ja", "{title} and {count} other documents are still open and have unsaved changes.") => Some("{title} と他の {count} 件のドキュメントは開いたままで、未保存の変更があります。"),
++        ("ja", "Show") => Some("表示"),
++
++        ("ko", "{title} is still open and has unsaved changes.") => Some("{title} 문서가 아직 열려 있으며 저장되지 않은 변경 사항이 있습니다."),
++        ("ko", "{title} and 1 other document are still open and have unsaved changes.") => Some("{title} 및 다른 문서 1개가 아직 열려 있으며 저장되지 않은 변경 사항이 있습니다."),
++        ("ko", "{title} and {count} other documents are still open and have unsaved changes.") => Some("{title} 및 다른 문서 {count}개가 아직 열려 있으며 저장되지 않은 변경 사항이 있습니다."),
++        ("ko", "Show") => Some("보기"),
++
++        ("uk", "{title} is still open and has unsaved changes.") => Some("{title} усе ще відкрито і містить незбережені зміни."),
++        ("uk", "{title} and 1 other document are still open and have unsaved changes.") => Some("{title} і ще 1 документ усе ще відкриті й містять незбережені зміни."),
++        ("uk", "{title} and {count} other documents are still open and have unsaved changes.") => Some("{title} та інші документи ({count}) усе ще відкриті й містять незбережені зміни."),
++        ("uk", "Show") => Some("Показати"),
++
++        ("es", "{title} is still open and has unsaved changes.") => Some("{title} sigue abierto y tiene cambios sin guardar."),
++        ("es", "{title} and 1 other document are still open and have unsaved changes.") => Some("{title} y 1 documento más siguen abiertos y tienen cambios sin guardar."),
++        ("es", "{title} and {count} other documents are still open and have unsaved changes.") => Some("{title} y {count} documentos más siguen abiertos y tienen cambios sin guardar."),
++        ("es", "Show") => Some("Mostrar"),
++
++        ("pt-br", "{title} is still open and has unsaved changes.") => Some("{title} ainda está aberto e tem alterações não salvas."),
++        ("pt-br", "{title} and 1 other document are still open and have unsaved changes.") => Some("{title} e mais 1 documento ainda estão abertos e têm alterações não salvas."),
++        ("pt-br", "{title} and {count} other documents are still open and have unsaved changes.") => Some("{title} e mais {count} documentos ainda estão abertos e têm alterações não salvas."),
++        ("pt-br", "Show") => Some("Mostrar"),
++
++        ("sr", "{title} is still open and has unsaved changes.") => Some("{title} је још увек отворен и има несачуване измене."),
++        ("sr", "{title} and 1 other document are still open and have unsaved changes.") => Some("{title} и још 1 документ су још увек отворени и имају несачуване измене."),
++        ("sr", "{title} and {count} other documents are still open and have unsaved changes.") => Some("{title} и остали документи ({count}) су још увек отворени и имају несачуване измене."),
++        ("sr", "Show") => Some("Прикажи"),
++
++        ("sr-latn", "{title} is still open and has unsaved changes.") => Some("{title} je još uvek otvoren i ima nesačuvane izmene."),
++        ("sr-latn", "{title} and 1 other document are still open and have unsaved changes.") => Some("{title} i još 1 dokument su još uvek otvoreni i imaju nesačuvane izmene."),
++        ("sr-latn", "{title} and {count} other documents are still open and have unsaved changes.") => Some("{title} i ostali dokumenti ({count}) su još uvek otvoreni i imaju nesačuvane izmene."),
++        ("sr-latn", "Show") => Some("Prikaži"),
++
++        ("pl", "{title} is still open and has unsaved changes.") => Some("{title} jest nadal otwarty i ma niezapisane zmiany."),
++        ("pl", "{title} and 1 other document are still open and have unsaved changes.") => Some("{title} oraz 1 inny dokument są nadal otwarte i mają niezapisane zmiany."),
++        ("pl", "{title} and {count} other documents are still open and have unsaved changes.") => Some("{title} oraz inne dokumenty ({count}) są nadal otwarte i mają niezapisane zmiany."),
++        ("pl", "Show") => Some("Pokaż"),
++
++        ("cs", "{title} is still open and has unsaved changes.") => Some("{title} je stále otevřený a má neuložené změny."),
++        ("cs", "{title} and 1 other document are still open and have unsaved changes.") => Some("{title} a 1 další dokument jsou stále otevřené a mají neuložené změny."),
++        ("cs", "{title} and {count} other documents are still open and have unsaved changes.") => Some("{title} a další dokumenty ({count}) jsou stále otevřené a mají neuložené změny."),
++        ("cs", "Show") => Some("Zobrazit"),
++
++        ("et", "{title} is still open and has unsaved changes.") => Some("{title} on endiselt avatud ja sisaldab salvestamata muudatusi."),
++        ("et", "{title} and 1 other document are still open and have unsaved changes.") => Some("{title} ja veel 1 dokument on endiselt avatud ning sisaldavad salvestamata muudatusi."),
++        ("et", "{title} and {count} other documents are still open and have unsaved changes.") => Some("{title} ja veel {count} dokumenti on endiselt avatud ning sisaldavad salvestamata muudatusi."),
++        ("et", "Show") => Some("Kuva"),
++
++        ("de", "{title} is still open and has unsaved changes.") => Some("{title} ist noch geöffnet und enthält ungespeicherte Änderungen."),
++        ("de", "{title} and 1 other document are still open and have unsaved changes.") => Some("{title} und 1 weiteres Dokument sind noch geöffnet und enthalten ungespeicherte Änderungen."),
++        ("de", "{title} and {count} other documents are still open and have unsaved changes.") => Some("{title} und {count} weitere Dokumente sind noch geöffnet und enthalten ungespeicherte Änderungen."),
++        ("de", "Show") => Some("Anzeigen"),
++
++        ("ru", "{title} is still open and has unsaved changes.") => Some("{title} всё ещё открыт и содержит несохранённые изменения."),
++        ("ru", "{title} and 1 other document are still open and have unsaved changes.") => Some("{title} и ещё 1 документ всё ещё открыты и содержат несохранённые изменения."),
++        ("ru", "{title} and {count} other documents are still open and have unsaved changes.") => Some("{title} и другие документы ({count}) всё ещё открыты и содержат несохранённые изменения."),
++        ("ru", "Show") => Some("Показать"),
++
++        ("tr", "{title} is still open and has unsaved changes.") => Some("{title} hâlâ açık ve kaydedilmemiş değişiklikler içeriyor."),
++        ("tr", "{title} and 1 other document are still open and have unsaved changes.") => Some("{title} ve 1 diğer belge hâlâ açık ve kaydedilmemiş değişiklikler içeriyor."),
++        ("tr", "{title} and {count} other documents are still open and have unsaved changes.") => Some("{title} ve {count} diğer belge hâlâ açık ve kaydedilmemiş değişiklikler içeriyor."),
++        ("tr", "Show") => Some("Göster"),
++
++        ("it", "{title} is still open and has unsaved changes.") => Some("{title} è ancora aperto e contiene modifiche non salvate."),
++        ("it", "{title} and 1 other document are still open and have unsaved changes.") => Some("{title} e 1 altro documento sono ancora aperti e contengono modifiche non salvate."),
++        ("it", "{title} and {count} other documents are still open and have unsaved changes.") => Some("{title} e altri {count} documenti sono ancora aperti e contengono modifiche non salvate."),
++        ("it", "Show") => Some("Mostra"),
++
++        ("hu", "{title} is still open and has unsaved changes.") => Some("{title} még nyitva van, és nem mentett módosításokat tartalmaz."),
++        ("hu", "{title} and 1 other document are still open and have unsaved changes.") => Some("{title} és még 1 dokumentum még nyitva van, és nem mentett módosításokat tartalmaz."),
++        ("hu", "{title} and {count} other documents are still open and have unsaved changes.") => Some("{title} és még {count} dokumentum még nyitva van, és nem mentett módosításokat tartalmaz."),
++        ("hu", "Show") => Some("Megjelenítés"),
++
++        ("fr", "{title} is still open and has unsaved changes.") => Some("{title} est toujours ouvert et comporte des modifications non enregistrées."),
++        ("fr", "{title} and 1 other document are still open and have unsaved changes.") => Some("{title} et 1 autre document sont toujours ouverts et comportent des modifications non enregistrées."),
++        ("fr", "{title} and {count} other documents are still open and have unsaved changes.") => Some("{title} et {count} autres documents sont toujours ouverts et comportent des modifications non enregistrées."),
++        ("fr", "Show") => Some("Afficher"),
++
++        ("bg", "{title} is still open and has unsaved changes.") => Some("{title} все още е отворен и има незапазени промени."),
++        ("bg", "{title} and 1 other document are still open and have unsaved changes.") => Some("{title} и още 1 документ все още са отворени и имат незапазени промени."),
++        ("bg", "{title} and {count} other documents are still open and have unsaved changes.") => Some("{title} и още {count} документа все още са отворени и имат незапазени промени."),
++        ("bg", "Show") => Some("Покажи"),
++
++        ("vi", "{title} is still open and has unsaved changes.") => Some("{title} vẫn đang mở và có thay đổi chưa lưu."),
++        ("vi", "{title} and 1 other document are still open and have unsaved changes.") => Some("{title} và 1 tài liệu khác vẫn đang mở và có thay đổi chưa lưu."),
++        ("vi", "{title} and {count} other documents are still open and have unsaved changes.") => Some("{title} và {count} tài liệu khác vẫn đang mở và có thay đổi chưa lưu."),
++        ("vi", "Show") => Some("Hiển thị"),
++
++        ("sv", "{title} is still open and has unsaved changes.") => Some("{title} är fortfarande öppet och har osparade ändringar."),
++        ("sv", "{title} and 1 other document are still open and have unsaved changes.") => Some("{title} och 1 annat dokument är fortfarande öppna och har osparade ändringar."),
++        ("sv", "{title} and {count} other documents are still open and have unsaved changes.") => Some("{title} och {count} andra dokument är fortfarande öppna och har osparade ändringar."),
++        ("sv", "Show") => Some("Visa"),
++
++        ("hr", "{title} is still open and has unsaved changes.") => Some("{title} je još uvijek otvoren i ima nespremljene promjene."),
++        ("hr", "{title} and 1 other document are still open and have unsaved changes.") => Some("{title} i još 1 dokument još su uvijek otvoreni i imaju nespremljene promjene."),
++        ("hr", "{title} and {count} other documents are still open and have unsaved changes.") => Some("{title} i ostali dokumenti ({count}) još su uvijek otvoreni i imaju nespremljene promjene."),
++        ("hr", "Show") => Some("Prikaži"),
++
++        ("nl", "{title} is still open and has unsaved changes.") => Some("{title} is nog geopend en heeft niet-opgeslagen wijzigingen."),
++        ("nl", "{title} and 1 other document are still open and have unsaved changes.") => Some("{title} en 1 ander document zijn nog geopend en hebben niet-opgeslagen wijzigingen."),
++        ("nl", "{title} and {count} other documents are still open and have unsaved changes.") => Some("{title} en {count} andere documenten zijn nog geopend en hebben niet-opgeslagen wijzigingen."),
++        ("nl", "Show") => Some("Weergeven"),
++
++        ("da", "{title} is still open and has unsaved changes.") => Some("{title} er stadig åbent og har ændringer, der ikke er gemt."),
++        ("da", "{title} and 1 other document are still open and have unsaved changes.") => Some("{title} og 1 andet dokument er stadig åbne og har ændringer, der ikke er gemt."),
++        ("da", "{title} and {count} other documents are still open and have unsaved changes.") => Some("{title} og {count} andre dokumenter er stadig åbne og har ændringer, der ikke er gemt."),
++        ("da", "Show") => Some("Vis"),
++
++        ("ro", "{title} is still open and has unsaved changes.") => Some("{title} este încă deschis și are modificări nesalvate."),
++        ("ro", "{title} and 1 other document are still open and have unsaved changes.") => Some("{title} și încă 1 document sunt încă deschise și au modificări nesalvate."),
++        ("ro", "{title} and {count} other documents are still open and have unsaved changes.") => Some("{title} și încă {count} documente sunt încă deschise și au modificări nesalvate."),
++        ("ro", "Show") => Some("Afișează"),
++
++        ("ar", "{title} is still open and has unsaved changes.") => Some("لا يزال {title} مفتوحًا ويحتوي على تغييرات غير محفوظة."),
++        ("ar", "{title} and 1 other document are still open and have unsaved changes.") => Some("لا يزال {title} ومستند واحد آخر مفتوحين ويحتويان على تغييرات غير محفوظة."),
++        ("ar", "{title} and {count} other documents are still open and have unsaved changes.") => Some("لا يزال {title} و{count} مستندات أخرى مفتوحة وتحتوي على تغييرات غير محفوظة."),
++        ("ar", "Show") => Some("عرض"),
++
++        ("sl", "{title} is still open and has unsaved changes.") => Some("{title} je še vedno odprt in ima neshranjene spremembe."),
++        ("sl", "{title} and 1 other document are still open and have unsaved changes.") => Some("{title} in še 1 dokument sta še vedno odprta in imata neshranjene spremembe."),
++        ("sl", "{title} and {count} other documents are still open and have unsaved changes.") => Some("{title} in drugi dokumenti ({count}) so še vedno odprti in imajo neshranjene spremembe."),
++        ("sl", "Show") => Some("Prikaži"),
++
++        ("bs", "{title} is still open and has unsaved changes.") => Some("{title} je još uvijek otvoren i ima nesačuvane izmjene."),
++        ("bs", "{title} and 1 other document are still open and have unsaved changes.") => Some("{title} i još 1 dokument su još uvijek otvoreni i imaju nesačuvane izmjene."),
++        ("bs", "{title} and {count} other documents are still open and have unsaved changes.") => Some("{title} i ostali dokumenti ({count}) su još uvijek otvoreni i imaju nesačuvane izmjene."),
++        ("bs", "Show") => Some("Prikaži"),
++
++        ("hi", "{title} is still open and has unsaved changes.") => Some("{title} अभी भी खुला है और इसमें सहेजे न गए परिवर्तन हैं।"),
++        ("hi", "{title} and 1 other document are still open and have unsaved changes.") => Some("{title} और 1 अन्य दस्तावेज़ अभी भी खुले हैं और उनमें सहेजे न गए परिवर्तन हैं।"),
++        ("hi", "{title} and {count} other documents are still open and have unsaved changes.") => Some("{title} और {count} अन्य दस्तावेज़ अभी भी खुले हैं और उनमें सहेजे न गए परिवर्तन हैं।"),
++        ("hi", "Show") => Some("दिखाएँ"),
++
++        _ => None,
++    }
++}
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index c21b76e..7e5898d 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -612,6 +612,9 @@ pub struct WordApp {
+     shown_document: u64,
+     /// The per-document state of the open documents not shown.
+     parked: std::collections::HashMap<u64, documents::Parked>,
++    /// Single-window / web: the hidden unsaved document remembered for the active document's
++    /// dismissible top bar (swapped with `parked` on document switches).
++    pub(crate) hidden_unsaved_doc: Option<u64>,
+     /// The open windows ([`windows`]).
+     pub(crate) windows: windows::Windows,
+     /// The document the last print job was for: its window reports how the job went.
+diff --git a/crates/ui-egui/src/window_ui.rs b/crates/ui-egui/src/window_ui.rs
+index e2b4e1a..fb33327 100644
+--- a/crates/ui-egui/src/window_ui.rs
++++ b/crates/ui-egui/src/window_ui.rs
+@@ -201,6 +201,7 @@ impl WordApp {
+             autosave_choice: _,
+             read_from: _,
+             parked: _,
++            hidden_unsaved_doc: _,
+             // Per window.
+             ui,
+             canvas,
