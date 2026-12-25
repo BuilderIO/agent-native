@@ -1,3 +1,16 @@
+diff --git a/crates/engine/src/cmd/md_source.rs b/crates/engine/src/cmd/md_source.rs
+index b302e0a..2b7bcbb 100644
+--- a/crates/engine/src/cmd/md_source.rs
++++ b/crates/engine/src/cmd/md_source.rs
+@@ -111,7 +111,7 @@ fn exact_text(s: &Session) -> Option<String> {
+ /// What Save writes to the Markdown file `path`, in place of the document written out again: the
+ /// file's own text, while it stands for the document. Not for a Print Markup copy, which adds
+ /// the comments.
+-pub(crate) fn text_to_save(s: &Session, path: &std::path::Path, markup: bool) -> Option<String> {
++pub fn text_to_save(s: &Session, path: &std::path::Path, markup: bool) -> Option<String> {
+     if markup || !is_markdown_file(path) {
+         return None;
+     }
 diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
 index 498beb9..d520118 100644
 --- a/crates/ui-egui/src/app.rs
@@ -19,7 +32,7 @@ index 498beb9..d520118 100644
          let regions = self.paint_window(ui);
          if !moved(self) {
 diff --git a/crates/ui-egui/src/app/commands.rs b/crates/ui-egui/src/app/commands.rs
-index b882e80..f1aef1f 100644
+index b882e80..9caa62a 100644
 --- a/crates/ui-egui/src/app/commands.rs
 +++ b/crates/ui-egui/src/app/commands.rs
 @@ -11,7 +11,7 @@ use super::{
@@ -31,7 +44,7 @@ index b882e80..f1aef1f 100644
  
  impl WordApp {
      /// Runs a command from a pointer gesture without automatically scrolling to the caret.
-@@ -276,11 +276,21 @@ impl WordApp {
+@@ -276,11 +276,30 @@ impl WordApp {
              return r;
          }
          // Web: saving and exporting become downloads.
@@ -41,6 +54,15 @@ index b882e80..f1aef1f 100644
 +        {
 +            // Apply any pending View › Markdown Source edits before reading revisions or serializing.
 +            wordcraft_engine::cmd::md_source::apply(&mut self.session);
++            if self.session.md_source.as_ref().is_some_and(wordcraft_engine::cmd::md_source::MdSource::is_pending) {
++                let msg = if self.session.status.is_empty() {
++                    tl!("Couldn't apply the Markdown source changes before saving.").to_string()
++                } else {
++                    self.session.status.clone()
++                };
++                self.status(msg.clone());
++                return Err(msg);
++            }
              let name = params.get("path").and_then(Value::as_str).map(str::to_string).unwrap_or_else(|| self.web_save_name(id));
              // Inspect only the suffix bytes: no full-name allocation or UTF-8 slicing.
              let has_pdf_suffix = name.as_bytes().last_chunk::<4>().is_some_and(|suffix| suffix.eq_ignore_ascii_case(b".pdf"));
@@ -55,7 +77,7 @@ index b882e80..f1aef1f 100644
              // `copy` (File › Export, #6131) writes a copy: the document keeps its unsaved changes,
              // its name and its save stamps, as for a PDF.
              let as_copy = self.copy_save(id, &name, &params)?;
-@@ -302,7 +312,16 @@ impl WordApp {
+@@ -302,7 +321,16 @@ impl WordApp {
                  return Err(e);
              }
              // Like a failed native save, a failed serialization or delivery keeps the save stamps.
@@ -73,7 +95,7 @@ index b882e80..f1aef1f 100644
              let before_stamp = (
                  self.session.doc.settings.zoom,
                  self.session.doc.core.last_modified_by.clone(),
-@@ -310,48 +329,51 @@ impl WordApp {
+@@ -310,48 +338,57 @@ impl WordApp {
                  self.session.doc.core.modified.clone(),
                  self.session.doc.core.revision,
              );
@@ -115,7 +137,13 @@ index b882e80..f1aef1f 100644
 +                } else {
 +                    wordcraft_engine::cmd::file::export_options(&self.session, &params)
 +                };
-+                match wordcraft_engine::io::save_bytes_with(&name, &self.session.doc, password, &opts) {
++                // Preserve exact Markdown source text (comments, list signs, spacing) while it still
++                // represents the document, matching native `file.save`.
++                let serialized = match wordcraft_engine::cmd::md_source::text_to_save(&self.session, std::path::Path::new(&name), opts.markup) {
++                    Some(text) => Ok(text.into_bytes()),
++                    None => wordcraft_engine::io::save_bytes_with(&name, &self.session.doc, password, &opts),
++                };
++                match serialized {
 +                    Ok(bytes) => (bytes, None),
 +                    Err(error) => {
 +                        (
@@ -157,7 +185,7 @@ index b882e80..f1aef1f 100644
              // Save As tells the host page the document is now this file, which it only is when the
              // save marks it saved. A Save under a name the page never sent (an untitled document,
              // an imported .doc saved as .docx) is a new file too, never an overwrite.
-@@ -365,13 +387,26 @@ impl WordApp {
+@@ -365,13 +402,26 @@ impl WordApp {
                  self.session.dirty = false;
                  // PLAN(shell-w8): `settle_saves` sets `session.path` when the answer's `records_file()` is true (S-L159).
              }
@@ -189,10 +217,10 @@ index b882e80..f1aef1f 100644
          let document = self.session.document_id();
          let body_epoch = self.session.ime_body_epoch();
 diff --git a/crates/ui-egui/src/app/files.rs b/crates/ui-egui/src/app/files.rs
-index 0751d3e..bca89e7 100644
+index 0751d3e..aad1b52 100644
 --- a/crates/ui-egui/src/app/files.rs
 +++ b/crates/ui-egui/src/app/files.rs
-@@ -423,20 +423,41 @@ impl WordApp {
+@@ -423,20 +423,43 @@ impl WordApp {
              let Some(i) = self.saves_in_flight.iter().position(|s| s.ticket == ticket) else { continue };
              let mut save = self.saves_in_flight.swap_remove(i);
              let current = self.session.document_id();
@@ -230,11 +258,14 @@ index 0751d3e..bca89e7 100644
 +            let succeeded = matches!(picked, Picked::Paths(_) | Picked::Saved { .. } | Picked::Downloaded(_));
              // A download the browser accepted is a finished save too: the page holds no file of it.
 -            if matches!(picked, Picked::Paths(_) | Picked::Saved { .. } | Picked::Downloaded(_)) {
+-                log::info!("saved {} through the save picker", save.name);
 +            if succeeded {
-                 log::info!("saved {} through the save picker", save.name);
++                log::info!("saved document through the save picker");
 +                if save.marked_saved {
-+                    self.confirmed_saves.insert(save.document, save.state.clone());
++                    // Only confirm if this save matches the document's exact current state; a late
++                    // older save must never overwrite a newer confirmation.
 +                    if doc_snap.as_ref().is_some_and(|(cur_state, cur_pending_md)| !*cur_pending_md && *cur_state == save.state) {
++                        self.confirmed_saves.insert(save.document, save.state.clone());
 +                        if save.document == current {
 +                            self.session.dirty = false;
 +                        } else {
@@ -245,7 +276,7 @@ index 0751d3e..bca89e7 100644
                  // The page now holds the document as that file (a hosted Save As or first Save, S-L159):
                  // the next Save goes back to it. A download names nothing the app could reopen.
                  if save.marked_saved
-@@ -449,19 +470,99 @@ impl WordApp {
+@@ -449,19 +472,108 @@ impl WordApp {
                          let _ = self.session.with_document(save.document, |s| s.path = Some(path));
                      }
                  }
@@ -287,25 +318,34 @@ index 0751d3e..bca89e7 100644
 +                let current_is_confirmed = doc_snap
 +                    .as_ref()
 +                    .is_some_and(|(cur_state, cur_pending_md)| !*cur_pending_md && self.confirmed_saves.get(&save.document) == Some(cur_state));
-+                let same_state = doc_snap.as_ref().is_some_and(|(cur_state, cur_pending_md)| !*cur_pending_md && *cur_state == save.state);
++                let same_state = doc_snap.as_ref().is_some_and(|(cur_state, _)| *cur_state == save.state);
++                let same_clean_state = doc_snap.as_ref().is_some_and(|(cur_state, cur_pending_md)| !*cur_pending_md && *cur_state == save.state);
 +                let other_pending_stamped =
 +                    self.saves_in_flight.iter().any(|s| s.restore.is_some() && s.document == save.document && s.state == save.state);
 +                if !current_is_confirmed {
 +                    let restored = save.restore.take();
-+                    if !other_pending_stamped && same_state && save.document == current {
++                    // A failure only affects its own save's state (active or inactive document).
++                    if !other_pending_stamped && same_clean_state {
 +                        if let Some((stamps, _)) = restored.as_ref() {
-+                            (
-+                                self.session.doc.settings.zoom,
-+                                self.session.doc.core.last_modified_by,
-+                                self.session.doc.core.created,
-+                                self.session.doc.core.modified,
-+                                self.session.doc.core.revision,
-+                            ) = stamps.clone();
++                            let apply_stamps = |s: &mut wordcraft_engine::Session| {
++                                (
++                                    s.doc.settings.zoom,
++                                    s.doc.core.last_modified_by,
++                                    s.doc.core.created,
++                                    s.doc.core.modified,
++                                    s.doc.core.revision,
++                                ) = stamps.clone();
++                            };
++                            if save.document == current {
++                                apply_stamps(&mut self.session);
++                            } else {
++                                let _ = self.session.with_document(save.document, apply_stamps);
++                            }
 +                        }
 +                    }
 +                    // Only a save that marked the document saved can restore its unsaved mark on failure;
 +                    // a failed copy or lossy format (.txt, .md, .pdf, .dotx) never cleared `dirty`.
-+                    if save.marked_saved {
++                    if save.marked_saved && same_state {
 +                        let dirty_before = restored.as_ref().map_or(true, |&(_, dirty)| dirty);
 +                        if dirty_before {
 +                            if save.document == current {
@@ -336,7 +376,7 @@ index 0751d3e..bca89e7 100644
 +                }
 +                Picked::Failed(error) => {
 +                    let msg = i18n::fmt(tl!("Couldn't download {name}: {error}"), &[("name", &save.name), ("error", error)]);
-+                    log::error!("the save picker couldn't save {}: {error}", save.name);
++                    log::error!("the save picker couldn't save document: {error}");
 +                    if save.document == current {
 +                        self.report_browser_save_error(save.origin, msg);
 +                    } else {
@@ -345,7 +385,7 @@ index 0751d3e..bca89e7 100644
 +                }
 +                Picked::Unavailable(cause) => {
 +                    let msg = i18n::fmt(tl!("Couldn't save {name}: {error}"), &[("name", &save.name), ("error", cause)]);
-+                    log::error!("the save picker was unavailable for {}: {cause}", save.name);
++                    log::error!("the save picker was unavailable: {cause}");
 +                    if save.document == current {
 +                        self.report_browser_save_error(save.origin, msg);
 +                    } else {
@@ -356,7 +396,7 @@ index 0751d3e..bca89e7 100644
              }
              // The guard waits on this save when it asks about no one and its front document is
              // the one saved.
-@@ -479,7 +580,10 @@ impl WordApp {
+@@ -479,7 +591,10 @@ impl WordApp {
              let result = match picked {
                  // Only when nothing changed since and no later save of it is still unconfirmed.
                  Picked::Paths(_) | Picked::Saved { .. } | Picked::Downloaded(_)
@@ -368,7 +408,7 @@ index 0751d3e..bca89e7 100644
                  {
                      let step = self.with_guard(|g| g.saved());
                      self.drive_guard(step, None)
-@@ -489,13 +593,17 @@ impl WordApp {
+@@ -489,13 +604,17 @@ impl WordApp {
                      let step = self.with_guard(|g| g.retry_after_failure());
                      self.drive_guard(step, None)
                  }
@@ -388,7 +428,7 @@ index 0751d3e..bca89e7 100644
                  Picked::Failed(error) => {
                      self.save_failed(&error);
                      Ok(Value::Null)
-@@ -652,8 +760,9 @@ impl WordApp {
+@@ -652,8 +771,9 @@ impl WordApp {
      /// the desktop app writes it, except an import-only Word 97–2003 file (#2445).
      pub(super) fn web_save_name(&self, id: &str) -> String {
          match id {
@@ -848,10 +888,10 @@ index 53bc110..8e36f91 100644
          let _ = self.ask_file(req, AfterPick::PrintPdf { settings });
      }
 diff --git a/crates/ui-egui/src/file_dialogs/tests.rs b/crates/ui-egui/src/file_dialogs/tests.rs
-index e2496c2..d05d7a6 100644
+index e2496c2..41d4d25 100644
 --- a/crates/ui-egui/src/file_dialogs/tests.rs
 +++ b/crates/ui-egui/src/file_dialogs/tests.rs
-@@ -1286,3 +1286,460 @@ fn web_export_downloads_a_copy_and_keeps_unsaved_changes() {
+@@ -1286,3 +1286,669 @@ fn web_export_downloads_a_copy_and_keeps_unsaved_changes() {
          assert_eq!(a.session.doc.core.revision, revision, "{ext}: the document's save stamps are untouched");
      }
  }
@@ -1312,6 +1352,215 @@ index e2496c2..d05d7a6 100644
 +        assert!(a.session.dirty, "an in-flight save without the new password must not clear dirty");
 +    }
 +}
++
++#[test]
++fn web_markdown_source_save_and_copy_preserve_exact_syntax_and_abort_on_pending_apply() {
++    let initial = "<!-- keep comment -->\n\n* alpha\n\n+ beta\n";
++    let added = "\n<!-- tail comment -->\n\n* last words\n";
++    let expected = format!("{initial}{added}");
++
++    let open_md = |inner: &Arc<ScriptedFiles>| -> WordApp {
++        let files = Arc::new(BrowserLikeFiles::new(inner.clone()));
++        let mut a = browser_app(&files, wordcraft_doc::Document::new());
++        let data = wordcraft_engine::cmd::insert::base64_encode(initial.as_bytes());
++        a.run("file.open", json!({"path": "notes.md", "data": data})).unwrap();
++        a.run("view.markdownSource", json!({})).unwrap();
++        a.session.md_source.as_mut().unwrap().text.push_str(added);
++        a.session.dirty = true;
++        a
++    };
++
++    // 1. Save writes the exact Markdown source characters (HTML comments, list signs, blank lines).
++    let inner = Arc::new(ScriptedFiles::new().in_browser().saving_suggested());
++    let mut a = open_md(&inner);
++    a.run("file.save", json!({})).unwrap();
++    a.settle_saves();
++    let saved_path = inner.written().last().cloned().expect("Save writes notes.md");
++    let bytes = inner.file(&saved_path).unwrap();
++    assert_eq!(String::from_utf8(bytes).unwrap(), expected, "Markdown Save must preserve exact source bytes");
++
++    // 2. Markdown copy export writes the exact Markdown source characters too.
++    let inner = Arc::new(ScriptedFiles::new().in_browser().saving_suggested());
++    let mut a = open_md(&inner);
++    a.export_dialog("md");
++    a.settle_saves();
++    let saved_path = inner.written().last().cloned().expect("Export Markdown writes a copy");
++    let bytes = inner.file(&saved_path).unwrap();
++    assert_eq!(String::from_utf8(bytes).unwrap(), expected, "Markdown copy must preserve exact source bytes");
++
++    // 3. If apply leaves pending text (e.g. exceeds MAX_SOURCE_BYTES), stop the save with a visible message.
++    let inner = Arc::new(ScriptedFiles::new().in_browser().saving_suggested());
++    let mut a = open_md(&inner);
++    a.session.md_source.as_mut().unwrap().text = "x".repeat(wordcraft_engine::cmd::md_source::MAX_SOURCE_BYTES + 1);
++    let err = a.run("file.save", json!({})).unwrap_err();
++    assert!(!err.is_empty(), "aborted save must return a visible error");
++    assert!(inner.written().is_empty(), "aborted save must write no file");
++    assert!(a.session.dirty, "document must stay unsaved when apply leaves pending text");
++    assert!(a.status.as_ref().is_some_and(|s| s.text == err), "error must be visible to the user");
++}
++
++#[test]
++fn ordinary_print_and_print_preview_apply_pending_markdown_source_immediately() {
++    struct CapturePrintBackend {
++        submitted: Arc<std::sync::Mutex<Option<Vec<u8>>>>,
++    }
++    impl craft::print::spool::SpoolBackend for CapturePrintBackend {
++        fn printers(&self) -> Option<Vec<craft::print::Printer>> {
++            None
++        }
++        fn prepare(&self, pdf: Vec<u8>, _job: craft::print::Job) -> craft::print::spool::Pending {
++            *self.submitted.lock().unwrap() = Some(pdf);
++            craft::print::spool::Pending {
++                cancel: Box::new(|| false),
++                run: Box::new(|| Ok("job-1".into())),
++                waits_after_cancel: false,
++            }
++        }
++        fn chooses_printer(&self) -> bool {
++            false
++        }
++    }
++
++    // 1. Ordinary Print (`printing::submit`) right after one keystroke in Markdown Source.
++    let inner = Arc::new(ScriptedFiles::new().in_browser().saving_suggested());
++    let files = Arc::new(BrowserLikeFiles::new(inner));
++    let mut a = browser_app(&files, wordcraft_doc::Document::new());
++    let data = wordcraft_engine::cmd::insert::base64_encode(b"# Notes\n\nInitial\n");
++    a.run("file.open", json!({"path": "notes.md", "data": data})).unwrap();
++    a.run("view.markdownSource", json!({})).unwrap();
++    a.session.md_source.as_mut().unwrap().text.push_str("\nprinted immediately\n");
++    a.session.dirty = true;
++    let stale_pdf = a.session.print_pdf(&json!({})).unwrap().0;
++    let captured = Arc::new(std::sync::Mutex::new(None));
++    a.services.print = Some(craft::print::spool::Spool::with_backend(
++        a.host.jobs_shared().clone(),
++        Arc::new(CapturePrintBackend { submitted: captured.clone() }),
++    ));
++    crate::printing::submit(&mut a, &json!({})).unwrap();
++    let submitted_pdf = captured.lock().unwrap().clone().expect("print job submitted");
++    assert!(submitted_pdf.starts_with(b"%PDF"));
++    assert!(a.session.doc.plain_text(wordcraft_doc::StoryRef::Body).contains("printed immediately"));
++    assert_ne!(submitted_pdf, stale_pdf, "ordinary Print must not render stale pre-edit document");
++    assert_eq!(submitted_pdf, a.session.print_pdf(&json!({})).unwrap().0);
++
++    // 2. Opening the Print preview page applies pending Markdown Source before laying out the preview.
++    let inner = Arc::new(ScriptedFiles::new().in_browser().saving_suggested());
++    let files = Arc::new(BrowserLikeFiles::new(inner));
++    let mut a = browser_app(&files, wordcraft_doc::Document::new());
++    a.run("file.open", json!({"path": "notes.md", "data": data})).unwrap();
++    a.run("view.markdownSource", json!({})).unwrap();
++    a.session.md_source.as_mut().unwrap().text.push_str("\npreview text\n");
++    a.session.dirty = true;
++    a.ui.backstage = true;
++    a.ui.backstage_page = "print".into();
++    let mut h = crate::test_harness::builder().with_size(egui::vec2(1440.0, 900.0)).build_ui_state(
++        |ui, app: &mut WordApp| {
++            let ctx = ui.ctx().clone();
++            app.logic(&ctx);
++            app.ui(ui);
++        },
++        a,
++    );
++    crate::test_harness::frames(&mut h, 2);
++    assert!(
++        !h.state().session.md_source.as_ref().is_some_and(wordcraft_engine::cmd::md_source::MdSource::is_pending),
++        "Print preview must apply pending Markdown Source edits"
++    );
++    assert!(h.state().session.doc.plain_text(wordcraft_doc::StoryRef::Body).contains("preview text"));
++}
++
++#[test]
++fn web_late_older_confirmation_never_overwrites_newer_save_confirmation() {
++    // Save A, edit, save B and C. B succeeds, A succeeds late, C fails:
++    // A must not overwrite B's confirmation, and C's failure must leave the document saved.
++    let inner = Arc::new(ScriptedFiles::held().in_browser());
++    let files = Arc::new(BrowserLikeFiles::new(inner.clone()));
++    let mut a = browser_app(&files, wordcraft_doc::Document::from_text("First"));
++    a.session.dirty = true;
++    let save_a = PickId(a.run("file.saveAs", json!({"path": "Draft.docx"})).unwrap()["pendingSave"].as_u64().unwrap());
++    a.run("text.insert", json!({"text": " Second"})).unwrap();
++    let save_b = PickId(a.run("file.saveAs", json!({"path": "Draft.docx"})).unwrap()["pendingSave"].as_u64().unwrap());
++    let save_c = PickId(a.run("file.saveAs", json!({"path": "Draft.docx"})).unwrap()["pendingSave"].as_u64().unwrap());
++
++    assert!(inner.answer_to(save_b, Picked::Saved { path: PathBuf::from("Draft.docx"), file_type: None }));
++    a.settle_saves();
++    assert!(!a.session.dirty, "B confirmed the latest edit");
++    let confirmed_core = a.session.doc.core.clone();
++
++    assert!(inner.answer_to(save_a, Picked::Saved { path: PathBuf::from("Draft.docx"), file_type: None }));
++    a.settle_saves();
++    assert!(!a.session.dirty, "late A must not unset B's confirmation");
++
++    assert!(inner.answer_to(save_c, Picked::Failed("transient error".into())));
++    a.settle_saves();
++    assert!(!a.session.dirty, "C failing after B succeeded must keep the document saved");
++    assert_eq!(a.session.doc.core, confirmed_core, "C failing must not roll back B's confirmed stamps");
++}
++
++#[test]
++fn web_inactive_document_failed_save_restores_its_own_stamps_and_dirty() {
++    let inner = Arc::new(ScriptedFiles::held().in_browser());
++    let files = Arc::new(BrowserLikeFiles::new(inner.clone()));
++    let mut a = browser_app(&files, wordcraft_doc::Document::from_text("Doc one"));
++    a.session.dirty = true;
++    a.session.doc.core.revision = 7;
++    let doc1 = a.session.document_id();
++    let core_before = a.session.doc.core.clone();
++
++    let pending = PickId(a.run("file.saveAs", json!({"path": "Doc1.docx"})).unwrap()["pendingSave"].as_u64().unwrap());
++    assert!(!a.session.dirty, "optimistically cleared while save is in flight");
++    assert_ne!(a.session.doc.core.revision, core_before.revision, "save stamped revision");
++
++    // Switch to a second document so Doc 1 becomes inactive while its save settles.
++    a.run("file.new", json!({})).unwrap();
++    a.sync_document();
++    assert_ne!(a.session.document_id(), doc1);
++
++    assert!(inner.answer_to(pending, Picked::Failed("disk full".into())));
++    a.settle_saves();
++
++    a.show_document(doc1).unwrap();
++    assert!(a.session.dirty, "failed save of inactive document must restore its dirty flag");
++    assert_eq!(a.session.doc.core, core_before, "failed save of inactive document must restore its save stamps");
++}
++
++#[test]
++fn web_japanese_ime_commit_during_held_save_as_keeps_document_unsaved() {
++    let inner = Arc::new(ScriptedFiles::held().in_browser());
++    let files = Arc::new(BrowserLikeFiles::new(inner.clone()));
++    let mut a = browser_app(&files, wordcraft_doc::Document::new());
++    let data = wordcraft_engine::cmd::insert::base64_encode(b"# Notes\n\nInitial\n");
++    a.run("file.open", json!({"path": "notes.md", "data": data})).unwrap();
++    a.run("view.markdownSource", json!({})).unwrap();
++    let mut h = crate::test_harness::builder().with_size(egui::vec2(1440.0, 900.0)).build_ui_state(
++        |ui, app: &mut WordApp| {
++            let ctx = ui.ctx().clone();
++            app.logic(&ctx);
++            app.ui(ui);
++        },
++        a,
++    );
++    if let Some(src) = h.state_mut().session.md_source.as_mut() {
++        src.place_caret = true;
++    }
++    crate::test_harness::frames(&mut h, 2);
++
++    let pending = PickId(h.state_mut().run("file.saveAs", json!({"path": "notes.docx"})).unwrap()["pendingSave"].as_u64().unwrap());
++    h.event(egui::Event::Ime(egui::ImeEvent::Enabled));
++    h.event(egui::Event::Ime(egui::ImeEvent::Preedit { text: "にほんご".into(), active_range_chars: None }));
++    crate::test_harness::frames(&mut h, 1);
++    h.event(egui::Event::Ime(egui::ImeEvent::Commit("日本語".into())));
++    crate::test_harness::frames(&mut h, 1);
++
++    assert!(inner.answer_to(pending, Picked::Saved { path: PathBuf::from("notes.docx"), file_type: None }));
++    h.state_mut().settle_saves();
++    assert!(h.state().session.dirty, "Japanese IME text committed during Save As must keep document unsaved");
++    assert!(h.state().document_unsaved());
++    assert!(
++        h.state().session.doc.plain_text(wordcraft_doc::StoryRef::Body).contains("日本語"),
++        "committed Japanese IME text must be applied into the document"
++    );
++}
 diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
 index 856fcab..ebcbe98 100644
 --- a/crates/ui-egui/src/lib.rs
@@ -1374,7 +1623,7 @@ index 856fcab..ebcbe98 100644
      pub(crate) closing: Option<app::Closing>,
      /// The file dialog the host is showing, and what its answer is for ([`file_dialogs`]).
 diff --git a/crates/ui-egui/src/print_page.rs b/crates/ui-egui/src/print_page.rs
-index c5834bd..7f2ed32 100644
+index c5834bd..6331a6a 100644
 --- a/crates/ui-egui/src/print_page.rs
 +++ b/crates/ui-egui/src/print_page.rs
 @@ -15,6 +15,7 @@ use craft::ui::contract::{Bind, Entry, FieldLayout, Gap, LeastWidth, Props as _,
@@ -1412,7 +1661,16 @@ index c5834bd..7f2ed32 100644
      }
  }
  
-@@ -313,6 +325,9 @@ fn settings(app: &mut WordApp, ui: &mut Ui, lay: &Arc<DocLayout>, hide_message:
+@@ -215,6 +227,8 @@ fn unlabelled_choice(ui: &mut Ui, label: &str, salt: &str, current: &mut String,
+ 
+ /// The Print page: settings on the left, the preview on the right.
+ pub fn show(app: &mut WordApp, ui: &mut Ui) {
++    // Apply any pending View › Markdown Source edits before computing the print preview layout.
++    wordcraft_engine::cmd::md_source::apply(&mut app.session);
+     let mut cache = app.print.layout.take();
+     let lay = layout_of(app, &mut cache);
+     app.print.layout = cache;
+@@ -313,6 +327,9 @@ fn settings(app: &mut WordApp, ui: &mut Ui, lay: &Arc<DocLayout>, hide_message:
      if clicked(&Button::new(tl!("Save these pages as PDF…")).id_salt("save-pdf").sizing(Sizing::FillWidth).show(ui)) {
          app.print_pdf_dialog();
      }
@@ -1422,7 +1680,7 @@ index c5834bd..7f2ed32 100644
  
      let print = &mut app.print;
      if chooses {
-@@ -445,7 +460,7 @@ pub(crate) fn export_name(name: &str, format: &str) -> String {
+@@ -445,7 +462,7 @@ pub(crate) fn export_name(name: &str, format: &str) -> String {
  pub fn export_formats(app: &mut WordApp, ui: &mut Ui) {
      // A refused or failed export, said here because Backstage hides the status bar (Export and Print pages both draw this).
      if !app.export_error.is_empty() {
@@ -1431,6 +1689,29 @@ index c5834bd..7f2ed32 100644
      }
      // Each format is a button across the column, its name at the reading start, as production's 320 pt rows.
      for &(label, ext) in EXPORT_FORMATS {
+diff --git a/crates/ui-egui/src/printing.rs b/crates/ui-egui/src/printing.rs
+index 0f97cfd..befcd3d 100644
+--- a/crates/ui-egui/src/printing.rs
++++ b/crates/ui-egui/src/printing.rs
+@@ -287,6 +287,18 @@ pub fn submit(app: &mut crate::WordApp, params: &Value) -> Result<Value, String>
+         // the copies twice, and duplex could put the end of one copy behind the next.
+         object.insert("copies".into(), json!(1));
+     }
++    // Apply any pending View › Markdown Source edits before rendering the print job.
++    wordcraft_engine::cmd::md_source::apply(&mut app.session);
++    if app.session.md_source.as_ref().is_some_and(wordcraft_engine::cmd::md_source::MdSource::is_pending) {
++        let error = if app.session.status.is_empty() {
++            tl!("Couldn't apply the Markdown source changes before printing.").to_string()
++        } else {
++            app.session.status.clone()
++        };
++        let msg = crate::i18n::fmt(tl!("Print failed: {error}"), &[("error", &error)]);
++        app.status(msg.clone());
++        return Err(msg);
++    }
+     if app.ui.update_fields_before_print
+         && let Err(error) = app.session.run("references.updateFields", &json!({"all": true}))
+     {
 diff --git a/crates/ui-egui/src/window_ui.rs b/crates/ui-egui/src/window_ui.rs
 index 8cd1b7b..2eadf00 100644
 --- a/crates/ui-egui/src/window_ui.rs

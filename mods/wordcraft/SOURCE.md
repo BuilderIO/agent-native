@@ -37,16 +37,20 @@ retaining upstream `LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE`,
     Template…** (`save_as_template_dialog`, saved as a `.dotx` copy so the open
     document keeps its unsaved mark, name, and path, with a web-accurate
     tooltip), plus direct `file.saveTemplate` on the web.
-- Applies pending **View > Markdown Source** edits before reading revisions or
-  serializing web saves/exports and again before settling in-flight saves, so
-  recent Markdown typing is always written and edits typed while a save runs
-  never lose their unsaved mark.
-- Tracks confirmed browser save state `(rev, password)` per document against the
-  document's current state, preserves the original dirty flag and save stamps
-  across overlapping saves, and restricts dirty-flag rollback to saves that
-  marked the document saved, so consecutive failures, password changes during a
-  save, out-of-order failures of older saves, and failed `.txt` copies all keep
-  accurate dirty state.
+- Applies pending **View > Markdown Source** edits before web saves/exports,
+  before Print preview layout (`print_page::show`), before ordinary Print
+  (`printing::submit`), and before settling in-flight saves. Exposes and reuses
+  `md_source::text_to_save` for Markdown saves and copies so exact source syntax
+  (comments, list markers, blank lines) is preserved character-for-character,
+  and aborts saving or printing with a visible error (keeping the document
+  unsaved) if `apply` leaves pending text.
+- Records confirmed browser save state `(rev, password)` only when the settled
+  save matches the document's exact current state with no pending Markdown text,
+  so late confirmations of older saves never overwrite newer ones. Restricts
+  failure rollback to the failing save's own state, restores save stamps and
+  dirty state for inactive documents too, omits document-derived file names from
+  save-picker logs, and never lets a failed copy or lossy format (`.txt`, `.md`,
+  `.pdf`, `.dotx`) clear or restore the unsaved mark.
 - Surfaces save and export failures (both synchronous errors and asynchronous
   `Picked::Failed` / `Picked::Unavailable` answers) as a visible notice on the
   active Backstage page for the document that started the save (Save As, Export,
@@ -56,7 +60,8 @@ retaining upstream `LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE`,
   based on the open-source WordCraft project rather than "Part of the Crafting
   Apps from the ArtCraft team.", while keeping the makers' names, licenses, and
   links.
-- Adds unit and Backstage UI tests proving all web save/export paths use
-  `Files::save`, template saves preserve document identity/dirty state,
-  overlapping failed/cancelled saves keep edited documents dirty, native Print
-  PDF uses active print settings, and failures render plain on-page notices.
+- Adds unit and Backstage UI tests covering all web save/export paths, exact
+  Markdown Save/copy preservation and pending-apply abort, ordinary Print and
+  Print preview right after a Markdown edit, Japanese IME input during a held
+  Save As, template copy preservation, overlapping/late-confirmation/inactive
+  save state transitions, native Print PDF settings, and on-page error notices.
