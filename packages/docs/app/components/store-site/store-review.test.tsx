@@ -24,6 +24,7 @@ import { questionsFor } from "./store-comparison-questions";
 import { prices } from "./store-comparison-sources";
 import { isPaused, isReleased, storeApps } from "./store-content";
 import { Prices } from "./store-guide-parts";
+import { modIntro } from "./store-mod-ideas";
 import { listingGuides } from "./store-pages";
 import { StoreReview } from "./store-review";
 import { decodeHtml } from "./store-test-pages";
@@ -161,9 +162,12 @@ it.each(reviews)(
       listed,
     );
     // oracle-change: The review explains mods in its own words.
-    expect(html.includes("Mods change how an app looks or works.")).toBe(
-      listed,
-    );
+    // oracle-change: The introduction is about this app, not about mods in general.
+    expect(
+      decodeHtml((mods ?? "").replace(/<[^>]+>/g, "")).includes(
+        modIntro(review.id, review.name).replaceAll("**", ""),
+      ),
+    ).toBe(listed);
     const md = buildReviewPages(guideScore, siteUrl).find(
       (r) => r.path === review.path,
     )?.markdown;

@@ -28,6 +28,7 @@ import type { FeatureGrid } from "./store-photo-report-data";
 import {
   defaults,
   gradeColumns,
+  fileTally,
   gradeCoverage,
   notCountedText,
   gradeText,
@@ -630,6 +631,7 @@ export function gradePanels({
             early: cell.early,
             range: cell.range,
             note: cell.value == null ? undefined : cell.note,
+            tally: fileTally(cell),
             count: cell.count,
             href: cell.href,
             performanceHref: cell.performanceHref,
@@ -688,6 +690,7 @@ export function gradePanels({
       range: undefined,
       note: undefined,
       count: undefined,
+      tally: undefined,
       href: "#scoring",
       go: go.Overall ?? "",
       panel: <OverallPanel product={product} grades={grades} />,
@@ -702,6 +705,7 @@ export function gradePanels({
         count,
         href,
         reason,
+        tally,
         performanceHref,
       }) => {
         // Nothing to jump to until the tests are on the page.
@@ -718,6 +722,7 @@ export function gradePanels({
           note,
           count,
           reason,
+          tally,
           href: performanceHref ?? "#" + target,
           go: (target === "scoring" ? copy.method : go[label]) ?? "",
           panel: (
@@ -758,9 +763,10 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
         label !== "Performance" ||
         !props.trials?.some((trial) => trial.pairedGradeNotice),
     )
-    .filter(({ label, value }) =>
+    .filter(({ label, value, tally }) =>
       value === null
-        ? (label === "User feedback" && bar) ||
+        ? tally ||
+          (label === "User feedback" && bar) ||
           (label === "Development" && item?.changes)
         : shown[gradeColumns.findIndex((grade) => grade === label)],
     );
@@ -769,7 +775,16 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
     <div>
       <div className="flex flex-wrap gap-x-9 gap-y-4">
         {graded.map(
-          ({ label, value, standard, range, count, reason, ...rest }) => (
+          ({
+            label,
+            value,
+            standard,
+            range,
+            count,
+            reason,
+            tally,
+            ...rest
+          }) => (
             <GradeLink
               key={label}
               name={props.product.name}
@@ -783,7 +798,7 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
               <span className="mt-0.5 flex min-h-7 items-center">
                 {value === null ? (
                   <span className={"text-xs " + muted}>
-                    {gradeText({ value, reason })}
+                    {tally ?? gradeText({ value, reason })}
                   </span>
                 ) : (
                   <Grade

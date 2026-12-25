@@ -101,8 +101,9 @@ import {
 } from "./store-interface-sources";
 import { screenshotAlt } from "./store-listing-copy";
 import { modDetail } from "./store-mod-details";
+import { modIntro } from "./store-mod-ideas";
 import { ModPreview, ModPreviewLink, ModRows } from "./store-mods";
-import { modImage, offersMods } from "./store-mods-data";
+import { modImage } from "./store-mods-data";
 import { modName } from "./store-mods-text";
 import { MakeModAction, StoreActions } from "./store-open";
 import { modHref, modsHub } from "./store-pages";
@@ -1574,10 +1575,12 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           {...page.reading.comparison}
         />
       )}
+      {psds && <PsdFidelity />}
+      {sharing && <FileCompatibility {...sharing} />}
+      {desktopEditors && <ExtensionCatalog />}
       {original && page.locale === "en-US" && (
         <GuideStudies studies={original.studies} />
       )}
-      {desktopEditors && <ExtensionCatalog />}
 
       {decision && guide.slug === "figma" && <DesignSamples />}
       {page.locale === "en-US" && guide.slug === "miro" && <BoardSamples />}
@@ -1601,8 +1604,6 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         !(page.locale === "en-US" && guideData(guide.slug)) && (
           <DiagramTrial reverse={page.reverse} />
         )}
-      {psds && <PsdFidelity />}
-      {sharing && <FileCompatibility {...sharing} />}
       {desktopEditors && <EditorTiming />}
       {original?.performance &&
       page.locale === "en-US" &&
@@ -1796,25 +1797,13 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             )}
             {page.locale === "en-US" && (
               <p className="m-0 max-w-[88ch] leading-relaxed text-[var(--b-text-secondary)]">
+                <Highlights text={modIntro(app.id, app.name)} />{" "}
                 <Link
                   className="text-[var(--b-text-primary)] underline! underline-offset-4"
                   to={path(modGuide.about.path) + modGuide.about.hash}
                 >
                   {modGuide.name}
                 </Link>
-                {modGuide.lead}
-                {offersMods(app.id) && (
-                  <>
-                    {modGuide.intro}
-                    <Link
-                      className="text-[var(--b-text-primary)] underline! underline-offset-4"
-                      to={path(modGuide.path) + modGuide.hash}
-                    >
-                      {modGuide.action}
-                    </Link>
-                    {modGuide.end}
-                  </>
-                )}
                 {decision && prompt && (
                   <>
                     {" "}

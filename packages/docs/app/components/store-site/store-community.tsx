@@ -152,7 +152,7 @@ export function UserFeedback({
     <div
       id={id}
       className={
-        "grid min-w-0 scroll-mt-32 gap-x-9 gap-y-6 rounded-xl border border-[var(--b-border-subtle)] p-5 sm:p-6 " +
+        "grid min-w-0 scroll-mt-32 gap-x-9 gap-y-6 border-[var(--b-border-subtle)] max-sm:[div+&]:border-t max-sm:[div+&]:pt-6 sm:rounded-xl sm:border sm:p-6 " +
         (english && (quotes.length || highlights.length)
           ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)_minmax(0,1fr)]"
           : english

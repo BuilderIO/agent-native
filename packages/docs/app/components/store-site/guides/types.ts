@@ -1,5 +1,5 @@
 import type { Question } from "../store-comparison-questions";
-import type { FeatureGrid } from "../store-photo-report-data";
+import type { FeatureGrid, Status } from "../store-photo-report-data";
 import type { GuideData, GuideFeedback } from "./comparisons/types";
 
 // The shape of every comparison guide. Owners fill these in, the two templates
@@ -137,13 +137,20 @@ export type GuideSlide = {
   clip?: StudyClip;
 };
 
-/** How each app did with the same test files. */
+/** A plain cell, or a result with its icon. */
+export type FileCell = string | number | { status: Status; text: string };
+
+/** How each app did with the same test files, or what happens to each kind of file. */
 export type FileResults = {
+  /** Heads the first column when the rows are files instead of apps. */
+  rowLabel?: string;
+  /** What to take away, in one sentence above the table. */
+  takeaway?: string;
   columns: string[];
   /** The column that sets the grade, counting from 0. It stands out. */
   graded?: number;
   /** An app has a cell for every column, or one note across the whole row. */
-  rows: { app: string; cells?: (string | number)[]; note?: string }[];
+  rows: { app: string; cells?: FileCell[]; note?: string }[];
   caption?: string;
 };
 

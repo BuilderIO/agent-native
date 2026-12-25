@@ -63,7 +63,7 @@
       "Shotcut": "No way to open Premiere Pro projects"
     },
     "counts": {
-      "FilmCraft": "0 of 12 timelines exported from Premiere opened correctly in FilmCraft’s web edition. We made the timelines ourselves. There’s no grade, because we don’t have 20 by other people that we’re allowed to use.",
+      "FilmCraft": "0 of 12 timelines exported from Premiere opened correctly in FilmCraft’s web edition. All 12 opened, but their footage was offline. We made the timelines ourselves. There’s no grade, because we don’t have 20 by other people that we’re allowed to use. We haven’t tested opening a Premiere project (.prproj) directly.",
       "Kdenlive": "0 of 12 timelines exported from Premiere came back right after a small edit in Kdenlive. We made the timelines ourselves. A letter needs files made by other people."
     }
   },
@@ -184,7 +184,7 @@
       "Material Maker": 0
     },
     "counts": {
-      "MaterialCraft": "7 of the 12 saved copies opened in Designer with our change in place and no repair after all 12 projects had opened in MaterialCraft’s web edition, and 4 of those 7 looked right to both of our AI readers. Other people made and published all 12 projects. Five are built from the same blocks, and 12 projects are too few for a letter."
+      "MaterialCraft": "4 of 12 projects came back to Designer with our change in place and looked right to both of our AI readers. All 12 opened in MaterialCraft’s web edition, and 7 saved copies opened in Designer without repair. Other people made and published all 12 projects. Five are built from the same blocks, and 12 projects are too few for a letter."
     },
     "instead": {
       "Material Maker": "Can’t open Substance 3D Designer projects"
@@ -233,6 +233,14 @@
     "counts": {
       "AFFiNE": "0 of 22 pages looked right in the app and back in Notion. We made the pages ourselves. A letter needs files made by other people.",
       "AppFlowy": "0 of 12 pages looked right once they were back in Notion. We made the pages ourselves. There’s no grade, because we don’t have 20 by other people that we’re allowed to use."
+    }
+  },
+  "apple-notes": {
+    "label": "Notes that looked right in the app and back in Apple Notes",
+    "total": 19,
+    "passed": {},
+    "counts": {
+      "AFFiNE": "None of the 19 notes we tested passed. We didn’t test the twentieth note. A note passes when it looks right in AFFiNE, keeps a small edit and looks right back in Apple Notes. A letter needs 20 notes."
     }
   },
   "word": {

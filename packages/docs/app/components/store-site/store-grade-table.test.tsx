@@ -587,21 +587,25 @@ it("shows a column once one of the alternatives has a grade in it", () => {
   const empty = table({ slug: "miro", performance: null, feedback: null });
   // oracle-change: Overall is there as soon as one app has a score, “so far” or not.
   // oracle-change: Photoshop’s user feedback grade is enough to show that column.
+  // oracle-change: Compatibility shows with only the original’s grade in it.
   expect(headers(empty)).toEqual([
     "Overall",
     "Features",
+    "Compatibility",
     "User feedback",
     "Development",
   ]);
   // oracle-change: The User feedback column is on show, so PhotoCraft says it has no grade there.
-  expect(cells(empty, "PhotoCraft").at(2)).toBe("Not tested");
+  expect(cells(empty, "PhotoCraft").slice(2, 4)).toEqual([
+    "Not tested",
+    "Not tested",
+  ]);
   expect(
     empty.getByText(
       // oracle-change: Some of these tests aren’t planned, so the line no longer says “yet”.
       // oracle-change: PhotoCraft has a score “so far”, so Overall isn’t in this list.
-      // oracle-change: User feedback has its own column now, so only the two hidden grades are named.
-      // oracle-change: The note says what the hidden compatibility grade adds to Photoshop’s Overall.
-      "Only Adobe Photoshop has compatibility and performance grades. Its compatibility counts as 100 toward its overall grade. User feedback doesn’t count toward the overall grade yet.",
+      // oracle-change: Compatibility and User feedback have columns now, so only the hidden Performance grade is named.
+      "Only Adobe Photoshop has a performance grade. User feedback doesn’t count toward the overall grade yet.",
     ),
   ).toBeTruthy();
   cleanup();
@@ -1114,7 +1118,8 @@ it("keeps every explanation in one fold under the table", () => {
   ).toHaveLength(1);
 });
 
-it("says which grades only the original has, since they count toward its score", () => {
+// oracle-change: The column used to wait for an alternative’s grade, with a note about the original’s.
+it("shows Compatibility when only the original has a grade in it", () => {
   const original = originalValues({
     name: "Figma",
     features: 90,
@@ -1127,77 +1132,12 @@ it("says which grades only the original has, since they count toward its score",
   const app = graded({ slug: "miro" });
   const note = (from: typeof original) => gradeCoverage([from, app]).note;
   expect(original.pending).toBeUndefined();
-  expect(gradeCoverage([original, app]).shown[2]).toBe(false);
-  // oracle-change: The note says how the hidden grade counts toward Overall.
-  expect(note(original)).toContain(
-    "Only Figma has a compatibility grade. It sets the standard, so it counts as 100 toward its overall grade.",
-  );
-  expect(note(original)).not.toContain("ompatibility isn’t graded");
-  // The first alternative with the grade brings the column back.
+  expect(gradeCoverage([original, app]).shown[2]).toBe(true);
+  expect(note(original) ?? "").not.toContain("Only Figma");
   const tested = gradeCoverage([original, graded({})]);
   expect(tested.shown[2]).toBe(true);
   expect(tested.note).not.toContain("Only Figma");
 });
-
-it.each([
-  // Without a features grade the original has no Overall.
-  {
-    features: null,
-    standard: true,
-    performance: null,
-    says: "Only Figma has a compatibility grade, because it sets the standard for its own files.",
-  },
-  {
-    features: 90,
-    standard: false,
-    performance: null,
-    says: "Only Figma has a compatibility grade. Its 95 out of 100 counts toward its overall grade.",
-  },
-  {
-    features: null,
-    standard: false,
-    performance: null,
-    says: "Only Figma has a compatibility grade.",
-  },
-  {
-    features: 90,
-    standard: true,
-    performance: 80,
-    says: "Only Figma has compatibility and performance grades. Its compatibility counts as 100 toward its overall grade.",
-  },
-  {
-    features: 90,
-    standard: false,
-    performance: 80,
-    says: "Only Figma has compatibility and performance grades. Its compatibility counts as 95 toward its overall grade.",
-  },
-  {
-    features: null,
-    standard: true,
-    performance: 80,
-    says: "Only Figma has compatibility and performance grades.",
-  },
-])(
-  "explains a compatibility grade only the original has: $says",
-  ({ features, standard, performance, says }) => {
-    const original = originalValues({
-      name: "Figma",
-      features,
-      performance,
-      feedback: null,
-      development: 100,
-      compares: true,
-      ...(standard
-        ? { standard: "It made the format." }
-        : { compatibility: { passed: 19, total: 20, label: "Files" } }),
-    });
-    const app = graded({ slug: "miro", performance: null, feedback: null });
-    const { note = "" } = gradeCoverage([original, app]);
-    // The next sentence is about something else.
-    const [sentence] = note.split(/ (?=User feedback|Performance|When|We )/);
-    expect(sentence).toBe(says);
-  },
-);
 
 it("doesn’t wait for grades of a product that’s no longer available", () => {
   const arc = originalValues({
@@ -1396,7 +1336,8 @@ it("shows a count as openly as a letter, without grading it", () => {
   // oracle-change: The page says that the count doesn’t change the Overall beside it.
   const note = count + " " + outsideOverall;
   expect(cell).toMatchObject({ value: null, note });
-  expect(gradeText(cell)).toBe("Not graded");
+  // oracle-change: The cell shows the count itself.
+  expect(gradeText(cell)).toBe("0 of 20 · Not graded");
   expect(fileNotes([counted])).toEqual([note]);
   const other = { ...appValues(fitScore(full, defaults)), name: "Two" };
   expect(gradeNotesMarkdown(gradeCoverage([counted, other]))).toContain(
