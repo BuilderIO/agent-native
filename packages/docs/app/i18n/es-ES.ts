@@ -257,7 +257,7 @@ const esES = {
       "photocraft-keep-the-warp": {
         task: "Sustituir una imagen deformada conservando su curva",
         workflow:
-          "Abre el PSD, selecciona el objeto inteligente deformado y elige Sustituir contenido. Elige la nueva imagen y sigue la misma curva. Deshacer devuelve la imagen anterior y Rehacer la nueva. Guarda el PSD y ábrelo de nuevo: la curva sigue ahí. Esto cubre mallas de deformación de 4×2 y 2×4; otros tamaños de malla se comportan como en el propio PhotoCraft.",
+          "Abre el PSD, selecciona el objeto inteligente deformado y elige Sustituir contenido. Elige la nueva imagen y sigue la misma curva. Deshacer devuelve la imagen anterior y Rehacer la nueva. Guarda el PSD y ábrelo de nuevo: la curva sigue ahí. La onda de este ejemplo usa una malla de deformación de 4×2.",
         alt: "Sheet — En PhotoCraft, una nebulosa verde y dorada sigue la misma onda tras Sustituir contenido en un objeto inteligente deformado.",
         beforeAlt:
           "Sin el mod, la nueva nebulosa de la capa Sheet queda plana.",

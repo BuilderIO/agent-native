@@ -256,7 +256,7 @@ const ptBR = {
       "photocraft-keep-the-warp": {
         task: "Substituir uma imagem deformada mantendo sua curva",
         workflow:
-          "Abra o PSD, selecione o objeto inteligente deformado e escolha Substituir conteúdo. Escolha a nova imagem e ela seguirá a mesma curva. Desfazer traz a imagem antiga de volta, Refazer traz a nova. Salve o PSD e abra-o de novo: a curva continua lá. Isto cobre malhas de distorção 4×2 e 2×4; outros tamanhos de malha se comportam como no próprio PhotoCraft.",
+          "Abra o PSD, selecione o objeto inteligente deformado e escolha Substituir conteúdo. Escolha a nova imagem e ela seguirá a mesma curva. Desfazer traz a imagem antiga de volta, Refazer traz a nova. Salve o PSD e abra-o de novo: a curva continua lá. A onda deste exemplo usa uma malha de distorção de 4×2.",
         alt: "Sheet — No PhotoCraft, uma nebulosa verde e dourada segue a mesma onda após Substituir conteúdo em um objeto inteligente deformado.",
         beforeAlt: "Sem o mod, a nova nebulosa na camada Sheet fica plana.",
       },

@@ -257,7 +257,7 @@ const enUS = {
       "photocraft-keep-the-warp": {
         task: "Replace a warped picture and keep its bend",
         workflow:
-          "Open the PSD, select the warped smart object and choose Replace Contents. Pick the new picture and it follows the same curve. Undo brings the old picture back, redo returns the new one. Save and reopen the PSD and the bend is still there. This covers 4 by 2 and 2 by 4 warp meshes; other mesh sizes behave as in PhotoCraft itself.",
+          "Open the PSD, select the warped smart object and choose Replace Contents. Pick the new picture and it follows the same curve. Undo brings the old picture back, redo returns the new one. Save and reopen the PSD and the bend is still there. The wave shown here uses a 4×2 warp mesh.",
         alt: "Sheet — In PhotoCraft, a green and gold nebula follows the same wave after Replace Contents on a warped smart object.",
         beforeAlt:
           "Without the mod, the replacement nebula on the Sheet layer is flat.",

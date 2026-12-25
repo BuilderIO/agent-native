@@ -256,7 +256,7 @@ const deDE = {
       "photocraft-keep-the-warp": {
         task: "Ein gekrümmtes Bild ersetzen und seine Biegung behalten",
         workflow:
-          "Öffne die PSD, wähle das gekrümmte Smart-Objekt und wähle Inhalte ersetzen. Wähle das neue Bild, und es folgt derselben Kurve. Rückgängig bringt das alte Bild zurück, Wiederholen das neue. Speichere die PSD und öffne sie erneut, und die Biegung ist noch da. Dies gilt für 4×2- und 2×4-Verzerrungsnetze; andere Netzgrößen verhalten sich wie in PhotoCraft selbst.",
+          "Öffne die PSD, wähle das gekrümmte Smart-Objekt und wähle Inhalte ersetzen. Wähle das neue Bild, und es folgt derselben Kurve. Rückgängig bringt das alte Bild zurück, Wiederholen das neue. Speichere die PSD und öffne sie erneut, und die Biegung ist noch da. Die abgebildete Welle verwendet ein 4×2-Verzerrungsgitter.",
         alt: "Sheet — In PhotoCraft folgt ein grün-goldener Nebel nach Inhalte ersetzen bei einem gekrümmten Smart-Objekt derselben Welle.",
         beforeAlt: "Ohne Mod ist der neue Nebel auf der Ebene „Sheet“ flach.",
       },

@@ -260,7 +260,7 @@ const frFR = {
       "photocraft-keep-the-warp": {
         task: "Remplacer une image déformée en gardant sa courbure",
         workflow:
-          "Ouvrez le PSD, sélectionnez l'objet dynamique déformé et choisissez Remplacer le contenu. Choisissez la nouvelle image : elle suit la même courbe. Annuler ramène l'ancienne image, Rétablir la nouvelle. Enregistrez le PSD et rouvrez-le : la courbure est toujours là. Ceci couvre les maillages de déformation 4×2 et 2×4 ; les autres tailles de maillage se comportent comme dans PhotoCraft lui-même.",
+          "Ouvrez le PSD, sélectionnez l'objet dynamique déformé et choisissez Remplacer le contenu. Choisissez la nouvelle image : elle suit la même courbe. Annuler ramène l'ancienne image, Rétablir la nouvelle. Enregistrez le PSD et rouvrez-le : la courbure est toujours là. La vague illustrée ici utilise un maillage de déformation de 4×2.",
         alt: "Sheet — Dans PhotoCraft, une nébuleuse verte et dorée suit la même vague après Remplacer le contenu sur un objet dynamique déformé.",
         beforeAlt:
           "Sans le mod, la nouvelle nébuleuse du calque Sheet reste plate.",
