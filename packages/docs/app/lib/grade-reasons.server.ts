@@ -1176,14 +1176,14 @@ export const gradeReasons: Partial<
   "alternatives/illustrator": {
     "Adobe Illustrator": {
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
+        sentence: "We couldn’t finish a fair speed test of these apps.",
+        status: "Not graded",
       },
     },
     "SVG-Edit": {
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
+        sentence: "We couldn’t finish a fair speed test of these apps.",
+        status: "Not graded",
       },
       "User feedback": {
         sentence:
@@ -1193,8 +1193,8 @@ export const gradeReasons: Partial<
     },
     VectorCraft: {
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
+        sentence: "We couldn’t finish a fair speed test of these apps.",
+        status: "Not graded",
       },
     },
   },
@@ -3972,14 +3972,14 @@ export const gradeReasons: Partial<
   "reviews/svgedit": {
     "Adobe Illustrator": {
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
+        sentence: "We couldn’t finish a fair speed test of these apps.",
+        status: "Not graded",
       },
     },
     "SVG-Edit": {
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
+        sentence: "We couldn’t finish a fair speed test of these apps.",
+        status: "Not graded",
       },
       "User feedback": {
         sentence:
@@ -4094,14 +4094,14 @@ export const gradeReasons: Partial<
   "reviews/vectorcraft": {
     "Adobe Illustrator": {
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
+        sentence: "We couldn’t finish a fair speed test of these apps.",
+        status: "Not graded",
       },
     },
     VectorCraft: {
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
+        sentence: "We couldn’t finish a fair speed test of these apps.",
+        status: "Not graded",
       },
     },
   },
