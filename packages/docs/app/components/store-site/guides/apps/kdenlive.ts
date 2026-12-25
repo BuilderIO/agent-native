@@ -66,7 +66,7 @@ export const kdenlive: AppGuide = {
     ],
     bad: [
       "**Keep your own backup.** Some editors report crashes or choppy previews when they add effects. The manual says Kdenlive keeps older copies of your project, but keep one of your own somewhere else too.",
-      "**It’s a poor fit for shared projects.** It can’t open a Premiere Pro project directly. When FilmCraft’s command-line tool opened one timeline we exported from Kdenlive as OpenTimelineIO, the titles were empty and Kdenlive had left out the color adjustments.",
+      "**It’s a poor fit for shared projects.** On Mac, Kdenlive 26.12.0 can’t open a Premiere Pro project directly. When FilmCraft’s command-line tool opened one timeline we exported from Kdenlive as OpenTimelineIO, the titles were empty and Kdenlive had left out the color adjustments.",
       "**Two of its cleverest tools need setting up.** Before Kdenlive can turn speech into captions or cut a person out of a shot, its manual has you install Python, a free programming tool, and then download more on top. It gives no Python steps for the Mac.",
     ],
   },
@@ -109,7 +109,7 @@ export const kdenlive: AppGuide = {
           app: "Premiere Pro project (.prproj)",
           cells: [
             { status: "missing", text: "Not supported on Mac" },
-            "Kdenlive 26.12.0 refused all three published projects we tried on a Mac. Export a timeline from Premiere instead.",
+            "Kdenlive 26.12.0 on Mac doesn’t support .prproj files. Export a timeline from Premiere first.",
           ],
         },
         {
