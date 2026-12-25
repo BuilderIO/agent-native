@@ -1323,7 +1323,8 @@ const frFR = {
       stackedit: "Rédigez en Markdown avec aperçu en direct.",
       svgedit: "Dessinez des icônes et modifiez des SVG.",
       jspaint: "Peignez avec des pinceaux pixel classiques.",
-      graphviz: "Visualisez des graphes DOT et exportez des diagrammes.",
+      graphviz:
+        "Visualisez des graphes DOT et voyez le diagramme à mesure que vous tapez.",
       memos: "Prenez des notes rapides dans un carnet privé.",
       "open-webui":
         "Discutez avec les modèles d'IA que vous connectez, dans un espace privé.",

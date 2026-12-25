@@ -245,7 +245,7 @@ export const graphviz: AppGuide = {
         },
         {
           text: [
-            "**Works well:** Download gives you an SVG that stays sharp at any size, or a PNG, which comes out smaller on an ordinary screen.",
+            "**Works well:** Download gives you an SVG that stays sharp at any size, or a PNG, which comes out smaller on an ordinary screen. In our Mac app, downloading a picture doesn’t work yet, so use the website for that.",
           ],
         },
         {

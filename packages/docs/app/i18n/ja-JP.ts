@@ -1289,7 +1289,7 @@ const jaJP = {
       stackedit: "プレビューしながらMarkdownを執筆。",
       svgedit: "アイコンを描いてSVGを編集。",
       jspaint: "昔ながらのドット絵を描画。",
-      graphviz: "DOTグラフを描画して出力。",
+      graphviz: "DOTグラフを描画し、入力しながら図を確認。",
       memos: "プライベートなノートにすばやくメモ。",
       "open-webui":
         "接続したAIモデルと、プライベートなワークスペースでチャット。",

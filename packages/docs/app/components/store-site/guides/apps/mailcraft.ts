@@ -125,10 +125,10 @@ export const mailcraft: AppGuide = {
     },
   ],
   studies: {},
-  method: [
-    [
-      "Pictures: This is the sample calendar, a picture from MailCraft’s makers.",
-    ],
+  credits: [
+    {
+      text: "Pictures: This is the sample calendar, a picture from MailCraft’s makers.",
+    },
   ],
   stories: [
     {

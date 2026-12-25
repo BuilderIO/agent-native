@@ -74,7 +74,11 @@ export const openclaw: AppGuide = {
     [
       "Claude drafted this review, GPT edited it, and Gemini and Muse helped sort user reports. Their makers, Anthropic, OpenAI, Google and Meta, offer assistants that compete with OpenClaw and Manus.",
     ],
-    ["Pictures: This is OpenClaw’s own example."],
+  ],
+  credits: [
+    {
+      text: "Pictures: This is OpenClaw’s own example.",
+    },
   ],
   original: "manus",
   stories: [

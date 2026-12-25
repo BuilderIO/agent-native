@@ -6,7 +6,7 @@ open-source [GridCraft](https://github.com/storytold/gridcraft) spreadsheet
 official ArtCraft product.
 
 GridCraft is dual-licensed under the MIT License or the Apache License, Version
-2.0 (`MIT OR Apache-2.0`). The local patch in this folder is licensed under
+2.0 (`MIT OR Apache-2.0`). The local patches in this folder are licensed under
 `MIT OR Apache-2.0` as well, and `mods/build.sh` builds and distributes the
 editor under the MIT License while retaining upstream `LICENSE-MIT`,
 `LICENSE-APACHE`, `NOTICE`, `LICENSE-brand.txt`, `ATTRIBUTION.md`, and the
@@ -15,7 +15,9 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
 - Upstream app: https://github.com/storytold/gridcraft
 - Pinned release: `v0.20.0`
 - Pinned revision: `fc9fd456b70041e7beced6d295085b83349c3ea3`
-- Base patch: `001-total-row-refuse-occupied.patch`
+- Base patches:
+  - `001-total-row-refuse-occupied.patch`
+  - `002-hidden-unsaved-workbook-notice.patch`
 
 ## What `001-total-row-refuse-occupied.patch` changes
 
@@ -46,3 +48,24 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
 - Includes upstream's four refusal tests plus tests for merged cells, preserved
   fill formatting, table resize refusals and same-row renames, escaped column
   names, narrow/re-widen cycles, Undo/Redo, and XLSX save/reopen.
+
+## What `002-hidden-unsaved-workbook-notice.patch` changes
+
+- In single-window views such as the web build, opening or creating a workbook
+  (Open, New, templates, or dropped files) keeps any previous unsaved workbook
+  open in the session behind the newly shown workbook. This patch shows a
+  persistent, dismissible message bar under the ribbon noting the hidden
+  unsaved workbook (and any additional unsaved workbooks behind it) with a
+  **Show** button that switches directly back to it.
+- Keeps **Show** and **Dismiss** visible in narrow panes by shortening long
+  workbook names with `…` while showing the full sentence on hover.
+- Keeps open-time file warnings (such as VBA macro notices) in their own bar so
+  neither bar erases the other.
+- Leaves untouched blank workbooks, clean workbooks, and native multi-window
+  desktop builds unchanged.
+- Dismissing the bar leaves the hidden workbook open in **View > Switch
+  Windows** and still counted by unsaved-changes quit checks.
+- Includes unit tests covering Open, New, templates, dropped files, multiple
+  hidden unsaved workbooks (singular and plural sentences), long filenames in
+  narrow panes, untouched blank workbooks, coexistence with open-time warnings,
+  dismissal, and quit checks.

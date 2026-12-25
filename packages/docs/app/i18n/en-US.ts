@@ -1289,7 +1289,7 @@ const enUS = {
       stackedit: "Write Markdown with a live preview.",
       svgedit: "Draw vector icons and edit SVG files.",
       jspaint: "Paint with pixel brushes and a classic toolbox.",
-      graphviz: "Render DOT graphs and export diagrams.",
+      graphviz: "Render DOT graphs and see the diagram as you type.",
       memos: "Capture quick notes in a private notebook.",
       "open-webui": "Chat with AI models you connect, in a private workspace.",
       zen: "A Firefox-based browser with workspaces and split views.",
