@@ -485,22 +485,25 @@ it("ranks every open source app once, with unfinished scores marked", () => {
     `${missing} of the ${compared.length} ranked apps that need a file test don't have a grade for it yet. Their scores could still change.`,
   );
   // oracle-change: The ranking uses a curly apostrophe, like the grade tables.
-  expect(view.getAllByText("Can’t test yet")).toHaveLength(
-    compared.filter((row) => !row.compatibility && row.whyMissing.Compatibility)
-      .length,
-  );
   // oracle-change: VS Code (OSS) has no Features grade either, so this reads the file column alone.
   const column = view
     .getAllByRole("columnheader")
     .findIndex((header) => header.textContent === "Compatibility");
+  const files = view
+    .getAllByRole("rowheader")
+    .map(
+      (header) => header.closest("tr")?.cells.item(column)?.textContent ?? "",
+    );
+  // oracle-change: Ten ranked apps have a speed grade now, so Performance has a column with the same words.
+  expect(files.filter((text) => text.includes("Can’t test yet"))).toHaveLength(
+    compared.filter((row) => !row.compatibility && row.whyMissing.Compatibility)
+      .length,
+  );
   expect(
-    view
-      .getAllByRole("rowheader")
-      .map((header) => header.closest("tr")?.cells.item(column)?.textContent)
-      .filter((text) =>
-        // A cell with a note holds the note’s text too.
-        /Not tested|Can’t test yet|Not graded/.test(text ?? ""),
-      ),
+    files.filter((text) =>
+      // A cell with a note holds the note’s text too.
+      /Not tested|Can’t test yet|Not graded/.test(text),
+    ),
   ).toHaveLength(missing);
   const one = rows.filter(({ id }) =>
     // oracle-change: PhotoCraft has a count without a letter, so SoundCraft stands in.
@@ -600,6 +603,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     ["Ghostty", "100.0"],
     // oracle-change: DBeaver has been timed against DataGrip.
     ["DBeaver", "61.9"],
+    // oracle-change: Open Slide was timed against DeckCraft on December 24. DeckCraft's ranking row comes from PowerPoint, so it keeps no speed grade there.
+    ["Open Slide", "100.0"],
     ["Brave", "49.3"],
     // oracle-change: RustyFiles was timed against Finder on December 24.
     ["RustyFiles", "70.3"],
@@ -610,6 +615,9 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     // oracle-change: DbGate was timed against DataGrip on December 24, in its own test.
     ["DbGate", "100.0"],
   ]);
+  // oracle-change: Open Slide is the tenth ranked app with a speed grade. DeckCraft is ranked by its PowerPoint comparison, so the Pitch test does not grade its ranking row.
+  expect(rows.find((r) => r.app === "DeckCraft")?.performance).toBeNull();
+  expect(rows.find((r) => r.app === "Open Slide")?.performance).toBe(100);
   const view = show(<StoreBenchmarks rows={rows} />);
   const weights = () =>
     view
