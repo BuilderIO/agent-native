@@ -25,7 +25,7 @@ export function AppCredits({
   const lines = new Map<string, Line>();
   for (const [index, { src, clip, credit, note }] of pictures.entries()) {
     // A clip's credit is filed under its MP4 without the `?v=` version.
-    const file = clip?.src.split("?")[0] ?? src;
+    const file = clip?.src.split("?").at(0) ?? src;
     const filed = pictureCredit(file);
     const shared =
       filed &&

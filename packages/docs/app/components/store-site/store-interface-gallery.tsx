@@ -221,7 +221,7 @@ export function InterfaceGallery({
   if (!slide) return null;
   const { clip } = slide;
   // A clip's credit is filed under its MP4 without the `?v=` version.
-  const credited = clip?.src.split("?")[0] ?? slide.src;
+  const credited = clip?.src.split("?").at(0) ?? slide.src;
   const attribution = pictureCredit(credited);
   const { width, height, border } = pictureFrame(slide);
   // Four or more previews get narrower, so the column ends near the bottom of an 8:5 picture.
