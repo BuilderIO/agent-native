@@ -7,6 +7,8 @@ time from the command menu (Cmd+K → "What's new").
 
 ### Fixed
 
+- Finish created-page recovery when displaced edits are saved to Version History, offering an Open page action without leaving the current page.
+- Keep typing saved when an agent edits the same page while a word is mid-save, and stop reporting displaced saves as applied.
 - Opening a page no longer saves it when another tab or person is still editing it.
 
 ## 2026-12-23
