@@ -15,10 +15,10 @@ export const soundcraft: AppGuide = {
   reason:
     "SoundCraft is for finishing a show: balancing voices, fading music under them and getting the whole thing to the right loudness.",
   window: {
-    src: "/store-preview/guides/audition/soundcraft-main.webp",
-    width: 3200,
-    height: 2000,
-    alt: "A four-minute narrated episode in SoundCraft, with voice clips on top and music fading in and out on the tracks below",
+    src: "/store-preview/apps/soundcraft-clip.webp",
+    width: 1280,
+    height: 744,
+    alt: "SoundCraft with six tracks of drums, bass, keys, pads, lead and arp on the timeline",
   },
   slides: [
     {

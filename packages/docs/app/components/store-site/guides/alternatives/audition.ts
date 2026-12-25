@@ -160,11 +160,8 @@ export const auditionAlternatives: AlternativesGuide = {
       bad: "**Record elsewhere first.** Agent-Native installs SoundCraft’s web edition, which can’t use a microphone or learn the sound of steady hiss. In our Linux test, Bounce Mix turned mono recordings into stereo, with each side 3 dB lower.",
       slides: [
         {
-          src: "/store-preview/guides/audition/soundcraft-main.webp",
-          alt: "A narrated episode in SoundCraft on a Mac, with voice clips and music on separate tracks",
-          credit: {
-            text: "SoundCraft on a Mac. Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
-          },
+          src: "/store-preview/apps/soundcraft-clip.webp",
+          alt: "Six generated music tracks in SoundCraft, with drums, bass, keys, pads, lead and arp on the timeline",
         },
         {
           src: "/store-preview/guides/audition/soundcraft-mixer.webp",
