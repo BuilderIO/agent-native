@@ -462,6 +462,18 @@ it("grades Open Slide and DeckCraft on Pitch and leaves Pitch ungraded", () => {
   expect(timed[1]?.performance).toBe(100);
 });
 
+// oracle-change: VectorCraft and SVG-Edit completed the December 24 map test; Illustrator has not been timed yet.
+it("grades VectorCraft and SVG-Edit on Illustrator and leaves Illustrator ungraded", () => {
+  const guide = alternatives.find((page) => page.slug === "illustrator");
+  assert(guide);
+  const { originalScores, rows } = guideScores(guide);
+  expect(originalScores.performance).toBeNull();
+  const timed = rows.filter((row) => row.performance !== null);
+  expect(timed.map((row) => row.app)).toEqual(["VectorCraft", "SVG-Edit"]);
+  expect(timed[0]?.performance).toBe(100);
+  expect(timed[1]?.performance).toBeCloseTo(90.37, 2);
+});
+
 // oracle-change: These guides now bring their own checked page file, which has no timings.
 it.each([
   "acrobat",

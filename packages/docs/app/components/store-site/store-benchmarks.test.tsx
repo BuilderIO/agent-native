@@ -596,6 +596,9 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     ),
   ).toEqual([
     // oracle-change: The December 25 test replaced the older OpenCode times. OpenCode stayed a D at 49.47, shown rounded.
+    // oracle-change: VectorCraft and SVG-Edit were timed on one map in Chrome on December 24.
+    ["SVG-Edit", "90.4"],
+    ["VectorCraft", "100.0"],
     ["OpenCode", "49.5"],
     // oracle-change: The December 24 test timed VS Code (OSS) for the first time and Zed again.
     ["VS Code (OSS)", "15.7"],

@@ -1175,27 +1175,19 @@ export const gradeReasons: Partial<
   "alternatives/illustrator": {
     "Adobe Illustrator": {
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
+        sentence:
+          "We haven’t timed Illustrator yet. When we do, we’ll work out all the scores again.",
         status: "Not tested",
       },
     },
     "SVG-Edit": {
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for SVG-Edit.",
         status: "Too few reports",
       },
     },
-    VectorCraft: {
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
-    },
+    VectorCraft: {},
   },
   "alternatives/indesign": {
     "Adobe InDesign": {
@@ -3961,15 +3953,12 @@ export const gradeReasons: Partial<
   "reviews/svgedit": {
     "Adobe Illustrator": {
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
+        sentence:
+          "We haven’t timed Illustrator yet. When we do, we’ll work out all the scores again.",
         status: "Not tested",
       },
     },
     "SVG-Edit": {
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for SVG-Edit.",
@@ -4083,16 +4072,12 @@ export const gradeReasons: Partial<
   "reviews/vectorcraft": {
     "Adobe Illustrator": {
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
+        sentence:
+          "We haven’t timed Illustrator yet. When we do, we’ll work out all the scores again.",
         status: "Not tested",
       },
     },
-    VectorCraft: {
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
-    },
+    VectorCraft: {},
   },
   "reviews/vikunja": {
     Todoist: {
