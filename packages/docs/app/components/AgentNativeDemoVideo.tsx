@@ -1,5 +1,5 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const DEMO_VIDEO_URL =
   "https://cdn.builder.io/o/assets%2FYJIGb4i01jvw0SRdL5Bt%2F99ec814b12784b1885742a1c82d9dcf5?alt=media&token=e164a53f-ae25-41f9-b8fb-a58937a4d370"; // ggignore: public Builder CDN media token
@@ -9,14 +9,22 @@ export function AgentNativeDemoVideo({
 }: {
   className?: string;
 }) {
-  const [isPlaying, setIsPlaying] = useState(false);
+  const video = useRef<HTMLVideoElement>(null);
+  const [isLoaded, setIsLoaded] = useState(false);
   const t = useT();
+
+  // The video can load before this component is ready to hear its events.
+  useEffect(() => {
+    if ((video.current?.readyState ?? 0) >= HTMLMediaElement.HAVE_CURRENT_DATA)
+      setIsLoaded(true);
+  }, []);
 
   return (
     <div
       className={`relative overflow-hidden rounded-xl border border-[var(--docs-border)] bg-black ${className}`}
     >
       <video
+        ref={video}
         src={DEMO_VIDEO_URL}
         aria-label={t("demoVideo.visualPlanningAria")}
         autoPlay
@@ -25,14 +33,13 @@ export function AgentNativeDemoVideo({
         playsInline
         controls
         preload="auto"
-        onPlaying={() => setIsPlaying(true)}
-        onWaiting={() => setIsPlaying(false)}
+        onLoadedData={() => setIsLoaded(true)}
         className="block h-full w-full object-cover"
       />
       <div
         aria-hidden
         className={`pointer-events-none absolute inset-0 bg-[var(--bg-secondary)] transition-opacity duration-300 ${
-          isPlaying ? "opacity-0" : "opacity-100"
+          isLoaded ? "opacity-0" : "opacity-100"
         }`}
       >
         <div className="flex h-full w-full animate-pulse flex-col justify-between p-5">
