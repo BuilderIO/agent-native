@@ -772,6 +772,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     ["Zen", "100.0"],
     // oracle-change: Opening the workbook no longer counts, because each app used its own window size.
     ["GridCraft", "29.0"],
+    // oracle-change: iTerm2 was timed against Warp on December 25, in its own comparison.
+    ["iTerm2", "16.5"],
     // oracle-change: The December 25 test timed Codex CLI for the first time.
     ["Codex CLI", "100.0"],
     ["LibreOffice Writer", "80.7"],

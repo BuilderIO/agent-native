@@ -4446,7 +4446,7 @@ const esES = {
   },
   speed: {
     separateTests:
-      "Probamos {{shared}} dos veces. Su nota proviene de la prueba con {{other}}. La nota de {{extra}} proviene de una prueba separada contra {{shared}}.",
+      "{{shared}} aparece en dos comparaciones. Su nota proviene de la prueba con {{other}}. La nota de {{extra}} proviene de una prueba separada contra {{shared}}.",
   },
   grades: {
     app: "App",

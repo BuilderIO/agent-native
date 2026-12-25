@@ -59,6 +59,14 @@ export function EditorPerformance({
       <p className="mt-3 mb-4 max-w-[74ch] leading-relaxed text-[var(--b-text-secondary)]">
         <Highlights text={summary} />
       </p>
+      {gradedExtras.map((extra) => (
+        <p
+          key={extra.source}
+          className="mt-0 mb-4 max-w-[74ch] leading-relaxed text-[var(--b-text-secondary)]"
+        >
+          <Highlights text={extra.summary} />
+        </p>
+      ))}
       <ul className="m-0 mb-5 flex list-none flex-wrap gap-x-6 gap-y-2 p-0 text-sm">
         {names.map((name) => (
           <li key={name} className="flex items-center gap-2">
