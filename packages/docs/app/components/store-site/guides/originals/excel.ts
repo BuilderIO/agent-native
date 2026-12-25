@@ -49,7 +49,7 @@ export const excel: OriginalGuide = {
       kind: "images",
       id: "project-planner",
       heading: "Will your Excel workbook look the same?",
-      body: "**Try your most designed workbook first.** We opened Microsoft’s own Project Planner template in LibreOffice Calc and GenOffice Sheets. Calc kept the colored bars that show how each task is going, but filled in the striped ones, as you can see in its review on this page. GenOffice Sheets kept the numbers and lost every bar. The box where you pick a period turned solid black.\n\n**A file that looks wrong on screen may still be fine underneath.** When we edited 20 test workbooks with GenOffice’s command-line tool, 19 of the saved copies looked right in Excel. Open a copy in Excel before you decide the formatting is gone.",
+      body: "**Try your most designed workbook first.** We opened Microsoft’s own Project Planner template in LibreOffice Calc and GenOffice Sheets. Calc kept the colored bars that show how each task is going, but filled in the striped ones, as you can see in its review on this page. GenOffice Sheets kept the numbers and lost every bar. The box where you pick a period turned solid black.\n\n**A file that looks wrong on screen may still be fine underneath.** We edited 20 workbooks with GenOffice’s command-line tool, and most of the saved copies looked right in Excel. Open a copy in Excel before you decide the formatting is gone.",
       images: [
         {
           label: "GenOffice Sheets",
