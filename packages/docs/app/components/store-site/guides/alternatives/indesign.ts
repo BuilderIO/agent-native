@@ -9,7 +9,7 @@ export const indesignAlternatives: AlternativesGuide = {
       text: "Scribus picture: This is Scribus 1.6.3, not the newest version.",
     },
     {
-      text: "DesignCraft picture: This is DesignCraft 0.22.0 on the web.",
+      text: "DesignCraft pictures: DesignCraft 0.22.0 on the web, including our own layout with Paragraph Styles open.",
     },
   ],
   lead: "Your menu needs a new price, but your InDesign subscription has expired. **Scribus** and **DesignCraft** are both free. Which one can open your old layout, and can either still send the job to the printer?",
@@ -194,6 +194,12 @@ export const indesignAlternatives: AlternativesGuide = {
           alt: "DesignCraft with a magazine spread called First light, a Japanese print of Mount Fuji. The pointer drags a red sun up from behind the mountain and back down.",
           caption: "This is DesignCraft 0.22.0 on the web.",
         }),
+        {
+          src: "/store-preview/guides/indesign/designcraft-styles.webp",
+          width: 1440,
+          height: 900,
+          alt: "DesignCraft 0.22.0 showing a two-column field-notes layout with the Paragraph Styles panel open beside the page",
+        },
       ],
       review: {
         intro:

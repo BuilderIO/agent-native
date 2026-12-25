@@ -32,6 +32,17 @@ export const vectorcraft: AppGuide = {
         license: "/store-preview/apps/CREDITS.txt",
       },
     },
+    {
+      src: "/store-preview/guides/illustrator/vectorcraft-logo.webp",
+      width: 1440,
+      height: 900,
+      alt: "VectorCraft 0.25.3 with a geometric mountain-and-sun logo selected and the Pathfinder panel open beside the artboard",
+    },
+  ],
+  credits: [
+    {
+      text: "VectorCraft Pathfinder picture: VectorCraft 0.25.3, our own logo with Pathfinder open.",
+    },
   ],
   verdict: {
     intro:
