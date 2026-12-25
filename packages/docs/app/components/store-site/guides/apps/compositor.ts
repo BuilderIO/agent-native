@@ -90,6 +90,9 @@ export const compositor: AppGuide = {
         href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/cutouts-and-removal.md#compositor",
       },
     ],
+    [
+      "Photoshop picture: The title is an image in this file, so changing the wording means replacing the lettering.",
+    ],
   ],
   original: "photoshop",
   stories: [

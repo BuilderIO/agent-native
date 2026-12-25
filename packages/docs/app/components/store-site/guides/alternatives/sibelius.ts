@@ -5,7 +5,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
   slug: "sibelius",
   credits: [
     {
-      text: "MuseScore picture: Score from OpenScore, free to reuse under CC0.",
+      text: "MuseScore Studio picture: Score from OpenScore, free to reuse under CC0.",
     },
     {
       text: "MuseScore Studio picture: The Check page turns mod flags short rests in the first violin part. Check those spots before printing so the player has time to turn the page.",

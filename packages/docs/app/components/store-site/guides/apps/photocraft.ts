@@ -160,6 +160,9 @@ export const photocraft: AppGuide = {
     [
       "Pictures: A hard brush left corners in the loops we drew quickly; with a soft brush the stroke looked smooth. One click left much of the background around the owl; drawing a box helped, but we still had to clean up the edges. Photoshop kept the loops smooth even when we drew quickly with a small hard brush. The hue clip is PhotoCraft’s web edition.",
     ],
+    [
+      "Photoshop picture: The title is an image in this file, so changing the wording means replacing the lettering.",
+    ],
   ],
   activity:
     "The activity chart includes automated code changes. It doesn’t tell you how many new features shipped.",

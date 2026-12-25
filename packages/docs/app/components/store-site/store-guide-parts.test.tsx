@@ -393,14 +393,10 @@ it("shows each switched picture's required line and credit", () => {
     <InterfaceGallery
       slides={[
         {
-          src: "/store-preview/guides/pdfcraft-review/document-pdfcraft.webp",
-          alt: "Document",
+          src: "/store-preview/guides/ableton-live/ableton-live-main.webp",
+          alt: "Session View",
           caption:
-            "PdfCraft for Mac. The pages come from NASA’s Earth at Night.",
-          credit: {
-            text: "“Earth at Night”, NASA",
-            href: "https://www.nasa.gov/ebooks/earth-at-night/",
-          },
+            "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.",
         },
         {
           src: "/store-preview/guides/word/wordcraft-report-clip.webp",
@@ -414,20 +410,17 @@ it("shows each switched picture's required line and credit", () => {
     [...view.container.querySelectorAll("figcaption .sr-only")].map(
       (element) => element.textContent ?? "",
     );
-  expect(view.container.textContent).toContain("PdfCraft for Mac.");
-  expect(offstage().join(" ")).not.toContain("PdfCraft for Mac.");
-  expect(
-    view.getByRole("link", { name: "“Earth at Night”, NASA" }),
-  ).toBeTruthy();
+  expect(view.container.textContent).toContain("trademarks of Ableton AG");
+  expect(offstage().join(" ")).not.toContain("trademarks of Ableton");
+  expect(view.getByRole("link", { name: "Ableton" })).toBeTruthy();
   fireEvent.click(view.getByRole("button", { name: "Report" }));
   expect(view.container.textContent).toContain(
     "Carol M. Highsmith Archive, Library of Congress",
   );
-  expect(view.container.textContent).not.toContain("Earth at Night");
-  expect(view.container.textContent).not.toContain("PdfCraft for Mac.");
+  expect(view.container.textContent).not.toContain("trademarks of Ableton");
   expect(offstage().join(" ")).toContain("Made up report.");
-  fireEvent.click(view.getByRole("button", { name: "Document" }));
-  expect(view.container.textContent).toContain("PdfCraft for Mac.");
+  fireEvent.click(view.getByRole("button", { name: "Session View" }));
+  expect(view.container.textContent).toContain("trademarks of Ableton AG");
   expect(view.container.textContent).not.toContain(
     "Carol M. Highsmith Archive, Library of Congress",
   );

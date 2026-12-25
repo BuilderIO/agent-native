@@ -7,6 +7,9 @@ export const photoshopAlternatives: AlternativesGuide = {
     {
       text: "PhotoCraft picture: This is PhotoCraft’s web edition.",
     },
+    {
+      text: "Photoshop picture: The title is an image in this file, so changing the wording means replacing the lettering.",
+    },
   ],
   heroNote:
     "Get installs PhotoCraft’s web edition, while most of our editing examples come from the Mac app.",

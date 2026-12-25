@@ -33,6 +33,9 @@ export const auditionAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/audition/audition-spectral.webp",
         alt: "Audition’s spectral view of a voice recording, with one of two bright bars selected",
         caption: "Narration: Farthest North, LibriVox, public domain.",
+        credit: {
+          text: "Narration: Farthest North, LibriVox, public domain.",
+        },
       },
       {
         src: "/store-preview/guides/audition/audition-mixer.webp",

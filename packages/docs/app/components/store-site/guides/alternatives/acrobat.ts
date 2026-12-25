@@ -10,6 +10,10 @@ export const acrobatAlternatives: AlternativesGuide = {
     {
       text: "ONLYOFFICE form picture: The answers here are invented.",
     },
+    {
+      text: "Earth at Night pictures: “Earth at Night”, NASA.",
+      href: "https://www.nasa.gov/ebooks/earth-at-night/",
+    },
   ],
   lead: "Acrobat Pro charges a subscription for tools like combining PDFs and blacking out names. **PdfCraft** and **ONLYOFFICE** offer both for free. Which one suits your PDFs, and what happens to the rest of the page when you remove a name?",
   overview:
