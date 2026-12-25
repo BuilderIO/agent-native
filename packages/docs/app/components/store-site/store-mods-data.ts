@@ -360,6 +360,46 @@ const siteClips: Record<string, ModClip> = {
       alt: "A sample photo of evergreen trees reflected in a lake, open in LightCraft’s Loupe. Choosing View, Loupe Overlay and Focus Peaking marks tree edges and water reflections in amber, then the marks are turned off.",
     },
   },
+  "graphviz-shortest-route": {
+    src: "/store-preview/mods/graphviz-shortest-route.mp4?v=a924b3a03e",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/graphviz-shortest-route-result.webp?v=fdfddad0ff",
+      alt: "A cluster graph in Graphviz Online. Right-clicking start, choosing Shortest route and clicking b3 turns the three-edge path from start through a0 and a1 to b3 orange and dims the other nodes, then Escape clears it.",
+    },
+  },
+  "graphviz-trace-branch": {
+    src: "/store-preview/mods/graphviz-trace-branch.mp4?v=d8326e5cf9",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/graphviz-trace-branch-result.webp?v=eb6a3e0b99",
+      alt: "A cluster graph in Graphviz Online. Right-clicking node a0 and choosing Trace branch keeps its branch of six nodes and seven edges bright and dims the rest, then Escape clears it.",
+    },
+  },
+  "openslide-speaker-notes": {
+    src: "/store-preview/mods/openslide-speaker-notes.mp4?v=1dd2aa0162",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/openslide-speaker-notes-result.webp?v=f69153782e",
+      alt: "The OpenSlide presenter console with the Product Launch Brief deck. After a 2-second target is set for the slide, its timer turns amber at 0:03. Then the target is cleared and the timer starts again from 0:00.",
+    },
+  },
+  "univer-unpivot-columns": {
+    src: "/store-preview/mods/univer-unpivot-columns.mp4?v=22c22a448f",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/univer-unpivot-columns-result.webp?v=70f61b5477",
+      alt: "A made-up table in Univer Sheets with items and monthly columns. Right-clicking the selection and choosing Unpivot columns opens a preview, and Create sheet adds Unpivoted Sheet1 with 12 rows of Item, Date and Value. Then the new sheet is removed and the original table is unchanged.",
+    },
+  },
   "openslide-loop-slides": {
     src: "/store-preview/mods/openslide-loop-slides.mp4?v=6c343f584d",
     width: 1280,

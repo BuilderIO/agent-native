@@ -609,10 +609,9 @@ const jaJP = {
       "univer-unpivot-columns": {
         task: "月次列をUnpivotして行にする",
         workflow:
-          "売上表を選んでコンテキストメニューから Unpivot columns を選びます。Customer と Region を識別子として残します。新しい2列を Date と Sales と名付け、シートを作る前にプレビューを確認します。各月が1行になり顧客が付いたままになります。",
-        alt: "新しい売上シートでは、顧客ごとに各月の売上が 1 行ずつ表示されます。",
-        beforeAlt:
-          "Customer と Region と Date と Sales のフィールドのプレビューの横にある月次売上列。",
+          "表を選んでコンテキストメニューから Unpivot columns を選びます。Item を識別子として残し、ライブプレビューを確認して Create sheet をクリックします。新しいシートでは各月が Item、Date、Value を持つ1行になり、元の表は変わりません。",
+        alt: "新しいシートでは、品目ごとに各月が 1 行ずつ、Item、Date、Value の列で表示されます。",
+        beforeAlt: "プレビュー付きの Unpivot columns パネルの横にある月次列。",
         link: "月次レポートを行に変えることについての Excel の議論",
       },
       "zed-compare-syntax": {
