@@ -3743,7 +3743,9 @@ for (const id of ["figcraft", "photocraft"])
     const { home, env, call, repo, mod, base } = setup(
       t,
       false,
-      id === "figcraft" ? figCraftSources() : {},
+      id === "figcraft"
+        ? figCraftSources()
+        : { "rust-toolchain.toml": '[toolchain]\nchannel = "1.100.0"\n' },
     );
     const dir = mod("custom");
     const app = {
@@ -3813,18 +3815,30 @@ for (const id of ["figcraft", "photocraft"])
       `#!/bin/sh
 [ "$1" = "--version" ] && exit 0
 [ "$BUILD_OK" = yes ] || exit 1
+[ "$RUSTUP_AUTO_INSTALL" = 0 ] && [ "$RUSTUP_TOOLCHAIN" = "$EXPECTED_TOOLCHAIN" ] || exit 2
 mkdir -p target/release
 printf '#!/bin/sh\\necho ok > "$HOME/ran"\\n' > target/release/${id}
 chmod +x target/release/${id}
 printf '{"reason":"compiler-artifact","target":{"name":"${id}","kind":["bin"]},"executable":"%s"}\\n' "$PWD/target/release/${id}"
 `,
     );
+    delete env.RUSTUP_TOOLCHAIN;
+    writeFileSync(
+      join(home, "rustup"),
+      `#!/bin/sh
+[ "$RUSTUP_AUTO_INSTALL" = 0 ] && [ "$*" = "show active-toolchain" ] || exit 1
+[ ! -f rust-toolchain.toml ] || exit 1
+echo '1.96.0-test-host (default)'
+`,
+      { mode: 0o755 },
+    );
     const caller = join(home, "other-project");
     mkdirSync(caller);
     writeFileSync(
       rustc,
       `#!/bin/sh
-if [ "$PWD" = "$HOME/other-project" ]; then echo rustc 1.80.0; else echo rustc 1.95.0; fi
+if [ -f rust-toolchain.toml ] && [ -z "$RUSTUP_TOOLCHAIN" ]; then exit 1; fi
+if [ "$PWD" = "$HOME/other-project" ]; then echo rustc 1.80.0; else echo rustc 1.96.0; fi
 `,
     );
     assert.equal(call([...args, "--plan"], 0, caller).warning, undefined);
@@ -3852,6 +3866,7 @@ if [ "$PWD" = "$HOME/other-project" ]; then echo rustc 1.80.0; else echo rustc 1
     assert.equal(existsSync(join(home, "ran")), false);
     writeFileSync(rustc, "#!/bin/sh\necho rustc 1.95.0\n");
     env.BUILD_OK = "yes";
+    env.EXPECTED_TOOLCHAIN = "1.96.0-test-host";
     const result = call(args);
     assert.equal(result.state, "closed");
     assert.equal(result.root, root);
@@ -3859,6 +3874,8 @@ if [ "$PWD" = "$HOME/other-project" ]; then echo rustc 1.80.0; else echo rustc 1
     assert.deepEqual(call(["status"], 0, root).mods, stack.mods);
     assert.equal(readFileSync(join(home, "ran"), "utf8"), "ok\n");
     assert.deepEqual(readdirSync(registry), records);
+    env.RUSTUP_TOOLCHAIN = env.EXPECTED_TOOLCHAIN = "my-toolchain";
+    assert.equal(call(["open", id, "--foreground"]).state, "closed");
   });
 
 test("FigCraft upgrades old installs, isolates the build and opens only its own Cargo artifact", (t) => {

@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
 
 import {
-  cargoWarning,
+  cargoTools,
   install,
   openApp,
   requireCargo,
@@ -187,7 +187,7 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
     count(1);
     check(command && command !== "launch", "Supply an app and a mod ID.");
     check(!repo || !dir, "Choose --repo <clone> or --dir <parent>, not both.");
-    if (!v.plan) requireCargo(command, repo ?? dir);
+    const cargoEnv = v.plan ? undefined : requireCargo(command, repo ?? dir);
     const { data, origin: catalogOrigin, reason } = await catalog(file);
     if (reason)
       console.error(
@@ -210,6 +210,7 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
       ),
       !!v.plan,
       !!v.foreground,
+      cargoEnv,
     );
   }
   if (action === "skills") {
@@ -503,6 +504,7 @@ async function launchMod(
   interactive: boolean,
   plan = false,
   foreground = false,
+  cargoEnv?: NodeJS.ProcessEnv,
 ) {
   const requested = name === "t3-code" ? "t3" : name;
   check(
@@ -602,7 +604,7 @@ async function launchMod(
       repo: target.repo,
       mod: summary(mod),
       installed: !!receipt,
-      warning: cargoWarning(id, current?.root ?? dir),
+      warning: cargoTools(id, repo ?? dir)?.warning,
       root: current?.root,
       custom,
       next,
@@ -635,7 +637,7 @@ async function launchMod(
   );
   remember?.();
   return {
-    ...(await openApp(app, foreground, status.commit, !custom)),
+    ...(await openApp(app, foreground, status.commit, !custom, cargoEnv)),
     root: app.root,
     branch: status.branch,
     mod: mod.manifest.id,

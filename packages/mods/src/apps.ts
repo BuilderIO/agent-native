@@ -201,7 +201,7 @@ export async function install(
     !installed(id, dir, false),
     "Already installed. Use open " + id + " or specify a different --dir.",
   );
-  if (cargoCommands(remote.repo)) requireCargo(id, dir);
+  if (!known && cargoCommands(remote.repo)) requireCargo(id, dir);
   const parent = appHome(dir);
   assertCliPath(parent);
   mkdirSync(parent, { recursive: true });
@@ -272,13 +272,28 @@ function cargoMessage(id: string) {
   );
 }
 
-export function cargoWarning(id: string, directory?: string) {
+export function cargoTools(id: string, directory?: string) {
   if (!cargoCommands("storytold/" + id)) return;
   const cwd = directory && existsSync(directory) ? directory : homedir();
+  const env: NodeJS.ProcessEnv = { ...process.env, RUSTUP_AUTO_INSTALL: "0" };
+  if (!env.RUSTUP_TOOLCHAIN) {
+    const active = spawnSync("rustup", ["show", "active-toolchain"], {
+      cwd,
+      env,
+      encoding: "utf8",
+      timeout: 10000,
+    });
+    const name = active.status === 0 && active.stdout.trim().split(/\s+/)[0];
+    if (name) env.RUSTUP_TOOLCHAIN = name;
+  }
+  return { env, warning: cargoWarning(id, cwd, env) };
+}
+
+function cargoWarning(id: string, cwd: string, env: NodeJS.ProcessEnv) {
   const probe = (tool: string) =>
     spawnSync(tool, ["--version"], {
       cwd,
-      env: { ...process.env, RUSTUP_AUTO_INSTALL: "0" },
+      env,
       encoding: "utf8",
       timeout: 10000,
     });
@@ -295,9 +310,10 @@ export function cargoWarning(id: string, directory?: string) {
   return cargoMessage(id);
 }
 
-export function requireCargo(id: string, cwd?: string) {
-  const warning = cargoWarning(id, cwd);
-  if (warning) throw new Failure(1, warning);
+export function requireCargo(id: string, directory?: string) {
+  const tools = cargoTools(id, directory);
+  if (tools?.warning) throw new Failure(1, tools.warning);
+  return tools?.env;
 }
 
 // Cargo checks its cache on repeat launches. Wait for the actual binary rather
@@ -348,9 +364,16 @@ export async function openApp(
   foreground = false,
   expectedCommit?: string,
   managed = true,
+  cargoEnv?: NodeJS.ProcessEnv,
 ) {
   check(app.launch.length, "No known launch command");
-  if (app.launch[0] === "cargo") requireCargo(app.id, app.root);
+  if (app.launch[0] === "cargo") {
+    cargoEnv ??= requireCargo(app.id, dirname(app.root));
+    if (cargoEnv) {
+      const warning = cargoWarning(app.id, app.root, cargoEnv);
+      if (warning) throw new Failure(1, warning);
+    }
+  }
   const state = project(app.root).status();
   check(
     !expectedCommit || expectedCommit === state.commit,
@@ -375,7 +398,7 @@ export async function openApp(
     );
   }
   const runtime = appEnvironment(app, cwd);
-  const env: NodeJS.ProcessEnv = runtime ?? { ...process.env };
+  const env: NodeJS.ProcessEnv = runtime ?? cargoEnv ?? { ...process.env };
   delete env.ELECTRON_RUN_AS_NODE;
   if (app.id === "t3")
     env.T3CODE_HOME = join(rootOf(app.root).common, "agent-native", "t3-home");
