@@ -4,7 +4,13 @@ import DiffMatchPatch, {
   DIFF_INSERT,
 } from "diff-match-patch";
 
-import { docToNfm, nfmToDoc, parseNfmWithLosses, type PMNode } from "./nfm.js";
+import {
+  docToNfm,
+  nfmToDoc,
+  parseNfmWithLosses,
+  serializeToggleTitle,
+  type PMNode,
+} from "./nfm.js";
 
 /** Base blocks `from`..`to` become `insert`, whose keys are `keys`. */
 type BlockHunk = {
@@ -131,6 +137,17 @@ function rangesOverlap(left: SlidRange, right: SlidRange): boolean {
 /** A range of a body's Markdown text. */
 export type BodyTextRange = { start: number; end: number };
 
+function probeBody(base: string, ranges: readonly BodyTextRange[]): string {
+  let word = "authoredrange";
+  while (base.includes(word)) word += "x";
+  let probe = base;
+  for (const range of [...ranges].sort(
+    (left, right) => right.start - left.start,
+  ))
+    probe = probe.slice(0, range.start) + word + probe.slice(range.end);
+  return probe;
+}
+
 // The base blocks a range touches are the ones that change when its text
 // becomes a word the body doesn't hold.
 function touchedBlocks(
@@ -139,14 +156,7 @@ function touchedBlocks(
   ranges: readonly BodyTextRange[],
   codes: Map<string, string>,
 ): SlidRange[] | null {
-  let word = "authoredrange";
-  while (base.includes(word)) word += "x";
-  let probe = base;
-  for (const range of [...ranges].sort(
-    (left, right) => right.start - left.start,
-  ))
-    probe = probe.slice(0, range.start) + word + probe.slice(range.end);
-  const blocks = nfmToDoc(probe).content;
+  const blocks = nfmToDoc(probeBody(base, ranges)).content;
   const hunks = blockHunks(
     baseKeys,
     blocks.map((block) => JSON.stringify(block)),
@@ -278,6 +288,160 @@ function hunkBlocks(
   return keys;
 }
 
+export type RebaseBodyOptions = {
+  /**
+   * When true, two writers changing different paragraphs in place inside one
+   * uniquely-titled top-level attribute-summary toggle may rebase instead of
+   * conflicting. Off by default; only live-copy's `rebase-body` task opts in.
+   */
+  rebaseContainers?: boolean;
+};
+
+function inlinePlainText(node: PMNode): string {
+  if (typeof node.text === "string") return node.text;
+  if (!Array.isArray(node.content)) return "";
+  return node.content.map(inlinePlainText).join("");
+}
+
+function uniqueTitle(blocks: readonly PMNode[], title: string): boolean {
+  let found = false;
+  const pending = [...blocks];
+  for (const node of pending) {
+    for (const child of node.content ?? []) pending.push(child);
+    if (node.type !== "notionToggle") continue;
+    const first = itemAt(node.content ?? [], 0);
+    if (
+      node.attrs?.summary !== title &&
+      !(
+        first?.type === "notionToggleSummary" &&
+        (serializeToggleTitle(first) === title ||
+          inlinePlainText(first) === title)
+      )
+    )
+      continue;
+    if (found) return false;
+    found = true;
+  }
+  return found;
+}
+
+function changedKeys(hunk: BlockHunk, base: readonly string[]) {
+  return [...base.slice(hunk.from, hunk.to), ...hunk.keys];
+}
+
+// Resolve at most one overlapping rewrite. Feeding the result back as a
+// shared block keeps the normal page-level checks and insertion rules.
+function reconcileToggle(
+  pages: [PMNode[], PMNode[], PMNode[]],
+  baseKeys: readonly string[],
+  edit: BlockHunk[],
+  others: BlockHunk[],
+  probe: () => PMNode[] | undefined,
+) {
+  const left = edit.flatMap(eachRewrittenBlock);
+  const right = others.flatMap(eachRewrittenBlock);
+  const byIndex = new Map(right.map((h) => [h.from, h]));
+  for (const a of left) {
+    const b = byIndex.get(a.from);
+    if (
+      !b ||
+      sameHunk(a, b) ||
+      a.to !== a.from + 1 ||
+      b.to !== a.to ||
+      a.insert.length !== 1 ||
+      b.insert.length !== 1
+    )
+      continue;
+    const original = itemAt(pages[0], a.from);
+    const title = original?.attrs?.summary;
+    if (
+      original?.type !== "notionToggle" ||
+      typeof title !== "string" ||
+      !title.trim()
+    )
+      continue;
+    const matches = (node: PMNode | undefined) =>
+      node?.type === original.type &&
+      JSON.stringify(node.attrs) === JSON.stringify(original.attrs);
+    const candidate = itemAt(a.insert, 0);
+    const current = itemAt(b.insert, 0);
+    if (!candidate || !current) return;
+    if (
+      !matches(candidate) ||
+      !matches(current) ||
+      !pages.every((page) => uniqueTitle(page, title))
+    )
+      return;
+    const children = original.content ?? [];
+    const keys = children.map((node) => JSON.stringify(node));
+    const codes = new Map<string, string>();
+    const changes = (nodes: PMNode[] = []) =>
+      blockHunks(
+        keys,
+        nodes.map((node) => JSON.stringify(node)),
+        nodes,
+        codes,
+      );
+    const ours = changes(candidate.content);
+    const theirs = changes(current.content);
+    if (!ours?.length || !theirs?.length) return;
+    const counts = blockCounts(
+      keys,
+      (current.content ?? []).map((node) => JSON.stringify(node)),
+    );
+    const all = [...ours, ...theirs];
+    if (
+      all.some(
+        (h) =>
+          h.to - h.from !== h.insert.length || !placedOnce(h, keys, counts),
+      )
+    )
+      return;
+    const touched = new Set(ours.flatMap((h) => changedKeys(h, keys)));
+    if (
+      theirs.some((h) => changedKeys(h, keys).some((key) => touched.has(key)))
+    )
+      return;
+    const inside = new Set(all.flatMap((h) => changedKeys(h, keys)));
+    const outside = [...left, ...right].filter((h) => h !== a && h !== b);
+    if (
+      outside.some((h) =>
+        changedKeys(h, baseKeys).some((key) => inside.has(key)),
+      )
+    )
+      return;
+    if (
+      left.some((h) => {
+        const other = byIndex.get(h.from);
+        return other && sameHunk(h, other);
+      })
+    )
+      return;
+
+    const marked = probe();
+    if (marked) {
+      const toggle = itemAt(marked, a.from);
+      if (marked.length !== baseKeys.length || !matches(toggle)) return;
+      const authored = changes(toggle?.content);
+      if (
+        !authored ||
+        authored.some((h) =>
+          theirs.some((t) =>
+            rangesOverlap(slidRange(keys, h), slidRange(keys, t)),
+          ),
+        )
+      )
+        return;
+    }
+    const content = [...children];
+    for (const h of all) content.splice(h.from, h.to - h.from, ...h.insert);
+    const merged = { ...original, content };
+    a.insert = b.insert = [merged];
+    a.keys = b.keys = [JSON.stringify(merged)];
+    return { left, right };
+  }
+}
+
 /**
  * Applies the blocks `candidate` changed from `base` to `current`, which
  * other writers moved on from `base`. Null unless that is unambiguous:
@@ -294,12 +458,18 @@ function hunkBlocks(
  *   alike. A new block both add in different places is added twice.
  * A change both made at the same place is taken once, unless it could slide,
  * since they may have made it at different places.
+ *
+ * When `options.rebaseContainers` is true, two writers replacing different
+ * direct child blocks in place inside one uniquely-titled top-level
+ * attribute-summary toggle merge just as two neighbouring paragraphs on a page
+ * already do.
  */
 export function rebaseBodyEdit(
   base: string,
   candidate: string,
   current: string,
   authored: readonly BodyTextRange[] = [],
+  options?: RebaseBodyOptions,
 ): string | null {
   const baseBlocks = nfmToDoc(base).content;
   const candidateBlocks = nfmToDoc(candidate).content;
@@ -307,20 +477,37 @@ export function rebaseBodyEdit(
   const baseKeys = baseBlocks.map((block) => JSON.stringify(block));
   const currentKeys = currentBlocks.map((block) => JSON.stringify(block));
   const codes = new Map<string, string>();
-  const edit = blockHunks(
+  let edit = blockHunks(
     baseKeys,
     candidateBlocks.map((block) => JSON.stringify(block)),
     candidateBlocks,
     codes,
   );
-  const others = blockHunks(baseKeys, currentKeys, currentBlocks, codes);
+  let others = blockHunks(baseKeys, currentKeys, currentBlocks, codes);
   if (!edit || !others) return null;
   if (!edit.length) return current;
   const counts = blockCounts(baseKeys, currentKeys);
   if (!edit.every((hunk) => placedOnce(hunk, baseKeys, counts))) return null;
+  if (options?.rebaseContainers) {
+    const resolved = reconcileToggle(
+      [baseBlocks, candidateBlocks, currentBlocks],
+      baseKeys,
+      edit,
+      others,
+      () =>
+        authored.length
+          ? nfmToDoc(probeBody(base, authored)).content
+          : undefined,
+    );
+    if (resolved) {
+      edit = resolved.left;
+      others = resolved.right;
+    }
+  }
   const editRanges = edit.map((hunk) => slidRange(baseKeys, hunk));
   const otherRanges = others.map((hunk) => slidRange(baseKeys, hunk));
   const shared = sharedHunks(edit, editRanges, others);
+
   const editBlocks = hunkBlocks(edit, baseKeys, counts);
   const otherBlocks = hunkBlocks(others, baseKeys, counts);
   for (const key of hunkBlocks(edit, baseKeys, counts, shared))
