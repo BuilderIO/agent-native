@@ -2,10 +2,17 @@ import { rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
+import {
+  applyUpdate,
+  loadYDocState,
+  uint8ArrayToBase64,
+} from "@agent-native/core/collab";
 import { runWithRequestContext } from "@agent-native/core/server";
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import * as Y from "yjs";
+
+import { pageState } from "./adopt-document-snapshot.test-fixture.js";
 
 const TEST_DB_PATH = join(
   tmpdir(),
@@ -74,12 +81,17 @@ function body(stateBase64: string): string {
   }
 }
 
-async function currentRevision(): Promise<string> {
+async function savedPage() {
   const [row] = await getDb()
     .select()
     .from(schema.documents)
     .where(eq(schema.documents.id, DOCUMENT_ID));
-  return documentRevisionToken(row!.bodyRevision, row!.content ?? "");
+  return row;
+}
+
+async function currentRevision(): Promise<string> {
+  const row = await savedPage();
+  return documentRevisionToken(row.bodyRevision, row.content);
 }
 
 function adopt(
@@ -140,5 +152,215 @@ describe("adopt-document-snapshot", () => {
     await expect(
       adopt(input, { userEmail: "outsider@example.com" }),
     ).rejects.toMatchObject({ statusCode: 403 });
+  });
+});
+
+const UNSAVED = "Words only in the live editor.";
+const FORMATTED = [
+  "# Notes",
+  "- Read [the guide](https://example.com/guide)",
+  '<table header-row="true">',
+  "<tr>",
+  "<td>Task</td>",
+  "</tr>",
+  "<tr>",
+  "<td>Keep my words</td>",
+  "</tr>",
+  "</table>",
+].join("\n");
+
+async function typeInEditor(content: string, withMarker = true) {
+  let previous: Uint8Array | undefined;
+  if (withMarker) {
+    const initial = await adopt({
+      revision: await currentRevision(),
+      adoptionUpdateBase64: proposal(10),
+    });
+    previous = Buffer.from(initial.stateBase64, "base64");
+  }
+  const live = pageState(content, previous);
+  await applyUpdate(DOCUMENT_ID, live);
+  return live;
+}
+
+async function outsideEdit(
+  live: Uint8Array,
+  saved = "Outside edit.",
+  proposed = saved,
+) {
+  await getDb()
+    .update(schema.documents)
+    .set({ content: saved, bodyRevision: (await savedPage()).bodyRevision + 1 })
+    .where(eq(schema.documents.id, DOCUMENT_ID));
+  return {
+    revision: await currentRevision(),
+    adoptionUpdateBase64: uint8ArrayToBase64(pageState(proposed, live)),
+  };
+}
+
+async function versions() {
+  return getDb()
+    .select({ content: schema.documentVersions.content })
+    .from(schema.documentVersions)
+    .where(eq(schema.documentVersions.documentId, DOCUMENT_ID))
+    .limit(10);
+}
+
+async function checkpoint(content: string) {
+  const id = crypto.randomUUID();
+  await getDb().insert(schema.documentVersions).values({
+    id,
+    ownerEmail: OWNER,
+    documentId: DOCUMENT_ID,
+    title: "Page",
+    content,
+  });
+  return id;
+}
+
+async function restore(versionId: string) {
+  const { default: restoreVersion } =
+    await import("./restore-document-version.js");
+  const { updatedAt } = await savedPage();
+  return runWithRequestContext({ userEmail: OWNER }, () =>
+    restoreVersion.run(
+      { documentId: DOCUMENT_ID, versionId, expectedUpdatedAt: updatedAt },
+      { caller: "frontend", userEmail: OWNER },
+    ),
+  );
+}
+
+describe("History before snapshot adoption", () => {
+  it.each([
+    ["plain page", UNSAVED, true],
+    ["formatted page", FORMATTED, true],
+    ["page without a prior adoption", UNSAVED, false],
+  ] as const)(
+    "keeps the displaced body of a %s",
+    async (_, content, marked) => {
+      const live = await typeInEditor(content, marked);
+      const input = await outsideEdit(live);
+      const saved = await savedPage();
+      const result = await adopt(input);
+      expect(result.status).toBe("adopted");
+      expect(body(result.stateBase64)).toBe(body(input.adoptionUpdateBase64));
+      const persisted = await loadYDocState(DOCUMENT_ID);
+      if (!persisted)
+        throw new Error("Adoption did not persist the live document");
+      expect(body(uint8ArrayToBase64(persisted))).toBe(
+        body(input.adoptionUpdateBase64),
+      );
+      expect(await savedPage()).toEqual(saved);
+      expect(await versions()).toEqual([{ content }]);
+    },
+  );
+
+  it.each([
+    ["empty editor", "", "Outside edit.", "Outside edit."],
+    ["unchanged proposal", UNSAVED, "Outside edit.", UNSAVED],
+    ["saved page", UNSAVED, UNSAVED, "Combined edit."],
+    ["recent History", UNSAVED, "Outside edit.", "Outside edit."],
+  ])(
+    "skips a redundant copy for %s",
+    async (source, content, saved, proposed) => {
+      const live = await typeInEditor(content);
+      if (source === "recent History") {
+        await checkpoint(content);
+        await checkpoint("Later checkpoint.");
+      }
+      const before = await versions();
+      const result = await adopt(await outsideEdit(live, saved, proposed));
+      expect(result.status).toBe("adopted");
+      expect(await versions()).toEqual(before);
+    },
+  );
+
+  it("leaves live state intact on a failed History insert and retries once", async () => {
+    const live = await typeInEditor(UNSAVED);
+    const input = await outsideEdit(live);
+    const before = await loadYDocState(DOCUMENT_ID);
+    await getDb().execute(
+      sql`ALTER TABLE document_versions ADD CONSTRAINT reject_insert CHECK (false) NOT VALID`,
+    );
+    try {
+      await expect(adopt(input)).rejects.toMatchObject({ statusCode: 503 });
+      expect(await loadYDocState(DOCUMENT_ID)).toEqual(before);
+      expect(await versions()).toEqual([]);
+    } finally {
+      await getDb().execute(
+        sql`ALTER TABLE document_versions DROP CONSTRAINT reject_insert`,
+      );
+    }
+    expect((await adopt(input)).status).toBe("adopted");
+    expect(await versions()).toEqual([{ content: UNSAVED }]);
+  });
+
+  it("makes one checkpoint when two tabs propose the same revision", async () => {
+    const live = await typeInEditor(UNSAVED);
+    const first = await outsideEdit(live);
+    const second = {
+      ...first,
+      adoptionUpdateBase64: uint8ArrayToBase64(
+        pageState("Outside edit.", live),
+      ),
+    };
+    const results = await Promise.all([adopt(first), adopt(second)]);
+    expect(results.map((result) => result.status).sort()).toEqual([
+      "adopted",
+      "already-adopted",
+    ]);
+    expect(await versions()).toEqual([{ content: UNSAVED }]);
+  });
+
+  it("keeps a fresh copy when the same words are displaced again after other edits", async () => {
+    const first = await adopt(await outsideEdit(await typeInEditor(UNSAVED)));
+    expect(first.status).toBe("adopted");
+    await getDb()
+      .update(schema.documentVersions)
+      .set({ createdAt: "2020-01-01T00:00:00.000Z" })
+      .where(eq(schema.documentVersions.documentId, DOCUMENT_ID));
+    for (const text of ["One", "Two", "Three", "Four"]) await checkpoint(text);
+
+    const live = await typeInEditor(UNSAVED);
+    const second = await adopt(await outsideEdit(live, "Another edit."));
+    expect(second.status).toBe("adopted");
+    expect(
+      (await versions()).filter((row) => row.content === UNSAVED),
+    ).toHaveLength(2);
+  });
+
+  it("opens and restores the words typed just before a deliberate restore", async () => {
+    const older = await checkpoint("Earlier page.");
+    const live = await typeInEditor(UNSAVED);
+    await restore(older);
+    expect((await savedPage()).content).toBe("Earlier page.");
+    const adoptionUpdateBase64 = uint8ArrayToBase64(
+      pageState("Earlier page.", live),
+    );
+    const result = await adopt({
+      revision: await currentRevision(),
+      adoptionUpdateBase64,
+    });
+    expect(result.status).toBe("adopted");
+    expect(body(result.stateBase64)).toBe(body(adoptionUpdateBase64));
+    const { default: list } = await import("./list-document-history.js");
+    const { default: open } =
+      await import("./get-document-history-checkpoint.js");
+    const documentId = DOCUMENT_ID;
+    const { groups } = await runWithRequestContext({ userEmail: OWNER }, () =>
+      list.run({ documentId, limit: 10 }),
+    );
+    const backup = groups.find(
+      (group) => group.operation === "collab-before-adopt",
+    );
+    if (!backup) throw new Error("No History entry for the displaced text");
+    const versionId = backup.latestCheckpointId;
+    const { checkpoint: opened } = await runWithRequestContext(
+      { userEmail: OWNER },
+      () => open.run({ documentId, versionId }),
+    );
+    expect(opened.content).toBe(UNSAVED);
+    await restore(versionId);
+    expect((await savedPage()).content).toBe(UNSAVED);
   });
 });
