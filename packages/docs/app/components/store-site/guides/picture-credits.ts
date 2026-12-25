@@ -1813,18 +1813,6 @@ for (const file of [
 }
 
 for (const file of [
-  "/store-preview/mods/hyperframes-zoom-clicks.mp4",
-  "/store-preview/mods/hyperframes-zoom-clicks-result.webp",
-]) {
-  credits.set(file, {
-    prefix: "",
-    maker: "HyperFrames Studio 0.10.42",
-    href: "https://github.com/heygen-com/hyperframes",
-    suffix:
-      " (Apache-2.0) web edition with Zoom clicks mod, using an invented harbor-route sample composition; trimmed static pauses and added the pointer overlay.",
-  });
-}
-for (const file of [
   "/store-preview/mods/openslide-skip-slides.mp4",
   "/store-preview/mods/openslide-skip-slides-result.webp",
 ]) {
@@ -1837,27 +1825,15 @@ for (const file of [
   });
 }
 for (const file of [
-  "/store-preview/mods/vectorcraft-flag-fractional-edges.mp4",
-  "/store-preview/mods/vectorcraft-flag-fractional-edges-result.webp",
-]) {
-  credits.set(file, {
-    prefix: "",
-    maker: "VectorCraft 0.25.3",
-    href: "https://github.com/storytold/vectorcraft",
-    suffix:
-      " (MIT or Apache-2.0) web edition with Flag fractional edges mod, using invented sample artwork.",
-  });
-}
-for (const file of [
   "/store-preview/mods/syncthing-test-ignores.mp4",
   "/store-preview/mods/syncthing-test-ignores-result.webp",
 ]) {
   credits.set(file, {
-    prefix: "",
+    prefix: "Recorded in ",
     maker: "Syncthing 2.2.0",
     href: "https://github.com/syncthing/syncthing",
     suffix:
-      " (MPL-2.0) with Test ignores mod, using an invented Harbor notes folder under /tmp/harbor-notes; added the pointer overlay.",
+      " (MPL-2.0), with our Test ignores mod, using a made-up Harbor notes folder. We added the pointer.",
   });
 }
 for (const file of [
@@ -1865,11 +1841,11 @@ for (const file of [
   "/store-preview/mods/materialcraft-trace-impact-result.webp",
 ]) {
   credits.set(file, {
-    prefix: "",
+    prefix: "Recorded in ",
     maker: "MaterialCraft 0.5.0",
     href: "https://github.com/storytold/materialcraft",
     suffix:
-      " (MIT or Apache-2.0) web edition with Trace impact mod (Find dead ends command also in the Tools menu), using the built-in Atomic sample template; trimmed static pauses and added the pointer overlay.",
+      " (MIT or Apache-2.0), Agent-Native web edition, with our Trace impact mod, using the built-in Atomic sample. We trimmed pauses and added the pointer.",
   });
 }
 

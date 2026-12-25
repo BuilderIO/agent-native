@@ -537,16 +537,6 @@ const siteClips: Record<string, ModClip> = {
       alt: "Agent Workbench: a finished agent session opens, then the changes it made to a file, in one dark window. Then the first session opens again.",
     },
   },
-  "hyperframes-zoom-clicks": {
-    src: "/store-preview/mods/hyperframes-zoom-clicks.mp4?v=1db11ff0dc",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/hyperframes-zoom-clicks-result.webp?v=39fe8b76d5",
-      alt: "A sunset harbor project in HyperFrames Studio. Choosing Zoom clicks on the opening clip adds Scale and Position keyframes, the preview zooms in at three seconds, and Undo removes them.",
-    },
-  },
   "openslide-skip-slides": {
     src: "/store-preview/mods/openslide-skip-slides.mp4?v=9024365138",
     width: 1280,
@@ -555,16 +545,6 @@ const siteClips: Record<string, ModClip> = {
       poster:
         "/store-preview/mods/openslide-skip-slides-result.webp?v=cd69284cee",
       alt: "The Product Launch Brief deck in OpenSlide. Right-clicking slide 2 and choosing Skip slide dims its thumbnail and adds a crossed-eye badge, then Unskip slide brings it back.",
-    },
-  },
-  "vectorcraft-flag-fractional-edges": {
-    src: "/store-preview/mods/vectorcraft-flag-fractional-edges.mp4?v=815d10cb5f",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/vectorcraft-flag-fractional-edges-result.webp?v=3c7983c08f",
-      alt: "Six colorful shapes in VectorCraft. Choosing Flag Fractional Edges from File, Export outlines the shapes in orange and labels their fractional edges in pixels.",
     },
   },
   "syncthing-test-ignores": {
@@ -584,7 +564,7 @@ const siteClips: Record<string, ModClip> = {
     alone: {
       poster:
         "/store-preview/mods/materialcraft-trace-impact-result.webp?v=1cf9573467",
-      alt: "A sample material graph in MaterialCraft with a 3D cube preview. Trace impact lists the two outputs the selected node affects and highlights the path to each.",
+      alt: "A sample material graph in MaterialCraft with a 3D cube preview. Trace impact lists the two outputs the selected node affects, then highlights the path to Height.",
     },
   },
 };
