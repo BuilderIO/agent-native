@@ -23,7 +23,7 @@
       "recipe": [
         {
           "file": "001-local.patch",
-          "digest": "8b4a065223cd2c2e5139c404cfd0a9399aeeb6e578a8aa27ce038d4ee5507aa5"
+          "digest": "944c942662df1cb450aa31ca4e6601a58e858848afd7d118d71a394f424c0db8"
         }
       ]
     },
