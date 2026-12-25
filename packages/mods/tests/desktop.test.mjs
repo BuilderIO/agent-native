@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
+import { svgeditMods } from "../desktop/localWeb/svgeditMods.ts";
 import { createSourceModReader } from "../desktop/SourceModPackage.ts";
 import { createStoreCatalog } from "../desktop/store/catalog.ts";
 import { createRuntimeMods } from "../desktop/store/runtimeMods.ts";
-import { svgeditMods } from "../desktop/localWeb/svgeditMods.ts";
 import {
   localWebModListings,
   hasLocalWebListings,
@@ -81,7 +81,10 @@ test("SVG-Edit mods mount main-menu entries with elix-menu-item instead of se-me
   for (const mod of svgeditMods) {
     assert.ok(mod.script, `${mod.id} should define a script`);
     assert.match(mod.script, /createElement\("elix-menu-item"\)/);
-    assert.match(mod.script, /querySelector\("elix-menu-button"\)\?\.close\(\)/);
+    assert.match(
+      mod.script,
+      /querySelector\("elix-menu-button"\)\?\.close\(\)/,
+    );
     assert.doesNotMatch(mod.script, /createElement\("se-menu-item"\)/);
   }
   const selectPaint = svgeditMods.find(
