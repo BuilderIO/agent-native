@@ -344,7 +344,7 @@ export const excel: GuideData = {
     scope:
       "The Excel speed test covered only the Mac versions of Excel, GridCraft and LibreOffice Calc. We graded recalculating, filtering, sorting, refreshing a PivotTable and saving one large workbook on one M4 Max.",
     summary:
-      "All three apps ran the same jobs on the same workbook, one after another, and the order changed every round. We checked that each result was correct before counting its time.",
+      "**LibreOffice Calc and GridCraft sorted the workbook in under three seconds. Excel took nearly ten.** Excel was quickest to save and refresh a PivotTable. The GridCraft times cover the Mac app only.",
     method:
       "December 22, 2026 · M4 Max, macOS 27.2 · Excel 16.118, GridCraft 0.20.0 and LibreOffice 26.8.3. The workbook has 120,000 rows and about 600,000 formulas. Agent-Native installs GridCraft’s web version. Scripts gave every command in the Mac apps. The times leave out how long a command takes to reach each app. Any app within a tenth of a second of the fastest gets full credit. We chose this rule about small differences after these runs. Without it, Excel would get a D and LibreOffice Calc a C. GridCraft would still get a D.",
     source:
@@ -366,7 +366,7 @@ export const excel: GuideData = {
       scope:
         "We timed starting each app and opening the workbook, but these times don’t count toward the grade.",
       summary:
-        "Each app was closed before we started it, and each opened at its own window size.",
+        "Excel opened the workbook about a second and a half sooner than GridCraft for Mac. Each app opened at its own window size, so startup doesn’t count toward the grade.",
       method:
         "We also timed starting each app and opening the workbook, but those times don’t count toward the grade, because each app opened at its own window size. For the other five jobs, all windows were the same size. Until December 23, the opening times did count. Leaving them out changed Excel’s score from 63.9 to 58.4, GridCraft’s from 34.3 to 29.0 and LibreOffice Calc’s from 75.7 to 77.0. No letter changed.",
       source:

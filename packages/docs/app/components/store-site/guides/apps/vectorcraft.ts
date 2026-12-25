@@ -58,7 +58,7 @@ export const vectorcraft: AppGuide = {
     ],
   },
   headline: "How does VectorCraft feel next to Illustrator?",
-  body: "Like sitting at a colleague's desk. VectorCraft's tools run down the left, and layers and properties sit on the right. **Many of the tools are in familiar places.** It's also young, and some people report crashes and pen strokes that don’t register.",
+  body: "Illustrator users will recognize many of the tools in VectorCraft. **Some users report missed pen strokes and crashes**, which can interrupt a drawing.",
   result:
     "We traced a butterfly photo and changed the color of one patch on its wing. The trace used 16 colors; the orange turned brown and fine details looked speckled.",
   snag: "Effects and some brushes arrive in VectorCraft as plain shapes. It can save .ai too, but layers and effects may not survive the trip. Its makers call it about 70% ready for professional work.",

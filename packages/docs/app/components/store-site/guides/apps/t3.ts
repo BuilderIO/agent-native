@@ -47,7 +47,7 @@ export const t3: AppGuide = {
   ],
   originalLead: "/store-preview/guides/conductor/conductor-workspace.webp",
   headline: "How does T3 Code look next to Conductor?",
-  body: "T3 Code starts from the conversation. Changed files, a terminal and a browser stay in panels until you want them. **Conductor starts from the job.** Each task gets a workspace, with the changed files and the pull request beside the chat.",
+  body: "**T3 Code puts the conversation first.** You can bring up changed files, a terminal or a browser as needed. Conductor gives each task a workspace with the changes and pull request beside the chat.",
   result:
     "If you often have several agents running, T3 Code’s list saves you from checking on each one. Whatever needs you is at the top.",
   snag: "Can’t find the commit and pull request buttons? In Settings, open Appearance, then Thread details, and turn on Git actions.",

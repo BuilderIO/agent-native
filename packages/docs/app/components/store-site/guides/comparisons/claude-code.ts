@@ -134,7 +134,7 @@ export const claudeCode: GuideData = {
   trial: {
     fullGroup: true,
     summary:
-      "We timed three jobs in a terminal with scripted replies. Median times, Codex CLI, Claude Code and OpenCode: 4.2, 4.2 and 13.1 seconds to read and edit 40 files, 11.1, 11.1 and 30.1 to read 200 files, and 4.5, 4.8 and 4.9 to search for 100 phrases. Codex CLI and Claude Code were too close to call, and searching was close across all three.",
+      "Claude Code and Codex CLI were neck and neck. Both saved about 19 seconds over OpenCode when reading 200 files, but searches were close across all three. Scripted replies leave out the time an AI model spends thinking.",
     method:
       "December 25, 2026 · We tested on a Mac mini with an M4 chip, 10 cores and 16 GB, running macOS 26.6.2. Codex CLI 0.180.0, Claude Code 2.1.355 and OpenCode 2.6.7 ran in a terminal, one after the other on the same Mac. Three rounds per app, no round thrown out. Each app read and edited 40 files from VS Code, read 200 others, and searched Git’s source code for 100 phrases in batches of 20. Each round used a fresh profile and a fresh copy of the project. The clock ran from pressing Return to the end of the last reply. A small server on the same Mac sent scripted replies, and we took their waiting time off. We didn’t time starting the apps or typing the prompt. With a real AI model you also wait for its replies, so the difference will feel smaller. This test says nothing about how fast or how good a model’s answers are. We turned off Claude Code’s automatic download of its plugin list, because every round began with a fresh profile. We timed Codex CLI after the other two and worked out all three grades again. That moved Claude Code from 100 to 99.",
     source:

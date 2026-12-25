@@ -44,7 +44,7 @@ export const rustyfiles: AppGuide = {
     },
   ],
   headline: "Does it feel at home on a Mac?",
-  body: "In RustyFiles, places are on the left and tabs run along the top. **The second pane lets you keep two folders in view** while you sort.",
+  body: "**Two panes keep both folders in view** while you sort files. Tabs let you keep other folders open too.",
   result: "Finder’s color tags showed up in the RustyFiles sidebar.",
   snag: "Watch the Return key. RustyFiles’ Mac keyboard shortcuts list Return for opening a file. In Finder it starts a rename.",
   comparison: "Features",

@@ -78,7 +78,7 @@ export const drawdb: AppGuide = {
         },
       ],
     },
-    body: "Only 4 of the 20 designs from our own apps had links between tables, and drawDB opened none of those. That test doesn’t show whether links survive.",
+    body: "**We couldn’t tell whether links between tables survive import.** Only four of our 20 designs had links, and drawDB couldn’t open any of those four.",
     evidence: {
       label: "What drawDB writes to a DBML file",
       href: "https://github.com/drawdb-io/drawdb/blob/main/src/utils/exportAs/dbml.js",
