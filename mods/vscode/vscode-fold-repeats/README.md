@@ -29,14 +29,16 @@ Find, Go to Line and other jumps to a folded line unfold that file. Editing a fi
 
 ## What it folds
 
-A line folds only if one word, name or path in it was replaced, the rest of the line is exactly the same, and the same replacement happens at least twice in the comparison.
+A line folds only if one whole name in it was replaced by another whole name, the rest of the line is exactly the same, and the same replacement happens at least twice in the comparison. A name here is made of the letters A to Z, digits and underscores, and doesn't start with a digit. When the mod isn't sure, the line stays in the diff.
 
 These always stay in the diff.
 
 - Added and deleted lines, such as a deleted test.
 - Changed numbers and versions, including versions in lock files.
 - Changes to or from true, false, null, yes, no, on, off, and, or, not, is and in.
-- Lines where anything else changed, even a space.
+- Lines where anything else changed, even a space. Code that was commented out, turned around or given an extra `-1` stays.
+- Names with other characters in or right next to them, such as `$`, accented or look-alike letters and invisible characters.
+- One part of a name joined with a hyphen, such as `old` in `old-name`, and tags after a package name, such as `beta` in `react@beta`.
 
 **The same replacement can still matter more in one place than in another.** If `isOwner` becomes `isMember` in ten places, all ten fold into a row that says so. Open the list before you approve a change like that. Review comments on folded lines are hidden until you unfold them.
 

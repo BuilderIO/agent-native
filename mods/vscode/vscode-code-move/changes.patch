@@ -411,10 +411,10 @@ index 00000000..a52812de
 +}
 diff --git a/src/vs/editor/browser/widget/multiDiffEditor/codeMoveFolds.ts b/src/vs/editor/browser/widget/multiDiffEditor/codeMoveFolds.ts
 new file mode 100644
-index 00000000..9043dc9b
+index 00000000..6c43533a
 --- /dev/null
 +++ b/src/vs/editor/browser/widget/multiDiffEditor/codeMoveFolds.ts
-@@ -0,0 +1,120 @@
+@@ -0,0 +1,119 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -431,7 +431,7 @@ index 00000000..9043dc9b
 +import { localize } from '../../../../nls.js';
 +import { EditorOption } from '../../../common/config/editorOptions.js';
 +import { LineRange } from '../../../common/core/ranges/lineRange.js';
-+import { ICodeMove } from '../../../common/diff/codeMoves.js';
++import { codeMoveNote, ICodeMove } from '../../../common/diff/codeMoves.js';
 +import { ICodeEditor } from '../../editorBrowser.js';
 +import { registerMoveRanges } from '../diffEditor/components/diffEditorViewZones/codeMoveAlignment.js';
 +import { DiffEditorWidget } from '../diffEditor/diffEditorWidget.js';
@@ -484,11 +484,10 @@ index 00000000..9043dc9b
 +		const jump = this._register(new Action('goToMove', title, '', true, () => fold.open(true)));
 +		jump.tooltip = localize('jumpToMove', "Go to {0}:{1}", location, otherRange.startLineNumber);
 +		bar.push(jump, { icon: false, label: true });
-+		if (fold.match.move.changes.length) {
++		const note = codeMoveNote(fold.match);
++		if (note) {
 +			const detail = $('span.code-move-detail');
-+			detail.textContent = fold.match.move.changes.length === 1
-+				? localize('moveEditedOnce', "1 edit stays visible")
-+				: localize('moveEdited', "{0} edits stay visible", fold.match.move.changes.length);
++			detail.textContent = note;
 +			root.appendChild(detail);
 +		}
 +	}
@@ -989,15 +988,16 @@ index 00000000..ced27a2d
 +}
 diff --git a/src/vs/editor/common/diff/codeMoves.ts b/src/vs/editor/common/diff/codeMoves.ts
 new file mode 100644
-index 00000000..a109b747
+index 00000000..d05e943f
 --- /dev/null
 +++ b/src/vs/editor/common/diff/codeMoves.ts
-@@ -0,0 +1,201 @@
+@@ -0,0 +1,210 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
 + *--------------------------------------------------------------------------------------------*/
 +
++import { localize } from '../../../nls.js';
 +import { LineRange } from '../core/ranges/lineRange.js';
 +import { MovedText } from './linesDiffComputer.js';
 +import { DetailedLineRangeMapping, LineRangeMapping } from './rangeMapping.js';
@@ -1016,6 +1016,14 @@ index 00000000..a109b747
 +	readonly move: MovedText;
 +	/** Only these verbatim runs may be hidden. */
 +	readonly runs: readonly LineRangeMapping[];
++}
++
++/**
++ * Says when lines between the hidden ones stay visible. An edit near the start or end of the
++ * moved code lies outside the match, so this must never count edits or say there are none.
++ */
++export function codeMoveNote(match: ICodeMove): string | undefined {
++	return match.runs.length > 1 ? localize('moveKeepsLines', "Lines in between stay visible") : undefined;
 +}
 +
 +/** The nearest line before the hidden ones, or after them when nothing is left before. */
@@ -1196,10 +1204,10 @@ index 00000000..a109b747
 +}
 diff --git a/src/vs/editor/test/common/diff/codeMoves.test.ts b/src/vs/editor/test/common/diff/codeMoves.test.ts
 new file mode 100644
-index 00000000..2aecf469
+index 00000000..7ee0e4ef
 --- /dev/null
 +++ b/src/vs/editor/test/common/diff/codeMoves.test.ts
-@@ -0,0 +1,148 @@
+@@ -0,0 +1,165 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -1211,7 +1219,7 @@ index 00000000..2aecf469
 +import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../base/test/common/utils.js';
 +import { LineRange } from '../../../common/core/ranges/lineRange.js';
 +import { CodeMoveScan } from '../../../common/diff/codeMoveScan.js';
-+import { findCodeMoves as scanMoves, ICodeMoveFile, visibleLineNear } from '../../../common/diff/codeMoves.js';
++import { codeMoveNote, findCodeMoves as scanMoves, ICodeMoveFile, visibleLineNear } from '../../../common/diff/codeMoves.js';
 +import { LineRangeMapping } from '../../../common/diff/rangeMapping.js';
 +
 +suite('Multi-file code moves', () => {
@@ -1309,6 +1317,23 @@ index 00000000..2aecf469
 +			assert.deepStrictEqual(match.move.changes[0].original, new LineRange(5, 6));
 +			assert.deepStrictEqual(match.move.changes[0].modified, LineRange.ofLength(5, extra.length));
 +		}
++	});
++
++	test('an edit near the start or end stays visible without being part of the match', () => {
++		const lines = [...block, ...tail];
++		for (const edited of [2, 7]) {
++			const changed = lines.map((line, i) => i + 1 === edited ? line + ' // edited' : line);
++			const [match, ...others] = findCodeMoves([file(lines, []), file([], changed)]);
++			assert.deepStrictEqual(others, []);
++			for (const side of ['original', 'modified'] as const) {
++				assert.strictEqual(match.runs.some(run => run[side].contains(edited)), false);
++			}
++			assert.strictEqual(codeMoveNote(match), undefined);
++		}
++		// With another edit in the middle, the row can't say how many there are.
++		const twice = [...lines, 'function last(order) {', '  const name = order.name;', '  return print(name);', '}'];
++		const [match] = findCodeMoves([file(twice, []), file([], twice.map((line, i) => i === 1 || i === 6 ? line + ' // edited' : line))]);
++		assert.deepStrictEqual([match.runs.length, codeMoveNote(match)], [2, 'Lines in between stay visible']);
 +	});
 +
 +	test('rejects competing sources, copies and duplicates in unchanged context', () => {

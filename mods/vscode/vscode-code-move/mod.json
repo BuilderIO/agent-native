@@ -27,7 +27,7 @@
       },
       {
         "file": "src/vs/editor/browser/widget/multiDiffEditor/codeMoveFolds.ts",
-        "includes": "moveEdited"
+        "includes": "codeMoveNote"
       },
       {
         "file": "src/vs/workbench/contrib/multiDiffEditor/browser/watchCodeMove.ts",

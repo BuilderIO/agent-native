@@ -575,18 +575,19 @@ index 00000000..b9a04adf
 +}
 diff --git a/src/vs/editor/browser/widget/multiDiffEditor/repeatedEdits.ts b/src/vs/editor/browser/widget/multiDiffEditor/repeatedEdits.ts
 new file mode 100644
-index 00000000..ca99f019
+index 00000000..62ed395c
 --- /dev/null
 +++ b/src/vs/editor/browser/widget/multiDiffEditor/repeatedEdits.ts
-@@ -0,0 +1,187 @@
+@@ -0,0 +1,138 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
 + *--------------------------------------------------------------------------------------------*/
 +
-+import { commonPrefixLength, commonSuffixLength } from '../../../../base/common/strings.js';
++import { commonPrefixLength } from '../../../../base/common/strings.js';
 +import { LineRange } from '../../../common/core/ranges/lineRange.js';
 +import { DetailedLineRangeMapping } from '../../../common/diff/rangeMapping.js';
++import { nameReplacement } from '../../../common/diff/nameReplacement.js';
 +import { DiffMapping, DiffState } from '../diffEditor/diffEditorViewModel.js';
 +import type { DocumentDiffItemViewModel } from './multiDiffEditorViewModel.js';
 +
@@ -601,56 +602,6 @@ index 00000000..ca99f019
 +	readonly original: number;
 +	readonly modified: number;
 +	readonly column: number;
-+}
-+
-+const word = /[\p{L}\p{N}\p{M}_$]/u;
-+const token = /^[\p{L}\p{N}\p{M}_$@./:-]+$/u;
-+
-+/** The same change of one of these can mean something else in every place. */
-+const valueWord = /^@?(?:true|false|null|undefined|none|nil|yes|no|on|off|and|or|not|is|in)$/i;
-+const startsWithNumber = /^[@+~^.-]*v?\d/i;
-+
-+/** Numbers, versions, booleans and operators always stay in the diff. `end` counts from the end of the line. */
-+function isValue(line: string, start: number, end: number): boolean {
-+	let from = start;
-+	let to = line.length - end;
-+	const text = line.slice(from, to);
-+	while (from && /[\w.+-]/.test(line[from - 1])) {
-+		from--;
-+	}
-+	while (to < line.length && /[\w.+-]/.test(line[to])) {
-+		to++;
-+	}
-+	return valueWord.test(text) || startsWithNumber.test(text) || startsWithNumber.test(line.slice(from, to));
-+}
-+
-+/** Keep the whole changed word. The rest of both lines must be byte-for-byte identical. */
-+function replacement(a: string, b: string): { before: string; after: string; column: number } | undefined {
-+	if (a === b || a.length > 8192 || b.length > 8192) {
-+		return undefined;
-+	}
-+	let start = commonPrefixLength(a, b);
-+	let tail = Math.min(commonSuffixLength(a, b), Math.min(a.length, b.length) - start);
-+	while (start && word.test(a[start - 1])) {
-+		start--;
-+	}
-+	while (tail && word.test(a[a.length - tail])) {
-+		tail--;
-+	}
-+	// Keep a scoped path intact, including its common suffix.
-+	if (start && a[start - 1] === '@') {
-+		start--;
-+		if (a[a.length - tail] === '/') {
-+			tail--;
-+		}
-+	}
-+	const before = a.slice(start, a.length - tail);
-+	const after = b.slice(start, b.length - tail);
-+	if (!token.test(before) || !token.test(after) || !word.test(before) || !word.test(after)
-+		|| isValue(a, start, tail) || isValue(b, start, tail)) {
-+		return undefined;
-+	}
-+	return { before, after, column: start + 1 };
 +}
 +
 +/** Compare only within a changed block, pairing once, in order. Never cross a context line. */
@@ -670,14 +621,14 @@ index 00000000..ca99f019
 +			const aligned = modified.startLineNumber + i - original.startLineNumber;
 +			const sameSize = original.length === modified.length;
 +			const limit = sameSize ? aligned + 1 : Math.min(next + 32, modified.endLineNumberExclusive);
-+			let match: (NonNullable<ReturnType<typeof replacement>> & { line: number }) | undefined;
++			let match: (NonNullable<ReturnType<typeof nameReplacement>> & { line: number }) | undefined;
 +			for (let j = sameSize ? aligned : next; j < limit; j++) {
 +				let text = modifiedLines.get(j);
 +				if (text === undefined) {
 +					text = vm.model.modified.getLineContent(j);
 +					modifiedLines.set(j, text);
 +				}
-+				const candidate = replacement(a, text);
++				const candidate = nameReplacement(a, text);
 +				if (candidate) {
 +					if (match) {
 +						match = undefined;
@@ -727,7 +678,7 @@ index 00000000..ca99f019
 +		let suffix: string | undefined;
 +		for (const { item, original, column } of group.locations) {
 +			const rest = item.diffEditorViewModel.model.original.getLineContent(original).slice(column - 1 + group.before.length);
-+			suffix = suffix === undefined ? rest.match(/^[\p{L}\p{N}_.-]+/u)?.[0] ?? '' : suffix.slice(0, commonPrefixLength(suffix, rest));
++			suffix = suffix === undefined ? rest.match(/^[\w.-]+/)?.[0] ?? '' : suffix.slice(0, commonPrefixLength(suffix, rest));
 +		}
 +		return { ...group, before: group.before + (suffix ?? ''), after: group.after + (suffix ?? '') };
 +	}).sort((a, b) => b.locations.length - a.locations.length);
@@ -766,11 +717,93 @@ index 00000000..ca99f019
 +	}
 +	return new DiffState(mappings, source.movedTexts, source.identical, source.quitEarly);
 +}
+diff --git a/src/vs/editor/common/diff/nameReplacement.ts b/src/vs/editor/common/diff/nameReplacement.ts
+new file mode 100644
+index 00000000..125a514b
+--- /dev/null
++++ b/src/vs/editor/common/diff/nameReplacement.ts
+@@ -0,0 +1,76 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import { commonPrefixLength, commonSuffixLength } from '../../../base/common/strings.js';
++
++export interface INameReplacement {
++	readonly before: string;
++	readonly after: string;
++	readonly column: number;
++}
++
++const name = /^[A-Za-z_][A-Za-z0-9_]*$/;
++const namePart = /[A-Za-z0-9_]/;
++
++/** The same change of one of these can mean something else in every place. */
++const valueWord = /^(?:true|false|null|undefined|none|nil|yes|no|on|off|and|or|not|is|in)$/i;
++const startsWithNumber = /^[@+~^.-]*v?\d/i;
++
++/** Numbers, versions, booleans and operators always stay in the diff. */
++function isValue(line: string, start: number, end: number): boolean {
++	let from = start;
++	let to = end;
++	const text = line.slice(from, to);
++	while (from && /[\w.+-]/.test(line[from - 1])) {
++		from--;
++	}
++	while (to < line.length && /[\w.+-]/.test(line[to])) {
++		to++;
++	}
++	return valueWord.test(text) || startsWithNumber.test(text) || startsWithNumber.test(line.slice(from, to));
++}
++
++/**
++ * Whether the name ends here for certain. Other scripts, invisible characters, halves of a
++ * surrogate pair, `$` and escapes could all continue it, so they never count as an edge.
++ */
++function isEdge(character: string | undefined): boolean {
++	return character === undefined || /[\t -~]/.test(character) && !/[\w$\\]/.test(character);
++}
++
++/** Whether the name is a piece of something longer, such as `old-name` or `package@tag`. */
++function isPiece(line: string, start: number, end: number): boolean {
++	// In "\n@scope/name" the letter before the @ belongs to the escape.
++	return /(?:\w-|(?<!\\)\w@)$/.test(line.slice(Math.max(0, start - 3), start)) || /^-\w/.test(line.slice(end, end + 2));
++}
++
++/**
++ * Finds the one whole name that was replaced by another whole name. Everything else in both
++ * lines must be identical. Returns nothing when in doubt, which leaves the line in the diff.
++ */
++export function nameReplacement(a: string, b: string): INameReplacement | undefined {
++	if (a === b || a.length > 8192 || b.length > 8192) {
++		return undefined;
++	}
++	let start = commonPrefixLength(a, b);
++	let tail = Math.min(commonSuffixLength(a, b), Math.min(a.length, b.length) - start);
++	while (start && namePart.test(a[start - 1])) {
++		start--;
++	}
++	while (tail && namePart.test(a[a.length - tail])) {
++		tail--;
++	}
++	const endA = a.length - tail;
++	const endB = b.length - tail;
++	if (!name.test(a.slice(start, endA)) || !name.test(b.slice(start, endB))
++		|| !isEdge(a[start - 1]) || !isEdge(a[endA]) || isPiece(a, start, endA)
++		|| isValue(a, start, endA) || isValue(b, start, endB)) {
++		return undefined;
++	}
++	// Show the scope of a package path with its name.
++	const scope = a[start - 1] === '@' ? 1 : 0;
++	const slash = scope && a[endA] === '/' ? 1 : 0;
++	return { before: a.slice(start - scope, endA + slash), after: b.slice(start - scope, endB + slash), column: start - scope + 1 };
++}
 diff --git a/src/vs/editor/test/browser/widget/multiDiffEditorWidget.test.ts b/src/vs/editor/test/browser/widget/multiDiffEditorWidget.test.ts
-index 27c333ca..faeea677 100644
+index 27c333ca..f354bc60 100644
 --- a/src/vs/editor/test/browser/widget/multiDiffEditorWidget.test.ts
 +++ b/src/vs/editor/test/browser/widget/multiDiffEditorWidget.test.ts
-@@ -61,6 +61,157 @@ suite('MultiDiffEditorWidget', () => {
+@@ -61,6 +61,175 @@ suite('MultiDiffEditorWidget', () => {
  		sinon.restore();
  	});
  
@@ -830,6 +863,24 @@ index 27c333ca..faeea677 100644
 +			widget.setViewModel(undefined);
 +		}
 +	});
++
++	for (const extra of [[], ['added();']]) {
++		test('keeps changes next to a folded name visible, added lines: ' + extra.length, async () => {
++			const before = ['old(a);', 'checkPermission(a);', 'old(b);', 'checkPermission(b);', 'x = ok?true:false;', 'old(c);', 'pay(price);', 'end'];
++			const after = ['fresh(a);', '//checkPermission(a);', 'fresh(b);', '//checkPermission(b);', 'x = ok?false:true;', 'fresh(c);', 'pay(price-1);', ...extra, 'end'];
++			const { widget } = await showFileBelowAnother(before.join('\n'), after.join('\n'));
++			try {
++				const model = widget.viewModel.get()!;
++				const folds = model.repeatedEdits;
++				folds.toggle(true);
++				assert.deepStrictEqual(folds.groups.get().map(g => [g.before, g.after, g.locations.map(l => l.modified)]), [['old', 'fresh', [1, 3, 6]]]);
++				assert.deepStrictEqual(model.items.get()[1].diffEditorViewModel.diff.get()?.mappings.map(m => m.lineRangeMapping.modified.toString()),
++					['[2,3)', '[4,6)', extra.length ? '[7,9)' : '[7,8)']);
++			} finally {
++				widget.setViewModel(undefined);
++			}
++		});
++	}
 +
 +	test('never folds numbers, versions, booleans or operators, and unfolds one row at a time', async () => {
 +		const before = ['"a": "1.2.3"', '"b": "7.0.3"', 'wait(30)', 'retry(30)', 'on = true', 'go = true', 'a and b', 'c and d', 'old(x)', 'old(y)', 'Left.a', 'Left.b'];
@@ -928,6 +979,99 @@ index 27c333ca..faeea677 100644
  	test('uses closed variant configurations', () => {
  		assert.deepStrictEqual({
  			variants: multiDiffEditorVariants,
+diff --git a/src/vs/editor/test/common/diff/nameReplacement.test.ts b/src/vs/editor/test/common/diff/nameReplacement.test.ts
+new file mode 100644
+index 00000000..fb63ce90
+--- /dev/null
++++ b/src/vs/editor/test/common/diff/nameReplacement.test.ts
+@@ -0,0 +1,87 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import assert from 'assert';
++import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../base/test/common/utils.js';
++import { nameReplacement } from '../../../common/diff/nameReplacement.js';
++
++suite('Name replacements', () => {
++	ensureNoDisposablesAreLeakedInTestSuite();
++
++	const names = (a: string, b: string) => {
++		const found = nameReplacement(a, b);
++		return found && [found.before, found.after, found.column];
++	};
++
++	test('finds one whole name, also with a shared start or end', () => {
++		assert.deepStrictEqual([
++			names('old(x)', 'fresh(x)'),
++			names('const getOldValue = x', 'const getNewValue = x'),
++			names('user.isOwner;', 'user.isMember;'),
++			names('ptr->old_name', 'ptr->new_name'),
++			names('`${oldName}`', '`${newName}`'),
++			names('\told', '\tolder'),
++			names('import "@old/tools"', 'import "@fresh/tools"'),
++			names('"\\n@old/tools"', '"\\n@fresh/tools"'),
++			names('größe(old)', 'größe(fresh)'),
++		], [
++			['old', 'fresh', 1],
++			['getOldValue', 'getNewValue', 7],
++			['isOwner', 'isMember', 6],
++			['old_name', 'new_name', 6],
++			['oldName', 'newName', 4],
++			['old', 'older', 2],
++			['@old/', '@fresh/', 9],
++			['@old/', '@fresh/', 4],
++			['old', 'fresh', 7],
++		]);
++	});
++
++	for (const [reason, pairs] of Object.entries<[string, string][]>({
++		'something other than a name changed': [
++			['checkPermission(user);', '//checkPermission(user);'],
++			['ok?true:false', 'ok?false:true'],
++			['total(price)', 'total(price-1)'],
++			['total(price)', 'total(-price)'],
++			['total(price)', 'total(price.net)'],
++			['pkg@1.0', 'lib@2.0'],
++			['a.b', 'a/b'],
++			['old(old)', 'fresh(fresh)'],
++			['old(x)', 'fresh(x) '],
++		],
++		'a value changed': [
++			['go = true', 'go = false'],
++			['a and b', 'a or b'],
++			['v1', 'v2'],
++			['x = 1.a', 'x = 1.b'],
++		],
++		'the name could be longer than it looks': [
++			['pre\u200Bold', 'pre\u200Bnew'],
++			['old\u200Dx', 'new\u200Dx'],
++			['\uFEFFold', '\uFEFFnew'],
++			['\u{10400}old', '\u{10400}new'],
++			['old\u{10400}', 'new\u{10400}'],
++			['old\u0301', 'new\u0301'],
++			['éold', 'énew'],
++			['$old', '$new'],
++			['old$', 'new$'],
++			['"\\nold"', '"\\nnew"'],
++			['old-name', 'new-name'],
++			['name-old', 'name-new'],
++			['react@beta', 'react@next'],
++		],
++		'a character only looks the same or is invisible': [
++			['p\u0430y()', 'pay()'],
++			['pay()', 'p\u0430y()'],
++			['pay()', 'pay\u200B()'],
++			['pay()', '\u2066pay()'],
++			['\u{10400}()', '\u{10401}()'],
++		],
++	})) {
++		test('leaves the line alone when ' + reason, () => {
++			assert.deepStrictEqual(pairs.filter(([a, b]) => nameReplacement(a, b)), []);
++		});
++	}
++});
 diff --git a/src/vs/workbench/contrib/multiDiffEditor/browser/media/repeatedEdits.css b/src/vs/workbench/contrib/multiDiffEditor/browser/media/repeatedEdits.css
 new file mode 100644
 index 00000000..898ae9d1

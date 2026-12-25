@@ -19,12 +19,12 @@ Choose the default location for a separate checkout. The app opens as **My Code*
 
 Open changes from several files in one diff. **Open Changes** in Source Control does that, and so does **Git: Compare Two Revisions for Moves** in the Command Palette, which asks for two branches or commits and doesn't switch branches.
 
-- Press **⌥F7**, or use the arrows button in the editor's title bar. The button appears when there is a move to show. The animation plays the longest move, then every move folds into a row in both files.
+- Press **⌥F7**, or use the arrows button in the editor's title bar. The button appears when there is a move to show. The animation plays the longest unbroken run of moved lines, then every move folds into a row in both files.
 - Each row says where the code went or came from and how many lines moved. Click the file name to go to the other end. Click the arrow to show the lines again.
 - Press **⌥F7** again to bring all lines back.
 - Run **Show Moved Code Side by Side** in the Command Palette to look at both ends first. Press **Space** to play the move or **Esc** to return to the diff.
 
-If moved code was also edited, the edited lines stay visible in both files and the row says how many edits there are. Find, Go to Line and other jumps to a folded line show it again. Editing a file brings all lines back. With reduced motion on, the lines fold without the animation. The mod changes only what you see, never a file.
+If moved code was also edited, the edited lines stay visible in both files. The row says when lines between the folded ones stay visible. It doesn't point out an edit near the start or end of the moved code, so read the lines just above and below the row too. Find, Go to Line and other jumps to a folded line show it again. Editing a file brings all lines back. With reduced motion on, the lines fold without the animation. The mod changes only what you see, never a file.
 
 ## What counts as a move
 

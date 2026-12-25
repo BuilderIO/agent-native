@@ -1192,9 +1192,9 @@
         "id": "vscode-fold-repeats",
         "version": 1,
         "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
-        "manifest": "5daa062bd1b31898440792094d756de11e0cc7010cf4712c0b219a77bcaeeaea",
-        "patch": "ac6e4cd46d6c7d412fc5700acb51296cf7742df323255e46e46f8d42f2237c91",
-        "identity": "ac6e4cd46d6c7d412fc5700acb51296cf7742df323255e46e46f8d42f2237c91"
+        "manifest": "6a4ef5d360aa568f650866af85ef905b591bedae8b1b74d294dd51b90f4c1fc7",
+        "patch": "b55f637a47b8ba8d6a15fa8c340a45db79dd544724ed73961a72f20818d7b4e7",
+        "identity": "b55f637a47b8ba8d6a15fa8c340a45db79dd544724ed73961a72f20818d7b4e7"
       }
     },
     {
@@ -1208,9 +1208,9 @@
         "id": "vscode-code-move",
         "version": 1,
         "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
-        "manifest": "67ddae73141f8e1907bfa4163045cec34c51dc4eebe942bc65055684fcf86d08",
-        "patch": "0d8aa92fc8fd1c74697c362ab9a10ee26e15b0afcfee8b94dfc451b8c688b1d9",
-        "identity": "0d8aa92fc8fd1c74697c362ab9a10ee26e15b0afcfee8b94dfc451b8c688b1d9"
+        "manifest": "3f46061bd80e038ba138d2fd7e80e9ad8c1bde10cdf8ef6a01b726bd44def80a",
+        "patch": "ba62aa9d903b25ed6d34dbf77779afa2a3b34566cd6306ce775dd0fe2e10c350",
+        "identity": "ba62aa9d903b25ed6d34dbf77779afa2a3b34566cd6306ce775dd0fe2e10c350"
       }
     },
     {
