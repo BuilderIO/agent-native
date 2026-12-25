@@ -105,7 +105,7 @@ export const figcraft: AppGuide = {
         },
       ],
     },
-    body: "**The headline stayed editable in all 19 files that came back. Only five kept the rest of the design looking the same in the views we checked.** We started with 21 designs. FigCraft crashed while importing two. Before handing a file back, open the copy in Figma beside the original and compare the whole screen, even if the text looks right.",
+    body: "**The headline stayed editable in all 19 files that came back. Only five kept the rest of the design looking the same in the views we checked.** Before handing a file back, open the copy in Figma beside the original and compare the whole screen, even if the text looks right.",
     evidence: {
       label: "What FigCraft keeps in a Figma file",
       href: fc + "docs/file-format-parity.md",
@@ -188,7 +188,7 @@ export const figcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "If a card looks too cramped in the finished app, you need the intended spacing. **The guide above the green Save Offline Route button reads 28 px.** Developer view also shows the selected component’s dimensions, fill colors and CSS.",
+            "If a card looks too cramped in the finished app, you need the intended spacing. **The guide above the green Save Offline Route button reads 28 px.** With that button selected, developer view also shows its dimensions, fill color and CSS.",
           ],
         },
         {
@@ -199,10 +199,9 @@ export const figcraft: AppGuide = {
               src: "/store-preview/guides/figma-alternatives/figcraft-dev.webp",
               width: 1440,
               height: 900,
-              alt: "A 28 px guide on the Trail Pass Card beside the component’s layout, fill colors and CSS in FigCraft.",
+              alt: "A 28 px guide above the green button on the Trail Pass Card, with the button’s dimensions, fill color and CSS on the right in FigCraft.",
             },
           ],
-          wide: true,
         },
         {
           text: [
