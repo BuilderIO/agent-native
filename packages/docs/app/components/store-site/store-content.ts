@@ -1186,39 +1186,54 @@ export function eligibleApp(app: App) {
   );
 }
 
+// Tier 1 Featured (top 8): highest-SEO alternatives, flagship Craft apps, and core dev/browser stack.
+const featuredAppIds = [
+  "photocraft",
+  "ghostty",
+  "t3",
+  "code-server",
+  "figcraft",
+  "zen",
+  "filmcraft",
+  "excalidraw",
+] as const;
+
+// Tier 2 high-priority pool: high-SEO Craft alternatives, hot dev/AI tools, and top browsers/media.
+const secondaryFeaturedAppIds = [
+  "vectorcraft",
+  "lightcraft",
+  "pdfcraft",
+  "wordcraft",
+  "gridcraft",
+  "deckcraft",
+  "notecraft",
+  "soundcraft",
+  "effectcraft",
+  "zed",
+  "opencode",
+  "comfyui",
+  "posthog",
+  "dbeaver",
+  "brave",
+  "immich",
+  "compositor",
+  "audacity",
+  "hyperframes",
+] as const;
+
 // Keep compact rows and related links in editorial order, independent of
 // which eight apps lead the prerendered carousel.
 export const homeCatalog = appsById([
-  "excalidraw",
-  "photocraft",
-  "hyperframes",
-  "figcraft",
-  "zen",
-  "openpencil",
-  "ghostty",
-  "zed",
-  "comfyui",
-  "filmcraft",
-  "t3",
-  "appflowy",
-  "squoosh",
-  "opencode",
-  "immich",
-  "posthog",
-  "dbeaver",
-  "drawdb",
-  "brave",
+  ...featuredAppIds,
+  ...secondaryFeaturedAppIds,
 ]).filter(eligibleApp);
 
-export const featuredApps = appsById([
-  "excalidraw",
-  "photocraft",
-  "hyperframes",
-  "figcraft",
-  "t3",
-  "appflowy",
-  "opencode",
-  "drawdb",
+export const featuredApps = appsById([...featuredAppIds]).filter((app) =>
+  homeCatalog.includes(app),
+);
+
+export const secondaryFeaturedApps = appsById([
+  ...secondaryFeaturedAppIds,
 ]).filter((app) => homeCatalog.includes(app));
 
 export const homeRows = homeCatalog.filter(

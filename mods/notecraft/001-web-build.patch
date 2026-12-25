@@ -3966,17 +3966,19 @@ new file mode 100644
 index 0000000..de4ac38
 --- /dev/null
 +++ b/crates/ui-egui/src/playground_clipboard.rs
-@@ -0,0 +1,349 @@
+@@ -0,0 +1,350 @@
 +// SPDX-License-Identifier: MIT OR Apache-2.0
 +//! NoteCraft's browser build in Playground (patches/onenote.yaml in github.com/daijro/openplayground): the `arboard`
 +//! that crates/ui-egui/src/clipboard.rs reads (`mod arboard` there on wasm), answered from the browser's clipboard.
 +//! arboard itself has no browser clipboard, so the web build leaves it out.
 +//!
-+//! The browser hands its clipboard over asynchronously (navigator.clipboard.read, which may ask the person first), so
-+//! the ribbon's Paste asks for it ([`ask`], first thing in `paste_here`) and runs again once it has arrived
-+//! ([`arrived`], first thing in the window's frame): that run reads it here, picture or words, as the desktop reads
-+//! arboard. Copy and Cut write synchronously into `event.clipboardData` while a browser `copy`/`cut` event is
-+//! actively dispatching (`eventPhase != 0`), and fall back to async `navigator.clipboard` for ribbon/menu clicks.
++//! The browser hands its clipboard over asynchronously (navigator.clipboard.read, which may ask the person first).
++//! Keyboard Paste (Ctrl+V / Cmd+V), the ribbon's Paste, and clipboard picture checks all read `arboard` here;
++//! `paste_here` asks for an async read ([`ask`]) and runs again once it has arrived ([`arrived`], first thing in the
++//! window's frame) so that run reads it here, picture or words, as the desktop reads arboard. `Error::Unavailable` is
++//! returned whenever nothing is ready so `clipboard::image_on_board` never treats it as `ClipboardOccupied` and calls
++//! `std::thread::sleep` on wasm. Copy and Cut write synchronously into `event.clipboardData` while a browser `copy`/`cut`
++//! event is actively dispatching (`eventPhase != 0`), and fall back to async `navigator.clipboard` for ribbon/menu clicks.
 +
 +use crate::clipboard::{ActiveCopyEvent, ClipboardWriteTracker, WriteOutcome, WriteResult};
 +use js_sys::Promise;
@@ -3987,11 +3989,10 @@ index 0000000..de4ac38
 +
 +/// Nothing to hand over: no read has arrived for this Paste, or the clipboard has no such thing.
 +#[derive(Clone, Copy, PartialEq, Eq)]
-+pub struct Error;
-+
-+impl Error {
-+    #[allow(non_upper_case_globals)]
-+    pub const ClipboardOccupied: Self = Self;
++pub enum Error {
++    Unavailable,
++    #[allow(dead_code)]
++    ClipboardOccupied,
 +}
 +
 +impl std::fmt::Display for Error {
@@ -4035,7 +4036,7 @@ index 0000000..de4ac38
 +    pub fn html(self) -> Result<String, Error> {
 +        STATE.with_borrow(|s| match s {
 +            State::Serving(Some((_, Some(html), _))) => Ok(html.clone()),
-+            _ => Err(Error),
++            _ => Err(Error::Unavailable),
 +        })
 +    }
 +}
@@ -4046,7 +4047,7 @@ index 0000000..de4ac38
 +    pub fn html(self, html: String, alt: Option<String>) -> Result<(), Error> {
 +        match write_copy(Some(&html), alt.as_deref().unwrap_or("")) {
 +            WriteOutcome::Written | WriteOutcome::Pending(_) => Ok(()),
-+            WriteOutcome::Failed => Err(Error),
++            WriteOutcome::Failed => Err(Error::Unavailable),
 +        }
 +    }
 +}
@@ -4059,21 +4060,21 @@ index 0000000..de4ac38
 +    pub fn get_image(&mut self) -> Result<ImageData<'static>, Error> {
 +        STATE.with_borrow(|s| match s {
 +            State::Serving(Some((_, _, Some((width, height, rgba))))) => Ok(ImageData { width: *width, height: *height, bytes: Cow::Owned(rgba.clone()) }),
-+            _ => Err(Error),
++            _ => Err(Error::Unavailable),
 +        })
 +    }
 +
 +    pub fn set_text(&mut self, text: String) -> Result<(), Error> {
 +        match write_copy(None, &text) {
 +            WriteOutcome::Written | WriteOutcome::Pending(_) => Ok(()),
-+            WriteOutcome::Failed => Err(Error),
++            WriteOutcome::Failed => Err(Error::Unavailable),
 +        }
 +    }
 +
 +    pub fn get_text(&mut self) -> Result<String, Error> {
 +        STATE.with_borrow(|s| match s {
 +            State::Serving(Some((Some(text), _, _))) => Ok(text.clone()),
-+            _ => Err(Error),
++            _ => Err(Error::Unavailable),
 +        })
 +    }
 +

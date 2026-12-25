@@ -340,6 +340,10 @@
         {
           "file": "001-hidden-unsaved-presentation-notice.patch",
           "digest": "f17a928c6e9512e18a5adbc0e95567c5ef2b1bd197f9124395f7ed252d3b2dad"
+        },
+        {
+          "file": "002-confirm-desktop-presentation-saves.patch",
+          "digest": "473adba9b6a0e542c59c056a8b926b0af098b2ced5a6c17db6b723b428b4412a"
         }
       ]
     },
@@ -407,7 +411,7 @@
       "recipe": [
         {
           "file": "001-web-build.patch",
-          "digest": "5fd8d69b3be6c70229e73f4a71d1ea66d049e56d7deacfc26bbf4156d26c05b4"
+          "digest": "e73cd72ddee937845fd51fef6cf47c5246723099a1fde53760b9ec8a9911343c"
         }
       ]
     },

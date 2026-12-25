@@ -207,7 +207,6 @@ it("keeps one Featured selection across the homepage, filters and the Apps page"
 it("features creative and developer apps a little more often than the rest", () => {
   const counts: Record<string, number[]> = { favored: [], other: [] };
   for (const app of homeCatalog) {
-    if (app.id === "zen" || app.id === "zed") continue;
     let times = 0;
     for (let seed = 0; seed < 2000; seed++) {
       const picks = featuredPicks(seed);
@@ -216,7 +215,7 @@ it("features creative and developer apps a little more often than the rest", () 
     const group = groupForApp(app);
     const favored = group === "creative" || group === "develop";
     counts[favored ? "favored" : "other"]?.push(times);
-    expect(times).toBeGreaterThan(400);
+    expect(times).toBeGreaterThan(300);
   }
   const { favored = [], other = [] } = counts;
   expect(Math.min(...favored)).toBeGreaterThan(Math.max(...other));

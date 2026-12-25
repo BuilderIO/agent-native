@@ -46,7 +46,7 @@ export const squoosh: AppGuide = {
   },
   takeaway:
     "**Use Squoosh for a photo you want to inspect closely or keep on your computer.** Keep TinyPNG for batches of product pictures or if you want WordPress to compress new uploads automatically.",
-  feedback: "Squoosh’s user feedback comes from Hacker News.",
+  feedback: "Most of Squoosh’s user feedback comes from Hacker News.",
   method: [
     [
       "The comparison draws on the makers’ documentation and public code. The batch example shows the Compress multiple images mod in Agent-Native. The TinyPNG limits are for its free website.",
