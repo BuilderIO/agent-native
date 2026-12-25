@@ -1,4 +1,9 @@
-import { clipSlide, squooshColors, squooshQuality } from "../clips";
+import {
+  clipSlide,
+  squooshColors,
+  squooshQuality,
+  squooshResize,
+} from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -142,7 +147,11 @@ export const tinypngAlternatives: AlternativesGuide = {
     squoosh: {
       intro:
         "A free web app that shrinks one picture on your own computer while you compare before and after.",
-      slides: [clipSlide(squooshColors), clipSlide(squooshQuality)],
+      slides: [
+        clipSlide(squooshColors),
+        clipSlide(squooshQuality),
+        clipSlide(squooshResize),
+      ],
       review: {
         intro:
           "Squoosh lets you **compare two versions of a picture** before you save. Try a lower quality setting and look closely at fine details.",

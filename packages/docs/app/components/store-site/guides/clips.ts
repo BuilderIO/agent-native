@@ -304,3 +304,36 @@ export const openpencilBadge: StudyClip = {
   height: 800,
   alt: "A made-up Weekend ferry card in OpenPencil. Selecting the orange Boarding badge and clicking the plus beside Fill adds a gray fill that covers the orange. Undo in the Edit menu brings the orange back.",
 };
+
+export const actualBudgetRegister: StudyClip = {
+  src: "/store-preview/apps/actual-budget-clip.mp4?v=fbd67bb0bd",
+  poster: "/store-preview/apps/actual-budget-clip.webp?v=593a7d7aad",
+  width: 1280,
+  height: 800,
+  alt: "An empty Everyday register in Actual Budget with a 0.00 balance. Clicking Add New enters a 42.50 payment that updates the balance to -42.50, then deleting the row returns the register to 0.00.",
+};
+
+export const gridcraftFormat: StudyClip = {
+  src: "/store-preview/apps/gridcraft-format-clip.mp4?v=60098db5d4",
+  poster: "/store-preview/apps/gridcraft-format-clip.webp?v=56c2556ceb",
+  width: 1280,
+  height: 800,
+  alt: "A made-up Month and Trips table in GridCraft with the header row selected. Turning Bold on and applying yellow fill highlights cells A1 through C1, then setting No Fill and turning Bold off returns the sheet to the start.",
+};
+
+export const photocraftBrightness: StudyClip = {
+  src: "/store-preview/guides/photocraft/photocraft-brightness-clip.mp4?v=aed66d08cf",
+  poster:
+    "/store-preview/guides/photocraft/photocraft-brightness-clip.webp?v=7ef3a084bc",
+  width: 1280,
+  height: 800,
+  alt: "A made-up harbor scene open in PhotoCraft with a Brightness and Contrast adjustment layer. Dragging Brightness from 0 to 64 lightens the image, then dragging it back to 0 restores the start.",
+};
+
+export const squooshResize: StudyClip = {
+  src: "/store-preview/guides/squoosh/squoosh-resize-clip.mp4?v=03efaffb23",
+  poster: "/store-preview/guides/squoosh/squoosh-resize-clip.webp?v=6b94d9cc15",
+  width: 1280,
+  height: 800,
+  alt: "A made-up harbor-photo.png image open in Squoosh. Turning Resize on and changing Width from 640 to 320 updates Height to 240 and drops the output from 3.83 kB to 1.91 kB, then turning Resize off restores the start.",
+};

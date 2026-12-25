@@ -1468,6 +1468,55 @@ export const pictureCredit = (src: string) =>
   credits.get(src) ?? credits.get(src.replace(/\?.*$/, ""));
 
 /** Whether a clip's license asks for a credit. Public domain and our own work don't. */
+for (const file of [
+  "/store-preview/apps/actual-budget-clip.mp4",
+  "/store-preview/apps/actual-budget-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Actual Budget",
+    href: "https://github.com/actualbudget/actual",
+    suffix:
+      " (MIT) with a made-up Everyday budget account and sample transaction. We added the pointer and trimmed pauses between clicks.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/gridcraft-format-clip.mp4",
+  "/store-preview/apps/gridcraft-format-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Header-formatting clip recorded in ",
+    maker: "GridCraft 0.20.0",
+    href: "https://github.com/storytold/gridcraft",
+    suffix:
+      " (MIT or Apache-2.0), web edition, with a made-up Month and Trips sample table. We added the pointer and trimmed pauses between clicks.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/photocraft/photocraft-brightness-clip.mp4",
+  "/store-preview/guides/photocraft/photocraft-brightness-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Brightness-slider clip recorded in ",
+    maker: "PhotoCraft",
+    href: "https://github.com/storytold/photocraft",
+    suffix:
+      " (MIT or Apache-2.0), web edition, on a made-up harbor-photo.png sample image. We added the pointer and smoothed the playback.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/squoosh/squoosh-resize-clip.mp4",
+  "/store-preview/guides/squoosh/squoosh-resize-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Resize clip recorded in our own build of ",
+    maker: "Squoosh",
+    href: "https://squoosh.app",
+    suffix:
+      " (Apache-2.0) with our mods in it, on a made-up harbor-photo.png sample image. Two mods show in the panel: Crop and Limit size. We added the pointer and trimmed pauses between clicks.",
+  });
+}
+
 export function needsCredit(src: string) {
   const credit = pictureCredit(src);
   if (!credit) return false;

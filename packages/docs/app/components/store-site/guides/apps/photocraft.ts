@@ -1,3 +1,4 @@
+import { clipSlide, photocraftBrightness } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -35,6 +36,7 @@ export const photocraft: AppGuide = {
     alt: "The Bug Nebula in PhotoCraft with the red adjustment hidden",
   },
   slides: [
+    clipSlide(photocraftBrightness),
     {
       src: "/store-preview/guides/photocraft/photocraft-brush.webp",
       alt: "Loops with visible corners above a smooth wave in PhotoCraft",

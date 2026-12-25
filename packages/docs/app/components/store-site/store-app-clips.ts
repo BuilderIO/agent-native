@@ -1,5 +1,6 @@
 import type { StoreClip } from "../../../../mods/desktop/store/videoPlayback";
 import {
+  actualBudgetRegister,
   codeServerEdit,
   effectcraftIntro,
   excalidrawPlan,
@@ -29,6 +30,7 @@ import type { App } from "./store-content";
 export type AppClip = StoreClip & { poster: string; alt: string };
 
 const clips: Record<string, AppClip> = {
+  "actual-budget": actualBudgetRegister,
   "code-server": codeServerEdit,
   compositor: {
     src: "/store-preview/apps/compositor-clip.mp4?v=13c3516f56",
