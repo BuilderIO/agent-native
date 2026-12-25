@@ -110,7 +110,7 @@ export const codeServer: AppGuide = {
       blocks: [
         {
           text: [
-            "Some of them. Coder documents how to copy your shortcuts from VS Code, but we haven’t checked which ones work after the move. **If you host the editor yourself, your browser keeps some shortcuts**, such as the one that closes a tab.",
+            "Coder explains how to copy your shortcuts, but we haven’t checked which ones work. **If you host the editor yourself, your browser keeps some shortcuts**, such as the one that closes a tab.",
           ],
         },
         {
