@@ -55,6 +55,7 @@ export const pdfcraft: AppGuide = {
       "**Long PDFs are easy to navigate.** The Mac app lays out pages as thumbnails. When we combined two PDFs with PdfCraft’s command-line tool on a Mac, each got a bookmark and kept its original bookmarks underneath.",
       "**You can fill in ordinary forms.** Answers we saved with PdfCraft’s command-line tool on a Mac appeared in another reader. Check them in Acrobat if that’s what the recipient uses.",
       "**The desktop app works offline.** You don’t need an account, and the makers say they collect no usage data. There are versions for Mac, Windows and Linux.",
+      "**Save made a copy in our Mac test.** We ran PdfCraft’s web edition (0.23.2) in Agent-Native 0.2.2099 on a Mac. Save wrote new copies to Downloads and left the originals unchanged. Both copies kept our page deletion, including the PDF that PdfCraft had repaired.",
     ],
     bad: [
       "**Keep sensitive redactions out of PdfCraft.** In the Mac app, blacking out a small label erased the photo behind it. In a copy made with its command-line tool on a Mac, the word survived in hidden picture descriptions that a screen reader can read aloud.",
