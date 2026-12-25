@@ -84,6 +84,7 @@ export function FeatureCard({
   summary,
   image,
   icon,
+  textIcon,
   imageAlt = "",
   video,
   dimensions,
@@ -101,6 +102,8 @@ export function FeatureCard({
   image?: string | undefined;
   /** Shown at its own size on a neutral background when there is no picture. */
   icon?: ReactNode;
+  /** App icon in the text region, bottom-left beside title and summary. */
+  textIcon?: ReactNode;
   imageAlt?: string | undefined;
   video?: StoreClip | undefined;
   dimensions?: { width: number; height: number };
@@ -157,6 +160,32 @@ export function FeatureCard({
       {icon}
     </div>
   );
+  const headingBlock = (
+    <>
+      <h3
+        className={`m-0 font-bold leading-[1.1] tracking-[-0.035em] [overflow-wrap:anywhere] [&:lang(ja)]:[word-break:auto-phrase] ${hero ? "text-[clamp(20px,3.4cqw,40px)]" : "text-[clamp(20px,4.6cqw,28px)]"}`}
+      >
+        {title}
+      </h3>
+      <p className="m-0 text-pretty text-base leading-snug text-[var(--b-text-secondary)] [&:lang(ja)]:[word-break:auto-phrase] [&:lang(ja)]:[overflow-wrap:anywhere]">
+        {summary}
+      </p>
+      {note && (
+        <p className="m-0 text-sm leading-snug text-[var(--b-text-secondary)]">
+          {note.href ? (
+            <a
+              href={note.href}
+              className="relative z-20 text-inherit underline underline-offset-4"
+            >
+              {note.text}
+            </a>
+          ) : (
+            note.text
+          )}
+        </p>
+      )}
+    </>
+  );
   // Pictures keep their own shape, with no color around them.
   const content = (
     <div className={hero ? "store-hero" : "flex h-full flex-col"}>
@@ -177,27 +206,20 @@ export function FeatureCard({
       <div
         className={`store-poster flex flex-1 flex-col items-start gap-2.5 ${hero ? "store-hero-text" : "rounded-b-2xl border-t-0! p-5 pt-6"}`}
       >
-        <h3
-          className={`m-0 font-bold leading-[1.1] tracking-[-0.035em] [overflow-wrap:anywhere] [&:lang(ja)]:[word-break:auto-phrase] ${hero ? "text-[clamp(20px,3.4cqw,40px)]" : "text-[clamp(20px,4.6cqw,28px)]"}`}
-        >
-          {title}
-        </h3>
-        <p className="m-0 text-pretty text-base leading-snug text-[var(--b-text-secondary)] [&:lang(ja)]:[word-break:auto-phrase] [&:lang(ja)]:[overflow-wrap:anywhere]">
-          {summary}
-        </p>
-        {note && (
-          <p className="m-0 text-sm leading-snug text-[var(--b-text-secondary)]">
-            {note.href ? (
-              <a
-                href={note.href}
-                className="relative z-20 text-inherit underline underline-offset-4"
-              >
-                {note.text}
-              </a>
-            ) : (
-              note.text
-            )}
-          </p>
+        {textIcon ? (
+          <div
+            className={
+              "flex min-w-0 items-end gap-3 self-stretch" +
+              (hero ? " store-hero-heading" : "")
+            }
+          >
+            {textIcon}
+            <div className="flex min-w-0 flex-1 flex-col items-start gap-2.5">
+              {headingBlock}
+            </div>
+          </div>
+        ) : (
+          headingBlock
         )}
         <span
           className={`max-w-full rounded-full bg-[color-mix(in_srgb,currentColor_9%,transparent)] px-4 py-1.5 text-sm font-semibold ${hero ? "mt-1" : "mt-auto"}`}
@@ -248,6 +270,7 @@ export function PromoTile({
       }
       eager={eager}
       hero={hero}
+      textIcon={clip || shot ? <AppIcon app={app} size={52} /> : undefined}
       action={t("store.view")}
     />
   );

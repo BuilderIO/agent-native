@@ -78,23 +78,23 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "figcraft-simulate-colorblindness": {
-    src: "/store-preview/mods/figcraft-simulate-colorblindness.mp4?v=20cb5a65cb",
+    src: "/store-preview/mods/figcraft-simulate-colorblindness.mp4?v=a3ab796ee7",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/figcraft-simulate-colorblindness-result.webp?v=4f7d946655",
-      alt: "Weekly sales chart with four panels: Online, Pickup, Delivery and Wholesale. With deuteranopia simulated, the red, green and orange panels all turn similar olive tones.",
+        "/store-preview/mods/figcraft-simulate-colorblindness-result.webp?v=087620944b",
+      alt: "FigCraft with a travel page called Where to next? and deuteranopia simulated. The red button and the red flowers look olive, and the pink desert sky looks yellow and gray.",
     },
   },
   "figcraft-stress-test-text": {
-    src: "/store-preview/mods/figcraft-stress-test-text.mp4?v=19b2e1c3d9",
+    src: "/store-preview/mods/figcraft-stress-test-text.mp4?v=2416aeeed8",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/figcraft-stress-test-text-result.webp?v=7101d1413b",
-      alt: "FigCraft canvas: a coffee item screen beside its stressed copy, where longer accented text runs into the price and past the edge.",
+        "/store-preview/mods/figcraft-stress-test-text-result.webp?v=2727b9d3d1",
+      alt: "FigCraft with a coffee item screen beside its stressed copy, where longer accented text runs into the price and past the edge.",
     },
   },
   "opendaw-strip-silence": {
@@ -259,7 +259,7 @@ export function modVideo(mod: Mod): ModClip | undefined {
 
 export const mods = [
   { id: "simple-sidebar", app: "t3", width: 960, height: 600 },
-  { id: "mail-priority-inbox", app: "mail", width: 1440, height: 900 },
+  { id: "mail-priority-inbox", app: "mail", width: 992, height: 620 },
   { id: "figcraft-classic-tools", app: "figcraft", width: 2880, height: 1800 },
   {
     id: "calendar-conflict-preview",
@@ -268,7 +268,7 @@ export const mods = [
     height: 900,
   },
   { id: "browser-element-picker", app: "t3", width: 1440, height: 900 },
-  { id: "mail-split-pane", app: "mail", width: 1440, height: 900 },
+  { id: "mail-split-pane", app: "mail", width: 1248, height: 780 },
   {
     id: "excalidraw-code-window",
     app: "excalidraw",
@@ -1096,12 +1096,13 @@ export const pictureRevisions: Record<string, string> = {
   "excalidraw-slides": "12e18accae",
   "excalidraw-tidy-diagram": "a6ab39d893",
   "excalidraw-tidy-diagram-before": "b835285028",
-  "figcraft-check-tap-zones": "e41b92ecad",
-  "figcraft-classic-tools": "b55497cfde",
-  "figcraft-compare-gaps": "36da55f0eb",
-  "figcraft-simulate-colorblindness": "aec3ab0e8c",
-  "figcraft-simulate-colorblindness-before": "6631c4d747",
-  "figcraft-stress-test-text": "884ce6fec4",
+  "figcraft-check-tap-zones": "19cca8bb2b",
+  "figcraft-classic-tools": "b8749bea50",
+  "figcraft-classic-tools-before": "e71921e8f0",
+  "figcraft-compare-gaps": "10e6374f8d",
+  "figcraft-simulate-colorblindness": "9c503d217a",
+  "figcraft-simulate-colorblindness-before": "bda6d28962",
+  "figcraft-stress-test-text": "d4b046e2ca",
   "graphviz-shortest-route": "3edcc9c64f",
   "graphviz-trace-branch": "7d65edc257",
   "hyperframes-copy-chapters": "b03e8883d9",
@@ -1110,6 +1111,8 @@ export const pictureRevisions: Record<string, string> = {
   "hyperframes-zoom-clicks": "2e78ae8389",
   "jspaint-mirror-brush": "aa5f44a7a7",
   "jspaint-tile-preview": "8847d6c6ca",
+  "mail-priority-inbox": "68e33e8f51",
+  "mail-split-pane": "2b8bf469e3",
   "mailcraft-check-audience": "55138ccc9a",
   "mailcraft-split-inbox": "f5195da7dd",
   "mailcraft-split-inbox-detail": "71559e1d96",

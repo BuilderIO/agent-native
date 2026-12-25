@@ -376,12 +376,12 @@ const ptBR = {
         alt: "O mesmo quadro inclinado em 3D com espaço entre as camadas.",
       },
       "figcraft-simulate-colorblindness": {
-        task: "Verifique se as cores do gráfico continuam distinguíveis",
+        task: "Verificar se há cores que se confundem em uma página",
         workflow:
-          "Abra View → Color vision e escolha Deuteranopia. Compare os quatro painéis. Se eles parecerem muito semelhantes, adicione um padrão ou um rótulo direto. Volte para Normal para verificar a paleta original.",
-        alt: "Um gráfico de receita diária sob a pré-visualização Deuteranopia, em que as barras verdes parecem cinzas.",
+          "Abra View → Color vision e escolha Deuteranopia. Compare o botão e as fotos com o original. Se algo só se destaca pela cor, adicione um rótulo ou um ícone. Volte para Normal para conferir a paleta original.",
+        alt: "Uma página de viagens na prévia de Deuteranopia, com o botão vermelho e as flores vermelhas em tom oliva.",
         beforeAlt:
-          "O gráfico original de receita diária no modo Normal, com barras cinzas antes e verdes depois.",
+          "A mesma página de viagens no modo Normal, com um botão vermelho, um céu rosa no deserto e flores vermelhas e amarelas.",
         link: "Ferramentas de visão de cores usadas por designers do Figma",
       },
       "figcraft-stress-test-text": {
@@ -1081,7 +1081,8 @@ const ptBR = {
       "mail-priority-inbox": "Mostre as conversas importantes primeiro.",
       "calendar-conflict-preview":
         "Veja quais eventos se sobrepõem e teste até dois outros horários antes de salvar.",
-      "mail-split-pane": "Leia seus e-mails ao lado da caixa de entrada.",
+      "mail-split-pane":
+        "Mantenha a caixa de entrada à esquerda e leia a conversa selecionada à direita.",
       inbox:
         "Veja quais chats precisam de uma resposta, da revisão de um plano ou de uma aprovação.",
       "calendar-focus-blocks":
@@ -4390,6 +4391,7 @@ const ptBR = {
   status: {
     notTested: "Não testado",
     notGraded: "Sem nota",
+    notCompared: "Não comparado",
     cantTestYet: "Ainda não dá para testar",
     tooFewReports: "Poucos relatos",
     new: "Novo",

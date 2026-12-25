@@ -621,6 +621,68 @@ describe("Page browser journal recovery", () => {
     expect(container.querySelector("textarea")).not.toBeNull();
   });
 
+  it("promotes a journal draft instead of clearing it when its save attempt receipt was displaced-preserved", async () => {
+    const baseEntry = entry("first", "Local displaced text", "v1");
+    state.entries = [
+      {
+        ...baseEntry,
+        snapshot: {
+          ...baseEntry.snapshot,
+          baseRevision: "body:0:sha256:base",
+          saveAttemptId: "attempt-displaced",
+        },
+      },
+    ];
+    state.receipt.mockResolvedValue({
+      found: true,
+      displacedPreserved: {
+        checkpointId: "cp-displaced-1",
+        revision: "body:2:sha256:server",
+        updatedAt: page.updatedAt,
+      },
+      browserSaveAttempt: {
+        attemptId: "attempt-displaced",
+        result: "displaced-preserved",
+        revision: "body:2:sha256:server",
+        updatedAt: page.updatedAt,
+        displacedCheckpointId: "cp-displaced-1",
+      },
+    });
+    state.upsert.mockResolvedValue({
+      status: "saved",
+      draft: {
+        title: "Saved",
+        content: "Local displaced text",
+        version: 1,
+      },
+    });
+    await act(async () => render());
+    expect(state.receipt).toHaveBeenCalledWith(
+      "get-document-save-attempt",
+      { id: page.id, browserSaveAttemptId: "attempt-displaced" },
+      { method: "GET" },
+    );
+    expect(state.rebase).not.toHaveBeenCalled();
+    expect(state.update).not.toHaveBeenCalled();
+    expect(state.upsert).toHaveBeenCalledWith(
+      expect.objectContaining({
+        operation: "upsert",
+        documentId: page.id,
+        draft: expect.objectContaining({
+          content: "Local displaced text",
+        }),
+      }),
+    );
+    expect(state.resolve).toHaveBeenCalledWith(
+      expect.objectContaining({
+        choice: "automatic",
+        documentId: page.id,
+        expectedDraftContent: "Local displaced text",
+      }),
+    );
+    expect(state.entries).toEqual([]);
+  });
+
   it("retains a peer-extended observation in History without confirming an unlineaged save", async () => {
     state.entries = [
       {

@@ -108,4 +108,4 @@ faqs:
     - q: Can I use my PostHog, Amplitude or Mixpanel data?
       a: Yes. Connect them on **Data Sources** and ask about the events you track there. The agent queries each tool for you. Session replays come only from Analytics' own tracking, so add it to your app to watch the people who stopped.
     - q: How is Analytics different from the AI in my analytics tool?
-      a: "The AI in an analytics tool works on that tool's data. The Analytics agent works across every source you connect, finds the replays of the exact people who stopped, and explains any of them or hands it to your coding agent. It's also open source. That's an [agentic app](https://www.agent-native.com/articles/what-is-an-agent-native-app/): the brains of an agent, the intuitiveness of an app."
+      a: "The AI in an analytics tool works on that tool's data. The Analytics agent works across every source you connect, finds the replays of the exact people who stopped, and explains any of them or hands it to your coding agent. It's also open source. That's an [agentic app](https://www.agent-native.com/docs/what-is-agent-native/): the brains of an agent, the intuitiveness of an app."

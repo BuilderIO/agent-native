@@ -860,7 +860,7 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [1920, 1080],
   ],
   mail: [
-    [1440, 900, "priority"],
+    [992, 620, "priority"],
     [1440, 900, "questions"],
   ],
   mailcraft: [

@@ -105,4 +105,4 @@ faqs:
     - q: 다른 브라우저나 데스크톱 앱에서도 로그를 캡처하나요?
       a: "아니요. 콘솔과 네트워크 로그는 Clips Chrome 확장 프로그램에서만 가져와요. Clips Desktop과 웹 앱도 화면, 카메라, 음성을 녹화하고 전사와 요약을 만들어 주지만, 녹화에 브라우저 로그는 포함되지 않아요."
     - q: Clips는 Jira 같은 버그 트래커인가요?
-      a: "아니요. Clips는 [엔지니어가 바로 처리할 수 있는 버그 리포트](https://www.agent-native.com/articles/how-to-write-a-bug-report/)를 만들고, 보관은 트래커가 맡아요. 링크를 Jira, GitHub, Linear, Slack에 붙여넣으세요. 코딩 에이전트나 [Clips 에이전트](https://www.agent-native.com/docs/template-clips-agent/)는 녹화 자체와 로그를 직접 읽어요. 그래서 Clips는 [에이전틱 앱](https://www.agent-native.com/articles/what-is-an-agent-native-app/)이에요. 에이전트의 두뇌와 앱의 직관성을 함께 갖췄죠."
+      a: "아니요. Clips는 엔지니어가 바로 처리할 수 있는 버그 리포트를 만들고, 보관은 트래커가 맡아요. 링크를 Jira, GitHub, Linear, Slack에 붙여넣으세요. 코딩 에이전트나 [Clips 에이전트](https://www.agent-native.com/docs/template-clips-agent/)는 녹화 자체와 로그를 직접 읽어요. 그래서 Clips는 [에이전틱 앱](https://www.agent-native.com/docs/what-is-agent-native/)이에요. 에이전트의 두뇌와 앱의 직관성을 함께 갖췄죠."

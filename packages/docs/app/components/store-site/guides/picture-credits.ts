@@ -512,12 +512,27 @@ credits.set("/store-preview/mods/openpencil-simulate-colorblindness.mp4", {
   href: "https://github.com/rsms/inter",
   suffix: ", SIL Open Font License 1.1.",
 });
+credits.set("/store-preview/mods/figcraft-simulate-colorblindness.mp4", {
+  prefix: "Photos: ",
+  maker: "saguaro at sunset",
+  href: "https://www.loc.gov/item/2018703803/",
+  suffix: "",
+  more: [
+    { prefix: ", ", ...heceta },
+    { prefix: ", ", ...flowers },
+    {
+      prefix: " and ",
+      maker: "Houston at night",
+      href: "https://www.loc.gov/item/2011630476/",
+      suffix: highsmith + ". All cropped.",
+    },
+  ],
+});
 credits.set("/store-preview/mods/figcraft-stress-test-text.mp4", {
-  prefix:
-    "Coffee Pot, Louis Rorimer and Rokesley Shop, about 1910, and Teapot with Begonias, Seifū Yohei III, 1897 to 1914. ",
+  prefix: "Coffee Pot, Louis Rorimer and Rokesley Shop, about 1910. ",
   maker: "Cleveland Museum of Art",
   href: "https://clevelandart.org/art/1991.314.1",
-  suffix: ", CC0 (1991.314.1, 2022.168).",
+  suffix: ", CC0 (1991.314.1).",
 });
 credits.set("/store-preview/mods/photocraft-separate-texture.mp4", {
   prefix: "",
