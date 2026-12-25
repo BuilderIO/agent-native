@@ -164,9 +164,6 @@ const frFR = {
     cliSetup: "Consulter le guide de la compétence et de la CLI",
     cliTerminal: "Terminal",
     cliSkills: "Compétences de l’agent",
-    macApp: "Il s’agit de {{app}} pour Mac. Le Store installe la version web.",
-    ownBuild:
-      "Il s’agit de notre propre version de {{app}} avec des mods, et non du téléchargement d’origine.",
     fullComparison: "Lire le comparatif complet",
     modsIntro:
       "Les mods permettent d’ajouter des fonctionnalités ou de modifier l’apparence et le fonctionnement de l’application.",

@@ -1,5 +1,7 @@
 // @vitest-environment jsdom
 
+import { readFileSync } from "node:fs";
+
 import {
   act,
   cleanup,
@@ -91,59 +93,39 @@ it("plays an app’s clip in place of its first picture only", () => {
     expect(page.querySelector(`img[src="${src}"]`)).not.toBeNull();
 });
 
-it("shows the credit for each app clip’s sample under the pictures", async () => {
+// oracle-change: App pages show no text under their pictures. They link to the credits file.
+it("links to a credits file that has each app clip’s sample", async () => {
   const real =
     await vi.importActual<typeof import("./store-app-clips")>(
       "./store-app-clips",
     );
+  const file = readFileSync(
+    new URL("../../../public/store-preview/apps/CREDITS.txt", import.meta.url),
+    "utf8",
+  );
+  const byApp = file.split("Where each picture came from")[0] ?? "";
   const credited = apps.flatMap((app) => {
     const clip = real.appClip(app);
-    const credit = clip && pictureCredit(clip.src.split("?")[0] ?? "");
-    return clip && credit ? [{ app, clip, credit }] : [];
+    const src = clip?.src.split("?")[0] ?? "";
+    const credit = pictureCredit(src);
+    return clip && credit ? [{ app, clip, src, credit }] : [];
   });
   expect(credited.length).toBeGreaterThan(0);
-  for (const { app, clip, credit } of credited) {
+  for (const { app, clip, src, credit } of credited) {
     appClip.mockReturnValue(clip);
-    const { container } = render(
+    render(
       <MemoryRouter>
         <AppDetail app={app} />
       </MemoryRouter>,
     );
+    screen.getByRole("link", { name: "templateLanding.assets.imageCredits" });
+    const entry = byApp.split(src)[1]?.split("\n  /")[0] ?? "";
     for (const { maker, href } of [credit, ...(credit.more ?? [])]) {
-      const link = [...container.querySelectorAll("a")].find(
-        (anchor) => anchor.textContent === maker,
-      );
-      expect([app.id, link?.getAttribute("href")]).toEqual([app.id, href]);
+      expect([app.id, entry]).toEqual([app.id, expect.stringContaining(maker)]);
+      if (href) expect(entry).toContain(href);
     }
     cleanup();
   }
-});
-
-it("keeps the whole PhotoCraft sample credit on German pages", async () => {
-  const real =
-    await vi.importActual<typeof import("./store-app-clips")>(
-      "./store-app-clips",
-    );
-  const app = apps.find(({ id }) => id === "photocraft");
-  if (!app) throw new Error("PhotoCraft is missing from the Store apps");
-  page.locale = "de-DE";
-  onTestFinished(() => {
-    page.locale = "en-US";
-  });
-  appClip.mockReturnValue(real.appClip(app));
-  const { container } = render(
-    <MemoryRouter>
-      <AppDetail app={app} />
-    </MemoryRouter>,
-  );
-  for (const part of [
-    "Katsushika Hokusai",
-    "Under the Wave off Kanagawa",
-    "Public domain",
-    "Metropolitan Museum of Art",
-    "Wikimedia Commons",
-  ])
-    expect([part, container.textContent.includes(part)]).toEqual([part, true]);
 });
 
 it("keeps the pictures of an app without a clip", () => {
@@ -418,7 +400,7 @@ it("keeps the button on show while a clip someone asked for is tried again", asy
   expect(moving(videos)).toEqual([true]);
 });
 
-it("opens FigCraft on one picture at a time, with every clip’s credit", async () => {
+it("opens FigCraft on one picture at a time, with no text below and credits linked", async () => {
   const real =
     await vi.importActual<typeof import("./store-app-clips")>(
       "./store-app-clips",
@@ -439,12 +421,16 @@ it("opens FigCraft on one picture at a time, with every clip’s credit", async 
   const cards = thumbnails.item(1);
   fireEvent.click(cards);
   expect(cards.getAttribute("aria-pressed")).toBe("true");
-  expect(figure?.textContent).toContain("store.ownBuild");
-  expect(figure?.textContent).toContain("horses near Venus, Texas");
+  // oracle-change: App pages show no text under their pictures. The credits file has it.
+  expect(figure?.textContent).toBe("");
   const resize = thumbnails.item(2);
   fireEvent.click(resize);
   expect(resize.getAttribute("aria-pressed")).toBe("true");
-  expect(figure?.textContent).toContain("store.ownBuild");
-  expect(figure?.textContent).toContain("Cleveland Museum of Art");
+  expect(figure?.textContent).toBe("");
+  expect(
+    screen
+      .getByRole("link", { name: "templateLanding.assets.imageCredits" })
+      .getAttribute("href"),
+  ).toBe("/store-preview/apps/CREDITS.txt");
   screen.getByRole("link", { name: "Read our FigCraft review" });
 });

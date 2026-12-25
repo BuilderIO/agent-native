@@ -10,6 +10,7 @@ import { Link, useSearchParams } from "react-router";
 import { buttonClassName } from "../website-redesign/ds/button";
 import { LogoMark } from "../website-redesign/ds/logo-mark";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
+import { pictureCredit } from "./guides/picture-credits";
 import { GuideLinks } from "./store-alternatives";
 import { alternativeNames } from "./store-alternatives-data";
 import { appClip } from "./store-app-clips";
@@ -49,7 +50,6 @@ import { mods, modsForApp } from "./store-mods-data";
 import { StoreActions } from "./store-open";
 import { listingGuides } from "./store-pages";
 import { StoreDisclaimer } from "./store-parts";
-import { ClipCredit } from "./store-picture-credit";
 import { Rail } from "./store-rail";
 import { reviewLinkLabel } from "./store-review-data";
 import { matchesSearch, useModSearch } from "./store-search";
@@ -394,6 +394,8 @@ export function AppDetail({ app }: { app: App }) {
       .filter(({ src }) => !more.some((picture) => picture.src === src)),
     ...more.filter((picture) => !picture.clip && !picture.lead),
   ];
+  const credited =
+    more.length > 0 || (clip && pictureCredit(clip.src.split("?")[0] ?? ""));
   // The thin line lies over the picture's edge, so a white picture still ends
   // somewhere on a light page and a clip and its still have the same size.
   const screenshots = shots.map((shot, index) => (
@@ -538,13 +540,12 @@ export function AppDetail({ app }: { app: App }) {
               key={app.id}
               hero
               side
-              slides={slides.map(({ note, lead: _lead, ...slide }, index) => ({
+              slides={slides.map(({ lead: _lead, ...slide }, index) => ({
                 ...slide,
                 alt:
                   (english && slide.alt) ||
                   (screenshotAlt(slide.src, t) ??
                     `${app.name} ${index + 1}/${slides.length}`),
-                caption: note && t(`store.${note}`, { app: app.name }),
               }))}
             />
           ) : shots.length === 1 ? (
@@ -552,7 +553,6 @@ export function AppDetail({ app }: { app: App }) {
           ) : shots.length > 1 ? (
             <Rail key={app.id}>{screenshots}</Rail>
           ) : null}
-          {clip && more.length === 0 && <ClipCredit src={clip.src} />}
           {readingPath && (
             <Link
               to={storePath(readingPath)}
@@ -614,15 +614,25 @@ export function AppDetail({ app }: { app: App }) {
               <AppRows list={relatedApps(app)} />
             </Shelf>
           ) : null}
-          {app.source && (
-            <a
-              className="inline-flex items-center gap-1 text-sm font-normal text-[var(--b-text-secondary)] hover:text-[var(--b-text-primary)] hover:underline"
-              href={app.source}
-            >
-              {t("store.source")}
-              <IconArrowUpRight size={14} aria-hidden="true" />
-            </a>
-          )}
+          <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-[var(--b-text-secondary)]">
+            {app.source && (
+              <a
+                className="inline-flex items-center gap-1 hover:text-[var(--b-text-primary)] hover:underline"
+                href={app.source}
+              >
+                {t("store.source")}
+                <IconArrowUpRight size={14} aria-hidden="true" />
+              </a>
+            )}
+            {credited && (
+              <a
+                className="hover:text-[var(--b-text-primary)] hover:underline"
+                href="/store-preview/apps/CREDITS.txt"
+              >
+                {t("templateLanding.assets.imageCredits")}
+              </a>
+            )}
+          </div>
         </GridInner>
       </PageSection>
       <StoreDisclaimer />

@@ -163,9 +163,6 @@ const enUS = {
     cliSetup: "Read the skill and CLI guide",
     cliTerminal: "Terminal",
     cliSkills: "Agent Skills",
-    macApp: "This is {{app}} for Mac. The Store installs the web edition.",
-    ownBuild:
-      "This is our own build of {{app}} with mods in it, not an untouched download.",
     fullComparison: "Read the full comparison",
     modsIntro:
       "Mods let you add features or change how the app looks and works.",

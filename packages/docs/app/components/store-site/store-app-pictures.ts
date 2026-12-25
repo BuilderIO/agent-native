@@ -9,10 +9,8 @@ import type { App } from "./store-content";
 
 // i18n-raw-literal-disable-file: English pages only. Other languages name the picture by app and number.
 
-export type AppPicture = Omit<GuideSlide, "caption" | "clip"> & {
+export type AppPicture = Omit<GuideSlide, "caption" | "clip" | "credit"> & {
   clip?: Omit<StudyClip, "caption">;
-  /** What the page has to say so the picture doesn’t mislead: it shows our own build with mods, or the Mac app when Get installs the web edition. */
-  note?: "ownBuild" | "macApp";
   /** Opens the gallery, ahead of the listing pictures. */
   lead?: boolean;
 };
@@ -21,14 +19,11 @@ export type AppPicture = Omit<GuideSlide, "caption" | "clip"> & {
  * Pictures from our reviews and guides that an app’s own page adds to its
  * listing ones. Leave out failures, older versions, single mods and anything
  * that repeats a listing picture. An entry with a listing picture’s own address
- * gives that picture its description and credit. A credit written into a guide’s caption goes
- * in `credit` here, because the app page shows no captions.
+ * gives that picture its description. App pages show no text under pictures, so put
+ * credits, licenses and edition notes at the top of store-preview/apps/CREDITS.txt.
  */
 const pictures: Record<string, AppPicture[]> = {
-  figcraft: [
-    { ...clipSlide(figcraftCards), note: "ownBuild" },
-    { ...clipSlide(figcraftResize), note: "ownBuild" },
-  ],
+  figcraft: [clipSlide(figcraftCards), clipSlide(figcraftResize)],
   compositor: [
     {
       src: "/store-preview/samples/riviera-compositor.webp",
@@ -49,20 +44,12 @@ const pictures: Record<string, AppPicture[]> = {
       width: 3456,
       height: 2168,
       alt: "The first page of Beethoven’s Grosse Fuge for string quartet open in MuseScore Studio, with palettes of symbols on the left",
-      credit: {
-        text: "Beethoven, Grosse Fuge, Op. 133, from OpenScore String Quartets, CC0",
-        href: "https://musescore.com/user/37221589/scores/10502527",
-      },
     },
     {
       src: "/store-preview/guides/sibelius-alternatives/musescore-parts.webp",
       width: 3456,
       height: 2168,
       alt: "The cello part of the Grosse Fuge in MuseScore Studio, with a tab for each of the four players",
-      credit: {
-        text: "Beethoven, Grosse Fuge, Op. 133, from OpenScore String Quartets, CC0",
-        href: "https://musescore.com/user/37221589/scores/10502527",
-      },
     },
   ],
   dbeaver: [
@@ -71,11 +58,6 @@ const pictures: Record<string, AppPicture[]> = {
       width: 2880,
       height: 1800,
       alt: "An airline database drawn as a diagram in DBeaver",
-      credit: {
-        text: "Airlines demo database by Postgres Professional, with invented passengers",
-        href: "https://postgrespro.com/community/demodb",
-        license: "MIT",
-      },
     },
     {
       lead: true,
@@ -83,22 +65,12 @@ const pictures: Record<string, AppPicture[]> = {
       width: 2880,
       height: 1800,
       alt: "An airline revenue query and its results in DBeaver",
-      credit: {
-        text: "Airlines demo database by Postgres Professional, with invented passengers",
-        href: "https://postgrespro.com/community/demodb",
-        license: "MIT",
-      },
     },
     {
       src: "/store-preview/guides/datagrip/edit-dbeaver.webp",
       width: 2880,
       height: 1800,
       alt: "A changed flight status highlighted in DBeaver’s table editor",
-      credit: {
-        text: "Airlines demo database by Postgres Professional, with invented passengers",
-        href: "https://postgrespro.com/community/demodb",
-        license: "MIT",
-      },
     },
   ],
   appflowy: [
@@ -108,95 +80,57 @@ const pictures: Record<string, AppPicture[]> = {
       width: 1920,
       height: 1200,
       alt: "AppFlowy with part of Hokusai’s Great Wave, a checklist and a table of prints on one page",
-      credit: {
-        text: "A sample exhibition plan with made-up rooms, dates and amounts",
-      },
     },
     {
       src: "/store-preview/guides/notion/grid-appflowy.webp",
       width: 1920,
       height: 1200,
       alt: "AppFlowy with eight Hokusai prints in a table, with colored tags for room and status",
-      credit: {
-        text: "A sample exhibition plan with made-up rooms, dates and amounts",
-      },
     },
     {
       src: "/store-preview/guides/notion/board-appflowy.webp",
       width: 1920,
       height: 1200,
       alt: "AppFlowy with Hokusai prints as cards, grouped by framed, at conservation and to frame",
-      credit: {
-        text: "A sample exhibition plan with made-up rooms, dates and amounts",
-      },
     },
   ],
   filmcraft: [
     {
-      note: "macApp",
       src: "/store-preview/guides/capcut/color-filmcraft.webp",
       width: 3200,
       height: 2000,
       alt: "FilmCraft with its color tools beside a frozen waterfall",
-      credit: {
-        text: "Footage by anotherview, CC BY 3.0",
-        href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
-        license: "https://creativecommons.org/licenses/by/3.0/",
-      },
     },
     {
-      note: "macApp",
       src: "/store-preview/guides/capcut/captions-filmcraft.webp",
       width: 3200,
       height: 2000,
       alt: "FilmCraft with captions on a scene from Tears of Steel",
-      credit: {
-        text: "Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0",
-        href: "https://mango.blender.org/",
-        license: "https://creativecommons.org/licenses/by/3.0/",
-      },
     },
     {
-      note: "macApp",
       src: "/store-preview/guides/premiere-pro/audio-filmcraft.webp",
       width: 3200,
       height: 2000,
       alt: "FilmCraft with its audio mixer open",
-      credit: {
-        text: "Footage by anotherview, CC BY 3.0. Music from Frost Waltz by Kevin MacLeod, CC BY 4.0",
-        href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
-        license: "https://creativecommons.org/licenses/by/3.0/",
-      },
     },
   ],
   lightcraft: [clipSlide(lightcraftNightfall)],
   pdfcraft: [
     {
-      note: "macApp",
       src: "/store-preview/guides/acrobat/document-pdfcraft.webp",
       width: 2000,
       height: 1250,
       alt: "Two spreads of NASA’s Earth at Night in PdfCraft, with tools on the left and bookmarks on the right.",
-      credit: {
-        text: "“Earth at Night”, NASA",
-        href: "https://www.nasa.gov/ebooks/earth-at-night/",
-      },
     },
     {
-      note: "macApp",
       src: "/store-preview/guides/acrobat/edit-pdfcraft.webp",
       width: 2000,
       height: 1250,
       alt: "PdfCraft in editing mode with boxes around each block of text on a page about Mount Etna.",
-      credit: {
-        text: "“Earth at Night”, NASA",
-        href: "https://www.nasa.gov/ebooks/earth-at-night/",
-      },
     },
   ],
   wordcraft: [
     {
-      note: "macApp",
       src: "/store-preview/guides/word/contents-wordcraft.webp",
       width: 2000,
       height: 1289,
@@ -205,40 +139,24 @@ const pictures: Record<string, AppPicture[]> = {
   ],
   soundcraft: [
     {
-      note: "macApp",
       src: "/store-preview/guides/audition/soundcraft-main.webp",
       width: 3200,
       height: 2000,
       alt: "A narrated episode in SoundCraft on a Mac, with voice clips and music on separate tracks",
-      credit: {
-        text: "Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod, CC BY 4.0",
-        href: "https://incompetech.com/",
-        license: "https://creativecommons.org/licenses/by/4.0/",
-      },
     },
   ],
   deckcraft: [
     {
-      note: "macApp",
       src: "/store-preview/guides/powerpoint/sorter-deckcraft.webp",
       width: 2000,
       height: 1250,
       alt: "A NASA slideshow as a grid of thumbnails in DeckCraft",
-      credit: {
-        text: "“Expanding Our View”, NASA and STScI",
-        href: "https://svs.gsfc.nasa.gov/14175",
-      },
     },
     {
-      note: "macApp",
       src: "/store-preview/guides/powerpoint/edit-deckcraft.webp",
       width: 2000,
       height: 1250,
       alt: "A text box selected on a NASA slide in DeckCraft",
-      credit: {
-        text: "“Expanding Our View”, NASA and STScI",
-        href: "https://svs.gsfc.nasa.gov/14175",
-      },
     },
   ],
   cadcraft: [
@@ -251,33 +169,20 @@ const pictures: Record<string, AppPicture[]> = {
   ],
   texturecraft: [
     {
-      note: "macApp",
       src: "/store-preview/guides/substance-3d-painter/camera-texturecraft.webp",
       width: 2400,
       height: 1500,
       alt: "A vintage camera with a tan strap in TextureCraft, with materials on the left, its flat layout beside it, and layers on the right",
-      credit: {
-        text: "Camera 01 by Rajil Jose Macatangay, Poly Haven, CC0",
-        href: "https://polyhaven.com/a/Camera_01",
-        license: "https://creativecommons.org/publicdomain/zero/1.0/",
-      },
     },
     {
-      note: "macApp",
       src: "/store-preview/guides/substance-3d-painter/camera-baking-texturecraft.webp",
       width: 2400,
       height: 1500,
       alt: "A vintage camera in gray in TextureCraft’s baking mode, with a list of maps to bake on the left",
-      credit: {
-        text: "Camera 01 by Rajil Jose Macatangay, Poly Haven, CC0",
-        href: "https://polyhaven.com/a/Camera_01",
-        license: "https://creativecommons.org/publicdomain/zero/1.0/",
-      },
     },
   ],
   materialcraft: [
     {
-      note: "macApp",
       src: "/store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp",
       width: 2400,
       height: 1500,
@@ -291,11 +196,6 @@ const pictures: Record<string, AppPicture[]> = {
       width: 2880,
       height: 1800,
       alt: "The tables of an airline database and their links in Mermaid Live Editor",
-      credit: {
-        text: "Airlines demo database by Postgres Professional, with invented passengers",
-        href: "https://postgrespro.com/community/demodb",
-        license: "MIT",
-      },
     },
     {
       src: "/store-preview/guides/lucidchart-alternatives/sequence-mermaid.webp",
@@ -311,22 +211,12 @@ const pictures: Record<string, AppPicture[]> = {
       width: 2880,
       height: 1800,
       alt: "Eighteen airports in Graphviz Online as a loose network, with linked airports close together",
-      credit: {
-        text: "Routes from the Airlines demo by Postgres Professional",
-        href: "https://postgrespro.com/community/demodb",
-        license: "MIT",
-      },
     },
     {
       src: "/store-preview/guides/omnigraffle-alternatives/circle-graphviz.webp",
       width: 2880,
       height: 1800,
       alt: "Eighteen airports placed in a circle in Graphviz Online, with lines for the airline routes between them",
-      credit: {
-        text: "Routes from the Airlines demo by Postgres Professional",
-        href: "https://postgrespro.com/community/demodb",
-        license: "MIT",
-      },
     },
   ],
   openslide: [
@@ -336,10 +226,6 @@ const pictures: Record<string, AppPicture[]> = {
       width: 1440,
       height: 900,
       alt: "A comment saying Add the meeting point pinned to the title of our Coast walk slide in Open Slide",
-      credit: {
-        text: "Photo: Carol M. Highsmith Archive, Library of Congress. Cropped and tinted blue.",
-        href: "https://www.loc.gov/item/2013632217/",
-      },
     },
   ],
   zed: [
@@ -380,15 +266,10 @@ const pictures: Record<string, AppPicture[]> = {
   ],
   openpencil: [
     {
-      note: "ownBuild",
       src: "/store-preview/guides/figma-alternatives/mountain-weather-openpencil.webp",
       width: 2880,
       height: 1800,
       alt: "OpenPencil with three designs side by side on the canvas: an exhibition programme, a poster and a ticket, all showing Hokusai's print of Mount Fuji. Pages and layers are on the left, design settings on the right.",
-      credit: {
-        text: "Designs made by us for an invented museum. Art: Katsushika Hokusai, Rain Below the Mountain, early 1830s, The Cleveland Museum of Art, Bequest of James Parmelee, 1940.1002, CC0.",
-        license: "https://creativecommons.org/publicdomain/zero/1.0/",
-      },
     },
   ],
   t3: [

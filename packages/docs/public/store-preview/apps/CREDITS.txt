@@ -3,6 +3,278 @@ App screenshot credits
 These WebP files show product interfaces. Names and third-party marks belong to
 their respective owners and identify the pictured software. No endorsement is implied.
 
+Pictures and clips on app pages (www.agent-native.com/apps/store/), by app
+
+App pages show no text under their pictures, so credits, licenses and notes are listed here.
+“Mac app” means the picture shows the app for Mac, while Get installs its web edition.
+“Our own build” means we recorded our own build with mods in it, not an untouched download.
+
+FigCraft
+  /store-preview/apps/figcraft-clip.mp4
+    Photos: saguaro at sunset, Heceta Head Lighthouse, flowers at the Desert Botanical Garden and Houston at night, Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. All cropped. The clip shows our own build of FigCraft with mods in it, not an untouched download.
+    https://www.loc.gov/item/2018703803/
+    https://www.loc.gov/item/2011630340/
+    https://www.loc.gov/item/2011634320/
+    https://www.loc.gov/item/2011630476/
+  /store-preview/guides/figcraft/figcraft-cards-clip.mp4
+    Photos: Point Arena Lighthouse, California; hydrangeas, Vermont; desert sunset, Yuma County, Arizona; Conservatory of Flowers, San Francisco; butterfly, Missouri; horses near Venus, Texas. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+    https://www.loc.gov/item/2013632217/
+    https://www.loc.gov/item/2017882357/
+    https://www.loc.gov/item/2018701505/
+    https://www.loc.gov/item/2013630075/
+    https://www.loc.gov/item/2020742760/
+    https://www.loc.gov/item/2015630916/
+    Our own build.
+  /store-preview/guides/figcraft/figcraft-resize-clip.mp4
+    Painting: Frederic Edwin Church, Twilight in the Wilderness, 1860. Cleveland Museum of Art, CC0 (1965.233). Cropped.
+    https://clevelandart.org/art/1965.233
+    Our own build.
+
+PhotoCraft
+  /store-preview/apps/photocraft-clip.mp4
+    Katsushika Hokusai, Under the Wave off Kanagawa. Public domain, Metropolitan Museum of Art reproduction via Wikimedia Commons.
+    https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg
+
+OpenPencil
+  /store-preview/guides/figma-alternatives/mountain-weather-openpencil.webp
+    Designs made by us for an invented museum. Art: Katsushika Hokusai, Rain Below the Mountain, early 1830s, The Cleveland Museum of Art, Bequest of James Parmelee, 1940.1002, CC0.
+    https://creativecommons.org/publicdomain/zero/1.0/
+    Our own build.
+
+VectorCraft
+  /store-preview/apps/vectorcraft-clip.mp4
+    Artwork by the VectorCraft contributors, MIT OR Apache-2.0.
+    https://github.com/storytold/vectorcraft
+
+LightCraft
+  /store-preview/apps/lightcraft-clip.mp4
+    Photo by Tingwei Zhang on Unsplash. Cropped. Small demo pictures included with LightCraft, MIT or Apache-2.0.
+    https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw
+  /store-preview/apps/lightcraft-2.webp
+    Picture: LightCraft contributors
+    https://github.com/storytold/lightcraft
+  /store-preview/guides/lightroom/lightcraft-nightfall-clip.mp4
+    Photo: Point Montara Lighthouse, Montara, California. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+    https://www.loc.gov/item/2011630359/
+
+Squoosh
+  /store-preview/apps/squoosh-clip.mp4
+    Photo: butterfly at the Sophia M. Sachs Butterfly House, Missouri. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+    https://www.loc.gov/item/2020742760/
+
+CADCraft
+  /store-preview/apps/cadcraft.webp
+    Picture: CADCraft contributors
+    https://github.com/storytold/cadcraft
+  /store-preview/apps/cadcraft-2.webp
+    Picture: CADCraft contributors
+    https://github.com/storytold/cadcraft
+
+TextureCraft
+  /store-preview/apps/texturecraft.webp
+    Picture: TextureCraft contributors
+    https://github.com/storytold/texturecraft
+  /store-preview/apps/texturecraft-2.webp
+    Picture: TextureCraft contributors
+    https://github.com/storytold/texturecraft
+  /store-preview/guides/substance-3d-painter/camera-texturecraft.webp
+    Camera 01 by Rajil Jose Macatangay, Poly Haven, CC0
+    https://polyhaven.com/a/Camera_01
+    https://creativecommons.org/publicdomain/zero/1.0/
+    Mac app.
+  /store-preview/guides/substance-3d-painter/camera-baking-texturecraft.webp
+    Camera 01 by Rajil Jose Macatangay, Poly Haven, CC0
+    https://polyhaven.com/a/Camera_01
+    https://creativecommons.org/publicdomain/zero/1.0/
+    Mac app.
+
+MaterialCraft
+  /store-preview/apps/materialcraft.webp
+    Picture: MaterialCraft contributors
+    https://github.com/storytold/materialcraft
+  /store-preview/apps/materialcraft-2.webp
+    Picture: MaterialCraft contributors
+    https://github.com/storytold/materialcraft
+  /store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp
+    Mac app.
+
+Compositor
+  /store-preview/apps/compositor-clip.mp4
+    Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+    https://www.loc.gov/item/2011630340/
+  /store-preview/samples/compositor-portrait.webp
+    Picture: Compositor
+    https://github.com/robbietilton/Compositor#readme
+
+T3 Code
+  /store-preview/guides/conductor/t3-thread.webp
+    Picture: T3 Tools
+    https://t3.codes/
+  /store-preview/guides/conductor/t3-phone.webp
+    Picture: T3 Tools
+    https://github.com/pingdotgg/t3code
+
+Zed
+  /store-preview/apps/zed.webp
+    Picture: Zed Industries
+    https://github.com/zed-industries/zed
+  /store-preview/guides/cursor/c-zed-agent.webp
+    Picture: Zed Industries
+    https://zed.dev/blog/parallel-agents
+
+Ghostty
+  /store-preview/apps/ghostty.webp
+    Picture: Ghostty
+    https://ghostty.org/
+  /store-preview/apps/ghostty-2.webp
+    Picture: Ghostty
+    https://ghostty.org/
+
+MuseScore Studio
+  /store-preview/guides/sibelius-alternatives/musescore-main.webp
+    Beethoven, Grosse Fuge, Op. 133, from OpenScore String Quartets, CC0
+    https://musescore.com/user/37221589/scores/10502527
+  /store-preview/guides/sibelius-alternatives/musescore-parts.webp
+    Beethoven, Grosse Fuge, Op. 133, from OpenScore String Quartets, CC0
+    https://musescore.com/user/37221589/scores/10502527
+
+HyperFrames
+  /store-preview/apps/hyperframes-clip.mp4
+    Footage: Aerial imagery of fjords and rivers in Arctic Norway by anotherview, CC BY 3.0. Shortened, darkened, with titles and a chart added by us.
+    https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm
+    https://creativecommons.org/licenses/by/3.0/
+
+FilmCraft
+  /store-preview/apps/filmcraft-clip.mp4
+    FilmCraft’s built-in demo project, by the FilmCraft contributors, MIT or Apache-2.0.
+    https://github.com/storytold/filmcraft
+  /store-preview/apps/filmcraft-2.webp
+    Picture: FilmCraft contributors
+    https://github.com/storytold/filmcraft
+  /store-preview/guides/capcut/color-filmcraft.webp
+    Footage by anotherview, CC BY 3.0
+    https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm
+    https://creativecommons.org/licenses/by/3.0/
+    Mac app.
+  /store-preview/guides/capcut/captions-filmcraft.webp
+    Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0
+    https://mango.blender.org/
+    https://creativecommons.org/licenses/by/3.0/
+    Mac app.
+  /store-preview/guides/premiere-pro/audio-filmcraft.webp
+    Footage by anotherview, CC BY 3.0. Music from Frost Waltz by Kevin MacLeod, CC BY 4.0
+    https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm
+    https://creativecommons.org/licenses/by/3.0/
+    Mac app.
+
+SoundCraft
+  /store-preview/apps/soundcraft-clip.mp4
+    Music tracks generated by us. Cropped. Pause at the end shortened.
+  /store-preview/apps/soundcraft-2.webp
+    Picture: SoundCraft contributors
+    https://github.com/storytold/soundcraft
+  /store-preview/guides/audition/soundcraft-main.webp
+    Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod, CC BY 4.0
+    https://incompetech.com/
+    https://creativecommons.org/licenses/by/4.0/
+    Mac app.
+
+EffectCraft
+  /store-preview/apps/effectcraft-clip.mp4
+    Sample project: EffectCraft Intro, included with EffectCraft. Copyright (c) 2026 ArtCraft Team and the EffectCraft contributors, MIT License.
+    https://github.com/storytold/effectcraft
+
+AppFlowy
+  /store-preview/guides/notion/plan-appflowy.webp
+    A sample exhibition plan with made-up rooms, dates and amounts
+  /store-preview/guides/notion/grid-appflowy.webp
+    A sample exhibition plan with made-up rooms, dates and amounts
+  /store-preview/guides/notion/board-appflowy.webp
+    A sample exhibition plan with made-up rooms, dates and amounts
+
+WordCraft
+  /store-preview/guides/word/wordcraft-report-clip.mp4
+    Photo: Yosemite Valley, California. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+    https://www.loc.gov/item/2011634720/
+  /store-preview/apps/wordcraft-2.webp
+    Picture: WordCraft contributors
+    https://github.com/storytold/wordcraft
+  /store-preview/guides/word/contents-wordcraft.webp
+    Mac app.
+
+DeckCraft
+  /store-preview/apps/deckcraft-clip.mp4
+    Photos: Heceta Head Lighthouse, Point Montara Lighthouse, Point Arena Lighthouse and flowers at the Desert Botanical Garden, Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division; Matterhorn by Tingwei Zhang on Unsplash. All cropped.
+    https://www.loc.gov/item/2011630340/
+    https://www.loc.gov/item/2011630359/
+    https://www.loc.gov/item/2013632217/
+    https://www.loc.gov/item/2011634320/
+    https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw
+  /store-preview/guides/powerpoint/sorter-deckcraft.webp
+    “Expanding Our View”, NASA and STScI
+    https://svs.gsfc.nasa.gov/14175
+    Mac app.
+  /store-preview/guides/powerpoint/edit-deckcraft.webp
+    “Expanding Our View”, NASA and STScI
+    https://svs.gsfc.nasa.gov/14175
+    Mac app.
+
+Open Slide
+  /store-preview/guides/openslide-review/coast-walk-comment.png
+    Photo: Carol M. Highsmith Archive, Library of Congress. Cropped and tinted blue.
+    https://www.loc.gov/item/2013632217/
+
+PdfCraft
+  /store-preview/apps/pdfcraft-clip.mp4
+    Photos: Heceta Head Lighthouse, Point Montara Lighthouse, Point Arena Lighthouse, flowers at the Desert Botanical Garden and desert sunset in Yuma County, Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division; Matterhorn by Tingwei Zhang on Unsplash. All cropped.
+    https://www.loc.gov/item/2011630340/
+    https://www.loc.gov/item/2011630359/
+    https://www.loc.gov/item/2013632217/
+    https://www.loc.gov/item/2011634320/
+    https://www.loc.gov/item/2018701505/
+    https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw
+  /store-preview/apps/pdfcraft-2.webp
+    Picture: PdfCraft contributors
+    https://github.com/storytold/pdfcraft
+  /store-preview/guides/acrobat/document-pdfcraft.webp
+    “Earth at Night”, NASA
+    https://www.nasa.gov/ebooks/earth-at-night/
+    Mac app.
+  /store-preview/guides/acrobat/edit-pdfcraft.webp
+    “Earth at Night”, NASA
+    https://www.nasa.gov/ebooks/earth-at-night/
+    Mac app.
+
+DBeaver
+  /store-preview/apps/dbeaver.webp
+    Airlines demo database by Postgres Professional, with invented passengers, MIT
+    https://postgrespro.com/community/demodb
+  /store-preview/guides/datagrip/diagram-dbeaver.webp
+    Airlines demo database by Postgres Professional, with invented passengers, MIT
+    https://postgrespro.com/community/demodb
+  /store-preview/guides/datagrip/edit-dbeaver.webp
+    Airlines demo database by Postgres Professional, with invented passengers, MIT
+    https://postgrespro.com/community/demodb
+
+drawDB
+  /store-preview/apps/drawdb-clip.mp4
+    Sample database made up by us.
+
+Mermaid Live Editor
+  /store-preview/guides/lucidchart-alternatives/database-mermaid.webp
+    Airlines demo database by Postgres Professional, with invented passengers, MIT
+    https://postgrespro.com/community/demodb
+
+Graphviz Online
+  /store-preview/guides/omnigraffle-alternatives/network-graphviz.webp
+    Routes from the Airlines demo by Postgres Professional, MIT
+    https://postgrespro.com/community/demodb
+  /store-preview/guides/omnigraffle-alternatives/circle-graphviz.webp
+    Routes from the Airlines demo by Postgres Professional, MIT
+    https://postgrespro.com/community/demodb
+
+Where each picture came from
+
 AppFlowy 0.15.3 with our own sample page (our own picture, Dec 23, 2026).
 
 Clips on app pages, recorded by us on Dec 23, 2026. Each poster is the clip's first frame.

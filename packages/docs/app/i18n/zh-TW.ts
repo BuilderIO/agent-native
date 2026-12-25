@@ -121,8 +121,6 @@ const messages = {
     cliSetup: "查看技能與 CLI 指南",
     cliTerminal: "終端機",
     cliSkills: "代理技能",
-    macApp: "圖中為 Mac 版 {{app}}。商店安裝的是網頁版。",
-    ownBuild: "這是我們自行建置並加入模組的 {{app}}，並非未經修改的下載版本。",
     fullComparison: "查看完整比較",
     modsIntro: "你可以透過模組新增功能，或改變應用程式的外觀和操作方式。",
     modsDescription:

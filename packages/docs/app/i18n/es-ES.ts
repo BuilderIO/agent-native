@@ -162,9 +162,6 @@ const esES = {
     cliSetup: "Ver la guía de la habilidad y la CLI",
     cliTerminal: "Terminal",
     cliSkills: "Habilidades del agente",
-    macApp: "Es {{app}} para Mac. La tienda instala la versión web.",
-    ownBuild:
-      "Es nuestra propia versión de {{app}} con mods, no una descarga sin modificar.",
     fullComparison: "Leer la comparación completa",
     modsIntro:
       "Los mods te permiten añadir funciones o cambiar el aspecto y el funcionamiento de la app.",
