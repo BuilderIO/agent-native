@@ -131,19 +131,44 @@ export const zen: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. Zen’s split view guide describes how to put up to four pages in one window.",
+            "Yes. **Compare two photos, two drafts or two prices without arranging windows.** The pages sit next to each other, and their tabs share one row in the sidebar.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Zen",
+              detail: "1.27b",
+              src: "/store-preview/apps/zen.webp",
+              alt: "Two pages side by side in Zen, one with a photo of the whole Earth and one with the Earth above the Moon, and the tabs in a sidebar on the left",
+              width: 2176,
+              height: 1360,
+            },
           ],
         },
         {
           text: [
-            "The upside: **Comparing two images, two drafts or two prices no longer means arranging windows.**",
+            "Zen’s guide says you can have up to four pages in one window. On a laptop, that leaves little room for each one.",
           ],
         },
+      ],
+      credit: [
+        "Both pages are made up. Photos: ",
         {
-          text: [
-            "The downside: Four pages leave little room for each one on a laptop.",
-          ],
+          text: "The Blue Marble, NASA/Apollo 17 crew",
+          href: "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg",
         },
+        " and ",
+        {
+          text: "Earthrise, NASA/Bill Anders",
+          href: "https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg",
+        },
+        ". Public domain. Source: ",
+        {
+          text: "Zen’s guide to split view",
+          href: "https://docs.zen-browser.app/user-manual/split-view",
+        },
+        ".",
       ],
     },
     {
