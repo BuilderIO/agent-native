@@ -7,6 +7,9 @@ export const amplitudeAlternatives: AlternativesGuide = {
     {
       text: "PostHog funnel and dashboard pictures: PostHog’s own demo project with made-up data, on a server we ran ourselves (the self-hosted version), not PostHog Cloud. The version in our Store connects to PostHog Cloud instead.",
     },
+    {
+      text: "Umami dashboard, funnel and sources pictures: the shop and its numbers are made up, and the visits are made up.",
+    },
   ],
   lead: "Amplitude’s free plan covers twice as many events as **PostHog’s**, and Umami charges nothing when you run it yourself. When signups drop, which one helps you find out whether a bug got in the way?",
   overview:

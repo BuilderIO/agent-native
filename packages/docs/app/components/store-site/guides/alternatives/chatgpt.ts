@@ -7,6 +7,9 @@ export const chatgptAlternatives: AlternativesGuide = {
     {
       text: "Open WebUI chat picture: a sample chat we wrote in Open WebUI 0.14.0. It isn’t an answer from a model.",
     },
+    {
+      text: "Jan pictures: Jan’s own model writes a packing list on a Mac mini, with its thinking step turned off. “Fits” is Jan’s own mark for our Mac with 16 GB of memory.",
+    },
   ],
   lead: "ChatGPT comes with a model ready to answer your first question. **Open WebUI** covers nearly everything in our table, but you have to set up a server and connect a model. **Jan** is the easy start, a normal app you download and open.",
   overview:

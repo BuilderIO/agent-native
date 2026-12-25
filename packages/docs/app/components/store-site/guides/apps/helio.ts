@@ -64,6 +64,7 @@ export const helio: AppGuide = {
     [
       "We removed Helio’s Development grade because we couldn’t verify release dates for the versions on its change list.",
     ],
+    ["Pictures: This short tune comes with Helio."],
   ],
   original: "ableton-live",
   stories: [

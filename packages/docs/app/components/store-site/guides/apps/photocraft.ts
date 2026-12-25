@@ -157,6 +157,9 @@ export const photocraft: AppGuide = {
     [
       "PhotoCraft’s Overall no longer has a letter. Its B for compatibility came from small sample files. A count of 19 templates replaced it, and that’s too few for a grade. The app itself didn’t get worse.",
     ],
+    [
+      "Pictures: A hard brush left corners in the loops we drew quickly; with a soft brush the stroke looked smooth. One click left much of the background around the owl; drawing a box helped, but we still had to clean up the edges. Photoshop kept the loops smooth even when we drew quickly with a small hard brush. The hue clip is PhotoCraft’s web edition.",
+    ],
   ],
   activity:
     "The activity chart includes automated code changes. It doesn’t tell you how many new features shipped.",

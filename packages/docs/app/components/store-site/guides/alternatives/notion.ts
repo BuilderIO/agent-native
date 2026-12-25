@@ -3,6 +3,11 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const notionAlternatives: AlternativesGuide = {
   slug: "notion",
+  credits: [
+    {
+      text: "AFFiNE board and page pictures: The launch plan is made up, and the catalogue plan including the suppliers and prices is made up.",
+    },
+  ],
   lead: "Notion can turn a list of deadlines into a board for your team or a calendar for you. Can **AppFlowy** or **AFFiNE** do the same if you want to keep your notes on your own computer?",
   overview:
     "**AppFlowy comes closest to Notion for tables and calendars.** AFFiNE lets you spread your notes out on a whiteboard. Both let you start without an account. Before you move a shared project, check who can edit it and what happens to the dates in your tables.",

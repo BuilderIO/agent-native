@@ -3,6 +3,14 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const sibeliusAlternatives: AlternativesGuide = {
   slug: "sibelius",
+  credits: [
+    {
+      text: "MuseScore picture: Score from OpenScore, free to reuse under CC0.",
+    },
+    {
+      text: "MuseScore Studio picture: The Check page turns mod flags short rests in the first violin part. Check those spots before printing so the player has time to turn the page.",
+    },
+  ],
   lead: "Sibelius, MuseScore Studio and LilyPond all turn a full score into parts for each player. **MuseScore Studio works much like Sibelius, for free. In LilyPond you type the music as text.** Can you move your score, and will the page still turn during a rest?",
   overview:
     "Choose MuseScore Studio if you teach, arrange for a school or community group, or write for more than eight staves and want to click or tap notes onto the page. Choose LilyPond with the Frescobaldi editor if you are happy to **type the music as text** and care most about how the printed page looks. **Stay with Sibelius if a publisher, copyist or ensemble expects Sibelius files**, or your parts are already approved and in rehearsal.",

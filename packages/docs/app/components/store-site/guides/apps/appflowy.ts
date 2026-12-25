@@ -220,5 +220,8 @@ export const appflowy: AppGuide = {
       },
       ".",
     ],
+    [
+      "Pictures: Without an account, AppFlowy imports text, Markdown and CSV files.",
+    ],
   ],
 };

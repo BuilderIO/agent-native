@@ -124,5 +124,6 @@ export const memos: AppGuide = {
       },
       " and its Mac import and export guide. The pictures show our own notes in Memos 26.11.3 and Apple Notes 4.13.",
     ],
+    ["Pictures: Memos 26.11.3 with a made-up note."],
   ],
 };

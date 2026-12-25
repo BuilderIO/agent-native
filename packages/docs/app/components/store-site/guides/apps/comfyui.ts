@@ -57,6 +57,7 @@ export const comfyui: AppGuide = {
     [
       "We didn’t buy a Midjourney plan or test how closely either app follows a prompt or a reference picture.",
     ],
+    ["Pictures: No AI model is used here."],
   ],
   original: "midjourney",
   studies: {},

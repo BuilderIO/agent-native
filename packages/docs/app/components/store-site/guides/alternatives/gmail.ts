@@ -3,6 +3,14 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const gmailAlternatives: AlternativesGuide = {
   slug: "gmail",
+  credits: [
+    {
+      text: "Thunderbird picture: The studio and its mail are made up.",
+    },
+    {
+      text: "Agent-Native Mail pictures: The Priority Inbox mod is added in one picture. In this published example, the Unanswered questions mod points out a question the reply missed in another.",
+    },
+  ],
   lead: "Gmail sorts promotions and social updates into tabs. **Would a free app on your computer suit you better, or a quieter inbox in the browser?**",
   overview:
     "**Try Thunderbird first if you want a desktop app for your Gmail account.** It is free, works offline and brings several accounts together. Agent-Native Mail is the lighter web option, and it is still in alpha. Keep Gmail if you rely on its phone apps.",

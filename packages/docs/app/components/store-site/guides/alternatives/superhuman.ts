@@ -2,6 +2,14 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const superhumanAlternatives: AlternativesGuide = {
   slug: "superhuman",
+  credits: [
+    {
+      text: "Thunderbird picture: The studio and its mail are made up.",
+    },
+    {
+      text: "Agent-Native Mail pictures: The Priority Inbox mod is added in one picture. In this published example, the Unanswered questions mod points out a question the reply missed in another.",
+    },
+  ],
   lead: "Superhuman lets you split your inbox and work through it from the keyboard. **How much of that routine can you keep for free, on your computer or in the browser?**",
   overview:
     "**Try Thunderbird first if you want a free desktop inbox for Gmail.** You can set up Microsoft 365 too, but check that a work account can send mail before you rely on it. Agent-Native Mail is the lighter web option for Gmail, and it is still in alpha. Keep Superhuman if you rely on its read receipts or its keyboard routine.",

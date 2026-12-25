@@ -3,6 +3,11 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const datagripAlternatives: AlternativesGuide = {
   slug: "datagrip",
+  credits: [
+    {
+      text: "DbGate picture: DbGate shows a query plan as text after you run EXPLAIN yourself. DataGrip and DBeaver draw it as a tree with costs.",
+    },
+  ],
   lead: "**DataGrip** is free for non-commercial use, but a subscription adds up if you only need it for the occasional query at work. Could **DBeaver Community** or **DbGate Community** take its place when you need to change a table or untangle a query?",
   overview:
     "**Both free apps are free for paid work too.** DBeaver covers the most kinds of database, and you can check the SQL behind an edit before you save it. DbGate includes MongoDB for free and writes the matching join from your table links. Keep DataGrip if you often change the structure of a database and want help updating the queries that depend on it.",

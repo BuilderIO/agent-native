@@ -3,6 +3,11 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const googleChromeAlternatives: AlternativesGuide = {
   slug: "google-chrome",
+  credits: [
+    {
+      text: "Zen picture: Both pages in this picture of Zen 1.27b are made up.",
+    },
+  ],
   lead: "Which extensions, passwords and tabs can you take with you if you leave **Google Chrome** for **Brave** or **Zen**?",
   overview:
     "**Choose Brave if you rely on Chrome extensions.** It uses the same store and blocks third-party ads from the start. Zen gives each project its own space, but you’ll need Firefox add-ons. Neither keeps your tabs and passwords in sync through your Google Account.",

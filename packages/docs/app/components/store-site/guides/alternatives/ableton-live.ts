@@ -3,6 +3,11 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const abletonLiveAlternatives: AlternativesGuide = {
   slug: "ableton-live",
+  credits: [
+    {
+      text: "Helio picture: This short tune comes with Helio.",
+    },
+  ],
   lead: "In Ableton Live you can try a dozen bass lines against the same drum loop before you decide which one belongs in the song. **How much of that freedom do you get for free** with openDAW in a browser or Helio on a grid of notes?",
   overview:
     "Choose openDAW to build a beat with the instruments it comes with. Choose Helio to write a melody and see which notes fit the chords. **Keep Ableton Live if you piece together a vocal from several takes or play a set built around VST plug-ins.**",

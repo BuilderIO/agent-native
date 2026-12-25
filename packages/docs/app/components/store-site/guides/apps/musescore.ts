@@ -67,6 +67,9 @@ export const musescore: AppGuide = {
     [
       "Sibelius sets the standard for its own files, so we didn’t measure its A for compatibility.",
     ],
+    [
+      "Pictures: The Check page turns mod for MuseScore Studio, run here on the first violin in the full score, flags short rests in the first violin part. Check those spots before printing so the player has time to turn the page.",
+    ],
   ],
   original: "sibelius",
   stories: [

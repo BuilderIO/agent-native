@@ -86,6 +86,7 @@ export const rustyfiles: AppGuide = {
       },
       ". Reports include older versions. The photographs in RustyFiles’ pictures are NASA’s.",
     ],
+    ["Pictures: Photos by NASA."],
   ],
   stories: [
     {

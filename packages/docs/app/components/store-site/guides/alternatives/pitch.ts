@@ -3,6 +3,11 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const pitchAlternatives: AlternativesGuide = {
   slug: "pitch",
+  credits: [
+    {
+      text: "Open Slide picture: This is Open Slide’s Agent-Native version.",
+    },
+  ],
   lead: "**Pitch** can tell you which slide a client lingered on. What would you give up for a free replacement? **DeckCraft** opens PowerPoint files on your own computer, while **Open Slide** saves the talk as files you can publish on your own site.",
   overview:
     "Pitch hosts your deck and tracks visits. **DeckCraft opens and saves PowerPoint files.** Open Slide lets you publish the deck on your own site, and its documentation explains how to export the talk as a web page.",

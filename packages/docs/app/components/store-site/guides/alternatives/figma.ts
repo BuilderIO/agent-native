@@ -315,5 +315,8 @@ export const figmaAlternatives: AlternativesGuide = {
       href: wallet,
       license: "https://creativecommons.org/licenses/by/4.0/",
     },
+    {
+      text: "Design pictures: This is our own product picture.",
+    },
   ],
 };

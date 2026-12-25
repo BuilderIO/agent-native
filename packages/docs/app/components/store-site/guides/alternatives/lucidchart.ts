@@ -4,6 +4,14 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const lucidchartAlternatives: AlternativesGuide = {
   slug: "lucidchart",
+  credits: [
+    {
+      text: "drawDB pictures: The database is made up.",
+    },
+    {
+      text: "Excalidraw clip: The launch plan is made up.",
+    },
+  ],
   lead: "A flowchart for a meeting, a diagram in a manual and a database plan all fit in Lucidchart. What happens to each when you move to **Excalidraw**, **Mermaid Live Editor** or **drawDB**?",
   overview:
     "**Choose by what you need to edit.** In Excalidraw, you move each box by hand. In Mermaid Live Editor, you change the text and the diagram rearranges itself. In drawDB, you add tables and link them. Lucidchart still has the edge if you trade Visio files.",
