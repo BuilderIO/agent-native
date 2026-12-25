@@ -721,7 +721,7 @@ export function fileNotes(products: ProductGrades[]) {
     notes.set(note, [...(notes.get(note) ?? []), name]);
   }
   return [...notes].map(([note, names]) =>
-    apps.length > 1
+    products.length > 1
       ? listed(names) + ": " + note.charAt(0).toLowerCase() + note.slice(1)
       : note,
   );
@@ -746,9 +746,15 @@ export function gradeNotesMarkdown({
 const leadOnlyNote = ({ name }: ProductGrades, alone: readonly string[]) =>
   `Only ${name} has ${alone.length > 1 ? "" : "a "}${listed(lower(alone))} ${alone.length > 1 ? "grades" : "grade"}.`;
 
-/** A file count without a letter, such as “9 of 12”. Its note opens with it. */
+/** A file count without a letter, such as “9 of 12” or “None of the 19”. Its note opens with it. */
 export const fileTally = ({ value, note }: GradeValue) =>
-  value == null ? /^\d+ of \d+(?= )/.exec(note ?? "")?.[0] : undefined;
+  value == null
+    ? /^(None|\d+) of (?:the )?(\d+)(?= )/
+        .exec(note ?? "")
+        ?.slice(1)
+        .join(" of ")
+        .replace("None", "0")
+    : undefined;
 
 /** These columns stay while they’re empty, wherever they apply. */
 const alwaysShown = ["Features", "Compatibility", "Development"];
