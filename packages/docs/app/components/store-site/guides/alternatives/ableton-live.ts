@@ -103,11 +103,11 @@ export const abletonLiveAlternatives: AlternativesGuide = {
       unique:
         "**Two people can work on the same song.** The openDAW manual describes live rooms on the website. The Agent-Native version keeps projects on your computer and leaves out live rooms.",
       good: "openDAW gives you a proper timeline, a mixer, a generous set of instruments and effects, loop launching and automation that reaches even the tempo. You can **save a finished mix as audio**.",
-      bad: "**openDAW uses WebCLAP plug-ins instead of VSTs.** Export any part that depends on a VST synth as audio before you move it. The Agent-Native version can’t use a microphone or a MIDI keyboard.",
+      bad: "**openDAW uses WebCLAP plug-ins instead of VSTs.** Export parts that rely on a VST synth as audio before moving them. The Agent-Native version can’t use a microphone or a MIDI keyboard.",
       slides: [],
       review: {
         intro:
-          "You can write a drum pattern one note at a time in openDAW. If you’d rather play it on a MIDI keyboard, the edition you choose matters.",
+          "You can write a drum pattern one note at a time in openDAW, or play it on a MIDI keyboard in the website version; the Agent-Native version blocks MIDI keyboards.",
         good: [
           "**You can start with the built-in instruments.** Try a drum pattern and a bass line before you go looking for extra sounds.",
           "**You can work with a friend.** The openDAW manual describes live rooms where two people can edit the same song on the website.",
@@ -115,7 +115,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**The two editions save songs separately.** The Agent-Native Mac app can’t save a song as a project bundle (.odb) yet.",
-          "**Use the website to record.** The Agent-Native version blocks microphones and MIDI keyboards. It also leaves out live rooms.",
+          "**Recording needs the website.** The Agent-Native version blocks microphones and MIDI keyboards. It also leaves out live rooms.",
           "**Your VST synths stay in Live.** openDAW uses WebCLAP plug-ins for browsers. Save an audio copy of any part whose sound you want to keep.",
         ],
         quotes: [
@@ -162,7 +162,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
       intro:
         "Helio puts the melody, bass and chords on one grid. **The notes in your scale light up**, so you can see where the parts fit together.",
       unique:
-        "**Try two endings without losing the first.** Save a version in Helio before you change the last few bars. You can return to it later.",
+        "**A saved version keeps the first ending.** Versions save as you write, so a changed ending can be revisited later.",
       good: "Helio shows you the notes in your scale and lets you save versions as you write. **You can start on a phone** and move the file to a computer yourself.",
       bad: "**Helio can’t record a voice or guitar.** It can repeat a passage while you write, but you can’t launch groups of clips as you can in Live.",
       slides: [
@@ -186,7 +186,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**You’ll need another app for vocals.** Helio records notes from a MIDI keyboard, but it has no audio tracks for a singer or a guitar.",
-          "**Try your plug-ins first.** One musician reported that opening the VST version of the Vital synth crashed Helio.",
+          "**Plug-ins can crash it.** One musician reported that opening the VST version of the Vital synth crashed Helio.",
         ],
         quotes: [
           {

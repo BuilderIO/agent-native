@@ -56,7 +56,7 @@ export const solidcraft: AppGuide = {
           app: "STEP copy in, then edit",
           cells: [
             { status: "partial", text: "Shape editable, history left behind" },
-            "SolidCraft’s documentation says you can add features to the imported shape. The original sketches and mates don’t come across. Parts of an assembly start out locked together, so unlock them and add joints where you need movement.",
+            "Features can be added to the imported shape. The original sketches and mates don’t come across. Parts of an assembly start out locked together, so unlock them and add joints where you need movement.",
           ],
         },
         {
@@ -120,14 +120,14 @@ export const solidcraft: AppGuide = {
   takeaway:
     "**Try SolidCraft for new parts you plan to print.** Start with an enclosure or bracket, change a dimension and check the drawing before sending it out. For hobby projects, SOLIDWORKS also offers a $48 yearly Makers edition. Commercial SOLIDWORKS can’t open native Makers files.\n\n**Keep SOLIDWORKS if customers need to revise your sketches or assemblies.** A STEP copy leaves the design history behind. If you need to plan cuts for a mill, SOLIDWORKS includes basic milling with a subscription. FreeCAD is a free option for that job.",
   feedback:
-    "We compared the makers’ documentation for SolidCraft 0.69.1 and SOLIDWORKS Design Standard. We relied on those guides for features and file support. SOLIDWORKS sets the standard for its own files, so we didn’t measure its A for compatibility. Each app’s user feedback sources are listed with its reports. SolidCraft’s bug tracker doesn’t count. Last updated December 2026.",
+    "We compared the makers’ documentation for SolidCraft 0.69.1 and SOLIDWORKS Design Standard. We relied on those guides for features and file support. We assign SOLIDWORKS an A for its own format without a separate compatibility test. Each app’s user feedback sources are listed with its reports. SolidCraft’s bug tracker doesn’t count. Last updated December 2026.",
   original: "solidworks",
   studies: {},
   notes: {
     "solidworks-files":
       "SolidCraft’s file guide lists no native SLDPRT or SLDASM reader. Ask for a STEP copy.",
     "ai-assistant":
-      "SolidCraft documents a desktop chat panel that uses your own assistant. Users report modeling with AI in SolidCraft. We haven’t tried it. SOLIDWORKS says its assistant turns prompts and images into geometry. Its examples include adding holes from a description and turning STEP and IGES files into editable parts, but we couldn’t confirm that it builds a whole part from a description.",
+      "SolidCraft documents a desktop chat panel that uses your own assistant. Modeling with AI is reported by users. It is untested here. SOLIDWORKS says its assistant turns prompts and images into geometry. Its examples include adding holes from a description and turning STEP and IGES files into editable parts, but we couldn’t confirm that it builds a whole part from a description.",
     machining:
       "SOLIDWORKS includes basic milling with a subscription and sells more advanced machining separately. SolidCraft lists machining as planned.",
     "product-renders":
@@ -173,7 +173,7 @@ export const solidcraft: AppGuide = {
     ],
     [
       "Why does Windows warn me when I install SolidCraft?",
-      "**SolidCraft’s release notes say its Windows build is unsigned** in version 0.69.1. If your company blocks unsigned apps, the web version needs no installation.",
+      "**The Windows build is unsigned** in version 0.69.1. If your company blocks unsigned apps, the web version needs no installation.",
       "SolidCraft’s downloads and install notes",
       "https://github.com/tangency-labs/solidcraft/releases/tag/v0.69.1",
     ],

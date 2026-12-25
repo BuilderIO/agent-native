@@ -141,7 +141,7 @@ export const manus: GuideData = {
     ],
   },
   gridIntro:
-    "OpenClaw’s Features and Overall grades went from an A to a B because the edition Get installs has schedules and chat apps turned off. OpenClaw from its own site has both. Hermes Agent is not offered here, so its row describes the version its makers publish, with schedules and chat apps on.\n\n**You lose the finished product more than the abilities.** Manus wraps research, slides, websites and hosting in one place. Hermes Agent and OpenClaw match most of the underlying skills, can run a model on your own computer and reach a longer list of chat apps, but you put the pieces together.\n\n**The Agent-Native version of OpenClaw is simpler.** It runs when you ask, with schedules and chat apps turned off. The version of Hermes Agent its makers publish includes schedules and chat apps. For a report that arrives every morning, install Hermes Agent on a computer that stays on, or OpenClaw from its own site.",
+    "Manus can research a topic, turn the results into slides or a website and host the finished work. OpenClaw and Hermes Agent can write the files, but you finish the layout in another editor. Both can use a model on your own computer.\n\n**For a report in your chat every morning**, you need a computer that stays on and either Hermes Agent from its makers or the full version of OpenClaw. The OpenClaw edition installed by Agent-Native runs on request and leaves out schedules and chat apps.",
   feedback: [
     {
       name: "Manus",
@@ -191,7 +191,7 @@ export const manus: GuideData = {
   questions: [
     [
       "Is OpenClaw really free?",
-      "The app is. A hosted model costs money by use, or you can run a model on your own computer for nothing.",
+      "The app is free. A hosted model can charge by usage. Running a model on your own computer avoids that bill.",
       "OpenClaw’s documentation",
       "https://docs.openclaw.ai/",
     ],
@@ -203,7 +203,7 @@ export const manus: GuideData = {
     ],
     [
       "Is it safe to give Hermes Agent access to my computer?",
-      "Be careful, the same way. On the computer where it runs, Hermes Agent can run commands and edit files, and a web page or message can try to trick it. Keep its command approvals on, start with a small job, and don’t give a remote agent access to files it doesn’t need.",
+      "Hermes Agent can run commands and edit files. A page or message could trick it into doing something you didn’t ask for. Keep command approvals on and limit access to the files the job needs.",
       "Hermes Agent on security",
       "https://github.com/NousResearch/hermes-agent/blob/ce69b19d5a112c46094d329e214268646cb4cf3d/apps/docs/content/en/user-guide/security.md",
     ],

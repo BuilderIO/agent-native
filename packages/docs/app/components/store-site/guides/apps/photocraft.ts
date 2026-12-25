@@ -8,9 +8,9 @@ export const photocraft: AppGuide = {
   path: "/apps/reviews/photocraft/",
   title: "PhotoCraft review 2027: Can it replace Photoshop?",
   description:
-    "PhotoCraft suits everyday photo editing with familiar Photoshop tools. Keep Photoshop if you rely on plug-ins or Generative Fill, or edit for a living.",
+    "PhotoCraft brings Photoshop’s layout, shortcuts and PSD workflow to a free early-alpha editor, without Photoshop plug-ins, Generative Fill or clean one-click cutouts.",
   intro:
-    "Open PhotoCraft and you might reach for your favorite Photoshop shortcut without thinking. The panels are where you left them. What happens to your layered files if you cancel Photoshop?",
+    "PhotoCraft mirrors Photoshop’s panels and shortcuts in a free editor, with early-alpha tradeoffs in plug-ins, cutouts, hard-brush curves and complex PSD layers.",
   verdict: {
     intro:
       "If you’ve spent years in Photoshop, PhotoCraft won’t ask you to start again. **It covers everyday edits, but Photoshop plug-ins and Generative Fill are missing.** Its makers call it early alpha. Get installs PhotoCraft’s web edition, while most of our editing examples come from the Mac app.",
@@ -94,19 +94,19 @@ export const photocraft: AppGuide = {
     samples: "psd",
   },
   headline: "How much Photoshop muscle memory carries over?",
-  body: "Enough that you can get straight to work. The toolbar runs down the left, the layer stack sits on the right, and the **familiar shortcuts for the brush and move tools** carry over. The Layers panel keeps the image and its mask side by side. Click the mask thumbnail to paint on it.",
+  body: "Enough that you can get straight to work. The toolbar runs down the left, the layer stack sits on the right, and **familiar shortcuts for the brush and move tools** carry over, with each image and its mask side by side in the Layers panel.",
   result:
     "In the Mac app, we could still paint on a mask after reopening a PhotoCraft project. If you cut away too much hair today, you can bring it back tomorrow without starting over.",
   snag: "In the Mac app, the canvas still showed the cutout after we disabled the mask. The exported picture was right, and reopening the project refreshed the view.",
   proof: "painting-on-a-saved-photocraft-mask",
   comparison: "Features",
   tradeoff:
-    "Curves, masks and blend modes cover most everyday color work. **Automation is where the switch gets harder.** PhotoCraft’s documentation says Photoshop plug-ins won’t load and an action can stop at a command it doesn’t support. If you mostly open a photo, adjust it and export it, you may never run into either. If your week depends on a retouching panel or a batch action, check that first.",
+    "Curves, masks and blend modes cover most everyday color work, **while automation is where the gap widens.** Photoshop plug-ins won’t load and actions can stop on unsupported commands, which matters most if your week depends on retouching panels or batch actions.",
   takeaway:
     "**Switch if you edit photos for yourself and can live with an early alpha.** Save often, because people still report crashes. PhotoCraft can also be a second editor for PSDs. Keep the original and check how each one looks first.\n\n**Stay with Photoshop if you depend on plug-ins, clean cutouts, Generative Fill or warped Smart Objects.** When we swapped a picture in a warped Smart Object in PhotoCraft’s Mac app, the new picture came out flat. A free editor gets expensive quickly if you have to redo that work by hand.",
   method: [
     [
-      "Photoshop sets the standard for its own files, so we didn't measure its A for compatibility.",
+      "We assign Photoshop an A for its own format without a separate compatibility test.",
     ],
     [
       "We used free Photoshop templates from two design sites with PhotoCraft’s web edition, version 0.24.6, and Compositor 1.9.5. We compared how each template looked in the app and in Photoshop. Then we made one edit in the app, saved a PSD and compared it in Photoshop with the same edit made there. A script checked that each edit was there. Two AI reviewers compared the pictures without knowing which app made them. When they disagreed, a third one decided. We’d planned 20 templates, but only 19 passed our checks. A grade needs 20, so this is only a count. One download was larger than our usual 100 MB limit. After others had dropped out, we raised the limit to 250 MB to include it. Main problems in the templates that failed in PhotoCraft: texture, shine or shading that was missing or flatter when the file opened (3). In all three, the saved copy looked right in Photoshop.",
@@ -281,7 +281,7 @@ export const photocraft: AppGuide = {
       blocks: [
         {
           text: [
-            "Small ones, yes. **Large objects are another story.** We outlined this bus and ran Content-Aware Fill in both Mac apps. Photoshop replaces it with mostly believable desert. PhotoCraft covers it with a mound of rough, repeated rock and leaves a visible outline, so you’d be rebuilding that area with the Clone Stamp.",
+            "Small ones, yes. **Large objects are another story.** Running Content-Aware Fill on this bus in both Mac apps, Photoshop replaces it with mostly believable desert while PhotoCraft fills it with rough, repeated rock and a visible outline that requires manual Clone Stamp cleanup.",
           ],
         },
         {

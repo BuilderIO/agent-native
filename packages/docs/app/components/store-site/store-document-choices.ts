@@ -19,7 +19,7 @@ export const documentChoices = {
       ],
       [
         "Writing together",
-        "Share a file and take turns editing. WordCraft 0.21.0 has **no live coauthoring**.",
+        "Share a file and take turns editing. WordCraft has **no live coauthoring** in this edition.",
         "Save to OneDrive or SharePoint and invite everyone to the same document. **Authors can edit together** in the browser or desktop app.",
       ],
       [
@@ -77,7 +77,7 @@ export const documentChoices = {
       ],
       [
         "Signing with a certificate",
-        "Fill & Sign places a visible signature on the page. PdfCraft 0.23.2 **can’t request a trusted timestamp**.",
+        "Fill & Sign places a visible signature on the page. PdfCraft **can’t request a trusted timestamp**.",
         "**Configure a trusted timestamp server** if the recipient needs independent evidence of when you signed. Without one, Acrobat can use the computer’s clock.",
       ],
     ],

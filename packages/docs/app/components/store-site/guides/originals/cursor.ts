@@ -37,7 +37,7 @@ export const cursor: OriginalGuide = {
       kind: "images",
       id: "agents",
       heading: "Agents",
-      body: "Cursor puts your agents, the chat and the changes in one window. Zed lists its agents on the left and keeps your code open beside the chat.",
+      body: "Cursor puts your agents, the chat and the changes in one window. Zed keeps its agents and your code open together.",
       images: [
         {
           label: "Cursor",
@@ -89,7 +89,7 @@ export const cursor: OriginalGuide = {
       kind: "images",
       id: "writing-code",
       heading: "Writing code",
-      body: "Cursor’s editor looks a lot like VS Code, with less around it. Zed puts the file tree on the right.",
+      body: "Cursor’s editor looks a lot like VS Code, with less around it.",
       images: [
         {
           label: "Cursor",

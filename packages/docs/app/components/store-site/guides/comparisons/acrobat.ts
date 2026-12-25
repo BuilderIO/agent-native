@@ -105,7 +105,7 @@ export const acrobat: GuideData = {
         id: "direct-scanning",
         name: "Scan straight from a scanner",
         values: ["verified", "missing", "missing"],
-        note: "Scan with another app first, then open the PDF in PdfCraft. We found no scanner entry in ONLYOFFICE’s Insert menu list: the Insert tab adds blank pages, tables, text boxes, images, shapes, hyperlinks, equations and symbols.",
+        note: "Scan in a separate app first, then open the PDF in PdfCraft. We found no scanner option in ONLYOFFICE’s Insert menu.",
         sources: [
           "https://helpx.adobe.com/acrobat/desktop/create-documents/scan-documents-to-pdfs/scan.html",
           "https://github.com/storytold/pdfcraft/blob/1955e5635f37405e001a086eb00f06762d3296a7/docs/gaps.md?plain=1#L395-L398",

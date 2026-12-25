@@ -162,7 +162,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**It reads more like a form to fill in than a diagram to wire up.** You pick a model, write the prompt and set the size, and the picture appears beside the form.",
+          "**It reads more like a form to fill in than a diagram to wire up.**",
         good: [
           "**You can fix one part of a picture.** Paint a mask over the corner that looks wrong, describe what belongs there, and accept the result to a new layer. Everything outside the mask is kept.",
           "**You can pick up an old picture where you left off.** InvokeAI stores the settings used to make each picture inside the file, so Recall all can restore its model, words, starting number and size, even from a downloaded copy.",
@@ -239,7 +239,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "ComfyUI looks like a wiring diagram. You type your words in one box, choose the model in another and set the size in a third. **Follow the lines to see how the picture comes together.**",
+          "ComfyUI looks like a wiring diagram. **Follow the lines to see how the picture comes together.**",
         good: [
           "**You can fix one thing at a time.** If the picture needs to fit a tall book cover, change the dimensions and leave the words and model alone.",
           "**You can bring your own style.** One user made a comic with a model trained on their own drawings.",

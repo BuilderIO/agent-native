@@ -114,7 +114,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "In MuseScore Studio, the conductor and the players can all use the same free app. Open a part in its own tab and check where that player will have to turn the page.",
+          "In MuseScore Studio, the conductor and the players can all use the same free app, and each player’s part shows where they will have to turn the page.",
         good: [
           "**A change in the score reaches the parts.** We made all four players’ parts from Beethoven’s Grosse Fuge and could switch from the score to the cello part in a tab.",
           "**You can hand out the parts in one go.** The MuseScore handbook explains how to export each part as a separate PDF without a subscription.",
@@ -186,15 +186,15 @@ export const sibeliusAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "This is the big difference from Sibelius and MuseScore Studio. You write notes as letters and words in a text file, then LilyPond turns that text into the printed page. Frescobaldi shows you the page beside your text, and clicking a note in the page takes you back to the words for it.",
+          "This is the big difference from Sibelius and MuseScore Studio. You write notes as letters and words in a text file, then LilyPond turns that text into the printed page.",
         good: [
           "**One text file feeds the score and every part.** Score and parts come from a single input file, so changing a note always affects the score and parts.",
           "**The printed page is the main job.** Its engraving aims at traditional classical-music layout, and with page-turn breaking on, breaks fall only where you mark a suitable place or where a long section without notes is found.",
           "**Nothing is held back for a paid edition.** Both parts are free software with no stave limit, and Frescobaldi is designed to run on Linux, macOS and Windows.",
         ],
         bad: [
-          "**You type music, you don’t click it in.** Frescobaldi is a text editor for LilyPond files. Clicking a note moves your cursor to its text. People who sketch by ear with the mouse will feel this every day.",
-          "**Expect to repair scores you move in.** Of 20 MusicXML scores we put through LilyPond 2.24.4’s converter, one came out right, 15 had mistakes such as missing ties or words under the wrong note, and four gave no page at all. Frescobaldi imports with LilyPond’s tools too, and its own MusicXML export is experimental.",
+          "**You type music, you don’t click it in.** Frescobaldi is a text editor for LilyPond files. Clicking a note moves the cursor to its text. People who sketch by ear with the mouse will feel this every day.",
+          "**Expect to repair scores you move in.** Of 20 MusicXML scores put through LilyPond’s converter, one came out right, 15 had mistakes such as missing ties or words under the wrong note, and four gave no page at all. Frescobaldi imports with LilyPond’s tools too, and its own MusicXML export is experimental.",
           "**You check the page by making it again.** Frescobaldi’s own workflow is type, press the keys to run LilyPond, fix errors, then run it again to see the new page.",
         ],
         questions: [

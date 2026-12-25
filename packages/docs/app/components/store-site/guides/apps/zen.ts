@@ -25,7 +25,7 @@ export const zen: AppGuide = {
   snag: "There’s no row of tabs along the top, and no setting to bring it back.",
   notes: {
     "your-arc-spaces-imported":
-      "Zen documents the import. We didn’t have Arc installed to try it.",
+      "Zen documents the import. Arc was not installed here to try it.",
     "a-space-for-each-project":
       "Each Zen space has its own tabs, pins and folders.",
     "different-sign-ins-side-by-side":
@@ -37,7 +37,7 @@ export const zen: AppGuide = {
       "Zen’s release notes describe how to send a site to a chosen space, much like Arc’s Air Traffic Control.",
     "change-how-a-site-looks": "Zen also calls this Boosts.",
     "netflix-and-other-protected-video":
-      "Zen says protected video won’t play on Mac or Windows in the release we reviewed. We couldn’t confirm this for Arc.",
+      "Protected video won’t play on Mac or Windows in the release reviewed, by Zen. This is unconfirmed for Arc.",
     "pinned-tabs-that-stay-put": "Zen’s import includes pinned tabs.",
   },
   comparison: "Features",
@@ -55,7 +55,7 @@ export const zen: AppGuide = {
           app: "Arc spaces, folders and pinned tabs",
           cells: [
             { status: "unknown", text: "Documented, not tried here" },
-            "Zen’s release notes and code describe this import. We didn’t have Arc installed to try it. Choose “All profiles” if you used more than one.",
+            "Zen’s release notes and code describe this import. Arc was not installed here to try it. Choose “All profiles” if you used more than one.",
           ],
         },
         {
@@ -190,7 +190,7 @@ export const zen: AppGuide = {
     ],
     [
       "Coming from Chrome instead?",
-      "Zen’s release notes say it imports Chrome bookmarks and history. If you rely on Google to sync open tabs, check how you’ll share them with your phone before switching.",
+      "It imports Chrome bookmarks and history, by Zen’s release notes. If you rely on Google to sync open tabs, check how you’ll share them with your phone before switching.",
       "Best Google Chrome alternatives",
       "/apps/alternatives/google-chrome/",
     ],

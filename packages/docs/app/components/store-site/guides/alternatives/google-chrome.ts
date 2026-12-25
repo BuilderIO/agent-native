@@ -41,7 +41,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Chrome keeps out of the way: tabs, an address bar and the page. Sign in on a new computer and you can get back the bookmarks and passwords you saved with Google. If you’ve used it for years, leaving is less about the browser than about everything it remembers for you.",
+        "Sign in on a new computer and you can get back the bookmarks and passwords you saved with Google. If you’ve used Chrome for years, leaving is less about the browser than about everything it remembers for you.",
       good: [
         "**You can pick up where you left off.** Google says Chrome can save bookmarks, passwords, payment details, extensions and settings to your account. You can turn on syncing for open tabs and history too.",
         "**It’s where people go when a site won’t work elsewhere.** Some describe opening Chrome because a site or a video gave them trouble in Firefox or Safari.",

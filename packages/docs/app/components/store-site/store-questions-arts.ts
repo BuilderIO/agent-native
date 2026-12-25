@@ -256,7 +256,7 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I export a full set of texture maps from MaterialCraft in a browser?",
-      "**We saw no download in three browser attempts.** In a separate Mac test, we exported one height map as a 16-bit PNG. We haven’t verified a full set of maps.",
+      "**No browser download appeared in three attempts.** A separate Mac test exported one 16-bit height PNG, with no second image for the other value. Verify a full set of maps before committing to the export.",
       "MaterialCraft bitmap export results",
       "#matrix",
     ],
@@ -466,7 +466,7 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I still get my tabs out of Arc?",
-      "**Yes, if Arc is still installed.** Its maker says the app opens to a signed-out screen where you can export your data as a list of links. Save the whole list, then keep the links you want. We haven’t tested this since the shutdown.",
+      "**Yes, if Arc is still installed.** Its maker says the app opens to a signed-out screen where you can export your data as a list of links. Save the whole list while that export is still available, then keep the links you want.",
       "Exporting tabs after the shutdown",
       "https://arc.net/",
     ],

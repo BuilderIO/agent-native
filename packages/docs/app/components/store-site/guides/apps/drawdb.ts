@@ -36,7 +36,7 @@ export const drawdb: AppGuide = {
   },
   slides: [clipSlide(drawdbSchema), clipSlide(drawdbEdit)],
   headline: "How does drawDB feel next to dbdiagram.io?",
-  body: "If you already write DBML in dbdiagram.io, you can keep typing in drawDB. **Switch between Structure and Code** to see the same design as a list of tables or as text.",
+  body: "If you already write DBML in dbdiagram.io, you can keep using it in drawDB. **You can work on the same design as text or as a list of tables.**",
   result:
     "A new table can be added with the mouse or typed as DBML, then linked to the tables it relates to.",
   snag: "Check your table groups and sticky notes after an import. They didn’t come through in our DBML example.",
@@ -90,7 +90,7 @@ export const drawdb: AppGuide = {
     "We used drawDB’s web editor without signing in. We tried a made-up database, a separate DBML file with notes and a PostgreSQL file with a view. For dbdiagram.io’s features, we used its documentation, pricing page and user reports, and tried its automatic layout ourselves. We couldn’t verify whether dbdiagram.io can run on your own server, so we gave no point for that. Its Features grade is a C either way.",
   method: [
     [
-      "dbdiagram.io sets the standard for its own files, so we didn’t measure its A for compatibility.",
+      "We assign dbdiagram.io an A for its own format without a separate compatibility test.",
     ],
     [
       "We used a script to turn 20 database designs from our own apps into SQL. We imported each SQL file into dbdiagram.io and saved the DBML text from its editor, because its Export menu doesn’t offer DBML. We checked whether we could import the DBML into drawDB, rename a column, export the DBML and reopen it in both editors without losing anything else in the database structure. In one design, a key made of three columns came back written on each column instead of on one line. dbdiagram.io still showed the same three key columns. We report the count without a letter because these files came from our script.",

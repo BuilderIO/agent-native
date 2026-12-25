@@ -42,7 +42,7 @@ export const mailcraft: AppGuide = {
   ],
   originalLead: "/store-preview/interfaces/notesui-outlook.webp",
   headline: "Does MailCraft feel like Outlook?",
-  body: "**MailCraft looks like classic Outlook.** The opening picture from MailCraft’s makers shows the folders on the left, the message list in the middle and the open email on the right. The ribbon runs across the top.",
+  body: "**MailCraft’s makers show a familiar view for anyone who used classic Outlook.** You can read a message while keeping the rest of the inbox in sight.",
   result:
     "MailCraft is free. MailCraft for Business adds paid deployment, support and features for organizations. You keep your address and your mail provider, so any charges for your mailbox continue.",
   snag: "The Agent-Native version opens a sample mailbox. To use your own account, download the desktop app from MailCraft.",

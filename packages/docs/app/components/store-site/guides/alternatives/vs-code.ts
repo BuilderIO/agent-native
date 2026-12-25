@@ -5,7 +5,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
   slug: "vs-code",
   lead: "VS Code is already free, so what would you gain by switching? Its core is open source, but the app you download from Microsoft adds Microsoft’s own extras and has its own license. **VS Code (OSS)** is built from the open code and gets its extensions from Open VSX, an open alternative to Microsoft’s marketplace. We compared both with **Zed** to see which extensions and shortcuts you could keep.",
   overview:
-    "**VS Code (OSS) keeps the familiar layout** inside Agent-Native. **Zed gives more of the window to your code** and shows several changed files in one scrolling view. Settings and shortcuts can be copied to VS Code (OSS); Zed imports font, tab and formatting choices, but extensions and custom shortcuts do not come along.",
+    "**VS Code (OSS) keeps the familiar layout** inside Agent-Native. **Zed gives more of the window to your code** and shows several changed files in one scrolling view. Settings and shortcuts can be copied to VS Code (OSS); Zed imports font, tab and formatting choices, but extensions and custom shortcuts do not come along. Settings and shortcuts can be copied to VS Code (OSS); Zed imports font, tab and formatting choices, but extensions and custom shortcuts do not come along.",
   original: {
     intro:
       "**Microsoft’s free editor** has a catalog that includes tools you won’t find in either alternative, such as Pylance for Python.",
@@ -29,7 +29,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Files on the left, code in the middle, a terminal underneath. **You build up the editor with extensions** as you need them.",
+        "**You build up the editor with extensions** as you need them.",
       good: [
         "**You can add support for a language as you go.** One developer says installing an extension was enough to get started in most languages.",
         "**You can leave the project on a server.** Microsoft’s Remote SSH extension lets you open the files and run commands there from the editor on your laptop.",
@@ -201,7 +201,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Zed gives most of the window to your code. The file tree sits on the right, there are few buttons, and the keyboard gets you almost everywhere. **If VS Code feels crowded, you’ll notice the quiet first.**",
+          "",
         good: [
           "**People praise how fast it feels.** One person who switched says it doesn’t lag or eat all their memory.",
           "**You can edit search results right where they are.** Zed’s guide to multibuffers shows how to search a project and fix matches in one scrolling view without opening each file.",

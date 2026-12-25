@@ -141,7 +141,7 @@ export const artsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Deliver a fixed finish",
-        "Bitmap export is documented. We saw no browser download in three tries",
+        "No browser download appeared in three tries, so verify a download before committing a fixed finish",
         "Export the graph outputs as texture images",
       ],
       [

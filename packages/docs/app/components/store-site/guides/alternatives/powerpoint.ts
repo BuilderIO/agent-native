@@ -44,7 +44,7 @@ export const powerpointAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "You’ve probably used PowerPoint already: slides down the left, a ribbon of buttons on top and your notes underneath. Almost anything you want to do to a slide is in there somewhere. Finding it can mean checking the ribbon, a side panel and the right-click menu.",
+        "",
       good: [
         "**You can sketch a diagram right on the slide.** One PowerPoint user says they use it to draw business and technical diagrams quickly.",
         "**You can see the whole talk at once.** Slide Sorter puts the slides in a grid, so it’s easy to spot a section that runs long.",
@@ -224,7 +224,7 @@ export const powerpointAlternatives: AlternativesGuide = {
           "**A finished deck can be a web page.** Put it on any web host and send a link, so nobody needs PowerPoint to see it.",
         ],
         bad: [
-          "**Keep your old decks handy.** We found no PowerPoint importer in Open Slide. When we dropped in one PowerPoint file, no slides were added.",
+          "**Keep your old decks handy.** We found no PowerPoint importer in Open Slide 2.6.0. The PowerPoint deck we tried added no slides.",
           "**Leave time for edits after export.** Two users report lost animations, and another says tables are hard to edit.",
           "**Check every page yourself.** In the terminal version, your agent needs a browser tool to check its slides. Without one, text can run past the edge and nobody notices until you present.",
         ],

@@ -31,7 +31,7 @@ export const solidworksAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "SOLIDWORKS shows how you built a part in a tree on the left. If a sketch sets the position of a hole, you can go back to that sketch to move it.",
+        "SOLIDWORKS shows how you built a part as a tree of features. If a sketch sets the position of a hole, you can go back to that sketch to move it.",
       good: [
         "**A design can follow one measurement.** A SOLIDWORKS user describes driving the model with sketches and equations so a change to one value carries through when they rebuild.",
         "**Your supplier can see how you made the part.** With the original SOLIDWORKS files and a compatible version, they can edit the sketches and mates that a STEP copy leaves behind.",
@@ -137,7 +137,7 @@ export const solidworksAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Why won’t my imported assembly move in SolidCraft?",
-            a: "Imported assemblies start out rigid. Right-click the assembly, choose Placement, then Unlock Contents and add joints where the parts should move.",
+            a: "Imported assemblies start out rigid. Unlock the contents and add joints where the parts should move.",
             sources: [
               [
                 "SolidCraft’s import guide",

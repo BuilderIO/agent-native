@@ -49,7 +49,7 @@ export const miroAlternatives: AlternativesGuide = {
     slides: [],
     review: {
       intro:
-        "Miro lists sticky notes, documents and tables among its board tools. **The team can keep the plan beside the ideas that led to it.**",
+        "**The team can keep the plan beside the ideas that led to it.**",
       good: [
         "**You can plan the next step in the meeting.** Miro lists task boards alongside its drawing tools. A remote team can collect suggestions on sticky notes and assign the work on the same board.",
         "**You rarely start from a blank page.** Miro lists more than 7,000 templates, so there’s probably a board for the meeting you’re about to run.",
@@ -228,7 +228,7 @@ export const miroAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**It feels more like writing a list than using a whiteboard.** Your words sit on one side and the drawing on the other, so adding a step is editing a sentence, and the boxes place themselves.",
+          "**It feels more like writing a list than using a whiteboard:** adding a step is editing a sentence, and the boxes place themselves.",
         good: [
           "**Changing a diagram is like fixing a sentence.** Add a step in the middle and everything else moves over to make room. You never nudge a box again.",
           "**Keep the Mermaid text with your notes.** GitHub’s documentation shows how a Mermaid block in a Markdown file displays as a diagram. You can update the diagram alongside the instructions.",

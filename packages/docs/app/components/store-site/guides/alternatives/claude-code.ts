@@ -32,7 +32,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "When several jobs are running, the one that needs an answer can be easy to miss. Claude Code’s terminal view groups those questions at the top, above work in progress and finished jobs.",
+        "When several jobs are running, the one that needs an answer can be easy to miss. Claude Code’s terminal view groups those questions together.",
       good: [
         "**It can remember the little things.** One developer says Claude Code remembers the terms they use and tracks details they’d otherwise overlook.",
         "**You can close your laptop.** Anthropic says its cloud service runs scheduled jobs for you. Local desktop schedules still need your computer on.",

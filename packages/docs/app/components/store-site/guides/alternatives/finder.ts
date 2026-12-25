@@ -29,7 +29,7 @@ export const finderAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "When you’re picking photos for a project, Finder lets you preview a shot, tag the ones you like and rename the whole batch.",
+        "When you’re picking photos for a project, Finder lets you preview, tag and batch-rename them.",
       good: [
         "**You can look without opening.** Apple’s Quick Look guide says to select the file and press Space for a preview.",
         "**You can keep your color tags.** The tags from Finder showed up in RustyFiles too, so you can use both apps on the same project.",

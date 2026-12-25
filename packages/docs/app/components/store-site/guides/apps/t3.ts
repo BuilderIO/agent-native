@@ -78,7 +78,7 @@ export const t3: AppGuide = {
         },
         {
           text: [
-            "**On the plus side:** T3 Code’s documentation says you can send one request to several models at once, and each gets its own copy to work in.",
+            "**On the plus side:** One request can go to several models at once, and each gets its own copy to work in, by T3 Code’s documentation.",
           ],
         },
         {
@@ -196,7 +196,7 @@ export const t3: AppGuide = {
         },
         {
           text: [
-            "**The catch:** T3 Code shows checks and comments too, but we found no single list of everything left to do, like Conductor’s.",
+            "**The catch:** T3 Code shows checks and comments too, but no single list of everything left to do was found, like Conductor’s.",
           ],
         },
       ],
@@ -261,7 +261,7 @@ export const t3: AppGuide = {
           app: "Unfinished Conductor chats",
           cells: [
             { status: "unknown", text: "Not checked" },
-            "We haven’t checked whether T3 Code finds conversations from Conductor.",
+            "Whether T3 Code finds conversations from Conductor is unchecked.",
           ],
         },
       ],
@@ -275,7 +275,7 @@ export const t3: AppGuide = {
   takeaway:
     "**Switch to T3 Code if you work on Windows or Linux**, carry an Android phone, or want an open-source app you can change.\n\n**Stay with Conductor if you want agents running in the cloud** without looking after a machine, or like having the last steps before a merge laid out for you. Both are free on your own computer, so you can try T3 Code for a week before you decide.\n\nAgent-Native Desktop, which we make, is built on T3 Code.",
   activity:
-    "**T3 Code shipped an update every full month from April through November 2026.** It first came out in March. Conductor shipped updates in all twelve months we checked.",
+    "**T3 Code shipped an update every full month from April through November 2026.** It first came out in March. Conductor shipped updates in all twelve months checked.",
   method: [
     [
       "Conductor’s Overall grade fell from A to B because we now give half credit for cloud jobs, which require at least a Pro plan.",
@@ -315,7 +315,7 @@ export const t3: AppGuide = {
     ],
     [
       "Does my code go to T3 Code’s servers?",
-      "**Its makers say your code and prompts go directly to the provider you choose.** T3 Code also sends usage figures, such as which model you picked. To turn those reports off in the desktop version we checked, set DO_NOT_TRACK=1 in your environment and restart the app.",
+      "**Your code and prompts go directly to the provider you choose, by its makers’ description.** T3 Code also sends usage figures, such as which model you picked. To turn those reports off in the desktop version we checked, set DO_NOT_TRACK=1 in your environment and restart the app.",
       "What T3 Code collects",
       "https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/telemetry.md",
     ],

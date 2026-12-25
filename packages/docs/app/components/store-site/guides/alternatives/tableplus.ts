@@ -36,7 +36,7 @@ export const tableplusAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "**TablePlus keeps the query and its answer together.** On a Mac, the table list sits to one side, with just a strip of controls between the SQL and the results.",
+        "**TablePlus keeps the query and its answer together.**",
       good: [
         "**Small fixes don’t need any SQL.** Change a cell in the table and TablePlus highlights it until you commit. Its guide also shows how to check the SQL first.",
         "**You can turn a result into a chart.** In the airline example, the bars show which routes bring in the most revenue. TablePlus also documents how to put charts and tables together on a live dashboard.",
@@ -147,7 +147,7 @@ export const tableplusAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**The familiar parts are still there.** Tables sit on the left and results appear below the query. The extra rows of buttons in DBeaver stand out next to TablePlus.",
+          "",
         good: [
           "**You can keep related work open.** Leave the tables on either side of a join in their own tabs while you check the result in a third.",
           "**You can trace a PostgreSQL query step by step.** DBeaver shows the plan as a tree, with an estimated cost beside each step. Its guide lists SQL Server plans as a paid feature.",
@@ -239,7 +239,7 @@ export const tableplusAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**DbGate keeps your tables, your query and the results in one window, in a free edition you can use at paid work.** Table editing with a SQL preview, a diagram of your tables and imports and exports are all in it.",
+          "**DbGate keeps your tables, your query and the results in one window, in a free edition you can use at paid work.**",
         good: [
           "**MongoDB and Redis are free.** DbGate lists MongoDB, Redis, Firebird and DuckDB among its supported databases with no Premium mark, so MongoDB and Redis are free here where DBeaver holds them back for paid editions.",
           "**You can check a change before it runs.** Held edits sit in a change list, and DbGate previews the SQL script before you save.",

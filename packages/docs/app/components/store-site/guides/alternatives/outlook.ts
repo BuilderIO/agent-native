@@ -28,7 +28,7 @@ export const outlookAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Outlook puts your message list beside a reading pane, with your calendar, contacts and tasks close at hand. Rules can sort incoming mail, and Quick Steps let you run several actions with one click.",
+        "Rules can sort incoming mail, and Quick Steps let you run several actions with one click.",
       good: [
         "**Mail and calendar live together.** An invitation arrives, you see what else is on that day, and you answer it. One person moved their phone over for just that reason and wouldn’t go back.",
         "**You can separate important mail from the rest.** Focused Inbox puts messages in two groups, Focused and Other. Check both while you get used to the split.",
@@ -93,7 +93,7 @@ export const outlookAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Thunderbird puts folders, a message list and a reading pane together, with a calendar and address book built in. Its makers release a new desktop version most months.",
+          "",
         good: [
           "**One list can hold several accounts.** Unified Folders can show every inbox in one list, including Gmail and work mail.",
           "**Calendar invitations work by email.** Thunderbird can email guests when you make an event, and save invitations people send you to a synced calendar.",
@@ -154,7 +154,7 @@ export const outlookAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "MailCraft’s makers show the folders, message list and reading pane side by side. Their guide says you can use the full ribbon or shrink it to one row.",
+          "",
         good: [
           "**The desktop app can open an old Outlook archive.** MailCraft says it imports mail, contacts, calendar entries and tasks from a .pst file. Keep the original. We haven’t tried the desktop import.",
           "**You can plan meetings in the desktop app.** With a Microsoft 365 work account, MailCraft says you can send and answer invitations, see when colleagues are free and add a Teams link.",

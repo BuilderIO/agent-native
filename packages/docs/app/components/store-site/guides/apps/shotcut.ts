@@ -35,7 +35,7 @@ export const shotcut: AppGuide = {
   ],
   verdict: {
     intro:
-      "Shotcut is a plain editor with more in it than you’d guess. You put clips on a timeline, cut them, then add what each one needs from a list of filters. Tutorials, talking heads and family films fit that shape. Sharing projects with other editors is the limit.",
+      "Shotcut suits tutorials, interviews and family films you’ll finish yourself. Sharing an editable project with someone who uses another editor is harder.",
     good: [
       "**You can open a clip and start cutting.** Shotcut’s feature list describes editing without an import step and mixing sizes and frame rates on one timeline.",
       "**Captions are included.** Its makers say Shotcut can listen to your video and write them on your own computer, once you’ve downloaded a speech file. You can fix the words, then burn them into the picture or save them as a separate file.",
@@ -48,9 +48,9 @@ export const shotcut: AppGuide = {
     ],
   },
   headline: "What does Shotcut feel like after Premiere Pro?",
-  body: "**You’ll know the timeline, but you’ll miss some of the tools around it.** Shotcut has stacked tracks, trimming, markers and many of the usual keys, including J, K and L to play and I and O to mark a clip. **Most other changes start in the Filters panel.** Select a clip, add a filter and adjust its sliders. That’s how you zoom in, fix the color or clean up a voice. A title can be a filter on a clip or a text clip of its own, and version 26.8 added a small library with some animated text.",
+  body: "**You’ll know the timeline, but you’ll miss some of the tools around it.** Shotcut has stacked tracks, trimming, markers and many of the usual keys, including J, K and L to play and I and O to mark a clip. **Shotcut uses filters for everything from zooming in to correcting color and cleaning up a voice.** A title can be a filter on a clip or a text clip of its own, and version 26.8 added a small library with some animated text.",
   result:
-    "Premiere Pro can show the original clip and the finished edit side by side. Shotcut puts them in one preview with two tabs, so you switch between them. Buttons for editing, color and sound rearrange the panels, and you can save a layout of your own.",
+    "Premiere Pro can show the original clip and the finished edit side by side. In Shotcut you have to switch between them. You can save your own workspace layout.",
   snag: "Slip and slide tools are still on the makers’ to-do list, so changing which part of a shot plays without moving it takes extra steps. You can still drag a cut between two clips, and close the gap as you trim.",
   comparison: "Features",
   tradeoff:
@@ -115,7 +115,7 @@ export const shotcut: AppGuide = {
     "Most of Shotcut’s user feedback comes from Linux app store reviews and Hacker News.",
   method: [
     [
-      "Premiere Pro sets the standard for its own files, so we didn't measure its A for compatibility.",
+      "We assign Premiere Pro an A for its own format without a separate compatibility test.",
     ],
     [
       "We opened three finished projects in Shotcut’s window on a Mac and looked through its menus, tools and filters. We haven’t edited a whole film in it by hand. We tried the seven files in Shotcut 26.11.15 on Linux, and the Final Cut Pro 7 XML again on Windows. Open File turns that one away, because ",

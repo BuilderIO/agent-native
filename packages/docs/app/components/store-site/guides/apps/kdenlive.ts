@@ -58,7 +58,7 @@ export const kdenlive: AppGuide = {
   ],
   verdict: {
     intro:
-      "Kdenlive covers the whole edit with no subscription: a bin of clips, a large preview, a stack of tracks, multicam, color and captions. The tradeoff appears with other people’s projects. None of the 12 Premiere Pro timelines we tried came back right. Some editors also report crashes, so start with a short project.",
+      "Kdenlive lets you cut a multicamera interview without a subscription. Bringing an edit back to Premiere is harder. None of the 12 timelines we tried came back intact. Some editors also report crashes.",
     good: [
       "**It covers the whole edit.** Kdenlive’s manual takes you through trimming, switching between cameras, balancing color, adding captions and mixing sound, all in one free app. Nothing waits behind a paid version.",
       "**You can change computers and keep going.** Kdenlive runs on Windows, Mac and Linux. Premiere Pro doesn’t run on Linux, and Final Cut Pro only runs on Apple devices.",
@@ -71,7 +71,7 @@ export const kdenlive: AppGuide = {
     ],
   },
   headline: "How does Kdenlive feel next to Premiere Pro?",
-  body: "**You’ll recognize the room, even if the drawers are in different places.** Clips sit at the top left, the picture is beside them and the timeline runs along the bottom. Pick a clip and its effects open at the lower right. There are ready-made layouts for sorting footage, editing, sound, effects and color, much like Premiere Pro’s workspaces.",
+  body: "**Like Premiere Pro, Kdenlive has separate workspaces for different jobs.** You can move from sorting footage to cutting, mixing sound and grading color within the same project.",
   result:
     "Kdenlive’s manual covers the tools you reach for all day: ripple and slip trims, crossfades, animated movement, and sequences you can place inside other sequences. It says you can switch cameras while the footage plays, by clicking a picture or pressing a number. We’ve looked at finished short films in Kdenlive on a Mac, but we haven’t spent long days editing in it.",
   snag: "Older tutorials can send you to the wrong place, because Kdenlive reorganized its menus in December 2025. Look for one made since then. If you’re coming from Final Cut Pro, remember that titles and music won’t follow a shot unless you group them with it first.",
@@ -141,7 +141,7 @@ export const kdenlive: AppGuide = {
   studies: {},
   method: [
     [
-      "Premiere Pro sets the standard for its own files, so we didn't measure its A for compatibility.",
+      "We assign Premiere Pro an A for its own format without a separate compatibility test.",
     ],
     [
       "Most rows in the feature table come from Kdenlive’s 26.12 manual and Adobe’s or Frame.io’s pages, and each links to its source. In Kdenlive we’ve seen the color wheels and scopes, the captions track and finished timelines on a Mac. We haven’t tried its speech captions, Object Mask, multicam or backups ourselves. We planned 20 different timelines using public video clips and built them with a script. In an order we’d set beforehand, we exported timelines from Premiere Pro and tested the first 12. They aren’t projects downloaded from other people. For Kdenlive, we compared each timeline with Premiere’s picture as soon as it opened. Nine already looked wrong, so they failed and we didn’t open them in Premiere again. In the others, we moved one cut in Kdenlive’s window on a Mac, exported the timeline and opened it in Premiere again. If we could see any other change there, it failed. A difference we could only find inside the file didn’t count. AI models compared the pictures. We took three of Kdenlive’s files back to Premiere. The clip locations in Kdenlive’s files didn’t work, not even on the Mac that made them, so we had to point Premiere to the clips again. We didn’t count that as a failure. This was OpenTimelineIO import and export in Kdenlive 26.12.0 with our 12 timelines. None of the 12 timelines we exported from Premiere came back right after a small edit in Kdenlive. Nine already looked wrong when Kdenlive opened them. Five were missing their title, three showed a smaller picture at the wrong size or place, and one was missing a fade. The other three looked right in Kdenlive, and their shots, timing and our small edit came back right. Back in Premiere, though, their shots were smaller than in Premiere’s own version: all of them in two timelines, and some of them in the third. We checked whether pointing Premiere to the clips had caused that. It hadn’t: with the clips found from the start, the pictures were identical.",

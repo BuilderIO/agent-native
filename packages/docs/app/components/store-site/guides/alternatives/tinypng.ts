@@ -91,7 +91,7 @@ export const tinypngAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "MAZANOKE shrinks **many pictures in one run**, in your browser and on your own device. Set a quality, a target file size, or a limit in pixels for the longer side, then download the finished pictures.",
+          "MAZANOKE shrinks **many pictures in one run**, in your browser and on your own device.",
         good: [
           "**A batch is one go.** Choose or drop several pictures at once and MAZANOKE works through the list. Download them one by one or all together in one zip file.",
           "**Your pictures stay with you.** The shrinking happens on your device, with no account to make and no picture to upload. Once the app has loaded, it can keep working offline.",
@@ -105,7 +105,7 @@ export const tinypngAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "How much smaller do pictures get in MAZANOKE?",
-            a: "It depends on the picture. With the standard settings, our five photos came out 8% to 62% smaller. Four small symbols, saved as PNGs with at most 256 colors, came out 9% to 20% bigger. Check the saving in the list before you download.",
+            a: "It depends on the picture. At the standard settings, five photos came out 8% to 62% smaller. Four small symbols, saved as PNGs with at most 256 colors, came out 9% to 20% bigger. Check the saving in the list before you download.",
             sources: [
               [
                 "The MAZANOKE version we tried",
@@ -154,7 +154,7 @@ export const tinypngAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Squoosh lets you **compare two versions of a picture** before you save. Try a lower quality setting and look closely at fine details.",
+          "Squoosh lets you **compare two versions of a picture** before you save.",
         good: [
           "**You see the damage before you save.** Zoom in on hair, leaves or a face and lower the quality until it shows. Then go back up a little.",
           "**Resize a photo for the page.** If the original is wider than you need, enter the width in pixels and check the new file size before you download.",

@@ -19,7 +19,7 @@ export const codeServer: AppGuide = {
     intro:
       "**VS Code and VS Code (OSS) share the same open-source core.** Microsoft’s download adds its own extras, like the Visual Studio Marketplace, and has its own license. The Agent-Native version runs on your computer inside Agent-Native. You can change its layout with mods and get extensions from Open VSX.",
     good: [
-      "**You can bring your settings and shortcuts.** Coder’s guide explains how to copy them from VS Code.",
+      "**You can bring your settings and shortcuts.** You can copy your existing VS Code configuration over (documented, not tested).",
       "**You can share one setup across devices.** If you host code-server yourself, you can reach your tools from another laptop or an iPad with a keyboard.",
       "**You can change the editor itself.** Coder publishes the source for code-server, so you can adapt it and host your own copy.",
     ],
@@ -104,7 +104,7 @@ export const codeServer: AppGuide = {
       blocks: [
         {
           text: [
-            "Coder’s guide explains how to copy your shortcuts from VS Code. If you host code-server yourself, the browser can intercept some of them.",
+            "You can copy your existing VS Code shortcuts over (documented), though a self-hosted browser tab can intercept some of them.",
           ],
         },
         {
@@ -199,7 +199,7 @@ export const codeServer: AppGuide = {
         },
         {
           text: [
-            "**On the plus side:** Coder’s iPad guide says opening code-server from the home screen gives you more room for code and access to more keyboard shortcuts. One person worked on an 8-inch iPad during a long bus commute, with the code on a rented server.",
+            "**On the plus side:** Adding code-server to the iPad home screen frees up screen space and unlocks more keyboard shortcuts. One developer worked on an 8-inch iPad during a long bus commute against a rented server.",
           ],
         },
         {
@@ -308,7 +308,7 @@ export const codeServer: AppGuide = {
     "web-requests":
       "VS Code has the free httpYac extension. Open VSX lists it too, but we couldn’t verify it in VS Code (OSS).",
     collab:
-      "We couldn’t verify live collaboration in VS Code. Coder’s guide for VS Code (OSS) explains how to configure code-server for CodeTogether. Free sessions last up to an hour.",
+      "We couldn’t verify live collaboration in VS Code. VS Code (OSS) supports CodeTogether (documented), with free sessions up to an hour.",
     containers:
       "VS Code can open a project in a container. Open VSX didn’t list Microsoft’s extension for this. With VS Code (OSS), set up the container first and run code-server inside it.",
     tests:
@@ -375,7 +375,7 @@ export const codeServer: AppGuide = {
     ],
     [
       "Can VS Code run in a browser too?",
-      "**Yes.** Microsoft’s free web editor works for light edits. For a terminal and debugger, its documentation explains how to connect to a computer running VS Code through a tunnel.",
+      "**Yes.** Microsoft’s free web editor works for light edits. For a terminal and debugger, you can connect to a computer running VS Code through a tunnel.",
       "VS Code on the web",
       "https://code.visualstudio.com/docs/setup/vscode-web",
     ],

@@ -31,7 +31,7 @@ export const superhuman: GuideData = {
         id: "keyboard",
         name: "Clear mail from the keyboard",
         values: ["verified", "verified", "partial"],
-        note: "Our listing says you can work through your inbox from the keyboard. Thunderbird has shortcuts, including a button for its filter bar, but it is not built around clearing mail from the keyboard alone.",
+        note: "You can work through your inbox from the keyboard. Thunderbird has shortcuts, including a button for its filter bar, but it is not built around clearing mail from the keyboard alone.",
         sources: [
           "https://help.superhuman.com/hc/en-us/articles/46005701270541-Keyboard-Shortcuts-in-Superhuman-Mail",
           "https://www.agent-native.com/apps/store/mail/",

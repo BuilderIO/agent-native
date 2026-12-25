@@ -59,7 +59,7 @@ export const freecad: AppGuide = {
   originalLead:
     "/store-preview/guides/solidworks/control-panel-solidworks.webp",
   headline: "Where are the tools I know from SOLIDWORKS?",
-  body: "The tree on the left will look familiar. Open a sketch there to change the outline, or edit the step called Pad to change how thick the part is. **The workbench you pick at the top determines which tools you see.** We used Part Design for the solid, TechDraw for the sheet and CAM for the cuts.\n\nWhat you select matters too. On our bent bracket the wall tool stayed gray when we picked the narrow face. Selecting the edge brought it to life.",
+  body: "**FreeCAD groups tools by job.** We used Part Design to model the part, TechDraw to make a drawing and CAM to plan the cuts. The original sketch controls the outline, and Pad controls thickness in this example.\n\nWhat you select matters too. On our bent bracket the wall tool stayed gray when we picked the narrow face. Selecting the edge brought it to life.",
   result:
     "For a shop drawing, start with a page template. We placed four views and six dimensions on an A3 sheet, and all of them appeared when we rendered the PDF from the command line.",
   snag: "The sheet looked finished before it was. We still needed to specify the hole threads and pocket depth, and the template came with example material and tolerance values.",
@@ -199,7 +199,7 @@ export const freecad: AppGuide = {
     "An AI agent worked in FreeCAD 26.3.0’s own window on Linux for the carrier, threads, assembly, intersection, drawing, sheet metal and milling. A script inside FreeCAD edited and reopened 20 files in six formats. Seventeen passed the geometry checks. The agent repeated 12 of those checks in the app’s own window and 11 passed. The valve and printer toolhead were separate checks. A script checked IGES surfaces. OBJ, GLB, lofts, sweeps, surface thickness, rendering, AI and all SOLIDWORKS Design Standard features come from documentation.\n\nWe checked FreeCAD’s saved copies in FreeCAD itself. Those checks don’t tell us whether SOLIDWORKS would keep the edits. Each app’s user feedback sources are listed with its reports. Most of the Linux app store reviews we counted for FreeCAD were positive. Most of the Hacker News comments were negative. Last updated December 2026.",
   method: [
     [
-      "SOLIDWORKS sets the standard for its own files, so we didn’t measure its A for compatibility.",
+      "We assign SOLIDWORKS an A for its own format without a separate compatibility test.",
     ],
   ],
   credits: [

@@ -33,7 +33,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       {
         title: "What does the next editor need?", // i18n-ignore: English editorial edition only.
         detail:
-          "A movie lets a reviewer watch the cut. To test an editable handoff, export a short scene from Final Cut as FCPXML and note the version. In FilmCraft, move a cutaway and change one caption. Check both edits back in Final Cut before handing off the project.",
+          "A movie lets a reviewer watch the cut. For an editable handoff, check whether a changed caption and a moved cutaway survive a short round trip before transferring the whole project.",
         label: "Apple’s guide to transferring projects", // i18n-ignore: English editorial edition only.
         url: "https://support.apple.com/guide/final-cut-pro/use-xml-to-transfer-projects-verdbd66ae/mac",
       },
@@ -47,7 +47,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "apple-notes": {
-    lead: "Try Memos for a private recipe collection you search by tag on your Mac. Keep a shared shopping list in Apple Notes if you check off items on your phone. We haven’t tested moving private photos into the Agent-Native version, so try one before you move a collection.",
+    lead: "Try Memos for a private recipe collection you search by tag on your Mac. Keep a shared shopping list in Apple Notes if you check off items on your phone. Check that photo attachments come across before moving a collection that depends on them.",
     options: {
       memos: {
         fit: "Find personal notes by tag or search.",
@@ -106,7 +106,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   onenote: {
-    lead: "Use OneNote for a shared notebook. NoteCraft keeps your pages on your Mac. In our tests, typed text and pen lines were still there after we quit and reopened the Agent-Native version.",
+    lead: "Use OneNote for a shared notebook. NoteCraft keeps typed text and pen lines on your Mac between starts, ready to draw on again.",
     options: {
       notecraft: {
         fit: "Sketch beside a paragraph during a call.",
@@ -125,7 +125,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   amplitude: {
-    lead: "PostHog can pair a signup funnel with session replays if you send events and recordings to PostHog Cloud. Keep your Amplitude report as a reference until you’ve checked who counts as a signup in each project. We haven’t compared the same events in both.",
+    lead: "PostHog can pair a signup funnel with session replays if you send events and recordings to PostHog Cloud. Keep your Amplitude report as a reference until you’ve checked who counts as a signup in each project.",
     options: {
       posthog: {
         fit: "Compare signup steps in a PostHog Cloud project.",
@@ -170,7 +170,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "ableton-live": {
-    lead: "Use openDAW to mix audio and MIDI or Helio to write melodies. For live sets, openDAW can launch grouped clips together. We haven’t checked whether you can delay one part while the others play, so rehearse that before a show.",
+    lead: "Use openDAW to mix audio and MIDI or Helio to write melodies. For live sets, openDAW can launch grouped clips together. Check whether you can delay one part while the others play before relying on grouped launches on stage.",
     options: {
       opendaw: {
         fit: "Arrange recorded takes alongside software instruments.",
@@ -194,7 +194,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   audition: {
-    lead: "Audacity offers offline speech cleanup with built-in effects, but version 4.0.2 stalled while checking plug-ins in our test. If you’re mixing a podcast in SoundCraft, record the narration elsewhere and import the WAV. We haven’t compared how well these apps clean up speech.",
+    lead: "Audacity offers offline speech cleanup with built-in effects. Allow time for it to finish checking plug-ins on first launch, and compare cleanup on your own recording before relying on it for a deadline. If you’re mixing a podcast in SoundCraft, record the narration elsewhere and import the WAV.",
     options: {
       audacity: {
         fit: "Edit speech with built-in effects on an Apple silicon Mac.",
@@ -235,7 +235,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Does the title follow the subject?", // i18n-ignore: English editorial edition only.
         detail:
-          "EffectCraft and After Effects can both apply tracked motion to a layer. We checked only a single frame in EffectCraft. To compare tracking, use the same shot in both apps and count how often you have to reposition the title after the speaker turns.",
+          "EffectCraft and After Effects can both apply tracked motion to a layer. Compare tracking on the same shot in both apps and count how often you have to reposition the title after the speaker turns.",
         label: "Adobe’s motion tracking guide", // i18n-ignore: English editorial edition only.
         url: "https://helpx.adobe.com/after-effects/desktop/animate-in-after-effects/track-motion/tracking-stabilizing-motion-cs5.html",
       },

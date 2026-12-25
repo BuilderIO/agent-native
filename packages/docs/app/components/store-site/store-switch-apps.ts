@@ -35,19 +35,19 @@ export const appsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "premiere-pro": {
-    lead: "FilmCraft gives you a multitrack timeline for editing interviews, layering music and adding captions. It’s a good fit for a new cut. If a client needs an **editable Premiere project** back, stay in Premiere.",
+    lead: "FilmCraft lets you cut a new interview, mix in music and add captions. Its web edition (0.21.1) can’t open a client’s Premiere project.",
     options: {
       filmcraft: {
         fit: "Cut an interview on a multitrack timeline.",
         detail:
-          "Start with a sentence of dialogue. Cover the middle with a second shot while the voice continues, lower the music under the speech and add a caption you type or import. Play the export on the delivery device and listen for a jump in the voice at either cut.",
+          "You can cut to a second shot while the speaker’s voice continues underneath. FilmCraft accepts captions you type yourself or import from an SRT file.",
       },
     },
     notes: [
       {
         title: "Keep an editable copy", // i18n-ignore: English editorial edition only.
         detail:
-          "In Premiere, open File → Project Manager, select the sequences you need and choose Collect Files and Copy to New Location. Reopen the copy in Premiere and check for missing media. A rendered movie is useful as a reference but you’ll lose access to the individual cuts in that file.",
+          "Premiere’s Project Manager can collect your edit and its linked footage in one folder. Check for missing media before handing it over. A reference movie shows the finished cut but leaves out the editable tracks.",
         label: "Adobe’s project collection instructions", // i18n-ignore: English editorial edition only.
         url: "https://helpx.adobe.com/premiere/desktop/organize-media/create-projects/move-project-to-another-computer.html",
       },
@@ -296,7 +296,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   pixelmator: {
-    lead: "Keep your original Pixelmator Pro project. Export a PSD copy and open that in PhotoCraft to check the text and masks. If you sort photos in LightCraft, try a full-size export first. In our tests, LightCraft’s 0.23.0 web edition crashed in 6 of 8 batch exports that included a 42-megapixel RAW photo and every time we exported a single RAW photo of 45 megapixels or more. If you mainly assemble finished images into a layout, try Compositor.",
+    lead: "Keep your original Pixelmator Pro project. Export a PSD copy and open that in PhotoCraft to check the text and masks. If you sort photos in LightCraft, try a full-size export first. the web edition crashed in 6 of 8 batch exports containing a 42-megapixel RAW photo and on every single-photo export of 45 megapixels or more. If you mainly assemble finished images into a layout, try Compositor.",
     options: {
       compositor: {
         fit: "Arrange finished images in layers.",
@@ -353,7 +353,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "google-docs": {
-    lead: "WordCraft lets you review **tracked changes** in a returned file. Our export test checked only a heading, so try a commented draft before moving a review out of Docs. Keep Google Docs if two people need to write in the same document at once. WordCraft 0.21.0 has no live coauthoring.",
+    lead: "WordCraft lets you review **tracked changes** in a returned file. Try a commented draft before moving a review out of Docs, since a heading-only check does not prove comments survive. Keep Google Docs if two people need to write in the same document at once; this edition has no live coauthoring.",
     options: {
       wordcraft: {
         fit: "Review one revision at a time.",

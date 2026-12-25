@@ -37,7 +37,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "In the Omni Group’s examples, the canvases and layers sit on the left, rulers frame the drawing and a panel on the right holds exact sizes. **You can keep several versions of a plan in one file.**",
+        "In the Omni Group’s examples, **you can keep several versions of a plan in one file.**",
       good: [
         "**You can draw to scale.** OmniGraffle’s inspector lets you set what an inch on the page represents. You can check whether a sofa fits before you move it.",
         "**You can adjust an automatic layout.** The Omni Group describes using the Graphviz engine to arrange a diagram. You can then drag individual boxes to make a crowded junction easier to read.",
@@ -121,7 +121,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
       slides: [clipSlide(excalidrawPlan)],
       review: {
         intro:
-          "**Most of the window belongs to the drawing.** The tools stay in one short row, and a selected box brings its own line, fill and lettering choices beside it, so the plan fills the screen.",
+          "",
         good: [
           "**You can start without an account.** Excalidraw also lists live collaboration in the free editor.",
           "**Arrows follow the boxes.** Move a step to another row and the attached lines move with it.",
@@ -223,7 +223,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Graphviz Online puts your list on the left and the drawing on the right. You describe the connections in a text format called DOT. **Keep the DOT file alongside the picture** so you can add a route or change the layout later.",
+          "You describe the connections in a text format called DOT. **Keep the DOT file alongside the picture** so you can add a route or change the layout later.",
         good: [
           "**You can try different layouts without redrawing.** The same list of airline routes gives you a circle of airports or a network that groups connected airports together.",
           "**Other programs can write the list for you.** One researcher had their statistics software write out the links, then pasted them in to get a figure.",

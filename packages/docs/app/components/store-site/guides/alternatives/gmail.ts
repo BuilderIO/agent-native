@@ -29,7 +29,7 @@ export const gmailAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Gmail is a long list of messages with a search box above it. Instead of filing mail in folders, you put labels on it, archive it and search for it later. Tabs such as Promotions and Social keep some of the noise out of your main list.",
+        "Gmail sorts mail with labels and tabs such as Promotions and Social. Instead of filing mail in folders, you archive it and search for it later, and the tabs keep some noise out of your main list.",
       good: [
         "**It’s good at catching spam.** Even people who’ve used the same address for ten or twenty years say very little junk gets through, though some think it has slipped.",
         "**One message can have several labels.** A flight receipt can sit under both Travel and Taxes, and a filter can add those labels for you as mail arrives.",

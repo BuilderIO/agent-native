@@ -108,14 +108,14 @@ export const texturecraft: AppGuide = {
           app: "Exported texture maps + model with original UVs",
           cells: [
             { status: "partial", text: "One fill layer, per its makers" },
-            "TextureCraft’s makers describe importing a folder of maps as one fill layer. Painting over it loses the individual masks and layers. We haven’t tried that transfer with a Painter export.",
+            "Importing a folder of maps as one fill layer is described by TextureCraft’s makers. Painting over it loses the individual masks and layers. That transfer with a Painter export is untried here.",
           ],
         },
         {
           app: "OBJ model that won’t open directly on Mac",
           cells: [
             { status: "partial", text: "Works via New Project" },
-            "In TextureCraft 0.7.3, one OBJ that wouldn’t open directly did open when we chose File > New Project and selected the model there.",
+            "In TextureCraft 0.7.3, one OBJ that wouldn’t open directly did open through File > New Project.",
           ],
         },
       ],
@@ -131,7 +131,7 @@ export const texturecraft: AppGuide = {
       kind: "images",
       id: "wear-and-scratches",
       heading: "Will wear and scratches find the edges by themselves?",
-      body: "**You can make metal show through worn paint without tracing each edge.** We used TextureCraft’s command-line tool to bake the camera, then put a black mask on a nickel layer over black enamel. The edge wear generator exposed nickel along the lens rims.\n\nIf the model changes, check the bake before adjusting the mask. TextureCraft’s guide says a clock marks maps that need updating. Adobe’s Metal Edge Wear tool also uses baked maps to locate edges.",
+      body: "**You can make metal show through worn paint without tracing each edge.** The camera was baked with TextureCraft’s command-line tool, then a black mask went on a nickel layer over black enamel. The edge wear generator exposed nickel along the lens rims.\n\nIf the model changes, check the bake before adjusting the mask. TextureCraft’s guide says a clock marks maps that need updating. Adobe’s Metal Edge Wear tool also uses baked maps to locate edges.",
       images: [
         {
           label: "TextureCraft, command-line render",
@@ -157,7 +157,7 @@ export const texturecraft: AppGuide = {
       kind: "images",
       id: "painting-by-hand",
       heading: "Can I paint on the model by hand?",
-      body: "TextureCraft’s guide says you can paint directly on the model. **You can also paint on the flat texture and see where the stroke lands.** In TextureCraft 0.7.3 on Mac, we drew a checkmark in the flat view. It appeared on the model and in the exported color and roughness maps. TextureCraft’s guide says strokes cross seams and stay off the back of the model.\n\nTry your own pen before switching. TextureCraft’s release notes say Mac and Linux gained pressure support in 0.7.3, but its guide rules out pressure in desktop browsers. One person says it’s hard to change brush size with a pen without also changing hardness. Adobe documents pressure for size and flow in Painter. We haven’t tested a tablet in either app.",
+      body: "Painting directly on the model is in TextureCraft’s guide. **Painting on the flat texture shows where the stroke lands.** In TextureCraft 0.7.3 on Mac, a checkmark drawn in the flat view appeared on the model. It appeared on the model and in the exported color and roughness maps. TextureCraft’s guide says strokes cross seams and stay off the back of the model.\n\nTry your own pen before switching. TextureCraft’s release notes say Mac and Linux gained pressure support in 0.7.3, but its guide rules out pressure in desktop browsers. One person says it’s hard to change brush size with a pen without also changing hardness. Adobe documents pressure for size and flow in Painter. We haven’t tested a tablet in either app.",
       images: [
         {
           label: "TextureCraft, the makers’ example from an early version",
@@ -190,7 +190,7 @@ export const texturecraft: AppGuide = {
       kind: "images",
       id: "game-textures",
       heading: "Will my textures work in a game?",
-      body: "**Choose the preset for your engine before exporting.** TextureCraft’s guide lists Unreal, Unity, Godot and Roblox. Adobe lists Unreal, Unity and Roblox for Painter. Both guides describe custom templates for studios that pack the maps differently. We haven’t tried the exports in a game engine, so check one prop there before texturing the rest.\n\nFor a memory estimate, the free Budget maps mod adds up the textures in a TextureCraft project. In the example below, halving the width and height cuts the estimate by three quarters.",
+      body: "**Choose the preset for your engine before exporting.** Unreal, Unity, Godot and Roblox are listed by TextureCraft, and Unreal, Unity and Roblox by Adobe for Painter. Both describe custom templates for studios that pack the maps differently. We haven’t tried the exports in a game engine, so check one prop there before texturing the rest.\n\nFor a memory estimate, the free Budget maps mod adds up the textures in a TextureCraft project. In the example below, halving the width and height cuts the estimate by three quarters.",
       images: [
         {
           label: "TextureCraft with the Budget maps mod",
@@ -260,15 +260,15 @@ export const texturecraft: AppGuide = {
     "studio-color":
       "TextureCraft shows the OpenColorIO setting but doesn’t let you use it.",
     "pen-pressure":
-      "Adobe documents pressure for brush size and flow. TextureCraft’s guide says desktop browsers lack pen pressure. The Mac and Linux apps added it in 0.7.3. We haven’t tried a pen.",
+      "Adobe documents pressure for brush size and flow. TextureCraft’s guide says desktop browsers lack pen pressure. The Mac and Linux apps added it in 0.7.3. A pen is untried here.",
     "alembic-models":
       "Adobe documents Alembic mesh import. Painter and TextureCraft bring in a single frame. TextureCraft rules out older HDF5 files. Whether Painter opens that older format is unknown.",
     "layer-masks":
-      "Use a mask to limit a layer to part of the model. We used TextureCraft’s command-line tool to keep leather below the camera’s metal top.",
+      "Use a mask to limit a layer to part of the model. TextureCraft’s command-line tool kept leather below the camera’s metal top.",
     "smart-materials":
-      "Adobe documents a Metal Edge Wear generator. In TextureCraft’s command-line tool, we used an edge wear mask to expose nickel around the lens.",
+      "Adobe documents a Metal Edge Wear generator. Its command-line tool used an edge wear mask to expose nickel around the lens.",
     "mesh-map-baking":
-      "Baking records details such as the curvature of a surface so a mask can follow its edges. We baked the camera with TextureCraft’s command-line tool.",
+      "Baking records details such as the curvature of a surface so a mask can follow its edges. The camera was baked with TextureCraft’s command-line tool.",
     "export-presets":
       "Adobe and TextureCraft list presets for Unreal, Unity and Roblox. TextureCraft also lists Godot 4.",
     "udim-tiles":
@@ -276,7 +276,7 @@ export const texturecraft: AppGuide = {
     "auto-unwrap":
       "TextureCraft’s guide says it creates a flat layout if the model has none. Adobe also documents automatic unwrapping.",
     "path-tracing":
-      "Adobe documents the Iray renderer. We rendered the camera with TextureCraft’s command-line tool.",
+      "Adobe documents the Iray renderer. The camera was rendered with TextureCraft’s command-line tool.",
     "channel-blending":
       "Painter and TextureCraft let you blend color, roughness and height separately.",
     "island-fill":
@@ -296,7 +296,7 @@ export const texturecraft: AppGuide = {
     ],
     [
       "Will I lose my work if TextureCraft crashes?",
-      "**Save copies as you work.** Agent-Native installs the web edition of 0.7.3. The makers describe a choice of recovery copies in 0.7.4. We haven’t tested recovery.",
+      "**Save copies as you work.** Agent-Native installs the web edition of 0.7.3. A choice of recovery copies is described in 0.7.4. Recovery is untested here.",
       "TextureCraft 0.7.4 release notes",
       "https://github.com/storytold/texturecraft/releases/tag/v0.7.4",
     ],
@@ -308,13 +308,13 @@ export const texturecraft: AppGuide = {
     ],
     [
       "Can Claude or another AI agent do the texturing?",
-      "**TextureCraft’s documentation says an agent can bake maps, add layers, paint and export.** We used its command-line tool to texture the camera, without handing the job to an agent. Adobe documents Python scripting for Painter.",
+      "**An agent can bake maps, add layers, paint and export, by TextureCraft’s documentation.** Its command-line tool textured the camera here, without handing the job to an agent. Adobe documents Python scripting for Painter.",
       "How agents control TextureCraft",
       "https://github.com/storytold/texturecraft/blob/v0.7.4/docs/control-protocol.md",
     ],
     [
       "How big do TextureCraft projects get?",
-      "**Allow room for project files as well as exported images.** One user reported that a project with four large texture tiles and a couple of layers exceeded 1 GB in TextureCraft 0.3. We haven’t measured the same project in the current version.",
+      "**Allow room for project files as well as exported images.** One user reported a project with four large texture tiles and a couple of layers exceeding 1 GB in TextureCraft 0.3. The same project is unmeasured in the current version.",
       "The report about file size",
       "https://github.com/storytold/texturecraft/issues/200",
     ],

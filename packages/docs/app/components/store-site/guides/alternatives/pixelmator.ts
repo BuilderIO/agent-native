@@ -53,7 +53,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Pixelmator Pro looks like it came with your Mac. You pick a tool from a strip of icons and its settings open beside the picture. That leaves the rest of the window for your work.",
+        "",
       good: [
         "**It has tools for the fiddly jobs.** On our photo of an owl, Remove Background in the subscription version kept most of the fine feathers. The subscription version also came closest of the three apps at removing a bus from a photo, though the result still needed cleanup. In the subscription version, Super Resolution made a small photo three times as wide and tall, with crisper branches but smoother rock.",
         "**You can start with a template.** The browser includes designs for posters and social posts.",
@@ -134,7 +134,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Compositor gives you a big canvas, a short column of tools and a layer list. If you liked Pixelmator Pro because it left you alone with the picture, start here.",
+          "If you liked Pixelmator Pro because it left you alone with the picture, Compositor is the closer feel.",
         good: [
           "**There's little to learn.** The options above the canvas change with the tool, so you aren't digging through panels.",
           "**You can bend a layer for free.** Compositor’s guide lists Warp.",
@@ -221,7 +221,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "PhotoCraft looks and works a lot like Photoshop, with tools on the left and panels on the right. We tested the Mac app. Get installs the web edition.",
+          "PhotoCraft looks and works a lot like Photoshop. We tested the Mac app. Get installs the web edition.",
         good: [
           "**You can send editable type back to Photoshop.** We changed a city name in PhotoCraft’s Mac app. Photoshop could still edit the text in the saved PSD.",
           "**It does more for print and repeat work.** Its documentation covers editing in CMYK, and recording a set of steps to run over a folder. Some Photoshop actions won't load fully.",

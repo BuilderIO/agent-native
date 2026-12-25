@@ -132,7 +132,7 @@ export const zed: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. Zed shows old and new code next to each other, with every changed file in one long page. You can keep typing right there. Zed’s documentation says you can also accept or reject an agent’s changes piece by piece. In our Zed window, the change to the README sits above the change to the code.",
+            "Yes. Zed shows old and new code next to each other, with every changed file in one long page. Typing can continue right there. An agent’s changes can also be accepted or rejected piece by piece, by Zed’s documentation. In our Zed window, the change to the README sits above the change to the code.",
           ],
         },
         {
@@ -275,7 +275,7 @@ export const zed: AppGuide = {
           app: "VS Code settings (fonts, tabs, autosave, terminal)",
           cells: [
             { status: "partial", text: "Documented import" },
-            "Zed’s documentation says it can import these settings and use VS Code’s standard shortcuts, and reads the debug setups saved in your project.",
+            "Those settings can be imported and VS Code’s standard shortcuts used, by Zed’s documentation, and debug setups saved in your project are read.",
           ],
         },
         {
@@ -327,7 +327,7 @@ export const zed: AppGuide = {
     "web-requests":
       "VS Code has a free extension called httpYac for this. Zed’s Kulala HTTP extension also needs a separate tool and a command you set up yourself.",
     collab:
-      "Zed has live collaboration built in. We couldn’t verify it in VS Code.",
+      "Zed has live collaboration built in. It is unverified in VS Code.",
     containers:
       "VS Code can open a project in a container. Zed’s support is still in development. You have to restart the container yourself after changing its settings.",
     tests:

@@ -65,7 +65,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
     texturecraft: {
       intro:
         "A free app for painting 3D models, with layers, masks and materials that wear at the edges.",
-      good: "**If you know Painter, the ideas carry over.** With TextureCraft’s command-line tool, we used a mask to show nickel along a camera’s lens rims. When we opened the finished project on Mac, the materials were on the left and the layers on the right, as in Painter.",
+      good: "**If you know Painter, the ideas carry over.** Mask metal to show along a camera’s lens rims.",
       bad: "**It’s an early version.** Its makers call it an alpha and say the project format may change. Keep a separate copy of your finished textures.",
       slides: [
         {
@@ -101,9 +101,9 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "TextureCraft will look familiar if you’ve used Painter: materials on one side, your model in the middle, and layers on the other. Get installs the web edition.",
+          "",
         good: [
-          "**Wear and scratches land where they should.** In TextureCraft’s command-line tool, we used a mask to show metal around a camera lens.",
+          "**Wear and scratches land where they should.** Mask metal to show around a camera lens, and the wear follows the edge.",
           "**Strokes don’t stop at the seams.** A stroke carries on across the places where the flat texture is cut, and won’t mark the far side of your model.",
           "**An AI agent can paint too.** It can use every menu item and tool, which helps if you have thirty crates to finish the same way.",
         ],
@@ -166,7 +166,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Drag a model into ArmorPaint and start painting. You can also build your own materials from connected blocks.",
+          "ArmorPaint opens a model and you paint straight onto it. You can also build your own materials from connected blocks.",
         good: [
           "**You can paint in layers.** Use a mask to hide part of a finish without erasing it.",
           "**Bring in a Blender model.** Blender files sit alongside OBJ and FBX.",

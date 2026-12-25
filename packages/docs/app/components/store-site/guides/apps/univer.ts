@@ -68,7 +68,7 @@ export const univer: AppGuide = {
       blocks: [
         {
           text: [
-            "We tried nine formulas, including XLOOKUP and FILTER, on a made-up list of 24 sales. **Every answer was right.** On a sample furniture quote, changing six chairs to eight updated the total. Check Univer’s list of supported formulas for the others your workbook needs.",
+            "Nine formulas, including XLOOKUP and FILTER, on a made-up list of 24 sales all gave the right answer. On a sample furniture quote, changing six chairs to eight updated the total. Check Univer’s list of supported formulas for the others your workbook needs.",
           ],
         },
       ],
@@ -116,7 +116,7 @@ export const univer: AppGuide = {
           app: "Excel workbook (.xlsx), free version",
           cells: [
             { status: "missing", text: "Paid feature" },
-            "Univer lists Excel import and export as commercial features, from $99 a month. We haven’t tried the commercial version.",
+            "Univer lists Excel import and export as commercial features, from $99 a month. The commercial version is untried here.",
           ],
         },
         {
@@ -146,7 +146,7 @@ export const univer: AppGuide = {
   feedback: "We don’t count bug reports here.",
   method: [
     [
-      "Excel sets the standard for its own files, so we didn't measure its A for compatibility.",
+      "We assign Excel an A for its own format without a separate compatibility test.",
     ],
     [
       "We couldn’t verify a full year of dated releases for Excel, so we removed its Development grade.",
@@ -169,7 +169,7 @@ export const univer: AppGuide = {
     "excel-macros":
       "Univer Sheets can’t run Excel macros. Developers can automate it with their own code.",
     "importing-and-cleaning-data-on-repeat":
-      "Excel does this with Power Query. We found nothing like it in Univer’s documentation.",
+      "Excel does this with Power Query. Nothing like it was found in Univer’s documentation.",
     "several-people-editing-at-once":
       "Univer Sheets has this only in its commercial version.",
     pivottables:
@@ -181,7 +181,7 @@ export const univer: AppGuide = {
     "sorting-and-filtering":
       "Both apps include sorting and filters. In Univer Sheets, sorting a list of 24 sales kept each row together, and deleting filtered rows left the hidden ones alone.",
     "cell-formulas":
-      "Nine formulas we tried in Univer Sheets gave the right answers. Check its list of supported functions before moving a workbook.",
+      "Nine formulas tried in Univer Sheets gave the right answers. Check its list of supported functions before moving a workbook.",
   },
   questions: [
     [
@@ -204,7 +204,7 @@ export const univer: AppGuide = {
     ],
     [
       "Does Univer Sheets work on a phone?",
-      "**We haven’t tried it, so test it before you count on it.** Univer has a version of its controls for phones. A report about version 1.0.4 says that in a browser set to phone size, the cell menu left out Copy, Cut and Paste.",
+      "**It is untried here, so test it before counting on it.** Univer has a version of its controls for phones. A report about version 1.0.4 says that in a browser set to phone size, the cell menu left out Copy, Cut and Paste.",
       "The report about phones",
       "https://github.com/dream-num/univer/issues/8623",
     ],

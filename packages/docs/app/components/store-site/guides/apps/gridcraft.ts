@@ -19,7 +19,7 @@ export const gridcraft: AppGuide = {
     "GridCraft keeps Excel’s layout and saves Excel files, so there’s little to relearn. It’s a young app that can’t run Excel macros, refresh Power Query or let two people edit at once.",
   verdict: {
     intro:
-      "GridCraft is a free spreadsheet for Mac, Windows, Linux and the browser, with tabs, formulas, charts and PivotTables where Excel users expect them. Your files stay on your own computer. Polished reports and shared team workbooks are where Excel pulls ahead. Agent-Native installs the web version, which runs in one window and downloads a copy when you save. We timed the separate Mac app.",
+      "GridCraft is a free spreadsheet for Mac, Windows, Linux and the browser, with a layout familiar to Excel users. Your files stay on your own computer. Excel still has the edge for shared workbooks and polished reports. Agent-Native installs the web version, which runs in one window and downloads a copy when you save. We timed the separate Mac app.",
     good: [
       "**You can start working right away.** The tabs, the Name Box and the formula bar are in their Excel places, so most of what you know still applies.",
       "**It aims well past adding up a column.** A PivotTable in GridCraft’s Mac app gave the same totals as Excel’s. The documentation also lists Flash Fill to finish a column for you, and Goal Seek to work backward from an answer.",
@@ -34,7 +34,7 @@ export const gridcraft: AppGuide = {
   },
   slides: [clipSlide(gridcraftFill)],
   headline: "How much of your Excel habit carries over to GridCraft?",
-  body: "Most of it. If you know where Conditional Formatting lives in Excel, **you know where it is in GridCraft**. Sheet tabs run along the bottom, and typing = in a cell starts a formula. You won’t find Copilot or OneDrive here. Files stay on your computer.",
+  body: "Most of it. If you know where Conditional Formatting lives in Excel, **you know where it is in GridCraft**. You won’t find Copilot or OneDrive here. Files stay on your computer.",
   result:
     "For a simple sales summary, the steps will feel familiar too. In GridCraft’s Mac app, we picked the fields for a PivotTable and got the same totals by region and month as in Excel.",
   snag: "Fonts are the first thing you may notice. GridCraft often shows a substitute, so text gets wider and a narrow column can fill with # signs. Try widening the column before you change the value. The font list can also miss fonts you’ve installed.",
@@ -249,7 +249,7 @@ export const gridcraft: AppGuide = {
   launch:
     "We timed starting each app and opening the workbook, but these times don’t count toward the grade.",
   performance:
-    "**GridCraft’s Mac app sorted a large workbook much faster than Excel** but took longer to open it. We used scripts to time both Mac apps on the same workbook of 120,000 rows. Sorting took 2.7 seconds in GridCraft and 9.6 in Excel. Starting up and opening the workbook took 6.4 seconds in GridCraft and 4.9 in Excel. Each app used its own window size for that, so it doesn’t count toward the speed grade. Recalculating, filtering and refreshing a PivotTable took GridCraft’s Mac app **1.7 to 1.9 seconds each**. Excel’s middle time for each of those was under 0.6 seconds. The speed grades also count LibreOffice Calc, which we timed on the same workbook. These times don’t cover the web version you get from Apps & Mods.",
+    "**GridCraft’s Mac app sorted a large workbook much faster than Excel** but took longer to open it. Both Mac apps used the same 120,000-row workbook. Sorting took 2.7 seconds in GridCraft and 9.6 in Excel. Starting up and opening the workbook took 6.4 seconds in GridCraft and 4.9 in Excel. Each app used its own window size for that, so it doesn’t count toward the speed grade. Recalculating, filtering and refreshing a PivotTable took GridCraft’s Mac app **1.7 to 1.9 seconds each**. Excel’s middle time for each of those was under 0.6 seconds. The speed grades also count LibreOffice Calc, which we timed on the same workbook. These times don’t cover the web version you get from Apps & Mods.",
   compatibility: {
     heading: "Can GridCraft and Excel share the same files?",
     table: {
@@ -300,7 +300,7 @@ export const gridcraft: AppGuide = {
     "Most of GridCraft’s user feedback comes from Hacker News and Linux app store reviews. Bug reports and its makers’ own Reddit community don’t count, because each leans one way.",
   method: [
     [
-      "Excel sets the standard for its own files, so we didn't measure its A for compatibility.",
+      "We assign Excel an A for its own format without a separate compatibility test.",
     ],
     [
       "We couldn’t verify a full year of dated releases for Excel, so we removed its Development grade.",
