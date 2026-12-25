@@ -307,6 +307,12 @@ pasteTest(
     await saveUntil((body) => body.includes("red blue!"));
     await page.keyboard.press("ControlOrMeta+z");
     await settle(frame);
+    await saveUntil((body) => {
+      const imgs = body.match(/!\[[^\]]*\]\([^)]+\)/g) || [];
+      return body.includes(plain) && !body.includes("red blue!") && imgs.length === 1;
+    });
+    await page.keyboard.press("ControlOrMeta+z");
+    await settle(frame);
     await saveUntil((body) => body === plain);
     await clickEnd();
     await page.keyboard.press("ControlOrMeta+v");

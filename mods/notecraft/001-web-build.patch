@@ -1941,6 +1941,7 @@ index e977ae0..6384640 100644
 +js-sys = "0.3"
 +getrandom = { version = "0.3", features = ["wasm_js"] }
 diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
+index 24b226d7..c79d1f0a 100644
 --- a/crates/ui-egui/src/app.rs
 +++ b/crates/ui-egui/src/app.rs
 @@ -1341,6 +1341,7 @@ struct PendingFormat {
@@ -2026,7 +2027,24 @@ diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
              return;
          }
          // NoteCraft closed while this page was being shown, last time: opening it again would
-@@ -4789,6 +4835,35 @@ impl NoteCraftApp {
+@@ -4660,8 +4706,14 @@ impl NoteCraftApp {
+         match pressed {
+             Some(quickaccess::Command::Back) => self.go_back(),
+             Some(quickaccess::Command::Forward) => self.go_forward(),
+-            Some(quickaccess::Command::Undo) => self.undo(),
+-            Some(quickaccess::Command::Redo) => self.redo(),
++            Some(quickaccess::Command::Undo) => {
++                crate::containers::clear_ephemeral_blank(ui.ctx());
++                self.undo();
++            }
++            Some(quickaccess::Command::Redo) => {
++                crate::containers::clear_ephemeral_blank(ui.ctx());
++                self.redo();
++            }
+             // The Print dialog is NoteCraft's print preview too: it shows each sheet as it
+             // will come out, beside the printer's settings (issue #538).
+             Some(quickaccess::Command::PrintPreview) => self.open_print(),
+@@ -4789,6 +4841,35 @@ impl NoteCraftApp {
      /// Tells the user about a problem. The status line always says it. A box says it too, unless
      /// the user has asked not to see alerts with this `key` again this session; a box that is
      /// already open is not replaced, the next alert waits its turn in a queue.
@@ -2062,7 +2080,7 @@ diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
      pub fn alert(&mut self, key: &str, title: &str, message: &str) {
          self.status = message.to_string();
          self.status_is_error = true;
-@@ -6293,7 +6368,15 @@ impl NoteCraftApp {
+@@ -6293,7 +6374,15 @@ impl NoteCraftApp {
              self.ink_text_tap = None;
              self.ink_text_targets.clear();
              self.touch.cancel_text_taps();
@@ -2078,7 +2096,7 @@ diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
                  #[cfg(target_os = "android")]
                  drop_identity: {
                      use std::sync::atomic::{AtomicU64, Ordering};
-@@ -6392,7 +6475,9 @@ impl NoteCraftApp {
+@@ -6392,7 +6481,9 @@ impl NoteCraftApp {
              if refresh_tags {
                  self.refresh_tags();
              }
@@ -2089,7 +2107,7 @@ diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
                  self.say(crate::tl_id!("ui.opened"));
              }
              self.page_revision = crate::windows::Revision::read(dir).ok();
-@@ -8971,7 +9056,7 @@ impl NoteCraftApp {
+@@ -8971,7 +9062,7 @@ impl NoteCraftApp {
                  }
                  backstage::Act::ExportTelemetry(session) => {
                      if let Some(id) = session.file_name()
@@ -2098,7 +2116,7 @@ diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
                              .set_title(crate::tl_id!("ui.export_telemetry_zip"))
                              .set_file_name(format!("notecraft-{}-telemetry.zip", id.to_string_lossy()))
                              .save_file()
-@@ -9027,20 +9112,8 @@ impl NoteCraftApp {
+@@ -9027,20 +9118,8 @@ impl NoteCraftApp {
                      }
                  }
                  crate::portable::Act::Write => {
@@ -2121,7 +2139,7 @@ diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
                      } else {
                          portable.selection.result =
                              Some(match self.session.run("export.write", &params(&[("folder", portable.selection.folder.trim())])) {
-@@ -9271,7 +9344,7 @@ impl NoteCraftApp {
+@@ -9271,7 +9350,7 @@ impl NoteCraftApp {
              return;
          }
          let Some(picked) =
@@ -2130,7 +2148,7 @@ diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
          else {
              return;
          };
-@@ -9380,7 +9453,7 @@ impl NoteCraftApp {
+@@ -9380,7 +9459,7 @@ impl NoteCraftApp {
              self.browse(crate::tl_id!("ui.choose_a_onenote_notebook_folder"), crate::browse::Want::Folder, None, Picked::Import);
              return;
          }
@@ -2139,7 +2157,7 @@ diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
          if let Some(backup) = notecraft_import::discover::default_source() {
              dialog = dialog.set_directory(backup);
          }
-@@ -9393,7 +9466,7 @@ impl NoteCraftApp {
+@@ -9393,7 +9472,7 @@ impl NoteCraftApp {
              self.browse(crate::tl_id!("ui.choose_a_file_to_import"), crate::browse::Want::File(Vec::new()), None, Picked::Import);
              return;
          }
@@ -2148,7 +2166,7 @@ diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
          if let Some(backup) = notecraft_import::discover::default_source() {
              dialog = dialog.set_directory(backup);
          }
-@@ -9454,7 +9527,7 @@ impl NoteCraftApp {
+@@ -9454,7 +9533,7 @@ impl NoteCraftApp {
              self.browse(crate::tl_id!("ui.choose_an_obsidian_vault_folder"), crate::browse::Want::Folder, None, Picked::ImportObsidian);
              return;
          }
@@ -2157,7 +2175,7 @@ diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
          let Some(source) = dialog.pick_folder() else { return };
          self.import_obsidian_source(source);
      }
-@@ -10446,7 +10519,7 @@ impl NoteCraftApp {
+@@ -10446,7 +10525,7 @@ impl NoteCraftApp {
                      self.browse(crate::tl_id!("ui.choose_a_pdf_or_office_document_to_print_out"), want, None, Picked::Printout { dir });
                      return;
                  }
@@ -2166,7 +2184,7 @@ diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
                      crate::tl_id!("ui.pdf_and_office_documents"),
                      &["pdf", "doc", "docx", "ppt", "pptx", "xls", "xlsx", "odt", "odp", "ods", "rtf"],
                  );
-@@ -10469,7 +10542,7 @@ impl NoteCraftApp {
+@@ -10469,7 +10548,7 @@ impl NoteCraftApp {
                      self.browse(title, want, None, Picked::Attach { dir });
                      return;
                  }
@@ -2175,7 +2193,7 @@ diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
                      crate::tl_id!("ui.choose_a_picture")
                  } else {
                      crate::tl_id!("ui.choose_a_file_to_attach")
-@@ -10704,7 +10777,7 @@ impl NoteCraftApp {
+@@ -10704,7 +10783,7 @@ impl NoteCraftApp {
                  self.status_is_error = false;
              }
              ribbon::Act::Tag(tag) => self.apply_tag(tag),
@@ -2184,7 +2202,7 @@ diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
              ribbon::Act::Paste => self.paste_here(),
              ribbon::Act::PastePlain => self.paste_plain(),
              ribbon::Act::PasteMerge => self.paste_merged(),
-@@ -11080,6 +11153,12 @@ impl NoteCraftApp {
+@@ -11080,6 +11159,12 @@ impl NoteCraftApp {
      /// clipper never arrived and Ctrl+V did nothing at all. The clipboard is read here
      /// directly instead.
      fn paste_here(&mut self) {
@@ -2197,7 +2215,67 @@ diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
          let Some(dir) = self.editor.as_ref().map(|e| e.dir.clone()) else {
              self.say(crate::tl_id!("ui.open_a_page_first"));
              return;
-@@ -14214,7 +14293,7 @@ impl NoteCraftApp {
+@@ -11448,6 +11533,9 @@ impl NoteCraftApp {
+     }
+ 
+     fn paste_picture(&mut self, dir: &std::path::Path, picture: crate::clipboard::Picture) {
++        if self.editor.as_ref().is_none_or(|ed| ed.locked || !ed.writable) {
++            return;
++        }
+         let name = crate::clipboard::picture_name();
+         let (w, h) = (picture.width, picture.height);
+         log::debug!("clipboard image paste received: width={w} height={h} bytes={}", picture.png.len());
+@@ -11456,7 +11544,21 @@ impl NoteCraftApp {
+                 log::debug!("clipboard image paste attached: name={name:?} link={link:?}");
+                 self.read_pictures(dir);
+                 if let Some(ed) = self.editor.as_mut() {
+-                    let at = ed.caret.as_ref().map_or(ed.blocks.len(), |c| c.block + 1).min(ed.blocks.len());
++                    let mut insert_at = None;
++                    if let Some(ephem) = ed.caret.as_ref().map(|c| c.block)
++                        && ed.history.here().is_some_and(|s| s.body == ed.body && s.blocks.len() + 1 == ed.blocks.len())
++                        && matches!(ed.blocks.get(ephem), Some(b @ notecraft_formats::markdown::Block::Paragraph(..)) if crate::preview::is_blank(b))
++                        && let Some((ci, _)) = notecraft_model::container::place(&ed.boxes, ephem)
++                    {
++                        ed.blocks.remove(ephem);
++                        ed.boxes[ci].blocks = ed.boxes[ci].blocks.saturating_sub(1);
++                        let _ = ed.columns.remove_blocks(ephem..ephem + 1);
++                        let _ = ed.justified.remove_blocks(ephem..ephem + 1);
++                        ed.caret = None;
++                        insert_at = Some(ephem);
++                    }
++                    Self::remember_step(ed);
++                    let at = insert_at.unwrap_or_else(|| ed.caret.as_ref().map_or(ed.blocks.len(), |c| c.block + 1)).min(ed.blocks.len());
+                     ed.blocks.insert(
+                         at,
+                         notecraft_formats::markdown::Block::Image {
+@@ -11471,6 +11573,7 @@ impl NoteCraftApp {
+                     ed.rebuild_body();
+                     Self::mark_dirty_from_blocks(ed);
+                     ed.attachments = notecraft_store::assets::list(dir);
++                    Self::remember_edit(ed);
+                     self.save_block_marks(marks);
+                 }
+                 self.say(crate::i18n::format_message_id(
+@@ -12300,6 +12403,10 @@ impl NoteCraftApp {
+     /// `moving`: boxes moved by the press of the pointer that went down then, and nothing else
+     /// changed. The frames of one drag fold into one step.
+     fn remember(ed: &mut Editor, edit: bool, moving: Option<u64>) {
++        Self::remember_inner(ed, edit, moving, false);
++    }
++
++    fn remember_inner(ed: &mut Editor, edit: bool, moving: Option<u64>, fresh_typing: bool) {
+         let same = ed.history.here().is_some_and(|s| s.body == ed.body && s.blocks == ed.blocks && s.boxes == ed.boxes);
+         if same || {
+             // Only the cursor's place on open paper came or went: the page is the one remembered.
+@@ -12319,6 +12426,7 @@ impl NoteCraftApp {
+         let shape = ed.history.here().is_some_and(|s| s.blocks.len() == ed.blocks.len());
+         let kind = match (moving, shape, here, was) {
+             (Some(press), ..) => crate::history::Kind::Moving(press),
++            (None, _, Some(a), _) if !edit && fresh_typing => crate::history::Kind::Typing(a),
+             (None, true, Some(a), was) if !edit && was.is_none_or(|b| a == b) => crate::history::Kind::Typing(a),
+             _ => crate::history::Kind::Edit,
+         };
+@@ -14214,7 +14322,7 @@ impl NoteCraftApp {
                          && !matches!(e, egui::Event::Key { key: Key::C | Key::X, modifiers, .. } if modifiers.command || modifiers.ctrl)
                  })
              });
@@ -2206,7 +2284,7 @@ diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
              if !(paste || all) {
                  return;
              }
-@@ -14240,10 +14319,10 @@ impl NoteCraftApp {
+@@ -14240,10 +14348,10 @@ impl NoteCraftApp {
          }
          let ours = self.words_are_ours();
          if copy && ours && !handled_page_clipboard {
@@ -2219,7 +2297,7 @@ diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
          }
          // A screenshot has no text for egui's text widget to consume. Route every Ctrl+V
          // through the same paste path; it reads the image clipboard exactly once. Probing
-@@ -14460,8 +14539,285 @@ impl NoteCraftApp {
+@@ -14460,8 +14568,285 @@ impl NoteCraftApp {
          self.say(crate::tl_id!("ui.paragraph_selected"));
      }
  
@@ -2506,7 +2584,7 @@ diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
          let cut = which == "cut" && ed.writable && !ed.locked;
          // A selection that runs across blocks is not any one block's, so it is taken from
          // the blocks themselves. Cut takes the words out and joins what is left.
-@@ -14472,23 +14828,53 @@ impl NoteCraftApp {
+@@ -14472,23 +14857,53 @@ impl NoteCraftApp {
                  return;
              }
              let Some(copied) = pageedit::copied_span(&ed.blocks, open) else { return };
@@ -2576,7 +2654,7 @@ diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
              }
              self.say(if cut { crate::tl_id!("ui.cut") } else { crate::tl_id!("ui.copied") });
              return;
-@@ -14506,22 +14892,59 @@ impl NoteCraftApp {
+@@ -14506,22 +14921,59 @@ impl NoteCraftApp {
              return;
          }
          let Some(copied) = ed.blocks.get(caret.block).and_then(|block| caret.copied_blocks(block)) else { return };
@@ -2651,7 +2729,7 @@ diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
          }
          self.say(if cut { crate::tl_id!("ui.cut") } else { crate::tl_id!("ui.copied") });
      }
-@@ -17229,6 +17652,8 @@ impl NoteCraftApp {
+@@ -17229,6 +17681,8 @@ impl NoteCraftApp {
          let mut code = std::mem::take(&mut self.code);
          let mut save_cols: Option<(String, String)> = None;
          let mut save_justified: Option<(String, String)> = None;
@@ -2660,7 +2738,15 @@ diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
          // A link clicked in the page this frame, followed once the page's borrow is over.
          let mut follow: Option<String> = None;
          // The drawing on this page is lent to the block that holds it, and written back
-@@ -17529,6 +17954,12 @@
+@@ -17282,6 +17736,7 @@ impl NoteCraftApp {
+             let height = ui.available_height();
+             // How far the page's content reaches sideways on screen this frame (issue #188).
+             let mut page_span: Option<(f32, f32)> = None;
++            let mut ephemeral_committed = false;
+             // The page itself. Without the source beside it the page is a readable column,
+             // the way a page looks in OneNote or Word, and a click puts the caret in it.
+             let mut page = |ui: &mut Ui,
+@@ -17529,6 +17984,12 @@ impl NoteCraftApp {
                                      self.page_scroll_strip,
                                  )
                              };
@@ -2673,7 +2759,7 @@ diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
                              moved.changed.columns |= group_columns;
                              moved.justified |= group_justified;
                              moved.changed.blocks |= group_deleted;
-@@ -17671,10 +18102,11 @@ impl NoteCraftApp {
+@@ -17671,10 +18132,11 @@ impl NoteCraftApp {
                              if let Some(pad) = pad.as_mut() {
                                  widen_to_groups(ui.ctx(), &ed.dir, &ed.boxes, !ink_owns_canvas && ed.caret.is_some(), pad);
                              }
@@ -2689,7 +2775,26 @@ diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
                              }
                              // The ink of a page sits over its words, anywhere on it, the
                              // way a pen on paper does. It goes on after them so a press
-@@ -17902,6 +18334,53 @@ impl NoteCraftApp {
+@@ -17718,6 +18180,9 @@ impl NoteCraftApp {
+                                 ed.rebuild_body();
+                                 *from_blocks = true;
+                             }
++                            if moved.ephemeral_committed {
++                                ephemeral_committed = true;
++                            }
+                             ed.content_bottom = Some(moved.bottom);
+                             ed.shown_widths = std::mem::take(&mut moved.shown_widths);
+                             if moved.boxes {
+@@ -17886,7 +18351,7 @@ impl NoteCraftApp {
+                 // Boxes moved while the pointer is held: one drag, one step.
+                 let press = ui.input(|i| (i.pointer.any_down() || i.pointer.any_released()).then(|| i.pointer.press_start_time()).flatten());
+                 let moving = (boxes_moved && !changed && !from_blocks).then_some(press).flatten().map(f64::to_bits);
+-                Self::remember(ed, false, moving);
++                Self::remember_inner(ed, false, moving, ephemeral_committed);
+             }
+             // A column was dragged wider or narrower. Widths are layout, like the boxes,
+             // so they go into the page's own file beside them.
+@@ -17902,6 +18367,53 @@ impl NoteCraftApp {
              }
          }
          self.cursor = cursor;
@@ -2743,7 +2848,7 @@ diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
          if let Some((path, line)) = save_cols {
              self.run("page.columns", &params(&[("path", &path), ("widths", &line)]));
          }
-@@ -17949,7 +18428,7 @@ impl NoteCraftApp {
+@@ -17949,7 +18461,7 @@ impl NoteCraftApp {
                      {
                          self.browse(crate::tl_id!("ui.add_file_to_this_page"), crate::browse::Want::File(Vec::new()), None, Picked::Attach { dir });
                      } else if let Some(dir) = self.editor.as_ref().map(|ed| ed.dir.clone())
@@ -2752,7 +2857,21 @@ diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
                      {
                          self.dialog = Some(Dialog::FileOptions { dir, files: vec![file] });
                      }
-@@ -21756,13 +22235,23 @@ impl NoteCraftApp {
+@@ -21130,11 +21642,13 @@ impl NoteCraftApp {
+                 Ok(json!({}))
+             }
+             "ui.undo" => {
++                crate::containers::clear_ephemeral_blank(ctx);
+                 self.undo();
+                 ctx.request_repaint();
+                 Ok(json!({}))
+             }
+             "ui.redo" => {
++                crate::containers::clear_ephemeral_blank(ctx);
+                 self.redo();
+                 ctx.request_repaint();
+                 Ok(json!({}))
+@@ -21756,13 +22270,23 @@ impl NoteCraftApp {
              self.dock_pending = false;
              self.toggle_dock(ctx);
          }
@@ -2780,7 +2899,7 @@ diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
              }
          }
          // A search result's page opened from a synced folder: its words are found once it is in.
-@@ -21862,7 +22351,7 @@ impl NoteCraftApp {
+@@ -21862,7 +22386,7 @@ impl NoteCraftApp {
          // Taken before any widget sees them: a text box has an undo of its own that
          // knows only about the letters in that one box, and the page's undo has to be the
          // one that answers, or Ctrl+Z would mean two different things on one page.
@@ -2789,7 +2908,20 @@ diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
          // Not while a dialog is open: it owns the keyboard, and the page behind it must not
          // change unseen (issue #262: Ctrl+Z undid and saved an edit behind Insert symbol). A
          // text box in the dialog keeps its own undo.
-@@ -25223,6 +25712,835 @@ mod literal_formatting_tests {
+@@ -21873,10 +22397,12 @@ impl NoteCraftApp {
+         let page_history = page_keys && !ctx.memory(|m| m.has_focus(title_id));
+         if page_history && ctx.input_mut(|i| i.consume_key(ctrl_shift, Key::Z) || i.consume_key(Modifiers::COMMAND, Key::Y)) {
+             // The ink's as well as the page's, whichever Undo took back.
++            crate::containers::clear_ephemeral_blank(ctx);
+             self.redo();
+         } else if page_history && ctx.input_mut(|i| i.consume_key(Modifiers::COMMAND, Key::Z)) {
+             // The ink's changes as well as the page's: whichever was last, or both when one
+             // press made them together.
++            crate::containers::clear_ephemeral_blank(ctx);
+             self.undo();
+         }
+         // Ctrl+F, and OneNote's Ctrl+E, go to the search box. Taken before the page sees
+@@ -25223,6 +25749,835 @@ mod literal_formatting_tests {
          );
      }
  
@@ -3625,7 +3757,7 @@ diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
      #[test]
      fn editor_review_fixes_unchanged_link_label_ending_in_backslash() {
          let words = r"C:\Temp\";
-@@ -27521,3 +28839,24 @@ impl NoteCraftApp {
+@@ -27521,3 +28876,24 @@ impl NoteCraftApp {
          Value::Null
      }
  }
@@ -3855,7 +3987,7 @@ index de63a6f..d19637d 100644
 +// Playground's browser build: files (patches/onenote.yaml).
 +#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
 diff --git a/crates/ui-egui/src/containers.rs b/crates/ui-egui/src/containers.rs
-index 1249bf2..c88ee9d 100644
+index 1249bf2a..6f7c3024 100644
 --- a/crates/ui-egui/src/containers.rs
 +++ b/crates/ui-egui/src/containers.rs
 @@ -306,12 +306,23 @@ pub fn drop_if_blank(blocks: &mut Vec<Block>, boxes: &mut Vec<Container>, caret:
@@ -3882,7 +4014,122 @@ index 1249bf2..c88ee9d 100644
      pub changed: Changed,
      /// True when a container was moved, resized, added or removed.
      pub boxes: bool,
-@@ -1223,8 +1234,11 @@ pub fn show(
+@@ -346,6 +357,8 @@ pub struct Moved {
+     /// How far, in page points, the selected boxes were dragged this frame: ink picked up with
+     /// them follows.
+     pub selected_shift: Option<(f32, f32)>,
++    /// True when an ephemeral trailing paragraph below a non-text block received real content.
++    pub ephemeral_committed: bool,
+ }
+ 
+ /// Draws the page as containers. `boxes` is adjusted in place when one is dragged, resized
+@@ -409,13 +422,15 @@ pub fn show(
+             let kept: Vec<_> = selected_boxes(ui.ctx(), page_dir).into_iter().filter_map(|i| index_after_removal(i, left)).collect();
+             select_boxes(ui.ctx(), page_dir, &kept);
+             out.changed.columns |= cols.remove_blocks(gone.clone());
+-            out.justified |= justified.remove_blocks(gone);
++            out.justified |= justified.remove_blocks(gone.clone());
+             out.changed.blocks = true;
+             out.changed.caret = true;
+             out.boxes = true;
+             ui.ctx().request_repaint();
++            shift_ephemeral_blank_after_removal(ui, &page_key, &gone, blocks.len());
+         }
+     }
++    out.ephemeral_committed |= cleanup_ephemeral_blank(ui, blocks, boxes, caret, cols, justified, &page_key);
+ 
+     // Which container the caret is in, so that a block added or removed inside it is
+     // counted against the right one.
+@@ -502,19 +517,26 @@ pub fn show(
+     // can be dragged out there, and since the canvas scrolls sideways a click there is as much a
+     // click on open paper as one on the page. Only the click target is wider; the page's own
+     // layout, which the space under the boxes is allocated in, keeps the page's width.
++    let open_left = (area.min.x - 3.0).max(ui.clip_rect().min.x);
+     let open_right = ui.clip_rect().max.x.max(area.max.x);
+     // And down as far as the window shows: the page scrolls, and `area` is about one view tall
+     // from the top of the scrolled page, so once it was scrolled the paper beside a tall box ran
+     // out partway down the window.
+     let open_bottom = (area.min.y + area.height().min(20_000.0)).max(ui.clip_rect().max.y);
+-    let paper = ui.interact(Rect::from_min_max(area.min, pos2(open_right, open_bottom)), ui.id().with("open-paper"), Sense::click());
++    let paper = ui.interact(Rect::from_min_max(pos2(open_left, area.min.y), pos2(open_right, open_bottom)), ui.id().with("open-paper"), Sense::click());
+     let selection_was_up = sel.is_some() || menu_at.is_some() || !group.is_empty();
++    let menu_was_up = crate::pagemenu::is_open(ui.ctx()) || crate::imagemenu::state(ui.ctx()).is_some();
+     // The press can dismiss a selected box one frame before the release completes the click.
+     let paper_press_id = ui.id().with(("paper-press-dismisses-selection", &page_key));
++    let menu_press_id = ui.id().with(("paper-press-dismisses-menu", &page_key));
+     if ui.input(|i| i.pointer.primary_pressed()) {
+-        ui.data_mut(|d| d.insert_temp(paper_press_id, selection_was_up));
++        ui.data_mut(|d| {
++            d.insert_temp(paper_press_id, selection_was_up);
++            d.insert_temp(menu_press_id, menu_was_up);
++        });
+     }
+     let paper_click_only_dismisses = selection_was_up || ui.data(|d| d.get_temp::<bool>(paper_press_id).unwrap_or_default());
++    let margin_click_dismisses = paper_click_only_dismisses || menu_was_up || ui.data(|d| d.get_temp::<bool>(menu_press_id).unwrap_or_default());
+     // A page with nothing on it shows nothing, which looks like a page that did not load. Say what
+     // to do: the paper takes a click, and the words start where it was made.
+     if blocks.is_empty() && caret.is_none() {
+@@ -551,7 +573,14 @@ pub fn show(
+         return out;
+     }
+     let mut frames: Vec<Rect> = Vec::with_capacity(boxes.len());
++    let mut targets: Vec<BoxClickTarget> = Vec::with_capacity(boxes.len());
+     let mut edges: Vec<usize> = Vec::new();
++    let frame_nr = ui.ctx().cumulative_frame_nr();
++    let margin_handled_id = ui.id().with(("margin-click-frame", &page_key));
++    let margin_already_handled = ui.data(|d| d.get_temp::<u64>(margin_handled_id)) == Some(frame_nr);
++    let plain_mods = !ui.input(|i| i.modifiers.shift || i.modifiers.command || i.modifiers.ctrl || i.modifiers.alt);
++    let plain_paper_click =
++        (paper.clicked() && !margin_click_dismisses && plain_mods && !margin_already_handled).then(|| paper.interact_pointer_pos()).flatten();
+ 
+     let backgrounds = paint_background_boxes(ui, area, blocks, boxes, page_dir, t, page, zoom);
+ 
+@@ -582,6 +611,7 @@ pub fn show(
+         if let Some(frame) = background {
+             out.shown_widths.push(b.width);
+             frames.push(Rect::NOTHING);
++            targets.push(BoxClickTarget::default());
+             bottom = bottom.max(frame.max.y);
+             right = right.max(frame.max.x);
+             filled_bottom = filled_bottom.max(frame.max.y);
+@@ -615,6 +645,14 @@ pub fn show(
+         child.spacing_mut().item_spacing.y *= zoom;
+         // The header of the first block is already drawn above the bar, so the blocks skip it.
+         ui.data_mut(|d| d.insert_temp(crate::block_emoji::box_first_header_id(), first_drawn));
++        if let Some(click_pos) = plain_paper_click
++            && !image_object
++            && !range.is_empty()
++            && click_pos.x >= at.x - 3.0
++            && click_pos.x < inner.min.x
++        {
++            pageedit::arm_left_margin_probe(ui.ctx(), click_pos.y);
++        }
+         let changed = pageedit::show_blocks(
+             &mut child,
+             blocks,
+@@ -630,6 +668,7 @@ pub fn show(
+             zoom,
+             !resize_owns_drag,
+         );
++        let left_hit = pageedit::take_left_margin_hit(ui.ctx());
+         ui.data_mut(|d| d.remove::<Option<usize>>(crate::block_emoji::box_first_header_id()));
+         out.changed.blocks |= changed.blocks;
+         out.changed.caret |= changed.caret;
+@@ -682,6 +721,13 @@ pub fn show(
+         let frame_at = pos2(at.x, at.y + handle);
+         let frame = Rect::from_min_size(frame_at, vec2(width * zoom + 2.0 * pad, used + pad));
+         frames.push(frame);
++        targets.push(BoxClickTarget {
++            content_bottom: child.min_rect().max.y,
++            inner_x: inner.min.x,
++            image_object,
++            date_only: range.len() == 1 && pageedit::is_page_stamp(blocks, range.start),
++            left_hit,
++        });
+         bottom = bottom.max(frame.max.y);
+         right = right.max(frame.max.x);
+         let holds_nothing = holds_nothing(blocks, &range);
+@@ -1223,8 +1269,11 @@ pub fn show(
              let html = notecraft_formats::render::blocks_to_html(held);
              let text = notecraft_formats::render::blocks_to_text(held);
              out.copy = Some((html, text));
@@ -3896,7 +4143,7 @@ index 1249bf2..c88ee9d 100644
              }
          }
      }
-@@ -1248,7 +1262,10 @@ pub fn show(
+@@ -1248,7 +1297,10 @@ pub fn show(
              floating::menu_heading(menu, crate::tl_id!("ui.this_box"), t);
              if floating::menu_row(menu, Some(Glyph::Mark(Mark::Cut)), crate::tl_id!("ui.cut"), t).clicked() {
                  copy = true;
@@ -3908,7 +4155,7 @@ index 1249bf2..c88ee9d 100644
                  picked = true;
              }
              if floating::menu_row(menu, Some(Glyph::Mark(Mark::Copy)), crate::tl_id!("ui.copy"), t).clicked() {
-@@ -1577,6 +1594,8 @@ pub fn show(
+@@ -1577,6 +1629,8 @@ pub fn show(
          }
      }
      if deleted_selection {
@@ -3917,6 +4164,275 @@ index 1249bf2..c88ee9d 100644
          out.changed.blocks = true;
          out.changed.caret = true;
          out.boxes = true;
+@@ -1629,12 +1683,87 @@ pub fn show(
+     // is under them: allocated at the cursor it would sit on top of the first container and
+     // take every click meant for a block.
+     ui.allocate_rect(Rect::from_min_max(area.min, pos2(area.max.x, bottom)), Sense::hover());
++    let rest = (area.max.y - bottom).max(40.0);
++    let under = Rect::from_min_size(pos2(area.min.x, bottom), vec2(area.width(), rest.max(260.0)));
++    // The room under the boxes is allocated at the page's width, so the page scrolls as it did,
++    // and takes clicks from there to the canvas's right edge.
++    ui.allocate_rect(under, Sense::hover());
++    // The click target goes on down to the bottom of the window as well (#796): `area` is about one
++    // view tall from the top of the page, so on a page that ink has made longer, scrolled down to
++    // its new bottom, the room under the boxes ended above the view and a click there did nothing.
++    // Only the target grows; the room allocated stays as it was, so the page does not grow with it.
++    let below_bottom = under.max.y.max(open_bottom);
++    let below = ui.interact(Rect::from_min_max(pos2(open_left, under.min.y), pos2(open_right, below_bottom)), ui.id().with("open-paper-below"), Sense::click());
++
++    let plain_click_at = if !margin_already_handled && !margin_click_dismisses && plain_mods {
++        paper.clicked().then(|| paper.interact_pointer_pos()).flatten().or_else(|| below.clicked().then(|| below.interact_pointer_pos()).flatten())
++    } else {
++        None
++    };
++    let mut margin_click_consumed = margin_already_handled;
++    if let Some(at) = plain_click_at
++        && let Some(i) = nearest_box_rim(&frames, at)
++    {
++        margin_click_consumed = true;
++        ui.data_mut(|d| d.insert_temp(margin_handled_id, frame_nr));
++        let target = targets[i];
++        let range = container::blocks_of(boxes, i);
++        if !target.date_only && !range.is_empty() {
++            if !target.image_object && at.y <= target.content_bottom {
++                if let Some(hit) = target.left_hit {
++                    ui.data_mut(|d| {
++                        d.remove::<(usize, String, String)>(selected_object_id());
++                        d.remove::<(usize, String)>(selected_image_id());
++                    });
++                    pageedit::focus_block_caret(ui.ctx(), blocks, caret, hit.block, Some(hit.char_at), hit.active_id);
++                    out.changed.caret = true;
++                    ui.ctx().request_repaint();
++                }
++            } else if at.y > target.content_bottom {
++                let last = range.end.saturating_sub(1);
++                ui.data_mut(|d| {
++                    d.remove::<(usize, String, String)>(selected_object_id());
++                    d.remove::<(usize, String)>(selected_image_id());
++                });
++                if blocks.get(last).is_some_and(pageedit::is_text_caret_block) {
++                    let active_id = caret.as_ref().filter(|c| c.block == last && c.cell.is_none()).and_then(|_| pageedit::caret_widget(ui.ctx()));
++                    pageedit::focus_block_caret(ui.ctx(), blocks, caret, last, None, active_id);
++                    out.changed.caret = true;
++                    ui.ctx().request_repaint();
++                } else {
++                    let at_idx = range.end.min(blocks.len());
++                    blocks.insert(at_idx, Block::Paragraph(Vec::new(), Vec::new()));
++                    cols.insert_block(at_idx);
++                    justified.insert_block(at_idx);
++                    if let Some(c) = boxes.get_mut(i) {
++                        c.blocks += 1;
++                    }
++                    set_ephemeral_blank(ui, at_idx, &page_key, blocks.len());
++                    *caret = Some(pageedit::Caret {
++                        block: at_idx,
++                        text: String::new(),
++                        focus: true,
++                        selection: (0, 0),
++                        place: None,
++                        cell: None,
++                        span: None,
++                        inline: None,
++                    });
++                    out.changed.caret = true;
++                    ui.ctx().request_repaint();
++                }
++            }
++        }
++    }
++
+     // Open paper beside or between the boxes: a click there starts a box of its own where the pointer
+     // is, as it does under them. It does nothing when it only lets go of a selected box or a menu,
+     // or when it landed in a box's own margin.
+-    if paper.clicked()
++    if !margin_click_consumed
++        && paper.clicked()
+         && !paper_click_only_dismisses
+         && let Some(at) = paper.interact_pointer_pos()
++        && at.x >= area.min.x
+         && at.y < bottom
+         && !frames.iter().any(|f| f.expand(3.0).contains(at))
+     {
+@@ -1645,24 +1774,22 @@ pub fn show(
+         out.boxes = true;
+         ui.ctx().request_repaint();
+     }
+-    if paper.hovered() && at_open_paper(ui, &frames) {
++    if paper.hovered()
++        && ((pointer.is_some_and(|p| p.x >= area.min.x) && at_open_paper(ui, &frames))
++            || pointer.is_some_and(|p| {
++                nearest_box_rim(&frames, p).is_some_and(|i| {
++                    let t = targets[i];
++                    !t.date_only && ((p.y > t.content_bottom) || (!t.image_object && p.x < t.inner_x && p.y <= t.content_bottom))
++                })
++            }))
++    {
+         ui.ctx().set_cursor_icon(egui::CursorIcon::Text);
+     }
+-    // Bare page: a click starts a box of its own where the pointer is, which is how
+-    // OneNote treats a click on open paper - the words begin where you pointed, not at
+-    // the end of whatever was written last.
+-    let rest = (area.max.y - bottom).max(40.0);
+-    let under = Rect::from_min_size(pos2(area.min.x, bottom), vec2(area.width(), rest.max(260.0)));
+-    // The room under the boxes is allocated at the page's width, so the page scrolls as it did,
+-    // and takes clicks from there to the canvas's right edge.
+-    ui.allocate_rect(under, Sense::hover());
+-    // The click target goes on down to the bottom of the window as well (#796): `area` is about one
+-    // view tall from the top of the page, so on a page that ink has made longer, scrolled down to
+-    // its new bottom, the room under the boxes ended above the view and a click there did nothing.
+-    // Only the target grows; the room allocated stays as it was, so the page does not grow with it.
+-    let below_bottom = under.max.y.max(open_bottom);
+-    let below = ui.interact(Rect::from_min_max(under.min, pos2(open_right, below_bottom)), ui.id().with("open-paper-below"), Sense::click());
+-    if below.clicked() && !paper_click_only_dismisses {
++    if !margin_click_consumed
++        && below.clicked()
++        && !paper_click_only_dismisses
++        && below.interact_pointer_pos().is_none_or(|at| at.x >= area.min.x)
++    {
+         out.changed.caret = true;
+         match below.interact_pointer_pos() {
+             Some(at) => {
+@@ -1717,12 +1844,14 @@ pub fn show(
+             d.remove::<(usize, usize, usize, usize)>(words_id());
+         });
+         out.changed.columns |= cols.remove_blocks(gone.clone());
+-        out.justified |= justified.remove_blocks(gone);
++        out.justified |= justified.remove_blocks(gone.clone());
+         out.changed.blocks = true;
+         out.changed.caret = true;
+         out.boxes = true;
+         ui.ctx().request_repaint();
++        shift_ephemeral_blank_after_removal(ui, &page_key, &gone, blocks.len());
+     }
++    out.ephemeral_committed |= cleanup_ephemeral_blank(ui, blocks, boxes, caret, cols, justified, &page_key);
+ 
+     // The boxes of a group move together: one was dragged by its strip, the others follow it.
+     if let Some((moved, dx, dy)) = group_shift {
+@@ -2496,6 +2625,124 @@ fn at_open_paper(ui: &Ui, frames: &[Rect]) -> bool {
+     ui.ctx().pointer_latest_pos().is_some_and(|p| !frames.iter().any(|f| f.expand(3.0).contains(p)))
+ }
+ 
++#[derive(Clone, Copy, Default)]
++struct BoxClickTarget {
++    content_bottom: f32,
++    inner_x: f32,
++    image_object: bool,
++    date_only: bool,
++    left_hit: Option<pageedit::LeftEdgeHit>,
++}
++
++fn rect_dist_sq(p: Pos2, r: Rect) -> f32 {
++    let dx = if p.x < r.min.x {
++        r.min.x - p.x
++    } else if p.x > r.max.x {
++        p.x - r.max.x
++    } else {
++        0.0
++    };
++    let dy = if p.y < r.min.y {
++        r.min.y - p.y
++    } else if p.y > r.max.y {
++        p.y - r.max.y
++    } else {
++        0.0
++    };
++    dx * dx + dy * dy
++}
++
++fn nearest_box_rim(frames: &[Rect], at: Pos2) -> Option<usize> {
++    let mut best: Option<(f32, usize)> = None;
++    for (i, frame) in frames.iter().enumerate() {
++        if *frame == Rect::NOTHING || at.y < frame.min.y || !frame.expand(3.0).contains(at) {
++            continue;
++        }
++        let d = rect_dist_sq(at, *frame);
++        if best.is_none_or(|(bd, _)| d <= bd) {
++            best = Some((d, i));
++        }
++    }
++    best.map(|(_, i)| i)
++}
++
++fn ephemeral_blank_id() -> Id {
++    Id::new("containers-ephemeral-blank")
++}
++
++pub(crate) fn clear_ephemeral_blank(ctx: &egui::Context) {
++    ctx.data_mut(|d| d.remove::<(usize, String, usize)>(ephemeral_blank_id()));
++}
++
++fn set_ephemeral_blank(ui: &Ui, block: usize, page_key: &str, blocks_len: usize) {
++    ui.data_mut(|d| d.insert_temp(ephemeral_blank_id(), (block, page_key.to_owned(), blocks_len)));
++}
++
++fn shift_ephemeral_blank_after_removal(ui: &Ui, page_key: &str, gone: &std::ops::Range<usize>, blocks_len: usize) {
++    let cur = ui.data(|d| d.get_temp::<(usize, String, usize)>(ephemeral_blank_id()));
++    if let Some((ephem, key, _)) = cur
++        && key == page_key
++    {
++        if gone.contains(&ephem) {
++            ui.data_mut(|d| d.remove::<(usize, String, usize)>(ephemeral_blank_id()));
++        } else if ephem >= gone.end {
++            set_ephemeral_blank(ui, ephem - gone.len(), page_key, blocks_len);
++        } else {
++            set_ephemeral_blank(ui, ephem, page_key, blocks_len);
++        }
++    }
++}
++
++fn cleanup_ephemeral_blank(
++    ui: &Ui,
++    blocks: &mut Vec<Block>,
++    boxes: &mut [Container],
++    caret: &mut Option<Caret>,
++    cols: &mut notecraft_model::tablecols::Widths,
++    justified: &mut notecraft_model::justify::Justified,
++    page_key: &str,
++) -> bool {
++    let cur = ui.data(|d| d.get_temp::<(usize, String, usize)>(ephemeral_blank_id()));
++    let Some((ephem, key, expected_len)) = cur else { return false };
++    if key != page_key || ephem >= blocks.len() || blocks.len() != expected_len {
++        ui.data_mut(|d| d.remove::<(usize, String, usize)>(ephemeral_blank_id()));
++        return false;
++    }
++    let still_blank = matches!(&blocks[ephem], Block::Paragraph(..)) && crate::preview::is_blank(&blocks[ephem]);
++    if !still_blank {
++        ui.data_mut(|d| d.remove::<(usize, String, usize)>(ephemeral_blank_id()));
++        return true;
++    }
++    if caret.as_ref().is_some_and(|c| c.block == ephem) {
++        return false;
++    }
++    ui.data_mut(|d| d.remove::<(usize, String, usize)>(ephemeral_blank_id()));
++    let Some((ci, _)) = container::place(boxes, ephem) else { return false };
++    blocks.remove(ephem);
++    boxes[ci].blocks = boxes[ci].blocks.saturating_sub(1);
++    let _ = cols.remove_blocks(ephem..ephem + 1);
++    let _ = justified.remove_blocks(ephem..ephem + 1);
++    if let Some(c) = caret.as_mut()
++        && c.block > ephem
++    {
++        c.block -= 1;
++        c.focus = true;
++    }
++    ui.data_mut(|d| {
++        if let Some((b, kind, on)) = d.get_temp::<(usize, String, String)>(selected_object_id())
++            && b > ephem
++        {
++            d.insert_temp(selected_object_id(), (b - 1, kind, on));
++        }
++        if let Some((b, on)) = d.get_temp::<(usize, String)>(selected_image_id())
++            && b > ephem
++        {
++            d.insert_temp(selected_image_id(), (b - 1, on));
++        }
++    });
++    false
++}
++
+ /// Where a box started by a click at `at` on open paper goes, in the page's own points: its words
+ /// begin under the pointer. The page is drawn at `zoom` from `area`'s corner, so the distance on
+ /// the screen is divided by it; taken as it was, a click at any zoom but 100 % put the box (and the
 diff --git a/crates/ui-egui/src/fonts.rs b/crates/ui-egui/src/fonts.rs
 index 0b47d32..43bd5ad 100644
 --- a/crates/ui-egui/src/fonts.rs
@@ -3974,9 +4490,10 @@ index 669ba05..9dabcee 100644
 +// Playground's browser build: files (patches/onenote.yaml).
 +#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
 diff --git a/crates/ui-egui/src/pageedit.rs b/crates/ui-egui/src/pageedit.rs
+index c07b60cd..3380b211 100644
 --- a/crates/ui-egui/src/pageedit.rs
 +++ b/crates/ui-egui/src/pageedit.rs
-@@ -1845,6 +1845,8 @@
+@@ -1845,6 +1845,8 @@ fn table(
                                  let Some(caret) = caret.as_mut() else { return };
                                  caret.ensure_inline(block);
                                  let id = ui.make_persistent_id(("table-cell", i, r, c));
@@ -3985,7 +4502,7 @@ diff --git a/crates/ui-egui/src/pageedit.rs b/crates/ui-egui/src/pageedit.rs
                                  changed.mark = formatting_key(ui, id);
                                  // The cell's words are drawn with their formatting, the way
                                  // the finished cell beside them is; the buffer stays the
-@@ -2184,6 +2186,40 @@
+@@ -2184,6 +2186,106 @@ pub(crate) fn caret_widget(ctx: &egui::Context) -> Option<egui::Id> {
      ctx.data(|d| d.get_temp::<egui::Id>(key))
  }
  
@@ -4023,10 +4540,86 @@ diff --git a/crates/ui-egui/src/pageedit.rs b/crates/ui-egui/src/pageedit.rs
 +    caret.focus = false;
 +}
 +
++#[derive(Clone, Copy, Debug, Default)]
++pub(crate) struct LeftEdgeHit {
++    pub block: usize,
++    pub char_at: usize,
++    pub active_id: Option<egui::Id>,
++}
++
++fn left_margin_probe_id(ctx: &egui::Context) -> egui::Id {
++    egui::Id::new(("page-left-margin-probe", ctx.viewport_id()))
++}
++
++fn left_margin_hit_id(ctx: &egui::Context) -> egui::Id {
++    egui::Id::new(("page-left-margin-hit", ctx.viewport_id()))
++}
++
++pub(crate) fn arm_left_margin_probe(ctx: &egui::Context, y: f32) {
++    let probe = left_margin_probe_id(ctx);
++    let hit = left_margin_hit_id(ctx);
++    ctx.data_mut(|d| {
++        d.insert_temp(probe, y);
++        d.remove::<LeftEdgeHit>(hit);
++    });
++}
++
++pub(crate) fn take_left_margin_hit(ctx: &egui::Context) -> Option<LeftEdgeHit> {
++    let hit = left_margin_hit_id(ctx);
++    ctx.data_mut(|d| d.remove_temp::<LeftEdgeHit>(hit))
++}
++
++pub(crate) fn is_text_caret_block(block: &Block) -> bool {
++    matches!(
++        block,
++        Block::Paragraph(..)
++            | Block::Heading { .. }
++            | Block::Quote(..)
++            | Block::Item { .. }
++            | Block::Code { .. }
++            | Block::MathBlock(..)
++    )
++}
++
++pub(crate) fn focus_block_caret(
++    ctx: &egui::Context,
++    blocks: &mut Vec<Block>,
++    caret: &mut Option<Caret>,
++    block: usize,
++    place: Option<usize>,
++    active_id: Option<egui::Id>,
++) -> bool {
++    if !blocks.get(block).is_some_and(is_text_caret_block) {
++        return false;
++    }
++    let mut changed = Changed::default();
++    apply(Action::MoveTo(block, place), blocks, caret, &mut changed);
++    if let (Some(id), Some(c)) = (active_id, caret.as_mut()) {
++        let len = c.text.chars().count();
++        let at = c.place.unwrap_or(len).min(len);
++        let mut state = egui::TextEdit::load_state(ctx, id).unwrap_or_default();
++        state.cursor.set_char_range(Some(egui::text::CCursorRange::one(CCursor::new(at))));
++        state.store(ctx, id);
++        c.selection = (at, at);
++        ctx.memory_mut(|m| m.request_focus(id));
++    }
++    changed.caret
++}
++
  /// egui blinks a text cursor from the last time the field itself was clicked or typed in. A field
  /// NoteCraft puts the caret in (a click on open paper starting a box, an arrow from the line
  /// above) has no such time, so its cursor could stay dark for up to half a blink after the click,
-@@ -3547,6 +3583,8 @@
+@@ -3126,6 +3228,9 @@ pub fn show_blocks(
+     // Find on this page (issue #526): every place the words are, lit, the current one more so.
+     // The words spelt wrong (issue #276), underlined while the spelling pane is open.
+     let (found, spelt) = ui.data(|d| (d.get_temp::<FindMarks>(find_id), d.get_temp::<SpellMarks>(spell_id)));
++    let left_probe_id = left_margin_probe_id(ui.ctx());
++    let probe_y = ui.data_mut(|d| d.remove_temp::<f32>(left_probe_id));
++    let mut best_left_hit: Option<(f32, LeftEdgeHit)> = None;
+     for i in range.start..range.end.min(count) {
+         let Some(block) = blocks.get(i).cloned() else { continue };
+         // The title area above the page is already showing this; see `is_title_echo`.
+@@ -3547,6 +3652,8 @@ pub fn show_blocks(
                              let restore = restore_selection_id(ui.ctx());
                              ui.data_mut(|d| d.insert_temp(restore, (i, c.selection.0, c.selection.1)));
                          }
@@ -4035,6 +4628,77 @@ diff --git a/crates/ui-egui/src/pageedit.rs b/crates/ui-egui/src/pageedit.rs
                          let at = (i, c.text.clone(), c.selection);
                          note_caret_widget(ui.ctx(), id);
                          steady_blink(ui, (at.0, &at.1, at.2), |ui| {
+@@ -3637,6 +3744,27 @@ pub fn show_blocks(
+             if let Some(sel) = selection {
+                 c.selection = sel;
+             }
++            if let Some(y) = probe_y
++                && is_text_caret_block(&block)
++                && y >= resp.rect.min.y - 3.0
++                && y <= resp.rect.max.y + 4.0 * zoom
++            {
++                let y_dist = if y < resp.rect.min.y {
++                    resp.rect.min.y - y
++                } else if y > resp.rect.max.y {
++                    y - resp.rect.max.y
++                } else {
++                    0.0
++                };
++                if best_left_hit.is_none_or(|(best, _)| y_dist < best) {
++                    let char_at = if let Some((galley, galley_pos)) = &drawn_words {
++                        galley.cursor_from_pos(egui::vec2(0.0, y - galley_pos.y)).index.0.min(c.text.chars().count())
++                    } else {
++                        char_under(ui, &block, &resp, egui::pos2(resp.rect.min.x, y), t, page, zoom)
++                    };
++                    best_left_hit = Some((y_dist, LeftEdgeHit { block: i, char_at, active_id: Some(id) }));
++                }
++            }
+             // Ctrl+click (Cmd on a Mac) on a link while writing in the block follows it; a
+             // plain click only moves the caret, which is how Word and OneNote do it.
+             if resp.clicked()
+@@ -3916,6 +4044,31 @@ pub fn show_blocks(
+                     words_at(p).unwrap_or_else(|| char_under(ui, &block, &resp, p, t, page, zoom))
+                 }
+             };
++            if let Some(y) = probe_y
++                && is_text_caret_block(&block)
++                && y >= resp.rect.min.y - 3.0
++                && y <= resp.rect.max.y + 4.0 * zoom
++            {
++                let y_dist = if y < resp.rect.min.y {
++                    resp.rect.min.y - y
++                } else if y > resp.rect.max.y {
++                    y - resp.rect.max.y
++                } else {
++                    0.0
++                };
++                if best_left_hit.is_none_or(|(best, _)| y_dist < best) {
++                    let char_at = if display_stamp.is_some() {
++                        text_for_caret(blocks, i).chars().count()
++                    } else {
++                        let y_adj = match &out.words {
++                            Some(w) => y - (w.bounds.min.y - resp.rect.min.y),
++                            None => y,
++                        };
++                        char_under(ui, &block, &resp, egui::pos2(resp.rect.min.x, y_adj), t, page, zoom)
++                    };
++                    best_left_hit = Some((y_dist, LeftEdgeHit { block: i, char_at, active_id: None }));
++                }
++            }
+             let link_at = |ui: &Ui, p| {
+                 if let Some(at) = words_at(p) {
+                     let edit = InlineEdit::new(&block, true);
+@@ -4016,6 +4169,10 @@ pub fn show_blocks(
+     // The last block may have been written in or been a table, which never ask for the least
+     // line height left for them; nothing drawn after this is to find it.
+     preview::clear_room(ui.ctx());
++    if let Some((_, hit)) = best_left_hit {
++        let hit_id = left_margin_hit_id(ui.ctx());
++        ui.data_mut(|d| d.insert_temp(hit_id, hit));
++    }
+     if let Some(a) = action {
+         apply_keeping_widths(a, blocks, caret, &mut changed, cols, justified);
+     }
 diff --git a/crates/ui-egui/src/playground_clipboard.rs b/crates/ui-egui/src/playground_clipboard.rs
 new file mode 100644
 index 0000000..de4ac38
