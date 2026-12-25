@@ -80,14 +80,27 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
   was written to disk as `doc.saved` without modifying `doc.wb`, so `is_dirty()`
   is `false` only when the current screen matches what was written (including
   when the user edits or undoes before completion arrives).
-- Keeps at most one web Save / Save As dialog open at a time so out-of-order
-  completions cannot race; a second Save while one is open shows
-  `"Finish the open save first."` until the active save completes or aborts.
+- Tracks the single open web save by request ID, document UID, written
+  snapshot, and monotonic start time (`OpenWebSave`). A second Save while one
+  is open shows `"Finish the open save first."` until the open save finishes,
+  aborts, or expires after 15 minutes (`"The save didn't finish in time, so the
+  workbook is still unsaved."`). Outcomes only apply when their request ID
+  matches the open save; late or old-ID answers are ignored. If the
+  `agentNative.download` listener cannot be installed, no lock is taken and
+  saving falls back to an ordinary browser download.
+- Prevents `file.close`, `window.close`, and app Quit (`close_decision` /
+  `request_quit`) from treating a workbook with an open web save as clean
+  (including Save -> Edit -> Save -> Undo before completion): waits with
+  `"Waiting for the save to finish…"` and re-checks all workbooks once the save
+  settles before closing or asking. Choosing **Don't Save** drops the open save
+  record immediately.
+- When a hidden workbook's save completes while other hidden workbooks are
+  still unsaved, rebuilds the hidden-unsaved bar for the next unsaved workbook
+  instead of clearing it.
 - Uses the same full-fidelity format rule as native `file.save`
   (`FileKind::Xlsx | FileKind::Json`): exports and copies (`CSV`, `HTML`,
   `PDF`) never clear the dirty flag or change the title.
-- Ignores cancelled or interrupted downloads (releasing the in-flight save lock
-  without changing `doc.saved` or `doc.title`) and rejects any saved name
+- Ignores cancelled or interrupted downloads and rejects any saved name
   containing path separators or control characters. When an older host reports
   completion without a file name, records the saved baseline while keeping the
   existing title.
@@ -97,8 +110,11 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
 - Leaves host mode (`?host=parent` / `data-host="page"`) unchanged.
 - Includes unit tests covering completed saves with and without a chosen file
   name, Save -> Edit -> Save -> Undo-before-complete -> Redo/branching Undo,
-  single-open-save refusal and recovery after cancel, exports, rejected
-  path-like names, saves completing after switching workbooks, `DownloadBridge`
-  URL/state matching, 60 generated 10-step edit/save/complete/cancel/undo/redo/
-  switch/export sequences verifying `is_dirty() == (screen != disk)`, and real
-  `Cmd+N`, `Cmd+O`, and File-tab keytip (`F10, F, N`) keyboard events.
+  15-minute timeout + late/old-ID rejection, missing-listener plain download,
+  Close/Quit waiting and re-checking during an open save + Don't Save dropping
+  the open record, moving the hidden-unsaved bar to the next unsaved workbook,
+  single-open-save refusal and cancel recovery, exports, rejected path-like
+  names, `DownloadBridge` URL/state matching, 80 generated 12-step sequences
+  (with time passage, timeout, late answers, and Close/Quit) verifying
+  `is_dirty() == (screen != disk)`, and real `Cmd+N`, `Cmd+O`, and File-tab
+  keytip (`F10, F, N`) keyboard events.
