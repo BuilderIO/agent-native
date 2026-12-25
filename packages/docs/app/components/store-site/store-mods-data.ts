@@ -460,6 +460,26 @@ const siteClips: Record<string, ModClip> = {
       alt: "DeckCraft’s built-in Northern Lights deck in the Slide Sorter. Flag overflow lists one text box that is too tall, on slide 1. Clicking it opens the slide with that subtitle selected, its second line below the box. Then the slides come back.",
     },
   },
+  "soundcraft-select-alternates": {
+    src: "/store-preview/mods/soundcraft-select-alternates.mp4?v=d85d1c2dbe",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/soundcraft-select-alternates-result.webp?v=24927b7f4e",
+      alt: "SoundCraft’s built-in Midnight Groove project with the Keys MIDI editor open. Choosing Event and Select alternates highlights 85 alternating notes in white across the piano roll and velocity lane, then Escape clears the selection.",
+    },
+  },
+  "soundcraft-strum-chords": {
+    src: "/store-preview/mods/soundcraft-strum-chords.mp4?v=7939387cea",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/soundcraft-strum-chords-result.webp?v=f5be00e8b5",
+      alt: "SoundCraft’s built-in Midnight Groove project with the Keys MIDI editor open. Choosing Event and Strum chords opens a dialog that previews a low-to-high stagger of 36 ticks per note. Apply strum delays 120 notes, then undo restores the original chords.",
+    },
+  },
   "openslide-loop-slides": {
     src: "/store-preview/mods/openslide-loop-slides.mp4?v=6c343f584d",
     width: 1280,

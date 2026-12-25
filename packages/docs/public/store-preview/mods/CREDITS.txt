@@ -647,3 +647,13 @@ materialcraft-trace-impact.mp4
 materialcraft-trace-impact-result.webp
 materialcraft-trace-impact-result-800.webp
   Recorded in MaterialCraft 0.5.0 (MIT or Apache-2.0), Agent-Native web edition, with our Trace impact mod, using the built-in Atomic sample. We trimmed pauses and added the pointer.
+
+soundcraft-select-alternates.mp4
+soundcraft-select-alternates-result.webp
+soundcraft-select-alternates-result-800.webp
+  Recorded in SoundCraft 0.21.0 (MIT or Apache-2.0), Agent-Native web edition, with our Select alternates mod (the Strum chords command also appears in the Event menu), using the built-in Midnight Groove demo project. We trimmed pauses and added the pointer.
+
+soundcraft-strum-chords.mp4
+soundcraft-strum-chords-result.webp
+soundcraft-strum-chords-result-800.webp
+  Recorded in SoundCraft 0.21.0 (MIT or Apache-2.0), Agent-Native web edition, with our Strum chords mod (the Select alternates command also appears in the Event menu), using the built-in Midnight Groove demo project. We trimmed pauses and added the pointer.
