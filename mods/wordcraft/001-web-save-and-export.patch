@@ -1,0 +1,936 @@
+diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
+index 498beb9..56e1039 100644
+--- a/crates/ui-egui/src/app.rs
++++ b/crates/ui-egui/src/app.rs
+@@ -477,6 +477,7 @@ impl WordApp {
+         if !self.ui.backstage {
+             self.backstage_state.clear_errors();
+             self.export_error.clear();
++            self.print.pdf_error.clear();
+         }
+         let regions = self.paint_window(ui);
+         if !moved(self) {
+diff --git a/crates/ui-egui/src/app/commands.rs b/crates/ui-egui/src/app/commands.rs
+index b882e80..7fc7600 100644
+--- a/crates/ui-egui/src/app/commands.rs
++++ b/crates/ui-egui/src/app/commands.rs
+@@ -276,11 +276,19 @@ impl WordApp {
+             return r;
+         }
+         // Web: saving and exporting become downloads.
+-        if self.browser_saves() && matches!(id, "file.save" | "file.saveAs" | "file.exportPdf" | "file.exportPng") {
++        if self.browser_saves()
++            && matches!(id, "file.save" | "file.saveAs" | "file.saveTemplate" | "file.exportPdf" | "file.exportPng" | "file.printPdf")
++        {
+             let name = params.get("path").and_then(Value::as_str).map(str::to_string).unwrap_or_else(|| self.web_save_name(id));
+             // Inspect only the suffix bytes: no full-name allocation or UTF-8 slicing.
+             let has_pdf_suffix = name.as_bytes().last_chunk::<4>().is_some_and(|suffix| suffix.eq_ignore_ascii_case(b".pdf"));
+-            let name = if id == "file.exportPdf" && !has_pdf_suffix { format!("{name}.pdf") } else { name };
++            let name = if matches!(id, "file.exportPdf" | "file.printPdf") && !has_pdf_suffix {
++                format!("{name}.pdf")
++            } else if id == "file.saveTemplate" && !wordcraft_engine::cmd::user_templates::is_template_name(&name) {
++                format!("{name}.dotx")
++            } else {
++                name
++            };
+             // `copy` (File › Export, #6131) writes a copy: the document keeps its unsaved changes,
+             // its name and its save stamps, as for a PDF.
+             let as_copy = self.copy_save(id, &name, &params)?;
+@@ -318,18 +326,29 @@ impl WordApp {
+             // Word documents are encrypted with the document's password, if it has one.
+             let password =
+                 if matches!(id, "file.save" | "file.saveAs") { self.session.password.as_ref().map(wordcraft_engine::Password::as_str) } else { None };
+-            let opts = wordcraft_engine::cmd::file::export_options(&self.session, &params);
+-            let bytes = match wordcraft_engine::io::save_bytes_with(&name, &self.session.doc, password, &opts) {
+-                Ok(bytes) => bytes,
+-                Err(error) => {
+-                    (
+-                        self.session.doc.settings.zoom,
+-                        self.session.doc.core.last_modified_by,
+-                        self.session.doc.core.created,
+-                        self.session.doc.core.modified,
+-                        self.session.doc.core.revision,
+-                    ) = before_stamp;
+-                    return Err(error);
++            let (bytes, print_plan) = if id == "file.printPdf" {
++                match self.session.print_pdf(&params) {
++                    Ok((bytes, plan)) => (bytes, Some(plan)),
++                    Err(error) => return Err(error.to_string()),
++                }
++            } else {
++                let opts = if id == "file.saveTemplate" {
++                    Default::default()
++                } else {
++                    wordcraft_engine::cmd::file::export_options(&self.session, &params)
++                };
++                match wordcraft_engine::io::save_bytes_with(&name, &self.session.doc, password, &opts) {
++                    Ok(bytes) => (bytes, None),
++                    Err(error) => {
++                        (
++                            self.session.doc.settings.zoom,
++                            self.session.doc.core.last_modified_by,
++                            self.session.doc.core.created,
++                            self.session.doc.core.modified,
++                            self.session.doc.core.revision,
++                        ) = before_stamp;
++                        return Err(error);
++                    }
+                 }
+             };
+             self.restore_copy_stamps(as_copy, &before_stamp);
+@@ -365,13 +384,28 @@ impl WordApp {
+                 self.session.dirty = false;
+                 // PLAN(shell-w8): `settle_saves` sets `session.path` when the answer's `records_file()` is true (S-L159).
+             }
++            let origin = if id == "file.printPdf" {
++                crate::SaveOrigin::PrintPdf
++            } else if matches!(id, "file.exportPdf" | "file.exportPng") || as_copy {
++                crate::SaveOrigin::Export
++            } else if matches!(id, "file.saveAs" | "file.saveTemplate") {
++                crate::SaveOrigin::SaveAs
++            } else {
++                crate::SaveOrigin::Document
++            };
+             // The browser's picker writes the file later (#1315): until it says how that went
+             // (`settle_saves` reads the ticket), the document's save isn't confirmed.
+             let document = self.session.document_id();
+             let rev = self.session.rev();
+             let pending = ticket.0;
+-            self.saves_in_flight.push(SaveInFlight { ticket, name: name.clone(), document, marked_saved, rev, undo_stamp });
+-            return Ok(json!({"downloaded": name, "bytes": len, "pendingSave": pending}));
++            self.saves_in_flight.push(SaveInFlight { ticket, name: name.clone(), document, marked_saved, rev, undo_stamp, origin });
++            let mut result = json!({"downloaded": name, "bytes": len, "pendingSave": pending});
++            if let Some(plan) = print_plan {
++                result["pages"] = json!(plan.pages.len());
++                result["chosen"] = json!(plan.chosen);
++                result["copies"] = json!(plan.copies);
++            }
++            return Ok(result);
+         }
+         let document = self.session.document_id();
+         let body_epoch = self.session.ime_body_epoch();
+diff --git a/crates/ui-egui/src/app/files.rs b/crates/ui-egui/src/app/files.rs
+index 0751d3e..30c44a5 100644
+--- a/crates/ui-egui/src/app/files.rs
++++ b/crates/ui-egui/src/app/files.rs
+@@ -449,6 +449,26 @@ impl WordApp {
+                         let _ = self.session.with_document(save.document, |s| s.path = Some(path));
+                     }
+                 }
++                match save.origin {
++                    crate::SaveOrigin::SaveAs => {
++                        self.clear_save_as_error();
++                        if save.document == current && self.ui.backstage && self.ui.backstage_page == "saveAs" {
++                            self.ui.backstage = false;
++                            if let Some(ctx) = self.ctx.clone() {
++                                self.canvas.focus_page(&ctx);
++                            }
++                        }
++                    }
++                    crate::SaveOrigin::Export => {
++                        self.clear_export_error();
++                        self.status(i18n::fmt(tl!("Exported {path}"), &[("path", &save.name)]));
++                    }
++                    crate::SaveOrigin::PrintPdf => {
++                        self.clear_print_pdf_error();
++                        self.status(i18n::fmt(tl!("Exported {path}"), &[("path", &save.name)]));
++                    }
++                    crate::SaveOrigin::Document => {}
++                }
+             } else if save.marked_saved && save.document == current {
+                 // The undone stamp already put `dirty` back as it was before the save (a clean document stays clean).
+                 if !undone {
+@@ -458,10 +478,23 @@ impl WordApp {
+                 // Another document is shown: the one saved is unsaved again where it waits.
+                 let _ = self.session.with_document(save.document, |s| s.dirty = true);
+             }
+-            if let Picked::Failed(error) = &picked {
+-                let msg = i18n::fmt(tl!("Couldn't download {name}: {error}"), &[("name", &save.name), ("error", error)]);
+-                log::error!("the save picker couldn't save {}: {error}", save.name);
+-                self.status(msg);
++            match &picked {
++                Picked::Cancelled => match save.origin {
++                    crate::SaveOrigin::Export => self.clear_export_error(),
++                    crate::SaveOrigin::PrintPdf => self.clear_print_pdf_error(),
++                    crate::SaveOrigin::SaveAs | crate::SaveOrigin::Document => {}
++                },
++                Picked::Failed(error) => {
++                    let msg = i18n::fmt(tl!("Couldn't download {name}: {error}"), &[("name", &save.name), ("error", error)]);
++                    log::error!("the save picker couldn't save {}: {error}", save.name);
++                    self.report_browser_save_error(save.origin, msg);
++                }
++                Picked::Unavailable(cause) => {
++                    let msg = i18n::fmt(tl!("Couldn't save {name}: {error}"), &[("name", &save.name), ("error", cause)]);
++                    log::error!("the save picker was unavailable for {}: {cause}", save.name);
++                    self.report_browser_save_error(save.origin, msg);
++                }
++                _ => {}
+             }
+             // The guard waits on this save when it asks about no one and its front document is
+             // the one saved.
+@@ -489,13 +522,17 @@ impl WordApp {
+                     let step = self.with_guard(|g| g.retry_after_failure());
+                     self.drive_guard(step, None)
+                 }
+-                // No picker could be shown, or the answer is not one a save gets: nothing was written.
+-                Picked::Cancelled | Picked::Unavailable(_) | Picked::Contents(_) => {
++                // Cancelled, or the answer is not one a save gets: nothing was written.
++                Picked::Cancelled | Picked::Contents(_) => {
+                     let name = self.prompt_name();
+                     let message = i18n::fmt(tl!("Saving {name} was cancelled, so it is still open and nothing was lost."), &[("name", &name)]);
+                     self.prompt_again(message);
+                     Ok(Value::Null)
+                 }
++                Picked::Unavailable(cause) => {
++                    self.save_failed(&cause);
++                    Ok(Value::Null)
++                }
+                 Picked::Failed(error) => {
+                     self.save_failed(&error);
+                     Ok(Value::Null)
+@@ -652,8 +689,9 @@ impl WordApp {
+     /// the desktop app writes it, except an import-only Word 97–2003 file (#2445).
+     pub(super) fn web_save_name(&self, id: &str) -> String {
+         match id {
+-            "file.exportPdf" => return format!("{}.pdf", self.title_stem()),
++            "file.exportPdf" | "file.printPdf" => return format!("{}.pdf", self.title_stem()),
+             "file.exportPng" => return format!("{}.png", self.title_stem()),
++            "file.saveTemplate" => return format!("{}.dotx", self.title_stem()),
+             _ => {}
+         }
+         if id == "file.save"
+diff --git a/crates/ui-egui/src/backstage.rs b/crates/ui-egui/src/backstage.rs
+index c7c491f..7d6833b 100644
+--- a/crates/ui-egui/src/backstage.rs
++++ b/crates/ui-egui/src/backstage.rs
+@@ -347,12 +347,18 @@ pub(crate) fn go_to_page(app: &mut WordApp, id: &str) {
+             app.ui.backstage_page = "saveAs".into();
+         }
+         "save" => {
+-            let r = app.run("file.save", json!({}));
+-            if r.is_ok_and(|v| v.get("saved").and_then(serde_json::Value::as_bool) == Some(true) || v.get("downloaded").is_some()) {
+-                app.ui.backstage = false;
+-                app.canvas.focus_page_after_pass();
+-            } else {
+-                app.ui.backstage_page = "saveAs".into();
++            match app.run("file.save", json!({})) {
++                Ok(v) if v.get("saved").and_then(serde_json::Value::as_bool) == Some(true) || v.get("downloaded").is_some() => {
++                    app.ui.backstage = false;
++                    app.canvas.focus_page_after_pass();
++                }
++                Err(error) => {
++                    app.fail_save_as(&error);
++                    app.ui.backstage_page = "saveAs".into();
++                }
++                Ok(_) => {
++                    app.ui.backstage_page = "saveAs".into();
++                }
+             }
+         }
+         "saveAs" => {
+diff --git a/crates/ui-egui/src/backstage/tests.rs b/crates/ui-egui/src/backstage/tests.rs
+index e96cbf1..b0f769c 100644
+--- a/crates/ui-egui/src/backstage/tests.rs
++++ b/crates/ui-egui/src/backstage/tests.rs
+@@ -927,6 +927,48 @@ fn export_error_belongs_to_its_window() {
+     let _ = std::fs::remove_dir_all(&dir);
+ }
+ 
++/// On the web, clicking File > Export > PDF, File > Print > Save these pages as PDF…, or
++/// File > Save As > Browse… / Save as Word Template… shows a plain failure message right on
++/// that Backstage page when the browser can't save the file.
++#[test]
++fn web_backstage_save_failures_render_on_their_pages() {
++    // Print > Save these pages as PDF…
++    let files = Arc::new(ScriptedFiles::answering([Picked::Failed("browser blocked the save".into())]).in_browser());
++    let mut a = app_with_files(&files);
++    a.run("text.insert", json!({"text": "Print body"})).unwrap();
++    let mut h = file_page(a, "print");
++    h.get_by_label("Save these pages as PDF…").click();
++    h.run_steps(6);
++    assert!(h.state().ui.backstage && h.state().ui.backstage_page == "print");
++    let msg = h.state().print.pdf_error.clone();
++    assert!(msg.contains("browser blocked the save"), "{msg}");
++    h.get_by_label(msg.as_str());
++
++    // Export > PDF document (*.pdf)
++    let files = Arc::new(ScriptedFiles::answering([Picked::Failed("disk full".into())]).in_browser());
++    let mut a = app_with_files(&files);
++    a.run("text.insert", json!({"text": "Export body"})).unwrap();
++    let mut h = file_page(a, "export");
++    h.get_by_label("PDF document (*.pdf)").click();
++    h.run_steps(6);
++    assert!(h.state().ui.backstage && h.state().ui.backstage_page == "export");
++    let msg = h.state().export_error.clone();
++    assert!(msg.contains("disk full"), "{msg}");
++    h.get_by_label(msg.as_str());
++
++    // Save As > Browse…
++    let files = Arc::new(ScriptedFiles::answering([Picked::Failed("save refused".into())]).in_browser());
++    let mut a = app_with_files(&files);
++    a.run("text.insert", json!({"text": "Save As body"})).unwrap();
++    let mut h = file_page(a, "saveAs");
++    h.get_by_label("Browse…").click();
++    h.run_steps(6);
++    assert!(h.state().ui.backstage && h.state().ui.backstage_page == "saveAs");
++    let msg = h.state().backstage_state.save_as_error.clone().unwrap_or_default();
++    assert!(msg.contains("save refused"), "{msg}");
++    h.get_by_label(msg.as_str());
++}
++
+ /// A File page's title is production's 26 pt, well above its section headings: the display role WordCraft's sizes
+ /// give it, not the suite's 38 pt brand title.
+ #[test]
+diff --git a/crates/ui-egui/src/credits.rs b/crates/ui-egui/src/credits.rs
+index a104ca9..2ce4fb7 100644
+--- a/crates/ui-egui/src/credits.rs
++++ b/crates/ui-egui/src/credits.rs
+@@ -81,7 +81,7 @@ fn about_text(identity: crate::os_window::LaunchIdentity, commit: Option<&str>)
+             let commit = commit.filter(|value| !value.is_empty()).unwrap_or("unavailable");
+             (
+                 crate::os_window::name_for(identity).to_string(),
+-                "A free, open-source word processor written from scratch in Rust.\nPart of the Crafting Apps from the ArtCraft team.".to_string(),
++                "Based on the open-source WordCraft word processor. Modified build.".to_string(),
+                 format!("{version}\nCommit: {commit}"),
+             )
+         }
+@@ -91,8 +91,7 @@ fn about_text(identity: crate::os_window::LaunchIdentity, commit: Option<&str>)
+             let version = crate::i18n::fmt(tl!("{version} ({build})"), &[("version", env!("CARGO_PKG_VERSION")), ("build", build)]);
+             (
+                 tl!("WordCraft").to_string(),
+-                tl!("A free, open-source word processor written from scratch in Rust.\nPart of the Crafting Apps from the ArtCraft team.")
+-                    .to_string(),
++                tl!("Based on the open-source WordCraft project. Modified build.").to_string(),
+                 version.to_string(),
+             )
+         }
+diff --git a/crates/ui-egui/src/file_dialogs.rs b/crates/ui-egui/src/file_dialogs.rs
+index 53bc110..f69f8be 100644
+--- a/crates/ui-egui/src/file_dialogs.rs
++++ b/crates/ui-egui/src/file_dialogs.rs
+@@ -257,21 +257,12 @@ impl WordApp {
+             Picked::Cancelled => Some(self.finish_pick(d.after, None)),
+             Picked::Unavailable(cause) => {
+                 #[cfg(not(target_arch = "wasm32"))]
+-                self.status(craft::dialogs::ui::UnavailableWords::default().sentence(&cause));
++                let msg = craft::dialogs::ui::UnavailableWords::default().sentence(&cause);
+                 #[cfg(target_arch = "wasm32")]
+-                self.status(format!("No file dialog can open: {cause}"));
+-                Some(self.finish_pick(d.after, None))
+-            }
+-            Picked::Failed(reason) => {
+-                // A plain Save As has no prompt to carry the reason to and Backstage hides the
+-                // status bar, so the Save As page says it too.
+-                if matches!(d.after, AfterPick::SaveAs { after: AfterSave::Nothing, .. }) {
+-                    self.fail_save_as(&reason);
+-                } else {
+-                    self.status(reason);
+-                }
+-                Some(self.finish_pick(d.after, None))
++                let msg = format!("No file dialog can open: {cause}");
++                Some(self.finish_pick_failure(d.after, msg))
+             }
++            Picked::Failed(reason) => Some(self.finish_pick_failure(d.after, reason)),
+             Picked::Paths(paths) => {
+                 let paths = paths.iter().map(|p| p.to_string_lossy().into_owned()).collect();
+                 Some(self.finish_picks(d.after, paths))
+@@ -284,6 +275,24 @@ impl WordApp {
+         }
+     }
+ 
++    /// A file dialog could not open (`Unavailable`) or failed (`Failed`): report the message where
++    /// the person is (Backstage hides the status bar), never clearing it as if the user cancelled.
++    fn finish_pick_failure(&mut self, after: AfterPick, reason: String) -> Result<Value, String> {
++        match after {
++            AfterPick::Export { .. } => Err(self.fail_export(reason)),
++            AfterPick::PrintPdf { .. } => Err(self.fail_print_pdf(reason)),
++            AfterPick::SaveAs { after: AfterSave::Nothing | AfterSave::AutoSave, .. } => {
++                self.fail_save_as(&reason);
++                Ok(json!({"saved": false}))
++            }
++            AfterPick::SaveAs { after: AfterSave::Closing, .. } => Err(self.save_failed(&reason)),
++            other => {
++                self.status(reason);
++                self.finish_pick(other, None)
++            }
++        }
++    }
++
+     /// Treat the dialog the service is showing as cancelled, e.g. one that never showed up;
+     /// returns the format of the export it was for, if any. `ui.fileBrowser` reuses it.
+     #[cfg(not(target_arch = "wasm32"))]
+@@ -464,54 +473,19 @@ impl WordApp {
+                 self.load_recipients(json!({"path": path}))
+             }
+             AfterPick::Export { ext } => {
+-                let Some(mut path) = picked else {
++                let Some(path) = picked else {
+                     // Cancelled: an earlier refusal is not news any more.
+                     self.clear_export_error();
+                     return Ok(json!({"cancelled": true}));
+                 };
+-                let r = if ext == "png" {
+-                    self.run("file.exportPng", json!({"path": path}))
+-                } else if ext == "xml" || ext == crate::print_page::EXPORT_WORD_2003 {
+-                    // The engine takes an explicit format only for an .xml path, and a system Save
+-                    // dialog lets the user type any name: give it the extension
+-                    // (`notes.docx` becomes `notes.xml`, `notes.v2` `notes.v2.xml`).
+-                    let named = crate::print_page::export_name(&path, "xml");
+-                    if named != path {
+-                        path = named;
+-                        // The dialog only confirmed the name it was given, not this one.
+-                        if std::path::Path::new(&path).exists() {
+-                            // Callers drop the result, so say it where the person sees it.
+-                            return Err(self.fail_export(format!("{path} already exists; choose another name")));
+-                        }
+-                    }
+-                    // Word XML even over a Word 2003 XML file, which a save by path would keep.
+-                    let format = if ext == "xml" { wordcraft_engine::cmd::file::FORMAT_FLAT_OPC } else { crate::print_page::EXPORT_WORD_2003 };
+-                    // An export is a copy: the document keeps its own file and changes (#6131).
+-                    self.run("file.saveAs", json!({"path": path, "format": format, "copy": true}))
+-                } else {
+-                    // An export is a copy: the document keeps its own file and changes (#6131).
+-                    self.run("file.saveAs", json!({"path": path, "copy": true}))
+-                };
+-                match &r {
+-                    Ok(_) => {
+-                        self.clear_export_error();
+-                        self.status(crate::i18n::fmt(tl!("Exported {path}"), &[("path", &interface_path(&path))]));
+-                    }
+-                    Err(e) => {
+-                        self.fail_export(e.clone());
+-                    }
+-                }
+-                r
++                self.finish_export(&ext, path)
+             }
+             AfterPick::PrintPdf { settings } => {
+-                let Some(path) = picked else { return Ok(json!({"cancelled": true})) };
+-                let mut params = settings;
+-                params["path"] = json!(path);
+-                let r = self.run("file.printPdf", params);
+-                if r.is_ok() {
+-                    self.status(crate::i18n::fmt(tl!("Exported {path}"), &[("path", &interface_path(&path))]));
+-                }
+-                r
++                let Some(path) = picked else {
++                    self.clear_print_pdf_error();
++                    return Ok(json!({"cancelled": true}));
++                };
++                self.finish_print_pdf(settings, path)
+             }
+             AfterPick::SaveAs { after, document } => {
+                 // The document it was for may wait behind another one: it is shown and saved.
+@@ -559,6 +533,63 @@ impl WordApp {
+         }
+     }
+ 
++    /// Write an export in format `ext` to `path` (desktop path or browser file name).
++    fn finish_export(&mut self, ext: &str, mut path: String) -> Result<Value, String> {
++        let r = if ext == "png" {
++            self.run("file.exportPng", json!({"path": path}))
++        } else if ext == "xml" || ext == crate::print_page::EXPORT_WORD_2003 {
++            // The engine takes an explicit format only for an .xml path, and a system Save
++            // dialog lets the user type any name: give it the extension
++            // (`notes.docx` becomes `notes.xml`, `notes.v2` `notes.v2.xml`).
++            let named = crate::print_page::export_name(&path, "xml");
++            if named != path {
++                path = named;
++                // The dialog only confirmed the name it was given, not this one.
++                if !self.browser_saves() && std::path::Path::new(&path).exists() {
++                    // Callers drop the result, so say it where the person sees it.
++                    return Err(self.fail_export(format!("{path} already exists; choose another name")));
++                }
++            }
++            // Word XML even over a Word 2003 XML file, which a save by path would keep.
++            let format = if ext == "xml" { wordcraft_engine::cmd::file::FORMAT_FLAT_OPC } else { crate::print_page::EXPORT_WORD_2003 };
++            // An export is a copy: the document keeps its own file and changes (#6131).
++            self.run("file.saveAs", json!({"path": path, "format": format, "copy": true}))
++        } else {
++            // An export is a copy: the document keeps its own file and changes (#6131).
++            self.run("file.saveAs", json!({"path": path, "copy": true}))
++        };
++        match &r {
++            Ok(_) => {
++                self.clear_export_error();
++                if !self.browser_saves() {
++                    self.status(crate::i18n::fmt(tl!("Exported {path}"), &[("path", &interface_path(&path))]));
++                }
++            }
++            Err(e) => {
++                self.fail_export(e.clone());
++            }
++        }
++        r
++    }
++
++    /// Write the Print page's chosen pages as PDF to `path` (desktop path or browser file name).
++    fn finish_print_pdf(&mut self, mut settings: Value, path: String) -> Result<Value, String> {
++        settings["path"] = json!(path);
++        let r = self.run("file.printPdf", settings);
++        match &r {
++            Ok(_) => {
++                self.clear_print_pdf_error();
++                if !self.browser_saves() {
++                    self.status(crate::i18n::fmt(tl!("Exported {path}"), &[("path", &interface_path(&path))]));
++                }
++            }
++            Err(e) => {
++                self.fail_print_pdf(e.clone());
++            }
++        }
++        r
++    }
++
+     /// Ask where to save, then save there (File › Save As).
+     pub fn save_as_dialog(&mut self) {
+         let _ = self.save_as(AfterSave::Nothing);
+@@ -566,31 +597,79 @@ impl WordApp {
+ 
+     /// A plain Save As (Backstage's Browse…, AutoSave) failed to write: say so on the status bar,
+     /// and on the Save As page, whose render loop skips the status bar while Backstage is open.
+-    fn fail_save_as(&mut self, error: &str) {
++    pub(crate) fn fail_save_as(&mut self, error: &str) {
+         self.status(error.to_string());
+         self.backstage_state.save_as_error = Some(error.to_string());
+     }
+ 
+     /// An export failed or was refused: say so on the status bar and, for the Export page,
+     /// there too, since Backstage's render loop skips the status bar (callers drop the result).
+-    fn fail_export(&mut self, error: String) -> String {
++    pub(crate) fn fail_export(&mut self, error: String) -> String {
+         self.status(error.clone());
+         self.export_error = error.clone();
+         error
+     }
+ 
+-    fn clear_export_error(&mut self) {
++    /// Save these pages as PDF failed: say so on the status bar and beside the button on the Print
++    /// page, since Backstage hides the status bar.
++    pub(crate) fn fail_print_pdf(&mut self, error: String) -> String {
++        self.status(error.clone());
++        self.print.pdf_error = error.clone();
++        error
++    }
++
++    /// Route an asynchronous browser save failure to the Backstage page that started it as well as
++    /// the status bar.
++    pub(crate) fn report_browser_save_error(&mut self, origin: crate::SaveOrigin, message: String) {
++        match origin {
++            crate::SaveOrigin::SaveAs => self.fail_save_as(&message),
++            crate::SaveOrigin::Export => {
++                self.fail_export(message);
++            }
++            crate::SaveOrigin::PrintPdf => {
++                self.fail_print_pdf(message);
++            }
++            crate::SaveOrigin::Document => {
++                if self.ui.backstage && self.ui.backstage_page == "saveAs" {
++                    self.fail_save_as(&message);
++                } else {
++                    self.status(message);
++                }
++            }
++        }
++    }
++
++    pub(crate) fn clear_export_error(&mut self) {
+         self.export_error.clear();
+     }
+ 
++    pub(crate) fn clear_print_pdf_error(&mut self) {
++        self.print.pdf_error.clear();
++    }
++
+     /// Drop a Save As page error once a later attempt has actually saved.
+-    fn clear_save_as_error(&mut self) {
++    pub(crate) fn clear_save_as_error(&mut self) {
+         self.backstage_state.clear_errors();
+     }
+ 
+     /// Ask where to save, save there, then do `after`.
+     pub(crate) fn save_as(&mut self, after: AfterSave) -> Asked {
+         let name = self.default_save_name();
++        if self.browser_saves() {
++            let result = self.run("file.saveAs", json!({"path": name}));
++            return Asked::Done(match result {
++                Ok(v) => Ok(v),
++                Err(error) => {
++                    match after {
++                        AfterSave::Nothing | AfterSave::AutoSave => self.fail_save_as(&error),
++                        AfterSave::Closing => {
++                            self.save_failed(&error);
++                        }
++                    }
++                    Err(error)
++                }
++            });
++        }
+         let mut req = PickRequest::save("document").file_name(name.clone()).save_as(true);
+         req.filters = crate::save_types::save_filters(&name);
+         // Start in the open file's folder (#4143); a document never saved starts in the
+@@ -626,6 +705,13 @@ impl WordApp {
+     /// the user templates folder (the app's own is made on first use), then save there as Save As
+     /// does. Returns the folder the dialog starts in.
+     pub(crate) fn save_as_template_dialog(&mut self) -> Option<String> {
++        let name = format!("{}.dotx", self.title_stem());
++        if self.browser_saves() {
++            if let Err(error) = self.run("file.saveAs", json!({"path": name})) {
++                self.fail_save_as(&error);
++            }
++            return None;
++        }
+         let dir = self.user_templates_dir();
+         #[cfg(not(target_arch = "wasm32"))]
+         if let Some(d) = &dir
+@@ -635,7 +721,6 @@ impl WordApp {
+             log::warn!("couldn't make the templates folder {}: {e}", d.display());
+         }
+         let dir = dir.filter(|d| d.is_dir());
+-        let name = format!("{}.dotx", self.title_stem());
+         let mut req = PickRequest::save("template").file_name(name).save_as(true).filter(tl!("Word template"), &["dotx"]);
+         if let Some(d) = &dir {
+             req = req.directory(d.clone());
+@@ -647,6 +732,17 @@ impl WordApp {
+ 
+     /// File › Export: ask where to save a copy in this format, then write it.
+     pub(crate) fn export_dialog(&mut self, ext: &str) {
++        if self.browser_saves() {
++            let file_ext = crate::print_page::export_file_ext(ext);
++            let stem = self.title_stem();
++            let mut name = format!("{stem}.{file_ext}");
++            let opened = self.session.path.as_ref().and_then(|p| p.file_name()).map(|n| n.to_string_lossy().to_string());
++            if opened.as_deref().is_some_and(|o| o.eq_ignore_ascii_case(&name)) {
++                name = format!("{stem} (copy).{file_ext}");
++            }
++            let _ = self.finish_export(ext, name);
++            return;
++        }
+         let req = self.export_request(ext);
+         // A refusal or failure is reported by `finish_pick` itself (Export page and status bar).
+         let _ = self.ask_file(req, AfterPick::Export { ext: ext.to_string() });
+@@ -668,7 +764,11 @@ impl WordApp {
+     /// settings choose.
+     pub(crate) fn print_pdf_dialog(&mut self) {
+         let name = format!("{}.pdf", self.title_stem());
+-        let settings = self.ui.print.params();
++        let settings = self.print.settings.params();
++        if self.browser_saves() {
++            let _ = self.finish_print_pdf(settings, name);
++            return;
++        }
+         let req = PickRequest::save("export").file_name(name).suggested_extension("pdf").filter(tl!("PDF"), &["pdf"]);
+         let _ = self.ask_file(req, AfterPick::PrintPdf { settings });
+     }
+diff --git a/crates/ui-egui/src/file_dialogs/tests.rs b/crates/ui-egui/src/file_dialogs/tests.rs
+index e2496c2..bfba39b 100644
+--- a/crates/ui-egui/src/file_dialogs/tests.rs
++++ b/crates/ui-egui/src/file_dialogs/tests.rs
+@@ -1286,3 +1286,219 @@ fn web_export_downloads_a_copy_and_keeps_unsaved_changes() {
+         assert_eq!(a.session.doc.core.revision, revision, "{ext}: the document's save stamps are untouched");
+     }
+ }
++
++/// Stands in for `craft::platform::browser_files::BrowserFiles` in unit tests: `browser_saves()`
++/// is true, `pick()` answers `Unavailable` for `PickKind::Save` and `PickKind::Folder` (exact
++/// browser behavior), and `save()` delegates to the wrapped `ScriptedFiles`.
++struct BrowserLikeFiles {
++    inner: Arc<ScriptedFiles>,
++    rejected_picks: std::sync::Mutex<Vec<PickRequest>>,
++}
++
++impl BrowserLikeFiles {
++    fn new(inner: Arc<ScriptedFiles>) -> Self {
++        Self { inner, rejected_picks: std::sync::Mutex::new(Vec::new()) }
++    }
++
++    fn rejected_picks(&self) -> Vec<PickRequest> {
++        self.rejected_picks.lock().unwrap().clone()
++    }
++}
++
++impl craft::host::Files for BrowserLikeFiles {
++    fn pick(&self, request: PickRequest) -> PickId {
++        match request.kind {
++            PickKind::Save => {
++                self.rejected_picks.lock().unwrap().push(request.clone());
++                self.inner.queue(Picked::Unavailable("the browser saves through Files::save".into()));
++                let id = self.inner.pick(PickRequest::open("unavailable-save"));
++                id
++            }
++            PickKind::Folder => {
++                self.rejected_picks.lock().unwrap().push(request.clone());
++                self.inner.queue(Picked::Unavailable("the browser picks no folders".into()));
++                self.inner.pick(PickRequest::open("unavailable-folder"))
++            }
++            _ => self.inner.pick(request),
++        }
++    }
++
++    fn take_answer(&self, id: PickId) -> Option<Picked> {
++        self.inner.take_answer(id)
++    }
++
++    fn forget(&self, id: PickId) {
++        self.inner.forget(id);
++    }
++
++    fn pending_pick(&self) -> Option<craft::host::PendingPick> {
++        self.inner.pending_pick()
++    }
++
++    fn read(&self, path: &std::path::Path) -> Result<Vec<u8>, craft::host::FileError> {
++        self.inner.read(path)
++    }
++
++    fn write(&self, path: &std::path::Path, bytes: &[u8], intent: craft::host::WriteIntent) -> Result<bool, craft::host::FileError> {
++        self.inner.write(path, bytes, intent)
++    }
++
++    fn last_folder(&self, purpose: &str) -> Option<PathBuf> {
++        self.inner.last_folder(purpose)
++    }
++
++    fn save(&self, request: PickRequest, bytes: Vec<u8>) -> PickId {
++        self.inner.save(request, bytes)
++    }
++
++    fn can_pick(&self) -> bool {
++        false
++    }
++
++    fn browser_saves(&self) -> bool {
++        true
++    }
++}
++
++fn browser_app(files: &Arc<BrowserLikeFiles>, document: wordcraft_doc::Document) -> WordApp {
++    let host =
++        craft::host::Host::builder(craft::host::AppInfo { id: "wordcraft-test", name: "WordCraft", version: "0" }).files(files.clone()).build();
++    WordApp::new(Session::new(document), Services::default()).with_host(Arc::new(host))
++}
++
++#[test]
++fn web_export_and_print_pdf_and_save_as_dialogs_save_through_browser_files() {
++    let inner = Arc::new(ScriptedFiles::new().in_browser().saving_suggested());
++    let files = Arc::new(BrowserLikeFiles::new(inner.clone()));
++    let mut a = browser_app(&files, wordcraft_doc::Document::from_text("Browser save proof"));
++    a.session.path = Some(PathBuf::from("Report.docx"));
++    a.session.dirty = true;
++
++    // Every File > Export format saves a copy through Files::save, never Files::pick(Save).
++    for &(_, ext) in crate::print_page::EXPORT_FORMATS {
++        let before = inner.written().len();
++        a.export_dialog(ext);
++        a.settle_saves();
++        assert!(files.rejected_picks().is_empty(), "{ext}: export_dialog must not call Files::pick(Save)");
++        assert_eq!(inner.written().len(), before + 1, "{ext}: expected one saved file");
++        let saved_path = inner.written().last().cloned().unwrap();
++        let bytes = inner.file(&saved_path).unwrap();
++        assert!(!bytes.is_empty(), "{ext}: saved bytes must not be empty");
++        match ext {
++            "pdf" => assert!(bytes.starts_with(b"%PDF"), "{ext}: expected PDF"),
++            "png" => assert!(bytes.starts_with(b"\x89PNG"), "{ext}: expected PNG"),
++            "docx" | "odt" | "ott" => assert!(bytes.starts_with(b"PK"), "{ext}: expected zip package"),
++            _ => {}
++        }
++        if ext == "docx" {
++            assert_eq!(saved_path, PathBuf::from("Report (copy).docx"), "copy avoids overwriting opened document");
++        }
++        let req = inner.requests().pop().unwrap();
++        assert!(!req.save_as, "{ext}: export copy must not set save_as");
++        assert!(a.session.dirty, "{ext}: export copy keeps unsaved changes");
++        assert_eq!(a.session.path.as_deref(), Some(std::path::Path::new("Report.docx")));
++    }
++
++    // File > Print > Save these pages as PDF… honors print settings and saves through Files::save.
++    a.print.settings.range = "custom".into();
++    a.print.settings.pages = "1".into();
++    a.print.settings.copies = 2;
++    let before = inner.written().len();
++    a.print_pdf_dialog();
++    a.settle_saves();
++    assert!(files.rejected_picks().is_empty(), "print_pdf_dialog must not call Files::pick(Save)");
++    assert_eq!(inner.written().len(), before + 1);
++    assert!(inner.file(std::path::Path::new("Report.pdf")).is_some_and(|b| b.starts_with(b"%PDF")));
++    assert!(a.session.dirty, "print PDF keeps unsaved changes");
++
++    // Direct file.saveTemplate on web saves a .dotx via Files::save.
++    let before = inner.written().len();
++    let tmpl = a.run("file.saveTemplate", json!({"path": "CustomTemplate"})).unwrap();
++    assert_eq!(tmpl["downloaded"], "CustomTemplate.dotx");
++    a.settle_saves();
++    assert_eq!(inner.written().len(), before + 1);
++    assert!(inner.file(std::path::Path::new("CustomTemplate.dotx")).is_some_and(|b| b.starts_with(b"PK")));
++
++    // File > Save As > Browse… saves through Files::save with save_as = true.
++    let before = inner.written().len();
++    a.save_as_dialog();
++    a.settle_saves();
++    assert!(files.rejected_picks().is_empty(), "save_as_dialog must not call Files::pick(Save)");
++    assert_eq!(inner.written().len(), before + 1);
++    assert!(inner.requests().last().is_some_and(|r| r.save_as));
++    assert!(inner.file(std::path::Path::new("Report.docx")).is_some_and(|b| b.starts_with(b"PK")));
++
++    // File > Save As > Save as Word Template… saves .dotx through Files::save with save_as = true.
++    let before = inner.written().len();
++    a.save_as_template_dialog();
++    a.settle_saves();
++    assert!(files.rejected_picks().is_empty(), "save_as_template_dialog must not call Files::pick(Save)");
++    assert_eq!(inner.written().len(), before + 1);
++    assert!(inner.requests().last().is_some_and(|r| r.save_as));
++    assert!(inner.file(std::path::Path::new("Report.dotx")).is_some_and(|b| b.starts_with(b"PK")));
++}
++
++#[test]
++fn web_save_and_export_failures_surface_on_the_active_backstage_page() {
++    // 1. Export failure (Picked::Failed and Picked::Unavailable) populates export_error.
++    for answer in [Picked::Failed("storage full".into()), Picked::Unavailable("downloads blocked".into())] {
++        let inner = Arc::new(ScriptedFiles::answering([answer]).in_browser());
++        let files = Arc::new(BrowserLikeFiles::new(inner));
++        let mut a = browser_app(&files, wordcraft_doc::Document::from_text("Export fail"));
++        a.ui.backstage = true;
++        a.ui.backstage_page = "export".into();
++        a.export_dialog("pdf");
++        a.settle_saves();
++        assert!(!a.export_error.is_empty(), "export failure must be visible on the Export page");
++        assert!(a.ui.backstage, "stays on Export page so the error is seen");
++    }
++
++    // 2. Print PDF failure (invalid custom pages AND browser refusal) populates print.pdf_error.
++    let inner = Arc::new(ScriptedFiles::answering([Picked::Failed("picker denied".into())]).in_browser());
++    let files = Arc::new(BrowserLikeFiles::new(inner));
++    let mut a = browser_app(&files, wordcraft_doc::Document::from_text("Print fail"));
++    a.ui.backstage = true;
++    a.ui.backstage_page = "print".into();
++    a.print.settings.range = "custom".into();
++    a.print.settings.pages = "99".into();
++    a.print_pdf_dialog();
++    assert!(!a.print.pdf_error.is_empty(), "invalid page range must surface on the Print page");
++
++    a.print.settings.range = "all".into();
++    a.print_pdf_dialog();
++    a.settle_saves();
++    assert!(a.print.pdf_error.contains("picker denied"), "browser refusal must surface on Print page: {}", a.print.pdf_error);
++
++    // 3. Save As failure (Browse… and Save as Word Template…) keeps Save As open with save_as_error.
++    for template in [false, true] {
++        let inner = Arc::new(ScriptedFiles::answering([Picked::Failed("permission denied".into())]).in_browser());
++        let files = Arc::new(BrowserLikeFiles::new(inner));
++        let mut a = browser_app(&files, wordcraft_doc::Document::from_text("Save As fail"));
++        a.ui.backstage = true;
++        a.ui.backstage_page = "saveAs".into();
++        if template {
++            a.save_as_template_dialog();
++        } else {
++            a.save_as_dialog();
++        }
++        a.settle_saves();
++        assert!(a.ui.backstage && a.ui.backstage_page == "saveAs", "stays on Save As page on failure");
++        assert!(
++            a.backstage_state.save_as_error.as_deref().is_some_and(|e| e.contains("permission denied")),
++            "Save As failure must surface on Save As page: {:?}",
++            a.backstage_state.save_as_error
++        );
++    }
++
++    // 4. Desktop/unavailable picker on Export and Print PDF surfaces on-page instead of clearing.
++    let files = Arc::new(ScriptedFiles::answering([
++        Picked::Unavailable("portal absent".into()),
++        Picked::Unavailable("portal absent".into()),
++    ]));
++    let mut a = app_over(&files, wordcraft_doc::Document::from_text("Unavailable picker"));
++    a.export_dialog("pdf");
++    assert!(a.export_error.contains("portal absent"), "unavailable export picker must surface: {}", a.export_error);
++    a.print_pdf_dialog();
++    assert!(a.print.pdf_error.contains("portal absent"), "unavailable print PDF picker must surface: {}", a.print.pdf_error);
++}
++
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index 856fcab..ec32602 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -128,6 +128,16 @@ pub(crate) struct Status {
+     pub tone: craft::theme::variant::Tone,
+ }
+ 
++/// Which surface started a browser save, so a failure appears where the person is (Backstage hides
++/// the status bar) and a finished Save As closes the Save As page.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) enum SaveOrigin {
++    Document,
++    SaveAs,
++    Export,
++    PrintPdf,
++}
++
+ /// A save the browser's picker hasn't finished.
+ struct SaveInFlight {
+     ticket: craft::host::PickId,
+@@ -142,6 +152,8 @@ struct SaveInFlight {
+     /// Puts back what a Save stamped (zoom, author, dates, revision) and the dirty flag, when the
+     /// save doesn't reach its destination and nothing was edited since. `None` for an export.
+     undo_stamp: Option<Box<dyn FnOnce(&mut wordcraft_engine::Session)>>,
++    /// Which surface started this save.
++    origin: SaveOrigin,
+ }
+ 
+ /// File › Options › Advanced › Linux display server (#2184, `ui.displayServer`): how the desktop
+diff --git a/crates/ui-egui/src/print_page.rs b/crates/ui-egui/src/print_page.rs
+index c5834bd..7f2ed32 100644
+--- a/crates/ui-egui/src/print_page.rs
++++ b/crates/ui-egui/src/print_page.rs
+@@ -15,6 +15,7 @@ use craft::ui::contract::{Bind, Entry, FieldLayout, Gap, LeastWidth, Props as _,
+ use craft::ui::display::{Divider, Shade, Text};
+ use craft::ui::form::Field;
+ use craft::ui::layout_components::{Row, Stack};
++use craft::ui::notices::Notice;
+ use craft::ui::patterns::form_dialogs::PreviewView;
+ use craft::ui::pickers::Select;
+ use craft::ui::primitives::HAlign;
+@@ -108,6 +109,9 @@ pub struct PrintPage {
+     pub(crate) view: PreviewView,
+     /// The output layout, kept while what it is made from ([`LayoutKey`]) is unchanged.
+     layout: Option<(LayoutKey, Arc<DocLayout>)>,
++    /// Why Save these pages as PDF couldn't save, shown beside that button because Backstage hides
++    /// the status bar.
++    pub(crate) pdf_error: String,
+ }
+ 
+ impl PrintPage {
+@@ -122,7 +126,15 @@ impl PrintPage {
+ 
+ impl Default for PrintPage {
+     fn default() -> Self {
+-        PrintPage { settings: PrintSettings::default(), said: None, hidden: None, opened_in: None, view: PrintPage::fit_view(), layout: None }
++        PrintPage {
++            settings: PrintSettings::default(),
++            said: None,
++            hidden: None,
++            opened_in: None,
++            view: PrintPage::fit_view(),
++            layout: None,
++            pdf_error: String::new(),
++        }
+     }
+ }
+ 
+@@ -313,6 +325,9 @@ fn settings(app: &mut WordApp, ui: &mut Ui, lay: &Arc<DocLayout>, hide_message:
+     if clicked(&Button::new(tl!("Save these pages as PDF…")).id_salt("save-pdf").sizing(Sizing::FillWidth).show(ui)) {
+         app.print_pdf_dialog();
+     }
++    if !app.print.pdf_error.is_empty() {
++        let _ = Notice::new(Tone::Bad, app.print.pdf_error.clone()).show(ui);
++    }
+ 
+     let print = &mut app.print;
+     if chooses {
+@@ -445,7 +460,7 @@ pub(crate) fn export_name(name: &str, format: &str) -> String {
+ pub fn export_formats(app: &mut WordApp, ui: &mut Ui) {
+     // A refused or failed export, said here because Backstage hides the status bar (Export and Print pages both draw this).
+     if !app.export_error.is_empty() {
+-        Text::new(app.export_error.clone()).show(ui);
++        let _ = Notice::new(Tone::Bad, app.export_error.clone()).show(ui);
+     }
+     // Each format is a button across the column, its name at the reading start, as production's 320 pt rows.
+     for &(label, ext) in EXPORT_FORMATS {
