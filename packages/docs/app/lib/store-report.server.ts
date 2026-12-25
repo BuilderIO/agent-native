@@ -245,7 +245,9 @@ function feedbackSource(
     items.flatMap(({ counts }) => counts).reduce((a, b) => a + b, 0);
   const onX = reports(sources.filter(({ label }) => label === "X"));
   if (onX > 0 && total - onX < reportsNeeded)
-    return `${onX} of the ${total} reports are posts on X${xDates.get(name) ?? ""}. Without them, there wouldn’t be enough for a grade.`;
+    return onX === 1
+      ? `One of the ${total} reports is a post on X. Without it, there wouldn’t be enough for a grade.`
+      : `${onX} of the ${total} reports are posts on X${xDates.get(name) ?? ""}. Without them, there wouldn’t be enough for a grade.`;
   const forum = decidingForums.get(name);
   const [positive, mixed, negative] = [0, 1, 2].map((kind) =>
     sources
