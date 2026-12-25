@@ -596,8 +596,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
       performance === null ? [] : [[app, performance.toFixed(1)]],
     ),
   ).toEqual([
-    // oracle-change: The December 25 test replaced the older OpenCode times. OpenCode stayed a D at 49.47, shown rounded.
-    ["OpenCode", "49.5"],
+    // oracle-change: Codex CLI joined the December 25 test and all three grades were worked out again. OpenCode stayed a D at 48.53, shown rounded.
+    ["OpenCode", "48.5"],
     // oracle-change: The December 24 test timed VS Code (OSS) for the first time and Zed again.
     ["VS Code (OSS)", "15.7"],
     ["Zed", "87.9"],
@@ -613,6 +613,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     ["Zen", "100.0"],
     // oracle-change: Opening the workbook no longer counts, because each app used its own window size.
     ["GridCraft", "29.0"],
+    // oracle-change: The December 25 test timed Codex CLI for the first time.
+    ["Codex CLI", "100.0"],
     ["LibreOffice Calc", "77.0"],
     // oracle-change: DbGate was timed against DataGrip on December 24, in its own test.
     ["DbGate", "100.0"],

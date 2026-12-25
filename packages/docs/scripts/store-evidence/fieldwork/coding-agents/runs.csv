@@ -1,19 +1,28 @@
 app,task,round,ms
-Claude Code,Read and edit 40 files,1,4228.430912999982
-Claude Code,Read and edit 40 files,2,4162.346171000019
-Claude Code,Read and edit 40 files,3,4166.841457999995
-Claude Code,Read 200 files,1,11215.149583999926
-Claude Code,Read 200 files,2,11083.237581000023
-Claude Code,Read 200 files,3,11073.255924999976
-Claude Code,Search for 100 phrases,1,4754.466583999998
-Claude Code,Search for 100 phrases,2,4756.4387099999985
-Claude Code,Search for 100 phrases,3,4722.565083000005
-OpenCode,Read and edit 40 files,1,13116.645119999965
-OpenCode,Read and edit 40 files,2,13239.285211999973
-OpenCode,Read and edit 40 files,3,12992.855492000024
-OpenCode,Read 200 files,1,30028.052673999875
-OpenCode,Read 200 files,2,30056.88521000011
-OpenCode,Read 200 files,3,30104.71933400008
-OpenCode,Search for 100 phrases,1,4923.541875999996
-OpenCode,Search for 100 phrases,2,4852.733541000001
-OpenCode,Search for 100 phrases,3,4833.383041999994
+Codex CLI,Read and edit 40 files,1,4124.753
+Codex CLI,Read and edit 40 files,2,4167.491
+Codex CLI,Read and edit 40 files,3,4184.685
+Codex CLI,Read 200 files,1,11070.621
+Codex CLI,Read 200 files,2,11084.044
+Codex CLI,Read 200 files,3,11015.815
+Codex CLI,Search for 100 phrases,1,4467.619
+Codex CLI,Search for 100 phrases,2,4563.11
+Codex CLI,Search for 100 phrases,3,4487.123
+Claude Code,Read and edit 40 files,1,4228.431
+Claude Code,Read and edit 40 files,2,4162.346
+Claude Code,Read and edit 40 files,3,4166.841
+Claude Code,Read 200 files,1,11215.15
+Claude Code,Read 200 files,2,11083.238
+Claude Code,Read 200 files,3,11073.256
+Claude Code,Search for 100 phrases,1,4754.467
+Claude Code,Search for 100 phrases,2,4756.439
+Claude Code,Search for 100 phrases,3,4722.565
+OpenCode,Read and edit 40 files,1,13116.645
+OpenCode,Read and edit 40 files,2,13239.285
+OpenCode,Read and edit 40 files,3,12992.855
+OpenCode,Read 200 files,1,30028.053
+OpenCode,Read 200 files,2,30056.885
+OpenCode,Read 200 files,3,30104.719
+OpenCode,Search for 100 phrases,1,4923.542
+OpenCode,Search for 100 phrases,2,4852.734
+OpenCode,Search for 100 phrases,3,4833.383

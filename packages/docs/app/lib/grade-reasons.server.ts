@@ -456,10 +456,6 @@ export const gradeReasons: Partial<
           "All three tools work directly on your code, so you can switch without converting a project file.",
         status: "Doesn't apply",
       },
-      Performance: {
-        sentence: "We haven’t timed Codex CLI.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Codex CLI.",

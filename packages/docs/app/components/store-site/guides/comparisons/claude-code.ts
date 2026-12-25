@@ -132,29 +132,50 @@ export const claudeCode: GuideData = {
   gridIntro:
     "**All three apps support project instructions, permissions, skills and helper agents.** Claude Code and OpenCode describe limits on what each can undo, and Codex CLI has no undo for file edits. OpenCode supports more model providers. Anthropic can run Claude Code’s scheduled jobs while your computer is off, and Codex CLI can open a session on Codex Cloud.",
   trial: {
+    fullGroup: true,
     summary:
-      "We timed three jobs in a terminal with scripted replies. Median times, Claude Code against OpenCode: 4.2 and 13.1 seconds to read and edit 40 files, 11.1 and 30.1 to read 200 files, and 4.8 and 4.9 to search for 100 phrases. Search was practically a tie.",
+      "We timed three jobs in a terminal with scripted replies. Median times, Codex CLI, Claude Code and OpenCode: 4.2, 4.2 and 13.1 seconds to read and edit 40 files, 11.1, 11.1 and 30.1 to read 200 files, and 4.5, 4.8 and 4.9 to search for 100 phrases. Codex CLI and Claude Code were too close to call, and searching was close across all three.",
     method:
-      "December 25, 2026 · We tested on a Mac mini with an M4 chip, 10 cores and 16 GB, running macOS 26.6.2. Claude Code 2.1.355 and OpenCode 2.6.7 ran in a terminal, one after the other on the same Mac. Three rounds per app, no round thrown out. Each app read and edited 40 files from VS Code, read 200 others, and searched Git’s source code for 100 phrases in batches of 20. Each round used a fresh profile and a fresh copy of the project. The clock ran from pressing Return to the end of the last reply. A small server on the same Mac sent scripted replies, and we took their waiting time off. We didn’t time starting the apps or typing the prompt. With a real AI model you also wait for its replies, so the difference will feel smaller. This test says nothing about how fast or how good a model’s answers are. We turned off Claude Code’s automatic download of its plugin list, because every round began with a fresh profile. The speed grades compare Claude Code and OpenCode only. We haven’t timed Codex CLI yet. When we do, we’ll work out all the scores again.",
+      "December 25, 2026 · We tested on a Mac mini with an M4 chip, 10 cores and 16 GB, running macOS 26.6.2. Codex CLI 0.180.0, Claude Code 2.1.355 and OpenCode 2.6.7 ran in a terminal, one after the other on the same Mac. Three rounds per app, no round thrown out. Each app read and edited 40 files from VS Code, read 200 others, and searched Git’s source code for 100 phrases in batches of 20. Each round used a fresh profile and a fresh copy of the project. The clock ran from pressing Return to the end of the last reply. A small server on the same Mac sent scripted replies, and we took their waiting time off. We didn’t time starting the apps or typing the prompt. With a real AI model you also wait for its replies, so the difference will feel smaller. This test says nothing about how fast or how good a model’s answers are. We turned off Claude Code’s automatic download of its plugin list, because every round began with a fresh profile. We timed Codex CLI after the other two and worked out all three grades again. That moved Claude Code from 100 to 99.",
     source:
       "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/coding-agents/README.md",
     runs: [
+      {
+        app: "Codex CLI",
+        tasks: [
+          {
+            task: "Read and edit 40 files",
+            ms: [4124.753, 4167.491, 4184.685],
+            rounds: [1, 2, 3],
+          },
+          {
+            task: "Read 200 files",
+            ms: [11070.621, 11084.044, 11015.815],
+            rounds: [1, 2, 3],
+          },
+          {
+            task: "Search for 100 phrases",
+            ms: [4467.619, 4563.11, 4487.123],
+            rounds: [1, 2, 3],
+          },
+        ],
+      },
       {
         app: "Claude Code",
         tasks: [
           {
             task: "Read and edit 40 files",
-            ms: [4228.430912999982, 4162.346171000019, 4166.841457999995],
+            ms: [4228.431, 4162.346, 4166.841],
             rounds: [1, 2, 3],
           },
           {
             task: "Read 200 files",
-            ms: [11215.149583999926, 11083.237581000023, 11073.255924999976],
+            ms: [11215.15, 11083.238, 11073.256],
             rounds: [1, 2, 3],
           },
           {
             task: "Search for 100 phrases",
-            ms: [4754.466583999998, 4756.4387099999985, 4722.565083000005],
+            ms: [4754.467, 4756.439, 4722.565],
             rounds: [1, 2, 3],
           },
         ],
@@ -164,17 +185,17 @@ export const claudeCode: GuideData = {
         tasks: [
           {
             task: "Read and edit 40 files",
-            ms: [13116.645119999965, 13239.285211999973, 12992.855492000024],
+            ms: [13116.645, 13239.285, 12992.855],
             rounds: [1, 2, 3],
           },
           {
             task: "Read 200 files",
-            ms: [30028.052673999875, 30056.88521000011, 30104.71933400008],
+            ms: [30028.053, 30056.885, 30104.719],
             rounds: [1, 2, 3],
           },
           {
             task: "Search for 100 phrases",
-            ms: [4923.541875999996, 4852.733541000001, 4833.383041999994],
+            ms: [4923.542, 4852.734, 4833.383],
             rounds: [1, 2, 3],
           },
         ],
@@ -287,5 +308,5 @@ export const claudeCode: GuideData = {
   takeaway:
     "**Switch to OpenCode** if you want to use different model providers or run a model locally. Try a free model on a public project and check its edits before you move over.\n\n**Switch to Codex CLI** if you want OpenAI’s models in the terminal, a model on your own computer through Ollama or LM Studio, or a session on Codex Cloud. OpenAI’s models need a ChatGPT plan or API credit; a local model needs neither. Keep your work in Git, because Codex CLI has no undo for file edits.\n\n**Stay with Claude Code** if you rely on your Claude settings and hooks or want Anthropic to run scheduled jobs while your laptop is closed.",
   method:
-    "We checked Claude Code 2.1.355 and OpenCode 2.6.7 in December 2026, and Codex CLI’s documentation and public code. We did not time Codex CLI. We used the makers’ documentation and public code for features, and the makers’ price lists for costs. The grades don’t measure which app writes better code.\n\nWe timed three scripted jobs in the terminal with no AI model running for Claude Code and OpenCode. The speed grade doesn’t count toward Overall. Codex CLI has no speed grade.\n\nEach feature earns one point for full support and half a point for partial support. OpenCode gets half credit for scheduled jobs while your computer is off because you have to keep another machine running. Codex CLI gets half credit for the same row because cloud sessions exist but the CLI has no scheduled-job command.\n\nUser feedback. Each app’s sources are listed with its reports. A positive report is worth one point and a mixed one half.\n\nClaude Code and OpenCode each had a dated, numbered release in each month from December 2025 through November 2026. Codex CLI also had a stable release in each of those months, from rust-v0.65.0 on December 4, 2025 to rust-v0.170.0 on November 18, 2026.\n\nThe screenshots of Claude Code and OpenCode come from their makers and show different projects. Some show earlier models. We took both of Codex CLI’s pictures on December 24, 2026, with version 0.180.0 and the qwen3:8b model on the same Mac, without signing in. A file in the project told the model how to do each job. Earlier tries at the test failed. In one, the model changed the shop’s code and still said that all tests passed.\n\nAnthropic makes Claude Code and the Claude model that drafted this guide. OpenAI’s GPT edited it. Google’s Gemini and Meta’s Muse helped sort user reports. OpenAI, Google and Meta also make coding tools.",
+    "We checked Codex CLI 0.180.0, Claude Code 2.1.355 and OpenCode 2.6.7 in December 2026. We used the makers’ documentation and public code for features, and the makers’ price lists for costs. The grades don’t measure which app writes better code.\n\nWe timed three scripted jobs in the terminal with no AI model running for all three apps. The speed grade doesn’t count toward Overall.\n\nEach feature earns one point for full support and half a point for partial support. OpenCode gets half credit for scheduled jobs while your computer is off because you have to keep another machine running. Codex CLI gets half credit for the same row because cloud sessions exist but the CLI has no scheduled-job command.\n\nUser feedback. Each app’s sources are listed with its reports. A positive report is worth one point and a mixed one half.\n\nClaude Code and OpenCode each had a dated, numbered release in each month from December 2025 through November 2026. Codex CLI also had a stable release in each of those months, from rust-v0.65.0 on December 4, 2025 to rust-v0.170.0 on November 18, 2026.\n\nThe screenshots of Claude Code and OpenCode come from their makers and show different projects. Some show earlier models. We took both of Codex CLI’s pictures on December 24, 2026, with version 0.180.0 and the qwen3:8b model on the same Mac, without signing in. A file in the project told the model how to do each job. Earlier tries at the test failed. In one, the model changed the shop’s code and still said that all tests passed.\n\nAnthropic makes Claude Code and the Claude model that drafted this guide. OpenAI’s GPT edited it. Google’s Gemini and Meta’s Muse helped sort user reports. OpenAI, Google and Meta also make coding tools.",
 };
