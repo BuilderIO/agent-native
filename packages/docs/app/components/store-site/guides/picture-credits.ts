@@ -1812,6 +1812,43 @@ for (const file of [
   });
 }
 
+for (const file of [
+  "/store-preview/mods/openslide-skip-slides.mp4",
+  "/store-preview/mods/openslide-skip-slides-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "OpenSlide 2.6.0",
+    href: "https://github.com/open-slide/open-slide",
+    suffix:
+      " (MIT), Agent-Native web edition, with our Skip slides mod, using the starter Product Launch Brief deck. We trimmed static pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/syncthing-test-ignores.mp4",
+  "/store-preview/mods/syncthing-test-ignores-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Syncthing 2.2.0",
+    href: "https://github.com/syncthing/syncthing",
+    suffix:
+      " (MPL-2.0), with our Test ignores mod, using a made-up Harbor notes folder. We added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/materialcraft-trace-impact.mp4",
+  "/store-preview/mods/materialcraft-trace-impact-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "MaterialCraft 0.5.0",
+    href: "https://github.com/storytold/materialcraft",
+    suffix:
+      " (MIT or Apache-2.0), Agent-Native web edition, with our Trace impact mod, using the built-in Atomic sample. We trimmed pauses and added the pointer.",
+  });
+}
+
 /** A credit filed for one `?v=` version wins over the one for the file. */
 export const pictureCredit = (src: string) =>
   credits.get(src) ?? credits.get(src.replace(/\?.*$/, ""));

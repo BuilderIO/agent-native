@@ -632,3 +632,18 @@ deckcraft-flag-overflow.mp4
 deckcraft-flag-overflow-result.webp
 deckcraft-flag-overflow-result-800.webp
   Recorded in DeckCraft 0.20.0 (MIT or Apache-2.0), Agent-Native web edition, with our Flag overflow mod, using the starter Northern Lights deck. We trimmed pauses and added the pointer.
+
+openslide-skip-slides.mp4
+openslide-skip-slides-result.webp
+openslide-skip-slides-result-800.webp
+  Recorded in OpenSlide 2.6.0 (MIT), Agent-Native web edition, with our Skip slides mod, using the starter Product Launch Brief deck. We trimmed static pauses and added the pointer.
+
+syncthing-test-ignores.mp4
+syncthing-test-ignores-result.webp
+syncthing-test-ignores-result-800.webp
+  Recorded in Syncthing 2.2.0 (MPL-2.0), with our Test ignores mod, using a made-up Harbor notes folder. We added the pointer.
+
+materialcraft-trace-impact.mp4
+materialcraft-trace-impact-result.webp
+materialcraft-trace-impact-result-800.webp
+  Recorded in MaterialCraft 0.5.0 (MIT or Apache-2.0), Agent-Native web edition, with our Trace impact mod, using the built-in Atomic sample. We trimmed pauses and added the pointer.
