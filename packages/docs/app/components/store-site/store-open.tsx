@@ -1,6 +1,5 @@
 import { useT } from "@agent-native/core/client/i18n";
 
-import { Button } from "../website-redesign/ds/button";
 import { DesktopLinkDialog } from "./desktop-link";
 import { TerminalInstall } from "./store-command";
 import { isLinuxOnly, isPaused, isReleased } from "./store-content";
@@ -49,70 +48,46 @@ export function StoreActions({
         {t("store.getPaused")}
       </p>
     ) : null;
-  const { app, mod, directMod, search } = destination;
+  const { app, mod, search } = destination;
   const note = isLinuxOnly(app.id) && (
     <span className="text-sm text-[var(--b-text-secondary)]">
       {t("store.linuxOnly")}
     </span>
   );
   const row = "flex max-w-full flex-wrap items-center gap-x-5 gap-y-3";
-  const beside = "flex max-w-full items-center gap-1";
-  if (mobile)
-    return (
-      <div className={row}>
-        <div className={beside}>
-          <DesktopLinkDialog
-            key={destination.hash}
-            hash={destination.hash}
-            label={
-              mod
-                ? t("store.modDetail.get")
-                : t("downloadPage.getApp", { app: app.name })
-            }
-          />
-          {terminal}
-        </div>
-        {note}
-      </div>
-    );
-  const secondary = mod && (
-    <a
-      href={destination.desktop}
-      className="text-sm font-medium underline-offset-4 hover:underline!"
-    >
-      {search
-        ? t("downloadPage.findApp", { app: app.name })
-        : !directMod
-          ? t("store.open", { app: app.name })
-          : t("store.openInAgentNative")}
-    </a>
-  );
-  const primary = mod ? (
-    <div className={beside}>
-      <Button
-        variant="cta"
-        href={download}
-        className="max-w-full whitespace-normal! text-center"
-      >
-        {t("store.modDetail.get")}
-      </Button>
-      {terminal}
-    </div>
+  const end = align ? align === "end" : Boolean(mod);
+  const get = mobile ? (
+    <DesktopLinkDialog
+      key={destination.hash}
+      hash={destination.hash}
+      label={
+        mod
+          ? t("store.modDetail.get")
+          : t("downloadPage.getApp", { app: app.name })
+      }
+    />
   ) : (
     <StoreSetup
       key={destination.hash}
       app={app}
+      mod={mod}
       hidePublisherLink={hidePublisherLink}
       search={search}
       desktop={destination.desktop}
       download={download}
     />
   );
-  const end = align ? align === "end" : Boolean(mod);
+  // Get moves to the right edge at sm. Two copies keep Tab in the visual order,
+  // which CSS order would not.
   return (
     <div className={row + (end ? " sm:justify-end" : "")}>
-      {end ? secondary : primary}
-      {end ? primary : secondary}
+      <div className="flex max-w-full items-center gap-1">
+        {end && terminal && <div className="max-sm:hidden">{terminal}</div>}
+        {get}
+        {terminal && (
+          <div className={end ? "sm:hidden" : undefined}>{terminal}</div>
+        )}
+      </div>
       {note}
     </div>
   );

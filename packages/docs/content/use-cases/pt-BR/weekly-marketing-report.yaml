@@ -98,4 +98,4 @@ faqs:
     - q: Posso confiar nos números?
       a: O agente roda uma consulta ao vivo nos seus dados antes de dar um número e marca um valor como "Não verificado" quando nenhuma consulta rodou. Mesmo assim, compare o relatório da primeira semana com o Google Analytics e o HubSpot antes de enviá-lo para a equipe.
     - q: Qual a diferença entre o Agent-Native Analytics e os relatórios do GA4 e do HubSpot?
-      a: "O Google Analytics e o HubSpot fazem relatórios cada um dos próprios dados. O Agent-Native Analytics responde a uma pergunta com os dois juntos, com suas palavras, e guarda as respostas em um só dashboard que você ajusta pedindo. Isso é um [app agêntico](https://www.agent-native.com/articles/what-is-an-agent-native-app/): o cérebro de um agente, a intuitividade de um app."
+      a: "O Google Analytics e o HubSpot fazem relatórios cada um dos próprios dados. O Agent-Native Analytics responde a uma pergunta com os dois juntos, com suas palavras, e guarda as respostas em um só dashboard que você ajusta pedindo. Isso é um [app agêntico](https://www.agent-native.com/docs/what-is-agent-native/): o cérebro de um agente, a intuitividade de um app."

@@ -377,12 +377,12 @@ const esES = {
         alt: "El mismo marco inclinado en 3D con espacio entre las capas.",
       },
       "figcraft-simulate-colorblindness": {
-        task: "Comprueba si los colores del gráfico se distinguen",
+        task: "Comprobar si una página tiene colores que se confunden",
         workflow:
-          "Abre View → Color vision y elige Deuteranopia. Compara los cuatro paneles. Si se parecen demasiado, añade un patrón o una etiqueta directa. Vuelve a Normal para comprobar la paleta original.",
-        alt: "Un gráfico de ingresos diarios con la vista previa Deuteranopia, donde las barras verdes se ven grises.",
+          "Abre View → Color vision y elige Deuteranopia. Compara el botón y las fotos con el original. Si algo solo destaca por su color, añade una etiqueta o un icono. Vuelve a Normal para revisar la paleta original.",
+        alt: "Una página de viajes en la vista previa de Deuteranopia, con el botón rojo y las flores rojas en tono oliva.",
         beforeAlt:
-          "El gráfico original de ingresos diarios en modo Normal, con barras grises antes y verdes después.",
+          "La misma página de viajes en modo Normal, con un botón rojo, un cielo rosado sobre el desierto y flores rojas y amarillas.",
         link: "Herramientas de visión del color usadas por diseñadores de Figma",
       },
       "figcraft-stress-test-text": {
@@ -1084,7 +1084,8 @@ const esES = {
       "mail-priority-inbox": "Muestra primero las conversaciones importantes.",
       "calendar-conflict-preview":
         "Mira qué eventos se solapan y prueba hasta dos horarios alternativos antes de guardar.",
-      "mail-split-pane": "Lee el correo junto a tu bandeja de entrada.",
+      "mail-split-pane":
+        "Mantén la bandeja de entrada a la izquierda y lee la conversación seleccionada a la derecha.",
       inbox:
         "Mira qué chats esperan una respuesta, la revisión de un plan o una aprobación.",
       "calendar-focus-blocks":
@@ -4407,6 +4408,7 @@ const esES = {
   status: {
     notTested: "Sin probar",
     notGraded: "Sin nota",
+    notCompared: "Sin comparar",
     cantTestYet: "Aún no se puede probar",
     tooFewReports: "Muy pocas publicaciones",
     new: "Nuevo",

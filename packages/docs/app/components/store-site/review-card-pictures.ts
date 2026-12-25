@@ -4,7 +4,7 @@ type CardPicture = {
   width: number;
   height: number;
   alt?: string;
-  /** Shown on the card, with a link when the picture has a source page. */
+  /** Shown on the card. Other credits are listed under the reviews. */
   note?: { text: string; href?: string };
 };
 
@@ -31,13 +31,11 @@ export const reviewCardPictures: Partial<Record<string, CardPicture>> = {
     src: "/store-preview/apps/open-webui.webp",
     width: 2176,
     height: 1360,
-    note: { text: "Sample chat written by us" },
   },
   posthog: {
     src: "/store-preview/guides/posthog/dashboard-posthog.webp",
     width: 1920,
     height: 1200,
-    note: { text: "Self-hosted version, demo data" },
   },
   stackedit: {
     src: "/store-preview/apps/stackedit.webp",
@@ -53,12 +51,10 @@ export const reviewCardPictures: Partial<Record<string, CardPicture>> = {
     src: "/store-preview/workflows/office-univer.webp",
     width: 1440,
     height: 915,
-    note: { text: "Univer in our own test page" },
   },
   zen: {
     src: "/store-preview/apps/zen.webp",
     width: 2176,
     height: 1360,
-    note: { text: "Photos: NASA" },
   },
 };

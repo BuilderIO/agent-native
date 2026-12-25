@@ -331,12 +331,12 @@ const messages = {
         alt: "同一個畫框在 3D 檢視中傾斜，圖層之間留有空隙。",
       },
       "figcraft-simulate-colorblindness": {
-        task: "檢查圖表顏色是否仍可區分",
+        task: "檢查頁面中容易混淆的顏色",
         workflow:
-          "打開 View → Color vision 並選擇 Deuteranopia。對比四個面板。如果看起來太相似，就加上圖案或直接標籤。切回 Normal 檢查原始配色。",
-        alt: "Deuteranopia 預覽下的每日營收圖表，綠色長條看起來變成了灰色。",
+          "開啟 View → Color vision，選擇 Deuteranopia。將按鈕和照片與原圖比較。如果某處只靠顏色凸顯，就加上文字標籤或圖示。切回 Normal 可查看原本的配色。",
+        alt: "Deuteranopia 預覽下的旅遊頁面，紅色按鈕和紅色花朵變成了橄欖色。",
         beforeAlt:
-          "Normal 模式下的原始每日營收圖表，前半段是灰色長條，後半段是綠色長條。",
+          "Normal 模式下的同一旅遊頁面，有紅色按鈕、粉色的沙漠天空，以及紅色和黃色的花朵。",
         link: "Figma 設計師使用的色覺工具",
       },
       "figcraft-stress-test-text": {
@@ -975,7 +975,7 @@ const messages = {
       "mail-priority-inbox": "先顯示重要的對話。",
       "calendar-conflict-preview":
         "查看哪些行程重疊，並在儲存前試試最多兩個其他時間。",
-      "mail-split-pane": "在收件匣旁邊閱讀郵件。",
+      "mail-split-pane": "左側保留收件匣，右側閱讀所選對話。",
       inbox: "查看哪些聊天需要回答、審閱計畫或核准。",
       "calendar-focus-blocks": "選擇需要專注多久，然後在行事曆中找到空檔。",
       "mail-compose-dock": "一邊瀏覽收件匣，一邊撰寫草稿。",
@@ -4146,6 +4146,7 @@ const messages = {
   status: {
     notTested: "未測試",
     notGraded: "未評分",
+    notCompared: "未比較",
     cantTestYet: "目前無法測試",
     tooFewReports: "回饋數量不足",
     new: "新推出",

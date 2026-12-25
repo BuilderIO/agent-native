@@ -365,12 +365,12 @@ const koKR = {
         alt: "같은 프레임이 3D로 기울어져 레이어 사이에 틈이 보입니다.",
       },
       "figcraft-simulate-colorblindness": {
-        task: "차트 색상을 여전히 구분할 수 있는지 확인하기",
+        task: "페이지에서 헷갈리기 쉬운 색 확인하기",
         workflow:
-          "View → Color vision을 열고 Deuteranopia를 선택합니다. 네 패널을 비교합니다. 너무 비슷해 보이면 무늬나 직접 라벨을 추가합니다. 원래 팔레트를 확인하려면 Normal로 돌아갑니다.",
-        alt: "Deuteranopia 미리보기에서 초록색 막대가 회색으로 보이는 일일 매출 차트.",
+          "View → Color vision을 열고 Deuteranopia를 선택하세요. 버튼과 사진을 원본과 비교하세요. 색으로만 구분되는 부분이 있으면 레이블이나 아이콘을 추가하세요. Normal로 돌아가면 원래 색을 확인할 수 있습니다.",
+        alt: "Deuteranopia 미리보기의 여행 페이지. 빨간 버튼과 빨간 꽃이 올리브색으로 보입니다.",
         beforeAlt:
-          "Normal 모드의 원래 일일 매출 차트. 앞쪽은 회색 막대, 뒤쪽은 초록색 막대입니다.",
+          "Normal 모드의 같은 여행 페이지. 빨간 버튼, 분홍빛 사막 하늘, 빨갛고 노란 꽃이 보입니다.",
         link: "Figma 디자이너가 사용하는 색각 도구",
       },
       "figcraft-stress-test-text": {
@@ -1062,7 +1062,8 @@ const koKR = {
       "mail-priority-inbox": "중요한 대화를 먼저 표시하세요.",
       "calendar-conflict-preview":
         "겹치는 일정을 확인하고 저장하기 전에 다른 시간을 최대 두 개까지 시험해 보세요.",
-      "mail-split-pane": "받은 편지함 옆에서 메일을 읽으세요.",
+      "mail-split-pane":
+        "왼쪽에 받은 편지함을 두고 오른쪽에서 선택한 대화를 읽으세요.",
       inbox: "답변, 계획 검토 또는 승인이 필요한 채팅을 확인하세요.",
       "calendar-focus-blocks":
         "집중할 시간을 정하고 캘린더에서 비어 있는 시간을 찾으세요.",
@@ -3574,7 +3575,7 @@ const koKR = {
     backHere: "그런 다음 여기로 돌아오세요.",
     chooseInstaller: "설치 프로그램 선택",
     openInstaller: "Agent-Native 설치",
-    continueApp: "{{app}} 앱으로 계속하기",
+    continueApp: "{{app}} 계속하기",
     returnHere: "{{app}} 페이지에서 받기를 선택해 설치하세요.",
     openApp: "Agent-Native에서 {{app}} 열기",
     otherDownloads: "기타 다운로드",
@@ -4310,6 +4311,7 @@ const koKR = {
   status: {
     notTested: "테스트하지 않음",
     notGraded: "등급 없음",
+    notCompared: "비교하지 않음",
     cantTestYet: "아직 테스트할 수 없음",
     tooFewReports: "후기가 너무 적음",
     new: "신규",

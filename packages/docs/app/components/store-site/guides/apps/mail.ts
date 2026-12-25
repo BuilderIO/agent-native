@@ -96,14 +96,14 @@ export const mail: AppGuide = {
       kind: "images",
       id: "reading-pane",
       heading: "Can I read mail beside the list?",
-      body: "There’s a mod for that, called Split Reading Pane. **In our picture, the list gets so narrow that you lose most of each name and subject.** That’s fine for working through mail in order and awkward for finding one message. Gmail has a reading pane of its own, in its Inbox settings. We haven’t tried the mod.",
+      body: "There’s a mod for that, called Split Reading Pane. **It keeps your inbox on the left and opens the conversation you pick on the right.** Each message in the list shows its sender and subject on two short lines, so you can still find the one you want. Gmail has a reading pane of its own, in its Inbox settings. We haven’t tried the mod.",
       images: [
         {
           label: "Agent-Native Mail with the Split Reading Pane mod",
-          src: "/store-preview/guides/mail/split-reading-pane-agent-native-mail.webp",
-          alt: "A narrow message list with names and subjects cut short, beside an open conversation in Agent-Native Mail",
-          width: 1098,
-          height: 460,
+          src: "/store-preview/mods/mail-split-pane.webp?v=2b8bf469e3",
+          alt: "Agent-Native Mail with a list of senders and subjects on the left and an open conversation on the right",
+          width: 1248,
+          height: 780,
         },
       ],
       credit: [

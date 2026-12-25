@@ -380,12 +380,12 @@ const frFR = {
         alt: "Le même cadre incliné en 3D avec un espace entre les calques.",
       },
       "figcraft-simulate-colorblindness": {
-        task: "Vérifie si les couleurs du graphique restent distinctes",
+        task: "Repérer les couleurs qui se confondent sur une page",
         workflow:
-          "Ouvre View → Color vision et choisis Deuteranopia. Compare les quatre panneaux. S'ils se ressemblent trop, ajoute un motif ou une étiquette directe. Reviens à Normal pour vérifier la palette d'origine.",
-        alt: "Un graphique du chiffre d'affaires quotidien sous l'aperçu Deuteranopia, où les barres vertes paraissent grises.",
+          "Ouvrez View → Color vision et choisissez Deuteranopia. Comparez le bouton et les photos avec l’original. Si un élément ne se distingue que par sa couleur, ajoutez un libellé ou une icône. Revenez à Normal pour vérifier la palette d’origine.",
+        alt: "Une page de voyage dans l’aperçu Deuteranopia, où le bouton rouge et les fleurs rouges deviennent olive.",
         beforeAlt:
-          "Le graphique d'origine du chiffre d'affaires quotidien en mode Normal, avec des barres grises avant et vertes après.",
+          "La même page de voyage en mode Normal, avec un bouton rouge, un ciel rose sur le désert et des fleurs rouges et jaunes.",
         link: "Outils de vision des couleurs utilisés par les designers Figma",
       },
       "figcraft-stress-test-text": {
@@ -1090,7 +1090,7 @@ const frFR = {
       "calendar-conflict-preview":
         "Voyez quels événements se chevauchent et essayez jusqu’à deux autres horaires avant d’enregistrer.",
       "mail-split-pane":
-        "Lisez vos e-mails à côté de votre boîte de réception.",
+        "Gardez votre boîte de réception à gauche et lisez la conversation sélectionnée à droite.",
       inbox:
         "Voyez quels chats attendent une réponse, la relecture d’un plan ou une approbation.",
       "calendar-focus-blocks":
@@ -4436,6 +4436,7 @@ const frFR = {
   status: {
     notTested: "Non testé",
     notGraded: "Non noté",
+    notCompared: "Non comparé",
     cantTestYet: "Test impossible pour l’instant",
     tooFewReports: "Trop peu d’avis",
     new: "Nouveau",

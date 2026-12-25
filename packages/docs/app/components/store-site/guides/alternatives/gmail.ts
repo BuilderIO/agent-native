@@ -137,7 +137,7 @@ export const gmailAlternatives: AlternativesGuide = {
       slides: [
         {
           src: "/store-preview/guides/gmail-alternatives/mail-priority-inbox.webp",
-          alt: "Agent-Native Mail showing an inbox split into tabs for All, Important, Other and Project Updates",
+          alt: "Agent-Native Mail’s inbox, with messages sorted into High, Medium and Low, below tabs for All, Important, Other and Studio",
           caption: "The Priority Inbox mod is added here.",
         },
         {
