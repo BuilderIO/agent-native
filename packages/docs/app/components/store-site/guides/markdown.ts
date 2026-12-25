@@ -21,7 +21,9 @@ export function priceMarkdown(
 ) {
   if (price.label !== "Free")
     return link(name + " · " + price.label, price.url) + " " + price.note;
-  const app = storeApps.find((item) => item.name === name);
+  const app = storeApps.find(
+    (item) => item.name === name || item.name === name + " Browser",
+  );
   const target = app && storeDestination({ type: "app", id: app.id });
   return (
     name +
