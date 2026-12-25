@@ -36,5 +36,39 @@ export const warp: OriginalGuide = {
   ],
   guideLink: "See Warp alternatives",
   performance: terminalPerformance,
-  studies: [],
+  studies: [
+    {
+      kind: "images",
+      id: "ghostty-output",
+      heading: "Can a teammate read the result without running the command?",
+      body: "**Warp can put one command and its output on a page anyone with the link can read.** Check the output for private details first. In Ghostty, shell integration lets you select and copy a command’s output to send yourself.",
+      images: [
+        {
+          label: "Ghostty",
+          src: "/store-preview/guides/warp/ghostty-output.webp",
+          width: 2236,
+          height: 1584,
+          alt: "The output of a Git log in Ghostty, with green and red marks beside each changed file and the prompt at the bottom",
+        },
+      ],
+      credit: [
+        "Sources: ",
+        {
+          text: "Selecting output in Ghostty",
+          href: "https://ghostty.org/docs/features/shell-integration",
+        },
+        ", ",
+        {
+          text: "Copying with colors in Ghostty",
+          href: "https://ghostty.org/docs/install/release-notes/1-3-0",
+        },
+        ", ",
+        {
+          text: "Sharing a block from Warp",
+          href: "https://docs.warp.dev/terminal/blocks/block-sharing/",
+        },
+        ".",
+      ],
+    },
+  ],
 };

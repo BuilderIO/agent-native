@@ -85,5 +85,34 @@ export const finalCutPro: OriginalGuide = {
       "Export a five-minute film": "Export",
     },
   },
-  studies: [],
+  studies: [
+    {
+      kind: "images",
+      id: "shotcut-tracking",
+      heading: "Can you keep editing a moving label?",
+      body: "**Export a movie for viewing, but keep the original project for revisions.** Our sample FCPXML file didn’t open in Shotcut 26.11.15 on Linux. In a separate clip we ran Motion Tracker on the red cabin. Shotcut’s guide says text can follow that movement, a step we didn’t try.",
+      images: [
+        {
+          label: "Shotcut, the green box is following the cabin",
+          src: "/store-preview/guides/shotcut/tracking-shotcut.webp",
+          alt: "Shotcut’s Motion Tracker, with a green box over a red cabin beside a snowy stream",
+          width: 3200,
+          height: 2000,
+        },
+      ],
+      credit: [
+        "Footage: ",
+        {
+          text: "Aerial imagery of fjords and rivers in Arctic Norway",
+          href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+        },
+        " by anotherview, CC BY 3.0. Music: ",
+        {
+          text: "Frost Waltz",
+          href: "https://incompetech.com/music/royalty-free/licenses/",
+        },
+        " by Kevin MacLeod, CC BY 4.0.",
+      ],
+    },
+  ],
 };

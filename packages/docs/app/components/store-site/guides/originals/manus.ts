@@ -32,5 +32,34 @@ export const manus: OriginalGuide = {
     "Manus is free with 300 credits a day, up to 1,500 a month, for the lightest model. Pro starts at $20 a month for 4,000 credits, with 17% off for paying yearly. Checked December 2026.",
   choices: [],
   guideLink: "See Manus alternatives",
-  studies: [],
+  studies: [
+    {
+      kind: "images",
+      id: "openclaw-skills",
+      heading: "Can you reuse instructions from a Manus skill?",
+      body: "Both makers document the SKILL.md format. **Plain instructions can carry over to OpenClaw.** Check for calls to tools only Manus provides, because those parts need rewriting.",
+      images: [
+        {
+          label: "Manus",
+          src: "/store-preview/guides/manus/manus-skills.webp",
+          alt: "Manus Skills page with a menu offering Build with Manus, Upload a skill, Add from official and Import from GitHub",
+          width: 1440,
+          height: 1040,
+        },
+      ],
+      credit: [
+        "Sources: ",
+        {
+          text: "How OpenClaw skills work",
+          href: "https://docs.openclaw.ai/tools/skills",
+        },
+        ", ",
+        {
+          text: "Manus lets you build a skill by describing it, or upload one",
+          href: "https://manus.im/docs/features/skills",
+        },
+        ".",
+      ],
+    },
+  ],
 };
