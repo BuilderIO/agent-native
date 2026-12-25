@@ -1076,7 +1076,8 @@ const enUS = {
       "mail-priority-inbox": "Show important conversations first.",
       "calendar-conflict-preview":
         "See which events overlap and try up to two other times before saving.",
-      "mail-split-pane": "Read mail beside your inbox.",
+      "mail-split-pane":
+        "Keep your inbox on the left and read the selected conversation on the right.",
       inbox: "See which chats need an answer, a plan review or an approval.",
       "calendar-focus-blocks":
         "Choose how long you need to focus and find open times on your calendar.",

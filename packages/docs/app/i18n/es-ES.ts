@@ -1085,7 +1085,8 @@ const esES = {
       "mail-priority-inbox": "Muestra primero las conversaciones importantes.",
       "calendar-conflict-preview":
         "Mira qué eventos se solapan y prueba hasta dos horarios alternativos antes de guardar.",
-      "mail-split-pane": "Lee el correo junto a tu bandeja de entrada.",
+      "mail-split-pane":
+        "Mantén la bandeja de entrada a la izquierda y lee la conversación seleccionada a la derecha.",
       inbox:
         "Mira qué chats esperan una respuesta, la revisión de un plan o una aprobación.",
       "calendar-focus-blocks":

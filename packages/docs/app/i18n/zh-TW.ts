@@ -975,7 +975,7 @@ const messages = {
       "mail-priority-inbox": "先顯示重要的對話。",
       "calendar-conflict-preview":
         "查看哪些行程重疊，並在儲存前試試最多兩個其他時間。",
-      "mail-split-pane": "在收件匣旁邊閱讀郵件。",
+      "mail-split-pane": "左側保留收件匣，右側閱讀所選對話。",
       inbox: "查看哪些聊天需要回答、審閱計畫或核准。",
       "calendar-focus-blocks": "選擇需要專注多久，然後在行事曆中找到空檔。",
       "mail-compose-dock": "一邊瀏覽收件匣，一邊撰寫草稿。",

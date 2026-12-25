@@ -1085,7 +1085,8 @@ const deDE = {
       "mail-priority-inbox": "Zeige wichtige Unterhaltungen zuerst an.",
       "calendar-conflict-preview":
         "Sieh, welche Termine sich überschneiden, und probiere vor dem Speichern bis zu zwei andere Zeiten aus.",
-      "mail-split-pane": "Lies E-Mails neben deinem Posteingang.",
+      "mail-split-pane":
+        "Behalte links deinen Posteingang im Blick und lies rechts die ausgewählte Unterhaltung.",
       inbox:
         "Sieh, welche Chats auf eine Antwort, eine Planprüfung oder eine Freigabe warten.",
       "calendar-focus-blocks":

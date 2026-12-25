@@ -963,7 +963,7 @@ const zhCN = {
       "mail-priority-inbox": "优先显示重要会话。",
       "calendar-conflict-preview":
         "查看哪些日程有冲突，并在保存前试试最多两个其他时间。",
-      "mail-split-pane": "在收件箱旁边阅读邮件。",
+      "mail-split-pane": "左侧保留收件箱，右侧阅读所选会话。",
       inbox: "查看哪些聊天需要回答、审阅计划或批准。",
       "calendar-focus-blocks": "选择需要专注多久，然后在日历中找到空闲时间。",
       "mail-compose-dock": "一边浏览收件箱，一边写草稿。",

@@ -1091,7 +1091,7 @@ const frFR = {
       "calendar-conflict-preview":
         "Voyez quels événements se chevauchent et essayez jusqu’à deux autres horaires avant d’enregistrer.",
       "mail-split-pane":
-        "Lisez vos e-mails à côté de votre boîte de réception.",
+        "Gardez votre boîte de réception à gauche et lisez la conversation sélectionnée à droite.",
       inbox:
         "Voyez quels chats attendent une réponse, la relecture d’un plan ou une approbation.",
       "calendar-focus-blocks":
