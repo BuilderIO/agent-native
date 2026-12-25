@@ -31,7 +31,7 @@ how_to:
         light: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2Fe58e7dd45fa3459fb1cdb3840fed0126
         alt: "لقطة مقرّبة لتذكير Clips Desktop بمزامنة المنتج الأسبوعية. قائمة زر Join Meet & open Clips مفتوحة وفيها: Join only وStart notes only وSnooze 5 min."
     - title: "اقرأ ملاحظاتك وعناصر العمل"
-      body: "عند انتهاء المكالمة، تعرض صفحة الاجتماع ملاحظاتك وملاحظات الذكاء الاصطناعي بجانب النص: ملخص ونقاط رئيسية وعناصر عمل حسب المشاركين. [راجع ملاحظات الاجتماع المكتوبة بالذكاء الاصطناعي](https://www.agent-native.com/articles/how-to-use-ai-to-take-meeting-notes/) على النص قبل أن تشاركها."
+      body: "عند انتهاء المكالمة، تعرض صفحة الاجتماع ملاحظاتك وملاحظات الذكاء الاصطناعي بجانب النص: ملخص ونقاط رئيسية وعناصر عمل حسب المشاركين. راجع ملاحظات الاجتماع المكتوبة بالذكاء الاصطناعي على النص قبل أن تشاركها."
       image:
         dark: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2F0ba0a151caef41e8904d6535671c47bc
         light: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2Fbdf5e7b84ab64a288c0837959eedb85b
@@ -96,4 +96,4 @@ faqs:
     - q: "هل يدوّن Clips ملاحظات الاجتماعات على Windows؟"
       a: "يعمل Clips Desktop على Mac وWindows وLinux، لكن التقاط أصوات الحاضرين الآخرين يعمل على Mac فقط. وعلى Windows وLinux يسجّل Clips ميكروفونك فقط، فيغيب الحاضرون عن بُعد من النص ومن عناصر العمل."
     - q: "كيف يختلف Clips عن مدوّن الملاحظات بالذكاء الاصطناعي في Zoom أو Google Meet؟"
-      a: "مدوّن الملاحظات في تطبيق المكالمات مرتبط بمكالمات ذلك التطبيق وحده. أما Clips فيحفظ كل اجتماع، من أي تطبيق مكالمات، في مكتبة واحدة. اسأل [وكيل Clips](https://www.agent-native.com/docs/template-clips-agent/) «ماذا التزم به دانيال الثلاثاء الماضي؟» فيبحث في اجتماعاتك بحسب ما قيل فيها. وهذا [تطبيق وكيلي](https://www.agent-native.com/articles/what-is-an-agent-native-app/): ذكاء الوكيل وسهولة التطبيق."
+      a: "مدوّن الملاحظات في تطبيق المكالمات مرتبط بمكالمات ذلك التطبيق وحده. أما Clips فيحفظ كل اجتماع، من أي تطبيق مكالمات، في مكتبة واحدة. اسأل [وكيل Clips](https://www.agent-native.com/docs/template-clips-agent/) «ماذا التزم به دانيال الثلاثاء الماضي؟» فيبحث في اجتماعاتك بحسب ما قيل فيها. وهذا [تطبيق وكيلي](https://www.agent-native.com/docs/what-is-agent-native/): ذكاء الوكيل وسهولة التطبيق."

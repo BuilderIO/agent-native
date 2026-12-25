@@ -21,7 +21,7 @@ how_to:
   heading: Como fazer um protótipo de landing page com IA
   steps:
     - title: Descreva seu lançamento
-      body: "Na tela inicial do Design, cole o briefing do lançamento na caixa **Novo design**: [a oferta, para quem é e a chamada para ação](https://www.agent-native.com/articles/how-do-you-build-a-landing-page-with-ai/). Ou anexe o briefing como arquivo e escolha o design system da sua marca abaixo da caixa."
+      body: "Na tela inicial do Design, cole o briefing do lançamento na caixa **Novo design**: a oferta, para quem é e a chamada para ação. Ou anexe o briefing como arquivo e escolha o design system da sua marca abaixo da caixa."
       image:
         dark: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2Fe8d189f62f944b3d935b058b826150b3
         light: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2F8db8cda1abfe476f954bfa5bc50a7b6d
@@ -98,4 +98,4 @@ faqs:
     - q: O que eu recebo quando exporto a landing page?
       a: "**Baixar HTML** gera um único arquivo que abre em qualquer navegador e carrega os estilos pela internet. **Baixar ZIP** traz todos os arquivos da página, e **Baixar para o Figma (SVG)** gera camadas que você pode editar no Figma. A documentação lista [todas as opções de exportação](https://www.agent-native.com/docs/template-design-features/#export)."
     - q: Qual a diferença entre o Design e pedir uma landing page a um chatbot?
-      a: "Um chatbot te dá um código para colar em algum lugar antes de você conseguir ver a página. No Design, o agente constrói a página em um editor que você vê e clica, em várias versões. Você muda à mão ou pedindo, na mesma página. Isso é um [app agêntico](https://www.agent-native.com/articles/what-is-an-agent-native-app/): o cérebro de um agente, a intuitividade de um app."
+      a: "Um chatbot te dá um código para colar em algum lugar antes de você conseguir ver a página. No Design, o agente constrói a página em um editor que você vê e clica, em várias versões. Você muda à mão ou pedindo, na mesma página. Isso é um [app agêntico](https://www.agent-native.com/docs/what-is-agent-native/): o cérebro de um agente, a intuitividade de um app."
