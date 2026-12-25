@@ -50,6 +50,9 @@ type Edit = {
   above: string[];
   below: string[];
   neighbours: number[];
+  copies?: number;
+  // Only kept while comparing. Never persisted in a mod receipt.
+  lines?: Lines;
 };
 
 const indent = (line: string) => line.length - line.trimStart().length;
@@ -71,7 +74,7 @@ function context(
   let depth = first ? indent(first) : 0;
   const ancestors: number[] = [];
   for (let i = start - 1; i >= 0 && depth; i--) {
-    const line = lines[i]!;
+    const line = lines[i] ?? "";
     if (!line.trim() || indent(line) >= depth) continue;
     ancestors.push(i);
     depth = indent(line);
@@ -79,13 +82,14 @@ function context(
   let left = 0;
   let right = lines.length;
   const parents = ancestors.reverse().map((index) => {
-    const line = lines[index]!;
+    const line = lines[index] ?? "";
     let count = 0;
     for (let i = left; i < right; i++)
-      if (lines[i]!.trim() === line.trim()) count++;
+      if (lines[i]?.trim() === line.trim()) count++;
     left = index + 1;
     for (let i = left; i < right; i++) {
-      if (lines[i]!.trim() && indent(lines[i]!) <= indent(line)) {
+      const next = lines[i];
+      if (next?.trim() && indent(next) <= indent(line)) {
         right = i;
         break;
       }
@@ -102,7 +106,19 @@ function context(
           ? lines.reduce((n, current) => n + Number(current === line), 0)
           : 0,
       );
+  let copies = 0;
+  if (removed.length) {
+    for (let i = 0; i + removed.length <= lines.length; i++) {
+      if (
+        lines[i] === removed[0] &&
+        removed.every((line, j) => lines[i + j] === line)
+      )
+        copies++;
+    }
+  }
   return {
+    copies,
+    ...(comparing ? { lines } : {}),
     removed,
     inserted,
     parents,
@@ -111,7 +127,7 @@ function context(
       Math.max(parents.length ? outer : 0, start - (comparing ? 16 : 8)),
       start,
     ),
-    below: lines.slice(stop, stop + 3),
+    below: lines.slice(stop, stop + (comparing ? 11 : 3)),
   };
 }
 
@@ -166,6 +182,12 @@ async function editsOf(
 const equal = (a: Lines, b: Lines) =>
   a.length === b.length && a.every((line, i) => line === b[i]);
 
+function inOrder(expected: Lines, actual: Lines) {
+  let at = 0;
+  for (const line of actual) if (line === expected[at]) at++;
+  return at === expected.length;
+}
+
 function samePlace(expected: Edit, actual: Edit) {
   if (
     !equal(expected.removed, actual.removed) ||
@@ -174,18 +196,36 @@ function samePlace(expected: Edit, actual: Edit) {
     return false;
   if (
     expected.parents.length !== actual.parents.length ||
-    expected.parents.some(
-      ({ line, count }, i) =>
-        actual.parents[i]?.line !== line || actual.parents[i]!.count > count,
-    )
+    expected.parents.some(({ line, count }, i) => {
+      const parent = actual.parents[i];
+      if (!parent) return true;
+      if (parent.line === line) return parent.count > count;
+      // A rename is possible only when the previous enclosing line is gone.
+      return (
+        actual.lines?.some((entry) => entry.trim() === line.trim()) ?? true
+      );
+    })
   )
     return false;
   if (
     expected.neighbours.some(
-      (count, i) => count > 0 && actual.neighbours[i]! > count,
+      (count, i) => count > 0 && (actual.neighbours[i] ?? 0) > count,
     )
   )
     return false;
+  // Extra lines near a unique edit are harmless. At top level we still
+  // need the unchanged context on either side, in its original order.
+  if (
+    expected.removed.length &&
+    actual.copies !== undefined &&
+    expected.copies !== undefined &&
+    actual.copies <= expected.copies
+  )
+    return (
+      expected.parents.length > 0 ||
+      (inOrder(expected.above, actual.above) &&
+        inOrder(expected.below, actual.below))
+    );
   // Outside an indented region the unchanged neighbours locate the edit.
   // Extra lines before or after the file don't change those neighbours.
   if (expected.above.length) {
@@ -198,9 +238,7 @@ function samePlace(expected: Edit, actual: Edit) {
         !equal(expected.above.slice(-3), actual.above.slice(-3))
       )
         return false;
-      let at = 0;
-      for (const line of actual.above) if (line === expected.above[at]) at++;
-      if (at !== expected.above.length) return false;
+      if (!inOrder(expected.above, actual.above)) return false;
     }
   }
   return equal(expected.below, actual.below.slice(0, expected.below.length));
@@ -246,7 +284,10 @@ export async function doesOnly(
     const actual = await editsOf(repo, from, to, path, now, next, true);
     if (
       actual.length !== expected.length ||
-      actual.some((edit, i) => !samePlace(expected[i]!, edit))
+      actual.some((edit, i) => {
+        const prior = expected[i];
+        return !prior || !samePlace(prior, edit);
+      })
     )
       return false;
   }
