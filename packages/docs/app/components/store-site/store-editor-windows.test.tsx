@@ -204,18 +204,14 @@ it("shows no hero credit on figma, illustrator or audition top windows", async (
   }
 });
 
-// oracle-change: drawDB has no slides, so its clip credit shows in the top window instead of a gallery.
-it("shows drawDB’s linkless credit in the top window", () => {
+// oracle-change: drawDB's review now has a gallery clip, so its credits list covers the opening clip.
+it("credits drawDB’s opening clip in the review’s credits list", () => {
   const review = reviews.find(({ id }) => id === "drawdb");
   assert(review);
-  const props = windowsOf(<StoreReview {...reviewReport(review)} />);
-  assert(props);
-  const names = props.windows.map(({ name }) => name);
-  assert(names.includes("drawDB"));
-  const { container } = render(inSite(<EditorWindows {...props} />));
-  expect(
-    visibleCredits(container)
-      .map((line) => line.textContent)
-      .join(),
-  ).toContain("Sample database made up by us.");
+  const { container } = render(
+    inSite(<StoreReview {...reviewReport(review)} />),
+  );
+  expect(container.querySelector("#credits")?.textContent).toContain(
+    "Opening clip: We made up the botanic garden database.",
+  );
 });
