@@ -87,14 +87,14 @@ export const filmcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "FilmCraft’s trim tools should look familiar if you know Premiere. Bringing an unfinished edit across is harder. The timeline can open with clips offline.",
+      "FilmCraft’s trim tools should look familiar if you know Premiere. The web edition can’t open Premiere projects directly. It opened our exported timelines, but the footage stayed offline.",
     good: [
       "**Your source and your cut stay in view.** FilmCraft has separate monitors for both, with the timeline below. The makers list familiar ripple, roll, slip and slide tools.",
       "**Keep a separate subtitle file.** FilmCraft’s web edition can import and save SRT subtitles. In the standalone Mac app, you can reopen the project and keep editing your corrections.",
       "**You can adjust the mix as you listen.** FilmCraft’s guide describes recording fader moves during playback, then editing them on the timeline.",
     ],
     bad: [
-      "**Premiere projects need an extra step.** FilmCraft’s web edition (0.21.1) can’t open .prproj files. Export a timeline and a reference movie while you still have access to Premiere.",
+      "**A timeline export can leave you rebuilding the edit.** FilmCraft’s web edition (0.21.1) can’t open .prproj files. Export a timeline and a reference movie while you still have access to Premiere.",
       "**Check your camera settings.** FilmCraft’s makers list camera RAW as unsupported. They say 10-bit 4:2:2 H.264 and HEVC files need a compatible Mac in this release.",
       "**The makers still call it an alpha.** Try a complete video with your own footage before taking on paid work.",
     ],

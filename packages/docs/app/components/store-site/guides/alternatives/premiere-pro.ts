@@ -6,7 +6,7 @@ export const premiereProAlternatives: AlternativesGuide = {
   slug: "premiere-pro",
   lead: "It’s one thing to leave Premiere Pro after a final cut and another to leave halfway through a client’s revisions. How much of your edit can you take to Kdenlive, FilmCraft or Shotcut, and what will you have to rebuild?",
   overview:
-    "Kdenlive’s manual shows how to cut between camera angles as an interview plays. FilmCraft puts the source and your edit side by side, much like Premiere. Shotcut uses one viewer for both. An unfinished Premiere cut is harder to bring across. Expect to repair it in Kdenlive or FilmCraft and rebuild it in Shotcut.",
+    "Kdenlive’s manual shows how to cut between camera angles as an interview plays. FilmCraft puts the source and your edit side by side, much like Premiere. Shotcut uses one viewer for both. An unfinished Premiere cut is harder to bring across. Even with an exported timeline, expect repairs in Kdenlive or FilmCraft. In Shotcut, plan to rebuild it.",
   original: {
     intro:
       "Premiere Pro is Adobe’s subscription video editor for Mac and Windows.",
