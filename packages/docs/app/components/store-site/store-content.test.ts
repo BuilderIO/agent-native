@@ -47,16 +47,16 @@ describe("Store categories", () => {
       "communication",
       "productivity",
     ]);
-    // oracle-change: the homepage and Discover prerender four pairs.
+    // oracle-change: the homepage and Discover prerender four pairs of Tier 1 featured apps.
     expect(featuredApps.map((app) => app.id)).toEqual([
-      "excalidraw",
       "photocraft",
-      "hyperframes",
-      "figcraft",
+      "ghostty",
       "t3",
-      "appflowy",
-      "opencode",
-      "drawdb",
+      "code-server",
+      "figcraft",
+      "zen",
+      "filmcraft",
+      "excalidraw",
     ]);
     expect(
       appsInGroup("develop")
@@ -84,11 +84,12 @@ describe("Store categories", () => {
     expect(ids.length).toBeGreaterThan(9);
     expect(ids).toEqual(
       expect.arrayContaining([
-        "zen",
+        "vectorcraft",
+        "pdfcraft",
         "zed",
-        "ghostty",
-        "openpencil",
+        "opencode",
         "comfyui",
+        "immich",
       ]),
     );
     for (const app of shown) {

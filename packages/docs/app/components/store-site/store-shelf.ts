@@ -23,11 +23,10 @@ function featuredRank(seed: number, app: App) {
   return seededDraw(seed, app.id) ** (1 / weight);
 }
 
-// Keep the category leads in place. All other illustrated homepage apps can
-// rotate into Featured, with the remaining apps filling the same compact rows.
+// All illustrated homepage apps (Tier 1 + Tier 2) can rotate into Featured,
+// with the remaining apps filling the compact rows and category leads staying in place when not featured.
 export function featuredPicks(seed: number) {
-  return homeCatalog
-    .filter((app) => !categoryLead(app))
+  return [...homeCatalog]
     .sort((a, b) => featuredRank(seed, b) - featuredRank(seed, a))
     .slice(0, featuredApps.length);
 }
