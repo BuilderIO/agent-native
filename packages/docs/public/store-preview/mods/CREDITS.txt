@@ -217,9 +217,15 @@ vectorcraft-compare-gaps-result.webp
 
 squoosh-limit-size.mp4
 squoosh-limit-size-result.webp
-  Squoosh with Limit size on a photo. The poster is the finished result from the clip.
-  Photo: Flowers at the Desert Botanical Garden, Phoenix, Arizona. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
-  https://www.loc.gov/item/2011634320/
+squoosh-limit-size-result-800.webp
+  Recorded in Squoosh (Apache-2.0) with our Limit size mod. The Edit panel also shows the Crop control. The poster is the finished result from the clip. We trimmed static pauses and added the pointer.
+  Photo: Pablo Garcia Saldaña, Wikimedia Commons, CC0.
+  https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg
+
+vectorcraft-flag-fractional-edges.mp4
+vectorcraft-flag-fractional-edges-result.webp
+vectorcraft-flag-fractional-edges-result-800.webp
+  Recorded in VectorCraft 0.25.3 (MIT or Apache-2.0), Agent-Native web edition, with our Flag fractional edges mod, using a made-up sheet of 18 icons. We trimmed static pauses and added the pointer.
 
 squoosh-crop-freely.mp4
 squoosh-crop-freely-result.webp

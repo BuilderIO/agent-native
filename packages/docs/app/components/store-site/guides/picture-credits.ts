@@ -620,12 +620,38 @@ credits.set("/store-preview/mods/excalidraw-slides.webp", {
   maker: "Carol M. Highsmith Archive, Library of Congress",
   href: "https://www.loc.gov/item/2011630359/",
 });
-credits.set("/store-preview/mods/squoosh-limit-size.mp4", {
-  prefix: "Photo: Flowers at the Desert Botanical Garden, Phoenix, Arizona. ",
-  maker: "Carol M. Highsmith Archive, Library of Congress",
-  href: "https://www.loc.gov/item/2011634320/",
-  suffix: ", Prints and Photographs Division. Cropped.",
-});
+for (const file of [
+  "/store-preview/mods/squoosh-limit-size.mp4",
+  "/store-preview/mods/squoosh-limit-size-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Squoosh",
+    href: "https://github.com/GoogleChromeLabs/squoosh",
+    suffix:
+      " (Apache-2.0) with our Limit size mod. The Edit panel also shows the Crop control. Photo: ",
+    more: [
+      {
+        prefix: "",
+        maker: "Pablo Garcia Saldaña, Wikimedia Commons",
+        href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
+        suffix: ", CC0. We trimmed static pauses and added the pointer.",
+      },
+    ],
+  });
+}
+for (const file of [
+  "/store-preview/mods/vectorcraft-flag-fractional-edges.mp4",
+  "/store-preview/mods/vectorcraft-flag-fractional-edges-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "VectorCraft 0.25.3",
+    href: "https://github.com/storytold/vectorcraft",
+    suffix:
+      " (MIT or Apache-2.0), Agent-Native web edition, with our Flag fractional edges mod, using a made-up sheet of 18 icons. We trimmed static pauses and added the pointer.",
+  });
+}
 credits.set("/store-preview/mods/squoosh-crop-freely.mp4", {
   prefix: "Photo by ",
   maker: "Tingwei Zhang on Unsplash",
@@ -1233,6 +1259,30 @@ for (const file of [
   });
 }
 
+for (const file of [
+  "/store-preview/guides/graphviz-review/graphviz-layout-clip.mp4",
+  "/store-preview/guides/graphviz-review/graphviz-layout-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded on ",
+    maker: "Graphviz Online",
+    href: "https://dreampuf.github.io/GraphvizOnline/",
+    suffix:
+      " (BSD 3-Clause), which draws with Graphviz (Eclipse Public License), using ferry routes we made up. We added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/kdenlive/kdenlive-play-clip.mp4",
+  "/store-preview/guides/kdenlive/kdenlive-play-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Kdenlive 26.12.0",
+    href: "https://kdenlive.org/",
+    suffix:
+      " (GPL-3.0-or-later) on a Mac, with sunset and lighthouse clips we made up.",
+  });
+}
 for (const file of [
   "/store-preview/apps/graphviz-clip.mp4",
   "/store-preview/apps/graphviz-clip.webp",

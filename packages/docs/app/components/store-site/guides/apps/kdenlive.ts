@@ -1,3 +1,4 @@
+import { clipSlide, kdenlivePlay } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -22,6 +23,7 @@ export const kdenlive: AppGuide = {
     alt: "A travel film open in Kdenlive, with its clips at the top left, a snowy fjord in the preview, and titles, footage and music on the timeline",
   },
   slides: [
+    clipSlide(kdenlivePlay),
     {
       src: "/store-preview/guides/premiere-pro/color-kdenlive.webp",
       alt: "Kdenlive with its color tools beside a frozen waterfall",

@@ -1,4 +1,4 @@
-import { clipSlide, graphvizEdit } from "../clips";
+import { clipSlide, graphvizEdit, graphvizLayout } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -36,6 +36,7 @@ export const graphviz: AppGuide = {
     alt: "A list of airline routes on the left and the same routes drawn as a circle of cities on the right in Graphviz Online",
   },
   slides: [
+    clipSlide(graphvizLayout),
     clipSlide(graphvizEdit),
     {
       src: "/store-preview/guides/graphviz-review/network-graphviz.webp",

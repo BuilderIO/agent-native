@@ -183,12 +183,22 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "squoosh-limit-size": {
-    src: "/store-preview/mods/squoosh-limit-size.mp4?v=42542388a8",
+    src: "/store-preview/mods/squoosh-limit-size.mp4?v=e5f7097063",
     width: 1280,
     height: 800,
     alone: {
-      poster: "/store-preview/mods/squoosh-limit-size-result.webp?v=a0c14bc44d",
-      alt: "In Squoosh, a snapdragons photo with a 50 KB limit drops to quality 21 and 49.9 kB, then returns to its earlier settings.",
+      poster: "/store-preview/mods/squoosh-limit-size-result.webp?v=9ae4292812",
+      alt: "In Squoosh, a photo of an old bus in the desert with a 200 KB limit drops to quality 10 and 193 kB, then returns to its earlier settings.",
+    },
+  },
+  "vectorcraft-flag-fractional-edges": {
+    src: "/store-preview/mods/vectorcraft-flag-fractional-edges.mp4?v=2a36c2e92b",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/vectorcraft-flag-fractional-edges-result.webp?v=8a8398ffce",
+      alt: "A sheet of 18 app icons in VectorCraft. Flag Fractional Edges in the Export menu outlines three of them and says which edges sit half a pixel off. Then the marks clear.",
     },
   },
   "squoosh-choose-background": {
