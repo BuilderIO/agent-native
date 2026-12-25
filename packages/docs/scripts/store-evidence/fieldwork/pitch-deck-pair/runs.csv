@@ -1,23 +1,23 @@
 app,task,round,ms
-DeckCraft,Open a 93-slide deck,1,1134.4280439374852
-DeckCraft,Open a 93-slide deck,2,1130.3674130938016
-DeckCraft,Open a 93-slide deck,3,1134.718663093634
+DeckCraft,Open a 93-slide deck to the first slide,1,1134.4280439374852
+DeckCraft,Open a 93-slide deck to the first slide,2,1130.3674130938016
+DeckCraft,Open a 93-slide deck to the first slide,3,1134.718663093634
 DeckCraft,Export 93 pages as a PDF,1,42016.43299999996
 DeckCraft,Export 93 pages as a PDF,2,42033.05420799996
 DeckCraft,Export 93 pages as a PDF,3,41945.958916999865
 DeckCraft,Export 93 pages as a PDF,4,42122.21549999993
 DeckCraft,Export 93 pages as a PDF,5,42064.26170800021
-DeckCraft,Replace eight pictures,1,3481.736836890457
-DeckCraft,Replace eight pictures,2,3475.348739250214
-DeckCraft,Replace eight pictures,3,3470.3391777339857
-Open Slide,Open a 93-slide deck,1,902.5010693437653
-Open Slide,Open a 93-slide deck,2,905.5639306562953
-Open Slide,Open a 93-slide deck,3,913.0868613282219
+DeckCraft,Replace 8 pictures in a 93-slide deck,1,3481.736836890457
+DeckCraft,Replace 8 pictures in a 93-slide deck,2,3475.348739250214
+DeckCraft,Replace 8 pictures in a 93-slide deck,3,3470.3391777339857
+Open Slide,Open a 93-slide deck to the first slide,1,902.5010693437653
+Open Slide,Open a 93-slide deck to the first slide,2,905.5639306562953
+Open Slide,Open a 93-slide deck to the first slide,3,913.0868613282219
 Open Slide,Export 93 pages as a PDF,1,7768.400625000009
 Open Slide,Export 93 pages as a PDF,2,7789.1233749999665
 Open Slide,Export 93 pages as a PDF,3,7780.9038749998435
 Open Slide,Export 93 pages as a PDF,4,7783.274542000145
 Open Slide,Export 93 pages as a PDF,5,7791.227541999891
-Open Slide,Replace eight pictures,1,1113.2783125468413
-Open Slide,Replace eight pictures,2,1099.5250302655622
-Open Slide,Replace eight pictures,3,1086.6879511871375
+Open Slide,Replace 8 pictures in a 93-slide deck,1,1113.2783125468413
+Open Slide,Replace 8 pictures in a 93-slide deck,2,1099.5250302655622
+Open Slide,Replace 8 pictures in a 93-slide deck,3,1086.6879511871375

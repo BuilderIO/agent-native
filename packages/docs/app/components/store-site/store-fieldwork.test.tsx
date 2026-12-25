@@ -456,10 +456,9 @@ it("grades only the timed pair on CapCut and explains the Opening message", () =
       .getByText(/We timed opening until/, { selector: "p" })
       .closest("details"),
   ).toBeTruthy();
+  // oracle-change: The summary explains the message now, not the name of the step.
   expect(
-    view.getByText(/Shotcut includes the “Opening” message/, {
-      selector: "span",
-    }),
+    view.getByText(/Shotcut’s opening time includes that message\./),
   ).toBeTruthy();
 });
 
