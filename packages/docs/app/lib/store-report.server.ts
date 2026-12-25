@@ -217,10 +217,11 @@ const xDates = new Map([
   ["Codex CLI", " from December 20 and 21, 2026"],
   ["Hermes Agent", " from December 21, 2026"],
 ]);
-/** Forums whose reports change an app’s letter. */
-const decidingForums = new Map([
-  ["darktable", "Cameraderie"],
-  ["Thunderbird", "Talk Photography"],
+/** Sources whose reports change an app’s letter. */
+const decidingSources = new Map([
+  ["darktable", { label: "Cameraderie", text: "Cameraderie" }],
+  ["SolidCraft", { label: "YouTube", text: "six YouTube videos" }],
+  ["Thunderbird", { label: "Talk Photography", text: "Talk Photography" }],
 ]);
 
 function feedbackSource(
@@ -248,16 +249,16 @@ function feedbackSource(
     return onX === 1
       ? `One of the ${total} reports is a post on X. Without it, there wouldn’t be enough for a grade.`
       : `${onX} of the ${total} reports are posts on X${xDates.get(name) ?? ""}. Without them, there wouldn’t be enough for a grade.`;
-  const forum = decidingForums.get(name);
+  const deciding = decidingSources.get(name);
   const [positive, mixed, negative] = [0, 1, 2].map((kind) =>
     sources
-      .filter(({ label }) => label !== forum)
+      .filter(({ label }) => label !== deciding?.label)
       .reduce((sum, { counts }) => sum + (counts[kind] ?? 0), 0),
   ) as [number, number, number];
   const rest = positive + mixed + negative;
-  if (forum && rest < total) {
+  if (deciding && rest < total) {
     const without = (100 * (positive + mixed / 2)) / rest;
-    return `Without the ${total - rest} reports from ${forum}, ${name} would score ${without.toFixed(1)} (${letterGrade(without)}) from ${rest} reports.`;
+    return `Without the ${total - rest} reports from ${deciding.text}, ${name} would score ${without.toFixed(1)} (${letterGrade(without)}) from ${rest} reports.`;
   }
   if (!swayingSource) return undefined;
   const swaying = sources.filter(({ label }) => label === swayingSource);
