@@ -40,8 +40,7 @@ export const figcraft: AppGuide = {
   slides: [clipSlide(figcraftRadius)],
   headline: "How does FigCraft feel next to Figma?",
   body: "**Working together means sending files.** In the edition Get installs, there’s no shared canvas that everyone has open, so agree on who has the current copy.",
-  result:
-    "A shared component library isn’t an option there either.",
+  result: "A shared component library isn’t an option there either.",
   snag: "FigCraft is still an alpha. Keep backups of anything a client is waiting for.",
   comparison: "Features",
   tradeoff:
@@ -53,8 +52,7 @@ export const figcraft: AppGuide = {
       "Figma’s plugins don’t run in FigCraft, which has a small plugin system of its own.",
     libraries:
       "The Agent-Native edition can’t connect to a team server, so you can’t rely on it for a shared library.",
-    "live-editing":
-      "FigCraft says the web edition can’t host a session.",
+    "live-editing": "FigCraft says the web edition can’t host a session.",
     "version-history":
       "FigCraft says it keeps named versions inside its own files.",
     handoff:
@@ -139,9 +137,6 @@ export const figcraft: AppGuide = {
   credits: [
     {
       text: "Red hour clip: This is our own build with mods in it, not an untouched download. The pointer was drawn in and follows the real mouse.",
-    },
-    {
-      text: "FigCraft developer-view picture: FigCraft 0.20.0, developer view with spacing guides and CSS code on our own card design.",
     },
   ],
   original: "figma",
@@ -257,11 +252,11 @@ export const figcraft: AppGuide = {
           images: [
             {
               label: "FigCraft",
-              detail: "Trail Pass Card in developer view",
-              src: "/store-preview/guides/figma-alternatives/figcraft-dev.webp",
-              width: 1440,
-              height: 900,
-              alt: "A 28 px guide above the green button on the Trail Pass Card, with the button’s dimensions, fill color and CSS on the right in FigCraft.",
+              detail: "Version 0.20.0",
+              src: "/store-preview/guides/figcraft/figcraft-developer.webp",
+              width: 2880,
+              height: 1800,
+              alt: "A coffee app screen in FigCraft’s developer view, with the selected button’s size, position, corner radius, color and CSS in the right panel",
             },
           ],
         },

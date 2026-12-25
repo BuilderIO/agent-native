@@ -2012,6 +2012,7 @@ for (const file of [
   "/store-preview/guides/figcraft/figcraft-component-after.webp",
   "/store-preview/guides/figcraft/figcraft-prototype-link.webp",
   "/store-preview/guides/figcraft/figcraft-prototype-play.webp",
+  "/store-preview/guides/figcraft/figcraft-developer.webp",
 ]) {
   credits.set(file, {
     prefix: "Our own build of ",

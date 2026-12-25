@@ -2592,7 +2592,7 @@ Still for the clip on the Univer Sheets app page, the first frame of /store-prev
   Univer Sheets with our Split rows mod (both Apache-2.0). The events and guests are made up. The pointer was drawn in and follows the real mouse.
 
 Pictures in the FigCraft review of a shared button and a linked prototype
-  /store-preview/guides/figcraft/figcraft-component-before.webp, figcraft-component-after.webp, figcraft-prototype-link.webp, figcraft-prototype-play.webp
+  /store-preview/guides/figcraft/figcraft-component-before.webp, figcraft-component-after.webp, figcraft-developer.webp, figcraft-prototype-link.webp, figcraft-prototype-play.webp
   Our own build of FigCraft web 0.20.0 (MIT or Apache-2.0, https://github.com/storytold/figcraft) with mods in it. We made the sample design. Photos: Cleveland Museum of Art, CC0.
 
 Pictures in the HyperFrames review
