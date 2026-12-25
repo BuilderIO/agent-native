@@ -3,11 +3,11 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const googlePhotosAlternatives: AlternativesGuide = {
   slug: "google-photos",
-  lead: "Google Photos can find an old picture of a friend even if you never sorted your albums. **Ente Photos** and **Immich** can do that too. Ente encrypts your library and can store it for you. Immich keeps everything on a server you look after.",
+  lead: "**Google Photos is still the easiest way to keep a family’s pictures backed up and searchable.** **Ente Photos** and **Immich** offer the same kind of search with more control: Ente encrypts your library and can store it for you, and Immich keeps everything on a server you look after.",
   heroNote:
     "This guide covers the full version from immich.app. The Agent-Native version runs on one Intel or AMD Linux computer with Docker. Photo search by description, face groups and the map are turned off. It isn’t set up for other devices to connect. We haven’t tried phone backup or shared albums in the Agent-Native version.",
   overview:
-    "Google Photos puts memories above your recent pictures on your phone. **Ente gives you 10 GB free on its service, or you can run your own server.** Immich always needs your own server, and its guides explain how to find photos there by face or subject.",
+    "**Ente is the easier move, because it can host your library for you, with 10 GB free.** Immich always needs your own server and suits big libraries kept by someone comfortable looking after one.",
   original: {
     intro:
       "Google's photo library for your phone and the web, with search that can find a picture from a half-remembered detail.",
@@ -29,16 +29,16 @@ export const googlePhotosAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Google Photos puts your newest pictures first. Once you turn on backup, your phone sends new photos to your account automatically. **You can search by place or subject without sorting them into albums first.**",
+        "Google Photos asks almost nothing of you: once backup is on, new pictures leave your phone on their own, and **you can search them without sorting a single album.**",
       good: [
-        "**Find a photo you barely remember.** Search for a place or a subject like “beach”. Where face groups are available, you can also put a name to a face and search for that.",
-        "**Old holidays come back on their own.** Open the app and it may show you what you were doing this same week years ago.",
-        "**An album can update itself.** One parent shares an album that adds pictures of their daughter automatically and sends them to her grandparents’ picture frames.",
+        "**Search is the reason people stay.** Type a place or a subject like “beach” and it finds the picture. Where face groups are available, you can name a face and search for that person.",
+        "**Old moments come back on their own.** Open the app and it may show you what you were doing this same week years ago.",
+        "**Family sharing can run itself.** One parent shares an album that adds pictures of their daughter automatically and sends them to her grandparents’ picture frames.",
       ],
       bad: [
-        "**A full account can stop your email.** Photos share 15 free gigabytes with Gmail and Drive. Fill it and backups stop, and Gmail can too.",
-        "**Getting everything out takes care.** Google Takeout can split your library across several downloads and put comments in separate files. Check the photos and their details before you delete the originals.",
-        "**Keep a second copy.** If you lose access to your Google account, you’ll want a copy of your photos you can open without signing in.",
+        "**Running out of space can stop your email.** Photos share 15 free gigabytes with Gmail and Drive. Fill it and backups stop, and Gmail can too.",
+        "**Leaving is harder than arriving.** Google Takeout can split your library across several downloads and put comments in separate files, and one person found photos missing.",
+        "**Your library hangs on one account.** If you lose access to your Google account, you’ll want a copy of your photos you can open without signing in.",
       ],
       quotes: [
         {
@@ -94,7 +94,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
         },
         {
           q: "Can I download everything from Google Photos at once?",
-          a: "Yes. Select Google Photos in Google Takeout. One person got their whole library back and another reported missing pictures. Check every download before deleting anything.",
+          a: "Yes. Select Google Photos in Google Takeout. One person got their whole library back and another reported missing pictures.",
           sources: [
             [
               "Google on downloading your data",
@@ -141,16 +141,16 @@ export const googlePhotosAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Ente Photos asks your phone to send selected albums to your library in the background, in original quality. **You can start on Ente’s hosted service with 10 GB free, or run the same server on your own computer.** The app and server code are open source under a license called AGPL, which lets anyone use and change them.",
+          "Ente Photos comes closest to Google Photos’ hands-off feel, because **Ente can host your library for you and keep it encrypted.**",
         good: [
-          "**Day to day, your phone backs up on its own.** Ente’s guides say new photos in the albums you choose are uploaded automatically in the background, in original quality. On iPhone, background sync is not yet consistent, and a large first backup may need the app kept open.",
-          "**Finding photos stays familiar.** Magic search looks for objects, scenes and colors from a description you type, and similar faces are grouped so you can name people. Both start with a setting you turn on in the phone or desktop app.",
-          "**Sharing works with or without an account.** Anyone can open a public album link in a browser, and people with Ente accounts can add their own photos to a shared album as collaborators.",
+          "**Backup runs on its own most days.** Ente’s guides say new photos in the albums you choose upload in the background, in original quality. On iPhone, background sync isn’t consistent yet.",
+          "**Search feels like Google’s.** Magic search finds objects, scenes and colors from a description you type, and similar faces are grouped so you can name people. Both start with a setting you turn on in the phone or desktop app.",
+          "**Family can add to an album.** People with Ente accounts can contribute their own photos to a shared album as collaborators, and anyone else can view it from a link.",
         ],
         bad: [
-          "**Hosted space fills up.** The free plan holds 10 GB in total. A bigger library needs a paid plan, or your own server and drive.",
-          "**Some help is missing on the web.** Face groups and Magic search run in the phone and desktop apps, not on the hosted web app.",
-          "**Editing stays basic.** You can crop, straighten, rotate, flip and filter a photo, adjust its light and color, and add drawings, text or stickers. The edit is saved as a copy. There is no tool to blur just part of a photo.",
+          "**Free space is limited.** The free plan holds 10 GB in total. Past that you pay, or run your own server and drive.",
+          "**The web app does less.** Face groups and Magic search run in the phone and desktop apps, not on the hosted web app.",
+          "**Editing is basic.** You can crop, straighten, adjust light and color, and add drawings, text or stickers, saved as a copy. There’s no tool to blur just part of a photo.",
         ],
         questions: [
           {
@@ -193,7 +193,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I move my Google Photos library into Ente Photos?",
-            a: "Yes, in Ente’s desktop app or on its website, but not in its phone apps. Unzip every part of your Google Takeout download into one folder and keep the subfolders as they are. Ente needs each photo beside the detail file Google made for it. Keep your Google copy until you have checked dates and albums in Ente.",
+            a: "Yes, in Ente’s desktop app or on its website, but not in its phone apps. Unzip every part of your Google Takeout download into one folder and keep the subfolders as they are. Ente needs each photo beside the detail file Google made for it.",
             sources: [
               [
                 "Ente Photos on Google Takeout metadata",
@@ -229,16 +229,16 @@ export const googlePhotosAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "The full version of Immich keeps your originals on a drive you control. **You also look after the server.** That matters when you want your phone to back up on holiday or a friend to open an album from home.",
+          "Immich gives you Google Photos’ comforts on a drive you control, but **you become the person who keeps the server running.**",
         good: [
-          "**Keep familiar ways to find photos.** Immich’s guides describe searching by face or subject and browsing a map. One user keeps Google Photos around just for editing.",
-          "**Add storage on your own terms.** Immich charges no subscription for space on your own drive. Budget for a second copy, too.",
-          "**Friends can add their photos without joining.** Immich’s sharing guide says you can turn on guest uploads for an album link. Leave them off if you only want people to look.",
+          "**Finding photos feels familiar.** Immich’s guides describe searching by face or subject and browsing a map. One user keeps Google Photos around just for editing.",
+          "**Storage costs only the drive.** Immich charges no subscription for space on your own drive, which adds up for big libraries and lots of video.",
+          "**Friends can add their photos without joining.** Immich’s sharing guide says you can turn on guest uploads for an album link.",
         ],
         bad: [
-          "**You look after the software.** Immich recommends Linux. You’ll need to install updates and check the release notes before you do.",
-          "**One drive can fail.** Immich recommends backing up both the photos and the database. Keep a copy away from home.",
-          "**Sharing can take extra setup.** Anyone opening your link needs a way to reach your server, even if they don’t have an Immich account.",
+          "**You look after the software.** Immich recommends Linux, and you install updates yourself after reading the release notes. Several users found updates tricky.",
+          "**A failed drive can take your library with it.** Unlike Google Photos, nobody keeps a second copy for you, and Immich recommends backing up the database as well as the photos.",
+          "**Sharing outside your home takes setup.** Anyone opening your link needs a way to reach your server, even if they don’t have an Immich account.",
         ],
         quotes: [
           {
@@ -275,7 +275,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I move my Google Photos library into Immich?",
-            a: "Immich recommends a separate tool called immich-go for Google Takeout downloads. It runs from the command line and can read the extra files Google puts beside the photos. Keep your Google copy until you’ve checked your dates, captions and albums.",
+            a: "Immich recommends a separate tool called immich-go for Google Takeout downloads. It runs from the command line and can read the extra files Google puts beside the photos.",
             sources: [["immich-go", "https://github.com/simulot/immich-go"]],
           },
           {
@@ -346,7 +346,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
       caption:
         "Outcomes follow each maker's import guidance. We did not run a full Takeout import in either app for this guide.",
     },
-    body: "**Keep the whole download together.** Google Takeout can put details like comments in separate files beside your pictures.\n\n**Check more than the photo count.** Find a few pictures with captions, dates you changed and albums you share in the new library.",
+    body: "**Ente is the easier move, since its desktop app or website imports a Takeout download itself.** Immich needs a separate command-line tool, which suits people already comfortable running a server.",
     evidence: {
       label: "Immich on importing with immich-go",
       href: "https://docs.immich.app/features/command-line-interface",
