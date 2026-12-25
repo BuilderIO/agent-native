@@ -1,3 +1,4 @@
+import { clipSlide, dbeaverSelect } from "../clips";
 import { datagripPerformance } from "../datagrip-performance";
 import type { AppGuide } from "../types";
 
@@ -38,6 +39,7 @@ export const dbeaver: AppGuide = {
     alt: "A query ranking airline routes by revenue in DBeaver, with its results below.",
   },
   slides: [
+    clipSlide(dbeaverSelect),
     {
       src: "/store-preview/guides/dbeaver/diagram-dbeaver.webp",
       alt: "Nine tables of an airline database in DBeaver, with lines between the linked ones.",

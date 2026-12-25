@@ -807,10 +807,6 @@ credits.set("/store-preview/mods/vscode-agent-workbench.mp4", {
   maker:
     "Agent Workbench in VS Code’s Agents window. The project is made up, and the conversation was prepared for this clip.",
 });
-credits.set("/store-preview/mods/vectorcraft-compare-gaps.mp4", {
-  prefix: "",
-  maker: "Icons by Phosphor Icons, MIT License. Arrangement by us.",
-});
 credits.set("/store-preview/apps/opendesign-clip.mp4", {
   prefix: "Hero photo: ",
   maker: "Carol M. Highsmith Archive, Library of Congress",
@@ -2073,6 +2069,114 @@ credits.set("/store-preview/guides/effectcraft-review/effectcraft-3d.webp", {
   suffix:
     " (MIT or Apache-2.0) by the EffectCraft contributors, with mods in it. This is the app’s own demo project.",
 });
+for (const file of [
+  "/store-preview/mods/filmcraft-zoom-clicks.mp4",
+  "/store-preview/mods/filmcraft-zoom-clicks-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "FilmCraft 0.21.1",
+    href: "https://github.com/storytold/filmcraft",
+    suffix:
+      " (MIT or Apache-2.0) web edition with Zoom clicks mod, using the built-in Demo Project and three invented CSV click rows; added the pointer overlay.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/cadcraft-group-circles.mp4",
+  "/store-preview/mods/cadcraft-group-circles-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "CADCraft 0.21.0",
+    href: "https://github.com/storytold/cadcraft",
+    suffix:
+      " (MIT or Apache-2.0) web edition with Group circles mod (Total paths command also in the Tools menu), using an invented three-circle sample drawing; trimmed static pauses and added the pointer overlay.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/cadcraft-total-paths.mp4",
+  "/store-preview/mods/cadcraft-total-paths-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "CADCraft 0.21.0",
+    href: "https://github.com/storytold/cadcraft",
+    suffix:
+      " (MIT or Apache-2.0) web edition with Total paths mod (Group circles command also in the Tools menu), using an invented three-circle sample drawing; trimmed static pauses and added the pointer overlay.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/excalidraw-insert-equation.mp4",
+  "/store-preview/mods/excalidraw-insert-equation-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Excalidraw",
+    href: "https://github.com/excalidraw/excalidraw",
+    suffix:
+      " (MIT, local web build) with Insert equation mod, using an invented standard-deviation board and LaTeX formula; trimmed static pauses and added the pointer dot.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/openpencil-stress-test-text.mp4",
+  "/store-preview/mods/openpencil-stress-test-text-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "OpenPencil",
+    href: "https://github.com/open-pencil/open-pencil",
+    suffix:
+      " (MIT, local web build) with Stress test text mod (Export sets button also visible in the Export panel), using an invented Harbor trips board; trimmed static pauses and added the pointer overlay.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/vectorcraft-compare-gaps.mp4",
+  "/store-preview/mods/vectorcraft-compare-gaps-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "VectorCraft 0.25.3",
+    href: "https://github.com/storytold/vectorcraft",
+    suffix:
+      " (MIT or Apache-2.0) web edition with Compare gaps mod, using an invented six-tile sample row; trimmed static pauses and added the pointer overlay.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/ghostty-clip.mp4",
+  "/store-preview/apps/ghostty-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Ghostty 1.4.0",
+    href: "https://github.com/ghostty-org/ghostty",
+    suffix:
+      " (MIT) running on macOS with invented harbor TypeScript files and check output; trimmed static pauses.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/musescore-clip.mp4",
+  "/store-preview/apps/musescore-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "MuseScore Studio 4.7.8",
+    href: "https://github.com/musescore/MuseScore",
+    suffix:
+      " (GPL-3.0-only) playing an invented Harbor Prelude Study piano score; trimmed static pauses.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/dbeaver-clip.mp4",
+  "/store-preview/apps/dbeaver-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "DBeaver Community 26.3.1",
+    href: "https://github.com/dbeaver/dbeaver",
+    suffix:
+      " (Apache-2.0) querying an invented local SQLite Harbor ferries database; trimmed static pauses.",
+  });
+}
 
 /** A credit filed for one `?v=` version wins over the one for the file. */
 export const pictureCredit = (src: string) =>

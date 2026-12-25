@@ -382,3 +382,30 @@ export const squooshResize: StudyClip = {
   height: 800,
   alt: "A made-up harbor-photo.png image open in Squoosh. Turning Resize on and changing Width from 640 to 320 updates Height to 240 and drops the output from 3.83 kB to 1.91 kB, then turning Resize off restores the start.",
 };
+
+export const ghosttySplit: StudyClip = {
+  src: "/store-preview/apps/ghostty-clip.mp4?v=ea5f85a741",
+  poster: "/store-preview/apps/ghostty-clip.webp?v=2e58689265",
+  width: 1280,
+  height: 800,
+  alt: "Ghostty with a list of harbor files and three passing checks. The window splits in two, with a fresh prompt on the right. Then the right side closes.",
+  caption: "The harbor project is made up.",
+};
+
+export const musescorePlay: StudyClip = {
+  src: "/store-preview/apps/musescore-clip.mp4?v=b560362bfa",
+  poster: "/store-preview/apps/musescore-clip.webp?v=a7777a14bc",
+  width: 1280,
+  height: 800,
+  alt: "A piano score called Harbor Prelude Study in MuseScore Studio. A blue line moves through the first bars as it plays, then playback goes back to the start.",
+  caption: "The piano study is made up.",
+};
+
+export const dbeaverSelect: StudyClip = {
+  src: "/store-preview/apps/dbeaver-clip.mp4?v=2272985422",
+  poster: "/store-preview/apps/dbeaver-clip.webp?v=3b3bab0457",
+  width: 1280,
+  height: 800,
+  alt: "A query on a table of ferries in DBeaver, with its results below. Dragging down the route column selects one row after another, then the selection goes back to the first.",
+  caption: "The ferry timetable is made up.",
+};

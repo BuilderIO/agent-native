@@ -435,7 +435,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Compare gaps marks the spacing that stands out in a selected row or column and shows its size beside the typical one.",
     heading: "Close the space, then measure again", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "The 48 px gap needs to lose 24 px. Select the two badges to its right and lower X by 24, taking the row from 912 to 888 px wide. Select all six and run Compare Gaps again. It should report “Gaps are even: 24 px”. Otherwise, recheck the X value.",
+      "The 100 px gap needs to lose 76 px. Select the three tiles to its right and lower X by 76, taking the row from 700 to 624 px wide. Select all six and run Compare Gaps again. It should report “Gaps are even: 24 px”. Otherwise, recheck the X value.",
   },
   "vectorcraft-flag-fractional-edges": {
     intro:

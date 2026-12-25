@@ -1,3 +1,4 @@
+import { clipSlide, ghosttySplit } from "../clips";
 import { terminalPerformance } from "../terminal-performance";
 import type { AppGuide } from "../types";
 
@@ -36,6 +37,7 @@ export const ghostty: AppGuide = {
     alt: "The output of a Git log in Ghostty, with green and red marks beside each changed file and the prompt at the bottom",
   },
   slides: [
+    clipSlide(ghosttySplit),
     {
       src: "/store-preview/guides/warp/ghostty-palette.webp",
       alt: "Ghostty’s command palette open over a Git log, with split typed and matching actions listed",

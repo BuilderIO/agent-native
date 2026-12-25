@@ -153,13 +153,63 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "vectorcraft-compare-gaps": {
-    src: "/store-preview/mods/vectorcraft-compare-gaps.mp4?v=2b2179b3d5",
+    src: "/store-preview/mods/vectorcraft-compare-gaps.mp4?v=adbd7049bc",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/vectorcraft-compare-gaps-result.webp?v=015e9b245e",
-      alt: "In VectorCraft, an orange band marks the wide gap between two of six selected trail badges, labelled 48 pixels against a typical 24.",
+        "/store-preview/mods/vectorcraft-compare-gaps-result.webp?v=ca7f138c4a",
+      alt: "Six colored tiles in a row in VectorCraft. Compare gaps marks the one wide gap with an orange band, labelled 100 pixels against a typical 24. Then the mark clears.",
+    },
+  },
+  "filmcraft-zoom-clicks": {
+    src: "/store-preview/mods/filmcraft-zoom-clicks.mp4?v=63abed0330",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/filmcraft-zoom-clicks-result.webp?v=63e534c1de",
+      alt: "In FilmCraft, Zoom clicks turns three pasted click positions into Position and Scale keyframes on a sunset clip. Then one undo takes them away again.",
+    },
+  },
+  "cadcraft-group-circles": {
+    src: "/store-preview/mods/cadcraft-group-circles.mp4?v=0cc1bdba14",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/cadcraft-group-circles-result.webp?v=f289c1e9af",
+      alt: "Three circles in a CADCraft drawing. Group circles in the Tools menu counts two of one diameter and one of another, with center coordinates. Then the window closes.",
+    },
+  },
+  "cadcraft-total-paths": {
+    src: "/store-preview/mods/cadcraft-total-paths.mp4?v=c0ee0a77ce",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/cadcraft-total-paths-result.webp?v=5c959d8aaa",
+      alt: "Three circles in a CADCraft drawing. Total paths in the Tools menu adds up their lengths to 24.515 drawing units and shows the total by layer. Then the window closes.",
+    },
+  },
+  "excalidraw-insert-equation": {
+    src: "/store-preview/mods/excalidraw-insert-equation.mp4?v=c2d7ed3bdd",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/excalidraw-insert-equation-result.webp?v=5d938079a8",
+      alt: "In Excalidraw, a LaTeX formula for standard deviation is typed into the Equation window and lands on the board. Edit equation opens it again, and then it’s undone.",
+    },
+  },
+  "openpencil-stress-test-text": {
+    src: "/store-preview/mods/openpencil-stress-test-text.mp4?v=f79d914db8",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/openpencil-stress-test-text-result.webp?v=c82b5c0b5c",
+      alt: "A board with three trip cards in OpenPencil. Stress test text puts a copy beside it with longer words, so you can compare how they fit. Then the copy is dismissed.",
     },
   },
   "squoosh-batch-compression": {
