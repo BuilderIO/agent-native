@@ -37,9 +37,16 @@ retaining upstream `LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE`,
     Template…** (`save_as_template_dialog`, saved as a `.dotx` copy so the open
     document keeps its unsaved mark, name, and path, with a web-accurate
     tooltip), plus direct `file.saveTemplate` on the web.
-- Tracks confirmed browser save revisions per document and preserves the
-  original dirty flag and save stamps across overlapping saves so consecutive
-  failed or cancelled saves cannot leave an edited document marked clean.
+- Applies pending **View > Markdown Source** edits before reading revisions or
+  serializing web saves/exports and again before settling in-flight saves, so
+  recent Markdown typing is always written and edits typed while a save runs
+  never lose their unsaved mark.
+- Tracks confirmed browser save state `(rev, password)` per document against the
+  document's current state, preserves the original dirty flag and save stamps
+  across overlapping saves, and restricts dirty-flag rollback to saves that
+  marked the document saved, so consecutive failures, password changes during a
+  save, out-of-order failures of older saves, and failed `.txt` copies all keep
+  accurate dirty state.
 - Surfaces save and export failures (both synchronous errors and asynchronous
   `Picked::Failed` / `Picked::Unavailable` answers) as a visible notice on the
   active Backstage page for the document that started the save (Save As, Export,
