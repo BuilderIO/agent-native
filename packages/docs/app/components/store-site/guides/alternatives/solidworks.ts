@@ -4,9 +4,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const solidworksAlternatives: AlternativesGuide = {
   slug: "solidworks",
-  lead: "A customer sends back a SOLIDWORKS part and asks you to move a hole. Can you still edit the original sketch if you switch to **SolidCraft** or **FreeCAD**?",
+  lead: "**Neither SolidCraft nor FreeCAD replaces SOLIDWORKS for editing native SOLIDWORKS sketches and assemblies.** Moving works best for new parts: **FreeCAD** takes a design all the way to CNC toolpaths, while **SolidCraft** puts a modern modeling timeline in your browser.",
   overview:
-    "**A STEP copy carries the shape but leaves the design steps behind, so changing a sketch or a mate needs the SOLIDWORKS original.** For a new part, SolidCraft puts those steps on a timeline. FreeCAD lets you switch from drawing the part to planning the cuts for a mill.",
+    "**A STEP export carries the finished shape, not the sketches or mates behind it**, so revising a client’s SOLIDWORKS assembly still points you back to SOLIDWORKS. Between the free apps, FreeCAD goes further into machining and drawings, while SolidCraft suits 3D-printed parts and browser access.",
   original: {
     intro:
       "SOLIDWORKS Design Standard links parts to assemblies and the drawings a shop uses.",
@@ -31,16 +31,16 @@ export const solidworksAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "SOLIDWORKS shows how you built a part as a tree of features. If a sketch sets the position of a hole, you can go back to that sketch to move it.",
+        "SOLIDWORKS keeps a part’s sketch tree and assembly mates intact for suppliers on a compatible commercial version, though its Windows-only desktop license is steep.",
       good: [
-        "**A design can follow one measurement.** A SOLIDWORKS user describes driving the model with sketches and equations so a change to one value carries through when they rebuild.",
-        "**Your supplier can see how you made the part.** With the original SOLIDWORKS files and a compatible version, they can edit the sketches and mates that a STEP copy leaves behind.",
-        "**Basic milling comes with the subscription.** SOLIDWORKS lists NC programming even on Standard, so you can plan cuts as well as draw the part.",
+        "**A single dimension can drive the whole part.** One user reports that changing a sketch dimension or equation regenerates the model reliably, and another says hobby parts take a quarter of the time they take in FreeCAD.",
+        "**Suppliers get the full design history.** Native files let a shop with a compatible version edit sketches and mates that a STEP export leaves behind.",
+        "**Basic milling is listed even on Standard.** SOLIDWORKS lists NC programming on its entry tier, so planning cuts doesn’t require a second program.",
       ],
       bad: [
-        "**Standard costs $2,820 a year in the US.** SOLIDWORKS lists photorealistic rendering under Professional and cable routing under Premium.",
-        "**The desktop app needs Windows.** Check that your graphics card and drivers are supported before buying.",
-        "**A crash can cost you work.** One SOLIDWORKS user describes losing changes and struggling to keep file versions straight with coworkers.",
+        "**Commercial seats are expensive.** Standard is listed at $2,820 a year in the US, with photorealistic rendering in Professional and cable routing in Premium.",
+        "**Desktop SOLIDWORKS is Windows-only.** Mac users have to run it through Parallels or another setup, and supported graphics drivers matter.",
+        "**Crashes and version juggling still happen.** One user describes losing work to crashes and fighting file versioning with coworkers.",
       ],
       quotes: [
         {
@@ -102,17 +102,17 @@ export const solidworksAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "If the next bracket needs a wider hole, will you be editing a sketch or working from a finished shape? SolidCraft’s guides describe both ways to start.",
+          "SolidCraft suits 3D-printed parts you design from scratch, with a browser timeline and AI hookups, though its feature list here comes from its 0.69.1 documentation rather than hands-on modeling.",
         good: [
-          "**Revise a part you designed in SolidCraft.** Its modeling guide describes how changing a sketch dimension updates features that depend on it.",
-          "**Prepare a part for printing.** SolidCraft’s file guide lists STL and 3MF export. Open the file in your slicer to check the size and orientation.",
-          "**Your design stays reachable on your Mac.** In Agent-Native on a Mac, ⌘S keeps the design inside SolidCraft. To save a .sc file on your Mac, choose File > Download design. We reopened ours and saw the same solid body.",
-          "**You can connect your own AI assistant.** The chat panel needs the desktop app, and one user modeled a part with Codex and SolidCraft through MCP.",
+          "**Sketches update downstream features.** SolidCraft’s modeling guide describes changing a sketch dimension to update the features that depend on it.",
+          "**3D printing exports are documented.** Its file guide lists STL and 3MF export, and several users design parts to 3D print.",
+          "**Designs save locally from Agent-Native.** In Agent-Native on a Mac, ⌘S keeps the design inside SolidCraft, while File > Download design saves a .sc file that reopened with the solid body intact.",
+          "**You can connect an AI assistant.** The built-in chat panel needs the desktop app, and one user modeled a part from a pencil sketch using Codex through MCP.",
         ],
         bad: [
-          "**You can’t open the original SOLIDWORKS part.** You can work with a STEP copy, but it won’t include the sketches or mates.",
-          "**Check for open surfaces before checking for collisions.** Its interference check skips open surfaces.",
-          "**You’ll need another tool for milling.** SolidCraft lists machining on its roadmap.",
+          "**Native SOLIDWORKS parts don’t open.** You can import a STEP shape, but sketches and mates stay behind, and imported assemblies arrive rigid until you add joints.",
+          "**One user hit slowdowns and bugs.** They preferred FreeCAD after trying SolidCraft.",
+          "**Machining isn’t built yet.** SolidCraft lists CNC milling on its roadmap, and its interference check skips open surfaces.",
         ],
         quotes: [
           {
@@ -191,16 +191,16 @@ export const solidworksAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "FreeCAD groups its tools into workbenches, so one window takes a part from sketch to shaping to planning the cuts.",
+          "FreeCAD is the more complete free desktop modeler here, covering drawings, spreadsheets and CNC toolpaths, though its workbenches still have rough edges.",
         good: [
-          "**You can plan the machining yourself.** Make cutting paths for a pocket and the outside of a part, then play back the simulation. Check the corners before cutting stock. Ours had two thin slivers left.",
-          "**One design can cover several sizes.** Link a thickness to a spreadsheet cell and change sizes without redrawing the pocket or the threaded holes. You will still change the cell reference for each size.",
-          "**You can show how parts fit together.** Slide pins through a bracket and save an exploded view, model a thread in a part, and put views and dimensions on a drawing sheet. Our sheet still needed hole callouts and pocket depth.",
+          "**It handles machining as well as modeling.** You can generate and simulate pocket and profile toolpaths in the same app, though our simulated pocket left two thin slivers in the corners.",
+          "**One model can drive several sizes.** Linking a dimension to a spreadsheet lets you resize a part without redrawing pockets or threads, though you still update the cell reference for each size.",
+          "**Assemblies, threads and drawings are all included.** It handled exploded pin views, modeled threads and drawing sheets, though our drawing still needed hole callouts and pocket depth.",
         ],
         bad: [
-          "**Ask for STEP before giving up SOLIDWORKS.** FreeCAD on Linux rejected the SLDPRT part we tried.",
-          "**Sheet metal took extra setup.** SheetMetal is a free add-on, but on Linux we had to install it separately. FreeCAD’s Addon Manager couldn’t load its catalog, and we also needed a separate Python package.",
-          "**Check the shape after a change.** When we edited a motor mount in FreeCAD on Linux, it kept the new measurement but lost the reference for a rounded edge. Another file failed during migration, before any edit.",
+          "**Our SOLIDWORKS part didn’t open in FreeCAD.** FreeCAD on Linux rejected the SLDPRT file we tried, so ask for a STEP export while you still have SOLIDWORKS.",
+          "**Edits and add-ons can still break.** On Linux, resizing a motor mount dropped a rounded-edge reference, another file failed during migration, and the free SheetMetal add-on needed manual installation.",
+          "**Random crashes and UX friction remain.** One user reports random crashes in version 1.0, and another prefers SOLIDWORKS’s polish and feel.",
         ],
         quotes: [
           {
@@ -299,7 +299,7 @@ export const solidworksAlternatives: AlternativesGuide = {
         },
       ],
     },
-    body: "**Check the import before you start work.** FreeCAD on a Mac showed the named parts of a robotic hand, but Open CASCADE wrote that STEP file, so it doesn’t tell you how a SOLIDWORKS export will open. In FreeCAD on Linux, two other STEP parts lost colors when their edges were rounded.",
+    body: "**Treat STEP as a geometry handoff, not a full project transfer.** In FreeCAD on Linux, two STEP parts lost colors when their edges were rounded; FreeCAD on a Mac showed the named parts of a robotic hand, but Open CASCADE wrote that STEP file, so it doesn’t tell you how a SOLIDWORKS export will open.",
     evidence: {
       label: "What SolidCraft keeps from a STEP file",
       href: "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",
