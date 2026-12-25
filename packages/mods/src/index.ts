@@ -2,7 +2,13 @@ import { existsSync, realpathSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
 
-import { install, openApp, shortcut } from "./apps.ts";
+import {
+  cargoWarning,
+  install,
+  openApp,
+  requireCargo,
+  shortcut,
+} from "./apps.ts";
 import {
   catalog,
   type Catalog,
@@ -13,7 +19,6 @@ import {
 } from "./catalog.ts";
 import { launchTarget } from "./checkout.ts";
 import { openDesktop } from "./desktop.ts";
-import { checkFigCraftTools } from "./figcraft.ts";
 import {
   type Mod,
   init,
@@ -182,8 +187,7 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
     count(1);
     check(command && command !== "launch", "Supply an app and a mod ID.");
     check(!repo || !dir, "Choose --repo <clone> or --dir <parent>, not both.");
-    if (command === "figcraft" && !v.plan)
-      checkFigCraftTools(process.cwd(), process.env);
+    if (!v.plan) requireCargo(command);
     const { data, origin: catalogOrigin, reason } = await catalog(file);
     if (reason)
       console.error(
@@ -215,6 +219,7 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
   }
   if (action === "install") {
     count(1);
+    if (!first.includes("/")) requireCargo(first);
     return install(
       first,
       first.includes("/") || nativeApps.some((a) => a.id === first)
@@ -597,6 +602,7 @@ async function launchMod(
       repo: target.repo,
       mod: summary(mod),
       installed: !!receipt,
+      warning: cargoWarning(id, current?.root),
       root: current?.root,
       custom,
       next,

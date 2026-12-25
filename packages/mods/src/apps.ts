@@ -201,6 +201,7 @@ export async function install(
     !installed(id, dir, false),
     "Already installed. Use open " + id + " or specify a different --dir.",
   );
+  if (cargoCommands(remote.repo)) requireCargo(id);
   const parent = appHome(dir);
   assertCliPath(parent);
   mkdirSync(parent, { recursive: true });
@@ -264,6 +265,40 @@ export async function install(
           : "Inspect the project's README for launch instructions.",
   };
 }
+function cargoMessage(id: string) {
+  return (
+    (id === "figcraft" ? "FigCraft" : "PhotoCraft") +
+    " needs Rust 1.95 or later and Cargo. Install them from https://rustup.rs and retry."
+  );
+}
+
+export function cargoWarning(id: string, cwd = process.cwd()) {
+  if (!cargoCommands("storytold/" + id)) return;
+  const probe = (tool: string) =>
+    spawnSync(tool, ["--version"], {
+      cwd,
+      env: { ...process.env, RUSTUP_AUTO_INSTALL: "0" },
+      encoding: "utf8",
+      timeout: 10000,
+    });
+  const rust = probe("rustc");
+  const version = /^rustc (\d+)\.(\d+)\./.exec(rust.stdout);
+  if (
+    rust.status === 0 &&
+    version &&
+    (Number(version[1]) > 1 ||
+      (version[1] === "1" && Number(version[2]) >= 95)) &&
+    probe("cargo").status === 0
+  )
+    return;
+  return cargoMessage(id);
+}
+
+export function requireCargo(id: string, cwd?: string) {
+  const warning = cargoWarning(id, cwd);
+  if (warning) throw new Failure(1, warning);
+}
+
 // Cargo checks its cache on repeat launches. Wait for the actual binary rather
 // than counting a still-running compiler as a successful background launch.
 function buildCargo(
@@ -285,11 +320,7 @@ function buildCargo(
     },
   );
   if (build.error && "code" in build.error && build.error.code === "ENOENT")
-    throw new Failure(
-      1,
-      name +
-        " needs Rust and Cargo. Install them from https://rustup.rs and retry.",
-    );
+    throw new Failure(1, cargoMessage(app.id));
   if (build.error) throw build.error;
   check(
     build.status === 0,
@@ -318,6 +349,7 @@ export async function openApp(
   managed = true,
 ) {
   check(app.launch.length, "No known launch command");
+  if (app.launch[0] === "cargo") requireCargo(app.id, app.root);
   const state = project(app.root).status();
   check(
     !expectedCommit || expectedCommit === state.commit,
