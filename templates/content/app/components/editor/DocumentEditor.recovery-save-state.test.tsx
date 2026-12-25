@@ -2866,7 +2866,9 @@ describe("typing past a merged agent edit while the first save is in flight", ()
     act(() => mounted(fixture.editor).onChange(nextTyped));
     await act(async () => vi.advanceTimersByTimeAsync(600));
 
-    const lastCall = mounted(fixture.save.mock.calls.at(-1))[0];
+    const lastCall = mounted(
+      fixture.save.mock.calls[fixture.save.mock.calls.length - 1],
+    )[0];
     expect(lastCall).toMatchObject({
       content: nextTyped,
       baseRevision: rev2Token,

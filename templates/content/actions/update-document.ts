@@ -1493,6 +1493,10 @@ const updateDocumentAction = defineAction({
                 .limit(1);
               const displaced =
                 bodyIntentOutcome?.status === "displaced-preserved";
+              const displacedCheckpointId =
+                bodyIntentOutcome?.status === "displaced-preserved"
+                  ? bodyIntentOutcome.displacedCheckpointId
+                  : undefined;
               const confirmation: BrowserSaveAttemptConfirmation = {
                 attemptId: args.browserSaveAttemptId,
                 result: liveCopyBodySave
@@ -1507,12 +1511,7 @@ const updateDocumentAction = defineAction({
                 updatedAt: confirmed.updatedAt,
                 softDeletedDatabaseIds,
                 ...(liveCopyBodySave ? { bodySave: liveCopyBodySave } : {}),
-                ...(displaced && bodyIntentOutcome.displacedCheckpointId
-                  ? {
-                      displacedCheckpointId:
-                        bodyIntentOutcome.displacedCheckpointId,
-                    }
-                  : {}),
+                ...(displacedCheckpointId ? { displacedCheckpointId } : {}),
               };
               await tx.insert(schema.documentBrowserSaveAttempts).values({
                 id: randomUUID(),
