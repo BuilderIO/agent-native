@@ -65,6 +65,86 @@ export const hyperframes: AppGuide = {
   feedback:
     "One developer got a first cut of a demo from an AI agent. Another user found it painfully slow to edit footage on Linux.",
   original: "after-effects",
+  stories: [
+    {
+      kind: "story",
+      id: "new-numbers",
+      heading: "Can you make the same video again with new numbers?",
+      blocks: [
+        {
+          text: [
+            "Yes, and it’s the best reason to use HyperFrames. Here’s a made-up chart of ferry riders, first for 2025 and then for 2026. **The numbers, the bars and the year change. The layout stays put.**",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "2025 numbers",
+              detail: "HyperFrames 0.10.42",
+              src: "/store-preview/guides/hyperframes-review/hyperframes-chart-2025.webp",
+              alt: "A bar chart titled Harbor ferry riders in HyperFrames, rising from 310 in January to 780 in June 2025",
+              width: 2880,
+              height: 1800,
+            },
+            {
+              label: "2026 numbers",
+              detail: "HyperFrames 0.10.42",
+              src: "/store-preview/guides/hyperframes-review/hyperframes-chart-2026.webp",
+              alt: "The same bar chart with 2026 numbers, going from 520 in January to 870 in June",
+              width: 2880,
+              height: 1800,
+            },
+          ],
+        },
+        {
+          text: [
+            "That suits a weekly sales report, or an intro you make for each person on a list. If you only need the video once, building a template is extra work.",
+          ],
+        },
+      ],
+      credit: [
+        "Source: ",
+        {
+          text: "how a HyperFrames project is put together",
+          href: "https://hyperframes.heygen.com/concepts/compositions",
+        },
+        ".",
+      ],
+    },
+    {
+      kind: "story",
+      id: "without-code",
+      heading: "Can you change a title without touching the code?",
+      blocks: [
+        {
+          text: [
+            "Yes, for simple changes. **Click the title in the preview, and its settings open on the right.** You’ll find the words there, along with the font, size, weight and spacing.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "HyperFrames",
+              detail: "Version 0.10.42",
+              src: "/store-preview/guides/hyperframes-review/hyperframes-title.webp",
+              alt: "The title Harbor ferry riders selected in the HyperFrames preview, with its words, font, size and weight in the panel on the right",
+              width: 2880,
+              height: 1800,
+            },
+          ],
+        },
+        { text: ["Changing how things move can still mean opening the code."] },
+      ],
+      credit: [
+        "Source: ",
+        {
+          text: "editing in the HyperFrames canvas",
+          href: "https://hyperframes.heygen.com/studio/canvas",
+        },
+        ".",
+      ],
+    },
+  ],
   studies: {},
   method: [
     [
