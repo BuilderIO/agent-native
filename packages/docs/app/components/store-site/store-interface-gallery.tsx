@@ -22,8 +22,11 @@ export function useMeasuredFit<T extends HTMLElement>(offset = 130) {
   const [el, setEl] = useState<T | null>(null);
   const [fits, setFits] = useState(false);
   useEffect(() => {
-    const measure = () =>
-      el !== null && el.scrollHeight + offset <= window.innerHeight;
+    if (!el) {
+      setFits(false);
+      return;
+    }
+    const measure = () => el.scrollHeight + offset <= window.innerHeight;
     const update = () => setFits(measure());
     // A taller slide mid-scroll must not unstick and jump the picture away:
     // size changes only latch on, window resizes recompute.
