@@ -213,7 +213,6 @@ it("shows drawDB’s linkless credit in the top window", () => {
   const names = props.windows.map(({ name }) => name);
   assert(names.includes("drawDB"));
   const { container } = render(inSite(<EditorWindows {...props} />));
-  fireEvent.click(within(container).getByRole("button", { name: "drawDB" }));
   expect(
     visibleCredits(container)
       .map((line) => line.textContent)
