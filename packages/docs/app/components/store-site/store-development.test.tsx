@@ -168,7 +168,11 @@ it("draws public projects on one scale and leaves out private code", () => {
 it("shows the evidence straight away when there is nothing to chart", () => {
   const view = render(<Development names={["Microsoft Excel"]} />);
   expect(view.queryByRole("img")).toBeNull();
-  expect(view.getByRole("group").hasAttribute("open")).toBe(true);
+  // oracle-change: The releases stand on their own now, and the grading rule stays closed.
+  expect(view.getByRole("group").hasAttribute("open")).toBe(false);
+  expect(
+    view.getByText("Microsoft Excel: Couldn’t check").closest("details"),
+  ).toBeNull();
   expect(render(<Development names={["Unknown"]} />).container.innerHTML).toBe(
     "",
   );

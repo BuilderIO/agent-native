@@ -130,7 +130,9 @@ it("shows the counts and the reason on a page where no app has a letter", () => 
       reports={item}
     />,
   );
-  expect(row.container.textContent).toContain("Too few reports");
+  // oracle-change: The app’s own row shows only the count. The table says there are too few reports.
+  expect(row.container.textContent).toContain("20 reports");
+  expect(row.container.querySelector('[role="img"]')).toBeNull();
   expect(row.container.textContent).toContain(counted(20));
   cleanup();
   const card = render(
@@ -209,10 +211,7 @@ it("gives the ranking no column for a count alone", () => {
 });
 
 it.each([
-  [
-    0,
-    "We found no user reports we could count in the public forums we checked.",
-  ],
+  [0, "No reports counted in this sample."],
   [1, "1 report"],
   [39, "39 reports"],
   [40, "40 reports"],

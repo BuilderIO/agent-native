@@ -172,9 +172,11 @@ export function FileDetails({
             className="group-open:rotate-180"
           />
         </span>
-        <DataDate section="features" />
       </summary>
-      <div className="pb-5">{children}</div>
+      <div className="pb-5">
+        {children}
+        <DataDate section="features" />
+      </div>
     </details>
   );
 }

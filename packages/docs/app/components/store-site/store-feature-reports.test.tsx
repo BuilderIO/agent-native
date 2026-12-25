@@ -10,6 +10,7 @@ import {
   within,
 } from "@testing-library/react";
 import type { ReactNode } from "react";
+import { MemoryRouter } from "react-router";
 import { it, expect, afterEach, vi } from "vitest";
 
 import feedbackCounts from "../../../scripts/store-evidence/community/december/feedback-counts.json";
@@ -210,9 +211,7 @@ it.each(products.filter((name) => totalFor(name) === 0))(
     expect(within(card).queryByRole("img")).toBeNull();
     expect(
       // oracle-change: Steve approved this sentence for apps without any reports.
-      within(card).getByText(
-        "We found no user reports we could count in the public forums we checked.",
-      ),
+      within(card).getByText("No reports counted in this sample."),
     ).toBeTruthy();
   },
 );
@@ -233,7 +232,8 @@ it("counts bug reports and support posts apart from user feedback", async () => 
   expect(feedbackSummary(reports)).toEqual({
     counts: [20, 10, 13],
     text: "43 reports",
-    plus: "plus 66 reports from app makers’ own communities on Reddit, 40 bug reports on GitHub and 1 support post on Adobe Community, which we don’t score",
+    unscored:
+      "66 reports from app makers’ own communities on Reddit, 40 bug reports on GitHub and 1 support post on Adobe Community",
   });
   // oracle-change: One rule for every app: all 43 reports count, not only the source with 40.
   expect(benchmarkFeedback(reports.sources)).toEqual({
@@ -322,7 +322,7 @@ it("names phone app reviews for what they are and grades every app by one rule",
   const sheets = reports("Google Sheets");
   expect(feedbackSummary(sheets).phoneNote).toBeUndefined();
   // oracle-change: Removed store reviews no longer appear as unscored totals either.
-  expect(feedbackSummary(sheets).plus).toBeUndefined();
+  expect(feedbackSummary(sheets).unscored).toBeUndefined();
   // oracle-change: Sheets now has one source. Todoist has two checked sources.
   const checked = (name: "Google Sheets" | "Todoist") => {
     const item = reports(name);
@@ -371,15 +371,19 @@ it("names phone app reviews for what they are and grades every app by one rule",
   });
   // oracle-change: Without counted reports we omit unscored totals as well.
   expect(feedbackCounts["GenOffice Docs"].bugReports.GitHub).toBe(46);
-  expect(feedbackSummary(none).plus).toBeUndefined();
+  expect(feedbackSummary(none).unscored).toBeUndefined();
 });
 
-it("links the feedback method once, below the last product", async () => {
-  const { FeedbackMethod } = await import("./store-community");
-  const method = render(<FeedbackMethod />);
-  expect(
-    method.getByText("Methodology and sources").getAttribute("href"),
-  ).toContain("/community/december/README.md");
+it("links the feedback method once, with the grading details", async () => {
+  const { HowWeGrade } = await import("./store-guide-parts");
+  const method = render(
+    <MemoryRouter>
+      <HowWeGrade>{null}</HowWeGrade>
+    </MemoryRouter>,
+  );
+  const link = method.getByText("Methodology and sources");
+  expect(link.getAttribute("href")).toContain("/community/december/README.md");
+  expect(link.closest("details")).not.toBeNull();
 });
 
 it("keeps two-editor text navigation out of other editor comparisons", async () => {

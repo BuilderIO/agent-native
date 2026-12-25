@@ -1,4 +1,3 @@
-import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
 
 import {
@@ -9,8 +8,7 @@ import {
   withoutQuickTasks,
   type Trial,
 } from "./store-fieldwork";
-import { Grade } from "./store-grade";
-import { gradeText } from "./store-scoring";
+import { borderlineNote, gradeText } from "./store-scoring";
 
 type Rounds = readonly number[];
 type Job = {
@@ -392,11 +390,8 @@ it("shows a borderline grade with its range", () => {
   expect(gradeText({ value: 89.43, range })).toBe(
     "B · 89.4/100, borderline (88.7 to 90.5 with one round left out)",
   );
-  const html = renderToStaticMarkup(<Grade value={89.43} range={range} />);
-  expect(html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")).toContain(
-    "B 89.4 borderline 88.7 to 90.5 with one round left out",
-  );
-  expect(renderToStaticMarkup(<Grade value={89.43} />)).not.toContain(
-    "borderline",
+  // oracle-change: The range is in the grade’s panel and under the table, not beside every letter.
+  expect(borderlineNote(range)).toBe(
+    "This grade is borderline. The score runs from 88.7 to 90.5 with one round left out.",
   );
 });

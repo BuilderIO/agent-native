@@ -1507,7 +1507,6 @@ const deDE = {
     label: "Rückmeldung",
     placeholder: "Sag uns, wie diese Dokumentation besser werden kann.",
     title: "Was Nutzer über {{name}} sagen",
-    quotes: "In ihren Worten",
     from: "Von {{sources}}",
     sourcesMethod: "Methodik und Quellen",
     evidence: "Berichte lesen",
@@ -1522,8 +1521,7 @@ const deDE = {
       "Wir haben die Nutzerberichte von {{count}} Personen gezählt. Für eine Bewertung werden {{reportsNeeded}} benötigt.",
     reportsCount: "{{total}} Nutzerberichte",
     reportsCountOne: "{{total}} Nutzerbericht",
-    noReports:
-      "In den öffentlichen Foren, die wir geprüft haben, fanden wir keine Nutzerberichte, die wir zählen konnten.",
+    noReports: "In dieser Stichprobe wurden keine Nutzerberichte gezählt.",
     fewReports:
       "Für eine Bewertung werden {{reportsNeeded}} Nutzerberichte benötigt.",
   },
@@ -4466,7 +4464,7 @@ const deDE = {
     notYetGraded: "Noch nicht bewertet",
     noLongerAvailable: "Nicht mehr verfügbar",
     doesNotApply: "Entfällt",
-    setsTheStandard: "Setzt den Standard",
+    reference: "Referenz-App",
     borderline: "Grenzfall",
     roundOmitted: "mit einer ausgelassenen Runde",
     rangeTo: "bis",

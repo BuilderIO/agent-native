@@ -1470,7 +1470,6 @@ const enUS = {
     evidence: "Read the reports",
     love: "Users love",
     miss: "Users miss",
-    quotes: "In their words",
     barPositive: "positive",
     barMixed: "mixed",
     barNegative: "negative",
@@ -1483,8 +1482,7 @@ const enUS = {
       "We’ve counted {{count}} people’s reports. A grade needs {{reportsNeeded}}.",
     reportsCount: "{{total}} reports",
     reportsCountOne: "{{total}} report",
-    noReports:
-      "We found no user reports we could count in the public forums we checked.",
+    noReports: "No reports counted in this sample.",
     fewReports: "A grade needs {{reportsNeeded}} reports.",
   },
   demoVideo: {
@@ -4386,7 +4384,7 @@ const enUS = {
     notYetGraded: "Not yet graded",
     noLongerAvailable: "No longer available",
     doesNotApply: "Doesn’t apply",
-    setsTheStandard: "Sets the standard",
+    reference: "Reference app",
     borderline: "borderline",
     roundOmitted: "with one round left out",
     rangeTo: "to",

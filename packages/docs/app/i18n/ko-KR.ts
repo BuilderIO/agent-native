@@ -1461,7 +1461,6 @@ const koKR = {
     barMixed: "복합적",
     barNegative: "부정적",
     title: "{{name}}에 대해 사용자가 말하는 것",
-    quotes: "사용자들의 말",
     from: "출처: {{sources}}",
     sourcesMethod: "방법론 및 출처",
     evidence: "후기 읽기",
@@ -1473,8 +1472,7 @@ const koKR = {
       "{{count}}명의 후기를 집계했습니다. 등급을 받으려면 {{reportsNeeded}}개의 후기가 필요합니다.",
     reportsCount: "후기 {{total}}개",
     reportsCountOne: "후기 {{total}}개",
-    noReports:
-      "저희가 확인한 공개 포럼에서 집계할 수 있는 사용자 후기를 찾지 못했습니다.",
+    noReports: "이 표본에서 집계된 후기가 없습니다.",
     fewReports: "등급을 받으려면 {{reportsNeeded}}개의 후기가 필요합니다.",
   },
   demoVideo: {
@@ -4363,7 +4361,7 @@ const koKR = {
     notYetGraded: "아직 등급 없음",
     noLongerAvailable: "더 이상 사용할 수 없음",
     doesNotApply: "해당 없음",
-    setsTheStandard: "표준을 제시함",
+    reference: "기준 앱",
     borderline: "경계선상",
     roundOmitted: "한 회차를 제외함",
     rangeTo: "~",

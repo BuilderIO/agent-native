@@ -668,7 +668,7 @@ it("shows a column once one of the alternatives has a grade in it", () => {
   expect(headers(web)).toContain("Overall");
 });
 
-it("gives the original an A for its own file format, without a number", () => {
+it("calls the original the reference for its own file format, without a letter", () => {
   const scores = {
     features: 80,
     performance: 90,
@@ -697,7 +697,7 @@ it("gives the original an A for its own file format, without a number", () => {
     originalValues({ ...scores, compares: false, development: null }),
   ).toMatchObject({ overall: 80, pending: { waiting: [] } });
   expect(gradesMarkdown(own, Array(6).fill(true))).toContain(
-    "- Compatibility · A · Sets the standard. " + standard,
+    "- Compatibility · Reference app. " + standard,
   );
 
   const product = originalGrades(
@@ -721,8 +721,8 @@ it("gives the original an A for its own file format, without a number", () => {
   const cell = cells(view, "Photoshop").at(
     gradeColumns.indexOf("Compatibility"),
   );
-  // oracle-change: The table shows only the letter. Its reason is a tap away and under the table.
-  expect(cell).not.toContain("Sets the standard");
+  // oracle-change: The original isn’t graded on its own files. Its reason is a tap away and under the table.
+  expect(cell).toContain("—Reference app");
   expect(cell).toContain(standard);
   expect(cell).not.toContain("100");
   cleanup();
@@ -997,7 +997,8 @@ it("shows ungraded user feedback from the first reports on", () => {
     return view.container.textContent;
   };
   // oracle-change: Steve approved showing the counts from the first report on, on December 24, 2026.
-  expect(feedback(9)).toContain("User feedbackNot tested");
+  // oracle-change: Without a letter, the row shows only the count.
+  expect(feedback(9)).not.toContain("Not tested");
   expect(feedback(9)).toContain("19 reports");
   expect(feedback(10)).toContain("20 reports");
 });

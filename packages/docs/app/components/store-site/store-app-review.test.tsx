@@ -186,6 +186,33 @@ it("serves every grade panel, highlight and answer in the page", async () => {
   );
 });
 
+const barsOf = (root: Element | null | undefined) =>
+  [...(root?.querySelectorAll('[role="img"]') ?? [])].flatMap((bar) => {
+    const label = bar.getAttribute("aria-label") ?? "";
+    return / positive, .* negative$/.test(label) ? [label] : [];
+  });
+
+it("shows each app’s feedback bar once, from its first report on", async () => {
+  const root = await servedPage("premiere-pro");
+  // FilmCraft has a count but too few reports for a grade.
+  for (const id of ["kdenlive", "filmcraft", "original"]) {
+    const section = root.querySelector("#option-" + id);
+    expect(barsOf(section)).toHaveLength(1);
+    const button = [...(section?.querySelectorAll("button") ?? [])].find((el) =>
+      /^\d+ reports$/.test(el.textContent),
+    );
+    const panel = root.querySelector(
+      `[id="${button?.getAttribute("aria-controls")}"]`,
+    );
+    expect(panel?.hasAttribute("hidden")).toBe(true);
+    expect(panel?.textContent).toMatch(/^From /);
+    expect(barsOf(panel)).toEqual([]);
+  }
+  expect(barsOf(root)).toHaveLength(
+    root.querySelectorAll('[id^="option-"]').length,
+  );
+});
+
 it("starts with the good points when a review has no opening", () => {
   const html = renderToStaticMarkup(
     <AppReview
@@ -208,7 +235,7 @@ it("keeps closed highlights in the page and out of reach", () => {
   expect(
     renderToStaticMarkup(review([quote("good", "a"), quote("bad", "b")])),
   ).not.toContain("more user report");
-  expect(renderToStaticMarkup(review([]))).not.toContain("In their words");
+  expect(renderToStaticMarkup(review([]))).not.toContain("User feedback");
 
   render(
     <AppReview

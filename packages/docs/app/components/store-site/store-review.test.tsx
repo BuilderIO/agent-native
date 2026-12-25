@@ -189,10 +189,6 @@ it.each(reviews)(
     );
     const quotes = highlightsFor(review.id);
     expect(prose.includes("user report highlight")).toBe(quotes.length > 0);
-    // One set of quotes or the other, never both.
-    expect(prose.split("In their words").length - 1).toBeLessThanOrEqual(
-      quotes.length ? 1 : 2,
-    );
     expect(prose).not.toContain("**");
     for (const { text, url } of quotes) {
       expect(prose).toContain(text);

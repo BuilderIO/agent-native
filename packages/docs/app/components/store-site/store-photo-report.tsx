@@ -443,40 +443,42 @@ export function FeatureReport({
               expandedLabel: t("features.showFirstFeatures", { limit }),
             })}
       />
-      {english && combined && (
-        <p
-          id="additional-features"
-          className="mt-3 scroll-mt-36 text-sm text-[var(--b-text-secondary)]"
-        >
-          {article.counts[report.rows.length] ?? report.rows.length}{" "}
-          {article.core} {combined.rows.length} {article.extra}
-        </p>
-      )}
-      <div className="mt-4 flex flex-wrap items-baseline justify-between gap-3 text-sm text-[var(--b-text-secondary)]">
-        {english && (
-          <p className="m-0">
-            {featuresNote(report.rows)}{" "}
-            <a className={sourceLink} href={evidenceUrl + "#feature-checks"}>
-              {article.method}
-            </a>
-            {slug === "miro" && (
-              <>
-                {" "}
-                ·{" "}
-                <a
-                  className={sourceLink}
-                  href={evidenceUrl.replace(
-                    "/README.md",
-                    "/diagram-checks/README.md",
-                  )}
-                >
-                  {article.diagramTests}
-                </a>
-              </>
-            )}
+      <div
+        hidden={!more}
+        className="mt-4 text-sm text-[var(--b-text-secondary)]"
+      >
+        {english && combined && (
+          <p id="additional-features" className="mt-0 mb-2 scroll-mt-36">
+            {article.counts[report.rows.length] ?? report.rows.length}{" "}
+            {article.core} {combined.rows.length} {article.extra}
           </p>
         )}
-        <DataDate section="features" />
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          {english && (
+            <p className="m-0">
+              {featuresNote(report.rows)}{" "}
+              <a className={sourceLink} href={evidenceUrl + "#feature-checks"}>
+                {article.method}
+              </a>
+              {slug === "miro" && (
+                <>
+                  {" "}
+                  ·{" "}
+                  <a
+                    className={sourceLink}
+                    href={evidenceUrl.replace(
+                      "/README.md",
+                      "/diagram-checks/README.md",
+                    )}
+                  >
+                    {article.diagramTests}
+                  </a>
+                </>
+              )}
+            </p>
+          )}
+          <DataDate section="features" />
+        </div>
       </div>
       {!combined && (
         <AdditionalFeatures

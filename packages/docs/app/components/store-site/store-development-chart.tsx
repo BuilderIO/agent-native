@@ -109,6 +109,12 @@ export function ChangesLine({
   );
 }
 
+/** What we found, then how new the app is and what the chart covers. */
+function releaseLine(item: ProductDevelopment) {
+  const more = [newSince(item), item.changes?.scope].filter(Boolean).join(" ");
+  return releaseSummary(item) + (more && ". " + more);
+}
+
 export function Development({
   names,
   note,
@@ -120,6 +126,32 @@ export function Development({
   if (!items.length) return null;
   const charts = items.filter(hasChanges);
   const peak = chartPeak(charts);
+  const releases = (
+    <ul className="mt-3 mb-0 grid list-none gap-1 p-0">
+      {items.map((item) => (
+        <li key={item.name}>
+          {item.releases?.source ? (
+            <a className={link} href={item.releases.source}>
+              {item.name}
+            </a>
+          ) : (
+            item.name
+          )}
+          {item.releases?.secondSource && (
+            <>
+              {" "}
+              (
+              <a className={link} href={item.releases.secondSource}>
+                second source
+              </a>
+              )
+            </>
+          )}
+          {": " + releaseLine(item)}
+        </li>
+      ))}
+    </ul>
+  );
   return (
     <section
       id="development"
@@ -144,7 +176,7 @@ export function Development({
             {charts.map((item) => (
               <li
                 key={item.name}
-                className="row-span-3 grid min-w-0 grid-cols-1 grid-rows-subgrid gap-y-0"
+                className="row-span-2 grid min-w-0 grid-cols-1 grid-rows-subgrid gap-y-0"
               >
                 <div className="mb-2 flex flex-col items-start justify-end gap-x-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
                   <a
@@ -156,56 +188,21 @@ export function Development({
                   <Grade value={item.score} />
                 </div>
                 <ChangesLine item={item} peak={peak} />
-                <div
-                  className={"mt-2 grid gap-1 text-sm leading-normal " + muted}
-                >
-                  {[newSince(item), item.changes.scope].map(
-                    (line) =>
-                      line && (
-                        <p key={line} className="m-0">
-                          {line}
-                        </p>
-                      ),
-                  )}
-                </div>
               </li>
             ))}
           </ul>
           <p className={"mt-4 mb-0 text-sm " + muted}>{chartNote(charts)}</p>
         </>
       )}
-      <details
-        className={"mt-4 max-w-[80ch] text-sm leading-relaxed " + muted}
-        open={!charts.length}
-      >
+      {!charts.length && (
+        <div className={"text-sm leading-relaxed " + muted}>{releases}</div>
+      )}
+      <details className={"mt-4 max-w-[80ch] text-sm leading-relaxed " + muted}>
         <summary className="w-fit cursor-pointer">{text.method}</summary>
         <p className="mt-3 mb-0">
           {developmentRule} {developmentLimits}
         </p>
-        <ul className="mt-3 mb-0 grid list-none gap-1 p-0">
-          {items.map((item) => (
-            <li key={item.name}>
-              {item.releases?.source ? (
-                <a className={link} href={item.releases.source}>
-                  {item.name}
-                </a>
-              ) : (
-                item.name
-              )}
-              {item.releases?.secondSource && (
-                <>
-                  {" "}
-                  (
-                  <a className={link} href={item.releases.secondSource}>
-                    second source
-                  </a>
-                  )
-                </>
-              )}
-              {": " + releaseSummary(item)}
-            </li>
-          ))}
-        </ul>
+        {charts.length > 0 && releases}
         {charts.length > 0 && (
           <p className="mt-3 mb-0">
             {text.charts}{" "}

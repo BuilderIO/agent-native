@@ -7,6 +7,7 @@ import {
 import { useState, type ComponentProps, type ReactNode } from "react";
 import { Link } from "react-router";
 
+import { buttonClassName } from "../website-redesign/ds/button";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { benchmarkIndex } from "./benchmark-pages";
 import {
@@ -31,7 +32,7 @@ import { appClip, openingWindow } from "./store-app-clips";
 import { AppReview } from "./store-app-review";
 import type { RankingRows } from "./store-benchmark-ranking";
 import { editorChoice } from "./store-choices";
-import { FeedbackCounts, UserFeedback } from "./store-community";
+import { FeedbackBar, UserFeedback } from "./store-community";
 import { feedbackFor } from "./store-community-data";
 import { modGuide, guideTitle, type comparisonPage } from "./store-comparison";
 import { ComparisonQuestions } from "./store-comparison-questions";
@@ -1003,8 +1004,10 @@ function originalSection(
     : [];
 }
 
-const outlined =
-  "inline-flex items-center gap-2 rounded-lg border border-[var(--b-border-default)] px-4 py-2 text-sm font-medium hover:border-[var(--b-text-secondary)]";
+const outlined = buttonClassName({
+  variant: "secondary",
+  className: "max-w-full whitespace-normal! text-center",
+});
 
 /** Fallback picture column: sticks only while its measured height fits. */
 function StickyMedia({ children }: { children: ReactNode }) {
@@ -1152,7 +1155,7 @@ function AppSections({
         const actions = (
           <>
             {app && !(english && englishTextExplainsPause(app.id)) && (
-              <StoreActions type="app" id={app.id} />
+              <StoreActions type="app" id={app.id} outline />
             )}
             {found && (
               <Link to={found.path} className={outlined}>
@@ -1243,25 +1246,21 @@ function AppSections({
                 text={text.review}
                 slides={slides}
                 grades={
-                  (own || reports) && (
-                    <div className="grid gap-5">
-                      {own && (
-                        <PreviewGrades
-                          product={own}
-                          products={grades}
-                          grid={grid}
-                          trials={trials}
-                          reports={reports}
-                          results={page.scores}
-                          taskLabels={
-                            originalGuide(guide.slug)?.performance?.shortLabels
-                          }
-                        />
-                      )}
-                      {reports && <FeedbackCounts reports={reports} />}
-                    </div>
+                  own && (
+                    <PreviewGrades
+                      product={own}
+                      products={grades}
+                      grid={grid}
+                      trials={trials}
+                      reports={reports}
+                      results={page.scores}
+                      taskLabels={
+                        originalGuide(guide.slug)?.performance?.shortLabels
+                      }
+                    />
                   )
                 }
+                feedback={reports && <FeedbackBar reports={reports} />}
                 feedbackId={"reports-" + id}
                 actions={actions}
               />
@@ -1485,20 +1484,22 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         <GradeTable
           products={products}
           {...(page.featureNames ? { matrixLive: true } : {})}
+          notes={
+            page.separateTests
+              ? [
+                  t("speed.separateTests", {
+                    shared: page.separateTests.shared,
+                    other: page.separateTests.other,
+                    extra: page.separateTests.extra,
+                  }),
+                ]
+              : []
+          }
         />
       )}
       {page.fieldwork?.trial?.pairedGradeNotice && (
         <p className="mt-4 max-w-[74ch] text-sm font-medium">
           {page.fieldwork.trial.pairedGradeNotice}
-        </p>
-      )}
-      {page.separateTests && (
-        <p className="mt-4 max-w-[74ch] text-sm font-medium">
-          {t("speed.separateTests", {
-            shared: page.separateTests.shared,
-            other: page.separateTests.other,
-            extra: page.separateTests.extra,
-          })}
         </p>
       )}
       {(english || scores.length > 0) && (

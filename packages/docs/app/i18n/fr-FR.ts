@@ -1521,7 +1521,6 @@ const frFR = {
     label: "Donner mon avis",
     placeholder: "Dites-nous comment améliorer cette documentation.",
     title: "Ce que l’on dit de {{name}}",
-    quotes: "Avec leurs mots",
     from: "Sources : {{sources}}",
     sourcesMethod: "Méthodologie et sources",
     evidence: "Lire les avis",
@@ -1536,8 +1535,7 @@ const frFR = {
       "Nous avons pris en compte les avis de {{count}} personnes. Une note nécessite {{reportsNeeded}} avis.",
     reportsCount: "{{total}} avis",
     reportsCountOne: "{{total}} avis",
-    noReports:
-      "Nous n’avons trouvé aucun avis d’utilisateur à comptabiliser dans les forums publics que nous avons consultés.",
+    noReports: "Aucun avis comptabilisé dans cet échantillon.",
     fewReports: "Une note requiert {{reportsNeeded}} avis.",
   },
   demoVideo: {
@@ -4488,7 +4486,7 @@ const frFR = {
     notYetGraded: "Pas encore noté",
     noLongerAvailable: "Plus disponible",
     doesNotApply: "Sans objet",
-    setsTheStandard: "Fait référence",
+    reference: "Application de référence",
     borderline: "limite",
     roundOmitted: "avec une série exclue",
     rangeTo: "à",

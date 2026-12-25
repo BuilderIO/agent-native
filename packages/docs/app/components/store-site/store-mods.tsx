@@ -16,6 +16,7 @@ import { Link, useLocation, useSearchParams } from "react-router";
 
 import { useShellSettled } from "../../shell-ready";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
+import { buttonClassName } from "../website-redesign/ds/button";
 import { notPlainlyOpenSource } from "./store-comparison";
 import {
   type AppGroupId,
@@ -692,7 +693,7 @@ export function ReviewMods({ appId, name }: { appId: string; name: string }) {
               <Link
                 to={modHref(path, mod)}
                 aria-label={modAction(mod) + " · " + copy.name(mod.id)}
-                className="inline-flex rounded-md bg-[var(--b-text-primary)] px-3.5 py-2 text-sm font-medium whitespace-nowrap text-[var(--b-bg-page)] no-underline hover:no-underline"
+                className={buttonClassName({ variant: "secondary" })}
               >
                 {modAction(mod)}
               </Link>

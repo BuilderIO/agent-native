@@ -159,12 +159,15 @@ export function GradeTable({
   products,
   panels,
   matrixLive,
+  notes = [],
 }: {
   products: GradedProduct[];
   /** Adds a panel to every grade of a product. */
   panels?: ((product: GradedProduct) => GradePanels) | undefined;
   /** The feature table renders on this translated page, so its links are live. */
   matrixLive?: boolean;
+  /** More to know about these grades, in the reader’s language. */
+  notes?: string[];
 }) {
   const t = useT();
   const { locale } = useOptionalLocale() ?? { locale: "en-US" as const };
@@ -174,7 +177,7 @@ export function GradeTable({
     notYetGraded: t("grades.notYetGraded"),
     discontinued: t("grades.noLongerAvailable"),
     doesNotApply: t("grades.doesNotApply"),
-    setsTheStandard: t("grades.setsTheStandard"),
+    reference: t("grades.reference"),
     borderline: t("grades.borderline"),
     roundOmitted: t("grades.roundOmitted"),
     rangeJoiner: t("grades.rangeTo"),
@@ -254,11 +257,11 @@ export function GradeTable({
           </tbody>
         </table>
       </div>
-      {english && about && (
+      {((english && about) || notes.length > 0) && (
         <GuideQuestion question={t("grades.about")}>
           <div className="pb-6">
-            {lines(details)}
-            {files.map((text) => (
+            {english && lines(details)}
+            {[...notes, ...(english ? files : [])].map((text) => (
               <p
                 key={text}
                 className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]"
@@ -266,8 +269,8 @@ export function GradeTable({
                 {text}
               </p>
             ))}
-            {lines(reasons)}
-            {note && (
+            {english && lines(reasons)}
+            {english && note && (
               <p className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]">
                 {note}
               </p>
@@ -379,8 +382,8 @@ function Row({
         (item, i) => {
           if (!shown[i]) return [];
           const { value, href, soFar } = item;
-          // This A has no number, and an unfinished score can change, so both
-          // always come with their reason.
+          // The reference app has no letter, and an unfinished score can change,
+          // so both always come with their reason.
           const reason = english
             ? (item.standard ??
               (soFar && pending ? pendingText(pending, name) : undefined))
@@ -411,8 +414,7 @@ function Row({
               <Grade
                 value={value}
                 field={column}
-                standard={Boolean(item.standard)}
-                bare
+                reference={item.standard && textCopy.reference}
               />
             );
           return (

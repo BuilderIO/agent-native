@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 import { comparedFiles } from "./guides/formats";
+import { useReportSources } from "./store-community";
 import {
   fewReports,
   feedbackSummary,
@@ -21,7 +22,7 @@ import {
 } from "./store-development-chart";
 import { matchedTasks, type Trial } from "./store-fieldwork";
 import { guideScore } from "./store-file-results";
-import { Grade } from "./store-grade";
+import { Grade, referenceApp } from "./store-grade";
 import type { GradedProduct } from "./store-grade-table";
 import { Mark } from "./store-photo-report";
 import type { FeatureGrid } from "./store-photo-report-data";
@@ -32,6 +33,7 @@ import {
   gradeCoverage,
   notCountedText,
   gradeText,
+  borderlineNote,
   type GradeValue,
   pendingText,
   type RankingRows,
@@ -65,7 +67,6 @@ const copy = {
   times: "How long each task took",
   faster: "Lower is faster.",
   fewReports: fewReports,
-  oneSource: "The reports we counted come from {{source}}.",
   reports: "What people say about {{app}}",
   overall: "How {{app}}’s overall grade adds up",
   weight: "{{n}}% of the grade",
@@ -90,7 +91,6 @@ const fileTests: Partial<Record<string, string>> = {
   figma: "{{passed}} of {{total}} sample .fig previews looked almost the same.",
   "vs-code": "{{passed}} of {{total}} extensions we looked for were available.",
 };
-const feedbackColors = ["bg-emerald-300", "bg-amber-200", "bg-rose-300"];
 const muted = "text-[var(--b-text-secondary)]";
 const title = "m-0 mb-2 font-medium";
 const line = "m-0 text-sm " + muted;
@@ -475,45 +475,15 @@ function FeedbackPanel({
     return (
       <p className={line}>{explanation ?? summary?.text ?? copy.fewReports}</p>
     );
-  const { counts, text, plus, phoneNote } = summary;
-  const sources = reports.sources
-    .map(({ label, counts }) => ({
-      label,
-      total: counts.reduce((sum, n) => sum + n, 0),
-    }))
-    .filter(({ total }) => total > 0)
-    .sort((a, b) => b.total - a.total);
+  const { counts, text } = summary;
   return (
     <>
       <p className={title}>{about(copy.reports, product)}</p>
-      <div aria-hidden className="mt-3 mb-2 flex h-2 gap-0.5">
-        {counts.map(
-          (n, i) =>
-            n > 0 && (
-              <span
-                key={i}
-                className={"rounded-sm " + feedbackColors[i]}
-                style={{ flex: n }}
-              />
-            ),
-        )}
-      </div>
       <div className="grid gap-1.5">
         <p className={line}>
           {text}
           {": " + list(counts.map((n, i) => n + " " + reportKinds[i]))}.
         </p>
-        {sources[0] && (
-          <p className={line}>
-            {sources.length === 1
-              ? copy.oneSource.replace("{{source}}", sources[0].label)
-              : list(sources.map((s) => `${s.total} from ${s.label}`)) + "."}
-          </p>
-        )}
-        {phoneNote && <p className={line}>{phoneNote}</p>}
-        {plus && (
-          <p className={line}>{plus[0]?.toUpperCase() + plus.slice(1)}.</p>
-        )}
         {graded ? (
           <p className={line}>{copy.share}</p>
         ) : (
@@ -583,7 +553,7 @@ function OverallPanel({
                   <Grade
                     value={value}
                     field={label}
-                    standard={Boolean(standard)}
+                    reference={standard && referenceApp}
                   />
                 )}
               </td>
@@ -741,6 +711,9 @@ export function gradePanels({
                 !performanceHref && panels[label]
               )}
               {note && <p className={line + " mt-1.5"}>{note}</p>}
+              {range && (
+                <p className={line + " mt-1.5"}>{borderlineNote(range)}</p>
+              )}
               {(value !== null || count) && apart && (
                 <p className={line + " mt-1.5"}>{apart}</p>
               )}
@@ -756,11 +729,11 @@ export function gradePanels({
 export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
   const item =
     development(props.product.name) ?? development(props.product.listed);
-  const since = item && newSince(item);
   // The table at the top of the page says what isn't graded yet.
   const { shown } = gradeCoverage(props.products);
   // The reports are worth reading before there are enough for a grade.
   const bar = props.reports && feedbackSummary(props.reports).counts;
+  const sources = useReportSources(props.reports);
   const graded = gradePanels(props)
     .filter(
       ({ label }) =>
@@ -774,7 +747,7 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
           (label === "Development" && item?.changes)
         : shown[gradeColumns.findIndex((grade) => grade === label)],
     );
-  if (!graded.length && !since) return null;
+  if (!graded.length) return null;
   return (
     <div>
       <div className="flex flex-wrap gap-x-9 gap-y-4">
@@ -788,44 +761,66 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
             reason,
             tally,
             ...rest
-          }) => (
-            <GradeLink
-              key={label}
-              name={props.product.name}
-              label={label}
-              className="block rounded"
-              {...rest}
-            >
-              <span aria-hidden className={"block text-xs leading-5 " + muted}>
+          }) => {
+            const own = label === "User feedback";
+            const name = (
+              <span className={"block text-xs leading-5 " + muted}>
                 {label}
               </span>
-              <span className="mt-0.5 flex min-h-7 items-center">
-                {value === null ? (
-                  <span className={"text-xs " + muted}>
-                    {tally ?? gradeText({ value, reason })}
-                  </span>
-                ) : (
-                  <Grade
-                    value={value}
-                    field={label}
-                    standard={Boolean(standard)}
-                    range={range}
-                  />
-                )}
-              </span>
-            </GradeLink>
-          ),
+            );
+            if (own && value === null)
+              return (
+                <div key={label}>
+                  {name}
+                  {sources.button}
+                </div>
+              );
+            const grade = (
+              <GradeLink
+                key={label}
+                name={props.product.name}
+                label={label}
+                className="block rounded"
+                {...rest}
+              >
+                <span aria-hidden>{name}</span>
+                <span className="mt-0.5 flex min-h-7 items-center">
+                  {value === null ? (
+                    <span className={"text-xs " + muted}>
+                      {tally ?? gradeText({ value, reason })}
+                    </span>
+                  ) : (
+                    <Grade
+                      value={value}
+                      field={label}
+                      reference={standard && referenceApp}
+                    />
+                  )}
+                </span>
+              </GradeLink>
+            );
+            return own ? (
+              <div key={label} className="flex items-end gap-3">
+                {grade}
+                {sources.button}
+              </div>
+            ) : (
+              grade
+            );
+          },
         )}
       </div>
+      {sources.panel}
       {graded.map(
         ({ label, note }) =>
-          note && (
+          // Which edition we graded. The other notes are in their grade’s panel.
+          note &&
+          label === "Features" && (
             <p key={label} className={line + " mt-2"}>
               {note}
             </p>
           ),
       )}
-      {since && <p className={line + " mt-2"}>{since}</p>}
     </div>
   );
 }

@@ -1504,7 +1504,6 @@ const ptBR = {
     barMixed: "misto",
     barNegative: "negativo",
     title: "O que as pessoas dizem sobre {{name}}",
-    quotes: "Nas próprias palavras",
     from: "De {{sources}}",
     sourcesMethod: "Metodologia e fontes",
     evidence: "Ler os relatos",
@@ -1514,8 +1513,7 @@ const ptBR = {
       "Contamos os relatos de {{count}} pessoas. Uma nota precisa de {{reportsNeeded}}.",
     reportsCount: "{{total}} relatos",
     reportsCountOne: "{{total}} relato",
-    noReports:
-      "Não encontramos relatos de usuários que pudéssemos contar nos fóruns públicos que verificamos.",
+    noReports: "Nenhum relato contado nesta amostra.",
     fewReports: "Uma nota precisa de {{reportsNeeded}} relatos.",
   },
   demoVideo: {
@@ -4441,7 +4439,7 @@ const ptBR = {
     notYetGraded: "Ainda sem nota",
     noLongerAvailable: "Não está mais disponível",
     doesNotApply: "Não se aplica",
-    setsTheStandard: "Define o padrão",
+    reference: "App de referência",
     borderline: "no limite",
     roundOmitted: "com uma rodada omitida",
     rangeTo: "a",

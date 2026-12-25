@@ -3,6 +3,10 @@ import { Fragment } from "react";
 
 import { pictureCredit, picturePrefix } from "./guides/picture-credits";
 
+/** The one look for the credit of a picture or clip. The color comes from around it. */
+export const creditText =
+  "text-xs leading-normal font-normal [&_a]:underline! [&_a]:decoration-current/40! [&_a]:underline-offset-2 [&_a]:hover:decoration-current!";
+
 /** A clip's credit is filed under its MP4 without the `?v=` version. */
 export function ClipCredit({
   src,
@@ -22,11 +26,7 @@ export function ClipCredit({
 
 function SourceLink({ maker, href }: { maker: string; href?: string }) {
   if (!href) return maker;
-  return (
-    <a href={href} className="underline! underline-offset-4">
-      {maker}
-    </a>
-  );
+  return <a href={href}>{maker}</a>;
 }
 
 export function PictureCredit({
@@ -48,7 +48,7 @@ export function PictureCredit({
       (src.startsWith("/store-preview/apps/") && !src.endsWith(".mp4")));
   // The English part keeps its own direction on right-to-left pages.
   return (
-    <span className="text-sm font-normal">
+    <span className={creditText}>
       {translated &&
         prefixed &&
         t("templateLanding.assets.imageCredits") + " · "}

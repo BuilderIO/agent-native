@@ -1456,7 +1456,6 @@ const arSA = {
     barMixed: "مختلط",
     barNegative: "سلبي",
     title: "ما يقوله الناس عن {{name}}",
-    quotes: "بكلماتهم",
     from: "من {{sources}}",
     sourcesMethod: "المنهجية والمصادر",
     evidence: "اقرأ التعليقات",
@@ -1468,8 +1467,7 @@ const arSA = {
       "لقد احتسبنا {{count}} من التعليقات. تحتاج الدرجة إلى {{reportsNeeded}} تعليقًا.",
     reportsCount: "{{total}} من التعليقات",
     reportsCountOne: "{{total}} تعليق",
-    noReports:
-      "لم نجد أي تعليقات من المستخدمين يمكن احتسابها في المنتديات العامة التي راجعناها.",
+    noReports: "لم تُحتسب أي تعليقات في هذه العيّنة.",
     fewReports: "تحتاج الدرجة إلى {{reportsNeeded}} تعليقًا.",
   },
   demoVideo: {
@@ -4351,7 +4349,7 @@ const arSA = {
     notYetGraded: "لم يُقيَّم بعد",
     noLongerAvailable: "لم يعد متاحًا",
     doesNotApply: "لا ينطبق",
-    setsTheStandard: "يضع المعيار",
+    reference: "التطبيق المرجعي",
     borderline: "حدّي",
     roundOmitted: "مع حذف جولة واحدة",
     rangeTo: "إلى",

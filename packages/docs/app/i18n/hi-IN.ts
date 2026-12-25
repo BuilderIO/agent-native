@@ -1431,7 +1431,6 @@ const hiIN = {
     label: "फ़ीडबैक",
     placeholder: "बताएं कि ये दस्तावेज़ और बेहतर कैसे हो सकते हैं।",
     title: "{{name}} के बारे में लोग क्या कहते हैं",
-    quotes: "उनके शब्दों में",
     from: "स्रोत: {{sources}}",
     sourcesMethod: "विधि और स्रोत",
     evidence: "रिपोर्ट पढ़ें",
@@ -1446,8 +1445,7 @@ const hiIN = {
       "हमने {{count}} लोगों की रिपोर्टें गिन ली हैं। ग्रेड के लिए {{reportsNeeded}} रिपोर्टों की आवश्यकता होती है।",
     reportsCount: "{{total}} रिपोर्टें",
     reportsCountOne: "{{total}} रिपोर्ट",
-    noReports:
-      "हमने जो सार्वजनिक फ़ोरम देखे, उनमें हमें गिनने लायक कोई उपयोगकर्ता रिपोर्ट नहीं मिली।",
+    noReports: "इस नमूने में कोई रिपोर्ट नहीं गिनी गई।",
     fewReports: "ग्रेड के लिए {{reportsNeeded}} रिपोर्टें चाहिए।",
   },
   demoVideo: {
@@ -4332,7 +4330,7 @@ const hiIN = {
     notYetGraded: "अभी ग्रेड नहीं दिया गया",
     noLongerAvailable: "अब उपलब्ध नहीं",
     doesNotApply: "लागू नहीं होता",
-    setsTheStandard: "मानक तय करता है",
+    reference: "संदर्भ ऐप",
     borderline: "सीमा पर",
     roundOmitted: "एक राउंड छोड़कर",
     rangeTo: "से",

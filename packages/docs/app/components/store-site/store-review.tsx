@@ -8,7 +8,7 @@ import { needsCredit, pictureCredit } from "./guides/picture-credits";
 import { ClipFigure, GuideStudies, InlineText } from "./guides/studies";
 import { appClip, openingWindow } from "./store-app-clips";
 import { GoodAndBad } from "./store-app-review";
-import { FeedbackMethod, UserFeedback } from "./store-community";
+import { UserFeedback } from "./store-community";
 import { feedbackFor } from "./store-community-data";
 import { ComparisonQuestions } from "./store-comparison-questions";
 import { englishTextExplainsPause, storeApps } from "./store-content";
@@ -317,7 +317,6 @@ export function StoreReview({
               {reports.map(({ item, ...product }) => (
                 <UserFeedback key={product.id} {...product} reports={item} />
               ))}
-              <FeedbackMethod />
             </section>
           )}
           <Development

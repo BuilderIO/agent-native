@@ -13,7 +13,7 @@ import {
   letterGrade,
   rangeText,
   roundOmitted,
-  setsTheStandard,
+  referenceApp,
   type ScoreRange,
 } from "./store-grade";
 import {
@@ -841,7 +841,7 @@ export type GradeTextCopy = {
   notYetGraded?: string;
   discontinued: string;
   doesNotApply: string;
-  setsTheStandard: string;
+  reference: string;
   borderline: string;
   roundOmitted: string;
   rangeJoiner: string;
@@ -862,6 +862,7 @@ export function gradeText(
     if (!tally) return status;
     return (copy ? tally.replace(" of ", "/") : tally) + " · " + status;
   }
+  if (value != null && standard) return copy?.reference ?? referenceApp;
   return value == null
     ? gone
       ? (copy?.discontinued ?? discontinued)
@@ -870,9 +871,8 @@ export function gradeText(
         : (copy?.notYetGraded ?? notGraded)
     : letterGrade(value, field) +
         " · " +
-        (standard
-          ? (copy?.setsTheStandard ?? setsTheStandard)
-          : display(value) + "/100") +
+        display(value) +
+        "/100" +
         (range
           ? ", " +
             (copy?.borderline ?? borderline) +

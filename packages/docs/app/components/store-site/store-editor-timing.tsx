@@ -16,6 +16,7 @@ import {
   textNavigation,
 } from "./store-performance-reading";
 import { evidenceUrl } from "./store-photo-report-data";
+import { borderlineNote } from "./store-scoring";
 
 const palette = [
   "bg-sky-300",
@@ -168,7 +169,7 @@ export function TimingSection({
     >
       <div className="flex items-baseline justify-between gap-3">
         <h2 className="m-0 text-2xl font-medium tracking-tight">{heading}</h2>
-        <Grade value={score ?? null} range={range} />
+        <Grade value={score ?? null} />
       </div>
       <p className="my-4 lg:max-w-[75%] leading-relaxed text-[var(--b-text-secondary)]">
         <Highlights text={summary} />
@@ -184,16 +185,21 @@ export function TimingSection({
           />
         </summary>
         {more}
+        {range && (
+          <p className="text-sm text-[var(--b-text-secondary)]">
+            {borderlineNote(range)}
+          </p>
+        )}
         <a
           className="inline-block my-4 text-sm underline underline-offset-4"
           href={method}
         >
           {article.setup}
         </a>
+        <div className="mb-4">
+          <DataDate section="performance" />
+        </div>
       </details>
-      <div className="mt-2">
-        <DataDate section="performance" />
-      </div>
     </section>
   );
 }

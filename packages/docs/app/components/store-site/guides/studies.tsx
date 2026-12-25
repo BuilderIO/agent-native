@@ -2,7 +2,7 @@ import { Fragment } from "react";
 
 import { Highlights } from "../store-highlights";
 import { ImageRow } from "../store-image-row";
-import { ClipCredit } from "../store-picture-credit";
+import { ClipCredit, creditText } from "../store-picture-credit";
 import { StoreVideo } from "../store-video";
 import { separateLinks } from "./markdown";
 import type {
@@ -76,7 +76,7 @@ function StorySection({ study }: { study: StoryStudy }) {
         ),
       )}
       {study.credit && (
-        <p className="m-0 text-xs leading-relaxed text-[var(--b-text-secondary)] [&_a]:underline! [&_a]:underline-offset-4">
+        <p className={"m-0 text-[var(--b-text-secondary)] " + creditText}>
           <InlineText parts={study.credit} />
         </p>
       )}
@@ -144,7 +144,7 @@ function ImageSection({ study }: { study: ImageStudy }) {
       {study.images.length > 0 && (
         <ImageRow images={study.images} pairs={study.pairs} />
       )}
-      <p className="m-0 text-sm leading-relaxed text-[var(--b-text-secondary)] [&_a]:underline! [&_a]:underline-offset-4">
+      <p className={"m-0 text-[var(--b-text-secondary)] " + creditText}>
         <InlineText parts={study.credit} />
       </p>
       {study.clip && <ClipFigure clip={study.clip} />}
