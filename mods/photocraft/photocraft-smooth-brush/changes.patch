@@ -1,5 +1,5 @@
 diff --git a/crates/paint/src/dynamics.rs b/crates/paint/src/dynamics.rs
-index 56b7167e03..84fb28c7ac 100644
+index 56b7167e03..137edb7f49 100644
 --- a/crates/paint/src/dynamics.rs
 +++ b/crates/paint/src/dynamics.rs
 @@ -1052,9 +1052,18 @@ pub fn resolve_no_pen(b: &BrushSettings, p: StrokePoint) -> StrokePoint {
@@ -156,7 +156,7 @@ index 56b7167e03..84fb28c7ac 100644
          self.walker.finish(&mut |s| self.builder.build_step(s, dabs));
          if let (Some(w), Some(db)) = (self.dual_walker.as_mut(), self.dual.as_mut()) {
              w.finish(&mut |s| db.build(&s, dual));
-@@ -1435,3 +1528,226 @@ mod smoothing_long_stroke_lag_tests;
+@@ -1435,3 +1528,318 @@ mod smoothing_long_stroke_lag_tests;
  #[cfg(test)]
  #[path = "pen_tilt_angle_tests.rs"]
  mod pen_tilt_angle_tests;
@@ -383,12 +383,104 @@ index 56b7167e03..84fb28c7ac 100644
 +    }
 +}
 +
++
++
++
++
++#[cfg(test)]
++mod equal_stamp_and_decel_tests {
++    use super::*;
++
++    fn pt(x: f64, y: f64, t: f64) -> StrokePoint {
++        let mut p = StrokePoint::new(x, y, 1.0);
++        p.time = t;
++        p
++    }
++
++    fn run(brush: &BrushSettings, pts: &[StrokePoint], stroke: bool) -> Vec<Dab> {
++        let g0 = DabGenerator::new(brush, 1.0);
++        let mut g = if stroke { g0.for_stroke() } else { g0 };
++        let (mut dabs, mut dual) = (Vec::new(), Vec::new());
++        g.push(pts, &mut dabs, &mut dual);
++        g.finish(&mut dabs, &mut dual);
++        dabs
++    }
++
++    #[test]
++    fn equal_stamps_do_not_break_the_curve_on_a_loop() {
++        // 14 points per turn; pairs of moves share one stamp (native frame batching).
++        let (cx, cy, r) = (200.0, 200.0, 150.0);
++        let mut pts = Vec::new();
++        for i in 0..28u32 {
++            let a = f64::from(i) / 14.0 * std::f64::consts::TAU;
++            pts.push(pt(cx + r * a.cos(), cy + r * a.sin(), f64::from(i / 2) * 24.0));
++        }
++        let mut brush = BrushSettings::default();
++        brush.smoothing.amount = 0.0;
++        let dev = |stroke: bool| -> f64 {
++            run(&brush, &pts, stroke)
++                .iter()
++                .skip(100)
++                .map(|d| ((d.center.x - cx).hypot(d.center.y - cy) - r).abs())
++                .fold(0.0, f64::max)
++        };
++        let (stock, moduled) = (dev(false), dev(true));
++        eprintln!("equal-stamp loop radial deviation: stock={stock:.2} modded={moduled:.2} (limit 2.5)");
++        assert!(stock > 2.5, "stock should fail the same limit, got {stock}");
++        assert!(moduled < 2.5, "equal stamps broke the curve: deviation {moduled}");
++    }
++
++    #[test]
++    fn decelerating_lag_matches_stock() {
++        // Fast head, slowing tail, Spacing on (default): live end frame by frame + final end.
++        let steps = [150.0, 225.0, 225.0, 180.0, 120.0, 80.0, 50.0, 30.0, 18.0, 10.0, 6.0];
++        let mut feed = vec![pt(0.0, 0.0, 0.0)];
++        let (mut x, mut t) = (0.0f64, 0.0f64);
++        for s in steps {
++            x += s;
++            t += 16.0;
++            feed.push(pt(x, 0.0, t));
++        }
++        for amount in [0.10f32, 0.50] {
++            let mut brush = BrushSettings::default();
++            brush.smoothing.amount = amount;
++            let ends = |stroke: bool| -> (Vec<f64>, f64) {
++                let g0 = DabGenerator::new(&brush, 1.0);
++                let mut g = if stroke { g0.for_stroke() } else { g0 };
++                let (mut dabs, mut dual) = (Vec::new(), Vec::new());
++                let mut preview_ends = Vec::new();
++                for p in &feed {
++                    g.push(&[*p], &mut dabs, &mut dual);
++                    let mut c = g.clone();
++                    let (mut td, mut tdu) = (Vec::new(), Vec::new());
++                    if stroke { c.finish_tail(&mut td, &mut tdu); } else { c.finish(&mut td, &mut tdu); }
++                    preview_ends.push(dabs.iter().chain(td.iter()).map(|d| d.center.x).fold(f64::MIN, f64::max));
++                }
++                g.finish(&mut dabs, &mut dual);
++                let final_end = dabs.iter().map(|d| d.center.x).fold(f64::MIN, f64::max);
++                (preview_ends, final_end)
++            };
++            let (stock_ends, stock_final) = ends(false);
++            let (mod_ends, mod_final) = ends(true);
++            let max_trail = stock_ends
++                .iter()
++                .zip(&mod_ends)
++                .map(|(a, b)| a - b)
++                .fold(f64::MIN, f64::max);
++            eprintln!(
++                "decel amount={amount}: max preview trailing stock-mod={max_trail:.1}px | final dab stock={stock_final:.1} modded={mod_final:.1} pointer={x:.1}"
++            );
++            assert!(max_trail <= 25.0, "modded preview trails stock by {max_trail:.1}px at smoothing {amount}");
++            assert!(stock_final - mod_final <= 25.0, "modded final dab trails stock by {:.1}px at smoothing {amount}", stock_final - mod_final);
++        }
++    }
++}
 diff --git a/crates/paint/src/dynamics/clock.rs b/crates/paint/src/dynamics/clock.rs
 new file mode 100644
-index 0000000000..a04fd59eaf
+index 0000000000..64f05b4c84
 --- /dev/null
 +++ b/crates/paint/src/dynamics/clock.rs
-@@ -0,0 +1,102 @@
+@@ -0,0 +1,123 @@
 +use super::StrokePoint;
 +
 +const WINDOW: usize = 8;
@@ -429,11 +521,23 @@ index 0000000000..a04fd59eaf
 +        self.resting = still;
 +        let (dt, distance) = (p.time - q.time, (p.x - q.x).hypot(p.y - q.y));
 +        let step = if distance > 0.0 && distance.is_finite() && (0.0..=PAUSE_MS).contains(&dt) {
++            // A steady cadence needs no evening: sharing its time out by distance
++            // would squeeze a slowing tail's last beats and lag the brush.
++            let recent = &self.recent[..self.len];
++            let mean = recent.iter().map(|r| r.0).sum::<f64>() / recent.len().max(1) as f64;
++            let regular = self.len >= 3
++                && mean > 0.0
++                && (0.5 * mean..=1.5 * mean).contains(&dt)
++                && recent.iter().all(|r| (0.5 * mean..=1.5 * mean).contains(&r.0));
 +            self.recent.rotate_right(1);
 +            self.recent[0] = (dt, distance);
 +            self.len = (self.len + 1).min(WINDOW);
-+            let (time, travel) = self.recent[..self.len].iter().fold((0.0, 0.0), |sum, r| (sum.0 + r.0, sum.1 + r.1));
-+            distance * time / travel
++            if regular {
++                dt
++            } else {
++                let (time, travel) = self.recent[..self.len].iter().fold((0.0, 0.0), |sum, r| (sum.0 + r.0, sum.1 + r.1));
++                distance * time / travel
++            }
 +        } else {
 +            self.len = 0;
 +            dt
@@ -471,6 +575,15 @@ index 0000000000..a04fd59eaf
 +    }
 +
 +    #[test]
++    fn a_regular_cadence_keeps_its_real_times() {
++        // Steady 16 ms stamps on a slowing tail: once the cadence is established
++        // the clock stops redistributing and time passes as stamped.
++        let out = times(&[(0., 0.), (150., 16.), (375., 32.), (600., 48.), (780., 64.), (900., 80.)]);
++        assert_eq!(out.len(), 6);
++        assert!(out.windows(2).skip(3).all(|w| (w[1] - w[0] - 16.0).abs() < 1e-9), "{out:?}");
++    }
++
++    #[test]
 +    fn two_moves_in_one_frame_still_advance() {
 +        let out = times(&[(0., 0.), (10., 16.), (20., 32.), (30., 32.), (40., 64.)]);
 +        assert!(out.windows(2).all(|w| w[1] - w[0] > 8.0 && w[1] - w[0] < 20.0));
@@ -493,49 +606,68 @@ index 0000000000..a04fd59eaf
 +}
 diff --git a/crates/paint/src/dynamics/freehand.rs b/crates/paint/src/dynamics/freehand.rs
 new file mode 100644
-index 0000000000..7dce084385
+index 0000000000..c286a4abea
 --- /dev/null
 +++ b/crates/paint/src/dynamics/freehand.rs
-@@ -0,0 +1,165 @@
+@@ -0,0 +1,194 @@
++use super::clock::EvenClock;
 +use super::{StrokePoint, lerp_pt};
 +
 +// A timed freehand stroke needs one following sample to know the tangent at
 +// the end of the current span. StrokeRenderer::tail_preview already draws
 +// finish() on a copy every frame, so the pending span stays under the cursor.
++//
++// Order is decided on the clock's evened times, carried alongside each point:
++// two moves can share one real stamp (a frame batching them) yet still be
++// successive moves. The points emitted downstream keep their real times.
 +#[derive(Clone, Debug, Default)]
 +pub(super) struct Freehand {
-+    before: Option<StrokePoint>,
-+    start: Option<StrokePoint>,
-+    end: Option<StrokePoint>,
++    before: Option<(StrokePoint, f64)>,
++    start: Option<(StrokePoint, f64)>,
++    end: Option<(StrokePoint, f64)>,
++    clock: EvenClock,
 +}
 +
 +impl Freehand {
 +    pub(super) fn push(&mut self, p: StrokePoint, mut emit: impl FnMut(StrokePoint)) {
-+        let Some(a) = self.start else {
-+            self.start = Some(p);
++        let Some(eq) = self.clock.time(&p) else {
++            // A repeat the clock still holds passes straight through; it does
++            // not break the pending span.
 +            emit(p);
 +            return;
 +        };
-+        let last = self.end.unwrap_or(a);
-+        if p.time <= last.time || (p.x, p.y) == (last.x, last.y) {
++        let Some((a, a_eq)) = self.start else {
++            self.start = Some((p, eq));
++            emit(p);
++            return;
++        };
++        let (last, last_eq) = self.end.unwrap_or((a, a_eq));
++        if eq <= last_eq || (p.x, p.y) == (last.x, last.y) {
 +            // Untimed geometry (including Shift-click), a pause or a repeated
 +            // position breaks the curve. Preserve the original pose/time event.
-+            self.finish(&mut emit);
++            // The clock keeps its history: a break mid-stroke is not a new stroke.
++            self.break_span(&mut emit);
 +            emit(p);
-+            self.start = Some(p);
++            self.start = Some((p, eq));
++            self.end = None;
++            self.before = None;
 +            return;
 +        }
-+        if let Some(b) = self.end.replace(p) {
-+            Self::span(self.before, a, b, Some(p), emit);
-+            self.before = Some(a);
-+            self.start = Some(b);
++        if let Some((b, b_eq)) = self.end.replace((p, eq)) {
++            Self::span(self.before.map(|(q, _)| q), a, b, Some(p), emit);
++            self.before = Some((a, a_eq));
++            self.start = Some((b, b_eq));
++        }
++    }
++
++    fn break_span(&mut self, emit: impl FnMut(StrokePoint)) {
++        if let (Some((a, _)), Some((b, _))) = (self.start, self.end) {
++            Self::span(self.before.map(|(q, _)| q), a, b, None, emit);
 +        }
 +    }
 +
 +    pub(super) fn finish(&mut self, emit: impl FnMut(StrokePoint)) {
-+        if let (Some(a), Some(b)) = (self.start, self.end) {
-+            Self::span(self.before, a, b, None, emit);
-+        }
++        self.break_span(emit);
 +        *self = Self::default();
 +    }
 +
@@ -573,6 +705,7 @@ index 0000000000..7dce084385
 +    }
 +}
 +
++
 +#[cfg(test)]
 +mod tests {
 +    use super::*;
@@ -600,16 +733,25 @@ index 0000000000..7dce084385
 +
 +    #[test]
 +    fn sharp_corners_and_untimed_lines_keep_their_segments() {
-+        for last in [sample(25., 30., 20.), sample(50., 12., 10.)] {
-+            let input = [sample(0., 0., 0.), sample(25., 0., 10.), last];
-+            let mut path = Freehand::default();
-+            let mut out = vec![];
-+            for p in input {
-+                path.push(p, |q| out.push(q));
-+            }
-+            path.finish(|q| out.push(q));
-+            assert_eq!(out, input);
++        // A timed sharp corner stays two straight segments (zero tangent at the turn).
++        let input = [sample(0., 0., 0.), sample(25., 0., 10.), sample(25., 30., 20.)];
++        let mut path = Freehand::default();
++        let mut out = vec![];
++        for p in input {
++            path.push(p, |q| out.push(q));
 +        }
++        path.finish(|q| out.push(q));
++        assert_eq!(out, input);
++        // Untimed geometry (every stamp alike, as a Shift-click line) never curves:
++        // the evened time never advances, so every point breaks the span.
++        let input = [sample(0., 0., 0.), sample(25., 0., 0.), sample(50., 12., 0.), sample(75., 12., 0.)];
++        let mut path = Freehand::default();
++        let mut out = vec![];
++        for p in input {
++            path.push(p, |q| out.push(q));
++        }
++        path.finish(|q| out.push(q));
++        assert_eq!(out, input);
 +    }
 +}
 +
