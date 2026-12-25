@@ -1,31 +1,26 @@
 diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
-index cda6a24..e136054 100644
+index cda6a24..92870af 100644
 --- a/crates/ui-egui/src/app.rs
 +++ b/crates/ui-egui/src/app.rs
 @@ -151,6 +151,7 @@ impl WordApp {
              recovery_seen: false,
              no_document: None,
              parked: Default::default(),
-+            hidden_unsaved_doc: None,
++            dismissed_hidden: Vec::new(),
              windows: windows::Windows::new(shown_document),
              closing: None,
              print_document: None,
 diff --git a/crates/ui-egui/src/app/commands.rs b/crates/ui-egui/src/app/commands.rs
-index 41e6dcd..755c238 100644
+index 38323fd..716e75c 100644
 --- a/crates/ui-egui/src/app/commands.rs
 +++ b/crates/ui-egui/src/app/commands.rs
-@@ -498,8 +498,17 @@ impl WordApp {
-             // A requested New/Open wins over the asynchronous startup recovery scan.
+@@ -500,7 +500,12 @@ impl WordApp {
              // Older copies remain available through File > Recover.
              self.recovery_seen = true;
-+            let prior_hidden_notice = self.hidden_unsaved_doc;
              self.sync_document();
-+            if !self.windows.native() && matches!(id, "file.open" | "file.new" | "file.newFromTemplate" | "file.recover") {
-+                self.note_hidden_unsaved(document, prior_hidden_notice);
-+                if self.ui.backstage {
-+                    self.ui.backstage = false;
-+                    self.canvas.focus_page_after_pass();
-+                }
++            if !self.windows.native() && self.ui.backstage && matches!(id, "file.open" | "file.new" | "file.newFromTemplate" | "file.recover") {
++                self.ui.backstage = false;
++                self.canvas.focus_page_after_pass();
 +            }
          }
 +        self.sync_hidden_unsaved_notice();
@@ -33,7 +28,7 @@ index 41e6dcd..755c238 100644
              let session = &self.session;
              self.saves_in_flight.retain(|s| session.is_open(s.document));
 diff --git a/crates/ui-egui/src/app/files.rs b/crates/ui-egui/src/app/files.rs
-index 5b5c230..2550761 100644
+index 73d0a71..51e0ba0 100644
 --- a/crates/ui-egui/src/app/files.rs
 +++ b/crates/ui-egui/src/app/files.rs
 @@ -448,6 +448,7 @@ impl WordApp {
@@ -44,7 +39,7 @@ index 5b5c230..2550761 100644
      }
  
      /// Hold a Close or Quit until the open browser save finishes.
-@@ -595,6 +596,7 @@ impl WordApp {
+@@ -593,6 +594,7 @@ impl WordApp {
                  }
              }
          }
@@ -53,9 +48,22 @@ index 5b5c230..2550761 100644
              .closing
              .as_ref()
 diff --git a/crates/ui-egui/src/app/frame.rs b/crates/ui-egui/src/app/frame.rs
-index 0242d08..8f31c52 100644
+index 0242d08..02bfe5f 100644
 --- a/crates/ui-egui/src/app/frame.rs
 +++ b/crates/ui-egui/src/app/frame.rs
+@@ -63,10 +63,10 @@ impl WordApp {
+         if title.is_empty() { tl!("Document1").into() } else { title }
+     }
+ 
+-    /// Tell the host whether the document has unsaved changes ([`Services::on_dirty`]).
++    /// Tell the host whether any open document has unsaved changes ([`Services::on_dirty`]).
+     pub(super) fn report_dirty(&self) {
+         if let Some(f) = &self.services.on_dirty {
+-            f(self.session.dirty || panes::has_comment_drafts(self));
++            f(self.has_unsaved_documents());
+         }
+     }
+ 
 @@ -127,6 +127,11 @@ impl WordApp {
              // As tall as the bar: a failure's line under the message puts Install below the first line, and a slot of
              // the default size (one options bar high) clips it, so a press on it reached nothing.
@@ -69,7 +77,7 @@ index 0242d08..8f31c52 100644
              .body(|ui, _cx, app: &mut WordApp| {
                  if stale(app) {
 diff --git a/crates/ui-egui/src/documents.rs b/crates/ui-egui/src/documents.rs
-index 87016b8..bdf9d5c 100644
+index 87016b8..23dfd53 100644
 --- a/crates/ui-egui/src/documents.rs
 +++ b/crates/ui-egui/src/documents.rs
 @@ -10,10 +10,13 @@
@@ -88,95 +96,52 @@ index 87016b8..bdf9d5c 100644
  
  /// What the window keeps for an open document while another one is shown.
  #[derive(Default)]
-@@ -27,6 +30,8 @@ pub(crate) struct Parked {
-     /// yet written to it.
-     pub(crate) comments: craft::review::ui::CommentsPanelState,
-     pub(crate) comment_draft_id: Option<u32>,
-+    /// Single-window / web: hidden unsaved document remembered for this document's top bar.
-+    hidden_unsaved_doc: Option<u64>,
- }
- 
- impl WordApp {
-@@ -112,6 +117,7 @@ impl WordApp {
-             read_from: self.read_from.take(),
-             comments: std::mem::take(&mut self.canvas.comments),
-             comment_draft_id: self.canvas.comment_draft_id.take(),
-+            hidden_unsaved_doc: self.hidden_unsaved_doc.take(),
-         };
-         if self.session.is_open(from) {
-             self.parked.insert(from, leaving);
-@@ -124,8 +130,10 @@ impl WordApp {
-         self.read_from = back.read_from;
-         self.canvas.comments = back.comments;
+@@ -126,6 +129,7 @@ impl WordApp {
          self.canvas.comment_draft_id = back.comment_draft_id;
-+        self.hidden_unsaved_doc = back.hidden_unsaved_doc;
          let session = &self.session;
          self.parked.retain(|d, _| session.is_open(*d));
 +        self.sync_hidden_unsaved_notice();
          seen
      }
  
-@@ -174,6 +182,59 @@ impl WordApp {
+@@ -174,6 +178,23 @@ impl WordApp {
          Ok(())
      }
  
-+    /// Whether `id` has any unsaved work (unsaved edits, unconfirmed browser save, or comment drafts).
-+    pub(crate) fn document_has_unsaved_work(&self, id: u64) -> bool {
-+        self.document_unsaved_by_id(id) || self.document_has_comment_drafts(id)
-+    }
-+
-+    /// Single-window / web: when opening or creating a document hides an unsaved one, remember it
-+    /// so the newly shown document shows the dismissible top bar with a "Show" action.
-+    pub(crate) fn note_hidden_unsaved(&mut self, left: u64, prior_notice: Option<u64>) {
-+        if self.windows.native() {
-+            return;
-+        }
-+        let active = self.session.document_id();
-+        if left != active
-+            && Some(left) != self.no_document
-+            && self.session.is_open(left)
-+            && self.document_has_unsaved_work(left)
-+        {
-+            self.hidden_unsaved_doc = Some(left);
-+            return;
-+        }
-+        if let Some(prev) = prior_notice
-+            && prev != active
-+            && Some(prev) != self.no_document
-+            && self.session.is_open(prev)
-+            && self.document_has_unsaved_work(prev)
-+        {
-+            self.hidden_unsaved_doc = Some(prev);
-+        }
-+    }
-+
-+    /// Keep the hidden-unsaved notice current after saving, closing, or switching documents:
-+    /// when the named document is saved or closed while others remain unsaved, move on to the
-+    /// next unsaved document; clear the notice once no hidden unsaved documents remain.
-+    pub(crate) fn sync_hidden_unsaved_notice(&mut self) {
-+        let Some(preferred) = self.hidden_unsaved_doc else { return };
-+        if self.windows.native() || !self.has_document() {
-+            return;
-+        }
-+        let active = self.session.document_id();
-+        let hidden: Vec<u64> = self
-+            .session
++    /// In opening order, just like Switch Windows. The active document is never hidden.
++    fn hidden_unsaved(&self) -> impl Iterator<Item = DocInfo> + '_ {
++        self.session
 +            .documents()
 +            .into_iter()
-+            .filter(|d| d.id != active && Some(d.id) != self.no_document && self.document_has_unsaved_work(d.id))
-+            .map(|d| d.id)
-+            .collect();
-+        if hidden.is_empty() {
-+            self.hidden_unsaved_doc = None;
-+        } else if !hidden.contains(&preferred) {
-+            self.hidden_unsaved_doc = hidden.last().copied();
++            .filter(move |d| {
++                !d.active && Some(d.id) != self.no_document && (self.document_unsaved_by_id(d.id) || self.document_has_comment_drafts(d.id))
++            })
++    }
++
++    /// A dismissal expires when the set changes, even if a later switch recreates it.
++    pub(crate) fn sync_hidden_unsaved_notice(&mut self) {
++        if !self.dismissed_hidden.is_empty() && !self.hidden_unsaved().map(|d| d.id).eq(self.dismissed_hidden.iter().copied()) {
++            self.dismissed_hidden.clear();
 +        }
 +    }
 +
      /// Whether the open document `id` has changes that aren't written to a file yet, or a save
      /// the browser hasn't confirmed. The Save Changes prompt asks about the same work, so the
      /// prompt and a programmatic refusal cannot drift apart (#1268, #3274).
-@@ -277,6 +338,95 @@ pub(crate) fn untitled_title(english: &str) -> Option<String> {
+@@ -202,11 +223,7 @@ impl WordApp {
+         if self.has_document() && (self.document_unsaved_by_id(active) || self.document_has_comment_drafts(active)) {
+             out.push(active);
+         }
+-        for d in self.session.documents() {
+-            if d.id != active && Some(d.id) != self.no_document && (self.document_unsaved_by_id(d.id) || self.document_has_comment_drafts(d.id)) {
+-                out.push(d.id);
+-            }
+-        }
++        out.extend(self.hidden_unsaved().map(|d| d.id));
+         out
+     }
+ 
+@@ -277,6 +294,76 @@ pub(crate) fn untitled_title(english: &str) -> Option<String> {
      })
  }
  
@@ -194,23 +159,16 @@ index 87016b8..bdf9d5c 100644
 +    }
 +}
 +
-+/// The hidden unsaved document target, remaining other unsaved target (if any), and localized top-bar message.
++/// Name the newest hidden document with unsaved work, regardless of how it was hidden.
 +pub(crate) fn hidden_unsaved_message(app: &WordApp) -> Option<(u64, String)> {
 +    if app.windows.native() || !app.has_document() {
 +        return None;
 +    }
-+    let preferred = app.hidden_unsaved_doc?;
-+    let active = app.session.document_id();
-+    let hidden: Vec<DocInfo> = app
-+        .session
-+        .documents()
-+        .into_iter()
-+        .filter(|d| d.id != active && Some(d.id) != app.no_document && app.document_has_unsaved_work(d.id))
-+        .collect();
-+    if hidden.is_empty() {
++    let hidden: Vec<_> = app.hidden_unsaved().collect();
++    let primary = hidden.last()?;
++    if hidden.iter().map(|d| d.id).eq(app.dismissed_hidden.iter().copied()) {
 +        return None;
 +    }
-+    let primary = hidden.iter().find(|d| d.id == preferred).or_else(|| hidden.last())?;
 +    let title = bar_title(primary);
 +    let others = hidden.len() - 1;
 +    let message = match others {
@@ -245,26 +203,14 @@ index 87016b8..bdf9d5c 100644
 +        (out.action, out.dismissed)
 +    });
 +    let (action, closed) = shown_bar.inner.unwrap_or((None, false));
-+    if action == Some(0) {
-+        let active = app.session.document_id();
-+        let next_other = app
-+            .session
-+            .documents()
-+            .into_iter()
-+            .rev()
-+            .find(|d| d.id != active && d.id != target && Some(d.id) != app.no_document && app.document_has_unsaved_work(d.id))
-+            .map(|d| d.id);
-+        let _ = app.show_document(target);
-+        if app.hidden_unsaved_doc.is_none() && next_other.is_some() {
-+            app.hidden_unsaved_doc = next_other;
-+        }
++    if action == Some(0) && app.show_document(target).is_ok() {
 +        if let Some(ctx) = app.ctx.clone() {
 +            app.canvas.focus_page(&ctx);
 +        }
 +        app.canvas.focus_page_after_pass();
 +    }
 +    if closed {
-+        app.hidden_unsaved_doc = None;
++        app.dismissed_hidden = app.hidden_unsaved().map(|d| d.id).collect();
 +        app.canvas.focus_page_after_pass();
 +    }
 +}
@@ -272,7 +218,7 @@ index 87016b8..bdf9d5c 100644
  /// View › Window › Switch Windows: the open windows (in one window, the open documents) in the
  /// order they were opened, this one marked, unsaved ones with the title bar's dot. Choosing one
  /// brings that window to the front (in one window, shows the document).
-@@ -477,4 +627,355 @@ mod tests {
+@@ -477,4 +564,446 @@ mod tests {
          crate::test_harness::frames(&mut h, 3);
          assert!(text(h.state()).contains("QQ"), "the typing reached the page");
      }
@@ -348,18 +294,54 @@ index 87016b8..bdf9d5c 100644
 +        assert_eq!(msg, "Document3 and 2 other documents are still open and have unsaved changes.");
 +    }
 +
-+    #[test]
-+    fn saving_named_hidden_doc_moves_bar_to_next_unsaved_doc_then_clears() {
-+        use std::sync::Arc;
-+        use craft::host::{PickId, Picked};
-+
-+        let files = Arc::new(craft::host::ScriptedFiles::held().in_browser());
++    fn browser_app() -> (WordApp, std::sync::Arc<craft::host::ScriptedFiles>) {
++        let files = std::sync::Arc::new(craft::host::ScriptedFiles::held().in_browser());
 +        let host = craft::host::Host::builder(craft::host::AppInfo { id: "wordcraft-test", name: "WordCraft", version: "0" })
 +            .files(files.clone())
 +            .build();
-+        let mut a = WordApp::new(Session::new(wordcraft_doc::Document::new()), Services::default()).with_host(Arc::new(host));
++        let mut a = WordApp::new(Session::new(wordcraft_doc::Document::new()), Services::default()).with_host(std::sync::Arc::new(host));
 +        a.windows.single();
 +
++        (a, files)
++    }
++
++    #[test]
++    fn show_then_save_keeps_the_document_we_left_visible_in_the_bar() {
++        use craft::host::{PickId, Picked};
++        use egui_kittest::kittest::Queryable;
++
++        let (mut a, files) = browser_app();
++        a.run("text.insert", json!({"text": "Draft A"})).unwrap();
++        let first = a.session.document_id();
++        a.run("file.new", json!({})).unwrap();
++        a.run("text.insert", json!({"text": "Draft B"})).unwrap();
++        let second = a.session.document_id();
++        let mut h = harness(a);
++        crate::test_harness::frames(&mut h, 2);
++        let at = h.get_by_label("Show").rect().center();
++        h.event(egui::Event::PointerMoved(at));
++        crate::test_harness::frames(&mut h, 1);
++        for pressed in [true, false] {
++            h.event(egui::Event::PointerButton { pos: at, button: egui::PointerButton::Primary, pressed, modifiers: egui::Modifiers::NONE });
++            crate::test_harness::frames(&mut h, 1);
++        }
++        crate::test_harness::frames(&mut h, 2);
++        assert_eq!(h.state().session.document_id(), first);
++        let save = h.state_mut().run("file.saveAs", json!({"path": "A.docx"})).unwrap();
++        let ticket = PickId(save["pendingSave"].as_u64().unwrap());
++        assert!(files.answer_to(ticket, Picked::Saved { path: "A.docx".into(), file_type: None }));
++        crate::test_harness::frames(&mut h, 3);
++        assert!(!h.state().document_unsaved());
++        assert!(h.state().document_unsaved_by_id(second));
++        assert!(h.query_by_label("Document2 is still open and has unsaved changes.").is_some());
++        assert!(h.query_by_label("Show").is_some());
++    }
++
++    #[test]
++    fn saving_named_hidden_doc_moves_bar_to_next_unsaved_doc_then_clears() {
++        use craft::host::{PickId, Picked};
++
++        let (mut a, files) = browser_app();
 +        // Dirty Doc 1, create Doc 2 and dirty it, start a held browser save on Doc 2, then open Doc 3.
 +        a.run("text.insert", json!({"text": "Doc1 unsaved"})).unwrap();
 +        let doc1 = a.session.document_id();
@@ -392,7 +374,7 @@ index 87016b8..bdf9d5c 100644
 +        a.settle_saves();
 +        a.show_document(doc3).unwrap();
 +        assert!(super::hidden_unsaved_message(&a).is_none(), "bar clears once all hidden documents are saved");
-+        assert!(a.hidden_unsaved_doc.is_none(), "cleared bar does not stay armed");
++        assert!(!a.has_unsaved_documents(), "no document should still block quitting");
 +    }
 +
 +    #[test]
@@ -417,9 +399,77 @@ index 87016b8..bdf9d5c 100644
 +        );
 +    }
 +
++    fn dismiss_bar(h: &mut egui_kittest::Harness<'static, WordApp>) {
++        use egui_kittest::kittest::Queryable;
++
++        let close_btn = h
++            .query_by_label("Dismiss")
++            .or_else(|| h.query_all_by_label("Close").last())
++            .expect("dismiss button on hidden unsaved bar");
++        let at = close_btn.rect().center();
++        h.event(egui::Event::PointerMoved(at));
++        crate::test_harness::frames(h, 1);
++        for pressed in [true, false] {
++            h.event(egui::Event::PointerButton { pos: at, button: egui::PointerButton::Primary, pressed, modifiers: egui::Modifiers::NONE });
++            crate::test_harness::frames(h, 1);
++        }
++        crate::test_harness::frames(h, 2);
++
++        assert!(!super::hidden_unsaved_bar_visible(h.state()), "bar stays dismissed");
++    }
++
++    #[test]
++    fn dismissed_bar_still_reports_hidden_edits_to_browser_beforeunload() {
++        use std::{cell::Cell, rc::Rc};
++        use craft::host::{PickId, Picked};
++
++        let (mut a, files) = browser_app();
++        // Mirror the web host: beforeunload reads the value delivered by the last frame.
++        let dirty = Rc::new(Cell::new(None));
++        let reported = dirty.clone();
++        a.services.on_dirty = Some(Box::new(move |value| reported.set(Some(value))));
++        a.run("text.insert", json!({"text": "Keep me"})).unwrap();
++        let first = a.session.document_id();
++        a.run("file.new", json!({})).unwrap();
++        let second = a.session.document_id();
++        let mut h = harness(a);
++        crate::test_harness::frames(&mut h, 2);
++        dismiss_bar(&mut h);
++        assert!(!h.state().document_unsaved());
++        assert_eq!(dirty.take(), Some(true), "reload would discard the hidden document without warning");
++
++        h.state_mut().show_document(first).unwrap();
++        let save = h.state_mut().run("file.saveAs", json!({"path": "A.docx"})).unwrap();
++        let ticket = PickId(save["pendingSave"].as_u64().unwrap());
++        h.state_mut().show_document(second).unwrap();
++        crate::test_harness::frames(&mut h, 2);
++        assert!(super::hidden_unsaved_bar_visible(h.state()), "leaving A again shows a new notice");
++        assert!(files.answer_to(ticket, Picked::Saved { path: "A.docx".into(), file_type: None }));
++        crate::test_harness::frames(&mut h, 3);
++        assert_eq!(dirty.take(), Some(false), "reload should be safe after the last save");
++        assert!(!super::hidden_unsaved_bar_visible(h.state()));
++    }
++
++    #[test]
++    fn dismissal_covers_only_the_hidden_documents_present_at_the_time() {
++        let mut a = single_window_app();
++        a.run("text.insert", json!({"text": "Draft A"})).unwrap();
++        let first = a.session.document_id();
++        a.run("file.new", json!({})).unwrap();
++        a.run("text.insert", json!({"text": "Draft B"})).unwrap();
++        let second = a.session.document_id();
++        a.run("file.new", json!({})).unwrap();
++        let mut h = harness(a);
++        crate::test_harness::frames(&mut h, 2);
++        dismiss_bar(&mut h);
++        h.state_mut().run("file.closeDocument", json!({"id": second, "force": true})).unwrap();
++        crate::test_harness::frames(&mut h, 2);
++        assert!(!h.state().session.is_open(second));
++        assert_eq!(super::hidden_unsaved_message(h.state()).unwrap().0, first);
++    }
++
 +    #[test]
 +    fn dismissing_bar_keeps_document_reachable_and_counted_on_quit() {
-+        use egui_kittest::kittest::Queryable;
 +        let mut a = single_window_app();
 +        a.run("text.insert", json!({"text": "Keep me"})).unwrap();
 +        let first = a.session.document_id();
@@ -428,20 +478,7 @@ index 87016b8..bdf9d5c 100644
 +        crate::test_harness::frames(&mut h, 2);
 +        assert!(super::hidden_unsaved_bar_visible(h.state()));
 +
-+        let close_btn = h
-+            .query_by_label("Dismiss")
-+            .or_else(|| h.query_all_by_label("Close").last())
-+            .expect("dismiss button on hidden unsaved bar");
-+        let at = close_btn.rect().center();
-+        h.event(egui::Event::PointerMoved(at));
-+        crate::test_harness::frames(&mut h, 1);
-+        for pressed in [true, false] {
-+            h.event(egui::Event::PointerButton { pos: at, button: egui::PointerButton::Primary, pressed, modifiers: egui::Modifiers::NONE });
-+            crate::test_harness::frames(&mut h, 1);
-+        }
-+        crate::test_harness::frames(&mut h, 2);
-+
-+        assert!(!super::hidden_unsaved_bar_visible(h.state()), "bar stays dismissed");
++        dismiss_bar(&mut h);
 +        assert!(
 +            h.state().session.documents().iter().any(|d| d.id == first && d.dirty),
 +            "hidden unsaved document remains open and reachable in Switch Windows"
@@ -823,28 +860,40 @@ index 0000000..547ffb8
 +    }
 +}
 diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
-index c21b76e..7e5898d 100644
+index c2fe7c2..d371b85 100644
 --- a/crates/ui-egui/src/lib.rs
 +++ b/crates/ui-egui/src/lib.rs
-@@ -612,6 +612,9 @@ pub struct WordApp {
+@@ -613,6 +613,8 @@ pub struct WordApp {
      shown_document: u64,
      /// The per-document state of the open documents not shown.
      parked: std::collections::HashMap<u64, documents::Parked>,
-+    /// Single-window / web: the hidden unsaved document remembered for the active document's
-+    /// dismissible top bar (swapped with `parked` on document switches).
-+    pub(crate) hidden_unsaved_doc: Option<u64>,
++    /// Only the exact set of hidden unsaved documents that the user dismissed.
++    dismissed_hidden: Vec<u64>,
      /// The open windows ([`windows`]).
      pub(crate) windows: windows::Windows,
      /// The document the last print job was for: its window reports how the job went.
+diff --git a/crates/ui-egui/src/services.rs b/crates/ui-egui/src/services.rs
+index ff3090a..400cff8 100644
+--- a/crates/ui-egui/src/services.rs
++++ b/crates/ui-egui/src/services.rs
+@@ -5,7 +5,7 @@ pub struct Services {
+     /// Printing: the print job layer over the host's jobs (desktop printers, the browser's print
+     /// dialog on the web).
+     pub print: Option<craft::print::spool::Spool>,
+-    /// Web: told whether the document has unsaved changes after each pass, for the browser's
++    /// Web: told whether any open document has unsaved changes after each pass, for the browser's
+     /// leave-page guard (`beforeunload` runs between frames and can't ask the app).
+     pub on_dirty: Option<Box<dyn Fn(bool)>>,
+     /// Web: keep a font the user added (stored file name, original bytes) for the next visit
 diff --git a/crates/ui-egui/src/window_ui.rs b/crates/ui-egui/src/window_ui.rs
-index e2b4e1a..fb33327 100644
+index e2b4e1a..a26bb26 100644
 --- a/crates/ui-egui/src/window_ui.rs
 +++ b/crates/ui-egui/src/window_ui.rs
-@@ -201,6 +201,7 @@ impl WordApp {
-             autosave_choice: _,
-             read_from: _,
-             parked: _,
-+            hidden_unsaved_doc: _,
-             // Per window.
-             ui,
-             canvas,
+@@ -193,6 +193,7 @@ impl WordApp {
+             last_saved_name: _,
+             recovery_seen: _,
+             no_document: _,
++            dismissed_hidden: _,
+             windows: _,
+             print_document: _,
+             clipboard_published: _,

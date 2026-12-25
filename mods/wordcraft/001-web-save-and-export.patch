@@ -46,7 +46,7 @@ index 498beb9..cda6a24 100644
          let regions = self.paint_window(ui);
          if !moved(self) {
 diff --git a/crates/ui-egui/src/app/commands.rs b/crates/ui-egui/src/app/commands.rs
-index b882e80..41e6dcd 100644
+index b882e80..38323fd 100644
 --- a/crates/ui-egui/src/app/commands.rs
 +++ b/crates/ui-egui/src/app/commands.rs
 @@ -11,9 +11,37 @@ use super::{
@@ -234,7 +234,7 @@ index b882e80..41e6dcd 100644
              // Save As tells the host page the document is now this file, which it only is when the
              // save marks it saved. A Save under a name the page never sent (an untitled document,
              // an imported .doc saved as .docx) is a new file too, never an overwrite.
-@@ -365,13 +435,34 @@ impl WordApp {
+@@ -365,13 +435,35 @@ impl WordApp {
                  self.session.dirty = false;
                  // PLAN(shell-w8): `settle_saves` sets `session.path` when the answer's `records_file()` is true (S-L159).
              }
@@ -257,6 +257,7 @@ index b882e80..41e6dcd 100644
 +                origin,
 +                saved_md_text,
 +                path_before: self.session.path.clone(),
++                name_before: self.session.file_name.clone(),
 +                started_ms: craft::platform::clock::monotonic_ms(),
 +            });
 +            let mut result = json!({"downloaded": name, "bytes": len, "pendingSave": pending});
@@ -273,7 +274,7 @@ index b882e80..41e6dcd 100644
          }
          let document = self.session.document_id();
          let body_epoch = self.session.ime_body_epoch();
-@@ -409,6 +500,11 @@ impl WordApp {
+@@ -409,6 +501,11 @@ impl WordApp {
              self.recovery_seen = true;
              self.sync_document();
          }
@@ -286,7 +287,7 @@ index b882e80..41e6dcd 100644
              self.note_file_on_disk(id, &params, v);
          }
 diff --git a/crates/ui-egui/src/app/files.rs b/crates/ui-egui/src/app/files.rs
-index 0751d3e..5b5c230 100644
+index 0751d3e..73d0a71 100644
 --- a/crates/ui-egui/src/app/files.rs
 +++ b/crates/ui-egui/src/app/files.rs
 @@ -1,4 +1,4 @@
@@ -352,7 +353,7 @@ index 0751d3e..5b5c230 100644
          self.prompt_again(message)
      }
  
-@@ -411,99 +433,233 @@ impl WordApp {
+@@ -411,99 +433,231 @@ impl WordApp {
          message
      }
  
@@ -445,15 +446,16 @@ index 0751d3e..5b5c230 100644
 +        let doc_snap = self.with_doc(save.document, |s| {
 +            wordcraft_engine::cmd::md_source::apply(s);
 +            (
-+                crate::SaveState { rev: s.rev(), password: s.password.clone() },
++                s.rev() == save.state.rev && s.password == save.state.password,
 +                s.md_source.as_ref().is_some_and(wordcraft_engine::cmd::md_source::MdSource::is_pending),
++                s.path != save.path_before || s.file_name != save.name_before,
 +            )
 +        });
 +        if doc_snap.is_none() {
 +            self.last_saved_name.remove(&save.document);
 +        }
-+        let same_state = doc_snap.as_ref().is_some_and(|(cur, _)| *cur == save.state);
-+        let unchanged = doc_snap.as_ref().is_some_and(|(cur, pending)| !*pending && *cur == save.state);
++        let (same_state, pending, renamed) = doc_snap.unwrap_or_default();
++        let unchanged = same_state && !pending && !renamed;
 +        let succeeded = matches!(answer, Some(Picked::Paths(_) | Picked::Saved { .. } | Picked::Downloaded(_)));
 +        if let Some(picked) = answer.as_ref().filter(|_| succeeded) {
 +            log::info!("browser save completed");
@@ -485,12 +487,9 @@ index 0751d3e..5b5c230 100644
 +                if save.marked_saved {
 +                    self.last_saved_name.insert(save.document, written_name);
 +                    let path = picked.records_file().then(|| picked.first_path()).flatten();
-+                    let path_before = save.path_before.clone();
 +                    self.with_doc(save.document, |s| {
 +                        s.dirty = false;
-+                        if let Some(p) = path
-+                            && s.path == path_before
-+                        {
++                        if let Some(p) = path {
 +                            s.path = Some(p);
 +                        }
 +                    });
@@ -556,7 +555,7 @@ index 0751d3e..5b5c230 100644
 +                    (s.doc.settings.zoom, s.doc.core.last_modified_by, s.doc.core.created, s.doc.core.modified, s.doc.core.revision) = stamps.clone();
 +                });
 +            }
-+            if save.marked_saved && same_state && restored.as_ref().map_or(true, |&(_, dirty)| dirty) {
++            if save.marked_saved && same_state && (renamed || restored.as_ref().is_none_or(|&(_, dirty)| dirty)) {
 +                self.with_doc(save.document, |s| s.dirty = true);
 +            }
 +            let notice = match answer.as_ref() {
@@ -670,7 +669,7 @@ index 0751d3e..5b5c230 100644
                  self.status(e);
              }
          }
-@@ -525,23 +681,24 @@ impl WordApp {
+@@ -525,23 +679,24 @@ impl WordApp {
              self.status(tl!("Wait for the print job to finish submitting before closing."));
              return false;
          }
@@ -698,7 +697,7 @@ index 0751d3e..5b5c230 100644
              return true;
          }
          // Each document with unsaved work is shown and asked about in turn; Cancel stops.
-@@ -563,6 +720,11 @@ impl WordApp {
+@@ -563,6 +718,11 @@ impl WordApp {
          if let Some(result) = self.raise_closing() {
              return Ok(result);
          }
@@ -710,7 +709,7 @@ index 0751d3e..5b5c230 100644
          if self.closes_only_its_window("file.close", params) {
              // `save: true` still writes the document, which stays open in the other windows.
              if params.get("save").and_then(Value::as_bool) == Some(true)
-@@ -587,6 +749,9 @@ impl WordApp {
+@@ -587,6 +747,9 @@ impl WordApp {
          if let Some(e) = crate::control::close_refused(self, "file.close", params) {
              return Err(e.into());
          }
@@ -720,7 +719,7 @@ index 0751d3e..5b5c230 100644
          let last = self.session.documents().len() <= 1;
          if params.get("quit").and_then(Value::as_bool) == Some(true) {
              if last {
-@@ -604,7 +769,9 @@ impl WordApp {
+@@ -604,7 +767,9 @@ impl WordApp {
          if !self.has_document() {
              return Ok(json!({"closed": false}));
          }
@@ -730,7 +729,7 @@ index 0751d3e..5b5c230 100644
          self.recovery_seen = true;
          if last {
              self.no_document = Some(self.session.document_id());
-@@ -652,8 +819,9 @@ impl WordApp {
+@@ -652,8 +817,9 @@ impl WordApp {
      /// the desktop app writes it, except an import-only Word 97–2003 file (#2445).
      pub(super) fn web_save_name(&self, id: &str) -> String {
          match id {
@@ -1223,10 +1222,10 @@ index 53bc110..8e36f91 100644
          let _ = self.ask_file(req, AfterPick::PrintPdf { settings });
      }
 diff --git a/crates/ui-egui/src/file_dialogs/tests.rs b/crates/ui-egui/src/file_dialogs/tests.rs
-index e2496c2..9122fb5 100644
+index e2496c2..f14c50d 100644
 --- a/crates/ui-egui/src/file_dialogs/tests.rs
 +++ b/crates/ui-egui/src/file_dialogs/tests.rs
-@@ -1286,3 +1286,1056 @@ fn web_export_downloads_a_copy_and_keeps_unsaved_changes() {
+@@ -1286,3 +1286,1120 @@ fn web_export_downloads_a_copy_and_keeps_unsaved_changes() {
          assert_eq!(a.session.doc.core.revision, revision, "{ext}: the document's save stamps are untouched");
      }
  }
@@ -2283,11 +2282,75 @@ index e2496c2..9122fb5 100644
 +        a.settle_saves();
 +    }
 +}
++
++fn save_as_during_rename(original: &str) {
++    let (_inner, files, mut a) = held_browser("");
++    let dir = scratch(original);
++    let path = dir.join(original);
++    let bytes = wordcraft_engine::io::save_bytes(original, &wordcraft_doc::Document::from_text("Notes")).unwrap();
++    // Native tests run the real filesystem rename as well as updating the browser document's name.
++    std::fs::write(&path, &bytes).unwrap();
++    a.run("file.open", json!({"path": path, "data": wordcraft_engine::cmd::insert::base64_encode(&bytes)})).unwrap();
++    a.run("text.insert", json!({"text": "Edited"})).unwrap();
++    let first = PickId(a.run("file.saveAs", json!({"path": "Notes.docx"})).unwrap()["pendingSave"].as_u64().unwrap());
++    a.run("file.rename", json!({"name": "Revised"})).unwrap();
++    let revised = dir.join("Revised").with_extension(path.extension().unwrap());
++    assert_eq!(a.session.path.as_ref(), Some(&revised));
++    assert_eq!(a.run("file.save", json!({})).unwrap_err(), "Finish the open save first.");
++    assert!(a.document_unsaved());
++    let (written, bytes) = files.answer_browser(first, Picked::Saved { path: "Notes.docx".into(), file_type: None }).unwrap();
++    a.settle_saves();
++    assert_eq!(written, "notes.docx");
++    assert!(wordcraft_engine::io::open_bytes(&written, &bytes).unwrap().plain_text(wordcraft_doc::StoryRef::Body).contains("Edited"));
++    assert_eq!(a.session.path.as_ref(), Some(&revised));
++    assert!(a.document_unsaved(), "writing Notes.docx cannot confirm the renamed document");
++
++    let next = a.run("file.save", json!({})).unwrap();
++    assert_eq!(next["downloaded"], revised.file_name().unwrap().to_str().unwrap());
++    let ticket = PickId(next["pendingSave"].as_u64().unwrap());
++    assert!(a.document_unsaved());
++    let (written, _) = files.answer_browser(ticket, Picked::Saved { path: revised.clone(), file_type: None }).unwrap();
++    a.settle_saves();
++    assert_eq!(written, crate::browser_save_name(revised.to_str().unwrap()));
++    if original.ends_with(".docx") {
++        assert!(!a.document_unsaved(), "the second save confirmed the renamed Word file");
++    }
++    std::fs::remove_dir_all(dir).unwrap();
++}
++
++#[test]
++fn web_save_as_during_rename_after_format_change() {
++    save_as_during_rename("Notes.md");
++}
++
++#[test]
++fn web_save_as_during_rename_with_same_format() {
++    save_as_during_rename("Notes.docx");
++}
++
++#[test]
++fn web_save_as_during_rename_then_immediate_save_uses_the_new_name() {
++    let (_inner, files, mut a) = held_browser("Draft");
++    a.run("file.rename", json!({"name": "Notes"})).unwrap();
++    let first = PickId(a.run("file.save", json!({})).unwrap()["pendingSave"].as_u64().unwrap());
++    a.run("file.rename", json!({"name": "Revised"})).unwrap();
++    files.answer_browser(first, Picked::Saved { path: "Notes.docx".into(), file_type: None }).unwrap();
++
++    // No intervening frame: the second Save must settle the first before choosing its target.
++    let second = a.run("file.save", json!({})).unwrap();
++    assert_eq!(second["downloaded"], "Revised.docx");
++    let ticket = PickId(second["pendingSave"].as_u64().unwrap());
++    files.answer_browser(ticket, Picked::Cancelled);
++    a.settle_saves();
++    assert!(a.document_unsaved(), "only the old name reached disk");
++    assert!(a.session.path.is_none());
++    assert_eq!(a.session.file_name.as_deref(), Some("Revised"));
++}
 diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
-index 856fcab..c21b76e 100644
+index 856fcab..c2fe7c2 100644
 --- a/crates/ui-egui/src/lib.rs
 +++ b/crates/ui-egui/src/lib.rs
-@@ -128,20 +128,64 @@ pub(crate) struct Status {
+@@ -128,20 +128,65 @@ pub(crate) struct Status {
      pub tone: craft::theme::variant::Tone,
  }
  
@@ -2350,14 +2413,15 @@ index 856fcab..c21b76e 100644
 +    origin: SaveOrigin,
 +    /// Exact Markdown source text written by a non-copy Markdown save, recorded on confirmation.
 +    saved_md_text: Option<String>,
-+    /// Document path when this save started; settling only updates `session.path` if still unchanged.
++    /// Rename changes the path (or an untitled document's name) without advancing the revision.
 +    path_before: Option<std::path::PathBuf>,
++    name_before: Option<String>,
 +    /// Monotonic timestamp (`monotonic_ms`) when this save was started.
 +    started_ms: f64,
  }
  
  /// File › Options › Advanced › Linux display server (#2184, `ui.displayServer`): how the desktop
-@@ -540,8 +584,10 @@ pub struct WordApp {
+@@ -540,8 +585,10 @@ pub struct WordApp {
      /// The file on disk the document was read from or saved to. A document opened from bytes
      /// (`file.open` with `data`) only names a file, so the AutoSave switch can't cover it.
      read_from: Option<std::path::PathBuf>,
