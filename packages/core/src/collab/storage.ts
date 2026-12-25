@@ -39,6 +39,27 @@ export interface YDocStateRecord {
   version: number;
 }
 
+export interface YDocTimestamps {
+  updatedAt: string | null;
+  dbNow: string | null;
+}
+
+export async function loadYDocUpdatedAt(
+  docId: string,
+): Promise<YDocTimestamps | null> {
+  await ensureTable();
+  const { rows } = await getDbExec().execute({
+    sql: `SELECT updated_at, NOW()::text AS db_now FROM _collab_docs WHERE doc_id = ?`,
+    args: [docId],
+  });
+  if (rows.length === 0) return null;
+  return {
+    updatedAt:
+      typeof rows[0].updated_at === "string" ? rows[0].updated_at : null,
+    dbNow: typeof rows[0].db_now === "string" ? rows[0].db_now : null,
+  };
+}
+
 export async function loadYDocRecord(
   docId: string,
 ): Promise<YDocStateRecord | null> {

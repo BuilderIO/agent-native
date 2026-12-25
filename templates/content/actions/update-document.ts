@@ -4,7 +4,11 @@ import { ActionContractError } from "@agent-native/core";
 import { defineAction, type ActionRunContext } from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
 import { withCommittedActionAudit } from "@agent-native/core/audit";
-import { agentTouchDocument } from "@agent-native/core/collab";
+import {
+  agentTouchDocument,
+  markSnapshotAdoptedIfHeld,
+  readSnapshotAdoptionState,
+} from "@agent-native/core/collab";
 import { getDbExec } from "@agent-native/core/db";
 import {
   iconValueSchema,
@@ -27,6 +31,7 @@ import {
 } from "@agent-native/creative-context/server";
 import type { CreativeContextReuseLabel } from "@agent-native/creative-context/types";
 import { and, eq } from "drizzle-orm";
+import * as Y from "yjs";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
@@ -71,6 +76,7 @@ import type {
 import { editorBlockIdsForSavedText } from "../shared/block-identity-ids.js";
 import { applyContentPersonalNavigationPatch } from "../shared/content-personal-navigation-patch.js";
 import { mergeDocumentBodyIntents } from "../shared/document-intent-merge.js";
+import { compareLiveBody, materializeLiveBody } from "../shared/live-body.js";
 import { inspectNfmFidelity } from "../shared/nfm.js";
 import {
   lockPrimaryBlocksFields,
@@ -1264,6 +1270,23 @@ const updateDocumentAction = defineAction({
         let documentFieldsApplied = false;
         let contentCasConflict = false;
         let committedContentChanged = false;
+        const browserSaveMarkerState: {
+          bodyRevision: number | null;
+          cleanBrowserSave: boolean;
+        } = {
+          bodyRevision: null,
+          cleanBrowserSave: false,
+        };
+        const collabAdoptionStateBeforeSave =
+          ctx?.caller === "frontend" && content !== undefined
+            ? await readSnapshotAdoptionState(id).catch((error) => {
+                console.warn(
+                  "update-document: failed to read collab adoption state",
+                  error,
+                );
+                return null;
+              })
+            : null;
         let committedContentBefore = existing.content;
         let committedEditorSnapshot: { title: string; content: string } | null =
           null;
@@ -1621,6 +1644,45 @@ const updateDocumentAction = defineAction({
             await preserveUnmergedContent(content, "provenance");
             return;
           }
+          const currentDocRevisionToken = documentRevisionToken(
+            historyBefore.bodyRevision,
+            historyBefore.content,
+          );
+          let effectiveAuthoredBase = authoredBase;
+          let effectiveAuthoredBaseContent = args.authoredBaseContent;
+          if (
+            ctx?.caller === "frontend" &&
+            !liveCopyBodySave &&
+            content !== undefined &&
+            content !== historyBefore.content &&
+            collabAdoptionStateBeforeSave?.refusedRevision ===
+              currentDocRevisionToken &&
+            (!authoredBase ||
+              authoredBase.revision === historyBefore.bodyRevision)
+          ) {
+            const fallbackAdopted =
+              collabAdoptionStateBeforeSave.adoptedRevision &&
+              collabAdoptionStateBeforeSave.adoptedBody !== null
+                ? parseDocumentRevisionToken(
+                    collabAdoptionStateBeforeSave.adoptedRevision,
+                  )
+                : null;
+            if (
+              fallbackAdopted &&
+              fallbackAdopted.revision < historyBefore.bodyRevision &&
+              authoredCandidateContent !== undefined
+            ) {
+              effectiveAuthoredBase = fallbackAdopted;
+              effectiveAuthoredBaseContent =
+                collabAdoptionStateBeforeSave.adoptedBody as string;
+            } else {
+              await preserveUnmergedContent(
+                authoredCandidateContent ?? content,
+                "provenance",
+              );
+              return;
+            }
+          }
           let intentMerge:
             | Extract<
                 ReturnType<typeof mergeDocumentBodyIntents>,
@@ -1628,7 +1690,7 @@ const updateDocumentAction = defineAction({
               >
             | undefined;
           if (
-            authoredBase &&
+            effectiveAuthoredBase &&
             authoredCandidateContent !== undefined &&
             !liveCopyBodySave
           ) {
@@ -1636,11 +1698,11 @@ const updateDocumentAction = defineAction({
               db: tx as ReturnType<typeof getDb>,
               ownerEmail,
               documentId: id,
-              afterRevision: authoredBase.revision,
+              afterRevision: effectiveAuthoredBase.revision,
               throughRevision: historyBefore.bodyRevision,
             });
             const resolved = mergeDocumentBodyIntents({
-              authoredBaseContent: args.authoredBaseContent as string,
+              authoredBaseContent: effectiveAuthoredBaseContent as string,
               authoredCandidateContent,
               currentContent: historyBefore.content,
               currentRevision: historyBefore.bodyRevision,
@@ -1648,7 +1710,7 @@ const updateDocumentAction = defineAction({
                 writerId: `browser:${(requestUserEmail as string).toLowerCase()}:${args.editorSessionId}`,
                 operationId: `${args.editorSessionId}:${args.editorEditGeneration}`,
                 generation: args.editorEditGeneration,
-                authoredBaseRevision: authoredBase.revision,
+                authoredBaseRevision: effectiveAuthoredBase.revision,
               },
               priorIntents,
             });
@@ -1874,6 +1936,16 @@ const updateDocumentAction = defineAction({
             );
           }
           committedContentChanged = lockedContentChanged;
+          if (lockedContentChanged) {
+            browserSaveMarkerState.bodyRevision =
+              historyBefore.bodyRevision + 1;
+            browserSaveMarkerState.cleanBrowserSave =
+              ctx?.caller === "frontend" &&
+              !liveCopyBodySave &&
+              authoredCandidateContent !== undefined &&
+              content === authoredCandidateContent &&
+              bodyIntentOutcome?.status !== "displaced-preserved";
+          }
           measurement.outcome = liveCopyBodySave
             ? "live_copy_body"
             : lockedDocumentFieldsChanged
@@ -2135,6 +2207,54 @@ const updateDocumentAction = defineAction({
               currentOwnerEmail,
             );
           }
+        }
+
+        if (
+          browserSaveMarkerState.cleanBrowserSave &&
+          browserSaveMarkerState.bodyRevision !== null &&
+          content !== undefined
+        ) {
+          const savedRevision = documentRevisionToken(
+            browserSaveMarkerState.bodyRevision,
+            content,
+          );
+          const savedBodyText = content;
+          const savedRevisionNum = browserSaveMarkerState.bodyRevision;
+          await markSnapshotAdoptedIfHeld(id, savedRevision, savedBodyText, {
+            isCurrent: async () => {
+              const currentDoc = await resolveDocumentAccessForMutation(
+                id,
+                "id",
+              );
+              return (
+                !currentDoc.resource.trashedAt &&
+                documentRevisionToken(
+                  currentDoc.resource.bodyRevision,
+                  currentDoc.resource.content ?? "",
+                ) === savedRevision
+              );
+            },
+            isNewerRevision: (_candidate, existingRev) => {
+              const parsed = parseDocumentRevisionToken(existingRev);
+              return parsed !== null && savedRevisionNum > parsed.revision;
+            },
+            holdsBody: (committedDoc) => {
+              const copy = new Y.Doc();
+              try {
+                Y.applyUpdate(copy, Y.encodeStateAsUpdate(committedDoc));
+                const live = materializeLiveBody(copy);
+                const parity = compareLiveBody(live, savedBodyText);
+                return parity === "match" || parity === "equivalent";
+              } finally {
+                copy.destroy();
+              }
+            },
+          }).catch((error) => {
+            console.warn(
+              "update-document: failed to stamp collab adoption marker",
+              error,
+            );
+          });
         }
 
         if (isAgentCaller && committedContentChanged) {

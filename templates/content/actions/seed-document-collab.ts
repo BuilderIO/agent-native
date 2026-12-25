@@ -4,10 +4,23 @@ import {
   seedXmlFragmentIfEmpty,
   uint8ArrayToBase64,
 } from "@agent-native/core/collab";
+import * as Y from "yjs";
 import { z } from "zod";
 
+import { documentRevisionToken } from "../server/lib/document-revision.js";
+import { compareLiveBody, materializeLiveBody } from "../shared/live-body.js";
 import { isSoftDeletedDatabaseDocument } from "./_database-utils.js";
 import { resolveDocumentAccess } from "./_document-access.js";
+
+function materializeDocCopy(source: Y.Doc) {
+  const copy = new Y.Doc();
+  try {
+    Y.applyUpdate(copy, Y.encodeStateAsUpdate(source));
+    return materializeLiveBody(copy);
+  } finally {
+    copy.destroy();
+  }
+}
 
 export default defineAction({
   description:
@@ -42,6 +55,24 @@ export default defineAction({
     const result = await seedXmlFragmentIfEmpty(
       id,
       base64ToUint8Array(seedUpdateBase64),
+      undefined,
+      {
+        resolveSeedMarker: async (seededDoc) => {
+          const current = await resolveDocumentAccess(id);
+          if (!current || current.resource.trashedAt) return null;
+          const savedBody = current.resource.content ?? "";
+          const live = materializeDocCopy(seededDoc);
+          const parity = compareLiveBody(live, savedBody);
+          if (parity !== "match" && parity !== "equivalent") return null;
+          return {
+            revision: documentRevisionToken(
+              current.resource.bodyRevision,
+              savedBody,
+            ),
+            body: savedBody,
+          };
+        },
+      },
     );
     return {
       seeded: result.seeded,
