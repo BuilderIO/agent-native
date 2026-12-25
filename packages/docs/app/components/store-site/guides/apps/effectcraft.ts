@@ -1,4 +1,3 @@
-import { clipSlide, effectcraftIntro } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -17,7 +16,6 @@ export const effectcraft: AppGuide = {
     "EffectCraft’s documentation describes layers, keyframes and a Graph Editor much like After Effects. Your plug-ins don’t come with you.",
   opensWithClip: true,
   slides: [
-    clipSlide(effectcraftIntro),
     {
       src: "/store-preview/guides/after-effects/effectcraft-graph.webp?v=e81e04fa06",
       width: 1440,
