@@ -71,7 +71,7 @@ export const vsCode: OriginalGuide = {
       kind: "images",
       id: "git",
       heading: "Can you check your changes before you commit?",
-      body: "Yes, in both. The difference shows when you’ve touched several files. Here, VS Code has one file open, with the old lines on the left and the new ones on the right. **Zed puts every changed file on one page**, so you scroll from the README straight into the code.",
+      body: "Yes, in both. The difference shows when you’ve touched several files. VS Code can show several changed files together too, but here it has one file open, with the old lines on the left and the new ones on the right. **Zed puts every changed file on one page**, so you scroll from the README straight into the code.",
       images: [
         {
           label: "VS Code",
@@ -127,7 +127,7 @@ export const vsCode: OriginalGuide = {
     {
       kind: "images",
       id: "finding-files",
-      heading: "How quickly can you get to a file?",
+      heading: "Can you find a file from a few letters of its name?",
       body: "Type a few letters of its name in either one. **Zed casts a wider net.** For “slot”, VS Code listed five files. Zed’s list was longer and included looser matches such as time.ts. The file we wanted, slots.ts, was first in VS Code and second in Zed, under the file we already had open.",
       images: [
         {

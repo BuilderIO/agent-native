@@ -268,7 +268,7 @@ export const zed: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, and you don’t have to add a debugger first. Click beside a line to set a breakpoint, and your code stops there when it runs. **Zed keeps everything in one panel under the code**: how you got to that line, your variables and a place to try an expression.",
+            "Yes. Debuggers for eight languages, including Python and TypeScript, are built in. Click beside a line to set a breakpoint, and your code stops there when it runs. **Zed keeps everything in one panel under the code**: how you got to that line, your variables and a place to try an expression.",
           ],
         },
         {
@@ -277,13 +277,6 @@ export const zed: AppGuide = {
               label: "Zed",
               src: "/store-preview/guides/vs-code/d-zed-debug.webp",
               alt: "Zed paused on line 16 of a script, with the debugger’s frames, console and terminal in a row below the code",
-              width: 1600,
-              height: 1000,
-            },
-            {
-              label: "VS Code",
-              src: "/store-preview/guides/vs-code/d-vs-debug.webp",
-              alt: "VS Code paused on the same line, with the call stack and breakpoints on the left and the debug console below the code",
               width: 1600,
               height: 1000,
             },
