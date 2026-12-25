@@ -2,7 +2,7 @@
 
 We timed three jobs with one folder of many small files: copying it, compressing it to a ZIP and unpacking a ZIP. Times end when the last file is written, not when the app says it's done. Finder and RustyFiles ran on one rented Mac mini and muCommander on another of the same model. We didn't time large single files, network drives, search or browsing.
 
-All three apps got the same folder: the source code of Linux 6.12, 86,602 files in 5,758 folders, 1,476,463,853 bytes.
+All three apps got the same folder: the source code of Linux 6.12, 86,602 files in 5,758 folders, 1,476,463,853 bytes. This folder has far more small files than most people transfer at once.
 
 - **Copy 86,602 files** (`copy`): from releasing the dragged folder over an empty second disk image until the last copied file was written.
 - **Compress 86,602 files into a ZIP** (`zip`): from releasing the mouse on Finder's Compress command, RustyFiles' Compress to ZIP or muCommander's Pack button until the last write to the ZIP.

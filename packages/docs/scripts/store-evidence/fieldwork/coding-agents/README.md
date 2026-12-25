@@ -1,14 +1,14 @@
 # Codex CLI, Claude Code and OpenCode speed test
 
-December 25, 2026. We timed three jobs in a terminal with scripted replies in Codex CLI 0.180.0, Claude Code 2.1.355 and OpenCode 2.6.7, one after the other, on the same model of Mac mini with an M4 chip, 10 cores and 16 GB, running macOS 26.6.2.
+December 25, 2026. We timed three jobs in a terminal with scripted replies in Codex CLI 0.180.0, Claude Code 2.1.355 and OpenCode 2.6.7, one after the other on the same Mac mini with an M4 chip, 10 cores and 16 GB, running macOS 26.6.2.
 
-- **Reading and editing:** each app read 40 TypeScript files in full, added “and contributors” to one copyright line in each and ran `git diff --stat` to sum up the changes. We took the first 40 matching files in name order under `src/vs/editor/contrib`, each between 5,000 and 40,000 bytes with one matching copyright notice.
-- **Reading:** each app read 200 other TypeScript files in full, one at a time. We took the first 200 matching files under `src/vs/workbench/contrib`, each between 6,000 and 20,000 bytes with one matching copyright notice.
+- **Reading and editing:** each app read 40 TypeScript files in full, added “and contributors” to one copyright line in each and ran `git diff --stat` to sum up the changes. We took the first 40 matching files in name order under `src/vs/editor/contrib`, each over 5,000 and under 40,000 bytes, with one matching copyright notice.
+- **Reading:** each app read 200 other TypeScript files in full, one at a time. We took the first 200 matching files under `src/vs/workbench/contrib`, each over 6,000 and under 20,000 bytes, with one matching copyright notice.
 - **Searching:** each app searched for the same 100 phrases in five batches of 20. We checked the results against 1,066 expected matches by file, line number and text.
 
-The VS Code copy has 21,743 tracked files. The Git copy is version 2.98.0 and has 4,881 files. A local server sent the scripted replies. The test measures the apps’ own work, not how fast or how good a model’s answers are.
+The VS Code copy has 21,743 tracked files. The Git copy is version 2.98.0 and has 4,881 files. These batches are larger than most individual coding requests. A server on that same Mac sent scripted replies. We subtracted the time each app spent waiting for those replies. The test measures the apps’ own work, not how fast or how good a model’s answers are.
 
-Each round used a fresh profile and a fresh copy of the project. We turned off Claude Code’s automatic download of its plugin list, because every round began with a fresh profile. Three rounds per app, no round thrown out, [all 27 counted times in milliseconds](runs.csv). Times are after subtracting the scripted reply waits. The clock ran from pressing Return to the end of the last reply. We checked the files after the clock stopped. We didn’t time starting the apps or typing the prompt.
+Each round used a fresh profile and a fresh copy of the project. We turned off Claude Code’s automatic download of its plugin list, because every round began with a fresh profile. Three rounds per app, no round thrown out, [all 27 counted times in milliseconds](runs.csv). The clock ran from pressing Return to the end of the last reply. We checked the files after the clock stopped. We didn’t time starting the apps or typing the prompt.
 
 Median times:
 
