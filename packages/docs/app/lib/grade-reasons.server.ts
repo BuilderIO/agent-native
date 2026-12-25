@@ -1803,10 +1803,6 @@ export const gradeReasons: Partial<
           "We give a letter only when at least 20 files have a clear result. Here 19 did.",
         status: "Not graded",
       },
-      Performance: {
-        sentence: "We couldn’t finish a fair speed test of these apps.",
-        status: "Not compared",
-      },
       "User feedback": {
         sentence:
           "We verified fewer than 40 firsthand opinions about creating presentations in DeckCraft, so we haven’t graded user feedback.",
@@ -1814,10 +1810,6 @@ export const gradeReasons: Partial<
       },
     },
     "Open Slide": {
-      Performance: {
-        sentence: "We couldn’t finish a fair speed test of these apps.",
-        status: "Not compared",
-      },
       "User feedback": {
         sentence:
           "We verified fewer than 40 firsthand opinions about the Open Slide presentation editor, so we haven’t graded user feedback.",
@@ -1831,8 +1823,9 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       Performance: {
-        sentence: "We couldn’t finish a fair speed test of these apps.",
-        status: "Not compared",
+        sentence:
+          "Pitch has no speed grade, because we couldn’t time its picture job reliably.",
+        status: "Not graded",
       },
       "User feedback": {
         sentence:
