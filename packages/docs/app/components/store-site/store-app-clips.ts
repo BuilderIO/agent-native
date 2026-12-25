@@ -144,13 +144,6 @@ const clips: Record<string, AppClip> = {
     height: 800,
     alt: "Univer Sheets with comma-separated guest lists in one column. Six of the seven lists are selected, and Split rows puts each of those guests on their own row in a new sheet. Then Sheet1 comes back.",
   },
-  ghostty: {
-    src: "/store-preview/apps/ghostty-clip.mp4?v=0428756180",
-    poster: "/store-preview/apps/ghostty-clip.webp?v=3293e0befb",
-    width: 1280,
-    height: 800,
-    alt: "Ghostty on a Mac with an empty prompt. Typing ls -1 lists three made-up files, boats.ts, tides.ts and welcome.ts. Then clear empties the window again.",
-  },
   syncthing: syncthingFolder,
   wordcraft: wordcraftReport,
 };

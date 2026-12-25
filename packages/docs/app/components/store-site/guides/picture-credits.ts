@@ -1776,17 +1776,6 @@ for (const file of [
   });
 }
 for (const file of [
-  "/store-preview/apps/ghostty-clip.mp4",
-  "/store-preview/apps/ghostty-clip.webp",
-]) {
-  credits.set(file, {
-    prefix: "Recorded in ",
-    maker: "Ghostty 1.4.0",
-    href: "https://github.com/ghostty-org/ghostty",
-    suffix: " (MIT) on macOS, using made-up sample files. We trimmed pauses.",
-  });
-}
-for (const file of [
   "/store-preview/mods/mailcraft-split-inbox.mp4",
   "/store-preview/mods/mailcraft-split-inbox-result.webp",
 ]) {
