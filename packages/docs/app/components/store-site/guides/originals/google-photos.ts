@@ -36,7 +36,7 @@ export const googlePhotos: OriginalGuide = {
       kind: "images",
       id: "immich-share-an-album",
       heading: "Can relatives add pictures without an account?",
-      body: "Immich’s guide says you can let guests upload through a shared link. **Guest uploads start off, and everyone needs a way to reach your server.** You can give the link a password and an end date. We haven’t tried this in the Agent-Native edition.",
+      body: "Immich’s guide says you can let guests upload through a shared link. **Guest uploads start off, and everyone needs a way to reach your server.** You can give the link a password and an end date. The Agent-Native edition isn’t set up for other devices to connect, so relatives can’t use it that way.",
       images: [
         {
           label: "Immich",

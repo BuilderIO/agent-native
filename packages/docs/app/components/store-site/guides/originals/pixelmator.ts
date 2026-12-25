@@ -91,7 +91,7 @@ export const pixelmator: OriginalGuide = {
         },
       ],
       credit: [
-        "40-pixel hard brush and 300-pixel soft brush, with default smoothing and 60 mouse positions a second in PhotoCraft and Photoshop for Mac. A mouse or pen that sends more positions may draw smoother curves.",
+        "40-pixel hard brush and 300-pixel soft brush, with default smoothing and 60 mouse positions a second in PhotoCraft for Mac. A mouse or pen that sends more positions may draw smoother curves.",
       ],
     },
   ],
