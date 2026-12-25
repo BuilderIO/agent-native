@@ -284,7 +284,7 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
 function reviewMarkdown(review: AppReviewText) {
   return [
     ...(review.clip ? [clipMarkdown(review.clip)] : []),
-    review.intro,
+    ...(review.intro ? [review.intro] : []),
     ...pointsMarkdown(review, "####"),
     ...(review.quotes ?? []).map(
       ({ text, source, url }) => "> “" + text + "” " + link(source, url),

@@ -1,6 +1,7 @@
 import { expect, it } from "vitest";
 
 import { display, letterGrade } from "./store-grade";
+import { gradeText } from "./store-scoring";
 
 it("judges a letter before rounding, and never shows a number above it", () => {
   for (const [value, letter, shown] of [
@@ -16,4 +17,12 @@ it("judges a letter before rounding, and never shows a number above it", () => {
     expect(letterGrade(value)).toBe(letter);
     expect(display(value)).toBe(shown);
   }
+});
+
+it("gives an F only to a Compatibility score of exactly zero", () => {
+  expect(letterGrade(0, "Compatibility")).toBe("F");
+  expect(gradeText({ value: 0 }, undefined, "Compatibility")).toBe("F · 0/100");
+  expect(letterGrade(0.04, "Compatibility")).toBe("D");
+  expect(letterGrade(0, "Features")).toBe("D");
+  expect(letterGrade(0)).toBe("D");
 });

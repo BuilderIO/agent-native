@@ -184,13 +184,15 @@ export function StoreReview({
               <span className="block text-[clamp(1.25rem,2vw,2rem)] leading-tight font-normal tracking-[-0.02em] text-[var(--b-text-secondary)]">
                 {review.choice}
               </span>
-              <p className="m-0 text-pretty text-lg leading-relaxed text-[var(--b-text-secondary)]">
-                {verdict ? (
-                  <Highlights text={verdict.intro} />
-                ) : (
-                  (review.intro ?? review.description)
-                )}
-              </p>
+              {verdict?.intro !== "" && (
+                <p className="m-0 text-pretty text-lg leading-relaxed text-[var(--b-text-secondary)]">
+                  {verdict ? (
+                    <Highlights text={verdict.intro} />
+                  ) : (
+                    (review.intro ?? review.description)
+                  )}
+                </p>
+              )}
 
               <div className="flex flex-wrap items-center gap-5">
                 {listed && !englishTextExplainsPause(listed.id) && (

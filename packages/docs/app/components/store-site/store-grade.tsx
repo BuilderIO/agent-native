@@ -9,6 +9,7 @@ export const gradeColors: Record<string, string> = {
   B: "text-emerald-300 light:text-emerald-800",
   C: "text-amber-300 light:text-[#8a6500]",
   D: "text-rose-300 light:text-rose-800",
+  F: "text-rose-300 light:text-rose-800",
 };
 
 // Absorbs rounding errors, so a sum that should be exactly 90 still gets its A.
@@ -20,8 +21,12 @@ export const letterCutoffs = [90, 75, 50] as const;
 /** The lowest and highest scores when one round of timing is left out. */
 export type ScoreRange = readonly [low: number, high: number];
 
-/** The letter comes from the exact score, before it’s rounded for the page. */
-export function letterGrade(value: number) {
+/**
+ * The letter comes from the exact score, before it’s rounded for the page.
+ * Only Compatibility has an F, for a score of exactly zero.
+ */
+export function letterGrade(value: number, field?: string) {
+  if (field === "Compatibility" && value === 0) return "F";
   const n = value + tiny;
   const [a, b, c] = letterCutoffs;
   return n >= a ? "A" : n >= b ? "B" : n >= c ? "C" : "D";
@@ -48,12 +53,15 @@ export const rangeText = (range: ScoreRange, joiner = "to") =>
 
 export function Grade({
   value,
+  field,
   range,
   standard = false,
   bare = false,
   large = false,
 }: {
   value: number | null;
+  /** The English column name. */
+  field?: string | undefined;
   /** Set when one round of timing could change the letter. */
   range?: ScoreRange | undefined;
   /** An A by definition, so there’s no measured number to show. */
@@ -63,7 +71,7 @@ export function Grade({
   large?: boolean;
 }) {
   if (value === null) return null;
-  const letter = letterGrade(value);
+  const letter = letterGrade(value, field);
   const tone = gradeColors[letter] ?? gradeColors.D;
   const grade = (
     <span

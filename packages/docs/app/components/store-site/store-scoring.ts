@@ -536,7 +536,7 @@ export function weightsText(left = notCounted) {
     left.includes("Performance")
       ? "Too few apps have a speed grade to count it."
       : undefined,
-    `An app needs a features or file compatibility grade to get a score. When we can’t grade development, or an app has fewer than six full months on record, the other grades share its weight in the same proportions. When another grade that counts is missing, the score leaves it out in the same way and can still change. A file count without a letter doesn’t count. A score of 90 earns an A, 75 a B and 50 a C. Anything lower is a D.`,
+    `An app needs a features or file compatibility grade to get a score. When we can’t grade development, or an app has fewer than six full months on record, the other grades share its weight in the same proportions. When another grade that counts is missing, the score leaves it out in the same way and can still change. A file count without a letter doesn’t count. A starts at 90, B at 75 and C at 50. Lower scores get D, except that a Compatibility score of exactly zero gets F.`,
   ]
     .filter(Boolean)
     .join(" ");
@@ -848,7 +848,11 @@ export type GradeTextCopy = {
   statusLabel: (status: string) => string;
 };
 
-export function gradeText(item: GradeValue, copy?: GradeTextCopy) {
+export function gradeText(
+  item: GradeValue,
+  copy?: GradeTextCopy,
+  field?: string,
+) {
   const { reason, value, applies, gone, standard, range } = item;
   if (value == null && reason) {
     const status = copy
@@ -864,7 +868,7 @@ export function gradeText(item: GradeValue, copy?: GradeTextCopy) {
       : applies === false
         ? (copy?.doesNotApply ?? doesNotApply)
         : (copy?.notYetGraded ?? notGraded)
-    : letterGrade(value) +
+    : letterGrade(value, field) +
         " · " +
         (standard
           ? (copy?.setsTheStandard ?? setsTheStandard)
@@ -892,7 +896,7 @@ export function gradesMarkdown(product: ProductGrades, shown: boolean[]) {
           "- " +
             gradeColumns[i] +
             " · " +
-            gradeText(item) +
+            gradeText(item, undefined, gradeColumns[i]) +
             (reason ? ". " + reason : ""),
         ]
       : [];
