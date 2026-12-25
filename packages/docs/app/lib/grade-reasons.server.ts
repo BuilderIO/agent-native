@@ -1904,11 +1904,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/premiere-pro": {
     FilmCraft: {
-      Compatibility: {
-        sentence:
-          "We haven’t graded this, because we don’t have 20 files by other people that we’re allowed to use.",
-        status: "Not graded",
-      },
       Performance: {
         sentence:
           "We couldn’t finish a fair speed test of Premiere Pro and FilmCraft. We timed only two small steps, and a grade needs three shared jobs.",

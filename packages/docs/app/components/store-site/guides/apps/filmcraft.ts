@@ -94,7 +94,7 @@ export const filmcraft: AppGuide = {
       "**You can adjust the mix as you listen.** FilmCraft’s guide describes recording fader moves during playback, then editing them on the timeline.",
     ],
     bad: [
-      "**A timeline export can leave you rebuilding the edit.** FilmCraft’s web edition (0.21.1) can’t open .prproj files. Export a timeline and a reference movie while you still have access to Premiere.",
+      "**A timeline export can leave you rebuilding the edit.** FilmCraft’s web edition (0.21.1) can’t open .prproj files, and the clips in our exported timelines stayed offline. Save a reference movie while you still have access to Premiere.",
       "**Check your camera settings.** FilmCraft’s makers list camera RAW as unsupported. They say 10-bit 4:2:2 H.264 and HEVC files need a compatible Mac in this release.",
       "**The makers still call it an alpha.** Try a complete video with your own footage before taking on paid work.",
     ],
