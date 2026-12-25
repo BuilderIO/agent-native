@@ -519,7 +519,9 @@ it("compares the enclosing lines and their original counts in any text", async (
     const old = block("    old");
     const next = block("    new");
     const other = block("    other");
-    const personal = "<a>Don't</a> / 2 <br />\n";
+    const personal =
+      header.slice(0, header.length - header.trimStart().length) +
+      "<a>Don't</a> / 2 <br />\n";
     const tree = (text) => fixture.save({ [path]: text });
     const changes = await changesBetween(
       fixture,
@@ -578,4 +580,32 @@ it("uses the unchanged neighbours when a line has no indentation", async (t) => 
       ok,
     );
   }
+});
+
+it("compares the same deletion when Git shifts a repeated closing line", async (t) => {
+  const { changesBetween, doesOnly } = await import("../desktop/place.ts");
+  const fixture = await editor(t, {});
+  const tree = (middle, end = "") =>
+    fixture.save({ "a.ts": "first();\nend();\n" + middle + "last();\n" + end });
+  const mod = "second();\nend();\n";
+  const mine = "personal();\n";
+  const before = await tree(mod);
+  const after = await tree("");
+  // Both ranges leave the same end() between first() and last().
+  const indexed = (args) =>
+    args.includes("-U0")
+      ? Promise.resolve(
+          args.includes(before) ? "@@ -2,2 +1,0 @@\n" : "@@ -3,2 +2,0 @@\n",
+        )
+      : fixture.indexed(args);
+  const changes = await changesBetween({ indexed }, before, after);
+  assert.equal(
+    await doesOnly(
+      { indexed },
+      await tree(mod, mine),
+      await tree("", mine),
+      changes,
+    ),
+    true,
+  );
 });
