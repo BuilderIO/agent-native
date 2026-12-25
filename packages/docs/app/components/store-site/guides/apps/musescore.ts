@@ -10,7 +10,7 @@ export const musescore: AppGuide = {
     "MuseScore Studio writes full scores with linked parts you can print and export for free, at orchestra size. See what happens to an old Sibelius score on the way in.",
   edition:
     "Tested December 2026 · MuseScore Studio 4.7.8 on a Mac with Apple silicon",
-  choice: "A free, open-source notation app for ensembles of any size",
+  choice: "A free, open-source Sibelius alternative for ensembles of any size",
   reason:
     "MuseScore Studio gives you a full score, linked parts and the export formats you’ll need without a paid edition, on Mac, Windows and Linux.",
   window: {
@@ -48,7 +48,7 @@ export const musescore: AppGuide = {
   headline: "What is MuseScore Studio like if you know Sibelius?",
   body: "The keyboard shortcuts take some relearning. **Press 4 for a quarter note, as you do in Sibelius, and MuseScore Studio gives you an eighth.** The quarter note is on 5. You can reassign the keys if that drives you mad.",
   result:
-    "We opened Beethoven’s Grosse Fuge and made a part for each member of the quartet. Open a player’s tab to check what they’ll see on the stand. A good page turn in the full score tells you little about the turns in the cello part.",
+    "Each player gets a part in a tab of its own, linked to the full score. Check it there before you print. A good page turn in the full score tells you little about the turns in the cello part.",
   snag: "Look closely at expression marks before printing. In the imported quartet, the word “sempre” overlaps the marking “pp”. It’s easy to miss at a full-page zoom.",
   comparison: "Features",
   tradeoff:
@@ -111,7 +111,7 @@ export const musescore: AppGuide = {
       kind: "images",
       id: "opening-an-imported-score",
       heading: "Can MuseScore Studio open scores from other apps?",
-      body: "**Yes, through MusicXML.** This copy of Beethoven’s Grosse Fuge came from an earlier version of MuseScore. The slurs and dynamics are there, but look closely at the violin line. The word “sempre” overlaps “pp”. **Check the markings in each player’s part at full size before printing.**",
+      body: "**Yes, through MusicXML, but proofread the result.** In a Beethoven quartet we imported, the slurs and dynamics came across, but the word “sempre” landed on top of “pp”. That file came from an earlier version of MuseScore, so it doesn’t show how a Sibelius export will look. **Check the markings in each player’s part at full size before printing.**",
       images: [
         {
           label: "MuseScore Studio, page one",
@@ -137,7 +137,7 @@ export const musescore: AppGuide = {
       kind: "images",
       id: "page-turns",
       heading: "Can MuseScore Studio fix bad page turns?",
-      body: "**The Check page turns mod finds awkward turns. You move the breaks.** Here we ran it on the first violin line in the full score. Before rehearsal, run it on the violinist’s own part. Jump to a flagged turn and move the break to a longer rest. Avid’s reference guide says Sibelius Ultimate can look for rests and place the breaks for you.",
+      body: "**A mod can find them, but you move the breaks.** Run Check page turns on each player’s own part, not just the full score. Jump to a flagged turn and move the break to a longer rest. Avid’s reference guide says Sibelius Ultimate can look for rests and place the breaks for you.",
       images: [
         {
           label: "MuseScore Studio",
@@ -158,7 +158,7 @@ export const musescore: AppGuide = {
       kind: "images",
       id: "parallel-octaves",
       heading: "Can MuseScore Studio check for parallel fifths and octaves?",
-      body: "**Yes, with the Find parallels mod.** Choose two parts that play one note at a time. The mod steps through matching intervals and highlights the notes without marking up the score. Here it found parallel octaves between the violins. Listen to the passage before you change it. A parallel octave can be a deliberate choice.",
+      body: "**Yes, with the Find parallels mod.** Choose two parts that play one note at a time. The mod steps through matching intervals and highlights the notes without marking up the score. Listen to the passage before you change it. A parallel octave can be a deliberate choice.",
       images: [
         {
           label: "MuseScore Studio, the list",

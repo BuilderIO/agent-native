@@ -188,7 +188,7 @@ export const mailcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "MailCraft’s calendar guide says the desktop app lets you see when colleagues are free, invite them, add a Teams link and track replies with a Microsoft 365 work account. It asks before sending updates or cancellations.",
+            "**With a Microsoft 365 work account, MailCraft’s calendar guide says yes.** In the desktop app you can see when colleagues are free, invite them, add a Teams link and track replies. It asks before sending updates or cancellations. We haven’t tried it, so test one invitation with a colleague first.",
           ],
         },
         {

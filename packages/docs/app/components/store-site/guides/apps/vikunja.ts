@@ -5,8 +5,7 @@ export const vikunja: AppGuide = {
   id: "vikunja",
   name: "Vikunja",
   path: "/apps/reviews/vikunja/",
-  title:
-    "Vikunja review: is it a good Todoist alternative for sharing tasks in 2027?",
+  title: "Vikunja review: Is it a good Todoist alternative in 2027?",
   description:
     "Vikunja is an open-source to-do app you run on your own server or pay to have hosted, with shared projects as a list, board, table or timeline. Its phone apps aren’t finished, and repeating dates are simpler than Todoist’s.",
   intro:
@@ -16,8 +15,8 @@ export const vikunja: AppGuide = {
       "Vikunja lets a team share unlimited projects and tasks for free on its own server. **Someone has to run, update and back up that server, or you can pay €10 a month to have it hosted for a household.** Its phone apps aren’t finished yet.",
     good: [
       "**You can share with as many people as you like.** Vikunja’s guide says a project can go to a person, a team or anyone with the link, free on your own server. Todoist’s free plan stops at five personal projects, with five people in each, and five team projects.",
-      "**You can see a project four ways.** We saw the same ten tasks as a list, a board, a table and a timeline.",
-      "**One typed line can set up a whole task.** We typed “every 2 weeks” in one task and “next monday at 10:00” in another. Vikunja set the repeat on the first and the date and time on the second, and picked up the labels and the one priority we typed.",
+      "**You can see a project four ways.** The same tasks can be a list, a board, a table or a timeline.",
+      "**One typed line can set up a whole task.** Type “every 2 weeks” or “next monday at 10:00” and Vikunja sets the repeat or the date. It picks up labels and a priority from the same line too.",
     ],
     bad: [
       "**Someone has to run it.** If you host Vikunja yourself, you handle updates and backups and keep the server online when people need it. If you’d rather not, Vikunja hosts it for €4 a month for one person, or €10 for a household of up to five.",
@@ -26,7 +25,7 @@ export const vikunja: AppGuide = {
     ],
   },
   edition: "Tested December 2026 · Vikunja 2.9.1 · In a browser on a Mac",
-  choice: "The one for sharing projects on your own terms",
+  choice: "A free, open-source Todoist alternative for sharing projects",
   reason:
     "Vikunja keeps shared projects on a server you run yourself, or on paid hosting, without Todoist’s project limits. **Sharing is free on your own server for any number of people.**",
   window: {
@@ -48,7 +47,7 @@ export const vikunja: AppGuide = {
   headline: "How does Vikunja compare with Todoist?",
   body: "For everyday lists, they’re close. **You type a task with its date in plain words, give it a label, and tick it off.** Vikunja’s guide says it can even use Todoist’s typing shortcuts, once you choose them in the settings. The difference is where your tasks live. Todoist keeps them in its own cloud. Vikunja keeps them on a server you or someone you trust runs, or on its paid hosting in Europe. Vikunja has desktop apps for Mac, Windows and Linux that connect to that server.",
   result:
-    "We saw the same ten tasks as a list, a board, a table and a timeline.",
+    "You can switch between a list, a board, a table and a timeline without entering the tasks again.",
   snag: "Vikunja’s phone apps aren’t finished. The Android app is a test version, and the iPhone app isn’t out yet.",
   comparison: "Features",
   tradeoff:
@@ -142,10 +141,10 @@ export const vikunja: AppGuide = {
       kind: "images",
       id: "repeating-in-vikunja",
       heading: "Can Vikunja repeat tasks and remind me?",
-      body: "Yes, with simpler rules than Todoist’s. **Type “every 2 weeks” or “next monday at 10:00” into a new task, and Vikunja sets the repeat or the date.** It also picked up the label we typed on each task and the priority we typed on one. The “every 2 weeks” task got a due date for today too, which we didn’t type. Vikunja’s guide says it can also repeat on the same day each month, but rules like the third Friday of each month aren’t supported yet. The guide says a task can have several reminders, for free. They appear in the app. To get them by email too, you switch that on in your settings, and the server has to be set up to send email. Vikunja says its Android test version reminds you on your phone too. In Todoist, a separate reminder for one task needs a paid plan.",
+      body: "Yes, with simpler rules than Todoist’s. **Type “every 2 weeks” or “next monday at 10:00” into a new task, and Vikunja sets the repeat or the date.** You can type its label and priority there too. Check the due date on a repeating task, because “every 2 weeks” also sets it to today. Vikunja’s guide says a task can repeat on the same day each month, but rules like the third Friday of each month aren’t supported yet.\n\nYou can add several reminders to a task for free, according to the guide. They appear in the app. For email reminders, you turn them on in your settings, and the server has to be set up to send email. Vikunja says its Android test version reminds you on your phone too. In Todoist, a separate reminder for one task needs a paid plan.",
       images: [
         {
-          label: "Vikunja, a task we typed with “every 2 weeks”",
+          label: "Vikunja, a repeating task",
           src: "/store-preview/guides/vikunja/typed-vikunja.webp",
           alt: "Vikunja task “Call the framer” with a Prints label, High priority, a repeat every two weeks and a due date today",
         },

@@ -33,19 +33,19 @@ export const svgedit: AppGuide = {
     intro:
       "SVG-Edit is a free editor that runs in your browser and changes SVG files, the kind often used for icons and logos on websites. **It’s made for small repairs**: a wrong color, a wobbly curve, a typo. You’ll learn it quickly, but you’ll also reach the end of it quickly.",
     good: [
-      "**Recoloring an icon is two clicks.** In SVG-Edit 7.5.0 we clicked the front tent in a National Park Service campground icon and chose green from the strip along the bottom. The two lines behind it stayed black. Use Open for this.",
+      "**You can fix a single color.** Open an SVG with Open to recolor one shape without changing the others.",
       "**The code is one button away.** Press SVG at the top, change a number or a color, choose Apply Changes and look at the result. If a developer has given you an exact brand color, you can paste it straight in.",
     ],
     bad: [
       "**It’s the wrong place to start a logo.** You can’t cut one shape out of another, turn a picture into shapes or keep several artboards in a file. Its PDFs hold a flat picture of the drawing too, so print work belongs in Illustrator or VectorCraft.",
-      "**Illustrator files need an extra step.** You have to export an SVG first, because SVG-Edit can’t open .ai.",
+      "**Illustrator files need an extra step.** You have to export an SVG first, because SVG-Edit can’t open .ai. Check colors and shading when the drawing goes back to Illustrator. In our test, 13 of 20 edited drawings came back right.",
       "**Nobody knows who’ll look after it next.** The maintainer said in December 2026 that they’re stepping down and would like someone to take over. That doesn’t matter much for a quick fix. It does if you’re building it into your own website or business.",
     ],
   },
   headline: "How does SVG-Edit feel next to Illustrator?",
   body: "**Recoloring an icon is straightforward.** The settings follow the selected shape, with a strip of colors along the bottom. Some buttons are hard to decipher until you try them.",
   result:
-    "A National Park Service campground icon opened, with the color of one tent changed.",
+    "Select a shape and pick a new color, and the rest of the icon stays as it was.",
   snag: "SVG-Edit can’t open .ai files. Ask for an SVG copy if someone sends you an Illustrator drawing.",
   comparison: "Features",
   notes: {
@@ -164,7 +164,7 @@ export const svgedit: AppGuide = {
       kind: "images",
       id: "edit-code",
       heading: "Can you edit the SVG code in SVG-Edit?",
-      body: "Yes. A green fill changed from #3f7f00 to #00775a with Apply Changes turns the front tent teal. The view returns to 100%, so Fit shows the whole icon again.",
+      body: "Yes. **Paste in an exact color code and choose Apply Changes to see it.** That’s handy when you need to match a brand color. The view returns to 100% afterward, so use Fit to see the whole icon again.",
       images: [
         {
           label: "SVG-Edit",
@@ -187,7 +187,7 @@ export const svgedit: AppGuide = {
   questions: [
     [
       "How do I edit one label when SVG-Edit selects the whole drawing?",
-      "Right-click the group and choose Ungroup Elements. Then double-click the label to edit it. In an unsaved copy of a diagram, we changed “allocatable” to “available” this way.",
+      "Right-click the group and choose Ungroup Elements. Then double-click the label to edit it.",
       "SVG-Edit’s tool and menu names",
       "https://github.com/SVG-Edit/svgedit/blob/v7.5.0/src/editor/locale/lang.en.js",
     ],

@@ -13,7 +13,6 @@ import {
   type Trial,
   WorkflowTrial,
 } from "./store-fieldwork";
-import { gradeText } from "./store-scoring";
 
 afterEach(cleanup);
 
@@ -89,32 +88,30 @@ it("shows the measured app and its result before standalone timings", () => {
   expect(speedRatios(data.grid.apps, trial)).toEqual([null, null, null]);
 });
 
-it("grades the five Finder and RustyFiles rounds on both pages", () => {
+it("grades RustyFiles and muCommander and leaves Finder ungraded on both pages", () => {
   const guide = alternatives.find((page) => page.slug === "finder");
   const review = reviewFor("rustyfiles");
   assert(guide && review);
   const comparison = guideScores(guide);
   const page = reviewReport(review);
   for (const scores of [comparison.originalScores, page.originalScores]) {
-    expect(scores.performance).toBeCloseTo(50.01, 2);
-    expect(
-      gradeText({ value: scores.performance, range: scores.performanceRange }),
-    ).toBe("C · 50/100, borderline (49.1 to 54.5 with one round left out)");
+    expect(scores.performance).toBeNull();
   }
   const rusty = comparison.rows.find((row) => row.id === "rustyfiles");
   for (const scores of [rusty, page.score]) {
     expect(scores?.performance).toBeCloseTo(70.33, 2);
     expect(scores?.performanceRange).toBeUndefined();
   }
-  expect(
-    comparison.rows.find((row) => row.id === "mucommander")?.performance,
-  ).toBeNull();
+  const mu = comparison.rows.find((row) => row.id === "mucommander");
+  expect(mu?.performance).toBeCloseTo(31.77, 2);
+  expect(mu?.performanceRange).toBeUndefined();
   expect(page.trials[0]?.runs).toEqual(comparison.fieldwork?.trial?.runs);
   expect(
     page.trials[0]?.runs.map((run) => run.tasks.map((t) => t.ms.length)),
   ).toEqual([
     [5, 5, 5],
     [5, 5, 5],
+    [3, 3, 3],
   ]);
 });
 

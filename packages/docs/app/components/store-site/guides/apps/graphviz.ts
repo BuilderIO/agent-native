@@ -1,4 +1,4 @@
-import { clipSlide, graphvizEdit } from "../clips";
+import { clipSlide, graphvizEdit, graphvizLayout } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -24,7 +24,7 @@ export const graphviz: AppGuide = {
     ],
     bad: [
       "**You can’t drag a label out of the way.** Graphviz documents a way to pin shapes in some layouts, but you have to type their coordinates.",
-      "**Flowcharts can be hard to follow.** In our flight delay plan, one line crossed a heading and others took long detours.",
+      "**Flowcharts can be hard to follow.** Lines can cross a heading or take a long detour, and you can’t drag them clear.",
       "**Save a picture before you go offline.** The editor wouldn’t reload without a connection. It offers PNG and SVG, with no PDF option. Keep the DOT text for later edits.",
       "**Try part of a large map first.** One person reported in 2022 that a large diagram failed in the web editor.",
     ],
@@ -36,6 +36,7 @@ export const graphviz: AppGuide = {
     alt: "A list of airline routes on the left and the same routes drawn as a circle of cities on the right in Graphviz Online",
   },
   slides: [
+    clipSlide(graphvizLayout),
     clipSlide(graphvizEdit),
     {
       src: "/store-preview/guides/graphviz-review/network-graphviz.webp",
@@ -189,7 +190,7 @@ export const graphviz: AppGuide = {
       blocks: [
         {
           text: [
-            "**Check each path before you share a flowchart.** In our flight delay plan, one line crossed the Operations heading. If readers need to follow a decision from one team to the next, a hand-drawn layout can be clearer.",
+            "It can, but **check every path before you share it.** Lines may cross a heading or take the long way round. If readers need to follow a decision from one team to the next, a hand-drawn layout can be clearer.",
           ],
         },
         {

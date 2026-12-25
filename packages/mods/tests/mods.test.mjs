@@ -44,8 +44,10 @@ function setup(
   const file = join(repo, "item.txt");
   writeFileSync(file, "original\n");
   writeFileSync(join(repo, "README.md"), "baseline\n");
-  for (const [name, text] of Object.entries(files))
+  for (const [name, text] of Object.entries(files)) {
+    mkdirSync(join(repo, name, ".."), { recursive: true });
     writeFileSync(join(repo, name), text);
+  }
   if (runnable) {
     writeFileSync(
       join(repo, "package.json"),
@@ -2539,11 +2541,20 @@ test("app and mod command installs, runs and reopens the same branch while the c
   assert.match(run("fixture", ["--plan"], 3).error, /--repo/);
 });
 
+function mockRust(home, env) {
+  env.PATH = home + ":/usr/bin:/bin";
+  for (const tool of ["rustc", "cargo"])
+    writeFileSync(join(home, tool), "#!/bin/sh\necho " + tool + " 1.95.0\n", {
+      mode: 0o755,
+    });
+}
+
 test("PhotoCraft waits for a successful Cargo build and opens the reported executable", (t) => {
   if (process.platform === "win32") return t.skip("Uses a POSIX Cargo fixture");
   const { home, env, call, repo, base } = setup(t);
   git(home, "clone", "-q", "--bare", repo, "photocraft.git");
   env.GIT_CONFIG_VALUE_0 = "https://github.com/storytold/";
+  mockRust(home, env);
   const app = call(["install", "storytold/photocraft@" + base]);
   const cargo = join(home, "cargo");
   const binary = join(home, "PhotoCraft binary");
@@ -2557,6 +2568,7 @@ test("PhotoCraft waits for a successful Cargo build and opens the reported execu
   writeFileSync(
     cargo,
     `#!/bin/sh
+[ "$1" = --version ] && exit 0
 [ "$*" = "build --release --locked -p photocraft --message-format=json-render-diagnostics" ] || exit 2
 echo '${artifact}'
 exit "$BUILD_STATUS"
@@ -3704,11 +3716,8 @@ test("a committed mods file that can't be read names where it is and how to fix 
   assert.equal(call(["status"], 0, repo).mods[0].id, "first");
 });
 
-test("FigCraft upgrades old installs, isolates the build and opens only its own Cargo artifact", (t) => {
-  if (process.platform === "win32")
-    return t.skip("Uses POSIX fixture binaries");
-  const { home, env, call, repo } = setup(t);
-  const files = {
+function figCraftSources() {
+  return {
     "apps/figcraft/src/main.rs":
       'else { "ai.storyteller.figcraft" }\nfig.set_startup_update_check(true);\n' +
       "if let Some(root) = launch_profile::current().root() {\n" +
@@ -3725,6 +3734,168 @@ test("FigCraft upgrades old installs, isolates the build and opens only its own 
     "crates/ui-egui/src/agents.rs":
       'pub const LAUNCHER_APP_ID: &str = "figcraft";\nconst APP_NAME: &str = "FigCraft";',
   };
+}
+
+for (const id of ["figcraft", "photocraft"])
+  test(id + " checks Rust and Cargo before installing a Store mod", (t) => {
+    if (process.platform === "win32")
+      return t.skip("Uses POSIX fixture binaries");
+    const { home, env, call, repo, mod, base } = setup(
+      t,
+      false,
+      id === "figcraft"
+        ? figCraftSources()
+        : { "rust-toolchain.toml": '[toolchain]\nchannel = "1.100.0"\n' },
+    );
+    const dir = mod("custom");
+    const app = {
+      id,
+      name: id,
+      repo: "storytold/" + id,
+      base,
+    };
+    const manifest = JSON.parse(readFileSync(join(dir, "mod.json"), "utf8"));
+    manifest.app = app.id;
+    manifest.target.repo = app.repo;
+    const objects = join(home, ".agent-native/mods/objects");
+    mkdirSync(objects, { recursive: true });
+    function cache(text) {
+      const digest = hash(text);
+      writeFileSync(join(objects, digest), text);
+      return digest;
+    }
+    const patch = cache(readFileSync(join(dir, "changes.patch"), "utf8"));
+    const source = {
+      id: manifest.id,
+      version: 1,
+      base,
+      patch,
+      identity: patch,
+      manifest: cache(JSON.stringify(manifest)),
+    };
+    env.AGENT_NATIVE_MODS_CATALOG = join(home, "index.json");
+    writeFileSync(
+      env.AGENT_NATIVE_MODS_CATALOG,
+      JSON.stringify({
+        schemaVersion: 1,
+        desktop: base,
+        apps: [app],
+        mods: [{ ...manifest, source }],
+      }),
+    );
+    git(home, "clone", "-q", "--bare", repo, id + ".git");
+    env.GIT_CONFIG_VALUE_0 = "https://github.com/storytold/";
+    env.PATH = home + ":/usr/bin:/bin";
+    const args = [app.id, manifest.id, "--foreground"];
+    writeFileSync(join(home, "cargo"), "#!/bin/sh\nexit 1\n", { mode: 0o755 });
+    const rustc = join(home, "rustc");
+    function expectNoInstall() {
+      const message = call(args, 1).error;
+      assert.match(message, /Rust 1\.95.*Cargo.*rustup\.rs/);
+      assert.equal(existsSync(join(home, ".agent-native/mods/apps")), false);
+      assert.equal(existsSync(join(home, ".agent-native/apps")), false);
+      const plan = call([...args, "--plan"]);
+      assert.equal(plan.installed, false);
+      assert.equal(plan.warning, message);
+      return message;
+    }
+    writeFileSync(rustc, "#!/bin/sh\nexit 1\n", { mode: 0o755 });
+    const first = expectNoInstall();
+    assert.equal(call(["install", id], 1).error, first);
+    assert.equal(call(["install", app.repo + "@" + base], 1).error, first);
+    assert.equal(expectNoInstall(), first);
+    writeFileSync(
+      rustc,
+      '#!/bin/sh\n[ "$RUSTUP_AUTO_INSTALL" = 0 ] && echo rustc 1.95.0\n',
+    );
+    expectNoInstall();
+
+    writeFileSync(
+      join(home, "cargo"),
+      `#!/bin/sh
+[ "$1" = "--version" ] && exit 0
+[ "$BUILD_OK" = yes ] || exit 1
+[ "$RUSTUP_AUTO_INSTALL" = 0 ] && [ "$RUSTUP_TOOLCHAIN" = "$EXPECTED_TOOLCHAIN" ] || exit 2
+mkdir -p target/release
+printf '#!/bin/sh\\necho "\${RUSTUP_TOOLCHAIN-unset} \${RUSTUP_AUTO_INSTALL-unset}" > "$HOME/ran"\\n' > target/release/${id}
+chmod +x target/release/${id}
+printf '{"reason":"compiler-artifact","target":{"name":"${id}","kind":["bin"]},"executable":"%s"}\\n' "$PWD/target/release/${id}"
+`,
+    );
+    delete env.RUSTUP_TOOLCHAIN;
+    delete env.RUSTUP_AUTO_INSTALL;
+    writeFileSync(
+      join(home, "rustup"),
+      `#!/bin/sh
+[ "$RUSTUP_AUTO_INSTALL" = 0 ] && [ "$*" = "show active-toolchain" ] || exit 1
+[ ! -f rust-toolchain.toml ] || exit 1
+echo '1.96.0-test-host (default)'
+`,
+      { mode: 0o755 },
+    );
+    const caller = join(home, "other-project");
+    mkdirSync(caller);
+    writeFileSync(
+      rustc,
+      `#!/bin/sh
+if [ -f rust-toolchain.toml ] && [ -z "$RUSTUP_TOOLCHAIN" ]; then exit 1; fi
+if [ "$PWD" = "$HOME/other-project" ]; then echo rustc 1.80.0; else echo rustc 1.96.0; fi
+`,
+    );
+    assert.equal(call([...args, "--plan"], 0, caller).warning, undefined);
+    assert.equal(call([...args, "--dir", caller, "--plan"]).warning, first);
+    git(
+      repo,
+      "remote",
+      "add",
+      "origin",
+      "https://github.com/" + app.repo + ".git",
+    );
+    assert.equal(call([...args, "--repo", repo, "--plan"]).warning, undefined);
+    assert.match(call(args, 1, caller).error, /failed to build/);
+    const registry = join(home, ".agent-native/mods/apps");
+    const records = readdirSync(registry);
+    assert.equal(records.length, 1);
+    const file = join(registry, records[0]);
+    const saved = readFileSync(file, "utf8");
+    const { root } = JSON.parse(saved);
+    const stack = call(["status"], 0, root);
+    const head = git(root, "rev-parse", "HEAD");
+    const trees = git(root, "worktree", "list", "--porcelain");
+    writeFileSync(rustc, "#!/bin/sh\necho rustc 1.94.0\n");
+    assert.equal(call(["open", id], 1).error, first);
+    assert.equal(call(args, 1).error, first);
+    const plan = call([...args, "--plan"]);
+    assert.equal(plan.installed, true);
+    assert.equal(plan.warning, first);
+    assert.equal(readFileSync(file, "utf8"), saved);
+    assert.equal(git(root, "worktree", "list", "--porcelain"), trees);
+    assert.equal(git(root, "rev-parse", "HEAD"), head);
+    assert.equal(existsSync(join(home, "ran")), false);
+    writeFileSync(rustc, "#!/bin/sh\necho rustc 1.95.0\n");
+    env.BUILD_OK = "yes";
+    env.EXPECTED_TOOLCHAIN = "1.96.0-test-host";
+    const result = call(args);
+    assert.equal(result.state, "closed");
+    assert.equal(result.root, root);
+    assert.equal(result.commit, stack.commit);
+    assert.deepEqual(call(["status"], 0, root).mods, stack.mods);
+    const launched = () => readFileSync(join(home, "ran"), "utf8").trim();
+    assert.equal(launched(), "unset unset");
+    assert.deepEqual(readdirSync(registry), records);
+    assert.equal(call([...args, "--repo", repo]).state, "closed");
+    assert.equal(launched(), "unset unset");
+    env.RUSTUP_AUTO_INSTALL = "1";
+    env.RUSTUP_TOOLCHAIN = env.EXPECTED_TOOLCHAIN = "my-toolchain";
+    assert.equal(call(["open", id, "--foreground"]).state, "closed");
+    assert.equal(launched(), "my-toolchain 1");
+  });
+
+test("FigCraft upgrades old installs, isolates the build and opens only its own Cargo artifact", (t) => {
+  if (process.platform === "win32")
+    return t.skip("Uses POSIX fixture binaries");
+  const { home, env, call, repo } = setup(t);
+  const files = figCraftSources();
   for (const [path, text] of Object.entries(files)) {
     mkdirSync(join(repo, path, ".."), { recursive: true });
     writeFileSync(join(repo, path), text);
@@ -3733,6 +3904,7 @@ test("FigCraft upgrades old installs, isolates the build and opens only its own 
   execFileSync("git", ["commit", "-qm", "Desktop sources"], { cwd: repo, env });
   git(home, "clone", "-q", "--bare", repo, "figcraft.git");
   env.GIT_CONFIG_VALUE_0 = "https://github.com/storytold/";
+  mockRust(home, env);
   const app = call([
     "install",
     "storytold/figcraft@" + git(repo, "rev-parse", "HEAD"),
@@ -3767,6 +3939,7 @@ test("FigCraft upgrades old installs, isolates the build and opens only its own 
     join(home, "cargo"),
     `#!/bin/sh
 set -eu
+if [ "$*" = "--version" ]; then echo "cargo 1.95.0"; exit 0; fi
 [ "$*" = "build --release --locked -p figcraft --message-format=json-render-diagnostics" ]
 [ "$FIGCRAFT_BUILD_CHANNEL" = stable ]
 [ "$CARGO_TARGET_DIR" = "$PWD/target" ]

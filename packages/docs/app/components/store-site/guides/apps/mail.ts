@@ -95,7 +95,7 @@ export const mail: AppGuide = {
       kind: "images",
       id: "less-noise",
       heading: "What’s the quickest way to a quieter inbox?",
-      body: "**Start in Gmail, because you already have it.** Turn on the Promotions and Social tabs, and make a filter for any sender you’re tired of. If the list still feels crowded after that, a different view may help. In this picture, Agent-Native Mail’s inbox has tabs such as Important and Other, and the Priority Inbox mod sorts the messages into High, Medium and Low. It’s meant to put important conversations first, but we haven’t seen how well it chooses them with real mail.",
+      body: "**Start in Gmail, because you already have it.** Turn on the Promotions and Social tabs, and make a filter for any sender you’re tired of. If the list still feels crowded after that, a different view may help. Agent-Native Mail’s inbox has tabs such as Important and Other, and the optional Priority Inbox mod sorts messages into High, Medium and Low. It’s meant to put important conversations first, but we haven’t seen how well it chooses them with real mail.",
       images: [
         {
           label: "Agent-Native Mail with the Priority Inbox mod",
@@ -109,7 +109,7 @@ export const mail: AppGuide = {
       kind: "images",
       id: "missed-questions",
       heading: "Can it catch a question I forgot to answer?",
-      body: "There’s a mod for that, called Unanswered questions. In this example, someone asked about a budget, a finish and who signs off on the lighting. **The reply covers the first two, and the mod points out the third.** We haven’t tried it on real mail, so read the original email again before you send anything that matters.",
+      body: "There’s a mod for that, called Unanswered questions. **It’s designed to point out what your reply missed.** Say someone asks about a budget, a finish and who signs off, and you answer only the first two. The mod flags the third. We haven’t tried it on real mail, so read the original email again before you send anything that matters.",
       images: [
         {
           label: "Agent-Native Mail with the Unanswered questions mod",

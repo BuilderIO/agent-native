@@ -5865,11 +5865,9 @@ function PageEditorSessionBody({
             recoveryDraft: {
               title,
               content: result.localDraft,
-              baseContent: result.document.content,
-              baseUpdatedAt: result.document.updatedAt,
-              ...(result.document.revision !== undefined
-                ? { baseRevision: result.document.revision }
-                : {}),
+              baseContent: result.base.content,
+              baseUpdatedAt: result.base.updatedAt,
+              baseRevision: result.base.revision,
             },
           };
         }
@@ -6026,14 +6024,26 @@ function PageEditorSessionBody({
       deferredReason: "conflict" | null,
       editorSessionId: string,
       editGeneration: number,
-      contentBase: DocumentContentBase = lastSavedContentRef.current,
+      contentBase?: DocumentContentBase,
       supersedable = false,
     ) => {
       // The hash is awaited, so take the base as it was when this draft was
       // written; a save can move the watermark meanwhile.
-      const base = { ...contentBase };
-      const baseContentHash = await documentContentHash(base.content);
+      // Reconciliation can retain the same draft again after observing the
+      // winner. The second write must not give those words a new base.
       const current = recoveryDraftRef.current;
+      const sameDraft =
+        current?.editorSessionId === editorSessionId &&
+        current.editGeneration === editGeneration &&
+        current.content === content;
+      const base = {
+        ...(sameDraft
+          ? current.contentBase
+          : (contentBase ?? lastSavedContentRef.current)),
+      };
+      if (sameDraft && current.deferredReason === "conflict")
+        deferredReason = "conflict";
+      const baseContentHash = await documentContentHash(base.content);
       const result = await updatePreviewDocumentDraftRef.current({
         operation: "upsert",
         documentId,
@@ -6450,7 +6460,10 @@ function PageEditorSessionBody({
                   snapshotChanged
                     ? localContentRef.current
                     : (recovery?.content ?? content),
-                  reason,
+                  result?.outcome === "displaced_preserved" ||
+                    result?.outcome === "pending_preservation"
+                    ? "conflict"
+                    : reason,
                   editorSessionId,
                   snapshotChanged
                     ? editorEditGenerationRef.current

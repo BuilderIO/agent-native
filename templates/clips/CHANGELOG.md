@@ -40,6 +40,7 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Fixed
 
+- When Clips boosts a quiet mic in the live mix, the desktop toolbar shows the boosted level and clears the “No mic sound” warning.
 - Trash only shows recordings you own
 
 ## 2026-12-14

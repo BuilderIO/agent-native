@@ -42,8 +42,8 @@ export const helio: AppGuide = {
   headline: "Can Helio replace Ableton Live?",
   body: "**Helio lets you see how a melody moves against the bass.** Each part has its own color on the same grid. You’ll still need another app to record, perform or mix.",
   result:
-    "In a short MIDI exercise on the Mac, we moved a note up and to the right. The exported melody kept the edited pitches, start times and lengths. Helio lowered the velocity of each note from 96 to 95, so check how your instrument responds if the accents matter.",
-  snag: "The same note can have different names in two editors. Helio labeled the highest note in our melody C5. If you’re comparing it with another editor, use its MIDI number, 72, to check the octave before you transpose anything.",
+    "Check the accents if you export a melody as MIDI. In a short exercise on the Mac, the edited pitches, start times and lengths all came through, but Helio lowered the velocity of each note from 96 to 95.",
+  snag: "The same note can have different names in two editors. Helio calls MIDI note 72 C5, so compare MIDI numbers before you transpose anything.",
   comparison: "Features",
   tradeoff:
     "**Helio can repeat a passage while you work on it.** Live lets you launch different groups of clips as you play. If you’re trying a new ending at your desk, Helio’s version history lets you keep the old one too.",
@@ -108,7 +108,7 @@ export const helio: AppGuide = {
       kind: "images",
       id: "scales",
       heading: "Can Helio help me write in a scale I don’t know?",
-      body: "**Follow the lighter rows.** In Helio’s example tune, the scale changes from A Dorian to A Ionian. The rows behind the notes change with it. The Custom scale mod adds Studio Blues, a scale you can edit yourself. Compare the two pictures and you’ll see that some of the notes moved too. Listen through the passage again after a scale change.",
+      body: "**Yes. Helio lights up the rows that belong to your scale**, so it’s easier to spot a note that doesn’t fit. A tune can change scale partway through, and the lighter rows change with it. The Custom scale mod adds Studio Blues, a scale you can edit yourself. Listen through the passage again after changing its scale, because some notes can move.",
       images: [
         {
           label: "Helio, its example tune",
@@ -141,7 +141,7 @@ export const helio: AppGuide = {
       kind: "images",
       id: "saving",
       heading: "Does Helio keep my work when I close it?",
-      body: "**Our edited melody came back when we reopened Helio on the Mac.** Before you rewrite a passage, save a version in the project. Then you can return to the earlier idea without keeping a folder full of copies. Keep a backup of the project somewhere else too.",
+      body: "**Yes. An edited melody was still there when we reopened Helio on the Mac.** Before you rewrite a passage, save a version in the project. Then you can return to the earlier idea without keeping a folder full of copies. Keep a backup of the project somewhere else too.",
       images: [
         {
           label: "Helio, before we closed it",

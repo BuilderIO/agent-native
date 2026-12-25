@@ -144,7 +144,7 @@ export const wordcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Check the page breaks before you print.** For a University of Alberta library guide, the PDF matched the original line for line. When PDFs were made with each app’s command-line tool, a budget gained nine pages in WordCraft and kept its original length in ONLYOFFICE.",
+            "Often, but **check the page breaks before you print or send a page reference.** In our PDF test, 18 of 22 documents kept their page count. Long tables are the weak spot. A 44-page budget gained nine pages in WordCraft and kept its original length in ONLYOFFICE.",
           ],
         },
       ],

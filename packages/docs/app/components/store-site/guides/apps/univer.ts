@@ -68,7 +68,7 @@ export const univer: AppGuide = {
       blocks: [
         {
           text: [
-            "Nine formulas, including XLOOKUP and FILTER, on a made-up list of 24 sales all gave the right answer. On a sample furniture quote, changing six chairs to eight updated the total. Check Univer’s list of supported formulas for the others your workbook needs.",
+            "**All nine formulas we tried gave the right answer**, including XLOOKUP and FILTER, and a total updated when we changed a quantity. Check Univer’s list of supported formulas for the others your workbook needs.",
           ],
         },
       ],

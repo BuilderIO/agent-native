@@ -1212,11 +1212,38 @@ test.describe(
           );
           recovery.hold();
           await a.goto(`/page/${s.id}`, { waitUntil: "domcontentloaded" });
+          const reviewBar = a.locator("[data-document-reconcile-conflict]");
+          await expect(reviewBar).toBeVisible({ timeout: 30_000 });
+          expect(
+            recovery.queued,
+            "a server-only draft must wait for a choice instead of filing automatically",
+          ).toBe(0);
+          const beforeChoice = await getDocument(s.reader, s.id);
+          expect(
+            beforeChoice.title,
+            "opening the comparison must keep B's title",
+          ).toBe(peerTitle);
+          expect(
+            beforeChoice.content,
+            "nothing may be written to the page before a choice",
+          ).not.toContain(aMarker);
+
+          await reviewBar
+            .getByRole("button", { name: "Review changes", exact: true })
+            .click();
+          const dialog = a.getByRole("dialog");
+          await expect(dialog).toContainText(aMarker, { timeout: 10_000 });
+          const stillUnwritten = await getDocument(s.reader, s.id);
+          expect(stillUnwritten.title).toBe(peerTitle);
+          expect(stillUnwritten.content).not.toContain(aMarker);
+
+          await dialog
+            .getByRole("button", { name: "Use saved version", exact: true })
+            .click();
           await expect
             .poll(() => recovery.queued, {
-              message:
-                "recovery should attempt its automatic stale-version choice",
-              timeout: 30_000,
+              message: "choosing Use saved version should submit resolution",
+              timeout: 15_000,
             })
             .toBeGreaterThan(0);
           await postAction(s.reader, "update-document", {
@@ -1245,9 +1272,10 @@ test.describe(
             versions: Array<{ content?: string }>;
           };
           expect(
-            versions.some((version) => version.content?.includes(aMarker)),
-            "A's unsaved text should be kept in Version History",
-          ).toBe(true);
+            versions.filter((version) => version.content?.includes(aMarker))
+              .length,
+            "A's unsaved text should be kept in Version History exactly once",
+          ).toBe(1);
           await expectEditorReady(a);
           await expect(
             a.getByRole("button", { name: "Keep my version", exact: true }),
@@ -1256,6 +1284,8 @@ test.describe(
           s.notes.failedCollabUpdates = failedCollabUpdates;
           s.notes.filedTitle = peerTitle;
           s.expectedNoise = [
+            'A showed "This page changed elsewhere. Your edits aren\u2019t saved yet."',
+            'A showed "Choose which version to keep"',
             'A showed "Your edits were saved to Version History"',
           ];
         },

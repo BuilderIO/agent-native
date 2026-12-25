@@ -772,6 +772,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     ["LibreOffice Calc", "77.0"],
     // oracle-change: DbGate was timed against DataGrip on December 24, in its own test.
     ["DbGate", "100.0"],
+    // oracle-change: muCommander was timed on December 25, in its own session.
+    ["muCommander", "31.8"],
   ]);
   // oracle-change: Open Slide is the tenth ranked app with a speed grade. DeckCraft is ranked by its PowerPoint comparison, so the Pitch test does not grade its ranking row.
   expect(rows.find((r) => r.app === "DeckCraft")?.performance).toBeNull();

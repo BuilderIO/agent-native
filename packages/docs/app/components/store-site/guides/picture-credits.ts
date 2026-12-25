@@ -313,6 +313,34 @@ credit(
   "/store-preview/apps/ghostty.webp",
   "/store-preview/apps/ghostty-2.webp",
 );
+for (const file of [
+  "/store-preview/guides/warp/ghostty-config-lookup.webp",
+  "/store-preview/guides/warp/ghostty-quick-terminal.webp",
+]) {
+  credits.set(file, {
+    prefix: picturePrefix,
+    maker: "Ghostty 1.4.0",
+    href: "https://github.com/ghostty-org/ghostty",
+    suffix: " (MIT). Made-up config and project files.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/audacity/audacity-noise-reduction.webp",
+  "/store-preview/guides/audacity/audacity-spectrogram.webp",
+]) {
+  credits.set(file, {
+    prefix: picturePrefix,
+    maker: "Audacity 4.0.2",
+    href: "https://github.com/audacity/audacity",
+    suffix: " (GPL-3.0-or-later). Synthetic test audio.",
+  });
+}
+credits.set("/store-preview/guides/arc/zen-space-route.webp", {
+  prefix: picturePrefix,
+  maker: "Zen 1.28b",
+  href: "https://github.com/zen-browser/desktop",
+  suffix: " (MPL-2.0). Made-up local route and space.",
+});
 credit(
   "LightCraft contributors",
   "https://github.com/storytold/lightcraft",
@@ -592,12 +620,38 @@ credits.set("/store-preview/mods/excalidraw-slides.webp", {
   maker: "Carol M. Highsmith Archive, Library of Congress",
   href: "https://www.loc.gov/item/2011630359/",
 });
-credits.set("/store-preview/mods/squoosh-limit-size.mp4", {
-  prefix: "Photo: Flowers at the Desert Botanical Garden, Phoenix, Arizona. ",
-  maker: "Carol M. Highsmith Archive, Library of Congress",
-  href: "https://www.loc.gov/item/2011634320/",
-  suffix: ", Prints and Photographs Division. Cropped.",
-});
+for (const file of [
+  "/store-preview/mods/squoosh-limit-size.mp4",
+  "/store-preview/mods/squoosh-limit-size-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Squoosh",
+    href: "https://github.com/GoogleChromeLabs/squoosh",
+    suffix:
+      " (Apache-2.0) with our Limit size mod. The Edit panel also shows the Crop control. Photo: ",
+    more: [
+      {
+        prefix: "",
+        maker: "Pablo Garcia Saldaña, Wikimedia Commons",
+        href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
+        suffix: ", CC0. We trimmed static pauses and added the pointer.",
+      },
+    ],
+  });
+}
+for (const file of [
+  "/store-preview/mods/vectorcraft-flag-fractional-edges.mp4",
+  "/store-preview/mods/vectorcraft-flag-fractional-edges-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "VectorCraft 0.25.3",
+    href: "https://github.com/storytold/vectorcraft",
+    suffix:
+      " (MIT or Apache-2.0), Agent-Native web edition, with our Flag fractional edges mod, using a made-up sheet of 18 icons. We trimmed static pauses and added the pointer.",
+  });
+}
 credits.set("/store-preview/mods/squoosh-crop-freely.mp4", {
   prefix: "Photo by ",
   maker: "Tingwei Zhang on Unsplash",
@@ -1205,6 +1259,30 @@ for (const file of [
   });
 }
 
+for (const file of [
+  "/store-preview/guides/graphviz-review/graphviz-layout-clip.mp4",
+  "/store-preview/guides/graphviz-review/graphviz-layout-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded on ",
+    maker: "Graphviz Online",
+    href: "https://dreampuf.github.io/GraphvizOnline/",
+    suffix:
+      " (BSD 3-Clause), which draws with Graphviz (Eclipse Public License), using ferry routes we made up. We added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/kdenlive/kdenlive-play-clip.mp4",
+  "/store-preview/guides/kdenlive/kdenlive-play-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Kdenlive 26.12.0",
+    href: "https://kdenlive.org/",
+    suffix:
+      " (GPL-3.0-or-later) on a Mac, with sunset and lighthouse clips we made up.",
+  });
+}
 for (const file of [
   "/store-preview/apps/graphviz-clip.mp4",
   "/store-preview/apps/graphviz-clip.webp",
@@ -1833,6 +1911,30 @@ for (const file of [
   });
 }
 for (const file of [
+  "/store-preview/mods/hyperframes-zoom-clicks.mp4",
+  "/store-preview/mods/hyperframes-zoom-clicks-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "HyperFrames Studio 0.10.42",
+    href: "https://github.com/heygen-com/hyperframes",
+    suffix:
+      " (Apache-2.0), web edition, with our Zoom clicks mod, using a made-up Harbor Ferries screen recording and click log. We trimmed static pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/svgedit-clip.mp4",
+  "/store-preview/apps/svgedit-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "SVG-Edit 7.5.0",
+    href: "https://github.com/SVG-Edit/svgedit",
+    suffix:
+      " (MIT), editing and saving a harbor drawing we made up. We trimmed static pauses and added the pointer.",
+  });
+}
+for (const file of [
   "/store-preview/mods/svgedit-merge-shades.mp4",
   "/store-preview/mods/svgedit-merge-shades-result.webp",
 ]) {
@@ -1934,6 +2036,7 @@ for (const file of [
   "/store-preview/guides/figcraft/figcraft-component-after.webp",
   "/store-preview/guides/figcraft/figcraft-prototype-link.webp",
   "/store-preview/guides/figcraft/figcraft-prototype-play.webp",
+  "/store-preview/guides/figcraft/figcraft-developer.webp",
 ]) {
   credits.set(file, {
     prefix: "Our own build of ",

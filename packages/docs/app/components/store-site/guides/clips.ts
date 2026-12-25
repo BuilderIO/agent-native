@@ -98,6 +98,25 @@ export const graphvizEdit: StudyClip = {
   alt: "Graphviz Online with its sample diagram of two linked processes. The diagram slides down and to the right, then back. Then the first group’s label changes from process #1 to process #1 revised, in the text and the drawing, and changes back.",
 };
 
+export const graphvizLayout: StudyClip = {
+  src: "/store-preview/guides/graphviz-review/graphviz-layout-clip.mp4?v=2f7482ae94",
+  poster:
+    "/store-preview/guides/graphviz-review/graphviz-layout-clip.webp?v=6bb8566d52",
+  width: 1280,
+  height: 800,
+  alt: "A made-up list of ferry routes in Graphviz Online. Choosing circo in the Engine menu redraws the map with Harbor in the middle and the other stops around it. The map is moved and put back, then dot brings back the first layout.",
+  caption: "One menu redraws the same list with Harbor in the middle.",
+};
+
+export const kdenlivePlay: StudyClip = {
+  src: "/store-preview/guides/kdenlive/kdenlive-play-clip.mp4?v=98182d4c76",
+  poster: "/store-preview/guides/kdenlive/kdenlive-play-clip.webp?v=03c86ae1c9",
+  width: 1280,
+  height: 800,
+  alt: "Kdenlive on a Mac with a sunset clip and a lighthouse clip on two video tracks. The playhead runs along the timeline while the lighthouse beam turns in the preview, stops, then goes back to where it started.",
+  caption: "The two harbor clips are made up.",
+};
+
 export const filmcraftDesktop: StudyClip = {
   src: "/store-preview/guides/filmcraft/filmcraft-desktop-clip.mp4?v=d0e43255b4",
   poster:

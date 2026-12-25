@@ -5,7 +5,7 @@ export const hyperframes: AppGuide = {
   id: "hyperframes",
   name: "HyperFrames",
   path: "/apps/reviews/hyperframes/",
-  title: "HyperFrames review: Making motion graphics from a web page in 2027",
+  title: "HyperFrames review: Can it replace After Effects in 2027?",
   description:
     "HyperFrames turns a web page into finished video, so the same animated template can be re-rendered with new words or numbers. Compositing and .aep projects are where After Effects differs.",
   edition: "December 2026 · Based on HyperFrames documentation and source code",
@@ -73,7 +73,7 @@ export const hyperframes: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, and it’s the best reason to use HyperFrames. Here’s a made-up chart of ferry riders, first for 2025 and then for 2026. **The numbers, the bars and the year change. The layout stays put.**",
+            "Yes, if you build the chart as a template that takes its numbers from data. Put in next year’s figures and the numbers, bars and year change. **The layout stays put**, so you don’t have to build the chart again. An ordinary video won’t update this way.",
           ],
         },
         {

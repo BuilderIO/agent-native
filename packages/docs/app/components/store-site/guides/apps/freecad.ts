@@ -16,9 +16,9 @@ export const freecad: AppGuide = {
     intro:
       "Where you start matters. A new part can go from a sketch to a drawing with simulated cuts in FreeCAD. With an existing SOLIDWORKS design, the first job may be getting a copy you can open.",
     good: [
-      "**One part can cover several sizes.** We linked the thickness to a spreadsheet. The holes went through the plate at every size, and the recess stayed in place.",
-      "**Show someone how it goes together.** We slid four pins through a bracket, then saved a view with the pins pulled clear. We could bring that view back after closing the assembly.",
-      "**See where the cutter will leave material.** FreeCAD’s milling simulation left two thin pieces at the corners. That’s a reason to revisit the cut before using any stock.",
+      "**One part can cover several sizes.** Link its thickness to a spreadsheet and you can change it without redrawing the part. In our plate, the holes went all the way through at every size and the recess stayed in place.",
+      "**Show someone how it goes together.** Save a view with the parts pulled clear, and you can bring it back after closing the assembly.",
+      "**See where the cutter will leave material.** The milling simulation can show leftover pieces, such as the two it left at our part’s corners, before you use any stock.",
     ],
     bad: [
       "**Ask for STEP, then check the shape.** FreeCAD refused our SOLIDWORKS valve twice. In a separate scripted check, FreeCAD called a motor’s shape valid but gave it a negative volume when we reopened the STEP copy.",
@@ -59,13 +59,13 @@ export const freecad: AppGuide = {
   originalLead:
     "/store-preview/guides/solidworks/control-panel-solidworks.webp",
   headline: "Where are the tools I know from SOLIDWORKS?",
-  body: "**FreeCAD groups tools by job.** We used Part Design to model the part, TechDraw to make a drawing and CAM to plan the cuts. The original sketch controls the outline, and Pad controls thickness in this example.\n\nWhat you select matters too. On our bent bracket the wall tool stayed gray when we picked the narrow face. Selecting the edge brought it to life.",
+  body: "**FreeCAD groups tools by job.** Model the part in Part Design, make a drawing in TechDraw and plan the cuts in CAM.\n\nWhat you select matters too. If a sheet metal tool stays gray, try selecting an edge instead of a face.",
   result:
-    "For a shop drawing, start with a page template. We placed four views and six dimensions on an A3 sheet, and all of them appeared when we rendered the PDF from the command line.",
-  snag: "The sheet looked finished before it was. We still needed to specify the hole threads and pocket depth, and the template came with example material and tolerance values.",
+    "For a shop drawing, start with a page template, add your views and dimensions, then export a PDF.",
+  snag: "A sheet can look finished before it is. The template comes with example material and tolerance values, and you still have to specify the hole threads and pocket depth.",
   comparison: "Features",
   tradeoff:
-    "**FreeCAD can take a new design well beyond the sketch.** We made moving joints, drew the part and planned milling cuts. SOLIDWORKS documents basic milling with a subscription. For existing work, the bigger difference is whether you can go back to the sketch that put a hole in the wrong place.",
+    "**FreeCAD can take a new design well beyond the sketch.** You can make moving joints, draw the part and plan milling cuts. SOLIDWORKS documents basic milling with a subscription. For existing work, the bigger difference is whether you can go back to the sketch that put a hole in the wrong place.",
   compatibility: {
     heading: "Can I send an edited part back to someone using SOLIDWORKS?",
     table: {
@@ -115,7 +115,7 @@ export const freecad: AppGuide = {
       kind: "images",
       id: "resize-a-part",
       heading: "Can I change the thickness without redrawing the holes?",
-      body: "Yes. We built this carrier and linked its thickness to a cell in FreeCAD’s spreadsheet. **At 14, 16 and 22 mm, the pocket and both threaded holes stayed in place.** We had to edit the cell reference each time we wanted a different size.",
+      body: "Yes. Link the thickness to a cell in FreeCAD’s spreadsheet and the rest of the part can follow. **The pocket and both threaded holes stayed in place when we took a plate from 14 to 22 mm.** The catch is that you have to edit the cell reference each time you want a different size.",
       images: [
         {
           label: "FreeCAD, constrained outline",
@@ -139,7 +139,7 @@ export const freecad: AppGuide = {
       kind: "images",
       id: "moving-assembly",
       heading: "Can I check how the parts fit together?",
-      body: "We fixed a bracket in place and joined each pin to a hole. We could drag the pins along their axes and save an exploded view for assembly instructions. **To see a clash, we had to pick the two parts to check.** The blue crescent shows where a separate test cylinder cuts into the bracket. We didn’t test automatic collision detection during motion.",
+      body: "Yes, two parts at a time. You can join a pin to a hole, drag it along its axis and save an exploded view for assembly instructions. **To see a clash, you have to pick the two parts to check.** We didn’t test automatic collision detection during motion.",
       images: [
         {
           label: "FreeCAD, sliding pins",
@@ -163,7 +163,7 @@ export const freecad: AppGuide = {
       kind: "images",
       id: "flat-pattern",
       heading: "Can I get a flat pattern for a sheet metal shop?",
-      body: "Yes, once we got the free SheetMetal add-on running. **We installed it and NetworkX separately** after the catalog failed to load. We then bent the bracket, unfolded it and exported a DXF in the app. A command-line check found all five circles. Check the bend allowance with your shop before cutting. We didn’t bend a physical part.",
+      body: "**Yes, but expect some setup.** The SheetMetal add-on is free. FreeCAD’s add-on catalog wouldn’t load for us, so we installed it and a package called NetworkX by hand. After that, you can bend a bracket, unfold it and export a DXF for the shop. Ours kept all five holes. Check the bend allowance with your shop before cutting, because we didn’t bend a physical part.",
       images: [
         {
           label: "FreeCAD, folded and flat",
@@ -177,7 +177,7 @@ export const freecad: AppGuide = {
       kind: "images",
       id: "milling",
       heading: "Can I plan the cuts for a CNC mill?",
-      body: "We set up a pocket cut and an outside profile in FreeCAD, then played them back with a virtual cutter. **Two slivers remained at the corners.** FreeCAD also warned that the machine was missing. The GRBL program covered only the pocket and profile. It left the threaded holes for another operation. We haven’t verified the cutting settings or run it on a mill.",
+      body: "For a simple pocket and outside profile, yes. You can play the cuts back with a virtual cutter before you use any stock. **Check the corners**, where ours still had two slivers. FreeCAD also warned that the machine was missing. The GRBL program covered only the pocket and profile, and left the threaded holes for another operation. We haven’t verified the cutting settings or run it on a mill.",
       images: [
         {
           label: "FreeCAD, cutter paths",

@@ -12,13 +12,13 @@ export const compositor: AppGuide = {
     intro:
       "Compositor is a free photo editor for people who like how Photoshop works but not how crowded it gets. It suits posters, podcast covers and other graphics you make yourself on a recent Mac. **Keep the whole project in Compositor and it’s a pleasant place to work.** When you send a layered file back to Photoshop, some parts can’t be edited anymore.",
     good: [
-      "**A design is easy to rework.** Moving artwork layers on a travel poster left the lettering and coastline intact, making it easy to keep one editable project for a series and export fresh images.",
+      "**A design is easy to rework.** Headlines and layers stay editable after you close and reopen a Compositor project. You can keep one project for a series of posters and export a fresh image for each.",
       "**The controls you need are close by.** Pick a headline and its size and alignment appear in the bar above the canvas. There are far fewer panels than in Photoshop, so the photo gets most of the window.",
       "**It left less background than PhotoCraft did.** Remove Background took away nearly all of the background behind an owl, while PhotoCraft’s Mac app left much of it attached. Photoshop still keeps wispy feathers better.",
     ],
     bad: [
-      "**Colors and letters can go wrong on the way in.** All 12 layers of a space photo arrived, but its green shadows turned mustard yellow. On a poster we changed the city to LYON, and both the screen and the exported picture showed LYO.",
-      "**Sending a PSD back loses the parts people edit.** In our test, exporting a poster back to Photoshop flattened the city name into pixels, so fixing a typo meant resetting the type. In a separate template, Smart Objects imported as ordinary images, making repeated logos manual to replace.",
+      "**Colors and letters can go wrong on the way in.** In one Photoshop file, green shadows turned mustard yellow. In another, the last letter of a city name was cut off, both on screen and in the exported picture.",
+      "**Sending a PSD back loses the parts people edit.** Text on the poster we sent back to Photoshop had turned into pixels, so fixing a typo means setting the type again. Smart Objects come in as ordinary images, so a logo repeated across a mockup has to be replaced by hand.",
       "**Your Mac may be too old for it.** Compositor needs Apple silicon and macOS 26 or later, and there’s no official version for Windows or Linux. If that rules you out, PhotoCraft is free and has a web version.",
     ],
   },
@@ -101,7 +101,7 @@ export const compositor: AppGuide = {
   body: "Compositor gives **the photo more room**. There’s a familiar strip of tools on the left and a layer stack on the right, but far fewer panels competing for space. The **options above the canvas change with the tool**, so type size and alignment are right above a selected headline.",
   result:
     "Moving artwork around a poster feels much like Photoshop, and layers are easy to pick out in the panel. Use Import rather than Open Project to open a PSD file.",
-  snag: "In the two small sample files with Smart Objects, PhotoCraft kept them as Smart Objects. Compositor turned them into ordinary image layers. It told us so first. You can reposition the artwork, but replacing a logo across a set of mockups becomes a manual job.",
+  snag: "Smart Objects turn into ordinary image layers, though Compositor warns you first. You can still move the artwork, but replacing a logo across a set of mockups becomes a manual job. PhotoCraft kept them in the two small sample files we tried.",
   proof: "changing-a-word-in-a-saved-compositor-project",
   comparison: "Features",
   tradeoff:
@@ -146,7 +146,7 @@ export const compositor: AppGuide = {
       blocks: [
         {
           text: [
-            "Good enough for a small picture, but check the edges before you print one. **Remove Background took away nearly all of the background** behind this owl. It missed a patch between the feathers of the left ear and left a thin, slightly jagged rim around the face. Photoshop keeps more of the wispy feathers. This is the Basic setting. Advanced gives a softer outline but keeps the same patch.",
+            "Good enough for a small picture, but check the edges before you print one. **Remove Background takes away nearly all of the background** behind an owl. It misses a patch between the feathers of one ear and leaves a thin, slightly jagged rim around the face. Photoshop keeps more of the wispy feathers. Those are the Basic settings. Advanced gives a softer outline but keeps the same patch.",
           ],
         },
         {
@@ -191,7 +191,7 @@ export const compositor: AppGuide = {
       blocks: [
         {
           text: [
-            "Small ones, yes: two bright stars against a soft nebula disappeared cleanly. **Large objects need touching up.** Removing this bus with Content-Aware Fill put believable ground underneath, but cut the hill off sharply and left a pale, smudged patch of sky where Photoshop’s fill is closer to finished.",
+            "Small ones, yes: two bright stars against a soft nebula disappeared cleanly. **Large objects need touching up.** Take a bus out of a desert photo and the ground looks believable, but the hill is cut off sharply and the sky has a pale, smudged patch. Photoshop’s fill is closer to finished.",
           ],
         },
         {
@@ -255,14 +255,14 @@ export const compositor: AppGuide = {
   studies: {
     "color-adjustments": {
       heading: "Color adjustments",
-      body: "See the green shadows around the bright clouds? They turned mustard yellow in Compositor. All 12 layers were there, but the exported image had no blue at all. Compositor did warn us before importing that its color adjustments may not match Photoshop’s. For color work, compare the image with the original before you start editing.",
+      body: "**Finish color work in the app where you started it.** When we opened a layered space photo from Photoshop, all 12 layers arrived, but green shadows around the bright clouds turned mustard yellow and the exported image had no blue at all. Compositor did warn us before importing that its color adjustments may not match. Compare the image with the original before you start editing.",
     },
     "template-test": {
       heading: "Text and fonts",
       result:
-        "We changed NICE to LYON on this travel poster. Compositor stored the full name, but the canvas and export both read LYO. Even the original NICE came through as NIC.",
+        "Check the end of every line of text. On one poster, the last letter of a word disappeared from both the canvas and the exported picture, although Compositor had stored it. It happened with the original word as well as with our change.",
       advice:
-        "Arial Bold was installed, and Photoshop showed all four letters on the same Mac. If this happens to you, drag the text box wider. That brought back the N in LYON, though the name then needed centering again.",
+        "The font was installed, and Photoshop showed the whole word on the same Mac. If this happens to you, drag the text box wider. That brought back the missing letter, though the word then needed centering again.",
       evidence: {
         label: "Compare the type layers and exports",
         href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/template-edits.md#type-on-the-riviera-poster",

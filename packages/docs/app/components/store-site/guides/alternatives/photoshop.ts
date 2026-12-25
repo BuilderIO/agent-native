@@ -13,18 +13,19 @@ export const photoshopAlternatives: AlternativesGuide = {
   ],
   heroNote:
     "Get installs PhotoCraft’s web edition, while most of our editing examples come from the Mac app.",
-  lead: "A Photoshop file can open looking right and still leave you with a headline you can’t edit. **PhotoCraft** and **Compositor** both open layered PSDs for free. What you can still change afterwards, and what a teammate gets back in Photoshop, is where they part company.",
+  lead: "Both apps open layered PSDs, but layers can look right and still lose editability.",
   overview:
-    "**PhotoCraft follows Photoshop’s layout and file habits.** In its Mac app we changed a city name and could still edit the text back in Photoshop. **Compositor gives the picture more room** and suits your own posters on a recent Mac. Plug-ins, actions and clean cutouts of hair and feathers are where Photoshop still leads.",
+    "Compositor flattened Smart Objects in the file we checked. Photoshop remains the stronger choice for plug-ins, actions and fine hair selections.",
   original: {
     intro:
-      "Photoshop is Adobe’s subscription photo editor, built around layered PSDs, plug-ins and actions.",
+      "Photoshop is worth keeping if clients expect layered files back with Smart Objects they can still edit.",
     review: {
       intro:
         "If a client sends you a layered design and wants it back ready to edit, **Photoshop keeps the most options open**. The question is whether you use enough of them to keep paying each month.",
       good: [
         "**Cutouts and removing large objects are where it pulls ahead of PhotoCraft.** One click separated an owl from its background, wispy feathers and all. Content-Aware Fill replaced a whole bus with mostly believable desert.",
         "**Your PSDs keep everything you can edit.** Text, adjustment layers and Smart Objects (artwork you can swap in one place) all stay that way, so a new logo across a set of mockups can be one change.",
+        "**It runs your plug-ins and actions.** Photoshop’s panels won’t load in PhotoCraft, and an action can stop there at a step it doesn’t support.",
         "**A small brush follows a fast stroke.** The same mouse movement drew smooth loops in Photoshop and short straight lines in PhotoCraft’s Mac app.",
       ],
       bad: [
@@ -110,7 +111,7 @@ export const photoshopAlternatives: AlternativesGuide = {
     photocraft: {
       keepsWindow: true,
       intro:
-        "PhotoCraft will feel familiar if you spend your day in Photoshop. Its tools, shortcuts and layer controls cover much of the same ground.",
+        "PhotoCraft keeps Photoshop’s panels, shortcuts and layer controls but is an early alpha without plug-ins.",
       review: {
         intro:
           "Open PhotoCraft and **you’ll find most things where Photoshop puts them**. Try one of your own layered projects first and keep the original: Get installs the web edition, most of our examples come from the Mac app, and PhotoCraft is still in early alpha.",
@@ -222,7 +223,7 @@ export const photoshopAlternatives: AlternativesGuide = {
     compositor: {
       keepsWindow: true,
       intro:
-        "Compositor takes a more Mac-like approach, with less to learn around the canvas. You'll need Apple silicon and macOS 26 or later.",
+        "Compositor gives the canvas more room, but you need an Apple silicon Mac running macOS 26 or later.",
       review: {
         intro: "Compositor is free, and one person maintains it.",
         good: [
@@ -232,7 +233,7 @@ export const photoshopAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**A PSD can come in looking wrong.** In Compositor 2.1.1, a Hubble photo turned yellow and a poster’s city name lost its last letter. Check every import against the original.",
-          "**Keep the Compositor project for revisions.** Even a PSD that looks right in Photoshop can lose an adjustment or turn a shape into pixels. When we exported a poster from Compositor 1.9.5, the headline became a picture, so fixing the spelling meant typing it again.",
+          "**Keep the Compositor project for revisions.** Even a PSD that looks right in Photoshop can lose an adjustment or turn a shape into pixels. In our template, Smart Objects became ordinary pictures. When we exported a poster from Compositor 1.9.5, the headline became a picture, so fixing the spelling meant typing it again.",
           "**It won’t open on every Mac.** You need Apple silicon and macOS 26 or later, and people on macOS 15 have been caught out by that.",
         ],
         quotes: [

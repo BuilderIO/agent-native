@@ -183,12 +183,22 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "squoosh-limit-size": {
-    src: "/store-preview/mods/squoosh-limit-size.mp4?v=42542388a8",
+    src: "/store-preview/mods/squoosh-limit-size.mp4?v=e5f7097063",
     width: 1280,
     height: 800,
     alone: {
-      poster: "/store-preview/mods/squoosh-limit-size-result.webp?v=a0c14bc44d",
-      alt: "In Squoosh, a snapdragons photo with a 50 KB limit drops to quality 21 and 49.9 kB, then returns to its earlier settings.",
+      poster: "/store-preview/mods/squoosh-limit-size-result.webp?v=9ae4292812",
+      alt: "In Squoosh, a photo of an old bus in the desert with a 200 KB limit drops to quality 10 and 193 kB, then returns to its earlier settings.",
+    },
+  },
+  "vectorcraft-flag-fractional-edges": {
+    src: "/store-preview/mods/vectorcraft-flag-fractional-edges.mp4?v=2a36c2e92b",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/vectorcraft-flag-fractional-edges-result.webp?v=8a8398ffce",
+      alt: "A sheet of 18 app icons in VectorCraft. Flag Fractional Edges in the Export menu outlines three of them and says which edges sit half a pixel off. Then the marks clear.",
     },
   },
   "squoosh-choose-background": {
@@ -438,6 +448,16 @@ const siteClips: Record<string, ModClip> = {
       poster:
         "/store-preview/mods/svgedit-merge-shades-result.webp?v=37ecbcf912",
       alt: "A made-up drawing in SVG-Edit with five shapes in three close blues and a red circle. Choosing Merge shades from the menu previews one blue for all five, and Merge applies it. Then undo brings back the original shades.",
+    },
+  },
+  "hyperframes-zoom-clicks": {
+    src: "/store-preview/mods/hyperframes-zoom-clicks.mp4?v=a624e51bad",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/hyperframes-zoom-clicks-result.webp?v=539a62297e",
+      alt: "A made-up ferry app recording in HyperFrames. After Zoom clicks reads a click log, the preview at three seconds zooms in on the Book ticket button that was clicked, with new marks on the timeline. Then the playhead goes back and undo removes the zoom.",
     },
   },
   "openpencil-spacing-guides": {

@@ -2323,6 +2323,18 @@ Local captures of ComfyUI 0.49.0 running a small sample workflow without a model
 Photo of a butterfly by Wilfredo Rodríguez (Wilfredor), CC0. Preview resized and cropped.
 https://commons.wikimedia.org/wiki/File:Chlosyne_lacinia.jpg
 
+Pictures of Ghostty in the Ghostty review, taken by us on Dec 25, 2026
+  /store-preview/guides/warp/ghostty-config-lookup.webp, ghostty-quick-terminal.webp
+  Ghostty 1.4.0 (MIT, https://github.com/ghostty-org/ghostty). Made-up config and project files.
+
+Pictures of Audacity in the Audacity review, taken by us on Dec 25, 2026
+  /store-preview/guides/audacity/audacity-noise-reduction.webp, audacity-spectrogram.webp
+  Audacity 4.0.2 (GPL-3.0-or-later, https://github.com/audacity/audacity). Synthetic test audio.
+
+Picture of link routing in the Zen review, taken by us on Dec 25, 2026
+  /store-preview/guides/arc/zen-space-route.webp
+  Zen 1.28b (MPL-2.0, https://github.com/zen-browser/desktop). Made-up local route and space.
+
 Zen Browser, https://zen-browser.app/
 zen.webp is a local capture of Zen Browser 1.27b in split view with two sample pages.
 The Blue Marble (NASA / Apollo 17 crew) and Earthrise (NASA / Bill Anders):
@@ -2580,7 +2592,7 @@ Still for the clip on the Univer Sheets app page, the first frame of /store-prev
   Univer Sheets with our Split rows mod (both Apache-2.0). The events and guests are made up. The pointer was drawn in and follows the real mouse.
 
 Pictures in the FigCraft review of a shared button and a linked prototype
-  /store-preview/guides/figcraft/figcraft-component-before.webp, figcraft-component-after.webp, figcraft-prototype-link.webp, figcraft-prototype-play.webp
+  /store-preview/guides/figcraft/figcraft-component-before.webp, figcraft-component-after.webp, figcraft-developer.webp, figcraft-prototype-link.webp, figcraft-prototype-play.webp
   Our own build of FigCraft web 0.20.0 (MIT or Apache-2.0, https://github.com/storytold/figcraft) with mods in it. We made the sample design. Photos: Cleveland Museum of Art, CC0.
 
 Pictures in the HyperFrames review
@@ -2594,6 +2606,18 @@ Pictures in the EffectCraft review
 Clip of Graphviz Online, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
   /store-preview/apps/graphviz-clip.mp4, graphviz-clip.webp, graphviz-clip-640.webp, graphviz-clip-960.webp
   Recorded on Graphviz Online (https://dreampuf.github.io/GraphvizOnline/, BSD 3-Clause), using its built-in cluster sample from Graphviz (Eclipse Public License).
+
+Second clip of Graphviz Online, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
+  /store-preview/guides/graphviz-review/graphviz-layout-clip.mp4, graphviz-layout-clip.webp
+  Recorded on Graphviz Online (https://dreampuf.github.io/GraphvizOnline/, BSD 3-Clause), which draws with Graphviz (Eclipse Public License), using ferry routes we made up. We added the pointer.
+
+Clip of Kdenlive 26.12.0 for Mac, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
+  /store-preview/guides/kdenlive/kdenlive-play-clip.mp4, kdenlive-play-clip.webp
+  Recorded in Kdenlive 26.12.0 (GPL-3.0-or-later, https://kdenlive.org/) with sunset and lighthouse clips we made up.
+
+Clip of SVG-Edit, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
+  /store-preview/apps/svgedit-clip.mp4, svgedit-clip.webp, svgedit-clip-640.webp, svgedit-clip-960.webp
+  Recorded in SVG-Edit 7.5.0 (MIT, https://github.com/SVG-Edit/svgedit), editing and saving a harbor drawing we made up. We trimmed static pauses and added the pointer.
 
 Clip of FilmCraft 0.21.1 for Mac, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
   /store-preview/guides/filmcraft/filmcraft-desktop-clip.mp4, filmcraft-desktop-clip.webp

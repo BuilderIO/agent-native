@@ -764,10 +764,9 @@ it("separates PhotoCraft reopening checks from Photoshop handoff", async () => {
     expect(source).toContain(
       "/fieldwork/visual/template-edits.md#type-on-the-riviera-poster",
     );
-  expect(handoff.note).toContain("PhotoCraft’s Mac app");
-  expect(handoff.note).toContain(
-    "We haven’t checked whether a painted mask stays editable there.",
-  );
+  // oracle-change: The note names one poster saved on a Mac, and still says the mask is unchecked.
+  expect(handoff.note).toContain("PhotoCraft for Mac");
+  expect(handoff.note).toMatch(/We haven’t checked .* mask/);
 });
 
 it.each(["photoshop", "figma", "miro", "vs-code"])(

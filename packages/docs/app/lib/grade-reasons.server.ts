@@ -815,6 +815,11 @@ export const gradeReasons: Partial<
           "Apple’s security updates give dates for macOS, but they don’t tell us when Finder changed.",
         status: "No public record",
       },
+      Performance: {
+        sentence:
+          "We show Finder’s times without a grade. When we repeated Finder’s test on the second Mac, it was 5 to 9% faster in every job, more than our limit of 5%.",
+        status: "Not graded",
+      },
     },
     RustyFiles: {
       Compatibility: {
@@ -837,11 +842,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "muCommander works with your existing files. We haven’t tested how well favorites, shortcuts and settings come across.",
-        status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "We didn’t time muCommander against Finder. Both Macs failed our steadiness check before that comparison began.",
         status: "Not tested",
       },
       "User feedback": {
@@ -3753,6 +3753,11 @@ export const gradeReasons: Partial<
         sentence:
           "Apple’s security updates give dates for macOS, but they don’t tell us when Finder changed.",
         status: "No public record",
+      },
+      Performance: {
+        sentence:
+          "We show Finder’s times without a grade. When we repeated Finder’s test on the second Mac, it was 5 to 9% faster in every job, more than our limit of 5%.",
+        status: "Not graded",
       },
     },
     RustyFiles: {
