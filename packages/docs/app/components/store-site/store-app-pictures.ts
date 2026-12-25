@@ -11,8 +11,8 @@ import type { App } from "./store-content";
 
 export type AppPicture = Omit<GuideSlide, "caption" | "clip"> & {
   clip?: Omit<StudyClip, "caption">;
-  /** Said with the credits: our own build with mods (ownBuildPointer also says the clip pointer was drawn in), or the Mac app when Get installs the web edition. */
-  note?: "ownBuild" | "ownBuildPointer" | "macApp";
+  /** Said with the credits: our own build with mods (ownBuildPointer also says the clip pointer was drawn in), the Mac app when Get installs the web edition, or a full server. */
+  note?: "ownBuild" | "ownBuildPointer" | "macApp" | "testServer";
   /** Opens the gallery, ahead of the listing pictures. */
   lead?: boolean;
 };
@@ -129,6 +129,29 @@ const pictures: Record<string, AppPicture[]> = {
       credit: {
         text: "A sample exhibition plan with made-up rooms, dates and amounts",
       },
+    },
+  ],
+  immich: [
+    {
+      note: "testServer",
+      src: "/store-preview/apps/immich.webp?v=fa76fa589052",
+      width: 2880,
+      height: 1800,
+      alt: "Immich with landscape photos grouped by day, and albums, favorites and the archive in the sidebar",
+    },
+    {
+      note: "testServer",
+      src: "/store-preview/apps/immich-2.webp?v=4cdb1fadf4fc",
+      width: 2880,
+      height: 1800,
+      alt: "A Travel highlights album in Immich with lighthouse and desert photos grouped by day",
+    },
+    {
+      note: "testServer",
+      src: "/store-preview/apps/immich-3.webp?v=ceb7399d2be9",
+      width: 2880,
+      height: 1800,
+      alt: "A lighthouse on a wooded headland open in Immich’s photo viewer",
     },
   ],
   filmcraft: [

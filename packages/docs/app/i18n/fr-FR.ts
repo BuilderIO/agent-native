@@ -168,6 +168,8 @@ const frFR = {
     ownBuild: "Notre propre version, avec des mods.",
     ownBuildPointer:
       "Notre propre version, avec des mods. Le pointeur du clip a été dessiné après coup et suit les mouvements de la vraie souris.",
+    testServer:
+      "Le serveur Immich complet, installé par nos soins pour des tests. Certaines dates sont inventées.",
     fullComparison: "Lire le comparatif complet",
     modsIntro:
       "Les mods permettent d’ajouter des fonctionnalités ou de modifier l’apparence et le fonctionnement de l’application.",

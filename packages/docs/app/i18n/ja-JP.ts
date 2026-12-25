@@ -157,6 +157,8 @@ const jaJP = {
     ownBuild: "MODを加えた独自ビルドです。",
     ownBuildPointer:
       "MODを加えた独自ビルドです。クリップ内のポインターは後から描き加えたもので、実際のマウスの動きに沿っています。",
+    testServer:
+      "テスト用に用意した、全機能版のImmichサーバーです。日付の一部は架空のものです。",
     fullComparison: "詳しい比較を見る",
     modsIntro:
       "Mod を使うと、機能を追加したり、アプリの見た目や動作を変えたりできます。",

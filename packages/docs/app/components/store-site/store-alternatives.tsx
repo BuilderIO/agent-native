@@ -639,11 +639,6 @@ function heroImage(
       shot: shots[2],
       alt: "Open Slide presenter view with a timer, next slide and speaker notes",
     };
-  if (app.id === "musescore" && shots[1])
-    return {
-      shot: shots[1],
-      alt: "MuseScore Studio displaying a short score in standard notation",
-    };
   const modExample =
     slug === "capcut"
       ? page.reading?.options[app.id]?.illustration

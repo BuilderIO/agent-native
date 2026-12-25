@@ -837,8 +837,9 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [1280, 800],
   ],
   immich: [
-    [960, 600],
-    [1180, 737],
+    [2880, 1800, "fa76fa589052"],
+    [2880, 1800, "4cdb1fadf4fc"],
+    [2880, 1800, "ceb7399d2be9"],
   ],
   jsoncrack: [
     [2880, 1800],
