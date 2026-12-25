@@ -1,5 +1,5 @@
 diff --git a/apps/effectcraft-web/src/app.rs b/apps/effectcraft-web/src/app.rs
-index 444b8c0..d99359c 100644
+index 444b8c0..7afbebb 100644
 --- a/apps/effectcraft-web/src/app.rs
 +++ b/apps/effectcraft-web/src/app.rs
 @@ -1,6 +1,7 @@
@@ -51,10 +51,14 @@ index 444b8c0..d99359c 100644
          }
          self.app.tick(ctx, frame);
          // eframe on the web ignores `ViewportCommand::Title`: the tab title follows the open document here.
-@@ -234,6 +242,90 @@ fn install_hooks(app: &mut EffectcraftApp) {
+@@ -234,6 +242,103 @@ fn install_hooks(app: &mut EffectcraftApp) {
      }));
      app.hooks.audio_device = Some(Box::new(audio::open));
      app.hooks.audio_devices = Some(Box::new(|| vec!["Browser default output".into()]));
++    // Clear any earlier Cmd+S download URL before the prompt calls `file.save`.
++    app.hooks.clear_pending_save_download = Some(Box::new(|| {
++        let _ = files::take_last_project_download_url();
++    }));
 +    // In Agent-Native Desktop, the save bridge synchronously marks `data-agent-native-not-saved`
 +    // during `a.click()` and later dispatches `agentNative.download` once the native save sheet
 +    // closes. In plain browsers the attribute is absent, so we return `false` immediately.
@@ -72,18 +76,25 @@ index 444b8c0..d99359c 100644
 +        if !host_managed {
 +            return false;
 +        }
-+        let settled = Rc::new(Cell::new(false));
++        let answered = Rc::new(Cell::new(false));
 +        let listener_slot: Rc<RefCell<Option<Closure<dyn FnMut(web_sys::Event)>>>> = Rc::new(RefCell::new(None));
 +        let timeout_slot: Rc<RefCell<Option<Closure<dyn FnMut()>>>> = Rc::new(RefCell::new(None));
 +        let timer_id: Rc<Cell<Option<i32>>> = Rc::new(Cell::new(None));
 +
-+        let complete = {
-+            let settled = Rc::clone(&settled);
++        let on_event = {
++            let answered = Rc::clone(&answered);
 +            let listener_slot = Rc::clone(&listener_slot);
 +            let timeout_slot = Rc::clone(&timeout_slot);
 +            let timer_id = Rc::clone(&timer_id);
-+            move |outcome: SaveWaitOutcome| {
-+                if settled.replace(true) {
++            Closure::<dyn FnMut(web_sys::Event)>::new(move |event: web_sys::Event| {
++                let Ok(detail) = js_sys::Reflect::get(&event, &JsValue::from_str("detail")) else {
++                    return;
++                };
++                let url = js_sys::Reflect::get(&detail, &JsValue::from_str("url")).ok().and_then(|v| v.as_string());
++                if url.as_deref() != Some(expected_url.as_str()) {
++                    return;
++                }
++                if answered.replace(true) {
 +                    return;
 +                }
 +                if let Some(id) = timer_id.take()
@@ -98,32 +109,18 @@ index 444b8c0..d99359c 100644
 +                    let _ = w.remove_event_listener_with_callback("agentNative.download", cb.as_ref().unchecked_ref());
 +                }
 +                let timeout = timeout_slot.borrow_mut().take();
-+                // Drop both closures on the next UI frame, safely outside the active JS callback.
-+                post_with_ctx(move |app, ctx| {
-+                    drop(listener);
-+                    drop(timeout);
-+                    finish_pending_save(app, ctx, generation, outcome);
-+                });
-+            }
-+        };
-+
-+        let on_event = {
-+            let complete = complete.clone();
-+            Closure::<dyn FnMut(web_sys::Event)>::new(move |event: web_sys::Event| {
-+                let Ok(detail) = js_sys::Reflect::get(&event, &JsValue::from_str("detail")) else {
-+                    return;
-+                };
-+                let url = js_sys::Reflect::get(&detail, &JsValue::from_str("url")).ok().and_then(|v| v.as_string());
-+                if url.as_deref() != Some(expected_url.as_str()) {
-+                    return;
-+                }
 +                let state = js_sys::Reflect::get(&detail, &JsValue::from_str("state")).ok().and_then(|v| v.as_string());
 +                let outcome = if state.as_deref() == Some("completed") {
 +                    SaveWaitOutcome::Completed
 +                } else {
 +                    SaveWaitOutcome::Cancelled
 +                };
-+                complete(outcome);
++                // Drop both closures on the next UI frame, safely outside the active JS callback.
++                post_with_ctx(move |app, ctx| {
++                    drop(listener);
++                    drop(timeout);
++                    finish_pending_save(app, ctx, generation, outcome);
++                });
 +            })
 +        };
 +        if window.add_event_listener_with_callback("agentNative.download", on_event.as_ref().unchecked_ref()).is_err() {
@@ -131,9 +128,25 @@ index 444b8c0..d99359c 100644
 +        }
 +        *listener_slot.borrow_mut() = Some(on_event);
 +
-+        // Safety cap so a missing host answer can never leave the pending command hung forever.
-+        let on_timeout = Closure::<dyn FnMut()>::new(move || complete(SaveWaitOutcome::TimedOut));
-+        if let Ok(id) = window.set_timeout_with_callback_and_timeout_and_arguments_0(on_timeout.as_ref().unchecked_ref(), 120_000) {
++        // Safety cap (15 min) so a missing host answer never hangs the pending command; keep the
++        // download listener attached so a late confirmation can still mark the project saved.
++        let on_timeout = {
++            let answered = Rc::clone(&answered);
++            let timeout_slot = Rc::clone(&timeout_slot);
++            let timer_id = Rc::clone(&timer_id);
++            Closure::<dyn FnMut()>::new(move || {
++                timer_id.set(None);
++                if answered.get() {
++                    return;
++                }
++                let timeout = timeout_slot.borrow_mut().take();
++                post_with_ctx(move |app, ctx| {
++                    drop(timeout);
++                    finish_pending_save(app, ctx, generation, SaveWaitOutcome::TimedOut);
++                });
++            })
++        };
++        if let Ok(id) = window.set_timeout_with_callback_and_timeout_and_arguments_0(on_timeout.as_ref().unchecked_ref(), 900_000) {
 +            timer_id.set(Some(id));
 +            *timeout_slot.borrow_mut() = Some(on_timeout);
 +        }
@@ -171,13 +184,16 @@ index d33db65..781e158 100644
      a.remove();
      // Revoke once the browser has started the download.
 diff --git a/crates/ui-egui/src/hooks.rs b/crates/ui-egui/src/hooks.rs
-index 177084a..aed39c1 100644
+index 177084a..bc62bd3 100644
 --- a/crates/ui-egui/src/hooks.rs
 +++ b/crates/ui-egui/src/hooks.rs
-@@ -86,6 +86,11 @@ pub struct Hooks {
+@@ -86,6 +86,14 @@ pub struct Hooks {
      /// it to look at the interface while the compositor is still being prepared, or make it
      /// panic to check that a failing build never reaches the UI thread.
      pub before_gpu_build: Option<Box<dyn FnOnce() + Send>>,
++    /// Clears any remembered project download URL right before the Unsaved Changes prompt invokes
++    /// `file.save`, so an earlier `Cmd+S` download cannot be mistaken for the prompt's save.
++    pub clear_pending_save_download: Option<Box<dyn Fn()>>,
 +    /// Called right after `file.save` succeeds inside the Unsaved Changes prompt. Returns `true`
 +    /// when the host reports the real save outcome asynchronously via
 +    /// [`crate::panels::unsaved::finish_pending_save`] for `generation`, so the prompt waits
@@ -187,7 +203,7 @@ index 177084a..aed39c1 100644
  
  impl Hooks {
 diff --git a/crates/ui-egui/src/panels/unsaved.rs b/crates/ui-egui/src/panels/unsaved.rs
-index 881f866..950bee4 100644
+index 881f866..e35d452 100644
 --- a/crates/ui-egui/src/panels/unsaved.rs
 +++ b/crates/ui-egui/src/panels/unsaved.rs
 @@ -27,6 +27,22 @@ const CLOSING: &[&str] = &[
@@ -213,18 +229,21 @@ index 881f866..950bee4 100644
  /// The command waiting on the prompt, and whether the user already answered it.
  #[derive(Clone, Debug, Default)]
  pub struct Pending {
-@@ -35,6 +51,10 @@ pub struct Pending {
+@@ -35,6 +51,13 @@ pub struct Pending {
      pub answered: bool,
      /// The window closes without asking (the user answered the Quit prompt).
      pub quitting: bool,
 +    /// A closing command waiting for the host's native save sheet to finish.
 +    pub waiting_save: Option<PendingSave>,
++    /// A save whose wait timed out, kept only so a late `Completed` answer can still mark the
++    /// project saved when no newer edits were made (without running the dropped command).
++    pub timed_out_save: Option<(u64, u64)>,
 +    /// Monotonic counter so a stale save callback cannot trigger a later command.
 +    pub save_generation: u64,
  }
  
  /// Whether `id` needs the prompt first. When it does, the prompt opens holding the command and
-@@ -50,6 +70,7 @@ fn ask(app: &mut EffectcraftApp, id: &str, params: &Value) -> bool {
+@@ -50,6 +73,7 @@ fn ask(app: &mut EffectcraftApp, id: &str, params: &Value) -> bool {
      if !app.session.is_dirty() {
          return false;
      }
@@ -232,7 +251,7 @@ index 881f866..950bee4 100644
      app.dialog_state.unsaved.command = Some((id.to_string(), params.clone()));
      app.dialog = Some(Dialog::UnsavedChanges);
      true
-@@ -171,12 +192,58 @@ pub fn show(app: &mut EffectcraftApp, ctx: &egui::Context, t: &Tokens) {
+@@ -171,12 +195,71 @@ pub fn show(app: &mut EffectcraftApp, ctx: &egui::Context, t: &Tokens) {
      }
  }
  
@@ -257,6 +276,15 @@ index 881f866..950bee4 100644
 +pub fn finish_pending_save(app: &mut EffectcraftApp, ctx: &egui::Context, generation: u64, outcome: SaveWaitOutcome) {
 +    let matches = app.dialog_state.unsaved.waiting_save.as_ref().is_some_and(|pending| pending.generation == generation);
 +    if !matches {
++        if let Some((timed_gen, timed_rev)) = app.dialog_state.unsaved.timed_out_save
++            && timed_gen == generation
++        {
++            app.dialog_state.unsaved.timed_out_save = None;
++            if outcome == SaveWaitOutcome::Completed && app.session.revision == timed_rev {
++                app.session.mark_saved();
++                app.ui.status = format!("Saved {}", project_name(app));
++            }
++        }
 +        return;
 +    }
 +    let Some(pending) = app.dialog_state.unsaved.waiting_save.take() else { return };
@@ -275,7 +303,8 @@ index 881f866..950bee4 100644
 +            app.ui.status = "Save cancelled.".into();
 +        }
 +        SaveWaitOutcome::TimedOut => {
-+            app.ui.status = "Save timed out.".into();
++            app.dialog_state.unsaved.timed_out_save = Some((pending.generation, pending.revision));
++            app.ui.status = "EffectCraft couldn't confirm the save.".into();
 +        }
 +    }
 +}
@@ -288,10 +317,13 @@ index 881f866..950bee4 100644
          Answer::Save => {
 +            let prev_saved_revision = app.session.saved_revision;
 +            let prev_saved_project = app.session.saved_project.clone();
++            if let Some(clear) = app.hooks.clear_pending_save_download.as_ref() {
++                clear();
++            }
              // An untitled project asks for a path; cancelling that dialog cancels the command.
              if let Err(e) = crate::menus::invoke(app, ctx, "file.save", json!({})) {
                  app.ui.status = e;
-@@ -185,23 +252,25 @@ fn answer_with(app: &mut EffectcraftApp, ctx: &egui::Context, a: Answer) {
+@@ -185,23 +268,26 @@ fn answer_with(app: &mut EffectcraftApp, ctx: &egui::Context, a: Answer) {
              if app.session.is_dirty() {
                  return;
              }
@@ -302,6 +334,7 @@ index 881f866..950bee4 100644
 +                // Keep the project dirty until the host confirms the native save sheet completed.
 +                app.session.saved_revision = prev_saved_revision;
 +                app.session.saved_project = prev_saved_project;
++                app.dialog_state.unsaved.timed_out_save = None;
 +                app.dialog_state.unsaved.waiting_save = Some(PendingSave {
 +                    generation,
 +                    command: (id, params),
@@ -331,7 +364,7 @@ index 881f866..950bee4 100644
  }
  
  #[cfg(test)]
-@@ -470,4 +539,92 @@ mod tests {
+@@ -470,4 +556,122 @@ mod tests {
          assert_eq!(canceled(&out), cfg!(target_os = "macos"), "logic quits through the platform on macOS");
          assert!(app.dialog.is_none(), "nothing to ask");
      }
@@ -417,10 +450,40 @@ index 881f866..950bee4 100644
 +        finish_pending_save(&mut app, &ctx, generation, SaveWaitOutcome::TimedOut);
 +        assert!(app.dialog_state.unsaved.waiting_save.is_none());
 +        assert!(app.session.is_dirty());
++        assert_eq!(app.ui.status, "EffectCraft couldn't confirm the save.");
 +        assert_eq!(app.session.project.comps().count(), 1);
-+        // Late answer after timeout must not close the project unexpectedly.
++        // Late Completed after timeout with unchanged revision marks saved, without running the old command.
 +        finish_pending_save(&mut app, &ctx, generation, SaveWaitOutcome::Completed);
-+        assert_eq!(app.session.project.comps().count(), 1);
++        assert!(!app.session.is_dirty(), "late save marked project saved");
++        assert_eq!(app.session.project.comps().count(), 1, "old command not run after timeout");
++        let _ = std::fs::remove_dir_all(dir);
++    }
++
++    #[test]
++    fn await_save_result_edit_during_save_keeps_project_dirty_and_skips_command() {
++        let (mut app, ctx) = app();
++        let dir = std::env::temp_dir().join(format!("ec-unsaved-edit-during-save-{}", std::process::id()));
++        std::fs::create_dir_all(&dir).unwrap();
++        let path = dir.join("Edited.ecproj");
++        modified(&mut app);
++        app.session.execute("file.saveAs", json!({"path": path.to_string_lossy()})).unwrap();
++        app.session.execute("layer.newNull", json!({})).unwrap();
++        let last_gen = std::rc::Rc::new(std::cell::Cell::new(0u64));
++        let seen = last_gen.clone();
++        app.hooks.await_save_result = Some(Box::new(move |generation| {
++            seen.set(generation);
++            true
++        }));
++
++        crate::menus::invoke(&mut app, &ctx, "file.closeProject", json!({})).unwrap();
++        answer_with(&mut app, &ctx, Answer::Save);
++        let generation = last_gen.get();
++        // Edit the project while the native save sheet is still open.
++        app.session.execute("layer.newNull", json!({})).unwrap();
++        finish_pending_save(&mut app, &ctx, generation, SaveWaitOutcome::Completed);
++        assert!(app.session.is_dirty(), "project stays unsaved because a new edit occurred");
++        assert_eq!(app.session.project.comps().count(), 1, "closing command did not run");
++        assert_eq!(app.session.active_comp().unwrap().layers.len(), 2, "new edit is still there");
 +        let _ = std::fs::remove_dir_all(dir);
 +    }
  }

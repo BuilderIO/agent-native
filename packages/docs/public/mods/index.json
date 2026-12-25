@@ -280,7 +280,7 @@
         },
         {
           "file": "002-await-save-before-open.patch",
-          "digest": "181ae2c5047c35b9133c6b5514ebe5a04199b95cf4e0608b31cb4779904ebe56"
+          "digest": "8d53cfdbfecbafa8697ef49bf22b0444da9444abdccdbba61e5de4e15f4c80ad"
         }
       ]
     },
