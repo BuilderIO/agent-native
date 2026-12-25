@@ -455,6 +455,11 @@ it("Update separates the agent's change from earlier edits, or refuses an old re
   };
   const legacy = structuredClone(state);
   delete legacy.saved.mods[0].draftRemoval;
+  delete legacy.saved.mods[0].removal;
+  assert.equal(
+    await fixture.read(await fixture.run(legacy, "remove", mod)),
+    text(items),
+  );
   await assert.rejects(fixture.run(legacy, "update", update), {
     unclearPlace: true,
   });
@@ -465,4 +470,68 @@ it("Update separates the agent's change from earlier edits, or refuses an old re
     ...update.replacement,
   });
   assert.equal(await fixture.read(removed), text(items) + mine);
+});
+
+it("compares the enclosing lines and their original counts in any text", async (t) => {
+  const { changesBetween, doesOnly } = await import("../desktop/place.ts");
+  const fixture = await editor(t, {});
+  const cases = [
+    ["a.css", ".menu {"],
+    ["a.scss", ".menu {"],
+    ["a.ts", "export interface Menu {"],
+    ["a.ts", "abstract class Menu {"],
+    ["a.ts", 'register("menu", () => {'],
+    ["a.rs", "impl Menu {"],
+    ["a.rs", "pub(crate) fn menu() {"],
+    ["a.swift", "func menu() {"],
+    ["a.kt", "fun menu() {"],
+    ["a.go", "func menu() {"],
+    ["a.tsx", "function menu() {"],
+    ["a.json", '  "menu": {'],
+  ];
+  for (const [path, header] of cases) {
+    const block = (line, end = "end") =>
+      [
+        header,
+        "    one",
+        "    two",
+        line,
+        "    three",
+        "    " + end,
+        "}",
+        "",
+      ].join("\n");
+    const old = block("    old");
+    const next = block("    new");
+    const other = block("    other");
+    const personal = "<a>Don't</a> / 2 <br />\n";
+    const tree = (text) => fixture.save({ [path]: text });
+    const changes = await changesBetween(
+      fixture,
+      await tree(old + other),
+      await tree(next + other),
+    );
+    for (const [wrap, expected] of [
+      [(x) => x + other + personal, true],
+      [(x) => personal + x + other, true],
+      [(x) => x + block("    old", "edited") + other, false],
+      [(x) => block("    old", "edited") + x + other, false],
+      [
+        (x) =>
+          x.replace(header, "different {") + block("    old", "edited") + other,
+        false,
+      ],
+    ]) {
+      assert.equal(
+        await doesOnly(
+          fixture,
+          await tree(wrap(old)),
+          await tree(wrap(next)),
+          changes,
+        ),
+        expected,
+        header,
+      );
+    }
+  }
 });
