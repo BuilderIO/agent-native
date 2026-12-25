@@ -84,7 +84,7 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
   snapshot, and monotonic start time (`OpenWebSave`). A second Save while one
   is open shows `"Finish the open save first."` until the open save finishes,
   aborts, or expires after 15 minutes (`"The save didn't finish in time, so the
-  workbook is still unsaved."`). Outcomes only apply when their request ID
+workbook is still unsaved."`). Outcomes only apply when their request ID
   matches the open save; late or old-ID answers are ignored. If the
   `agentNative.download` listener cannot be installed, no lock is taken and
   saving falls back to an ordinary browser download.
