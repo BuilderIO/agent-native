@@ -99,10 +99,7 @@ it("links to a credits file that has each app clip’s sample", async () => {
     await vi.importActual<typeof import("./store-app-clips")>(
       "./store-app-clips",
     );
-  const file = readFileSync(
-    new URL("../../../public/store-preview/apps/CREDITS.txt", import.meta.url),
-    "utf8",
-  );
+  const file = readFileSync("public/store-preview/apps/CREDITS.txt", "utf8");
   const byApp = file.split("Where each picture came from")[0] ?? "";
   const credited = apps.flatMap((app) => {
     const clip = real.appClip(app);
@@ -120,10 +117,10 @@ it("links to a credits file that has each app clip’s sample", async () => {
     );
     screen.getByRole("link", { name: "templateLanding.assets.imageCredits" });
     const entry = byApp.split(src)[1]?.split("\n  /")[0] ?? "";
-    for (const { maker, href } of [credit, ...(credit.more ?? [])]) {
-      expect([app.id, entry]).toEqual([app.id, expect.stringContaining(maker)]);
-      if (href) expect(entry).toContain(href);
-    }
+    const missing = [credit, ...(credit.more ?? [])]
+      .flatMap(({ maker, href }) => [maker, href ?? ""])
+      .filter((part) => !entry.includes(part));
+    expect([app.id, missing]).toEqual([app.id, []]);
     cleanup();
   }
 });

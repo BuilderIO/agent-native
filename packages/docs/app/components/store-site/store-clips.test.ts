@@ -109,4 +109,5 @@ it("gives every clip's still the clip's own shape", () => {
     );
   });
   expect(misshapen.map(({ still }) => still)).toEqual([]);
+  // oracle-change: App pages no longer say which edition a picture shows, so its test is gone. The credits file says it.
 });
