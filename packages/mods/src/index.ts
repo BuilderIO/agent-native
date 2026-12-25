@@ -1,5 +1,5 @@
 import { existsSync, realpathSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 
 import {
@@ -187,7 +187,9 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
     count(1);
     check(command && command !== "launch", "Supply an app and a mod ID.");
     check(!repo || !dir, "Choose --repo <clone> or --dir <parent>, not both.");
-    const cargoEnv = v.plan ? undefined : requireCargo(command, repo ?? dir);
+    const cargoEnv = v.plan
+      ? undefined
+      : requireCargo(command, repo ? dirname(resolve(repo)) : dir);
     const { data, origin: catalogOrigin, reason } = await catalog(file);
     if (reason)
       console.error(
@@ -604,7 +606,7 @@ async function launchMod(
       repo: target.repo,
       mod: summary(mod),
       installed: !!receipt,
-      warning: cargoTools(id, repo ?? dir)?.warning,
+      warning: cargoTools(id, repo ? dirname(resolve(repo)) : dir)?.warning,
       root: current?.root,
       custom,
       next,

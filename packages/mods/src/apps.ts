@@ -286,7 +286,13 @@ export function cargoTools(id: string, directory?: string) {
     const name = active.status === 0 && active.stdout.trim().split(/\s+/)[0];
     if (name) env.RUSTUP_TOOLCHAIN = name;
   }
-  return { env, warning: cargoWarning(id, cwd, env) };
+  return {
+    env: {
+      RUSTUP_AUTO_INSTALL: env.RUSTUP_AUTO_INSTALL,
+      RUSTUP_TOOLCHAIN: env.RUSTUP_TOOLCHAIN,
+    },
+    warning: cargoWarning(id, cwd, env),
+  };
 }
 
 function cargoWarning(id: string, cwd: string, env: NodeJS.ProcessEnv) {
@@ -370,7 +376,10 @@ export async function openApp(
   if (app.launch[0] === "cargo") {
     cargoEnv ??= requireCargo(app.id, dirname(app.root));
     if (cargoEnv) {
-      const warning = cargoWarning(app.id, app.root, cargoEnv);
+      const warning = cargoWarning(app.id, app.root, {
+        ...process.env,
+        ...cargoEnv,
+      });
       if (warning) throw new Failure(1, warning);
     }
   }
@@ -398,7 +407,7 @@ export async function openApp(
     );
   }
   const runtime = appEnvironment(app, cwd);
-  const env: NodeJS.ProcessEnv = runtime ?? cargoEnv ?? { ...process.env };
+  const env: NodeJS.ProcessEnv = runtime ?? { ...process.env };
   delete env.ELECTRON_RUN_AS_NODE;
   if (app.id === "t3")
     env.T3CODE_HOME = join(rootOf(app.root).common, "agent-native", "t3-home");
@@ -409,9 +418,7 @@ export async function openApp(
     !existsSync(join(cwd, "node_modules"))
   )
     command(cwd, app.setup[0], app.setup.slice(1), { env });
-  // Keep rustup proxies from provisioning missing toolchains during probes or builds.
-  if (app.launch[0] === "cargo") env.RUSTUP_AUTO_INSTALL = "0";
-  const cargo = () => buildCargo(app, cwd, env);
+  const cargo = () => buildCargo(app, cwd, { ...env, ...cargoEnv });
   const launch = native
     ? nativeLaunch(app.id, cwd, rootOf(app.root).common, env)
     : figcraft

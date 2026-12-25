@@ -3817,12 +3817,13 @@ for (const id of ["figcraft", "photocraft"])
 [ "$BUILD_OK" = yes ] || exit 1
 [ "$RUSTUP_AUTO_INSTALL" = 0 ] && [ "$RUSTUP_TOOLCHAIN" = "$EXPECTED_TOOLCHAIN" ] || exit 2
 mkdir -p target/release
-printf '#!/bin/sh\\necho ok > "$HOME/ran"\\n' > target/release/${id}
+printf '#!/bin/sh\\necho "\${RUSTUP_TOOLCHAIN-unset} \${RUSTUP_AUTO_INSTALL-unset}" > "$HOME/ran"\\n' > target/release/${id}
 chmod +x target/release/${id}
 printf '{"reason":"compiler-artifact","target":{"name":"${id}","kind":["bin"]},"executable":"%s"}\\n' "$PWD/target/release/${id}"
 `,
     );
     delete env.RUSTUP_TOOLCHAIN;
+    delete env.RUSTUP_AUTO_INSTALL;
     writeFileSync(
       join(home, "rustup"),
       `#!/bin/sh
@@ -3843,7 +3844,14 @@ if [ "$PWD" = "$HOME/other-project" ]; then echo rustc 1.80.0; else echo rustc 1
     );
     assert.equal(call([...args, "--plan"], 0, caller).warning, undefined);
     assert.equal(call([...args, "--dir", caller, "--plan"]).warning, first);
-    assert.equal(call([...args, "--repo", caller], 1).error, first);
+    git(
+      repo,
+      "remote",
+      "add",
+      "origin",
+      "https://github.com/" + app.repo + ".git",
+    );
+    assert.equal(call([...args, "--repo", repo, "--plan"]).warning, undefined);
     assert.match(call(args, 1, caller).error, /failed to build/);
     const registry = join(home, ".agent-native/mods/apps");
     const records = readdirSync(registry);
@@ -3872,10 +3880,15 @@ if [ "$PWD" = "$HOME/other-project" ]; then echo rustc 1.80.0; else echo rustc 1
     assert.equal(result.root, root);
     assert.equal(result.commit, stack.commit);
     assert.deepEqual(call(["status"], 0, root).mods, stack.mods);
-    assert.equal(readFileSync(join(home, "ran"), "utf8"), "ok\n");
+    const launched = () => readFileSync(join(home, "ran"), "utf8").trim();
+    assert.equal(launched(), "unset unset");
     assert.deepEqual(readdirSync(registry), records);
+    assert.equal(call([...args, "--repo", repo]).state, "closed");
+    assert.equal(launched(), "unset unset");
+    env.RUSTUP_AUTO_INSTALL = "1";
     env.RUSTUP_TOOLCHAIN = env.EXPECTED_TOOLCHAIN = "my-toolchain";
     assert.equal(call(["open", id, "--foreground"]).state, "closed");
+    assert.equal(launched(), "my-toolchain 1");
   });
 
 test("FigCraft upgrades old installs, isolates the build and opens only its own Cargo artifact", (t) => {
