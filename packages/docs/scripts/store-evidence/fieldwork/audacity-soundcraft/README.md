@@ -37,7 +37,7 @@ The letters stay the same in every one of these checks. They compare these two a
 - Counted per click instead of per job, Audacity gets 100 and SoundCraft 48.2, the same letters.
 - A correction made after one calculator had already shown the times: the figure for how much our own checks took up on SoundCraft’s Mac came from the wrong formula. We corrected it (0.1% to 0.3% of the time, limit 5%). It only decides whether the two may be compared, never enters a grade, and no time was changed.
 - One Audacity round was thrown out before the counted ones: our own check of the output folder stopped it before the input. Neither app crashed in a counted round.
-- SoundCraft ran out of memory once, in an untimed rehearsal on December 24. Exporting the 30-minute recording stopped with “audio I/O failed: out of memory”, in a browser session we had already used for other rehearsals. We don’t know the cause. In a new session the same export worked, and it worked in all five counted rounds.
+- One SoundCraft export failed in an untimed rehearsal on December 24. Exporting the 30-minute recording stopped with “audio I/O failed: out of memory”, in a browser session we had already used for other rehearsals. We don’t know the cause. In a new session the same export worked, and it worked in all five counted rounds.
 
 ## Credits
 

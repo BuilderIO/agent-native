@@ -9,7 +9,7 @@ const limits =
   "SoundCraft’s opening times are a bit lower, but a stricter check of when its picture was really finished turns the order around, so we don’t name a faster app there. The limiter was set to −6 dB beforehand in both apps. SoundCraft imported the recording into an empty session, Audacity opened it directly. SoundCraft gets 0.11 seconds added to the limit job and the mix before grading. Its progress sign finishes slightly before the save window appears, and our timer watches that sign. We decided this before the first practice. The table shows the measured times. SoundCraft’s D comes mostly from the limit job. Without that job it would get 78.3, a B. One Audacity round was thrown out before the counted ones: our own check of the output folder stopped it before the input. Neither app crashed in a counted round.";
 // The SoundCraft review says this itself, so only the guide adds it here.
 const memory =
-  "SoundCraft ran out of memory once, in an untimed rehearsal on December 24. Exporting the 30-minute recording stopped with “audio I/O failed: out of memory”, in a browser session we had already used for other rehearsals. We don’t know the cause. In a new session the same export worked, and it worked in all five counted rounds.";
+  "One SoundCraft export failed in an untimed rehearsal on December 24. Exporting the 30-minute recording stopped with “audio I/O failed: out of memory”, in a browser session we had already used for other rehearsals. We don’t know the cause. In a new session the same export worked, and it worked in all five counted rounds.";
 
 export const auditionTrial: Trial = {
   fullGroup: true,

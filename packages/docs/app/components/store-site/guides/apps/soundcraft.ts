@@ -205,7 +205,7 @@ export const soundcraft: AppGuide = {
     ],
     bad: [
       "**Check that long recordings are all there.** On a Mac with version 0.21.0, our recording of nearly two hours came in 22 minutes short and nothing told us. We saw this with a 44.1 kHz recording in a 48 kHz session. Choose the recording’s rate, often 44.1 kHz, when you create the session.",
-      "**One long export ran out of memory.** In a browser session we’d already used for other rehearsals, one untimed export of a 30-minute recording stopped with “audio I/O failed: out of memory” on December 24, but it worked in a fresh session and in all five timed rounds. We don’t know why.",
+      "**One export failed in rehearsal.** In a browser session we’d already used for other rehearsals, one untimed export of a 30-minute recording stopped with “audio I/O failed: out of memory” on December 24, but it worked in a fresh session and in all five timed rounds. We don’t know why.",
       "**Check the level of a mono voice.** In our Linux test, Bounce Mix turned mono recordings into stereo, with each side 3 dB lower. If you want the clips without mixer effects, use Export Clips as Files instead.",
       "**You’ll need a second app for rescue work.** A noise gate can hush the gaps between words, but nothing here learns a fan or a hum and takes it out. Clean the voice in Audacity, then bring it over as WAV.",
       "**You’re left to work it out yourself.** On GitHub in October 2026, a newcomer who knew Audacity couldn’t find any help files and found the menus confusing. Its makers call it pre-alpha, so keep your original recordings.",
