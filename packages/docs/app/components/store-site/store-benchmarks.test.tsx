@@ -168,8 +168,8 @@ it("counts only the apps with a score at the chosen weights", () => {
   expect(ranked.length).toBeGreaterThan(12);
   // An app outside the Store, on two pages, ranked against its fixed original.
   expect(ranked.find(({ id }) => id === "dbgate")?.slug).toBe("datagrip");
-  // oracle-change: The chart shows 15 apps at a time and turns through the rest.
-  expect(text()).toContain(`Showing 1 to 15 of ${ranked.length} apps`);
+  // oracle-change: The chart shows 14 apps at a time and turns through the rest.
+  expect(text()).toContain(`Showing 1 to 14 of ${ranked.length} apps`);
   compatibility();
   fireEvent.click(view.getByRole("button", { name: "Coding tools" }));
   expect(chart(view)).toEqual([]);
@@ -496,8 +496,8 @@ it("filters the ranking and the chart, and links to the methodology", () => {
     expect(chart(view)).toEqual(
       rows
         .filter(({ rank }) => rank !== "—")
-        // oracle-change: The chart has room for 15 apps now.
-        .slice(0, 15)
+        // oracle-change: The chart has room for 14 apps now.
+        .slice(0, 14)
         .map(({ app }) => app),
     );
     seen.push(...names);
@@ -847,6 +847,18 @@ it("turns the chart through every app with a score, apart from the table", () =>
   expect(blocked(view, "Next apps in the chart")).toBe(false);
 });
 
+it("shows fewer bars where their names would not fit", () => {
+  vi.stubGlobal("matchMedia", () => ({
+    matches: true,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+  }));
+  const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
+  const all = ranking(view).map(({ app }) => app);
+  press(view, "Next apps in the chart");
+  expect(chart(view)).toEqual(all.slice(10, 20));
+});
+
 it("starts both lists over after another filter or weight", () => {
   const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
   const starts = () => {
@@ -855,7 +867,7 @@ it("starts both lists over after another filter or weight", () => {
     expect(chart(view)).toEqual(
       all
         .filter(({ rank }) => rank !== "—")
-        .slice(0, 15)
+        .slice(0, 14)
         .map(({ app }) => app),
     );
     return all.map(({ app }) => app);

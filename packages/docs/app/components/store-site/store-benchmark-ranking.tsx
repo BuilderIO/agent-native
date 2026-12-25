@@ -69,8 +69,6 @@ const text = {
     "Some file grades come from small samples. Select a grade to see which files we used.",
 };
 const development = "Development";
-/** How many apps the chart has room for. */
-const charted = 15;
 /** The grades that count come first, then the ones beside them. */
 const everyColumn = benchmarkFields
   .map((field, i) => ({ field, i, apart: notCounted.includes(field) }))
@@ -80,6 +78,21 @@ const muted = "text-[var(--b-text-secondary)]";
 const fine = "text-xs " + muted;
 const rule = "border-t border-[var(--b-border-subtle)]";
 
+/** How many apps the chart has room for with names you can read. Phones list them instead. */
+function useCharted() {
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    if (!window.matchMedia) return;
+    const query = window.matchMedia(
+      "(min-width: 48rem) and (max-width: 79.99rem)",
+    );
+    const update = () => setNarrow(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+  return narrow ? 10 : 14;
+}
 /** How many apps one page of the table shows. */
 const tabled = 12;
 const range = (page: number, size: number, total: number) =>
@@ -149,8 +162,9 @@ export function Ranking({
   children: React.ReactNode;
 }) {
   const [weights, setWeights] = useState(defaults);
-  // Another filter or weight starts the chart and the table over.
-  const list = [...rows.map(({ id }) => id), ...weights].join();
+  const charted = useCharted();
+  // Another filter, weight or chart size starts the chart and the table over.
+  const list = [charted, ...rows.map(({ id }) => id), ...weights].join();
   const start = { list, chart: 0, table: 0 };
   const [at, setAt] = useState(start);
   if (at.list !== list) setAt(start);
