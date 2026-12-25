@@ -76,7 +76,10 @@ const testedWeights: Record<string, number> = {
 };
 /** The one original whose apps bring no files or setup along, so Compatibility can’t be missing. */
 const nothingToBring = "tinypng";
-/** The share of an app’s grades we have, from 0 to 100. A Development grade that’s too new to count is missing. */
+/**
+ * The share of an app’s grades we have, from 0 to 100. A Development grade that’s too new to count is missing.
+ * TODO: Replace this and the two constants above with `measured` from store-scoring.ts once ranked rows have it.
+ */
 export function testedShare({
   slug,
   values,
