@@ -1,8 +1,8 @@
 diff --git a/crates/engine/src/cmd/extra/data.rs b/crates/engine/src/cmd/extra/data.rs
-index cc4490e..f9b24b5 100644
+index cc4490e..e8b6a46 100644
 --- a/crates/engine/src/cmd/extra/data.rs
 +++ b/crates/engine/src/cmd/extra/data.rs
-@@ -34,6 +34,31 @@ pub(super) fn table_resize(s: &mut Session, p: &Json) -> Result<Json> {
+@@ -34,6 +34,46 @@ pub(super) fn table_resize(s: &mut Session, p: &Json) -> Result<Json> {
          if sheet.cells.iter().any(|(_, x)| x.formula.as_ref().and_then(|f| f.array).is_some_and(|a| !a.is_single() && a.intersects(&r))) {
              return Err(EngineError::Other("Multi-cell array formulas aren't allowed in tables.".into()));
          }
@@ -13,6 +13,21 @@ index cc4490e..f9b24b5 100644
 +                return Err(EngineError::Other("A table with a header row and a total row needs at least two rows.".into()));
 +            }
 +            if r.end.row != t.range.end.row {
++                if sheet.is_row_hidden(r.end.row) {
++                    return Err(EngineError::Other(
++                        "The destination row for the total row is hidden. Turn off the total row or clear the filter first, then resize the table."
++                            .into(),
++                    ));
++                }
++                let edited_total = t.columns.iter().enumerate().any(|(i, col)| {
++                    let at = CellRef::new(t.range.end.row, t.range.start.col + i as u32);
++                    sheet.cell(at).is_some_and(Cell::has_content) && !crate::cmd::insert::is_table_written_total(sheet, &t.name, col, at)
++                });
++                if edited_total {
++                    return Err(EngineError::Other(
++                        "The total row has custom content. Turn off the total row first, then resize the table.".into(),
++                    ));
++                }
 +                let target = RangeRef::new(CellRef::new(r.end.row, r.start.col), CellRef::new(r.end.row, r.end.col));
 +                let used = (target.start.col..=target.end.col).any(|c| sheet.cell(CellRef::new(target.start.row, c)).is_some_and(Cell::has_content))
 +                    || sheet.spill_ranges.values().any(|sr| sr.intersects(&target));
@@ -34,7 +49,7 @@ index cc4490e..f9b24b5 100644
          // Header text per new column (`None`: empty). Without a header row, a column that stays
          // keeps its name.
          let texts: Vec<Option<String>> = (r.start.col..=r.end.col)
-@@ -55,41 +80,66 @@ pub(super) fn table_resize(s: &mut Session, p: &Json) -> Result<Json> {
+@@ -55,40 +95,62 @@ pub(super) fn table_resize(s: &mut Session, p: &Json) -> Result<Json> {
          let old_cols = t.columns.clone();
          let header_row = t.header_row;
          let mut cols = Vec::with_capacity(names.len());
@@ -92,8 +107,8 @@ index cc4490e..f9b24b5 100644
 +                        let style = sheet.style_id(at);
 +                        sheet.set_cell(at, Cell { value: Value::text(col.name.as_str()), style, ..Default::default() });
 +                    }
-+                }
-+            }
+                 }
+             }
 +            if totals_row {
 +                if r.end.row != old.end.row {
 +                    crate::cmd::insert::clear_totals_row(sheet, &table_name, old.end.row, old.start.col, &old_cols);
@@ -107,24 +122,20 @@ index cc4490e..f9b24b5 100644
 +                            }
 +                        }
 +                    }
-                 }
-             }
-         }
++                }
++            }
++        }
 +        if !renames.is_empty() {
 +            crate::tables::rewrite_column_renames(cx, &renames);
 +        }
 +        let sheet = cx.sheet_mut(si)?;
 +        if totals_row && r.end.row != old.end.row {
 +            crate::cmd::insert::write_totals_row(sheet, &table_name, r.end.row, r.start.col, &cols);
-+            if let Some(info) = sheet.rows.get_mut(&r.end.row) {
-+                info.hidden = false;
-+            }
-+        }
+         }
          let t = sheet.tables.get_mut(ti).ok_or_else(|| bad("table", "gone"))?;
          t.columns = cols;
-         t.range = r;
 diff --git a/crates/engine/src/cmd/insert.rs b/crates/engine/src/cmd/insert.rs
-index cb39a20..eebe3dd 100644
+index cb39a20..64fecc6 100644
 --- a/crates/engine/src/cmd/insert.rs
 +++ b/crates/engine/src/cmd/insert.rs
 @@ -28,6 +28,7 @@ use chart::{chart_delete, chart_set, chart_switch, insert_chart};
@@ -135,7 +146,7 @@ index cb39a20..eebe3dd 100644
  use table::{format_as_table, insert_table, table_convert, table_flag, table_rename, table_style, table_total_fn};
  pub fn specs() -> Vec<CommandSpec> {
      vec![
-@@ -794,4 +795,488 @@ mod tests {
+@@ -794,4 +795,520 @@ mod tests {
          };
          assert_eq!(stops, vec![(CfValueKind::Formula("$B$1".into()), Color::Rgb(0xABCABC)), (CfValueKind::Max, Color::Rgb(0xDEFDEF))]);
      }
@@ -406,35 +417,35 @@ index cb39a20..eebe3dd 100644
 +            assert_eq!(sh.value(CellRef::new(4, 1)).display(), "keep");
 +        }
 +
-+        // Clearing row 5 lets the table grow: old table-written totals move to row 5 while
-+        // user-typed content in B4 stays, and one Undo restores everything.
++        // Clearing row 5 lets an untouched total row grow to row 5; Undo, Redo, and XLSX reopen
++        // preserve the moved totals cleanly.
 +        s.execute("cell.set", json!({"cell": "B5", "input": ""})).unwrap();
-+        s.execute("cell.set", json!({"cell": "B4", "input": "note"})).unwrap();
 +        s.execute("table.resize", json!({"table": "T", "range": "A1:C5"})).unwrap();
-+        {
-+            let sh = s.doc().unwrap().wb.active().unwrap();
++        let check_grown = |sh: &Sheet| {
 +            assert_eq!(sh.tables[0].range, RangeRef::parse("A1:C5").unwrap());
 +            assert_eq!(sh.value(CellRef::new(3, 0)).display(), "");
-+            assert_eq!(sh.value(CellRef::new(3, 1)).display(), "note");
 +            assert_eq!(sh.value(CellRef::new(3, 2)).display(), "");
 +            assert_eq!(sh.value(CellRef::new(4, 0)).display(), "Total");
 +            assert_eq!(sh.value(CellRef::new(4, 2)).display(), "9");
-+        }
++        };
++        check_grown(s.doc().unwrap().wb.active().unwrap());
++        let bytes = crate::io::save_bytes(&s.doc().unwrap().wb, "t.xlsx").unwrap();
++        let (reopened, _) = crate::io::open_bytes("t.xlsx", &bytes).unwrap();
++        check_grown(reopened.active().unwrap());
 +        let undone = s.execute("edit.undo", json!({})).unwrap();
 +        assert_eq!(undone["undone"], "Resize Table");
 +        {
 +            let sh = s.doc().unwrap().wb.active().unwrap();
 +            assert_eq!(sh.tables[0].range, RangeRef::parse("A1:C4").unwrap());
 +            assert_eq!(sh.value(CellRef::new(3, 0)).display(), "Total");
-+            assert_eq!(sh.value(CellRef::new(3, 1)).display(), "note");
 +            assert_eq!(sh.value(CellRef::new(3, 2)).display(), "9");
 +            assert_eq!(sh.value(CellRef::new(4, 0)).display(), "");
 +            assert_eq!(sh.value(CellRef::new(4, 2)).display(), "");
 +        }
++        s.execute("edit.redo", json!({})).unwrap();
++        check_grown(s.doc().unwrap().wb.active().unwrap());
 +
-+        // Shrinking onto an empty row moves the totals up cleanly.
-+        s.execute("cell.set", json!({"cell": "B4", "input": ""})).unwrap();
-+        s.execute("table.resize", json!({"table": "T", "range": "A1:C5"})).unwrap();
++        // Shrinking onto an empty visible row moves the totals up cleanly.
 +        s.execute("table.resize", json!({"table": "T", "range": "A1:C4"})).unwrap();
 +        {
 +            let sh = s.doc().unwrap().wb.active().unwrap();
@@ -565,7 +576,7 @@ index cb39a20..eebe3dd 100644
 +        s.execute("edit.redo", json!({})).unwrap();
 +        check_widened(s.doc().unwrap().wb.active().unwrap());
 +
-+        // Moving the total row onto a previously hidden row reveals that new total row only.
++        // Shrinking a filtered table onto a hidden row is refused cleanly with nothing changed.
 +        let mut s2 = Session::new();
 +        s2.new_workbook();
 +        s2.execute("range.setValues", json!({"range": "B1", "values": [["Item", "Note", "Cost"], ["a", "x", "3"], ["b", "y", "6"]]})).unwrap();
@@ -575,53 +586,85 @@ index cb39a20..eebe3dd 100644
 +        s2.execute("table.resize", json!({"table": "T", "range": "B1:D7"})).unwrap();
 +        s2.execute("selection.set", json!({"range": "B1"})).unwrap();
 +        s2.execute("data.filterBy", json!({"column": 0, "values": ["a", "b"], "blanks": false})).unwrap();
-+        s2.execute("table.resize", json!({"table": "T", "range": "B1:D5"})).unwrap();
++        assert!(s2.execute("table.resize", json!({"table": "T", "range": "B1:D5"})).is_err());
 +        {
 +            let sh = s2.doc().unwrap().wb.active().unwrap();
-+            assert!(sh.is_row_hidden(3));
-+            assert!(!sh.is_row_hidden(4), "the new total row must be visible");
-+            assert_eq!(sh.value(CellRef::new(4, 3)).display(), "9");
++            assert_eq!(sh.tables[0].range, RangeRef::parse("B1:D7").unwrap());
++            assert!(sh.is_row_hidden(3) && sh.is_row_hidden(4) && sh.is_row_hidden(5));
++            assert!(!sh.is_row_hidden(6));
++            assert_eq!(sh.value(CellRef::new(6, 3)).display(), "9");
 +        }
-+        let bytes = crate::io::save_bytes(&s2.doc().unwrap().wb, "t2.xlsx").unwrap();
-+        let (reopened, _) = crate::io::open_bytes("t2.xlsx", &bytes).unwrap();
-+        assert!(!reopened.active().unwrap().is_row_hidden(4));
-+        assert_eq!(reopened.active().unwrap().value(CellRef::new(4, 3)).display(), "9");
-+        s2.execute("edit.undo", json!({})).unwrap();
-+        assert!(s2.doc().unwrap().wb.active().unwrap().is_row_hidden(4));
-+        s2.execute("edit.redo", json!({})).unwrap();
-+        assert!(!s2.doc().unwrap().wb.active().unwrap().is_row_hidden(4));
++        // Moving the total row onto a row hidden by hand is also refused.
++        s2.execute("data.filterBy", json!({"column": 0, "clear": true})).unwrap();
++        s2.execute("home.hideRows", json!({"rows": "8:8"})).unwrap();
++        assert!(s2.execute("table.resize", json!({"table": "T", "range": "B1:D8"})).is_err());
++        assert_eq!(s2.doc().unwrap().wb.active().unwrap().tables[0].range, RangeRef::parse("B1:D7").unwrap());
++        assert!(s2.doc().unwrap().wb.active().unwrap().is_row_hidden(7));
 +    }
 +
 +    #[test]
-+    fn table_resize_preserves_neighbouring_tables_filter() {
++    fn table_resize_refuses_hidden_neighbour_row_and_custom_total_cells() {
++        // Case 1: neighbouring table G1:H6 excludes row 5 (value 100); resizing B1:D4 -> B1:D5 is
++        // refused so row 5 stays hidden and U's subtotal stays 10.
 +        let mut s = Session::new();
 +        s.new_workbook();
 +        s.execute("range.setValues", json!({"range": "B1", "values": [["Item", "Note", "Cost"], ["a", "x", "3"], ["b", "y", "6"]]})).unwrap();
-+        s.execute("range.setValues", json!({"range": "G1", "values": [["K", "V"], ["keep", "1"], ["keep", "2"], ["drop", "3"], ["keep", "4"]]})).unwrap();
++        s.execute(
++            "range.setValues",
++            json!({"range": "G1", "values": [["K", "V"], ["keep", "2"], ["keep", "3"], ["keep", "5"], ["drop", "100"], ["keep", "0"]]}),
++        )
++        .unwrap();
 +        s.execute("insert.table", json!({"range": "B1:D3", "header": true, "name": "T"})).unwrap();
-+        s.execute("insert.table", json!({"range": "G1:H5", "header": true, "name": "U"})).unwrap();
++        s.execute("insert.table", json!({"range": "G1:H6", "header": true, "name": "U"})).unwrap();
 +        s.execute("selection.set", json!({"range": "B2"})).unwrap();
 +        s.execute("table.totalRow", json!({"on": true})).unwrap();
-+        // Filter G1:H5 so row 4 (0-based 3, "drop") is excluded.
++        s.execute("selection.set", json!({"range": "G2"})).unwrap();
++        s.execute("table.totalRow", json!({"on": true})).unwrap();
 +        s.execute("selection.set", json!({"range": "G1"})).unwrap();
 +        s.execute("data.filterBy", json!({"column": 0, "values": ["keep"], "blanks": false})).unwrap();
-+        assert!(s.doc().unwrap().wb.active().unwrap().is_row_hidden(3));
++        assert!(s.doc().unwrap().wb.active().unwrap().is_row_hidden(4));
++        assert_eq!(s.doc().unwrap().wb.active().unwrap().value(CellRef::new(6, 7)).display(), "10");
 +
-+        // Widening neighbouring table B1:D4 to B1:E4 must not unhide row 4.
++        assert!(s.execute("table.resize", json!({"table": "T", "range": "B1:D5"})).is_err());
++        {
++            let sh = s.doc().unwrap().wb.active().unwrap();
++            assert_eq!(sh.tables[0].range, RangeRef::parse("B1:D4").unwrap());
++            assert!(sh.is_row_hidden(4), "neighbouring table's filtered row 5 must stay hidden");
++            assert_eq!(sh.value(CellRef::new(6, 7)).display(), "10");
++            assert_eq!(sh.value(CellRef::new(3, 3)).display(), "9");
++        }
++        // Widening without moving the total row (B1:D4 -> B1:E4) still works and keeps row 5 hidden.
 +        s.execute("table.resize", json!({"table": "T", "range": "B1:E4"})).unwrap();
-+        let check = |sh: &Sheet| {
-+            assert_eq!(sh.tables[0].range, RangeRef::parse("B1:E4").unwrap());
-+            assert!(sh.is_row_hidden(3), "neighbouring table's filtered row 4 must stay hidden");
-+        };
-+        check(s.doc().unwrap().wb.active().unwrap());
-+        let bytes = crate::io::save_bytes(&s.doc().unwrap().wb, "t.xlsx").unwrap();
++        assert_eq!(s.doc().unwrap().wb.active().unwrap().tables[0].range, RangeRef::parse("B1:E4").unwrap());
++        assert!(s.doc().unwrap().wb.active().unwrap().is_row_hidden(4));
++        assert_eq!(s.doc().unwrap().wb.active().unwrap().value(CellRef::new(6, 7)).display(), "10");
++
++        // Case 2: custom total formula (=SUM(T[Cost])+7) in D4 with another "Cost" header in A1;
++        // resizing B1:D4 -> A1:D5 is refused with every cell and header unchanged (no #CIRC!).
++        let mut s2 = Session::new();
++        s2.new_workbook();
++        s2.execute("range.setValues", json!({"range": "B1", "values": [["H1", "H2", "Cost"], ["1", "2", "3"], ["4", "5", "6"]]})).unwrap();
++        s2.execute("insert.table", json!({"range": "B1:D3", "header": true, "name": "T"})).unwrap();
++        s2.execute("selection.set", json!({"range": "B2"})).unwrap();
++        s2.execute("table.totalRow", json!({"on": true})).unwrap();
++        s2.execute("cell.set", json!({"cell": "D4", "input": "=SUM(T[Cost])+7"})).unwrap();
++        s2.execute("cell.set", json!({"cell": "A1", "input": "Cost"})).unwrap();
++        assert_eq!(s2.doc().unwrap().wb.active().unwrap().value(CellRef::new(3, 3)).display(), "16");
++
++        assert!(s2.execute("table.resize", json!({"table": "T", "range": "A1:D5"})).is_err());
++        {
++            let sh = s2.doc().unwrap().wb.active().unwrap();
++            assert_eq!(sh.tables[0].range, RangeRef::parse("B1:D4").unwrap());
++            assert_eq!(sh.value(CellRef::new(0, 3)).display(), "Cost");
++            assert_eq!(sh.value(CellRef::new(3, 3)).display(), "16");
++            assert_eq!(sh.value(CellRef::new(4, 3)).display(), "");
++        }
++        // Same-row resize (B1:D4 -> A1:D4) still succeeds and rewrites the custom total formula cleanly.
++        s2.execute("table.resize", json!({"table": "T", "range": "A1:D4"})).unwrap();
++        assert_eq!(s2.doc().unwrap().wb.active().unwrap().value(CellRef::new(3, 3)).display(), "16");
++        let bytes = crate::io::save_bytes(&s2.doc().unwrap().wb, "t.xlsx").unwrap();
 +        let (reopened, _) = crate::io::open_bytes("t.xlsx", &bytes).unwrap();
-+        check(reopened.active().unwrap());
-+        s.execute("edit.undo", json!({})).unwrap();
-+        assert_eq!(s.doc().unwrap().wb.active().unwrap().tables[0].range, RangeRef::parse("B1:D4").unwrap());
-+        assert!(s.doc().unwrap().wb.active().unwrap().is_row_hidden(3));
-+        s.execute("edit.redo", json!({})).unwrap();
-+        check(s.doc().unwrap().wb.active().unwrap());
++        assert_eq!(reopened.active().unwrap().value(CellRef::new(3, 3)).display(), "16");
 +    }
  }
 diff --git a/crates/engine/src/cmd/insert/table.rs b/crates/engine/src/cmd/insert/table.rs
