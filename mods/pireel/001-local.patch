@@ -29,19 +29,6 @@ index 7f79d22..a717630 100644
 +  }
    return result;
  }
-diff --git a/packages/studio-engine/src/narrative-document-edit.ts b/packages/studio-engine/src/narrative-document-edit.ts
-index b93ec4f..0591f9c 100644
---- a/packages/studio-engine/src/narrative-document-edit.ts
-+++ b/packages/studio-engine/src/narrative-document-edit.ts
-@@ -258,7 +258,7 @@ export function addNarrativeDocumentClip(input: AddNarrativeDocumentClipInput):
-   const asset: EditorMediaAsset | undefined = reused ? undefined : {
-     id: assetId,
-     kind: 'video',
--    label: input.assetLabel ?? input.shot.srcSig ?? 'Narrative source',
-+    label: input.assetLabel || (input.shot.srcSig && !input.shot.srcSig.startsWith('content:') ? input.shot.srcSig : 'Narrative source'),
-     locator,
-     metadata: {
-       durationSec: input.shot.srcEnd,
 diff --git a/packages/studio-ui/src/editor.tsx b/packages/studio-ui/src/editor.tsx
 index 57d07a5..68b2171 100644
 --- a/packages/studio-ui/src/editor.tsx
@@ -63,7 +50,7 @@ index 57d07a5..68b2171 100644
      </UiI18nProvider>
    </IntlProvider>;
 diff --git a/packages/studio-ui/src/hyperframes-workbench.tsx b/packages/studio-ui/src/hyperframes-workbench.tsx
-index 836ffb2..1c87138 100644
+index 836ffb2..dd2dcdd 100644
 --- a/packages/studio-ui/src/hyperframes-workbench.tsx
 +++ b/packages/studio-ui/src/hyperframes-workbench.tsx
 @@ -133,6 +133,7 @@ import {
@@ -93,15 +80,6 @@ index 836ffb2..1c87138 100644
    const selectEditingMode = (mode: EditingMode) => {
      timelineFramePickAutoClosedChatRef.current = false;
      setTimelineFramePickActive(false);
-@@ -1866,7 +1868,7 @@ export function HyperframesWorkbench({
-         assetId: asset.id,
-         contentSig: sig,
-         cloudKey: asset.locator.cloudKey ?? entry?.cloudKey,
--        label: asset.label ?? entry?.label ?? sig,
-+        label: asset.label ?? entry?.label ?? (sig.startsWith("content:") ? "Video" : sig),
-       }, { projectId });
-       if (file) void saveLocalVideo(file, sig).catch(() => {});
-       if (file && asset.kind === "video" && (file.type.startsWith("image/") || /\.(jpe?g|png|webp|gif|avif|bmp)$/i.test(file.name))) {
 @@ -3601,7 +3603,7 @@ export function HyperframesWorkbench({
      openChat: () => {
        timelineFramePickAutoClosedChatRef.current = false;
@@ -111,15 +89,7 @@ index 836ffb2..1c87138 100644
      },
      restoreChatAfterTimelineFramePick: () => {
        setTimelineFramePickActive(false);
-@@ -4669,6 +4671,7 @@ export function HyperframesWorkbench({
-             treatment: "full",
-           },
-           atSec: 0,
-+          ...(file.name ? { assetLabel: file.name } : {}),
-           sourceWidth: dims.width,
-           sourceHeight: dims.height,
-           configureCanvas: !preserveEmptyTrackEdit,
-@@ -6724,50 +6727,7 @@ export function HyperframesWorkbench({
+@@ -6724,50 +6726,7 @@ export function HyperframesWorkbench({
    const clipAsrBusyRef = useRef<Set<string>>(new Set());
    const clipAsrFailRef = useRef<Set<string>>(new Set());
    const captionsOn = isCaptionsOn(comp);
@@ -171,7 +141,7 @@ index 836ffb2..1c87138 100644
    // Swap main video: the narration source's old track is void, in-progress budgeting cancelled (other sources' tracks persist under their own src keys)
    useEffect(() => {
      return () => {
-@@ -7290,7 +7250,7 @@ export function HyperframesWorkbench({
+@@ -7290,7 +7249,7 @@ export function HyperframesWorkbench({
      projectId,
      comp,
      document: editorDocument,
@@ -180,7 +150,7 @@ index 836ffb2..1c87138 100644
      asrSentences,
      compRef,
      tRef,
-@@ -7372,16 +7332,47 @@ export function HyperframesWorkbench({
+@@ -7372,16 +7331,47 @@ export function HyperframesWorkbench({
      }
    };
    const transcriptControls = captionsPanelProps();
@@ -230,7 +200,7 @@ index 836ffb2..1c87138 100644
            onSeek={(sec) => { setPlaying(false); applyT(Math.max(0, sec)); locateTimeline(true); }}
            onCut={cutTimelineRanges}
            onRestore={restoreTimelineRanges}
-@@ -7396,7 +7387,7 @@ export function HyperframesWorkbench({
+@@ -7396,7 +7386,7 @@ export function HyperframesWorkbench({
            addKinds={shell.curatedAssets ? undefined : ['text', 'media', 'sfx', 'mg']}
            autoHighlight={studioProviders().autoHighlight}
          />
@@ -239,7 +209,7 @@ index 836ffb2..1c87138 100644
        {addTarget && <TranscriptAddPopover
          target={addTarget}
          draftPrompt={studioProviders().draftInsertPrompt}
-@@ -9496,7 +9487,7 @@ export function HyperframesWorkbench({
+@@ -9496,7 +9486,7 @@ export function HyperframesWorkbench({
              className="text-ink-3 hover:bg-panel-2/20 hover:text-ink inline-flex size-8 shrink-0 items-center justify-center rounded-md">
              <ArrowLeft size={16} />
            </a> : null}
@@ -261,6 +231,20 @@ index 9ae038c..3ad3cac 100644
    'captions.fullLineStaysEach': 'Full line stays on; each word lights up as spoken',
    'captions.generatingCaptions': 'Generating captions…',
    'captions.inUse': 'In use',
+diff --git a/packages/studio-ui/src/messages/en/common.ts b/packages/studio-ui/src/messages/en/common.ts
+index b40d7d1..8fbd173 100644
+--- a/packages/studio-ui/src/messages/en/common.ts
++++ b/packages/studio-ui/src/messages/en/common.ts
+@@ -111,6 +111,9 @@ export const COMMON_EN: Record<string, string> = {
+   'common.zoomInstant': 'Instant zoom',
+   'common.zoomSlowPush': 'Slow push',
+   'common.zoomInOut': 'Zoom in & out',
++  'common.mediaClip': 'Video clip',
++  'common.storageFullWarning':
++    'Could not save draft: browser storage is full or disabled. Free space, delete unused projects, or export your video before closing.',
+   'editorError.invalidCommand': 'This edit could not be applied. Check the selected item and try again.',
+   'editorError.invalidRange': 'That time range is not valid. Adjust the selection and try again.',
+   'editorError.invalidDocument': 'The project data is invalid. Refresh the project and try again.',
 diff --git a/packages/studio-ui/src/messages/en/panels.ts b/packages/studio-ui/src/messages/en/panels.ts
 index 7572ab5..a4f49cf 100644
 --- a/packages/studio-ui/src/messages/en/panels.ts
@@ -287,6 +271,20 @@ index 4c6676b..d47f1d3 100644
    'captions.fullLineStaysEach': '整句常显，读到哪个词强调哪个词',
    'captions.generatingCaptions': '字幕生成中…',
    'captions.inUse': '使用中',
+diff --git a/packages/studio-ui/src/messages/zh/common.ts b/packages/studio-ui/src/messages/zh/common.ts
+index 54daa47..6905e38 100644
+--- a/packages/studio-ui/src/messages/zh/common.ts
++++ b/packages/studio-ui/src/messages/zh/common.ts
+@@ -111,6 +111,9 @@ export const COMMON_ZH: Record<string, string> = {
+   'common.zoomInstant': '瞬间推近',
+   'common.zoomSlowPush': '缓慢推近',
+   'common.zoomInOut': '推近再拉回',
++  'common.mediaClip': '视频片段',
++  'common.storageFullWarning':
++    '无法保存草稿：浏览器存储空间已满或被禁用。关闭前请清理空间、删除不用的项目或导出视频。',
+   'editorError.invalidCommand': '无法应用这项编辑，请检查所选内容后重试。',
+   'editorError.invalidRange': '时间范围无效，请调整选择后重试。',
+   'editorError.invalidDocument': '项目数据无效，请刷新项目后重试。',
 diff --git a/packages/studio-ui/src/messages/zh/panels.ts b/packages/studio-ui/src/messages/zh/panels.ts
 index 94285cf..744a51f 100644
 --- a/packages/studio-ui/src/messages/zh/panels.ts
@@ -313,21 +311,192 @@ index 501d262..5f56408 100644
                  </div>
                ))}
              {visibleTrackCards.map((c) =>
+diff --git a/packages/studio-ui/src/native-project-session.ts b/packages/studio-ui/src/native-project-session.ts
+index 8b59ad6..34e17a3 100644
+--- a/packages/studio-ui/src/native-project-session.ts
++++ b/packages/studio-ui/src/native-project-session.ts
+@@ -5,6 +5,11 @@ import {
+   type StudioProjectContext,
+   type TranscriptSegment,
+ } from '@pireel/studio-engine/project-dto';
++import { t } from '@pireel/studio-ui/i18n';
++
++function isHashLabel(value?: string | null): boolean {
++  return !value || value.startsWith('content:');
++}
+ 
+ export interface NativeProjectSessionMetadata {
+   mainTranscript: TranscriptSegment[] | null;
+@@ -53,7 +58,7 @@ export function nativeProjectSessionMetadata(
+         assetId: asset.id,
+         contentSig: sig,
+         sig,
+-        label: asset.label ?? sig,
++        label: !isHashLabel(asset.label) ? asset.label! : !isHashLabel(sig) ? sig : t('common.mediaClip'),
+         kind: asset.kind,
+         w: asset.metadata.width ?? null,
+         h: asset.metadata.height ?? null,
+@@ -104,6 +109,7 @@ export function nativeProjectSharedLocalAssets(
+       ...entry,
+       ...previous,
+       assetId,
++      label: isHashLabel(previous.label) && !isHashLabel(entry.label) ? entry.label : previous.label,
+       kind: previous.kind ?? entry.kind,
+       w: previous.w ?? entry.w,
+       h: previous.h ?? entry.h,
 diff --git a/packages/studio-ui/src/use-clip-insert.ts b/packages/studio-ui/src/use-clip-insert.ts
-index 4fcaa51..c7b069d 100644
+index 4fcaa51..c289a0e 100644
 --- a/packages/studio-ui/src/use-clip-insert.ts
 +++ b/packages/studio-ui/src/use-clip-insert.ts
-@@ -289,7 +289,7 @@ export function useClipInsert(deps: ClipInsertDeps) {
+@@ -284,12 +284,15 @@ export function useClipInsert(deps: ClipInsertDeps) {
+       ...(options.sceneId ? { sceneId: options.sceneId } : {}),
+       ...(options.localAsset ? {
+         assetId: options.localAsset.assetId,
+-        assetLabel: options.localAsset.label,
++        assetLabel:
++          options.localAsset.label && !options.localAsset.label.startsWith('content:')
++            ? options.localAsset.label
++            : file?.name || t('common.mediaClip'),
+         assetLibrary: {
            createdAt: options.localAsset.createdAt,
            ...(options.localAsset.folder ? { folder: options.localAsset.folder } : {}),
          },
 -      } : {}),
-+      } : file?.name ? { assetLabel: file.name } : {}),
++      } : { assetLabel: file?.name || t('common.mediaClip') }),
      } });
      if (!edit.ok || !edit.assetId) {
        if (newlyOwnedObjectUrl) URL.revokeObjectURL(url);
+diff --git a/packages/studio-ui/src/use-draft-persist.test.ts b/packages/studio-ui/src/use-draft-persist.test.ts
+index da11097..f2a49e6 100644
+--- a/packages/studio-ui/src/use-draft-persist.test.ts
++++ b/packages/studio-ui/src/use-draft-persist.test.ts
+@@ -11,13 +11,18 @@ import { emptyComposition, type EditorDocumentV2 } from '@pireel/studio-engine/c
+ import { sanitizeProjectContext } from '@pireel/studio-engine/project-dto';
+ import {
+   cacheProjectLocally,
++  createDraftSaver,
+   createProject,
++  deleteProject,
+   migrateLegacyDraft,
+   renameProject,
+   serverSaveProject,
+   serverLoadProject,
+   loadDraft,
++  type StudioDraft,
+ } from '@pireel/studio-ui/use-draft-persist';
++import { nativeProjectSessionMetadata, nativeProjectSharedLocalAssets } from '@pireel/studio-ui/native-project-session';
++import { compositionToEditorDocument } from '@pireel/studio-engine/composition';
+ 
+ class MemoryStorage implements Storage {
+   private readonly values = new Map<string, string>();
+@@ -104,7 +109,7 @@ describe('local project document persistence', () => {
+   });
+ 
+   it('returns the acknowledgement fields the sync layer needs', async () => {
+-    const id = createProject(emptyComposition(), 'Acked');
++    const id = createProject(emptyComposition(), 'Acked')!;
+     const stored = JSON.parse(storage.getItem(`studio:draft:${id}`)!) as { document: EditorDocumentV2 };
+     const project = { id, title: 'Acked', document: stored.document, context: sanitizeProjectContext(null), videoSig: null, videoDurationSec: null, coverThumb: null, version: 8, updatedAt: Date.now() };
+     vi.stubGlobal('fetch', vi.fn(async () => Response.json({ project, applied: ['tx_0000000000000001'], rejected: [], baseVersion: 7, documentHash: 'h' })));
+@@ -118,4 +123,96 @@ describe('local project document persistence', () => {
+     vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ error: 'need_full' }), { status: 422 })));
+     expect(await serverSaveProject('p1', { documentSchemaVersion: 2, knownVersion: 1, contextPatch: [], contextHash: 'x' })).toBe('need-full');
+   });
++
++  it('returns null from createProject when storage rejects the write', () => {
++    storage.setItem = () => {
++      throw new Error('QuotaExceededError');
++    };
++    expect(createProject(emptyComposition(), 'Blocked')).toBeNull();
++    expect(storage.length).toBe(0);
++  });
++
++  it('handles storage-full, beforeunload refusal, early-flush timer clear, retry, project switch, and stale-window guards', () => {
++    vi.useFakeTimers();
++    try {
++      const makeDraft = (id: string, title: string, savedAt: number): StudioDraft => {
++        const comp = emptyComposition();
++        const document = compositionToEditorDocument({ projectId: id, composition: comp }).document;
++        return { id, title, document, comp, videoSig: null, videoDurationSec: null, savedAt };
++      };
++      const baseSetItem = storage.setItem.bind(storage);
++      let failWrites = true;
++      const writes = vi.fn((key: string, value: string) => {
++        if (failWrites) throw new Error('QuotaExceededError');
++        baseSetItem(key, value);
++      });
++      storage.setItem = writes;
++
++      const warned = vi.fn();
++      const saver = createDraftSaver(1000, warned);
++
++      // 1. Storage full -> debounced save fails, warns once, and beforeunload vetoes.
++      saver.schedule('p1', (_prev, savedAt) => makeDraft('p1', 'First', savedAt));
++      vi.advanceTimersByTime(1000);
++      expect(warned).toHaveBeenCalledTimes(1);
++      expect(saver.hasPending()).toBe(true);
++      const vetoEvent = { preventDefault: vi.fn(), returnValue: undefined as unknown };
++      saver.onBeforeUnload(vetoEvent);
++      expect(vetoEvent.preventDefault).toHaveBeenCalledOnce();
++      expect(warned).toHaveBeenCalledTimes(1);
++
++      // 2. Space freed -> early flush writes once, clears armed timer (no second write), beforeunload allows leave.
++      failWrites = false;
++      writes.mockClear();
++      saver.schedule('p1', (_prev, savedAt) => makeDraft('p1', 'Recovered', savedAt));
++      expect(saver.flush()).toBe(true);
++      expect(writes).toHaveBeenCalledTimes(1);
++      vi.advanceTimersByTime(2000);
++      expect(writes).toHaveBeenCalledTimes(1);
++      const okEvent = { preventDefault: vi.fn(), returnValue: undefined as unknown };
++      saver.onBeforeUnload(okEvent);
++      expect(okEvent.preventDefault).not.toHaveBeenCalled();
++
++      // 3. Switching projects within 1 s flushes p1 before tracking p2.
++      saver.schedule('p1', (_prev, savedAt) => makeDraft('p1', 'BeforeSwitch', savedAt));
++      saver.switchProject('p2');
++      expect(JSON.parse(storage.getItem('studio:draft:p1')!).title).toBe('BeforeSwitch');
++
++      // 4. Older window does not overwrite a newer draft or resurrect a deleted draft.
++      saver.switchProject('p1');
++      const existing = JSON.parse(storage.getItem('studio:draft:p1')!) as StudioDraft;
++      baseSetItem('studio:draft:p1', JSON.stringify({ ...existing, title: 'NewerWindow', savedAt: existing.savedAt + 5000 }));
++      saver.schedule('p1', (_prev, savedAt) => makeDraft('p1', 'StaleWindow', savedAt));
++      expect(saver.flush()).toBe(true);
++      expect(JSON.parse(storage.getItem('studio:draft:p1')!).title).toBe('NewerWindow');
++
++      deleteProject('p1');
++      saver.schedule('p1', (_prev, savedAt) => makeDraft('p1', 'Resurrected', savedAt));
++      expect(saver.flush()).toBe(true);
++      expect(storage.getItem('studio:draft:p1')).toBeNull();
++    } finally {
++      vi.useRealTimers();
++    }
++  });
++
++  it('replaces legacy content: hash labels on reused clips with a readable fallback or filename', () => {
++    const doc = compositionToEditorDocument({ projectId: 'p1', composition: emptyComposition() }).document;
++    const hashSig = 'content:0123456789abcdef';
++    doc.assets['a1'] = {
++      id: 'a1',
++      kind: 'video',
++      label: hashSig,
++      locator: { localSig: hashSig },
++      metadata: { durationSec: 4 },
++      library: { createdAt: 1 },
++    };
++    const meta = nativeProjectSessionMetadata(doc);
++    expect(meta.localAssets[0]?.label).not.toMatch(/^content:/);
++
++    doc.assets['a1']!.label = 'interview.mp4';
++    const shared = nativeProjectSharedLocalAssets(doc, {
++      localAssets: [{ assetId: 'a1', contentSig: hashSig, sig: hashSig, label: hashSig, kind: 'video', w: null, h: null, createdAt: 1 }],
++    });
++    expect(shared[0]?.label).toBe('interview.mp4');
++  });
+ });
 diff --git a/packages/studio-ui/src/use-draft-persist.ts b/packages/studio-ui/src/use-draft-persist.ts
-index 1010ea2..c364b06 100644
+index 1010ea2..74f1a0d 100644
 --- a/packages/studio-ui/src/use-draft-persist.ts
 +++ b/packages/studio-ui/src/use-draft-persist.ts
 @@ -36,6 +36,7 @@ import type {
@@ -343,22 +512,37 @@ index 1010ea2..c364b06 100644
  }
  
 +function warnStorageUnavailable(): void {
-+  toast.error('Could not save draft: browser storage is full or unavailable.');
++  toast.error(t('common.storageFullWarning'));
 +}
 +
  /** Raw read (no empty-content filter): list/rename need to read empty projects. */
  function rawDraft(id: string): StudioDraft | null {
    try {
-@@ -151,7 +156,7 @@ export function createProject(comp: Composition, title = t('common.untitledProje
+@@ -143,17 +148,19 @@ export function listProjects(): ProjectMeta[] {
+   return out.sort((a, b) => b.savedAt - a.savedAt);
+ }
+ 
+-/** New project: write an empty-shell draft first (otherwise an unsaved new project vanishes from the list). */
+-export function createProject(comp: Composition, title = t('common.untitledProject')): string {
++/** New project: write an empty-shell draft first (otherwise an unsaved new project vanishes from the list).
++ *  Returns null when browser storage rejects the write so callers never receive a nonexistent id. */
++export function createProject(comp: Composition, title = t('common.untitledProject')): string | null {
+   const id = newProjectId();
+   const document = compositionToEditorDocument({ projectId: id, composition: comp }).document;
+   const draft: StudioDraft = { id, title, document, comp: projectDocumentToComposition(document), videoSig: null, videoDurationSec: null, savedAt: Date.now() };
    try {
      writeDraft(draft);
++    return id;
    } catch {
 -    /* ignore */
 +    warnStorageUnavailable();
++    return null;
    }
-   return id;
+-  return id;
  }
-@@ -178,7 +183,7 @@ export function renameProject(id: string, title: string) {
+ 
+ /** Patch or clear the cover in an existing draft. Thumbnail generation lags the debounced save,
+@@ -178,7 +185,7 @@ export function renameProject(id: string, title: string) {
    try {
      writeDraft({ ...d, title: title.trim() || d.title });
    } catch {
@@ -367,99 +551,191 @@ index 1010ea2..c364b06 100644
    }
  }
  
-@@ -341,6 +346,9 @@ export function useDraftAutosave(
+@@ -328,6 +335,112 @@ export function cacheProjectLocally(p: StudioProjectDto): StudioDraft {
+   return draft;
+ }
+ 
++export interface DraftSaver {
++  switchProject(projectId: string): void;
++  schedule(projectId: string, buildDraft: (prev: StudioDraft | null, savedAt: number) => StudioDraft, onSaved?: (savedAt: number) => void): void;
++  flush(): boolean;
++  onBeforeUnload(event: { preventDefault(): void; returnValue?: unknown }): void;
++  dispose(): void;
++  hasPending(): boolean;
++}
++
++/** Coordinates debounced draft persistence with early flush on switch/unload, single-toast quota
++ *  warnings, and stale-window protection so an older window cannot overwrite a newer or deleted draft. */
++export function createDraftSaver(delayMs = 1000, onStorageError: () => void = warnStorageUnavailable): DraftSaver {
++  let timer: ReturnType<typeof setTimeout> | null = null;
++  let activeProjectId: string | null = null;
++  let knownSavedAt: number | null = null;
++  let hadStoredDraft = false;
++  let storageWarned = false;
++  let pending: (() => void) | null = null;
++
++  const clearTimer = () => {
++    if (timer !== null) {
++      clearTimeout(timer);
++      timer = null;
++    }
++  };
++
++  const trackProject = (projectId: string) => {
++    activeProjectId = projectId;
++    const existing = projectId ? rawDraft(projectId) : null;
++    knownSavedAt = existing?.savedAt ?? null;
++    hadStoredDraft = existing !== null;
++    storageWarned = false;
++  };
++
++  const runPending = (): boolean => {
++    clearTimer();
++    const task = pending;
++    if (!task) return true;
++    try {
++      task();
++      return true;
++    } catch {
++      if (!storageWarned) {
++        storageWarned = true;
++        onStorageError();
++      }
++      return false;
++    }
++  };
++
++  return {
++    switchProject(projectId: string) {
++      if (activeProjectId === projectId) return;
++      if (activeProjectId !== null) runPending();
++      pending = null;
++      trackProject(projectId);
++    },
++    schedule(projectId, buildDraft, onSaved) {
++      if (activeProjectId !== projectId) {
++        if (activeProjectId !== null) runPending();
++        pending = null;
++        trackProject(projectId);
++      }
++      clearTimer();
++      pending = () => {
++        const prev = rawDraft(projectId);
++        // Never resurrect a draft deleted in another window or overwrite a newer window's save.
++        if ((hadStoredDraft && prev === null) || (prev !== null && knownSavedAt !== null && prev.savedAt > knownSavedAt)) {
++          pending = null;
++          storageWarned = false;
++          return;
++        }
++        const savedAt = Math.max(Date.now(), (knownSavedAt ?? 0) + 1);
++        const draft = buildDraft(prev, savedAt);
++        writeDraft(draft);
++        knownSavedAt = savedAt;
++        hadStoredDraft = true;
++        pending = null;
++        storageWarned = false;
++        onSaved?.(savedAt);
++      };
++      timer = setTimeout(() => {
++        timer = null;
++        runPending();
++      }, delayMs);
++    },
++    flush() {
++      return runPending();
++    },
++    onBeforeUnload(event) {
++      if (!pending) return;
++      if (!runPending()) {
++        event.preventDefault();
++        event.returnValue = '';
++      }
++    },
++    dispose() {
++      runPending();
++      pending = null;
++    },
++    hasPending() {
++      return pending !== null;
++    },
++  };
++}
++
+ /** Debounced autosave: don't write an empty canvas (just-opened, don't clobber an existing draft); strip the blob
+  *  video down to sig/duration; preserve title as-is (renaming happens in the project list); read the first-frame
+  *  thumbnail from a ref (including an intentional null after deletion). Returns lastSavedAt for the workbench badge. */
+@@ -340,27 +453,34 @@ export function useDraftAutosave(
+   contextOf?: () => StudioDraft['context'],
    contextRevision?: unknown,
  ) {
-   const timer = useRef<number | null>(null);
-+  // The newest change that isn't stored yet; a refused write stays here.
-+  const pending = useRef<(() => void) | null>(null);
-+  const storageWarned = useRef(false);
+-  const timer = useRef<number | null>(null);
++  const saverRef = useRef<DraftSaver | null>(null);
++  if (!saverRef.current) saverRef.current = createDraftSaver();
    const [lastSavedAt, setLastSavedAt] = useState<number | null>(null);
++  const trackedProjectId = useRef<string>(projectId);
    // Boot-empty must not clobber a real draft, but "the user emptied a loaded project" is a legit
    // final state that MUST persist — otherwise a refresh resurrects the last non-empty draft.
-@@ -352,37 +360,62 @@ export function useDraftAutosave(
+   // "Emptied" = this hook saw content earlier in the session and now it's gone.
+   const everContent = useRef(false);
+   useEffect(() => {
++    const saver = saverRef.current!;
++    if (trackedProjectId.current !== projectId) {
++      saver.switchProject(projectId);
++      trackedProjectId.current = projectId;
++      everContent.current = false;
++    }
+     const context = contextOf?.();
+     const hasContent = hasTimelineContent(comp) || !!context?.outputs?.inactive.length;
      if (hasContent) everContent.current = true;
      if ((!hasContent && !everContent.current) || !projectId) return;
-     if (timer.current) window.clearTimeout(timer.current);
-+    const save = () => {
-+      const prev = rawDraft(projectId);
-+      // Passing a ref means the caller is authoritative: null is an intentional clear after
-+      // the last timeline video was removed. Only callers without a cover ref inherit the
-+      // previous draft value.
-+      const cover = coverThumbRef ? coverThumbRef.current : prev?.coverThumb;
-+      const videoDurationSec = firstNarrativeAsset(document)?.metadata.durationSec ?? prev?.videoDurationSec ?? null;
-+      const draft: StudioDraft = {
-+        id: projectId,
-+        ...(prev?.title ? { title: prev.title } : {}),
-+        ...(cover ? { coverThumb: cover } : {}),
-+        document,
-+        comp: projectDocumentToComposition(document),
-+        videoSig,
-+        videoDurationSec,
-+        savedAt: Date.now(),
-+        ...(() => {
-+          const ctx = context;
-+          return ctx && Object.keys(ctx).length ? { context: ctx } : {};
-+        })(),
-+      };
-+      writeDraft(draft);
-+      pending.current = null;
-+      storageWarned.current = false;
-+      setLastSavedAt(draft.savedAt);
-+    };
-+    pending.current = save;
-     timer.current = window.setTimeout(() => {
-       try {
+-    if (timer.current) window.clearTimeout(timer.current);
+-    timer.current = window.setTimeout(() => {
+-      try {
 -        const prev = rawDraft(projectId);
--        // Passing a ref means the caller is authoritative: null is an intentional clear after
--        // the last timeline video was removed. Only callers without a cover ref inherit the
--        // previous draft value.
--        const cover = coverThumbRef ? coverThumbRef.current : prev?.coverThumb;
--        const videoDurationSec = firstNarrativeAsset(document)?.metadata.durationSec ?? prev?.videoDurationSec ?? null;
++    saver.schedule(
++      projectId,
++      (prev, savedAt) => {
+         // Passing a ref means the caller is authoritative: null is an intentional clear after
+         // the last timeline video was removed. Only callers without a cover ref inherit the
+         // previous draft value.
+         const cover = coverThumbRef ? coverThumbRef.current : prev?.coverThumb;
+         const videoDurationSec = firstNarrativeAsset(document)?.metadata.durationSec ?? prev?.videoDurationSec ?? null;
 -        const draft: StudioDraft = {
--          id: projectId,
--          ...(prev?.title ? { title: prev.title } : {}),
--          ...(cover ? { coverThumb: cover } : {}),
--          document,
--          comp: projectDocumentToComposition(document),
--          videoSig,
--          videoDurationSec,
++        return {
+           id: projectId,
+           ...(prev?.title ? { title: prev.title } : {}),
+           ...(cover ? { coverThumb: cover } : {}),
+@@ -368,21 +488,24 @@ export function useDraftAutosave(
+           comp: projectDocumentToComposition(document),
+           videoSig,
+           videoDurationSec,
 -          savedAt: Date.now(),
--          ...(() => {
--            const ctx = context;
--            return ctx && Object.keys(ctx).length ? { context: ctx } : {};
--          })(),
--        };
++          savedAt,
+           ...(() => {
+             const ctx = context;
+             return ctx && Object.keys(ctx).length ? { context: ctx } : {};
+           })(),
+         };
 -        writeDraft(draft);
 -        setLastSavedAt(draft.savedAt);
-+        save();
-       } catch {
+-      } catch {
 -        /* quota full / private mode: silent (a draft is a bonus, not a promise) */
-+        // Quota full or storage disabled: warn once and keep pending so leaving asks.
-+        if (!storageWarned.current) {
-+          storageWarned.current = true;
-+          warnStorageUnavailable();
-+        }
-       }
-     }, 1000);
-     return () => {
-       if (timer.current) window.clearTimeout(timer.current);
-     };
-   }, [comp, videoSig, projectId, document, contextRevision]);
+-      }
+-    }, 1000);
++      },
++      setLastSavedAt,
++    );
++  }, [comp, videoSig, projectId, document, contextRevision]);
 +  useEffect(() => {
-+    const leave = (event: BeforeUnloadEvent) => {
-+      try {
-+        pending.current?.();
-+      } catch {
-+        if (!storageWarned.current) {
-+          storageWarned.current = true;
-+          warnStorageUnavailable();
-+        }
-+        event.preventDefault();
-+      }
-+    };
++    const saver = saverRef.current!;
++    const leave = (event: BeforeUnloadEvent) => saver.onBeforeUnload(event);
 +    window.addEventListener('beforeunload', leave);
-+    return () => window.removeEventListener('beforeunload', leave);
+     return () => {
+-      if (timer.current) window.clearTimeout(timer.current);
++      window.removeEventListener('beforeunload', leave);
++      saver.dispose();
+     };
+-  }, [comp, videoSig, projectId, document, contextRevision]);
 +  }, []);
    return { lastSavedAt };
  }

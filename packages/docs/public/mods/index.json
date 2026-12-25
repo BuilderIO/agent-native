@@ -23,7 +23,7 @@
       "recipe": [
         {
           "file": "001-local.patch",
-          "digest": "576fe0a025090d80fc5d2d457e997a0a78417d6c067d4080d878bf850f5c5b6d"
+          "digest": "3cebbea0f2d9149b5edc9b689744e8e5322cc6a0dfb1d745bc1c4ee59c887379"
         }
       ]
     },
@@ -510,7 +510,12 @@
     {
       "id": "code-server",
       "name": "VS Code (OSS)",
-      "aliases": ["VS Code", "vscode", "Visual Studio Code", "Code OSS"],
+      "aliases": [
+        "VS Code",
+        "vscode",
+        "Visual Studio Code",
+        "Code OSS"
+      ],
       "repo": "coder/code-server"
     },
     {
@@ -577,7 +582,10 @@
     {
       "id": "vscode",
       "name": "VS Code",
-      "aliases": ["VS Code", "Visual Studio Code"],
+      "aliases": [
+        "VS Code",
+        "Visual Studio Code"
+      ],
       "repo": "microsoft/vscode",
       "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
       "recipe": []
