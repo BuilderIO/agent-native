@@ -42,17 +42,48 @@ export const audacity: AppGuide = {
       "**People still report crashes and lost work.** Audacity 4.0.2 brought back automatic saving while you record, but automatic recovery after a crash is only in the test version of 4.1. Export a WAV of anything you couldn’t do again.",
     ],
   },
-  headline: "Can Audacity replace Adobe Audition?",
-  body: "**For podcasts, voice-overs and interviews, yes.** Audacity’s manual walks you through recording a voice, reducing steady noise and saving an MP3. For a music bed, draw the volume on the clip. We lowered the theme while the narrator spoke.",
+  headline: "How does Audacity feel next to Adobe Audition?",
+  body: "**Audacity covers the main steps for podcasts, voice-overs and interviews.** Its manual explains recording a voice, reducing steady noise and saving an MP3. You can also draw volume changes straight onto a music clip to dip a theme under narration.",
   result:
-    "We could pick out a beep in the spectrogram in both apps. Audacity’s source code includes a Spectral Delete tool, but we only tried selecting the beep. If a noise overlaps the voice at the same pitch, removing both can spoil a word.",
-  snag: "Audacity’s 4.0.2 release notes list fixes for crashes and damaged projects. Version 4 makes a copy of an older project, but version 3 can’t open the new copy. Finish any project you need to share with a version 3 user before switching.",
+    "We could spot and select a beep in the spectrogram in both apps. Audacity’s source code includes a Spectral Delete tool, which we didn’t test. If a noise overlaps the voice at the same pitch, removing both can spoil a word.",
+  snag: "Version 4 converts an older project into a copy that version 3 can’t open. Finish any project you need to share with a version 3 user before moving it to version 4.",
   comparison: "Features",
   tradeoff:
     "Audacity covers the cleaning and cutting that most voice work needs. **Audition is still the better place for a big batch or a complicated mix.** It can run the same set of effects over a folder of files, and Audacity 4 has no macros yet. Audacity 4 also has no mixer window, so you balance tracks one at a time beside the timeline.",
   compatibility: {
     heading: "Can I open my Audition sessions in Audacity?",
-    body: "**Keep your Audition session for future edits.** We haven’t tried this transfer from Audition. When you export the mix from Audition, choose to save the tracks as separate files. Then drop them all at the start of a new Audacity project. Your cuts, fades and effects will be fixed in place, so keep the Audition session for anything you might need to change.\n\nIn the other direction, **all 20 short mono WAV recordings we edited in Audacity opened in Audition with the edits intact.** Audacity’s copies had very faint noise added outside the part we edited, too small to see in Audition’s normal view. The copies we edited the same way in SoundCraft didn’t have it.\n\nProjects from Audacity 3 open in version 4, but it doesn’t have time tracks or MIDI tracks yet.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Keep your original Audition session for future edits, because its cuts and effects won’t stay editable in Audacity.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Audition session",
+          cells: [
+            { status: "unknown", text: "Export tracks as audio" },
+            "We haven’t tested this transfer from Audition; export each track as its own audio file.",
+          ],
+        },
+        {
+          app: "WAV edits back to Audition",
+          cells: [
+            { status: "verified", text: "20 of 20 passed" },
+            "All 20 short mono WAV edits opened in Audition with edits intact, with very faint noise added outside the edited second, too small to see in Audition’s normal view.",
+          ],
+        },
+        {
+          app: "Audacity 3 project",
+          cells: [
+            { status: "partial", text: "Opens in 4 (one-way)" },
+            "Version 4 makes a copy that version 3 can’t open, and doesn’t have time tracks or MIDI tracks yet.",
+          ],
+        },
+      ],
+      caption:
+        "WAV check used 20 five-second mono recordings edited in Audacity 4.0.2 on Linux and inspected visually in Audition.",
+    },
+    body: "**Drop exported Audition tracks at the start of a new Audacity project** to line them up. The faint noise Audacity added didn’t appear in copies edited the same way in SoundCraft.",
     evidence: {
       label: "What changes between Audacity 3 and 4",
       href: "https://www.audacityteam.org/manual/audacity-3-to-4-transition-guide/",
@@ -81,7 +112,7 @@ export const audacity: AppGuide = {
       kind: "images",
       id: "sibilance",
       heading: "Can Audacity soften harsh S sounds?",
-      body: "**Yes, with the Tame sibilance mod from Apps & Mods.** Some voices and microphones make every S hiss. Select the voice, open Tame sibilance and choose Apply. It turns down only the high part of the sound, and only when it gets too loud, so the rest of the voice is left alone. Listen, and use Undo if it went too far. **It opens at full strength, as shown here, so turn Reduction down first.** The mod runs in the Agent-Native version of Audacity, which is for Macs with Apple silicon and only opens files from its own folder. Audition has a de-esser built in.",
+      body: "**Yes, with the Tame sibilance mod from Apps & Mods.** Some voices and microphones make every S hiss. The mod lowers only the harsh high frequencies when they spike, leaving the rest of the voice intact. **It starts at full strength, as shown here, so turn Reduction down before applying it** and listen back. The mod runs in the Agent-Native version of Audacity, which requires an Apple silicon Mac and only opens files inside its own folder. Audition includes a de-esser out of the box.",
       images: [
         {
           label: "Audacity with the Tame sibilance mod",
@@ -121,7 +152,7 @@ export const audacity: AppGuide = {
     ],
     [
       "Can Audacity record from a microphone or an old tape?",
-      "Yes. Audacity’s manual says to select your microphone in Audio setup and press R. For a tape, plug the player into your computer’s sound input or a small USB adapter and record that the same way. Get Audacity from its own site for this. We haven’t checked recording in the Agent-Native version.",
+      "Yes. Audacity’s manual says to select your microphone in Audio setup and press R. For a tape, plug the player into your computer’s sound input or a small USB adapter and record that the same way. Get Audacity from its own site for recording; we haven’t checked microphone recording in the Agent-Native version.",
       "Recording in Audacity",
       "https://www.audacityteam.org/manual/menu-bar/record/",
     ],
@@ -133,7 +164,7 @@ export const audacity: AppGuide = {
     ],
     [
       "Can Audacity change the speed without changing the voice?",
-      "Yes. Drag the lower edge handle of a clip to make it slower or faster. A percentage appears on the clip, and you can click it to type an exact number. Pitch has its own setting. What Audacity 4.0 can’t do is just play a file faster while you listen. That returns in 4.1.",
+      "Yes. Audacity’s manual describes stretching a clip on the timeline or entering an exact percentage for its speed. Pitch has its own setting. What Audacity 4.0 can’t do is play a file faster just for listening; that returns in 4.1.",
       "Changing speed in Audacity",
       "https://www.audacityteam.org/manual/clips/trim-and-stretch/",
     ],

@@ -251,7 +251,7 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
     rows: [
       [
         "Move a project",
-        "Choose + → Import beside a space or page. Import Markdown files as pages and CSV files as grids.",
+        "Choose + → Import beside a space or page. Markdown files become pages and CSV files become grids.",
         "Open the Markdown files and check links to other pages.",
         "Export the project as Markdown & CSV with subpages included.",
       ],

@@ -185,7 +185,7 @@ export const googlePhotos: GuideData = {
     ],
   },
   gridIntro:
-    "We confirmed 12 of these 16 features in full for Google Photos. For Immich, we confirmed five in full and seven in part. For Ente Photos, we confirmed nine in full and seven in part. **Google wins on search by question, editing and not needing care. Ente Photos wins on phone backup without a server of your own, and Immich wins on space and ownership.**",
+    "We confirmed 12 of these 16 features in full for Google Photos. For Immich, we confirmed five in full and seven in part. For Ente Photos, we confirmed nine in full and seven in part.",
   feedback: [
     {
       name: "Google Photos",

@@ -11,10 +11,33 @@ export const miroAlternatives: AlternativesGuide = {
   ],
   lead: "How much of a Miro workshop can you run for free? **Excalidraw** lets everyone sketch on the same board, while **Mermaid Live Editor** turns the steps you agree on into a diagram.",
   overview:
-    "**Excalidraw is the closer match for a brainstorm.** Excalidraw lists live collaboration in its free editor. A Mermaid Live Editor link gives each person a separate copy. If you need a timer and a vote, Miro lists both from Starter up.",
+    "The split is between running the workshop together and keeping its outcome editable. Excalidraw lists live collaboration in its free editor, so everyone sketches on the same board; a Mermaid Live Editor link gives each person a separate copy to change alone. Timer and voting, the parts that run the meeting itself, are Miro features from Starter up.",
   compatibility: {
     heading: "Can I keep editing a Miro board if I switch?",
-    body: "**Keep the original in Miro if you still need to move notes or change labels.** We haven’t tested this with Miro’s own files, because our test account could only join an existing Miro team.",
+    table: {
+      takeaway:
+        "Keep the original in Miro while anything still needs to move; plan to rebuild the live board.",
+      columns: ["Miro board", "What to expect"],
+      rows: [
+        {
+          app: "Excalidraw",
+          cells: [
+            { status: "unknown", text: "Not tested with Miro files" },
+            "Free Excalidraw keeps one drawing in the browser, so save a file per board. Tools for moving boards over are still on its roadmap.",
+          ],
+        },
+        {
+          app: "Mermaid Live Editor",
+          cells: [
+            { status: "missing", text: "Takes text, not boards" },
+            "You rebuild the steps as text. A link gives each person a separate copy to change alone.",
+          ],
+        },
+      ],
+      caption:
+        "We haven’t tested this with Miro’s own files, because our test account could only join an existing Miro team.",
+    },
+    body: "**Save a copy of the finished board for sharing**, then start the live drawing again in the new tool.",
     evidence: {
       label: "Excalidraw’s plans for migration tools",
       href: "https://plus.excalidraw.com/roadmap",
@@ -110,11 +133,11 @@ export const miroAlternatives: AlternativesGuide = {
       slides: [clipSlide(excalidrawPlan), clipSlide(excalidrawStroke)],
       review: {
         intro:
-          "Excalidraw opens with a short row of tools and room to draw. **You can move one step without redrawing the plan.** In our three-box flowchart, both arrows followed the middle box.",
+          "Excalidraw leaves most of the window to the drawing. **Move one step and its arrows move with it**, so a plan can be rearranged in the meeting without redrawing the connections.",
         good: [
           "**You can sketch together.** Excalidraw lists live collaboration for free. One user describes sketching with colleagues in real time.",
           "**The rough look keeps people talking about the idea.** One person who uses it a lot at work says it makes clear that a design is a draft. That’s handy when you want opinions, not approval.",
-          "**You can change the look of one step.** We turned the middle box blue and gave it straight edges and a plain font.",
+          "**You can change the look of one step.** Give one box a fill, straight edges or a plain font and the rest of the board keeps its hand-drawn look.",
         ],
         bad: [
           "**You’ll run the workshop yourself.** Excalidraw’s free plan doesn’t list voting or a timer, so you count hands and watch the clock.",
@@ -205,7 +228,7 @@ export const miroAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Mermaid Live Editor is a page split in two, with your text on one side and the drawing on the other. Type that the crew tells the gate, and two boxes with an arrow appear. **It feels more like writing a list than using a whiteboard.**",
+          "**It feels more like writing a list than using a whiteboard.** Your words sit on one side and the drawing on the other, so adding a step is editing a sentence, and the boxes place themselves.",
         good: [
           "**Changing a diagram is like fixing a sentence.** Add a step in the middle and everything else moves over to make room. You never nudge a box again.",
           "**Keep the Mermaid text with your notes.** GitHub’s documentation shows how a Mermaid block in a Markdown file displays as a diagram. You can update the diagram alongside the instructions.",

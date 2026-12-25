@@ -87,7 +87,7 @@ export const afterEffects: GuideData = {
         id: "mp4",
         name: "MP4 export",
         values: ["verified", "partial", "partial"],
-        note: "EffectCraft’s source code lists H.264 MP4 export. We couldn’t confirm it in the 0.26.0 web edition Get installs. HyperFrames’ rendering guide describes how to make an MP4 from the command line. We couldn’t confirm MP4 export in the HyperFrames editor Get installs.",
+        note: "EffectCraft’s source code lists H.264 MP4 export, but all three of our tries failed in the web edition, version 0.26.0. HyperFrames’ rendering guide describes how to make an MP4 from the command line. We couldn’t confirm MP4 export in the HyperFrames editor Get installs.",
         sources: [
           "https://helpx.adobe.com/after-effects/desktop/render-and-export/export-h-264-from-the-after-effects/exporting-h264-from-the-after-effects-render-queue.html",
           "https://github.com/storytold/effectcraft/blob/c9339144c4ed1c5fc58292273b1c2c81c6116b58/crates/project/src/render_queue.rs#L518-L522",

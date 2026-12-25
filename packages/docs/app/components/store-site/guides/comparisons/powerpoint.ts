@@ -46,7 +46,7 @@ export const powerpoint: GuideData = {
         id: "editable-pptx-files",
         name: "Edit PowerPoint files",
         values: ["verified", "verified", "missing"],
-        note: "DeckCraft opens and saves PPTX. We found no PowerPoint importer in Open Slide’s 2.6.0 source code. We dropped one PowerPoint file on Home and into an open deck. Chrome downloaded an identical copy each time. No slides were added.",
+        note: "DeckCraft opens and saves PPTX. We found no PowerPoint importer in Open Slide’s 2.6.0 source code. When we dropped in one PowerPoint file, no slides were added.",
         sources: [
           "https://support.microsoft.com/en-us/powerpoint/file-formats-that-are-supported-in-powerpoint",
           "https://github.com/storytold/deckcraft#readme",
@@ -114,7 +114,7 @@ export const powerpoint: GuideData = {
         id: "hidden-slides",
         name: "Skip or hide slides",
         values: ["verified", "verified", "mod"],
-        note: "Open Slide can’t do this itself. The Skip slides mod adds it, but only in the Agent-Native version of Open Slide. That’s why it counts as half in the features grade.",
+        note: "Open Slide can’t do this itself. The Skip slides mod adds it, but only in the Agent-Native version of Open Slide.",
         sources: [
           "https://learn.microsoft.com/en-us/office365/servicedescriptions/office-online-service-description/powerpoint-online#create-and-manage-slides",
           "https://github.com/storytold/deckcraft/blob/99f845c691382f9d6e38d224cd19b617ac49096d/docs/parity-checklist.md?plain=1#L85",
@@ -137,7 +137,7 @@ export const powerpoint: GuideData = {
         id: "print-handouts",
         name: "Print handouts",
         values: ["verified", "partial", "mod"],
-        note: "DeckCraft prints through a PDF. Choose handouts, then pick your printer in the PDF viewer that opens. Open Slide can’t do this itself. The Print handouts mod adds a page with room for notes, but only in the Agent-Native version. That’s why Open Slide counts as half in the features grade. In PowerPoint for Mac, File > Print offers handouts with 2, 3, 4, 6 or 9 slides per page. We saved a three-per-page handout as a PDF, with lines for notes beside each slide. We printed nothing on paper, and the other layouts were only seen in the menu.",
+        note: "DeckCraft prints through a PDF. Choose handouts, then pick your printer in the PDF viewer that opens. Open Slide can’t do this itself. The Print handouts mod adds a page with room for notes, but only in the Agent-Native version. In PowerPoint for Mac, File > Print offers handouts with 2, 3, 4, 6 or 9 slides per page. We saved a three-per-page handout as a PDF, with lines for notes beside each slide. We didn’t print on paper or try the other layouts.",
         sources: [
           "",
           "https://github.com/storytold/deckcraft/issues/607",
@@ -255,7 +255,7 @@ export const powerpoint: GuideData = {
     ],
     [
       "Can I open a PPTX without PowerPoint?",
-      "**Yes.** DeckCraft opens PPTX files on Mac, Windows and Linux. It has a browser version too, but that one is short of fonts, so use the desktop app. We found no PowerPoint importer in Open Slide’s 2.6.0 source code.",
+      "**Yes.** DeckCraft opens PPTX files on Mac, Windows and Linux. It has a browser version too, but that one is short of fonts, so use the desktop app. We found no way to open them in Open Slide.",
       "Formats DeckCraft opens",
       "https://github.com/storytold/deckcraft#readme",
     ],

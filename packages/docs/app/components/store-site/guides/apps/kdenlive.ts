@@ -7,14 +7,14 @@ export const kdenlive: AppGuide = {
   path: "/apps/reviews/kdenlive/",
   title: "Kdenlive review: Can it replace Premiere Pro in 2027?",
   description:
-    "Kdenlive suits people who make their own videos from start to finish. Keep Premiere Pro if clients send you its projects or you rely on After Effects.",
+    "Kdenlive is a free video editor with multicam, color wheels, scopes and captions. See what happens to a Premiere timeline when you open it there.",
   intro:
     "Kdenlive gives you a proper timeline, multicam and color wheels, and it never sends a bill. So what would you give up by leaving Premiere Pro, and can you trust it with a video that matters?",
   edition:
     "December 2026 · Kdenlive 26.12 · Seen on a Mac, also for Windows and Linux",
   choice: "A free, open-source video editor with room to grow",
   reason:
-    "Kdenlive gives you multicam, color wheels, scopes and captions without a subscription. Some editors report crashes, so keep a second copy of your project.",
+    "Kdenlive gives you multicam, color wheels, scopes and captions without a subscription, on Mac, Windows and Linux. Some editors report crashes, so keep a second copy of your project.",
   window: {
     src: "/store-preview/guides/kdenlive/main-kdenlive.webp",
     width: 3200,
@@ -58,7 +58,7 @@ export const kdenlive: AppGuide = {
   ],
   verdict: {
     intro:
-      "Kdenlive has the parts you’d expect from a paid editor: a bin of clips, a large preview, and a stack of tracks below. It’s a good home for videos you start and finish yourself, from a product demo to a documentary. Some editors report crashes, so try it on a short project before you take on a deadline.",
+      "Kdenlive covers the whole edit with no subscription: a bin of clips, a large preview, a stack of tracks, multicam, color and captions. The tradeoff appears with other people’s projects. None of the 12 Premiere Pro timelines we tried came back right. Some editors also report crashes, so start with a short project.",
     good: [
       "**It covers the whole edit.** Kdenlive’s manual takes you through trimming, switching between cameras, balancing color, adding captions and mixing sound, all in one free app. Nothing waits behind a paid version.",
       "**You can change computers and keep going.** Kdenlive runs on Windows, Mac and Linux. Premiere Pro doesn’t run on Linux, and Final Cut Pro only runs on Apple devices.",
@@ -99,7 +99,36 @@ export const kdenlive: AppGuide = {
   compatibility: {
     heading:
       "Can I bring my Premiere Pro or Final Cut Pro projects to Kdenlive?",
-    body: "**Keep the original project and footage.** We found no documented way to open a Premiere Pro project or a Final Cut Pro library directly in Kdenlive. Premiere Pro can export a timeline as OpenTimelineIO, and Kdenlive’s manual lists that format for import. None of the 12 timelines we exported from Premiere came back right after a small edit in Kdenlive. Nine already looked wrong when Kdenlive opened them, and the other three only failed back in Premiere, where their shots were smaller. Try a short scene and check the cuts, titles and sound against a reference movie before you switch.\n\n**Check the titles and color before handing off an edit.** When FilmCraft’s command-line tool opened one short film we exported from Kdenlive as OpenTimelineIO, the clips and music were in place. Three transitions became crossfades. The titles were empty, and Kdenlive had left out the color adjustments. For a client, send the finished video as well.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Try a short scene first and check cuts, titles and sound against a reference movie before moving a whole project.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Premiere Pro project or Final Cut Pro library",
+          cells: [
+            { status: "unknown", text: "No documented import" },
+            "We found no documented way to open a Premiere Pro project or a Final Cut Pro library directly in Kdenlive.",
+          ],
+        },
+        {
+          app: "Premiere timelines exported as OpenTimelineIO",
+          cells: [
+            { status: "missing", text: "0 of 12 intact" },
+            "None of the 12 timelines we exported from Premiere came back right after a small edit in Kdenlive. Nine already looked wrong on open; the other three failed back in Premiere, where their shots were smaller.",
+          ],
+        },
+        {
+          app: "Kdenlive edit as OpenTimelineIO, opened in FilmCraft",
+          cells: [
+            { status: "partial", text: "Titles and color lost" },
+            "We tried one short film with FilmCraft’s command-line tool. The clips and music were in place and three transitions became crossfades. The titles were empty, and Kdenlive had left out the color adjustments.",
+          ],
+        },
+      ],
+    },
+    body: "**Keep the original project and footage.** Premiere Pro can export a timeline as OpenTimelineIO, and Kdenlive’s manual lists that format for import. For a client, send the finished video as well.",
     evidence: {
       label: "How Kdenlive opens and saves timelines",
       href: "https://docs.kdenlive.org/en/user_interface/menu/file_menu.html",

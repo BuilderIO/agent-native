@@ -327,7 +327,39 @@ export const figmaAlternatives: AlternativesGuide = {
   },
   compatibility: {
     heading: "Can you send the design back to someone on Figma?",
-    body: "**Keep the original and send a separate copy.** OpenPencil recommends Save As and checking the copy in Figma, especially for complex designs. FigCraft’s documentation says its Figma export leaves out pattern fills and developer notes. Agent-Native Design can export images, but it can’t save a Figma file.",
+    table: {
+      takeaway: "Keep the original file and check the returned copy in Figma.",
+      columns: ["Saved back to Figma", "Clickable prototype", "What to expect"],
+      rows: [
+        {
+          app: "FigCraft",
+          cells: [
+            { status: "partial", text: "Export leaves out patterns" },
+            { status: "partial", text: "Playable, simpler" },
+            "Its Figma export leaves out pattern fills, comments and developer notes. The exported web page leaves out scrolling and overlays.",
+          ],
+        },
+        {
+          app: "OpenPencil",
+          cells: [
+            { status: "partial", text: "Complex designs can change" },
+            { status: "missing", text: "Screens can’t be linked yet" },
+            "Save As makes a separate Figma file with no conversion. Colors, text and parts of components can change in complex designs.",
+          ],
+        },
+        {
+          app: "Agent-Native Design",
+          cells: [
+            { status: "missing", text: "No Figma file save" },
+            { status: "verified", text: "Working web pages" },
+            "It exports pictures Figma can open as editable layers, not a Figma file you can send back and forth. Effects are approximated on import.",
+          ],
+        },
+      ],
+      caption:
+        "Outcomes follow each maker's documentation. We haven’t tested Figma imports in Agent-Native Design.",
+    },
+    body: "",
     evidence: {
       label: "OpenPencil’s note on Figma files",
       href: "https://openpencil.dev/reference/file-format",

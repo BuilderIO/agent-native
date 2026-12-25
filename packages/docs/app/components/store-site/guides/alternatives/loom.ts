@@ -12,7 +12,7 @@ export const loomAlternatives: AlternativesGuide = {
   ],
   lead: "What happens when you make your 26th walkthrough? **Loom** caps its free library at 25 videos. **Cap** gives you a native recorder with a local editor, and **Agent-Native Clips** lets you connect your own storage.",
   overview:
-    "**Try Cap if you want a native app with a full local editor, or Agent-Native Clips if you want free commercial use with storage you connect yourself.** Stay with Loom if you record on your phone or want someone else to look after the videos. Cap’s free plan is for personal use, so check its paid desktop license before recording work.",
+    "Cap is a native app with a full local editor, and Agent-Native Clips is free for commercial use with storage you connect yourself. Neither replaces Loom on a phone, and Loom still looks after the videos for you. Cap’s free plan is for personal use, so check its paid desktop license before recording work.",
   original: {
     intro:
       "Loom records your screen and camera, stores the video and gives you a link to send.",
@@ -184,6 +184,42 @@ export const loomAlternatives: AlternativesGuide = {
           },
         ],
       },
+    },
+  },
+  compatibility: {
+    heading: "Will your Loom videos open in Cap or Clips?",
+    table: {
+      takeaway: "Keep the original in Loom until you’ve checked the copy.",
+      columns: [
+        "Bring Loom videos in",
+        "Where videos are kept",
+        "What to expect",
+      ],
+      rows: [
+        {
+          app: "Cap",
+          cells: [
+            { status: "partial", text: "Importer on Cap Pro" },
+            "Your computer or Cap Cloud",
+            "Cap lists an importer for single videos and larger migrations and tells you to keep Loom until each import is checked complete. The free plan is for personal use only.",
+          ],
+        },
+        {
+          app: "Agent-Native Clips",
+          cells: [
+            { status: "partial", text: "Copies when Loom offers the MP4" },
+            "Storage you connect",
+            "This works for public Loom videos. If Loom doesn’t offer the file, the video keeps playing from Loom and can’t be edited in Clips. Loom's free Starter plan includes no downloads.",
+          ],
+        },
+      ],
+      caption:
+        "Import behavior comes from Cap's and Clips' documentation. We haven’t tried either import.",
+    },
+    body: "**Check the copy before you cancel Loom.** Play the moved video and try a trim. If it still plays from Loom, you don’t have your own copy yet.",
+    evidence: {
+      label: "Cap's guide to moving from Loom",
+      href: "https://cap.so/docs/migrating-to-cap",
     },
   },
   outside: [

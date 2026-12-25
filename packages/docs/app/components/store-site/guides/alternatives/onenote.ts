@@ -10,7 +10,7 @@ export const onenoteAlternatives: AlternativesGuide = {
   ],
   lead: "OneNote keeps typed notes and pen marks side by side. When you move a notebook to **NoteCraft** or **AFFiNE**, will the underlines still sit beneath the right words?",
   overview:
-    "**NoteCraft’s own desktop app feels closest to OneNote.** It turns notebooks into folders of files, but pen marks can shift. Keep the originals. AFFiNE suits a fresh start if you want to switch between writing on a page and sketching on a whiteboard.",
+    "NoteCraft’s own desktop app puts a OneNote-style notebook over ordinary folders, so your pages stay readable without it. Pen marks can shift in the move, and we found no way back to an editable OneNote notebook. AFFiNE is a fresh start rather than a move: writing and whiteboard on one page, with no notebook structure to carry over. Either way, the originals stay in OneNote until a moved page checks out.",
   original: {
     intro:
       "Microsoft OneNote organizes notes into notebooks, sections and pages. The web app is free with a Microsoft account.",
@@ -24,7 +24,7 @@ export const onenoteAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "OneNote feels like a ring binder with no lines on the paper. Open a notebook, pick a section and choose a page. OneNote saves as you work and syncs your notes across devices.",
+        "OneNote feels like a ring binder with no lines on the paper: notebooks, sections and pages, saved as you work and synced across devices.",
       good: [
         "**You can share a whole notebook.** Keep a project in OneDrive and give your team access to the same pages.",
         "**Handwriting and typing share the page.** You can sketch a diagram beside your notes or circle a detail by hand.",
@@ -57,7 +57,7 @@ export const onenoteAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "How can I share one page without sharing the notebook?",
-          a: "On a Mac, open the page and choose File, then Save as PDF. Send that copy. A link to a page works for people who already have access to the notebook.",
+          a: "Send a PDF copy of the page. A link to a page only reaches people who already have access to the notebook, so it does not share a page outside the team.",
           sources: [
             [
               "Save a OneNote page as a PDF on Mac",
@@ -128,7 +128,7 @@ export const onenoteAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Handwriting can land in the wrong place.** In the notebook we opened in the Mac app, underlines and highlights sat about two lines above their words on both pages we checked.",
-          "**Don’t click File in the Agent-Native version.** It stopped the app every time we tried, and anything you type after that is lost. We couldn’t export a notebook either.",
+          "**The File menu stopped working in one version.** In our Desktop test with NoteCraft 0.0.34, opening File stopped the app from responding. The menu worked in web version 0.0.42. We couldn’t export a notebook from that Desktop version either. NoteCraft’s own desktop app saves pages as files.",
           "**Keep a backup.** NoteCraft’s makers call it an early version. If you share a notebook, take turns editing because NoteCraft can’t merge changes.",
           "**Keep the OneNote originals.** We found a way to import OneNote sections, but no way to send an editable notebook back.",
         ],
@@ -251,6 +251,39 @@ export const onenoteAlternatives: AlternativesGuide = {
           },
         ],
       },
+    },
+  },
+  compatibility: {
+    heading: "Can you move a OneNote notebook to NoteCraft or AFFiNE?",
+    table: {
+      takeaway:
+        "Move a copy, and keep the OneNote original until you have compared it page by page.",
+      columns: ["OneNote notebook", "Back to OneNote", "What to expect"],
+      rows: [
+        {
+          app: "NoteCraft",
+          cells: [
+            { status: "partial", text: "5 of 5 converted in our test" },
+            { status: "missing", text: "No editable return found" },
+            "The import reported missing pictures or files in two notebooks. In the one we opened, underlines and highlights sat about two lines above their words on both pages we checked.",
+          ],
+        },
+        {
+          app: "AFFiNE",
+          cells: [
+            { status: "unknown", text: "Import listed as experimental" },
+            { status: "unknown", text: "Not tried" },
+            "AFFiNE has no notebooks split into sections. Try it with a copy, and expect to rebuild the order with folders, tags and links.",
+          ],
+        },
+      ],
+      caption:
+        "We found a way to import OneNote sections into NoteCraft, but no way to send an editable notebook back.",
+    },
+    body: "**Read NoteCraft’s import messages** and compare the pages you need with the originals.",
+    evidence: {
+      label: "NoteCraft’s guide to moving notes",
+      href: "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/how-to/move-your-notes.md",
     },
   },
   outside: [

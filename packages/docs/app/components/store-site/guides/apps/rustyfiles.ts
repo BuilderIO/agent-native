@@ -49,11 +49,39 @@ export const rustyfiles: AppGuide = {
   snag: "Watch the Return key. RustyFiles’ Mac keyboard shortcuts list Return for opening a file. In Finder it starts a rename.",
   comparison: "Features",
   tradeoff:
-    "RustyFiles lets you check a whole batch of new names before applying them. RustyFiles’ source code shows it can open existing Smart Folders.",
+    "RustyFiles lets you check a whole batch of new names before applying them. Its public code shows it can open existing Smart Folders.",
   performance: finderPerformance.summary,
   compatibility: {
     heading: "Using it beside Finder",
-    body: "Both apps show the same folders and the same color tags, so there’s nothing to import, and you can go back to Finder at any time.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway: "Check what arrived before deleting the originals.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Folders and color tags from Finder",
+          cells: [
+            { status: "verified", text: "Same in both apps" },
+            "Nothing to import, and Finder stays usable at any time.",
+          ],
+        },
+        {
+          app: "ZIP made in RustyFiles",
+          cells: [
+            { status: "partial", text: "Linked files left out" },
+            "RustyFiles left a linked file out of our ZIP, and we saw no message. A program in the same ZIP wouldn’t run after unpacking, so check apps and code projects before handing them off.",
+          ],
+        },
+        {
+          app: "Files moved between panes",
+          cells: [
+            { status: "verified", text: "Drag or menu" },
+            "Undo takes a wrong copy back. An open report lists actions that miss a file or stop partway.",
+          ],
+        },
+      ],
+    },
+    body: "**Keep a backup.** The Mac app is still in beta and needs macOS 26 or later.",
     evidence: {
       label: "RustyFiles’ documentation",
       href: "https://github.com/gelenmedya/rustyfiles#readme",
@@ -142,7 +170,7 @@ export const rustyfiles: AppGuide = {
         },
         {
           text: [
-            "Yes. Double-click a ZIP and look around. RustyFiles’ source code shows it can also copy out a single file.",
+            "Yes. Double-click a ZIP and look around. RustyFiles’ public code shows it can also copy out a single file.",
           ],
         },
         {
@@ -187,7 +215,7 @@ export const rustyfiles: AppGuide = {
         },
         {
           text: [
-            "What doesn’t: According to the rename code, you can change names in only one folder at a time.",
+            "What doesn’t: According to its public code, you can change names in only one folder at a time.",
           ],
         },
       ],
@@ -222,7 +250,7 @@ export const rustyfiles: AppGuide = {
         },
         {
           text: [
-            "What doesn’t: RustyFiles’ source code shows it skips folders it can’t open. Check the count of skipped folders before trusting the total.",
+            "What doesn’t: RustyFiles’ public code shows it skips folders it can’t open. Check the count of skipped folders before trusting the total.",
           ],
         },
       ],
@@ -320,7 +348,7 @@ export const rustyfiles: AppGuide = {
     bad: [
       "**RustyFiles left a linked file out of our ZIP, and we saw no message.** These links point to other files or folders. Without them, an app or a code project can stop working. An open report lists other actions that miss a file or stop partway. After a big copy, check the files at the destination before you delete the originals.",
       "**The Mac app is still in beta.** It needs macOS 26 or later.",
-      "**Keep Finder handy for AirDrop.** The Agent-Native version turns off nearby sharing. In the maker’s Mac download, we saw AirDrop under Send with Ferry when we right-clicked a file. We didn’t send one.",
+      "**AirDrop lives in Finder here.** The Agent-Native version turns off nearby sharing. In the maker’s Mac download, AirDrop shows under Send with Ferry when you right-click a file. We didn’t try sending a file.",
       "**Be careful where you download it.** Its maker warns that a lookalike site, rustyfiles.org, hands out a copy with a hidden cryptocurrency miner. Use Apps & Mods, rustyfiles.com, its GitHub page or another source its GitHub page lists. Check Apps & Mods (called Store in older versions) for updates.",
     ],
   },

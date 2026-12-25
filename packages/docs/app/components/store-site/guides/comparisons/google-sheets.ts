@@ -28,7 +28,7 @@ export const googleSheets: GuideData = {
         id: "cell-formulas",
         name: "Cell formulas",
         values: ["verified", "verified", "verified"],
-        note: "All three include spreadsheet formulas. Functions such as QUERY and GOOGLETRANSLATE belong to Google Sheets. GridCraft has FILTER and SORT, but in its command-line tool, some written for Google Sheets gave a wrong answer or an error. In Univer Sheets, nine formulas we tried on a small list gave the right answers.",
+        note: "All three include spreadsheet formulas. Functions such as QUERY and GOOGLETRANSLATE belong to Google Sheets. GridCraft has FILTER and SORT, but in its command-line tool, some written for Google Sheets gave a wrong answer or an error. Nine formulas on a small list gave the right answers in Univer Sheets.",
         sources: [
           "https://support.google.com/docs/table/25273?hl=en",
           `${GRIDCRAFT}function-parity.md`,
@@ -107,7 +107,7 @@ export const googleSheets: GuideData = {
         name: "PivotTables",
         values: ["verified", "partial", "mod"],
         mod: "Quick pivot",
-        note: "A PivotTable sums up a long list by group. A simple one we made in GridCraft’s Mac app gave the right totals. GridCraft doesn’t support calculated items. Univer Sheets can make a one-time summary with the Quick pivot mod.",
+        note: "A PivotTable sums up a long list by group. A simple PivotTable in GridCraft’s Mac app gave the right totals. GridCraft doesn’t support calculated items. Univer Sheets can make a one-time summary with the Quick pivot mod.",
         sources: [
           "https://support.google.com/docs/answer/1272900?hl=en",
           `${GRIDCRAFT}target-app-parity.md`,

@@ -14,7 +14,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
   ],
   lead: "Do you use OmniGraffle to place every shape yourself or to arrange a tangle of connections? **Excalidraw** and **Graphviz Online** each take on one of those jobs in a browser.",
   overview:
-    "**Excalidraw lets you place each box by hand.** Graphviz Online draws a network from a list of connections. OmniGraffle’s Mac app combines automatic layout with precise adjustments, and it’s the one to keep if a drawing needs a scale.",
+    "Excalidraw lets you place each box by hand; Graphviz Online draws a network from a list of connections. OmniGraffle’s Mac app combines automatic layout with precise adjustments and a drawing scale. Think about whether you place steps by hand, untangle connections or draw plans to measure. Then check what happens to your existing files, because Excalidraw can’t open them.",
   original: {
     intro:
       "OmniGraffle is a precise drawing app for diagrams, wireframes and plans on the Mac, iPhone and iPad.",
@@ -117,11 +117,11 @@ export const omnigraffleAlternatives: AlternativesGuide = {
   apps: {
     excalidraw: {
       intro:
-        "Excalidraw is a free browser whiteboard for drawing with colleagues on other computers. It gets a D overall because we found no way to open OmniGraffle files in it.",
+        "Excalidraw is a free browser whiteboard for drawing with colleagues on other computers. It cannot open OmniGraffle files, so a switch means redrawing, not converting.",
       slides: [clipSlide(excalidrawPlan)],
       review: {
         intro:
-          "Excalidraw opens with one short row of tools across the top. **Most of the window belongs to the drawing.** Select a box and the choices for its lines, fill and lettering appear beside it.",
+          "**Most of the window belongs to the drawing.** The tools stay in one short row, and a selected box brings its own line, fill and lettering choices beside it, so the plan fills the screen.",
         good: [
           "**You can start without an account.** Excalidraw also lists live collaboration in the free editor.",
           "**Arrows follow the boxes.** Move a step to another row and the attached lines move with it.",
@@ -251,7 +251,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I make a Graphviz map from a spreadsheet?",
-            a: 'Yes, with a small formula. Put the two linked names in two columns, then use a third column to join them with an arrow, like "London" -> "Rome". Type digraph { above that column and } below it, paste it all in, and you have a map.',
+            a: 'Yes, a spreadsheet can write the connection list for you. Two columns name the linked places and a third joins them, like "London" -> "Rome"; wrapped in digraph { … } that is a DOT map you can paste into Graphviz Online.',
             sources: [
               [
                 "Graphviz on its language",
@@ -278,6 +278,43 @@ export const omnigraffleAlternatives: AlternativesGuide = {
           },
         ],
       },
+    },
+  },
+  compatibility: {
+    heading: "Can you keep editing an OmniGraffle drawing if you switch?",
+    table: {
+      takeaway:
+        "Keep the OmniGraffle file if the drawing still needs to change; treat the move as a redraw.",
+      columns: [
+        "OmniGraffle file",
+        "Exported drawing / DOT list",
+        "What to expect",
+      ],
+      rows: [
+        {
+          app: "Excalidraw",
+          cells: [
+            { status: "missing", text: "Cannot open OmniGraffle files" },
+            { status: "missing", text: "Our SVG arrived as one flat picture" },
+            "Shapes in that picture cannot be edited.",
+          ],
+        },
+        {
+          app: "Graphviz Online",
+          cells: [
+            { status: "unknown", text: "No DOT export found in OmniGraffle" },
+            { status: "partial", text: "Takes DOT text only" },
+            "You can’t drag boxes in Graphviz Online. Change the DOT text or try another layout. The one DOT file we tried in OmniGraffle, without an account, didn’t open.",
+          ],
+        },
+      ],
+      caption:
+        "OmniGraffle lists support for DOT files, but we couldn’t verify a way to send editable diagrams in the other direction.",
+    },
+    body: "**Export a finished PDF or picture for readers** whenever the original must stay editable.",
+    evidence: {
+      label: "Excalidraw’s plans for migration tools",
+      href: "https://plus.excalidraw.com/roadmap",
     },
   },
 };

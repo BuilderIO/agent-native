@@ -10,7 +10,7 @@ export const appsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I read an old Outlook archive without reconnecting the account?",
-      "**Standalone MailCraft 0.17.1 can import a .pst archive.** Choose File → Open & Export → Import a .pst File. You’ll see messages saved in the archive. New mail still requires an account connection.",
+      "**Standalone MailCraft 0.17.1 can import a .pst archive.** Check that the old messages appear before you delete anything. New mail still requires an account connection.",
       "MailCraft’s supported files",
       "https://github.com/UCSLabs/mailcraft/tree/v0.17.1#readme",
     ],
@@ -86,7 +86,7 @@ export const appsQuestions: Record<string, Question[]> = {
     ],
     [
       "How can I tell if Open WebUI imported my ChatGPT conversations?",
-      "**Look for a chat where you regenerated a reply.** Check whether you can still switch between the answers before importing conversations.json again under Settings → Data Controls → Import Chats. We checked that a new Open WebUI chat survived a reload. We haven’t verified ChatGPT imports.",
+      "**Look for a chat where you regenerated a reply.** Check whether you can still switch between the answers before importing conversations.json again. We haven’t tested importing ChatGPT conversations.",
       "Open WebUI’s import instructions",
       "https://docs.openwebui.com/features/chat/files-import-export#import-chats",
     ],
@@ -138,7 +138,7 @@ export const appsQuestions: Record<string, Question[]> = {
   "google-chrome": [
     [
       "What if Brave doesn’t list my Chrome profile?",
-      "**Export a bookmarks HTML file from Chrome.** In Bookmark Manager, open the three-dot menu and choose Export bookmarks. In the Brave window opened from Apps & Mods (called Store in older versions), choose Bookmarks → Import Bookmarks and Settings and select the HTML file. This copies your bookmarks once.",
+      "**Export a bookmarks HTML file from Chrome and import it in Brave.** This copies your bookmarks once; new bookmarks will not sync automatically between the two browsers.",
       "Chrome’s bookmark export instructions",
       "https://support.google.com/chrome/answer/96816?hl=en",
     ],
@@ -156,7 +156,7 @@ export const appsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I bring over just my Chrome bookmarks?",
-      "**Open Brave in Apps & Mods (called Store in older versions) first.** It uses a separate profile. Choose Bookmarks → Import Bookmarks and Settings, select your Chrome profile and leave only bookmarks checked. Verify a nested folder in that Brave window.",
+      "**Import only bookmarks from your Chrome profile into Brave.** Brave uses a separate profile, so leave only bookmarks checked and verify a nested folder afterwards.",
       "Brave’s bookmark import guide",
       "https://support.brave.app/hc/en-us/articles/360019782291-How-do-I-import-or-export-browsing-data",
     ],
@@ -168,7 +168,7 @@ export const appsQuestions: Record<string, Question[]> = {
     ],
     [
       "What if a checkout page stops working in Brave?",
-      "**Try changing Shields for that site.** Click the lion in the address bar to see what Brave blocked. If you pause Shields to test the page, turn them back on afterward.",
+      "**Try changing Shields for that site.** Check what Brave blocked for the page, and turn protection back on after testing.",
       "Brave Shields controls",
       "https://brave.com/shields/",
     ],
@@ -282,7 +282,7 @@ export const appsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I have a teammate check a reply before I send it?",
-      "**Yes, but they can only read it.** Send them a link to the draft. Turn the link off before you send the email. We could turn the link off while the draft was still unsent. Shared drafts don’t take comments, so they’ll need to get back to you some other way.",
+      "**Yes, but they can only read it.** Send them a link to the draft, and turn the link off before you send the email. Shared drafts don’t take comments, so they’ll need to get back to you some other way.",
       "About Agent-Native Mail",
       "/apps/store/mail/",
     ],
@@ -352,7 +352,7 @@ export const appsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I limit access to one walkthrough?",
-      "**Open Share → General access** in Clips and limit viewing to invited people. Review who already has access, remove anyone who no longer needs it and invite the intended viewers. Check the sharing link before sending it.",
+      "**Yes. Open Share → General access** and limit viewing to invited people. Review who already has access, remove anyone who no longer needs it and invite the intended viewers. Check the sharing link before sending it.",
       "How the Clips template handles sharing",
       "https://github.com/BuilderIO/agent-native/blob/ba8ae9568069da3ef9a730ed445c408920cb4a9b/templates/clips/app/components/player/share-dialog.tsx#L216-L250",
     ],
@@ -460,7 +460,7 @@ export const appsQuestions: Record<string, Question[]> = {
     ],
     [
       "How can I tell whether a portrait mask survived the move to PhotoCraft?",
-      "**Open a PSD copy and paint on the mask.** Check the hair against light and dark backgrounds. Our Mac test used a mask created in PhotoCraft. It stayed editable in a .pcraft file, but that doesn’t establish how a PSD mask will import.",
+      "**Open a PSD copy and paint on the mask.** Check the hair against light and dark backgrounds. A mask we made in PhotoCraft’s Mac app stayed editable in a .pcraft file. We haven’t tested whether a mask in an imported PSD does too.",
       "PhotoCraft’s PSD and mask support",
       "https://github.com/storytold/photocraft/blob/3d66f4ef4448acd3ff969884df052d4b8cacf2f7/docs/file-format-parity.md",
     ],
@@ -504,7 +504,7 @@ export const appsQuestions: Record<string, Question[]> = {
     ],
     [
       "Why does an order look deleted when it’s still in the database?",
-      "**Check for a partial results warning.** The Compare results mod compares only loaded rows. When we gave its comparison code just the first row of the second result, order 42 appeared removed. Load all rows in both tabs and compare again with id as the key.",
+      "**Check for a partial results warning.** The Compare results mod compares only loaded rows, so an order that hasn’t loaded yet can look removed. Load all rows in both tabs and compare again with id as the key.",
       "How we checked the comparison",
       "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/sql/compare-results.md",
     ],

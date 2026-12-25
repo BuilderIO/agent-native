@@ -22,13 +22,13 @@ export const lucidchart: GuideData = {
       {
         id: "place-shapes",
         name: "Put a shape exactly where you want it",
-        values: ["verified", "verified", "partial", "unknown"],
-        note: "In Mermaid Live Editor, you can type a row and column for a box, but you can’t drag it. We couldn’t verify whether you can position a table by hand in drawDB.",
+        values: ["verified", "verified", "partial", "verified"],
+        note: "In Mermaid Live Editor, you can type a row and column for a box, but you can’t drag it. In drawDB, you drag a table where you want it, and its position is saved.",
         sources: [
           "https://lucid.co/diagram/flowchart",
           "https://github.com/excalidraw/excalidraw",
           "https://mermaid.js.org/syntax/grid-layout.html",
-          "",
+          "https://github.com/drawdb-io/drawdb/blob/a72a92dfa6bf6d0a732d05a3d70eeb83fb19b7ef/src/components/EditorCanvas/Canvas.jsx#L457-L507",
         ],
         tested: [1],
       },
@@ -71,13 +71,13 @@ export const lucidchart: GuideData = {
       {
         id: "comments",
         name: "Comments",
-        values: ["verified", "partial", "missing", "unknown"],
-        note: "Excalidraw’s comments need Plus. drawDB’s pages don’t say.",
+        values: ["verified", "partial", "missing", "partial"],
+        note: "Excalidraw’s comments need Plus. In drawDB’s open-source version, you can add notes to a diagram and a comment to a table, but there are no replies.",
         sources: [
           "https://help.lucid.co/hc/en-us/articles/360056903132-Lucid-Plans",
           "https://plus.excalidraw.com/pricing",
           "https://github.com/mermaid-js/mermaid-live-editor",
-          "https://www.drawdb.app/pricing",
+          "https://github.com/drawdb-io/drawdb/blob/a72a92dfa6bf6d0a732d05a3d70eeb83fb19b7ef/src/components/EditorSidePanel/TablesTab/TableInfo.jsx#L305-L353",
         ],
       },
       {
@@ -169,13 +169,13 @@ export const lucidchart: GuideData = {
       {
         id: "from-text",
         name: "Turn Mermaid text into a diagram",
-        values: ["partial", "verified", "verified", "unknown"],
-        note: "Lucidchart needs a paid plan for this. We couldn’t verify whether drawDB opens Mermaid text.",
+        values: ["partial", "verified", "verified", "missing"],
+        note: "Lucidchart needs a paid plan for this. drawDB can save a diagram as Mermaid text, but it can’t turn Mermaid text into a diagram. It opens SQL, DBML and JSON instead.",
         sources: [
           "https://help.lucid.co/hc/en-us/articles/29549366940948-Diagram-as-code-with-Mermaid-in-Lucidchart",
           "https://github.com/excalidraw/excalidraw",
           "https://github.com/mermaid-js/mermaid-live-editor",
-          "",
+          "https://github.com/drawdb-io/drawdb/blob/a72a92dfa6bf6d0a732d05a3d70eeb83fb19b7ef/src/components/EditorHeader/ControlPanel.jsx#L1394-L1493",
         ],
         tested: [1, 2],
       },
@@ -254,13 +254,13 @@ export const lucidchart: GuideData = {
       {
         id: "phone",
         name: "Edit on a phone or tablet",
-        values: ["partial", "verified", "unknown", "unknown"],
-        note: "Lucidchart’s iPhone and iPad app needs the Team plan. Excalidraw’s code lets you select and drag shapes on phones and tablets. We couldn’t verify mobile editing in Mermaid Live Editor or drawDB.",
+        values: ["partial", "verified", "unknown", "partial"],
+        note: "Lucidchart’s iPhone and iPad app needs the Team plan. Excalidraw’s code lets you select and drag shapes on phones and tablets. We haven’t confirmed mobile editing in Mermaid Live Editor. We emulated touch in drawDB on a tablet and a phone. We could drag a table on the tablet but saw no movement on the phone. A scripted rename survived a reload on both.",
         sources: [
           "https://help.lucid.co/hc/en-us/articles/16287878424852-Use-Lucidchart-on-the-iOS-mobile-app",
           "https://github.com/excalidraw/excalidraw/blob/master/packages/excalidraw/components/App.tsx#L7986-L8000",
           "",
-          "",
+          "https://github.com/drawdb-io/drawdb/blob/a72a92dfa6bf6d0a732d05a3d70eeb83fb19b7ef/src/components/EditorCanvas/Canvas.jsx#L944-L957",
         ],
       },
       {

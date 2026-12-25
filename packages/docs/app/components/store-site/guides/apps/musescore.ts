@@ -7,12 +7,12 @@ export const musescore: AppGuide = {
   path: "/apps/reviews/musescore/",
   title: "MuseScore Studio review: Can it replace Sibelius in 2027?",
   description:
-    "MuseScore Studio lets you write and print parts for free, even for an orchestra. Keep Sibelius if a publisher needs .sib files or your players already have their parts.",
+    "MuseScore Studio writes full scores with linked parts you can print and export for free, at orchestra size. See what happens to an old Sibelius score on the way in.",
   edition:
     "Tested December 2026 · MuseScore Studio 4.7.8 on a Mac with Apple silicon",
   choice: "A free, open-source notation app for ensembles of any size",
   reason:
-    "MuseScore Studio gives you a full score, linked parts and the export formats you’ll need without a paid edition. It suits new music better than old Sibelius files.",
+    "MuseScore Studio gives you a full score, linked parts and the export formats you’ll need without a paid edition, on Mac, Windows and Linux.",
   window: {
     src: "/store-preview/guides/musescore/score-musescore.webp",
     width: 2200,
@@ -33,7 +33,7 @@ export const musescore: AppGuide = {
   ],
   verdict: {
     intro:
-      "MuseScore Studio is a clean page of music with the tools tucked away until you want them. You enter notes from the keyboard, hear them played back, and make every player’s part from the same score. If you know Sibelius, the page will look familiar and your fingers will need some time to catch up.",
+      "MuseScore Studio is a clean page of music with the tools tucked away until you want them: keyboard note entry, playback as you write, and every player's part from the same score, free at orchestra size. The tradeoffs are old .sib files (MusicXML only), manual page turns, and a note-value key layout that differs from Sibelius.",
     good: [
       "**Nothing is held back for a paid edition.** Orchestra-sized scores, linked parts, PDFs, audio and MusicXML are all in the one free app. The free Sibelius stops at eight staves and can’t export a PDF.",
       "**You can hear the score as you write.** One musician especially liked hearing notes as they entered them. That’s useful for catching a wrong pitch before rehearsal.",
@@ -55,7 +55,36 @@ export const musescore: AppGuide = {
     "**You can write for a full orchestra and export the players’ parts for free.** Avid’s reference guide lists a limit of eight staves for Sibelius First. The advantage of Sibelius Ultimate comes at print time. It can place page breaks at rests. In MuseScore Studio the Check page turns mod shows you where to look, and you move the breaks yourself.",
   compatibility: {
     heading: "Can I bring my Sibelius scores with me?",
-    body: "**Export MusicXML while you still have access to Sibelius Artist or Ultimate.** Avid’s reference guide says Sibelius First can open MusicXML but can’t export it. Keep the .sib file and a printout of each part. When you open the MusicXML in MuseScore Studio, compare notes, expression marks and page turns against the printout before handing out copies.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Export MusicXML while you still have access to Sibelius Artist or Ultimate.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: ".sib scores",
+          cells: [
+            { status: "missing", text: "No direct open" },
+            "MuseScore Studio can’t open a .sib file directly. Export MusicXML from Sibelius Artist or Ultimate; Avid’s reference guide says Sibelius First can open MusicXML but can’t export it.",
+          ],
+        },
+        {
+          app: "MusicXML opened in MuseScore Studio",
+          cells: [
+            { status: "partial", text: "Compare against the printout" },
+            "Expression marks and page turns need checking: in an imported quartet, “sempre” overlapped “pp”. We haven’t tested whether Sibelius reopens scores edited in MuseScore Studio, because the trial didn’t activate in our setup.",
+          ],
+        },
+        {
+          app: "New scores written in MuseScore Studio",
+          cells: [
+            { status: "verified", text: "Parts, PDF and MusicXML included" },
+            "A full score makes linked parts for each player, with PDF, audio and MusicXML export in the free app.",
+          ],
+        },
+      ],
+    },
+    body: "**Keep the .sib file and a printout of each part.** When you open the MusicXML, compare notes, expression marks and page turns against the printout before handing out copies.",
     evidence: {
       label: "What MuseScore Studio keeps from a MusicXML file",
       href: "https://handbook.musescore.org/en_gb/file-management/working-with-musicxml-files",

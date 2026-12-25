@@ -82,7 +82,7 @@ export const solidworks: GuideData = {
         id: "interference",
         name: "Checks for parts that collide",
         values: ["verified", "verified", "partial"],
-        note: "SolidCraft documents interference checks for solid parts. Its STEP guide says those checks skip open surfaces. FreeCAD on Linux showed where two selected parts overlapped when we used Intersection.",
+        note: "SolidCraft documents interference checks for solid parts; its STEP guide says those checks skip open surfaces. FreeCAD on Linux showed where two selected parts overlapped with Intersection.",
         sources: [
           "https://help.solidworks.com/2025/english/SolidWorks/sldworks/c_Interference_Detection.htm",
           "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/assemblies.md",
@@ -176,7 +176,7 @@ export const solidworks: GuideData = {
         id: "iges-files",
         name: "IGES files",
         values: ["verified", "verified", "verified"],
-        note: "A script inside FreeCAD on Linux imported both IGES files as faces. We checked that those surfaces could move and survive a save. We didn’t get solid parts.",
+        note: "Both IGES files we tried imported as faces in FreeCAD on Linux. Those surfaces could move and survive a save, but they did not become solid parts.",
         sources: [
           "https://help.solidworks.com/2024/english/SolidWorks/sldworks/c_IGES_Files_igs_iges.htm?id=18.16.16",
           "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",
@@ -222,7 +222,7 @@ export const solidworks: GuideData = {
         id: "ai-assistant",
         name: "An AI assistant can build parts",
         values: ["partial", "verified", "partial"],
-        note: "SOLIDWORKS documents adding holes from a description. We couldn’t confirm a whole part from a prompt. SolidCraft documents connecting your own assistant in its desktop app. Users describe modeling with AI in SolidCraft. FreeCAD’s Robust MCP Bridge needs a separate server. We haven’t tried AI modeling in any of the three.",
+        note: "SOLIDWORKS documents adding holes from a description, but we couldn’t confirm a whole part from a prompt. SolidCraft documents connecting your own assistant in its desktop app, and users describe modeling with AI there. FreeCAD’s Robust MCP Bridge needs a separate server. We haven’t tried AI modeling in any of the three.",
         sources: [
           "https://blogs.solidworks.com/products/solidworks/ai-purpose-built-for-the-way-engineers-work-whats-new-in-solidworks-ai-r2026x-fd04/",
           "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/agent-chat.md",
@@ -232,7 +232,7 @@ export const solidworks: GuideData = {
     ],
   },
   gridIntro:
-    "**The biggest differences come after you draw a part.** SolidCraft’s file guide lists two formats for 3D printing, STL and 3MF. FreeCAD on Linux can also plan cuts for a mill. If the next person needs your original SOLIDWORKS sketches or mates, a STEP export won’t carry them. We graded SOLIDWORKS on its Standard plan. Product renders need Professional or Premium, so they count for half a point.",
+    "**The biggest differences come after you draw a part.** SolidCraft’s file guide lists two formats for 3D printing, STL and 3MF. FreeCAD on Linux can also plan cuts for a mill. If the next person needs your original SOLIDWORKS sketches or mates, a STEP export won’t carry them. Product renders need Professional or Premium, so they count for half a point.",
   feedback: [
     {
       name: "SOLIDWORKS",

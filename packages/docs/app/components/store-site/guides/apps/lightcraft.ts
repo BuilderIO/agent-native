@@ -8,7 +8,7 @@ export const lightcraft: AppGuide = {
   path: "/apps/reviews/lightcraft/",
   title: "LightCraft review: Can it replace Lightroom in 2027?",
   description:
-    "LightCraft suits people who edit now and then on one computer. Keep Lightroom for paid work, phone editing or edits that must keep the same colors.",
+    "LightCraft has a familiar Lightroom layout. Large RAW exports crashed in the web edition we tested, so we’ve paused Get for now.",
   intro:
     "LightCraft puts the photos, ratings and sliders where a Lightroom user would look for them. But will your favorite RAW files still look the same?",
   edition:
@@ -16,7 +16,7 @@ export const lightcraft: AppGuide = {
   choice:
     "A free, open-source Lightroom alternative for Mac, Windows and Linux",
   reason:
-    "LightCraft works much like Lightroom, keeps your photos on your own computer and costs nothing. It suits people who edit now and then and don't need Lightroom's exact colors.",
+    "LightCraft works much like Lightroom, keeps your photos on your own computer and costs nothing. Its makers say it estimates RAW color for many cameras, so your photos may not match Lightroom’s.",
   window: {
     src: "/store-preview/guides/lightroom/edit-lightcraft.webp",
     width: 2160,
@@ -25,14 +25,14 @@ export const lightcraft: AppGuide = {
   },
   verdict: {
     intro:
-      "LightCraft sets out to be a free Lightroom, and it looks the part. It suits someone with a folder of photos on one computer who doesn't want to pay $11.99 a month to edit a few of them. It suits you less if you shoot RAW and love how Lightroom makes those files look. In the web edition, version 0.23.0, we edited one RAW photo at a time from nine Canon, Nikon, Sony and Fujifilm cameras. All five photos up to 42 megapixels exported at full size individually. In our test, LightCraft 0.23.0 exported batches of 12 and 20 RAW photos of up to 30 megapixels. Batches with a 42-megapixel photo crashed in 6 of 8 tries, and a single photo of 45 megapixels or more crashed every time. Our edits were still there when we opened it again. LightCraft’s Mac app, version 0.23.0, opened our Canon RAW photos. We’ve paused Get for LightCraft until the crash is fixed.",
+      "LightCraft gives you Lightroom's layout on one computer, with your originals left in place and no $11.99 monthly fee. The tradeoffs are RAW colors that can differ from Lightroom’s and exports that can crash. In the web edition, version 0.23.0, all five RAW photos up to 42 megapixels exported at full size one at a time, and so did batches of 12 and 20 up to 30 megapixels. Batches with a 42-megapixel photo crashed in 6 of 8 tries, and a single photo of 45 megapixels or more crashed every time. Our edits were still there when we opened it again. The Mac app, version 0.23.0, opened our Canon RAW photos. We’ve paused Get for LightCraft until the crash is fixed.",
     good: [
       "**You can check focus on two shots at once.** In LightCraft for Mac, zoom in on one photo and the other follows. You can rate your pick without leaving the comparison.",
       "**The desktop app can read Lightroom presets.** Its makers say it accepts both .xmp and .lrtemplate files. Check the color afterwards, especially if the preset needs a separate profile.",
       "**Your originals stay put.** LightCraft’s makers say the desktop app saves your edits separately on your computer.",
     ],
     bad: [
-      "**Exporting RAW photos crashed the web edition.** It crashed in 6 of 8 batches with a 42-megapixel photo and on every single export from 45 megapixels up.",
+      "**Exporting RAW photos crashed the web edition.** It crashed in 6 of 8 batches with a 42-megapixel photo and on every single export from 45 megapixels up. In a separate test, five tries at exporting 20 large RAW photos together left us no files. A batch of 14 smaller photos worked both times.",
       "**Check the colors in RAW photos.** LightCraft’s makers say it estimates color for many cameras from the JPEG inside the RAW file. Matching Lightroom’s slider settings can give you a different picture.",
       "**Check what the automatic masks select.** On a lake photo in the web edition, Sky included part of the mountains and Subject selected a soft patch in the middle.",
       "**You need your own backup.** LightCraft has no cloud library or shared web albums. Keep Lightroom if you want to start an edit on your phone and finish it on a laptop.",
@@ -79,7 +79,42 @@ export const lightcraft: AppGuide = {
     "In LightCraft for Mac we compared photos, rated them and darkened a sky with a gradient. **Lightroom adds phone editing, cloud sync and shared web albums.** If you use those every day, switching means changing how you organize and share your work.",
   compatibility: {
     heading: "Will your RAW photos look right in LightCraft?",
-    body: "**Try exporting your own RAW photos first.** On December 24, 2026, we tried one RAW photo at a time in LightCraft 0.23.0 inside Agent-Native Desktop. We raised the exposure by one stop and exported at full size. All five photos up to 42 megapixels exported at full size individually. The 42-megapixel photo also went into eight batches. Six of those exports crashed. The four from 45 to 60 megapixels crashed LightCraft during the export, without a message. Those came from a Nikon D850, a Canon EOS R5, a Fujifilm GFX 50R and a Sony a7R IV. The earlier web edition, 0.22.0, crashed with every RAW photo we tried.\n\n**Check your camera and the kind of RAW file it saves.** LightCraft’s makers verified files from 557 of the 1,446 camera models on Adobe’s list for version 0.23.0. They say Nikon High Efficiency files, uncompressed files from a few Nikon models, and compressed Olympus and OM System files open only as previews.\n\n**Compare the color with a finished photo.** We opened the same Canon RAW files in Lightroom and LightCraft for Mac. Matching the sliders didn’t give us identical pictures. Keep your original edits until you’re happy with the results.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Try exporting your own RAW photos one at a time first, and keep your Lightroom edits until you’re happy with the color.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "RAW photos exported singly (web edition)",
+          cells: [
+            { status: "partial", text: "Full size up to 42 MP" },
+            "In version 0.23.0, all five photos up to 42 megapixels exported at full size. All four from 45 to 60 megapixels crashed it without a message. They came from a Nikon D850, a Canon EOS R5, a Fujifilm GFX 50R and a Sony a7R IV.",
+          ],
+        },
+        {
+          app: "RAW batches (web edition)",
+          cells: [
+            {
+              status: "partial",
+              text: "Batches with a 42 MP photo crashed in 6 of 8 tries",
+            },
+            "Batches of 12 and 20 photos up to 30 megapixels exported. Leave larger photos out of a batch.",
+          ],
+        },
+        {
+          app: "Lightroom presets (.xmp / .lrtemplate)",
+          cells: [
+            {
+              status: "unknown",
+              text: "Read by the desktop app, per its makers",
+            },
+            "LightCraft’s makers say it accepts both kinds of file. In the web edition, no file picker appeared when we chose Import Profiles & Presets. Check the color afterwards, especially presets that need a separate profile.",
+          ],
+        },
+      ],
+    },
+    body: "**Check your camera and the kind of RAW file it saves.** LightCraft’s makers verified files from 557 of the 1,446 camera models on Adobe’s list for version 0.23.0. They say some Nikon, Olympus and OM System files open only as previews. When we matched Lightroom’s sliders on the same Canon RAW files, the pictures weren’t identical.",
     evidence: {
       label: "What LightCraft's makers say about RAW files",
       href: "https://github.com/storytold/lightcraft/blob/v0.23.0/docs/raw-parity.md",
@@ -249,7 +284,7 @@ export const lightcraft: AppGuide = {
     ],
     [
       "How does LightCraft’s web edition differ from the Mac app?",
-      "LightCraft’s web edition, version 0.23.0, can’t import a Lightroom catalog, and no file picker appeared when we chose Import Profiles & Presets. The web edition crashed in 6 of 8 batch exports that included a 42-megapixel RAW photo and every time we exported a single RAW photo of 45 megapixels or more. For the Mac app, download LightCraft from its makers. Our LightCraft pictures of the heath show the Mac app.",
+      "LightCraft’s web edition, version 0.23.0, can’t import a Lightroom catalog, and no file picker appeared when we chose Import Profiles & Presets. The web edition crashed in 6 of 8 batch exports that included a 42-megapixel RAW photo and every time we exported a single RAW photo of 45 megapixels or more. The separate test with 20 large RAW photos also used web version 0.23.0. One of its five tries ran in a visible window on an M4 Mac mini with macOS 27.2, and four ran hidden. For the Mac app, download LightCraft from its makers. Our LightCraft pictures of the heath show the Mac app.",
       "How the Agent-Native version differs",
       "https://www.agent-native.com/apps/alternatives/lightroom/",
     ],

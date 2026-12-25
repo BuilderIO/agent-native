@@ -35,7 +35,7 @@ export const shotcut: AppGuide = {
   ],
   verdict: {
     intro:
-      "Shotcut is a plain editor with more in it than you’d guess. You put clips on a timeline, cut them, then add what each one needs from a list of filters. It suits one person making tutorials, talking heads or family films. If you share projects with other editors, it isn’t enough.",
+      "Shotcut is a plain editor with more in it than you’d guess. You put clips on a timeline, cut them, then add what each one needs from a list of filters. Tutorials, talking heads and family films fit that shape. Sharing projects with other editors is the limit.",
     good: [
       "**You can open a clip and start cutting.** Shotcut’s feature list describes editing without an import step and mixing sizes and frame rates on one timeline.",
       "**Captions are included.** Its makers say Shotcut can listen to your video and write them on your own computer, once you’ve downloaded a speech file. You can fix the words, then burn them into the picture or save them as a separate file.",
@@ -74,7 +74,36 @@ export const shotcut: AppGuide = {
   },
   compatibility: {
     heading: "Can I bring my Premiere Pro projects with me?",
-    body: "**Plan on bringing only your footage and finished videos.** We tried seven files in Shotcut 26.11.15 on Linux: three Premiere Pro projects and one each of Final Cut Pro 7 XML, FCPXML, OpenTimelineIO and EDL. None opened as an edit, and Shotcut’s code has no importer for Premiere Pro or Final Cut Pro projects. The Premiere projects come from a public test collection, whose records say they were saved in Premiere Pro 26.5 and changed slightly afterward. Shotcut’s maker lists EDL and OpenTimelineIO import as future work. Shotcut can export a basic cut list (EDL). Before you cancel Premiere, export a high-quality movie of every project and keep the original footage beside it.\n\n**Going the other way is limited too.** Its makers say Premiere can read Shotcut’s EDL, with limits. It covers one video track and usually leaves out titles, effects, color and speed changes. Check those against a reference movie. We haven’t tried one in Premiere.\n\n**When you start fresh in Shotcut, keep everything in one folder.** A Shotcut project only points to your clips and doesn’t contain them, so moving the project on its own leaves the footage behind.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Before you leave Premiere, export a high-quality movie of every project and keep the original footage beside it.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Premiere Pro project",
+          cells: [
+            { status: "missing", text: "Not supported on Linux" },
+            "Shotcut’s code has no importer for them, and the public sample projects we tried didn’t open.",
+          ],
+        },
+        {
+          app: "Final Cut Pro 7 XML, FCPXML, OpenTimelineIO or EDL",
+          cells: [
+            { status: "missing", text: "None opened as an edit" },
+            "We tried one of each in Shotcut 26.11.15 on Linux. Shotcut’s maker lists EDL and OpenTimelineIO import as future work. For now, plan on bringing only your footage and finished videos.",
+          ],
+        },
+        {
+          app: "Shotcut EDL into Premiere",
+          cells: [
+            { status: "unknown", text: "Limits reported by its makers" },
+            "Shotcut’s makers say Premiere can read it, with limits. It covers one video track and usually leaves out titles, effects, color and speed changes. We haven’t tried one in Premiere, so check it against a reference movie.",
+          ],
+        },
+      ],
+    },
+    body: "**Keep everything in one folder.** A Shotcut project only points to your clips and does not contain them, so moving the project alone leaves the footage behind.",
     evidence: {
       label: "The file types Shotcut’s video engine recognizes",
       href: "https://github.com/mltframework/mlt/blob/2a51ed9cca0b7edca5f1c34749bad67b76b0051a/src/modules/core/loader.dict",
@@ -89,7 +118,7 @@ export const shotcut: AppGuide = {
       "Premiere Pro sets the standard for its own files, so we didn't measure its A for compatibility.",
     ],
     [
-      "We opened three finished projects in Shotcut’s window on a Mac and looked through its menus, tools and filters. It crashed on us once, while panels were being moved. We haven’t edited a whole film in it by hand. We tried the seven files in Shotcut 26.11.15 on Linux, and the Final Cut Pro 7 XML again on Windows. Open File turns that one away, because ",
+      "We opened three finished projects in Shotcut’s window on a Mac and looked through its menus, tools and filters. We haven’t edited a whole film in it by hand. We tried the seven files in Shotcut 26.11.15 on Linux, and the Final Cut Pro 7 XML again on Windows. Open File turns that one away, because ",
       {
         text: "Shotcut’s code accepts only its own kind of XML",
         href: "https://github.com/mltframework/shotcut/blob/a95318e778bb1552118c0e7087012b24cae7bddc/src/mltxmlchecker.cpp#L131-L166",
@@ -118,7 +147,7 @@ export const shotcut: AppGuide = {
       ".",
     ],
     [
-      "The crash reports come from public posts and reviews. One group of them only covers Linux, so Linux may look worse than it is.",
+      "Other people’s crash reports come from public posts and reviews. One group of them only covers Linux, so Linux may look worse than it is.",
     ],
     [
       "In Premiere Pro 27.0.1, we made captions from speech, imported and exported a caption file, used the color wheels, set a keyframe on a clip’s size and cut out a person on one frame. We found its multicam, trimming, nesting, proxy, stabilizing, loudness and recording mixer tools, but didn’t run them. Each row links to a public source, mostly Adobe or Frame.io, which Adobe owns.",
@@ -134,12 +163,17 @@ export const shotcut: AppGuide = {
       blocks: [
         {
           text: [
-            "**Try a short project first.** Shotcut crashed once while we moved panels on a Mac. We haven’t edited a full film by hand in it. One reviewer reported stuttering when playing a clip with text or an effect.",
+            "**Try a short project first.** We haven’t edited a full film by hand in Shotcut. One reviewer reported stuttering when playing a clip with text or an effect.",
           ],
         },
         {
           text: [
             "Shotcut’s public code shows it keeps a recovery copy as you work and offers it when you reopen a project after a crash. It also keeps an older copy about once a day, **but only when you save.** Change Backup to Hourly in the settings and save often, so you have something recent to go back to.",
+          ],
+        },
+        {
+          text: [
+            "**Close your project before quitting.** On a Mac mini M4 running macOS 26.6.2, Shotcut 26.11.15 crashed all 13 times we quit with a clip project open. Our saved work was intact. When we closed the project first, it crashed in none of 11 tries.",
           ],
         },
         {

@@ -182,7 +182,7 @@ export const photocraft: AppGuide = {
       blocks: [
         {
           text: [
-            "With a big soft brush, yes. **A small hard brush can leave corners on quick curves.** We replayed the same mouse drag three times in both Mac apps. Photoshop drew smooth loops and PhotoCraft drew short straight segments. We didn’t test a pen. If you draw or letter by hand, try that first.",
+            "With a big soft brush, yes. **A small hard brush can leave corners on quick curves.** On fast curves drawn with a mouse in both Mac apps, Photoshop drew smooth loops while PhotoCraft broke them into short straight segments. We didn’t test a pen, so try yours first if you draw or letter by hand.",
           ],
         },
         {

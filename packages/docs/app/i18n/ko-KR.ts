@@ -674,10 +674,10 @@ const koKR = {
       },
       pireel: {
         overview:
-          "타임라인에서 클립을 자르고 정렬한 뒤 자막 스타일을 설정하고 MP4로 내보내세요. 이 버전은 클라우드 AI와 받아쓰기를 지원하지 않습니다.",
+          "타임라인에서 클립을 자르고 정렬한 뒤 첫 번째 동영상 클립에 자막을 직접 추가하고 MP4로 내보내세요. 이 버전에는 클라우드 AI와 자동 받아쓰기가 없습니다.",
         features: {
           "0": "동영상 클립 가져오기",
-          "1": "자막 스타일 설정",
+          "1": "자막 텍스트 편집",
           "2": "MP4로 내보내기",
         },
       },
@@ -909,7 +909,7 @@ const koKR = {
       "texturecraft-budget-maps":
         "전체 해상도와 절반 해상도에서 텍스처에 필요한 그래픽 메모리를 비교하세요.",
       "photocraft-keep-the-warp":
-        "휘어진 스마트 오브젝트에서 사진을 바꿔도 휘어짐을 유지합니다.",
+        "스마트 오브젝트에 Replace Contents를 사용할 때 4 × 2, 2 × 4, 4 × 4 뒤틀기를 유지합니다.",
       "photocraft-check-fringes":
         "오려낸 이미지 주변의 밝거나 어두운 테두리를 찾고 Select and Mask에서 하나씩 이동하세요.",
       "photocraft-smooth-brush":
@@ -925,7 +925,7 @@ const koKR = {
       "pireel-import-captions":
         "SRT 파일을 타임라인에서 편집할 수 있는 자막으로 가져옵니다.",
       "pireel-correct-all":
-        "자막 시간을 유지하면서 이름이나 문구를 일괄 수정합니다.",
+        "자막 시간을 바꾸지 않고 각 자막 안에서 반복되는 텍스트를 바꿉니다.",
       "musescore-find-parallels":
         "선택한 두 성부 사이의 병행 5도와 병행 8도를 차례로 확인하세요.",
       "musescore-check-page-turns":
