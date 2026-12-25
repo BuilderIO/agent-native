@@ -25,18 +25,6 @@ export const brave: AppGuide = {
       width: 1440,
       height: 900,
     },
-    {
-      src: "/store-preview/guides/google-chrome/brave-shields.webp",
-      alt: "Brave with the Shields panel open over the local Larkhollow Journal page, showing Shields up and 0 trackers, ads, and more blocked",
-      width: 1440,
-      height: 900,
-    },
-    {
-      src: "/store-preview/guides/google-chrome/brave-shields-options.webp",
-      alt: "Brave with Shields advanced options open over the local Larkhollow Journal page, showing controls for trackers and ads, HTTPS upgrades, scripts, fingerprinting and third-party cookies",
-      width: 1440,
-      height: 900,
-    },
   ],
   headline: "What can I keep from Chrome?",
   body: "**You can keep your Chrome extensions.** Brave also offers familiar ways to organize your tabs, from named groups to a sidebar.",
@@ -156,12 +144,12 @@ export const brave: AppGuide = {
         },
         {
           text: [
-            "The upside: **You can keep Chrome while you try Brave.** Start with a few sites you use every day. Check that you can sign in and that your password manager works.",
+            "**You can keep Chrome while you try Brave.** Start with a few sites you use every day. Check that you can sign in and that your password manager works.",
           ],
         },
         {
           text: [
-            "The downside: Your Google Account won’t keep the two browsers in sync. To share tabs and passwords with your phone, install Brave there and link devices with a private sync code.",
+            "Your Google Account won’t keep the two browsers in sync. To share tabs and passwords with your phone, install Brave there and link devices with a private sync code.",
           ],
         },
       ],
@@ -173,17 +161,37 @@ export const brave: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. Shields blocks third-party ads and trackers by default (documented), so fewer outside sites hear from your browser while you read.",
+            "Yes. **There’s nothing to install.** Brave says Shields blocks third-party ads and trackers from the start. Click the lion in the address bar to see what it’s doing on the page you’re reading. The count here is 0 because this is our own test page, not a measure of how much Brave blocks.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Brave",
+              detail: "Shields on",
+              src: "/store-preview/guides/google-chrome/brave-shields.webp",
+              alt: "Brave with the Shields panel open over the local Larkhollow Journal page, showing Shields up and 0 trackers, ads, and more blocked",
+              width: 1440,
+              height: 900,
+            },
+            {
+              label: "Brave",
+              detail: "Advanced options",
+              src: "/store-preview/guides/google-chrome/brave-shields-options.webp",
+              alt: "Brave with Shields advanced options open over the local Larkhollow Journal page, showing controls for trackers and ads, HTTPS upgrades, scripts, fingerprinting and third-party cookies",
+              width: 1440,
+              height: 900,
+            },
           ],
         },
         {
           text: [
-            "The upside: **There’s nothing to install.** If you want more control, Brave also offers its own copy of uBlock Origin, the blocker Chrome no longer runs.",
+            "If a page stops working, turn Shields off for that site and try again. Advanced options let you change one thing at a time, such as scripts or third-party cookies. For more control, Brave also offers its own copy of uBlock Origin, the blocker Chrome no longer runs.",
           ],
         },
         {
           text: [
-            "The downside: One person sees more requests to prove they’re human. They write, ",
+            "You may meet more checks that you’re human. One person writes, ",
             {
               text: "“Many websites that didn't show me those captchas and Cloudflare protection layers now have started to pop up on a regular basis.”",
               href: "https://news.ycombinator.com/item?id=44597599",
@@ -204,7 +212,7 @@ export const brave: AppGuide = {
         },
         {
           text: [
-            "The upside: One person says turning off unwanted extras took ",
+            "One person says turning off unwanted extras took ",
             {
               text: "“like 20 seconds”",
               href: "https://news.ycombinator.com/item?id=49520243",
@@ -214,7 +222,7 @@ export const brave: AppGuide = {
         },
         {
           text: [
-            "The downside: **The browser itself can still show ads.** One person left Brave over ads on the start page.",
+            "**The browser itself can still show ads.** One person left Brave over ads on the start page.",
           ],
         },
       ],
@@ -226,17 +234,12 @@ export const brave: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. Brave supports vertical tabs, named groups and a split view for two pages.",
+            "Yes. **You can switch between a sidebar and the familiar row at the top.** You can also name groups of tabs and put two pages side by side.",
           ],
         },
         {
           text: [
-            "The upside: **You can switch between a sidebar and a familiar row of tabs at the top.**",
-          ],
-        },
-        {
-          text: [
-            "The downside: If you want a separate set of tabs for each project, see the ",
+            "If you want a separate set of tabs for each project, see the ",
             {
               text: "Zen review",
               href: "/apps/reviews/zen/",
