@@ -41,12 +41,7 @@ export function EditorWindows({
   const credited = windows.flatMap(
     ({ name, shot, clip, galleryCreditHref, creditsClip }, i) => {
       const credit = pictureCredit(shot.src);
-      if (
-        !creditsClip &&
-        (!credit ||
-          (galleryCreditHref !== undefined &&
-            credit.href === galleryCreditHref))
-      )
+      if (!creditsClip && (!credit || credit.href === galleryCreditHref))
         return [];
       const src = clip ? (clip.src.split("?")[0] ?? clip.src) : shot.src;
       return pictureCredit(src) ? [{ name, src, front: i === active }] : [];
