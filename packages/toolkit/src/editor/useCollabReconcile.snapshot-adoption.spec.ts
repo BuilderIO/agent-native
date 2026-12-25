@@ -2097,4 +2097,89 @@ describe("useCollabReconcile — browser local copy never counts as server-synce
       tabs.dispose();
     }
   });
+
+  it("does not pull authoritativeBase back to an older adoption marker when live text already holds the saved body plus peer typing", async () => {
+    vi.useFakeTimers();
+    const body5 = "Alpha v5.\n\nBravo.";
+    const body8 = "Alpha v8.\n\nBravo.";
+    const body9 = "Alpha v8.\n\nBravo updated.";
+    const rev5 = {
+      value: body5,
+      revision: "body:5:r5",
+      updatedAt: "2024-01-01T00:00:05.000Z",
+    };
+    const rev8 = {
+      value: body8,
+      revision: "body:8:r8",
+      updatedAt: "2024-01-01T00:00:08.000Z",
+    };
+    const rev9 = {
+      value: body9,
+      revision: "body:9:r9",
+      updatedAt: "2024-01-01T00:00:09.000Z",
+    };
+    const tabs = makeTabs(1, {
+      visible: true,
+      adoption: "server",
+      seed: body5,
+    });
+    try {
+      // Server doc holds adoption marker 5, then people edited it up to body 8
+      // and a peer is typing " p" right inside the paragraph changed 5 -> 8.
+      tabs.adoptElsewhere(body5, rev5.revision);
+      const peer = new CoreEditor({
+        extensions: createRichMarkdownExtensions({
+          dialect: "gfm",
+          ydoc: tabs.server,
+        }),
+      });
+      try {
+        act(() => {
+          peer.state.doc.forEach((node, at) => {
+            if (node.textContent !== "Alpha v5.") return;
+            peer.commands.insertContentAt(
+              { from: at + 1, to: at + node.nodeSize - 1 },
+              "Alpha v8. p",
+            );
+          });
+        });
+      } finally {
+        peer.destroy();
+      }
+      await act(async () => tabs.deliverServerTo(0));
+
+      tabs.setOptions({
+        compareContentRevisions: (a, b) => {
+          const num = (r: string) => Number(r.split(":")[1] ?? 0);
+          return num(a) - num(b);
+        },
+        liveHoldsSnapshot: (_base, live, saved) =>
+          live.includes("Alpha v8.") &&
+          live.includes("Bravo.") &&
+          saved === body8,
+      });
+      tabs.saveRevision(rev8.revision);
+      tabs.render(rev8);
+      await act(async () => vi.advanceTimersByTimeAsync(500));
+
+      // Seeding must keep rev8 as authoritativeBase (not marker 5), report 0
+      // conflicts, and leave the peer's unsaved typing intact.
+      expect(tabs.reconciled).toEqual([]);
+      expect(tabs.adoptionCalls).toHaveLength(0);
+      expect(tabs.markdown()).toEqual(["Alpha v8. p\n\nBravo."]);
+
+      // A later snapshot touching paragraph 2 reconciles against rev8, not rev5,
+      // so the peer's edit in paragraph 1 stays intact with no conflict.
+      tabs.saveRevision(rev9.revision);
+      tabs.render(rev9);
+      await act(async () => vi.advanceTimersByTimeAsync(6000));
+      await act(async () => tabs.settleAdoptions());
+      await act(async () => vi.advanceTimersByTimeAsync(500));
+
+      expect(tabs.reconciled.some((r) => r.status === "conflict")).toBe(false);
+      expect(tabs.markdown()).toEqual(["Alpha v8. p\n\nBravo updated."]);
+    } finally {
+      tabs.dispose();
+    }
+  });
 });

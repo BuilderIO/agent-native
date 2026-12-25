@@ -34,7 +34,10 @@ import type { EditorBlockIds } from "@shared/block-identity-ids";
 import { isContentClipUploadMimeType } from "@shared/clips-peer-contract";
 import { hasSemanticCollaborationContent } from "@shared/collab-seed";
 import { COMMENT_TABLE_ID_BLOCK_TYPES } from "@shared/comment-block-anchor";
-import { bodyHoldsChanges } from "@shared/document-intent-merge";
+import {
+  bodyHoldsChanges,
+  bodyHoldsSavedContent,
+} from "@shared/document-intent-merge";
 import type { EditorMountMode } from "@shared/editor-mount-outcomes";
 import { CLIP_EMBED_FLAG } from "@shared/feature-flags";
 import { isMarkdownFilePath } from "@shared/import/paths";
@@ -2384,6 +2387,21 @@ export function savedBodyHoldsLiveChanges(
   live: string,
 ): boolean {
   return bodyHoldsChanges(base, canonicalizeNfm(saved), live);
+}
+
+/**
+ * Whether the live collaborative editor body already holds every change in the
+ * latest saved snapshot relative to an older adoption marker (e.g. normal
+ * saves and peer typing moved the live doc ahead of the marker).
+ */
+export function liveBodyHoldsSavedSnapshot(
+  base: string,
+  live: string,
+  saved: string,
+): boolean {
+  return (
+    bodyHoldsSavedContent(live, saved) || bodyHoldsChanges(base, live, saved)
+  );
 }
 
 export function parseNfmForCollabReconcile(
@@ -4932,6 +4950,8 @@ export function VisualEditor({
   collabFromLocalCopyRef.current = collabFromLocalCopy;
   const onEditorBodyObservedRef = useRef(onEditorBodyObserved);
   onEditorBodyObservedRef.current = onEditorBodyObserved;
+  const hasRemoteSnapshotChangeRef = useRef(Boolean(onRemoteSnapshotChange));
+  hasRemoteSnapshotChangeRef.current = Boolean(onRemoteSnapshotChange);
   const getCollabMarkdownRef = useRef<
     ((editorToSerialize: CoreEditor) => string) | null
   >(null);
@@ -5226,15 +5246,26 @@ export function VisualEditor({
     },
     onUpdate: ({ editor, transaction }) => {
       const guards = guardsRef.current;
+      const serverSynced =
+        collabSyncedRef.current && !collabFromLocalCopyRef.current;
+      const handledByRemoteSnapshot =
+        serverSynced &&
+        Boolean(guards) &&
+        !guards?.initialSeedPending &&
+        !guards?.isSettingContentRef.current &&
+        hasRemoteSnapshotChangeRef.current;
       if (
         ydoc &&
         transaction.docChanged &&
-        isRemoteCollaborativeTransaction(transaction)
+        isRemoteCollaborativeTransaction(transaction) &&
+        (serverSynced || collabFromLocalCopyRef.current) &&
+        !(serverSynced && guards?.initialSeedPending) &&
+        !handledByRemoteSnapshot
       ) {
         const serialize = getCollabMarkdownRef.current;
         if (serialize) {
           onEditorBodyObservedRef.current?.(serialize(editor), {
-            synced: collabSyncedRef.current && !collabFromLocalCopyRef.current,
+            synced: serverSynced,
           });
         }
       }
@@ -6045,6 +6076,7 @@ export function VisualEditor({
       ? (outcome) => reportEditorMerge(documentId, "open_editor", outcome)
       : undefined,
     serverHoldsLiveChanges: savedBodyHoldsLiveChanges,
+    liveHoldsSnapshot: liveBodyHoldsSavedSnapshot,
     onRemoteSnapshotChange: onRemoteSnapshotChange
       ? reportRemoteSnapshot
       : undefined,
@@ -6068,10 +6100,20 @@ export function VisualEditor({
   guardsRef.current = collabState;
   useEffect(() => {
     if (editor.isDestroyed || !ydoc) return;
+    const serverSynced = collabSynced && !collabFromLocalCopy;
+    if (!serverSynced && !collabFromLocalCopy) return;
+    if (serverSynced && collabState.initialSeedPending) return;
     onEditorBodyObservedRef.current?.(getCollabMarkdown(editor), {
-      synced: collabSynced && !collabFromLocalCopy,
+      synced: serverSynced,
     });
-  }, [editor, ydoc, collabSynced, collabFromLocalCopy, getCollabMarkdown]);
+  }, [
+    editor,
+    ydoc,
+    collabSynced,
+    collabFromLocalCopy,
+    collabState.initialSeedPending,
+    getCollabMarkdown,
+  ]);
   useEffect(() => {
     if (!editor || editor.isDestroyed || !editable) return;
     if (collabState.initialSeedPending || !unseededEditRef.current) return;

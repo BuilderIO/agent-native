@@ -1,4 +1,7 @@
-import { bodyHoldsChanges } from "@shared/document-intent-merge";
+import {
+  bodyHoldsChanges,
+  bodyHoldsSavedContent,
+} from "@shared/document-intent-merge";
 import { canonicalizeNfm } from "@shared/nfm";
 
 export interface AuthoredContentBase {
@@ -65,25 +68,65 @@ export function createAuthoredContentBase() {
   let seen: string[] = [];
   // Latest saved revision confirmed shown by the synced editor.
   let shownRevision: string | null = null;
+  // Saved revision matched by an unverified browser local copy; guards fast
+  // local typing right before server sync settles on the same base.
+  let localMatchedRevision: string | null = null;
+  let lastEditedContent: string | null = null;
+  let lastConfirmedAdoptedRevision: string | null = null;
   // Saved bodies previously observed or saved in this session, keyed by
-  // canonical NFM so a later flip back to an older body recovers its revision.
+  // canonical NFM (and raw/canonical form for O(1) steady-state lookup) so a
+  // later flip back to an older body recovers its revision.
   const knownSaved = new Map<string, AuthoredContentBase>();
+  const knownSavedByRaw = new Map<string, AuthoredContentBase>();
+  let lastSavedRaw: string | null = null;
+  let lastSavedCanonical: string | null = null;
+  let lastAdoptedRaw: string | null = null;
+  let lastAdoptedCanonical: string | null = null;
   let observedOnce = false;
   let editedBeforeObserve = false;
+  const canonicalOfSaved = (saved: AuthoredContentBase): string => {
+    if (lastSavedRaw === saved.content && lastSavedCanonical !== null) {
+      return lastSavedCanonical;
+    }
+    const canonical = canonicalizeNfm(saved.content);
+    lastSavedRaw = saved.content;
+    lastSavedCanonical = canonical;
+    return canonical;
+  };
+  const canonicalOfAdopted = (adopted: AuthoredContentBase): string => {
+    if (lastAdoptedRaw === adopted.content && lastAdoptedCanonical !== null) {
+      return lastAdoptedCanonical;
+    }
+    const canonical = canonicalizeNfm(adopted.content);
+    lastAdoptedRaw = adopted.content;
+    lastAdoptedCanonical = canonical;
+    return canonical;
+  };
   const rememberSaved = (entry: AuthoredContentBase) => {
     if (!entry.revision) return;
     const key = canonicalizeNfm(entry.content);
     knownSaved.delete(key);
     knownSaved.set(key, entry);
+    knownSavedByRaw.set(key, entry);
+    knownSavedByRaw.set(entry.content, entry);
     while (knownSaved.size > MAX_SEEN) {
       const oldest = knownSaved.keys().next().value;
       if (oldest === undefined) break;
+      const evicted = knownSaved.get(oldest);
       knownSaved.delete(oldest);
+      if (evicted) {
+        if (knownSavedByRaw.get(oldest) === evicted) {
+          knownSavedByRaw.delete(oldest);
+        }
+        if (knownSavedByRaw.get(evicted.content) === evicted) {
+          knownSavedByRaw.delete(evicted.content);
+        }
+      }
     }
   };
   const matchesExact = (content: string, saved: AuthoredContentBase) =>
     content === saved.content ||
-    canonicalizeNfm(content) === canonicalizeNfm(saved.content);
+    canonicalizeNfm(content) === canonicalOfSaved(saved);
   // The other writer's text can reach the editor before the save's answer,
   // or alongside typing here, so an exact match with the saved body misses
   // an editor that already holds it.
@@ -93,6 +136,7 @@ export function createAuthoredContentBase() {
     base: AuthoredContentBase,
   ) =>
     matchesExact(content, saved) ||
+    bodyHoldsSavedContent(content, saved.content) ||
     bodyHoldsChanges(base.content, content, saved.content);
   return {
     saved(args: {
@@ -112,7 +156,10 @@ export function createAuthoredContentBase() {
         !shown.some((content) => holds(content, saved, authoredOn))
           ? { revision: saved.revision, base: authoredOn }
           : null;
-      if (unheld === null) shownRevision = saved.revision;
+      if (unheld === null) {
+        shownRevision = saved.revision;
+        localMatchedRevision = null;
+      }
     },
     /** A newer SQL snapshot is not an authored base until the editor holds it. */
     adopted(saved: AuthoredContentBase, authoredOn: AuthoredContentBase) {
@@ -124,18 +171,23 @@ export function createAuthoredContentBase() {
       unheld = shown.some((content) => holds(content, saved, authoredOn))
         ? null
         : { revision: saved.revision, base: authoredOn };
-      if (unheld === null) shownRevision = saved.revision;
+      if (unheld === null) {
+        shownRevision = saved.revision;
+        localMatchedRevision = null;
+      }
     },
     /** The editor reported its text after an edit here. */
     edited(content: string) {
       if (!observedOnce) editedBeforeObserve = true;
       editorContent = content;
+      lastEditedContent = content;
     },
     /** The editor merged the saved body at `revision` into its own text. */
     merged(revision: string) {
       if (acknowledged?.saved.revision === revision) acknowledged = null;
       if (unheld?.revision === revision) unheld = null;
       shownRevision = revision;
+      localMatchedRevision = null;
     },
     /** The editor's text changed without an edit here, as a peer's arrives. */
     observed(
@@ -145,15 +197,48 @@ export function createAuthoredContentBase() {
     ) {
       const synced = options?.synced ?? true;
       const adoptedBase = options?.adoptedBase ?? null;
+      const adoptedRevision = adoptedBase?.revision ?? null;
       observedOnce = true;
       editorContent = content;
       if (synced) {
         seen.push(content);
         if (seen.length > MAX_SEEN) seen.shift();
       }
-      const matchesSaved = matchesExact(content, saved);
       const ack = acknowledged;
       const acknowledgedRevision = ack?.saved.revision;
+      const ackMatchesSaved =
+        ack !== null &&
+        acknowledgedRevision !== undefined &&
+        acknowledgedRevision === saved.revision;
+      if (
+        synced &&
+        saved.revision !== undefined &&
+        shownRevision === saved.revision &&
+        unheld === null &&
+        !ackMatchesSaved &&
+        adoptedRevision === lastConfirmedAdoptedRevision
+      ) {
+        if (content === saved.content) return;
+        if (
+          adoptedBase &&
+          adoptedRevision !== null &&
+          isOlderRevision(adoptedRevision, saved.revision) &&
+          (content === adoptedBase.content ||
+            content === canonicalOfAdopted(adoptedBase))
+        ) {
+          unheld = { revision: saved.revision, base: adoptedBase };
+          return;
+        }
+        const matchedKnown = knownSavedByRaw.get(content);
+        if (
+          matchedKnown &&
+          isOlderRevision(matchedKnown.revision, saved.revision)
+        ) {
+          unheld = { revision: saved.revision, base: matchedKnown };
+          return;
+        }
+        return;
+      }
       if (
         ack &&
         acknowledgedRevision !== undefined &&
@@ -161,18 +246,27 @@ export function createAuthoredContentBase() {
       ) {
         if (synced && holds(content, ack.saved, ack.base)) {
           unheld = null;
+          acknowledged = null;
           shownRevision = acknowledgedRevision;
+          localMatchedRevision = null;
+          lastConfirmedAdoptedRevision = adoptedRevision;
           rememberSaved(saved);
         } else if (!holds(content, ack.saved, ack.base)) {
           unheld = { revision: acknowledgedRevision, base: ack.base };
         }
         return;
       }
-      if (matchesSaved) {
-        if (synced && saved.revision) {
-          shownRevision = saved.revision;
-          rememberSaved(saved);
-          if (unheld?.revision === saved.revision) unheld = null;
+      if (matchesExact(content, saved)) {
+        if (saved.revision) {
+          if (synced) {
+            shownRevision = saved.revision;
+            localMatchedRevision = null;
+            lastConfirmedAdoptedRevision = adoptedRevision;
+            rememberSaved(saved);
+            if (unheld?.revision === saved.revision) unheld = null;
+          } else {
+            localMatchedRevision = saved.revision;
+          }
         }
         return;
       }
@@ -180,6 +274,8 @@ export function createAuthoredContentBase() {
         if (synced && holds(content, saved, unheld.base)) {
           unheld = null;
           shownRevision = saved.revision;
+          localMatchedRevision = null;
+          lastConfirmedAdoptedRevision = adoptedRevision;
           rememberSaved(saved);
           return;
         }
@@ -189,10 +285,24 @@ export function createAuthoredContentBase() {
         adoptedBase?.revision &&
         isOlderRevision(adoptedBase.revision, saved.revision)
       ) {
+        if (holds(content, saved, adoptedBase)) {
+          if (synced) {
+            unheld = null;
+            shownRevision = saved.revision;
+            localMatchedRevision = null;
+            lastConfirmedAdoptedRevision = adoptedRevision;
+            rememberSaved(saved);
+          } else {
+            localMatchedRevision = saved.revision;
+          }
+          return;
+        }
         unheld = { revision: saved.revision, base: adoptedBase };
         return;
       }
-      const matchedKnown = knownSaved.get(canonicalizeNfm(content));
+      const matchedKnown =
+        knownSavedByRaw.get(content) ??
+        knownSaved.get(canonicalizeNfm(content));
       if (
         matchedKnown &&
         isOlderRevision(matchedKnown.revision, saved.revision)
@@ -200,7 +310,27 @@ export function createAuthoredContentBase() {
         unheld = { revision: saved.revision, base: matchedKnown };
         return;
       }
-      if (shownRevision !== saved.revision && !editedBeforeObserve) {
+      if (bodyHoldsSavedContent(content, saved.content)) {
+        if (synced) {
+          unheld = null;
+          shownRevision = saved.revision;
+          localMatchedRevision = null;
+          lastConfirmedAdoptedRevision = adoptedRevision;
+          rememberSaved(saved);
+        } else {
+          localMatchedRevision = saved.revision;
+        }
+        return;
+      }
+      const localEditOnMatchedCopy =
+        localMatchedRevision === saved.revision &&
+        lastEditedContent !== null &&
+        content === lastEditedContent;
+      if (
+        shownRevision !== saved.revision &&
+        !editedBeforeObserve &&
+        !localEditOnMatchedCopy
+      ) {
         unheld = { revision: saved.revision, base: { content } };
       }
     },
@@ -215,9 +345,17 @@ export function createAuthoredContentBase() {
       editorContent = null;
       seen = [];
       shownRevision = null;
+      localMatchedRevision = null;
+      lastEditedContent = null;
+      lastConfirmedAdoptedRevision = null;
+      lastSavedRaw = null;
+      lastSavedCanonical = null;
+      lastAdoptedRaw = null;
+      lastAdoptedCanonical = null;
       observedOnce = false;
       editedBeforeObserve = false;
       knownSaved.clear();
+      knownSavedByRaw.clear();
     },
   };
 }

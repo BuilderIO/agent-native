@@ -271,4 +271,80 @@ describe("authored content base", () => {
     tracker.observed(body1.content, body2, { synced: true });
     expect(tracker.base(body2)).toEqual(body1);
   });
+
+  it("keeps the saved revision when a peer types ahead of an older adoption marker", () => {
+    const tracker = createAuthoredContentBase();
+    const marker5 = { revision: "body:5:m5", content: "Alpha v5\nBravo." };
+    const saved8 = { revision: "body:8:s8", content: "Alpha v8\nBravo." };
+
+    tracker.observed(saved8.content, saved8, {
+      adoptedBase: marker5,
+      synced: true,
+    });
+    expect(tracker.base(saved8)).toEqual(saved8);
+
+    // One letter arrives from a peer in the same paragraph that changed 5 -> 8.
+    tracker.observed("Alpha v8 p\nBravo.", saved8, {
+      adoptedBase: marker5,
+      synced: true,
+    });
+    expect(tracker.base(saved8)).toEqual(saved8);
+
+    // Opening directly on the peer's ahead body with the old marker also keeps 8.
+    const fresh = createAuthoredContentBase();
+    fresh.observed("Alpha v8 p\nBravo.", saved8, {
+      adoptedBase: marker5,
+      synced: true,
+    });
+    expect(fresh.base(saved8)).toEqual(saved8);
+
+    // A genuinely lagging doc at body 5 still falls back to marker 5.
+    const lagging = createAuthoredContentBase();
+    lagging.observed(marker5.content, saved8, {
+      adoptedBase: marker5,
+      synced: true,
+    });
+    expect(lagging.base(saved8)).toEqual(marker5);
+  });
+
+  it("keeps the saved revision when opening while a peer has unsaved typing and no marker", () => {
+    const tracker = createAuthoredContentBase();
+    const saved8 = { revision: "body:8:s8", content: "Alpha v8\nBravo." };
+
+    tracker.observed("Alpha v8 p\nBravo.", saved8, {
+      adoptedBase: null,
+      synced: true,
+    });
+    expect(tracker.base(saved8)).toEqual(saved8);
+
+    // A genuinely lagging body without a marker still omits the revision.
+    const lagging = createAuthoredContentBase();
+    lagging.observed("Alpha v5\nBravo.", saved8, {
+      adoptedBase: null,
+      synced: true,
+    });
+    expect(lagging.base(saved8)).toEqual({ content: "Alpha v5\nBravo." });
+  });
+
+  it("keeps the saved revision when local typing happens on a matching local copy before server sync settles", () => {
+    const tracker = createAuthoredContentBase();
+    const saved0 = { revision: "body:0:s0", content: "Initial line" };
+
+    tracker.observed(saved0.content, saved0, { synced: false });
+    tracker.edited("Edited line");
+    tracker.observed("Edited line", saved0, { synced: true });
+    expect(tracker.base(saved0)).toEqual(saved0);
+
+    // If the server sync instead flips the doc back to an older body, the base still moves back.
+    const flipped = createAuthoredContentBase();
+    const older = { revision: "body:1:old", content: "Older agent text" };
+    const kept = { revision: "body:2:kept", content: "Kept version" };
+    flipped.observed(kept.content, kept, { synced: false });
+    flipped.edited("Kept version!");
+    flipped.observed(older.content, kept, {
+      adoptedBase: older,
+      synced: true,
+    });
+    expect(flipped.base(kept)).toEqual(older);
+  });
 });

@@ -241,6 +241,30 @@ export function bodyHoldsChanges(
   );
 }
 
+/**
+ * Whether `holder` keeps every part of `saved` intact, differing only by
+ * insertions (such as a peer typing ahead of the latest saved body). False
+ * when any part of `saved` was removed or changed, or when either body cannot
+ * be compared as text.
+ */
+export function bodyHoldsSavedContent(holder: string, saved: string): boolean {
+  const toComparable = (raw: string): string | null => {
+    const content = parsedForm(raw);
+    if (content === null) return null;
+    const blocks = parseStableBlocks(content);
+    return blocks ? comparableText(content, blocks) : null;
+  };
+  const holderText = toComparable(holder);
+  const savedText = toComparable(saved);
+  if (holderText === null || savedText === null) return false;
+  if (holderText === savedText) return true;
+  if (holderText.length < savedText.length) return false;
+  const differ = new DiffMatchPatch();
+  const diffs = differ.diff_main(savedText, holderText, true);
+  differ.diff_cleanupSemantic(diffs);
+  return diffs.every(([kind]) => kind !== DIFF_DELETE);
+}
+
 function textHunksOverlap(left: TextHunk, right: TextHunk): boolean {
   if (left.from === left.to && right.from === right.to)
     return left.from === right.from;

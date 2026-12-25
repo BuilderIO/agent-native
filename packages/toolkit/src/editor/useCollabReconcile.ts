@@ -82,6 +82,9 @@ function adoptedMarkerOf(doc: YDoc): {
   revision: string | null;
   body: string | null;
 } {
+  if (typeof (doc as Partial<YDoc>).getMap !== "function") {
+    return { revision: null, body: null };
+  }
   const marker = doc.getMap(SNAPSHOT_ADOPTION_MAP);
   const revision = marker.get("revision");
   const body = marker.get("body");
@@ -177,6 +180,13 @@ export interface UseCollabReconcileOptions {
     server: string,
     live: string,
   ) => boolean;
+  /**
+   * Whether `live` already holds every change `saved` made to `base`, e.g.
+   * when normal saves and peer typing moved the live doc ahead of an older
+   * adoption marker. When true, the older adoption marker does not pull
+   * `authoritativeBase` back behind `saved`.
+   */
+  liveHoldsSnapshot?: (base: string, live: string, saved: string) => boolean;
   onRemoteSnapshotChange?: (markdown: string) => void;
   requestInitialSeed?: (editor: Editor, value: string) => Promise<Uint8Array>;
   /**
@@ -313,6 +323,7 @@ export function useCollabReconcile({
   onBaseAwareReconcile,
   onBaseAwareMerge,
   serverHoldsLiveChanges,
+  liveHoldsSnapshot,
   onRemoteSnapshotChange,
   requestInitialSeed,
   requestSnapshotAdoption,
@@ -369,6 +380,7 @@ export function useCollabReconcile({
     onBaseAwareReconcile,
     onBaseAwareMerge,
     serverHoldsLiveChanges,
+    liveHoldsSnapshot,
     onRemoteSnapshotChange,
   });
   reconcileCallbacksRef.current = {
@@ -381,6 +393,7 @@ export function useCollabReconcile({
     onBaseAwareReconcile,
     onBaseAwareMerge,
     serverHoldsLiveChanges,
+    liveHoldsSnapshot,
     onRemoteSnapshotChange,
   };
   const acknowledgedLocalSnapshotRef = useRef<{
@@ -528,8 +541,23 @@ export function useCollabReconcile({
       !!contentRevision &&
       adoptedMarker.revision !== contentRevision &&
       (markerOrder === undefined || markerOrder === null || markerOrder <= 0);
+    const currentMarkdownAtSeed = getMarkdown(editor);
+    const liveAlreadyHoldsSnapshot =
+      !!contentRevision &&
+      (reconcileCallbacksRef.current.normalizeValue(currentMarkdownAtSeed) ===
+        reconcileCallbacksRef.current.normalizeValue(value) ||
+        Boolean(
+          reconcileCallbacksRef.current.liveHoldsSnapshot?.(
+            markerOlderThanSnapshot && adoptedMarker.body !== null
+              ? adoptedMarker.body
+              : value,
+            currentMarkdownAtSeed,
+            value,
+          ),
+        ));
     if (
       markerOlderThanSnapshot &&
+      !liveAlreadyHoldsSnapshot &&
       adoptedMarker.revision !== null &&
       adoptedMarker.body !== null
     ) {
@@ -554,6 +582,15 @@ export function useCollabReconcile({
       if (!keepTypedLocalBase) {
         authoritativeBaseRef.current = { value, revision: contentRevision };
         reportedConflictRevisionRef.current = null;
+        if (liveAlreadyHoldsSnapshot) {
+          if (adoptedMarker.revision !== null) {
+            seenAdoptionRef.current = adoptedMarker.revision;
+          }
+          lastAppliedValueRef.current = value;
+          if (contentUpdatedAt) {
+            lastAppliedUpdatedAtRef.current = contentUpdatedAt;
+          }
+        }
       }
     }
     if (!value.trim()) {
