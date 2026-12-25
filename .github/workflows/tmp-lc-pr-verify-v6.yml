@@ -1,0 +1,204 @@
+name: Temp Live-Copy PR Verify V6 (typecheck + guards + unit + 18k + 60k patch vs main)
+
+on:
+  push:
+    branches:
+      - steve8708/tmp-lc-pr-verify-v6
+
+permissions:
+  contents: read
+  packages: read
+
+concurrency:
+  group: tmp-lc-pr-verify-v6
+  cancel-in-progress: true
+
+env:
+  SEGMENT_DOWNLOAD_TIMEOUT_MINS: "1"
+
+jobs:
+  unit-and-guards:
+    name: V6 Typecheck + Guards + Live-Copy & Rebase Unit Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-pnpm
+        with:
+          restore-dist-cache: "true"
+
+      - name: Typecheck Content
+        run: pnpm --filter content typecheck
+
+      - name: Run Guards
+        if: ${{ always() }}
+        run: |
+          set +e
+          BASE_SHA="b5c2ecf30aacf8e9396bdfd3c8eb19d2eed89fde"
+          rc=0
+          run_guard() {
+            echo "=== $1 ==="
+            shift
+            "$@"
+            local s=$?
+            echo "EXIT=$s"
+            if [ "$s" -ne 0 ]; then rc=1; fi
+          }
+          run_guard "guard:strict-lint" pnpm guard:strict-lint --base "$BASE_SHA"
+          run_guard "guard:compiler-strictness" pnpm guard:compiler-strictness
+          run_guard "guard:no-new-escape-hatches" pnpm guard:no-new-escape-hatches --base "$BASE_SHA"
+          run_guard "guard:no-silent-coercion" pnpm guard:no-silent-coercion --base "$BASE_SHA"
+          run_guard "guard:e2e-harness" pnpm guard:e2e-harness --base "$BASE_SHA"
+          exit "$rc"
+
+      - name: Run live-copy and rebase unit tests
+        if: ${{ always() }}
+        working-directory: templates/content
+        run: |
+          pnpm exec vitest run \
+            server/live-copy/patch-y-fragment.test.ts \
+            server/live-copy/apply-suggestion-edit.spec.ts \
+            server/live-copy/live-copy.test.ts \
+            server/lib/accepted-suggestion-live-copy.spec.ts \
+            shared/body-rebase.test.ts
+
+  comparative-18k:
+    name: V6 Comparative 18k (s${{ matrix.shard }}/6)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-pnpm
+        with:
+          restore-dist-cache: "true"
+
+      - name: Run 3,000 comparative chains (paragraphs, headings, lists, tables)
+        working-directory: templates/content
+        run: |
+          mkdir -p "${{ runner.temp }}/cmp18k"
+          cat <<'EOF' > .tmp-run-cmp.mts
+          import { writeFileSync } from "node:fs";
+          import { runComparativePatchVsMain } from "./server/live-copy/patch-y-fragment.generated-chains.ts";
+          const shard = Number(process.env.SHARD);
+          const stats = runComparativePatchVsMain(3000, shard);
+          writeFileSync(process.env.OUT_FILE ?? "", JSON.stringify({ shard, ...stats }, null, 2));
+          const { samples: _s, otherSamples: _o, ...totals } = stats;
+          console.log("CMP_18K_TOTALS", shard, JSON.stringify(totals));
+          if (stats.wrongWithoutTyping > 0 || stats.lostVsMainBreakdown.other > 0) {
+            console.log("CMP_18K_OTHER_SAMPLES", JSON.stringify(stats.otherSamples));
+            process.exit(1);
+          }
+          EOF
+          pnpm exec tsx .tmp-run-cmp.mts
+        env:
+          SHARD: ${{ matrix.shard }}
+          OUT_FILE: ${{ runner.temp }}/cmp18k/shard-${{ matrix.shard }}.json
+
+      - name: Upload comparative stats
+        if: ${{ always() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: lc-v6-cmp18k-s${{ matrix.shard }}
+          path: ${{ runner.temp }}/cmp18k/
+          retention-days: 7
+
+  fuzz-60k-patch:
+    name: V6 Multi-Tab 60k Patch (s${{ matrix.shard }}/6)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-pnpm
+        with:
+          restore-dist-cache: "true"
+
+      - name: Run 10,000 generated multi-tab chains on patch (shard ${{ matrix.shard }}/6)
+        working-directory: templates/content
+        run: |
+          mkdir -p "${{ runner.temp }}/fuzz60k-patch"
+          cat <<'EOF' > .tmp-run-fuzz-patch.mts
+          import { writeFileSync } from "node:fs";
+          import { runGeneratedLiveCopyChains } from "./server/live-copy/patch-y-fragment.generated-chains.ts";
+          const shard = Number(process.env.SHARD);
+          const stats = await runGeneratedLiveCopyChains(10000, shard, "patch");
+          writeFileSync(process.env.OUT_FILE ?? "", JSON.stringify({ shard, ...stats }, null, 2));
+          const { failureSamples: _fs, firstFailure: _ff, ...totals } = stats;
+          console.log("FUZZ_60K_PATCH_TOTALS", shard, JSON.stringify(totals));
+          if (stats.failures > 0 || stats.structuralApplied === 0) process.exit(1);
+          EOF
+          pnpm exec tsx .tmp-run-fuzz-patch.mts
+        env:
+          SHARD: ${{ matrix.shard }}
+          OUT_FILE: ${{ runner.temp }}/fuzz60k-patch/shard-${{ matrix.shard }}.json
+
+      - name: Upload patch fuzz shard stats
+        if: ${{ always() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: lc-v6-fuzz60k-patch-s${{ matrix.shard }}
+          path: ${{ runner.temp }}/fuzz60k-patch/
+          retention-days: 7
+
+  fuzz-60k-main:
+    name: V6 Multi-Tab 60k Main Baseline (s${{ matrix.shard }}/6)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-pnpm
+        with:
+          restore-dist-cache: "true"
+
+      - name: Run 10,000 generated multi-tab chains on main updateYFragment (shard ${{ matrix.shard }}/6)
+        working-directory: templates/content
+        run: |
+          mkdir -p "${{ runner.temp }}/fuzz60k-main"
+          cat <<'EOF' > .tmp-run-fuzz-main.mts
+          import { writeFileSync } from "node:fs";
+          import { runGeneratedLiveCopyChains } from "./server/live-copy/patch-y-fragment.generated-chains.ts";
+          const shard = Number(process.env.SHARD);
+          const stats = await runGeneratedLiveCopyChains(10000, shard, "main");
+          writeFileSync(process.env.OUT_FILE ?? "", JSON.stringify({ shard, ...stats }, null, 2));
+          const { failureSamples: _fs, firstFailure: _ff, ...totals } = stats;
+          console.log("FUZZ_60K_MAIN_TOTALS", shard, JSON.stringify(totals));
+          EOF
+          pnpm exec tsx .tmp-run-fuzz-main.mts
+        env:
+          SHARD: ${{ matrix.shard }}
+          OUT_FILE: ${{ runner.temp }}/fuzz60k-main/shard-${{ matrix.shard }}.json
+
+      - name: Upload main fuzz shard stats
+        if: ${{ always() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: lc-v6-fuzz60k-main-s${{ matrix.shard }}
+          path: ${{ runner.temp }}/fuzz60k-main/
+          retention-days: 7
