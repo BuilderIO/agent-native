@@ -61,7 +61,7 @@ export const librecad: AppGuide = {
   compatibility: {
     heading: "Can someone using AutoCAD pick up my drawing?",
     table: {
-      rowLabel: "What you bring",
+      rowLabel: "AutoCAD round trip (18 DXFs, 2 DWGs)",
       takeaway:
         "Ask for a DXF, send a reference PDF with your edits, and have the recipient check one returned copy before committing a project.",
       columns: ["Result", "What to expect"],
