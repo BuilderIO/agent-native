@@ -448,7 +448,7 @@ it("Remove keeps both comment marks around the only copy and all personal lines"
   assert.equal(await fixture.read(result), commented(items));
 });
 
-it("Update separates the agent's change from earlier edits, or refuses an old receipt", async (t) => {
+it("Update keeps earlier edits and requires an agent for an old draft receipt", async (t) => {
   const text = (values) => functions(list("menu", values));
   const mine = "const personal = true;\n";
   const fixture = await editor(t, { "a.ts": text(items) });
@@ -481,6 +481,19 @@ it("Update separates the agent's change from earlier edits, or refuses an old re
   await assert.rejects(fixture.run(legacy, "update", update), {
     unclearPlace: true,
   });
+  const assisted = await fixture.run(legacy, "update", update, {
+    adapted: {
+      id: mod.id,
+      patch: await fixture.patch(text(added) + mine, text(updated) + mine),
+    },
+  });
+  assert.equal(await fixture.read(assisted), text(updated) + mine);
+  assert.equal(
+    await fixture.read(
+      await fixture.run(assisted, "remove", { ...mod, ...update.replacement }),
+    ),
+    text(items) + mine,
+  );
   const next = await fixture.run(state, "update", update);
   assert.equal(await fixture.read(next), text(updated) + mine);
   const removed = await fixture.run(next, "remove", {
@@ -717,6 +730,29 @@ it("checks for newly broken syntax before publishing a removal", async (t) => {
   const broken = await save({ "a.ts": "function menu() {\n" });
   assert.equal(await preservesSyntax({ indexed }, base, broken), false);
   assert.equal(await preservesSyntax({ indexed }, broken, base), true);
+});
+
+it("accepts a valid TypeScript file restored by Undo without a prior blob", async (t) => {
+  const { preservesSyntax } = await import("../desktop/place.ts");
+  const { base, indexed, save } = await editor(t, {});
+  const restored = await save({
+    "codeWindow.ts": "export const code = true;\n",
+  });
+  assert.equal(await preservesSyntax({ indexed }, base, restored), true);
+});
+
+it("reports an inconclusive syntax check for a new TypeScript enum without refusing Undo", async (t) => {
+  const { preservesSyntax } = await import("../desktop/place.ts");
+  const { base, indexed, save } = await editor(t, {});
+  const restored = await save({
+    "codeWindow.ts": "export enum Mode { Code, Canvas }\n",
+  });
+  const warn = t.mock.method(console, "warn", () => {});
+  assert.equal(await preservesSyntax({ indexed }, base, restored), true);
+  assert.deepEqual(
+    warn.mock.calls.map((call) => call.arguments),
+    [["Mod syntax check inconclusive:", "unsupported TypeScript syntax"]],
+  );
 });
 
 it("rejects a no-op when the old mod line has moved away", async (t) => {

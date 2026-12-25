@@ -291,7 +291,7 @@ export function createModComposer<App extends string>({
         // The build patch may include an earlier draft. Never subtract that
         // entire patch when constructing the replacement edition.
         const contribution = updating && old?.draftPatch;
-        if (contribution && !old.draftRemoval) throw uncertain();
+        if (contribution && !old.draftRemoval && !addition) throw uncertain();
         const grouped =
           old &&
           mods.length > 1 &&
@@ -411,10 +411,9 @@ export function createModComposer<App extends string>({
           };
           const certain = async () => {
             if (contribution) {
-              if (
-                !old.draftRemoval ||
-                !(await doesOnly(repo, before, without, old.draftRemoval))
-              )
+              // An older receipt needs a replacement approved against this exact draft.
+              if (!old.draftRemoval) return !!addition;
+              if (!(await doesOnly(repo, before, without, old.draftRemoval)))
                 return false;
               if (addition) return true; // Approved against this exact draft.
               const replacement = await applyTo(repo, base, source);
