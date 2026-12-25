@@ -417,7 +417,7 @@ it("shows each switched picture's credit while captions stay offstage", () => {
     "Carol M. Highsmith Archive, Library of Congress",
   );
   expect(view.queryByRole("link", { name: "Ableton" })).toBeNull();
-  expect(offstage().join(" ")).toContain("trademarks of Ableton AG");
+  expect(offstage().join(" ")).not.toContain("trademarks of Ableton AG");
   expect(offstage().join(" ")).toContain("Made up report.");
   fireEvent.click(view.getByRole("button", { name: "Session View" }));
   expect(view.getByRole("link", { name: "Ableton" })).toBeTruthy();
