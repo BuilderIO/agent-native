@@ -642,3 +642,8 @@ openpencil-spacing-guides.mp4
 openpencil-spacing-guides-result.webp
 openpencil-spacing-guides-result-800.webp
   Recorded in OpenPencil 0.19.0-beta.1 (MIT), Agent-Native web edition, with our Compare gaps mod (our Export sets button is also visible in the Export panel in this build), using a made-up sample of four squares. We trimmed pauses and added the pointer.
+
+deckcraft-flag-overflow.mp4
+deckcraft-flag-overflow-result.webp
+deckcraft-flag-overflow-result-800.webp
+  Recorded in DeckCraft 0.20.0 (MIT or Apache-2.0), Agent-Native web edition, with our Flag overflow mod, using the starter Northern Lights deck. We trimmed pauses and added the pointer.

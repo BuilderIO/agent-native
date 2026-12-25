@@ -1835,6 +1835,18 @@ for (const file of [
       " (MIT), Agent-Native web edition, with our Compare gaps mod (our Export sets button is also visible in the Export panel in this build), using a made-up sample of four squares. We trimmed pauses and added the pointer.",
   });
 }
+for (const file of [
+  "/store-preview/mods/deckcraft-flag-overflow.mp4",
+  "/store-preview/mods/deckcraft-flag-overflow-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "DeckCraft 0.20.0",
+    href: "https://github.com/storytold/deckcraft",
+    suffix:
+      " (MIT or Apache-2.0), Agent-Native web edition, with our Flag overflow mod, using the starter Northern Lights deck. We trimmed pauses and added the pointer.",
+  });
+}
 
 /** A credit filed for one `?v=` version wins over the one for the file. */
 export const pictureCredit = (src: string) =>
