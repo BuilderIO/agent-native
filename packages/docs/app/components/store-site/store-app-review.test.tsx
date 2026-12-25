@@ -292,6 +292,37 @@ it("keeps grades and quote on the left when there is no picture", () => {
   expect(view.container.querySelector("#reports-app")?.className).toContain(
     "lg:col-start-1",
   );
+  expect(view.container.firstElementChild?.className).toContain(
+    "lg:grid-rows-[auto_1fr]",
+  );
+  expect(
+    [...view.container.querySelectorAll("div")].some((div) =>
+      div.className.includes("lg:row-span-2"),
+    ),
+  ).toBe(true);
+});
+
+// oracle-change: A smaller window recomputes the fit and returns the gallery
+// to normal scrolling instead of staying stuck.
+it("unsticks when a smaller window no longer fits the gallery", () => {
+  const view = render(
+    <AppReview
+      text={text([])}
+      slides={[{ src: "/late.webp", alt: "Late picture" }]}
+      feedbackId="reports-app"
+      actions={null}
+    />,
+  );
+  const sticky = view.container.querySelector("figure")?.parentElement;
+  expect(sticky?.className).toContain("lg:sticky");
+  if (!sticky) throw new Error("Missing sticky gallery");
+  Object.defineProperty(sticky, "scrollHeight", {
+    configurable: true,
+    value: 100000,
+  });
+  fireEvent(window, new Event("resize"));
+  expect(sticky.className).not.toContain("lg:sticky");
+  delete (sticky as { scrollHeight?: number }).scrollHeight;
 });
 
 // oracle-change: The measured-fit ref is a callback ref, so a gallery that
