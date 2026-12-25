@@ -222,6 +222,15 @@ export interface UseCollabReconcileOptions {
    * `lastAppliedSerialized` cannot stand in, because local emits update it.
    */
   isEditorClean?: (liveMarkdown: string) => boolean;
+  /**
+   * Guards non-base-aware snapshot adoption (such as on reload) so an older or
+   * incomplete saved body cannot overwrite live text while the browser journal
+   * still holds unconfirmed changes.
+   */
+  canAdoptServerSnapshot?: (
+    liveMarkdown: string,
+    serverMarkdown: string,
+  ) => boolean;
   setContent?: (
     editor: Editor,
     value: string,
@@ -316,6 +325,7 @@ export function useCollabReconcile({
   isEditorFocused = defaultIsEditorFocused,
   getMarkdown = getEditorMarkdown,
   isEditorClean,
+  canAdoptServerSnapshot,
   setContent = defaultSetContent,
   parseValue,
   normalizeValue = (v) => v,
@@ -357,6 +367,7 @@ export function useCollabReconcile({
     normalizeValue,
     isEditorFocused,
     isEditorClean,
+    canAdoptServerSnapshot,
     onBaseAwareReconcile,
     onBaseAwareMerge,
     serverHoldsLiveChanges,
@@ -369,6 +380,7 @@ export function useCollabReconcile({
     normalizeValue,
     isEditorFocused,
     isEditorClean,
+    canAdoptServerSnapshot,
     onBaseAwareReconcile,
     onBaseAwareMerge,
     serverHoldsLiveChanges,
@@ -1078,7 +1090,10 @@ export function useCollabReconcile({
         // A live doc that moved on since the last snapshot holds typing the
         // snapshot predates (a peer's save lags the Yjs state); adopting it
         // would delete that text for every peer. SQL catches up on the next save.
-        if (!editorUnchangedSinceApply) {
+        if (
+          !editorUnchangedSinceApply ||
+          lastAppliedSerializedRef.current === null
+        ) {
           peerWait.leadDeadline = null;
           return;
         }
@@ -1693,6 +1708,31 @@ export function useCollabReconcile({
           isSettingContentRef.current = false;
           settleApplied();
         };
+        // A newly opened tab joining live collaborators must not replace their
+        // shared live text with an older or diverged saved snapshot.
+        if (
+          collab &&
+          lastAppliedSerializedRef.current === null &&
+          peerCountRef.current > 0
+        ) {
+          lastAppliedValueRef.current = value;
+          lastAppliedSerializedRef.current = beforeMarkdown;
+          if (contentRevision) {
+            authoritativeBaseRef.current = { value, revision: contentRevision };
+            reportedConflictRevisionRef.current = null;
+          }
+          if (contentUpdatedAt) {
+            lastAppliedUpdatedAtRef.current = contentUpdatedAt;
+          }
+          return;
+        }
+        if (
+          scheduledCallbacks.canAdoptServerSnapshot &&
+          !scheduledCallbacks.canAdoptServerSnapshot(beforeMarkdown, normalized)
+        ) {
+          retry = setTimeout(() => apply(deferred), 700);
+          return;
+        }
         const parsedDoc = adoptSnapshot
           ? (parse?.(editor, value) ?? null)
           : null;

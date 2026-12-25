@@ -22,6 +22,8 @@ const state = vi.hoisted(() => ({
       authoredBaseRevision?: string;
       authoredBaseContent?: string;
       authoredCandidateContent?: string;
+      priorAuthoredCandidateContent?: string;
+      priorAuthoredEditGeneration?: number;
       editGeneration: number;
       saveAttemptId?: string;
       priorSaveAttemptIds?: string[];
@@ -619,6 +621,55 @@ describe("Page browser journal recovery", () => {
     expect(state.update.mock.calls[0]?.[0]).not.toHaveProperty("baseTitle");
     expect(state.entries).toEqual([]);
     expect(container.querySelector("textarea")).not.toBeNull();
+  });
+
+  it("forwards priorAuthoredCandidateContent and priorAuthoredEditGeneration when replaying a journaled draft", async () => {
+    const baseEntry = entry("first", "Charlie alpha here U0 U1xab", "v1");
+    state.entries = [
+      {
+        ...baseEntry,
+        snapshot: {
+          ...baseEntry.snapshot,
+          baseContent: "Charlie alpha here",
+          baseRevision: "body:0:sha256:base",
+          authoredBaseRevision: "body:0:sha256:base",
+          authoredBaseContent: "Charlie alpha here",
+          authoredCandidateContent: "Charlie alpha here U0 U1xab",
+          priorAuthoredCandidateContent: "Charlie alpha here U0 U1x",
+          priorAuthoredEditGeneration: 2,
+          editGeneration: 3,
+        },
+      },
+    ];
+    state.rebase.mockImplementation(
+      async (args: {
+        base: { content: string; updatedAt: string; revision?: string };
+        content: string;
+        persist: (
+          content: string,
+          base: { content: string; updatedAt: string; revision?: string },
+        ) => Promise<Document>;
+      }) => {
+        const saved = await args.persist(args.content, args.base);
+        return { status: "saved", document: saved };
+      },
+    );
+    state.update.mockResolvedValue({
+      ...page,
+      content: "Charlie AG0k here U0 U1xab",
+      bodyIntentOutcome: { status: "applied" },
+    });
+    await act(async () => render());
+    expect(state.update).toHaveBeenCalledWith(
+      expect.objectContaining({
+        authoredBaseRevision: "body:0:sha256:base",
+        authoredBaseContent: "Charlie alpha here",
+        authoredCandidateContent: "Charlie alpha here U0 U1xab",
+        priorAuthoredCandidateContent: "Charlie alpha here U0 U1x",
+        priorAuthoredEditGeneration: 2,
+      }),
+    );
+    expect(state.entries).toEqual([]);
   });
 
   it("promotes a journal draft instead of clearing it when its save attempt receipt was displaced-preserved", async () => {

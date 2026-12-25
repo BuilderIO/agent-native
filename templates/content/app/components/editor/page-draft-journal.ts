@@ -15,6 +15,8 @@ export interface PageDraftJournalSnapshot {
   authoredBaseRevision?: string;
   authoredBaseContent?: string;
   authoredCandidateContent?: string;
+  priorAuthoredCandidateContent?: string;
+  priorAuthoredEditGeneration?: number;
   editGeneration: number;
   saveAttemptId?: string;
   priorSaveAttemptIds?: string[];
@@ -174,6 +176,11 @@ function validEntry(value: unknown): value is PageDraftJournalEntry {
       typeof snapshot.authoredBaseContent === "string") &&
     (snapshot.authoredCandidateContent === undefined ||
       typeof snapshot.authoredCandidateContent === "string") &&
+    (snapshot.priorAuthoredCandidateContent === undefined ||
+      typeof snapshot.priorAuthoredCandidateContent === "string") &&
+    (snapshot.priorAuthoredEditGeneration === undefined ||
+      (Number.isSafeInteger(snapshot.priorAuthoredEditGeneration) &&
+        snapshot.priorAuthoredEditGeneration >= 0)) &&
     Number.isSafeInteger(snapshot.editGeneration) &&
     snapshot.editGeneration >= 0 &&
     (snapshot.saveAttemptId === undefined ||
@@ -317,6 +324,8 @@ export async function syncPageDraftJournalBeforePersistingRecoveryDraft(input: {
                   authoredBaseRevision: undefined,
                   authoredBaseContent: undefined,
                   authoredCandidateContent: undefined,
+                  priorAuthoredCandidateContent: undefined,
+                  priorAuthoredEditGeneration: undefined,
                   saveAttemptId: undefined,
                   priorSaveAttemptIds: undefined,
                   equivalentSaveAttemptIds: undefined,
