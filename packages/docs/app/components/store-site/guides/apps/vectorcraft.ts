@@ -166,7 +166,7 @@ export const vectorcraft: AppGuide = {
         },
         {
           text: [
-            "Send the finished logo as an SVG or PDF. VectorCraft can save an .ai file too, but its makers warn that layers and live effects may not survive.",
+            "Send the finished logo as an SVG or PDF.",
           ],
         },
       ],
