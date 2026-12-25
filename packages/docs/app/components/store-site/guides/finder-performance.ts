@@ -2,9 +2,9 @@ import type { Trial } from "../store-fieldwork";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 const summary =
-  "RustyFiles saved nearly 18 seconds zipping a folder of 86,602 small files and also copied it sooner. Finder saved about 20 seconds unpacking the ZIP. These results don’t cover large individual files, network drives, search or browsing.";
+  "If you zip big folders a lot, RustyFiles is the clear pick: about 3 seconds where Finder and muCommander took more than 20. Finder is the fastest at unpacking and only a few seconds behind RustyFiles at copying. muCommander took about 24 seconds to copy the folder, compared with Finder\u2019s 13. It took about twice as long to unpack. We tested with a folder of 86,602 files, so that\u2019s where you\u2019d feel it.";
 const method =
-  "December 24, 2026 · We timed Finder on macOS 26.6.2 and RustyFiles 1.3.0 on a rented M4 Mac mini with 16 GB of memory. A script clicked the controls. We measured from mouse release to the last file written. Finder went first in rounds 1, 3 and 5. In round 1, we repeated unpacking for both apps. During Finder’s turn, other programs used 17.2% of the Mac, and during RustyFiles’ turn 4.0%. Our rules allow a gap of at most 10 points. Only the repeat counts. RustyFiles’ five times for compressing ranged from 2.6 to 5.9 seconds. We don’t know why. In rounds 1 and 2, both apps also took longer to unpack than in the later rounds. We left nothing out; the grade uses the middle one of five times.";
+  "December 24-25, 2026 \u00b7 We timed Finder on macOS 26.6.2 and RustyFiles 1.3.0 on December 24, five rounds each, and muCommander 1.6.2 on December 25, three rounds, on M4 Mac minis with 10 cores and 16 GB of memory. A script clicked the controls. We measured from mouse release to the last file written. We tested Finder and RustyFiles on one Mac mini and muCommander on another of the same model, on consecutive days, all with macOS 26.6.2. We show Finder\u2019s times without a grade. When we repeated Finder\u2019s test on the second Mac, it was 5 to 9% faster in every job, more than our limit of 5%. The other two grades would stay the same even with a 20% difference. We used the same files, packed again for muCommander. We timed copying the folder, making a ZIP and unpacking a ZIP. Timing ended at the last file write. Our window checks ran in all three tests, but we didn\u2019t record how much time they took. We repeated the first unpack for Finder and RustyFiles because other programs used different amounts of processor time. Finder went first in rounds 1, 3 and 5. In round 1, during Finder\u2019s turn other programs used 17.2% of the Mac, and during RustyFiles\u2019 turn 4.0%. RustyFiles\u2019 five times for compressing ranged from 2.6 to 5.9 seconds. We don\u2019t know why. In rounds 1 and 2, both apps also took longer to unpack than in the later rounds. We left nothing out; each time shown is the middle one of its rounds.";
 const limits =
   "We checked names, sizes, contents and executable marks. We didn’t compare dates, other permissions or extended attributes. Finder was already running. RustyFiles was started fresh each round, signed out, with default settings and its update check off. Finder’s time for unpacking includes starting Archive Utility. RustyFiles needs one more menu step to unpack. Menus aren’t counted for either app.";
 
@@ -30,17 +30,26 @@ export const finderTrial: Trial = {
       tasks: [
         {
           task: "Copy a folder",
-          ms: [13330.7, 15395.9, 13805.1, 12582.8, 12335.6],
+          ms: [
+            13330.748797999999, 15395.904034000001, 13805.139616, 12582.751222,
+            12335.608779,
+          ],
           rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Compress it to a ZIP",
-          ms: [23518, 19603.4, 21078.6, 19704.9, 21183.2],
+          ms: [
+            23518.048088, 19603.399426, 21078.563097000002, 19704.862607,
+            21183.19396,
+          ],
           rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Unpack a ZIP",
-          ms: [12739.9, 14064.3, 10692.8, 10657.1, 10695],
+          ms: [
+            12739.905612, 14064.293582999999, 10692.801507, 10657.142483,
+            10695.034544,
+          ],
           rounds: [1, 2, 3, 4, 5],
         },
       ],
@@ -50,18 +59,44 @@ export const finderTrial: Trial = {
       tasks: [
         {
           task: "Copy a folder",
-          ms: [10843.3, 12990.1, 9985.8, 9998.4, 10294.3],
+          ms: [
+            10843.271635000001, 12990.124767000001, 9985.840855,
+            9998.413301999999, 10294.271192,
+          ],
           rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Compress it to a ZIP",
-          ms: [3281.1, 5864.2, 2885.8, 4549.5, 2562.4],
+          ms: [3281.057233, 5864.22844, 2885.759994, 4549.489009, 2562.401563],
           rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Unpack a ZIP",
-          ms: [46745.2, 46558.9, 30782.3, 30733, 31035.9],
+          ms: [
+            46745.24957199999, 46558.909197, 30782.343206999998, 30733.002794,
+            31035.8997,
+          ],
           rounds: [1, 2, 3, 4, 5],
+        },
+      ],
+    },
+    {
+      app: "muCommander",
+      tasks: [
+        {
+          task: "Copy a folder",
+          ms: [24136.55444, 23821.863622999997, 23807.891842999998],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Compress it to a ZIP",
+          ms: [22474.667521, 22368.103467, 22374.321217],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Unpack a ZIP",
+          ms: [22298.823017, 22188.755577, 22158.515553],
+          rounds: [1, 2, 3],
         },
       ],
     },
@@ -73,7 +108,8 @@ export const finderPerformance = {
   summary,
   method,
   limits,
-  scope: "Five rounds on one Mac · Finder on macOS 26.6.2 and RustyFiles 1.3.0",
+  scope:
+    "Five rounds for Finder and RustyFiles, three for muCommander \u00b7 December 24-25, 2026",
   evidence: "See all timings",
   shortLabels: {
     "Copy a folder": "Copy",
