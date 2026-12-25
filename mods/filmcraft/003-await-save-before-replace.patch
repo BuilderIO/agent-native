@@ -1,0 +1,570 @@
+diff --git a/apps/filmcraft-web/src/fs.rs b/apps/filmcraft-web/src/fs.rs
+index 3a7ce37..1cbcc9e 100644
+--- a/apps/filmcraft-web/src/fs.rs
++++ b/apps/filmcraft-web/src/fs.rs
+@@ -448,6 +448,13 @@ impl Services for WebServices {
+ 
+ thread_local! {
+     static DOWNLOAD_CLOCK: web_time::Instant = web_time::Instant::now();
++    /// The blob URL of the most recent project download, consumed by the desktop save-wait hook.
++    static LAST_PROJECT_DOWNLOAD_URL: RefCell<Option<String>> = const { RefCell::new(None) };
++}
++
++/// Returns and clears the blob URL of the last project download, if any.
++pub fn take_last_project_download_url() -> Option<String> {
++    LAST_PROJECT_DOWNLOAD_URL.with(|slot| slot.borrow_mut().take())
+ }
+ 
+ /// Offer bytes as a browser download named `name`. Downloads are clicked at least
+@@ -460,6 +467,22 @@ pub fn download(name: &str, data: &[u8]) -> Result<(), wasm_bindgen::JsValue> {
+     a.set_href(&url);
+     a.set_download(file_name(name));
+     a.style().set_property("display", "none")?;
++    if name.to_ascii_lowercase().ends_with(".fcproj") {
++        LAST_PROJECT_DOWNLOAD_URL.with(|slot| *slot.borrow_mut() = Some(url.clone()));
++        let clicked = match doc.body() {
++            Some(body) => body.append_child(&a).map(|_| a.click()),
++            None => Err("no body".into()),
++        };
++        a.remove();
++        if let Err(e) = clicked {
++            log::warn!("download {name}: {e:?}");
++        }
++        wasm_bindgen_futures::spawn_local(async move {
++            sleep(60_000).await;
++            let _ = web_sys::Url::revoke_object_url(&url);
++        });
++        return Ok(());
++    }
+     let now_ms = DOWNLOAD_CLOCK.with(|clock| clock.elapsed().as_secs_f64() * 1000.0);
+     let delay = DOWNLOADS.with(|d| d.borrow_mut().reserve(now_ms));
+     let name = name.to_owned();
+diff --git a/apps/filmcraft-web/src/import.rs b/apps/filmcraft-web/src/import.rs
+index bc9df11..15ba278 100644
+--- a/apps/filmcraft-web/src/import.rs
++++ b/apps/filmcraft-web/src/import.rs
+@@ -6,10 +6,11 @@
+ //! the engine's `file.import`. A read that has to wait for the browser makes the import retry
+ //! once the bytes are there, so imports never block the UI thread.
+ 
+-use std::cell::RefCell;
++use std::cell::{Cell, RefCell};
+ use std::rc::Rc;
+ 
+ use filmcraft_engine::Services;
++use filmcraft_ui_egui::panels::clip_dialogs::{SaveWaitOutcome, finish_pending_save};
+ use filmcraft_ui_egui::{FilmcraftApp, RelinkHint};
+ use serde_json::{Value, json};
+ use wasm_bindgen::JsCast;
+@@ -311,4 +312,100 @@ pub fn install_hooks(app: &mut FilmcraftApp) {
+         }
+         None
+     }));
++    // Clear any earlier Cmd+S download URL before the prompt calls file.save or file.saveAs.
++    app.hooks.clear_pending_save_download = Some(Box::new(|| {
++        let _ = fs::take_last_project_download_url();
++    }));
++    // In Agent-Native Desktop, the save bridge synchronously marks data-agent-native-not-saved
++    // during a.click() and later dispatches agentNative.download once the native save sheet
++    // closes. In plain browsers the attribute is absent, so we return false immediately.
++    app.hooks.await_save_result = Some(Box::new(|generation: u64| {
++        let Some(expected_url) = fs::take_last_project_download_url() else {
++            return false;
++        };
++        let Some(window) = web_sys::window() else {
++            return false;
++        };
++        let host_managed = window
++            .document()
++            .and_then(|d| d.document_element())
++            .is_some_and(|el| el.has_attribute("data-agent-native-not-saved"));
++        if !host_managed {
++            return false;
++        }
++        let answered = Rc::new(Cell::new(false));
++        let listener_slot: Rc<RefCell<Option<Closure<dyn FnMut(web_sys::Event)>>>> = Rc::new(RefCell::new(None));
++        let timeout_slot: Rc<RefCell<Option<Closure<dyn FnMut()>>>> = Rc::new(RefCell::new(None));
++        let timer_id: Rc<Cell<Option<i32>>> = Rc::new(Cell::new(None));
++
++        let on_event = {
++            let answered = Rc::clone(&answered);
++            let listener_slot = Rc::clone(&listener_slot);
++            let timeout_slot = Rc::clone(&timeout_slot);
++            let timer_id = Rc::clone(&timer_id);
++            Closure::<dyn FnMut(web_sys::Event)>::new(move |event: web_sys::Event| {
++                let Ok(detail) = js_sys::Reflect::get(&event, &JsValue::from_str("detail")) else {
++                    return;
++                };
++                let url = js_sys::Reflect::get(&detail, &JsValue::from_str("url")).ok().and_then(|v| v.as_string());
++                if url.as_deref() != Some(expected_url.as_str()) {
++                    return;
++                }
++                if answered.replace(true) {
++                    return;
++                }
++                if let Some(id) = timer_id.take()
++                    && let Some(w) = web_sys::window()
++                {
++                    w.clear_timeout_with_handle(id);
++                }
++                let listener = listener_slot.borrow_mut().take();
++                if let Some(cb) = listener.as_ref()
++                    && let Some(w) = web_sys::window()
++                {
++                    let _ = w.remove_event_listener_with_callback("agentNative.download", cb.as_ref().unchecked_ref());
++                }
++                let timeout = timeout_slot.borrow_mut().take();
++                let state = js_sys::Reflect::get(&detail, &JsValue::from_str("state")).ok().and_then(|v| v.as_string());
++                let outcome = match state.as_deref() {
++                    Some("completed") => SaveWaitOutcome::Completed,
++                    Some("cancelled") => SaveWaitOutcome::Cancelled,
++                    _ => SaveWaitOutcome::Failed,
++                };
++                crate::post(move |w, ctx| {
++                    drop(listener);
++                    drop(timeout);
++                    finish_pending_save(&mut w.app, ctx, generation, outcome);
++                });
++            })
++        };
++        if window.add_event_listener_with_callback("agentNative.download", on_event.as_ref().unchecked_ref()).is_err() {
++            return false;
++        }
++        *listener_slot.borrow_mut() = Some(on_event);
++
++        // Safety cap (15 min) so a missing host answer never hangs the pending command; keep the
++        // download listener attached so a late confirmation can still mark the project saved.
++        let on_timeout = {
++            let answered = Rc::clone(&answered);
++            let timeout_slot = Rc::clone(&timeout_slot);
++            let timer_id = Rc::clone(&timer_id);
++            Closure::<dyn FnMut()>::new(move || {
++                timer_id.set(None);
++                if answered.get() {
++                    return;
++                }
++                let timeout = timeout_slot.borrow_mut().take();
++                crate::post(move |w, ctx| {
++                    drop(timeout);
++                    finish_pending_save(&mut w.app, ctx, generation, SaveWaitOutcome::TimedOut);
++                });
++            })
++        };
++        if let Ok(id) = window.set_timeout_with_callback_and_timeout_and_arguments_0(on_timeout.as_ref().unchecked_ref(), 900_000) {
++            timer_id.set(Some(id));
++            *timeout_slot.borrow_mut() = Some(on_timeout);
++        }
++        true
++    }));
+ }
+diff --git a/crates/ui-egui/src/hooks.rs b/crates/ui-egui/src/hooks.rs
+index e19904a..e013f4d 100644
+--- a/crates/ui-egui/src/hooks.rs
++++ b/crates/ui-egui/src/hooks.rs
+@@ -98,6 +98,14 @@ pub struct HostHooks {
+     pub clipboard_media: Option<Box<dyn FnMut() -> Option<ClipboardMedia>>>,
+     /// Plain text for native menu Paste; web/keyboard hosts can supply Event::Paste directly.
+     pub clipboard_text: Option<Box<dyn FnMut() -> Option<String>>>,
++    /// Clears any remembered project download URL right before the unsaved-changes prompt invokes
++    /// `file.save` or `file.saveAs`, so an earlier `Cmd+S` download cannot be mistaken for it.
++    pub clear_pending_save_download: Option<Box<dyn Fn()>>,
++    /// Called right after `file.save` or `file.saveAs` succeeds inside the unsaved-changes prompt.
++    /// Returns `true` when the host reports the real save outcome asynchronously via
++    /// [`crate::panels::clip_dialogs::finish_pending_save`] for `generation`, so the prompt waits
++    /// before running its follow-up command. Returns `false` when the save already finished.
++    pub await_save_result: Option<Box<dyn Fn(u64) -> bool>>,
+ }
+ 
+ /// What [`HostHooks::clipboard_media`] found on the system clipboard.
+diff --git a/crates/ui-egui/src/panels/clip_dialogs.rs b/crates/ui-egui/src/panels/clip_dialogs.rs
+index a7bebb9..df8c0d1 100644
+--- a/crates/ui-egui/src/panels/clip_dialogs.rs
++++ b/crates/ui-egui/src/panels/clip_dialogs.rs
+@@ -44,6 +44,35 @@ use crate::state::ClipDialogDraft;
+ 
+ type Elems = Vec<(String, egui::Response, String)>;
+ 
++/// Outcome of a host-managed asynchronous save started from the unsaved-changes prompt.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum SaveWaitOutcome {
++    Completed,
++    Cancelled,
++    Failed,
++    TimedOut,
++}
++
++/// An unsaved-changes prompt held while the host's native save sheet is open.
++#[derive(Clone, Debug)]
++pub struct PendingSaveWait {
++    pub generation: u64,
++    pub prompt: ClipDialogDraft,
++    pub revision: u64,
++    pub document_epoch: u64,
++    pub saved_path: Option<String>,
++}
++
++/// Host save-sheet wait state for the unsaved-changes prompt.
++#[derive(Clone, Debug, Default)]
++pub struct SaveWaitState {
++    pub waiting: Option<PendingSaveWait>,
++    /// A save whose wait timed out, kept only so a late `Completed` answer can still mark the
++    /// project saved when no newer edits were made (without running the dropped command).
++    pub timed_out: Option<(u64, u64, u64, Option<String>)>,
++    pub generation: u64,
++}
++
+ fn push(elems: &mut Elems, id: impl Into<String>, r: &egui::Response, label: impl Into<String>) {
+     let label = label.into();
+     crate::widgets::accessible_name(r.clone(), label.clone());
+@@ -150,6 +179,9 @@ pub fn route(app: &mut FilmcraftApp, id: &str, params: &Value) -> Option<Result<
+         return Some(Err(e));
+     }
+     let (params, info) = defaults(app, id);
++    if matches!(id, "file.closeProject" | "file.newProject" | "file.openDemoProject") {
++        app.ui.save_wait.waiting = None;
++    }
+     app.ui.clip_dialog = Some(ClipDialogDraft { command: id.into(), params, info, error: String::new() });
+     Some(Ok(json!({"dialog": meta(id).map(|m| m.1)})))
+ }
+@@ -161,6 +193,7 @@ pub fn ask_before_open(app: &mut FilmcraftApp, path: &str) -> Option<Result<Valu
+     if !app.session.is_dirty() {
+         return None;
+     }
++    app.ui.save_wait.waiting = None;
+     app.ui.clip_dialog =
+         Some(ClipDialogDraft { command: "file.open".into(), params: json!({"path": path}), info: asked_over(&app.session), error: String::new() });
+     Some(Ok(json!({"dialog": "openProject"})))
+@@ -174,6 +207,7 @@ pub fn intercept_quit(app: &mut FilmcraftApp) -> bool {
+         return false;
+     }
+     if app.ui.clip_dialog.as_ref().is_none_or(|d| d.command != "app.quit") {
++        app.ui.save_wait.waiting = None;
+         app.ui.clip_dialog = Some(ClipDialogDraft { command: "app.quit".into(), params: json!({}), info: asked_over(&app.session), error: String::new() });
+     }
+     true
+@@ -746,13 +780,18 @@ pub fn show(app: &mut FilmcraftApp, ctx: &egui::Context) {
+         }
+         Some("save") => {
+             if app.session.path.is_some() {
++                let prev_saved_revision = app.session.saved_revision;
++                let prev_path = app.session.path.clone();
++                if let Some(clear) = app.hooks.clear_pending_save_download.as_ref() {
++                    clear();
++                }
+                 // the save failed: the prompt stays, with the reason in the status bar
+                 if let Err(e) = app.session.execute("file.save", json!({})) {
+                     app.ui.status = e.to_string();
+                     app.ui.clip_dialog = Some(d);
+                     return;
+                 }
+-                leave(app, ctx, &d);
++                finish_save_or_wait(app, ctx, d, prev_saved_revision, prev_path);
+                 return;
+             }
+             // A new project: Save As, then go on once it is saved. The host's dialog may answer
+@@ -781,9 +820,14 @@ pub fn show(app: &mut FilmcraftApp, ctx: &egui::Context) {
+                     }
+                     return Ok(Value::Null);
+                 };
++                let prev_saved_revision = app.session.saved_revision;
++                let prev_path = app.session.path.clone();
++                if let Some(clear) = app.hooks.clear_pending_save_download.as_ref() {
++                    clear();
++                }
+                 let r = app.session.execute("file.saveAs", json!({"path": path})).map_err(|e| e.to_string());
+                 match &r {
+-                    Ok(_) if !app.session.is_dirty() => leave(app, &ctx2, &prompt),
++                    Ok(_) if !app.session.is_dirty() => finish_save_or_wait(app, &ctx2, prompt, prev_saved_revision, prev_path),
+                     Ok(_) => app.ui.clip_dialog = Some(prompt),
+                     // the save failed: the prompt stays, with the reason in the status bar
+                     Err(e) => {
+@@ -805,6 +849,90 @@ pub fn show(app: &mut FilmcraftApp, ctx: &egui::Context) {
+     app.ui.clip_dialog = Some(d);
+ }
+ 
++fn finish_save_or_wait(
++    app: &mut FilmcraftApp,
++    ctx: &egui::Context,
++    prompt: ClipDialogDraft,
++    prev_saved_revision: u64,
++    prev_path: Option<String>,
++) {
++    app.ui.save_wait.generation = app.ui.save_wait.generation.wrapping_add(1);
++    let generation = app.ui.save_wait.generation;
++    let waiting = app.hooks.await_save_result.as_ref().is_some_and(|hook| hook(generation));
++    if waiting {
++        // Keep the project dirty until the host confirms the native save sheet completed.
++        let saved_path = app.session.path.clone();
++        app.session.saved_revision = prev_saved_revision;
++        app.session.path = prev_path;
++        app.ui.save_wait.timed_out = None;
++        app.ui.save_wait.waiting = Some(PendingSaveWait {
++            generation,
++            prompt,
++            revision: app.session.revision,
++            document_epoch: app.session.document_epoch,
++            saved_path,
++        });
++        app.ui.clip_dialog = None;
++        app.ui.status = "Saving…".into();
++        return;
++    }
++    leave(app, ctx, &prompt);
++}
++
++/// Completes, cancels, or fails a prompt held by [`crate::hooks::HostHooks::await_save_result`].
++pub fn finish_pending_save(app: &mut FilmcraftApp, ctx: &egui::Context, generation: u64, outcome: SaveWaitOutcome) {
++    let matches = app.ui.save_wait.waiting.as_ref().is_some_and(|pending| pending.generation == generation);
++    if !matches {
++        if let Some((timed_gen, timed_rev, timed_epoch, timed_path)) = app.ui.save_wait.timed_out.clone()
++            && timed_gen == generation
++        {
++            app.ui.save_wait.timed_out = None;
++            if outcome == SaveWaitOutcome::Completed
++                && app.session.revision == timed_rev
++                && app.session.document_epoch == timed_epoch
++            {
++                app.session.path = timed_path;
++                app.session.saved_revision = app.session.revision;
++                app.ui.status = format!("Saved {}", app.session.project.name);
++            }
++        }
++        return;
++    }
++    let Some(pending) = app.ui.save_wait.waiting.take() else { return };
++    if app.session.document_epoch != pending.document_epoch {
++        return;
++    }
++    match outcome {
++        SaveWaitOutcome::Completed => {
++            if app.session.revision != pending.revision {
++                // Keep newer edits made while the save sheet was open; do not discard them.
++                app.ui.status = "Project changed during save.".into();
++                return;
++            }
++            app.session.path = pending.saved_path;
++            app.session.saved_revision = app.session.revision;
++            app.ui.status = format!("Saved {}", app.session.project.name);
++            leave(app, ctx, &pending.prompt);
++        }
++        SaveWaitOutcome::Cancelled => {
++            app.ui.status = "Save cancelled.".into();
++            if app.ui.clip_dialog.is_none() {
++                app.ui.clip_dialog = Some(pending.prompt);
++            }
++        }
++        SaveWaitOutcome::Failed => {
++            app.ui.status = "Save failed.".into();
++            if app.ui.clip_dialog.is_none() {
++                app.ui.clip_dialog = Some(pending.prompt);
++            }
++        }
++        SaveWaitOutcome::TimedOut => {
++            app.ui.save_wait.timed_out = Some((pending.generation, pending.revision, pending.document_epoch, pending.saved_path));
++            app.ui.status = "FilmCraft couldn't confirm the save.".into();
++        }
++    }
++}
++
+ /// Go on after the unsaved-changes prompt (Don't Save, or Save once it saved): close the project,
+ /// then for Quit close the window; for Open open the chosen project instead of closing.
+ fn leave(app: &mut FilmcraftApp, ctx: &egui::Context, prompt: &ClipDialogDraft) {
+diff --git a/crates/ui-egui/src/state.rs b/crates/ui-egui/src/state.rs
+index 84f19b2..3ad6597 100644
+--- a/crates/ui-egui/src/state.rs
++++ b/crates/ui-egui/src/state.rs
+@@ -624,6 +624,9 @@ pub struct UiState {
+     /// open when Some). See `panels::clip_dialogs`.
+     #[serde(default)]
+     pub clip_dialog: Option<ClipDialogDraft>,
++    /// Pending host save-sheet wait started from an unsaved-changes prompt.
++    #[serde(skip)]
++    pub save_wait: crate::panels::clip_dialogs::SaveWaitState,
+     /// M3.11 menu items: their dialog, Dynamic Audio Waveforms, the Media Browser selection. See
+     /// `panels::menu_dialogs`.
+     #[serde(default)]
+@@ -1079,6 +1082,7 @@ impl Default for UiState {
+             text_props_dialog: None,
+             workspace_dialog: None,
+             clip_dialog: None,
++            save_wait: Default::default(),
+             extras: Default::default(),
+             gfx_templates: Default::default(),
+             panels: Default::default(),
+diff --git a/crates/ui-egui/tests/it/clip_dialogs_ui.rs b/crates/ui-egui/tests/it/clip_dialogs_ui.rs
+index 8c3ff17..6bd1207 100644
+--- a/crates/ui-egui/tests/it/clip_dialogs_ui.rs
++++ b/crates/ui-egui/tests/it/clip_dialogs_ui.rs
+@@ -900,3 +900,172 @@ fn new_project_and_demo_project_prompt_when_dirty() {
+     assert!(!d.app().session.is_dirty());
+     let _ = std::fs::remove_dir_all(&dir);
+ }
++
++#[test]
++fn prompt_save_without_desktop_runs_immediately() {
++    let dir = std::env::temp_dir().join(format!("fc-await-plain-{}", std::process::id()));
++    let _ = std::fs::remove_dir_all(&dir);
++    std::fs::create_dir_all(&dir).unwrap();
++    let a = dir.join("A.fcproj").to_string_lossy().into_owned();
++    let b = dir.join("B.fcproj").to_string_lossy().into_owned();
++
++    let mut d = Driver::demo();
++    d.app().session.execute("file.saveAs", json!({"path": b})).unwrap();
++    d.app().session.execute("file.saveAs", json!({"path": a})).unwrap();
++    d.app().hooks.await_save_result = Some(Box::new(|_| false));
++
++    // Close Project runs immediately when host reports no async save sheet.
++    d.edit();
++    d.menu("file.closeProject");
++    d.click("closeProject.save");
++    assert!(d.app().ui.save_wait.waiting.is_none());
++    assert!(d.path().is_none());
++    assert!(!d.app().session.is_dirty());
++
++    // Open Project runs immediately when host reports no async save sheet.
++    d.app().session.execute("file.open", json!({"path": a})).unwrap();
++    d.edit();
++    d.app().hooks.pick_open_project = Some({
++        let b2 = b.clone();
++        Box::new(move || Some(b2.clone()))
++    });
++    d.menu("file.open");
++    d.click("openProject.save");
++    assert_eq!(d.path().as_deref(), Some(b.as_str()));
++    assert!(!d.app().session.is_dirty());
++    let _ = std::fs::remove_dir_all(&dir);
++}
++
++#[test]
++fn prompt_save_waits_for_desktop_outcome_on_open_new_demo_and_close() {
++    use filmcraft_ui_egui::panels::clip_dialogs::{SaveWaitOutcome, finish_pending_save};
++    use std::cell::Cell;
++    use std::rc::Rc;
++
++    let dir = std::env::temp_dir().join(format!("fc-await-desktop-{}", std::process::id()));
++    let _ = std::fs::remove_dir_all(&dir);
++    std::fs::create_dir_all(&dir).unwrap();
++    let a = dir.join("A.fcproj").to_string_lossy().into_owned();
++    let b = dir.join("B.fcproj").to_string_lossy().into_owned();
++
++    let mut d = Driver::demo();
++    d.app().session.execute("file.saveAs", json!({"path": b})).unwrap();
++    d.app().session.execute("file.saveAs", json!({"path": a})).unwrap();
++
++    let clears = Rc::new(Cell::new(0u32));
++    let last_gen = Rc::new(Cell::new(0u64));
++    d.app().hooks.clear_pending_save_download = Some({
++        let clears = Rc::clone(&clears);
++        Box::new(move || clears.set(clears.get() + 1))
++    });
++    d.app().hooks.await_save_result = Some({
++        let last_gen = Rc::clone(&last_gen);
++        Box::new(move |g| {
++            last_gen.set(g);
++            true
++        })
++    });
++    d.app().hooks.pick_open_project = Some({
++        let b2 = b.clone();
++        Box::new(move || Some(b2.clone()))
++    });
++
++    // 1. Open Project: cancelled keeps A dirty and brings the prompt back; completed opens B.
++    d.edit();
++    d.menu("file.open");
++    d.click("openProject.save");
++    assert_eq!(clears.get(), 1);
++    assert!(d.app().session.is_dirty(), "stays dirty while save sheet is open");
++    assert_eq!(d.path().as_deref(), Some(a.as_str()), "B not opened before sheet answers");
++    assert!(d.app().ui.clip_dialog.is_none());
++    let ctx = d.harness.ctx.clone();
++    finish_pending_save(d.app(), &ctx, last_gen.get(), SaveWaitOutcome::Cancelled);
++    d.frames(1);
++    assert!(d.app().session.is_dirty(), "stays dirty after cancel");
++    assert_eq!(d.path().as_deref(), Some(a.as_str()), "A stays open after cancel");
++    assert_eq!(d.app().ui.clip_dialog.as_ref().map(|c| c.command.as_str()), Some("file.open"), "prompt returns after cancel");
++
++    d.click("openProject.save");
++    assert_eq!(clears.get(), 2);
++    let ctx = d.harness.ctx.clone();
++    finish_pending_save(d.app(), &ctx, last_gen.get(), SaveWaitOutcome::Completed);
++    d.frames(1);
++    assert_eq!(d.path().as_deref(), Some(b.as_str()), "B opens once save sheet completes");
++    assert!(!d.app().session.is_dirty());
++
++    // 2. New Project: failed keeps B dirty and brings prompt back; completed opens new project.
++    d.edit();
++    d.menu("file.newProject");
++    d.click("newProject.save");
++    assert!(d.app().session.is_dirty());
++    assert_eq!(d.path().as_deref(), Some(b.as_str()));
++    let ctx = d.harness.ctx.clone();
++    finish_pending_save(d.app(), &ctx, last_gen.get(), SaveWaitOutcome::Failed);
++    d.frames(1);
++    assert!(d.app().session.is_dirty(), "stays dirty after failed save");
++    assert_eq!(d.path().as_deref(), Some(b.as_str()));
++    assert_eq!(d.app().ui.clip_dialog.as_ref().map(|c| c.command.as_str()), Some("file.newProject"), "prompt returns after failure");
++
++    d.click("newProject.save");
++    let ctx = d.harness.ctx.clone();
++    finish_pending_save(d.app(), &ctx, last_gen.get(), SaveWaitOutcome::Completed);
++    d.frames(1);
++    assert!(d.path().is_none(), "new project opened after completed save");
++    assert!(!d.app().session.is_dirty());
++
++    // 3. Demo Project: edit while save sheet is open prevents discarding the new edit.
++    d.app().session.execute("file.open", json!({"path": a})).unwrap();
++    d.edit();
++    d.menu("file.openDemoProject");
++    d.click("openDemoProject.save");
++    assert!(d.app().session.is_dirty());
++    d.edit();
++    let rev_after_mid_edit = d.app().session.revision;
++    let ctx = d.harness.ctx.clone();
++    finish_pending_save(d.app(), &ctx, last_gen.get(), SaveWaitOutcome::Completed);
++    d.frames(1);
++    assert_eq!(d.path().as_deref(), Some(a.as_str()), "A stays open when edited during save");
++    assert!(d.app().session.is_dirty(), "new edit stays unsaved");
++    assert_eq!(d.app().session.revision, rev_after_mid_edit);
++
++    // Completing Demo Project without mid-save edits switches to demo.
++    d.menu("file.openDemoProject");
++    d.click("openDemoProject.save");
++    let ctx = d.harness.ctx.clone();
++    finish_pending_save(d.app(), &ctx, last_gen.get(), SaveWaitOutcome::Completed);
++    d.frames(1);
++    assert!(d.path().is_none(), "demo project opened after completed save");
++    assert!(!d.app().session.is_dirty());
++
++    // 4. Close Project: held until Completed; late completion after TimedOut marks saved without closing.
++    d.app().session.execute("file.open", json!({"path": a})).unwrap();
++    d.edit();
++    d.menu("file.closeProject");
++    d.click("closeProject.save");
++    assert!(d.app().session.is_dirty());
++    assert_eq!(d.path().as_deref(), Some(a.as_str()));
++    let timed_gen = last_gen.get();
++    let ctx = d.harness.ctx.clone();
++    finish_pending_save(d.app(), &ctx, timed_gen, SaveWaitOutcome::TimedOut);
++    d.frames(1);
++    assert!(d.app().session.is_dirty());
++    assert_eq!(d.path().as_deref(), Some(a.as_str()));
++    let ctx = d.harness.ctx.clone();
++    finish_pending_save(d.app(), &ctx, timed_gen, SaveWaitOutcome::Completed);
++    d.frames(1);
++    assert!(!d.app().session.is_dirty(), "late completion marks unchanged project saved");
++    assert_eq!(d.path().as_deref(), Some(a.as_str()), "late completion does not run dropped Close Project");
++
++    // Normal Close Project completion closes after save finishes.
++    d.edit();
++    d.menu("file.closeProject");
++    d.click("closeProject.save");
++    assert_eq!(d.path().as_deref(), Some(a.as_str()));
++    let ctx = d.harness.ctx.clone();
++    finish_pending_save(d.app(), &ctx, last_gen.get(), SaveWaitOutcome::Completed);
++    d.frames(1);
++    assert!(d.path().is_none(), "project closed once save sheet completes");
++    assert!(!d.app().session.is_dirty());
++
++    let _ = std::fs::remove_dir_all(&dir);
++}
