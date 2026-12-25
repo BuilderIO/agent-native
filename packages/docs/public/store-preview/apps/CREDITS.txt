@@ -2334,7 +2334,7 @@ Unofficial local build from upstream AGPL-3.0-or-later source; not made or endor
 The GNU Affero General Public License v3 text appears above under "Readest and drawDB".
 
 Immich, https://immich.app/
-Immich gallery and mod screenshots show the local v3.4.3 web app with generated sample images.
+Immich mod screenshots show the local v3.4.3 web app with generated sample images.
 The app and mod icons are original Agent-Native artwork.
 
 MuseScore Studio 4.7.8, https://github.com/musescore/MuseScore (GPL-3.0-only)
