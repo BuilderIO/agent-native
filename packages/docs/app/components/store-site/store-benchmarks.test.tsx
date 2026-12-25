@@ -600,6 +600,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     ["Ghostty", "100.0"],
     // oracle-change: DBeaver has been timed against DataGrip.
     ["DBeaver", "61.9"],
+    // oracle-change: Open Slide was timed against DeckCraft on December 24. DeckCraft's ranking row comes from PowerPoint, so it keeps no speed grade there.
+    ["Open Slide", "100.0"],
     ["Brave", "49.3"],
     // oracle-change: RustyFiles was timed against Finder on December 24.
     ["RustyFiles", "70.3"],
@@ -610,6 +612,9 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     // oracle-change: DbGate was timed against DataGrip on December 24, in its own test.
     ["DbGate", "100.0"],
   ]);
+  // oracle-change: Open Slide is the tenth ranked app with a speed grade. DeckCraft is ranked by its PowerPoint comparison, so the Pitch test does not grade its ranking row.
+  expect(rows.find((r) => r.app === "DeckCraft")?.performance).toBeNull();
+  expect(rows.find((r) => r.app === "Open Slide")?.performance).toBe(100);
   const view = show(<StoreBenchmarks rows={rows} />);
   const weights = () =>
     view

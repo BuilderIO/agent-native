@@ -186,7 +186,7 @@ export const pitchAlternatives: AlternativesGuide = {
     },
     openslide: {
       intro:
-        "Open Slide is a free browser editor. Its terminal version works with an AI agent that writes slides as code. It gets a D overall because we found no way to open PowerPoint files in it.",
+        "Open Slide is a free browser editor. Its terminal version works with an AI agent that writes slides as code. We found no way to open PowerPoint files in it.",
       slides: [
         {
           src: "/store-preview/guides/openslide-review/coast-walk-comment.png",

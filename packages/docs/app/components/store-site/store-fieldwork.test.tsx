@@ -448,6 +448,19 @@ it("grades only the timed pair on CapCut and explains the Opening message", () =
   ).toBeTruthy();
 });
 
+// oracle-change: Pitch now has a timed trial for Open Slide and DeckCraft.
+// oracle-change: Open Slide and DeckCraft completed the December 24 deck test with letters; Pitch stays ungraded.
+it("grades Open Slide and DeckCraft on Pitch and leaves Pitch ungraded", () => {
+  const guide = alternatives.find((page) => page.slug === "pitch");
+  assert(guide);
+  const { originalScores, rows } = guideScores(guide);
+  expect(originalScores.performance).toBeNull();
+  const timed = rows.filter((row) => row.performance !== null);
+  expect(timed.map((row) => row.app)).toEqual(["Open Slide", "DeckCraft"]);
+  expect(timed[0]?.performance).toBe(100);
+  expect(timed[1]?.performance).toBeCloseTo(44.96, 2);
+});
+
 // oracle-change: These guides now bring their own checked page file, which has no timings.
 it.each([
   "acrobat",
@@ -456,7 +469,6 @@ it.each([
   "autocad",
   "notion",
   "onenote",
-  "pitch",
   "powerpoint",
   "solidworks",
   "substance-3d-painter",
