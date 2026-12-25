@@ -8,17 +8,21 @@ Counted rounds: 3 for opening and replacing pictures, and 5 for the PDF export. 
 
 Median times:
 
-| Job                              | Open Slide   | DeckCraft    |
-| -------------------------------- | ------------ | ------------ |
-| Open a 93-slide deck             | 0.91 seconds | 1.13 seconds |
-| Replace eight pictures, added up | 1.10 seconds | 3.48 seconds |
-| Export 93 pages as a PDF         | 7.8 seconds  | 42.0 seconds |
+| Job                                   | Open Slide   | DeckCraft    |
+| ------------------------------------- | ------------ | ------------ |
+| Open a 93-slide deck                  | 0.91 seconds | 1.13 seconds |
+| Replace 8 pictures in a 93-slide deck | 1.10 seconds | 3.48 seconds |
+| Export 93 pages as a PDF              | 7.8 seconds  | 42.0 seconds |
 
-Opening ends when the slide and the previews beside it stop changing. In Open Slide, it starts with the click on the deck. In DeckCraft, it starts when the file is chosen. DeckCraft opened the deck from an editor that was already running, which may help it. Open Slide started from its deck list, freshly loaded.
+The deck is NASA's public 31-slide presentation about the Roman Space Telescope, plus two more sets of those slides with mirrored or cropped pictures. The PowerPoint file, roman-093.pptx, is 50,734,892 bytes.
 
-Open Slide cannot open PowerPoint files, so it got the same deck rebuilt in its own format. DeckCraft opened the PowerPoint file.
+Opening ends with the last visible change on slide 1 or in the previews you can see beside it. We did not wait for all 93 previews. In Open Slide, it starts with the click on the deck. In DeckCraft, it starts when the file is chosen with File > Open > Browse. DeckCraft opened the deck from an editor that was already running, which may help it. Open Slide started from its deck list, freshly loaded.
 
-For the pictures, we add up eight waits, each from choosing the file until the slide stops changing. Open Slide also has a Save button, so its saving time is included. DeckCraft exports the edited deck without a save.
+Open Slide cannot open PowerPoint files, so it got the same slides, pictures and text rebuilt in its own format. DeckCraft opened the PowerPoint file.
+
+For the pictures, we replaced one on each of slides 1, 3, 10, 11, 15, 19, 23 and 27. The new ones were enlarged NASA pictures with grain added, up to 4.6 MB each. We add up eight waits, each from choosing the file until the slide stops changing. Open Slide also has a Save button, so its saving time is included, until it says "Saved". DeckCraft exports the edited deck without a save. Moving between slides, opening menus and the 3 seconds we wait to be sure a slide has stopped changing are not in the times.
+
+For the PDF, we used the edited deck and timed from the last export click until the finished 93-page file was in the Downloads folder. The second we take to check that the file has stopped growing is not in the time.
 
 The two PDFs differ a lot in size, about 73 MB from Open Slide and 414 MB from DeckCraft. Open Slide uses Chrome's own printing. Our test browser saved the file without showing the print window, where you would also click Save.
 
