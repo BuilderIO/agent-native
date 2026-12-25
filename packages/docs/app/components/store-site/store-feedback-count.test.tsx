@@ -174,7 +174,7 @@ it("leaves the overall grade alone", () => {
   expect(pending).toBeUndefined();
 });
 
-// oracle-change: Photoshop now has 144 reports.
+// oracle-change: Photoshop now has 142 reports.
 it("grades Photoshop on every checked source", () => {
   const guide = alternatives.find(({ slug }) => slug === "photoshop");
   assert(guide);
@@ -182,7 +182,7 @@ it("grades Photoshop on every checked source", () => {
   expect(originalScores.feedbackCount).toBeUndefined();
   const cell = originalValues(originalScores).cells.at(3);
   assert(cell);
-  expect(gradeText(cell)).toBe("C · 51.7/100");
+  expect(gradeText(cell)).toBe("C · 51.8/100");
 });
 
 it("counts the reports of an app that has no feedback text of its own", () => {

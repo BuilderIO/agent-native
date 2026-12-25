@@ -260,7 +260,7 @@ export const gridcraft: AppGuide = {
   takeaway:
     "**Switch to GridCraft if the spreadsheets are yours.** A household budget, a stock list or a project tracker will feel familiar on day one, and you can stop paying for Excel. Try the workbooks you already have first. Of the 20 we tried, only six kept our edit and looked right in both apps. Keep a backup and check that the copy you saved has your latest changes.\n\n**Stay with Excel if other people depend on the file.** That means macros, Power Query, several editors, very large workbooks, and anything you send back and forth with people on Excel. If you’re in between, try GridCraft on copies of your five most important workbooks and check them in Excel before you cancel.\n\n**Look at LibreOffice Calc too.** It covers more of what Excel does, including some support for Excel macros. GridCraft’s advantage is that it looks and works more like Excel.",
   feedback:
-    "Reports about GridCraft from Hacker News and Linux app store reviews count as user feedback. Bug reports and its makers’ own Reddit community don’t, because each leans one way.",
+    "Most of GridCraft’s user feedback comes from Hacker News and Linux app store reviews. Bug reports and its makers’ own Reddit community don’t, because each leans one way.",
   method: [
     [
       "Excel sets the standard for its own files, so we didn't measure its A for compatibility.",
