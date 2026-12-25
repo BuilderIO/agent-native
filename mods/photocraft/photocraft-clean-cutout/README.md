@@ -2,7 +2,7 @@
 
 In PhotoCraft Web, choose **Remove Background** for an editable layer mask or **Select Subject** for a selection. On a supported Mac, Agent-Native Desktop processes the picture locally. No account or file access is needed.
 
-Keep editing while PhotoCraft finds the subject. Escape cancels when the current tool is idle. If you change the picture, layer or document, the old result is discarded. If Desktop is unavailable or the picture exceeds its limits, PhotoCraft uses its own cutout at the original size.
+Keep editing while PhotoCraft finds the subject. Escape cancels when the current tool is idle. If you change the picture, layer or document, the old result is discarded. If Desktop is unavailable or the picture exceeds its limits, PhotoCraft uses its own cutout at the original size. The same applies when Mac detection returns no mask at all, for example a close-up of fur that fills the whole photo: PhotoCraft’s normal cutout runs, so the result is the same as using PhotoCraft without this mod.
 
 ## Verify and undo
 

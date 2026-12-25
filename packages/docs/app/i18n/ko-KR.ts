@@ -662,6 +662,8 @@ const koKR = {
         "도구를 상단에 고정하고 왼쪽에 레이어를, 오른쪽에 디자인 설정을 표시하세요.",
       "photocraft-history-wipe":
         "구분선을 드래그해 캔버스와 작업 내역에 고정한 버전을 비교하세요.",
+      "photocraft-clean-cutout":
+        "Mac으로 피사체를 오려냅니다. 동물의 털이 사진을 가득 채워 Mac이 피사체를 찾지 못하면 PhotoCraft의 기본 오려내기 기능을 사용합니다.",
       "pdfcraft-compare-ocr":
         "문서에 포함된 텍스트를 새로 스캔한 결과와 비교하고 바꿀 영역을 선택하세요.",
       "hyperframes-linked-narration":

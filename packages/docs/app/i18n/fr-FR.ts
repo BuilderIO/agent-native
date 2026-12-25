@@ -682,6 +682,8 @@ const frFR = {
         "Ancrez les outils en haut, avec les calques à gauche et les options de conception à droite.",
       "photocraft-history-wipe":
         "Faites glisser le séparateur pour comparer la zone de travail avec une version épinglée dans l’historique.",
+      "photocraft-clean-cutout":
+        "Détourez un sujet avec votre Mac. Si la fourrure remplit la photo et que votre Mac ne détecte aucun sujet, PhotoCraft utilise son détourage habituel.",
       "pdfcraft-compare-ocr":
         "Comparez le texte intégré à une nouvelle numérisation et choisissez les zones à remplacer.",
       "hyperframes-linked-narration":

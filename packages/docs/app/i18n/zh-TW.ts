@@ -600,6 +600,8 @@ const messages = {
         "將工具固定在頂端，左側顯示圖層，右側顯示設計選項。",
       "photocraft-history-wipe":
         "拖曳分隔線，比較目前的畫布與釘選在歷史記錄中的版本。",
+      "photocraft-clean-cutout":
+        "用 Mac 為主體去背。如果動物毛髮占滿畫面，Mac 無法辨識主體，PhotoCraft 就會使用一般去背功能。",
       "pdfcraft-compare-ocr": "比對內嵌文字與新的掃描結果，選擇要取代的區域。",
       "hyperframes-linked-narration": "試聽新錄音，一次替換字幕和對應的音訊。",
     },

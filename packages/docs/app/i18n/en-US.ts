@@ -675,6 +675,8 @@ const enUS = {
         "Dock tools across the top, with Layers on the left and Design on the right.",
       "photocraft-history-wipe":
         "Drag a divider to compare the canvas with a pinned history state.",
+      "photocraft-clean-cutout":
+        "Cut out a subject with your Mac. If fur fills the photo and your Mac finds no subject, PhotoCraft uses its normal cutout.",
       "pdfcraft-compare-ocr":
         "Compare embedded text with a new scan and choose which regions to replace.",
       "hyperframes-linked-narration":

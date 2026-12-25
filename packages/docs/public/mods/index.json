@@ -3109,14 +3109,14 @@
       "id": "photocraft-clean-cutout",
       "app": "photocraft",
       "title": "Clean cutout",
-      "summary": "Cut out a subject on your Mac.",
+      "summary": "Cut out a subject on your Mac. If your Mac finds no subject, PhotoCraft’s normal cutout runs instead.",
       "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/photocraft/photocraft-clean-cutout",
       "status": "source",
       "source": {
         "id": "photocraft-clean-cutout",
         "version": 1,
         "base": "3d66f4ef4448acd3ff969884df052d4b8cacf2f7",
-        "manifest": "fbf0cacf0d5c1c45f3708f3e5e2398e6d5ffb2fd0975f4fd09cf71e571e4ad44",
+        "manifest": "707aa1c22f686669b58dc345ee1486d09c0693c7cccd3a8f5b52a16cc4573016",
         "patch": "81291bbb5bd90504f5925e3e4b380df0b8cdf38f886b813030d686739cdb349a",
         "identity": "81291bbb5bd90504f5925e3e4b380df0b8cdf38f886b813030d686739cdb349a"
       }

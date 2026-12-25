@@ -662,6 +662,8 @@ const jaJP = {
         "ツールを上部に固定し、左にレイヤー、右にデザイン設定を表示します。",
       "photocraft-history-wipe":
         "仕切りをドラッグして、キャンバスと履歴に固定した状態を比較できます。",
+      "photocraft-clean-cutout":
+        "Mac で被写体を切り抜きます。写真全体が動物の毛で覆われ、Mac が被写体を検出できない場合は、PhotoCraft の通常の切り抜きを使います。",
       "pdfcraft-compare-ocr":
         "埋め込みテキストと新しいスキャン結果を比較し、置き換える範囲を選べます。",
       "hyperframes-linked-narration":

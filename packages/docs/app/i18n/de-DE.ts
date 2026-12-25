@@ -677,6 +677,8 @@ const deDE = {
         "Docke die Werkzeuge oben an, mit den Ebenen links und den Designoptionen rechts.",
       "photocraft-history-wipe":
         "Ziehe die Trennlinie, um die Arbeitsfläche mit einem angehefteten Stand im Verlauf zu vergleichen.",
+      "photocraft-clean-cutout":
+        "Stelle ein Motiv mit deinem Mac frei. Füllt Fell das Bild und erkennt dein Mac kein Motiv, nutzt PhotoCraft seine normale Funktion zum Freistellen.",
       "pdfcraft-compare-ocr":
         "Vergleiche den eingebetteten Text mit einem neuen Scan und wähle aus, welche Bereiche du ersetzen möchtest.",
       "hyperframes-linked-narration":
