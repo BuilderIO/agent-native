@@ -1,9 +1,10 @@
 // Run against a local Trunk dist with NOTECRAFT_URL and NOTECRAFT_GUEST
 // (Desktop's NoteFilesGuest.ts) using node --test notecraft-paste.e2e.mjs.
 import assert from "node:assert/strict";
-import { after, before, test } from "node:test";
 import { resolve } from "node:path";
+import { after, before, test } from "node:test";
 import { pathToFileURL } from "node:url";
+
 import { chromium, expect } from "@playwright/test";
 
 const { noteFilesScript } = await import(
@@ -42,7 +43,9 @@ async function lines(page, canvas, count = 1) {
   return page.evaluate(
     async ({ image, canvas, count }) => {
       const bytes = Uint8Array.from(atob(image), (c) => c.charCodeAt(0));
-      const bitmap = await createImageBitmap(new Blob([bytes], { type: "image/png" }));
+      const bitmap = await createImageBitmap(
+        new Blob([bytes], { type: "image/png" }),
+      );
       const { width, height } = bitmap;
       const ctx = new OffscreenCanvas(width, height).getContext("2d");
       ctx.drawImage(bitmap, 0, 0);
@@ -52,7 +55,8 @@ async function lines(page, canvas, count = 1) {
         const xs = [];
         for (let x = Math.round(width * 0.31); x < width * 0.78; x++) {
           const at = (y * width + x) * 4;
-          if (pixels[at] < 145 && pixels[at + 1] < 145 && pixels[at + 2] < 145) xs.push(x);
+          if (pixels[at] < 145 && pixels[at + 1] < 145 && pixels[at + 2] < 145)
+            xs.push(x);
         }
         if (xs.length < 4 || xs.length > width * 0.21) continue;
         if (!rows.length || rows.at(-1).bottom < y - 2)
@@ -62,11 +66,14 @@ async function lines(page, canvas, count = 1) {
         row.left = Math.min(row.left, xs[0]);
         row.right = Math.max(row.right, xs.at(-1));
       }
-      return rows.filter((row) => row.bottom - row.top >= 5).slice(-count).map((row) => ({
-        x: canvas.x + row.left,
-        end: canvas.x + row.right,
-        y: canvas.y + (row.top + row.bottom) / 2,
-      }));
+      return rows
+        .filter((row) => row.bottom - row.top >= 5)
+        .slice(-count)
+        .map((row) => ({
+          x: canvas.x + row.left,
+          end: canvas.x + row.right,
+          y: canvas.y + (row.top + row.bottom) / 2,
+        }));
     },
     { image: png.toString("base64"), canvas, count },
   );
@@ -77,14 +84,20 @@ async function findGreenPicture(page, canvas) {
   return page.evaluate(
     async ({ image, canvas }) => {
       const bytes = Uint8Array.from(atob(image), (c) => c.charCodeAt(0));
-      const bitmap = await createImageBitmap(new Blob([bytes], { type: "image/png" }));
+      const bitmap = await createImageBitmap(
+        new Blob([bytes], { type: "image/png" }),
+      );
       const { width, height } = bitmap;
       const ctx = new OffscreenCanvas(width, height).getContext("2d");
       ctx.drawImage(bitmap, 0, 0);
       const pixels = ctx.getImageData(0, 0, width, height).data;
-      let minX = width, maxX = -1, minY = height, maxY = -1, hits = 0;
+      let minX = width,
+        maxX = -1,
+        minY = height,
+        maxY = -1,
+        hits = 0;
       for (let y = Math.round(height * 0.25); y < height * 0.85; y++) {
-        for (let x = Math.round(width * 0.30); x < width * 0.85; x++) {
+        for (let x = Math.round(width * 0.3); x < width * 0.85; x++) {
           const at = (y * width + x) * 4;
           if (pixels[at] < 40 && pixels[at + 1] > 180 && pixels[at + 2] < 40) {
             hits++;
@@ -109,11 +122,15 @@ async function findGreenPicture(page, canvas) {
 async function pages(frame) {
   return frame.evaluate(async () => {
     const files = window.playgroundFiles;
-    const paths = (await files.files("browser:/NoteCraft")).filter((p) => p.endsWith("/index.md"));
+    const paths = (await files.files("browser:/NoteCraft")).filter((p) =>
+      p.endsWith("/index.md"),
+    );
     const result = {};
     for (const path of paths.sort()) {
       const raw = new TextDecoder().decode(await files.read(path));
-      result[path] = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n+/, "").trimEnd();
+      result[path] = raw
+        .replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n+/, "")
+        .trimEnd();
     }
     return result;
   });
@@ -121,7 +138,11 @@ async function pages(frame) {
 
 async function inkDirFiles(frame) {
   return frame.evaluate(async () =>
-    (await window.playgroundFiles.files("browser:/NoteCraft/quick-notes/opened-files/ink")).sort(),
+    (
+      await window.playgroundFiles.files(
+        "browser:/NoteCraft/quick-notes/opened-files/ink",
+      )
+    ).sort(),
   );
 }
 
@@ -166,22 +187,28 @@ function pasteTest(name, fn) {
       if (m.type() !== "error") return;
       const loc = m.location().url;
       if (loc && isOptionalAsset(loc) && m.text().includes("404")) return;
-      if (optional404s > 0 && m.text().includes("status of 404 (Not Found)")) return;
+      if (optional404s > 0 && m.text().includes("status of 404 (Not Found)"))
+        return;
       errors.push("console: " + m.text());
     });
     page.on("requestfailed", (r) => {
       if (!isOptionalAsset(r.url())) errors.push("requestfailed: " + r.url());
     });
     const host = new URL("/test-host", url).href;
-    await page.route(host, (route) => route.fulfill({
-      contentType: "text/html",
-      body: '<body style="margin:0"><iframe style="width:100%;height:100%;border:0" src="/"></iframe></body>',
-    }));
+    await page.route(host, (route) =>
+      route.fulfill({
+        contentType: "text/html",
+        body: '<body style="margin:0"><iframe style="width:100%;height:100%;border:0" src="/"></iframe></body>',
+      }),
+    );
     await page.route(url.href, async (route) => {
       const response = await route.fetch();
       const html = await response.text();
       const setup = guest + `<script>(${installHook})();</script>`;
-      await route.fulfill({ response, body: html.replace("<head>", () => "<head>" + setup) });
+      await route.fulfill({
+        response,
+        body: html.replace("<head>", () => "<head>" + setup),
+      });
     });
     async function load() {
       await page.goto(host);
@@ -192,7 +219,10 @@ function pasteTest(name, fn) {
     }
     const frame = await load();
     await frame.evaluate((text) => {
-      window.openNote({ name: "Ink.md", bytes: new TextEncoder().encode(text) });
+      window.openNote({
+        name: "Ink.md",
+        bytes: new TextEncoder().encode(text),
+      });
     }, plain);
     await expect.poll(async () => (await pages(frame))[file]).toBe(plain);
     await settle(frame);
@@ -207,32 +237,50 @@ function pasteTest(name, fn) {
     const save = async (expectedBody, targetFrame = frame) => {
       await page.keyboard.press("ControlOrMeta+s");
       await settle(targetFrame);
-      await expect.poll(() => pages(targetFrame)).toEqual({ ...before, [file]: expectedBody });
+      await expect
+        .poll(() => pages(targetFrame))
+        .toEqual({ ...before, [file]: expectedBody });
     };
-    await fn({ page, frame, load, before, canvas, row, clickEnd, save, errors });
+    await fn({
+      page,
+      frame,
+      load,
+      before,
+      canvas,
+      row,
+      clickEnd,
+      save,
+      errors,
+    });
     assert.deepEqual(errors, []);
   });
 }
 
-pasteTest("Cmd+V with text", async ({ page, frame, load, before, clickEnd, save }) => {
-  await page.evaluate((w) => navigator.clipboard.writeText(w), word);
-  await clickEnd();
-  await page.keyboard.press("ControlOrMeta+v");
-  await page.waitForTimeout(250);
-  await save(plain + word);
-  await page.keyboard.press("ControlOrMeta+z");
-  await settle(frame);
-  await save(plain);
-  await clickEnd();
-  await page.keyboard.press("ControlOrMeta+v");
-  await page.waitForTimeout(250);
-  await save(plain + word);
-  await page.keyboard.type("!");
-  await save(plain + word + "!");
-  const reopened = await load();
-  await settle(reopened);
-  assert.deepEqual(await pages(reopened), { ...before, [file]: plain + word + "!" });
-});
+pasteTest(
+  "Cmd+V with text",
+  async ({ page, frame, load, before, clickEnd, save }) => {
+    await page.evaluate((w) => navigator.clipboard.writeText(w), word);
+    await clickEnd();
+    await page.keyboard.press("ControlOrMeta+v");
+    await page.waitForTimeout(250);
+    await save(plain + word);
+    await page.keyboard.press("ControlOrMeta+z");
+    await settle(frame);
+    await save(plain);
+    await clickEnd();
+    await page.keyboard.press("ControlOrMeta+v");
+    await page.waitForTimeout(250);
+    await save(plain + word);
+    await page.keyboard.type("!");
+    await save(plain + word + "!");
+    const reopened = await load();
+    await settle(reopened);
+    assert.deepEqual(await pages(reopened), {
+      ...before,
+      [file]: plain + word + "!",
+    });
+  },
+);
 
 pasteTest("Cmd+V with picture", async ({ page, frame, load, clickEnd }) => {
   await writeGreenPngToClipboard(page);
@@ -242,11 +290,13 @@ pasteTest("Cmd+V with picture", async ({ page, frame, load, clickEnd }) => {
   await settle(frame);
   await page.keyboard.press("ControlOrMeta+s");
   await settle(frame);
-  await expect.poll(async () => {
-    const body = (await pages(frame))[file];
-    const imgs = body.match(/!\[[^\]]*\]\([^)]+\)/g) || [];
-    return body.includes(plain) && imgs.length === 1;
-  }).toBe(true);
+  await expect
+    .poll(async () => {
+      const body = (await pages(frame))[file];
+      const imgs = body.match(/!\[[^\]]*\]\([^)]+\)/g) || [];
+      return body.includes(plain) && imgs.length === 1;
+    })
+    .toBe(true);
   const pngs = (await inkDirFiles(frame)).filter((p) => p.endsWith(".png"));
   assert.equal(pngs.length, 1);
   // App still answers, Undo works cleanly, and a pasted picture survives reload.
@@ -255,7 +305,9 @@ pasteTest("Cmd+V with picture", async ({ page, frame, load, clickEnd }) => {
   await settle(frame);
   await page.keyboard.press("ControlOrMeta+s");
   await settle(frame);
-  await expect.poll(async () => (await pages(frame))[file].includes("red blue!")).toBe(true);
+  await expect
+    .poll(async () => (await pages(frame))[file].includes("red blue!"))
+    .toBe(true);
   await page.keyboard.press("ControlOrMeta+z");
   await settle(frame);
   await page.keyboard.press("ControlOrMeta+s");
@@ -267,189 +319,253 @@ pasteTest("Cmd+V with picture", async ({ page, frame, load, clickEnd }) => {
   await settle(frame);
   await page.keyboard.press("ControlOrMeta+s");
   await settle(frame);
-  await expect.poll(async () => {
-    const body = (await pages(frame))[file];
-    const imgs = body.match(/!\[[^\]]*\]\([^)]+\)/g) || [];
-    return body.includes(plain) && imgs.length === 1;
-  }).toBe(true);
+  await expect
+    .poll(async () => {
+      const body = (await pages(frame))[file];
+      const imgs = body.match(/!\[[^\]]*\]\([^)]+\)/g) || [];
+      return body.includes(plain) && imgs.length === 1;
+    })
+    .toBe(true);
   const finalBody = (await pages(frame))[file];
   const reopened = await load();
   await settle(reopened);
   assert.equal((await pages(reopened))[file], finalBody);
 });
 
-pasteTest("Cmd+V with empty clipboard", async ({ page, frame, load, before, clickEnd, save }) => {
-  await page.evaluate(() => navigator.clipboard.writeText(""));
-  await clickEnd();
-  await page.keyboard.press("ControlOrMeta+v");
-  await page.waitForTimeout(250);
-  await settle(frame);
-  await save(plain);
-  await page.keyboard.type(" ok");
-  await save(plain + " ok");
-  await page.keyboard.press("ControlOrMeta+z");
-  await settle(frame);
-  await save(plain);
-  await clickEnd();
-  await page.keyboard.type(" ok");
-  await save(plain + " ok");
-  const reopened = await load();
-  await settle(reopened);
-  assert.deepEqual(await pages(reopened), { ...before, [file]: plain + " ok" });
-});
-
-pasteTest("Cmd+V with clipboard read refused", async ({ page, frame, load, before, clickEnd, save }) => {
-  await page.evaluate(() => navigator.clipboard.writeText(""));
-  await frame.evaluate(() => {
-    Object.defineProperty(navigator, "clipboard", {
-      value: {
-        read: () => Promise.reject(new DOMException("Denied", "NotAllowedError")),
-        readText: () => Promise.reject(new DOMException("Denied", "NotAllowedError")),
-        write: () => Promise.reject(new DOMException("Denied", "NotAllowedError")),
-        writeText: () => Promise.reject(new DOMException("Denied", "NotAllowedError")),
-      },
-      configurable: true,
+pasteTest(
+  "Cmd+V with empty clipboard",
+  async ({ page, frame, load, before, clickEnd, save }) => {
+    await page.evaluate(() => navigator.clipboard.writeText(""));
+    await clickEnd();
+    await page.keyboard.press("ControlOrMeta+v");
+    await page.waitForTimeout(250);
+    await settle(frame);
+    await save(plain);
+    await page.keyboard.type(" ok");
+    await save(plain + " ok");
+    await page.keyboard.press("ControlOrMeta+z");
+    await settle(frame);
+    await save(plain);
+    await clickEnd();
+    await page.keyboard.type(" ok");
+    await save(plain + " ok");
+    const reopened = await load();
+    await settle(reopened);
+    assert.deepEqual(await pages(reopened), {
+      ...before,
+      [file]: plain + " ok",
     });
-  });
-  await clickEnd();
-  await page.keyboard.press("ControlOrMeta+v");
-  await page.waitForTimeout(250);
-  await settle(frame);
-  await save(plain);
-  await page.keyboard.type(" ok");
-  await save(plain + " ok");
-  const reopened = await load();
-  await settle(reopened);
-  assert.deepEqual(await pages(reopened), { ...before, [file]: plain + " ok" });
-});
+  },
+);
 
-pasteTest("Cmd+Shift+V", async ({ page, frame, load, before, clickEnd, save }) => {
-  await page.evaluate((w) => navigator.clipboard.writeText(w), word);
-  await clickEnd();
-  await page.keyboard.press("ControlOrMeta+Shift+v");
-  await page.waitForTimeout(250);
-  await settle(frame);
-  const afterPlain = (await pages(frame))[file];
-  assert.ok(afterPlain === plain || afterPlain === plain + word);
-  await page.keyboard.type(" ok");
-  await save(afterPlain + " ok");
-  await page.keyboard.press("ControlOrMeta+z");
-  await settle(frame);
-  await save(afterPlain);
-  await clickEnd();
-  await page.keyboard.type(" ok");
-  await save(afterPlain + " ok");
-  const reopened = await load();
-  await settle(reopened);
-  assert.deepEqual(await pages(reopened), { ...before, [file]: afterPlain + " ok" });
-});
+pasteTest(
+  "Cmd+V with clipboard read refused",
+  async ({ page, frame, load, before, clickEnd, save }) => {
+    await page.evaluate(() => navigator.clipboard.writeText(""));
+    await frame.evaluate(() => {
+      Object.defineProperty(navigator, "clipboard", {
+        value: {
+          read: () =>
+            Promise.reject(new DOMException("Denied", "NotAllowedError")),
+          readText: () =>
+            Promise.reject(new DOMException("Denied", "NotAllowedError")),
+          write: () =>
+            Promise.reject(new DOMException("Denied", "NotAllowedError")),
+          writeText: () =>
+            Promise.reject(new DOMException("Denied", "NotAllowedError")),
+        },
+        configurable: true,
+      });
+    });
+    await clickEnd();
+    await page.keyboard.press("ControlOrMeta+v");
+    await page.waitForTimeout(250);
+    await settle(frame);
+    await save(plain);
+    await page.keyboard.type(" ok");
+    await save(plain + " ok");
+    const reopened = await load();
+    await settle(reopened);
+    assert.deepEqual(await pages(reopened), {
+      ...before,
+      [file]: plain + " ok",
+    });
+  },
+);
 
-pasteTest("Ribbon Paste with text", async ({ page, frame, load, before, clickEnd, save }) => {
-  await page.evaluate((w) => navigator.clipboard.writeText(w), word);
-  await clickEnd();
-  await page.mouse.click(26, 75);
-  await page.waitForTimeout(400);
-  await save(plain + word);
-  await page.keyboard.press("ControlOrMeta+z");
-  await settle(frame);
-  await save(plain);
-  await clickEnd();
-  await page.mouse.click(26, 75);
-  await page.waitForTimeout(400);
-  await save(plain + word);
-  await page.keyboard.type("!");
-  await save(plain + word + "!");
-  const reopened = await load();
-  await settle(reopened);
-  assert.deepEqual(await pages(reopened), { ...before, [file]: plain + word + "!" });
-});
+pasteTest(
+  "Cmd+Shift+V",
+  async ({ page, frame, load, before, clickEnd, save }) => {
+    await page.evaluate((w) => navigator.clipboard.writeText(w), word);
+    await clickEnd();
+    await page.keyboard.press("ControlOrMeta+Shift+v");
+    await page.waitForTimeout(250);
+    await settle(frame);
+    const afterPlain = (await pages(frame))[file];
+    assert.ok(afterPlain === plain || afterPlain === plain + word);
+    await page.keyboard.type(" ok");
+    await save(afterPlain + " ok");
+    await page.keyboard.press("ControlOrMeta+z");
+    await settle(frame);
+    await save(afterPlain);
+    await clickEnd();
+    await page.keyboard.type(" ok");
+    await save(afterPlain + " ok");
+    const reopened = await load();
+    await settle(reopened);
+    assert.deepEqual(await pages(reopened), {
+      ...before,
+      [file]: afterPlain + " ok",
+    });
+  },
+);
 
-pasteTest("right-click menu on page", async ({ page, frame, load, before, row, clickEnd, save }) => {
-  await clickEnd();
-  await page.mouse.click(row.x + 20, row.y, { button: "right" });
-  await page.waitForTimeout(250);
-  await settle(frame);
-  await page.keyboard.press("Escape");
-  await settle(frame);
-  await page.mouse.click(row.x + 20, row.y + 80, { button: "right" });
-  await page.waitForTimeout(250);
-  await settle(frame);
-  await page.keyboard.press("Escape");
-  await settle(frame);
-  await clickEnd();
-  await page.keyboard.type(" ok");
-  await save(plain + " ok");
-  await page.keyboard.press("ControlOrMeta+z");
-  await settle(frame);
-  await save(plain);
-  await clickEnd();
-  await page.keyboard.type(" ok");
-  await save(plain + " ok");
-  const reopened = await load();
-  await settle(reopened);
-  assert.deepEqual(await pages(reopened), { ...before, [file]: plain + " ok" });
-});
+pasteTest(
+  "Ribbon Paste with text",
+  async ({ page, frame, load, before, clickEnd, save }) => {
+    await page.evaluate((w) => navigator.clipboard.writeText(w), word);
+    await clickEnd();
+    await page.mouse.click(26, 75);
+    await page.waitForTimeout(400);
+    await save(plain + word);
+    await page.keyboard.press("ControlOrMeta+z");
+    await settle(frame);
+    await save(plain);
+    await clickEnd();
+    await page.mouse.click(26, 75);
+    await page.waitForTimeout(400);
+    await save(plain + word);
+    await page.keyboard.type("!");
+    await save(plain + word + "!");
+    const reopened = await load();
+    await settle(reopened);
+    assert.deepEqual(await pages(reopened), {
+      ...before,
+      [file]: plain + word + "!",
+    });
+  },
+);
 
-pasteTest("right-click menu on picture", async ({ page, frame, load, canvas, clickEnd }) => {
-  await writeGreenPngToClipboard(page);
-  await clickEnd();
-  await page.keyboard.press("ControlOrMeta+v");
-  await page.waitForTimeout(500);
-  await settle(frame);
-  await page.keyboard.press("ControlOrMeta+s");
-  await settle(frame);
-  await expect.poll(async () => ((await pages(frame))[file].match(/!\[[^\]]*\]\([^)]+\)/g) || []).length).toBe(1);
-  const pic = await findGreenPicture(page, canvas);
-  assert.ok(pic, "found rendered green picture on canvas");
-  await page.mouse.click(pic.x, pic.y, { button: "right" });
-  await page.waitForTimeout(250);
-  await settle(frame);
-  await page.keyboard.press("Escape");
-  await settle(frame);
-  await clickEnd();
-  await page.keyboard.type(" ok");
-  await settle(frame);
-  await page.keyboard.press("ControlOrMeta+s");
-  await settle(frame);
-  await expect.poll(async () => (await pages(frame))[file].includes("red blue ok")).toBe(true);
-  const saved = (await pages(frame))[file];
-  const reopened = await load();
-  await settle(reopened);
-  assert.equal((await pages(reopened))[file], saved);
-});
+pasteTest(
+  "right-click menu on page",
+  async ({ page, frame, load, before, row, clickEnd, save }) => {
+    await clickEnd();
+    await page.mouse.click(row.x + 20, row.y, { button: "right" });
+    await page.waitForTimeout(250);
+    await settle(frame);
+    await page.keyboard.press("Escape");
+    await settle(frame);
+    await page.mouse.click(row.x + 20, row.y + 80, { button: "right" });
+    await page.waitForTimeout(250);
+    await settle(frame);
+    await page.keyboard.press("Escape");
+    await settle(frame);
+    await clickEnd();
+    await page.keyboard.type(" ok");
+    await save(plain + " ok");
+    await page.keyboard.press("ControlOrMeta+z");
+    await settle(frame);
+    await save(plain);
+    await clickEnd();
+    await page.keyboard.type(" ok");
+    await save(plain + " ok");
+    const reopened = await load();
+    await settle(reopened);
+    assert.deepEqual(await pages(reopened), {
+      ...before,
+      [file]: plain + " ok",
+    });
+  },
+);
 
-pasteTest("paste event only without V key (Desktop Edit menu)", async ({ page, frame, load, before, clickEnd, save }) => {
-  await page.evaluate((w) => navigator.clipboard.writeText(w), word);
-  await frame.evaluate(() => {
-    window.__vKeys = 0;
-    window.__pasteEvents = 0;
-    window.addEventListener("keydown", (e) => {
-      if (e.key && e.key.toLowerCase() === "v") window.__vKeys++;
-    }, true);
-    window.addEventListener("paste", () => {
-      window.__pasteEvents++;
-    }, true);
-  });
-  const cdp = await page.context().newCDPSession(page);
-  const pasteViaMenu = async () => {
-    await cdp.send("Input.dispatchKeyEvent", { type: "rawKeyDown", commands: ["paste"] });
-  };
-  await clickEnd();
-  await pasteViaMenu();
-  await page.waitForTimeout(250);
-  await save(plain + word);
-  assert.equal(await frame.evaluate(() => window.__vKeys), 0);
-  assert.equal(await frame.evaluate(() => window.__pasteEvents), 1);
-  await page.keyboard.press("ControlOrMeta+z");
-  await settle(frame);
-  await save(plain);
-  await clickEnd();
-  await pasteViaMenu();
-  await page.waitForTimeout(250);
-  await save(plain + word);
-  await page.keyboard.type("!");
-  await save(plain + word + "!");
-  const reopened = await load();
-  await settle(reopened);
-  assert.deepEqual(await pages(reopened), { ...before, [file]: plain + word + "!" });
-});
+pasteTest(
+  "right-click menu on picture",
+  async ({ page, frame, load, canvas, clickEnd }) => {
+    await writeGreenPngToClipboard(page);
+    await clickEnd();
+    await page.keyboard.press("ControlOrMeta+v");
+    await page.waitForTimeout(500);
+    await settle(frame);
+    await page.keyboard.press("ControlOrMeta+s");
+    await settle(frame);
+    await expect
+      .poll(
+        async () =>
+          ((await pages(frame))[file].match(/!\[[^\]]*\]\([^)]+\)/g) || [])
+            .length,
+      )
+      .toBe(1);
+    const pic = await findGreenPicture(page, canvas);
+    assert.ok(pic, "found rendered green picture on canvas");
+    await page.mouse.click(pic.x, pic.y, { button: "right" });
+    await page.waitForTimeout(250);
+    await settle(frame);
+    await page.keyboard.press("Escape");
+    await settle(frame);
+    await clickEnd();
+    await page.keyboard.type(" ok");
+    await settle(frame);
+    await page.keyboard.press("ControlOrMeta+s");
+    await settle(frame);
+    await expect
+      .poll(async () => (await pages(frame))[file].includes("red blue ok"))
+      .toBe(true);
+    const saved = (await pages(frame))[file];
+    const reopened = await load();
+    await settle(reopened);
+    assert.equal((await pages(reopened))[file], saved);
+  },
+);
+
+pasteTest(
+  "paste event only without V key (Desktop Edit menu)",
+  async ({ page, frame, load, before, clickEnd, save }) => {
+    await page.evaluate((w) => navigator.clipboard.writeText(w), word);
+    await frame.evaluate(() => {
+      window.__vKeys = 0;
+      window.__pasteEvents = 0;
+      window.addEventListener(
+        "keydown",
+        (e) => {
+          if (e.key && e.key.toLowerCase() === "v") window.__vKeys++;
+        },
+        true,
+      );
+      window.addEventListener(
+        "paste",
+        () => {
+          window.__pasteEvents++;
+        },
+        true,
+      );
+    });
+    const cdp = await page.context().newCDPSession(page);
+    const pasteViaMenu = async () => {
+      await cdp.send("Input.dispatchKeyEvent", {
+        type: "rawKeyDown",
+        commands: ["paste"],
+      });
+    };
+    await clickEnd();
+    await pasteViaMenu();
+    await page.waitForTimeout(250);
+    await save(plain + word);
+    assert.equal(await frame.evaluate(() => window.__vKeys), 0);
+    assert.equal(await frame.evaluate(() => window.__pasteEvents), 1);
+    await page.keyboard.press("ControlOrMeta+z");
+    await settle(frame);
+    await save(plain);
+    await clickEnd();
+    await pasteViaMenu();
+    await page.waitForTimeout(250);
+    await save(plain + word);
+    await page.keyboard.type("!");
+    await save(plain + word + "!");
+    const reopened = await load();
+    await settle(reopened);
+    assert.deepEqual(await pages(reopened), {
+      ...before,
+      [file]: plain + word + "!",
+    });
+  },
+);
