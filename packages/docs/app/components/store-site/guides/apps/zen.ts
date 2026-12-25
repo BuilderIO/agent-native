@@ -114,12 +114,12 @@ export const zen: AppGuide = {
         },
         {
           text: [
-            "The upside: **Your work and home accounts can share a window without sharing a sign-in.**",
+            "**Your work and home accounts can share a window without sharing a sign-in.**",
           ],
         },
         {
           text: [
-            "The downside: Zen says the containers still share your history and extensions.",
+            "Zen says the containers still share your history and extensions, so this keeps sign-ins apart, not everything you do.",
           ],
         },
       ],
@@ -182,13 +182,11 @@ export const zen: AppGuide = {
           ],
         },
         {
-          text: [
-            "The upside: **It stops one article from becoming twelve tabs.**",
-          ],
+          text: ["**It stops one article from becoming twelve tabs.**"],
         },
         {
           text: [
-            "The downside: In an ordinary tab, you have to hold Shift while you click. From a pinned tab, links to other sites open this way by themselves.",
+            "In an ordinary tab, you have to hold Shift while you click. From a pinned tab, links to other sites open this way by themselves.",
           ],
         },
       ],
