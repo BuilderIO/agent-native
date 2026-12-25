@@ -258,7 +258,7 @@
         },
         {
           "file": "003-await-save-before-replace.patch",
-          "digest": "5583f4358ab8afe97ab4a53907631f1cee7ea83c5ad0511ecd8443fb663f7624"
+          "digest": "aa70c6d0b6d4d6a46146f4e4aadf0d1b6aa5a277244f3bc83689ec8c869d1507"
         }
       ]
     },

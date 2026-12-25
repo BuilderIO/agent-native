@@ -1,46 +1,128 @@
-diff --git a/apps/filmcraft-web/src/fs.rs b/apps/filmcraft-web/src/fs.rs
-index 3a7ce37..1cbcc9e 100644
---- a/apps/filmcraft-web/src/fs.rs
-+++ b/apps/filmcraft-web/src/fs.rs
-@@ -448,6 +448,13 @@ impl Services for WebServices {
- 
- thread_local! {
-     static DOWNLOAD_CLOCK: web_time::Instant = web_time::Instant::now();
-+    /// The blob URL of the most recent project download, consumed by the desktop save-wait hook.
-+    static LAST_PROJECT_DOWNLOAD_URL: RefCell<Option<String>> = const { RefCell::new(None) };
+diff --git a/apps/filmcraft-web/src/download_pacing.rs b/apps/filmcraft-web/src/download_pacing.rs
+index 944e74b..d7eec76 100644
+--- a/apps/filmcraft-web/src/download_pacing.rs
++++ b/apps/filmcraft-web/src/download_pacing.rs
+@@ -22,3 +22,62 @@ impl Pacer {
+         start - now
+     }
+ }
++
++/// How [`crate::fs::download`] dispatches one file.
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub enum DownloadDispatch {
++    /// Click synchronously now (used only for the prompt-armed project file itself, after
++    /// reserving its pacing slot so any follow-up download still keeps its gap).
++    ImmediateForPrompt,
++    /// Click asynchronously via the normal paced queue after `delay_ms`.
++    Paced { delay_ms: f64 },
 +}
 +
-+/// Returns and clears the blob URL of the last project download, if any.
-+pub fn take_last_project_download_url() -> Option<String> {
-+    LAST_PROJECT_DOWNLOAD_URL.with(|slot| slot.borrow_mut().take())
++/// Coordinates prompt-armed synchronous project saves with the shared download pacer.
++#[derive(Clone, Debug, Default)]
++pub struct DownloadCoordinator {
++    pacer: Pacer,
++    armed_project_path: Option<String>,
++    armed_slot_reserved: bool,
++    last_prompt_url: Option<String>,
++}
++
++impl DownloadCoordinator {
++    /// Arm the next write matching `project_path` from the "Save changes?" prompt, clearing any
++    /// previous remembered prompt download URL. Pass `None` to disarm.
++    pub fn arm_prompt_save(&mut self, project_path: Option<&str>) {
++        self.armed_project_path = project_path.map(str::to_owned);
++        self.armed_slot_reserved = false;
++        self.last_prompt_url = None;
++    }
++
++    /// Decide how to dispatch a download for `path` with blob `url` at time `now_ms`.
++    pub fn plan(&mut self, path: &str, url: &str, now_ms: f64) -> DownloadDispatch {
++        if self.armed_project_path.as_deref() == Some(path) {
++            self.armed_project_path = None;
++            let already_reserved = std::mem::take(&mut self.armed_slot_reserved);
++            if !already_reserved {
++                let _ = self.pacer.reserve(now_ms);
++            }
++            self.last_prompt_url = Some(url.to_owned());
++            return DownloadDispatch::ImmediateForPrompt;
++        }
++        // If the prompt save is armed and another file (such as an older-schema backup) writes
++        // first, reserve the immediate slot for the upcoming project click so the backup is paced
++        // GAP_MS after it instead of clicking in the same burst.
++        if self.armed_project_path.is_some() && !self.armed_slot_reserved {
++            let _ = self.pacer.reserve(now_ms);
++            self.armed_slot_reserved = true;
++        }
++        let delay_ms = self.pacer.reserve(now_ms);
++        DownloadDispatch::Paced { delay_ms }
++    }
++
++    /// Consume and return the blob URL recorded for the armed prompt project save, disarming any
++    /// unconsumed prompt arm.
++    pub fn take_prompt_save_url(&mut self) -> Option<String> {
++        self.armed_project_path = None;
++        self.armed_slot_reserved = false;
++        self.last_prompt_url.take()
++    }
++}
+diff --git a/apps/filmcraft-web/src/fs.rs b/apps/filmcraft-web/src/fs.rs
+index 3a7ce37..0ec6c11 100644
+--- a/apps/filmcraft-web/src/fs.rs
++++ b/apps/filmcraft-web/src/fs.rs
+@@ -54,7 +54,7 @@ struct Fs {
+ 
+ thread_local! {
+     static FS: RefCell<Fs> = RefCell::new(Fs::default());
+-    static DOWNLOADS: RefCell<crate::download_pacing::Pacer> = RefCell::new(crate::download_pacing::Pacer::default());
++    static DOWNLOADS: RefCell<crate::download_pacing::DownloadCoordinator> = RefCell::new(crate::download_pacing::DownloadCoordinator::default());
  }
  
+ /// Wake-up hook for arriving data.
+@@ -450,6 +450,16 @@ thread_local! {
+     static DOWNLOAD_CLOCK: web_time::Instant = web_time::Instant::now();
+ }
+ 
++/// Arm (or disarm with `None`) synchronous project download tracking for the "Save changes?" prompt.
++pub fn arm_prompt_save(project_path: Option<&str>) {
++    DOWNLOADS.with(|d| d.borrow_mut().arm_prompt_save(project_path));
++}
++
++/// Returns and clears the blob URL of the armed prompt project download, if any.
++pub fn take_last_project_download_url() -> Option<String> {
++    DOWNLOADS.with(|d| d.borrow_mut().take_prompt_save_url())
++}
++
  /// Offer bytes as a browser download named `name`. Downloads are clicked at least
-@@ -460,6 +467,22 @@ pub fn download(name: &str, data: &[u8]) -> Result<(), wasm_bindgen::JsValue> {
-     a.set_href(&url);
+ /// [`crate::download_pacing::GAP_MS`] apart: Chrome drops a burst of them (#378).
+ pub fn download(name: &str, data: &[u8]) -> Result<(), wasm_bindgen::JsValue> {
+@@ -461,7 +471,24 @@ pub fn download(name: &str, data: &[u8]) -> Result<(), wasm_bindgen::JsValue> {
      a.set_download(file_name(name));
      a.style().set_property("display", "none")?;
-+    if name.to_ascii_lowercase().ends_with(".fcproj") {
-+        LAST_PROJECT_DOWNLOAD_URL.with(|slot| *slot.borrow_mut() = Some(url.clone()));
-+        let clicked = match doc.body() {
-+            Some(body) => body.append_child(&a).map(|_| a.click()),
-+            None => Err("no body".into()),
-+        };
-+        a.remove();
-+        if let Err(e) = clicked {
-+            log::warn!("download {name}: {e:?}");
-+        }
-+        wasm_bindgen_futures::spawn_local(async move {
-+            sleep(60_000).await;
-+            let _ = web_sys::Url::revoke_object_url(&url);
-+        });
-+        return Ok(());
-+    }
      let now_ms = DOWNLOAD_CLOCK.with(|clock| clock.elapsed().as_secs_f64() * 1000.0);
-     let delay = DOWNLOADS.with(|d| d.borrow_mut().reserve(now_ms));
+-    let delay = DOWNLOADS.with(|d| d.borrow_mut().reserve(now_ms));
++    let delay = match DOWNLOADS.with(|d| d.borrow_mut().plan(name, &url, now_ms)) {
++        crate::download_pacing::DownloadDispatch::ImmediateForPrompt => {
++            let clicked = match doc.body() {
++                Some(body) => body.append_child(&a).map(|_| a.click()),
++                None => Err("no body".into()),
++            };
++            a.remove();
++            if let Err(e) = clicked {
++                log::warn!("download {name}: {e:?}");
++            }
++            wasm_bindgen_futures::spawn_local(async move {
++                sleep(60_000).await;
++                let _ = web_sys::Url::revoke_object_url(&url);
++            });
++            return Ok(());
++        }
++        crate::download_pacing::DownloadDispatch::Paced { delay_ms } => delay_ms,
++    };
      let name = name.to_owned();
+     wasm_bindgen_futures::spawn_local(async move {
+         if delay > 0.0 {
 diff --git a/apps/filmcraft-web/src/import.rs b/apps/filmcraft-web/src/import.rs
-index bc9df11..15ba278 100644
+index bc9df11..3616e4a 100644
 --- a/apps/filmcraft-web/src/import.rs
 +++ b/apps/filmcraft-web/src/import.rs
 @@ -6,10 +6,11 @@
@@ -60,9 +142,9 @@ index bc9df11..15ba278 100644
          }
          None
      }));
-+    // Clear any earlier Cmd+S download URL before the prompt calls file.save or file.saveAs.
-+    app.hooks.clear_pending_save_download = Some(Box::new(|| {
-+        let _ = fs::take_last_project_download_url();
++    // Arm synchronous project download tracking only for the prompt's target project path.
++    app.hooks.arm_prompt_save_download = Some(Box::new(|path: Option<&str>| {
++        fs::arm_prompt_save(path);
 +    }));
 +    // In Agent-Native Desktop, the save bridge synchronously marks data-agent-native-not-saved
 +    // during a.click() and later dispatches agentNative.download once the native save sheet
@@ -157,17 +239,76 @@ index bc9df11..15ba278 100644
 +        true
 +    }));
  }
+diff --git a/apps/filmcraft-web/tests/it/download_pacing.rs b/apps/filmcraft-web/tests/it/download_pacing.rs
+index 4f2ee8d..eff50ca 100644
+--- a/apps/filmcraft-web/tests/it/download_pacing.rs
++++ b/apps/filmcraft-web/tests/it/download_pacing.rs
+@@ -24,3 +24,52 @@ fn download_after_a_pause_is_immediate() {
+     assert_eq!(p.reserve(0.0), 0.0);
+     assert_eq!(p.reserve(10_000.0), 0.0);
+ }
++
++use pacing::{DownloadCoordinator, DownloadDispatch};
++
++/// Saving an older-schema project from the "Save changes?" prompt writes its backup before the
++/// project itself: both are offered, the backup keeps its GAP_MS spacing after the immediate
++/// project click, and the save-wait hook receives only the project's URL.
++#[test]
++fn prompt_backup_and_project_both_offered_and_wait_uses_project_url() {
++    let mut c = DownloadCoordinator::default();
++    c.arm_prompt_save(Some("/projects/Movie.fcproj"));
++
++    let backup = c.plan("/projects/Movie (schema v1 backup).fcproj", "blob:backup", 1000.0);
++    let project = c.plan("/projects/Movie.fcproj", "blob:project", 1000.0);
++
++    assert_eq!(project, DownloadDispatch::ImmediateForPrompt);
++    assert_eq!(backup, DownloadDispatch::Paced { delay_ms: GAP_MS });
++    assert_eq!(c.take_prompt_save_url().as_deref(), Some("blob:project"));
++}
++
++/// Ordinary Cmd+S (without the prompt arming it) stays on the normal paced download path and
++/// records no prompt-wait URL.
++#[test]
++fn ordinary_save_uses_paced_path_and_records_no_prompt_url() {
++    let mut c = DownloadCoordinator::default();
++    assert_eq!(c.plan("/projects/Movie.fcproj", "blob:cmd-s", 1000.0), DownloadDispatch::Paced { delay_ms: 0.0 });
++    assert_eq!(c.plan("/projects/Movie.fcproj", "blob:cmd-s-2", 1000.0), DownloadDispatch::Paced { delay_ms: GAP_MS });
++    assert_eq!(c.take_prompt_save_url(), None);
++}
++
++/// A paced export running alongside a prompt save keeps its GAP_MS spacing after the immediate
++/// project click.
++#[test]
++fn overlapping_paced_export_keeps_gap_around_prompt_save() {
++    let mut c = DownloadCoordinator::default();
++    assert_eq!(c.plan("/exports/frame_001.png", "blob:f1", 1000.0), DownloadDispatch::Paced { delay_ms: 0.0 });
++
++    c.arm_prompt_save(Some("/projects/Movie.fcproj"));
++    assert_eq!(c.plan("/projects/Movie.fcproj", "blob:proj", 1010.0), DownloadDispatch::ImmediateForPrompt);
++    assert_eq!(c.take_prompt_save_url().as_deref(), Some("blob:proj"));
++
++    // Frame 2 arrives 10 ms after the prompt save: it must wait until after both reserved slots.
++    let f2 = c.plan("/exports/frame_002.png", "blob:f2", 1020.0);
++    assert_eq!(f2, DownloadDispatch::Paced { delay_ms: 1000.0 + 2.0 * GAP_MS - 1020.0 });
++
++    // After a quiet pause, a prompt save reserves its slot so an immediate follow-up export waits GAP_MS.
++    c.arm_prompt_save(Some("/projects/Movie.fcproj"));
++    assert_eq!(c.plan("/projects/Movie.fcproj", "blob:proj2", 5000.0), DownloadDispatch::ImmediateForPrompt);
++    assert_eq!(c.plan("/exports/frame_003.png", "blob:f3", 5000.0), DownloadDispatch::Paced { delay_ms: GAP_MS });
++}
 diff --git a/crates/ui-egui/src/hooks.rs b/crates/ui-egui/src/hooks.rs
-index e19904a..e013f4d 100644
+index e19904a..9294e4f 100644
 --- a/crates/ui-egui/src/hooks.rs
 +++ b/crates/ui-egui/src/hooks.rs
-@@ -98,6 +98,14 @@ pub struct HostHooks {
+@@ -98,6 +98,16 @@ pub struct HostHooks {
      pub clipboard_media: Option<Box<dyn FnMut() -> Option<ClipboardMedia>>>,
      /// Plain text for native menu Paste; web/keyboard hosts can supply Event::Paste directly.
      pub clipboard_text: Option<Box<dyn FnMut() -> Option<String>>>,
-+    /// Clears any remembered project download URL right before the unsaved-changes prompt invokes
-+    /// `file.save` or `file.saveAs`, so an earlier `Cmd+S` download cannot be mistaken for it.
-+    pub clear_pending_save_download: Option<Box<dyn Fn()>>,
++    /// Arms synchronous project download tracking for `Some(path)` right before the
++    /// unsaved-changes prompt invokes `file.save` or `file.saveAs`, or disarms with `None` if
++    /// the save fails before waiting. Only the matching project path clicks synchronously;
++    /// schema backups and ordinary `Cmd+S` downloads stay on the normal paced queue.
++    pub arm_prompt_save_download: Option<Box<dyn Fn(Option<&str>)>>,
 +    /// Called right after `file.save` or `file.saveAs` succeeds inside the unsaved-changes prompt.
 +    /// Returns `true` when the host reports the real save outcome asynchronously via
 +    /// [`crate::panels::clip_dialogs::finish_pending_save`] for `generation`, so the prompt waits
@@ -177,7 +318,7 @@ index e19904a..e013f4d 100644
  
  /// What [`HostHooks::clipboard_media`] found on the system clipboard.
 diff --git a/crates/ui-egui/src/panels/clip_dialogs.rs b/crates/ui-egui/src/panels/clip_dialogs.rs
-index a7bebb9..df8c0d1 100644
+index a7bebb9..a82b1bd 100644
 --- a/crates/ui-egui/src/panels/clip_dialogs.rs
 +++ b/crates/ui-egui/src/panels/clip_dialogs.rs
 @@ -44,6 +44,35 @@ use crate::state::ClipDialogDraft;
@@ -242,17 +383,20 @@ index a7bebb9..df8c0d1 100644
          app.ui.clip_dialog = Some(ClipDialogDraft { command: "app.quit".into(), params: json!({}), info: asked_over(&app.session), error: String::new() });
      }
      true
-@@ -746,13 +780,18 @@ pub fn show(app: &mut FilmcraftApp, ctx: &egui::Context) {
+@@ -746,13 +780,21 @@ pub fn show(app: &mut FilmcraftApp, ctx: &egui::Context) {
          }
          Some("save") => {
              if app.session.path.is_some() {
 +                let prev_saved_revision = app.session.saved_revision;
 +                let prev_path = app.session.path.clone();
-+                if let Some(clear) = app.hooks.clear_pending_save_download.as_ref() {
-+                    clear();
++                if let Some(arm) = app.hooks.arm_prompt_save_download.as_ref() {
++                    arm(prev_path.as_deref());
 +                }
                  // the save failed: the prompt stays, with the reason in the status bar
                  if let Err(e) = app.session.execute("file.save", json!({})) {
++                    if let Some(arm) = app.hooks.arm_prompt_save_download.as_ref() {
++                        arm(None);
++                    }
                      app.ui.status = e.to_string();
                      app.ui.clip_dialog = Some(d);
                      return;
@@ -262,23 +406,35 @@ index a7bebb9..df8c0d1 100644
                  return;
              }
              // A new project: Save As, then go on once it is saved. The host's dialog may answer
-@@ -781,9 +820,14 @@ pub fn show(app: &mut FilmcraftApp, ctx: &egui::Context) {
+@@ -781,12 +823,25 @@ pub fn show(app: &mut FilmcraftApp, ctx: &egui::Context) {
                      }
                      return Ok(Value::Null);
                  };
 +                let prev_saved_revision = app.session.saved_revision;
 +                let prev_path = app.session.path.clone();
-+                if let Some(clear) = app.hooks.clear_pending_save_download.as_ref() {
-+                    clear();
++                if let Some(arm) = app.hooks.arm_prompt_save_download.as_ref() {
++                    arm(Some(&path));
 +                }
                  let r = app.session.execute("file.saveAs", json!({"path": path})).map_err(|e| e.to_string());
                  match &r {
 -                    Ok(_) if !app.session.is_dirty() => leave(app, &ctx2, &prompt),
+-                    Ok(_) => app.ui.clip_dialog = Some(prompt),
 +                    Ok(_) if !app.session.is_dirty() => finish_save_or_wait(app, &ctx2, prompt, prev_saved_revision, prev_path),
-                     Ok(_) => app.ui.clip_dialog = Some(prompt),
++                    Ok(_) => {
++                        if let Some(arm) = app.hooks.arm_prompt_save_download.as_ref() {
++                            arm(None);
++                        }
++                        app.ui.clip_dialog = Some(prompt);
++                    }
                      // the save failed: the prompt stays, with the reason in the status bar
                      Err(e) => {
-@@ -805,6 +849,90 @@ pub fn show(app: &mut FilmcraftApp, ctx: &egui::Context) {
++                        if let Some(arm) = app.hooks.arm_prompt_save_download.as_ref() {
++                            arm(None);
++                        }
+                         app.ui.status = e.clone();
+                         app.ui.clip_dialog = Some(prompt);
+                     }
+@@ -805,6 +860,90 @@ pub fn show(app: &mut FilmcraftApp, ctx: &egui::Context) {
      app.ui.clip_dialog = Some(d);
  }
  
@@ -392,7 +548,7 @@ index 84f19b2..3ad6597 100644
              gfx_templates: Default::default(),
              panels: Default::default(),
 diff --git a/crates/ui-egui/tests/it/clip_dialogs_ui.rs b/crates/ui-egui/tests/it/clip_dialogs_ui.rs
-index 8c3ff17..6bd1207 100644
+index 8c3ff17..a62a499 100644
 --- a/crates/ui-egui/tests/it/clip_dialogs_ui.rs
 +++ b/crates/ui-egui/tests/it/clip_dialogs_ui.rs
 @@ -900,3 +900,172 @@ fn new_project_and_demo_project_prompt_when_dirty() {
@@ -451,11 +607,11 @@ index 8c3ff17..6bd1207 100644
 +    d.app().session.execute("file.saveAs", json!({"path": b})).unwrap();
 +    d.app().session.execute("file.saveAs", json!({"path": a})).unwrap();
 +
-+    let clears = Rc::new(Cell::new(0u32));
++    let armed = Rc::new(std::cell::RefCell::new(Vec::<Option<String>>::new()));
 +    let last_gen = Rc::new(Cell::new(0u64));
-+    d.app().hooks.clear_pending_save_download = Some({
-+        let clears = Rc::clone(&clears);
-+        Box::new(move || clears.set(clears.get() + 1))
++    d.app().hooks.arm_prompt_save_download = Some({
++        let armed = Rc::clone(&armed);
++        Box::new(move |p: Option<&str>| armed.borrow_mut().push(p.map(str::to_owned)))
 +    });
 +    d.app().hooks.await_save_result = Some({
 +        let last_gen = Rc::clone(&last_gen);
@@ -473,7 +629,7 @@ index 8c3ff17..6bd1207 100644
 +    d.edit();
 +    d.menu("file.open");
 +    d.click("openProject.save");
-+    assert_eq!(clears.get(), 1);
++    assert_eq!(armed.borrow().as_slice(), &[Some(a.clone())]);
 +    assert!(d.app().session.is_dirty(), "stays dirty while save sheet is open");
 +    assert_eq!(d.path().as_deref(), Some(a.as_str()), "B not opened before sheet answers");
 +    assert!(d.app().ui.clip_dialog.is_none());
@@ -485,7 +641,7 @@ index 8c3ff17..6bd1207 100644
 +    assert_eq!(d.app().ui.clip_dialog.as_ref().map(|c| c.command.as_str()), Some("file.open"), "prompt returns after cancel");
 +
 +    d.click("openProject.save");
-+    assert_eq!(clears.get(), 2);
++    assert_eq!(armed.borrow().len(), 2);
 +    let ctx = d.harness.ctx.clone();
 +    finish_pending_save(d.app(), &ctx, last_gen.get(), SaveWaitOutcome::Completed);
 +    d.frames(1);
