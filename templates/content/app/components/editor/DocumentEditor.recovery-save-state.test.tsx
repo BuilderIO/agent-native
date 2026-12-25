@@ -92,8 +92,7 @@ const fixture = vi.hoisted(() => ({
   fieldSave: vi.fn(),
   visualFlush: vi.fn(),
   onCollabEvent: null as
-    | ((event: { source: string; key: string }) => void)
-    | null,
+    ((event: { source: string; key: string }) => void) | null,
   awareness: null as Awareness | null,
   fromLocalCopy: false,
   editor: null as ComponentProps<typeof VisualEditor> | null,
@@ -111,8 +110,7 @@ const fixture = vi.hoisted(() => ({
   readAppState: vi.fn(),
   compareAppState: vi.fn(),
   onSyncEvent: null as
-    | ((event: { source: string; key: string }) => void)
-    | null,
+    ((event: { source: string; key: string }) => void) | null,
 }));
 
 const barrierStore = vi.hoisted(() => ({
@@ -422,9 +420,8 @@ vi.mock("./VisualEditor", async (original) => {
     const primary = !props.localFileMode;
     const blocks = useOptionalBlockRegistry();
     if (primary)
-      fixture.blocksCanEdit = (
-        blocks?.ctx as { canEdit?: boolean } | undefined
-      )?.canEdit;
+      fixture.blocksCanEdit = (blocks?.ctx as { canEdit?: boolean } | undefined)
+        ?.canEdit;
     const current = React.useRef(props);
     current.current = props;
     const draft = React.useRef(props.content);
@@ -2877,7 +2874,70 @@ describe("typing past a merged agent edit while the first save is in flight", ()
     expect(lastCall.authoredBaseRevision).not.toBe(rev1Token);
   });
 
+  it("keeps the original base when a moved table is retained again and protects newer typing", async () => {
+    hashOnTestThread();
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    const original = mounted(fixture.page);
+    const content = "| Name | Note |\n| --- | --- |\n| Case | river |\nOther";
+    const typed = content.replace("river", "river ink");
+    fixture.page = {
+      ...original,
+      content,
+      revision: "body:0:sha256:rev0",
+      bodyRevision: 0,
+    };
+    const winner = {
+      ...fixture.page,
+      content: "Other\n" + content.slice(0, -6),
+      revision: "body:1:sha256:rev1",
+      bodyRevision: 1,
+      updatedAt: "2026-10-19T12:03:00.000Z",
+    };
+    await act(async () => renderEditor());
+    fixture.save.mockResolvedValueOnce({
+      preservationRequired: true,
+      reason: "structure",
+      checkpointId: "checkpoint",
+      document: winner,
+    });
+    act(() => mounted(fixture.editor).onChange(typed));
+    await act(async () => vi.advanceTimersByTimeAsync(600));
+    expect(fixture.save).toHaveBeenCalledOnce();
+    fixture.page = winner;
+    await act(async () => renderEditor());
+    await act(async () =>
+      mounted(mounted(fixture.editor).onBaseAwareReconcile)({
+        status: "failed",
+        content: typed,
+        serverContent: winner.content,
+        baseRevision: "body:0:sha256:rev0",
+        serverRevision: winner.revision,
+      }),
+    );
+    expect(fixture.mutation.mutateAsync).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        operation: "upsert",
+        expectedVersion: 1,
+        draft: expect.objectContaining({
+          content: typed,
+          baseDocumentUpdatedAt: original.updatedAt,
+          deferredReason: "conflict",
+        }),
+      }),
+    );
+    const newer = typed.replace("ink", "ink again");
+    act(() => mounted(fixture.editor).onChange(newer));
+    await act(async () => vi.advanceTimersByTimeAsync(1000));
+    expect(fixture.save).toHaveBeenCalledOnce();
+    expect(fixture.mutation.mutateAsync).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        draft: expect.objectContaining({ content: newer }),
+      }),
+    );
+  });
+
   it("does not loop identical retries when the server answers displaced-preserved with no new edits", async () => {
+    hashOnTestThread();
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
     const rev0 = "Alpha paragraph.\nDelta stays untouched.";
     const rev2 = "Alpha paragraph. half\nDelta edited by agent.";
@@ -2914,6 +2974,16 @@ describe("typing past a merged agent edit while the first save is in flight", ()
     await act(async () => vi.advanceTimersByTimeAsync(600));
     expect(fixture.save).toHaveBeenCalledTimes(1);
 
+    expect(fixture.mutation.mutateAsync).toHaveBeenCalledWith(
+      expect.objectContaining({
+        operation: "upsert",
+        draft: expect.objectContaining({
+          content: full,
+          baseDocumentUpdatedAt: "2026-10-19T12:00:00.000Z",
+          deferredReason: "conflict",
+        }),
+      }),
+    );
     // Advance 30 seconds — must NOT keep looping the same displaced save.
     await act(async () => vi.advanceTimersByTimeAsync(30_000));
     expect(fixture.save).toHaveBeenCalledTimes(1);

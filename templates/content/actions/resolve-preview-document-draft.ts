@@ -5,7 +5,7 @@ import {
   getRequestUserEmail,
 } from "@agent-native/core/server";
 import { assertAccess } from "@agent-native/core/sharing";
-import { and, eq } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
@@ -463,6 +463,60 @@ export default defineAction({
             createdAt: draft.createdAt,
             updatedAt: draft.updatedAt,
           };
+          // A failed body save already filed this exact version. Choosing the
+          // saved page must not file it again. Check under the page lock and
+          // fence the writer before consuming only the reviewed draft.
+          if (
+            input.choice === "use_saved" &&
+            ownerEmail === userEmail &&
+            draft.editorSessionId &&
+            draft.editGeneration !== null
+          ) {
+            const versions = schema.documentVersions;
+            const checkpoint = await tx
+              .select({ id: versions.id })
+              .from(versions)
+              .where(
+                and(
+                  eq(versions.documentId, args.documentId),
+                  eq(versions.ownerEmail, userEmail),
+                  eq(versions.actorEmail, userEmail),
+                  eq(versions.checkpointKind, "recovery"),
+                  inArray(versions.operation, [
+                    "update-document-preservation",
+                    "update-document-displaced",
+                  ]),
+                  eq(versions.content, draft.content),
+                  eq(versions.title, draft.title),
+                ),
+              )
+              .limit(1)
+              .then(firstRow);
+            if (checkpoint) {
+              await fenceClaimGeneration(tx, payload, now);
+              const deleted = await tx
+                .delete(schema.documentPreviewDrafts)
+                .where(
+                  and(
+                    draftFilter,
+                    eq(schema.documentPreviewDrafts.id, draft.id),
+                    eq(
+                      schema.documentPreviewDrafts.editorSessionId,
+                      draft.editorSessionId,
+                    ),
+                    eq(
+                      schema.documentPreviewDrafts.editGeneration,
+                      draft.editGeneration,
+                    ),
+                  ),
+                )
+                .returning({ id: schema.documentPreviewDrafts.id });
+              if (deleted.length !== 1)
+                conflict("The saved draft changed during recovery.");
+              await settleClaimGeneration(tx, payload, now);
+              return { status: "resolved" as const };
+            }
+          }
           const inserted = await tx
             .insert(schema.documentVersions)
             .values({

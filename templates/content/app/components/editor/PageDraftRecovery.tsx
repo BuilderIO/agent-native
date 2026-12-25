@@ -6,6 +6,7 @@ import {
 } from "@agent-native/core/client/hooks";
 import { isEmbedMcpChatBridgeActive } from "@agent-native/core/client/host";
 import { useT } from "@agent-native/core/client/i18n";
+import { writeClipboardText } from "@agent-native/toolkit/clipboard";
 import type { Document } from "@shared/api";
 import { isCancelledError, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
@@ -37,6 +38,7 @@ import { documentBodyHydrationIsPending } from "./body-hydration";
 import { saveDocumentWithRebase } from "./document-save-rebase";
 import { authoredCandidateMatchesContent } from "./document-save-retry";
 import { DocumentEditorSkeleton } from "./DocumentEditorSkeleton";
+import { DocumentReconcileRecovery } from "./DocumentReconcileRecovery";
 import { LiveEditorSessionContext } from "./live-editor-session";
 import {
   clearPageDraftJournal,
@@ -183,6 +185,14 @@ export function PageDraftRecovery({
     liveWriters && liveWriters.scopeKey === scopeKey ? liveWriters : null;
   const skippedWriterIds = scopeLiveWriters?.writerIds;
   const journalAttemptRef = useRef<string | null>(null);
+  // Only the original writer's journal can corroborate a matching SQL stamp.
+  // Earlier clients also stamped displaced drafts with the winning page.
+  const [verifiedDraft, setVerifiedDraft] = useState<{
+    key: string;
+    title: string;
+    content: string;
+    clear: () => void;
+  } | null>(null);
   const automaticRecoveryRef = useRef<string | null>(null);
   const automaticLegacyRecoveryRef = useRef<string | null>(null);
   const [liveEditorSessionId, setLiveEditorSessionId] = useState<string | null>(
@@ -202,6 +212,12 @@ export function PageDraftRecovery({
   const draftKey = draft?.editorSessionId
     ? `${draft.editorSessionId}:${draft.editGeneration}:${draft.version}`
     : null;
+  const proofKey = JSON.stringify([
+    scopeKey,
+    draftKey,
+    document.revision,
+    document.updatedAt,
+  ]);
   const draftLivenessKnown =
     draftKey === null || scopeLiveWriters?.draftKey === draftKey;
   // Journal entries this page leaves alone: those of editors known to be
@@ -400,9 +416,11 @@ export function PageDraftRecovery({
     const sameAsSqlDraft =
       draft?.title === journalSnapshot.title &&
       draft.content === journalSnapshot.content;
+    // Live pages continue to file their own drafts as before.
     if (
-      sameAsCanonical ||
-      (sameAsSqlDraft && draft?.baseDocumentUpdatedAt === document.updatedAt)
+      bodyWritesThroughLiveCopy &&
+      (sameAsCanonical ||
+        (sameAsSqlDraft && draft.baseDocumentUpdatedAt === document.updatedAt))
     ) {
       try {
         clearPageDraftJournal(entry.scope, journalStorageSnapshot);
@@ -413,7 +431,18 @@ export function PageDraftRecovery({
       }
       return;
     }
-    if (draft && !sameAsSqlDraft && !matchingSqlDraftHasLocalTitleConflict) {
+    const finishJournal = () => {
+      if (!clearPageDraftJournal(entry.scope, journalStorageSnapshot))
+        throw new Error("The journal changed during draft recovery.");
+      setJournalState("checking");
+      setJournalRevision((revision) => revision + 1);
+    };
+    if (
+      draft &&
+      !matchingSqlDraftHasLocalTitleConflict &&
+      (!sameAsSqlDraft ||
+        (!bodyWritesThroughLiveCopy && !matchingSqlDraft && !sameAsCanonical))
+    ) {
       setJournalState("waiting_sql");
       return;
     }
@@ -421,11 +450,16 @@ export function PageDraftRecovery({
     if (journalAttemptRef.current === attempt) return;
     journalAttemptRef.current = attempt;
     setJournalState("promoting");
-    const promote = async () => {
+    const promote = async (
+      disposition: "file" | "review" | "preserved" = "file",
+    ) => {
+      const alreadyPreserved = disposition === "preserved";
+      const review = disposition !== "file";
       const retainedDraft =
         sameAsSqlDraft &&
         draft &&
         draft.title === journalSnapshot.title &&
+        (!alreadyPreserved || draft.deferredReason === "conflict") &&
         draft.content === journalSnapshot.content
           ? draft
           : (
@@ -447,6 +481,12 @@ export function PageDraftRecovery({
                   baseContentHash: null,
                   loadedContentWasEmpty: journalSnapshot.baseContent === "",
                   deferredReason: "conflict",
+                  ...(review
+                    ? {
+                        editorSessionId: entry.scope.writerId,
+                        editGeneration: journalSnapshot.editGeneration,
+                      }
+                    : {}),
                 },
               })
             ).draft;
@@ -455,6 +495,14 @@ export function PageDraftRecovery({
         retainedDraft.content !== journalSnapshot.content
       )
         throw new Error("The journal was not retained for recovery.");
+      // A displacement already has its History checkpoint. Filing it again
+      // creates a second copy. Keep the exact draft for explicit comparison.
+      if (review) {
+        finishJournal();
+        if (alreadyPreserved)
+          toast.success(t("editor.previewDraftSavedToHistory"));
+        return;
+      }
       const preserved = await resolveDraft.mutateAsync({
         choice: "automatic",
         documentId: document.id,
@@ -500,6 +548,17 @@ export function PageDraftRecovery({
           },
           { method: "GET" },
         );
+        if (
+          !bodyWritesThroughLiveCopy &&
+          receipt.found &&
+          (receipt.preservationRequired ||
+            receipt.displacedPreserved ||
+            receipt.browserSaveAttempt?.result === "displaced-preserved")
+        ) {
+          if (sameAsCanonical) finishJournal();
+          else await promote("preserved");
+          return;
+        }
         if (receipt.found && receipt.preservationRequired) {
           if (!clearPageDraftJournal(entry.scope, journalStorageSnapshot))
             throw new Error("The journal changed during History preservation.");
@@ -521,6 +580,47 @@ export function PageDraftRecovery({
           setJournalState("checking");
           return;
         }
+      }
+      if (sameAsCanonical) {
+        finishJournal();
+        return;
+      }
+      if (!bodyWritesThroughLiveCopy && draft && sameAsSqlDraft) {
+        if (
+          matchingSqlDraft &&
+          draftWrittenOnPage(draft, document) &&
+          !draft.deferredReason &&
+          journalSnapshot.baseContent === document.content &&
+          journalSnapshot.baseUpdatedAt === document.updatedAt &&
+          (!journalSnapshot.baseRevision ||
+            journalSnapshot.baseRevision === document.revision) &&
+          (journalSnapshot.authoredBaseContent === undefined ||
+            journalSnapshot.authoredBaseContent === document.content) &&
+          (!journalSnapshot.authoredBaseRevision ||
+            journalSnapshot.authoredBaseRevision === document.revision)
+        ) {
+          // Keep the proof through an interrupted restore. A draft acknowledgement
+          // alone is not a page save.
+          setVerifiedDraft({
+            key: proofKey,
+            title: draft.title,
+            content: draft.content,
+            clear: finishJournal,
+          });
+          setJournalState("waiting_sql");
+        } else finishJournal();
+        return;
+      }
+      if (
+        !bodyWritesThroughLiveCopy &&
+        !draft &&
+        attemptIds.length &&
+        (journalSnapshot.baseContent !== document.content ||
+          (journalSnapshot.baseRevision &&
+            journalSnapshot.baseRevision !== document.revision))
+      ) {
+        await promote("review");
+        return;
       }
       const baseUpdatedAt =
         journalSnapshot.baseUpdatedAt ??
@@ -629,12 +729,11 @@ export function PageDraftRecovery({
         setJournalState("checking");
         return;
       }
-      if (outcome.status === "preservation") {
-        if (!clearPageDraftJournal(entry.scope, journalStorageSnapshot))
-          throw new Error("The journal changed during History preservation.");
-        toast.success(t("editor.previewDraftSavedToHistory"));
-        await queryClient.refetchQueries(documentQueryFilter(document.id));
-        setJournalState("checking");
+      if (
+        outcome.status === "preservation" ||
+        outcome.status === "displaced-preserved"
+      ) {
+        await promote("preserved");
         return;
       }
       const intentOutcome =
@@ -672,6 +771,7 @@ export function PageDraftRecovery({
     journalRevision,
     journalSkippedWriterIds,
     journalState,
+    proofKey,
     scopeKey,
     scopeLiveWriters,
     session?.email,
@@ -687,8 +787,9 @@ export function PageDraftRecovery({
       setReleasedScopeKey(scopeKey);
   }, [decisionsReady, drafts.data, journalState, scopeKey]);
 
-  async function settleDraft(restore: boolean) {
-    if (!draft || busy) return;
+  async function restoreVerifiedDraft() {
+    if (!draft || busy || !verifiedDraft || verifiedDraft.key !== proofKey)
+      return;
     setBusy(true);
     setFailure(false);
     try {
@@ -697,7 +798,7 @@ export function PageDraftRecovery({
       );
       const draftDiffers =
         draft.title !== document.title || draft.content !== document.content;
-      if (restore && (identifiedDraft || draftDiffers)) {
+      if (identifiedDraft || draftDiffers) {
         if (draftDiffers && !draft.baseDocumentUpdatedAt) {
           throw new Error("The draft has no original document version.");
         }
@@ -747,13 +848,19 @@ export function PageDraftRecovery({
           isDocumentUpdateConflict(saved) ||
           isDocumentUpdatePreservationRequired(saved)
         ) {
-          await fileDraft(draft, saved.document);
+          // The draft is durable, but the page moved while we were saving.
+          // A preservation receipt already points at its History copy.
+          verifiedDraft.clear();
+          setVerifiedDraft(null);
+          await queryClient.refetchQueries(documentQueryFilter(document.id));
           return;
         }
         if (saved.content !== draft.content || saved.title !== draft.title) {
           throw new Error("Draft restoration was not confirmed.");
         }
         if (identifiedDraft) {
+          verifiedDraft.clear();
+          setVerifiedDraft(null);
           await queryClient.refetchQueries(documentQueryFilter(document.id));
           await drafts.refetch();
           return;
@@ -761,7 +868,10 @@ export function PageDraftRecovery({
       }
       await discardDraft(draft);
     } catch {
-      await fileDraft(draft, null);
+      // The reply may have been lost. Keep both copies and re-read the page.
+      setVerifiedDraft(null);
+      await queryClient.refetchQueries(documentQueryFilter(document.id));
+      await drafts.refetch();
     } finally {
       setBusy(false);
     }
@@ -889,8 +999,19 @@ export function PageDraftRecovery({
   const hasEditIdentity = Boolean(
     draft?.editorSessionId && draft.editGeneration !== null,
   );
+  const needsReview = !!(
+    draft &&
+    !bodyWritesThroughLiveCopy &&
+    !pageHoldsDraft(draft, document) &&
+    (draft.deferredReason === "conflict" ||
+      !draftWrittenOnPage(draft, document) ||
+      verifiedDraft?.key !== proofKey ||
+      draft.content !== verifiedDraft.content ||
+      draft.title !== verifiedDraft.title)
+  );
   useEffect(() => {
     if (
+      needsReview ||
       !draft ||
       hasEditIdentity ||
       busy ||
@@ -912,9 +1033,12 @@ export function PageDraftRecovery({
     failure,
     hasEditIdentity,
     journalState,
+    needsReview,
   ]);
+
   useEffect(() => {
     if (
+      needsReview ||
       !draft ||
       !hasEditIdentity ||
       !draftLivenessKnown ||
@@ -936,7 +1060,7 @@ export function PageDraftRecovery({
     }
     if (!bodyWritesThroughLiveCopy && draftWrittenOnPage(draft, document)) {
       automaticRecoveryRef.current = attempt;
-      void settleDraft(true);
+      void restoreVerifiedDraft();
       return;
     }
     if (session?.email) {
@@ -973,6 +1097,7 @@ export function PageDraftRecovery({
     hasEditIdentity,
     journalSkippedWriterIds,
     journalState,
+    needsReview,
     session?.email,
     session?.orgId,
   ]);
@@ -1038,8 +1163,58 @@ export function PageDraftRecovery({
       )
     );
   if (!draft || draftOpenElsewhere) return withNotice(null);
-  // Legacy drafts are preserved automatically; that path toasts once.
-  if (!hasEditIdentity && !failure) return withNotice(null);
+  // A live page still files legacy drafts automatically.
+  if (!hasEditIdentity && !failure && !needsReview) return withNotice(null);
+  if (needsReview && !failure && decisionsReady && draftLivenessKnown) {
+    async function choose(
+      choice: "keep_mine" | "use_saved" | "save_separately",
+    ) {
+      if (!draft || busy) return false;
+      setBusy(true);
+      try {
+        const result = await resolveDraft.mutateAsync({
+          choice,
+          documentId: document.id,
+          expectedDraftVersion: draft.version,
+          expectedDraftTitle: draft.title,
+          expectedDraftContent: draft.content,
+          expectedDocumentUpdatedAt: document.updatedAt,
+        });
+        await queryClient.refetchQueries(documentQueryFilter(document.id));
+        await drafts.refetch();
+        if (result.status !== "resolved") return false;
+        showDraftFiled(result.choice, result.urlPath);
+        return true;
+      } catch {
+        setFailure(true);
+        return false;
+      } finally {
+        setBusy(false);
+      }
+    }
+    return withNotice(
+      <DocumentReconcileRecovery
+        key={proofKey}
+        state={{
+          reason: "conflict",
+          localDraft: draft.content,
+          localTitle: draft.title,
+          saving: busy,
+        }}
+        server={document}
+        canEdit={!!document.canEdit}
+        onKeepMine={() => choose("keep_mine")}
+        onUseSaved={() => choose("use_saved")}
+        onSaveSeparately={() => choose("save_separately")}
+        onCopy={async () => {
+          if (await writeClipboardText(draft.content))
+            toast.success(t("editor.unsavedTextCopied"));
+          else toast.error(t("editor.toolbar.clipboardAccessUnavailable"));
+        }}
+        onClose={() => {}}
+      />,
+    );
+  }
   if (!failure)
     return (
       loading ?? (

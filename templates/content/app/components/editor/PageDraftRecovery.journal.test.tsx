@@ -201,6 +201,101 @@ describe("Page browser journal recovery", () => {
     container.remove();
   });
 
+  it.each(["displaced-preserved", "preservation-required"])(
+    "checks the %s receipt before trusting an old tab's mis-stamped draft",
+    async (result) => {
+      const local = entry("old", "Local", "v1");
+      state.entries = [
+        {
+          ...local,
+          snapshot: {
+            ...local.snapshot,
+            baseContent: "Old body",
+            saveAttemptId: "attempt",
+          },
+        },
+      ];
+      state.draft = {
+        editorSessionId: "old",
+        editGeneration: 1,
+        version: 2,
+        title: "Saved",
+        content: "Local",
+        baseDocumentUpdatedAt: page.updatedAt,
+        baseContentHash: page.contentHash,
+        deferredReason: null,
+      };
+      state.receipt.mockResolvedValue({
+        found: true,
+        ...(result === "displaced-preserved"
+          ? { displacedPreserved: { checkpointId: "cp" } }
+          : { preservationRequired: { checkpointId: "cp" } }),
+      });
+      await act(async () => render());
+      expect(state.receipt).toHaveBeenCalledTimes(1);
+      expect(state.receipt.mock.invocationCallOrder[0]).toBeLessThan(
+        state.cleared.mock.invocationCallOrder[0] ?? 0,
+      );
+      expect(state.update).not.toHaveBeenCalled();
+      expect(state.resolve).not.toHaveBeenCalled();
+      expect(state.rebase).not.toHaveBeenCalled();
+      expect(
+        container.querySelector("[data-document-reconcile-conflict]"),
+      ).not.toBeNull();
+    },
+  );
+
+  it.each([null, "conflict"])(
+    "offers a draft with reason %s on another device for review on every open",
+    async (deferredReason) => {
+      state.draft = {
+        editorSessionId: "old",
+        editGeneration: 1,
+        version: 2,
+        title: "Saved",
+        content: "Local",
+        baseDocumentUpdatedAt: page.updatedAt,
+        baseContentHash: page.contentHash,
+        deferredReason,
+      };
+      for (let open = 0; open < 3; open++) {
+        await act(async () => render());
+        expect(
+          container.querySelector("[data-document-reconcile-conflict]"),
+        ).not.toBeNull();
+        expect(container.querySelector("textarea")).not.toBeNull();
+        expect(state.update).not.toHaveBeenCalled();
+        expect(state.resolve).not.toHaveBeenCalled();
+        expect(state.upsert).not.toHaveBeenCalled();
+        act(() => root.render(null));
+      }
+    },
+  );
+
+  it("does not file the same checkpoint again after a lost reply with no SQL draft", async () => {
+    const local = entry("old", "Local", "v1");
+    state.entries = [
+      { ...local, snapshot: { ...local.snapshot, saveAttemptId: "lost" } },
+    ];
+    state.receipt.mockResolvedValue({
+      found: true,
+      displacedPreserved: { checkpointId: "cp" },
+    });
+    await act(async () => render());
+    expect(state.resolve).not.toHaveBeenCalled();
+    expect(state.rebase).not.toHaveBeenCalled();
+    expect(state.upsert).toHaveBeenCalledWith(
+      expect.objectContaining({
+        draft: expect.objectContaining({
+          content: "Local",
+          deferredReason: "conflict",
+          editorSessionId: "old",
+          editGeneration: 1,
+        }),
+      }),
+    );
+  });
+
   it("drains every writer before mounting the editor", async () => {
     state.entries = [entry("first", "Saved body"), entry("second", "Local")];
     state.rebase.mockResolvedValue({
@@ -256,7 +351,7 @@ describe("Page browser journal recovery", () => {
       false,
     ],
     [
-      "settles a SQL draft with no journal entry once its editor has closed",
+      "offers a SQL draft without a journal for review once its editor has closed",
       new Set<string>(),
       true,
     ],
@@ -274,15 +369,12 @@ describe("Page browser journal recovery", () => {
     await act(async () => render());
 
     expect(state.live).toHaveBeenCalled();
-    if (settled)
-      expect(state.resolve).toHaveBeenCalledWith(
-        expect.objectContaining({ choice: "automatic" }),
-      );
-    else {
-      expect(state.resolve).not.toHaveBeenCalled();
-      expect(state.update).not.toHaveBeenCalled();
-      expect(container.querySelector("textarea")).not.toBeNull();
-    }
+    expect(state.resolve).not.toHaveBeenCalled();
+    expect(state.update).not.toHaveBeenCalled();
+    expect(container.querySelector("textarea")).not.toBeNull();
+    expect(
+      Boolean(container.querySelector("[data-document-reconcile-conflict]")),
+    ).toBe(settled);
   });
 
   it("holds a closed tab's entry behind a SQL draft whose editor is open in another tab", async () => {
@@ -401,7 +493,7 @@ describe("Page browser journal recovery", () => {
       baseDocumentUpdatedAt: "v2",
       baseContentHash: "sha256:saved-body",
       loadedContentWasEmpty: 0,
-      deferredReason: "conflict",
+      deferredReason: null,
       editorSessionId: "first",
       editGeneration: 1,
       version: 2,
@@ -463,17 +555,13 @@ describe("Page browser journal recovery", () => {
 
     await act(async () => render());
 
-    expect(state.resolve).toHaveBeenCalledWith(
-      expect.objectContaining({
-        expectedDraftTitle: "Newer SQL title",
-        expectedDraftContent: "Local",
-      }),
-    );
+    expect(state.resolve).not.toHaveBeenCalled();
+    expect(state.update).not.toHaveBeenCalled();
     expect(state.cleared).toHaveBeenCalledWith("first");
     expect(state.entries).toEqual([]);
-    expect(toast.success).toHaveBeenCalledWith(
-      "editor.previewDraftSavedToHistory",
-    );
+    expect(
+      container.querySelector("[data-document-reconcile-conflict]"),
+    ).not.toBeNull();
   });
 
   it("preserves a local journal title when a matching SQL draft has a peer title", async () => {
@@ -564,13 +652,10 @@ describe("Page browser journal recovery", () => {
       expect(state.update).not.toHaveBeenCalled();
       expect(state.rebase).not.toHaveBeenCalled();
       expect(state.upsert).not.toHaveBeenCalled();
-      expect(state.resolve).toHaveBeenCalledWith(
-        expect.objectContaining({
-          choice: "automatic",
-          expectedDraftTitle: "Newer SQL title",
-          expectedDraftContent: state.draft.content,
-        }),
-      );
+      expect(state.resolve).not.toHaveBeenCalled();
+      expect(
+        container.querySelector("[data-document-reconcile-conflict]"),
+      ).not.toBeNull();
       expect(state.draft).toMatchObject({ title: "Newer SQL title" });
     },
   );
@@ -673,12 +758,9 @@ describe("Page browser journal recovery", () => {
         }),
       }),
     );
-    expect(state.resolve).toHaveBeenCalledWith(
-      expect.objectContaining({
-        choice: "automatic",
-        documentId: page.id,
-        expectedDraftContent: "Local displaced text",
-      }),
+    expect(state.resolve).not.toHaveBeenCalled();
+    expect(toast.success).toHaveBeenCalledWith(
+      "editor.previewDraftSavedToHistory",
     );
     expect(state.entries).toEqual([]);
   });
@@ -701,6 +783,10 @@ describe("Page browser journal recovery", () => {
       document: page,
       reason: "provenance",
       checkpointId: "observed-checkpoint",
+    });
+    state.upsert.mockResolvedValue({
+      status: "saved",
+      draft: { title: "Saved", content: "Local Peer", version: 1 },
     });
     state.rebase.mockImplementation(
       async (args: {
@@ -1111,9 +1197,10 @@ describe("Page browser journal recovery", () => {
     };
     await act(async () => renderLive());
 
-    expect(state.resolve).toHaveBeenCalledWith(
-      expect.objectContaining({ choice: "automatic" }),
-    );
+    expect(state.resolve).not.toHaveBeenCalled();
+    expect(
+      container.querySelector("[data-document-reconcile-conflict]"),
+    ).not.toBeNull();
   });
 
   it("files a switched page's unsent journal to History instead of replaying it", async () => {

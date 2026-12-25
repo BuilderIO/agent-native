@@ -1231,8 +1231,7 @@ export function queuedAcceptedPresentations(
       ? []
       : entry.members.flatMap((member) => {
           const before = member.operations[0]?.before as
-            | { markdown?: unknown }
-            | undefined;
+            { markdown?: unknown } | undefined;
           const source =
             entry.proposalId === null && typeof before?.markdown === "string"
               ? before.markdown
@@ -1277,8 +1276,7 @@ export function reopenedSuggestionPresentations(
     if (!reopened.ids.includes(suggestion.id) || placed.has(suggestion.id))
       return [];
     const before = suggestion.operations[0]?.before as
-      | { markdown?: unknown }
-      | undefined;
+      { markdown?: unknown } | undefined;
     return typeof before?.markdown === "string"
       ? suggestionPresentations(suggestion, before.markdown)
       : [];
@@ -1312,11 +1310,10 @@ export function suggestionsAsAcceptedUntilDrawn(
   awaitingHighlight: ReadonlySet<string>,
 ): ResourceSuggestion[] {
   if (awaitingHighlight.size === 0) return suggestions;
-  return suggestions.map(
-    (suggestion): ResourceSuggestion =>
-      awaitingHighlight.has(suggestion.id) && suggestion.status === "pending"
-        ? { ...suggestion, status: "accepted" }
-        : suggestion,
+  return suggestions.map((suggestion): ResourceSuggestion =>
+    awaitingHighlight.has(suggestion.id) && suggestion.status === "pending"
+      ? { ...suggestion, status: "accepted" }
+      : suggestion,
   );
 }
 
@@ -1325,11 +1322,10 @@ export function suggestionsWithPieceReopening(
   reopeningId: string | null,
 ): ResourceSuggestion[] {
   if (reopeningId === null) return suggestions;
-  return suggestions.map(
-    (suggestion): ResourceSuggestion =>
-      suggestion.id === reopeningId && suggestion.status === "accepted"
-        ? { ...suggestion, status: "pending" }
-        : suggestion,
+  return suggestions.map((suggestion): ResourceSuggestion =>
+    suggestion.id === reopeningId && suggestion.status === "accepted"
+      ? { ...suggestion, status: "pending" }
+      : suggestion,
   );
 }
 
@@ -5865,11 +5861,9 @@ function PageEditorSessionBody({
             recoveryDraft: {
               title,
               content: result.localDraft,
-              baseContent: result.document.content,
-              baseUpdatedAt: result.document.updatedAt,
-              ...(result.document.revision !== undefined
-                ? { baseRevision: result.document.revision }
-                : {}),
+              baseContent: result.base.content,
+              baseUpdatedAt: result.base.updatedAt,
+              baseRevision: result.base.revision,
             },
           };
         }
@@ -6026,14 +6020,26 @@ function PageEditorSessionBody({
       deferredReason: "conflict" | null,
       editorSessionId: string,
       editGeneration: number,
-      contentBase: DocumentContentBase = lastSavedContentRef.current,
+      contentBase?: DocumentContentBase,
       supersedable = false,
     ) => {
       // The hash is awaited, so take the base as it was when this draft was
       // written; a save can move the watermark meanwhile.
-      const base = { ...contentBase };
-      const baseContentHash = await documentContentHash(base.content);
+      // Reconciliation can retain the same draft again after observing the
+      // winner. The second write must not give those words a new base.
       const current = recoveryDraftRef.current;
+      const sameDraft =
+        current?.editorSessionId === editorSessionId &&
+        current.editGeneration === editGeneration &&
+        current.content === content;
+      const base = {
+        ...(sameDraft
+          ? current.contentBase
+          : (contentBase ?? lastSavedContentRef.current)),
+      };
+      if (sameDraft && current.deferredReason === "conflict")
+        deferredReason = "conflict";
+      const baseContentHash = await documentContentHash(base.content);
       const result = await updatePreviewDocumentDraftRef.current({
         operation: "upsert",
         documentId,
@@ -6450,7 +6456,10 @@ function PageEditorSessionBody({
                   snapshotChanged
                     ? localContentRef.current
                     : (recovery?.content ?? content),
-                  reason,
+                  result?.outcome === "displaced_preserved" ||
+                    result?.outcome === "pending_preservation"
+                    ? "conflict"
+                    : reason,
                   editorSessionId,
                   snapshotChanged
                     ? editorEditGenerationRef.current
@@ -8663,8 +8672,7 @@ function PageEditorSessionBody({
     )
       return;
     const before = pending.suggestion.operations[0]?.before as
-      | { markdown?: unknown }
-      | undefined;
+      { markdown?: unknown } | undefined;
     if (typeof before?.markdown !== "string") {
       setDecisionRefreshFailed(true);
       return;

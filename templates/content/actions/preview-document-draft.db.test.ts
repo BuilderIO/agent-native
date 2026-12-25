@@ -316,8 +316,7 @@ describe("private preview document drafts", () => {
       let delayed: unknown;
       let claimSettlement: unknown;
       let retainedReplacement:
-        | Awaited<ReturnType<typeof updateDraft.run>>
-        | undefined;
+        Awaited<ReturnType<typeof updateDraft.run>> | undefined;
       const spy = vi.spyOn(db, "transaction").mockImplementation(async (fn) => {
         const first = !injected;
         const result = await transaction((tx) =>
@@ -886,6 +885,73 @@ describe("private preview document drafts", () => {
     ).toMatchObject({ content: draft.content });
     expect(await documentRowForDraftTest(documentId)).toEqual(current);
   });
+
+  it.each(["update-document-displaced", "update-document-preservation"])(
+    "uses the existing %s checkpoint when choosing the saved version",
+    async (operation) => {
+      const documentId = await createDocument();
+      const content = "Unpublished typing";
+      const session = "writer:" + documentId;
+      await asUser(OWNER, () =>
+        updateDraft.run({
+          operation: "upsert",
+          documentId,
+          expectedVersion: null,
+          draft: {
+            ...payload(content),
+            deferredReason: "conflict",
+            editorSessionId: session,
+            editGeneration: 4,
+          },
+        }),
+      );
+      const id = crypto.randomUUID();
+      await getDb()
+        .insert(schema.documentVersions)
+        .values({
+          id,
+          ownerEmail: OWNER,
+          documentId,
+          title: "Builder row",
+          content,
+          actorEmail: OWNER,
+          actorKind: "human",
+          origin: "frontend",
+          groupKind: "operation",
+          groupId: "body-intent:" + id,
+          operation,
+          checkpointKind: "recovery",
+        });
+      await expect(
+        asUser(OWNER, () =>
+          resolveDraft.run({
+            choice: "use_saved",
+            documentId,
+            expectedDraftVersion: 1,
+            expectedDraftTitle: "Builder row",
+            expectedDraftContent: content,
+            expectedDocumentUpdatedAt: documentUpdatedAt(documentId),
+          }),
+        ),
+      ).resolves.toEqual({ status: "resolved", choice: "use_saved" });
+      expect(
+        await getDb()
+          .select({ id: schema.documentVersions.id })
+          .from(schema.documentVersions)
+          .where(
+            and(
+              eq(schema.documentVersions.documentId, documentId),
+              eq(schema.documentVersions.ownerEmail, OWNER),
+              eq(schema.documentVersions.content, content),
+            ),
+          ),
+      ).toEqual([{ id }]);
+      expect(await editorSettlement(documentId, session)).toMatchObject({
+        settledGeneration: 4,
+        discardedGeneration: 4,
+      });
+    },
+  );
 
   it("applies Keep mine with a recorded authored body intent", async () => {
     const documentId = await createDocument();
