@@ -221,4 +221,74 @@ describe("authored content base", () => {
     });
     expect(tracker.base(merged)).toEqual(authoredOn);
   });
+
+  it("does not roll the authored base back when a peer retypes a deleted word in Yjs", () => {
+    const tracker = createAuthoredContentBase();
+    const beforeDelete = {
+      revision: "body:6",
+      content: "Delta paragraph. B6x",
+    };
+    const afterDelete = { revision: "body:7", content: "Delta paragraph." };
+    tracker.edited(afterDelete.content);
+    tracker.saved({
+      saved: afterDelete,
+      sentContent: afterDelete.content,
+      authoredOn: beforeDelete,
+    });
+    // Tab B retyped B6x via Yjs after seeing Tab A's deletion.
+    tracker.observed("Delta paragraph. B6x", afterDelete);
+    expect(tracker.base(afterDelete)).toEqual(afterDelete);
+  });
+
+  it("keeps the held base across multiple acknowledgements while an unseen agent edit is still absent", () => {
+    const tracker = createAuthoredContentBase();
+    const base1 = { revision: "body:1", content: "red fox over the hill" };
+    const saved3 = { revision: "body:3", content: "red dog over the hill a" };
+    const saved4 = { revision: "body:4", content: "red dog over the hill ab" };
+    const saved5 = { revision: "body:5", content: "red dog over the hill abc" };
+    tracker.edited("red fox over the hill a");
+    tracker.saved({
+      saved: saved3,
+      sentContent: "red fox over the hill a",
+      authoredOn: base1,
+    });
+    expect(tracker.base(saved3)).toEqual(base1);
+
+    tracker.edited("red fox over the hill ab");
+    tracker.saved({
+      saved: saved4,
+      sentContent: "red fox over the hill ab",
+      authoredOn: base1,
+    });
+    expect(tracker.base(saved4)).toEqual(base1);
+
+    tracker.edited("red fox over the hill abc");
+    tracker.saved({
+      saved: saved5,
+      sentContent: "red fox over the hill abc",
+      authoredOn: base1,
+    });
+    expect(tracker.base(saved5)).toEqual(base1);
+
+    // Base advances only once the editor actually holds the agent's edit.
+    tracker.observed("red dog over the hill abc", saved5);
+    expect(tracker.base(saved5)).toEqual(saved5);
+  });
+
+  it("does not release an unseen agent deletion when a peer appends text in Yjs", () => {
+    const tracker = createAuthoredContentBase();
+    const base1 = { revision: "body:1", content: "red fox" };
+    const agentDeleted = { revision: "body:2", content: "red" };
+    tracker.edited("red fox");
+    tracker.adopted(agentDeleted, base1);
+    expect(tracker.base(agentDeleted)).toEqual(base1);
+
+    // A peer who also has not seen the agent's deletion appends "!" in Yjs.
+    tracker.observed("red fox!", agentDeleted);
+    expect(tracker.base(agentDeleted)).toEqual(base1);
+
+    // Only once the deletion reaches the editor does the base move on.
+    tracker.observed("red", agentDeleted);
+    expect(tracker.base(agentDeleted)).toEqual(agentDeleted);
+  });
 });

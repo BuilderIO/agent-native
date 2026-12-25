@@ -8,6 +8,16 @@ export interface AuthoredContentBase {
 // Forgetting an older observation only keeps the base held, which keeps text.
 const MAX_SEEN = 16;
 
+// Whether `after` keeps every character of `before` in order (only insertions).
+function onlyInsertsText(before: string, after: string): boolean {
+  if (after.length < before.length) return false;
+  let kept = 0;
+  for (let at = 0; at < after.length && kept < before.length; at += 1) {
+    if (after[at] === before[kept]) kept += 1;
+  }
+  return kept === before.length;
+}
+
 /**
  * A save the server merged with another writer's text confirms a body this
  * editor does not hold until that text reaches it through collaboration or
@@ -50,13 +60,15 @@ export function createAuthoredContentBase() {
       const { saved, sentContent, authoredOn } = args;
       if (!saved.revision) return;
       const shown = editorContent === null ? seen : [...seen, editorContent];
-      acknowledged = authoredOn ? { saved, base: authoredOn } : null;
-      unheld =
-        authoredOn &&
+      // Keep `authoredOn` held across as many consecutive acknowledgements as
+      // needed until this editor's own text actually holds the saved body; a
+      // count of acknowledgements must never release an unseen external edit.
+      const keepHeld =
+        authoredOn !== null &&
         saved.content !== sentContent &&
-        !shown.some((content) => holds(content, saved, authoredOn))
-          ? { revision: saved.revision, base: authoredOn }
-          : null;
+        !shown.some((content) => holds(content, saved, authoredOn));
+      acknowledged = authoredOn ? { saved, base: authoredOn } : null;
+      unheld = keepHeld ? { revision: saved.revision, base: authoredOn } : null;
     },
     /** A newer SQL snapshot is not an authored base until the editor holds it. */
     adopted(saved: AuthoredContentBase, authoredOn: AuthoredContentBase) {
@@ -88,6 +100,15 @@ export function createAuthoredContentBase() {
         acknowledgedRevision !== undefined &&
         acknowledgedRevision === saved.revision
       ) {
+        // When this editor already held `ack.saved` (`unheld === null`), a
+        // live Yjs observation that keeps every character of `ack.saved` and
+        // only inserts text (such as a peer retyping a deleted word) must not
+        // roll the authored base back to `ack.base`. When `unheld` is still
+        // set (e.g. an unseen external deletion in SQL), never release it via
+        // pure-insertion matching.
+        if (unheld === null && onlyInsertsText(ack.saved.content, content)) {
+          return;
+        }
         unheld = holds(content, ack.saved, ack.base)
           ? null
           : { revision: acknowledgedRevision, base: ack.base };

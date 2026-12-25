@@ -608,6 +608,19 @@ export function PageDraftRecovery({
                   authoredBaseContent: journalSnapshot.authoredBaseContent,
                   authoredCandidateContent:
                     journalSnapshot.authoredCandidateContent,
+                  ...(journalSnapshot.priorAuthoredCandidateContent !==
+                  undefined
+                    ? {
+                        priorAuthoredCandidateContent:
+                          journalSnapshot.priorAuthoredCandidateContent,
+                      }
+                    : {}),
+                  ...(journalSnapshot.priorAuthoredEditGeneration !== undefined
+                    ? {
+                        priorAuthoredEditGeneration:
+                          journalSnapshot.priorAuthoredEditGeneration,
+                      }
+                    : {}),
                 }
               : {}),
           });
