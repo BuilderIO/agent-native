@@ -51,6 +51,25 @@
   - @agent-native/toolkit@0.18.0
   - @agent-native/recap-cli@0.5.21
 
+## 0.248.0
+
+### Minor Changes
+
+- 02ec5dc: The approval page of a paused A2A task shows the action's `approvalNotice`, computed as the signed-in owner each time they open the page and not stored. When it can't be computed, the page says so and the action can't be approved until a reload loads it. Approving computes it again and runs nothing if it changed. `matchesApprovedNotice` from `@agent-native/core/server/request-context` lets the running action check the data it is about to use against what its owner approved.
+
+### Patch Changes
+
+- eb63bff: Approval pages show item IDs in fields named in capitals, such as `RECORD_ID`. A `secretId` inside a free-form body stays hidden; only an action's own `secretId` names a saved key.
+- 2a8cbf7: Show an approved action's reply once when reopening a chat.
+- 01926b2: Let apps show the Extensions settings page only to people who already have an extension, with `useAgentSettingsTabs({ extensionTools: "existing" })`. Mark the switches that turn on extension creation as deprecated. Existing extensions keep working.
+- c790b4e: `nextFreeName` and `isFreeNameFor` now accept `{ kind: "title" }` to number the full title, as in `Revenue v2.5-2` or `Example.com-2`. Default filename numbering stays the same, including `archive-2.001` for `archive.001`.
+- Release all public npm packages with a patch version bump.
+- e0e58d3: Avoid dynamically importing the full recurring-job scheduler when enriching resource trees, using the direct job frontmatter parser and cron description helper instead.
+- Updated dependencies
+  - @agent-native/actions@0.1.25
+  - @agent-native/agentkit@0.248.0
+  - @agent-native/recap-cli@0.5.136
+
 ## 0.247.0
 
 ### Minor Changes
@@ -4089,44 +4108,5 @@
   - @agent-native/agentkit@0.2.8
   - @agent-native/recap-cli@0.5.38
   - @agent-native/toolkit@0.20.8
-
-## 0.185.0
-
-### Minor Changes
-
-- c0d9e4b: Add `fetchBuilderDesignSystemTierLimit`, `designSystemTierUpgradeUrl`, `assertBuilderDesignSystemCodeIndexingAllowed`, and the `@agent-native/core/client/design-system-tier-limit` helpers so apps can show a design-system plan/tier cap and an upgrade link before create, surface the same information from a 402 on the create/index call, and enforce the Enterprise-only code/GitHub indexing entitlement server-side (not just in the UI).
-
-### Patch Changes
-
-- 5ffb783: Cut action latency and false failures across apps: batch per-user profile and
-  feature-flag settings reads into one query; on production serverless runtimes,
-  answer the app-origin SSE route with 204 for current clients (a held stream
-  there forced a cold container per connection) and report a `poll-live`
-  capability so sync consumers keep their normal cadence over `/poll`; stop
-  `refetchInterval` polling after a 401; skip feature-flag and labs queries until
-  the session is authenticated; attribute `http.response` telemetry to the app;
-  and add cold-start, hidden-page, and timeout fields to `action.response`.
-- d5f0a95: Start apps with an app-shaped skeleton while session data loads immediately.
-- 2427195: Add Claude Opus 5.5 and GPT-6 Sol/Luna to direct API model selection.
-- e7ccf40: Workspace agents now confirm a new app is actually served at `/<app-id>` before reporting it created, name the host's run/dev command when the preview isn't running the workspace gateway, and grant "admin" through app roles instead of hardcoding an email in an auth hook.
-- e7ccf40: Fix sign-up/sign-in bouncing back to the sign-in page when an app is served behind an https proxy with no configured public URL (e.g. a Builder Code cloud dev container rendered in the Builder editor iframe): Better Auth's session cookie and its origin/CSRF allowlist are now evaluated per request instead of once at boot, so a proxied https request gets a cross-site-safe cookie and is trusted as same-origin.
-- 0289143: Defer provider setup UI and load core locale messages on demand.
-- 8f27701: Dev servers now watch files for apps checked out inside a `.claude/` (or other normally ignored) directory, such as `.claude/worktrees/*`. The default watch ignores are matched below the app root instead of against its ancestors, which previously disabled HMR entirely for those checkouts.
-- 8f27701: Map Figma's LINEAR_BURN blend mode to `multiply` instead of `plus-darker`, which Chromium does not support and silently drew as normal blending.
-- f6e9555: Fix direct Jev tool prefetch requests and add a repeatable live selection eval.
-- 3c865d5: Lazy-load the agent sidebar and changelog command-menu surfaces so app layouts can hydrate before chat UI.
-- Release all public npm packages with a patch version bump.
-- 8c954cd: Route mounted workspace root data requests through app paths on Netlify and Vercel.
-- 3d5741f: Single-key `getSetting` reads throw again on a corrupt stored value instead of reporting it as missing; batched `getSettings` reads still isolate a corrupt key.
-- 86e35d8: Share first-run onboarding completion across configured sibling app domains.
-- 70f20c0: Fix mounted React Router root data requests.
-- 6806425: Tighten the first-run setup cards: both columns now list only required, recommended, and Builder-only capabilities, and each manual row is a single-line name instead of a wrapped key description.
-- ae65b08: Preserve mounted React Router root data redirects.
-- Updated dependencies [2427195]
-- Updated dependencies [d43305d]
-- Updated dependencies
-  - @agent-native/toolkit@0.20.7
-  - @agent-native/agentkit@0.2.7
-  - @agent-native/recap-cli@0.5.37
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

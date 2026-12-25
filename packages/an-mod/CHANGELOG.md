@@ -1,5 +1,46 @@
 # an-mod
 
+## 0.2.6
+
+### Patch Changes
+
+- a08bc09: Ask before the agent's file changes are undone in Agent Workbench for VS Code, and show which files would change.
+- 5956aee: Say what nine Desktop Store mods do in the same plain words as the website
+- 7397787: Keep a mod from changing a similar copy in an unsaved file. Check each block separately and count copies inside comments, strings and nested code.
+- 17041d3: Keep LightCraft export results and error messages readable in both light and dark themes.
+- Release all public npm packages with a patch version bump.
+- d111133: Removing or updating a mod only touches the mod's own lines. When it isn't clear which ones those are, nothing changes and the app says so.
+- abc53a2: Use a shorter user data path for new My Code profiles when the usual macOS socket path is too long. Keep existing settings and backups in place.
+- 1451110: Keep the first letters typed immediately after clicking into text in NoteCraft on the web.
+- e3cd094: NoteCraft stays open when you search all pages and keeps the last letter you typed when you click away.
+- 9890c85: Stop NoteCraft on the web from crashing when pasting text or pictures.
+- 878a5cc: Add Keep the warp for PhotoCraft. Replace the picture in a warped smart object and keep the bend.
+- fe23bc7: Move OpenPencil's Remap fonts to the top of the Text menu so it installs together with Stress test text.
+- df77ed4: Make Tag your agent for Ghostty and Screenshot under the test for Zed findable by what they do
+- 5723635: A new mod for reading large diffs in VS Code on a Mac. `npx an-mod vscode vscode-code-move` shows where moved code went and folds its unchanged lines.
+- c2f41c8: Add Peel the Stack for VS Code on macOS. Review a stack of pull requests or local commits as one diff, then inspect each step separately.
+- 9904c8a: Add Pull Request Map for VS Code on macOS. Run `npx an-mod vscode vscode-pr-map` to see changed files by folder and open their diffs.
+- a7688a7: Run `npx an-mod@latest zed zed-test-screenshot` on an Apple silicon Mac to build My Editor from Zed's source. When a Playwright screenshot test fails, compare the expected and actual page right under the failing line.
+- Updated dependencies [a08bc09]
+- Updated dependencies [3082209]
+- Updated dependencies [5956aee]
+- Updated dependencies [7397787]
+- Updated dependencies [17041d3]
+- Updated dependencies
+- Updated dependencies [d111133]
+- Updated dependencies [abc53a2]
+- Updated dependencies [1451110]
+- Updated dependencies [e3cd094]
+- Updated dependencies [9890c85]
+- Updated dependencies [878a5cc]
+- Updated dependencies [fe23bc7]
+- Updated dependencies [df77ed4]
+- Updated dependencies [5723635]
+- Updated dependencies [c2f41c8]
+- Updated dependencies [9904c8a]
+- Updated dependencies [a7688a7]
+  - @agent-native/mod@0.2.6
+
 ## 0.2.5
 
 ### Patch Changes

@@ -40,6 +40,7 @@ time from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Fixed
 
+- Suggested dashboard names keep dotted titles intact and put the number at the end.
 - Session checks retry brief database login failures once before reporting a session unavailable.
 - Dashboard panels now show a clear timeout message when a BigQuery query runs too long.
 - Dashboard queries now recover a regional job location when BigQuery omits it from the response.
