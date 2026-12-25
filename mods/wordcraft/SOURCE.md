@@ -39,29 +39,43 @@ retaining upstream `LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE`,
     tooltip), plus direct `file.saveTemplate` on the web.
 - Applies pending **View > Markdown Source** edits before web saves/exports,
   before Print preview layout (`print_page::show`), before ordinary Print
-  (`printing::submit`), and before settling in-flight saves. Exposes and reuses
-  `md_source::text_to_save` for Markdown saves and copies so exact source syntax
-  (comments, list markers, blank lines) is preserved character-for-character,
-  and aborts saving or printing with a visible error (keeping the document
-  unsaved) if `apply` leaves pending text.
-- Records confirmed browser save state `(rev, password)` only when the settled
-  save matches the document's exact current state with no pending Markdown text,
-  so late confirmations of older saves never overwrite newer ones. Restricts
-  failure rollback to the failing save's own state, restores save stamps and
-  dirty state for inactive documents too, omits document-derived file names from
-  save-picker logs, and never lets a failed copy or lossy format (`.txt`, `.md`,
-  `.pdf`, `.dotx`) clear or restore the unsaved mark.
-- Surfaces save and export failures (both synchronous errors and asynchronous
-  `Picked::Failed` / `Picked::Unavailable` answers) as a visible notice on the
-  active Backstage page for the document that started the save (Save As, Export,
-  or right below **Save these pages as PDF…** on Print) instead of only in the
-  status bar hidden behind Backstage.
+  (`printing::submit`), and before settling in-flight saves. Reuses
+  `md_source::text_to_save` for Markdown saves/copies and records saved Markdown
+  source text via `FileText::record_saved` so exact source syntax (comments,
+  list markers, blank lines) is preserved when saving from Source or after
+  undoing back to a saved Markdown state. If `apply` leaves pending text, saving
+  or printing stops with a visible error, the document stays unsaved, and Print
+  preview clears the stale preview and shows the error in the preview pane.
+- Serializes browser writes per target file name so at most one `Files::save`
+  runs per target at a time; a newer save for the same target supersedes any
+  older queued write and starts once the active write ends, preventing an older
+  write from overwriting newer bytes on disk.
+- Clears the unsaved mark only for non-copy saves in formats covered by
+  `keeps_everything` (`.docx`, `.docm`, `.dotx`, `.dotm`, `.odt`, `.ott`,
+  `.fodt`, `.rtf`, `.json`, `.xml`), and only when the settled save matches the
+  document's current `(rev, password)` with no pending Markdown text and no
+  newer save in flight or queued. Updates `session.path` only from the newest
+  applying save, invalidates another document's confirmation if a newer write
+  overwrites the same target file, restricts cancellation/failure rollback to
+  the affected save's own state (including inactive documents), never lets
+  copies (including `file.saveTemplate` `.dotx` copies) or formats outside
+  `keeps_everything` (such as `.md`, `.txt`, `.html`, `.pdf`, `.png`) clear or
+  restore the unsaved mark (matching upstream web WordCraft, where `.md` saves
+  remain marked unsaved), and logs fixed category strings only (no file names
+  and no host error text).
+- Surfaces save, export, and print failures (both synchronous errors and
+  asynchronous `Picked::Failed` / `Picked::Unavailable` answers, including
+  ordinary Print errors) as a visible notice on the active Backstage page for
+  the document that started the action (Save As, Export, or Print) instead of
+  only in the status bar hidden behind Backstage.
 - Updates the About dialog description line so the modified build says it is
   based on the open-source WordCraft project rather than "Part of the Crafting
   Apps from the ArtCraft team.", while keeping the makers' names, licenses, and
   links.
 - Adds unit and Backstage UI tests covering all web save/export paths, exact
-  Markdown Save/copy preservation and pending-apply abort, ordinary Print and
-  Print preview right after a Markdown edit, Japanese IME input during a held
-  Save As, template copy preservation, overlapping/late-confirmation/inactive
-  save state transitions, native Print PDF settings, and on-page error notices.
+  Markdown Save/copy preservation, Markdown undo after save, pending-apply
+  abort on Save/Print preview/ordinary Print, Japanese IME input during a held
+  Save As, template copy preservation, per-target save serialization with file
+  reopen checks, an exhaustive two-document / up-to-four-save state-machine
+  test across settlement orders and outcomes, inactive rollback, native Print
+  PDF settings, and on-page error notices.
