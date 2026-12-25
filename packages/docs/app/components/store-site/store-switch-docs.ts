@@ -175,7 +175,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       opendaw: {
         fit: "Arrange recorded takes alongside software instruments.",
         detail:
-          "Export the vocal and drums from Live as separate WAV files with the same start time. Drop both together at bar one in an empty openDAW arrangement. Check the first beat against your original mix, then export an .odb bundle to keep a portable copy.",
+          "Export the vocal and drums from Live as separate WAV files with the same start time. Drop both together at bar one in an empty openDAW arrangement. Check the first beat against your original mix.",
       },
       helio: {
         fit: "Write melodies against a scale on an Apple silicon Mac.",

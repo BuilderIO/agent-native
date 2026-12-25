@@ -25,7 +25,7 @@ export const opendaw: AppGuide = {
     bad: [
       "**Your plug-ins won’t come along.** openDAW can’t load VSTs. It runs WebCLAP plug-ins, which are made for browsers, so look for a replacement before you move a song that leans on one synth.",
       "**The Agent-Native version can’t record a microphone or a MIDI keyboard.** Use the openDAW website when you want to sing or play something in.",
-      "**The website and the Agent-Native version keep separate copies.** The Agent-Native version saves projects in its own profile. Export a project bundle (.odb) before you change computers.",
+      "**The website and the Agent-Native version keep separate copies.** The Agent-Native version saves projects in its own profile. Its Mac app can’t save a project bundle (.odb) until we fix saving.",
     ],
   },
   headline: "Can openDAW replace Ableton Live?",
@@ -77,7 +77,7 @@ export const opendaw: AppGuide = {
       blocks: [
         {
           text: [
-            "Export a project bundle (.odb). The Agent-Native version keeps your projects and imported sounds in its own profile, separate from the website. Keep the bundle alongside the finished mix so you can edit the notes again.",
+            "On the openDAW website, export a project bundle (.odb). Keep it alongside the finished mix so you can edit the notes again. The Agent-Native version keeps your projects and imported sounds in its own profile, and its Mac app can’t save a bundle until we fix saving.",
           ],
         },
       ],

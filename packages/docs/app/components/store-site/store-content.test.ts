@@ -257,8 +257,12 @@ it("keeps download selections routable and rejects retired offers", () => {
 
 it("offers no way to get a held app or its mods", () => {
   const held = storeApps.filter((app) => !isReleased(app.id));
-  // oracle-change: SVG-Edit waits for a fix to saving in the Mac app.
-  expect(held.map((app) => app.id).sort()).toEqual(["lightcraft", "svgedit"]);
+  // oracle-change: openDAW and SVG-Edit wait for a fix to saving in the Mac app.
+  expect(held.map((app) => app.id).sort()).toEqual([
+    "lightcraft",
+    "opendaw",
+    "svgedit",
+  ]);
   for (const app of held) {
     expect(storeDestination({ type: "app", id: app.id })).toBeUndefined();
     expect(readStoreDestination("#store=app/" + app.id)).toBeUndefined();

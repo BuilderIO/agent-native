@@ -114,7 +114,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
           "**You can change the pace of a song.** Use tempo automation to speed up the last chorus or slow down the ending.",
         ],
         bad: [
-          "**The two editions save songs separately.** Export a project bundle (.odb) before you switch.",
+          "**The two editions save songs separately.** The Agent-Native Mac app can’t save a project bundle (.odb) until we fix saving.",
           "**Use the website to record.** The Agent-Native version blocks microphones and MIDI keyboards. It also leaves out live rooms.",
           "**Your VST synths stay in Live.** openDAW uses WebCLAP plug-ins for browsers. Save an audio copy of any part whose sound you want to keep.",
         ],
