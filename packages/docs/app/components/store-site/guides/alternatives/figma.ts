@@ -1,4 +1,9 @@
-import { clipSlide, openpencilCard } from "../clips";
+import {
+  clipSlide,
+  figcraftRadius,
+  openpencilBadge,
+  openpencilCard,
+} from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -117,6 +122,7 @@ export const figmaAlternatives: AlternativesGuide = {
           caption:
             "This is our own build with mods in it, not an untouched download.",
         }),
+        clipSlide(figcraftRadius),
         {
           src: img + "mountain-weather-figcraft.webp?v=1dd550fc2a",
           width: 2880,
@@ -205,6 +211,7 @@ export const figmaAlternatives: AlternativesGuide = {
           },
         },
         clipSlide(openpencilCard),
+        clipSlide(openpencilBadge),
       ],
       review: {
         intro:

@@ -1414,6 +1414,260 @@ for (const file of [
   });
 }
 
+for (const file of [
+  "/store-preview/guides/audition/soundcraft-zoom-clip.mp4",
+  "/store-preview/guides/audition/soundcraft-zoom-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Waveform-zoom clip recorded in ",
+    maker: "SoundCraft 0.21.0",
+    href: "https://github.com/storytold/soundcraft",
+    suffix:
+      " (MIT or Apache-2.0), web edition, with its built-in Midnight Groove session and a made-up harbor-arpeggio.wav track. We added the pointer and smoothed the playback.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/figcraft/figcraft-radius-clip.mp4",
+  "/store-preview/guides/figcraft/figcraft-radius-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Corner-radius clip recorded in ",
+    maker: "FigCraft",
+    href: "https://github.com/storytold/figcraft",
+    suffix:
+      " (MIT or Apache-2.0), web edition. We added the pointer and trimmed pauses between clicks.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/lightroom/lightcraft-exposure-clip.mp4",
+  "/store-preview/guides/lightroom/lightcraft-exposure-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Exposure-slider clip recorded in ",
+    maker: "LightCraft",
+    href: "https://github.com/storytold/lightcraft",
+    suffix:
+      " (MIT or Apache-2.0), web edition, on its built-in LC01347 sample picture. We added the pointer and smoothed the playback.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/openpencil-badge-clip.mp4",
+  "/store-preview/apps/openpencil-badge-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Badge-fill clip recorded in our own build of ",
+    maker: "OpenPencil",
+    href: "https://openpencil.dev/",
+    suffix:
+      " (MIT) with our mods in it, on a sample card we made. One mod shows: the “PNG 1x · 2x · 3x + SVG” export button. We added the pointer and trimmed pauses between clicks.",
+  });
+}
+
+for (const file of [
+  "/store-preview/apps/actual-budget-clip.mp4",
+  "/store-preview/apps/actual-budget-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in our own build of ",
+    maker: "Actual Budget",
+    href: "https://github.com/actualbudget/actual",
+    suffix:
+      " (MIT) with a made-up Everyday budget account and sample transaction. We added the pointer and trimmed pauses between clicks.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/photocraft/photocraft-brightness-clip.mp4",
+  "/store-preview/guides/photocraft/photocraft-brightness-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Brightness-slider clip recorded in ",
+    maker: "PhotoCraft",
+    href: "https://github.com/storytold/photocraft",
+    suffix:
+      " (MIT or Apache-2.0), web edition, on a made-up harbor-photo.png sample image. We added the pointer and smoothed the playback.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/squoosh/squoosh-resize-clip.mp4",
+  "/store-preview/guides/squoosh/squoosh-resize-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Resize clip recorded in our own build of ",
+    maker: "Squoosh",
+    href: "https://squoosh.app",
+    suffix:
+      " (Apache-2.0) with our mods in it, on a made-up harbor-photo.png sample image. Two mods show in the panel: Crop and Limit size. We added the pointer, trimmed pauses and smoothed the playback.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/figcraft-compare-gaps.mp4",
+  "/store-preview/mods/figcraft-compare-gaps-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in the ",
+    maker: "FigCraft",
+    href: "https://github.com/storytold/figcraft",
+    suffix:
+      " web edition (MIT or Apache-2.0) with our Compare gaps mod on four sample squares. We added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/actual-budget-check-balances.mp4",
+  "/store-preview/mods/actual-budget-check-balances-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Actual Budget 26.12.0",
+    href: "https://github.com/actualbudget/actual",
+    suffix:
+      " (MIT) with our Check balances mod using a made-up YNAB export file read locally with nothing imported. We added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/figcraft-swatch-pinning.mp4",
+  "/store-preview/mods/figcraft-swatch-pinning-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in the ",
+    maker: "FigCraft",
+    href: "https://github.com/storytold/figcraft",
+    suffix:
+      " web edition (MIT or Apache-2.0) with our Pinned Swatches mod on a sample rectangle. We added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/actual-budget-find-repeats.mp4",
+  "/store-preview/mods/actual-budget-find-repeats-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Actual Budget 26.12.0",
+    href: "https://github.com/actualbudget/actual",
+    suffix:
+      " (MIT) with our Find possible duplicates mod on a made-up Everyday account with sample rows. We added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/word/wordcraft-align-clip.mp4",
+  "/store-preview/guides/word/wordcraft-align-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Heading-alignment clip recorded in ",
+    maker: "WordCraft 0.21.0",
+    href: "https://github.com/storytold/wordcraft",
+    suffix:
+      " (MIT), Agent-Native web edition, on the built-in Open Studio Handbook sample document. We added the pointer and trimmed pauses.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/word/wordcraft-list-clip.mp4",
+  "/store-preview/guides/word/wordcraft-list-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Bulleted-list clip recorded in ",
+    maker: "WordCraft 0.21.0",
+    href: "https://github.com/storytold/wordcraft",
+    suffix:
+      " (MIT), Agent-Native web edition, with a made-up Harbor checklist memo. We added the pointer and trimmed pauses.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/figcraft-export-presets.mp4",
+  "/store-preview/mods/figcraft-export-presets-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in a local ",
+    maker: "FigCraft",
+    href: "https://github.com/storytold/figcraft",
+    suffix:
+      " web build (MIT or Apache-2.0) with our Export sets mod. We drew the sample shape, trimmed pauses, and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/pireel-import-captions.mp4",
+  "/store-preview/mods/pireel-import-captions-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Pireel 0.1.0",
+    href: "https://github.com/pireel/pireel",
+    suffix:
+      " (AGPL-3.0), Agent-Native Store build, with our Import captions mod. We made the sample test-bars clip and captions, trimmed pauses, and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/pdfcraft/pdfcraft-page-jump-clip.mp4",
+  "/store-preview/guides/pdfcraft/pdfcraft-page-jump-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Page-selection clip recorded in ",
+    maker: "PdfCraft 0.23.2",
+    href: "https://github.com/storytold/pdfcraft",
+    suffix:
+      " (MIT or Apache-2.0), Agent-Native web edition. We made the two-page sample PDF, trimmed pauses, and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/figcraft-merge-shades.mp4",
+  "/store-preview/mods/figcraft-merge-shades-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in a local ",
+    maker: "FigCraft",
+    href: "https://github.com/storytold/figcraft",
+    suffix:
+      " web build (MIT or Apache-2.0) with our Merge shades mod. We drew the sample rectangles, trimmed pauses, and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/openpencil-merge-shades.mp4",
+  "/store-preview/mods/openpencil-merge-shades-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in a local ",
+    maker: "OpenPencil",
+    href: "https://github.com/open-pencil/open-pencil",
+    suffix:
+      " web build (MIT) with our Merge shades mod (the Export sets mod button is also visible in the Export panel). We made the sample swatches and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/openpencil-export-sets.mp4",
+  "/store-preview/mods/openpencil-export-sets-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in a local ",
+    maker: "OpenPencil",
+    href: "https://github.com/open-pencil/open-pencil",
+    suffix:
+      " web build (MIT) with our Export sets mod. We made the sample card, trimmed pauses, and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/gridcraft/gridcraft-fill-clip.mp4",
+  "/store-preview/guides/gridcraft/gridcraft-fill-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Header-fill clip recorded in ",
+    maker: "GridCraft 0.20.0",
+    href: "https://github.com/storytold/gridcraft",
+    suffix:
+      " (MIT or Apache-2.0), Agent-Native web edition. We made the sample table, trimmed pauses, and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/excalidraw-export-grid.mp4",
+  "/store-preview/mods/excalidraw-export-grid-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in a local ",
+    maker: "Excalidraw",
+    href: "https://github.com/excalidraw/excalidraw",
+    suffix:
+      " web build (MIT) with our Export grid mod. We drew the sample shapes and added the pointer.",
+  });
+}
+
 /** A credit filed for one `?v=` version wins over the one for the file. */
 export const pictureCredit = (src: string) =>
   credits.get(src) ?? credits.get(src.replace(/\?.*$/, ""));

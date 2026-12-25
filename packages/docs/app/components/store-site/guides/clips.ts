@@ -164,6 +164,22 @@ export const wordcraftItalic: StudyClip = {
   alt: "The Open Studio Handbook template in WordCraft. Dragging across “share a studio?” in the heading and clicking Italic slants the selection, then clicking Italic again returns it to upright text.",
 };
 
+export const wordcraftAlign: StudyClip = {
+  src: "/store-preview/guides/word/wordcraft-align-clip.mp4?v=aaf855fce3",
+  poster: "/store-preview/guides/word/wordcraft-align-clip.webp?v=ab1ec96ab7",
+  width: 1280,
+  height: 800,
+  alt: "The Open Studio Handbook template in WordCraft 0.21.0. Clicking the Why share a studio? heading and choosing Center align centers the heading on the page, then clicking Left align returns it to the left margin. A last click puts the cursor back in the title.",
+};
+
+export const wordcraftList: StudyClip = {
+  src: "/store-preview/guides/word/wordcraft-list-clip.mp4?v=42fb9b54cb",
+  poster: "/store-preview/guides/word/wordcraft-list-clip.webp?v=8476627a3d",
+  width: 1280,
+  height: 800,
+  alt: "A made-up four-line Harbor checklist memo in WordCraft 0.21.0. Selecting the three checklist lines and clicking Bullets turns them into an indented bulleted list, then clicking Bullets again restores plain lines.",
+};
+
 export const squooshQuality: StudyClip = {
   src: "/store-preview/guides/squoosh/squoosh-quality-clip.mp4?v=cd3612a30a",
   poster:
@@ -227,6 +243,15 @@ export const pdfcraftRotate: StudyClip = {
   caption: "PdfCraft web edition with a made-up three-page PDF.",
 };
 
+export const pdfcraftPageJump: StudyClip = {
+  src: "/store-preview/guides/pdfcraft/pdfcraft-page-jump-clip.mp4?v=3a8fe60593",
+  poster:
+    "/store-preview/guides/pdfcraft/pdfcraft-page-jump-clip.webp?v=f6d72cef5e",
+  width: 1280,
+  height: 800,
+  alt: "PdfCraft’s Organize pages view with a made-up two-page PDF. Clicking the page 2 thumbnail selects it and changes Pages selected from 1 to 2, then clicking page 1 selects that page again.",
+};
+
 export const gridcraftEdit: StudyClip = {
   src: "/store-preview/apps/gridcraft-clip.mp4?v=e5a4745116",
   poster: "/store-preview/apps/gridcraft-clip.webp?v=0a645fc169",
@@ -234,6 +259,15 @@ export const gridcraftEdit: StudyClip = {
   height: 800,
   alt: "GridCraft web edition with a made-up monthly visits and sales table. Cell B2 changes from 120 to 165, then changes back to 120.",
   caption: "GridCraft web edition with a made-up table.",
+};
+
+export const gridcraftFill: StudyClip = {
+  src: "/store-preview/guides/gridcraft/gridcraft-fill-clip.mp4?v=f39ccd5d51",
+  poster:
+    "/store-preview/guides/gridcraft/gridcraft-fill-clip.webp?v=1105f3b6f8",
+  width: 1280,
+  height: 800,
+  alt: "GridCraft’s web edition with a made-up Month and Trips table. Cells A1 and B1 are selected, and choosing yellow under Fill Color highlights the header row. Choosing No Fill then clears it.",
 };
 
 export const superProductivityPriority: StudyClip = {
@@ -268,4 +302,64 @@ export const openslideNotes: StudyClip = {
   width: 1280,
   height: 800,
   alt: "Open Slide with the built-in Product Launch Brief sample deck. Opening the Notes bar shows speaker notes for slide 1, appends Ship Feb 18. to the end, removes that addition, and closes the Notes panel.",
+};
+
+export const soundcraftZoom: StudyClip = {
+  src: "/store-preview/guides/audition/soundcraft-zoom-clip.mp4?v=bec1cda3ac",
+  poster:
+    "/store-preview/guides/audition/soundcraft-zoom-clip.webp?v=3f62a2b33e",
+  width: 1280,
+  height: 800,
+  alt: "SoundCraft 0.21.0 with the Midnight Groove session and a made-up harbor-arpeggio.wav track. Zooming in around 0:10.41 on the timeline shows the new track’s sound as a smooth wave, then zooming back out returns to the wider view.",
+};
+
+export const figcraftRadius: StudyClip = {
+  src: "/store-preview/guides/figcraft/figcraft-radius-clip.mp4?v=0b0b309b7a",
+  poster:
+    "/store-preview/guides/figcraft/figcraft-radius-clip.webp?v=7f0cc8e578",
+  width: 1280,
+  height: 800,
+  alt: "A 300 by 220 rectangle selected in FigCraft. Setting Corner radius to 28 rounds all four corners, then setting it back to 0 restores sharp corners.",
+};
+
+export const lightcraftExposure: StudyClip = {
+  src: "/store-preview/guides/lightroom/lightcraft-exposure-clip.mp4?v=0bb62e1bcc",
+  poster:
+    "/store-preview/guides/lightroom/lightcraft-exposure-clip.webp?v=6eec1c414e",
+  width: 1280,
+  height: 800,
+  alt: "LightCraft with its built-in LC01347 sample landscape open. Dragging the Exposure slider from 0.00 to +2.34 brightens the image and shifts the histogram right, then double-clicking the slider resets Exposure to 0.00.",
+};
+
+export const openpencilBadge: StudyClip = {
+  src: "/store-preview/apps/openpencil-badge-clip.mp4?v=8ac1f3c183",
+  poster: "/store-preview/apps/openpencil-badge-clip.webp?v=299aee0d81",
+  width: 1280,
+  height: 800,
+  alt: "A made-up Weekend ferry card in OpenPencil. Selecting the orange Boarding badge and clicking the plus beside Fill adds a gray fill that covers the orange. Undo in the Edit menu brings the orange back.",
+};
+
+export const actualBudgetRegister: StudyClip = {
+  src: "/store-preview/apps/actual-budget-clip.mp4?v=fbd67bb0bd",
+  poster: "/store-preview/apps/actual-budget-clip.webp?v=593a7d7aad",
+  width: 1280,
+  height: 800,
+  alt: "An empty Everyday register in Actual Budget with a 0.00 balance. Clicking Add New enters a 42.50 payment that updates the balance to -42.50, then deleting the row returns the register to 0.00.",
+};
+
+export const photocraftBrightness: StudyClip = {
+  src: "/store-preview/guides/photocraft/photocraft-brightness-clip.mp4?v=aed66d08cf",
+  poster:
+    "/store-preview/guides/photocraft/photocraft-brightness-clip.webp?v=7ef3a084bc",
+  width: 1280,
+  height: 800,
+  alt: "A made-up harbor scene open in PhotoCraft with a Brightness and Contrast adjustment layer. Dragging Brightness from 0 to 64 lightens the image, then dragging it back to 0 restores the start.",
+};
+
+export const squooshResize: StudyClip = {
+  src: "/store-preview/guides/squoosh/squoosh-resize-clip.mp4?v=03efaffb23",
+  poster: "/store-preview/guides/squoosh/squoosh-resize-clip.webp?v=6b94d9cc15",
+  width: 1280,
+  height: 800,
+  alt: "A made-up harbor-photo.png image open in Squoosh. Turning Resize on and changing Width from 640 to 320 updates Height to 240 and drops the output from 3.83 kB to 1.91 kB, then turning Resize off restores the start.",
 };

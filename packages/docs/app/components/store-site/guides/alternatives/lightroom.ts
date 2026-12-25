@@ -1,4 +1,4 @@
-import { clipSlide, lightcraftNightfall } from "../clips";
+import { clipSlide, lightcraftExposure, lightcraftNightfall } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -227,7 +227,7 @@ export const lightroomAlternatives: AlternativesGuide = {
     },
     lightcraft: {
       intro:
-        "LightCraft is a free photo editor and organizer. Our clips show web edition 0.22.0, and our pictures show LightCraft 0.23.0 for Mac. In the web edition, version 0.23.0, we tried RAW photos from nine Canon, Nikon, Sony and Fujifilm cameras, one at a time. All five photos up to 42 megapixels exported at full size. So did batches of 12 and 20 photos of up to 30 megapixels. Batches with a 42-megapixel photo crashed in 6 of 8 tries, and a single photo of 45 megapixels or more crashed every time. Our edits were still there when we opened it again. LightCraft’s Mac app, version 0.23.0, opened our Canon RAW photos. We’ve paused Get for LightCraft until the crash is fixed.",
+        "LightCraft is a free photo editor and organizer. Our temp and nightfall clips show web edition 0.22.0, and our pictures show LightCraft 0.23.0 for Mac. In the web edition, version 0.23.0, we tried RAW photos from nine Canon, Nikon, Sony and Fujifilm cameras, one at a time. All five photos up to 42 megapixels exported at full size. So did batches of 12 and 20 photos of up to 30 megapixels. Batches with a 42-megapixel photo crashed in 6 of 8 tries, and a single photo of 45 megapixels or more crashed every time. Our edits were still there when we opened it again. LightCraft’s Mac app, version 0.23.0, opened our Canon RAW photos. We’ve paused Get for LightCraft until the crash is fixed.",
       slides: [
         {
           src: "/store-preview/guides/lightroom/edit-lightcraft.webp",
@@ -247,6 +247,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           },
         },
         clipSlide(lightcraftNightfall),
+        clipSlide(lightcraftExposure),
       ],
       review: {
         intro:
@@ -395,7 +396,7 @@ export const lightroomAlternatives: AlternativesGuide = {
       license: "https://creativecommons.org/licenses/by/4.0/",
     },
     {
-      text: "LightCraft pictures: LightCraft for Mac in the comparison picture; the temp and nightfall clips are LightCraft’s web edition.",
+      text: "LightCraft pictures: LightCraft for Mac in the comparison picture; the temp, nightfall and exposure-slider clips are LightCraft’s web edition.",
     },
   ],
 };

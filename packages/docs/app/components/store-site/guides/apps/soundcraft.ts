@@ -1,3 +1,4 @@
+import { clipSlide, soundcraftZoom } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -21,6 +22,7 @@ export const soundcraft: AppGuide = {
     alt: "SoundCraft with six tracks of drums, bass, keys, pads, lead and arp on the timeline",
   },
   slides: [
+    clipSlide(soundcraftZoom),
     {
       src: "/store-preview/guides/audition/soundcraft-mixer.webp",
       alt: "The SoundCraft mixer with EQ, compressor and maximizer windows open",

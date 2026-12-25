@@ -527,3 +527,53 @@ squoosh-choose-background.mp4
 squoosh-choose-background-result.webp
 squoosh-choose-background-result-800.webp
   Recorded in Squoosh (Apache-2.0) with our Choose background mod and a sample logo we made. We added the pointer and trimmed pauses between clicks.
+
+figcraft-compare-gaps.mp4
+figcraft-compare-gaps-result.webp
+figcraft-compare-gaps-result-800.webp
+  Recorded in the FigCraft web edition (MIT or Apache-2.0) with our Compare gaps mod on four sample squares. We added the pointer.
+
+actual-budget-check-balances.mp4
+actual-budget-check-balances-result.webp
+actual-budget-check-balances-result-800.webp
+  Recorded in Actual Budget 26.12.0 (MIT) with our Check balances mod using a made-up YNAB export file read locally with nothing imported. We added the pointer.
+
+figcraft-swatch-pinning.mp4
+figcraft-swatch-pinning-result.webp
+figcraft-swatch-pinning-result-800.webp
+  Recorded in the FigCraft web edition (MIT or Apache-2.0) with our Pinned Swatches mod on a sample rectangle. We added the pointer.
+
+actual-budget-find-repeats.mp4
+actual-budget-find-repeats-result.webp
+actual-budget-find-repeats-result-800.webp
+  Recorded in Actual Budget 26.12.0 (MIT) with our Find possible duplicates mod on a made-up Everyday account with sample rows. We added the pointer.
+
+figcraft-export-presets.mp4
+figcraft-export-presets-result.webp
+figcraft-export-presets-result-800.webp
+  Recorded in a local FigCraft web build (MIT or Apache-2.0) with our Export sets mod. We drew the sample shape, trimmed pauses, and added the pointer.
+
+pireel-import-captions.mp4
+pireel-import-captions-result.webp
+pireel-import-captions-result-800.webp
+  Recorded in Pireel 0.1.0 (AGPL-3.0), Agent-Native Store build, with our Import captions mod. We made the sample test-bars clip and captions, trimmed pauses, and added the pointer.
+
+figcraft-merge-shades.mp4
+figcraft-merge-shades-result.webp
+figcraft-merge-shades-result-800.webp
+  Recorded in a local FigCraft web build (MIT or Apache-2.0) with our Merge shades mod. We drew the sample rectangles, trimmed pauses, and added the pointer.
+
+openpencil-merge-shades.mp4
+openpencil-merge-shades-result.webp
+openpencil-merge-shades-result-800.webp
+  Recorded in a local OpenPencil web build (MIT) with our Merge shades mod (the Export sets mod button is also visible in the Export panel). We made the sample swatches and added the pointer.
+
+openpencil-export-sets.mp4
+openpencil-export-sets-result.webp
+openpencil-export-sets-result-800.webp
+  Recorded in a local OpenPencil web build (MIT) with our Export sets mod. We made the sample card, trimmed pauses, and added the pointer.
+
+excalidraw-export-grid.mp4
+excalidraw-export-grid-result.webp
+excalidraw-export-grid-result-800.webp
+  Recorded in a local Excalidraw web build (MIT) with our Export grid mod. We drew the sample shapes and added the pointer.

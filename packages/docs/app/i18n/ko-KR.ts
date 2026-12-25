@@ -203,14 +203,14 @@ const koKR = {
       "figcraft-swatch-pinning": {
         task: "브랜드 색상을 클릭 한 번으로 쓰기",
         workflow:
-          "레이어를 선택하고 Fill 색상 선택기를 엽니다. 색상 견본을 마우스 오른쪽 버튼으로 클릭하고 Pin swatch를 선택합니다. 고정한 견본은 맨 앞으로 이동하고, 여기의 청록색, 남색, 빨간색처럼 윤곽선이 생깁니다. 견본을 클릭하면 적용됩니다. 고정을 해제하려면 견본을 마우스 오른쪽 버튼으로 클릭하고 Unpin swatch를 선택합니다.",
+          "레이어를 선택하고 Fill 색상 선택기를 엽니다. 색상 견본을 마우스 오른쪽 버튼으로 클릭하고 Pin swatch를 선택합니다. 고정한 견본은 맨 앞으로 이동하고, 클립의 회색 견본처럼 윤곽선이 생깁니다. 견본을 클릭하면 적용됩니다. 고정을 해제하려면 견본을 마우스 오른쪽 버튼으로 클릭하고 Unpin swatch를 선택합니다.",
         alt: "색상 선택기의 격자 맨 앞에 윤곽선이 있는 고정 견본 세 개가 있고, Pin swatch 메뉴가 열려 있습니다.",
       },
       "figcraft-export-presets": {
-        task: "포스터를 세 가지 PNG 크기로 내보내기",
+        task: "Presets 메뉴 하나에서 내보내기 형식 추가하기",
         workflow:
-          "Festival poster를 선택하고 Export 옆의 +를 클릭합니다. Presets를 열고 PNG 1x, 2x, 3x를 선택합니다. 행 세 개가 생기고, 큰 크기에는 @2x와 @3x 접미사가 붙습니다. Export Festival poster를 클릭합니다. 이 세트를 빼려면 체크된 항목을 다시 선택하거나 마지막 선택을 실행 취소합니다.",
-        alt: "Festival poster가 선택되어 있고, 닫힌 Presets 버튼 아래에 1x, 2x, 3x PNG 내보내기 행이 있습니다.",
+          "레이어를 선택하고 Export 옆의 +를 클릭하면 PNG 1x가 추가됩니다. Presets를 열고 SVG처럼 더 필요한 형식을 선택합니다. 선택한 형식이 Export 섹션에 반영됩니다. Escape를 누르면 메뉴가 닫히고, Undo를 사용하면 내보내기 설정이 제거됩니다.",
+        alt: "FigCraft에서 회색 예시 사각형이 선택되어 있고, Export의 Presets 메뉴에 PNG 1x와 SVG가 켜져 있습니다.",
       },
       "code-server-modern-workbench": {
         task: "편집기를 벗어나지 않고 반복문에 대해 질문하기",
@@ -367,14 +367,14 @@ const koKR = {
       "figcraft-compare-gaps": {
         task: "카드 사이 간격 측정하기",
         workflow:
-          "형제 레이어 줄이나 그 둘레 프레임을 선택하고 View → Compare gaps를 선택합니다. 인접한 카드 사이 거리를 읽습니다. 마지막 간격은 36픽셀이고 나머지는 24픽셀이어서 이 줄의 리듬이 어디서 깨지는지 정확히 알 수 있습니다.",
+          "형제 레이어 줄이나 그 둘레 프레임을 선택하고 View → Compare gaps를 선택합니다. 인접한 레이어 사이 거리를 읽습니다. 클립에서는 마지막 간격이 40픽셀이고 나머지는 24픽셀이어서 이 줄의 리듬이 어디서 깨지는지 정확히 알 수 있습니다.",
         alt: "간격이 24픽셀, 24픽셀, 36픽셀인 상품 카드 네 장과 빨간색으로 표시된 마지막 거리.",
       },
       "figcraft-merge-shades": {
         task: "비슷한 색상 통합하기",
         workflow:
           "정리할 프레임을 선택하고 Edit → Merge shades를 선택합니다. FigCraft가 비슷한 색상을 그룹화하고 각 그룹에서 가장 흔한 색상을 제안합니다. 디자인 시스템이 지정한 색상이 있으면 다른 견본을 선택하고 병합 전에 그룹을 검토합니다.",
-        alt: "Merge shades 패널에 비슷한 회색과 보라색과 녹색 견본 그룹이 보이는 금융 대시보드.",
+        alt: "FigCraft에서 파란색 예시 사각형 세 개가 선택되어 있고, Merge shades 패널에 비슷한 색상 2개(#2563EB 선택됨)가 표시되며 더 밝은 파란색은 제외되어 있습니다.",
         link: "비슷한 색상을 다루는 방법에 대해 이야기하는 Figma 디자이너",
       },
       "figcraft-explode-layers": {
@@ -441,10 +441,11 @@ const koKR = {
         link: "녹음 클립에서 휴지를 잘라내는 방법을 이야기하는 Ableton 사용자",
       },
       "openpencil-merge-shades": {
-        task: "아이콘 집합 전체에서 색상 통일하기",
+        task: "선택한 도형의 비슷한 색상 통일하기",
         workflow:
-          "아이콘 프레임을 선택하고 Edit → Merge shades를 선택합니다. OpenPencil이 표시되는 단색 채우기와 윤곽선을 비교한 뒤 각 그룹에서 가장 자주 등장하는 색상을 사용합니다. 배경 대비 윤곽선을 확인합니다. 미세한 차이가 의도적이었다면 한 단계로 병합을 되돌릴 수 있습니다.",
-        detailAlt: "차콜 배경과 흰색 윤곽선이 맞는 선택된 탐색 아이콘 여섯 개.",
+          "도형을 선택하고 Edit → Merge shades를 선택합니다. OpenPencil이 표시되는 단색 채우기와 윤곽선을 비교한 뒤 각 그룹에서 가장 자주 등장하는 색상을 사용합니다. 미세한 차이가 의도적이었다면 한 단계로 병합을 되돌릴 수 있습니다.",
+        detailAlt:
+          "OpenPencil에서 선택한 Harbor blue 견본 세 개가 하나의 2563EB 채우기로 통일되었습니다.",
         alt: "OpenPencil에서 선택한 아이콘 6개의 배경이 모두 같은 회색(#404040)으로 채워졌습니다.",
         link: "비슷한 색상 정리에 대한 Figma 논의",
       },
@@ -656,8 +657,8 @@ const koKR = {
       "excalidraw-export-grid": {
         task: "격자를 포함해 그림 내보내기",
         workflow:
-          "Export image에서 Include grid를 켜세요. 미리 보기에서 격자를 기준으로 평면도를 확인하고 PNG 또는 SVG로 저장하세요. PNG를 문서에 바로 복사할 수도 있습니다. 배경과 다크 모드는 격자와 별도로 설정할 수 있습니다.",
-        alt: "격자가 켜진 평면도 내보내기 미리 보기.",
+          "Export image에서 Include grid를 켜세요. 미리 보기에서 격자선을 기준으로 도형을 확인하고 PNG 또는 SVG로 저장하세요. PNG를 문서에 바로 복사할 수도 있습니다. 배경과 다크 모드는 격자와 별도로 설정할 수 있습니다.",
+        alt: "격자가 켜진 Excalidraw 내보내기 미리 보기에 표시된 둥근 직사각형과 타원.",
         link: "Excalidraw 사용자가 격자 내보내기를 원하는 이유",
       },
     },

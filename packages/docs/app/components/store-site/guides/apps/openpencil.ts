@@ -1,3 +1,4 @@
+import { clipSlide, openpencilBadge } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -33,6 +34,7 @@ export const openpencil: AppGuide = {
   reason:
     "OpenPencil edits Figma files directly, so there’s nothing to convert. Use Save As to protect the original. Its guide also explains how to choose a model for the AI chat.",
   slides: [
+    clipSlide(openpencilBadge),
     {
       src: "/store-preview/guides/figma-alternatives/mountain-weather-openpencil.webp?v=695a910b36",
       width: 2880,

@@ -168,14 +168,14 @@ const messages = {
       "figcraft-swatch-pinning": {
         task: "讓品牌色一點就能套用",
         workflow:
-          "選取一個圖層，開啟它的 Fill 檢色器。在色票上按右鍵，選擇 Pin swatch。釘選的色票會移到最前面並加上外框，就像這裡的藍綠色、靛藍色和紅色。點選任一色票即可套用。若要取消釘選，在它上面按右鍵並選擇 Unpin swatch。",
+          "選取一個圖層，開啟它的 Fill 檢色器。在色票上按右鍵，選擇 Pin swatch。釘選的色票會移到最前面並加上外框，就像片段中的灰色色票。點選任一色票即可套用。若要取消釘選，在它上面按右鍵並選擇 Unpin swatch。",
         alt: "檢色器的色票格開頭有三個加了外框的釘選色票，並開啟了 Pin swatch 選單。",
       },
       "figcraft-export-presets": {
-        task: "以三種 PNG 尺寸匯出海報",
+        task: "從一個 Presets 選單加入匯出格式",
         workflow:
-          "選取 Festival poster，按一下 Export 旁的 +。開啟 Presets，選擇 PNG 1x, 2x, 3x。會得到三列設定，較大的兩個尺寸帶有 @2x 和 @3x 後綴。點選 Export Festival poster。若要移除這組設定，再次選擇已勾選的項目，或復原上一次的選擇。",
-        alt: "選取的節慶海報，收合的 Presets 按鈕下方有 1x、2x 和 3x 三列 PNG 匯出設定。",
+          "選取一個圖層，按一下 Export 旁的 + 加入 PNG 1x。開啟 Presets，選擇你還需要的其他格式，例如 SVG。Export 區段會隨所選格式更新。按 Escape 關閉選單，或用 Undo 移除匯出設定。",
+        alt: "FigCraft 中選取的灰色範例矩形，Export 的 Presets 選單中已啟用 PNG 1x 和 SVG。",
       },
       "code-server-modern-workbench": {
         task: "不離開程式碼就能詢問一個迴圈",
@@ -331,14 +331,14 @@ const messages = {
       "figcraft-compare-gaps": {
         task: "測量卡片之間的間隙",
         workflow:
-          "選擇一行同級圖層或其外層框架，選擇 View → Compare gaps。讀取相鄰卡片之間的距離。最後一個間隙是 36 像素，其他是 24 像素，所以能準確看出這一行節奏在哪裡斷了。",
+          "選擇一行同級圖層或其外層框架，選擇 View → Compare gaps。讀取相鄰圖層之間的距離。在片段中，最後一個間隙是 40 像素，其他是 24 像素，所以能準確看出這一行節奏在哪裡斷了。",
         alt: "四張商品卡片，間隙分別為 24、24 和 36 像素，紅色標出最後一段距離。",
       },
       "figcraft-merge-shades": {
         task: "合併幾乎相同的顏色",
         workflow:
           "選擇要整理的框架，選擇 Edit → Merge shades。FigCraft 會把相似顏色分組，並為每組推薦最常用色。設計系統有指定色就選別的色票，合併前先檢查分組。",
-        alt: "帶有相似灰色和紫色和綠色色票分組的 Merge shades 面板旁的財務儀表板。",
+        alt: "FigCraft 中選取了三個藍色範例矩形，Merge shades 面板顯示 2 個相似色（已勾選 #2563EB），較淺的藍色不在其中。",
         link: "談論如何處理幾乎相同顏色的 Figma 設計師",
       },
       "figcraft-explode-layers": {
@@ -404,10 +404,11 @@ const messages = {
         link: "談論從錄音片段剪掉停頓的 Ableton 使用者",
       },
       "openpencil-merge-shades": {
-        task: "在整套圖示中統一顏色",
+        task: "統一所選形狀中的相近顏色",
         workflow:
-          "選擇圖示框架，選擇 Edit → Merge shades。OpenPencil 會比較可見的純色填充和描邊，用每組最常見的顏色。檢查描邊與背景的對比。若細微差別是有意保留的，一步就能復原合併。",
-        detailAlt: "六個選中的導覽圖示，炭灰色背景配白色描邊一致。",
+          "選擇形狀，選擇 Edit → Merge shades。OpenPencil 會比較可見的純色填充和描邊，用每組最常見的顏色。若細微差別是有意保留的，一步就能復原合併。",
+        detailAlt:
+          "OpenPencil 中選取的三個 Harbor blue 色票，已統一為同一種填色 2563EB。",
         alt: "OpenPencil 中選取的六個圖示背景都已填滿相同的灰色（#404040）。",
         link: "關於整理相似顏色的 Figma 討論",
       },
@@ -615,8 +616,8 @@ const messages = {
       "excalidraw-export-grid": {
         task: "匯出圖畫時保留格線",
         workflow:
-          "開啟 Export image 並勾選 Include grid。對照預覽中的格線檢查平面圖，然後另存為 PNG 或 SVG。你也可以直接將 PNG 複製到文件中。背景與深色模式可分別設定。",
-        alt: "匯出預覽中的平面圖已啟用格線。",
+          "開啟 Export image 並勾選 Include grid。對照預覽中的格線檢查圖形，然後另存為 PNG 或 SVG。你也可以直接將 PNG 複製到文件中。背景與深色模式可分別設定。",
+        alt: "Excalidraw 匯出預覽中的圓角矩形和橢圓，已啟用格線。",
         link: "為什麼 Excalidraw 使用者希望匯出時保留格線",
       },
     },

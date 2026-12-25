@@ -2647,3 +2647,39 @@ openslide-notes-clip.webp
 Clip of adding a column in drawDB. The poster is the clip's first frame.
   /store-preview/guides/drawdb/drawdb-edit-clip.mp4, drawdb-edit-clip.webp
   Recorded in drawDB 0.20.0 (AGPL-3.0, https://github.com/drawdb-io/drawdb), Agent-Native version, with a botanic garden database we made up. We added the pointer and smoothed the playback.
+
+openpencil-badge-clip.mp4
+openpencil-badge-clip.webp
+  Badge-fill clip recorded in our own build of OpenPencil (MIT) with our mods in it, on a sample card we made. One mod shows: the “PNG 1x · 2x · 3x + SVG” export button. We added the pointer and trimmed pauses between clicks.
+
+Clips of zooming in SoundCraft, rounding corners in FigCraft and changing exposure in LightCraft. Each poster is the clip's first frame.
+  /store-preview/guides/audition/soundcraft-zoom-clip.mp4, soundcraft-zoom-clip.webp
+  Waveform-zoom clip recorded in SoundCraft 0.21.0 (MIT or Apache-2.0), web edition, with its built-in Midnight Groove session and a made-up harbor-arpeggio.wav track. We added the pointer and smoothed the playback.
+  /store-preview/guides/figcraft/figcraft-radius-clip.mp4, figcraft-radius-clip.webp
+  Corner-radius clip recorded in FigCraft (MIT or Apache-2.0), web edition. We added the pointer and trimmed pauses between clicks.
+  /store-preview/guides/lightroom/lightcraft-exposure-clip.mp4, lightcraft-exposure-clip.webp
+  Exposure-slider clip recorded in LightCraft (MIT or Apache-2.0), web edition, on its built-in LC01347 sample picture. We added the pointer and smoothed the playback.
+
+actual-budget-clip.mp4
+actual-budget-clip.webp
+  Recorded in our own build of Actual Budget (MIT) with a made-up Everyday budget account and sample transaction. We added the pointer and trimmed pauses between clicks.
+
+Clips of adjusting brightness in PhotoCraft and resizing in Squoosh. Each poster is the clip's first frame.
+  /store-preview/guides/photocraft/photocraft-brightness-clip.mp4, photocraft-brightness-clip.webp
+  Brightness-slider clip recorded in PhotoCraft (MIT or Apache-2.0), web edition, on a made-up harbor-photo.png sample image. We added the pointer and smoothed the playback.
+  /store-preview/guides/squoosh/squoosh-resize-clip.mp4, squoosh-resize-clip.webp
+  Resize clip recorded in our own build of Squoosh (Apache-2.0) with our mods in it, on a made-up harbor-photo.png sample image. Two mods show in the panel: Crop and Limit size. We added the pointer, trimmed pauses and smoothed the playback.
+
+Clips of centering a heading and making a bulleted list in WordCraft. Each poster is the clip's first frame.
+  /store-preview/guides/word/wordcraft-align-clip.mp4, wordcraft-align-clip.webp
+  Heading-alignment clip recorded in WordCraft 0.21.0 (MIT), Agent-Native web edition, on the built-in Open Studio Handbook sample document. We added the pointer and trimmed pauses.
+  /store-preview/guides/word/wordcraft-list-clip.mp4, wordcraft-list-clip.webp
+  Bulleted-list clip recorded in WordCraft 0.21.0 (MIT), Agent-Native web edition, with a made-up Harbor checklist memo. We added the pointer and trimmed pauses.
+
+Clip of selecting pages in PdfCraft. The poster is the clip's first frame.
+  /store-preview/guides/pdfcraft/pdfcraft-page-jump-clip.mp4, pdfcraft-page-jump-clip.webp
+  Page-selection clip recorded in PdfCraft 0.23.2 (MIT or Apache-2.0), Agent-Native web edition. We made the two-page sample PDF, trimmed pauses, and added the pointer.
+
+Clip of filling a header row in GridCraft. The poster is the clip's first frame.
+  /store-preview/guides/gridcraft/gridcraft-fill-clip.mp4, gridcraft-fill-clip.webp
+  Header-fill clip recorded in GridCraft 0.20.0 (MIT or Apache-2.0), Agent-Native web edition. We made the sample table, trimmed pauses, and added the pointer.
