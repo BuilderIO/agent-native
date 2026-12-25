@@ -221,4 +221,54 @@ describe("authored content base", () => {
     });
     expect(tracker.base(merged)).toEqual(authoredOn);
   });
+
+  it("never confirms a saved revision from an unverified local copy", () => {
+    const tracker = createAuthoredContentBase();
+    const older = { revision: "body:1:aaa", content: "Older agent text" };
+    const kept = { revision: "body:2:bbb", content: "Kept version" };
+
+    tracker.observed(kept.content, kept, { synced: false });
+    tracker.observed(older.content, kept, {
+      adoptedBase: older,
+      synced: true,
+    });
+
+    expect(tracker.base(kept)).toEqual(older);
+
+    tracker.observed(kept.content, kept, {
+      adoptedBase: kept,
+      synced: true,
+    });
+    expect(tracker.base(kept)).toEqual(kept);
+  });
+
+  it("withholds the saved revision when the editor shows a lagging body without an adoption marker", () => {
+    const tracker = createAuthoredContentBase();
+    const kept = { revision: "body:2:bbb", content: "Kept version" };
+
+    tracker.observed("Initial page text", kept, {
+      adoptedBase: null,
+      synced: true,
+    });
+
+    expect(tracker.base(kept)).toEqual({ content: "Initial page text" });
+  });
+
+  it("moves the save base back to an earlier known revision when the editor flips back to it", () => {
+    const tracker = createAuthoredContentBase();
+    const body1 = { revision: "body:1:aaa", content: "First saved body" };
+    const body2 = { revision: "body:2:bbb", content: "Second saved body" };
+
+    tracker.observed(body1.content, body1, { synced: true });
+    tracker.saved({
+      saved: body2,
+      sentContent: body2.content,
+      authoredOn: body1,
+    });
+    tracker.observed(body2.content, body2, { synced: true });
+    expect(tracker.base(body2)).toEqual(body2);
+
+    tracker.observed(body1.content, body2, { synced: true });
+    expect(tracker.base(body2)).toEqual(body1);
+  });
 });

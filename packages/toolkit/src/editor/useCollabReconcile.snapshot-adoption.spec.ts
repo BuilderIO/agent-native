@@ -405,6 +405,11 @@ function makeTabs(
     loseNextAnswer: () => {
       lostAnswers += 1;
     },
+    deliverServerTo: (index: number) => {
+      const target = docs.at(index);
+      if (!target) throw new Error(`Missing tab ${index}`);
+      Y.applyUpdate(target, Y.encodeStateAsUpdate(server), "remote");
+    },
     registerTyping: () => {
       emitsTyping = true;
     },
@@ -1991,4 +1996,105 @@ describe("useCollabReconcile — adopted text reaches the host", () => {
       }
     },
   );
+});
+
+describe("useCollabReconcile — browser local copy never counts as server-synced", () => {
+  const KEPT = "Kept user body.\n\nSecond paragraph.";
+  const KEPT_REV = {
+    value: KEPT,
+    revision: "body:2:kept",
+    updatedAt: "2024-01-01T00:00:02.000Z",
+  };
+  const OLDER_REV = {
+    value: BASELINE,
+    revision: "body:1:older",
+    updatedAt: "2024-01-01T00:00:01.000Z",
+  };
+
+  it("does not stamp a local copy as applied and adopts the saved page once lagging server state flips the doc back", async () => {
+    vi.useFakeTimers();
+    const tabs = makeTabs(1, {
+      visible: true,
+      adoption: "server",
+      seed: KEPT,
+    });
+    try {
+      // Tab 0 opens with a cached browser local copy that already holds KEPT
+      // (matching SQL body:2:kept) before the server's lagging state arrives.
+      tabs.setOptions({ collabFromLocalCopy: true });
+      tabs.saveRevision(KEPT_REV.revision);
+      tabs.render(KEPT_REV);
+      await act(async () => vi.advanceTimersByTimeAsync(500));
+      expect(tabs.adoptionCalls).toHaveLength(0);
+      expect(tabs.markdown()).toEqual([KEPT]);
+
+      // Server's collab response now arrives holding the lagging body (BASELINE)
+      // stamped at body:1:older, flipping the editor back to BASELINE.
+      tabs.adoptElsewhere(BASELINE, OLDER_REV.revision);
+      await act(async () => tabs.deliverServerTo(0));
+      expect(tabs.markdown()).toEqual([BASELINE]);
+
+      tabs.setOptions({ collabFromLocalCopy: false });
+      tabs.render(KEPT_REV);
+      await act(async () => vi.advanceTimersByTimeAsync(200));
+      expect(tabs.adoptionCalls.length).toBeGreaterThanOrEqual(1);
+      await act(async () => tabs.settleAdoptions());
+      await act(async () => vi.advanceTimersByTimeAsync(500));
+
+      expect(tabs.serverMarkdown()).toBe(KEPT);
+      expect(tabs.markdown()).toEqual([KEPT]);
+    } finally {
+      tabs.dispose();
+    }
+  });
+
+  it("makes no adoption call on a normal reload when local copy and server already match SQL", async () => {
+    vi.useFakeTimers();
+    const tabs = makeTabs(1, {
+      visible: true,
+      adoption: "server",
+      seed: KEPT,
+    });
+    try {
+      tabs.setOptions({ collabFromLocalCopy: true });
+      tabs.saveRevision(KEPT_REV.revision);
+      tabs.render(KEPT_REV);
+      await act(async () => vi.advanceTimersByTimeAsync(300));
+      expect(tabs.adoptionCalls).toHaveLength(0);
+
+      tabs.setOptions({ collabFromLocalCopy: false });
+      tabs.render(KEPT_REV);
+      await act(async () => vi.advanceTimersByTimeAsync(8000));
+
+      expect(tabs.adoptionCalls).toHaveLength(0);
+      expect(tabs.markdown()).toEqual([KEPT]);
+    } finally {
+      tabs.dispose();
+    }
+  });
+
+  it("preserves typing done on a populated local copy when server sync confirms the same base", async () => {
+    vi.useFakeTimers();
+    const tabs = makeTabs(1, { visible: true, adoption: "server" });
+    try {
+      tabs.registerTyping();
+      tabs.setOptions({ collabFromLocalCopy: true });
+      tabs.saveRevision(OLDER_REV.revision);
+      tabs.render(OLDER_REV);
+      await act(async () => vi.advanceTimersByTimeAsync(100));
+
+      tabs.type(0, "Offline ");
+      expect(tabs.markdown()[0]).toBe(`Offline ${BASELINE}`);
+
+      tabs.setOptions({ collabFromLocalCopy: false });
+      tabs.push(0);
+      tabs.render(OLDER_REV);
+      await act(async () => vi.advanceTimersByTimeAsync(8000));
+
+      expect(tabs.markdown()[0]).toBe(`Offline ${BASELINE}`);
+      expect(tabs.serverMarkdown()).toBe(`Offline ${BASELINE}`);
+    } finally {
+      tabs.dispose();
+    }
+  });
 });
