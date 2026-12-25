@@ -4,7 +4,7 @@
   "id": "vscode-code-move",
   "app": "vscode",
   "title": "Watch Code Move",
-  "summary": "Watch moved code travel to its new file, then read only the edits.",
+  "summary": "Watch moved code travel to its new file, then read what’s left.",
   "description": "Press Option-F7 on Mac or Alt+F7 elsewhere in a diff with several files. The moved block slides to its new place and folds into a row that links both ends. Lines that also changed stay visible.",
   "author": "Agent-Native",
   "defaultOn": false,

@@ -470,7 +470,7 @@ const enUS = {
       },
       "vscode-code-move": {
         intro:
-          "Code that moved to another file looks like a big deletion and a big addition. Watch it slide to its new place, then read only what really changed.",
+          "Code that moved to another file looks like a big deletion and a big addition. Watch it slide to its new place, then read what’s left.",
         requires:
           "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, Git and 12 GB free. The first install takes about 5 minutes.",
         task: "Review code that moved between files",
@@ -809,7 +809,7 @@ const enUS = {
       "deckcraft-estimate-pacing":
         "Find slides whose notes take longer to read aloud than the slide allows.",
       "vscode-code-move":
-        "Watch moved code travel to its new file, then read only the edits.",
+        "Watch moved code travel to its new file, then read what’s left.",
       "vscode-canvas": "Edit open files on cards connected by their imports.",
       "deckcraft-flag-overflow":
         "Jump to text boxes that still spill past their edges after auto-fit.",

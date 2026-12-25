@@ -420,7 +420,7 @@ const messages = {
       },
       "vscode-code-move": {
         intro:
-          "移到另一個檔案的程式碼看起來像一大段刪除和一大段新增。看著它滑到新位置，然後只看真正變更的部分。",
+          "移到另一個檔案的程式碼看起來像一大段刪除和一大段新增。看著它滑到新位置，然後查看剩下的部分。",
         requires:
           "僅支援 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更新版本、Git 和 12 GB 可用空間。首次安裝約需 5 分鐘。",
         task: "審查在檔案之間移動的程式碼",
@@ -746,7 +746,7 @@ const messages = {
         "在繪制中心圖塊的同時，在實時 3x3 網格中預覽無縫圖案。",
       "deckcraft-estimate-pacing":
         "找出備忘稿朗讀時間超過投影片預定時長的頁面。",
-      "vscode-code-move": "觀看程式碼移到新檔案的過程，然後只看修改之處。",
+      "vscode-code-move": "觀看程式碼移到新檔案的過程，然後查看剩下的部分。",
       "vscode-canvas":
         "在卡片上編輯已開啟的檔案，透過連線查看檔案間的匯入關係。",
       "deckcraft-flag-overflow": "跳轉到自動調整後文字仍超出邊框的文字框。",

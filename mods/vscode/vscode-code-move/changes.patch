@@ -142,15 +142,16 @@ index 56d3850c..05cc6735 100644
  
 diff --git a/src/vs/editor/browser/widget/multiDiffEditor/codeMoveController.ts b/src/vs/editor/browser/widget/multiDiffEditor/codeMoveController.ts
 new file mode 100644
-index 00000000..a52812de
+index 00000000..d93a6481
 --- /dev/null
 +++ b/src/vs/editor/browser/widget/multiDiffEditor/codeMoveController.ts
-@@ -0,0 +1,263 @@
+@@ -0,0 +1,270 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
 + *--------------------------------------------------------------------------------------------*/
 +
++import { groupByMap } from '../../../../base/common/collections.js';
 +import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '../../../../base/common/lifecycle.js';
 +import { autorun, IObservable, ITransaction, transaction } from '../../../../base/common/observable.js';
 +import { localize } from '../../../../nls.js';
@@ -160,7 +161,7 @@ index 00000000..a52812de
 +import { LineRange } from '../../../common/core/ranges/lineRange.js';
 +import { Range } from '../../../common/core/range.js';
 +import { Selection } from '../../../common/core/selection.js';
-+import { findCodeMoves, ICodeMove, ICodeMoveFile, visibleLineNear } from '../../../common/diff/codeMoves.js';
++import { findCodeMoves, hiddenMoveLines, ICodeMove, ICodeMoveFile, visibleLineNear } from '../../../common/diff/codeMoves.js';
 +import { CodeMoveScan } from '../../../common/diff/codeMoveScan.js';
 +import { ITextModel } from '../../../common/model.js';
 +import { codeMoveFolds, ICodeMoveFold } from './codeMoveFolds.js';
@@ -339,12 +340,18 @@ index 00000000..a52812de
 +	private fold(items: readonly DocumentDiffItemViewModel[], matches: readonly ICodeMove[]): void {
 +		const pending = new Set(matches);
 +		const byItem = new Map<DocumentDiffItemViewModel, ICodeMoveFold[]>();
-+		for (const match of matches) {
-+			for (const side of ['original', 'modified'] as const) {
-+				const item = items[side === 'original' ? match.source : match.destination];
-+				const other = items[side === 'original' ? match.destination : match.source];
++		for (const side of ['original', 'modified'] as const) {
++			const [near, far] = side === 'original' ? ['source', 'destination'] as const : ['destination', 'source'] as const;
++			const hidden = new Map<ICodeMove, readonly LineRange[]>();
++			for (const [index, group] of groupByMap([...matches], match => match[near])) {
++				const lineCount = items[index].diffEditorViewModel.model[side].getLineCount();
++				hiddenMoveLines(group, side, lineCount).forEach((ranges, i) => hidden.set(group[i], ranges));
++			}
++			for (const match of matches) {
++				const item = items[match[near]];
++				const other = items[match[far]];
 +				const list = byItem.get(item) ?? [];
-+				list.push({ match, side, other, open: navigate => {
++				list.push({ match, side, hidden: hidden.get(match)!, other, open: navigate => {
 +					if (!pending.delete(match)) {
 +						return;
 +					}
@@ -367,7 +374,7 @@ index 00000000..a52812de
 +		}
 +		transaction(tx => {
 +			for (const [item, entries] of byItem) {
-+				this.leaveFolds(item, entries.filter(fold => fold.side === 'modified').flatMap(fold => fold.match.runs.map(run => run.modified)), tx);
++				this.leaveFolds(item, entries.filter(fold => fold.side === 'modified').flatMap(fold => fold.hidden), tx);
 +				codeMoveFolds(item).set(entries, tx);
 +			}
 +		});
@@ -411,10 +418,10 @@ index 00000000..a52812de
 +}
 diff --git a/src/vs/editor/browser/widget/multiDiffEditor/codeMoveFolds.ts b/src/vs/editor/browser/widget/multiDiffEditor/codeMoveFolds.ts
 new file mode 100644
-index 00000000..6c43533a
+index 00000000..ec1e0535
 --- /dev/null
 +++ b/src/vs/editor/browser/widget/multiDiffEditor/codeMoveFolds.ts
-@@ -0,0 +1,119 @@
+@@ -0,0 +1,117 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -441,6 +448,8 @@ index 00000000..6c43533a
 +export interface ICodeMoveFold {
 +	readonly match: ICodeMove;
 +	readonly side: 'original' | 'modified';
++	/** The exact lines this row stands for. They stay the same while other rows open. */
++	readonly hidden: readonly LineRange[];
 +	readonly other: DocumentDiffItemViewModel;
 +	open(navigate: boolean): void;
 +}
@@ -474,7 +483,7 @@ index 00000000..6c43533a
 +		const otherRange = toSource ? fold.match.move.lineRangeMapping.original : fold.match.move.lineRangeMapping.modified;
 +		const location = basename(uri!);
 +		root.style.fontSize = `${Math.max(13, Math.round(editor.getOption(EditorOption.fontSize) * .9))}px`;
-+		const count = fold.match.runs.reduce((sum, run) => sum + run.original.length, 0);
++		const count = fold.hidden.reduce((sum, range) => sum + range.length, 0);
 +		const title = toSource
 +			? localize('movedFrom', "Moved from {0}, {1} lines", location, count)
 +			: localize('movedTo', "Moved to {0}, {1} lines", location, count);
@@ -512,11 +521,7 @@ index 00000000..6c43533a
 +				continue;
 +			}
 +			const target = side === 'original' ? editor.getOriginalEditor() : editor.getModifiedEditor();
-+			const hidden = entries.flatMap(fold => fold.match.runs.map(run => run[side])).sort(LineRange.compareByStart);
-+			// Monaco needs one visible line even when the whole file moved.
-+			if (hidden.reduce((sum, range) => sum + range.length, 0) === target.getModel()?.getLineCount()) {
-+				hidden[hidden.length - 1] = hidden[hidden.length - 1].deltaLength(-1);
-+			}
++			const hidden = entries.flatMap(fold => fold.hidden).sort(LineRange.compareByStart);
 +			reader.store.add(registerMoveRanges(target, hidden));
 +			target.setHiddenAreas(hidden.flatMap(r => r.toInclusiveRange() ?? []), state);
 +			reader.store.add(toDisposable(() => target.setHiddenAreas([], state)));
@@ -526,7 +531,7 @@ index 00000000..6c43533a
 +			// Includes Find, Go to Line, comment navigation and changes made by commands.
 +			reader.store.add(target.onDidChangeCursorSelection(event => {
 +				for (const fold of entries) {
-+					if (fold.match.runs.some(run => run[side].intersectsStrict(LineRange.fromRangeInclusive(event.selection)))) {
++					if (fold.hidden.some(range => range.intersectsStrict(LineRange.fromRangeInclusive(event.selection)))) {
 +						fold.open(false);
 +					}
 +				}
@@ -988,10 +993,10 @@ index 00000000..ced27a2d
 +}
 diff --git a/src/vs/editor/common/diff/codeMoves.ts b/src/vs/editor/common/diff/codeMoves.ts
 new file mode 100644
-index 00000000..66ac48fe
+index 00000000..618f4909
 --- /dev/null
 +++ b/src/vs/editor/common/diff/codeMoves.ts
-@@ -0,0 +1,233 @@
+@@ -0,0 +1,245 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -1024,6 +1029,18 @@ index 00000000..66ac48fe
 + */
 +export function codeMoveNote(match: ICodeMove): string | undefined {
 +	return match.runs.length > 1 ? localize('moveKeepsLines', "Lines in between stay visible") : undefined;
++}
++
++/**
++ * The lines each move hides on one side of a file, in the order of the moves. An editor needs
++ * one visible line, so the last line stays when the moves cover all of them. Work this out once
++ * for all moves in the file, so that showing one again never changes what another one hides.
++ */
++export function hiddenMoveLines(matches: readonly ICodeMove[], side: 'original' | 'modified', lineCount: number): LineRange[][] {
++	const hidden = matches.map(match => match.runs.map(run => run[side]));
++	const total = hidden.flat().reduce((sum, range) => sum + range.length, 0);
++	return total < lineCount ? hidden : hidden.map(ranges => ranges.map(range =>
++		range.endLineNumberExclusive > lineCount ? range.deltaLength(-1) : range));
 +}
 +
 +/** The nearest line before the hidden ones, or after them when nothing is left before. */
@@ -1227,10 +1244,10 @@ index 00000000..66ac48fe
 +}
 diff --git a/src/vs/editor/test/common/diff/codeMoves.test.ts b/src/vs/editor/test/common/diff/codeMoves.test.ts
 new file mode 100644
-index 00000000..28f83a8b
+index 00000000..a031176e
 --- /dev/null
 +++ b/src/vs/editor/test/common/diff/codeMoves.test.ts
-@@ -0,0 +1,198 @@
+@@ -0,0 +1,241 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -1242,7 +1259,8 @@ index 00000000..28f83a8b
 +import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../base/test/common/utils.js';
 +import { LineRange } from '../../../common/core/ranges/lineRange.js';
 +import { CodeMoveScan } from '../../../common/diff/codeMoveScan.js';
-+import { codeMoveNote, findCodeMoves as scanMoves, ICodeMoveFile, visibleLineNear } from '../../../common/diff/codeMoves.js';
++import { codeMoveNote, findCodeMoves as scanMoves, hiddenMoveLines, ICodeMoveFile, visibleLineNear } from '../../../common/diff/codeMoves.js';
++import { linesDiffComputers } from '../../../common/diff/linesDiffComputers.js';
 +import { LineRangeMapping } from '../../../common/diff/rangeMapping.js';
 +
 +suite('Multi-file code moves', () => {
@@ -1265,13 +1283,15 @@ index 00000000..28f83a8b
 +	const block = code('total');
 +	const tail = code('rate');
 +	const empty = new LineRange(1, 1);
-+	function file(original: string[], modified: string[]): ICodeMoveFile {
-+		return {
-+			original: [...original, ''], modified: [...modified, ''],
-+			originalEOL: '\n', modifiedEOL: '\n',
-+			changes: [new LineRangeMapping(LineRange.ofLength(1, original.length), LineRange.ofLength(1, modified.length))]
-+		};
++	/** Compares two texts the way the editor does. Its ranges include the empty line after a final line break. */
++	function compare(before: string, after: string): ICodeMoveFile {
++		const [original, modified] = [before, after].map(text => text.split(/\r\n|\n/));
++		const { changes } = linesDiffComputers.getDefault().computeDiff(original, modified, { ignoreTrimWhitespace: false, maxComputationTimeMs: 0, computeMoves: false });
++		const [originalEOL, modifiedEOL] = [before, after].map(text => text.includes('\r\n') ? '\r\n' : '\n');
++		return { original, modified, changes, originalEOL, modifiedEOL };
 +	}
++	const text = (lines: string[], eol = '\n', finalBreak = true) => lines.join(eol) + (finalBreak && lines.length ? eol : '');
++	const file = (original: string[], modified: string[]) => compare(text(original), text(modified));
 +
 +	test('the cursor leaves folded lines for the nearest visible one', () => {
 +		const hidden = [new LineRange(2, 5), new LineRange(6, 9)];
@@ -1338,7 +1358,8 @@ index 00000000..28f83a8b
 +		const lines = ['export function add(a, b) {', '  return a + b;', '}', '', 'export function subtract(a, b) {', '  return a - b;', '}'];
 +		const moved = (original: string[], modified: string[]) => findCodeMoves([file(original, []), file([], modified)])
 +			.flatMap(match => match.runs.map(run => [run.original.length, run.modified.toString()]));
-+		// The model has an eighth, empty line after the last line break.
++		// The editor's change covers eight lines, the last one empty.
++		assert.strictEqual(file([], lines).changes[0].modified.toString(), '[1,9)');
 +		assert.deepStrictEqual(moved(lines, lines), [[7, '[1,8)']]);
 +		assert.deepStrictEqual(moved(lines, ['import x', ...lines]), [[7, '[2,9)']]);
 +		// The same lines from the middle of a file are too few.
@@ -1362,7 +1383,46 @@ index 00000000..28f83a8b
 +			new LineRangeMapping(new LineRange(12, 12), new LineRange(2, 12)),
 +		] }]);
 +		assert.deepStrictEqual(moves[0].runs, [new LineRangeMapping(new LineRange(1, 11), new LineRange(2, 12))]);
-+		assert.deepStrictEqual(findCodeMoves([input]), []);
++		assert.deepStrictEqual(findCodeMoves([{ ...input, changes: [new LineRangeMapping(new LineRange(1, 12), new LineRange(1, 12))] }]), []);
++	});
++
++	test('each row counts the lines it hides, with and without a final line break', () => {
++		const lines = [...block, 'const first = 1;', 'const second = 2;'];
++		const rest = code('last');
++		/** Row counts in the old file, then in each new one. */
++		const rows = (files: ICodeMoveFile[]) => {
++			const matches = findCodeMoves(files);
++			const count = (side: 'original' | 'modified', file: number) => {
++				const lineCount = files[file][side].length;
++				const counts = hiddenMoveLines(matches.filter(m => m[side === 'original' ? 'source' : 'destination'] === file), side, lineCount)
++					.map(ranges => ranges.reduce((sum, range) => sum + range.length, 0));
++				assert.ok(counts.reduce((sum, n) => sum + n, 0) < lineCount, 'one line stays visible');
++				return counts;
++			};
++			return files.map((_, i) => count(i === 0 ? 'original' : 'modified', i));
++		};
++		for (const eol of ['\n', '\r\n']) {
++			for (const [from, to, inNewFile, inOldFile] of [
++				[true, true, [[12], [12]], [[12], [12]]],
++				[false, false, [[11], [11]], [[11], [12]]],
++				// The last line differs by its line break, so it is not part of the move.
++				[true, false, [[11], [11]], [[11], [11]]],
++				[false, true, [[11], [11]], [[11], [11]]],
++			] as const) {
++				const name = JSON.stringify([eol, from, to]);
++				const source = compare(text(lines, eol, from), '');
++				assert.deepStrictEqual(rows([source, compare('', text(lines, eol, to))]), inNewFile, name);
++				assert.deepStrictEqual(rows([source, compare(text(tail, eol, to), text([...tail, ...lines], eol, to))]), inOldFile, name);
++			}
++			// Both new files together take every line. Only the last row gives one back.
++			for (const [final, expected] of [
++				[true, [[12, 10], [12], [10]]],
++				[false, [[12, 9], [12], [9]]],
++			] as const) {
++				assert.deepStrictEqual(rows([compare(text([...lines, ...rest], eol, final), ''),
++					compare('', text(lines, eol)), compare('', text(rest, eol, final))]), expected);
++			}
++		}
 +	});
 +
 +	test('keeps replacements, insertions and whitespace changes between runs visible', () => {

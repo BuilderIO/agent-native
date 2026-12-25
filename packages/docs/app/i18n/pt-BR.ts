@@ -469,7 +469,7 @@ const ptBR = {
       },
       "vscode-code-move": {
         intro:
-          "Código que foi para outro arquivo parece uma grande exclusão e uma grande adição. Veja o bloco deslizar até o novo lugar e leia só o que mudou de verdade.",
+          "Código que foi para outro arquivo parece uma grande exclusão e uma grande adição. Veja o bloco deslizar até o novo lugar e depois leia o que sobrou.",
         requires:
           "Somente para Mac. Requer Xcode Command Line Tools, Node.js 22.18 ou mais recente, Git e 12 GB livres. A primeira instalação leva cerca de 5 minutos.",
         task: "Revisar código que mudou de arquivo",
@@ -808,7 +808,7 @@ const ptBR = {
       "deckcraft-estimate-pacing":
         "Encontre slides cujas anotações levam mais tempo para ler em voz alta do que o tempo do slide.",
       "vscode-code-move":
-        "Veja o código movido ir até o novo arquivo e leia só as edições.",
+        "Veja o código movido ir até o novo arquivo e depois leia o que sobrou.",
       "vscode-canvas":
         "Edite arquivos abertos em cartões ligados pelas importações.",
       "deckcraft-flag-overflow":

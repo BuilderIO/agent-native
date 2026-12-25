@@ -470,7 +470,7 @@ const deDE = {
       },
       "vscode-code-move": {
         intro:
-          "Code, der in eine andere Datei gewandert ist, sieht wie eine große Löschung und eine große Ergänzung aus. Sieh zu, wie er an seinen neuen Platz gleitet, und lies dann nur, was sich wirklich geändert hat.",
+          "Code, der in eine andere Datei gewandert ist, sieht wie eine große Löschung und eine große Ergänzung aus. Sieh zu, wie er an seinen neuen Platz gleitet, und lies dann, was übrig bleibt.",
         requires:
           "Nur für Mac. Benötigt Xcode Command Line Tools, Node.js 22.18 oder neuer, Git und 12 GB freien Speicher. Die erste Installation dauert etwa 5 Minuten.",
         task: "Code prüfen, der in eine andere Datei gewandert ist",
@@ -810,7 +810,7 @@ const deDE = {
       "deckcraft-estimate-pacing":
         "Finde Folien, bei denen das Vorlesen der Notizen länger dauert als die vorgesehene Anzeigezeit.",
       "vscode-code-move":
-        "Sieh verschobenem Code auf dem Weg in seine neue Datei zu und lies dann nur die Änderungen.",
+        "Sieh verschobenem Code auf dem Weg in seine neue Datei zu und lies dann, was übrig bleibt.",
       "vscode-canvas":
         "Bearbeite offene Dateien auf Karten, die über ihre Importe verbunden sind.",
       "deckcraft-flag-overflow":

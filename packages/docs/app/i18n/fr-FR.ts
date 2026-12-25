@@ -473,7 +473,7 @@ const frFR = {
       },
       "vscode-code-move": {
         intro:
-          "Du code passé dans un autre fichier ressemble à une grosse suppression et à un gros ajout. Regardez-le glisser vers sa nouvelle place, puis lisez seulement ce qui a vraiment changé.",
+          "Du code passé dans un autre fichier ressemble à une grosse suppression et à un gros ajout. Regardez-le glisser vers sa nouvelle place, puis lisez ce qui reste.",
         requires:
           "Mac uniquement. Nécessite les Xcode Command Line Tools, Node.js 22.18 ou version ultérieure, Git et 12 Go d’espace libre. La première installation prend environ 5 minutes.",
         task: "Relire du code passé dans un autre fichier",
@@ -813,7 +813,7 @@ const frFR = {
       "deckcraft-estimate-pacing":
         "Trouvez les diapositives dont les notes prennent plus de temps à lire à voix haute que la durée prévue.",
       "vscode-code-move":
-        "Regardez le code déplacé rejoindre son nouveau fichier, puis lisez seulement les modifications.",
+        "Regardez le code déplacé rejoindre son nouveau fichier, puis lisez ce qui reste.",
       "vscode-canvas":
         "Modifiez les fichiers ouverts dans des cartes reliées par leurs imports.",
       "deckcraft-flag-overflow":

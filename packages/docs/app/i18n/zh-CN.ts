@@ -420,7 +420,7 @@ const zhCN = {
       },
       "vscode-code-move": {
         intro:
-          "移到另一个文件的代码看起来像一大段删除和一大段新增。看着它滑到新位置，然后只看真正更改的部分。",
+          "移到另一个文件的代码看起来像一大段删除和一大段新增。看着它滑到新位置，然后查看剩下的部分。",
         requires:
           "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git 和 12 GB 可用空间。首次安装大约需要 5 分钟。",
         task: "审查在文件之间移动的代码",
@@ -741,7 +741,7 @@ const zhCN = {
       "jspaint-tile-preview":
         "在绘制中心图块的同时，在实时 3x3 网格中预览无缝图案。",
       "deckcraft-estimate-pacing": "找出备注朗读时间超过幻灯片预定时长的页面。",
-      "vscode-code-move": "观看代码移到新文件的过程，然后只看修改之处。",
+      "vscode-code-move": "观看代码移到新文件的过程，然后查看剩下的部分。",
       "vscode-canvas": "在卡片上编辑已打开的文件，连线显示文件间的导入关系。",
       "deckcraft-flag-overflow": "跳转到自动调整后文字仍超出边框的文本框。",
       "wordcraft-find-repeats": "在文档中内容相同的段落之间跳转。",
