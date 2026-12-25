@@ -82,7 +82,6 @@ const rule = "border-t border-[var(--b-border-subtle)]";
 function useCharted() {
   const [narrow, setNarrow] = useState(false);
   useEffect(() => {
-    if (!window.matchMedia) return;
     const query = window.matchMedia(
       "(min-width: 48rem) and (max-width: 79.99rem)",
     );

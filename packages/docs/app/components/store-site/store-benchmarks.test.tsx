@@ -2,7 +2,7 @@
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 import { cleanup, fireEvent, render, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { afterEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
 import { benchmarkRows } from "../../lib/store-report.server";
@@ -25,6 +25,16 @@ import {
   speedColumnMinimum,
 } from "./store-scoring";
 
+/** Whether the page is as wide as a tablet, where the chart shows fewer bars. */
+const stubWidth = (tablet: boolean) =>
+  vi.stubGlobal("matchMedia", () => ({
+    matches: tablet,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+  }));
+beforeEach(() => {
+  stubWidth(false);
+});
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
@@ -845,11 +855,7 @@ it("turns the chart through every app with a score, apart from the table", () =>
 });
 
 it("shows fewer bars where their names would not fit", () => {
-  vi.stubGlobal("matchMedia", () => ({
-    matches: true,
-    addEventListener: () => {},
-    removeEventListener: () => {},
-  }));
+  stubWidth(true);
   const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
   const all = ranking(view).map(({ app }) => app);
   press(view, "Next apps in the chart");
