@@ -46,5 +46,61 @@ export const claudeCode: OriginalGuide = {
       "Search for 100 phrases": "Find 100 phrases",
     },
   },
-  studies: [],
+  studies: [
+    {
+      kind: "images",
+      id: "opencode-review",
+      heading: "Can you undo every change in a large edit?",
+      body: "**Commit before handing over a large edit.** OpenCode says its undo needs Git and skips ignored files and new files over 2 MB. Anthropic says Claude Code can miss changes made only by shell commands and most edits by helper agents.",
+      images: [
+        {
+          label: "OpenCode",
+          src: "/store-preview/guides/opencode-review/opencode-changes.webp",
+          alt: "Changes to a file in OpenCode’s terminal app, with removed lines in red, added lines in green and five passing tests below",
+          width: 2130,
+          height: 1270,
+        },
+        {
+          label: "Claude Code",
+          src: "/store-preview/guides/opencode-review/claude-code-review.webp",
+          alt: "Claude Code’s desktop app listing changes file by file, with removed lines in red and added lines in green",
+          width: 1800,
+          height: 1073,
+        },
+      ],
+      credit: [
+        "Sources: ",
+        {
+          text: "OpenCode’s desktop app",
+          href: "https://opencode.ai/desktop",
+        },
+        ", ",
+        {
+          text: "Claude Code’s desktop app",
+          href: "https://code.claude.com/docs/en/desktop",
+        },
+        ", ",
+        {
+          text: "How undo works in OpenCode",
+          href: "https://opencode.ai/docs/snapshots/",
+        },
+        ", ",
+        {
+          text: "How undo works in Claude Code",
+          href: "https://code.claude.com/docs/en/checkpointing",
+        },
+        ", ",
+        {
+          text: "OpenCode’s own picture",
+          href: "https://github.com/anomalyco/opencode/tree/dev/services/site/public/brand/screenshots",
+        },
+        ", ",
+        {
+          text: "Claude Code’s own picture",
+          href: "https://claude.com/resources/articles/preview-review-and-merge-with-claude-code",
+        },
+        ".",
+      ],
+    },
+  ],
 };

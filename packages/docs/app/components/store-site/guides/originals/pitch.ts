@@ -41,5 +41,37 @@ export const pitch: OriginalGuide = {
     },
   ],
   guideLink: "Compare Pitch alternatives",
-  studies: [],
+  studies: [
+    {
+      kind: "images",
+      id: "deckcraft-fonts-in-deckcraft",
+      heading: "Will the headings still fit on every slide?",
+      body: "Scan the thumbnails for tight headings, then open those slides at full size. **DeckCraft for Mac uses installed fonts.** Its documentation warns that the web edition can display boxes instead of Arabic or Hebrew letters. One Mac user also reported trouble with an Arabic font.",
+      images: [
+        {
+          label: "DeckCraft for Mac with the whole talk in view",
+          src: "/store-preview/guides/powerpoint/sorter-deckcraft.webp",
+          alt: "The NASA deck as a grid of thumbnails in DeckCraft",
+        },
+      ],
+      credit: [
+        {
+          text: "“Expanding Our View”, NASA and STScI",
+          href: "https://svs.gsfc.nasa.gov/14175",
+        },
+        " · ",
+        "The picture shows DeckCraft for Mac.",
+        " · ",
+        {
+          text: "A font that isn’t recognized",
+          href: "https://github.com/storytold/deckcraft/issues/2479",
+        },
+        " · ",
+        {
+          text: "DeckCraft’s web fonts and language support",
+          href: "https://github.com/storytold/deckcraft/blob/v0.20.0/docs/gaps.md#localization",
+        },
+      ],
+    },
+  ],
 };
