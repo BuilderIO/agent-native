@@ -8,6 +8,19 @@ case "$1" in
     rev=fc9fd456b70041e7beced6d295085b83349c3ea3
     fonts=b076417b5880bd4154bd22f00695b1d28c6bea83
     ;;
+  deckcraft)
+    trunk_version=0.22.2
+    trunk_sha=26fca8a9952e46cd7d8b8b9a2e2c1786c090fc14b8e10b6678ab4d0f9f1a385f
+    rev=99f845c691382f9d6e38d224cd19b617ac49096d
+    fonts=37827adc41fd165f9a9234ac40f94dbad353aa69
+    ;;
+  wordcraft)
+    trunk_version=0.22.2
+    trunk_sha=26fca8a9952e46cd7d8b8b9a2e2c1786c090fc14b8e10b6678ab4d0f9f1a385f
+    rev=261c6192c03d90fe6de6ca2ccd4beae37f865159
+    fonts=b076417b5880bd4154bd22f00695b1d28c6bea83
+    i18n=02f5956811881daad9ea25c87501671b1e140a97
+    ;;
   figcraft)
     trunk_version=0.22.2
     trunk_sha=26fca8a9952e46cd7d8b8b9a2e2c1786c090fc14b8e10b6678ab4d0f9f1a385f
@@ -85,12 +98,27 @@ if [[ -n "${fonts:-}" ]]; then
   checkout craft-fonts "storytold/craft-fonts" "$fonts"
   export CRAFT_FONTS_DIR="$work/craft-fonts" CRAFT_FONTS_REQUIRED=1
 fi
+if [[ -n "${i18n:-}" ]]; then
+  checkout craft-i18n "storytold/craft-i18n" "$i18n"
+  export CRAFT_I18N_DIR="$work/craft-i18n" CRAFT_I18N_REQUIRED=1
+fi
 cd "$work/$app"
 if [[ "$app" == gridcraft ]]; then
   # Verify the pinned v0.20.0 license before applying local patches under MIT.
   echo 'a87109bbb1ad43ca3920a5d7ff3806863b7e8470a73f4ded97a1447ac93333f5  LICENSE-MIT' | sha256sum -c -
   cargo metadata --locked --no-deps --format-version 1 |
     jq -e '.packages[] | select(.name == "gridcraft-web") | .version == "0.20.0" and .license == "MIT OR Apache-2.0"'
+elif [[ "$app" == deckcraft ]]; then
+  # Verify the pinned v0.20.0 license before applying local patches under MIT.
+  echo '90e96fef569474cd526350e716e4b05dd32f179ca96d39d61e6b928485e35406  LICENSE-MIT' | sha256sum -c -
+  cargo metadata --locked --no-deps --format-version 1 |
+    jq -e '.packages[] | select(.name == "deckcraft-web") | .version == "0.20.0" and .license == "MIT OR Apache-2.0"'
+elif [[ "$app" == wordcraft ]]; then
+  # Verify the pinned v0.21.0 license and i18n pin before applying local patches under MIT.
+  echo 'fc257de83c44ae49e4aad1cf777b886794be3ac9c8d00c010ef55935d5bbeba5  LICENSE-MIT' | sha256sum -c -
+  [[ "$(tr -d '[:space:]' < craft-i18n.rev)" == "$i18n" ]]
+  cargo metadata --locked --no-deps --format-version 1 |
+    jq -e '.packages[] | select(.name == "wordcraft-web") | .version == "0.21.0" and .license == "MIT OR Apache-2.0"'
 elif [[ "$app" == lightcraft ]]; then
   # Verify the pinned v0.23.0 license before applying local patches under MIT.
   echo '1470a5d44a88a9d385d9530763ea411ca199670d07f561a61d54256323972b92  LICENSE-MIT' | sha256sum -c -
@@ -148,6 +176,22 @@ else
     done
     cp docs/brand/LICENSE-brand.txt "$dist/"
     printf '%s\n' 0.20.0 > "$dist/VERSION"
+  elif [[ "$app" == deckcraft ]]; then
+    grep -Fq 'id="deckcraft_canvas"' "$dist/index.html"
+    for asset in "$dist"/*.js "$dist"/*.wasm; do
+      test -s "$asset"
+      grep -Fq "${asset##*/}" "$dist/index.html"
+    done
+    cp docs/brand/LICENSE-brand.txt "$dist/"
+    printf '%s\n' 0.20.0 > "$dist/VERSION"
+  elif [[ "$app" == wordcraft ]]; then
+    grep -Fq 'id="wordcraft_canvas"' "$dist/index.html"
+    for asset in "$dist"/*.js "$dist"/*.wasm; do
+      test -s "$asset"
+      grep -Fq "${asset##*/}" "$dist/index.html"
+    done
+    cp docs/brand/LICENSE-brand.txt "$dist/"
+    printf '%s\n' 0.21.0 > "$dist/VERSION"
   elif [[ "$app" == mailcraft ]]; then
     grep -Fq 'id="mailcraft_canvas"' "$dist/index.html"
     for asset in "$dist"/*.js "$dist"/*.wasm; do
@@ -194,10 +238,19 @@ elif [[ "$app" == notecraft ]]; then
   cp assets/fonts/OFL-NotoSansCJKsc.txt "$out/"
   cp assets/fonts/OFL-*.txt assets/fonts/LICENSE-* "$out/font-notices/"
 fi
-if [[ "$app" == gridcraft || "$app" == lightcraft ]]; then
+if [[ -n "${CRAFT_I18N_DIR:-}" ]]; then
+  mkdir -p "$out/i18n-notices"
+  cp "$CRAFT_I18N_DIR"/{ATTRIBUTION.md,LICENSE-*} "$out/i18n-notices/"
+fi
+if [[ "$app" == gridcraft || "$app" == deckcraft || "$app" == wordcraft || "$app" == lightcraft ]]; then
   for notice in NOTICE LICENSE-MIT LICENSE-APACHE LICENSE-brand.txt ATTRIBUTION.md font-notices/ATTRIBUTION.md; do
     test -s "$out/$notice"
   done
+  if [[ "$app" == wordcraft ]]; then
+    for notice in i18n-notices/ATTRIBUTION.md i18n-notices/LICENSE-MIT i18n-notices/LICENSE-APACHE; do
+      test -s "$out/$notice"
+    done
+  fi
 elif [[ "$app" == mailcraft ]]; then
   for notice in NOTICE LICENSE-MIT LICENSE-APACHE ATTRIBUTION.md font-notices/ATTRIBUTION.md; do
     test -s "$out/$notice"

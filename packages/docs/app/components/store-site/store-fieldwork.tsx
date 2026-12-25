@@ -12,6 +12,7 @@ import type { FeatureGrid } from "./store-photo-report-data";
 export type Trial = {
   /** Keep all participants together even when the page compares a subset. */
   fullGroup?: boolean;
+  pairedGradeNotice?: string;
   unranked?: boolean;
   /** On an additional trial: its tasks count, and an app that skipped them isn’t graded. */
   graded?: boolean;
