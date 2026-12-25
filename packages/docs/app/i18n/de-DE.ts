@@ -4416,6 +4416,7 @@ const deDE = {
   status: {
     notTested: "Nicht getestet",
     notGraded: "Nicht bewertet",
+    notCompared: "Nicht verglichen",
     cantTestYet: "Noch nicht testbar",
     tooFewReports: "Zu wenige Berichte",
     new: "Neu",

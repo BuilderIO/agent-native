@@ -4302,6 +4302,7 @@ const arSA = {
   status: {
     notTested: "لم يُختبر",
     notGraded: "غير مُقيَّم",
+    notCompared: "لم يُقارَن",
     cantTestYet: "لا يمكن اختباره بعد",
     tooFewReports: "تعليقات قليلة جدًا",
     new: "جديد",
