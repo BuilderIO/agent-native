@@ -378,7 +378,7 @@ export const shotcut: AppGuide = {
     ],
     [
       "Should I choose Shotcut or Kdenlive?",
-      "Start with Shotcut if your videos are short and simple. Pick Kdenlive if you film with several cameras. If you move timelines between editors, check every shot, title and color. None of the 12 timelines we exported from Premiere came back right after a small edit in Kdenlive. When FilmCraft’s command-line tool opened one OpenTimelineIO export from Kdenlive, the titles were empty and the file lacked the color adjustments. One person who has used both finds Shotcut simpler and Kdenlive better equipped, and suggests trying each.",
+      "Start with Shotcut if your videos are short and simple. If you film with several cameras, Kdenlive’s manual describes switching angles during playback, but we haven’t tried it. If you move timelines between editors, check every shot, title and color. None of the 12 timelines we exported from Premiere came back right after a small edit in Kdenlive. When FilmCraft’s command-line tool opened one OpenTimelineIO export from Kdenlive, the titles were empty and the file lacked the color adjustments. One person who has used both finds Shotcut simpler and Kdenlive better equipped, and suggests trying each.",
       "Someone who has used Premiere Pro, Kdenlive and Shotcut",
       "https://news.ycombinator.com/item?id=47816252",
     ],
