@@ -75,12 +75,12 @@ export const ghostty: AppGuide = {
         },
         {
           text: [
-            "**On the plus side:** A server, a log and a coding agent can sit side by side, and Ghostty dims the panes you aren’t typing in.",
+            "A server, a log and a coding agent can sit side by side, and Ghostty dims the panes you aren’t typing in.",
           ],
         },
         {
           text: [
-            "**The catch:** Warp’s guide says it reopens tabs, panes and recent output by default. On a Mac, set window-save-state to always in Ghostty to restore your tabs and panes when you reopen it. That setting has no effect on Linux.",
+            "Warp’s guide says it reopens tabs, panes and recent output by default. On a Mac, set window-save-state to always in Ghostty to restore your tabs and panes when you reopen it. That setting has no effect on Linux.",
           ],
         },
       ],
@@ -126,12 +126,12 @@ export const ghostty: AppGuide = {
         },
         {
           text: [
-            "**On the plus side:** On the Mac you can press Command-G to jump to the next match. In the picture, the search box shows which of the four matches you’re on.",
+            "On the Mac you can press Command-G to jump to the next match. In the picture, the search box shows which of the four matches you’re on.",
           ],
         },
         {
           text: [
-            "**The catch:** The search covers the whole pane. Warp can search inside one command’s result, or hide every line that doesn’t match, which helps in a long log.",
+            "The search covers the whole pane. Warp can search inside one command’s result, or hide every line that doesn’t match, which helps in a long log.",
           ],
         },
       ],
@@ -166,12 +166,12 @@ export const ghostty: AppGuide = {
         },
         {
           text: [
-            "**On the plus side:** Ghostty’s release notes say copied text keeps its colors when you paste it into an email or a document.",
+            "Ghostty’s release notes say copied text keeps its colors when you paste it into an email or a document.",
           ],
         },
         {
           text: [
-            "**The catch:** Warp can put a single command and its result on a web page. Anyone with the link can read it, so check what’s in the output first.",
+            "Warp can put a single command and its result on a web page. Anyone with the link can read it, so check what’s in the output first.",
           ],
         },
       ],

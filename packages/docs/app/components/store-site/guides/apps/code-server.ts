@@ -35,18 +35,7 @@ export const codeServer: AppGuide = {
     height: 1800,
     alt: "VS Code (OSS) with the Vertical Tabs mod listing six open files in two groups beside the code",
   },
-  slides: [
-    clipSlide(codeServerEdit),
-    clipSlide(codeServerFold),
-    {
-      src: "/store-preview/mods/code-server-vertical-tabs-detail.webp",
-      alt: "The Vertical Tabs mod in VS Code (OSS), with orbit.ts and planets.ts open side by side",
-      caption:
-        "The Vertical Tabs mod puts your open files in a searchable sidebar, grouped by which side of the window they’re on.",
-      width: 2880,
-      height: 1800,
-    },
-  ],
+  slides: [clipSlide(codeServerEdit), clipSlide(codeServerFold)],
   originalLead: "/store-preview/guides/vs-code/d-vs-main.webp",
   headline: "What is VS Code (OSS) like next to VS Code?",
   body: "**What changes is where the editor runs.** The Agent-Native version runs code-server on your computer and opens your project inside Agent-Native. You can also host code-server yourself and connect from a browser on another device.",
@@ -59,6 +48,23 @@ export const codeServer: AppGuide = {
   stories: [
     {
       kind: "story",
+      id: "open-files",
+      heading: "Can you see all your open files at once?",
+      blocks: [
+        {
+          text: [
+            "Yes, with the Vertical Tabs mod. A row of tabs along the top soon gets too crowded to read. **The mod lists your open files down the side instead**, where there’s room for their full names. You can see it in the picture near the top of this page.",
+          ],
+        },
+        {
+          text: [
+            "If you split the window, the list is grouped by side, so you can tell which file is where. You can search it too.",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
       id: "extensions",
       heading: "Do VS Code extensions work in VS Code (OSS)?",
       blocks: [
@@ -69,12 +75,12 @@ export const codeServer: AppGuide = {
         },
         {
           text: [
-            "**On the plus side:** Open VSX listed 36 of the 50 most installed VS Code extensions we checked, including GitLens, Prettier and ESLint.",
+            "**Open VSX listed 36 of the 50 most installed VS Code extensions we checked**, including GitLens, Prettier and ESLint.",
           ],
         },
         {
           text: [
-            "**Falls short:** Open VSX didn’t list Pylance, Microsoft’s C# and C++ tools, Live Share or Remote SSH. Look up your everyday extensions before you move.",
+            "Open VSX didn’t list Pylance, Microsoft’s C# and C++ tools, Live Share or Remote SSH. Look up your everyday extensions before you move.",
           ],
         },
       ],
@@ -109,12 +115,12 @@ export const codeServer: AppGuide = {
         },
         {
           text: [
-            "**On the plus side:** One person who uses the editor in a browser says even the shortcuts work perfectly.",
+            "One person who uses the editor in a browser says even the shortcuts work perfectly.",
           ],
         },
         {
           text: [
-            "**Falls short:** Browsers keep some shortcuts for themselves, such as the one that closes a tab. Installing VS Code (OSS) as an app from Chrome gets around that. In other browsers you may have to pick new shortcuts for a few things.",
+            "Browsers keep some shortcuts for themselves, such as the one that closes a tab. Installing VS Code (OSS) as an app from Chrome gets around that. In other browsers you may have to pick new shortcuts for a few things.",
           ],
         },
       ],
@@ -149,12 +155,12 @@ export const codeServer: AppGuide = {
         },
         {
           text: [
-            "**On the plus side:** Your code and terminal stay on that computer, whichever screen you use. Several people keep it on a home server or a rented one, and some run it in a container.",
+            "Your code and terminal stay on that computer, whichever screen you use. Several people keep it on a home server or a rented one, and some run it in a container.",
           ],
         },
         {
           text: [
-            "**Falls short:** Reaching it from outside your home is up to you. The makers recommend an SSH connection, or a web address with encryption if you’ll use an iPad. Either takes some comfort with servers. There’s one password and no separate accounts, so each person needs their own copy.",
+            "Reaching it from outside your home is up to you. The makers recommend an SSH connection, or a web address with encryption if you’ll use an iPad. Either takes some comfort with servers. There’s one password and no separate accounts, so each person needs their own copy.",
           ],
         },
       ],
@@ -199,12 +205,12 @@ export const codeServer: AppGuide = {
         },
         {
           text: [
-            "**On the plus side:** Adding code-server to the iPad home screen frees up screen space and unlocks more keyboard shortcuts. One developer worked on an 8-inch iPad during a long bus commute against a rented server.",
+            "Adding code-server to the iPad home screen frees up screen space and unlocks more keyboard shortcuts. One developer worked on an 8-inch iPad during a long bus commute against a rented server.",
           ],
         },
         {
           text: [
-            "**Falls short:** Opinions on the iPad are split. Safari can pause the editor when you switch away, and one person gave up after months.",
+            "Opinions on the iPad are split. Safari can pause the editor when you switch away, and one person gave up after months.",
           ],
         },
       ],

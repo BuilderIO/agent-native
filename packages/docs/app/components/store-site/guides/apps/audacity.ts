@@ -19,15 +19,7 @@ export const audacity: AppGuide = {
     height: 1380,
     alt: "A narrated episode in Audacity 4, with a colored track each for the narrator, theme, underscore and closing music",
   },
-  slides: [
-    {
-      src: "/store-preview/guides/audacity/main-audacity.webp",
-      alt: "A narrated episode in Audacity 4, with a colored track each for the narrator, theme, underscore and closing music",
-      credit: {
-        text: "Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
-      },
-    },
-  ],
+  slides: [],
   verdict: {
     intro:
       "Audacity shows your recording as one long waveform that you cut, slide and trim like a strip of tape. It suits one or two voices that need recording, cleaning up and sending out. Version 4 changed the look, and one person couldn’t get used to the new waveform colors.",
@@ -105,9 +97,29 @@ export const audacity: AppGuide = {
       href: "https://github.com/karolpiczak/ESC-50",
       license: "https://creativecommons.org/licenses/by/3.0/",
     },
+    {
+      text: "Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+    },
   ],
   original: "audition",
   stories: [
+    {
+      kind: "story",
+      id: "voice-and-music",
+      heading: "Can you mix a voice with music in Audacity?",
+      blocks: [
+        {
+          text: [
+            "Yes. Give the voice one track and each piece of music its own. In the episode pictured near the top of this page, the narrator, the theme, the background music and the closing music each have a track and a color. **You can turn the music down under the voice right on the clip**, then bring it back up when the talking stops.",
+          ],
+        },
+        {
+          text: [
+            "Audacity 4 has no mixer window, so you set the volume and effects one track at a time. That’s fine for an interview. For a show with twenty tracks, Audition is easier to manage.",
+          ],
+        },
+      ],
+    },
     {
       kind: "images",
       id: "sibilance",

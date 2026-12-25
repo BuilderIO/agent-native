@@ -78,12 +78,12 @@ export const t3: AppGuide = {
         },
         {
           text: [
-            "**On the plus side:** One request can go to several models at once, and each gets its own copy to work in, by T3 Code’s documentation.",
+            "One request can go to several models at once, and each gets its own copy to work in, by T3 Code’s documentation.",
           ],
         },
         {
           text: [
-            "**The catch:** Finished copies stay on your disk unless you turn on cleanup. T3 Code can then delete them after a merge, or after a number of days you choose.",
+            "Finished copies stay on your disk unless you turn on cleanup. T3 Code can then delete them after a merge, or after a number of days you choose.",
           ],
         },
       ],
@@ -129,12 +129,12 @@ export const t3: AppGuide = {
         },
         {
           text: [
-            "**On the plus side:** T3 Connect lets you reach up to three computers for free. Your phone doesn’t count toward that limit.",
+            "T3 Connect lets you reach up to three computers for free. Your phone doesn’t count toward that limit.",
           ],
         },
         {
           text: [
-            "**The catch:** Leave the computer awake. T3 Code’s guide says closing the last desktop window also stops the connection unless you’ve set up the background service.",
+            "Leave the computer awake. T3 Code’s guide says closing the last desktop window also stops the connection unless you’ve set up the background service.",
           ],
         },
       ],
@@ -191,12 +191,12 @@ export const t3: AppGuide = {
         },
         {
           text: [
-            "**On the plus side:** T3 Code’s docs list GitLab, Bitbucket and Azure DevOps alongside GitHub. Conductor supports other Git hosts on your Mac, but Conductor Cloud requires GitHub.",
+            "T3 Code’s docs list GitLab, Bitbucket and Azure DevOps alongside GitHub. Conductor supports other Git hosts on your Mac, but Conductor Cloud requires GitHub.",
           ],
         },
         {
           text: [
-            "**The catch:** T3 Code shows checks and comments too, but no single list of everything left to do was found, like Conductor’s.",
+            "T3 Code shows checks and comments too, but no single list of everything left to do was found, like Conductor’s.",
           ],
         },
       ],

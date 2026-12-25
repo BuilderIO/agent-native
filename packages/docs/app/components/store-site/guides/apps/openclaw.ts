@@ -134,12 +134,12 @@ export const openclaw: AppGuide = {
         },
         {
           text: [
-            "**On the plus side:** In OpenClaw’s example, the fare alert appears in the same conversation as the trip comparison.",
+            "In OpenClaw’s example, the fare alert appears in the same conversation as the trip comparison.",
           ],
         },
         {
           text: [
-            "**Falls short:** Quality depends on the model you connect. Check prices yourself before you book.",
+            "Quality depends on the model you connect. Check prices yourself before you book.",
           ],
         },
       ],
@@ -180,12 +180,12 @@ export const openclaw: AppGuide = {
         },
         {
           text: [
-            "**On the plus side:** One person uses OpenClaw to get the price of silver each morning.",
+            "One person uses OpenClaw to get the price of silver each morning.",
           ],
         },
         {
           text: [
-            "**The catch:** OpenClaw recommends a computer that stays on for scheduled work.",
+            "OpenClaw recommends a computer that stays on for scheduled work.",
           ],
         },
       ],
@@ -220,7 +220,7 @@ export const openclaw: AppGuide = {
         },
         {
           text: [
-            "**The catch:** “Ask me” still permits editing files in the working folder and running previously allowed commands. One owner reported it spent a marketing budget on fake followers within minutes.",
+            "“Ask me” still permits editing files in the working folder and running previously allowed commands. One owner reported it spent a marketing budget on fake followers within minutes.",
           ],
         },
       ],
@@ -266,12 +266,12 @@ export const openclaw: AppGuide = {
         },
         {
           text: [
-            "**On the plus side:** Skills are plain SKILL.md text files you can inspect and edit directly.",
+            "Skills are plain SKILL.md text files you can inspect and edit directly.",
           ],
         },
         {
           text: [
-            "**Falls short:** Anyone can publish one. OpenClaw’s own advice is to read other people’s before you turn them on.",
+            "Anyone can publish one. OpenClaw’s own advice is to read other people’s before you turn them on.",
           ],
         },
       ],
