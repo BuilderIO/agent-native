@@ -120,8 +120,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
         "Excalidraw is a free browser whiteboard for drawing with colleagues on other computers. It cannot open OmniGraffle files, so a switch means redrawing, not converting.",
       slides: [clipSlide(excalidrawPlan)],
       review: {
-        intro:
-          "",
+        intro: "",
         good: [
           "**You can start without an account.** Excalidraw also lists live collaboration in the free editor.",
           "**Arrows follow the boxes.** Move a step to another row and the attached lines move with it.",

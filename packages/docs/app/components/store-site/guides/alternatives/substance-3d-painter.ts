@@ -100,8 +100,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        intro:
-          "",
+        intro: "",
         good: [
           "**Wear and scratches land where they should.** Mask metal to show around a camera lens, and the wear follows the edge.",
           "**Strokes don’t stop at the seams.** A stroke carries on across the places where the flat texture is cut, and won’t mark the far side of your model.",

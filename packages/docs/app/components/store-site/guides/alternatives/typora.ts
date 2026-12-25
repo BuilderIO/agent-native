@@ -29,8 +29,7 @@ export const typoraAlternatives: AlternativesGuide = {
       },
     ],
     review: {
-      intro:
-        "Typora’s guide shows how the page changes as you write.",
+      intro: "Typora’s guide shows how the page changes as you write.",
       good: [
         "**You can see the page as you write.** Our exhibition plan showed pictures and a checklist together on the page. Typora’s guide shows how to type straight into table cells.",
         "**You can rearrange a table without retyping it.** Typora’s table guide shows how to drag columns into a new order.",

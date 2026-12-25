@@ -52,8 +52,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       },
     ],
     review: {
-      intro:
-        "",
+      intro: "",
       good: [
         "**It has tools for the fiddly jobs.** On our photo of an owl, Remove Background in the subscription version kept most of the fine feathers. The subscription version also came closest of the three apps at removing a bus from a photo, though the result still needed cleanup. In the subscription version, Super Resolution made a small photo three times as wide and tall, with crisper branches but smoother rock.",
         "**You can start with a template.** The browser includes designs for posters and social posts.",

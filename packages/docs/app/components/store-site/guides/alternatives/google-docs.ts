@@ -226,8 +226,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        intro:
-          "",
+        intro: "",
         good: [
           "**It holds up over hundreds of pages.** One person wrote a whole dissertation in it, and another calls writing a novel there a pleasure. Change one heading style and every chapter follows.",
           "**You can make a stack of personalized letters.** Writer filled in names and addresses from a list in our Linux test. Check the address order before printing a whole batch.",
@@ -320,8 +319,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        intro:
-          "",
+        intro: "",
         good: [
           "**You can still write together.** Its maker says that once it’s connected to Dropbox, Nextcloud or your own server, several people can type in one document.",
           "**Most documents kept their page count.** We compared PDFs from ONLYOFFICE’s command-line tool with the authors’ PDFs from Word. A separate 1,000-file test by the maker of a competing tool ranked ONLYOFFICE’s server edition first among these four.",

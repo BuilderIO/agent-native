@@ -48,8 +48,7 @@ export const tldrawAlternatives: AlternativesGuide = {
       "tldraw is a free whiteboard that lets you keep several pages in one drawing.",
     slides: [],
     review: {
-      intro:
-        "**You can start drawing before you sign in.**",
+      intro: "**You can start drawing before you sign in.**",
       good: [
         "**You can give each idea a page.** Keep alternatives side by side in the same file without zooming out to hunt for them.",
         "**A free account adds comments.** tldraw also lists a board library and view-only links that reflect later edits. Excalidraw reserves those features for Plus.",
@@ -131,8 +130,7 @@ export const tldrawAlternatives: AlternativesGuide = {
         "Excalidraw is a free browser whiteboard that opens without an account. It gets a C overall, held back because it can’t open tldraw files.",
       slides: [clipSlide(excalidrawPlan), clipSlide(excalidrawStroke)],
       review: {
-        intro:
-          "",
+        intro: "",
         good: [
           "**Arrows follow the boxes.** We moved the middle box in a flowchart, and both arrows stayed connected.",
           "**Its makers say they can’t read a live session.** Excalidraw says the drawing is encrypted end to end.",

@@ -224,8 +224,7 @@ export const photoshopAlternatives: AlternativesGuide = {
       intro:
         "Compositor takes a more Mac-like approach, with less to learn around the canvas. You'll need Apple silicon and macOS 26 or later.",
       review: {
-        intro:
-          "Compositor is free, and one person maintains it.",
+        intro: "Compositor is free, and one person maintains it.",
         good: [
           "**There’s less to learn.** Far fewer panels compete for space. Its documentation says many shortcuts match Photoshop’s, and that ⌘F finds any tool or command by name.",
           "**It cut out an owl better than PhotoCraft did.** Compositor 2.1.1 removed nearly all of the background, while PhotoCraft’s Mac app left much of it attached. You’d still want to clean up the edges.",

@@ -311,8 +311,7 @@ export const wordAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        intro:
-          "",
+        intro: "",
         good: [
           "**A team can write together.** Its maker says that once it’s connected to Dropbox, Nextcloud or your own server, several people can type in one document.",
           "**Most documents kept their page count.** PDFs exported from ONLYOFFICE matched the page counts of the Word originals for most documents. A separate check of 1,000 files by a competing tool’s maker ranked ONLYOFFICE’s server edition first among these four.",

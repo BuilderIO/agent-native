@@ -15,7 +15,7 @@ export const syncthing: AppGuide = {
   edition: "Syncthing 2.2.0 on Mac · December 2026",
   choice: "A free, open-source way to keep your own devices in step",
   reason:
-      "Syncthing keeps folders in sync across your own computers. Unlike Dropbox, it doesn’t give you a link you can send to a client.",
+    "Syncthing keeps folders in sync across your own computers. Unlike Dropbox, it doesn’t give you a link you can send to a client.",
   slides: [
     clipSlide(syncthingFolder),
     {

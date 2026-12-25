@@ -19,8 +19,7 @@ export const illustratorAlternatives: AlternativesGuide = {
       "The standard for professional logos, packaging and print, with native support for .ai files.",
     slides: [],
     review: {
-      intro:
-        "",
+      intro: "",
       good: [
         "**Familiar tools are hard to give up.** One person says the shortcuts are burned into their brain, and that they truly enjoy using it.",
         "**You can hand over the original.** If a printer or agency asks for an .ai file, Illustrator saves one directly.",
@@ -189,8 +188,7 @@ export const illustratorAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        intro:
-          "",
+        intro: "",
         good: [
           "**You can be done in a couple of minutes.** There’s nothing to install and no account. Open the file, change a color, save, and close the tab.",
           "**You can type the exact answer.** Open the code behind the drawing and change a width or a color by hand. That’s handy when a website needs one precise shade.",

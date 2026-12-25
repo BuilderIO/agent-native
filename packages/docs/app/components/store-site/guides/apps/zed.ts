@@ -326,8 +326,7 @@ export const zed: AppGuide = {
       "Zed lets you edit files right in the search results. VS Code can show several changed files together for editing, but its search results don’t work that way.",
     "web-requests":
       "VS Code has a free extension called httpYac for this. Zed’s Kulala HTTP extension also needs a separate tool and a command you set up yourself.",
-    collab:
-      "Zed has live collaboration built in. It is unverified in VS Code.",
+    collab: "Zed has live collaboration built in. It is unverified in VS Code.",
     containers:
       "VS Code can open a project in a container. Zed’s support is still in development. You have to restart the container yourself after changing its settings.",
     tests:

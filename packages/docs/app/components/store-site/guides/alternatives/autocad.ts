@@ -219,8 +219,7 @@ export const autocadAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        intro:
-          "",
+        intro: "",
         good: [
           "**You can work from a DXF.** On Linux, LibreCAD opened a three-bedroom house plan with its glazing layer in the list on the right.",
           "**Edit one block to change every copy.** In LibreCAD on Linux, adding a ring to a plant symbol updated all three places we’d used it, and the changes survived reopening.",

@@ -35,8 +35,7 @@ export const tableplusAlternatives: AlternativesGuide = {
       },
     ],
     review: {
-      intro:
-        "**TablePlus keeps the query and its answer together.**",
+      intro: "**TablePlus keeps the query and its answer together.**",
       good: [
         "**Small fixes don’t need any SQL.** Change a cell in the table and TablePlus highlights it until you commit. Its guide also shows how to check the SQL first.",
         "**You can turn a result into a chart.** In the airline example, the bars show which routes bring in the most revenue. TablePlus also documents how to put charts and tables together on a live dashboard.",
@@ -146,8 +145,7 @@ export const tableplusAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        intro:
-          "",
+        intro: "",
         good: [
           "**You can keep related work open.** Leave the tables on either side of a join in their own tabs while you check the result in a third.",
           "**You can trace a PostgreSQL query step by step.** DBeaver shows the plan as a tree, with an estimated cost beside each step. Its guide lists SQL Server plans as a paid feature.",

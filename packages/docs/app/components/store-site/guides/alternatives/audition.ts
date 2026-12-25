@@ -185,8 +185,7 @@ export const auditionAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        intro:
-          "Agent-Native installs SoundCraft’s web edition.",
+        intro: "Agent-Native installs SoundCraft’s web edition.",
         good: [
           "**A whole episode can come together in it.** On a Mac, we used the maximizer to bring the mix of speech and music to −16 LUFS.",
           "**The voice and music can leave separately.** On a Mac, SoundCraft’s command-line tool exported them as separate files, and together they matched the full mix as it was before we made it louder.",

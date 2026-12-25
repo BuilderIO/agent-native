@@ -214,9 +214,7 @@ export const rustyfiles: AppGuide = {
           ],
         },
         {
-          text: [
-            "What doesn’t: Names change in only one folder at a time.",
-          ],
+          text: ["What doesn’t: Names change in only one folder at a time."],
         },
       ],
       credit: ["Photographs: NASA"],

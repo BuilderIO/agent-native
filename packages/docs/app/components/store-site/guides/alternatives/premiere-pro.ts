@@ -142,8 +142,7 @@ export const premiereProAlternatives: AlternativesGuide = {
   ],
   apps: {
     kdenlive: {
-      intro:
-        "Kdenlive is a free desktop video editor from KDE.",
+      intro: "Kdenlive is a free desktop video editor from KDE.",
       slides: [
         {
           src: "/store-preview/guides/premiere-pro/main-kdenlive.webp",

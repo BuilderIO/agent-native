@@ -105,8 +105,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
         "Excalidraw is a free browser whiteboard for sketching a process together.",
       slides: [clipSlide(excalidrawPlan), clipSlide(excalidrawStroke)],
       review: {
-        intro:
-          "",
+        intro: "",
         good: [
           "**You can draw without signing up.** Excalidraw also lists live collaboration on its free plan.",
           "**The connections stay put.** Move a box and the attached arrows follow it. You can rearrange the steps as people suggest changes.",
@@ -200,8 +199,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        intro:
-          "Mermaid arranges the shapes for you as you edit the text.",
+        intro: "Mermaid arranges the shapes for you as you edit the text.",
         good: [
           "**One more step doesn’t mean an afternoon of dragging.** Type the new step and the rest of the diagram moves to make room for it.",
           "**Each team gets its own lane.** Start your text with the word “swimlane” and Mermaid sorts the steps by who does them. That’s the kind of flowchart many people open Lucidchart for.",

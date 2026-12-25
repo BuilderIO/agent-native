@@ -28,8 +28,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
       },
     ],
     review: {
-      intro:
-        "**You build up the editor with extensions** as you need them.",
+      intro: "**You build up the editor with extensions** as you need them.",
       good: [
         "**You can add support for a language as you go.** One developer says installing an extension was enough to get started in most languages.",
         "**You can leave the project on a server.** Microsoft’s Remote SSH extension lets you open the files and run commands there from the editor on your laptop.",
@@ -200,8 +199,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        intro:
-          "",
+        intro: "",
         good: [
           "**People praise how fast it feels.** One person who switched says it doesn’t lag or eat all their memory.",
           "**You can edit search results right where they are.** Zed’s guide to multibuffers shows how to search a project and fix matches in one scrolling view without opening each file.",

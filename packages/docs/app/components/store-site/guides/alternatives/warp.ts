@@ -128,8 +128,7 @@ export const warpAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        intro:
-          "Ghostty opens at a prompt with no sign-up and no AI.",
+        intro: "Ghostty opens at a prompt with no sign-up and no AI.",
         good: [
           "**It’s ready before you’ve set anything up.** The font, colors and special symbols are already sensible. One daily user’s whole settings file is three lines long.",
           "**Your own prompt comes back.** Ghostty doesn’t replace your prompt, so it looks the way you set it up, and your shell’s aliases work as before.",

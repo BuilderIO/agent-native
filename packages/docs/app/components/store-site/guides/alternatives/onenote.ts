@@ -23,8 +23,7 @@ export const onenoteAlternatives: AlternativesGuide = {
       },
     ],
     review: {
-      intro:
-        "OneNote saves notes as you write and syncs them across devices.",
+      intro: "OneNote saves notes as you write and syncs them across devices.",
       good: [
         "**You can share a whole notebook.** Keep a project in OneDrive and give your team access to the same pages.",
         "**Handwriting and typing share the page.** You can sketch a diagram beside your notes or circle a detail by hand.",

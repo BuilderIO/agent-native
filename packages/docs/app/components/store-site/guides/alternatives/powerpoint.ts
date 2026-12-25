@@ -43,8 +43,7 @@ export const powerpointAlternatives: AlternativesGuide = {
       },
     ],
     review: {
-      intro:
-        "",
+      intro: "",
       good: [
         "**You can sketch a diagram right on the slide.** One PowerPoint user says they use it to draw business and technical diagrams quickly.",
         "**You can see the whole talk at once.** Slide Sorter puts the slides in a grid, so it’s easy to spot a section that runs long.",

@@ -50,8 +50,7 @@ export const openpencil: AppGuide = {
   ],
   headline: "What changes when you switch from Figma?",
   body: "**Editing an existing design is easier than building a design system from scratch.** Existing styles in a file keep working and variables cover colors and sizes, but you can’t create new text or color styles yet.",
-  result:
-    "Documented code export covers HTML, React and Vue.",
+  result: "Documented code export covers HTML, React and Vue.",
   snag: "There’s no full inspect view like Figma’s Dev Mode.",
   comparison: "Features",
   tradeoff:
