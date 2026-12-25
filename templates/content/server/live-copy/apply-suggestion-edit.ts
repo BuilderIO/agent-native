@@ -2,6 +2,8 @@ import type { Node as ProseMirrorNode } from "@tiptap/pm/model";
 import { updateYFragment } from "@tiptap/y-tiptap";
 import * as Y from "yjs";
 
+import { patchYFragment } from "./patch-y-fragment.js";
+
 import {
   LIVE_BODY_FIELD,
   materializeLiveBody,
@@ -328,7 +330,7 @@ function rewriteChildren(
       children.length !== old.childCount ||
       children.some((child) => !(child instanceof Y.XmlElement))
     ) {
-      updateYFragment(scratch, element, node, meta);
+      patchYFragment(scratch, element, node, meta);
       continue;
     }
     updateAttributes(element, node);
