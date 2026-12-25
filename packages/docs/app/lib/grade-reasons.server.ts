@@ -1120,7 +1120,7 @@ export const gradeReasons: Partial<
     "Ente Photos": {
       Compatibility: {
         sentence:
-          "We added Ente Photos on December 24, 2026, and haven’t tested moving photos from Google Photos to Ente Photos yet.",
+          "We didn’t test moving photos from Google Photos to Ente Photos.",
         status: "Not tested",
       },
       Performance: {
