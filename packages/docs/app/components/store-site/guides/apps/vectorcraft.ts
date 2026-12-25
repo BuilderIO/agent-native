@@ -165,9 +165,7 @@ export const vectorcraft: AppGuide = {
           ],
         },
         {
-          text: [
-            "Send the finished logo as an SVG or PDF.",
-          ],
+          text: ["Send the finished logo as an SVG or PDF."],
         },
       ],
     },
