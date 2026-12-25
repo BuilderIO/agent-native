@@ -269,3 +269,38 @@ export const openslideNotes: StudyClip = {
   height: 800,
   alt: "Open Slide with the built-in Product Launch Brief sample deck. Opening the Notes bar shows speaker notes for slide 1, appends Ship Feb 18. to the end, removes that addition, and closes the Notes panel.",
 };
+
+export const soundcraftZoom: StudyClip = {
+  src: "/store-preview/guides/audition/soundcraft-zoom-clip.mp4?v=bec1cda3ac",
+  poster:
+    "/store-preview/guides/audition/soundcraft-zoom-clip.webp?v=3f62a2b33e",
+  width: 1280,
+  height: 800,
+  alt: "SoundCraft 0.21.0 with the Midnight Groove session and a made-up harbor-arpeggio.wav track. Zooming in around 0:10.41 on the timeline shows the sine wave of the new track, then zooming back out returns to the wider view.",
+};
+
+export const figcraftRadius: StudyClip = {
+  src: "/store-preview/guides/figcraft/figcraft-radius-clip.mp4?v=0b0b309b7a",
+  poster:
+    "/store-preview/guides/figcraft/figcraft-radius-clip.webp?v=7f0cc8e578",
+  width: 1280,
+  height: 800,
+  alt: "A 300 by 220 rectangle selected in FigCraft. Setting Corner radius to 28 rounds all four corners, then setting it back to 0 restores sharp corners.",
+};
+
+export const lightcraftExposure: StudyClip = {
+  src: "/store-preview/guides/lightroom/lightcraft-exposure-clip.mp4?v=0bb62e1bcc",
+  poster:
+    "/store-preview/guides/lightroom/lightcraft-exposure-clip.webp?v=6eec1c414e",
+  width: 1280,
+  height: 800,
+  alt: "LightCraft with its built-in LC01347 sample landscape open. Dragging the Exposure slider from 0.00 to +2.34 brightens the image and shifts the histogram right, then double-clicking the slider resets Exposure to 0.00.",
+};
+
+export const openpencilBadge: StudyClip = {
+  src: "/store-preview/apps/openpencil-badge-clip.mp4?v=8ac1f3c183",
+  poster: "/store-preview/apps/openpencil-badge-clip.webp?v=299aee0d81",
+  width: 1280,
+  height: 800,
+  alt: "A made-up Weekend ferry card in OpenPencil. Selecting the orange Boarding badge and clicking the plus beside Fill adds a grey fill that covers the orange. Undo in the Edit menu brings the orange back.",
+};

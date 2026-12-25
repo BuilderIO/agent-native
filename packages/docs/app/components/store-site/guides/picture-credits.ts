@@ -1419,6 +1419,55 @@ export const pictureCredit = (src: string) =>
   credits.get(src) ?? credits.get(src.replace(/\?.*$/, ""));
 
 /** Whether a clip's license asks for a credit. Public domain and our own work don't. */
+for (const file of [
+  "/store-preview/guides/audition/soundcraft-zoom-clip.mp4",
+  "/store-preview/guides/audition/soundcraft-zoom-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Waveform-zoom clip recorded in ",
+    maker: "SoundCraft 0.21.0",
+    href: "https://github.com/storytold/soundcraft",
+    suffix:
+      " (MIT or Apache-2.0), web edition, with its built-in Midnight Groove session and a made-up harbor-arpeggio.wav track. We added the pointer and smoothed the playback.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/figcraft/figcraft-radius-clip.mp4",
+  "/store-preview/guides/figcraft/figcraft-radius-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Corner-radius clip recorded in ",
+    maker: "FigCraft",
+    href: "https://github.com/storytold/figcraft",
+    suffix:
+      " (MIT or Apache-2.0), web edition. We added the pointer and trimmed pauses between clicks.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/lightroom/lightcraft-exposure-clip.mp4",
+  "/store-preview/guides/lightroom/lightcraft-exposure-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Exposure-slider clip recorded in ",
+    maker: "LightCraft",
+    href: "https://github.com/storytold/lightcraft",
+    suffix:
+      " (MIT or Apache-2.0), web edition, on its built-in LC01347 sample picture. We added the pointer and smoothed the playback.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/openpencil-badge-clip.mp4",
+  "/store-preview/apps/openpencil-badge-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Badge-fill clip recorded in our own build of ",
+    maker: "OpenPencil",
+    href: "https://openpencil.dev/",
+    suffix:
+      " (MIT) with our mods in it, on a sample card we made. One mod shows: the “PNG 1x · 2x · 3x + SVG” export button. We added the pointer and trimmed pauses between clicks.",
+  });
+}
+
 export function needsCredit(src: string) {
   const credit = pictureCredit(src);
   if (!credit) return false;

@@ -1,4 +1,4 @@
-import { clipSlide, figcraftResize } from "../clips";
+import { clipSlide, figcraftRadius, figcraftResize } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -34,6 +34,7 @@ export const figcraft: AppGuide = {
     "FigCraft’s guides cover drawing a screen, linking it to the next one and handing measurements and code to a developer. You can design offline.",
   slides: [
     clipSlide(figcraftResize),
+    clipSlide(figcraftRadius),
     {
       src: "/store-preview/guides/figma-alternatives/figcraft-dev.webp",
       width: 1440,

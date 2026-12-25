@@ -1,4 +1,4 @@
-import { clipSlide, lightcraftNightfall } from "../clips";
+import { clipSlide, lightcraftExposure, lightcraftNightfall } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -58,6 +58,7 @@ export const lightcraft: AppGuide = {
       },
     },
     clipSlide(lightcraftNightfall),
+    clipSlide(lightcraftExposure),
   ],
   clip: {
     src: "/store-preview/guides/lightroom/lightcraft-grid-clip.mp4?v=483c3f6cc9",
@@ -92,7 +93,7 @@ export const lightcraft: AppGuide = {
   studies: {},
   credits: [
     {
-      text: "Pictures: LightCraft for Mac in the comparison picture; the light, grid and nightfall clips are LightCraft’s web edition.",
+      text: "Pictures: LightCraft for Mac in the comparison picture; the light, grid, nightfall and exposure-slider clips are LightCraft’s web edition.",
     },
   ],
   stories: [
