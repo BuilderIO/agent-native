@@ -215,7 +215,7 @@
       "recipe": [
         {
           "file": "001-native.patch",
-          "digest": "8b7c819e874c95e7b7f6ac362b1f36ace572ef71059d573f7062655212c8e1db"
+          "digest": "08bc255940ec2b91bc65bdbfd7177965b321b91eb0ca20261d8a3e95eef406f5"
         },
         {
           "file": "002-variables.patch",
@@ -231,7 +231,11 @@
       "recipe": [
         {
           "file": "001-native.patch",
-          "digest": "64e01cd51f9f613d721dfb510579ecc3c4d603fc51298f657cb5f4aad07cdafa"
+          "digest": "38c44553eaa5502b8e7e52e16f7123cf845e9fee61e89e67ed8087a73e93c87f"
+        },
+        {
+          "file": "002-ai-fill.patch",
+          "digest": "1da90a6c0fd1c055e7d9e13872e5d98c5c0237cfbd82adec6296cde409cbbc0d"
         }
       ]
     },
