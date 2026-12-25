@@ -789,7 +789,7 @@ export const gradeReasons: Partial<
     "Final Cut Pro": {
       Performance: {
         sentence:
-          "We couldn’t finish a fair speed test of Final Cut Pro and Kdenlive on December 24, so we haven’t graded its speed.",
+          "We couldn’t finish a fair speed test of Final Cut Pro and Kdenlive on December 24.",
         status: "Not graded",
       },
     },
@@ -801,7 +801,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We couldn’t finish a fair speed test of Final Cut Pro and Kdenlive on December 24, so we haven’t graded its speed.",
+          "We couldn’t finish a fair speed test of Final Cut Pro and Kdenlive on December 24.",
         status: "Not graded",
       },
     },
@@ -3169,8 +3169,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We couldn’t finish a fair speed test of Final Cut Pro and Kdenlive on December 24, so we haven’t graded its speed.",
-        status: "Not graded",
+          "We haven’t finished timing these video editors on the same project.",
+        status: "Not tested",
       },
     },
     "Premiere Pro": {
