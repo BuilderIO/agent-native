@@ -324,5 +324,8 @@ export const figmaAlternatives: AlternativesGuide = {
     {
       text: "OpenPencil Mountain Weather picture: This is our own build with our mods in it, not an untouched download. One mod shows: the “PNG 1x · 2x · 3x + SVG” export button.",
     },
+    {
+      text: "FigCraft Mountain Weather picture: This is our own build with mods in it, not an untouched download.",
+    },
   ],
 };
