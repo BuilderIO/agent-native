@@ -324,7 +324,9 @@ const liveCopyTasks = defineLiveCopyTasks({
       const content =
         current === edit.base
           ? edit.candidate
-          : rebaseBodyEdit(edit.base, edit.candidate, current, edit.authored);
+          : rebaseBodyEdit(edit.base, edit.candidate, current, edit.authored, {
+              rebaseContainers: true,
+            });
       if (content === null) return refused("conflict");
       const root = buildBody(content);
       if (isRefusal(root)) return root;

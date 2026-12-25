@@ -572,14 +572,16 @@ it.each([
       "/apps/mods/" + mod + "/",
     );
     const { container } = openMod(mod);
+    const host = container.querySelector("header a")?.getAttribute("href");
+    // oracle-change: the link into Desktop moved from beside Get into the Get dialog.
+    vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
+    fireEvent.click(screen.getByRole("link", { name: "store.modDetail.get" }));
     expect(
       screen
         .getByRole("link", { name: "store.openInAgentNative" })
         .getAttribute("href"),
     ).toBe("agentnative-app://store/mod/" + mod);
-    expect(container.querySelector("header a")?.getAttribute("href")).toBe(
-      "/fr-fr/apps/store/" + app + "/",
-    );
+    expect(host).toBe("/fr-fr/apps/store/" + app + "/");
   },
 );
 
@@ -677,15 +679,33 @@ it("keeps Get on phones and links to Remap fonts only in Mods", () => {
   expect(links[0]?.closest("#mods")).toBeTruthy();
 });
 
-it("keeps all three OpenPencil screenshots in one horizontal Store rail", () => {
-  const app = storeApps.find((entry) => entry.id === "openpencil");
-  if (!app) throw new Error("Missing OpenPencil");
+it("opens DBeaver’s gallery with query results and with its data credit", () => {
+  const app = storeApps.find((entry) => entry.id === "dbeaver");
+  if (!app) throw new Error("Missing DBeaver");
+  const { container } = render(
+    <MemoryRouter>
+      <AppDetail app={app} />
+    </MemoryRouter>,
+  );
+  const previews = [
+    ...container.querySelectorAll("figure button[aria-pressed] img"),
+  ].map((image) => image.getAttribute("src"));
+  expect(previews[0]).toContain("/apps/dbeaver.webp?v=");
+  expect(previews).toHaveLength(3);
+  expect(new Set(previews).size).toBe(3);
+  screen.getByRole("link", { name: /Airlines demo database/ });
+});
+
+it("keeps an app’s three screenshots in one horizontal Store rail", () => {
+  // oracle-change: OpenPencil now has four pictures, which open as a gallery.
+  const app = storeApps.find((entry) => entry.id === "gridcraft");
+  if (!app) throw new Error("Missing GridCraft");
   render(
     <MemoryRouter>
       <AppDetail app={app} />
     </MemoryRouter>,
   );
-  const gallery = screen.getByAltText("OpenPencil 1/3").closest("ul");
+  const gallery = screen.getByAltText("GridCraft 1/3").closest("ul");
   expect(gallery?.classList.contains("snap-x")).toBe(true);
   expect(gallery?.querySelectorAll("li img")).toHaveLength(3);
   expect(gallery?.classList.contains("grid-rows-1")).toBe(true);
@@ -721,6 +741,9 @@ it.each([
   "opens the Desktop host for mods chosen inside their app (%s)",
   (mod, path) => {
     openMod(mod);
+    // oracle-change: the link into Desktop moved from beside Get into the Get dialog.
+    vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
+    fireEvent.click(screen.getByRole("link", { name: "store.modDetail.get" }));
     expect(
       screen
         .getByRole("link", {
@@ -739,7 +762,7 @@ it("resolves an incoming search without offering a Desktop action", () => {
   );
   expect(screen.getByRole("searchbox").getAttribute("value")).toBe("T3 Code");
   expect(
-    screen.queryByRole("link", { name: "store.openInAgentNative" }),
+    screen.queryByRole("link", { name: "store.modDetail.get" }),
   ).toBeNull();
   expect(screen.queryByRole("link", { name: "header.download" })).toBeNull();
   // oracle-change: matching mods now name T3 Code too, so look for the app row.
@@ -758,7 +781,7 @@ it.each(["tab=apps&category=media", "tab=mods&app=t3"])(
     );
     expect(screen.getByRole("searchbox").getAttribute("value")).toBe(query);
     expect(
-      screen.queryByRole("link", { name: "store.openInAgentNative" }),
+      screen.queryByRole("link", { name: "store.modDetail.get" }),
     ).toBeNull();
   },
 );
@@ -770,7 +793,7 @@ it("never forwards an unrecognized mod or invokes an action", () => {
   HTMLElement.prototype.scrollIntoView = vi.fn();
   render(<StorePages at={"/apps/?tab=mods&mod=..%2Finstall&app=t3&run=yes"} />);
   expect(
-    screen.queryByRole("link", { name: "store.openInAgentNative" }),
+    screen.queryByRole("link", { name: "store.modDetail.get" }),
   ).toBeNull();
   expect(screen.queryByRole("link", { name: "header.download" })).toBeNull();
 });
@@ -783,29 +806,22 @@ it("ignores arbitrary query text in the link preview", () => {
   expect(JSON.stringify(meta)).not.toContain("private-text");
 });
 
-it("gives neighboring highlights on Apps and Mods clearly different colors", () => {
-  // oracle-change: Featured shows one card at a time, so only its first color sits above the shelves.
-  // oracle-change: A card that plays a clip links from its heading instead of being the link.
+// oracle-change: Steve asked for neutral cards, so no card brings colors of its own.
+// oracle-change(packages/docs/app/components/store-site/store-palettes.test.ts): Tiles and share images no longer use app colors, so the palettes this file checked are gone.
+it("puts every highlight on Apps and Mods on the same neutral card", () => {
   const cards = (root: Element) =>
     Array.from(root.querySelectorAll(".store-poster:has(h3)"), (card) => ({
       href: (card.querySelector("h3 a") ?? card.closest("a"))?.getAttribute(
         "href",
       ),
-      gradient: card.getAttribute("style"),
-      finish: card.getAttribute("data-art"),
+      style: card.getAttribute("style"),
     }));
   const discover = render(<StorePages at="/apps/" />);
   const highlights = cards(discover.container);
-  for (const card of highlights) {
-    expect(card.gradient).toContain("--day-a:");
-    expect(card.gradient).toContain("--night-a:");
-    expect(card.finish).toMatch(/^(aurora|sorbet|silk|ribbon)$/);
-  }
-  const first = highlights.slice(featuredApps.length, featuredApps.length + 2);
-  expect(
-    new Set([...highlights.slice(0, 1), ...first].map((card) => card.gradient))
-      .size,
-  ).toBe(3);
+  expect(highlights.length).toBeGreaterThan(featuredApps.length);
+  expect(new Set(highlights.map(({ style }) => style))).toEqual(
+    new Set([null]),
+  );
   expect(
     highlights.filter((card) => /\/apps\/mods\/|mod=/.test(card.href ?? "")),
   ).toHaveLength(2);
@@ -815,8 +831,7 @@ it("gives neighboring highlights on Apps and Mods clearly different colors", () 
   expect(modCards.length).toBeGreaterThan(0);
   expect(modCards.length % 2).toBe(0);
   expect(new Set(modCards.map((card) => card.href)).size).toBe(modCards.length);
-  for (let index = 0; index < modCards.length; index += 2)
-    expect(modCards[index]?.gradient).not.toBe(modCards[index + 1]?.gradient);
+  expect(new Set(modCards.map(({ style }) => style))).toEqual(new Set([null]));
 });
 
 // oracle-change: the list already holds every mod, so a category only narrows it.

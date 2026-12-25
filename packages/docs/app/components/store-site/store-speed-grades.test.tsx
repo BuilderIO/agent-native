@@ -75,6 +75,34 @@ it.each([
   },
 );
 
+it("grades an app from a second graded test without changing the first test's scores", () => {
+  const all = ["Fast", "Slow", "Third"];
+  const main = three(pair(0.8, 3.6));
+  expect(speedScores(all, main)).toEqual([
+    { score: 100 },
+    { score: expect.closeTo(25, 10) },
+    null,
+  ]);
+  const extra: Trial = {
+    ...trialOf([
+      { times: { Fast: 0.8, Third: 3.6 } },
+      { times: { Fast: 0.8, Third: 3.6 } },
+      { times: { Fast: 0.8, Third: 3.6 } },
+    ]),
+    graded: true,
+  };
+  expect(speedScores(all, main, [extra])).toEqual([
+    { score: 100 },
+    { score: expect.closeTo(25, 10) },
+    { score: expect.closeTo(25, 10) },
+  ]);
+  expect(speedRatios(all, main, [extra])).toEqual([
+    1,
+    expect.closeTo(4, 10),
+    expect.closeTo(4, 10),
+  ]);
+});
+
 it.each([
   [0.05, 0.1],
   [0.4, 0.5],

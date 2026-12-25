@@ -9,14 +9,31 @@ export const clipSlide = (clip: StudyClip): GuideSlide => ({
   clip,
 });
 
+export const excalidrawPlan: StudyClip = {
+  src: "/store-preview/apps/excalidraw-clip.mp4?v=9d0694b9b6",
+  poster: "/store-preview/apps/excalidraw-clip.webp?v=cdcca68efa",
+  width: 1280,
+  height: 800,
+  alt: "A launch plan in Excalidraw. The Build box is dragged to the right and back, and its arrows stay attached.",
+  caption: "The launch plan is made up.",
+};
+
+export const squooshColors: StudyClip = {
+  src: "/store-preview/apps/squoosh-clip.mp4?v=5c92f30186",
+  poster: "/store-preview/apps/squoosh-clip.webp?v=51c7c9d930",
+  width: 1280,
+  height: 800,
+  alt: "A butterfly on green and pink leaves in Squoosh. The comparison line moves left to show the photo in eight colors, then right to show the original, and back to the middle.",
+  caption:
+    "We cut the right side to eight colors on purpose. This isn’t Squoosh’s usual quality.",
+};
+
 export const wordcraftReport: StudyClip = {
   src: "/store-preview/guides/word/wordcraft-report-clip.mp4?v=988079ec08",
   poster: "/store-preview/guides/word/wordcraft-report-clip.webp?v=2d0ae3614f",
   width: 1280,
   height: 800,
   alt: "A travel report about Yosemite in WordCraft. The page scrolls from the title photo down to a chart of monthly visits with a comment beside it, then back to the top.",
-  caption:
-    "WordCraft uses Word’s tab names, so most commands are where you’d look for them.",
 };
 
 export const lightcraftNightfall: StudyClip = {
@@ -26,8 +43,7 @@ export const lightcraftNightfall: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A white lighthouse, a wooden house and a windswept tree by the sea in LightCraft. A gradient moves down the photo and darkens it from the sky to the fence, then moves back up.",
-  caption:
-    "In LightCraft’s web edition, drag a gradient down the photo and it gets darker from the top.",
+  caption: "This is LightCraft’s web edition.",
 };
 
 export const effectcraftIntro: StudyClip = {
@@ -36,8 +52,6 @@ export const effectcraftIntro: StudyClip = {
   width: 1280,
   height: 778,
   alt: "EffectCraft editor: dragging the playhead unbuilds the glowing rings and title to a half-built start, then builds them back to the finished title.",
-  caption:
-    "Drag EffectCraft’s playhead back and forth to check how a title builds up.",
 };
 
 export const hyperframesFilm: StudyClip = {
@@ -46,7 +60,6 @@ export const hyperframesFilm: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A film about Arctic Norway in HyperFrames. Dragging the playhead moves it from the title over a snowy river to a chart of daylight hours in Tromsø, then back to the title.",
-  caption: "Drag the playhead in HyperFrames to jump to any part of the film.",
 };
 
 export const solidcraftPlate: StudyClip = {
@@ -55,5 +68,24 @@ export const solidcraftPlate: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A gray plate with a raised cylinder and two holes in SolidCraft. Dragging turns the view about a third of the way around the part, then back to where it started.",
-  caption: "Turn the part in SolidCraft to look at it from another side.",
+};
+
+export const figcraftCards: StudyClip = {
+  src: "/store-preview/guides/figcraft/figcraft-cards-clip.mp4?v=9b7ab6f096",
+  poster:
+    "/store-preview/guides/figcraft/figcraft-cards-clip.webp?v=8fd019d005",
+  width: 1280,
+  height: 800,
+  alt: "A travel page in FigCraft with a title card and six trip cards. The page narrows, the cards wrap into fewer columns, then the page widens again.",
+};
+
+export const figcraftResize: StudyClip = {
+  src: "/store-preview/guides/figcraft/figcraft-resize-clip.mp4?v=0c1ecb3038",
+  poster:
+    "/store-preview/guides/figcraft/figcraft-resize-clip.webp?v=05491a5af7",
+  width: 1280,
+  height: 800,
+  alt: "FigCraft with a dark red page called Red hour and a painting of a red evening sky over a river. The pointer drags the corner of the painting until it sits behind the headline, then drags it back.",
+  caption:
+    "Pull one corner and the painting grows behind the headline in FigCraft.",
 };

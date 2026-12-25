@@ -25,7 +25,6 @@ export const appflowy: AppGuide = {
     {
       src: "/store-preview/guides/notion/plan-appflowy.webp",
       alt: "AppFlowy with part of Hokusai’s Great Wave, a checklist and a table of prints on one page",
-      caption: "One AppFlowy page can hold a picture, a checklist and a table.",
     },
     {
       src: "/store-preview/guides/notion/import-appflowy.webp",
@@ -214,12 +213,16 @@ export const appflowy: AppGuide = {
       "For the file test, we used 12 pages we’d made in Notion and exported as Markdown. We settled on the 12 before the two judges saw any of AppFlowy’s pages. We opened them in AppFlowy 0.15.3. Eleven ran on a rented Mac, without an account and with the app’s internet access blocked. The first ran on our own Mac, which was online, and we didn’t record whether AppFlowy itself went online or was signed in. On each main page we changed a short phrase, exported the page as Markdown and imported it back into Notion. We gave Notion the ZIP file exactly as AppFlowy saved it. We didn’t try unpacking it and importing the Markdown file by itself. The browser we used for Notion ran with a stand-in keychain instead of the Mac’s own password store. One page has a database, which we brought in as CSV and judged only inside AppFlowy. Another has two subpages, and we judged only its main page. We imported those parts later than planned, so we didn’t hold it against AppFlowy that they appeared as separate pages. None of the 12 pages had pictures. A page passed if it looked right in AppFlowy and again in Notion, with our edit in place. A title that appeared twice or picked up extra text from the file’s name didn’t fail a page by itself. The judges were two different AI models. They looked at pictures of every page, which we keep private.",
     ],
     [
-      "The exhibition is a sample plan with made-up rooms, dates and amounts. The prints are real works by Katsushika Hokusai, from ",
-      {
-        text: "The Met’s Open Access collection",
-        href: "https://www.metmuseum.org/art/collection/search/45434",
-      },
-      ".",
+      "Pictures: Without an account, AppFlowy imports text, Markdown and CSV files.",
     ],
+  ],
+  credits: [
+    {
+      text: "The exhibition is a sample plan with made-up rooms, dates and amounts. The prints are real works by Katsushika Hokusai.",
+    },
+    {
+      text: "Prints: The Met’s Open Access collection",
+      href: "https://www.metmuseum.org/art/collection/search/45434",
+    },
   ],
 };

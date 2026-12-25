@@ -26,6 +26,7 @@ import {
   illustratedMods,
   isReleasedMod,
   mods,
+  offersMods,
   modIcon,
   modImage,
   modPicture,
@@ -256,7 +257,12 @@ it("keeps download selections routable and rejects retired offers", () => {
 
 it("offers no way to get a held app or its mods", () => {
   const held = storeApps.filter((app) => !isReleased(app.id));
-  expect(held.map((app) => app.id).sort()).toEqual(["lightcraft", "notecraft"]);
+  // oracle-change: openDAW and SVG-Edit wait for a fix to saving in the Mac app.
+  expect(held.map((app) => app.id).sort()).toEqual([
+    "lightcraft",
+    "opendaw",
+    "svgedit",
+  ]);
   for (const app of held) {
     expect(storeDestination({ type: "app", id: app.id })).toBeUndefined();
     expect(readStoreDestination("#store=app/" + app.id)).toBeUndefined();
@@ -269,12 +275,17 @@ it("offers no way to get a held app or its mods", () => {
   for (const app of held.filter(({ id }) => !isListed(id)))
     expect(featuredMods.filter((mod) => mod.app === app.id)).toEqual([]);
   expect(isListed("lightcraft")).toBe(true);
-  const heldMods = mods.filter((mod) => mod.app === "notecraft");
-  expect(heldMods.map((mod) => mod.id)).toEqual([
+  // oracle-change: NoteCraft can be installed again. Its mods wait for a test.
+  expect(storeDestination({ type: "app", id: "notecraft" })).toBeTruthy();
+  const waiting = mods.filter((mod) => mod.app === "notecraft");
+  expect(waiting.map((mod) => mod.id)).toEqual([
     "notecraft-show-backlinks",
     "notecraft-find-broken-links",
   ]);
-  expect(heldMods.filter(isReleasedMod)).toEqual([]);
+  expect(waiting.filter(isReleasedMod)).toEqual([]);
+  expect(waiting.filter(installCommand)).toEqual([]);
+  expect(offersMods("notecraft")).toBe(false);
+  expect(offersMods("figcraft")).toBe(true);
 });
 
 it.each(Object.keys(pictureRevisions))(

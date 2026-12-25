@@ -13,6 +13,7 @@ import {
   recordedFieldwork,
   storeFieldwork,
 } from "../../lib/store-fieldwork.server";
+import { guideScores } from "../../lib/store-report.server";
 import { guideData } from "./guides/comparisons";
 import { alternatives } from "./store-alternatives-data";
 import { UserFeedback } from "./store-community";
@@ -53,9 +54,10 @@ it("gives an app with only bug reports no bar and no grade", () => {
   );
 });
 
-it("shows feedback sources, accessible counts and support totals starting at 20", async () => {
+// oracle-change: Steve approved showing the counts from the first report on, on December 24, 2026.
+it("shows feedback sources, accessible counts and support totals from the first report on", async () => {
   const { feedbackMarkdown } = await import("./store-community-data");
-  function show(total: number) {
+  for (const total of [3, 19, 20]) {
     const reports = {
       name: "Example",
       sources: [
@@ -69,23 +71,18 @@ it("shows feedback sources, accessible counts and support totals starting at 20"
     const view = render(
       <UserFeedback id="reports" name={reports.name} reports={reports} />,
     );
-    return { view, markdown: feedbackMarkdown(reports) };
-  }
-  const small = show(19);
-  expect(small.view.queryByRole("img")).toBeNull();
-  for (const text of [small.view.container.textContent, small.markdown])
-    expect(text).not.toMatch(
-      /Hacker News|GitHub|19 reports|positive|mixed|negative/,
+    expect(view.getByRole("img").getAttribute("aria-label")).toBe(
+      total - 3 + " positive, 1 mixed, 2 negative",
     );
-  cleanup();
-  const visible = show(20);
-  expect(visible.view.getByRole("img").getAttribute("aria-label")).toBe(
-    "17 positive, 1 mixed, 2 negative",
-  );
-  for (const text of [visible.view.container.textContent, visible.markdown]) {
-    expect(text).toContain("20 reports");
-    expect(text).toContain("Hacker News");
-    expect(text).toContain("7 bug reports on GitHub");
+    for (const text of [
+      view.container.textContent,
+      feedbackMarkdown(reports),
+    ]) {
+      expect(text).toContain(total + " reports");
+      expect(text).toContain("Hacker News");
+      expect(text).toContain("7 bug reports on GitHub");
+    }
+    cleanup();
   }
 });
 
@@ -188,6 +185,7 @@ it("grades speed on three shared tasks, combined with a geometric mean", () => {
     null,
     null,
   ]);
+
   // Two valid runs of one task aren’t enough, so only two tasks are left.
   const short = {
     ...trial,
@@ -199,6 +197,36 @@ it("grades speed on three shared tasks, combined with a geometric mean", () => {
     })),
   };
   expect(speedRatios(["A", "B"], short)).toEqual([null, null]);
+});
+it("scores a test with a new app apart, and pools one without", () => {
+  const run = (app: string, ...times: number[]) => ({
+    app,
+    tasks: times.map((s, i) => ({
+      task: "Task " + i,
+      ms: [s * 1000, s * 1000, s * 1000],
+    })),
+  });
+  const first = {
+    summary: "",
+    method: "",
+    source: "",
+    images: [],
+    graded: true,
+    runs: [run("A", 1, 1, 1), run("B", 2, 2, 2)],
+  };
+  const second = {
+    ...first,
+    runs: [run("A", 2, 2, 2), run("B", 1, 1, 1), run("C", 1, 1, 1)],
+  };
+  // oracle-change: A graded test with an app the main test lacks is scored apart, so the first test keeps A’s and B’s grades. As the main test it pools the smaller test instead, so the grades follow it.
+  expect(speedRatios(["A", "B"], first, [second])).toEqual([
+    1,
+    expect.closeTo(2 / 1.1, 10),
+  ]);
+  expect(speedRatios(["A", "B"], second, [first])).toEqual([
+    expect.closeTo(2 / 1.1, 10),
+    1,
+  ]);
 });
 it("keeps sources and feature cells aligned with the products in each English guide", () => {
   for (const guide of alternatives) {
@@ -220,6 +248,7 @@ it("keeps sources and feature cells aligned with the products in each English gu
         // oracle-change: The Apple Notes, PowerPoint and Finder guides cite it for features we tried in those apps.
         // oracle-change: The Google Sheets and Notion guides cite it for features we tried in Univer Sheets and Notion.
         // oracle-change: The Word guide cites it for opening and printing documents, which we tried in the apps.
+        // oracle-change: The Excel guide leaves a source empty where the evidence is our own test, backed by its tested list.
         else if (
           [
             "premiere-pro",
@@ -392,13 +421,39 @@ it.each([
   );
 });
 
+// oracle-change: CapCut and Shotcut completed three rounds of four jobs on December 24.
+it("grades only the timed pair on CapCut and explains the Opening message", () => {
+  const guide = alternatives.find((page) => page.slug === "capcut");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  const trial = fieldwork?.trial;
+  assert(trial);
+  expect(originalScores.performance).toBe(100);
+  const timed = rows.filter((row) => row.performance !== null);
+  expect(timed.map((row) => row.app)).toEqual(["Shotcut"]);
+  expect(timed.at(0)?.performance).toBeCloseTo(43.23, 2);
+  expect(trial.pairedGradeNotice).toContain("B for CapCut and C for Shotcut");
+  const view = render(
+    <WorkflowTrial trial={trial} names={trialNames(fieldwork)} />,
+  );
+  expect(
+    view
+      .getByText(/We timed opening until/, { selector: "section > p" })
+      .closest("details"),
+  ).toBeNull();
+  expect(
+    view.getByText(/Shotcut includes the “Opening” message/, {
+      selector: "span",
+    }),
+  ).toBeTruthy();
+});
+
 // oracle-change: These guides now bring their own checked page file, which has no timings.
 it.each([
   "acrobat",
   "amplitude",
   "apple-notes",
   "autocad",
-  "capcut",
   "notion",
   "onenote",
   "pitch",

@@ -3,6 +3,14 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const appleNotesAlternatives: AlternativesGuide = {
   slug: "apple-notes",
+  credits: [
+    {
+      text: "AFFiNE board and page pictures: The launch plan is made up, and the catalogue plan including the suppliers and prices is made up.",
+    },
+    {
+      text: "Memos picture: Memos 26.11.3 with a made-up note.",
+    },
+  ],
   lead: "Apple Notes can hold a shopping list, a sketch and a scan of your receipt. Can **Memos** or **AFFiNE** take its place if you want to keep notes on your own server?",
   overview:
     "Memos gives you a stream of quick notes on a computer you control. AFFiNE lets you turn a page into a whiteboard. **Keep Apple Notes if you scan paper or share lists with your family.**",
@@ -15,16 +23,12 @@ export const appleNotesAlternatives: AlternativesGuide = {
         width: 2032,
         height: 1072,
         alt: "Apple Notes on a Mac showing a checklist with two items ticked above a lighthouse photo",
-        caption:
-          "Our weekend checklist in Apple Notes on a Mac, with a photo below the list.",
       },
       {
         src: "/store-preview/guides/apple-notes/notes-tags-photo.webp",
         width: 2032,
         height: 1072,
         alt: "Apple Notes with #coast and #packing selected and two matching notes, Friday at the shore and Saturday picnic",
-        caption:
-          "Choosing both #coast and #packing narrows our four notes to the two that have both tags.",
       },
     ],
     review: {
@@ -71,7 +75,31 @@ export const appleNotesAlternatives: AlternativesGuide = {
     affine: {
       intro:
         "AFFiNE is a free workspace where a page can turn into a whiteboard and back again.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/guides/tldraw/board-affine.webp",
+          width: 1920,
+          height: 959,
+          alt: "A board called Spring launch plan in AFFiNE, with three colored notes, a checklist, a photo of an old bus and three boxes joined by arrows",
+          caption: "The launch plan is made up.",
+          credit: {
+            text: "Photo: Pablo Garcia Saldaña, CC0",
+            href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
+          },
+        },
+        {
+          src: "/store-preview/guides/notion/page-affine.webp",
+          width: 1300,
+          height: 959,
+          alt: "A page called Spring catalogue plan in AFFiNE, with a checklist, a small price table and a photo of an old bus",
+          caption:
+            "We made up this catalogue plan, including the suppliers and prices.",
+          credit: {
+            text: "Photo: Pablo Garcia Saldaña, CC0",
+            href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
+          },
+        },
+      ],
       review: {
         intro:
           "AFFiNE combines documents and a whiteboard. Use a page for the details and the board to sketch how they fit together.",

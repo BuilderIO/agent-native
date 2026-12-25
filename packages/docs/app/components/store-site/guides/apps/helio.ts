@@ -22,8 +22,7 @@ export const helio: AppGuide = {
     {
       src: "/store-preview/guides/ableton-live/helio-main.webp",
       alt: "Four parts in different colors in Helio’s note editor, with A Dorian and A Ionian named along the top",
-      caption:
-        "Helio with the short tune it comes with. The scale is named along the top, and the rows behind the notes change when A Dorian becomes A Ionian.",
+      caption: "This short tune comes with Helio.",
     },
   ],
   verdict: {
@@ -65,6 +64,14 @@ export const helio: AppGuide = {
     [
       "We removed Helio’s Development grade because we couldn’t verify release dates for the versions on its change list.",
     ],
+  ],
+  credits: [
+    {
+      text: "Pictures: This short tune comes with Helio.",
+    },
+    {
+      text: "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.",
+    },
   ],
   original: "ableton-live",
   stories: [

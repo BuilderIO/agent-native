@@ -75,7 +75,7 @@ describe("buildPrerenderPaths", () => {
     );
   });
 
-  it("prerenders translated workflows except the pending SVG-Edit comparison", () => {
+  it("prerenders translated workflows except comparisons awaiting Desktop verification", () => {
     const rendered = new Set(paths);
     for (const locale of DOCS_LOCALES) {
       expect(rendered.has(sitePathForLocale("/apps/mods/", locale))).toBe(
@@ -83,8 +83,10 @@ describe("buildPrerenderPaths", () => {
       );
       for (const id of Object.keys(enUS.store.modGuides)) {
         const path = sitePathForLocale("/apps/mods/" + id + "/", locale);
-        // oracle-change: Every locale must exclude the pending SVG-Edit comparison until Desktop verification.
-        expect(rendered.has(path)).toBe(id !== "svgedit-merge-shades");
+        // oracle-change: Both comparisons await verification in released Desktop.
+        expect(rendered.has(path)).toBe(
+          id !== "svgedit-merge-shades" && id !== "photocraft-keep-the-warp",
+        );
       }
     }
   });

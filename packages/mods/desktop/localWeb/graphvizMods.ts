@@ -481,7 +481,7 @@ export const graphvizMods: readonly LocalWebMod[] = [
     id: "shortest-route",
     name: "Shortest route",
     description:
-      "Right-click a start node and pick a destination to highlight the fewest directed edges between them. Press Escape to clear.",
+      "Right-click a start node, click a destination, and see the route with the fewest edges highlighted.",
     style: GRAPHVIZ_SHARED_STYLE,
     script: SHORTEST_ROUTE_SCRIPT,
   },

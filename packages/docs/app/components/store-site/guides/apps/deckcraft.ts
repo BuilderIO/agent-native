@@ -14,17 +14,15 @@ export const deckcraft: AppGuide = {
   reason:
     "DeckCraft for Mac puts the tabs and speaker notes where PowerPoint users expect them. **Check your fonts before you switch.** The web edition can’t use fonts installed on your computer.",
   window: {
-    src: "/store-preview/guides/powerpoint/galaxy-deckcraft.webp",
-    width: 2000,
-    height: 1250,
-    alt: "A NASA galaxy slide open in DeckCraft, with tabs across the top and thumbnails on the left",
+    src: "/store-preview/apps/deckcraft-clip.webp",
+    width: 1280,
+    height: 800,
+    alt: "A travel slideshow in DeckCraft, with slide thumbnails on the left and the title slide open in the middle",
   },
   slides: [
     {
       src: "/store-preview/guides/powerpoint/cover-deckcraft.webp",
       alt: "The NASA cover slide in DeckCraft.",
-      caption:
-        "DeckCraft keeps the tabs, thumbnails and notes where PowerPoint users expect them.",
     },
   ],
   originalLead: "/store-preview/guides/powerpoint/galaxy-powerpoint.webp",

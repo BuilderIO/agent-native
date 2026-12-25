@@ -257,7 +257,7 @@ const guides: Partial<Record<string, Reading>> = {
           "In a software tutorial, the button you click can be tiny on a phone. FilmCraft’s Zoom clicks mod lets you draw attention to it without cutting away from the recording. It turns **click data from your recorder** into zooms you can adjust on the timeline. Without that click history, you’ll need to place the zooms yourself.",
         illustration: {
           mod: "filmcraft-zoom-clicks",
-          alt: "FilmCraft’s Zoom clicks panel shows the path between clicks in a screen recording.",
+          alt: "FilmCraft zoomed in on a Save button in a screen recording, beside the keyframes from Zoom clicks.",
         },
       },
     },

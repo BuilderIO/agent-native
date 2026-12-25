@@ -33,13 +33,12 @@ it("uses each Excel file result on the guide and the reviews", () => {
       ]),
     ),
   ).toEqual({ gridcraft: 6, libreoffice: 7, genoffice: 8 });
+  // oracle-change: Scores no longer have a hold, so there is none to check here or below.
   for (const result of scores(["gridcraft", "libreoffice", "genoffice"])) {
-    expect(result.hold).toBeUndefined();
     expect(result.score).not.toBeNull();
   }
   // oracle-change: Univer Sheets can’t open Excel files, so it has a zero and no file count.
   const none = {
-    hold: undefined,
     complete: true,
     compatibility: {
       passed: 0,
@@ -50,13 +49,13 @@ it("uses each Excel file result on the guide and the reviews", () => {
   expect(scores(["univer"])).toMatchObject([none]);
   // oracle-change: GridCraft has no file count here now. Its score so far includes the added formatting and printing rows.
   // oracle-change: Printing counts as partly there, because Print did nothing in Agent-Native Desktop.
+  // oracle-change: Three everyday rows are new; GridCraft hasn't confirmed cross-sheet formulas, so its score is 9 of 16.
   const sheets = rowsFor("google-sheets");
   const gridcraft = sheets.find((row) => row.id === "gridcraft");
   if (!gridcraft) throw new Error("Missing GridCraft");
   const counted = guideScore(gridcraft);
-  expect(counted.hold).toBeUndefined();
   expect(counted.complete).toBe(false);
-  expect(counted.score).toBeCloseTo(53.85, 2);
+  expect(counted.score).toBeCloseTo(56.25, 2);
   for (const row of sheets.filter((item) => item.id !== "gridcraft"))
     expect(guideScore(row)).toMatchObject(none);
   const scoreOf = (id: string) => {

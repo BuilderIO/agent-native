@@ -1,6 +1,33 @@
 import { describe, expect, it } from "vitest";
 
-import { rebaseBodyEdit, revertBodyEdit } from "./body-rebase.js";
+import { mergeBody } from "../actions/_github-merge.js";
+import {
+  createSuggestionDraftSession,
+  suggestionDraftOperations,
+  suggestionOperationKey,
+  type SuggestionPersistenceEntry,
+} from "../app/components/editor/suggestions/draft-session.js";
+import { carryOwnSuggestions } from "../app/components/editor/suggestions/follow-page.js";
+import {
+  rebaseBodyEdit,
+  revertBodyEdit,
+  type BodyTextRange,
+} from "./body-rebase.js";
+import { canonicalizeNfm } from "./nfm.js";
+
+function itemAt<T>(items: ArrayLike<T>, index: number): T | undefined {
+  return index >= 0 && index < items.length ? items[index] : undefined;
+}
+
+function makeRng(seed: number): () => number {
+  let s = seed | 0;
+  return () => {
+    s = (s + 0x6d2b79f5) | 0;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
 
 describe("rebaseBodyEdit", () => {
   it("applies an edit to a block nobody else changed, keeping theirs", () => {
@@ -193,6 +220,443 @@ describe("rebaseBodyEdit", () => {
     expect(rebaseBodyEdit("A\nB\nC\nD", "A\nDone\nC\nD", "A\nB\nC\nDone")).toBe(
       "A\nDone\nC\nDone",
     );
+  });
+
+  describe("opt-in single titled toggle rebase", () => {
+    const sf02Toggle = canonicalizeNfm(
+      [
+        "<details open>",
+        "<summary>Plan</summary>",
+        "\tAlpha paragraph edited from the first tab.",
+        "\tBravo paragraph stays untouched.",
+        "\tCharlie paragraph edited from the second tab.",
+        "\tDelta paragraph stays untouched.",
+        "</details>",
+      ].join("\n"),
+    );
+
+    it("keeps GitHub sync and suggestions on the default conflict path", () => {
+      const candidate = sf02Toggle.replace(
+        "Delta paragraph stays untouched.",
+        "Delta paragraph edited by agent.",
+      );
+      const current = sf02Toggle.replace(
+        "Alpha paragraph edited from the first tab.",
+        "Alpha paragraph edited from the first tab. A1 A2",
+      );
+      const start = sf02Toggle.indexOf("Delta paragraph stays untouched.");
+
+      expect(
+        rebaseBodyEdit(sf02Toggle, candidate, current, [
+          { start, end: start + "Delta paragraph stays untouched.".length },
+        ]),
+      ).toBeNull();
+
+      expect(mergeBody(sf02Toggle, current, candidate)).toBeNull();
+
+      const baseSession = createSuggestionDraftSession({
+        id: "session-base",
+        baseContent: sf02Toggle,
+        baseRevision: "body:4:sha256:" + "a".repeat(64),
+        startedAt: "2026-12-25T00:00:00.000Z",
+      });
+      const nextSession = createSuggestionDraftSession({
+        id: "session-next",
+        baseContent: current,
+        baseRevision: "body:5:sha256:" + "b".repeat(64),
+        startedAt: "2026-12-25T00:00:05.000Z",
+      });
+      const ops = suggestionDraftOperations(baseSession, candidate);
+      const firstOp = itemAt(ops, 0);
+      expect(firstOp).toBeDefined();
+      const entries = new Map<string, SuggestionPersistenceEntry>();
+      if (firstOp !== undefined) {
+        entries.set(suggestionOperationKey(firstOp), {
+          idempotencyKey: "idem-toggle-1",
+          suggestion: {
+            id: "sug-toggle-1",
+            status: "pending",
+            revision: 1,
+          } as SuggestionPersistenceEntry["suggestion"],
+          operation: firstOp,
+        });
+      }
+      expect(
+        carryOwnSuggestions({
+          session: baseSession,
+          draft: candidate,
+          next: nextSession,
+          entries,
+          latest: () => ({ status: "pending", revision: 1 }),
+        }),
+      ).toBeNull();
+    });
+
+    const optIn = (
+      base: string,
+      candidate: string,
+      current: string,
+      authored: BodyTextRange[] = [],
+    ) =>
+      rebaseBodyEdit(base, candidate, current, authored, {
+        rebaseContainers: true,
+      });
+
+    const agent = sf02Toggle.replace(
+      "Delta paragraph stays untouched.",
+      "Delta paragraph edited by the agent.",
+    );
+    const tab = sf02Toggle.replace("first tab.", "first tab. A1 A2");
+    const both = agent.replace("first tab.", "first tab. A1 A2");
+
+    it("keeps typing and the agent's edit in different paragraphs of Plan", () => {
+      const start = sf02Toggle.indexOf("Delta paragraph");
+      expect(
+        optIn(sf02Toggle, agent, tab, [
+          { start, end: start + "Delta paragraph stays untouched.".length },
+        ]),
+      ).toBe(both);
+    });
+
+    it("also applies a neighbouring toggle rewrite and an outside paragraph change", () => {
+      const page = (plan: string, note: string, tail: string) =>
+        canonicalizeNfm([plan, toggle("Appendix", note), tail].join("\n"));
+      expect(
+        optIn(
+          page(sf02Toggle, "Note", "Tail"),
+          page(agent, "Note", "New tail"),
+          page(tab, "New note", "Tail"),
+        ),
+      ).toBe(page(both, "New note", "New tail"));
+    });
+
+    function toggle(title: string, ...lines: string[]) {
+      return `<details open>\n<summary>${title}</summary>\n${indent(lines.join("\n"))}\n</details>`;
+    }
+    function indent(text: string) {
+      return text.replace(/^/gm, "\t");
+    }
+    function conflict(base: string, candidate: string, current: string) {
+      expect(
+        optIn(
+          canonicalizeNfm(base),
+          canonicalizeNfm(candidate),
+          canonicalizeNfm(current),
+        ),
+      ).toBeNull();
+    }
+
+    it("keeps row, column and nested list changes in conflict", () => {
+      const table = (...rows: string[]) =>
+        [
+          "<table>",
+          ...rows.map(
+            (row) => `<tr><td>${row.split("|").join("</td><td>")}</td></tr>`,
+          ),
+          "</table>",
+        ].join("\n");
+      const rows = table("Alice|pending", "Mid|x", "Nia|y", "Bob|pending");
+      const approved = rows.replace("pending", "approved");
+      conflict(
+        rows,
+        approved,
+        table("Bob|pending", "Mid|x", "Nia|y", "Alice|pending"),
+      );
+      conflict(rows, approved, rows.replace("Alice", "Bob"));
+      conflict(
+        table("Name|Owner", "|"),
+        table("Name|Owner", "Mail|"),
+        table("Owner|Name", "|"),
+      );
+      conflict(table("R1", "R2"), table("R2"), table("R1"));
+      const list = "- Alice\n\t- pending\n- Bob\n\t- pending";
+      conflict(
+        list,
+        list.replace("pending", "approved"),
+        "- Bob\n\t- pending\n- Alice\n\t- pending",
+      );
+      const columns =
+        "<columns>\n<column>\n\tName\n\tBlankName\n</column>\n<column>\n\tOwner\n\tBlankOwner\n</column>\n</columns>";
+      conflict(
+        columns,
+        columns.replace("BlankName", "Mail"),
+        columns
+          .replace(/Name/g, "Temp")
+          .replace(/Owner/g, "Name")
+          .replace(/Temp/g, "Owner"),
+      );
+    });
+
+    const callout = (name: string) =>
+      `<callout>\n\t${name}\n\tpending\n</callout>`;
+    it.each([
+      callout("Alice"),
+      "> Alice\n\tpending",
+      "<columns>\n<column>\n\tAlice\n\tpending\n</column>\n<column>\n\tRight\n</column>\n</columns>",
+      toggle("Notes", "Alice", "pending").replace(
+        "<details open>",
+        '<details markdown="1" open>',
+      ),
+      toggle("", "Alice", "pending"),
+      toggle("   ", "Alice", "pending"),
+    ])("does not transfer Alice's approval to Bob in %s", (base) => {
+      conflict(
+        base,
+        base.replace("pending", "approved"),
+        base.replace("Alice", "Bob"),
+      );
+    });
+
+    it("refuses copied and swapped callouts across levels, including edited copies", () => {
+      const page = (top: string, nested: string) =>
+        [callout(top), "m", toggle("z", callout(nested), "k")].join("\n");
+      const base = page("Alice", "Bob");
+      conflict(base, base.replace("pending", "approved"), page("Bob", "Bob"));
+      conflict(
+        base,
+        base.replace("pending", "approved"),
+        page("Bob b!", "Alice a!"),
+      );
+      const pair = [callout("Alice"), "m", callout("Bob")].join("\n");
+      conflict(
+        pair,
+        pair.replace("pending", "approved"),
+        pair.replace("Alice", "Bob!"),
+      );
+    });
+
+    it("requires unchanged attributes on both sides", () => {
+      for (const changed of [
+        agent.replace("Plan", "Revised"),
+        agent.replace(" open", ""),
+        agent.replace(" open", ' color="blue" open'),
+      ]) {
+        conflict(sf02Toggle, changed, tab);
+        conflict(sf02Toggle, tab, changed);
+      }
+    });
+
+    it("requires a unique title at every depth in each version", () => {
+      const alice = toggle("Entry", "Alice", "pending");
+      const bob = toggle("Entry", "Bob", "pending");
+      const entries = alice + "\n" + bob;
+      conflict(
+        entries,
+        entries.replace("pending", "approved"),
+        bob + "\n" + alice,
+      );
+      conflict(
+        entries,
+        entries.replace("pending", "approved"),
+        bob + "\n" + bob,
+      );
+      for (const copy of [
+        `<callout>\n${indent(toggle("Plan", "Nested"))}\n</callout>`,
+        toggle("Plan", "Other").replace(
+          "<details open>",
+          '<details markdown="1" open>',
+        ),
+      ]) {
+        const suffix = "\nSpacer\n" + copy;
+        conflict(sf02Toggle + suffix, agent + suffix, tab + suffix);
+        conflict(sf02Toggle + "\nSpacer", agent + suffix, tab + "\nSpacer");
+        conflict(sf02Toggle + "\nSpacer", agent + "\nSpacer", tab + suffix);
+      }
+    });
+
+    const plan = toggle("S", "alpha words", "mid", "beta");
+    const left = plan.replace("alpha words", "Alpha");
+    const right = plan.replace("beta", "Beta");
+
+    it("rejects inserted, removed and moved children even when the final length is unchanged", () => {
+      for (const change of [
+        toggle("S", "alpha words", "mid", "beta", "Done"),
+        toggle("S", "alpha words", "mid"),
+        toggle("S", "alpha words", "beta", "mid"),
+      ]) {
+        conflict(plan, change, left);
+        conflict(plan, left, change);
+      }
+      conflict(toggle("S", "a", "b"), toggle("S", "a"), toggle("S", "b"));
+      conflict(
+        plan,
+        toggle("S", "Done", "alpha words", "mid", "beta"),
+        toggle("S", "alpha words", "mid", "beta", "Done"),
+      );
+    });
+
+    it("never doubles a paragraph moved out twice, even with edits to both copies", () => {
+      const reduced = toggle("S", "mid", "beta");
+      conflict(
+        plan + "\nTail",
+        "alpha words\n" + reduced.replace("beta", "beta two") + "\nTail",
+        reduced + "\nTail\nalpha words",
+      );
+      conflict(
+        plan + "\np\nq\nr",
+        reduced.replace("beta", "beta two") + "\np\nalpha words!\nq\nr",
+        reduced + "\np\nq\nalpha words?\nr",
+      );
+    });
+
+    it("conflicts on overlapping children and on shared changes elsewhere", () => {
+      conflict(plan, left, plan.replace("alpha words", "Another"));
+      conflict(plan, left.replace("mid", "same"), right.replace("mid", "same"));
+      conflict(
+        plan + "\nSpacer\nTail",
+        left + "\nSpacer\nsame",
+        right + "\nSpacer\nsame",
+      );
+      const second = toggle("Extra", "first", "second");
+      conflict(
+        plan + "\n" + second,
+        left + "\n" + second.replace("first", "1"),
+        right + "\n" + second.replace("second", "2"),
+      );
+    });
+
+    it("rejects a block lost or gained both inside and outside", () => {
+      const tail = "\nSpacer\nTail";
+      conflict(plan + tail, right + tail + "\nbeta", left + tail);
+      conflict(
+        plan + tail,
+        plan.replace("beta", "Tail") + "\nSpacer",
+        left + tail,
+      );
+      conflict(plan + tail, right + tail, left + "\nSpacer\nBeta");
+    });
+
+    it("treats a nested toggle as one child", () => {
+      const base = toggle(
+        "Outer",
+        toggle("Inner", "First", "Second"),
+        "Sibling",
+      );
+      const edited = base.replace("First", "One");
+      conflict(base, edited, base.replace("Second", "Two"));
+      expect(optIn(base, edited, base.replace("Sibling", "Other"))).toBe(
+        canonicalizeNfm(edited.replace("Sibling", "Other")),
+      );
+    });
+
+    it("checks the authored range even when the diff keeps a paragraph", () => {
+      const start = plan.indexOf("alpha words");
+      expect(optIn(plan, right, left)).toBe(
+        canonicalizeNfm(left.replace("beta", "Beta")),
+      );
+      expect(
+        optIn(plan, right, left, [{ start, end: plan.indexOf("beta") + 4 }]),
+      ).toBeNull();
+      const page = plan + "\nTail";
+      expect(
+        optIn(page, right + "\nTail", left + "\nTail", [
+          { start, end: page.length },
+        ]),
+      ).toBeNull();
+    });
+
+    it("matches the intended body in 20,000 generated edits, swaps, moves and copies", () => {
+      const random = makeRng(9973);
+      for (let n = 0; n < 20_000; n++) {
+        const title = `Plan ${n}`;
+        const size = 3 + Math.floor(random() * 7);
+        const i = Math.floor(random() * size);
+        const j = (i + 1 + Math.floor(random() * (size - 1))) % size;
+        const lines = Array.from(
+          { length: size },
+          (_, k) => `Line ${n} part ${k}`,
+        );
+        const first = `Agent ${n}`;
+        const second = `Tab ${n}`;
+        const render = (items: string[]) => toggle(title, ...items);
+        const a = [...lines],
+          b = [...lines],
+          merged = [...lines];
+        a[i] = first;
+        b[j] = second;
+        merged[i] = first;
+        merged[j] = second;
+        let base = render(lines);
+        let candidate = render(a);
+        let current = render(b);
+        let expected: string | null = null;
+        const authored: BodyTextRange[] = [];
+        switch (n % 12) {
+          case 0:
+            expected = render(merged);
+            break;
+          case 1: {
+            const extra = toggle(`Extra ${n}`, "Note");
+            base += "\n" + extra + "\nTail";
+            candidate += "\n" + extra + "\nEnd";
+            current += "\n" + extra.replace("Note", "Changed") + "\nTail";
+            expected =
+              render(merged) +
+              "\n" +
+              extra.replace("Note", "Changed") +
+              "\nEnd";
+            break;
+          }
+          case 2: {
+            const copy = toggle(title, "Copy");
+            base += "\n" + copy;
+            candidate += "\n" + copy;
+            current = copy + "\n" + render(lines);
+            break;
+          }
+          case 3:
+            current += "\nSpacer\n" + toggle("Outer", toggle(title, "Copy"));
+            break;
+          case 4:
+            candidate = render([...a, "Added"]);
+            break;
+          case 5:
+            candidate =
+              render(lines.filter((_, k) => k !== i)) + "\nSpacer\n" + first;
+            current = render(b) + "\nSpacer";
+            base += "\nSpacer";
+            break;
+          case 6:
+            b[i] = first;
+            current = render(b);
+            break;
+          case 7:
+            base += "\nSpacer\nTail";
+            candidate += "\nSpacer\nTail";
+            current += "\nSpacer\n" + first;
+            break;
+          case 8:
+            base = toggle("Outer", base);
+            candidate = toggle("Outer", candidate);
+            current = toggle("Outer", current);
+            break;
+          case 9: {
+            const index = random() < 0.5 ? i : j;
+            const text = `Line ${n} part ${index}`;
+            const start = base.indexOf(text);
+            authored.push({ start, end: start + text.length });
+            if (index === i) expected = render(merged);
+            break;
+          }
+          case 10: {
+            const duplicate = `Line ${n} part ${i}`;
+            base = render([...lines, duplicate]);
+            candidate = render([...a, duplicate]);
+            current = render([...b, duplicate]);
+            break;
+          }
+          case 11:
+            candidate = "New head\n" + base + "\nTail";
+            current = "Head\n" + base + "\nNew tail";
+            expected = "New head\n" + base + "\nNew tail";
+            base = "Head\n" + base + "\nTail";
+            break;
+        }
+        expect(optIn(base, candidate, current, authored), `case ${n}`).toBe(
+          expected,
+        );
+      }
+    });
   });
 });
 

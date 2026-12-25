@@ -18,30 +18,22 @@ export const vsCode: OriginalGuide = {
       width: 1760,
       height: 1100,
       alt: "The scheduling project and round-robin.ts in VS Code",
-      caption:
-        "VS Code marks changed lines beside the code and modified files in the file tree.",
     },
     {
       src: "/store-preview/guides/vs-code/d-vs-main.webp",
       alt: "VS Code with a project open.",
-      caption:
-        "VS Code puts the file tree on the left and open files in tabs above the code.",
     },
     {
       src: "/store-preview/guides/vs-code/d-vs-git.webp",
       alt: "Reviewing changes in VS Code.",
-      caption: "Old and new code side by side, before you commit.",
     },
     {
       src: "/store-preview/guides/vs-code/d-vs-debug.webp",
       alt: "Debugging in VS Code.",
-      caption:
-        "The yellow line shows where the program paused. The call stack is on the left.",
     },
     {
       src: "/store-preview/guides/vs-code/d-vs-term.webp",
       alt: "Terminal in VS Code.",
-      caption: "The terminal sits right under your code.",
     },
   ],
   plans:

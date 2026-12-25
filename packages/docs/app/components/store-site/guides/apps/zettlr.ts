@@ -39,17 +39,14 @@ export const zettlr: AppGuide = {
     {
       src: "/store-preview/guides/typora/search-zettlr.webp",
       alt: "Zettlr with a search for the word mountain, showing six matches in four chapters",
-      caption: "Zettlr, one search across four chapters.",
     },
     {
       src: "/store-preview/guides/zettlr/stations-zettlr.webp",
       alt: "Zettlr with a chapter open, showing a table of water levels at five places",
-      caption: "Zettlr on Linux, with a table in a chapter.",
     },
     {
       src: "/store-preview/guides/zettlr/transect-zettlr.webp",
       alt: "Zettlr with a drawing, a diagram and a ring that shows 46 of 50 words written",
-      caption: "Zettlr on Linux, with a drawing, a diagram and a word target.",
     },
   ],
   originalLead: "/store-preview/guides/typora/plan-typora.webp",
@@ -207,14 +204,15 @@ export const zettlr: AppGuide = {
     [
       "We didn’t connect Zotero itself. We didn’t find the map of links that Zettlr’s guide describes. We have no results of our own for PDFs, web pages, Word files or slides saved from Zettlr. What we say about those comes from its guides and its code. Spelling suggestions worked, but we saw none for two sentences with wrong grammar. On a Mac we opened an exhibition plan in the free trial of Typora 1.14.18.",
     ],
-    [
-      "The chapters about the coast are made up. The exhibition is a sample. The prints are real works by Katsushika Hokusai, from ",
-      {
-        text: "The Met’s Open Access collection",
-        href: "https://www.metmuseum.org/art/collection/search/45434",
-      },
-      ".",
-    ],
+  ],
+  credits: [
+    {
+      text: "The chapters about the coast are made up. The exhibition is a sample. The prints are real works by Katsushika Hokusai.",
+    },
+    {
+      text: "Prints: The Met’s Open Access collection",
+      href: "https://www.metmuseum.org/art/collection/search/45434",
+    },
   ],
   questions: [
     [

@@ -15,7 +15,6 @@ import type { AppClip } from "./store-app-clips";
 import { AppDetail } from "./store-apps";
 import { apps, appScreenshots, featuredApps } from "./store-content";
 import { EditorWindows } from "./store-editor-windows";
-import { featuredTiles } from "./store-palettes";
 import { PromoTile } from "./store-tiles";
 import { StoreVideo } from "./store-video";
 
@@ -23,7 +22,10 @@ const { appClip, page } = vi.hoisted(() => ({
   appClip: vi.fn<() => AppClip | undefined>(),
   page: { locale: "en-US" },
 }));
-vi.mock("./store-app-clips", () => ({ appClip }));
+vi.mock("./store-app-clips", async (original) => ({
+  ...(await original<typeof import("./store-app-clips")>()),
+  appClip,
+}));
 vi.mock("@agent-native/core/client/i18n", async (original) => ({
   ...(await original<typeof import("@agent-native/core/client/i18n")>()),
   useLocale: () => ({ locale: page.locale }),
@@ -48,9 +50,8 @@ const clip = {
 
 function photocraft() {
   const app = featuredApps.find(({ id }) => id === "photocraft");
-  const tile = featuredTiles.find(({ item }) => item.id === "photocraft");
-  if (!app || !tile) throw new Error("Missing PhotoCraft listing");
-  return { app, theme: tile.theme, shots: appScreenshots(app) };
+  if (!app) throw new Error("Missing PhotoCraft listing");
+  return { app, shots: appScreenshots(app) };
 }
 
 function renderPage() {
@@ -63,10 +64,10 @@ function renderPage() {
 }
 
 function renderTile(hero: boolean) {
-  const { app, theme } = photocraft();
+  const { app } = photocraft();
   return render(
     <MemoryRouter>
-      <PromoTile app={app} theme={theme} hero={hero} />
+      <PromoTile app={app} hero={hero} />
     </MemoryRouter>,
   ).container;
 }
@@ -90,7 +91,7 @@ it("plays an app’s clip in place of its first picture only", () => {
     expect(page.querySelector(`img[src="${src}"]`)).not.toBeNull();
 });
 
-it("shows the credit for each app clip’s sample under the pictures", async () => {
+it("shows the credit for each app clip’s sample at the bottom of the page", async () => {
   const real =
     await vi.importActual<typeof import("./store-app-clips")>(
       "./store-app-clips",
@@ -108,11 +109,15 @@ it("shows the credit for each app clip’s sample under the pictures", async () 
         <AppDetail app={app} />
       </MemoryRouter>,
     );
+    // oracle-change: Href-less credits (drawDB, SoundCraft) render as text, not a link.
     for (const { maker, href } of [credit, ...(credit.more ?? [])]) {
       const link = [...container.querySelectorAll("a")].find(
         (anchor) => anchor.textContent === maker,
       );
-      expect([app.id, link?.getAttribute("href")]).toEqual([app.id, href]);
+      expect({
+        shown: container.textContent.includes(maker),
+        href: link?.getAttribute("href") ?? null,
+      }).toEqual({ shown: true, href: href ?? null });
     }
     cleanup();
   }
@@ -162,7 +167,11 @@ it.each([false, true])(
     appClip.mockReturnValue(clip);
     const tile = renderTile(hero);
     expect(tile.querySelectorAll("video")).toHaveLength(1);
-    expect(tile.querySelectorAll("img")).toHaveLength(1);
+    // oracle-change: App promo tiles show the app's 52px icon in the text region beside the title and summary, in addition to the picture.
+    expect(tile.querySelectorAll("img")).toHaveLength(2);
+    expect(tile.querySelector('img[width="52"]')?.getAttribute("height")).toBe(
+      "52",
+    );
     expect(tile.querySelector("img")?.getAttribute("src")).toBe(clip.poster);
     // The pause button can’t sit inside a link.
     expect(tile.querySelector("a button")).toBeNull();
@@ -175,6 +184,8 @@ it.each([false, true])(
 it("keeps the Featured card of an app without a clip still", () => {
   const card = renderTile(true);
   expect(card.querySelector("video")).toBeNull();
+  // oracle-change: The app icon sits in the text region beside the title and summary.
+  expect(card.querySelector('img[width="52"]')).not.toBeNull();
   expect(card.querySelector("img")?.getAttribute("src")).toBe(
     photocraft().shots[0]?.src,
   );
@@ -415,4 +426,44 @@ it("keeps the button on show while a clip someone asked for is tried again", asy
   expect(button.hidden).toBe(false);
   await settle(1000);
   expect(moving(videos)).toEqual([true]);
+});
+
+it("opens FigCraft on one picture at a time, with its credits at the bottom", async () => {
+  const real =
+    await vi.importActual<typeof import("./store-app-clips")>(
+      "./store-app-clips",
+    );
+  const app = apps.find(({ id }) => id === "figcraft");
+  if (!app) throw new Error("FigCraft is missing from the Store apps");
+  appClip.mockReturnValue(real.appClip(app));
+  const { container } = render(
+    <MemoryRouter>
+      <AppDetail app={app} />
+    </MemoryRouter>,
+  );
+  const figure = container.querySelector("figure");
+  const thumbnails = container.querySelectorAll<HTMLElement>(
+    "figure button[aria-pressed]",
+  );
+  expect(thumbnails).toHaveLength(5);
+  const cards = thumbnails.item(1);
+  fireEvent.click(cards);
+  expect(cards.getAttribute("aria-pressed")).toBe("true");
+  // oracle-change: Pictures show no text. Their credits and notes are in the list at the bottom.
+  expect(figure?.textContent).toBe("");
+  const resize = thumbnails.item(2);
+  fireEvent.click(resize);
+  expect(resize.getAttribute("aria-pressed")).toBe("true");
+  expect(figure?.textContent).toBe("");
+  const lines = [...container.querySelectorAll("li")].map(
+    (line) => line.textContent,
+  );
+  const cardsLine = lines.find((line) => line.startsWith("2/5"));
+  expect(cardsLine).toContain("horses near Venus, Texas");
+  expect(cardsLine).toContain("store.ownBuild");
+  const resizeLine = lines.find((line) => line.startsWith("3/5"));
+  expect(resizeLine).toContain("Cleveland Museum of Art");
+  expect(resizeLine).toContain("store.ownBuildPointer");
+  expect(cardsLine).not.toContain("store.ownBuildPointer");
+  screen.getByRole("link", { name: "Read our FigCraft review" });
 });

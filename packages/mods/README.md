@@ -60,14 +60,17 @@ npx an-mod@latest zed zed-test-screenshot
 
 The CLI builds **My Editor** from Zed's source, as a separate app with its own settings. It isn't affiliated with Zed. It needs an-mod 0.2.5 or later. Have 16 GB of free disk space. The first install took 20 minutes and up to 13 GB on a standard GitHub Mac with an M-series chip. About 4 GB stay. When a Playwright screenshot test fails, the picture appears under the failing line. Drag across it to compare. Sign-ins and AI keys are saved unencrypted. [Setup steps](../../mods/zed/zed-test-screenshot/README.md). The editor changes are [GPL-3.0-or-later](../../mods/zed/SOURCE.md), not MIT. Reopen it with `npx an-mod@latest open zed`.
 
-### Install Agent Workbench, Canvas or Live Component for VS Code on macOS
+### Install VS Code mods on macOS
 
 The first build takes about 5 minutes. Each command fetches the pinned Code - OSS source, applies the selected mod and runs the build scripts. Add `--plan` to inspect the package first.
 
 ```sh
 npx an-mod@latest vscode vscode-agent-workbench
 npx an-mod@latest vscode vscode-canvas
+npx an-mod@latest vscode vscode-code-move
 npx an-mod@latest vscode vscode-live-component
+npx an-mod@latest vscode vscode-pr-map
+npx an-mod@latest vscode vscode-peel-stack
 ```
 
 [Agent Workbench](../../mods/vscode/vscode-agent-workbench/README.md) puts chat beside the code in a compact dark layout. Press **Command+E** to switch between the editor and Agents windows. Turn off `workbench.agentWorkbench` to go back to VS Code's standard look.
@@ -76,6 +79,12 @@ npx an-mod@latest vscode vscode-live-component
 
 [Canvas](../../mods/vscode/vscode-canvas/README.md) turns tabs into editable cards. Press **Control-Command-M** on Mac or **Ctrl+Alt+Space** elsewhere to open or close the map.
 
+[Watch Code Move](../../mods/vscode/vscode-code-move/README.md) shows moved code traveling to its new file and folds the lines that didn't change. Press **Option+F7** in a diff with several files.
+
+[Pull Request Map](../../mods/vscode/vscode-pr-map/README.md) shows every changed file as a tile. Choose **Pull Request Map: Open Comparison** and enter the address of a public GitHub pull request or two revisions such as `main..HEAD`.
+
+[Peel the Stack](../../mods/vscode/vscode-peel-stack/README.md) shows a stack of pull requests as one diff. Choose **Git: Peel the Stack**, enter one of the pull requests or `main..HEAD`, then pull a number out of the strip to see its own changes.
+
 You can also supply a trusted local package path or a GitHub package path such as `owner/repo/path@commit`. Repeat the command to reuse a completed build. For a managed install, `npx an-mod@latest open vscode` reopens the current mod stack without fetching the package again.
 
 For a Store mod ID, `npx an-mod@latest vscode <mod>` follows the listing. A desktop VS Code source mod targets `microsoft/vscode`. A code-server listing stays with `coder/code-server`. Listings that require Desktop print their Store link. Search with `--repo vscode` to see both, or narrow the results with `--repo microsoft/vscode` or `--repo code-server`.
@@ -83,6 +92,8 @@ For a Store mod ID, `npx an-mod@latest vscode <mod>` follows the listing. A desk
 **VS Code 1.151.1** compiles from source. Have 12 GB free. The first install takes about 5 minutes and uses about 7 GB. It uses Node 24 and the exact pnpm release in its package.json. The CLI checks PATH first and uses npm to cache missing tools. Install the Xcode Command Line Tools for native dependencies. If GitHub limits extension downloads, the editor can still build, but some debuggers may be unavailable.
 
 The CLI builds in a detached worktree and uses a private home for the build. My Code inherits your home, Git configuration and normal macOS keychain behavior. Each install has separate settings, extensions and shared data. For isolated testing only, set `AN_MOD_TEST_PROFILE=1` to use a private home, no global Git configuration and a mock keychain. The launcher checks the built app’s name and bundle ID on every open. The launcher gives an unmodified Code - OSS identity the My Code name, bundle ID and data folders in the build copy. It leaves the original repository and mod branch untouched. It refuses mixed identities, product.overrides.json and any cached build that reverts to stock.
+
+On macOS, My Code keeps user data in `.git/agent-native/vscode/data`. If the editor’s socket path would exceed 103 bytes, a new profile uses `.git/an-vscode` instead. For a linked worktree, look in the shared Git directory. My Code remembers that choice across updates. If an existing profile is too deep or neither path fits, keep the original install and use `--dir <shorter-parent>` for a separate copy. Your settings and backups stay with the original.
 
 ## Apply a mod step by step
 

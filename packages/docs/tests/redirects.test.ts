@@ -216,6 +216,21 @@ function resolveNetlifyRedirect(
 }
 
 describe("netlify redirect rules", () => {
+  // A click inside the site never reaches Netlify, so a redirected address
+  // shows "Page not found" there.
+  it("has no use-case page that links to a redirected address", () => {
+    const rules = readNetlifyRedirects();
+    const text = JSON.stringify(loadSiteContent().useCases);
+    const links = [
+      ...text.matchAll(/\]\(https:\/\/www\.agent-native\.com(\/[^)?#\s]*)/g),
+    ].flatMap((match) => match.at(1) ?? []);
+
+    expect(links).toContain("/docs/what-is-agent-native/");
+    expect(
+      links.filter((pathname) => resolveNetlifyRedirect(rules, pathname)),
+    ).toEqual([]);
+  });
+
   it("never appends a slash directly after a splat", () => {
     const toml = readFileSync(
       new URL("../netlify.toml", import.meta.url),

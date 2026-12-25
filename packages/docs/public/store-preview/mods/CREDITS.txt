@@ -146,12 +146,20 @@ excalidraw-code-window-result.webp
 
 figcraft-simulate-colorblindness.mp4
 figcraft-simulate-colorblindness-result.webp
-  FigCraft with Color vision on our own made-up sales chart. The poster is the finished result from the clip.
+  FigCraft with Color vision on our own made-up travel page. The poster is the finished result from the clip.
+  Photo: Sunset silhouettes a saguaro cactus in the Sonoran Desert, near Marana, north of Tucson, Arizona. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2018703803/
+  Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011630340/
+  Photo: Flowers at the Desert Botanical Garden, Phoenix, Arizona. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011634320/
+  Photo: City at night, Houston, Texas. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2011630476/
 
 figcraft-stress-test-text.mp4
 figcraft-stress-test-text-result.webp
   FigCraft with Stress test text on our own made-up coffee order screen; the shop and prices are made up. The poster is the finished result from the clip.
-  Coffee Pot, Louis Rorimer and Rokesley Shop, about 1910, and Teapot with Begonias, Seifū Yohei III, 1897 to 1914. Cleveland Museum of Art, CC0 (1991.314.1, 2022.168).
+  Coffee Pot, Louis Rorimer and Rokesley Shop, about 1910. Cleveland Museum of Art, CC0 (1991.314.1).
   https://clevelandart.org/art/1991.314.1
 
 openpencil-simulate-colorblindness.mp4
@@ -185,9 +193,11 @@ openpencil-preview-breakpoints-result.webp
   https://clevelandart.org/art/2018.261
 
 photocraft-keep-the-warp.mp4
-photocraft-keep-the-warp-result.webp
+photocraft-keep-the-warp-before.webp
 photocraft-keep-the-warp.webp
-  PhotoCraft with Keep the warp. The poster is the finished result from the clip.
+  Replace Contents on the Sheet layer in PhotoCraft. The replacement is
+  flat without the mod and warped with it. Text layers rasterized for the stills.
+  Both images licensed under https://creativecommons.org/licenses/by/4.0/
   Pictures: Bug Nebula (NGC 6302) by ESA/NASA & Albert Zijlstra, CC BY 4.0, edited.
   https://esahubble.org/images/heic0407a/
   Messier 17 by European Space Agency, NASA, and J. Hester (Arizona State University), CC BY 4.0, edited.

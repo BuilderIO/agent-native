@@ -39,8 +39,6 @@ export const ghostty: AppGuide = {
     {
       src: "/store-preview/guides/warp/ghostty-palette.webp",
       alt: "Ghostty’s command palette open over a Git log, with split typed and matching actions listed",
-      caption:
-        "Type part of a word in Ghostty’s command palette to find an action and learn its shortcut.",
       width: 2600,
       height: 1600,
     },
@@ -218,14 +216,16 @@ export const ghostty: AppGuide = {
       "For Development we counted months with dated public releases from December 2025 through November 2026. Warp shipped in all twelve. Ghostty’s test builds don’t count.",
     ],
     [
-      "The pictures of Ghostty are ours and show the history and status of Git’s own project. We took both Warp pictures ourselves on a rented Mac, while signed out.",
-    ],
-    [
       "Agent-Native, which publishes this review, also makes the Suggest commands mod.",
     ],
     [
       "A Claude model wrote this review, a GPT model edited it, and Gemini and Muse models helped sort the user reviews. Their makers, Anthropic, OpenAI, Google and Meta, all make coding agents that compete with the one in Warp.",
     ],
+  ],
+  credits: [
+    {
+      text: "The pictures of Ghostty are ours and show the history and status of Git’s own project. We took both Warp pictures ourselves on a rented Mac, while signed out.",
+    },
   ],
   original: "warp",
   studies: {},

@@ -1,0 +1,36 @@
+# WordCraft source
+
+The WordCraft web editor built by `mods/build.sh` is a modified build of the
+open-source [WordCraft](https://github.com/storytold/wordcraft) word processor
+(`v0.21.0`, commit `261c6192c03d90fe6de6ca2ccd4beae37f865159`, with
+`storytold/craft-libs` at `21804e1e7e523b7d17d6ad6b80d401eee3e14320`). It is
+not an official ArtCraft product.
+
+WordCraft, `craft-libs`, and `craft-i18n` are dual-licensed under the MIT
+License or the Apache License, Version 2.0 (`MIT OR Apache-2.0`). The local
+patches in this folder are licensed under `MIT OR Apache-2.0` as well, and
+`mods/build.sh` builds and distributes the editor under the MIT License while
+retaining upstream `LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE`,
+`LICENSE-brand.txt`, `ATTRIBUTION.md`, the `craft-fonts` notices, and the
+`craft-i18n` notices.
+
+- Upstream app: https://github.com/storytold/wordcraft
+- Pinned release: `v0.21.0`
+- Pinned revision: `261c6192c03d90fe6de6ca2ccd4beae37f865159`
+- Pinned `craft-fonts` revision: `b076417b5880bd4154bd22f00695b1d28c6bea83`
+- Pinned `craft-i18n` revision: `02f5956811881daad9ea25c87501671b1e140a97`
+- Base patches: `001-web-save-and-export.patch`, `002-hidden-unsaved-document-bar.patch`
+
+## What `001-web-save-and-export.patch` changes
+
+1. Routes web **File > Save As**, **Save as Word Template** (`.dotx` copy), **Export** (all 13 formats), and **Print > Save these pages as PDF** (reading active `print.settings`) through `browser_saves()` / `Files::save` instead of `ask_file(PickRequest::save(...))`.
+2. Allows one browser save at a time across all documents. WordCraft checks for an open save before posting comment drafts. If it refuses another save, copy or export, the revision, reply text and unsaved state stay unchanged. The app checks for an answer before timing out an unanswered save after 15 minutes. Late answers after a timeout are ignored, as are answers for a document closed with **Don't Save**.
+3. Marks a document saved only after a successful, full-fidelity save of the same revision, password and Markdown Source. If you rename a document while a browser save is open, WordCraft keeps the new name and marks the document unsaved until you save under that name. Other open documents with the same browser filename are marked unsaved. Close and Quit wait for an open save, and Quit checks all documents again after each answer.
+4. Applies pending **View > Markdown Source** edits before saving, previewing, printing and processing save results. Preserves the exact Markdown text and clears stale previews when edits cannot be applied. Shows errors on the active File page and logs only fixed categories, including for field updates before printing.
+5. Updates the About dialog description for the modified build per `docs/brand/LICENSE-brand.txt` and adds unit, UI and generated save-sequence tests.
+
+## What `002-hidden-unsaved-document-bar.patch` changes
+
+1. In single-window mode, including the web editor, a bar under the ribbon names the unsaved document hidden by creating, opening, dropping or recovering another document. It counts any other hidden documents with unsaved changes. **Show** returns to the named document. Dismissal applies only to the current group of hidden documents. They remain available in **View > Switch Windows**. Quit checks all open documents for unsaved work, even after dismissal. The standalone web editor uses the same check when you reload or close the tab.
+2. After a switch, save or close, the bar names the most recently opened hidden document with unsaved work. It disappears when none remain. Long filenames are shortened to keep the controls visible. The canvas keeps its widget ID so you can type immediately after opening a new document.
+3. Adds translations for all 29 non-English languages and tests for keyboard shortcuts, focus, narrow windows, multiple documents and localization.

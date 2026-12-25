@@ -79,6 +79,8 @@ export function pendingSaveRetrySnapshot(
     };
   }
 
+  if (result.outcome === "displaced_preserved") return null;
+
   const recovery = result.recoveryDraft;
   if (!recovery) return null;
   return {

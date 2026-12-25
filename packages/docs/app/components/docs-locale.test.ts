@@ -294,6 +294,8 @@ describe("isSiteContentPathname", () => {
     "/articles/actions-work-with-apps/",
     "/use-cases/daily-brief/",
     "/apps/reviews/figcraft/",
+    "/oss-benchmarks/",
+    "/oss-benchmarks/methodology/",
     "/fr-fr/articles/actions-work-with-apps/",
     "/fr-fr/use-cases/daily-brief/",
     "/fr-fr/apps/reviews/figcraft/",

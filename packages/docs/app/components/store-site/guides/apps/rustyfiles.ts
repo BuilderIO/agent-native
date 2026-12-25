@@ -1,3 +1,4 @@
+import { finderNotes, finderPerformance } from "../finder-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -22,28 +23,24 @@ export const rustyfiles: AppGuide = {
     {
       src: "/store-preview/guides/finder/rustyfiles-dual.webp",
       alt: "RustyFiles, a folder of photographs beside the whole project",
-      caption:
-        "RustyFiles keeps the photos in view while you choose a destination. Photos by NASA.",
+      caption: "Photos by NASA.",
     },
     {
       src: "/store-preview/guides/finder/rustyfiles-gallery.webp",
       alt: "RustyFiles, a folder of NASA photographs as large pictures",
-      caption: "RustyFiles shows the NASA photos as a grid of thumbnails.",
+      caption: "Photos by NASA.",
     },
     {
       src: "/store-preview/guides/finder/rustyfiles-zip.webp",
       alt: "RustyFiles, inside a ZIP without unpacking it",
-      caption: "RustyFiles lets you select just one photo inside the ZIP.",
     },
     {
       src: "/store-preview/guides/finder/rustyfiles-rename.webp",
       alt: "RustyFiles, every new name before anything changes",
-      caption: "RustyFiles shows the proposed names beside the originals.",
     },
     {
       src: "/store-preview/guides/finder/rustyfiles-usage.webp",
       alt: "RustyFiles, what takes up the most space",
-      caption: "Larger blocks in RustyFiles show what takes up more space.",
     },
   ],
   headline: "Does it feel at home on a Mac?",
@@ -53,6 +50,7 @@ export const rustyfiles: AppGuide = {
   comparison: "Features",
   tradeoff:
     "RustyFiles lets you check a whole batch of new names before applying them. RustyFiles’ source code shows it can open existing Smart Folders.",
+  performance: finderPerformance.summary,
   compatibility: {
     heading: "Using it beside Finder",
     body: "Both apps show the same folders and the same color tags, so there’s nothing to import, and you can go back to Finder at any time.",
@@ -66,6 +64,7 @@ export const rustyfiles: AppGuide = {
   original: "finder",
   studies: {},
   method: [
+    ...finderNotes.map((note) => [note]),
     [
       "We removed Finder’s Development grade because Apple’s security updates date macOS releases without saying when Finder changed.",
     ],
@@ -85,8 +84,13 @@ export const rustyfiles: AppGuide = {
         text: "issue 4021",
         href: "https://github.com/gelenmedya/rustyfiles/issues/4021",
       },
-      ". Reports include older versions. The photographs in RustyFiles’ pictures are NASA’s.",
+      ". Reports include older versions.",
     ],
+  ],
+  credits: [
+    {
+      text: "The photographs in RustyFiles’ pictures are NASA’s.",
+    },
   ],
   stories: [
     {

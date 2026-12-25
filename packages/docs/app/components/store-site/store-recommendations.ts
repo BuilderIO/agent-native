@@ -43,7 +43,7 @@ const recommendations: Record<string, string> = {
   autocad:
     "Use CADCraft when the shop accepts **standalone DXF drawings**. Keep AutoCAD for DWG delivery or for editing a linked electrical plan in place while viewing the floor plan.",
   solidworks:
-    "SolidCraft’s web version saved **all nine features** of our plate and offers a separate STL export for printing. Keep supplier assemblies in SOLIDWORKS so you can edit their mates. SolidCraft can’t open SLDASM files.",
+    "SolidCraft’s web version kept **all nine features** of our plate and offers a separate STL export for printing. Keep supplier assemblies in SOLIDWORKS so you can edit their mates. SolidCraft can’t open SLDASM files.",
   "substance-3d-painter":
     "Keep Painter for **editable SPP layers**. For a new prop in TextureCraft, check the exported maps in your renderer. In TextureCraft’s web version, our brushstroke showed up in base color while metallic and height stayed uniform.",
   "substance-3d-designer":
@@ -101,7 +101,7 @@ const recommendations: Record<string, string> = {
   "apple-notes":
     "Choose Memos for a private Markdown notebook on your Mac. Keep a separate copy of your attachments. Stay in Apple Notes if you **search inside scans** or share an iCloud checklist.",
   onenote:
-    "Keep **drawings you’ll edit again** in OneNote. For local text notes, NoteCraft’s own Mac app kept our edits. If you sketch in the browser demo, take a screenshot before closing the tab.",
+    "Keep **notebooks you share** in OneNote. For notes of your own, NoteCraft’s own Mac app saves each page in a folder. The Agent-Native version keeps your notes inside the app.",
   typora:
     "Choose StackEdit if you like to check image paths beside the pictures they load. Stay with Typora if you want to **resize tables by dragging** and insert rows directly in the finished table.",
   "google-calendar":

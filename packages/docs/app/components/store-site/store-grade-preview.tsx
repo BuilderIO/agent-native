@@ -4,6 +4,7 @@ import { comparedFiles } from "./guides/formats";
 import {
   fewReports,
   feedbackSummary,
+  reportKinds,
   type Reports,
 } from "./store-community-data";
 import {
@@ -89,7 +90,6 @@ const fileTests: Partial<Record<string, string>> = {
   "vs-code": "{{passed}} of {{total}} extensions we looked for were available.",
 };
 const feedbackColors = ["bg-emerald-300", "bg-amber-200", "bg-rose-300"];
-const feedbackLabels = ["positive", "mixed", "negative"];
 const muted = "text-[var(--b-text-secondary)]";
 const title = "m-0 mb-2 font-medium";
 const line = "m-0 text-sm " + muted;
@@ -471,7 +471,9 @@ function FeedbackPanel({
     ?.reason?.sentence?.replaceAll("'", "’");
   const summary = reports && feedbackSummary(reports);
   if (!reports || !summary?.counts)
-    return <p className={line}>{explanation ?? copy.fewReports}</p>;
+    return (
+      <p className={line}>{explanation ?? summary?.text ?? copy.fewReports}</p>
+    );
   const { counts, text, plus, phoneNote } = summary;
   const sources = reports.sources
     .map(({ label, counts }) => ({
@@ -498,7 +500,7 @@ function FeedbackPanel({
       <div className="grid gap-1.5">
         <p className={line}>
           {text}
-          {": " + list(counts.map((n, i) => n + " " + feedbackLabels[i]))}.
+          {": " + list(counts.map((n, i) => n + " " + reportKinds[i]))}.
         </p>
         {sources[0] && (
           <p className={line}>
@@ -662,8 +664,8 @@ export function gradePanels({
                 .filter(Boolean)
                 .join(" ")
             : (files?.standard ??
-              compatibility?.note ??
               files?.note ??
+              compatibility?.note ??
               about(product.id ? copy.noFiles : copy.reference, product))}
       </p>
     ),
@@ -748,14 +750,20 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
   const since = item && newSince(item);
   // The table at the top of the page says what isn't graded yet.
   const { shown } = gradeCoverage(props.products);
-  // Enough reports for a bar are worth reading before there’s a grade.
+  // The reports are worth reading before there are enough for a grade.
   const bar = props.reports && feedbackSummary(props.reports).counts;
-  const graded = gradePanels(props).filter(({ label, value }) =>
-    value === null
-      ? (label === "User feedback" && bar) ||
-        (label === "Development" && item?.changes)
-      : shown[gradeColumns.findIndex((grade) => grade === label)],
-  );
+  const graded = gradePanels(props)
+    .filter(
+      ({ label }) =>
+        label !== "Performance" ||
+        !props.trials?.some((trial) => trial.pairedGradeNotice),
+    )
+    .filter(({ label, value }) =>
+      value === null
+        ? (label === "User feedback" && bar) ||
+          (label === "Development" && item?.changes)
+        : shown[gradeColumns.findIndex((grade) => grade === label)],
+    );
   if (!graded.length && !since) return null;
   return (
     <div>

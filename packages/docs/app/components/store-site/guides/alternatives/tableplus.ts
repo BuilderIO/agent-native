@@ -3,6 +3,11 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const tableplusAlternatives: AlternativesGuide = {
   slug: "tableplus",
+  credits: [
+    {
+      text: "TablePlus picture: These bars don’t start at zero, so read the axis before you compare them.",
+    },
+  ],
   lead: "Open two tables in free **TablePlus** and you’re out of tabs for the query that joins them. **DBeaver Community** and **DbGate Community** both give you room for all three, but what else changes when you switch?",
   overview:
     "**Choose DBeaver if you keep closing one table to open another.** It also shows PostgreSQL query plans as a tree. **DbGate** includes MongoDB and Redis for free, and previews the SQL for your edits before you save. TablePlus has a tidier window, and you can turn a query result straight into a chart in the Mac app.",
@@ -13,26 +18,20 @@ export const tableplusAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/tableplus/query-tableplus.webp",
         alt: "A query ranking airline routes by revenue in TablePlus, with its results below.",
-        caption:
-          "TablePlus keeps the screen to your tables, your query and the answer.",
       },
       {
         src: "/store-preview/guides/tableplus/edit-tableplus.webp",
         alt: "A flight status changed to Delayed and highlighted in TablePlus.",
-        caption:
-          "TablePlus highlights a changed flight and waits for you to commit it.",
       },
       {
         src: "/store-preview/guides/tableplus/diagram-tableplus.webp",
         alt: "A TablePlus diagram with lines connecting the airline’s tables.",
-        caption:
-          "In TablePlus, follow the line from tickets to bookings to see how the two tables fit together.",
       },
       {
         src: "/store-preview/guides/tableplus/chart-tableplus.webp",
         alt: "A bar chart of revenue by airline route in TablePlus.",
         caption:
-          "TablePlus turns a result into a chart. These bars don’t start at zero, so read the axis before you compare them.",
+          "These bars don’t start at zero, so read the axis before you compare them.",
       },
     ],
     review: {
@@ -128,31 +127,22 @@ export const tableplusAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/tableplus/query-dbeaver.webp",
           alt: "The same airline revenue query and its results in DBeaver.",
-          caption:
-            "DBeaver shows more buttons around the same query and answer.",
         },
         {
           src: "/store-preview/guides/tableplus/diagram-dbeaver.webp",
           alt: "The airline database drawn as a diagram in DBeaver.",
-          caption:
-            "DBeaver’s free diagram shows how the airline tables connect.",
         },
         {
           src: "/store-preview/guides/tableplus/edit-dbeaver.webp",
           alt: "A changed flight status highlighted in DBeaver’s table editor.",
-          caption: "DBeaver marks a changed flight and waits for Save.",
         },
         {
           src: "/store-preview/guides/tableplus/preview-dbeaver.webp",
           alt: "A window in DBeaver showing the SQL for a pending change.",
-          caption:
-            "DBeaver can show you the exact SQL before a change is saved.",
         },
         {
           src: "/store-preview/guides/tableplus/plan-dbeaver.webp",
           alt: "A query plan shown as a tree with costs in DBeaver.",
-          caption:
-            "DBeaver shows the database’s estimated cost for each step of a query.",
         },
       ],
       review: {
@@ -241,14 +231,10 @@ export const tableplusAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/tableplus/query-dbgate.webp",
           alt: "Airline routes ranked by revenue in DbGate, with the query above the results.",
-          caption:
-            "DbGate keeps your tables, your query and the results in one window.",
         },
         {
           src: "/store-preview/guides/tableplus/diagram-dbgate.webp",
           alt: "The airline database as a diagram in DbGate.",
-          caption:
-            "DbGate’s free diagram shows how the airline tables connect.",
         },
       ],
       review: {

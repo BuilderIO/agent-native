@@ -3,6 +3,14 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const manusAlternatives: AlternativesGuide = {
   slug: "manus",
+  credits: [
+    {
+      text: "Hermes Agent pictures: The suppliers are made up, and a file in the folder described the summary we wanted. We made up this routine and never ran it.",
+    },
+    {
+      text: "OpenClaw pictures: This is OpenClaw’s own example.",
+    },
+  ],
   lead: "Manus says it can keep working on a research job in the cloud while your laptop is closed. **Hermes Agent** and **OpenClaw** run on a computer you choose, so you decide which machine stays on.",
   overview:
     "**Manus shows how to edit slides** before downloading a presentation. **Hermes Agent’s guide covers schedules, chat apps and skills** in the version you install yourself, and **OpenClaw’s guide explains how to schedule recurring work** on a computer you manage. The published version of Hermes Agent already includes schedules and chat apps. The Agent-Native version of OpenClaw leaves out schedules and chat apps.",
@@ -13,7 +21,6 @@ export const manusAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/manus/manus-result.webp",
         alt: "Manus with a list of finished files on the left and a video of two people in a garden on the right",
-        caption: "Manus shows the finished video beside the files it made.",
         source: "https://manus.im/docs/features/video-editor",
         width: 2048,
         height: 1555,
@@ -21,8 +28,6 @@ export const manusAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/manus/manus-models.webp",
         alt: "The Manus model menu with four choices, beside a list of outside model providers you can connect",
-        caption:
-          "Manus lets you pick one of its own models or add a key from another model company.",
         source: "https://manus.im/blog/introducing-manus-flex",
         width: 2060,
         height: 1240,
@@ -30,7 +35,6 @@ export const manusAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/manus/manus-schedule.webp",
         alt: "Manus automation screen with choices for a schedule, a triggered task and an advanced automation",
-        caption: "Manus offers three ways to start a job by itself.",
         source: "https://manus.im/docs/automations",
         width: 2978,
         height: 1638,
@@ -88,9 +92,16 @@ export const manusAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/manus/hermes-agent-suppliers.webp",
           alt: "Hermes Agent with a request to compare three bakery suppliers on the left and the finished summary with a table on the right",
           caption:
-            "Hermes Agent read three suppliers’ quotes and wrote this summary. The suppliers are made up, and a file in the folder described the summary we wanted.",
+            "The suppliers are made up, and a file in the folder described the summary we wanted.",
           width: 1920,
           height: 959,
+        },
+        {
+          src: "/store-preview/guides/manus/hermes-agent-routine.webp",
+          alt: "A Hermes Agent routine called Monday supplier check, set for every Monday at 8:00 AM and not run yet",
+          caption: "We made up this routine and never ran it.",
+          width: 1920,
+          height: 1012,
         },
       ],
       review: {
@@ -157,8 +168,7 @@ export const manusAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/manus/openclaw-chat.webp",
           alt: "OpenClaw with a chat about overdue invoices on the left and a dashboard with a chart and customer list on the right",
-          caption:
-            "OpenClaw’s own example, sending reminders about late invoices and building a page to track them.",
+          caption: "This is OpenClaw’s own example.",
           source: "https://openclaw.ai/",
           width: 1728,
           height: 980,
@@ -166,8 +176,7 @@ export const manusAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/manus/openclaw-trip.webp",
           alt: "OpenClaw chat with a table comparing the cost of Victoria and Vancouver and a later alert that fares dropped",
-          caption:
-            "OpenClaw’s own example, comparing two trips and then watching the fares.",
+          caption: "This is OpenClaw’s own example.",
           source: "https://openclaw.ai/",
           width: 1728,
           height: 980,

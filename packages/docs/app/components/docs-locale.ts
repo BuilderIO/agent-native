@@ -76,7 +76,8 @@ export function routeLocaleFromPathname(
 // switch to it (see usePageLocales for the translated ones). Reviews are
 // English until one is translated; their localized addresses temporarily
 // redirect to the English review, so nothing may offer a switch to them
-// either.
+// either. The benchmark pages exist in English only and have no localized
+// address at all.
 export function isSiteContentPathname(pathname: string) {
   const segments = pathSegments(pathname);
   const rest = docsLocaleFromSegment(segments[0])
@@ -85,6 +86,7 @@ export function isSiteContentPathname(pathname: string) {
   return (
     rest[0] === "articles" ||
     rest[0] === "use-cases" ||
+    rest[0] === "oss-benchmarks" ||
     (rest[0] === "apps" && rest[1] === "reviews")
   );
 }

@@ -3,6 +3,11 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const datagripAlternatives: AlternativesGuide = {
   slug: "datagrip",
+  credits: [
+    {
+      text: "DbGate picture: DbGate shows a query plan as text after you run EXPLAIN yourself. DataGrip and DBeaver draw it as a tree with costs.",
+    },
+  ],
   lead: "**DataGrip** is free for non-commercial use, but a subscription adds up if you only need it for the occasional query at work. Could **DBeaver Community** or **DbGate Community** take its place when you need to change a table or untangle a query?",
   overview:
     "**Both free apps are free for paid work too.** DBeaver covers the most kinds of database, and you can check the SQL behind an edit before you save it. DbGate includes MongoDB for free and writes the matching join from your table links. Keep DataGrip if you often change the structure of a database and want help updating the queries that depend on it.",
@@ -13,31 +18,22 @@ export const datagripAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/datagrip/query-datagrip.webp",
         alt: "DataGrip showing a query that ranks airline routes by revenue, with the results below.",
-        caption:
-          "DataGrip keeps your tables, your query and the answer in one window.",
       },
       {
         src: "/store-preview/guides/datagrip/completion-datagrip.webp",
         alt: "DataGrip suggesting four matching columns while a condition is being typed.",
-        caption: "DataGrip puts matching columns first as you type.",
       },
       {
         src: "/store-preview/guides/datagrip/edit-datagrip.webp",
         alt: "A flight status changed to Delayed and highlighted in DataGrip’s table editor.",
-        caption:
-          "DataGrip highlights a changed flight and waits for you to submit it.",
       },
       {
         src: "/store-preview/guides/datagrip/diagram-datagrip.webp",
         alt: "The tables of an airline database and the links between them, drawn by DataGrip.",
-        caption:
-          "DataGrip draws the airline database so you can see how its tables connect.",
       },
       {
         src: "/store-preview/guides/datagrip/plan-datagrip.webp",
         alt: "A query plan shown as a tree with costs in DataGrip.",
-        caption:
-          "DataGrip shows the steps in a query plan and what the database expects each to cost.",
       },
     ],
     review: {
@@ -136,31 +132,22 @@ export const datagripAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/datagrip/query-dbeaver.webp",
           alt: "The same airline revenue query and its results in DBeaver.",
-          caption:
-            "DBeaver shows more buttons around the same query and answer.",
         },
         {
           src: "/store-preview/guides/datagrip/diagram-dbeaver.webp",
           alt: "The airline database drawn as a diagram in DBeaver.",
-          caption:
-            "DBeaver’s free diagram shows how the airline tables connect.",
         },
         {
           src: "/store-preview/guides/datagrip/edit-dbeaver.webp",
           alt: "A changed flight status highlighted in DBeaver’s table editor.",
-          caption: "DBeaver marks a changed flight and waits for Save.",
         },
         {
           src: "/store-preview/guides/datagrip/preview-dbeaver.webp",
           alt: "A window in DBeaver showing the SQL for a pending change.",
-          caption:
-            "DBeaver can show you the exact SQL before a change is saved.",
         },
         {
           src: "/store-preview/guides/datagrip/plan-dbeaver.webp",
           alt: "A query plan shown as a tree with costs in DBeaver.",
-          caption:
-            "DBeaver shows the database’s estimated cost for each step of a query.",
         },
       ],
       review: {
@@ -261,8 +248,6 @@ export const datagripAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/datagrip/query-dbgate.webp",
           alt: "Airline routes ranked by revenue in DbGate, with the query above the results.",
-          caption:
-            "DbGate keeps your tables, your query and the results in one window.",
         },
         {
           src: "/store-preview/guides/datagrip/plan-dbgate.webp",

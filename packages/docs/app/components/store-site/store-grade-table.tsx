@@ -46,6 +46,7 @@ export const columnTextKeys: Record<string, string> = {
 const statusTextKeys: Record<string, string> = {
   "Not tested": "status.notTested",
   "Not graded": "status.notGraded",
+  "Not compared": "status.notCompared",
   "Can't test yet": "status.cantTestYet",
   "Can’t test yet": "status.cantTestYet",
   "Doesn't apply": "status.doesNotApply",
@@ -173,7 +174,6 @@ export function GradeTable({
     notYetGraded: t("grades.notYetGraded"),
     discontinued: t("grades.noLongerAvailable"),
     doesNotApply: t("grades.doesNotApply"),
-    inTest: t("grades.waitingForFileGrade"),
     setsTheStandard: t("grades.setsTheStandard"),
     borderline: t("grades.borderline"),
     roundOmitted: t("grades.roundOmitted"),
@@ -247,6 +247,7 @@ export function GradeTable({
                   settings: t("grades.levelSettings"),
                 }}
                 columnLabels={columnLabels}
+                unverified={t("features.unverified")}
                 matrixLive={matrixLive}
               />
             ))}
@@ -321,6 +322,7 @@ function Row({
   methodLabel,
   levelLabels,
   columnLabels,
+  unverified,
   matrixLive,
 }: {
   product: GradedProduct;
@@ -331,6 +333,7 @@ function Row({
   methodLabel: string;
   levelLabels: Record<string, string>;
   columnLabels: string[];
+  unverified: string;
   matrixLive?: boolean;
 }) {
   const { id, name, listed, icon, href, pending, cells } = product;
@@ -451,14 +454,19 @@ function Row({
             : plain);
         return (
           <td key={target} className={"p-0" + above + line}>
-            {text &&
-              (!english && target === "#customization" ? (
+            {text ? (
+              !english && target === "#customization" ? (
                 <span className={cls}>{text}</span>
               ) : (
                 <a href={target} className={cls}>
                   {text}
                 </a>
-              ))}
+              )
+            ) : (
+              <span className={"flex min-h-14 items-center px-3 py-2 " + plain}>
+                {unverified}
+              </span>
+            )}
           </td>
         );
       })}

@@ -40,8 +40,6 @@ export const opencode: AppGuide = {
     {
       src: "/store-preview/guides/claude-code/opencode-desktop.webp",
       alt: "OpenCode’s desktop app, with passing tests and a summary on the left and two changed files on the right",
-      caption:
-        "OpenCode’s desktop app shows which files changed to add dark mode and whether the tests passed.",
       source:
         "https://github.com/anomalyco/opencode/tree/dev/services/site/public/brand/screenshots",
       width: 1540,
@@ -306,11 +304,13 @@ export const opencode: AppGuide = {
       ".",
     ],
     [
-      "The screenshots come from the makers and show different projects. Some show earlier models.",
-    ],
-    [
       "Anthropic makes Claude Code and the Claude model that drafted this review. OpenAI’s GPT edited it. Google’s Gemini and Meta’s Muse helped sort user reports. OpenAI, Google and Meta also make coding tools.",
     ],
+  ],
+  credits: [
+    {
+      text: "The screenshots come from the makers and show different projects. Some show earlier models.",
+    },
   ],
   original: "claude-code",
   studies: {},

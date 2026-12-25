@@ -19,13 +19,13 @@ export const opendaw: AppGuide = {
       "You can build a beat in openDAW without installing a synth. **Use the website if you want to play the bass line on a MIDI keyboard.** The Agent-Native version blocks hardware input and keeps its own copy of your projects.",
     good: [
       "**The instruments are free.** Start with a drum pattern and add a bass line using the sounds that come with openDAW.",
-      "**The same studio runs on Linux.** If your class uses a mix of Linux, Mac and Windows computers, everyone can work in the browser. You can take a project with you by exporting a bundle.",
+      "**The same studio runs on Linux.** If your class uses a mix of Linux, Mac and Windows computers, everyone can work in the browser. On the openDAW website, you can export a bundle to take a project with you.",
       "**The tempo can change with the song.** Use tempo automation to slow down the last few bars.",
     ],
     bad: [
       "**Your plug-ins won’t come along.** openDAW can’t load VSTs. It runs WebCLAP plug-ins, which are made for browsers, so look for a replacement before you move a song that leans on one synth.",
       "**The Agent-Native version can’t record a microphone or a MIDI keyboard.** Use the openDAW website when you want to sing or play something in.",
-      "**The website and the Agent-Native version keep separate copies.** The Agent-Native version saves projects in its own profile. Export a project bundle (.odb) before you change computers.",
+      "**The website and the Agent-Native version keep separate copies.** The Agent-Native version saves projects in its own profile. Its Mac app can’t save a project bundle (.odb) until we fix saving.",
     ],
   },
   headline: "Can openDAW replace Ableton Live?",
@@ -51,6 +51,11 @@ export const opendaw: AppGuide = {
       "Ableton Live sets the standard for its own files, so we didn’t measure its A for compatibility.",
     ],
   ],
+  credits: [
+    {
+      text: "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.",
+    },
+  ],
   original: "ableton-live",
   stories: [
     {
@@ -72,7 +77,7 @@ export const opendaw: AppGuide = {
       blocks: [
         {
           text: [
-            "Export a project bundle (.odb). The Agent-Native version keeps your projects and imported sounds in its own profile, separate from the website. Keep the bundle alongside the finished mix so you can edit the notes again.",
+            "On the openDAW website, export a project bundle (.odb). Keep it alongside the finished mix so you can edit the notes again. The Agent-Native version keeps your projects and imported sounds in its own profile, and its Mac app can’t save a bundle until we fix saving.",
           ],
         },
       ],

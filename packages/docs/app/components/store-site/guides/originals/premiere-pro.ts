@@ -9,7 +9,6 @@ export const premierePro: OriginalGuide = {
     {
       src: "/store-preview/guides/premiere-pro/main-premiere-pro.webp",
       alt: "Premiere Pro open with the Arctic Norway travel film",
-      caption: "Premiere Pro. A travel film with titles, crossfades and music.",
       credit: {
         text: "Footage by anotherview, CC BY 3.0",
         href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
@@ -21,7 +20,6 @@ export const premierePro: OriginalGuide = {
     {
       src: "/store-preview/guides/premiere-pro/color-premiere-pro.webp",
       alt: "Premiere Pro with its color tools beside a frozen waterfall",
-      caption: "Premiere Pro. Color controls and scopes beside the shot.",
       credit: {
         text: "Footage by anotherview, CC BY 3.0",
         href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
@@ -33,7 +31,6 @@ export const premierePro: OriginalGuide = {
     {
       src: "/store-preview/guides/premiere-pro/captions-premiere-pro.webp",
       alt: "Premiere Pro with captions on a scene from Tears of Steel",
-      caption: "Premiere Pro. The film’s own subtitles on the timeline.",
       credit: {
         text: "Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0",
         href: "https://mango.blender.org/",
@@ -45,7 +42,6 @@ export const premierePro: OriginalGuide = {
     {
       src: "/store-preview/guides/premiere-pro/audio-premiere-pro.webp",
       alt: "Premiere Pro with its audio mixer open",
-      caption: "Premiere Pro. The mixer and the sound on the timeline.",
       credit: {
         text: "Footage by anotherview, CC BY 3.0. Music from Frost Waltz by Kevin MacLeod, CC BY 4.0",
         href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",

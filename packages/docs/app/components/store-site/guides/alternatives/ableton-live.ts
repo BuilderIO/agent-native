@@ -3,6 +3,18 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const abletonLiveAlternatives: AlternativesGuide = {
   slug: "ableton-live",
+  credits: [
+    {
+      text: "Helio picture: This short tune comes with Helio.",
+    },
+    {
+      text: "Picture: Ableton",
+      href: "https://www.ableton.com/en/press/",
+    },
+    {
+      text: "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.",
+    },
+  ],
   lead: "In Ableton Live you can try a dozen bass lines against the same drum loop before you decide which one belongs in the song. **How much of that freedom do you get for free** with openDAW in a browser or Helio on a grid of notes?",
   overview:
     "Choose openDAW to build a beat with the instruments it comes with. Choose Helio to write a melody and see which notes fit the chords. **Keep Ableton Live if you piece together a vocal from several takes or play a set built around VST plug-ins.**",
@@ -18,7 +30,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/ableton-live/ableton-live-main.webp",
         alt: "Session View in Ableton Live 12, with a grid of colored clips above a chain of devices",
         caption:
-          "Session View in Ableton Live 12.4. Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.",
+          "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.",
         source: "https://www.ableton.com/en/press/",
       },
     ],
@@ -102,7 +114,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
           "**You can change the pace of a song.** Use tempo automation to speed up the last chorus or slow down the ending.",
         ],
         bad: [
-          "**The two editions save songs separately.** Export a project bundle (.odb) before you switch.",
+          "**The two editions save songs separately.** The Agent-Native Mac app can’t save a project bundle (.odb) until we fix saving.",
           "**Use the website to record.** The Agent-Native version blocks microphones and MIDI keyboards. It also leaves out live rooms.",
           "**Your VST synths stay in Live.** openDAW uses WebCLAP plug-ins for browsers. Save an audio copy of any part whose sound you want to keep.",
         ],
@@ -157,14 +169,11 @@ export const abletonLiveAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/ableton-live/helio-main.webp",
           alt: "Four parts in different colors in Helio’s note editor, with A Dorian and A Ionian named along the top",
-          caption:
-            "Helio with the short tune it comes with. The scale is named along the top, and the rows behind the notes change when A Dorian becomes A Ionian.",
+          caption: "This short tune comes with Helio.",
         },
         {
           src: "/store-preview/guides/ableton-live/helio-versions.webp",
           alt: "Helio’s Versions page, with a list of changed tracks on the left and the project’s start on the right",
-          caption:
-            "Helio’s Versions page, with the changed tracks on the left and the start of the project on the right.",
         },
       ],
       review: {

@@ -3,6 +3,11 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const illustratorAlternatives: AlternativesGuide = {
   slug: "illustrator",
+  credits: [
+    {
+      text: "SVG-Edit picture: We changed the tent colors in SVG-Edit.",
+    },
+  ],
   lead: "All three of these apps can fix a simple logo. The trouble starts when a client sends an Illustrator file, or a printer asks for one. VectorCraft gets surprisingly close to Illustrator for everyday drawing. SVG-Edit is all you need to fix a small icon. **Choose by the files you have to hand over, and the rest is easy.**",
   overview:
     "Illustrator and VectorCraft’s web version put the drawing tools on the left and the settings on the right. Both let you hide or lock individual layers. **SVG-Edit opens in your browser with a white canvas and a small strip of tools. It needs an SVG copy of an Illustrator drawing.**",
@@ -90,6 +95,7 @@ export const illustratorAlternatives: AlternativesGuide = {
           "**Going back to Illustrator is the weak spot.** VectorCraft can save .ai, but its makers don’t call that reliable yet.",
           "**It isn’t finished, and its makers say so.** They call it an alpha, about 70% ready for real work. People have reported crashes on its public bug list.",
           "**Drawing tablets are hit and miss.** Its public bug list has reports of pens that don’t click or don’t change the width of a line.",
+          "**Recovery data didn’t save for our large drawing.** In Chrome, VectorCraft’s web version (0.25.3) reported “browser storage is full or turned off” when it tried to save recovery data for our 35 MB drawing. We didn’t test recovery after a crash. In all five rounds, the SVG we saved kept all 19,533 shapes.",
         ],
         clip: {
           src: "/store-preview/guides/illustrator/vectorcraft-sail-clip.mp4?v=a49047375f",
@@ -98,8 +104,6 @@ export const illustratorAlternatives: AlternativesGuide = {
           width: 1280,
           height: 800,
           alt: "VectorCraft with a flat, colorful poster of a sailboat in front of a pale sun. The pointer drags one point of the green sail to the right, the sail fills out over the sun, and then it goes back to its first shape.",
-          caption:
-            "In VectorCraft, drag one point and the sail fills with wind.",
         },
         quotes: [
           {
@@ -156,12 +160,21 @@ export const illustratorAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/apps/svgedit.webp",
           alt: "A poster of a sailboat at sunset in SVG-Edit",
-          caption:
-            "SVG-Edit puts the drawing tools on the left and the colors along the bottom.",
           width: 2560,
           height: 1600,
           credit: {
             text: "Our Tidal poster in SVG-Edit. Screenshot and artwork by Agent-Native.",
+          },
+        },
+        {
+          src: "/store-preview/guides/illustrator/campground-selection-svgedit.webp",
+          alt: "The green front tent of a campground icon selected in SVG-Edit 7.5.0, with the color palette along the bottom",
+          caption: "We changed the tent colors in SVG-Edit.",
+          width: 2388,
+          height: 1648,
+          credit: {
+            text: "Icon: U.S. National Park Service, public domain",
+            href: "https://github.com/nationalparkservice/symbol-library",
           },
         },
       ],

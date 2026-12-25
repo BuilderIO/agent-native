@@ -3,6 +3,11 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const powerpointAlternatives: AlternativesGuide = {
   slug: "powerpoint",
+  credits: [
+    {
+      text: "Open Slide picture: This is Open Slide’s Agent-Native version, in our own screenshot.",
+    },
+  ],
   lead: "Is your next presentation a new talk or an update to last year’s slides? We compared **DeckCraft** and **Open Slide** with **PowerPoint** to see how much work each would save you.",
   overview:
     "**DeckCraft opens and saves PPTX files.** Its Mac app puts the tabs, thumbnails and speaker notes where PowerPoint users expect them. Open Slide suits a new talk, especially if you already use Claude Code or Codex.",
@@ -13,32 +18,27 @@ export const powerpointAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/powerpoint/galaxy-powerpoint.webp",
         alt: "A galaxy slide from a NASA talk in PowerPoint for Mac, with the ribbon on top, thumbnails on the left and notes below.",
-        caption:
-          "PowerPoint keeps the ribbon on top, slide thumbnails on the left and your notes under the slide. Our own screenshot.",
+        caption: "Our own screenshot.",
       },
       {
         src: "/store-preview/guides/powerpoint/cover-powerpoint.webp",
         alt: "The cover of the NASA talk in PowerPoint for Mac.",
-        caption:
-          "PowerPoint shows the deck’s cover with its picture and speaker notes in place. Our own screenshot.",
+        caption: "Our own screenshot.",
       },
       {
         src: "/store-preview/guides/powerpoint/edit-powerpoint.webp",
         alt: "The title of the galaxy slide selected in PowerPoint for Mac, with its font shown in the ribbon.",
-        caption:
-          "Click any text and PowerPoint shows its font and size in the ribbon above. Our own screenshot.",
+        caption: "Our own screenshot.",
       },
       {
         src: "/store-preview/guides/powerpoint/sorter-powerpoint.webp",
         alt: "All 31 slides of the NASA deck as a grid in PowerPoint for Mac.",
-        caption:
-          "PowerPoint’s slide sorter puts the whole deck in one grid. Our own screenshot.",
+        caption: "Our own screenshot.",
       },
       {
         src: "/store-preview/guides/powerpoint/transitions-powerpoint.webp",
         alt: "The Transitions tab in PowerPoint for Mac with Fade chosen for the galaxy slide.",
-        caption:
-          "PowerPoint’s Transitions tab shows each effect as a small picture. Our own screenshot.",
+        caption: "Our own screenshot.",
       },
     ],
     review: {
@@ -97,34 +97,24 @@ export const powerpointAlternatives: AlternativesGuide = {
         "DeckCraft is a free slide editor that opens PowerPoint files, looks like PowerPoint and saves back to the same format.",
       slides: [
         {
-          src: "/store-preview/guides/powerpoint/galaxy-deckcraft.webp",
-          alt: "The same galaxy slide open in DeckCraft, with tabs across the top and thumbnails on the left.",
-          caption:
-            "DeckCraft keeps thumbnails on the left and speaker notes under the slide.",
+          src: "/store-preview/apps/deckcraft-clip.webp",
+          alt: "DeckCraft open on a travel slideshow, with thumbnails on the left and the title slide in the middle.",
         },
         {
           src: "/store-preview/guides/powerpoint/cover-deckcraft.webp",
           alt: "The NASA cover slide in DeckCraft.",
-          caption:
-            "DeckCraft keeps the tabs, thumbnails and notes where PowerPoint users expect them.",
         },
         {
           src: "/store-preview/guides/powerpoint/edit-deckcraft.webp",
           alt: "A text box selected on a NASA slide in DeckCraft.",
-          caption:
-            "DeckCraft lets you click into a heading and change it in place.",
         },
         {
           src: "/store-preview/guides/powerpoint/sorter-deckcraft.webp",
           alt: "The NASA deck as a grid of thumbnails in DeckCraft.",
-          caption:
-            "DeckCraft’s slide sorter shows the whole deck, so you can drag slides into a new order.",
         },
         {
           src: "/store-preview/guides/powerpoint/transitions-deckcraft.webp",
           alt: "The Transitions tab in DeckCraft above a NASA slide.",
-          caption:
-            "The Transitions tab in DeckCraft sets how one slide gives way to the next.",
         },
       ],
       review: {
@@ -215,7 +205,7 @@ export const powerpointAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/openslide-review/coast-walk-comment.png",
           alt: "A comment saying Add the meeting point pinned to the title of our Coast walk slide in Open Slide",
           caption:
-            "We pinned a comment to the title of our Coast walk slide in Open Slide’s Agent-Native version. Our own screenshot.",
+            "This is Open Slide’s Agent-Native version. Our own screenshot.",
           credit: {
             text: "Photo: Carol M. Highsmith Archive, Library of Congress. Cropped and tinted blue.",
             href: "https://www.loc.gov/item/2013632217/",

@@ -16,6 +16,10 @@ import {
   studyMarkdown,
 } from "../components/store-site/guides/markdown";
 import type { AppGuide } from "../components/store-site/guides/types";
+import {
+  reviewsDirectory,
+  reviewsDirectoryMarkdown,
+} from "../components/store-site/reviews-directory";
 import { alternatives } from "../components/store-site/store-alternatives-data";
 import {
   feedbackFor,
@@ -24,7 +28,7 @@ import {
 } from "../components/store-site/store-community-data";
 import { questionsFor } from "../components/store-site/store-comparison-questions";
 import { editorPrice } from "../components/store-site/store-comparison-sources";
-import { storeApps } from "../components/store-site/store-content";
+import { isPaused, storeApps } from "../components/store-site/store-content";
 import { dataDate } from "../components/store-site/store-data-date";
 import { developmentMarkdown } from "../components/store-site/store-development";
 import { withoutQuickTasks } from "../components/store-site/store-fieldwork";
@@ -181,7 +185,13 @@ export function buildReviewPages(
   guideScore: typeof scoreGuide,
   siteUrl: string,
 ) {
-  return reviews.map((review) => {
+  const directory = {
+    path: reviewsDirectory.path,
+    title: reviewsDirectory.title,
+    description: reviewsDirectory.description,
+    markdown: reviewsDirectoryMarkdown(siteUrl),
+  };
+  const pages = reviews.map((review) => {
     const canonical = new URL(review.path, siteUrl);
     const original = reviewOriginal(review);
     const windows = review.pairs?.windows ?? [review.window, original.window];
@@ -302,6 +312,17 @@ export function buildReviewPages(
       ]),
       review.feedback,
       ...(review.method ?? []).map(inlineMarkdown),
+      ...(review.credits
+        ? [
+            "## Credits",
+            ...review.credits.map(
+              ({ text, href, license }) =>
+                "- " +
+                (href ? `[${text}](${new URL(href, canonical).href})` : text) +
+                (license ? ` · [License](${license})` : ""),
+            ),
+          ]
+        : []),
       ...(project
         ? [
             "## Development",
@@ -321,7 +342,7 @@ export function buildReviewPages(
       ),
       outside
         ? `[${outside.action}](${outside.href})`
-        : "[Get " + review.name + "](/apps/store/" + review.id + "/)",
+        : `[${isPaused(review.id) ? "View" : "Get"} ${review.name}](/apps/store/${review.id}/)`,
       "## " + reviewCopy.related,
       ...related.map(
         ({ name, path }) => `- [${name}](${new URL(path, canonical).href})`,
@@ -336,4 +357,5 @@ export function buildReviewPages(
       markdown,
     };
   });
+  return [directory, ...pages];
 }

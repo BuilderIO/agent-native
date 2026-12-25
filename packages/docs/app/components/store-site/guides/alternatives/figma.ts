@@ -22,8 +22,6 @@ export const figmaAlternatives: AlternativesGuide = {
         width: 2880,
         height: 1800,
         alt: "A digital wallet web page open in Figma, with pages and layers on the left and page settings on the right",
-        caption:
-          "Figma keeps pages and layers on the left and settings on the right.",
         credit: {
           text: "IT-Wallet by Designers Italia",
           href: wallet,
@@ -35,8 +33,6 @@ export const figmaAlternatives: AlternativesGuide = {
         width: 2880,
         height: 1800,
         alt: "A Download PDF button selected in Figma, with its component settings on the right",
-        caption:
-          "Select a copy of a button in Figma and its options appear in the panel.",
         credit: {
           text: "IT-Wallet by Designers Italia",
           href: wallet,
@@ -48,8 +44,6 @@ export const figmaAlternatives: AlternativesGuide = {
         width: 2880,
         height: 1800,
         alt: "A page heading selected in Figma, with its text style on the right",
-        caption:
-          "Text styles in Figma keep headings the same across a whole product.",
         credit: {
           text: "IT-Wallet by Designers Italia",
           href: wallet,
@@ -115,14 +109,24 @@ export const figmaAlternatives: AlternativesGuide = {
         "FigCraft is a free design app that covers **drawing, prototypes and developer handoff offline**, with no account.",
       slides: [
         clipSlide({
-          src: img + "figcraft-sun-clip.mp4?v=9d686d32b8",
-          poster: img + "figcraft-sun-clip.webp?v=f5d0ac152c",
+          src: img + "figcraft-sun-clip.mp4?v=ff2540fac7",
+          poster: img + "figcraft-sun-clip.webp?v=1c34cedf1e",
           width: 1280,
           height: 800,
           alt: "FigCraft with a flat poster called First light, a yellow sun behind purple hills. The pointer drags the sun up into the sky and then back down behind the hills.",
           caption:
-            "Drag the sun up from behind the hills in FigCraft. This is our own build with mods in it, not an untouched download.",
+            "This is our own build with mods in it, not an untouched download.",
         }),
+        {
+          src: img + "mountain-weather-figcraft.webp?v=1dd550fc2a",
+          width: 2880,
+          height: 1800,
+          alt: "FigCraft with a poster, a programme cover and a ticket side by side, all showing Hokusai’s print of Mount Fuji. The poster is selected, with pages and layers on the left and its size and colors on the right.",
+          credit: {
+            text: "Designs made by us for an invented museum. Art: Katsushika Hokusai, Rain Below the Mountain, early 1830s, The Cleveland Museum of Art, Bequest of James Parmelee, 1940.1002, CC0.",
+            license: "https://creativecommons.org/publicdomain/zero/1.0/",
+          },
+        },
       ],
       review: {
         intro:
@@ -188,7 +192,7 @@ export const figmaAlternatives: AlternativesGuide = {
           height: 1800,
           alt: "OpenPencil with three designs side by side on the canvas: an exhibition programme, a poster and a ticket, all showing Hokusai's print of Mount Fuji. Pages and layers are on the left, design settings on the right.",
           caption:
-            "OpenPencil in the browser with three designs open. This is our own build with our mods in it, not an untouched download. One mod shows: the “PNG 1x · 2x · 3x + SVG” export button.",
+            "This is our own build with our mods in it, not an untouched download. One mod shows: the “PNG 1x · 2x · 3x + SVG” export button.",
           credit: {
             text: "Designs made by us for an invented museum. Art: Katsushika Hokusai, Rain Below the Mountain, early 1830s, The Cleveland Museum of Art, Bequest of James Parmelee, 1940.1002, CC0.",
             license: "https://creativecommons.org/publicdomain/zero/1.0/",
@@ -259,16 +263,14 @@ export const figmaAlternatives: AlternativesGuide = {
           width: 1200,
           height: 750,
           alt: "A fitness website in Agent-Native Design, with layers on the left and a button’s settings on the right",
-          caption:
-            "Agent-Native Design in our own product picture, with layers on the left and settings on the right.",
+          caption: "This is our own product picture.",
         },
         {
           src: "/store-preview/apps/design-2.webp",
           width: 1200,
           height: 750,
           alt: "The same fitness website in Agent-Native Design’s dark theme",
-          caption:
-            "The same page in Agent-Native Design’s dark theme, also our own product picture.",
+          caption: "This is our own product picture.",
         },
       ],
       review: {
@@ -322,6 +324,18 @@ export const figmaAlternatives: AlternativesGuide = {
       text: "IT-Wallet by Designers Italia",
       href: wallet,
       license: "https://creativecommons.org/licenses/by/4.0/",
+    },
+    {
+      text: "Design pictures: This is our own product picture.",
+    },
+    {
+      text: "FigCraft sun clip: This is our own build with mods in it, not an untouched download. We drew the pointer in; it follows the real mouse.",
+    },
+    {
+      text: "OpenPencil Mountain Weather picture: This is our own build with our mods in it, not an untouched download. One mod shows: the “PNG 1x · 2x · 3x + SVG” export button.",
+    },
+    {
+      text: "FigCraft Mountain Weather picture: This is our own build with mods in it, not an untouched download.",
     },
   ],
 };

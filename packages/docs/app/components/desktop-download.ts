@@ -59,12 +59,15 @@ function manifestStorageKey(channel: DesktopReleaseChannel): string {
   return `${MANIFEST_STORAGE_KEY}-${channel}`;
 }
 
+const RELEASES_URL =
+  "https://github.com/BuilderIO/agent-native-desktop-releases/releases";
+
+export function releasesPage(channel: DesktopReleaseChannel) {
+  return channel === "nightly" ? RELEASES_URL : RELEASES_URL + "/latest";
+}
+
 function releaseBase(tag: string) {
-  return (
-    "https://github.com/BuilderIO/agent-native-desktop-releases/releases/download/" +
-    tag +
-    "/"
-  );
+  return RELEASES_URL + "/download/" + tag + "/";
 }
 
 function matchesChannel(manifest: Manifest, channel: DesktopReleaseChannel) {
@@ -295,9 +298,14 @@ export function useDesktopRelease(ready: boolean) {
     setConfirmed(false);
     if (!ready) return;
     let cancelled = false;
-    if (!manifestRequest) setManifest(readCachedManifest(channel));
+    setManifest(null);
     setManifestError(false);
     setMountResolutionError(false);
+    // The saved release can be old, so its links wait until the live one fails or is slow.
+    function fallBack() {
+      setManifest((current) => current ?? readCachedManifest(channel));
+      setManifestError(true);
+    }
     let manifestUrl: string;
     try {
       const latestJsonUrl = `${appBasePath()}${LATEST_JSON_PATH}`;
@@ -307,13 +315,15 @@ export function useDesktopRelease(ready: boolean) {
           : latestJsonUrl;
     } catch (error) {
       if (!(error instanceof WorkspaceAppMountResolutionError)) throw error;
-      setManifestError(true);
+      fallBack();
       setMountResolutionError(true);
       return () => {
         cancelled = true;
       };
     }
 
+    // A late answer still replaces the saved release.
+    const slow = setTimeout(fallBack, 8000);
     const request = manifestRequest
       ? fetch(manifestUrl, { cache: "reload" })
       : fetch(manifestUrl);
@@ -331,10 +341,12 @@ export function useDesktopRelease(ready: boolean) {
         }
       })
       .catch(() => {
-        if (!cancelled) setManifestError(true);
-      });
+        if (!cancelled) fallBack();
+      })
+      .finally(() => clearTimeout(slow));
     return () => {
       cancelled = true;
+      clearTimeout(slow);
     };
   }, [channel, manifestRequest, ready]);
 

@@ -311,7 +311,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   notecraft: {
     alternative: "Microsoft OneNote",
     overview:
-      "NoteCraft is a free, open-source alternative to Microsoft OneNote for sketching beside your notes. Use it as a scratchpad. Save your work elsewhere before refreshing or closing the tab.",
+      "NoteCraft is a free, open-source alternative to Microsoft OneNote for sketching beside your notes. It keeps your notes inside the app on your computer. Keep a second copy of anything important.",
     features: [
       "Keep notes, sketches and references on one page",
       "Place a diagram beside meeting notes",
@@ -636,13 +636,13 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   comfyui: {
     alternative: "Midjourney",
     overview:
-      "ComfyUI is an open-source alternative to Midjourney for building image workflows by joining nodes on a canvas. Your workflows and images stay in a private folder on your Mac, and you choose the model files that power them.",
+      "ComfyUI is an open-source alternative to Midjourney for building image workflows by joining nodes on a canvas. You choose the model files and can see the result on your Mac.",
     features: [
       "Build image workflows by joining nodes on a canvas",
       "Press Run on the starter workflow that needs no model",
       "Generate images from text with your own model files",
       "Edit photos with workflows you design",
-      "Keep workflows and images in a private folder on your Mac",
+      "See the result of each run on your Mac",
     ],
   },
   squoosh: {

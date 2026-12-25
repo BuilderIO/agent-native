@@ -94,6 +94,14 @@ it("publishes a matching app identity and Markdown link only for listed apps", (
       ]),
     }),
   });
+  const zen = "Zen Browser - Make it your own with mods";
+  expect(tags("zen")).toEqual(
+    expect.arrayContaining([
+      { title: zen },
+      { property: "og:title", content: zen },
+      { name: "twitter:title", content: zen },
+    ]),
+  );
   const retired = tags("retired-app");
   expect(retired).toContainEqual({ name: "robots", content: "noindex" });
   expect(retired).not.toContainEqual(

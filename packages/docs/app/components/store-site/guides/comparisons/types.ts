@@ -19,4 +19,6 @@ export type GuideData = {
   questions: Question[];
   takeaway?: string;
   method?: string;
+  /** Labeled companion sources shown with the research links. */
+  links?: { label: string; href: string }[];
 };

@@ -13,24 +13,18 @@ export const vsCodeAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/vs-code/d-vs-main.webp",
         alt: "VS Code with a project open.",
-        caption:
-          "VS Code puts the file tree on the left and open files in tabs above the code.",
       },
       {
         src: "/store-preview/guides/vs-code/d-vs-git.webp",
         alt: "Reviewing changes in VS Code.",
-        caption: "Old and new code side by side, before you commit.",
       },
       {
         src: "/store-preview/guides/vs-code/d-vs-debug.webp",
         alt: "Debugging in VS Code.",
-        caption:
-          "The yellow line shows where the program paused. The call stack is on the left.",
       },
       {
         src: "/store-preview/guides/vs-code/d-vs-term.webp",
         alt: "Terminal in VS Code.",
-        caption: "The terminal sits right under your code.",
       },
     ],
     review: {
@@ -190,25 +184,19 @@ export const vsCodeAlternatives: AlternativesGuide = {
       slides: [
         {
           src: "/store-preview/guides/vs-code/d-zed-main.webp",
-          alt: "Zed with the same project open.",
-          caption:
-            "The icon rail is gone, and the file tree sits on the right.",
+          alt: "Zed open on the scheduling project, with round-robin.ts code in the middle and the project files on the right",
         },
         {
           src: "/store-preview/guides/vs-code/d-zed-git.webp",
           alt: "Reviewing changes in Zed.",
-          caption:
-            "Zed shows changes to the README and the code together, one file below the other.",
         },
         {
           src: "/store-preview/guides/vs-code/d-zed-term.webp",
           alt: "Terminal in Zed.",
-          caption: "Docked under the file you’re working on.",
         },
         {
           src: "/store-preview/guides/vs-code/d-zed-conflict.webp",
           alt: "A merge conflict in Zed.",
-          caption: "Pick a side, or keep both, right in the file.",
         },
       ],
       review: {
