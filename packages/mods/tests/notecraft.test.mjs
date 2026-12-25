@@ -123,6 +123,10 @@ test("NoteCraft 0.0.42 base patch fixes web export and stays within Desktop path
     /notecraft_ui_egui::portable::download_error_message/,
   );
   assert.match(webMainDiff, /self\.app\.export_download_failed\(&message\)/);
+  assert.match(
+    webMainDiff,
+    /self\.app\.take_egui_clipboard_commands\(ui\.ctx\(\)\)/,
+  );
 
   const appDiff = patchSection(patch, "crates/ui-egui/src/app.rs");
   assert.ok(
@@ -139,6 +143,10 @@ test("NoteCraft 0.0.42 base patch fixes web export and stays within Desktop path
   assert.match(appDiff, /fn poll_clipboard_writes\(/);
   assert.match(appDiff, /fn queue_portable_download\(/);
   assert.match(appDiff, /struct PendingCut/);
+  assert.match(appDiff, /struct PendingPaste/);
+  assert.match(appDiff, /pub fn take_egui_clipboard_commands\(/);
+  assert.match(appDiff, /self\.own_modal_open\(\)/);
+  assert.match(appDiff, /fn cut_cancelled_message\(\)/);
   assert.match(
     appDiff,
     /\+        let ctrl_shift = Modifiers::COMMAND \| Modifiers::SHIFT;/,
@@ -158,6 +166,19 @@ test("NoteCraft 0.0.42 base patch fixes web export and stays within Desktop path
   assert.match(
     appDiff,
     /fn container_cut_waits_for_clipboard_write_and_keeps_box_on_failure/,
+  );
+  assert.match(
+    appDiff,
+    /fn same_frame_box_removal_does_not_delete_next_container_on_cut/,
+  );
+  assert.match(
+    appDiff,
+    /fn egui_copy_text_from_title_advances_clipboard_write_and_drops_pending_cut/,
+  );
+  assert.match(appDiff, /fn delayed_cut_drops_when_own_modal_opens/);
+  assert.match(
+    appDiff,
+    /fn delayed_paste_drops_when_page_cell_or_modal_changes/,
   );
   assert.match(appDiff, /fn cmd_shift_z_redoes_in_body_with_mac_modifiers/);
   assert.match(
@@ -205,6 +226,7 @@ test("NoteCraft 0.0.42 base patch fixes web export and stays within Desktop path
   assert.match(clipDiff, /eventPhase/);
   assert.match(clipDiff, /is_latest_write/);
   assert.match(clipDiff, /pub fn write_copy\(/);
+  assert.match(clipDiff, /pub fn advance_generation\(\)/);
   assert.match(clipDiff, /pub fn take_write_result\(\)/);
 
   const eframeEventsDiff = patchSection(
@@ -225,7 +247,8 @@ test("NoteCraft 0.0.42 base patch fixes web export and stays within Desktop path
     containersDiff,
     "001-web-build.patch must patch crates/ui-egui/src/containers.rs",
   );
-  assert.match(containersDiff, /pub cut_container: Option<usize>/);
+  assert.match(containersDiff, /pub struct ContainerCut/);
+  assert.match(containersDiff, /pub cut_container: Option<ContainerCut>/);
 });
 
 test("Desktop finds every NoteCraft mod on 0.0.42 by current and previous patch digests", () => {
