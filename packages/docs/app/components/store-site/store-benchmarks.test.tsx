@@ -17,7 +17,13 @@ import { countedReports } from "./store-community-data";
 import { development } from "./store-development";
 import { guideScore } from "./store-file-results";
 import { display, letterGrade } from "./store-grade";
-import { outsideOverall, rankApps, speedColumnMinimum } from "./store-scoring";
+import {
+  benchmarkFields,
+  defaults,
+  outsideOverall,
+  rankApps,
+  speedColumnMinimum,
+} from "./store-scoring";
 
 afterEach(() => {
   cleanup();
@@ -334,6 +340,20 @@ it("shows speed, feedback and report counts on narrow screens, with the reason f
   const details = below(few.app)?.textContent;
   expect(details).toContain("Too few reports");
   expect(details).toContain(countedReports(few.reports));
+
+  // A written reason shows for every other missing grade too.
+  let explained = 0;
+  const { ranked } = rankApps(rows, defaults);
+  for (const field of ["Compatibility", "Development"] as const)
+    for (const row of ranked) {
+      const sentence = row.reasons?.[field]?.sentence;
+      const missing = row.values[benchmarkFields.indexOf(field)] == null;
+      if (!sentence || !missing) continue;
+      if (field === "Compatibility" && row.compatibility?.note) continue;
+      explained++;
+      expect(below(row.app)?.textContent).toContain(sentence);
+    }
+  expect(explained).toBeGreaterThan(0);
 });
 
 it("shows a written Not graded file status beside the score", () => {

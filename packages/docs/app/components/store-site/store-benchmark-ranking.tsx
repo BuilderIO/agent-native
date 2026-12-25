@@ -6,7 +6,7 @@ import { fewReports } from "./store-community-data";
 import { storeApps } from "./store-content";
 import { Grade, display, gradeStatusLabel } from "./store-grade";
 import { GradeLink } from "./store-grade-preview";
-import { missingReason } from "./store-grade-reasons";
+import { missingReason, type GradeReasons } from "./store-grade-reasons";
 import { GuideQuestion } from "./store-question-columns";
 import {
   benchmarkFields,
@@ -54,7 +54,7 @@ const text = {
   months:
     "Development is the share of recent months with a release. Each app’s page shows its months.",
   open: "See its grades",
-  all: "All grades",
+  all: "All grades for {{app}}",
   files:
     "Some file grades come from small samples. Select a grade to see which files we used.",
 };
@@ -360,8 +360,8 @@ function gradeCell(r: Listed, { field, i }: (typeof everyColumn)[number]) {
           { overall: r.score, cells: [] },
           r.reasons ?? {},
         )
-      : field === "Performance" && value === null
-        ? r.reasons?.[field]
+      : value === null
+        ? r.reasons?.[field as keyof GradeReasons]
         : undefined;
   const fileStatus = r.reasons?.Compatibility?.status;
   const status =
@@ -445,7 +445,7 @@ function NarrowGrades({
                   </span>
                 ))}
             </span>
-            <span className="sr-only">{text.all}</span>
+            <span className="sr-only">{text.all.replace("{{app}}", r.app)}</span>
             <span
               aria-hidden
               className="mt-1.5 me-1 size-2 shrink-0 rotate-45 border-e border-b border-current group-open/grades:mt-2.5 group-open/grades:rotate-[225deg]"
@@ -456,13 +456,16 @@ function NarrowGrades({
               // The line above already shows the grades that stand apart.
               .filter(({ apart, details }) => !apart || details)
               .map((grade) => (
-                <div key={grade.field}>
-                  <div className="flex items-baseline justify-between gap-3">
-                    <dt>{grade.field}</dt>
-                    <dd className="m-0 text-end">{shown(grade)}</dd>
-                  </div>
+                <div
+                  key={grade.field}
+                  className="flex flex-wrap items-baseline justify-between gap-x-3"
+                >
+                  <dt>{grade.field}</dt>
+                  <dd className="m-0 text-end">{shown(grade)}</dd>
                   {grade.details && (
-                    <dd className="m-0 leading-relaxed">{grade.details}</dd>
+                    <dd className="m-0 w-full leading-relaxed">
+                      {grade.details}
+                    </dd>
                   )}
                 </div>
               ))}
