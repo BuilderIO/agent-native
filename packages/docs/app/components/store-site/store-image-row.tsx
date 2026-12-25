@@ -36,15 +36,23 @@ export function ImageRow({
   images,
   wide = false,
   pairs = false,
+  beside = false,
 }: {
   images: RowImage[];
   wide?: boolean | undefined;
   pairs?: boolean | undefined;
+  /** Two thirds of the page, beside its text, so two pictures fit in a row. */
+  beside?: boolean | undefined;
 }) {
   const [open, setOpen] = useState<number | null>(null);
   const opener = useRef<HTMLAnchorElement | null>(null);
-  const across = pairs ? 2 : images.length > 4 ? 3 : images.length;
-  const sizes = `(min-width: 1280px) ${Math.round(1220 / across)}px, ${Math.round(92 / (images.length > 3 ? 2 : across))}vw`;
+  const across =
+    pairs || (beside && images.length > 1)
+      ? 2
+      : images.length > 4
+        ? 3
+        : images.length;
+  const sizes = `(min-width: 1280px) ${Math.round((beside ? 800 : 1220) / across)}px, ${Math.round(92 / (images.length > 3 ? 2 : across))}vw`;
   const shown = open === null ? undefined : images.at(open);
   const move = (by: number) =>
     setOpen((i) => (i === null ? i : (i + by + images.length) % images.length));
@@ -53,7 +61,7 @@ export function ImageRow({
       <div
         className={
           "grid gap-2 sm:gap-4 " +
-          (pairs
+          (pairs || (beside && images.length > 1)
             ? "grid-cols-2"
             : (columns[images.length] ?? "grid-cols-2 sm:grid-cols-3"))
         }

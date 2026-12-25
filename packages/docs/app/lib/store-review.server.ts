@@ -17,6 +17,10 @@ import {
   studiesMarkdown,
   switchingMarkdown,
 } from "../components/store-site/guides/markdown";
+import {
+  reviewPictures,
+  reviewWindows,
+} from "../components/store-site/guides/study-pictures";
 import { switchingFor } from "../components/store-site/guides/switching";
 import type { AppGuide } from "../components/store-site/guides/types";
 import {
@@ -200,11 +204,9 @@ export function buildReviewPages(
   const pages = reviews.map((review) => {
     const canonical = new URL(review.path, siteUrl);
     const original = reviewOriginal(review);
-    const windows = review.pairs?.windows ?? [review.window, original.window];
-    const slides = review.pairs?.slides ?? [
-      ...review.slides,
-      ...original.slides,
-    ];
+    const windows = reviewWindows(review);
+    const pictures = reviewPictures(review);
+    const slides = [...pictures.app, ...pictures.original];
     const outside = outsideApp(review.name);
     const {
       score: row,
