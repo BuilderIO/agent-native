@@ -5,7 +5,6 @@ import {
   wordcraftList,
 } from "../clips";
 import type { AppGuide } from "../types";
-import { wordPerformance } from "../word-performance";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const wordcraft: AppGuide = {
@@ -60,7 +59,6 @@ export const wordcraft: AppGuide = {
   comparison: "Features",
   tradeoff:
     "**You can review changes offline in the desktop app.** WordCraft says that edition can also compare two drafts. If you automate work in Word, check which macros you need. WordCraft says it preserves Word macros but can run only its own.",
-  performance: wordPerformance.summary,
   compatibility: {
     heading: "What does WordCraft keep when you save a Word file?",
     table: {

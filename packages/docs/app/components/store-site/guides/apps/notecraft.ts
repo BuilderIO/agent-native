@@ -92,7 +92,7 @@ export const notecraft: AppGuide = {
   takeaway:
     "**Try NoteCraft’s own desktop app if you mostly type and want local files.** Keep the OneNote originals. NoteCraft skips password-protected sections and page dates, and we found no way to send an editable notebook back.\n\n**Stay with OneNote if you annotate slides or edit together.** An underline that moves by two lines can change the meaning of a note.",
   feedback:
-    "NoteCraft gets a C for Features. In our Desktop test with version 0.0.34, Send Page gave an error, so we couldn’t get a notebook out. The edition we offer also lacks audio recording and section locks.\n\nNoteCraft’s public list of bug reports is never scored, because people go there when something breaks. Bug-report quotes sit outside the user-report count. Wave 8 reports come separately.",
+    "NoteCraft gets a C for Features. In our Desktop test with version 0.0.34, Send Page gave an error, so we couldn’t get a notebook out. The edition we offer also lacks audio recording and section locks.\n\nNoteCraft’s public list of bug reports is never scored, because people go there when something breaks. Bug-report quotes are not included in the user-report count.",
   original: "onenote",
   studies: {},
   stories: [
