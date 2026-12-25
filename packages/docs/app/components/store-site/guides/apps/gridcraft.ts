@@ -177,12 +177,23 @@ export const gridcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "GridCraft’s documentation says you can build treemaps, funnels and waterfalls in it. You can’t set where an axis starts and ends, or add error bars. If a chart is going in front of a client, finish it in Excel.",
+            "Everyday column, line and pie charts work, and GridCraft’s documentation also lists treemaps, funnels and waterfalls. **You can’t set where an axis starts and ends, or add error bars.** If a chart is going in front of a client, check the labels and finish it in Excel.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "GridCraft",
+              src: "/store-preview/apps/gridcraft-2.webp",
+              alt: "A made-up Quarterly Sales Dashboard in GridCraft with a region table, data bars, sparklines, a column chart and a pie chart",
+              width: 2000,
+              height: 1250,
+            },
           ],
         },
       ],
       credit: [
-        "Source: ",
+        "Made-up sales dashboard in GridCraft. Source: ",
         {
           text: "GridCraft’s chart documentation",
           href: "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/chart-parity.md",
