@@ -22,7 +22,10 @@ export const gmail: OriginalGuide = {
       compared:
         "If you want to keep using your Gmail address, Thunderbird and Agent-Native Mail open your existing inbox.",
       free: "The free plan has one address and allows 150 messages a day. Storage starts at 500 MB and can grow to 1 GB if you complete the Mail setup steps.",
-      source: ["Proton’s plan details", "https://proton.me/support/proton-plans"],
+      source: [
+        "Proton’s plan details",
+        "https://proton.me/support/proton-plans",
+      ],
       checked: "December 2026",
       tested: false,
     },
