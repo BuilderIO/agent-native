@@ -2417,34 +2417,15 @@ export const gradeReasons: Partial<
         status: "Too few reports",
       },
     },
-    "LibreOffice Writer": {
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
-    },
+    "LibreOffice Writer": {},
     "Microsoft Word": {
       Development: {
         sentence: "We couldn't check a full year of dated releases for Word.",
         status: "No public record",
       },
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
     },
-    "ONLYOFFICE Document Editor": {
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
-    },
-    WordCraft: {
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
-    },
+    "ONLYOFFICE Document Editor": {},
+    WordCraft: {},
   },
   "reviews/appflowy": {
     AppFlowy: {
@@ -3497,17 +3478,8 @@ export const gradeReasons: Partial<
         sentence: "We couldn't check a full year of dated releases for Word.",
         status: "No public record",
       },
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
     },
-    "ONLYOFFICE Document Editor": {
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
-    },
+    "ONLYOFFICE Document Editor": {},
   },
   "reviews/open-webui": {
     ChatGPT: {
@@ -4090,17 +4062,8 @@ export const gradeReasons: Partial<
         sentence: "We couldn't check a full year of dated releases for Word.",
         status: "No public record",
       },
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
     },
-    WordCraft: {
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
-    },
+    WordCraft: {},
   },
   "reviews/zed": {
     "Visual Studio Code": {

@@ -1,4 +1,5 @@
 import type { AppGuide } from "../types";
+import { wordPerformance } from "../word-performance";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const onlyoffice: AppGuide = {
@@ -51,6 +52,7 @@ export const onlyoffice: AppGuide = {
   comparison: "Features",
   tradeoff:
     "Everyday tools like styles, contents lists, footnotes, tracked changes and PDFs are built in, **while many extras require plugins or online storage.** Citations (Zotero, Mendeley) and grammar checks are plugins, AI help requires your own account or local model, dictation doesn’t work on desktop, and version history applies only to online files.",
+  performance: wordPerformance.summary,
   compatibility: {
     heading: "Can you send ONLYOFFICE files back to someone using Word?",
     table: {
