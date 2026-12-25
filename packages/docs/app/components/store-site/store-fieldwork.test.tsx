@@ -14,6 +14,7 @@ import {
   storeFieldwork,
 } from "../../lib/store-fieldwork.server";
 import { guideScores } from "../../lib/store-report.server";
+import { reviews } from "./guides";
 import { guideData } from "./guides/comparisons";
 import { alternatives } from "./store-alternatives-data";
 import { UserFeedback } from "./store-community";
@@ -388,6 +389,18 @@ it("grades AutoCAD and CADCraft on one heavy drawing and leaves LibreCAD and QCA
   expect(fieldwork?.trial?.runs.map(({ tasks }) => tasks.length)).toEqual([
     4, 4,
   ]);
+  const noteOn = (id: string) =>
+    guideScores(
+      guide,
+      reviews.find((review) => review.id === id),
+    ).originalScores.performanceNote;
+  // AutoCAD’s grade shows in these reviews too, so they say where it’s from.
+  for (const id of ["librecad", "qcad"])
+    expect(noteOn(id)).toBe(
+      "AutoCAD’s speed grade comes from our comparison with CADCraft. We haven’t timed LibreCAD or QCAD.",
+    );
+  expect(noteOn("cadcraft")).toBeUndefined();
+  expect(originalScores.performanceNote).toBeUndefined();
 });
 
 // oracle-change: The Sibelius comparison covers First only, separate from the full product grid.

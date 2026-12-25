@@ -39,7 +39,7 @@ We also saved the moved drawing as DXF. Both apps took well under a second, so t
 - AutoCAD’s toolbar button for Move showed a hint box over the drawing in our first practice, so we used the menu. Opening that menu took under a thousandth of a second. AutoCAD’s grade is the same without it.
 - When you zoom out, AutoCAD glides to the new view, which takes most of its 1.2 seconds. CADCraft jumps there in one step. We left that setting as we found it. Even with no time counted for the glide, AutoCAD would still get a D.
 - CADCraft didn’t show the whole drawing right after opening. It needed one more click to fit it on screen, and that click is counted. AutoCAD showed the whole drawing at once.
-- CADCraft kept working between the steps of the move in round 2, for 1.9 seconds. Added to its time, the middle time and the grades stay the same.
+- CADCraft kept working between the steps of the move in round 2, for 1.9 seconds. Including those 1.9 seconds in round 2 would leave the median and both grades unchanged.
 - Another program removed files on this Mac until 30 seconds before the first input of CADCraft’s round 2. Other programs’ load stayed inside our limit, so the round counts.
 - Our own checks ran during part of opening in both apps, about 8% of the time in AutoCAD and 5% in CADCraft. Taken out, the grades are the same.
 - Counted per click instead of per job, with 0.4 seconds free for the move, AutoCAD gets 33.4, still a D.
