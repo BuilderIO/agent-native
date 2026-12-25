@@ -42,7 +42,7 @@ export const excelAlternatives: AlternativesGuide = {
         "**It goes where you go.** There’s an Excel for Windows, Mac, the web and your phone.",
       ],
       bad: [
-        "**Excel can change your codes.** When we typed MAR1 in Excel for Mac, it became March 1. The code 00123 lost its first two zeros.",
+        "**Excel can change your codes.** In Excel for Mac, MAR1 becomes March 1 and 00123 loses its first two zeros.",
         "**The desktop app costs money.** Microsoft 365 Personal is $9.99 a month. You can use Excel on the web for free.",
         "**Check Windows macros on a Mac.** One Excel user says a workbook that ran on Windows opened on the Mac without running its macros or showing an error.",
       ],

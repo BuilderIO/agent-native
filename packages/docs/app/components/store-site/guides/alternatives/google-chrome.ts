@@ -23,7 +23,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
       href: "https://www.loc.gov/item/2011630340/",
     },
   ],
-  lead: "Which extensions, passwords and tabs can you take with you if you leave **Google Chrome** for **Brave** or **Zen**?",
+  lead: "Which extensions, passwords and tabs can you take with you if you leave **Google Chrome**? Neither **Brave** nor **Zen** syncs through your Google Account, and we haven’t checked whether installed Chrome extensions or their settings transfer to Brave.",
   overview:
     "Brave uses the same extension store as Chrome and blocks third-party ads from the start. Zen gives each project its own space, but needs Firefox add-ons. Neither keeps your tabs and passwords in sync through your Google Account.",
   original: {
@@ -131,7 +131,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
   apps: {
     brave: {
       intro:
-        "An open source browser on the same engine as Chrome, with ad and tracker blocking built in.",
+        "Brave blocks third-party ads by default and lets you install extensions from the Chrome Web Store, according to its guides.",
       good: "**You can keep using the Chrome Web Store.** Brave imports bookmarks and blocks third-party ads and trackers by default. It also offers the original uBlock Origin in its settings.",
       bad: "**Brave has its own sync.** If you want your tabs on your phone, you’ll need Brave there too. One person also reports seeing more checks that they’re human.",
       slides: [
@@ -233,7 +233,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
     },
     zen: {
       intro:
-        "An open source browser built on Firefox, with your tabs down the side and a separate workspace for each project.",
+        "Zen organizes tabs by project in a sidebar, but you’ll need Firefox versions of your Chrome extensions.",
       good: "**Each project gets its own set of tabs.** You can put up to four pages in one window or peek at a link without losing your place.",
       bad: "**Check your extensions and streaming sites first.** Zen needs Firefox add-ons and has no phone app. Zen says Netflix and Prime Video won’t play in the Mac and Windows release we reviewed.",
       slides: [

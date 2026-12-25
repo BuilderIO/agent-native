@@ -15,9 +15,9 @@ const designDocs = "https://www.agent-native.com/docs/template-design-features";
 
 export const figmaAlternatives: AlternativesGuide = {
   slug: "figma",
-  lead: "Your team has a button library, a checkout flow and a client who wants to click through it all. How much of that work can you do for free in **FigCraft**, **OpenPencil** or **Agent-Native Design**, the app we make?",
+  lead: "**FigCraft** lets you link screens into a clickable prototype for free. **OpenPencil** edits Figma files directly. Our **Agent-Native Design** documentation describes building web pages from a prompt, which we haven’t tested.",
   overview:
-    "**FigCraft lets you link screens into a prototype.** OpenPencil edits Figma files directly, but you can’t link screens together. Agent-Native Design builds web pages from a description. Figma has the advantage if your team shares a library across projects.",
+    "Figma has the advantage if your team shares a library across projects. OpenPencil can’t link screens together, and FigCraft’s developer handoff works offline.",
   original: {
     intro:
       "Figma lets a team draw, comment and try out a prototype in **one shared file**.",
@@ -111,7 +111,7 @@ export const figmaAlternatives: AlternativesGuide = {
   apps: {
     figcraft: {
       intro:
-        "FigCraft is a free design app that covers **drawing, prototypes and developer handoff offline**, with no account.",
+        "FigCraft lets you design offline and link screens into a clickable prototype without an account.",
       slides: [
         clipSlide({
           src: img + "figcraft-sun-clip.mp4?v=ff2540fac7",
@@ -196,7 +196,7 @@ export const figmaAlternatives: AlternativesGuide = {
     },
     openpencil: {
       intro:
-        "OpenPencil is a free design app that **works in Figma’s own file format**, so there’s nothing to convert.",
+        "OpenPencil opens and saves Figma’s own file format, so files need no conversion, but you can’t link screens into a prototype.",
       slides: [
         {
           src: img + "mountain-weather-openpencil.webp?v=695a910b36",
@@ -270,7 +270,7 @@ export const figmaAlternatives: AlternativesGuide = {
     },
     design: {
       intro:
-        "Agent-Native Design is our own free, open-source design app. **Its documentation says you describe a screen and an AI agent builds it as a working web page.** We haven’t tested the app for this guide.",
+        "Our open-source app Agent-Native Design promises to turn a description into a working web page, a feature we haven’t tested.",
       slides: [
         {
           src: "/store-preview/apps/design.webp",

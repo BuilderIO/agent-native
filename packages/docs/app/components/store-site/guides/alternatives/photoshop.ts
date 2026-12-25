@@ -13,9 +13,9 @@ export const photoshopAlternatives: AlternativesGuide = {
   ],
   heroNote:
     "Get installs PhotoCraft’s web edition, while most of our editing examples come from the Mac app.",
-  lead: "A Photoshop file can open looking right and still leave you with a headline you can’t edit. **PhotoCraft** and **Compositor** both open layered PSDs for free. What you can still change afterwards, and what a teammate gets back in Photoshop, is where they part company.",
+  lead: "**PhotoCraft** and **Compositor** both open layered PSDs for free, so the question is what stays editable and what a teammate gets back in Photoshop.",
   overview:
-    "**PhotoCraft follows Photoshop’s layout and file habits.** In its Mac app we changed a city name and could still edit the text back in Photoshop. **Compositor gives the picture more room** and suits your own posters on a recent Mac. Plug-ins, actions and clean cutouts of hair and feathers are where Photoshop still leads.",
+    "If you need to send an editable PSD back to Photoshop, check Smart Objects and layout before handing it over. Compositor flattened Smart Objects in the template we checked. PhotoCraft’s Mac app kept text editable in one poster. Get installs the web edition, which we didn’t check for that edit. Photoshop still leads on plug-ins, actions and clean cutouts of hair and feathers.",
   original: {
     intro:
       "Photoshop is Adobe’s subscription photo editor, built around layered PSDs, plug-ins and actions.",
@@ -110,7 +110,7 @@ export const photoshopAlternatives: AlternativesGuide = {
     photocraft: {
       keepsWindow: true,
       intro:
-        "PhotoCraft will feel familiar if you spend your day in Photoshop. Its tools, shortcuts and layer controls cover much of the same ground.",
+        "PhotoCraft keeps Photoshop’s panels, shortcuts and layer controls but is an early alpha without plug-ins.",
       review: {
         intro:
           "Open PhotoCraft and **you’ll find most things where Photoshop puts them**. Try one of your own layered projects first and keep the original: Get installs the web edition, most of our examples come from the Mac app, and PhotoCraft is still in early alpha.",
@@ -222,7 +222,7 @@ export const photoshopAlternatives: AlternativesGuide = {
     compositor: {
       keepsWindow: true,
       intro:
-        "Compositor takes a more Mac-like approach, with less to learn around the canvas. You'll need Apple silicon and macOS 26 or later.",
+        "Compositor gives the canvas more room, but you need an Apple silicon Mac running macOS 26 or later.",
       review: {
         intro: "Compositor is free, and one person maintains it.",
         good: [

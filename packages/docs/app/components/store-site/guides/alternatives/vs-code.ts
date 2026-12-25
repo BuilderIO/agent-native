@@ -3,9 +3,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const vsCodeAlternatives: AlternativesGuide = {
   slug: "vs-code",
-  lead: "VS Code is already free, so what would you gain by switching? Its core is open source, but the app you download from Microsoft adds Microsoft’s own extras and has its own license. **VS Code (OSS)** is built from the open code and gets its extensions from Open VSX, an open alternative to Microsoft’s marketplace. We compared both with **Zed** to see which extensions and shortcuts you could keep.",
+  lead: "VS Code is already free, so the question is what you keep. **VS Code (OSS)** takes extensions from Open VSX instead of Microsoft’s marketplace, and **Zed** is a different editor whose documented import covers font, tab and formatting choices. Check your shortcuts, tasks and extensions before you switch. Opening your files doesn’t tell you whether your setup will carry over.",
   overview:
-    "**VS Code (OSS) keeps the familiar layout** inside Agent-Native. **Zed gives more of the window to your code** and shows several changed files in one scrolling view. Settings and shortcuts can be copied to VS Code (OSS); Zed imports font, tab and formatting choices, but extensions and custom shortcuts do not come along.",
+    "**VS Code (OSS) keeps the familiar layout** inside Agent-Native, and you can host it yourself to reach the same workspace from another device. The code-server guide describes copying settings and shortcuts. We haven’t checked which ones work after the move. **Zed gives more of the window to your code.** Its documentation lists font, tab and formatting choices for import.",
   original: {
     intro:
       "**Microsoft’s free editor** has a catalog that includes tools you won’t find in either alternative, such as Pylance for Python.",
@@ -100,7 +100,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
   apps: {
     "code-server": {
       intro:
-        "**VS Code (OSS) is built on VS Code’s open-source core.** The version in Apps & Mods opens inside Agent-Native.",
+        "VS Code (OSS) keeps the familiar editor layout but uses Open VSX for extensions, where we couldn’t find Pylance.",
       review: {
         intro:
           "**You’ll recognize the layout, menus and settings.** Agent-Native runs code-server on your computer. You can also host it yourself to reach the same workspace from another device.",
@@ -179,7 +179,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
     },
     zed: {
       intro:
-        "**Zed is an open-source desktop editor** with live collaboration and a choice of coding agents.",
+        "Zed puts changes from several files in one scrolling view so you can review them together.",
       slides: [
         {
           src: "/store-preview/guides/vs-code/d-zed-main.webp",

@@ -8,9 +8,9 @@ export const claudeCodeAlternatives: AlternativesGuide = {
       text: "Codex CLI pictures: Codex CLI wrote and ran eight tests with a small AI model on the same Mac. Earlier tries failed, and one broke the shop’s code. The shop is made up. We started Codex CLI in read-only mode, so it asks before it changes a file; one picture already says “Edited”, but we didn’t apply the change.",
     },
   ],
-  lead: "Claude Code, OpenCode and Codex CLI can all edit your project and run its tests. **OpenCode** brings free models and **Codex CLI** brings your ChatGPT plan. The tradeoffs are whether project instructions carry over and where overnight jobs run.",
+  lead: "**OpenCode** offers free models and a choice of providers. **Codex CLI** can use a supported ChatGPT plan, API credit or a local model. Before you switch, check that your project instructions, connected tools and scheduled jobs still work.",
   overview:
-    "In the makers’ screenshots, **Claude Code puts the test it wrote beside the file you’re working on** in VS Code. **OpenCode puts the test results beside the changes** in its desktop app. Codex CLI works in a terminal, and its makers say you can also open a session in its desktop app or on Codex Cloud. You can see what changed without leaving the conversation in any of them.",
+    "All three edit your project, run its tests and show what changed without leaving the conversation. Claude Code can do this beside your file in VS Code, and OpenCode in its desktop app. Codex CLI works in a terminal, and its makers say you can also continue in its desktop app or on Codex Cloud.",
   original: {
     intro:
       "Claude Code is Anthropic’s coding agent for Claude models. You can use it with a paid Claude plan starting with Pro, or pay for API usage.",
@@ -111,7 +111,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
   apps: {
     opencode: {
       intro:
-        "OpenCode is a free, open-source coding agent that works with more than 200 model providers, according to its maker.",
+        "OpenCode is free and open source, and its maker says it works with more than 200 model providers.",
       slides: [
         {
           src: "/store-preview/guides/claude-code/opencode-session.webp",
