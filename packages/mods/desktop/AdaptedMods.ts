@@ -6,6 +6,7 @@ import * as NodePath from "node:path";
 
 import {
   changesBetween,
+  separateLines,
   doesOnly,
   unclearPlace,
   type FileChange,
@@ -23,6 +24,8 @@ export interface AdaptedMod {
   /** A grouped Undo reverses the whole install without touching existing draft edits. */
   combinedDraftPatch?: string;
   standalone?: string;
+  /** The original contribution, before Keep adjusted the surrounding lines. */
+  installedPatch?: string;
   version?: string;
   members?: AdaptedMod[];
   /** What taking it out changes, when it isn't in the source the way it was published. */
@@ -70,6 +73,7 @@ export async function carryAdapted(
         if (without)
           kept.push({
             ...mod,
+            installedPatch: mod.installedPatch ?? mod.patch,
             patch: await repo.patch(without, tree),
             standalone: mod.standalone ?? mod.patch,
           });
@@ -216,7 +220,11 @@ async function replayReceipts(
   let tree = base;
   for (const mod of mods) {
     if (mod.draftPatch) return;
-    const next = await applyTo(repo, tree, mod.patch).catch(patchMismatch);
+    const next = await applyTo(
+      repo,
+      tree,
+      mod.installedPatch ?? mod.patch,
+    ).catch(patchMismatch);
     if (next) tree = next;
     else if (mod.standalone)
       tree = await onBase(repo, base, tree, mod.standalone);
@@ -284,33 +292,89 @@ export function createModComposer<App extends string>({
         // entire patch when constructing the replacement edition.
         const contribution = updating && old?.draftPatch;
         if (contribution && !old.draftRemoval) throw uncertain();
-        const combined =
-          (removing || updating) &&
+        const grouped =
           old &&
           mods.length > 1 &&
           mods.some((mod) => mod.standalone) &&
-          (await replayReceipts(repo, base, mods).catch(patchMismatch)) ===
-            before;
-        // The earlier mod's inverse can leave fragments of the combination.
-        // Reinstall the remaining mods from stock in their original order.
-        const remaining =
-          combined && removing
-            ? await replayReceipts(
-                repo,
-                base,
-                mods.filter((mod) => mod !== old),
-              ).catch(patchMismatch)
+          !mods.some((mod) => mod.draftPatch);
+        const replayed =
+          (removing || updating) && grouped
+            ? await replayReceipts(repo, base, mods).catch(patchMismatch)
             : undefined;
-        const without =
-          remaining ??
-          (removing || updating
-            ? await applyTo(
+        let combined = replayed === before;
+        const remove = async () => {
+          // The inverse of an earlier contribution can strand part of a later
+          // one. Start from the remaining mods and carry the personal delta over.
+          if (removing && grouped) {
+            if (!replayed) throw uncertain();
+            const remaining = await replayReceipts(
+              repo,
+              base,
+              mods.filter((mod) => mod !== old),
+            ).catch(patchMismatch);
+            if (!remaining) throw uncertain();
+            if (combined) return remaining;
+            const kept = await mergeIndependent(
+              repo,
+              replayed,
+              before,
+              remaining,
+            );
+            if (
+              !kept ||
+              !(await doesOnly(
                 repo,
                 before,
-                contribution || (old?.patch ?? item.patch),
-                true,
-              )
-            : before);
+                kept,
+                await changesBetween(repo, replayed, remaining),
+                replayed,
+              ))
+            )
+              throw uncertain();
+            combined = true;
+            return kept;
+          }
+          const patch = contribution || (old?.patch ?? item.patch);
+          const direct = await applyTo(repo, before, patch, true).catch(
+            patchMismatch,
+          );
+          if (direct) return direct;
+          if (
+            removing &&
+            !old?.draftPatch &&
+            !old?.standalone &&
+            mods.length <= 1
+          ) {
+            const installed = await applyTo(repo, base, item.patch).catch(
+              patchMismatch,
+            );
+            if (installed) {
+              const separated = await separateLines(
+                repo,
+                installed,
+                before,
+                base,
+              );
+              if (separated) {
+                combined = true;
+                return separated;
+              }
+              const result = await mergeIndependent(
+                repo,
+                installed,
+                before,
+                base,
+              );
+              if (result) return result;
+            }
+          }
+          throw conflict({
+            modId: id,
+            message: `${name} conflicts with existing changes.`,
+            cause: undefined,
+          });
+        };
+        const without = removing || updating ? await remove() : before;
         const after = removing
           ? without
           : addition
@@ -385,7 +449,23 @@ export function createModComposer<App extends string>({
             if (!out || !whole) return out;
             return only(without, after, others, [...others, source]);
           };
-          if (!combined && !(await certain())) throw uncertain();
+          if (!combined && !(await certain())) {
+            if (
+              !removing ||
+              old?.draftPatch ||
+              old?.standalone ||
+              mods.length > 1
+            )
+              throw uncertain();
+            const installed = await applyTo(repo, base, item.patch).catch(
+              patchMismatch,
+            );
+            if (
+              !installed ||
+              (await separateLines(repo, installed, before, base)) !== without
+            )
+              throw uncertain();
+          }
         }
         for (const [index, mod] of mods.entries()) {
           if (

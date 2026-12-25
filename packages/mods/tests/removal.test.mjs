@@ -641,6 +641,21 @@ it("separates combined receipts in either order, including before removal record
   const legacy = structuredClone(combined);
   for (const entry of legacy.saved.mods) delete entry.removal;
   for (const saved of [combined, legacy]) {
+    const mine = "// my own line\n";
+    const kept = await fixture.edit(saved, {
+      "a.ts": text("classic + tools") + mine,
+    });
+    for (const [first, second] of [
+      [a, b],
+      [b, a],
+    ]) {
+      const one = await run(kept, "remove", first);
+      assert.equal(await read(one), text(second.id) + mine);
+      assert.equal(
+        await read(await run(one, "remove", second)),
+        text("stock") + mine,
+      );
+    }
     for (const extra of [false, true]) {
       const start = extra ? await run(saved, "install", c) : saved;
       for (const [first, second] of [
@@ -659,4 +674,77 @@ it("separates combined receipts in either order, including before removal record
       (error) => !error.unclearPlace && /conflicts/.test(error.message),
     );
   }
+});
+
+it("keeps a new unindented line beside an insertion in both directions", async (t) => {
+  const block = (extra, mine = "") =>
+    "function menu() {\n  start();\n" +
+    mine +
+    "  draw();\n" +
+    extra +
+    "  close();\n}\n";
+  const line = "  highlight();\n";
+  const mine = "// my own note\n";
+  const { indexed, save } = await editor(t, { "a.ts": block("") });
+  const { changesBetween, doesOnly } = await import("../desktop/place.ts");
+  const file = (extra, own) => save({ "a.ts": block(extra, own) });
+  for (const [from, to] of [
+    ["", line],
+    [line, ""],
+  ]) {
+    const changes = await changesBetween(
+      { indexed },
+      await file(from),
+      await file(to),
+    );
+    assert.equal(
+      await doesOnly(
+        { indexed },
+        await file(from, mine),
+        await file(to, mine),
+        changes,
+      ),
+      true,
+    );
+  }
+});
+
+it("checks for newly broken syntax before publishing a removal", async (t) => {
+  const { preservesSyntax } = await import("../desktop/place.ts");
+  const { base, indexed, save } = await editor(t, {
+    "a.ts": "function menu() {}\n",
+  });
+  const broken = await save({ "a.ts": "function menu() {\n" });
+  assert.equal(await preservesSyntax({ indexed }, base, broken), false);
+  assert.equal(await preservesSyntax({ indexed }, broken, base), true);
+});
+
+it("rejects a no-op when the old mod line has moved away", async (t) => {
+  const { alreadyApplied } = await import("../desktop/place.ts");
+  const old = "highlight();\n";
+  const other = "draw();\n";
+  const { base, indexed, save } = await editor(t, { "a.ts": old + other });
+  const target = await save({ "a.ts": other });
+  const moved = await save({ "a.ts": other + old });
+  const done = await save({ "a.ts": other + "// mine\n" });
+  assert.equal(await alreadyApplied({ indexed }, base, target, moved), false);
+  assert.equal(await alreadyApplied({ indexed }, base, target, done), true);
+});
+
+it("places a personal note between two added lines back in the original file", async (t) => {
+  const before = "start();\nend();\n";
+  const mine = "// my note\n";
+  const on = "start();\nfirst();\nsecond();\nend();\n";
+  const app = await editor(t, { "a.ts": before });
+  const item = {
+    id: "highlight",
+    name: "Highlight",
+    patch: await app.patch(before, on),
+  };
+  const installed = await app.run({}, "install", item);
+  const edited = await app.edit(installed, {
+    "a.ts": on.replace("second();", mine + "second();"),
+  });
+  const removed = await app.run(edited, "remove", item);
+  assert.equal(await app.read(removed), "start();\n" + mine + "end();\n");
 });
