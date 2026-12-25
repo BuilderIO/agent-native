@@ -96,9 +96,9 @@ export function EditorPerformance({
                 return (
                   <span
                     key={row.task}
-                    className="grid min-w-0 flex-1 content-start gap-1.5"
+                    className="grid min-w-0 flex-1 grid-rows-[1fr] gap-1.5"
                   >
-                    <span className="mb-0.5 text-xs font-medium">
+                    <span className="mb-0.5 text-xs font-medium whitespace-pre-line">
                       {text.shortLabels?.[row.task] ?? row.task}
                     </span>
                     {row.values.map((value, i) => (
@@ -189,6 +189,11 @@ export function EditorPerformance({
           <DataDate section="performance" />
         </div>
       </details>
+      {text.note && (
+        <p className="mt-0 mb-0 max-w-[74ch] text-sm text-[var(--b-text-secondary)]">
+          {text.note}
+        </p>
+      )}
     </section>
   );
 }

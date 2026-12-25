@@ -436,7 +436,10 @@ function PerformancePanel({
         <tbody>
           {rows.map(({ task, values }) => (
             <tr key={task}>
-              <th scope="row" className="py-1 text-start font-normal">
+              <th
+                scope="row"
+                className="py-1 text-start font-normal whitespace-pre-line"
+              >
                 {taskLabels[task] ?? task}
               </th>
               {values.map((ms, i) => (
