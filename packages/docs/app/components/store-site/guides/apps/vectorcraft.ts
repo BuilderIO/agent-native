@@ -92,6 +92,8 @@ export const vectorcraft: AppGuide = {
   },
   tradeoff:
     "VectorCraft covers logos, icons, posters and maps, with gradient mesh, image tracing and several artboards in one file. It has no review links for clients and can't draw from a written description.",
+  performance:
+    "**VectorCraft was faster at opening the map and at saving it. Turning one island black took similar times.** Opening the map took VectorCraft 3.5 seconds and SVG-Edit 4.6. Turning one island black took VectorCraft 1.1 seconds and SVG-Edit 1.3. Saving the map as an SVG took 1.7 and 2.3 seconds. Both ran in Chrome.",
   compatibility: {
     heading: "Will your Illustrator files open in VectorCraft?",
     table: {
