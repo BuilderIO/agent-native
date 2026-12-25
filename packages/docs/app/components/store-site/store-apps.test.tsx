@@ -506,8 +506,9 @@ it("leads Discover with apps and links directly into a category", () => {
       );
   }
   const picks = (section: Element) =>
-    Array.from(section.querySelectorAll(appPictures), (image) =>
-      image.closest("a")?.pathname,
+    Array.from(
+      section.querySelectorAll(appPictures),
+      (image) => image.closest("a")?.pathname,
     );
   const creativePicks = picks(
     screen.getByRole("region", { name: "store.creative" }),
