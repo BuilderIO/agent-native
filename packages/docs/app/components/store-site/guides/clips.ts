@@ -139,3 +139,27 @@ export const superProductivityTasks: StudyClip = {
   height: 800,
   alt: "Today’s list in Super Productivity with three made-up tasks. The pointer checks off the first task so it moves into Completed Tasks, then unchecks it so it returns to Today.",
 };
+
+export const markmapTree: StudyClip = {
+  src: "/store-preview/apps/markmap-clip.mp4?v=f77a7cde70",
+  poster: "/store-preview/apps/markmap-clip.webp?v=6648066495",
+  width: 1280,
+  height: 800,
+  alt: "Markmap with a Markdown weekend plan on the left and a branching mindmap on the right. Editing items and adding a Sunset swim branch updates the tree live, then undoing the edits and fitting the view returns it to the start.",
+};
+
+export const codeServerEdit: StudyClip = {
+  src: "/store-preview/apps/code-server-clip.mp4?v=f12cc11e6c",
+  poster: "/store-preview/apps/code-server-clip.webp?v=d94766fc9f",
+  width: 1280,
+  height: 800,
+  alt: "A TypeScript file open in VS Code (OSS). Finding the word morning highlights line one, a comment line is typed at the bottom, and deleting that line returns the file to its start.",
+};
+
+export const squooshQuality: StudyClip = {
+  src: "/store-preview/guides/squoosh/squoosh-quality-clip.mp4?v=cd3612a30a",
+  poster: "/store-preview/guides/squoosh/squoosh-quality-clip.webp?v=2c21240ed7",
+  width: 1280,
+  height: 800,
+  alt: "Heceta Head Lighthouse open in Squoosh. Dragging the MozJPEG Quality slider from 75 down to 11 softens the right preview and updates the file size, then dragging it back to 75 restores the picture.",
+};

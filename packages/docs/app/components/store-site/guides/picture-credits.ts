@@ -1136,6 +1136,41 @@ for (const file of [
   });
 }
 
+for (const file of [
+  "/store-preview/apps/markmap-clip.mp4",
+  "/store-preview/apps/markmap-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Markmap",
+    href: "https://github.com/markmap/markmap",
+    suffix:
+      " (MIT) with a made-up weekend plan. We cut the pauses between edits.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/code-server-clip.mp4",
+  "/store-preview/apps/code-server-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "code-server 4.151.0",
+    href: "https://github.com/coder/code-server",
+    suffix: " (MIT) with a made-up sample file. We added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/squoosh/squoosh-quality-clip.mp4",
+  "/store-preview/guides/squoosh/squoosh-quality-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Photo: Heceta Head Lighthouse, Yachats, Oregon. ",
+    maker: "Carol M. Highsmith Archive, Library of Congress",
+    href: "https://www.loc.gov/item/2011630340/",
+    suffix: ", Prints and Photographs Division.",
+  });
+}
+
 /** A credit filed for one `?v=` version wins over the one for the file. */
 export const pictureCredit = (src: string) =>
   credits.get(src) ?? credits.get(src.replace(/\?.*$/, ""));

@@ -1,9 +1,11 @@
 import type { StoreClip } from "../../../../mods/desktop/store/videoPlayback";
 import {
+  codeServerEdit,
   effectcraftIntro,
   excalidrawPlan,
   graphvizEdit,
   hyperframesFilm,
+  markmapTree,
   readestReader,
   solidcraftPlate,
   stackeditNotes,
@@ -22,6 +24,7 @@ import type { App } from "./store-content";
 export type AppClip = StoreClip & { poster: string; alt: string };
 
 const clips: Record<string, AppClip> = {
+  "code-server": codeServerEdit,
   compositor: {
     src: "/store-preview/apps/compositor-clip.mp4?v=13c3516f56",
     poster: "/store-preview/apps/compositor-clip.webp?v=447c8645c4",
@@ -68,6 +71,7 @@ const clips: Record<string, AppClip> = {
     height: 800,
     alt: "A dark photo of the Matterhorn in LightCraft gets brighter as the Exposure slider moves right, then returns to the start.",
   },
+  markmap: markmapTree,
   pdfcraft: {
     src: "/store-preview/apps/pdfcraft-clip.mp4?v=61d74030f2",
     poster: "/store-preview/apps/pdfcraft-clip.webp?v=c4eaa7cd6e",

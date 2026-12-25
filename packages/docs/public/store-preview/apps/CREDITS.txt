@@ -2587,3 +2587,15 @@ Second clip of drawDB, recorded by us on Dec 25, 2026. The poster is the clip's 
 Clip of Super Productivity, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
   /store-preview/apps/super-productivity-clip.mp4, super-productivity-clip.webp, super-productivity-clip-640.webp, super-productivity-clip-960.webp
   Recorded in Super Productivity (MIT, https://github.com/super-productivity/super-productivity) with made-up tasks. We added the pointer and sped up the clip a little.
+
+Clip of Markmap, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
+  /store-preview/apps/markmap-clip.mp4, markmap-clip.webp, markmap-clip-640.webp, markmap-clip-960.webp
+  Recorded in Markmap (MIT, github.com/markmap/markmap) with a made-up weekend plan. We cut the pauses between edits.
+
+Clip of code-server, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
+  /store-preview/apps/code-server-clip.mp4, code-server-clip.webp, code-server-clip-640.webp, code-server-clip-960.webp
+  Recorded in code-server 4.151.0 (MIT, github.com/coder/code-server) with a made-up sample file. We added the pointer.
+
+Second clip of Squoosh, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
+  /store-preview/guides/squoosh/squoosh-quality-clip.mp4, squoosh-quality-clip.webp
+  Recorded in Squoosh (Apache-2.0, squoosh.app). Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division (https://www.loc.gov/item/2011630340/).
