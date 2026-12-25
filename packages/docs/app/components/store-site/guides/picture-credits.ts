@@ -1081,6 +1081,38 @@ credits.set("/store-preview/apps/immich-3.webp", {
   suffix: ".",
 });
 
+// Store listing pictures from our guides. Only the listing’s version has a
+// credit here, because the English guides credit the same files themselves.
+credits.set(
+  "/store-preview/guides/audacity/main-audacity.webp?v=f310e5045c90",
+  {
+    prefix:
+      "Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by ",
+    maker: "Kevin MacLeod",
+    href: "https://incompetech.com/",
+    suffix: ", ",
+    more: [
+      {
+        prefix: "",
+        maker: "CC BY 4.0",
+        href: "https://creativecommons.org/licenses/by/4.0/",
+      },
+    ],
+  },
+);
+credit(
+  "“Expanding Our View”, NASA and STScI",
+  "https://svs.gsfc.nasa.gov/14175",
+  "/store-preview/guides/powerpoint/edit-deckcraft.webp?v=1f86b9dfa22e",
+  "/store-preview/guides/powerpoint/sorter-deckcraft.webp?v=d5dace78210d",
+);
+credit(
+  "Prints by Katsushika Hokusai, from The Met’s Open Access collection",
+  "https://www.metmuseum.org/art/collection/search/45434",
+  "/store-preview/guides/onenote/page-notecraft.webp?v=2414b1994c24",
+  "/store-preview/guides/onenote/checklist-notecraft.webp?v=26984aea91b4",
+);
+
 credits.set("/store-preview/apps/dbeaver.webp?v=0d06dbc19cd9", {
   prefix: "Data: ",
   maker: "Airlines demo database by Postgres Professional",

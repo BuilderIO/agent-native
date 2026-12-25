@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
 
+import { appPictures } from "./store-app-pictures";
 import {
   apps,
   appsInGroup,
@@ -185,6 +186,33 @@ it.each(["calendar", "plannotator"])("shows one picture for %s", (id) => {
   const app = storeApps.find((entry) => entry.id === id);
   if (!app) throw new Error(`Missing ${id} listing`);
   expect(appScreenshots(app)).toHaveLength(1);
+});
+
+it.each([
+  ["audacity", "main-audacity"],
+  ["compositor", "riviera-compositor"],
+  ["deckcraft", "edit-deckcraft"],
+  ["ghostty", "ghostty-splits"],
+  ["notecraft", "page-notecraft"],
+  ["zed", "d-zed-main"],
+])("lists %s with the guide pictures its page describes", (id, first) => {
+  const app = storeApps.find((entry) => entry.id === id);
+  if (!app) throw new Error(`Missing ${id} listing`);
+  const shots = appScreenshots(app);
+  expect(shots.at(0)?.src).toContain(`/${first}.webp`);
+  expect(
+    appPictures(app).map(({ src, width, height }) => ({ src, width, height })),
+  ).toEqual(shots);
+  for (const { src } of shots) {
+    const [path, version] = src.split("?v=");
+    if (!version) continue;
+    const file = new URL("../../../public" + path, import.meta.url);
+    const revision = createHash("sha256")
+      .update(readFileSync(file))
+      .digest("hex")
+      .slice(0, 12);
+    expect(version).toBe(revision);
+  }
 });
 
 it("keeps Meeting Briefs available with its icon and no screenshot", () => {

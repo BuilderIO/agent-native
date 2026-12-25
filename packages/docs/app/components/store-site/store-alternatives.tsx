@@ -543,12 +543,13 @@ const heroDescriptions: Partial<Record<string, string>> = {
   posthog: "An analytics dashboard with active users, trends and a breakdown",
   memos: "A dated feed of notes with a calendar and tags",
   zen: "Two articles open side by side with a vertical tab list",
-  audacity: "A stereo waveform below the playback and recording controls",
+  audacity:
+    "A narrated episode with a colored track each for the narrator, theme, underscore and closing music",
   soundcraft: "Audio clips arranged across color-coded tracks",
   cadcraft: "A technical drawing with the Properties panel on the right",
   filmcraft: "A captioned launch video above a multitrack timeline",
   opencode: "A coding session showing the files changed to add task due dates",
-  zed: "Source code beside a list of commits and a branch graph",
+  zed: "A code file open with the project’s files listed on the right",
   drawdb: "A database diagram with lines linking related columns across tables",
   syncthing: "A shared folder and connected devices with their sync status",
   gridcraft: "A quarterly sales table with column and pie charts",
@@ -572,11 +573,12 @@ const heroDescriptions: Partial<Record<string, string>> = {
   excalidraw: "A flowchart linking sketches, prototypes, feedback and release",
   appflowy: "A Yosemite trip plan with a daily itinerary and a checklist",
   stackedit: "Markdown travel notes beside their formatted preview",
-  notecraft: "A notebook page with headings, lists and an equation",
+  notecraft:
+    "Two Hokusai prints, typed notes and “hang higher” written in red pen on one page",
   openslide: "An operating plan slide with the deck outline and slide settings",
-  compositor: "An image on a gradient background with transform controls",
+  compositor: "A Riviera travel poster with five layers",
   photocraft: "The Great Wave with a Curves adjustment above the layer list",
-  deckcraft: "A slide showing the path from sunlight to an aurora",
+  deckcraft: "A text box selected on a NASA slide",
   solidcraft: "A 3D mounting plate with a raised cylinder and two holes",
   materialcraft:
     "A brick material shown as a node graph, texture and rendered cube",
@@ -585,7 +587,8 @@ const heroDescriptions: Partial<Record<string, string>> = {
   "code-server": "A code editor with a file explorer and a minimap",
   lapce: "A code completion list open below the current line",
   codeedit: "Two source files open side by side",
-  ghostty: "The command palette filtered to copy commands",
+  ghostty:
+    "A Git log on the left, a list of changed files at the top right and git status below it",
 };
 
 const heroMods: Partial<Record<string, { mod: string; alt: string }>> = {
