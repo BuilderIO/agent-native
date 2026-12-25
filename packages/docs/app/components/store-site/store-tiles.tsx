@@ -163,7 +163,7 @@ export function FeatureCard({
     />
   );
   const plain = !video && !image && icon && (
-    <div className="grid size-full place-items-center rounded-[inherit] bg-[color-mix(in_srgb,currentColor_6%,transparent)]">
+    <div className="flex aspect-[16/10] w-full items-center justify-center rounded-[inherit] bg-[color-mix(in_srgb,currentColor_6%,transparent)]">
       {icon}
     </div>
   );
