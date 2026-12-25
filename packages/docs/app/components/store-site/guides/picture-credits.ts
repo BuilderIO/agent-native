@@ -1468,23 +1468,11 @@ for (const file of [
   "/store-preview/apps/actual-budget-clip.webp",
 ]) {
   credits.set(file, {
-    prefix: "Recorded in ",
+    prefix: "Recorded in our own build of ",
     maker: "Actual Budget",
     href: "https://github.com/actualbudget/actual",
     suffix:
       " (MIT) with a made-up Everyday budget account and sample transaction. We added the pointer and trimmed pauses between clicks.",
-  });
-}
-for (const file of [
-  "/store-preview/apps/gridcraft-format-clip.mp4",
-  "/store-preview/apps/gridcraft-format-clip.webp",
-]) {
-  credits.set(file, {
-    prefix: "Header-formatting clip recorded in ",
-    maker: "GridCraft 0.20.0",
-    href: "https://github.com/storytold/gridcraft",
-    suffix:
-      " (MIT or Apache-2.0), web edition, with a made-up Month and Trips sample table. We added the pointer and trimmed pauses between clicks.",
   });
 }
 for (const file of [
@@ -1508,7 +1496,7 @@ for (const file of [
     maker: "Squoosh",
     href: "https://squoosh.app",
     suffix:
-      " (Apache-2.0) with our mods in it, on a made-up harbor-photo.png sample image. Two mods show in the panel: Crop and Limit size. We added the pointer and trimmed pauses between clicks.",
+      " (Apache-2.0) with our mods in it, on a made-up harbor-photo.png sample image. Two mods show in the panel: Crop and Limit size. We added the pointer, trimmed pauses and smoothed the playback.",
   });
 }
 

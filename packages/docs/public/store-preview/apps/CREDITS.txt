@@ -2662,14 +2662,10 @@ Clips of zooming in SoundCraft, rounding corners in FigCraft and changing exposu
 
 actual-budget-clip.mp4
 actual-budget-clip.webp
-  Recorded in Actual Budget (MIT) with a made-up Everyday budget account and sample transaction. We added the pointer and trimmed pauses between clicks.
-
-gridcraft-format-clip.mp4
-gridcraft-format-clip.webp
-  Header-formatting clip recorded in GridCraft 0.20.0 (MIT or Apache-2.0), web edition, with a made-up Month and Trips sample table. We added the pointer and trimmed pauses between clicks.
+  Recorded in our own build of Actual Budget (MIT) with a made-up Everyday budget account and sample transaction. We added the pointer and trimmed pauses between clicks.
 
 Clips of adjusting brightness in PhotoCraft and resizing in Squoosh. Each poster is the clip's first frame.
   /store-preview/guides/photocraft/photocraft-brightness-clip.mp4, photocraft-brightness-clip.webp
   Brightness-slider clip recorded in PhotoCraft (MIT or Apache-2.0), web edition, on a made-up harbor-photo.png sample image. We added the pointer and smoothed the playback.
   /store-preview/guides/squoosh/squoosh-resize-clip.mp4, squoosh-resize-clip.webp
-  Resize clip recorded in our own build of Squoosh (Apache-2.0) with our mods in it, on a made-up harbor-photo.png sample image. Two mods show in the panel: Crop and Limit size. We added the pointer and trimmed pauses between clicks.
+  Resize clip recorded in our own build of Squoosh (Apache-2.0) with our mods in it, on a made-up harbor-photo.png sample image. Two mods show in the panel: Crop and Limit size. We added the pointer, trimmed pauses and smoothed the playback.

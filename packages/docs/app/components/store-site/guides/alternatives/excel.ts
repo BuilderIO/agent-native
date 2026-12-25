@@ -1,4 +1,4 @@
-import { clipSlide, gridcraftEdit, gridcraftFormat } from "../clips";
+import { clipSlide, gridcraftEdit } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -175,7 +175,6 @@ export const excelAlternatives: AlternativesGuide = {
         "A free, open-source spreadsheet that looks **so much like Excel you may check the title bar**.",
       slides: [
         clipSlide(gridcraftEdit),
-        clipSlide(gridcraftFormat),
         {
           src: "/store-preview/interfaces/local-gridcraft.webp",
           alt: "GridCraft with a table of bird counts for eight places, with a total for each place at the end of its row",

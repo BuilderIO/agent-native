@@ -313,14 +313,6 @@ export const actualBudgetRegister: StudyClip = {
   alt: "An empty Everyday register in Actual Budget with a 0.00 balance. Clicking Add New enters a 42.50 payment that updates the balance to -42.50, then deleting the row returns the register to 0.00.",
 };
 
-export const gridcraftFormat: StudyClip = {
-  src: "/store-preview/apps/gridcraft-format-clip.mp4?v=60098db5d4",
-  poster: "/store-preview/apps/gridcraft-format-clip.webp?v=56c2556ceb",
-  width: 1280,
-  height: 800,
-  alt: "A made-up Month and Trips table in GridCraft with the header row selected. Turning Bold on and applying yellow fill highlights cells A1 through C1, then setting No Fill and turning Bold off returns the sheet to the start.",
-};
-
 export const photocraftBrightness: StudyClip = {
   src: "/store-preview/guides/photocraft/photocraft-brightness-clip.mp4?v=aed66d08cf",
   poster:

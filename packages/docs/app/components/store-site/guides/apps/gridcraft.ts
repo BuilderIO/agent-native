@@ -1,4 +1,3 @@
-import { clipSlide, gridcraftFormat } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -32,7 +31,7 @@ export const gridcraft: AppGuide = {
       "**Keep team workbooks in Excel.** GridCraft can’t run Excel macros, refresh Power Query or let two people type in one file.",
     ],
   },
-  slides: [clipSlide(gridcraftFormat)],
+  slides: [],
   headline: "How much of your Excel habit carries over to GridCraft?",
   body: "Most of it. If you know where Conditional Formatting lives in Excel, **you know where it is in GridCraft**. Sheet tabs run along the bottom, and typing = in a cell starts a formula. You won’t find Copilot or OneDrive here. Files stay on your computer.",
   result:
