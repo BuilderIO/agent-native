@@ -243,6 +243,15 @@ export const pdfcraftRotate: StudyClip = {
   caption: "PdfCraft web edition with a made-up three-page PDF.",
 };
 
+export const pdfcraftPageJump: StudyClip = {
+  src: "/store-preview/guides/pdfcraft/pdfcraft-page-jump-clip.mp4?v=3a8fe60593",
+  poster:
+    "/store-preview/guides/pdfcraft/pdfcraft-page-jump-clip.webp?v=f6d72cef5e",
+  width: 1280,
+  height: 800,
+  alt: "PdfCraft’s Organize pages view with a made-up two-page PDF. Clicking the page 2 thumbnail selects it and changes Pages selected from 1 to 2, then clicking page 1 selects that page again.",
+};
+
 export const gridcraftEdit: StudyClip = {
   src: "/store-preview/apps/gridcraft-clip.mp4?v=e5a4745116",
   poster: "/store-preview/apps/gridcraft-clip.webp?v=0a645fc169",

@@ -389,7 +389,7 @@ const frFR = {
         task: "Regroupe les couleurs presque identiques",
         workflow:
           "Sélectionne le cadre à nettoyer et choisis Edit → Merge shades. FigCraft regroupe les couleurs similaires et propose la teinte la plus courante dans chaque groupe. Choisis un autre échantillon si ton système de design en impose un, puis vérifie les groupes avant de fusionner.",
-        alt: "Un tableau financier avec des groupes d'échantillons gris, violets et verts similaires dans le panneau Merge shades.",
+        alt: "Trois rectangles bleus d’exemple sélectionnés dans FigCraft. Le panneau Merge shades affiche 2 teintes similaires (#2563EB cochée) et laisse de côté le bleu plus clair.",
         link: "Comment les designers Figma gèrent les couleurs presque identiques",
       },
       "figcraft-explode-layers": {
@@ -456,12 +456,12 @@ const frFR = {
         link: "Comment les utilisateurs d'Ableton coupent les pauses des clips enregistrés",
       },
       "openpencil-merge-shades": {
-        task: "Unifie les couleurs d'un jeu d'icônes",
+        task: "Unifie les teintes presque identiques des formes sélectionnées",
         workflow:
-          "Sélectionne les cadres d'icônes et choisis Edit → Merge shades. OpenPencil compare les remplissages et contours pleins visibles, puis utilise la teinte la plus fréquente dans chaque groupe. Vérifie les contours sur les arrière-plans. Si une différence subtile était intentionnelle, annule la fusion en une étape.",
+          "Sélectionne les formes et choisis Edit → Merge shades. OpenPencil compare les remplissages et contours pleins visibles, puis utilise la teinte la plus fréquente dans chaque groupe. Si une différence subtile était intentionnelle, annule la fusion en une étape.",
         alt: "Dans OpenPencil, les six arrière-plans d’icônes sélectionnés ont désormais le même gris de remplissage (#404040).",
         detailAlt:
-          "Six icônes de navigation sélectionnées avec des arrière-plans charbon assortis et des contours blancs.",
+          "Trois échantillons Harbor blue sélectionnés dans OpenPencil, unifiés avec un seul remplissage 2563EB.",
         link: "Une discussion Figma sur le nettoyage des couleurs similaires",
       },
       "openpencil-remap-fonts": {

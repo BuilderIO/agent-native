@@ -386,7 +386,7 @@ const esES = {
         task: "Unifica colores casi idénticos",
         workflow:
           "Selecciona el marco que quieres limpiar y elige Edit → Merge shades. FigCraft agrupa los colores similares y sugiere el tono más común de cada grupo. Elige otra muestra si tu sistema de diseño especifica una y revisa los grupos antes de fusionar.",
-        alt: "Un panel financiero con grupos de muestras grises, moradas y verdes similares en el panel Merge shades.",
+        alt: "Tres rectángulos azules de muestra seleccionados en FigCraft, con el panel Merge shades mostrando 2 tonos similares (#2563EB marcado) y dejando aparte el azul más claro.",
         link: "Cómo los diseñadores de Figma tratan los colores casi idénticos",
       },
       "figcraft-explode-layers": {
@@ -453,12 +453,12 @@ const esES = {
         link: "Cómo los usuarios de Ableton cortan pausas de clips grabados",
       },
       "openpencil-merge-shades": {
-        task: "Unifica los colores de un conjunto de iconos",
+        task: "Unifica tonos casi iguales en las formas seleccionadas",
         workflow:
-          "Selecciona los marcos de los iconos y elige Edit → Merge shades. OpenPencil compara los rellenos y trazos sólidos visibles y usa el tono más frecuente de cada grupo. Comprueba los contornos sobre los fondos. Si una diferencia sutil era intencional, deshaz la fusión en un paso.",
+          "Selecciona las formas y elige Edit → Merge shades. OpenPencil compara los rellenos y trazos sólidos visibles y usa el tono más frecuente de cada grupo. Si una diferencia sutil era intencional, deshaz la fusión en un paso.",
         alt: "Los seis fondos de iconos seleccionados en OpenPencil ahora tienen el mismo relleno gris (#404040).",
         detailAlt:
-          "Seis iconos de navegación seleccionados con fondos gris carbón iguales y trazos blancos.",
+          "Tres muestras Harbor blue seleccionadas en OpenPencil, unificadas en un solo relleno 2563EB.",
         link: "Un debate de Figma sobre limpiar colores similares",
       },
       "openpencil-remap-fonts": {

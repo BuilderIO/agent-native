@@ -1615,6 +1615,66 @@ for (const file of [
       " (AGPL-3.0), Agent-Native Store build, with our Import captions mod. We made the sample test-bars clip and captions, trimmed pauses, and added the pointer.",
   });
 }
+for (const file of [
+  "/store-preview/guides/pdfcraft/pdfcraft-page-jump-clip.mp4",
+  "/store-preview/guides/pdfcraft/pdfcraft-page-jump-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Page-selection clip recorded in ",
+    maker: "PdfCraft 0.23.2",
+    href: "https://github.com/storytold/pdfcraft",
+    suffix:
+      " (MIT or Apache-2.0), Agent-Native web edition. We made the two-page sample PDF, trimmed pauses, and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/figcraft-merge-shades.mp4",
+  "/store-preview/mods/figcraft-merge-shades-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in a local ",
+    maker: "FigCraft",
+    href: "https://github.com/storytold/figcraft",
+    suffix:
+      " web build (MIT or Apache-2.0) with our Merge shades mod. We drew the sample rectangles, trimmed pauses, and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/filmcraft-copy-chapters.mp4",
+  "/store-preview/mods/filmcraft-copy-chapters-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "FilmCraft 0.21.0",
+    href: "https://github.com/storytold/filmcraft",
+    suffix:
+      " (MIT or Apache-2.0), Agent-Native web edition, with our Copy chapters mod, using the built-in Demo Project. We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/openpencil-merge-shades.mp4",
+  "/store-preview/mods/openpencil-merge-shades-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in a local ",
+    maker: "OpenPencil",
+    href: "https://github.com/open-pencil/open-pencil",
+    suffix:
+      " web build (MIT) with our Merge shades mod (the Export sets mod button is also visible in the Export panel). We made the sample swatches and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/openpencil-export-sets.mp4",
+  "/store-preview/mods/openpencil-export-sets-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in a local ",
+    maker: "OpenPencil",
+    href: "https://github.com/open-pencil/open-pencil",
+    suffix:
+      " web build (MIT) with our Export sets mod. We made the sample card, trimmed pauses, and added the pointer.",
+  });
+}
 
 /** A credit filed for one `?v=` version wins over the one for the file. */
 export const pictureCredit = (src: string) =>

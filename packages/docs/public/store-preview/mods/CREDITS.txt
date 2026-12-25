@@ -557,3 +557,23 @@ pireel-import-captions.mp4
 pireel-import-captions-result.webp
 pireel-import-captions-result-800.webp
   Recorded in Pireel 0.1.0 (AGPL-3.0), Agent-Native Store build, with our Import captions mod. We made the sample test-bars clip and captions, trimmed pauses, and added the pointer.
+
+figcraft-merge-shades.mp4
+figcraft-merge-shades-result.webp
+figcraft-merge-shades-result-800.webp
+  Recorded in a local FigCraft web build (MIT or Apache-2.0) with our Merge shades mod. We drew the sample rectangles, trimmed pauses, and added the pointer.
+
+filmcraft-copy-chapters.mp4
+filmcraft-copy-chapters-result.webp
+filmcraft-copy-chapters-result-800.webp
+  Recorded in FilmCraft 0.21.0 (MIT or Apache-2.0), Agent-Native web edition, with our Copy chapters mod, using the built-in Demo Project. We trimmed pauses and added the pointer.
+
+openpencil-merge-shades.mp4
+openpencil-merge-shades-result.webp
+openpencil-merge-shades-result-800.webp
+  Recorded in a local OpenPencil web build (MIT) with our Merge shades mod (the Export sets mod button is also visible in the Export panel). We made the sample swatches and added the pointer.
+
+openpencil-export-sets.mp4
+openpencil-export-sets-result.webp
+openpencil-export-sets-result-800.webp
+  Recorded in a local OpenPencil web build (MIT) with our Export sets mod. We made the sample card, trimmed pauses, and added the pointer.

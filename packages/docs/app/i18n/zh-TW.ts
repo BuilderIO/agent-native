@@ -338,7 +338,7 @@ const messages = {
         task: "合併幾乎相同的顏色",
         workflow:
           "選擇要整理的框架，選擇 Edit → Merge shades。FigCraft 會把相似顏色分組，並為每組推薦最常用色。設計系統有指定色就選別的色票，合併前先檢查分組。",
-        alt: "帶有相似灰色和紫色和綠色色票分組的 Merge shades 面板旁的財務儀表板。",
+        alt: "FigCraft 中選取了三個藍色範例矩形，Merge shades 面板顯示 2 個相似色（已勾選 #2563EB），較淺的藍色不在其中。",
         link: "談論如何處理幾乎相同顏色的 Figma 設計師",
       },
       "figcraft-explode-layers": {
@@ -404,10 +404,11 @@ const messages = {
         link: "談論從錄音片段剪掉停頓的 Ableton 使用者",
       },
       "openpencil-merge-shades": {
-        task: "在整套圖示中統一顏色",
+        task: "統一所選形狀中的相近顏色",
         workflow:
-          "選擇圖示框架，選擇 Edit → Merge shades。OpenPencil 會比較可見的純色填充和描邊，用每組最常見的顏色。檢查描邊與背景的對比。若細微差別是有意保留的，一步就能復原合併。",
-        detailAlt: "六個選中的導覽圖示，炭灰色背景配白色描邊一致。",
+          "選擇形狀，選擇 Edit → Merge shades。OpenPencil 會比較可見的純色填充和描邊，用每組最常見的顏色。若細微差別是有意保留的，一步就能復原合併。",
+        detailAlt:
+          "OpenPencil 中選取的三個 Harbor blue 色票，已統一為同一種填色 2563EB。",
         alt: "OpenPencil 中選取的六個圖示背景都已填滿相同的灰色（#404040）。",
         link: "關於整理相似顏色的 Figma 討論",
       },

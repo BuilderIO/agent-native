@@ -386,7 +386,7 @@ const enUS = {
         task: "Consolidate near-identical colors",
         workflow:
           "Select the frame you want to clean up and choose Edit → Merge shades. FigCraft groups similar colors and suggests the most common shade in each group. Pick a different swatch if your design system specifies one, then review the groups before merging.",
-        alt: "A finance dashboard with groups of similar gray, purple and green swatches in the Merge shades panel.",
+        alt: "Three blue sample rectangles selected in FigCraft, with the Merge shades panel showing 2 similar shades (#2563EB checked) and leaving the lighter blue separate.",
         link: "How Figma designers deal with near-identical colors",
       },
       "figcraft-explode-layers": {
@@ -453,11 +453,11 @@ const enUS = {
         link: "How Ableton users cut pauses from recorded clips",
       },
       "openpencil-merge-shades": {
-        task: "Unify colors across a set of icons",
+        task: "Unify near-matching shades across selected shapes",
         workflow:
-          "Select the icon frames and choose Edit → Merge shades. OpenPencil compares visible solid fills and strokes, then uses the most frequent shade in each group. Check the outlines against the backgrounds. If a subtle difference was intentional, undo the merge in one step.",
+          "Select the shapes and choose Edit → Merge shades. OpenPencil compares visible solid fills and strokes, then uses the most frequent shade in each group. If a subtle difference was intentional, undo the merge in one step.",
         detailAlt:
-          "Six selected navigation icons with matching charcoal backgrounds and white strokes.",
+          "Three selected Harbor blue swatches in OpenPencil unified to a single 2563EB fill.",
         alt: "Six selected icon backgrounds in OpenPencil now share a single gray fill, #404040.",
         link: "A Figma discussion about cleaning up similar colors",
       },

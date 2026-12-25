@@ -310,6 +310,46 @@ const siteClips: Record<string, ModClip> = {
       alt: "Four gray sample squares in a row in FigCraft, spaced 24, 24, and 40 pixels apart. Selecting all four and pressing Alt+Shift+R shows both 24s in gray and the 40 in red with a pink band, then Escape clears the measurements and clicking the canvas deselects the squares.",
     },
   },
+  "figcraft-merge-shades": {
+    src: "/store-preview/mods/figcraft-merge-shades.mp4?v=119a3b5d21",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/figcraft-merge-shades-result.webp?v=569b6c4d4d",
+      alt: "Three blue sample rectangles selected in FigCraft. Choosing Edit and Merge shades opens the panel with 2 similar shades and #2563EB checked, and leaves the lighter blue out. Clicking Merge shades keeps #2563EB for both dark blues.",
+    },
+  },
+  "filmcraft-copy-chapters": {
+    src: "/store-preview/mods/filmcraft-copy-chapters.mp4?v=3fb70d172d",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/filmcraft-copy-chapters-result.webp?v=fe60210748",
+      alt: "FilmCraft 0.21.0 with its built-in Demo Project and four timeline markers. Choosing Markers and Copy chapters opens the YouTube timestamps dialog listing 00:00 Open, 00:09 Music hit, 00:17 Midpoint, and 00:23 Closing shot. A note says each YouTube chapter needs at least 10 seconds, and Copy timestamps is grayed out. Then the dialog closes.",
+    },
+  },
+  "openpencil-export-sets": {
+    src: "/store-preview/mods/openpencil-export-sets.mp4?v=8b5adb4843",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/openpencil-export-sets-result.webp?v=d8d9570a3d",
+      alt: "A made-up Weekend ferry card in OpenPencil, with one 1x PNG row under Export. Clicking the plus beside Export adds a 2x row, and the “PNG 1x · 2x · 3x + SVG” button adds the missing 3x and SVG rows. Then the changes are undone and only the 1x row is left.",
+    },
+  },
+  "openpencil-merge-shades": {
+    src: "/store-preview/mods/openpencil-merge-shades.mp4?v=2cd0ac4160",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/openpencil-merge-shades-result.webp?v=f3c56f41af",
+      alt: "Three blue Harbor sample swatches selected in OpenPencil with an amber accent beside them. Choosing Edit and Merge shades unifies their mixed fills to 2563EB at 100%, then Undo restores the original shades.",
+    },
+  },
   "openslide-loop-slides": {
     src: "/store-preview/mods/openslide-loop-slides.mp4?v=6c343f584d",
     width: 1280,

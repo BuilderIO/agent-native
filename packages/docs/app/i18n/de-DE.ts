@@ -384,7 +384,7 @@ const deDE = {
         task: "Fast identische Farben zusammenführen",
         workflow:
           "Wähle den Rahmen, den du bereinigen willst, und wähle Edit → Merge shades. FigCraft gruppiert ähnliche Farben und schlägt in jeder Gruppe den häufigsten Farbton vor. Wähle einen anderen Farbton, wenn dein Designsystem einen vorgibt, und prüfe die Gruppen vor dem Zusammenführen.",
-        alt: "Ein Finanz-Dashboard mit Gruppen ähnlicher grauer, violetter und grüner Farbflächen im Panel Merge shades.",
+        alt: "Drei ausgewählte blaue Beispielrechtecke in FigCraft. Das Panel Merge shades zeigt 2 ähnliche Farbtöne (#2563EB ausgewählt) und lässt das hellere Blau außen vor.",
         link: "Wie Figma-Designer mit fast identischen Farben umgehen",
       },
       "figcraft-explode-layers": {
@@ -452,12 +452,12 @@ const deDE = {
         link: "Wie Ableton-Nutzer Pausen aus aufgenommenen Clips schneiden",
       },
       "openpencil-merge-shades": {
-        task: "Farben in einer Reihe von Icons vereinheitlichen",
+        task: "Fast gleiche Farbtöne in ausgewählten Formen vereinheitlichen",
         workflow:
-          "Wähle die Icon-Rahmen und wähle Edit → Merge shades. OpenPencil vergleicht sichtbare Vollflächen und Konturen und nutzt dann den häufigsten Farbton jeder Gruppe. Prüfe die Konturen vor den Hintergründen. War ein feiner Unterschied gewollt, mache das Zusammenführen in einem Schritt rückgängig.",
+          "Wähle die Formen aus und wähle Edit → Merge shades. OpenPencil vergleicht sichtbare Vollflächen und Konturen und nutzt dann den häufigsten Farbton jeder Gruppe. War ein feiner Unterschied gewollt, mache das Zusammenführen in einem Schritt rückgängig.",
         alt: "Die sechs ausgewählten Symbolhintergründe in OpenPencil haben jetzt denselben Grauton (#404040).",
         detailAlt:
-          "Sechs ausgewählte Navigationsicons mit passenden kohlegrauen Hintergründen und weißen Konturen.",
+          "Drei ausgewählte Farbfelder „Harbor blue“ in OpenPencil, vereinheitlicht auf eine einzige Füllung 2563EB.",
         link: "Eine Figma-Diskussion zum Bereinigen ähnlicher Farben",
       },
       "openpencil-remap-fonts": {
