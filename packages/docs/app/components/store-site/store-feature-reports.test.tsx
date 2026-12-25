@@ -363,8 +363,9 @@ it("names phone app reviews for what they are and grades every app by one rule",
     score: 56.25,
   });
   expect(feedbackSummary(enough).counts).toEqual([20, 5, 15]);
-  // Every report about GenOffice Docs is a bug report, so nothing is left to count.
-  const none = reports("GenOffice Docs");
+  // oracle-change: GenOffice Docs now has YouTube reports, so this uses NoteCraft.
+  // Every report about NoteCraft is a bug report, so nothing is left to count.
+  const none = reports("NoteCraft");
   expect(benchmarkFeedback(none.sources)).toEqual({
     total: 0,
     score: null,
@@ -372,7 +373,7 @@ it("names phone app reviews for what they are and grades every app by one rule",
     gap: "few",
   });
   // oracle-change: Without counted reports we omit unscored totals as well.
-  expect(feedbackCounts["GenOffice Docs"].bugReports.GitHub).toBe(46);
+  expect(feedbackCounts.NoteCraft.bugReports.GitHub).toBe(28);
   expect(feedbackSummary(none).unscored).toBeUndefined();
 });
 

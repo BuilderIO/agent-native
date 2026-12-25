@@ -832,11 +832,6 @@ export const gradeReasons: Partial<
           "RustyFiles first came out in November 2026, so it has no full month of releases to check yet.",
         status: "New",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for RustyFiles.",
-        status: "Too few reports",
-      },
     },
     muCommander: {
       Compatibility: {
@@ -3747,11 +3742,6 @@ export const gradeReasons: Partial<
         sentence:
           "RustyFiles first came out in November 2026, so it has no full month of releases to check yet.",
         status: "New",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for RustyFiles.",
-        status: "Too few reports",
       },
     },
   },

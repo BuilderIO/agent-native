@@ -210,6 +210,10 @@ it("says when a grade leans on one source", () => {
   expect(note("claude-code", "Codex CLI")).toBe(
     "16 of the 41 reports are posts on X from December 20 and 21, 2026. Without them, there wouldn’t be enough for a grade.",
   );
+  // oracle-change: RustyFiles now has 48 reports and a grade.
+  expect(note("finder", "RustyFiles")).toBe(
+    "27 of the 48 reports came from one YouTube video. Without it, only 21 reports would remain, below the 40 needed for a grade.",
+  );
   expect(note("gmail", "Thunderbird")).toBe(
     "Without the 17 reports from Talk Photography, Thunderbird would score 47.1 (D) from 68 reports.",
   );
