@@ -278,7 +278,7 @@ const pictures: Record<string, AppPicture[]> = {
   materialcraft: [
     {
       note: "macApp",
-      src: "/store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp",
+      src: "/store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp?v=273cd3dbfc",
       width: 1628,
       height: 1350,
       alt: "A glazed green tile in MaterialCraft, with its connected blocks at the top, the tile on a rounded cube and one of its images below",

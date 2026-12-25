@@ -139,7 +139,7 @@ export const gmailAlternatives: AlternativesGuide = {
         "We make Agent-Native Mail, a free inbox for your Gmail account. It’s still in alpha.",
       slides: [
         {
-          src: "/store-preview/guides/gmail-alternatives/mail-priority-inbox.webp",
+          src: "/store-preview/mods/mail-priority-inbox.webp?v=68e33e8f51",
           alt: "Agent-Native Mail’s inbox, with messages sorted into High, Medium and Low, below tabs for All, Important, Other and Studio",
           caption: "The Priority Inbox mod is added here.",
         },
