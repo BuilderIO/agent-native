@@ -190,7 +190,7 @@ export function EditorPerformance({
         </div>
       </details>
       {text.note && (
-        <p className="mt-0 mb-0 max-w-[74ch] text-sm text-[var(--b-text-secondary)]">
+        <p className="mt-3 mb-0 max-w-[74ch] text-sm text-[var(--b-text-secondary)]">
           {text.note}
         </p>
       )}
