@@ -124,7 +124,7 @@ index 0000000..954aee7
 +        resolve(result);
 +      }
 +      pendingCutout = { id, action, finish, receive(data) {
-+        if (data.id !== id) return finish({ error: "failed" });
++        if (data.id !== id) return;
 +        if (data.error) return finish({ error: data.error });
 +        if (action === "status") {
 +          const { available, maxPixels, maxDimension } = data;
