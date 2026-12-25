@@ -2571,7 +2571,3 @@ Clip of Graphviz Online, recorded by us on Dec 25, 2026. The poster is the clip'
 Clip of FilmCraft 0.21.1 for Mac, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
   /store-preview/guides/filmcraft/filmcraft-desktop-clip.mp4, filmcraft-desktop-clip.webp
   Recorded in the FilmCraft 0.21.1 Mac app using its built-in Demo Project (by the FilmCraft contributors, MIT or Apache-2.0, https://github.com/storytold/filmcraft).
-
-Clip of Open Slide, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
-  /store-preview/apps/openslide-clip.mp4, openslide-clip.webp, openslide-clip-640.webp, openslide-clip-960.webp
-  Recorded in Open Slide (MIT, https://github.com/open-slide/open-slide), Agent-Native version. We made the sample deck, and its claims and numbers are made up. We added the pointer and sped up the clip.

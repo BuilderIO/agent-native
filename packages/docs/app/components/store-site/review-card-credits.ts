@@ -92,6 +92,9 @@ export const reviewCardCredits: Partial<
       },
     ],
   },
+  "/store-preview/guides/openslide-review/agent-openslide.webp": {
+    note: "Earlier terminal version.",
+  },
   "/store-preview/guides/posthog/dashboard-posthog.webp": {
     note: "Self-hosted version, demo data.",
   },

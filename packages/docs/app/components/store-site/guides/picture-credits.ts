@@ -1064,19 +1064,6 @@ credits.set("/store-preview/apps/dbeaver.webp?v=0d06dbc19cd9", {
 });
 
 for (const file of [
-  "/store-preview/apps/openslide-clip.mp4",
-  "/store-preview/apps/openslide-clip.webp",
-]) {
-  credits.set(file, {
-    prefix: "Recorded in ",
-    maker: "Open Slide",
-    href: "https://github.com/open-slide/open-slide",
-    suffix:
-      " (MIT), Agent-Native version. We made the sample deck, and its claims and numbers are made up. We added the pointer and sped up the clip.",
-  });
-}
-
-for (const file of [
   "/store-preview/apps/graphviz-clip.mp4",
   "/store-preview/apps/graphviz-clip.webp",
 ]) {

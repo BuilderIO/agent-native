@@ -4,7 +4,6 @@ import {
   excalidrawPlan,
   graphvizEdit,
   hyperframesFilm,
-  openslideDeck,
   solidcraftPlate,
   squooshColors,
   wordcraftReport,
@@ -66,7 +65,6 @@ const clips: Record<string, AppClip> = {
     height: 800,
     alt: "A dark photo of the Matterhorn in LightCraft gets brighter as the Exposure slider moves right, then returns to the start.",
   },
-  openslide: openslideDeck,
   pdfcraft: {
     src: "/store-preview/apps/pdfcraft-clip.mp4?v=61d74030f2",
     poster: "/store-preview/apps/pdfcraft-clip.webp?v=c4eaa7cd6e",
