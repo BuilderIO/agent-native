@@ -122,7 +122,7 @@ export const gridcraft: AppGuide = {
         },
         {
           text: [
-            "GridCraft’s documentation also lists calculated fields and PivotCharts, but **no slicers for a PivotTable, calculated items or filters by value.** Be careful when a PivotTable has to go back to Excel. The PivotTable we saved in GridCraft’s Mac app opened in Excel with the right numbers but without its dollar signs. A Distinct Count turns into a plain Count once someone refreshes it in Excel, so the total can go up while the data stays the same.",
+            "The GridCraft picture is from the web edition. The totals we compared came from the Mac app. GridCraft’s documentation also lists calculated fields and PivotCharts, but **no slicers for a PivotTable, calculated items or filters by value.** Be careful when a PivotTable has to go back to Excel. The PivotTable we saved in GridCraft’s Mac app opened in Excel with the right numbers but without its dollar signs. A Distinct Count turns into a plain Count once someone refreshes it in Excel, so the total can go up while the data stays the same.",
           ],
         },
       ],
