@@ -1083,7 +1083,7 @@ export const pictureRevisions: Record<string, string> = {
   "audacity-detect-plosives": "9ee3e362ff",
   "audacity-tame-sibilance": "73ad9d3980",
   "deckcraft-estimate-pacing": "45db7bc406",
-  "deckcraft-flag-overflow": "4cb2cfc83b",
+  "deckcraft-flag-overflow": "3f81a5e2ab",
   "excalidraw-code-window": "2b126e2582",
   "excalidraw-dark": "54384f867c",
   "excalidraw-export-grid": "10dedf9868",
