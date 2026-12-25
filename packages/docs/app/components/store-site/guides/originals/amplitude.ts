@@ -26,5 +26,27 @@ export const amplitude: OriginalGuide = {
     },
   ],
   guideLink: "Compare Amplitude alternatives",
-  studies: [],
+  studies: [
+    {
+      kind: "images",
+      id: "posthog-funnels",
+      heading: "Why might a conversion disappear from a funnel?",
+      body: "Suppose someone signs up on Friday and upgrades on Saturday. **A PostHog funnel ending Friday misses the upgrade.** Extend the date range to include Saturday before comparing totals with your Amplitude chart.",
+      images: [
+        {
+          label: "Amplitude",
+          src: "/store-preview/guides/posthog/funnel-amplitude.webp",
+          alt: "Amplitude’s illustration of a conversion funnel from a welcome page to an upgrade.",
+        },
+      ],
+      credit: [
+        "Amplitude’s funnel illustration comes from ",
+        {
+          text: "its website",
+          href: "https://amplitude.com/web-analytics",
+        },
+        ".",
+      ],
+    },
+  ],
 };

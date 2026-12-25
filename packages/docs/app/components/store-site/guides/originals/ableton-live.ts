@@ -17,6 +17,21 @@ export const abletonLive: OriginalGuide = {
       source: "https://www.ableton.com/en/press/",
     },
   ],
-  studies: [],
+  studies: [
+    {
+      kind: "images",
+      id: "helio-arpeggios",
+      heading: "Can a held chord become a pattern of single notes?",
+      body: "Live includes an arpeggiator. **Helio needs a pattern first.** You can make one from selected notes or add five with the Arpeggio patterns mod. Try one on a chord of at least three notes. Undo brings the chord back.",
+      images: [
+        {
+          label: "Helio with the Arpeggio patterns mod",
+          src: "/store-preview/guides/helio/arpeggio-helio.webp",
+          alt: "Five arpeggio patterns in a Helio menu, from Alberti to Up and down, beside the notes one of them made",
+        },
+      ],
+      credit: ["The tune is the example that comes with Helio."],
+    },
+  ],
   choices: [],
 };

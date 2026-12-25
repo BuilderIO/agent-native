@@ -53,5 +53,32 @@ export const capcut: OriginalGuide = {
     },
   ],
   guideLink: "Best free CapCut alternatives in 2027",
-  studies: [],
+  studies: [
+    {
+      kind: "images",
+      id: "concat-correct-captions",
+      heading: "Do caption fixes survive reopening?",
+      body: "Concat misheard two words, and Replace all fixed both. We enlarged one line and put a translucent background behind it. **Both changes were still there when we reopened the project.** A separate SRT export carries the corrected words and timing.",
+      images: [
+        {
+          label: "Concat on Linux, after reopening",
+          src: "/store-preview/guides/concat-review/restyle-concat.webp",
+          alt: "The corrected word “universe” in larger type on a dark translucent strip across the rocket",
+        },
+      ],
+      credit: [
+        "Beyond the Cape, made on Linux from public domain photos by ",
+        {
+          text: "SpaceX",
+          href: "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.22.0/skimage/data/rocket.jpg",
+        },
+        " and ",
+        {
+          text: "NASA",
+          href: "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.22.0/skimage/data/hubble_deep_field.jpg",
+        },
+        ". We used FFmpeg to animate the photos and generate the voice, then added our own music.",
+      ],
+    },
+  ],
 };

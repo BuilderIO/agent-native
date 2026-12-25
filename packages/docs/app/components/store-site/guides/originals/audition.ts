@@ -32,6 +32,34 @@ export const audition: OriginalGuide = {
       },
     },
   ],
-  studies: [],
+  studies: [
+    {
+      kind: "images",
+      id: "soundcraft-music-under-voice",
+      heading: "How do you keep music below a voiceover?",
+      body: "The white lines show where the music gets quieter under the narration. **Move a dot in SoundCraft to adjust a fade.**",
+      images: [
+        {
+          label: "SoundCraft",
+          src: "/store-preview/guides/audition/soundcraft-main.webp",
+          alt: "Volume lines dipping under the narrator’s voice on two music tracks in SoundCraft",
+        },
+      ],
+      credit: [
+        "Narration: ",
+        {
+          text: "Farthest North",
+          href: "https://archive.org/details/farthestnorth_2506_librivox",
+        },
+        ", LibriVox, public domain.",
+        " Music: Frost Waltz, Reawakening and Ascending the Vale by ",
+        {
+          text: "Kevin MacLeod",
+          href: "https://incompetech.com",
+        },
+        ", CC BY 4.0.",
+      ],
+    },
+  ],
   choices: [],
 };
