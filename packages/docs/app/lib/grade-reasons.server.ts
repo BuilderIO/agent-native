@@ -1621,8 +1621,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Graphviz Online lays out diagrams from text while visual editors place shapes, so changing a label involves different work.",
-        status: "Can't test yet",
+          "We haven’t timed Excalidraw against OmniGraffle, because Excalidraw couldn’t open OmniGraffle’s files as shapes we could edit.",
+        status: "Not tested",
       },
     },
     "Graphviz Online": {
@@ -2313,7 +2313,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We added AFFiNE on December 24, 2026, and haven’t timed it yet.",
+          "We haven’t timed AFFiNE, because its import list has no entry for tldraw boards.",
         status: "Not tested",
       },
     },
@@ -3929,8 +3929,9 @@ export const gradeReasons: Partial<
   "reviews/stackedit": {
     StackEdit: {
       Performance: {
-        sentence: "We haven’t timed StackEdit and Typora on the same document.",
-        status: "Can't test yet",
+        sentence:
+          "We haven’t graded these apps for speed. In a trial run with nearly the longest text StackEdit accepts, we couldn’t time every job fairly.",
+        status: "Not graded",
       },
       "User feedback": {
         sentence:
@@ -3945,8 +3946,9 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence: "We haven’t timed StackEdit and Typora on the same document.",
-        status: "Can't test yet",
+        sentence:
+          "We haven’t graded these apps for speed. In a trial run with nearly the longest text StackEdit accepts, we couldn’t time every job fairly.",
+        status: "Not graded",
       },
     },
   },
