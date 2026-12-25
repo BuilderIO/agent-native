@@ -616,8 +616,8 @@ const zhCN = {
       "excalidraw-export-grid": {
         task: "导出绘图时保留网格",
         workflow:
-          "打开 Export image，开启 Include grid。对照预览中的网格检查平面图，然后保存为 PNG 或 SVG。也可以直接将 PNG 复制到文档中。背景和深色模式可单独设置。",
-        alt: "导出预览中的平面图已启用网格。",
+          "打开 Export image，开启 Include grid。对照预览中的网格线检查图形，然后保存为 PNG 或 SVG。也可以直接将 PNG 复制到文档中。背景和深色模式可单独设置。",
+        alt: "Excalidraw 导出预览中的圆角矩形和椭圆，已启用网格。",
         link: "为什么 Excalidraw 用户希望导出时保留网格",
       },
     },

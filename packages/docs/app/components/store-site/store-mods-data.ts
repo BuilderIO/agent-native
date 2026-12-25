@@ -340,6 +340,16 @@ const siteClips: Record<string, ModClip> = {
       alt: "Three blue Harbor sample swatches selected in OpenPencil with an amber accent beside them. Choosing Edit and Merge shades unifies their mixed fills to 2563EB at 100%, then Undo restores the original shades.",
     },
   },
+  "excalidraw-export-grid": {
+    src: "/store-preview/mods/excalidraw-export-grid.mp4?v=d55f05fa63",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/excalidraw-export-grid-result.webp?v=1338ed23d3",
+      alt: "A rounded rectangle and an ellipse in Excalidraw’s Export image preview. Turning on Include grid adds light grid lines behind the shapes, then turning it off removes them.",
+    },
+  },
   "openslide-loop-slides": {
     src: "/store-preview/mods/openslide-loop-slides.mp4?v=6c343f584d",
     width: 1280,

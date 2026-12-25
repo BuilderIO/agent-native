@@ -673,8 +673,8 @@ const frFR = {
       "excalidraw-export-grid": {
         task: "Conserver la grille à l’exportation",
         workflow:
-          "Ouvrez Export image et cochez Include grid. Vérifiez le plan sur le quadrillage de l’aperçu, puis enregistrez-le au format PNG ou SVG. Vous pouvez aussi copier le PNG dans un document. Le fond et le mode sombre se règlent séparément.",
-        alt: "Aperçu du plan avec la grille activée à l’exportation.",
+          "Ouvrez Export image et cochez Include grid. Vérifiez vos formes sur le quadrillage de l’aperçu, puis enregistrez le dessin au format PNG ou SVG. Vous pouvez aussi copier le PNG dans un document. Le fond et le mode sombre se règlent séparément.",
+        alt: "Un rectangle arrondi et une ellipse dans l’aperçu d’exportation d’Excalidraw, avec la grille activée.",
         link: "Pourquoi conserver le quadrillage dans les images Excalidraw",
       },
     },

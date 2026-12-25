@@ -616,8 +616,8 @@ const messages = {
       "excalidraw-export-grid": {
         task: "匯出圖畫時保留格線",
         workflow:
-          "開啟 Export image 並勾選 Include grid。對照預覽中的格線檢查平面圖，然後另存為 PNG 或 SVG。你也可以直接將 PNG 複製到文件中。背景與深色模式可分別設定。",
-        alt: "匯出預覽中的平面圖已啟用格線。",
+          "開啟 Export image 並勾選 Include grid。對照預覽中的格線檢查圖形，然後另存為 PNG 或 SVG。你也可以直接將 PNG 複製到文件中。背景與深色模式可分別設定。",
+        alt: "Excalidraw 匯出預覽中的圓角矩形和橢圓，已啟用格線。",
         link: "為什麼 Excalidraw 使用者希望匯出時保留格線",
       },
     },

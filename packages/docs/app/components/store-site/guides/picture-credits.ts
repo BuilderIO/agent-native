@@ -1643,6 +1643,30 @@ for (const file of [
       " web build (MIT) with our Export sets mod. We made the sample card, trimmed pauses, and added the pointer.",
   });
 }
+for (const file of [
+  "/store-preview/guides/gridcraft/gridcraft-fill-clip.mp4",
+  "/store-preview/guides/gridcraft/gridcraft-fill-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Header-fill clip recorded in ",
+    maker: "GridCraft 0.20.0",
+    href: "https://github.com/storytold/gridcraft",
+    suffix:
+      " (MIT or Apache-2.0), Agent-Native web edition. We made the sample table, trimmed pauses, and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/excalidraw-export-grid.mp4",
+  "/store-preview/mods/excalidraw-export-grid-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in a local ",
+    maker: "Excalidraw",
+    href: "https://github.com/excalidraw/excalidraw",
+    suffix:
+      " web build (MIT) with our Export grid mod. We drew the sample shapes and added the pointer.",
+  });
+}
 
 /** A credit filed for one `?v=` version wins over the one for the file. */
 export const pictureCredit = (src: string) =>

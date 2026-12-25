@@ -668,8 +668,8 @@ const ptBR = {
       "excalidraw-export-grid": {
         task: "Exportar um desenho com a grade",
         workflow:
-          "Abra Export image e ative Include grid. Confira a planta na prévia e salve em PNG ou SVG. Você também pode copiar o PNG direto para um documento. O fundo e o modo escuro são independentes da grade.",
-        alt: "Prévia de uma planta com a grade ativada.",
+          "Abra Export image e ative Include grid. Confira suas formas com as linhas da grade na prévia e salve o desenho em PNG ou SVG. Você também pode copiar o PNG direto para um documento. O fundo e o modo escuro são independentes da grade.",
+        alt: "Um retângulo arredondado e uma elipse na prévia de exportação do Excalidraw com a grade ativada.",
         link: "Por que os usuários do Excalidraw querem a grade na imagem exportada",
       },
     },

@@ -572,3 +572,8 @@ openpencil-export-sets.mp4
 openpencil-export-sets-result.webp
 openpencil-export-sets-result-800.webp
   Recorded in a local OpenPencil web build (MIT) with our Export sets mod. We made the sample card, trimmed pauses, and added the pointer.
+
+excalidraw-export-grid.mp4
+excalidraw-export-grid-result.webp
+excalidraw-export-grid-result-800.webp
+  Recorded in a local Excalidraw web build (MIT) with our Export grid mod. We drew the sample shapes and added the pointer.

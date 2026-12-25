@@ -2679,3 +2679,7 @@ Clips of centering a heading and making a bulleted list in WordCraft. Each poste
 Clip of selecting pages in PdfCraft. The poster is the clip's first frame.
   /store-preview/guides/pdfcraft/pdfcraft-page-jump-clip.mp4, pdfcraft-page-jump-clip.webp
   Page-selection clip recorded in PdfCraft 0.23.2 (MIT or Apache-2.0), Agent-Native web edition. We made the two-page sample PDF, trimmed pauses, and added the pointer.
+
+Clip of filling a header row in GridCraft. The poster is the clip's first frame.
+  /store-preview/guides/gridcraft/gridcraft-fill-clip.mp4, gridcraft-fill-clip.webp
+  Header-fill clip recorded in GridCraft 0.20.0 (MIT or Apache-2.0), Agent-Native web edition. We made the sample table, trimmed pauses, and added the pointer.

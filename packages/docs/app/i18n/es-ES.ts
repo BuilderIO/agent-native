@@ -670,8 +670,8 @@ const esES = {
       "excalidraw-export-grid": {
         task: "Exportar un dibujo con la cuadrícula",
         workflow:
-          "Abre Export image y activa Include grid. Comprueba el plano en la vista previa y guárdalo como PNG o SVG. También puedes copiar el PNG directamente en un documento. El fondo y el modo oscuro se ajustan por separado.",
-        alt: "Vista previa de un plano con la cuadrícula activada.",
+          "Abre Export image y activa Include grid. Comprueba tus formas con las líneas de la cuadrícula en la vista previa y guarda el dibujo como PNG o SVG. También puedes copiar el PNG directamente en un documento. El fondo y el modo oscuro se ajustan por separado.",
+        alt: "Un rectángulo redondeado y una elipse en la vista previa de exportación de Excalidraw con la cuadrícula activada.",
         link: "Por qué los usuarios de Excalidraw piden exportar la cuadrícula",
       },
     },

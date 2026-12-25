@@ -669,8 +669,8 @@ const deDE = {
       "excalidraw-export-grid": {
         task: "Zeichnung mit Raster exportieren",
         workflow:
-          "Öffne Export image und aktiviere Include grid. Prüfe den Grundriss in der Vorschau und speichere ihn als PNG oder SVG. Du kannst das PNG auch direkt in ein Dokument kopieren. Hintergrund und Dunkelmodus lassen sich unabhängig vom Raster einstellen.",
-        alt: "Ein Grundriss in der Exportvorschau mit aktiviertem Raster.",
+          "Öffne Export image und aktiviere Include grid. Prüfe deine Formen in der Vorschau anhand der Rasterlinien und speichere die Zeichnung als PNG oder SVG. Du kannst das PNG auch direkt in ein Dokument kopieren. Hintergrund und Dunkelmodus lassen sich unabhängig vom Raster einstellen.",
+        alt: "Ein abgerundetes Rechteck und eine Ellipse in der Exportvorschau von Excalidraw mit aktiviertem Raster.",
         link: "Warum sich Excalidraw-Nutzer ein Raster im Export wünschen",
       },
     },

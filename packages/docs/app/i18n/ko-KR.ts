@@ -657,8 +657,8 @@ const koKR = {
       "excalidraw-export-grid": {
         task: "격자를 포함해 그림 내보내기",
         workflow:
-          "Export image에서 Include grid를 켜세요. 미리 보기에서 격자를 기준으로 평면도를 확인하고 PNG 또는 SVG로 저장하세요. PNG를 문서에 바로 복사할 수도 있습니다. 배경과 다크 모드는 격자와 별도로 설정할 수 있습니다.",
-        alt: "격자가 켜진 평면도 내보내기 미리 보기.",
+          "Export image에서 Include grid를 켜세요. 미리 보기에서 격자선을 기준으로 도형을 확인하고 PNG 또는 SVG로 저장하세요. PNG를 문서에 바로 복사할 수도 있습니다. 배경과 다크 모드는 격자와 별도로 설정할 수 있습니다.",
+        alt: "격자가 켜진 Excalidraw 내보내기 미리 보기에 표시된 둥근 직사각형과 타원.",
         link: "Excalidraw 사용자가 격자 내보내기를 원하는 이유",
       },
     },

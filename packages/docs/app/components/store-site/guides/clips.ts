@@ -261,6 +261,15 @@ export const gridcraftEdit: StudyClip = {
   caption: "GridCraft web edition with a made-up table.",
 };
 
+export const gridcraftFill: StudyClip = {
+  src: "/store-preview/guides/gridcraft/gridcraft-fill-clip.mp4?v=f39ccd5d51",
+  poster:
+    "/store-preview/guides/gridcraft/gridcraft-fill-clip.webp?v=1105f3b6f8",
+  width: 1280,
+  height: 800,
+  alt: "GridCraft’s web edition with a made-up Month and Trips table. Cells A1 and B1 are selected, and choosing yellow under Fill Color highlights the header row. Choosing No Fill then clears it.",
+};
+
 export const superProductivityPriority: StudyClip = {
   src: "/store-preview/guides/super-productivity/super-productivity-priority-clip.mp4?v=970af3d388",
   poster:

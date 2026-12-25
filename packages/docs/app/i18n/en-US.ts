@@ -670,8 +670,8 @@ const enUS = {
       "excalidraw-export-grid": {
         task: "Keep the grid when exporting a drawing",
         workflow:
-          "Open Export image and turn on Include grid. Check the floor plan against the squares in the preview, then save a PNG or SVG. You can also copy a PNG straight into a document. Background and Dark mode work independently of the grid.",
-        alt: "A floor plan in the export preview with Include grid turned on.",
+          "Open Export image and turn on Include grid. Check your shapes against the grid lines in the preview, then save a PNG or SVG. You can also copy a PNG straight into a document. Background and Dark mode work independently of the grid.",
+        alt: "A rounded rectangle and an ellipse in Excalidraw’s export preview with Include grid turned on.",
         link: "Why Excalidraw users want the grid in exported images",
       },
     },
