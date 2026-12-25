@@ -1667,6 +1667,30 @@ for (const file of [
       " web build (MIT) with our Export grid mod. We drew the sample shapes and added the pointer.",
   });
 }
+for (const file of [
+  "/store-preview/mods/lightcraft-focus-peaking.mp4",
+  "/store-preview/mods/lightcraft-focus-peaking-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "LightCraft 0.23.0",
+    href: "https://github.com/storytold/lightcraft",
+    suffix:
+      " (MIT or Apache-2.0), Agent-Native web edition, with our Focus peaking mod (and our Darkroom theme mod active in this build), using LightCraft’s built-in synthetic sample photo. We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/pireel-clip.mp4",
+  "/store-preview/apps/pireel-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Pireel 0.1.0",
+    href: "https://github.com/pireel/pireel",
+    suffix:
+      " (AGPL-3.0-only), Agent-Native web edition (with our Import captions and Find and replace mod buttons visible in the left sidebar), using made-up sample text. We trimmed pauses and added the pointer.",
+  });
+}
 
 /** A credit filed for one `?v=` version wins over the one for the file. */
 export const pictureCredit = (src: string) =>
@@ -1678,6 +1702,6 @@ export function needsCredit(src: string) {
   if (!credit) return false;
   return [credit, ...(credit.more ?? [])].some(
     ({ prefix, maker, suffix = "" }) =>
-      /\b(MIT|Apache|BSD|A?GPL|CC BY)\b/.test(prefix + maker + suffix),
+      /\b(MIT|Apache|BSD|A?GPL|MPL|CC BY)\b/.test(prefix + maker + suffix),
   );
 }
