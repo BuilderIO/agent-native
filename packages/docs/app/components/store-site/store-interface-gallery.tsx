@@ -225,6 +225,7 @@ export function InterfaceGallery({
   // A clip's credit is filed under its MP4 without the `?v=` version.
   const credited = clip?.src.split("?")[0] ?? slide.src;
   const attribution = pictureCredit(credited);
+  const captionVisible = visibleCaptions.has(captionBasename(slide.src) ?? "");
   const { width, height, border } = pictureFrame(slide);
   // Four or more previews get narrower, so the column ends near the bottom of an 8:5 picture.
   const previewWidth = Math.floor(
@@ -362,7 +363,7 @@ export function InterfaceGallery({
             </span>
           )}
           {slide.caption &&
-            (visibleCaptions.has(captionBasename(slide.src) ?? "") ? (
+            (captionVisible ? (
               <Highlights text={slide.caption} />
             ) : (
               <span className="sr-only">
@@ -374,7 +375,12 @@ export function InterfaceGallery({
               <CreditLine {...slide.credit} />
             </span>
           )}
-          {attribution && attribution.href !== slide.credit?.href ? (
+          {attribution &&
+          (!slide.credit ||
+            (attribution.href
+              ? attribution.href !== slide.credit.href
+              : attribution.maker !== slide.credit.text)) &&
+          !(captionVisible && !attribution.href) ? (
             <span className="mt-1 block">
               <PictureCredit src={credited} />
             </span>

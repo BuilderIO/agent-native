@@ -110,10 +110,15 @@ it("shows the credit for each app clip’s sample at the bottom of the page", as
       </MemoryRouter>,
     );
     for (const { maker, href } of [credit, ...(credit.more ?? [])]) {
-      const link = [...container.querySelectorAll("a")].find(
-        (anchor) => anchor.textContent === maker,
-      );
-      expect([app.id, link?.getAttribute("href")]).toEqual([app.id, href]);
+      if (href === undefined) {
+        // oracle-change: Href-less credits (drawDB, SoundCraft) render as text, not a link.
+        expect(container.textContent).toContain(maker);
+      } else {
+        const link = [...container.querySelectorAll("a")].find(
+          (anchor) => anchor.textContent === maker,
+        );
+        expect([app.id, link?.getAttribute("href")]).toEqual([app.id, href]);
+      }
     }
     cleanup();
   }
