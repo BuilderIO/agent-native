@@ -22,7 +22,7 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Why can I see a photo in DesignCraft if its link is missing?",
-      "**The photo may be a preview.** The Store edition won’t automatically find artwork or fonts beside the document. Relink the original photos in DesignCraft and check the fonts before exporting. Keep the artwork with the IDML in case any images still depend on external files.",
+      "**The photo may be a preview.** The Agent-Native version won’t automatically find artwork or fonts beside the document. Relink the original photos in DesignCraft and check the fonts before exporting. Keep the artwork with the IDML in case any images still depend on external files.",
       "How DesignCraft loads linked files",
       "https://github.com/storytold/designcraft/blob/d1cedf0989c950dabd1204e6e343b40510f42feb/crates/engine/src/cmd/interchange.rs#L182-L205",
     ],
@@ -48,7 +48,7 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "My Mac has no NVIDIA card. Can ComfyUI still run?",
-      "**Yes. The Store edition runs on the CPU.** Open start-here-no-model.json under Workflows and run it offline to see a solid color inverted. For text-to-image generation, you’ll need to supply a compatible model.",
+      "**Yes. The Agent-Native version runs on the CPU.** Its no-model workflow inverts a solid color offline, so you can see the nodes work before supplying a compatible model for text-to-image generation.",
       "ComfyUI hardware requirements",
       "https://docs.comfy.org/installation/system_requirements",
     ],
@@ -118,7 +118,7 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Why can I select a DWG file but not open it?",
-      "**The Store edition can’t read or write DWG.** The file picker still lists it. Ask the sender to export a DXF copy, or keep the job in AutoCAD if the contractor needs DWG back.",
+      "**The Agent-Native version can’t read or write DWG.** The file picker still lists it. Ask the sender to export a DXF copy, or keep the job in AutoCAD if the contractor needs DWG back.",
       "DWG support in the web build",
       "https://github.com/storytold/craft-libs/blob/8fa4db64a9bb943520259ea95331a303ba788f21/crates/dwg/src/lib.rs#L1690-L1720",
     ],
@@ -194,7 +194,7 @@ export const artsQuestions: Record<string, Question[]> = {
   "substance-3d-painter": [
     [
       "Why can’t I change a MaterialCraft slider in TextureCraft?",
-      "**Edit the original graph in MaterialCraft.** The Store edition of TextureCraft can show settings saved with a linked material, but changing them requires the MaterialCraft command-line tool. Ask for the editable project if you only received the .mcmat file.",
+      "**Edit the original graph in MaterialCraft.** The Agent-Native version of TextureCraft can show settings saved with a linked material, but changing them requires the MaterialCraft command-line tool. Ask for the editable project if you only received the .mcmat file.",
       "How TextureCraft handles linked controls",
       "https://github.com/storytold/texturecraft/blob/ba453860ff28cca2a571b95cebbe19753a8713e5/crates/ui-egui/src/fill_material_panel.rs#L124-L125",
     ],
@@ -244,7 +244,7 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can a painter adjust the wear after I send the material?",
-      "**Send the .mcraft project so the painter can change wear in MaterialCraft.** In the Store edition, Send to TextureCraft can’t write to a shared library. File → Export material requests a download in .mcmat format, but Store TextureCraft can’t apply that file to the mesh.",
+      "**Send the .mcraft project so the painter can change wear in MaterialCraft.** In the Agent-Native version, Send to TextureCraft can’t write to a shared library. File → Export material requests a download in .mcmat format, but the Agent-Native version of TextureCraft can’t apply that file to the mesh.",
       "Why Send to TextureCraft needs a shared folder",
       "https://github.com/storytold/materialcraft/blob/c913d46dd0d04061be13b885212dc366e6a89123/crates/engine/src/material_cmds.rs#L91-L115",
     ],
@@ -256,7 +256,7 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I export a full set of texture maps from MaterialCraft in a browser?",
-      "**We saw no download during three browser attempts.** In a separate Mac test, the Atomic graph exported one 16-bit height PNG. Brightness Value was a number in that graph and produced no second image. We haven’t verified a full set of maps.",
+      "**No browser download appeared in three attempts.** In a separate Mac test, we exported one height map as a 16-bit PNG. We haven’t verified a full set of maps.",
       "MaterialCraft bitmap export results",
       "#matrix",
     ],
@@ -288,7 +288,7 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I close my laptop while T3 Code works?",
-      "**The host needs to stay awake.** The Store runs T3 Code on your Mac. For work that should continue with the lid closed, set up T3 Code separately on an always-on computer and connect remotely.",
+      "**The host needs to stay awake.** Agent-Native runs T3 Code on your Mac. For work that should continue with the lid closed, set up T3 Code separately on an always-on computer and connect remotely.",
       "T3 Code remote access",
       "https://github.com/pingdotgg/t3code/blob/main/docs/user/remote-access.md",
     ],
@@ -334,13 +334,13 @@ export const artsQuestions: Record<string, Question[]> = {
   warp: [
     [
       "Can I copy just one command’s output in Ghostty?",
-      "**Hold ⌘ and triple-click anywhere in the output, then press ⌘C.** With shell integration active, Ghostty selects the output of that command. On Mac, press ⌘⇧↑ to jump back to the previous prompt if the error has scrolled out of view.",
+      "**Yes. Hold ⌘ and triple-click the output, then press ⌘C.** Shell integration has to be active. On Mac, press ⌘⇧↑ to jump back to the previous prompt if the error has scrolled out of view.",
       "Ghostty shell integration",
       "https://ghostty.org/docs/features/shell-integration",
     ],
     [
       "How do I find a failed test that scrolled out of view on Mac?",
-      "**Press ⌘F and type the test name.** In Ghostty, press Return to jump to the highlighted match in the terminal history. In Warp, Find searches the current pane. Leave the block filter off to search across commands.",
+      "**Press ⌘F and type the test name.** In Ghostty, press Return to jump to the highlighted match. In Warp, Find searches the current pane. Leave the block filter off to search across commands.",
       "How Ghostty navigates search results",
       "https://github.com/ghostty-org/ghostty/blob/v1.4.0/macos/Sources/Ghostty/Surface%20View/SurfaceView.swift#L354-L382",
     ],
@@ -358,13 +358,13 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I copy the output of an earlier Warp command without the command itself?",
-      "**Right-click the failed command’s block and choose Copy output.** You’ll get the error along with any other output from that command. To include the command in a bug report, choose the option to copy both.",
+      "**Yes. Right-click the command’s block and choose Copy output.** You’ll get the error along with any other output from that command. To include the command in a bug report, choose the option to copy both.",
       "Warp’s block actions",
       "https://docs.warp.dev/terminal/blocks/block-actions/",
     ],
     [
       "Can I ask about just the error I selected in Ghostty?",
-      "**With the optional Fix errors mod, select the error and press Shift–Command–I.** Remove credentials and private paths from the selection before asking Agent-Native for help.",
+      "**Yes, with the optional Fix errors mod.** Select the error and press Shift–Command–I. Leave credentials and private paths out of the selection.",
       "Fix errors for Ghostty",
       "/apps/mods/ghostty-fix-this-error/",
     ],
@@ -454,7 +454,7 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Does an Arc Markdown export include my Easels?",
-      "**No, Easels had their own export.** On a Mac, Arc saved the ones you created as a ZIP. Unzip it and open index.html to see them. Arc’s shutdown notice mentions only a list of links, so we can’t say whether Easels still export. If someone else owns a shared Easel, ask them for a copy.",
+      "**No, Easels had their own export.** On a Mac, Arc saved the ones you created as a ZIP. Unzip it and open index.html to see them. Arc’s shutdown notice mentions only a list of links, so do not count on Easels exporting now. If someone else owns a shared Easel, ask them for a copy.",
       "Arc’s instructions for saving Easels, written before the shutdown",
       "https://resources.arc.net/hc/en-us/articles/25583851606039-How-Do-I-Export-My-Data-from-Arc",
     ],
@@ -466,7 +466,7 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I still get my tabs out of Arc?",
-      "**Yes, if Arc is still installed.** Its maker says the app opens to a signed-out screen where you can export your data as a list of links. Save the whole list, then keep the links you want. We haven’t tested this since the shutdown.",
+      "**Yes, if Arc is still installed.** Its maker says the app opens to a signed-out screen where you can export your data as a list of links. Save the whole list while that export is still available, then keep the links you want.",
       "Exporting tabs after the shutdown",
       "https://arc.net/",
     ],

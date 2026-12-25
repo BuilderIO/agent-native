@@ -26,6 +26,7 @@ interface Manifest {
     url: string;
     size: number;
     kind: string;
+    version?: string;
   }[];
 }
 
@@ -37,7 +38,8 @@ function isManifestAsset(value: unknown): value is Manifest["assets"][number] {
     typeof asset.url === "string" &&
     asset.url.startsWith("https://") &&
     typeof asset.size === "number" &&
-    typeof asset.kind === "string"
+    typeof asset.kind === "string" &&
+    (asset.version === undefined || typeof asset.version === "string")
   );
 }
 
@@ -57,12 +59,15 @@ function manifestStorageKey(channel: DesktopReleaseChannel): string {
   return `${MANIFEST_STORAGE_KEY}-${channel}`;
 }
 
+const RELEASES_URL =
+  "https://github.com/BuilderIO/agent-native-desktop-releases/releases";
+
+export function releasesPage(channel: DesktopReleaseChannel) {
+  return channel === "nightly" ? RELEASES_URL : RELEASES_URL + "/latest";
+}
+
 function releaseBase(tag: string) {
-  return (
-    "https://github.com/BuilderIO/agent-native-desktop-releases/releases/download/" +
-    tag +
-    "/"
-  );
+  return RELEASES_URL + "/download/" + tag + "/";
 }
 
 function matchesChannel(manifest: Manifest, channel: DesktopReleaseChannel) {
@@ -89,15 +94,21 @@ function readCachedManifest(channel: DesktopReleaseChannel): Manifest | null {
     )
       return null;
     // Offline fallback links must still point at the exact published release.
-    const base = releaseBase(parsed.tag);
     return matchesChannel(parsed, channel) &&
-      parsed.assets.every(
-        (asset) =>
-          !DOWNLOAD_OPTIONS.some((option) => option.kind === asset.kind) ||
-          (asset.url.startsWith(base) &&
-            decodeURIComponent(asset.url.slice(base.length)) === asset.name &&
-            !/[\\/?#]/.test(asset.name)),
-      )
+      parsed.assets.every((asset) => {
+        if (!DOWNLOAD_OPTIONS.some((option) => option.kind === asset.kind)) {
+          return true;
+        }
+        const version = asset.version ?? parsed.version;
+        const tag = "v" + version;
+        const base = releaseBase(tag);
+        return (
+          matchesChannel({ ...parsed, version, tag }, channel) &&
+          asset.url.startsWith(base) &&
+          decodeURIComponent(asset.url.slice(base.length)) === asset.name &&
+          !/[\\/?#]/.test(asset.name)
+        );
+      })
       ? parsed
       : null;
   } catch {
@@ -188,6 +199,10 @@ export interface DownloadOption {
   primaryLabelKey: string;
   gridLabelKey: string;
   installHelpKey: string;
+}
+
+export function withInstallerVersion(label: string, option: DownloadOption) {
+  return option.asset.version ? `${label} (${option.asset.version})` : label;
 }
 
 const DOWNLOAD_OPTIONS = [
@@ -283,9 +298,14 @@ export function useDesktopRelease(ready: boolean) {
     setConfirmed(false);
     if (!ready) return;
     let cancelled = false;
-    if (!manifestRequest) setManifest(readCachedManifest(channel));
+    setManifest(null);
     setManifestError(false);
     setMountResolutionError(false);
+    // The saved release can be old, so its links wait until the live one fails or is slow.
+    function fallBack() {
+      setManifest((current) => current ?? readCachedManifest(channel));
+      setManifestError(true);
+    }
     let manifestUrl: string;
     try {
       const latestJsonUrl = `${appBasePath()}${LATEST_JSON_PATH}`;
@@ -295,13 +315,15 @@ export function useDesktopRelease(ready: boolean) {
           : latestJsonUrl;
     } catch (error) {
       if (!(error instanceof WorkspaceAppMountResolutionError)) throw error;
-      setManifestError(true);
+      fallBack();
       setMountResolutionError(true);
       return () => {
         cancelled = true;
       };
     }
 
+    // A late answer still replaces the saved release.
+    const slow = setTimeout(fallBack, 8000);
     const request = manifestRequest
       ? fetch(manifestUrl, { cache: "reload" })
       : fetch(manifestUrl);
@@ -319,10 +341,12 @@ export function useDesktopRelease(ready: boolean) {
         }
       })
       .catch(() => {
-        if (!cancelled) setManifestError(true);
-      });
+        if (!cancelled) fallBack();
+      })
+      .finally(() => clearTimeout(slow));
     return () => {
       cancelled = true;
+      clearTimeout(slow);
     };
   }, [channel, manifestRequest, ready]);
 

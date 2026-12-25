@@ -1123,6 +1123,8 @@ export default {
     outsideSelection_other: "एजेंट ने आपके चयन से बाहर {{count}} फ़ाइलें बदलीं",
   },
   designEditor: {
+    outOfDate: "पुराना",
+    reload: "पुनः लोड करें",
     standaloneHtmlDescription:
       "एक HTML फ़ाइल; बाहरी संसाधनों के लिए कनेक्शन की आवश्यकता हो सकती है।",
     livePreview: {
@@ -2272,6 +2274,16 @@ export default {
       "agent-structural-edit": "संरचना मूव के लिए एजेंट चाहिए",
     },
     toasts: {
+      reloadBlockedByLocalDelete:
+        "फिर से लोड नहीं हो सकता: आपने इस स्क्रीन पर एलिमेंट हटाए हैं, इसलिए आपके बदलाव वैसे ही रहेंगे।",
+      reloadBlockedByLocalDuplicate:
+        "फिर से लोड नहीं हो सकता: आपने इस स्क्रीन पर एलिमेंट डुप्लिकेट किए या जोड़े हैं, इसलिए आपके बदलाव वैसे ही रहेंगे।",
+      reloadBlockedByPageConflict:
+        "फिर से लोड नहीं हो सकता: आपने और नए बदलाव, दोनों ने पूरे पेज का कॉन्टेंट (जैसे स्टाइल) बदला है, इसलिए आपके बदलाव वैसे ही रहेंगे।",
+      reloadNeedsManualMerge:
+        "पुनः लोड नहीं हो सकता: नए बदलाव में तत्व जुड़ते या हटते हैं, इसलिए आपके संपादन जैसे हैं वैसे रहेंगे।",
+      reloadReplacedAgentChanges:
+        "आपके संपादन ने एजेंट के बदलाव को बदल दिया: {{elements}}",
       codingHandoffError: "कोडिंग हैंडऑफ़ नहीं बनाया जा सका",
       unknownCollaborator: "सहयोगी",
       supersededVisualEditSuggestion:
@@ -3390,6 +3402,8 @@ export default {
     banner: {
       starting: "आपका ऐप शुरू हो रहा है…",
       buildFailed: "आपका ऐप नहीं बन सका",
+      buildTimedOut:
+        "ऐप से कोई जवाब नहीं आया। बदलाव अभी भी लागू हो सकते हैं; दोबारा बनाने से पहले लाइव फ़्रेम जांचें",
       retry: "फिर से कोशिश करें",
     },
     setup: {

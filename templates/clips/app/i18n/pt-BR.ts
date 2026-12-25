@@ -529,7 +529,7 @@ const messages = {
     preparingCopy: "Preparando o clipe",
     preparingCopyMessage:
       "A reprodução começará quando o clipe estiver pronto.",
-    failedCopy: "Este clipe não está disponível",
+    failedCopy: "Este clipe não está disponível no momento.",
     failedCopyMessage: "O proprietário pode tentar novamente.",
     preparingForViewers: "Preparando o vídeo cortado para os espectadores…",
     failedForViewers:
@@ -1519,6 +1519,10 @@ const messages = {
     restartShortcut: "Reiniciar (⌥⇧R)",
     restartQuestion: "Excluir esta gravação e começar de novo?",
     restartConfirm: "Reiniciar",
+    microphoneOff: "O microfone está desativado",
+    microphoneOffShort: "Mic desativado",
+    microphoneSilent: "Nenhum áudio do microfone detectado",
+    microphoneSilentShort: "Sem som do mic",
   },
   countdownOverlay: {
     startsIn: "A gravação começa em {{count}}",

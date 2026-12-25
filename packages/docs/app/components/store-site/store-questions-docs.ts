@@ -48,19 +48,19 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "How do I keep captions editable when I move a video?",
-      "**Choose File → Export Closed Captions.** Under Roles, select the SRT language you want. Set Start Time to Relative to Timeline so the captions start counting from the beginning of the movie. Absolute keeps the project timecode, which can put the first caption an hour into a four-second movie. Turn off Include Formatting for plain text.",
+      "**Export a separate SRT file with times relative to the timeline.** Absolute time keeps the project timecode, which can put the first caption an hour into a four-second movie. Turn off Include Formatting for plain text.",
       "Apple’s caption export options",
       "https://support.apple.com/guide/final-cut-pro/export-closed-captions-ver245c7581b/mac",
     ],
     [
       "What if Final Cut offers a newer XML version than FilmCraft accepts?",
-      "**Check the version menu in the XML export dialog.** Final Cut offers the current version and two earlier ones. Look for a version in FilmCraft’s supported range before exporting the full project.",
+      "**FilmCraft 0.21.1 lists FCPXML 1.9 through 1.11.** Final Cut offers its current version and two earlier ones. Check for an overlap before you rely on this route.",
       "Apple’s XML version options",
       "https://support.apple.com/guide/final-cut-pro/use-xml-to-transfer-projects-verdbd66ae/mac",
     ],
     [
       "Can I send an MP4 for review?",
-      "**Yes. In FilmCraft for Mac, choose H.264 and expand Captions.** Choose Burn Captions Into Video if the reviewer needs to see the words without loading a separate file. Play the exported MP4 to check it.",
+      "**Yes. FilmCraft for Mac can burn captions into an H.264 movie** so the reviewer can see them without a separate file. Play the exported MP4 to check that the words are there.",
       "FilmCraft caption and export checks",
       "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/media/README.md#filmcraft-0211",
     ],
@@ -74,7 +74,7 @@ export const docsQuestions: Record<string, Question[]> = {
   "apple-notes": [
     [
       "Which Apple Notes export should I use for notes I want to edit in Memos?",
-      "**Choose Markdown for editable text.** Open the exported file, copy the text and paste it into a new memo. Attach photos separately. The Memos importer expects a Memos ZIP and won’t open an Apple Notes export directly.",
+      "**Choose Markdown for editable text.** Open the exported file, copy the text and paste it into a new memo. Attach photos separately.",
       "Export notes on a Mac",
       "https://support.apple.com/guide/notes/import-export-and-print-notes-not201900c07/mac",
     ],
@@ -218,9 +218,9 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I reopen a NoteCraft sketch tomorrow to keep drawing?",
-      "**Draw in OneNote if you need editable strokes tomorrow.** In the NoteCraft browser editor, try File → Print → Save as PDF. We haven’t verified the PDF download in the Store edition. Open the file and check the text and pen marks together. If anything is missing, take a screenshot before closing the tab.",
-      "How NoteCraft prepares the PDF download",
-      "https://github.com/AlienTechSoftware/notecraft/blob/f3b267d4c2e13ea82058001ad140839b9d851b0e/crates/ui-egui/src/app.rs#L11911-L11958",
+      "**Yes, on the same Mac.** In Agent-Native Desktop, NoteCraft keeps your notes on your Mac between starts, so a reopened sketch is still there to draw on.",
+      "How the app stores NoteCraft pages",
+      "https://github.com/BuilderIO/agent-native-desktop/blob/dd099032b55b13b37e2228d987d3d7eaa51f42d2/apps/desktop/src/electron/NoteFilesGuest.ts",
     ],
     [
       "Which notes refer to a decision I changed?",
@@ -286,7 +286,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Will my Amplitude events appear when I open PostHog?",
-      "**Opening PostHog won’t bring over your Amplitude history.** The Store app reads your PostHog Cloud project. Check that both projects receive signup, email verification and workspace creation events.",
+      "**Opening PostHog won’t bring over your Amplitude history.** The Agent-Native version reads your PostHog Cloud project. Check that both projects receive signup, email verification and workspace creation events.",
       "PostHog account and project requirements",
       "https://www.agent-native.com/apps/store/posthog/",
     ],
@@ -294,7 +294,7 @@ export const docsQuestions: Record<string, Question[]> = {
   "dbdiagram-io": [
     [
       "Should I save DBML, SQL or an image before switching?",
-      "**Keep the DBML and export SQL for your database.** The Store keeps drawDB diagrams in your local profile. Before moving computers, export a diagram backup and check it on the new machine. Verify the foreign keys, notes and table positions. An image is useful for review.",
+      "**Keep the DBML and export SQL for your database.** The Agent-Native version keeps drawDB diagrams in your local profile. Before moving computers, export a diagram backup and check it on the new machine. Verify the foreign keys, notes and table positions. An image is useful for review.",
       "dbdiagram.io editing and export options",
       "https://docs.dbdiagram.io/basic-editing-experience/",
     ],
@@ -318,7 +318,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I draw the tables before I have a database server?",
-      "**Create the tables in drawDB and connect their keys on the canvas.** Check the SQL before creating the tables on a server. Our SQLite export kept the foreign key but dropped both VARCHAR lengths.",
+      "**Create the tables in drawDB and connect their keys on the canvas.** Check the SQL before creating the tables on a server. The SQLite export kept the foreign key but dropped both VARCHAR lengths.",
       "Designing a schema in drawDB",
       "https://www.agent-native.com/apps/store/drawdb/",
     ],
@@ -338,7 +338,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I bring in the bass while the drums keep looping in openDAW?",
-      "**openDAW can launch a group of clips together.** We haven’t verified whether you can bring in the bass independently. Rehearse that transition before moving your live set.",
+      "**openDAW can launch a group of clips together.** Rehearse bringing the bass in on its own before moving your live set.",
       "How Session View launches clips",
       "https://www.ableton.com/en/manual/session-view/",
     ],
@@ -382,7 +382,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Why can I still hear the other microphone in my mono export?",
-      "**Exporting both microphones to mono mixes them together.** In a copy of your Audacity 4.0.2 project, open the stereo track’s … menu and choose Split stereo to center mono. For the left microphone, delete the lower track. Leave the upper track at 0 dB and export a mono WAV.",
+      "**Exporting both microphones to mono mixes them together.** In a copy of your Audacity project, split the stereo track to center mono. For the left microphone, delete the lower track. Leave the upper track at 0 dB and export a mono WAV.",
       "Audacity 4.0.2 track menu commands",
       "https://github.com/audacity/audacity/blob/7472497768314bcd4c641ef6dc91e366d92b2fcc/src/trackedit/internal/trackedituiactions.cpp#L213-L293",
     ],
@@ -394,8 +394,8 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I use my usual third-party effects in Audacity?",
-      "**The Store edition disables external plug-ins.** If your vocal sound depends on a particular effect, export a processed track from Audition and keep a dry copy for later edits.",
-      "Audacity’s Store edition",
+      "**The Agent-Native version disables external plug-ins.** If your vocal sound depends on a particular effect, export a processed track from Audition and keep a dry copy for later edits.",
+      "Audacity’s Agent-Native version",
       "https://www.agent-native.com/apps/store/audacity/",
     ],
     [
@@ -420,7 +420,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I send an editable project back to After Effects?",
-      "**Keep your .ecproj working copy.** Choose File → Export → Adobe After Effects Project. Review any changes EffectCraft lists. Choose Cancel to go back or Export Anyway to accept those losses. Reopen the .aep in After Effects, inspect the layers and compare playback with the reference movie. We haven’t tested that round trip.",
+      "**Keep your .ecproj working copy.** Choose File → Export → Adobe After Effects Project. Review any changes EffectCraft lists. Choose Cancel to go back or Export Anyway to accept those losses. Reopen the .aep in After Effects, inspect the layers and compare playback with the reference movie before relying on the exchange.",
       "EffectCraft’s conversion warnings",
       "https://github.com/storytold/effectcraft/blob/c9339144c4ed1c5fc58292273b1c2c81c6116b58/crates/ui-egui/src/panels/aep_losses.rs#L110-L150",
     ],
@@ -456,7 +456,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "What should I send a client who wants to revise a HyperFrames animation?",
-      "**Send the HTML project and its assets** so the next editor can change the labels. Include a review movie if you have one. Studio needs FFmpeg and a browser to render. On our Mac, the Store editor couldn’t download Chrome Headless Shell, so neither export produced a movie.",
+      "**Send the HTML project and its assets** so the next editor can change the labels. Include a review movie if you have one. Studio needs FFmpeg and a browser to render. On our Mac, the Agent-Native version couldn’t download that browser, so we couldn’t export a movie.",
       "How HyperFrames Studio checks for FFmpeg",
       "https://github.com/heygen-com/hyperframes/blob/929059f380980ee733dcf44edc1784ac25eabab1/packages/studio/src/components/renders/RenderQueue.tsx#L395-L405",
     ],
@@ -502,7 +502,7 @@ export const docsQuestions: Record<string, Question[]> = {
   excel: [
     [
       "Why did my monthly report button stop working after I saved a copy?",
-      "**Return to the original XLSM workbook in Excel.** GridCraft’s Save As command in the Store downloads an XLSX copy without VBA. Changing the filename back to XLSM won’t restore the code behind the button.",
+      "**Return to the original XLSM workbook in Excel.** Save As in the Agent-Native version of GridCraft downloads an XLSX copy without VBA. Changing the filename back to XLSM won’t restore the code behind the button.",
       "How GridCraft writes macro-enabled workbooks",
       "https://github.com/storytold/gridcraft/blob/fc9fd456b70041e7beced6d295085b83349c3ea3/crates/xlsx/src/write.rs#L413-L417",
     ],
@@ -546,7 +546,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Will a client be able to edit my DeckCraft chart in PowerPoint?",
-      "**Keep the original deck if your client needs the embedded Excel workbook.** Editing a chart in DeckCraft can remove that workbook when you save. We changed chart data in another tool. Before delivery, open a copy in PowerPoint, choose Edit Data and check that the spreadsheet opens.",
+      "**Keep the original deck if your client needs the embedded Excel workbook.** Editing a chart in DeckCraft can remove that workbook when you save. Before delivery, open a copy in PowerPoint, choose Edit Data and check that the spreadsheet opens.",
       "DeckCraft’s tests for embedded workbooks",
       "https://github.com/storytold/deckcraft/blob/99f845c691382f9d6e38d224cd19b617ac49096d/crates/pptx/tests/it/chart_embed.rs#L94-L144",
     ],
@@ -604,7 +604,7 @@ export const docsQuestions: Record<string, Question[]> = {
   tableplus: [
     [
       "Can I use my TablePlus connection file in DBeaver?",
-      "**Plan to recreate the connection.** We haven’t verified a direct import of the TablePlus file. In DBeaver, choose the database driver, enter host, port and database name, and use a read-only account for the first comparison. Run Test Connection before opening a data editor.",
+      "**Plan to recreate the connection.** Do not count on a direct import of the TablePlus file. In DBeaver, choose the database driver, enter host, port and database name, and use a read-only account for the first comparison. Run Test Connection before opening a data editor.",
       "DBeaver’s connection wizard",
       "https://dbeaver.com/docs/dbeaver/Create-Connection/",
     ],

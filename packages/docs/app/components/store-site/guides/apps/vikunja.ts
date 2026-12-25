@@ -5,43 +5,78 @@ export const vikunja: AppGuide = {
   id: "vikunja",
   name: "Vikunja",
   path: "/apps/reviews/vikunja/",
-  title:
-    "Vikunja review: is it a good Todoist alternative for sharing tasks in 2027?",
+  title: "Vikunja review: Is it a good Todoist alternative in 2027?",
   description:
-    "Vikunja is an open-source to-do app you can run yourself or pay to have hosted. It suits households and teams who share projects and can run a server. Stay with Todoist for finished phone apps and flexible repeating dates.",
+    "Vikunja is an open-source to-do app you run on your own server or pay to have hosted, with shared projects as a list, board, table or timeline. Its phone apps aren’t finished, and repeating dates are simpler than Todoist’s.",
   intro:
     "Vikunja is an open-source to-do app that you run on your own server or pay to have hosted. You can share projects with other people and see them as a list, a board, a table or a timeline.",
   verdict: {
     intro:
-      "Vikunja covers lists, reminders, boards and shared projects, without limits on projects or tasks, and it’s free on your own server. **It suits a household or team with someone who can look after that server.** Its phone apps aren’t finished yet.",
+      "Vikunja lets a team share unlimited projects and tasks for free on its own server. **Someone has to run, update and back up that server, or you can pay €10 a month to have it hosted for a household.** Its phone apps aren’t finished yet.",
     good: [
       "**You can share with as many people as you like.** Vikunja’s guide says a project can go to a person, a team or anyone with the link, free on your own server. Todoist’s free plan stops at five personal projects, with five people in each, and five team projects.",
-      "**You can see a project four ways.** Vikunja’s guide lists a board, a table, a timeline and a list.",
-      "**One typed line can set up a whole task.** Vikunja’s guide explains how to include a date and a label when you type a task.",
+      "**You can see a project four ways.** The same tasks can be a list, a board, a table or a timeline.",
+      "**One typed line can set up a whole task.** Type “every 2 weeks” or “next monday at 10:00” and Vikunja sets the repeat or the date. It picks up labels and a priority from the same line too.",
     ],
     bad: [
       "**Someone has to run it.** If you host Vikunja yourself, you handle updates and backups and keep the server online when people need it. If you’d rather not, Vikunja hosts it for €4 a month for one person, or €10 for a household of up to five.",
       "**The phone apps aren’t ready.** Android has a test version, and the iPhone app isn’t out yet. If your to-do list lives on your phone, stay with Todoist.",
-      "**Check your dates.** Vikunja’s guide says it can’t repeat a task on, say, the first Tuesday of the month.",
+      "**Check your dates.** Vikunja’s guide says it can’t repeat a task on, say, the first Tuesday of the month. In a two-row CSV we made in Todoist’s layout, “every Friday” arrived with no date and no repeat, and the import showed no warning.",
     ],
   },
-  edition: "December 2026 · Vikunja on the web",
-  choice: "The one for sharing projects on your own terms",
+  edition: "Tested December 2026 · Vikunja 2.9.1 · In a browser on a Mac",
+  choice: "A free, open-source Todoist alternative for sharing projects",
   reason:
-    "Vikunja suits households and small teams who want shared projects without Todoist’s limits. **It’s free if someone in the group can run a server.**",
-  slides: [],
-  originalLead: "/store-preview/guides/todoist/official-todoist.webp",
+    "Vikunja keeps shared projects on a server you run yourself, or on paid hosting, without Todoist’s project limits. **Sharing is free on your own server for any number of people.**",
+  window: {
+    src: "/store-preview/guides/todoist/board-vikunja.webp",
+    width: 1920,
+    height: 1200,
+    alt: "Vikunja with ten exhibition tasks on a board, in columns named To-Do, Doing and Done",
+  },
+  slides: [
+    {
+      src: "/store-preview/guides/todoist/list-vikunja.webp",
+      alt: "Vikunja with exhibition tasks in a list, each with a colored label and a due date",
+    },
+    {
+      src: "/store-preview/guides/todoist/table-vikunja.webp",
+      alt: "Vikunja with the exhibition tasks in a table, with columns for labels, people and due dates. No one has been given a task",
+    },
+  ],
   headline: "How does Vikunja compare with Todoist?",
   body: "For everyday lists, they’re close. **You type a task with its date in plain words, give it a label, and tick it off.** Vikunja’s guide says it can even use Todoist’s typing shortcuts, once you choose them in the settings. The difference is where your tasks live. Todoist keeps them in its own cloud. Vikunja keeps them on a server you or someone you trust runs, or on its paid hosting in Europe. Vikunja has desktop apps for Mac, Windows and Linux that connect to that server.",
   result:
-    "Vikunja’s guide lists four ways to view a project, including a board.",
+    "You can switch between a list, a board, a table and a timeline without entering the tasks again.",
   snag: "Vikunja’s phone apps aren’t finished. The Android app is a test version, and the iPhone app isn’t out yet.",
   comparison: "Features",
   tradeoff:
     "Vikunja gives you unlimited projects, a timeline and tasks on your own server. You give up Todoist’s finished phone apps and its smarter repeating dates, and someone has to run the server or pay for hosting.",
   compatibility: {
     heading: "Can I move my Todoist tasks to Vikunja?",
-    body: "Vikunja’s guide lists Todoist among its import options. It also describes importing a CSV file and choosing which columns to use.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Check every imported task before you delete anything in Todoist.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Todoist account (direct import)",
+          cells: [
+            { status: "unknown", text: "Not connected here" },
+            "Todoist is listed among Vikunja’s import options in its guide. No Todoist account was connected here.",
+          ],
+        },
+        {
+          app: "CSV in Todoist’s layout (our two-row test file)",
+          cells: [
+            { status: "partial", text: "Works after column mapping" },
+            "After setting the title and due date columns and leaving priority out, both names and the plain date arrived. A label written as @Rooms stayed in the task’s title, and a task due “every Friday” arrived with no date, no repeat and no warning.",
+          ],
+        },
+      ],
+    },
+    body: "**Vikunja’s own column choices would have given two untitled, urgent tasks without dates** in a test CSV, so set the columns yourself. That file was made in Todoist’s layout, not saved by Todoist.",
     evidence: {
       label: "Vikunja’s import and export guide",
       href: "https://vikunja.io/help/import-and-export/",
@@ -50,7 +85,7 @@ export const vikunja: AppGuide = {
   takeaway:
     "**Choose Vikunja if you share projects and someone can run a server, or you’ll pay €10 a month to share with your household on its hosting.** Stay with Todoist if you live on your phone, rely on dates like “every third Friday”, or want to start free with nothing to set up.",
   feedback:
-    "Our description of Vikunja comes from its documentation. We haven’t moved a Todoist account.",
+    "We used Vikunja 2.9.1 in a browser on a Mac, on our own local copy with a throwaway account and made-up tasks. We haven’t tried sharing, the paid hosting, a real Todoist account, email reminders or the phone apps. What we say about those comes from Vikunja’s own pages. The CSV file was two rows we made in Todoist’s layout, not a file saved by Todoist.",
   original: "todoist",
   studies: {},
   stories: [
@@ -79,8 +114,14 @@ export const vikunja: AppGuide = {
       kind: "images",
       id: "timeline-in-vikunja",
       heading: "Can Vikunja show my tasks on a timeline?",
-      body: "Yes. **Vikunja’s guide lists four views for a project.** You can choose a list, a board, a table or a timeline. On the timeline, called Gantt in Vikunja, each task is a bar from its start to its end. Vikunja’s guide says you can drag a bar to change its dates. There’s no calendar inside Vikunja, though people have asked for one. Todoist has a calendar, but only on its paid plans.",
-      images: [],
+      body: "Yes. **Every project can be a list, a board, a table or a timeline, and you switch with one click.** On the timeline, called Gantt in Vikunja, each task is a bar from its start to its end. Vikunja’s guide says you can drag a bar to change its dates. There’s no calendar inside Vikunja, though people have asked for one. Todoist has a calendar, but only on its paid plans.",
+      images: [
+        {
+          label: "Vikunja, an exhibition on a timeline",
+          src: "/store-preview/guides/todoist/timeline-vikunja.webp",
+          alt: "Vikunja with exhibition tasks as bars on a timeline across ten days in December",
+        },
+      ],
       credit: [
         {
           text: "The four views",
@@ -100,8 +141,14 @@ export const vikunja: AppGuide = {
       kind: "images",
       id: "repeating-in-vikunja",
       heading: "Can Vikunja repeat tasks and remind me?",
-      body: "Yes. Vikunja’s guide says tasks can repeat on the same day each month, but rules like the third Friday of each month aren’t supported yet. The guide says a task can have several reminders, for free. They appear in the app. To get them by email too, you switch that on in your settings, and the server has to be set up to send email. Vikunja says its Android test version reminds you on your phone too. In Todoist, a separate reminder for one task needs a paid plan.",
-      images: [],
+      body: "Yes, with simpler rules than Todoist’s. **Type “every 2 weeks” or “next monday at 10:00” into a new task, and Vikunja sets the repeat or the date.** You can type its label and priority there too. Check the due date on a repeating task, because “every 2 weeks” also sets it to today. Vikunja’s guide says a task can repeat on the same day each month, but rules like the third Friday of each month aren’t supported yet.\n\nYou can add several reminders to a task for free, according to the guide. They appear in the app. For email reminders, you turn them on in your settings, and the server has to be set up to send email. Vikunja says its Android test version reminds you on your phone too. In Todoist, a separate reminder for one task needs a paid plan.",
+      images: [
+        {
+          label: "Vikunja, a repeating task",
+          src: "/store-preview/guides/vikunja/typed-vikunja.webp",
+          alt: "Vikunja task “Call the framer” with a Prints label, High priority, a repeat every two weeks and a due date today",
+        },
+      ],
       credit: [
         {
           text: "Dates and reminders",
@@ -211,10 +258,10 @@ export const vikunja: AppGuide = {
     "same-everywhere": "On an iPhone, you open Vikunja in the browser for now.",
     widget: "Vikunja’s Android test version includes a home screen widget.",
     repeating:
-      "Vikunja’s guide says monthly tasks repeat on the same date, and rules like the first Tuesday of the month aren’t supported yet.",
+      "Vikunja’s guide says monthly tasks repeat on the same date, and rules like the first Tuesday of the month aren’t supported yet. When we typed “every 2 weeks”, Vikunja set the repeat and also set today as the due date.",
     subtasks: "In Vikunja, a subtask is a separate task linked to its parent.",
     "saved-filters": "Todoist’s free plan saves three.",
     import:
-      "Todoist opens CSV files and Microsoft To Do lists. Vikunja’s guide says it also imports from Todoist, Trello, TickTick and others.",
+      "Todoist opens CSV files and Microsoft To Do lists. Vikunja’s guide says it also imports from Todoist, Trello, TickTick and others. In a two-row CSV made in Todoist’s layout, Vikunja’s own column choices would have given two untitled tasks without dates. After we set the title and due date columns in the app and left priority out, both names and the plain date arrived, a label written as @Rooms stayed in the title, and “every Friday” arrived with no date, no repeat and no warning.",
   },
 };

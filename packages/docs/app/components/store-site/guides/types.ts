@@ -1,5 +1,5 @@
 import type { Question } from "../store-comparison-questions";
-import type { FeatureGrid } from "../store-photo-report-data";
+import type { FeatureGrid, Status } from "../store-photo-report-data";
 import type { GuideData, GuideFeedback } from "./comparisons/types";
 
 // The shape of every comparison guide. Owners fill these in, the two templates
@@ -16,6 +16,18 @@ export type GuideImage = {
   height?: number;
 };
 
+/** A silent loop under a section's pictures. File its credit under the MP4. */
+export type StudyClip = {
+  src: string;
+  /** The clip's own first frame. */
+  poster: string;
+  width: number;
+  height: number;
+  alt: string;
+  /** Only what the clip can’t show, such as made-up data or a modded build. */
+  caption?: string;
+};
+
 /** One image per product from the same job. Use it for color, export or AI output. */
 export type ImageStudy = {
   kind: "images";
@@ -30,6 +42,7 @@ export type ImageStudy = {
   pairs?: boolean;
   images: GuideImage[];
   credit: Inline[];
+  clip?: StudyClip;
 };
 
 /** An original file, each product's edit of it and what happened. */
@@ -61,6 +74,7 @@ export type StoryStudy = {
   heading: string;
   blocks: ({ text: Inline[] } | { images: StoryImage[]; wide?: boolean })[];
   credit?: Inline[];
+  clip?: StudyClip;
 };
 
 export type PerformanceText = {
@@ -72,6 +86,24 @@ export type PerformanceText = {
   shortLabels?: Record<string, string>;
 };
 
+/** An app we name beside the graded ones. It never gets a grade, a rank or a Get button. */
+export type OutsideChoice = {
+  name: string;
+  /** The maker's own page. */
+  href: string;
+  /** Who it suits, as the end of a sentence that starts with the name. */
+  fit: string;
+  /** How it differs from the apps we graded. */
+  compared?: string;
+  /** What the free version includes and where it stops. */
+  free?: string;
+  source?: [label: string, href: string];
+  /** When we read the source, such as "December 2026". */
+  checked?: string;
+  /** False adds “We haven’t tested …”. */
+  tested?: boolean;
+};
+
 /** Results that compare products live here once. Every guide reads them. */
 export type OriginalGuide = {
   slug: string;
@@ -79,12 +111,14 @@ export type OriginalGuide = {
   icon: string;
   window?: GuideWindow;
   slides: GuideSlide[];
+  /** Where to see the original on its own site instead of a gallery. */
+  interfaceLink?: { text: string; href: string };
   /** Nobody can run it any more, so its grades read "No longer available". */
   discontinued?: boolean;
   /** What the original costs and what its plan includes. */
   plans: string;
   /** Good options outside this Store: name, link, who it suits. */
-  choices: [name: string, href: string, fit: string][];
+  choices: OutsideChoice[];
   /** Label for links to the alternatives page. */
   guideLink: string;
   performance?: PerformanceText & { summary: string };
@@ -102,27 +136,39 @@ export type GuideWindow = {
   width: number;
   height: number;
   alt: string;
+  /** Only what the picture can’t show, such as a mod. */
+  caption?: string;
 };
 
 /** A close-up. `source` links to the publisher’s own image. Use `credit` for anyone else’s. */
 export type GuideSlide = {
   src: string;
   alt: string;
-  caption: string;
+  /** Only what the picture can’t show, such as made-up data or a modded build. */
+  caption?: string;
   source?: string;
   credit?: Credit;
   /** Pixel size, for close-ups that aren’t 8:5. */
   width?: number;
   height?: number;
+  /** Plays in place of the picture. `src` is then its poster. */
+  clip?: StudyClip;
 };
 
-/** How each app did with the same test files. */
+/** A plain cell, or a result with its icon. */
+export type FileCell = string | number | { status: Status; text: string };
+
+/** How each app did with the same test files, or what happens to each kind of file. */
 export type FileResults = {
+  /** Heads the first column when the rows are files instead of apps. */
+  rowLabel?: string;
+  /** What to take away, in one sentence above the table. */
+  takeaway?: string;
   columns: string[];
   /** The column that sets the grade, counting from 0. It stands out. */
   graded?: number;
   /** An app has a cell for every column, or one note across the whole row. */
-  rows: { app: string; cells?: (string | number)[]; note?: string }[];
+  rows: { app: string; cells?: FileCell[]; note?: string }[];
   caption?: string;
 };
 
@@ -166,7 +212,11 @@ export type AppGuide = {
   reason: string;
   /** The full app window. Leave out when there’s no picture we may show. */
   window?: GuideWindow;
+  /** We may show the app’s clip but no other picture, so the clip is the window. */
+  opensWithClip?: boolean;
   slides: GuideSlide[];
+  /** Shown under the close-ups. */
+  clip?: StudyClip;
   /** `src` of the original’s close-up to show first. */
   originalLead?: string;
   /** Matched pictures made for this review: the app’s, then the original’s. */
@@ -186,6 +236,7 @@ export type AppGuide = {
   feedback?: string;
   /** More paragraphs for How we grade. */
   method?: Inline[][];
+  credits?: Credit[];
   /** What the monthly changes mean. Shows them as bars. */
   activity?: string;
   /** The original this review leads with. */
@@ -226,6 +277,8 @@ export type ReviewQuote = {
 export type AppReviewText = Verdict & {
   /** The first one leads and the rest open below it. Leave out when nobody has said anything useful yet. */
   quotes?: ReviewQuote[];
+  /** A clip of the app. It opens the picture gallery. */
+  clip?: StudyClip;
   /** The original’s button. Other apps already have one. */
   link?: [label: string, url: string];
   /** Questions about this app only. */
@@ -245,6 +298,8 @@ export type ProductSection = {
   bad?: string;
   /** Replaces the gallery from the app’s review or listing. */
   slides?: GuideSlide[];
+  /** The page says what this window shows, so the app's loop doesn't replace it. */
+  keepsWindow?: boolean;
   /** Replaces `unique`, `good` and `bad`, and draws the review layout. */
   review?: AppReviewText;
 };

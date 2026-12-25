@@ -95,6 +95,7 @@ const fixture = vi.hoisted(() => ({
     | ((event: { source: string; key: string }) => void)
     | null,
   awareness: null as Awareness | null,
+  fromLocalCopy: false,
   editor: null as ComponentProps<typeof VisualEditor> | null,
   pickIcon: null as ((icon: string | null) => Promise<void>) | null,
   blocksCanEdit: undefined as boolean | undefined,
@@ -230,7 +231,8 @@ vi.mock("@agent-native/core/client/collab", async (importOriginal) => ({
     return {
       ydoc: fixture.awareness?.doc ?? null,
       awareness: fixture.awareness,
-      isSynced: true,
+      isSynced: !fixture.fromLocalCopy,
+      fromLocalCopy: fixture.fromLocalCopy,
       initialization: fixture.collabInitialization,
       activeUsers: [],
       requestSync: vi.fn(),
@@ -595,6 +597,7 @@ beforeEach(() => {
   fixture.compareAppState.mockReset().mockResolvedValue(true);
   fixture.onSyncEvent = null;
   fixture.recovery = null;
+  fixture.fromLocalCopy = false;
   ydoc = new Y.Doc();
   fixture.awareness = new Awareness(ydoc);
   fixture.awareness.setLocalState({ user: { email: "writer@example.test" } });
@@ -2200,6 +2203,42 @@ it("republishes a newer acknowledged save when an obsolete retry is consumed", a
   publish.mockRestore();
 });
 
+describe("a page another tab is still saving, opened from this browser's saved copy", () => {
+  const theirs = "Saved body, typed in another tab";
+
+  async function open() {
+    const block = new Y.XmlElement("paragraph");
+    block.insert(0, [new Y.XmlText("Saved body")]);
+    ydoc.getXmlFragment("default").insert(0, [block]);
+    fixture.fromLocalCopy = true;
+    acknowledgeCurrentSaves();
+    await act(async () => renderEditor());
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+  }
+
+  async function synced() {
+    fixture.fromLocalCopy = false;
+    await act(async () => renderEditor());
+  }
+
+  it("saves nothing when it catches up with the server", async () => {
+    await open();
+    act(() => mounted(mounted(fixture.editor).onRemoteSnapshotChange)(theirs));
+    await synced();
+    await act(async () => vi.advanceTimersByTimeAsync(10_000));
+    expect(fixture.save).not.toHaveBeenCalled();
+  });
+
+  it("still saves what the editors converge on after that", async () => {
+    await open();
+    await synced();
+    act(() => mounted(mounted(fixture.editor).onRemoteSnapshotChange)(theirs));
+    await act(async () => vi.advanceTimersByTimeAsync(10_000));
+    expect(fixture.save).toHaveBeenCalledOnce();
+    expect(fixture.save.mock.calls[0]?.[0]).toMatchObject({ content: theirs });
+  });
+});
+
 describe("a retried save whose edit a peer's save already stored", () => {
   const edited = "Saved body, edited in this tab";
   const stored = `${edited}, and in another`;
@@ -2251,6 +2290,89 @@ describe("a retried save whose edit a peer's save already stored", () => {
     }));
     await retryAfterPeerStoredEdit();
     expect(journalKeys()).toHaveLength(1);
+  });
+});
+
+describe("a sent save whose answer finds another writer's text in the editor", () => {
+  const mine = "Saved body, mine";
+  const both = "Saved body, theirs, mine";
+
+  async function answerAfterPeerText(reply: (page: object) => object) {
+    hashOnTestThread();
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    let answer: (value: unknown) => void = () => {
+      throw new Error("The first save has not started.");
+    };
+    fixture.save.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          answer = resolve;
+        }),
+    );
+    await act(async () => renderEditor());
+    act(() => mounted(fixture.editor).onChange(mine));
+    await act(async () => vi.advanceTimersByTimeAsync(500));
+    expect(fixture.save).toHaveBeenCalledOnce();
+
+    act(() => mounted(mounted(fixture.editor).onRemoteSnapshotChange)(both));
+    const page = {
+      ...mounted(fixture.page),
+      content: "Saved body, theirs",
+      revision: "r2",
+      updatedAt: "2026-10-19T12:00:01.000Z",
+    };
+    fixture.page = page;
+    await act(async () => renderEditor());
+    acknowledgeCurrentSaves();
+    await act(async () => answer(reply(page)));
+  }
+
+  it.each([
+    [
+      "was displaced by the other writer's",
+      (page: object) => ({
+        ...page,
+        bodyIntentOutcome: {
+          status: "displaced-preserved",
+          displacedCheckpointId: "checkpoint-1",
+        },
+      }),
+    ],
+    [
+      "conflicts with a newer page",
+      (page: object) => ({ conflict: true, document: page }),
+    ],
+  ])(
+    "saves both with the base they were written on when it %s",
+    async (_, reply) => {
+      await answerAfterPeerText(reply);
+      await act(async () => vi.advanceTimersByTimeAsync(5_000));
+
+      expect(fixture.save).toHaveBeenCalledTimes(2);
+      expect(mounted(fixture.save.mock.calls[1])[0]).toMatchObject({
+        content: both,
+        authoredBaseContent: "Saved body",
+        authoredCandidateContent: both,
+        editorEditGeneration: 2,
+      });
+    },
+  );
+
+  it("keeps a discarded draft's generation, so the server still holds it back", async () => {
+    await answerAfterPeerText((page) => ({
+      superseded: true,
+      id: "recovery-page",
+      document: page,
+      editorSessionId: "recovery-session",
+      editGeneration: 1,
+      discardedGeneration: 1,
+    }));
+    await act(async () => vi.advanceTimersByTimeAsync(800));
+
+    expect(fixture.save).toHaveBeenCalledTimes(2);
+    expect(mounted(fixture.save.mock.calls[1])[0]).toMatchObject({
+      editorEditGeneration: 1,
+    });
   });
 });
 
@@ -2505,6 +2627,373 @@ it("asks about a merged edit when the Page has moved past what it merged with", 
   expect(fixture.recovery?.state).toMatchObject({
     reason: "failed",
     localDraft: "Merged body",
+  });
+});
+
+describe("typing past a merged agent edit while the first save is in flight", () => {
+  it.each([
+    {
+      label: "same paragraph",
+      rev0: "Alpha start. Tail.",
+      rev1: "Alpha agent. Tail.",
+      typedHalf: "Alpha start. Tail. half",
+      mergedHalf: "Alpha agent. Tail. half",
+      mergedFull: "Alpha agent. Tail. halfEnd",
+      agentToken: "Alpha agent.",
+      userToken: "halfEnd",
+    },
+    {
+      label: "another paragraph",
+      rev0: "Alpha paragraph.\nDelta stays untouched.",
+      rev1: "Alpha paragraph.\nDelta edited by agent.",
+      typedHalf: "Alpha paragraph. half\nDelta stays untouched.",
+      mergedHalf: "Alpha paragraph. half\nDelta edited by agent.",
+      mergedFull: "Alpha paragraph. halfEnd\nDelta edited by agent.",
+      agentToken: "Delta edited by agent.",
+      userToken: "halfEnd",
+    },
+    {
+      label: "same toggle block",
+      rev0: "<details open>\n<summary>Plan</summary>\n\tAlpha paragraph.\n\tDelta stays untouched.\n</details>",
+      rev1: "<details open>\n<summary>Plan</summary>\n\tAlpha paragraph.\n\tDelta edited by agent.\n</details>",
+      typedHalf:
+        "<details open>\n<summary>Plan</summary>\n\tAlpha paragraph. half\n\tDelta stays untouched.\n</details>",
+      mergedHalf:
+        "<details open>\n<summary>Plan</summary>\n\tAlpha paragraph. half\n\tDelta edited by agent.\n</details>",
+      mergedFull:
+        "<details open>\n<summary>Plan</summary>\n\tAlpha paragraph. halfEnd\n\tDelta edited by agent.\n</details>",
+      agentToken: "Delta edited by agent.",
+      userToken: "halfEnd",
+    },
+  ])(
+    "keeps the merged base instead of falling back to version 0 ($label)",
+    async ({
+      rev0,
+      rev1,
+      typedHalf,
+      mergedHalf,
+      mergedFull,
+      agentToken,
+      userToken,
+    }) => {
+      vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+      const rev0Token = "body:0:sha256:rev0";
+      const rev1Token = "body:1:sha256:rev1";
+      const rev2Token = "body:2:sha256:rev2";
+      const rev3Token = "body:3:sha256:rev3";
+      fixture.page = {
+        ...mounted(fixture.page),
+        content: rev0,
+        revision: rev0Token,
+        bodyRevision: 0,
+        updatedAt: "2026-10-19T12:00:00.000Z",
+      };
+      await act(async () => renderEditor());
+
+      // Typing starts while the debounced save is still pending (no save sent yet).
+      act(() => mounted(fixture.editor).onChange(typedHalf));
+
+      // Agent edit lands at rev 1; the editor merges it while Save #1 is held in flight.
+      let finishSave1: (doc: Document) => void = () => {
+        throw new Error("Save 1 has not started.");
+      };
+      fixture.save.mockImplementationOnce(
+        () =>
+          new Promise((resolve) => {
+            finishSave1 = resolve;
+          }),
+      );
+      fixture.page = {
+        ...mounted(fixture.page),
+        content: rev1,
+        revision: rev1Token,
+        bodyRevision: 1,
+        updatedAt: "2026-10-19T12:00:01.000Z",
+      };
+      await act(async () => renderEditor());
+
+      act(() =>
+        mounted(mounted(fixture.editor).onBaseAwareReconcile)({
+          status: "merged",
+          content: mergedHalf,
+          serverContent: rev1,
+          baseRevision: rev0Token,
+          serverRevision: rev1Token,
+        }),
+      );
+      await act(async () => vi.advanceTimersByTimeAsync(10));
+      expect(fixture.save).toHaveBeenCalledTimes(1);
+      expect(mounted(fixture.save.mock.calls[0])[0]).toMatchObject({
+        content: mergedHalf,
+        baseRevision: rev1Token,
+        authoredBaseRevision: rev1Token,
+      });
+
+      // While Save #1 is in flight, the person finishes typing the word and debounce fires.
+      act(() => mounted(fixture.editor).onChange(mergedFull));
+      await act(async () => vi.advanceTimersByTimeAsync(600));
+
+      // Save #1 returns rev 2 (with the half-typed word + agent edit); Save #2 dequeues.
+      const savedRev2: Document = {
+        ...mounted(fixture.page),
+        content: mergedHalf,
+        revision: rev2Token,
+        bodyRevision: 2,
+        updatedAt: "2026-10-19T12:00:02.000Z",
+      };
+      fixture.save.mockResolvedValueOnce({
+        ...savedRev2,
+        content: mergedFull,
+        revision: rev3Token,
+        bodyRevision: 3,
+        updatedAt: "2026-10-19T12:00:03.000Z",
+        bodyIntentOutcome: { status: "applied" },
+      });
+      await act(async () => {
+        finishSave1(savedRev2);
+      });
+      await act(async () => vi.advanceTimersByTimeAsync(100));
+
+      expect(fixture.save).toHaveBeenCalledTimes(2);
+      const save2Args = mounted(fixture.save.mock.calls[1])[0];
+      expect(save2Args).toMatchObject({
+        content: mergedFull,
+        baseRevision: rev2Token,
+        authoredBaseRevision: rev2Token,
+      });
+      expect(save2Args.authoredBaseRevision).not.toBe(rev0Token);
+      expect(save2Args.content.match(new RegExp(userToken, "g"))).toHaveLength(
+        1,
+      );
+      expect(
+        save2Args.content.match(
+          new RegExp(agentToken.replace(".", "\\."), "g"),
+        ),
+      ).toHaveLength(1);
+
+      // Reload the editor from the saved rev3 document: both edits appear once.
+      fixture.page = {
+        ...savedRev2,
+        content: mergedFull,
+        revision: rev3Token,
+        bodyRevision: 3,
+        updatedAt: "2026-10-19T12:00:03.000Z",
+      };
+      await act(async () => {
+        mount.render([]);
+      });
+      await act(async () => renderEditor());
+      const reloadedContent = mounted(fixture.editor).content;
+      expect(reloadedContent).toBe(mergedFull);
+      expect(reloadedContent.match(new RegExp(userToken, "g"))).toHaveLength(1);
+      expect(
+        reloadedContent.match(new RegExp(agentToken.replace(".", "\\."), "g")),
+      ).toHaveLength(1);
+    },
+  );
+
+  it("does not roll the saved base backwards when a slow earlier save answers after a newer merge", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    const rev0 = "Alpha.\nDelta.";
+    const rev1 = "Alpha first.\nDelta.";
+    const rev2 = "Alpha first.\nDelta agent.";
+    const merged = "Alpha first.\nDelta agent.";
+    const nextTyped = "Alpha first second.\nDelta agent.";
+    const rev0Token = "body:0:sha256:rev0";
+    const rev1Token = "body:1:sha256:rev1";
+    const rev2Token = "body:2:sha256:rev2";
+    fixture.page = {
+      ...mounted(fixture.page),
+      content: rev0,
+      revision: rev0Token,
+      bodyRevision: 0,
+      updatedAt: "2026-10-19T12:00:00.000Z",
+    };
+    await act(async () => renderEditor());
+
+    let finishSlowSave1: (doc: Document) => void = () => {
+      throw new Error("Slow save 1 has not started.");
+    };
+    fixture.save.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          finishSlowSave1 = resolve;
+        }),
+    );
+    act(() => mounted(fixture.editor).onChange(rev1));
+    await act(async () => vi.advanceTimersByTimeAsync(600));
+    expect(fixture.save).toHaveBeenCalledTimes(1);
+
+    // While Save #1 (which will return rev 1) is still in flight, rev 2 arrives and merges.
+    fixture.page = {
+      ...mounted(fixture.page),
+      content: rev2,
+      revision: rev2Token,
+      bodyRevision: 2,
+      updatedAt: "2026-10-19T12:00:02.000Z",
+    };
+    await act(async () => renderEditor());
+    act(() =>
+      mounted(mounted(fixture.editor).onBaseAwareReconcile)({
+        status: "merged",
+        content: merged,
+        serverContent: rev2,
+        baseRevision: rev0Token,
+        serverRevision: rev2Token,
+      }),
+    );
+
+    // Slow Save #1 answers with older rev 1; it must NOT roll lastSavedContentRef back to rev 1.
+    fixture.save.mockResolvedValue({
+      ...mounted(fixture.page),
+      content: nextTyped,
+      revision: "body:3:sha256:rev3",
+      bodyRevision: 3,
+      updatedAt: "2026-10-19T12:00:03.000Z",
+      bodyIntentOutcome: { status: "applied" },
+    });
+    await act(async () => {
+      finishSlowSave1({
+        ...mounted(fixture.page),
+        content: rev1,
+        revision: rev1Token,
+        bodyRevision: 1,
+        updatedAt: "2026-10-19T12:00:01.000Z",
+      });
+    });
+    await act(async () => vi.advanceTimersByTimeAsync(50));
+
+    act(() => mounted(fixture.editor).onChange(nextTyped));
+    await act(async () => vi.advanceTimersByTimeAsync(600));
+
+    const lastCall = mounted(
+      fixture.save.mock.calls[fixture.save.mock.calls.length - 1],
+    )[0];
+    expect(lastCall).toMatchObject({
+      content: nextTyped,
+      baseRevision: rev2Token,
+      authoredBaseRevision: rev2Token,
+    });
+    expect(lastCall.authoredBaseRevision).not.toBe(rev1Token);
+  });
+
+  it("keeps the original base when a moved table is retained again and protects newer typing", async () => {
+    hashOnTestThread();
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    const original = mounted(fixture.page);
+    const content = "| Name | Note |\n| --- | --- |\n| Case | river |\nOther";
+    const typed = content.replace("river", "river ink");
+    fixture.page = {
+      ...original,
+      content,
+      revision: "body:0:sha256:rev0",
+      bodyRevision: 0,
+    };
+    const winner = {
+      ...fixture.page,
+      content: "Other\n" + content.slice(0, -6),
+      revision: "body:1:sha256:rev1",
+      bodyRevision: 1,
+      updatedAt: "2026-10-19T12:03:00.000Z",
+    };
+    await act(async () => renderEditor());
+    fixture.save.mockResolvedValueOnce({
+      preservationRequired: true,
+      reason: "structure",
+      checkpointId: "checkpoint",
+      document: winner,
+    });
+    act(() => mounted(fixture.editor).onChange(typed));
+    await act(async () => vi.advanceTimersByTimeAsync(600));
+    expect(fixture.save).toHaveBeenCalledOnce();
+    fixture.page = winner;
+    await act(async () => renderEditor());
+    await act(async () =>
+      mounted(mounted(fixture.editor).onBaseAwareReconcile)({
+        status: "failed",
+        content: typed,
+        serverContent: winner.content,
+        baseRevision: "body:0:sha256:rev0",
+        serverRevision: winner.revision,
+      }),
+    );
+    expect(fixture.mutation.mutateAsync).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        operation: "upsert",
+        expectedVersion: 1,
+        draft: expect.objectContaining({
+          content: typed,
+          baseDocumentUpdatedAt: original.updatedAt,
+          deferredReason: "conflict",
+        }),
+      }),
+    );
+    const newer = typed.replace("ink", "ink again");
+    act(() => mounted(fixture.editor).onChange(newer));
+    await act(async () => vi.advanceTimersByTimeAsync(1000));
+    expect(fixture.save).toHaveBeenCalledOnce();
+    expect(fixture.mutation.mutateAsync).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        draft: expect.objectContaining({ content: newer }),
+      }),
+    );
+  });
+
+  it("does not loop identical retries when the server answers displaced-preserved with no new edits", async () => {
+    hashOnTestThread();
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    const rev0 = "Alpha paragraph.\nDelta stays untouched.";
+    const rev2 = "Alpha paragraph. half\nDelta edited by agent.";
+    const full = "Alpha paragraph. halfEnd\nDelta edited by agent.";
+    fixture.page = {
+      ...mounted(fixture.page),
+      content: rev0,
+      revision: "body:0:sha256:rev0",
+      bodyRevision: 0,
+      updatedAt: "2026-10-19T12:00:00.000Z",
+    };
+    await act(async () => renderEditor());
+
+    fixture.save.mockResolvedValue({
+      ...mounted(fixture.page),
+      content: rev2,
+      revision: "body:2:sha256:rev2",
+      bodyRevision: 2,
+      updatedAt: "2026-10-19T12:00:02.000Z",
+      bodyIntentOutcome: {
+        status: "displaced-preserved",
+        displacedCheckpointId: "cp-displaced-1",
+      },
+      browserSaveAttempt: {
+        attemptId: "attempt-1",
+        result: "displaced-preserved",
+        revision: "body:2:sha256:rev2",
+        updatedAt: "2026-10-19T12:00:02.000Z",
+        displacedCheckpointId: "cp-displaced-1",
+      },
+    });
+
+    act(() => mounted(fixture.editor).onChange(full));
+    await act(async () => vi.advanceTimersByTimeAsync(600));
+    expect(fixture.save).toHaveBeenCalledTimes(1);
+
+    expect(fixture.mutation.mutateAsync).toHaveBeenCalledWith(
+      expect.objectContaining({
+        operation: "upsert",
+        draft: expect.objectContaining({
+          content: full,
+          baseDocumentUpdatedAt: "2026-10-19T12:00:00.000Z",
+          deferredReason: "conflict",
+        }),
+      }),
+    );
+    // Advance 30 seconds — must NOT keep looping the same displaced save.
+    await act(async () => vi.advanceTimersByTimeAsync(30_000));
+    expect(fixture.save).toHaveBeenCalledTimes(1);
+    expect(fixture.recovery?.state).toMatchObject({
+      reason: "conflict",
+      localDraft: full,
+    });
   });
 });
 
@@ -4029,6 +4518,45 @@ describe("a Suggesting draft typed while another tab saves the Page", () => {
       expect(fixture.editor?.suggesting).toBe(false);
     },
   );
+
+  it.each([
+    ["an agent's suggestion", { actorKind: "agent" as const }],
+    ["another person's suggestion", { authorEmail: "another@example.test" }],
+    ["the current user's stale suggestion", { baseRevision: "stale-r0" }],
+  ])("does not save the Page when opening %s", async (_, owner) => {
+    fixture.suggestions = {
+      ...mounted(fixture.suggestions),
+      data: {
+        suggestions: [
+          {
+            ...savedSuggestion(
+              "saved-0",
+              "r1",
+              markdownSuggestionOperations(opened, elsewhere),
+            ),
+            ...owner,
+          },
+        ],
+      },
+    };
+    fixture.save.mockImplementation(async () => ({
+      ...mounted(fixture.page),
+      preservationRequired: true,
+      reason: "provenance",
+    }));
+    await act(async () => renderEditor({ host: "page" }));
+    vi.useFakeTimers({ toFake: ["Date", "setTimeout", "clearTimeout"] });
+    act(() => fixture.editor?.onChange(typed));
+    await act(async () => fixture.editor?.onActivateSuggestion?.("saved-0"));
+    // Short of the autosave delay, so any save here came from the click.
+    await advance(100);
+    expect(fixture.save).not.toHaveBeenCalled();
+    expect(toastError).not.toHaveBeenCalled();
+    expect(fixture.editor).toMatchObject({
+      activeSuggestionId: "saved-0",
+      suggesting: false,
+    });
+  });
 
   it("stays out of Suggesting when the words typed before it can't be saved", async () => {
     hashOnTestThread();

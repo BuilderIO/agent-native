@@ -1,8 +1,9 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, fail } from "@agent-native/core/action";
 import { z } from "zod";
 
 import { getCurrentOwnerEmail } from "../server/lib/recordings.js";
 import { transactionalEmailStore } from "../server/lib/transactional-email-store.js";
+import { canCompleteEmailSummary } from "./list-transactional-email-ai-requests.js";
 
 export const MAX_TRANSACTIONAL_EMAIL_SUMMARY_LENGTH = 320;
 
@@ -39,6 +40,11 @@ export default defineAction({
   run: async ({ jobId, summary }) => {
     const claimantEmail = getCurrentOwnerEmail().trim().toLowerCase();
     const normalizedSummary = validateTransactionalEmailSummary(summary);
+    if (!(await canCompleteEmailSummary(jobId, claimantEmail)))
+      fail("This transactional email AI claim is unavailable.", {
+        errorCode: "email_claim_unavailable",
+        statusCode: 403,
+      });
     const completed = await transactionalEmailStore.completeClaimedAi(
       jobId,
       claimantEmail,

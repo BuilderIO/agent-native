@@ -3,6 +3,18 @@
 All notable user-facing changes to Agent-Native Plan are documented here. Open it any
 time from the command menu (Cmd+K → "What's new").
 
+## 2026-12-24
+
+### Fixed
+
+- Plans stay on screen while the editor loads.
+
+## 2026-12-23
+
+### Changed
+
+- Settings shows the Extensions page only if you already have an extension.
+
 ## 2026-12-22
 
 ### Fixed

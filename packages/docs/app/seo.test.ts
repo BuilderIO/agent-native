@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { siteContentMeta } from "./lib/site-content-seo";
 import { withDefaultSocialImage } from "./seo";
 
 function metaProperty(
@@ -11,6 +12,32 @@ function metaProperty(
       "property" in item && item.property === property,
   )?.content;
 }
+
+it("uses English only inside image URLs for scripts missing from the renderer", () => {
+  for (const title of [
+    "カタログ",
+    "목록",
+    "清单",
+    "सूची",
+    "القائمة",
+    "Catálogo",
+  ]) {
+    const tags = siteContentMeta(
+      title,
+      "",
+      "/articles",
+      "website",
+      undefined,
+      undefined,
+      title,
+      "Catalog",
+    );
+    expect(metaProperty(tags, "og:title")).toBe(title);
+    expect(
+      new URL(metaProperty(tags, "og:image") ?? "").searchParams.get("title"),
+    ).toBe(["القائمة", "Catálogo"].includes(title) ? title : "Catalog");
+  }
+});
 
 describe("withDefaultSocialImage", () => {
   it("backfills og:title, og:description, and og:type from the plain title/description", () => {
@@ -59,9 +86,8 @@ describe("Agent-Native homepage metadata", () => {
     const { STORE_META } = await import("./components/store-site/store-meta");
     const meta = STORE_META.home;
     // oracle-change(packages/docs/app/seo.test.ts): the static homepage card carries its slogan in accessible metadata instead of a generator query parameter.
-    const slogan = "Open-source apps you can make your own.";
-    const title =
-      "Agent-Native · Customize open-source apps with your AI agent";
+    const slogan = "Apps that adapt to every person.";
+    const title = "Agent-Native · Apps that adapt to every person";
     expect(meta).toContainEqual({ title });
     expect(metaProperty(meta, "og:title")).toBe(title);
     expect(meta).toContainEqual({ name: "twitter:title", content: title });
@@ -73,7 +99,10 @@ describe("Agent-Native homepage metadata", () => {
     }
     const image = metaProperty(meta, "og:image");
     expect.assert(image);
-    expect(image).toBe("https://www.agent-native.com/agent-native-apps.png");
+    // oracle-change: The address has a version now, so a new picture replaces cached copies of the old one.
+    expect(image).toBe(
+      "https://www.agent-native.com/agent-native-apps.png?v=2",
+    );
     expect(metaProperty(meta, "og:image:alt")).toBe(slogan);
     expect(metaProperty(meta, "og:image:width")).toBe("1200");
     expect(metaProperty(meta, "og:image:height")).toBe("630");

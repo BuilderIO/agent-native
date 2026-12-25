@@ -4,8 +4,7 @@ export const calendar: AppGuide = {
   id: "calendar",
   name: "Agent-Native Calendar",
   path: "/apps/reviews/calendar/",
-  title:
-    "Agent-Native Calendar review 2027: Is it worth adding to Google Calendar?",
+  title: "Agent-Native Calendar review 2027: Worth adding to Google Calendar?",
   description:
     "Agent-Native Calendar is a free app that works with your Google Calendar. See who it suits, what it can see and keep, and when Google Calendar already does the job.",
   edition: "Reviewed December 2026 · Alpha · Web version",
@@ -14,10 +13,10 @@ export const calendar: AppGuide = {
     "Agent-Native Calendar suits Google Calendar users who like trying new tools early. **You can try it without moving to a new calendar.** If other people depend on your bookings, stay with Google Calendar for now.",
   verdict: {
     intro:
-      "We make Agent-Native Calendar. This page covers the newer web app. It’s separate from the open-source version.",
+      "Agent-Native Calendar is a free alpha app that sits on top of your existing Google Calendar, on the web or inside Agent-Native Desktop, so you can try mods without migrating your schedule. **We haven’t confirmed that it has a phone app, takes payments for bookings or shows calendars from outside Google.** We make Agent-Native Calendar; this page covers the newer web app, which is separate from the open-source version.",
     good: [
-      "**Keep your Google Calendar.** Our Store listing says Agent-Native Calendar syncs changes with it.",
-      "**Guests can pick a time.** Our Store listing says they can choose from your bookable hours.",
+      "**Keep your Google Calendar.** The app works with the calendar you already have, so there’s nothing to move. It’s designed to save your changes back to Google, but we haven’t checked that ourselves.",
+      "**Guests can pick a time.** Agent-Native Calendar lists bookable hours for them. We haven’t tested its booking page.",
       "**Google’s app still works beside it.** Keep it on your phone, with notifications on, for your alerts.",
     ],
     bad: [
@@ -34,16 +33,16 @@ export const calendar: AppGuide = {
   originalLead:
     "/store-preview/guides/google-calendar-alternatives/google-calendar-booking-setup-by-google.webp",
   headline: "What does Agent-Native Calendar look like?",
-  body: "A lot like Google Calendar: colored blocks on a weekly grid. **If you’ve used a week view before, the layout should look familiar.** The suggested times along the bottom come from Focus Blocks, one of the mods you can add.",
+  body: "The weekly grid uses colored blocks much like Google Calendar. **The suggested times below it come from Focus Blocks**, an optional mod.",
   result:
     "Connecting your Google account gives the app access to your calendar. If your calendar belongs to an employer or a school, ask them first, because they can block outside apps and may have rules about who sees your meetings.",
   snag: "Agent-Native Calendar is still an alpha, and we haven’t confirmed that it has a phone app. Keep Google Calendar on your phone for alerts.",
   comparison: "Features",
   tradeoff:
-    "Google lets you ask guests your own questions. We couldn’t confirm whether Agent-Native Calendar does. A question mark for Agent-Native Calendar means we haven’t confirmed it. Google’s answers come from its help pages. **Google Calendar’s limits are mostly about price.** A free personal account gets one booking page. Checking several calendars before someone books and reminding guests by email need an eligible paid plan, and only some plans take payment. Working location and focus time need an eligible Google Workspace account, such as one from work or school.",
+    "Google lets you ask guests custom booking questions, which we couldn’t confirm in Agent-Native Calendar. **Google Calendar’s limits are mostly about price:** a free personal account gets one booking page, while checking multiple calendars, emailing reminders and taking payments require an eligible paid plan, and working location and focus time require an eligible work or school Google Workspace account.",
   compatibility: {
     heading: "Can I bring in Outlook or iCloud calendars?",
-    body: "In Google Calendar, it depends on the device. **Its phone apps can show your Outlook and iCloud calendars, and you can add events to them there.** On a computer, it can add one only from a public link, so don’t make a private calendar public just to see it there. We haven’t confirmed what Agent-Native Calendar does with outside calendars. If your work runs on Outlook or your family is on iCloud, don’t switch to it in the hope of bringing everything together.",
+    body: "In Google Calendar, it depends on the device. **Its phone apps can show your Outlook and iCloud calendars and let you add events there**, while the web version only accepts public links (don’t make a private calendar public just to view it). We haven’t confirmed external-calendar support in Agent-Native Calendar, so don’t switch expecting to combine Outlook or iCloud schedules. In our file test, Agent-Native Calendar imported two calendar files without repeating events, but rejected four files with repeating events that we made and directed us to import them in Google Calendar instead.",
     evidence: {
       label:
         "How Google Calendar’s phone apps work with Outlook and Apple calendars",
@@ -53,7 +52,7 @@ export const calendar: AppGuide = {
   takeaway:
     "**Try Agent-Native Calendar if you already use Google Calendar, like testing new tools and have a spare Google account to test with.** Start with events you wouldn’t mind losing or sharing with another company.\n\n**Stay with Google Calendar if you take bookings from clients, charge for appointments, rely on a phone app or mainly keep a family calendar.** Its free booking page is the safer place to start. Some paid plans add reminders, and some of those add payments.",
   feedback:
-    "Builder.io makes Agent-Native Calendar and runs this site. We only give our own apps an overall grade once every grade that counts is in. Google Calendar’s user feedback comes entirely from Hacker News.",
+    "Builder.io makes Agent-Native Calendar and runs this site. We grade our own apps by the same rules as the others. Each app’s user feedback sources are listed with its reports.",
   original: "google-calendar",
   studies: {},
   stories: [
@@ -61,7 +60,7 @@ export const calendar: AppGuide = {
       kind: "images",
       id: "bookings",
       heading: "Do I need another app to let people book me?",
-      body: "Maybe not. A free personal Google account can make one booking page: you set your hours, share the link and people choose a time. **Some paid plans add the extras.** With those plans, you can check several calendars at once, so a dentist appointment on your personal one blocks a work call. They can also remind guests by email, and some take payment through Stripe. Our Store listing says Agent-Native Calendar lets guests choose from your bookable hours.",
+      body: "Maybe not. A free personal Google account can make one booking page: you set your hours, share the link and people choose a time. **Some paid plans add the extras.** With those plans, you can check several calendars at once, so a dentist appointment on your personal one blocks a work call. They can also remind guests by email, and some take payment through Stripe. Agent-Native Calendar lists bookable hours for guests, though we haven’t tested its booking page.",
       images: [
         {
           label: "Google Calendar, on a paid plan",
@@ -82,7 +81,7 @@ export const calendar: AppGuide = {
       kind: "images",
       id: "clashes",
       heading: "Will it show me when meetings clash?",
-      body: "There’s a mod for that, called Conflict Preview. **In our picture, it names the meeting you’d overlap and marks two later times on the same day.** Look at the small print, though. It says it checked only the local calendar, so the two guests might be busy at both of the times it suggests. Google Calendar can compare guests’ schedules when you add them to an event, as long as they share theirs with you.",
+      body: "**With a mod, yes, but only on your own calendar.** Conflict Preview names the overlapping meeting and marks two later times on the same day. Your guests might still be busy then, whereas Google Calendar compares guests’ shared schedules. We haven’t tested the mod.",
       images: [
         {
           label: "Agent-Native Calendar with the Conflict Preview mod",
@@ -100,7 +99,7 @@ export const calendar: AppGuide = {
       kind: "images",
       id: "focus-time",
       heading: "Can it protect time for my own work?",
-      body: "There’s a mod to help you find it, called Focus Blocks. In our picture, it suggests three 90-minute gaps in the week. We haven’t tried the mod. **Holding on to that time is harder.** Google’s own focus time can turn down meetings for you, but only on eligible work and school accounts. We haven’t confirmed whether Agent-Native Calendar can turn down meetings for you.",
+      body: "**It can suggest the time, but may not defend it.** The Focus Blocks mod finds 90-minute gaps across your week. We haven’t tested it. On eligible work and school accounts, Google’s own focus time can decline meetings for you. We haven’t confirmed whether Agent-Native Calendar can.",
       images: [
         {
           label: "Agent-Native Calendar with the Focus Blocks mod",
@@ -126,13 +125,13 @@ export const calendar: AppGuide = {
     ],
     [
       "What does Agent-Native Calendar see and keep?",
-      "**Our privacy policy says our Calendar app reads your list of calendars, your event details and when you’re free.** It doesn’t say which version it means. It says that information isn’t sold, used for ads or used to train general AI models. It also says Google data can be shared with companies that help run the service, and that deleted information may stay in backups for a while. Don’t connect a Google account that holds events you couldn’t share.",
+      "**Our privacy policy states that the Calendar app reads your calendar list, event details and free/busy times** (without specifying which version). Data isn’t sold, used for ads or used to train general AI models, though it can be shared with infrastructure providers and deleted data may stay in backups for a while. Don’t connect a Google account holding events you couldn’t share.",
       "How Agent-Native handles Google data",
       "https://www.agent-native.com/privacy",
     ],
     [
       "How do I remove Agent-Native Calendar?",
-      "**Take away its access in your Google Account, in the list of linked apps.** That stops it seeing anything new. It doesn’t delete what’s already stored, so email support@builder.io and ask for that too.",
+      "**Take away its access in your Google Account, in the list of linked apps.** That stops it seeing anything new. It doesn’t delete what’s already stored, so write to us through our contact page and ask for that too.",
       "Contact us about Agent-Native",
       "https://www.agent-native.com/contact/",
     ],
@@ -151,7 +150,7 @@ export const calendar: AppGuide = {
   ],
   method: [
     [
-      "Our descriptions of Agent-Native Calendar come from the Store listing and published pictures. We haven’t tried the mods.",
+      "Our descriptions of Agent-Native Calendar come from its listing and published pictures, apart from one test of importing calendar files. We haven’t tried the mods.",
     ],
     [
       "Google Calendar is a trademark of Google LLC. This review isn’t endorsed by or affiliated with Google in any way.",

@@ -448,7 +448,7 @@ const messages = {
   sharePage: {
     preparingCopy: "Preparing this clip",
     preparingCopyMessage: "Playback will start when the clip is ready.",
-    failedCopy: "This clip is unavailable",
+    failedCopy: "This clip isn't available right now.",
     failedCopyMessage: "Its owner can try again.",
     preparingForViewers: "Preparing the trimmed video for viewers…",
     failedForViewers: "The trimmed video couldn’t be prepared for viewers.",
@@ -1408,6 +1408,10 @@ const messages = {
     restartShortcut: "Restart (⌥⇧R)",
     restartQuestion: "Delete this recording and start over?",
     restartConfirm: "Restart",
+    microphoneOff: "Microphone is off",
+    microphoneOffShort: "Mic off",
+    microphoneSilent: "No microphone audio detected",
+    microphoneSilentShort: "No mic sound",
   },
   countdownOverlay: {
     startsIn: "Recording starts in {{count}}",

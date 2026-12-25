@@ -150,8 +150,8 @@ export const forms = table("forms", {
 
 This describes the table but doesn't create it. You also add a
 [migration](/docs/server-database#migrations). After it has run and you
-have signed in to the app once, stop `pnpm dev` to look inside the local
-database:
+have signed in to the app once, look inside the local database. You can leave
+`pnpm dev` running:
 
 ```bash
 pnpm action db-schema
@@ -253,8 +253,9 @@ The agent inside a deployed app works through actions and data. It can't edit
 your source code unless you deliberately give it a workspace and tools that
 write files. You change the code yourself or with a coding agent.
 
-[Extensions](/docs/extensions) let an agent add small custom blocks without
-changing source. They are off until the app turns them on.
+If you have a copy of the app's code, you can [save a change as a
+mod](/docs/mod-your-app). Then you can undo it, share it, or add it to another
+copy of the app.
 
 ## PostgreSQL by default {#hosting-agnostic}
 

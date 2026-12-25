@@ -33,7 +33,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       {
         title: "What does the next editor need?", // i18n-ignore: English editorial edition only.
         detail:
-          "A movie lets a reviewer watch the cut. To test an editable handoff, export a short scene from Final Cut as FCPXML and note the version. In FilmCraft, move a cutaway and change one caption. Check both edits back in Final Cut before handing off the project.",
+          "A movie lets a reviewer watch the cut. For an editable handoff, check whether a changed caption and a moved cutaway survive a short round trip before transferring the whole project.",
         label: "Apple’s guide to transferring projects", // i18n-ignore: English editorial edition only.
         url: "https://support.apple.com/guide/final-cut-pro/use-xml-to-transfer-projects-verdbd66ae/mac",
       },
@@ -47,7 +47,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "apple-notes": {
-    lead: "Try Memos for a private recipe collection you search by tag on your Mac. Keep a shared shopping list in Apple Notes if you check off items on your phone. We opened a public memo while signed out of a separate Memos server. We didn’t test moving private photos into the Store app.",
+    lead: "Try Memos for a private recipe collection you search by tag on your Mac. Keep a shared shopping list in Apple Notes if you check off items on your phone. Check that photo attachments come across before moving a collection that depends on them.",
     options: {
       memos: {
         fit: "Find personal notes by tag or search.",
@@ -71,7 +71,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       univer: {
         fit: "Which price should you keep?",
         detail:
-          "Enable the optional Keep latest mod in Univer Sheets. Paste this table into A1, select A1:C7, right-click and choose Keep latest. Pick ID and Quote date, then choose Create sheets. Look for the price of 90 under Latest records and 88 under Excluded rows. All four Q2 and Q3 rows need review.",
+          "With the optional Keep latest mod enabled in Univer Sheets, paste the table below and keep the latest row per ID by Quote date. The price of 90 should appear under Latest records and 88 under Excluded rows. All four Q2 and Q3 rows still need review.",
         example:
           "ID\tQuote date\tPrice\nQ1\t2026-12-05\t90\nQ1\t2026-12-03\t88\nQ2\t2026-12-03\t40\nQ2\t2026-12-03\t45\nQ3\tunconfirmed\t50\nQ3\t2026-12-02\t58",
       },
@@ -92,7 +92,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       openslide: {
         fit: "Present a live demo with speaker notes.",
         detail:
-          "Our test covered reloading a cover slide. Before a call, rehearse the live part too. Run the React demo in presentation mode, advance to pricing and check that you can see your speaker notes while the audience sees only the slide.",
+          "Rehearse the live part before the call, not just the cover slide. Run the React demo in presentation mode, advance to pricing and check that you can see your speaker notes while the audience sees only the slide.",
       },
     },
     notes: [
@@ -106,12 +106,12 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   onenote: {
-    lead: "Use OneNote for a shared notebook. NoteCraft for Mac kept our local text pages after we quit. If you’re sketching in the browser demo, save a copy before closing the tab.",
+    lead: "Use OneNote for a shared notebook. NoteCraft keeps typed text and pen lines on your Mac between starts, ready to draw on again.",
     options: {
       notecraft: {
         fit: "Sketch beside a paragraph during a call.",
         detail:
-          "In the NoteCraft browser editor, try File → Print → Save as PDF. Open the saved file and check that the text and pen marks appear together. If the download fails or anything is missing, take a screenshot before closing the tab. Draw directly in OneNote if you need to edit the strokes later.",
+          "The Agent-Native version keeps the page on your Mac, so you can draw more on it later. Take a screenshot if someone else needs to see the sketch. Draw directly in OneNote if other people need to edit it.",
       },
     },
     notes: [
@@ -125,7 +125,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   amplitude: {
-    lead: "PostHog can pair a signup funnel with session replays if you send events and recordings to PostHog Cloud. Keep your Amplitude report as a reference until you’ve checked who counts as a signup. We haven’t compared the same events in both projects.",
+    lead: "PostHog can pair a signup funnel with session replays if you send events and recordings to PostHog Cloud. Keep your Amplitude report as a reference until you’ve checked who counts as a signup in each project.",
     options: {
       posthog: {
         fit: "Compare signup steps in a PostHog Cloud project.",
@@ -144,7 +144,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       {
         title: "What will the events cost?", // i18n-ignore: English editorial edition only.
         detail:
-          "This Store edition requires a PostHog Cloud account. If you already pay for Amplitude, budget for the overlap while both tools collect events. PostHog charges for usage above its free allowances.",
+          "The Agent-Native version requires a PostHog Cloud account. If you already pay for Amplitude, budget for the overlap while both tools collect events. PostHog charges for usage above its free allowances.",
         label: "PostHog Cloud pricing", // i18n-ignore: English editorial edition only.
         url: "https://posthog.com/pricing",
       },
@@ -156,7 +156,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       drawdb: {
         fit: "Draw relationships and inspect the resulting SQL.",
         detail:
-          "A reading list can start with two tables for books and authors. A book with two authors changes the design. Add a third table linking each book to its authors, then inspect both foreign keys in the SQL. The Store saves diagrams in your local profile. Export a copy before moving to another computer.",
+          "A reading list can start with two tables for books and authors. A book with two authors changes the design. Add a third table linking each book to its authors, then inspect both foreign keys in the SQL. The Agent-Native version saves diagrams in your local profile. Export a copy before moving to another computer.",
       },
     },
     notes: [
@@ -170,12 +170,12 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "ableton-live": {
-    lead: "Use openDAW to mix audio and MIDI or Helio to write melodies. For live sets, openDAW can launch grouped clips together. We haven’t checked whether you can delay one part while the others play.",
+    lead: "Use openDAW to mix audio and MIDI or Helio to write melodies. For live sets, openDAW can launch grouped clips together. Check whether you can delay one part while the others play before relying on grouped launches on stage.",
     options: {
       opendaw: {
         fit: "Arrange recorded takes alongside software instruments.",
         detail:
-          "Export the vocal and drums from Live as separate WAV files with the same start time. Drop both together at bar one in an empty openDAW arrangement. Check the first beat against your original mix, then export an .odb bundle to keep a portable copy.",
+          "Export the vocal and drums from Live as separate WAV files with the same start time. Drop both together at bar one in an empty openDAW arrangement. Check the first beat against your original mix.",
       },
       helio: {
         fit: "Write melodies against a scale on an Apple silicon Mac.",
@@ -194,7 +194,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   audition: {
-    lead: "Audacity offers offline speech cleanup with built-in effects, but version 4.0.2 stalled while checking plug-ins in our test. If you’re mixing a podcast in SoundCraft, record the narration elsewhere and import the WAV. We checked the level and placement of an eight-second clip. We didn’t compare speech cleanup.",
+    lead: "Audacity offers offline speech cleanup with built-in effects. Version 4.0.2 stalled while checking plug-ins on our Mac, so make sure it opens and compare cleanup on your own recording before a deadline. If you’re mixing a podcast in SoundCraft, record the narration elsewhere and import the WAV.",
     options: {
       audacity: {
         fit: "Edit speech with built-in effects on an Apple silicon Mac.",
@@ -235,7 +235,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Does the title follow the subject?", // i18n-ignore: English editorial edition only.
         detail:
-          "EffectCraft and After Effects can both apply tracked motion to a layer. We checked a single frame in EffectCraft. To compare tracking, use the same shot in both apps and count how often you have to reposition the title after the speaker turns.",
+          "EffectCraft and After Effects can both apply tracked motion to a layer. Compare tracking on the same shot in both apps and count how often you have to reposition the title after the speaker turns.",
         label: "Adobe’s motion tracking guide", // i18n-ignore: English editorial edition only.
         url: "https://helpx.adobe.com/after-effects/desktop/animate-in-after-effects/track-motion/tracking-stabilizing-motion-cs5.html",
       },
@@ -266,7 +266,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   excel: {
-    lead: "GridCraft is a free, open-source Excel alternative for updating budgets and charts. Keep the original XLSM in Excel for VBA. GridCraft’s Store download is an XLSX copy without the macros. Univer Sheets is an embeddable spreadsheet editor. This edition can’t open or save XLSX files.",
+    lead: "GridCraft is a free, open-source Excel alternative for updating budgets and charts. Keep the original XLSM in Excel for VBA. Save As in the Agent-Native version of GridCraft downloads an XLSX copy without the macros. Univer Sheets is an embeddable spreadsheet editor. This edition can’t open or save XLSX files.",
     options: {
       gridcraft: {
         fit: "Track a budget with a chart that changes as you edit.",
@@ -276,7 +276,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       univer: {
         fit: "Turn monthly columns into a list you can filter.",
         detail:
-          "Enable the optional Unpivot columns mod. Paste the table into A1, select B1:D3 and right-click → Unpivot columns. Keep Rep as the only ID, name the attribute column Month and leave Skip blank values checked. Choose Create sheet. You should get five data rows totaling 100. Sam’s January zero stays in the list. Ava’s missing February figure drops out.",
+          "With the optional Unpivot columns mod enabled, paste the table below and unpivot it with Rep as the only ID, Month as the attribute column and blank values skipped. You should get five data rows totaling 100. Sam’s January zero stays in the list. Ava’s missing February figure drops out.",
         example: "Rep\tJan\tFeb\tMar\nAva\t10\t\t30\nSam\t0\t20\t40",
       },
     },
@@ -320,7 +320,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       stackedit: {
         fit: "Check the source and preview side by side.",
         detail:
-          "Paste this table into StackEdit. Add another row in the source and watch which column the price lands in. The Store edition keeps drafts on this device. Use Workspace backups to save a separate JSON copy of your files and folders. Check that you can reopen important Markdown files before clearing local data. Before moving a folder of drafts, check a page with a relative image link in the browser and again where you’ll publish it.",
+          "Paste this table into StackEdit. Add another row in the source and watch which column the price lands in. The Agent-Native version keeps drafts on this device. Use Workspace backups to save a separate JSON copy of your files and folders. Check that you can reopen important Markdown files before clearing local data. Before moving a folder of drafts, check a page with a relative image link in the browser and again where you’ll publish it.",
         example: "| Item | Price |\n| --- | ---: |\n| Tea | 3 |",
       },
     },

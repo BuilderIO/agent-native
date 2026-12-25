@@ -98,7 +98,7 @@ Assets は、ブランドと一貫したメディアを作成および管理す�
 - **チームには、1 回限りの一般的なメディア プロンプトではなく、再利用可能なビジュアル ディレクションが必要です**。承認されたロゴ、製品ショット、スタイル例を収集して、何世代にもわたってブランドを維持できるようにします。
 - **実行ごとのプロンプト、モデル、参照、リネージの完全な監査ログを使用して、生成されたメディアをレビューして調整したいと考えています**。
 - **他のアプリにはアセット ピッカーまたはジェネレーターが必要です** — スライド、デザイン、コンテンツ、ブログ エディター、またはサイト ビルダーは、ピッカーを埋め込んだり、A2A 経由でアセットを呼び出したりできます。
-- **コーディング エージェントからブランド メディアを利用できるようにしたい** — Codex、Claude コード、Claude、または ChatGPT は、チャットを離れることなくアセットを生成して選択できます。
+- **コーディング エージェントからブランド メディアを利用できるようにしたい** — Codex、Claude Code、Claude、または ChatGPT は、チャットを離れることなくアセットを生成して選択できます。
 
 ## それを使って何ができるか
 
@@ -136,12 +136,12 @@ Assets は、ブランドと一貫したメディアを作成および管理す�
 
 ## コーディング エージェントからの使用
 
-Codex、Claude コード、Claude、または ChatGPT から離れることなく、ブランド メディアを生成して選択します。
+Codex、Claude Code、Claude、または ChatGPT から離れることなく、ブランド メディアを生成して選択します。
 
 1. **一度インストールします。** これにより、スキルの手順が追加され、ホストされている MCP コネクタが一緒に登録されます。
 
    ```bash
-   npx @agent-native/core@latest skills アセットを追加 # エイリアス: image-世代
+   npx @agent-native/core@latest skills add assets # エイリアス: image-generation
    ```
 
    デフォルトのクライアントは `codex` です。その他の場合は、`--client claude-code` または `--client all` を追加してください。
@@ -149,7 +149,7 @@ Codex、Claude コード、Claude、または ChatGPT から離れることな�
    Skills CLI、使用:
 
    ```bash
-   npx skills@最新の追加 BuilderIO/agent-native --skill アセット
+   npx skills@latest add BuilderIO/agent-native --skill assets
    ```
 
    Vercel/open Skills CLI は命令ファイルのみをインストールします。そうではありません
@@ -157,9 +157,9 @@ Codex、Claude コード、Claude、または ChatGPT から離れることな�
    コマンド 1 つでセットアップできます。
 
 2. **画像を要求します。** エージェントのチャット: 「Acme 製品のショットから 3 つのブログ ヒーロー オプションを生成します。」エージェントはピッカーを開き、再生成、再調整 (プロンプト、アスペクト、カウント) して選択できる候補画像を表示します。
-3. **Pick.** インライン ホスト (ChatGPT、Claude.ai、Claude デスクトップ メイン チャット) では、ピッカーがチャット内で直接表示されます。候補をクリックすると、選択肢が自動的に表示されます。 CLI/リンク専用ホスト (Codex、Claude コード、Claude デスクトップの「コード」タブ) では、**「アセットで開く →」** リンクが表示されます。それを開いて、ブラウザで選択し、コピーした引き継ぎ概要をチャットに貼り付けます。または、単に「画像 A を使用する」と言うだけです。
+3. **Pick.** インライン ホスト (ChatGPT、Claude.ai、Claude Desktop のメイン チャット) では、ピッカーがチャット内で直接表示されます。候補をクリックすると、選択肢が自動的に表示されます。 CLI/リンク専用ホスト (Codex、Claude Code、Claude Desktop の「Code」タブ) では、**「アセットで開く →」** リンクが表示されます。それを開いて、ブラウザで選択し、コピーした引き継ぎ概要をチャットに貼り付けます。または、単に「画像 A を使用する」と言うだけです。
 
-   ```テキスト
+   ```text
    この選択内容をチャットに貼り付けて、エージェントが使用できるようにします。
 
    次のステップで選択したアセットの画像: <label>
@@ -483,7 +483,7 @@ MCP アプリをインラインでレンダリングする代わりに、通常�
 チャットに戻ると、外部エージェントが選択したメディア URL を使用できるようになります。
 アセットのメタデータ。
 
-Codex、Claude コード、および Claude デスクトップ コードはリンクアウト ホストとして扱う必要があります
+Codex、Claude Code、および Claude Desktop Code はリンクアウト ホストとして扱う必要があります
 。 MCP アプリをインラインでレンダリングしたり、リモート CDN マークダウンをレンダリングしたりすることはできません
 画像はチャット記録に確実に表示されない可能性があります。エージェントは
 信頼できる情報源としてのアセット リンク。
@@ -533,7 +533,7 @@ claude plugin install agent-native-assets@agent-native-apps
 
 Claude マーケットプレイス アダプターには `.claude-plugin/marketplace.json` が含まれています
 カタログと `skills/assets/SKILL.md` プラスを備えた `agent-native-assets` プラグイン
-ホストされている `.mcp.json`。インタラクティブな Claude コードでも、同じフローが利用可能です
+ホストされている `.mcp.json`。インタラクティブな Claude Code でも、同じフローが利用可能です
 `/plugin marketplace add ./dist/assets-skill/adapters/claude-marketplace` として
 `/plugin install agent-native-assets@agent-native-apps`、`/reload-plugins`、および
 MCP 認証の場合は `/mcp`。

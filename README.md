@@ -1,8 +1,8 @@
 # Apps that adapt to every person.
 
-[![Get FigCraft from the Store, ask Claude to add an Export PNG button, then install Classic Layout from Mods.](.github/readme/customize.gif)](https://www.agent-native.com/?utm_source=github&utm_medium=referral&utm_content=readme)
+[![Get FigCraft from Apps & Mods, ask Claude to add an Export PNG button, then install Classic Layout from Mods.](.github/readme/customize.gif)](https://www.agent-native.com/?utm_source=github&utm_medium=referral&utm_content=readme)
 
-Pick a free, open-source app from the **Agent-Native** Store. Make it yours by telling your agent what to change or installing mods from the community.
+Pick a free, open-source app from Apps & Mods (called Store in older versions) in **Agent-Native**. Make it yours by telling your agent what to change or installing mods from the community.
 
 **[Download for Mac](https://www.agent-native.com/download/?utm_source=github&utm_medium=referral&utm_content=readme)** · [Browse apps](https://www.agent-native.com/apps/?utm_source=github&utm_medium=referral&utm_content=readme) · [Browse mods](https://www.agent-native.com/apps/mods/?utm_source=github&utm_medium=referral&utm_content=readme) · [Windows and Linux waitlist](https://www.agent-native.com/download/?utm_source=github&utm_medium=referral&utm_content=readme#platforms)
 
@@ -22,10 +22,10 @@ A mod is a change you can add to an app. Choose **Explore without AI** to try on
 
 | App | Mod | What changes |
 | --- | --- | --- |
-| FigCraft | [Classic Layout](https://www.agent-native.com/apps/?tab=mods&mod=figcraft-classic-tools&utm_source=github&utm_medium=referral&utm_content=readme) | Move labeled tools above the canvas. |
-| Excalidraw | [Code Window](https://www.agent-native.com/apps/?tab=mods&mod=excalidraw-code-window&utm_source=github&utm_medium=referral&utm_content=readme) | Put editable code right beside your diagram. |
-| T3 Code | [Simple Sidebar](https://www.agent-native.com/apps/?tab=mods&mod=simple-sidebar&utm_source=github&utm_medium=referral&utm_content=readme) | Keep each chat on one line and pin favorites. |
-| T3 Code | [Inbox](https://www.agent-native.com/apps/?tab=mods&mod=inbox&utm_source=github&utm_medium=referral&utm_content=readme) | See which chats need an answer or approval. |
+| FigCraft | [Classic Layout](https://www.agent-native.com/apps/mods/figcraft-classic-tools/?utm_source=github&utm_medium=referral&utm_content=readme) | Move labeled tools above the canvas. |
+| Excalidraw | [Code Window](https://www.agent-native.com/apps/mods/excalidraw-code-window/?utm_source=github&utm_medium=referral&utm_content=readme) | Put editable code right beside your diagram. |
+| T3 Code | [Simple Sidebar](https://www.agent-native.com/apps/mods/simple-sidebar/?utm_source=github&utm_medium=referral&utm_content=readme) | Keep each chat on one line and pin favorites. |
+| T3 Code | [Inbox](https://www.agent-native.com/apps/mods/inbox/?utm_source=github&utm_medium=referral&utm_content=readme) | See which chats need an answer or approval. |
 
 You can combine mods. Try **Simple Sidebar** and **Inbox** together in T3 Code, then remove either one independently.
 

@@ -93,7 +93,7 @@ description: "تحدث إلى وكيلك عبر Slack أو Microsoft Teams أو 
    - `SLACK_ALLOWED_API_APP_IDS` — موصى به لتطبيقات مساحات العمل المتعددة؛ يُسمح لمعرفات تطبيقات Slack المفصولة بفواصل باستخدام سر التوقيع هذا
 6. بالعودة إلى Slack، افتح **اشتراكات الأحداث**، وقم بتشغيلها، ثم الصق هذا الطلب URL:
 
-   ```نص
+   ```text
    https://your-app.example.com/_agent-native/integrations/slack/webhook
    ```
 
@@ -385,7 +385,7 @@ export default defineAction({
    - `TELEGRAM_BOT_TOKEN` — الرمز المميز من BotFather
 4. بعد النشر، قم بتسجيل خطاف الويب بواسطة `POST`ing في تطبيقك على:
 
-   ```نص
+   ```text
    POST https://your-app.example.com/_agent-native/integrations/telegram/setup
    ```
 
@@ -411,7 +411,7 @@ export default defineAction({
    - **العلامة التجارية:** أضف نطاقًا مخصصًا (مثل `yourcompany.com`) في صفحة **النطاقات** الخاصة بإعادة الإرسال واتبع خطوات DNS.
 3. في إعادة الإرسال، افتح **Webhooks** → **إضافة نقطة نهاية** وأشر إليها:
 
-   ```النص
+   ```text
    https://your-app.example.com/_agent-native/integrations/email/webhook
    ```
 
@@ -428,12 +428,12 @@ export default defineAction({
 
 1. قم بالتسجيل في **[sendgrid.com](https://sendgrid.com)**.
 2. أضف سجل MX لنطاقك حتى يتدفق البريد الوارد إلى SendGrid:
-   ```نص
+   ```text
    MX yourcompany.com → mx.sendgrid.net (الأولوية 10)
    ```
 3. افتح **الإعدادات ← التحليل الوارد**، انقر على **إضافة مضيف وURL**، وعيّن الوجهة على:
 
-   ```نص
+   ```text
    https://your-app.example.com/_agent-native/integrations/email/webhook
    ```
 
@@ -475,7 +475,7 @@ export default defineAction({
    - `WHATSAPP_VERIFY_TOKEN` — السلسلة العشوائية التي اخترتها
 6. بالرجوع إلى إعدادات WhatsApp الخاصة بـ Meta، افتح قسم webhook وقم بتعيين:
 
-   ```نص
+   ```text
    رد الاتصال URL: https://your-app.example.com/_agent-native/integrations/whatsapp/webhook
    رمز التحقق: نفس السلسلة العشوائية التي قمت بتعيينها كـ WHATSAPP_VERIFY_TOKEN
    ```
@@ -486,7 +486,7 @@ export default defineAction({
 
 ## استخدم Dispatch باعتباره البريد الوارد المركزي لوكيلك {#dispatch}
 
-إذا كنت تقوم بتشغيل العديد من تطبيقات الوكيل الأصلية (البريد والتقويم والتحليلات وما إلى ذلك)، فإن النمط الموصى به هو إعداد المراسلة على **[Dispatch](/docs/dispatch)** (راجع أيضًا [template reference](/docs/template-dispatch)) والسماح لها بتوجيه العمل إلى تطبيقات المجال الخاصة بك عبر [A2A](/docs/a2a-protocol).
+إذا كنت تقوم بتشغيل العديد من تطبيقات Agent-Native (البريد والتقويم والتحليلات وما إلى ذلك)، فإن النمط الموصى به هو إعداد المراسلة على **[Dispatch](/docs/dispatch)** (راجع أيضًا [template reference](/docs/template-dispatch)) والسماح لها بتوجيه العمل إلى تطبيقات المجال الخاصة بك عبر [A2A](/docs/a2a-protocol).
 
 لماذا هذا لطيف:
 
@@ -696,7 +696,7 @@ POST /_agent-native/integrations/telegram/setup
 
 ### الترابط والهوية {#threading-and-identity}
 
-يتم تعيين كل محادثة خارجية لسلسلة محادثات مستمرة في قاعدة بيانات الوكيل الأصلية:
+يتم تعيين كل محادثة خارجية لسلسلة محادثات مستمرة في قاعدة بيانات Agent-Native:
 
 - **رسالة Slack مباشرة** → موضوع واحد لكل مستخدم Slack.
 - **@إشارة قناة Slack** → موضوع واحد لكل قناة.

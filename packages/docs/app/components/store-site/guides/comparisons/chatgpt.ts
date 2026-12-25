@@ -4,136 +4,148 @@ import type { GuideData } from "./types";
 export const chatgpt: GuideData = {
   slug: "chatgpt",
   grid: {
-    apps: ["ChatGPT", "Open WebUI"],
+    apps: ["ChatGPT", "Open WebUI", "Jan"],
     rows: [
       {
         id: "web-search",
         name: "Search the web",
-        values: ["verified", "partial"],
-        note: "An Open WebUI administrator has to turn web search on. One of its search options needs no key.",
+        values: ["verified", "partial", "partial"],
+        note: "An Open WebUI administrator has to turn web search on. One of its search options needs no key. Jan’s web search is on from the start and needs no key, but it stopped with an error both times we tried it with Jan’s own model on a 16 GB Mac.",
         sources: [
           "https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt",
           "https://docs.openwebui.com/features/web-search/",
-        ],
-      },
-      {
-        id: "make-images",
-        name: "Make images",
-        values: ["verified", "partial"],
-        note: "ChatGPT limits images on the free plan. Open WebUI makes images after you connect an image service.",
-        sources: [
-          "https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview",
-          "https://docs.openwebui.com/features/images/",
-        ],
-      },
-      {
-        id: "reusable-assistant",
-        name: "Build a reusable assistant",
-        values: ["partial", "verified"],
-        note: "OpenAI retired custom GPTs on standard plans on December 11, 2026, and points people to plugins. Open WebUI lets you save a model with its own prompt, files and tools.",
-        sources: [
-          "https://help.openai.com/en/articles/8554397-creating-a-gpt",
-          "https://docs.openwebui.com/features/models/",
-        ],
-      },
-      {
-        id: "phone",
-        name: "Use it on your phone",
-        values: ["verified", "partial"],
-        note: "Open WebUI opens in the phone’s browser, if the phone can reach your server.",
-        sources: [
-          "https://chatgpt.com/pricing/",
-          "https://docs.openwebui.com/features/chat/",
-        ],
-      },
-      {
-        id: "local-model",
-        name: "Run a model on your own computer",
-        values: ["missing", "verified"],
-        note: "ChatGPT only runs OpenAI’s hosted models.",
-        sources: [
-          "https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview",
-          "https://docs.openwebui.com/getting-started/quick-start/",
+          "https://jan.ai/docs/desktop/web-search",
         ],
       },
       {
         id: "ask-about-picture",
         name: "Ask about a picture",
-        values: ["verified", "verified"],
-        note: "Open WebUI’s guide says you need a model that can see pictures.",
+        values: ["verified", "verified", "verified"],
+        note: "Open WebUI’s guide says you need a model that can see pictures. Jan adds an image button only for a model that can see pictures.",
         sources: [
           "https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview",
           "https://docs.openwebui.com/features/voice/voice-mode/",
+          "https://jan.ai/docs/desktop/file-upload",
         ],
       },
       {
         id: "ask-documents",
         name: "Ask about your documents",
-        values: ["verified", "verified"],
-        note: "ChatGPT keeps reference files in a project. Open WebUI keeps them in a knowledge base. The score is for the full Open WebUI; the Agent-Native Store edition leaves document search out.",
+        values: ["verified", "verified", "verified"],
+        note: "ChatGPT keeps reference files in a project. Open WebUI keeps them in a knowledge base. The score is for the full Open WebUI; the Agent-Native version leaves document search out. Jan uploads documents to a project, splits them into pieces, and lets every chat in that project ask about them.",
         sources: [
           "https://help.openai.com/en/articles/10169521-projects-in-chatgpt",
           "https://docs.openwebui.com/features/knowledge/knowledge-bases/",
+          "https://jan.ai/docs/desktop/projects",
         ],
       },
       {
-        id: "run-python",
-        name: "Run Python on your data",
-        values: ["verified", "verified"],
-        note: "Open WebUI runs Python in the browser, with a fixed set of packages.",
+        id: "make-images",
+        name: "Make images",
+        values: ["verified", "partial", "missing"],
+        note: "ChatGPT limits images on the free plan. Open WebUI makes images after you connect an image service. Jan has no built-in image-making tool. An open request asks its makers for it.",
         sources: [
-          "https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt",
-          "https://docs.openwebui.com/features/chat/code-execution/",
+          "https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview",
+          "https://docs.openwebui.com/features/images/",
+          "https://github.com/janhq/jan/issues/8419",
         ],
       },
       {
         id: "voice",
         name: "Talk out loud",
-        values: ["verified", "verified"],
-        note: "In ChatGPT, live video while you talk needs Plus. Open WebUI can share your camera as still pictures, with a model that can see.",
+        values: ["verified", "verified", "missing"],
+        note: "In ChatGPT, live video while you talk needs Plus. Open WebUI can share your camera as still pictures, with a model that can see. Jan has no voice input or read-aloud chat in the stable desktop app. An open request asks its makers for voice input.",
         sources: [
           "https://help.openai.com/en/articles/20001274-chatgpt-voice",
           "https://docs.openwebui.com/features/voice/voice-mode/",
+          "https://github.com/janhq/jan/issues/6166",
+        ],
+      },
+      {
+        id: "phone",
+        name: "Use it on your phone",
+        values: ["verified", "partial", "partial"],
+        note: "Open WebUI opens in the phone’s browser, if the phone can reach your server. Jan’s downloads are desktop apps for Mac, Windows and Linux. Its maker also offers a browser version, with no phone app.",
+        sources: [
+          "https://chatgpt.com/pricing/",
+          "https://docs.openwebui.com/features/chat/",
+          "https://jan.ai/docs/desktop",
         ],
       },
       {
         id: "group-chats",
         name: "Keep related chats together",
-        values: ["verified", "verified"],
-        note: "ChatGPT calls these projects. Open WebUI calls them folders.",
+        values: ["verified", "verified", "verified"],
+        note: "ChatGPT calls these projects. Open WebUI calls them folders. Jan also calls them projects. Chats in a project share its assistant and files.",
         sources: [
           "https://help.openai.com/en/articles/10169521-projects-in-chatgpt",
           "https://docs.openwebui.com/features/folders/",
+          "https://jan.ai/docs/desktop/projects",
         ],
       },
       {
         id: "memory",
         name: "Remember you between chats",
-        values: ["verified", "verified"],
-        note: "Both let you review and delete what they remember.",
+        values: ["verified", "verified", "missing"],
+        note: "ChatGPT and Open WebUI let you review and delete what they remember. Jan’s stable desktop chats stay separate, with no memory carried between them.",
         sources: [
           "https://help.openai.com/en/articles/8590148-memory-faq",
           "https://docs.openwebui.com/features/memory/",
+          "https://github.com/janhq/jan/issues/8372",
+        ],
+      },
+      {
+        id: "run-python",
+        name: "Run Python on your data",
+        values: ["verified", "verified", "partial"],
+        note: "Open WebUI runs Python in the browser, with a fixed set of packages. Jan runs code only after you add a tool that runs code.",
+        sources: [
+          "https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt",
+          "https://docs.openwebui.com/features/chat/code-execution/",
+          "https://github.com/janhq/jan/blob/a7752d5be16fc5d92df7809def274ffd2b27db07/docs/src/pages/docs/desktop/integrations/mcp-servers.mdx",
+        ],
+      },
+      {
+        id: "reusable-assistant",
+        name: "Build a reusable assistant",
+        values: ["partial", "verified", "verified"],
+        note: "OpenAI retired custom GPTs on standard plans on December 11, 2026, and points people to plugins. Open WebUI lets you save a model with its own prompt, files and tools. Jan saves an assistant with its own instructions and settings, and you can switch to it in any chat or assign it to a project.",
+        sources: [
+          "https://help.openai.com/en/articles/8554397-creating-a-gpt",
+          "https://docs.openwebui.com/features/models/",
+          "https://jan.ai/docs/desktop/assistants",
         ],
       },
       {
         id: "scheduled-prompts",
         name: "Run a prompt on a schedule",
-        values: ["verified", "verified"],
-        note: "The free ChatGPT plan allows three active tasks.",
+        values: ["verified", "verified", "missing"],
+        note: "The free ChatGPT plan allows three active tasks. Jan has no scheduled prompts in the stable desktop app. Its makers list them as a goal.",
         sources: [
           "https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt",
           "https://docs.openwebui.com/features/automations/",
+          "https://github.com/janhq/jan/issues/8754",
+        ],
+      },
+      {
+        id: "local-model",
+        name: "Run a model on your own computer",
+        values: ["missing", "verified", "verified"],
+        note: "ChatGPT only runs OpenAI’s hosted models. Jan downloads a default model on first launch, so a model can run on your own computer right after installing.",
+        sources: [
+          "https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview",
+          "https://docs.openwebui.com/getting-started/quick-start/",
+          "https://jan.ai/docs/desktop/quickstart",
         ],
       },
     ],
   },
   gridIntro:
-    "They tie on score but not on kind. ChatGPT has **more that simply works**. Open WebUI has **more that you control**. The gap most likely to decide it is that only Open WebUI can run a model on your own machine.\n\nNot compared: ChatGPT also has a deep research mode, and Open WebUI can send one question to several models at once. We couldn’t confirm a match for either in the other app.",
+    "ChatGPT has **more that simply works**. Open WebUI has **more that you control** on a server you run. Jan has **the simplest start**: download the app, and a default model arrives with it.\n\nNot compared: ChatGPT also has a deep research mode, and Open WebUI can send one question to several models at once. We couldn’t confirm a match for either in the other apps.",
   feedback: [
     {
       name: "ChatGPT",
-      love: "People praise how much is in one place. One called it “just so far ahead” as an app for its code, search, voice, images and memory. Another built a working room booking system in four hours: “it felt like a breeze”. A third uploads research papers and asks for a quiz at the end.",
+      love: "Having a lot in one place. One person called it “just so far ahead” as an app for its code, search, voice, images and memory. Another built a working room booking system in four hours: “it felt like a breeze”. A third uploads research papers and asks for a quiz at the end.",
       miss: "Speed and order. One person describes a “1+ second delay from keypress to input” in the web version. Another says “The sidebar is jungle, and trying to find chats is tough”.",
       quotes: [
         {
@@ -225,7 +237,7 @@ export const chatgpt: GuideData = {
     ],
   ],
   takeaway:
-    "**Switch to Open WebUI** if some of your chats shouldn’t leave your computer, if you want to use several companies’ models in one place, or if you’re setting up chat for a family or team. If more than 50 distinct people use it directly in any rolling 30 days, removing its branding requires written permission or an enterprise license.\n\n**Stay with ChatGPT** if you want a model ready to use, or you rely on image making, live video or a phone app.\n\nYou can also use ChatGPT for built-in tools and Open WebUI for offline chats.",
+    "**Switch to Open WebUI** if you want most of ChatGPT’s everyday tools on a server you run, including voice, memory across chats and prompts on a schedule, or chat for a family or team. If more than 50 distinct people use it directly in any rolling 30 days, removing its branding requires written permission or an enterprise license.\n\n**Switch to Jan** if you want to download an app and chat with a model on your own computer, with no server to run. It downloads its own model on first launch and keeps those chats on your computer. That model is small, so check the facts it gives you.\n\n**Stay with ChatGPT** if you want a model ready to use, or you rely on image making, live video or a phone app. Jan also has no built-in image making, voice chat, or memory between chats in its stable desktop app, and running Python needs a tool you add.\n\nYou can also use ChatGPT for built-in tools and either of the other two for chats that stay on computers you control.",
   method:
-    "We checked features and limits in OpenAI’s and Open WebUI’s documentation. The feature table covers the full version of Open WebUI.\n\nUser feedback. The user reports come from Hacker News. A positive report is worth one point and a mixed one half.\n\nDevelopment counts months with a dated release of the app.\n\nPictures. The pictures of ChatGPT are OpenAI’s own, from its App Store page.\n\nOpenAI makes ChatGPT and the GPT model that edited this guide. Anthropic’s Claude drafted it, and two other competing assistants, Google’s Gemini and Meta’s Muse, helped sort user reports.",
+    "We checked features and limits in OpenAI’s, Open WebUI’s and Jan’s documentation. The feature table covers the full version of Open WebUI and the stable Jan desktop app. We also tried Jan 0.8.8 with its own model on a Mac mini with 16 GB of memory.\n\nUser feedback. Each app’s sources are listed with its reports. A positive report is worth one point and a mixed one half.\n\nDevelopment counts months with a dated release of the app.\n\nPictures. The pictures of ChatGPT are OpenAI’s own, from its App Store page. Both pictures of Jan are ours.\n\nOpenAI makes ChatGPT and the GPT model that edited this guide. Anthropic’s Claude drafted it, and two other competing assistants, Google’s Gemini and Meta’s Muse, helped sort user reports.",
 };

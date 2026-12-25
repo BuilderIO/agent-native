@@ -35,6 +35,79 @@ export const finalCutPro: GuideData = {
         ],
       },
       {
+        id: "captions",
+        name: "Automatic captions",
+        values: ["verified", "partial", "missing", "verified"],
+        note: "Kdenlive’s manual requires Python and a speech model, with no Mac installation steps for Python. Shotcut’s release notes describe an in-app model downloader. FilmCraft says speech recognition is off in 0.21.1 release builds.",
+        sources: [
+          "https://support.apple.com/guide/final-cut-pro/generate-subtitles-automatically-verd6d52c4e8/mac",
+          "https://docs.kdenlive.org/en/getting_started/configure_kdenlive/configuration_plugins.html",
+          "https://github.com/storytold/filmcraft/blob/v0.21.1/docs/gaps.md?plain=1#L349-L353",
+          "https://www.shotcut.org/blog/new-release-250726/",
+        ],
+      },
+      {
+        id: "find",
+        name: "Finding shots by what’s in them",
+        values: ["verified", "missing", "missing", "missing"],
+        note: "Apple lists Visual Search for Macs with Apple silicon in U.S. English. We found no matching search by picture content in Kdenlive, FilmCraft or Shotcut.",
+        sources: [
+          "https://www.apple.com/final-cut-pro/",
+          "https://kdenlive.org/",
+          "https://github.com/storytold/filmcraft/blob/v0.21.1/docs/gaps.md?plain=1#L231-L234",
+          "https://www.shotcut.org/features/",
+        ],
+      },
+      {
+        id: "color",
+        name: "Color wheels and scopes",
+        values: ["verified", "verified", "verified", "verified"],
+        tested: [1],
+        sources: [
+          "https://support.apple.com/guide/final-cut-pro/use-the-color-wheels-effect-verd5e1fdffd/mac",
+          "https://docs.kdenlive.org/en/effects_and_filters/video_effects/color_image_correction/lift_gamma_gain.html",
+          "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md#color",
+          "https://www.shotcut.org/features/",
+        ],
+      },
+      {
+        id: "tracking",
+        name: "Following a moving object",
+        values: ["verified", "verified", "partial", "verified"],
+        note: "FilmCraft’s controls list mask tracking. We couldn’t confirm a way to attach a title or picture to the moving object.",
+        sources: [
+          "https://support.apple.com/guide/final-cut-pro/intro-to-object-tracking-vera2cbb5ce9/mac",
+          "https://docs.kdenlive.org/en/effects_and_filters/video_effects/alpha_mask_keying/motion_tracker.html",
+          "https://github.com/storytold/filmcraft/blob/v0.21.1/crates/ui-egui/src/panels/masks.rs#L948-L951",
+          "https://www.shotcut.org/features/",
+        ],
+      },
+      {
+        id: "cutout",
+        name: "Automatically isolating a person without a green screen",
+        values: ["verified", "partial", "missing", "missing"],
+        note: "Kdenlive’s manual calls for Python and a separate model. We found no automatic subject cutout in Shotcut’s filters or feature list. FilmCraft lists object masking as missing.",
+        sources: [
+          "https://www.apple.com/final-cut-pro/",
+          "https://docs.kdenlive.org/en/effects_and_filters/video_effects/alpha_mask_keying/object_mask.html",
+          "https://github.com/storytold/filmcraft/blob/v0.21.1/docs/gaps.md?plain=1#L231-L234",
+          "https://www.shotcut.org/features/",
+        ],
+      },
+      {
+        id: "srt",
+        name: "Caption files (SRT)",
+        values: ["verified", "verified", "verified", "verified"],
+        sources: [
+          "https://support.apple.com/guide/final-cut-pro/import-closed-captions-ver4185ef95a/mac",
+          "https://docs.kdenlive.org/en/effects_and_filters/subtitles.html",
+          "#scoring",
+          "https://www.shotcut.org/features/",
+        ],
+        note: "In our test, FilmCraft 0.21.1’s web edition imported two captions and saved both in a new SRT file.",
+        tested: [2],
+      },
+      {
         id: "nest",
         name: "Grouping clips into one",
         values: ["verified", "verified", "verified", "partial"],
@@ -59,79 +132,6 @@ export const finalCutPro: GuideData = {
         ],
       },
       {
-        id: "captions",
-        name: "Automatic captions",
-        values: ["verified", "partial", "missing", "verified"],
-        note: "Kdenlive’s manual requires Python and a speech model, with no Mac installation steps for Python. Shotcut’s release notes describe an in-app model downloader. FilmCraft says speech recognition is off in 0.21.1 release builds.",
-        sources: [
-          "https://support.apple.com/guide/final-cut-pro/generate-subtitles-automatically-verd6d52c4e8/mac",
-          "https://docs.kdenlive.org/en/getting_started/configure_kdenlive/configuration_plugins.html",
-          "https://github.com/storytold/filmcraft/blob/v0.21.1/docs/gaps.md?plain=1#L349-L353",
-          "https://www.shotcut.org/blog/new-release-250726/",
-        ],
-      },
-      {
-        id: "srt",
-        name: "Caption files (SRT)",
-        values: ["verified", "verified", "verified", "verified"],
-        sources: [
-          "https://support.apple.com/guide/final-cut-pro/import-closed-captions-ver4185ef95a/mac",
-          "https://docs.kdenlive.org/en/effects_and_filters/subtitles.html",
-          "#scoring",
-          "https://www.shotcut.org/features/",
-        ],
-        note: "A script imported two captions into FilmCraft 0.21.1’s web edition and saved both in a new SRT file.",
-        tested: [2],
-      },
-      {
-        id: "find",
-        name: "Finding shots by what’s in them",
-        values: ["verified", "missing", "missing", "missing"],
-        note: "Apple lists Visual Search for Macs with Apple silicon in U.S. English. We found no matching search by picture content in Kdenlive, FilmCraft or Shotcut.",
-        sources: [
-          "https://www.apple.com/final-cut-pro/",
-          "https://kdenlive.org/",
-          "https://github.com/storytold/filmcraft/blob/v0.21.1/docs/gaps.md?plain=1#L231-L234",
-          "https://www.shotcut.org/features/",
-        ],
-      },
-      {
-        id: "cutout",
-        name: "Automatically isolating a person without a green screen",
-        values: ["verified", "partial", "missing", "missing"],
-        note: "Kdenlive’s manual calls for Python and a separate model. We found no automatic subject cutout in Shotcut’s filters or feature list. FilmCraft lists object masking as missing.",
-        sources: [
-          "https://www.apple.com/final-cut-pro/",
-          "https://docs.kdenlive.org/en/effects_and_filters/video_effects/alpha_mask_keying/object_mask.html",
-          "https://github.com/storytold/filmcraft/blob/v0.21.1/docs/gaps.md?plain=1#L231-L234",
-          "https://www.shotcut.org/features/",
-        ],
-      },
-      {
-        id: "tracking",
-        name: "Following a moving object",
-        values: ["verified", "verified", "partial", "verified"],
-        note: "FilmCraft’s controls list mask tracking. We couldn’t confirm a way to attach a title or picture to the moving object.",
-        sources: [
-          "https://support.apple.com/guide/final-cut-pro/intro-to-object-tracking-vera2cbb5ce9/mac",
-          "https://docs.kdenlive.org/en/effects_and_filters/video_effects/alpha_mask_keying/motion_tracker.html",
-          "https://github.com/storytold/filmcraft/blob/v0.21.1/crates/ui-egui/src/panels/masks.rs#L948-L951",
-          "https://www.shotcut.org/features/",
-        ],
-      },
-      {
-        id: "color",
-        name: "Color wheels and scopes",
-        values: ["verified", "verified", "verified", "verified"],
-        tested: [1],
-        sources: [
-          "https://support.apple.com/guide/final-cut-pro/use-the-color-wheels-effect-verd5e1fdffd/mac",
-          "https://docs.kdenlive.org/en/effects_and_filters/video_effects/color_image_correction/lift_gamma_gain.html",
-          "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md#color",
-          "https://www.shotcut.org/features/",
-        ],
-      },
-      {
         id: "ramps",
         name: "Gradual speed changes",
         values: ["verified", "verified", "missing", "verified"],
@@ -141,7 +141,7 @@ export const finalCutPro: GuideData = {
           "https://github.com/storytold/filmcraft/issues/510",
           "https://www.shotcut.org/features/",
         ],
-        note: "In Chrome 159, a script set a clip in FilmCraft 0.21.1’s web edition to slow gradually from 100% to 25% over eight seconds. The preview and the exported MOV both played at normal speed.",
+        note: "In our test, a clip set to slow gradually from 100% to 25% over eight seconds in FilmCraft 0.21.1’s web edition came out at normal speed, in the preview and in the exported MOV.",
         tested: [2],
       },
       {
@@ -209,7 +209,7 @@ export const finalCutPro: GuideData = {
         },
         {
           text: "worked on a handful of documentaries each year with it and it is only improving.",
-          source: "Linux app store, review 665850",
+          source: "Linux app store, January 2026",
           href: "https://odrs.gnome.org/1.0/reviews/api/app/org.kde.kdenlive.desktop",
         },
       ],
@@ -248,7 +248,7 @@ export const finalCutPro: GuideData = {
         },
         {
           text: "Not only was it perfectly stable, but it was an excellent editing experience at 1080p60fps.",
-          source: "Linux app store, review 671083",
+          source: "Linux app store, April 2026",
           href: "https://odrs.gnome.org/1.0/reviews/api/app/org.shotcut.Shotcut",
         },
         {
@@ -275,7 +275,7 @@ export const finalCutPro: GuideData = {
       unranked: true,
       metric: "Opening a project",
       summary:
-        "Shotcut showed a ten-minute project in 1.1 seconds and Kdenlive in 1.2. Final Cut Pro switched to a project in an open library, so we left it out of this comparison.",
+        "Shotcut and Kdenlive both showed the project in just over a second. Final Cut Pro switched projects in an open library, so its time isn’t comparable.",
       method:
         "December 22, 2026 · Three rounds each on an M5 Pro MacBook Pro. Kdenlive and Shotcut draw about the first minute.",
       source: speedNotes,
@@ -284,7 +284,7 @@ export const finalCutPro: GuideData = {
     },
   ],
   method:
-    "FilmCraft gets a D for Features now that we’ve checked gradual speed changes. We used a script to slow a clip down gradually in its web edition, but it still played at normal speed.\n\nWe opened the same script-built projects in Kdenlive, the standalone FilmCraft Mac app and Shotcut on a Mac. The subtitles came from the film. We saw Kdenlive’s color wheels and scopes together. In FilmCraft and Shotcut we saw the scopes and checked the wheels in the documentation. We also looked through the three editors’ menus and tools for missing features. Get installs FilmCraft 0.21.1’s web edition. We ran it outside the desktop app in Chrome 159.0.8154.113 on macOS 26.6.2. A script imported two SRT captions, saved them as a separate file and burned them into MP4 and MOV exports. We checked the words and sound at two and seven seconds. The script also set a gradual slowdown. We checked the frame numbers in the preview and exported MOV. The other feature checks come from the makers’ documentation and public source code. We used FilmCraft’s command-line tool to export one FilmCraft edit as XML and reopen it in FilmCraft. We used Final Cut Pro 13.0.1 only for the speed test and for pictures of the same edits, and we haven’t opened a project from it in FilmCraft. We also haven’t tried transcription in Shotcut or Kdenlive, or cutting out a person in Kdenlive. Final Cut Pro sets the standard for its own format, so we didn’t measure its A for compatibility. We tried one public sample FCPXML file in Shotcut 26.11.15 on Linux, and it didn’t open. Final Cut Pro’s feature details and the picture of its search come from Apple, and the user comments come from linked reports. Kdenlive has no chart of code changes, because the public copy we read on GitHub is a mirror. December 2026.",
+    "FilmCraft gets a D for Features now that we’ve checked gradual speed changes. We used a script to slow a clip down gradually in its web edition, but it still played at normal speed.\n\nWe opened the same script-built projects in Kdenlive, the standalone FilmCraft Mac app and Shotcut on a Mac. The subtitles came from the film. We saw Kdenlive’s color wheels and scopes together. In FilmCraft and Shotcut we saw the scopes and checked the wheels in the documentation. We also looked through the three editors’ menus and tools for missing features. Get installs FilmCraft 0.21.1’s web edition. We ran it outside the desktop app in Chrome 159.0.8154.113 on macOS 26.6.2. A script imported two SRT captions, saved them as a separate file and burned them into MP4 and MOV exports. We checked the words and sound at two and seven seconds. The script also set a gradual slowdown. We checked the frame numbers in the preview and exported MOV. The other feature checks come from the makers’ documentation and public source code. We used FilmCraft’s command-line tool to export one FilmCraft edit as FCPXML and reopen it in FilmCraft. We used Final Cut Pro 13.0.1 only for the speed test and for pictures of the same edits, and we haven’t opened a project from it in FilmCraft. We also haven’t tried transcription in Shotcut or Kdenlive, or cutting out a person in Kdenlive. Final Cut Pro is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall. We tried one public sample FCPXML file in Shotcut 26.11.15 on Linux, and it didn’t open. Final Cut Pro’s feature details come from Apple, and the user comments come from linked reports. Kdenlive has no chart of code changes, because the public copy we read on GitHub is a mirror.\n\nOn December 24, 2026, we couldn’t finish a fair speed test of Final Cut Pro and Kdenlive. We threw out three sets of rounds before anyone looked at their times. Kdenlive then quit for the second time during setup while we were preparing the next set. Under our rule, two quits before the timed rounds mean no speed grade.\n\nKdenlive quit three times on December 24, never during a timed job. The first time we were cleaning up after a set we had thrown out and had its export presets open. That one doesn’t count toward the limit, because the set was already over. The second time we were setting up a new set and opening our first test project. The third time we were in its Open window, about to type the folder of a test project, with no project open. Shotcut quit twice on the same day while we were setting up, both times opening our second test project while the first was still open. We don’t know why either app quit. Our test tools read an app’s windows from outside, and we can’t rule out that this played a part.\n\nFilmCraft gets no speed grade. Its web edition stopped working twice with 4K files while we prepared the test. The December 22 export and opening times above are a separate, completed test and still stand. December 2026.",
   takeaway:
     "**Stay with Final Cut Pro** if you need to revise existing libraries or rely on the way connected clips move with a scene. Keep access to a Mac until you’ve checked an entire project in the new editor.\n\n**Choose Kdenlive** for a new multicamera project on Windows or Linux. Its manual shows how to cut between angles during playback and turn a scene into a reusable sequence.\n\n**Try FilmCraft** on a copy of a short edit if you want to experiment with XML. Its makers call it an alpha, and we haven’t verified a handoff to Final Cut Pro.\n\n**Choose Shotcut** for a single-camera edit with captions. Its release notes describe a built-in speech model downloader, and its feature list includes SRT import if you already have the words.",
   questions: [

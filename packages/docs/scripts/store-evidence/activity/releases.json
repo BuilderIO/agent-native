@@ -111,14 +111,25 @@
   "CADCraft": {
     "source": "https://github.com/storytold/cadcraft/releases",
     "first": "2026-10-08",
+    "updates": ["2026-10-10", "2026-12-17"],
     "counted": 1,
     "released": 1
+  },
+  "Cap": {
+    "source": "https://github.com/CapSoftware/Cap/releases",
+    "counted": 12,
+    "released": 10
   },
   "CapCut": {
     "source": "https://www.capcut.com/help/update-capcut-pc-for-latest-version",
     "counted": 12,
     "released": 0,
     "unknown": 12
+  },
+  "ChartDB": {
+    "source": "https://github.com/chartdb/chartdb/releases",
+    "counted": 12,
+    "released": 4
   },
   "ChatGPT": {
     "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
@@ -130,6 +141,11 @@
     "counted": 12,
     "released": 12
   },
+  "Codex CLI": {
+    "source": "https://github.com/openai/codex/releases",
+    "counted": 12,
+    "released": 12
+  },
   "ComfyUI": {
     "source": "https://github.com/Comfy-Org/ComfyUI/releases",
     "counted": 12,
@@ -138,12 +154,14 @@
   "Compositor": {
     "source": "https://github.com/robbietilton/Compositor/releases",
     "first": "2026-09-16",
+    "updates": ["2026-09-17", "2026-12-23"],
     "counted": 2,
     "released": 2
   },
   "Concat": {
     "source": "https://github.com/jub0t/Concat/releases",
     "first": "2026-08-27",
+    "updates": ["2026-09-15", "2026-12-09"],
     "counted": 3,
     "released": 3
   },
@@ -157,6 +175,11 @@
     "counted": 12,
     "released": 7,
     "unknown": 5
+  },
+  "darktable": {
+    "source": "https://github.com/darktable-org/darktable/releases",
+    "counted": 12,
+    "released": 5
   },
   "DataGrip": {
     "source": "https://www.jetbrains.com/datagrip/download/other.html",
@@ -173,15 +196,22 @@
     "counted": 12,
     "released": 12
   },
+  "DbGate": {
+    "source": "https://github.com/dbgate/dbgate/releases",
+    "counted": 12,
+    "released": 12
+  },
   "DeckCraft": {
     "source": "https://github.com/storytold/deckcraft/releases",
     "first": "2026-10-08",
+    "updates": ["2026-10-10", "2026-11-28"],
     "counted": 1,
     "released": 1
   },
   "DesignCraft": {
     "source": "https://github.com/storytold/designcraft/releases",
     "first": "2026-10-02",
+    "updates": ["2026-10-03", "2026-12-20"],
     "counted": 1,
     "released": 1
   },
@@ -201,8 +231,19 @@
   "EffectCraft": {
     "source": "https://github.com/storytold/effectcraft/releases",
     "first": "2026-10-02",
+    "updates": ["2026-10-03", "2026-12-20"],
     "counted": 1,
     "released": 1
+  },
+  "Emdash": {
+    "source": "https://github.com/generalaction/emdash/releases",
+    "counted": 12,
+    "released": 12
+  },
+  "Ente Photos": {
+    "source": "https://github.com/ente/photos-desktop/releases",
+    "counted": 12,
+    "released": 11
   },
   "Excalidraw": {
     "source": "https://github.com/excalidraw/excalidraw/releases",
@@ -213,6 +254,7 @@
   "FigCraft": {
     "source": "https://github.com/storytold/figcraft/releases",
     "first": "2026-10-10",
+    "updates": ["2026-10-11", "2026-12-16"],
     "counted": 1,
     "released": 1
   },
@@ -224,6 +266,7 @@
   "FilmCraft": {
     "source": "https://github.com/storytold/filmcraft/releases",
     "first": "2026-10-02",
+    "updates": ["2026-10-03", "2026-12-07"],
     "counted": 1,
     "released": 1
   },
@@ -247,12 +290,14 @@
   "GenOffice Docs": {
     "source": "https://github.com/genspark-ai/genoffice/releases",
     "first": "2026-08-02",
+    "updates": ["2026-08-04", "2026-12-24"],
     "counted": 3,
     "released": 3
   },
   "GenOffice Sheets": {
     "source": "https://github.com/genspark-ai/genoffice/releases",
     "first": "2026-08-02",
+    "updates": ["2026-08-04", "2026-12-24"],
     "counted": 3,
     "released": 3
   },
@@ -305,6 +350,7 @@
   "GridCraft": {
     "source": "https://github.com/storytold/gridcraft/releases",
     "first": "2026-10-08",
+    "updates": ["2026-10-10", "2026-11-29"],
     "counted": 1,
     "released": 1
   },
@@ -314,6 +360,12 @@
     "counted": 12,
     "released": 0,
     "unversioned": true
+  },
+  "Hermes Agent": {
+    "source": "https://github.com/NousResearch/hermes-agent/releases",
+    "first": "2026-03-12",
+    "counted": 8,
+    "released": 8
   },
   "HyperFrames": {
     "source": "https://github.com/heygen-com/hyperframes/releases",
@@ -325,6 +377,21 @@
     "source": "https://github.com/immich-app/immich/releases",
     "counted": 12,
     "released": 9
+  },
+  "InvokeAI": {
+    "source": "https://github.com/invoke-ai/InvokeAI/releases",
+    "counted": 12,
+    "released": 8
+  },
+  "iTerm2": {
+    "source": "https://iterm2.com/downloads.html",
+    "counted": 12,
+    "released": 7
+  },
+  "Jan": {
+    "source": "https://github.com/janhq/jan/releases",
+    "counted": 12,
+    "released": 8
   },
   "Kdenlive": {
     "source": "https://apps.kde.org/kdenlive/",
@@ -349,8 +416,15 @@
   "LightCraft": {
     "source": "https://github.com/storytold/lightcraft/releases",
     "first": "2026-10-02",
+    "updates": ["2026-10-03", "2026-12-13"],
     "counted": 1,
     "released": 1
+  },
+  "LilyPond and Frescobaldi": {
+    "source": "https://github.com/lilypond/lilypond/releases",
+    "secondSource": "https://github.com/frescobaldi/frescobaldi/releases",
+    "counted": 12,
+    "released": 3
   },
   "Loom": {
     "source": "https://loomreleases.atlassian.com/",
@@ -366,6 +440,7 @@
   "MailCraft": {
     "source": "https://github.com/UCSLabs/mailcraft/releases",
     "first": "2026-10-12",
+    "updates": ["2026-10-13", "2026-12-23"],
     "counted": 1,
     "released": 1
   },
@@ -390,6 +465,11 @@
     "first": "2026-11-03",
     "counted": 0,
     "released": 0
+  },
+  "MAZANOKE": {
+    "source": "https://github.com/civilblur/mazanoke/releases",
+    "counted": 12,
+    "released": 2
   },
   "Memos": {
     "source": "https://github.com/usememos/memos/releases",
@@ -439,14 +519,25 @@
     "released": 8,
     "unknown": 4
   },
+  "muCommander": {
+    "source": "https://github.com/mucommander/mucommander/releases",
+    "counted": 12,
+    "released": 3
+  },
   "MuseScore Studio": {
     "source": "https://github.com/musescore/MuseScore/releases",
     "counted": 12,
     "released": 7
   },
+  "Nextcloud": {
+    "source": "https://github.com/nextcloud/server/releases",
+    "counted": 12,
+    "released": 12
+  },
   "NoteCraft": {
     "source": "https://github.com/AlienTechSoftware/notecraft/releases",
     "first": "2026-10-23",
+    "updates": ["2026-10-24", "2026-12-22"],
     "counted": 1,
     "released": 1
   },
@@ -501,12 +592,14 @@
   "PdfCraft": {
     "source": "https://github.com/storytold/pdfcraft/releases",
     "first": "2026-10-02",
+    "updates": ["2026-10-03", "2026-12-02"],
     "counted": 1,
     "released": 1
   },
   "PhotoCraft": {
     "source": "https://github.com/storytold/photocraft/releases",
     "first": "2026-10-02",
+    "updates": ["2026-10-03", "2026-12-10"],
     "counted": 1,
     "released": 1
   },
@@ -549,6 +642,11 @@
     "counted": 0,
     "released": 0
   },
+  "Scribus": {
+    "source": "https://github.com/scribusproject/scribus/blob/ee8a92217bca87f25f70949d93923df0b59c0365/ChangeLog",
+    "counted": 12,
+    "released": 3
+  },
   "Shotcut": {
     "source": "https://github.com/mltframework/shotcut/releases",
     "counted": 12,
@@ -563,6 +661,7 @@
   "SolidCraft": {
     "source": "https://github.com/tangency-labs/solidcraft/releases",
     "first": "2026-10-09",
+    "updates": ["2026-10-10", "2026-12-24"],
     "counted": 1,
     "released": 1
   },
@@ -575,6 +674,7 @@
   "SoundCraft": {
     "source": "https://github.com/storytold/soundcraft/releases",
     "first": "2026-10-08",
+    "updates": ["2026-10-10", "2026-11-29"],
     "counted": 1,
     "released": 1
   },
@@ -633,8 +733,14 @@
   "TextureCraft": {
     "source": "https://github.com/storytold/texturecraft/releases",
     "first": "2026-10-24",
+    "updates": ["2026-11-01", "2026-12-18"],
     "counted": 1,
     "released": 1
+  },
+  "Thunderbird": {
+    "source": "https://github.com/thunderbird/thunderbird-desktop/releases",
+    "counted": 12,
+    "released": 12
   },
   "TinyPNG": {
     "source": "https://tinypng.com/blog",
@@ -659,6 +765,11 @@
     "released": 2,
     "unknown": 10
   },
+  "Umami": {
+    "source": "https://github.com/umami-software/umami/releases",
+    "counted": 12,
+    "released": 7
+  },
   "Univer Sheets": {
     "source": "https://github.com/dream-num/univer/releases",
     "counted": 12,
@@ -667,6 +778,7 @@
   "VectorCraft": {
     "source": "https://github.com/storytold/vectorcraft/releases",
     "first": "2026-10-02",
+    "updates": ["2026-10-03", "2026-12-21"],
     "counted": 1,
     "released": 1
   },
@@ -693,6 +805,7 @@
   "WordCraft": {
     "source": "https://github.com/storytold/wordcraft/releases",
     "first": "2026-10-07",
+    "updates": ["2026-10-08", "2026-12-23"],
     "counted": 1,
     "released": 1
   },

@@ -5,7 +5,7 @@ export const typoraAlternatives: AlternativesGuide = {
   slug: "typora",
   lead: "Typora shows your Markdown as a finished page while you write. Can **MarkText** or **Zettlr** give you that same view for free and leave the rest of your file alone when you edit it?",
   overview:
-    "**MarkText feels closest to Typora**, but save a copy first. On Linux, changing a heading made us lose text in a table we hadn’t touched. **Zettlr kept the text intact** and adds tools for citations and chapters. Some tables still looked like code in Zettlr.",
+    "**MarkText keeps Typora’s finished-page view.** On Linux, changing a heading in MarkText lost text in a table that had not been touched. **Zettlr kept the text intact** and adds tools for citations and chapters. Some tables still looked like code in Zettlr.",
   original: {
     intro:
       "Typora is a paid Markdown editor where your writing takes its finished shape as you type.",
@@ -13,29 +13,23 @@ export const typoraAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/typora/plan-typora.webp",
         alt: "Typora with an exhibition plan titled Thirty-six Views of Mount Fuji, Hokusai’s Great Wave and a checklist",
-        caption: "Typora, an exhibition plan with a picture and a checklist.",
       },
       {
         src: "/store-preview/guides/typora/table-typora.webp",
         alt: "Typora with a table of eight Hokusai prints, their sizes, rooms and status",
-        caption: "Typora, a table of prints.",
       },
       {
         src: "/store-preview/guides/typora/label-typora.webp",
         alt: "Typora with Hokusai’s Red Fuji above its wall label and a numbered list of rooms",
-        caption: "Typora, a wall label under Red Fuji.",
       },
       {
         src: "/store-preview/guides/typora/official-typora.webp",
         alt: "Typora with matching files in the sidebar and the search word highlighted in the open document",
-        caption:
-          "Typora, searching a folder of notes. This is the maker’s own picture.",
         source: "https://typora.io/presskit.zip",
       },
     ],
     review: {
-      intro:
-        "Typora’s guide shows how the page changes as you write. Start a line with # and a space and it becomes a heading. Click back into a bold word and the marks around it return so you can edit them.",
+      intro: "Typora’s guide shows how the page changes as you write.",
       good: [
         "**You can see the page as you write.** Our exhibition plan showed pictures and a checklist together on the page. Typora’s guide shows how to type straight into table cells.",
         "**You can rearrange a table without retyping it.** Typora’s table guide shows how to drag columns into a new order.",
@@ -88,21 +82,18 @@ export const typoraAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/typora/table-marktext.webp",
           alt: "MarkText in a dark theme with a heading, a table, a block of code and a formula on one page",
-          caption:
-            "MarkText, with a table and code in place. This is the maker’s own picture.",
           source: "https://github.com/marktext/marktext",
         },
         {
-          src: "/store-preview/guides/typora/outline-marktext.webp",
-          alt: "MarkText in a light theme with headings, code and a quote, and an outline of the page on the left",
-          caption:
-            "MarkText, with an outline of the page beside it. This is the maker’s own picture.",
-          source: "https://github.com/marktext/marktext",
+          src: "/store-preview/guides/marktext/restored-marktext.webp",
+          alt: "MarkText in a dark theme with files and section headings beside a draft about tides",
+          width: 1920,
+          height: 1200,
         },
       ],
       review: {
         intro:
-          "MarkText puts your files in tabs across the top and your folder down the side. On Linux, we could write a heading or a list and see it take shape on the page, just as in Typora.",
+          "On Linux, we could write a heading or a list and see it take shape on the page, just as in Typora.",
         good: [
           "**You can switch to the Markdown source.** Most formatting marks disappear as you type. If a table looks wrong, switch to source view before saving.",
           "**It helps you concentrate.** Focus mode fades everything but the paragraph you’re on, and Typewriter mode moves that paragraph toward the middle of the screen.",
@@ -110,9 +101,9 @@ export const typoraAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**It can lose table text without warning.** On Linux, MarkText 0.24.0 hid extra cells in table rows wider than their headings. Changing only the title on the formatted page and saving erased them, and Undo didn’t bring them back. Work on copies first. The cells stayed intact when we edited and saved in source view (Ctrl+E on Linux).",
-          "**Check a web page before publishing it.** A page we exported on Linux linked to a picture on our own computer. Anyone opening that page elsewhere would need a copy of the picture and a link that points to it.",
+          "**Check a web page before publishing it.** An exported page can link to a picture that exists only on your own computer. Anyone opening that page elsewhere would need a copy of the picture and a link that points to it.",
           "**A Word file takes extra setup.** MarkText’s guide says to install a free tool called Pandoc and switch on its menu in settings.",
-          "**Your Mac may block the first launch.** A Mac’s own command-line check rejected our download. We tested MarkText on Linux.",
+          "**Your Mac may block the first launch.** The Mac’s command-line check rejected our download. We tested MarkText on Linux.",
         ],
         quotes: [
           {
@@ -161,23 +152,19 @@ export const typoraAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/typora/intro-zettlr.webp",
           alt: "Zettlr with four chapters on the left, Hokusai’s Great Wave in the first one, and a table of contents on the right",
-          caption:
-            "Zettlr, a chapter with its files on the left and its headings on the right.",
         },
         {
           src: "/store-preview/guides/typora/search-zettlr.webp",
           alt: "Zettlr with six matches for “mountain” across four files, beside an open chapter",
-          caption: "Zettlr, one search across four chapters.",
         },
         {
           src: "/store-preview/guides/typora/export-zettlr.webp",
           alt: "Zettlr with its export menu open over a chapter, set to HTML",
-          caption: "Zettlr, the export menu.",
         },
       ],
       review: {
         intro:
-          "Zettlr looks more like a workshop than a blank page. Your folders are on the left, your writing is in the middle, and your sources and outline can sit on the right. It’s built for a thesis or a book, where the hard part is keeping track of it all.",
+          "Zettlr helps you keep track of chapters and citations in a thesis or book.",
         good: [
           "**A folder can become a book.** Zettlr’s guide says you can keep each chapter in its own file, turn the folder into a project, and save them in the order you choose as one finished document.",
           "**You can cite a book as you write.** On Linux, typing @ and part of an author’s name brought up a book from our sample library. Zettlr’s guide explains how to use a library exported from Zotero.",
@@ -241,6 +228,39 @@ export const typoraAlternatives: AlternativesGuide = {
           },
         ],
       },
+    },
+  },
+  compatibility: {
+    heading: "Can I open my Typora folder in MarkText or Zettlr?",
+    table: {
+      takeaway:
+        "Markdown files move; themes and some table details do not come along unchanged.",
+      caption:
+        "On Linux, 8 of 18 public Markdown files passed in MarkText and 3 of 18 in Zettlr. Typora itself got 7 of them right.",
+      columns: ["Markdown folder", "Tables", "What to expect"],
+      rows: [
+        {
+          app: "MarkText",
+          cells: [
+            { status: "verified", text: "Opens the folder" },
+            { status: "partial", text: "Extra cells at risk" },
+            "Choose File, then Open Folder. Typora’s themes will not come along. On Linux, the formatted view hid extra table cells and erased them when we saved. They stayed intact in source view.",
+          ],
+        },
+        {
+          app: "Zettlr",
+          cells: [
+            { status: "verified", text: "Opens the folder" },
+            { status: "partial", text: "Some tables look like code" },
+            "On Linux, the text stayed intact when we changed a heading. Try a chapter with pictures and tables before you switch.",
+          ],
+        },
+      ],
+    },
+    body: "**A Word file takes extra setup in MarkText:** install Pandoc and switch on its menu in settings, per MarkText’s guide. Work on copies first where tables are wide.",
+    evidence: {
+      label: "MarkText’s guide",
+      href: "https://marktext.me/docs/basics",
     },
   },
   outside: [

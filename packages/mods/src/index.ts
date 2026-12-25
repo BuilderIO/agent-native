@@ -1,10 +1,15 @@
 import { existsSync, realpathSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 
-import { install, openApp, shortcut } from "./apps.ts";
 import {
-  bundledCatalog,
+  cargoTools,
+  install,
+  openApp,
+  requireCargo,
+  shortcut,
+} from "./apps.ts";
+import {
   catalog,
   type Catalog,
   type Listing,
@@ -32,7 +37,15 @@ import {
   repoId,
   nativeApps,
 } from "./registry.ts";
-import { appHome, check, Failure, git, rootOf, slug } from "./runtime.ts";
+import {
+  appHome,
+  check,
+  Failure,
+  git,
+  rootOf,
+  shellQuote,
+  slug,
+} from "./runtime.ts";
 import { installSkills } from "./skills.ts";
 import { project } from "./transaction.ts";
 import { checkUpdates, updates, updateNotice } from "./updates.ts";
@@ -92,7 +105,7 @@ const flags = {
   catalog: "s",
 };
 const allowed: Record<string, string[]> = {
-  launch: ["dir", "repo", "plan", "foreground", "yes"],
+  launch: ["dir", "repo", "plan", "foreground", "yes", "catalog"],
   install: ["dir", "dock", "no-setup", "desktop-base", "catalog"],
   open: ["dir", "foreground"],
   shortcut: ["dir"],
@@ -174,8 +187,16 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
     count(1);
     check(command && command !== "launch", "Supply an app and a mod ID.");
     check(!repo || !dir, "Choose --repo <clone> or --dir <parent>, not both.");
+    const cargoEnv = v.plan
+      ? undefined
+      : requireCargo(command, repo ? dirname(resolve(repo)) : dir);
+    const { data, origin: catalogOrigin, reason } = await catalog(file);
+    if (reason)
+      console.error(
+        "Using the " + catalogOrigin + " mod catalog. " + reason + ".",
+      );
     return launchMod(
-      bundledCatalog(),
+      data,
       command,
       first,
       dir,
@@ -191,6 +212,7 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
       ),
       !!v.plan,
       !!v.foreground,
+      cargoEnv,
     );
   }
   if (action === "skills") {
@@ -200,6 +222,7 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
   }
   if (action === "install") {
     count(1);
+    if (!first.includes("/")) requireCargo(first, dir);
     return install(
       first,
       first.includes("/") || nativeApps.some((a) => a.id === first)
@@ -230,7 +253,9 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
     if (action === "info") count(1);
     if (action === "info" && (existsSync(first) || isRemote(first)))
       return {
-        mod: summary(existsSync(first) ? localMod(first) : remoteMod(first)),
+        mod: summary(
+          existsSync(first) ? localMod(first, true) : remoteMod(first),
+        ),
       };
     const { data, origin: catalogOrigin, reason } = await catalog(file);
     if (action === "info")
@@ -367,7 +392,9 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
     );
     const mods = await add.load();
     if (!v.plan && !v.json) for (const mod of mods) if (mod.url) announce(mod);
-    return project(root).change(mods, [], !!v.plan);
+    return withSkill(["/an-mod-add", ...p, "--repo " + root], () =>
+      project(root).change(mods, [], !!v.plan),
+    );
   }
   if (action === "diff") {
     count(0);
@@ -415,7 +442,7 @@ async function prepareAdd(refs: string[], file?: string) {
   for (const ref of refs) {
     const local = existsSync(ref);
     if (local || isRemote(ref)) {
-      const mod = local ? localMod(ref) : remoteMod(ref);
+      const mod = local ? localMod(ref, true) : remoteMod(ref);
       pending.push({
         app: mod.manifest.app,
         repo: mod.repo,
@@ -458,7 +485,18 @@ async function prepareAdd(refs: string[], file?: string) {
   };
 }
 
-// Bare IDs always use the bundled catalog. Explicit paths opt into trusted source packages.
+// Name the skill that can finish a mod that doesn't fit this copy yet.
+function withSkill<T>(words: (string | undefined)[], work: () => T): T {
+  try {
+    return work();
+  } catch (error) {
+    if (error instanceof Failure && error.code === 4)
+      error.details.skill = words.filter(Boolean).join(" ");
+    throw error;
+  }
+}
+
+// Bare IDs use the published catalog. Explicit paths opt into trusted source packages.
 async function launchMod(
   data: Catalog,
   name: string,
@@ -468,6 +506,7 @@ async function launchMod(
   interactive: boolean,
   plan = false,
   foreground = false,
+  cargoEnv?: NodeJS.ProcessEnv,
 ) {
   const requested = name === "t3-code" ? "t3" : name;
   check(
@@ -484,13 +523,20 @@ async function launchMod(
   const native = nativeApps.find((a) => a.id === id);
   const target = data.apps.find((a) => a.id === id);
   check(target, "Unknown app: " + name);
+  check(
+    !native || (native.repo === target.repo && native.base === target.base),
+    "This version of an-mod can't build the current " +
+      target.name +
+      " release. Run npx an-mod@latest " +
+      name +
+      " " +
+      ref +
+      ".",
+  );
   let mod: Mod;
   if (!row) {
-    check(
-      native && native.repo === target.repo && target.base,
-      "Missing native source pin",
-    );
-    mod = existsSync(ref) ? localMod(ref) : remoteMod(ref);
+    check(native && target.base, "Missing native source pin");
+    mod = existsSync(ref) ? localMod(ref, true) : remoteMod(ref);
     check(
       mod.manifest.app === id &&
         mod.repo.toLowerCase() === native.repo &&
@@ -512,13 +558,6 @@ async function launchMod(
     repo,
     interactive,
   );
-  if (current && !custom) {
-    check(
-      current.base === target.base &&
-        checkoutSources(rootOf(current.root)).matches(target.repo),
-      "Installed app differs from the pinned source. Use --dir <new parent>.",
-    );
-  }
   const matches = (m: { identity?: string | undefined; digest: string }) =>
     mod.identity
       ? m.identity === mod.identity
@@ -528,10 +567,38 @@ async function launchMod(
     project(current.root)
       .status()
       .mods.find((m) => m.id === mod.manifest.id);
+  // The catalog can move ahead of an install. Keep opening the version the
+  // person already reviewed. Replacing it stays an explicit remove and add.
+  const outdated = !!(
+    receipt &&
+    !matches(receipt) &&
+    mod.identity &&
+    receipt.alias === mod.alias
+  );
   check(
-    !receipt || matches(receipt),
+    !receipt || outdated || matches(receipt),
     "A different version is installed. Review the existing stack first.",
   );
+  if (current && !custom)
+    check(
+      (receipt || current.base === target.base) &&
+        checkoutSources(rootOf(current.root)).matches(target.repo),
+      "Installed app differs from the pinned source. Use --dir <new parent>.",
+    );
+  const next = outdated
+    ? "The Store now lists a different version of " +
+      mod.manifest.title +
+      ". Your installed version stays in place. " +
+      (current.base === target.base
+        ? "To replace it, run npx an-mod remove " +
+          mod.manifest.id +
+          " --repo " +
+          shellQuote(current.root) +
+          " and repeat this command."
+        : "It needs a newer " +
+          target.name +
+          ". Repeat this command with --dir <new parent> for a separate copy.")
+    : undefined;
   if (plan)
     return {
       state: "planned",
@@ -539,8 +606,10 @@ async function launchMod(
       repo: target.repo,
       mod: summary(mod),
       installed: !!receipt,
+      warning: cargoTools(id, repo ? dirname(resolve(repo)) : dir)?.warning,
       root: current?.root,
       custom,
+      next,
     };
   if (native && !current)
     console.error(
@@ -555,19 +624,25 @@ async function launchMod(
   const stack = project(app.root);
   if (!receipt) {
     if (native) console.error("Applying " + mod.manifest.title + "...");
-    stack.change([mod]);
+    const copy = custom ? "--repo " + app.root : dir && "--dir " + dir;
+    withSkill(["/an-mod", name, ref, copy], () => stack.change([mod]));
   }
   const status = stack.status();
   check(
-    status.mods.some((m) => m.id === mod.manifest.id && matches(m)),
+    status.mods.some(
+      (m) =>
+        m.id === mod.manifest.id &&
+        (outdated ? m.digest === receipt.digest : matches(m)),
+    ),
     "Mod is no longer installed",
     3,
   );
   remember?.();
   return {
-    ...(await openApp(app, foreground, status.commit, !custom)),
+    ...(await openApp(app, foreground, status.commit, !custom, cargoEnv)),
     root: app.root,
     branch: status.branch,
     mod: mod.manifest.id,
+    next,
   };
 }

@@ -1,5 +1,29 @@
 # @agent-native/creative-context
 
+## 0.8.105
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.8.104
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.8.103
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.8.102
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
 ## 0.8.101
 
 ### Patch Changes
@@ -598,31 +622,6 @@
 
 ### Patch Changes
 
-- Release all public npm packages with a patch version bump.
-
-## 0.8.5
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.8.4
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.8.3
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.8.2
-
-### Patch Changes
-
-- 421910f: Return deterministic client errors for disabled Creative Context and preserve the singular app-role setter for existing integrations.
 - Release all public npm packages with a patch version bump.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

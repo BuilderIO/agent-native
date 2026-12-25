@@ -1,5 +1,8 @@
 import {
+  defaultTreeAdapter,
+  html as htmlSpec,
   parse as parseHtmlDocument,
+  parseFragment as parseHtmlFragment,
   serialize as serializeHtml,
   type DefaultTreeAdapterTypes,
   type Token,
@@ -366,7 +369,7 @@ function decodeSafetyEntities(value: string): string {
       const point = code.toLowerCase().startsWith("x")
         ? Number.parseInt(code.slice(1), 16)
         : Number.parseInt(code, 10);
-      return Number.isFinite(point) ? String.fromCodePoint(point) : "";
+      return point <= 0x10ffff ? String.fromCodePoint(point) : "";
     })
     .replace(/&(colon|tab|newline);/gi, (_, name: string) => {
       if (name.toLowerCase() === "colon") return ":";
@@ -380,7 +383,7 @@ function decodeCssSafetyEscapes(value: string): string {
     const hex = String(escaped).match(/^[0-9a-fA-F]{1,6}/)?.[0];
     if (hex) {
       const point = Number.parseInt(hex, 16);
-      return Number.isFinite(point) ? String.fromCodePoint(point) : "";
+      return point <= 0x10ffff ? String.fromCodePoint(point) : "";
     }
     return String(escaped)[0] ?? "";
   });
@@ -535,7 +538,7 @@ export function sanitizeCustomHtml(value: string): string {
     if (next === out) break;
     out = next;
   }
-  return out
+  out = out
     .replace(FORBIDDEN_TAG, "")
     .replace(FORBIDDEN_ATTR, "")
     .replace(FORBIDDEN_BOUND_ATTR, "")
@@ -548,6 +551,7 @@ export function sanitizeCustomHtml(value: string): string {
     .replace(/\bjava\s*script\s*:/gi, "")
     .replace(/\bvb\s*script\s*:/gi, "")
     .replace(/\bdata\s*:\s*(?:text\/html|image\/svg\+xml)/gi, "");
+  return filterHtmlFragment(out, CUSTOM_HTML_FILTER);
 }
 
 export function sanitizeDiagramHtml(value: string): string {
@@ -557,7 +561,7 @@ export function sanitizeDiagramHtml(value: string): string {
     if (next === out) break;
     out = next;
   }
-  return out
+  out = out
     .replace(DIAGRAM_FORBIDDEN_TAG, "")
     .replace(FORBIDDEN_ATTR, "")
     .replace(FORBIDDEN_BOUND_ATTR, "")
@@ -571,6 +575,7 @@ export function sanitizeDiagramHtml(value: string): string {
     .replace(/\bjava\s*script\s*:/gi, "")
     .replace(/\bvb\s*script\s*:/gi, "")
     .replace(/\bdata\s*:\s*(?:text\/html|image\/svg\+xml)/gi, "");
+  return filterHtmlFragment(out, DIAGRAM_HTML_FILTER);
 }
 
 const STORED_HTML_FORBIDDEN_ELEMENTS = new Set([
@@ -586,6 +591,7 @@ const STORED_HTML_FORBIDDEN_ELEMENTS = new Set([
   "math",
   "base",
   "form",
+  "plaintext",
 ]);
 const STORED_HTML_URL_ATTRS = new Set([
   "href",
@@ -606,11 +612,51 @@ const STORED_HTML_FORBIDDEN_ATTR =
   /^(?:on|:on|x-bind:on|x-on:|@)|^(?::style|x-bind:style|srcdoc)$/;
 const STORED_HTML_MAX_PASSES = 4;
 
-function isAllowedStoredHtmlAttr(attr: Token.Attribute): boolean {
+type HtmlFilter = {
+  forbiddenElements: ReadonlySet<string>;
+  forbiddenAttr: RegExp;
+  checksStyle: boolean;
+};
+
+const STORED_HTML_FILTER: HtmlFilter = {
+  forbiddenElements: STORED_HTML_FORBIDDEN_ELEMENTS,
+  forbiddenAttr: STORED_HTML_FORBIDDEN_ATTR,
+  checksStyle: false,
+};
+const CUSTOM_HTML_FILTER: HtmlFilter = {
+  forbiddenElements: new Set([
+    ...STORED_HTML_FORBIDDEN_ELEMENTS,
+    "style",
+    "link",
+    "meta",
+    "marquee",
+    "svg",
+  ]),
+  // Prototype screens keep their @click and x-on: directives.
+  forbiddenAttr: /^(?:on|:on|x-bind:on)[a-z]|^(?::style|x-bind:style)$/,
+  checksStyle: true,
+};
+const DIAGRAM_HTML_FILTER: HtmlFilter = {
+  forbiddenElements: new Set([
+    ...STORED_HTML_FORBIDDEN_ELEMENTS,
+    "style",
+    "link",
+    "meta",
+    "marquee",
+    "foreignobject",
+  ]),
+  forbiddenAttr: STORED_HTML_FORBIDDEN_ATTR,
+  checksStyle: true,
+};
+
+function isAllowedHtmlAttr(attr: Token.Attribute, filter: HtmlFilter): boolean {
   const name = (
     attr.prefix ? `${attr.prefix}:${attr.name}` : attr.name
   ).toLowerCase();
-  if (STORED_HTML_FORBIDDEN_ATTR.test(name)) return false;
+  if (filter.forbiddenAttr.test(name)) return false;
+  if (filter.checksStyle && name === "style" && hasUnsafeStyle(attr.value)) {
+    return false;
+  }
   if (!STORED_HTML_URL_ATTRS.has(name)) return true;
   const urls = name === "values" ? attr.value.split(";") : [attr.value];
   return !urls.some(hasUnsafeUrl);
@@ -627,29 +673,76 @@ function isMetaRefresh(element: DefaultTreeAdapterTypes.Element): boolean {
   );
 }
 
-function sanitizeStoredHtmlChildren(
+function filterHtmlChildren(
   parent: DefaultTreeAdapterTypes.ParentNode,
-): void {
+  filter: HtmlFilter,
+): boolean {
+  let changed = false;
   parent.childNodes = parent.childNodes.filter((child) => {
     if (!("tagName" in child)) return true;
     if (
-      STORED_HTML_FORBIDDEN_ELEMENTS.has(child.tagName.toLowerCase()) ||
+      filter.forbiddenElements.has(child.tagName.toLowerCase()) ||
       isMetaRefresh(child)
     ) {
+      changed = true;
       return false;
     }
-    child.attrs = child.attrs.filter(isAllowedStoredHtmlAttr);
-    sanitizeStoredHtmlChildren(child);
-    if ("content" in child) sanitizeStoredHtmlChildren(child.content);
+    const attrs = child.attrs.filter((attr) => isAllowedHtmlAttr(attr, filter));
+    if (attrs.length !== child.attrs.length) changed = true;
+    child.attrs = attrs;
+    if (filterHtmlChildren(child, filter)) changed = true;
+    if ("content" in child && filterHtmlChildren(child.content, filter)) {
+      changed = true;
+    }
     return true;
   });
+  return changed;
+}
+
+function parseBlockHtml(
+  value: string,
+): DefaultTreeAdapterTypes.DocumentFragment {
+  const container = defaultTreeAdapter.createElement(
+    "div",
+    htmlSpec.NS.HTML,
+    [],
+  );
+  return parseHtmlFragment(container, value, {});
+}
+
+// Markup that needs no change comes back as authored, not reserialized, so
+// stored blocks and text patches against them keep matching.
+function filterHtmlFragment(value: string, filter: HtmlFilter): string {
+  let out = value;
+  for (let pass = 0; pass <= STORED_HTML_MAX_PASSES; pass += 1) {
+    const fragment = parseBlockHtml(out);
+    if (!filterHtmlChildren(fragment, filter)) return out;
+    out = serializeHtml(fragment);
+  }
+  console.warn("[plan-content] dropped block html that did not settle");
+  return "";
+}
+
+// Markup written into a page is reserialized first, so anything a block leaves
+// open can't absorb what follows it.
+function closedHtmlFragment(value: string, filter: HtmlFilter): string {
+  return filterHtmlFragment(serializeHtml(parseBlockHtml(value)), filter);
+}
+
+export function sanitizeStoredPlanFragment(value: string): string {
+  return closedHtmlFragment(value, STORED_HTML_FILTER);
+}
+
+// In CSS `<\/` reads the same as `</`, but it can't end the style element.
+function styleElement(css: string): string {
+  return `<style>${css.replace(/<\//g, "<\\/")}</style>`;
 }
 
 export function sanitizeStoredPlanHtml(value: string): string {
   let out = value;
   for (let pass = 0; pass < STORED_HTML_MAX_PASSES; pass += 1) {
     const document = parseHtmlDocument(out);
-    sanitizeStoredHtmlChildren(document);
+    filterHtmlChildren(document, STORED_HTML_FILTER);
     const next = serializeHtml(document);
     if (next === out) return next;
     out = next;
@@ -708,9 +801,9 @@ function sanitizeStoredWireframeHtml(
   value: string,
   renderMode?: PlanWireframeBlock["data"]["renderMode"],
 ): string {
-  const sanitized = sanitizeCustomHtml(value);
-  if (renderMode === "design") return sanitized;
-  return sanitizeWireframeHtmlClasses(sanitized);
+  return sanitizeCustomHtml(
+    renderMode === "design" ? value : sanitizeWireframeHtmlClasses(value),
+  );
 }
 
 function sanitizeBlock(block: PlanBlock): PlanBlock {
@@ -2635,10 +2728,12 @@ export function buildPlanContentHtml(input: {
     ? renderCanvasHtml(input.content.canvas)
     : "";
   const blocks = input.content.blocks.map(renderBlockHtml).join("\n");
+  // Exports are static documents, so the page itself allows no scripts.
   return `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${escapeHtml(input.title)}</title>
   <style>${CONTENT_EXPORT_CSS}</style>
@@ -3505,9 +3600,10 @@ function renderXRayMeterHtml(compact: boolean) {
 
 function renderDiagramHtml(data: PlanDiagramBlock["data"]) {
   if (data.html?.trim()) {
+    const html = closedHtmlFragment(data.html, DIAGRAM_HTML_FILTER);
     return `<div class="standalone-diagram-fragment">
-      ${data.css ? `<style>${data.css}</style>` : ""}
-      ${data.html}
+      ${data.css ? styleElement(data.css) : ""}
+      ${html}
       ${data.caption ? `<p class="caption">${escapeHtml(data.caption)}</p>` : ""}
     </div>`;
   }

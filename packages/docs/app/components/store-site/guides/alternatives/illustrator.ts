@@ -3,16 +3,23 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const illustratorAlternatives: AlternativesGuide = {
   slug: "illustrator",
-  lead: "All three of these apps can fix a simple logo. The trouble starts when a client sends an Illustrator file, or a printer asks for one. VectorCraft gets surprisingly close to Illustrator for everyday drawing. SVG-Edit is all you need to fix a small icon. **Choose by the files you have to hand over, and the rest is easy.**",
+  credits: [
+    {
+      text: "VectorCraft Pathfinder picture: VectorCraft 0.25.3, our own logo with Pathfinder open.",
+    },
+    {
+      text: "SVG-Edit picture: We changed the tent colors in SVG-Edit.",
+    },
+  ],
+  lead: "All three of these apps can fix a simple logo. But what happens when a client sends you an Illustrator file, or a printer asks for one? **VectorCraft** has the tools for everyday drawing, and its makers say it opens .ai files. **SVG-Edit** is a small editor for changing an existing SVG.",
   overview:
-    "Illustrator and VectorCraft’s web version put the drawing tools on the left and the settings on the right. Both let you hide or lock individual layers. **SVG-Edit opens in your browser with a white canvas and a small strip of tools. It needs an SVG copy of an Illustrator drawing.**",
+    "Illustrator and VectorCraft’s web version share the same layout, and both let you hide or lock individual layers. **SVG-Edit opens in your browser. It needs an SVG copy of an Illustrator drawing.**",
   original: {
     intro:
       "The standard for professional logos, packaging and print, with native support for .ai files.",
     slides: [],
     review: {
-      intro:
-        "Illustrator is a drawing table with a drawer for everything. You place points, bend the lines between them and stack the shapes into a logo, a label or a map. **There’s a tool for almost any job, and most people learn only the ones they need.**",
+      intro: "",
       good: [
         "**Familiar tools are hard to give up.** One person says the shortcuts are burned into their brain, and that they truly enjoy using it.",
         "**You can hand over the original.** If a printer or agency asks for an .ai file, Illustrator saves one directly.",
@@ -80,31 +87,32 @@ export const illustratorAlternatives: AlternativesGuide = {
         "A free drawing app for Mac, Windows, Linux and the browser that puts Illustrator's tools where you expect them.",
       slides: [
         {
-          src: "/store-preview/apps/vectorcraft-2.webp",
-          alt: "Colorful ribbons in VectorCraft with Layer 1 expanded",
-          caption:
-            "Open Layer 1 to see the lettering and shapes that make up the drawing.",
-          width: 2240,
-          height: 1400,
-          credit: {
-            text: "Screenshot and Live Blends artwork by the VectorCraft contributors (MIT)",
-            href: "https://github.com/storytold/vectorcraft/blob/v0.25.3/docs/images/shot-2-ribbons.png",
-            license: "/store-preview/apps/CREDITS.txt",
-          },
+          src: "/store-preview/guides/illustrator/vectorcraft-logo.webp",
+          width: 1440,
+          height: 900,
+          alt: "VectorCraft 0.25.3 with a geometric mountain-and-sun logo selected and the Pathfinder panel open beside the artboard",
         },
       ],
       review: {
         intro:
-          "Open VectorCraft and you could mistake it for Illustrator, with the same column of tools on the left and settings on the right. **Your habits come with you**, down to many of the shortcuts. It’s also only months old, so save as you go.",
+          "**Your habits come with you**, down to many of the shortcuts. VectorCraft is only months old, so save as you go.",
         good: [
           "**VectorCraft’s makers list .ai support.** You can try opening the original before asking for an SVG copy.",
           "**It has the tools you’d miss first.** Its makers list Pathfinder, gradient mesh, image tracing and several artboards in one file. The browser version means you can look around before you install anything.",
         ],
         bad: [
           "**Going back to Illustrator is the weak spot.** VectorCraft can save .ai, but its makers don’t call that reliable yet.",
-          "**It isn’t finished, and its makers say so.** They call it an alpha, about two-thirds ready for real work. People have reported crashes on its public bug list.",
+          "**It isn’t finished, and its makers say so.** They call it an alpha, about 70% ready for real work. People have reported crashes on its public bug list.",
           "**Drawing tablets are hit and miss.** Its public bug list has reports of pens that don’t click or don’t change the width of a line.",
         ],
+        clip: {
+          src: "/store-preview/guides/illustrator/vectorcraft-sail-clip.mp4?v=a49047375f",
+          poster:
+            "/store-preview/guides/illustrator/vectorcraft-sail-clip.webp?v=21e6a5cb61",
+          width: 1280,
+          height: 800,
+          alt: "VectorCraft with a flat, colorful poster of a sailboat in front of a pale sun. The pointer drags one point of the green sail to the right, the sail fills out over the sun, and then it goes back to its first shape.",
+        },
         quotes: [
           {
             kind: "good",
@@ -122,7 +130,7 @@ export const illustratorAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can VectorCraft turn a picture of my logo into a clean drawing?",
-            a: "Try Image Trace on a sharp, simple picture. With 16 Colors in VectorCraft 0.25.3, the orange on our butterfly photo turned brown and fine details looked speckled. The photo was 2,000 pixels wide, above the recommended 1,500. After choosing Expand, we could recolor one shape on the wing.",
+            a: "Try Image Trace on a sharp, simple picture at the makers’ recommended 1,500 pixels wide or less. The butterfly example below shows what a larger photo can look like.",
             sources: [
               [
                 "VectorCraft compared with Illustrator",
@@ -160,20 +168,28 @@ export const illustratorAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/apps/svgedit.webp",
           alt: "A poster of a sailboat at sunset in SVG-Edit",
-          caption:
-            "SVG-Edit puts the drawing tools on the left and the colors along the bottom.",
           width: 2560,
           height: 1600,
           credit: {
             text: "Our Tidal poster in SVG-Edit. Screenshot and artwork by Agent-Native.",
           },
         },
+        {
+          src: "/store-preview/guides/illustrator/campground-selection-svgedit.webp?v=1f28f24529",
+          alt: "The green front tent of a campground icon selected in SVG-Edit 7.5.0, with the color palette along the bottom",
+          caption: "We changed the tent colors in SVG-Edit.",
+          width: 2048,
+          height: 1280,
+          credit: {
+            text: "Icon: U.S. National Park Service, public domain",
+            href: "https://github.com/nationalparkservice/symbol-library",
+          },
+        },
       ],
       review: {
-        intro:
-          "SVG-Edit is a small drawing page in your browser, with a strip of tools down the side and a white canvas in the middle. It looks a bit like software from fifteen years ago. **You open it, fix one thing and close the tab.**",
+        intro: "",
         good: [
-          "**You can be done in a couple of minutes.** There’s nothing to install and no account. Open the file, click the shape, pick a new color and save.",
+          "**You can be done in a couple of minutes.** There’s nothing to install and no account. Open the file, change a color, save, and close the tab.",
           "**You can type the exact answer.** Open the code behind the drawing and change a width or a color by hand. That’s handy when a website needs one precise shade.",
           "**Illustrator can open SVG files.** Both apps support the format, so you can take a simple edit back to Illustrator.",
         ],
@@ -247,8 +263,39 @@ export const illustratorAlternatives: AlternativesGuide = {
     },
   },
   compatibility: {
-    heading: "Will your Illustrator files open in VectorCraft?",
-    body: "VectorCraft’s makers say it opens .ai files, but some brushes and effects turn into plain shapes. **Keep the original if you need to adjust those effects later.**",
+    heading: "Will your Illustrator files open?",
+    table: {
+      takeaway: "Keep the .ai original beside any copy you move.",
+      columns: [
+        ".ai files in",
+        "Editable .ai back out",
+        "SVG there and back",
+        "What to expect",
+      ],
+      rows: [
+        {
+          app: "VectorCraft",
+          cells: [
+            { status: "partial", text: "Opens .ai (makers)" },
+            { status: "partial", text: "Saves .ai, but not reliably" },
+            { status: "partial", text: "11 of 20 drawings passed" },
+            "Some brushes and effects become plain shapes. In the SVG test, eight drawings failed and one was inconclusive.",
+          ],
+        },
+        {
+          app: "SVG-Edit",
+          cells: [
+            { status: "missing", text: "Cannot open .ai" },
+            { status: "missing", text: "No .ai export" },
+            { status: "partial", text: "13 of 20 drawings passed" },
+            "Needs an SVG copy first. Its PDF holds a flat picture, so edges can go soft when enlarged.",
+          ],
+        },
+      ],
+      caption:
+        "For the SVG counts, we edited 20 published drawings exported from Illustrator and reopened them there. What we say about .ai files in VectorCraft comes from its makers’ documentation.",
+    },
+    body: "If effects turn into plain shapes, only the original still lets you adjust them. In exported SVGs we tested, most of VectorCraft’s failures were pink boxes behind text or thin lines inside solid map areas. \n\n**Turn logo text into outlines before you save an SVG for SVG-Edit.** Keep a copy with live text.",
     evidence: {
       label: "What VectorCraft reads and writes",
       href: "https://github.com/storytold/vectorcraft/blob/main/docs/file-format-parity.md",

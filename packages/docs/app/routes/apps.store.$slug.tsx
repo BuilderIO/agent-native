@@ -6,9 +6,9 @@ import {
 } from "react-router";
 
 import { sitePathForLocale } from "../components/docs-locale";
+import { searchTitles } from "../components/store-site/search-titles";
 import { AppDetail } from "../components/store-site/store-apps";
 import { apps, appScreenshots } from "../components/store-site/store-content";
-import { screenshotAlt } from "../components/store-site/store-listing-copy";
 import {
   pageMeta,
   markdownAlternate,
@@ -20,10 +20,11 @@ import {
   storeRequestEnabled,
 } from "../components/store-site/store-site-flag";
 import enUS from "../i18n/en-US";
+import { socialCard } from "../lib/social-card.server";
 import type { loader as rootLoader } from "../root";
 import { SITE_URL } from "../seo";
 
-function loadApp({
+export function clientLoader({
   params,
   request,
 }: Pick<LoaderFunctionArgs, "params" | "request">) {
@@ -31,8 +32,14 @@ function loadApp({
   if (!app || !storeRequestEnabled(request)) return data(null, { status: 404 });
   return { app };
 }
-export const loader = loadApp;
-export const clientLoader = loadApp;
+
+export function loader(args: Pick<LoaderFunctionArgs, "params" | "request">) {
+  const result = clientLoader(args);
+  if (!("app" in result)) return result;
+  const page = storeAppPage(result.app);
+  const card = page.listed ? socialCard(page.path) : undefined;
+  return { ...result, ...(card && { card }) };
+}
 export const meta: MetaFunction<typeof loader, { root: typeof rootLoader }> = ({
   loaderData,
   matches,
@@ -43,17 +50,12 @@ export const meta: MetaFunction<typeof loader, { root: typeof rootLoader }> = ({
   const messages = matches.at(0)?.loaderData.messages;
   const copy = (messages?.store as typeof enUS.store | undefined) ?? enUS.store;
   const { path, title, description, listed } = storeAppPage(app, copy);
-  const shot = appScreenshots(app).at(0);
+  const searchTitle = params.locale ? undefined : searchTitles[path];
   const tags = pageMeta(
-    title,
+    searchTitle ?? title,
     app.name,
     description,
-    shot && {
-      url: SITE_URL + shot.src,
-      width: shot.width,
-      height: shot.height,
-      alt: screenshotAlt(shot.src, copy) ?? app.name,
-    },
+    loaderData.card,
   );
   if (!listed || !STORE_SITE_ENABLED || params.locale) {
     return [...tags, { name: "robots", content: "noindex" }];

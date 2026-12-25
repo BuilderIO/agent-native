@@ -26,7 +26,7 @@ description: "使用頁面脈絡和主機指令將 Agent-Native sidecar 嵌入�
   </div>
   <div class="diagram-panel center" data-rough>
     <strong>Agent-Native sidecar</strong
-    ><small class="diagram-muted">持久聊天 · 應用狀態 · 擴充功能</small>
+    ><small class="diagram-muted">持久聊天 · 應用狀態 · 動作</small>
   </div>
   <div class="diagram-arrow diagram-muted" aria-hidden="true">&rarr;</div>
   <div class="diagram-box" data-rough>
@@ -66,14 +66,14 @@ description: "使用頁面脈絡和主機指令將 Agent-Native sidecar 嵌入�
 對於大多數 SaaS 主機，**使用完整的嵌入式執行時** - 伺服器外掛
 `createAgentNativeEmbeddedPlugin` 加上 `<AgentNativeEmbedded>` 用戶端
 元件。這是推薦的預設值：它重用整個框架
-（actions、SQL 支援的應用程式狀態、擴充功能、瀏覽器工作階段工具）並給出
+（actions、SQL 支援的應用程式狀態、瀏覽器工作階段工具）並給出
 代理檢視使用者正在使用的頁面並進行操作的能力。
 
 主機將 Agent-Native 伺服器路由掛載到其現有應用程式中，傳遞其
 使用者登入 Agent-Native，並在產品 UI 中渲染 React 側邊欄。
 Agent-Native 使用主機部署、主機工作階段和設定
 `DATABASE_URL` 管理自己的框架表：聊天對話串、設定，
-應用程式狀態、擴充功能、擴充功能資料、機密、瀏覽器工作階段和
+應用程式狀態、機密、瀏覽器工作階段和
 行動路由。
 
 ```bash
@@ -163,7 +163,7 @@ export function BuilderAppShell({ children, content, editor }) {
 }
 ```
 
-此模式是建議的預設模式，因為它重用了完整的框架：後端 actions 安裝在 `/_agent-native/actions` 下，代理可以呼叫與 UI 相同的 actions，使用者建立的擴充功能儲存在 SQL 中，`extensionData` 是持久的且具有使用者/組織範圍，瀏覽器工作階段工具允許後端代理檢查或操作目前開啟的分頁。
+此模式是建議的預設模式，因為它重用了完整的框架：後端 actions 安裝在 `/_agent-native/actions` 下，代理可以呼叫與 UI 相同的 actions，瀏覽器工作階段工具允許後端代理檢查或操作目前開啟的分頁。
 
 主機驗證是伺服器端的。不要將瀏覽器的身分作為事實來源傳遞；使用主機的請求/工作階段物件或短期伺服器驗證的權杖。如果主機不公開電子郵件，則返回穩定的 `userId`，Agent-Native 將使用它作為所有者金鑰。
 
@@ -188,11 +188,10 @@ export default createAgentNativeEmbeddedPlugin({
 上面的包含電池的外掛是幸福的道路。伸手去拿其中之一
 只有當它更適合您的情況時：
 
-| 模式                     | 什麼時候使用它                                                                        | 包                                      |
-| ------------------------ | ------------------------------------------------------------------------------------- | --------------------------------------- |
-| **嵌入式應用程式選取器** | 啟動完整的 Agent-Native 應用程式作為重點 iframe（資產選取器、表單生成器、核准面板）。 | `@agent-native/embedding`               |
-| **`<AgentNative>` 主橋** | 手動連線頁面脈絡和用戶端 actions 的獨立 sidecar 應用或跨來源 iframe。                 | `@agent-native/core/client`             |
-| **便攜式擴充功能**       | 當 SaaS 已擁有擴充功能儲存/核准時，讓主機使用者建置沙盒迷你應用程式。                 | `@agent-native/core/client`擴充功能插槽 |
+| 模式                     | 什麼時候使用它                                                                        | 包                          |
+| ------------------------ | ------------------------------------------------------------------------------------- | --------------------------- |
+| **嵌入式應用程式選取器** | 啟動完整的 Agent-Native 應用程式作為重點 iframe（資產選取器、表單生成器、核准面板）。 | `@agent-native/embedding`   |
+| **`<AgentNative>` 主橋** | 手動連線頁面脈絡和用戶端 actions 的獨立 sidecar 應用或跨來源 iframe。                 | `@agent-native/core/client` |
 
 較低階別的 `@agent-native/embedding` 包公開：
 
@@ -499,127 +498,6 @@ export function SidecarRuntime() {
 後端 actions 應該是任何必須在重新整理、關閉瀏覽器、重試或整合觸發執行後仍然存在的預設設定。它們屬於 sidecar 應用程式的正常 Agent-Native 操作/工具層，代理可以在其中透過聊天、自動化、Slack/Telegram/電子郵件整合和背景作業呼叫它們。
 
 用戶端 actions 是一個瀏覽器分頁的即時橋梁。主機使用 `source: "client"` 和 `availability: "browser-session"` 來通告它們，並且 sidecar 應該將該清單視為臨時的。當路由或選取發生變化時重新列出 actions，並在分頁消失時回退到後端 actions。
-
-### 便攜式擴充功能
-
-> 當您希望 Agent-Native 進行管理時，首選包含電池的外掛
-> 擴充功能定義、核准、儲存和代理建立的擴充功能。使用
-> 僅當 SaaS 已經擁有這些問題時才使用下面的可移植插槽。
-
-SDK 還支援使用者定義的擴充功能：主機 SaaS 可以在命名槽中呈現的沙盒 Alpine.js 迷你應用程式。當客戶想要針對代理使用的相同操作/脈絡介面建置自己的小面板、計算器、儀表板或工作流程助手時，請使用此選項。
-
-```tsx
-import {
-  AgentNativeExtensionSlot,
-  createHttpAgentNativeExtensionStorage,
-  defineClientAction,
-} from "@agent-native/core/client/host";
-const storage = createHttpAgentNativeExtensionStorage({
-  endpoint: "/api/agent-native/extensions/storage",
-  headers: () => ({ Authorization: `Bearer ${sessionToken()}` }),
-});
-
-const actions = [
-  defineClientAction({
-    name: "list-at-risk-customers",
-    description: "List customers currently at risk",
-    schema: { type: "object", properties: {} },
-    run: () => crmApi.customers.list({ status: "at-risk" }),
-  }),
-];
-
-const customerHealthExtension = {
-  id: "customer-health",
-  name: "Customer health",
-  description: "Shows at-risk customers and quick notes.",
-  manifest: {
-    slots: ["crm.customer.sidebar"],
-    requestedActions: ["list-at-risk-customers"],
-    requestedCommands: ["openResource", "refreshData"],
-    storageScopes: ["user", "org"],
-  },
-  content: `
-    <div x-data="{
-      customers: [],
-      note: '',
-      async init() {
-        this.customers = await appAction('list-at-risk-customers', {})
-        const row = await extensionData.get('notes', slotContext.customerId, { scope: 'user' })
-        this.note = row?.data?.text || ''
-      },
-      async save() {
-        await extensionData.set('notes', slotContext.customerId, { text: this.note }, { scope: 'user' })
-        await agentNative.refresh({ customerId: slotContext.customerId })
-      }
-    }" x-init="init()" class="space-y-3">
-      <textarea class="w-full rounded-md border bg-background p-2" x-model="note"></textarea>
-      <button class="rounded-md bg-primary px-3 py-2 text-primary-foreground" @click="save()">Save</button>
-    </div>
-  `,
-};
-
-export function CustomerSidebar({ customer, userExtensions }) {
-  return (
-    <AgentNativeExtensionSlot
-      id="crm.customer.sidebar"
-      extensions={[customerHealthExtension, ...userExtensions]}
-      context={{ customerId: customer.id, plan: customer.plan }}
-      actions={actions}
-      storage={storage}
-      storageContext={{
-        userId: currentUser().id,
-        organizationId: currentOrganization().id,
-      }}
-      getContext={() => ({
-        resource: { type: "customer", id: customer.id, name: customer.name },
-      })}
-      commands={{
-        refreshData: async () => queryClient.invalidateQueries(),
-      }}
-    />
-  );
-}
-```
-
-清單是安裝合同。當存在 `requestedActions`、`requestedCommands` 或 `storageScopes` 時，SDK 在 iframe 請求到達操作橋或儲存轉接器之前在主機中強制執行它們。當 `slots` 存在時，`AgentNativeExtensionSlot` 僅在匹配插槽中渲染擴充功能。主機仍然可以使用 `allowedActions`、`allowedCommands` 和 `allowedStorageScopes` 覆蓋每個插槽的策略。
-
-擴充功能名是普通的 HTML。 iframe 執行時為迷你應用程式提供相同的安全橋原語：
-
-```html
-<div
-  x-data="{ customers: [], async init() { this.customers = await appAction('list-at-risk-customers', {}) } }"
-  x-init="init()"
->
-  <template x-for="customer in customers" :key="customer.id">
-    <button
-      class="block w-full rounded-md px-3 py-2 text-left hover:bg-muted"
-      x-text="customer.name"
-      @click="agentNative.command('openResource', { type: 'customer', id: customer.id })"
-    ></button>
-  </template>
-</div>
-```
-
-iframe 內的可用全域變數：
-
-| 幫手                           | 目的                                       |
-| ------------------------------ | ------------------------------------------ |
-| `appAction(name, args)`        | 執行主機聲明的操作。                       |
-| `agentNative.context()`        | 讀取目前主機頁面、資源、插槽和使用者資料。 |
-| `agentNative.command(name, p)` | 要求主機導覽、重新整理、重新安裝或開啟。   |
-| `agentNative.refresh(payload)` | `refreshData` 的快捷方式。                 |
-| `extensionData.*`              | 透過主機轉接器保留擴充功能本機資料。       |
-
-預設情況下，`extensionData` 使用瀏覽器 `localStorage`，這對於原型和本機小工具很有用。正式環境 SaaS 主機應傳遞後端支援的 `storage` 轉接器，以便使用者和組織範圍的擴充功能資料持久、可審核並受應用程式權限管理。通用 HTTP 轉接器傳送 POST 主體（如 `{ operation, extensionId, slotId, collection, id, data, options, context }`），並直接期望 `{ result }` 或結果 JSON。
-
-這個可移植的 SDK 層與框架的內建 SQL 支援的擴充功能儲存是分開的。在 Agent-Native 應用程式中，使用現有的 `ExtensionSlot`/`EmbeddedExtension` 元件和 `create-extension` 操作。在託管 SaaS 嵌入場景中，當您希望 Agent-Native 開箱即用地管理擴充功能定義、核准、儲存和代理建立的擴充功能時，首選 `createAgentNativeEmbeddedPlugin()` 加上 `AgentNativeEmbedded`。僅當 SaaS 已擁有擴充功能定義、核准、市場、儲存和計費時才使用 `AgentNativeExtensionSlot`。
-
-安全模型：
-
-- 擴充功能 iframe 是沙盒的，沒有 `allow-same-origin`；小應用程式無法直接讀取父DOM、cookies或應用程式執行時。
-- 擴充功能只能呼叫主機和擴充功能清單允許的 actions 和指令。
-- 有風險的 actions 應設定 `destructive` 或 `requiresApproval`，以便主機可以顯示核准流程。
-- 將使用者建立的擴充功能 HTML 視為不受信任。按使用者/組織檢視市場安裝、紀錄操作使用情況和範圍後端儲存。
 
 ### 工作階段和分頁
 

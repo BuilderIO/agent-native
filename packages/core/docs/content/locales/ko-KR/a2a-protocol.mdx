@@ -5,7 +5,7 @@ description: "JSON-RPC를 통한 에이전트 간 통신: 검색, 메시징, 스
 
 # A2A 프로토콜
 
-HTTP를 통한 에이전트 간 통신. 상담원은 서로를 발견하고, 메시지를 보내고, 구조화된 결과를 받습니다.
+HTTP를 통한 에이전트 간 통신. 에이전트는 서로를 발견하고, 메시지를 보내고, 구조화된 결과를 받습니다.
 
 ## 개요 {#overview}
 
@@ -20,7 +20,7 @@ A2A is the substrate for cross-app delegation in this framework — most promine
 - **작업** — 각 메시지는 수명 주기(제출됨, 작업 중, 완료됨, 실패, 취소됨)가 있는 작업을 생성합니다.
 - **JWT 전달자 인증** — 프로덕션 A2A에는 `A2A_SECRET` 또는 명시적인 레거시 `apiKeyEnv`가 필요합니다.
 
-<Diagram id="doc-block-l0qyn5" title={"한 상담원이 다른 상담원에게 일을 맡깁니다."} summary={"메일 에이전트는 분석 에이전트의 카드를 발견하고 JSON-RPC 메시지를 보낸 다음 완료된 작업을 돌려받습니다."}>
+<Diagram id="doc-block-l0qyn5" title={"한 에이전트가 다른 에이전트에게 일을 맡깁니다."} summary={"메일 에이전트는 분석 에이전트의 카드를 발견하고 JSON-RPC 메시지를 보낸 다음 완료된 작업을 돌려받습니다."}>
 
 ```html
 <div class="diagram-handoff">
@@ -102,7 +102,7 @@ export default defineNitroPlugin((nitro) => {
 - `POST /_agent-native/a2a` — 기본 에이전트 기반 JSON-RPC 엔드포인트.
 - `POST /_agent-native/a2a/_process-task` — `A2A_SECRET`로 서명된 내부 비동기 프로세서 경로.
 
-또한 클라이언트는 레거시/단순 경로를 노출하는 외부 에이전트에 대해 `/a2a`로 대체됩니다. 프로덕션 에이전트 기본 배포에서는 `A2A_SECRET`를 설정해야 합니다. 그렇지 않으면 인증되지 않은 원격 작업을 수락하는 대신 호스팅된 런타임이 실패 처리됩니다.
+또한 클라이언트는 레거시/단순 경로를 노출하는 외부 에이전트에 대해 `/a2a`로 대체됩니다. 프로덕션 Agent-Native 배포에서는 `A2A_SECRET`를 설정해야 합니다. 그렇지 않으면 인증되지 않은 원격 작업을 수락하는 대신 호스팅된 런타임이 실패 처리됩니다.
 
 ## 에이전트 카드 {#agent-card}
 
@@ -346,7 +346,7 @@ for await (const update of client.stream({
 
 ## 편의 도우미 {#convenience-helper}
 
-간단한 텍스트 입력/텍스트 출력 통화의 경우 `callAgent()`를 사용하세요.
+간단한 텍스트 입력/텍스트 출력 호출의 경우 `callAgent()`를 사용하세요.
 
 ```ts
 import { callAgent } from "@agent-native/core/a2a";
@@ -480,7 +480,7 @@ const handler = createAnthropicManagedAgentsHandler({
 
 ## 프로그래밍 방식 작업공간 호출 {#programmatic-invoke}
 
-에이전트 기본 작업 공간의 경우 코드 또는 작업 시 `agentNative` 도우미를 선호하세요.
+Agent-Native 작업 공간의 경우 코드 또는 작업 시 `agentNative` 도우미를 선호하세요.
 헤드리스 앱은 형제 앱을 검색하고 ID, 이름 또는
 URL.
 `agent-native agents` 및 `agent-native invoke` CLI 명령.
@@ -501,8 +501,8 @@ console.log(`Called ${result.target.name}: ${result.responseText}`);
 
 구성 가능한 미니 앱에 사용: 디스패치 또는 오케스트레이터 앱이 검색
 작업 공간 형제, 그런 다음 공급자를 소유한 전문 앱을 호출합니다.
-데이터세트 또는 워크플로. 프로덕션 에이전트 기반 앱에서 각 항목에 `A2A_SECRET`를 설정하세요.
-앱 환경을 설정하고 발신자 ID(`userEmail`)를 전달하여 아웃바운드 통화가 가능하도록
+데이터세트 또는 워크플로. 프로덕션 Agent-Native 앱에서 각 항목에 `A2A_SECRET`를 설정하세요.
+앱 환경을 설정하고 발신자 ID(`userEmail`)를 전달하여 아웃바운드 호출이 가능하도록
 JWT 전달자 토큰으로 서명되었습니다. 다음과 같은 레거시 외부 피어에만 `apiKeyEnv`를 사용하세요.
 정적 전달자 토큰이 필요합니다. 자신을 호출하는 대신 로컬 actions를 사용하세요.
 
@@ -584,7 +584,7 @@ Agent-Native 피어는 작업 상태 메시지에
 
 ## 보안 {#security}
 
-A2A 트래픽을 호출하거나 수신하는 모든 프로덕션 앱에 `A2A_SECRET`를 설정합니다. 에이전트 기본 발신자는 이 비밀을 사용하여 JWT 전달자 토큰에 서명하므로 수신자는 에이전트 루프가 시작되기 전에 발신자 신원을 확인할 수 있습니다.
+A2A 트래픽을 호출하거나 수신하는 모든 프로덕션 앱에 `A2A_SECRET`를 설정합니다. Agent-Native 발신자는 이 비밀을 사용하여 JWT 전달자 토큰에 서명하므로 수신자는 에이전트 루프가 시작되기 전에 발신자 신원을 확인할 수 있습니다.
 
 여전히 공유 정적 토큰을 사용하는 외부 피어의 경우 구성에서 `apiKeyEnv`를 예상 전달자 토큰이 포함된 환경 변수의 이름으로 설정하세요.
 
@@ -656,7 +656,7 @@ In a multi-app workspace deployed to a single Netlify site (see [multi-app works
 
 - 공유 `A2A_SECRET`는 빌드 시 모든 앱 환경에 마운트됩니다.
 - 교차 앱 호출은 동일한 출처(`https://workspace.example.com/apps/analytics`가 `https://workspace.example.com/apps/mail`를 호출함)이므로 DNS, CORS 또는 쌍별 JWT 설정이 없습니다.
-- 공유 비밀로 서명된 아웃바운드 통화는 발신자의 이메일을 `sub` 및 (있는 경우) 조직 도메인으로 전달합니다. 수신자의 JWT 검증자는 SQL의 공유 비밀 또는 조직 범위 비밀을 순서대로 수락합니다.
+- 공유 비밀로 서명된 아웃바운드 호출은 발신자의 이메일을 `sub` 및 (있는 경우) 조직 도메인으로 전달합니다. 수신자의 JWT 검증자는 SQL의 공유 비밀 또는 조직 범위 비밀을 순서대로 수락합니다.
 - 에이전트 검색은 운영자가 각 피어를 직접 연결하는 대신 작업 영역 레지스트리를 탐색합니다. `packages/core/src/server/agent-discovery.ts`의 `discoverAgents` 및 `packages/core/src/org/handlers.ts`의 조직 새로 고침 경로를 참조하세요.
 
 외부 A2A(작업 공간 외부의 에이전트에 대한 호출)는 여전히 전달자 토큰 모델(`apiKeyEnv` + `A2AClient(url, apiKey)`)을 사용합니다. Workspace A2A는 맨 위에 계층화되어 있습니다. 외부 피어 변경 사항은 없습니다.
@@ -674,9 +674,9 @@ The framework's pattern, used by both A2A async dispatch and the [integration we
 
 자신만의 A2A 핸들러 또는 통합 어댑터를 작성할 때 동일한 형태를 따르십시오. `return` 이후 분리된 Promise에 작업을 첨부하지 마세요. 서버리스 핸들러에서 자체 실행해야 하는 경우 반환하기 전에 가져오기를 시작하고 미리 시작하여(프레임워크는 짧은 시간 초과를 사용함) 아웃바운드 요청이 프로세스를 떠나기 전에 Lambda 스타일 런타임이 정지되지 않도록 합니다. `integration-webhooks` 스킬은 표준 참조입니다.
 
-## 요원 언급 {#agent-mentions}
+## 에이전트 언급 {#agent-mentions}
 
-채팅 작성기에서 직접 상담원을 `@` 언급할 수 있습니다. 연결된 에이전트는 A2A를 사용합니다. 연결된 에이전트를 언급하면 서버는 해당 에이전트에 A2A 호출을 하고 응답을 대화 컨텍스트에 엮습니다.
+채팅 작성기에서 직접 에이전트를 `@` 언급할 수 있습니다. 연결된 에이전트는 A2A를 사용합니다. 연결된 에이전트를 언급하면 서버는 해당 에이전트에 A2A 호출을 하고 응답을 대화 컨텍스트에 엮습니다.
 
 맞춤 작업공간 에이전트는 다릅니다. A2A를 통하지 않고 현재 앱/런타임 내에서 로컬로 실행됩니다.
 
@@ -684,7 +684,7 @@ See [Agent Mentions](/docs/agent-mentions) for details on how mentions work, how
 
 ## 메시지 통합 {#messaging-integrations}
 
-Slack, 이메일, Telegram 및 WhatsApp과 같은 외부 메시징 플랫폼을 통해서도 상담원에게 연락할 수 있습니다. 사용자는 해당 플랫폼에서 메시지를 보내고 에이전트는 웹 채팅과 동일한 도구 및 actions를 사용하여 동일한 스레드에서 응답합니다.
+Slack, 이메일, Telegram 및 WhatsApp과 같은 외부 메시징 플랫폼을 통해서도 에이전트에게 연락할 수 있습니다. 사용자는 해당 플랫폼에서 메시지를 보내고 에이전트는 웹 채팅과 동일한 도구 및 actions를 사용하여 동일한 스레드에서 응답합니다.
 
 See [Messaging](/docs/messaging) for setup details on each platform.
 

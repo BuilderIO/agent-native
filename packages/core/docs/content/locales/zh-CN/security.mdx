@@ -5,7 +5,7 @@ description: "代理原生应用的安全模型：输入验证、SQL 注入预�
 
 # 安全
 
-代理本机应用程序默认设计为安全的。该框架提供多层自动保护 - 您可以获得 SQL 级数据隔离、参数化查询、输入验证和开箱即用的身份验证。
+Agent-Native 应用程序默认设计为安全的。该框架提供多层自动保护 - 您可以获得 SQL 级数据隔离、参数化查询、输入验证和开箱即用的身份验证。
 
 ## 你免费得到什么，以及你拥有什么 {#what-you-own}
 
@@ -142,7 +142,7 @@ import { ssrfSafeFetch } from "@agent-native/core/extensions/url-safety";
 const res = await ssrfSafeFetch(userProvidedUrl, {}, { maxRedirects: 3 });
 ```
 
-`ssrfSafeFetch` 阻止私有/内部目标，在连接时重新检查解析的 IP（DNS 重新绑定），并重新验证每个重定向跃点，以便公共 URL 无法重定向到私有网络。扩展 iframe 代理、`upload-image` 和设计令牌导入器都通过它进行路由。对于仅飞行前检查，请使用 `isBlockedExtensionUrlWithDns(url)` 和 `redirect: "manual"`。
+`ssrfSafeFetch` 阻止私有/内部目标，在连接时重新检查解析的 IP（DNS 重新绑定），并重新验证每个重定向跃点，以便公共 URL 无法重定向到私有网络。`upload-image` 和设计令牌导入器都通过它进行路由。对于仅飞行前检查，请使用 `isBlockedExtensionUrlWithDns(url)` 和 `redirect: "manual"`。
 
 ## 数据范围 {#data-scoping}
 

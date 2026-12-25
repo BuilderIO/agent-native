@@ -1,3 +1,4 @@
+import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
 import { IconArrowRight, IconChevronDown } from "@tabler/icons-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
@@ -5,13 +6,18 @@ import { Link } from "react-router";
 import { benchmarkIndex, benchmarkMethodology } from "./benchmark-pages";
 import { reviews } from "./guides";
 import type { Compatibility, Credit } from "./guides/types";
-import { feedbackMeaning } from "./store-community-data";
+import { BesideTable } from "./store-beside-table";
+import { directory, feedbackMeaning } from "./store-community-data";
 import { editorPrice } from "./store-comparison-sources";
+import { storeApps } from "./store-content";
+import { DataDate } from "./store-data-date";
+import { storeDestination } from "./store-destination";
 import { FileTable } from "./store-file-table";
 import { Grade } from "./store-grade";
 import type { GradedProduct } from "./store-grade-table";
 import { Highlights } from "./store-highlights";
-import { reviewCopy } from "./store-review-data";
+import { StoreActions } from "./store-open";
+import { creditText } from "./store-picture-credit";
 import { featuresText, weightsText } from "./store-scoring";
 import { useStorePath } from "./store-site-flag";
 
@@ -34,8 +40,8 @@ const sectionLabels = {
   interface: "The apps",
   matrix: "Features",
   "file-compatibility": "Compatibility",
-  "extension-catalog": "Compatibility",
   performance: "Performance",
+  workflows: "Workflows",
   prices: "Price",
   reports: "User feedback",
   development: "Development",
@@ -47,6 +53,22 @@ const sectionLabels = {
   scoring: "How we grade",
 };
 type SectionId = keyof typeof sectionLabels;
+const sectionTextKeys: Record<SectionId, string> = {
+  interface: "section.interface",
+  matrix: "section.matrix",
+  "file-compatibility": "section.fileCompatibility",
+  performance: "section.performance",
+  workflows: "section.workflows",
+  prices: "section.prices",
+  reports: "section.reports",
+  development: "section.development",
+  customization: "section.customization",
+  "editor-mods": "section.editorMods",
+  mods: "section.mods",
+  recommendation: "section.recommendation",
+  questions: "section.questions",
+  scoring: "section.scoring",
+};
 type ListedApp = Pick<
   GradedProduct,
   "name" | "icon" | "overall" | "pending" | "href"
@@ -115,6 +137,7 @@ function AppsMenu({
   current: string;
   reading: boolean;
 }) {
+  const t = useT();
   const id = useId();
   const button = useRef<HTMLButtonElement>(null);
   const list = useRef<HTMLDivElement>(null);
@@ -147,7 +170,7 @@ function AppsMenu({
       >
         <AppIcons apps={apps} reading={app} />
         <span className="ms-0.5">
-          {copy.apps}
+          {t("nav.apps")}
           {apps[app] && <span className="sr-only">: {apps[app].name}</span>}
         </span>
         <IconChevronDown
@@ -164,7 +187,7 @@ function AppsMenu({
         className="inset-auto m-0 max-h-[calc(100vh-8rem)] w-72 overflow-y-auto rounded-lg border border-border bg-popover p-1.5 text-sm text-popover-foreground shadow-xl"
       >
         <ul className="m-0 list-none p-0">
-          {apps.map(({ name, icon, overall, pending, href }) => (
+          {apps.map(({ name, icon, overall, href }) => (
             <li key={name}>
               <a
                 href={href}
@@ -174,7 +197,7 @@ function AppsMenu({
               >
                 {icon}
                 <span className="min-w-0 flex-1 truncate">{name}</span>
-                <Grade value={overall} soFar={Boolean(pending)} />
+                <Grade value={overall} />
               </a>
             </li>
           ))}
@@ -192,12 +215,15 @@ export function SectionNav({
   /** Lists these under "Apps", in place of the link to the apps section. */
   apps?: ListedApp[];
 }) {
+  const t = useT();
   const nav = useRef<HTMLElement>(null);
   const [active, setActive] = useState("");
   const [app, setApp] = useState("");
   const shown = { recommendation: true, questions: true, scoring: true };
   const present: Partial<Record<string, boolean>> = { ...shown, ...sections };
-  const links = Object.entries(sectionLabels).filter(([id]) => present[id]);
+  const links = (Object.keys(sectionLabels) as SectionId[])
+    .filter((id) => present[id])
+    .map((id) => [id, t(sectionTextKeys[id])] as const);
   const ids = links.map(([id]) => id).join();
   const listed = apps.filter(({ href }) => href);
   const appLinks = listed.map(({ href }) => href).join();
@@ -235,12 +261,12 @@ export function SectionNav({
   return (
     <nav
       ref={nav}
-      aria-label={copy.nav}
+      aria-label={t("nav.onThisPage")}
       className="sticky top-16 z-30 -mt-4 flex gap-5 overflow-x-auto border-y border-[var(--b-border-subtle)] bg-[var(--b-bg-page)] shadow-[-8px_0_var(--b-bg-page),8px_0_var(--b-bg-page)] py-3 text-sm whitespace-nowrap text-[var(--b-text-secondary)] md:-mt-8"
     >
       <select
         className="w-full min-w-0 bg-[var(--b-bg-page)] text-base text-[var(--b-text-primary)] lg:hidden"
-        aria-label={copy.nav}
+        aria-label={t("nav.onThisPage")}
         value={
           listed.length > 0 && active === "interface" ? app.slice(1) : active
         }
@@ -249,18 +275,18 @@ export function SectionNav({
         }}
       >
         <option value="" disabled>
-          {copy.nav}
+          {t("nav.onThisPage")}
         </option>
         {listed.length > 0 ? (
           <>
-            <optgroup label={copy.apps}>
+            <optgroup label={t("nav.apps")}>
               {listed.map(({ name, href }) => (
                 <option key={name} value={href?.slice(1)}>
                   {name}
                 </option>
               ))}
             </optgroup>
-            <optgroup label={copy.sections}>{options}</optgroup>
+            <optgroup label={t("nav.sections")}>{options}</optgroup>
           </>
         ) : (
           options
@@ -294,10 +320,13 @@ export function Prices({
   names: readonly string[];
   plans?: string | undefined;
 }) {
+  const t = useT();
+  const { locale } = useOptionalLocale() ?? { locale: "en-US" as const };
+  const english = locale === "en-US";
   return (
     <section id="prices" className={"grid gap-4 " + section}>
-      <h2 className={heading}>{reviewCopy.cost}</h2>
-      {plans && (
+      <h2 className={heading}>{t("prices.heading")}</h2>
+      {english && plans && (
         <p className="m-0 max-w-[74ch] text-base leading-relaxed text-[var(--b-text-secondary)]">
           <Highlights text={plans} />
         </p>
@@ -306,6 +335,10 @@ export function Prices({
         {names.map((name) => {
           const price = editorPrice(name);
           const review = reviews.find((item) => item.name === name);
+          const app = storeApps.find(
+            (item) => item.id === review?.id || item.name === name,
+          );
+          const free = price.label === "Free";
           return (
             <div
               className="grid grid-cols-[1fr_auto] gap-2 border-b border-[var(--b-border-subtle)] py-3"
@@ -320,17 +353,30 @@ export function Prices({
                   name
                 )}
               </dt>
-              <dd className="m-0">
-                <a
-                  className="text-sm font-medium underline! underline-offset-4"
-                  href={price.url}
-                >
-                  {price.label}
-                </a>
+              <dd className="m-0 flex flex-wrap items-center justify-end gap-x-4 gap-y-2 text-sm font-medium">
+                {free &&
+                  app &&
+                  storeDestination({ type: "app", id: app.id }) && (
+                    <StoreActions
+                      type="app"
+                      id={app.id}
+                      hidePublisherLink
+                      outline
+                    />
+                  )}
+                {free ? (
+                  price.label
+                ) : (
+                  <a className="underline! underline-offset-4" href={price.url}>
+                    {price.label}
+                  </a>
+                )}
               </dd>
-              <dd className="col-span-2 m-0 text-sm text-[var(--b-text-secondary)]">
-                <Highlights text={price.note} />
-              </dd>
+              {english && (
+                <dd className="col-span-2 m-0 text-sm text-[var(--b-text-secondary)]">
+                  <Highlights text={price.note} />
+                </dd>
+              )}
             </div>
           );
         })}
@@ -344,12 +390,14 @@ export function FileCompatibility({
   table,
   body,
   evidence,
-}: Omit<Compatibility, "samples">) {
-  return (
-    <section id="file-compatibility" className={"grid gap-4 " + section}>
-      <h2 className={heading}>{title}</h2>
-      {table && <FileTable {...table} />}
-      {body.split("\n\n").map((paragraph) => (
+  children,
+}: Omit<Compatibility, "samples"> & {
+  /** More results, under the table. */
+  children?: ReactNode;
+}) {
+  const text = (
+    <>
+      {(body ? body.split("\n\n") : []).map((paragraph) => (
         <p
           key={paragraph}
           className="m-0 max-w-[72ch] text-base leading-relaxed text-[var(--b-text-secondary)]"
@@ -363,19 +411,46 @@ export function FileCompatibility({
       >
         {evidence.label}
       </a>
+    </>
+  );
+  return (
+    <section id="file-compatibility" className={"grid gap-4 " + section}>
+      <h2 className={heading}>{title}</h2>
+      {table ? (
+        <BesideTable
+          fits={table.columns.length < 4}
+          lead={
+            table.takeaway && (
+              <p className="m-0 max-w-[72ch] text-base leading-relaxed">
+                <Highlights text={table.takeaway} />
+              </p>
+            )
+          }
+          rest={text}
+        >
+          <FileTable {...table} />
+          {children}
+        </BesideTable>
+      ) : (
+        <>
+          {text}
+          {children}
+        </>
+      )}
     </section>
   );
 }
 
 export function CreditLine({ text, href, license }: Credit) {
+  const t = useT();
   return (
     <>
-      {href ? <a href={href}>{text}</a> : text}
+      <bdi>{href ? <a href={href}>{text}</a> : text}</bdi>
       {license && (
         <>
           {" · "}
           {/^(https:\/)?\//.test(license) ? (
-            <a href={license}>{copy.license}</a>
+            <a href={license}>{t("nav.license")}</a>
           ) : (
             license
           )}
@@ -386,10 +461,16 @@ export function CreditLine({ text, href, license }: Credit) {
 }
 
 export function Credits({ items }: { items: Credit[] }) {
+  const t = useT();
   return (
     <section id="credits" className={"grid gap-4 " + section}>
-      <h2 className={heading}>{copy.credits}</h2>
-      <ul className="m-0 list-none space-y-2 p-0 text-sm text-[var(--b-text-secondary)] [&_a]:underline! [&_a]:underline-offset-4">
+      <h2 className={heading}>{t("nav.credits")}</h2>
+      <ul
+        className={
+          "m-0 list-none space-y-1.5 p-0 text-[var(--b-text-secondary)] " +
+          creditText
+        }
+      >
         {items.map((item) => (
           <li key={item.text}>
             <CreditLine {...item} />
@@ -408,14 +489,17 @@ export function HowWeGrade({
   original?: string;
   children: ReactNode;
 }) {
+  const t = useT();
+  const { locale } = useOptionalLocale() ?? { locale: "en-US" as const };
+  const english = locale === "en-US";
   const path = useStorePath();
   const text = "m-0 max-w-[80ch] leading-relaxed";
   return (
     <section id="scoring" className={section}>
-      <h2 className={heading}>{reviewCopy.methodology}</h2>
+      <h2 className={heading}>{t("grades.howWeGrade")}</h2>
       <details className="group mt-3 border-b border-[var(--b-border-subtle)]">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-lg leading-snug [&::-webkit-details-marker]:hidden">
-          {copy.method}
+          {t("nav.sourcesAndGrading")}
           <IconChevronDown
             size={18}
             aria-hidden
@@ -423,20 +507,33 @@ export function HowWeGrade({
           />
         </summary>
         <div className="grid gap-4 pb-6 text-[var(--b-text-secondary)]">
-          <p className={text}>{weightsText()}</p>
-          <p className={text}>{featuresText(original)}</p>
-          <p className={text}>
-            <Highlights
-              text={`**User feedback.** ${feedbackMeaning} ${copy.feedback}`}
-            />
-          </p>
+          {english && (
+            <>
+              <p className={text}>{weightsText()}</p>
+              <p className={text}>{featuresText(original)}</p>
+              <p className={text}>
+                <Highlights
+                  text={`**User feedback.** ${feedbackMeaning} ${copy.feedback}`}
+                />{" "}
+                <a
+                  href={directory + "README.md"}
+                  className="underline! underline-offset-4"
+                >
+                  {t("feedback.sourcesMethod")}
+                </a>{" "}
+                · <DataDate section="sentiment" />
+              </p>
+            </>
+          )}
           {children}
-          <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-[var(--b-text-primary)] [&_a]:underline! [&_a]:underline-offset-4">
-            <Link to={path(benchmarkMethodology.path)}>
-              {benchmarkMethodology.title}
-            </Link>
-            <Link to={path(benchmarkIndex.path)}>{benchmarkIndex.title}</Link>
-          </div>
+          {english && (
+            <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-[var(--b-text-primary)] [&_a]:underline! [&_a]:underline-offset-4">
+              <Link to={path(benchmarkMethodology.path)}>
+                {benchmarkMethodology.title}
+              </Link>
+              <Link to={path(benchmarkIndex.path)}>{benchmarkIndex.title}</Link>
+            </div>
+          )}
         </div>
       </details>
     </section>

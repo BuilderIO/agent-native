@@ -8,10 +8,17 @@ import { useModCopy } from "./store-mods-copy";
 import { mods } from "./store-mods-data";
 import { modHref, modsIntroId } from "./store-pages";
 import { useStorePath } from "./store-site-flag";
-import { AppIcon, smallerCopies, StoreScreenshot } from "./store-tiles";
+import { AppIcon, StoreScreenshot } from "./store-tiles";
+import { StoreVideo } from "./store-video";
 
 const mod = mods.find((entry) => entry.id === "photocraft-darkroom");
 const app = apps.find((entry) => entry.id === mod?.app);
+
+const clip = {
+  src: "/store-preview/mods/photocraft-darkroom-lake.mp4?v=bd6ef1dbca",
+  width: 1280,
+  height: 800,
+};
 
 const captionLink =
   "group inline-block rounded-sm text-[var(--b-text-primary)] no-underline outline-offset-2 hover:no-underline";
@@ -21,30 +28,8 @@ function ModExample() {
   const path = useStorePath();
   const copy = useModCopy();
   if (!mod || !app) return null;
-  function shot(step: "before" | "after") {
-    const src = `/store-preview/mods/photocraft-darkroom-${step}.webp`;
-    return (
-      <StoreScreenshot
-        hero
-        fetchPriority="high"
-        src={src}
-        srcSet={smallerCopies(src, 1920)}
-        sizes={
-          step === "before"
-            ? "(min-width: 1024px) 260px, 40vw"
-            : "(min-width: 1024px) 500px, 76vw"
-        }
-        width={1600}
-        height={1000}
-        alt={t(
-          step === "before"
-            ? "store.modsWhat.darkroomBefore"
-            : "store.modsWhat.darkroomAfter",
-        )}
-        className={beforeAfterShot}
-      />
-    );
-  }
+  const before = "/store-preview/mods/photocraft-darkroom-before.webp";
+  const after = "/store-preview/mods/photocraft-darkroom-after.webp";
   const names = {
     "[app]": (
       <Link
@@ -74,9 +59,41 @@ function ModExample() {
     .map((part) => (part === "[app]" || part === "[mod]" ? names[part] : part));
   return (
     <div className="flex flex-col gap-3">
-      <Link to={modHref(path, mod)} className="block rounded-xl">
-        <BeforeAfter before={shot("before")} after={shot("after")} />
-      </Link>
+      <div className="relative">
+        <BeforeAfter
+          before={
+            <StoreScreenshot
+              hero
+              fetchPriority="high"
+              src={before}
+              sizes="(min-width: 1024px) 260px, 40vw"
+              width={1600}
+              height={1000}
+              alt={t("store.modsWhat.darkroomBefore")}
+              className={beforeAfterShot}
+            />
+          }
+          after={
+            <span className={`relative ${beforeAfterShot}`}>
+              <StoreVideo
+                hero
+                fill
+                zoom={false}
+                clip={clip}
+                poster={after}
+                sizes="(min-width: 1024px) 500px, 76vw"
+                alt={t("store.modsWhat.darkroomAfter")}
+              />
+            </span>
+          }
+        />
+        {/* The playback button can't sit inside a link, so the link covers the pictures. */}
+        <Link
+          to={modHref(path, mod)}
+          aria-label={copy.name(mod.id)}
+          className="absolute inset-0 z-10 rounded-xl"
+        />
+      </div>
       <p className="m-0 text-end text-sm text-[var(--b-text-secondary)]">
         {caption}
       </p>

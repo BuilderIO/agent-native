@@ -15,12 +15,14 @@ import excalidrawExportGrid from "../../../mods/excalidraw/excalidraw-export-gri
 import excalidrawHighlightWords from "../../../mods/excalidraw/excalidraw-highlight-words/mod.json" with { type: "json" };
 import excalidrawInsertEquation from "../../../mods/excalidraw/excalidraw-insert-equation/mod.json" with { type: "json" };
 import excalidrawPasteTable from "../../../mods/excalidraw/excalidraw-paste-table/mod.json" with { type: "json" };
+import excalidrawRunDiagram from "../../../mods/excalidraw/excalidraw-run-diagram/mod.json" with { type: "json" };
 import excalidrawSelectBranch from "../../../mods/excalidraw/excalidraw-select-branch/mod.json" with { type: "json" };
 import excalidrawSlides from "../../../mods/excalidraw/excalidraw-slides/mod.json" with { type: "json" };
 import excalidrawTidyDiagram from "../../../mods/excalidraw/excalidraw-tidy-diagram/mod.json" with { type: "json" };
 import figcraftCheckTapZones from "../../../mods/figcraft/figcraft-check-tap-zones/mod.json" with { type: "json" };
 import figcraftClassic from "../../../mods/figcraft/figcraft-classic/mod.json" with { type: "json" };
 import figcraftCompareGaps from "../../../mods/figcraft/figcraft-compare-gaps/mod.json" with { type: "json" };
+import figcraftExplodeLayers from "../../../mods/figcraft/figcraft-explode-layers/mod.json" with { type: "json" };
 import figcraftExportPresets from "../../../mods/figcraft/figcraft-export-presets/mod.json" with { type: "json" };
 import figcraftMergeShades from "../../../mods/figcraft/figcraft-merge-shades/mod.json" with { type: "json" };
 import figcraftPdfPageOrder from "../../../mods/figcraft/figcraft-pdf-page-order/mod.json" with { type: "json" };
@@ -29,6 +31,7 @@ import figcraftStressTestText from "../../../mods/figcraft/figcraft-stress-test-
 import figcraftSwatchPinning from "../../../mods/figcraft/figcraft-swatch-pinning/mod.json" with { type: "json" };
 import filmcraftCopyChapters from "../../../mods/filmcraft/filmcraft-copy-chapters/mod.json" with { type: "json" };
 import filmcraftZoomClicks from "../../../mods/filmcraft/filmcraft-zoom-clicks/mod.json" with { type: "json" };
+import ghosttyTagAgent from "../../../mods/ghostty/ghostty-tag-agent/mod.json" with { type: "json" };
 import gridcraftCompareSheets from "../../../mods/gridcraft/gridcraft-compare-sheets/mod.json" with { type: "json" };
 import gridcraftUnpivotColumns from "../../../mods/gridcraft/gridcraft-unpivot-columns/mod.json" with { type: "json" };
 import hyperframesCopyChapters from "../../../mods/hyperframes/hyperframes-copy-chapters/mod.json" with { type: "json" };
@@ -37,6 +40,7 @@ import hyperframesZoomClicks from "../../../mods/hyperframes/hyperframes-zoom-cl
 import jspaintMirrorBrush from "../../../mods/jspaint/jspaint-mirror-brush/mod.json" with { type: "json" };
 import jspaintTilePreview from "../../../mods/jspaint/jspaint-tile-preview/mod.json" with { type: "json" };
 import lightcraftBlinkCompare from "../../../mods/lightcraft/lightcraft-blink-compare/mod.json" with { type: "json" };
+import lightcraftDarkroom from "../../../mods/lightcraft/lightcraft-darkroom/mod.json" with { type: "json" };
 import lightcraftFocusPeaking from "../../../mods/lightcraft/lightcraft-focus-peaking/mod.json" with { type: "json" };
 import mailcraftCheckAudience from "../../../mods/mailcraft/mailcraft-check-audience/mod.json" with { type: "json" };
 import mailcraftSplitInbox from "../../../mods/mailcraft/mailcraft-split-inbox/mod.json" with { type: "json" };
@@ -74,8 +78,10 @@ import pdfcraftSplitSpreads from "../../../mods/pdfcraft/pdfcraft-split-spreads/
 import photocraftCheckFringes from "../../../mods/photocraft/photocraft-check-fringes/mod.json" with { type: "json" };
 import photocraftCleanCutout from "../../../mods/photocraft/photocraft-clean-cutout/mod.json" with { type: "json" };
 import photocraftHistory from "../../../mods/photocraft/photocraft-history/mod.json" with { type: "json" };
+import photocraftKeepTheWarp from "../../../mods/photocraft/photocraft-keep-the-warp/mod.json" with { type: "json" };
 import photocraftLayerNames from "../../../mods/photocraft/photocraft-layer-names/mod.json" with { type: "json" };
 import photocraftSeparateTexture from "../../../mods/photocraft/photocraft-separate-texture/mod.json" with { type: "json" };
+import photocraftSmoothBrush from "../../../mods/photocraft/photocraft-smooth-brush/mod.json" with { type: "json" };
 import pireelCorrect from "../../../mods/pireel/pireel-correct-all/mod.json" with { type: "json" };
 import pireelImport from "../../../mods/pireel/pireel-import-captions/mod.json" with { type: "json" };
 import posthogPinBaseline from "../../../mods/posthog/posthog-pin-baseline/mod.json" with { type: "json" };
@@ -111,13 +117,30 @@ import univerSplitRows from "../../../mods/univer/univer-split-rows/mod.json" wi
 import univerUnpivotColumns from "../../../mods/univer/univer-unpivot-columns/mod.json" with { type: "json" };
 import vectorcraftCompareGaps from "../../../mods/vectorcraft/vectorcraft-compare-gaps/mod.json" with { type: "json" };
 import vectorcraftFlagFractionalEdges from "../../../mods/vectorcraft/vectorcraft-flag-fractional-edges/mod.json" with { type: "json" };
+import vscodeAgentWorkbench from "../../../mods/vscode/vscode-agent-workbench/mod.json" with { type: "json" };
 import vscodeCanvas from "../../../mods/vscode/vscode-canvas/mod.json" with { type: "json" };
+import vscodeCodeMove from "../../../mods/vscode/vscode-code-move/mod.json" with { type: "json" };
 import vscodeLiveComponent from "../../../mods/vscode/vscode-live-component/mod.json" with { type: "json" };
+import vscodePeelStack from "../../../mods/vscode/vscode-peel-stack/mod.json" with { type: "json" };
+import vscodePrMap from "../../../mods/vscode/vscode-pr-map/mod.json" with { type: "json" };
 import wordcraftCheckAcronyms from "../../../mods/wordcraft/wordcraft-check-acronyms/mod.json" with { type: "json" };
 import wordcraftFindRepeats from "../../../mods/wordcraft/wordcraft-find-repeats/mod.json" with { type: "json" };
+import zedTestScreenshot from "../../../mods/zed/zed-test-screenshot/mod.json" with { type: "json" };
 
 // The installed identity remains SHA-256(base + patch) for T3 and SHA-256(patch) for editors.
 export const sourcePackages = {
+  "zed-test-screenshot": {
+    manifest: zedTestScreenshot,
+    patchId: "a25d9e011353cfaaf81c0b05df859ec86227fdecd2e4623a4209f77330f9e178",
+  },
+  "ghostty-tag-agent": {
+    manifest: ghosttyTagAgent,
+    patchId: "baf53ede01434592c859e251c59b18e065313e3cff10930097e3c565f5388baf",
+  },
+  "vscode-agent-workbench": {
+    manifest: vscodeAgentWorkbench,
+    patchId: "c206de86997373d9835a622150ead6dfbdca0f1129995e615e774d5e324e8f8a",
+  },
   "vscode-canvas": {
     manifest: vscodeCanvas,
     patchId: "aebcdefdc82df5db44e7402f9f51a46afcf865e7949ea1877db6a2a525a08ad5",
@@ -125,6 +148,18 @@ export const sourcePackages = {
   "vscode-live-component": {
     manifest: vscodeLiveComponent,
     patchId: "2c0315ca70051c988d0764f5840121e233595f404f7af5540ed818666cde18aa",
+  },
+  "vscode-code-move": {
+    manifest: vscodeCodeMove,
+    patchId: "91e32edd7d49ee91b04815e6f3502dcf2ee0081e3e10251936ec919e98e9c587",
+  },
+  "vscode-pr-map": {
+    manifest: vscodePrMap,
+    patchId: "87f5aa47955ca4d78827956186153a18d786aadd63c919f546d923e3e6b2f4b4",
+  },
+  "vscode-peel-stack": {
+    manifest: vscodePeelStack,
+    patchId: "a246f650e44030f71e68de768f0b88155c2e49b434977a8343ad80eb0401a8a6",
   },
   "presenton-flag-overflow": {
     manifest: presentonFlagOverflow,
@@ -190,7 +225,10 @@ export const sourcePackages = {
   },
   "openpencil-remap-fonts": {
     manifest: openpencilRemapFonts,
-    patchId: "14a8a52194a041e8760a868f438cb489e168a5e9a7384c4277c7a6efbedaf264",
+    patchId: "d8c0531a968b1aabc245921f4b70dadfb65240f9ed4c03bdcf608d395269c1d1",
+    previousPatchIds: [
+      "14a8a52194a041e8760a868f438cb489e168a5e9a7384c4277c7a6efbedaf264",
+    ],
   },
   "openpencil-stress-test-text": {
     manifest: openpencilStressTestText,
@@ -342,7 +380,10 @@ export const sourcePackages = {
   },
   "figcraft-stress-test-text": {
     manifest: figcraftStressTestText,
-    patchId: "f7a944af80c71593183bb3c0cb5e3da8c72835785999649c1c64bcc5e0fee5f1",
+    patchId: "0365ba18cfa1b389e44bc5c5ec43990d5bff65444df005dc5da007ca99cff285",
+    previousPatchIds: [
+      "f7a944af80c71593183bb3c0cb5e3da8c72835785999649c1c64bcc5e0fee5f1",
+    ],
   },
   "figcraft-simulate-colorblindness": {
     manifest: figcraftSimulateColorblindness,
@@ -350,7 +391,17 @@ export const sourcePackages = {
   },
   "figcraft-check-tap-zones": {
     manifest: figcraftCheckTapZones,
-    patchId: "68d53558ca0ed61c5bcddd1b5349acb311f0b7bb93e3f9d47835ae821c327ec7",
+    patchId: "c4b0b5d1be83986ba107e0ac2d47b85008b751225a1cea5825b19a82c55eacd1",
+    previousPatchIds: [
+      "68d53558ca0ed61c5bcddd1b5349acb311f0b7bb93e3f9d47835ae821c327ec7",
+    ],
+  },
+  "figcraft-explode-layers": {
+    manifest: figcraftExplodeLayers,
+    patchId: "cc1b34878972090434a999fa88304bc94316cf8502a6aedf788ce04767f24915",
+    previousPatchIds: [
+      "b3ab3d1f67b85da63e7c78400423de361c9b6c6c9e89d55d7f68e9e443b89195",
+    ],
   },
   "photocraft-clean-cutout": {
     manifest: photocraftCleanCutout,
@@ -371,6 +422,14 @@ export const sourcePackages = {
   "photocraft-check-fringes": {
     manifest: photocraftCheckFringes,
     patchId: "8ae23052d0b8cf0c868434cefa316cd102882e02135ab7cd1e1ae17baa1299e1",
+  },
+  "photocraft-keep-the-warp": {
+    manifest: photocraftKeepTheWarp,
+    patchId: "e0e849e365e67882613b121b72f3b0d67779252ea57936e66f7f3c3ac6998440",
+  },
+  "photocraft-smooth-brush": {
+    manifest: photocraftSmoothBrush,
+    patchId: "93ffccfe304d4324114606ba76caa954d308a8e8d992e8b56a2bc2c4173059fb",
   },
   "pdfcraft-agent-mentions": {
     manifest: pdfcraftAgentMentions,
@@ -485,12 +544,16 @@ export const sourcePackages = {
   },
   "notecraft-show-backlinks": {
     manifest: notecraftShowBacklinks,
-    patchId: "62e4d21ea55fb05a1c07c34b884d2d1232b49c37595cb99890cb9220412bf15f",
+    patchId: "8223783ca366d60939604841e97b9c201a37d1b6edf4795e801eea486c1d24d0",
+    previousPatchIds: [
+      "62e4d21ea55fb05a1c07c34b884d2d1232b49c37595cb99890cb9220412bf15f",
+    ],
   },
   "notecraft-find-broken-links": {
     manifest: notecraftFindBrokenLinks,
-    patchId: "da18e42578d9ef948815b5ff86c71341b59e4f6dfc9e06644e74543f2d7b4f96",
+    patchId: "17c5302056bb994eb1ed1c8afb05b27eea2593852ea3a5857c8fa2c89069eb07",
     previousPatchIds: [
+      "da18e42578d9ef948815b5ff86c71341b59e4f6dfc9e06644e74543f2d7b4f96",
       "4916df6043c5dc2fc48c6898e540caabbedd4cb9d950f838310078ba67d0cf75",
     ],
   },
@@ -515,11 +578,24 @@ export const sourcePackages = {
   },
   "lightcraft-focus-peaking": {
     manifest: lightcraftFocusPeaking,
-    patchId: "5490a578300b71b280a6384ccfc5a199dbd8b10ca4131952bedbe45cc6241b7e",
+    patchId: "25c4b68285ae700af86ebee9c923cee50ba77e74fbf9b5041996dec647053359",
+    previousPatchIds: [
+      "5490a578300b71b280a6384ccfc5a199dbd8b10ca4131952bedbe45cc6241b7e",
+    ],
   },
   "lightcraft-blink-compare": {
     manifest: lightcraftBlinkCompare,
-    patchId: "6c59f6b81c89948ec8aef6a83b0b8e6f4ad43c13f15d2cd37a57c2f3498c927c",
+    patchId: "8468ede18f8fffe7d7dfc4d05112c5932576c48a32ebf8a01d9b084cb16eb0ef",
+    previousPatchIds: [
+      "6c59f6b81c89948ec8aef6a83b0b8e6f4ad43c13f15d2cd37a57c2f3498c927c",
+    ],
+  },
+  "lightcraft-darkroom": {
+    manifest: lightcraftDarkroom,
+    patchId: "e17c116190e321a257ec9eda1aaa97d510ecf1ce4e1ac3f8e57603ad1014da5c",
+    previousPatchIds: [
+      "ec62da5ec94d18179fc66c7dc495918126063efd34a1d63fb6e74eaa77189223",
+    ],
   },
   "solidcraft-check-bed-fit": {
     manifest: solidcraftCheckBedFit,
@@ -569,7 +645,10 @@ export const sourcePackages = {
   },
   "squoosh-crop-freely": {
     manifest: squooshCropFreely,
-    patchId: "418ee2fe2434a0e290fa9a49f832ecd4f82a00f9fbd544507aae839a02423e17",
+    patchId: "1c32082950068c39ba008cde0c5d7b63b15f5d2af01fb3aca5abc496d74b86ea",
+    previousPatchIds: [
+      "418ee2fe2434a0e290fa9a49f832ecd4f82a00f9fbd544507aae839a02423e17",
+    ],
   },
   "squoosh-choose-background": {
     manifest: squooshChooseBackground,
@@ -615,7 +694,10 @@ export const sourcePackages = {
   },
   "excalidraw-dark": {
     manifest: excalidrawDark,
-    patchId: "cf3d62a9ebd63572aa89f46911ba4369303957108a446e9b73776e65179ecd86",
+    patchId: "b41138a4398e7904fe046198081206ef8bf283778857c623873f660c69b6bc05",
+    previousPatchIds: [
+      "cf3d62a9ebd63572aa89f46911ba4369303957108a446e9b73776e65179ecd86",
+    ],
   },
   "excalidraw-slides": {
     manifest: excalidrawSlides,
@@ -652,6 +734,10 @@ export const sourcePackages = {
     previousPatchIds: [
       "b809c326e8b0b632cb34bc8686fee14eef3cd514cdf3dc6f773e917cc4ec6647",
     ],
+  },
+  "excalidraw-run-diagram": {
+    manifest: excalidrawRunDiagram,
+    patchId: "79de35dce5c338f9b6659d036c5f2a2d5920b25c828939abe60164cbbfb3d442",
   },
   "excalidraw-select-branch": {
     manifest: excalidrawSelectBranch,

@@ -9,21 +9,21 @@ export const miro: OriginalGuide = {
   plans:
     "Miro’s free plan lets you edit three boards. Miro lists voting and a timer on its paid Starter plan.",
   choices: [
-    [
-      "draw.io",
-      "https://www.drawio.com/",
-      "for formal diagrams that go to customers",
-    ],
-    [
-      "tldraw",
-      "https://www.tldraw.com/",
-      "for another quick whiteboard that opens without an account",
-    ],
-    [
-      "FigJam",
-      "https://www.figma.com/figjam/",
-      "for teams that already work in Figma",
-    ],
+    {
+      name: "draw.io",
+      href: "https://www.drawio.com/",
+      fit: "for formal diagrams that go to customers",
+    },
+    {
+      name: "tldraw",
+      href: "https://www.tldraw.com/",
+      fit: "for another quick whiteboard that opens without an account",
+    },
+    {
+      name: "FigJam",
+      href: "https://www.figma.com/figjam/",
+      fit: "for teams that already work in Figma",
+    },
   ],
   guideLink: "See Miro alternatives",
   studies: [],

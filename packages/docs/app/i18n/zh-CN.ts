@@ -44,7 +44,7 @@ const zhCN = {
       pitch: "用 React 制作一页交互幻灯片，在演示屏上试播。",
       typora: "编辑 Markdown 表格和代码块，检查实时预览。",
       "google-chrome": "启用跟踪器拦截后，检查登录和结账流程。",
-      onenote: "请导入副本。关闭标签页后，NoteCraft 的编辑内容会丢失。",
+      onenote: "NoteCraft 会将笔记保存在你电脑上的应用内。",
       "google-sheets":
         "测试公式和筛选器。此版本的 Univer 无法导入或导出 Excel 文件。",
       "vs-code":
@@ -103,12 +103,16 @@ const zhCN = {
       "打开下载的 DMG，将 Agent-Native 拖入“应用程序”并从那里启动。依次选择 Set up later 和 Start without an agent 可跳过设置。",
     open: "打开 FigCraft",
     openBody:
-      "在 App Store 中找到 FigCraft，选择 Get。从 My Apps 打开它，新建文件并画一个矩形。",
+      "打开“应用和模组”（旧版本中称为“Store”），找到 FigCraft，选择 Get。从 My Apps 打开它，新建文件并画一个矩形。",
     save: "保存并重新打开",
     saveBody:
       "按 ⌘S，选择文件夹并确认保存。若取消，请再按 ⌘S。关闭文件，通过 File → Open 查看刚才的图形。",
   },
   store: {
+    resizedPreview: "。预览图已缩小并裁剪。",
+    comfyResizeAlt: "ComfyUI 中的尺寸调整步骤和旁边缩小后的蝴蝶照片",
+    comfyResizeCaption:
+      "ComfyUI 调整一张蝴蝶照片的尺寸并显示结果。这个过程没有使用模型。",
     clipsChaptersAlt:
       "Clips 的“Copy chapters”模组显示五个章节的标题和起始时间。",
     clipsLoopAlt:
@@ -118,6 +122,11 @@ const zhCN = {
     cliSetup: "阅读技能和 CLI 指南",
     cliTerminal: "终端",
     cliSkills: "智能体技能",
+    macApp: "Mac 版应用。",
+    ownBuild: "我们自行构建并加入模组的版本。",
+    ownBuildPointer:
+      "我们自行构建并加入模组的版本。片段中的指针是后期绘制的，跟随真实鼠标移动。",
+    testServer: "我们为测试搭建的完整版 Immich 服务器。部分日期是虚构的。",
     fullComparison: "查看完整对比",
     modsIntro: "你可以通过模组添加功能，或改变应用的外观和操作方式。",
     modsDescription:
@@ -128,7 +137,7 @@ const zhCN = {
         "模组可以为应用添加功能或改变外观。在下方获取一个，或告诉你的 AI 智能体你想要什么。",
       all: "全部",
       title: "模组可以改变应用的外观和操作方式",
-      body: "添加别人制作的模组，或描述你想要的改动，让智能体来完成。你可以随时移除模组，也可以分享自己的模组供他人使用。商店中的许多免费开源应用都支持模组。",
+      body: "添加别人制作的模组，或描述你想要的改动，让智能体来完成。你可以随时移除模组，也可以分享自己的模组供他人使用。“应用和模组”中的许多免费开源应用都支持模组。",
       developers: "对开发者来说，它就像一个管理应用源代码改动的包管理器。",
       guide: "模组的工作方式",
       darkroomBefore: "一张高山湖泊照片，上方是菜单，右侧是固定的面板。",
@@ -137,6 +146,142 @@ const zhCN = {
     },
     univerLimit: "此版本的 Univer 无法导入或导出 Excel 文件。",
     modGuides: {
+      "actual-budget-check-balances": {
+        task: "导入前检查 YNAB 导出文件",
+        workflow:
+          "选择 Import my budget → nYNAB → Check balances without importing，然后选中预算计划的 JSON 导出文件。记录余额与交易总额不一致的账户会排在最前面，并标为 Different。总额包含未来日期的交易，因此差异可能与导出日期有关。返回并重新选择文件之前，不会导入任何内容。",
+        alt: "Check balances 窗口列出三个账户，Everyday Card 标为 Different，另外两个标为 Matches。",
+      },
+      "actual-budget-find-repeats": {
+        task: "找出可能重复录入的付款",
+        workflow:
+          "打开一个账户，清除搜索和筛选条件，然后在账户菜单中选择 Find possible duplicates。收款人、日期和金额都相同的付款或存款会上下相邻显示。两笔相同的交易可能都是真实的，删除前先查看备注。修改交易后，重新检查。",
+        alt: "Everyday Card 筛选出付给电影院、加油站和食品店的三组相同付款。",
+      },
+      "mailcraft-split-inbox": {
+        task: "先读私人邮件，稍后再看新闻简报",
+        workflow:
+          "打开邮件列表上方的 By Date 菜单，选择 Split inbox。然后在收件箱顶部切换 Direct 和 Lists。先读私人邮件，再看新闻简报和自动通知。按 Esc 即可重新显示全部邮件。邮件的位置不会改变。",
+        alt: "MailCraft 示例收件箱的 Direct 标签页，只有同事发来的邮件，没有新闻简报。",
+        detailAlt: "同一收件箱的 Lists 标签页，显示新闻简报和自动通知。",
+      },
+      "figcraft-swatch-pinning": {
+        task: "让品牌色一点即用",
+        workflow:
+          "选中一个图层，打开它的 Fill 取色器。右键点击一个色板，选择 Pin swatch。固定的色板会移到最前面并加上描边，就像这里的蓝绿色、靛蓝色和红色。点击任意色板即可应用。要取消固定，右键点击它并选择 Unpin swatch。",
+        alt: "取色器的色板网格开头有三个带描边的固定色板，并打开了 Pin swatch 菜单。",
+      },
+      "figcraft-export-presets": {
+        task: "以三种 PNG 尺寸导出海报",
+        workflow:
+          "选中 Festival poster，点击 Export 旁的 +。打开 Presets，选择 PNG 1x, 2x, 3x。会得到三行设置，较大的两个尺寸带有 @2x 和 @3x 后缀。点击 Export Festival poster。要移除这组设置，再次选择已勾选的那一项，或撤销上一次选择。",
+        alt: "选中的节日海报，收起的 Presets 按钮下方有 1x、2x 和 3x 三行 PNG 导出设置。",
+      },
+      "code-server-modern-workbench": {
+        task: "不离开代码就能询问一个函数",
+        workflow:
+          "选中 welcome.ts 的第 24–27 行，按 Cmd+K，在 Windows 和 Linux 上按 Ctrl+K。输入你的问题，确认 @welcome.ts:24-27 标签，然后按 Return 键。Agents 面板会打开并填好你的问题，等你发送。按 Esc 键关闭提问框。",
+        alt: "高亮函数上方的提问框，标有 @welcome.ts:24-27。",
+      },
+      "excalidraw-select-branch": {
+        task: "给公路旅行流程图中的一站换颜色",
+        workflow:
+          "右键点击 Newport 方框，选择“选择分支”。Newport、Crab lunch 以及两者之间的箭头会被选中。在“背景”一行中点击黄色色块，两个方框都会变成浅黄色。点击“撤销”可恢复粉色。你也可以拖动选中内容，点击画布空白处则取消选择。",
+        alt: "照片上传的 Excalidraw 流程图，Receive photo 方框及其下方的所有方框作为一个分支被选中。",
+      },
+      "excalidraw-dark": {
+        task: "在夜里查看海岸之旅画板",
+        workflow:
+          "将 Desktop 切换为深色主题并打开画板。画布变为纯黑色，文字变为浅色，而 Point Montara 的照片保持自然色彩。浅蓝的天空变为深藏青色，红色、蓝色和绿色便条的颜色变得更浓。已保存的颜色保持不变，将 Desktop 切回浅色主题，画板也会恢复浅色。",
+        alt: "一张标题为 The lighthouse coast 的黑色 Excalidraw 画板：夜色中的手绘灯塔旁是一张色彩自然的 Point Montara 照片，还有周五、周六和周日的红色、蓝色、绿色便条。",
+      },
+      "excalidraw-insert-equation": {
+        task: "把标准差公式放到画板上",
+        workflow:
+          "打开工具栏中的“更多工具”，选择 Equation。将 LaTeX 框中的示例替换为下面的范例。预览出现后，按 Enter。公式会落在画板上，包含 σ、一个长根号和从 i = 1 到 N 的求和。如果想关闭输入框而不添加任何内容，点击“取消”。",
+        alt: "标题为 Population standard deviation 的深色 Excalidraw 画板，一个关于分数的蓝色问题下方是用大号排版的带根号的 sigma 公式。",
+      },
+      "squoosh-crop-freely": {
+        task: "把山峰照片裁到山脊部分",
+        workflow:
+          "在 Edit 面板中点击 Crop。拖动裁剪框的角和边，让它框住山脊，或在框内拖动以移动它。在框外拖动会画出一个新框。留意下方的尺寸，例如 640 × 440 px。点击 Apply 裁剪两侧画面，或按 Escape 键保持照片原样。要恢复整张照片，请再次点击 Crop，然后依次点击 Reset 和 Apply。",
+        alt: "Squoosh 中一张裁剪到山脊局部的山峰照片，Edit 面板的 Crop 旁显示 640 × 440。",
+      },
+      "photocraft-keep-the-warp": {
+        task: "替换弯曲图片并保持其弯曲",
+        workflow:
+          "打开 PSD，选择弯曲的智能对象，然后选择替换内容。选择新图片，它会沿着同一条曲线。撤销可恢复旧图片，重做可恢复新图片。保存并重新打开 PSD，弯曲仍在。图中的波浪效果使用了 4×2 变形网格。",
+        alt: "Sheet — 在 PhotoCraft 中，对弯曲的智能对象执行替换内容后，绿色和金色的星云沿着同一波形弯曲。",
+        beforeAlt: "未安装模组时，Sheet 图层中替换后的星云是平的。",
+      },
+      "photocraft-smooth-brush": {
+        task: "画出拐角不明显的快速曲线",
+        workflow:
+          "选择小号硬边画笔，将平滑设为 10%。在照片上快速画一个圈：曲线更圆润，明显的拐角更少。画一个尖角或 Shift 点击直线来检查直线部分：直线段保持笔直，尖角可能比未安装 Mod 时稍圆一些。然后撤销该笔触。平滑为 0% 时曲线仍然生效。铅笔线条不会变弯。关闭间距或开启累积时，PhotoCraft 会使用原有的画笔笔触。",
+        alt: "在 PhotoCraft 中，用小画笔在蒙塔拉灯塔照片的天空上快速画出一条黑色花体曲线。使用平滑画笔后，曲线更圆润。",
+        beforeAlt:
+          "未安装平滑画笔的 PhotoCraft 中，同一条黑色花体曲线在鼠标位置相接处会显示拐角。",
+      },
+      "photocraft-check-fringes": {
+        task: "找出抠图边缘的光晕",
+        workflow:
+          "在 Select and Mask 中，勾选 View Mode 下的 Check fringes。这张海岸抠图显示“24 light · 0 dark halo regions”。点击列表中的“Light halo · 1140 px”，即可放大查看该处边缘。取消勾选 Check fringes 可回到之前的视图。这项检查不会修改任何像素。",
+        alt: "PhotoCraft 的 Select and Mask 中开启了 Check fringes：深色衬底上的相机抠图，光晕区域用青色和洋红色框出，并列出各个区域。",
+      },
+      "lightcraft-focus-peaking": {
+        task: "检查哪些细节拍清楚了",
+        workflow:
+          "在 Loupe 中打开一张照片，选择 View → Loupe Overlay → Focus Peaking。琥珀色标记会勾出最清晰的树木边缘和水中倒影，较柔和的区域则没有标记。按 Esc 键关闭标记。照片和已做的编辑保持不变。",
+        alt: "LightCraft 中一张常绿树倒映在湖面上的风景照片，树木边缘和水中倒影上有琥珀色的对焦峰值标记。",
+      },
+      "lightcraft-blink-compare": {
+        task: "在两版山景照片之间来回切换",
+        workflow:
+          "选中两张照片后，选择 View → Compare，再选择 View → Before/After → Blink Compare。两张照片会在同一位置不断交替，标签会标明当前显示的是哪一张，这里是“Candidate · Matterhorn.png”。留意山脊和云层是否有偏移。按 Esc 键回到并排视图。闪烁对比不会打分，也不会修改任何内容。",
+        alt: "LightCraft 在单个窗格中显示一张紫色花朵照片，标有 Candidate · LC01249.JPG，下方的胶片条中有这张照片的两个版本。",
+      },
+      "vectorcraft-compare-gaps": {
+        task: "找出一行中间距过宽的徽章",
+        workflow:
+          "选中中间一行的六个徽章，选择 Object → Align → Compare Gaps。过宽的间距会被橙色色带填满，标签为“Gap 48 px, typical 24 px”，状态栏显示它是 5 个间隙中的第 4 个。按 Esc 键清除色带。图形和选区保持原样。",
+        alt: "VectorCraft 中一行六个选中的彩色色块，一处较宽的间距中有橙色色带，标签为 Gap 48 px, typical 24 px。",
+      },
+      "vectorcraft-flag-fractional-edges": {
+        task: "导出 PNG 前揪出半像素边缘",
+        workflow:
+          "不选中任何对象，选择 File → Export → Flag Fractional Edges 检查整幅图。此时状态栏显示“3 objects have fractional edges at 1x”。将鼠标悬停在上面可查看列表。标签会指明每处问题，例如“Cafe: left, right 0.5 px”。图形不会被移动。按 Esc 键清除标记。",
+        alt: "VectorCraft 中的三行彩色图标徽章，其中三个带有橙色虚线轮廓和标明小数像素边缘的标签。",
+      },
+      "squoosh-presets": {
+        task: "把照片压缩成网页横幅图",
+        workflow:
+          "打开一张照片，在 Compress 旁的菜单中选择 Web hero。Squoosh 会切换到质量 48 的 AVIF，这张 2.85 MB 的灯塔照片降到 212 kB。Avatar 使用质量 80 的 WebP，结果为 406 kB。拖动分隔线划过树木，对比细节。如果移动 Quality 滑块，菜单会变为 Custom。",
+        alt: "Squoosh 中的小熊猫照片，已选中 Web hero 配方，格式为质量 48 的 AVIF，文件比原图小 82%。",
+      },
+      "openpencil-preview-breakpoints": {
+        task: "检查商店页面在手机上的排版",
+        workflow:
+          "选中承载页面的框架，选择 View → Preview breakpoints。商店页面会以 390、768 和 1280 像素显示。页面上的四件商品在桌面端排成一行，在平板上分成两行，在手机上叠成一列。在每个宽度下检查 Add to bag 按钮，然后按 Escape 键返回编辑。",
+        alt: "结账页面以 390、768 和 1280 像素的手机、平板和桌面宽度并排显示。",
+      },
+      "excalidraw-code-window": {
+        task: "在图表旁展示一个函数",
+        workflow:
+          "点击工具栏中的代码窗口按钮。画布的空白处会出现一个带示例代码的窗口，这里是在行李清单和照片之间。双击代码，全选后输入你自己的代码。按 Escape 键结束编辑，即可看到语法高亮。要移除窗口，选中它后按 Delete 键。",
+        alt: "Excalidraw 中的照片上传流程图，旁边是深色代码窗口，里面的 TypeScript 函数会检查剩余空间并保存照片。",
+      },
+      "photocraft-history-wipe": {
+        task: "将编辑结果与原照片对比",
+        workflow:
+          "打开 History 面板。顶部的列表默认选中打开文件时的快照。点击 Pin Wipe。左侧显示青色和黄色的原版海报，右侧显示黑白版本。把手柄拖过标题，对比文字效果。按 Escape 键关闭对比，你的编辑会保留。",
+        alt: "PhotoCraft 中的冲浪电影海报，由分隔线一分为二：左边是青色和黄色的原版，右边是黑白编辑版。",
+      },
+      "excalidraw-slides": {
+        task: "用白板演示一场公路旅行",
+        workflow:
+          "在画布上想展示的每个部分外绘制一个画框。按 Alt+P（Mac 上按 Option+P），然后用方向键在画框之间切换。这趟公路旅行有四个画框，停在 Point Montara 时，角落的计数器显示 2 / 4。若要从某一站开始，请先选中它的画框。按 Escape 键返回画布。",
+        alt: "四张幻灯片中的第二张展示 Point Montara 灯塔，附有便条“Start here. Arrive an hour before sunset.”",
+      },
       "photocraft-darkroom": {
         task: "专注照片的色彩",
         workflow:
@@ -165,8 +310,14 @@ const zhCN = {
         task: "突出段落中的部分文字",
         workflow:
           "双击文本框，只选想标记的词。在 Highlight 下选择颜色。截止时间改了就地修改句子。点击高亮内部可以在不移动段落其余内容的情况下改色。",
-        alt: "手写段落中一段黄色高亮的周五中午。",
+        alt: "三张灯塔照片下方的便条中，before Friday 14 May 以黄色高亮显示。",
         link: "想要词级高亮的 Excalidraw 用户",
+      },
+      "excalidraw-run-diagram": {
+        task: "逐步查看照片上传流程",
+        workflow:
+          "点击 Originals，再按旁边出现的播放按钮。光点沿着箭头移动，在 Upload topic 处分开，到达 Gallery 和 Photo index。把指向 Gallery 的箭头尖端拖到 Review，再按一次播放按钮。这次光点会到达 Review。按 Escape 可提前停止。",
+        alt: "在 Excalidraw 中，一张照片上传流程图逐步运行。箭头从 Gallery 拖到 Review 后，流程图沿新路径再次运行。",
       },
       "excalidraw-paste-table": {
         task: "把表格单元格粘贴为表格",
@@ -174,14 +325,14 @@ const zhCN = {
           "复制带列标题的区域，粘贴到画布上并选择 Table。双击单元格按 Enter 编辑文字。计划变化时可以移动整个网格，之后仍可更新单个里程碑。",
         detailAlt:
           "粘贴到 Excalidraw 画布上的五月发布计划表列出了各项工作、负责人、里程碑和进度。",
-        alt: "粘贴对话框预览项目进度表，并分开提供 Text 和 Table 选项。",
+        alt: "六天的旅行预算以表格形式粘贴在三座灯塔的照片旁。",
         link: "请求可编辑表格的 Excalidraw 社区",
       },
       "figcraft-compare-gaps": {
         task: "测量卡片之间的间隙",
         workflow:
-          "选择一行同级图层或其外层框架，选择 View → Compare gaps。读取相邻卡片之间的距离。中间间隙是 20 像素，其他是 16 像素，所以能准确看出这一行节奏在哪里断了。",
-        alt: "四张仪表盘卡片，间隙分别为 16 像素和 20 像素和 16 像素，红色标出中间距离。",
+          "选择一行同级图层或其外层框架，选择 View → Compare gaps。读取相邻卡片之间的距离。最后一个间隙是 36 像素，其他是 24 像素，所以能准确看出这一行节奏在哪里断了。",
+        alt: "四张商品卡片，间隙分别为 24、24 和 36 像素，红色标出最后一段距离。",
       },
       "figcraft-merge-shades": {
         task: "合并几乎相同的颜色",
@@ -190,20 +341,50 @@ const zhCN = {
         alt: "带有相似灰色和紫色和绿色色板分组的 Merge shades 面板旁的财务仪表盘。",
         link: "谈论如何处理几乎相同颜色的 Figma 设计师",
       },
-      "figcraft-simulate-colorblindness": {
-        task: "检查图表线条是否仍可区分",
+      "figcraft-explode-layers": {
+        task: "选中被遮挡的图层",
         workflow:
-          "打开 View → Color vision 并选择 Deuteranopia。从图例开始沿每条线看到两线交叉处。如果跟丢了，试试虚线描边或直接标签。切回 Normal 检查原始配色。",
-        alt: "Color vision 菜单打开时 Deuteranopia 预览下的交通图表。",
-        beforeAlt: "正常模式下的原始流量图，红线和绿线清晰可辨。",
+          "倾斜当前画框，拉开图层间距。从缝隙中选中露出的图层。文档内容保持不变。",
+        beforeAlt: "平面视图中，画框内的图层相互重叠。",
+        alt: "同一画框在三维视图中倾斜，图层之间留有空隙。",
+      },
+      "figcraft-simulate-colorblindness": {
+        task: "检查页面中容易混淆的颜色",
+        workflow:
+          "打开 View → Color vision，选择 Deuteranopia。将按钮和照片与原图对比。如果某处只靠颜色突出，就加上文字标签或图标。切回 Normal 可查看原来的配色。",
+        alt: "Deuteranopia 预览下的旅行页面，红色按钮和红色花朵变成了橄榄色。",
+        beforeAlt:
+          "Normal 模式下的同一旅行页面，有红色按钮、粉色的沙漠天空以及红黄相间的花朵。",
         link: "Figma 设计师使用的色觉工具",
       },
       "figcraft-stress-test-text": {
         task: "翻译前测试按钮标签",
         workflow:
-          "选择一个框架，选择 Text → Stress test text。旁边会出现约长 35% 的临时副本。对比两个结账按钮，检查是否有截断文字或第二行，再决定留多少空间。",
-        alt: "计划卡片旁是更长的重音版本，按钮文字已放不下。",
+          "选择一个框架，选择 Text → Stress test text。旁边会出现约长 35% 的临时副本。对比两个下单按钮，检查是否有截断文字或第二行，再决定留多少空间。",
+        alt: "咖啡点单界面旁是更长的重音版本，标题和按钮文字已放不下。",
         link: "谈论如何跨语言检查版式的设计团队",
+      },
+      "zed-test-screenshot": {
+        requires:
+          "仅适用于搭载 Apple 芯片的 Mac。需要 Apple 的 Command Line Tools、Rust、CMake、Node.js 22.18 或更高版本，以及 16 GB 可用空间。首次安装可能需要 20 分钟。登录信息和 AI 密钥以未加密形式保存。基于 Zed 源代码构建，与 Zed 无关联。",
+        task: "查看截图测试发现了什么",
+        workflow:
+          "在装有 Playwright 并保存了参考截图的项目中，点击测试旁的三角形。如果页面有变化，图片会出现在失败的那一行下方。拖动即可对比，也可以只显示有变化的像素。修好页面后重新运行测试，图片就会消失。",
+        beforeAlt:
+          "Zed 中的测试文件，失败的那一行下方显示一家灯具店的图片。预期一侧有 Buy now 按钮，实际一侧没有。",
+        alt: "同一个测试，只显示有变化的像素。缺失的 Buy now 按钮以红色轮廓突出显示。",
+        clipNote: "视频已加速播放。",
+      },
+      "ghostty-tag-agent": {
+        requires:
+          "仅适用于搭载 Apple 芯片的 Mac。需要 Xcode 26（含 Metal 工具链）、Zig 0.17.0、gettext、Node.js 22.18 或更高版本、3 GB 可用空间，以及已登录的 Claude Code 或 Codex。",
+        task: "修改建议的命令",
+        workflow:
+          "在空白命令行中输入 @claude 或 @codex，询问报错原因。智能体会解释错误，并在提示符后填入一条命令。按 Command-R 可要求修改。在你按下回车键之前，不会执行任何命令。",
+        beforeAlt:
+          "终端显示端口 3000 已被保留。Claude 在提示符后填入了 PORT=3001 npm run dev，下方有简短说明。",
+        alt: "提出修改后，PORT=3002 npm run dev 已执行，服务器已在端口 3002 上就绪。",
+        clipNote: "输入和等待过程已加速。",
       },
       "ghostty-toggle-tabs": {
         task: "跳回上一个活动终端标签",
@@ -223,10 +404,11 @@ const zhCN = {
         link: "谈论从录音片段剪掉停顿的 Ableton 用户",
       },
       "openpencil-merge-shades": {
-        task: "在整套图标中统一颜色",
+        task: "统一所选形状中的相近颜色",
         workflow:
-          "选择图标框架，选择 Edit → Merge shades。OpenPencil 会比较可见的纯色填充和描边，用每组最常见的颜色。检查描边与背景的对比。若细微差别是有意保留的，一步就能撤销合并。",
-        detailAlt: "六个选中的导航图标，炭灰色背景配白色描边一致。",
+          "选择形状，选择 Edit → Merge shades。OpenPencil 会比较可见的纯色填充和描边，用每组最常见的颜色。若细微差别是有意保留的，一步就能撤销合并。",
+        detailAlt:
+          "OpenPencil 中选中的三个 Harbor blue 色板，已统一为同一种填充色 2563EB。",
         alt: "OpenPencil 中选中的六个图标背景都已填充为同一种灰色（#404040）。",
         link: "关于整理相似颜色的 Figma 讨论",
       },
@@ -240,16 +422,64 @@ const zhCN = {
       "openpencil-simulate-colorblindness": {
         task: "用不同色觉预览设计",
         workflow:
-          "选择 View → Color vision，在同一图表上比较 Protanopia 与 Tritanopia。检查在线与店内两组数据是否仍能分清。选择 Normal 恢复视图。预览不会改动文档的填充和描边。",
+          "选择 View → Color vision → Deuteranopia，查看设计中只靠颜色区分的部分。红色和绿色可能变成相近的橄榄色和棕色。再试试 Protanopia 和 Tritanopia，然后选择 Normal 恢复原来的颜色。预览不会改动文档的填充和描边。",
         alt: "模拟绿色盲时，表示每月订单量的两条曲线颜色几乎相同。",
         beforeAlt: "月度订单图表旁的 Color vision 菜单，带红色和绿色系列。",
         link: "设计工作中色觉预览的讨论",
       },
-      "openpencil-spacing-guides": {
-        task: "检查定价方案的间距",
+      "vscode-agent-workbench": {
+        intro:
+          "在代码旁聊天，并在独立窗口中查看智能体会话。这套外观专为深色主题设计。使用浅色或高对比度主题时，会显示 VS Code 的标准外观。",
+        requires:
+          "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git 和 12 GB 可用空间。聊天需要使用你自己的智能体，其中大多数需要登录。使用 Start Over 或编辑之前的消息前，请先用 Git 提交你的工作：VS Code 可能会撤销智能体对文件的更改，你之后在这些文件中所做的更改也会一并丢失。要更新，请退出 My Code，运行 npx an-mod@latest remove vscode-agent-workbench --repo vscode，然后再次运行安装命令。",
+        task: "就正在阅读的代码提问",
         workflow:
-          "把定价卡片一起选中，选择 View → Compare gaps，或按 Alt+Shift+R。读取相邻卡片之间的像素距离。大多数一致时例外会很显眼。移动前比较特价方案两边的间距。",
-        alt: "四张定价卡片选在一起，其中 Pro 方案被突出显示。",
+          "按 Command-I 打开聊天。选中代码后按 Command-L，即可将其附加到聊天中。按 Command-E 可在编辑器和 Agents 窗口之间切换。画面中的项目是虚构的。",
+        alt: "编辑器采用紧凑的深色布局，打开了名为 tide-clock 的虚构项目。左侧是文件列表，中间是 tide.ts，右侧是空白聊天。",
+      },
+      "vscode-code-move": {
+        intro:
+          "移到另一个文件的代码看起来像一大段删除和一大段新增。看着它滑到新位置，然后查看剩下的部分。",
+        requires:
+          "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git 和 12 GB 可用空间。首次安装大约需要 5 分钟。",
+        task: "审查在文件之间移动的代码",
+        workflow:
+          "打开包含多个文件的差异，然后按 Option-F7。移动的行会在两个文件中各折叠成一行。点击文件名可跳到另一端。同时被修改的行保持可见。",
+        alt: "VS Code 中的一个比较，其中一个类被移到单独的文件。代码块从旧文件滑到新文件，并折叠成一行，标明它来自哪里。随后这些行恢复显示。",
+      },
+      "vscode-pr-map": {
+        intro:
+          "打开一个拉取请求，每个更改的文件都会显示为方块，并按文件夹分组。更改越多，方块越大。",
+        requires:
+          "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git。私有拉取请求无法通过地址打开。请改为在你的 Mac 上比较分支。",
+        task: "快速了解大型拉取请求",
+        workflow:
+          "在命令面板中选择 Pull Request Map: Open Comparison，然后粘贴公开拉取请求的地址。按 Control-Command-M 查看地图。点击方块打开差异，然后按 Option-Command-R 将文件标记为已审查。",
+        alt: "地图上按文件夹排列着 VS Code 某个拉取请求中更改的 192 个文件。选中名称 throwIfCanceled 后，使用它的文件保持明亮。其中一个文件以差异视图打开，随后返回地图。",
+      },
+      "vscode-peel-stack": {
+        intro:
+          "将一组堆叠的拉取请求显示为一个差异，再查看每个拉取请求各自更改了什么。",
+        requires:
+          "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git。私有拉取请求无法通过地址打开。请改为在你的 Mac 上比较分支。",
+        task: "审查相互依赖的拉取请求",
+        workflow:
+          "在命令面板中选择 Git: Peel the Stack，然后粘贴其中一个公开拉取请求的地址。按 Enter 查看合并后的差异。将编号向右拉出，再向下拖动，即可逐个查看拉取请求。",
+        alt: "21 个 PyTorch 拉取请求的列表折叠成一个合并后的差异。指针拉出第一个编号并向下移动，差异视图每次显示一个拉取请求。随后列表再次展开。",
+      },
+      "vscode-canvas": {
+        requires:
+          "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git 和 12 GB 可用空间。首次安装大约需要 5 分钟。",
+        task: "沿着连线找到导入的文件",
+        workflow:
+          "按 Control-Command-M。沿着连线找到导入的文件，直接在卡片中编辑。再按一次相同的快捷键即可返回标签页。",
+        alt: "在 VS Code 中，三张灯塔海报和三个代码文件排列在同一块画布上。连线将 index.html 与它加载的两个文件连在一起。画面放大到 Heceta Head 海报，然后再缩小。",
+      },
+      "openpencil-spacing-guides": {
+        task: "测量一排图形之间的间距",
+        workflow:
+          "把图形一起选中，选择 View → Compare gaps，或按 Alt+Shift+R。读取相邻图形之间的像素距离。相同的间距显示灰色标签，不同的间距显示红色标签。移动前先看清哪个图形的位置不对。",
+        alt: "一排选中的四个彩色正方形，两处 24 像素的间距带灰色标签，一处 40 像素的间距带红色标签。",
       },
       "openpencil-stress-test-text": {
         task: "查找翻译版式中溢出的文字",
@@ -263,7 +493,7 @@ const zhCN = {
         workflow:
           "打开 Download 并选择 Print handouts。每张 A4 页面把三张幻灯片缩略图和每张幻灯片八条横线配在一起。先存 PDF 检查小号图表标签，再打印给会场用的份数。较短的最后一页也留出同样笔记空间。",
         detailAlt:
-          "Open Slide 在 Product Launch Brief 幻灯片上方展开导出菜单，并突出显示 Print handouts 选项。",
+          "Open Slide 在 Papercut Zine Fest 2027 幻灯片上方展开导出菜单，并突出显示 Print handouts 选项。",
         alt: "两页讲义，左边是幻灯片缩略图，右边是手写笔记留白。",
         link: "谈论留手写笔记空间的 PowerPoint 用户",
       },
@@ -288,19 +518,20 @@ const zhCN = {
         task: "理顺杂乱的流程图",
         workflow:
           "选中图形和箭头，右键点击一个图形，选择 Tidy diagram。两个分支会并排对齐，箭头仍然连着原来的图形。锁定的图形不会移动。撤销即可恢复原来的布局。",
-        beforeAlt: "两个分支高低不齐，Worker 偏向左侧。",
-        alt: "Cache 和 Auth 并排位于 Request 下方，两条路径都经过 Queue 到达 Worker。锁定的方框仍在右侧。",
+        beforeAlt:
+          "照片上传流程图中，方框之间的箭头相互交叉，有些从其他方框后面穿过。",
+        alt: "同一张图排成四行，箭头从上到下，互不交叉。",
       },
       "svgedit-merge-shades": {
         task: "合并 SVG 中几乎相同的填充色",
         workflow:
           "在 SVG-Edit 菜单中选择 Merge shades。查看预览，取消勾选想要分开保留的纯色填充。点击 Merge 应用选中的组，或按 Esc 取消。撤销一次即可恢复所有原色。",
-        alt: "SVG-Edit 的 Merge shades 对话框将相近的蓝色归为一组。",
+        alt: "SVG-Edit 的 Merge shades 对话框将三种相近蓝色的五个图形归为一组。",
       },
       "squoosh-limit-size": {
-        task: "把 JPEG 压缩到 200 KB 限制内",
+        task: "把 JPEG 压缩到 50 KB 限制内",
         workflow:
-          "选择 MozJPEG，在 Limit size 中输入 200 KB，点击 Fit。拖动分隔线，检查毛发细节。如果最低质量仍超出限制，请缩小图片尺寸再试。",
+          "选择 MozJPEG，在 Limit size 中输入 50 KB，点击 Fit。拖动分隔线，检查花瓣细节。如果最低质量仍超出限制，请缩小图片尺寸再试。",
         alt: "Squoosh 中小熊猫照片上的分隔线和 Limit size 输入框。",
       },
       "univer-compare-sheets": {
@@ -336,10 +567,9 @@ const zhCN = {
       "univer-unpivot-columns": {
         task: "把月度列 Unpivot 成行",
         workflow:
-          "选择销售表，在上下文菜单中选择 Unpivot columns。保留 Customer 和 Region 作标识符。把两个新列命名为 Date 和 Sales，创建工作表前先看预览。现在每个月都有自己一行，客户仍附在旁边。",
-        alt: "新的销售工作表中，每位客户每月各占一行。",
-        beforeAlt:
-          "月度销售列旁是 Customer 和 Region 和 Date 和 Sales 字段的预览。",
+          "选择表格，在上下文菜单中选择 Unpivot columns。保留 Item 作标识符，查看实时预览，然后点击 Create sheet。现在每个月在新工作表中都有自己的一行，包含 Item、Date 和 Value，原表保持不变。",
+        alt: "新工作表中，每件物品每月各占一行，包含 Item、Date 和 Value 列。",
+        beforeAlt: "月度列旁是带预览的 Unpivot columns 面板。",
         link: "谈论把月度报表变成行的 Excel 讨论",
       },
       "zed-compare-syntax": {
@@ -364,19 +594,29 @@ const zhCN = {
         alt: "旅行文章，带明天和下周和自定义时间和 Wake now 操作的选择。",
         link: "一位 Zen 用户延期标签的做法",
       },
+      "vscode-live-component": {
+        intro: "在代码行正下方查看 React 组件。拖动数字，组件会实时变化。",
+        requires:
+          "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git 和 12 GB 可用空间。首次安装大约需要 5 分钟。适用于使用 Vite 的 React 项目。",
+        task: "调整 JSX 标签中的值",
+        workflow:
+          "在可信的 Vite 项目中启动组件服务器。把光标放在 JSX 标签内，选择“Toggle Live Component”。按住 Command 键左右拖动数字。撤销一次即可恢复到拖动前的值。",
+        beforeAlt: "编辑器中带有数值的 JSX 标签。",
+        alt: "JSX 标签正下方渲染出的 React 组件。",
+      },
       "code-server-vertical-tabs": {
         task: "在垂直标签列表中找已打开的编辑器",
         workflow:
-          "打开侧栏的 Tabs 视图，在 Filter open tabs 中输入文件名的一部分。结果仍按编辑器分组，所以两个 index.ts 文件可按所属分组区分。选择条目回到文件。",
+          "打开侧栏的 Tabs 视图，在 Filter open tabs 中输入文件名的一部分，例如 .test。列表中只留下匹配的文件，例如 cart.test.ts 和 tax.test.ts。选择条目即可切换到该文件。",
         detailAlt:
           "左侧的竖向 Tabs 栏按编辑器窗格将六个文件分组，orbit.ts 和 planets.ts 并排打开。",
-        alt: "垂直列表中打开的 TypeScript 文件分成两个编辑器组，位于活动文件旁。",
+        alt: "活动文件旁的垂直列表，已打开的 TypeScript 文件筛选后只剩 cart.test.ts 和 tax.test.ts。",
       },
       "excalidraw-export-grid": {
         task: "导出绘图时保留网格",
         workflow:
-          "打开 Export image，开启 Include grid。对照预览中的网格检查平面图，然后保存为 PNG 或 SVG。也可以直接将 PNG 复制到文档中。背景和深色模式可单独设置。",
-        alt: "导出预览中的平面图已启用网格。",
+          "打开 Export image，开启 Include grid。对照预览中的网格线检查图形，然后保存为 PNG 或 SVG。也可以直接将 PNG 复制到文档中。背景和深色模式可单独设置。",
+        alt: "Excalidraw 导出预览中的圆角矩形和椭圆，已启用网格。",
         link: "为什么 Excalidraw 用户希望导出时保留网格",
       },
     },
@@ -391,10 +631,10 @@ const zhCN = {
       },
       pireel: {
         overview:
-          "在时间线上修剪和排列片段，设置字幕样式并导出 MP4。此版本不提供云端 AI 或转录功能。",
+          "在时间线上修剪和排列片段，为第一个视频片段手动添加字幕，并导出 MP4。此版本不提供云端 AI 或自动转录功能。",
         features: {
           "0": "导入视频片段",
-          "1": "设置字幕样式",
+          "1": "编辑字幕文字",
           "2": "导出 MP4 文件",
         },
       },
@@ -403,10 +643,17 @@ const zhCN = {
           "在本地版 Presenton 中手动制作幻灯片，或使用自行配置的模型生成幻灯片。",
         features: { "0": "编辑幻灯片文字", "1": "更改布局", "2": "审阅大纲" },
       },
+      lightcraft: {
+        overview:
+          "LightCraft 是免费开源的 Lightroom 替代品，可用来整理一次拍摄的照片并进行编辑，而不改动原片。你可以同时放大两张照片，或用可选模组“闪烁对比”在两者之间来回切换，看看哪张更清晰。选好的照片可以保存为带文件名的 PDF 联系表，随时可以打印。\n\n处理 RAW 文件或 Lightroom Classic 目录时，请使用独立版 LightCraft。智能收藏夹会变成普通相册，不再自动更新。由于网页版在导出大型 RAW 文件时多次崩溃，暂时无法获取。",
+      },
     },
     modNames: {
+      "excalidraw-run-diagram": "运行图表",
       "drawdb-copy-join": "复制 JOIN",
       "drawdb-find-unindexed-keys": "查找未建索引的键",
+      "actual-budget-check-balances": "核对余额",
+      "actual-budget-find-repeats": "查找可能的重复交易",
       "stackedit-paste-table": "粘贴表格",
       "stackedit-check-anchors": "检查锚点",
       "mermaid-rename-node": "预览重命名",
@@ -431,15 +678,23 @@ const zhCN = {
       "jspaint-mirror-brush": "镜像画笔",
       "jspaint-tile-preview": "平铺预览",
       "deckcraft-estimate-pacing": "估算讲解时间",
+      "vscode-code-move": "观看代码移动",
+      "vscode-canvas": "画布",
       "deckcraft-flag-overflow": "标记溢出",
       "wordcraft-find-repeats": "查找重复段落",
       "wordcraft-check-acronyms": "检查缩写",
+      "vscode-live-component": "实时组件",
+      "vscode-agent-workbench": "智能体工作台",
+      "vscode-pr-map": "拉取请求地图",
+      "vscode-peel-stack": "展开堆叠",
       "designcraft-size-cover": "计算封面尺寸",
       "designcraft-weigh-copies": "估算印刷重量",
       "cadcraft-total-paths": "汇总路径长度",
       "cadcraft-group-circles": "分组圆形",
       "filmcraft-copy-chapters": "复制章节",
       "filmcraft-zoom-clicks": "点击缩放",
+      "zed-test-screenshot": "测试下方的截图",
+      "ghostty-tag-agent": "提及智能体",
       "soundcraft-select-alternates": "隔一个音符选择一次",
       "soundcraft-strum-chords": "和弦扫弦",
       "materialcraft-find-dead-ends": "查找断路",
@@ -450,6 +705,7 @@ const zhCN = {
       "notecraft-find-broken-links": "查找失效链接",
       "mailcraft-split-inbox": "分栏收件箱",
       "mailcraft-check-audience": "检查收件人",
+      "figcraft-explode-layers": "拆分查看图层",
       "vectorcraft-compare-gaps": "比较间距",
       "vectorcraft-flag-fractional-edges": "标记小数像素边缘",
       "lightcraft-focus-peaking": "对焦峰值",
@@ -458,7 +714,9 @@ const zhCN = {
       "solidcraft-compare-blanks": "比较毛坯",
       "texturecraft-check-seams": "检查接缝",
       "texturecraft-budget-maps": "贴图内存预算",
+      "photocraft-keep-the-warp": "保持弯曲",
       "photocraft-check-fringes": "检查杂边",
+      "photocraft-smooth-brush": "平滑画笔",
       "posthog-rotate-dashboards": "轮播仪表盘",
       "opendesign-comments": "设计反馈",
       "opendesign-check-tap-targets": "检查点按区域",
@@ -472,6 +730,7 @@ const zhCN = {
       "audacity-tame-sibilance": "抑制齿音",
     },
     modSummaries: {
+      "excalidraw-run-diagram": "按下播放按钮，观察光点沿图中的箭头移动。",
       "mailspring-check-recipients":
         "适用于已安装 Mailspring 的用户。发送前检查是否会回复所有人，并可改为仅回复发件人。",
       "mailspring-palette":
@@ -482,12 +741,16 @@ const zhCN = {
         "适用于已安装 Mailspring 的用户。专注查看与他人的往来邮件，将订阅简报留在单独的视图中稍后阅读。",
       "drawdb-copy-join": "复制两个表之间最短的 SQL JOIN。",
       "drawdb-find-unindexed-keys": "查找没有匹配索引的外键。",
+      "actual-budget-check-balances":
+        "导入前，将 YNAB 完整 JSON 导出文件中的账户余额与交易总额进行比较。",
+      "actual-budget-find-repeats":
+        "按账户、收款人、日期和金额找出可能重复的付款和存款。",
       "stackedit-paste-table":
         "将电子表格中的单元格区域粘贴到编辑器中，生成 Markdown 表格。",
       "stackedit-check-anchors":
         "在预览中右键点击标题链接，查找失效链接并跳转到对应的 Markdown 代码。",
       "mermaid-rename-node": "重命名节点 ID 前，查看所有受影响的行。",
-      "mermaid-number-edges": "查看 linkStyle 编号，并从边跳转到对应代码。",
+      "mermaid-number-edges": "点击流程图中箭头旁的编号，跳转到对应的代码行。",
       "plannotator-check-overlaps":
         "发送反馈前，在涉及相同文字的修改之间跳转。",
       "plannotator-check-anchors": "从无效链接直接跳到它在 Markdown 中的位置。",
@@ -496,22 +759,23 @@ const zhCN = {
       "open-webui-collect-code":
         "将回答中的所有代码块按顺序下载为一个 Markdown 文件。",
       "svgedit-select-matching-paint":
-        "选中具有相同纯色填充或描边的未锁定可见图形，不触及渐变或继承样式。",
+        "选择填充或描边颜色相同且可见、未锁定的形状。",
       "svgedit-merge-shades":
         "预览相近的填充色，选择要合并的色调，所有更改都可以一次撤销。",
       "graphviz-trace-branch":
         "右键点击任意已渲染节点即可调暗不可达节点，无需改写 DOT 源码。按 Escape 键清除。",
       "graphviz-shortest-route":
-        "右键点击起始节点并选择目标节点，即可高亮两者间最少的有向边路径。按 Escape 键清除。",
+        "右键点击起始节点，再点击目标节点，即可高亮显示边数最少的路线。",
       "jsoncrack-create-patch":
-        "打开 Tools，针对粘贴的 JSON 生成并导出 RFC 6902 JSON Patch 编辑列表。",
+        "比较 JSON 的两个版本，并将更改复制或下载为补丁。",
       "jsoncrack-find-outliers":
         "右键点击数组即可跳转到缺少键或值类型不一致的对象。按 Escape 键清除。",
       "dbeaver-compare-results":
-        "找出两个已打开的 SQL 结果中新增、删除和更改的单元格。",
-      "figcraft-check-tap-zones": "在 Dev Mode 中检查点击目标尺寸和热区重叠。",
+        "按唯一列匹配两个 SQL 结果，找出新增、删除和更改的单元格。",
+      "figcraft-check-tap-zones":
+        "找出过小的点击区域，并查看放大后哪些会重叠。",
       "openpencil-preview-breakpoints":
-        "以手机、平板和桌面宽度查看同一结账页面，提前发现因换行而移出屏幕的按钮。",
+        "并排比较一个自动布局画框在手机、平板和桌面宽度下的效果。",
       "openslide-speaker-teleprompter":
         "阅读自动滚动的演讲者备注，同时查看下一张幻灯片和已用时间。",
       "hyperframes-zoom-clicks": "使用录屏的点击日志放大被点击的控件。",
@@ -522,20 +786,33 @@ const zhCN = {
       "jspaint-mirror-brush": "通过水平或垂直镜像画笔，一笔画出对称图形。",
       "jspaint-tile-preview":
         "在绘制中心图块的同时，在实时 3x3 网格中预览无缝图案。",
-      "deckcraft-estimate-pacing":
-        "找出朗读演讲者备注所需时间超过设定时长的幻灯片。",
+      "deckcraft-estimate-pacing": "找出备注朗读时间超过幻灯片预定时长的页面。",
+      "vscode-code-move": "观看代码移到新文件的过程，然后查看剩下的部分。",
+      "vscode-canvas": "在卡片上编辑已打开的文件，连线显示文件间的导入关系。",
       "deckcraft-flag-overflow": "跳转到自动调整后文字仍超出边框的文本框。",
       "wordcraft-find-repeats": "在文档中内容相同的段落之间跳转。",
       "wordcraft-check-acronyms": "找出在写明全称之前就已使用的缩写。",
+      "vscode-live-component":
+        "拖动 React 代码中的数字，直接在下方查看组件的变化。",
+      "vscode-agent-workbench":
+        "在代码旁聊天，并在紧凑的深色布局中切换到独立的 Agents 窗口。",
+      "vscode-pr-map": "将拉取请求中的每个文件显示为方块，并放大查看差异。",
+      "vscode-peel-stack":
+        "将一组堆叠的拉取请求合为一个差异阅读，再单独查看其中任何一个。",
       "designcraft-size-cover":
         "计算胶装书的书脊宽度、折线位置和完整封面尺寸。",
       "designcraft-weigh-copies": "估算单本或整批印刷品的纸张重量。",
-      "cadcraft-total-paths": "按图层汇总路径长度，复制总数用于估算切割成本。",
-      "cadcraft-group-circles": "比较圆的直径，并按图层复制圆心坐标。",
+      "cadcraft-total-paths":
+        "按图层汇总直线、圆弧、圆和轻量多段线的长度，用于估算切割成本。块会被跳过。",
+      "cadcraft-group-circles": "按直径比较独立的圆，并按图层复制圆心坐标。",
       "filmcraft-copy-chapters":
         "将时间线标记预览为 YouTube 章节并复制时间戳。",
       "filmcraft-zoom-clicks":
         "将录制的点击转换为视频片段上可编辑的缩放关键帧。",
+      "zed-test-screenshot":
+        "在 Playwright 测试下方直接查看未通过的截图，拖动即可对比。",
+      "ghostty-tag-agent":
+        "向 @claude 或 @codex 询问终端报错，还可以继续要求修改建议的命令。",
       "soundcraft-select-alternates":
         "按音高选中每隔一次的 MIDI 音符，以便调整力度。",
       "soundcraft-strum-chords":
@@ -543,51 +820,56 @@ const zhCN = {
       "materialcraft-find-dead-ends": "跳转到未连接任何材质输出的分支。",
       "materialcraft-trace-impact":
         "查看从所选节点到受其影响的各个输出的最短路径。",
-      "effectcraft-find-gaps": "跳转到工作区内没有启用任何视觉图层的帧。",
+      "effectcraft-find-gaps": "查找工作区域中没有任何启用的可视图层的空缺。",
       "effectcraft-find-busy-frames":
-        "跳转到可见图层最多的区间，查看哪些图层相互重叠。",
-      "notecraft-show-backlinks":
-        "打开笔记本中其他页面里链接到当前页面的引用段落。",
+        "跳转到工作区域中可视图层重叠最多的部分。",
+      "notecraft-show-backlinks": "跳转到其他页面中链接到当前页面的段落。",
       "notecraft-find-broken-links":
-        "从搜索中扫描笔记本并列出无法解析的本地链接目标，且不创建新页面。",
+        "在笔记本的当前搜索范围内，找出指向缺失页面的链接。",
       "mailcraft-split-inbox":
         "在收件箱中将邮件列表和自动通知与直接对话清晰分开。",
       "mailcraft-check-audience":
         "在全部回复时高亮显示自上次回复以来新增的收件人，并同时呈现外部和仿冒地址检查结果。",
+      "figcraft-explode-layers":
+        "在三维视图中倾斜画框，拉开图层，查看下方的内容。",
       "vectorcraft-compare-gaps":
         "直接在画布上标出一排选中形状中那一处不均匀的间距。",
       "vectorcraft-flag-fractional-edges":
-        "导出前，按你的导出比例列出边缘落在整像素之间的形状。",
+        "找出在所选导出尺寸下边缘落在像素之间的形状。",
       "lightcraft-focus-peaking": "高亮清晰的边缘，检查对焦效果。",
       "lightcraft-blink-compare":
         "在完全相同的平移和缩放下来回切换两张照片，让细微的对焦和曝光差异一目了然。",
       "solidcraft-check-bed-fit":
-        "按六个轴向检查实体与打印机成型空间和边缘余量的匹配情况。",
+        "检查零件在六种不同方向下能否放进你的 3D 打印机。",
       "solidcraft-compare-blanks":
-        "按实体比较矩形方料与圆棒毛坯的余量、去除体积与材料利用率。",
+        "比较用矩形坯料或圆棒加工时需要去除多少材料。",
       "texturecraft-check-seams":
-        "将合成通道的对边与邻近像素梯度对比，并标出最明显的平铺接缝。",
+        "找出不吻合的边缘，避免纹理重复时出现明显接缝。",
       "texturecraft-budget-maps":
-        "按贴图集和通道估算含多级渐远纹理的显存占用，并对比全分辨率与半分辨率格式。",
-      "photocraft-check-fringes": "在选择并遮住中识别浅色和深色底色光晕杂边。",
+        "比较纹理在全分辨率和半分辨率下的预计显存用量。",
+      "photocraft-keep-the-warp":
+        "对智能对象使用 Replace Contents 时，保留 4 × 2、2 × 4 或 4 × 4 的变形。",
+      "photocraft-check-fringes":
+        "找出抠图周围的亮边或暗边，并在 Select and Mask 中逐一跳转。",
+      "photocraft-smooth-brush": "让快速画笔笔触更圆润，折角更少。",
       "posthog-rotate-dashboards":
-        "在团队共用的一块屏幕上全屏轮播产品、收入和可靠性仪表盘。",
-      "opendesign-comments": "在 OpenDesign 评论中提及 @Claude。",
+        "选择在共享屏幕上轮播哪些仪表板，以及多久切换一次。",
+      "opendesign-comments": "在评论中提及 @Claude，无需离开设计即可获得反馈。",
       "opendesign-check-tap-targets": "在当前预览尺寸下查找过小的按钮和链接。",
       "presenton-comments": "让 @Claude 优化单页幻灯片。",
       "presenton-flag-overflow": "跳转到文字被裁切的幻灯片。",
       "pireel-import-captions": "将 SRT 文件导入时间线，生成可编辑的字幕。",
-      "pireel-correct-all": "批量更正字幕中的名称或短语，保留原有时间。",
+      "pireel-correct-all": "替换每条字幕中重复出现的文字，不改变时间。",
       "musescore-find-parallels":
-        "使用原生选中状态逐步定位两个声部之间的平行五度与平行八度。",
-      "musescore-check-page-turns": "跳转到休止时间不足以翻页的分谱分页处。",
+        "在两个声部同时起音且各奏单音的位置，查找平行五度和平行八度。",
+      "musescore-check-page-turns": "找出演奏者翻页时间不足的位置。",
       "audacity-detect-plosives":
         "为语音录音中的爆破音和砰声添加标记，方便逐个修复。",
       "audacity-tame-sibilance": "柔化语音录音中刺耳的 S 和 SH 声。",
 
       "excalidraw-code-window": "为 Excalidraw 草图中的代码片段添加语法高亮。",
       "super-productivity-focus3":
-        "固定今天的三项要事。折叠其余任务后，紧急任务仍然可见。",
+        "在 Today 中为三个任务加星标，即可折叠其余任务，紧急任务仍会显示。",
       "squoosh-batch-compression":
         "比较文件大小，逐个保存 JPEG 图片或将它们打包成一个 ZIP 文件。",
       "opencode-review": "将文件标记为已审阅，然后跳转到下一处差异。",
@@ -598,8 +880,189 @@ const zhCN = {
       "photocraft-clean-cutout":
         "用 Mac 抠出主体。如果动物毛发占满画面，Mac 无法识别主体，PhotoCraft 就会使用常规抠图功能。",
       "pdfcraft-compare-ocr":
-        "将内嵌文本与新的扫描结果进行对比，选择要替换的区域。",
+        "将扫描版 PDF 的文本与新的 OCR 结果比较，只应用你选择的更正。",
       "hyperframes-linked-narration": "试听新录音，同时替换字幕和对应的音频。",
+      "appflowy-export-markdown":
+        "将页面或空间导出为 Markdown，保留标题、清单、简单表格和代码。",
+      "excalidraw-paste-table":
+        "一次粘贴即可将复制的电子表格单元格变成可编辑的白板表格。",
+      "univer-compare-sheets": "准确查看报价的两个版本之间哪些价格发生了变化。",
+      "univer-formula-auditor":
+        "逐步查看公式，并高亮其输入以及直接使用其结果的单元格。",
+      "univer-match-names":
+        "在两份列表中将“Acme, Inc.”与“ACME Incorporated”配对，并将不明确的匹配留待查看。",
+      "univer-split-rows":
+        "将逗号分隔的宾客名单拆成每人一行，并在每行填入活动详情。",
+      "univer-unpivot-columns":
+        "将按月排列的列转换为日期和销售额的行，同时保留每位客户的名称。",
+      "excalidraw-tidy-diagram":
+        "将杂乱的流程图整理成清晰的一行行，同时保持箭头相连。",
+      "excalidraw-slides": "使用方向键在画框之间移动，按 Esc 返回画布。",
+      "appflowy-assistant": "询问页面中已选文本的相关问题。",
+      "excalidraw-agent-mentions":
+        "在图表评论中提及 @Claude 或 @ChatGPT，询问缺少哪些步骤。",
+      "excalidraw-export-grid": "导出 PNG 或 SVG 时，保留绘图背后的网格。",
+      "excalidraw-highlight-words":
+        "只把截止日期标成黄色，无需将段落拆成多个文本框。",
+      "excalidraw-insert-equation":
+        "输入 LaTeX 分数，即可得到可在白板上重新打开并编辑的清晰公式。",
+      "rustyfiles-compare-folders":
+        "通过菜单栏查找两个文件夹中缺失和已更改的文件。",
+      "univer-agent-mentions":
+        "在单元格评论中提及 @Claude 或 @ChatGPT，并在同一话题中回复。",
+      "appflowy-agent-mentions":
+        "在评论中就笔记或已选文本向 @Claude 或 @ChatGPT 提问。",
+      "excalidraw-select-branch":
+        "整体拖动流程图的一个分支，不会移动与其他分支共用的形状。",
+      "gridcraft-compare-sheets":
+        "高亮显示两张工作表之间更改、新增和删除的值。",
+      "gridcraft-unpivot-columns":
+        "将月份列转换为新工作表中的行，并保持原表不变。",
+      "hyperframes-copy-chapters": "复制章节标题和时间戳，用于视频简介。",
+      "memos-carry-unfinished": "仅用备忘录中未勾选的任务创建一份关联草稿。",
+      "memos-split-headings": "查看每个 Markdown 标题，并为其创建关联备忘录。",
+      "univer-highlight-duplicates":
+        "找出重复的值或行，并将清理后的数据复制到新工作表。",
+      "univer-quick-pivot":
+        "选择如何按地区和月份对销售额分组，然后将总计放入新工作表。",
+      "posthog-pin-baseline":
+        "固定已加载的数字卡片的数值，并查看刷新仪表板后有哪些变化。",
+      "univer-keep-latest": "保留每个 ID 的最新行，并保存较旧的行以供参考。",
+      "design-check-tap-zones": "高亮显示过小或重叠的触摸目标。",
+      "design-stress-text": "在不改变设计的情况下将标签加长 35%。",
+      "figcraft-simulate-colorblindness":
+        "无需更改颜色，即可查看设计在四种色盲类型下的效果。",
+      "openpencil-merge-shades":
+        "将图标集中相似的填充和描边统一为每组中最常见的色调。",
+      "openpencil-simulate-colorblindness":
+        "查看图表中哪些红线和绿线会变得无法区分，无需更改任何填充。",
+      "openslide-print-handouts":
+        "在每个 PDF 页面上放置三张幻灯片，旁边留出带横线的笔记区。",
+      "pdfcraft-find-blanks":
+        "查看双面扫描中可能为空白的页面，仅删除你选中的页面。",
+      "figcraft-original-tabs": "为每个设计文件打开独立的标签页。",
+      "figcraft-agent-mentions": "在设计评论中提及 Claude 或 Codex。",
+      "chrome-devtools-responsive-bar": "查找导致本地页面超出视口边缘的元素。",
+      "figcraft-compare-gaps": "找出一排卡片中那一处不均匀的间距。",
+      "figcraft-export-presets":
+        "为图层或画框一次添加 1x、2x 和 3x 的 PNG 导出。",
+      "figcraft-merge-shades": "将选区中六种几乎相同的灰色统一为同一种填充。",
+      "figcraft-stress-test-text":
+        "将标签加长 35%，查看设计翻译后哪些按钮会变形。",
+      "figcraft-swatch-pinning":
+        "将喜欢的颜色样块固定在取色器中，并在其他文件中复用。",
+      "openpencil-agent-mentions":
+        "在设计评论中提及 @Claude 或 @ChatGPT，让其编辑文本或布局。",
+      "openpencil-remap-fonts": "更换字体，并为缺失的字重选择替代。",
+      "openpencil-spacing-guides":
+        "在移动任何元素前，以像素为单位测量图形之间的间距。",
+      "openpencil-stress-test-text":
+        "在画框的副本上预览更长且带重音符号的标签，在翻译前发现被截断的文本。",
+      "openslide-agent-mentions":
+        "在幻灯片评论中提及 @Claude 或 @ChatGPT，获取关于所选文本或区域的建议。",
+      "openslide-loop-slides":
+        "让产品演示在展台屏幕上循环播放，开场幻灯片只播放一次。",
+      "openslide-skip-slides":
+        "做一场精简版演讲，无需从演示文稿中删除技术幻灯片。",
+      "openslide-speaker-notes": "为每张幻灯片设定时限，在排练中查看哪些超时。",
+      "pdfcraft-agent-mentions":
+        "在 PDF 评论中向 @Claude 或 @ChatGPT 询问某一条款。",
+      "storybook-story-jump":
+        "从顶部栏选择任意 story，在本地 Storybook 中打开。",
+      "storybook-viewport-bar":
+        "检查 story 在手机、平板和全宽屏幕上是否都能放下。",
+      "comfyui-compare-workflows":
+        "打开 Workflow，与另一个 JSON 文件比较种子、步数、采样器和连线。",
+      "comfyui-trace-inputs":
+        "右键点击节点即可选中为其提供输入的所有内容。按 Esc 清除选择。",
+      "openpencil-export-sets":
+        "将每个所选图层导出为 SVG 和三种尺寸的 PNG，打包成一个 ZIP。",
+      "clips-copy-chapters": "预览编辑后的章节，并将其复制为 YouTube 时间戳。",
+      "clips-loop-selection": "重复播放所选的转录片段，直到你按 Escape。",
+      "opendaw-strip-silence":
+        "剪掉人声片段之间的静音，同时让每个乐句保持在节拍上。",
+      "photocraft-separate-texture": "将照片图层拆分为纹理和色调，分别修饰。",
+      "super-productivity-freshstart":
+        "一起重新安排逾期任务，不会改动它们的截止日期。",
+      "photocraft-darkroom": "深色工作区搭配浮动面板，让照片拥有更大空间。",
+      "photocraft-agent-mentions":
+        "向 @Claude 或 @Codex 询问某个图层，并在它的评论串中收到回复。",
+      "brave-ask-my-tabs": "将所选标签页汇总成一个问题，分享前检查来源和措辞。",
+      "compositor-compare-edits":
+        "通过菜单栏比较两个已保存的项目或图像，拖动分隔线即可对照查看。",
+      "helio-arpeggio-patterns": "在所选和弦上尝试五种琶音模式。",
+      "helio-custom-scale":
+        "添加可编辑的布鲁斯音阶。如果你还没有添加过自定义音阶，可以使用它。",
+      "opendaw-select-alternates":
+        "每两个、三个或四个音符选择一个，然后一起编辑。",
+      "squoosh-choose-background":
+        "导出 JPEG 前，将透明徽标放在与品牌完全一致的颜色上。",
+      "squoosh-crop-freely":
+        "拖动裁剪框围住你要保留的部分，并用这张裁剪后的图像比较两个编码器。",
+      "squoosh-limit-size":
+        "自动调整 JPEG、WebP 或 AVIF 的质量，使文件不超过大小限制。",
+      "squoosh-presets": "为网页图片、头像或社交帖子选择配方，然后微调质量。",
+      "zen-agent-split-view":
+        "在 Zen 的侧边栏中，将 Agent-Native 打开在当前页面旁边。",
+      "zen-ask-my-tabs": "选择要询问的标签页，并检查将与助手分享的内容。",
+      "zen-link-scrolling": "在分屏视图中同步滚动同一文档的两个版本。",
+      "zen-snooze-tabs": "先收起研究标签页，明早再让它在所属工作区中重新打开。",
+      "zen-tab-cleanup": "一次性关闭重复和闲置标签页，之后再恢复它们。",
+      "zen-website-redesign": "为某个网站保存字体大小和对比度设置。",
+      "immich-selection-focus": "选择照片时，调暗未选中的缩略图。",
+      "immich-thumbnail-privacy": "悬停或通过键盘聚焦时显示每张照片。",
+      "syncthing-sync-help": "查看一份省略了文件夹名称、路径和设备 ID 的报告。",
+      "super-productivity-quick-capture":
+        "在一行中输入任务、日期、#project 和时长。按 Enter 保存。",
+      "syncthing-test-ignores":
+        "将相对路径粘贴到 Ignore Patterns 中，在保存前查看第一条匹配规则。",
+      "immich-compare-details": "同时缩放和平移两张照片，并排比较同一位置。",
+      "immich-rank-sharpness":
+        "在决定保留哪张之前，查看几张近乎重复的照片中哪张细节最清晰。",
+      "dbeaver-copy-mermaid": "将可编辑的数据库关系图直接粘贴到 README 中。",
+      "ghostty-toggle-tabs":
+        "即使中间隔着六个其他标签页，也能直接在日志和 shell 之间切换。",
+      "zed-compare-syntax":
+        "在满是格式修改的文件中，准确找出被修改的那一个表达式。",
+      "zed-open-workspace":
+        "打开一个 VS Code 工作区文件，即可看到所有本地项目文件夹一起出现在 Zed 中。",
+      "code-server-vertical-tabs": "在垂直侧边栏中按编辑器组搜索已打开的文件。",
+      "mail-priority-inbox": "优先显示重要会话。",
+      "calendar-conflict-preview":
+        "查看哪些日程有冲突，并在保存前试试最多两个其他时间。",
+      "mail-split-pane": "左侧保留收件箱，右侧阅读所选会话。",
+      inbox: "查看哪些聊天需要回答、审阅计划或批准。",
+      "calendar-focus-blocks": "选择需要专注多久，然后在日历中找到空闲时间。",
+      "mail-compose-dock": "一边浏览收件箱，一边写草稿。",
+      "mail-unanswered-questions": "发现草稿还没有回答的问题。",
+      "calendar-meeting-briefs": "根据日程事件准备一份私密简报。",
+      "dbeaver-assistant": "就所选 SQL 提问，无需执行。",
+      "last-project":
+        "按 ⌘N 在当前或最近的项目中开始聊天。如果没有可用项目，请选择一个。",
+      "codeedit-review-changes":
+        "从菜单栏逐项查看代码变更，并标记已检查的内容。",
+      "ghostty-assistant-handoff":
+        "按 Cmd+Shift+A 复制终端历史记录文件的路径，或按 Cmd+Option+A 仅保存当前屏幕并复制路径。",
+      "ghostty-fix-this-error":
+        "选择一个错误并按 ⇧⌘I，向 Agent-Native 询问如何修复。",
+      "ghostty-natural-language-terminal":
+        "按 ⌘I 描述你的需求，并请 Agent-Native 给出一条 shell 命令。",
+      "lapce-review-changes": "从菜单栏逐项查看代码变更，并标记已检查的内容。",
+      "openclaw-prompt-preflight": "发送提示词前，先查看其中危险命令的警告。",
+      "openclaw-session-brief-export":
+        "将你的首个请求和最新消息的摘录复制为可编辑的交接内容。",
+      "opencode-diff-bookmarks":
+        "固定 diff 块以便稍后查看，并跟踪整个工作区中已审阅的文件。",
+      "zed-agent-tasks": "将所选代码连同文件名和行号一起保存，以便向助手提问。",
+      "code-server-ask-selection": "复制所选代码及其文件名，用于聊天提问。",
+      "code-server-modern-workbench":
+        "将工具栏移到侧边栏上方，并按 Cmd+K 向智能体询问所选代码。",
+      "dbeaver-query-studio":
+        "工具栏更小、行更紧凑并带条纹，可以查看更多 SQL 和结果。",
+      "zed-cursor-mode":
+        "使用 Cursor 的浅色和深色主题，以及熟悉的 VS Code 和 Cursor 快捷键。",
+      "code-server-route-comments":
+        "将 // @Claude 或 // @ChatGPT 审查备注转化为有针对性的编辑，并在应用前检查。",
     },
     modImages: {
       figcraft: {
@@ -616,6 +1079,9 @@ const zhCN = {
       },
     },
     freeAlternative: "{{product}} 的免费开源替代方案",
+    terminalInstall: "从终端安装",
+    getPaused: "我们正在修复 RAW 照片导致的崩溃，暂时无法获取。",
+    getPausedSaving: "我们正在修复 Mac 版应用的保存问题，暂时无法获取。",
     excalidrawIntro:
       "在共享白板上绘制流程图。添加 Tidy diagram 来对齐相连的图形，或将电子表格中的单元格粘贴为可编辑的表格。",
     otherAlternatives: "{{product}} 的其他替代方案",
@@ -633,8 +1099,6 @@ const zhCN = {
       appInfo: "免费下载 {{app}}，并通过 Agent-Native 进行自定义。",
       get: "在 Agent-Native 中获取",
       selectMod: "在 {{app}} 页面上的模组列表中选择“{{name}}”。",
-      narrationExample:
-        "特写图单独展示了 Narration 面板，使用的是示例字幕和模拟音频。",
       before: "修改前",
       after: "修改后",
       figcraft:
@@ -646,7 +1110,7 @@ const zhCN = {
       toolbarDiscussion: "为什么 Figma 用户希望把工具栏移到顶部",
       host: "{{app}} 的模组",
     },
-    storeName: "商店",
+    storeName: "应用和模组",
     discover: "发现",
     openInApp: "在应用中打开",
     openInAgentNative: "在 Agent-Native 中打开",
@@ -662,6 +1126,7 @@ const zhCN = {
     popularMods: "热门模组",
     searchMods: "搜索模组",
     viewMod: "查看模组",
+    linuxOnly: "仅限 Linux",
     overview: "概览",
     sort: "排序方式",
     category: "分类",
@@ -672,7 +1137,7 @@ const zhCN = {
     utilities: "浏览器和实用工具",
     develop: "开发工具",
     modsShelf: "免费模组",
-    title: "用你的 AI 智能体定制开源应用。",
+    title: "适应每个人的应用。",
     tagline:
       "免费开源应用，打造成你自己的样子。告诉你的 AI 智能体要改什么，或安装社区模组。可用你现有的 Claude 或 ChatGPT 套餐。",
     demo: "安装两个 FigCraft 模组，然后让 Claude 添加只编辑文字的工具。",
@@ -682,7 +1147,8 @@ const zhCN = {
       "使用 Agent-Native 框架，让人和智能体共享工具和数据，一起定制应用。",
     download: "下载 macOS 版",
     apps: "应用",
-    intro: "探索免费开源应用。",
+    reviews: "评测",
+    intro: "探索免费开源应用，任何部分都可以自定义。",
     search: "搜索应用",
     results: "结果",
     more: "更多应用",
@@ -738,7 +1204,7 @@ const zhCN = {
       photocraft: "编辑照片、蒙版和 PSD 图层。",
       vectorcraft: "绘制矢量图并调整路径。",
       filmcraft: "剪辑视频并调整颜色和声音。",
-      lightcraft: "处理 RAW 照片并调整光线和颜色。",
+      lightcraft: "处理照片并调整光线和颜色。",
       pdfcraft: "阅读、整理和保护 PDF。",
       effectcraft: "制作动态图形和视觉特效。",
       designcraft: "为印刷出版排版。",
@@ -750,7 +1216,7 @@ const zhCN = {
       texturecraft: "在 3D 模型上绘制纹理。",
       materialcraft: "创建程序化 3D 材质。",
       solidcraft: "创建参数化 3D 零件。",
-      notecraft: "导入 OneNote 文件。关闭标签页后更改会丢失。",
+      notecraft: "记笔记，画草图。页面会保留在应用内。",
       mailcraft: "离线浏览示例收件箱、日历和联系人。",
       artcraft: "用 AI 生成图片和视频。",
       anicraft: "制作二维矢量动画。",
@@ -763,10 +1229,11 @@ const zhCN = {
       mermaid: "将文字转换为流程图和时序图。",
       squoosh: "压缩图片并比较画质。",
       jsoncrack: "以交互图形式查看 JSON。",
+      "actual-budget": "制定每月预算，数据只留在你的电脑上。",
       stackedit: "编写 Markdown 并实时预览。",
       svgedit: "绘制图标并编辑 SVG。",
       jspaint: "用经典像素画笔绘画。",
-      graphviz: "渲染 DOT 图并导出图表。",
+      graphviz: "渲染 DOT 图，边输入边查看图表。",
       memos: "在私密笔记本中快速记录。",
       "open-webui": "在私密工作区中与你连接的 AI 模型聊天。",
       zen: "基于 Firefox 的浏览器，带工作区和分屏视图。",
@@ -879,6 +1346,22 @@ const zhCN = {
   feedback: {
     label: "反馈",
     placeholder: "告诉我们怎样能让这些文档更好。",
+    love: "用户喜欢",
+    miss: "用户希望有",
+    title: "用户对 {{name}} 的评价",
+    from: "来源： {{sources}}",
+    sourcesMethod: "方法与来源",
+    evidence: "查看用户反馈",
+    barPositive: "正面",
+    barMixed: "褒贬不一",
+    barNegative: "负面",
+    countedOne: "我们已计入一位用户的反馈。评分需要 {{reportsNeeded}} 条反馈。",
+    countedMany:
+      "我们已计入 {{count}} 位用户的反馈。评分需要 {{reportsNeeded}} 条反馈。",
+    reportsCount: "{{total}} 条反馈",
+    reportsCountOne: "{{total}} 条反馈",
+    noReports: "此样本中没有计入任何反馈。",
+    fewReports: "评分需要 {{reportsNeeded}} 条反馈。",
   },
   demoVideo: {
     visualPlanningAria: "Agent-Native 可视化规划演示",
@@ -1215,7 +1698,7 @@ const zhCN = {
       a2aHandoffs: "A2A 切换",
       humanHandoff: "人工切换",
       agentContext: "代理上下文",
-      durableResume: "持久的简历",
+      durableResume: "持久恢复",
       extensions: "扩展",
       sharingPrivacy: "分享与隐私",
       realTimeCollaboration: "实时协作",
@@ -1363,7 +1846,7 @@ const zhCN = {
       body: "Agent 和 UI 共享相同的能力。使用你自己的 LLM，并随处部署。",
     },
     footer: {
-      tagline: "你的应用应当适应你。",
+      tagline: "适应每个人的应用。",
       framework: "框架",
       resources: "资源",
       community: "社区",
@@ -2988,12 +3471,12 @@ const zhCN = {
     getVia: "通过 Agent-Native 获取",
     standard: "更喜欢标准版？",
     downloadFrom: "从 {{host}} 下载",
-    openListing: "打开 {{app}} 的商店页面",
+    openListing: "打开 {{app}} 的页面",
     backHere: "然后回到这里。",
     chooseInstaller: "选择安装包",
     openInstaller: "安装 Agent-Native",
     continueApp: "继续使用 {{app}}",
-    returnHere: "在商店的 {{app}} 页面上选择“获取”即可安装。",
+    returnHere: "在 {{app}} 页面上选择“获取”即可安装。",
     openApp: "在 Agent-Native 中打开 {{app}}",
     otherDownloads: "其他下载选项",
     chooseMac: "在 Mac 上打开苹果菜单，选择“关于本机”即可查看芯片型号。",
@@ -3009,7 +3492,7 @@ const zhCN = {
     emailLimit: "请求过于频繁。请稍后重试。",
     emailAddress: "邮箱地址",
     afterInstall: "安装后",
-    findApp: "在商店中查找 {{app}}",
+    findApp: "在“应用和模组”中查找 {{app}}",
     notAvailable: "暂不可用",
     cached: "正在显示已保存的版本 {{version}}。",
     getNotified: "接收通知",
@@ -3515,7 +3998,7 @@ const zhCN = {
     workspaceGovernance: "工作区治理",
     recurringJobs: "定期任务",
     automations: "自动化",
-    extensions: "扩展",
+    modYourApp: "为自己的应用制作模组",
     dataPrograms: "数据程序",
     multiAppWorkspaces: "多应用工作区",
     onboardingApiKeys: "入门与 API 密钥",
@@ -3625,13 +4108,20 @@ const zhCN = {
     formsIntegrations: "跨应用使用",
     docsComponents: "Docs Components",
     formsDevelopers: "开发者指南",
+    onThisPage: "本页内容",
+    apps: "应用",
+    sections: "章节",
+    sourcesAndGrading: "来源与评分依据",
+    license: "许可证",
+    credits: "致谢",
+    relatedLinks: "相关链接",
   },
   desktopHome: {
-    title: "你的应用应当{{word}}你。",
+    title: "{{word}}每个人的应用。",
     word: "适应",
     intro: "安装免费的开源应用，再用你自己的 AI 智能体或社区模组修改它们。",
     explore: "探索应用",
-    heroVideo: "Agent-Native Desktop 中，应用商店与智能体对话并排打开",
+    heroVideo: "Agent-Native Desktop 中，“应用和模组”与智能体对话并排打开",
     frictionTitle: "按你的喜好定制，随时保持最新。",
     frictionBody: "AI 智能体可以改代码，但配置、构建和更新仍然要你自己来。",
     onYourOwn: "靠你自己",
@@ -3648,11 +4138,11 @@ const zhCN = {
     pick: "选择",
     prompt: "提出需求",
     use: "使用",
-    appsTitle: "满满一商店的免费应用，随你无限定制。",
+    appsTitle: "免费应用，随你无限定制。",
     appsBody: "绘制设计草图、编辑照片、编写代码或浏览网页。",
     subscriptionTitle: "使用你已有的订阅",
     subscriptionBody:
-      "用 ChatGPT 订阅使用 Codex，或用 Claude 订阅使用 Claude Code。Agent-Native 还支持 Antigravity、Muse Code、Cursor、OpenCode 等。",
+      "用 ChatGPT 订阅使用 Codex，或用 Claude 订阅使用 Claude Code。Agent-Native 还支持 Antigravity、Muse Code、Grok Build、OpenCode 等。",
     changeTitle: "让智能体帮你修改",
     changeBody: "用自己的话描述需求，智能体就会直接在应用中完成修改。",
     changeVideo: "智能体根据对话请求修改 {{app}}",
@@ -3670,6 +4160,93 @@ const zhCN = {
     endBody: "因为没有两个人用应用的方式完全相同。",
     source: "Agent-Native Desktop {{link}}。",
     sourceLink: "免费且开源",
+  },
+  speed: {
+    separateTests:
+      "我们对 {{shared}} 测试了两次。它的评分来自与 {{other}} 的测试。{{extra}} 的评分来自与 {{shared}} 对比的单独测试。",
+  },
+  grades: {
+    app: "应用",
+    tableLabel: "各应用评分",
+    about: "关于这些评分",
+    notGraded: "未评分",
+    howWeGrade: "我们如何评分",
+    price: "价格",
+    customization: "自定义",
+    levelFullSource: "完整源代码",
+    levelExtensions: "扩展",
+    levelSettings: "设置",
+    notYetGraded: "尚未评分",
+    noLongerAvailable: "不再提供",
+    doesNotApply: "不适用",
+    reference: "基准应用",
+    referenceNote:
+      "基准应用（—）：我们以它自己的文件格式为标准来比较其他应用，因此它在“兼容性”一项没有字母评分。在“总体”中按满分（100）计算。",
+    borderline: "处于临界",
+    roundOmitted: "省略一轮计时",
+    rangeTo: "至",
+  },
+  col: {
+    overall: "总体",
+    features: "功能",
+    compatibility: "兼容性",
+    performance: "性能",
+    userFeedback: "用户反馈",
+    development: "开发",
+  },
+  status: {
+    notTested: "未测试",
+    notGraded: "未评分",
+    notCompared: "未比较",
+    cantTestYet: "尚无法测试",
+    tooFewReports: "反馈太少",
+    new: "新应用",
+    noDatedReleases: "无带日期的发布记录",
+    couldntCheck: "无法核查",
+    doesNotApply: "不适用",
+    noLongerAvailable: "不再提供",
+  },
+  section: {
+    interface: "各应用",
+    editorMods: "模组",
+    mods: "模组",
+    recommendation: "我们会切换吗？",
+    questions: "常见问题",
+    matrix: "功能",
+    fileCompatibility: "兼容性",
+    performance: "性能",
+    workflows: "工作流程",
+    prices: "价格",
+    reports: "用户反馈",
+    development: "开发",
+    customization: "自定义",
+    scoring: "我们如何评分",
+  },
+  prices: {
+    heading: "价格如何？",
+  },
+  features: {
+    showAllFeatures: "显示全部 {{count}} 个功能",
+    showAllTasks: "显示全部 {{count}} 项任务",
+    heading: "功能对比",
+    feature: "功能",
+    supported: "支持",
+    partial: "部分支持",
+    unavailable: "不支持",
+    unverified: "未验证",
+    withMod: "可用模组实现",
+    showSummary: "显示摘要",
+    seeFullReport: "查看完整报告",
+    permalink: "链接到此功能",
+    scroll: "左右滑动表格查看所有应用。",
+    method: "我们如何核实功能支持情况",
+    diagramTests: "图表库测试",
+    handsOn: "实际试用",
+    source: "来源",
+    mod: "模组",
+    additionalHeading: "额外功能",
+    showFirstFeatures: "显示前 {{limit}} 个功能",
+    showFirstTasks: "显示前 {{limit}} 个任务",
   },
 } satisfies PluralLocaleMessages;
 

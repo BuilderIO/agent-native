@@ -1,0 +1,536 @@
+diff --git a/crates/engine/src/io.rs b/crates/engine/src/io.rs
+index d23d11a..b0d6a09 100644
+--- a/crates/engine/src/io.rs
++++ b/crates/engine/src/io.rs
+@@ -146,13 +146,133 @@ fn mailbox_budget() -> std::sync::Arc<mailcraft_model::load_limit::Budget> {
+ }
+ 
+ /// Items a mailbox is read with in the browser: as many as a desktop program always allows.
+-#[cfg(target_arch = "wasm32")]
+-const WEB_ITEMS: usize = 250_000;
++pub const WEB_ITEMS: usize = 250_000;
+ 
+ /// Bytes of parsed values a mailbox is read with in the browser: 1 GiB (of a page's 4 GiB at
+ /// the most).
+-#[cfg(target_arch = "wasm32")]
+-const WEB_BYTES: u64 = 1 << 30;
++pub const WEB_BYTES: u64 = 1 << 30;
++
++/// Why serializing a mailbox into one self-contained file stopped.
++#[derive(Debug, PartialEq, Eq)]
++pub enum MailboxExportError {
++    /// The mailbox exceeds the open limits (`max_items` or `max_bytes`).
++    TooLarge,
++    /// JSON serialization failed.
++    Serialize(String),
++}
++
++/// Items charged to `mailcraft_model::load_limit::Budget` when `mb` is read back from JSON.
++pub fn mailbox_item_count(mb: &Mailbox) -> usize {
++    let mut total = 0usize;
++    let mut add = |n: usize| total = total.saturating_add(n);
++    add(mb.accounts.len());
++    add(mb.account_order.len());
++    add(mb.folders.len());
++    add(mb.messages.len());
++    add(mb.contacts.len());
++    add(mb.events.len());
++    add(mb.tasks.len());
++    add(mb.notes.len());
++    add(mb.journal.len());
++    add(mb.categories.len());
++    add(mb.junk_accounts.len());
++    for m in [&mb.account_categories] {
++        add(m.len());
++        for v in m.values() {
++            add(v.len());
++        }
++    }
++    for m in [&mb.server_categories, &mb.local_categories] {
++        add(m.len());
++        for v in m.values() {
++            add(v.len());
++        }
++    }
++    add(mb.synced_categories.len());
++    for v in mb.synced_categories.values() {
++        add(v.len());
++    }
++    add(mb.category_renames.len());
++    for v in mb.category_renames.values() {
++        add(v.len());
++    }
++    add(mb.category_sweeps.len());
++    for v in mb.category_sweeps.values() {
++        add(v.len());
++    }
++    total
++}
++
++/// Estimated parsed-value and content footprint of `mb` against `load_limit::Budget`'s byte cap.
++pub fn mailbox_parsed_bytes(mb: &Mailbox) -> u64 {
++    fn slot<T>() -> u64 {
++        (std::mem::size_of::<T>() as u64).saturating_mul(2).saturating_add(16)
++    }
++    fn map_entry<T>() -> u64 {
++        slot::<Id>().saturating_add(slot::<std::sync::Arc<T>>()).saturating_add(std::mem::size_of::<T>() as u64)
++    }
++    let mut total = std::mem::size_of::<Mailbox>() as u64;
++    let mut add = |n: u64| total = total.saturating_add(n);
++    add((mb.accounts.len() as u64).saturating_mul(slot::<mailcraft_model::Account>()));
++    add((mb.folders.len() as u64).saturating_mul(slot::<mailcraft_model::Folder>()));
++    add((mb.contacts.len() as u64).saturating_mul(map_entry::<mailcraft_model::Contact>()));
++    add((mb.events.len() as u64).saturating_mul(map_entry::<mailcraft_model::Event>()));
++    add((mb.tasks.len() as u64).saturating_mul(map_entry::<mailcraft_model::Task>()));
++    add((mb.notes.len() as u64).saturating_mul(map_entry::<mailcraft_model::Note>()));
++    add((mb.journal.len() as u64).saturating_mul(map_entry::<mailcraft_model::JournalEntry>()));
++    add((mb.categories.len() as u64).saturating_mul(slot::<mailcraft_model::Category>()));
++    add((mb.rules.len() as u64).saturating_mul(slot::<mailcraft_model::Rule>()));
++    add((mb.signatures.len() as u64).saturating_mul(slot::<mailcraft_model::Signature>()));
++    for m in mb.messages.values() {
++        add(map_entry::<mailcraft_model::Message>());
++        add((m.headers.len() as u64).saturating_mul(slot::<(String, String)>()));
++        let addrs = m.to.len().saturating_add(m.cc.len()).saturating_add(m.bcc.len()).saturating_add(m.reply_to.len()) as u64;
++        add(addrs.saturating_mul(slot::<mailcraft_model::Address>()));
++        add((m.attachments.len() as u64).saturating_mul(slot::<mailcraft_model::Attachment>()));
++        add((m.categories.len().saturating_add(m.references.len()) as u64).saturating_mul(slot::<String>()));
++        add(m.body.text.len() as u64);
++        add(m.body.html.as_ref().map_or(0, String::len) as u64);
++        add(m.hidden_text.len() as u64);
++        for a in &m.attachments {
++            add(a.size() as u64);
++        }
++    }
++    total
++}
++
++/// The mailbox as one self-contained file, verified against the same item and byte limits
++/// enforced when opening it back (`WEB_ITEMS`, `WEB_BYTES`).
++pub fn write_mailbox_within(mb: &Mailbox, max_items: usize, max_bytes: u64) -> Result<Vec<u8>, MailboxExportError> {
++    struct Limited {
++        out: Vec<u8>,
++        limit: u64,
++        exceeded: bool,
++    }
++    impl std::io::Write for Limited {
++        fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
++            let next = (self.out.len() as u64).saturating_add(buf.len() as u64);
++            if next > self.limit {
++                self.exceeded = true;
++                return Err(std::io::Error::other("too large"));
++            }
++            self.out.extend_from_slice(buf);
++            Ok(buf.len())
++        }
++        fn flush(&mut self) -> std::io::Result<()> {
++            Ok(())
++        }
++    }
++    let disk = mb.for_disk();
++    if mailbox_item_count(&disk) > max_items || mailbox_parsed_bytes(&disk) > max_bytes {
++        return Err(MailboxExportError::TooLarge);
++    }
++    let mut writer = Limited { out: Vec::new(), limit: max_bytes, exceeded: false };
++    match serde_json::to_writer(&mut writer, &*disk) {
++        Ok(()) => Ok(writer.out),
++        Err(_) if writer.exceeded => Err(MailboxExportError::TooLarge),
++        Err(e) => Err(MailboxExportError::Serialize(e.to_string())),
++    }
++}
+ 
+ /// The mailbox as one self-contained file: everything in it, attachments as base64.
+ pub fn write_mailbox(mb: &Mailbox) -> Result<Vec<u8>, String> {
+diff --git a/crates/ui-egui/src/backstage.rs b/crates/ui-egui/src/backstage.rs
+index f1b6ba1..30c6360 100644
+--- a/crates/ui-egui/src/backstage.rs
++++ b/crates/ui-egui/src/backstage.rs
+@@ -690,6 +690,22 @@ fn download_in_full(app: &mut MailApp, ui: &mut Ui, a: &mailcraft_model::Account
+     ui.add_space(8.0);
+ }
+ 
++pub(crate) fn run_save_out(app: &mut MailApp, command: &str) {
++    let before = app.status_msg.take();
++    if app.run(command, json!({})).is_err() {
++        if app.status_msg.is_none() {
++            let msg = match command {
++                "file.saveAs" => tl!("Couldn't save the mailbox."),
++                "file.print" => tl!("Couldn't print the selected messages."),
++                _ => tl!("Couldn't save the file."),
++            };
++            app.status(msg);
++        }
++    } else if app.status_msg.is_none() {
++        app.status_msg = before;
++    }
++}
++
+ fn open(app: &mut MailApp, ui: &mut Ui, t: &Tokens) {
+     heading(ui, tl!("Open & Export"), t);
+     section(ui, tl!("Bring in"), t);
+@@ -730,7 +746,7 @@ fn open(app: &mut MailApp, ui: &mut Ui, t: &Tokens) {
+     ];
+     for (icon, title, text, command) in save_out {
+         if tile(ui, icon, title, text, t) {
+-            let _ = app.run(command, json!({}));
++            run_save_out(app, command);
+         }
+     }
+     section(ui, tl!("Start over"), t);
+diff --git a/crates/ui-egui/src/files.rs b/crates/ui-egui/src/files.rs
+index d1f029b..308991d 100644
+--- a/crates/ui-egui/src/files.rs
++++ b/crates/ui-egui/src/files.rs
+@@ -85,7 +85,9 @@ fn export_name(app: &MailApp, id: &str, params: &Value) -> Option<String> {
+     let clean = mailcraft_engine::opening::export_name;
+     Some(match id {
+         "file.saveAs" => format!("mailbox.{}", mailcraft_engine::io::MAILBOX_EXT),
+-        "file.save" if s.path.is_none() && app.services.persist.is_none() => format!("mailbox.{}", mailcraft_engine::io::MAILBOX_EXT),
++        "file.save" if s.path.is_none() && (app.services.download.is_some() || app.services.persist.is_none()) => {
++            format!("mailbox.{}", mailcraft_engine::io::MAILBOX_EXT)
++        }
+         // The message named (a Save As that waited for its download names it), else the selected,
+         // by the name the command gives it.
+         "file.exportMessage" => {
+@@ -166,6 +168,9 @@ pub(crate) fn intercept(app: &mut MailApp, id: &str, params: &Value) -> Option<R
+     }
+     let name = export_name(app, id, params)?;
+     if app.services.download.is_some() {
++        if matches!(id, "file.save" | "file.saveAs") {
++            return Some(download_mailbox(app));
++        }
+         return Some(download(app, id, params.clone()));
+     }
+     // No way to ask: let the command answer with its bytes (scripts, tests).
+@@ -173,6 +178,68 @@ pub(crate) fn intercept(app: &mut MailApp, id: &str, params: &Value) -> Option<R
+     Some(ask(app, FileDialogRequest::Save { name }, AfterPick::Export { command: id.to_string(), params: params.clone() }))
+ }
+ 
++/// Save every changed open compose draft and hand the whole mailbox directly to the browser
++/// download without base64 copies, checking the web open limits first.
++fn download_mailbox(app: &mut MailApp) -> Result<Value, String> {
++    download_mailbox_within(app, mailcraft_engine::io::WEB_ITEMS, mailcraft_engine::io::WEB_BYTES)
++}
++
++fn download_mailbox_within(app: &mut MailApp, max_items: usize, max_bytes: u64) -> Result<Value, String> {
++    let due: Vec<u64> = app
++        .session
++        .all_composing()
++        .filter(|c| c.dirty || mailcraft_engine::cmd::compose::draft_gone(&app.session, c))
++        .map(|c| c.id)
++        .collect();
++    for compose in due {
++        if app.session.save_in_background(compose).is_err() {
++            let msg = tl!("Couldn't save an open draft before saving the mailbox.").to_string();
++            app.status(msg.clone());
++            return Err(msg);
++        }
++    }
++    let needs_load = app.session.mailbox.messages.values().any(|m| !m.is_loaded() || !m.header_block.is_loaded());
++    let loaded = if needs_load {
++        match app.session.loaded_mailbox() {
++            Ok(mb) => Some(mb),
++            Err(_) => {
++                let msg = tl!("Couldn't prepare the mailbox file to save.").to_string();
++                app.status(msg.clone());
++                return Err(msg);
++            }
++        }
++    } else {
++        None
++    };
++    let mb = loaded.as_ref().unwrap_or(&app.session.mailbox);
++    let bytes = match mailcraft_engine::io::write_mailbox_within(mb, max_items, max_bytes) {
++        Ok(bytes) => bytes,
++        Err(mailcraft_engine::io::MailboxExportError::TooLarge) => {
++            let msg = tl!("This mailbox is too large to save as one file.").to_string();
++            app.status(msg.clone());
++            return Err(msg);
++        }
++        Err(mailcraft_engine::io::MailboxExportError::Serialize(_)) => {
++            let msg = tl!("Couldn't prepare the mailbox file to save.").to_string();
++            app.status(msg.clone());
++            return Err(msg);
++        }
++    };
++    let name = format!("mailbox.{}", mailcraft_engine::io::MAILBOX_EXT);
++    let Some(save) = &app.services.download else {
++        let msg = tl!("Couldn't hand the mailbox file over for saving.").to_string();
++        app.status(msg.clone());
++        return Err(msg);
++    };
++    if save(&name, &bytes).is_err() {
++        let msg = tl!("Couldn't hand the mailbox file over for saving.").to_string();
++        app.status(msg.clone());
++        return Err(msg);
++    }
++    app.status(crate::i18n::fmt(tl!("Handed {name} over for saving."), &[("name", &name)]));
++    Ok(json!({"name": name, "bytes": bytes.len(), "handedOff": true}))
++}
++
+ /// Run an export without a path and hand its bytes to the browser.
+ fn download(app: &mut MailApp, id: &str, params: Value) -> Result<Value, String> {
+     let r = app.execute(id, params)?;
+@@ -990,3 +1057,6 @@ mod tests {
+         assert_eq!(decode("***"), None);
+     }
+ }
++
++#[cfg(test)]
++mod save_mailbox_tests;
+diff --git a/crates/ui-egui/src/files/save_mailbox_tests.rs b/crates/ui-egui/src/files/save_mailbox_tests.rs
+new file mode 100644
+index 0000000..f714289
+--- /dev/null
++++ b/crates/ui-egui/src/files/save_mailbox_tests.rs
+@@ -0,0 +1,251 @@
++// SPDX-FileCopyrightText: MailCraft contributors
++// SPDX-License-Identifier: MIT OR Apache-2.0
++
++use std::sync::{Arc, Mutex};
++
++use mailcraft_engine::Session;
++use mailcraft_model::FolderKind;
++use serde_json::json;
++
++use crate::{MailApp, Services};
++
++const NOW: i64 = 1_791_993_600;
++
++fn web_app_with_downloads() -> (MailApp, Arc<Mutex<Vec<(String, Vec<u8>)>>>) {
++    let downloads: Arc<Mutex<Vec<(String, Vec<u8>)>>> = Arc::new(Mutex::new(Vec::new()));
++    let capture = downloads.clone();
++    let services = Services {
++        download: Some(Box::new(move |name, bytes| {
++            capture.lock().unwrap().push((name.to_string(), bytes.to_vec()));
++            Ok(())
++        })),
++        persist: Some(Box::new(|_bytes| Ok(()))),
++        ..Services::default()
++    };
++    let mailbox = mailcraft_engine::sample::mailbox(NOW, 0);
++    let session = Session::at(mailbox, NOW, 0);
++    let mut app = MailApp::new(session, services);
++    app.session.driver.set_auto_sync(false);
++    (app, downloads)
++}
++
++#[test]
++fn web_save_and_save_as_include_open_drafts_attachments_and_full_mailbox() {
++    let (mut app, downloads) = web_app_with_downloads();
++
++    // First open draft: put aside after a second opens, then edited again so both are dirty.
++    let first = app.run("mail.new", json!({})).unwrap()["compose"].as_u64().unwrap();
++    app.run(
++        "compose.set",
++        json!({
++            "compose": first,
++            "to": "priya@lumen.example",
++            "subject": "First open draft",
++            "body": "Initial text of first draft."
++        }),
++    )
++    .unwrap();
++
++    // Second open draft with recipients and a binary attachment, saved immediately without waiting 5 minutes.
++    let second = app.run("mail.new", json!({})).unwrap()["compose"].as_u64().unwrap();
++    let attachment_bytes: Vec<u8> = vec![0x89, 0x50, 0x4e, 0x47, 0x00, 0xfe, 0xed, 0xfa, 0xce, 0x42];
++    app.run(
++        "compose.set",
++        json!({
++            "compose": second,
++            "to": "maya@lumen.example",
++            "cc": "tomas@lumen.example",
++            "subject": "Draft with attachment",
++            "body": "Latest unsaved body text written right before Save Mailbox As."
++        }),
++    )
++    .unwrap();
++    app.run(
++        "compose.attach",
++        json!({
++            "compose": second,
++            "name": "diagram.bin",
++            "mime": "application/octet-stream",
++            "data": super::encode(&attachment_bytes)
++        }),
++    )
++    .unwrap();
++
++    // Edit the first open draft again so BOTH open drafts have unsaved changes at export time.
++    app.run(
++        "compose.set",
++        json!({
++            "compose": first,
++            "body": "Updated text of first draft right before Save Mailbox As."
++        }),
++    )
++    .unwrap();
++
++    app.run("file.saveAs", json!({})).unwrap();
++    app.run("file.save", json!({})).unwrap();
++
++    // Browser handoff never marks the mailbox saved and never claims "Downloaded".
++    assert!(app.session.dirty);
++    let status = app.status_msg.as_ref().map(|(s, _)| s.as_str()).unwrap_or("");
++    assert!(!status.contains("Downloaded"), "status must not claim Downloaded: {status:?}");
++    assert_eq!(status, "Handed mailbox.mailcraft over for saving.");
++
++    let captured = downloads.lock().unwrap();
++    assert_eq!(captured.len(), 2, "both Save Mailbox As and Save Mailbox must trigger a browser download");
++
++    let expected = app.session.mailbox.for_disk();
++    assert!(!expected.folders.is_empty());
++    assert!(!expected.contacts.is_empty());
++    assert!(!expected.rules.is_empty());
++    assert!(!expected.calendars.is_empty());
++    assert!(!expected.events.is_empty());
++    assert!(!expected.tasks.is_empty());
++
++    for (name, bytes) in captured.iter() {
++        assert_eq!(name, "mailbox.mailcraft");
++        let reopened = mailcraft_engine::io::read_mailbox(bytes).expect("downloaded .mailcraft must reopen");
++
++        // Compare full mailbox structures: folders, contacts, rules, calendar events & tasks, messages.
++        assert_eq!(reopened.folders, expected.folders);
++        assert_eq!(reopened.contacts, expected.contacts);
++        assert_eq!(reopened.rules, expected.rules);
++        assert_eq!(reopened.calendars, expected.calendars);
++        assert_eq!(reopened.events, expected.events);
++        assert_eq!(reopened.tasks, expected.tasks);
++        assert_eq!(reopened.messages.len(), expected.messages.len());
++
++        // Verify both open drafts round-tripped with exact text, recipients, and attachment bytes.
++        let drafts_folder = reopened.folders.iter().find(|f| f.kind == FolderKind::Drafts).unwrap().id;
++        let first_draft = reopened
++            .messages
++            .values()
++            .find(|m| m.folder == drafts_folder && m.draft && m.subject == "First open draft")
++            .expect("first open draft must be saved into exported mailbox");
++        assert_eq!(first_draft.body.text, "Updated text of first draft right before Save Mailbox As.");
++        assert_eq!(first_draft.to.iter().map(|a| a.email.as_str()).collect::<Vec<_>>(), vec!["priya@lumen.example"]);
++
++        let second_draft = reopened
++            .messages
++            .values()
++            .find(|m| m.folder == drafts_folder && m.draft && m.subject == "Draft with attachment")
++            .expect("second open draft must be saved into exported mailbox");
++        assert_eq!(second_draft.body.text, "Latest unsaved body text written right before Save Mailbox As.");
++        assert_eq!(second_draft.to.iter().map(|a| a.email.as_str()).collect::<Vec<_>>(), vec!["maya@lumen.example"]);
++        assert_eq!(second_draft.cc.iter().map(|a| a.email.as_str()).collect::<Vec<_>>(), vec!["tomas@lumen.example"]);
++        let att = second_draft.attachments.iter().find(|a| a.name == "diagram.bin").expect("draft attachment missing");
++        assert_eq!(att.data.as_slice(), attachment_bytes.as_slice());
++
++        // Verify existing sample message attachments round-trip byte-for-byte too.
++        for (id, orig) in &expected.messages {
++            let got = reopened.message(*id).expect("missing message after reopen");
++            assert_eq!(got.subject, orig.subject);
++            assert_eq!(got.body.text, orig.body.text);
++            assert_eq!(got.attachments.len(), orig.attachments.len());
++            for (g, o) in got.attachments.iter().zip(&orig.attachments) {
++                assert_eq!(g.name, o.name);
++                assert_eq!(g.data.as_slice(), o.data.as_slice());
++            }
++        }
++    }
++}
++
++#[test]
++fn open_draft_save_failure_stops_export_with_fixed_status() {
++    let (mut app, downloads) = web_app_with_downloads();
++    app.run("mail.new", json!({})).unwrap();
++    app.run(
++        "compose.set",
++        json!({
++            "subject": "CONFIDENTIAL_SUBJECT_991",
++            "body": "CONFIDENTIAL_BODY_992"
++        }),
++    )
++    .unwrap();
++    // Removing Drafts makes compose.saveDraft fail.
++    app.session.mailbox.folders.retain(|f| f.kind != FolderKind::Drafts);
++
++    let err = app.run("file.saveAs", json!({})).unwrap_err();
++    assert_eq!(err, "Couldn't save an open draft before saving the mailbox.");
++    assert!(downloads.lock().unwrap().is_empty(), "must not start download when open draft save fails");
++    let status = app.status_msg.as_ref().map(|(s, _)| s.as_str()).unwrap_or("");
++    assert_eq!(status, "Couldn't save an open draft before saving the mailbox.");
++    assert!(!status.contains("CONFIDENTIAL_SUBJECT_991"));
++    assert!(!status.contains("CONFIDENTIAL_BODY_992"));
++}
++
++#[test]
++fn over_item_and_byte_limits_refused_before_download() {
++    let (mut app, downloads) = web_app_with_downloads();
++
++    // 1. Item-count check matches read_mailbox's real 250,000-item budget.
++    let baseline = mailcraft_engine::io::mailbox_item_count(&app.session.mailbox);
++    let over = mailcraft_engine::io::WEB_ITEMS - baseline + 1;
++    app.session.mailbox.account_order = vec![1; over];
++    assert!(mailcraft_engine::io::mailbox_item_count(&app.session.mailbox) > mailcraft_engine::io::WEB_ITEMS);
++
++    let err = app.run("file.saveAs", json!({})).unwrap_err();
++    assert_eq!(err, "This mailbox is too large to save as one file.");
++    assert!(downloads.lock().unwrap().is_empty(), "oversized mailbox must be refused before download");
++    assert_eq!(
++        app.status_msg.as_ref().map(|(s, _)| s.as_str()),
++        Some("This mailbox is too large to save as one file.")
++    );
++    // Confirm read_mailbox itself rejects that same mailbox under the web budget.
++    let raw = mailcraft_engine::io::write_mailbox(&app.session.mailbox).unwrap();
++    let budget = mailcraft_model::load_limit::Budget::new(mailcraft_engine::io::WEB_ITEMS, mailcraft_engine::io::WEB_BYTES);
++    assert!(mailcraft_model::load_limit::read_json::<mailcraft_model::Mailbox>(&raw, &budget).is_err());
++
++    // 2. Byte-limit check refuses before download as well.
++    app.session.mailbox.account_order.clear();
++    let err = super::download_mailbox_within(&mut app, mailcraft_engine::io::WEB_ITEMS, 64).unwrap_err();
++    assert_eq!(err, "This mailbox is too large to save as one file.");
++    assert!(downloads.lock().unwrap().is_empty(), "over-byte mailbox must be refused before download");
++    assert_eq!(
++        app.status_msg.as_ref().map(|(s, _)| s.as_str()),
++        Some("This mailbox is too large to save as one file.")
++    );
++}
++
++#[test]
++fn download_error_and_backstage_error_show_fixed_sentences_without_leaks() {
++    let services = Services {
++        download: Some(Box::new(|_name, _bytes| {
++            Err("/Users/alice/Private/tax-2026.mailcraft: SECRET_SUBJECT_123".into())
++        })),
++        persist: Some(Box::new(|_bytes| Ok(()))),
++        ..Services::default()
++    };
++    let mut app = MailApp::new(Session::at(mailcraft_engine::sample::mailbox(NOW, 0), NOW, 0), services);
++    app.session.driver.set_auto_sync(false);
++    app.session.dirty = true;
++
++    let err = app.run("file.saveAs", json!({})).unwrap_err();
++    assert_eq!(err, "Couldn't hand the mailbox file over for saving.");
++    assert!(app.session.dirty, "failed download must never mark mailbox saved");
++    let status = app.status_msg.as_ref().map(|(s, _)| s.as_str()).unwrap_or("");
++    assert_eq!(status, "Couldn't hand the mailbox file over for saving.");
++    assert!(!status.contains("/Users/alice"));
++    assert!(!status.contains("SECRET_SUBJECT_123"));
++    assert!(!status.contains("Downloaded"));
++
++    // Backstage save_out never forwards raw engine error text (which may include subject or path).
++    let first_id = *app.session.mailbox.messages.keys().next().unwrap();
++    app.session.sel.messages = vec![first_id];
++    app.status_msg = None;
++    crate::backstage::run_save_out(&mut app, "file.exportMessage");
++    let status = app.status_msg.as_ref().map(|(s, _)| s.as_str()).unwrap_or("");
++    assert_eq!(status, "Couldn't save the file.");
++    assert!(!status.contains("/Users/alice"));
++    assert!(!status.contains("SECRET_SUBJECT_123"));
++}
++
++#[test]
++fn native_and_script_save_as_without_path_keeps_upstream_refusal() {
++    // No browser download and no native file dialog (headless / script / CLI): keep upstream "missing path".
++    let mut app = MailApp::new(Session::at(mailcraft_engine::sample::mailbox(NOW, 0), NOW, 0), Services::default());
++    app.session.driver.set_auto_sync(false);
++    let err = app.run("file.saveAs", json!({})).unwrap_err();
++    assert!(err.contains("`path` (string) is required"), "expected upstream path refusal, got: {err:?}");
++    let exec_err = app.execute("file.saveAs", json!({})).unwrap_err();
++    assert!(exec_err.contains("`path` (string) is required"), "expected upstream path refusal from execute, got: {exec_err:?}");
++}

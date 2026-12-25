@@ -477,7 +477,7 @@ export default defineEventHandler(async (event: H3Event) => {
       }
 
       const copy =
-        !download && canViewWhileRedacting(role)
+        !download && !granted && canViewWhileRedacting(role)
           ? null
           : await viewerCopyFor(gateId, gate.editsJson, gate.ownerEmail);
       if (copy && (copy.state !== "ready" || clipId)) {

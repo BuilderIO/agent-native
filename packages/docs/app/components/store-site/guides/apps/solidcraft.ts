@@ -7,15 +7,15 @@ export const solidcraft: AppGuide = {
   path: "/apps/reviews/solidcraft/",
   title: "SolidCraft review: A free 3D design app compared with SOLIDWORKS",
   description:
-    "SolidCraft suits new parts for 3D printing. Keep SOLIDWORKS if you need to edit existing sketches and assemblies or plan machining.",
+    "SolidCraft is a free, open-source CAD app for designing new parts to print. Editing existing SOLIDWORKS sketches and assemblies, and planning machining, are where it stops.",
   edition:
     "Reviewed December 2026 · SolidCraft 0.69.1 documentation and user reports",
   choice: "A free, open-source SOLIDWORKS alternative for new parts",
   reason:
-    "SolidCraft documents tools for designing parts to print. **Keep the original SOLIDWORKS files if you need to edit their sketches or mates.**",
+    "SolidCraft documents tools for designing parts to print. Its own sketches can be revised, while a STEP copy from SOLIDWORKS leaves sketches and mates behind.",
   verdict: {
     intro:
-      "Suppose you need to move a hole in a bracket. **The file you start with determines what you can edit.** SolidCraft lets you revise its own sketches, but a STEP copy from SOLIDWORKS leaves the original sketch behind.",
+      "**SolidCraft is easiest to justify for a part you design yourself.** Its guide describes editable sketches and printable exports. If a supplier sends you a SOLIDWORKS assembly, first check whether you can finish the job without its original constraints.",
     good: [
       "**Prepare a part for a slicer.** SolidCraft’s file guide lists STL and 3MF export. Check the dimensions in your slicer before you print.",
       "**Give the shop a drawing.** SolidCraft documents drawing sheets with several views and dimensions.",
@@ -27,6 +27,7 @@ export const solidcraft: AppGuide = {
       "**You’ll need another tool for milling.** SolidCraft lists machining on its roadmap. SOLIDWORKS includes basic milling with a subscription.",
     ],
   },
+  opensWithClip: true,
   slides: [],
   headline: "Which SOLIDWORKS shortcuts carry over?",
   body: "SolidCraft’s shortcut guide says the SolidWorks keyboard profile changes just one key. **F fits the model on screen** instead of rounding an edge. The view shortcuts from Ctrl+1 to Ctrl+8 already match.",
@@ -38,9 +39,45 @@ export const solidcraft: AppGuide = {
     "**What happens after you model the part?** SolidCraft’s documentation lists a built-in workspace for rendering. SOLIDWORKS lists photorealistic rendering on Professional and Premium. For machining, SOLIDWORKS includes basic milling with a subscription, while SolidCraft lists it on its roadmap.",
   compatibility: {
     heading: "Can I bring my SOLIDWORKS parts with me?",
-    body: "**Save a STEP copy while you still have SOLIDWORKS.** SolidCraft’s documentation says you can add features to the imported shape. You won’t have the sketches that set the original dimensions or the mates that let parts move together.\n\nSolidCraft’s import guide says the parts of an imported assembly start out locked together. Unlock the parts and add joints where you need movement. Check for open surfaces, too. SolidCraft says its interference checks skip them.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Keep the SOLIDWORKS original; work from a STEP copy in SolidCraft.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Native SOLIDWORKS part or assembly in",
+          cells: [
+            { status: "missing", text: "No native reader listed" },
+            "SolidCraft’s file guide lists no way to open .sldprt or .sldasm files. Save a STEP copy while you still have SOLIDWORKS.",
+          ],
+        },
+        {
+          app: "STEP copy in, then edit",
+          cells: [
+            { status: "partial", text: "Shape editable, history left behind" },
+            "Features can be added to the imported shape. The original sketches and mates don’t come across. Parts of an assembly start out locked together, so unlock them and add joints where you need movement.",
+          ],
+        },
+        {
+          app: "Part out for printing (STL/3MF)",
+          cells: [
+            { status: "verified", text: "Export listed" },
+            "SolidCraft’s file guide lists STL and 3MF export. Check dimensions in your slicer before printing.",
+          ],
+        },
+        {
+          app: ".sc file from the web version (Mac)",
+          cells: [
+            { status: "verified", text: "Reopens as solid body" },
+            "In Agent-Native, ⌘S keeps the design inside SolidCraft. Choose File > Download design to save a .sc file on your Mac. We reopened ours and saw the solid body we’d made.",
+          ],
+        },
+      ],
+    },
+    body: "**Check imported parts for open surfaces.** SolidCraft says its interference checks skip them.",
     evidence: {
-      label: "See which files SolidCraft opens and saves",
+      label: "See which files SolidCraft can import and export",
       href: "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",
     },
   },
@@ -48,16 +85,16 @@ export const solidcraft: AppGuide = {
     {
       kind: "story",
       id: "build-with-ai",
-      heading: "Can AI build a part for me?",
+      heading: "How much modeling can you hand to an AI assistant?",
       blocks: [
         {
           text: [
-            "SolidCraft’s ",
+            "**Treat the assistant as a starting point for a design.** One user reports turning a sketch and a short description into a model with Codex. SolidCraft’s ",
             {
               text: "desktop guide",
               href: "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/agent-chat.md",
             },
-            " says you can connect Claude Code, Codex or a local model. **You can undo a whole request at once.** One user described turning a photo of a pencil sketch and a paragraph into a model with Codex.",
+            " lists Claude Code, Codex and local models, and says you can undo an entire request. We haven’t checked the resulting geometry ourselves.",
           ],
         },
       ],
@@ -65,11 +102,11 @@ export const solidcraft: AppGuide = {
     {
       kind: "story",
       id: "3d-printing",
-      heading: "How do I send the part to a printer?",
+      heading: "Can you keep a print job on your own computer?",
       blocks: [
         {
           text: [
-            "**Save an STL or 3MF file and open it in your slicer.** SolidCraft’s ",
+            "**Yes. Export an STL or 3MF file and open it in your own slicer.** Check the dimensions there before printing. SolidCraft’s ",
             {
               text: "file guide",
               href: "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",
@@ -83,14 +120,14 @@ export const solidcraft: AppGuide = {
   takeaway:
     "**Try SolidCraft for new parts you plan to print.** Start with an enclosure or bracket, change a dimension and check the drawing before sending it out. For hobby projects, SOLIDWORKS also offers a $48 yearly Makers edition. Commercial SOLIDWORKS can’t open native Makers files.\n\n**Keep SOLIDWORKS if customers need to revise your sketches or assemblies.** A STEP copy leaves the design history behind. If you need to plan cuts for a mill, SOLIDWORKS includes basic milling with a subscription. FreeCAD is a free option for that job.",
   feedback:
-    "We compared the makers’ documentation for SolidCraft 0.69.1 and SOLIDWORKS Design Standard. We relied on those guides for features and file support. SOLIDWORKS sets the standard for its own files, so we didn't measure its A for compatibility. User feedback for SOLIDWORKS comes from Hacker News, and for SolidCraft from Hacker News and Linux app store reviews. SolidCraft’s bug tracker doesn’t count. Last updated December 2026.",
+    "We compared the makers’ documentation for SolidCraft 0.69.1 and SOLIDWORKS Design Standard. We relied on those guides for features and file support. SOLIDWORKS is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall. Each app’s user feedback sources are listed with its reports. SolidCraft’s bug tracker doesn’t count. Last updated December 2026.",
   original: "solidworks",
   studies: {},
   notes: {
     "solidworks-files":
       "SolidCraft’s file guide lists no native SLDPRT or SLDASM reader. Ask for a STEP copy.",
     "ai-assistant":
-      "SolidCraft documents a desktop chat panel that uses your own assistant. Users report modeling with AI in SolidCraft. We haven’t tried it. SOLIDWORKS says its assistant turns prompts and images into geometry. Its examples include adding holes from a description and turning STEP and IGES files into editable parts, but we couldn’t confirm that it builds a whole part from a description.",
+      "SolidCraft documents a desktop chat panel that uses your own assistant. Modeling with AI is reported by users. It is untested here. SOLIDWORKS says its assistant turns prompts and images into geometry. Its examples include adding holes from a description and turning STEP and IGES files into editable parts, but we couldn’t confirm that it builds a whole part from a description.",
     machining:
       "SOLIDWORKS includes basic milling with a subscription and sells more advanced machining separately. SolidCraft lists machining as planned.",
     "product-renders":
@@ -136,7 +173,7 @@ export const solidcraft: AppGuide = {
     ],
     [
       "Why does Windows warn me when I install SolidCraft?",
-      "**SolidCraft’s release notes say its Windows build is unsigned** in version 0.69.1. If your company blocks unsigned apps, the web version needs no installation.",
+      "**The Windows build is unsigned** in version 0.69.1. If your company blocks unsigned apps, the web version needs no installation.",
       "SolidCraft’s downloads and install notes",
       "https://github.com/tangency-labs/solidcraft/releases/tag/v0.69.1",
     ],
@@ -196,6 +233,11 @@ export const solidcraft: AppGuide = {
           href: "https://news.ycombinator.com/item?id=50499306",
         },
       ],
+    },
+  ],
+  credits: [
+    {
+      text: "SOLIDWORKS picture: This needs the Premium plan, $4,716 a year.",
     },
   ],
 };

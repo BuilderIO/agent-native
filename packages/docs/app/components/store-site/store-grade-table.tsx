@@ -1,13 +1,19 @@
+import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
 import { IconArrowDown } from "@tabler/icons-react";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 
-import { options, prices } from "./store-comparison-sources";
+import {
+  customizationGrades,
+  options,
+  priceGrade,
+  prices,
+} from "./store-comparison-sources";
 import type { App } from "./store-content";
 import { development } from "./store-development";
 import { appIcon, EvenIcon } from "./store-even-icon";
 import type { Fieldwork } from "./store-fieldwork";
 import { guideScore } from "./store-file-results";
-import { Grade } from "./store-grade";
+import { Grade, gradeColors, gradeStatusLabel } from "./store-grade";
 import { GradeLink, type gradePanels } from "./store-grade-preview";
 import { validSeries } from "./store-performance-reading";
 import { GuideQuestion } from "./store-question-columns";
@@ -19,23 +25,37 @@ import {
   originalValues,
   overallValue,
   pendingText,
+  type GradeTextCopy,
   type GradeValue,
   type OriginalScores,
   type ProductGrades,
   type RankingRows,
 } from "./store-scoring";
 
-const copy = {
-  app: "App",
-  table: "Grades for each app",
-  reasons: "Why some grades are missing",
-  method: "How we grade",
-  columns: [...gradeColumns, "Price", "Customization"],
-  levels: {
-    source: "Full source",
-    extensions: "Extensions",
-    settings: "Settings",
-  } as Record<string, string>,
+const columnKeys = [...gradeColumns, "Price", "Customization"];
+export const columnTextKeys: Record<string, string> = {
+  Overall: "col.overall",
+  Features: "col.features",
+  Compatibility: "col.compatibility",
+  Performance: "col.performance",
+  "User feedback": "col.userFeedback",
+  Development: "col.development",
+  Price: "grades.price",
+  Customization: "grades.customization",
+};
+const statusTextKeys: Record<string, string> = {
+  "Not tested": "status.notTested",
+  "Not graded": "status.notGraded",
+  "Not compared": "status.notCompared",
+  "Can't test yet": "status.cantTestYet",
+  "Can’t test yet": "status.cantTestYet",
+  "Doesn't apply": "status.doesNotApply",
+  "Doesn’t apply": "status.doesNotApply",
+  "Too few reports": "status.tooFewReports",
+  New: "status.new",
+  "No dated releases": "status.noDatedReleases",
+  "No public record": "status.couldntCheck",
+  "No longer available": "status.noLongerAvailable",
 };
 
 type GradePanels = ReturnType<typeof gradePanels>;
@@ -123,50 +143,93 @@ function filesAnchor({ slug }: RankingRows[number]) {
   return slug === "photoshop" ? "file-compatibility" : "scoring";
 }
 
-const cell =
-  "flex min-h-14 items-center px-3 py-2 no-underline! hover:bg-[var(--b-bg-raised)]";
+const deadOnTranslatedPages = new Set([
+  "matrix",
+  "performance",
+  "development",
+  "extension-catalog",
+  "file-compatibility",
+]);
+const unlinked = "flex min-h-14 items-center px-3 py-2 ";
+const cell = unlinked + "no-underline! hover:bg-[var(--b-bg-raised)]";
 const plain =
   "text-xs leading-snug whitespace-normal wrap-anywhere text-[var(--b-text-secondary)]";
 
 export function GradeTable({
   products,
   panels,
+  matrixLive,
+  notes = [],
 }: {
   products: GradedProduct[];
   /** Adds a panel to every grade of a product. */
   panels?: ((product: GradedProduct) => GradePanels) | undefined;
+  /** The feature table renders on this translated page, so its links are live. */
+  matrixLive?: boolean;
+  /** More to know about these grades, in the reader’s language. */
+  notes?: string[];
 }) {
-  const { shown, files, note, reasons } = gradeCoverage(products);
-  const explanations = reasons.map(({ label, sentence }) => (
-    <p
-      key={sentence}
-      className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]"
-    >
-      <strong className="font-medium">{label}:</strong> {sentence}
-    </p>
-  ));
-  const labels = copy.columns.filter((_, i) => shown[i] ?? true);
+  const t = useT();
+  const { locale } = useOptionalLocale() ?? { locale: "en-US" as const };
+  const english = locale === "en-US";
+  const textCopy: GradeTextCopy = {
+    notGraded: t("status.notGraded"),
+    notYetGraded: t("grades.notYetGraded"),
+    discontinued: t("grades.noLongerAvailable"),
+    doesNotApply: t("grades.doesNotApply"),
+    reference: t("grades.reference"),
+    borderline: t("grades.borderline"),
+    roundOmitted: t("grades.roundOmitted"),
+    rangeJoiner: t("grades.rangeTo"),
+    statusLabel: (status) =>
+      statusTextKeys[status]
+        ? t(statusTextKeys[status])
+        : gradeStatusLabel(status),
+  };
+  const { shown, files, details, note, reasons, reference } =
+    gradeCoverage(products);
+  const everyNote = [
+    ...(reference ? [t("grades.referenceNote")] : []),
+    ...notes,
+  ];
+  const lines = (notes: typeof reasons) =>
+    notes.map(({ label, sentence }) => (
+      <p
+        key={label + sentence}
+        className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]"
+      >
+        <strong className="font-medium">{label}:</strong> {sentence}
+      </p>
+    ));
+  const about = details.length + files.length + reasons.length > 0 || note;
+  const labels = columnKeys.filter((_, i) => shown[i] ?? true);
+  const columnLabels = columnKeys.map((key) => t(columnTextKeys[key] ?? key));
   return (
     <div>
       <div
         role="region"
-        aria-label={copy.table}
+        aria-label={t("grades.tableLabel")}
         tabIndex={0}
         className="overflow-x-auto rounded-xl border border-[var(--b-border-subtle)]"
       >
         <table
-          className="my-0 w-full border-separate border-spacing-0 text-sm"
-          style={{ minWidth: 204 + 102 * labels.length }}
+          className="my-0 w-full border-separate border-spacing-0 text-sm min-[360px]:max-[400px]:[--narrower:40px]"
+          style={{
+            minWidth: `calc(${204 + 102 * labels.length}px - var(--narrower, 0px))`,
+          }}
         >
           <thead>
             <tr className="text-xs text-[var(--b-text-secondary)]">
-              {[copy.app, ...labels].map((label, i) => (
+              {[
+                t("grades.app"),
+                ...labels.map((key) => t(columnTextKeys[key] ?? key)),
+              ].map((label, i) => (
                 <th
                   key={label}
                   scope="col"
                   className={
                     "py-3 text-start font-medium " +
-                    (i ? "px-3" : "px-4 " + first) +
+                    (i ? "px-3" : first) +
                     (i > 1 ? line : "") +
                     (phoneWidths[i] ?? "")
                   }
@@ -183,65 +246,124 @@ export function GradeTable({
                 product={product}
                 shown={shown}
                 panels={panels?.(product)}
+                english={english}
+                textCopy={textCopy}
+                methodLabel={t("grades.howWeGrade")}
+                levelLabels={{
+                  source: t("grades.levelFullSource"),
+                  extensions: t("grades.levelExtensions"),
+                  settings: t("grades.levelSettings"),
+                }}
+                columnLabels={columnLabels}
+                unverified={t("features.unverified")}
+                matrixLive={matrixLive}
               />
             ))}
           </tbody>
         </table>
       </div>
-      {files.map((text) => (
-        <p
-          key={text}
-          className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]"
-        >
-          {text}
-        </p>
-      ))}
-      {reasons.length > 4 ? (
-        <GuideQuestion question={copy.reasons}>
-          <div className="pb-6">{explanations}</div>
+      {((english && about) || everyNote.length > 0) && (
+        <GuideQuestion question={t("grades.about")}>
+          <div className="pb-6">
+            {english && lines(details)}
+            {[...everyNote, ...(english ? files : [])].map((text) => (
+              <p
+                key={text}
+                className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]"
+              >
+                {text}
+              </p>
+            ))}
+            {english && lines(reasons)}
+            {english && note && (
+              <p className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]">
+                {note}
+              </p>
+            )}
+          </div>
         </GuideQuestion>
-      ) : (
-        explanations
-      )}
-      {note && (
-        <p className="mt-3 mb-6 text-sm text-[var(--b-text-secondary)]">
-          {note}
-        </p>
       )}
     </div>
   );
 }
 
 // On a phone the app and its overall grade fit side by side, and the rest scrolls.
-const phoneWidths = [" max-sm:w-[200px]", " max-sm:w-[102px]"];
+// From 360px to 400px the app column and the table are 40px narrower, so the widest grades fit beside it.
+const phoneWidths = [
+  " max-sm:w-[200px] min-[360px]:max-[400px]:w-[160px]",
+  " max-sm:w-[102px]",
+];
+// Below 360px there is no room beside it, so the app column scrolls along.
 const first =
-  "sticky start-0 z-10 bg-[var(--b-bg-page)] max-sm:border-e max-sm:border-e-[var(--b-border-subtle)] ";
+  "px-4 min-[360px]:max-[400px]:px-3 min-[360px]:sticky start-0 z-10 bg-[var(--b-bg-page)] max-sm:border-e max-sm:border-e-[var(--b-border-subtle)] ";
 const line = " border-s border-s-[var(--b-border-subtle)]";
 const above = " border-t border-t-[var(--b-border-subtle)]";
+
+/** Wraps between words and after hyphens, but never inside a price such as “$9.99/mo”. */
+function Price({ label }: { label: string }) {
+  return (
+    <span>
+      {label.split(" ").map((word, i) => (
+        <Fragment key={i}>
+          {i > 0 && " "}
+          {pieces(word).map((piece, at) => (
+            <span key={at} className="whitespace-nowrap">
+              {piece}
+            </span>
+          ))}
+        </Fragment>
+      ))}
+    </span>
+  );
+}
+
+function pieces(word: string) {
+  return /\d/.test(word) ? [word] : (word.match(/[^-]*-|[^-]+/g) ?? []);
+}
 
 function Row({
   product,
   shown,
   panels,
+  english,
+  textCopy,
+  methodLabel,
+  levelLabels,
+  columnLabels,
+  unverified,
+  matrixLive,
 }: {
   product: GradedProduct;
   shown: boolean[];
   panels?: GradePanels | undefined;
+  english: boolean;
+  textCopy: GradeTextCopy;
+  methodLabel: string;
+  levelLabels: Record<string, string>;
+  columnLabels: string[];
+  unverified: string;
+  matrixLive?: boolean;
 }) {
   const { id, name, listed, icon, href, pending, cells } = product;
   const price = prices[listed];
   const custom = options[listed]?.level;
-  const label = "flex w-fit items-center gap-3 sm:whitespace-nowrap";
+  const label =
+    "flex w-fit items-center gap-3 min-[360px]:max-[400px]:gap-2 sm:whitespace-nowrap";
   const extras = [
-    [price?.label, "#prices"],
-    [custom && copy.levels[custom], "#customization"],
+    [
+      price && <Price label={price.label} />,
+      "#prices",
+      price && priceGrade(price.label),
+    ],
+    [
+      custom && levelLabels[custom],
+      "#customization",
+      custom && customizationGrades[custom],
+    ],
   ] as const;
   return (
     <tr id={id && "score-" + id} className="scroll-mt-32">
-      <th
-        scope="row"
-        className={"px-4 text-start font-medium " + first + above}
-      >
+      <th scope="row" className={"text-start font-medium " + first + above}>
         {href ? (
           <a href={href} className={label + " group/app no-underline!"}>
             {icon}
@@ -251,7 +373,7 @@ function Row({
             <IconArrowDown
               size={15}
               aria-hidden
-              className="-ms-1.5 text-[var(--b-text-secondary)] group-hover/app:text-[var(--b-text-primary)]"
+              className="-ms-1.5 shrink-0 min-[360px]:max-[400px]:hidden text-[var(--b-text-secondary)] group-hover/app:text-[var(--b-text-primary)]"
             />
           </a>
         ) : (
@@ -265,47 +387,44 @@ function Row({
         (item, i) => {
           if (!shown[i]) return [];
           const { value, href, soFar } = item;
-          // This A has no number, and a score “so far” isn’t finished, so both
-          // always come with their reason.
-          const reason =
-            item.standard ??
-            (soFar && pending ? pendingText(pending, name) : undefined);
-          const text = gradeText(item);
-          const column = copy.columns[i] ?? "";
+          // The reference app has no letter, and an unfinished score can change,
+          // so both always come with their reason.
+          const reason = english
+            ? (item.standard ??
+              (soFar && pending ? pendingText(pending, name) : undefined))
+            : undefined;
+          // A borderline score’s range is under the table.
+          const text = gradeText(
+            { ...item, range: undefined },
+            english ? undefined : textCopy,
+            columnKeys[i],
+          );
+          const column = columnKeys[i] ?? "";
           const panel =
             panels?.find((entry) => entry.label === column) ??
             (reason && {
               label: column,
               href: "#" + href,
-              go: copy.method,
+              go: methodLabel,
               panel: (
                 <p className="m-0 text-sm text-[var(--b-text-secondary)]">
                   {reason}
                 </p>
               ),
             });
-          const mark =
+          const grade =
             value == null ? (
               <span className={plain}>{text}</span>
             ) : (
               <Grade
                 value={value}
-                standard={Boolean(item.standard)}
-                range={item.range}
-                soFar={soFar}
+                field={column}
+                reference={item.standard && textCopy.reference}
               />
             );
-          const grade = item.sourceNote ? (
-            <span className="flex flex-col items-start gap-1">
-              {mark}
-              <span className={plain}>{item.sourceNote}</span>
-            </span>
-          ) : (
-            mark
-          );
           return (
             <td
-              key={copy.columns[i]}
+              key={columnKeys[i]}
               className={"p-0" + above + (shown.indexOf(true) < i ? line : "")}
             >
               {panel ? (
@@ -318,18 +437,17 @@ function Row({
                   {grade}
                 </GradeLink>
               ) : value == null ? (
-                <span
-                  className={"flex min-h-14 items-center px-3 py-2 " + plain}
-                >
-                  {text}
-                </span>
+                <span className={unlinked + plain}>{text}</span>
+              ) : !english &&
+                !item.performanceHref &&
+                deadOnTranslatedPages.has(href) &&
+                !(href === "matrix" && matrixLive) ? (
+                <span className={unlinked}>{grade}</span>
               ) : (
                 <a
-                  href={"#" + href}
+                  href={item.performanceHref ?? "#" + href}
                   className={cell}
-                  aria-label={[name, copy.columns[i], text, item.sourceNote]
-                    .filter(Boolean)
-                    .join(" · ")}
+                  aria-label={[name, columnLabels[i], text].join(" · ")}
                 >
                   {grade}
                 </a>
@@ -338,15 +456,31 @@ function Row({
           );
         },
       )}
-      {extras.map(([text, target]) => (
-        <td key={target} className={"p-0" + above + line}>
-          {text && (
-            <a href={target} className={cell + " " + plain}>
-              {text}
-            </a>
-          )}
-        </td>
-      ))}
+      {extras.map(([text, target, grade]) => {
+        // “Free” says it all. Other prices link to their details.
+        const linked = target === "#prices" ? price?.label !== "Free" : english;
+        const cls =
+          (linked ? cell + " " : unlinked) +
+          (grade
+            ? "text-sm leading-snug font-medium whitespace-normal wrap-anywhere " +
+              gradeColors[grade]
+            : plain);
+        return (
+          <td key={target} className={"p-0" + above + line}>
+            {text ? (
+              linked ? (
+                <a href={target} className={cls}>
+                  {text}
+                </a>
+              ) : (
+                <span className={cls}>{text}</span>
+              )
+            ) : (
+              <span className={unlinked + plain}>{unverified}</span>
+            )}
+          </td>
+        );
+      })}
     </tr>
   );
 }

@@ -1,3 +1,9 @@
+import {
+  clipSlide,
+  figcraftRadius,
+  openpencilBadge,
+  openpencilCard,
+} from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -9,20 +15,18 @@ const designDocs = "https://www.agent-native.com/docs/template-design-features";
 
 export const figmaAlternatives: AlternativesGuide = {
   slug: "figma",
-  lead: "Your team has a button library, a checkout flow and a client who wants to click through it all. How much of that work can you do for free in **FigCraft**, **OpenPencil** or **Agent-Native Design**, the app we make?",
+  lead: "For teams sharing a design library across projects, Figma still has the edge. For solo work, the choice comes down to prototyping offline or editing .fig files directly.",
   overview:
-    "**FigCraft lets you link screens into a prototype.** OpenPencil edits Figma files directly, but you can’t link screens together. Agent-Native Design builds web pages from a description. Figma has the advantage if your team shares a library across projects.",
+    "If you need a working web page instead of a design file, Agent-Native Design takes a different approach.",
   original: {
     intro:
-      "Figma lets a team draw, comment and try out a prototype in **one shared file**.",
+      "You can share a link to the design so everyone works in the same file.",
     slides: [
       {
         src: img + "it-wallet-figma.webp",
         width: 2880,
         height: 1800,
         alt: "A digital wallet web page open in Figma, with pages and layers on the left and page settings on the right",
-        caption:
-          "Figma keeps pages and layers on the left and settings on the right.",
         credit: {
           text: "IT-Wallet by Designers Italia",
           href: wallet,
@@ -34,8 +38,6 @@ export const figmaAlternatives: AlternativesGuide = {
         width: 2880,
         height: 1800,
         alt: "A Download PDF button selected in Figma, with its component settings on the right",
-        caption:
-          "Select a copy of a button in Figma and its options appear in the panel.",
         credit: {
           text: "IT-Wallet by Designers Italia",
           href: wallet,
@@ -47,8 +49,6 @@ export const figmaAlternatives: AlternativesGuide = {
         width: 2880,
         height: 1800,
         alt: "A page heading selected in Figma, with its text style on the right",
-        caption:
-          "Text styles in Figma keep headings the same across a whole product.",
         credit: {
           text: "IT-Wallet by Designers Italia",
           href: wallet,
@@ -58,7 +58,7 @@ export const figmaAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Figma is one endless page where a whole team can draw at once. Every screen of your app sits side by side, with colored cursors moving between them. **Sending someone your work means sending a link.**",
+        "Figma puts a whole team’s screens in one shared file. **Sending someone your work means sending a link.**",
       good: [
         "**Everyone looks at the same design.** People comment on the exact button they mean, and nobody asks which version is the latest.",
         "**Change a button once and it changes everywhere.** Every copy in the file follows the original, and paid plans can share them across files. That keeps a big product looking consistent.",
@@ -111,11 +111,38 @@ export const figmaAlternatives: AlternativesGuide = {
   apps: {
     figcraft: {
       intro:
-        "FigCraft is a free design app that covers **drawing, prototypes and developer handoff offline**, with no account.",
-      slides: [],
+        "FigCraft lets you design offline and link screens into a clickable prototype without an account.",
+      slides: [
+        clipSlide({
+          src: img + "figcraft-sun-clip.mp4?v=ff2540fac7",
+          poster: img + "figcraft-sun-clip.webp?v=1c34cedf1e",
+          width: 1280,
+          height: 800,
+          alt: "FigCraft with a flat poster called First light, a yellow sun behind purple hills. The pointer drags the sun up into the sky and then back down behind the hills.",
+          caption:
+            "This is our own build with mods in it, not an untouched download.",
+        }),
+        clipSlide(figcraftRadius),
+        {
+          src: img + "mountain-weather-figcraft.webp?v=1dd550fc2a",
+          width: 2880,
+          height: 1800,
+          alt: "FigCraft with a poster, a programme cover and a ticket side by side, all showing Hokusai’s print of Mount Fuji. The poster is selected, with pages and layers on the left and its size and colors on the right.",
+          credit: {
+            text: "Designs made by us for an invented museum. Art: Katsushika Hokusai, Rain Below the Mountain, early 1830s, The Cleveland Museum of Art, Bequest of James Parmelee, 1940.1002, CC0.",
+            license: "https://creativecommons.org/publicdomain/zero/1.0/",
+          },
+        },
+        {
+          src: img + "figcraft-dev.webp",
+          width: 1440,
+          height: 900,
+          alt: "FigCraft 0.20.0 in developer view with a Trail Pass Card component, a 28 px spacing guide on the canvas, and Layout sizes, Fills and CSS code in the right panel",
+        },
+      ],
       review: {
         intro:
-          "One reviewer found familiar tools where Figma puts them. **You can start drawing without an account** and keep your designs on your computer.",
+          "**You can start drawing in FigCraft without an account** and keep your designs on your computer.",
         good: [
           "**You can go from sketch to handoff in one free app.** FigCraft’s documentation describes linking screens into a prototype and giving developers the sizes, colors and code.",
           "**Try a new layout without losing the old one.** FigCraft’s documentation says you can name and keep earlier versions in the same file.",
@@ -137,7 +164,7 @@ export const figmaAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Is it safe to share a private design from FigCraft?",
-            a: "Keep private work offline. FigCraft’s Share panel suggests a public server, and its documentation says files can stay there after sharing stops. The Store blocks connections to that server.",
+            a: "Keep private work offline. FigCraft’s Share panel suggests a public server, and its documentation says files can stay there after sharing stops. The Agent-Native version blocks connections to that server.",
             sources: [["FigCraft’s project page", figcraftReadme]],
           },
           {
@@ -151,11 +178,11 @@ export const figmaAlternatives: AlternativesGuide = {
             ],
           },
           {
-            q: "Does the FigCraft in your Store do everything the full app does?",
-            a: "No. Get installs the web edition. It shows sharing and library controls, but the Store blocks connections to outside servers. Only the desktop app has the Agent tab.",
+            q: "Does the Agent-Native version of FigCraft do everything the full app does?",
+            a: "No. Get installs the web edition. It shows sharing and library controls, but the Agent-Native version blocks connections to outside servers. Only the desktop app has the Agent tab.",
             sources: [
               [
-                "What the Store editions can connect to",
+                "What the Agent-Native versions can connect to",
                 "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/figcraft/editing/README.md#store-editions",
               ],
               [
@@ -168,16 +195,30 @@ export const figmaAlternatives: AlternativesGuide = {
       },
     },
     openpencil: {
-      intro:
-        "OpenPencil is a free design app that **works in Figma’s own file format**, so there’s nothing to convert.",
-      slides: [],
+      intro: "OpenPencil suits small edits to an existing Figma file.",
+      slides: [
+        {
+          src: img + "mountain-weather-openpencil.webp?v=695a910b36",
+          width: 2880,
+          height: 1800,
+          alt: "OpenPencil with three designs side by side on the canvas: an exhibition programme, a poster and a ticket, all showing Hokusai's print of Mount Fuji. Pages and layers are on the left, design settings on the right.",
+          caption:
+            "This is our own build with our mods in it, not an untouched download. One mod shows: the “PNG 1x · 2x · 3x + SVG” export button.",
+          credit: {
+            text: "Designs made by us for an invented museum. Art: Katsushika Hokusai, Rain Below the Mountain, early 1830s, The Cleveland Museum of Art, Bequest of James Parmelee, 1940.1002, CC0.",
+            license: "https://creativecommons.org/publicdomain/zero/1.0/",
+          },
+        },
+        clipSlide(openpencilCard),
+        clipSlide(openpencilBadge),
+      ],
       review: {
         intro:
           "**OpenPencil suits small edits to a Figma design.** You can change a heading and save a separate copy in the same format. If a client needs to click through a whole checkout flow, you’ll need another tool.",
         good: [
           "**There’s no conversion step.** Use Save As to make a separate Figma file and leave the original alone.",
           "**You choose the AI.** Its makers say you can ask it to rename layers or check contrast. The desktop app can use your ChatGPT plan, and most other services need a key that you pay for as you go.",
-          "**Someone can join without signing up.** Send a link and you both edit the file, according to its makers. Anyone with the link can edit, and it only opens while someone who has the file is online. The edition in our Store leaves this out.",
+          "**Someone can join without signing up.** Send a link and you both edit the file, according to its makers. Anyone with the link can edit, and it only opens while someone who has the file is online. The Agent-Native version leaves this out.",
         ],
         bad: [
           "**Clients can’t click through a flow.** Screens can’t be linked into a prototype yet. If you present flows, that decides it.",
@@ -228,28 +269,26 @@ export const figmaAlternatives: AlternativesGuide = {
     },
     design: {
       intro:
-        "Agent-Native Design is our own free, open-source design app. **Its documentation says you describe a screen and an AI agent builds it as a working web page.** We haven’t tested the app for this guide.",
+        "Our open-source app Agent-Native Design is designed to turn a description into a web page, though we haven’t tested it for this guide.",
       slides: [
         {
           src: "/store-preview/apps/design.webp",
           width: 1200,
           height: 750,
           alt: "A fitness website in Agent-Native Design, with layers on the left and a button’s settings on the right",
-          caption:
-            "Agent-Native Design in our own product picture, with layers on the left and settings on the right.",
+          caption: "This is our own product picture.",
         },
         {
           src: "/store-preview/apps/design-2.webp",
           width: 1200,
           height: 750,
           alt: "The same fitness website in Agent-Native Design’s dark theme",
-          caption:
-            "The same page in Agent-Native Design’s dark theme, also our own product picture.",
+          caption: "This is our own product picture.",
         },
       ],
       review: {
         intro:
-          "Agent-Native Design, which we make, is for starting a web page or app from a description. Its documentation says an agent can turn your description into several designs, and you pick one and adjust its layers and settings. In our product pictures, those sit where Figma puts them. **It suits a new web page or app idea better than a drawer full of old Figma files.**",
+          "Agent-Native Design, which we make, is for starting a web page or app from a description. Its documentation says an agent can turn your description into several designs, and you pick one and adjust its layers and settings. **It suits a new web page or app idea better than a drawer full of old Figma files.**",
         good: [
           "**What you design already works.** Each screen is a real web page, so buttons and menus can respond, and the links between screens work when you present.",
           "**You can point at a problem and have it fixed.** Pin a comment to a button and send it to the agent, which changes that part and replies.",
@@ -287,7 +326,39 @@ export const figmaAlternatives: AlternativesGuide = {
   },
   compatibility: {
     heading: "Can you send the design back to someone on Figma?",
-    body: "**Keep the original and send a separate copy.** OpenPencil recommends Save As and checking the copy in Figma, especially for complex designs. FigCraft’s documentation says its Figma export leaves out pattern fills and developer notes. Agent-Native Design can export images, but it can’t save a Figma file.",
+    table: {
+      takeaway: "Keep the original file and check the returned copy in Figma.",
+      columns: ["Saved back to Figma", "Clickable prototype", "What to expect"],
+      rows: [
+        {
+          app: "FigCraft",
+          cells: [
+            { status: "partial", text: "Export leaves out patterns" },
+            { status: "partial", text: "Playable, simpler" },
+            "Its Figma export leaves out pattern fills, comments and developer notes. The exported web page leaves out scrolling and overlays.",
+          ],
+        },
+        {
+          app: "OpenPencil",
+          cells: [
+            { status: "partial", text: "Complex designs can change" },
+            { status: "missing", text: "Screens can’t be linked yet" },
+            "Save As makes a separate Figma file with no conversion. Colors, text and parts of components can change in complex designs.",
+          ],
+        },
+        {
+          app: "Agent-Native Design",
+          cells: [
+            { status: "missing", text: "No Figma file save" },
+            { status: "verified", text: "Working web pages" },
+            "It exports pictures Figma can open as editable layers, not a Figma file you can send back and forth. Effects are approximated on import.",
+          ],
+        },
+      ],
+      caption:
+        "Outcomes follow each maker's documentation. We haven’t tested Figma imports in Agent-Native Design.",
+    },
+    body: "",
     evidence: {
       label: "OpenPencil’s note on Figma files",
       href: "https://openpencil.dev/reference/file-format",
@@ -298,6 +369,21 @@ export const figmaAlternatives: AlternativesGuide = {
       text: "IT-Wallet by Designers Italia",
       href: wallet,
       license: "https://creativecommons.org/licenses/by/4.0/",
+    },
+    {
+      text: "Design pictures: This is our own product picture.",
+    },
+    {
+      text: "FigCraft sun clip: This is our own build with mods in it, not an untouched download. We drew the pointer in; it follows the real mouse.",
+    },
+    {
+      text: "OpenPencil Mountain Weather picture: This is our own build with our mods in it, not an untouched download. One mod shows: the “PNG 1x · 2x · 3x + SVG” export button.",
+    },
+    {
+      text: "FigCraft Mountain Weather picture: This is our own build with mods in it, not an untouched download.",
+    },
+    {
+      text: "FigCraft developer-view picture: FigCraft 0.20.0, developer view with spacing guides and CSS code on our own card design.",
     },
   ],
 };

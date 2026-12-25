@@ -1,4 +1,5 @@
 import { renderToStaticMarkup } from "react-dom/server";
+import { MemoryRouter } from "react-router";
 import { expect, it } from "vitest";
 
 import {
@@ -7,10 +8,11 @@ import {
   speedRatios,
   speedScores,
   withoutQuickTasks,
+  WorkflowTrial,
   type Trial,
 } from "./store-fieldwork";
-import { Grade } from "./store-grade";
-import { gradeText } from "./store-scoring";
+import { gradePanels } from "./store-grade-preview";
+import { borderlineNote, gradeText } from "./store-scoring";
 
 type Rounds = readonly number[];
 type Job = {
@@ -18,7 +20,7 @@ type Job = {
   rounds?: number[];
   /** Seconds. One number stands for three steady rounds. */
   times: Partial<Record<string, number | Rounds>>;
-  actions?: 1 | 8;
+  actions?: 1 | 4 | 7 | 8 | 20;
 };
 const rounds = (time: number | Rounds) =>
   (typeof time === "number" ? [time, time, time] : time).map((s) => s * 1000);
@@ -49,7 +51,11 @@ function trialOf(jobs: readonly Job[]): Trial {
     })),
   };
 }
-const pair = (fast: number | Rounds, slow: number | Rounds, actions?: 1 | 8) =>
+const pair = (
+  fast: number | Rounds,
+  slow: number | Rounds,
+  actions?: 1 | 4 | 7 | 8 | 20,
+) =>
   ({ times: { Fast: fast, Slow: slow }, ...(actions && { actions }) }) as Job;
 type Tasks = Trial["runs"][number]["tasks"];
 const names = ["Fast", "Slow"];
@@ -70,6 +76,34 @@ it.each([
     ]);
   },
 );
+
+it("grades an app from a second graded test without changing the first test's scores", () => {
+  const all = ["Fast", "Slow", "Third"];
+  const main = three(pair(0.8, 3.6));
+  expect(speedScores(all, main)).toEqual([
+    { score: 100 },
+    { score: expect.closeTo(25, 10) },
+    null,
+  ]);
+  const extra: Trial = {
+    ...trialOf([
+      { times: { Fast: 0.8, Third: 3.6 } },
+      { times: { Fast: 0.8, Third: 3.6 } },
+      { times: { Fast: 0.8, Third: 3.6 } },
+    ]),
+    graded: true,
+  };
+  expect(speedScores(all, main, [extra])).toEqual([
+    { score: 100 },
+    { score: expect.closeTo(25, 10) },
+    { score: expect.closeTo(25, 10) },
+  ]);
+  expect(speedRatios(all, main, [extra])).toEqual([
+    1,
+    expect.closeTo(4, 10),
+    expect.closeTo(4, 10),
+  ]);
+});
 
 it.each([
   [0.05, 0.1],
@@ -169,6 +203,15 @@ it("allows a tenth of a second for each repeated action", () => {
     { score: 100 },
   ]);
   expect(withoutQuickTasks(three(pair(0.4, 0.8, 8)))).toBeUndefined();
+  // Every repeat count gets the same tenth of a second per action.
+  for (const actions of [4, 7, 20] as const) {
+    expect(
+      speedScores(names, three(pair(0.8, 4 * (0.8 + actions / 10), actions))),
+    ).toEqual([{ score: 100 }, { score: expect.closeTo(25, 10) }]);
+    expect(
+      speedScores(names, three(pair(0.8, 0.8 + actions / 10, actions))),
+    ).toEqual([{ score: 100 }, { score: 100 }]);
+  }
   // Eight actions in one app can’t be compared with one in another.
   const trial = three(pair(1, 2));
   const uneven = {
@@ -268,6 +311,43 @@ it("fails instead of guessing which round a time is from", () => {
   expect(() => speedScores(names, mixed)).toThrow("Apps ran different rounds");
 });
 
+it("scores an app from its own session, and shows times without a grade", () => {
+  const all = ["Timed", "Fast", "Later"];
+  const run = (app: string, ms: number, rounds: number[]) => ({
+    app,
+    tasks: [0, 1, 2].map((job) => ({
+      task: "Job " + job,
+      ms: rounds.map(() => ms),
+      rounds,
+    })),
+  });
+  const trial: Trial = {
+    ...trialOf([]),
+    runs: [
+      run("Timed", 1900, [1, 2, 3, 4, 5]),
+      run("Fast", 4000, [1, 2, 3, 4, 5]),
+      run("Later", 8000, [1, 2, 3]),
+    ],
+  };
+  expect(() => speedScores(all, trial)).toThrow("Apps ran different rounds");
+  const own = { ...trial, ownSession: ["Later"] };
+  expect(speedScores(all, own).map((s) => s?.score)).toEqual([100, 50, 25]);
+  // The ungraded app is still the fastest, so the others keep their scores.
+  const shown = { ...own, timesOnly: ["Timed"] };
+  expect(speedScores(all, shown).map((s) => s?.score)).toEqual([
+    undefined,
+    50,
+    25,
+  ]);
+  expect(speedRatios(all, shown)).toEqual([null, 2, 4]);
+  // A round missing within one session is still a mistake.
+  const gap = {
+    ...own,
+    runs: [run("Timed", 1900, [1, 2, 3]), ...own.runs.slice(1)],
+  };
+  expect(() => speedScores(all, gap)).toThrow("Apps ran different rounds");
+});
+
 it.each([
   { rounds: [1, 2, 3, 3], problem: "Missing round numbers" },
   { rounds: [1, 2, 3, 3.5], problem: "Missing round numbers" },
@@ -349,13 +429,36 @@ it("gives an app that skipped a graded job no grade, and keeps the job", () => {
 it("shows a borderline grade with its range", () => {
   const range = [88.71, 90.53] as const;
   expect(gradeText({ value: 89.43, range })).toBe(
-    "B · 89.4/100, borderline (88.7 to 90.5)",
+    "B · 89.4/100, borderline (88.7 to 90.5 with one round left out)",
   );
-  const html = renderToStaticMarkup(<Grade value={89.43} range={range} />);
-  expect(html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")).toContain(
-    "B 89.4 borderline 88.7 to 90.5",
+  // oracle-change: The range is in the grade’s panel and under the table, not beside every letter.
+  expect(borderlineNote(range)).toBe(
+    "This grade is borderline. The score runs from 88.7 to 90.5 with one round left out.",
   );
-  expect(renderToStaticMarkup(<Grade value={89.43} />)).not.toContain(
-    "borderline",
+  const product = {
+    name: "Fast",
+    listed: "Fast",
+    icon: null,
+    overall: null,
+    cells: [null, null, 89.43, null, null].map((value) => ({
+      value,
+      href: "performance",
+      ...(value && { range }),
+    })),
+  };
+  const panel = gradePanels({ product, products: [product] }).find(
+    ({ label }) => label === "Performance",
+  )?.panel;
+  expect(renderToStaticMarkup(<MemoryRouter>{panel}</MemoryRouter>)).toContain(
+    borderlineNote(range),
   );
+  const [, details] = renderToStaticMarkup(
+    <WorkflowTrial
+      trial={three(pair(1, 2))}
+      names={names}
+      score={89.43}
+      range={range}
+    />,
+  ).split("<details");
+  expect(details).toContain(borderlineNote(range));
 });

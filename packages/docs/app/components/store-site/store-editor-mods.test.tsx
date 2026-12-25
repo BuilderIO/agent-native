@@ -71,9 +71,12 @@ it("opens each spreadsheet’s own mods from Customization and links to the crea
       expect(view.getByRole("heading", { name: "Mods for " + name }).id).toBe(
         "editor-mods",
       );
+      // oracle-change: Making a mod starts with Agent-Native instead of the docs.
       expect(
-        view.getByRole("link", { name: "make your own" }).getAttribute("href"),
-      ).toBe("/docs/mods/#make-your-own-mod");
+        view
+          .getByRole("link", { name: "Make your own mod" })
+          .getAttribute("href"),
+      ).toMatch(/^\/download\//);
     }
   } finally {
     view.unmount();

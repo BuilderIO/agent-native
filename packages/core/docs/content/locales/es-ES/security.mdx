@@ -1,11 +1,11 @@
 ---
 title: "Seguridad"
-description: "Modelo de seguridad para aplicaciones nativas del agente: validación de entradas, prevención de inyección SQL, XSS, alcance de datos, gestión de secretos y patrones de autenticación."
+description: "Modelo de seguridad para aplicaciones Agent-Native: validación de entradas, prevención de inyección SQL, XSS, alcance de datos, gestión de secretos y patrones de autenticación."
 ---
 
 # Seguridad
 
-Las aplicaciones nativas del agente están diseñadas para ser seguras de forma predeterminada. El marco proporciona protecciones automáticas en múltiples capas: obtiene aislamiento de datos de nivel SQL, consultas parametrizadas, validación de entradas y autenticación listas para usar.
+Las aplicaciones Agent-Native están diseñadas para ser seguras de forma predeterminada. El marco proporciona protecciones automáticas en múltiples capas: obtiene aislamiento de datos de nivel SQL, consultas parametrizadas, validación de entradas y autenticación listas para usar.
 
 ## Lo que obtienes gratis y lo que posees {#what-you-own}
 
@@ -142,7 +142,7 @@ import { ssrfSafeFetch } from "@agent-native/core/extensions/url-safety";
 const res = await ssrfSafeFetch(userProvidedUrl, {}, { maxRedirects: 3 });
 ```
 
-`ssrfSafeFetch` bloquea objetivos privados/internos, vuelve a verificar la IP resuelta en el momento de la conexión (nueva vinculación de DNS) y vuelve a validar cada salto de redireccionamiento para que un URL público no pueda redirigir a la red privada. La extensión proxy iframe, `upload-image`, y el importador de token de diseño lo atraviesan. Para una verificación previa al vuelo únicamente, utilice `isBlockedExtensionUrlWithDns(url)` con `redirect: "manual"`.
+`ssrfSafeFetch` bloquea objetivos privados/internos, vuelve a verificar la IP resuelta en el momento de la conexión (nueva vinculación de DNS) y vuelve a validar cada salto de redireccionamiento para que una URL pública no pueda redirigir a la red privada. Lo usan tanto `upload-image` como el importador de tokens de diseño. Para limitarte a la comprobación previa, usa `isBlockedExtensionUrlWithDns(url)` con `redirect: "manual"`.
 
 ## Alcance de los datos {#data-scoping}
 

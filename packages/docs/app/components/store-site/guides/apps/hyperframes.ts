@@ -5,17 +5,18 @@ export const hyperframes: AppGuide = {
   id: "hyperframes",
   name: "HyperFrames",
   path: "/apps/reviews/hyperframes/",
-  title: "HyperFrames review: Making motion graphics from a web page in 2027",
+  title: "HyperFrames review: Can it replace After Effects in 2027?",
   description:
-    "HyperFrames turns a web page into finished video. See when that beats After Effects, and what to check before you export.",
+    "HyperFrames turns a web page into finished video, so the same animated template can be re-rendered with new words or numbers. Compositing and .aep projects are where After Effects differs.",
   edition: "December 2026 · Based on HyperFrames documentation and source code",
   choice:
     "A free, open-source video tool for people who’d rather change a number than move a keyframe",
   reason:
     "HyperFrames is for videos you’ll make again. One template can turn out a new version whenever the words or numbers change.",
+  opensWithClip: true,
   slides: [],
   headline: "Can HyperFrames replace After Effects?",
-  body: "**For videos you make again and again, yes. For compositing, no.** HyperFrames’ guide shows how to select a title and change its size or font on the canvas. But the web page behind it is the real project. If you know HTML, that’s freeing. If you don’t, you’ll be asking an AI agent to make the changes, and HyperFrames is built for that too.",
+  body: "**HyperFrames fits videos you make again and again.** Its guide shows how to select a title and change its size or font on the canvas, but the web page behind it is the real project. If you know HTML, that is freeing. If you do not, an AI agent can make the changes, and HyperFrames is built for that too. Compositing work stays in After Effects.",
   result:
     "HyperFrames’ rendering guide describes how to make an MP4 from the command line. We couldn’t confirm MP4 export in the HyperFrames editor Get installs.",
   snag: "For command-line exports, HyperFrames lists FFmpeg and a browser as requirements.",
@@ -24,7 +25,36 @@ export const hyperframes: AppGuide = {
     "HyperFrames animates web graphics, including 3D scenes. **It has no green-screen keyer, no After Effects expressions and no way to open an .aep**, and we found tools for hands and faces but no general motion tracker. For compositing, it’s the wrong tool.",
   compatibility: {
     heading: "Can HyperFrames open After Effects projects?",
-    body: "**HyperFrames can’t open an .aep.** An animation exported with Bodymovin is a separate file. We haven’t tested that route. Render what you want to keep from After Effects and place it in HyperFrames as footage, or rebuild the animation as a page. To let a client change the animation, send the web project along with the movie.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Render the shots you must keep, then try a short MP4 before committing to a longer project.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "After Effects project (.aep)",
+          cells: [
+            { status: "missing", text: "Cannot open" },
+            "Render what you want to keep in After Effects and place it in HyperFrames as footage, or rebuild the animation as a page.",
+          ],
+        },
+        {
+          app: "Bodymovin-exported animation",
+          cells: [
+            { status: "unknown", text: "Not tested" },
+            "A Bodymovin export is a separate file. We haven’t tested that route.",
+          ],
+        },
+        {
+          app: "Project out as MP4 (command line)",
+          cells: [
+            { status: "partial", text: "Guide describes MP4" },
+            "You’ll need FFmpeg and a browser. We couldn’t confirm MP4 export in the editor Get installs.",
+          ],
+        },
+      ],
+    },
+    body: "**To let a client change the animation, send the web project along with the movie.**",
     evidence: {
       label: "See how a HyperFrames project is put together",
       href: "https://hyperframes.heygen.com/concepts/compositions",
@@ -35,10 +65,90 @@ export const hyperframes: AppGuide = {
   feedback:
     "One developer got a first cut of a demo from an AI agent. Another user found it painfully slow to edit footage on Linux.",
   original: "after-effects",
+  stories: [
+    {
+      kind: "story",
+      id: "new-numbers",
+      heading: "Can you make the same video again with new numbers?",
+      blocks: [
+        {
+          text: [
+            "Yes, if you build the chart as a template that takes its numbers from data. Put in next year’s figures and the numbers, bars and year change. **The layout stays put**, so you don’t have to build the chart again. An ordinary video won’t update this way.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "2025 numbers",
+              detail: "HyperFrames 0.10.42",
+              src: "/store-preview/guides/hyperframes-review/hyperframes-chart-2025.webp",
+              alt: "A bar chart titled Harbor ferry riders in HyperFrames, rising from 310 in January to 780 in June 2025",
+              width: 2880,
+              height: 1800,
+            },
+            {
+              label: "2026 numbers",
+              detail: "HyperFrames 0.10.42",
+              src: "/store-preview/guides/hyperframes-review/hyperframes-chart-2026.webp",
+              alt: "The same bar chart with 2026 numbers, going from 520 in January to 870 in June",
+              width: 2880,
+              height: 1800,
+            },
+          ],
+        },
+        {
+          text: [
+            "That suits a weekly sales report, or an intro you make for each person on a list. If you only need the video once, building a template is extra work.",
+          ],
+        },
+      ],
+      credit: [
+        "Source: ",
+        {
+          text: "how a HyperFrames project is put together",
+          href: "https://hyperframes.heygen.com/concepts/compositions",
+        },
+        ".",
+      ],
+    },
+    {
+      kind: "story",
+      id: "without-code",
+      heading: "Can you change a title without touching the code?",
+      blocks: [
+        {
+          text: [
+            "Yes, for simple changes. **Click the title in the preview, and its settings open on the right.** You’ll find the words there, along with the font, size, weight and spacing.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "HyperFrames",
+              detail: "Version 0.10.42",
+              src: "/store-preview/guides/hyperframes-review/hyperframes-title.webp",
+              alt: "The title Harbor ferry riders selected in the HyperFrames preview, with its words, font, size and weight in the panel on the right",
+              width: 2880,
+              height: 1800,
+            },
+          ],
+        },
+        { text: ["Changing how things move can still mean opening the code."] },
+      ],
+      credit: [
+        "Source: ",
+        {
+          text: "editing in the HyperFrames canvas",
+          href: "https://hyperframes.heygen.com/studio/canvas",
+        },
+        ".",
+      ],
+    },
+  ],
   studies: {},
   method: [
     [
-      "After Effects sets the standard for its own files, so we didn't measure its A for compatibility.",
+      "After Effects is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
       "We checked HyperFrames features against its documentation and source code.",
@@ -53,9 +163,9 @@ export const hyperframes: AppGuide = {
       "**You can stay on your own computer.** HeyGen says its open-source command line tool and the browser editor it opens are free to use without signing in. You’ll need an account for HyperFrames Studio, whether you use it on HeyGen’s website or download the app. You’ll also need one for HeyGen’s voices and avatars.",
     ],
     bad: [
-      "**You may still want a full editor.** One person did edit a whole video in HyperFrames, but there’s no green-screen tool.",
+      "**You may still want a full editor.** There is no green-screen tool for compositing work.",
       "**Some edits take code.** If you’re bringing over After Effects expressions such as wiggle, you’ll have to rewrite them in JavaScript.",
-      "**Trimming by hand can be a chore.** The person who edited a whole video found the timeline painfully slow on a powerful Linux computer.",
+      "**Trimming by hand can be a chore.** One person who edited a whole video found the timeline painfully slow on a powerful Linux computer.",
     ],
   },
   notes: {

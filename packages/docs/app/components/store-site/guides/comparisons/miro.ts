@@ -7,30 +7,6 @@ export const miro: GuideData = {
     apps: ["Miro", "Excalidraw", "Mermaid Live Editor"],
     rows: [
       {
-        id: "no-account",
-        name: "Draw without an account",
-        values: ["missing", "verified", "verified"],
-        note: "Miro asks you to sign up before you can draw.",
-        sources: [
-          "https://miro.com/signup/",
-          "https://plus.excalidraw.com/pricing",
-          "https://github.com/mermaid-js/mermaid-live-editor",
-        ],
-        tested: [0, 1, 2],
-      },
-      {
-        id: "guests",
-        name: "Guests can edit without an account",
-        values: ["partial", "verified", "missing"],
-        note: "Miro allows this from the Starter plan. On its free plan, visitors can only look. A Mermaid Live Editor link opens a copy instead.",
-        sources: [
-          "https://miro.com/pricing/",
-          "https://plus.excalidraw.com/pricing",
-          "https://github.com/mermaid-js/mermaid-live-editor",
-        ],
-        tested: [1],
-      },
-      {
         id: "together",
         name: "Draw together live",
         values: ["verified", "verified", "missing"],
@@ -40,31 +16,6 @@ export const miro: GuideData = {
           "https://plus.excalidraw.com/pricing",
           "https://github.com/mermaid-js/mermaid-live-editor",
         ],
-        tested: [1],
-      },
-      {
-        id: "votes",
-        name: "Votes and a timer",
-        values: ["partial", "missing", "missing"],
-        note: "Miro includes both from the Starter plan.",
-        sources: [
-          "https://miro.com/pricing/",
-          "https://plus.excalidraw.com/pricing",
-          "https://github.com/mermaid-js/mermaid-live-editor",
-        ],
-        tested: [1, 2],
-      },
-      {
-        id: "templates",
-        name: "Ready-made boards",
-        values: ["verified", "partial", "partial"],
-        note: "Miro lists more than 7,000 templates. Excalidraw has shape libraries, and Mermaid Live Editor has a sample of each diagram type.",
-        sources: [
-          "https://miro.com/pricing/",
-          "https://libraries.excalidraw.com/",
-          "https://github.com/mermaid-js/mermaid-live-editor",
-        ],
-        tested: [2],
       },
       {
         id: "sticky-notes",
@@ -76,7 +27,17 @@ export const miro: GuideData = {
           "https://plus.excalidraw.com/changelog",
           "https://github.com/mermaid-js/mermaid-live-editor",
         ],
-        tested: [1, 2],
+      },
+      {
+        id: "templates",
+        name: "Ready-made boards",
+        values: ["verified", "partial", "partial"],
+        note: "Miro lists more than 7,000 templates. Excalidraw has shape libraries, and Mermaid Live Editor has a sample of each diagram type.",
+        sources: [
+          "https://miro.com/pricing/",
+          "https://libraries.excalidraw.com/",
+          "https://github.com/mermaid-js/mermaid-live-editor",
+        ],
       },
       {
         id: "freehand",
@@ -88,7 +49,6 @@ export const miro: GuideData = {
           "https://github.com/excalidraw/excalidraw",
           "https://github.com/mermaid-js/mermaid-live-editor",
         ],
-        tested: [1, 2],
       },
       {
         id: "place-shapes",
@@ -100,60 +60,13 @@ export const miro: GuideData = {
           "https://github.com/excalidraw/excalidraw",
           "https://mermaid.js.org/syntax/grid-layout.html",
         ],
-        tested: [1, 2],
-      },
-      {
-        id: "from-text",
-        name: "Turn Mermaid text into a diagram",
-        values: ["verified", "verified", "verified"],
-        note: "Paste Mermaid text into Miro or Excalidraw and it becomes shapes. Miro includes this on its free plan.",
-        sources: [
-          "https://help.miro.com/hc/en-us/articles/37794558249234-Create-Mermaid-diagrams",
-          "https://github.com/excalidraw/excalidraw",
-          "https://github.com/mermaid-js/mermaid-live-editor",
-        ],
-        tested: [1, 2],
+        tested: [1],
       },
       {
         id: "keep-boards",
         name: "Keep a collection of boards",
         values: ["partial", "partial", "partial"],
         note: "Miro’s free plan keeps three boards editable. Free Excalidraw holds one at a time, and Plus adds folders. Mermaid Live Editor has a history in your browser.",
-        sources: [
-          "https://miro.com/pricing/",
-          "https://plus.excalidraw.com/pricing",
-          "https://github.com/mermaid-js/mermaid-live-editor",
-        ],
-        tested: [1],
-      },
-      {
-        id: "docs",
-        name: "Write documents beside the drawing",
-        values: ["verified", "missing", "missing"],
-        note: "Miro puts documents on the same board as your diagrams.",
-        sources: [
-          "https://miro.com/pricing/",
-          "https://plus.excalidraw.com/pricing",
-          "https://github.com/mermaid-js/mermaid-live-editor",
-        ],
-        tested: [1, 2],
-      },
-      {
-        id: "tasks",
-        name: "Track tasks on a board",
-        values: ["verified", "missing", "partial"],
-        note: "Miro has task boards you can work from. Mermaid Live Editor can draw one from text.",
-        sources: [
-          "https://miro.com/pricing/",
-          "https://plus.excalidraw.com/pricing",
-          "https://mermaid.js.org/syntax/kanban.html",
-        ],
-      },
-      {
-        id: "connect",
-        name: "Connect to other work apps",
-        values: ["verified", "partial", "missing"],
-        note: "Miro lists more than 250 connections. Excalidraw lists a few, including Notion and Obsidian.",
         sources: [
           "https://miro.com/pricing/",
           "https://plus.excalidraw.com/pricing",
@@ -172,24 +85,13 @@ export const miro: GuideData = {
         ],
       },
       {
-        id: "present",
-        name: "Present step by step",
-        values: ["verified", "partial", "missing"],
-        note: "Excalidraw’s presentations need Plus. Miro has slides.",
+        id: "guests",
+        name: "Guests can edit without an account",
+        values: ["partial", "verified", "missing"],
+        note: "Miro allows this from the Starter plan. On its free plan, visitors can only look. A Mermaid Live Editor link opens a copy instead.",
         sources: [
           "https://miro.com/pricing/",
-          "https://plus.excalidraw.com/pricing",
-          "https://github.com/mermaid-js/mermaid-live-editor",
-        ],
-      },
-      {
-        id: "tables",
-        name: "Put a table on the board",
-        values: ["verified", "missing", "missing"],
-        note: "Excalidraw lists tables on its roadmap. Mermaid Live Editor can draw database tables, but not a plain one.",
-        sources: [
-          "https://miro.com/pricing/",
-          "https://plus.excalidraw.com/roadmap",
+          "https://github.com/excalidraw/excalidraw/blob/master/excalidraw-app/collab/Collab.tsx#L605-L668",
           "https://github.com/mermaid-js/mermaid-live-editor",
         ],
       },
@@ -201,6 +103,85 @@ export const miro: GuideData = {
         sources: [
           "https://miro.com/pricing/",
           "https://plus.excalidraw.com/pricing",
+          "https://github.com/mermaid-js/mermaid-live-editor",
+        ],
+        tested: [2],
+      },
+      {
+        id: "votes",
+        name: "Votes and a timer",
+        values: ["partial", "missing", "missing"],
+        note: "Miro includes both from the Starter plan.",
+        sources: [
+          "https://miro.com/pricing/",
+          "https://plus.excalidraw.com/pricing",
+          "https://github.com/mermaid-js/mermaid-live-editor",
+        ],
+      },
+      {
+        id: "present",
+        name: "Present step by step",
+        values: ["verified", "partial", "missing"],
+        note: "Excalidraw’s presentations need Plus. In the Agent-Native version, the Present frames mod lets you step through frames. Miro has slides.",
+        sources: [
+          "https://miro.com/pricing/",
+          "https://plus.excalidraw.com/pricing",
+          "https://github.com/mermaid-js/mermaid-live-editor",
+        ],
+      },
+      {
+        id: "docs",
+        name: "Write documents beside the drawing",
+        values: ["verified", "missing", "missing"],
+        note: "Miro puts documents on the same board as your diagrams.",
+        sources: [
+          "https://miro.com/pricing/",
+          "https://plus.excalidraw.com/pricing",
+          "https://github.com/mermaid-js/mermaid-live-editor",
+        ],
+      },
+      {
+        id: "tasks",
+        name: "Track tasks on a board",
+        values: ["verified", "missing", "partial"],
+        note: "Miro has task boards you can work from. Mermaid Live Editor can draw one from text.",
+        sources: [
+          "https://miro.com/pricing/",
+          "https://plus.excalidraw.com/pricing",
+          "https://mermaid.js.org/syntax/kanban.html",
+        ],
+      },
+      {
+        id: "tables",
+        name: "Put a table on the board",
+        values: ["verified", "mod", "missing"],
+        note: "In the Agent-Native version of Excalidraw, the Paste table mod turns copied spreadsheet cells into an editable table. Mermaid Live Editor can draw database tables, but not a plain one.",
+        sources: [
+          "https://miro.com/pricing/",
+          "https://www.agent-native.com/apps/mods/excalidraw-paste-table/",
+          "https://github.com/mermaid-js/mermaid-live-editor",
+        ],
+        mod: "Paste table",
+      },
+      {
+        id: "connect",
+        name: "Connect to other work apps",
+        values: ["verified", "partial", "missing"],
+        note: "Miro lists more than 250 connections. Excalidraw lists a few, including Notion and Obsidian.",
+        sources: [
+          "https://miro.com/pricing/",
+          "https://plus.excalidraw.com/pricing",
+          "https://github.com/mermaid-js/mermaid-live-editor",
+        ],
+      },
+      {
+        id: "from-text",
+        name: "Turn Mermaid text into a diagram",
+        values: ["unknown", "verified", "verified"],
+        note: "Excalidraw can turn Mermaid text into shapes. We couldn’t verify how Miro handles Mermaid text.",
+        sources: [
+          "",
+          "https://github.com/excalidraw/excalidraw",
           "https://github.com/mermaid-js/mermaid-live-editor",
         ],
         tested: [1, 2],
@@ -219,14 +200,25 @@ export const miro: GuideData = {
       {
         id: "offline",
         name: "Work offline",
-        values: ["missing", "verified", "partial"],
-        note: "Excalidraw opens and draws with no connection once you’ve visited it. Mermaid Live Editor needs its own copy running on your computer. Miro says it has no plans for an offline mode.",
+        values: ["unknown", "verified", "partial"],
+        note: "Excalidraw’s makers say its web app works offline. Mermaid Live Editor needs its own copy running on your computer.",
         sources: [
-          "https://help.miro.com/hc/en-us/articles/360017731553-System-requirements",
-          "https://github.com/excalidraw/excalidraw",
+          "",
+          "https://github.com/excalidraw/excalidraw#readme",
           "https://github.com/mermaid-js/mermaid-live-editor",
         ],
-        tested: [1],
+      },
+      {
+        id: "no-account",
+        name: "Draw without an account",
+        values: ["unknown", "verified", "verified"],
+        note: "We couldn’t verify whether you can start a Miro board without an account.",
+        sources: [
+          "",
+          "https://plus.excalidraw.com/pricing",
+          "https://github.com/mermaid-js/mermaid-live-editor",
+        ],
+        tested: [1, 2],
       },
       {
         id: "open-source",
@@ -244,8 +236,8 @@ export const miro: GuideData = {
   feedback: [
     {
       name: "Miro",
-      love: "**One place for everything.** People keep diagrams, retrospectives and early ideas on the same board, and remote teams say it helps everyone take part.",
-      miss: "**Finding things again on a big board.** Others mention the price, slow loading and too many features.",
+      love: "**One place for everything.** Teams use Miro for diagrams, retrospectives and sharing early ideas. People say it helps everyone take part.",
+      miss: "**Finding things again on a big board can be hard.** One person disliked the pricing, one waited 15 seconds for a blank board and two felt Miro had too many features.",
       quotes: [
         {
           text: "It was basically a swiss-army knife type tool which could be applied in so many situations.",
@@ -267,7 +259,7 @@ export const miro: GuideData = {
     {
       name: "Excalidraw",
       love: "**Speed and calm.** People open it, sketch the idea and share it without asking anyone to sign up.",
-      miss: "**Some people want a more polished look for clients.** Others want an easier way to organize their drawings, bold text and better-behaved arrows.",
+      miss: "**One person wants a more polished look for clients.** Others want an easier way to organize their drawings, bold text and better-behaved arrows.",
       quotes: [
         {
           text: "No login required, so I've used it a lot for remote job interviews.",
@@ -293,8 +285,8 @@ export const miro: GuideData = {
     },
     {
       name: "Mermaid Live Editor",
-      love: "**A finished diagram in minutes.** People open the page, type or ask AI for the text, and save the picture.",
-      miss: "**Moving a box by hand.** When a flowchart comes out awkwardly, there’s nothing to drag.",
+      takeaway:
+        "**Edit the text and the diagram updates.** Save the text as well as the picture.",
     },
   ],
   questions: [
@@ -306,7 +298,7 @@ export const miro: GuideData = {
     ],
     [
       "Can I run a workshop without Miro?",
-      "**A relaxed brainstorm works well in Excalidraw**, with sticky notes and live cursors. You’d count votes by hand and watch the clock yourself. Mermaid Live Editor suits the write-up afterward, not the session.",
+      "**You can brainstorm together in Excalidraw.** Its documentation lists sticky notes and says people can draw together on the same canvas. You’d count votes by hand and watch the clock yourself. Mermaid Live Editor suits the write-up afterward, not the session.",
       "What Miro’s plans include for workshops",
       "https://miro.com/pricing/",
     ],
@@ -318,13 +310,13 @@ export const miro: GuideData = {
     ],
     [
       "Can I keep my work if I leave later?",
-      "**Excalidraw and Mermaid Live Editor both give you files you can keep and edit.** Excalidraw saves its own file and pictures with the drawing inside. Mermaid Live Editor saves pictures and plain text.",
+      "**Keep the text or drawing file alongside the picture.** Excalidraw’s PNG menu offers a switch to include the drawing data. In Mermaid Live Editor, save a PNG or SVG and keep a copy of the text so you can edit the diagram later.",
       "Excalidraw’s file format",
       "https://github.com/excalidraw/excalidraw",
     ],
     [
-      "Which one works offline or on a private server?",
-      "**Excalidraw works offline once you’ve opened it in that browser.** Excalidraw and Mermaid Live Editor can both run on your own server, though Excalidraw’s shared boards take extra setup. Miro says it has no plans for an offline mode.",
+      "Which editors can I run on my own server?",
+      "**You can run Excalidraw and Mermaid Live Editor on your own server.** Shared boards in Excalidraw take extra setup.",
       "Running Excalidraw on your own server",
       "https://plus.excalidraw.com/docs/self-hosting/excalidraw-open-source-selfhosting",
     ],
@@ -343,4 +335,6 @@ export const miro: GuideData = {
   ],
   takeaway:
     "**Switch to Excalidraw** if you mostly sketch, explain and brainstorm in small groups.\n\n**Switch to Mermaid Live Editor** if your diagrams belong next to code or documents and change often.\n\n**Use both** if you think out loud first and write it down later. Excalidraw can open Mermaid’s text.\n\n**Stay with Miro** if you run workshops, invite many guests, or keep long-lived boards that a whole team relies on. Its votes, templates and connections to other tools have no free match here.",
+  method:
+    "We removed Miro’s Development grade because we could verify releases for only eight of the past 12 months.\n\nWe used the free web versions of Excalidraw and Mermaid Live Editor. We checked Miro’s features from its own pages. For moving and zooming, we used Miro’s public flowchart preview.\n\nWe couldn’t verify whether Miro lets you draw without an account, works offline or turns Mermaid text into a diagram. Those answers could change its Features grade, so we left Features and Overall ungraded.",
 };

@@ -1,4 +1,4 @@
-import { alternativesGuide } from "./guides";
+import { alternativesGuide, inPageOrder, type PageOrders } from "./guides";
 import { guideData } from "./guides/comparisons";
 import {
   appScreenshots,
@@ -93,6 +93,12 @@ function buildComparisons() {
     figma: "figcraft",
     outlook: "mailcraft",
   };
+  // These guides list this app's mods and picture first.
+  const covers: Record<string, string> = {
+    cursor: "zed",
+    pitch: "openslide",
+    "vs-code": "zed",
+  };
   const guides = Array.from(byProduct, ([slug, listed]): Comparison => {
     const { name } = listed;
     const chosen = pageApps(slug);
@@ -101,7 +107,7 @@ function buildComparisons() {
       throw new Error("No alternatives on the " + slug + " page");
     const candidates = apps.length ? apps : listed.apps;
     const cover =
-      (chosen ? undefined : apps.find((app) => app.id === recommended[slug])) ??
+      apps.find((app) => app.id === (chosen ? covers : recommended)[slug]) ??
       candidates.find((app) => appScreenshots(app).length > 0);
     const shot = cover && appScreenshots(cover)[0];
     if (!cover || !shot)
@@ -131,10 +137,29 @@ export function guideApps(guide: Comparison, locale: string) {
   return guide.apps.length || locale === "en-US" ? guide.apps : [guide.cover];
 }
 
+/** A page’s Store apps, in the page’s order. */
+export function orderedApps(
+  guide: Comparison,
+  locale: string,
+  orders: PageOrders,
+) {
+  return inPageOrder(guide.slug, guideApps(guide, locale), orders);
+}
+
 /** The names under a guide's title. */
-export function guideAppNames(guide: Comparison, locale: string) {
-  const apps = guideApps(guide, locale);
-  return (apps.length ? apps : (alternativesGuide(guide.slug)?.outside ?? []))
+export function guideAppNames(
+  guide: Comparison,
+  locale: string,
+  orders: PageOrders,
+) {
+  // Only the English guides cover apps from outside the Store.
+  const outside =
+    locale === "en-US" ? (alternativesGuide(guide.slug)?.outside ?? []) : [];
+  return inPageOrder(
+    guide.slug,
+    [...guideApps(guide, locale), ...outside],
+    orders,
+  )
     .map((app) => app.name)
     .join(", ");
 }

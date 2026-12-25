@@ -3,9 +3,17 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const chatgptAlternatives: AlternativesGuide = {
   slug: "chatgpt",
-  lead: "ChatGPT comes with a model ready to answer your first question. **Open WebUI** lets you choose which model answers, including one that runs on your own computer.",
+  credits: [
+    {
+      text: "Open WebUI chat picture: a sample chat we wrote in Open WebUI 0.14.0. It isn’t an answer from a model.",
+    },
+    {
+      text: "Jan pictures: Jan’s own model writes a packing list on a Mac mini, with its thinking step turned off. “Fits” is Jan’s own mark for our Mac with 16 GB of memory.",
+    },
+  ],
+  lead: "ChatGPT comes with a model ready to answer your first question. **Open WebUI** covers nearly everything in our table, with a server to set up and a model to connect. **Jan** is a normal desktop app you download and open, with a model that runs on your own computer.",
   overview:
-    "OpenAI lists **web search and image generation** among ChatGPT’s built-in tools. Open WebUI’s guide walks you through setting those up and shows how to **compare two models’ answers** side by side.",
+    "OpenAI lists **web search and image generation** among ChatGPT’s built-in tools. Open WebUI’s guide walks you through setting up both and shows how to **compare two models’ answers** side by side. Jan’s guide covers web search, projects and a default model that downloads on first launch.",
   original: {
     intro:
       "ChatGPT is OpenAI’s hosted assistant. You can start with a question, a photo or a voice message.",
@@ -13,7 +21,6 @@ export const chatgptAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/chatgpt/chatgpt-photo.webp",
         alt: "A ChatGPT conversation with a photo of a Spanish menu, a request to translate it, and the first dishes in English",
-        caption: "ChatGPT translates a photo of a Spanish menu into English.",
         source: "https://apps.apple.com/us/app/chatgpt/id6448311069",
         width: 1498,
         height: 1125,
@@ -21,8 +28,6 @@ export const chatgptAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/chatgpt/chatgpt-images.webp",
         alt: "A ChatGPT conversation with a generated alien landscape and, below it, a tropical beach made from a second request",
-        caption:
-          "ChatGPT generates an alien landscape, then a beach when asked to return to Earth.",
         source: "https://apps.apple.com/us/app/chatgpt/id6448311069",
         width: 1498,
         height: 1463,
@@ -106,7 +111,16 @@ export const chatgptAlternatives: AlternativesGuide = {
     "open-webui": {
       intro:
         "Open WebUI is a chat app you run yourself, with a model on your computer or one you pay a provider to run.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/apps/open-webui.webp",
+          alt: "A chat in Open WebUI with a question about Python and an answer with two blocks of code, and earlier chats listed on the left",
+          caption:
+            "We wrote this sample chat in Open WebUI 0.14.0. It isn’t an answer from a model.",
+          width: 2176,
+          height: 1360,
+        },
+      ],
       review: {
         intro:
           "Open WebUI’s guide shows how to change models halfway through a chat. If you switch to a hosted model, the messages you send it go to its provider.",
@@ -116,9 +130,9 @@ export const chatgptAlternatives: AlternativesGuide = {
           "**You can pick up an old conversation.** The chat guide shows how to attach last week’s chat to a new one so you don’t have to explain everything twice.",
         ],
         bad: [
-          "**You need a model before you can chat.** Open WebUI’s guide explains how to connect a local model or pay a provider to run one.",
+          "**You need a model before you can chat.** Open WebUI’s guide explains how to connect a local model or pay a provider to run one. If you use a hosted model, the messages you send it go to its provider.",
           "**It’s a lot of software for a chat window.** One person installing it with Python’s pip gave up after 12 GB of downloads. Another found it using 960 MB of memory with no model on that computer.",
-          "**Some features need extra setup.** Open WebUI says an administrator has to enable web search. The full app supports document search, but the Agent-Native Store edition leaves that out.",
+          "**Some features need extra setup.** Open WebUI says an administrator has to enable web search. The full app supports document search, but the Agent-Native version leaves that out.",
         ],
         quotes: [
           {
@@ -170,5 +184,128 @@ export const chatgptAlternatives: AlternativesGuide = {
         ],
       },
     },
+    jan: {
+      intro:
+        "Jan is a desktop app you download and open, with a model that runs on your own computer.",
+      slides: [
+        {
+          src: "/store-preview/guides/chatgpt/chat-jan.webp",
+          width: 1440,
+          height: 832,
+          alt: "A Jan chat that asks what to pack for a three-day spring walk, with a list of ten items below it",
+          caption:
+            "Jan’s own model writes a packing list on a Mac mini, with its thinking step turned off.",
+        },
+        {
+          src: "/store-preview/guides/chatgpt/models-jan.webp?v=73ffce97ed",
+          width: 1552,
+          height: 1012,
+          alt: "Jan’s Hub with three of its own models to download, their sizes, and one of them opened out to more versions",
+          caption: "“Fits” is Jan’s own mark for our Mac with 16 GB of memory.",
+        },
+      ],
+      review: {
+        intro:
+          "Jan’s guide says it downloads a default model on first launch, so you can chat without connecting anything first. Local models stay on your computer. If you switch to a cloud model, the messages you send it go to that provider.",
+        good: [
+          "**It opens and works.** Its own 2.8 GB model downloads, and answers come without a server, an account or a key.",
+          "**Web search needs no key.** Jan’s guide says built-in web search is on by default and works with no API key, with a model that can use tools.",
+          "**Projects keep files together.** Jan lets you upload documents to a project once, so every chat in it can ask about the same files.",
+        ],
+        bad: [
+          "**Web search can run the starter model out of room.** With search on, Jan’s own model ran out of room both times we asked on a 16 GB Mac and never answered. With search off, the same question worked.",
+          "**The starter model gets facts wrong.** With search off, our three-day plan for Lisbon included São Bento station, which is in Porto.",
+          "**It leaves out some of ChatGPT’s tools.** The stable desktop app doesn’t make pictures, talk out loud or remember you between chats.",
+        ],
+        questions: [
+          {
+            q: "Can you start chatting without an account or a server?",
+            a: "Yes. Download the desktop app, open it, and wait for the default model to download on first launch. Jan’s guide then walks you through typing your first message. No account is needed for local models.",
+            sources: [
+              [
+                "Jan’s quickstart guide",
+                "https://jan.ai/docs/desktop/quickstart",
+              ],
+            ],
+          },
+          {
+            q: "Does web search in Jan need a key?",
+            a: "Not by default. Jan’s guide says built-in web search is on by default and uses a free search service that needs no key. It works with a model that supports tool use, and you turn it on or off from the chat toolbar. On our 16 GB Mac it stopped with an error, so turn it off if that happens to you.",
+            sources: [
+              [
+                "Jan’s web search guide",
+                "https://jan.ai/docs/desktop/web-search",
+              ],
+            ],
+          },
+          {
+            q: "Can a model run on your own computer?",
+            a: "Yes. Jan’s default model downloads on first launch, and you can download more local models in the app. Local models run entirely on your machine, with no API key. Cloud models need a provider’s API key, and your messages go to that provider.",
+            sources: [
+              [
+                "Jan’s quickstart guide",
+                "https://jan.ai/docs/desktop/quickstart",
+              ],
+            ],
+          },
+          {
+            q: "Can Jan make images or talk out loud?",
+            a: "No, not in the stable desktop app. Its makers still have open requests for built-in image generation and for voice input with a chat button. A vision model can look at a picture you add, but Jan cannot make one for you.",
+            sources: [
+              [
+                "Jan image generation request",
+                "https://github.com/janhq/jan/issues/8419",
+              ],
+              [
+                "Jan voice input request",
+                "https://github.com/janhq/jan/issues/6166",
+              ],
+            ],
+          },
+        ],
+      },
+    },
   },
+  compatibility: {
+    heading: "Can you bring your ChatGPT chats with you?",
+    table: {
+      takeaway:
+        "Export your ChatGPT history before you leave, and upload your documents again.",
+      columns: ["Documents and files", "Chat history", "What to expect"],
+      rows: [
+        {
+          app: "Open WebUI",
+          cells: [
+            { status: "partial", text: "Knowledge base in the full version" },
+            { status: "verified", text: "Import conversations.json" },
+            "Unzip your ChatGPT export and import conversations.json from it. Save pictures and attachments separately. The Agent-Native version leaves document search out.",
+          ],
+        },
+        {
+          app: "Jan",
+          cells: [
+            { status: "verified", text: "Upload once per project" },
+            { status: "unknown", text: "Not confirmed" },
+            "Every chat in a Jan project can ask about the same files. We haven’t confirmed a way to bring in your ChatGPT chats.",
+          ],
+        },
+      ],
+      caption:
+        "These chat tools work with conversations, so there’s no shared project file to edit and send back.",
+    },
+    body: "**Ask for your export early.** It can take up to 7 days to arrive, and the link lasts 24 hours. ChatGPT Business and Enterprise accounts have no export button.",
+    evidence: {
+      label: "Jan’s quickstart guide",
+      href: "https://jan.ai/docs/desktop/quickstart",
+    },
+  },
+  outside: [
+    {
+      id: "jan",
+      name: "Jan",
+      icon: "jan.png",
+      href: "https://jan.ai/",
+      action: "Visit Jan",
+    },
+  ],
 };

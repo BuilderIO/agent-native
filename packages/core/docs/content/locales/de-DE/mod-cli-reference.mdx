@@ -50,7 +50,7 @@ T3 Code öffnet sich im Browser mit eigenen Daten. Ihre bisherigen Chats erschei
 | `shortcut add <app>`             | Erstellt ein macOS-Startprogramm in `~/Applications`. Akzeptiert `--dir`.                                                                                                                              |
 | `shortcut remove <app>`          | Entfernt das Startprogramm und behält den Checkout bei. Akzeptiert `--dir`.                                                                                                                            |
 | `search [query]`, `find [query]` | Durchsucht IDs, Titel, Zusammenfassungen und App-Namen. Lassen Sie den Suchbegriff zum Stöbern weg. Filtern Sie mit `--repo`.                                                                          |
-| `info <ref>`                     | Zeigt Details zu einer Store-ID, Quell-ID, einem lokalen Paket oder einem GitHub-Mod.                                                                                                                  |
+| `info <ref>`                     | Zeigt Details zu einer ID aus Apps & Mods, einer Quell-ID, einem lokalen Paket oder einem GitHub-Mod.                                                                                                  |
 | `skills install`                 | Installiert die [fünf Skills](/docs/skills/#skills). Mit `--agent <name>` wählen Sie einen Agenten. `--yes` überspringt Rückfragen und installiert im Projekt, sofern Sie nicht `--global` hinzufügen. |
 
 ## Stapelbefehle {#stack}
@@ -65,7 +65,7 @@ Für einen [Stapel](/docs/mod-cli-stack/) in `~/Projects/apps/excalidraw` verwen
 | `remove <id>...`      | Entfernt 1 bis 100 installierte Mods anhand ihrer IDs.                                                                                                    |
 | `rollback`            | Macht die letzte Änderung am Stapel in einem neuen Commit rückgängig.                                                                                     |
 
-`add` akzeptiert Store-IDs, lokale Paketordner, `owner/repo/path@ref` und [GitHub-Links](/docs/mod-cli-stack/#github). Ohne `--repo` sucht der Befehl vor dem aktuellen Checkout nach einer passenden Installation.
+`add` akzeptiert IDs aus Apps & Mods, lokale Paketordner, `owner/repo/path@ref` und [GitHub-Links](/docs/mod-cli-stack/#github). Ohne `--repo` sucht der Befehl vor dem aktuellen Checkout nach einer passenden Installation.
 
 ## Mods erstellen {#authoring}
 
@@ -83,7 +83,7 @@ npx an-mod@latest update --check
 npx an-mod@latest updates status
 ```
 
-`update --check` vergleicht CLI-Installationen und ihre Store-Mods mit dem Katalog. Der Befehl berücksichtigt auch inaktive Apps und meldet übersprungene Kopien, etwa bei ausstehenden Commits. Er installiert keine Updates.
+`update --check` vergleicht CLI-Installationen und ihre gelisteten Mods mit dem Katalog. Der Befehl berücksichtigt auch inaktive Apps und meldet übersprungene Kopien, etwa bei ausstehenden Commits. Er installiert keine Updates.
 
 `updates enable` plant eine Prüfung um 10 Uhr Ortszeit, täglich (`--daily`) oder montags (`--weekly`). Dafür werden die installierte Node-Laufzeit und eine Kopie der CLI verwendet. Der Zeitplaner übergibt `--scheduled`, um noch nicht fällige Prüfungen zu überspringen und nur Apps zu prüfen, die in den letzten 30 Tagen über die CLI oder ihr Startprogramm geöffnet wurden.
 
@@ -95,7 +95,7 @@ Die Lockdatei `.agent-native/mods.lock.json` hält den Ausgangscommit und die Pa
 
 Standardmäßig beginnt `install` mit dem Originalprojekt. `--desktop-base` wendet verfügbare Desktop-Patches aus dem Katalog auf eine neue CLI-Kopie an. Die Desktop-Kopie bleibt unverändert.
 
-Wählen Sie mit `desktop:excalidraw` eine Desktop-Installation aus. Unter macOS kann `open` einen Start im Standardprofil von Desktop anfordern. Bei einem einzelnen passenden Store-Mod liefert `add` den Status `requires_desktop` und einen Link. Schließen Sie die Änderung in Desktop ab.
+Wählen Sie mit `desktop:excalidraw` eine Desktop-Installation aus. Unter macOS kann `open` einen Start im Standardprofil von Desktop anfordern. Bei einem einzelnen passenden gelisteten Mod liefert `add` den Status `requires_desktop` und einen Link. Schließen Sie die Änderung in Desktop ab.
 
 ## Exitcodes {#exit-codes}
 

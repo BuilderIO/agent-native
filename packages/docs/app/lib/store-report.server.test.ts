@@ -8,6 +8,7 @@ import {
   reviews,
 } from "../components/store-site/guides";
 import { guideData } from "../components/store-site/guides/comparisons";
+import { reviewsDirectory } from "../components/store-site/reviews-directory";
 import { alternatives } from "../components/store-site/store-alternatives-data";
 import {
   communitySample,
@@ -31,7 +32,8 @@ function countsFor(slug: string) {
 
 function missingPictures(content: unknown) {
   const paths = JSON.stringify(content).match(/\/store-preview\/[^"]+/g) ?? [];
-  return paths.filter((path) => !existsSync("public" + path));
+  // oracle-change: A clip's path ends in a version, which isn't part of the file name.
+  return paths.filter((path) => !existsSync("public" + path.split("?")[0]));
 }
 
 it("counts each alternative separately and locates the original on either side of a grid", () => {
@@ -40,22 +42,24 @@ it("counts each alternative separately and locates the original on either side o
   // oracle-change: Each app has its own counts, and every row in the list counts.
   expect(countsFor("figma")).toMatchObject([
     { app: "FigCraft" },
-    { app: "OpenPencil" },
-    // oracle-change: The checked Figma guide compares Agent-Native Design too.
+    // oracle-change: Agent-Native Design has a score now, so it’s in order with the others.
     { app: "Agent-Native Design" },
+    { app: "OpenPencil" },
   ]);
   // oracle-change: The checked AutoCAD guide counts CADCraft’s desktop app, which opens and saves DWG with limits. LibreCAD and QCAD Community opened none of the DWG files we tried.
+  // oracle-change: QCAD sells DWG support in Professional, so the row is partial for Community.
   expect(
     storeFieldwork("en-US", "autocad")?.grid?.rows.find(
       (row) => row.id === "dwg-files",
     )?.values,
-  ).toEqual(["verified", "partial", "missing", "missing"]);
+  ).toEqual(["verified", "partial", "missing", "partial"]);
   // oracle-change: The checked Lightroom guide counts what each app leaves behind, and neither moves a whole catalog. EffectCraft can import a subset of After Effects projects.
   expect(
     storeFieldwork("en-US", "lightroom")?.grid?.rows.find(
       (row) => row.id === "move-a-classic-catalog",
     )?.values,
-  ).toEqual(["partial", "partial"]);
+    // oracle-change: The Lightroom guide now covers darktable too. It reads some edits beside each photo, not the catalog.
+  ).toEqual(["partial", "partial", "partial"]);
   expect(
     storeFieldwork("en-US", "after-effects")?.grid?.rows.find(
       (row) => row.id === "open-aep",
@@ -137,11 +141,11 @@ it("keeps the local OpenClaw edition distinct from upstream automation and names
     storeFieldwork("en-US", "manus")?.grid?.rows.find(
       (r) => r.id === "schedules",
     )?.values,
-    // oracle-change: The OpenClaw edition Get installs has schedules turned off.
-  ).toEqual(["verified", "partial"]);
+    // oracle-change: The OpenClaw edition Get installs has schedules turned off, and Hermes Agent, the page's new third app, has them.
+  ).toEqual(["verified", "partial", "verified"]);
   // oracle-change: The checked guide scores the full app and says what the Store edition leaves out.
   expect(guideData("manus")?.gridIntro).toContain(
-    "with schedules and chat apps turned off",
+    "leaves out schedules and chat apps",
   );
   // oracle-change: The checked guide compares five apps, and its export row covers watermarks and names FilmCraft's exact check.
   const watermark = storeFieldwork("en-US", "capcut")?.grid?.rows.find(
@@ -154,9 +158,9 @@ it("keeps the local OpenClaw edition distinct from upstream automation and names
     "verified",
     "verified",
   ]);
-  // oracle-change: The FilmCraft check now covers its web edition at two and seven seconds, in the row and in the method.
+  // oracle-change: The row names the FilmCraft web export in fewer words. The method keeps the seconds we checked.
   expect(watermark?.note).toContain(
-    "We saw no watermark at two or seven seconds in either the 720p MP4 or the MOV.",
+    "We saw none in our desktop exports from Concat, Kdenlive and Shotcut, or in a free 720p export from FilmCraft 0.21.1’s web edition.",
   );
   expect(guideData("capcut")?.method).toContain(
     "We checked the words and sound at two and seven seconds. We checked those frames for watermarks too.",
@@ -215,9 +219,11 @@ it("uses the same feedback counts, links and takeaways when a product has a dedi
 
 it("counts missing recording and backup features against each alternative", () => {
   // oracle-change: The covered and compromise totals described no page, so only the per-app counts remain.
-  // oracle-change: Features Get’s Immich turns off count as partly, and two we haven’t tried there are unknown.
+  // oracle-change: Features Get’s Immich turns off count as partly, and two we haven’t tried there are unknown. The added date row is a yes.
   expect(countsFor("google-photos")).toMatchObject([
-    { app: "Immich", supported: 4, missing: 2 },
+    // oracle-change: The app with the better Overall comes first. The counts are the same.
+    { app: "Ente Photos", supported: 9, missing: 0 },
+    { app: "Immich", supported: 5, missing: 2 },
   ]);
   // oracle-change: The checked guide counts what the openDAW website records and says the Store version can’t.
   const live = storeFieldwork("en-US", "ableton-live")?.grid;
@@ -278,10 +284,27 @@ it("prints a guide's own grading notes in its Markdown edition", () => {
 
 it("keeps every review complete, with its pictures and Markdown edition", () => {
   const pages = buildReviewPages(guideScore, "https://www.agent-native.com");
-  expect(pages.map(({ path }) => path)).toEqual(
-    reviews.map(({ path }) => path),
-  );
+  expect(pages.map(({ path }) => path)).toEqual([
+    reviewsDirectory.path,
+    ...reviews.map(({ path }) => path),
+  ]);
   expect(missingPictures(reviews)).toEqual([]);
+});
+
+it("lists every review on the directory page and its Markdown edition", () => {
+  const pages = buildReviewPages(guideScore, "https://www.agent-native.com");
+  const directory = pages.find((page) => page.path === reviewsDirectory.path);
+  assert.isDefined(directory);
+  expect(directory.title).toBe(reviewsDirectory.title);
+  expect(directory.description).toBe(reviewsDirectory.description);
+  expect(directory.markdown.startsWith("# " + reviewsDirectory.title)).toBe(
+    true,
+  );
+  for (const review of reviews) {
+    expect(directory.markdown).toContain(
+      "https://www.agent-native.com" + review.path,
+    );
+  }
 });
 
 it("reviews an app from its guide's own feature list when the original has no comparison file", () => {

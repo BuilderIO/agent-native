@@ -3,9 +3,14 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const tableplusAlternatives: AlternativesGuide = {
   slug: "tableplus",
-  lead: "Open two tables in free **TablePlus** and you’re out of tabs for the query that joins them. **DBeaver Community** gives you room for all three, but what else changes when you switch?",
+  credits: [
+    {
+      text: "TablePlus picture: These bars don’t start at zero, so read the axis before you compare them.",
+    },
+  ],
+  lead: "Open two tables in free **TablePlus** and you’re out of tabs for the query that joins them. **DBeaver Community** and **DbGate Community** both give you room for all three, but what else changes when you switch?",
   overview:
-    "**Choose DBeaver if you keep closing one table to open another.** It also shows PostgreSQL query plans as a tree. TablePlus has a tidier window, and you can turn a query result straight into a chart in the Mac app.",
+    "**DBeaver Community and DbGate Community both let you keep two tables and a query open at once.** DBeaver also shows PostgreSQL query plans as a tree. **DbGate** includes MongoDB and Redis for free, and previews the SQL for your edits before you save. TablePlus has a tidier window, and you can turn a query result straight into a chart in the Mac app. DBeaver’s import guide doesn’t list TablePlus, so plan to set up your connections again.",
   original: {
     intro:
       "TablePlus is a paid native app for Mac, Windows and Linux, with iPhone and iPad versions and a free edition that has limits.",
@@ -13,31 +18,24 @@ export const tableplusAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/tableplus/query-tableplus.webp",
         alt: "A query ranking airline routes by revenue in TablePlus, with its results below.",
-        caption:
-          "TablePlus keeps the screen to your tables, your query and the answer.",
       },
       {
         src: "/store-preview/guides/tableplus/edit-tableplus.webp",
         alt: "A flight status changed to Delayed and highlighted in TablePlus.",
-        caption:
-          "TablePlus highlights a changed flight and waits for you to commit it.",
       },
       {
         src: "/store-preview/guides/tableplus/diagram-tableplus.webp",
         alt: "A TablePlus diagram with lines connecting the airline’s tables.",
-        caption:
-          "In TablePlus, follow the line from tickets to bookings to see how the two tables fit together.",
       },
       {
         src: "/store-preview/guides/tableplus/chart-tableplus.webp",
         alt: "A bar chart of revenue by airline route in TablePlus.",
         caption:
-          "TablePlus turns a result into a chart. These bars don’t start at zero, so read the axis before you compare them.",
+          "These bars don’t start at zero, so read the axis before you compare them.",
       },
     ],
     review: {
-      intro:
-        "**TablePlus keeps the query and its answer together.** On a Mac, the table list sits to one side, with just a strip of controls between the SQL and the results.",
+      intro: "**TablePlus keeps the query and its answer together.**",
       good: [
         "**Small fixes don’t need any SQL.** Change a cell in the table and TablePlus highlights it until you commit. Its guide also shows how to check the SQL first.",
         "**You can turn a result into a chart.** In the airline example, the bars show which routes bring in the most revenue. TablePlus also documents how to put charts and tables together on a live dashboard.",
@@ -128,36 +126,26 @@ export const tableplusAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/tableplus/query-dbeaver.webp",
           alt: "The same airline revenue query and its results in DBeaver.",
-          caption:
-            "DBeaver shows more buttons around the same query and answer.",
         },
         {
           src: "/store-preview/guides/tableplus/diagram-dbeaver.webp",
           alt: "The airline database drawn as a diagram in DBeaver.",
-          caption:
-            "DBeaver’s free diagram shows how the airline tables connect.",
         },
         {
           src: "/store-preview/guides/tableplus/edit-dbeaver.webp",
           alt: "A changed flight status highlighted in DBeaver’s table editor.",
-          caption: "DBeaver marks a changed flight and waits for Save.",
         },
         {
           src: "/store-preview/guides/tableplus/preview-dbeaver.webp",
           alt: "A window in DBeaver showing the SQL for a pending change.",
-          caption:
-            "DBeaver can show you the exact SQL before a change is saved.",
         },
         {
           src: "/store-preview/guides/tableplus/plan-dbeaver.webp",
           alt: "A query plan shown as a tree with costs in DBeaver.",
-          caption:
-            "DBeaver shows the database’s estimated cost for each step of a query.",
         },
       ],
       review: {
-        intro:
-          "**The familiar parts are still there.** Tables sit on the left and results appear below the query. The extra rows of buttons in DBeaver stand out next to TablePlus.",
+        intro: "",
         good: [
           "**You can keep related work open.** Leave the tables on either side of a join in their own tabs while you check the result in a third.",
           "**You can trace a PostgreSQL query step by step.** DBeaver shows the plan as a tree, with an estimated cost beside each step. Its guide lists SQL Server plans as a paid feature.",
@@ -234,5 +222,124 @@ export const tableplusAlternatives: AlternativesGuide = {
         ],
       },
     },
+    dbgate: {
+      intro:
+        "DbGate Community is a free, open source database app for SQL databases, MongoDB and Redis.",
+      slides: [
+        {
+          src: "/store-preview/guides/tableplus/query-dbgate.webp",
+          alt: "Airline routes ranked by revenue in DbGate, with the query above the results.",
+        },
+        {
+          src: "/store-preview/guides/tableplus/diagram-dbgate.webp",
+          alt: "The airline database as a diagram in DbGate.",
+        },
+      ],
+      review: {
+        intro:
+          "**DbGate keeps your tables, your query and the results in one window, in a free edition you can use at paid work.**",
+        good: [
+          "**MongoDB and Redis are free.** DbGate lists MongoDB, Redis, Firebird and DuckDB among its supported databases with no Premium mark, so MongoDB and Redis are free here where DBeaver holds them back for paid editions.",
+          "**You can check a change before it runs.** Held edits sit in a change list, and DbGate previews the SQL script before you save.",
+          "**You can arrange the diagram.** Add tables to it, move them around and export the picture. You change the tables themselves in DbGate’s separate table editor.",
+        ],
+        bad: [
+          "**Charts need Premium, and there is no live dashboard.** DbGate’s result charts are a paid Premium feature, and the free edition has no live dashboard screen.",
+          "**There is no phone app.** DbGate runs on Mac, Windows and Linux only. A mobile web version is only planned, so keep TablePlus handy if you check a database from an iPhone.",
+          "**Comparing databases needs Premium.** DbGate’s compare tool moved to its paid Premium edition, so checking two databases against each other costs extra.",
+        ],
+        questions: [
+          {
+            q: "Is DbGate free to use at work?",
+            a: "Yes. DbGate Community is GPL-3.0 and free for any purpose, its maker says. Premium adds features such as database compare, charts and the AI assistant.",
+            sources: [
+              [
+                "DbGate’s README",
+                "https://github.com/dbgate/dbgate/blob/v7.4.0/README.md",
+              ],
+              [
+                "DbGate Community downloads",
+                "https://www.dbgate.io/download-community/",
+              ],
+            ],
+          },
+          {
+            q: "Which databases does free DbGate cover?",
+            a: "Its maker lists PostgreSQL, MySQL, MariaDB, CockroachDB, SQL Server, Oracle, SQLite, DuckDB, Firebird, ClickHouse, Cassandra, MongoDB and Redis. Amazon Redshift and a few others need Premium.",
+            sources: [
+              [
+                "DbGate’s supported databases",
+                "https://github.com/dbgate/dbgate/blob/v7.4.0/README.md",
+              ],
+            ],
+          },
+          {
+            q: "Can DbGate turn a result into a chart or a live dashboard for free?",
+            a: "No. Charts are part of DbGate Premium, and the free edition has no live dashboard. TablePlus keeps its lead here.",
+            sources: [
+              [
+                "DbGate’s chart component",
+                "https://github.com/dbgate/dbgate/blob/v7.4.0/packages/web/src/charts/JslChart.svelte",
+              ],
+              [
+                "DbGate’s changelog",
+                "https://github.com/dbgate/dbgate/blob/v7.4.0/CHANGELOG.md",
+              ],
+            ],
+          },
+          {
+            q: "Can a coding agent use my database through DbGate?",
+            a: "Yes, through MCP, a common way to connect an AI agent to other apps. In free DbGate, the agent can look at your data but not change it. Letting it make changes needs Team Premium.",
+            sources: [
+              [
+                "DbGate’s changelog",
+                "https://github.com/dbgate/dbgate/blob/v7.4.0/CHANGELOG.md",
+              ],
+            ],
+          },
+        ],
+      },
+    },
   },
+  compatibility: {
+    heading: "Can I bring my TablePlus connections and queries?",
+    table: {
+      takeaway:
+        "Plan to set up your connections again. Your data stays in the database.",
+      columns: ["Saved connections", "Saved queries", "What to expect"],
+      rows: [
+        {
+          app: "DBeaver Community",
+          cells: [
+            { status: "missing", text: "No TablePlus import listed" },
+            { status: "unknown", text: "Not checked here" },
+            "Set connections up again, or import the details from a CSV.",
+          ],
+        },
+        {
+          app: "DbGate Community",
+          cells: [
+            { status: "unknown", text: "Not checked here" },
+            { status: "unknown", text: "Not checked here" },
+            "We didn’t check whether DbGate can bring over either one, so allow time to set them up again.",
+          ],
+        },
+      ],
+      caption: "DBeaver’s import guide does not list TablePlus.",
+    },
+    body: "**Your TablePlus charts have no free match here.** DBeaver and DbGate both keep charts of query results for paid editions.",
+    evidence: {
+      label: "DBeaver on importing connections",
+      href: "https://github.com/dbeaver/dbeaver/wiki/How-to-import-Connections-from-External-Tools",
+    },
+  },
+  outside: [
+    {
+      id: "dbgate",
+      name: "DbGate",
+      icon: "dbgate.png",
+      href: "https://www.dbgate.io/",
+      action: "Visit DbGate",
+    },
+  ],
 };

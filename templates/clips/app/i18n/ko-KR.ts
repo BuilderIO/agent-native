@@ -512,7 +512,7 @@ const messages = {
   sharePage: {
     preparingCopy: "클립 준비 중",
     preparingCopyMessage: "클립이 준비되면 재생이 시작됩니다.",
-    failedCopy: "이 클립을 사용할 수 없습니다",
+    failedCopy: "지금은 이 클립을 사용할 수 없습니다.",
     failedCopyMessage: "소유자가 다시 시도할 수 있습니다.",
     preparingForViewers: "시청자용으로 트리밍한 동영상을 준비하는 중입니다…",
     failedForViewers: "시청자용 동영상을 준비하지 못했습니다.",
@@ -1471,6 +1471,10 @@ const messages = {
     restartShortcut: "다시 시작 (⌥⇧R)",
     restartQuestion: "이 녹화를 삭제하고 다시 시작할까요?",
     restartConfirm: "다시 시작",
+    microphoneOff: "마이크가 꺼져 있습니다",
+    microphoneOffShort: "마이크 꺼짐",
+    microphoneSilent: "마이크 오디오가 감지되지 않습니다",
+    microphoneSilentShort: "마이크 소리 없음",
   },
   countdownOverlay: {
     startsIn: "{{count}} 후 녹화 시작",

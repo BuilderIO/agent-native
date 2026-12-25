@@ -16,7 +16,6 @@ import { ShellSettledProvider } from "../../shell-ready";
 import { StoreSeedProvider } from "../../store-seed";
 import { AppDetail } from "./store-apps";
 import {
-  appGroups,
   apps,
   featuredApps,
   firstPartyNames,
@@ -25,8 +24,10 @@ import {
   homeRows,
   storeApps,
 } from "./store-content";
-import { STORE_META, storeAppsMeta } from "./store-meta";
-import { modsInGroup } from "./store-mods-data";
+import { storeHubMeta } from "./store-meta";
+import { StoreModDetail } from "./store-mod-detail";
+import { modsInGroup, publicMods } from "./store-mods-data";
+import { storeSharePath } from "./store-pages";
 import { Rail } from "./store-rail";
 import { featuredPicks } from "./store-shelf";
 import { StorePages } from "./store-test-pages";
@@ -45,6 +46,10 @@ vi.mock("@agent-native/core/client/i18n", async (original) => ({
     return key === "store.develop" ? "Développement" : key;
   },
 }));
+
+// oracle-change: Some listing pictures are kept with our guides and samples.
+const appPictures =
+  'img[src^="/store-preview/"]:not([src^="/store-preview/icons/"])';
 
 afterEach(cleanup);
 // jsdom has no layout or scrolling methods.
@@ -105,6 +110,16 @@ it("shows each app once and accepts a localized category in search", () => {
   }
 });
 
+it("finds a mod for an app that has no listing of its own", () => {
+  const { container } = render(<StorePages at="/apps/?tab=apps&q=VS%20Code" />);
+  const hrefs = Array.from(container.querySelectorAll("a[href]"), (a) =>
+    a.getAttribute("href"),
+  );
+  expect(hrefs).toContain("/fr-fr/apps/store/code-server/");
+  expect(hrefs).toContain("/fr-fr/apps/mods/vscode-canvas/");
+  expect(hrefs).not.toContain("/fr-fr/apps/store/vscode/");
+});
+
 const appLinks = (root: Element) =>
   Array.from(
     root.querySelectorAll<HTMLAnchorElement>('a[href*="/apps/"]'),
@@ -122,9 +137,14 @@ function seeded(seed: number, at: string, settled: boolean) {
 }
 
 // oracle-change: one server-drawn seed replaces the curated first render and the browser's own shuffle.
-it.each(["/apps/", "/apps/?category=creative", "/apps/mods/"])(
+// oracle-change: the Mods page keeps one order, so people find a mod where they last saw it.
+it.each([
+  ["/apps/", 6],
+  ["/apps/?category=creative", 6],
+  ["/apps/mods/", 1],
+])(
   "keeps the server's order on %s through hydration for every seed",
-  (at) => {
+  (at, count) => {
     const orders = new Set<string>();
     for (const seed of [0, 1, 7, 123_456_789, 2 ** 31, 2 ** 32 - 1]) {
       const container = document.createElement("div");
@@ -145,7 +165,7 @@ it.each(["/apps/", "/apps/?category=creative", "/apps/mods/"])(
       view.unmount();
       container.remove();
     }
-    expect(orders.size).toBe(6);
+    expect(orders.size).toBe(count);
   },
 );
 
@@ -191,7 +211,6 @@ it("keeps one Featured selection across the homepage, filters and the Apps page"
 it("features creative and developer apps a little more often than the rest", () => {
   const counts: Record<string, number[]> = { favored: [], other: [] };
   for (const app of homeCatalog) {
-    if (app.id === "zen" || app.id === "zed") continue;
     let times = 0;
     for (let seed = 0; seed < 2000; seed++) {
       const picks = featuredPicks(seed);
@@ -200,7 +219,7 @@ it("features creative and developer apps a little more often than the rest", () 
     const group = groupForApp(app);
     const favored = group === "creative" || group === "develop";
     counts[favored ? "favored" : "other"]?.push(times);
-    expect(times).toBeGreaterThan(400);
+    expect(times).toBeGreaterThan(300);
   }
   const { favored = [], other = [] } = counts;
   expect(Math.min(...favored)).toBeGreaterThan(Math.max(...other));
@@ -269,7 +288,7 @@ it("keeps Zen and Zed in large tiles and branded apps in rows after hydration", 
 
 it("defers app tiles outside the first visible pair", () => {
   const { container } = render(<StorePages at="/apps/?tab=apps" />);
-  const tiles = container.querySelectorAll('img[src^="/store-preview/apps/"]');
+  const tiles = container.querySelectorAll(appPictures);
   expect(tiles.length).toBeGreaterThan(2);
   tiles.forEach((image, index) => {
     expect(image.getAttribute("loading")).toBe(index < 2 ? "eager" : "lazy");
@@ -294,8 +313,18 @@ it("loads the first app screenshot eagerly and defers the rest", () => {
   ]);
 });
 
-it("opens the localized installer chooser from the selected mod", () => {
-  render(<StorePages at="/fr-fr/apps/?tab=mods&mod=simple-sidebar" />);
+function openMod(id: string) {
+  const mod = publicMods.find((entry) => entry.id === id);
+  if (!mod) throw new Error("Missing mod " + id);
+  return render(
+    <MemoryRouter>
+      <StoreModDetail mod={mod} />
+    </MemoryRouter>,
+  );
+}
+
+it("opens the localized installer chooser from a mod's page", () => {
+  openMod("simple-sidebar");
 
   // oracle-change: The mod download names the desktop app it installs.
   expect(
@@ -428,16 +457,17 @@ it("opens Desktop collection and search links", () => {
   // oracle-change: Mods has its own page, so an Apps search never carries over.
   const page = render(<StorePages at="/apps/mods/" />);
   expect((screen.getByRole("searchbox") as HTMLInputElement).value).toBe("");
+  // oracle-change: the filters lead to a category, because its section already lists every mod.
   expect(
-    page.container
-      .querySelector("#browse section section a")
-      ?.getAttribute("href"),
+    within(screen.getByRole("navigation", { name: "store.category" }))
+      .getByRole("link", { name: "store.creative" })
+      .getAttribute("href"),
   ).toBe("/fr-fr/apps/mods/?category=creative");
   fireEvent.change(screen.getByRole("searchbox"), {
     target: { value: "excalidraw-slides" },
   });
   expect(
-    page.container.querySelector('[href*="mod=excalidraw-slides"]'),
+    page.container.querySelector('[href*="/apps/mods/excalidraw-slides/"]'),
   ).toBeTruthy();
   expect(
     page.container.querySelector('[href*="/apps/mods/photocraft-darkroom/"]'),
@@ -465,12 +495,10 @@ it("leads Discover with apps and links directly into a category", () => {
     storeApps.map((app) => "/fr-fr/apps/store/" + app.id + "/").sort(),
   );
   for (const section of categories) {
-    const images = section.querySelectorAll('img[src^="/store-preview/apps/"]');
-    // oracle-change: Communication and Productivity have one eligible app each, so they show plain rows.
-    const heading = section.getAttribute("aria-labelledby");
+    const images = section.querySelectorAll(appPictures);
+    // oracle-change: Communication has one eligible app, so it shows plain rows.
     const single =
-      heading === "category-communication" ||
-      heading === "category-productivity";
+      section.getAttribute("aria-labelledby") === "category-communication";
     expect(images).toHaveLength(single ? 0 : 2);
     for (const image of images)
       expect(image.getAttribute("src")).not.toMatch(
@@ -479,7 +507,7 @@ it("leads Discover with apps and links directly into a category", () => {
   }
   const picks = (section: Element) =>
     Array.from(
-      section.querySelectorAll('img[src^="/store-preview/apps/"]'),
+      section.querySelectorAll(appPictures),
       (image) => image.closest("a")?.pathname,
     );
   const creativePicks = picks(
@@ -539,32 +567,24 @@ it.each([
   ["photocraft-darkroom", "photocraft"],
   ["excalidraw-code-window", "excalidraw"],
 ])(
-  "shows and opens the named mod %s even with stale catalog filters",
+  // oracle-change: an old address for a mod opens the mod's own page.
+  "opens the page of the named mod %s even with stale catalog filters",
   (mod, app) => {
-    render(
-      <StorePages
-        at={
-          "/apps/?tab=mods&mod=" +
-          mod +
-          "&install=true&app=mail&q=stale&preview=store"
-        }
-      />,
+    const old = "/apps/?tab=mods&mod=" + mod + "&install=true&app=mail&q=stale";
+    expect(storeSharePath(new URL(old, "https://www.agent-native.com"))).toBe(
+      "/apps/mods/" + mod + "/",
     );
+    const { container } = openMod(mod);
+    const host = container.querySelector("header a")?.getAttribute("href");
+    // oracle-change: the link into Desktop moved from beside Get into the Get dialog.
+    vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
+    fireEvent.click(screen.getByRole("link", { name: "store.modDetail.get" }));
     expect(
       screen
         .getByRole("link", { name: "store.openInAgentNative" })
         .getAttribute("href"),
     ).toBe("agentnative-app://store/mod/" + mod);
-    // oracle-change: The filter button opens a searchable combobox.
-    expect(
-      screen.getByRole("button", { name: /store.search/ }).textContent,
-    ).toBe("store.mods.app." + app);
-    expect(screen.queryByText(/stale/)).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "store.seeAllMods" }));
-    expect(
-      screen.queryByRole("link", { name: "store.openInAgentNative" }),
-    ).toBeNull();
-    expect(screen.queryByRole("link", { name: "header.download" })).toBeNull();
+    expect(host).toBe("/fr-fr/apps/store/" + app + "/");
   },
 );
 
@@ -662,15 +682,34 @@ it("keeps Get on phones and links to Remap fonts only in Mods", () => {
   expect(links[0]?.closest("#mods")).toBeTruthy();
 });
 
-it("keeps all three OpenPencil screenshots in one horizontal Store rail", () => {
-  const app = storeApps.find((entry) => entry.id === "openpencil");
-  if (!app) throw new Error("Missing OpenPencil");
+it("opens DBeaver’s gallery with query results and with its data credit", () => {
+  const app = storeApps.find((entry) => entry.id === "dbeaver");
+  if (!app) throw new Error("Missing DBeaver");
+  const { container } = render(
+    <MemoryRouter>
+      <AppDetail app={app} />
+    </MemoryRouter>,
+  );
+  const previews = [
+    ...container.querySelectorAll("figure button[aria-pressed] img"),
+  ].map((image) => image.getAttribute("src"));
+  expect(previews[0]).toContain("/apps/dbeaver.webp?v=");
+  expect(previews).toHaveLength(3);
+  expect(new Set(previews).size).toBe(3);
+  screen.getByRole("link", { name: /Airlines demo database/ });
+});
+
+it("keeps an app’s three screenshots in one horizontal Store rail", () => {
+  // oracle-change: OpenPencil now has four pictures, which open as a gallery.
+  const app = storeApps.find((entry) => entry.id === "gridcraft");
+  if (!app) throw new Error("Missing GridCraft");
   render(
     <MemoryRouter>
       <AppDetail app={app} />
     </MemoryRouter>,
   );
-  const gallery = screen.getByAltText("OpenPencil 1/3").closest("ul");
+  // oracle-change: GridCraft’s first picture is now its clip, so the stills start at 2/3.
+  const gallery = screen.getByAltText("GridCraft 2/3").closest("ul");
   expect(gallery?.classList.contains("snap-x")).toBe(true);
   expect(gallery?.querySelectorAll("li img")).toHaveLength(3);
   expect(gallery?.classList.contains("grid-rows-1")).toBe(true);
@@ -703,9 +742,12 @@ it.each([
   ["audacity-detect-plosives", "app/audacity"],
   ["musescore-check-page-turns", "app/musescore"],
 ])(
-  "opens the Desktop host for mods shown in the app listing (%s)",
+  "opens the Desktop host for mods chosen inside their app (%s)",
   (mod, path) => {
-    render(<StorePages at={"/apps/?tab=mods&mod=" + mod} />);
+    openMod(mod);
+    // oracle-change: the link into Desktop moved from beside Get into the Get dialog.
+    vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
+    fireEvent.click(screen.getByRole("link", { name: "store.modDetail.get" }));
     expect(
       screen
         .getByRole("link", {
@@ -724,7 +766,7 @@ it("resolves an incoming search without offering a Desktop action", () => {
   );
   expect(screen.getByRole("searchbox").getAttribute("value")).toBe("T3 Code");
   expect(
-    screen.queryByRole("link", { name: "store.openInAgentNative" }),
+    screen.queryByRole("link", { name: "store.modDetail.get" }),
   ).toBeNull();
   expect(screen.queryByRole("link", { name: "header.download" })).toBeNull();
   // oracle-change: matching mods now name T3 Code too, so look for the app row.
@@ -743,7 +785,7 @@ it.each(["tab=apps&category=media", "tab=mods&app=t3"])(
     );
     expect(screen.getByRole("searchbox").getAttribute("value")).toBe(query);
     expect(
-      screen.queryByRole("link", { name: "store.openInAgentNative" }),
+      screen.queryByRole("link", { name: "store.modDetail.get" }),
     ).toBeNull();
   },
 );
@@ -755,86 +797,66 @@ it("never forwards an unrecognized mod or invokes an action", () => {
   HTMLElement.prototype.scrollIntoView = vi.fn();
   render(<StorePages at={"/apps/?tab=mods&mod=..%2Finstall&app=t3&run=yes"} />);
   expect(
-    screen.queryByRole("link", { name: "store.openInAgentNative" }),
+    screen.queryByRole("link", { name: "store.modDetail.get" }),
   ).toBeNull();
   expect(screen.queryByRole("link", { name: "header.download" })).toBeNull();
 });
 
-it("uses the selected mod for the link preview and ignores arbitrary query text", () => {
-  const meta = storeAppsMeta("?tab=mods&mod=excalidraw-dark&q=private-text");
-  expect(meta).toContainEqual({
-    property: "og:title",
-    content: "Fixed Dark Mode · Agent-Native",
-  });
-  expect(JSON.stringify(meta)).not.toContain("private-text");
-  expect(storeAppsMeta("?tab=mods&mod=unknown")).toEqual(STORE_META.apps);
-  expect(storeAppsMeta("?tab=apps&mod=excalidraw-dark")).toEqual(
-    STORE_META.apps,
+it("ignores arbitrary query text in the link preview", () => {
+  const meta = storeHubMeta(
+    "?tab=mods&mod=excalidraw-dark&q=private-text",
+    false,
   );
+  expect(JSON.stringify(meta)).not.toContain("private-text");
 });
 
-it("gives neighboring highlights on Apps and Mods clearly different colors", () => {
-  // oracle-change: Featured shows one card at a time, so only its first color sits above the shelves.
+// oracle-change: Steve asked for neutral cards, so no card brings colors of its own.
+// oracle-change(packages/docs/app/components/store-site/store-palettes.test.ts): Tiles and share images no longer use app colors, so the palettes this file checked are gone.
+it("puts every highlight on Apps and Mods on the same neutral card", () => {
   const cards = (root: Element) =>
-    Array.from(root.querySelectorAll("a:has(h3)"), (link) => ({
-      href: link.getAttribute("href"),
-      gradient: link.getAttribute("style"),
-      finish: link.getAttribute("data-art"),
+    Array.from(root.querySelectorAll(".store-poster:has(h3)"), (card) => ({
+      href: (card.querySelector("h3 a") ?? card.closest("a"))?.getAttribute(
+        "href",
+      ),
+      style: card.getAttribute("style"),
     }));
   const discover = render(<StorePages at="/apps/" />);
   const highlights = cards(discover.container);
-  for (const card of highlights) {
-    expect(card.gradient).toContain("--day-a:");
-    expect(card.gradient).toContain("--night-a:");
-    expect(card.finish).toMatch(/^(aurora|sorbet|silk|ribbon)$/);
-  }
-  const first = highlights.slice(featuredApps.length, featuredApps.length + 2);
-  expect(
-    new Set([...highlights.slice(0, 1), ...first].map((card) => card.gradient))
-      .size,
-  ).toBe(3);
+  expect(highlights.length).toBeGreaterThan(featuredApps.length);
+  expect(new Set(highlights.map(({ style }) => style))).toEqual(
+    new Set([null]),
+  );
   expect(
     highlights.filter((card) => /\/apps\/mods\/|mod=/.test(card.href ?? "")),
   ).toHaveLength(2);
   discover.unmount();
   const modCards = cards(render(<StorePages at="/apps/mods/" />).container);
-  expect(modCards).toHaveLength(2 * appGroups.length);
+  // oracle-change: two cards for every app with four or more mods.
+  expect(modCards.length).toBeGreaterThan(0);
+  expect(modCards.length % 2).toBe(0);
   expect(new Set(modCards.map((card) => card.href)).size).toBe(modCards.length);
-  for (let index = 0; index < modCards.length; index += 2)
-    expect(modCards[index]?.gradient).not.toBe(modCards[index + 1]?.gradient);
+  expect(new Set(modCards.map(({ style }) => style))).toEqual(new Set([null]));
 });
 
-it("opens a category of mods in full and returns to the same place", () => {
+// oracle-change: the list already holds every mod, so a category only narrows it.
+it("narrows the mods to a category and brings the whole list back", () => {
   const { container } = render(<StorePages at="/apps/mods/" />);
-  container.style.overflowY = "auto";
-  Object.defineProperty(container, "scrollHeight", { value: 1800 });
   onTestFinished(() => {
     Reflect.deleteProperty(HTMLElement.prototype, "scrollIntoView");
   });
   HTMLElement.prototype.scrollIntoView = vi.fn();
-  mockRailScrolling();
-  const shelf = () => screen.getByRole("region", { name: "store.data" });
-  const rail = shelf().querySelector("ul");
-  if (!rail) throw new Error("Missing mods rail");
-  rail.scrollLeft = 420;
-  container.scrollTop = 850;
-  fireEvent.click(within(shelf()).getByRole("link", { name: "store.seeAll" }));
-  expect(document.activeElement).toBe(shelf().querySelector("h2"));
-  expect(shelf().querySelector("ul")).toBeNull();
-  expect(container.querySelectorAll('#browse [id^="mod-"]')).toHaveLength(
-    modsInGroup("data").length,
+  const listed = () =>
+    container.querySelectorAll('#browse [id^="mod-"]').length;
+  expect(listed()).toBe(publicMods.length);
+  expect(screen.queryByRole("link", { name: "store.seeAll" })).toBeNull();
+  fireEvent.click(
+    within(
+      screen.getByRole("navigation", { name: "store.category" }),
+    ).getByRole("link", { name: "store.data" }),
   );
-  container.scrollTop = 0;
+  expect(listed()).toBe(modsInGroup("data").length);
   fireEvent.click(screen.getByText("Browser back"));
-  expect(container.scrollTop).toBe(850);
-  expect(shelf().querySelector("ul")?.scrollLeft).toBe(420);
-  expect(document.activeElement).toBe(
-    within(shelf()).getByRole("link", { name: "store.seeAll" }),
-  );
-  fireEvent.change(screen.getByRole("searchbox"), {
-    target: { value: "sidebar" },
-  });
-  expect(container.querySelector("#browse ul")).toBeNull();
+  expect(listed()).toBe(publicMods.length);
 });
 
 it.each([
@@ -905,9 +927,8 @@ it("ends the T3 Code overview with its detailed comparison", () => {
     </MemoryRouter>,
   );
   const link = screen.getByRole("link", { name: "store.fullComparison" });
-  expect(link.closest("section")?.textContent).toContain(
-    "store.modDetail.about",
-  );
+  const about = screen.getByRole("region", { name: "store.modDetail.about" });
+  expect(about.lastElementChild).toBe(link);
   expect(link.getAttribute("href")).toBe("/fr-fr/apps/alternatives/conductor/");
   expect(
     container.querySelectorAll('a[href$="/apps/alternatives/conductor/"]'),

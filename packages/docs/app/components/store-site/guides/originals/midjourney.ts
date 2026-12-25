@@ -9,8 +9,7 @@ export const midjourney: OriginalGuide = {
     {
       src: "/store-preview/guides/midjourney/garden-town-midjourney.webp",
       alt: "Finished Midjourney image of a riverside town with glass domes and hanging gardens",
-      caption:
-        "Dennis Sylvester Hurd shared this finished Midjourney image. Look at the gardens spilling over the balconies along the river.",
+      caption: "Dennis Sylvester Hurd shared this finished Midjourney image.",
       credit: {
         text: "Dennis Sylvester Hurd, CC0",
         href: "https://commons.wikimedia.org/wiki/File:%27The_Neighbourhood%27_scifi_burough_by_AI.jpg",

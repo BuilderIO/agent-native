@@ -1,3 +1,7 @@
+import { clipSlide, filmcraftDesktop } from "../clips";
+import { filmcraftHighlights } from "../highlights/filmcraft";
+import { kdenliveHighlights } from "../highlights/kdenlive";
+import { shotcutHighlights } from "../highlights/shotcut";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -5,7 +9,7 @@ export const premiereProAlternatives: AlternativesGuide = {
   slug: "premiere-pro",
   lead: "It’s one thing to leave Premiere Pro after a final cut and another to leave halfway through a client’s revisions. How much of your edit can you take to Kdenlive, FilmCraft or Shotcut, and what will you have to rebuild?",
   overview:
-    "**Keep Premiere Pro if a client needs an editable Premiere project back.** For new work, Kdenlive’s manual shows how to cut between cameras as an interview plays. FilmCraft puts the source and your edit side by side as Premiere does. Shotcut lets you switch between them in one viewer.",
+    "Kdenlive lets you switch camera angles as an interview plays, according to its manual. FilmCraft’s trim tools will feel familiar if you use Premiere. Even with an exported timeline, expect repairs in Kdenlive or FilmCraft. In Shotcut, plan to rebuild the edit.",
   original: {
     intro:
       "Premiere Pro is Adobe’s subscription video editor for Mac and Windows.",
@@ -13,8 +17,6 @@ export const premiereProAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/premiere-pro/main-premiere-pro.webp",
         alt: "Premiere Pro open with the Arctic Norway travel film",
-        caption:
-          "Premiere Pro. A travel film with titles, crossfades and music.",
         credit: {
           text: "Footage by anotherview, CC BY 3.0",
           href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
@@ -26,7 +28,6 @@ export const premiereProAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/premiere-pro/color-premiere-pro.webp",
         alt: "Premiere Pro with its color tools beside a frozen waterfall",
-        caption: "Premiere Pro. Color controls and scopes beside the shot.",
         credit: {
           text: "Footage by anotherview, CC BY 3.0",
           href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
@@ -38,7 +39,6 @@ export const premiereProAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/premiere-pro/captions-premiere-pro.webp",
         alt: "Premiere Pro with captions on a scene from Tears of Steel",
-        caption: "Premiere Pro. The film’s own subtitles on the timeline.",
         credit: {
           text: "Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0",
           href: "https://mango.blender.org/",
@@ -50,7 +50,6 @@ export const premiereProAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/premiere-pro/audio-premiere-pro.webp",
         alt: "Premiere Pro with its audio mixer open",
-        caption: "Premiere Pro. The mixer and the sound on the timeline.",
         credit: {
           text: "Footage by anotherview, CC BY 3.0. Music from Frost Waltz by Kevin MacLeod, CC BY 4.0",
           href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
@@ -61,8 +60,7 @@ export const premiereProAlternatives: AlternativesGuide = {
       },
     ],
     review: {
-      intro:
-        "Premiere Pro keeps the source clip and the edit side by side. Its biggest advantage comes when someone hands you a Premiere project or changes a graphic in After Effects.",
+      intro: "",
       good: [
         "**Keep working in the client’s project.** Staying in Premiere avoids converting the timeline before you can make a revision.",
         "**Find a shot by describing it.** Searching for “two people on a bridge” brought up the right clip in Premiere. You don’t need to remember the filename.",
@@ -144,13 +142,11 @@ export const premiereProAlternatives: AlternativesGuide = {
   ],
   apps: {
     kdenlive: {
-      intro:
-        "Kdenlive is a free desktop editor from KDE with separate workspaces for cutting, color and sound.",
+      intro: "Kdenlive is a free desktop video editor from KDE.",
       slides: [
         {
           src: "/store-preview/guides/premiere-pro/main-kdenlive.webp",
           alt: "Kdenlive open with the Arctic Norway travel film",
-          caption: "Kdenlive. A travel film with titles, crossfades and music.",
           credit: {
             text: "Footage by anotherview, CC BY 3.0",
             href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
@@ -162,7 +158,6 @@ export const premiereProAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/premiere-pro/color-kdenlive.webp",
           alt: "Kdenlive with its color tools beside a frozen waterfall",
-          caption: "Kdenlive. Color controls and scopes beside the shot.",
           credit: {
             text: "Footage by anotherview, CC BY 3.0",
             href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
@@ -174,7 +169,6 @@ export const premiereProAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/premiere-pro/captions-kdenlive.webp",
           alt: "Kdenlive with captions on a scene from Tears of Steel",
-          caption: "Kdenlive. The film’s own subtitles on the timeline.",
           credit: {
             text: "Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0",
             href: "https://mango.blender.org/",
@@ -186,7 +180,6 @@ export const premiereProAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/premiere-pro/audio-kdenlive.webp",
           alt: "Kdenlive with its audio mixer open",
-          caption: "Kdenlive. The mixer and the sound on the timeline.",
           credit: {
             text: "Footage by anotherview, CC BY 3.0. Music from Frost Waltz by Kevin MacLeod, CC BY 4.0",
             href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
@@ -197,47 +190,21 @@ export const premiereProAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        intro:
-          "Kdenlive puts the bin of clips at the top left, the picture alongside and the timeline below. Open the audio mixer to adjust levels track by track.",
+        intro: "",
         good: [
           "**Cut an interview from several angles.** Kdenlive’s manual describes switching cameras during playback and using lighter copies of large clips for editing.",
           "**Keep a sequence together.** The manual shows how to place one sequence inside another, so a recurring intro can live in one place.",
           "**Check the picture as you grade.** Color wheels sit beside the scopes, so you can see where bright areas risk losing detail.",
         ],
         bad: [
-          "**Plan the move out of Premiere.** We found no documented way to open a Premiere project file in Kdenlive. Its manual lists OpenTimelineIO import, so try that with a short sequence first.",
+          "**Plan the move out of Premiere.** Kdenlive 26.12.0 on Mac can’t open Premiere project files (.prproj). Its manual lists OpenTimelineIO import, but none of our 12 exported timelines came through intact, so try a short sequence first.",
           "**Speech recognition takes setup.** Kdenlive’s manual calls for Python and a speech model. It gives Python instructions for Windows and Linux, with none for Mac.",
         ],
-        quotes: [
-          {
-            text: "It's much more capable than basic editors like iMovie, but doesn't have the overwhelming learning curve",
-            source: "Hacker News, 2026",
-            kind: "good",
-            url: "https://news.ycombinator.com/item?id=47815642",
-          },
-          {
-            text: "Kdenlive on Linux is mostly ok but even adding the most basic effects will cause a slideshow when scrubbing and during normal playback in the preview window.",
-            source: "Hacker News, 2026",
-            kind: "bad",
-            url: "https://news.ycombinator.com/item?id=49624068",
-          },
-          {
-            text: "I do want to use Kdenlive but coming from Shotcut I didn't find the UI as easy to use, especially when it comes to handling the timeline...",
-            source: "Hacker News, 2026",
-            kind: "bad",
-            url: "https://news.ycombinator.com/item?id=47816061",
-          },
-          {
-            kind: "good",
-            text: "Have now been using Kdenlive for 7 years and could not be happier, worked on a handful of documentaries each year with it and it is only improving.",
-            source: "Linux app store, January 2026",
-            url: "https://odrs.gnome.org/1.0/reviews/api/app/org.kde.kdenlive.desktop",
-          },
-        ],
+        quotes: kdenliveHighlights,
         questions: [
           {
             q: "Can I keep my titles when I send a Kdenlive edit to FilmCraft?",
-            a: "Plan to rebuild them. When FilmCraft’s command-line tool opened a short film we exported from Kdenlive as OpenTimelineIO, the cuts and music came through, but the titles were missing. In the web edition, which Get installs, our own two-clip OpenTimelineIO file kept its cut, but neither clip appeared.",
+            a: "Plan to rebuild them. FilmCraft’s command-line tool kept the cuts and music from a Kdenlive OpenTimelineIO export, but the titles were missing.",
             sources: [
               [
                 "Kdenlive’s OpenTimelineIO export",
@@ -267,26 +234,15 @@ export const premiereProAlternatives: AlternativesGuide = {
       },
     },
     filmcraft: {
+      keepsWindow: true,
       intro:
-        "FilmCraft is a free editor with a Premiere-style timeline and mixer. Get installs the web edition, and our pictures show FilmCraft 0.21.1 for Mac.",
+        "FilmCraft is a free editor with a Premiere-style timeline and mixer. Get installs the web edition, and our clip and pictures show FilmCraft 0.21.1 for Mac.",
       slides: [
-        {
-          src: "/store-preview/guides/premiere-pro/main-filmcraft.webp",
-          alt: "FilmCraft open with the Arctic Norway travel film",
-          caption:
-            "FilmCraft for Mac. A travel film with titles, crossfades and music.",
-          credit: {
-            text: "Footage by anotherview, CC BY 3.0",
-            href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
-            license: "https://creativecommons.org/licenses/by/3.0/",
-          },
-          width: 3200,
-          height: 2000,
-        },
+        clipSlide(filmcraftDesktop),
         {
           src: "/store-preview/guides/premiere-pro/color-filmcraft.webp",
           alt: "FilmCraft with its color tools beside a frozen waterfall",
-          caption: "FilmCraft for Mac. Scopes beside the waterfall shot.",
+          caption: "FilmCraft for Mac.",
           credit: {
             text: "Footage by anotherview, CC BY 3.0",
             href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
@@ -298,8 +254,7 @@ export const premiereProAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/premiere-pro/captions-filmcraft.webp",
           alt: "FilmCraft with captions on a scene from Tears of Steel",
-          caption:
-            "FilmCraft for Mac. The film’s own subtitles on the timeline.",
+          caption: "FilmCraft for Mac.",
           credit: {
             text: "Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0",
             href: "https://mango.blender.org/",
@@ -311,8 +266,7 @@ export const premiereProAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/premiere-pro/audio-filmcraft.webp",
           alt: "FilmCraft with its audio mixer open",
-          caption:
-            "FilmCraft for Mac. The mixer and the sound on the timeline.",
+          caption: "FilmCraft for Mac.",
           credit: {
             text: "Footage by anotherview, CC BY 3.0. Music from Frost Waltz by Kevin MacLeod, CC BY 4.0",
             href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
@@ -324,34 +278,21 @@ export const premiereProAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "FilmCraft looks familiar to Premiere users, but its makers still call it an alpha. The source and program monitors sit above the timeline, with separate workspaces for color and audio.",
+          "If you edit in Premiere Pro, FilmCraft’s trim tools will feel familiar. Its makers still call it an alpha.",
         good: [
           "**Trim from the keyboard.** FilmCraft’s manual lists Q and W for ripple trims and a monitor that shows both sides of the cut.",
           "**Ride the music under a voice.** The makers describe a mixer that records fader moves during playback so you can adjust them later.",
-          "**Keep the words with the video.** In FilmCraft 0.21.1’s web edition, a script burned two captions into a ten-second clip. Both the MP4 and the MOV showed the words and played both test tones.",
+          "**Keep captions visible without a separate file.** FilmCraft’s web edition can burn subtitles into the picture. Our MP4 and MOV exports kept both the words and the sound.",
         ],
         bad: [
           "**Bring your own captions.** FilmCraft 0.21.1 can’t turn speech into text. Its makers describe automatic transcription in later test builds.",
           "**Check your effects before switching.** The makers say this release can’t load VST3, Audio Units or OpenFX plug-ins. Keep a finished copy of any shot that depends on one.",
         ],
-        quotes: [
-          {
-            text: "I've been using filmcraft for video editing and I've had no issues",
-            source: "Hacker News, 2026",
-            kind: "good",
-            url: "https://news.ycombinator.com/item?id=50421733",
-          },
-          {
-            text: "I'm still using Davinci Resolve Studio as Filmcraft isn't as far along as Photocraft",
-            source: "Hacker News, 2026",
-            kind: "bad",
-            url: "https://news.ycombinator.com/item?id=50234179",
-          },
-        ],
+        quotes: filmcraftHighlights,
         questions: [
           {
             q: "Can FilmCraft import just part of a Premiere project?",
-            a: "Version 0.21.1 needs a timeline export. The makers describe partial .prproj import in a later test build, with captions and some effects left out. We haven’t tried it.",
+            a: "FilmCraft web 0.21.1 doesn’t support .prproj files. The makers describe partial import in a later test build, with captions and some effects left out. We haven’t tried it.",
             sources: [
               [
                 "FilmCraft 0.21.1",
@@ -378,12 +319,11 @@ export const premiereProAlternatives: AlternativesGuide = {
     },
     shotcut: {
       intro:
-        "Shotcut is a free desktop editor with one viewer for both source footage and the finished cut.",
+        "Shotcut is a free desktop editor. We couldn’t open our Premiere projects or bring in an editable Premiere timeline on Linux.",
       slides: [
         {
           src: "/store-preview/guides/premiere-pro/main-shotcut.webp",
           alt: "Shotcut open with the Arctic Norway travel film",
-          caption: "Shotcut. A travel film with titles, crossfades and music.",
           credit: {
             text: "Footage by anotherview, CC BY 3.0",
             href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
@@ -395,7 +335,6 @@ export const premiereProAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/premiere-pro/color-shotcut.webp",
           alt: "Shotcut with its color tools beside a frozen waterfall",
-          caption: "Shotcut. Scopes beside the waterfall shot.",
           credit: {
             text: "Footage by anotherview, CC BY 3.0",
             href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
@@ -407,7 +346,6 @@ export const premiereProAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/premiere-pro/captions-shotcut.webp",
           alt: "Shotcut with captions on a scene from Tears of Steel",
-          caption: "Shotcut. The film’s own subtitles on the timeline.",
           credit: {
             text: "Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0",
             href: "https://mango.blender.org/",
@@ -419,8 +357,6 @@ export const premiereProAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/premiere-pro/audio-shotcut.webp",
           alt: "Shotcut with its audio layout open",
-          caption:
-            "Shotcut. A volume slider on each track, with a peak meter at the right.",
           credit: {
             text: "Footage by anotherview, CC BY 3.0. Music from Frost Waltz by Kevin MacLeod, CC BY 4.0",
             href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
@@ -431,8 +367,7 @@ export const premiereProAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        intro:
-          "Use the Source and Project tabs to compare an original clip with your edit. You can see how loud each track is and adjust it right on the timeline.",
+        intro: "",
         good: [
           "**Start with the footage you have.** Shotcut’s makers say it supports a wide range of audio and video formats with no import step. You can mix sizes and frame rates on one timeline.",
           "**Make captions on your computer.** Shotcut’s documentation describes a speech model you can download inside the app.",
@@ -441,36 +376,11 @@ export const premiereProAlternatives: AlternativesGuide = {
           "**Learn the filters.** Text, size and position are all filters, and one reviewer says the filters take some learning. They suggest a quick YouTube search for tasks like blurring a face.",
           "**A list of cuts leaves a lot behind.** Shotcut’s guide says its edit decision list (EDL) holds a single video track and generally omits titles, effects and color adjustments.",
         ],
-        quotes: [
-          {
-            text: "Shotcut worked well on my 2014 Macbook Pro",
-            source: "Hacker News, 2022",
-            kind: "good",
-            url: "https://news.ycombinator.com/item?id=31684394",
-          },
-          {
-            text: "Not only was it perfectly stable, but it was an excellent editing experience at 1080p60fps.",
-            source: "Linux app store, April 2026",
-            kind: "good",
-            url: "https://odrs.gnome.org/1.0/reviews/api/app/org.shotcut.Shotcut",
-          },
-          {
-            text: "Frequent freezing and crashing!",
-            source: "Linux app store, May 2026",
-            kind: "bad",
-            url: "https://odrs.gnome.org/1.0/reviews/api/app/org.shotcut.Shotcut",
-          },
-          {
-            text: "When you try to playback a clip with text or an effect on it, it gets blurry, audio distorts, and it stutters making playback a chore.",
-            source: "Linux app store, April 2026",
-            kind: "bad",
-            url: "https://odrs.gnome.org/1.0/reviews/api/app/org.shotcut.Shotcut",
-          },
-        ],
+        quotes: shotcutHighlights,
         questions: [
           {
             q: "Can I move my Premiere sequence into Shotcut?",
-            a: "No. On Linux, the three Premiere Pro projects we tried didn’t open, and Shotcut’s code has no importer for them. If you just need to trim a finished movie, open the exported video. The original tracks won’t be separate.",
+            a: "No. Shotcut on Linux couldn’t open our Premiere projects, and its code has no importer for them. You can trim an exported movie, but you won’t have separate tracks.",
             sources: [
               [
                 "Shotcut’s supported formats",
@@ -502,7 +412,44 @@ export const premiereProAlternatives: AlternativesGuide = {
   },
   compatibility: {
     heading: "Will your Premiere projects open?",
-    body: "**We found no documented way to open a Premiere project file in the current releases of these three.** For Kdenlive, the format to try is OpenTimelineIO. FilmCraft 0.21.1 lists Final Cut Pro 7 XML, AAF and OpenTimelineIO. In the web edition, which Get installs, our own two-clip OpenTimelineIO file kept its cut, but neither clip appeared. For Shotcut, plan to start with the original footage or a finished video.\n\n**Keep a reference movie and the original media.** When FilmCraft’s command-line tool opened a short film from Kdenlive, the clips and music came through, but the titles were missing and three transitions became crossfades. Kdenlive had left the color adjustments out of the OpenTimelineIO file.\n\n**If a client expects a Premiere project back, finish it in Premiere.** Even before you switch editors, a timeline export can lose work. When we used FilmCraft’s command-line tool to export and reopen one of its own edits, both Final Cut Pro 7 XML and AAF lost the title. AAF also lost the speed change, zoom and color adjustments.",
+    table: {
+      takeaway:
+        "Save the original media and a reference movie before moving an unfinished edit.",
+      columns: [
+        "Premiere project (.prproj)",
+        "Exported timeline (OpenTimelineIO)",
+        "What to expect",
+      ],
+      rows: [
+        {
+          app: "Kdenlive",
+          cells: [
+            { status: "missing", text: "Not supported on Mac" },
+            { status: "missing", text: "0 of 12 intact" },
+            "Nine sequences looked wrong on arrival. The other three came back to Premiere with smaller pictures.",
+          ],
+        },
+        {
+          app: "FilmCraft",
+          cells: [
+            { status: "missing", text: "Not supported" },
+            { status: "missing", text: "0 of 12 intact" },
+            "FilmCraft web 0.21.1 didn’t recognize the project format. It opened the exported timelines but couldn’t link the footage.",
+          ],
+        },
+        {
+          app: "Shotcut",
+          cells: [
+            { status: "missing", text: "Not supported on Linux" },
+            { status: "missing", text: "Didn’t open as an edit on Linux" },
+            "You can trim a finished movie. To change individual shots, plan to rebuild the edit.",
+          ],
+        },
+      ],
+      caption:
+        "We made the 12 exported timelines ourselves, so those results don’t count toward the Compatibility grades for FilmCraft or Kdenlive.",
+    },
+    body: "**Compare the result with your reference movie.** Look for missing titles, changes in framing and clips that start in the wrong place.\n\n**Check your titles in FilmCraft.** It lists Final Cut Pro 7 XML, AAF and OpenTimelineIO. When FilmCraft’s command-line tool exported and reopened one of its own edits as XML or AAF, the title disappeared. AAF also lost the speed change, zoom and color adjustments.",
     evidence: {
       label: "The formats FilmCraft can open",
       href: "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md?plain=1#L216",
@@ -526,6 +473,9 @@ export const premiereProAlternatives: AlternativesGuide = {
     },
     {
       text: "We used scripts to trim, color correct and title the clips, then opened the edits in each app.",
+    },
+    {
+      text: "FilmCraft clip and pictures: FilmCraft for Mac.",
     },
   ],
 };

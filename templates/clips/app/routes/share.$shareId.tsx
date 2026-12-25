@@ -1312,11 +1312,9 @@ export default function ShareRoute() {
           message={
             redactionPending
               ? t("sharePage.beingEditedMessage")
-              : t(
-                  preparing
-                    ? "sharePage.preparingCopyMessage"
-                    : "sharePage.failedCopyMessage",
-                )
+              : preparing
+                ? t("sharePage.preparingCopyMessage")
+                : ""
           }
           homeHref={homeHref}
         />

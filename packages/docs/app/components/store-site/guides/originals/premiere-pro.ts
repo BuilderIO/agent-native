@@ -9,7 +9,6 @@ export const premierePro: OriginalGuide = {
     {
       src: "/store-preview/guides/premiere-pro/main-premiere-pro.webp",
       alt: "Premiere Pro open with the Arctic Norway travel film",
-      caption: "Premiere Pro. A travel film with titles, crossfades and music.",
       credit: {
         text: "Footage by anotherview, CC BY 3.0",
         href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
@@ -21,7 +20,6 @@ export const premierePro: OriginalGuide = {
     {
       src: "/store-preview/guides/premiere-pro/color-premiere-pro.webp",
       alt: "Premiere Pro with its color tools beside a frozen waterfall",
-      caption: "Premiere Pro. Color controls and scopes beside the shot.",
       credit: {
         text: "Footage by anotherview, CC BY 3.0",
         href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
@@ -33,7 +31,6 @@ export const premierePro: OriginalGuide = {
     {
       src: "/store-preview/guides/premiere-pro/captions-premiere-pro.webp",
       alt: "Premiere Pro with captions on a scene from Tears of Steel",
-      caption: "Premiere Pro. The film’s own subtitles on the timeline.",
       credit: {
         text: "Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0",
         href: "https://mango.blender.org/",
@@ -45,7 +42,6 @@ export const premierePro: OriginalGuide = {
     {
       src: "/store-preview/guides/premiere-pro/audio-premiere-pro.webp",
       alt: "Premiere Pro with its audio mixer open",
-      caption: "Premiere Pro. The mixer and the sound on the timeline.",
       credit: {
         text: "Footage by anotherview, CC BY 3.0. Music from Frost Waltz by Kevin MacLeod, CC BY 4.0",
         href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
@@ -58,17 +54,39 @@ export const premierePro: OriginalGuide = {
   plans:
     "Premiere Pro costs $22.99 a month in the US on a yearly plan, billed monthly. Checked December 2026.",
   choices: [
-    [
-      "Flowblade",
-      "https://github.com/jliljebl/flowblade",
-      "for a full editor on Linux",
-    ],
-    [
-      "LosslessCut",
-      "https://github.com/mifi/lossless-cut",
-      "for trimming long recordings without losing quality",
-    ],
+    {
+      name: "Flowblade",
+      href: "https://github.com/jliljebl/flowblade",
+      fit: "for a full editor on Linux",
+    },
+    {
+      name: "LosslessCut",
+      href: "https://github.com/mifi/lossless-cut",
+      fit: "for trimming long recordings without losing quality",
+    },
   ],
   guideLink: "Best free Premiere Pro alternatives in 2027",
-  studies: [],
+  studies: [
+    {
+      kind: "images",
+      id: "filmcraft-vertical",
+      heading: "Will the title and subject both fit a phone screen?",
+      body: "**Filling a vertical frame with a wide shot cuts away about two thirds of its width.** In FilmCraft for Mac, the Vertical workspace shows whether the title still fits. The makers call automatic reframing approximate, so check that the subject stays in view throughout.",
+      images: [
+        {
+          label: "FilmCraft for Mac",
+          src: "/store-preview/guides/filmcraft/vertical-filmcraft.webp",
+          alt: "A vertical aurora video in FilmCraft with a three-line title",
+        },
+      ],
+      credit: [
+        "Footage: ",
+        {
+          text: "Alexander Gerst's Earth timelapses",
+          href: "https://commons.wikimedia.org/wiki/File:Alexander_Gerst%E2%80%99s_Earth_timelapses_(2017_reissue).webm",
+        },
+        ", European Space Agency, CC BY-SA 3.0 IGO.",
+      ],
+    },
+  ],
 };

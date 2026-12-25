@@ -12,7 +12,10 @@ import { LogoMark } from "../website-redesign/ds/logo-mark";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { GuideLinks } from "./store-alternatives";
 import { alternativeNames } from "./store-alternatives-data";
+import { appClip } from "./store-app-clips";
+import { AppCredits } from "./store-app-credits";
 import { appDescriptions, appHighlights } from "./store-app-descriptions";
+import { type AppPicture, appPictures } from "./store-app-pictures";
 import {
   showShelf,
   shelfLink,
@@ -32,21 +35,23 @@ import {
   appScreenshots,
   storeApps,
   appsInGroup,
+  isListed,
 } from "./store-content";
+import { InterfaceGallery } from "./store-interface-gallery";
 import {
   listingCopy,
   listingText,
   screenshotAlt,
   useListingCopy,
 } from "./store-listing-copy";
+import { unlistedHosts } from "./store-mod-hosts";
 import { DiscoverMods, ModRows, StoreMods } from "./store-mods";
 import { mods, modsForApp } from "./store-mods-data";
 import { StoreActions } from "./store-open";
 import { listingGuides } from "./store-pages";
-import { tint } from "./store-palettes";
 import { StoreDisclaimer } from "./store-parts";
 import { Rail } from "./store-rail";
-import { reviewCopy } from "./store-review-data";
+import { reviewLinkLabel } from "./store-review-data";
 import { matchesSearch, useModSearch } from "./store-search";
 import { StoreSearchBox } from "./store-search-box";
 import { StoreSectionNav } from "./store-section-nav";
@@ -63,6 +68,7 @@ import {
   StoreScreenshot,
   storeTitle,
 } from "./store-tiles";
+import { StoreVideo } from "./store-video";
 
 const stars: Record<string, number> = snapshot.stars;
 function count(app: App) {
@@ -105,20 +111,25 @@ export function StoreApps() {
   const term = query.trim().toLowerCase();
   const matchesMod = useModSearch(term);
   const catalog = category ? appsInGroup(category.id) : storeApps;
+  const hosts = [
+    ...catalog,
+    ...unlistedHosts.filter((host) => !category || host.group === category.id),
+  ];
   const named = term
-    ? catalog.filter((app) => {
+    ? hosts.filter((app) => {
         const name = app.name.toLowerCase();
         return name === term || name.startsWith(term + " ");
       })
     : [];
-  const candidates = named.length ? named : catalog;
+  const candidates = named.length ? named : hosts;
   const matchingMods = term
     ? mods.filter(
         (mod) =>
           candidates.some((app) => app.id === mod.app) && matchesMod(mod),
       )
     : [];
-  const results = candidates
+  const results = catalog
+    .filter((app) => candidates.includes(app))
     .filter(
       (app) =>
         !term ||
@@ -139,14 +150,14 @@ export function StoreApps() {
           Number(a.name.toLowerCase() === term) || a.name.localeCompare(b.name),
     );
   const shelves = category
-    ? overview.shelves.filter(({ id }) => id === category.id)
-    : overview.shelves;
+    ? overview.filter(({ id }) => id === category.id)
+    : overview;
   const shelf = term ? undefined : category?.id;
   useLayoutEffect(() => {
     if (shelf) showShelf(shelf);
   }, [shelf]);
-  const large = shelves.filter(({ tiles }) => tiles.length > 0);
-  const small = shelves.filter(({ tiles }) => !tiles.length);
+  const large = shelves.filter(({ picks }) => picks.length > 0);
+  const small = shelves.filter(({ picks }) => !picks.length);
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges">
@@ -185,11 +196,13 @@ export function StoreApps() {
             {term ? (
               <section className="flex flex-col gap-4">
                 <h2 aria-live="polite" className={storeTitle}>
-                  {t("store.results") + " · " + results.length}
+                  {t("store.results") +
+                    " · " +
+                    (results.length || matchingMods.length)}
                 </h2>
-                {results.length ? (
+                {results.length || matchingMods.length ? (
                   <>
-                    <AppRows list={results} />
+                    {results.length > 0 && <AppRows list={results} />}
                     {matchingMods.length > 0 && (
                       <Shelf title={t("guides.mods")}>
                         <ModRows list={matchingMods} showApp />
@@ -250,20 +263,19 @@ export function StoreApps() {
                     )}
                   />
                 ) : (
-                  large.map(({ id, tiles, rows }, index) => (
+                  large.map(({ id, picks, rows }, index) => (
                     <Fragment key={id}>
                       <Shelf
                         title={t(`store.${id}`)}
                         headingId={"category-" + id}
                         action={!all && !category && seeAll(appsPath(id), id)}
                       >
-                        {tiles.length > 0 && (
+                        {picks.length > 0 && (
                           <div className={promoGrid}>
-                            {tiles.map(({ item: app, theme }) => (
+                            {picks.map((app) => (
                               <PromoTile
                                 key={app.id}
                                 app={app}
-                                theme={theme}
                                 eager={(all || !!category) && index === 0}
                               />
                             ))}
@@ -280,7 +292,7 @@ export function StoreApps() {
                           title={t("store.popularMods")}
                           action={seeAll(storePath("/apps/mods"))}
                         >
-                          <DiscoverMods previous={overview.previous} />
+                          <DiscoverMods />
                         </Shelf>
                       )}
                     </Fragment>
@@ -368,26 +380,51 @@ function customizationIntro(id: string, t: ReturnType<typeof useT>) {
 export function AppDetail({ app }: { app: App }) {
   const storePath = useStorePath();
   const t = useT();
+  const { locale } = useLocale();
+  const clip = appClip(app);
   const shots = appScreenshots(app);
+  const english = locale === "en-US";
+  const more = appPictures(app);
+  const slides: (Omit<AppPicture, "alt"> & { alt?: string })[] = [
+    ...(clip ? [{ src: clip.poster, alt: clip.alt, clip }] : []),
+    ...more.filter((picture) => picture.clip),
+    ...more.filter((picture) => picture.lead),
+    ...shots
+      .slice(clip ? 1 : 0)
+      .filter(({ src }) => !more.some((picture) => picture.src === src)),
+    ...more.filter((picture) => !picture.clip && !picture.lead),
+  ];
+  // The thin line lies over the picture's edge, so a white picture still ends
+  // somewhere on a light page and a clip and its still have the same size.
   const screenshots = shots.map((shot, index) => (
     <div
       key={shot.src}
-      className={`flex h-full items-center justify-center rounded-2xl bg-linear-to-br p-4 sm:p-8 ${tint(storeApps.findIndex((entry) => entry.id === app.id) + index)}`}
+      className="relative rounded-xl after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-inset after:ring-[var(--b-border-default)]"
     >
-      <StoreScreenshot
-        hero={index === 0}
-        src={shot.src}
-        width={shot.width}
-        height={shot.height}
-        style={{ aspectRatio: `${shot.width} / ${shot.height}` }}
-        alt={
-          screenshotAlt(shot.src, t) ??
-          (shots.length > 1
-            ? `${app.name} ${index + 1}/${shots.length}`
-            : app.name)
-        }
-        className="block h-auto max-h-[560px] w-auto max-w-full rounded-lg object-contain shadow-xl"
-      />
+      {clip && index === 0 ? (
+        <StoreVideo
+          hero
+          zoom={false}
+          clip={clip}
+          poster={clip.poster}
+          alt={locale === "en-US" ? clip.alt : app.name}
+        />
+      ) : (
+        <StoreScreenshot
+          hero={index === 0}
+          src={shot.src}
+          width={shot.width}
+          height={shot.height}
+          style={{ aspectRatio: `${shot.width} / ${shot.height}` }}
+          alt={
+            screenshotAlt(shot.src, t) ??
+            (shots.length > 1
+              ? `${app.name} ${index + 1}/${shots.length}`
+              : app.name)
+          }
+          className="block h-auto w-full rounded-[inherit]"
+        />
+      )}
     </div>
   ));
   const listing = useListingCopy(app.id);
@@ -396,7 +433,6 @@ export function AppDetail({ app }: { app: App }) {
   const template = app.url.startsWith("/") ? storePath(app.url) : undefined;
   const legacyUrl = !canOpenInDesktop && !template && app.url;
   const appMods = modsForApp(app.id);
-  const { locale } = useLocale();
   const { review, comparisonGuide, readingPath, relatedGuides } = listingGuides(
     app.id,
     locale,
@@ -414,7 +450,8 @@ export function AppDetail({ app }: { app: App }) {
   const alternative = (editorial || customIntro) && listing?.alternative;
   const intro = alternative || comparison ? summary : undefined;
   const description =
-    editorial ?? (listing ? [customIntro ?? listing.overview] : []);
+    editorial ??
+    (listing ? (customIntro ?? listing.overview).split("\n\n") : []);
 
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
@@ -457,9 +494,14 @@ export function AppDetail({ app }: { app: App }) {
                   )}
                 </div>
               </div>
-              {canOpenInDesktop && (
+              {canOpenInDesktop && isListed(app.id) && (
                 <div className="max-w-full sm:ms-auto">
-                  <StoreActions type="app" id={app.id} align="end" />
+                  <StoreActions
+                    type="app"
+                    id={app.id}
+                    align="end"
+                    hidePublisherLink
+                  />
                 </div>
               )}
             </div>
@@ -492,12 +534,30 @@ export function AppDetail({ app }: { app: App }) {
               ]}
             />
           )}
-          {shots.length === 1 ? (
+          {more.length > 0 ? (
+            <InterfaceGallery
+              key={app.id}
+              hero
+              side
+              slides={slides.map(
+                ({ src, alt, clip, width, height }, index) => ({
+                  src,
+                  clip,
+                  width,
+                  height,
+                  alt:
+                    (english && alt) ||
+                    (screenshotAlt(src, t) ??
+                      `${app.name} ${index + 1}/${slides.length}`),
+                }),
+              )}
+            />
+          ) : shots.length === 1 ? (
             <div className="max-w-[960px]">{screenshots}</div>
           ) : shots.length > 1 ? (
             <Rail key={app.id}>{screenshots}</Rail>
           ) : null}
-          {description.length > 0 && (
+          {(description.length > 0 || readingPath) && (
             <Shelf title={t("store.modDetail.about", { app: app.name })}>
               <div className="flex max-w-[72ch] flex-col gap-4 text-base leading-relaxed">
                 {description.map((paragraph) => (
@@ -512,24 +572,26 @@ export function AppDetail({ app }: { app: App }) {
                     ))}
                   </ul>
                 )}
-                {readingPath && (
-                  <Link
-                    to={storePath(readingPath)}
-                    className={buttonClassName({
-                      variant: "secondary",
-                      className:
-                        "self-start max-w-full whitespace-normal! text-start",
-                    })}
-                  >
-                    {review ? reviewCopy.link : t("store.fullComparison")}
-                    <IconChevronRight
-                      size={16}
-                      className="shrink-0 rtl:rotate-180"
-                      aria-hidden
-                    />
-                  </Link>
-                )}
               </div>
+              {readingPath && (
+                <Link
+                  to={storePath(readingPath)}
+                  className={buttonClassName({
+                    variant: "secondary",
+                    className:
+                      "self-start max-w-full whitespace-normal! text-start",
+                  })}
+                >
+                  {review
+                    ? reviewLinkLabel(app.name)
+                    : t("store.fullComparison")}
+                  <IconChevronRight
+                    size={16}
+                    className="shrink-0 rtl:rotate-180"
+                    aria-hidden
+                  />
+                </Link>
+              )}
             </Shelf>
           )}
           <StoreMods appId={app.id} />
@@ -558,6 +620,9 @@ export function AppDetail({ app }: { app: App }) {
               <AppRows list={relatedApps(app)} />
             </Shelf>
           ) : null}
+          <AppCredits
+            pictures={more.length > 0 ? slides : slides.slice(0, clip ? 1 : 0)}
+          />
           {app.source && (
             <a
               className="inline-flex items-center gap-1 text-sm font-normal text-[var(--b-text-secondary)] hover:text-[var(--b-text-primary)] hover:underline"

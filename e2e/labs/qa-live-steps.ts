@@ -2,7 +2,6 @@ import type { Page } from "@playwright/test";
 
 import { expectQaText } from "./qa-fixture-title.ts";
 import {
-  normalizeQaTargetRoute,
   waitForQaUrl,
   runQaHistoryNavigation,
 } from "./qa-history-navigation.ts";
@@ -143,12 +142,7 @@ export async function runStep(
   } else if ("reload" in s)
     await page.reload({ waitUntil: "domcontentloaded", timeout: 60_000 });
   else if ("expectUrl" in s)
-    await waitForQaUrl(
-      page,
-      target.app,
-      normalizeQaTargetRoute(target.app, s.expectUrl),
-      new URL(appBase).origin,
-    );
+    await waitForQaUrl(page, target.app, s.expectUrl, new URL(appBase).origin);
   else if ("fill" in s)
     await page.locator(s.fill).first().fill(s.value, { timeout: 20_000 });
   else if ("expectText" in s)

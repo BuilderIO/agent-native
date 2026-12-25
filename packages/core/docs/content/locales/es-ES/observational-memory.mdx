@@ -5,7 +5,7 @@ description: "Compactación de fondo de tres niveles (sin procesar recientes →
 
 # Memoria de observación
 
-Un hilo de agente de larga duración acumula una transcripción enorme: cada mensaje, cada llamada a la herramienta, cada resultado. Reproducir toda esa historia en el modelo en cada turno es costoso y eventualmente arruina la ventana de contexto. **La memoria de observación (OM)** compacta la parte más antigua de un hilo largo en un resumen fechado y en capas para que el modelo aún sepa lo que sucedió (solo por una fracción del costo simbólico) mientras que los giros más recientes permanecen textuales.
+Un hilo de agente de larga duración acumula una transcripción enorme: cada mensaje, cada llamada a la herramienta, cada resultado. Reproducir toda esa historia en el modelo en cada turno es costoso y eventualmente arruina la ventana de contexto. **La memoria de observación (OM)** compacta la parte más antigua de un hilo largo en un resumen fechado y en capas para que el modelo aún sepa lo que sucedió (solo por una fracción del costo simbólico) mientras que los turnos más recientes permanecen textuales.
 
 OM es completamente automático y está restringido al propietario. **Los subprocesos cortos no se ven afectados**: hasta que un subproceso cruza el primer umbral de compactación, OM no funciona y el contexto es byte por byte lo que sería sin él.
 
@@ -19,7 +19,7 @@ OM representa un hilo largo de tres capas, desde la más destilada hasta la más
 | **Observaciones**                   | Entradas densas y fechadas que combinan una serie de mensajes sin procesar en un registro compacto de lo que sucedió.         |
 | **Mensajes sin procesar recientes** | Los últimos N turnos se mantienen **textualmente** (nunca se doblan) para que el agente siempre vea el contexto más reciente. |
 
-<Diagram id="doc-block-ms60t5" title="Tres niveles, destilados a lo reciente" summary={"El prefijo más antiguo se convierte en observaciones fechadas y una reflexión de arco largo; sólo los giros más recientes permanecen textuales."}>
+<Diagram id="doc-block-ms60t5" title="Tres niveles, destilados a lo reciente" summary={"El prefijo más antiguo se convierte en observaciones fechadas y una reflexión de arco largo; sólo los turnos más recientes permanecen textuales."}>
 
 ```html
 <div class="om">
@@ -73,12 +73,12 @@ En cada turno, el lado de lectura los ensambla en un único bloque `[Observation
 
 ## Cómo se ejecuta la compactación {#compaction}
 
-Dos pases se ejecutan como un paso de **disparar y olvidar, de mejor esfuerzo** _después_ de un giro limpio, por lo que nunca agregan latencia a la respuesta visible del usuario y cualquier falla se traga:
+Dos pases se ejecutan como un paso de **disparar y olvidar, de mejor esfuerzo** _después_ de un turno limpio, por lo que nunca agregan latencia a la respuesta visible del usuario y cualquier falla se traga:
 
 1. **Observador**: una vez que los mensajes _no observados_ de un hilo superan el umbral del token de observación, los agrupa en una sola entrada de observación densa.
 2. **Reflector**: una vez que el registro de observación persistente supera el umbral del token de reflexión, condensa las observaciones en una reflexión de nivel superior.
 
-<Diagram id="doc-block-wwjpz4" title={"Dos pases de mejor esfuerzo después de un giro limpio"} summary={"Cada uno pasa sin operaciones por debajo de su umbral, por lo que hacer funcionar el compactador en cada turno es económico. Los fallos se absorben y nunca añaden latencia."}>
+<Diagram id="doc-block-wwjpz4" title={"Dos pases de mejor esfuerzo después de un turno limpio"} summary={"Cada uno pasa sin operaciones por debajo de su umbral, por lo que hacer funcionar el compactador en cada turno es económico. Los fallos se absorben y nunca añaden latencia."}>
 
 ```html
 <div class="om-pass">
@@ -126,7 +126,7 @@ Dos pases se ejecutan como un paso de **disparar y olvidar, de mejor esfuerzo** 
 
 </Diagram>
 
-Ambos pasan el estado no operativo por debajo de sus umbrales, por lo que llamar al compactador después de cada turno es barato. Debido a que OM reemplaza el prefijo sin formato volátil con texto compacto estable, también mantiene el mensaje **caché estable** en todas las vueltas de un hilo largo.
+Ambos pasan el estado no operativo por debajo de sus umbrales, por lo que llamar al compactador después de cada turno es barato. Debido a que OM reemplaza el prefijo sin formato volátil con texto compacto estable, también mantiene el mensaje **caché estable** en todos los turnos de un hilo largo.
 
 Los datos OM residen en la propia base de datos SQL de la aplicación, con alcance para el propietario (y la organización cuando esté presente): el mismo modelo de alcance que el resto del marco. Nunca se comparte entre usuarios.
 

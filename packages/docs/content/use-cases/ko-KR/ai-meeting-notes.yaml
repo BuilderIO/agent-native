@@ -31,7 +31,7 @@ how_to:
         light: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2Fe58e7dd45fa3459fb1cdb3840fed0126
         alt: "주간 제품 싱크 회의의 Clips Desktop 알림 확대 화면. Join Meet & open Clips 버튼의 메뉴가 열려 Join only, Start notes only, Snooze 5 min이 보여요."
     - title: 노트와 작업 항목 확인하기
-      body: "통화가 끝나면 회의 페이지에 내 노트와 AI 노트가 전사 옆에 나란히 나와요. 요약, 핵심 포인트, 참석자별 작업 항목이 담겨 있어요. 공유하기 전에 전사와 비교해 [AI 회의 노트를 확인](https://www.agent-native.com/articles/how-to-use-ai-to-take-meeting-notes/)하세요."
+      body: "통화가 끝나면 회의 페이지에 내 노트와 AI 노트가 전사 옆에 나란히 나와요. 요약, 핵심 포인트, 참석자별 작업 항목이 담겨 있어요. 공유하기 전에 전사와 비교해 AI 회의 노트를 확인하세요."
       image:
         dark: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2F0ba0a151caef41e8904d6535671c47bc
         light: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2Fbdf5e7b84ab64a288c0837959eedb85b
@@ -96,4 +96,4 @@ faqs:
     - q: Windows에서도 회의 노트를 만들 수 있나요?
       a: "Clips Desktop은 Mac, Windows, Linux에서 실행되지만, 다른 참석자의 목소리를 담는 기능은 Mac에서만 돼요. Windows와 Linux에서는 내 마이크만 녹음하므로, 원격 참석자는 전사와 작업 항목에 나타나지 않아요."
     - q: Clips는 Zoom이나 Google Meet의 AI 노트 기능과 무엇이 다른가요?
-      a: "통화 앱의 AI 노트 기능은 그 앱의 통화에만 묶여 있어요. Clips는 어떤 통화 앱이든 모든 회의를 한 라이브러리에 모아 둬요. [Clips 에이전트](https://www.agent-native.com/docs/template-clips-agent/)에게 “지난 화요일에 Daniel이 뭘 하기로 했지?”라고 물으면 말한 내용으로 회의를 검색해요. 그래서 Clips는 [에이전틱 앱](https://www.agent-native.com/articles/what-is-an-agent-native-app/)이에요. 에이전트의 두뇌와 앱의 직관성을 함께 갖췄죠."
+      a: "통화 앱의 AI 노트 기능은 그 앱의 통화에만 묶여 있어요. Clips는 어떤 통화 앱이든 모든 회의를 한 라이브러리에 모아 둬요. [Clips 에이전트](https://www.agent-native.com/docs/template-clips-agent/)에게 “지난 화요일에 Daniel이 뭘 하기로 했지?”라고 물으면 말한 내용으로 회의를 검색해요. 그래서 Clips는 [에이전틱 앱](https://www.agent-native.com/docs/what-is-agent-native/)이에요. 에이전트의 두뇌와 앱의 직관성을 함께 갖췄죠."

@@ -1,11 +1,11 @@
 ---
 title: "Escrevendo instruções do agente e Habilidades"
-description: "Como escrever ótimas instruções de agente para um aplicativo ou modelo nativo de agente: AGENTS.md, skills e descrições de ferramentas."
+description: "Como escrever ótimas instruções de agente para um aplicativo ou modelo Agent-Native: AGENTS.md, skills e descrições de ferramentas."
 ---
 
 # Escrevendo instruções do agente e Habilidades
 
-O comportamento do agente em um aplicativo nativo do agente é tão bom quanto as instruções fornecidas. Três superfícies trazem essa orientação: `AGENTS.md` (o mapa), skills (os mergulhos profundos) e descrições de ação/ferramenta (como o agente escolhe a ferramenta certa). Escreva cada um para recuperação rápida, não para prosa.
+O comportamento do agente em um aplicativo Agent-Native é tão bom quanto as instruções fornecidas. Três superfícies trazem essa orientação: `AGENTS.md` (o mapa), skills (os mergulhos profundos) e descrições de ação/ferramenta (como o agente escolhe a ferramenta certa). Escreva cada um para recuperação rápida, não para prosa.
 
 <Diagram id="doc-block-dgl70m" title={"Três superfícies de autoria + uma superfície de tempo de execução"} summary={"AGENTS.md e descrições de ferramentas são carregadas a cada turno; carga de habilidades sob demanda; application_state é escrito ao vivo pela sua UI."}>
 
@@ -200,7 +200,7 @@ Cada orientação que você cria chega a uma das quatro superfícies. Saber qual
 
 | Superfície                        | Quem escreve                         | Quando estiver carregado                                         | O que pertence a esse lugar                                                       |
 | --------------------------------- | ------------------------------------ | ---------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| Instruções `AGENTS.md`            | Você (desenvolvedor)                 | Cada curva, conforme orientação                                  | Objetivo, regras básicas, chaves de estado, índice de ação, índice skills         |
+| Instruções `AGENTS.md`            | Você (desenvolvedor)                 | Cada turno, conforme orientação                                  | Objetivo, regras básicas, chaves de estado, índice de ação, índice skills         |
 | Habilidades (`SKILL.md`)          | Você (desenvolvedor)                 | Sob demanda, quando o agente decide que a habilidade é relevante | Instruções passo a passo para um padrão específico, listas do que fazer/não fazer |
 | Descrições de ações (ferramentas) | Você (desenvolvedor)                 | Cada turno, conforme lista de ferramentas                        | O que a ação faz, o que ela retorna, semântica dos parâmetros                     |
 | Contexto `application_state`      | Seu código UI (em tempo de execução) | A cada turno, conforme o estado do aplicativo ao vivo            | Navegação atual, seleção, objeto em foco, URL                                     |

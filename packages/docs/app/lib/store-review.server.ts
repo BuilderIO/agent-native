@@ -8,12 +8,19 @@ import {
 } from "../components/store-site/guides";
 import { highlightsFor } from "../components/store-site/guides/highlights";
 import {
+  clipMarkdown,
   fileTableMarkdown,
+  galleryMarkdown,
   inlineMarkdown,
   pointsMarkdown,
-  studyMarkdown,
+  priceMarkdown,
+  studiesMarkdown,
 } from "../components/store-site/guides/markdown";
 import type { AppGuide } from "../components/store-site/guides/types";
+import {
+  reviewsDirectory,
+  reviewsDirectoryMarkdown,
+} from "../components/store-site/reviews-directory";
 import { alternatives } from "../components/store-site/store-alternatives-data";
 import {
   feedbackFor,
@@ -22,12 +29,14 @@ import {
 } from "../components/store-site/store-community-data";
 import { questionsFor } from "../components/store-site/store-comparison-questions";
 import { editorPrice } from "../components/store-site/store-comparison-sources";
-import { storeApps } from "../components/store-site/store-content";
+import { isPaused, storeApps } from "../components/store-site/store-content";
 import { dataDate } from "../components/store-site/store-data-date";
 import { developmentMarkdown } from "../components/store-site/store-development";
 import { withoutQuickTasks } from "../components/store-site/store-fieldwork";
 import { psdNote } from "../components/store-site/store-file-fidelity";
 import type { guideScore as scoreGuide } from "../components/store-site/store-file-results";
+import { modIntro } from "../components/store-site/store-mod-ideas";
+import { modsForApp } from "../components/store-site/store-mods-data";
 import {
   labels,
   evidenceUrl,
@@ -36,6 +45,7 @@ import { reviewCopy } from "../components/store-site/store-review-data";
 import {
   appValues,
   featuresText,
+  developmentReasons,
   gradeCoverage,
   gradeNotesMarkdown,
   gradesMarkdown,
@@ -81,7 +91,9 @@ export function reviewReport(review: AppGuide) {
               {
                 ...shared,
                 ...(review.speed && { scope: review.speed }),
-                runs: shared.runs.filter((run) => pair.apps.includes(run.app)),
+                runs: shared.fullGroup
+                  ? shared.runs
+                  : shared.runs.filter((run) => pair.apps.includes(run.app)),
               },
             ]
           : []),
@@ -177,9 +189,20 @@ export function buildReviewPages(
   guideScore: typeof scoreGuide,
   siteUrl: string,
 ) {
-  return reviews.map((review) => {
+  const directory = {
+    path: reviewsDirectory.path,
+    title: reviewsDirectory.title,
+    description: reviewsDirectory.description,
+    markdown: reviewsDirectoryMarkdown(siteUrl),
+  };
+  const pages = reviews.map((review) => {
     const canonical = new URL(review.path, siteUrl);
     const original = reviewOriginal(review);
+    const windows = review.pairs?.windows ?? [review.window, original.window];
+    const slides = review.pairs?.slides ?? [
+      ...review.slides,
+      ...original.slides,
+    ];
     const outside = outsideApp(review.name);
     const {
       score: row,
@@ -210,7 +233,9 @@ export function buildReviewPages(
     const { verdict } = review;
     const markdown = [
       "# " + review.title,
-      verdict?.intro ?? review.intro ?? review.description,
+      ...(verdict?.intro === ""
+        ? []
+        : [verdict?.intro ?? review.intro ?? review.description]),
 
       "## Grades",
       "### " + review.name,
@@ -222,7 +247,11 @@ export function buildReviewPages(
       ...(verdict ? pointsMarkdown(verdict, "##") : []),
       "## " + review.headline,
       review.body,
-
+      ...galleryMarkdown([...(windows[0] ? windows : []), ...slides]),
+      ...(review.clip ? [clipMarkdown(review.clip)] : []),
+      ...(original.interfaceLink
+        ? [inlineMarkdown([original.interfaceLink])]
+        : []),
       review.result,
       review.snag,
       ...(review.proof
@@ -253,18 +282,17 @@ export function buildReviewPages(
             .join(" · ") +
           (item.note ? "\n\n" + item.note : ""),
       ),
-      ...reviewSections(review).map(studyMarkdown),
       "## " + review.compatibility.heading,
       ...(review.compatibility.table
         ? [fileTableMarkdown(review.compatibility.table)]
         : []),
-      `${review.compatibility.body} [${review.compatibility.evidence.label}](${review.compatibility.evidence.href})`,
+      `${review.compatibility.body} [${review.compatibility.evidence.label}](${review.compatibility.evidence.href})`.trim(),
       ...(review.compatibility.samples ? [psdNote] : []),
       ...(trials.length ? ["## Performance", review.edition] : []),
       ...trials.flatMap((t) => [
         t.scope,
         t.summary,
-        ...t.runs.flatMap(({ app }) => t.gradeNotes?.[app] ?? []),
+        ...new Set(t.runs.flatMap(({ app }) => t.gradeNotes?.[app] ?? [])),
         ...t.runs.flatMap((r) =>
           r.tasks.map(
             (task) =>
@@ -275,10 +303,10 @@ export function buildReviewPages(
         "[Measurements](" + t.source + ")",
       ]),
       ...(trials.length ? [dataDate("performance")] : []),
+      ...studiesMarkdown(reviewSections(review)),
       "## " + reviewCopy.cost,
       ...grid.apps.map((name) => {
-        const price = editorPrice(name);
-        return `[${name} · ${price.label}](${price.url}) ${price.note}`;
+        return priceMarkdown(name, editorPrice(name), canonical.origin);
       }),
       "## " + reviewCopy.voice,
       feedbackMeaning,
@@ -289,12 +317,29 @@ export function buildReviewPages(
       ]),
       review.feedback,
       ...(review.method ?? []).map(inlineMarkdown),
+      ...(review.credits
+        ? [
+            "## Credits",
+            ...review.credits.map(
+              ({ text, href, license }) =>
+                "- " +
+                (href ? `[${text}](${new URL(href, canonical).href})` : text) +
+                (license ? ` · [License](${license})` : ""),
+            ),
+          ]
+        : []),
       ...(project
         ? [
             "## Development",
             review.activity,
-            developmentMarkdown([review.name, original.name]).join("\n"),
+            developmentMarkdown(
+              [review.name, original.name],
+              developmentReasons(grades),
+            ).join("\n"),
           ]
+        : []),
+      ...(modsForApp(review.id).length
+        ? ["## Mods", modIntro(review.id, review.name)]
         : []),
       "## Would we switch?",
       review.takeaway,
@@ -308,7 +353,7 @@ export function buildReviewPages(
       ),
       outside
         ? `[${outside.action}](${outside.href})`
-        : "[Get " + review.name + "](/apps/store/" + review.id + "/)",
+        : `[${isPaused(review.id) ? "View" : "Get"} ${review.name}](/apps/store/${review.id}/)`,
       "## " + reviewCopy.related,
       ...related.map(
         ({ name, path }) => `- [${name}](${new URL(path, canonical).href})`,
@@ -323,4 +368,5 @@ export function buildReviewPages(
       markdown,
     };
   });
+  return [directory, ...pages];
 }

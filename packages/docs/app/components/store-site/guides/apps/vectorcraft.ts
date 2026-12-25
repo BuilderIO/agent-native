@@ -7,7 +7,7 @@ export const vectorcraft: AppGuide = {
   path: "/apps/reviews/vectorcraft/",
   title: "VectorCraft review: Can it replace Illustrator in 2027?",
   description:
-    "VectorCraft suits people who make their own logos, icons, posters or maps and hand over a PDF or SVG. Keep Illustrator if clients need an editable .ai file.",
+    "VectorCraft is a free, open-source drawing app with Illustrator’s layout, tools and shortcuts for logos, icons, posters and maps. Its makers say it opens many .ai files, but layers and live effects may not survive saving back to .ai.",
   edition:
     "Tested December 2026 · VectorCraft 0.25.3, the web edition Get installs",
   choice:
@@ -15,43 +15,47 @@ export const vectorcraft: AppGuide = {
   reason:
     "VectorCraft puts the tools, panels and shortcuts where an Illustrator user expects them, and its makers say it opens many .ai files.",
   window: {
-    src: "/store-preview/apps/vectorcraft.webp",
-    alt: "The Neon Drive poster in VectorCraft with the title selected",
-    width: 2240,
-    height: 1400,
+    src: "/store-preview/guides/illustrator/vectorcraft-sail-clip.webp",
+    alt: "A sailboat drawing in VectorCraft, with anchor points on the green sail and panels on the right",
+    width: 1280,
+    height: 800,
   },
   slides: [
     {
       src: "/store-preview/apps/vectorcraft.webp",
       alt: "The Neon Drive poster in VectorCraft with the title selected",
-      caption: "Select the title to see its font and size on the right.",
       width: 2240,
       height: 1400,
       credit: {
         text: "Screenshot and Neon Drive artwork by the VectorCraft contributors (MIT)",
-        href: "https://github.com/storytold/vectorcraft/blob/v0.25.3/docs/images/shot-1-neon.png",
+        href: "https://github.com/storytold/vectorcraft",
         license: "/store-preview/apps/CREDITS.txt",
       },
     },
   ],
+  credits: [
+    {
+      text: "VectorCraft Pathfinder picture: VectorCraft 0.25.3, our own logo with Pathfinder open.",
+    },
+  ],
   verdict: {
     intro:
-      "VectorCraft is a free drawing app for logos, icons, posters and maps, with a layout familiar to Illustrator users. **It’s at its best when you hand over a finished PDF or SVG.** The first version only came out in October 2026, so keep copies of anything you care about.",
+      "VectorCraft is a free drawing app for logos, icons, posters and maps, with a layout familiar to Illustrator users. **It’s at its best when you hand over a finished PDF or SVG.** Its makers warn that layers and live effects may not survive saving to .ai, and that some brushes and effects arrive as plain shapes. The first version only came out in October 2026, so keep copies of anything you care about.",
     good: [
-      "**VectorCraft’s makers list .ai support.** You can try opening the original before asking for an SVG copy.",
-      "**It goes well past basic shapes.** The makers list Image Trace, gradient mesh and several artboards in one file.",
-      "**You can hide part of a drawing.** We hid the whole village by switching off its layer, or just the front hut by switching off its group.",
+      "**You can try your old .ai files.** VectorCraft’s makers say it opens many of them, though we haven’t tested that. Try the original before asking someone for an SVG copy.",
+      "**It goes well past basic shapes.** You can trace a photo into shapes you can edit. The makers also list gradient mesh and several artboards in one file.",
+      "**You can clear a busy drawing out of your way.** Switch off a layer to hide a whole scene, or a group to hide a single object.",
     ],
     bad: [
-      "**Don’t promise anyone an editable .ai.** VectorCraft can save one, but its makers warn that layers and live effects may not survive. Coming the other way, effects and some brushes turn into plain shapes, so you can’t adjust them as you would in Illustrator.",
-      "**Drawing tablets are hit and miss.** Its public bug list has reports of pens that don’t click or don’t change the width of a line, though one Linux user says a later update fixed theirs. Crashes come up there too. The makers call VectorCraft an alpha and put it at about two-thirds ready for professional work.",
+      "**Don’t promise anyone an editable Illustrator file.** VectorCraft can save .ai, but its makers warn that layers and live effects may not survive. SVG needs checking too: 11 of 20 SVGs passed the full check. Eight failed and one was unclear. Coming the other way, effects and some brushes turn into plain shapes, so you can’t adjust them as you would in Illustrator.",
+      "**Drawing tablets are hit and miss.** Its public bug list has reports of pens that don’t click or don’t change the width of a line, though one Linux user says a later update fixed theirs. Crashes come up there too. The makers call VectorCraft an alpha and put it at about 70% ready for professional work.",
     ],
   },
   headline: "How does VectorCraft feel next to Illustrator?",
-  body: "Like sitting at a colleague's desk. VectorCraft's tools run down the left, and layers and properties sit on the right. **Many of the tools are in familiar places.** It's also young, and some people report crashes and pen strokes that don’t register.",
+  body: "Illustrator users will recognize many of the tools in VectorCraft. **Some users report missed pen strokes and crashes**, which can interrupt a drawing.",
   result:
-    "We traced a butterfly photo in VectorCraft 0.25.3 and changed the color of one patch on its wing.",
-  snag: "Effects and some brushes arrive in VectorCraft as plain shapes. It can save .ai too, but layers and effects may not survive the trip. Its makers call it about two-thirds ready for professional work.",
+    "Tracing a photo takes some cleanup. In 16 colors, the orange on a butterfly turned brown and fine details looked speckled. You can still split the trace into shapes and recolor them one at a time.",
+  snag: "Effects and some brushes arrive in VectorCraft as plain shapes. It can save .ai too, but layers and effects may not survive the trip. Its makers call it about 70% ready for professional work.",
   comparison: "Features",
   notes: {
     "open-ai-files":
@@ -75,16 +79,47 @@ export const vectorcraft: AppGuide = {
     "share-a-link-for-comments":
       "Send a PDF for comments. VectorCraft has no built-in review links.",
     "edit-svg-files":
-      "In VectorCraft, hiding a group in an SVG hid one hut and left the rest of the scene visible.",
+      "VectorCraft can hide one group in an SVG and leave the rest of the drawing visible.",
     "draw-and-reshape-curves":
-      "In VectorCraft, we moved one point in an SVG with Direct Selection. The curve next to it moved too.",
+      "Move one point with Direct Selection and the curve next to it follows.",
     gradients: "VectorCraft offers linear and radial gradients.",
   },
   tradeoff:
     "VectorCraft covers logos, icons, posters and maps, with gradient mesh, image tracing and several artboards in one file. It has no review links for clients and can't draw from a written description.",
+  performance:
+    "**VectorCraft was faster at opening the map and at saving it. Turning one island black took similar times.** Opening the map took VectorCraft 3.5 seconds and SVG-Edit 4.6. Turning one island black took VectorCraft 1.1 seconds and SVG-Edit 1.3. Saving the map as an SVG took 1.7 and 2.3 seconds. Both ran in Chrome.",
   compatibility: {
     heading: "Will your Illustrator files open in VectorCraft?",
-    body: "VectorCraft’s makers say it opens .ai files, but some brushes and effects turn into plain shapes. **Keep the original if you need to adjust those effects later.**",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Keep the original if you need to adjust brushes or effects later.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Illustrator file (.ai)",
+          cells: [
+            { status: "partial", text: "Opens many, say its makers" },
+            "VectorCraft’s makers say it opens .ai files, but some brushes and effects turn into plain shapes.",
+          ],
+        },
+        {
+          app: "VectorCraft file saved back as .ai",
+          cells: [
+            { status: "partial", text: "Layers/effects may change" },
+            "VectorCraft’s makers warn that layers and live effects can change when you save as .ai.",
+          ],
+        },
+        {
+          app: "Exported SVG edited in VectorCraft, reopened in Illustrator",
+          cells: [
+            { status: "partial", text: "11 of 20 passed in our test" },
+            "Eight of the 20 drawings failed, and we couldn’t tell for one. Most failures were pink boxes behind text or thin lines inside solid map areas.",
+          ],
+        },
+      ],
+    },
+    body: "**Check the saved file in Illustrator before you promise it to anyone.**",
     evidence: {
       label: "What VectorCraft reads and writes",
       href: "https://github.com/storytold/vectorcraft/blob/main/docs/file-format-parity.md",
@@ -96,20 +131,52 @@ export const vectorcraft: AppGuide = {
     "Early users like how close VectorCraft feels to Illustrator. On its public bug list, people report crashes and pen strokes that don’t register.",
   method: [
     [
-      "Illustrator sets the standard for its own files, so we didn't measure its A for compatibility.",
+      "Illustrator is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
       "We tried Image Trace and Expand in the web edition of VectorCraft 0.25.3. In an SVG, we moved one point with Direct Selection and the adjoining curve moved with it. In Separations Preview, we could view just the cyan ink in shades of gray. We didn’t print the drawing. Our information about .ai support comes from the makers’ documentation. We haven’t tested gradient mesh or several artboards in one file.",
+    ],
+    [
+      "VectorCraft’s user feedback grade comes from 46 reports. Of those, 37 are YouTube comments, and 20 of the comments are under a single video.",
+    ],
+    [
+      "For the file test, Illustrator exported 21 published drawings as SVG. We opened each SVG in VectorCraft, checked that it looked right, changed one part, saved it, and checked whether it reopened in Illustrator without a repair prompt, with the edit in place, and looking right. One drawing had already failed, so we didn’t open it in Illustrator. We didn’t count differences that Illustrator’s own version of the SVG shows too. That decided two drawings. Without that rule, 9 of the 20 would have passed instead of 11. We couldn’t tell for one drawing, so 19 have a clear result. Two different AI models compared the pictures. Where they disagreed, another reader decided, using the same model as one of the first two. We left one drawing out because it is also part of another drawing in the set, leaving 20.",
     ],
   ],
   original: "illustrator",
   studies: {},
   stories: [
     {
+      kind: "story",
+      id: "logo",
+      heading: "Can you build a logo out of simple shapes?",
+      blocks: [
+        {
+          text: [
+            "Yes. Our logo has two mountains and a sun inside a ring. **Each part is still its own shape**, so you can move the sun or recolor one mountain without redrawing the rest. When you want a single outline, Pathfinder joins shapes together or cuts one out of another. The panel has the name Illustrator users will look for.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "VectorCraft",
+              src: "/store-preview/guides/illustrator/vectorcraft-logo.webp",
+              alt: "VectorCraft 0.25.3 with a geometric mountain-and-sun logo selected and the Pathfinder panel open beside the artboard",
+              width: 1440,
+              height: 900,
+            },
+          ],
+        },
+        {
+          text: ["Send the finished logo as an SVG or PDF."],
+        },
+      ],
+    },
+    {
       kind: "images",
       id: "trace-a-photo",
       heading: "Can you edit a photo as separate shapes?",
-      body: "In VectorCraft 0.25.3, we chose 16 Colors in Image Trace. The orange on the butterfly turned brown and fine details looked speckled. Our photo was 2,000 pixels wide, above the 1,500 pixels the app recommends. **Expand split the trace into shapes.** We used the white arrow to select one patch on the wing and change its color.",
+      body: "**Yes, but don’t expect a detailed photo to look the same.** In 16 colors, the orange on a butterfly turned brown and fine details looked speckled. Expand splits the trace into shapes, so you can pick one patch with the white arrow and change its color. Our photo was 2,000 pixels wide. The app recommends 1,500, so shrink yours first.",
       images: [
         {
           label: "After Image Trace",
@@ -142,7 +209,7 @@ export const vectorcraft: AppGuide = {
     ],
     [
       "Can I send a VectorCraft file to someone with Illustrator?",
-      "Send an SVG or a PDF. It can also save .ai, but layers and effects may not come through.",
+      "Send a PDF if they only need to view or print it. If they need to edit, send an SVG and check it in Illustrator first. In our test, 11 of 20 SVGs passed the full check, eight failed and one was unclear. VectorCraft can also save .ai, but layers and effects may not come through.",
       "What VectorCraft still lacks",
       "https://github.com/storytold/vectorcraft/blob/main/docs/gaps.md",
     ],
@@ -160,7 +227,7 @@ export const vectorcraft: AppGuide = {
     ],
     [
       "What about Inkscape?",
-      "It's a well-known free choice with a long history and its own way of doing things. This guide covers apps you can get and change through our Store.",
+      "It's a well-known free choice with a long history and its own way of doing things. This guide covers apps you can get and change in Apps & Mods.",
       "Inkscape",
       "https://inkscape.org/",
     ],

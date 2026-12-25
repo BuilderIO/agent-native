@@ -9,10 +9,15 @@ import {
   attachVideo,
   type StoreClip,
 } from "../../../../mods/desktop/store/videoPlayback";
+import { pictureCopies } from "./store-picture-copies";
+
+/** Up to a full-width picture. Smaller places name their own size. */
+export const pictureSizes = "(min-width: 1024px) 960px, 92vw";
 
 // Several shelves can show the same clip at once. Share the in-flight request
 // and release its object URL when the last placement leaves the page.
-const clips = new Map<string, { users: number; url: Promise<string> }>();
+type SharedClip = { users: number; url: Promise<string> };
+const clips = new Map<string, SharedClip>();
 
 function sharedClip(src: string) {
   let entry = clips.get(src);
@@ -21,11 +26,26 @@ function sharedClip(src: string) {
       if (!response.ok) throw new Error("Store clip " + response.status);
       return URL.createObjectURL(await response.blob());
     });
-    entry = { users: 0, url };
-    clips.set(src, entry);
+    const next = { users: 0, url };
+    entry = next;
+    clips.set(src, next);
+    // A later try downloads again instead of getting the same failure back.
+    url.catch(() => forget(src, next));
   }
   entry.users++;
   return entry;
+}
+
+function forget(src: string, entry: SharedClip) {
+  if (clips.get(src) === entry) clips.delete(src);
+}
+
+function release(src: string, entry: SharedClip) {
+  if (--entry.users) return;
+  forget(src, entry);
+  void entry.url.then(URL.revokeObjectURL, () => {
+    // A failed download has no object URL to release.
+  });
 }
 
 export function StoreVideo({
@@ -34,54 +54,96 @@ export function StoreVideo({
   alt,
   tile = false,
   hero = false,
+  zoom = hero,
+  fill = false,
+  still = false,
+  posterWidth = width,
+  sizes = pictureSizes,
+  decoding = "async",
 }: {
   clip: StoreClip;
   poster: string;
   alt: string;
   tile?: boolean;
   hero?: boolean;
+  zoom?: boolean;
+  /** Fills a frame of another shape from its top edge, like the still it replaces. */
+  fill?: boolean;
+  /** Shows only the still, for a window behind another. Its picture stays
+      loaded when the clip takes over. */
+  still?: boolean;
+  /** The still's own width, when it's larger than the clip. */
+  posterWidth?: number | undefined;
+  /** How wide the still is on the page. */
+  sizes?: string | undefined;
+  /** "sync" swaps in a sharper still without a blank frame. */
+  decoding?: "async" | "sync";
 }) {
   const t = useT();
   const video = useRef<HTMLVideoElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const [paused, setPaused] = useState(true);
+  const [covered, setCovered] = useState(false);
+  const [picture, setPicture] = useState<string>();
   useEffect(() => {
-    if (!video.current || !button.current) return;
-    let clip: ReturnType<typeof sharedClip> | undefined;
+    const element = video.current;
+    if (!element || !button.current) return;
+    let clip: SharedClip | undefined;
     const detach = attachVideo(
-      video.current,
-      () => (clip ??= sharedClip(src)).url,
+      element,
+      () => {
+        const last = clip;
+        clip = sharedClip(src);
+        if (last) release(src, last);
+        return clip.url;
+      },
       button.current,
-      setPaused,
+      (next) => {
+        setPaused(next);
+        if (next) {
+          setCovered(false);
+          setPicture(undefined);
+        }
+        // "playing" can fire before a frame is on screen. Hiding the still
+        // then would flash the page behind it.
+        else if ("requestVideoFrameCallback" in element)
+          element.requestVideoFrameCallback(() => setCovered(!element.paused));
+      },
+      () => setPicture(element.src),
     );
     return () => {
       detach?.();
-      if (clip && --clip.users === 0) {
-        clips.delete(src);
-        void clip.url.then(URL.revokeObjectURL, () => {
-          // A failed download has no object URL to release.
-        });
-      }
+      if (clip) release(src, clip);
+      setPaused(true);
+      setCovered(false);
+      setPicture(undefined);
     };
-  }, [src]);
+  }, [src, still]);
+  const srcSet = pictureCopies(poster, posterWidth);
+  const crop = fill ? "object-top" : "";
+  // The player drops data-playing before React hears of the pause, so the
+  // still depends on both and is back in the frame the video disappears.
   const image = (
     <img
+      srcSet={srcSet}
+      sizes={srcSet && sizes}
       src={poster}
       alt={alt}
       loading={hero ? "eager" : "lazy"}
-      decoding="async"
-      className="absolute inset-0 size-full rounded-[inherit] object-cover"
+      fetchPriority={hero && !still ? "high" : undefined}
+      decoding={decoding}
+      className={`absolute inset-0 size-full rounded-[inherit] object-cover ${crop} ${covered ? "group-has-data-playing/clip:opacity-0" : ""}`}
     />
   );
   const Icon = paused ? IconPlayerPlayFilled : IconPlayerPauseFilled;
   return (
     <span
-      style={{ aspectRatio: width / height }}
-      className="relative block w-full rounded-[inherit]"
+      style={fill ? undefined : { aspectRatio: width / height }}
+      className={`group/clip block rounded-[inherit] ${fill ? "absolute inset-0" : "relative w-full"}`}
     >
-      {hero ? (
+      {zoom ? (
         <a
-          href={poster}
+          href={still ? undefined : poster}
           className="absolute inset-0 cursor-zoom-in rounded-[inherit]"
         >
           {image}
@@ -89,27 +151,53 @@ export function StoreVideo({
       ) : (
         image
       )}
-      <video
-        ref={video}
-        aria-hidden="true"
-        muted
-        playsInline
-        loop
-        preload="none"
-        disablePictureInPicture
-        className="pointer-events-none absolute inset-0 size-full rounded-[inherit] bg-[var(--b-bg-raised)] object-contain opacity-0 data-playing:opacity-100"
-      />
-      <button
-        ref={button}
-        hidden
-        type="button"
-        aria-label={t(
-          paused ? "desktopHome.playFilm" : "desktopHome.pauseFilm",
-        )}
-        className={`pointer-events-auto absolute end-2 top-2 z-20 grid size-8 cursor-pointer place-items-center rounded-full bg-black/75 text-white shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 ${tile ? "opacity-0 [@media(hover:none)]:opacity-100 group-hover:opacity-100 focus-visible:opacity-100" : ""}`}
-      >
-        <Icon size={15} aria-hidden />
-      </button>
+      {!still && (
+        <>
+          {/* Browsers can round a video down to a whole pixel. It reaches past the
+          frame, which clips it, so no edge or corner is left uncovered. */}
+          <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
+            {/* Safari can play an MP4 as a picture, even while it keeps videos from
+            starting. Other browsers report an error, and the still stays. */}
+            {picture && !covered && (
+              <img
+                src={picture}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                onError={() => setPicture(undefined)}
+                className={`absolute -inset-px size-[calc(100%+2px)] max-w-none object-cover ${crop}`}
+              />
+            )}
+            {/* React leaves muted out of server HTML; attachVideo sets it before playing. */}
+            <video
+              ref={video}
+              aria-hidden="true"
+              muted
+              suppressHydrationWarning
+              playsInline
+              loop
+              preload="none"
+              disablePictureInPicture
+              onEmptied={() => {
+                setCovered(false);
+                setPicture(undefined);
+              }}
+              className={`absolute -inset-px size-[calc(100%+2px)] max-w-none object-cover opacity-0 data-playing:opacity-100 ${crop}`}
+            />
+          </span>
+          <button
+            ref={button}
+            hidden
+            type="button"
+            aria-label={t(
+              paused ? "desktopHome.playFilm" : "desktopHome.pauseFilm",
+            )}
+            className={`pointer-events-auto absolute end-2 top-2 z-20 grid size-8 cursor-pointer place-items-center rounded-full bg-black/75 text-white shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 ${tile ? "opacity-0 [@media(hover:none)]:opacity-100 group-hover:opacity-100 focus-visible:opacity-100 data-limited:opacity-100" : ""}`}
+          >
+            <Icon size={15} aria-hidden />
+          </button>
+        </>
+      )}
     </span>
   );
 }

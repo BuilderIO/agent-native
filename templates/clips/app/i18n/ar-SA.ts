@@ -499,7 +499,7 @@ const messages = {
   sharePage: {
     preparingCopy: "جارٍ تجهيز المقطع",
     preparingCopyMessage: "سيبدأ التشغيل عندما يصبح المقطع جاهزًا.",
-    failedCopy: "هذا المقطع غير متاح",
+    failedCopy: "هذا المقطع غير متاح حاليًا.",
     failedCopyMessage: "يمكن لمالكه إعادة المحاولة.",
     preparingForViewers: "جارٍ تجهيز الفيديو المقصوص للمشاهدين…",
     failedForViewers: "تعذّر تجهيز الفيديو المقصوص للمشاهدين.",
@@ -1483,6 +1483,10 @@ const messages = {
     restartShortcut: "إعادة البدء (⌥⇧R)",
     restartQuestion: "حذف هذا التسجيل والبدء من جديد؟",
     restartConfirm: "إعادة البدء",
+    microphoneOff: "الميكروفون متوقف",
+    microphoneOffShort: "الميكروفون متوقف",
+    microphoneSilent: "لم يتم رصد أي صوت من الميكروفون",
+    microphoneSilentShort: "لا صوت من الميكروفون",
   },
   countdownOverlay: {
     startsIn: "يبدأ التسجيل خلال {{count}}",

@@ -4,8 +4,10 @@ export const publisherScreens: Partial<
     string,
     {
       app: string;
+      maker: string;
       src: string;
-      caption: string;
+      alt: string;
+      caption?: string;
       source: string;
       width?: number;
       height?: number;
@@ -14,98 +16,91 @@ export const publisherScreens: Partial<
 > = {
   "ableton-live": {
     app: "Ableton Live",
+    maker: "Ableton",
     src: "/store-preview/interfaces/ableton-live-12.4-session-view.png",
     // Documentation only. Omit hero dimensions to keep the press image out of the decorative stack.
+    alt: "In Session View, the scene controls on the right launch a whole row of clips.", // i18n-ignore: Credited English-edition interface picture.
     caption: // i18n-ignore: Credited English-edition interface caption.
-      "In Session View, the scene controls on the right launch a whole row of clips. Image from Ableton’s Live 12.4 press kit. Ableton AG has not authorized, sponsored or approved this independent guide. Ableton and Live are trademarks of Ableton AG.",
+      "Image from Ableton’s Live 12.4 press kit. Ableton AG has not authorized, sponsored or approved this independent guide. Ableton and Live are trademarks of Ableton AG.",
     source: "https://www.ableton.com/en/press/",
   },
   "vs-code": {
     app: "VS Code",
+    maker: "Microsoft",
     src: "/store-preview/interfaces/devui-vs-code.png",
+    alt: "Visual Studio Code splits the workspace into editor groups. Here, two source files sit beside a Markdown preview.", // i18n-ignore: Credited English-edition interface picture.
     caption: // i18n-ignore: Credited English-edition interface caption.
-      "Visual Studio Code splits the workspace into editor groups. Here, two source files sit beside a Markdown preview. Side-by-side editor. © Microsoft Corporation. Creative Commons Attribution 3.0 United States (creativecommons.org/licenses/by/3.0/us). Unchanged PNG.",
+      "Side-by-side editor. © Microsoft Corporation. Creative Commons Attribution 3.0 United States (creativecommons.org/licenses/by/3.0/us). Unchanged PNG.",
     source:
       "https://code.visualstudio.com/assets/docs/editing/userinterface/sidebyside.png",
   },
   "claude-code": {
     app: "Claude Code",
+    maker: "Anthropic",
     src: "/store-preview/interfaces/claude-code-review.png",
     width: 2400,
     height: 1600,
-    caption: "Claude Code on desktop groups proposed edits by file for review.", // i18n-ignore: Credited English-edition interface caption.
+    alt: "Claude Code on desktop groups proposed edits by file for review.", // i18n-ignore: Credited English-edition interface picture.
     source:
       "https://claude.com/resources/articles/preview-review-and-merge-with-claude-code",
   },
   "google-chrome": {
     app: "Google Chrome",
+    maker: "Google",
     src: "/store-preview/interfaces/devui-google-chrome.webp",
+    alt: "Google shows Gemini alongside a recipe in Chrome, with the phone view on the left.", // i18n-ignore: Credited English-edition interface picture.
     caption: // i18n-ignore: Credited English-edition interface caption.
-      "Google shows Gemini alongside a recipe in Chrome, with the phone view on the left. Google Chrome is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
+      "Google Chrome is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
     width: 2020,
     height: 1137,
     source: "https://www.google.com/chrome/",
   },
-  warp: {
-    app: "Warp",
-    src: "/store-preview/interfaces/devui-warp.webp",
-    caption: // i18n-ignore: Credited English-edition interface caption.
-      "Warp shows the task list beside a code review with inline changes.",
-    source: "https://www.warp.dev/press",
-  },
   chatgpt: {
     app: "ChatGPT",
+    maker: "OpenAI",
     src: "/store-preview/interfaces/devui-chatgpt.webp",
-    caption: // i18n-ignore: Credited English-edition interface caption.
-      "A custom GPT answers a question about embedding models after consulting an external service.",
+    alt: "A custom GPT answers a question about embedding models after consulting an external service.", // i18n-ignore: Credited English-edition interface picture.
     source:
       "https://github.com/openai/openai-cookbook/blob/main/images/azure-rag-quickstart-gpt.png",
   },
   notion: {
     app: "Notion",
+    maker: "Notion Labs",
     src: "/store-preview/interfaces/notesui-notion.webp",
-    caption: // i18n-ignore: Credited English-edition interface caption.
-      "Notion keeps the marketing calendar in view while the fall campaign opens in a side panel.",
+    alt: "Notion keeps the marketing calendar in view while the fall campaign opens in a side panel.", // i18n-ignore: Credited English-edition interface picture.
     source:
       "https://notion.notion.site/Media-Kit-205535b1d9c4440497a3d7a2ac096286",
   },
   onenote: {
     app: "Microsoft OneNote",
+    maker: "Microsoft",
     src: "/store-preview/interfaces/notesui-onenote.webp",
-    caption: // i18n-ignore: Credited English-edition interface caption.
-      "Microsoft OneNote for Mac shows handwritten annotations beside a hummingbird diagram. Picture by Microsoft.",
+    alt: "Microsoft OneNote for Mac shows handwritten annotations beside a hummingbird diagram.", // i18n-ignore: Credited English-edition interface picture.
     source:
       "https://support.microsoft.com/en-us/onenote/media/on16-onenote2016-mac-screenshot.png",
   },
   typora: {
     app: "Typora",
+    maker: "Typora",
     src: "/store-preview/interfaces/notesui-typora.webp",
-    caption: // i18n-ignore: Credited English-edition interface caption.
-      "Typora lists matching files in the sidebar and highlights the search term in the open document.",
+    alt: "Typora lists matching files in the sidebar and highlights the search term in the open document.", // i18n-ignore: Credited English-edition interface picture.
     source: "https://typora.io/presskit.zip",
   },
   pitch: {
     app: "Pitch",
+    maker: "Pitch",
     src: "/store-preview/interfaces/notesui-pitch.webp",
-    caption: // i18n-ignore: Credited English-edition interface caption.
-      "Pitch shows slide thumbnails on the left and the steps Pitch Agent took to build the deck on the right.",
+    alt: "Pitch shows slide thumbnails on the left and the steps Pitch Agent took to build the deck on the right.", // i18n-ignore: Credited English-edition interface picture.
     source:
       "https://drive.google.com/file/d/1iZXivKBsQzALrYzYz5JOjJCyhx-tHrSF/view",
   },
   outlook: {
     app: "Microsoft Outlook",
+    maker: "Microsoft",
     src: "/store-preview/interfaces/notesui-outlook.webp",
-    caption: // i18n-ignore: Credited English-edition interface caption.
-      "Microsoft Outlook’s Message List settings show where to split incoming mail into Focused and Other. Picture by Microsoft.",
+    alt: "Microsoft Outlook’s Message List settings show where to split incoming mail into Focused and Other.", // i18n-ignore: Credited English-edition interface picture.
     source:
       "https://support.microsoft.com/en-us/outlook/media/email-settings-focused-updated.png",
-  },
-  todoist: {
-    app: "Todoist",
-    src: "/store-preview/interfaces/notesui-todoist.webp",
-    caption: // i18n-ignore: Credited English-edition interface caption.
-      "Todoist’s Today view brings tasks from three projects into one list, with scheduled times under the first two.",
-    source: "https://www.todoist.com/brand-assets/todoist-screenshots.zip",
   },
 };
 

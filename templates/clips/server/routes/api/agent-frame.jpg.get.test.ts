@@ -15,6 +15,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 beforeEach(() => {
   vi.stubEnv("CLIPS_VIEWER_COPIES", "1");
+  vi.stubEnv("CLIPS_RENDER_EXISTING_TRIMS", "1");
+  vi.stubEnv("CLIPS_VIEWER_COPY_HOLD", "release-verified");
 });
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -111,6 +113,7 @@ function makeAccess(overrides: Record<string, unknown> = {}) {
   return {
     recording: {
       id: "rec-1",
+      editsJson: "{}",
       visibility: "public",
       password: null,
       updatedAt: "2026-01-01T00:00:00.000Z",
@@ -297,6 +300,7 @@ describe("agent-frame.jpg route", () => {
     mockLoadPublicAgentAccess.mockResolvedValue({
       ok: true,
       access: makeAccess({
+        viewerIsOwner: true,
         recording: {
           id: "trimmed",
           editsJson: JSON.stringify({
@@ -322,6 +326,7 @@ describe("agent-frame.jpg route", () => {
     mockLoadPublicAgentAccess.mockResolvedValue({
       ok: true,
       access: makeAccess({
+        viewerIsOwner: true,
         recording: {
           id: "trimmed-end",
           editsJson: JSON.stringify({
@@ -625,6 +630,26 @@ describe("agent-frame.jpg route", () => {
     await handler(makeEvent({ id: "claimless", atMs: "1000" }) as never);
 
     expect(mockClaimRelease).not.toHaveBeenCalled();
+  });
+
+  it("rechecks availability before using a previously cached frame", async () => {
+    const id = "warmed-clip";
+    vi.stubEnv("CLIPS_VIEWER_COPY_HOLD", undefined);
+    mockLoadPublicAgentAccess.mockResolvedValue({
+      ok: true,
+      access: makeAccess({ recording: { id } }),
+    });
+    const first = await handler(makeEvent({ id, atMs: "1000" }) as never);
+    expect(Buffer.from(first as Buffer)).toEqual(Buffer.from([1, 2, 3]));
+    mockLoadPublicAgentAccess.mockResolvedValue({
+      ok: true,
+      access: makeAccess({ recording: { id, editsJson: cutEdits } }),
+    });
+    const second = makeEvent({ id, atMs: "1000" });
+    const result = await handler(second as never);
+    expect(second.status).toBe(409);
+    expect(result).toMatchObject({ failureKind: "processing" });
+    expect(mockExtractJpegFrameFromFile).toHaveBeenCalledTimes(1);
   });
 
   it("caches anonymous public frames without shared caching", async () => {

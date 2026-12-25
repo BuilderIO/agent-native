@@ -93,7 +93,7 @@ Connectez votre agent à Slack, Microsoft Teams, aux interactions Discord, à l�
    - `SLACK_ALLOWED_API_APP_IDS` : recommandé pour les applications multi-espaces de travail ; ID d'application Slack séparés par des virgules autorisés à utiliser ce secret de signature
 6. De retour dans Slack, ouvrez **Abonnements aux événements**, activez-le et collez cette demande URL :
 
-   ```texte
+   ```text
    https://your-app.example.com/_agent-native/integrations/slack/webhook
    ```
 
@@ -392,7 +392,7 @@ Quand cela ne marche pas :
    - `TELEGRAM_BOT_TOKEN` — le jeton de BotFather
 4. Après le déploiement, enregistrez le webhook en `POST`ing sur votre application à l'adresse :
 
-   ```texte
+   ```text
    POST https://your-app.example.com/_agent-native/integrations/telegram/setup
    ```
 
@@ -418,7 +418,7 @@ La messagerie électronique constitue l'intégration la plus puissante : votre 
    - **Branded :** ajoutez un domaine personnalisé (comme `yourcompany.com`) dans la page **Domaines** de Renvoyer et suivez les étapes DNS.
 3. Dans Renvoyer, ouvrez **Webhooks** → **Ajouter un point de terminaison** et pointez-le vers :
 
-   ```texte
+   ```text
    https://your-app.example.com/_agent-native/integrations/email/webhook
    ```
 
@@ -435,12 +435,12 @@ La messagerie électronique constitue l'intégration la plus puissante : votre 
 
 1. Inscrivez-vous sur **[sendgrid.com](https://sendgrid.com)**.
 2. Ajoutez l'enregistrement MX pour votre domaine afin que le courrier entrant soit envoyé vers SendGrid :
-   ```texte
+   ```text
    MX yourcompany.com → mx.sendgrid.net (priorité 10)
    ```
 3. Ouvrez **Paramètres → Analyse entrante**, cliquez sur **Ajouter un hôte et URL** et définissez la destination sur :
 
-   ```texte
+   ```text
    https://your-app.example.com/_agent-native/integrations/email/webhook
    ```
 
@@ -482,7 +482,7 @@ La messagerie électronique constitue l'intégration la plus puissante : votre 
    - `WHATSAPP_VERIFY_TOKEN` — la chaîne aléatoire que vous avez choisie
 6. De retour dans la configuration WhatsApp de Meta, ouvrez la section webhook et définissez :
 
-   ```texte
+   ```text
    Rappel URL : https://your-app.example.com/_agent-native/integrations/whatsapp/webhook
    Vérifier le jeton : la même chaîne aléatoire que vous avez définie comme WHATSAPP_VERIFY_TOKEN
    ```
@@ -493,7 +493,7 @@ La messagerie électronique constitue l'intégration la plus puissante : votre 
 
 ## Utilisez Dispatch comme boîte de réception centrale de votre agent {#dispatch}
 
-Si vous exécutez plusieurs applications natives d'agent (courrier, calendrier, analyses, etc.), le modèle recommandé consiste à configurer la messagerie sur **[Dispatch](/docs/dispatch)** (voir également [template reference](/docs/template-dispatch)) et à la laisser acheminer le travail vers vos applications de domaine via [A2A](/docs/a2a-protocol).
+Si vous exécutez plusieurs applications Agent-Native (courrier, calendrier, analyses, etc.), le modèle recommandé consiste à configurer la messagerie sur **[Dispatch](/docs/dispatch)** (voir également [template reference](/docs/template-dispatch)) et à la laisser acheminer le travail vers vos applications de domaine via [A2A](/docs/a2a-protocol).
 
 Pourquoi c'est sympa :
 
@@ -703,7 +703,7 @@ Les adaptateurs d’exécution intégrés sont **Slack**, **Telegram**, **WhatsA
 
 ### Threading et identité {#threading-and-identity}
 
-Chaque conversation externe est mappée à un thread persistant dans la base de données native de l'agent :
+Chaque conversation externe est mappée à un thread persistant dans la base de données Agent-Native :
 
 - **DM Slack** → un thread par utilisateur Slack.
 - **Canal Slack @mention** → un thread par canal.

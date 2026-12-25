@@ -9,7 +9,7 @@ Plugins são ganchos de inicialização. O Nitro carrega cada arquivo em `server
 
 O Nitro descobre plugins automaticamente a partir do sistema de arquivos. Nenhum registro ou import é necessário. Os arquivos rodam em ordem alfabética, então a ordem de execução é controlada pelo prefixo do nome do arquivo.
 
-Todo aplicativo nativo do agente inclui dois plugins por padrão:
+Todo aplicativo Agent-Native inclui dois plugins por padrão:
 
 ```text
 server/plugins/
@@ -53,7 +53,7 @@ O plugin de auth configura a guarda. O middleware em `server/middleware/auth.ts`
 
 ## Plugin de Agent-Chat {#agent-chat-plugin}
 
-`server/plugins/agent-chat.ts` monta o loop do agente com as actions, o system prompt e o conjunto inicial de ferramentas do seu aplicativo. Este é o plugin que torna seu aplicativo um aplicativo nativo do agente.
+`server/plugins/agent-chat.ts` monta o loop do agente com as actions, o system prompt e o conjunto inicial de ferramentas do seu aplicativo. Este é o plugin que torna seu aplicativo um aplicativo Agent-Native.
 
 ```ts filename="server/plugins/agent-chat.ts"
 import { getOrgContext } from "@agent-native/core/org";

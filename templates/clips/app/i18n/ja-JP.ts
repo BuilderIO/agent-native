@@ -519,7 +519,7 @@ const messages = {
   sharePage: {
     preparingCopy: "クリップを準備しています",
     preparingCopyMessage: "準備ができると再生が始まります。",
-    failedCopy: "このクリップは利用できません",
+    failedCopy: "このクリップは現在ご利用いただけません。",
     failedCopyMessage: "所有者が再試行できます。",
     preparingForViewers: "視聴者向けにトリミング済みの動画を準備しています…",
     failedForViewers: "視聴者向けの動画を準備できませんでした。",
@@ -1492,6 +1492,10 @@ const messages = {
     restartShortcut: "やり直す (⌥⇧R)",
     restartQuestion: "この録画を削除してやり直しますか？",
     restartConfirm: "やり直す",
+    microphoneOff: "マイクはオフです",
+    microphoneOffShort: "マイクオフ",
+    microphoneSilent: "マイクの音声が検出されません",
+    microphoneSilentShort: "マイク音声なし",
   },
   countdownOverlay: {
     startsIn: "録画は {{count}} で開始します",

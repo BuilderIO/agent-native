@@ -11,7 +11,7 @@ Es gibt überall ein vertrautes Freigabemodell: dieselbe Freigabeschaltfläche, 
 
 ## Warum ein Modell {#why}
 
-Die meisten App-Frameworks machen die Freigabe zu einem Feature-Projekt. Das Ergebnis: Jede dokumentartige Oberfläche verfügt am Ende über einen eigenen Freigabedialog, ein eigenes Berechtigungsschema und eigene Fehler bei der Zugriffsprüfung. In Agent-nativ ist die Freigabe ein **Framework-Grundelement**. Die Schemaspalten, die Zugriffsprüfungshilfen, das Freigabe-Popover und die vom Agenten aufrufbare Freigabe actions werden alle mit dem Kern geliefert. Eine neue Vorlage erhält die vollständige Sharing-Story, indem sie zwei Spalten und eine Registrierungszeile hinzufügt.
+Die meisten App-Frameworks machen die Freigabe zu einem Feature-Projekt. Das Ergebnis: Jede dokumentartige Oberfläche verfügt am Ende über einen eigenen Freigabedialog, ein eigenes Berechtigungsschema und eigene Fehler bei der Zugriffsprüfung. In Agent-Native ist die Freigabe ein **Framework-Grundelement**. Die Schemaspalten, die Zugriffsprüfungshilfen, das Freigabe-Popover und die vom Agenten aufrufbare Freigabe actions werden alle mit dem Kern geliefert. Eine neue Vorlage erhält die vollständige Sharing-Story, indem sie zwei Spalten und eine Registrierungszeile hinzufügt.
 
 Das bedeutet auch, dass der Agent nie ein neues Freigabemodell pro App erlernen muss. Sagen Sie dem Agenten in einer beliebigen Vorlage „Teilen Sie dies mit Alice als Redakteurin“, und die gleiche `share-resource`-Aktion wird ausgelöst.
 
@@ -102,7 +102,6 @@ Jede Vorlage, die vom Benutzer erstellte Arbeiten speichert, verwendet dieses Mo
 - **Formulare** – Formulardefinitionen
 - **Kalender** – Veranstaltungen und Buchungslinks
 - **Analytics** – dashboards, saved analyses, and tokenized session replays
-- **Erweiterungen** – Sandbox-Mini-Apps (siehe [Extensions](/docs/extensions#sharing))
 
 Alle davon verwenden denselben `ownableColumns()`-Schema-Helfer, dieselbe `share-resource`-Aktion und denselben `<ShareButton>` UI. Wenn Sie von einer Vorlage zu einer anderen wechseln, sieht der Freigabedialog identisch aus.
 
@@ -337,20 +336,20 @@ Danach durchlaufen Listen-/Leseabfragen `accessFilter()` und schreiben actions. 
 
 ```ts
 registerShareableResource({
-  type: "extension",
-  resourceTable: schema.extensions,
-  sharesTable: schema.extensionShares,
+  type: "data_program",
+  resourceTable: schema.dataPrograms,
+  sharesTable: schema.dataProgramShares,
   // ...
   allowPublic: false, // Reject set-resource-visibility → "public"
   requireOrgMemberForUserShares: true, // Reject user grants to non-org emails
 });
 ```
 
-`allowPublic: false` verhindert, dass ein Anrufer – Agent oder UI – die Sichtbarkeit der Ressource auf `public` setzt. `requireOrgMemberForUserShares: true` lehnt die Gewährung einzelner Benutzer an E-Mail-Adressen außerhalb der Organisation des Ressourceneigentümers ab. Erweiterungen legen beides fest: HTML einer Erweiterung wird in einem Iframe ausgeführt, der actions und DB als _Viewer_ aufruft, sodass der öffentliche Zugriff über beliebigen Code mit den Anmeldeinformationen des Viewers erfolgen würde.
+Mit `allowPublic: false` können weder Agent noch UI die Sichtbarkeit auf `public` setzen. `requireOrgMemberForUserShares: true` verhindert Einzelfreigaben an E-Mail-Adressen außerhalb der Organisation des Ressourceneigentümers. [Datenprogramme](/docs/data-programs) setzen beide Optionen. Ihr Code läuft mit den Zugangsdaten der _betrachtenden Person_. Bei öffentlichem Zugriff könnte ihn jeder mit den eigenen Zugangsdaten ausführen.
 
 <Callout id="doc-block-1ehh444" tone="risk">
 
-For resources that execute code or carry elevated trust (like extensions), set `allowPublic: false` and `requireOrgMemberForUserShares: true`. Otherwise a public share becomes arbitrary code running with the _viewer's_ credentials.
+Setzen Sie für Ressourcen, die Code ausführen oder besonderes Vertrauen erfordern, etwa Datenprogramme, `allowPublic: false` und `requireOrgMemberForUserShares: true`. Sonst kann eine öffentliche Freigabe beliebigen Code mit den Zugangsdaten der _betrachtenden Person_ ausführen.
 
 </Callout>
 
@@ -364,7 +363,6 @@ Die gemeinsame Nutzung erfolgt auf dem umfassenderen Datenscoping-Modell des Fra
 
 - [**Sicherheit – Datenscoping**](/docs/security#data-scoping) – das Zugriffsfilter- und Eigentumsmodell, auf dem das Teilen basiert
 - [**Authentifizierung**](/docs/authentication) – Sitzungen, Organisationen und wie Identität in den Anfragekontext fließt
-- [**Erweiterungen**](/docs/extensions#sharing) – Teilen in der Sandbox-Mini-App-Oberfläche
 - [**Vorlagen erstellen**](/docs/creating-templates) – `ownableColumns` mit dem Schema einer neuen Vorlage verbinden
 
 ## Geteilten Chatverlauf

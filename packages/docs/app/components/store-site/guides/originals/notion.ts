@@ -17,8 +17,6 @@ export const notion: OriginalGuide = {
     {
       src: "/store-preview/guides/notion/official-notion.webp",
       alt: "Notion with a marketing calendar and a campaign page open beside it",
-      caption:
-        "Notion, a campaign page open beside a shared calendar. This is the maker’s own picture.",
       source:
         "https://notion.notion.site/Media-Kit-205535b1d9c4440497a3d7a2ac096286",
       width: 1800,
@@ -26,12 +24,34 @@ export const notion: OriginalGuide = {
     },
   ],
   choices: [
-    [
-      "Obsidian",
-      "https://obsidian.md/",
-      "for linked notes in Markdown files, if open source doesn’t matter to you",
-    ],
+    {
+      name: "Obsidian",
+      href: "https://obsidian.md/",
+      fit: "for linked notes in Markdown files, if open source doesn’t matter to you",
+    },
   ],
   guideLink: "See Notion alternatives",
-  studies: [],
+  studies: [
+    {
+      kind: "images",
+      id: "appflowy-moving-dates-and-pictures-to-appflowy",
+      heading: "Did the deadlines and pictures make it across?",
+      body: "**Check a dated row and a page with a picture before moving the rest.** Using Notion’s file layout in US Pacific time, a March 4 loan came into AppFlowy as March 3 and stayed a day early on export. Nearby image files stayed stuck on “Loading image…” until we supplied their full paths.",
+      images: [
+        {
+          label: "AppFlowy, dates a day early",
+          src: "/store-preview/guides/notion/loans-appflowy.webp",
+          alt: "AppFlowy with a table of loans. The Great Wave is due on March 3, and our file says March 4",
+        },
+        {
+          label: "AppFlowy, a missing picture",
+          src: "/store-preview/guides/notion/loading-appflowy.webp",
+          alt: "AppFlowy with an imported page that says “Loading image…” where a print should be",
+        },
+      ],
+      credit: [
+        "We made these sample Markdown and CSV files ourselves using Notion’s file layout.",
+      ],
+    },
+  ],
 };

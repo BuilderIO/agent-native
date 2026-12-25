@@ -2,41 +2,24 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const superhumanAlternatives: AlternativesGuide = {
   slug: "superhuman",
-  lead: "Superhuman lets you split your inbox and work through it from the keyboard. **If you use Gmail, how much of that routine can you keep for free with Agent-Native Mail?**",
+  credits: [
+    {
+      text: "Thunderbird picture: The studio and its mail are made up.",
+    },
+    {
+      text: "Agent-Native Mail pictures: The Priority Inbox mod is added in one picture. In this published example, the Unanswered questions mod points out a question the reply missed in another.",
+    },
+    {
+      text: "Unanswered questions picture: A crop of our own mod picture, showing invented mail.",
+    },
+  ],
+  lead: "Superhuman lets you split your inbox and work through it from the keyboard. **How much of that routine can you keep for free, on your computer or in the browser?**",
   overview:
-    "**Try Agent-Native Mail alongside Superhuman if you use Gmail and want a free inbox.** Keep Superhuman if you use Microsoft 365 or rely on read receipts.",
+    "Thunderbird is the free desktop inbox for Gmail, and Microsoft 365 can be set up too; whether a work account can send depends on the employer allowing another mail app. Agent-Native Mail is the lighter web option for Gmail and still in alpha. If you rely on Superhuman’s read receipts or keyboard routine, check those first.",
   original: {
     intro:
       "Superhuman is a premium mail app for Gmail and Microsoft 365 that’s designed to be driven from the keyboard.",
-    slides: [
-      {
-        src: "/store-preview/guides/superhuman-alternatives/superhuman-split-inbox-by-superhuman.webp",
-        alt: "Superhuman’s inbox on an iPad, with six invented messages and tabs for Important, Calendar, News, Reminders and Other",
-        caption:
-          "Superhuman’s inbox on an iPad, with its split tabs enlarged at the bottom. This is Superhuman’s own App Store picture.",
-        source: "https://apps.apple.com/us/app/superhuman-mail/id1120837655",
-        width: 1690,
-        height: 2010,
-      },
-      {
-        src: "/store-preview/guides/superhuman-alternatives/superhuman-shared-conversation-by-superhuman.webp",
-        alt: "Superhuman’s illustration of an email conversation with a line saying a teammate is replying",
-        caption:
-          "Superhuman shows when a teammate is already replying. This is Superhuman’s own illustration.",
-        source: "https://superhuman.com/mail",
-        width: 1872,
-        height: 1629,
-      },
-      {
-        src: "/store-preview/guides/superhuman-alternatives/superhuman-snippets-by-superhuman.webp",
-        alt: "Superhuman’s illustration of a library of snippets shared by a team",
-        caption:
-          "Team snippets in Superhuman. This is Superhuman’s own illustration.",
-        source: "https://superhuman.com/mail",
-        width: 1560,
-        height: 1358,
-      },
-    ],
+    slides: [],
     review: {
       intro:
         "Superhuman puts a conversation in front of you and gives you keyboard shortcuts to reply, archive it or set a reminder. Split your inbox into groups and you can work through one kind of mail at a time.",
@@ -66,14 +49,14 @@ export const superhumanAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Does Superhuman work offline?",
-          a: "Yes. Its plans page lists offline support on every plan, Starter included. We haven’t tried it, so test it before a long flight.",
+          a: "Yes. Offline support is listed on every plan, Starter included. We haven’t tried it, so test it before a long flight.",
           sources: [
             ["Superhuman’s plans", "https://superhuman.com/plans/mail"],
           ],
         },
         {
           q: "Does Superhuman include a calendar?",
-          a: "Yes, according to Superhuman’s website. You can see your day or week beside your mail, create events and share booking links. The events stay in your Google or Microsoft calendar.",
+          a: "**Yes.** You can see your day or week beside your mail, create events and share booking links. The events stay in your Google or Microsoft calendar.",
           sources: [
             ["Superhuman’s plans", "https://superhuman.com/plans/mail"],
             ["Superhuman’s website", "https://superhuman.com/mail"],
@@ -83,18 +66,68 @@ export const superhumanAlternatives: AlternativesGuide = {
     },
   },
   apps: {
+    thunderbird: {
+      intro:
+        "Thunderbird is a free desktop mail app from Mozilla that works with Gmail, lets you set up Microsoft 365 accounts and keeps copies of your mail on your computer.",
+      slides: [
+        {
+          src: "/store-preview/guides/superhuman/mail-thunderbird.webp",
+          alt: "Thunderbird with folders on the left, a list of orders in the middle and one order open on the right",
+          caption: "The studio and its mail are made up.",
+        },
+        {
+          src: "/store-preview/guides/superhuman/filter-thunderbird.webp",
+          alt: "Thunderbird’s Filter Rules window, set to move messages about orders to a folder and tag them",
+        },
+      ],
+      review: {
+        intro:
+          "Thunderbird runs on Windows, Mac and Linux. It does not copy Superhuman’s keyboard-first routine. You sort mail with tags, filters that run when new mail arrives, and saved search folders that act as your own splits.",
+        good: [
+          "**No monthly bill for the app.** It is open source and free, for Gmail and Microsoft 365 accounts alike. Your mailbox bill, if you have one, stays whatever it is now.",
+          "**Several accounts in one list.** Unified Folders brings accounts together, and saved search folders split the mail back into groups such as one sender or one project.",
+          "**It works without a connection.** Thunderbird keeps copies of your mail on the computer and can start offline, and messages you write meanwhile wait to be sent.",
+        ],
+        bad: [
+          "**It is not built around the keyboard.** Shortcuts exist, including a button for its filter bar, but clearing mail without the mouse is not the routine Thunderbird is organized around.",
+          "**Sending later is not a clock.** Its Send Later button saves a message to send later instead of sending it now. No pick-a-time option was found in the built-in app.",
+          "**Check a work account before you rely on it.** Setup can find Microsoft Exchange and Office 365 servers, and your employer may still need to allow another mail app.",
+        ],
+        questions: [
+          {
+            q: "Can Thunderbird tell me when someone opened my mail?",
+            a: "Only if you ask for a return receipt and the other person’s mail app sends one back. That is not automatic open tracking, and a receipt can be blocked or arrive late.",
+            sources: [
+              [
+                "Thunderbird’s read receipt settings",
+                "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/preferences/receipts.ftl",
+              ],
+            ],
+          },
+          {
+            q: "Can I send a message at a chosen time?",
+            a: "Not in the built-in app. Send Later saves a message to send later instead of sending it now. No pick-a-time option was found in the built-in app.",
+            sources: [
+              [
+                "Thunderbird’s send strings",
+                "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/messageSend.ftl",
+              ],
+            ],
+          },
+        ],
+      },
+    },
     mail: {
       intro:
         "We make Agent-Native Mail, a free inbox for Gmail. It’s still in alpha.",
       slides: [
         {
-          src: "/store-preview/guides/superhuman-alternatives/mail-priority-inbox.webp",
-          alt: "Agent-Native Mail showing an inbox split into tabs for All, Important, Other and Project Updates",
-          caption:
-            "Agent-Native Mail with its inbox split into tabs. The Priority Inbox mod is added here.",
+          src: "/store-preview/mods/mail-priority-inbox.webp?v=68e33e8f51",
+          alt: "Agent-Native Mail’s inbox, with messages sorted into High, Medium and Low, below tabs for All, Important, Other and Studio",
+          caption: "The Priority Inbox mod is added here.",
         },
         {
-          src: "/store-preview/guides/superhuman-alternatives/mail-unanswered-questions.webp",
+          src: "/store-preview/mods/mail-unanswered-questions-2.webp",
           alt: "A reply in Agent-Native Mail with the Unanswered questions mod listing what the reply hasn’t covered",
           caption:
             "In this published example, Agent-Native Mail’s Unanswered questions mod points out a question the reply missed.",
@@ -105,7 +138,7 @@ export const superhumanAlternatives: AlternativesGuide = {
           "This page covers the newer Agent-Native Mail web app. It’s separate from the older open-source version.",
         good: [
           "**You can try it beside Superhuman.** Both work with Gmail accounts, so you don’t have to choose on day one.",
-          "**You can work from the keyboard.** The Store listing says you can move through conversations with the keyboard and see the thread as you reply.",
+          "**You can work from the keyboard.** Move through conversations with the keyboard and see the thread as you reply.",
         ],
         bad: [
           "**Check where your work mail lives.** Agent-Native Mail connects only to Gmail. If you use Microsoft 365, keep Superhuman.",
@@ -135,4 +168,13 @@ export const superhumanAlternatives: AlternativesGuide = {
       },
     },
   },
+  outside: [
+    {
+      id: "thunderbird",
+      name: "Thunderbird",
+      icon: "thunderbird.png",
+      href: "https://www.thunderbird.net/",
+      action: "Visit Thunderbird",
+    },
+  ],
 };

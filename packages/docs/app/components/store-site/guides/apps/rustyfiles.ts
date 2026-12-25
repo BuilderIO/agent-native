@@ -1,3 +1,4 @@
+import { finderNotes, finderPerformance } from "../finder-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -22,40 +23,65 @@ export const rustyfiles: AppGuide = {
     {
       src: "/store-preview/guides/finder/rustyfiles-dual.webp",
       alt: "RustyFiles, a folder of photographs beside the whole project",
-      caption:
-        "RustyFiles keeps the photos in view while you choose a destination. Photos by NASA.",
+      caption: "Photos by NASA.",
     },
     {
       src: "/store-preview/guides/finder/rustyfiles-gallery.webp",
       alt: "RustyFiles, a folder of NASA photographs as large pictures",
-      caption: "RustyFiles shows the NASA photos as a grid of thumbnails.",
+      caption: "Photos by NASA.",
     },
     {
       src: "/store-preview/guides/finder/rustyfiles-zip.webp",
       alt: "RustyFiles, inside a ZIP without unpacking it",
-      caption: "RustyFiles lets you select just one photo inside the ZIP.",
     },
     {
       src: "/store-preview/guides/finder/rustyfiles-rename.webp",
       alt: "RustyFiles, every new name before anything changes",
-      caption: "RustyFiles shows the proposed names beside the originals.",
     },
     {
       src: "/store-preview/guides/finder/rustyfiles-usage.webp",
       alt: "RustyFiles, what takes up the most space",
-      caption: "Larger blocks in RustyFiles show what takes up more space.",
     },
   ],
   headline: "Does it feel at home on a Mac?",
-  body: "In RustyFiles, places are on the left and tabs run along the top. **The second pane lets you keep two folders in view** while you sort.",
+  body: "**Two panes keep both folders in view** while you sort files. Tabs let you keep other folders open too.",
   result: "Finder’s color tags showed up in the RustyFiles sidebar.",
   snag: "Watch the Return key. RustyFiles’ Mac keyboard shortcuts list Return for opening a file. In Finder it starts a rename.",
   comparison: "Features",
   tradeoff:
-    "RustyFiles lets you check a whole batch of new names before applying them. RustyFiles’ source code shows it can open existing Smart Folders.",
+    "RustyFiles lets you check a whole batch of new names before applying them. Its public code shows it can open existing Smart Folders.",
+  performance: finderPerformance.summary,
   compatibility: {
     heading: "Using it beside Finder",
-    body: "Both apps show the same folders and the same color tags, so there’s nothing to import, and you can go back to Finder at any time.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway: "Check what arrived before deleting the originals.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Folders and color tags from Finder",
+          cells: [
+            { status: "verified", text: "Same in both apps" },
+            "Nothing to import, and Finder stays usable at any time.",
+          ],
+        },
+        {
+          app: "ZIP made in RustyFiles",
+          cells: [
+            { status: "partial", text: "Linked files left out" },
+            "RustyFiles left a linked file out of our ZIP, and we saw no message. A program in the same ZIP wouldn’t run after unpacking, so check apps and code projects before handing them off.",
+          ],
+        },
+        {
+          app: "Files moved between panes",
+          cells: [
+            { status: "verified", text: "Drag or menu" },
+            "Undo takes a wrong copy back. An open report lists actions that miss a file or stop partway.",
+          ],
+        },
+      ],
+    },
+    body: "**Keep a backup.** The Mac app is still in beta and needs macOS 26 or later.",
     evidence: {
       label: "RustyFiles’ documentation",
       href: "https://github.com/gelenmedya/rustyfiles#readme",
@@ -66,16 +92,20 @@ export const rustyfiles: AppGuide = {
   original: "finder",
   studies: {},
   method: [
+    ...finderNotes.map((note) => [note]),
     [
       "We removed Finder’s Development grade because Apple’s security updates date macOS releases without saying when Finder changed.",
     ],
     [
-      "Last updated December 2026, for RustyFiles 1.3.3 on macOS 26. The Store installs 1.3.0. In 1.3.3, we copied, moved, renamed and compressed files, opened a ZIP, used Undo and measured a folder. Other answers come from its documentation, public source and open bug reports, and our Finder notes draw on Apple’s Mac User Guide and reports from Mac users. We couldn’t verify folder sizes, desktop icons, column view or connections to a server. That left too few answers to grade Finder’s features, so we removed that grade. RustyFiles 1.3.3 skips linked files when it makes a ZIP, as ",
+      "We’ve counted 39 user reports about RustyFiles, one short of a grade. Of those, 28 are YouTube comments, and 27 of the comments are under a single video.",
+    ],
+    [
+      "Last updated December 2026, for RustyFiles 1.3.3 on macOS 26. Agent-Native installs 1.3.0. In 1.3.3, we copied, moved, renamed and compressed files, opened a ZIP, used Undo and measured a folder. Other answers come from its documentation, public source and open bug reports, and our Finder notes draw on Apple’s Mac User Guide and reports from Mac users. We also tried four things ourselves in Finder 26.3 on macOS 26.3.1: sorting folders by size, opening nested folders in columns, giving a file a color tag, and previewing a file on the desktop and moving it into a new folder. On December 24, 2026, in Finder 27.3, we moved a file to the Trash and found another by its name and by a word inside it. We also typed a server’s address into Connect to Server, but didn’t connect. RustyFiles 1.3.3 skips linked files when it makes a ZIP, as ",
       {
         text: "its public code",
         href: "https://github.com/gelenmedya/rustyfiles/blob/v1.3.3/crates/rf-archive/src/lib.rs#L1835",
       },
-      " shows. The Store’s 1.3.0 has ",
+      " shows. The Agent-Native version, 1.3.0, has ",
       {
         text: "the same code",
         href: "https://github.com/gelenmedya/rustyfiles/blob/v1.3.0/crates/rf-archive/src/lib.rs#L1828",
@@ -85,8 +115,13 @@ export const rustyfiles: AppGuide = {
         text: "issue 4021",
         href: "https://github.com/gelenmedya/rustyfiles/issues/4021",
       },
-      ". Reports include older versions. The photographs in RustyFiles’ pictures are NASA’s.",
+      ". Reports include older versions.",
     ],
+  ],
+  credits: [
+    {
+      text: "The photographs in RustyFiles’ pictures are NASA’s.",
+    },
   ],
   stories: [
     {
@@ -138,7 +173,7 @@ export const rustyfiles: AppGuide = {
         },
         {
           text: [
-            "Yes. Double-click a ZIP and look around. RustyFiles’ source code shows it can also copy out a single file.",
+            "Yes. Double-click a ZIP and look around. RustyFiles’ public code shows it can also copy out a single file.",
           ],
         },
         {
@@ -182,9 +217,7 @@ export const rustyfiles: AppGuide = {
           ],
         },
         {
-          text: [
-            "What doesn’t: According to the rename code, you can change names in only one folder at a time.",
-          ],
+          text: ["What doesn’t: Names change in only one folder at a time."],
         },
       ],
       credit: ["Photographs: NASA"],
@@ -218,7 +251,7 @@ export const rustyfiles: AppGuide = {
         },
         {
           text: [
-            "What doesn’t: RustyFiles’ source code shows it skips folders it can’t open. Check the count of skipped folders before trusting the total.",
+            "What doesn’t: RustyFiles’ public code shows it skips folders it can’t open. Check the count of skipped folders before trusting the total.",
           ],
         },
       ],
@@ -228,14 +261,14 @@ export const rustyfiles: AppGuide = {
   questions: [
     [
       "Is RustyFiles safe?",
-      "Its source is public and it doesn’t need an account. The Mac version is a beta, so keep a backup. Download it only from the Store, rustyfiles.com or its GitHub page. Its maker warns that rustyfiles.org hands out a copy with a hidden cryptocurrency miner.",
+      "Its source is public and it doesn’t need an account. The Mac version is a beta, so keep a backup. Download it only from Apps & Mods, rustyfiles.com, its GitHub page or another source its GitHub page lists. Its maker warns that rustyfiles.org hands out a copy with a hidden cryptocurrency miner.",
       "The maker’s warning about the lookalike site",
       "https://github.com/gelenmedya/rustyfiles/issues/1204",
     ],
     [
       "How do I install it?",
-      "Get it from the Store, or open the download and drag it to Applications, like any other Mac app. RustyFiles’ guide says its Mac download checks for updates. The Store disables those checks.",
-      "How the Store starts RustyFiles",
+      "Get it from Apps & Mods (called Store in older versions), or open the download and drag it to Applications, like any other Mac app. RustyFiles’ guide says its Mac download checks for updates. The Agent-Native version disables those checks.",
+      "How Agent-Native starts RustyFiles",
       "https://github.com/BuilderIO/agent-native/tree/main/mods/rustyfiles",
     ],
     [
@@ -246,13 +279,13 @@ export const rustyfiles: AppGuide = {
     ],
     [
       "Can I use RustyFiles on an older Mac?",
-      "You need macOS 26 or later. The Store offers RustyFiles on Macs with Apple silicon.",
-      "Mac requirements for the Store version",
+      "You need macOS 26 or later. Agent-Native offers RustyFiles on Macs with Apple silicon.",
+      "Mac requirements for the Agent-Native version",
       "https://github.com/BuilderIO/agent-native/tree/main/mods/rustyfiles",
     ],
     [
       "Does it work on Windows?",
-      "Yes. There’s a Windows version too. We used the Mac version.",
+      "Yes. There’s a Windows version too. This page covers the Mac version.",
       "RustyFiles’ documentation",
       "https://github.com/gelenmedya/rustyfiles#readme",
     ],
@@ -316,8 +349,8 @@ export const rustyfiles: AppGuide = {
     bad: [
       "**RustyFiles left a linked file out of our ZIP, and we saw no message.** These links point to other files or folders. Without them, an app or a code project can stop working. An open report lists other actions that miss a file or stop partway. After a big copy, check the files at the destination before you delete the originals.",
       "**The Mac app is still in beta.** It needs macOS 26 or later.",
-      "**Keep Finder handy for AirDrop.** Our Store copy turns off nearby sharing. In the maker’s Mac download, we saw AirDrop under Send with Ferry when we right-clicked a file. We didn’t send one.",
-      "**Be careful where you download it.** Its maker warns that a lookalike site, rustyfiles.org, hands out a copy with a hidden cryptocurrency miner. Use our Store, rustyfiles.com or its GitHub page. Check the Store for updates.",
+      "**AirDrop lives in Finder here.** The Agent-Native version turns off nearby sharing. In the maker’s Mac download, AirDrop shows under Send with Ferry when you right-click a file. We didn’t try sending a file.",
+      "**Be careful where you download it.** Its maker warns that a lookalike site, rustyfiles.org, hands out a copy with a hidden cryptocurrency miner. Use Apps & Mods, rustyfiles.com, its GitHub page or another source its GitHub page lists. Check Apps & Mods (called Store in older versions) for updates.",
     ],
   },
 };

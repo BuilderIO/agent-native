@@ -135,7 +135,7 @@ export const forms = table("forms", {
 });
 ```
 
-這段程式碼只描述資料表的結構。若要建立資料表，還需要新增[遷移](/docs/server-database#migrations)。執行遷移並登入一次應用程式後，停止 `pnpm dev`，再用下列指令查看本機資料庫。
+這段程式碼只描述資料表的結構。若要建立資料表，還需要新增[遷移](/docs/server-database#migrations)。執行遷移並登入一次應用程式後，用下列指令查看本機資料庫。不必停止 `pnpm dev`。
 
 ```bash
 pnpm action db-schema
@@ -216,7 +216,7 @@ export function useSharedDeckSync() {
 
 部署後，應用程式內的代理透過 action 和資料執行工作。只有在您明確提供工作區和能寫入檔案的工具時，它才能編輯原始碼。您可以自行修改程式碼，也可以和程式設計代理一起修改。
 
-[擴充功能](/docs/extensions)讓代理無須變更原始碼就能新增小型自訂區塊。應用程式主動啟用後，擴充功能才會生效。
+如果您有應用程式程式碼的副本，可以將變更[儲存為模組](/docs/mod-your-app)，以便復原、分享或套用至其他副本。
 
 ## 預設使用 PostgreSQL {#hosting-agnostic}
 

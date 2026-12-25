@@ -1,6 +1,18 @@
 # Website Store
 
-Use the latest Desktop Store as the reference when changing listings, artwork or navigation. The website builds independently of the desktop checkout.
+The website and Desktop's Apps & Mods show the same catalog and should look and work alike. The website builds independently of the desktop checkout.
+
+## One template per page type
+
+The mods list, mod page, app page, review and comparison page each have one shared template.
+
+- Fix the template, so every page of that type changes. When two pages disagree, the latest product feedback decides, not the newest page.
+- A page with less to show leaves parts out. It doesn't get its own layout, picture size or button.
+- Before adding a condition on an app or mod ID, put the difference in that app's data. If it has to be a condition, say why beside it and when it can go.
+- Comparison pages start with the alternatives, at least two of them, and end with the original app. Tables keep the original first.
+- Installed copies of Desktop don't read this site. Changes in `packages/mods` and `mods/` reach it with a new pin in Desktop's `agent-native/mods/revision` and an app release. Clips, pictures and layouts kept in this directory need a matching Desktop change, so hand those over when they merge.
+
+## Listings and links
 
 - Compare Discover, Apps and Mods with Desktop’s launcher. Check the apps actually offered on a clean installation before adding anything from the gallery. Match collection order, featured picks, visibility rules and public link slugs. Keep T3 Code browsable on the web. Installed state belongs to Desktop.
 - In this directory, update the browse groups in `store-content.ts` and mod entries in `store-mods-data.ts`. Keep old app detail URLs working. Refresh the star snapshot with the catalog. Check the homepage shelves too.
@@ -9,8 +21,8 @@ Use the latest Desktop Store as the reference when changing listings, artwork or
 
 ## Reviewing comparisons
 
-Read the whole rendered article at desktop and phone widths. From the opening alone, can a newcomer explain the choice and why each tool might suit them? Introduce the problem before recommending anything. Compare the same everyday tasks side by side, then show an example that makes the difference visible. Put setup details, exceptions and FAQs where the reader needs them. Keep consequential limits near the decision they affect.
+Read the whole rendered article at desktop and phone widths. From the opening alone, can a newcomer explain the choice and why each tool might suit them? Introduce the problem before recommending anything. Compare the same everyday tasks side by side. Say how good each app is at the job, compared with the app the reader knows, and who should care. Use an example only to back that judgment. Put setup details, exceptions and FAQs where the reader needs them. Keep consequential limits near the decision they affect.
 
 Check claims against primary sources and real use. Translate test findings into consequences for readers. Keep test procedures in the evidence. Read just the headings and highlighted phrases in order, then read the transitions aloud. Compare against a strong independent article and identify what this one helps a reader decide more easily. Revise the weakest part and inspect the full page again, including other guides that share the layout.
 
-Give readers a reason to trust a recommendation. Where a feature table leaves a hard choice, walk through one familiar situation and explain what would change your pick. Distinguish a recommendation from a firsthand observation. Credit outside experiences directly. Skip the extra paragraph when the example or table already does that job.
+Give readers a reason to trust a recommendation. Distinguish a recommendation from a firsthand observation. Credit outside experiences directly. Skip the extra paragraph when the example or table already does that job.

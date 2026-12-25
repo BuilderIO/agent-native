@@ -7,14 +7,15 @@ export const immich: AppGuide = {
   path: "/apps/reviews/immich/",
   title: "Immich review: Can it replace Google Photos in 2027?",
   description:
-    "Immich suits families who want their own photo library and don't mind running a small server. Keep Google Photos if you'd rather not look after one.",
+    "Immich keeps your original photos on a server you run, with phone backup and search by face or description. See what moving a Google Photos library takes.",
   edition: "December 2026 · Immich 4.0.1 · Full version, from its guides",
-  choice: "A free, open-source photo library that runs on your own computer",
+  choice:
+    "A free, open-source Google Photos alternative that runs on your own computer",
   reason:
-    "Immich keeps your originals on your own drive. It suits people with a big library and the patience to look after a small server.",
+    "Your originals stay on your own drive, with phone backup, face and description search, and albums and sharing you control.",
   verdict: {
     intro:
-      "**Would you be happy running the family photo server?** You choose where the pictures live, but you also look after the drive and the backups.",
+      "Immich puts your originals on a server you run, searchable by face and description, with no storage subscription. The tradeoff is upkeep: you look after the drive, updates, backups and the remote access that sharing needs.",
     good: [
       "**You choose where to keep your photos.** Immich’s guides explain how to back up phone photos and search by face or description on your server. Your library doesn't depend on one company's account rules or prices.",
       "**There’s no subscription for storage on your own drive.** As your library grows, you can add more space. Allow for the cost of the computer, the drives and the electricity.",
@@ -26,9 +27,28 @@ export const immich: AppGuide = {
       "**Editing is limited.** The web editor has crop, rotate and flip controls. Google Photos also lets you adjust light and color.",
     ],
   },
-  slides: [],
+  slides: [
+    {
+      src: "/store-preview/apps/immich.webp?v=fa76fa589052",
+      width: 2880,
+      height: 1800,
+      alt: "Immich with landscape photos grouped by day, and albums, favorites and the archive in the sidebar",
+    },
+    {
+      src: "/store-preview/apps/immich-2.webp?v=4cdb1fadf4fc",
+      width: 2880,
+      height: 1800,
+      alt: "A Travel highlights album in Immich with lighthouse and desert photos grouped by day",
+    },
+    {
+      src: "/store-preview/apps/immich-3.webp?v=ceb7399d2be9",
+      width: 2880,
+      height: 1800,
+      alt: "A lighthouse on a wooded headland open in Immich’s photo viewer",
+    },
+  ],
   headline: "What do you need to run Immich?",
-  body: "**The full version of Immich runs on a server you manage.** The Store edition is for browsing copies of your pictures on one Linux computer.",
+  body: "**The full version of Immich runs on a server you manage.** The Agent-Native version is for browsing copies of your pictures on one Linux computer.",
   result:
     "Immich lets you store originals on your own drives. Google gives you 15 GB free, shared with Gmail and Drive.",
   snag: "With Immich, you look after the server, the updates and a second copy of everything.",
@@ -37,7 +57,29 @@ export const immich: AppGuide = {
     "Immich’s guides cover phone backup, search by description, face groups and shared albums. **Google Photos goes further with editing and search.** You can remove objects from a photo or ask a question about your pictures on phones where Ask Photos is available.",
   compatibility: {
     heading: "Can you move your Google Photos library to Immich?",
-    body: "Google Takeout can put comments in files alongside your pictures. **Immich recommends a separate tool called immich-go** to read the export. It runs from the command line. Before you delete anything, compare your albums and check the dates and captions on photos you changed in Google Photos.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Keep your Google Photos library until you’ve checked the copy in Immich.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Google Photos library (Takeout)",
+          cells: [
+            { status: "unknown", text: "Migration not tested" },
+            "We haven’t tested moving photos from Google Photos to Immich. Google Takeout can put comments in files beside your pictures. Immich recommends a separate tool, immich-go, to read the export. It runs from the command line.",
+          ],
+        },
+        {
+          app: "Albums and people's names",
+          cells: [
+            { status: "unknown", text: "Not tested" },
+            "We haven’t checked whether these come across. Albums and names you make in Immich live in its database, so back that up along with the photos.",
+          ],
+        },
+      ],
+    },
+    body: "**Before you delete anything, compare your albums.** Check the dates and captions on photos you changed in Google Photos against the imported copies.",
     evidence: {
       label: "Immich's advice on Google exports",
       href: "https://docs.immich.app/features/command-line-interface",
@@ -46,7 +88,7 @@ export const immich: AppGuide = {
   takeaway:
     "**Choose Immich if you have a big library, a computer to run it on and a plan for backups.** Stay with Google Photos if you never want to think about any of that. Running both for a few months is a sensible way to find out.",
   feedback:
-    "This review draws on Immich’s guides, release notes and user reports. The phone, face and shared album pictures come from Immich.",
+    "This review draws on Immich’s guides, release notes and user reports. The phone, face and shared album pictures come from Immich. We took the timeline, album and lighthouse pictures on our own test server.",
   method: [
     [
       "A Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Photos.",
@@ -54,6 +96,15 @@ export const immich: AppGuide = {
     [
       "Google Photos is a trademark of Google LLC. This review isn’t endorsed by or affiliated with Google in any way.",
     ],
+  ],
+  credits: [
+    {
+      text: "Timeline, album and lighthouse pictures: These show the full Immich 4.0.1 server, which we set up for testing with a sample library. The dates beside the photos (“Sun, Sep 20”, “Sun, Sep 6”) and the end of the album’s date range (“Sep 20, 2026”) are made up. “Not backed up” and the storage numbers are what Immich shows for this test server.",
+    },
+    {
+      text: "Timeline, album and lighthouse pictures: Full photo list",
+      href: "/store-preview/apps/immich-photo-credits.txt",
+    },
   ],
   original: "google-photos",
   studies: {},
@@ -80,13 +131,6 @@ export const immich: AppGuide = {
           ],
         },
       ],
-      credit: [
-        "Picture: ",
-        {
-          text: "Immich",
-          href: "https://immich.app/",
-        },
-      ],
     },
     {
       kind: "story",
@@ -108,13 +152,6 @@ export const immich: AppGuide = {
               height: 1430,
             },
           ],
-        },
-      ],
-      credit: [
-        "Picture: ",
-        {
-          text: "Immich",
-          href: "https://immich.app/",
         },
       ],
     },
@@ -181,9 +218,9 @@ export const immich: AppGuide = {
       "https://docs.immich.app/guides/remote-access",
     ],
     [
-      "Is the Immich in the Agent-Native Store the full version?",
-      "No. The Store edition needs Docker on an Intel or AMD Linux computer. Photo search by description, face groups and the map are turned off. It isn’t set up for other devices to connect. **We haven’t tried phone backup or shared albums in this edition.**",
-      "How the Store version differs",
+      "Is the Agent-Native version of Immich the full version?",
+      "No. The Agent-Native version needs Docker on an Intel or AMD Linux computer. Photo search by description, face groups and the map are turned off. It isn’t set up for other devices to connect. **We haven’t tried phone backup or shared albums in this edition.**",
+      "How the Agent-Native version differs",
       "https://www.agent-native.com/apps/alternatives/google-photos/",
     ],
   ],

@@ -6,7 +6,6 @@ import {
   type TestInfo,
 } from "@playwright/test";
 
-import { knownLossSpec } from "../acceptance/known-loss";
 import {
   AGENT_MARKDOWN_BODY,
   AgentClient,
@@ -44,15 +43,9 @@ test.describe.configure({ retries: 0, timeout: 300_000 });
 
 const BUILD = process.env.CONTENT_CONVERGENCE_BUILD ?? "local";
 
-// Main loses or duplicates text in these, so CI runs them in a step that
+// Main fails these on the arm they name, so CI runs them in a step that
 // reports every run without failing the PR. The PR that fixes one drops its
 // tag, which moves the scenario into the required gate.
-const DELETE_BEFORE_PEER_SAVE_LOSS = knownLossSpec({
-  lane: ["L3", "L4b"],
-  outcome: "SF-01",
-  reason:
-    "Text deleted before another tab's held save lands comes back when that save arrives.",
-});
 
 // A build with L3's switch but not L4b's outbox fails these on the gate-on
 // arm, and L4b's head passes them.
@@ -775,21 +768,24 @@ test.describe(
       );
     });
 
-    test(
-      "deleting another tab's word before that tab's save lands keeps it deleted",
-      DELETE_BEFORE_PEER_SAVE_LOSS,
-      async ({ context }, testInfo) => {
+    for (const bothVisible of [false, true])
+      test(`deleting another tab's word before that tab's save lands keeps it deleted${bothVisible ? ", with both tabs visible" : ""}`, async ({
+        context,
+      }, testInfo) => {
         await runScenario(
-          "delete-before-peer-save",
+          `delete-before-peer-save${bothVisible ? "-visible" : ""}`,
           testInfo,
           context,
           async (s) => {
             const { first, second, gates } = await openPair(s);
+            const show = (tab: Page) =>
+              bothVisible ? s.tabs.showAll() : s.tabs.showOnly(tab);
+            const firstReads = await RequestGate.action(first, "get-document");
             // B's word reaches A only through the live copy: B's save is held, so
             // no stored body holds the word when A deletes it. On a switched page
             // that live copy is the save, so B's tab instead never hears that the
             // word landed, and keeps sending it.
-            await s.tabs.showOnly(second);
+            await show(second);
             if (BODY_SAVES === "collab-update") gates.second.holdAnswers();
             else gates.second.holdArrivals();
             const fromSecond = s.markers.next("B");
@@ -800,26 +796,50 @@ test.describe(
             );
             await gates.second.waitForHeld();
 
-            await s.tabs.showOnly(first);
+            await show(first);
             await s.tabs.waitForText(first, fromSecond);
             await deleteEditorText(first, ` ${fromSecond}`);
             s.markers.remove(fromSecond);
+            const fromFirst = s.markers.next("A");
+            // A visible B reads A's saved deletion while its own save is held,
+            // so that body is its base when the answer comes.
+            const secondReadsDeletion =
+              bothVisible && BODY_SAVES !== "collab-update"
+                ? second.waitForResponse(
+                    async (response) =>
+                      response.url().includes("/actions/get-document?") &&
+                      response.ok() &&
+                      (await response.text()).includes(fromFirst),
+                    { timeout: 60_000 },
+                  )
+                : null;
             await typeAtParagraphEnd(
               first,
               "Charlie paragraph",
-              ` ${s.markers.next("A")}`,
+              ` ${fromFirst}`,
             );
             await s.tabs.waitForSaveAnswers(first, 1);
+            await secondReadsDeletion;
 
-            await s.tabs.showOnly(second);
+            await show(second);
+            // B, which sent the word, hears of the stored word before A does. A
+            // tab that reads it first can't tell it from a new one.
+            if (bothVisible) firstReads.hold();
             gates.second.pass();
             await gates.second.release();
             await s.tabs.waitForSaveAnswers(second, 1);
+            if (bothVisible)
+              await expect
+                .poll(async () => (await getDocument(s.reader, s.id)).content, {
+                  message: "the stored page without the deleted word",
+                  timeout: 30_000,
+                })
+                .not.toContain(fromSecond);
+            await firstReads.release();
             s.notes.heldSaves = gates.second.heldCount;
           },
         );
-      },
-    );
+      });
 
     test(
       "leaving with a save pending and returning before the session is known keeps the text",
@@ -1192,11 +1212,38 @@ test.describe(
           );
           recovery.hold();
           await a.goto(`/page/${s.id}`, { waitUntil: "domcontentloaded" });
+          const reviewBar = a.locator("[data-document-reconcile-conflict]");
+          await expect(reviewBar).toBeVisible({ timeout: 30_000 });
+          expect(
+            recovery.queued,
+            "a server-only draft must wait for a choice instead of filing automatically",
+          ).toBe(0);
+          const beforeChoice = await getDocument(s.reader, s.id);
+          expect(
+            beforeChoice.title,
+            "opening the comparison must keep B's title",
+          ).toBe(peerTitle);
+          expect(
+            beforeChoice.content,
+            "nothing may be written to the page before a choice",
+          ).not.toContain(aMarker);
+
+          await reviewBar
+            .getByRole("button", { name: "Review changes", exact: true })
+            .click();
+          const dialog = a.getByRole("dialog");
+          await expect(dialog).toContainText(aMarker, { timeout: 10_000 });
+          const stillUnwritten = await getDocument(s.reader, s.id);
+          expect(stillUnwritten.title).toBe(peerTitle);
+          expect(stillUnwritten.content).not.toContain(aMarker);
+
+          await dialog
+            .getByRole("button", { name: "Use saved version", exact: true })
+            .click();
           await expect
             .poll(() => recovery.queued, {
-              message:
-                "recovery should attempt its automatic stale-version choice",
-              timeout: 30_000,
+              message: "choosing Use saved version should submit resolution",
+              timeout: 15_000,
             })
             .toBeGreaterThan(0);
           await postAction(s.reader, "update-document", {
@@ -1225,9 +1272,10 @@ test.describe(
             versions: Array<{ content?: string }>;
           };
           expect(
-            versions.some((version) => version.content?.includes(aMarker)),
-            "A's unsaved text should be kept in Version History",
-          ).toBe(true);
+            versions.filter((version) => version.content?.includes(aMarker))
+              .length,
+            "A's unsaved text should be kept in Version History exactly once",
+          ).toBe(1);
           await expectEditorReady(a);
           await expect(
             a.getByRole("button", { name: "Keep my version", exact: true }),
@@ -1236,6 +1284,8 @@ test.describe(
           s.notes.failedCollabUpdates = failedCollabUpdates;
           s.notes.filedTitle = peerTitle;
           s.expectedNoise = [
+            'A showed "This page changed elsewhere. Your edits aren\u2019t saved yet."',
+            'A showed "Choose which version to keep"',
             'A showed "Your edits were saved to Version History"',
           ];
         },

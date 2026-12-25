@@ -426,7 +426,7 @@ or delivery fails, the reporter job fails visibly instead of opening an issue.
 
 | Variable                          | Purpose                                                                                                                                                                              |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `QA_SLACK_BOT_TOKEN`              | Slack bot token (`chat:write`) for the scheduled reporters. Store it as a GitHub Actions secret.                                                                                     |
+| `QA_SLACK_BOT_TOKEN`              | Reporter bot token (`chat:write`, plus `channels:join` for the public QA channel). Store it as a GitHub Actions secret.                                                              |
 | `SLACK_CHANNEL`                   | Slack channel id the reporters post to: `#qa-agent-native`, or `#dev-agent-native-alerts` for deploy-path alerts. Workflow-internal.                                                 |
 | `REPORT_DIR`                      | Scratch directory the Beta E2E reporter uses for jobs, artifacts, logs, and its digest, and the folder the Content convergence job merges its group reports into. Workflow-internal. |
 | `UPDATE_BASELINE`                 | Whether the Beta E2E report covers the full suite and may replace shared notification state. Scoped reports preserve the prior full-suite state. Workflow-internal.                  |
@@ -435,6 +435,7 @@ or delivery fails, the reporter job fails visibly instead of opening an issue.
 | `PREVIOUS_STATE_ARTIFACT_MISSING` | Whether the latest prior Beta E2E run lacks a readable state artifact; the reporter preserves unknown state to avoid a false recovery. Workflow-internal.                            |
 | `SHOULD_NOTIFY`                   | Whether the Beta E2E digest found a report-worthy transition and should post its single consolidated Slack message. Workflow-internal.                                               |
 | `HEALTH_OUTCOME`                  | Result of the production health audit passed to its reporting step. Workflow-internal.                                                                                               |
+| `HEALTH_SAMPLES`                  | File where the strict audit writes one result per site for independent PagerDuty alerts and recoveries. Workflow-internal.                                                           |
 | `HEALTH_REPORT_ARTIFACT_OUTCOME`  | Result of uploading the production health report artifact; acknowledgement requires a successful upload. Workflow-internal.                                                          |
 | `HISTORY_READ`                    | Whether the production health reporter recovered prior run state from its artifact history. `unavailable` means recovery must not be inferred. Workflow-internal.                    |
 | `STATE_READ_OUTCOME`              | Result of reading the prior production health reporter state artifact; a failure produces a degraded report. Workflow-internal.                                                      |
@@ -810,3 +811,5 @@ only in code.
 
 - `BROWSER_RESEARCH_CHROMIUM_KEY` optionally supplies the public Chromium extension key when building Browser Research. The default keeps the packaged extension ID stable.
 - `ZED_WORKTREE_ROOT` selects the starting directory for Zed workspace file selection when no current file is available.
+- `NOTECRAFT_URL` sets the loopback URL serving a local NoteCraft web Trunk `dist` directory for NoteCraft browser e2e tests.
+- `NOTECRAFT_GUEST` points to Desktop's `NoteFilesGuest.ts` helper module for NoteCraft browser e2e tests.

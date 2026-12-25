@@ -46,14 +46,25 @@ const events = [
   { timestampMs: 3, elapsedMs: 900, type: "action", name: "c" },
 ];
 
-function grantAccess(access: {
-  viewerIsOwner: boolean;
-  agentLinkCreatorEmail: string | null;
-  apiToken: string | null;
-}) {
+function grantAccess(
+  access: {
+    viewerIsOwner: boolean;
+    agentLinkCreatorEmail: string | null;
+    apiToken: string | null;
+  },
+  editsJson = "{}",
+) {
   mockLoadPublicAgentAccess.mockResolvedValue({
     ok: true,
-    access: { recording: { id: "rec-1", title: "Demo" }, ...access },
+    access: {
+      recording: {
+        id: "rec-1",
+        title: "Demo",
+        ownerEmail: "owner@example.com",
+        editsJson,
+      },
+      ...access,
+    },
   });
 }
 
@@ -86,6 +97,32 @@ describe("/api/agent-app-activity route", () => {
     expect(mockSetResponseStatus).toHaveBeenCalledWith({}, 403);
     expect(result).toMatchObject({ failureKind: "access" });
     expect(mockLoadRecordingAppActivity).not.toHaveBeenCalled();
+  });
+
+  it("withholds original activity from an existing agent link after a cut", async () => {
+    const edits = JSON.stringify({
+      trims: [{ startMs: 0, endMs: 1000, excluded: true }],
+    });
+    grantAccess(
+      {
+        viewerIsOwner: false,
+        agentLinkCreatorEmail: "editor@example.com",
+        apiToken: "tok",
+      },
+      edits,
+    );
+    const result = await handler({} as Parameters<typeof handler>[0]);
+    expect(mockSetResponseStatus).toHaveBeenCalledWith({}, 409);
+    expect(result).toMatchObject({ failureKind: "access" });
+    expect(mockLoadRecordingAppActivity).not.toHaveBeenCalled();
+
+    grantAccess(
+      { viewerIsOwner: true, agentLinkCreatorEmail: null, apiToken: null },
+      edits,
+    );
+    expect(await handler({} as Parameters<typeof handler>[0])).toMatchObject({
+      watched: { inbox: "shown" },
+    });
   });
 
   it("serves a bounded window of events to a scoped link", async () => {

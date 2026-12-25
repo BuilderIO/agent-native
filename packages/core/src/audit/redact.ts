@@ -16,6 +16,13 @@ import { redactSecretsInText } from "../shared/secret-redaction.js";
 const SENSITIVE_KEY =
   /(?:pass(?:word|phrase)?|secret|token|api[_-]?key|apikey|authorization|bearer|credential|cookie|session[_-]?(?:id|token)|private[_-]?key|client[_-]?secret|signing[_-]?secret|access[_-]?key|refresh[_-]?token|webhook[_-]?(?:url|secret))/i;
 
+// `id`, `ids`, `dashboardId`, `resource_ids`, `pageIdOrUrl`: fields that name
+// an item. An all-capitals name such as `PHPSESSID` is not one.
+const ID_KEY = /^(?:id|ID)s?$|(?:Id|[a-z\d]ID|_(?:id|ID))s?$|IdOrUrl$/;
+// Names a saved secret's row, never its value. Only an action's own argument
+// does: a field of the same name inside a free-form body can hold anything.
+const SECRET_ROW_KEY = /^secretIds?$/;
+
 const REDACTED = "[redacted]";
 // What a cut leaves behind. `redactedArgsWereCut` reads these back.
 const DEPTH_CUT = "[…]";
@@ -127,6 +134,21 @@ function redactEmbeddedSecrets(value: string): string {
   );
 }
 
+/** Whether `key` holds item IDs that a reviewer has to see. */
+function namesItems(
+  key: string,
+  value: unknown,
+  limits: Pick<RedactLimits, "redactGenericOpaqueStrings">,
+): boolean {
+  return (
+    limits.redactGenericOpaqueStrings === "except-ids" &&
+    ID_KEY.test(key) &&
+    (Array.isArray(value) ? value : [value]).every(
+      (item) => typeof item === "string",
+    )
+  );
+}
+
 function redact(
   value: unknown,
   depth: number,
@@ -160,6 +182,7 @@ function redact(
   }
   if (typeof value === "object") {
     const out: Record<string, unknown> = {};
+    const idLimits = { ...limits, redactGenericOpaqueStrings: false };
     let n = 0;
     for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
       if (n >= limits.maxKeys) {
@@ -170,7 +193,12 @@ function redact(
         break;
       }
       n += 1;
-      out[k] = SENSITIVE_KEY.test(k) ? REDACTED : redact(v, depth + 1, limits);
+      const isItem = namesItems(k, v, limits);
+      const isSecretRow = depth === 0 && isItem && SECRET_ROW_KEY.test(k);
+      out[k] =
+        SENSITIVE_KEY.test(k) && !isSecretRow
+          ? REDACTED
+          : redact(v, depth + 1, isItem ? idLimits : limits);
     }
     return out;
   }
@@ -188,7 +216,12 @@ export interface RedactLimits {
   maxArray?: number;
   overflow?: "truncate" | "throw";
   redactEmbeddedSecrets?: boolean;
-  redactGenericOpaqueStrings?: boolean;
+  /**
+   * Whether long opaque strings are hidden even when nothing marks them as a
+   * secret. "except-ids" keeps the ones in ID fields, for a person who has to
+   * see which item they approve. Known credential formats are always hidden.
+   */
+  redactGenericOpaqueStrings?: boolean | "except-ids";
 }
 
 export function redactArgsToJson(

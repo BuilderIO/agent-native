@@ -69,7 +69,7 @@ import {
   fileNotes,
   gradesMarkdown,
   gradeText,
-  inTest,
+  missingFileNote,
   notCountedText,
   overallValue,
   rankApps,
@@ -609,6 +609,13 @@ ${enUS.store.title} ${enUS.store.tagline}
       lastmod: gitLastmod(path.resolve(rootDir, "app/routes/_index.tsx")),
     },
     {
+      path: "/framework/",
+      title: `${enUS.homepage.hero.title} · Agent-Native`,
+      description: enUS.store.framework,
+      markdown: `# ${enUS.homepage.hero.title}\n\n${enUS.homepage.hero.bodyLine1}\n`,
+      lastmod: gitLastmod(path.resolve(rootDir, "app/routes/framework.tsx")),
+    },
+    {
       path: sitePathForLocale("/download"),
       title: "Download Agent-Native",
       description: "Download the Agent-Native desktop app.",
@@ -836,28 +843,24 @@ function benchmarkPages() {
     .filter(Boolean)
     .join(" ");
   const fields = rankingFields(result);
-  const waiting = result.testing.map((row) => ({ ...row, rank: null }));
-  const ranking = [...result.ranked, ...waiting].map((row) => {
+  const ranking = result.ranked.map((row) => {
     const grades = appValues(row);
-    const testing = row.hold === "testing";
-    // A row on hold lists only the grades it has.
     const others = gradesMarkdown(
       grades,
-      gradeColumns.map(
-        (label, i) =>
-          i > 0 &&
-          (testing
-            ? grades.cells[i - 1]?.value != null
-            : fields.includes(label)),
-      ),
+      gradeColumns.map((label, i) => i > 0 && fields.includes(label)),
     ).map((line) => {
       const months =
         line.startsWith("- Development") && releaseMonths(row.project);
-      return line.slice(2) + (months ? ` (a release in ${months})` : "");
+      const text = line.slice(2) + (months ? ` (a release in ${months})` : "");
+      if (!row.reports || !line.startsWith("- User feedback")) return text;
+      const count = ` (${row.reports} ${row.reports === 1 ? "report" : "reports"})`;
+      return text.includes("/100")
+        ? text.replace("/100", "/100" + count)
+        : text + count;
     });
     return [
       `- ${row.rank === null ? "" : `#${row.rank} · `}[${row.app}](${benchmarkHref(row)}), compared with ${row.original}`,
-      "Overall · " + (testing ? inTest : gradeText(overallValue(grades))),
+      "Overall · " + gradeText(overallValue(grades)),
       ...others,
       ...(connections[row.id] ? [connections[row.id]] : []),
     ].join("; ");
@@ -878,9 +881,11 @@ function benchmarkPages() {
         ),
         ...ranking,
         "",
-        ...fileNotes(
-          [...result.ranked, ...result.testing].map((row) => appValues(row)),
-        ).flatMap((note) => [note, ""]),
+        ...fileNotes(result.ranked.map((row) => appValues(row))).flatMap(
+          (note) => [note, ""],
+        ),
+        missingFileNote,
+        "",
         ...(unranked ? [unranked, ""] : []),
         `- [${benchmarkMethodology.title}](${benchmarkMethodology.path})`,
         "",

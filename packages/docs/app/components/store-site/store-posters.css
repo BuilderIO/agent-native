@@ -1,141 +1,43 @@
+/* The words on a card sit on the same surface as the site’s other cards. */
 .store-poster {
-  background-image: linear-gradient(#f7f5f94d, #f7f5f94d), var(--poster-art);
-  --a: var(--day-a);
-  --b: var(--day-b);
-  --c: var(--day-c);
-  --d: var(--day-d);
-}
-:root[data-theme="dark"] .store-poster {
-  --a: var(--night-a);
-  --b: var(--night-b);
-  --c: var(--night-c);
-  --d: var(--night-d);
-  background-image: linear-gradient(#eae8f140, #eae8f140), var(--poster-art);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .store-poster {
-    --a: var(--night-a);
-    --b: var(--night-b);
-    --c: var(--night-c);
-    --d: var(--night-d);
-    background-image: linear-gradient(#eae8f140, #eae8f140), var(--poster-art);
-  }
-}
-.store-poster[data-art="aurora"] {
-  --poster-art:
-    radial-gradient(ellipse 45% 96% at 12% 119%, var(--b), transparent),
-    radial-gradient(ellipse 45% 68% at 44% 110%, var(--d), transparent),
-    radial-gradient(ellipse 60% 115% at 93% 8%, var(--c), transparent),
-    linear-gradient(118deg, var(--a), var(--c));
-}
-.store-poster[data-art="sorbet"] {
-  --poster-art:
-    radial-gradient(ellipse 52% 99% at 4% 105%, var(--b), transparent),
-    radial-gradient(ellipse 49% 105% at 48% -9%, var(--c), transparent),
-    radial-gradient(ellipse 79% 145% at 112% 22%, var(--d), transparent),
-    linear-gradient(125deg, var(--a), var(--c));
-}
-.store-poster[data-art="silk"] {
-  --poster-art:
-    radial-gradient(ellipse 40% 95% at 16% 9%, var(--a), transparent),
-    radial-gradient(
-      ellipse 80% 205% at 15% -116%,
-      var(--b) 50%,
-      var(--a) 63%,
-      var(--b) 73%,
-      var(--c) 77%,
-      transparent 93%
-    ),
-    linear-gradient(120deg, var(--b), var(--d) 76%, var(--a));
-}
-.store-poster[data-art="ribbon"] {
-  --poster-art:
-    radial-gradient(ellipse 44% 84% at 0% 0%, var(--a), transparent),
-    radial-gradient(
-      ellipse 80% 167% at 0% -47%,
-      var(--a) 48%,
-      var(--b) 66%,
-      var(--a) 70%,
-      transparent 83%
-    ),
-    radial-gradient(
-      ellipse 82% 160% at -6% -12%,
-      var(--a) 64%,
-      var(--b) 71%,
-      transparent 71.4%
-    ),
-    linear-gradient(116deg, var(--a) 19%, var(--c) 57%, var(--d) 93%);
+  border: 1px solid var(--b-border-subtle);
+  background: var(--b-bg-raised);
+  color: var(--b-text-primary);
 }
 
-/* The Featured card from the desktop Store: the app runs off the bottom edge. */
+/* The Featured card: the picture in its own shape, beside the text when there is room. */
 .store-hero {
-  position: relative;
   display: flex;
-  height: 100%;
   flex-direction: column;
-  padding: 16px 16px 0;
+  gap: 12px;
 }
-.store-hero h3 {
-  margin: 0;
-  margin-inline-end: 7rem;
-  min-height: 33px;
-  font-size: clamp(18px, 5.6cqw, 34px);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 1.12;
+.store-hero-picture,
+.store-hero-text {
+  border-radius: 14px;
 }
-.store-hero p {
-  margin: 0.55em 0 14px;
-  font-size: clamp(13px, 2.55cqw, 16px);
-  font-weight: 450;
-  line-height: 1.35;
-  text-wrap: pretty;
+.store-hero-text {
+  justify-content: center;
+  padding: 20px;
 }
-.store-hero-action {
-  position: absolute;
-  top: 14px;
-  inset-inline-end: 12px;
-  border-radius: 999px;
-  background: #ffffffeb;
-  padding: 6px 15px;
-  font-size: 13px;
-  font-weight: 600;
-}
-.store-hero img {
-  margin-top: auto;
-  width: 100%;
-  aspect-ratio: 2 / 1;
-  object-fit: cover;
-  object-position: top;
-  border-radius: 9px 9px 0 0;
-  box-shadow:
-    0 9px 24px #0003,
-    0 0 0 1px #0001;
-}
-@container (width >= 390px) {
+@container (width >= 480px) {
   .store-hero {
-    min-height: clamp(180px, 30cqw, 300px);
-    justify-content: center;
-    padding-block: calc(clamp(8px, 2.5cqw, 15px) + 18.25px);
-    padding-inline: 5% calc(60% + clamp(16px, 3cqw, 32px));
+    flex-direction: row-reverse;
+    align-items: stretch;
   }
-  .store-hero h3 {
-    margin-inline-end: 0;
-    min-height: 0;
+  .store-hero-picture {
+    align-self: center;
+    width: 62%;
   }
-  .store-hero p {
-    margin-bottom: 16px;
+  .store-hero-text {
+    min-width: 0;
+    padding: clamp(16px, 3cqw, 40px);
   }
-  .store-hero-action {
-    position: static;
-    align-self: start;
-  }
-  .store-hero img {
-    position: absolute;
-    top: 11%;
-    inset-inline-end: 4%;
-    width: 56%;
-    height: 89%;
-    aspect-ratio: auto;
+}
+/* On the large tile at mid widths the icon sits above the title, so long
+   app names keep the full text width instead of breaking mid-word. */
+@container (480px <= width < 720px) {
+  .store-hero-heading {
+    flex-direction: column;
+    align-items: stretch;
   }
 }

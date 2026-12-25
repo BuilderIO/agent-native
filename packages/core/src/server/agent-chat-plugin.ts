@@ -171,6 +171,7 @@ import {
   hasPrivateActionHistory,
   mergeThreadDataForClientSave,
   sanitizeThreadDataForPrivateActions,
+  savedReplyRunIds,
   type ThreadAnnotationSnapshotConflict,
 } from "../agent/thread-data-builder.js";
 import { appendThreadDebugHistory } from "../agent/thread-debug-history.js";
@@ -573,6 +574,7 @@ import { buildWorkspaceAppRequestContext } from "../agent/jev-tool-prefetch.js";
 // ---------------------------------------------------------------------------
 import {
   a2aActionResult,
+  a2aApprovalNotice,
   buildSelectedA2AReceiverContext,
   createA2AEngineToolSurface,
   DEFAULT_DELEGATED_MAX_ITERATIONS,
@@ -2795,6 +2797,13 @@ export function createAgentChatPlugin(
       );
 
       const { mountA2A } = await import("../a2a/server.js");
+      const approvalActions = () =>
+        filterDelegatedRegistry(
+          preferMcpAppActions(
+            externalFullActions ?? externalActions,
+            templateScripts,
+          ),
+        );
       const localA2AConfig: import("../a2a/types.js").A2AConfig = {
         appId: options?.appId,
         name: options?.appId
@@ -2847,14 +2856,15 @@ export function createAgentChatPlugin(
           }
           return a2aActionResult(result);
         },
+        approvalNotice: (approval, { signal }) =>
+          a2aApprovalNotice(approval, {
+            actions: approvalActions(),
+            appId: options?.appId,
+            signal,
+          }),
         executeApproval: (approval, { signal, threadId, turnId }) =>
           executeApprovedA2AToolCall(approval, {
-            actions: filterDelegatedRegistry(
-              preferMcpAppActions(
-                externalFullActions ?? externalActions,
-                templateScripts,
-              ),
-            ),
+            actions: approvalActions(),
             appId: options?.appId,
             signal,
             threadId,
@@ -8579,8 +8589,8 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
               );
             }
             const runIds = [
-              ...new Set(
-                snapshots.map((snapshot) => {
+              ...new Set([
+                ...snapshots.map((snapshot) => {
                   if (
                     !snapshot ||
                     typeof snapshot !== "object" ||
@@ -8595,7 +8605,10 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                   }
                   return (snapshot as Record<string, string>).id;
                 }),
-              ),
+                // The page asks how a saved reply's run ended even when its own
+                // run list does not name that run.
+                ...savedReplyRunIds(repository),
+              ]),
             ];
             if (runIds.length === 0) return { queriedRunIds: runIds, runs: [] };
 

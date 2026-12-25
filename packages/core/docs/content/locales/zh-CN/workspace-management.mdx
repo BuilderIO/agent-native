@@ -7,7 +7,7 @@ description: "分支、CODEOWNERS、PR 审查以及 Dispatch 如何与 git 级�
 
 > **哪个工作区文档？** 此页面涵盖 **治理** - 谁在一个存储库中的多个应用程序中审查、批准和拥有内容。对于代理自定义层（代理资源：`AGENTS.md`、内存、skills、自定义代理），请参阅 [代理资源](/docs/agent-resources)；对于部署形状（一个单一存储库，许多应用程序），请参阅 [Multi-App Workspaces](/docs/multi-app-workspace)。
 
-本指南涵盖了运行代理本机工作区的操作方面 - 如何分支、谁审查什么、如何设置代码所有权以及 Dispatch 控制平面如何适应您的治理模型。
+本指南涵盖了运行 Agent-Native 工作区的操作方面 - 如何分支、谁审查什么、如何设置代码所有权以及 Dispatch 控制平面如何适应您的治理模型。
 
 <Diagram id="doc-block-1tiegxe" title={"两个治理平面"} summary={"Git 管理代码； Dispatch 控制运行时。它们是互补的——不要将一个复制到另一个中。"}>
 
@@ -172,7 +172,7 @@ core:
 
 ### 并发代理工作
 
-代理本机工作区通常有多个 AI 代理同时在同一分支上工作。这是设计使然——代理共享一个分支并独立推送。
+Agent-Native 工作区通常有多个 AI 代理同时在同一分支上工作。这是设计使然——代理共享一个分支并独立推送。
 
 <Callout id="doc-block-smcj91" tone="warning">
 

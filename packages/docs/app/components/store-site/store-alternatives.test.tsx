@@ -3,11 +3,16 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import { assert, expect, it } from "vitest";
 
-import { docsI18nCatalog } from "../../i18n";
+import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
-import { DOCS_LOCALES } from "../docs-locale";
+import {
+  DOCS_LOCALES,
+  sitePathForLocale,
+  type DocsLocale,
+} from "../docs-locale";
 import { alternativesGuide, withoutPictures } from "./guides";
+import { excalidrawPlan, excalidrawStroke } from "./guides/clips";
 import { guideData } from "./guides/comparisons";
 import { alternativeGuide } from "./store-alternative-guides";
 import { StoreAlternatives } from "./store-alternatives";
@@ -16,12 +21,15 @@ import {
   alternatives,
   alternativesForApp,
 } from "./store-alternatives-data";
+import { appClip } from "./store-app-clips";
 import { feedbackMarkdown } from "./store-community-data";
-import { appScreenshots, storeApps } from "./store-content";
+import { appScreenshots, isReleased, storeApps } from "./store-content";
 import { hasGuideTimings } from "./store-fieldwork";
 import { guideScore } from "./store-file-results";
 import { listingCopy } from "./store-listing-copy";
 import { modsForApp } from "./store-mods-data";
+import { FeatureReport } from "./store-photo-report";
+import type { FeatureGrid } from "./store-photo-report-data";
 import { appValues, originalValues } from "./store-scoring";
 import { decodeHtml } from "./store-test-pages";
 
@@ -66,6 +74,66 @@ it("groups public listings by product and keeps their canonical paths", () => {
   }
 });
 
+it("shows Hands-on as plain text for a tested app without a link", async () => {
+  const grid: FeatureGrid = {
+    apps: ["Photoshop", "PhotoCraft", "Compositor"],
+    rows: [
+      {
+        id: "row-one",
+        name: "Row one",
+        values: ["verified", "verified", "verified"],
+        note: "A row note.",
+        sources: ["https://example.com/a", "", ""],
+        tested: [0, 1],
+      },
+    ],
+  };
+  const render = async (initialLocale: "en-US" | "de-DE") => {
+    const messages = await loadDocsMessages(initialLocale);
+    return renderToStaticMarkup(
+      <AgentNativeI18nProvider
+        catalog={docsI18nCatalog}
+        initialLocale={initialLocale}
+        initialMessages={messages}
+      >
+        <MemoryRouter>
+          <FeatureReport
+            slug="test-guide"
+            grid={grid}
+            showIntro={false}
+            resolvedNames={initialLocale === "en-US" ? undefined : ["Row one"]}
+          />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+  };
+  // The static markup renders the opened row's content; assert inside that row only.
+  const notesRow = (html: string) => {
+    const row =
+      html.split('id="matrix-row-one-notes"')[1]?.split("</tr>")[0] ?? "";
+    expect(row).not.toBe("");
+    return row;
+  };
+  const englishRow = notesRow(await render("en-US"));
+  // A tested app with a link keeps its link.
+  expect(englishRow).toMatch(
+    /href="https:\/\/example\.com\/a"[^>]*>\s*Photoshop\s*·\s*Hands-on/,
+  );
+  // A tested app without a link shows plain Hands-on text, not a link.
+  expect(englishRow).toContain("PhotoCraft · Hands-on");
+  expect(englishRow).not.toMatch(/<a[^>]*>\s*PhotoCraft\s*·/);
+  // An untested app without a link shows nothing.
+  expect(englishRow).not.toContain("Compositor ·");
+  // The opened row still carries its note.
+  expect(englishRow).toContain("A row note.");
+  const germanRow = notesRow(await render("de-DE"));
+  expect(germanRow).toMatch(
+    /href="https:\/\/example\.com\/a"[^>]*>\s*Photoshop\s*·\s*Selbst getestet/,
+  );
+  expect(germanRow).toContain("PhotoCraft · Selbst getestet");
+  expect(germanRow).not.toMatch(/<a[^>]*>\s*PhotoCraft\s*·/);
+  expect(germanRow).not.toContain("Compositor ·");
+});
 it("keeps app links and visible switching advice in the generated guides", async () => {
   const request = new Request(siteUrl + "/apps/alternatives/photoshop/");
   const page = await loader({ params: { slug: "photoshop" }, request });
@@ -86,6 +154,8 @@ it("keeps app links and visible switching advice in the generated guides", async
       ),
     );
   expect(hero).toContain('loading="eager"');
+  // The note under the pictures says they come from the Mac app.
+  expect(html.split('id="interface"')[0]).not.toContain("<video");
   expect(html).toContain("lake-compositor.webp");
   expect(html).toContain("photoshop-color-off.webp");
   // oracle-change: A three-way comparison offers both reviews without a single-app hero.
@@ -118,13 +188,13 @@ it("keeps app links and visible switching advice in the generated guides", async
       .filter((id) => sections.some((section) => section === id));
     expect(ids).toEqual(sections);
   }
-  // oracle-change: The step-by-step studies follow the feature table, before compatibility.
+  // oracle-change: Compatibility comes right after the feature table, and the step-by-step studies follow it.
   for (const id of ["color-adjustments", "template-test"]) {
     const position = html.indexOf('id="' + id + '"');
-    expect(position).toBeGreaterThan(html.indexOf('id="matrix"'));
-    expect(position).toBeLessThan(html.indexOf('id="file-compatibility"'));
+    expect(position).toBeGreaterThan(html.indexOf('id="file-compatibility"'));
   }
-  expect(html).toContain("mod=photocraft-history-wipe");
+  // oracle-change: Mods link to their own pages.
+  expect(html).toContain("/apps/mods/photocraft-history-wipe/");
   expect(html).toContain("Partial");
   expect(html).toContain("Toggle Last State");
   // oracle-change: The feature summary keeps the version and method in the linked evidence.
@@ -206,19 +276,19 @@ it("keeps app links and visible switching advice in the generated guides", async
     pages.filter(({ path }) => path.endsWith("/alternatives/photoshop/")),
   ).toHaveLength(DOCS_LOCALES.length);
   expect(new Set(pages.map(({ path }) => path)).size).toBe(pages.length);
-  // oracle-change: Markdown hides report totals below 20, just like the feedback panel.
+  // oracle-change: Steve approved showing the counts from the first report on, on December 24, 2026.
   const reports = (count: number) =>
     feedbackMarkdown({
       name: "Example",
       sources: [{ label: "Reddit", counts: [count, 0, 0], href: "" }],
     });
-  for (const n of [1, 2, 19]) {
-    expect(reports(n)).not.toMatch(/\d+ reports?/);
-    expect(reports(n)).toContain("Not yet graded");
-  }
-  expect(reports(20)).toContain(" · 20 reports · ");
+  for (const n of [1, 2, 19, 20, 39])
+    expect(reports(n)).toBe(
+      `Not yet graded · ${n} report${n === 1 ? "" : "s"} · ${n} positive, 0 mixed, 0 negative · Sources: Reddit`,
+    );
+  expect(reports(40)).toContain("A (100) · 40 reports · ");
   for (const { markdown } of pages)
-    expect(markdown).not.toMatch(/Scored reports · 1?\d\b/);
+    expect(markdown).not.toMatch(/Scored reports · 0\b/);
   expect(buildAlternativesPages("false")).toEqual([]);
 });
 
@@ -369,8 +439,19 @@ it("leads the Figma guide with FigCraft, its mods and everyone’s price", async
   expect(markdown).toContain("/apps/store/figcraft/");
   for (const content of [html, markdown])
     expect(content).toContain("https://www.figma.com/pricing/");
-  for (const id of ["figcraft", "openpencil"])
+  for (const [id, name] of [
+    ["figcraft", "FigCraft"],
+    ["openpencil", "OpenPencil"],
+  ]) {
     expect(html).toContain('href="/apps/reviews/' + id + '/"');
+    expect(html).toContain("Read our " + name + " review");
+    expect(markdown).toContain(
+      `[Read our ${name} review](${siteUrl}/apps/reviews/${id}/)`,
+    );
+  }
+  // Agent-Native Design has no review, so nothing links to one.
+  expect(html).not.toContain("Read our Agent-Native Design review");
+  expect(markdown).not.toContain("Read our Agent-Native Design review");
 });
 
 it.each([
@@ -490,7 +571,13 @@ it("names guide destinations and keeps app badges off directory links", async ()
   );
   expect(page.items).toHaveLength(alternatives.length);
   for (const guide of alternatives) {
-    const card = html.split('href="' + guide.path + '"')[1]?.split("</a>")[0];
+    // oracle-change: A card with a clip has its logo before the title's link, so
+    // read from the link before it to the link after it.
+    const parts = html.split('href="' + guide.path + '"');
+    const card = [
+      parts.at(0)?.split('href="').at(-1),
+      parts.at(1)?.split('href="').at(0),
+    ].join("");
     const name: string | undefined = page.items.find(
       ({ path }) => path === guide.path,
     )?.name;
@@ -535,7 +622,9 @@ it("lets readers compare Miro alternatives before offering either app", async ()
     // oracle-change: The verdict is now a question, also named in the page navigation.
     const verdict = content.lastIndexOf("Would we switch?");
     expect(content.indexOf("Feature comparison")).toBeLessThan(verdict);
-    expect(content).toContain("https://help.miro.com/");
+    // oracle-change: The guide cites Miro’s pricing page for plan limits.
+    expect(content).toContain("https://miro.com/pricing/");
+    expect(content).not.toContain("https://help.miro.com/");
     for (const app of ["excalidraw", "mermaid"]) {
       // oracle-change: The Markdown edition of a guide with its own file links each app's Store page.
       const get =
@@ -543,7 +632,7 @@ it("lets readers compare Miro alternatives before offering either app", async ()
           ? html.indexOf("/download/#store=app/" + app)
           : content.lastIndexOf(
               "/apps/store/" + app + "/",
-              content.indexOf("## Interface comparison"),
+              content.indexOf("## Pictures"),
             );
       // oracle-change: Each app's Get button now sits in its own section. The Markdown edition lists the apps before the comparison too.
       expect(get).toBeGreaterThan(
@@ -566,15 +655,17 @@ it("lets readers compare Miro alternatives before offering either app", async ()
   expect(decodeHtml(intro)).not.toContain(words);
   expect(decodeHtml(html)).toContain(words);
   expect(intro).not.toContain("agentnative-app:");
-  // oracle-change: Both editors now appear before any install action.
-  // oracle-change: The checked guide introduces each app with its own first picture.
-  for (const { slides } of Object.values(
-    alternativesGuide("miro")?.apps ?? {},
-  )) {
-    const first = slides?.at(0)?.src;
-    assert.isDefined(first);
-    expect(html).toContain(first);
-  }
+  // oracle-change: Excalidraw shows our own clips and no Store screenshot.
+  const apps:
+    | Partial<NonNullable<ReturnType<typeof alternativesGuide>>["apps"]>
+    | undefined = alternativesGuide("miro")?.apps;
+  expect(apps?.excalidraw?.slides?.map(({ src }) => src)).toEqual([
+    excalidrawPlan.poster,
+    excalidrawStroke.poster,
+  ]);
+  const first = apps?.mermaid?.slides?.at(0)?.src;
+  assert.isDefined(first);
+  expect(html).toContain(first);
 });
 
 it("shows Google Docs above its alternatives heading", async () => {
@@ -625,10 +716,10 @@ it.each(["capcut", "google-photos"])(
       slug === "capcut" ? "CapCut" : "Google Photos",
     );
     const table = html.indexOf('id="matrix"');
-    // oracle-change: Readers now see the interface before the matrix and the verdict after feedback.
+    // oracle-change: Features come first now, then the apps with their pictures. The verdict comes after feedback.
     const gallery = html.indexOf('id="interface"');
-    expect(gallery).toBeGreaterThan(firstAction);
-    expect(table).toBeGreaterThan(gallery);
+    expect(table).toBeGreaterThan(firstAction);
+    expect(gallery).toBeGreaterThan(table);
     expect(html.indexOf('id="recommendation"')).toBeGreaterThan(
       html.indexOf('id="reports"'),
     );
@@ -665,14 +756,85 @@ it.each(["capcut", "google-photos"])(
     for (const src of hidden) expect(above).not.toContain(src);
     const hero = bare ? firstAction : html.indexOf('src="' + heroSrc);
     expect(bare || firstAction < hero).toBe(true);
-    expect(hero).toBeLessThan(table);
-    expect(html.slice(hero, table)).not.toContain("optional Zoom clicks mod");
-    // oracle-change: A single app has Get in its own section too, like every other app.
+    // oracle-change: The pictures follow the feature table.
+    expect(bare || hero > table).toBe(true);
+    expect(html.slice(table)).not.toContain("optional Zoom clicks mod");
+    // oracle-change: A single app has Get in its own section and beside its free price. The CapCut guide also links to it from “Make your own mod”.
     expect(
       html.split("/download/#store=app/" + app.toLowerCase()),
-    ).toHaveLength(3);
+    ).toHaveLength(slug === "capcut" ? 5 : 4);
   },
 );
+
+it("keeps the CapCut and Shotcut speed grades together with the explanation in HTML and Markdown", async () => {
+  const pages = buildAlternativesPages(undefined);
+  const renderGuide = async (locale: DocsLocale) => {
+    const path = sitePathForLocale("/apps/alternatives/capcut/", locale);
+    const page = await loader({
+      request: new Request(siteUrl + path),
+      params: { slug: "capcut", locale },
+    });
+    if (!("title" in page)) throw new Error(path);
+    const messages = await loadDocsMessages(locale);
+    assert(messages);
+    const html = renderToStaticMarkup(
+      <AgentNativeI18nProvider
+        catalog={docsI18nCatalog}
+        initialLocale={locale}
+        initialMessages={messages}
+      >
+        <MemoryRouter initialEntries={[path]}>
+          <StoreAlternatives page={page} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+    const markdown = pages.find((entry) => entry.path === path)?.markdown;
+    assert(markdown);
+    const headers = decodeHtml(
+      html.match(/<thead>[\s\S]*?<\/thead>/)?.at(0) ?? "",
+    ).replace(/<[^>]+>/g, " ");
+    expect(headers).toContain(messages.col.features);
+    return { html, markdown, headers, performance: messages.col.performance };
+  };
+  const hub = await loader({
+    params: {},
+    request: new Request(siteUrl + "/apps/alternatives/"),
+  });
+  if (!("title" in hub)) throw new Error("Missing comparisons");
+  const cards = renderToStaticMarkup(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter>
+        <StoreAlternatives page={hub} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  expect(cards).toContain("/apps/alternatives/capcut/");
+  expect(cards).not.toMatch(
+    /We timed opening|4\.94 seconds in Shotcut|CapCut · Performance/,
+  );
+  const en = await renderGuide("en-US");
+  expect(en.headers).toContain("Performance");
+  expect(en.markdown).toContain("Performance · A");
+  expect(en.markdown).toContain("Performance · D");
+  expect(en.markdown).toContain("Shotcut includes the “Opening” message");
+  // oracle-change: The explanation is in “About these grades”, right under the table.
+  const introduction = en.html.slice(
+    en.html.indexOf("</table>"),
+    en.html.indexOf('id="interface"'),
+  );
+  for (const text of [introduction, en.markdown])
+    expect(text).toContain("B for CapCut and C for Shotcut");
+  for (const locale of DOCS_LOCALES.filter((code) => code !== "en-US")) {
+    const { html, markdown, headers, performance } = await renderGuide(locale);
+    expect(headers).not.toContain(performance);
+    expect(markdown).not.toContain("## Grades");
+    expect(markdown).not.toContain(performance + " ·");
+    for (const text of [html, markdown])
+      expect(text).not.toMatch(
+        /#performance|id="performance"|We timed opening|4\.94 s|43\.23|Performance · A/,
+      );
+  }
+});
 
 it("keeps English editorial perspectives out of localized comparison guides", () => {
   const pages = buildAlternativesPages(undefined);
@@ -719,6 +881,8 @@ it("gives every English comparison a table and sourced questions that start clos
     expect(html).not.toMatch(
       /What we tried|What people reported|At a glance|What did .*? keep in 20 /,
     );
+    // A Features grade’s panel lists the features behind it.
+    expect(html).not.toMatch(/checked enough of [^<]*features to grade them/);
     // oracle-change: Every guide opens with the same grade table, one row per product.
     const table =
       html.split('aria-label="Grades for each app"')[1]?.split("</table>")[0] ??
@@ -737,18 +901,19 @@ it("gives every English comparison a table and sourced questions that start clos
         ),
       ],
       ["Features", true],
-      ...(["Compatibility", "Performance"] as const).map(
-        (label, i) =>
-          [
-            label,
-            grades.some(({ cells }) => cells[i + 1]?.value != null),
-          ] as const,
-      ),
-      // oracle-change: User feedback shows with any app’s grade or plain count, the original included.
+      // oracle-change: Compatibility stays without a grade too, wherever the apps open files or projects.
+      [
+        "Compatibility",
+        [originalValues(page.originalScores), ...grades].some(
+          ({ cells }) => cells[1]?.applies !== false,
+        ),
+      ],
+      ["Performance", grades.some(({ cells }) => cells[2]?.value != null)],
+      // oracle-change: User feedback shows only with a grade, the original’s included. The counts are further down.
       [
         "User feedback",
         [originalValues(page.originalScores), ...grades].some(
-          ({ cells }) => cells[3]?.value != null || Boolean(cells[3]?.count),
+          ({ cells }) => cells[3]?.value != null,
         ),
       ],
       ["Development", true],
@@ -771,7 +936,9 @@ it("gives every English comparison a table and sourced questions that start clos
         .split(`id="option-${id}"`)[1]
         ?.split('id="option-')[0]
         ?.split('id="matrix"')[0];
-      expect(section).toContain("Get " + name);
+      // oracle-change: A held app has no Get button until its fix ships.
+      expect(section).toContain(name);
+      expect([section].join("").includes("Get " + name)).toBe(isReleased(id));
     }
     expect(html).toContain('id="prices"');
     expect(html.includes("position in all six trials")).toBe(slug === "miro");
@@ -785,14 +952,15 @@ it("gives every English comparison a table and sourced questions that start clos
     for (const match of html.matchAll(/href="#([^"]+)"/g)) {
       expect(html).toContain('id="' + match[1] + '"');
     }
-    const noActivity = ["superhuman", "gmail", "google-calendar"];
-    // oracle-change: User feedback now sits inside each app's section, before the matrix.
+    // oracle-change: Features lead, and User feedback stays inside each app's section after them.
     const ids = [
+      "matrix",
       "interface",
       ...(html.includes('id="reports"') ? ["reports"] : []),
-      "matrix",
-      // oracle-change: No product in these guides has public activity since Agent-Native Mail and Calendar no longer count the templates.
-      ...(noActivity.includes(slug) ? [] : ["development"]),
+      // oracle-change: The recorded workflows share one section.
+      ...(html.includes('id="workflows"') ? ["workflows"] : []),
+      // oracle-change: Every guide has public activity again, since Thunderbird joined the mail and calendar pages.
+      "development",
       "customization",
       ...(html.includes('id="editor-mods"') ? ["editor-mods"] : []),
       "recommendation",
@@ -808,7 +976,11 @@ it("gives every English comparison a table and sourced questions that start clos
     for (const row of page.scores ?? []) {
       expect(html.split('id="score-' + row.id + '"')).toHaveLength(2);
     }
-    if (timed) ids.splice(ids.indexOf("matrix") + 1, 0, "performance");
+    if (timed) {
+      // oracle-change: Performance comes after the apps and before the workflows.
+      const at = ids.indexOf("workflows");
+      ids.splice(at < 0 ? ids.indexOf("development") : at, 0, "performance");
+    }
     expect(html.includes('id="performance"')).toBe(timed);
     expect(html).not.toMatch(
       /href="#scoring" aria-label="[^"]+ · Performance"/,
@@ -859,10 +1031,14 @@ it.each(["tinypng", "lucidchart", "miro", "outlook"])(
       html.matchAll(/<[i]mg\s[^>]*loading="eager"[^>]*>/g),
       (match) => match[0],
     );
-    // oracle-change: Miro and Lucidchart now open with screenshots of their alternatives only.
-    // oracle-change: Neither TinyPNG nor Squoosh has a cleared opening picture.
-    const count = { tinypng: 0, lucidchart: 3, miro: 2, outlook: 2 }[slug];
+    // oracle-change: Mermaid opens the Miro guide. Mermaid and drawDB open the Lucidchart guide.
+    // oracle-change: MAZANOKE opens the TinyPNG guide. Neither TinyPNG nor Squoosh has a cleared opening picture.
+    // oracle-change: Thunderbird adds a third screenshot to the Outlook guide.
+    const count = { tinypng: 1, lucidchart: 2, miro: 1, outlook: 3 }[slug];
     expect(screenshots).toHaveLength(count ?? 0);
+    expect(Boolean(screenshots[0]?.includes("/mermaid-review/"))).toBe(
+      slug === "miro" || slug === "lucidchart",
+    );
     for (const screenshot of screenshots) {
       const alt = screenshot.match(/alt="([^"]+)"/)?.[1];
       expect(alt).toBeTruthy();
@@ -911,3 +1087,119 @@ it("shows the same query in both apps in the DataGrip guide and Markdown", async
   expect(markdown).toContain("/guides/datagrip/query-datagrip.webp");
   expect(markdown).toContain("/guides/datagrip/query-dbeaver.webp");
 });
+
+it("says which edition of Pixelmator Pro has the grade", async () => {
+  const path = "/apps/alternatives/pixelmator/";
+  const page = await loader({
+    params: { slug: "pixelmator" },
+    request: new Request(siteUrl + path),
+  });
+  if (!("title" in page)) throw new Error("Missing Pixelmator Pro guide");
+  const html = decodeHtml(
+    renderToStaticMarkup(
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <MemoryRouter initialEntries={[path]}>
+          <StoreAlternatives page={page} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    ),
+  );
+  const markdown = buildAlternativesPages("true").find(
+    (item) => item.path === path,
+  )?.markdown;
+  const edition = "We graded version 5.0 of Pixelmator Pro";
+  expect(originalValues(page.originalScores).cells[0]?.value).not.toBeNull();
+  expect(html.split('id="interface"')[0]).toContain(edition);
+  expect(markdown).toContain(edition);
+});
+
+it("shows the alternatives first and the original app last", async () => {
+  const path = "/apps/alternatives/lightroom/";
+  const page = await loader({
+    params: { slug: "lightroom" },
+    request: new Request(siteUrl + path),
+  });
+  if (!("title" in page)) throw new Error("Missing Lightroom guide");
+  const html = renderToStaticMarkup(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter initialEntries={[path]}>
+        <StoreAlternatives page={page} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  // The front picture is darktable’s first slide, so its clip plays there too.
+  expect(html.split("<table")[0]).toContain("<video");
+  const order = [
+    ...Object.keys(alternativesGuide("lightroom")?.apps ?? {}),
+    "original",
+  ].map((id) => "option-" + id);
+  expect(order.length).toBeGreaterThan(2);
+  const found = (text: string, pattern: RegExp) =>
+    [...text.matchAll(pattern)].map(([, id]) => id);
+  expect(found(html, / id="(option-[^"]+)"/g)).toEqual(order);
+  // The menu marks the app being read, so it follows the page.
+  const menu = html.split('popover="auto"')[1]?.split("</ul>")[0] ?? "";
+  expect(found(menu, /href="#(option-[^"]+)"/g)).toEqual(order);
+  // The table keeps the original first, to compare against.
+  const table = html.split("<tbody")[1]?.split("</tbody>")[0] ?? "";
+  expect(found(table, /href="#(option-[^"]+)"/g)[0]).toBe("option-original");
+  const markdown =
+    buildAlternativesPages("true").find((item) => item.path === path)
+      ?.markdown ?? "";
+  const products = markdown
+    .split("## Top alternatives")[1]
+    ?.split("\n## ")[0]
+    ?.match(/^### .+/gm);
+  expect(products).toHaveLength(order.length);
+  expect(products?.at(-1)).toContain("Lightroom");
+});
+
+it.each([
+  ["photoshop", "photocraft"],
+  ["premiere-pro", "filmcraft"],
+  ["final-cut-pro", "filmcraft"],
+  ["capcut", "filmcraft"],
+  ["powerpoint", "deckcraft"],
+])(
+  "keeps the %s guide’s %s window, which its text describes",
+  async (slug, id) => {
+    const request = new Request(siteUrl + "/apps/alternatives/" + slug + "/");
+    const page = await loader({ params: { slug }, request });
+    if (!("title" in page)) throw new Error("Expected a comparison");
+    const html = renderToStaticMarkup(
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <MemoryRouter>
+          <StoreAlternatives page={page} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+    const poster = appClip({ id })?.poster;
+    assert.isDefined(poster);
+    expect(html).not.toContain(poster);
+  },
+);
+
+it.each([
+  ["after-effects", "effectcraft"],
+  ["after-effects", "hyperframes"],
+  ["solidworks", "solidcraft"],
+])(
+  "shows the clip at the top of the %s guide and in %s’s section",
+  async (slug, id) => {
+    const request = new Request(siteUrl + "/apps/alternatives/" + slug + "/");
+    const page = await loader({ params: { slug }, request });
+    if (!("title" in page)) throw new Error("Expected a comparison");
+    const html = renderToStaticMarkup(
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <MemoryRouter>
+          <StoreAlternatives page={page} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+    const poster = appClip({ id })?.poster;
+    assert.isDefined(poster);
+    expect(html.split("<table")[0]).toContain(poster);
+    const section = html.split(`id="option-${id}"`).at(1);
+    expect(section?.split("</section>")[0]).toContain(poster);
+  },
+);

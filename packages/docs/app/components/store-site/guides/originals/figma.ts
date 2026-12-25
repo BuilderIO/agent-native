@@ -25,8 +25,6 @@ export const figma: OriginalGuide = {
       width: 2880,
       height: 1800,
       alt: "A digital wallet web page open in Figma",
-      caption:
-        "Figma keeps pages and layers on the left and settings on the right.",
       credit: walletCredit,
     },
     {
@@ -34,8 +32,6 @@ export const figma: OriginalGuide = {
       width: 2880,
       height: 1800,
       alt: "A Download PDF button selected in Figma, with its component settings on the right",
-      caption:
-        "Select a copy of a button in Figma and its options appear in the panel. Change the main button and the copies follow.",
       credit: walletCredit,
     },
     {
@@ -43,19 +39,17 @@ export const figma: OriginalGuide = {
       width: 2880,
       height: 1800,
       alt: "A page heading selected in Figma, with its text style on the right",
-      caption:
-        "Text styles in Figma keep headings the same across a whole product.",
       credit: walletCredit,
     },
   ],
   plans:
     "Figma’s free plan includes unlimited drafts and a daily helping of AI credits. A Full design seat on the Professional plan is **$16 a month billed yearly, or $20 month to month**. Developer seats are $12 or $15, and Collab seats are $3 or $5. Full seats are $55 on Organization and $90 on Enterprise, both billed yearly. People who only view and comment are free. Checked December 2026.",
   choices: [
-    [
-      "Penpot",
-      "https://penpot.app/",
-      "for teams that want an open-source design server and prototypes",
-    ],
+    {
+      name: "Penpot",
+      href: "https://penpot.app/",
+      fit: "for teams that want an open-source design server and prototypes",
+    },
   ],
   guideLink: "Compare the free Figma alternatives",
   studies: [],

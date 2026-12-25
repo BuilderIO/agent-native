@@ -212,6 +212,32 @@ describe("structured plan content", () => {
     expect(html).toContain("Implementation Map");
   });
 
+  it("keeps diagram markup and css inside the diagram", () => {
+    const html = buildPlanContentHtml({
+      content: {
+        version: 2,
+        blocks: [
+          {
+            id: "open-diagram",
+            type: "diagram",
+            data: {
+              html: '<p>Route</p><i title="open',
+              css: "p { color: red; } /* </style><b>x</b> */",
+            },
+          },
+        ],
+      },
+      title: "Open diagram",
+      brief: "",
+    });
+
+    expect(html).toContain("<p>Route</p>");
+    expect(html).not.toContain('title="open');
+    expect(html).toContain("<style>p { color: red; }");
+    expect(html).not.toContain("</style><b>");
+    expect(html).toContain("script-src 'none'");
+  });
+
   it("renders kit-tree wireframe captions in standalone HTML", () => {
     const content: PlanContent = {
       version: 2,

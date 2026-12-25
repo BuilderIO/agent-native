@@ -1,16 +1,18 @@
 import { IconChevronDown } from "@tabler/icons-react";
 import { Fragment, useState, type ReactNode } from "react";
 
+import { clipSlide } from "./guides/clips";
 import type { AppReviewText, ReviewQuote, Verdict } from "./guides/types";
 import { Highlights } from "./store-highlights";
-import { InterfaceGallery } from "./store-interface-gallery";
-import { QuestionColumns } from "./store-question-columns";
+import { InterfaceGallery, useMeasuredFit } from "./store-interface-gallery";
+import { GuideQuestion } from "./store-question-columns";
 
 // i18n-ignore: English comparison guides.
 const copy = {
   good: "The good",
   bad: "The bad",
-  quote: "In their words",
+  feedback: "User feedback",
+  questions: "FAQs",
   more: " more user report highlight",
   like: "What people like",
   dislike: "What bothers them",
@@ -58,9 +60,11 @@ export function GoodAndBad({
 export function VerdictText({ verdict }: { verdict: Verdict }) {
   return (
     <div className="min-w-0">
-      <p className={body}>
-        <Highlights text={verdict.intro} />
-      </p>
+      {verdict.intro && (
+        <p className={body}>
+          <Highlights text={verdict.intro} />
+        </p>
+      )}
       <GoodAndBad verdict={verdict} />
     </div>
   );
@@ -96,26 +100,18 @@ function Points({
   );
 }
 
+/** The app’s questions in one list. A wide screen has their heading beside it. */
 function Questions({ items }: { items: AppReviewText["questions"] }) {
   return (
-    <div className={"min-w-0 lg:col-span-2 " + rule}>
-      <QuestionColumns
-        className="lg:grid-cols-[minmax(0,540px)_minmax(0,1fr)]"
-        items={items.map(({ q, a, sources }) => (
-          <details
-            key={q}
-            className="group border-b border-[var(--b-border-subtle)]"
-          >
-            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-2 [&::-webkit-details-marker]:hidden">
-              {q}
-              <IconChevronDown
-                size={18}
-                aria-hidden
-                className={
-                  "shrink-0 transition-transform group-open:rotate-180 " + muted
-                }
-              />
-            </summary>
+    <div
+      className={
+        "min-w-0 pt-5 lg:col-span-2 lg:grid lg:grid-cols-subgrid " + rule
+      }
+    >
+      <h4 className={heading}>{copy.questions}</h4>
+      <div className="min-w-0 max-lg:mt-1 lg:-mt-4 [&>details:last-child]:border-b-0">
+        {items.map(({ q, a, sources }) => (
+          <GuideQuestion key={q} question={q}>
             <div className={body + " max-w-3xl pb-4"}>
               <Highlights text={a} />
               <p className="m-0 mt-1.5 text-sm">
@@ -130,9 +126,9 @@ function Questions({ items }: { items: AppReviewText["questions"] }) {
                 ))}
               </p>
             </div>
-          </details>
+          </GuideQuestion>
         ))}
-      />
+      </div>
     </div>
   );
 }
@@ -152,7 +148,6 @@ type QuoteProps = {
   open: boolean;
   /** Also leads with the first quote from the other side. */
   both?: boolean;
-  level?: "h3" | "h4";
 };
 
 /** The first quote, with a button for the others. */
@@ -162,13 +157,11 @@ export function LeadQuote({
   open,
   onToggle,
   both,
-  level: Heading = "h4",
 }: QuoteProps & { onToggle: () => void }) {
   const { shown, rest } = splitQuotes(quotes, both);
   if (!shown.length) return null;
   return (
     <div>
-      <Heading className={heading + " mb-1.5"}>{copy.quote}</Heading>
       <div className="grid gap-4">
         {shown.map((quote) => (
           <Quote key={quote.url + quote.text} quote={quote} />
@@ -201,7 +194,6 @@ export function MoreQuotes({
   open,
   both,
   className = "",
-  level: Heading = "h4",
 }: QuoteProps & { className?: string }) {
   const { rest } = splitQuotes(quotes, both);
   if (!rest.length) return null;
@@ -221,7 +213,7 @@ export function MoreQuotes({
         return (
           group.length > 0 && (
             <div key={label} className="min-w-0">
-              <Heading className={heading + " mb-2.5"}>{label}</Heading>
+              <h4 className={heading + " mb-2.5"}>{label}</h4>
               <div className="grid gap-4">
                 {group.map((quote) => (
                   <Quote key={quote.url + quote.text} quote={quote} />
@@ -245,12 +237,15 @@ export function AppReview({
   text,
   slides,
   grades,
+  feedback,
   feedbackId,
   actions,
 }: {
   text: AppReviewText;
   slides: Parameters<typeof InterfaceGallery>[0]["slides"];
   grades?: ReactNode;
+  /** How the reports divide, above the quotes. */
+  feedback?: ReactNode;
   /** Where the User feedback grade goes. */
   feedbackId: string;
   actions: ReactNode;
@@ -263,39 +258,97 @@ export function AppReview({
     open,
     both: true,
   };
-  const quoted = quotes.quotes.length > 0;
-  return (
-    <div className="mt-6 flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,540px)_minmax(0,1fr)] lg:grid-rows-[auto_auto_1fr] lg:items-start lg:gap-x-11">
-      {slides.length > 0 && (
-        <div className="min-w-0 lg:col-start-1">
-          <InterfaceGallery slides={slides} />
-        </div>
-      )}
-      {grades && (
-        <div
-          id={quoted ? undefined : feedbackId}
-          className={"min-w-0 scroll-mt-32 pt-5 lg:col-start-1 " + rule}
-          onClick={(event) => {
-            // The User feedback grade goes to the quotes and opens the rest. A
-            // first tap only shows the grade's panel.
-            const link = (event.target as Element).closest("a");
-            if (!event.isDefaultPrevented() && link?.hash === "#" + feedbackId)
-              setOpen(true);
-          }}
-        >
-          {grades}
-        </div>
-      )}
-      <div className="contents lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:block">
-        <VerdictText verdict={text} />
-        <div className="order-last flex min-w-0 flex-wrap items-center gap-x-5 gap-y-3 lg:mt-6">
-          {actions}
-        </div>
+  const heard = quotes.quotes.length > 0 || Boolean(feedback);
+  const { clip } = text;
+  const gallery = clip ? [clipSlide(clip), ...slides] : slides;
+  const { ref: galleryRef, fits: galleryFits } =
+    useMeasuredFit<HTMLDivElement>();
+  const hasGallery = gallery.length > 0;
+  const gradesBlock = grades && (
+    <div
+      id={heard ? undefined : feedbackId}
+      className={
+        "min-w-0 scroll-mt-32 pt-5 " +
+        (hasGallery
+          ? "lg:mb-6 lg:pt-0 lg:[border-top-width:0] "
+          : "lg:col-start-1 ") +
+        rule
+      }
+      onClick={(event) => {
+        // The User feedback grade goes to the quotes and opens the rest. A
+        // first tap only shows the grade's panel.
+        const link = (event.target as Element).closest("a");
+        if (!event.isDefaultPrevented() && link?.hash === "#" + feedbackId)
+          setOpen(true);
+      }}
+    >
+      {grades}
+    </div>
+  );
+  const feedbackBlock = heard && (
+    <div
+      id={feedbackId}
+      className={
+        "min-w-0 scroll-mt-32 " + (hasGallery ? "lg:mt-6" : "lg:col-start-1")
+      }
+    >
+      <h4 className={heading + " mb-2.5"}>{copy.feedback}</h4>
+      <div className="grid gap-4">
+        {feedback}
+        <LeadQuote {...quotes} onToggle={() => setOpen(!open)} />
       </div>
-      {quoted && (
-        <div id={feedbackId} className="min-w-0 scroll-mt-32 lg:col-start-1">
-          <LeadQuote {...quotes} onToggle={() => setOpen(!open)} />
+    </div>
+  );
+  const actionsBlock = (
+    <div className="order-last flex min-w-0 flex-wrap items-center gap-x-5 gap-y-3 lg:mt-6">
+      {actions}
+    </div>
+  );
+  return (
+    <div
+      className={
+        "mt-6 flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,540px)_minmax(0,1fr)] " +
+        (hasGallery ? "" : "lg:grid-rows-[auto_1fr] ") +
+        "lg:items-start lg:gap-x-11"
+      }
+    >
+      {/* On desktop only the picture sticks on the left, below the 64px
+          header and 54px section bar (plus a gap), bounded by this app and
+          only while its measured height fits the window. Grades, words, user
+          feedback and buttons scroll beside it, and the questions follow
+          below both. On a phone the wrappers are contents, so the order is
+          picture, grades, words, feedback, questions, buttons. */}
+      {hasGallery && (
+        <div className="min-w-0 lg:col-start-1 lg:self-stretch">
+          <div
+            ref={galleryRef}
+            className={galleryFits ? "lg:sticky lg:top-[130px]" : undefined}
+          >
+            <InterfaceGallery slides={gallery} largeThumbs />
+          </div>
         </div>
+      )}
+      {/*
+        With no picture, grades and user feedback are on the left and the
+        words on the right. With a picture, all of them share the right
+        column: grades, words, then feedback.
+      */}
+      {hasGallery ? (
+        <div className="contents lg:col-start-2 lg:row-start-1 lg:block">
+          {gradesBlock}
+          <VerdictText verdict={text} />
+          {feedbackBlock}
+          {actionsBlock}
+        </div>
+      ) : (
+        <>
+          {gradesBlock}
+          <div className="contents lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:block">
+            <VerdictText verdict={text} />
+            {actionsBlock}
+          </div>
+          {feedbackBlock}
+        </>
       )}
       <MoreQuotes
         {...quotes}

@@ -4,11 +4,7 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
-import {
-  appScreenshots,
-  homeCatalog,
-} from "./components/store-site/store-content";
-import { smallerCopies } from "./components/store-site/store-tiles";
+import { pictureCopies } from "./components/store-site/store-picture-copies";
 
 const appDir = path.dirname(fileURLToPath(import.meta.url));
 
@@ -50,7 +46,12 @@ describe("docs image loading", () => {
             !storeVideoPoster &&
             !filmPoster &&
             !image.includes('loading="lazy"')) ||
-          !image.includes('decoding="async"')
+          !(
+            image.includes('decoding="async"') ||
+            // oracle-change: The heading's windows decode a sharper copy before showing it.
+            ((storeScreenshot || storeVideoPoster) &&
+              image.includes("decoding={decoding}"))
+          )
         ) {
           violations.push(
             `${path.relative(appDir, file)}:${source.slice(0, match.index).split("\n").length}`,
@@ -62,27 +63,19 @@ describe("docs image loading", () => {
     expect(violations).toEqual([]);
   });
 
-  it("has every smaller copy of the Featured and Mods header pictures", () => {
-    const sets = homeCatalog.flatMap((app) =>
-      appScreenshots(app)
-        .slice(0, 1)
-        .map((shot) => smallerCopies(shot.src, shot.width)),
+  // oracle-change: The build makes every smaller copy, so no picture needs its own by hand.
+  it("offers a finished build's smaller copies and nothing in dev", () => {
+    const clip = "/store-preview/apps/figcraft-clip.webp?v=1";
+    const small = "/store-preview/small/";
+    expect(pictureCopies(clip, 1280)).toBeUndefined();
+    expect(pictureCopies(clip, 1280, true)).toBe(
+      `${small}240/apps/figcraft-clip.webp?v=1 240w, ${small}640/apps/figcraft-clip.webp?v=1 640w, ${small}1200/apps/figcraft-clip.webp?v=1 1200w`,
     );
-    for (const step of ["before", "after"])
-      sets.push(
-        smallerCopies(
-          `/store-preview/mods/photocraft-darkroom-${step}.webp`,
-          1920,
-        ),
-      );
-    const files = sets.flatMap((set) =>
-      set.split(", ").map((entry) => entry.replace(/(\?.*)? \d+w$/, "")),
+    expect(pictureCopies("/store-preview/guides/a.png", 2400, true)).toMatch(
+      /small\/1920\/guides\/a\.png\.webp 1920w, \/store-preview\/guides\/a\.png 2400w$/,
     );
-    expect(files.length).toBeGreaterThan(sets.length);
-    expect(
-      files.filter(
-        (file) => !fs.existsSync(path.join(appDir, "../public", file)),
-      ),
-    ).toEqual([]);
+    expect(pictureCopies("https://example.com/a.webp", 2400, true)).toBe(
+      undefined,
+    );
   });
 });

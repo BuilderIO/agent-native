@@ -3,6 +3,7 @@ import { getRequestUserEmail } from "@agent-native/core/server";
 import { z } from "zod";
 
 import { sendScheduledJobNowForOwner } from "../server/lib/jobs.js";
+import { scheduledEmailNotice } from "../server/lib/scheduled-email-notice.js";
 
 export default defineAction({
   description:
@@ -13,6 +14,7 @@ export default defineAction({
       .describe("Scheduled job ID. For synthetic emails, remove scheduled-."),
   }),
   needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
+  approvalNotice: ({ id }, ctx) => scheduledEmailNotice("Sends", id, ctx),
   mcpTool: "search",
   run: async ({ id }) => {
     const ownerEmail = getRequestUserEmail();

@@ -4,6 +4,8 @@
     "brave": "google-chrome",
     "compositor": "photoshop",
     "dbeaver": "datagrip",
+    "dbgate": "datagrip",
+    "deckcraft": "powerpoint",
     "excalidraw": "tldraw",
     "filmcraft": "premiere-pro",
     "genoffice-docs": "word",
@@ -16,6 +18,7 @@
     "openslide": "pitch",
     "photocraft": "photoshop",
     "shotcut": "premiere-pro",
+    "thunderbird": "gmail",
     "univer": "google-sheets",
     "code-server": "vs-code",
     "wordcraft": "word",
@@ -23,19 +26,6 @@
     "zen": "arc",
     "drawdb": "dbdiagram-io"
   },
-  "fileTestInProgress": [
-    "musescore",
-    "gridcraft",
-    "libreoffice",
-    "genoffice",
-    "univer",
-    "marktext",
-    "zettlr",
-    "stackedit",
-    "effectcraft",
-    "filmcraft",
-    "kdenlive"
-  ],
   "noFileTest": {
     "solidcraft": "We can’t open the edited STEP files in SOLIDWORKS to check them.",
     "notecraft": "We haven’t found a way to reopen an edited section in OneNote.",
@@ -54,5 +44,18 @@
       "why": "Warp (client) is open source too, but we only graded it against its own feature list, so it isn’t ranked."
     }
   ],
-  "speedGrades": ["excel"]
+  "speedGrades": [
+    "excel",
+    "vs-code",
+    "claude-code",
+    "google-chrome",
+    "arc",
+    "warp",
+    "datagrip",
+    "tableplus",
+    "finder",
+    "capcut",
+    "pitch",
+    "illustrator"
+  ]
 }

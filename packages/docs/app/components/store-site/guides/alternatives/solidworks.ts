@@ -1,3 +1,4 @@
+import { clipSlide, solidcraftPlate } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -5,7 +6,7 @@ export const solidworksAlternatives: AlternativesGuide = {
   slug: "solidworks",
   lead: "A customer sends back a SOLIDWORKS part and asks you to move a hole. Can you still edit the original sketch if you switch to **SolidCraft** or **FreeCAD**?",
   overview:
-    "**Keep the SOLIDWORKS original if you need to change that sketch.** A STEP copy carries the shape but leaves the design steps behind. For a new part, SolidCraft puts those steps on a timeline. FreeCAD lets you switch from drawing the part to planning the cuts for a mill.",
+    "**A STEP copy carries the shape but leaves the design steps behind, so changing a sketch or a mate needs the SOLIDWORKS original.** For a new part, SolidCraft puts those steps on a timeline. FreeCAD lets you switch from drawing the part to planning the cuts for a mill.",
   original: {
     intro:
       "SOLIDWORKS Design Standard links parts to assemblies and the drawings a shop uses.",
@@ -13,8 +14,6 @@ export const solidworksAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/solidworks/control-panel-solidworks.webp",
         alt: "A machine control panel in SOLIDWORKS with its small fasteners selected in blue",
-        caption:
-          "SOLIDWORKS 2026 highlights small components in a control panel. Image from SOLIDWORKS.",
         source:
           "https://blogs.solidworks.com/products/solidworks/whats-new-in-solidworks-2026-design",
         width: 800,
@@ -23,8 +22,7 @@ export const solidworksAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/solidworks/wiring-solidworks.webp",
         alt: "Cables routed through a see-through electronics enclosure in SOLIDWORKS",
-        caption:
-          "Routing cables through an enclosure in SOLIDWORKS 2026. This needs the Premium plan, $4,716 a year. SOLIDWORKS’ own picture.",
+        caption: "This needs the Premium plan, $4,716 a year.",
         source:
           "https://blogs.solidworks.com/products/solidworks/whats-new-in-solidworks-2026-design",
         width: 800,
@@ -33,7 +31,7 @@ export const solidworksAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "SOLIDWORKS shows how you built a part in a tree on the left. If a sketch sets the position of a hole, you can go back to that sketch to move it.",
+        "SOLIDWORKS shows how you built a part as a tree of features. If a sketch sets the position of a hole, you can go back to that sketch to move it.",
       good: [
         "**A design can follow one measurement.** A SOLIDWORKS user describes driving the model with sketches and equations so a change to one value carries through when they rebuild.",
         "**Your supplier can see how you made the part.** With the original SOLIDWORKS files and a compatible version, they can edit the sketches and mates that a STEP copy leaves behind.",
@@ -41,7 +39,7 @@ export const solidworksAlternatives: AlternativesGuide = {
       ],
       bad: [
         "**Standard costs $2,820 a year in the US.** SOLIDWORKS lists photorealistic rendering under Professional and cable routing under Premium.",
-        "**The desktop app needs Windows.** SOLIDWORKS lists supported graphics cards and drivers in its system requirements. Check your setup before buying.",
+        "**The desktop app needs Windows.** Check that your graphics card and drivers are supported before buying.",
         "**A crash can cost you work.** One SOLIDWORKS user describes losing changes and struggling to keep file versions straight with coworkers.",
       ],
       quotes: [
@@ -93,18 +91,27 @@ export const solidworksAlternatives: AlternativesGuide = {
     solidcraft: {
       intro:
         "SolidCraft is a free, open-source modeler with a timeline of edits you can revisit in a browser.",
-      slides: [],
+      slides: [
+        clipSlide(solidcraftPlate),
+        {
+          src: "/store-preview/guides/solidworks/cutaway-solidcraft.webp",
+          width: 1559,
+          height: 899,
+          alt: "A part in SolidCraft cut open to show its inside, with the cut faces hatched",
+        },
+      ],
       review: {
         intro:
           "If the next bracket needs a wider hole, will you be editing a sketch or working from a finished shape? SolidCraft’s guides describe both ways to start.",
         good: [
           "**Revise a part you designed in SolidCraft.** Its modeling guide describes how changing a sketch dimension updates features that depend on it.",
           "**Prepare a part for printing.** SolidCraft’s file guide lists STL and 3MF export. Open the file in your slicer to check the size and orientation.",
-          "**You can connect your own AI assistant.** SolidCraft’s guide says its chat panel needs the desktop app. One user modeled a part with Codex and SolidCraft through MCP.",
+          "**Your design stays reachable on your Mac.** In Agent-Native on a Mac, ⌘S keeps the design inside SolidCraft. To save a .sc file on your Mac, choose File > Download design. We reopened ours and saw the same solid body.",
+          "**You can connect your own AI assistant.** The chat panel needs the desktop app, and one user modeled a part with Codex and SolidCraft through MCP.",
         ],
         bad: [
-          "**You can’t open the original SOLIDWORKS part.** SolidCraft’s file guide says you can work with a STEP copy. It won’t include the sketches or mates.",
-          "**Check for open surfaces before checking for collisions.** SolidCraft’s STEP guide says its interference check skips them.",
+          "**You can’t open the original SOLIDWORKS part.** You can work with a STEP copy, but it won’t include the sketches or mates.",
+          "**Check for open surfaces before checking for collisions.** Its interference check skips open surfaces.",
           "**You’ll need another tool for milling.** SolidCraft lists machining on its roadmap.",
         ],
         quotes: [
@@ -130,7 +137,7 @@ export const solidworksAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Why won’t my imported assembly move in SolidCraft?",
-            a: "SolidCraft’s guide says imported assemblies start out rigid. Right-click the assembly, choose Placement, then Unlock Contents and add joints where the parts should move.",
+            a: "Imported assemblies start out rigid. Unlock the contents and add joints where the parts should move.",
             sources: [
               [
                 "SolidCraft’s import guide",
@@ -140,7 +147,7 @@ export const solidworksAlternatives: AlternativesGuide = {
           },
           {
             q: "Can SolidCraft send a part straight to my slicer?",
-            a: "SolidCraft’s documentation reserves that shortcut for the desktop app. In the web version, save an STL or 3MF and open it in your slicer. EasyPrint uploads your model and requires a Printables sign-in.",
+            a: "That shortcut is desktop-only. In the web version, export an STL or 3MF and open it in your slicer. EasyPrint uploads your model and requires a Printables sign-in.",
             sources: [
               [
                 "SolidCraft’s printing options",
@@ -158,32 +165,23 @@ export const solidworksAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/solidworks/carrier-freecad.webp",
           alt: "A FreeCAD carrier with rounded corners, a recessed pocket and two threaded holes",
-          caption:
-            "A carrier plate in FreeCAD on Linux, with a recessed pocket and two threaded holes.",
         },
         {
           src: "/store-preview/guides/solidworks/toolpath-freecad.webp",
           alt: "FreeCAD cutting paths inside the pocket and around the carrier",
-          caption:
-            "FreeCAD on Linux shows where the cutter will clear the pocket and follow the outside edge.",
         },
         {
           src: "/store-preview/guides/solidworks/exploded-freecad.webp",
           alt: "Four guide pins pulled out of a bracket in FreeCAD’s exploded view",
-          caption:
-            "An exploded view in FreeCAD on Linux pulls the pins out of a bracket to show how it fits together.",
         },
         {
           src: "/store-preview/guides/solidworks/sheet-freecad.webp",
           alt: "A bent bracket beside its flat pattern and bend line in FreeCAD",
-          caption:
-            "A bent bracket beside its flat pattern in FreeCAD on Linux. This uses the free SheetMetal add-on.",
+          caption: "This uses the free SheetMetal add-on.",
         },
         {
           src: "/store-preview/guides/solidworks/hand-freecad.webp",
           alt: "The robotic hand in FreeCAD with its components listed on the left",
-          caption:
-            "The robotic hand in FreeCAD on a Mac, with its named parts listed on the left.",
           credit: {
             text: "Robotic hand SW-RH5 by Schutawill – schutawill.com, CC BY 4.0",
             href: "https://www.schutawill.com/en/library/",
@@ -193,16 +191,16 @@ export const solidworksAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "FreeCAD groups its tools into workbenches. On Linux we drew a carrier in Sketcher, shaped it in Part Design and switched to CAM to plan the cuts, all in the same window.",
+          "FreeCAD groups its tools into workbenches, so one window takes a part from sketch to shaping to planning the cuts.",
         good: [
-          "**You can plan the machining yourself.** In FreeCAD on Linux, we made cutting paths for a pocket and the outside of the carrier, then played back the simulation. It left two thin slivers at the corners, worth checking before cutting stock.",
-          "**One design can cover several sizes.** On Linux, linking the carrier’s thickness to a spreadsheet in FreeCAD let us change sizes without redrawing the pocket or the threaded holes. We had to change the cell reference each time.",
-          "**You can show how parts fit together.** In FreeCAD on Linux, we slid pins through a bracket and saved an exploded view. We also modeled a thread in the carrier and put views and dimensions on a drawing sheet. The sheet still needed hole callouts and pocket depth.",
+          "**You can plan the machining yourself.** Make cutting paths for a pocket and the outside of a part, then play back the simulation. Check the corners before cutting stock. Ours had two thin slivers left.",
+          "**One design can cover several sizes.** Link a thickness to a spreadsheet cell and change sizes without redrawing the pocket or the threaded holes. You will still change the cell reference for each size.",
+          "**You can show how parts fit together.** Slide pins through a bracket and save an exploded view, model a thread in a part, and put views and dimensions on a drawing sheet. Our sheet still needed hole callouts and pocket depth.",
         ],
         bad: [
           "**Ask for STEP before giving up SOLIDWORKS.** FreeCAD on Linux rejected the SLDPRT part we tried.",
-          "**Sheet metal took extra setup.** SheetMetal is a free add-on, and on Linux we had to install it by hand. FreeCAD’s Addon Manager couldn’t load its catalog, and we also needed a separate Python package.",
-          "**Check the shape after a change.** When we edited a motor mount in FreeCAD on Linux, it kept the new measurement but lost the reference for a rounded edge. Another FreeCAD file failed during migration, before an edit.",
+          "**Sheet metal took extra setup.** SheetMetal is a free add-on, but on Linux we had to install it separately. FreeCAD’s Addon Manager couldn’t load its catalog, and we also needed a separate Python package.",
+          "**Check the shape after a change.** When we edited a motor mount in FreeCAD on Linux, it kept the new measurement but lost the reference for a rounded edge. Another file failed during migration, before any edit.",
         ],
         quotes: [
           {
@@ -233,7 +231,7 @@ export const solidworksAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can FreeCAD find two parts that overlap?",
-            a: "Yes, if you know which pair to check. In FreeCAD on Linux, we selected the bracket and a cylinder and used Part, then Intersection. The result showed just the material they shared. We didn’t test automatic collision detection during motion.",
+            a: "Yes, if you know which pair to check. Select the two parts and use Part, then Intersection: the result is just the material they share. We didn’t test automatic collision detection during motion.",
             sources: [
               [
                 "FreeCAD’s intersection tool",
@@ -243,7 +241,7 @@ export const solidworksAlternatives: AlternativesGuide = {
           },
           {
             q: "Why does my threaded hole look smooth in FreeCAD?",
-            a: "In FreeCAD on Linux, we had to set the hole type to Threaded and tick Model Thread to see the spiral inside the hole. We didn’t machine the thread.",
+            a: "Set the hole type to Threaded and tick Model Thread to see the spiral inside the hole. We didn’t machine the thread.",
             sources: [
               [
                 "FreeCAD’s Hole tool",
@@ -266,7 +264,42 @@ export const solidworksAlternatives: AlternativesGuide = {
   ],
   compatibility: {
     heading: "Can a teammate still edit my SOLIDWORKS part?",
-    body: "**Ask what the next person needs to change.** A supplier can work with the shape in a STEP copy. To edit the sketch that placed a hole or the mates that hold an assembly together, keep the SOLIDWORKS files. SolidCraft’s file guide lists no native SOLIDWORKS reader. FreeCAD on Linux rejected the SLDPRT part we tried.\n\n**Check the import before you start work.** FreeCAD on a Mac showed the named parts of a robotic hand. Open CASCADE wrote that STEP file, so it doesn’t tell us how a SOLIDWORKS export would open. In FreeCAD on Linux, two other STEP parts lost colors when we rounded their edges by hand.",
+    table: {
+      takeaway:
+        "Keep the SOLIDWORKS originals if anyone may need to edit the sketches or mates.",
+      columns: [
+        "SOLIDWORKS and STEP files in",
+        "Editing after the move",
+        "What to expect",
+      ],
+      rows: [
+        {
+          app: "SOLIDWORKS",
+          cells: [
+            { status: "verified", text: "Native files" },
+            { status: "verified", text: "Sketch tree intact" },
+            "Standard is listed at $2,820 a year in the US.",
+          ],
+        },
+        {
+          app: "SolidCraft",
+          cells: [
+            { status: "partial", text: "STEP shape only" },
+            { status: "partial", text: "Own timeline, rigid imports" },
+            "Its file guide lists no native SOLIDWORKS reader. Imported assemblies start rigid until you unlock them and add joints.",
+          ],
+        },
+        {
+          app: "FreeCAD",
+          cells: [
+            { status: "partial", text: "STEP in, our SLDPRT rejected" },
+            { status: "partial", text: "17 of 20 files passed" },
+            "In a scripted test on Linux, 17 of 20 files in several formats passed our geometry checks after we saved and reopened them. Two IGES files imported as faces, not solids.",
+          ],
+        },
+      ],
+    },
+    body: "**Check the import before you start work.** FreeCAD on a Mac showed the named parts of a robotic hand, but Open CASCADE wrote that STEP file, so it doesn’t tell you how a SOLIDWORKS export will open. In FreeCAD on Linux, two other STEP parts lost colors when their edges were rounded.",
     evidence: {
       label: "What SolidCraft keeps from a STEP file",
       href: "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",
@@ -277,6 +310,12 @@ export const solidworksAlternatives: AlternativesGuide = {
       text: "Robotic hand SW-RH5 by Schutawill – schutawill.com",
       href: "https://www.schutawill.com/en/library/",
       license: "https://creativecommons.org/licenses/by/4.0/",
+    },
+    {
+      text: "SolidWorks picture: This needs the Premium plan, $4,716 a year.",
+    },
+    {
+      text: "FreeCAD picture: This uses the free SheetMetal add-on.",
     },
   ],
 };

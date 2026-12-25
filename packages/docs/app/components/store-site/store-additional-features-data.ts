@@ -703,7 +703,7 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
       {
         feature: "Video fills",
         status: "missing",
-        note: "Video fills won’t play in the Store edition. The standalone desktop app can play H.264 fills.",
+        note: "Video fills won’t play in the Agent-Native version. The standalone desktop app can play H.264 fills.",
         url: figcraft + "/docs/gaps.md?plain=1#L487-L491",
         originalUrl: "https://developers.figma.com/docs/plugins/api/Paint/",
       },
@@ -1149,7 +1149,7 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
       {
         feature: "Note tags",
         status: "verified",
-        note: "You can tag a paragraph or mark it as a to-do during the session.",
+        note: "You can tag a paragraph or mark it as a to-do.",
         url: "https://github.com/AlienTechSoftware/notecraft/blob/f3b267d4c2e13ea82058001ad140839b9d851b0e/crates/ui-egui/src/app.rs#L9279-L9298",
         originalUrl:
           "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/apply-a-tag-to-a-note-in-onenote",
@@ -1157,7 +1157,7 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
       {
         feature: "Spoken-word search",
         status: "partial",
-        note: "Search works on existing approved transcripts. Creating a transcript from a recording requires the desktop app.",
+        note: "Search works on existing approved transcripts. Creating a transcript from a recording requires NoteCraft’s own desktop app.",
         url: "https://github.com/AlienTechSoftware/notecraft/blob/f3b267d4c2e13ea82058001ad140839b9d851b0e/crates/ui-egui/src/app.rs#L13946-L13955",
         originalUrl:
           "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/search-notes-in-onenote",
@@ -1165,7 +1165,7 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
       {
         feature: "Voice dictation",
         status: "missing",
-        note: "The Store build leaves out the microphone control for dictation.",
+        note: "The Agent-Native version leaves out the microphone control for dictation.",
         url: "https://github.com/AlienTechSoftware/notecraft/blob/f3b267d4c2e13ea82058001ad140839b9d851b0e/crates/ui-egui/src/app.rs#L7685-L7690",
         originalUrl:
           "https://support.microsoft.com/en-us/onenote/dictate-your-notes-in-onenote",

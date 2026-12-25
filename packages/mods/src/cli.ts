@@ -53,6 +53,20 @@ function fail(
     ...details,
   };
   if (machine) console.log(JSON.stringify(output));
+  else if (details.skill)
+    console.error(
+      `${details.failed} doesn't fit the code in this copy yet. Your app hasn't changed.
+
+Your coding agent can finish it. In Claude Code, Codex or another agent, type:
+
+  ${details.skill}
+
+No an-mod skill there yet? Install it first:
+
+  npx an-mod skills install
+
+Agents: run the same command with --json for the files to edit.`,
+    );
   else if (details.brief) console.error(error, details.brief);
   else console.error(error);
 }

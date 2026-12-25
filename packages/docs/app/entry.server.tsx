@@ -5,6 +5,10 @@ const { renderToReadableStream } = ReactDOMServer;
 import { isbot } from "isbot";
 
 import { wrapWithAnalytics } from "../../core/src/server/analytics";
+import {
+  CHUNK_RECOVERY_BOOTSTRAP_TAG,
+  installEarlyHeadScripts,
+} from "../../core/src/server/early-head-scripts";
 
 export const streamTimeout = 5_000;
 
@@ -59,11 +63,12 @@ export default async function handleRequest(
       await body.allReady;
     }
 
-    responseHeaders.set("Content-Type", "text/html");
+    responseHeaders.set("Content-Type", "text/html; charset=utf-8");
+    const shell = installEarlyHeadScripts(body, CHUNK_RECOVERY_BOOTSTRAP_TAG);
     // Prerendering calls this handler directly, never the Nitro page route,
     // so the analytics tags must be injected here or every static page ships
     // without them.
-    return new Response(wrapWithAnalytics(body), {
+    return new Response(wrapWithAnalytics(shell), {
       headers: responseHeaders,
       status: responseStatusCode,
     });

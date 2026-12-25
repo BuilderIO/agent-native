@@ -20,12 +20,12 @@ export const creativeChoices = {
       ],
       [
         "Component libraries",
-        "Update a button **within one file**. The Store edition can’t link a local library or publish updates to other files.",
+        "Update a button **within one file**. The Agent-Native version can’t link a local library or publish updates to other files.",
         "Publish to **a team library hosted by Figma**. Other files can receive your button updates without a separate server. Publishing requires an eligible plan.",
       ],
       [
         "Live collaboration",
-        "In the Store edition, **edit on your own**. Take turns with one copy if a teammate needs to make changes.",
+        "In the Agent-Native version, **edit on your own**. Take turns with one copy if a teammate needs to make changes.",
         "Reviewers can **comment without editing** the design. Grant view or edit access to the same file.",
       ],
       [
@@ -133,14 +133,14 @@ export const creativeChoices = {
   },
   lightroom: {
     title: "LightCraft, a free Lightroom alternative", // i18n-ignore: English editorial comparison.
-    lead: "LightCraft is open source and lets you sort shoots and edit RAW files on your computer. Choose Lightroom if you want to start an edit on your phone and finish it on a laptop. If clients expect the look of your Lightroom Classic presets, compare a few finished photos before switching.",
+    lead: "LightCraft is open source and lets you sort shoots and edit photos on your computer. Choose Lightroom if you want to start an edit on your phone and finish it on a laptop. If clients expect the look of your Lightroom Classic presets, compare a few finished photos before switching.",
     prompt:
       "Add the star rating and filename below each photo on my contact sheet.",
     columns: ["LightCraft", "Lightroom and Lightroom Classic"],
     rows: [
       [
         "Moving a Classic catalog",
-        "**Import a few original photos** into the Store edition. To bring over a .lrcat catalog, use standalone LightCraft for desktop.",
+        "**Try a few JPEGs** in the Agent-Native version. To bring over a .lrcat catalog or RAW photos, use standalone LightCraft for desktop.",
         "**Keep your Classic catalog** if you rely on Smart Collections. The standalone LightCraft importer turns them into ordinary albums that no longer update automatically.",
       ],
       [

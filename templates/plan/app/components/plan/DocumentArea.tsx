@@ -140,12 +140,12 @@ type PlanBlockViewProps = {
     blockId: string,
     markdown: string,
   ) => Promise<void> | void;
-  onVisualQuestionsSubmit?: (summary: string) => void;
+  onVisualQuestionsSubmit?: ((summary: string) => void) | undefined;
   compactVisuals?: boolean;
-  contentUpdatedAt?: string | null;
+  contentUpdatedAt?: string | null | undefined;
   editingDisabled?: boolean;
-  planId?: string | null;
-  collabUser?: RichMarkdownCollabUser | null;
+  planId?: string | null | undefined;
+  collabUser?: RichMarkdownCollabUser | null | undefined;
 };
 
 export function PlanBlockView(props: PlanBlockViewProps) {

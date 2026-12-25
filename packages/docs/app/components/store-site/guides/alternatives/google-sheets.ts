@@ -1,11 +1,20 @@
+import { clipSlide, gridcraftEdit, gridcraftFill } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const googleSheetsAlternatives: AlternativesGuide = {
   slug: "google-sheets",
+  credits: [
+    {
+      text: "Univer Sheets bird-counts picture: Univer Sheets 1.6.3 in a plain test page of ours. The version from our Store looks a little different. The bird counts are made up.",
+    },
+    {
+      text: "GridCraft pictures: the bird-counts table is GridCraft in Chrome and the counts are made up. The PivotTable picture is GridCraft web 0.20.0 (the edition our Store installs), and the sales list is made up.",
+    },
+  ],
   lead: "Google Sheets lets a team edit one spreadsheet from a single link. What happens to your formulas and the people you share with if you move to a file on your computer in **GridCraft**, or build **Univer Sheets** into your own app?",
   overview:
-    "**Neither replaces Google Sheets for a team that edits together.** GridCraft suits the spreadsheets only you use. Univer Sheets is for developers who want a spreadsheet inside their own app.",
+    "GridCraft suits spreadsheets only you use, kept as Excel files on your computer. Univer Sheets is for developers who want a spreadsheet inside their own app. Editing together from one link is what keeps a team on Google Sheets.",
   original: {
     intro:
       "The spreadsheet from Google that **a whole team can open from one link**.",
@@ -90,19 +99,36 @@ export const googleSheetsAlternatives: AlternativesGuide = {
   apps: {
     gridcraft: {
       intro:
-        "Get installs **GridCraft’s web version**, but we checked the PivotTable in its Mac app and formulas with its command-line tool.",
-      slides: [],
+        "Get installs **GridCraft’s web version**. Its PivotTable totals matched Excel’s in the Mac app, and simple formulas recalculated correctly through its command-line tool.",
+      slides: [
+        clipSlide(gridcraftEdit),
+        clipSlide(gridcraftFill),
+        {
+          src: "/store-preview/interfaces/local-gridcraft.webp",
+          alt: "GridCraft with a table of bird counts for eight places, with a total for each place at the end of its row",
+          caption: "GridCraft in Chrome. The bird counts are made up.",
+          width: 1440,
+          height: 920,
+        },
+        {
+          src: "/store-preview/guides/gridcraft/pivot-gridcraft.webp?v=71e189e418",
+          alt: "A PivotTable in GridCraft adding up sales by region and month, with the list of fields beside it",
+          caption: "Made-up sales list in GridCraft web 0.20.0.",
+          width: 1440,
+          height: 900,
+        },
+      ],
       review: {
         intro:
-          "GridCraft is a free, open-source spreadsheet that runs on your computer. The ribbon sits above the formula bar, as it does in Excel. **Save downloads a copy.** Anyone still using the Google Sheets link will see the original.",
+          "GridCraft is a free, open-source spreadsheet that runs on your computer. **Save downloads a copy**, so anyone still using the Google Sheets link will see the original.",
         good: [
           "**Your files stay with you.** They’re ordinary Excel files on your own computer, so you can copy them, back them up or open them in Excel.",
-          "**Simple formulas can keep working.** In a workbook we made to match a Google Sheets download, GridCraft’s command-line tool recalculated SUM and a FILTER with one condition correctly.",
+          "**Simple formulas can keep working.** In a workbook made to match a Google Sheets download, SUM and a FILTER with one condition recalculated correctly in GridCraft’s command-line tool.",
           "**You can sum up sales by region or month.** A PivotTable in GridCraft’s separate Mac app matched Excel’s totals.",
         ],
         bad: [
           "**A total can look right and still be wrong.** In our sample files, GridCraft’s command-line tool kept old results for QUERY, ARRAYFORMULA and SPLIT after a value changed. A FILTER with two conditions ignored the second and returned the wrong total without a warning.",
-          "**You can’t edit together live.** If two people change separate copies, someone has to combine their edits.",
+          "**You can’t edit together live.** Save downloads a copy, so anyone using the original Google Sheets link won’t see your changes. If two people change separate copies, someone has to combine their edits.",
           "**You lose Google’s version history.** Save a copy before making big changes so you have a way back.",
         ],
         quotes: [
@@ -122,7 +148,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "What happens to QUERY and IMPORTRANGE formulas in GridCraft?",
-            a: "GridCraft’s command-line tool kept the old QUERY result in our sample workbook. GridCraft’s documentation says to expect the same for IMPORTRANGE. Rewrite any formulas that need to update. **Check FILTER and SORT too.** In the same tool, filtering on two conditions gave the wrong total and sorting from high to low gave an error.",
+            a: "GridCraft’s command-line tool left the old QUERY result in place in our sample workbook. GridCraft’s documentation says to expect the same for IMPORTRANGE. Rewrite any formulas that need to update. **Check FILTER and SORT too.** In the same tool, filtering on two conditions gave the wrong total, and sorting from high to low gave an error.",
             sources: [
               [
                 "GridCraft on files from Google Sheets",
@@ -168,12 +194,21 @@ export const googleSheetsAlternatives: AlternativesGuide = {
     univer: {
       intro:
         "A free, open-source spreadsheet that **developers can put inside their own web apps**.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/workflows/office-univer.webp",
+          alt: "Univer Sheets with a table of bird counts for eight places and a formula that adds up each row",
+          caption:
+            "Univer Sheets 1.6.3 in a plain test page of ours. The version from our Store looks a little different. The bird counts are made up.",
+          width: 1440,
+          height: 915,
+        },
+      ],
       review: {
         intro:
-          "Univer Sheets is **mostly for developers building their own product**. The version in our Store runs as an app of its own.",
+          "Univer Sheets is **mostly for developers building their own product**. The Agent-Native version runs as an app of its own.",
         good: [
-          "**You can shape it around your own product.** Write a plugin, change the source or add a mod, a small extension from our Store.",
+          "**You can shape it around your own product.** Write a plugin, change the source or add a mod, a small extension from Apps & Mods.",
           "**Everyday tools are free.** Univer lists formulas, sorting, filtering and comments in the free edition. The Quick pivot mod makes a one-time summary by group. Run it again when the numbers change.",
         ],
         bad: [
@@ -203,8 +238,8 @@ export const googleSheetsAlternatives: AlternativesGuide = {
           },
           {
             q: "Can you use Univer Sheets without writing code?",
-            a: "Yes. The version in our Store opens as an ordinary app and saves each edit on your Mac. It suits sheets you start from scratch.",
-            sources: [["Univer Sheets in our Store", "/apps/store/univer/"]],
+            a: "Yes. The Agent-Native version opens as an ordinary app and saves each edit on your Mac. It suits sheets you start from scratch.",
+            sources: [["Univer Sheets in Apps & Mods", "/apps/store/univer/"]],
           },
           {
             q: "Can you try Univer’s live editing before paying?",
@@ -213,6 +248,38 @@ export const googleSheetsAlternatives: AlternativesGuide = {
           },
         ],
       },
+    },
+  },
+  compatibility: {
+    heading: "What happens to a Google Sheet you download?",
+    table: {
+      takeaway: "Check the copy's totals before deleting the Google original.",
+      columns: ["Excel download", "Live sharing", "What to expect"],
+      rows: [
+        {
+          app: "GridCraft",
+          cells: [
+            { status: "partial", text: "Opens, some formulas frozen" },
+            { status: "missing", text: "No live editing" },
+            "QUERY, ARRAYFORMULA and SPLIT kept old results after a value changed, a two-condition FILTER gave a wrong total with no warning, and SORT from high to low errored. Rewrite formulas that must update.",
+          ],
+        },
+        {
+          app: "Univer Sheets",
+          cells: [
+            { status: "missing", text: "Not in the free edition" },
+            { status: "partial", text: "Paid version only" },
+            "Opening and saving Excel files is a paid feature. The free edition suits sheets you start from scratch.",
+          ],
+        },
+      ],
+      caption:
+        "The formula results come from small workbooks we made to match a Google Sheets download and opened with GridCraft’s command-line tool; Get installs its web edition.",
+    },
+    body: "**The link stays behind.** Sharing, version history and Apps Script macros stay with the Google original, because the Excel download is only a copy.",
+    evidence: {
+      label: "Google on downloading a sheet",
+      href: "https://support.google.com/docs/answer/9331167?hl=en",
     },
   },
 };

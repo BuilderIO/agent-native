@@ -7,21 +7,10 @@ export const abletonLive: GuideData = {
     apps: ["Ableton Live", "openDAW", "Helio"],
     rows: [
       {
-        id: "loops",
-        name: "Launching loops live",
-        values: ["verified", "verified", "missing"],
-        note: "Ableton Live and openDAW launch groups of clips while the song plays. Helio repeats a stretch of the timeline.",
-        sources: [
-          "https://www.ableton.com/en/manual/session-view/",
-          "https://github.com/andremichelle/openDAW/blob/main/packages/app/studio/src/ui/timeline/tracks/audio-unit/clips/GroupClipLauncher.ts",
-          "https://github.com/helio-fm/helio-sequencer/blob/3fd7a39bd60282003ffaed900eb648ac3fcdb710/Source/UI/Sequencer/PatternRoll/PatternRoll.cpp#L1175-L1195",
-        ],
-      },
-      {
         id: "microphone",
         name: "Recording a microphone",
         values: ["verified", "partial", "missing"],
-        note: "The openDAW website can use a microphone. The Store version can’t.",
+        note: "The openDAW website can use a microphone. The Agent-Native version can’t.",
         sources: [
           "https://www.ableton.com/en/live/compare-editions/",
           "https://github.com/BuilderIO/agent-native/blob/c1660ce0f86150cbca547f63f038046b572691e9/mods/opendaw/SOURCE.md#L7",
@@ -32,44 +21,11 @@ export const abletonLive: GuideData = {
         id: "midi-keyboard",
         name: "Recording a MIDI keyboard",
         values: ["verified", "partial", "verified"],
-        note: "Press F12 to record in Helio. The openDAW website can use a keyboard. The Store version can’t.",
+        note: "Press F12 to record in Helio. The openDAW website can use a keyboard. The Agent-Native version can’t.",
         sources: [
           "https://www.ableton.com/en/live/compare-editions/",
           "https://github.com/BuilderIO/agent-native/blob/c1660ce0f86150cbca547f63f038046b572691e9/mods/opendaw/SOURCE.md#L7",
           "https://docs.helio.fm/print.html",
-        ],
-      },
-      {
-        id: "warping",
-        name: "Fitting audio to the song’s tempo",
-        values: ["verified", "verified", "missing"],
-        note: "Ableton Live calls this warping. openDAW can stretch audio to follow the tempo too. Helio works with notes, not recordings.",
-        sources: [
-          "https://www.ableton.com/en/manual/audio-clips-tempo-and-warping/",
-          "https://github.com/andremichelle/openDAW/blob/main/packages/studio/enums/src/AudioPlayback.ts",
-          "https://github.com/helio-fm/helio-sequencer/blob/3.18/Docs/getting-started.md",
-        ],
-      },
-      {
-        id: "takes",
-        name: "Recording several takes to choose from",
-        values: ["verified", "partial", "missing"],
-        note: "Ableton Live lets you build one performance from the best parts of each take. The openDAW website keeps every take on its own track. The Store version can’t record.",
-        sources: [
-          "https://www.ableton.com/en/live/compare-editions/",
-          "https://opendaw.studio/manuals/recording",
-          "https://github.com/helio-fm/helio-sequencer/blob/3.18/Docs/getting-started.md",
-        ],
-      },
-      {
-        id: "controller",
-        name: "Knobs and pads on a MIDI controller",
-        values: ["verified", "partial", "unknown"],
-        note: "In Ableton Live you can link a knob or pad to almost anything on screen. The openDAW website can link them too. The Store version can’t.",
-        sources: [
-          "https://www.ableton.com/en/manual/midi-and-key-remote-control/",
-          "https://github.com/BuilderIO/agent-native/blob/c1660ce0f86150cbca547f63f038046b572691e9/mods/opendaw/SOURCE.md#L7",
-          "https://github.com/helio-fm/helio-sequencer/blob/3.18/Docs/getting-started.md?plain=1#L270-L310",
         ],
       },
       {
@@ -81,6 +37,39 @@ export const abletonLive: GuideData = {
           "https://www.ableton.com/en/live/compare-editions/",
           "https://opendaw.org/",
           "https://docs.helio.fm/print.html",
+        ],
+      },
+      {
+        id: "cut-clips",
+        name: "Cut and trim clips",
+        values: ["verified", "verified", "missing"],
+        note: "You can split, trim and move audio clips in the arrangement in Ableton Live and in openDAW, where the pieces on the timeline are called regions. Helio arranges note clips, not audio clips, so there is no audio clip to split, trim or move.",
+        sources: [
+          "https://www.ableton.com/en/manual/arrangement-view/#splitting-clips",
+          "https://github.com/andremichelle/openDAW/blob/8984bf5adf302d12e2da3a00200fc24e086d946e/packages/app/studio/src/ui/timeline/tracks/audio-unit/regions/RegionPointerTool.tsx#L256-L265",
+          "https://github.com/helio-fm/helio-sequencer/blob/3.18/Source/Core/Tree/ProjectNode.h",
+        ],
+      },
+      {
+        id: "loops",
+        name: "Launching loops live",
+        values: ["verified", "verified", "missing"],
+        note: "Ableton Live and openDAW launch groups of clips while the song plays. Helio repeats a stretch of the timeline.",
+        sources: [
+          "https://www.ableton.com/en/manual/session-view/",
+          "https://github.com/andremichelle/openDAW/blob/main/packages/app/studio/src/ui/timeline/tracks/audio-unit/clips/GroupClipLauncher.ts",
+          "https://github.com/helio-fm/helio-sequencer/blob/3fd7a39bd60282003ffaed900eb648ac3fcdb710/Source/UI/Sequencer/PatternRoll/PatternRoll.cpp#L1175-L1195",
+        ],
+      },
+      {
+        id: "warping",
+        name: "Fitting audio to the song’s tempo",
+        values: ["verified", "verified", "missing"],
+        note: "Ableton Live calls this warping. openDAW can stretch audio to follow the tempo too. Helio works with notes, not recordings.",
+        sources: [
+          "https://www.ableton.com/en/manual/audio-clips-tempo-and-warping/",
+          "https://github.com/andremichelle/openDAW/blob/main/packages/studio/enums/src/AudioPlayback.ts",
+          "https://github.com/helio-fm/helio-sequencer/blob/3.18/Docs/getting-started.md",
         ],
       },
       {
@@ -106,6 +95,28 @@ export const abletonLive: GuideData = {
         ],
       },
       {
+        id: "takes",
+        name: "Recording several takes to choose from",
+        values: ["verified", "partial", "missing"],
+        note: "Ableton Live lets you build one performance from the best parts of each take. The openDAW website keeps every take on its own track. The Agent-Native version can’t record.",
+        sources: [
+          "https://www.ableton.com/en/live/compare-editions/",
+          "https://opendaw.studio/manuals/recording",
+          "https://github.com/helio-fm/helio-sequencer/blob/3.18/Docs/getting-started.md",
+        ],
+      },
+      {
+        id: "controller",
+        name: "Knobs and pads on a MIDI controller",
+        values: ["verified", "partial", "unknown"],
+        note: "In Ableton Live you can link a knob or pad to almost anything on screen. The openDAW website can link them too. The Agent-Native version can’t. We couldn’t confirm whether Helio can link knobs or pads.",
+        sources: [
+          "https://www.ableton.com/en/manual/midi-and-key-remote-control/",
+          "https://github.com/BuilderIO/agent-native/blob/c1660ce0f86150cbca547f63f038046b572691e9/mods/opendaw/SOURCE.md#L7",
+          "https://github.com/helio-fm/helio-sequencer/blob/3.18/Docs/getting-started.md?plain=1#L270-L310",
+        ],
+      },
+      {
         id: "vst",
         name: "VST plug-ins",
         values: ["verified", "missing", "verified"],
@@ -115,6 +126,18 @@ export const abletonLive: GuideData = {
           "https://opendaw.studio/manuals/community-webclaps",
           "https://docs.helio.fm/print.html",
         ],
+      },
+      {
+        id: "arpeggios",
+        name: "Ready-made arpeggios",
+        values: ["verified", "verified", "mod"],
+        note: "openDAW has an Arpeggio device that plays a held chord one note at a time. The Arpeggio patterns mod for Helio tries five patterns on the chord you’ve selected.",
+        sources: [
+          "https://www.ableton.com/en/manual/live-midi-effect-reference/",
+          "https://opendaw.studio/manuals/devices/midi/arpeggio",
+          "https://www.agent-native.com/apps/store/helio/",
+        ],
+        mod: "Arpeggio patterns",
       },
       {
         id: "browser",
@@ -147,18 +170,6 @@ export const abletonLive: GuideData = {
           "https://github.com/andremichelle/openDAW/blob/main/packages/app/studio/src/main.ts",
           "https://helio.fm",
         ],
-      },
-      {
-        id: "arpeggios",
-        name: "Ready-made arpeggios",
-        values: ["verified", "verified", "mod"],
-        note: "openDAW has an Arpeggio device that plays a held chord one note at a time. The Arpeggio patterns mod for Helio tries five patterns on the chord you’ve selected.",
-        sources: [
-          "https://www.ableton.com/en/manual/live-midi-effect-reference/",
-          "https://opendaw.studio/manuals/devices/midi/arpeggio",
-          "https://www.agent-native.com/apps/store/helio/",
-        ],
-        mod: "helio-arpeggio-patterns",
       },
     ],
   },
@@ -242,7 +253,7 @@ export const abletonLive: GuideData = {
     ],
     [
       "Can I record vocals in openDAW or Helio?",
-      "**On the openDAW website, yes. In Helio, no.** The openDAW website can use your microphone and keeps every take on its own track. The version of openDAW in the Store can’t record. Helio works with notes, not recordings.",
+      "**On the openDAW website, yes. In Helio, no.** The openDAW website can use your microphone and keeps every take on its own track. The Agent-Native version of openDAW can’t record. Helio works with notes, not recordings.",
       "Recording in openDAW",
       "https://opendaw.studio/manuals/recording",
     ],
@@ -250,5 +261,5 @@ export const abletonLive: GuideData = {
   takeaway:
     "**Choose openDAW** if you make beats and arrangements with built-in sounds, teach music, or want something you can open in a browser on any computer.\n\n**Choose Helio** if you write melodies first and worry about production later.\n\n**Stay with Ableton Live** if you build a performance from the best parts of several takes.",
   method:
-    "Ableton Live sets the standard for its own files, so we didn't measure its A for compatibility.\n\nWe removed Helio’s Development grade because we couldn’t verify release dates for the versions on its change list.\n\nAbleton Live, openDAW and Helio were compared on what each can do, what people say about them, what they cost and how actively they’re developed. We checked features against source code and the makers’ help pages. A feedback score needs 40 firsthand reports, and we’re still collecting them for openDAW and Helio. Bug trackers attract people with problems, so they’re quoted and never scored.",
+    "Ableton Live is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.\n\nWe removed Helio’s Development grade because we couldn’t verify release dates for the versions on its change list.\n\nAbleton Live, openDAW and Helio were compared on what each can do, what people say about them, what they cost and how actively they’re developed. We checked features against source code and the makers’ help pages. A feedback score needs 40 firsthand reports, and openDAW and Helio don’t have that many. Bug trackers attract people with problems, so they’re quoted and never scored.",
 };

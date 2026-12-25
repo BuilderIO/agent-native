@@ -7,6 +7,7 @@ import {
   docsPathForSlug,
   docsSlugFromPathname,
   DOCS_LOCALES,
+  isSiteContentPathname,
   localizeDocsHref,
   localizeDocsMarkdownLinks,
   localizeSiteHref,
@@ -285,5 +286,31 @@ describe("docsLocaleFromSegment", () => {
   it("ignores non-string values", () => {
     expect(docsLocaleFromSegment(undefined)).toBeUndefined();
     expect(docsLocaleFromSegment(null)).toBeUndefined();
+  });
+});
+
+describe("isSiteContentPathname", () => {
+  it.each([
+    "/articles/actions-work-with-apps/",
+    "/use-cases/daily-brief/",
+    "/apps/reviews/figcraft/",
+    "/oss-benchmarks/",
+    "/oss-benchmarks/methodology/",
+    "/fr-fr/articles/actions-work-with-apps/",
+    "/fr-fr/use-cases/daily-brief/",
+    "/fr-fr/apps/reviews/figcraft/",
+    "/en-us/apps/reviews/figcraft/",
+  ])("treats %s as English-only site content", (pathname) => {
+    expect(isSiteContentPathname(pathname)).toBe(true);
+  });
+
+  it.each([
+    "/apps/alternatives/figma/",
+    "/fr-fr/apps/alternatives/figma/",
+    "/apps/store/figcraft/",
+    "/docs/actions-overview/",
+    "/",
+  ])("does not treat %s as English-only site content", (pathname) => {
+    expect(isSiteContentPathname(pathname)).toBe(false);
   });
 });

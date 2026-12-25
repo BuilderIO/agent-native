@@ -163,14 +163,6 @@ npx --yes @agent-native/core@latest create my-agent --headless
       note: "/observability: 에이전트 트레이스, 비용, 평가, 피드백",
     },
     {
-      path: "app/routes/extensions._index.tsx",
-      note: "/extensions: /settings/extensions로 리디렉션하며, 이 페이지는 확장을 켠 뒤에만 존재합니다",
-    },
-    {
-      path: "app/routes/extensions.$id.tsx",
-      note: "/extensions/:id (및 /extensions/:id/:slug): 저장된 확장 하나를 실행",
-    },
-    {
       path: "app/components/chat/ChatRouteContent.tsx",
       note: "전체 화면 채팅 화면. 여기서 빈 상태, 컴포저, 메시지 슬롯을 편집",
     },
@@ -193,14 +185,6 @@ npx --yes @agent-native/core@latest create my-agent --headless
 없는 `ObservabilityDashboard`입니다. 이미 여러분의 데이터베이스에 있는 데이터로
 계산한, 모든 에이전트 실행의 트레이스, 비용, 평가, 피드백을 보여줍니다.
 [에이전트 관측성](/docs/observability)을 참고하세요.
-
-**확장**은 샌드박스된 Alpine.js 미니 앱입니다. 채팅은 이를 보고 실행하는 라우트
-(`/extensions/:id`)를 마운트하고 `/extensions`를 `/settings/extensions`로
-리디렉션합니다. 채팅은 두 곳에서 확장을 꺼 둡니다. 설정 페이지는
-`app/routes/settings.tsx`가 `useAgentSettingsTabs()`에 `extensionTools: true`를
-전달할 때만 나타납니다. 에이전트는 `server/plugins/agent-chat.ts`에서
-`frameworkTools.extensions`를 켠 뒤에만 확장을 만들 수 있습니다. 확장이 할 수 있는
-일과 할 수 없는 일은 [확장](/docs/extensions)을 참고하세요.
 
 ## 커스터마이즈하기 {#customizing}
 
@@ -635,5 +619,4 @@ milk and eggs"라고 요청하세요. 두 메모 모두 목록에 나타납니�
 - [**네이티브 채팅 UI**](/docs/native-chat-ui): 채팅 화면 기본 요소와 런타임 옵션
 - [**데이터베이스**](/docs/server-database): PostgreSQL 연결과 프레임워크 데이터 모델
 - [**에이전트 관측성**](/docs/observability): 대시보드가 추적하는 것과 방법
-- [**확장**](/docs/extensions): 템플릿 안에 미니 앱 만들기
 - [**인증**](/docs/authentication): 세션, 조직, 보호된 라우트

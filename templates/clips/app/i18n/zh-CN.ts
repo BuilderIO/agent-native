@@ -480,7 +480,7 @@ const messages = {
   sharePage: {
     preparingCopy: "正在准备此视频",
     preparingCopyMessage: "视频就绪后将开始播放。",
-    failedCopy: "此视频暂时不可用",
+    failedCopy: "此视频暂时不可用。",
     failedCopyMessage: "所有者可以重试。",
     preparingForViewers: "正在为观看者准备裁剪后的视频…",
     failedForViewers: "无法为观看者准备裁剪后的视频。",
@@ -1404,6 +1404,10 @@ const messages = {
     restartShortcut: "重新开始 (⌥⇧R)",
     restartQuestion: "删除此录制并重新开始？",
     restartConfirm: "重新开始",
+    microphoneOff: "麦克风已关闭",
+    microphoneOffShort: "麦克风关闭",
+    microphoneSilent: "未检测到麦克风音频",
+    microphoneSilentShort: "麦克风无声音",
   },
   countdownOverlay: {
     startsIn: "录制将在 {{count}} 后开始",

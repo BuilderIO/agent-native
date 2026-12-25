@@ -173,7 +173,7 @@ Appuyez sur `Ctrl+C` dans le terminal pour arrêter l’application. Pour la rel
 
 **`Directory "my-app" already exists.`** Choisissez un autre nom ou supprimez le dossier si vous n’en avez plus besoin.
 
-**`PGlite database directory "./data/pglite" is already owned by process`.** Un seul programme peut ouvrir la base de données locale. Si vous lancez une deuxième fois `pnpm dev` pour la même application, une adresse s’affiche, mais les pages ne fonctionnent pas. Revenez au premier terminal ou arrêtez le processus avec `Ctrl+C`. Il faut aussi arrêter `pnpm dev` pour exécuter les commandes qui lisent la base, comme `pnpm action db-schema`.
+**`PGlite database directory "./data/pglite" is already owned by process`.** Un seul programme peut ouvrir la base de données locale. Si vous lancez une deuxième fois `pnpm dev` pour la même application, une adresse s’affiche, mais les pages ne fonctionnent pas. Revenez au premier terminal ou arrêtez le processus avec `Ctrl+C`. `pnpm action db-schema` et `pnpm action db-query` fonctionnent même lorsque `pnpm dev` est en cours d’exécution.
 
 **`Port 8080 was in use`.** Un autre programme utilise ce port. Utilisez l’adresse affichée dans le terminal.
 

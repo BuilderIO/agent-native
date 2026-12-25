@@ -20,6 +20,7 @@ import { gridcraftHighlights } from "./gridcraft";
 import { helioHighlights } from "./helio";
 import { hyperframesHighlights } from "./hyperframes";
 import { immichHighlights } from "./immich";
+import { kdenliveHighlights } from "./kdenlive";
 import { lightcraftHighlights } from "./lightcraft";
 import { mailcraftHighlights } from "./mailcraft";
 import { memosHighlights } from "./memos";
@@ -35,6 +36,7 @@ import { pdfcraftHighlights } from "./pdfcraft";
 import { photocraftHighlights } from "./photocraft";
 import { posthogHighlights } from "./posthog";
 import { rustyfilesHighlights } from "./rustyfiles";
+import { shotcutHighlights } from "./shotcut";
 import { solidcraftHighlights } from "./solidcraft";
 import { soundcraftHighlights } from "./soundcraft";
 import { squooshHighlights } from "./squoosh";
@@ -71,6 +73,7 @@ const highlights: Partial<Record<string, ReviewQuote[]>> = {
   helio: helioHighlights,
   hyperframes: hyperframesHighlights,
   immich: immichHighlights,
+  kdenlive: kdenliveHighlights,
   lightcraft: lightcraftHighlights,
   mailcraft: mailcraftHighlights,
   memos: memosHighlights,
@@ -86,6 +89,7 @@ const highlights: Partial<Record<string, ReviewQuote[]>> = {
   photocraft: photocraftHighlights,
   posthog: posthogHighlights,
   rustyfiles: rustyfilesHighlights,
+  shotcut: shotcutHighlights,
   solidcraft: solidcraftHighlights,
   soundcraft: soundcraftHighlights,
   squoosh: squooshHighlights,

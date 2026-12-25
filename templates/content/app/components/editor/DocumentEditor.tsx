@@ -151,6 +151,7 @@ import {
 import {
   mergeDocumentIntoDocumentCache,
   isDocumentUpdateConflict,
+  isDocumentUpdateDisplacedPreserved,
   isDocumentUpdatePreservationRequired,
   isDocumentUpdateSuperseded,
   patchDocumentCaches,
@@ -1780,6 +1781,17 @@ function readOnPageReturn(read: () => void) {
   };
 }
 
+function compareBodyRevisionTokens(
+  first: string | undefined,
+  second: string | undefined,
+): number | null {
+  if (!first || !second) return null;
+  const firstMatch = /^body:(0|[1-9]\d*):/.exec(first);
+  const secondMatch = /^body:(0|[1-9]\d*):/.exec(second);
+  if (!firstMatch || !secondMatch) return null;
+  return Number(firstMatch[1]) - Number(secondMatch[1]);
+}
+
 function adoptConfirmedSaveWatermarks({
   saved,
   savedAt,
@@ -1813,11 +1825,17 @@ function adoptConfirmedSaveWatermarks({
     };
   }
   if (updates.content !== undefined) {
-    lastSavedContentRef.current = {
-      content,
-      updatedAt: savedAt,
-      revision: saved?.revision,
-    };
+    const order = compareBodyRevisionTokens(
+      saved?.revision,
+      lastSavedContentRef.current.revision,
+    );
+    if (order === null || order >= 0) {
+      lastSavedContentRef.current = {
+        content,
+        updatedAt: savedAt,
+        ...(saved?.revision !== undefined ? { revision: saved.revision } : {}),
+      };
+    }
   } else if (
     (updates.title !== undefined || updates.icon !== undefined) &&
     saved?.content === lastSavedContentRef.current.content
@@ -4122,6 +4140,7 @@ function PageEditorSessionBody({
   const remoteSaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const convergedSaveAttemptRef = useRef<string | null>(null);
   const collabAwarenessRef = useRef<Awareness | null>(null);
+  const collabFromLocalCopyRef = useRef(false);
   const collabClientIdRef = useRef<number | null>(null);
   const bodyWritesThroughLiveCopyRef = useRef(false);
   const leaveLiveCopyRef = useRef<() => void>(() => {});
@@ -4639,6 +4658,7 @@ function PageEditorSessionBody({
     }
   }, [bodyUpdatesRefused, t]);
   collabAwarenessRef.current = awareness;
+  collabFromLocalCopyRef.current = collabFromLocalCopy;
   collabClientIdRef.current = ydoc?.clientID ?? null;
   const bodyHydrationPending = documentBodyHydrationIsPending(document);
   const bodyHydrationError =
@@ -5181,7 +5201,8 @@ function PageEditorSessionBody({
             return;
           } else if (
             isDocumentUpdateConflict(result) ||
-            isDocumentUpdatePreservationRequired(result)
+            isDocumentUpdatePreservationRequired(result) ||
+            isDocumentUpdateDisplacedPreserved(result)
           ) {
             const error = new Error(
               "The page changed before the latest edit could be saved.",
@@ -5675,7 +5696,8 @@ function PageEditorSessionBody({
         const confirmed =
           !isDocumentUpdateConflict(attested) &&
           !isDocumentUpdateSuperseded(attested) &&
-          !isDocumentUpdatePreservationRequired(attested);
+          !isDocumentUpdatePreservationRequired(attested) &&
+          !isDocumentUpdateDisplacedPreserved(attested);
         // The page already held this edit, as when a peer's save carried it,
         // so the attestation settles it as a written save would.
         if (confirmed) settleConfirmedEdit();
@@ -5694,6 +5716,7 @@ function PageEditorSessionBody({
       ) {
         const savedTitle = lastSavedTitleRef.current.title;
         let rebaseAttempt = 0;
+        const sent = { discarded: false };
         activeContentSavesRef.current += 1;
         let result;
         try {
@@ -5754,7 +5777,7 @@ function PageEditorSessionBody({
               editorSessionActiveRef.current,
             onMerge: (outcome) =>
               reportEditorMerge(documentId, "save_rebase", outcome),
-            persist: (nextContent, contentBase) => {
+            persist: async (nextContent, contentBase) => {
               const reusedAttemptId =
                 rebaseAttempt++ === 0 ? options.saveAttemptId : undefined;
               const saveAttemptId = reusedAttemptId ?? crypto.randomUUID();
@@ -5778,7 +5801,7 @@ function PageEditorSessionBody({
                   authoredContentIntent: options.authoredContentIntent,
                 });
               }
-              return persistDocumentUpdates(
+              const answer = await persistDocumentUpdates(
                 { ...updates, content: nextContent },
                 {
                   ...options,
@@ -5787,6 +5810,8 @@ function PageEditorSessionBody({
                   editorSnapshotContent: nextContent,
                 },
               );
+              sent.discarded = isDocumentUpdateSuperseded(answer);
+              return answer;
             },
           });
         } finally {
@@ -5822,7 +5847,11 @@ function PageEditorSessionBody({
           };
         }
         if (result.status === "superseded") {
-          return { contentPersisted: false, outcome: "superseded" };
+          return {
+            contentPersisted: false,
+            outcome: "superseded",
+            ...(sent.discarded ? { discarded: true } : {}),
+          };
         }
         if (result.status === "displaced-preserved") {
           // The server kept another writer's version of a block this typing
@@ -5832,14 +5861,13 @@ function PageEditorSessionBody({
           reportReconcileRef.current("conflict", localContentRef.current);
           return {
             contentPersisted: false,
+            outcome: "displaced_preserved",
             recoveryDraft: {
               title,
               content: result.localDraft,
-              baseContent: result.document.content,
-              baseUpdatedAt: result.document.updatedAt,
-              ...(result.document.revision !== undefined
-                ? { baseRevision: result.document.revision }
-                : {}),
+              baseContent: result.base.content,
+              baseUpdatedAt: result.base.updatedAt,
+              baseRevision: result.base.revision,
             },
           };
         }
@@ -5887,7 +5915,8 @@ function PageEditorSessionBody({
       if (
         isDocumentUpdateConflict(saved) ||
         isDocumentUpdateSuperseded(saved) ||
-        isDocumentUpdatePreservationRequired(saved)
+        isDocumentUpdatePreservationRequired(saved) ||
+        isDocumentUpdateDisplacedPreserved(saved)
       ) {
         return { contentPersisted: false };
       }
@@ -5923,17 +5952,25 @@ function PageEditorSessionBody({
         });
       }
       if (updates.content !== undefined) {
-        const sentIntent = options.authoredContentIntent;
-        authoredContentBaseRef.current.saved({
-          saved,
-          sentContent: options.editorSnapshotContent,
-          authoredOn: sentIntent
-            ? {
-                revision: sentIntent.baseRevision,
-                content: sentIntent.baseContent,
-              }
-            : null,
-        });
+        const order = compareBodyRevisionTokens(
+          saved.revision,
+          lastSavedContentRef.current.revision,
+        );
+        if (order === null || order >= 0) {
+          const sentIntent = options.authoredContentIntent;
+          authoredContentBaseRef.current.saved({
+            saved,
+            sentContent: options.editorSnapshotContent,
+            authoredOn: sentIntent
+              ? {
+                  ...(sentIntent.baseRevision !== undefined
+                    ? { revision: sentIntent.baseRevision }
+                    : {}),
+                  content: sentIntent.baseContent,
+                }
+              : null,
+          });
+        }
       }
       settleConfirmedEdit();
 
@@ -5987,14 +6024,26 @@ function PageEditorSessionBody({
       deferredReason: "conflict" | null,
       editorSessionId: string,
       editGeneration: number,
-      contentBase: DocumentContentBase = lastSavedContentRef.current,
+      contentBase?: DocumentContentBase,
       supersedable = false,
     ) => {
       // The hash is awaited, so take the base as it was when this draft was
       // written; a save can move the watermark meanwhile.
-      const base = { ...contentBase };
-      const baseContentHash = await documentContentHash(base.content);
+      // Reconciliation can retain the same draft again after observing the
+      // winner. The second write must not give those words a new base.
       const current = recoveryDraftRef.current;
+      const sameDraft =
+        current?.editorSessionId === editorSessionId &&
+        current.editGeneration === editGeneration &&
+        current.content === content;
+      const base = {
+        ...(sameDraft
+          ? current.contentBase
+          : (contentBase ?? lastSavedContentRef.current)),
+      };
+      if (sameDraft && current.deferredReason === "conflict")
+        deferredReason = "conflict";
+      const baseContentHash = await documentContentHash(base.content);
       const result = await updatePreviewDocumentDraftRef.current({
         operation: "upsert",
         documentId,
@@ -6411,7 +6460,10 @@ function PageEditorSessionBody({
                   snapshotChanged
                     ? localContentRef.current
                     : (recovery?.content ?? content),
-                  reason,
+                  result?.outcome === "displaced_preserved" ||
+                    result?.outcome === "pending_preservation"
+                    ? "conflict"
+                    : reason,
                   editorSessionId,
                   snapshotChanged
                     ? editorEditGenerationRef.current
@@ -6607,6 +6659,7 @@ function PageEditorSessionBody({
   useEffect(() => {
     if (document) tryReleaseCreationCollaborationRef.current();
   }, [document]);
+  const saveLiveContentRef = useRef<(live: string) => void>(() => undefined);
   retryPendingSaveRef.current = (result, pending) => {
     const currentRetryState = () => ({
       active: editorSessionActiveRef.current,
@@ -6633,6 +6686,18 @@ function PageEditorSessionBody({
         currentRetryState(),
       );
       if (!snapshot) return;
+      // The editor's text now holds another writer's too, which the pending
+      // edit's base says nothing about. It goes out as an edit of its own. A
+      // discarded draft keeps its generation, which the server holds back.
+      if (
+        !result.discarded &&
+        snapshot.contentObservationEpoch !== pending.contentObservationEpoch &&
+        snapshot.content !== pending.content &&
+        snapshot.content !== snapshot.contentBase.content
+      ) {
+        saveLiveContentRef.current(snapshot.content);
+        return;
+      }
       const retryPending = {
         ...pending,
         ...snapshot,
@@ -9268,6 +9333,12 @@ function PageEditorSessionBody({
     [editorCanEdit, queueEditorContentSave],
   );
 
+  const saveLiveContent = (live: string) => {
+    authoredContentBaseRef.current.edited(live);
+    queueEditorContentSave(live);
+  };
+  saveLiveContentRef.current = saveLiveContent;
+
   // Each collaborator saves the text it held when its own save fired, and the
   // server keeps only one of two overlapping saves. Once the editors have
   // converged, one of them saves what the document holds now so SQL, and
@@ -9304,8 +9375,7 @@ function PageEditorSessionBody({
       return;
     }
     convergedSaveAttemptRef.current = live;
-    authoredContentBaseRef.current.edited(live);
-    queueEditorContentSave(live);
+    saveLiveContent(live);
   };
   const saveConvergedRemoteContentRef = useRef(saveConvergedRemoteContent);
   saveConvergedRemoteContentRef.current = saveConvergedRemoteContent;
@@ -9314,8 +9384,7 @@ function PageEditorSessionBody({
   leaveLiveCopyRef.current = () => {
     const live = liveMarkdownRef.current;
     if (live === null || !canEditRef.current) return;
-    authoredContentBaseRef.current.edited(live);
-    queueEditorContentSave(live);
+    saveLiveContent(live);
   };
   useEffect(
     () => () => {
@@ -9355,11 +9424,16 @@ function PageEditorSessionBody({
   const handleRemoteSnapshotChange = useCallback(
     (content: string) => {
       liveMarkdownRef.current = content;
-      if (remoteSaveTimerRef.current) clearTimeout(remoteSaveTimerRef.current);
-      remoteSaveTimerRef.current = setTimeout(
-        () => saveConvergedRemoteContentRef.current(),
-        REMOTE_SAVE_SETTLE_MS,
-      );
+      // A page opened from this browser's saved copy catching up with the
+      // server is no one's change; whoever typed what it brings saves it.
+      if (!collabFromLocalCopyRef.current) {
+        if (remoteSaveTimerRef.current)
+          clearTimeout(remoteSaveTimerRef.current);
+        remoteSaveTimerRef.current = setTimeout(
+          () => saveConvergedRemoteContentRef.current(),
+          REMOTE_SAVE_SETTLE_MS,
+        );
+      }
       authoredContentBaseRef.current.observed(
         content,
         lastSavedContentRef.current,
@@ -9432,7 +9506,26 @@ function PageEditorSessionBody({
       localContentRef.current = result.content;
       setLocalContent(result.content);
       if (result.status === "merged") {
+        const order = compareBodyRevisionTokens(
+          result.serverRevision,
+          lastSavedContentRef.current.revision,
+        );
+        if (order === null || order >= 0) {
+          lastSavedContentRef.current = {
+            content: result.serverContent,
+            updatedAt:
+              documentContentRef.current === result.serverContent
+                ? (documentUpdatedAtRef.current ??
+                  lastSavedContentRef.current.updatedAt)
+                : lastSavedContentRef.current.updatedAt,
+            revision: result.serverRevision,
+          };
+        }
         authoredContentBaseRef.current.merged(result.serverRevision);
+        authoredContentBaseRef.current.observed(
+          result.content,
+          lastSavedContentRef.current,
+        );
         if (documentContentRef.current === result.serverContent) {
           void resolveReconcileAutomatically(
             {
@@ -10545,6 +10638,12 @@ function PageEditorSessionBody({
       );
       if (
         suggestion &&
+        editableSuggestionDraft({
+          suggestion,
+          currentUserEmail: session?.email,
+          canonicalContent: document.content,
+          canonicalRevision: canonicalSuggestionRevision(document, suggestion),
+        }) &&
         !startingSuggestionRef.current &&
         !queuedSuggestionDecisions(documentId).some((entry) =>
           entry.members.some((member) => member.id === suggestionId),
@@ -10583,6 +10682,7 @@ function PageEditorSessionBody({
       isSuggesting,
       prepareSuggestionDraftDocument,
       savedSuggestions,
+      session?.email,
       startSuggestionDraft,
       suggestionThreadOnPage,
     ],
@@ -13406,6 +13506,9 @@ function PageEditorSessionBody({
                                 replacesStoredBody={replacesStoredBody}
                                 collabSynced={
                                   collabEditorEnabled ? collabReady : true
+                                }
+                                collabFromLocalCopy={
+                                  collabEditorEnabled && collabFromLocalCopy
                                 }
                                 awareness={
                                   collabEditorEnabled ? awareness : null

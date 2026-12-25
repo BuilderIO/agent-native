@@ -12,7 +12,7 @@ description: "電子メール/パスワード、ソーシャル プロバイダ�
 認証は、認証サーバー プラグインの `autoMountAuth(app)` を介して自動的に構成されます。 3 つのモードがあります:
 
 - **デフォルト:** 送信メールの準備ができている場合は Better Auth の magic link を優先し、電子メール/パスワードをフォールバックとしてソーシャルプロバイダーとともに使用します。フォールバックを強制するには `AUTH_MAGIC_LINK=0` を設定します。
-- **リモート MCP OAuth:** Claude コードや ChatGPT コネクタなどの MCP ホスト用の標準 OAuth 2.1。
+- **リモート MCP OAuth:** Claude Code や ChatGPT コネクタなどの MCP ホスト用の標準 OAuth 2.1。
 - **カスタム:** `getSession` コールバック経由で独自の認証を取得します。
 
 <Diagram id="doc-block-76smlp" title={"1 回のセッションで 3 つの方法で"} summary={"ブラウザーの訪問者、MCP ホスト、およびカスタム プロバイダーはすべて、ダウンストリーム スコーピングが読み取る同じ AuthSession に解決されます。"}>
@@ -94,7 +94,7 @@ description: "電子メール/パスワード、ソーシャル プロバイダ�
 
 - `AGENT_NATIVE_DISABLE_AUTO_DEV_ACCOUNT=1` — 自動開発アカウントではなく、ローカル開発の通常のサインアップ ページを使用します。
 - `AUTH_DISABLED=true` — ログイン/サインアップを完全にスキップし、すべてのリクエストを 1 人の共有ユーザーとして実行します。ループバック (`localhost`) 上のローカル開発専用です。ホストされたプレビュー、デモ、本番環境では絶対に設定しないでください。
-- `AUTH_MODE=local` — CLI/エージェント ID (開発ユーザー `pnpm action` が実行される) にのみ影響します。これはブラウザのログイン バイパスではありません\*\*。
+- `AUTH_MODE=local` — CLI/エージェント ID (開発ユーザー `pnpm action` が実行される) にのみ影響します。これはブラウザのログイン バイパスでは**ありません**。
 
 <Callout id="doc-block-18jli2j" tone="warning">
 

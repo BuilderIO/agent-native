@@ -3,7 +3,18 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const midjourneyAlternatives: AlternativesGuide = {
   slug: "midjourney",
-  lead: "Midjourney can turn a sentence into a picture you’d happily frame. ComfyUI can do it for free on your own computer, but you have to put the pieces together yourself. **One gives you a beautiful surprise. The other gives you the recipe.**",
+  credits: [
+    {
+      text: "Midjourney pictures: Chikorita made the panorama and the cub with an older version, Midjourney 4. Dennis Sylvester Hurd shared the finished town image.",
+    },
+    {
+      text: "InvokeAI pictures: We made both on a Mac in InvokeAI (Apache-2.0) with the Juggernaut XL v9 SDXL model. For the first, we asked for a blue enamel kettle in soft window light. The second starts from another kettle picture we made. We painted a mask and asked for a white ceramic bowl with lemons. The AI-generated preview is showing, but we hadn’t pressed “Accept to layer” yet.",
+    },
+    {
+      text: "ComfyUI picture: No AI model is used here.",
+    },
+  ],
+  lead: "Midjourney can turn a sentence into a picture you’d happily frame. **InvokeAI** and **ComfyUI** make pictures for free on your own computer. InvokeAI gives you a form to fill in. ComfyUI shows you every step and lets you change it. **How much do you want to set up yourself?**",
   original: {
     intro:
       "Describe the scene in a sentence and let Midjourney fill in the details.",
@@ -12,19 +23,6 @@ export const midjourneyAlternatives: AlternativesGuide = {
     good: "**You can start with a vague idea.** Try “a blue enamel kettle in soft window light.” You don’t have to set up a model first.",
     bad: "**Getting one exact detail right can take several tries.** A reference picture gives Midjourney inspiration. We haven’t tested how closely it follows one.",
     slides: [
-      {
-        src: "/store-preview/guides/midjourney/garden-town-midjourney.webp",
-        alt: "Finished Midjourney image of a riverside town with glass domes and hanging gardens",
-        caption:
-          "Dennis Sylvester Hurd shared this finished Midjourney image. Look at the gardens spilling over the balconies along the river.",
-        credit: {
-          text: "Dennis Sylvester Hurd, CC0",
-          href: "https://commons.wikimedia.org/wiki/File:%27The_Neighbourhood%27_scifi_burough_by_AI.jpg",
-          license: "https://creativecommons.org/publicdomain/zero/1.0/",
-        },
-        width: 2048,
-        height: 1024,
-      },
       {
         src: "/store-preview/guides/midjourney/castle-midjourney.webp",
         alt: "Finished Midjourney image of a castle on a wooded hill at sunset",
@@ -37,6 +35,18 @@ export const midjourneyAlternatives: AlternativesGuide = {
         },
         width: 1728,
         height: 864,
+      },
+      {
+        src: "/store-preview/guides/midjourney/garden-town-midjourney.webp",
+        alt: "Finished Midjourney image of a riverside town with glass domes and hanging gardens",
+        caption: "Dennis Sylvester Hurd shared this finished Midjourney image.",
+        credit: {
+          text: "Dennis Sylvester Hurd, CC0",
+          href: "https://commons.wikimedia.org/wiki/File:%27The_Neighbourhood%27_scifi_burough_by_AI.jpg",
+          license: "https://creativecommons.org/publicdomain/zero/1.0/",
+        },
+        width: 2048,
+        height: 1024,
       },
       {
         src: "/store-preview/guides/midjourney/bear-midjourney.webp",
@@ -127,30 +137,109 @@ export const midjourneyAlternatives: AlternativesGuide = {
     },
   },
   apps: {
+    invokeai: {
+      intro:
+        "A free, open-source picture maker that runs on your own computer, with a form for making pictures and a canvas for fixing them.",
+      unique:
+        "Every picture keeps its own settings inside the file. **Recall all brings back its model, words and starting number**, ready to change one thing.",
+      good: "**You start from a form, not a wiring diagram.** Pick a model, write the prompt and set the size, then press Invoke. Its Model Manager installs a starter model for you.",
+      bad: "**There is still a model to download first.** Until a model that can generate is installed, InvokeAI cannot make a picture for you. A starter bundle installs in one click, but large models take a while.",
+      slides: [
+        {
+          src: "/store-preview/guides/midjourney/kettle-invokeai.webp",
+          alt: "InvokeAI with a prompt and size settings on the left, a picture of a blue kettle on a wooden table in the middle and a gallery on the right",
+          caption:
+            "We asked InvokeAI for a blue enamel kettle in soft window light. It made this picture on a Mac with the Juggernaut XL v9 model.",
+          width: 1920,
+          height: 960,
+        },
+        {
+          src: "/store-preview/guides/midjourney/invoke-inpaint.webp",
+          alt: "InvokeAI’s canvas with a blue kettle and a white bowl of lemons on a wooden table, two inpaint masks in the layer list and an Accept to layer button",
+          width: 2032,
+          height: 1073,
+        },
+      ],
+      review: {
+        intro:
+          "**It reads more like a form to fill in than a diagram to wire up.**",
+        good: [
+          "**You can fix one part of a picture.** Paint a mask over the corner that looks wrong, describe what belongs there, and accept the result to a new layer. Everything outside the mask is kept.",
+          "**You can pick up an old picture where you left off.** InvokeAI stores the settings used to make each picture inside the file, so Recall all can restore its model, words, starting number and size, even from a downloaded copy.",
+          "**Client work can stay on your computer.** With a local model, prompts and pictures stay on your machine, and the internet is needed only to download the model.",
+        ],
+        bad: [
+          "**Expect a sign-in on your own computer.** Version 7 asks for a local administrator account by default. The account stays on your own server, and the email can be left empty.",
+          "**Your computer sets the pace.** All Apple silicon Macs work, with 16 GB or more of memory recommended, and larger models need more. Its makers call its new video feature a prototype.",
+          "**A style file is yours to add.** Midjourney can build a look from pictures you rank. In InvokeAI you add a small style file, called a concept or LoRA, a small add-on that copies a look, made for your model family.",
+        ],
+        questions: [
+          {
+            q: "Can I run the same steps on many pictures at once?",
+            a: "Yes. A workflow can repeat the same group of steps for every item in a collection, such as every image a detector finds, or try several starting numbers one item at a time.",
+            sources: [
+              [
+                "InvokeAI on loop nodes in workflows",
+                "https://github.com/invoke-ai/InvokeAI/blob/v7.0.1/docs/src/content/docs/Users%20Guide/08.Workflows/loop-nodes.mdx#L9",
+              ],
+            ],
+          },
+          {
+            q: "Do I need an account for InvokeAI?",
+            a: "Version 7 asks you to create a local administrator account the first time you open it, and then to sign in with a username or email and a password. The account lives on your own server, not with a provider, and the email can be left empty. Its makers also describe a single-user mode you can return to.",
+            sources: [
+              [
+                "InvokeAI installation",
+                "https://github.com/invoke-ai/InvokeAI/blob/v7.0.1/docs/src/content/docs/start-here/installation.mdx#L52",
+              ],
+              [
+                "Upgrading to InvokeAI 7",
+                "https://github.com/invoke-ai/InvokeAI/blob/v7.0.1/docs/src/content/docs/start-here/upgrading.mdx#L16-L26",
+              ],
+            ],
+          },
+          {
+            q: "Where do a picture’s settings go when I save it?",
+            a: "They travel inside the file. Every InvokeAI picture stores the settings used to make it inside the file itself, so the words and settings come with it when you download it, and Recall all can bring them back.",
+            sources: [
+              [
+                "InvokeAI on recalling settings from a picture",
+                "https://github.com/invoke-ai/InvokeAI/blob/v7.0.1/docs/src/content/docs/Users%20Guide/06.Gallery/gallery-reference.mdx#L83",
+              ],
+            ],
+          },
+          {
+            q: "Can InvokeAI make a picture larger?",
+            a: "Yes. Its Upscale panel enlarges an image with an upscaler model first. In Refine mode, a main model then runs a short pass over the result to add detail that fits your prompt.",
+            sources: [
+              [
+                "InvokeAI upscaling",
+                "https://github.com/invoke-ai/InvokeAI/blob/v7.0.1/docs/src/content/docs/Users%20Guide/04.Image%20Generation/upscale.mdx#L21",
+              ],
+            ],
+          },
+        ],
+      },
+    },
     comfyui: {
       intro:
         "A free, open-source app that lets you choose the model and connect the steps that turn your words into a picture.",
       unique:
         "A PNG from ComfyUI can remember how it was made. **Drag it back onto the canvas to reopen the recipe**, ready to change.",
       good: "**You can reuse the work.** Once you’ve settled on a size for your shop’s product photos, use the same steps for the next delivery. With a local model you can work offline, too.",
-      bad: "**There’s more to set up.** To make pictures from words in the Store edition, you supply the model files. A single download can take several gigabytes.",
+      bad: "**There’s more to set up.** To make pictures from words in the Agent-Native version, you supply the model files. A single download can take several gigabytes.",
       slides: [
         {
-          src: "/store-preview/apps/comfyui.webp",
-          alt: "A list of finished pictures in ComfyUI beside the connected steps that made one, a purple bottle",
-          caption:
-            "Each box in ComfyUI is one step. The lines carry the work from the model and the words to the finished picture.",
-          width: 1200,
-          height: 952,
-          credit: {
-            text: "Picture: ComfyUI’s tutorials",
-            href: "https://docs.comfy.org/",
-          },
+          src: "/store-preview/apps/comfyui-butterfly-2.webp",
+          alt: "ComfyUI’s resize step beside the smaller butterfly photo",
+          caption: "No AI model is used here.",
+          width: 2880,
+          height: 1800,
         },
       ],
       review: {
         intro:
-          "ComfyUI looks like a wiring diagram. You type your words in one box, choose the model in another and set the size in a third. **Follow the lines to see how the picture comes together.**",
+          "ComfyUI looks like a wiring diagram. **Follow the lines to see how the picture comes together.**",
         good: [
           "**You can fix one thing at a time.** If the picture needs to fit a tall book cover, change the dimensions and leave the words and model alone.",
           "**You can bring your own style.** One user made a comic with a model trained on their own drawings.",
@@ -236,14 +325,58 @@ export const midjourneyAlternatives: AlternativesGuide = {
       },
     },
   },
+  outside: [
+    {
+      id: "invokeai",
+      name: "InvokeAI",
+      icon: "invokeai.png",
+      href: "https://invoke.ai/",
+      action: "Visit InvokeAI",
+    },
+  ],
   compatibility: {
     heading: "Can you bring your Midjourney pictures with you?",
-    body: "Yes, as finished pictures. **Keep the prompt as well as the picture.** You can edit a Midjourney download in ComfyUI, but you’ll have to build the recipe yourself. Even with the same words, a different model can give you a different look.\n\nA ComfyUI PNG can carry its recipe inside it. If you share one, the recipient may be able to see your settings too.",
+    table: {
+      takeaway:
+        "Bring the prompt and settings with the picture, and expect to rebuild the steps in the new tool.",
+      columns: [
+        "Finished Midjourney picture",
+        "Pictures you make in the new app",
+        "What to expect",
+      ],
+      rows: [
+        {
+          app: "InvokeAI",
+          cells: [
+            { status: "partial", text: "Editable as a picture" },
+            {
+              status: "partial",
+              text: "Settings stored in the file (documentation)",
+            },
+            "Recall all works on pictures made in InvokeAI, not on Midjourney downloads. A different model can give a different look with the same words.",
+          ],
+        },
+        {
+          app: "ComfyUI",
+          cells: [
+            { status: "partial", text: "Editable as a picture" },
+            {
+              status: "partial",
+              text: "PNG can carry its recipe (documentation)",
+            },
+            "Drag a PNG made in ComfyUI back onto the canvas to reopen its steps. You’ll still need the models and add-ons it uses.",
+          ],
+        },
+      ],
+      caption:
+        "A finished Midjourney picture doesn’t contain a workflow to edit and send back.",
+    },
+    body: "**Keep the prompt as well as the picture.** If you share an InvokeAI or ComfyUI file, the recipient may be able to see the settings stored inside it.",
     evidence: {
       label: "How ComfyUI saves a workflow",
       href: "https://docs.comfy.org/basic-concepts/workflow",
     },
   },
   overview:
-    "In Midjourney you write a sentence and pick from the results. In ComfyUI you can see each step, from the first words to the finished file. **That’s more to learn, and it’s also why you can change just one thing.**",
+    "In Midjourney you write a sentence and pick from the results. In InvokeAI you fill in a panel and fix parts of the picture on a canvas. In ComfyUI you can see each step, from the first words to the finished file. **InvokeAI is the gentler first step on your own computer. ComfyUI gives you more to change, and more to learn.**",
 };

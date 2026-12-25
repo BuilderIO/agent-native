@@ -1111,6 +1111,8 @@ export default {
     outsideSelection_other: "智能体更改了所选范围之外的 {{count}} 个文件",
   },
   designEditor: {
+    outOfDate: "已过时",
+    reload: "重新加载",
     standaloneHtmlDescription: "一个 HTML 文件；外部资源可能需要网络连接。",
     livePreview: {
       share: "分享实时预览",
@@ -2227,6 +2229,16 @@ export default {
       "agent-structural-edit": "结构移动需要代理",
     },
     toasts: {
+      reloadBlockedByLocalDelete:
+        "无法重新加载：你删除了此屏幕上的元素，因此你的编辑保持原样。",
+      reloadBlockedByLocalDuplicate:
+        "无法重新加载：你在此屏幕上复制或添加了元素，因此你的编辑保持原样。",
+      reloadBlockedByPageConflict:
+        "无法重新加载：你和较新的更改都编辑了页面级内容（例如样式），因此你的编辑保持原样。",
+      reloadNeedsManualMerge:
+        "无法重新加载：较新的更改添加或删除了元素，因此你的编辑保持不变。",
+      reloadReplacedAgentChanges:
+        "你的编辑替换了智能体在以下元素上的更改：{{elements}}",
       codingHandoffError: "无法创建编码交接",
       unknownCollaborator: "协作者",
       supersededVisualEditSuggestion:
@@ -3304,6 +3316,7 @@ export default {
     banner: {
       starting: "正在启动你的应用…",
       buildFailed: "无法构建你的应用",
+      buildTimedOut: "应用没有响应。更改可能仍会生效；再次构建前请检查实时画面",
       retry: "重试",
     },
     setup: {

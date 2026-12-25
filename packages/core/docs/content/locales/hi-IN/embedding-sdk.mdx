@@ -26,7 +26,7 @@ Agent-Native को मौजूदा उत्पाद में एम्ब
   </div>
   <div class="diagram-panel center" data-rough>
     <strong>Agent-Native sidecar</strong
-    ><small class="diagram-muted">टिकाऊ चैट · ऐप स्थिति · एक्सटेंशन</small>
+    ><small class="diagram-muted">टिकाऊ चैट · ऐप स्थिति · ऐक्शन</small>
   </div>
   <div class="diagram-arrow diagram-muted" aria-hidden="true">&rarr;</div>
   <div class="diagram-box" data-rough>
@@ -66,14 +66,14 @@ Agent-Native को मौजूदा उत्पाद में एम्ब
 अधिकांश SaaS होस्ट के लिए, **पूर्ण एम्बेडेड रनटाइम का उपयोग करें** - सर्वर प्लगइन
 `createAgentNativeEmbeddedPlugin` प्लस `<AgentNativeEmbedded>` क्लाइंट
 घटक. यह अनुशंसित डिफ़ॉल्ट है: यह संपूर्ण फ़्रेमवर्क का पुन: उपयोग करता है
-(actions, SQL-समर्थित ऐप स्थिति, एक्सटेंशन, ब्राउज़र-सत्र उपकरण) और देता है
+(actions, SQL-समर्थित ऐप स्थिति, ब्राउज़र-सत्र उपकरण) और देता है
 एजेंट उस पेज को देखने और संचालित करने की क्षमता रखता है जिसे उपयोगकर्ता पहले से ही उपयोग कर रहा है।
 
 होस्ट अपने मौजूदा ऐप में Agent-Native सर्वर रूट को माउंट करता है, उसे पास करता है
 उपयोगकर्ता ने Agent-Native में लॉग-इन किया, और उत्पाद UI में React साइडबार प्रस्तुत किया।
 Agent-Native होस्ट परिनियोजन, होस्ट सत्र और कॉन्फ़िगर का उपयोग करता है
 `DATABASE_URL` अपनी स्वयं की फ्रेमवर्क तालिकाओं को प्रबंधित करने के लिए: चैट थ्रेड, सेटिंग्स,
-एप्लिकेशन स्थिति, एक्सटेंशन, एक्सटेंशन डेटा, रहस्य, ब्राउज़र सत्र, और
+एप्लिकेशन स्थिति, रहस्य, ब्राउज़र सत्र, और
 क्रिया मार्ग.
 
 ```bash
@@ -163,7 +163,7 @@ export function BuilderAppShell({ children, content, editor }) {
 }
 ```
 
-यह मोड अनुशंसित डिफ़ॉल्ट है क्योंकि यह पूर्ण ढांचे का पुन: उपयोग करता है: बैकएंड actions को `/_agent-native/actions` के तहत माउंट किया गया है, एजेंट उसी actions को UI के रूप में कॉल कर सकता है, उपयोगकर्ता द्वारा बनाए गए एक्सटेंशन SQL में संग्रहीत हैं, `extensionData` टिकाऊ है और उपयोगकर्ता/ऑर्ग स्कोप्ड है, और ब्राउज़र-सत्र उपकरण बैकएंड एजेंट को वर्तमान में खुले का निरीक्षण या संचालन करने देते हैं टैब.
+यह मोड अनुशंसित डिफ़ॉल्ट है क्योंकि यह पूर्ण ढांचे का पुन: उपयोग करता है: बैकएंड actions को `/_agent-native/actions` के तहत माउंट किया गया है, एजेंट उन्हीं actions को कॉल कर सकता है जिन्हें UI कॉल करता है, और ब्राउज़र-सत्र उपकरण बैकएंड एजेंट को वर्तमान में खुले टैब की जाँच या उसे नियंत्रित करने देते हैं।
 
 होस्ट प्रमाणीकरण सर्वर-साइड है। सत्य के स्रोत के रूप में ब्राउज़र से पहचान को पारित न करें; होस्ट के अनुरोध/सत्र ऑब्जेक्ट या अल्पकालिक सर्वर-सत्यापित टोकन का उपयोग करें। यदि होस्ट ईमेल को उजागर नहीं करता है, तो एक स्थिर `userId` लौटाएं और Agent-Native इसे स्वामी कुंजी के रूप में उपयोग करेगा।
 
@@ -188,11 +188,10 @@ export default createAgentNativeEmbeddedPlugin({
 उपरोक्त बैटरी-शामिल प्लगइन सुखद मार्ग है। इनमें से किसी एक तक पहुंचें
 केवल तभी जब यह आपकी स्थिति के लिए बेहतर अनुकूल हो:
 
-| मोड                             | इसका उपयोग तब करें जब                                                                                                        | पैकेज                                       |
-| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| **एंबेडेडऐप पिकर**              | एक केंद्रित आईफ्रेम (एसेट पिकर, फॉर्म बिल्डर, अनुमोदन पैनल) के रूप में एक पूर्ण Agent-Native ऐप लॉन्च करना।                  | `@agent-native/embedding`                   |
-| **`<AgentNative>` होस्ट ब्रिज** | स्टैंडअलोन साइडकार ऐप्स या क्रॉस-ओरिजिन आईफ्रेम जो पेज संदर्भ और क्लाइंट actions को मैन्युअल रूप से वायर करते हैं।           | `@agent-native/core/client`                 |
-| **पोर्टेबल एक्सटेंशन**          | जब SaaS के पास पहले से ही एक्सटेंशन स्टोरेज/अनुमोदन हो तो होस्ट उपयोगकर्ताओं को सैंडबॉक्स वाले मिनी-ऐप बनाने की अनुमति देना। | `@agent-native/core/client` एक्सटेंशन स्लॉट |
+| मोड                             | इसका उपयोग तब करें जब                                                                                              | पैकेज                       |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------ | --------------------------- |
+| **एंबेडेडऐप पिकर**              | एक केंद्रित आईफ्रेम (एसेट पिकर, फॉर्म बिल्डर, अनुमोदन पैनल) के रूप में एक पूर्ण Agent-Native ऐप लॉन्च करना।        | `@agent-native/embedding`   |
+| **`<AgentNative>` होस्ट ब्रिज** | स्टैंडअलोन साइडकार ऐप्स या क्रॉस-ओरिजिन आईफ्रेम जो पेज संदर्भ और क्लाइंट actions को मैन्युअल रूप से वायर करते हैं। | `@agent-native/core/client` |
 
 निचले स्तर का `@agent-native/embedding` पैकेज उजागर करता है:
 
@@ -499,127 +498,6 @@ export function SidecarRuntime() {
 बैकएंड actions किसी भी चीज़ के लिए डिफ़ॉल्ट होना चाहिए जो रिफ्रेश, बंद ब्राउज़र, पुनः प्रयास, या एकीकरण-ट्रिगर रन से बचे रहना चाहिए। वे साइडकार ऐप के सामान्य Agent-Native एक्शन/टूल लेयर से संबंधित हैं, जहां एजेंट उन्हें चैट, ऑटोमेशन, Slack/टेलीग्राम/ईमेल इंटीग्रेशन और बैकग्राउंड जॉब्स से कॉल कर सकता है।
 
 क्लाइंट actions एक ब्राउज़र टैब के लिए एक लाइव ब्रिज है। होस्ट उन्हें `source: "client"` और `availability: "browser-session"` के साथ विज्ञापित करता है, और साइडकार को उस अभिव्यक्ति को अस्थायी मानना ​​चाहिए। मार्ग या चयन बदलने पर actions को पुनः सूचीबद्ध करें, और टैब गायब होने पर बैकएंड actions पर वापस आएँ।
-
-### पोर्टेबल एक्सटेंशन
-
-> जब आप Agent-Native को प्रबंधित करना चाहते हैं तो बैटरी-शामिल प्लगइन को प्राथमिकता दें
-> एक्सटेंशन परिभाषाएँ, अनुमोदन, भंडारण, और एजेंट-निर्मित एक्सटेंशन। उपयोग करें
-> नीचे पोर्टेबल स्लॉट केवल तभी जब SaaS के पास पहले से ही वे चिंताएँ हों।
-
-SDK उपयोगकर्ता-परिभाषित एक्सटेंशन का भी समर्थन करता है: सैंडबॉक्स्ड अल्पाइन.जेएस मिनी-ऐप्स जिन्हें एक होस्ट SaaS नामित स्लॉट में प्रस्तुत कर सकता है। इसका उपयोग तब करें जब ग्राहक एजेंट द्वारा उपयोग की जाने वाली उसी क्रिया/संदर्भ सतह पर अपने स्वयं के छोटे पैनल, कैलकुलेटर, डैशबोर्ड या वर्कफ़्लो सहायक बनाना चाहता है।
-
-```tsx
-import {
-  AgentNativeExtensionSlot,
-  createHttpAgentNativeExtensionStorage,
-  defineClientAction,
-} from "@agent-native/core/client/host";
-const storage = createHttpAgentNativeExtensionStorage({
-  endpoint: "/api/agent-native/extensions/storage",
-  headers: () => ({ Authorization: `Bearer ${sessionToken()}` }),
-});
-
-const actions = [
-  defineClientAction({
-    name: "list-at-risk-customers",
-    description: "List customers currently at risk",
-    schema: { type: "object", properties: {} },
-    run: () => crmApi.customers.list({ status: "at-risk" }),
-  }),
-];
-
-const customerHealthExtension = {
-  id: "customer-health",
-  name: "Customer health",
-  description: "Shows at-risk customers and quick notes.",
-  manifest: {
-    slots: ["crm.customer.sidebar"],
-    requestedActions: ["list-at-risk-customers"],
-    requestedCommands: ["openResource", "refreshData"],
-    storageScopes: ["user", "org"],
-  },
-  content: `
-    <div x-data="{
-      customers: [],
-      note: '',
-      async init() {
-        this.customers = await appAction('list-at-risk-customers', {})
-        const row = await extensionData.get('notes', slotContext.customerId, { scope: 'user' })
-        this.note = row?.data?.text || ''
-      },
-      async save() {
-        await extensionData.set('notes', slotContext.customerId, { text: this.note }, { scope: 'user' })
-        await agentNative.refresh({ customerId: slotContext.customerId })
-      }
-    }" x-init="init()" class="space-y-3">
-      <textarea class="w-full rounded-md border bg-background p-2" x-model="note"></textarea>
-      <button class="rounded-md bg-primary px-3 py-2 text-primary-foreground" @click="save()">Save</button>
-    </div>
-  `,
-};
-
-export function CustomerSidebar({ customer, userExtensions }) {
-  return (
-    <AgentNativeExtensionSlot
-      id="crm.customer.sidebar"
-      extensions={[customerHealthExtension, ...userExtensions]}
-      context={{ customerId: customer.id, plan: customer.plan }}
-      actions={actions}
-      storage={storage}
-      storageContext={{
-        userId: currentUser().id,
-        organizationId: currentOrganization().id,
-      }}
-      getContext={() => ({
-        resource: { type: "customer", id: customer.id, name: customer.name },
-      })}
-      commands={{
-        refreshData: async () => queryClient.invalidateQueries(),
-      }}
-    />
-  );
-}
-```
-
-मेनिफेस्ट इंस्टॉल अनुबंध है। जब `requestedActions`, `requestedCommands`, या `storageScopes` मौजूद होते हैं, तो iframe अनुरोध एक्शन ब्रिज या स्टोरेज एडाप्टर तक पहुंचने से पहले SDK उन्हें होस्ट में लागू करता है। जब `slots` मौजूद होता है, तो `AgentNativeExtensionSlot` केवल मिलान स्लॉट में एक्सटेंशन प्रस्तुत करता है। होस्ट अभी भी `allowedActions`, `allowedCommands`, और `allowedStorageScopes` के साथ प्रति स्लॉट नीति को ओवरराइड कर सकते हैं।
-
-एक एक्सटेंशन सादा HTML है। आईफ़्रेम रनटाइम मिनी-ऐप को समान सुरक्षित ब्रिज प्रिमिटिव प्रदान करता है:
-
-```html
-<div
-  x-data="{ customers: [], async init() { this.customers = await appAction('list-at-risk-customers', {}) } }"
-  x-init="init()"
->
-  <template x-for="customer in customers" :key="customer.id">
-    <button
-      class="block w-full rounded-md px-3 py-2 text-left hover:bg-muted"
-      x-text="customer.name"
-      @click="agentNative.command('openResource', { type: 'customer', id: customer.id })"
-    ></button>
-  </template>
-</div>
-```
-
-iframe के अंदर उपलब्ध ग्लोबल्स:
-
-| सहायक                          | उद्देश्य                                                                |
-| ------------------------------ | ----------------------------------------------------------------------- |
-| `appAction(name, args)`        | होस्ट-घोषित कार्रवाई चलाएँ।                                             |
-| `agentNative.context()`        | वर्तमान होस्ट पेज, संसाधन, स्लॉट और उपयोगकर्ता डेटा पढ़ें।              |
-| `agentNative.command(name, p)` | होस्ट को नेविगेट करने, रीफ्रेश करने, रीमाउंट करने या खोलने के लिए कहें। |
-| `agentNative.refresh(payload)` | `refreshData` के लिए शॉर्टकट।                                           |
-| `extensionData.*`              | होस्ट एडॉप्टर के माध्यम से एक्सटेंशन-स्थानीय डेटा जारी रखें।            |
-
-डिफ़ॉल्ट रूप से, `extensionData` ब्राउज़र `localStorage` का उपयोग करता है, जो प्रोटोटाइप और स्थानीय विजेट के लिए उपयोगी है। प्रोडक्शन SaaS होस्ट को बैकएंड-समर्थित `storage` एडाप्टर पास करना चाहिए ताकि उपयोगकर्ता और संगठन का स्कोप्ड एक्सटेंशन डेटा टिकाऊ, ऑडिट योग्य और ऐप की अनुमतियों द्वारा नियंत्रित हो। जेनेरिक HTTP एडाप्टर `{ operation, extensionId, slotId, collection, id, data, options, context }` की तरह POST बॉडी भेजता है और सीधे `{ result }` या परिणाम JSON की अपेक्षा करता है।
-
-यह पोर्टेबल SDK परत फ्रेमवर्क के अंतर्निहित SQL-समर्थित एक्सटेंशन स्टोर से अलग है। Agent-Native ऐप में, मौजूदा `ExtensionSlot`/`EmbeddedExtension` घटकों और `create-extension` क्रिया का उपयोग करें। होस्ट किए गए SaaS एम्बेडिंग परिदृश्य में, `createAgentNativeEmbeddedPlugin()` प्लस `AgentNativeEmbedded` को प्राथमिकता दें, जब आप चाहते हैं कि Agent-Native बॉक्स से बाहर एक्सटेंशन परिभाषाओं, अनुमोदन, भंडारण और एजेंट-निर्मित एक्सटेंशन को प्रबंधित करे। `AgentNativeExtensionSlot` का उपयोग केवल तभी करें जब SaaS के पास पहले से ही एक्सटेंशन परिभाषाएँ, अनुमोदन, बाज़ार, भंडारण और बिलिंग हो।
-
-सुरक्षा मॉडल:
-
-- एक्सटेंशन आईफ्रेम को `allow-same-origin` के बिना सैंडबॉक्स किया गया है; मिनी-ऐप मूल DOM, कुकीज़, या ऐप रनटाइम को सीधे नहीं पढ़ सकता है।
-- एक्सटेंशन केवल actions और होस्ट और एक्सटेंशन मेनिफेस्ट द्वारा अनुमत कमांड को कॉल कर सकते हैं।
-- जोखिम भरे actions को `destructive` या `requiresApproval` सेट करना चाहिए ताकि होस्ट अनुमोदन प्रवाह दिखा सके।
-- उपयोगकर्ता द्वारा लिखित एक्सटेंशन HTML को अविश्वसनीय मानें। उपयोगकर्ता/संगठन द्वारा मार्केटप्लेस इंस्टॉल, लॉग एक्शन उपयोग और स्कोप बैकएंड स्टोरेज की समीक्षा करें।
 
 ### सत्र और टैब
 

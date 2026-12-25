@@ -261,14 +261,16 @@ export const openclawMods: readonly LocalWebMod[] = [
   {
     id: "prompt-preflight",
     name: "Check before sending",
-    description: "Spot a risky action in your prompt before it runs.",
+    description:
+      "Review warnings about risky commands in your prompt before you send it.",
     style: promptPreflightStyle,
     script: promptPreflightScript,
   },
   {
     id: "session-brief-export",
     name: "Copy a handoff",
-    description: "Take a clean summary of this session into another workspace.",
+    description:
+      "Copy excerpts from your first request and latest messages into an editable handoff.",
     style: sessionBriefStyle,
     script: sessionBriefScript,
   },

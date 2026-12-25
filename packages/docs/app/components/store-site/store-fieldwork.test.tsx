@@ -1,11 +1,19 @@
 // @vitest-environment jsdom
-import { render, cleanup, within } from "@testing-library/react";
+import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
+import {
+  cleanup,
+  render as testingRender,
+  within,
+} from "@testing-library/react";
+import type { ReactNode } from "react";
 import { afterEach, assert, it, expect } from "vitest";
 
+import { docsI18nCatalog } from "../../i18n";
 import {
   recordedFieldwork,
   storeFieldwork,
 } from "../../lib/store-fieldwork.server";
+import { guideScores } from "../../lib/store-report.server";
 import { guideData } from "./guides/comparisons";
 import { alternatives } from "./store-alternatives-data";
 import { UserFeedback } from "./store-community";
@@ -20,6 +28,14 @@ import {
 
 afterEach(cleanup);
 
+function render(ui: ReactNode) {
+  return testingRender(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      {ui}
+    </AgentNativeI18nProvider>,
+  );
+}
+
 it("gives an app with only bug reports no bar and no grade", () => {
   // oracle-change: RustyFiles now has user reports, so this uses an app with bug reports alone.
   const item = { name: "Example", sources: [], bugReports: { GitHub: 5 } };
@@ -28,7 +44,8 @@ it("gives an app with only bug reports no bar and no grade", () => {
   );
   // oracle-change: Bug reports no longer count as user feedback, so the block says so.
   // oracle-change: Our search missed real posts, so we no longer say an app has too few reports.
-  expect(v.getByText("Still collecting reports")).toBeTruthy();
+  // oracle-change: The block now says how many reports a grade needs.
+  expect(v.getByText("A grade needs 40 reports.")).toBeTruthy();
   // oracle-change: Support totals stay hidden until the feedback bar appears.
   expect(v.queryByText(/bug reports on GitHub/)).toBeNull();
   expect(v.queryByRole("img")).toBeNull();
@@ -37,9 +54,10 @@ it("gives an app with only bug reports no bar and no grade", () => {
   );
 });
 
-it("shows feedback sources, accessible counts and support totals starting at 20", async () => {
+// oracle-change: Steve approved showing the counts from the first report on, on December 24, 2026.
+it("shows feedback sources, accessible counts and support totals from the first report on", async () => {
   const { feedbackMarkdown } = await import("./store-community-data");
-  function show(total: number) {
+  for (const total of [3, 19, 20]) {
     const reports = {
       name: "Example",
       sources: [
@@ -53,23 +71,18 @@ it("shows feedback sources, accessible counts and support totals starting at 20"
     const view = render(
       <UserFeedback id="reports" name={reports.name} reports={reports} />,
     );
-    return { view, markdown: feedbackMarkdown(reports) };
-  }
-  const small = show(19);
-  expect(small.view.queryByRole("img")).toBeNull();
-  for (const text of [small.view.container.textContent, small.markdown])
-    expect(text).not.toMatch(
-      /Hacker News|GitHub|19 reports|positive|mixed|negative/,
+    expect(view.getByRole("img").getAttribute("aria-label")).toBe(
+      total - 3 + " positive, 1 mixed, 2 negative",
     );
-  cleanup();
-  const visible = show(20);
-  expect(visible.view.getByRole("img").getAttribute("aria-label")).toBe(
-    "17 positive, 1 mixed, 2 negative",
-  );
-  for (const text of [visible.view.container.textContent, visible.markdown]) {
-    expect(text).toContain("20 reports");
-    expect(text).toContain("Hacker News");
-    expect(text).toContain("7 bug reports on GitHub");
+    for (const text of [
+      view.container.textContent,
+      feedbackMarkdown(reports),
+    ]) {
+      expect(text).toContain(total + " reports");
+      expect(text).toContain("Hacker News");
+      expect(text).toContain("7 bug reports on GitHub");
+    }
+    cleanup();
   }
 });
 
@@ -172,6 +185,7 @@ it("grades speed on three shared tasks, combined with a geometric mean", () => {
     null,
     null,
   ]);
+
   // Two valid runs of one task aren’t enough, so only two tasks are left.
   const short = {
     ...trial,
@@ -183,6 +197,36 @@ it("grades speed on three shared tasks, combined with a geometric mean", () => {
     })),
   };
   expect(speedRatios(["A", "B"], short)).toEqual([null, null]);
+});
+it("scores a test with a new app apart, and pools one without", () => {
+  const run = (app: string, ...times: number[]) => ({
+    app,
+    tasks: times.map((s, i) => ({
+      task: "Task " + i,
+      ms: [s * 1000, s * 1000, s * 1000],
+    })),
+  });
+  const first = {
+    summary: "",
+    method: "",
+    source: "",
+    images: [],
+    graded: true,
+    runs: [run("A", 1, 1, 1), run("B", 2, 2, 2)],
+  };
+  const second = {
+    ...first,
+    runs: [run("A", 2, 2, 2), run("B", 1, 1, 1), run("C", 1, 1, 1)],
+  };
+  // oracle-change: A graded test with an app the main test lacks is scored apart, so the first test keeps A’s and B’s grades. As the main test it pools the smaller test instead, so the grades follow it.
+  expect(speedRatios(["A", "B"], first, [second])).toEqual([
+    1,
+    expect.closeTo(2 / 1.1, 10),
+  ]);
+  expect(speedRatios(["A", "B"], second, [first])).toEqual([
+    expect.closeTo(2 / 1.1, 10),
+    1,
+  ]);
 });
 it("keeps sources and feature cells aligned with the products in each English guide", () => {
   for (const guide of alternatives) {
@@ -201,8 +245,21 @@ it("keeps sources and feature cells aligned with the products in each English gu
         // oracle-change: A guide with its own file leaves a source empty where it has none, but every row needs one.
         // oracle-change: CapCut cites our own checks: the page's scoring section, or a picture we took.
         // oracle-change: The Premiere Pro and Final Cut Pro guides cite the scoring section for our own FilmCraft checks.
+        // oracle-change: The Apple Notes, PowerPoint and Finder guides cite it for features we tried in those apps.
+        // oracle-change: The Google Sheets and Notion guides cite it for features we tried in Univer Sheets and Notion.
+        // oracle-change: The Word guide cites it for opening and printing documents, which we tried in the apps.
+        // oracle-change: The Excel guide leaves a source empty where the evidence is our own test, backed by its tested list.
         else if (
-          ["premiere-pro", "final-cut-pro"].includes(guide.slug) &&
+          [
+            "premiere-pro",
+            "final-cut-pro",
+            "apple-notes",
+            "powerpoint",
+            "finder",
+            "google-sheets",
+            "notion",
+            "word",
+          ].includes(guide.slug) &&
           url.startsWith("#")
         )
           assert.equal(url, "#scoring");
@@ -285,7 +342,10 @@ it("separates the CSV save from database query speed", () => {
   assert.isDefined(csv);
   const view = render(<WorkflowTrial trial={csv} names={data.grid.apps} />);
   expect(view.getByRole("heading").textContent).toContain("CSV");
-  expect(view.getByText(/already run the query/).closest("details")).toBeNull();
+  // oracle-change: What we timed and how is in the details, and the result comes first.
+  expect(view.getByText(/already run the query/).closest("details")).not.toBe(
+    null,
+  );
   expect(matchedTasks(data.grid.apps, csv)).toHaveLength(1);
   expect(speedRatios(data.grid.apps, csv)).toEqual([null, null]);
 });
@@ -304,7 +364,6 @@ it("publishes no WordCraft timings on the Word and Google Docs guides", () => {
 // oracle-change: The Sibelius comparison covers First only, separate from the full product grid.
 it.each([
   // oracle-change: The Excel guide dropped its old timings. It has none until the new ones are measured.
-  // oracle-change: The checked Illustrator guide has no timing section, so its old two-app test is gone.
   {
     slug: "sibelius",
     apps: ["Sibelius First", "MuseScore Studio"],
@@ -364,16 +423,68 @@ it.each([
   );
 });
 
+// oracle-change: CapCut and Shotcut completed three rounds of four jobs on December 24.
+it("grades only the timed pair on CapCut and explains the Opening message", () => {
+  const guide = alternatives.find((page) => page.slug === "capcut");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  const trial = fieldwork?.trial;
+  assert(trial);
+  expect(originalScores.performance).toBe(100);
+  const timed = rows.filter((row) => row.performance !== null);
+  expect(timed.map((row) => row.app)).toEqual(["Shotcut"]);
+  expect(timed.at(0)?.performance).toBeCloseTo(43.23, 2);
+  expect(trial.pairedGradeNotice).toContain("B for CapCut and C for Shotcut");
+  const view = render(
+    <WorkflowTrial trial={trial} names={trialNames(fieldwork)} />,
+  );
+  // oracle-change: The result now comes first and how we timed it is in the details.
+  expect(
+    view
+      .getByText(/We timed opening until/, { selector: "p" })
+      .closest("details"),
+  ).toBeTruthy();
+  expect(
+    view.getByText(/Shotcut includes the “Opening” message/, {
+      selector: "span",
+    }),
+  ).toBeTruthy();
+});
+
+// oracle-change: Pitch now has a timed trial for Open Slide and DeckCraft.
+// oracle-change: Open Slide and DeckCraft completed the December 24 deck test with letters; Pitch stays ungraded.
+it("grades Open Slide and DeckCraft on Pitch and leaves Pitch ungraded", () => {
+  const guide = alternatives.find((page) => page.slug === "pitch");
+  assert(guide);
+  const { originalScores, rows } = guideScores(guide);
+  expect(originalScores.performance).toBeNull();
+  const timed = rows.filter((row) => row.performance !== null);
+  // The rows are in order of their overall scores.
+  expect(timed.map((row) => row.app)).toEqual(["DeckCraft", "Open Slide"]);
+  expect(timed[0]?.performance).toBeCloseTo(44.96, 2);
+  expect(timed[1]?.performance).toBe(100);
+});
+
+// oracle-change: VectorCraft and SVG-Edit completed the December 24 map test; Illustrator has not been timed yet.
+it("grades VectorCraft and SVG-Edit on Illustrator and leaves Illustrator ungraded", () => {
+  const guide = alternatives.find((page) => page.slug === "illustrator");
+  assert(guide);
+  const { originalScores, rows } = guideScores(guide);
+  expect(originalScores.performance).toBeNull();
+  const timed = rows.filter((row) => row.performance !== null);
+  expect(timed.map((row) => row.app)).toEqual(["VectorCraft", "SVG-Edit"]);
+  expect(timed[0]?.performance).toBe(100);
+  expect(timed[1]?.performance).toBeCloseTo(80.895, 2);
+});
+
 // oracle-change: These guides now bring their own checked page file, which has no timings.
 it.each([
   "acrobat",
   "amplitude",
   "apple-notes",
   "autocad",
-  "capcut",
   "notion",
   "onenote",
-  "pitch",
   "powerpoint",
   "solidworks",
   "substance-3d-painter",
@@ -456,26 +567,21 @@ it("links untimed checks to their evidence without implying a speed result", () 
   ).toBe(trial.source);
 });
 
-it("grades only the two shared database diagram tasks", () => {
-  // oracle-change: The checked guide leaves these timings out, so this reads the recorded runs.
-  const data = recordedFieldwork("dbdiagram-io");
-  assert.isDefined(data?.trial);
-  assert.isDefined(data.grid);
-  expect(matchedTasks(data.grid.apps, data.trial)).toEqual([
-    {
-      task: "Import a two-table PostgreSQL file",
-      values: [expect.closeTo(1336.875, 4), expect.closeTo(137.73, 4)],
-    },
-    {
-      task: "Expand the diagram to five tables",
-      values: [expect.closeTo(555.135, 4), expect.closeTo(555.59, 4)],
-    },
-  ]);
-  // The median of 554.80 and 555.47 should display as 555.14, including on the chart.
-  const view = render(
-    <WorkflowTrial trial={data.trial} names={data.grid.apps} />,
-  );
-  expect(within(view.getByRole("figure")).getByText("555.14 ms")).toBeTruthy();
+it("rounds a matched median to two decimal places in the chart", () => {
+  // oracle-change: Use synthetic samples in place of the withdrawn browser runs.
+  const names = ["A", "B"];
+  const trial: Trial = {
+    summary: "",
+    method: "",
+    source: "",
+    images: [],
+    runs: [
+      { app: "A", tasks: [{ task: "Open", ms: [100, 120, 120.01, 140] }] },
+      { app: "B", tasks: [{ task: "Open", ms: [200, 210, 220, 230] }] },
+    ],
+  };
+  const view = render(<WorkflowTrial trial={trial} names={names} />);
+  expect(within(view.getByRole("figure")).getByText("120.01 ms")).toBeTruthy();
 });
 
 it("keeps five verified fits per app without grading Lucidchart navigation", () => {
@@ -564,8 +670,12 @@ it.each([
   );
 });
 
-it("keeps the recorded database import times out of the dbdiagram.io guide", () => {
-  // oracle-change: Keep the original runs for the record and omit the timing chart.
+it("omits database timings from both the archive and the guide", () => {
+  // oracle-change: The browser timings were withdrawn from both datasets.
+  const recorded = recordedFieldwork("dbdiagram-io");
+  assert.isDefined(recorded?.grid);
+  expect(recorded.trial).toBeUndefined();
+  expect(recorded.additionalTrials).toBeUndefined();
   const data = storeFieldwork("en-US", "dbdiagram-io");
   assert.isDefined(data?.grid);
   expect(data.trial).toBeUndefined();

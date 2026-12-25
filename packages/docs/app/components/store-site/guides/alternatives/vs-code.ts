@@ -3,9 +3,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const vsCodeAlternatives: AlternativesGuide = {
   slug: "vs-code",
-  lead: "VS Code is already free, so what would you gain by switching? Its core is open source, but the app you download from Microsoft adds Microsoft’s own extras and has its own license. **VS Code (OSS)** is built from the open code and gets its extensions from Open VSX, an open alternative to Microsoft’s marketplace. We compared both with **Zed** to see which extensions and shortcuts you could keep.",
+  lead: "VS Code is already free. The choice is whether to keep its familiar layout or switch to a different way of reviewing changes.",
   overview:
-    "**VS Code (OSS) keeps the familiar layout** inside Agent-Native. **Zed gives more of the window to your code** and shows several changed files in one scrolling view.",
+    "**VS Code (OSS) keeps the familiar layout** inside Agent-Native, and you can host it yourself to reach the same workspace from another device. **Zed gives more of the window to your code.**",
   original: {
     intro:
       "**Microsoft’s free editor** has a catalog that includes tools you won’t find in either alternative, such as Pylance for Python.",
@@ -13,29 +13,22 @@ export const vsCodeAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/vs-code/d-vs-main.webp",
         alt: "VS Code with a project open.",
-        caption:
-          "VS Code puts the file tree on the left and open files in tabs above the code.",
       },
       {
         src: "/store-preview/guides/vs-code/d-vs-git.webp",
         alt: "Reviewing changes in VS Code.",
-        caption: "Old and new code side by side, before you commit.",
       },
       {
         src: "/store-preview/guides/vs-code/d-vs-debug.webp",
         alt: "Debugging in VS Code.",
-        caption:
-          "The yellow line shows where the program paused. The call stack is on the left.",
       },
       {
         src: "/store-preview/guides/vs-code/d-vs-term.webp",
         alt: "Terminal in VS Code.",
-        caption: "The terminal sits right under your code.",
       },
     ],
     review: {
-      intro:
-        "Files on the left, code in the middle, a terminal underneath. **You build up the editor with extensions** as you need them.",
+      intro: "**You build up the editor with extensions** as you need them.",
       good: [
         "**You can add support for a language as you go.** One developer says installing an extension was enough to get started in most languages.",
         "**You can leave the project on a server.** Microsoft’s Remote SSH extension lets you open the files and run commands there from the editor on your laptop.",
@@ -107,7 +100,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
   apps: {
     "code-server": {
       intro:
-        "**VS Code (OSS) is built on VS Code’s open-source core.** The Store edition opens inside Agent-Native.",
+        "VS Code (OSS) keeps the familiar editor layout but uses Open VSX for extensions, where we couldn’t find Pylance.",
       review: {
         intro:
           "**You’ll recognize the layout, menus and settings.** Agent-Native runs code-server on your computer. You can also host it yourself to reach the same workspace from another device.",
@@ -175,7 +168,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
           },
           {
             q: "How is this different from VSCodium?",
-            a: "The Store edition of VS Code (OSS) opens inside Agent-Native. VSCodium opens in its own window. Both are built from VS Code’s open core.",
+            a: "The version of VS Code (OSS) in Apps & Mods opens inside Agent-Native. VSCodium opens in its own window. Both are built from VS Code’s open core.",
             sources: [
               ["VSCodium", "https://vscodium.com/"],
               ["code-server on GitHub", "https://github.com/coder/code-server"],
@@ -186,34 +179,27 @@ export const vsCodeAlternatives: AlternativesGuide = {
     },
     zed: {
       intro:
-        "**Zed is an open-source desktop editor** with live collaboration and a choice of coding agents.",
+        "Zed puts changes from several files in one scrolling view so you can review them together.",
       slides: [
         {
           src: "/store-preview/guides/vs-code/d-zed-main.webp",
-          alt: "Zed with the same project open.",
-          caption:
-            "The icon rail is gone, and the file tree sits on the right.",
+          alt: "Zed open on the scheduling project, with round-robin.ts code in the middle and the project files on the right",
         },
         {
           src: "/store-preview/guides/vs-code/d-zed-git.webp",
           alt: "Reviewing changes in Zed.",
-          caption:
-            "Zed shows changes to the README and the code together, one file below the other.",
         },
         {
           src: "/store-preview/guides/vs-code/d-zed-term.webp",
           alt: "Terminal in Zed.",
-          caption: "Docked under the file you’re working on.",
         },
         {
           src: "/store-preview/guides/vs-code/d-zed-conflict.webp",
           alt: "A merge conflict in Zed.",
-          caption: "Pick a side, or keep both, right in the file.",
         },
       ],
       review: {
-        intro:
-          "Zed gives most of the window to your code. The file tree sits on the right, there are few buttons, and the keyboard gets you almost everywhere. **If VS Code feels crowded, you’ll notice the quiet first.**",
+        intro: "",
         good: [
           "**People praise how fast it feels.** One person who switched says it doesn’t lag or eat all their memory.",
           "**You can edit search results right where they are.** Zed’s guide to multibuffers shows how to search a project and fix matches in one scrolling view without opening each file.",
@@ -272,6 +258,39 @@ export const vsCodeAlternatives: AlternativesGuide = {
           },
         ],
       },
+    },
+  },
+  compatibility: {
+    heading: "Can I bring my VS Code setup?",
+    table: {
+      takeaway:
+        "Copy the setup across, then check your extensions in the new marketplace.",
+      columns: ["Settings and shortcuts", "Extensions", "What to expect"],
+      rows: [
+        {
+          app: "VS Code (OSS)",
+          cells: [
+            { status: "verified", text: "Copyable" },
+            { status: "partial", text: "From Open VSX" },
+            "Coder’s guide explains how to copy your VS Code settings and keyboard shortcuts. Python and Jupyter are in Open VSX.",
+          ],
+        },
+        {
+          app: "Zed",
+          cells: [
+            { status: "partial", text: "Imports the basics" },
+            { status: "missing", text: "Do not come along" },
+            "Zed imports font, tab size and formatting choices at setup. Extensions and customized shortcuts do not come along.",
+          ],
+        },
+      ],
+      caption:
+        "Pylance, Live Share and Microsoft’s C# and C++ tools were missing from Open VSX when we checked.",
+    },
+    body: "**Check your must-have extensions before switching.** A few missing tools can matter more than a familiar layout.",
+    evidence: {
+      label: "code-server guide",
+      href: "https://coder.com/docs/code-server/guide",
     },
   },
 };

@@ -7,13 +7,26 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Fixed
 
+- Press `/` to search Meetings or your Library, and use Cmd+K or Ctrl+K for the command menu.
+- Sound and picture could drift apart in exported or joined recordings.
+- Trimmed clips now hide the download button and omit cut passages from viewer transcripts.
 - Browser recordings now follow the corner you drag the camera bubble to during countdown or recording.
+
+## 2026-12-18
+
+### Improved
+
+- Clips no longer shows its own agent panel, Ask about clip, or meeting quick-ask when opened inside the Desktop app; the Desktop chat is used instead.
 
 ## 2026-12-17
 
 ### Improved
 
 - Inside Agent-Native Desktop, Clips leaves chat to the Desktop sidebar instead of showing its own Agent tab, Ask about this clip and meeting quick ask.
+
+### Fixed
+
+- Stitched recordings now keep each clip's trims and save reliably, instead of failing to upload.
 
 ## 2026-12-15
 
@@ -27,6 +40,7 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Fixed
 
+- When Clips boosts a quiet mic in the live mix, the desktop toolbar shows the boosted level and clears the “No mic sound” warning.
 - Trash only shows recordings you own
 
 ## 2026-12-14
@@ -40,6 +54,7 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Fixed
 
+- Starting a new recording now dismisses reminders for older recordings.
 - The first Local Whisper dictation after Clips opens now pastes every word.
 - A clip opened from a share link stays on screen after a brief server error, and retrying a comment no longer posts it twice.
 - Recording saved notifications fit their text and Copy link button again.
@@ -48,6 +63,7 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Fixed
 
+- Quiet reminders for older unverified local recording copies while keeping them recoverable.
 - The meeting pill in Clips desktop stays where you drag it and stays closed when you collapse it, and its chat answers questions instead of always saying it couldn't confirm AI is ready.
 
 ## 2026-12-09
@@ -177,6 +193,7 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Fixed
 
+- Frame inspection handles temporary storage and media download failures more reliably.
 - Title generation now explains when workspace email verification is required.
 - Agent frame requests on large recordings no longer fail with "Recording range request budget exceeded" while the video is being read.
 - Asking the agent to archive or change your clips older than a date no longer skips the ones you've shared with someone
@@ -192,6 +209,7 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Fixed
 
+- Improved reliability when inspecting frames from multiple recordings at once.
 - Closing a recording during its countdown no longer leaves a clip stuck as uploading in your library.
 - Fixed a navigation error when leaving an active recording.
 - Recording recovery reminders now follow the selected interface language.
@@ -1253,15 +1271,5 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 - Long desktop recordings now complete or abort resumable uploads cleanly, preserve local recovery copies, and show the actual upload error when saving fails.
 - Clips now uses consistent text-only share controls with compact copy actions and an expandable Share with agents section across recordings and meetings.
-
-## 2026-08-13
-
-### Added
-
-- Private meeting notes can be shared with an external agent through a temporary link.
-
-### Improved
-
-- Comments now render inline Markdown for emphasis, inline code, links, and line breaks while keeping headings out of compact comment surfaces.
 
 For the full list of updates, see the [changelog folder](./changelog/).

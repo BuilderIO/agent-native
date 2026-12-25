@@ -40,7 +40,7 @@ type ButtonAsAnchor = CommonProps &
 type ButtonProps = ButtonAsButton | ButtonAsAnchor;
 
 const baseClass =
-  "inline-flex cursor-pointer select-none items-center justify-center gap-[6px] whitespace-nowrap rounded-[var(--b-radius)] border border-solid py-[10px] font-[family-name:var(--b-font-mono)] font-semibold leading-none tracking-[0.02em] no-underline outline-none transition-[background,box-shadow,color,border-color] duration-150";
+  "inline-flex cursor-pointer select-none items-center justify-center gap-[6px] whitespace-nowrap rounded-[var(--b-radius)] border border-solid py-[10px] font-[family-name:var(--b-font-mono)] font-semibold leading-none tracking-[0.02em] no-underline transition-[background,box-shadow,color,border-color] duration-150";
 
 function variantSizeClass(variant: ButtonVariant) {
   return variant === "tertiary"

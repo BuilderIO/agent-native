@@ -15,36 +15,27 @@ export const googleDocs: OriginalGuide = {
     {
       src: "/store-preview/guides/google-docs/editor-google-docs.webp",
       alt: "A Google Docs page beside the choice between Pages and Pageless",
-      caption:
-        "Google Docs keeps a single toolbar above the page and can drop page breaks altogether. Illustration by Google.",
       source: "https://workspace.google.com/products/docs/",
     },
     {
       src: "/store-preview/guides/google-docs/working-together-google-docs.webp",
       alt: "Two named cursors in one Google Docs document during a video call",
-      caption:
-        "Google Docs shows each person’s cursor in the text, and some paid plans add video calls beside it. Illustration by Google.",
+      caption: "Some paid plans add video calls beside the page.",
       source: "https://workspace.google.com/products/docs/",
     },
     {
       src: "/store-preview/guides/google-docs/assign-comment-google-docs.webp",
       alt: "A comment in Google Docs assigned to a teammate",
-      caption:
-        "In Google Docs, a comment can become a task for someone. Illustration by Google.",
       source: "https://workspace.google.com/products/docs/",
     },
     {
       src: "/store-preview/guides/google-docs/version-history-google-docs.webp",
       alt: "Earlier versions of a Google Docs document listed by author",
-      caption:
-        "Google Docs lists earlier versions by author and lets you restore one. Illustration by Google.",
       source: "https://workspace.google.com/products/docs/",
     },
     {
       src: "/store-preview/guides/google-docs/sharing-google-docs.webp",
       alt: "The sharing window in Google Docs with viewer, commenter and editor roles",
-      caption:
-        "Google Docs lets you decide who can view, comment or edit. Illustration by Google.",
       source: "https://workspace.google.com/products/docs/",
     },
   ],
@@ -52,5 +43,32 @@ export const googleDocs: OriginalGuide = {
     "Google Docs is free with a Google Account. Some features, including Gemini, need a paid plan, which covers Google’s other work apps too. Checked in December 2026.",
   choices: [],
   guideLink: "Compare free Google Docs alternatives",
-  studies: [],
+  studies: [
+    {
+      kind: "images",
+      id: "wordcraft-long-documents",
+      heading: "Can you keep your citations when you move a thesis?",
+      body: "**Check which reference manager you use first.** WordCraft’s documentation lists Zotero support and rules out EndNote and Mendeley. WordCraft can build a contents list from headings and number footnotes. One reader reported a book with too many figures to open, so try a chapter with the pictures in place.",
+      images: [
+        {
+          label: "A report",
+          src: "/store-preview/guides/wordcraft/report-wordcraft.webp",
+          alt: "The first page of a report in WordCraft, with a wide photo and three key figures.",
+        },
+        {
+          label: "A paper",
+          src: "/store-preview/guides/wordcraft/paper-wordcraft.webp",
+          alt: "A short scientific paper in WordCraft with two equations and a table.",
+        },
+      ],
+      credit: [
+        "The report and paper are samples that use public visitor counts from the National Park Service. The report’s photo is by Carol M. Highsmith, Library of Congress. See the ",
+        {
+          text: "report about the book with figures",
+          href: "https://github.com/storytold/wordcraft/issues/11409",
+        },
+        ".",
+      ],
+    },
+  ],
 };

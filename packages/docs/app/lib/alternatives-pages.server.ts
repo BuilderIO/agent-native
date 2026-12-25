@@ -7,10 +7,13 @@ import {
 } from "../components/store-site/benchmark-pages";
 import {
   alternativesGuide,
+  choiceDetails,
+  choiceSource,
   inPageOrder,
   originalGuide,
   outsideApp,
   productText,
+  reviewFor,
   reviews,
 } from "../components/store-site/guides";
 import {
@@ -18,9 +21,14 @@ import {
   sharedEntry,
 } from "../components/store-site/guides/comparisons";
 import {
+  captioned,
+  clipMarkdown,
+  creditText,
   fileTableMarkdown,
+  galleryMarkdown,
   pointsMarkdown,
-  studyMarkdown,
+  priceMarkdown,
+  studiesMarkdown,
 } from "../components/store-site/guides/markdown";
 import type { AppReviewText } from "../components/store-site/guides/types";
 import { additionalFeatures } from "../components/store-site/store-additional-features-data";
@@ -29,7 +37,7 @@ import {
   communitySample,
   feedbackMarkdown,
   feedbackMeaning,
-  minimumVisibleReports,
+  feedbackFor,
   pilotIds,
 } from "../components/store-site/store-community-data";
 import {
@@ -43,7 +51,10 @@ import {
   prices,
   desktopSuites,
 } from "../components/store-site/store-comparison-sources";
-import { isLinuxOnly } from "../components/store-site/store-content";
+import {
+  isLinuxOnly,
+  isReleased,
+} from "../components/store-site/store-content";
 import { dataDate } from "../components/store-site/store-data-date";
 import { storeDownloadHash } from "../components/store-site/store-destination";
 import {
@@ -55,12 +66,14 @@ import {
   hasGuideTimings,
   trialNames,
   matchedTasks,
+  separateTests,
   type Feedback,
   type Trial,
 } from "../components/store-site/store-fieldwork";
 import {
   compositorPsdDetail,
   psdNote,
+  templateMethod,
 } from "../components/store-site/store-file-fidelity";
 import { guideScore } from "../components/store-site/store-file-results";
 import {
@@ -68,6 +81,7 @@ import {
   interfaceReferences,
 } from "../components/store-site/store-interface-sources";
 import { isModIndexable } from "../components/store-site/store-mod-details";
+import { modIntro } from "../components/store-site/store-mod-ideas";
 import { modName } from "../components/store-site/store-mods-copy";
 import { storeModPath } from "../components/store-site/store-pages";
 import {
@@ -88,9 +102,13 @@ import {
   labels,
 } from "../components/store-site/store-photo-report-data";
 import { recommendationFor } from "../components/store-site/store-recommendations";
-import { reviewCopy } from "../components/store-site/store-review-data";
+import {
+  reviewCopy,
+  reviewLinkLabel,
+} from "../components/store-site/store-review-data";
 import {
   appValues,
+  developmentReasons,
   featuresText,
   gradeCoverage,
   gradeNotesMarkdown,
@@ -102,8 +120,9 @@ import {
   drawings,
   palettes,
 } from "../components/store-site/store-trial-data";
+import { localizedFeatureRows } from "./feature-rows.server";
 import { storeMessages as messages } from "./store-messages.server";
-import { guideScores } from "./store-report.server";
+import { guideScores, pageOrders } from "./store-report.server";
 
 export { guideScore };
 
@@ -117,7 +136,8 @@ const compatibility: Partial<Record<string, string>> = {
     compositorPsdDetail +
     " " +
     psdNote +
-    " All 26 files saved by PhotoCraft reopened in Photoshop. The edit was only an empty layer, so this doesn’t test changing a mask, text or a filter.",
+    " All 26 files saved by PhotoCraft reopened in Photoshop. The edit was only an empty layer, so this doesn’t test changing a mask, text or a filter. " +
+    templateMethod,
 };
 
 function performance(slug: string, names: readonly string[], trial?: Trial) {
@@ -139,12 +159,8 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
     const timed = names.filter((name) =>
       trial.runs.some(({ app }) => app === name),
     );
-    lines.push(
-      ...timed.flatMap((name) => {
-        const note = trial.gradeNotes?.[name];
-        return note ? [note, ""] : [];
-      }),
-    );
+    const notes = timed.flatMap((name) => trial.gradeNotes?.[name] ?? []);
+    for (const note of new Set(notes)) lines.push(note, "");
     const matched = matchedTasks(timed, trial);
     for (const { task, values } of matched) {
       timed.forEach((name, i) => {
@@ -172,7 +188,16 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
         "",
       );
     lines.push(...separate);
-    const missing = missingTimings(names, trial);
+    const timedInGradedExtras = new Set(
+      alternatives.flatMap((guide) =>
+        (guideData(guide.slug)?.additionalTrials ?? [])
+          .filter((t) => t.graded)
+          .flatMap((t) => t.runs.map((r) => r.app)),
+      ),
+    );
+    const missing = missingTimings(names, trial).filter(
+      (name) => !timedInGradedExtras.has(name),
+    );
     if (missing.length)
       lines.push("", "No timing available for " + missing.join(", ") + ".");
     methods.push(
@@ -261,7 +286,8 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
 /** An app's written review, in the order the page shows it. */
 function reviewMarkdown(review: AppReviewText) {
   return [
-    review.intro,
+    ...(review.clip ? [clipMarkdown(review.clip)] : []),
+    ...(review.intro ? [review.intro] : []),
     ...pointsMarkdown(review, "####"),
     ...(review.quotes ?? []).map(
       ({ text, source, url }) => "> “" + text + "” " + link(source, url),
@@ -310,7 +336,7 @@ export function buildAlternativesPages(
         decision,
         reading,
         reverse,
-      } = comparisonPage(locale, messages[locale], guide);
+      } = comparisonPage(locale, messages[locale], guide, pageOrders());
       const report =
         locale === "en-US" && guide ? guideScores(guide) : undefined;
       const fieldwork = report?.fieldwork;
@@ -318,22 +344,48 @@ export function buildAlternativesPages(
         ...guideScore(row),
         row,
       }));
-      const coverage = gradeCoverage([
+      const products = [
         originalValues(report?.originalScores),
-        ...results.map(appValues),
-      ]);
+        ...results.map((result) => appValues(result)),
+      ];
+      const coverage = gradeCoverage(products);
       const slug = locale === "en-US" ? guide?.slug : undefined;
       const method = guideData(slug)?.method ?? report?.originalScores.standard;
       const original = originalGuide(slug);
       const words = slug ? alternativesGuide(slug) : undefined;
+      const overview = words?.overview ?? decision?.overview;
       const trial = slug ? comparisonTrial(slug) : undefined;
       const diagram = messages[locale].alternatives.diagram;
       const sample = (label: string, file: string) =>
         `[${label}](https://www.agent-native.com/store-preview/samples/${file})`;
       const faq = slug ? questionsFor(slug) : undefined;
       const grid = fieldwork?.grid ?? (slug ? featureReport(slug) : undefined);
+      const localizedGrid =
+        guide && locale !== "en-US"
+          ? (guideScores(guide).fieldwork?.grid ?? featureReport(guide.slug))
+          : undefined;
+      const localizedRows =
+        guide && locale !== "en-US"
+          ? localizedFeatureRows(locale, guide.slug, localizedGrid)
+          : {};
       const names = grid?.apps ?? [];
-      const feedback = fieldwork?.feedback ?? pilotFeedback(names);
+      const written = fieldwork?.feedback ?? pilotFeedback(names);
+      // The page also shows the counts of apps without a text of their own.
+      const feedback = [
+        ...written,
+        ...names.flatMap((name) => {
+          const known = [
+            name,
+            name + " Browser",
+            "Adobe " + name,
+            "Microsoft " + name,
+          ];
+          const counted = written.some((item) => known.includes(item.name))
+            ? undefined
+            : feedbackFor(undefined, ...known);
+          return counted ? [{ period: "", ...counted }] : [];
+        }),
+      ];
       const reviewQuotes = words
         ? [words.original, ...Object.values(words.apps)].flatMap(
             ({ review }) => review?.quotes ?? [],
@@ -348,7 +400,7 @@ export function buildAlternativesPages(
       const comparison =
         slug === "photoshop" ? undefined : (choice ?? reading?.comparison);
       const capture = (label: string, src: string) =>
-        link(label, new URL(src, url(path)).href);
+        link(label, new URL(src, url(path)).href) + creditText(src);
       const finding = slug && compatibility[slug];
       const hosts = [...new Set(tasks.map((t) => t.host))];
       return {
@@ -428,13 +480,25 @@ export function buildAlternativesPages(
                               : ""),
                         ]
                       : []),
-                    ...(row.reports >= minimumVisibleReports
+                    ...(row.reports > 0
                       ? ["- Scored reports · " + row.reports]
                       : []),
                     "",
                   ];
                 }),
+                ...(fieldwork?.trial?.pairedGradeNotice
+                  ? [fieldwork.trial.pairedGradeNotice, ""]
+                  : []),
                 gradeNotesMarkdown(coverage),
+                ...(() => {
+                  const found = fieldwork?.trial
+                    ? separateTests(
+                        fieldwork.trial,
+                        fieldwork.additionalTrials ?? [],
+                      )
+                    : null;
+                  return found ? [found.sentence, ""] : [];
+                })(),
                 "",
                 link(
                   benchmarkMethodology.title,
@@ -445,170 +509,7 @@ export function buildAlternativesPages(
                 "",
               ]
             : []),
-          ...(slug
-            ? [
-                items.length === 1 && items.at(0)
-                  ? "## " + items.at(0)?.name
-                  : "## Top alternatives",
-                "",
-              ]
-            : []),
-          ...(slug && words
-            ? [
-                { id: "original", name: guide?.name ?? "", href: undefined },
-                ...inPageOrder(slug, [
-                  ...(guide?.apps ?? []).map(({ id, name }) => ({
-                    id,
-                    name,
-                    href: url("/apps/store/" + id + "/"),
-                  })),
-                  ...(words.outside ?? []),
-                ]),
-              ].flatMap(({ id, name, href }) => {
-                const text = productText(words, id);
-                return [
-                  "### " + (href ? link(name, href) : name),
-                  "",
-                  ...[text?.intro, text?.unique, text?.good, text?.bad].flatMap(
-                    (line) => (line ? [line, ""] : []),
-                  ),
-                  ...(text?.review ? reviewMarkdown(text.review) : []),
-                ];
-              })
-            : []),
-          ...(words ? [] : items).flatMap((item) => {
-            const app = guide?.apps.find((entry) => entry.name === item.name);
-            const option = app && reading?.options[app.id];
-            return [
-              slug && items.length === 1
-                ? link("Learn more about " + item.name, url(item.path))
-                : (app ? (slug ? "### " : "## ") : "- ") +
-                  link(item.name, url(item.path)),
-              item.description,
-              ...(option
-                ? [
-                    option.detail,
-                    ...(option.example
-                      ? ["", "```", option.example, "```"]
-                      : []),
-                  ]
-                : choice
-                  ? []
-                  : (item.features?.map((feature) => "- " + feature) ?? [])),
-              ...(app
-                ? [
-                    "[" +
-                      (isLinuxOnly(app.id)
-                        ? messages[locale].downloadPage.platforms.linux.primary
-                        : store.modDetail.get) +
-                      " · " +
-                      item.name +
-                      "](" +
-                      url("/download") +
-                      storeDownloadHash({ type: "app", id: app.id }) +
-                      ")",
-                  ]
-                : []),
-              ...(item.source
-                ? ["[" + store.source + "](" + item.source + ")"]
-                : []),
-              "",
-            ];
-          }),
-          ...(slug && (items.length > 0 || fieldwork?.trial)
-            ? [
-                "## Interface comparison",
-                "",
-                ...(decision
-                  ? [
-                      decision.overview,
-                      "",
-                      ...(shot
-                        ? [
-                            capture(
-                              decision.canvas,
-                              decision.galleryPair?.app.src ?? shot.src,
-                            ),
-                            "",
-                          ]
-                        : []),
-                      capture(
-                        decision.originalCanvas,
-                        decision.galleryPair?.original.src ??
-                          decision.editor.src,
-                      ),
-                      "",
-                      link(decision.reference.name, decision.reference.url) +
-                        " · " +
-                        decision.reference.caption,
-                      "",
-                    ]
-                  : [
-                      ...(publisher
-                        ? [
-                            capture(
-                              publisher.app + " · " + publisher.caption,
-                              publisher.src,
-                            ) +
-                              " · " +
-                              link("Source", publisher.source),
-                            "",
-                          ]
-                        : []),
-                      ...(reference
-                        ? [link(guide?.name + " interface", reference), ""]
-                        : []),
-                      ...(fieldwork?.trial?.images
-                        .filter(
-                          (image) => image.app && image.app !== "PDF output",
-                        )
-                        .flatMap((image) => [
-                          capture(image.app + " · " + image.caption, image.src),
-                          "",
-                        ]) ?? []),
-                      ...items
-                        .filter(
-                          (item) =>
-                            !item.image.includes("/icons/") &&
-                            !fieldwork?.trial?.images.some(
-                              (image) => image.src === item.image,
-                            ),
-                        )
-                        .flatMap((item) => [
-                          capture(item.name, item.image) +
-                            " · " +
-                            item.description,
-                          "",
-                        ]),
-                    ]),
-              ]
-            : []),
-          ...(feedback.length
-            ? [
-                "## User feedback",
-                "",
-                feedbackMeaning,
-                "",
-                ...feedback.flatMap((item) => [
-                  "### " +
-                    (item.href ? link(item.name, item.href) : item.name) +
-                    (item.period ? " · " + item.period : ""),
-                  "",
-                  feedbackMarkdown({
-                    ...item,
-                    quotes: (item.quotes ?? []).filter(
-                      ({ href, text }) =>
-                        !reviewQuotes.some(
-                          (quote) => quote.url === href && quote.text === text,
-                        ),
-                    ),
-                  }),
-                  "",
-                ]),
-                dataDate("sentiment"),
-                "",
-              ]
-            : []),
+          ...(slug && overview ? [overview, ""] : []),
           ...(slug
             ? [
                 ...featureReportMarkdown(slug, grid),
@@ -684,6 +585,18 @@ export function buildAlternativesPages(
                   : []),
               ]
             : []),
+          ...(guide &&
+          locale !== "en-US" &&
+          localizedGrid &&
+          localizedRows.featureNames
+            ? [
+                ...featureReportMarkdown(
+                  guide.slug,
+                  localizedGrid,
+                  localizedRows.featureNames,
+                ),
+              ]
+            : []),
           ...(guide?.slug === "tldraw" && !guideData(slug)
             ? [
                 "## " + (slug ? "File compatibility" : diagram.test),
@@ -708,10 +621,6 @@ export function buildAlternativesPages(
                 "",
               ]
             : []),
-          ...(original?.studies ?? []).flatMap((study) => [
-            studyMarkdown(study),
-            "",
-          ]),
           ...(!finding && words?.compatibility
             ? [
                 "## " + words.compatibility.heading,
@@ -765,6 +674,204 @@ export function buildAlternativesPages(
                 "",
               ]
             : []),
+          ...(slug
+            ? [
+                !words && items.length === 1 && items.at(0)
+                  ? "## " + items.at(0)?.name
+                  : "## Top alternatives",
+                "",
+              ]
+            : []),
+          ...(slug && words
+            ? [
+                ...inPageOrder(
+                  slug,
+                  [
+                    ...(guide?.apps ?? []).map(({ id, name }) => ({
+                      id,
+                      name,
+                      href: url("/apps/store/" + id + "/"),
+                    })),
+                    ...(words.outside ?? []),
+                  ],
+                  pageOrders(),
+                ),
+                { id: "original", name: guide?.name ?? "", href: undefined },
+              ].flatMap(({ id, name, href }) => {
+                const text = productText(words, id);
+                const review = id === "original" ? undefined : reviewFor(id);
+                const opening =
+                  id === "original" ? original?.window : review?.window;
+                const slides = text?.slides ?? review?.slides ?? [];
+                return [
+                  "### " + (href ? link(name, href) : name),
+                  "",
+                  ...[text?.intro, text?.unique, text?.good, text?.bad].flatMap(
+                    (line) => (line ? [line, ""] : []),
+                  ),
+                  ...galleryMarkdown([opening, ...slides]).flatMap((line) => [
+                    line,
+                    "",
+                  ]),
+                  ...(id === "original" && original?.interfaceLink
+                    ? [
+                        link(
+                          original.interfaceLink.text,
+                          original.interfaceLink.href,
+                        ),
+                        "",
+                      ]
+                    : []),
+                  ...(text?.review ? reviewMarkdown(text.review) : []),
+                  ...(review
+                    ? [link(reviewLinkLabel(review.name), url(review.path)), ""]
+                    : []),
+                ];
+              })
+            : []),
+          ...(words ? [] : items).flatMap((item) => {
+            const app = guide?.apps.find((entry) => entry.name === item.name);
+            const option = app && reading?.options[app.id];
+            return [
+              slug && items.length === 1
+                ? link("Learn more about " + item.name, url(item.path))
+                : (app ? (slug ? "### " : "## ") : "- ") +
+                  link(item.name, url(item.path)),
+              item.description,
+              ...(option
+                ? [
+                    option.detail,
+                    ...(option.example
+                      ? ["", "```", option.example, "```"]
+                      : []),
+                  ]
+                : choice
+                  ? []
+                  : (item.features?.map((feature) => "- " + feature) ?? [])),
+              ...(app && isReleased(app.id)
+                ? [
+                    "[" +
+                      (isLinuxOnly(app.id)
+                        ? messages[locale].downloadPage.platforms.linux.primary
+                        : store.modDetail.get) +
+                      " · " +
+                      item.name +
+                      "](" +
+                      url("/download") +
+                      storeDownloadHash({ type: "app", id: app.id }) +
+                      ")",
+                  ]
+                : []),
+              ...(item.source
+                ? ["[" + store.source + "](" + item.source + ")"]
+                : []),
+              "",
+            ];
+          }),
+          ...(slug && (items.length > 0 || fieldwork?.trial)
+            ? [
+                "## Pictures",
+                "",
+                ...(decision
+                  ? [
+                      ...(shot
+                        ? [
+                            captioned(
+                              capture(
+                                decision.galleryPair?.app.alt ?? decision.alt,
+                                decision.galleryPair?.app.src ?? shot.src,
+                              ),
+                              decision.canvas,
+                            ),
+                            "",
+                          ]
+                        : []),
+                      captioned(
+                        capture(
+                          (decision.galleryPair?.original ?? decision.editor)
+                            .alt,
+                          (decision.galleryPair?.original ?? decision.editor)
+                            .src,
+                        ),
+                        decision.originalCanvas,
+                      ),
+                      "",
+                      link(decision.reference.name, decision.reference.url) +
+                        " · " +
+                        decision.reference.alt,
+                      "",
+                    ]
+                  : [
+                      ...(publisher
+                        ? [
+                            captioned(
+                              capture(
+                                publisher.app + " · " + publisher.alt,
+                                publisher.src,
+                              ),
+                              publisher.caption,
+                            ),
+                            "",
+                          ]
+                        : []),
+                      ...(reference
+                        ? [link(guide?.name + " interface", reference), ""]
+                        : []),
+                      ...(fieldwork?.trial?.images
+                        .filter(
+                          (image) => image.app && image.app !== "PDF output",
+                        )
+                        .flatMap((image) => [
+                          captioned(
+                            capture(image.app + " · " + image.alt, image.src),
+                            image.caption,
+                          ),
+                          "",
+                        ]) ?? []),
+                      ...items
+                        .filter(
+                          (item) =>
+                            !item.image.includes("/icons/") &&
+                            !fieldwork?.trial?.images.some(
+                              (image) => image.src === item.image,
+                            ),
+                        )
+                        .flatMap((item) => [
+                          capture(
+                            item.name + " · " + item.description,
+                            item.image,
+                          ),
+                          "",
+                        ]),
+                    ]),
+              ]
+            : []),
+          ...(feedback.length
+            ? [
+                "## User feedback",
+                "",
+                feedbackMeaning,
+                "",
+                ...feedback.flatMap((item) => [
+                  "### " +
+                    (item.href ? link(item.name, item.href) : item.name) +
+                    (item.period ? " · " + item.period : ""),
+                  "",
+                  feedbackMarkdown({
+                    ...item,
+                    quotes: (item.quotes ?? []).filter(
+                      ({ href, text }) =>
+                        !reviewQuotes.some(
+                          (quote) => quote.url === href && quote.text === text,
+                        ),
+                    ),
+                  }),
+                  "",
+                ]),
+                dataDate("sentiment"),
+                "",
+              ]
+            : []),
           ...(slug === "miro" && !guideData(slug)
             ? [
                 "## AI generation comparison",
@@ -793,6 +900,10 @@ export function buildAlternativesPages(
                 ),
               ]
             : []),
+          ...studiesMarkdown(original?.studies ?? []).flatMap((part) => [
+            part,
+            "",
+          ]),
           ...(slug
             ? [
                 "## Price",
@@ -803,9 +914,11 @@ export function buildAlternativesPages(
                   return price
                     ? [
                         "- " +
-                          link(name + " · " + price.label, price.url) +
-                          " " +
-                          price.note,
+                          priceMarkdown(
+                            name,
+                            price,
+                            "https://www.agent-native.com",
+                          ),
                       ]
                     : [];
                 }),
@@ -828,7 +941,7 @@ export function buildAlternativesPages(
                   : []),
                 "## " + developmentTitle,
                 "",
-                ...developmentMarkdown(names),
+                ...developmentMarkdown(names, developmentReasons(products)),
                 "",
                 "## Customization",
                 "",
@@ -841,17 +954,19 @@ export function buildAlternativesPages(
                 "",
               ]
             : []),
-          ...hosts.flatMap((host, i) => [
+          ...hosts.flatMap((host) => [
             ...(slug ? ["## Mods for " + host, ""] : []),
-            ...(slug && i === 0
+            ...(slug
               ? [
-                  link(
-                    modGuide.name,
-                    url(modGuide.about.path) + modGuide.about.hash,
+                  modIntro(
+                    tasks.find((t) => t.host === host)?.mod.app ?? "",
+                    host,
                   ) +
-                    modGuide.intro +
-                    link(modGuide.action, url(modGuide.path) + modGuide.hash) +
-                    modGuide.end,
+                    " " +
+                    link(
+                      modGuide.name,
+                      url(modGuide.about.path) + modGuide.about.hash,
+                    ),
                   "",
                 ]
               : []),
@@ -881,8 +996,14 @@ export function buildAlternativesPages(
                 "",
                 reviewCopy.outside,
                 "",
-                ...original.choices.map(
-                  ([name, href, fit]) => "- " + link(name, href) + " " + fit,
+                ...original.choices.map((item) =>
+                  [
+                    "- " + link(item.name, item.href) + " " + item.fit,
+                    choiceDetails(item),
+                    item.source && link(choiceSource(item), item.source[1]),
+                  ]
+                    .filter(Boolean)
+                    .join(" "),
                 ),
                 "",
               ]
@@ -916,6 +1037,11 @@ export function buildAlternativesPages(
             : []),
           ...(slug && results.length && method
             ? ["## " + reviewCopy.methodology, "", method, ""]
+            : []),
+          ...(slug
+            ? (guideData(slug)?.links ?? []).map(
+                ({ label, href }) => "- " + link(label, href),
+              )
             : []),
           ...(words?.credits
             ? [

@@ -587,7 +587,12 @@ describe("Plans helpers", () => {
         updatedAt: "2026-01-01T00:00:00.000Z",
         approvedAt: null,
       },
-      sections: [section("sec_1", "wireframe", "Review the UI")],
+      sections: [
+        {
+          ...section("sec_1", "wireframe", "Review the UI"),
+          html: '<p class="route" onclick="run()">Route</p><i title="open',
+        },
+      ],
       comments: [],
       events: [],
       summary: {
@@ -600,6 +605,8 @@ describe("Plans helpers", () => {
     const html = buildPlanHtml(bundle);
     expect(html).toContain("<!doctype html>");
     expect(html).toContain("Review the UI");
+    expect(html).toContain('<p class="route">Route</p>');
+    expect(html).not.toContain('title="open');
   });
 
   it("renders tabbed visual sections for diagrams and wireframes", () => {

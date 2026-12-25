@@ -1,5 +1,76 @@
 # @agent-native/toolkit
 
+## 0.248.0
+
+### Patch Changes
+
+- 01926b2: Let apps show the Extensions settings page only to people who already have an extension, with `useAgentSettingsTabs({ extensionTools: "existing" })`. Mark the switches that turn on extension creation as deprecated. Existing extensions keep working.
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+  - @agent-native/agentkit@0.248.0
+  - @agent-native/design-system@0.248.0
+
+## 0.247.0
+
+### Patch Changes
+
+- 4664b7a: Read link addresses in diagram, wireframe and Mermaid blocks the same way browsers do
+- c6e05e1: Skip escaped characters that don't exist when checking block styles and links.
+- 7993d03: The Revert confirmation says when canvas shapes or design settings will change.
+- f771170: `SharedRichEditor` accepts `seedFallback`, content to show while a server-seeded document waits for its first content.
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+  - @agent-native/agentkit@0.247.0
+  - @agent-native/design-system@0.247.0
+
+## 0.246.2
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- ac0df7a: The chat Revert confirmation can list the changed, added and removed items with who last edited them.
+- Updated dependencies
+  - @agent-native/agentkit@0.246.2
+  - @agent-native/design-system@0.246.2
+
+## 0.246.1
+
+### Patch Changes
+
+- d5e4778: Draw the arrow beside Approve with the same button as Approve, so the two match in apps that use their own button.
+- 40a807f: Teach the agent how to handle a message that is only an attachment, in both the full and compact prompts. It reads the whole file first, follows it when it is a task addressed to the agent, and otherwise summarizes it and offers next steps. Typed text alongside a file still wins, and empty, unreadable, or truncated files are reported rather than guessed. A long paste into `PromptComposer` stays part of the typed request, while an uploaded file is always sent as a file, even when its name looks like a paste. `isPastedTextFile` from the toolkit composer tells hosts which one they have.
+- 8eac0d9: Improve readability of verification instructions and email addresses in hosted sign-in screens.
+- 0b3c0fb: Align composer notice dismiss controls and link AI readiness notices to Model settings.
+- c6857c3: Guide composer requests to available integrations, including matches from provider document hostnames without inspecting URL contents.
+- 74b77af: Keep Copy link available while sharing settings load and clear the copied confirmation when switching resources.
+- 6ff379e: Allow editors that control chat panel visibility to show their own collapse shortcut in the chat menu.
+- 6126809: Start Builder agent runs as the connected credential's owner instead of naming the signed-in user, so organization members can create apps and request code changes over the workspace's shared Builder connection; the requester is recorded in the run's `context.requestedBy`. Dispatch reports a Builder 4xx with Builder's own reason (never ids or internal errors) instead of calling it temporary, and suggested app ids are a few words cut at word boundaries, never a reserved route.
+- 6ee471b: Show the loading spinner on the pending hosted sign-in button instead of leaving it blank.
+- 7a6ef67: Explain when a run stops after losing its execution lease and warn that unsaved output may be missing.
+- e94a459: When AI setup was last confirmed missing and a later readiness check gets no answer, keep the setup card on screen instead of dropping it. `useAgentEngineConfigured` returns an optional `setupHint` for this, while `state` and `missing` keep reporting the unreadable status. `BuilderSetupCard` can show the localized “Couldn't confirm AI is ready.” message with Retry, and `retryRepeatable` keeps Retry usable after each failed attempt. `PromptComposer` accepts an optional `hideProviderStatusNotice` for hosts that already show this message; it only hides the composer's own unavailable notice. When the server refuses a send because setup is missing, `rememberAgentEngineSetupRefusal` shares that with every setup card for the same status source, for the session the message was sent in.
+- Release all public npm packages with a patch version bump.
+- 4311b23: Prevent malformed legacy dashboard column settings from crashing table rendering and normalize columns consistently during verification.
+- 95557dd: Point people who need to connect a provider to Settings > Agent > Model.
+- acb3615: Tell the editor host about text a saved-snapshot adoption applies, so a later save cannot write the older text back.
+- 94e4a0a: File uploads that need the Builder connection reconnected now say to reconnect Builder instead of "storage isn't responding, try again".
+- f0c8f2e: Keep the full add-people placeholder visible in the share panel on desktop and narrow screens by letting the Share button wrap to its own row.
+- 604a90f: Preserve repeated whitespace in multiline approval prompts so people can inspect exact proposed content before approving.
+- c635ec1: Keep `AppSidebar` router links from double-prefixing a mounted app's base path: a `brandHref` or item link built with `appPath(...)` (for example `/team-pulse/home`) now navigates to `/team-pulse/home` instead of `/team-pulse/team-pulse/home`.
+- 0b65797: After an interrupted `update-dashboard` run, the continuation note recommends ID-based `mutate-dashboard` edits for adding panels. Calls interrupted by the run time limit no longer count toward the repeated-failure stop. During internal continuation or recovery, the agent can repeat an interrupted read and holds back an interrupted write until its outcome is confirmed. A fresh user turn can receive guidance about the previous turn without inheriting that runtime hold.
+
+  Every `update-dashboard` call using JSON-pointer `ops` now requires `expectedUpdatedAt`, including calls from the app UI, embedded panels, and the CLI. A missing or stale revision leaves the dashboard unchanged. Full-config saves and `panelOrder` keep their existing behavior.
+
+  Tool and extension bridge requests cannot claim the signed-in browser's UI authority.
+
+- 64b4388: Restore tool-linked reasoning headings in completed chat turns.
+- 3fda38c: Add a `historyLimits` prop to the Toolkit chat and agent sidebar so hosts can tune how much earlier tool work the built-in runtime carries into follow-up messages.
+- Updated dependencies [7a6ef67]
+- Updated dependencies
+- Updated dependencies [a4a143b]
+- Updated dependencies [ad18825]
+  - @agent-native/agentkit@0.246.1
+  - @agent-native/design-system@0.246.1
+
 ## 0.246.0
 
 ### Patch Changes
@@ -2062,41 +2133,6 @@
 
 - 2427195: Add Claude Opus 5.5 and GPT-6 Sol/Luna to direct API model selection.
 - d43305d: Allow editors to keep the latest local intent for overlapping changes while still merging independent server edits.
-- Release all public npm packages with a patch version bump.
-
-## 0.20.6
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- e973e00: Move the auth form to the top of the page on small screens and hide the learn-more link there.
-
-## 0.20.5
-
-### Patch Changes
-
-- 58b0779: Expand the shared font picker with curated Google Fonts.
-- 3ecc476: Preserve Alt/Option modifier metadata through design scrub gestures for mirrored padding edits.
-- Release all public npm packages with a patch version bump.
-- 15ec2fb: Keep chat lifecycle state and queue rows clear of stale UI overlap, and reserve space for the share dialog close control.
-
-## 0.20.4
-
-### Patch Changes
-
-- 5ede9f7: Keep editor recovery bases stable and combine non-overlapping concurrent edits before asking the user to recover a draft.
-  Keep optional Node SQLite cache code from breaking Cloudflare Pages bundles.
-- Release all public npm packages with a patch version bump.
-- ffafd84: Keep tall dialog content inside the viewport with internal vertical scrolling.
-- 424d0cd: Add `sortFontFamilyOptions` to alphabetize font family picker options (keeping "Inherit" pinned first), and use it in the Design and Slides typography font pickers.
-
-## 0.20.3
-
-### Patch Changes
-
-- 901376b: Keep composer controls balanced, keep popovers within the viewport, and prevent first-run prompts from racing model authentication.
-- b35949b: Distinguish acknowledged editor saves from external revisions during concurrent document reconciliation.
-- 116c315: Keep embedded Design editor agent chat aligned with the shared sidebar and use concise OpenAI model labels.
 - Release all public npm packages with a patch version bump.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

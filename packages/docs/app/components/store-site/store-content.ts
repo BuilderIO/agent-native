@@ -258,6 +258,14 @@ export const apps: App[] = [
     icon: "super-productivity.png",
   },
   {
+    id: "actual-budget",
+    name: "Actual Budget", // i18n-ignore: upstream product name
+    category: "Finance",
+    source: "https://github.com/actualbudget/actual",
+    url: "https://actualbudget.org/",
+    icon: "actual-budget.png",
+  },
+  {
     id: "readest",
     name: "Readest",
     category: "Reading",
@@ -730,20 +738,18 @@ export const apps: App[] = [
 
 // Pixel size of each screenshot under /store-preview/apps, in order: the first
 // is {id}.webp, the rest {id}-2.webp and so on, so every image can reserve its
-// space before it loads. Apps without an entry have no screenshot.
+// space before it loads. Apps without an entry here or in guideShots have no
+// screenshot.
 // Replaced images keep their public paths. A content revision refreshes CDN and browser caches.
 type Shot = readonly [width: number, height: number, revision?: string];
 const shotSizes: Partial<Record<string, readonly Shot[]>> = {
+  "actual-budget": [[2880, 1800]],
   anicraft: [
     [1600, 940],
     [1600, 940],
     [1600, 940],
   ],
-  appflowy: [[1248, 756]],
-  audacity: [
-    [1600, 1000],
-    [1600, 1000],
-  ],
+  appflowy: [[1920, 960, "bffc6d60f579"]],
   brave: [
     [1600, 1045],
     [1600, 999],
@@ -758,30 +764,22 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [1280, 800],
     [1440, 900],
   ],
+  "code-server": [[2880, 1800]],
   codeedit: [
     [1280, 800],
     [1440, 900],
   ],
   comfyui: [
-    [1200, 952],
-    [2640, 1384],
+    [2880, 1800],
+    [2880, 1800],
   ],
-  compositor: [
-    [1280, 800],
-    [1440, 900],
-  ],
-  dbeaver: [[1600, 1034]],
-  deckcraft: [
-    [1600, 1000],
-    [1440, 900],
-    [1600, 1000],
-  ],
+  dbeaver: [[2880, 1800, "0d06dbc19cd9"]],
   design: [
     [1200, 750],
     [1200, 750],
   ],
   designcraft: [[1600, 1000]],
-  drawdb: [[1918, 911]],
+  drawdb: [[1918, 911, "28fd662774fd"]],
   effectcraft: [
     [2400, 1457],
     [2400, 1457],
@@ -805,13 +803,9 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [2360, 1584],
     [2360, 1584],
   ],
-  ghostty: [
-    [1720, 996],
-    [1588, 996],
-  ],
   graphviz: [
-    [2880, 1800],
-    [2880, 1800],
+    [2880, 1800, "8cbc800a2598"],
+    [2880, 1800, "75b6077aa065"],
   ],
   gridcraft: [
     [2000, 1250],
@@ -827,15 +821,16 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [1280, 800],
   ],
   immich: [
-    [960, 600],
-    [1180, 737],
+    [2880, 1800, "fa76fa589052"],
+    [2880, 1800, "4cdb1fadf4fc"],
+    [2880, 1800, "ceb7399d2be9"],
   ],
   jsoncrack: [
     [2880, 1800],
     [2560, 1600],
   ],
   jspaint: [
-    [2020, 1380],
+    [2880, 1800, "f687df342a9e"],
     [888, 555],
   ],
   lapce: [[2176, 1482]],
@@ -850,7 +845,7 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [1920, 1080],
   ],
   mail: [
-    [1440, 900, "priority"],
+    [992, 620, "priority"],
     [1440, 900, "questions"],
   ],
   mailcraft: [
@@ -870,18 +865,10 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
   ],
   memos: [[1448, 1086]],
   mermaid: [
-    [2880, 1800],
-    [2880, 1800],
+    [2880, 1800, "45436e167cdf"],
+    [2880, 1800, "f7006a73aa4a"],
   ],
-  musescore: [
-    [1600, 1000],
-    [1600, 1000],
-  ],
-  notecraft: [
-    [1440, 900],
-    [1440, 900],
-    [1440, 900],
-  ],
+  musescore: [[1920, 960, "eb82334ccf3a"]],
   "open-webui": [[2176, 1360]],
   openclaw: [[2176, 1360, "8bd6b863db1b"]],
   opencode: [
@@ -985,7 +972,6 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [2880, 1800],
   ],
   worldmonitor: [[2880, 1800]],
-  zed: [[1700, 1067]],
   zen: [
     [2176, 1360, "e75162ffd283"],
     [1280, 859],
@@ -994,6 +980,84 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
 };
 
 export type Screenshot = { src: string; width: number; height: number };
+
+// Listing pictures kept with our guides and samples instead of under
+// /store-preview/apps. A version sets apart one whose credit is filed for the
+// Store, because our guides credit the same file themselves.
+const guideShots: Partial<Record<string, readonly Screenshot[]>> = {
+  audacity: [
+    {
+      src: "/store-preview/guides/audacity/main-audacity.webp?v=f310e5045c90",
+      width: 2200,
+      height: 1380,
+    },
+  ],
+  compositor: [
+    {
+      src: "/store-preview/samples/riviera-compositor.webp",
+      width: 1300,
+      height: 816,
+    },
+    {
+      src: "/store-preview/samples/compositor-portrait.webp",
+      width: 2000,
+      height: 1191,
+    },
+  ],
+  deckcraft: [
+    {
+      src: "/store-preview/guides/powerpoint/edit-deckcraft.webp?v=1f86b9dfa22e",
+      width: 2000,
+      height: 1250,
+    },
+    {
+      src: "/store-preview/guides/powerpoint/sorter-deckcraft.webp?v=d5dace78210d",
+      width: 2000,
+      height: 1250,
+    },
+  ],
+  ghostty: [
+    {
+      src: "/store-preview/guides/warp/ghostty-splits.webp",
+      width: 2600,
+      height: 1600,
+    },
+    {
+      src: "/store-preview/guides/warp/ghostty-search.webp",
+      width: 2236,
+      height: 1584,
+    },
+  ],
+  notecraft: [
+    {
+      src: "/store-preview/guides/onenote/page-notecraft.webp?v=2414b1994c24",
+      width: 1920,
+      height: 1200,
+    },
+    {
+      src: "/store-preview/guides/onenote/checklist-notecraft.webp?v=26984aea91b4",
+      width: 1920,
+      height: 1200,
+    },
+  ],
+  zed: [
+    {
+      src: "/store-preview/guides/cursor/d-zed-main.webp",
+      width: 1600,
+      height: 1000,
+    },
+    {
+      src: "/store-preview/guides/cursor/d-zed-git.webp",
+      width: 1600,
+      height: 1000,
+    },
+    {
+      src: "/store-preview/guides/cursor/c-zed-agent.webp",
+      width: 1920,
+      height: 1199,
+    },
+  ],
+};
 
 export const clipsPreviews = [
   {
@@ -1008,10 +1072,24 @@ export const clipsPreviews = [
   },
 ] as const;
 
+// Files that aren't named after their app.
+const shotNames: Partial<Record<string, string>> = {
+  comfyui: "comfyui-butterfly",
+};
+
+/** Listing pictures copied from a guide, by the guide file’s name, so no gallery shows both. */
+export const listingCopies: Partial<Record<string, string>> = {
+  audacity: "main-audacity.webp",
+  dbeaver: "query-dbeaver.webp",
+  deckcraft: "edit-deckcraft.webp",
+  notecraft: "page-notecraft.webp",
+};
 export function appScreenshots(app: App): Screenshot[] {
   if (app.id === "clips") return [...clipsPreviews];
+  const fromGuides = guideShots[app.id];
+  if (fromGuides) return [...fromGuides];
   return (shotSizes[app.id] ?? []).map(([width, height, revision], index) => ({
-    src: `/store-preview/apps/${app.id}${index ? "-" + (index + 1) : ""}.webp${revision ? "?v=" + revision : ""}`,
+    src: `/store-preview/apps/${shotNames[app.id] ?? app.id}${index ? "-" + (index + 1) : ""}.webp${revision ? "?v=" + revision : ""}`,
     width,
     height,
   }));
@@ -1098,7 +1176,10 @@ export const appGroups = [
     ids: ["zen", "brave", "rustyfiles", "syncthing", "open-webui"],
   },
   { id: "communication", ids: ["mail", "mailcraft", "clips"] },
-  { id: "productivity", ids: ["calendar", "super-productivity"] },
+  {
+    id: "productivity",
+    ids: ["calendar", "super-productivity", "actual-budget"],
+  },
 ] as const;
 export type AppGroupId = (typeof appGroups)[number]["id"];
 function appsById(ids: readonly string[]) {
@@ -1126,47 +1207,94 @@ export function supportsLargeCards(appId: string) {
   return !compactOnly.has(appId);
 }
 
+// Listed here before a Desktop or an-mod release includes them. An app ID also holds
+// its mods. Remove an ID to bring Get back.
+const unreleased = new Set([
+  "excalidraw-run-diagram",
+  "figcraft-explode-layers",
+  "notecraft-find-broken-links",
+  "notecraft-show-backlinks",
+  "zed-test-screenshot",
+]);
+// Only Get and mod installs pause while a fix is on its way. Cards, pages and pictures
+// stay. Remove an ID once a Desktop release installs the fixed version.
+const paused = new Map([
+  ["lightcraft", "store.getPaused"],
+  ["opendaw", "store.getPausedSaving"],
+  ["svgedit", "store.getPausedSaving"],
+]);
+export const isPaused = (id: string) => paused.has(id);
+export const pauseReason = (id: string) => paused.get(id);
+export const englishTextExplainsPause = (id: string) =>
+  id === "lightcraft" && isPaused(id);
+export const isListed = (id: string) => !unreleased.has(id);
+export const isReleased = (id: string) => isListed(id) && !paused.has(id);
+
+// Never drawn for a large or featured card. Its own page keeps its pictures.
+const rowOnly = new Set(["jspaint"]);
+
 // A branded app can show artwork on its own page, but stays a row in discovery.
 export function canPromote(appId: string) {
-  return !Object.hasOwn(firstPartyNames, appId) && supportsLargeCards(appId);
+  return (
+    !Object.hasOwn(firstPartyNames, appId) &&
+    !rowOnly.has(appId) &&
+    supportsLargeCards(appId)
+  );
 }
 export function eligibleApp(app: App) {
-  return canPromote(app.id) && appScreenshots(app).length > 0;
+  return (
+    isListed(app.id) && canPromote(app.id) && appScreenshots(app).length > 0
+  );
 }
+
+// Tier 1 Featured (top 8): highest-SEO alternatives, flagship Craft apps, and core dev/browser stack.
+const featuredAppIds = [
+  "photocraft",
+  "ghostty",
+  "t3",
+  "code-server",
+  "figcraft",
+  "zen",
+  "filmcraft",
+  "excalidraw",
+] as const;
+
+// Tier 2 high-priority pool: high-SEO Craft alternatives, hot dev/AI tools, and top browsers/media.
+const secondaryFeaturedAppIds = [
+  "vectorcraft",
+  "lightcraft",
+  "pdfcraft",
+  "wordcraft",
+  "gridcraft",
+  "deckcraft",
+  "notecraft",
+  "soundcraft",
+  "effectcraft",
+  "zed",
+  "opencode",
+  "comfyui",
+  "posthog",
+  "dbeaver",
+  "brave",
+  "immich",
+  "compositor",
+  "audacity",
+  "hyperframes",
+] as const;
 
 // Keep compact rows and related links in editorial order, independent of
 // which eight apps lead the prerendered carousel.
 export const homeCatalog = appsById([
-  "excalidraw",
-  "photocraft",
-  "hyperframes",
-  "figcraft",
-  "zen",
-  "openpencil",
-  "ghostty",
-  "zed",
-  "comfyui",
-  "filmcraft",
-  "t3",
-  "appflowy",
-  "squoosh",
-  "opencode",
-  "immich",
-  "posthog",
-  "dbeaver",
-  "drawdb",
-  "brave",
+  ...featuredAppIds,
+  ...secondaryFeaturedAppIds,
 ]).filter(eligibleApp);
 
-export const featuredApps = appsById([
-  "excalidraw",
-  "photocraft",
-  "hyperframes",
-  "figcraft",
-  "t3",
-  "appflowy",
-  "opencode",
-  "drawdb",
+export const featuredApps = appsById([...featuredAppIds]).filter((app) =>
+  homeCatalog.includes(app),
+);
+
+export const secondaryFeaturedApps = appsById([
+  ...secondaryFeaturedAppIds,
 ]).filter((app) => homeCatalog.includes(app));
 
 export const homeRows = homeCatalog.filter(

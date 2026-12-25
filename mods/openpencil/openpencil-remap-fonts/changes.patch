@@ -402,23 +402,22 @@ index a5f121c3f87d8188d3f282399ece3f3720e49273..0032650c817168181d3a97c691b20814
      return key ? menu.value[key] : entry.label
    }
 diff --git a/src/app/shell/menu/schema/text.ts b/src/app/shell/menu/schema/text.ts
-index 7bda4c3b55e2d2feda549a6f48eb997a877fec5b..e03764a518d8fb8caced69584303fc035095fc97 100644
+index 7bda4c3b55e2d2feda549a6f48eb997a877fec5b..4adb7c0957a0765f63e650ad63e8e0edc95563ce 100644
 --- a/src/app/shell/menu/schema/text.ts
 +++ b/src/app/shell/menu/schema/text.ts
-@@ -9,6 +9,12 @@ export const TEXT_MENU: AppMenuGroupSchema = {
-     { id: 'text.bold', label: 'Bold', shortcut: 'Mod+B' },
-     { id: 'text.italic', label: 'Italic', shortcut: 'Mod+I' },
-     { id: 'text.underline', label: 'Underline', shortcut: 'Mod+U' },
--    { id: 'text.link', label: 'Add link' }
-+    { id: 'text.link', label: 'Add link' },
-+    { type: 'separator' },
+@@ -6,6 +6,12 @@ import type { AppMenuGroupSchema } from './types'
+   feature: 'document',
+   paletteIcon: 'type',
+   items: [
 +    {
 +      id: 'text.remapFonts',
 +      label: 'Remap fonts',
 +      palette: { keywords: ['replace', 'weight', 'typeface'] }
-+    }
-   ]
- }
++    },
++    { type: 'separator' },
+     { id: 'text.bold', label: 'Bold', shortcut: 'Mod+B' },
+     { id: 'text.italic', label: 'Italic', shortcut: 'Mod+I' },
+     { id: 'text.underline', label: 'Underline', shortcut: 'Mod+U' },
 diff --git a/src/components/font-picker/RemapFontsDialog.vue b/src/components/font-picker/RemapFontsDialog.vue
 new file mode 100644
 index 0000000000000000000000000000000000000000..8436499c01f950bdf1de1312b30d2f51da306135

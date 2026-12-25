@@ -1,6 +1,6 @@
 ---
 title: "MCP-Clients"
-description: "Verbinden Sie Ihre agentennative App mit lokalen MCP-Servern (Claude-in-Chrome, Dateisystem, Dramatiker usw.), damit der Agent seine Tools erhält."
+description: "Verbinden Sie Ihre agentennative App mit lokalen MCP-Servern (Claude-in-Chrome, Dateisystem, Playwright usw.), damit der Agent seine Tools erhält."
 ---
 
 # MCP-Clients
@@ -109,7 +109,7 @@ Baum zeigt sie nicht als Standard-`mcp-servers/*.json`-Ressourcen an.
 | Fähigkeit          | Server-ID         | Befehl                                                                  |
 | ------------------ | ----------------- | ----------------------------------------------------------------------- |
 | Chrome DevTools    | `chrome-devtools` | `npx -y chrome-devtools-mcp@latest --autoConnect --no-usage-statistics` |
-| Dramatiker-Browser | `playwright`      | `npx -y @playwright/mcp@latest`                                         |
+| Playwright-Browser | `playwright`      | `npx -y @playwright/mcp@latest`                                         |
 | Computernutzung    | `computer-use`    | `npx -y computer-use-mcp@latest`                                        |
 
 In einem Bereich kann jeweils nur eine Browserfunktion aktiviert sein. Durch die Aktivierung von Chrome DevTools wird Playwright für denselben Benutzer oder dieselbe Organisation deaktiviert, und durch die Aktivierung von Playwright werden Chrome DevTools deaktiviert.
@@ -253,21 +253,7 @@ Das Verzeichnis unterscheidet Endpunkte mit dem generischen OAuth-Ablauf von
 Anbietern, die einen vom Anbieter genehmigten Client oder eine vorab registrierte
 OAuth-Anwendung benötigen. Solche Einträge bleiben zur Entdeckung sichtbar und
 verlinken auf die offiziellen Einrichtungsanweisungen, zeigen aber keinen
-irreführenden Ein-Klick-Verbindungsbutton. Sandboxed Erweiterungen verwenden
-`agentNative.mcp.listTools`, `agentNative.mcp.callTool` sowie
-`agentNative.providerApi.catalog(...)` und `agentNative.providerApi.docs(...)`
-über die Host-Aktionen, um verbundene Daten zu ermitteln; Verbindungs-URLs,
-Zugriffs- und Refresh-Tokens werden ihnen niemals übergeben. Der rohe
-`provider-api-request`-Aufruf bleibt bewusst dem Host und dem Agenten
-vorbehalten: Stünde er beliebigen Methoden-/Pfad-Anfragen gemeinsam genutzter
-Erweiterungen offen, könnte eine Erweiterung zu einem authentifizierten
-Schreib-Proxy werden. Erweiterungen sollten stattdessen `agentNative.mcp.callTool(...)`
-oder eine dafür vorgesehene App-Aktion für begrenzte Anbieteroperationen verwenden.
-
-Lokale Datei-Erweiterungen müssen `list-mcp-tools`, `call-mcp-tool` und jede
-unterstützte Anbieteraktion, die sie verwenden, ausdrücklich in `extension.json`
-freigeben. Die Discovery-Helfer sind auch unter `agentNative.connectors.mcp`
-und `agentNative.connectors.providerApi` verfügbar.
+irreführenden Ein-Klick-Verbindungsbutton.
 
 ### Atlassian / Jira
 

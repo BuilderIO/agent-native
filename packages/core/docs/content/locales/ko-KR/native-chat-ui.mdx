@@ -149,7 +149,7 @@ export default defineAction({
 
 <Callout id="doc-block-1enx2jd" tone="success">
 
-렌더러는 작업이 `chatUI`을 선언하거나\*\*결과가 명시적으로 알려진 `widget` 판별식을 전달하는 경우에만 인계받습니다. 임의 개체의 모양을 추론하지 않으며 도구 결과에서 HTML 또는 JavaScript를 실행하지 않습니다. 따라서 기본 위젯은 주입 벡터가 될 수 없습니다.
+렌더러는 작업이 `chatUI`을 선언하**거나** 결과가 명시적으로 알려진 `widget` 판별식을 전달하는 경우에만 인계받습니다. 임의 개체의 모양을 추론하지 않으며 도구 결과에서 HTML 또는 JavaScript를 실행하지 않습니다. 따라서 기본 위젯은 주입 벡터가 될 수 없습니다.
 
 </Callout>
 
@@ -187,7 +187,7 @@ truthful data, it can call the framework `render-data-widget` action with the
 
 ## DataChart 출력 {#data-chart}
 
-`chartSeries`는 상담원 답변에 사용되는 일반적인 차트 모양을 지원합니다.
+`chartSeries`는 에이전트 답변에 사용되는 일반적인 차트 모양을 지원합니다.
 각 템플릿이 자체 채팅 렌더러를 제공하도록 요구:
 
 ```ts
@@ -425,7 +425,7 @@ data: {"type":"done","reason":"complete"}
 ```
 
 매우 간단한 에이전트의 경우 JSON 응답 `{ "text": "..." }`가 허용되며
-단일 보조 메시지로 변환됩니다. 더 풍부한 상담원을 위해 스트리밍
+단일 보조 메시지로 변환됩니다. 더 풍부한 에이전트를 위해 스트리밍
 `message-*`, `tool-*`, `approval-request`, `status`, `artifact`, `file`,
 `usage`, `error` 및 `done` 이벤트. 도구 결과에는 `mcpApp` 또는
 `chatUI` 메타데이터이므로 작업으로 선언된 기본 위젯은 여전히 메타데이터 없이 렌더링됩니다.

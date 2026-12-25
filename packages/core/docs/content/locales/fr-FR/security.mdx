@@ -1,11 +1,11 @@
 ---
 title: "Sécurité"
-description: "Modèle de sécurité pour les applications natives d'agent : validation des entrées, prévention des injections SQL, XSS, portée des données, gestion des secrets et modèles d'authentification."
+description: "Modèle de sécurité pour les applications Agent-Native : validation des entrées, prévention des injections SQL, XSS, portée des données, gestion des secrets et modèles d'authentification."
 ---
 
 # Sécurité
 
-Les applications natives d'agent sont conçues pour être sécurisées par défaut. Le framework fournit des protections automatiques à plusieurs couches : vous bénéficiez d'une isolation des données au niveau SQL, de requêtes paramétrées, d'une validation des entrées et d'une authentification prêtes à l'emploi.
+Les applications Agent-Native sont conçues pour être sécurisées par défaut. Le framework fournit des protections automatiques à plusieurs couches : vous bénéficiez d'une isolation des données au niveau SQL, de requêtes paramétrées, d'une validation des entrées et d'une authentification prêtes à l'emploi.
 
 ## Ce que vous obtenez gratuitement et ce que vous possédez {#what-you-own}
 
@@ -142,7 +142,7 @@ import { ssrfSafeFetch } from "@agent-native/core/extensions/url-safety";
 const res = await ssrfSafeFetch(userProvidedUrl, {}, { maxRedirects: 3 });
 ```
 
-`ssrfSafeFetch` bloque les cibles privées/internes, revérifie l'adresse IP résolue au moment de la connexion (reliaison DNS) et revalide chaque saut de redirection afin qu'un URL public ne puisse pas rediriger vers le réseau privé. Le proxy iframe d’extension, `upload-image`, et l’importateur de jetons de conception transitent tous par celui-ci. Pour une vérification avant vol uniquement, utilisez `isBlockedExtensionUrlWithDns(url)` avec `redirect: "manual"`.
+`ssrfSafeFetch` bloque les cibles privées/internes, revérifie l'adresse IP résolue au moment de la connexion (reliaison DNS) et revalide chaque saut de redirection afin qu'une URL publique ne puisse pas rediriger vers le réseau privé. `upload-image` et l’importateur de jetons de conception l’utilisent tous les deux. Pour un simple contrôle préalable, utilisez `isBlockedExtensionUrlWithDns(url)` avec `redirect: "manual"`.
 
 ## Étendue des données {#data-scoping}
 

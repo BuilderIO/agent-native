@@ -500,7 +500,7 @@ const messages = {
   sharePage: {
     preparingCopy: "क्लिप तैयार हो रही है",
     preparingCopyMessage: "क्लिप तैयार होते ही चलने लगेगी।",
-    failedCopy: "यह क्लिप उपलब्ध नहीं है",
+    failedCopy: "यह क्लिप अभी उपलब्ध नहीं है।",
     failedCopyMessage: "इसके मालिक फिर से कोशिश कर सकते हैं।",
     preparingForViewers: "दर्शकों के लिए ट्रिम किया हुआ वीडियो तैयार हो रहा है…",
     failedForViewers: "दर्शकों के लिए ट्रिम किया हुआ वीडियो तैयार नहीं हो सका।",
@@ -1454,6 +1454,10 @@ const messages = {
     restartShortcut: "फिर से शुरू करें (⌥⇧R)",
     restartQuestion: "यह रिकॉर्डिंग मिटाकर फिर से शुरू करें?",
     restartConfirm: "फिर से शुरू करें",
+    microphoneOff: "माइक्रोफ़ोन बंद है",
+    microphoneOffShort: "माइक बंद",
+    microphoneSilent: "माइक्रोफ़ोन से कोई आवाज़ नहीं मिली",
+    microphoneSilentShort: "माइक में आवाज़ नहीं",
   },
   countdownOverlay: {
     startsIn: "रिकॉर्डिंग {{count}} में शुरू होगी",

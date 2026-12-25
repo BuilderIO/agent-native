@@ -7,87 +7,6 @@ export const solidworks: GuideData = {
     apps: ["SOLIDWORKS", "SolidCraft", "FreeCAD"],
     rows: [
       {
-        id: "solidworks-files",
-        name: "Part files (.SLDPRT)",
-        values: ["verified", "missing", "missing"],
-        note: "SolidCraft’s documentation rules out native SOLIDWORKS files. FreeCAD on Linux rejected our SLDPRT part. We didn’t try SLDASM in FreeCAD. Ask for STEP.",
-        sources: [
-          "https://help.solidworks.com/2026/english/solidworks/acadhelp/c_moving2d3d_types_files.htm",
-          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/step-import.md",
-          "https://wiki.freecad.org/Import_Export",
-        ],
-        tested: [2],
-      },
-      {
-        id: "ai-assistant",
-        name: "An AI assistant can build parts",
-        values: ["partial", "verified", "partial"],
-        note: "SOLIDWORKS documents adding holes from a description. We couldn’t confirm a whole part from a prompt. SolidCraft documents connecting your own assistant in its desktop app. Users describe modeling with AI in SolidCraft. FreeCAD’s Robust MCP Bridge needs a separate server. We haven’t tried AI modeling in any of the three.",
-        sources: [
-          "https://blogs.solidworks.com/products/solidworks/ai-purpose-built-for-the-way-engineers-work-whats-new-in-solidworks-ai-r2026x-fd04/",
-          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/agent-chat.md",
-          "https://github.com/spkane/freecad-addon-robust-mcp-server/blob/main/README.md",
-        ],
-      },
-      {
-        id: "machining",
-        name: "Machining tools",
-        values: ["verified", "missing", "verified"],
-        note: "SOLIDWORKS documents basic milling with a subscription. SolidCraft lists machining as planned. In FreeCAD on Linux we simulated both cuts and saved a program. We didn’t run a mill.",
-        sources: [
-          "https://help.solidworks.com/2023/English/WhatsNew/c_wn_cam.htm",
-          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/ROADMAP.md",
-          "https://wiki.freecad.org/CAM_Workbench",
-        ],
-        tested: [2],
-      },
-      {
-        id: "product-renders",
-        name: "Product renders",
-        values: ["missing", "verified", "partial"],
-        note: "SOLIDWORKS lists photorealistic rendering with Professional and Premium. SolidCraft documents a built-in Render workspace. FreeCAD’s Render add-on needs a separate rendering program.",
-        sources: [
-          "https://www.solidworks.com/how-to-buy/solidworks-design-plans-pricing",
-          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/render-workspace.md",
-          "https://wiki.freecad.org/Render_Workbench",
-        ],
-      },
-      {
-        id: "interference",
-        name: "Checks for parts that collide",
-        values: ["verified", "verified", "partial"],
-        note: "SolidCraft documents interference checks for solid parts. Its STEP guide says those checks skip open surfaces. FreeCAD on Linux showed where two selected parts overlapped when we used Intersection.",
-        sources: [
-          "https://help.solidworks.com/2025/english/SolidWorks/sldworks/c_Interference_Detection.htm",
-          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/assemblies.md",
-          "https://wiki.freecad.org/Part_Common",
-        ],
-        tested: [2],
-      },
-      {
-        id: "glb-export",
-        name: "GLB models for the web",
-        values: ["verified", "partial", "verified"],
-        note: "SolidCraft’s file guide says transparent parts and image textures can stop a GLB export.",
-        sources: [
-          "https://help.solidworks.com/2024/english/SolidWorks/sldworks/t_export_using_extended_reality.htm?id=18.14",
-          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",
-          "https://wiki.freecad.org/Import_Export",
-        ],
-      },
-      {
-        id: "flat-pattern",
-        name: "Sheet metal and flat patterns",
-        values: ["verified", "verified", "partial"],
-        note: "FreeCAD’s sheet metal tools are a free add-on called SheetMetal. On Linux, we had to install it by hand.",
-        sources: [
-          "https://help.solidworks.com/2026/english/SolidWorks/sldworks/c_Exporting_to_DXF_or_DWG_Files.htm?format=P",
-          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/sheet-metal.md",
-          "https://wiki.freecad.org/SheetMetal_Workbench",
-        ],
-        tested: [2],
-      },
-      {
         id: "constrained-sketches",
         name: "Sketches driven by dimensions",
         values: ["verified", "verified", "verified"],
@@ -96,6 +15,18 @@ export const solidworks: GuideData = {
           "https://help.solidworks.com/2025/english/Solidworks/sldworks/c_FAQ_Sketch_Relations.htm",
           "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/sketching.md",
           "https://wiki.freecad.org/Sketcher_Workbench",
+        ],
+        tested: [2],
+      },
+      {
+        id: "solidworks-files",
+        name: "Part files (.SLDPRT)",
+        values: ["verified", "missing", "missing"],
+        note: "SolidCraft’s documentation rules out native SOLIDWORKS files. FreeCAD on Linux rejected our SLDPRT part. We didn’t try SLDASM in FreeCAD. Ask for STEP.",
+        sources: [
+          "https://help.solidworks.com/2026/english/solidworks/acadhelp/c_moving2d3d_types_files.htm",
+          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/step-import.md",
+          "https://wiki.freecad.org/Import_Export",
         ],
         tested: [2],
       },
@@ -148,6 +79,54 @@ export const solidworks: GuideData = {
         tested: [2],
       },
       {
+        id: "interference",
+        name: "Checks for parts that collide",
+        values: ["verified", "verified", "partial"],
+        note: "SolidCraft documents interference checks for solid parts; its STEP guide says those checks skip open surfaces. FreeCAD on Linux showed where two selected parts overlapped with Intersection.",
+        sources: [
+          "https://help.solidworks.com/2025/english/SolidWorks/sldworks/c_Interference_Detection.htm",
+          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/assemblies.md",
+          "https://wiki.freecad.org/Part_Common",
+        ],
+        tested: [2],
+      },
+      {
+        id: "threads",
+        name: "Threads",
+        values: ["verified", "verified", "verified"],
+        note: "In FreeCAD on Linux, choosing Threaded and Model Thread put the spiral into the geometry.",
+        sources: [
+          "https://help.solidworks.com/2025/english/SolidWorks/sldworks/c_thread_wizard.htm?id=23.6.39",
+          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/features.md",
+          "https://wiki.freecad.org/PartDesign_Hole",
+        ],
+        tested: [2],
+      },
+      {
+        id: "flat-pattern",
+        name: "Sheet metal and flat patterns",
+        values: ["verified", "verified", "partial"],
+        note: "FreeCAD’s sheet metal tools are a free add-on called SheetMetal. On Linux, we had to install it separately.",
+        sources: [
+          "https://help.solidworks.com/2026/english/SolidWorks/sldworks/c_Exporting_to_DXF_or_DWG_Files.htm?format=P",
+          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/sheet-metal.md",
+          "https://wiki.freecad.org/SheetMetal_Workbench",
+        ],
+        tested: [2],
+      },
+      {
+        id: "exploded-views",
+        name: "Exploded views",
+        values: ["verified", "verified", "verified"],
+        note: "The saved exploded view in FreeCAD on Linux let us pull the pins out together after reopening the assembly with its source parts open.",
+        sources: [
+          "https://help.solidworks.com/2024/english/SolidWorks/sldworks/c_Exploded_Views_in_Assemblies.htm",
+          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/assemblies.md",
+          "https://wiki.freecad.org/Assembly_Workbench",
+        ],
+        tested: [2],
+      },
+      {
         id: "lofts-and-sweeps",
         name: "Lofts and sweeps",
         values: ["verified", "verified", "verified"],
@@ -170,46 +149,10 @@ export const solidworks: GuideData = {
         ],
       },
       {
-        id: "threads",
-        name: "Threads",
-        values: ["verified", "verified", "verified"],
-        note: "In FreeCAD on Linux, choosing Threaded and Model Thread put the spiral into the geometry.",
-        sources: [
-          "https://help.solidworks.com/2025/english/SolidWorks/sldworks/c_thread_wizard.htm?id=23.6.39",
-          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/features.md",
-          "https://wiki.freecad.org/PartDesign_Hole",
-        ],
-        tested: [2],
-      },
-      {
-        id: "exploded-views",
-        name: "Exploded views",
-        values: ["verified", "verified", "verified"],
-        note: "The saved exploded view in FreeCAD on Linux let us pull the pins out together after reopening the assembly with its source parts open.",
-        sources: [
-          "https://help.solidworks.com/2024/english/SolidWorks/sldworks/c_Exploded_Views_in_Assemblies.htm",
-          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/assemblies.md",
-          "https://wiki.freecad.org/Assembly_Workbench",
-        ],
-        tested: [2],
-      },
-      {
-        id: "iges-files",
-        name: "IGES files",
-        values: ["verified", "verified", "verified"],
-        note: "A script inside FreeCAD on Linux imported both IGES files as faces. We checked that those surfaces could move and survive a save. We didn’t get solid parts.",
-        sources: [
-          "https://help.solidworks.com/2024/english/SolidWorks/sldworks/c_IGES_Files_igs_iges.htm?id=18.16.16",
-          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",
-          "https://wiki.freecad.org/Import_Export",
-        ],
-        tested: [2],
-      },
-      {
         id: "mesh-import",
         name: "STL and OBJ models",
         values: ["verified", "verified", "verified"],
-        note: "We moved STL meshes by hand in FreeCAD on Linux. OBJ support comes from the file guides.",
+        note: "We moved STL meshes in FreeCAD on Linux. OBJ support comes from the file guides.",
         sources: [
           "https://help.solidworks.com/2026/English/SolidWorks/sldworks/t_importing_mesh_file.htm",
           "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",
@@ -229,10 +172,67 @@ export const solidworks: GuideData = {
         ],
         tested: [2],
       },
+      {
+        id: "iges-files",
+        name: "IGES files",
+        values: ["verified", "verified", "verified"],
+        note: "Both IGES files we tried imported as faces in FreeCAD on Linux. Those surfaces could move and survive a save, but they did not become solid parts.",
+        sources: [
+          "https://help.solidworks.com/2024/english/SolidWorks/sldworks/c_IGES_Files_igs_iges.htm?id=18.16.16",
+          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",
+          "https://wiki.freecad.org/Import_Export",
+        ],
+        tested: [2],
+      },
+      {
+        id: "glb-export",
+        name: "GLB models for the web",
+        values: ["verified", "partial", "verified"],
+        note: "SolidCraft’s file guide says transparent parts and image textures can stop a GLB export.",
+        sources: [
+          "https://help.solidworks.com/2024/english/SolidWorks/sldworks/t_export_using_extended_reality.htm?id=18.14",
+          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",
+          "https://wiki.freecad.org/Import_Export",
+        ],
+      },
+      {
+        id: "product-renders",
+        name: "Product renders",
+        values: ["partial", "verified", "partial"],
+        note: "SOLIDWORKS lists photorealistic rendering with Professional and Premium, not with Standard. SolidCraft documents a built-in Render workspace. FreeCAD’s Render add-on needs a separate rendering program.",
+        sources: [
+          "https://www.solidworks.com/how-to-buy/solidworks-design-plans-pricing",
+          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/render-workspace.md",
+          "https://wiki.freecad.org/Render_Workbench",
+        ],
+      },
+      {
+        id: "machining",
+        name: "Machining tools",
+        values: ["verified", "missing", "verified"],
+        note: "SOLIDWORKS documents basic milling with a subscription. SolidCraft lists machining as planned. In FreeCAD on Linux we simulated both cuts and saved a program. We didn’t run a mill.",
+        sources: [
+          "https://help.solidworks.com/2023/English/WhatsNew/c_wn_cam.htm",
+          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/ROADMAP.md",
+          "https://wiki.freecad.org/CAM_Workbench",
+        ],
+        tested: [2],
+      },
+      {
+        id: "ai-assistant",
+        name: "An AI assistant can build parts",
+        values: ["partial", "verified", "partial"],
+        note: "SOLIDWORKS documents adding holes from a description, but we couldn’t confirm a whole part from a prompt. SolidCraft documents connecting your own assistant in its desktop app, and users describe modeling with AI there. FreeCAD’s Robust MCP Bridge needs a separate server. We haven’t tried AI modeling in any of the three.",
+        sources: [
+          "https://blogs.solidworks.com/products/solidworks/ai-purpose-built-for-the-way-engineers-work-whats-new-in-solidworks-ai-r2026x-fd04/",
+          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/agent-chat.md",
+          "https://github.com/spkane/freecad-addon-robust-mcp-server/blob/main/README.md",
+        ],
+      },
     ],
   },
   gridIntro:
-    "**The biggest differences come after you draw a part.** SolidCraft’s file guide lists two formats for 3D printing, STL and 3MF. FreeCAD on Linux can also plan cuts for a mill. If the next person needs your original SOLIDWORKS sketches or mates, a STEP export won’t carry them. We graded SOLIDWORKS on its Standard plan, so product renders, which need a higher plan, count as unavailable.",
+    "**The biggest differences come after you draw a part.** SolidCraft’s file guide lists two formats for 3D printing, STL and 3MF. FreeCAD on Linux can also plan cuts for a mill. If the next person needs your original SOLIDWORKS sketches or mates, a STEP export won’t carry them. Product renders need Professional or Premium, so they count for half a point.",
   feedback: [
     {
       name: "SOLIDWORKS",
@@ -341,5 +341,5 @@ export const solidworks: GuideData = {
   takeaway:
     "**Stay with SOLIDWORKS** if a customer expects an editable SOLIDWORKS assembly back, or if a change to one sketch needs to carry through your existing designs.\n\n**Try SolidCraft** for new parts you’ll 3D print. Start with a part whose dimensions you know and compare the drawing with the dimensions you need.\n\n**Try FreeCAD** if you want to model a part and plan the machining in one free desktop app. Test your sheet metal setup before promising a flat pattern.",
   method:
-    "We compared 19 features. Each counts for one point, or half for partial support. Source access counts under Customization. We used the maker’s documentation for SOLIDWORKS Design Standard and didn’t run it.\n\nFor SolidCraft, we used the 0.69.1 documentation for features, supported file formats and the differences between the browser and desktop versions.\n\nIn FreeCAD 26.3.0 on Linux (Debian 13), nine checks worked by hand. We built and resized a carrier, modeled a thread, moved and separated pins, checked an overlap, made a drawing, switched thicknesses, simulated cuts and ran a stress analysis. Mesh warnings limit what the analysis tells us. SheetMetal earned partial credit because the add-on and a dependency required manual installation. Opening a SOLIDWORKS part failed.\n\nA script inside FreeCAD on Linux edited files, saved FCStd copies and reopened them in FreeCAD. It also read back exported STEP files. **17 of 20 files passed the geometry checks.** We repeated a subset by hand, reopening the FCStd copies in FreeCAD. **11 of 12 passed.** An imported motor had an invalid component, and two native FreeCAD files failed to rebuild after scripted edits. The motor mount also failed by hand. The other file also failed during migration, before an edit. The set included STEP, FCStd, IGES, STL, 3MF and DXF. IGES checks covered surfaces only. For STL and 3MF we moved meshes by hand and checked their geometry with a script. Together the hands-on checks and file checks cover 14 FreeCAD feature rows. We relied on documentation for OBJ import, AI, rendering, GLB export, lofts and sweeps, and thickening surfaces.\n\nSOLIDWORKS sets the standard for its own files, so we didn't measure its A for compatibility. We checked FreeCAD’s saved copies in FreeCAD itself. Those checks don’t tell us whether SOLIDWORKS would keep the edits.\n\nMost of the Linux app store reviews we counted for FreeCAD were positive. Most of the Hacker News comments were negative. Last updated December 2026.",
+    "We compared 19 features. Each counts for one point, or half for partial support. Source access counts under Customization. We used the maker’s documentation for SOLIDWORKS Design Standard and didn’t run it. We left turning sketches into solids out of the feature table, because we couldn’t try it in SOLIDWORKS.\n\nFor SolidCraft, we used the 0.69.1 documentation for features, supported file formats and the differences between the browser and desktop versions.\n\nAn AI agent worked in FreeCAD 26.3.0’s own window on Linux (Debian 13), and nine checks worked. It built and resized a carrier, modeled a thread, moved and separated pins, checked an overlap, made a drawing, switched thicknesses, simulated cuts and ran a stress analysis. Mesh warnings limit what the analysis tells us. SheetMetal earned partial credit because the add-on and a dependency required manual installation. Opening a SOLIDWORKS part failed.\n\nA script inside FreeCAD on Linux edited files, saved FCStd copies and reopened them in FreeCAD. It also read back exported STEP files. **17 of 20 files passed the geometry checks.** The agent repeated a subset in the app’s own window, reopening the FCStd copies in FreeCAD. **11 of 12 passed.** An imported motor had an invalid component, and two native FreeCAD files failed to rebuild after scripted edits. The motor mount also failed when the agent repeated it in the window. The other file also failed during migration, before an edit. The set included STEP, FCStd, IGES, STL, 3MF and DXF. IGES checks covered surfaces only. For STL and 3MF the agent moved meshes in the window and checked their geometry with a script. Together the checks in the window and the file checks cover 14 FreeCAD feature rows. We relied on documentation for OBJ import, AI, rendering, GLB export, lofts and sweeps, and thickening surfaces.\n\nSOLIDWORKS is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall. We checked FreeCAD’s saved copies in FreeCAD itself. Those checks don’t tell us whether SOLIDWORKS would keep the edits.\n\nMost of the Linux app store reviews we counted for FreeCAD were positive. Most of the Hacker News comments were negative. Last updated December 2026.",
 };

@@ -7,6 +7,51 @@ export const audition: GuideData = {
     apps: ["Adobe Audition", "Audacity", "SoundCraft"],
     rows: [
       {
+        id: "recording",
+        name: "Recording a new take",
+        values: ["verified", "verified", "partial"],
+        note: "Agent-Native installs SoundCraft’s web edition, which can’t use a microphone. The desktop version from its own site can record.",
+        sources: [
+          "https://helpx.adobe.com/audition/desktop/importing-recording-and-playing/recording-audio.html",
+          "https://www.audacityteam.org/manual/getting-started/make-your-first-recording",
+          "https://github.com/BuilderIO/agent-native-desktop/blob/755c2be09fa2a83c428c486b9c72cb7bdf71db41/apps/desktop/src/electron/LauncherPackages.ts#L1145-L1146",
+        ],
+      },
+      {
+        id: "cut-clips",
+        name: "Cut and trim clips",
+        values: ["unknown", "verified", "verified"],
+        note: "You can cut, trim and move parts of a recording in Audacity and SoundCraft. We haven’t confirmed this in Adobe Audition.",
+        sources: [
+          "",
+          "https://www.audacityteam.org/manual/clips/split/",
+          "https://github.com/storytold/soundcraft/blob/8e700934fd37f74377b21d8625329ac517012e54/crates/engine/src/cmd/edit.rs#L96-L190",
+        ],
+      },
+      {
+        id: "fades",
+        name: "Fades and crossfades",
+        values: ["verified", "verified", "verified"],
+        note: "All three fade a clip in and out and crossfade two clips where they meet. SoundCraft draws fades from the clip corners in five shapes.",
+        sources: [
+          "https://guides.lib.utc.edu/audition",
+          "https://www.audacityteam.org/manual/effects/fading/",
+          "https://github.com/storytold/soundcraft/blob/v0.21.0/README.md",
+        ],
+      },
+      {
+        id: "multitrack",
+        name: "Mixing several tracks",
+        values: ["verified", "verified", "verified"],
+        note: "SoundCraft adds sends and buses, so several voices can share one effect.",
+        sources: [
+          "https://helpx.adobe.com/audition/desktop/mixing-multitrack-sessions/multitrack-editor-overview.html",
+          "https://www.audacityteam.org/manual/getting-started/where-to-go-next",
+          "https://github.com/storytold/soundcraft",
+        ],
+        tested: [2],
+      },
+      {
         id: "noise-reduction",
         name: "Removing steady noise",
         values: ["verified", "verified", "missing"],
@@ -15,6 +60,64 @@ export const audition: GuideData = {
           "https://helpx.adobe.com/audition/desktop/effects-reference/noise-reduction-restoration-effects.html",
           "https://www.audacityteam.org/manual/effects/noise-removal-and-repair/noise-reduction",
           "https://github.com/storytold/soundcraft/blob/v0.21.0/docs/plugin-parity.md",
+        ],
+      },
+      {
+        id: "loudness",
+        name: "Match loudness or peak level across clips",
+        values: ["verified", "unknown", "verified"],
+        note: "Adobe Audition matches loudness across several clips at once. In SoundCraft’s web edition, one use of Normalize brought two clips to the same visible peak. Audacity applies one gain change to the selection you make.",
+        sources: [
+          "https://guides.lib.utc.edu/audition",
+          "https://www.audacityteam.org/manual/effects/volume-and-compression/loudness-normalisation/",
+          "",
+        ],
+        tested: [2],
+      },
+      {
+        id: "volume-automation",
+        name: "Volume that changes over time",
+        values: ["verified", "verified", "verified"],
+        note: "In Audacity 4, turn on Clip gain and draw the level. In SoundCraft, ride the fader while the show plays.",
+        sources: [
+          "https://helpx.adobe.com/audition/desktop/mixing-multitrack-sessions/automating-mixes-envelopes1.html",
+          "https://www.audacityteam.org/manual/clips/clip-gain",
+          "https://github.com/storytold/soundcraft",
+        ],
+        tested: [1, 2],
+      },
+      {
+        id: "dynamics",
+        name: "Compressor and limiter",
+        values: ["verified", "verified", "verified"],
+        sources: [
+          "https://helpx.adobe.com/audition/desktop/effects-reference/amplitude-compression-effects.html",
+          "https://www.audacityteam.org/manual/effects/volume-and-compression",
+          "https://github.com/storytold/soundcraft/blob/8e700934fd37f74377b21d8625329ac517012e54/README.md?plain=1#L124",
+        ],
+        tested: [2],
+      },
+      {
+        id: "wav-mix",
+        name: "Exporting a WAV mix",
+        values: ["verified", "verified", "verified"],
+        sources: [
+          "https://helpx.adobe.com/audition/desktop/saving-and-exporting/saving-exporting-files1.html",
+          "https://www.audacityteam.org/manual/getting-started/export-your-audio",
+          "https://github.com/storytold/soundcraft",
+        ],
+        note: "In our Linux test, SoundCraft’s mix export turned mono recordings into stereo files, with each side 3 dB lower.",
+        tested: [1, 2],
+      },
+      {
+        id: "mp3",
+        name: "MP3",
+        values: ["verified", "verified", "partial"],
+        note: "SoundCraft opens an MP3 but can’t save one. Export WAV and turn it into an MP3 in Audacity.",
+        sources: [
+          "https://helpx.adobe.com/audition/desktop/saving-and-exporting/saving-exporting-files1.html",
+          "https://www.audacityteam.org/manual/getting-started/export-your-audio",
+          "https://github.com/storytold/soundcraft/blob/8e700934fd37f74377b21d8625329ac517012e54/docs/file-format-parity.md?plain=1#L41",
         ],
       },
       {
@@ -30,61 +133,16 @@ export const audition: GuideData = {
         tested: [0, 1],
       },
       {
-        id: "multitrack",
-        name: "Mixing several tracks",
-        values: ["verified", "verified", "verified"],
-        note: "SoundCraft adds sends and buses, so several voices can share one effect.",
-        sources: [
-          "https://helpx.adobe.com/audition/desktop/mixing-multitrack-sessions/multitrack-editor-overview.html",
-          "https://www.audacityteam.org/manual/getting-started/where-to-go-next",
-          "https://github.com/storytold/soundcraft",
-        ],
-        tested: [2],
-      },
-      {
-        id: "recording",
-        name: "Recording a new take",
-        values: ["verified", "verified", "partial"],
-        note: "The Store installs SoundCraft’s web edition, which can’t use a microphone. The desktop version from its own site can record.",
-        sources: [
-          "https://helpx.adobe.com/audition/desktop/importing-recording-and-playing/recording-audio.html",
-          "https://www.audacityteam.org/manual/getting-started/make-your-first-recording",
-          "https://github.com/BuilderIO/agent-native-desktop/blob/755c2be09fa2a83c428c486b9c72cb7bdf71db41/apps/desktop/src/electron/LauncherPackages.ts#L1145-L1146",
-        ],
-      },
-      {
-        id: "volume-automation",
-        name: "Volume that changes over time",
-        values: ["verified", "verified", "verified"],
-        note: "In Audacity 4, turn on Clip gain and draw the level. In SoundCraft, ride the fader while the show plays.",
-        sources: [
-          "https://helpx.adobe.com/audition/desktop/mixing-multitrack-sessions/automating-mixes-envelopes1.html",
-          "https://www.audacityteam.org/manual/clips/clip-gain",
-          "https://github.com/storytold/soundcraft",
-        ],
-        tested: [1, 2],
-      },
-      {
-        id: "wav-mix",
-        name: "Exporting a WAV mix",
-        values: ["verified", "verified", "verified"],
-        sources: [
-          "https://helpx.adobe.com/audition/desktop/saving-and-exporting/saving-exporting-files1.html",
-          "https://www.audacityteam.org/manual/getting-started/export-your-audio",
-          "https://github.com/storytold/soundcraft",
-        ],
-        note: "In our Linux test, SoundCraft’s mix export turned mono recordings into stereo files, with each side 3 dB lower.",
-        tested: [1, 2],
-      },
-      {
-        id: "dynamics",
-        name: "Compressor and limiter",
-        values: ["verified", "verified", "verified"],
+        id: "sibilance",
+        name: "Softens harsh S sounds",
+        values: ["verified", "mod", "verified"],
+        note: "Audition and SoundCraft have a de-esser built in. Audacity gets one from the Tame sibilance mod.",
         sources: [
           "https://helpx.adobe.com/audition/desktop/effects-reference/amplitude-compression-effects.html",
-          "https://www.audacityteam.org/manual/effects/volume-and-compression",
+          "https://www.agent-native.com/apps/store/audacity/",
           "https://github.com/storytold/soundcraft/blob/8e700934fd37f74377b21d8625329ac517012e54/README.md?plain=1#L124",
         ],
+        mod: "Tame sibilance",
         tested: [2],
       },
       {
@@ -99,14 +157,14 @@ export const audition: GuideData = {
         tested: [2],
       },
       {
-        id: "mp3",
-        name: "MP3",
-        values: ["verified", "verified", "partial"],
-        note: "SoundCraft opens an MP3 but can’t save one. Export WAV and turn it into an MP3 in Audacity.",
+        id: "macros",
+        name: "Batch macros",
+        values: ["verified", "missing", "unknown"],
+        note: "Audition can run one job over a whole folder of files. Audacity 4.0 doesn’t have macros. They’re in a test version of 4.1, which won’t import your old ones, so stay on version 3 for now if you depend on them.",
         sources: [
           "https://helpx.adobe.com/audition/desktop/saving-and-exporting/saving-exporting-files1.html",
-          "https://www.audacityteam.org/manual/getting-started/export-your-audio",
-          "https://github.com/storytold/soundcraft/blob/8e700934fd37f74377b21d8625329ac517012e54/docs/file-format-parity.md?plain=1#L41",
+          "https://github.com/audacity/audacity/releases/tag/Audacity-4.0.0",
+          "",
         ],
       },
       {
@@ -119,30 +177,6 @@ export const audition: GuideData = {
           "https://www.audacityteam.org/manual/getting-started/export-your-audio",
           "https://github.com/storytold/soundcraft/blob/8e700934fd37f74377b21d8625329ac517012e54/docs/file-format-parity.md?plain=1#L23",
         ],
-      },
-      {
-        id: "macros",
-        name: "Batch macros",
-        values: ["verified", "missing", "unknown"],
-        note: "Audition can run one job over a whole folder of files. Audacity 4.0 doesn’t have macros. They’re in a test version of 4.1, which won’t import your old ones, so stay on version 3 for now if you depend on them.",
-        sources: [
-          "https://helpx.adobe.com/audition/desktop/saving-and-exporting/saving-exporting-files1.html",
-          "https://github.com/audacity/audacity/releases/tag/Audacity-4.0.0",
-          "",
-        ],
-      },
-      {
-        id: "sibilance",
-        name: "Softens harsh S sounds",
-        values: ["verified", "mod", "verified"],
-        note: "Audition and SoundCraft have a de-esser built in. Audacity gets one from the Tame sibilance mod.",
-        sources: [
-          "https://helpx.adobe.com/audition/desktop/effects-reference/amplitude-compression-effects.html",
-          "https://www.agent-native.com/apps/store/audacity/",
-          "https://github.com/storytold/soundcraft/blob/8e700934fd37f74377b21d8625329ac517012e54/README.md?plain=1#L124",
-        ],
-        mod: "audacity-tame-sibilance",
-        tested: [2],
       },
     ],
   },
@@ -196,7 +230,7 @@ export const audition: GuideData = {
     ],
     [
       "Can I use my VST plug-ins?",
-      "**Audacity from its own site supports VST3.** The Store edition of Audacity leaves out outside plug-ins. SoundCraft documents VST3 support in its desktop app. Our test Mac had none installed when we checked its web edition, so we don’t know whether they work there.",
+      "**Audacity from its own site supports VST3.** The Agent-Native version of Audacity leaves out outside plug-ins. SoundCraft documents VST3 support in its desktop app. Our test Mac had none installed when we checked its web edition, so we don’t know whether they work there.",
       "What Audacity 4 supports",
       "https://github.com/audacity/audacity/releases/tag/Audacity-4.0.0",
     ],
@@ -216,5 +250,5 @@ export const audition: GuideData = {
   takeaway:
     "**Choose Audacity** if you record and clean up voices: podcasts, narration, lectures, interviews. For most of that work you won’t miss Audition.\n\n**Choose SoundCraft** if your recordings are already clean and you want to mix them properly with music.\n\n**Stay with Audition** if you rescue difficult recordings for a living, rely on particular plug-ins, or trade projects with a team that uses Adobe’s apps.",
   method:
-    "The 20 recordings are five-second excerpts from a public collection made for sound recognition research. All 20 recordings we edited in Audacity opened in Audition with the edits intact. On Linux, we used Audacity 4.0.2 to make one second of each of 20 five-second mono recordings 3 dB quieter, then opened the WAV copies in Audition.\n\nAll 20 recordings we edited in SoundCraft’s web edition opened in Audition with the edits intact.\n\nAudition, Audacity and SoundCraft were compared on what each can do, what people say about them, what they cost and how actively they’re developed. Feature marks come from using the apps, from their source code and from the makers’ own help pages. We combine firsthand opinions across sources. Bug trackers and support forums help us identify problems but don’t count toward a feedback grade.\n\nThe Store installs SoundCraft’s web edition. On a Mac, we mixed six voice clips and three pieces of music. We exported the separate tracks with SoundCraft’s command-line tool.\n\nIn SoundCraft’s web edition (0.21.0), we made one second of each of 20 short mono recordings 3 dB quieter. We used Export Clips as Files and opened the WAV copies in Audition. We didn’t judge the sound by ear.",
+    "The 20 recordings are five-second excerpts from a public collection made for sound recognition research. All 20 recordings we edited in Audacity opened in Audition with the edits intact. On Linux, we used Audacity 4.0.2 to make one second of each of 20 five-second mono recordings 3 dB quieter, then opened the WAV copies in Audition.\n\nAll 20 recordings we edited in SoundCraft’s web edition opened in Audition with the edits intact.\n\nAudition, Audacity and SoundCraft were compared on what each can do, what people say about them, what they cost and how actively they’re developed. Feature marks come from using the apps, from their source code and from the makers’ own help pages. We combine firsthand opinions across sources. Bug trackers and support forums help us identify problems but don’t count toward a feedback grade.\n\nAgent-Native installs SoundCraft’s web edition. On a Mac, we mixed six voice clips and three pieces of music. We exported the separate tracks with SoundCraft’s command-line tool.\n\nIn SoundCraft’s web edition (0.21.0), we made one second of each of 20 short mono recordings 3 dB quieter. We used Export Clips as Files and opened the WAV copies in Audition. We didn’t judge the sound by ear.\n\nIn Audition itself, we made the same change to the same 20 recordings: one second lowered by 3 dB, saved as WAV, closed and reopened. 20 of the 20 came back right. Nothing outside the edited second changed in any file, and the edit measures 3 dB in all 20. This is one kind of edit on short mono recordings, so it says nothing about multitrack projects, effects, stereo or long files. AI models judged pictures of the waveform, not sound, and nobody listened to the files. One file passed with two of three votes. Recordings: ESC-50 (ESC-10 subset) by Karol J. Piczak, CC BY 3.0, clips from Freesound, https://github.com/karolpiczak/ESC-50. We changed the volume.\n\nIn SoundCraft’s web edition, one use of Normalize brought two clips to the same visible peak: the waveforms went from 14 and 27 pixels to 29 each. No audio measurement was made, and we do not claim equal perceived loudness.",
 };

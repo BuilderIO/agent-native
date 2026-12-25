@@ -5,7 +5,7 @@ description: "Rotas de servidor Nitro baseadas em arquivo, o catch-all de SSR, c
 
 # Rotas
 
-O roteamento de servidor em um aplicativo nativo do agente é dividido em duas superfícies.
+O roteamento de servidor em um aplicativo Agent-Native é dividido em duas superfícies.
 
 **Rotas da estrutura** em `/_agent-native/*` são gerenciadas pela estrutura. Elas expõem o loop de chat do agente, o polling de sincronização, os endpoints de actions e outras capacidades centrais. Você não cria nem modifica essas rotas.
 
@@ -22,7 +22,6 @@ A estrutura reserva o namespace `/_agent-native/` para seus próprios endpoints.
 | `/_agent-native/poll`            | Sincronização de UI apoiada em SQL                                                            |
 | `/_agent-native/runs`            | Primitiva de progresso. O `RunsTray` consulta este endpoint; veja [Progresso](/docs/progress) |
 | `/_agent-native/resources/*`     | Recursos do workspace                                                                         |
-| `/_agent-native/extensions/*`    | Extensões em tempo de execução e proxy de extensão (alias legado: `/_agent-native/tools/*`)   |
 | `/_agent-native/integrations/*`  | Integrações de mensageria/webhook                                                             |
 | `/_agent-native/a2a`             | JSON-RPC agente-para-agente                                                                   |
 | `/mcp`                           | Endpoint MCP                                                                                  |

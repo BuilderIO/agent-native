@@ -533,7 +533,7 @@ const messages = {
   sharePage: {
     preparingCopy: "Préparation du clip",
     preparingCopyMessage: "La lecture commencera dès que le clip sera prêt.",
-    failedCopy: "Ce clip est indisponible",
+    failedCopy: "Ce clip n’est pas disponible pour le moment.",
     failedCopyMessage: "Son propriétaire peut réessayer.",
     preparingForViewers:
       "Préparation de la vidéo découpée pour les spectateurs…",
@@ -1530,6 +1530,10 @@ const messages = {
     restartShortcut: "Redémarrer (⌥⇧R)",
     restartQuestion: "Supprimer cet enregistrement et recommencer ?",
     restartConfirm: "Redémarrer",
+    microphoneOff: "Le micro est désactivé",
+    microphoneOffShort: "Micro désactivé",
+    microphoneSilent: "Aucun son de micro détecté",
+    microphoneSilentShort: "Pas de son du micro",
   },
   countdownOverlay: {
     startsIn: "L’enregistrement commence dans {{count}}",

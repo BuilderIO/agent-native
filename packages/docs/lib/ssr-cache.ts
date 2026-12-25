@@ -10,6 +10,15 @@ import {
   resolveChunkRecoveryCacheHeaders,
 } from "../../core/src/shared/cache-control.js";
 import { CHUNK_RECOVERY_PATH_SUFFIX } from "../../core/src/shared/route-chunk-recovery-bootstrap.js";
+import { docsBrowserCacheControl } from "./browser-cache";
+
+export function resolveDocsSsrCacheHeaders() {
+  const headers = resolveSsrCacheHeaders();
+  return {
+    ...headers,
+    "cache-control": docsBrowserCacheControl(headers["cache-control"]),
+  };
+}
 
 export const COMMUNITY_APP_SSR_CACHE_HEADERS = {
   "cache-control":
@@ -110,7 +119,7 @@ function stripReactRouterDataSuffix(pathname: string): string {
   return pathname;
 }
 
-function stripChunkRecoveryPathSuffix(pathname: string): string {
+export function stripChunkRecoveryPathSuffix(pathname: string): string {
   const suffixWithTrailingSlash = `${CHUNK_RECOVERY_PATH_SUFFIX}/`;
   if (pathname.endsWith(suffixWithTrailingSlash)) {
     const routePath = pathname.slice(0, -suffixWithTrailingSlash.length);
@@ -163,7 +172,7 @@ export function applyCommunityAppSsrCacheHeaders(
   }
 }
 
-function isChunkRecoveryAliasPathname(pathname: string): boolean {
+export function isChunkRecoveryAliasPathname(pathname: string): boolean {
   const routePath = stripReactRouterDataSuffix(pathname).replace(/\/+$/, "");
   return routePath.endsWith(CHUNK_RECOVERY_PATH_SUFFIX);
 }

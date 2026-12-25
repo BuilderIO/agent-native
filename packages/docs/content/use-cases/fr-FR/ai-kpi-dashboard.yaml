@@ -26,7 +26,7 @@ how_to:
         light: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2F78b97b8d077644f28c627377157f1331
         alt: Gros plan sur Stripe dans la page Sources de données, marqué Connecté, avec sa clé secrète configurée et « Connexion réussie » après le test de connexion.
     - title: Décrivez le tableau de bord voulu
-      body: Cliquez sur **Nouveau tableau de bord** et décrivez les [métriques SaaS que vous suivez](https://www.agent-native.com/articles/what-should-a-saas-metrics-dashboard-include/), par exemple « MRR et churn depuis Stripe, nouvelles inscriptions et activation depuis PostHog, mois par mois ». L'agent peut poser des questions, puis crée chaque panneau et ouvre le tableau de bord.
+      body: Cliquez sur **Nouveau tableau de bord** et décrivez les métriques SaaS que vous suivez, par exemple « MRR et churn depuis Stripe, nouvelles inscriptions et activation depuis PostHog, mois par mois ». L'agent peut poser des questions, puis crée chaque panneau et ouvre le tableau de bord.
       image:
         dark: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2Fca8b7f3746ca419383e042cc0c142271
         light: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2Fb167e98f0ac049fa8ad4b169e8f77ec9
@@ -101,4 +101,4 @@ faqs:
     - q: Qui peut voir mon tableau de bord KPI ?
       a: Vous seul, jusqu'à ce que vous le partagiez. Vous pouvez [partager un tableau de bord](https://www.agent-native.com/docs/sharing/) avec un collègue ou toute votre organisation, en lecture, en édition ou en admin. Les filtres que vous changez ne s'appliquent qu'à vous ; enregistrez une vue ou envoyez le lien pour les partager.
     - q: En quoi Analytics diffère-t-il de l'IA de mon outil d'analytics ?
-      a: "Un assistant IA intégré à un outil d'analytics travaille sur les données de cet outil. Analytics travaille sur Stripe, votre CRM et vos données produit, et son agent crée et modifie le tableau de bord que vous consultez, donc ses réponses deviennent des panneaux que vous gardez. C'est ce qui fait d'Analytics une [application agentique](https://www.agent-native.com/articles/what-is-an-agent-native-app/) : l'intelligence d'un agent, l'intuitivité d'une application."
+      a: "Un assistant IA intégré à un outil d'analytics travaille sur les données de cet outil. Analytics travaille sur Stripe, votre CRM et vos données produit, et son agent crée et modifie le tableau de bord que vous consultez, donc ses réponses deviennent des panneaux que vous gardez. C'est ce qui fait d'Analytics une [application agentique](https://www.agent-native.com/docs/what-is-agent-native/) : l'intelligence d'un agent, l'intuitivité d'une application."

@@ -49,10 +49,12 @@ it("matches the four terminal pairs without a speed grade", () => {
     [4, 4],
     [4, 4],
   ]);
-  const results = matchedTasks(data.grid.apps, trial);
+  // oracle-change: iTerm2 is now a third app on this page, and it wasn’t in this test.
+  const apps = data.grid.apps.filter((app) => app !== "iTerm2");
+  const results = matchedTasks(apps, trial);
   expect(results.map((row) => row.values.map((ms) => ms.toFixed(2)))).toEqual([
     ["326.12", "321.75"],
     ["123.08", "169.11"],
   ]);
-  expect(speedRatios(data.grid.apps, trial)).toEqual([null, null]);
+  expect(speedRatios(apps, trial)).toEqual([null, null]);
 });
