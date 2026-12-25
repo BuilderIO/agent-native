@@ -491,6 +491,16 @@ const deDE = {
           "Wähle in der Befehlspalette „Pull Request Map: Open Comparison“ und füge die Adresse eines öffentlichen Pull Requests ein. Mit Control-Command-M siehst du die Karte. Klicke auf eine Kachel, um ihren Diff zu öffnen, und markiere die Datei mit Option-Command-R als geprüft.",
         alt: "Eine Karte der 192 geänderten Dateien eines Pull Requests von VS Code, nach Ordnern gruppiert. Der Name throwIfCanceled ist ausgewählt, und die Dateien, die ihn verwenden, bleiben hell. Eine davon öffnet sich als Diff, danach erscheint wieder die Karte.",
       },
+      "vscode-peel-stack": {
+        intro:
+          "Sieh einen Stapel von Pull Requests als einen einzigen Diff und dann, was jeder für sich geändert hat.",
+        requires:
+          "Nur für Mac. Benötigt Xcode Command Line Tools, Node.js 22.18 oder neuer, und Git. Private Pull Requests lassen sich nicht über ihre Adresse öffnen. Vergleiche stattdessen die Branches auf deinem Mac.",
+        task: "Pull Requests prüfen, die aufeinander aufbauen",
+        workflow:
+          "Wähle in der Befehlspalette „Git: Peel the Stack“ und füge die Adresse eines öffentlichen Pull Requests aus dem Stapel ein. Mit der Eingabetaste öffnest du den gemeinsamen Diff. Zieh eine Nummer nach rechts und dann nach unten, um die Pull Requests einzeln durchzugehen.",
+        alt: "Eine Liste mit 21 Pull Requests von PyTorch klappt zu einem gemeinsamen Diff zusammen. Der Zeiger zieht die erste Nummer heraus und wandert nach unten, dabei zeigt der Diff jeweils einen Pull Request. Danach öffnet sich wieder die Liste.",
+      },
       "vscode-canvas": {
         requires:
           "Nur für Mac. Benötigt Xcode Command Line Tools, Node.js 22.18 oder neuer, Git und 12 GB freien Speicher. Die erste Installation dauert etwa 5 Minuten.",
@@ -716,6 +726,7 @@ const deDE = {
       "vscode-live-component": "Live-Komponente",
       "vscode-agent-workbench": "Arbeitsbereich für Agenten",
       "vscode-pr-map": "Pull-Request-Karte",
+      "vscode-peel-stack": "Stapel auffächern",
       "designcraft-size-cover": "Umschlag berechnen",
       "designcraft-weigh-copies": "Exemplare wiegen",
       "cadcraft-total-paths": "Pfadlängen summieren",
@@ -839,6 +850,8 @@ const deDE = {
         "Chatte neben deinem Code und wechsle im kompakten dunklen Layout zum eigenen Fenster „Agents“.",
       "vscode-pr-map":
         "Sieh jede Datei eines Pull Requests als Kachel und zoome in ihren Diff.",
+      "vscode-peel-stack":
+        "Lies einen Stapel von Pull Requests als einen Diff und zieh dann einen einzelnen heraus.",
       "designcraft-size-cover":
         "Berechne Rückenbreite, Falzpositionen und Umschlaggröße für ein klebegebundenes Buch.",
       "designcraft-weigh-copies":

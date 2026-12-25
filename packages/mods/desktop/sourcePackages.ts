@@ -118,6 +118,7 @@ import vscodeAgentWorkbench from "../../../mods/vscode/vscode-agent-workbench/mo
 import vscodeCanvas from "../../../mods/vscode/vscode-canvas/mod.json" with { type: "json" };
 import vscodeCodeMove from "../../../mods/vscode/vscode-code-move/mod.json" with { type: "json" };
 import vscodeLiveComponent from "../../../mods/vscode/vscode-live-component/mod.json" with { type: "json" };
+import vscodePeelStack from "../../../mods/vscode/vscode-peel-stack/mod.json" with { type: "json" };
 import vscodePrMap from "../../../mods/vscode/vscode-pr-map/mod.json" with { type: "json" };
 import wordcraftCheckAcronyms from "../../../mods/wordcraft/wordcraft-check-acronyms/mod.json" with { type: "json" };
 import wordcraftFindRepeats from "../../../mods/wordcraft/wordcraft-find-repeats/mod.json" with { type: "json" };
@@ -152,6 +153,10 @@ export const sourcePackages = {
   "vscode-pr-map": {
     manifest: vscodePrMap,
     patchId: "87f5aa47955ca4d78827956186153a18d786aadd63c919f546d923e3e6b2f4b4",
+  },
+  "vscode-peel-stack": {
+    manifest: vscodePeelStack,
+    patchId: "a246f650e44030f71e68de768f0b88155c2e49b434977a8343ad80eb0401a8a6",
   },
   "presenton-flag-overflow": {
     manifest: presentonFlagOverflow,

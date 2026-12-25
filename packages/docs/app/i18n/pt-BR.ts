@@ -490,6 +490,16 @@ const ptBR = {
           "Escolha Pull Request Map: Open Comparison na paleta de comandos e cole o endereço de um pull request público. Pressione Control-Command-M para ver o mapa. Clique em um bloco para abrir o diff e pressione Option-Command-R para marcar o arquivo como revisado.",
         alt: "Um mapa dos 192 arquivos alterados em um pull request do VS Code, agrupados por pasta. O nome throwIfCanceled está escolhido e os arquivos que o usam continuam claros. Um deles abre como diff e depois o mapa volta.",
       },
+      "vscode-peel-stack": {
+        intro:
+          "Veja uma pilha de pull requests como um só diff e depois o que cada um mudou sozinho.",
+        requires:
+          "Somente para Mac. Requer Xcode Command Line Tools, Node.js 22.18 ou mais recente, e Git. Pull requests privados não abrem pelo endereço. Nesse caso, compare os branches no seu Mac.",
+        task: "Revisar pull requests que dependem uns dos outros",
+        workflow:
+          "Escolha Git: Peel the Stack na paleta de comandos e cole o endereço de um pull request público da pilha. Pressione Enter para ver o diff combinado. Puxe um número para a direita e arraste para baixo para percorrer os pull requests um por vez.",
+        alt: "Uma lista de 21 pull requests do PyTorch se dobra em um só diff combinado. O ponteiro puxa o primeiro número e desce, e o diff mostra um pull request por vez. Depois a lista se abre de novo.",
+      },
       "vscode-canvas": {
         requires:
           "Somente para Mac. Requer Xcode Command Line Tools, Node.js 22.18 ou mais recente, Git e 12 GB livres. A primeira instalação leva cerca de 5 minutos.",
@@ -715,6 +725,7 @@ const ptBR = {
       "vscode-live-component": "Componente ao vivo",
       "vscode-agent-workbench": "Espaço dos agentes",
       "vscode-pr-map": "Mapa de pull request",
+      "vscode-peel-stack": "Abrir a pilha",
       "designcraft-size-cover": "Dimensionar capa",
       "designcraft-weigh-copies": "Pesar exemplares",
       "cadcraft-total-paths": "Somar caminhos",
@@ -837,6 +848,8 @@ const ptBR = {
         "Deixe o chat ao lado do código e alterne para a janela separada Agents em um layout escuro e compacto.",
       "vscode-pr-map":
         "Veja cada arquivo de um pull request como um bloco e amplie o diff.",
+      "vscode-peel-stack":
+        "Leia uma pilha de pull requests como um só diff e depois puxe qualquer um deles.",
       "designcraft-size-cover":
         "Calcule a lombada, as dobras e o tamanho total da capa de um livro com encadernação colada.",
       "designcraft-weigh-copies":

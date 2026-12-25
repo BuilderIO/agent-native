@@ -59,6 +59,12 @@
     "width": 1280,
     "height": 800
   },
+  "vscode-peel-stack": {
+    "id": "vscode-peel-stack",
+    "src": "/store-preview/mods/vscode-peel-stack.mp4?v=22585fad53",
+    "width": 1280,
+    "height": 766
+  },
   "zed-test-screenshot": {
     "id": "zed-test-screenshot",
     "src": "/store-preview/mods/zed-test-screenshot.mp4?v=41ddfe3993",

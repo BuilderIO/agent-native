@@ -186,6 +186,7 @@ it("says what a mod needs with its command and nothing when it has no such line"
     ["vscode-canvas", line],
     ["vscode-code-move", line],
     ["vscode-pr-map", "Private pull requests don’t open from their address."],
+    ["vscode-peel-stack", "Compare the branches on your Mac instead."],
     [
       "vscode-live-component",
       line + " Works with React projects that use Vite.",

@@ -441,6 +441,16 @@ const messages = {
           "在命令選擇區中選擇 Pull Request Map: Open Comparison，然後貼上公開提取要求的網址。按 Control-Command-M 查看地圖。點按方塊開啟差異，再按 Option-Command-R 將檔案標示為已審查。",
         alt: "地圖上依資料夾排列著 VS Code 某個提取要求中變更的 192 個檔案。選取名稱 throwIfCanceled 後，使用它的檔案保持明亮。其中一個檔案以差異檢視開啟，接著回到地圖。",
       },
+      "vscode-peel-stack": {
+        intro:
+          "將一組堆疊的提取要求顯示為一個差異，再查看每個提取要求各自變更了什麼。",
+        requires:
+          "僅支援 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更新版本、Git。私人提取要求無法透過網址開啟。請改為在你的 Mac 上比較分支。",
+        task: "審查彼此相依的提取要求",
+        workflow:
+          "在命令選擇區中選擇 Git: Peel the Stack，然後貼上其中一個公開提取要求的網址。按 Enter 查看合併後的差異。將編號向右拉出，再向下拖曳，即可逐一查看提取要求。",
+        alt: "21 個 PyTorch 提取要求的清單摺疊成一個合併後的差異。指標拉出第一個編號並向下移動，差異檢視每次顯示一個提取要求。接著清單再次展開。",
+      },
       "vscode-canvas": {
         requires:
           "僅支援 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更新版本、Git 和 12 GB 可用空間。首次安裝約需 5 分鐘。",
@@ -661,6 +671,7 @@ const messages = {
       "vscode-live-component": "即時元件",
       "vscode-agent-workbench": "代理程式工作區",
       "vscode-pr-map": "提取要求地圖",
+      "vscode-peel-stack": "展開堆疊",
       "designcraft-size-cover": "計算封面尺寸",
       "designcraft-weigh-copies": "估算印刷重量",
       "cadcraft-total-paths": "匯總路徑長度",
@@ -771,6 +782,8 @@ const messages = {
       "vscode-agent-workbench":
         "在程式碼旁聊天，並在精簡的深色配置中切換到獨立的 Agents 視窗。",
       "vscode-pr-map": "將提取要求中的每個檔案顯示為方塊，並放大查看差異。",
+      "vscode-peel-stack":
+        "將一組堆疊的提取要求合為一個差異閱讀，再單獨查看其中任何一個。",
       "designcraft-size-cover":
         "計算膠裝書的書脊寬度、折線位置和完整封面尺寸。",
       "designcraft-weigh-copies": "估算單本或整批印刷品的紙張重量。",

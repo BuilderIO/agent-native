@@ -53,6 +53,11 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "Open your project folder and enter main...HEAD. Click a file on the map, fix a line in the diff and save. With no other changes to that file, you’re editing the real one.",
   },
+  "vscode-peel-stack": {
+    heading: "Go through a branch one commit at a time", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Open your project folder and enter main..HEAD. Each commit becomes a layer. Click one to see its own changes, including lines that a later commit replaced.",
+  },
   "code-server-modern-workbench": {
     intro:
       "Select some code and press Cmd+K, or Ctrl+K on Windows and Linux, to ask an agent about it without leaving the editor.",

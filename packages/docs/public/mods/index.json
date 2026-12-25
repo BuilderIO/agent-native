@@ -1272,6 +1272,22 @@
       }
     },
     {
+      "id": "vscode-peel-stack",
+      "app": "vscode",
+      "title": "Peel the Stack",
+      "summary": "Read a stack of pull requests as one diff, then pull out any one of them.",
+      "url": "https://www.agent-native.com/apps/mods/vscode-peel-stack/",
+      "status": "source",
+      "source": {
+        "id": "vscode-peel-stack",
+        "version": 1,
+        "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+        "manifest": "6232e21a9b7d255f7a800c74be864d6a507e6ade58beb811fec57d353e6b20cd",
+        "patch": "a246f650e44030f71e68de768f0b88155c2e49b434977a8343ad80eb0401a8a6",
+        "identity": "a246f650e44030f71e68de768f0b88155c2e49b434977a8343ad80eb0401a8a6"
+      }
+    },
+    {
       "id": "figcraft-explode-layers",
       "app": "figcraft",
       "title": "Explode layers",

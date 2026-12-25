@@ -441,6 +441,16 @@ const zhCN = {
           "在命令面板中选择 Pull Request Map: Open Comparison，然后粘贴公开拉取请求的地址。按 Control-Command-M 查看地图。点击方块打开差异，然后按 Option-Command-R 将文件标记为已审查。",
         alt: "地图上按文件夹排列着 VS Code 某个拉取请求中更改的 192 个文件。选中名称 throwIfCanceled 后，使用它的文件保持明亮。其中一个文件以差异视图打开，随后返回地图。",
       },
+      "vscode-peel-stack": {
+        intro:
+          "将一组堆叠的拉取请求显示为一个差异，再查看每个拉取请求各自更改了什么。",
+        requires:
+          "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git。私有拉取请求无法通过地址打开。请改为在你的 Mac 上比较分支。",
+        task: "审查相互依赖的拉取请求",
+        workflow:
+          "在命令面板中选择 Git: Peel the Stack，然后粘贴其中一个公开拉取请求的地址。按 Enter 查看合并后的差异。将编号向右拉出，再向下拖动，即可逐个查看拉取请求。",
+        alt: "21 个 PyTorch 拉取请求的列表折叠成一个合并后的差异。指针拉出第一个编号并向下移动，差异视图每次显示一个拉取请求。随后列表再次展开。",
+      },
       "vscode-canvas": {
         requires:
           "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git 和 12 GB 可用空间。首次安装大约需要 5 分钟。",
@@ -657,6 +667,7 @@ const zhCN = {
       "vscode-live-component": "实时组件",
       "vscode-agent-workbench": "智能体工作台",
       "vscode-pr-map": "拉取请求地图",
+      "vscode-peel-stack": "展开堆叠",
       "designcraft-size-cover": "计算封面尺寸",
       "designcraft-weigh-copies": "估算印刷重量",
       "cadcraft-total-paths": "汇总路径长度",
@@ -765,6 +776,8 @@ const zhCN = {
       "vscode-agent-workbench":
         "在代码旁聊天，并在紧凑的深色布局中切换到独立的 Agents 窗口。",
       "vscode-pr-map": "将拉取请求中的每个文件显示为方块，并放大查看差异。",
+      "vscode-peel-stack":
+        "将一组堆叠的拉取请求合为一个差异阅读，再单独查看其中任何一个。",
       "designcraft-size-cover":
         "计算胶装书的书脊宽度、折线位置和完整封面尺寸。",
       "designcraft-weigh-copies": "估算单本或整批印刷品的纸张重量。",
