@@ -438,11 +438,12 @@ it("grades only the timed pair on CapCut and explains the Opening message", () =
   const view = render(
     <WorkflowTrial trial={trial} names={trialNames(fieldwork)} />,
   );
+  // oracle-change: The result now comes first and how we timed it is in the details.
   expect(
     view
-      .getByText(/We timed opening until/, { selector: "section > p" })
+      .getByText(/We timed opening until/, { selector: "p" })
       .closest("details"),
-  ).toBeNull();
+  ).toBeTruthy();
   expect(
     view.getByText(/Shotcut includes the “Opening” message/, {
       selector: "span",
