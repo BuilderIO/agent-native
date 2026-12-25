@@ -4492,7 +4492,7 @@ const frFR = {
     doesNotApply: "Sans objet",
     reference: "Application de référence",
     referenceNote:
-      "Application de référence (—) : c’est elle qui définit le format de fichier. Son score de 100 en Compatibilité compte dans la note Global, mais ce n’est pas un résultat de test et il n’entre pas dans le pourcentage testé.",
+      "Application de référence (—) : c’est elle qui définit le format de fichier. Son score de 100 en Compatibilité compte dans Global, mais ce n’est pas un résultat de test et il n’entre pas dans le pourcentage testé.",
     borderline: "limite",
     roundOmitted: "avec une série exclue",
     rangeTo: "à",
