@@ -150,7 +150,8 @@ export const codeServerEdit: StudyClip = {
 
 export const squooshQuality: StudyClip = {
   src: "/store-preview/guides/squoosh/squoosh-quality-clip.mp4?v=cd3612a30a",
-  poster: "/store-preview/guides/squoosh/squoosh-quality-clip.webp?v=2c21240ed7",
+  poster:
+    "/store-preview/guides/squoosh/squoosh-quality-clip.webp?v=2c21240ed7",
   width: 1280,
   height: 800,
   alt: "Heceta Head Lighthouse open in Squoosh. Dragging the MozJPEG Quality slider from 75 down to 11 makes the right side blocky and cuts the file from 374 kB to 48.8 kB. Dragging it back to 75 restores the picture.",
