@@ -164,27 +164,35 @@ function macBundle(cwd: string, binary: string) {
   return executable;
 }
 
+export function checkFigCraftTools(cwd: string, env: NodeJS.ProcessEnv) {
+  const probe = (tool: string) =>
+    spawnSync(tool, ["--version"], {
+      cwd,
+      env: { ...env, RUSTUP_AUTO_INSTALL: "0" },
+      encoding: "utf8",
+      timeout: 10000,
+    });
+  const rust = probe("rustc");
+  const version = /^rustc (\d+)\.(\d+)\./.exec(rust.stdout);
+  check(
+    rust.status === 0 &&
+      version &&
+      (Number(version[1]) > 1 ||
+        (version[1] === "1" && Number(version[2]) >= 95)) &&
+      probe("cargo").status === 0,
+    "FigCraft needs Rust 1.95 or later and Cargo. Install them from https://rustup.rs and retry.",
+    1,
+  );
+}
+
 export function figCraftLaunch(
   cwd: string,
   common: string,
   env: NodeJS.ProcessEnv,
   build: () => string,
 ) {
-  const rust = spawnSync("rustc", ["--version"], {
-    cwd,
-    env,
-    encoding: "utf8",
-    timeout: 10000,
-  });
-  const version = /^rustc (\d+)\.(\d+)\./.exec(rust.stdout);
-  check(
-    rust.status === 0 &&
-      version &&
-      (Number(version[1]) > 1 ||
-        (version[1] === "1" && Number(version[2]) >= 95)),
-    "FigCraft needs Rust 1.95 or later and Cargo. Install them from https://rustup.rs and retry.",
-    1,
-  );
+  // A checkout can select a different toolchain from the caller's.
+  checkFigCraftTools(cwd, env);
   return withLease(common, () => {
     const config = privateDirectory(
       join(common, "agent-native/figcraft/config"),

@@ -3704,6 +3704,67 @@ test("a committed mods file that can't be read names where it is and how to fix 
   assert.equal(call(["status"], 0, repo).mods[0].id, "first");
 });
 
+test("FigCraft checks Rust and Cargo before installing a Store mod", (t) => {
+  if (process.platform === "win32")
+    return t.skip("Uses POSIX fixture binaries");
+  const { home, env, call, repo, mod, base } = setup(t);
+  const dir = mod("custom");
+  const app = {
+    id: "figcraft",
+    name: "FigCraft",
+    repo: "storytold/figcraft",
+    base,
+  };
+  const manifest = JSON.parse(readFileSync(join(dir, "mod.json"), "utf8"));
+  manifest.app = app.id;
+  manifest.target.repo = app.repo;
+  const objects = join(home, ".agent-native/mods/objects");
+  mkdirSync(objects, { recursive: true });
+  function cache(text) {
+    const digest = hash(text);
+    writeFileSync(join(objects, digest), text);
+    return digest;
+  }
+  const patch = cache(readFileSync(join(dir, "changes.patch"), "utf8"));
+  const source = {
+    id: manifest.id,
+    version: 1,
+    base,
+    patch,
+    identity: patch,
+    manifest: cache(JSON.stringify(manifest)),
+  };
+  env.AGENT_NATIVE_MODS_CATALOG = join(home, "index.json");
+  writeFileSync(
+    env.AGENT_NATIVE_MODS_CATALOG,
+    JSON.stringify({
+      schemaVersion: 1,
+      desktop: base,
+      apps: [app],
+      mods: [{ ...manifest, source }],
+    }),
+  );
+  git(home, "clone", "-q", "--bare", repo, "figcraft.git");
+  env.GIT_CONFIG_VALUE_0 = "https://github.com/storytold/";
+  env.PATH = home + ":/usr/bin:/bin";
+  const args = [app.id, manifest.id];
+  writeFileSync(join(home, "cargo"), "#!/bin/sh\nexit 1\n", { mode: 0o755 });
+  const rustc = join(home, "rustc");
+  function expectNoInstall() {
+    assert.match(call(args, 1).error, /Rust 1\.95.*Cargo.*rustup\.rs/);
+    assert.equal(existsSync(join(home, ".agent-native/mods/apps")), false);
+    assert.equal(existsSync(join(home, ".agent-native/apps")), false);
+    assert.equal(call([...args, "--plan"]).installed, false);
+  }
+  writeFileSync(rustc, "#!/bin/sh\nexit 1\n", { mode: 0o755 });
+  expectNoInstall();
+  writeFileSync(
+    rustc,
+    '#!/bin/sh\n[ "$RUSTUP_AUTO_INSTALL" = 0 ] && echo rustc 1.95.0\n',
+  );
+  expectNoInstall();
+});
+
 test("FigCraft upgrades old installs, isolates the build and opens only its own Cargo artifact", (t) => {
   if (process.platform === "win32")
     return t.skip("Uses POSIX fixture binaries");
@@ -3767,6 +3828,7 @@ test("FigCraft upgrades old installs, isolates the build and opens only its own 
     join(home, "cargo"),
     `#!/bin/sh
 set -eu
+if [ "$*" = "--version" ]; then echo "cargo 1.95.0"; exit 0; fi
 [ "$*" = "build --release --locked -p figcraft --message-format=json-render-diagnostics" ]
 [ "$FIGCRAFT_BUILD_CHANNEL" = stable ]
 [ "$CARGO_TARGET_DIR" = "$PWD/target" ]

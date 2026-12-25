@@ -13,6 +13,7 @@ import {
 } from "./catalog.ts";
 import { launchTarget } from "./checkout.ts";
 import { openDesktop } from "./desktop.ts";
+import { checkFigCraftTools } from "./figcraft.ts";
 import {
   type Mod,
   init,
@@ -181,6 +182,8 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
     count(1);
     check(command && command !== "launch", "Supply an app and a mod ID.");
     check(!repo || !dir, "Choose --repo <clone> or --dir <parent>, not both.");
+    if (command === "figcraft" && !v.plan)
+      checkFigCraftTools(process.cwd(), process.env);
     const { data, origin: catalogOrigin, reason } = await catalog(file);
     if (reason)
       console.error(
