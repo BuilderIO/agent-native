@@ -184,10 +184,10 @@ export const visibleCaptions = new Set([
 ]);
 
 export function captionBasename(src: string) {
-  return (src.split("?")[0].split("/").at(-1) ?? "").replace(
-    /\.(webp|png|jpe?g|mp4)$/,
-    "",
-  );
+  return src
+    .replace(/\?.*$/, "")
+    .replace(/^.*\//, "")
+    .replace(/\.(webp|png|jpe?g|mp4)$/, "");
 }
 
 export function InterfaceGallery({
