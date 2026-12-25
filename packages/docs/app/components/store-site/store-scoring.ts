@@ -855,7 +855,8 @@ export function gradeText(item: GradeValue, copy?: GradeTextCopy) {
       ? copy.statusLabel(reason.status)
       : gradeStatusLabel(reason.status);
     const tally = fileTally(item);
-    return tally ? tally + " · " + status : status;
+    if (!tally) return status;
+    return (copy ? tally.replace(" of ", "/") : tally) + " · " + status;
   }
   return value == null
     ? gone

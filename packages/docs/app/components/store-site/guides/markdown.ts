@@ -1,3 +1,5 @@
+import { storeApps } from "../store-content";
+import { storeDestination } from "../store-destination";
 import { reviewCopy } from "../store-review-data";
 import { pictureCredit } from "./picture-credits";
 import type {
@@ -11,6 +13,25 @@ import type {
 } from "./types";
 
 const link = (text: string, href: string) => "[" + text + "](" + href + ")";
+/** A free app gets a Store link. A paid price links to its publisher. */
+export function priceMarkdown(
+  name: string,
+  price: { label: string; url: string; note: string },
+  origin: string,
+) {
+  if (price.label !== "Free")
+    return link(name + " · " + price.label, price.url) + " " + price.note;
+  const app = storeApps.find((item) => item.name === name);
+  const target = app && storeDestination({ type: "app", id: app.id });
+  return (
+    name +
+    " · Free. " +
+    price.note +
+    (target
+      ? " " + link("Get " + name, origin + "/download" + target.hash)
+      : "")
+  );
+}
 /** Puts a dot between two links in a row, so their names don't run together. */
 export const separateLinks = (parts: Inline[]) =>
   parts.flatMap((part, i): Inline[] =>

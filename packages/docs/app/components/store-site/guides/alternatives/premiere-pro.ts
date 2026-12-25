@@ -505,13 +505,13 @@ export const premiereProAlternatives: AlternativesGuide = {
           app: "Shotcut",
           cells: [
             { status: "missing", text: "0 of 3 opened on Linux" },
-            { status: "unknown", text: "No import found" },
+            { status: "missing", text: "Didn’t open as an edit on Linux" },
             "You can trim a finished movie. To change individual shots, plan to rebuild the edit.",
           ],
         },
       ],
       caption:
-        "We made the 12 timelines in Premiere. Only Shotcut had a separate test with native projects, three public sample files.",
+        "We made the 12 timelines in Premiere and tested them in Kdenlive and FilmCraft. Only Shotcut had a separate test with native projects, three public sample files.",
     },
     body: "**Compare the result with your reference movie.** Look for missing titles, changes in framing and clips that start in the wrong place.\n\n**Check your titles in FilmCraft.** It lists Final Cut Pro 7 XML, AAF and OpenTimelineIO. When FilmCraft’s command-line tool exported and reopened one of its own edits as XML or AAF, the title disappeared. AAF also lost the speed change, zoom and color adjustments.",
     evidence: {
