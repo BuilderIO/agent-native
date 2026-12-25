@@ -3084,7 +3084,6 @@ void test("bundled Excalidraw, Ghostty, VS Code, Zed and FigCraft mods plan offl
     ["ghostty", "ghostty-tag-agent", "ghostty-org/ghostty"],
     ["vscode", "vscode-agent-workbench", "microsoft/vscode"],
     ["vscode", "vscode-canvas", "microsoft/vscode"],
-    ["vscode", "vscode-code-move", "microsoft/vscode"],
     ["vscode", "vscode-fold-repeats", "microsoft/vscode"],
     ["vscode", "vscode-live-component", "microsoft/vscode"],
     ["zed", "zed-test-screenshot", "zed-industries/zed"],

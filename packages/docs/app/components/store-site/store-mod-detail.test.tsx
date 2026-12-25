@@ -190,7 +190,6 @@ it("says what a mod needs with its command and nothing when it has no such line"
   for (const [id, needs] of [
     ["vscode-canvas", line],
     ["vscode-fold-repeats", line],
-    ["vscode-code-move", line],
     [
       "vscode-live-component",
       line + " Works with React projects that use Vite.",

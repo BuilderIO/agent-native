@@ -1184,33 +1184,17 @@
     {
       "id": "vscode-fold-repeats",
       "app": "vscode",
-      "title": "Fold the Boring Changes",
-      "summary": "Fold a replacement that repeats across a large diff into one row.",
+      "title": "Fold the same rename",
+      "summary": "Fold a rename that repeats across a large diff into one row.",
       "url": "https://www.agent-native.com/apps/mods/vscode-fold-repeats/",
       "status": "source",
       "source": {
         "id": "vscode-fold-repeats",
         "version": 1,
         "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
-        "manifest": "6a4ef5d360aa568f650866af85ef905b591bedae8b1b74d294dd51b90f4c1fc7",
-        "patch": "b55f637a47b8ba8d6a15fa8c340a45db79dd544724ed73961a72f20818d7b4e7",
-        "identity": "b55f637a47b8ba8d6a15fa8c340a45db79dd544724ed73961a72f20818d7b4e7"
-      }
-    },
-    {
-      "id": "vscode-code-move",
-      "app": "vscode",
-      "title": "Watch Code Move",
-      "summary": "Watch moved code travel to its new file, then read only the edits.",
-      "url": "https://www.agent-native.com/apps/mods/vscode-code-move/",
-      "status": "source",
-      "source": {
-        "id": "vscode-code-move",
-        "version": 1,
-        "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
-        "manifest": "3f46061bd80e038ba138d2fd7e80e9ad8c1bde10cdf8ef6a01b726bd44def80a",
-        "patch": "ba62aa9d903b25ed6d34dbf77779afa2a3b34566cd6306ce775dd0fe2e10c350",
-        "identity": "ba62aa9d903b25ed6d34dbf77779afa2a3b34566cd6306ce775dd0fe2e10c350"
+        "manifest": "10962a67807f43813c73644908d86a61a3d14ef586079c27f25b73ae07b88417",
+        "patch": "3fe9ece80e247795d0d791517137f9ea5a8451329889db8a8389a3c08c11c83b",
+        "identity": "3fe9ece80e247795d0d791517137f9ea5a8451329889db8a8389a3c08c11c83b"
       }
     },
     {

@@ -3,9 +3,9 @@
   "kind": "source",
   "id": "vscode-fold-repeats",
   "app": "vscode",
-  "title": "Fold the Boring Changes",
-  "summary": "Fold a replacement that repeats across a large diff into one row.",
-  "description": "Press Command-F7 on Mac or Ctrl+F7 elsewhere in a diff with several files. The row says what was replaced, how often and in how many files. Open it to see every line, or unfold with one click.",
+  "title": "Fold the same rename",
+  "summary": "Fold a rename that repeats across a large diff into one row.",
+  "description": "Press Command-F7 on Mac or Ctrl+F7 elsewhere in a diff with several files. The row says which name was replaced, how often and in how many files. Every file keeps at least one visible change. Open the row to check every line, or unfold with one click.",
   "author": "Agent-Native",
   "defaultOn": false,
   "version": 1,
@@ -19,7 +19,7 @@
     "subdir": "."
   },
   "metadata": {
-    "intent": "Fold exact repeats of one whole name replaced by another in the multi-file diff. Leave a line visible when in doubt. Always say what is folded and how much, keep numbers, versions, booleans and operators visible, and never change a file.",
+    "intent": "Fold exact repeats of one whole name replaced by another in the multi-file diff. Leave a line visible when in doubt. Keep the first one and a change in every file visible, say how much is folded, and give Git and extensions the whole diff. Never change a file.",
     "checks": [
       {
         "file": "src/vs/editor/browser/widget/multiDiffEditor/repeatedEdits.ts",
@@ -27,7 +27,7 @@
       },
       {
         "file": "src/vs/editor/browser/widget/multiDiffEditor/repeatedEditFolding.ts",
-        "includes": "countFiles("
+        "includes": "guardedLines("
       },
       {
         "file": "src/vs/workbench/contrib/multiDiffEditor/browser/toggleRepeatedEdits.ts",

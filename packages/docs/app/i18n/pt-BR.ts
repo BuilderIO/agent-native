@@ -468,23 +468,13 @@ const ptBR = {
       },
       "vscode-fold-repeats": {
         intro:
-          "Uma grande renomeação gera centenas de linhas alteradas que dizem a mesma coisa. Recolha todas em uma só linha e leia o que sobra.",
+          "Uma grande renomeação repete a mesma mudança em centenas de linhas. Recolha todas em uma só linha e abra essa linha para conferir qualquer uma delas. Uma renomeação também pode mudar o que o código faz.",
         requires:
           "Somente para Mac. Requer Xcode Command Line Tools, Node.js 22.18 ou mais recente, Git e 12 GB livres. A primeira instalação leva cerca de 5 minutos.",
         task: "Revisar uma grande renomeação",
         workflow:
-          "Abra um diff com vários arquivos e pressione Command-F7. A linha mostra o texto antigo, o novo e quantas linhas e arquivos ela abrange. Clique nela para ver cada linha recolhida ou escolha Unfold para trazer todas de volta.",
+          "Abra um diff com vários arquivos e pressione Command-F7. A linha mostra o texto antigo, o novo e quantas linhas e arquivos ela abrange. Clique nela para ver cada linha ou escolha Unfold para trazer todas de volta. Uma mudança continua visível em cada arquivo.",
         alt: "Uma comparação no VS Code com 161 arquivos alterados. As linhas que trocam um nome de SDK por outro se recolhem em uma só linha que conta 248 delas, e as outras mudanças continuam à vista. Depois, Unfold traz as linhas de volta.",
-      },
-      "vscode-code-move": {
-        intro:
-          "Código que foi para outro arquivo parece uma grande exclusão e uma grande adição. Veja o bloco deslizar até o novo lugar e leia só o que mudou de verdade.",
-        requires:
-          "Somente para Mac. Requer Xcode Command Line Tools, Node.js 22.18 ou mais recente, Git e 12 GB livres. A primeira instalação leva cerca de 5 minutos.",
-        task: "Revisar código que mudou de arquivo",
-        workflow:
-          "Abra um diff com vários arquivos e pressione Option-F7. As linhas movidas se recolhem em uma linha nos dois arquivos. Clique no nome de um arquivo para ir à outra ponta. Linhas que também foram editadas continuam visíveis.",
-        alt: "Uma comparação no VS Code em que uma classe foi para um arquivo próprio. O bloco desliza do arquivo antigo para o novo e se recolhe em uma linha que diz de onde veio. Depois as linhas voltam.",
       },
       "vscode-canvas": {
         requires:
@@ -703,8 +693,7 @@ const ptBR = {
       "jspaint-mirror-brush": "Pincel espelhado",
       "jspaint-tile-preview": "Prévia em mosaico",
       "deckcraft-estimate-pacing": "Estimar duração",
-      "vscode-fold-repeats": "Recolher as mudanças repetitivas",
-      "vscode-code-move": "Ver o código se mover",
+      "vscode-fold-repeats": "Recolher a mesma renomeação",
       "vscode-canvas": "Tela de edição",
       "deckcraft-flag-overflow": "Sinalizar excesso",
       "wordcraft-find-repeats": "Encontrar repetições",
@@ -818,9 +807,7 @@ const ptBR = {
       "deckcraft-estimate-pacing":
         "Encontre slides cujas anotações levam mais tempo para ler em voz alta do que o tempo do slide.",
       "vscode-fold-repeats":
-        "Recolha em uma só linha uma substituição que se repete em um diff grande.",
-      "vscode-code-move":
-        "Veja o código movido ir até o novo arquivo e leia só as edições.",
+        "Recolha em uma só linha uma renomeação que se repete em um diff grande.",
       "vscode-canvas":
         "Edite arquivos abertos em cartões ligados pelas importações.",
       "deckcraft-flag-overflow":

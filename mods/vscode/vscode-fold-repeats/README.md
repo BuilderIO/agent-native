@@ -1,8 +1,8 @@
-# Fold the Boring Changes for VS Code
+# Fold the same rename for VS Code
 
-A big rename makes hundreds of changed lines that all say the same thing. Press **⌘F7** and they fold into one row, such as `oldName → newName ×248`. What's left in the diff is what still needs reading.
+A big rename makes hundreds of changed lines that all say the same thing. Press **⌘F7** and they fold into one row, such as `oldName → userName ×248`. Click the row to check any of them. A rename can still change what code does, so the first one stays in the diff.
 
-![A large comparison with one repeated replacement folded into a single row](assets/preview-1.webp)
+![A large comparison with one repeated rename folded into a single row](assets/preview-1.webp)
 ![The list of every folded line, with search](assets/preview-2.webp)
 
 ## Install on macOS
@@ -20,27 +20,33 @@ Choose the default location for a separate checkout. The app opens as **My Code*
 Open changes from several files in one diff. **Open Changes** in Source Control does that, and so does **Git: Compare Two Revisions...** in the Command Palette, which asks for two branches or commits and doesn't switch branches.
 
 - Press **⌘F7** on Mac or **Ctrl+F7** elsewhere, or use the fold button in the editor's title bar. The button appears when there is something to fold. If your function keys control the volume and brightness, hold **Fn** too.
-- The row shows the old text, the new text, how many lines are folded, in how many files, and how many files are hidden because they have no other change. The row stays at the top while you scroll. In files with other changes, the unchanged lines around a folded line stay too.
+- The row shows the old name, the new name, how often and in how many files it was replaced, and how many of those lines are folded. The row stays at the top while you scroll.
+- The first replacement always stays in the diff. Every file stays in its place and shows at least one of its changes.
 - Choose **Unfold** in the row, or press **⌘F7** again, to bring everything back.
-- Click the row to see every folded line. Search by file, folder or text and choose one to open its file with the change selected.
-- Run **Fold All Repeated Edits** in the Command Palette to give each repeated replacement its own row. Each row has its own **Unfold**.
+- Click the row to see every replacement. Search by file, folder or text and choose one to open its file with the change selected.
+- Run **Fold all repeated renames** in the Command Palette to give each repeated rename its own row. Each row has its own **Unfold**.
 
 Find, Go to Line and other jumps to a folded line unfold that file. Editing a file unfolds it too. The animation follows the editor's reduced-motion setting and is off for screen readers. Folding changes only what you see, never a file.
 
+Git and extensions still get the whole diff. Git stages and reverts a changed block as a whole, so in a file you can edit, putting the cursor in a block with folded lines unfolds that file first. The buttons next to a change act only on the lines you can see. Next Change and Previous Change skip folded lines.
+
 ## What it folds
 
-A line folds only if one whole name in it was replaced by another whole name, the rest of the line is exactly the same, and the same replacement happens at least twice in the comparison. A name here is made of the letters A to Z, digits and underscores, and doesn't start with a digit. When the mod isn't sure, the line stays in the diff.
+A line can fold only if one whole name in it was replaced by another whole name, the rest of the line is exactly the same, and the same replacement happens at least twice in the comparison. A name here has at least three characters. They are the letters A to Z, digits and underscores, and the first one isn't a digit. When the mod isn't sure, the line stays in the diff.
 
 These always stay in the diff.
 
 - Added and deleted lines, such as a deleted test.
-- Changed numbers and versions, including versions in lock files.
-- Changes to or from true, false, null, yes, no, on, off, and, or, not, is and in.
+- Changed numbers and versions, also inside a name, such as `ES2020` to `ES2022`.
+- Words with a meaning of their own, such as `true`, `const`, `await`, `int`, `private`, `allow`, `admin`, `min` and `left`. Names that differ in such a permission or direction stay too, such as `canRead` and `canWrite`.
+- Commit IDs, colors and other hexadecimal values.
+- Lines where the old or new name appears twice, such as `if (owner === user)` to `if (user === user)`.
 - Lines where anything else changed, even a space. Code that was commented out, turned around or given an extra `-1` stays.
-- Names with other characters in or right next to them, such as `$`, accented or look-alike letters and invisible characters.
+- Names right after `-`, `#`, `&`, `%`, `$` or a backslash, as in the flags `-lt` and `-gt`.
+- Names with other characters in or right next to them, such as accented or look-alike letters and invisible characters.
 - One part of a name joined with a hyphen, such as `old` in `old-name`, and tags after a package name, such as `beta` in `react@beta`.
 
-**The same replacement can still matter more in one place than in another.** If `isOwner` becomes `isMember` in ten places, all ten fold into a row that says so. Open the list before you approve a change like that. Review comments on folded lines are hidden until you unfold them.
+**The same replacement can still matter more in one place than in another.** If `isOwner` becomes `isMember` in ten places, one stays in the diff and the others can fold into a row that says so. Open the list before you approve a change like that. Review comments on folded lines are hidden until you unfold them.
 
 It skips lines over 8,192 characters. When a block has more new lines than old ones, or fewer, it looks at the next 32 lines for a match and leaves unclear cases in the diff.
 

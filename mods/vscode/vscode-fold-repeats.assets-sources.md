@@ -1,6 +1,6 @@
-# Fold the Boring Changes media credits
+# Fold the same rename media credits
 
-The clip and both pictures show the real mod in My Code, built from [Code - OSS 1.151.1](https://github.com/microsoft/vscode/tree/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d) and signed out. Copyright Microsoft Corporation and contributors, [MIT license](https://github.com/microsoft/vscode/blob/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/LICENSE.txt). The Fold the Boring Changes icon is original Agent-Native artwork.
+The clip and both pictures show the real mod in My Code, built from [Code - OSS 1.151.1](https://github.com/microsoft/vscode/tree/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d) and signed out. Copyright Microsoft Corporation and contributors, [MIT license](https://github.com/microsoft/vscode/blob/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/LICENSE.txt). The Fold the same rename icon is original Agent-Native artwork.
 
 They show a change to 161 files that gives an SDK its new name, [c0b608a6 to d3f13f26](https://github.com/microsoft/vscode/compare/c0b608a6e82bf47e202987c918913fd4a6deb748..d3f13f2698e3aad26940115bd40186f5a9879831). Microsoft and VS Code contributors, [MIT license](https://github.com/microsoft/vscode/blob/d3f13f2698e3aad26940115bd40186f5a9879831/LICENSE.txt). The app ran eight times slower for the recording, and the clip is played back at the app's normal speed.
 

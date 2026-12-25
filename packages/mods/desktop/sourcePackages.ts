@@ -116,7 +116,6 @@ import vectorcraftCompareGaps from "../../../mods/vectorcraft/vectorcraft-compar
 import vectorcraftFlagFractionalEdges from "../../../mods/vectorcraft/vectorcraft-flag-fractional-edges/mod.json" with { type: "json" };
 import vscodeAgentWorkbench from "../../../mods/vscode/vscode-agent-workbench/mod.json" with { type: "json" };
 import vscodeCanvas from "../../../mods/vscode/vscode-canvas/mod.json" with { type: "json" };
-import vscodeCodeMove from "../../../mods/vscode/vscode-code-move/mod.json" with { type: "json" };
 import vscodeFoldRepeats from "../../../mods/vscode/vscode-fold-repeats/mod.json" with { type: "json" };
 import vscodeLiveComponent from "../../../mods/vscode/vscode-live-component/mod.json" with { type: "json" };
 import wordcraftCheckAcronyms from "../../../mods/wordcraft/wordcraft-check-acronyms/mod.json" with { type: "json" };
@@ -147,11 +146,7 @@ export const sourcePackages = {
   },
   "vscode-fold-repeats": {
     manifest: vscodeFoldRepeats,
-    patchId: "b55f637a47b8ba8d6a15fa8c340a45db79dd544724ed73961a72f20818d7b4e7",
-  },
-  "vscode-code-move": {
-    manifest: vscodeCodeMove,
-    patchId: "ba62aa9d903b25ed6d34dbf77779afa2a3b34566cd6306ce775dd0fe2e10c350",
+    patchId: "3fe9ece80e247795d0d791517137f9ea5a8451329889db8a8389a3c08c11c83b",
   },
   "presenton-flag-overflow": {
     manifest: presentonFlagOverflow,

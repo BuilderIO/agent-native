@@ -85,52 +85,161 @@ index dfbf5fd0..94c98cbd 100644
  			const resources = changes.map(change => toMultiFileDiffEditorUris(change, ref1.id!, ref2.id!));
  
  			await commands.executeCommand('_workbench.openMultiDiffEditor', {
+diff --git a/src/vs/editor/browser/widget/diffEditor/components/diffEditorDecorations.ts b/src/vs/editor/browser/widget/diffEditor/components/diffEditorDecorations.ts
+index 609dd70f..f7945806 100644
+--- a/src/vs/editor/browser/widget/diffEditor/components/diffEditorDecorations.ts
++++ b/src/vs/editor/browser/widget/diffEditor/components/diffEditorDecorations.ts
+@@ -30,7 +30,7 @@ export class DiffEditorDecorations extends Disposable {
+ 
+ 	private readonly _decorations = derived(this, (reader) => {
+ 		const diffModel = this._diffModel.read(reader);
+-		const diff = diffModel?.diff.read(reader);
++		const diff = diffModel?.visibleDiff.read(reader);
+ 		if (!diff) {
+ 			return null;
+ 		}
+diff --git a/src/vs/editor/browser/widget/diffEditor/components/diffEditorViewZones/diffEditorViewZones.ts b/src/vs/editor/browser/widget/diffEditor/components/diffEditorViewZones/diffEditorViewZones.ts
+index 56d3850c..d8191034 100644
+--- a/src/vs/editor/browser/widget/diffEditor/components/diffEditorViewZones/diffEditorViewZones.ts
++++ b/src/vs/editor/browser/widget/diffEditor/components/diffEditorViewZones/diffEditorViewZones.ts
+@@ -95,7 +95,7 @@ export class DiffEditorViewZones extends Disposable {
+ 		const alignments = derived<ILineRangeAlignment[] | null>((reader) => {
+ 			/** @description alignments */
+ 			const diffModel = this._diffModel.read(reader);
+-			const diff = diffModel?.diff.read(reader);
++			const diff = diffModel?.visibleDiff.read(reader);
+ 			if (!diffModel || !diff) { return null; }
+ 			state.read(reader);
+ 			const renderSideBySide = this._options.renderSideBySide.read(reader);
 diff --git a/src/vs/editor/browser/widget/diffEditor/diffEditorViewModel.ts b/src/vs/editor/browser/widget/diffEditor/diffEditorViewModel.ts
-index 9d9dfc2e..4e32d419 100644
+index 9d9dfc2e..5a62cb80 100644
 --- a/src/vs/editor/browser/widget/diffEditor/diffEditorViewModel.ts
 +++ b/src/vs/editor/browser/widget/diffEditor/diffEditorViewModel.ts
-@@ -31,7 +31,13 @@ export class DiffEditorViewModel extends Disposable implements IDiffEditorViewMo
+@@ -25,6 +25,14 @@ import { isDefined } from '../../../../base/common/types.js';
+ import { groupAdjacentBy } from '../../../../base/common/arrays.js';
+ import { softAssert } from '../../../../base/common/assert.js';
  
++export interface IDiffPresentation {
++	readonly diff: DiffState;
++	readonly lines: readonly { readonly original: number; readonly modified: number }[];
++	/** A selection that touches one of these shows the file again. */
++	readonly guarded: { readonly original: readonly LineRange[]; readonly modified: readonly LineRange[] };
++	readonly reveal: () => void;
++}
++
+ export class DiffEditorViewModel extends Disposable implements IDiffEditorViewModel {
+ 	private readonly _isDiffUpToDate = observableValue<boolean>(this, false);
+ 	public readonly isDiffUpToDate: IObservable<boolean> = this._isDiffUpToDate;
+@@ -32,6 +40,10 @@ export class DiffEditorViewModel extends Disposable implements IDiffEditorViewMo
  	private _lastDiff: IDocumentDiff | undefined;
  	private readonly _diff = observableValue<DiffState | undefined>(this, undefined);
--	public readonly diff: IObservable<DiffState | undefined> = this._diff;
-+	public readonly unfilteredDiff: IObservable<DiffState | undefined> = this._diff;
-+	public readonly presentation = observableValue<{
-+		readonly diff: DiffState;
-+		readonly lines: readonly { original: number; modified: number }[];
-+		readonly reveal: () => void;
-+	} | undefined>(this, undefined);
-+	public readonly diff = derived(this, reader => this.presentation.read(reader)?.diff ?? this._diff.read(reader));
+ 	public readonly diff: IObservable<DiffState | undefined> = this._diff;
++	/** Lines that the view folds. Commands, extensions and Git keep reading the whole diff. */
++	public readonly presentation = observableValue<IDiffPresentation | undefined>(this, undefined);
++	/** What the editor draws, and what its own hunk buttons act on. */
++	public readonly visibleDiff = derived(this, reader => this.presentation.read(reader)?.diff ?? this.diff.read(reader));
  
  	private readonly _unchangedRegions = observableValue<{ regions: UnchangedRegion[]; originalDecorationIds: string[]; modifiedDecorationIds: string[] } | undefined>(this, undefined);
  	public readonly unchangedRegions: IObservable<UnchangedRegion[]> = derived(this, r => {
-@@ -323,6 +329,10 @@ export class DiffEditorViewModel extends Disposable implements IDiffEditorViewMo
+diff --git a/src/vs/editor/browser/widget/diffEditor/diffEditorWidget.ts b/src/vs/editor/browser/widget/diffEditor/diffEditorWidget.ts
+index 296b2d4b..bf15e572 100644
+--- a/src/vs/editor/browser/widget/diffEditor/diffEditorWidget.ts
++++ b/src/vs/editor/browser/widget/diffEditor/diffEditorWidget.ts
+@@ -724,7 +724,7 @@ export class DiffEditorWidget extends DelegatingEditor implements IDiffEditor {
+ 		const model = this._diffModel.get();
+ 		if (!model || !model.isDiffUpToDate.get()) { return; }
+ 
+-		const diffs = this._diffModel.get()?.diff.get()?.mappings;
++		const diffs = this._diffModel.get()?.visibleDiff.get()?.mappings;
+ 		if (!diffs || diffs.length === 0) { return; }
+ 
+ 		const modifiedEditor = this._editors.modified;
+@@ -754,7 +754,7 @@ export class DiffEditorWidget extends DelegatingEditor implements IDiffEditor {
  	}
  
- 	public ensureModifiedLineIsVisible(lineNumber: number, preference: RevealPreference, tx: ITransaction | undefined): void {
-+		const fold = this.presentation.get();
-+		if (fold?.lines.some(pair => pair.modified === lineNumber)) {
-+			fold.reveal();
-+		}
- 		if (this.diff.get()?.mappings.length === 0) {
+ 	goToDiff(target: 'previous' | 'next'): void {
+-		const diffs = this._diffModel.get()?.diff.get()?.mappings;
++		const diffs = this._diffModel.get()?.visibleDiff.get()?.mappings;
+ 		if (!diffs || diffs.length === 0) {
  			return;
  		}
-@@ -336,6 +346,10 @@ export class DiffEditorViewModel extends Disposable implements IDiffEditorViewMo
- 	}
+@@ -789,7 +789,7 @@ export class DiffEditorWidget extends DelegatingEditor implements IDiffEditor {
+ 		}
+ 		// wait for the diff computation to finish
+ 		this.waitForDiff().then(() => {
+-			const diffs = diffModel.diff.get()?.mappings;
++			const diffs = diffModel.visibleDiff.get()?.mappings;
+ 			if (!diffs || diffs.length === 0) {
+ 				return;
+ 			}
+diff --git a/src/vs/editor/browser/widget/diffEditor/features/gutterFeature.ts b/src/vs/editor/browser/widget/diffEditor/features/gutterFeature.ts
+index 1ca09b4d..5d498dae 100644
+--- a/src/vs/editor/browser/widget/diffEditor/features/gutterFeature.ts
++++ b/src/vs/editor/browser/widget/diffEditor/features/gutterFeature.ts
+@@ -67,7 +67,7 @@ export class DiffEditorGutter extends Disposable {
+ 			if (!model) {
+ 				return undefined;
+ 			}
+-			const mappings = model.diff.read(reader)?.mappings;
++			const mappings = model.visibleDiff.read(reader)?.mappings;
  
- 	public ensureOriginalLineIsVisible(lineNumber: number, preference: RevealPreference, tx: ITransaction | undefined): void {
-+		const fold = this.presentation.get();
-+		if (fold?.lines.some(pair => pair.original === lineNumber)) {
-+			fold.reveal();
-+		}
- 		if (this.diff.get()?.mappings.length === 0) {
- 			return;
- 		}
+ 			const cursorPosition = this._editors.modifiedCursor.read(reader);
+ 			if (!cursorPosition) { return undefined; }
+@@ -77,7 +77,7 @@ export class DiffEditorGutter extends Disposable {
+ 		this._selectedDiffs = derived(this, (reader) => {
+ 			/** @description selectedDiffs */
+ 			const model = this._diffModel.read(reader);
+-			const diff = model?.diff.read(reader);
++			const diff = model?.visibleDiff.read(reader);
+ 			// Return `emptyArr` because it is a constant. [] is always a new array and would trigger a change.
+ 			if (!diff) { return emptyArr; }
+ 
+@@ -127,7 +127,7 @@ export class DiffEditorGutter extends Disposable {
+ 			if (!model) {
+ 				return [];
+ 			}
+-			const diffs = model.diff.read(reader);
++			const diffs = model.visibleDiff.read(reader);
+ 			if (!diffs) { return []; }
+ 
+ 			const selection = this._selectedDiffs.read(reader);
 diff --git a/src/vs/editor/browser/widget/diffEditor/features/hideUnchangedRegionsFeature.ts b/src/vs/editor/browser/widget/diffEditor/features/hideUnchangedRegionsFeature.ts
-index f237ceca..dc132ded 100644
+index f237ceca..e07a156a 100644
 --- a/src/vs/editor/browser/widget/diffEditor/features/hideUnchangedRegionsFeature.ts
 +++ b/src/vs/editor/browser/widget/diffEditor/features/hideUnchangedRegionsFeature.ts
-@@ -239,10 +239,11 @@ export class HideUnchangedRegionsFeature extends Disposable {
+@@ -59,6 +59,15 @@ export class HideUnchangedRegionsFeature extends Disposable {
+ 	private _isUpdatingHiddenAreas = false;
+ 	public get isUpdatingHiddenAreas() { return this._isUpdatingHiddenAreas; }
+ 
++	/** Nobody should act on lines they can't see. */
++	private _showSelectedFolds(side: 'original' | 'modified'): void {
++		const fold = this._diffModel.get()?.presentation.get();
++		const selections = this._editors[side].getSelections() ?? [];
++		if (fold?.guarded[side].some(range => selections.some(s => range.intersectsStrict(LineRange.fromRangeInclusive(s))))) {
++			fold.reveal();
++		}
++	}
++
+ 	constructor(
+ 		private readonly _editors: DiffEditorEditors,
+ 		private readonly _diffModel: IObservable<DiffEditorViewModel | undefined>,
+@@ -79,6 +88,7 @@ export class HideUnchangedRegionsFeature extends Disposable {
+ 					m?.ensureOriginalLineIsVisible(s.getEndPosition().lineNumber, RevealPreference.FromCloserSide, tx);
+ 				}
+ 			});
++			this._showSelectedFolds('original');
+ 		}));
+ 
+ 		this._register(this._editors.modified.onDidChangeCursorPosition(e => {
+@@ -90,6 +100,7 @@ export class HideUnchangedRegionsFeature extends Disposable {
+ 					m?.ensureModifiedLineIsVisible(s.getEndPosition().lineNumber, RevealPreference.FromCloserSide, tx);
+ 				}
+ 			});
++			this._showSelectedFolds('modified');
+ 		}));
+ 
+ 		const unchangedRegions = this._diffModel.map((m, reader) => {
+@@ -239,10 +250,11 @@ export class HideUnchangedRegionsFeature extends Disposable {
  		this._register(autorun((reader) => {
  			/** @description update folded unchanged regions */
  			const curUnchangedRegions = unchangedRegions.read(reader);
@@ -144,21 +253,43 @@ index f237ceca..dc132ded 100644
  			} finally {
  				this._isUpdatingHiddenAreas = false;
  			}
-diff --git a/src/vs/editor/browser/widget/multiDiffEditor/diffEditorItemTemplate.ts b/src/vs/editor/browser/widget/multiDiffEditor/diffEditorItemTemplate.ts
-index 9284951b..fa9ca9f3 100644
---- a/src/vs/editor/browser/widget/multiDiffEditor/diffEditorItemTemplate.ts
-+++ b/src/vs/editor/browser/widget/multiDiffEditor/diffEditorItemTemplate.ts
-@@ -306,7 +306,7 @@ export class DiffEditorItemTemplate extends VirtualizedItemTemplate<DocumentDiff
- 		this._register(autorun(reader => {
- 			const isActive = this._viewModel.read(reader)?.isActive.read(reader);
- 			this._elements.root.classList.toggle('active', isActive);
--			const isFirst = this._viewModel.read(reader)?.isFirst.read(reader);
-+			const isFirst = this._viewModel.read(reader)?.isFirstDisplayed.read(reader);
- 			this._elements.root.classList.toggle('first-diff-entry', isFirst);
- 		}));
+diff --git a/src/vs/editor/browser/widget/diffEditor/features/overviewRulerFeature.ts b/src/vs/editor/browser/widget/diffEditor/features/overviewRulerFeature.ts
+index cc3fa587..c838d377 100644
+--- a/src/vs/editor/browser/widget/diffEditor/features/overviewRulerFeature.ts
++++ b/src/vs/editor/browser/widget/diffEditor/features/overviewRulerFeature.ts
+@@ -100,7 +100,7 @@ export class OverviewRulerFeature extends Disposable {
+ 				modHiddenRangesChanged.read(reader);
+ 
+ 				const colors = currentColors.read(reader);
+-				const diff = m?.diff.read(reader)?.mappings;
++				const diff = m?.visibleDiff.read(reader)?.mappings;
+ 
+ 				function createZones(ranges: LineRange[], color: Color, editor: CodeEditorWidget) {
+ 					const vm = editor._getViewModel();
+diff --git a/src/vs/editor/browser/widget/diffEditor/features/revertButtonsFeature.ts b/src/vs/editor/browser/widget/diffEditor/features/revertButtonsFeature.ts
+index 57768764..f3dc2aea 100644
+--- a/src/vs/editor/browser/widget/diffEditor/features/revertButtonsFeature.ts
++++ b/src/vs/editor/browser/widget/diffEditor/features/revertButtonsFeature.ts
+@@ -33,7 +33,7 @@ export class RevertButtonsFeature extends Disposable {
+ 		this._register(autorunWithStore((reader, store) => {
+ 			if (!this._options.shouldRenderOldRevertArrows.read(reader)) { return; }
+ 			const model = this._diffModel.read(reader);
+-			const diff = model?.diff.read(reader);
++			const diff = model?.visibleDiff.read(reader);
+ 			if (!model || !diff) { return; }
+ 			if (model.movedTextToCompare.read(reader)) { return; }
+ 
+@@ -81,7 +81,7 @@ export class RevertButtonsFeature extends Disposable {
+ 	private readonly _selectedDiffs = derived(this, (reader) => {
+ 		/** @description selectedDiffs */
+ 		const model = this._diffModel.read(reader);
+-		const diff = model?.diff.read(reader);
++		const diff = model?.visibleDiff.read(reader);
+ 		// Return `emptyArr` because it is a constant. [] is always a new array and would trigger a change.
+ 		if (!diff) { return emptyArr; }
  
 diff --git a/src/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorViewModel.ts b/src/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorViewModel.ts
-index 300ed95f..ca3808a1 100644
+index 300ed95f..7be3fcb2 100644
 --- a/src/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorViewModel.ts
 +++ b/src/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorViewModel.ts
 @@ -17,6 +17,7 @@ import { isDefined } from '../../../../base/common/types.js';
@@ -169,29 +300,15 @@ index 300ed95f..ca3808a1 100644
  import { IDocumentDiffItem, IMultiDiffEditorModel } from './model.js';
  import { cancelOnDispose } from '../../../../base/common/cancellation.js';
  
-@@ -34,9 +35,12 @@ export class MultiDiffEditorViewModel extends Disposable {
+@@ -34,6 +35,8 @@ export class MultiDiffEditorViewModel extends Disposable {
  
  	public readonly items: IObservable<readonly DocumentDiffItemViewModel[]>;
  
--	public readonly focusedDiffItem = derived(this, reader => this.items.read(reader).find(i => i.isFocused.read(reader)));
 +	public readonly repeatedEdits = this._register(new RepeatedEditFolding(this));
-+	public readonly displayedItems = this.repeatedEdits.displayedItems;
 +
-+	public readonly focusedDiffItem = derived(this, reader => this.displayedItems.read(reader).find(i => i.isFocused.read(reader)));
+ 	public readonly focusedDiffItem = derived(this, reader => this.items.read(reader).find(i => i.isFocused.read(reader)));
  	public readonly activeDiffItem = derivedObservableWithWritableCache<DocumentDiffItemViewModel | undefined>(this,
--		(reader, lastValue) => this.focusedDiffItem.read(reader) ?? (lastValue && this.items.read(reader).indexOf(lastValue) !== -1 ? lastValue : undefined)
-+		(reader, lastValue) => this.focusedDiffItem.read(reader) ?? (lastValue && this.displayedItems.read(reader).indexOf(lastValue) !== -1 ? lastValue : undefined)
- 	);
- 
- 	public async waitForDiffOr1s(): Promise<void> {
-@@ -184,6 +188,7 @@ export class DocumentDiffItemViewModel extends Disposable {
- 		return this._documentDiffItemRef.object;
- 	}
- 
-+	public readonly isFirstDisplayed = derived(this, reader => this._editorViewModel.displayedItems.read(reader)[0] === this);
- 	public readonly isAlive = observableValue<boolean>(this, true);
- 
- 	constructor(
+ 		(reader, lastValue) => this.focusedDiffItem.read(reader) ?? (lastValue && this.items.read(reader).indexOf(lastValue) !== -1 ? lastValue : undefined)
 diff --git a/src/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorWidget.ts b/src/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorWidget.ts
 index 276edb51..5da80e9c 100644
 --- a/src/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorWidget.ts
@@ -213,200 +330,215 @@ index 276edb51..5da80e9c 100644
  		return this._widgetImpl.get().layoutDebugState;
  	}
 diff --git a/src/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorWidgetImpl.ts b/src/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorWidgetImpl.ts
-index bc8c3cbf..cb503d90 100644
+index bc8c3cbf..c86e5fad 100644
 --- a/src/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorWidgetImpl.ts
 +++ b/src/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorWidgetImpl.ts
-@@ -38,6 +38,7 @@ import { formatDiffItemKey, formatUri, ILoggedDiffItem, MultiDiffEditorLogger }
- import { IMultiDiffEditorVariantConfiguration } from './multiDiffEditorOptions.js';
- import { DocumentDiffItemViewModel, MultiDiffEditorViewModel } from './multiDiffEditorViewModel.js';
- import { RevealOptions } from './multiDiffEditorWidget.js';
-+import { displayedDiffItems } from './repeatedEditFolding.js';
- import './style.css';
- import { ManagedVirtualizedItem, VirtualizedItemManager } from './virtualizedItemManager.js';
- import { IWorkbenchUIElementFactory } from './workbenchUIElementFactory.js';
-@@ -176,8 +177,9 @@ export class MultiDiffEditorWidgetImpl extends Disposable {
- 					}
- 					return adaptedItem;
- 				}).recomputeInitiallyAndOnChange(renderedItemsStore);
-+				const displayed = displayedDiffItems(adaptedItems, this._viewModel, renderedItemsStore);
- 				viewItemsInfo = derived<{ items: readonly VirtualizedViewItem[]; getItem: (viewModel: DocumentDiffItemViewModel) => VirtualizedViewItem }>(this, reader => {
--					const items = adaptedItems.read(reader);
-+					const items = displayed.read(reader);
- 					const map = new Map(items.map(item => [item.viewModel, item]));
- 					const restoredDocStates = items.filter(item => this._lastDocStates?.[item.getKey()] !== undefined).length;
- 					this._logger.log('view items updated', {
-@@ -270,7 +272,7 @@ export class MultiDiffEditorWidgetImpl extends Disposable {
- 		this._register(autorun((reader) => {
- 			const viewModel = this._viewModel.read(reader);
- 			if (viewModel) {
--				const allCollapsed = viewModel.items.read(reader).every(item => item.collapsed.read(reader));
-+				const allCollapsed = viewModel.displayedItems.read(reader).every(item => item.collapsed.read(reader));
- 				ctxAllCollapsed.set(allCollapsed);
- 			}
- 		}));
-@@ -317,6 +319,9 @@ export class MultiDiffEditorWidgetImpl extends Disposable {
- 			if (items.length > 0) { return undefined; }
- 
- 			const vm = this._viewModel.read(reader);
-+			if (vm?.repeatedEdits.groups.read(reader).length) {
-+				return undefined;
-+			}
- 			return (!vm || vm.isLoading.read(reader))
- 				? localize('loading', 'Loading...')
- 				: localize('noChangedFiles', 'No Changed Files');
-@@ -357,7 +362,7 @@ export class MultiDiffEditorWidgetImpl extends Disposable {
- 
- 			// Only initialize when loading is complete
- 			if (!viewModel.isLoading.read(reader)) {
--				const items = viewModel.items.read(reader);
-+				const items = viewModel.displayedItems.read(reader);
- 				if (items.length === 0) {
- 					return;
- 				}
-@@ -512,6 +517,18 @@ export class MultiDiffEditorWidgetImpl extends Disposable {
+@@ -512,6 +512,14 @@ export class MultiDiffEditorWidgetImpl extends Disposable {
  	}
  
  	public reveal(resource: IMultiDiffResourceId, options?: RevealOptions): void {
-+		const model = this._viewModel.get();
-+		if (model?.repeatedEdits.groups.get().length) {
-+			const target = model.items.get().find(item => item.originalUri?.toString() === resource.original?.toString()
-+				&& item.modifiedUri?.toString() === resource.modified?.toString());
-+			const range = options?.range;
-+			const side = options?.side ?? (resource.original ? 'original' : 'modified');
-+			const hidden = range && target?.diffEditorViewModel.presentation.get()?.lines.some(pair =>
-+				range.startLineNumber <= pair[side] && pair[side] <= range.endLineNumber);
-+			if (target && (hidden || !model.displayedItems.get().includes(target))) {
-+				model.repeatedEdits.showFile(target);
-+			}
++		const range = options?.range;
++		const target = range && this._viewModel.get()?.items.get().find(item => item.originalUri?.toString() === resource.original?.toString()
++			&& item.modifiedUri?.toString() === resource.modified?.toString());
++		const fold = target && !target.isBinary ? target.diffEditorViewModel.presentation.get() : undefined;
++		const side = options?.side ?? (resource.original ? 'original' : 'modified');
++		if (range && fold?.lines.some(pair => range.startLineNumber <= pair[side] && pair[side] <= range.endLineNumber)) {
++			fold.reveal();
 +		}
  		const viewItems = this._viewItems.get();
  		const index = viewItems.findIndex(
  			(item) => item.viewModel.originalUri?.toString() === resource.original?.toString()
-@@ -702,7 +719,7 @@ export class MultiDiffEditorWidgetImpl extends Disposable {
- 		// otherwise the init autorun restores it once loading completes.
- 		const viewModel = this._viewModel.get();
- 		if (viewModel) {
--			this._restorePendingActiveDiffItem(viewModel, viewModel.items.get());
-+			this._restorePendingActiveDiffItem(viewModel, viewModel.displayedItems.get());
+@@ -571,7 +579,7 @@ export class MultiDiffEditorWidgetImpl extends Disposable {
+ 		let offset: number | undefined;
+ 		if (side === 'original' && !template.editor.renderSideBySide) {
+ 			// An inline diff shows the original document where the modified document has it, except for deleted text.
+-			const mappings = template.editor.getDiffComputationResult()?.changes2 ?? [];
++			const mappings = visibleChanges(viewItem);
+ 			const start = range.getStartPosition();
+ 			const modifiedRange = mapToModifiedDocument(range, mappings);
+ 			const change = mappings.find(mapping => mapping.original.contains(start.lineNumber));
+@@ -805,9 +813,9 @@ export class MultiDiffEditorWidgetImpl extends Disposable {
  		}
- 	}
  
+ 		const editor = currentItem.template.get()?.editor;
+-		if (editor?.getDiffComputationResult()?.changes2?.length) {
++		const changes = visibleChanges(currentItem);
++		if (editor && changes.length) {
+ 			const pos = editor.getModifiedEditor().getPosition()?.lineNumber || 1;
+-			const changes = editor.getDiffComputationResult()!.changes2!;
+ 			const hasNext = direction === 'next' ? changes.some(c => c.modified.startLineNumber > pos) : changes.some(c => c.modified.endLineNumberExclusive <= pos);
+ 
+ 			if (hasNext) {
+@@ -832,11 +840,12 @@ export class MultiDiffEditorWidgetImpl extends Disposable {
+ 		this.reveal({ original: item.viewModel.originalUri, modified: item.viewModel.modifiedUri });
+ 
+ 		const editor = item.template.get()?.editor;
+-		if (editor?.getDiffComputationResult()?.changes2?.length) {
++		const changes = visibleChanges(item);
++		if (editor && changes.length) {
+ 			if (position === 'first') {
+ 				editor.revealFirstDiff();
+ 			} else {
+-				const lastChange = editor.getDiffComputationResult()!.changes2!.at(-1)!;
++				const lastChange = changes.at(-1)!;
+ 				const modifiedEditor = editor.getModifiedEditor();
+ 				modifiedEditor.setPosition({ lineNumber: lastChange.modified.startLineNumber, column: 1 });
+ 				modifiedEditor.revealLineInCenter(lastChange.modified.startLineNumber);
+@@ -849,6 +858,11 @@ export class MultiDiffEditorWidgetImpl extends Disposable {
+ 
+ }
+ 
++/** Next and previous change skip folded lines. */
++function visibleChanges(item: VirtualizedViewItem): readonly DetailedLineRangeMapping[] {
++	return item.viewModel.isBinary ? [] : item.viewModel.diffEditorViewModel.visibleDiff.get()?.mappings.map(m => m.lineRangeMapping) ?? [];
++}
++
+ function highlightRange(targetEditor: ICodeEditor, range: IRange) {
+ 	const modelNow = targetEditor.getModel();
+ 	const decorations = targetEditor.createDecorationsCollection([{ range, options: { description: 'symbol-navigate-action-highlight', className: 'symbolHighlight' } }]);
 diff --git a/src/vs/editor/browser/widget/multiDiffEditor/repeatedEditFolding.ts b/src/vs/editor/browser/widget/multiDiffEditor/repeatedEditFolding.ts
 new file mode 100644
-index 00000000..b9a04adf
+index 00000000..22bd4d5b
 --- /dev/null
 +++ b/src/vs/editor/browser/widget/multiDiffEditor/repeatedEditFolding.ts
-@@ -0,0 +1,276 @@
+@@ -0,0 +1,288 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
 + *--------------------------------------------------------------------------------------------*/
 +
 +import { IdleDeadline, runWhenGlobalIdle } from '../../../../base/common/async.js';
-+import { Disposable, DisposableStore, IDisposable, MutableDisposable, toDisposable } from '../../../../base/common/lifecycle.js';
-+import { autorun, derived, IObservable, observableValue, transaction } from '../../../../base/common/observable.js';
-+import { ITextModel } from '../../../common/model.js';
-+import { DiffState } from '../diffEditor/diffEditorViewModel.js';
++import { Disposable, IDisposable, MutableDisposable, toDisposable } from '../../../../base/common/lifecycle.js';
++import { autorun, observableValue, transaction } from '../../../../base/common/observable.js';
++import { LineRange } from '../../../common/core/ranges/lineRange.js';
++import { DiffState, IDiffPresentation } from '../diffEditor/diffEditorViewModel.js';
 +import type { DocumentDiffItemViewModel, MultiDiffEditorViewModel } from './multiDiffEditorViewModel.js';
-+import { EditLocation, findRepeatedEdits, remainingDiff, RepeatedEdit, scanReplacements } from './repeatedEdits.js';
++import { EditLocation, findRepeatedEdits, FoldedEdit, nearestLineOutside, remainingDiff, RepeatedEdit, scanReplacements } from './repeatedEdits.js';
 +
-+/** Hiding a file is stronger than hiding lines. Check even whitespace ignored by the diff provider. */
-+function onlyRepeatedLines(a: ITextModel, b: ITextModel, lines: readonly EditLocation[]): boolean {
-+	if (a.getEOL() !== b.getEOL() || a.getLineCount() !== b.getLineCount()) {
-+		return false;
-+	}
-+	let index = 0;
-+	for (let i = 1, n = a.getLineCount(); i <= n; i++) {
-+		if (lines[index]?.original === i && lines[index].modified === i) {
-+			index++;
-+		} else if (a.getLineContent(i) !== b.getLineContent(i)) {
-+			return false;
-+		}
-+	}
-+	return index === lines.length;
++type FileFold = Omit<IDiffPresentation, 'reveal'>;
++
++interface IPlan {
++	readonly groups: readonly FoldedEdit[];
++	readonly files: ReadonlyMap<DocumentDiffItemViewModel, FileFold>;
 +}
 +
-+/** A reversible presentation of the input. Save, undo and external reveals still own all the models. */
++/**
++ * A reversible presentation of the input. It only changes what the editors draw. Every file
++ * keeps its place and at least one visible change, and every command still gets the whole diff.
++ */
 +export class RepeatedEditFolding extends Disposable {
 +	private readonly _watch = this._register(new MutableDisposable<IDisposable>());
 +	private readonly _sources = new Map<DocumentDiffItemViewModel, DiffState>();
 +	private _selected: readonly RepeatedEdit[] = [];
 +	private _projected = new Set<DocumentDiffItemViewModel>();
-+	private readonly _hidden = observableValue<ReadonlySet<DocumentDiffItemViewModel>>(this, new Set());
-+	readonly groups = observableValue<readonly RepeatedEdit[]>(this, []);
-+	readonly displayedItems = derived(this, reader => {
-+		const items = this._model.items.read(reader);
-+		const hidden = this._hidden.read(reader);
-+		return hidden.size ? items.filter(item => !hidden.has(item)) : items;
-+	});
++	readonly groups = observableValue<readonly FoldedEdit[]>(this, []);
 +
 +	constructor(private readonly _model: MultiDiffEditorViewModel) {
 +		super();
 +	}
 +
 +	// A new provider result has a new identity. Never reuse positions while a diff is stale.
-+	private readonly _scans = new WeakMap<DiffState, { edits: RepeatedEdit[]; complete: boolean }>();
++	private readonly _scans = new WeakMap<DiffState, RepeatedEdit[]>();
 +
 +	private _scan(item: DocumentDiffItemViewModel): readonly RepeatedEdit[] {
 +		const vm = item.diffEditorViewModel;
-+		const state = vm.unfilteredDiff.get();
++		const state = vm.diff.get();
 +		if (item.isBinary || !state || state.quitEarly || !vm.isDiffUpToDate.get() || !item.originalUri || !item.modifiedUri) {
 +			return [];
 +		}
-+		const cached = this._scans.get(state);
-+		if (cached) {
-+			return cached.edits;
++		let edits = this._scans.get(state);
++		if (!edits) {
++			edits = scanReplacements(item, state);
++			this._scans.set(state, edits);
 +		}
-+		const edits = scanReplacements(item, state);
-+		const lines = edits.flatMap(edit => edit.locations).sort((a, b) => a.original - b.original);
-+		const complete = lines.length > 0 && item.originalUri.path === item.modifiedUri.path &&
-+			state.mappings.reduce((n, m) => n + Math.max(m.lineRangeMapping.original.length, m.lineRangeMapping.modified.length), 0) === lines.length &&
-+			onlyRepeatedLines(vm.model.original, vm.model.modified, lines);
-+		this._scans.set(state, { edits, complete });
 +		return edits;
 +	}
 +
 +	// The source and every location must still be identical when the user folds.
 +	private _matches?: { items: readonly DocumentDiffItemViewModel[]; states: (DiffState | undefined)[]; groups: RepeatedEdit[] };
-+	private readonly _prepared = new WeakMap<DiffState, { lines: EditLocation[]; diff: DiffState }>();
++	private readonly _prepared = new WeakMap<DiffState, { lines: readonly EditLocation[]; fold: FileFold }>();
 +
-+	private _remaining(source: DiffState, lines: EditLocation[]): DiffState {
++	private _foldFile(item: DocumentDiffItemViewModel, source: DiffState, lines: readonly EditLocation[]): FileFold {
 +		const prepared = this._prepared.get(source);
 +		if (prepared && prepared.lines.length === lines.length && prepared.lines.every((line, i) => line === lines[i])) {
-+			return prepared.diff;
++			return prepared.fold;
 +		}
-+		const diff = remainingDiff(source, lines);
-+		this._prepared.set(source, { lines, diff });
-+		return diff;
++		const { original, modified } = item.diffEditorViewModel.model;
++		let hidden = lines;
++		let diff = remainingDiff(source, hidden);
++		// A file without a visible change would look unchanged. An editor also can't hide all of its lines.
++		if (!diff.mappings.length || hidden.length >= Math.min(original.getLineCount(), modified.getLineCount())) {
++			hidden = lines.slice(1);
++			diff = remainingDiff(source, hidden);
++		}
++		let guarded = guardedLines(source, hidden, !item.documentDiffItem.options?.readOnly);
++		if (nearestLineOutside(1, guarded.modified, modified.getLineCount()) === undefined) {
++			hidden = [];
++			diff = source;
++			guarded = { original: [], modified: [] };
++		}
++		const fold = { diff, lines: hidden, guarded };
++		this._prepared.set(source, { lines, fold });
++		return fold;
++	}
++
++	/** Yields after every file. */
++	private *_plan(groups: readonly RepeatedEdit[], sourceOf: (item: DocumentDiffItemViewModel) => DiffState | undefined): Generator<void, IPlan> {
++		const files = new Map<DocumentDiffItemViewModel, FileFold>();
++		const hidden = new Set<unknown>();
++		for (const [item, lines] of locationsByFile(groups.map(group => group.locations.slice(1)))) {
++			const source = sourceOf(item);
++			if (source && item.isAlive.get()) {
++				const fold = this._foldFile(item, source, lines);
++				if (fold.lines.length) {
++					files.set(item, fold);
++					fold.lines.forEach(line => hidden.add(line));
++				}
++			}
++			yield;
++		}
++		return {
++			files, groups: groups
++				.map(group => ({ ...group, hidden: group.locations.filter(location => hidden.has(location)) }))
++				.filter(group => group.hidden.length > 0)
++		};
++	}
++
++	/** The most frequent replacement that has something to fold. */
++	private *_first(groups: readonly RepeatedEdit[]): Generator<void, FoldedEdit | undefined> {
++		for (const group of groups) {
++			const plan = yield* this._plan([group], item => item.diffEditorViewModel.diff.get());
++			if (plan.groups.length) {
++				return plan.groups[0];
++			}
++		}
++		return undefined;
++	}
++
++	private *_prepare(items: readonly DocumentDiffItemViewModel[], states: (DiffState | undefined)[]): Generator<void, boolean> {
++		const edits: (readonly RepeatedEdit[])[] = [];
++		for (const item of items) {
++			states.push(item.diffEditorViewModel.diff.get());
++			edits.push(this._scan(item));
++			yield;
++		}
++		const groups = findRepeatedEdits(edits);
++		this._matches = { items, states, groups };
++		yield;
++		return !!(yield* this._first(groups));
 +	}
 +
 +	/** Scan and prepare even off-screen projections in bounded idle slices. */
 +	prepare(items: readonly DocumentDiffItemViewModel[], ready: (found: boolean) => void): IDisposable {
 +		const pending = new MutableDisposable<IDisposable>();
-+		const edits: (readonly RepeatedEdit[])[] = [];
 +		const states: (DiffState | undefined)[] = [];
-+		let plans: [DocumentDiffItemViewModel, EditLocation[]][] | undefined;
-+		let index = 0;
++		const work = this._prepare(items, states);
 +		const scan = (deadline: IdleDeadline) => {
 +			const start = Date.now();
 +			do {
-+				if (!plans && edits.length < items.length) {
-+					const item = items[edits.length];
-+					states.push(item.diffEditorViewModel.unfilteredDiff.get());
-+					edits.push(this._scan(item));
-+				} else if (!plans) {
-+					const groups = findRepeatedEdits(edits);
-+					this._matches = { items, states, groups };
-+					const group = groups[0];
-+					plans = group ? [...locationsByFile([group])] : [];
-+					ready(!!group);
-+				} else if (index < plans.length) {
-+					const [item, lines] = plans[index++];
-+					const source = item.diffEditorViewModel.unfilteredDiff.get();
-+					if (source && item.isAlive.get()) {
-+						this._remaining(source, lines);
-+					}
-+				} else {
++				const step = work.next();
++				if (step.done) {
++					ready(step.value);
 +					return;
 +				}
 +			} while (deadline.timeRemaining() > 1 && Date.now() - start < 4);
@@ -424,26 +556,27 @@ index 00000000..b9a04adf
 +	private _candidates(): RepeatedEdit[] {
 +		const items = this._model.items.get();
 +		const prepared = this._matches;
-+		if (prepared?.items === items && items.every((item, i) => item.diffEditorViewModel.unfilteredDiff.get() === prepared.states[i]
++		if (prepared?.items === items && items.every((item, i) => item.diffEditorViewModel.diff.get() === prepared.states[i]
 +			&& (item.isBinary || item.diffEditorViewModel.isDiffUpToDate.get()))) {
 +			return prepared.groups;
 +		}
 +		return findRepeatedEdits(items.map(item => this._scan(item)));
 +	}
 +
-+	preview(): RepeatedEdit | undefined {
-+		return this._candidates()[0];
++	preview(): FoldedEdit | undefined {
++		return finish(this._first(this._candidates()));
 +	}
 +
 +	toggle(all = false): boolean {
 +		const candidates = !all && this.groups.get().length ? [] : this._candidates();
-+		const groups = all ? candidates : candidates.slice(0, 1);
++		const first = all ? undefined : finish(this._first(candidates));
++		const groups: readonly RepeatedEdit[] = all ? candidates : first ? [first] : [];
 +		this._watch.clear();
 +		this._sources.clear();
 +		this._selected = groups;
 +		for (const group of groups) {
 +			for (const { item } of group.locations) {
-+				this._sources.set(item, item.diffEditorViewModel.unfilteredDiff.get()!);
++				this._sources.set(item, item.diffEditorViewModel.diff.get()!);
 +			}
 +		}
 +		if (!groups.length) {
@@ -456,13 +589,13 @@ index 00000000..b9a04adf
 +			const items = this._model.items.read(reader);
 +			for (const [item, source] of this._sources) {
 +				const vm = item.diffEditorViewModel;
-+				if (!item.isAlive.read(reader) || !vm.isDiffUpToDate.read(reader) || vm.unfilteredDiff.read(reader) !== source) {
++				if (!item.isAlive.read(reader) || !vm.isDiffUpToDate.read(reader) || vm.diff.read(reader) !== source) {
 +					this._sources.delete(item);
 +				}
 +			}
 +			this._refresh(items);
 +		});
-+		return true;
++		return this.groups.get().length > 0;
 +	}
 +
 +	showFile(item: DocumentDiffItemViewModel): void {
@@ -477,13 +610,6 @@ index 00000000..b9a04adf
 +		this._refresh(this._model.items.get());
 +	}
 +
-+	/** How many files this row touches, and how many of them have no other change and left the view. */
-+	countFiles(group: RepeatedEdit): { files: number; hidden: number } {
-+		const files = new Set(group.locations.map(location => location.item));
-+		const hidden = this._hidden.get();
-+		return { files: files.size, hidden: [...files].filter(item => hidden.has(item)).length };
-+	}
-+
 +	private _refresh(items: readonly DocumentDiffItemViewModel[]): void {
 +		const active = new Set(items);
 +		this._selected = restrictGroups(this._selected, item => this._sources.has(item));
@@ -495,42 +621,59 @@ index 00000000..b9a04adf
 +	}
 +
 +	private _project(groups: readonly RepeatedEdit[]): void {
-+		const byFile = locationsByFile(groups);
-+		const hidden = new Set<DocumentDiffItemViewModel>();
-+		const projected = new Set<DocumentDiffItemViewModel>();
++		const plan = finish(this._plan(groups, item => this._sources.get(item)));
 +		transaction(tx => {
-+			for (const [item, lines] of byFile) {
++			for (const [item, fold] of plan.files) {
 +				const vm = item.diffEditorViewModel;
-+				const previous = vm.presentation.get()?.lines;
-+				if (previous && previous.length === lines.length && previous.every((line, i) => line === lines[i])) {
-+					projected.add(item);
-+					continue;
++				if (vm.presentation.get()?.lines !== fold.lines) {
++					vm.presentation.set({ ...fold, reveal: () => this.showFile(item) }, tx);
 +				}
-+				const source = this._sources.get(item)!;
-+				const remaining = this._remaining(source, lines);
-+				if (!remaining.mappings.length && this._scans.get(source)?.complete) {
-+					hidden.add(item);
-+					continue;
-+				}
-+				projected.add(item);
-+				vm.presentation.set({ diff: remaining, lines, reveal: () => this.showFile(item) }, tx);
 +			}
 +			for (const item of this._projected) {
-+				if (!projected.has(item) && item.isAlive.get()) {
++				if (!plan.files.has(item) && item.isAlive.get()) {
 +					item.diffEditorViewModel.presentation.set(undefined, tx);
 +				}
 +			}
-+			this._projected = projected;
-+			this._hidden.set(hidden, tx);
-+			this.groups.set(groups, tx);
++			this._projected = new Set(plan.files.keys());
++			this.groups.set(plan.groups, tx);
 +		});
 +	}
 +}
 +
-+function locationsByFile(groups: readonly RepeatedEdit[]): Map<DocumentDiffItemViewModel, EditLocation[]> {
++/**
++ * Git stages and reverts a changed block as a whole. In a file that can be edited, a selection
++ * anywhere in a block with folded lines brings them back, so nothing happens to unseen lines.
++ */
++function guardedLines(source: DiffState, lines: readonly EditLocation[], canEdit: boolean): FileFold['guarded'] {
++	const original = lines.map(line => new LineRange(line.original, line.original + 1));
++	if (!canEdit) {
++		return { original, modified: lines.map(line => new LineRange(line.modified, line.modified + 1)) };
++	}
++	const modified: LineRange[] = [];
++	let index = 0;
++	for (const { lineRangeMapping: block } of source.mappings) {
++		if (index < lines.length && block.original.contains(lines[index].original)) {
++			modified.push(block.modified);
++			while (index < lines.length && block.original.contains(lines[index].original)) {
++				index++;
++			}
++		}
++	}
++	return { original, modified };
++}
++
++function finish<T>(work: Generator<void, T>): T {
++	let step = work.next();
++	while (!step.done) {
++		step = work.next();
++	}
++	return step.value;
++}
++
++function locationsByFile(groups: readonly (readonly EditLocation[])[]): Map<DocumentDiffItemViewModel, EditLocation[]> {
 +	const byFile = new Map<DocumentDiffItemViewModel, EditLocation[]>();
-+	for (const group of groups) {
-+		for (const location of group.locations) {
++	for (const locations of groups) {
++		for (const location of locations) {
 +			const lines = byFile.get(location.item) ?? [];
 +			lines.push(location);
 +			byFile.set(location.item, lines);
@@ -544,41 +687,15 @@ index 00000000..b9a04adf
 +
 +function restrictGroups(groups: readonly RepeatedEdit[], include: (item: DocumentDiffItemViewModel) => boolean): RepeatedEdit[] {
 +	return groups.map(group => ({
-+		...group, locations: group.locations.filter(location => include(location.item))
++		before: group.before, after: group.after, locations: group.locations.filter(location => include(location.item))
 +	})).filter(group => group.locations.length > 1);
-+}
-+
-+/** Filter the active layout only. The manager still owns every binding, including retained editors. */
-+export function displayedDiffItems<T extends { readonly viewModel: DocumentDiffItemViewModel; hide(): void }>(
-+	items: IObservable<readonly T[]>, model: IObservable<MultiDiffEditorViewModel | undefined>, store: DisposableStore
-+): IObservable<readonly T[]> {
-+	const partition = derived(reader => {
-+		const active = items.read(reader);
-+		const displayed = model.read(reader)?.displayedItems.read(reader);
-+		if (!displayed || active.length === displayed.length) {
-+			return { visible: active, hidden: [] };
-+		}
-+		const included = new Set(displayed);
-+		const visible: T[] = [];
-+		const hidden: T[] = [];
-+		for (const item of active) {
-+			(included.has(item.viewModel) ? visible : hidden).push(item);
-+		}
-+		return { visible, hidden };
-+	});
-+	store.add(autorun(reader => {
-+		for (const item of partition.read(reader).hidden) {
-+			item.hide();
-+		}
-+	}));
-+	return partition.map(p => p.visible);
 +}
 diff --git a/src/vs/editor/browser/widget/multiDiffEditor/repeatedEdits.ts b/src/vs/editor/browser/widget/multiDiffEditor/repeatedEdits.ts
 new file mode 100644
-index 00000000..62ed395c
+index 00000000..bff8b261
 --- /dev/null
 +++ b/src/vs/editor/browser/widget/multiDiffEditor/repeatedEdits.ts
-@@ -0,0 +1,138 @@
+@@ -0,0 +1,160 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -597,11 +714,33 @@ index 00000000..62ed395c
 +	readonly locations: EditLocation[];
 +}
 +
++export interface FoldedEdit extends RepeatedEdit {
++	/** The first location always stays visible, and so does one change in every file. */
++	readonly hidden: readonly EditLocation[];
++}
++
 +export interface EditLocation {
 +	readonly item: DocumentDiffItemViewModel;
 +	readonly original: number;
 +	readonly modified: number;
 +	readonly column: number;
++}
++
++/** A picker turns `$(name)` into an icon. Code such as `$(CXX)` must stay as it is. */
++export function withoutIcons(text: string): string {
++	return text.replace(/\$\(/g, '$\u200b(');
++}
++
++/** The line itself, or else the closest line before the ranges that cover it, or after them. */
++export function nearestLineOutside(line: number, ranges: readonly LineRange[], lineCount: number): number | undefined {
++	let before = line;
++	let after = line;
++	for (let i = 0; i < ranges.length; i++) {
++		const previous = ranges[ranges.length - 1 - i];
++		before = previous.contains(before) ? previous.startLineNumber - 1 : before;
++		after = ranges[i].contains(after) ? ranges[i].endLineNumberExclusive : after;
++	}
++	return before > 0 ? before : after <= lineCount ? after : undefined;
 +}
 +
 +/** Compare only within a changed block, pairing once, in order. Never cross a context line. */
@@ -719,10 +858,10 @@ index 00000000..62ed395c
 +}
 diff --git a/src/vs/editor/common/diff/nameReplacement.ts b/src/vs/editor/common/diff/nameReplacement.ts
 new file mode 100644
-index 00000000..125a514b
+index 00000000..64add430
 --- /dev/null
 +++ b/src/vs/editor/common/diff/nameReplacement.ts
-@@ -0,0 +1,76 @@
+@@ -0,0 +1,123 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -736,25 +875,69 @@ index 00000000..125a514b
 +	readonly column: number;
 +}
 +
-+const name = /^[A-Za-z_][A-Za-z0-9_]*$/;
 +const namePart = /[A-Za-z0-9_]/;
++const name = /^[A-Za-z_][A-Za-z0-9_]{2,}$/;
 +
-+/** The same change of one of these can mean something else in every place. */
-+const valueWord = /^(?:true|false|null|undefined|none|nil|yes|no|on|off|and|or|not|is|in)$/i;
-+const startsWithNumber = /^[@+~^.-]*v?\d/i;
++/**
++ * Words that say what code does, who may do it, or what kind of value it handles. Swapping
++ * one of them is never just a new name, so those lines always stay in the diff.
++ */
++const meaningfulWords = new Set([
++	// Values
++	'true false null undefined none nil void nan inf infinity yes off default auto empty zero one',
++	// Operators and comparisons
++	'and not xor nor nand mod div shl shr sar is isnt eql neq gte lte like ilike between contains matches',
++	'any all some every each only except unless union intersect minus exists distinct',
++	'min max asc desc ascending descending sum avg count first last left right top bottom start end begin inner outer cross full before after',
++	// Statements and declarations
++	'friend fileprivate exported abstract alias as assert async await base become begin break case catch chan checked class clone companion const constexpr consteval constinit continue',
++	'crate data debugger def defer del delegate delete destroy do done dyn elif else elseif elsif endif ensure enum event explicit export extends extern',
++	'fallthrough final finally fixed fixture for foreach from func function global goto guard identity if impl implements implicit import include infer init inline',
++	'instanceof interface into isolated keyof lambda lateinit lazy let local lock loop macro match module move mut mutable mutating namespace native new',
++	'nonisolated noexcept nonlocal object of open operator optional out override package params partial pass pointer raise readonly record ref register reified',
++	'release repeat require required requires rescue restrict return retry safe satisfies sealed select self set get setter getter sizeof stackalloc static',
++	'strictfp struct super suspend switch synchronized template then this throw throws trait transient try type typealias typedef typeid typename typeof',
++	'unchecked union unmanaged unowned unsafe unset until use using val value var varying virtual volatile weak when where while with yield xor',
++	'create update insert remove append drop truncate skip ignore on lock unlock locked unlocked',
++	// Types
++	'int integer uint short long byte char bool boolean float double decimal half number numeric string str text varchar blob bigint bigserial symbol unknown never object',
++	'array list tuple dict map unit isize usize size_t signed unsigned date time datetime timestamp uuid json jsonb xml',
++	// Requests, levels, places and modes
++	'http https ftp ssh tcp udp tls ssl head post put patch options connect trace debug info notice warn warning error fatal critical silent verbose',
++	'dev develop development test testing stage staging prod production preview canary beta alpha stable latest nightly main master',
++	'sync relaxed acquire strict lax secure insecure include omit cors commit rollback begin',
++	'flex grid absolute relative sticky scroll clip solid dashed dotted bold normal italic center row column wrap nowrap show hide opaque transparent',
++].join(' ').split(' '));
 +
-+/** Numbers, versions, booleans and operators always stay in the diff. */
-+function isValue(line: string, start: number, end: number): boolean {
-+	let from = start;
-+	let to = end;
-+	const text = line.slice(from, to);
-+	while (from && /[\w.+-]/.test(line[from - 1])) {
-+		from--;
-+	}
-+	while (to < line.length && /[\w.+-]/.test(line[to])) {
-+		to++;
-+	}
-+	return valueWord.test(text) || startsWithNumber.test(text) || startsWithNumber.test(line.slice(from, to));
++/** These also matter inside a longer name, as in `canRead` to `canWrite` or `minPrice` to `maxPrice`. */
++const decisiveWords = new Set([
++	'private public protected internal external hidden visible secret secure insecure safe unsafe trusted untrusted',
++	'allow allowed deny denied permit permitted forbid forbidden grant granted revoke revoked accept accepted reject rejected approve approved',
++	'block blocked blacklist whitelist allowlist denylist enable enabled disable disabled valid invalid authenticated unauthenticated authorized unauthorized',
++	'read write execute admin administrator root sudo superuser guest anonymous everyone nobody',
++	'true false not no non without min max asc desc left right top bottom start end before after first last',
++].join(' ').split(' '));
++
++function partsOf(text: string): string[] {
++	return text.replace(/([a-z0-9])([A-Z])/g, '$1_$2').replace(/([A-Z])([A-Z][a-z])/g, '$1_$2').toLowerCase().split(/_|(?<=\D)(?=\d)|(?<=\d)(?=\D)/);
++}
++
++function changesMeaning(before: string, after: string): boolean {
++	const a = partsOf(before);
++	const b = partsOf(after);
++	return meaningfulWords.has(before.toLowerCase()) || meaningfulWords.has(after.toLowerCase())
++		|| a.some(part => decisiveWords.has(part) && !b.includes(part)) || b.some(part => decisiveWords.has(part) && !a.includes(part));
++}
++
++/** Commit IDs, colors and other hexadecimal values. A word such as `add` can still be a name. */
++function isHex(text: string): boolean {
++	return /^[0-9a-f]+$/i.test(text) && (text.length > 5 || /\d/.test(text));
++}
++
++const onlyHex = /^[0-9a-f]+$/i;
++
++function countOf(line: string, text: string): number {
++	return line.split(/[^A-Za-z0-9_]+/).filter(part => part === text).length;
 +}
 +
 +/**
@@ -765,10 +948,9 @@ index 00000000..125a514b
 +	return character === undefined || /[\t -~]/.test(character) && !/[\w$\\]/.test(character);
 +}
 +
-+/** Whether the name is a piece of something longer, such as `old-name` or `package@tag`. */
-+function isPiece(line: string, start: number, end: number): boolean {
-+	// In "\n@scope/name" the letter before the @ belongs to the escape.
-+	return /(?:\w-|(?<!\\)\w@)$/.test(line.slice(Math.max(0, start - 3), start)) || /^-\w/.test(line.slice(end, end + 2));
++/** Flags, entities, colors, format codes, variables, escapes, versions and tags are not names. */
++function startsAlone(line: string, start: number): boolean {
++	return isEdge(line[start - 1]) && !/[-#&%]$/.test(line.slice(0, start)) && !/\w@$/.test(line.slice(0, start)) && !/\d[.+]$/.test(line.slice(0, start));
 +}
 +
 +/**
@@ -788,29 +970,33 @@ index 00000000..125a514b
 +		tail--;
 +	}
 +	const endA = a.length - tail;
-+	const endB = b.length - tail;
-+	if (!name.test(a.slice(start, endA)) || !name.test(b.slice(start, endB))
-+		|| !isEdge(a[start - 1]) || !isEdge(a[endA]) || isPiece(a, start, endA)
-+		|| isValue(a, start, endA) || isValue(b, start, endB)) {
++	const before = a.slice(start, endA);
++	const after = b.slice(start, b.length - tail);
++	if (!name.test(before) || !name.test(after) || before.replace(/\D/g, '') !== after.replace(/\D/g, '')
++		|| changesMeaning(before, after)
++		|| isHex(before) || isHex(after) || onlyHex.test(before) && onlyHex.test(after)
++		|| !startsAlone(a, start) || !isEdge(a[endA]) || /^-\w/.test(a.slice(endA))
++		// `if (owner === user)` must not fold into `if (user === user)`.
++		|| countOf(a, before) !== 1 || countOf(a, after) !== 0 || countOf(b, before) !== 0 || countOf(b, after) !== 1) {
 +		return undefined;
 +	}
 +	// Show the scope of a package path with its name.
 +	const scope = a[start - 1] === '@' ? 1 : 0;
 +	const slash = scope && a[endA] === '/' ? 1 : 0;
-+	return { before: a.slice(start - scope, endA + slash), after: b.slice(start - scope, endB + slash), column: start - scope + 1 };
++	return { before: a.slice(start - scope, endA + slash), after: b.slice(start - scope, b.length - tail + slash), column: start - scope + 1 };
 +}
 diff --git a/src/vs/editor/test/browser/widget/multiDiffEditorWidget.test.ts b/src/vs/editor/test/browser/widget/multiDiffEditorWidget.test.ts
-index 27c333ca..f354bc60 100644
+index 27c333ca..f5cacdc2 100644
 --- a/src/vs/editor/test/browser/widget/multiDiffEditorWidget.test.ts
 +++ b/src/vs/editor/test/browser/widget/multiDiffEditorWidget.test.ts
-@@ -61,6 +61,175 @@ suite('MultiDiffEditorWidget', () => {
+@@ -61,6 +61,192 @@ suite('MultiDiffEditorWidget', () => {
  		sinon.restore();
  	});
  
 +	for (const renderSideBySide of [true, false]) {
 +		test('folds only exact replacements in a mixed change, side by side: ' + renderSideBySide, async () => {
 +			const original = "first('old');\nsecond('old');\nthird('old');\nend";
-+			const modified = "first('new');\nsecond('new', true);\nthird('new');\nend";
++			const modified = "first('fresh');\nsecond('fresh', true);\nthird('fresh');\nend";
 +			const { widget, resource } = await showFileBelowAnother(original, modified, { renderSideBySide });
 +			try {
 +				const viewModel = widget.viewModel.get()!;
@@ -819,12 +1005,12 @@ index 27c333ca..f354bc60 100644
 +				folds.toggle();
 +				const editor = widget.tryGetCodeEditor(resource.modified)!.editor;
 +				assert.deepStrictEqual({
-+					locations: folds.groups.get().map(g => [g.before, g.after, g.locations.map(l => l.modified)]),
-+					remaining: item.diffEditorViewModel.diff.get()?.mappings.map(m => m.lineRangeMapping.modified.startLineNumber),
-+					files: viewModel.displayedItems.get().length,
++					locations: folds.groups.get().map(g => [g.before, g.after, g.locations.map(l => l.modified), g.hidden.map(l => l.modified)]),
++					remaining: item.diffEditorViewModel.visibleDiff.get()?.mappings.map(m => m.lineRangeMapping.modified.toString()),
++					files: widget.getLayoutDebugState().get().items.length,
 +					text: editor.getModel()!.getValue(),
-+				}, { locations: [['old', 'new', [1, 3]]], remaining: [2], files: 2, text: modified });
-+				editor.setSelection(new Range(3, 8, 3, 11));
++				}, { locations: [['old', 'fresh', [1, 3], [3]]], remaining: ['[1,3)'], files: 2, text: modified });
++				editor.setSelection(new Range(3, 8, 3, 13));
 +				assert.strictEqual(folds.groups.get().length, 0);
 +				folds.toggle();
 +				editor.executeEdits('test', [{ range: new Range(2, 1, 2, 1), text: 'x' }]);
@@ -837,9 +1023,42 @@ index 27c333ca..f354bc60 100644
 +		});
 +	}
 +
++	test('commands, extensions and Git get the whole diff while lines are folded', async () => {
++		const before = ['old(1);', 'old(2);', 'a', 'b', 'c', 'price', 'd', 'e', 'f', 'old(3);', 'end'];
++		const after = ['fresh(1);', 'fresh(2);', 'a', 'b', 'c', 'price - 1', 'd', 'e', 'f', 'fresh(3);', 'end'];
++		const { widget, resource } = await showFileBelowAnother(before.join('\n'), after.join('\n'));
++		try {
++			const model = widget.viewModel.get()!;
++			const vm = model.items.get()[1].diffEditorViewModel;
++			const { diffEditor: control, editor } = widget.tryGetCodeEditor(resource.modified)!;
++			const diffEditor = control as DiffEditorWidget;
++			const read = () => ({
++				legacy: diffEditor.getLineChanges(),
++				changes: diffEditor.getDiffComputationResult()?.changes2.map(change => change.toString()),
++				diff: vm.diff.get(),
++			});
++			const whole = read();
++			let updates = 0;
++			const listener = diffEditor.onDidUpdateDiff(() => updates++);
++			model.repeatedEdits.toggle();
++			assert.deepStrictEqual(vm.presentation.get()?.lines.map(line => line.modified), [2, 10]);
++			assert.deepStrictEqual(vm.visibleDiff.get()?.mappings.map(m => m.lineRangeMapping.modified.toString()), ['[1,2)', '[6,7)']);
++			assert.deepStrictEqual(read(), whole);
++			assert.strictEqual(updates, 0);
++			listener.dispose();
++			// Git acts on a whole block. Nobody can stand in one with folded lines.
++			editor.setPosition({ lineNumber: 6, column: 1 });
++			assert.strictEqual(model.repeatedEdits.groups.get().length, 1);
++			editor.setPosition({ lineNumber: 1, column: 1 });
++			assert.strictEqual(model.repeatedEdits.groups.get().length, 0);
++		} finally {
++			widget.setViewModel(undefined);
++		}
++	});
++
 +	test('keeps insertions, near misses and search results when folding a longer replacement block', async () => {
 +		const original = "one('old');\ntwo('old');\nthree('old');\nend";
-+		const modified = "one('new');\ninsert();\ntwo('new', true);\nthree('new');\nend";
++		const modified = "one('fresh');\ninsert();\ntwo('fresh', true);\nthree('fresh');\nend";
 +		const { widget, resource } = await showFileBelowAnother(original, modified);
 +		try {
 +			const model = widget.viewModel.get()!;
@@ -848,12 +1067,10 @@ index 27c333ca..f354bc60 100644
 +			const text = editor.getModel()!;
 +			const marker = editor.createDecorationsCollection([{ range: new Range(3, 1, 3, 4), options: { description: 'review' } }]);
 +			model.repeatedEdits.toggle();
-+			assert.deepStrictEqual(model.repeatedEdits.groups.get()[0].locations.map(l => l.modified), [1, 4]);
-+			assert.deepStrictEqual(item.diffEditorViewModel.diff.get()?.mappings.map(m => [
-+				m.lineRangeMapping.modified.startLineNumber, m.lineRangeMapping.modified.endLineNumberExclusive
-+			]), [[2, 4]]);
++			assert.deepStrictEqual(model.repeatedEdits.groups.get()[0].hidden.map(l => l.modified), [4]);
++			assert.deepStrictEqual(item.diffEditorViewModel.visibleDiff.get()?.mappings.map(m => m.lineRangeMapping.modified.toString()), ['[1,4)']);
 +			assert.strictEqual(marker.getRange(0)?.startLineNumber, 3);
-+			const matches = text.findMatches('new', false, false, true, null, false);
++			const matches = text.findMatches('fresh', false, false, true, null, false);
 +			assert.strictEqual(matches.length, 3);
 +			editor.setSelection(matches[2].range);
 +			assert.strictEqual(model.repeatedEdits.groups.get().length, 0);
@@ -873,9 +1090,9 @@ index 27c333ca..f354bc60 100644
 +				const model = widget.viewModel.get()!;
 +				const folds = model.repeatedEdits;
 +				folds.toggle(true);
-+				assert.deepStrictEqual(folds.groups.get().map(g => [g.before, g.after, g.locations.map(l => l.modified)]), [['old', 'fresh', [1, 3, 6]]]);
-+				assert.deepStrictEqual(model.items.get()[1].diffEditorViewModel.diff.get()?.mappings.map(m => m.lineRangeMapping.modified.toString()),
-+					['[2,3)', '[4,6)', extra.length ? '[7,9)' : '[7,8)']);
++				assert.deepStrictEqual(folds.groups.get().map(g => [g.before, g.after, g.hidden.map(l => l.modified)]), [['old', 'fresh', [3, 6]]]);
++				assert.deepStrictEqual(model.items.get()[1].diffEditorViewModel.visibleDiff.get()?.mappings.map(m => m.lineRangeMapping.modified.toString()),
++					['[1,3)', '[4,6)', extra.length ? '[7,9)' : '[7,8)']);
 +			} finally {
 +				widget.setViewModel(undefined);
 +			}
@@ -883,18 +1100,17 @@ index 27c333ca..f354bc60 100644
 +	}
 +
 +	test('never folds numbers, versions, booleans or operators, and unfolds one row at a time', async () => {
-+		const before = ['"a": "1.2.3"', '"b": "7.0.3"', 'wait(30)', 'retry(30)', 'on = true', 'go = true', 'a and b', 'c and d', 'old(x)', 'old(y)', 'Left.a', 'Left.b'];
-+		const after = ['"a": "1.2.4"', '"b": "7.0.4"', 'wait(90)', 'retry(90)', 'on = false', 'go = false', 'a or b', 'c or d', 'fresh(x)', 'fresh(y)', 'Right.a', 'Right.b'];
++		const before = ['"a": "1.2.3"', '"b": "7.0.3"', 'wait(30)', 'retry(30)', 'on = true', 'go = true', 'a and b', 'c and d', 'old(x)', 'old(y)', 'Cat.a', 'Cat.b', 'end'];
++		const after = ['"a": "1.2.4"', '"b": "7.0.4"', 'wait(90)', 'retry(90)', 'on = false', 'go = false', 'a or b', 'c or d', 'fresh(x)', 'fresh(y)', 'Dog.a', 'Dog.b', 'end'];
 +		const { widget } = await showFileBelowAnother(before.join('\n'), after.join('\n'));
 +		try {
 +			const model = widget.viewModel.get()!;
 +			const folds = model.repeatedEdits;
 +			folds.toggle(true);
-+			assert.deepStrictEqual(folds.groups.get().map(g => [g.before, g.after]), [['old', 'fresh'], ['Left', 'Right']]);
-+			assert.deepStrictEqual(model.items.get()[1].diffEditorViewModel.diff.get()?.mappings.map(m => m.lineRangeMapping.modified.toString()), ['[1,9)']);
-+			assert.deepStrictEqual(folds.countFiles(folds.groups.get()[0]), { files: 1, hidden: 0 });
++			assert.deepStrictEqual(folds.groups.get().map(g => [g.before, g.after, g.locations.length, g.hidden.length]), [['old', 'fresh', 2, 1], ['Cat', 'Dog', 2, 1]]);
++			assert.deepStrictEqual(model.items.get()[1].diffEditorViewModel.visibleDiff.get()?.mappings.map(m => m.lineRangeMapping.modified.toString()), ['[1,10)', '[11,12)']);
 +			folds.showGroup(folds.groups.get()[0]);
-+			assert.deepStrictEqual(folds.groups.get().map(g => g.before), ['Left']);
++			assert.deepStrictEqual(folds.groups.get().map(g => g.before), ['Cat']);
 +			folds.showGroup(folds.groups.get()[0]);
 +			assert.strictEqual(folds.groups.get().length, 0);
 +		} finally {
@@ -902,66 +1118,53 @@ index 27c333ca..f354bc60 100644
 +		}
 +	});
 +
-+	test('a completely folded file remains available for reveal and unfolds without losing edits', async () => {
-+		const { widget, resource } = await showFileBelowAnother("import 'old';\nuse('old');", "import 'new';\nuse('new');");
++	test('a file with nothing but renames keeps its place and one of them, and a jump shows the rest', async () => {
++		const { widget, resource } = await showFileBelowAnother("import 'old';\nuse('old');\nend", "import 'fresh';\nuse('fresh');\nend");
 +		try {
-+			const model = widget.viewModel.get()!;
-+			const folds = model.repeatedEdits;
++			const folds = widget.viewModel.get()!.repeatedEdits;
 +			folds.toggle();
-+			assert.deepStrictEqual([model.items.get().length, model.displayedItems.get().length, folds.groups.get()[0].locations.length], [2, 1, 2]);
-+			assert.strictEqual(widget.getLayoutDebugState().get().items.length, 1);
-+			assert.strictEqual(widget.tryGetCodeEditor(resource.modified), undefined);
-+			widget.reveal(resource, { range: new Range(2, 6, 2, 9), side: 'modified', highlight: false });
-+			assert.deepStrictEqual([model.displayedItems.get().length, folds.groups.get().length], [2, 0]);
-+			folds.toggle();
-+			folds.toggle();
-+			assert.strictEqual(model.displayedItems.get().length, 2);
++			assert.deepStrictEqual(folds.groups.get()[0].hidden.map(l => l.modified), [2]);
++			assert.strictEqual(widget.getLayoutDebugState().get().items.length, 2);
++			assert.ok(widget.tryGetCodeEditor(resource.modified));
++			widget.reveal(resource, { range: new Range(2, 6, 2, 11), side: 'modified', highlight: false });
++			assert.strictEqual(folds.groups.get().length, 0);
 +		} finally {
 +			widget.setViewModel(undefined);
 +		}
 +	});
 +
 +	test('preview leaves layout intact and a subsequent fold rechecks edited matches', async () => {
-+		const { widget, resource } = await showFileBelowAnother("one('b');\ntwo('b');", "one('c');\ntwo('c');");
++		const { widget, resource } = await showFileBelowAnother("one('old');\ntwo('old');\nend", "one('fresh');\ntwo('fresh');\nend");
 +		try {
-+			const model = widget.viewModel.get()!;
-+			const folds = model.repeatedEdits;
-+			assert.strictEqual(folds.preview()?.locations.length, 3);
++			const folds = widget.viewModel.get()!.repeatedEdits;
++			assert.strictEqual(folds.preview()?.hidden.length, 1);
 +			assert.strictEqual(folds.groups.get().length, 0);
-+			assert.strictEqual(model.displayedItems.get().length, 2);
 +			widget.tryGetCodeEditor(resource.modified)!.editor.getModel()!.setValue("one('different');");
 +			assert.strictEqual(folds.toggle(), false);
-+			assert.strictEqual(model.displayedItems.get().length, 2);
 +		} finally {
 +			widget.setViewModel(undefined);
 +		}
 +	});
 +
-+	test('counts only active replacements and drops stale folds when a file returns', async () => {
-+		// The first file in the fixture also replaces b with c, but has no other change.
-+		const { widget, resource } = await showFileBelowAnother("one('b');\ntwo('b');\nlast()", "one('c');\ntwo('c');\nlast(true)");
++	test('drops stale folds when a file returns', async () => {
++		const { widget, resource } = await showFileBelowAnother("one('old');\ntwo('old');\nlast()\nend", "one('fresh');\ntwo('fresh');\nlast(true)\nend");
 +		try {
 +			const model = widget.viewModel.get()!;
 +			const [first, second] = model.items.get();
 +			const editor = widget.tryGetCodeEditor(resource.modified)!.editor;
 +			const folds = model.repeatedEdits;
 +			folds.toggle();
-+			assert.strictEqual(folds.groups.get()[0].locations.length, 3);
-+			assert.strictEqual(model.displayedItems.get()[0], second);
-+			assert.strictEqual(second.isFirstDisplayed.get(), true);
-+			assert.strictEqual(widget.getLayoutDebugState().get().items.length, 1);
++			assert.strictEqual(second.diffEditorViewModel.presentation.get()?.lines.length, 1);
 +
 +			// Exercise the real layer filter when installed, including a retained binding.
 +			if ('setItemFilter' in model && typeof model.setItemFilter === 'function') {
 +				model.setItemFilter((item: typeof first) => item === first, [second]);
 +				assert.strictEqual(folds.groups.get().length, 0);
-+				assert.strictEqual(model.displayedItems.get()[0], first);
 +				assert.strictEqual(second.diffEditorViewModel.presentation.get(), undefined);
 +				assert.strictEqual(widget.tryGetCodeEditor(resource.modified), undefined);
 +				model.setItemFilter((item: typeof first) => item === second, [first]);
 +				assert.strictEqual(widget.tryGetCodeEditor(resource.modified)!.editor, editor);
-+				assert.strictEqual(folds.groups.get()[0].locations.length, 2);
-+				assert.strictEqual(second.diffEditorViewModel.presentation.get()?.lines.length, 2);
++				assert.strictEqual(second.diffEditorViewModel.presentation.get()?.lines.length, 1);
 +				model.setItemFilter((item: typeof first) => item === first, [second]);
 +			}
 +			editor.getModel()!.applyEdits([{ range: new Range(1, 1, 1, 1), text: 'x' }]);
@@ -979,12 +1182,178 @@ index 27c333ca..f354bc60 100644
  	test('uses closed variant configurations', () => {
  		assert.deepStrictEqual({
  			variants: multiDiffEditorVariants,
+diff --git a/src/vs/editor/test/browser/widget/repeatedEditFolding.test.ts b/src/vs/editor/test/browser/widget/repeatedEditFolding.test.ts
+new file mode 100644
+index 00000000..b0b269ff
+--- /dev/null
++++ b/src/vs/editor/test/browser/widget/repeatedEditFolding.test.ts
+@@ -0,0 +1,160 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import assert from 'assert';
++import { renderLabelWithIcons } from '../../../../base/browser/ui/iconLabel/iconLabels.js';
++import { constObservable, observableValue } from '../../../../base/common/observable.js';
++import { URI } from '../../../../base/common/uri.js';
++import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../base/test/common/utils.js';
++import { DiffMapping, DiffState } from '../../../browser/widget/diffEditor/diffEditorViewModel.js';
++import type { DocumentDiffItemViewModel, MultiDiffEditorViewModel } from '../../../browser/widget/multiDiffEditor/multiDiffEditorViewModel.js';
++import { RepeatedEditFolding } from '../../../browser/widget/multiDiffEditor/repeatedEditFolding.js';
++import { nearestLineOutside, withoutIcons } from '../../../browser/widget/multiDiffEditor/repeatedEdits.js';
++import { LineRange } from '../../../common/core/ranges/lineRange.js';
++import { linesDiffComputers } from '../../../common/diff/linesDiffComputers.js';
++import { ITextModel } from '../../../common/model.js';
++
++suite('Folding a repeated rename', () => {
++	const store = ensureNoDisposablesAreLeakedInTestSuite();
++
++	type File = readonly [before: readonly string[], after: readonly string[]];
++
++	/** Only the text, the diff and the observables are used. */
++	function open(files: readonly File[], readOnly = false) {
++		const model = (lines: readonly string[]) => ({ getLineCount: () => lines.length, getLineContent: (n: number) => lines[n - 1] }) as Partial<ITextModel> as ITextModel;
++		const items = files.map(([before, after], i) => {
++			const { changes } = linesDiffComputers.getDefault().computeDiff([...before], [...after], { ignoreTrimWhitespace: false, maxComputationTimeMs: 0, computeMoves: false });
++			return {
++				isBinary: false, isAlive: constObservable(true), documentDiffItem: { options: { readOnly } },
++				originalUri: URI.file('/a/' + i), modifiedUri: URI.file('/b/' + i),
++				diffEditorViewModel: {
++					model: { original: model(before), modified: model(after) }, isDiffUpToDate: constObservable(true),
++					diff: constObservable(new DiffState(changes.map(c => new DiffMapping(c)), [], false, false)),
++					presentation: observableValue('presentation', undefined),
++				}
++			} as Partial<DocumentDiffItemViewModel> as DocumentDiffItemViewModel;
++		});
++		const folds = store.add(new RepeatedEditFolding({ items: constObservable(items) } as Partial<MultiDiffEditorViewModel> as MultiDiffEditorViewModel));
++		const hidden = () => items.map(item => item.diffEditorViewModel.presentation.get()?.lines.map(line => line.modified) ?? []);
++		return { items, folds, hidden };
++	}
++
++	const rename = (count: number, start = 0): File => [
++		[...Array.from({ length: count }, (_, i) => `old(${start + i});`), ''], [...Array.from({ length: count }, (_, i) => `fresh(${start + i});`), '']
++	];
++	const beside = ([before, after]: File, a: string, b: string): File => [[...before.slice(0, -1), a, ''], [...after.slice(0, -1), b, '']];
++
++	test('keeps the first rename and one change in every file', () => {
++		const { folds, hidden, items } = open([rename(1), rename(1, 5), beside(rename(3, 10), 'price', 'price-1'), rename(2, 20)]);
++		assert.strictEqual(folds.toggle(), true);
++		assert.deepStrictEqual(hidden(), [[], [], [1, 2, 3], [2]]);
++		const [group] = folds.groups.get();
++		assert.deepStrictEqual([group.before, group.after, group.locations.length, group.hidden.length], ['old', 'fresh', 7, 4]);
++		assert.ok(items.every(item => (item.diffEditorViewModel.presentation.get()?.diff ?? item.diffEditorViewModel.diff.get())!.mappings.length > 0));
++		folds.toggle();
++		assert.deepStrictEqual([folds.groups.get(), hidden()], [[], [[], [], [], []]]);
++	});
++
++	test('offers nothing when every rename has to stay', () => {
++		const { folds } = open([rename(1), rename(1, 5)]);
++		assert.deepStrictEqual([folds.preview(), folds.toggle(), folds.toggle(true), folds.groups.get()], [undefined, false, false, []]);
++		// Git would act on this block as a whole, and there is no line outside it for the cursor.
++		const block: File = [['old(1);', 'old(2);', 'old(3);'], ['fresh(1);', 'fresh(2);', 'fresh(3);']];
++		assert.deepStrictEqual([open([block]).folds.toggle(), open([block], true).folds.toggle()], [false, true]);
++	});
++
++	test('a selection in an editable block with folded lines is guarded', () => {
++		const file: File = [['one', 'old(1);', 'pay(price);', 'old(2);', 'two', 'three', 'four', 'last(1);', ''], ['one', 'fresh(1);', 'pay(price-1);', 'fresh(2);', 'two', 'three', 'four', 'last(2);', '']];
++		const guarded = (readOnly: boolean) => {
++			const { folds, items } = open([file], readOnly);
++			folds.toggle();
++			return items[0].diffEditorViewModel.presentation.get()!.guarded.modified.map(range => range.toString());
++		};
++		assert.deepStrictEqual([guarded(false), guarded(true)], [['[2,5)'], ['[4,5)']]);
++		assert.deepStrictEqual([3, 1, 6].map(line => nearestLineOutside(line, [new LineRange(2, 5)], 9)), [1, 1, 6]);
++		assert.deepStrictEqual([nearestLineOutside(1, [new LineRange(1, 3)], 9), nearestLineOutside(1, [new LineRange(1, 10)], 9)], [3, undefined]);
++	});
++
++	test('shows code such as $(CXX) as text', () => {
++		for (const code of ['$(CXX) -c $(SRC)', '\\$(CXX)', '$(sync~spin)', 'plain']) {
++			const shown = renderLabelWithIcons(withoutIcons(code));
++			assert.strictEqual(shown.join('').replaceAll('\u200b', ''), code);
++		}
++	});
++
++	/** Says the same as the rule, but reads the whole line as words and shares no code with it. */
++	function mayHide(a: string, b: string): boolean {
++		const words = (line: string) => line.match(/[A-Za-z0-9_]+|[^A-Za-z0-9_]/g) ?? [];
++		const [x, y] = [words(a), words(b)];
++		const at = x.findIndex((word, i) => word !== y[i]);
++		if (x.length !== y.length || at < 0 || x.some((word, i) => i !== at && word !== y[i])) {
++			return false;
++		}
++		const [from, to, previous] = [x[at], y[at], x[at - 1] ?? ''];
++		return [from, to].every(word => word.length >= 3 && /^[A-Za-z_]\w*$/.test(word) && !['true', 'false', 'const', 'let', 'private', 'public', 'allow', 'deny', 'await', 'void'].includes(word)
++			&& !/^([0-9a-f]{6,}|[0-9a-f]*\d[0-9a-f]*)$/.test(word) && x.filter(other => other === word).length + y.filter(other => other === word).length === 1)
++			&& !(/^[0-9a-f]+$/.test(from) && /^[0-9a-f]+$/.test(to))
++			&& from.split(/[^0-9]*/).join('') === to.split(/[^0-9]*/).join('')
++			&& !['-', '#', '&', '%', '$', '\\'].includes(previous) && x[at + 1] !== '$' && !(x[at + 1] === '-' && /\w/.test(x[at + 2] ?? ''));
++	}
++
++	test('hides only what an independent reading of the rule allows', () => {
++		let seed = 11944;
++		const random = (n: number) => (seed = (seed * 48271) % 2147483647) % n;
++		const pick = <T>(list: readonly T[]) => list[random(list.length)];
++		const plain = ['old', 'fresh', 'owner', 'user', 'item2', 'entry2'];
++		const names = [...plain, 'ES2020', 'ES2022', 'node16', 'node20', 'TLSv1_2', 'TLSv1_0', 'true', 'false', 'const', 'let', 'private', 'public',
++			'allow', 'deny', 'await', 'void', 'abcdef1', 'fedcba1', 'deadbeef', 'cafebabe', 'fff', 'eee', 'id', 'x', 'eq', 'ne'];
++		const marks = ['', '', '', '', ' ', '(', '.', '-', '#', '&', '%', '$', '\\', '"'];
++		let total = 0;
++		for (let round = 0; round < 1500; round++) {
++			// The same swap, over and over, between lines that change in other ways or not at all.
++			const swaps = [[pick(plain), pick(plain)], [pick(names), pick(names)]];
++			const files = Array.from({ length: 1 + random(3) }, (): File => {
++				const before: string[] = [];
++				const after: string[] = [];
++				for (let n = 1 + random(9); n > 0; n--) {
++					const [from, to] = pick(swaps);
++					const [start, end] = random(2) ? ['call(', ')'] : [pick(marks), pick(marks)];
++					const rest = pick(['', '', '', '', '', ' ' + pick(names), ' ' + from, ' ' + to]);
++					const line = (name: string) => start + name + end + rest;
++					switch (random(8)) {
++						case 0: before.push('same ' + n); after.push('same ' + n); break;
++						case 1: after.push('added ' + n); break;
++						case 2: before.push('removed ' + n); break;
++						case 3: before.push(line(from)); after.push(line(to) + '-1'); break;
++						default: before.push(line(from)); after.push(line(to));
++					}
++				}
++				return [[...before, ''], [...after, '']];
++			});
++			const { folds, items } = open(files, round % 2 === 0);
++			folds.toggle(true);
++			const lines = items.map(item => item.diffEditorViewModel.presentation.get()?.lines ?? []);
++			lines.forEach((pairs, i) => {
++				const [before, after] = files[i];
++				const vm = items[i].diffEditorViewModel;
++				for (const { original, modified } of pairs) {
++					assert.ok(mayHide(before[original - 1], after[modified - 1]), before[original - 1] + ' > ' + after[modified - 1]);
++				}
++				// Every other changed line is still drawn, exactly once, and the whole diff is untouched.
++				const drawn = (vm.presentation.get()?.diff ?? vm.diff.get()!).mappings.map(m => m.lineRangeMapping);
++				const whole = vm.diff.get()!.mappings.map(m => m.lineRangeMapping);
++				for (const side of ['original', 'modified'] as const) {
++					const numbers = (ranges: readonly LineRange[]) => ranges.flatMap(range => range.mapToLineArray(n => n));
++					assert.deepStrictEqual([...numbers(drawn.map(m => m[side])), ...pairs.map(pair => pair[side])].sort((a, b) => a - b), numbers(whole.map(m => m[side])));
++				}
++				assert.ok(!pairs.length || drawn.length && pairs.length < Math.min(before.length, after.length));
++			});
++			for (const group of folds.groups.get()) {
++				assert.ok(!group.hidden.includes(group.locations[0]) && group.hidden.length > 0);
++			}
++			const hidden = lines.reduce((sum, pairs) => sum + pairs.length, 0);
++			assert.strictEqual(folds.groups.get().reduce((sum, group) => sum + group.hidden.length, 0), hidden);
++			total += hidden;
++		}
++		assert.ok(total > 300, 'only ' + total + ' lines were folded');
++	});
++});
 diff --git a/src/vs/editor/test/common/diff/nameReplacement.test.ts b/src/vs/editor/test/common/diff/nameReplacement.test.ts
 new file mode 100644
-index 00000000..fb63ce90
+index 00000000..d06b44a2
 --- /dev/null
 +++ b/src/vs/editor/test/common/diff/nameReplacement.test.ts
-@@ -0,0 +1,87 @@
+@@ -0,0 +1,124 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -1005,59 +1374,96 @@ index 00000000..fb63ce90
 +	test('finds one whole name, also with a shared start or end', () => {
 +		assert.deepStrictEqual([
 +			names('old(x)', 'fresh(x)'),
-+			names('const getOldValue = x', 'const getNewValue = x'),
-+			names('user.isOwner;', 'user.isMember;'),
-+			names('ptr->old_name', 'ptr->new_name'),
-+			names('`${oldName}`', '`${newName}`'),
++			names('const getOldValue = x', 'const getFreshValue = x'),
++			names('user.isOwner;', 'user.isAuthor;'),
++			names('ptr->old_name', 'ptr->fresh_name'),
 +			names('\told', '\tolder'),
++			names('load(item2)', 'load(entry2)'),
 +			names('import "@old/tools"', 'import "@fresh/tools"'),
-+			names('"\\n@old/tools"', '"\\n@fresh/tools"'),
 +			names('größe(old)', 'größe(fresh)'),
++			names('add(x)', 'plus(x)'),
 +		], [
 +			['old', 'fresh', 1],
-+			['getOldValue', 'getNewValue', 7],
-+			['isOwner', 'isMember', 6],
-+			['old_name', 'new_name', 6],
-+			['oldName', 'newName', 4],
++			['getOldValue', 'getFreshValue', 7],
++			['isOwner', 'isAuthor', 6],
++			['old_name', 'fresh_name', 6],
 +			['old', 'older', 2],
++			['item2', 'entry2', 6],
 +			['@old/', '@fresh/', 9],
-+			['@old/', '@fresh/', 4],
 +			['old', 'fresh', 7],
++			['add', 'plus', 1],
 +		]);
 +	});
 +
 +	for (const [reason, pairs] of Object.entries<[string, string][]>({
 +		'something other than a name changed': [
 +			['checkPermission(user);', '//checkPermission(user);'],
-+			['ok?true:false', 'ok?false:true'],
 +			['total(price)', 'total(price-1)'],
 +			['total(price)', 'total(-price)'],
 +			['total(price)', 'total(price.net)'],
 +			['pkg@1.0', 'lib@2.0'],
-+			['a.b', 'a/b'],
-+			['old(old)', 'fresh(fresh)'],
++			['old.name', 'old/name'],
 +			['old(x)', 'fresh(x) '],
 +		],
-+		'a value changed': [
++		'the name is short': [['id(x)', 'key(x)'], ['key(x)', 'id(x)'], ['rm -r dir', 'rm -f dir']],
++		'a number or version changed': [
++			['target: ES2020', 'target: ES2022'],
++			['runs-on: node16', 'runs-on: node20'],
++			['min = TLSv1_2', 'min = TLSv1_0'],
++			['item2', 'entry'],
++			['x = 1.abc', 'x = 1.xyz'],
++		],
++		'an operator, value, keyword or permission changed': [
++			['[ $a -eq 1 ]', '[ $a -ne 1 ]'],
++			['[ $a -lt 1 ]', '[ $a -gt 1 ]'],
++			['a &lt; b', 'a &gt; b'],
++			['ok?true:false', 'ok?false:true'],
 +			['go = true', 'go = false'],
-+			['a and b', 'a or b'],
-+			['v1', 'v2'],
-+			['x = 1.a', 'x = 1.b'],
++			['where a and b', 'where a not b'],
++			['const count', 'let count'],
++			['await save()', 'void save()'],
++			['private save()', 'public save()'],
++			['effect: Allow', 'effect: Deny'],
++			['role: admin', 'role: member'],
++			['user.canRead', 'user.canWrite'],
++			['ALLOW_LIST', 'DENY_LIST'],
++			['minPrice', 'maxPrice'],
++			['float: left', 'float: right'],
++			['int total', 'long total'],
++		],
++		'an ID or a color changed': [
++			['ref: abcdef1', 'ref: fedcba1'],
++			['ref: deadbeef', 'ref: cafebabe'],
++			['ref: deadbeef', 'ref: branch'],
++			['uses: abc', 'uses: fed'],
++			['color: #fff', 'color: #eee'],
++			['color: #red', 'color: #tan'],
++		],
++		'either name is on the line twice': [
++			['if (owner === user)', 'if (user === user)'],
++			['if (user === user)', 'if (owner === user)'],
++			['old(old)', 'fresh(fresh)'],
++			['old(fresh)', 'fresh(fresh)'],
++			['old(old.x)', 'old(fresh.x)'],
 +		],
 +		'the name could be longer than it looks': [
-+			['pre\u200Bold', 'pre\u200Bnew'],
-+			['old\u200Dx', 'new\u200Dx'],
-+			['\uFEFFold', '\uFEFFnew'],
-+			['\u{10400}old', '\u{10400}new'],
-+			['old\u{10400}', 'new\u{10400}'],
-+			['old\u0301', 'new\u0301'],
-+			['éold', 'énew'],
-+			['$old', '$new'],
-+			['old$', 'new$'],
-+			['"\\nold"', '"\\nnew"'],
-+			['old-name', 'new-name'],
-+			['name-old', 'name-new'],
-+			['react@beta', 'react@next'],
++			['pre\u200Bold', 'pre\u200Bfresh'],
++			['old\u200Dx', 'fresh\u200Dx'],
++			['\uFEFFold', '\uFEFFfresh'],
++			['\u{10400}old', '\u{10400}fresh'],
++			['old\u{10400}', 'fresh\u{10400}'],
++			['old\u0301', 'fresh\u0301'],
++			['éold', 'éfresh'],
++			['$old', '$fresh'],
++			['old$', 'fresh$'],
++			['100%old', '100%fresh'],
++			['&old', '&fresh'],
++			['"\\nold"', '"\\nfresh"'],
++			['\\old', '\\fresh'],
++			['"\\n@old/x"', '"\\n@fresh/x"'],
++			['old-name', 'fresh-name'],
++			['name-old', 'name-fresh'],
++			['react@old', 'react@fresh'],
 +		],
 +		'a character only looks the same or is invisible': [
 +			['p\u0430y()', 'pay()'],
@@ -1282,19 +1688,6 @@ index 1be88a0f..7950b0e5 100644
  	public goToNextChange(): void {
  		this._multiDiffEditorWidget?.goToNextChange();
  	}
-diff --git a/src/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorFileList.ts b/src/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorFileList.ts
-index e1eb6d63..303b6f1f 100644
---- a/src/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorFileList.ts
-+++ b/src/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorFileList.ts
-@@ -287,7 +287,7 @@ export class MultiDiffEditorFileList extends Disposable {
- 		}));
- 		this._register(autorun(reader => this._structuralDiff.setEnabled(scmViewService.showStructuralDiff.read(reader))));
- 
--		const items = derived(this, reader => this._multiDiffEditorWidget.viewModel.read(reader)?.items.read(reader) ?? []);
-+		const items = derived(this, reader => this._multiDiffEditorWidget.viewModel.read(reader)?.displayedItems.read(reader) ?? []);
- 
- 		// The active item wins while it is on screen (e.g. a revealed file near the
- 		// end that cannot be scrolled to the top), otherwise the topmost visible item.
 diff --git a/src/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorWithFileListWidget.ts b/src/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorWithFileListWidget.ts
 index b28a9dfc..03a0a90c 100644
 --- a/src/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorWithFileListWidget.ts
@@ -1344,10 +1737,10 @@ index b28a9dfc..03a0a90c 100644
  		this._preferredFileListWidth = this._storageService.getNumber(MultiDiffEditorWithFileListWidget.FILE_LIST_WIDTH_STORAGE_KEY, StorageScope.PROFILE, MultiDiffEditorWithFileListWidget.DEFAULT_FILE_LIST_WIDTH);
 diff --git a/src/vs/workbench/contrib/multiDiffEditor/browser/repeatedEditsBar.ts b/src/vs/workbench/contrib/multiDiffEditor/browser/repeatedEditsBar.ts
 new file mode 100644
-index 00000000..b9041b77
+index 00000000..383d991b
 --- /dev/null
 +++ b/src/vs/workbench/contrib/multiDiffEditor/browser/repeatedEditsBar.ts
-@@ -0,0 +1,312 @@
+@@ -0,0 +1,341 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -1362,8 +1755,10 @@ index 00000000..b9041b77
 +import { autorun, IObservable, observableValue } from '../../../../base/common/observable.js';
 +import { basename, dirname } from '../../../../base/common/resources.js';
 +import { Range } from '../../../../editor/common/core/range.js';
++import { Selection } from '../../../../editor/common/core/selection.js';
++import { LineRange } from '../../../../editor/common/core/ranges/lineRange.js';
 +import { MultiDiffEditorWidget } from '../../../../editor/browser/widget/multiDiffEditor/multiDiffEditorWidget.js';
-+import { RepeatedEdit } from '../../../../editor/browser/widget/multiDiffEditor/repeatedEdits.js';
++import { FoldedEdit, nearestLineOutside, withoutIcons } from '../../../../editor/browser/widget/multiDiffEditor/repeatedEdits.js';
 +import { CommonFindController } from '../../../../editor/contrib/find/browser/findController.js';
 +import { localize } from '../../../../nls.js';
 +import { IAccessibilityService } from '../../../../platform/accessibility/common/accessibility.js';
@@ -1435,7 +1830,7 @@ index 00000000..b9041b77
 +			// change alone must not cancel the animation that applied it.
 +			for (const item of items) {
 +				item.diffEditorViewModel.isDiffUpToDate.read(reader);
-+				item.diffEditorViewModel.unfilteredDiff.read(reader);
++				item.diffEditorViewModel.diff.read(reader);
 +			}
 +			reader.store.add(model.repeatedEdits.prepare(items, found => this._available.set(found, undefined)));
 +		}));
@@ -1485,7 +1880,7 @@ index 00000000..b9041b77
 +				this._buttons.add(button.onDidClick(() => this._pick(group, token)));
 +				const unfold = this._buttons.add(new Button(row, {
 +					secondary: true, ...defaultButtonStyles,
-+					ariaLabel: localize('unfoldRepeatedLabel', "Unfold {0} replacements of {1} with {2}", group.locations.length, group.before, group.after)
++					ariaLabel: localize('unfoldRepeatedLabel', "Unfold {0} replacements of {1} with {2}", group.hidden.length, group.before, group.after)
 +				}));
 +				unfold.element.classList.add('repeat-unfold');
 +				unfold.label = localize('unfoldRepeated', "Unfold");
@@ -1500,7 +1895,38 @@ index 00000000..b9041b77
 +				}));
 +			}
 +			this.layout(this._width, this._height);
++			this._leaveFolds();
 +		}));
++	}
++
++	/**
++	 * A cursor must not stay in folded lines, where Git commands would still act on it. The
++	 * list also sets the saved cursor when a file scrolls into view, which would unfold it.
++	 */
++	private _leaveFolds(): void {
++		for (const item of this._widget.viewModel.get()?.items.get() ?? []) {
++			const ranges = !item.isBinary && item.diffEditorViewModel.presentation.get()?.guarded.modified;
++			if (!ranges) {
++				continue;
++			}
++			const move = (selections: readonly Selection[]) => {
++				if (!selections.some(s => ranges.some(range => range.intersectsStrict(LineRange.fromRangeInclusive(s))))) {
++					return undefined;
++				}
++				const line = nearestLineOutside(selections[0].positionLineNumber, ranges, item.diffEditorViewModel.model.modified.getLineCount()) ?? 1;
++				return [new Selection(line, 1, line, 1)];
++			};
++			const data = item.lastTemplateData.get();
++			const saved = move(data.selections ?? [new Selection(1, 1, 1, 1)]);
++			if (saved) {
++				item.lastTemplateData.set({ ...data, selections: saved }, undefined);
++			}
++			const editor = item.modifiedUri && this._widget.tryGetCodeEditor(item.modifiedUri)?.editor;
++			const live = editor && move(editor.getSelections() ?? []);
++			if (live) {
++				editor.setSelections(live);
++			}
++		}
 +	}
 +
 +	bindAvailability(service: IContextKeyService, visible: IObservable<boolean>): void {
@@ -1529,12 +1955,13 @@ index 00000000..b9041b77
 +		this._widget.layout(new Dimension(width, height - rowHeight));
 +	}
 +
-+	private _render(container: HTMLElement, group: RepeatedEdit, store: DisposableStore): Button {
-+		const { files, hidden } = this._widget.viewModel.get()?.repeatedEdits.countFiles(group) ?? { files: 0, hidden: 0 };
-+		const where = files === 1 ? localize('repeatedInOneFile', "in 1 file") : localize('repeatedInFiles', "in {0} files", files);
-+		const gone = hidden === 1 ? localize('repeatedHidesOneFile', "1 file hidden") : hidden ? localize('repeatedHidesFiles', "{0} files hidden", hidden) : '';
++	private _render(container: HTMLElement, group: FoldedEdit, store: DisposableStore): Button {
++		const files = new Set(group.locations.map(location => location.item)).size;
++		const where = files === 1
++			? localize('repeatedInOneFile', "in 1 file, {0} folded", group.hidden.length)
++			: localize('repeatedInFiles', "in {0} files, {1} folded", files, group.hidden.length);
 +		const label = localize('showRepeated', "Show {0} replacements of {1} with {2}", group.locations.length, group.before, group.after)
-+			+ ', ' + where + (gone && ', ' + gone);
++			+ ', ' + where;
 +		const button = store.add(new Button(container, { ariaLabel: label, title: label }));
 +		const row = button.element;
 +		row.classList.add('repeated-edit');
@@ -1543,7 +1970,7 @@ index 00000000..b9041b77
 +		row.append(renderIcon(Codicon.arrowRight));
 +		append(row, $('span.after')).textContent = group.after;
 +		append(row, $('span.count')).textContent = localize('repeatedCount', "×{0}", group.locations.length);
-+		append(row, $('span.where')).textContent = where + (gone && ', ' + gone);
++		append(row, $('span.where')).textContent = where;
 +		return button;
 +	}
 +
@@ -1595,12 +2022,11 @@ index 00000000..b9041b77
 +			: [];
 +		const folded = model.repeatedEdits.toggle(all);
 +		if (folding && !folded) {
-+			this._notifications.status(localize('noRepeats', "No repeated edits found."), { hideAfter: 3000 });
++			this._notifications.status(localize('noRepeats', "No repeated renames to fold."), { hideAfter: 3000 });
 +			return;
 +		}
-+		const shown = model.repeatedEdits.displayedItems.get();
 +		// In a mixed file the first card can survive while every line in the viewport disappears.
-+		const projection = folded && previous && shown.includes(previous) ? previous.diffEditorViewModel.presentation.get() : undefined;
++		const projection = folded && previous && !previous.isBinary ? previous.diffEditorViewModel.presentation.get() : undefined;
 +		const firstHidden = projection?.lines.find(pair => ranges.some(r => r.startLineNumber <= pair.modified && pair.modified <= r.endLineNumber));
 +		const changes = projection?.diff.mappings;
 +		const target = firstHidden && changes && (changes.find(m => m.lineRangeMapping.modified.startLineNumber >= firstHidden.modified) ?? changes.at(-1));
@@ -1615,12 +2041,8 @@ index 00000000..b9041b77
 +				range: new Range(line, 1, line, 1),
 +				side: change.modified.isEmpty ? 'original' : 'modified', highlight: false
 +			});
-+		} else if (previous && (!shown.includes(previous) || !visible.includes(previous))) {
-+			const all = model.items.get();
-+			const next = all.slice(all.indexOf(previous)).find(item => shown.includes(item)) ?? shown.at(-1);
-+			if (next && !visible.includes(next)) {
-+				this._widget.reveal({ original: next.originalUri, modified: next.modifiedUri }, { highlight: false });
-+			}
++		} else if (previous && !visible.includes(previous)) {
++			this._widget.reveal({ original: previous.originalUri, modified: previous.modifiedUri }, { highlight: false });
 +		}
 +		if (folded) {
 +			this._rows.scrollTop = 0;
@@ -1630,16 +2052,16 @@ index 00000000..b9041b77
 +		}
 +	}
 +
-+	private async _pick(group: RepeatedEdit, token: CancellationToken): Promise<void> {
++	private async _pick(group: FoldedEdit, token: CancellationToken): Promise<void> {
 +		this._motion.clear();
 +		this._transition.reset();
 +		const model = this._widget.viewModel.get();
 +		const picks = group.locations.map(location => {
 +			const resource = location.item.modifiedUri!;
 +			return {
-+				label: basename(resource) + ':' + location.modified,
-+				description: this._labels.getUriLabel(dirname(resource), { relative: true }),
-+				detail: location.item.diffEditorViewModel.model.modified.getLineContent(location.modified).trim(),
++				label: withoutIcons(basename(resource) + ':' + location.modified),
++				description: withoutIcons(this._labels.getUriLabel(dirname(resource), { relative: true })),
++				detail: withoutIcons(location.item.diffEditorViewModel.model.modified.getLineContent(location.modified).trim()),
 +				location
 +			};
 +		});
@@ -1662,7 +2084,7 @@ index 00000000..b9041b77
 +}
 diff --git a/src/vs/workbench/contrib/multiDiffEditor/browser/repeatedEditsMotion.ts b/src/vs/workbench/contrib/multiDiffEditor/browser/repeatedEditsMotion.ts
 new file mode 100644
-index 00000000..1c388965
+index 00000000..35d5b019
 --- /dev/null
 +++ b/src/vs/workbench/contrib/multiDiffEditor/browser/repeatedEditsMotion.ts
 @@ -0,0 +1,274 @@
@@ -1675,7 +2097,7 @@ index 00000000..1c388965
 +import { DisposableStore, toDisposable } from '../../../../base/common/lifecycle.js';
 +import { ICodeEditor } from '../../../../editor/browser/editorBrowser.js';
 +import { MultiDiffEditorWidget } from '../../../../editor/browser/widget/multiDiffEditor/multiDiffEditorWidget.js';
-+import { RepeatedEdit } from '../../../../editor/browser/widget/multiDiffEditor/repeatedEdits.js';
++import { FoldedEdit } from '../../../../editor/browser/widget/multiDiffEditor/repeatedEdits.js';
 +
 +interface Row {
 +	readonly node: HTMLElement;
@@ -1687,7 +2109,7 @@ index 00000000..1c388965
 +const duration = 420;
 +
 +/** One painted viewport. Keep only text and token styles, never an editor, widget or event handler. */
-+function readRows(widget: MultiDiffEditorWidget, host: HTMLElement, group?: RepeatedEdit): Row[] {
++function readRows(widget: MultiDiffEditorWidget, host: HTMLElement, group?: FoldedEdit): Row[] {
 +	const bounds = host.getBoundingClientRect();
 +	const rows: Row[] = [];
 +	for (const item of widget.visibleDiffItems.get()) {
@@ -1703,7 +2125,7 @@ index 00000000..1c388965
 +		title.textContent = header.querySelector('.title.modified')?.textContent ?? '';
 +		title.style.height = rect.height + 'px';
 +		rows.push({ node: title, top: rect.top - bounds.top, height: rect.height });
-+		const locations = group?.locations.filter(l => l.item === item) ?? [];
++		const locations = group?.hidden.filter(l => l.item === item) ?? [];
 +		const addSide = (editor: ICodeEditor, side: 'original' | 'modified') => {
 +			const root = editor.getDomNode();
 +			const box = root?.getBoundingClientRect();
@@ -1795,14 +2217,14 @@ index 00000000..1c388965
 +}
 +
 +export class RepeatedEditsMotion {
-+	private _return?: { group: RepeatedEdit; rows: Row[]; top: number; left: number; foldedTop: number };
++	private _return?: { group: FoldedEdit; rows: Row[]; top: number; left: number; foldedTop: number };
 +
 +	reset(): void {
 +		this._return = undefined;
 +	}
 +
 +	play(store: DisposableStore, widget: MultiDiffEditorWidget, host: HTMLElement, body: HTMLElement, heading: HTMLElement,
-+		group: RepeatedEdit, folding: boolean, apply: () => void, finish: () => void): void {
++		group: FoldedEdit, folding: boolean, apply: () => void, finish: () => void): void {
 +		const win = getWindow(host);
 +		const scroll = widget.getScrollPosition();
 +		const back = !folding && this._return?.group === group && this._return.foldedTop === scroll.top
@@ -1942,7 +2364,7 @@ index 00000000..1c388965
 +}
 diff --git a/src/vs/workbench/contrib/multiDiffEditor/browser/toggleRepeatedEdits.ts b/src/vs/workbench/contrib/multiDiffEditor/browser/toggleRepeatedEdits.ts
 new file mode 100644
-index 00000000..ae2f2759
+index 00000000..bfecc930
 --- /dev/null
 +++ b/src/vs/workbench/contrib/multiDiffEditor/browser/toggleRepeatedEdits.ts
 @@ -0,0 +1,56 @@
@@ -1968,7 +2390,7 @@ index 00000000..ae2f2759
 +		const when = ActiveEditorContext.isEqualTo(MultiDiffEditor.ID);
 +		super({
 +			id: 'multiDiffEditor.toggleRepeatedEdits',
-+			title: localize2('toggleRepeatedEdits', "Fold the Boring Changes"),
++			title: localize2('toggleRepeatedEdits', "Fold the same rename"),
 +			icon: Codicon.fold,
 +			precondition: when,
 +			menu: { id: MenuId.EditorTitle, group: 'navigation', order: 99, when: ContextKeyExpr.and(when, HasRepeatedEdits) },
@@ -1989,7 +2411,7 @@ index 00000000..ae2f2759
 +	constructor() {
 +		super({
 +			id: 'multiDiffEditor.foldAllRepeatedEdits',
-+			title: localize2('foldAllRepeatedEdits', "Fold All Repeated Edits"),
++			title: localize2('foldAllRepeatedEdits', "Fold all repeated renames"),
 +			precondition: ActiveEditorContext.isEqualTo(MultiDiffEditor.ID),
 +			f1: true,
 +		});
@@ -2003,7 +2425,7 @@ index 00000000..ae2f2759
 +	}
 +});
 diff --git a/src/vs/workbench/contrib/multiDiffEditor/test/browser/multiDiffEditorWithFileList.test.ts b/src/vs/workbench/contrib/multiDiffEditor/test/browser/multiDiffEditorWithFileList.test.ts
-index 2f67ec0f..6fcd0e46 100644
+index 2f67ec0f..168352e8 100644
 --- a/src/vs/workbench/contrib/multiDiffEditor/test/browser/multiDiffEditorWithFileList.test.ts
 +++ b/src/vs/workbench/contrib/multiDiffEditor/test/browser/multiDiffEditorWithFileList.test.ts
 @@ -59,6 +59,8 @@ import { ISCMViewService } from '../../../scm/common/scm.js';
@@ -2034,7 +2456,7 @@ index 2f67ec0f..6fcd0e46 100644
 +		instantiationService.stub(IAccessibilityService, new class extends TestAccessibilityService {
 +			override isMotionReduced() { return reduced; }
 +		}());
-+		const { composite, modified, viewModel, widget } = await createStructuralDiffFileList([['/repo/b.ts', 'run(first);', 'run(second);'], ['/repo/c.ts', 'run(first);', 'run(second);']]);
++		const { composite, modified, viewModel, widget } = await createStructuralDiffFileList([['/repo/b.ts', 'run(apple);', 'run(pear);'], ['/repo/c.ts', 'run(apple);\nrun(apple);\nend', 'run(pear);\nrun(pear);\nend']]);
 +		const context = disposables.add(new ContextKeyService(instantiationService.get(IConfigurationService)));
 +		const bar = composite.repeatedEditsBar;
 +		bar.bindAvailability(context, constObservable(true));
@@ -2055,12 +2477,12 @@ index 2f67ec0f..6fcd0e46 100644
 +			reduced = true;
 +			bar.toggle();
 +			assert.ok(!motion());
-+			assert.strictEqual(viewModel.repeatedEdits.groups.get()[0].locations.length, 2);
++			assert.strictEqual(viewModel.repeatedEdits.groups.get()[0].locations.length, 3);
 +			const row = widget.getRootElement().closest('.multi-diff-editor-with-file-list-editor')!.querySelector('.repeated-row')!;
-+			assert.strictEqual(row.querySelector('.where')!.textContent, 'in 2 files, 2 files hidden');
++			assert.strictEqual(row.querySelector('.where')!.textContent, 'in 2 files, 1 folded');
 +			row.querySelector<HTMLElement>('.repeat-unfold')!.click();
 +			assert.strictEqual(viewModel.repeatedEdits.groups.get().length, 0);
-+			assert.strictEqual(viewModel.repeatedEdits.displayedItems.get().length, 3);
++			assert.strictEqual(viewModel.items.get().length, 3);
 +			reduced = false;
 +			bar.toggle();
 +			modified.setValue('different();');

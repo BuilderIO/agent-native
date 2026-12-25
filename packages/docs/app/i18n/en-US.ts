@@ -470,23 +470,13 @@ const enUS = {
       },
       "vscode-fold-repeats": {
         intro:
-          "A big rename makes hundreds of changed lines that say the same thing. Fold them into one row and read what’s left.",
+          "A big rename repeats the same change in hundreds of lines. Fold them into one row, then open it to check any of them. A rename can still change what code does.",
         requires:
           "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, Git and 12 GB free. The first install takes about 5 minutes.",
         task: "Review a large rename",
         workflow:
-          "Open a diff with several files and press Command-F7. The row shows the old text, the new text and how many lines and files it covers. Click it to look through every folded line, or choose Unfold to bring them all back.",
+          "Open a diff with several files and press Command-F7. The row shows the old name, the new name, how often and in how many files it was replaced. Click it to look through every line, or choose Unfold to bring them all back. One change stays visible in every file.",
         alt: "A VS Code comparison with 161 changed files. Lines that replace one SDK name with another fold into a single row that counts 248 of them, and the other changes stay. Then Unfold brings the lines back.",
-      },
-      "vscode-code-move": {
-        intro:
-          "Code that moved to another file looks like a big deletion and a big addition. Watch it slide to its new place, then read only what really changed.",
-        requires:
-          "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, Git and 12 GB free. The first install takes about 5 minutes.",
-        task: "Review code that moved between files",
-        workflow:
-          "Open a diff with several files and press Option-F7. The moved lines fold into a row in both files. Click a file name to go to the other end. Lines that were also edited stay visible.",
-        alt: "A VS Code comparison where a class moved to its own file. The block slides from the old file to the new one and folds into a row that says where it came from. Then the lines come back.",
       },
       "vscode-canvas": {
         requires:
@@ -705,8 +695,7 @@ const enUS = {
       "jspaint-mirror-brush": "Mirror brush",
       "jspaint-tile-preview": "Tile preview",
       "deckcraft-estimate-pacing": "Estimate pacing",
-      "vscode-fold-repeats": "Fold the Boring Changes",
-      "vscode-code-move": "Watch Code Move",
+      "vscode-fold-repeats": "Fold the same rename",
       "vscode-canvas": "Canvas",
       "deckcraft-flag-overflow": "Flag overflow",
       "wordcraft-find-repeats": "Find repeats",
@@ -820,9 +809,7 @@ const enUS = {
       "deckcraft-estimate-pacing":
         "Find slides whose notes take longer to read aloud than the slide allows.",
       "vscode-fold-repeats":
-        "Fold a replacement that repeats across a large diff into one row.",
-      "vscode-code-move":
-        "Watch moved code travel to its new file, then read only the edits.",
+        "Fold a rename that repeats across a large diff into one row.",
       "vscode-canvas": "Edit open files on cards connected by their imports.",
       "deckcraft-flag-overflow":
         "Jump to text boxes that still spill past their edges after auto-fit.",

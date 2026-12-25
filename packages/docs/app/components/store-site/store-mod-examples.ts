@@ -46,12 +46,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
   "vscode-fold-repeats": {
     heading: "Check a rename before you approve it", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Fold the rename, then click the row and type a word, such as billing. The list keeps the folded lines that have it in their file name, folder or text. Choose one to open its file with the change selected.",
-  },
-  "vscode-code-move": {
-    heading: "Find the line that changed on the way", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "Say you move a function to a new file and fix one condition in it. Press Option-F7. Longer runs of lines that stayed the same fold away, and the condition is still there to read in both files.",
+      "Fold the rename, then click the row and type a word, such as billing. The list keeps the lines that have it in their file name, folder or text. Choose one to open its file with the change selected.",
   },
   "code-server-modern-workbench": {
     intro:

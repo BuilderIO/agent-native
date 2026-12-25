@@ -457,23 +457,13 @@ const koKR = {
       },
       "vscode-fold-repeats": {
         intro:
-          "이름을 대규모로 바꾸면 같은 내용의 변경 줄이 수백 개 생깁니다. 한 줄로 접고 남은 변경만 읽으세요.",
+          "이름을 대규모로 바꾸면 같은 변경이 수백 줄에 반복됩니다. 한 줄로 접은 다음 열어서 원하는 줄을 확인하세요. 이름만 바꿔도 코드의 동작이 달라질 수 있습니다.",
         requires:
           "Mac 전용입니다. Xcode Command Line Tools, Node.js 22.18 이상, Git, 12GB의 여유 공간이 필요합니다. 첫 설치에는 약 5분이 걸립니다.",
         task: "대규모 이름 변경 검토하기",
         workflow:
-          "여러 파일이 있는 변경 내용을 열고 Command-F7을 누르세요. 접힌 줄에는 이전 텍스트, 새 텍스트, 포함된 줄과 파일 수가 표시됩니다. 클릭하면 접힌 줄을 모두 살펴볼 수 있고, Unfold를 선택하면 모두 돌아옵니다.",
+          "여러 파일이 있는 변경 내용을 열고 Command-F7을 누르세요. 접힌 줄에는 이전 텍스트, 새 텍스트, 포함된 줄과 파일 수가 표시됩니다. 클릭하면 모든 줄을 살펴볼 수 있고, Unfold를 선택하면 모두 돌아옵니다. 파일마다 변경 하나는 계속 보입니다.",
         alt: "파일 161개가 변경된 VS Code 비교 화면입니다. SDK 이름을 다른 이름으로 바꾼 줄들이 248개라고 표시된 한 줄로 접히고, 나머지 변경은 그대로 남습니다. 그런 다음 Unfold가 줄들을 되돌립니다.",
-      },
-      "vscode-code-move": {
-        intro:
-          "다른 파일로 옮긴 코드는 큰 삭제와 큰 추가처럼 보입니다. 새 자리로 미끄러지듯 이동하는 모습을 본 다음 실제로 바뀐 부분만 읽으세요.",
-        requires:
-          "Mac 전용입니다. Xcode Command Line Tools, Node.js 22.18 이상, Git, 12GB의 여유 공간이 필요합니다. 첫 설치에는 약 5분이 걸립니다.",
-        task: "다른 파일로 옮겨진 코드 검토하기",
-        workflow:
-          "여러 파일이 있는 변경 내용을 열고 Option-F7을 누르세요. 옮겨진 줄은 두 파일에서 각각 한 줄로 접힙니다. 파일 이름을 클릭하면 반대쪽으로 이동합니다. 함께 수정된 줄은 계속 보입니다.",
-        alt: "클래스가 별도 파일로 옮겨진 VS Code 비교 화면입니다. 코드 블록이 이전 파일에서 새 파일로 미끄러지듯 이동하고, 어디에서 왔는지 알려 주는 한 줄로 접힙니다. 그런 다음 줄들이 돌아옵니다.",
       },
       "vscode-canvas": {
         requires:
@@ -691,8 +681,7 @@ const koKR = {
       "jspaint-mirror-brush": "미러 브러시",
       "jspaint-tile-preview": "타일 미리보기",
       "deckcraft-estimate-pacing": "발표 시간 예상",
-      "vscode-fold-repeats": "반복되는 변경 접기",
-      "vscode-code-move": "코드 이동 보기",
+      "vscode-fold-repeats": "같은 이름 변경 접기",
       "vscode-canvas": "캔버스",
       "deckcraft-flag-overflow": "넘친 텍스트 표시",
       "wordcraft-find-repeats": "중복 단락 찾기",
@@ -806,9 +795,7 @@ const koKR = {
       "deckcraft-estimate-pacing":
         "노트를 소리 내어 읽는 시간이 슬라이드에 정해진 시간보다 긴 슬라이드를 찾으세요.",
       "vscode-fold-repeats":
-        "큰 변경 내용에서 반복되는 바꾸기를 한 줄로 접습니다.",
-      "vscode-code-move":
-        "옮겨진 코드가 새 파일로 이동하는 모습을 보고 수정된 부분만 읽으세요.",
+        "큰 변경 내용에서 반복되는 이름 변경을 한 줄로 접습니다.",
       "vscode-canvas":
         "열린 파일을 카드에서 편집하고 가져오기 관계를 연결선으로 확인하세요.",
       "deckcraft-flag-overflow":
