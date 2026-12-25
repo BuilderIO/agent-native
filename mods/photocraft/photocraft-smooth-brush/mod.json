@@ -9,6 +9,7 @@
   "version": 1,
   "defaultOn": false,
   "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
   "author": "Agent Native",
   "kind": "source",
   "metadata": {
