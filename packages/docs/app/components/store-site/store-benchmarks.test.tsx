@@ -1001,6 +1001,24 @@ it("shows fewer bars where their names would not fit", () => {
   expect(chart(view)).toEqual(all.slice(9, 18));
 });
 
+it("lets a long name in the chart break before an inner capital", () => {
+  const view = show(
+    <Ranking
+      rows={benchmarkRows()
+        .map(guideScore)
+        .filter(({ app }) => app === "muCommander")}
+      notes={[]}
+    >
+      {null}
+    </Ranking>,
+  );
+  const name = view
+    .getByRole("link", { name: /^muCommander · / })
+    .querySelector("[title]");
+  expect(name?.innerHTML).toBe("mu<wbr>Commander");
+  expect(name?.textContent).toBe("muCommander");
+});
+
 it("starts the chart over after another filter or weight", () => {
   const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
   const top = () =>

@@ -269,10 +269,19 @@ export function Ranking({
                   <span className="flex w-28 shrink-0 items-center gap-2 md:order-last md:mt-3 md:w-full md:flex-col md:gap-1">
                     <AppIcon app={r.icon} size={22} />
                     <span
-                      className="line-clamp-2 max-w-full min-w-0 leading-tight group-hover:underline md:min-h-[2lh] md:text-center md:text-[11px]"
+                      className="line-clamp-3 max-w-full min-w-0 leading-tight group-hover:underline md:min-h-[3lh] md:text-center md:text-[11px]"
                       title={r.app}
                     >
-                      {r.app}
+                      {/* A name too long for its line breaks before an inner capital. */}
+                      {r.app
+                        .replace(/([a-z])(?=[A-Z])/g, "$1\n")
+                        .split("\n")
+                        .map((part, i) => (
+                          <Fragment key={i}>
+                            {i > 0 && <wbr />}
+                            {part}
+                          </Fragment>
+                        ))}
                     </span>
                   </span>
                   <span className="flex h-3 w-full md:h-[190px] md:max-w-11 md:flex-col-reverse">
