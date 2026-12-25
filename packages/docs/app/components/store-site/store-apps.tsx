@@ -450,7 +450,8 @@ export function AppDetail({ app }: { app: App }) {
   const alternative = (editorial || customIntro) && listing?.alternative;
   const intro = alternative || comparison ? summary : undefined;
   const description =
-    editorial ?? (listing ? [customIntro ?? listing.overview] : []);
+    editorial ??
+    (listing ? (customIntro ?? listing.overview).split("\n\n") : []);
 
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">

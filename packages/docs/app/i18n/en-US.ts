@@ -703,6 +703,10 @@ const enUS = {
           "2": "Review the outline",
         },
       },
+      lightcraft: {
+        overview:
+          "LightCraft is a free, open-source Lightroom alternative for sorting a shoot and editing photos without changing the originals. Zoom in on two frames together or flip between them with the optional Blink Compare mod to see which is sharper. You can save your picks as a PDF contact sheet with filenames, ready to print.\n\nFor RAW files or a Lightroom Classic catalog, use standalone LightCraft. Smart Collections become ordinary albums that no longer update automatically. We paused Get after the web edition crashed repeatedly on large RAW exports.",
+      },
     },
     modNames: {
       "excalidraw-run-diagram": "Run diagram",
