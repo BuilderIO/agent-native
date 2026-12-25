@@ -3325,6 +3325,111 @@
       "GitHub": 60
     }
   },
+  "Nextcloud": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "LinuxFr.org",
+        "counts": [8, 0, 6],
+        "href": "https://linuxfr.org/"
+      },
+      {
+        "label": "LowEndTalk",
+        "counts": [5, 1, 8],
+        "href": "https://lowendtalk.com/"
+      },
+      {
+        "label": "Lawrence Systems Forums",
+        "counts": [5, 0, 6],
+        "href": "https://forums.lawrencesystems.com/"
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [3, 0, 6],
+        "href": "https://forum.level1techs.com/"
+      },
+      {
+        "label": "Forum Zaclys",
+        "counts": [2, 0, 3],
+        "href": "https://forum.zaclys.com/"
+      },
+      {
+        "label": "ServeTheHome",
+        "counts": [2, 0, 3],
+        "href": "https://forums.servethehome.com/"
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [3, 0, 0],
+        "href": "https://talk.macpowerusers.com/"
+      },
+      {
+        "label": "netcup Forum",
+        "counts": [2, 0, 1],
+        "href": "https://forum.netcup.de/"
+      },
+      {
+        "label": "ZimaSpace Community",
+        "counts": [2, 0, 1],
+        "href": "https://community.zimaspace.com/"
+      },
+      {
+        "label": "Forum des NAS",
+        "counts": [1, 0, 1],
+        "href": "https://www.forum-nas.fr/"
+      },
+      {
+        "label": "Linus Tech Tips Forum",
+        "counts": [2, 0, 0],
+        "href": "https://linustechtips.com/"
+      },
+      {
+        "label": "Linux Containers Forum",
+        "counts": [1, 0, 1],
+        "href": "https://discuss.linuxcontainers.org/"
+      },
+      {
+        "label": "Linux.org",
+        "counts": [1, 1, 0],
+        "href": "https://www.linux.org/forums/"
+      },
+      {
+        "label": "Armbian Forum",
+        "counts": [1, 0, 0],
+        "href": "https://forum.armbian.com/"
+      },
+      {
+        "label": "Cameraderie",
+        "counts": [1, 0, 0],
+        "href": "https://cameraderie.org/"
+      },
+      {
+        "label": "Elektronauts",
+        "counts": [0, 0, 1],
+        "href": "https://www.elektronauts.com/"
+      },
+      {
+        "label": "Enseignants du primaire",
+        "counts": [1, 0, 0],
+        "href": "https://forums-enseignants-du-primaire.com/forum/70-linformatique/"
+      },
+      {
+        "label": "Ghost Forum",
+        "counts": [0, 0, 1],
+        "href": "https://forum.ghost.org/"
+      },
+      {
+        "label": "Lowyat.NET",
+        "counts": [0, 1, 0],
+        "href": "https://forum.lowyat.net/"
+      },
+      {
+        "label": "Talk Photography",
+        "counts": [1, 0, 0],
+        "href": "https://www.talkphotography.co.uk/"
+      }
+    ]
+  },
   "NoteCraft": {
     "finalCheck": true,
     "sources": [],
@@ -4589,6 +4694,96 @@
       "GitHub": 27
     }
   },
+  "Thunderbird": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Talk Photography",
+        "counts": [15, 0, 2],
+        "href": "https://www.talkphotography.co.uk/"
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [11, 0, 4],
+        "href": "https://talk.macpowerusers.com/"
+      },
+      {
+        "label": "LinuxFr.org",
+        "counts": [0, 1, 9],
+        "href": "https://linuxfr.org/"
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [5, 1, 3],
+        "href": "https://forum.level1techs.com/"
+      },
+      {
+        "label": "Linux.org",
+        "counts": [3, 1, 4],
+        "href": "https://www.linux.org/forums/"
+      },
+      {
+        "label": "Fedora Discussion",
+        "counts": [3, 0, 2],
+        "href": "https://discussion.fedoraproject.org/"
+      },
+      {
+        "label": "Enseignants du primaire",
+        "counts": [1, 0, 2],
+        "href": "https://forums-enseignants-du-primaire.com/forum/70-linformatique/"
+      },
+      {
+        "label": "KaOS Forum",
+        "counts": [0, 0, 3],
+        "href": "https://forum.kaosx.us/"
+      },
+      {
+        "label": "Apache OpenOffice Forum",
+        "counts": [1, 0, 1],
+        "href": "https://forum.openoffice.org/"
+      },
+      {
+        "label": "Dev1Galaxy",
+        "counts": [0, 0, 2],
+        "href": "https://dev1galaxy.org/"
+      },
+      {
+        "label": "Eileen's Lounge",
+        "counts": [1, 1, 0],
+        "href": "https://www.eileenslounge.com/"
+      },
+      {
+        "label": "Fedora-Fr Forums",
+        "counts": [2, 0, 0],
+        "href": "https://forums.fedora-fr.org/"
+      },
+      {
+        "label": "Linux.fi",
+        "counts": [0, 0, 2],
+        "href": "https://foorumi.linux.fi/"
+      },
+      {
+        "label": "LowEndTalk",
+        "counts": [2, 0, 0],
+        "href": "https://lowendtalk.com/"
+      },
+      {
+        "label": "Forum Zaclys",
+        "counts": [1, 0, 0],
+        "href": "https://forum.zaclys.com/"
+      },
+      {
+        "label": "GhostBSD Forums",
+        "counts": [0, 0, 1],
+        "href": "https://forums.ghostbsd.org/"
+      },
+      {
+        "label": "GIMP Forum",
+        "counts": [0, 0, 1],
+        "href": "https://www.gimp-forum.net/"
+      }
+    ]
+  },
   "TinyPNG": {
     "finalCheck": true,
     "sources": [
@@ -5092,6 +5287,86 @@
         "label": "Sublime Forum",
         "counts": [1, 0, 0],
         "href": "https://forum.sublimetext.com/"
+      }
+    ]
+  },
+  "darktable": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Cameraderie",
+        "counts": [6, 2, 10],
+        "href": "https://cameraderie.org/"
+      },
+      {
+        "label": "Talk Photography",
+        "counts": [3, 3, 2],
+        "href": "https://www.talkphotography.co.uk/"
+      },
+      {
+        "label": "The Photo Forum",
+        "counts": [3, 1, 1],
+        "href": "https://www.thephotoforum.com/"
+      },
+      {
+        "label": "Alphashooters",
+        "counts": [3, 0, 1],
+        "href": "https://www.alphashooters.com/community/"
+      },
+      {
+        "label": "Kameralaukku",
+        "counts": [2, 1, 1],
+        "href": "https://foorumi.kameralaukku.com/"
+      },
+      {
+        "label": "Drehscheibe Online",
+        "counts": [2, 0, 1],
+        "href": "https://www.drehscheibe-online.de/foren/"
+      },
+      {
+        "label": "LinuxFr.org",
+        "counts": [1, 1, 1],
+        "href": "https://linuxfr.org/"
+      },
+      {
+        "label": "Pentaxiani.it",
+        "counts": [1, 0, 2],
+        "href": "https://www.pentaxiani.it/forum/"
+      },
+      {
+        "label": "Elektronauts",
+        "counts": [1, 0, 1],
+        "href": "https://www.elektronauts.com/"
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [0, 2, 0],
+        "href": "https://forum.level1techs.com/"
+      },
+      {
+        "label": "Lift Gamma Gain",
+        "counts": [0, 0, 2],
+        "href": "https://www.liftgammagain.com/forum/"
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [0, 0, 2],
+        "href": "https://talk.macpowerusers.com/"
+      },
+      {
+        "label": "Linux.org",
+        "counts": [0, 1, 0],
+        "href": "https://www.linux.org/forums/"
+      },
+      {
+        "label": "Photo4U.it",
+        "counts": [0, 1, 0],
+        "href": "https://www.photo4u.it/"
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [0, 0, 1],
+        "href": "https://talk.tidbits.com/"
       }
     ]
   },
