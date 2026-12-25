@@ -572,14 +572,16 @@ it.each([
       "/apps/mods/" + mod + "/",
     );
     const { container } = openMod(mod);
+    const host = container.querySelector("header a")?.getAttribute("href");
+    // oracle-change: the link into Desktop moved from beside Get into the Get dialog.
+    vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
+    fireEvent.click(screen.getByRole("link", { name: "store.modDetail.get" }));
     expect(
       screen
         .getByRole("link", { name: "store.openInAgentNative" })
         .getAttribute("href"),
     ).toBe("agentnative-app://store/mod/" + mod);
-    expect(container.querySelector("header a")?.getAttribute("href")).toBe(
-      "/fr-fr/apps/store/" + app + "/",
-    );
+    expect(host).toBe("/fr-fr/apps/store/" + app + "/");
   },
 );
 
@@ -739,6 +741,9 @@ it.each([
   "opens the Desktop host for mods chosen inside their app (%s)",
   (mod, path) => {
     openMod(mod);
+    // oracle-change: the link into Desktop moved from beside Get into the Get dialog.
+    vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
+    fireEvent.click(screen.getByRole("link", { name: "store.modDetail.get" }));
     expect(
       screen
         .getByRole("link", {

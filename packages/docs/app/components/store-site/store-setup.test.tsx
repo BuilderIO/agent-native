@@ -5,12 +5,15 @@ import {
   fireEvent,
   render,
   screen,
+  waitFor,
   within,
 } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
+import { modName } from "./store-mods-copy";
+import { isReleasedMod, mods } from "./store-mods-data";
 import { StoreActions, MakeModAction } from "./store-open";
 
 vi.mock("@agent-native/core/client/analytics", () => ({ trackEvent: vi.fn() }));
@@ -31,7 +34,7 @@ function show(
   ua: string,
   id = "filmcraft",
   type: "app" | "mod" = "app",
-  options: { hidePublisherLink?: boolean } = {},
+  options: { hidePublisherLink?: boolean; align?: "start" | "end" } = {},
 ) {
   vi.spyOn(navigator, "userAgent", "get").mockReturnValue(ua);
   render(
@@ -299,4 +302,112 @@ it("keeps the search destination for apps without a detail route", async () => {
     await screen.findByRole("link", { name: "Get via Agent-Native" }),
   );
   expect(find()).toBe("agentnative-app://store/?tab=apps&q=codeedit");
+});
+
+const direct = ["figcraft-classic-tools", "mail-split-pane"];
+it.each([
+  ...direct.map((id) => [
+    id,
+    "Open in Agent-Native",
+    "agentnative-app://store/mod/" + id,
+  ]),
+  [
+    "ghostty-fix-this-error",
+    "Open Ghostty",
+    "agentnative-app://store/app/ghostty",
+  ],
+  [
+    "helio-custom-scale",
+    "Find Helio in Apps & Mods",
+    "agentnative-app://store/?tab=apps&q=helio",
+  ],
+])(
+  "keeps %s selected before and after the download starts",
+  async (id, label, desktop) => {
+    vi.stubGlobal("fetch", async () => Response.json(release));
+    show("Linux x86_64", id, "mod", { hidePublisherLink: false });
+    const get = screen.getByRole("link", { name: "Get it in Agent-Native" });
+    expect(get.getAttribute("href")).toBe("/download/#store=mod/" + id);
+    expect(document.querySelector('a[href^="agentnative-app:"]')).toBeNull();
+    fireEvent.click(get);
+    const modal = within(
+      screen.getByRole("dialog", { name: "Get " + modName(id) }),
+    );
+    const open = () =>
+      modal.getByRole("link", { name: label }).getAttribute("href");
+    expect(open()).toBe(desktop);
+    expect(modal.queryByText(/standard version|^Download from/)).toBeNull();
+    const install = await modal.findByRole("link", {
+      name: "Get via Agent-Native",
+    });
+    expect(install.getAttribute("href")).toBe(release.assets[2]?.url);
+    fireEvent.click(install);
+    expect(open()).toBe(desktop);
+    expect(modal.queryByText(/^Choose Get on the/)).toBeNull();
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).toBeNull();
+    await waitFor(() => expect(document.activeElement).toBe(get));
+  },
+);
+
+it("gives every released mod the way into Desktop that fits it", () => {
+  vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
+  const kinds: Record<string, string[]> = {
+    mod: [],
+    app: [],
+    search: [],
+    terminal: [],
+    none: [],
+  };
+  for (const mod of mods.filter(isReleasedMod)) {
+    show("Macintosh; Intel Mac OS X", mod.id, "mod");
+    const get = screen.queryByRole("link", { name: "Get it in Agent-Native" });
+    if (get) fireEvent.click(get);
+    const links = document.querySelectorAll('a[href^="agentnative-app:"]');
+    const found = [...links].map(
+      (link) => link.textContent + " " + link.getAttribute("href"),
+    );
+    const store = " agentnative-app://store/";
+    const kind = !get
+      ? screen.queryByRole("button", { name: "Install from the terminal" })
+        ? "terminal"
+        : "none"
+      : found.join() === "Open in Agent-Native" + store + "mod/" + mod.id
+        ? "mod"
+        : /^Open [^,]+ agentnative-app:\/\/store\/app\/([a-z0-9-]+)$/.exec(
+              found.join(),
+            )?.[1] === mod.app
+          ? "app"
+          : /^Find [^,]+ in Apps & Mods agentnative-app:\/\/store\/\?tab=apps&q=([a-z0-9-]+)$/.exec(
+                found.join(),
+              )?.[1] === mod.app
+            ? "search"
+            : "wrong " + found.join();
+    (kinds[kind] ??= []).push(mod.id);
+    cleanup();
+  }
+  expect(
+    Object.fromEntries(
+      Object.entries(kinds).map(([kind, ids]) => [kind, ids.length]),
+    ),
+  ).toEqual({ mod: 158, app: 27, search: 6, terminal: 4, none: 4 });
+});
+
+it("puts the terminal icon before a right-aligned Get and after a left-aligned one", () => {
+  const order = () =>
+    [...document.querySelectorAll("a, button")].map((control) => [
+      control.textContent || control.getAttribute("aria-label"),
+      control.parentElement?.className,
+    ]);
+  show("Macintosh; Intel Mac OS X", "figcraft-classic-tools", "mod");
+  const get = "Get it in Agent-Native";
+  const terminal = "Install from the terminal";
+  expect(order().map(([name]) => name)).toEqual([terminal, get, terminal]);
+  expect(order()[0]?.[1]).toBe("max-sm:hidden");
+  expect(order()[2]?.[1]).toBe("sm:hidden");
+  cleanup();
+  show("Macintosh; Intel Mac OS X", "figcraft-classic-tools", "mod", {
+    align: "start",
+  });
+  expect(order().map(([name]) => name)).toEqual([get, terminal]);
 });
