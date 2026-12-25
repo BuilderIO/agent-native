@@ -262,7 +262,7 @@ export const onenoteAlternatives: AlternativesGuide = {
         {
           app: "NoteCraft",
           cells: [
-            { status: "partial", text: "5 of 5 converted in our test" },
+            { status: "partial", text: "5 of 5 converted" },
             { status: "missing", text: "No editable return found" },
             "The import reported missing pictures or files in two notebooks. In the one we opened, underlines and highlights sat about two lines above their words on both pages we checked.",
           ],

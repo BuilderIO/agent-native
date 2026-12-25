@@ -144,7 +144,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
     },
     armorpaint: {
       intro:
-        "An open source painting app that reached version 1.0 in 2026 after eight years in the making.",
+        "An open source painting app that reached version 1.0 in 2026: free if you build it from source, $19 for the ready-made app.",
       good: "**You pay once.** Its manual covers layers, masks, pen pressure and Blender files. It also describes baking the maps that drive wear and dirt, and exporting for Unreal and Unity.",
       bad: "**The free route is for people who can build software.** The code is open, but the ready-made app costs $19.",
       slides: [

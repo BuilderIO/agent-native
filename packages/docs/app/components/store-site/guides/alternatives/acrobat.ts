@@ -18,7 +18,7 @@ export const acrobatAlternatives: AlternativesGuide = {
   ],
   lead: "Acrobat Pro charges a subscription for tools like combining PDFs and blacking out names. **PdfCraft** and **ONLYOFFICE** offer both for free. Which one suits your PDFs, and what happens to the rest of the page when you remove a name?",
   overview:
-    "In Acrobat Pro and PdfCraft for Mac, the tools sit on the left and bookmarks open on the right. **Organize pages gives you a thumbnail of each page** so you can spot an upside-down scan or a duplicate. ONLYOFFICE opens PDFs in the same app as Word files, with page thumbnails on the left. Agent-Native installs PdfCraft’s web edition, which runs on your computer.",
+    "**Organize pages gives you a thumbnail of each page** in Acrobat Pro and PdfCraft for Mac, so you can spot an upside-down scan or a duplicate. ONLYOFFICE opens PDFs in the same app as Word files. Agent-Native installs PdfCraft’s web edition, which runs on your computer.",
   original: {
     intro:
       "Adobe’s paid PDF editor lets you browse a book by chapter and black out names across many pages.",

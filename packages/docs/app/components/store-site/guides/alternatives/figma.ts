@@ -144,9 +144,9 @@ export const figmaAlternatives: AlternativesGuide = {
         intro:
           "**You can start drawing in FigCraft without an account** and keep your designs on your computer.",
         good: [
-          "**You can go from sketch to handoff in one free app.** FigCraft’s documentation describes linking screens into a prototype and giving developers the sizes, colors and code.",
+          "**Sketch, prototype and developer handoff are in one free app, according to its documentation.** It describes linking screens into a prototype and giving developers the sizes, colors and code.",
           "**Try a new layout without losing the old one.** FigCraft’s documentation says you can name and keep earlier versions in the same file.",
-          "**Reuse the same button across screens.** Change the main button and its copies follow.",
+          "**Reuse the same button across screens.** According to its documentation, changing the main button updates its copies.",
         ],
         bad: [
           "**A client sees a simpler prototype.** FigCraft’s documentation says the exported web page leaves out scrolling and overlays.",
@@ -288,11 +288,11 @@ export const figmaAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Agent-Native Design, which we make, is for starting a web page or app from a description. Its documentation says an agent can turn your description into several designs, and you pick one and adjust its layers and settings. **It suits a new web page or app idea better than a drawer full of old Figma files.**",
+          "Agent-Native Design, which we make, is for starting a web page or app from a description. Its documentation says an agent can turn your description into several designs, and you pick one and adjust its layers and settings. **On paper it suits a new web page or app idea better than a drawer full of old Figma files, though we haven’t tested it.**",
         good: [
-          "**What you design already works.** Each screen is a real web page, so buttons and menus can respond, and the links between screens work when you present.",
-          "**You can point at a problem and have it fixed.** Pin a comment to a button and send it to the agent, which changes that part and replies.",
-          "**Developers start from real code.** They can copy the page’s HTML, download it or hand it to their own coding agent with a ready-made prompt.",
+          "**Screens are real web pages, according to its documentation**, so buttons and menus can respond and links between screens work when you present.",
+          "**You can point at a problem and ask the agent to fix it.** According to its documentation, you pin a comment to a button and send it to the agent, which changes that part and replies.",
+          "**Developers can start from the page’s HTML, according to its documentation.** They can copy it, download it or hand it to their own coding agent with a ready-made prompt.",
         ],
         bad: [
           "**It can’t save a Figma file.** You can export a picture format that Figma opens as editable layers, but there’s no going back and forth with a team on Figma.",
@@ -350,7 +350,7 @@ export const figmaAlternatives: AlternativesGuide = {
           app: "Agent-Native Design",
           cells: [
             { status: "missing", text: "No Figma file save" },
-            { status: "verified", text: "Working web pages" },
+            { status: "unknown", text: "Documented, untested" },
             "It exports pictures Figma can open as editable layers, not a Figma file you can send back and forth. Effects are approximated on import.",
           ],
         },

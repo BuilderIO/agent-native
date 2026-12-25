@@ -254,7 +254,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Mostly needs repair" },
             { status: "verified", text: "One file feeds all parts" },
-            "In our test 1 of 20 MusicXML scores came out right, 15 had mistakes and 4 gave no page.",
+            "Of 20 MusicXML scores, 1 came out right, 15 had mistakes and 4 gave no page.",
           ],
         },
       ],

@@ -90,7 +90,7 @@ export const figma: GuideData = {
         id: "prototypes",
         name: "Clickable prototypes",
         values: ["verified", "verified", "missing", "verified"],
-        note: "FigCraft’s documentation describes linking screens and playing a prototype. OpenPencil can’t link one screen to another yet, though a single component, such as a switch, can respond. Agent-Native Design makes working web pages, and its links between screens work when you present.",
+        note: "FigCraft’s documentation describes linking screens and playing a prototype. OpenPencil can’t link one screen to another yet, though a single component, such as a switch, can respond. Agent-Native Design makes web pages, and its documentation says links between screens work when you present.",
         sources: [
           help + "360040531773-Share-files-and-prototypes",
           figcraft + "docs/prototyping-parity.md",
@@ -174,7 +174,7 @@ export const figma: GuideData = {
         id: "own-ai",
         name: "Use your own AI account",
         values: ["unknown", "partial", "verified", "verified"],
-        note: "We couldn’t confirm whether Figma works with your own AI account. FigCraft’s desktop app connects to an AI account you already pay for. The web edition’s Agent settings opened no assistant, and connecting an account wasn’t tried. OpenPencil works with your own AI account too. Agent-Native Design’s release notes say you can use your own AI key, and you can also reach it from Claude, ChatGPT or Codex.",
+        note: "We couldn’t confirm whether Figma works with your own AI account. FigCraft’s desktop app connects to an AI account you already pay for. The web edition has no assistant behind its Agent settings, and connecting an account is untested. OpenPencil works with your own AI account too. Agent-Native Design’s release notes say you can use your own AI key, and you can also reach it from Claude, ChatGPT or Codex.",
         sources: [
           "",
           figcraft + "docs/harness.md",

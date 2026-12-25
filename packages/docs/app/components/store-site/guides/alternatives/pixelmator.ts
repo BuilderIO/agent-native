@@ -206,7 +206,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/photocraft/photocraft-cutout-box.webp",
           alt: "The owl in PhotoCraft after drawing a box around it, with background left behind the head and between the ears",
           caption:
-            "We drew a box around the owl in PhotoCraft’s Mac app. Some background stayed behind its head and between its ear tufts.",
+            "In PhotoCraft’s Mac app, a box drawn around the owl left some background behind its head and between its ear tufts.",
           width: 2000,
           height: 1250,
         },
