@@ -63,9 +63,9 @@ export const syncthing: AppGuide = {
     },
   ],
   headline: "How do I share a folder?",
-  body: "**Start with the two computers you want to connect.** Syncthing’s setup guide says to add the laptop’s device ID on the desktop and the desktop’s ID on the laptop. Share a folder from one computer, then accept it on the other and choose where to save it.\n\nOur pictures show two copies of Syncthing on one Mac, sharing three folders. We called them Studio and Laptop. Studio appears as “Studio Mac”.\n\nDropbox’s pictures show a shortcut for sending one file to a client. On a Mac, you can copy a Dropbox link from Finder. The client can open it in a browser.",
+  body: "**Start with the two computers you want to connect.** Syncthing’s setup guide says to add the laptop’s device ID on the desktop and the desktop’s ID on the laptop. Share a folder from one computer, then accept it on the other and choose where to save it.\n\nDropbox is simpler when a file has to reach a client. On a Mac, you can copy a link from Finder, and the client can open it in a browser.",
   result:
-    "A blank test JPEG and its caption matched on both copies. When we edited the caption twice and deleted the JPEG on Studio, all three changes reached Laptop.",
+    "Edits and deletions both travel. When we changed a caption and deleted a JPEG in one copy of Syncthing, both changes reached the other. We ran the two copies on one Mac, not on separate computers.",
   snag: "For someone who just wants to read a PDF, pairing devices is a lot to ask.",
   comparison: "Features",
   tradeoff:
@@ -162,7 +162,7 @@ export const syncthing: AppGuide = {
       ".",
     ],
     [
-      "Pictures: We set ignore rules for one folder on Studio Mac; the Archive subfolder and a .tmp file stayed on that copy. The three entries for Captions.txt cover the first sync and two later edits. We didn’t restore either file. We added a draft to the receive-only folder on Laptop; eleven seconds after the draft was added, it was absent from Studio.",
+      "Pictures: These show two copies of Syncthing on one Mac, called Studio (listed as Studio Mac) and Laptop. We set ignore rules for one folder on Studio Mac; the Archive subfolder and a .tmp file stayed on that copy. The three entries for Captions.txt cover the first sync and two later edits. We didn’t restore either file. We added a draft to the receive-only folder on Laptop; eleven seconds after the draft was added, it was absent from Studio.",
     ],
   ],
   credits: [
@@ -249,12 +249,12 @@ export const syncthing: AppGuide = {
         },
         {
           text: [
-            "Look at the last picture in the gallery. Syncthing counts the draft on Laptop as a local addition.",
+            "You can still add a file to that copy. Syncthing marks it as a local addition instead of sending it to your other devices.",
           ],
         },
         {
           text: [
-            "**A receive-only folder still gets deletions.** When we deleted the test JPEG on Studio, it disappeared from Laptop too. Keep a separate backup.",
+            "**A receive-only folder still gets deletions.** Delete a file on the sending device and it disappears from the receive-only copy too. Keep a separate backup.",
           ],
         },
       ],

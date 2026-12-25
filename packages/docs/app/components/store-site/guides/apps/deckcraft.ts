@@ -43,7 +43,7 @@ export const deckcraft: AppGuide = {
   headline: "What is DeckCraft like if you know PowerPoint?",
   body: "**Editing a talk feels familiar if you know PowerPoint.** The bigger differences show up when you present it.",
   result:
-    "On the Mac, we could edit headings in place and rearrange the talk in the slide sorter.",
+    "Most decks also survive the trip. Of the 19 PowerPoint files we tried in the web edition, 12 looked right in DeckCraft, and all 19 reopened in PowerPoint with our edit in place.",
   snag: "In DeckCraft for Mac, press Save often. It can recover work after a crash, but it doesn’t save as you go.",
   comparison: "Features",
   tradeoff:
@@ -116,7 +116,7 @@ export const deckcraft: AppGuide = {
       kind: "images",
       id: "presenting-with-deckcraft",
       heading: "Does DeckCraft work well for giving a presentation?",
-      body: "**Rehearse on the computer you’ll use.** DeckCraft’s documentation lists 64 animation effects and rules out WMV video. Users have reported a crash on a MacBook Pro with a Touch Bar and a video that wouldn’t start on Linux. **Check what your audience sees.** One presenter shared their notes by mistake when the two windows appeared on the same screen. Move the notes to your own screen before you start.",
+      body: "It can, but **rehearse on the computer you’ll use.** DeckCraft’s documentation lists 64 animation effects and rules out WMV video. Users have reported a crash on a MacBook Pro with a Touch Bar and a video that wouldn’t start on Linux. **Check what your audience sees.** One presenter shared their notes by mistake when the two windows appeared on the same screen. Move the notes to your own screen before you start.",
       images: [
         {
           label: "PowerPoint’s Transitions tab",
@@ -167,7 +167,7 @@ export const deckcraft: AppGuide = {
       kind: "images",
       id: "fonts-in-deckcraft",
       heading: "Does DeckCraft show fonts correctly?",
-      body: "**The edition matters.** DeckCraft for Mac uses installed fonts, though one user reported trouble with an Arabic font. DeckCraft’s documentation warns that the web edition can show boxes in place of Arabic or Hebrew letters. **Use the slide sorter to spot crowded headings**, then open those slides to check the smaller labels.",
+      body: "**It depends on the edition.** The web edition Get installs can’t use the fonts on your computer, and DeckCraft’s documentation warns that it can show boxes in place of Arabic or Hebrew letters. DeckCraft for Mac uses installed fonts, though one user reported trouble with an Arabic one. Whichever you use, look through the slide sorter for crowded headings, then open those slides to check the smaller labels.",
       images: [
         {
           label: "PowerPoint’s slide sorter",

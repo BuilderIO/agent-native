@@ -15,8 +15,8 @@ export const calendar: AppGuide = {
     intro:
       "Agent-Native Calendar is a free alpha app that sits on top of your existing Google Calendar, on the web or inside Agent-Native Desktop, so you can try mods without migrating your schedule. **We haven’t confirmed that it has a phone app, takes payments for bookings or shows calendars from outside Google.** We make Agent-Native Calendar; this page covers the newer web app, which is separate from the open-source version.",
     good: [
-      "**Keep your Google Calendar.** Designed to sync changes back to Google Calendar (not yet verified hands-on).",
-      "**Guests can pick a time.** Lists bookable hours for scheduling (not yet verified hands-on).",
+      "**Keep your Google Calendar.** The app works with the calendar you already have, so there’s nothing to move. It’s designed to save your changes back to Google, but we haven’t checked that ourselves.",
+      "**Guests can pick a time.** Agent-Native Calendar lists bookable hours for them. We haven’t tested its booking page.",
       "**Google’s app still works beside it.** Keep it on your phone, with notifications on, for your alerts.",
     ],
     bad: [
@@ -81,7 +81,7 @@ export const calendar: AppGuide = {
       kind: "images",
       id: "clashes",
       heading: "Will it show me when meetings clash?",
-      body: "The Conflict Preview mod (shown here, untested) **names the overlapping meeting and marks two later times on the same day.** Watch the caveat: it checks only your local calendar, so guests might still be busy at those suggested times, whereas Google Calendar compares guests’ shared schedules.",
+      body: "**With a mod, yes, but only on your own calendar.** Conflict Preview names the overlapping meeting and marks two later times on the same day. Your guests might still be busy then, whereas Google Calendar compares guests’ shared schedules. We haven’t tested the mod.",
       images: [
         {
           label: "Agent-Native Calendar with the Conflict Preview mod",
@@ -99,7 +99,7 @@ export const calendar: AppGuide = {
       kind: "images",
       id: "focus-time",
       heading: "Can it protect time for my own work?",
-      body: "The Focus Blocks mod (shown here, untested) suggests 90-minute focus gaps across your week. **Holding on to that time is harder:** Google’s built-in focus time can auto-decline meetings on eligible work and school accounts, and we haven’t confirmed whether Agent-Native Calendar can decline meetings for you.",
+      body: "**It can suggest the time, but may not defend it.** The Focus Blocks mod finds 90-minute gaps across your week. We haven’t tested it. On eligible work and school accounts, Google’s own focus time can decline meetings for you. We haven’t confirmed whether Agent-Native Calendar can.",
       images: [
         {
           label: "Agent-Native Calendar with the Focus Blocks mod",

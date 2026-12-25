@@ -28,7 +28,7 @@ export const gridcraft: AppGuide = {
     ],
     bad: [
       "**Deleting filtered rows can destroy data.** GridCraft’s makers say the hidden rows go too. Don’t delete rows while a filter is on.",
-      "**Saving needs some care.** One person couldn’t save a file even with Save As.",
+      "**Check every workbook you save.** Of the 20 we tried in the web version, only six kept our edit and looked right in both GridCraft and Excel. One person couldn’t save a file even with Save As.",
       "**Keep team workbooks in Excel.** GridCraft can’t run Excel macros, refresh Power Query or let two people type in one file.",
     ],
   },
@@ -36,7 +36,7 @@ export const gridcraft: AppGuide = {
   headline: "How much of your Excel habit carries over to GridCraft?",
   body: "**Conditional Formatting is right where Excel users expect it.** Files stay on your computer, and there’s no Copilot or OneDrive.",
   result:
-    "For a simple sales summary, the steps will feel familiar too. In GridCraft’s Mac app, we picked the fields for a PivotTable and got the same totals by region and month as in Excel.",
+    "A simple sales summary feels familiar too. A PivotTable in GridCraft’s Mac app gave the same totals by region and month as Excel’s.",
   snag: "Fonts are the first thing you may notice. GridCraft often shows a substitute, so text gets wider and a narrow column can fill with # signs. Try widening the column before you change the value. The font list can also miss fonts you’ve installed.",
   comparison: "Features",
   tradeoff:
@@ -49,7 +49,7 @@ export const gridcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "GridCraft handles everyday formulas such as SUM, IF and COUNTIF. **XLOOKUP found the same price in GridCraft’s Mac app and Excel.** GridCraft’s documentation lists other newer favorites too, including FILTER, UNIQUE and LET. It counts 505 of Excel’s 523 functions as working. The ones left out mostly fetch something from outside the workbook, such as STOCKHISTORY and WEBSERVICE. Python in Excel doesn’t run either.",
+            "SUM, IF and COUNTIF work, and **XLOOKUP gave the same answer in GridCraft’s Mac app as in Excel.** GridCraft’s documentation lists other newer favorites too, including FILTER, UNIQUE and LET. It counts 505 of Excel’s 523 functions as working. The ones left out mostly fetch something from outside the workbook, such as STOCKHISTORY and WEBSERVICE. Python in Excel doesn’t run either.",
           ],
         },
         {

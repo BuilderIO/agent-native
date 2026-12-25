@@ -28,12 +28,12 @@ export const designcraft: AppGuide = {
       "DesignCraft covers the occasional layout: a menu, a zine, a club newsletter, or an old InDesign booklet that needs one date changed. It’s free, but imported text can go missing without warning. Check each page against the original.",
     good: [
       "**You can reopen old work.** DesignCraft’s command-line tool opened a flyer and a leaflet saved in InDesign. Keep the originals so you can compare the text.",
-      "**Text flows between linked frames.** In the web edition, we added a line near the top of the first frame. Its last line moved into the second frame.",
+      "**Text flows between linked frames.** In the web edition, adding a line to the first frame moves the overflow into the next one.",
       "**You can use it without a subscription.** DesignCraft is free and open source. InDesign’s US annual plan costs $22.99 a month.",
     ],
     bad: [
       "**Check every heading.** A leaflet opened without its original fonts lost three headings in DesignCraft’s command-line tool. The importer also skips endnotes without warning.",
-      "**Sending work back is a gamble.** DesignCraft can't save .indd. It exports IDML for InDesign to open, but its makers say that trip isn't proven on real files.",
+      "**Sending work back is a gamble.** DesignCraft can’t save .indd. It exports IDML for InDesign to open, but only 5 of the 16 layouts we could judge came back right.",
       "**Ask your printer for a proof.** One report describes gray or brown bands in blue gradients in PDF/X-1a files. Check skies and other smooth changes of color.",
     ],
   },
@@ -117,7 +117,7 @@ export const designcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "DesignCraft reads .indd and IDML. **Compare the last line in each frame with your original.** When we used the command-line tool to open a flyer without its fonts, text no longer fit in 24 places. The importer also skips endnotes without warning.",
+            "**Yes, but compare the last line in each frame with your original.** DesignCraft reads .indd and IDML. Missing fonts are the big risk: in a flyer we opened without them, text no longer fit in 24 places. The importer also skips endnotes without warning.",
           ],
         },
       ],
@@ -141,7 +141,7 @@ export const designcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "Ask the print shop whether it takes PDF/X-1a or PDF/X-4. **The Commercial Printing preset alone doesn’t select either standard.** DesignCraft’s code shows that RGB colors in a layout or a placed PDF can fail its PDF/X-4 check. A user reported bands in blue gradients with PDF/X-1a. Ask for a proof before the full run.",
+            "Yes, but choose the format yourself. Ask the print shop whether it takes PDF/X-1a or PDF/X-4. **The Commercial Printing preset alone doesn’t select either standard.** DesignCraft’s code shows that RGB colors in a layout or a placed PDF can fail its PDF/X-4 check. A user reported bands in blue gradients with PDF/X-1a. Ask for a proof before the full run.",
           ],
         },
       ],
@@ -153,7 +153,7 @@ export const designcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. **Change a paragraph style once and every heading that uses it follows.** In the web edition, we enlarged a heading and applied the same style to a second heading. A character style let us underline just one word. Check the bottom of the page afterwards, since larger headings push the text below them down.",
+            "Yes, in the web edition. **Change a paragraph style once and every heading that uses it follows.** A character style changes just the words you choose, such as underlining one word. Check the bottom of the page afterwards, since larger headings push the text below them down.",
           ],
         },
       ],

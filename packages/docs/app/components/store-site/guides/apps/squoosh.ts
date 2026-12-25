@@ -24,7 +24,7 @@ export const squoosh: AppGuide = {
     ],
   },
   edition: "December 2026 · Squoosh web app",
-  choice: "A free, open-source picture shrinker that works in your browser",
+  choice: "A free, open-source TinyPNG alternative that works in your browser",
   reason:
     "Squoosh shows what you lose before you save, and your picture stays on your computer. One picture at a time is the price of that control.",
   slides: [clipSlide(squooshQuality), clipSlide(squooshResize)],

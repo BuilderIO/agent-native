@@ -17,7 +17,7 @@ export const zettlr: AppGuide = {
     good: [
       "**Citing a source takes a few letters.** Type @ and part of a name, pick the book, and Zettlr builds the list of references. Zettlr’s guide shows how to use a library saved from Zotero. Typora has no Zotero link of its own.",
       "**Separate chapters become one document.** Its guide says you put them in a project, choose their order and save them all as one file.",
-      "**It left our files alone.** We edited headings and saved the files on Linux; nothing else in them changed. They stay ordinary Markdown, so you can still open them in Typora.",
+      "**It leaves the rest of your file alone.** When we edited headings and saved on Linux, nothing else changed. Your files stay ordinary Markdown, so you can still open them in Typora.",
     ],
     bad: [
       "**Autosave is off at first.** A forced quit on Linux lost our unsaved sentence. Turn autosave on before you write anything.",
@@ -26,7 +26,7 @@ export const zettlr: AppGuide = {
     ],
   },
   edition: "Tested December 2026 · Zettlr 4.11.1 · On a Mac and on Linux",
-  choice: "The free app for papers, theses and books",
+  choice: "A free Typora alternative for papers, theses and books",
   reason:
     "Zettlr keeps notes, sources and chapters in one place for free. **For a thesis, paper or book, that covers citations, linked notes and exporting the whole thing as one document.**",
   window: {
@@ -104,7 +104,7 @@ export const zettlr: AppGuide = {
       kind: "images",
       id: "citations-in-zettlr",
       heading: "Does Zettlr work with Zotero?",
-      body: "Yes. **Zettlr’s guide shows how to save your Zotero library to a file and get suggestions as you type.** Zettlr lists the books you’ve cited beside your page. Its guide says the finished list appears when you export. A free Zotero add-on, Better BibTeX, can keep that file up to date if you choose “Keep updated” when you save it. We didn’t test Zotero itself. We made a file of three books and used that on Linux. Typing @ and part of a name brought up the book, and the Tab key added it. While you write, citations always look the same. Zettlr’s guide says the style your school or journal wants is applied when you export. Typora has no Zotero link of its own. People have made add-ons for that, which we haven’t tried.",
+      body: "Yes. **Zettlr’s guide shows how to save your Zotero library to a file and get suggestions as you type.** Zettlr lists the books you’ve cited beside your page. Its guide says the finished list appears when you export. A free Zotero add-on, Better BibTeX, can keep that file up to date if you choose “Keep updated” when you save it. Type @ and part of a name to bring up a book, then press Tab to add it. We tried that on Linux with a small file of books, not with Zotero itself. While you write, citations always look the same. Zettlr’s guide says the style your school or journal wants is applied when you export. Typora has no Zotero link of its own. People have made add-ons for that, which we haven’t tried.",
       images: [
         {
           label: "Zettlr on Linux, two books cited in a chapter",
@@ -127,7 +127,7 @@ export const zettlr: AppGuide = {
       kind: "images",
       id: "chapters-in-zettlr",
       heading: "Can Zettlr turn chapters into one document?",
-      body: "Yes. **Turn a folder into a project, choose the files and their order, and Zettlr exports them as one document.** Here, the folder on the left holds the four chapters of our sample guide. The outline on the right covers just the open chapter. You can keep notes and drafts in the same folder and leave them out. If you add or rename a chapter later, you have to update the list yourself. People have asked for this in Typora, and the request is still open.",
+      body: "Yes. **Turn a folder into a project, choose the files and their order, and Zettlr exports them as one document.** You can keep notes and drafts in the same folder and leave them out. If you add or rename a chapter later, you have to update the list yourself. People have asked for this in Typora, and the request is still open.",
       images: [
         {
           label: "A chapter open in Preview in Zettlr 4.11.1 on Linux",
