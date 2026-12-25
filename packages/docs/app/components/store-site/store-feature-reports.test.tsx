@@ -792,7 +792,7 @@ it.each(["photoshop", "figma", "miro", "vs-code"])(
 );
 // oracle-change: The picture-only .fig test is gone, because it says nothing about what stays editable. Nobody but Figma has a grade for .fig files.
 it.each(["FigCraft", "OpenPencil"])(
-  "leaves %s’s Compatibility ungraded until its .fig files are tested",
+  "leaves %s’s Compatibility ungraded after its .fig files were tried",
   async (name) => {
     const { benchmarkRows, guideScores } =
       await import("../../lib/store-report.server");
@@ -807,8 +807,8 @@ it.each(["FigCraft", "OpenPencil"])(
     for (const row of rows) {
       const cell = appValues(guideScore(row)).cells[1];
       ok(cell);
-      // oracle-change: File tests have a specific status until there is a result.
-      expect(gradeText(cell)).toMatch(/^(Not tested|Can’t test yet)$/);
+      // oracle-change: The .fig files have now been tried, with too few first views to grade, so the status is Not graded.
+      expect(gradeText(cell)).toMatch(/^(Not graded)$/);
     }
   },
 );
