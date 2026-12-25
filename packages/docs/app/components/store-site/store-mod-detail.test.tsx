@@ -524,6 +524,23 @@ it.each(["mail-split-pane", "mailcraft-split-inbox"])(
   },
 );
 
+it("outlines a still tile and leaves a clip alone", () => {
+  const { container } = render(
+    <MemoryRouter>
+      <ModRows
+        thumbnails
+        list={[
+          findMod("mail-split-pane"),
+          findMod("figcraft-stress-test-text"),
+        ]}
+      />
+    </MemoryRouter>,
+  );
+  const outlines = container.querySelectorAll("[data-mod-outline]");
+  expect(outlines).toHaveLength(1);
+  expect(outlines[0]?.closest("#mod-mail-split-pane")).not.toBeNull();
+});
+
 it("credits the photo under the excalidraw-dark clip", () => {
   render(
     <MemoryRouter>

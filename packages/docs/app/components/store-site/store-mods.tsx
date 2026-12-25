@@ -251,7 +251,10 @@ export function ModPreview({
   return clip && poster ? (
     <StoreVideo clip={clip} poster={poster} alt="" />
   ) : (
-    children
+    <span className="relative block">
+      {children}
+      <ModOutline src={modImage(mod)} />
+    </span>
   );
 }
 
@@ -677,7 +680,6 @@ export function ReviewMods({ appId }: { appId: string }) {
                   />
                 )}
               </ModPreview>
-              {!modVideo(mod) && <ModOutline src={modImage(mod)} />}
               <CornerBadge>
                 <AppBadge app={mod.app} size={36} />
               </CornerBadge>
