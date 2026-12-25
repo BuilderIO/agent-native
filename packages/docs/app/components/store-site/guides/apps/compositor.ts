@@ -262,7 +262,7 @@ export const compositor: AppGuide = {
       result:
         "**Proofread the end of every line before you publish.** On one poster, the last letter of a word vanished from the canvas and from the exported picture, even with the font installed. Photoshop and PhotoCraft showed the whole word, so try PhotoCraft first for a Photoshop poster with a lot of type.",
       advice:
-        "**If a letter is missing, drag the text box wider.** That brought ours back, though the word then needed centering again. It’s a quick fix on one poster and a slow one across a set.",
+        "If a letter is missing, drag the text box wider. That brought ours back, though the word then needed centering again. It’s a quick fix on one poster and a slow one across a set.",
       evidence: {
         label: "Compare the type layers and exports",
         href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/template-edits.md#type-on-the-riviera-poster",
