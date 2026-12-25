@@ -66,7 +66,7 @@ export const kdenlive: AppGuide = {
     ],
     bad: [
       "**Keep your own backup.** Some editors report crashes or choppy previews when they add effects. The manual says Kdenlive keeps older copies of your project, but keep one of your own somewhere else too.",
-      "**It’s a poor fit for shared projects.** We found no documented way to open a Premiere Pro project directly. When FilmCraft’s command-line tool opened one timeline we exported from Kdenlive as OpenTimelineIO, the titles were empty and Kdenlive had left out the color adjustments.",
+      "**It’s a poor fit for shared projects.** It can’t open a Premiere Pro project directly. When FilmCraft’s command-line tool opened one timeline we exported from Kdenlive as OpenTimelineIO, the titles were empty and Kdenlive had left out the color adjustments.",
       "**Two of its cleverest tools need setting up.** Before Kdenlive can turn speech into captions or cut a person out of a shot, its manual has you install Python, a free programming tool, and then download more on top. It gives no Python steps for the Mac.",
     ],
   },
@@ -77,10 +77,10 @@ export const kdenlive: AppGuide = {
   snag: "Older tutorials can send you to the wrong place, because Kdenlive reorganized its menus in December 2025. Look for one made since then. If you’re coming from Final Cut Pro, remember that titles and music won’t follow a shot unless you group them with it first.",
   comparison: "Features",
   tradeoff:
-    "On paper, Kdenlive matches Premiere Pro on most of the everyday list, including multicam, proxies and steadying a shaky shot. Captions made from speech and cutting out a person are there too, but you have to set them up first. **The gaps show up when other people are involved.** We found no direct import for Premiere Pro projects. Its mixer lets you set each track’s volume, but we found no way to record fader moves. Kdenlive can set a mix to the broadcast loudness standard, though we found no loudness meter to check it.",
+    "On paper, Kdenlive matches Premiere Pro on most of the everyday list, including multicam, proxies and steadying a shaky shot. Captions made from speech and cutting out a person are there too, but you have to set them up first. **The gaps show up when other people are involved.** It can’t open Premiere Pro projects. Its mixer lets you set each track’s volume, but we found no way to record fader moves. Kdenlive can set a mix to the broadcast loudness standard, though we found no loudness meter to check it.",
   notes: {
     prproj:
-      "We found no documented way to open a Premiere Pro project directly in Kdenlive.",
+      "Kdenlive 26.12.0 on Mac doesn’t support opening Premiere Pro project files (.prproj) directly.",
     exchange:
       "None of the 12 timelines we exported from Premiere came back right after a small edit in Kdenlive. Nine already looked wrong when Kdenlive opened them, and the other three only failed back in Premiere, where their shots were smaller. Check a short sequence before moving a whole project.",
     multicam:
@@ -106,10 +106,17 @@ export const kdenlive: AppGuide = {
       columns: ["Result", "What to expect"],
       rows: [
         {
-          app: "Premiere Pro project or Final Cut Pro library",
+          app: "Premiere Pro project (.prproj)",
+          cells: [
+            { status: "missing", text: "Not supported on Mac" },
+            "Kdenlive 26.12.0 refused all three published projects we tried on a Mac. Export a timeline from Premiere instead.",
+          ],
+        },
+        {
+          app: "Final Cut Pro library",
           cells: [
             { status: "unknown", text: "No documented import" },
-            "We found no documented way to open a Premiere Pro project or a Final Cut Pro library directly in Kdenlive.",
+            "We found no documented way to open a Final Cut Pro library directly in Kdenlive.",
           ],
         },
         {

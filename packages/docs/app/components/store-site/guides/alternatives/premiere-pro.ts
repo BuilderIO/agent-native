@@ -424,7 +424,7 @@ export const premiereProAlternatives: AlternativesGuide = {
         {
           app: "Kdenlive",
           cells: [
-            { status: "unknown", text: "No documented import" },
+            { status: "missing", text: "Not supported on Mac" },
             { status: "missing", text: "0 of 12 intact" },
             "Nine sequences looked wrong on arrival. The other three came back to Premiere with smaller pictures.",
           ],
