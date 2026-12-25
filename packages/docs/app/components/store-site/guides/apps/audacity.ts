@@ -23,8 +23,9 @@ export const audacity: AppGuide = {
     {
       src: "/store-preview/guides/audacity/main-audacity.webp",
       alt: "A narrated episode in Audacity 4, with a colored track each for the narrator, theme, underscore and closing music",
-      caption:
-        "Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+      credit: {
+        text: "Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+      },
     },
   ],
   verdict: {

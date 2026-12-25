@@ -3,6 +3,14 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const amplitudeAlternatives: AlternativesGuide = {
   slug: "amplitude",
+  credits: [
+    {
+      text: "PostHog funnel and dashboard pictures: PostHog’s own demo project with made-up data, on a server we ran ourselves (the self-hosted version), not PostHog Cloud. The version in our Store connects to PostHog Cloud instead.",
+    },
+    {
+      text: "Umami dashboard, funnel and sources pictures: the shop and its numbers are made up, and the visits are made up.",
+    },
+  ],
   lead: "Amplitude’s free plan covers twice as many events as **PostHog’s**, and Umami charges nothing when you run it yourself. When signups drop, which one helps you find out whether a bug got in the way?",
   overview:
     "Amplitude and PostHog show how to go from a signup chart to a recorded visit. **Amplitude can show you which step lost the most people,** and PostHog groups errors into issues your engineers can pick up. Umami has funnels, retention charts and recordings too, and you can keep them all on your own server.",
@@ -259,7 +267,7 @@ export const amplitudeAlternatives: AlternativesGuide = {
     {
       id: "umami",
       name: "Umami",
-      icon: "umami.png",
+      icon: "umami.png?v=690c9f7baf",
       href: "https://umami.is/",
       action: "Visit Umami",
     },

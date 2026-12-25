@@ -122,8 +122,11 @@ const zhCN = {
     cliSetup: "阅读技能和 CLI 指南",
     cliTerminal: "终端",
     cliSkills: "智能体技能",
-    macApp: "图中为 Mac 版 {{app}}。商店安装的是网页版。",
-    ownBuild: "这是我们自行构建并加入模组的 {{app}}，并非未经修改的下载版本。",
+    macApp: "Mac 版应用。",
+    ownBuild: "我们自行构建并加入模组的版本。",
+    ownBuildPointer:
+      "我们自行构建并加入模组的版本。片段中的指针是后期绘制的，跟随真实鼠标移动。",
+    testServer: "我们为测试搭建的完整版 Immich 服务器。部分日期是虚构的。",
     fullComparison: "查看完整对比",
     modsIntro: "你可以通过模组添加功能，或改变应用的外观和操作方式。",
     modsDescription:
@@ -331,12 +334,12 @@ const zhCN = {
         alt: "同一画框在三维视图中倾斜，图层之间留有空隙。",
       },
       "figcraft-simulate-colorblindness": {
-        task: "检查图表颜色是否仍可区分",
+        task: "检查页面中容易混淆的颜色",
         workflow:
-          "打开 View → Color vision 并选择 Deuteranopia。对比四个面板。如果看起来太相似，就加上图案或直接标签。切回 Normal 检查原始配色。",
-        alt: "Deuteranopia 预览下的每日收入图表，绿色柱子看起来变成了灰色。",
+          "打开 View → Color vision，选择 Deuteranopia。将按钮和照片与原图对比。如果某处只靠颜色突出，就加上文字标签或图标。切回 Normal 可查看原来的配色。",
+        alt: "Deuteranopia 预览下的旅行页面，红色按钮和红色花朵变成了橄榄色。",
         beforeAlt:
-          "Normal 模式下的原始每日收入图表，前半段是灰色柱子，后半段是绿色柱子。",
+          "Normal 模式下的同一旅行页面，有红色按钮、粉色的沙漠天空以及红黄相间的花朵。",
         link: "Figma 设计师使用的色觉工具",
       },
       "figcraft-stress-test-text": {
@@ -693,7 +696,7 @@ const zhCN = {
       "stackedit-check-anchors":
         "在预览中右键点击标题链接，查找失效链接并跳转到对应的 Markdown 代码。",
       "mermaid-rename-node": "重命名节点 ID 前，查看所有受影响的行。",
-      "mermaid-number-edges": "点击流程图中带编号的箭头，跳转到对应的代码行。",
+      "mermaid-number-edges": "点击流程图中箭头旁的编号，跳转到对应的代码行。",
       "plannotator-check-overlaps":
         "发送反馈前，在涉及相同文字的修改之间跳转。",
       "plannotator-check-anchors": "从无效链接直接跳到它在 Markdown 中的位置。",
@@ -963,7 +966,7 @@ const zhCN = {
       "mail-priority-inbox": "优先显示重要会话。",
       "calendar-conflict-preview":
         "查看哪些日程有冲突，并在保存前试试最多两个其他时间。",
-      "mail-split-pane": "在收件箱旁边阅读邮件。",
+      "mail-split-pane": "左侧保留收件箱，右侧阅读所选会话。",
       inbox: "查看哪些聊天需要回答、审阅计划或批准。",
       "calendar-focus-blocks": "选择需要专注多久，然后在日历中找到空闲时间。",
       "mail-compose-dock": "一边浏览收件箱，一边写草稿。",
@@ -983,7 +986,7 @@ const zhCN = {
       "lapce-review-changes": "从菜单栏逐项查看代码变更，并标记已检查的内容。",
       "openclaw-prompt-preflight": "发送提示词前，先查看其中危险命令的警告。",
       "openclaw-session-brief-export":
-        "将你的首个请求和最近的回复复制为可编辑的交接内容。",
+        "将你的首个请求和最新消息的摘录复制为可编辑的交接内容。",
       "opencode-diff-bookmarks":
         "固定 diff 块以便稍后查看，并跟踪整个工作区中已审阅的文件。",
       "zed-agent-tasks": "将所选代码连同文件名和行号一起保存，以便向助手提问。",
@@ -1014,6 +1017,7 @@ const zhCN = {
     freeAlternative: "{{product}} 的免费开源替代方案",
     terminalInstall: "从终端安装",
     getPaused: "我们正在修复 RAW 照片导致的崩溃，暂时无法获取。",
+    getPausedSaving: "我们正在修复 Mac 版应用的保存问题，暂时无法获取。",
     excalidrawIntro:
       "在共享白板上绘制流程图。添加 Tidy diagram 来对齐相连的图形，或将电子表格中的单元格粘贴为可编辑的表格。",
     otherAlternatives: "{{product}} 的其他替代方案",
@@ -1165,7 +1169,7 @@ const zhCN = {
       stackedit: "编写 Markdown 并实时预览。",
       svgedit: "绘制图标并编辑 SVG。",
       jspaint: "用经典像素画笔绘画。",
-      graphviz: "渲染 DOT 图并导出图表。",
+      graphviz: "渲染 DOT 图，边输入边查看图表。",
       memos: "在私密笔记本中快速记录。",
       "open-webui": "在私密工作区中与你连接的 AI 模型聊天。",
       zen: "基于 Firefox 的浏览器，带工作区和分屏视图。",
@@ -1284,9 +1288,9 @@ const zhCN = {
     quotes: "用户原话",
     from: "来源： {{sources}}",
     sourcesMethod: "方法与来源",
-    evidence: "查看报告",
+    evidence: "查看用户反馈",
     barPositive: "正面",
-    barMixed: "中立",
+    barMixed: "褒贬不一",
     barNegative: "负面",
     countedOne: "我们已计入一位用户的反馈。评分需要 {{reportsNeeded}} 条反馈。",
     countedMany:
@@ -4128,8 +4132,9 @@ const zhCN = {
   status: {
     notTested: "未测试",
     notGraded: "未评分",
+    notCompared: "未比较",
     cantTestYet: "尚无法测试",
-    tooFewReports: "报告太少",
+    tooFewReports: "反馈太少",
     new: "新应用",
     noDatedReleases: "无带日期的发布记录",
     couldntCheck: "无法核查",

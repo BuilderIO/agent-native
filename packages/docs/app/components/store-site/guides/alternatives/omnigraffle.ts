@@ -4,6 +4,14 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const omnigraffleAlternatives: AlternativesGuide = {
   slug: "omnigraffle",
+  credits: [
+    {
+      text: "Graphviz picture: Graphviz Online can draw a flowchart, though the lines take long detours.",
+    },
+    {
+      text: "Excalidraw clip: The launch plan is made up.",
+    },
+  ],
   lead: "Do you use OmniGraffle to place every shape yourself or to arrange a tangle of connections? **Excalidraw** and **Graphviz Online** each take on one of those jobs in a browser.",
   overview:
     "**Excalidraw lets you place each box by hand.** Graphviz Online draws a network from a list of connections. OmniGraffle’s Mac app combines automatic layout with precise adjustments, and it’s the one to keep if a drawing needs a scale.",
@@ -193,7 +201,9 @@ export const omnigraffleAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/omnigraffle-alternatives/circle-graphviz.webp",
           alt: "Eighteen airports placed in a circle in Graphviz Online, with lines for the airline routes between them",
-          caption: "Routes from Postgres Professional’s Airlines demo.",
+          credit: {
+            text: "Airlines demo database by Postgres Professional, MIT",
+          },
         },
         {
           src: "/store-preview/guides/omnigraffle-alternatives/network-graphviz.webp",

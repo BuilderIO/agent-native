@@ -922,6 +922,162 @@ describe("Blocks field edit merge", () => {
     ).toEqual({ content: "Keep that part", moved: false });
   });
 
+  it("keeps the full word when a toggle save is two versions behind after an agent edit and half-typed save", () => {
+    const toggleBase = [
+      "<details open>",
+      "<summary>Plan</summary>",
+      "\tAlpha paragraph edited from the first tab.",
+      "\tBravo paragraph stays untouched.",
+      "\tCharlie paragraph edited from the second tab.",
+      "\tDelta paragraph stays untouched.",
+      "</details>",
+    ].join("\n");
+    const afterHalfWord = [
+      "<details open>",
+      "<summary>Plan</summary>",
+      "\tAlpha paragraph edited from the first tab. zqa9c3A1x zqa9c3A2x zqa9c3A4x zqa9c3A5x zqa9c3A6x zqa9c3A7x zqa9c3A8x zqa9c3A9x zqa9c3A10x zqa9c3A11x zqa9c3A12x zqa9c3A13x zqa9c3",
+      "\tBravo paragraph stays untouched.",
+      "\tCharlie paragraph edited from the second tab.",
+      "\tDelta paragraph edited by the agent zqa9c3Agent3x.",
+      "</details>",
+    ].join("\n");
+    const withFullWord = afterHalfWord.replace("zqa9c3\n", "zqa9c3A14x\n");
+
+    expect(bodyHoldsChanges(toggleBase, withFullWord, afterHalfWord)).toBe(
+      true,
+    );
+    const merged = mergeDocumentBodyIntents({
+      authoredBaseContent: toggleBase,
+      authoredCandidateContent: withFullWord,
+      currentContent: afterHalfWord,
+      currentRevision: 2,
+      incoming: {
+        writerId: "browser:user:sess1",
+        operationId: "sess1:136",
+        generation: 136,
+        authoredBaseRevision: 0,
+      },
+      priorIntents: [
+        {
+          writerId: "mcp:agent",
+          operationId: "mcp-1",
+          authoredBaseRevision: 0,
+          committedRevision: 1,
+          affectedBlockIndexes: [0],
+          canonicalChanged: true,
+        },
+        {
+          writerId: "browser:user:sess1",
+          operationId: "sess1:132",
+          generation: 132,
+          authoredBaseRevision: 1,
+          committedRevision: 2,
+          affectedBlockIndexes: [0],
+          canonicalChanged: true,
+        },
+      ],
+    });
+    expect(merged).toMatchObject({
+      status: "resolved",
+      content: withFullWord,
+      displaced: false,
+    });
+    expect(withFullWord.match(/zqa9c3A14x/g)).toHaveLength(1);
+    expect(withFullWord.match(/zqa9c3Agent3x/g)).toHaveLength(1);
+  });
+
+  it("merges a save two versions old with a half-typed word and agent edit in the same or another paragraph without doubling words", () => {
+    const sameParagraphBase = "Opening line before edit. Tail.";
+    const sameParagraphHalf = "Opening line by agent. Tail. mark";
+    const sameParagraphFull = "Opening line by agent. Tail. markerFull";
+    const sameParagraph = mergeDocumentBodyIntents({
+      authoredBaseContent: sameParagraphBase,
+      authoredCandidateContent: sameParagraphFull,
+      currentContent: sameParagraphHalf,
+      currentRevision: 2,
+      incoming: {
+        writerId: "browser:user:s1",
+        operationId: "s1:2",
+        generation: 2,
+        authoredBaseRevision: 0,
+      },
+      priorIntents: [
+        {
+          writerId: "mcp:agent",
+          operationId: "mcp-1",
+          authoredBaseRevision: 0,
+          committedRevision: 1,
+          affectedBlockIndexes: [0],
+          canonicalChanged: true,
+        },
+        {
+          writerId: "browser:user:s1",
+          operationId: "s1:1",
+          generation: 1,
+          authoredBaseRevision: 1,
+          committedRevision: 2,
+          affectedBlockIndexes: [0],
+          canonicalChanged: true,
+        },
+      ],
+    });
+    expect(sameParagraph).toMatchObject({
+      status: "resolved",
+      content: sameParagraphFull,
+      displaced: false,
+    });
+    expect(
+      sameParagraph.status === "resolved"
+        ? sameParagraph.content.match(/markerFull/g)
+        : [],
+    ).toHaveLength(1);
+
+    const otherParagraphBase = "First paragraph.\nSecond paragraph.";
+    const otherParagraphHalf = "First paragraph. mark\nSecond by agent.";
+    const otherParagraphFull = "First paragraph. markerFull\nSecond by agent.";
+    const otherParagraph = mergeDocumentBodyIntents({
+      authoredBaseContent: otherParagraphBase,
+      authoredCandidateContent: otherParagraphFull,
+      currentContent: otherParagraphHalf,
+      currentRevision: 2,
+      incoming: {
+        writerId: "browser:user:s1",
+        operationId: "s1:2",
+        generation: 2,
+        authoredBaseRevision: 0,
+      },
+      priorIntents: [
+        {
+          writerId: "mcp:agent",
+          operationId: "mcp-1",
+          authoredBaseRevision: 0,
+          committedRevision: 1,
+          affectedBlockIndexes: [1],
+          canonicalChanged: true,
+        },
+        {
+          writerId: "browser:user:s1",
+          operationId: "s1:1",
+          generation: 1,
+          authoredBaseRevision: 1,
+          committedRevision: 2,
+          affectedBlockIndexes: [0],
+          canonicalChanged: true,
+        },
+      ],
+    });
+    expect(otherParagraph).toMatchObject({
+      status: "resolved",
+      content: otherParagraphFull,
+      displaced: false,
+    });
+    expect(
+      otherParagraph.status === "resolved"
+        ? otherParagraph.content.match(/markerFull/g)
+        : [],
+    ).toHaveLength(1);
+  });
+
   it("takes either side unchanged when the other made no edit", () => {
     expect(mergeBlocksFieldEdits("Same", "Same", "Theirs")).toEqual({
       content: "Theirs",

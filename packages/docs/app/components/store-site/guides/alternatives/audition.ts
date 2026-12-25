@@ -3,6 +3,14 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const auditionAlternatives: AlternativesGuide = {
   slug: "audition",
+  credits: [
+    {
+      text: "Audition spectral-editing picture: Narration: Farthest North, LibriVox, public domain.",
+    },
+    {
+      text: "Audacity picture: Tame sibilance is our mod. It doesn’t come with Audacity.",
+    },
+  ],
   lead: "Audition lets you clean up a voice and mix it with music in the same app. Audacity has tools for steady background noise and SoundCraft has a full mixer, but **can either take an episode from a noisy recording to a finished show?**",
   overview:
     "Choose Audacity if you record and clean up voices. Choose SoundCraft if your recordings are already clean and you want to balance them against music. **Stay with Audition if you rescue difficult recordings for a living or trade projects with a team that uses Adobe’s apps.**",
@@ -17,19 +25,24 @@ export const auditionAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/audition/audition-main.webp",
         alt: "A narrated episode in Audition’s Multitrack view, with voice clips on one track and music on three others",
-        caption:
-          "Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+        credit: {
+          text: "Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+        },
       },
       {
         src: "/store-preview/guides/audition/audition-spectral.webp",
         alt: "Audition’s spectral view of a voice recording, with one of two bright bars selected",
         caption: "Narration: Farthest North, LibriVox, public domain.",
+        credit: {
+          text: "Narration: Farthest North, LibriVox, public domain.",
+        },
       },
       {
         src: "/store-preview/guides/audition/audition-mixer.webp",
         alt: "Audition’s mixer while an episode plays, with the narrator’s meter high and the music lower",
-        caption:
-          "Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+        credit: {
+          text: "Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+        },
       },
     ],
     review: {
@@ -94,8 +107,9 @@ export const auditionAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/audacity/main-audacity.webp",
           alt: "A narrated episode in Audacity 4, with a colored track each for the narrator, theme, underscore and closing music",
-          caption:
-            "Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+          credit: {
+            text: "Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+          },
         },
         {
           src: "/store-preview/guides/audition/tame-sibilance-audacity.webp",
@@ -157,16 +171,15 @@ export const auditionAlternatives: AlternativesGuide = {
       bad: "**Record elsewhere first.** Agent-Native installs SoundCraft’s web edition, which can’t use a microphone or learn the sound of steady hiss. In our Linux test, Bounce Mix turned mono recordings into stereo, with each side 3 dB lower.",
       slides: [
         {
-          src: "/store-preview/guides/audition/soundcraft-main.webp",
-          alt: "A narrated episode in SoundCraft on a Mac, with voice clips and music on separate tracks",
-          caption:
-            "SoundCraft on a Mac. Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+          src: "/store-preview/apps/soundcraft-clip.webp",
+          alt: "Six generated music tracks in SoundCraft, with drums, bass, keys, pads, lead and arp on the timeline",
         },
         {
           src: "/store-preview/guides/audition/soundcraft-mixer.webp",
           alt: "The mixer in SoundCraft with a fader and an effects chain for each track",
-          caption:
-            "SoundCraft on a Mac. Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+          credit: {
+            text: "SoundCraft on a Mac. Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+          },
         },
       ],
       review: {

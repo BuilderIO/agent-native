@@ -1390,7 +1390,9 @@ describe("update-document compare-and-swap", () => {
     expect(first.bodyIntentOutcome).toMatchObject({
       status: "displaced-preserved",
     });
+    expect(first.browserSaveAttempt?.result).toBe("displaced-preserved");
     expect(retry.bodyIntentOutcome).toEqual(first.bodyIntentOutcome);
+    expect(retry.browserSaveAttempt?.result).toBe("displaced-preserved");
     expect((await documentRow(id)).content).toBe(
       "Agent passage\nOther passage",
     );
@@ -4319,6 +4321,260 @@ describe("update-document save outcome counts", () => {
         .where(eq(schema.documentVersions.documentId, id)),
     ).toHaveLength(2);
   });
+
+  it("never answers applied when keeping its own text on a stale base, including same-attempt replay and receipt lookup", async () => {
+    const base = "Shared passage\nOther passage";
+    const id = await createDocument({ content: base });
+    const rev0 = documentRevisionToken(0, base);
+    await runWithRequestContext({ userEmail: OWNER }, () =>
+      editDocumentAction.run(
+        {
+          id,
+          baseRevision: rev0,
+          idempotencyKey: nextId("agent-same-passage"),
+          find: "Shared passage",
+          replace: "Agent passage",
+        },
+        { caller: "mcp", userEmail: OWNER },
+      ),
+    );
+    const candidate = "Browser passage\nOther passage";
+    const attemptId = nextId("displaced-same-attempt");
+    const args = {
+      id,
+      content: candidate,
+      baseRevision: rev0,
+      authoredBaseRevision: rev0,
+      authoredBaseContent: base,
+      authoredCandidateContent: candidate,
+      editorSessionId: nextId("displaced-replay-session"),
+      editorEditGeneration: 1,
+      browserSaveAttemptId: attemptId,
+    };
+    const first = await runWithRequestContext({ userEmail: OWNER }, () =>
+      updateDocumentAction.run(args, { caller: "frontend", userEmail: OWNER }),
+    );
+    expect(first.content).toBe("Agent passage\nOther passage");
+    expect(first.bodyIntentOutcome).toMatchObject({
+      status: "displaced-preserved",
+      displacedCheckpointId: expect.any(String),
+    });
+    expect(first.browserSaveAttempt?.result).not.toBe("applied");
+    expect(first.browserSaveAttempt).toMatchObject({
+      attemptId,
+      result: "displaced-preserved",
+      displacedCheckpointId: first.bodyIntentOutcome?.displacedCheckpointId,
+    });
+
+    // Retry with the exact same browserSaveAttemptId (e.g. after a dropped network answer).
+    const sameAttemptReplay = await runWithRequestContext(
+      { userEmail: OWNER },
+      () =>
+        updateDocumentAction.run(args, {
+          caller: "frontend",
+          userEmail: OWNER,
+        }),
+    );
+    expect(sameAttemptReplay.content).toBe("Agent passage\nOther passage");
+    expect(sameAttemptReplay.bodyIntentOutcome).toEqual(
+      first.bodyIntentOutcome,
+    );
+    expect(sameAttemptReplay.browserSaveAttempt?.result).not.toBe("applied");
+    expect(sameAttemptReplay.browserSaveAttempt).toMatchObject({
+      attemptId,
+      result: "displaced-preserved",
+      displacedCheckpointId: first.bodyIntentOutcome?.displacedCheckpointId,
+    });
+
+    const receipt = await runWithRequestContext({ userEmail: OWNER }, () =>
+      getDocumentSaveAttemptAction.run({
+        id,
+        browserSaveAttemptId: attemptId,
+      }),
+    );
+    expect(receipt).toMatchObject({
+      found: true,
+      displacedPreserved: {
+        checkpointId: first.bodyIntentOutcome?.displacedCheckpointId,
+      },
+    });
+  });
+
+  it("saves the rest of a half-typed word when a toggle save names a base two versions old", async () => {
+    const rev0Body = [
+      "<details open>",
+      "<summary>Plan</summary>",
+      "\tAlpha paragraph edited from the first tab.",
+      "\tBravo paragraph stays untouched.",
+      "\tCharlie paragraph edited from the second tab.",
+      "\tDelta paragraph stays untouched.",
+      "</details>",
+    ].join("\n");
+    const id = await createDocument({ content: rev0Body });
+    const rev0 = documentRevisionToken(0, rev0Body);
+    const agent = await runWithRequestContext({ userEmail: OWNER }, () =>
+      editDocumentAction.run(
+        {
+          id,
+          baseRevision: rev0,
+          idempotencyKey: nextId("agent-toggle-edit"),
+          find: "Delta paragraph stays untouched.",
+          replace: "Delta paragraph edited by the agent AgentTok1.",
+        },
+        { caller: "mcp", userEmail: OWNER },
+      ),
+    );
+    const rev1Body = (await documentRow(id)).content;
+    const rev1 = documentRevisionToken(1, rev1Body);
+    expect(agent.applied).toBe(1);
+
+    const sessionId = nextId("toggle-session");
+    const halfBody = rev1Body.replace(
+      "Alpha paragraph edited from the first tab.",
+      "Alpha paragraph edited from the first tab. zqa9c3A1x zqa9c3A2x zqa9c3A4x zqa9c3A5x zqa9c3A6x zqa9c3A7x zqa9c3A8x zqa9c3A9x zqa9c3A10x zqa9c3A11x zqa9c3A12x zqa9c3A13x zqa9c3",
+    );
+    const save1 = await runWithRequestContext({ userEmail: OWNER }, () =>
+      updateDocumentAction.run(
+        {
+          id,
+          content: halfBody,
+          baseRevision: rev1,
+          authoredBaseRevision: rev1,
+          authoredBaseContent: rev1Body,
+          authoredCandidateContent: halfBody,
+          editorSessionId: sessionId,
+          editorEditGeneration: 10,
+          browserSaveAttemptId: nextId("toggle-save-1"),
+        },
+        { caller: "frontend", userEmail: OWNER },
+      ),
+    );
+    expect(save1.bodyRevision).toBe(2);
+    expect(save1.bodyIntentOutcome).toEqual({ status: "applied" });
+
+    const fullBody = halfBody.replace("zqa9c3\n", "zqa9c3A14x\n");
+    const save2 = await runWithRequestContext({ userEmail: OWNER }, () =>
+      updateDocumentAction.run(
+        {
+          id,
+          content: fullBody,
+          baseRevision: rev0,
+          authoredBaseRevision: rev0,
+          authoredBaseContent: rev0Body,
+          authoredCandidateContent: fullBody,
+          editorSessionId: sessionId,
+          editorEditGeneration: 14,
+          browserSaveAttemptId: nextId("toggle-save-2"),
+        },
+        { caller: "frontend", userEmail: OWNER },
+      ),
+    );
+    expect(save2.bodyIntentOutcome).toEqual({ status: "applied" });
+    expect(save2.content).toBe(fullBody);
+    const reloaded = (await documentRow(id)).content;
+    expect(reloaded).toBe(fullBody);
+    expect(reloaded.match(/zqa9c3A14x/g)).toHaveLength(1);
+    expect(reloaded.match(/AgentTok1/g)).toHaveLength(1);
+  });
+
+  it.each([
+    {
+      label: "same paragraph",
+      rev0Body: "Alpha original start. Tail.",
+      find: "Alpha original start.",
+      replace: "Alpha agent start.",
+      halfReplace: (rev1Body: string) => `${rev1Body} halfTok`,
+      fullReplace: (halfBody: string) =>
+        halfBody.replace("halfTok", "halfTokEnd"),
+      agentToken: "Alpha agent start.",
+    },
+    {
+      label: "another paragraph",
+      rev0Body: "Alpha paragraph.\nDelta stays untouched.",
+      find: "Delta stays untouched.",
+      replace: "Delta edited by agent.",
+      halfReplace: (rev1Body: string) =>
+        rev1Body.replace("Alpha paragraph.", "Alpha paragraph. halfTok"),
+      fullReplace: (halfBody: string) =>
+        halfBody.replace("halfTok", "halfTokEnd"),
+      agentToken: "Delta edited by agent.",
+    },
+  ])(
+    "keeps a half-typed word and agent edit after a two-versions-old save and reload ($label)",
+    async ({
+      rev0Body,
+      find,
+      replace,
+      halfReplace,
+      fullReplace,
+      agentToken,
+    }) => {
+      const id = await createDocument({ content: rev0Body });
+      const rev0 = documentRevisionToken(0, rev0Body);
+      await runWithRequestContext({ userEmail: OWNER }, () =>
+        editDocumentAction.run(
+          {
+            id,
+            baseRevision: rev0,
+            idempotencyKey: nextId("agent-edit"),
+            find,
+            replace,
+          },
+          { caller: "mcp", userEmail: OWNER },
+        ),
+      );
+      const rev1Body = (await documentRow(id)).content;
+      const rev1 = documentRevisionToken(1, rev1Body);
+      const sessionId = nextId("stale-two-session");
+      const halfBody = halfReplace(rev1Body);
+      const save1 = await runWithRequestContext({ userEmail: OWNER }, () =>
+        updateDocumentAction.run(
+          {
+            id,
+            content: halfBody,
+            baseRevision: rev1,
+            authoredBaseRevision: rev1,
+            authoredBaseContent: rev1Body,
+            authoredCandidateContent: halfBody,
+            editorSessionId: sessionId,
+            editorEditGeneration: 10,
+            browserSaveAttemptId: nextId("stale-two-save-1"),
+          },
+          { caller: "frontend", userEmail: OWNER },
+        ),
+      );
+      expect(save1.bodyRevision).toBe(2);
+      expect(save1.bodyIntentOutcome).toEqual({ status: "applied" });
+
+      const fullBody = fullReplace(halfBody);
+      const save2 = await runWithRequestContext({ userEmail: OWNER }, () =>
+        updateDocumentAction.run(
+          {
+            id,
+            content: fullBody,
+            baseRevision: rev0,
+            authoredBaseRevision: rev0,
+            authoredBaseContent: rev0Body,
+            authoredCandidateContent: fullBody,
+            editorSessionId: sessionId,
+            editorEditGeneration: 14,
+            browserSaveAttemptId: nextId("stale-two-save-2"),
+          },
+          { caller: "frontend", userEmail: OWNER },
+        ),
+      );
+      expect(save2.bodyIntentOutcome).toEqual({ status: "applied" });
+      expect(save2.browserSaveAttempt?.result).toBe("applied");
+      expect(save2.content).toBe(fullBody);
+
+      const reloaded = (await documentRow(id)).content;
+      expect(reloaded).toBe(fullBody);
+      expect(reloaded.match(/halfTokEnd/g)).toHaveLength(1);
+      expect(
+        reloaded.match(new RegExp(agentToken.replace(".", "\\."), "g")),
+      ).toHaveLength(1);
+    },
+  );
 
   it.each(["throws", "rejects", "never settles"])(
     "preserves real save results and ordering when telemetry %s",

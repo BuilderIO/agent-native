@@ -511,5 +511,8 @@ export const premiereProAlternatives: AlternativesGuide = {
     {
       text: "We used scripts to trim, color correct and title the clips, then opened the edits in each app.",
     },
+    {
+      text: "FilmCraft pictures: FilmCraft for Mac.",
+    },
   ],
 };

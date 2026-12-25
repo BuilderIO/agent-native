@@ -162,9 +162,12 @@ const esES = {
     cliSetup: "Ver la guía de la habilidad y la CLI",
     cliTerminal: "Terminal",
     cliSkills: "Habilidades del agente",
-    macApp: "Es {{app}} para Mac. La tienda instala la versión web.",
-    ownBuild:
-      "Es nuestra propia versión de {{app}} con mods, no una descarga sin modificar.",
+    macApp: "App para Mac.",
+    ownBuild: "Nuestra propia compilación con mods.",
+    ownBuildPointer:
+      "Nuestra propia compilación con mods. El puntero del clip se dibujó después y sigue el movimiento del ratón real.",
+    testServer:
+      "El servidor completo de Immich, configurado por nosotros para hacer pruebas. Algunas fechas son inventadas.",
     fullComparison: "Leer la comparación completa",
     modsIntro:
       "Los mods te permiten añadir funciones o cambiar el aspecto y el funcionamiento de la app.",
@@ -378,12 +381,12 @@ const esES = {
         alt: "El mismo marco inclinado en 3D con espacio entre las capas.",
       },
       "figcraft-simulate-colorblindness": {
-        task: "Comprueba si los colores del gráfico se distinguen",
+        task: "Comprobar si una página tiene colores que se confunden",
         workflow:
-          "Abre View → Color vision y elige Deuteranopia. Compara los cuatro paneles. Si se parecen demasiado, añade un patrón o una etiqueta directa. Vuelve a Normal para comprobar la paleta original.",
-        alt: "Un gráfico de ingresos diarios con la vista previa Deuteranopia, donde las barras verdes se ven grises.",
+          "Abre View → Color vision y elige Deuteranopia. Compara el botón y las fotos con el original. Si algo solo destaca por su color, añade una etiqueta o un icono. Vuelve a Normal para revisar la paleta original.",
+        alt: "Una página de viajes en la vista previa de Deuteranopia, con el botón rojo y las flores rojas en tono oliva.",
         beforeAlt:
-          "El gráfico original de ingresos diarios en modo Normal, con barras grises antes y verdes después.",
+          "La misma página de viajes en modo Normal, con un botón rojo, un cielo rosado sobre el desierto y flores rojas y amarillas.",
         link: "Herramientas de visión del color usadas por diseñadores de Figma",
       },
       "figcraft-stress-test-text": {
@@ -756,7 +759,7 @@ const esES = {
       "mermaid-rename-node":
         "Revisa todas las líneas afectadas antes de cambiar el ID de un nodo.",
       "mermaid-number-edges":
-        "Haz clic en una flecha numerada de un diagrama de flujo para ir a su línea de código.",
+        "Haz clic en el número junto a una flecha de un diagrama de flujo para ir a su línea de código.",
       "plannotator-check-overlaps":
         "Salta entre ediciones que afectan a las mismas palabras antes de enviar tus comentarios.",
       "plannotator-check-anchors":
@@ -1085,7 +1088,8 @@ const esES = {
       "mail-priority-inbox": "Muestra primero las conversaciones importantes.",
       "calendar-conflict-preview":
         "Mira qué eventos se solapan y prueba hasta dos horarios alternativos antes de guardar.",
-      "mail-split-pane": "Lee el correo junto a tu bandeja de entrada.",
+      "mail-split-pane":
+        "Mantén la bandeja de entrada a la izquierda y lee la conversación seleccionada a la derecha.",
       inbox:
         "Mira qué chats esperan una respuesta, la revisión de un plan o una aprobación.",
       "calendar-focus-blocks":
@@ -1112,7 +1116,7 @@ const esES = {
       "openclaw-prompt-preflight":
         "Revisa los avisos sobre comandos arriesgados en tu prompt antes de enviarlo.",
       "openclaw-session-brief-export":
-        "Copia tu primera petición y las respuestas recientes en una nota de traspaso editable.",
+        "Copia fragmentos de tu primera petición y de los últimos mensajes en una nota de traspaso editable.",
       "opencode-diff-bookmarks":
         "Fija fragmentos de diff para volver a ellos y lleva la cuenta de los archivos revisados en todo tu espacio de trabajo.",
       "zed-agent-tasks":
@@ -1147,6 +1151,8 @@ const esES = {
     terminalInstall: "Instalar desde el terminal",
     getPaused:
       "La descarga está en pausa mientras corregimos un fallo con las fotos RAW.",
+    getPausedSaving:
+      "La descarga está en pausa mientras corregimos el guardado en la app para Mac.",
     excalidrawIntro:
       "Dibuja un diagrama de flujo en una pizarra compartida. Añade Tidy diagram para alinear las formas conectadas o pega celdas de una hoja de cálculo como tabla editable.",
     otherAlternatives: "Otras alternativas a {{product}}",
@@ -1307,7 +1313,8 @@ const esES = {
       stackedit: "Escribe Markdown con vista previa en vivo.",
       svgedit: "Dibuja iconos y edita SVG.",
       jspaint: "Pinta con pinceles de píxeles clásicos.",
-      graphviz: "Renderiza grafos DOT y exporta diagramas.",
+      graphviz:
+        "Renderiza grafos DOT y visualiza el diagrama mientras escribes.",
       memos: "Toma notas rápidas en un cuaderno privado.",
       "open-webui":
         "Chatea con los modelos de IA que conectes, en un espacio privado.",
@@ -1442,21 +1449,21 @@ const esES = {
     quotes: "En sus palabras",
     from: "De {{sources}}",
     sourcesMethod: "Metodología y fuentes",
-    evidence: "Leer los informes",
+    evidence: "Leer las publicaciones",
     love: "A los usuarios les encanta",
     miss: "Lo que echan en falta los usuarios",
     barPositive: "positivos",
     barMixed: "mixtos",
     barNegative: "negativos",
     countedOne:
-      "Hemos contado la publicación de una persona. Una calificación necesita {{reportsNeeded}} publicaciones.",
+      "Hemos contado la publicación de una persona. Una nota necesita {{reportsNeeded}} publicaciones.",
     countedMany:
-      "Hemos contado las publicaciones de {{count}} personas. Una calificación necesita {{reportsNeeded}} publicaciones.",
+      "Hemos contado las publicaciones de {{count}} personas. Una nota necesita {{reportsNeeded}} publicaciones.",
     reportsCount: "{{total}} publicaciones",
     reportsCountOne: "{{total}} publicación",
     noReports:
       "No encontramos publicaciones de usuarios que pudiéramos contar en los foros públicos que revisamos.",
-    fewReports: "Una calificación necesita {{reportsNeeded}} publicaciones.",
+    fewReports: "Una nota necesita {{reportsNeeded}} publicaciones.",
   },
   demoVideo: {
     visualPlanningAria: "Demo de planificación visual de Agent-Native",
@@ -4319,7 +4326,7 @@ const esES = {
     onThisPage: "En esta página",
     apps: "Apps",
     sections: "Secciones",
-    sourcesAndGrading: "Fuentes y notas",
+    sourcesAndGrading: "Fuentes y evaluación",
     license: "Licencia",
     credits: "Créditos",
     relatedLinks: "Enlaces relacionados",
@@ -4402,14 +4409,15 @@ const esES = {
     features: "Funciones",
     compatibility: "Compatibilidad",
     performance: "Rendimiento",
-    userFeedback: "Comentarios de los usuarios",
+    userFeedback: "Opiniones de los usuarios",
     development: "Desarrollo",
   },
   status: {
     notTested: "Sin probar",
     notGraded: "Sin nota",
+    notCompared: "Sin comparar",
     cantTestYet: "Aún no se puede probar",
-    tooFewReports: "Muy pocos informes",
+    tooFewReports: "Muy pocas publicaciones",
     new: "Nuevo",
     noDatedReleases: "Sin lanzamientos con fecha",
     couldntCheck: "No se pudo comprobar",
@@ -4418,7 +4426,7 @@ const esES = {
   },
   section: {
     interface: "Las apps",
-    recommendation: "¿Cambiaríamos?",
+    recommendation: "¿Nos cambiaríamos?",
     questions: "Preguntas frecuentes",
     matrix: "Funciones",
     fileCompatibility: "Compatibilidad",
@@ -4430,7 +4438,7 @@ const esES = {
     customization: "Personalización",
     editorMods: "Mods",
     mods: "Mods",
-    scoring: "Cómo puntuamos",
+    scoring: "Cómo ponemos las notas",
   },
   prices: {
     heading: "¿Cuánto cuesta?",

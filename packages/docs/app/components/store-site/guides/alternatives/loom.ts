@@ -2,6 +2,14 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const loomAlternatives: AlternativesGuide = {
   slug: "loom",
+  credits: [
+    {
+      text: "Cap picture: The market is made up.",
+    },
+    {
+      text: "Agent-Native Clips pictures: The shop and the comments are made up. The Copy chapters mod for Agent-Native Clips puts your chapter list on the clipboard.",
+    },
+  ],
   lead: "What happens when you make your 26th walkthrough? **Loom** caps its free library at 25 videos. **Cap** gives you a native recorder with a local editor, and **Agent-Native Clips** lets you connect your own storage.",
   overview:
     "**Try Cap if you want a native app with a full local editor, or Agent-Native Clips if you want free commercial use with storage you connect yourself.** Stay with Loom if you record on your phone or want someone else to look after the videos. Cap’s free plan is for personal use, so check its paid desktop license before recording work.",

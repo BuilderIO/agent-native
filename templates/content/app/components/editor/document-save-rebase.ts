@@ -139,7 +139,21 @@ export async function saveDocumentWithRebase({
         "bodyIntentOutcome" in saved
           ? (saved as DocumentUpdateResponse).bodyIntentOutcome
           : undefined;
-      if (intent?.status === "displaced-preserved") {
+      const attempt =
+        "browserSaveAttempt" in saved
+          ? (
+              saved as DocumentUpdateResponse & {
+                browserSaveAttempt?: {
+                  result?: string;
+                  displacedCheckpointId?: string;
+                };
+              }
+            ).browserSaveAttempt
+          : undefined;
+      if (
+        intent?.status === "displaced-preserved" ||
+        attempt?.result === "displaced-preserved"
+      ) {
         // An editor that moved past this body has a newer save on the way,
         // and that save's answer decides what to show.
         if (owner && !ownsCurrentSnapshot()) {
@@ -149,7 +163,8 @@ export async function saveDocumentWithRebase({
           status: "displaced-preserved",
           document: saved,
           localDraft: candidate,
-          checkpointId: intent.displacedCheckpointId,
+          checkpointId:
+            intent?.displacedCheckpointId ?? attempt?.displacedCheckpointId,
         };
       }
       return confirmed(saved);

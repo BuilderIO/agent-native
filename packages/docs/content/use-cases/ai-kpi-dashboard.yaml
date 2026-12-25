@@ -26,7 +26,7 @@ how_to:
         light: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2F78b97b8d077644f28c627377157f1331
         alt: Close-up of Stripe on the Data Sources page, marked Connected, with its secret key configured and "Connection successful" after testing the connection.
     - title: Describe the dashboard you want
-      body: Click **New Dashboard** and describe the [SaaS metrics you track](https://www.agent-native.com/articles/what-should-a-saas-metrics-dashboard-include/), for example "MRR and churn from Stripe, new signups and activation from PostHog, month by month". The agent may ask questions first, then builds each panel and opens the dashboard.
+      body: Click **New Dashboard** and describe the SaaS metrics you track, for example "MRR and churn from Stripe, new signups and activation from PostHog, month by month". The agent may ask questions first, then builds each panel and opens the dashboard.
       image:
         dark: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2Fca8b7f3746ca419383e042cc0c142271
         light: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2Fb167e98f0ac049fa8ad4b169e8f77ec9
@@ -101,4 +101,4 @@ faqs:
     - q: Who can see my KPI dashboard?
       a: Only you, until you share it. You can [share a dashboard](https://www.agent-native.com/docs/sharing/) with a teammate or your whole organization as a viewer, editor or admin. Filters you change apply only to you; save a view or send the link to share them.
     - q: How is Analytics different from the AI in my analytics tool?
-      a: "An AI assistant inside one analytics tool works with that tool's data. Analytics works across Stripe, your CRM and your product data, and its agent builds and edits the dashboard you look at, so its answers become panels you keep. That's what makes Analytics an [agentic app](https://www.agent-native.com/articles/what-is-an-agent-native-app/): the brains of an agent, the intuitiveness of an app."
+      a: "An AI assistant inside one analytics tool works with that tool's data. Analytics works across Stripe, your CRM and your product data, and its agent builds and edits the dashboard you look at, so its answers become panels you keep. That's what makes Analytics an [agentic app](https://www.agent-native.com/docs/what-is-agent-native/): the brains of an agent, the intuitiveness of an app."

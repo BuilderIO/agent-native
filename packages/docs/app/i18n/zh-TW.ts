@@ -121,8 +121,11 @@ const messages = {
     cliSetup: "查看技能與 CLI 指南",
     cliTerminal: "終端機",
     cliSkills: "代理技能",
-    macApp: "圖中為 Mac 版 {{app}}。商店安裝的是網頁版。",
-    ownBuild: "這是我們自行建置並加入模組的 {{app}}，並非未經修改的下載版本。",
+    macApp: "Mac 版應用。",
+    ownBuild: "我們自行建置並加入模組的版本。",
+    ownBuildPointer:
+      "我們自行建置並加入模組的版本。片段中的指標是後製畫上的，會跟著真實滑鼠移動。",
+    testServer: "我們為測試架設的完整版 Immich 伺服器。部分日期是虛構的。",
     fullComparison: "查看完整比較",
     modsIntro: "你可以透過模組新增功能，或改變應用程式的外觀和操作方式。",
     modsDescription:
@@ -331,12 +334,12 @@ const messages = {
         alt: "同一個畫框在 3D 檢視中傾斜，圖層之間留有空隙。",
       },
       "figcraft-simulate-colorblindness": {
-        task: "檢查圖表顏色是否仍可區分",
+        task: "檢查頁面中容易混淆的顏色",
         workflow:
-          "打開 View → Color vision 並選擇 Deuteranopia。對比四個面板。如果看起來太相似，就加上圖案或直接標籤。切回 Normal 檢查原始配色。",
-        alt: "Deuteranopia 預覽下的每日營收圖表，綠色長條看起來變成了灰色。",
+          "開啟 View → Color vision，選擇 Deuteranopia。將按鈕和照片與原圖比較。如果某處只靠顏色凸顯，就加上文字標籤或圖示。切回 Normal 可查看原本的配色。",
+        alt: "Deuteranopia 預覽下的旅遊頁面，紅色按鈕和紅色花朵變成了橄欖色。",
         beforeAlt:
-          "Normal 模式下的原始每日營收圖表，前半段是灰色長條，後半段是綠色長條。",
+          "Normal 模式下的同一旅遊頁面，有紅色按鈕、粉色的沙漠天空，以及紅色和黃色的花朵。",
         link: "Figma 設計師使用的色覺工具",
       },
       "figcraft-stress-test-text": {
@@ -697,7 +700,7 @@ const messages = {
       "stackedit-check-anchors":
         "在預覽中右鍵點選標題連結，查找失效連結並跳轉到對應的 Markdown 程式碼。",
       "mermaid-rename-node": "重命名節點 ID 前，查看所有受影響的行。",
-      "mermaid-number-edges": "點選流程圖中帶編號的箭頭，跳至對應的程式碼行。",
+      "mermaid-number-edges": "點選流程圖中箭頭旁的編號，跳至對應的程式碼行。",
       "plannotator-check-overlaps":
         "發送反饋前，在涉及相同文字的修改之間跳轉。",
       "plannotator-check-anchors": "從無效連結直接跳到它在 Markdown 中的位置。",
@@ -975,7 +978,7 @@ const messages = {
       "mail-priority-inbox": "先顯示重要的對話。",
       "calendar-conflict-preview":
         "查看哪些行程重疊，並在儲存前試試最多兩個其他時間。",
-      "mail-split-pane": "在收件匣旁邊閱讀郵件。",
+      "mail-split-pane": "左側保留收件匣，右側閱讀所選對話。",
       inbox: "查看哪些聊天需要回答、審閱計畫或核准。",
       "calendar-focus-blocks": "選擇需要專注多久，然後在行事曆中找到空檔。",
       "mail-compose-dock": "一邊瀏覽收件匣，一邊撰寫草稿。",
@@ -996,7 +999,7 @@ const messages = {
         "從選單列逐項檢視程式碼變更，並標記已檢查的項目。",
       "openclaw-prompt-preflight": "傳送提示詞前，先查看其中危險指令的警告。",
       "openclaw-session-brief-export":
-        "將你的第一個請求和最近的回覆複製為可編輯的交接內容。",
+        "將你的第一個請求和最新訊息的摘錄複製為可編輯的交接內容。",
       "opencode-diff-bookmarks":
         "釘選 diff 區塊以便稍後查看，並追蹤整個工作區中已檢閱的檔案。",
       "zed-agent-tasks":
@@ -1029,6 +1032,7 @@ const messages = {
     freeAlternative: "{{product}} 的免費開放原始碼替代方案",
     terminalInstall: "從終端機安裝",
     getPaused: "我們正在修正 RAW 相片造成的當機問題，暫時無法取得。",
+    getPausedSaving: "我們正在修正 Mac 版應用的儲存問題，暫時無法取得。",
     excalidrawIntro:
       "在共用白板上繪製流程圖。加入 Tidy diagram 來對齊相連的圖形，或將試算表中的儲存格貼上為可編輯的表格。",
     otherAlternatives: "{{product}} 的其他替代方案",
@@ -1180,7 +1184,7 @@ const messages = {
       stackedit: "撰寫 Markdown 並即時預覽。",
       svgedit: "繪製圖示並編輯 SVG。",
       jspaint: "用經典像素筆刷繪圖。",
-      graphviz: "算繪 DOT 圖並匯出圖表。",
+      graphviz: "算繪 DOT 圖，邊輸入邊查看圖表。",
       memos: "在私密筆記本中快速記錄。",
       "open-webui": "在私密工作區中與你連接的 AI 模型聊天。",
       zen: "以 Firefox 為基礎的瀏覽器，具備工作區與分割檢視。",
@@ -1304,13 +1308,13 @@ const messages = {
     barMixed: "正面與負面混合",
     barNegative: "負面",
     countedOne:
-      "我們已計算一人的使用者貼文。評級需要 {{reportsNeeded}} 則使用者貼文。",
+      "我們已計算一人的使用者貼文。評分需要 {{reportsNeeded}} 則使用者貼文。",
     countedMany:
-      "我們已計算 {{count}} 人的使用者貼文。評級需要 {{reportsNeeded}} 則使用者貼文。",
+      "我們已計算 {{count}} 人的使用者貼文。評分需要 {{reportsNeeded}} 則使用者貼文。",
     reportsCount: "{{total}} 則使用者貼文",
     reportsCountOne: "{{total}} 則使用者貼文",
     noReports: "在我們查看的公開論壇中，沒有找到可以計入的使用者貼文。",
-    fewReports: "需要 {{reportsNeeded}} 則使用者貼文才能給予評級。",
+    fewReports: "需要 {{reportsNeeded}} 則使用者貼文才能給予評分。",
   },
   demoVideo: {
     visualPlanningAria: "Agent-Native 視覺化規劃示範",
@@ -4146,11 +4150,12 @@ const messages = {
   status: {
     notTested: "未測試",
     notGraded: "未評分",
+    notCompared: "未比較",
     cantTestYet: "目前無法測試",
     tooFewReports: "回饋數量不足",
     new: "新推出",
     noDatedReleases: "無附日期的發布版本",
-    couldntCheck: "無法核查",
+    couldntCheck: "無法確認",
     doesNotApply: "不適用",
     noLongerAvailable: "不再提供",
   },

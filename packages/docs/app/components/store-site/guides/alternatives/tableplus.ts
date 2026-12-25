@@ -3,6 +3,11 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const tableplusAlternatives: AlternativesGuide = {
   slug: "tableplus",
+  credits: [
+    {
+      text: "TablePlus picture: These bars don’t start at zero, so read the axis before you compare them.",
+    },
+  ],
   lead: "Open two tables in free **TablePlus** and you’re out of tabs for the query that joins them. **DBeaver Community** and **DbGate Community** both give you room for all three, but what else changes when you switch?",
   overview:
     "**Choose DBeaver if you keep closing one table to open another.** It also shows PostgreSQL query plans as a tree. **DbGate** includes MongoDB and Redis for free, and previews the SQL for your edits before you save. TablePlus has a tidier window, and you can turn a query result straight into a chart in the Mac app.",

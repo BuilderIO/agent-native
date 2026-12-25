@@ -18,10 +18,10 @@ export const designcraft: AppGuide = {
   reason:
     "DesignCraft can open an old .indd layout without a subscription. It suits projects you can check page by page and deliver as a PDF.",
   window: {
-    src: "/store-preview/guides/designcraft/coastal-light.png",
-    width: 1440,
-    height: 900,
-    alt: "A lighthouse photo on the left page of Coastal light and two columns of text on the right, with one text frame selected in DesignCraft",
+    src: "/store-preview/guides/designcraft/designcraft-text-wrap-clip.webp",
+    width: 1280,
+    height: 800,
+    alt: "A magazine page called Ripe at last in DesignCraft, with a still life painting and columns of text wrapped around it",
   },
   verdict: {
     intro:
@@ -73,6 +73,7 @@ export const designcraft: AppGuide = {
     [
       "InDesign saved each layout as an IDML exchange file, unless it already came with one. We opened that file in DesignCraft’s web edition, made one planned text change and saved it again as IDML. InDesign opened the files by script; we didn’t open them by hand. It exported every page in the same run. An automatic check compared the files, and two AI models compared the pages. A layout passed only if the check and both models found nothing but the planned change. If only one model found a fault, a third reading decided. For two layouts, that reading came from the same model as one of the first two. InDesign crashed on one layout DesignCraft saved, so there were no pages to compare. 5 of 16 layouts passed.",
     ],
+    ["Pictures: This is DesignCraft 0.22.0 on the web."],
   ],
   original: "indesign",
   studies: {},

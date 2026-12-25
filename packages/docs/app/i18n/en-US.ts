@@ -163,9 +163,12 @@ const enUS = {
     cliSetup: "Read the skill and CLI guide",
     cliTerminal: "Terminal",
     cliSkills: "Agent Skills",
-    macApp: "This is {{app}} for Mac. The Store installs the web edition.",
-    ownBuild:
-      "This is our own build of {{app}} with mods in it, not an untouched download.",
+    macApp: "Mac app.",
+    ownBuild: "Our own build with mods in it.",
+    ownBuildPointer:
+      "Our own build with mods in it. The pointer in the clip was drawn in and follows the real mouse.",
+    testServer:
+      "The full Immich server, set up by us for testing. Some dates are made up.",
     fullComparison: "Read the full comparison",
     modsIntro:
       "Mods let you add features or change how the app looks and works.",
@@ -378,12 +381,12 @@ const enUS = {
         alt: "The same frame tilted in 3D with space between its layers.",
       },
       "figcraft-simulate-colorblindness": {
-        task: "Check whether chart colors stay distinguishable",
+        task: "Check a page for colors people may confuse",
         workflow:
-          "Open View → Color vision and choose Deuteranopia. Compare the four panels. If they look too similar, add a pattern or a direct label. Switch back to Normal to check the original palette.",
-        alt: "A daily revenue chart under the Deuteranopia preview, with the green bars turned gray.",
+          "Open View → Color vision and choose Deuteranopia. Compare the button and the photos with the original. If something stands out only by its color, add a label or an icon. Switch back to Normal to check the original palette.",
+        alt: "A travel page under the Deuteranopia preview, with the red button and the red flowers turned olive.",
         beforeAlt:
-          "The original daily revenue chart in Normal mode, with gray bars before and green bars after.",
+          "The same travel page in Normal mode, with a red button, a pink desert sky and red and yellow flowers.",
         link: "Color vision tools used by Figma designers",
       },
       "figcraft-stress-test-text": {
@@ -756,7 +759,7 @@ const enUS = {
       "mermaid-rename-node":
         "See every affected line before renaming a node ID.",
       "mermaid-number-edges":
-        "Click a numbered arrow in a flowchart to jump to its line of code.",
+        "Click the number beside a flowchart arrow to jump to its line of code.",
       "plannotator-check-overlaps":
         "Jump between edits that touch the same words before you send feedback.",
       "plannotator-check-anchors":
@@ -1076,7 +1079,8 @@ const enUS = {
       "mail-priority-inbox": "Show important conversations first.",
       "calendar-conflict-preview":
         "See which events overlap and try up to two other times before saving.",
-      "mail-split-pane": "Read mail beside your inbox.",
+      "mail-split-pane":
+        "Keep your inbox on the left and read the selected conversation on the right.",
       inbox: "See which chats need an answer, a plan review or an approval.",
       "calendar-focus-blocks":
         "Choose how long you need to focus and find open times on your calendar.",
@@ -1099,7 +1103,7 @@ const enUS = {
       "openclaw-prompt-preflight":
         "Review warnings about risky commands in your prompt before you send it.",
       "openclaw-session-brief-export":
-        "Copy your first request and recent replies into an editable handoff.",
+        "Copy excerpts from your first request and latest messages into an editable handoff.",
       "opencode-diff-bookmarks":
         "Pin diff hunks to revisit and track reviewed files across your workspace.",
       "zed-agent-tasks":
@@ -1132,6 +1136,7 @@ const enUS = {
     freeAlternative: "Free, open-source alternative to {{product}}",
     terminalInstall: "Install from the terminal",
     getPaused: "Get is paused while we fix a crash with RAW photos.",
+    getPausedSaving: "Get is paused while we fix saving in the Mac app.",
     excalidrawIntro:
       "Sketch a flowchart on a shared whiteboard. Add Tidy diagram to line up connected shapes, or paste cells from a spreadsheet as an editable table.",
     otherAlternatives: "Other alternatives to {{product}}",
@@ -1284,7 +1289,7 @@ const enUS = {
       stackedit: "Write Markdown with a live preview.",
       svgedit: "Draw vector icons and edit SVG files.",
       jspaint: "Paint with pixel brushes and a classic toolbox.",
-      graphviz: "Render DOT graphs and export diagrams.",
+      graphviz: "Render DOT graphs and see the diagram as you type.",
       memos: "Capture quick notes in a private notebook.",
       "open-webui": "Chat with AI models you connect, in a private workspace.",
       zen: "A Firefox-based browser with workspaces and split views.",
@@ -4336,6 +4341,7 @@ const enUS = {
   status: {
     notTested: "Not tested",
     notGraded: "Not graded",
+    notCompared: "Not compared",
     cantTestYet: "Can’t test yet",
     tooFewReports: "Too few reports",
     new: "New",

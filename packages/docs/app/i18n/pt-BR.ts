@@ -161,9 +161,12 @@ const ptBR = {
     cliSetup: "Ver o guia da habilidade e da CLI",
     cliTerminal: "Terminal",
     cliSkills: "Habilidades do agente",
-    macApp: "Este é o {{app}} para Mac. A loja instala a versão web.",
-    ownBuild:
-      "Esta é a nossa própria versão do {{app}} com mods, não um download sem alterações.",
+    macApp: "App para Mac.",
+    ownBuild: "Nossa própria compilação com mods.",
+    ownBuildPointer:
+      "Nossa própria compilação com mods. O ponteiro do clipe foi desenhado depois e segue o movimento do mouse real.",
+    testServer:
+      "O servidor completo do Immich, configurado por nós para testes. Algumas datas são inventadas.",
     fullComparison: "Ler a comparação completa",
     modsIntro:
       "Com os mods, você pode adicionar recursos ou mudar a aparência e o funcionamento do app.",
@@ -377,12 +380,12 @@ const ptBR = {
         alt: "O mesmo quadro inclinado em 3D com espaço entre as camadas.",
       },
       "figcraft-simulate-colorblindness": {
-        task: "Verifique se as cores do gráfico continuam distinguíveis",
+        task: "Verificar se há cores que se confundem em uma página",
         workflow:
-          "Abra View → Color vision e escolha Deuteranopia. Compare os quatro painéis. Se eles parecerem muito semelhantes, adicione um padrão ou um rótulo direto. Volte para Normal para verificar a paleta original.",
-        alt: "Um gráfico de receita diária sob a pré-visualização Deuteranopia, em que as barras verdes parecem cinzas.",
+          "Abra View → Color vision e escolha Deuteranopia. Compare o botão e as fotos com o original. Se algo só se destaca pela cor, adicione um rótulo ou um ícone. Volte para Normal para conferir a paleta original.",
+        alt: "Uma página de viagens na prévia de Deuteranopia, com o botão vermelho e as flores vermelhas em tom oliva.",
         beforeAlt:
-          "O gráfico original de receita diária no modo Normal, com barras cinzas antes e verdes depois.",
+          "A mesma página de viagens no modo Normal, com um botão vermelho, um céu rosa no deserto e flores vermelhas e amarelas.",
         link: "Ferramentas de visão de cores usadas por designers do Figma",
       },
       "figcraft-stress-test-text": {
@@ -755,7 +758,7 @@ const ptBR = {
       "mermaid-rename-node":
         "Veja todas as linhas afetadas antes de alterar o ID de um nó.",
       "mermaid-number-edges":
-        "Clique em uma seta numerada do fluxograma para ir à linha de código dela.",
+        "Clique no número ao lado de uma seta do fluxograma para ir à linha de código dela.",
       "plannotator-check-overlaps":
         "Alterne entre edições que afetam as mesmas palavras antes de enviar o feedback.",
       "plannotator-check-anchors":
@@ -1082,7 +1085,8 @@ const ptBR = {
       "mail-priority-inbox": "Mostre as conversas importantes primeiro.",
       "calendar-conflict-preview":
         "Veja quais eventos se sobrepõem e teste até dois outros horários antes de salvar.",
-      "mail-split-pane": "Leia seus e-mails ao lado da caixa de entrada.",
+      "mail-split-pane":
+        "Mantenha a caixa de entrada à esquerda e leia a conversa selecionada à direita.",
       inbox:
         "Veja quais chats precisam de uma resposta, da revisão de um plano ou de uma aprovação.",
       "calendar-focus-blocks":
@@ -1109,7 +1113,7 @@ const ptBR = {
       "openclaw-prompt-preflight":
         "Revise os avisos sobre comandos arriscados no prompt antes de enviar.",
       "openclaw-session-brief-export":
-        "Copie seu primeiro pedido e as respostas recentes para uma nota de transição editável.",
+        "Copie trechos do seu primeiro pedido e das mensagens mais recentes para uma nota de transição editável.",
       "opencode-diff-bookmarks":
         "Fixe trechos de diff para revisitar e acompanhe os arquivos revisados em todo o seu espaço de trabalho.",
       "zed-agent-tasks":
@@ -1144,6 +1148,8 @@ const ptBR = {
     terminalInstall: "Instalar pelo terminal",
     getPaused:
       "O download está pausado enquanto corrigimos uma falha com fotos RAW.",
+    getPausedSaving:
+      "O download está pausado enquanto corrigimos o salvamento no app para Mac.",
     excalidrawIntro:
       "Esboce um fluxograma em um quadro branco compartilhado. Adicione o Tidy diagram para alinhar as formas conectadas ou cole células de uma planilha como uma tabela editável.",
     otherAlternatives: "Outras alternativas ao {{product}}",
@@ -1210,7 +1216,7 @@ const ptBR = {
       "Com o framework Agent-Native, pessoas e agentes usam as mesmas ferramentas e dados para personalizar o aplicativo juntos.",
     download: "Baixar para macOS",
     apps: "Aplicativos",
-    reviews: "Críticas",
+    reviews: "Avaliações",
     intro:
       "Explore apps gratuitos de código aberto em que você pode personalizar qualquer parte.",
     search: "Buscar aplicativos",
@@ -1302,7 +1308,7 @@ const ptBR = {
       stackedit: "Escreva Markdown com prévia ao vivo.",
       svgedit: "Desenhe ícones e edite SVG.",
       jspaint: "Pinte com pincéis clássicos de pixels.",
-      graphviz: "Renderize grafos DOT e exporte diagramas.",
+      graphviz: "Renderize grafos DOT e veja o diagrama enquanto digita.",
       memos: "Faça anotações rápidas em um caderno privado.",
       "open-webui":
         "Converse com os modelos de IA que você conectar, em um espaço privado.",
@@ -1433,7 +1439,7 @@ const ptBR = {
     label: "Comentários",
     placeholder: "Conte o que deixaria esta documentação melhor.",
     love: "Os usuários adoram",
-    miss: "O que os usuários sentem falta",
+    miss: "Do que os usuários sentem falta",
     barPositive: "positivo",
     barMixed: "misto",
     barNegative: "negativo",
@@ -4376,7 +4382,7 @@ const ptBR = {
     noLongerAvailable: "Não está mais disponível",
     doesNotApply: "Não se aplica",
     setsTheStandard: "Define o padrão",
-    borderline: "limítrofe",
+    borderline: "no limite",
     roundOmitted: "com uma rodada omitida",
     rangeTo: "a",
   },
@@ -4391,17 +4397,18 @@ const ptBR = {
   status: {
     notTested: "Não testado",
     notGraded: "Sem nota",
+    notCompared: "Não comparado",
     cantTestYet: "Ainda não dá para testar",
     tooFewReports: "Poucos relatos",
     new: "Novo",
-    noDatedReleases: "Sem lançamentos datados",
+    noDatedReleases: "Sem lançamentos com data",
     couldntCheck: "Não foi possível verificar",
     doesNotApply: "Não se aplica",
     noLongerAvailable: "Não está mais disponível",
   },
   section: {
     interface: "Os apps",
-    recommendation: "Nós mudaríamos?",
+    recommendation: "Nós trocaríamos?",
     questions: "Perguntas frequentes",
     matrix: "Recursos",
     fileCompatibility: "Compatibilidade",

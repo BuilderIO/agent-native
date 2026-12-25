@@ -1408,6 +1408,10 @@ const messages = {
     restartShortcut: "Restart (⌥⇧R)",
     restartQuestion: "Delete this recording and start over?",
     restartConfirm: "Restart",
+    microphoneOff: "Microphone is off",
+    microphoneOffShort: "Mic off",
+    microphoneSilent: "No microphone audio detected",
+    microphoneSilentShort: "No mic sound",
   },
   countdownOverlay: {
     startsIn: "Recording starts in {{count}}",

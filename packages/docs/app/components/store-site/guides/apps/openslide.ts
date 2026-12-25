@@ -69,6 +69,7 @@ export const openslide: AppGuide = {
     [
       "We couldn’t verify a full year of dated releases for PowerPoint, so we removed its Development grade.",
     ],
+    ["Pictures: This is an earlier version of Open Slide’s terminal edition."],
   ],
   original: "powerpoint",
   stories: [

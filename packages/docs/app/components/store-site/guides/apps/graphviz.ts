@@ -78,6 +78,9 @@ export const graphviz: AppGuide = {
     [
       "OmniGraffle sets the standard for its own files, so we didn’t measure its A for compatibility.",
     ],
+    [
+      "Pictures: Graphviz Online can draw a flowchart, though the lines take long detours.",
+    ],
   ],
   original: "omnigraffle",
   notes: {
@@ -242,7 +245,7 @@ export const graphviz: AppGuide = {
         },
         {
           text: [
-            "**Works well:** Download gives you an SVG that stays sharp at any size, or a PNG, which comes out smaller on an ordinary screen.",
+            "**Works well:** Download gives you an SVG that stays sharp at any size, or a PNG, which comes out smaller on an ordinary screen. In our Mac app, downloading a picture doesn’t work yet, so use the website for that.",
           ],
         },
         {

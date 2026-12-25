@@ -33,7 +33,12 @@ const details: Partial<
     key: "figcraft",
     width: 2880,
     height: 1800,
-    focus: { before: [1159, 1543], after: [0, 38], width: 620, height: 257 },
+    focus: {
+      before: [916, 1319],
+      after: [0, 38],
+      width: 1160,
+      height: 481,
+    },
     theme: "light",
     discussion: {
       url: "https://forum.figma.com/ask-the-community-7/restore-the-old-top-tool-bar-18803",

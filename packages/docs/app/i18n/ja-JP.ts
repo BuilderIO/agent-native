@@ -153,10 +153,12 @@ const jaJP = {
     cliSetup: "スキルと CLI のガイドを読む",
     cliTerminal: "ターミナル",
     cliSkills: "エージェントスキル",
-    macApp:
-      "これは Mac 版の {{app}} です。ストアからインストールされるのはウェブ版です。",
-    ownBuild:
-      "これは Mod を加えた当社独自ビルドの {{app}} で、配布されているそのままのものではありません。",
+    macApp: "Mac版アプリ。",
+    ownBuild: "MODを加えた独自ビルドです。",
+    ownBuildPointer:
+      "MODを加えた独自ビルドです。クリップ内のポインターは後から描き加えたもので、実際のマウスの動きに沿っています。",
+    testServer:
+      "テスト用に用意した、全機能版のImmichサーバーです。日付の一部は架空のものです。",
     fullComparison: "詳しい比較を見る",
     modsIntro:
       "Mod を使うと、機能を追加したり、アプリの見た目や動作を変えたりできます。",
@@ -370,12 +372,12 @@ const jaJP = {
         alt: "同じフレームが 3D で傾き、レイヤーの間に隙間ができています。",
       },
       "figcraft-simulate-colorblindness": {
-        task: "グラフの色が区別できるか確認する",
+        task: "見分けにくい色がないかページを確認する",
         workflow:
-          "View → Color vision を開いて Deuteranopia を選びます。4つのパネルを比べます。似すぎて見える場合は、模様や直接ラベルを加えます。元の配色を確認するには Normal に戻します。",
-        alt: "Deuteranopia プレビューで緑の棒が灰色に見える日別売上グラフ。",
+          "View → Color vision を開いて Deuteranopia を選びます。ボタンと写真を元の表示と比べます。色だけで目立たせている部分があれば、ラベルかアイコンを加えます。元の配色を確認するには Normal に戻します。",
+        alt: "Deuteranopia プレビューの旅行ページ。赤いボタンと赤い花がオリーブ色に見えます。",
         beforeAlt:
-          "Normal モードの元の日別売上グラフ。前半は灰色、後半は緑の棒です。",
+          "Normal モードの同じ旅行ページ。赤いボタン、ピンク色の砂漠の空、赤と黄色の花が見えます。",
         link: "Figma デザイナーが使う色覚ツール",
       },
       "figcraft-stress-test-text": {
@@ -748,7 +750,7 @@ const jaJP = {
       "mermaid-rename-node":
         "ノード ID を変更する前に、影響するすべての行を確認できます。",
       "mermaid-number-edges":
-        "フローチャートの番号付きの矢印をクリックすると、対応するコードの行へ移動できます。",
+        "フローチャートの矢印の横にある番号をクリックすると、対応するコードの行へ移動できます。",
       "plannotator-check-overlaps":
         "フィードバックを送る前に、同じ語句に対する編集どうしを行き来できます。",
       "plannotator-check-anchors":
@@ -1070,7 +1072,8 @@ const jaJP = {
       "mail-priority-inbox": "重要な会話を先に表示します。",
       "calendar-conflict-preview":
         "重なっている予定を確認し、保存する前に別の時間を2つまで試せます。",
-      "mail-split-pane": "受信トレイの横でメールを読めます。",
+      "mail-split-pane":
+        "左に受信トレイを表示したまま、選んだ会話を右側で読めます。",
       inbox: "返答、プランの確認、承認が必要なチャットを確認できます。",
       "calendar-focus-blocks":
         "集中したい時間の長さを選び、カレンダーの空き時間を見つけられます。",
@@ -1094,7 +1097,7 @@ const jaJP = {
       "openclaw-prompt-preflight":
         "プロンプトを送る前に、危険なコマンドに関する警告を確認できます。",
       "openclaw-session-brief-export":
-        "最初の依頼と最近の返信を、編集できる引き継ぎメモとしてコピーできます。",
+        "最初の依頼と最新のメッセージの抜粋を、編集できる引き継ぎメモとしてコピーできます。",
       "opencode-diff-bookmarks":
         "後で見返したい diff ハンクを固定し、ワークスペース全体でレビュー済みのファイルを把握できます。",
       "zed-agent-tasks":
@@ -1128,6 +1131,8 @@ const jaJP = {
     terminalInstall: "ターミナルからインストール",
     getPaused:
       "RAW 写真でクラッシュする問題を修正しているため、入手を一時停止しています。",
+    getPausedSaving:
+      "Mac版アプリの保存の問題を修正しているため、入手を一時停止しています。",
     excalidrawIntro:
       "共有ホワイトボードにフローチャートを描けます。「Tidy diagram」を追加してつながった図形を整列させたり、スプレッドシートのセルを編集可能な表として貼り付けたりできます。",
     otherAlternatives: "{{product}} に代わるその他のアプリ",
@@ -1284,7 +1289,7 @@ const jaJP = {
       stackedit: "プレビューしながらMarkdownを執筆。",
       svgedit: "アイコンを描いてSVGを編集。",
       jspaint: "昔ながらのドット絵を描画。",
-      graphviz: "DOTグラフを描画して出力。",
+      graphviz: "DOTグラフを描画し、入力しながら図を確認。",
       memos: "プライベートなノートにすばやくメモ。",
       "open-webui":
         "接続したAIモデルと、プライベートなワークスペースでチャット。",
@@ -1409,15 +1414,15 @@ const jaJP = {
     label: "フィードバック",
     placeholder: "このドキュメントをより良くする方法を教えてください。",
     barPositive: "肯定的",
-    barMixed: "混合",
+    barMixed: "賛否両論",
     barNegative: "否定的",
     title: "{{name}}について人々が語ること",
-    quotes: "本人の言葉で",
+    quotes: "ユーザーの言葉で",
     from: "出典: {{sources}}",
     sourcesMethod: "方法と出典",
     evidence: "レポートを読む",
     love: "ユーザーが評価する点",
-    miss: "ユーザーが惜しむ点",
+    miss: "ユーザーが物足りなく感じる点",
     countedOne:
       "1人のレポートを確認しました。評価には{{reportsNeeded}}件のレポートが必要です。",
     countedMany:
@@ -4334,14 +4339,14 @@ const jaJP = {
     howWeGrade: "評価方法",
     price: "料金",
     customization: "カスタマイズ",
-    levelFullSource: "フルソース",
+    levelFullSource: "ソースコード全体",
     levelExtensions: "拡張機能",
     levelSettings: "設定",
     notYetGraded: "まだ評価されていません",
     noLongerAvailable: "提供終了",
     doesNotApply: "該当なし",
     setsTheStandard: "基準となります",
-    borderline: "境界上",
+    borderline: "ボーダーライン",
     roundOmitted: "1ラウンドを除く",
     rangeTo: "〜",
   },
@@ -4356,9 +4361,10 @@ const jaJP = {
   status: {
     notTested: "未テスト",
     notGraded: "未評価",
+    notCompared: "未比較",
     cantTestYet: "まだテストできません",
     tooFewReports: "レポート数が不足",
-    new: "新規",
+    new: "リリース直後",
     noDatedReleases: "日付付きリリースなし",
     couldntCheck: "確認できませんでした",
     doesNotApply: "該当なし",

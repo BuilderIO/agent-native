@@ -4,6 +4,14 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const lucidchartAlternatives: AlternativesGuide = {
   slug: "lucidchart",
+  credits: [
+    {
+      text: "drawDB pictures: The database is made up.",
+    },
+    {
+      text: "Excalidraw clip: The launch plan is made up.",
+    },
+  ],
   lead: "A flowchart for a meeting, a diagram in a manual and a database plan all fit in Lucidchart. What happens to each when you move to **Excalidraw**, **Mermaid Live Editor** or **drawDB**?",
   overview:
     "**Choose by what you need to edit.** In Excalidraw, you move each box by hand. In Mermaid Live Editor, you change the text and the diagram rearranges itself. In drawDB, you add tables and link them. Lucidchart still has the edge if you trade Visio files.",
@@ -176,7 +184,9 @@ export const lucidchartAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/lucidchart-alternatives/database-mermaid.webp",
           alt: "The tables of an airline database and their links in Mermaid Live Editor",
-          caption: "The data is Postgres Professional’s Airlines demo.",
+          credit: {
+            text: "Airlines demo database by Postgres Professional, MIT",
+          },
         },
         {
           src: "/store-preview/guides/lucidchart-alternatives/export-mermaid.webp",
@@ -255,11 +265,11 @@ export const lucidchartAlternatives: AlternativesGuide = {
       intro: "drawDB is a free editor for database diagrams.",
       slides: [
         {
-          src: "/store-preview/guides/drawdb-review/window-drawdb.webp",
-          alt: "Ten linked tables of a made-up database in drawDB, with a list of the tables on the left and the diagram on the right",
+          src: "/store-preview/apps/drawdb-clip.webp",
+          alt: "Eleven linked tables of a made-up botanic garden database in drawDB, with a list of the tables on the left and the diagram on the right",
           caption: "The database is made up.",
-          width: 2880,
-          height: 1800,
+          width: 1280,
+          height: 800,
         },
         {
           src: "/store-preview/guides/drawdb-review/typing-drawdb.webp",
