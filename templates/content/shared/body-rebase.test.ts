@@ -235,7 +235,7 @@ describe("rebaseBodyEdit", () => {
       ].join("\n"),
     );
 
-    it("keeps GitHub sync and suggestions on the default conflict path", () => {
+    it("keeps GitHub merge planning and suggestion carry-forward on the default conflict path", () => {
       const candidate = sf02Toggle.replace(
         "Delta paragraph stays untouched.",
         "Delta paragraph edited by agent.",
@@ -554,6 +554,37 @@ describe("rebaseBodyEdit", () => {
         ]),
       ).toBeNull();
     });
+
+    it("refuses a range that collapses two later blocks in the marked page", () => {
+      const tail = "\nFirst tail\nSecond tail";
+      const start = plan.length + 1;
+      expect(
+        optIn(plan + tail, left + tail, right + tail, [
+          { start, end: plan.length + tail.length },
+        ]),
+      ).toBeNull();
+    });
+
+    it("refuses a range that touches the stored toggle title", () => {
+      const start = plan.indexOf("S</summary>");
+      expect(optIn(plan, left, right, [{ start, end: start + 1 }])).toBeNull();
+    });
+
+    it.each(["**Plan**", "Plan"])(
+      "counts a rich title matching %s by markup or visible text",
+      (title) => {
+        const rich = toggle("**Plan**", "Extra").replace(
+          "<details open>",
+          '<details markdown="1" open>',
+        );
+        const base = toggle(title, "Top", "Bottom") + "\n" + rich;
+        conflict(
+          base,
+          base.replace("Top", "First"),
+          base.replace("Bottom", "Last"),
+        );
+      },
+    );
 
     it("matches the intended body in 20,000 generated edits, swaps, moves and copies", () => {
       const random = makeRng(9973);

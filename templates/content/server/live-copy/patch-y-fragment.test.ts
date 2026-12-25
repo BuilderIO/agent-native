@@ -1,10 +1,16 @@
-import { initProseMirrorDoc, updateYFragment } from "@tiptap/y-tiptap";
+import {
+  initProseMirrorDoc,
+  updateYFragment,
+  yXmlFragmentToProseMirrorRootNode,
+} from "@tiptap/y-tiptap";
 import { describe, expect, it } from "vitest";
 import * as Y from "yjs";
 
+import { commentAnchorTextOf } from "../../shared/comment-reanchor.js";
 import { createContentEditorStructuralSchema } from "../../shared/content-editor-structural-schema.js";
 import { LIVE_BODY_FIELD } from "../../shared/live-body.js";
-import { nfmToDoc } from "../../shared/nfm.js";
+import { canonicalizeNfm, nfmToDoc } from "../../shared/nfm.js";
+import { APPLY_SUGGESTION_EDIT } from "./apply-suggestion-edit.js";
 import {
   comparePatchVsMain,
   docMarkdown,
@@ -13,12 +19,14 @@ import {
   must,
   paragraphText,
   runComparativePatchVsMain,
+  runGeneratedLiveCopyChains,
+  runTask,
   spliceParagraph,
 } from "./patch-y-fragment.generated-chains.js";
 import {
-  applyLiveEditPlan,
   patchYFragment,
   patchScratchFragment,
+  applyLiveEditPlan,
 } from "./patch-y-fragment.js";
 
 const schema = createContentEditorStructuralSchema();
@@ -321,6 +329,149 @@ describe("patchYFragment and live-copy granular edits", () => {
     }
   });
 
+  it("rebase-body applies two edits in one paragraph without disturbing concurrent retype between them", async () => {
+    const source = "aone ctwo btwo done dtwo";
+    const seed = await runTask("liveCopy.seed", { state: null, source });
+    expect(seed.kind).toBe("changed");
+
+    const seedState = must(seed.state, "seed.state");
+    const tab = new Y.Doc();
+    Y.applyUpdate(tab, seedState);
+    const delAt = source.indexOf("btwo");
+    const uDel = spliceParagraph(tab, 0, delAt, delAt + 4, "");
+    const uRetype = spliceParagraph(tab, 0, delAt, delAt, "btwo");
+
+    const candidate = source
+      .replace("ctwo", "AGENTx")
+      .replace("done", "AGENTy");
+    const agent = await runTask("liveCopy.edit", {
+      state: seedState,
+      edit: "rebase-body",
+      input: {
+        base: source,
+        candidate,
+        authored: [
+          { start: source.indexOf("ctwo"), end: source.indexOf("ctwo") + 4 },
+          { start: source.indexOf("done"), end: source.indexOf("done") + 4 },
+        ],
+      },
+    });
+    expect(agent.kind).toBe("changed");
+
+    const mergedServer = await runTask("liveCopy.apply", {
+      state: must(agent.state, "agent.state"),
+      update: Y.mergeUpdates([uDel, uRetype]),
+    });
+    expect(mergedServer.kind).not.toBe("failed");
+    Y.applyUpdate(tab, must(agent.update, "agent.update"));
+
+    const expected = "aone AGENTx btwo AGENTy dtwo";
+    expect(docMarkdown(tab)).toBe(expected);
+    expect(mergedServer.text ?? agent.text).toBe(expected);
+    tab.destroy();
+  });
+
+  it("replace-body (History restore) patches two changed places in a paragraph while keeping concurrent text between them", async () => {
+    const current = "start oldA middle oldB end";
+    const restored = "start newA middle newB end";
+    const seed = await runTask("liveCopy.seed", {
+      state: null,
+      source: current,
+    });
+
+    const seedState = must(seed.state, "seed.state");
+    const tab = new Y.Doc();
+    Y.applyUpdate(tab, seedState);
+    const midAt = current.indexOf("middle");
+    const uTab = spliceParagraph(tab, 0, midAt, midAt + 6, "edited");
+
+    const res = await runTask("liveCopy.edit", {
+      state: seedState,
+      edit: "replace-body",
+      input: { content: restored, expected: current },
+    });
+    expect(res.kind).toBe("changed");
+
+    const applied = await runTask("liveCopy.apply", {
+      state: must(res.state, "res.state"),
+      update: uTab,
+    });
+    Y.applyUpdate(tab, must(res.update, "res.update"));
+
+    const expected = "start newA edited newB end";
+    expect(docMarkdown(tab)).toBe(expected);
+    expect(applied.text).toBe(expected);
+    tab.destroy();
+  });
+
+  it("append-body leaves earlier paragraphs untouched so concurrent edits there merge cleanly", async () => {
+    const source = "First alpha beta.\n\nSecond paragraph.";
+    const seed = await runTask("liveCopy.seed", { state: null, source });
+
+    const seedState = must(seed.state, "seed.state");
+    const tab = new Y.Doc();
+    Y.applyUpdate(tab, seedState);
+    const uTab = spliceParagraph(tab, 0, 6, 11, "gamma");
+
+    const res = await runTask("liveCopy.edit", {
+      state: seedState,
+      edit: "append-body",
+      input: { blocks: "Third appended." },
+    });
+    expect(res.kind).toBe("changed");
+
+    const applied = await runTask("liveCopy.apply", {
+      state: must(res.state, "res.state"),
+      update: uTab,
+    });
+    Y.applyUpdate(tab, must(res.update, "res.update"));
+
+    const expected = "First gamma beta.\nSecond paragraph.\nThird appended.";
+    expect(docMarkdown(tab)).toBe(expected);
+    expect(applied.text).toBe(expected);
+    tab.destroy();
+  });
+
+  it("applySuggestionEdit patches two changed places in a paragraph while keeping concurrent edits between them", async () => {
+    const source = "alpha first mid second omega";
+    const after = "alpha ONE mid TWO omega";
+    const seed = await runTask("liveCopy.seed", { state: null, source });
+
+    const seedState = must(seed.state, "seed.state");
+    const tab = new Y.Doc();
+    Y.applyUpdate(tab, seedState);
+    const midAt = source.indexOf("mid");
+    const uTab = spliceParagraph(tab, 0, midAt, midAt + 3, "LIVE");
+
+    const res = await runTask("liveCopy.edit", {
+      state: seedState,
+      edit: APPLY_SUGGESTION_EDIT,
+      input: {
+        steps: [
+          {
+            operation: {
+              before: { markdown: source },
+              after: { markdown: after },
+            },
+            acceptedSiblingRanges: [],
+          },
+        ],
+      },
+    });
+    expect(res.kind).toBe("changed");
+
+    const applied = await runTask("liveCopy.apply", {
+      state: must(res.state, "res.state"),
+      update: uTab,
+    });
+    Y.applyUpdate(tab, must(res.update, "res.update"));
+
+    const expected = "alpha ONE LIVE TWO omega";
+    expect(docMarkdown(tab)).toBe(expected);
+    expect(applied.text).toBe(expected);
+    tab.destroy();
+  });
+
   it("swapping a similar emoji (shared surrogate) keeps surrogate pairs whole alone and with another change", () => {
     const alone = comparePatchVsMain({
       initial: "Status 😀 ready",
@@ -373,6 +524,119 @@ describe("patchYFragment and live-copy granular edits", () => {
     expect(res.patch[0]).toContain("CONCURRENT");
     expect(res.patch[0]).toContain("endNew");
     expect(res.patch[0]).not.toContain("middleKeep");
+  });
+
+  it("preserves formatting, links, code marks, comments anchor text, mentions, and table cells", async () => {
+    const source = [
+      "Intro **bold** and *italic* and `code` and [Builder](https://builder.io) tail",
+      "",
+      "| Name | Status |",
+      "| --- | --- |",
+      "| Alpha | one keep two |",
+    ].join("\n");
+    const seed = await runTask("liveCopy.seed", { state: null, source });
+    expect(seed.kind).toBe("changed");
+
+    const candidate = source
+      .replace("Intro", "Opening")
+      .replace("tail", "ending")
+      .replace("one keep two", "1 keep 2");
+    const res = await runTask("liveCopy.edit", {
+      state: must(seed.state, "seed.state"),
+      edit: "rebase-body",
+      input: { base: source, candidate },
+    });
+    expect(res.kind).toBe("changed");
+    expect(res.text).toBe(canonicalizeNfm(candidate));
+    expect(res.text).toContain(
+      "Opening **bold** and *italic* and `code` and [Builder](https://builder.io) ending",
+    );
+    expect(res.text).toContain("<td>1 keep 2</td>");
+
+    const doc = new Y.Doc();
+    Y.applyUpdate(doc, must(res.state, "res.state"));
+    const anchor = commentAnchorTextOf(
+      yXmlFragmentToProseMirrorRootNode(
+        doc.getXmlFragment(LIVE_BODY_FIELD),
+        schema,
+      ).toJSON(),
+    );
+    expect(anchor).toContain("bold and italic and code and Builder");
+    expect(anchor).toContain("1 keep 2");
+
+    // Real inline mentions (`notionInlineAtom`: <mention-page>, <mention-user>)
+    // and real block-level `<ContentReference ... />` survive BEFORE patch,
+    // AFTER plain updateYFragment, and AFTER patchYFragment (including via rebase-body).
+    const mentionSource = [
+      'left1 keepL <mention-page url="https://www.notion.so/abc">A Page</mention-page> keepR right1',
+      'Cc <mention-user url="user://dana@example.com">Dana</mention-user> tail1',
+      '<ContentReference sourcePath="docs/example.md" title="Example" />',
+      "Closing line1",
+    ].join("\n");
+    const mentionTarget = [
+      'LEFT2 keepL <mention-page url="https://www.notion.so/abc">A Page</mention-page> keepR RIGHT2',
+      'Cc <mention-user url="user://dana@example.com">Dana</mention-user> tail2',
+      '<ContentReference sourcePath="docs/example.md" title="Example" />',
+      "Closing line2",
+    ].join("\n");
+
+    const runMentionCase = (usePatch: boolean) => {
+      const mDoc = new Y.Doc();
+      const mFrag = mDoc.getXmlFragment(LIVE_BODY_FIELD);
+      const beforeNode = schema.nodeFromJSON(nfmToDoc(mentionSource));
+      beforeNode.check();
+      const { meta } = initProseMirrorDoc(mFrag, schema);
+      updateYFragment(mDoc, mFrag, beforeNode, meta);
+      const beforeMd = docMarkdown(mDoc);
+      const beforeRoot = yXmlFragmentToProseMirrorRootNode(mFrag, schema);
+      expect(beforeRoot.childCount).toBe(4);
+      const contentRefBefore = mFrag.get(2);
+
+      const afterNode = schema.nodeFromJSON(nfmToDoc(mentionTarget));
+      afterNode.check();
+      if (usePatch) {
+        patchYFragment(mDoc, afterNode);
+      } else {
+        const { meta: m2 } = initProseMirrorDoc(mFrag, schema);
+        updateYFragment(mDoc, mFrag, afterNode, m2);
+      }
+      const afterMd = docMarkdown(mDoc);
+      const afterRoot = yXmlFragmentToProseMirrorRootNode(mFrag, schema);
+      const keptRefIdentity = mFrag.get(2) === contentRefBefore;
+      mDoc.destroy();
+      return {
+        beforeMd,
+        afterMd,
+        childCount: afterRoot.childCount,
+        p0Text: afterRoot.child(0).textContent,
+        keptRefIdentity,
+      };
+    };
+
+    const plainMention = runMentionCase(false);
+    const patchedMention = runMentionCase(true);
+    expect(patchedMention.beforeMd).toBe(canonicalizeNfm(mentionSource));
+    expect(patchedMention.afterMd).toBe(canonicalizeNfm(mentionTarget));
+    expect(patchedMention.afterMd).toBe(plainMention.afterMd);
+    expect(patchedMention.childCount).toBe(4);
+    expect(patchedMention.p0Text).toBe("LEFT2 keepL  keepR RIGHT2");
+    expect(patchedMention.keptRefIdentity).toBe(true);
+
+    // Also verify rebase-body preserves real mentions end-to-end.
+    const mSeed = await runTask("liveCopy.seed", {
+      state: null,
+      source: mentionSource,
+    });
+    expect(mSeed.kind).toBe("changed");
+    const mEdit = await runTask("liveCopy.edit", {
+      state: must(mSeed.state, "mSeed.state"),
+      edit: "rebase-body",
+      input: { base: mentionSource, candidate: mentionTarget },
+    });
+    expect(mEdit.kind).toBe("changed");
+    expect(mEdit.text).toBe(canonicalizeNfm(mentionTarget));
+
+    doc.destroy();
   });
 
   it("falls back via updateYFragment for an oversized or type-changed block only, leaving sibling blocks patched granularly and untouched", () => {
@@ -541,6 +805,20 @@ describe("patchYFragment and live-copy granular edits", () => {
     expect(stats.mainLost).toBeGreaterThan(0);
     expect(stats.lostAlthoughMainKeepsIt).toBe(0);
   });
+  it("passes 150 generated multi-tab, delayed/repeated, stale-base, structural, restore, close, and flag-off chains", async () => {
+    const stats = await runGeneratedLiveCopyChains(150, 1);
+    expect({
+      failures: stats.failures,
+      samples: stats.failureSamples,
+    }).toEqual({ failures: 0, samples: {} });
+    expect(stats.runs).toBe(150);
+    expect(stats.agentApplied).toBeGreaterThan(0);
+    expect(stats.structuralApplied).toBeGreaterThan(0);
+    expect(stats.appendsApplied).toBeGreaterThan(0);
+    expect(stats.flagOffSwitches).toBeGreaterThan(0);
+    expect(stats.tabsClosed).toBeGreaterThan(0);
+  });
+
   it("beats main on 200 comparative structural chains across paragraphs, headings, lists, and tables", () => {
     const stats = runComparativePatchVsMain(200, 1);
     expect({

@@ -985,6 +985,58 @@ describe("a GitHub folder linked for review", () => {
       expect(merged.content).toContain("Third, from GitHub.");
     });
 
+    it("keeps typing between GitHub merge planning and the live commit in a titled toggle", async () => {
+      const body = [
+        "Outside.",
+        "<empty-block/>",
+        "<details open>",
+        "<summary>Plan</summary>",
+        "\tAlpha.",
+        "\tDelta.",
+        "</details>",
+      ].join("\n");
+      const files = guideWith(
+        (text) => text.slice(0, text.indexOf("First paragraph.")) + body + "\n",
+      );
+      const { database, guide } = await linkForReview(files);
+      expect(guide.content).toBe(body);
+      await liveCopyPage.putPageOnLiveCopy(guide.documentId, { seeded: true });
+      await edit(guide.documentId, "Outside.", "Local heading.");
+      github.commit({
+        ...files,
+        "docs/guide.md": files["docs/guide.md"].replace(
+          "Delta.",
+          "From GitHub.",
+        ),
+      });
+
+      const writer = await import("../server/live-copy/write.js");
+      const commit = writer.editContentLiveCopy;
+      const pending = vi
+        .spyOn(writer, "editContentLiveCopy")
+        .mockImplementationOnce(async (id, options) => {
+          expect(id).toBe(guide.documentId);
+          expect(options.edit).toBe("rebase-body");
+          await edit(id, "Alpha.", "Typed while syncing.");
+          return commit(id, options);
+        });
+      try {
+        expect(await sync(database.id)).toMatchObject({
+          updated: 1,
+          conflicted: 0,
+        });
+        expect(pending).toHaveBeenCalled();
+        expect((await guidePage(database.id)).content).toBe(
+          body
+            .replace("Outside.", "Local heading.")
+            .replace("Alpha.", "Typed while syncing.")
+            .replace("Delta.", "From GitHub."),
+        );
+      } finally {
+        pending.mockRestore();
+      }
+    });
+
     it("holds a live page back when a push changes what people edited", async () => {
       const { database, guide } = await linkForReview();
       await liveCopyPage.putPageOnLiveCopy(guide.documentId, { seeded: true });

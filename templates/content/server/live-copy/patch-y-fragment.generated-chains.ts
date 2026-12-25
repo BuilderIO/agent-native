@@ -5,24 +5,60 @@ import {
 } from "@tiptap/y-tiptap";
 import * as Y from "yjs";
 
+import { rebaseBodyEdit } from "../../shared/body-rebase.js";
 import { createContentEditorStructuralSchema } from "../../shared/content-editor-structural-schema.js";
 import {
   LIVE_BODY_FIELD,
   materializeLiveBody,
 } from "../../shared/live-body.js";
-import { nfmToDoc } from "../../shared/nfm.js";
-import { patchScratchFragment, patchYFragment } from "./patch-y-fragment.js";
+import { appendNfmBlocks, nfmToDoc } from "../../shared/nfm.js";
+import { patchYFragment, patchScratchFragment } from "./patch-y-fragment.js";
+import { tasks } from "./tasks.js";
 
 function itemAt<T>(items: ArrayLike<T>, index: number): T | undefined {
   return index >= 0 && index < items.length ? items[index] : undefined;
 }
 
 const schema = createContentEditorStructuralSchema();
+const MAX_STATE_BYTES = 4 * 1024 * 1024;
+
+export type LiveCopySeedResult = {
+  kind: "changed" | "unchanged" | "failed";
+  state?: Uint8Array;
+  text?: string;
+  update?: Uint8Array;
+  reason?: string;
+};
+
+type LiveCopyTaskFn = (
+  arg: Record<string, unknown>,
+) => Promise<LiveCopySeedResult>;
+
+const taskHandlers = tasks as unknown as Record<
+  string,
+  LiveCopyTaskFn | undefined
+>;
+
 export function must<T>(value: T | null | undefined, label: string): T {
   if (value === null || value === undefined) {
     throw new Error(`Expected ${label} to be defined`);
   }
   return value;
+}
+
+export async function runTask(
+  name: "liveCopy.seed" | "liveCopy.apply" | "liveCopy.edit",
+  input: Record<string, unknown>,
+): Promise<LiveCopySeedResult> {
+  const fn = taskHandlers[name];
+  if (typeof fn !== "function") {
+    throw new Error(`Live-copy task "${name}" is missing from tasks export`);
+  }
+  return fn({
+    field: LIVE_BODY_FIELD,
+    maxStateBytes: MAX_STATE_BYTES,
+    ...input,
+  });
 }
 
 export function docMarkdown(doc: Y.Doc): string {
@@ -169,6 +205,899 @@ export function leafTextNodes(doc: Y.Doc): Y.XmlText[] {
   };
   walk(doc.getXmlFragment(LIVE_BODY_FIELD));
   return out;
+}
+
+export type GeneratedRunOutcome = {
+  seed: number;
+  failed: boolean;
+  splitDouble: number;
+  splitCut: number;
+  sql: string;
+};
+
+export type GeneratedSuiteMode = "patch" | "main";
+export type GeneratedChainPattern = "symmetric" | "v7-original";
+
+export type GeneratedSuiteStats = {
+  mode: GeneratedSuiteMode;
+  pattern: GeneratedChainPattern;
+  runs: number;
+  failures: number;
+  sameSpotInterleave: number;
+  agentTagInterleave: number;
+  splitDouble: number;
+  splitDoubleByWord: Record<string, number>;
+  splitCut: number;
+  failureCounts: Record<string, number>;
+  failureSamples: Record<string, Array<Record<string, unknown>>>;
+  firstFailure?: Record<string, unknown>;
+  agentApplied: number;
+  agentRefused: number;
+  structuralApplied: number;
+  restoresApplied: number;
+  appendsApplied: number;
+  flagOffSwitches: number;
+  tabsClosed: number;
+};
+
+export type PairedSplitComparison = {
+  patchTotal: number;
+  mainTotal: number;
+  patchOnlyRuns: number;
+  mainOnlyRuns: number;
+  bothRuns: number;
+  patchOnlySamples: Array<Record<string, unknown>>;
+};
+
+export type PairedSplitCutComparison = {
+  patchTotal: number;
+  mainTotal: number;
+  patchOnlyRuns: number;
+  mainOnlyRuns: number;
+  bothRuns: number;
+};
+
+export type PairedGeneratedStats = {
+  runs: number;
+  pattern: GeneratedChainPattern;
+  patch: GeneratedSuiteStats;
+  main: GeneratedSuiteStats;
+  splitDouble: PairedSplitComparison;
+  splitCut: PairedSplitCutComparison;
+};
+
+function isSubsequence(needle: string, haystack: string): boolean {
+  let j = 0;
+  for (let i = 0; i < haystack.length && j < needle.length; i += 1) {
+    if (haystack.charAt(i) === needle.charAt(j)) j += 1;
+  }
+  return j === needle.length;
+}
+
+function letterCounts(text: string): Map<string, number> {
+  const counts = new Map<string, number>();
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text.charAt(i);
+    if (ch !== " " && ch !== "\n" && ch !== "\t") {
+      counts.set(ch, (counts.get(ch) ?? 0) + 1);
+    }
+  }
+  return counts;
+}
+
+function hasMissingLetters(
+  expectedWords: readonly string[],
+  sql: string,
+): string | null {
+  const want = letterCounts(expectedWords.join(" "));
+  const have = letterCounts(sql);
+  for (const [ch, needed] of want) {
+    const actual = have.get(ch) ?? 0;
+    if (actual < needed) {
+      return `${ch}(need=${needed},have=${actual})`;
+    }
+  }
+  return null;
+}
+
+function applyServerEditInProcess(args: {
+  state: Uint8Array;
+  edit: "rebase-body" | "replace-body" | "append-body";
+  input: Record<string, unknown>;
+  applyTarget: (
+    doc: Y.Doc,
+    frag: Y.XmlFragment,
+    targetNode: ReturnType<typeof schema.nodeFromJSON>,
+  ) => void;
+}): LiveCopySeedResult {
+  const doc = new Y.Doc();
+  try {
+    Y.applyUpdate(doc, args.state);
+    const current = docMarkdown(doc);
+    let nextContent: string | null = null;
+    if (args.edit === "rebase-body") {
+      const base = String(args.input.base ?? "");
+      const candidate = String(args.input.candidate ?? "");
+      const authored = (args.input.authored ?? []) as Array<{
+        start: number;
+        end: number;
+      }>;
+      nextContent =
+        current === base
+          ? candidate
+          : rebaseBodyEdit(base, candidate, current, authored);
+      if (nextContent === null) return { kind: "failed", reason: "conflict" };
+    } else if (args.edit === "replace-body") {
+      if (
+        args.input.expected !== undefined &&
+        current !== String(args.input.expected)
+      ) {
+        return { kind: "failed", reason: "base_changed" };
+      }
+      nextContent = String(args.input.content ?? "");
+    } else {
+      nextContent = appendNfmBlocks(current, String(args.input.blocks ?? ""));
+    }
+    const sv = Y.encodeStateVector(doc);
+    const frag = doc.getXmlFragment(LIVE_BODY_FIELD);
+    const targetNode = schema.nodeFromJSON(nfmToDoc(nextContent));
+    args.applyTarget(doc, frag, targetNode);
+    const update = Y.encodeStateAsUpdate(doc, sv);
+    const state = Y.encodeStateAsUpdate(doc);
+    const text = docMarkdown(doc);
+    return { kind: "changed", state, text, update };
+  } finally {
+    doc.destroy();
+  }
+}
+
+const SPLIT_ANCHORS = ["eone", "etwo", "fone", "ftwo", "gone"] as const;
+const P1_WORDS = ["eone", "etwo", "fone", "ftwo", "gone", "gtwo"] as const;
+
+/**
+ * Generated multi-tab live-copy simulation using the real `tasks` handlers and
+ * real `Y.Doc`s: 2 and 3 tabs, delayed/out-of-order/repeated updates, agent
+ * edits from fresh and stale bases in 1 and 2 places, structural agent edits
+ * (edit+add-after, edit+remove-next, split across all 5 symmetric cut points,
+ * add-before+edit) with concurrent typing/deleting in the changed block,
+ * History restore (`replace-body`), `append-body`, a tab closing mid-run, and
+ * the live-copy flag turning off.
+ */
+export async function runGeneratedLiveCopyChains(
+  count: number,
+  seedOffset = 1,
+  mode: GeneratedSuiteMode = "patch",
+  onRun?: (outcome: GeneratedRunOutcome) => void,
+  pattern: GeneratedChainPattern = "symmetric",
+): Promise<GeneratedSuiteStats> {
+  const P0 = "aone atwo bone btwo cone ctwo done dtwo";
+  const P1 = P1_WORDS.join(" ");
+  const P2 = "hone htwo ione itwo";
+  const seed = await runTask("liveCopy.seed", {
+    state: null,
+    source: `${P0}\n${P1}\n${P2}`,
+  });
+  if (seed.kind !== "changed") {
+    throw new Error(`Seed failed: ${JSON.stringify(seed)}`);
+  }
+  const initialState = must(seed.state, "seed.state");
+  const initialText = must(seed.text, "seed.text");
+
+  const failureCountsMap = new Map<string, number>();
+  const failureSamplesMap = new Map<string, Array<Record<string, unknown>>>();
+  const splitDoubleByWordMap = new Map<string, number>();
+
+  const stats: GeneratedSuiteStats = {
+    mode,
+    pattern,
+    runs: 0,
+    failures: 0,
+    sameSpotInterleave: 0,
+    agentTagInterleave: 0,
+    splitDouble: 0,
+    splitDoubleByWord: {},
+    splitCut: 0,
+    failureCounts: {},
+    failureSamples: {},
+    agentApplied: 0,
+    agentRefused: 0,
+    structuralApplied: 0,
+    restoresApplied: 0,
+    appendsApplied: 0,
+    flagOffSwitches: 0,
+    tabsClosed: 0,
+  };
+
+  const runServerEdit = async (
+    stateBytes: Uint8Array,
+    edit: "rebase-body" | "replace-body" | "append-body",
+    input: Record<string, unknown>,
+  ): Promise<LiveCopySeedResult> => {
+    if (mode === "main") {
+      return applyServerEditInProcess({
+        state: stateBytes,
+        edit,
+        input,
+        applyTarget: (doc, frag, targetNode) => {
+          const { meta } = initProseMirrorDoc(frag, schema);
+          updateYFragment(doc, frag, targetNode, meta);
+        },
+      });
+    }
+    return runTask("liveCopy.edit", { state: stateBytes, edit, input });
+  };
+
+  for (let n = 0; n < count; n += 1) {
+    const r = makeRng(seedOffset * 1_000_000 + n);
+    const tabCount = r() < 0.5 ? 2 : 3;
+    const docs = Array.from({ length: tabCount }, () => {
+      const d = new Y.Doc();
+      Y.applyUpdate(d, initialState);
+      return d;
+    });
+    const closed = Array.from({ length: tabCount }, () => false);
+    const sim: {
+      state: Uint8Array;
+      sql: string;
+      liveCopyEnabled: boolean;
+      agentN: number;
+      structuralDone: boolean;
+      didSplit: boolean;
+      restoredSnapshot: string | null;
+    } = {
+      state: initialState,
+      sql: initialText,
+      liveCopyEnabled: true,
+      agentN: 0,
+      structuralDone: false,
+      didSplit: false,
+      restoredSnapshot: null,
+    };
+    const history: string[] = [initialText];
+    const out: Uint8Array[][] = Array.from({ length: tabCount }, () => []);
+    const inn: Uint8Array[][] = Array.from({ length: tabCount }, () => []);
+    let own: string[][];
+    if (pattern === "v7-original") {
+      own =
+        tabCount === 2
+          ? [
+              ["aone", "btwo", "cone", "eone", "ftwo"],
+              ["atwo", "bone", "dtwo", "etwo", "gone"],
+            ]
+          : [
+              ["aone", "btwo", "eone"],
+              ["atwo", "bone", "etwo"],
+              ["cone", "dtwo", "ftwo", "gone"],
+            ];
+    } else {
+      const p0Own: string[][] =
+        tabCount === 2
+          ? [
+              ["aone", "btwo", "cone"],
+              ["atwo", "bone", "dtwo"],
+            ]
+          : [
+              ["aone", "btwo"],
+              ["atwo", "bone"],
+              ["cone", "dtwo"],
+            ];
+      // Distribute all 6 P1 words symmetrically across tabs (rotated by n so
+      // tab-close runs affect every word identically).
+      own = p0Own.map((words) => [...words]);
+      for (let wi = 0; wi < P1_WORDS.length; wi += 1) {
+        const word = itemAt(P1_WORDS, wi);
+        const bucket = itemAt(own, (wi + n) % tabCount);
+        if (word !== undefined && bucket !== undefined) {
+          bucket.push(word);
+        }
+      }
+    }
+    const present = new Map<string, boolean>();
+    for (const w of own.flat()) present.set(w, true);
+    const typedExtra: string[] = [];
+    const agentWant: string[] = [];
+    const appendWant: string[] = [];
+    type PendingRetype = {
+      w: string;
+      i: number;
+      rel: Y.RelativePosition;
+    };
+    const pend: Array<PendingRetype | null> = Array.from(
+      { length: tabCount },
+      () => null,
+    );
+
+    const getYText = (t: number, b: number): Y.XmlText | null => {
+      const doc = itemAt(docs, t);
+      if (doc === undefined) return null;
+      const frag = doc.getXmlFragment(LIVE_BODY_FIELD);
+      if (b >= frag.length) return null;
+      const el = frag.get(b);
+      if (!(el instanceof Y.XmlElement)) return null;
+      const first = el.get(0);
+      return first instanceof Y.XmlText ? first : null;
+    };
+
+    const findBlockWith = (doc: Y.Doc, token: string): number => {
+      const paras = paragraphTexts(doc);
+      return paras.findIndex((p) => p.includes(token));
+    };
+
+    const act = (t: number) => {
+      if (itemAt(closed, t)) return;
+      const doc = itemAt(docs, t);
+      const outQueue = itemAt(out, t);
+      if (doc === undefined || outQueue === undefined) return;
+      const p = itemAt(pend, t) ?? null;
+      if (p) {
+        const abs = Y.createAbsolutePositionFromRelativePosition(p.rel, doc);
+        if (!abs || !(abs.type instanceof Y.XmlText) || abs.type.doc !== doc) {
+          pend[t] = null;
+          return;
+        }
+        const yt = abs.type;
+        const ch = p.w.charAt(p.i);
+        const sv = Y.encodeStateVector(doc);
+        doc.transact(() => {
+          yt.insert(abs.index, ch);
+        });
+        outQueue.push(Y.encodeStateAsUpdate(doc, sv));
+        p.rel = Y.createRelativePositionFromTypeIndex(yt, abs.index + 1, -1);
+        p.i += 1;
+        if (p.i === p.w.length) {
+          present.set(p.w, true);
+          pend[t] = null;
+        }
+        return;
+      }
+      if (r() < 0.15 && typedExtra.length < 2) {
+        const paras = paragraphTexts(doc);
+        const targetIdx = Math.min(paras.length - 1, r() < 0.5 ? 0 : 1);
+        const line = targetIdx >= 0 ? itemAt(paras, targetIdx) : undefined;
+        if (line !== undefined && getYText(t, targetIdx)) {
+          const tok = `USR${n}_${t}_${typedExtra.length}`;
+          const update = spliceParagraph(
+            doc,
+            targetIdx,
+            line.length,
+            line.length,
+            ` ${tok}`,
+          );
+          outQueue.push(update);
+          typedExtra.push(tok);
+          return;
+        }
+      }
+      const words = itemAt(own, t);
+      if (words === undefined || words.length === 0) return;
+      const w = itemAt(words, Math.floor(r() * words.length));
+      if (w === undefined) return;
+      const b = findBlockWith(doc, w);
+      if (b < 0) return;
+      const s = paragraphText(doc, b);
+      const at = s.indexOf(w);
+      if (present.get(w) && at >= 0) {
+        const update = spliceParagraph(doc, b, at, at + w.length, "");
+        outQueue.push(update);
+        present.set(w, false);
+        const yt = getYText(t, b);
+        if (yt && r() < 0.75) {
+          pend[t] = {
+            w,
+            i: 0,
+            rel: Y.createRelativePositionFromTypeIndex(yt, at, -1),
+          };
+        }
+      }
+    };
+
+    const flush = async (t: number) => {
+      if (itemAt(closed, t)) return;
+      const queue = itemAt(out, t);
+      const doc = itemAt(docs, t);
+      if (queue === undefined || doc === undefined || queue.length === 0) {
+        return;
+      }
+      const batch = queue.splice(0);
+      const merged = Y.mergeUpdates(batch);
+      if (sim.liveCopyEnabled) {
+        const applied = await runTask("liveCopy.apply", {
+          state: sim.state,
+          update: merged,
+        });
+        if (applied.kind === "failed") {
+          throw new Error(`apply failed: ${JSON.stringify(applied)}`);
+        }
+        if (applied.kind === "changed" && applied.state && applied.text) {
+          sim.state = applied.state;
+          sim.sql = applied.text;
+          history.push(sim.sql);
+        }
+      } else {
+        sim.sql = docMarkdown(doc);
+      }
+      for (let peer = 0; peer < tabCount; peer += 1) {
+        if (peer === t || itemAt(closed, peer)) continue;
+        const peerIn = itemAt(inn, peer);
+        if (peerIn === undefined) continue;
+        peerIn.push(merged);
+        if (r() < 0.25) peerIn.push(merged);
+      }
+    };
+
+    const recv = (t: number) => {
+      if (itemAt(closed, t)) return;
+      const queue = itemAt(inn, t);
+      const doc = itemAt(docs, t);
+      if (queue === undefined || doc === undefined || queue.length === 0) {
+        return;
+      }
+      const pick = r() < 0.2 ? Math.floor(r() * queue.length) : 0;
+      const update = itemAt(queue.splice(pick, 1), 0);
+      if (update !== undefined) Y.applyUpdate(doc, update);
+    };
+
+    const agentEdit = async () => {
+      if (!sim.liveCopyEnabled || sim.agentN >= 2) return;
+      const stale = r() < 0.5;
+      const base = stale
+        ? (itemAt(
+            history,
+            Math.max(0, history.length - 1 - Math.floor(r() * 3)),
+          ) ?? sim.sql)
+        : sim.sql;
+      sim.agentN += 1;
+      const m = `AGENT${sim.agentN}`;
+      const twoPlaces = r() < 0.65;
+      let cand = base;
+      const ranges: Array<{ start: number; end: number }> = [];
+      const rep = (find: string, to: string): boolean => {
+        const i = base.indexOf(find);
+        if (i < 0) return false;
+        cand = cand.replace(find, to);
+        ranges.push({ start: i, end: i + find.length });
+        return true;
+      };
+      const firstFind =
+        sim.agentN === 1 ? "ctwo" : pattern === "v7-original" ? "fone" : "hone";
+      const secondFind =
+        sim.agentN === 1 ? "done" : pattern === "v7-original" ? "gtwo" : "itwo";
+      const want: string[] = [];
+      if (!rep(firstFind, `${m}x`)) return;
+      want.push(`${m}x`);
+      if (twoPlaces) {
+        if (!rep(secondFind, `${m}y`)) return;
+        want.push(`${m}y`);
+      }
+      const res = await runServerEdit(sim.state, "rebase-body", {
+        base,
+        candidate: cand,
+        authored: ranges,
+      });
+      if (res.kind === "failed") {
+        stats.agentRefused += 1;
+        return;
+      }
+      if (res.kind === "changed" && res.state && res.text && res.update) {
+        sim.state = res.state;
+        sim.sql = res.text;
+        history.push(sim.sql);
+        agentWant.push(...want);
+        stats.agentApplied += 1;
+        for (let t = 0; t < tabCount; t += 1) {
+          if (!itemAt(closed, t)) itemAt(inn, t)?.push(res.update);
+        }
+      }
+    };
+
+    const structuralEdit = async () => {
+      if (!sim.liveCopyEnabled || sim.structuralDone) return;
+      const blocks = sim.sql.split("\n");
+      const b0 = itemAt(blocks, 0);
+      const p1 = itemAt(blocks, 1);
+      if (blocks.length < 3 || b0 === undefined || p1 === undefined) return;
+      const kind = n % 4;
+      const tag = `STR${n}`;
+      const addedTag = `ADD${n}`;
+      const deletedBlock = kind === 1 ? (itemAt(blocks, 2) ?? "") : "";
+      let nextBlocks: string[];
+      if (pattern === "v7-original") {
+        if (!p1.includes("fone")) return;
+        if (kind === 3) sim.didSplit = true;
+        const editedP1 = p1.replace("fone", tag);
+        const splitAt = editedP1.indexOf(tag);
+        nextBlocks =
+          kind === 0
+            ? [b0, editedP1, `Added after ${addedTag}`, ...blocks.slice(2)]
+            : kind === 1
+              ? [b0, editedP1, ...blocks.slice(3)]
+              : kind === 2
+                ? [b0, `Added before ${addedTag}`, editedP1, ...blocks.slice(2)]
+                : [
+                    b0,
+                    editedP1.slice(0, splitAt + tag.length).trim(),
+                    editedP1.slice(splitAt + tag.length).trim() ||
+                      `Split tail ${addedTag}`,
+                    ...blocks.slice(2),
+                  ];
+      } else if (kind === 3) {
+        const splitIdx = Math.floor(n / 4) % SPLIT_ANCHORS.length;
+        const splitAfter = itemAt(SPLIT_ANCHORS, splitIdx);
+        let leftRaw = "";
+        let rightRaw = "";
+        const anchorAt = splitAfter !== undefined ? p1.indexOf(splitAfter) : -1;
+        if (splitAfter !== undefined && anchorAt >= 0) {
+          const cut = anchorAt + splitAfter.length;
+          leftRaw = p1.slice(0, cut).trim();
+          rightRaw = p1.slice(cut).trim();
+        } else {
+          const p1Tokens = p1.trim().split(/\s+/).filter(Boolean);
+          if (p1Tokens.length < 2) return;
+          const cutWord = Math.min(splitIdx + 1, p1Tokens.length - 1);
+          leftRaw = p1Tokens.slice(0, cutWord).join(" ");
+          rightRaw = p1Tokens.slice(cutWord).join(" ");
+        }
+        if (!leftRaw || !rightRaw) return;
+        const tagOnRight = Math.floor(n / 20) % 2 === 1;
+        const leftPart = tagOnRight ? leftRaw : `${leftRaw} ${tag}`;
+        const rightPart = tagOnRight ? `${tag} ${rightRaw}` : rightRaw;
+        sim.didSplit = true;
+        nextBlocks = [b0, leftPart, rightPart, ...blocks.slice(2)];
+      } else {
+        const editedP1 = `${tag} ${p1}`;
+        nextBlocks =
+          kind === 0
+            ? [b0, editedP1, `Added after ${addedTag}`, ...blocks.slice(2)]
+            : kind === 1
+              ? [b0, editedP1, ...blocks.slice(3)]
+              : [b0, `Added before ${addedTag}`, editedP1, ...blocks.slice(2)];
+      }
+      sim.structuralDone = true;
+      const candidate = nextBlocks.join("\n");
+      const res = await runServerEdit(sim.state, "replace-body", {
+        content: candidate,
+        expected: sim.sql,
+      });
+      if (res.kind === "changed" && res.state && res.text && res.update) {
+        sim.state = res.state;
+        sim.sql = res.text;
+        history.push(sim.sql);
+        if (kind === 1 && deletedBlock.length > 0) {
+          // Kind 1 intentionally removes blocks[2] (P2), so any prior agent
+          // markers written into that removed block are no longer expected.
+          for (let i = agentWant.length - 1; i >= 0; i -= 1) {
+            const tok = itemAt(agentWant, i);
+            if (tok !== undefined && deletedBlock.includes(tok)) {
+              agentWant.splice(i, 1);
+            }
+          }
+        }
+        agentWant.push(tag);
+        if (kind === 0 || kind === 2) agentWant.push(addedTag);
+        stats.structuralApplied += 1;
+        for (let t = 0; t < tabCount; t += 1) {
+          if (!itemAt(closed, t)) itemAt(inn, t)?.push(res.update);
+        }
+      }
+    };
+
+    const doAppend = async () => {
+      if (!sim.liveCopyEnabled || appendWant.length >= 1) return;
+      const marker = `APP${n}`;
+      const res = await runServerEdit(sim.state, "append-body", {
+        blocks: `Appended ${marker}.`,
+      });
+      if (res.kind === "changed" && res.state && res.text && res.update) {
+        sim.state = res.state;
+        sim.sql = res.text;
+        history.push(sim.sql);
+        appendWant.push(marker);
+        stats.appendsApplied += 1;
+        for (let t = 0; t < tabCount; t += 1) {
+          if (!itemAt(closed, t)) itemAt(inn, t)?.push(res.update);
+        }
+      }
+    };
+
+    const doRestore = async () => {
+      if (
+        !sim.liveCopyEnabled ||
+        history.length < 2 ||
+        sim.restoredSnapshot !== null
+      ) {
+        return;
+      }
+      const target = itemAt(history, 0);
+      if (target === undefined) return;
+      const res = await runServerEdit(sim.state, "replace-body", {
+        content: target,
+        expected: sim.sql,
+      });
+      if (res.kind === "changed" && res.state && res.text && res.update) {
+        sim.state = res.state;
+        sim.sql = res.text;
+        history.push(sim.sql);
+        sim.restoredSnapshot = target;
+        stats.restoresApplied += 1;
+        for (let t = 0; t < tabCount; t += 1) {
+          if (!itemAt(closed, t)) itemAt(inn, t)?.push(res.update);
+        }
+      }
+    };
+
+    const shouldCloseLastTab = tabCount === 3 && n % 11 === 0;
+    const shouldFlipFlagOff = n % 17 === 0;
+
+    for (let step = 0; step < 50; step += 1) {
+      if (shouldCloseLastTab && step === 25 && !itemAt(closed, tabCount - 1)) {
+        await flush(tabCount - 1);
+        closed[tabCount - 1] = true;
+        pend[tabCount - 1] = null;
+        stats.tabsClosed += 1;
+      }
+      if (shouldFlipFlagOff && step === 32 && sim.liveCopyEnabled) {
+        sim.liveCopyEnabled = false;
+        stats.flagOffSwitches += 1;
+      }
+      const x = r();
+      const t = Math.floor(r() * tabCount);
+      if (x < 0.45) act(t);
+      else if (x < 0.65) await flush(t);
+      else if (x < 0.85) recv(t);
+      else if (x < 0.92) await agentEdit();
+      else if (x < 0.96) await structuralEdit();
+      else if (x < 0.985) await doAppend();
+      else if (!shouldFlipFlagOff && step === 40 && r() < 0.2)
+        await doRestore();
+    }
+
+    for (let t = 0; t < tabCount; t += 1) {
+      if (itemAt(closed, t)) continue;
+      while (itemAt(pend, t)) act(t);
+    }
+    for (let round = 0; round < 3; round += 1) {
+      for (let t = 0; t < tabCount; t += 1) {
+        if (itemAt(closed, t)) continue;
+        await flush(t);
+        while ((itemAt(inn, t)?.length ?? 0) > 0) recv(t);
+      }
+    }
+    for (let t = 0; t < tabCount; t += 1) {
+      if (itemAt(closed, t)) continue;
+      while ((itemAt(inn, t)?.length ?? 0) > 0) recv(t);
+    }
+
+    stats.runs += 1;
+    const seedId = seedOffset * 1_000_000 + n;
+    const openTexts: string[] = [];
+    for (let i = 0; i < docs.length; i += 1) {
+      if (itemAt(closed, i)) continue;
+      const docI = itemAt(docs, i);
+      if (docI !== undefined) openTexts.push(docMarkdown(docI));
+    }
+    const refText = itemAt(openTexts, 0) ?? sim.sql;
+    const tabsDiffer = openTexts.some((t) => t !== refText);
+    const savedDiffers = sim.liveCopyEnabled && refText !== sim.sql;
+
+    const runState = { failed: false, splitDouble: 0, splitCut: 0 };
+
+    const fail = (reason: string) => {
+      if (!runState.failed) {
+        stats.failures += 1;
+        runState.failed = true;
+      }
+      failureCountsMap.set(reason, (failureCountsMap.get(reason) ?? 0) + 1);
+      const sample = {
+        seed: seedId,
+        reason,
+        liveCopyEnabled: sim.liveCopyEnabled,
+        restored: sim.restoredSnapshot !== null,
+        didSplit: sim.didSplit,
+        structuralDone: sim.structuralDone,
+        sql: sim.sql,
+        openTexts,
+      };
+      stats.firstFailure ??= sample;
+      const bucket = failureSamplesMap.get(reason) ?? [];
+      if (bucket.length < 3) {
+        bucket.push(sample);
+        failureSamplesMap.set(reason, bucket);
+      }
+    };
+
+    // Strip concurrent end-of-line USR... tokens to detect pure simultaneous
+    // same-spot typing (another tab appending USR... at end-of-line mid-retype)
+    // where zero letters are missing.
+    const sqlWithoutExtra = typedExtra.reduce(
+      (acc, tok) => acc.split(` ${tok}`).join("").split(tok).join(""),
+      sim.sql,
+    );
+
+    if (tabsDiffer) {
+      fail("open_tabs_differ");
+    } else if (savedDiffers) {
+      fail("saved_ne_live_tabs");
+    } else if (sim.restoredSnapshot === null && sim.liveCopyEnabled) {
+      const cnt = (w: string) => sim.sql.split(w).length - 1;
+      // Count EVERY word of the run without stopping at the first failure so
+      // patch and main are compared on identical full-run counts.
+      const expectedPresentWords: string[] = [];
+      for (const [w, expectedPresent] of present) {
+        if (expectedPresent) expectedPresentWords.push(w);
+        const c = cnt(w);
+        if (c > 1) {
+          if (sim.didSplit && c === 2) {
+            stats.splitDouble += 1;
+            runState.splitDouble += 1;
+            splitDoubleByWordMap.set(w, (splitDoubleByWordMap.get(w) ?? 0) + 1);
+          } else {
+            fail(`word_doubled:${w}`);
+          }
+        }
+        if (!shouldCloseLastTab) {
+          if (expectedPresent && c === 0) {
+            const restoredCount = sqlWithoutExtra.split(w).length - 1;
+            if (typedExtra.length > 0 && restoredCount === 1) {
+              stats.sameSpotInterleave += 1;
+            } else if (sim.didSplit && isSubsequence(w, sqlWithoutExtra)) {
+              stats.splitCut += 1;
+              runState.splitCut += 1;
+            } else {
+              fail(
+                sim.didSplit
+                  ? `split_letter_missing:${w}`
+                  : `word_lost_or_garbled:${w}`,
+              );
+            }
+          } else if (!sim.didSplit && !expectedPresent && c > 0) {
+            fail(`deleted_word_returned:${w}`);
+          }
+        }
+      }
+      if (sim.didSplit && !shouldCloseLastTab) {
+        const missingLetter = hasMissingLetters(
+          [...expectedPresentWords, ...typedExtra, ...agentWant, ...appendWant],
+          sim.sql,
+        );
+        if (missingLetter !== null) {
+          fail(`split_letter_missing:${missingLetter}`);
+        }
+      }
+      for (const tok of typedExtra) {
+        if (!shouldCloseLastTab && cnt(tok) !== 1) {
+          fail(`typed_extra_count_${cnt(tok)}:${tok}`);
+        }
+      }
+      for (const w of [...agentWant, ...appendWant]) {
+        const c = cnt(w);
+        if (c !== 1) {
+          const requiredWords = shouldCloseLastTab
+            ? [...agentWant, ...appendWant]
+            : [
+                ...expectedPresentWords,
+                ...typedExtra,
+                ...agentWant,
+                ...appendWant,
+              ];
+          if (
+            c === 0 &&
+            isSubsequence(w, sim.sql) &&
+            hasMissingLetters(requiredWords, sim.sql) === null
+          ) {
+            stats.agentTagInterleave += 1;
+          } else {
+            fail(`server_edit_count_${c}:${w}`);
+          }
+        }
+      }
+    }
+
+    onRun?.({
+      seed: seedId,
+      failed: runState.failed,
+      splitDouble: runState.splitDouble,
+      splitCut: runState.splitCut,
+      sql: sim.sql,
+    });
+
+    for (const d of docs) d.destroy();
+  }
+
+  stats.splitDoubleByWord = Object.fromEntries(splitDoubleByWordMap);
+  stats.failureCounts = Object.fromEntries(failureCountsMap);
+  stats.failureSamples = Object.fromEntries(failureSamplesMap);
+  return stats;
+}
+
+function comparePairedSplitOutcomes(
+  patchRuns: readonly GeneratedRunOutcome[],
+  mainRuns: readonly GeneratedRunOutcome[],
+  patchTotalDouble: number,
+  mainTotalDouble: number,
+  patchTotalCut: number,
+  mainTotalCut: number,
+): {
+  splitDouble: PairedSplitComparison;
+  splitCut: PairedSplitCutComparison;
+} {
+  const splitDouble: PairedSplitComparison = {
+    patchTotal: patchTotalDouble,
+    mainTotal: mainTotalDouble,
+    patchOnlyRuns: 0,
+    mainOnlyRuns: 0,
+    bothRuns: 0,
+    patchOnlySamples: [],
+  };
+  const splitCut: PairedSplitCutComparison = {
+    patchTotal: patchTotalCut,
+    mainTotal: mainTotalCut,
+    patchOnlyRuns: 0,
+    mainOnlyRuns: 0,
+    bothRuns: 0,
+  };
+
+  for (let i = 0; i < patchRuns.length; i += 1) {
+    const p = itemAt(patchRuns, i);
+    const m = itemAt(mainRuns, i);
+    if (p === undefined || m === undefined) continue;
+    if (p.splitDouble > 0 && m.splitDouble > 0) splitDouble.bothRuns += 1;
+    else if (p.splitDouble > 0) {
+      splitDouble.patchOnlyRuns += 1;
+      if (splitDouble.patchOnlySamples.length < 5) {
+        splitDouble.patchOnlySamples.push({
+          seed: p.seed,
+          patchSplitDouble: p.splitDouble,
+          mainSplitDouble: m.splitDouble,
+          patchFailed: p.failed,
+          mainFailed: m.failed,
+          patchSql: p.sql,
+          mainSql: m.sql,
+        });
+      }
+    } else if (m.splitDouble > 0) splitDouble.mainOnlyRuns += 1;
+
+    if (p.splitCut > 0 && m.splitCut > 0) splitCut.bothRuns += 1;
+    else if (p.splitCut > 0) splitCut.patchOnlyRuns += 1;
+    else if (m.splitCut > 0) splitCut.mainOnlyRuns += 1;
+  }
+
+  return { splitDouble, splitCut };
+}
+
+/**
+ * Runs identical seeds through both `patch` and `main` (`updateYFragment`) and
+ * compares `splitDouble` and `splitCut` seed-by-seed without early-exit bias.
+ */
+export async function runPairedGeneratedLiveCopyChains(
+  count: number,
+  seedOffset = 1,
+  pattern: GeneratedChainPattern = "symmetric",
+): Promise<PairedGeneratedStats> {
+  const patchRuns: GeneratedRunOutcome[] = [];
+  const mainRuns: GeneratedRunOutcome[] = [];
+  const patch = await runGeneratedLiveCopyChains(
+    count,
+    seedOffset,
+    "patch",
+    (o) => patchRuns.push(o),
+    pattern,
+  );
+  const main = await runGeneratedLiveCopyChains(
+    count,
+    seedOffset,
+    "main",
+    (o) => mainRuns.push(o),
+    pattern,
+  );
+  const { splitDouble, splitCut } = comparePairedSplitOutcomes(
+    patchRuns,
+    mainRuns,
+    patch.splitDouble,
+    main.splitDouble,
+    patch.splitCut,
+    main.splitCut,
+  );
+  return { runs: count, pattern, patch, main, splitDouble, splitCut };
 }
 
 export type ComparativeStats = {
