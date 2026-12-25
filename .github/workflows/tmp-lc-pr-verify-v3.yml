@@ -1,0 +1,138 @@
+name: Temp Live-Copy PR Verify V3 (lining-up + 18k comparative + 60k multi-tab)
+
+on:
+  push:
+    branches:
+      - steve8708/tmp-lc-pr-verify-v3
+
+permissions:
+  contents: read
+  packages: read
+
+concurrency:
+  group: tmp-lc-pr-verify-v3
+  cancel-in-progress: true
+
+env:
+  SEGMENT_DOWNLOAD_TIMEOUT_MINS: "1"
+
+jobs:
+  unit-and-guards:
+    name: V3 Guards + Typecheck + Live-Copy Unit Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-pnpm
+        with:
+          restore-dist-cache: "true"
+
+      - name: Typecheck Content
+        run: pnpm --filter content typecheck
+
+      - name: Run Guards
+        run: |
+          BASE_SHA="b5c2ecf30aacf8e9396bdfd3c8eb19d2eed89fde"
+          pnpm guard:strict-lint --base "$BASE_SHA" || pnpm guard:strict-lint
+          pnpm guard:compiler-strictness
+          pnpm guard:no-new-escape-hatches
+          pnpm guard:no-silent-coercion
+          pnpm guard:e2e-harness
+
+      - name: Run live-copy unit tests
+        working-directory: templates/content
+        run: |
+          pnpm exec vitest run             server/live-copy/patch-y-fragment.test.ts             server/live-copy/apply-suggestion-edit.spec.ts             server/live-copy/live-copy.test.ts             server/lib/accepted-suggestion-live-copy.spec.ts
+
+  comparative-18k:
+    name: V3 Comparative 18k (s${{ matrix.shard }}/6)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-pnpm
+        with:
+          restore-dist-cache: "true"
+
+      - name: Run 3,000 comparative chains (paragraphs, headings, lists, tables)
+        working-directory: templates/content
+        run: |
+          mkdir -p "${{ runner.temp }}/cmp18k"
+          pnpm exec tsx -e '
+            import { writeFileSync } from "node:fs";
+            import { runComparativePatchVsMain } from "./server/live-copy/patch-y-fragment.test.ts";
+            const shard = Number(process.env.SHARD);
+            const stats = runComparativePatchVsMain(3000, shard);
+            console.log("CMP_18K_SHARD", shard, JSON.stringify(stats));
+            writeFileSync(process.env.OUT_FILE!, JSON.stringify({ shard, ...stats }, null, 2));
+            if (stats.wrongWithoutTyping > 0) process.exit(1);
+          '
+        env:
+          SHARD: ${{ matrix.shard }}
+          OUT_FILE: ${{ runner.temp }}/cmp18k/shard-${{ matrix.shard }}.json
+
+      - name: Upload comparative stats
+        if: ${{ always() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: lc-v3-cmp18k-s${{ matrix.shard }}
+          path: ${{ runner.temp }}/cmp18k/
+          retention-days: 7
+
+  fuzz-60k:
+    name: V3 Multi-Tab 60k Chains (s${{ matrix.shard }}/6)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-pnpm
+        with:
+          restore-dist-cache: "true"
+
+      - name: Run 10,000 generated multi-tab chains (shard ${{ matrix.shard }}/6)
+        working-directory: templates/content
+        run: |
+          mkdir -p "${{ runner.temp }}/fuzz60k"
+          pnpm exec tsx -e '
+            import { writeFileSync } from "node:fs";
+            import { runGeneratedLiveCopyChains } from "./server/live-copy/patch-y-fragment.test.ts";
+            async function main() {
+              const shard = Number(process.env.SHARD);
+              const stats = await runGeneratedLiveCopyChains(10000, shard);
+              console.log("FUZZ_60K_SHARD", shard, JSON.stringify(stats));
+              writeFileSync(process.env.OUT_FILE!, JSON.stringify({ shard, ...stats }, null, 2));
+              if (stats.failures > 0) process.exit(1);
+            }
+            main();
+          '
+        env:
+          SHARD: ${{ matrix.shard }}
+          OUT_FILE: ${{ runner.temp }}/fuzz60k/shard-${{ matrix.shard }}.json
+
+      - name: Upload fuzz shard stats
+        if: ${{ always() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: lc-v3-fuzz60k-s${{ matrix.shard }}
+          path: ${{ runner.temp }}/fuzz60k/
+          retention-days: 7

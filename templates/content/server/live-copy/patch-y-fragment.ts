@@ -1,0 +1,519 @@
+import type { Node as PMNode } from "@tiptap/pm/model";
+import { prosemirrorToYXmlFragment, updateYFragment } from "@tiptap/y-tiptap";
+import DiffMatchPatch, {
+  DIFF_DELETE,
+  DIFF_EQUAL,
+  DIFF_INSERT,
+  type Diff,
+} from "diff-match-patch";
+import * as Y from "yjs";
+
+// Two-pass granular Yjs patching for live-copy writes:
+// 1. Pass 1 aligns existing and target children in order (exact matches by key,
+//    changed same-kind blocks by monotonic text similarity, then leftover
+//    same-kind blocks between anchors), patches text and format hunks one by
+//    one in place, deletes unpaired live children, and inserts empty
+//    placeholders at unpaired target positions.
+// 2. Pass 2 runs `@tiptap/y-tiptap`'s `updateYFragment` with fresh metadata.
+//    Children already have equal lengths in the right order, so Pass 2 only
+//    fills empty placeholders, syncs element attributes, and updates any text
+//    Pass 1 skipped (non-string embeds or oversized text nodes).
+
+type Attrs = Record<string, unknown>;
+type TextOp = { insert: string; attrs: Attrs };
+
+const MAX_GRANULAR_TEXT_CHARS = 10_000;
+const MAX_ALIGN_CELLS = 40_000;
+
+function cleanAttrs(raw: unknown): Attrs {
+  const out: Attrs = {};
+  if (typeof raw !== "object" || raw === null || Array.isArray(raw)) return out;
+  for (const [k, v] of Object.entries(raw as Attrs)) {
+    if (k !== "ychange" && v !== null && v !== undefined) out[k] = v;
+  }
+  return out;
+}
+
+function stableJson(value: unknown): string {
+  if (typeof value !== "object" || value === null) return JSON.stringify(value);
+  if (Array.isArray(value)) return `[${value.map(stableJson).join(",")}]`;
+  const entries = Object.entries(value as Attrs)
+    .filter(([k, v]) => k !== "ychange" && v !== null && v !== undefined)
+    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+  return `{${entries.map(([k, v]) => `${JSON.stringify(k)}:${stableJson(v)}`).join(",")}}`;
+}
+
+function parseDelta(ytext: Y.XmlText): TextOp[] | null {
+  const ops: TextOp[] = [];
+  for (const item of ytext.toDelta() as unknown[]) {
+    if (
+      typeof item !== "object" ||
+      item === null ||
+      typeof (item as { insert?: unknown }).insert !== "string"
+    ) {
+      return null;
+    }
+    ops.push({
+      insert: (item as { insert: string }).insert,
+      attrs: cleanAttrs((item as { attributes?: unknown }).attributes),
+    });
+  }
+  return ops;
+}
+
+function sliceOps(
+  ops: readonly TextOp[],
+  from: number,
+  to: number,
+): Array<{ text: string; attrs: Attrs }> {
+  const out: Array<{ text: string; attrs: Attrs }> = [];
+  let off = 0;
+  for (const op of ops) {
+    const end = off + op.insert.length;
+    if (end > from && off < to) {
+      const s = Math.max(from, off);
+      const e = Math.min(to, end);
+      out.push({ text: op.insert.slice(s - off, e - off), attrs: op.attrs });
+    }
+    off = end;
+    if (off >= to) break;
+  }
+  return out;
+}
+
+function attrDiff(fromAttrs: Attrs, toAttrs: Attrs): Attrs | null {
+  const diff: Attrs = {};
+  let changed = false;
+  for (const [k, v] of Object.entries(toAttrs)) {
+    if (stableJson(fromAttrs[k]) !== stableJson(v)) {
+      diff[k] = v;
+      changed = true;
+    }
+  }
+  for (const k of Object.keys(fromAttrs)) {
+    if (!(k in toAttrs)) {
+      diff[k] = null;
+      changed = true;
+    }
+  }
+  return changed ? diff : null;
+}
+
+function isHighSurrogate(code: number): boolean {
+  return code >= 0xd800 && code <= 0xdbff;
+}
+
+function isLowSurrogate(code: number): boolean {
+  return code >= 0xdc00 && code <= 0xdfff;
+}
+
+/** Keeps UTF-16 surrogate pairs (e.g. emoji) whole across diff boundaries. */
+function keepSurrogatePairsWhole(raw: readonly Diff[]): Diff[] {
+  const diffs: Diff[] = raw.map(([op, text]) => [op, text]);
+  for (let i = 0; i < diffs.length; i += 1) {
+    const cur = diffs[i];
+    if (!cur || cur[0] !== DIFF_EQUAL || cur[1].length === 0) continue;
+    if (isHighSurrogate(cur[1].charCodeAt(cur[1].length - 1))) {
+      const ch = cur[1].slice(-1);
+      cur[1] = cur[1].slice(0, -1);
+      diffs.splice(i + 1, 0, [DIFF_DELETE, ch], [DIFF_INSERT, ch]);
+    }
+    if (cur[1].length > 0 && isLowSurrogate(cur[1].charCodeAt(0))) {
+      const ch = cur[1].slice(0, 1);
+      cur[1] = cur[1].slice(1);
+      diffs.splice(i, 0, [DIFF_DELETE, ch], [DIFF_INSERT, ch]);
+      i += 2;
+    }
+  }
+  return diffs.filter(([, text]) => text.length > 0);
+}
+
+function makeDmp(): DiffMatchPatch {
+  const dmp = new DiffMatchPatch();
+  // Deterministic: never vary output with machine load.
+  dmp.Diff_Timeout = 0;
+  return dmp;
+}
+
+function patchYText(liveText: Y.XmlText, targetText: Y.XmlText): void {
+  const oldOps = parseDelta(liveText);
+  const newOps = parseDelta(targetText);
+  if (!oldOps || !newOps) return;
+  if (stableJson(oldOps) === stableJson(newOps)) return;
+
+  const oldStr = oldOps.map((o) => o.insert).join("");
+  const newStr = newOps.map((o) => o.insert).join("");
+  if (oldStr.length + newStr.length > MAX_GRANULAR_TEXT_CHARS) return;
+
+  const diffs = keepSurrogatePairsWhole(makeDmp().diff_main(oldStr, newStr));
+  let pos = 0;
+  let oldOff = 0;
+  let newOff = 0;
+  let leftAttrs: Attrs = {};
+
+  for (const [op, text] of diffs) {
+    if (op === DIFF_DELETE) {
+      liveText.delete(pos, text.length);
+      oldOff += text.length;
+      continue;
+    }
+    if (op === DIFF_INSERT) {
+      for (const piece of sliceOps(newOps, newOff, newOff + text.length)) {
+        const attrs: Attrs = {};
+        for (const k of Object.keys(leftAttrs)) {
+          if (!(k in piece.attrs)) attrs[k] = null;
+        }
+        Object.assign(attrs, piece.attrs);
+        if (Object.keys(attrs).length > 0) {
+          liveText.insert(pos, piece.text, attrs);
+        } else {
+          liveText.insert(pos, piece.text);
+        }
+        pos += piece.text.length;
+        leftAttrs = piece.attrs;
+      }
+      newOff += text.length;
+      continue;
+    }
+    const oldSlices = sliceOps(oldOps, oldOff, oldOff + text.length);
+    const newSlices = sliceOps(newOps, newOff, newOff + text.length);
+    let oi = 0;
+    let ni = 0;
+    let oRem = oldSlices[0]?.text.length ?? 0;
+    let nRem = newSlices[0]?.text.length ?? 0;
+    let subOff = 0;
+    while (oi < oldSlices.length && ni < newSlices.length) {
+      const oSlice = oldSlices[oi];
+      const nSlice = newSlices[ni];
+      if (!oSlice || !nSlice) break;
+      const step = Math.min(oRem, nRem);
+      const delta = attrDiff(oSlice.attrs, nSlice.attrs);
+      if (delta) liveText.format(pos + subOff, step, delta);
+      leftAttrs = nSlice.attrs;
+      subOff += step;
+      oRem -= step;
+      nRem -= step;
+      if (oRem === 0) oRem = oldSlices[++oi]?.text.length ?? 0;
+      if (nRem === 0) nRem = newSlices[++ni]?.text.length ?? 0;
+    }
+    pos += text.length;
+    oldOff += text.length;
+    newOff += text.length;
+  }
+}
+
+function childKey(node: unknown): string {
+  if (node instanceof Y.XmlText) return `T:${stableJson(node.toDelta())}`;
+  if (node instanceof Y.XmlElement) {
+    return `E:${node.nodeName}:${stableJson(node.getAttributes())}:[${node.toArray().map(childKey).join(",")}]`;
+  }
+  return `O:${String(node)}`;
+}
+
+function plainText(node: unknown): string {
+  if (node instanceof Y.XmlText) return node.toString();
+  if (node instanceof Y.XmlElement) {
+    return node.toArray().map(plainText).join(" ");
+  }
+  return "";
+}
+
+function sameKind(a: unknown, b: unknown): boolean {
+  return (
+    (a instanceof Y.XmlText && b instanceof Y.XmlText) ||
+    (a instanceof Y.XmlElement &&
+      b instanceof Y.XmlElement &&
+      a.nodeName === b.nodeName)
+  );
+}
+
+function textSimilarity(a: string, b: string): number {
+  if (a === b) return a.length > 0 ? 1 : 0;
+  if (!a || !b) return 0;
+  const wordsA = a.trim().split(/\s+/).filter(Boolean);
+  const wordsB = b.trim().split(/\s+/).filter(Boolean);
+  const counts = new Map<string, number>();
+  for (const w of wordsA) counts.set(w, (counts.get(w) ?? 0) + 1);
+  let shared = 0;
+  for (const w of wordsB) {
+    const n = counts.get(w) ?? 0;
+    if (n > 0) {
+      shared += 1;
+      counts.set(w, n - 1);
+    }
+  }
+  if (shared > 0) return (2 * shared) / (wordsA.length + wordsB.length);
+  let pre = 0;
+  const lim = Math.min(a.length, b.length);
+  while (pre < lim && a[pre] === b[pre]) pre += 1;
+  let suf = 0;
+  while (pre + suf < lim && a[a.length - 1 - suf] === b[b.length - 1 - suf]) {
+    suf += 1;
+  }
+  return (2 * (pre + suf)) / (a.length + b.length);
+}
+
+/**
+ * Monotonic maximum-similarity alignment for a changed gap, followed by
+ * in-order pairing of leftover same-kind siblings between anchored pairs.
+ * Above `MAX_ALIGN_CELLS` (`rows * cols > 40_000`), skips similarity pairing
+ * so unrelated blocks are never paired blindly.
+ */
+function alignGapIndices(
+  liveKids: readonly unknown[],
+  targetKids: readonly unknown[],
+  lStart: number,
+  lEnd: number,
+  tStart: number,
+  tEnd: number,
+): Array<[number, number]> {
+  const m = lEnd - lStart;
+  const n = tEnd - tStart;
+  if (m === 0 || n === 0 || m * n > MAX_ALIGN_CELLS) return [];
+
+  const liveTexts = Array.from({ length: m }, (_, i) =>
+    plainText(liveKids[lStart + i]),
+  );
+  const targetTexts = Array.from({ length: n }, (_, j) =>
+    plainText(targetKids[tStart + j]),
+  );
+
+  const dp = new Float64Array((m + 1) * (n + 1));
+  const choice = new Uint8Array((m + 1) * (n + 1));
+  const cols = n + 1;
+
+  for (let i = m - 1; i >= 0; i -= 1) {
+    for (let j = n - 1; j >= 0; j -= 1) {
+      const idx = i * cols + j;
+      let best = dp[(i + 1) * cols + j] ?? 0;
+      let pick = 1; // skip live[i]
+      const skipTarget = dp[i * cols + (j + 1)] ?? 0;
+      if (skipTarget > best) {
+        best = skipTarget;
+        pick = 2; // skip target[j]
+      }
+      if (sameKind(liveKids[lStart + i], targetKids[tStart + j])) {
+        const sim = textSimilarity(liveTexts[i] ?? "", targetTexts[j] ?? "");
+        if (sim > 0) {
+          const take = sim + (dp[(i + 1) * cols + (j + 1)] ?? 0);
+          if (take >= best) {
+            best = take;
+            pick = 3; // pair (i, j)
+          }
+        }
+      }
+      dp[idx] = best;
+      choice[idx] = pick;
+    }
+  }
+
+  const anchors: Array<[number, number]> = [];
+  let i = 0;
+  let j = 0;
+  while (i < m && j < n) {
+    const pick = choice[i * cols + j] ?? 1;
+    if (pick === 3) {
+      anchors.push([lStart + i, tStart + j]);
+      i += 1;
+      j += 1;
+    } else if (pick === 2) {
+      j += 1;
+    } else {
+      i += 1;
+    }
+  }
+
+  // Pair leftover same-kind siblings between anchored pairs in order so a fully
+  // rewritten block is edited in place rather than deleted and re-inserted.
+  const pairs: Array<[number, number]> = [];
+  let curL = lStart;
+  let curT = tStart;
+  const fillLeftover = (endL: number, endT: number) => {
+    const count = Math.min(endL - curL, endT - curT);
+    for (let k = 0; k < count; k += 1) {
+      if (sameKind(liveKids[curL + k], targetKids[curT + k])) {
+        pairs.push([curL + k, curT + k]);
+      }
+    }
+  };
+  for (const [ai, aj] of anchors) {
+    fillLeftover(ai, aj);
+    pairs.push([ai, aj]);
+    curL = ai + 1;
+    curT = aj + 1;
+  }
+  fillLeftover(lEnd, tEnd);
+  return pairs;
+}
+
+function patchAlignedChildren(
+  liveParent: Y.XmlFragment | Y.XmlElement,
+  targetParent: Y.XmlFragment | Y.XmlElement,
+): void {
+  const liveKids = liveParent.toArray();
+  const targetKids = targetParent.toArray();
+  if (liveKids.length === 0) return;
+
+  const liveKeys = liveKids.map(childKey);
+  const targetKeys = targetKids.map(childKey);
+
+  let prefix = 0;
+  const minLen = Math.min(liveKeys.length, targetKeys.length);
+  while (prefix < minLen && liveKeys[prefix] === targetKeys[prefix]) prefix += 1;
+  let suffix = 0;
+  while (
+    prefix + suffix < minLen &&
+    liveKeys[liveKeys.length - 1 - suffix] ===
+      targetKeys[targetKeys.length - 1 - suffix]
+  ) {
+    suffix += 1;
+  }
+
+  const lMidEnd = liveKids.length - suffix;
+  const tMidEnd = targetKids.length - suffix;
+  if (prefix === lMidEnd && prefix === tMidEnd) return;
+
+  const pairs: Array<[number, number]> = [];
+  for (let i = 0; i < prefix; i += 1) pairs.push([i, i]);
+
+  const codes = new Map<string, string>();
+  const encode = (keys: readonly string[]) => {
+    let out = "";
+    for (const key of keys) {
+      let code = codes.get(key);
+      if (!code) {
+        if (codes.size >= 0xffff) return null;
+        code = String.fromCharCode(codes.size + 1);
+        codes.set(key, code);
+      }
+      out += code;
+    }
+    return out;
+  };
+  const encLive = encode(liveKeys.slice(prefix, lMidEnd));
+  const encTarget = encode(targetKeys.slice(prefix, tMidEnd));
+
+  if (encLive === null || encTarget === null) {
+    pairs.push(
+      ...alignGapIndices(liveKids, targetKids, prefix, lMidEnd, prefix, tMidEnd),
+    );
+  } else {
+    let oldOff = prefix;
+    let newOff = prefix;
+    let gapLStart = prefix;
+    let gapTStart = prefix;
+    let inGap = false;
+    for (const [op, chunk] of makeDmp().diff_main(encLive, encTarget, false)) {
+      if (op === DIFF_EQUAL) {
+        if (inGap) {
+          pairs.push(
+            ...alignGapIndices(
+              liveKids,
+              targetKids,
+              gapLStart,
+              oldOff,
+              gapTStart,
+              newOff,
+            ),
+          );
+          inGap = false;
+        }
+        for (let k = 0; k < chunk.length; k += 1) {
+          pairs.push([oldOff + k, newOff + k]);
+        }
+        oldOff += chunk.length;
+        newOff += chunk.length;
+      } else {
+        if (!inGap) {
+          gapLStart = oldOff;
+          gapTStart = newOff;
+          inGap = true;
+        }
+        if (op === DIFF_DELETE) oldOff += chunk.length;
+        else if (op === DIFF_INSERT) newOff += chunk.length;
+      }
+    }
+    if (inGap) {
+      pairs.push(
+        ...alignGapIndices(
+          liveKids,
+          targetKids,
+          gapLStart,
+          oldOff,
+          gapTStart,
+          newOff,
+        ),
+      );
+    }
+  }
+
+  for (let k = 0; k < suffix; k += 1) {
+    pairs.push([lMidEnd + k, tMidEnd + k]);
+  }
+
+  // Patch every changed partner in place before structural alignment.
+  const keptLive = new Set<number>();
+  const pairedTarget = new Set<number>();
+  for (const [li, ti] of pairs) {
+    keptLive.add(li);
+    pairedTarget.add(ti);
+    if (liveKeys[li] === targetKeys[ti]) continue;
+    const lChild = liveKids[li];
+    const tChild = targetKids[ti];
+    if (lChild instanceof Y.XmlText && tChild instanceof Y.XmlText) {
+      patchYText(lChild, tChild);
+    } else if (
+      lChild instanceof Y.XmlElement &&
+      tChild instanceof Y.XmlElement
+    ) {
+      patchAlignedChildren(lChild, tChild);
+    }
+  }
+
+  // Delete unpaired live children from end to start.
+  for (let li = liveKids.length - 1; li >= 0; li -= 1) {
+    if (!keptLive.has(li)) liveParent.delete(li, 1);
+  }
+
+  // Insert empty placeholders at unpaired target positions so Pass 2 sees
+  // equal lengths in the exact right order and only fills new/skipped nodes.
+  for (let ti = 0; ti < targetKids.length; ti += 1) {
+    if (pairedTarget.has(ti)) continue;
+    const tChild = targetKids[ti];
+    if (tChild instanceof Y.XmlText) {
+      liveParent.insert(ti, [new Y.XmlText()]);
+    } else if (tChild instanceof Y.XmlElement) {
+      liveParent.insert(ti, [new Y.XmlElement(tChild.nodeName)]);
+    }
+  }
+}
+
+/**
+ * Updates `liveContainer` to match `targetNode` in two passes:
+ * 1. Aligns matching children in order (exact by key, changed same-kind by
+ *    monotonic text similarity, then leftover same-kind siblings), patches
+ *    text/format hunks in place, removes unpaired live children, and inserts
+ *    empty placeholders for newly added target children.
+ * 2. Runs `updateYFragment` with fresh metadata to fill placeholders, sync
+ *    element attributes, and handle any text skipped in Pass 1.
+ */
+export function patchYFragment(
+  doc: Y.Doc,
+  liveContainer: Y.XmlFragment | Y.XmlElement,
+  targetNode: PMNode,
+): void {
+  const scratch = new Y.Doc();
+  try {
+    const targetFragment = scratch.getXmlFragment("target");
+    prosemirrorToYXmlFragment(targetNode, targetFragment);
+    doc.transact(() => {
+      patchAlignedChildren(liveContainer, targetFragment);
+      updateYFragment(doc, liveContainer, targetNode, {
+        mapping: new Map(),
+        isOMark: new Map(),
+      });
+    });
+  } finally {
+    scratch.destroy();
+  }
+}
