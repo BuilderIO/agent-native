@@ -27,7 +27,9 @@ export function priceMarkdown(
     name +
     " · Free. " +
     price.note +
-    (target ? " " + link("Get " + name, origin + "/download" + target.hash) : "")
+    (target
+      ? " " + link("Get " + name, origin + "/download" + target.hash)
+      : "")
   );
 }
 /** Puts a dot between two links in a row, so their names don't run together. */
