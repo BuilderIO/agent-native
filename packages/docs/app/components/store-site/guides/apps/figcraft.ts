@@ -148,6 +148,38 @@ export const figcraft: AppGuide = {
   stories: [
     {
       kind: "story",
+      id: "back-in-figma",
+      heading: "What can go missing on the way back to Figma?",
+      blocks: [
+        {
+          images: [
+            {
+              label: "Original",
+              detail: "viewed in Figma",
+              src: "/store-preview/guides/figcraft/mentor-queue-original.webp?v=d138f2d36c",
+              alt: "The original Mentor Queue phone screen in Figma, with an arrow on the green button, a person beside the number 6 and sliders on the yellow button",
+              width: 400,
+              height: 460,
+            },
+            {
+              label: "Copy back from FigCraft",
+              detail: "viewed in Figma",
+              src: "/store-preview/guides/figcraft/mentor-queue-returned.webp?v=e27f619e49",
+              alt: "The returned copy in Figma, with the longer heading cut off at the edge of the screen, blank green and yellow buttons and no person beside the number 6",
+              width: 400,
+              height: 460,
+            },
+          ],
+        },
+        {
+          text: [
+            "The edited heading came back from FigCraft, but the arrow, person and slider icons disappeared.",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
       id: "trip-card-layout",
       heading: "Do the cards rearrange themselves on a narrower screen?",
       blocks: [

@@ -141,6 +141,17 @@ Clip in the FigCraft review, recorded by us on Dec 24, 2026. The poster is the c
   Painting: Frederic Edwin Church, Twilight in the Wilderness, 1860. Cleveland Museum of Art, CC0 (1965.233). Cropped.
   https://clevelandart.org/art/1965.233
 
+Pictures in the FigCraft review of a design before and after a trip through FigCraft
+HackRPI 2024 mobile app design
+Copyright (c) 2024 HackRPI
+MIT License. The full MIT License text is in this file.
+https://github.com/hack-rpi/Figma-Designs-2024/blob/8984a33349d133cefbdf78a42a462442acaac145/LICENSE
+  Source: https://github.com/hack-rpi/Figma-Designs-2024/tree/8984a33349d133cefbdf78a42a462442acaac145
+  /store-preview/guides/figcraft/mentor-queue-original.webp
+  The original design. Captured in Figma. Cropped.
+  /store-preview/guides/figcraft/mentor-queue-returned.webp
+  We added "- Linux edition" to the heading in FigCraft web 0.20.0. Captured in Figma. Cropped.
+
 Clip on the InDesign comparison page, recorded by us on Dec 24, 2026. The poster is the clip's first frame.
   /store-preview/guides/indesign/designcraft-sun-clip.mp4, designcraft-sun-clip.webp
   Print: Katsushika Hokusai, South Wind, Clear Sky, from Thirty-Six Views of Mount Fuji, early 1830s. Cleveland Museum of Art, CC0 (1930.189). Cropped. We added the red sun.

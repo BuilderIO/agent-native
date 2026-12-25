@@ -989,6 +989,31 @@ credits.set("/store-preview/guides/figcraft/figcraft-cards-clip.mp4", {
     },
   ],
 });
+const hackRpi = {
+  prefix: "HackRPI 2024 mobile app design: ",
+  maker: "hack-rpi/Figma-Designs-2024, commit 8984a333",
+  href: "https://github.com/hack-rpi/Figma-Designs-2024/tree/8984a33349d133cefbdf78a42a462442acaac145",
+  suffix: ", © 2024 HackRPI, ",
+};
+const hackRpiLicense = {
+  prefix: "",
+  maker: "MIT license",
+  href: "https://github.com/hack-rpi/Figma-Designs-2024/blob/8984a33349d133cefbdf78a42a462442acaac145/LICENSE",
+};
+credits.set("/store-preview/guides/figcraft/mentor-queue-original.webp", {
+  ...hackRpi,
+  more: [{ ...hackRpiLicense, suffix: ". Captured in Figma. Cropped." }],
+});
+credits.set("/store-preview/guides/figcraft/mentor-queue-returned.webp", {
+  ...hackRpi,
+  more: [
+    {
+      ...hackRpiLicense,
+      suffix:
+        ". We added “- Linux edition” to the heading in FigCraft web 0.20.0. Captured in Figma. Cropped.",
+    },
+  ],
+});
 credits.set("/store-preview/guides/figcraft/figcraft-resize-clip.mp4", {
   prefix: "Painting: Frederic Edwin Church, Twilight in the Wilderness, 1860. ",
   maker: "Cleveland Museum of Art",
