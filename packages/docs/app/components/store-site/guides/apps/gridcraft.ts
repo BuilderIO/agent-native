@@ -5,6 +5,7 @@ export const gridcraft: AppGuide = {
   id: "gridcraft",
   name: "GridCraft",
   path: "/apps/reviews/gridcraft/",
+  opensWithClip: true,
   title: "GridCraft review: Can it replace Microsoft Excel in 2027?",
   description:
     "GridCraft feels familiar for personal budgets and trackers. Keep Excel for macros, shared workbooks and reports whose formatting needs to survive a save.",

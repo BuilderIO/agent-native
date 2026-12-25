@@ -2619,3 +2619,9 @@ markmap-clip.webp
 markmap-clip-640.webp
 markmap-clip-960.webp
   Recorded in Markmap (MIT, markmap.js.org/editor) on a sample outline we made. We cut the pauses between edits.
+
+gridcraft-clip.mp4
+gridcraft-clip.webp
+gridcraft-clip-640.webp
+gridcraft-clip-960.webp
+  Recorded in GridCraft 0.20.0 (MIT or Apache-2.0, Agent-Native web edition) on a sample table we made. We added the pointer and trimmed pauses between edits.

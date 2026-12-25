@@ -15,11 +15,6 @@ export const reviewCardPictures: Partial<Record<string, CardPicture>> = {
     width: 2880,
     height: 1800,
   },
-  gridcraft: {
-    src: "/store-preview/interfaces/local-gridcraft.webp",
-    width: 1440,
-    height: 920,
-  },
   immich: {
     src: "/store-preview/apps/immich.webp?v=fa76fa589052",
     width: 2880,

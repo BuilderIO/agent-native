@@ -8,6 +8,7 @@ import {
   openpencilCard,
   openslideDeck,
   graphvizEdit,
+  gridcraftEdit,
   hyperframesFilm,
   readestReader,
   solidcraftPlate,
@@ -70,6 +71,7 @@ const clips: Record<string, AppClip> = {
     alt: "FilmCraft editor: dragging the playhead turns the ocean sunset in the Program monitor into an aurora, then back to the sunset.",
   },
   graphviz: graphvizEdit,
+  gridcraft: gridcraftEdit,
   hyperframes: hyperframesFilm,
   lightcraft: {
     src: "/store-preview/apps/lightcraft-clip.mp4?v=de748f05ca",

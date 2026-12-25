@@ -502,3 +502,13 @@ univer-keep-latest.mp4
 univer-keep-latest-result.webp
 univer-keep-latest-result-800.webp
   Recorded in Univer Sheets (Apache-2.0) with our Keep latest mod on a made-up inventory sheet. We added the pointer and trimmed pauses between clicks.
+
+univer-formula-auditor.mp4
+univer-formula-auditor-result.webp
+univer-formula-auditor-result-800.webp
+  Recorded in Univer Sheets (Apache-2.0) with our Formula auditor mod on a sample price sheet we made. We added the pointer and trimmed pauses between clicks.
+
+univer-quick-pivot.mp4
+univer-quick-pivot-result.webp
+univer-quick-pivot-result-800.webp
+  Recorded in Univer Sheets (Apache-2.0) with our Quick pivot mod on a sample warehouse sheet we made. We added the pointer and trimmed pauses between clicks.

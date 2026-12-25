@@ -1,4 +1,8 @@
-import { clipSlide, superProductivityTasks } from "../clips";
+import {
+  clipSlide,
+  superProductivityPriority,
+  superProductivityTasks,
+} from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -87,6 +91,7 @@ export const todoistAlternatives: AlternativesGuide = {
         "Super Productivity is a free task list with a timer on every task and a plan for each day.",
       slides: [
         clipSlide(superProductivityTasks),
+        clipSlide(superProductivityPriority),
         {
           src: "/store-preview/apps/super-productivity.webp",
           alt: "Today’s tasks in Super Productivity, each with a project and a time estimate, and the estimate for the whole day above them",

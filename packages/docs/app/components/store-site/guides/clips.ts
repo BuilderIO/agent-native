@@ -210,3 +210,22 @@ export const pdfcraftRotate: StudyClip = {
   alt: "PdfCraft’s Organize pages view with a made-up three-page PDF. Clicking the rotate button under page two turns it clockwise through four quarter turns back to upright.",
   caption: "PdfCraft web edition with a made-up three-page PDF.",
 };
+
+export const gridcraftEdit: StudyClip = {
+  src: "/store-preview/apps/gridcraft-clip.mp4?v=e5a4745116",
+  poster: "/store-preview/apps/gridcraft-clip.webp?v=0a645fc169",
+  width: 1280,
+  height: 800,
+  alt: "GridCraft web edition with a made-up monthly visits and sales table. Cell B2 changes from 120 to 165, then changes back to 120.",
+  caption: "GridCraft web edition with a made-up table.",
+};
+
+export const superProductivityPriority: StudyClip = {
+  src: "/store-preview/guides/super-productivity/super-productivity-priority-clip.mp4?v=970af3d388",
+  poster:
+    "/store-preview/guides/super-productivity/super-productivity-priority-clip.webp?v=71b4727202",
+  width: 1280,
+  height: 800,
+  alt: "Three made-up tasks in Super Productivity’s Today view. Opening the detail panel for Draft field report sets its priority to High, then sets it back to None and closes the panel.",
+  caption: "The tasks are made up.",
+};

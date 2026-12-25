@@ -240,6 +240,16 @@ const siteClips: Record<string, ModClip> = {
       alt: "A PDF of landscape pictures in PdfCraft. Find blank pages in the Edit menu selects two blank pages, and page 3 gets a blue frame in the thumbnails. Then the first page is selected again.",
     },
   },
+  "univer-formula-auditor": {
+    src: "/store-preview/mods/univer-formula-auditor.mp4?v=2a62f6f8f8",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/univer-formula-auditor-result.webp?v=6647ec7799",
+      alt: "Univer Sheets with a made-up price list. Opening Formulas and Audit formulas opens the sidebar, and clicking cell D3 shows =B3*C3 (50) while highlighting precedent cells B3 and C3 in green, then the sidebar closes and the Start tab is opened again.",
+    },
+  },
   "univer-highlight-duplicates": {
     src: "/store-preview/mods/univer-highlight-duplicates.mp4?v=9d254b4d58",
     width: 1280,
@@ -257,6 +267,15 @@ const siteClips: Record<string, ModClip> = {
     alone: {
       poster: "/store-preview/mods/univer-keep-latest-result.webp?v=5e39495358",
       alt: "Univer Sheets with a made-up inventory table containing repeated SKUs. Switching to the Latest records tab shows five rows (L-101 to L-105) with the newest date for each SKU, then Sheet1 comes back.",
+    },
+  },
+  "univer-quick-pivot": {
+    src: "/store-preview/mods/univer-quick-pivot.mp4?v=49d4290e1a",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster: "/store-preview/mods/univer-quick-pivot-result.webp?v=b6c944e0d7",
+      alt: "Univer Sheets with a made-up warehouse supply table and the Quick pivot panel open. Switching to the Quick pivot tab shows case totals by warehouse and item, then Sheet1 comes back.",
     },
   },
   "univer-split-rows": {

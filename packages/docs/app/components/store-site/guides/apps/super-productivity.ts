@@ -1,3 +1,4 @@
+import { clipSlide, superProductivityPriority } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -14,7 +15,7 @@ export const superProductivity: AppGuide = {
   reason:
     "Super Productivity suits people who overfill their days. **Give each task a time estimate and the planner adds them up.**",
   opensWithClip: true,
-  slides: [],
+  slides: [clipSlide(superProductivityPriority)],
   verdict: {
     intro:
       "Super Productivity plans your day in hours as well as tasks. You guess how long each job will take, time it as you work and see whether the plan fits. It’s free, but it asks more of you than Todoist does.",
