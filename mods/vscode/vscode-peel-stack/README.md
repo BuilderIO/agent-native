@@ -36,7 +36,7 @@ Click into the code to select, edit, undo or use Find. **⌥F5** and **⇧⌥F5*
 
 **⌘S saves your edits to a review copy inside the editor. It never changes your checkout or posts to GitHub.** Open the same stack again to see the saved edits, and use the same folder to see your notes. If the stack gets new commits, it opens fresh. Your older edits stay with the older commits. Reopen the same commits in the same order to see them.
 
-If another window saves the same review copy first, your changes stay in the editor. Use **Save As** to keep them in a separate file before reopening the stack.
+If another window saves first, or you reopen an unsaved draft after a restart, the editor may ask before replacing a different saved copy. Choose **Cancel** to keep editing the draft or **Overwrite** to replace the saved copy. If it changes again while you decide, save again to review the new version. If the text already matches, there’s nothing to replace.
 
 ## GitHub and privacy
 
@@ -65,6 +65,8 @@ My Code uses your normal home directory, shell setup, Git configuration and macO
 
 Downloaded commits are in `.git/agent-native/vscode/data/User/globalStorage/vscode.git/peel/` and your review copies are in `peel-edits/` beside it. You can delete the first folder at any time.
 
-Each review copy has a filename based on the repository, ordered commits, file and side of the diff. Copies made before the editor tracked the full stack stay in this folder. They are plain text and won’t be loaded into a different review automatically. If a save is interrupted and the editor keeps reporting a busy copy, keep your unsaved work with **Save As** and quit all My Code windows. Move the matching `.lock` file out of `peel-edits/` and keep it until you have checked its contents.
+Each review copy is a plain text file named for the repository, ordered commits, file and side of the diff. Copies from earlier versions that didn’t track the full stack stay in this folder. The editor doesn’t migrate those copies or their notes to the new stack. Older `.lock` files may contain recoverable text. They no longer block saves.
+
+The editor uses `.writes.sqlite` to coordinate saves and `.pending` while writing. A crash releases the lock automatically. The next save clears any unfinished write. Leave both files in place while the editor is running.
 
 To remove the entire install, save any work you want to keep, sign out of extensions, and quit My Code. Delete the managed `vscode` folder above and only the registration file with that matching `root`. If you chose another install directory, use its actual path. Keep separately managed source repositories. Delete `~/.my-code-dev/` only after removing your last My Code build. Leave shared caches in place if other apps use them. Removing the files does not erase saved keychain entries.
