@@ -1,8 +1,8 @@
 diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
-index cee822b..ec9f754 100644
+index cee822b..24ccfe2 100644
 --- a/crates/ui-egui/src/lib.rs
 +++ b/crates/ui-egui/src/lib.rs
-@@ -234,6 +234,17 @@ pub struct Notice {
+@@ -234,6 +234,22 @@ pub struct Notice {
      pub action: Option<(String, String)>,
  }
  
@@ -10,6 +10,11 @@ index cee822b..ec9f754 100644
 +/// workbook in a single-window view (such as the web build).
 +#[derive(Clone, Debug, PartialEq, Eq)]
 +pub struct HiddenUnsavedNotice {
++    /// The hidden workbook's title (shortened with "…" when the bar is narrow).
++    pub title: String,
++    /// The sentence suffix starting with a leading space.
++    pub suffix: String,
++    /// The full unshortened sentence (also shown on hover).
 +    pub text: String,
 +    /// The hidden unsaved workbook's window id (the target of the Show button).
 +    pub window: u64,
@@ -20,7 +25,7 @@ index cee822b..ec9f754 100644
  #[derive(Clone, Debug, Default)]
  pub struct Perf {
      pub frame_ms: f64,
-@@ -259,6 +270,8 @@ pub struct SheetApp {
+@@ -259,6 +275,8 @@ pub struct SheetApp {
      pub toast: Option<(String, f64)>,
      /// Dismissible info bar under the ribbon (open-time notices).
      pub notice: Option<Notice>,
@@ -111,7 +116,7 @@ index 68694b0..c6de48e 100644
              && let Some(ed) = self.editor.as_mut()
              && ed.text.starts_with('=')
 diff --git a/crates/ui-egui/src/app/files.rs b/crates/ui-egui/src/app/files.rs
-index 74de61a..131bf84 100644
+index 74de61a..992ea40 100644
 --- a/crates/ui-egui/src/app/files.rs
 +++ b/crates/ui-egui/src/app/files.rs
 @@ -1,4 +1,4 @@
@@ -120,7 +125,7 @@ index 74de61a..131bf84 100644
  
  impl SheetApp {
      pub fn open_path(&mut self, path: &str) {
-@@ -131,4 +131,352 @@ impl SheetApp {
+@@ -131,4 +131,414 @@ impl SheetApp {
      pub fn toggle_autosave(&mut self) {
          self.ui.autosave = !self.ui.autosave;
      }
@@ -153,12 +158,13 @@ index 74de61a..131bf84 100644
 +            return;
 +        };
 +        let other_dirty = self.session.documents().iter().filter(|d| d.uid != primary_uid && d.uid != active_uid && d.is_dirty()).count();
-+        let text = match other_dirty {
-+            0 => format!("{title} is still open and has unsaved changes."),
-+            1 => format!("{title} and 1 other workbook are still open and have unsaved changes."),
-+            n => format!("{title} and {n} other workbooks are still open and have unsaved changes."),
++        let suffix = match other_dirty {
++            0 => " is still open and has unsaved changes.".to_string(),
++            1 => " and 1 other workbook are still open and have unsaved changes.".to_string(),
++            n => format!(" and {n} other workbooks are still open and have unsaved changes."),
 +        };
-+        self.hidden_unsaved_notice = Some(HiddenUnsavedNotice { text, window, doc: primary_uid });
++        let text = format!("{title}{suffix}");
++        self.hidden_unsaved_notice = Some(HiddenUnsavedNotice { title, suffix, text, window, doc: primary_uid });
 +    }
 +
 +    /// Uses the hidden-unsaved-workbook bar's Show button: clears the bar on the current workbook
@@ -193,6 +199,7 @@ index 74de61a..131bf84 100644
 +mod hidden_unsaved_tests {
 +    #![allow(clippy::unwrap_used, clippy::expect_used)]
 +    use craft_ui::shell::embed::CloseDecision;
++    use egui::{Event, Modifiers, PointerButton, Rect, pos2, vec2};
 +    use gridcraft_engine::Session;
 +    use serde_json::json;
 +
@@ -232,6 +239,10 @@ index 74de61a..131bf84 100644
 +        let mut out = ctx.run_ui(raw, f);
 +        out.textures_delta.clear();
 +        out
++    }
++
++    fn raw_with_width(width: f32) -> egui::RawInput {
++        egui::RawInput { screen_rect: Some(Rect::from_min_size(pos2(0.0, 0.0), vec2(width, 300.0))), ..Default::default() }
 +    }
 +
 +    #[test]
@@ -401,7 +412,7 @@ index 74de61a..131bf84 100644
 +
 +        // Both bars render together in the UI pass without panicking or clobbering each other.
 +        let ctx = egui::Context::default();
-+        ui_pass(&ctx, egui::RawInput::default(), |ui| {
++        ui_pass(&ctx, raw_with_width(1200.0), |ui| {
 +            widgets::notice_bar(&mut app, ui);
 +        });
 +        assert!(app.notice.is_some());
@@ -458,7 +469,7 @@ index 74de61a..131bf84 100644
 +
 +        let ctx = egui::Context::default();
 +        for _ in 0..3 {
-+            ui_pass(&ctx, egui::RawInput::default(), |ui| {
++            ui_pass(&ctx, raw_with_width(1200.0), |ui| {
 +                widgets::notice_bar(&mut app, ui);
 +            });
 +            assert!(app.hidden_unsaved_notice.is_some(), "bar stays until closed or used");
@@ -467,17 +478,73 @@ index 74de61a..131bf84 100644
 +        // If the hidden workbook is closed elsewhere, rendering clears the now-stale bar.
 +        let book1_index = app.session.documents().iter().position(|d| d.uid == book1_uid).unwrap();
 +        app.session.close_document(book1_index);
-+        ui_pass(&ctx, egui::RawInput::default(), |ui| {
++        ui_pass(&ctx, raw_with_width(1200.0), |ui| {
 +            widgets::notice_bar(&mut app, ui);
 +        });
 +        assert!(app.hidden_unsaved_notice.is_none());
 +    }
++
++    #[test]
++    fn long_filename_at_420px_keeps_show_and_dismiss_visible_shortens_name_and_clicks_show() {
++        let (mut app, _) = test_app();
++        // Open a workbook with an exact 120-character filename, edit it, then open another file.
++        let long_name = format!("{}.xlsx", "Quarterly_Consolidated_Regional_Financial_Forecast_2026_".repeat(3)[..115].to_string());
++        assert_eq!(long_name.chars().count(), 120);
++        app.run("file.open", json!({"name": &long_name, "base64": blank_xlsx_base64()})).unwrap();
++        dirty_active(&mut app, "long-name edit");
++        let long_uid = app.session.active().unwrap().uid;
++
++        app.run("file.open", json!({"name": "Second.xlsx", "base64": blank_xlsx_base64()})).unwrap();
++        let full_sentence = format!("{long_name} is still open and has unsaved changes.");
++        assert_eq!(app.hidden_unsaved_notice.as_ref().map(|n| n.text.as_str()), Some(full_sentence.as_str()));
++
++        let ctx = egui::Context::default();
++        let mut layout = None;
++        ui_pass(&ctx, raw_with_width(420.0), |ui| {
++            layout = widgets::hidden_unsaved_notice_bar_for_test(&mut app, ui);
++        });
++        let m = layout.expect("bar should render");
++        assert!(m.show_rect.left() >= 0.0 && m.show_rect.right() <= 420.0, "Show out of 420px bounds: {:?}", m.show_rect);
++        assert!(m.show_rect.width() > 20.0, "Show button collapsed: {:?}", m.show_rect);
++        assert!(
++            m.dismiss_rect.left() >= m.show_rect.right() && m.dismiss_rect.right() <= 420.0,
++            "Dismiss overlaps Show or leaves 420px bounds: show={:?} dismiss={:?}",
++            m.show_rect,
++            m.dismiss_rect
++        );
++        assert!(
++            m.label_rect.right() <= m.show_rect.left() + 1.0,
++            "Label overlaps Show: label={:?} show={:?}",
++            m.label_rect,
++            m.show_rect
++        );
++        assert!(m.displayed_text.contains('…'), "expected shortened name with ellipsis, got {:?}", m.displayed_text);
++        assert!(
++            m.displayed_text.ends_with(" is still open and has unsaved changes."),
++            "suffix should remain visible when shortening the name, got {:?}",
++            m.displayed_text
++        );
++        assert!(m.displayed_text.chars().count() < full_sentence.chars().count());
++        assert_eq!(m.hover_text, full_sentence);
++
++        // Clicking the rendered Show button at 420px width switches back to the 120-char workbook.
++        let center = m.show_rect.center();
++        let mut click = raw_with_width(420.0);
++        click.events.push(Event::PointerMoved(center));
++        click.events.push(Event::PointerButton { pos: center, button: PointerButton::Primary, pressed: true, modifiers: Modifiers::NONE });
++        click.events.push(Event::PointerButton { pos: center, button: PointerButton::Primary, pressed: false, modifiers: Modifiers::NONE });
++        ui_pass(&ctx, click, |ui| {
++            widgets::notice_bar(&mut app, ui);
++        });
++        assert_eq!(app.session.active().unwrap().uid, long_uid);
++        assert_eq!(active_a1(&app), "long-name edit");
++    }
  }
 diff --git a/crates/ui-egui/src/widgets.rs b/crates/ui-egui/src/widgets.rs
-index cc0d5e6..033ed77 100644
+index cc0d5e6..cd3fdf6 100644
 --- a/crates/ui-egui/src/widgets.rs
 +++ b/crates/ui-egui/src/widgets.rs
-@@ -658,48 +658,87 @@ pub fn toast(app: &mut SheetApp, ctx: &egui::Context) {
+@@ -658,49 +658,167 @@ pub fn toast(app: &mut SheetApp, ctx: &egui::Context) {
  /// The info bar under the ribbon (Excel's message-bar slot). Shows an open-time notice with an
  /// optional action button and a dismiss ✕. Returns nothing; dismissing clears `app.notice`.
  pub fn notice_bar(app: &mut SheetApp, ui: &mut Ui) {
@@ -526,16 +593,65 @@ index cc0d5e6..033ed77 100644
 +            app.notice = None;
 +        }
 +    }
-+    hidden_unsaved_notice_bar(app, ui);
++    let _ = hidden_unsaved_notice_bar(app, ui);
++}
++
++#[cfg(test)]
++pub(crate) struct HiddenUnsavedBarMetrics {
++    pub show_rect: Rect,
++    pub dismiss_rect: Rect,
++    pub label_rect: Rect,
++    pub displayed_text: String,
++    pub hover_text: String,
++}
++
++#[cfg(test)]
++pub(crate) fn hidden_unsaved_notice_bar_for_test(app: &mut SheetApp, ui: &mut Ui) -> Option<HiddenUnsavedBarMetrics> {
++    hidden_unsaved_notice_bar(app, ui)
++}
++
++/// Shortens `title` with "…" when `title + suffix` would exceed `max_width`, keeping `suffix`
++/// readable whenever the bar is wide enough to hold it.
++fn shorten_hidden_unsaved_text(painter: &egui::Painter, font: &egui::FontId, color: Color32, title: &str, suffix: &str, max_width: f32) -> String {
++    let full = format!("{title}{suffix}");
++    if painter.layout_no_wrap(full.clone(), font.clone(), color).size().x <= max_width {
++        return full;
++    }
++    let suffix_w = painter.layout_no_wrap(suffix.to_string(), font.clone(), color).size().x;
++    let ellipsis_w = painter.layout_no_wrap("…".to_string(), font.clone(), color).size().x;
++    let budget = (max_width - suffix_w - ellipsis_w).max(0.0);
++    let mut end = 0usize;
++    for (idx, ch) in title.char_indices() {
++        let next = idx + ch.len_utf8();
++        let w = painter.layout_no_wrap(title[..next].to_string(), font.clone(), color).size().x;
++        if w <= budget {
++            end = next;
++        } else {
++            break;
++        }
++    }
++    let prefix = title[..end].trim_end();
++    if prefix.is_empty() { format!("…{suffix}") } else { format!("{prefix}…{suffix}") }
 +}
 +
 +/// Persistent bar shown under the ribbon when an unsaved workbook was left open behind the active
-+/// workbook in a single-window view. Stays until dismissed or used via Show.
++/// workbook in a single-window view. Lays out Dismiss and Show first so narrow panes never push
++/// them out of sight, shortens the workbook name with "…", and shows the full sentence on hover.
++#[cfg(test)]
++fn hidden_unsaved_notice_bar(app: &mut SheetApp, ui: &mut Ui) -> Option<HiddenUnsavedBarMetrics> {
++    hidden_unsaved_notice_bar_inner(app, ui)
++}
++
++#[cfg(not(test))]
 +fn hidden_unsaved_notice_bar(app: &mut SheetApp, ui: &mut Ui) {
-+    let Some(notice) = app.hidden_unsaved_notice.clone() else { return };
++    let _ = hidden_unsaved_notice_bar_inner(app, ui);
++}
++
++fn hidden_unsaved_notice_bar_inner(app: &mut SheetApp, ui: &mut Ui) -> Option<HiddenUnsavedBarInner> {
++    let Some(notice) = app.hidden_unsaved_notice.clone() else { return None };
 +    if !app.session.documents().iter().any(|d| d.uid == notice.doc && d.is_dirty()) {
 +        app.hidden_unsaved_notice = None;
-+        return;
++        return None;
 +    }
      let t = Tokens::get(ui.ctx());
 -    let (bg, border) = match notice.kind {
@@ -548,11 +664,12 @@ index cc0d5e6..033ed77 100644
 -    egui::Panel::top("notice_bar").frame(egui::Frame::NONE.fill(bg).inner_margin(egui::Margin::symmetric(12, 0))).show(ui, |ui| {
 -        // Bottom border as a 1px strip spanning the bar.
 +    let mut show = false;
++    let mut metrics: Option<HiddenUnsavedBarInner> = None;
 +    egui::Panel::top("hidden_unsaved_notice_bar").frame(egui::Frame::NONE.fill(bg).inner_margin(egui::Margin::symmetric(12, 0))).show(ui, |ui| {
          let bar = ui.max_rect();
          ui.painter().rect_stroke(bar, 0.0, Stroke::new(1.0, border), StrokeKind::Inside);
-         ui.horizontal_centered(|ui| {
-             let (r, _) = ui.allocate_exact_size(vec2(16.0, 16.0), Sense::hover());
+-        ui.horizontal_centered(|ui| {
+-            let (r, _) = ui.allocate_exact_size(vec2(16.0, 16.0), Sense::hover());
 -            icons::paint(
 -                ui.painter(),
 -                r,
@@ -562,20 +679,43 @@ index cc0d5e6..033ed77 100644
 -                },
 -                border,
 -            );
-+            icons::paint(ui.painter(), r, Icon::Info, border);
++        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
++            let dismiss_resp = icon_button(ui, Icon::Close, t.text_dim, "Dismiss", vec2(20.0, 20.0));
++            if dismiss_resp.clicked() {
++                dismiss = true;
++            }
++            let show_resp = ui.button(egui::RichText::new("Show").font(theme::ui_font(12.5)));
++            if show_resp.clicked() {
++                show = true;
++            }
              ui.add_space(6.0);
-             ui.label(egui::RichText::new(&notice.text).font(theme::ui_font(12.5)).color(t.text));
-             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                 if icon_button(ui, Icon::Close, t.text_dim, "Dismiss", vec2(20.0, 20.0)).clicked() {
-                     dismiss = true;
-                 }
+-            ui.label(egui::RichText::new(&notice.text).font(theme::ui_font(12.5)).color(t.text));
+-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+-                if icon_button(ui, Icon::Close, t.text_dim, "Dismiss", vec2(20.0, 20.0)).clicked() {
+-                    dismiss = true;
+-                }
 -                if let Some((label, dialog)) = &notice.action
 -                    && ui.button(egui::RichText::new(label).font(theme::ui_font(12.5))).clicked()
 -                {
 -                    action = Some((label.clone(), dialog.clone()));
-+                if ui.button(egui::RichText::new("Show").font(theme::ui_font(12.5))).clicked() {
-+                    show = true;
-                 }
+-                }
++            ui.with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {
++                let (r, _) = ui.allocate_exact_size(vec2(16.0, 16.0), Sense::hover());
++                icons::paint(ui.painter(), r, Icon::Info, border);
++                ui.add_space(6.0);
++                let font = theme::ui_font(12.5);
++                let avail = ui.available_width().max(0.0);
++                let displayed = shorten_hidden_unsaved_text(ui.painter(), &font, t.text, &notice.title, &notice.suffix, avail);
++                let label_resp = ui
++                    .add(egui::Label::new(egui::RichText::new(&displayed).font(font).color(t.text)).truncate().sense(Sense::hover()))
++                    .on_hover_text(&notice.text);
++                metrics = Some(HiddenUnsavedBarInner {
++                    show_rect: show_resp.rect,
++                    dismiss_rect: dismiss_resp.rect,
++                    label_rect: label_resp.rect,
++                    displayed_text: displayed,
++                    hover_text: notice.text.clone(),
++                });
              });
          });
      });
@@ -589,5 +729,20 @@ index cc0d5e6..033ed77 100644
 +    } else if dismiss {
 +        app.dismiss_hidden_unsaved();
      }
++    metrics
++}
++
++#[cfg(test)]
++type HiddenUnsavedBarInner = HiddenUnsavedBarMetrics;
++
++#[cfg(not(test))]
++#[allow(dead_code)]
++struct HiddenUnsavedBarInner {
++    show_rect: Rect,
++    dismiss_rect: Rect,
++    label_rect: Rect,
++    displayed_text: String,
++    hover_text: String,
  }
  
+ #[cfg(test)]
