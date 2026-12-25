@@ -1,5 +1,3 @@
-// Run against a local Trunk dist with NOTECRAFT_URL and NOTECRAFT_GUEST
-// (Desktop's NoteFilesGuest.ts) using node --test notecraft-paste.e2e.mjs.
 import assert from "node:assert/strict";
 import { resolve } from "node:path";
 import { after, before, test } from "node:test";
@@ -235,11 +233,22 @@ function pasteTest(name, fn) {
       await settle(targetFrame);
     };
     const save = async (expectedBody, targetFrame = frame) => {
-      await page.keyboard.press("ControlOrMeta+s");
-      await settle(targetFrame);
       await expect
-        .poll(() => pages(targetFrame))
+        .poll(async () => {
+          await page.keyboard.press("ControlOrMeta+s");
+          await settle(targetFrame);
+          return pages(targetFrame);
+        })
         .toEqual({ ...before, [file]: expectedBody });
+    };
+    const saveUntil = async (predicate, targetFrame = frame) => {
+      await expect
+        .poll(async () => {
+          await page.keyboard.press("ControlOrMeta+s");
+          await settle(targetFrame);
+          return predicate((await pages(targetFrame))[file] ?? "");
+        })
+        .toBe(true);
     };
     await fn({
       page,
@@ -250,6 +259,7 @@ function pasteTest(name, fn) {
       row,
       clickEnd,
       save,
+      saveUntil,
       errors,
     });
     assert.deepEqual(errors, []);
@@ -262,14 +272,12 @@ pasteTest(
     await page.evaluate((w) => navigator.clipboard.writeText(w), word);
     await clickEnd();
     await page.keyboard.press("ControlOrMeta+v");
-    await page.waitForTimeout(250);
     await save(plain + word);
     await page.keyboard.press("ControlOrMeta+z");
     await settle(frame);
     await save(plain);
     await clickEnd();
     await page.keyboard.press("ControlOrMeta+v");
-    await page.waitForTimeout(250);
     await save(plain + word);
     await page.keyboard.type("!");
     await save(plain + word + "!");
@@ -282,55 +290,36 @@ pasteTest(
   },
 );
 
-pasteTest("Cmd+V with picture", async ({ page, frame, load, clickEnd }) => {
-  await writeGreenPngToClipboard(page);
-  await clickEnd();
-  await page.keyboard.press("ControlOrMeta+v");
-  await page.waitForTimeout(500);
-  await settle(frame);
-  await page.keyboard.press("ControlOrMeta+s");
-  await settle(frame);
-  await expect
-    .poll(async () => {
-      const body = (await pages(frame))[file];
+pasteTest(
+  "Cmd+V with picture",
+  async ({ page, frame, load, clickEnd, saveUntil }) => {
+    await writeGreenPngToClipboard(page);
+    await clickEnd();
+    await page.keyboard.press("ControlOrMeta+v");
+    await saveUntil((body) => {
       const imgs = body.match(/!\[[^\]]*\]\([^)]+\)/g) || [];
       return body.includes(plain) && imgs.length === 1;
-    })
-    .toBe(true);
-  const pngs = (await inkDirFiles(frame)).filter((p) => p.endsWith(".png"));
-  assert.equal(pngs.length, 1);
-  // App still answers, Undo works cleanly, and a pasted picture survives reload.
-  await clickEnd();
-  await page.keyboard.type("!");
-  await settle(frame);
-  await page.keyboard.press("ControlOrMeta+s");
-  await settle(frame);
-  await expect
-    .poll(async () => (await pages(frame))[file].includes("red blue!"))
-    .toBe(true);
-  await page.keyboard.press("ControlOrMeta+z");
-  await settle(frame);
-  await page.keyboard.press("ControlOrMeta+s");
-  await settle(frame);
-  await expect.poll(async () => (await pages(frame))[file]).toBe(plain);
-  await clickEnd();
-  await page.keyboard.press("ControlOrMeta+v");
-  await page.waitForTimeout(500);
-  await settle(frame);
-  await page.keyboard.press("ControlOrMeta+s");
-  await settle(frame);
-  await expect
-    .poll(async () => {
-      const body = (await pages(frame))[file];
+    });
+    const pngs = (await inkDirFiles(frame)).filter((p) => p.endsWith(".png"));
+    assert.equal(pngs.length, 1);
+    await clickEnd();
+    await page.keyboard.type("!");
+    await saveUntil((body) => body.includes("red blue!"));
+    await page.keyboard.press("ControlOrMeta+z");
+    await settle(frame);
+    await saveUntil((body) => body === plain);
+    await clickEnd();
+    await page.keyboard.press("ControlOrMeta+v");
+    await saveUntil((body) => {
       const imgs = body.match(/!\[[^\]]*\]\([^)]+\)/g) || [];
       return body.includes(plain) && imgs.length === 1;
-    })
-    .toBe(true);
-  const finalBody = (await pages(frame))[file];
-  const reopened = await load();
-  await settle(reopened);
-  assert.equal((await pages(reopened))[file], finalBody);
-});
+    });
+    const finalBody = (await pages(frame))[file];
+    const reopened = await load();
+    await settle(reopened);
+    assert.equal((await pages(reopened))[file], finalBody);
+  },
+);
 
 pasteTest(
   "Cmd+V with empty clipboard",
@@ -338,6 +327,7 @@ pasteTest(
     await page.evaluate(() => navigator.clipboard.writeText(""));
     await clickEnd();
     await page.keyboard.press("ControlOrMeta+v");
+    // fixed-sleep-ok: verify empty clipboard paste causes no delayed crash or text insertion
     await page.waitForTimeout(250);
     await settle(frame);
     await save(plain);
@@ -379,6 +369,7 @@ pasteTest(
     });
     await clickEnd();
     await page.keyboard.press("ControlOrMeta+v");
+    // fixed-sleep-ok: verify refused clipboard read causes no delayed crash or text insertion
     await page.waitForTimeout(250);
     await settle(frame);
     await save(plain);
@@ -399,6 +390,7 @@ pasteTest(
     await page.evaluate((w) => navigator.clipboard.writeText(w), word);
     await clickEnd();
     await page.keyboard.press("ControlOrMeta+Shift+v");
+    // fixed-sleep-ok: verify plain-paste shortcut causes no delayed crash or unexpected edit
     await page.waitForTimeout(250);
     await settle(frame);
     const afterPlain = (await pages(frame))[file];
@@ -426,14 +418,12 @@ pasteTest(
     await page.evaluate((w) => navigator.clipboard.writeText(w), word);
     await clickEnd();
     await page.mouse.click(26, 75);
-    await page.waitForTimeout(400);
     await save(plain + word);
     await page.keyboard.press("ControlOrMeta+z");
     await settle(frame);
     await save(plain);
     await clickEnd();
     await page.mouse.click(26, 75);
-    await page.waitForTimeout(400);
     await save(plain + word);
     await page.keyboard.type("!");
     await save(plain + word + "!");
@@ -451,11 +441,13 @@ pasteTest(
   async ({ page, frame, load, before, row, clickEnd, save }) => {
     await clickEnd();
     await page.mouse.click(row.x + 20, row.y, { button: "right" });
+    // fixed-sleep-ok: allow page context menu frame to render and verify no crash before Escape
     await page.waitForTimeout(250);
     await settle(frame);
     await page.keyboard.press("Escape");
     await settle(frame);
     await page.mouse.click(row.x + 20, row.y + 80, { button: "right" });
+    // fixed-sleep-ok: allow open-paper context menu frame to render and verify no crash before Escape
     await page.waitForTimeout(250);
     await settle(frame);
     await page.keyboard.press("Escape");
@@ -480,36 +472,24 @@ pasteTest(
 
 pasteTest(
   "right-click menu on picture",
-  async ({ page, frame, load, canvas, clickEnd }) => {
+  async ({ page, frame, load, canvas, clickEnd, saveUntil }) => {
     await writeGreenPngToClipboard(page);
     await clickEnd();
     await page.keyboard.press("ControlOrMeta+v");
-    await page.waitForTimeout(500);
-    await settle(frame);
-    await page.keyboard.press("ControlOrMeta+s");
-    await settle(frame);
-    await expect
-      .poll(
-        async () =>
-          ((await pages(frame))[file].match(/!\[[^\]]*\]\([^)]+\)/g) || [])
-            .length,
-      )
-      .toBe(1);
+    await saveUntil(
+      (body) => (body.match(/!\[[^\]]*\]\([^)]+\)/g) || []).length === 1,
+    );
     const pic = await findGreenPicture(page, canvas);
     assert.ok(pic, "found rendered green picture on canvas");
     await page.mouse.click(pic.x, pic.y, { button: "right" });
+    // fixed-sleep-ok: allow picture context menu frame to render and verify no crash before Escape
     await page.waitForTimeout(250);
     await settle(frame);
     await page.keyboard.press("Escape");
     await settle(frame);
     await clickEnd();
     await page.keyboard.type(" ok");
-    await settle(frame);
-    await page.keyboard.press("ControlOrMeta+s");
-    await settle(frame);
-    await expect
-      .poll(async () => (await pages(frame))[file].includes("red blue ok"))
-      .toBe(true);
+    await saveUntil((body) => body.includes("red blue ok"));
     const saved = (await pages(frame))[file];
     const reopened = await load();
     await settle(reopened);
@@ -548,7 +528,6 @@ pasteTest(
     };
     await clickEnd();
     await pasteViaMenu();
-    await page.waitForTimeout(250);
     await save(plain + word);
     assert.equal(await frame.evaluate(() => window.__vKeys), 0);
     assert.equal(await frame.evaluate(() => window.__pasteEvents), 1);
@@ -557,7 +536,6 @@ pasteTest(
     await save(plain);
     await clickEnd();
     await pasteViaMenu();
-    await page.waitForTimeout(250);
     await save(plain + word);
     await page.keyboard.type("!");
     await save(plain + word + "!");
