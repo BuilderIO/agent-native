@@ -8,6 +8,7 @@ import {
 
 import {
   AgentClient,
+  BODY_SAVES,
   createPage,
   EDITOR,
   EDITOR_BODY,
@@ -15,8 +16,10 @@ import {
   integrityFailures,
   Markers,
   noiseFailures,
+  NOT_DERIVED,
   observeIntegrity,
   PAGE_PARAGRAPHS,
+  postAction,
   RequestGate,
   SaveGate,
   TabSet,
@@ -24,7 +27,12 @@ import {
   writeScenarioRecord,
   type ScenarioRecord,
 } from "../helpers";
-import { enterGateArm } from "../live-body-gate";
+import {
+  enterGateArm,
+  GATE_ARM,
+  SHADOW_FLAG,
+  WRITER_FLAG,
+} from "../live-body-gate";
 
 // SF-02: an agent's edit lands while a tab saves something other than the
 // body. The title save answers with the page's current body revision, which
@@ -52,10 +60,21 @@ interface Case {
   notes: Record<string, unknown>;
 }
 
-async function expectEverySaveWritten(tabs: TabSet, tab: Page) {
+async function expectEverySaveWritten(
+  tabs: TabSet,
+  tab: Page,
+  options: { allowNotLiveCopy?: boolean } = {},
+) {
   await tabs.settled();
   const record = tabs.record(tab);
-  expect(record.saveCodes, "a save refused, or sent to History").toEqual({});
+  const unexpectedCodes = options.allowNotLiveCopy
+    ? Object.fromEntries(
+        Object.entries(record.saveCodes).filter(
+          ([code]) => code !== `${NOT_DERIVED}not_live_copy`,
+        ),
+      )
+    : record.saveCodes;
+  expect(unexpectedCodes, "a save refused, or sent to History").toEqual({});
   expect(record.saveOutcomes, "every save written").toEqual({
     written: expect.any(Number),
   });
@@ -82,11 +101,22 @@ async function typeAndSave(scenario: Case) {
 async function titleSaveAfterAgentEdit(
   name: string,
   context: BrowserContext,
+  options: { switchPage?: boolean } = {},
 ): Promise<Case> {
+  const { switchPage = true } = options;
   const tabs = await TabSet.create(context);
   const reader = await context.newPage();
   const id = await createPage(reader, `SF-02 ${name}`, EDITOR_BODY);
-  await enterGateArm(reader, id);
+  if (switchPage) {
+    await enterGateArm(reader, id);
+  } else if (GATE_ARM === "on") {
+    for (const key of [SHADOW_FLAG, WRITER_FLAG]) {
+      await postAction(reader, "set-feature-flag", {
+        operation: "enable-for-current-user",
+        key,
+      });
+    }
+  }
   const markers = new Markers();
   const notes: Record<string, unknown> = {};
   const tab = await tabs.open("A", id);
@@ -119,7 +149,7 @@ async function titleSaveAfterAgentEdit(
     ((await titleResponse.json()) as { revision?: string }).revision,
     "the title save answers with the agent's body revision",
   ).toBe(agentRevision);
-  await expectEverySaveWritten(tabs, tab);
+  await expectEverySaveWritten(tabs, tab, { allowNotLiveCopy: !switchPage });
   await expect(
     tab.locator(EDITOR),
     "the tab has not read the agent's edit before its reads are released",
@@ -218,19 +248,25 @@ test.describe(
 
         // The typed save is on its way when the read lands, so the editor
         // cannot take the read's body then. It must not stay on the old body
-        // once that save answers. Starting a save cancels the page reads under
-        // way, so the read that lands is the one a second agent edit prompts
-        // after the save has started.
+        // once that save answers. On the legacy path, starting an
+        // update-document save cancels the page reads under way, so a second
+        // get-document request is prompted after the save has started. On a
+        // switched live-copy page, typing saves via collab without cancelling
+        // the held get-document request, so the held read stays queued while
+        // the second agent edit lands over collaboration.
         saves.holdArrivals();
         const held = markers.next("A");
         await typeAtParagraphEnd(tab, ALPHA, ` ${held}`);
         await saves.waitForHeld();
-        const readDuringSave = tab.waitForRequest(
-          (request) =>
-            new URL(request.url()).pathname ===
-            "/_agent-native/actions/get-document",
-          { timeout: SAVED_WITHIN_MS },
-        );
+        const readDuringSave =
+          BODY_SAVES === "update-document"
+            ? tab.waitForRequest(
+                (request) =>
+                  new URL(request.url()).pathname ===
+                  "/_agent-native/actions/get-document",
+                { timeout: SAVED_WITHIN_MS },
+              )
+            : null;
         const secondAgentMarker = markers.next("Agent");
         await AgentClient.editOnce(
           scenario.reader,
@@ -238,7 +274,7 @@ test.describe(
           BRAVO,
           `Bravo paragraph edited by the agent ${secondAgentMarker}.`,
         );
-        await readDuringSave;
+        if (readDuringSave) await readDuringSave;
         saves.pass();
         await releaseReads(scenario);
         expect(saves.queued, "the typed save is still held").toBeGreaterThan(0);
@@ -270,5 +306,35 @@ test.describe(
         );
       },
     );
+
+    test("a title save on an unswitched page with the gate flags on keeps the agent's edit and later typing", async ({
+      context,
+    }, testInfo) => {
+      test.skip(GATE_ARM !== "on", "gate-on unswitched-page mix");
+      const started = Date.now();
+      const scenario = await titleSaveAfterAgentEdit(
+        "unswitched-page-gate-on",
+        context,
+        { switchPage: false },
+      );
+      const { tabs, tab, agentMarker } = scenario;
+
+      await releaseReads(scenario);
+      await expect(
+        tab.locator(EDITOR),
+        "the tab shows the agent's edit once its read lands",
+      ).toContainText(agentMarker, { timeout: SHOW_WITHIN_MS });
+
+      await typeAndSave(scenario);
+      await typeAndSave(scenario);
+      await expectEverySaveWritten(tabs, tab, { allowNotLiveCopy: true });
+
+      await finish(
+        "sf02-title-save-newer-body-unswitched-gate-on",
+        testInfo,
+        scenario,
+        started,
+      );
+    });
   },
 );
