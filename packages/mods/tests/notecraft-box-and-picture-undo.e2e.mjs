@@ -1019,3 +1019,107 @@ runCase(
     await saveExact("start");
   },
 );
+
+runCase(
+  "click below picture, paste second picture, Undo/Redo and type without clicking",
+  "first",
+  async ({ page, frame, load, canvas, saveExact, saveUntil }) => {
+    const [row] = await allLines(page, canvas);
+    await page.mouse.click(row.end, row.y);
+    await settle(frame);
+    await writeGreenPngToClipboard(page);
+    await page.keyboard.press("ControlOrMeta+v");
+    const onePic = await saveUntil(
+      (b) =>
+        b.includes("first") &&
+        (b.match(/!\[[^\]]*\]\([^)]+\)/g) || []).length === 1,
+    );
+    const pic = await findGreenPicture(page, canvas);
+    assert.ok(pic);
+    await page.mouse.click(pic.x, pic.bottom + 14);
+    await settle(frame);
+    await page.keyboard.press("ControlOrMeta+v");
+    const twoPics = await saveUntil(
+      (b) =>
+        b.includes("first") &&
+        (b.match(/!\[[^\]]*\]\([^)]+\)/g) || []).length === 2,
+    );
+    await page.keyboard.type("after second");
+    await settle(frame);
+    const withTyped = await saveUntil(
+      (b) =>
+        b.includes("first") &&
+        (b.match(/!\[[^\]]*\]\([^)]+\)/g) || []).length === 2 &&
+        b.endsWith("\n\nafter second"),
+    );
+    await page.keyboard.press("ControlOrMeta+z");
+    await settle(frame);
+    await saveExact(twoPics);
+    await page.keyboard.press("ControlOrMeta+z");
+    await settle(frame);
+    await saveExact(onePic);
+    await page.keyboard.press("ControlOrMeta+Shift+z");
+    await settle(frame);
+    await saveExact(twoPics);
+    await page.keyboard.press("ControlOrMeta+Shift+z");
+    await settle(frame);
+    await saveExact(withTyped);
+    const reopened = await load();
+    await settle(reopened);
+    assert.equal((await pages(reopened))[file], withTyped);
+  },
+);
+
+runCase(
+  "fresh page ending in picture: click below, empty Undo/Redo, edit another line saves no blank line",
+  "top",
+  async ({ page, frame, load, canvas, saveUntil }) => {
+    const [row] = await allLines(page, canvas);
+    await page.mouse.click(row.end, row.y);
+    await settle(frame);
+    await writeGreenPngToClipboard(page);
+    await page.keyboard.press("ControlOrMeta+v");
+    const onePic = await saveUntil((b) => b.startsWith("top\n\n!["));
+    const fresh = await load();
+    await fresh.evaluate((p) => window.openNote({ path: p }), file);
+    await settle(fresh, 12);
+    const freshCanvas = await fresh.locator("#notecraft_canvas").boundingBox();
+    let pic = null;
+    await expect
+      .poll(async () => {
+        await settle(fresh, 4);
+        pic = await findGreenPicture(page, freshCanvas);
+        return Boolean(pic);
+      })
+      .toBe(true);
+    const [freshRow] = await allLines(page, freshCanvas);
+    assert.ok(freshRow && pic);
+    await page.mouse.click(pic.x, pic.bottom + 14);
+    await settle(fresh);
+    await page.keyboard.press("ControlOrMeta+z");
+    await settle(fresh);
+    await page.keyboard.press("ControlOrMeta+Shift+z");
+    await settle(fresh);
+    await page.mouse.click(freshRow.end + 10, freshRow.y);
+    await settle(fresh);
+    await page.keyboard.type(" edited");
+    const want = onePic.replace(/^top/, "top edited");
+    await saveUntil((b) => b === want, fresh);
+    const rawBody = await fresh.evaluate(async (p) => {
+      const raw = new TextDecoder().decode(
+        await window.playgroundFiles.read(p),
+      );
+      return raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n+/, "");
+    }, file);
+    assert.equal(rawBody, `${want}\n`);
+    const reopened = await load();
+    await settle(reopened);
+    const reopenedRaw = await reopened.evaluate(async (p) => {
+      const raw = new TextDecoder().decode(
+        await window.playgroundFiles.read(p),
+      );
+      return raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n+/, "");
+    }, file);
+    assert.equal(reopenedRaw, `${want}\n`);
+  },
+);

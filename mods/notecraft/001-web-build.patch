@@ -1941,7 +1941,7 @@ index e977ae0..6384640 100644
 +js-sys = "0.3"
 +getrandom = { version = "0.3", features = ["wasm_js"] }
 diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
-index 24b226d7..c79d1f0a 100644
+index 24b226d7..a31b3ce4 100644
 --- a/crates/ui-egui/src/app.rs
 +++ b/crates/ui-egui/src/app.rs
 @@ -1341,6 +1341,7 @@ struct PendingFormat {
@@ -1952,7 +1952,16 @@ index 24b226d7..c79d1f0a 100644
      #[cfg(target_os = "android")]
      drop_identity: u64,
      /// Keep the blank-page inset stable as the first text box or ink stroke appears.
-@@ -2321,6 +2322,42 @@ const HIDE_AUTHORS_KEY: &str = "hide_authors";
+@@ -1431,6 +1432,8 @@ struct Editor {
+     content_bottom: Option<f32>,
+     /// How wide each box was drawn last frame, in page points (`containers::Moved::shown_widths`).
+     shown_widths: Vec<f32>,
++    /// Untouched trailing blank block prepared outside `containers::show` (e.g. after pasting a picture).
++    pending_ephemeral_blank: Option<usize>,
+ }
+ 
+ impl Editor {
+@@ -2321,6 +2324,42 @@ const HIDE_AUTHORS_KEY: &str = "hide_authors";
  /// The version `--new-version` shows when no version is given. It is never downloaded.
  pub const SIMULATED_NEW_VERSION: &str = "0.0.99";
  
@@ -1995,7 +2004,7 @@ index 24b226d7..c79d1f0a 100644
  pub struct NoteCraftApp {
      window_requests: Vec<crate::windows::Request>,
      secondary_window: bool,
-@@ -2682,6 +2719,12 @@ pub struct NoteCraftApp {
+@@ -2682,6 +2721,12 @@ pub struct NoteCraftApp {
      pending_copy: Option<String>,
      /// Matching HTML flavor for the same copied item, when one is available.
      pending_copy_html: Option<String>,
@@ -2008,7 +2017,7 @@ index 24b226d7..c79d1f0a 100644
      keyboard_paste_requested: bool,
      /// The queued paste is Ctrl+Shift+V, the text only (issue #535).
      keyboard_paste_plain: bool,
-@@ -3029,6 +3072,9 @@ impl NoteCraftApp {
+@@ -3029,6 +3074,9 @@ impl NoteCraftApp {
              theme_window: false,
              pending_copy: None,
              pending_copy_html: None,
@@ -2018,7 +2027,7 @@ index 24b226d7..c79d1f0a 100644
              keyboard_paste_requested: false,
              keyboard_paste_plain: false,
              backstage: None,
-@@ -3315,7 +3361,7 @@ impl NoteCraftApp {
+@@ -3315,7 +3363,7 @@ impl NoteCraftApp {
          } else {
              self.session.root().join(saved.replace('/', std::path::MAIN_SEPARATOR_STR))
          };
@@ -2027,24 +2036,30 @@ index 24b226d7..c79d1f0a 100644
              return;
          }
          // NoteCraft closed while this page was being shown, last time: opening it again would
-@@ -4660,8 +4706,14 @@ impl NoteCraftApp {
+@@ -4660,8 +4708,20 @@ impl NoteCraftApp {
          match pressed {
              Some(quickaccess::Command::Back) => self.go_back(),
              Some(quickaccess::Command::Forward) => self.go_forward(),
 -            Some(quickaccess::Command::Undo) => self.undo(),
 -            Some(quickaccess::Command::Redo) => self.redo(),
 +            Some(quickaccess::Command::Undo) => {
-+                crate::containers::clear_ephemeral_blank(ui.ctx());
++                let before_gen = self.editor.as_ref().map(|e| e.generation);
 +                self.undo();
++                if self.editor.as_ref().map(|e| e.generation) != before_gen {
++                    crate::containers::clear_ephemeral_blank(ui.ctx());
++                }
 +            }
 +            Some(quickaccess::Command::Redo) => {
-+                crate::containers::clear_ephemeral_blank(ui.ctx());
++                let before_gen = self.editor.as_ref().map(|e| e.generation);
 +                self.redo();
++                if self.editor.as_ref().map(|e| e.generation) != before_gen {
++                    crate::containers::clear_ephemeral_blank(ui.ctx());
++                }
 +            }
              // The Print dialog is NoteCraft's print preview too: it shows each sheet as it
              // will come out, beside the printer's settings (issue #538).
              Some(quickaccess::Command::PrintPreview) => self.open_print(),
-@@ -4789,6 +4841,35 @@ impl NoteCraftApp {
+@@ -4789,6 +4849,35 @@ impl NoteCraftApp {
      /// Tells the user about a problem. The status line always says it. A box says it too, unless
      /// the user has asked not to see alerts with this `key` again this session; a box that is
      /// already open is not replaced, the next alert waits its turn in a queue.
@@ -2080,7 +2095,7 @@ index 24b226d7..c79d1f0a 100644
      pub fn alert(&mut self, key: &str, title: &str, message: &str) {
          self.status = message.to_string();
          self.status_is_error = true;
-@@ -6293,7 +6374,15 @@ impl NoteCraftApp {
+@@ -6293,7 +6382,15 @@ impl NoteCraftApp {
              self.ink_text_tap = None;
              self.ink_text_targets.clear();
              self.touch.cancel_text_taps();
@@ -2096,7 +2111,15 @@ index 24b226d7..c79d1f0a 100644
                  #[cfg(target_os = "android")]
                  drop_identity: {
                      use std::sync::atomic::{AtomicU64, Ordering};
-@@ -6392,7 +6481,9 @@ impl NoteCraftApp {
+@@ -6330,6 +6427,7 @@ impl NoteCraftApp {
+                 arranged,
+                 content_bottom: None,
+                 shown_widths: Vec::new(),
++                pending_ephemeral_blank: None,
+                 columns: notecraft_store::page::table_columns(dir).unwrap_or_default(),
+                 justified: notecraft_store::page::justified(dir).unwrap_or_default(),
+                 across: None,
+@@ -6392,7 +6490,9 @@ impl NoteCraftApp {
              if refresh_tags {
                  self.refresh_tags();
              }
@@ -2107,7 +2130,7 @@ index 24b226d7..c79d1f0a 100644
                  self.say(crate::tl_id!("ui.opened"));
              }
              self.page_revision = crate::windows::Revision::read(dir).ok();
-@@ -8971,7 +9062,7 @@ impl NoteCraftApp {
+@@ -8971,7 +9071,7 @@ impl NoteCraftApp {
                  }
                  backstage::Act::ExportTelemetry(session) => {
                      if let Some(id) = session.file_name()
@@ -2116,7 +2139,7 @@ index 24b226d7..c79d1f0a 100644
                              .set_title(crate::tl_id!("ui.export_telemetry_zip"))
                              .set_file_name(format!("notecraft-{}-telemetry.zip", id.to_string_lossy()))
                              .save_file()
-@@ -9027,20 +9118,8 @@ impl NoteCraftApp {
+@@ -9027,20 +9127,8 @@ impl NoteCraftApp {
                      }
                  }
                  crate::portable::Act::Write => {
@@ -2139,7 +2162,7 @@ index 24b226d7..c79d1f0a 100644
                      } else {
                          portable.selection.result =
                              Some(match self.session.run("export.write", &params(&[("folder", portable.selection.folder.trim())])) {
-@@ -9271,7 +9350,7 @@ impl NoteCraftApp {
+@@ -9271,7 +9359,7 @@ impl NoteCraftApp {
              return;
          }
          let Some(picked) =
@@ -2148,7 +2171,7 @@ index 24b226d7..c79d1f0a 100644
          else {
              return;
          };
-@@ -9380,7 +9459,7 @@ impl NoteCraftApp {
+@@ -9380,7 +9468,7 @@ impl NoteCraftApp {
              self.browse(crate::tl_id!("ui.choose_a_onenote_notebook_folder"), crate::browse::Want::Folder, None, Picked::Import);
              return;
          }
@@ -2157,7 +2180,7 @@ index 24b226d7..c79d1f0a 100644
          if let Some(backup) = notecraft_import::discover::default_source() {
              dialog = dialog.set_directory(backup);
          }
-@@ -9393,7 +9472,7 @@ impl NoteCraftApp {
+@@ -9393,7 +9481,7 @@ impl NoteCraftApp {
              self.browse(crate::tl_id!("ui.choose_a_file_to_import"), crate::browse::Want::File(Vec::new()), None, Picked::Import);
              return;
          }
@@ -2166,7 +2189,7 @@ index 24b226d7..c79d1f0a 100644
          if let Some(backup) = notecraft_import::discover::default_source() {
              dialog = dialog.set_directory(backup);
          }
-@@ -9454,7 +9533,7 @@ impl NoteCraftApp {
+@@ -9454,7 +9542,7 @@ impl NoteCraftApp {
              self.browse(crate::tl_id!("ui.choose_an_obsidian_vault_folder"), crate::browse::Want::Folder, None, Picked::ImportObsidian);
              return;
          }
@@ -2175,7 +2198,7 @@ index 24b226d7..c79d1f0a 100644
          let Some(source) = dialog.pick_folder() else { return };
          self.import_obsidian_source(source);
      }
-@@ -10446,7 +10525,7 @@ impl NoteCraftApp {
+@@ -10446,7 +10534,7 @@ impl NoteCraftApp {
                      self.browse(crate::tl_id!("ui.choose_a_pdf_or_office_document_to_print_out"), want, None, Picked::Printout { dir });
                      return;
                  }
@@ -2184,7 +2207,7 @@ index 24b226d7..c79d1f0a 100644
                      crate::tl_id!("ui.pdf_and_office_documents"),
                      &["pdf", "doc", "docx", "ppt", "pptx", "xls", "xlsx", "odt", "odp", "ods", "rtf"],
                  );
-@@ -10469,7 +10548,7 @@ impl NoteCraftApp {
+@@ -10469,7 +10557,7 @@ impl NoteCraftApp {
                      self.browse(title, want, None, Picked::Attach { dir });
                      return;
                  }
@@ -2193,7 +2216,7 @@ index 24b226d7..c79d1f0a 100644
                      crate::tl_id!("ui.choose_a_picture")
                  } else {
                      crate::tl_id!("ui.choose_a_file_to_attach")
-@@ -10704,7 +10783,7 @@ impl NoteCraftApp {
+@@ -10704,7 +10792,7 @@ impl NoteCraftApp {
                  self.status_is_error = false;
              }
              ribbon::Act::Tag(tag) => self.apply_tag(tag),
@@ -2202,7 +2225,7 @@ index 24b226d7..c79d1f0a 100644
              ribbon::Act::Paste => self.paste_here(),
              ribbon::Act::PastePlain => self.paste_plain(),
              ribbon::Act::PasteMerge => self.paste_merged(),
-@@ -11080,6 +11159,12 @@ impl NoteCraftApp {
+@@ -11080,6 +11168,12 @@ impl NoteCraftApp {
      /// clipper never arrived and Ctrl+V did nothing at all. The clipboard is read here
      /// directly instead.
      fn paste_here(&mut self) {
@@ -2215,7 +2238,7 @@ index 24b226d7..c79d1f0a 100644
          let Some(dir) = self.editor.as_ref().map(|e| e.dir.clone()) else {
              self.say(crate::tl_id!("ui.open_a_page_first"));
              return;
-@@ -11448,6 +11533,9 @@ impl NoteCraftApp {
+@@ -11448,6 +11542,9 @@ impl NoteCraftApp {
      }
  
      fn paste_picture(&mut self, dir: &std::path::Path, picture: crate::clipboard::Picture) {
@@ -2225,12 +2248,13 @@ index 24b226d7..c79d1f0a 100644
          let name = crate::clipboard::picture_name();
          let (w, h) = (picture.width, picture.height);
          log::debug!("clipboard image paste received: width={w} height={h} bytes={}", picture.png.len());
-@@ -11456,7 +11544,21 @@ impl NoteCraftApp {
+@@ -11456,7 +11553,24 @@ impl NoteCraftApp {
                  log::debug!("clipboard image paste attached: name={name:?} link={link:?}");
                  self.read_pictures(dir);
                  if let Some(ed) = self.editor.as_mut() {
 -                    let at = ed.caret.as_ref().map_or(ed.blocks.len(), |c| c.block + 1).min(ed.blocks.len());
 +                    let mut insert_at = None;
++                    let mut insert_box = None;
 +                    if let Some(ephem) = ed.caret.as_ref().map(|c| c.block)
 +                        && ed.history.here().is_some_and(|s| s.body == ed.body && s.blocks.len() + 1 == ed.blocks.len())
 +                        && matches!(ed.blocks.get(ephem), Some(b @ notecraft_formats::markdown::Block::Paragraph(..)) if crate::preview::is_blank(b))
@@ -2241,22 +2265,52 @@ index 24b226d7..c79d1f0a 100644
 +                        let _ = ed.columns.remove_blocks(ephem..ephem + 1);
 +                        let _ = ed.justified.remove_blocks(ephem..ephem + 1);
 +                        ed.caret = None;
++                        ed.pending_ephemeral_blank = None;
 +                        insert_at = Some(ephem);
++                        insert_box = Some(ci);
 +                    }
 +                    Self::remember_step(ed);
 +                    let at = insert_at.unwrap_or_else(|| ed.caret.as_ref().map_or(ed.blocks.len(), |c| c.block + 1)).min(ed.blocks.len());
                      ed.blocks.insert(
                          at,
                          notecraft_formats::markdown::Block::Image {
-@@ -11471,6 +11573,7 @@ impl NoteCraftApp {
+@@ -11471,6 +11585,27 @@ impl NoteCraftApp {
                      ed.rebuild_body();
                      Self::mark_dirty_from_blocks(ed);
                      ed.attachments = notecraft_store::assets::list(dir);
 +                    Self::remember_edit(ed);
++                    if let Some(ci) = insert_box {
++                        let next_at = (at + 1).min(ed.blocks.len());
++                        ed.blocks.insert(next_at, notecraft_formats::markdown::Block::Paragraph(Vec::new(), Vec::new()));
++                        let _ = ed.columns.insert_block(next_at);
++                        let _ = ed.justified.insert_block(next_at);
++                        if let Some(c) = ed.boxes.get_mut(ci) {
++                            c.blocks += 1;
++                        }
++                        ed.caret = Some(pageedit::Caret {
++                            block: next_at,
++                            text: String::new(),
++                            focus: true,
++                            selection: (0, 0),
++                            place: None,
++                            cell: None,
++                            span: None,
++                            inline: None,
++                        });
++                        ed.pending_ephemeral_blank = Some(next_at);
++                    }
                      self.save_block_marks(marks);
                  }
                  self.say(crate::i18n::format_message_id(
-@@ -12300,6 +12403,10 @@ impl NoteCraftApp {
+@@ -12215,6 +12350,7 @@ impl NoteCraftApp {
+                 match step {
+                     Some(step) => {
+                         ed.generation = ed.generation.wrapping_add(1);
++                        ed.pending_ephemeral_blank = None;
+                         ed.body = step.body;
+                         ed.blocks = step.blocks;
+                         ed.boxes = step.boxes;
+@@ -12300,6 +12436,10 @@ impl NoteCraftApp {
      /// `moving`: boxes moved by the press of the pointer that went down then, and nothing else
      /// changed. The frames of one drag fold into one step.
      fn remember(ed: &mut Editor, edit: bool, moving: Option<u64>) {
@@ -2267,7 +2321,7 @@ index 24b226d7..c79d1f0a 100644
          let same = ed.history.here().is_some_and(|s| s.body == ed.body && s.blocks == ed.blocks && s.boxes == ed.boxes);
          if same || {
              // Only the cursor's place on open paper came or went: the page is the one remembered.
-@@ -12319,6 +12426,7 @@ impl NoteCraftApp {
+@@ -12319,6 +12459,7 @@ impl NoteCraftApp {
          let shape = ed.history.here().is_some_and(|s| s.blocks.len() == ed.blocks.len());
          let kind = match (moving, shape, here, was) {
              (Some(press), ..) => crate::history::Kind::Moving(press),
@@ -2275,7 +2329,7 @@ index 24b226d7..c79d1f0a 100644
              (None, true, Some(a), was) if !edit && was.is_none_or(|b| a == b) => crate::history::Kind::Typing(a),
              _ => crate::history::Kind::Edit,
          };
-@@ -14214,7 +14322,7 @@ impl NoteCraftApp {
+@@ -14214,7 +14355,7 @@ impl NoteCraftApp {
                          && !matches!(e, egui::Event::Key { key: Key::C | Key::X, modifiers, .. } if modifiers.command || modifiers.ctrl)
                  })
              });
@@ -2284,7 +2338,7 @@ index 24b226d7..c79d1f0a 100644
              if !(paste || all) {
                  return;
              }
-@@ -14240,10 +14348,10 @@ impl NoteCraftApp {
+@@ -14240,10 +14381,10 @@ impl NoteCraftApp {
          }
          let ours = self.words_are_ours();
          if copy && ours && !handled_page_clipboard {
@@ -2297,7 +2351,7 @@ index 24b226d7..c79d1f0a 100644
          }
          // A screenshot has no text for egui's text widget to consume. Route every Ctrl+V
          // through the same paste path; it reads the image clipboard exactly once. Probing
-@@ -14460,8 +14568,285 @@ impl NoteCraftApp {
+@@ -14460,8 +14601,285 @@ impl NoteCraftApp {
          self.say(crate::tl_id!("ui.paragraph_selected"));
      }
  
@@ -2584,7 +2638,7 @@ index 24b226d7..c79d1f0a 100644
          let cut = which == "cut" && ed.writable && !ed.locked;
          // A selection that runs across blocks is not any one block's, so it is taken from
          // the blocks themselves. Cut takes the words out and joins what is left.
-@@ -14472,23 +14857,53 @@ impl NoteCraftApp {
+@@ -14472,23 +14890,53 @@ impl NoteCraftApp {
                  return;
              }
              let Some(copied) = pageedit::copied_span(&ed.blocks, open) else { return };
@@ -2654,7 +2708,7 @@ index 24b226d7..c79d1f0a 100644
              }
              self.say(if cut { crate::tl_id!("ui.cut") } else { crate::tl_id!("ui.copied") });
              return;
-@@ -14506,22 +14921,59 @@ impl NoteCraftApp {
+@@ -14506,22 +14954,59 @@ impl NoteCraftApp {
              return;
          }
          let Some(copied) = ed.blocks.get(caret.block).and_then(|block| caret.copied_blocks(block)) else { return };
@@ -2729,7 +2783,7 @@ index 24b226d7..c79d1f0a 100644
          }
          self.say(if cut { crate::tl_id!("ui.cut") } else { crate::tl_id!("ui.copied") });
      }
-@@ -17229,6 +17681,8 @@ impl NoteCraftApp {
+@@ -17229,6 +17714,8 @@ impl NoteCraftApp {
          let mut code = std::mem::take(&mut self.code);
          let mut save_cols: Option<(String, String)> = None;
          let mut save_justified: Option<(String, String)> = None;
@@ -2738,7 +2792,7 @@ index 24b226d7..c79d1f0a 100644
          // A link clicked in the page this frame, followed once the page's borrow is over.
          let mut follow: Option<String> = None;
          // The drawing on this page is lent to the block that holds it, and written back
-@@ -17282,6 +17736,7 @@ impl NoteCraftApp {
+@@ -17282,6 +17769,7 @@ impl NoteCraftApp {
              let height = ui.available_height();
              // How far the page's content reaches sideways on screen this frame (issue #188).
              let mut page_span: Option<(f32, f32)> = None;
@@ -2746,7 +2800,17 @@ index 24b226d7..c79d1f0a 100644
              // The page itself. Without the source beside it the page is a readable column,
              // the way a page looks in OneNote or Word, and a click puts the caret in it.
              let mut page = |ui: &mut Ui,
-@@ -17529,6 +17984,12 @@ impl NoteCraftApp {
+@@ -17512,6 +18000,9 @@ impl NoteCraftApp {
+                                     touch_tap,
+                                 )
+                             } else {
++                                if let Some(at_idx) = ed.pending_ephemeral_blank.take() {
++                                    crate::containers::adopt_ephemeral_blank(ui.ctx(), at_idx, &ed.dir, ed.blocks.len());
++                                }
+                                 crate::containers::show(
+                                     ui,
+                                     &mut ed.blocks,
+@@ -17529,6 +18020,12 @@ impl NoteCraftApp {
                                      self.page_scroll_strip,
                                  )
                              };
@@ -2759,7 +2823,7 @@ index 24b226d7..c79d1f0a 100644
                              moved.changed.columns |= group_columns;
                              moved.justified |= group_justified;
                              moved.changed.blocks |= group_deleted;
-@@ -17671,10 +18132,11 @@ impl NoteCraftApp {
+@@ -17671,10 +18168,11 @@ impl NoteCraftApp {
                              if let Some(pad) = pad.as_mut() {
                                  widen_to_groups(ui.ctx(), &ed.dir, &ed.boxes, !ink_owns_canvas && ed.caret.is_some(), pad);
                              }
@@ -2775,7 +2839,7 @@ index 24b226d7..c79d1f0a 100644
                              }
                              // The ink of a page sits over its words, anywhere on it, the
                              // way a pen on paper does. It goes on after them so a press
-@@ -17718,6 +18180,9 @@ impl NoteCraftApp {
+@@ -17718,6 +18216,9 @@ impl NoteCraftApp {
                                  ed.rebuild_body();
                                  *from_blocks = true;
                              }
@@ -2785,7 +2849,7 @@ index 24b226d7..c79d1f0a 100644
                              ed.content_bottom = Some(moved.bottom);
                              ed.shown_widths = std::mem::take(&mut moved.shown_widths);
                              if moved.boxes {
-@@ -17886,7 +18351,7 @@ impl NoteCraftApp {
+@@ -17886,7 +18387,7 @@ impl NoteCraftApp {
                  // Boxes moved while the pointer is held: one drag, one step.
                  let press = ui.input(|i| (i.pointer.any_down() || i.pointer.any_released()).then(|| i.pointer.press_start_time()).flatten());
                  let moving = (boxes_moved && !changed && !from_blocks).then_some(press).flatten().map(f64::to_bits);
@@ -2794,7 +2858,7 @@ index 24b226d7..c79d1f0a 100644
              }
              // A column was dragged wider or narrower. Widths are layout, like the boxes,
              // so they go into the page's own file beside them.
-@@ -17902,6 +18367,53 @@ impl NoteCraftApp {
+@@ -17902,6 +18403,53 @@ impl NoteCraftApp {
              }
          }
          self.cursor = cursor;
@@ -2848,7 +2912,7 @@ index 24b226d7..c79d1f0a 100644
          if let Some((path, line)) = save_cols {
              self.run("page.columns", &params(&[("path", &path), ("widths", &line)]));
          }
-@@ -17949,7 +18461,7 @@ impl NoteCraftApp {
+@@ -17949,7 +18497,7 @@ impl NoteCraftApp {
                      {
                          self.browse(crate::tl_id!("ui.add_file_to_this_page"), crate::browse::Want::File(Vec::new()), None, Picked::Attach { dir });
                      } else if let Some(dir) = self.editor.as_ref().map(|ed| ed.dir.clone())
@@ -2857,21 +2921,28 @@ index 24b226d7..c79d1f0a 100644
                      {
                          self.dialog = Some(Dialog::FileOptions { dir, files: vec![file] });
                      }
-@@ -21130,11 +21642,13 @@ impl NoteCraftApp {
+@@ -21130,12 +21678,20 @@ impl NoteCraftApp {
                  Ok(json!({}))
              }
              "ui.undo" => {
-+                crate::containers::clear_ephemeral_blank(ctx);
++                let before_gen = self.editor.as_ref().map(|e| e.generation);
                  self.undo();
++                if self.editor.as_ref().map(|e| e.generation) != before_gen {
++                    crate::containers::clear_ephemeral_blank(ctx);
++                }
                  ctx.request_repaint();
                  Ok(json!({}))
              }
              "ui.redo" => {
-+                crate::containers::clear_ephemeral_blank(ctx);
++                let before_gen = self.editor.as_ref().map(|e| e.generation);
                  self.redo();
++                if self.editor.as_ref().map(|e| e.generation) != before_gen {
++                    crate::containers::clear_ephemeral_blank(ctx);
++                }
                  ctx.request_repaint();
                  Ok(json!({}))
-@@ -21756,13 +22270,23 @@ impl NoteCraftApp {
+             }
+@@ -21756,13 +22312,23 @@ impl NoteCraftApp {
              self.dock_pending = false;
              self.toggle_dock(ctx);
          }
@@ -2899,7 +2970,7 @@ index 24b226d7..c79d1f0a 100644
              }
          }
          // A search result's page opened from a synced folder: its words are found once it is in.
-@@ -21862,7 +22386,7 @@ impl NoteCraftApp {
+@@ -21862,7 +22428,7 @@ impl NoteCraftApp {
          // Taken before any widget sees them: a text box has an undo of its own that
          // knows only about the letters in that one box, and the page's undo has to be the
          // one that answers, or Ctrl+Z would mean two different things on one page.
@@ -2908,20 +2979,27 @@ index 24b226d7..c79d1f0a 100644
          // Not while a dialog is open: it owns the keyboard, and the page behind it must not
          // change unseen (issue #262: Ctrl+Z undid and saved an edit behind Insert symbol). A
          // text box in the dialog keeps its own undo.
-@@ -21873,10 +22397,12 @@ impl NoteCraftApp {
+@@ -21873,11 +22439,19 @@ impl NoteCraftApp {
          let page_history = page_keys && !ctx.memory(|m| m.has_focus(title_id));
          if page_history && ctx.input_mut(|i| i.consume_key(ctrl_shift, Key::Z) || i.consume_key(Modifiers::COMMAND, Key::Y)) {
              // The ink's as well as the page's, whichever Undo took back.
-+            crate::containers::clear_ephemeral_blank(ctx);
++            let before_gen = self.editor.as_ref().map(|e| e.generation);
              self.redo();
++            if self.editor.as_ref().map(|e| e.generation) != before_gen {
++                crate::containers::clear_ephemeral_blank(ctx);
++            }
          } else if page_history && ctx.input_mut(|i| i.consume_key(Modifiers::COMMAND, Key::Z)) {
              // The ink's changes as well as the page's: whichever was last, or both when one
              // press made them together.
-+            crate::containers::clear_ephemeral_blank(ctx);
++            let before_gen = self.editor.as_ref().map(|e| e.generation);
              self.undo();
++            if self.editor.as_ref().map(|e| e.generation) != before_gen {
++                crate::containers::clear_ephemeral_blank(ctx);
++            }
          }
          // Ctrl+F, and OneNote's Ctrl+E, go to the search box. Taken before the page sees
-@@ -25223,6 +25749,835 @@ mod literal_formatting_tests {
+         // them: with the caret in the page, the key went nowhere and the words typed to find
+@@ -25223,6 +25797,835 @@ mod literal_formatting_tests {
          );
      }
  
@@ -3757,7 +3835,7 @@ index 24b226d7..c79d1f0a 100644
      #[test]
      fn editor_review_fixes_unchanged_link_label_ending_in_backslash() {
          let words = r"C:\Temp\";
-@@ -27521,3 +28876,24 @@ impl NoteCraftApp {
+@@ -27521,3 +28924,24 @@ impl NoteCraftApp {
          Value::Null
      }
  }
@@ -3987,7 +4065,7 @@ index de63a6f..d19637d 100644
 +// Playground's browser build: files (patches/onenote.yaml).
 +#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
 diff --git a/crates/ui-egui/src/containers.rs b/crates/ui-egui/src/containers.rs
-index 1249bf2a..6f7c3024 100644
+index 1249bf2a..9d9646cd 100644
 --- a/crates/ui-egui/src/containers.rs
 +++ b/crates/ui-egui/src/containers.rs
 @@ -306,12 +306,23 @@ pub fn drop_if_blank(blocks: &mut Vec<Block>, boxes: &mut Vec<Container>, caret:
@@ -4308,7 +4386,7 @@ index 1249bf2a..6f7c3024 100644
  
      // The boxes of a group move together: one was dragged by its strip, the others follow it.
      if let Some((moved, dx, dy)) = group_shift {
-@@ -2496,6 +2625,124 @@ fn at_open_paper(ui: &Ui, frames: &[Rect]) -> bool {
+@@ -2496,6 +2625,129 @@ fn at_open_paper(ui: &Ui, frames: &[Rect]) -> bool {
      ui.ctx().pointer_latest_pos().is_some_and(|p| !frames.iter().any(|f| f.expand(3.0).contains(p)))
  }
  
@@ -4359,6 +4437,11 @@ index 1249bf2a..6f7c3024 100644
 +
 +pub(crate) fn clear_ephemeral_blank(ctx: &egui::Context) {
 +    ctx.data_mut(|d| d.remove::<(usize, String, usize)>(ephemeral_blank_id()));
++}
++
++pub(crate) fn adopt_ephemeral_blank(ctx: &egui::Context, block: usize, page_dir: &std::path::Path, blocks_len: usize) {
++    let page_key = page_dir.to_string_lossy().into_owned();
++    ctx.data_mut(|d| d.insert_temp(ephemeral_blank_id(), (block, page_key, blocks_len)));
 +}
 +
 +fn set_ephemeral_blank(ui: &Ui, block: usize, page_key: &str, blocks_len: usize) {
