@@ -214,6 +214,17 @@ function SetupSteps({
           {withInstallerVersion(t(option.primaryLabelKey), option)}
         </a>
       ))}
+      {manifestError && (
+        <p
+          role="alert"
+          className="mt-3 text-center text-sm text-[var(--b-text-secondary)]"
+        >
+          {t("downloadPage.cached", { version: manifest.version })}{" "}
+          <button className="cursor-pointer underline" onClick={retry}>
+            {t("downloadPage.retry")}
+          </button>
+        </p>
+      )}
       {platform === "mac" && alternatives.length > 0 && (
         <p className="mt-3 text-sm text-[var(--b-text-secondary)]">
           {t("downloadPage.chooseMac")}
