@@ -9,10 +9,18 @@ import {
 } from "@agent-native/core/collab";
 import { runWithRequestContext } from "@agent-native/core/server";
 import { eq, sql } from "drizzle-orm";
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import {
+  afterAll,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 import * as Y from "yjs";
 
-import { pageState } from "./adopt-document-snapshot.test-fixture.js";
+import { pageState } from "./_adopt-document-snapshot.test-fixture.js";
 
 const TEST_DB_PATH = join(
   tmpdir(),
@@ -234,9 +242,17 @@ describe("History before snapshot adoption", () => {
   it.each([
     ["plain page", UNSAVED, true],
     ["formatted page", FORMATTED, true],
+    ["picture-only page", "![Cover](https://example.com/cover.png)", true],
+    ["divider-only page", "---", true],
+    [
+      "embed-only page",
+      '<video src="https://example.com/video.mp4"></video>',
+      true,
+    ],
+    ["empty table", "<table>\n<tr>\n<td></td>\n</tr>\n</table>", true],
     ["page without a prior adoption", UNSAVED, false],
   ] as const)(
-    "keeps the displaced body of a %s",
+    "keeps the displaced body in History (%s)",
     async (_, content, marked) => {
       const live = await typeInEditor(content, marked);
       const input = await outsideEdit(live);
@@ -282,11 +298,16 @@ describe("History before snapshot adoption", () => {
     await getDb().execute(
       sql`ALTER TABLE document_versions ADD CONSTRAINT reject_insert CHECK (false) NOT VALID`,
     );
+    const log = vi.spyOn(console, "error");
     try {
       await expect(adopt(input)).rejects.toMatchObject({ statusCode: 503 });
       expect(await loadYDocState(DOCUMENT_ID)).toEqual(before);
       expect(await versions()).toEqual([]);
+      expect(log.mock.calls).toEqual([
+        ["[content-adopt-snapshot] History backup failed (23514)"],
+      ]);
     } finally {
+      log.mockRestore();
       await getDb().execute(
         sql`ALTER TABLE document_versions DROP CONSTRAINT reject_insert`,
       );
@@ -329,6 +350,36 @@ describe("History before snapshot adoption", () => {
     ).toHaveLength(2);
   });
 
+  async function unsupportedBlock(words?: string) {
+    const doc = new Y.Doc();
+    try {
+      const block = new Y.XmlElement("unsupportedBlock");
+      if (words) block.insert(0, [new Y.XmlText(words)]);
+      doc.getXmlFragment("default").insert(0, [block]);
+      const live = Y.encodeStateAsUpdate(doc);
+      await applyUpdate(DOCUMENT_ID, live);
+      return live;
+    } finally {
+      doc.destroy();
+    }
+  }
+
+  it("restores the words from a block the editor schema cannot read", async () => {
+    const live = await unsupportedBlock(UNSAVED);
+    const result = await adopt(await outsideEdit(live));
+    expect(result.status).toBe("adopted");
+    await recoverBackup();
+  });
+
+  it("keeps an unreadable live block when there are no words to back up", async () => {
+    const live = await unsupportedBlock();
+    const input = await outsideEdit(live);
+    const before = await loadYDocState(DOCUMENT_ID);
+    await expect(adopt(input)).rejects.toMatchObject({ statusCode: 503 });
+    expect(await loadYDocState(DOCUMENT_ID)).toEqual(before);
+    expect(await versions()).toEqual([]);
+  });
+
   it("opens and restores the words typed just before a deliberate restore", async () => {
     const older = await checkpoint("Earlier page.");
     const live = await typeInEditor(UNSAVED);
@@ -343,6 +394,10 @@ describe("History before snapshot adoption", () => {
     });
     expect(result.status).toBe("adopted");
     expect(body(result.stateBase64)).toBe(body(adoptionUpdateBase64));
+    await recoverBackup();
+  });
+
+  async function recoverBackup() {
     const { default: list } = await import("./list-document-history.js");
     const { default: open } =
       await import("./get-document-history-checkpoint.js");
@@ -362,5 +417,5 @@ describe("History before snapshot adoption", () => {
     expect(opened.content).toBe(UNSAVED);
     await restore(versionId);
     expect((await savedPage()).content).toBe(UNSAVED);
-  });
+  }
 });

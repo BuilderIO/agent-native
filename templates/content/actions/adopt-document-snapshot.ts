@@ -22,17 +22,34 @@ import { resolveDocumentAccess } from "./_document-access.js";
 
 // Materialization can discard nodes the schema rejects. Work on a copy
 // and keep the original text as a fallback for older editor schemas.
-function snapshotBody(state: Uint8Array): string {
+function snapshotBody(state: Uint8Array): string | null {
   const doc = new Y.Doc();
   try {
     Y.applyUpdate(doc, state);
     const text = extractTextFromYXml(doc.getXmlFragment("default"));
-    if (!text.trim()) return "";
     const live = materializeLiveBody(doc);
-    return live.kind === "body" ? live.markdown : text;
+    if (live.kind === "uninitialized") return "";
+    if (live.kind === "lossy") return text.trim() ? text : null;
+    const blank = live.root.content.content.every(
+      (block) => block.type.name === "paragraph" && block.childCount === 0,
+    );
+    return blank ? "" : live.markdown;
   } finally {
     doc.destroy();
   }
+}
+
+class UnreadableLiveBodyError extends Error {}
+
+// Driver messages and query parameters can include the entire page.
+function historyFailureKind(error: unknown): string {
+  const dbError = error as {
+    code?: unknown;
+    cause?: { code?: unknown };
+  } | null;
+  const code = dbError?.cause?.code ?? dbError?.code;
+  if (typeof code === "string" && /^[0-9A-Z]{5}$/.test(code)) return code;
+  return error instanceof Error ? error.constructor.name : "UnknownError";
 }
 
 async function preserveLiveTextBeforeAdopt(
@@ -43,6 +60,7 @@ async function preserveLiveTextBeforeAdopt(
   proposal: Uint8Array,
 ) {
   const content = snapshotBody(currentState);
+  if (content === null) throw new UnreadableLiveBodyError();
   if (!content.trim() || content === snapshotBody(proposal)) return;
   const canonical = canonicalizeNfm(content);
   if (canonical === canonicalizeNfm(page.content ?? "")) return;
@@ -151,7 +169,10 @@ export default defineAction({
             currentState,
             proposal,
           );
-        } catch {
+        } catch (error) {
+          console.error(
+            `[content-adopt-snapshot] History backup failed (${historyFailureKind(error)})`,
+          );
           throw new ActionContractError(
             "Could not save the live page to History.",
             {

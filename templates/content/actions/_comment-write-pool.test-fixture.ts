@@ -305,7 +305,7 @@ export function connectionPoolRegressionSuite(postgresUrl: string) {
       const { saveYDocState, uint8ArrayToBase64 } =
         await import("@agent-native/core/collab");
       const { pageState } =
-        await import("./adopt-document-snapshot.test-fixture.js");
+        await import("./_adopt-document-snapshot.test-fixture.js");
       const { default: adopt } = await import("./adopt-document-snapshot.js");
       const live = pageState("Only in the editor.");
       await saveYDocState(documentId, live, "Only in the editor.");
