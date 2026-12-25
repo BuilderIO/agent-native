@@ -351,14 +351,26 @@ it("separates the CSV save from database query speed", () => {
 });
 
 // oracle-change: The checked Google Sheets guide leaves out the old cell-selection timings.
-// oracle-change: The checked Word and Google Docs guides dropped the old WordCraft timings.
-it("publishes no WordCraft timings on the Word and Google Docs guides", () => {
-  for (const slug of ["word", "google-docs"]) {
-    const data = storeFieldwork("en-US", slug);
-    assert.isDefined(data?.grid);
-    expect(data.trial).toBeUndefined();
-    expect(data.additionalTrials).toBeUndefined();
-  }
+// oracle-change: The Word guide has its own speed test now, so only Google Docs goes without timings.
+it("publishes no WordCraft timings on the Google Docs guide", () => {
+  const data = storeFieldwork("en-US", "google-docs");
+  assert.isDefined(data?.grid);
+  expect(data.trial).toBeUndefined();
+  expect(data.additionalTrials).toBeUndefined();
+});
+
+// oracle-change: Four word processors completed the December 25 test. GenOffice Docs couldn’t be timed.
+it("grades the four timed word processors on Word and leaves GenOffice Docs ungraded", () => {
+  const guide = alternatives.find((page) => page.slug === "word");
+  assert(guide);
+  const { originalScores, rows } = guideScores(guide);
+  expect(originalScores.performance).toBeCloseTo(30.48, 2);
+  const speed = (app: string) =>
+    rows.find((row) => row.app === app)?.performance;
+  expect(speed("WordCraft")).toBeCloseTo(82.63, 2);
+  expect(speed("LibreOffice Writer")).toBeCloseTo(80.67, 2);
+  expect(speed("ONLYOFFICE Document Editor")).toBeCloseTo(6.89, 2);
+  expect(speed("GenOffice Docs")).toBeNull();
 });
 
 // oracle-change: The Sibelius comparison covers First only, separate from the full product grid.

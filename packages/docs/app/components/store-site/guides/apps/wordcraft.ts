@@ -5,6 +5,7 @@ import {
   wordcraftList,
 } from "../clips";
 import type { AppGuide } from "../types";
+import { wordPerformance } from "../word-performance";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const wordcraft: AppGuide = {
@@ -59,6 +60,7 @@ export const wordcraft: AppGuide = {
   comparison: "Features",
   tradeoff:
     "WordCraft shows tracked edits and comments beside your draft. Its documentation says the desktop app works offline and can compare two drafts. **Keep Word if you edit together or run Word macros.** In WordCraft you pass copies around. Its makers say WordCraft can record its own macros and preserve Word’s, but it can’t run Word’s macros. Save a copy before a big edit because there’s no version history.",
+  performance: wordPerformance.summary,
   compatibility: {
     heading: "What does WordCraft keep when you save a Word file?",
     table: {

@@ -1,8 +1,10 @@
+import { wordTrial } from "../word-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const word: GuideData = {
   slug: "word",
+  trial: wordTrial,
   grid: {
     apps: [
       "Microsoft Word",
