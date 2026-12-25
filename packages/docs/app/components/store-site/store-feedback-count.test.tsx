@@ -201,13 +201,17 @@ it("says when a grade leans on one source", () => {
     "31 of the 60 reports are posts on X. Without them, there wouldn’t be enough for a grade.",
   );
   expect(note("manus", "Hermes Agent")).toBe(
-    "29 of the 47 reports are posts on X from December 21, 2026. Without them, there wouldn’t be enough for a grade.",
+    // oracle-change: Hermes Agent now has 54 reports.
+    "29 of the 54 reports are posts on X from December 21, 2026. Without them, there wouldn’t be enough for a grade.",
   );
   expect(note("claude-code", "Codex CLI")).toBe(
     "16 of the 41 reports are posts on X from December 20 and 21, 2026. Without them, there wouldn’t be enough for a grade.",
   );
   expect(note("gmail", "Thunderbird")).toBe(
     "Without the 17 reports from Talk Photography, Thunderbird would score 47.1 (D) from 68 reports.",
+  );
+  expect(note("solidworks", "SolidCraft")).toBe(
+    "Without the 74 reports from six YouTube videos, SolidCraft would score 90.8 (A) from 49 reports.",
   );
   expect(note("lightroom", "darktable")).toBe(
     "Without the 18 reports from Cameraderie, darktable would score 51.2 (C) from 41 reports.",

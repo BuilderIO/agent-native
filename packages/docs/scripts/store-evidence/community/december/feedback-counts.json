@@ -2483,6 +2483,11 @@
         "href": "https://x.com/"
       },
       {
+        "label": "Level1Techs",
+        "counts": [6, 0, 1],
+        "href": "https://forum.level1techs.com/"
+      },
+      {
         "label": "YouTube",
         "counts": [2, 0, 4],
         "href": "https://www.youtube.com/"
@@ -4527,6 +4532,11 @@
         "label": "Hacker News",
         "counts": [30, 0, 3],
         "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [45, 11, 18],
+        "href": "https://www.youtube.com/"
       },
       {
         "label": "Linux app store reviews",
