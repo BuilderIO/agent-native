@@ -1021,8 +1021,8 @@ export const mods = [
   {
     id: "photocraft-smooth-brush",
     app: "photocraft",
-    width: 2880,
-    height: 1800,
+    width: 1600,
+    height: 1000,
   },
   {
     id: "posthog-rotate-dashboards",

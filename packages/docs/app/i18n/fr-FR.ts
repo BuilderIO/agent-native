@@ -260,8 +260,9 @@ const frFR = {
       "photocraft-smooth-brush": {
         task: "Dessiner des courbes rapides sans coins",
         workflow:
-          "Choisissez un petit pinceau dur et réglez le Lissage sur 10 %. Dessinez une boucle rapide sur la photo : la courbe reste ronde au lieu de montrer des coins aux jonctions des positions de la souris. Dessinez un angle vif ou une ligne avec Maj-clic pour vérifier qu'ils restent droits, puis annulez le trait. Les lignes au crayon et les lignes sans temps gardent leur forme.",
+          "Prends un petit pinceau dur et règle le Lissage sur 10 %. Dessine une boucle rapide sur la photo : la courbe reste ronde au lieu de montrer des coins aux jonctions des positions de la souris. Dessine un angle vif ou une ligne avec Maj-clic pour vérifier les parties droites : les segments droits restent droits, et un angle vif peut être légèrement plus arrondi qu'avec le mod. Annule ensuite le trait. La courbe s'applique aussi quand le Lissage est à 0 %. Les lignes au crayon ne sont pas courbées.",
         alt: "Dans PhotoCraft, une fioriture cursive noire dessinée rapidement avec un petit pinceau dans le ciel de la photo du phare de Montara. Avec Smooth brush, la courbe reste ronde.",
+        beforeAlt: "Dans PhotoCraft sans Smooth brush, la même fioriture noire montre des coins aux jonctions des positions de la souris.",
       },
       "photocraft-check-fringes": {
         task: "Repère les franges de halo autour d’un détourage",

@@ -65,6 +65,16 @@ const details: Partial<
     before: modPicture("hyperframes-linked-narration"),
     screenshot: modPicture("hyperframes-linked-narration-after"),
   },
+  "photocraft-smooth-brush": {
+    verifiedInApp: true,
+    key: "photocraft",
+    width: 1600,
+    height: 1000,
+    focus: { before: [120, 110], after: [120, 110], width: 1440, height: 410 },
+    theme: "dark",
+    before: modPicture("photocraft-smooth-brush-before"),
+    screenshot: modPicture("photocraft-smooth-brush"),
+  },
 };
 
 type GuideId = keyof typeof enUS.store.modGuides;

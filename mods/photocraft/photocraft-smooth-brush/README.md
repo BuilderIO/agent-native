@@ -4,9 +4,9 @@ Draw quick curves with a small brush without corners in the line.
 
 ## Behavior and checks
 
-Pick a small hard brush with smoothing at 10%. Draw quick loops with the mouse. Check that the curves stay round and the line keeps up with the pointer. Then draw a sharp corner, a Shift-click line and a Pencil line. Those should keep their straight segments.
+Pick a small hard brush with smoothing at 10%. Draw quick loops with the mouse. Check that the curves stay round and the line keeps up with the pointer. Then draw a sharp corner, a Shift-click line and a Pencil line. Straight segments should stay straight; a sharp corner may be slightly rounder.
 
-PhotoCraft joins mouse positions with straight lines, so a fast stroke shows corners. This patch curves the line through those positions. It also evens out mouse times that arrive bunched together when the app is busy, which could kink the line. Strokes without times, Pencil lines and sharp turns keep their shape.
+PhotoCraft joins mouse positions with straight lines, so a fast stroke shows corners. This patch curves the line through those positions. It also evens out the points that arrive bunched together when the app is busy, which could kink the line. The curve applies even when Smoothing is at 0%. Pencil lines are not curved, and straight segments of sharp turns stay straight (the corner itself may be slightly rounder).
 
 Draw one very slow and one very fast stroke too. Try a pen if you have one, including pressure. Undo a stroke and compare the photo with the original.
 

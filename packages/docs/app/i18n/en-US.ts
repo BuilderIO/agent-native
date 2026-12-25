@@ -257,8 +257,9 @@ const enUS = {
       "photocraft-smooth-brush": {
         task: "Draw quick curves without corners",
         workflow:
-          "Pick a small hard brush and set Smoothing to 10%. Draw a quick loop on the photo: the curve stays round instead of showing corners where mouse positions join. Draw a sharp corner or a Shift-click line to check those stay straight, then undo the stroke. Pencil lines and untimed lines keep their shape.",
+          "Pick a small hard brush and set Smoothing to 10%. Draw a quick loop on the photo: the curve stays round instead of showing corners where the mouse points join. Draw a sharp corner or a Shift-click line to check the straight parts: straight segments stay straight, and a sharp corner may be slightly rounder than without the mod. Then undo the stroke. The curve also applies when Smoothing is at 0%. Pencil lines are not curved.",
         alt: "In PhotoCraft, a black cursive flourish drawn quickly with a small brush across the sky of the Montara lighthouse photo. With Smooth brush the curve stays round.",
+        beforeAlt: "In PhotoCraft without Smooth brush, the same black flourish shows corners where the mouse points join.",
       },
       "photocraft-check-fringes": {
         task: "Find halo fringes around a cutout",
