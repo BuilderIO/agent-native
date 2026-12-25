@@ -2,7 +2,7 @@ import type { Trial } from "../store-fieldwork";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 const summary =
-  "LibreOffice Writer opened the 836,000-word document fastest, in about two seconds. Replacing 5,168 matches in a 1.7-million-word document took ONLYOFFICE more than five minutes. The other three finished in seconds. To open the document, WordCraft took under three seconds and Microsoft Word about eight. LibreOffice also saved the edited book fastest, but you’d hardly notice that.";
+  "LibreOffice Writer opened an 836,000-word illustrated document fastest, in about two seconds. WordCraft took under three and Microsoft Word about eight. LibreOffice also saved fastest, though none of the four took even two seconds. Changing 5,168 matches in a 1.7-million-word document took ONLYOFFICE more than five minutes, and the other three only seconds.";
 const note =
   "All four apps used the same illustrated book, The Range of Light. We repeated it to make unusually long documents, so the differences are big enough to time.";
 const method =
