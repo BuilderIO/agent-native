@@ -65,16 +65,6 @@ const details: Partial<
     before: modPicture("hyperframes-linked-narration"),
     screenshot: modPicture("hyperframes-linked-narration-after"),
   },
-  "photocraft-smooth-brush": {
-    verifiedInApp: true,
-    key: "photocraft",
-    width: 1600,
-    height: 1000,
-    focus: { before: [120, 110], after: [120, 110], width: 1440, height: 410 },
-    theme: "dark",
-    before: modPicture("photocraft-smooth-brush-before"),
-    screenshot: modPicture("photocraft-smooth-brush"),
-  },
 };
 
 type GuideId = keyof typeof enUS.store.modGuides;
@@ -202,6 +192,8 @@ const comparisons: Partial<
     height: 1400,
     verifiedInApp: true,
   },
+  // Unverified until the released Desktop build has it, so search skips the page.
+  "photocraft-smooth-brush": { step: "before", width: 1600, height: 1000 },
 };
 
 const detailSizes: Partial<Record<GuideId, [number, number]>> = {
