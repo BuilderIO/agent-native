@@ -11,11 +11,29 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
   ],
   lead: "If you design databases in **dbdiagram.io**, can you keep what you have? **drawDB** lets you keep typing the text format you know, and **ChartDB** starts from your SQL.",
   overview:
-    "**Choose drawDB if you design on your own by typing.** It reads DBML, the text format dbdiagram.io uses, redraws as you type, and lets you save a picture without signing in. **Choose ChartDB if you already have SQL files or a live database.** It turns them into a diagram and writes SQL again, without an account. Check your copy after an import. In a test with 24 published designs, we left out 8 that dbdiagram.io couldn’t open, and only 2 of the other 16 came back complete from drawDB after a rename. In a separate test with 20 database designs from our own apps, 5 didn’t open in the drawDB edition Get installs and 7 didn’t open in ChartDB. Only 1 came back complete, the same one in both apps. Keep dbdiagram.io if several people edit the same diagram. It says a Personal Pro subscriber can invite up to four free editors to a diagram.",
+    "drawDB redraws the diagram as you type DBML, the format dbdiagram.io uses, and lets you save a picture without signing in. ChartDB can start from SQL or a live database and writes SQL again, without an account. The risk in switching is losing a key or relationship you depend on, and a moved copy needs checking against the original DBML. Several people editing one diagram is where dbdiagram.io differs: a Personal Pro subscriber can invite up to four free editors to a diagram.",
   compatibility: {
     heading:
+    table: {
+      takeaway: "Keep your original DBML until the moved copy reopens complete in both editors.",
+      columns: ["DBML from dbdiagram.io", "Saving and reopening", "What to expect"],
+      rows: [
+        {
+          app: "dbdiagram.io",
+          cells: [{ status: "verified", text: "Sets the standard" }, { status: "verified", text: "Nothing to convert" }, "Its own files are the reference here. A Personal Pro subscriber can invite up to four free editors to a diagram."],
+        },
+        {
+          app: "drawDB",
+          cells: [{ status: "partial", text: "2 of 16 complete" }, { status: "partial", text: "3 of 6 exports reopened" }, "In our test drawDB couldn’t open 10 of the 16 DBML files dbdiagram.io opened. Of 6 exports after a rename, 3 wouldn’t reopen in either editor and 1 lost named composite key definitions. In a separate test with 20 designs from our own apps, 5 didn’t open in the edition Get installs, 2 more couldn’t be reopened, 12 lost a setting that starts some text fields empty, and only 1 came back complete."],
+        },
+        {
+          app: "ChartDB",
+          cells: [{ status: "partial", text: "1 of 20 complete" }, { status: "unknown", text: "Links untested" }, "7 of 20 designs from our own apps didn’t open in ChartDB, and 12 of the 13 that opened lost a setting that starts some text fields empty. None of those 13 had links between tables, so we can’t say whether links survive."],
+        },
+      ],
+    },
       "Can you edit a diagram in drawDB or ChartDB and take it back to dbdiagram.io?",
-    body: "**Keep a copy of your original DBML.** In a test with 24 published designs, 19 in SQL and 5 in DBML, we left out 8 that dbdiagram.io couldn’t open and used the DBML from its editor for the other 16. drawDB couldn’t open 10 of those 16. Of the 6 exports it made after a column rename, 3 wouldn’t reopen in either editor and 1 came back without its named composite key definitions, so only 2 of the 16 came back complete. In two exports, an index still referred to the column’s old name. Separately, we tried to rename a column in 20 database designs from our own apps, and only 1 came back complete from drawDB. Five didn’t open in the drawDB edition Get installs, drawDB couldn’t reopen its own copy of 2 more, and 12 lost a setting that starts some text fields empty. drawDB’s export code includes notes attached to tables and columns in the DBML file, while leaving out areas and sticky notes. We tried the same 20 designs in ChartDB, and again only 1 came back complete. Seven didn’t open, and 12 lost the same setting for empty text fields. Only 4 of the 20 had links between tables and neither app opened those, so this test doesn’t show whether links survive.",
+    body: "**Keep a copy of your original DBML.** Table and column notes survive in drawDB’s DBML export; areas and sticky notes do not. In two drawDB exports an index still referred to a renamed column’s old name.",
     evidence: {
       label: "How we check file compatibility",
       href: "/oss-benchmarks/methodology/#scoring",
@@ -78,7 +96,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
         },
         {
           q: "Can dbdiagram.io draw a database I already have?",
-          a: "Yes. Import the SQL that creates your tables. dbdiagram.io also documents a VS Code extension that can connect to a database.",
+          a: "Yes. Import the SQL that creates your tables. Its VS Code extension can also connect to a database.",
           sources: [
             ["dbdiagram.io’s prices", "https://dbdiagram.io/pricing"],
             [
@@ -141,7 +159,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "What should I save before switching editors?",
-            a: "Keep your original DBML and save a drawDB project file too. drawDB’s DBML export code includes notes attached to tables and columns in the DBML file, while leaving out areas and sticky notes.",
+            a: "Keep your original DBML and save a drawDB project file too. Table and column notes come through in the exported DBML; areas and sticky notes do not.",
             sources: [
               [
                 "drawDB’s export code",
@@ -165,7 +183,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
           },
           {
             q: "How can I make a big diagram easier to read?",
-            a: "Try a layered layout and hide the link names in the View menu. To focus on just part of a database, drawDB’s release notes say you can gather related tables into a subject area and hide the area as a whole.",
+            a: "Try a layered layout and hide the link names in the View menu. To focus on just part of a database, you can gather related tables into a subject area and hide the area as a whole.",
             sources: [
               ["drawDB", "https://www.drawdb.app/"],
               [
@@ -211,7 +229,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
           },
           {
             q: "Do I need an account or an API key to export SQL?",
-            a: "No account, its makers say. For the same kind of database, its export code writes the SQL itself. AI export to a different kind of database asks you to configure your own OpenAI API key or endpoint.",
+            a: "No. For the same kind of database, ChartDB writes the SQL itself. AI export to a different kind of database asks you to configure your own OpenAI API key or endpoint.",
             sources: [
               ["ChartDB", "https://github.com/chartdb/chartdb"],
               [

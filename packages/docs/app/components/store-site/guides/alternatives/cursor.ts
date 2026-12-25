@@ -28,11 +28,11 @@ export const cursorAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Cursor’s newer window **puts a chat with an agent in the middle**, your other agents on the left and what they changed on the right. Want to write the code yourself? Switch to the editor, which looks a lot like VS Code.",
+        "Cursor’s newer window **puts a chat with an agent in the middle**, your other agents on the left and what they changed on the right. To write the code yourself, switch to the editor, which looks a lot like VS Code.",
       good: [
         "**Tab guesses where you’re going.** One user describes it filling in names across files and adding Python imports with a tap of Tab. Some people who tried leaving missed it.",
         "**You can take back a bad AI edit.** Cursor’s documentation says it saves a point before each big change, so you can return to it and ask again.",
-        "**You can import your VS Code setup.** Cursor’s guide says one click brings over settings, shortcuts and extensions. It replaces your current setup, and some Microsoft extensions aren’t available.",
+        "**You can import your VS Code setup.** One click brings over settings, shortcuts and extensions, replacing your current setup. Some Microsoft extensions aren’t available.",
       ],
       bad: [
         "**The monthly fee may be only part of the bill.** On new individual plans, using third-party models in Cursor’s agent costs extra and requires Premium ($30 a month) or higher.",
@@ -108,7 +108,7 @@ export const cursorAlternatives: AlternativesGuide = {
         intro:
           "**The layout will feel familiar if you use Cursor.** The version in Apps & Mods runs code-server on your computer and opens inside Agent-Native. You can also host code-server yourself to work from another device.",
         good: [
-          "**The extension catalog is familiar.** Cursor and code-server both use Open VSX. Look up your favorites there before you move.",
+          "**The extension catalog is familiar.** Cursor and code-server both use Open VSX, so look up your favorites there before you move.",
           "**You can bring your own AI account for suggestions.** The free Twinny extension accepts keys from Mistral, DeepSeek and OpenRouter. Those providers may charge for use.",
           "**You can work from a tablet if you host code-server yourself.** One developer used an iPad and keyboard on a long bus commute.",
         ],
@@ -263,6 +263,29 @@ export const cursorAlternatives: AlternativesGuide = {
           },
         ],
       },
+    },
+  },
+  compatibility: {
+    heading: "Can you bring your setup and extensions with you?",
+    table: {
+      takeaway: "Check extensions in Open VSX first, and keep the old editor until your tools match.",
+      columns: ["Settings and shortcuts", "Extensions", "What to expect"],
+      rows: [
+        {
+          app: "VS Code (OSS)",
+          cells: [{ status: "partial", text: "Set Cursor’s shortcuts again" }, { status: "partial", text: "Open VSX catalog shared" }, "Install your extensions again from Open VSX. Cursor’s own replacements for some Microsoft tools stay behind."],
+        },
+        {
+          app: "Zed",
+          cells: [{ status: "partial", text: "Cursor shortcuts built in" }, { status: "missing", text: "VS Code extensions don’t run" }, "Zed’s catalog is its own, and extensions can’t add custom panels, so some VS Code extensions can’t be rebuilt for it at all."],
+        },
+      ],
+      caption: "These editors work directly on your source files, so there’s no editor project to convert.",
+    },
+    body: "**Cursor Tab and cloud agents stay in Cursor.** Neither moves to the other editors.",
+    evidence: {
+      label: "Zed on shortcuts",
+      href: "https://zed.dev/docs/key-bindings",
     },
   },
 };

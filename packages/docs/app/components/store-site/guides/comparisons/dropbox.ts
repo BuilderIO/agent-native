@@ -215,13 +215,13 @@ export const dropbox: GuideData = {
     ],
     [
       "Can I send someone a file with Syncthing?",
-      "Syncthing’s setup guide says you both need to add each other’s device IDs and share a folder. For a one-off file, a Dropbox link saves the recipient those steps.",
+      "You both add each other’s device IDs and share a folder first. For a one-off file, a Dropbox link saves the recipient those steps.",
       "Syncthing’s setup guide",
       "https://docs.syncthing.net/intro/getting-started.html",
     ],
     [
       "Can other people see my Syncthing files?",
-      "Syncthing says it encrypts transfers and only shares folders with devices you approve. Anyone who has access to a local copy can still read it.",
+      "Syncthing encrypts transfers and only shares folders with devices you approve. Anyone who has access to a local copy can still read it.",
       "Syncthing",
       "https://syncthing.net/",
     ],
@@ -233,7 +233,7 @@ export const dropbox: GuideData = {
     ],
     [
       "What happens in Syncthing if I edit the same file on two devices?",
-      "Syncthing’s documentation says it keeps both copies and puts “sync-conflict” in one filename. Compare the two and decide which changes to keep.",
+      "Syncthing keeps both copies and puts “sync-conflict” in one filename. Compare the two and decide which changes to keep.",
       "How Syncthing handles conflicts",
       "https://docs.syncthing.net/users/syncing.html",
     ],

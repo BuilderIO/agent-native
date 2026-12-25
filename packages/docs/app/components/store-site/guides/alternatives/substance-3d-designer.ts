@@ -13,7 +13,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
   ],
   lead: "Substance 3D Designer lets you build a brick wall from math, then change your mind about the bricks. That freedom comes from its huge set of ready-made parts, and the free apps have libraries of their own.",
   overview:
-    "Material Maker has the longer track record, with public versions since 2018. MaterialCraft looks more like Designer, but **it first came out in November 2026, and some detailed materials stop with an error**.",
+    "Material Maker has the longer track record, with public versions since 2018. MaterialCraft looks more like Designer, but **it is new (first released November 2026) and some detailed materials stop with an error**.",
   original: {
     intro:
       "Adobe’s app for building materials you can keep adjusting, from cobblestones to fabric.",
@@ -74,7 +74,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
     "material-maker": {
       intro:
         "A free app where you connect building blocks to make a material and see it on a model as you work.",
-      good: "**You can start with patterns and noises instead of making your own.** Its library lists them beside your blocks, and the previews show the result flat and on a model. Its manual says it exports for Unity, Unreal and Godot, and can paint your material onto a 3D model.",
+      good: "**You can start with patterns and noises instead of making your own.** Its library lists them beside your blocks, and the previews show the result flat and on a model. It exports for Unity, Unreal and Godot, and can paint your material onto a 3D model.",
       bad: "**You’d start your Designer materials again.** Its documentation doesn’t list Designer’s files among those it opens. For Blender, its manual says it exports the images and you connect them yourself.",
       slides: [
         {
@@ -125,7 +125,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
           },
           {
             q: "Will a Material Maker material work straight away in my game engine?",
-            a: "**It depends on the engine.** Its manual says Unity and Godot get a finished material. For Unreal Engine 5 you change one setting first, and then a script builds the material for you. In Unreal Engine 4 you connect it by hand.",
+            a: "**It depends on the engine.** Unity and Godot take a finished material. For Unreal Engine 5, change one setting first, and then a script builds the material for you. In Unreal Engine 4 you connect it by hand.",
             sources: [
               [
                 "Material Maker on exporting",
@@ -140,7 +140,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
       intro:
         "A free app laid out like Designer, with a large library and a lot still being finished.",
       good: "**Build a tile from simple shapes.** Get installs the web edition. We made the glazed tile below with MaterialCraft’s command-line tool on a Mac.",
-      bad: "**Check fine detail at the size you need.** Dirt 4 gave us an error at 1024 pixels with MaterialCraft’s Mac command-line tool. Try a smaller pattern before committing to a large surface.",
+      bad: "**Check fine detail at the size you need.** Dirt 4 gave us an error at 1024 pixels in MaterialCraft’s Mac command-line tool. Try a smaller pattern before committing to a large surface.",
       slides: [
         {
           src: "/store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp?v=273cd3dbfc",
@@ -159,7 +159,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
         good: [
           "**Your habits carry over.** Its documentation describes the same way of working: search for a block with the space bar, connect it, and adjust it in a panel on the right.",
           "**Most of its library works.** With the Mac command-line tool, 163 of 180 patterns, noises and materials worked at 1024 pixels.",
-          "**An AI agent can build a material for you.** The makers say an agent can use every command in the app, so you can describe a surface and then change the blocks yourself.",
+          "**An AI agent can build a material for you.** Its commands are open to an agent, so describe a surface and then change the blocks yourself.",
         ],
         bad: [
           "**Some ready-made noises break at larger sizes.** A pattern that looks right in a small preview can fail when you increase the resolution.",
@@ -217,7 +217,25 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
   ],
   compatibility: {
     heading: "Can I bring my Designer projects?",
-    body: "**We tried 12 Designer projects in MaterialCraft’s web edition. All 12 opened in MaterialCraft, 7 of the 12 saved copies opened in Designer with our change in place and no repair, and 4 of those 7 looked right to both of our AI readers.** The five that came back without our change are metals built from the same blocks. Keep the original SBS project and its resources folder together, and try a copy before you give up Designer. Material Maker doesn’t list SBS projects among the files it opens, so you’d rebuild them.\n\nA published SBSAR is different. It holds the sliders, not the steps, so ask for the SBS project if you need to change how a material was built.",
+    table: {
+      takeaway: "Take one copy to the new app and back before you move a library.",
+      columns: ["Designer SBS in", "Back into Designer", "What to expect"],
+      rows: [
+        {
+          app: "Substance 3D Designer",
+          cells: [{ status: "verified", text: "Native SBS" }, { status: "verified", text: "Nothing to convert" }, "SBSAR files carry sliders into other apps, not the building steps. Ask for the SBS project when the build itself must change."],
+        },
+        {
+          app: "MaterialCraft",
+          cells: [{ status: "verified", text: "12 of 12 opened" }, { status: "partial", text: "7 of 12 kept our change" }, "We tried its web edition. Those 7 reopened without repair, and 4 of them looked right to both of our AI readers. The other 5, metals built from the same blocks, came back without our change or the connections between blocks. MaterialCraft’s makers don’t promise every change can go back."],
+        },
+        {
+          app: "Material Maker",
+          cells: [{ status: "missing", text: "SBS not listed" }, { status: "missing", text: "No SBS files to send back" }, "Its code loads only its own two project types. Rebuild materials there; exports for Unity, Unreal and Godot are listed in its manual."],
+        },
+      ],
+    },
+    body: "**Work on a copy.** Keep the original SBS project and its resources folder together. Two of the copies showed finer detail than the originals, and MaterialCraft saves a picture size of 1024 px where they set none.",
     evidence: {
       label: "Adobe on SBSAR files",
       href: "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/publishing-substance-3d-asset-files-sbsar",

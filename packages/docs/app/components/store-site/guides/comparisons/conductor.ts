@@ -237,7 +237,7 @@ export const conductor: GuideData = {
     ],
     [
       "Will agents ask before changing things?",
-      "Not always. T3 Code lets them run freely by default, and you can choose a stricter mode. Conductor can ask before some actions, but its agents have the same access to your Mac that you do. Back up anything important.",
+      "Not always. T3 Code lets them run freely by default, and you can choose a stricter mode. Conductor can ask before some actions, but its agents have the same access to your Mac that you do, so important files need backups.",
       "T3 Code’s permission modes",
       "https://github.com/pingdotgg/t3code/blob/main/docs/user/permission-modes.md",
     ],
@@ -249,7 +249,7 @@ export const conductor: GuideData = {
     ],
     [
       "Can you bring your projects?",
-      "Yes, because all three work on ordinary Git repositories. Commit or push what’s in each workspace, then open the same project in T3 Code or Emdash. **Your setup scripts and buttons don’t move across unchanged.** T3 Code can import recent Claude Code and Codex conversations it finds on your computer, though we haven’t tried that with chats started in Conductor. Emdash works from its own settings file in your project, so copy your setup commands there. It no longer copies .env files into each task by itself, so list them there too. Move any Conductor Cloud work back to your Mac first with “Transfer to local”. You can also run more than one of these apps on the same project while you decide. Give each its own branch.",
+      "Yes, because all three work on ordinary Git repositories. Commit or push what’s in each workspace, then open the same project in T3 Code or Emdash. **Your setup scripts and buttons don’t move across unchanged.** T3 Code can import recent Claude Code and Codex conversations it finds on your computer, though we haven’t tried that with chats started in Conductor. Emdash works from its own settings file in your project, so copy your setup commands there. It no longer copies .env files into each task by itself, so list them there too. Conductor Cloud work moves back to your Mac first with “Transfer to local”. You can also run more than one of these apps on the same project while you decide. Give each its own branch.",
       "T3 Code’s welcome page",
       "https://github.com/pingdotgg/t3code/blob/main/docs/user/welcome-page.md",
     ],

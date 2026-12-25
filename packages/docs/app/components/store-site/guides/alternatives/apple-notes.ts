@@ -14,7 +14,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
   ],
   lead: "Apple Notes can hold a shopping list, a sketch and a scan of your receipt. Can **Memos** or **AFFiNE** take its place if you want to keep notes on your own server?",
   overview:
-    "Memos gives you a stream of quick notes on a computer you control. AFFiNE lets you turn a page into a whiteboard. **Keep Apple Notes if you scan paper or share lists with your family.**",
+    "Memos gives you a stream of quick notes on a computer you control. AFFiNE lets you turn a page into a whiteboard. **Apple Notes is the one that scans paper and shares lists with family**, and it saves notes as Markdown only one at a time, so moving a big collection takes a while.",
   original: {
     intro:
       "Apple Notes is the notes app that comes with every Mac, iPhone and iPad.",
@@ -106,16 +106,16 @@ export const appleNotesAlternatives: AlternativesGuide = {
           "AFFiNE combines documents and a whiteboard. Use a page for the details and the board to sketch how they fit together.",
         good: [
           "**AFFiNE runs on Windows, Linux and Android.** It also has Mac and iPhone apps.",
-          "**A quick note can grow into a plan.** Start with a line about a kitchen remodel, add a table of quotes, then spread it all out on the board and draw the room.",
+          "**A quick note can grow into a plan.** A line about a kitchen remodel can gain a table of quotes, then spread out on the board for drawing the room.",
         ],
         bad: [
-          "**Sync takes setup.** To see the same notes on your phone and computer, sign in and turn on sync.",
+          "**Sync takes setup.** The same notes appear on your phone and computer only after you sign in and turn on sync.",
           "**Photos and PDFs fill the free cloud plan.** Notes kept only on your computer have no limit. Free syncing holds 10 GB, takes no file over 10 MB and covers three devices, which one person can use up.",
         ],
         questions: [
           {
             q: "Can I bring my Apple Notes into AFFiNE?",
-            a: "On a Mac, you can save notes as Markdown, one at a time. When we took 13 notes to AFFiNE and back, none came through correctly. Try a few first, and keep the originals in Apple Notes.",
+            a: "On a Mac, you can save notes as Markdown, one at a time. We took notes to AFFiNE, changed them and brought them back. None of the 19 notes we tested passed. We didn’t test the twentieth note. Try a few first, and keep the originals in Apple Notes.",
             sources: [
               [
                 "Apple’s guide",
@@ -162,12 +162,12 @@ export const appleNotesAlternatives: AlternativesGuide = {
         intro:
           "Memos is a stream of short notes. You can run it on your own computer and open it in a browser.",
         good: [
-          "**Find related notes with a tag.** Add #dinner to a recipe, then search for an ingredient within that tag.",
+          "**Find related notes with a tag.** A tag such as #dinner on a recipe narrows search to that tag when you look for an ingredient.",
           "**Your notes are readable outside Memos.** Its export format stores each note as a Markdown file and keeps attachments separately.",
         ],
         bad: [
-          "**Keep shared lists in Apple Notes.** One Memos user reported that people they shared a checklist with couldn’t tick off items.",
-          "**You’re the one who keeps it running.** Back up the database and attachments before you update Memos. The export leaves out accounts and settings.",
+          "**Shared checklists are weak.** One Memos user reported that people they shared a checklist with couldn’t tick off items.",
+          "**You’re the one who keeps it running.** Backups of the database and attachments matter before updates, and the export leaves out accounts and settings.",
         ],
         quotes: [
           {
@@ -198,7 +198,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I move my Apple Notes into Memos?",
-            a: "Memos’ import page asks for a ZIP file exported by Memos. We found no way there to bring in a note from Apple Notes.",
+            a: "Memos’ import page asks for a ZIP file exported by Memos, and we found no way there to bring in a note from Apple Notes.",
             sources: [
               [
                 "Memos documentation",
@@ -226,6 +226,28 @@ export const appleNotesAlternatives: AlternativesGuide = {
           },
         ],
       },
+    },
+  },
+  compatibility: {
+    heading: "Can you bring your Apple Notes with you?",
+    table: {
+      takeaway: "Export a few notes first, and keep the originals in Apple Notes until the copies check out.",
+      columns: ["Notes (Markdown export)", "Back to Apple Notes", "What to expect"],
+      rows: [
+        {
+          app: "AFFiNE",
+          cells: [{ status: "partial", text: "One note at a time" }, { status: "missing", text: "0 of 19 notes passed" }, "We took notes to AFFiNE on a Mac, changed the heading and brought them back. None of the 19 notes we tested passed. We didn’t test the twentieth note."],
+        },
+        {
+          app: "Memos",
+          cells: [{ status: "unknown", text: "No direct import found" }, { status: "unknown", text: "Not tried" }, "Memos’ import page asks for a ZIP file exported by Memos. Its own export stores each note as a Markdown file."],
+        },
+      ],
+    },
+    body: "**Start with one or two notes.** Check the text, lists and pictures before you move more.",
+    evidence: {
+      label: "Memos on export and import",
+      href: "https://usememos.com/docs/usage/export-import",
     },
   },
   outside: [

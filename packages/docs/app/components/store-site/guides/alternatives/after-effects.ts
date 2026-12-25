@@ -11,7 +11,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
   ],
   lead: "EffectCraft puts layers and keyframes on a timeline much like the one in After Effects, while HyperFrames builds the animation from a web page. **What happens when a client wants the project file as well as the finished film?**",
   overview:
-    "Choose EffectCraft if you make titles and layered graphics for your own channel or company. Choose HyperFrames if you make the same video over and over with new words or numbers. **Stay with After Effects if clients send you .aep files or your look depends on paid plug-ins.**",
+    "EffectCraft makes titles and layered graphics on a timeline like After Effects. HyperFrames builds a video from a web page, so the same video can be remade with new words or numbers. **Neither opens a client’s .aep file back into editable layers you can trust, and neither runs After Effects plug-ins**, so a project file from a client still points you to After Effects and its plug-ins, fonts and footage.",
   original: {
     intro:
       "After Effects is Adobe’s compositing and motion graphics app for Mac and Windows. **Its real advantage is everything other people have built for it**: plug-ins, templates, tutorials and clients who expect the project file.",
@@ -37,7 +37,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
         "In After Effects you stack footage, text and shapes in layers, then make each one move. If a client needs to change the timing later, you can hand over the layers and keyframes along with the finished movie.",
       good: [
         "**Someone has probably made what you need.** One user says the plug-ins, tutorials and templates are too useful to give up.",
-        "**You can fine-tune a movement.** In the Graph Editor, we could see exactly where our chart bar sped up and slowed down.",
+        "**You can fine-tune a movement.** In the Graph Editor, you can see exactly where a chart bar speeds up and slows down.",
       ],
       bad: [
         "**The subscription keeps running between jobs.** If you make an occasional title for your own channel, try rebuilding one in EffectCraft before you renew.",
@@ -90,8 +90,8 @@ export const afterEffectsAlternatives: AlternativesGuide = {
       intro:
         "EffectCraft is an open-source compositor for Mac, Windows, Linux and the browser. **The layers, keyframes and Graph Editor will feel familiar.** Get installs the 0.26.0 web edition.",
       unique:
-        "**EffectCraft’s import guide lists support for .aep and .aepx projects.** It describes a warning before import so you can check which effects you’ll need to rebuild. When we chose the missing clips again and saved our 20 test projects, every one lost video layers or showed color bars in After Effects.",
-      good: "EffectCraft’s documentation lists track mattes, motion blur, tracking, keying and 3D cameras. We used EffectCraft’s 0.27.0 command-line tool on a Mac to export **a transparent ProRes 4444 title**.",
+        "**EffectCraft’s import guide lists support for .aep and .aepx projects.** It describes a warning before import so you can check which effects you’ll need to rebuild. Every one of our 20 test projects still lost video layers or showed color bars back in After Effects, so render finished shots there first.",
+      good: "EffectCraft’s documentation lists track mattes, motion blur, tracking, keying and 3D cameras. Its command-line tool can export **a transparent ProRes 4444 title** for compositing elsewhere.",
       bad: "**EffectCraft’s makers call it an alpha and don’t recommend it for paid client work yet.** It can’t run After Effects plug-ins or load .ffx presets, so a look built on a paid plug-in or a preset pack needs rebuilding. Memory use while rendering is a known sore spot too.",
       slides: [
         clipSlide(effectcraftIntro),
@@ -106,11 +106,11 @@ export const afterEffectsAlternatives: AlternativesGuide = {
         intro:
           "EffectCraft uses the same basic tools as After Effects. You arrange layers on a timeline and set keyframes to move them. Its makers still call it an alpha, so try a personal project first.",
         good: [
-          "**You can put a title over other footage.** We exported a transparent ProRes 4444 title with EffectCraft’s 0.27.0 Mac command-line tool and checked it over a clip with FFmpeg.",
+          "**You can put a title over other footage.** EffectCraft’s command-line tool exports a transparent ProRes 4444 title that can sit over a finished clip.",
           "**It gives an older Mac something to run.** One person uses it because their macOS is too old for newer versions of After Effects.",
         ],
         bad: [
-          "**Check your delivery format first.** EffectCraft’s source code lists H.264 MP4 export. We couldn’t confirm it in the 0.26.0 web edition Get installs.",
+          "**Check your delivery format first.** H.264 MP4 export is listed in EffectCraft’s source code, but it is not confirmed in the web edition Get installs.",
           "**Large exports can use a lot of memory.** Our one-minute 1080p export peaked at about 8 GB with software rendering on the Mac command line.",
           "**Check which plug-ins a project needs.** EffectCraft can’t run After Effects plug-ins, so you may need to render those shots in After Effects first.",
         ],
@@ -181,7 +181,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**You’ll have to rewrite After Effects expressions.** HyperFrames uses JavaScript to control motion.",
-          "**Check your export setup first.** HyperFrames’ rendering guide describes how to make an MP4 from the command line. We couldn’t confirm MP4 export in the HyperFrames editor Get installs.",
+          "**Check your export setup first.** MP4 export is described for the command line, and it is not confirmed in the HyperFrames editor Get installs.",
           "**HyperFrames Studio asks you to sign in.** That goes for both the website and the desktop app. HeyGen says its free command line tool and the browser editor it opens work without an account.",
         ],
         quotes: [
@@ -226,7 +226,22 @@ export const afterEffectsAlternatives: AlternativesGuide = {
   },
   compatibility: {
     heading: "Can I open my old After Effects projects?",
-    body: "**None of the 20 projects passed.** EffectCraft’s web edition didn’t show the videos until we chose each clip again. After saving, 8 projects had lost video layers, and After Effects showed color bars in place of the video in the other 12. In the one project we tried, the video came back when we put its clip in the same folder as the project.\n\nWe made the projects ourselves. When we changed only a title and one keyframe and left the missing videos alone, After Effects showed the videos in all 20. If you only want to change a title, leave the missing clips alone, save a copy and open it on the computer where After Effects already finds the original’s clips.\n\nEffectCraft’s web edition showed our Arial titles slightly wider than After Effects did, but the saved files kept Arial.\n\n**HyperFrames can’t open an .aep.** An animation exported with Bodymovin is a separate file. We haven’t tested that route into HyperFrames. For a finished shot, render the pieces you need from After Effects first, or rebuild the animation.",
+    table: {
+      takeaway: "Render finished shots in After Effects before moving an unfinished project.",
+      columns: ["After Effects project (.aep)", "What to expect"],
+      rows: [
+        {
+          app: "EffectCraft",
+          cells: [{ status: "missing", text: "0 of 20 opened correctly" }, "Its web edition didn’t show the videos until each clip was chosen again in our test. After saving, 8 projects had lost video layers and After Effects showed color bars in the other 12. In the one project we tried again, the video came back when its clip sat in the same folder as the project."],
+        },
+        {
+          app: "HyperFrames",
+          cells: [{ status: "missing", text: "Can’t open .aep" }, "An animation exported with Bodymovin is a separate file, and we haven’t tested that route into HyperFrames. Render finished shots in After Effects first, or rebuild the animation."],
+        },
+      ],
+      caption: "We made the 20 projects ourselves. When only a title and one keyframe changed and the missing clips were left alone, After Effects showed the videos in all 20 in our test.",
+    },
+    body: "**If you only want to change a title, leave the missing clips alone**, save a copy and open it on the computer where After Effects already finds the original’s clips. EffectCraft’s web edition showed Arial titles slightly wider than After Effects did, but the saved files kept Arial.",
     evidence: {
       label: "What EffectCraft reads from an After Effects project",
       href: "https://github.com/storytold/effectcraft/blob/main/docs/aep-import.md",
