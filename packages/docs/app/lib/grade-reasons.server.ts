@@ -749,8 +749,8 @@ export const gradeReasons: Partial<
     FigCraft: {
       Compatibility: {
         sentence:
-          "We couldn’t sign in to Figma with our test account, so we couldn’t test how Figma designs hold up in FigCraft.",
-        status: "Can't test yet",
+          "Our screenshots let us judge how 6 of the 19 returned designs looked when first opened in FigCraft. That’s too few to grade compatibility.",
+        status: "Not graded",
       },
       Performance: {
         sentence:
@@ -773,8 +773,8 @@ export const gradeReasons: Partial<
     OpenPencil: {
       Compatibility: {
         sentence:
-          "We couldn’t sign in to Figma with our test account, so we couldn’t test how Figma designs hold up in OpenPencil.",
-        status: "Can't test yet",
+          "Our screenshots let us judge how 11 of the 20 returned designs looked when first opened in OpenPencil. That’s too few to grade compatibility.",
+        status: "Not graded",
       },
       Performance: {
         sentence:
@@ -2965,8 +2965,8 @@ export const gradeReasons: Partial<
     FigCraft: {
       Compatibility: {
         sentence:
-          "We couldn’t sign in to Figma with our test account, so we couldn’t test how Figma designs hold up in FigCraft.",
-        status: "Can't test yet",
+          "Our screenshots let us judge how 6 of the 19 returned designs looked when first opened in FigCraft. That’s too few to grade compatibility.",
+        status: "Not graded",
       },
       Performance: {
         sentence:
@@ -3685,8 +3685,8 @@ export const gradeReasons: Partial<
     OpenPencil: {
       Compatibility: {
         sentence:
-          "We couldn’t sign in to Figma with our test account, so we couldn’t test how Figma designs hold up in OpenPencil.",
-        status: "Can't test yet",
+          "Our screenshots let us judge how 11 of the 20 returned designs looked when first opened in OpenPencil. That’s too few to grade compatibility.",
+        status: "Not graded",
       },
       Performance: {
         sentence:

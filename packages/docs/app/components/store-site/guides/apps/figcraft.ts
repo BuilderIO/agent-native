@@ -86,6 +86,9 @@ export const figcraft: AppGuide = {
       "Figma sets the standard for its own files, so we didn't measure its A for compatibility.",
     ],
     [
+      "We tried 21 Figma designs in FigCraft. It crashed while importing two designs. Figma opened all 19 returned copies without repair. The edited heading was exact, in place and still editable in each one. Apart from that edit, 5 of 19 matched the original in the views we checked in Figma. We could judge the first view in FigCraft for only 6 of 19, and all six showed differences. We can’t say how often a design looked right both ways.",
+    ],
+    [
       "FigCraft’s Features grade fell from B to C because we now give half credit for its desktop assistant and connecting your own AI account.",
     ],
     [
