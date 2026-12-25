@@ -207,7 +207,12 @@ export function FeatureCard({
         className={`store-poster flex flex-1 flex-col items-start gap-2.5 ${hero ? "store-hero-text" : "rounded-b-2xl border-t-0! p-5 pt-6"}`}
       >
         {textIcon ? (
-          <div className="flex min-w-0 items-end gap-3 self-stretch @min-[480px]:@max-[719px]:flex-col @min-[480px]:@max-[719px]:items-start">
+          <div
+            className={
+              "flex min-w-0 items-end gap-3 self-stretch" +
+              (hero ? " store-hero-heading" : "")
+            }
+          >
             {textIcon}
             <div className="flex min-w-0 flex-1 flex-col items-start gap-2.5">
               {headingBlock}
