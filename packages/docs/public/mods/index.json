@@ -510,12 +510,7 @@
     {
       "id": "code-server",
       "name": "VS Code (OSS)",
-      "aliases": [
-        "VS Code",
-        "vscode",
-        "Visual Studio Code",
-        "Code OSS"
-      ],
+      "aliases": ["VS Code", "vscode", "Visual Studio Code", "Code OSS"],
       "repo": "coder/code-server"
     },
     {
@@ -582,10 +577,7 @@
     {
       "id": "vscode",
       "name": "VS Code",
-      "aliases": [
-        "VS Code",
-        "Visual Studio Code"
-      ],
+      "aliases": ["VS Code", "Visual Studio Code"],
       "repo": "microsoft/vscode",
       "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
       "recipe": []
