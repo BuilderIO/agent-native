@@ -433,11 +433,12 @@ function ranking(view: ReturnType<typeof show>) {
             rank.querySelector("span span")?.textContent ?? rank.textContent,
           place: rank.querySelector("span span + span")?.textContent,
           app: row.querySelector("th a img + span > span")?.textContent ?? "",
-          score: (
+          score:
             // oracle-change: Below the score is how much of the app we tested. An unfinished score’s link names the app first.
-            score.querySelector("a")?.textContent ??
-            score.firstElementChild?.textContent
-          )?.replace(/^.* Score /, ""),
+            (
+              score.querySelector("a")?.textContent ??
+              score.firstElementChild?.textContent
+            )?.replace(/^.* Score /, ""),
           tested: score.lastElementChild?.textContent,
         };
       })
