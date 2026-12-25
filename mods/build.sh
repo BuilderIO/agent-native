@@ -8,6 +8,12 @@ case "$1" in
     rev=fc9fd456b70041e7beced6d295085b83349c3ea3
     fonts=b076417b5880bd4154bd22f00695b1d28c6bea83
     ;;
+  deckcraft)
+    trunk_version=0.22.2
+    trunk_sha=26fca8a9952e46cd7d8b8b9a2e2c1786c090fc14b8e10b6678ab4d0f9f1a385f
+    rev=99f845c691382f9d6e38d224cd19b617ac49096d
+    fonts=37827adc41fd165f9a9234ac40f94dbad353aa69
+    ;;
   figcraft)
     trunk_version=0.22.2
     trunk_sha=26fca8a9952e46cd7d8b8b9a2e2c1786c090fc14b8e10b6678ab4d0f9f1a385f
@@ -73,6 +79,11 @@ if [[ "$app" == gridcraft ]]; then
   echo 'a87109bbb1ad43ca3920a5d7ff3806863b7e8470a73f4ded97a1447ac93333f5  LICENSE-MIT' | sha256sum -c -
   cargo metadata --locked --no-deps --format-version 1 |
     jq -e '.packages[] | select(.name == "gridcraft-web") | .version == "0.20.0" and .license == "MIT OR Apache-2.0"'
+elif [[ "$app" == deckcraft ]]; then
+  # Verify the pinned v0.20.0 license before applying local patches under MIT.
+  echo '90e96fef569474cd526350e716e4b05dd32f179ca96d39d61e6b928485e35406  LICENSE-MIT' | sha256sum -c -
+  cargo metadata --locked --no-deps --format-version 1 |
+    jq -e '.packages[] | select(.name == "deckcraft-web") | .version == "0.20.0" and .license == "MIT OR Apache-2.0"'
 elif [[ "$app" == mailcraft ]]; then
   # Verify the pinned v0.17.1 license before applying local patches under MIT.
   echo '9c7e8b3316a8abbe63353308206dfb3b4c354ec191c1f3068a0549fc61fc3a5e  LICENSE-MIT' | sha256sum -c -
@@ -100,6 +111,14 @@ else
   dist=dist/web
   if [[ "$app" == gridcraft ]]; then
     grep -Fq 'id="gridcraft_canvas"' "$dist/index.html"
+    for asset in "$dist"/*.js "$dist"/*.wasm; do
+      test -s "$asset"
+      grep -Fq "${asset##*/}" "$dist/index.html"
+    done
+    cp docs/brand/LICENSE-brand.txt "$dist/"
+    printf '%s\n' 0.20.0 > "$dist/VERSION"
+  elif [[ "$app" == deckcraft ]]; then
+    grep -Fq 'id="deckcraft_canvas"' "$dist/index.html"
     for asset in "$dist"/*.js "$dist"/*.wasm; do
       test -s "$asset"
       grep -Fq "${asset##*/}" "$dist/index.html"
@@ -136,7 +155,7 @@ cp NOTICE LICENSE-* ATTRIBUTION.md "$out/"
 if test -d licenses; then cp -R licenses "$out/"; fi
 cp "$CRAFT_FONTS_DIR"/{ATTRIBUTION.md,LICENSE-*} "$out/font-notices/"
 (cd "$CRAFT_FONTS_DIR" && find fonts -name '*.txt' -exec cp --parents '{}' "$out/font-notices/" \;)
-if [[ "$app" == gridcraft ]]; then
+if [[ "$app" == gridcraft || "$app" == deckcraft ]]; then
   for notice in NOTICE LICENSE-MIT LICENSE-APACHE LICENSE-brand.txt ATTRIBUTION.md font-notices/ATTRIBUTION.md; do
     test -s "$out/$notice"
   done
