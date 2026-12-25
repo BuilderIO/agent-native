@@ -159,7 +159,7 @@ export function FeatureCard({
       width={dimensions?.width}
       height={dimensions?.height}
       alt={imageAlt}
-      className="absolute inset-0 size-full rounded-[inherit] object-contain"
+      className={`absolute inset-0 size-full rounded-[inherit] object-contain ${hero ? "" : "object-bottom"}`}
     />
   );
   const plain = !video && !image && icon && (
@@ -194,10 +194,11 @@ export function FeatureCard({
     </>
   );
   // Every picture sits whole in the same frame, so the cards in a row match.
+  // Wide ones rest on the text below them. The hero's text is beside it.
   const content = (
     <div className={hero ? "store-hero" : "flex h-full flex-col"}>
       <div
-        className={`relative grid shrink-0 place-items-center ${hero ? "store-hero-picture" : "rounded-t-2xl"} ${video ? "pointer-events-none" : ""}`}
+        className={`relative grid shrink-0 justify-items-center ${hero ? "store-hero-picture items-center" : "items-end rounded-t-2xl"} ${video ? "pointer-events-none" : ""}`}
         style={{ aspectRatio: frameRatio }}
       >
         {plain}
