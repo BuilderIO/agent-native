@@ -43,6 +43,8 @@ export function ImageRow({
 }) {
   const [open, setOpen] = useState<number | null>(null);
   const opener = useRef<HTMLAnchorElement | null>(null);
+  const across = pairs ? 2 : images.length > 4 ? 3 : images.length;
+  const sizes = `(min-width: 1280px) ${Math.round(1220 / across)}px, ${Math.round(92 / (images.length > 3 ? 2 : across))}vw`;
   const shown = open === null ? undefined : images.at(open);
   const move = (by: number) =>
     setOpen((i) => (i === null ? i : (i + by + images.length) % images.length));
@@ -74,6 +76,7 @@ export function ImageRow({
             >
               <StoreScreenshot
                 hero={false}
+                sizes={sizes}
                 src={src}
                 alt={alt}
                 width={width}

@@ -121,6 +121,7 @@ import { useStorePath } from "./store-site-flag";
 import { FeatureCard, rowGrid, Shelf, StoreScreenshot } from "./store-tiles";
 import { comparisonTrial } from "./store-trial-data";
 import { StoreTrial } from "./store-trials";
+const promoSizes = "(min-width: 1024px) 290px, 48vw";
 type Page = ReturnType<typeof comparisonPage> & {
   fieldwork?: Fieldwork | undefined;
   scores?: RankingRows | undefined;
@@ -1836,9 +1837,10 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                     className="group flex min-w-0 scroll-mt-36 items-center gap-4 rounded-xl text-[var(--b-text-primary)] no-underline! sm:gap-6"
                   >
                     <span className="relative w-[42%] shrink-0 rounded-lg sm:w-[48%]">
-                      <ModPreview mod={mod}>
+                      <ModPreview mod={mod} sizes={promoSizes}>
                         <StoreScreenshot
                           hero={false}
+                          sizes={promoSizes}
                           src={modImage(mod)}
                           {...("width" in mod
                             ? { width: mod.width, height: mod.height }

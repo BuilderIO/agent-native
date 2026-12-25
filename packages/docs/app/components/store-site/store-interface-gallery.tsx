@@ -63,12 +63,15 @@ export function captionBasename(src: string) {
 }
 
 /** Fetches the picture a preview opens as someone reaches for it. */
-function warm(slide: Parameters<typeof pictureFrame>[0]) {
+function warm(
+  slide: Parameters<typeof pictureFrame>[0] & { clip?: StudyClip | undefined },
+) {
   const { src } = slide;
   const image = new Image();
   image.referrerPolicy = "no-referrer";
   image.sizes = pictureSizes;
-  image.srcset = pictureCopies(src, pictureFrame(slide).width) ?? "";
+  image.srcset =
+    pictureCopies(src, slide.clip?.width ?? pictureFrame(slide).width) ?? "";
   image.src = src;
 }
 

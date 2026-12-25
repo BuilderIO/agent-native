@@ -202,6 +202,9 @@ it("plays the front window’s clip and keeps the switch and other stills", () =
     />,
   );
   const video = () => container.querySelector("video");
+  const picture = () => container.querySelector(`img[src="${clip.poster}"]`);
+  const first = picture();
+  expect(first).not.toBeNull();
   expect(video()).not.toBeNull();
   expect(container.querySelector(`img[src="${still.src}"]`)).not.toBeNull();
   expect(container.querySelector("a button")).toBeNull();
@@ -211,6 +214,8 @@ it("plays the front window’s clip and keeps the switch and other stills", () =
   expect(container.querySelector(`img[src="${clip.poster}"]`)).not.toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "One" }));
   expect(video()).not.toBeNull();
+  // The same picture stays in place, so a window never opens empty.
+  expect(picture()).toBe(first);
 });
 
 it("hides the still only while a playing clip covers it", () => {
@@ -351,6 +356,15 @@ it("downloads nothing for a clip someone scrolls past", async () => {
   leave();
   await settle(1000);
   expect(download).not.toHaveBeenCalled();
+});
+
+it("plays at once when someone presses play before the wait is over", async () => {
+  const { download, moving, settle, show } = startPlayer({ reduced: true });
+  const { videos, button } = show();
+  fireEvent.click(button);
+  await settle(0);
+  expect(download).toHaveBeenCalledTimes(1);
+  expect(moving(videos)).toEqual([true]);
 });
 
 it("offers a play button and downloads nothing until it is pressed", async () => {

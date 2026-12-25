@@ -56,6 +56,8 @@ export function StoreVideo({
   hero = false,
   zoom = hero,
   fill = false,
+  still = false,
+  posterWidth = width,
   sizes = pictureSizes,
 }: {
   clip: StoreClip;
@@ -66,6 +68,11 @@ export function StoreVideo({
   zoom?: boolean;
   /** Fills a frame of another shape from its top edge, like the still it replaces. */
   fill?: boolean;
+  /** Shows only the still, for a window behind another. Its picture stays
+      loaded when the clip takes over. */
+  still?: boolean;
+  /** The still's own width, when it's larger than the clip. */
+  posterWidth?: number | undefined;
   /** How wide the still is on the page. */
   sizes?: string | undefined;
 }) {
@@ -104,9 +111,12 @@ export function StoreVideo({
     return () => {
       detach?.();
       if (clip) release(src, clip);
+      setPaused(true);
+      setCovered(false);
+      setPicture(undefined);
     };
-  }, [src]);
-  const srcSet = pictureCopies(poster, width);
+  }, [src, still]);
+  const srcSet = pictureCopies(poster, posterWidth);
   const crop = fill ? "object-top" : "";
   // The player drops data-playing before React hears of the pause, so the
   // still depends on both and is back in the frame the video disappears.
@@ -117,7 +127,7 @@ export function StoreVideo({
       src={poster}
       alt={alt}
       loading={hero ? "eager" : "lazy"}
-      fetchPriority={hero ? "high" : undefined}
+      fetchPriority={hero && !still ? "high" : undefined}
       decoding="async"
       className={`absolute inset-0 size-full rounded-[inherit] object-cover ${crop} ${covered ? "group-has-data-playing/clip:opacity-0" : ""}`}
     />
@@ -130,7 +140,7 @@ export function StoreVideo({
     >
       {zoom ? (
         <a
-          href={poster}
+          href={still ? undefined : poster}
           className="absolute inset-0 cursor-zoom-in rounded-[inherit]"
         >
           {image}
@@ -138,49 +148,53 @@ export function StoreVideo({
       ) : (
         image
       )}
-      {/* Browsers can round a video down to a whole pixel. It reaches past the
+      {!still && (
+        <>
+          {/* Browsers can round a video down to a whole pixel. It reaches past the
           frame, which clips it, so no edge or corner is left uncovered. */}
-      <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
-        {/* Safari can play an MP4 as a picture, even while it keeps videos from
+          <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
+            {/* Safari can play an MP4 as a picture, even while it keeps videos from
             starting. Other browsers report an error, and the still stays. */}
-        {picture && !covered && (
-          <img
-            src={picture}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            onError={() => setPicture(undefined)}
-            className={`absolute -inset-px size-[calc(100%+2px)] max-w-none object-cover ${crop}`}
-          />
-        )}
-        {/* React leaves muted out of server HTML; attachVideo sets it before playing. */}
-        <video
-          ref={video}
-          aria-hidden="true"
-          muted
-          suppressHydrationWarning
-          playsInline
-          loop
-          preload="none"
-          disablePictureInPicture
-          onEmptied={() => {
-            setCovered(false);
-            setPicture(undefined);
-          }}
-          className={`absolute -inset-px size-[calc(100%+2px)] max-w-none object-cover opacity-0 data-playing:opacity-100 ${crop}`}
-        />
-      </span>
-      <button
-        ref={button}
-        hidden
-        type="button"
-        aria-label={t(
-          paused ? "desktopHome.playFilm" : "desktopHome.pauseFilm",
-        )}
-        className={`pointer-events-auto absolute end-2 top-2 z-20 grid size-8 cursor-pointer place-items-center rounded-full bg-black/75 text-white shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 ${tile ? "opacity-0 [@media(hover:none)]:opacity-100 group-hover:opacity-100 focus-visible:opacity-100 data-limited:opacity-100" : ""}`}
-      >
-        <Icon size={15} aria-hidden />
-      </button>
+            {picture && !covered && (
+              <img
+                src={picture}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                onError={() => setPicture(undefined)}
+                className={`absolute -inset-px size-[calc(100%+2px)] max-w-none object-cover ${crop}`}
+              />
+            )}
+            {/* React leaves muted out of server HTML; attachVideo sets it before playing. */}
+            <video
+              ref={video}
+              aria-hidden="true"
+              muted
+              suppressHydrationWarning
+              playsInline
+              loop
+              preload="none"
+              disablePictureInPicture
+              onEmptied={() => {
+                setCovered(false);
+                setPicture(undefined);
+              }}
+              className={`absolute -inset-px size-[calc(100%+2px)] max-w-none object-cover opacity-0 data-playing:opacity-100 ${crop}`}
+            />
+          </span>
+          <button
+            ref={button}
+            hidden
+            type="button"
+            aria-label={t(
+              paused ? "desktopHome.playFilm" : "desktopHome.pauseFilm",
+            )}
+            className={`pointer-events-auto absolute end-2 top-2 z-20 grid size-8 cursor-pointer place-items-center rounded-full bg-black/75 text-white shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 ${tile ? "opacity-0 [@media(hover:none)]:opacity-100 group-hover:opacity-100 focus-visible:opacity-100 data-limited:opacity-100" : ""}`}
+          >
+            <Icon size={15} aria-hidden />
+          </button>
+        </>
+      )}
     </span>
   );
 }

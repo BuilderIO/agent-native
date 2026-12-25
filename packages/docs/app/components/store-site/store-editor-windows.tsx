@@ -73,40 +73,37 @@ export function EditorWindows({
               zIndex: windows.length - depth,
             },
           };
-          const still = (
-            <StoreScreenshot
-              src={picture.src}
-              width={picture.width}
-              height={picture.height}
-              hero
-              fetchPriority={i === 0 ? "high" : undefined}
-              sizes={opened.includes(i) ? cardSizes : "200px"}
-              alt={alt}
-              className={
-                "h-full w-full rounded-lg object-contain" +
-                (pictureCredit(picture.src)?.lightBackground ? " bg-white" : "")
-              }
-            />
-          );
+          const sizes = opened.includes(i) ? cardSizes : "200px";
           // The playback button can't sit inside the link to the picture.
           return clip ? (
             <div key={name} {...box}>
-              {depth === 0 ? (
-                <StoreVideo
-                  hero={i === 0}
-                  zoom
-                  sizes={cardSizes}
-                  clip={clip}
-                  poster={picture.src}
-                  alt={alt}
-                />
-              ) : (
-                still
-              )}
+              <StoreVideo
+                hero
+                zoom
+                still={depth !== 0}
+                sizes={sizes}
+                clip={clip}
+                poster={picture.src}
+                alt={alt}
+              />
             </div>
           ) : (
             <a key={name} href={depth === 0 ? picture.src : undefined} {...box}>
-              {still}
+              <StoreScreenshot
+                src={picture.src}
+                width={picture.width}
+                height={picture.height}
+                hero
+                fetchPriority={i === 0 ? "high" : undefined}
+                sizes={sizes}
+                alt={alt}
+                className={
+                  "h-full w-full rounded-lg object-contain" +
+                  (pictureCredit(picture.src)?.lightBackground
+                    ? " bg-white"
+                    : "")
+                }
+              />
             </a>
           );
         })}

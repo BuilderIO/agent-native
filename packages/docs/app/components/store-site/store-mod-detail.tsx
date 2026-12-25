@@ -161,6 +161,9 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
           <StoreVideo
             clip={video}
             poster={modImage(mod) ?? detail.screenshot}
+            posterWidth={
+              modImage(mod) && "width" in mod ? mod.width : detail.width
+            }
             alt={name}
           />
           {"id" in detail && detail.clipNote && (
@@ -200,6 +203,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
                         hero
                         clip={video}
                         poster={detail.screenshot}
+                        posterWidth={detail.width}
                         alt={t(`store.modGuides.${detail.id}.alt`, {
                           defaultValue: detail.alt,
                         })}
@@ -314,7 +318,13 @@ function ModOverview({ mod, name }: { mod: Mod; name: string }) {
       {image && "width" in mod && (
         <div className="w-full max-w-4xl rounded-xl">
           {video ? (
-            <StoreVideo hero clip={video} poster={image} alt={name} />
+            <StoreVideo
+              hero
+              clip={video}
+              poster={image}
+              posterWidth={mod.width}
+              alt={name}
+            />
           ) : (
             <a
               href={image}
