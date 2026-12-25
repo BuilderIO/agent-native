@@ -1313,7 +1313,8 @@ const esES = {
       stackedit: "Escribe Markdown con vista previa en vivo.",
       svgedit: "Dibuja iconos y edita SVG.",
       jspaint: "Pinta con pinceles de píxeles clásicos.",
-      graphviz: "Renderiza grafos DOT y exporta diagramas.",
+      graphviz:
+        "Renderiza grafos DOT y visualiza el diagrama mientras escribes.",
       memos: "Toma notas rápidas en un cuaderno privado.",
       "open-webui":
         "Chatea con los modelos de IA que conectes, en un espacio privado.",

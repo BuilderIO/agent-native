@@ -1315,7 +1315,8 @@ const deDE = {
       stackedit: "Schreibe Markdown mit Live-Vorschau.",
       svgedit: "Zeichne Symbole und bearbeite SVGs.",
       jspaint: "Male mit klassischen Pixelpinseln.",
-      graphviz: "Visualisiere DOT-Graphen und exportiere Diagramme.",
+      graphviz:
+        "Visualisiere DOT-Graphen und sieh das Diagramm schon beim Tippen.",
       memos: "Halte schnelle Notizen in einem privaten Notizbuch fest.",
       "open-webui":
         "Chatte mit KI-Modellen, die du verbindest, in einem privaten Arbeitsbereich.",
