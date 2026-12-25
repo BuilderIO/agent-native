@@ -485,7 +485,7 @@ const enUS = {
         intro:
           "Open a pull request and see every changed file as a tile, grouped by folder. Bigger changes get bigger tiles.",
         requires:
-          "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, and Git. Installing both review mods took 5 minutes. The build used 5.8 GiB in addition to the source and downloads. Private pull requests don’t open from their address. Compare the branches on your Mac instead.",
+          "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, and Git. Private pull requests don’t open from their address. Compare the branches on your Mac instead.",
         task: "Find your way through a large pull request",
         workflow:
           "Choose Pull Request Map: Open Comparison in the Command Palette and paste the address of a public pull request. Press Control-Command-M to see the map. Click a tile to open its diff, then press Option-Command-R to mark the file reviewed.",

@@ -88,20 +88,51 @@ index a5c2ceb4cc6c3f62ec1a20a81bebde7ca5d2a9b8..b1f4023ac062b7046c7d82c42faf9d59
  		new GitFileSystemProvider(model, logger),
  		new GitDecorations(model),
  		new GitBlameController(model),
-diff --git a/extensions/git/src/reviewMap.ts b/extensions/git/src/reviewMap.ts
+diff --git a/extensions/git/src/reviewCheckout.ts b/extensions/git/src/reviewCheckout.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..8098cdf4e0cce13e1021d817471deba6e5e7cbd7
+index 0000000000000000000000000000000000000000..d0d4a7d0f9e70fb14535bd3792c2867c2dd0a0e8
 --- /dev/null
-+++ b/extensions/git/src/reviewMap.ts
-@@ -0,0 +1,143 @@
++++ b/extensions/git/src/reviewCheckout.ts
+@@ -0,0 +1,24 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
 + *--------------------------------------------------------------------------------------------*/
 +
-+import { commands, comments, CommentMode, CommentReply, CommentThread, Disposable, ExtensionContext, FileType, l10n, Range, Uri, workspace } from 'vscode';
++import { lstat, readFile, realpath } from 'fs/promises';
++import { isAbsolute, join } from 'path';
++
++// Only offer the exact tracked file. A regular leaf can still sit below a
++// symlinked directory, even when the replacement has the same contents.
++export async function matchesReviewCheckout(root: string, relative: string, file: string, text: string): Promise<boolean> {
++	if (isAbsolute(relative) || relative.split(/[\\/]/).some(part => !part || part === '.' || part === '..')) {
++		return false;
++	}
++	try {
++		const expected = join(await realpath(root), relative);
++		if (file !== join(root, relative) || await realpath(file) !== expected || !(await lstat(file)).isFile()) {
++			return false;
++		}
++		return await readFile(file, 'utf8') === text && await realpath(file) === expected;
++	} catch {
++		return false;
++	}
++}
+diff --git a/extensions/git/src/reviewMap.ts b/extensions/git/src/reviewMap.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..471577abcf43e292f45b1445af01a15acc4c515e
+--- /dev/null
++++ b/extensions/git/src/reviewMap.ts
+@@ -0,0 +1,140 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import { commands, comments, CommentMode, CommentReply, CommentThread, Disposable, ExtensionContext, l10n, Range, Uri, workspace } from 'vscode';
 +import type { Git } from './git';
 +import type { Model } from './model';
++import { matchesReviewCheckout } from './reviewCheckout';
 +
 +const repositoryName = /^[\w.-]+\/[\w.-]+$/;
 +const revision = /^(?:[\da-f]{40}|[\da-f]{64})$/;
@@ -179,13 +210,9 @@ index 0000000000000000000000000000000000000000..8098cdf4e0cce13e1021d817471deba6
 +		let working: Uri | undefined;
 +		if (repository.HEAD?.commit === sha && workspace.isTrusted) {
 +			const uri = Uri.joinPath(Uri.file(repository.root), path);
-+			try {
-+				// Never substitute a dirty checkout, symlink or missing file for a commit.
-+				const entry = await workspace.fs.stat(uri);
-+				if (entry.type === FileType.File && Buffer.from(await workspace.fs.readFile(uri)).toString('utf8') === text) {
-+					working = uri;
-+				}
-+			} catch { /* The revision is still readable. */ }
++			if (await matchesReviewCheckout(repository.root, path, uri.fsPath, text)) {
++				working = uri;
++			}
 +		}
 +		return { text, working };
 +	});
@@ -237,6 +264,54 @@ index 0000000000000000000000000000000000000000..8098cdf4e0cce13e1021d817471deba6
 +		})
 +	);
 +}
+diff --git a/extensions/git/src/test/reviewCheckout.test.ts b/extensions/git/src/test/reviewCheckout.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..221ba498cddc422dd0b37f07edaa63193e34f7bb
+--- /dev/null
++++ b/extensions/git/src/test/reviewCheckout.test.ts
+@@ -0,0 +1,42 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import * as assert from 'assert';
++import { mkdir, mkdtemp, rename, rm, symlink, unlink, writeFile } from 'fs/promises';
++import { tmpdir } from 'os';
++import { join } from 'path';
++import { matchesReviewCheckout } from '../reviewCheckout';
++
++suite('Pull Request Map checkout', () => {
++	test('refuses a redirected tracked parent or leaf even with identical bytes', async () => {
++		const temp = await mkdtemp(join(tmpdir(), 'review-checkout-'));
++		const root = join(temp, 'repo');
++		const parent = join(root, 'src');
++		const sibling = join(temp, 'repo-copy');
++		const file = join(parent, 'a.ts');
++		const text = 'export const a = 1;\n';
++		const matches = () => matchesReviewCheckout(root, 'src/a.ts', file, text);
++		try {
++			await mkdir(parent, { recursive: true });
++			await mkdir(sibling);
++			await writeFile(file, text);
++			await writeFile(join(sibling, 'a.ts'), text);
++			assert.strictEqual(await matches(), true);
++			await rename(parent, join(root, 'original'));
++			await symlink(sibling, parent, 'junction');
++			assert.strictEqual(await matches(), false);
++			await rm(parent, { recursive: true });
++			await rename(join(root, 'original'), parent);
++			await unlink(file);
++			assert.strictEqual(await matches(), false);
++			if (process.platform !== 'win32') {
++				await symlink(join(sibling, 'a.ts'), file);
++				assert.strictEqual(await matches(), false);
++			}
++		} finally {
++			await rm(temp, { recursive: true, force: true });
++		}
++	});
++});
 diff --git a/src/vs/workbench/contrib/reviewMap/browser/review.contribution.ts b/src/vs/workbench/contrib/reviewMap/browser/review.contribution.ts
 new file mode 100644
 index 0000000000000000000000000000000000000000..bfa7f5ca4eb33be052e3dd1592cdcba7d4d8acf1
@@ -1645,7 +1720,7 @@ index 0000000000000000000000000000000000000000..390779eb873859f1d6233f34c5b3caff
 +}
 diff --git a/src/vs/workbench/contrib/reviewMap/common/review.ts b/src/vs/workbench/contrib/reviewMap/common/review.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..e8f4909080fe3ac7d2134397f6bf042de6fd8583
+index 0000000000000000000000000000000000000000..142a91c407074f2d965c52ee949d8cc87f4248cc
 --- /dev/null
 +++ b/src/vs/workbench/contrib/reviewMap/common/review.ts
 @@ -0,0 +1,216 @@
@@ -1713,7 +1788,7 @@ index 0000000000000000000000000000000000000000..e8f4909080fe3ac7d2134397f6bf042d
 +	for (const row of patch.split(/\r?\n/)) {
 +		patchLine++;
 +		if (row.startsWith('diff --git ')) {
-+			const pair = /^diff --git ("(?:[^"\\]|\\.)*"|a\/.*?) ("(?:[^"\\]|\\.)*"|b\/.*)$/.exec(row);
++			const pair = /^diff --git ("(?:[^"\\]|\\.)*"|a\/.*?) ("(?:[^"\\]|\\.)*"|b\/.*)$/s.exec(row);
 +			if (!pair) {
 +				throw new Error('Invalid git diff header');
 +			}
@@ -1783,7 +1858,7 @@ index 0000000000000000000000000000000000000000..e8f4909080fe3ac7d2134397f6bf042d
 +			const frequencies = kind === '+' ? calls : removed;
 +			for (const line of file.lines) {
 +				if (line.kind === kind) {
-+					for (const match of line.text.matchAll(/([$_\p{ID_Start}][$\p{ID_Continue}]*)\s*(?:\?\.)?\(/gu)) {
++					for (const match of line.text.matchAll(/(?<![$\p{ID_Continue}])([$_\p{ID_Start}][$\p{ID_Continue}]*)\s*(?:\?\.)?\(/gu)) {
 +						found.add(match[1]);
 +					}
 +				}
@@ -1935,10 +2010,10 @@ index 0000000000000000000000000000000000000000..609446653f8bf58cb0334af5c49f52ca
 +});
 diff --git a/src/vs/workbench/contrib/reviewMap/test/common/review.test.ts b/src/vs/workbench/contrib/reviewMap/test/common/review.test.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..90a4dadd519994a7c0693017c8b99e07a4657616
+index 0000000000000000000000000000000000000000..ab0e62f45058b1f3deaa546ff4e09465a9625176
 --- /dev/null
 +++ b/src/vs/workbench/contrib/reviewMap/test/common/review.test.ts
-@@ -0,0 +1,121 @@
+@@ -0,0 +1,140 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -2000,6 +2075,25 @@ index 0000000000000000000000000000000000000000..90a4dadd519994a7c0693017c8b99e07
 +		assert.strictEqual(parsed[0].path, 'new name');
 +		assert.strictEqual(parsed[1].path, 'é');
 +		assert.ok(parsed[1].binary);
++	});
++
++	test('scans long non-calls and paths containing Unicode line separators promptly', () => {
++		const start = performance.now();
++		const word = 'a'.repeat(500_000);
++		const path = 'x b/'.repeat(125_000) + '\u2028end';
++		const parsed = readPatch('diff --git a/x b/' + path + '\n@@ -1 +1 @@\n-' + word + '\n+' + word);
++		assert.deepStrictEqual(changedSymbols(parsed), [[word, 1]]);
++		assert.strictEqual(parsed[0].path, path);
++		assert.ok(performance.now() - start < 2000);
++	});
++
++	test('ranks complete Unicode calls without treating identifier suffixes as calls', () => {
++		for (const name of ['更新', 'Δοκιμή', 'a\u0301', '$値', '𐐀name']) {
++			const parsed = readPatch('diff --git a/x b/x\n@@ -1 +1 @@\n+aaa ' + name + '?.()');
++			assert.strictEqual(changedSymbols(parsed)[0][0], name);
++		}
++		const parsed = readPatch('diff --git a/x b/x\n@@ -1 +1 @@\n+aaa 1zzz()');
++		assert.strictEqual(changedSymbols(parsed)[0][0], 'aaa');
 +	});
 +
 +	test('counts each identifier once per added file and never matches a substring or a removal', () => {

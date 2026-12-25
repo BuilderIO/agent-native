@@ -485,7 +485,7 @@ const deDE = {
         intro:
           "Öffne einen Pull Request und sieh jede geänderte Datei als Kachel, nach Ordnern gruppiert. Größere Änderungen bekommen größere Kacheln.",
         requires:
-          "Nur für Mac. Benötigt Xcode Command Line Tools, Node.js 22.18 oder neuer, und Git. Die Installation beider Review-Mods dauerte 5 Minuten. Der Build belegte zusätzlich zu Quellcode und Downloads 5,8 GiB. Private Pull Requests lassen sich nicht über ihre Adresse öffnen. Vergleiche stattdessen die Branches auf deinem Mac.",
+          "Nur für Mac. Benötigt Xcode Command Line Tools, Node.js 22.18 oder neuer, und Git. Private Pull Requests lassen sich nicht über ihre Adresse öffnen. Vergleiche stattdessen die Branches auf deinem Mac.",
         task: "Dich in einem großen Pull Request zurechtfinden",
         workflow:
           "Wähle in der Befehlspalette „Pull Request Map: Open Comparison“ und füge die Adresse eines öffentlichen Pull Requests ein. Mit Control-Command-M siehst du die Karte. Klicke auf eine Kachel, um ihren Diff zu öffnen, und markiere die Datei mit Option-Command-R als geprüft.",

@@ -488,7 +488,7 @@ const frFR = {
         intro:
           "Ouvrez une pull request et voyez chaque fichier modifié sous forme de tuile, groupé par dossier. Plus la modification est importante, plus la tuile est grande.",
         requires:
-          "Mac uniquement. Nécessite les Xcode Command Line Tools, Node.js 22.18 ou version ultérieure, et Git. L’installation des deux mods de revue a pris 5 minutes. La compilation a occupé 5,8 Gio en plus des sources et des téléchargements. Les pull requests privées ne s’ouvrent pas depuis leur adresse. Comparez plutôt les branches sur votre Mac.",
+          "Mac uniquement. Nécessite les Xcode Command Line Tools, Node.js 22.18 ou version ultérieure, et Git. Les pull requests privées ne s’ouvrent pas depuis leur adresse. Comparez plutôt les branches sur votre Mac.",
         task: "Se repérer dans une grande pull request",
         workflow:
           "Choisissez Pull Request Map: Open Comparison dans la palette de commandes et collez l’adresse d’une pull request publique. Appuyez sur Contrôle-Commande-M pour voir la carte. Cliquez sur une tuile pour ouvrir son diff, puis appuyez sur Option-Commande-R pour marquer le fichier comme relu.",

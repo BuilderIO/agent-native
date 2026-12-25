@@ -484,7 +484,7 @@ const ptBR = {
         intro:
           "Abra um pull request e veja cada arquivo alterado como um bloco, agrupado por pasta. Quanto maior a mudança, maior o bloco.",
         requires:
-          "Somente para Mac. Requer Xcode Command Line Tools, Node.js 22.18 ou mais recente, e Git. A instalação dos dois mods de revisão levou 5 minutos. A compilação ocupou 5,8 GiB além do código-fonte e dos downloads. Pull requests privados não abrem pelo endereço. Nesse caso, compare os branches no seu Mac.",
+          "Somente para Mac. Requer Xcode Command Line Tools, Node.js 22.18 ou mais recente, e Git. Pull requests privados não abrem pelo endereço. Nesse caso, compare os branches no seu Mac.",
         task: "Se localizar em um pull request grande",
         workflow:
           "Escolha Pull Request Map: Open Comparison na paleta de comandos e cole o endereço de um pull request público. Pressione Control-Command-M para ver o mapa. Clique em um bloco para abrir o diff e pressione Option-Command-R para marcar o arquivo como revisado.",

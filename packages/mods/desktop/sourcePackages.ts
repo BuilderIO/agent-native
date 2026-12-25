@@ -151,7 +151,7 @@ export const sourcePackages = {
   },
   "vscode-pr-map": {
     manifest: vscodePrMap,
-    patchId: "84c51f8770a67dfa2f1fbc044e850e8adbab631874c9cfe4e26c533821112b93",
+    patchId: "87f5aa47955ca4d78827956186153a18d786aadd63c919f546d923e3e6b2f4b4",
   },
   "presenton-flag-overflow": {
     manifest: presentonFlagOverflow,

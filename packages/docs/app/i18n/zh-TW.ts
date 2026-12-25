@@ -435,7 +435,7 @@ const messages = {
         intro:
           "開啟一個提取要求，每個變更的檔案都會顯示為方塊，並依資料夾分組。變更越多，方塊越大。",
         requires:
-          "僅支援 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更新版本、Git。兩個審查模組一起安裝花了 5 分鐘。除了原始碼和下載檔案，建置還用了 5.8 GiB。私人提取要求無法透過網址開啟。請改為在你的 Mac 上比較分支。",
+          "僅支援 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更新版本、Git。私人提取要求無法透過網址開啟。請改為在你的 Mac 上比較分支。",
         task: "快速掌握大型提取要求",
         workflow:
           "在命令選擇區中選擇 Pull Request Map: Open Comparison，然後貼上公開提取要求的網址。按 Control-Command-M 查看地圖。點按方塊開啟差異，再按 Option-Command-R 將檔案標示為已審查。",

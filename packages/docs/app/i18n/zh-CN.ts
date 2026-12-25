@@ -435,7 +435,7 @@ const zhCN = {
         intro:
           "打开一个拉取请求，每个更改的文件都会显示为方块，并按文件夹分组。更改越多，方块越大。",
         requires:
-          "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git。两个审查模组一起安装耗时 5 分钟。除源码和下载文件外，构建还占用了 5.8 GiB。私有拉取请求无法通过地址打开。请改为在你的 Mac 上比较分支。",
+          "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git。私有拉取请求无法通过地址打开。请改为在你的 Mac 上比较分支。",
         task: "快速了解大型拉取请求",
         workflow:
           "在命令面板中选择 Pull Request Map: Open Comparison，然后粘贴公开拉取请求的地址。按 Control-Command-M 查看地图。点击方块打开差异，然后按 Option-Command-R 将文件标记为已审查。",
