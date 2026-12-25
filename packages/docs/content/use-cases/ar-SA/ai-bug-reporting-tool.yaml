@@ -105,4 +105,4 @@ faqs:
     - q: "هل يلتقط Clips السجلات في متصفحات أخرى أو في تطبيق سطح المكتب؟"
       a: "لا. تأتي سجلات وحدة التحكم والشبكة من ملحق Clips لـ Chrome فقط. أما Clips Desktop وتطبيق الويب فيسجّلان شاشتك وكاميراك وصوتك مع نص وملخص، لكن التسجيل لن يتضمن سجلات المتصفح."
     - q: "هل Clips أداة لتتبع الأخطاء مثل Jira؟"
-      a: "لا. يصنع Clips [تقرير خطأ يستطيع المهندس العمل عليه](https://www.agent-native.com/articles/how-to-write-a-bug-report/)، وتحفظه أداة التتبع لديك: الصق الرابط في Jira أو GitHub أو Linear أو Slack. ويقرأ وكيل البرمجة لديك أو [وكيل Clips](https://www.agent-native.com/docs/template-clips-agent/) التسجيل نفسه وسجلاته. وهذا ما يجعل Clips [تطبيقًا وكيليًا](https://www.agent-native.com/articles/what-is-an-agent-native-app/): ذكاء الوكيل وسهولة التطبيق."
+      a: "لا. يصنع Clips تقرير خطأ يستطيع المهندس العمل عليه، وتحفظه أداة التتبع لديك: الصق الرابط في Jira أو GitHub أو Linear أو Slack. ويقرأ وكيل البرمجة لديك أو [وكيل Clips](https://www.agent-native.com/docs/template-clips-agent/) التسجيل نفسه وسجلاته. وهذا ما يجعل Clips [تطبيقًا وكيليًا](https://www.agent-native.com/docs/what-is-agent-native/): ذكاء الوكيل وسهولة التطبيق."
