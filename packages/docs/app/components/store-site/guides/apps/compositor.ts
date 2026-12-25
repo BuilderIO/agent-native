@@ -101,7 +101,7 @@ export const compositor: AppGuide = {
   body: "Compositor gives **the photo more room**. There’s a familiar strip of tools on the left and a layer stack on the right, but far fewer panels competing for space. The **options above the canvas change with the tool**, so type size and alignment are right above a selected headline.",
   result:
     "Moving artwork around a poster feels much like Photoshop, and layers are easy to pick out in the panel. Use Import rather than Open Project to open a PSD file.",
-  snag: "In a more complex template, Compositor turned all 12 Smart Objects into ordinary image layers. It told us so first. You can reposition the artwork, but replacing a logo across a set of mockups becomes a manual job.",
+  snag: "In the two small sample files with Smart Objects, PhotoCraft kept them as Smart Objects. Compositor turned them into ordinary image layers. It told us so first. You can reposition the artwork, but replacing a logo across a set of mockups becomes a manual job.",
   proof: "changing-a-word-in-a-saved-compositor-project",
   comparison: "Features",
   tradeoff:
