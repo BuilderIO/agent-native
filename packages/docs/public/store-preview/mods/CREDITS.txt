@@ -492,3 +492,13 @@ univer-split-rows.mp4
 univer-split-rows-result.webp
 univer-split-rows-result-800.webp
   Univer Sheets with our Split rows mod (both Apache-2.0). The events and guests are made up. The pointer was drawn in and follows the real mouse.
+
+univer-highlight-duplicates.mp4
+univer-highlight-duplicates-result.webp
+univer-highlight-duplicates-result-800.webp
+  Recorded in Univer Sheets (Apache-2.0) with our Highlight duplicates mod on a made-up guest list. We added the pointer and trimmed pauses between clicks.
+
+univer-keep-latest.mp4
+univer-keep-latest-result.webp
+univer-keep-latest-result-800.webp
+  Recorded in Univer Sheets (Apache-2.0) with our Keep latest mod on a made-up inventory sheet. We added the pointer and trimmed pauses between clicks.

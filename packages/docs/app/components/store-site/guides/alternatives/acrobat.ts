@@ -1,3 +1,4 @@
+import { clipSlide, pdfcraftRotate } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -5,7 +6,7 @@ export const acrobatAlternatives: AlternativesGuide = {
   slug: "acrobat",
   credits: [
     {
-      text: "PdfCraft pictures: PdfCraft for Mac.",
+      text: "PdfCraft screenshots: PdfCraft for Mac. PdfCraft rotate clip: PdfCraft web edition with a made-up three-page PDF.",
     },
     {
       text: "ONLYOFFICE form picture: The answers here are invented.",
@@ -109,6 +110,7 @@ export const acrobatAlternatives: AlternativesGuide = {
       intro:
         "PdfCraft is a free, open-source PDF editor that runs locally without an account.",
       slides: [
+        clipSlide(pdfcraftRotate),
         {
           src: "/store-preview/guides/acrobat/document-pdfcraft.webp",
           alt: "Two spreads of NASA’s Earth at Night in PdfCraft, with tools on the left and bookmarks on the right.",

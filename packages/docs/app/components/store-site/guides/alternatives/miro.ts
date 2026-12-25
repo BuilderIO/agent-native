@@ -1,4 +1,4 @@
-import { clipSlide, excalidrawPlan } from "../clips";
+import { clipSlide, excalidrawPlan, excalidrawStroke } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -6,7 +6,7 @@ export const miroAlternatives: AlternativesGuide = {
   slug: "miro",
   credits: [
     {
-      text: "Excalidraw clip: The launch plan is made up.",
+      text: "Excalidraw launch-plan clip: The launch plan is made up.",
     },
   ],
   lead: "How much of a Miro workshop can you run for free? **Excalidraw** lets everyone sketch on the same board, while **Mermaid Live Editor** turns the steps you agree on into a diagram.",
@@ -107,7 +107,7 @@ export const miroAlternatives: AlternativesGuide = {
     excalidraw: {
       intro:
         "Excalidraw is a free browser whiteboard where you can start drawing without signing up.",
-      slides: [clipSlide(excalidrawPlan)],
+      slides: [clipSlide(excalidrawPlan), clipSlide(excalidrawStroke)],
       review: {
         intro:
           "Excalidraw opens with a short row of tools and room to draw. **You can move one step without redrawing the plan.** In our three-box flowchart, both arrows followed the middle box.",

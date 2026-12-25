@@ -1,3 +1,4 @@
+import { clipSlide, memosExplore } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -8,7 +9,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
       text: "AFFiNE board and page pictures: The launch plan is made up, and the catalogue plan including the suppliers and prices is made up.",
     },
     {
-      text: "Memos pictures: Made-up notes in Memos 26.11.3 (first picture) and in the Agent-Native version of Memos (second picture).",
+      text: "Memos screenshots: Made-up notes in Memos 26.11.3 (first screenshot) and in the Agent-Native version of Memos (second screenshot).",
     },
   ],
   lead: "Apple Notes can hold a shopping list, a sketch and a scan of your receipt. Can **Memos** or **AFFiNE** take its place if you want to keep notes on your own server?",
@@ -142,6 +143,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
       intro:
         "Memos is a free, private place for quick notes that reads like a personal feed.",
       slides: [
+        clipSlide(memosExplore),
         {
           src: "/store-preview/guides/memos/memos-notes.png",
           alt: "Memos with one note, Balcony garden, first jobs, a checklist of three tasks and the tags garden and spring in the sidebar",

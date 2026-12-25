@@ -7,6 +7,7 @@ export const openpencil: AppGuide = {
   id: "openpencil",
   name: "OpenPencil",
   path: "/apps/reviews/openpencil/",
+  opensWithClip: true,
   title: "OpenPencil review 2027: Can it replace Figma?",
   description:
     "OpenPencil suits people who need to check, tweak or export a Figma design. Stay with Figma if you present clickable prototypes or share a team library.",

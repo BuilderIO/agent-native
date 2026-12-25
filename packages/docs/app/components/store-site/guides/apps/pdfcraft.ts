@@ -1,3 +1,4 @@
+import { clipSlide, pdfcraftRotate } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -20,6 +21,7 @@ export const pdfcraft: AppGuide = {
     alt: "Travel guide pages in PdfCraft, with tools on the left and one page selected among thumbnails in the middle",
   },
   slides: [
+    clipSlide(pdfcraftRotate),
     {
       src: "/store-preview/guides/pdfcraft-review/document-pdfcraft.webp",
       alt: "NASA’s Earth at Night open in PdfCraft, with a list of tools on the left, two-page spreads in the middle and bookmarks on the right",
@@ -98,7 +100,7 @@ export const pdfcraft: AppGuide = {
   ],
   credits: [
     {
-      text: "Pictures: PdfCraft for Mac. The clip at the top shows PdfCraft’s web edition. The screenshots show the desktop apps.",
+      text: "Pictures: PdfCraft for Mac. The top clip and the rotate clip show PdfCraft’s web edition. The screenshots show the desktop apps.",
     },
     {
       text: "Acrobat picture: The page comes from NASA’s Earth at Night.",

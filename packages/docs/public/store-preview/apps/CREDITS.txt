@@ -2595,3 +2595,27 @@ Clip of code-server, recorded by us on Dec 25, 2026. The poster is the clip's fi
 Second clip of Squoosh, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
   /store-preview/guides/squoosh/squoosh-quality-clip.mp4, squoosh-quality-clip.webp
   Recorded in Squoosh (Apache-2.0, squoosh.app). Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division (https://www.loc.gov/item/2011630340/).
+
+openslide-clip.mp4
+openslide-clip.webp
+openslide-clip-640.webp
+openslide-clip-960.webp
+  Recorded in Open Slide (MIT), Agent-Native version. We made the sample deck, and its claims and numbers are made up. We added the pointer.
+
+memos-clip.mp4
+memos-clip.webp
+memos-clip-640.webp
+memos-clip-960.webp
+  Recorded signed out on the public Memos demo (MIT, demo.usememos.com) with its built-in sample notes.
+
+openpencil-clip.mp4
+openpencil-clip.webp
+openpencil-clip-640.webp
+openpencil-clip-960.webp
+  Recorded in our own build of OpenPencil (MIT) with our mods in it, on a sample card we made. One mod shows: the “PNG 1x · 2x · 3x + SVG” export button. We cut the pauses between edits.
+
+markmap-clip.mp4
+markmap-clip.webp
+markmap-clip-640.webp
+markmap-clip-960.webp
+  Recorded in Markmap (MIT, markmap.js.org/editor) on a sample outline we made. We cut the pauses between edits.

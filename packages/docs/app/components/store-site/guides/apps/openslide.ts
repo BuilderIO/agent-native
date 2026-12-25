@@ -5,6 +5,7 @@ export const openslide: AppGuide = {
   id: "openslide",
   name: "Open Slide",
   path: "/apps/reviews/openslide/",
+  opensWithClip: true,
   title: "Open Slide review: can AI build your slides in 2027?",
   description:
     "Open Slide suits new talks. Use the Agent-Native version to edit slides by hand or the terminal version to work with Claude Code or Codex. Keep PowerPoint for existing decks.",
@@ -72,7 +73,7 @@ export const openslide: AppGuide = {
   ],
   credits: [
     {
-      text: "Pictures: This is an earlier version of Open Slide’s terminal edition.",
+      text: "Agent panel screenshot: This is an earlier version of Open Slide’s terminal edition.",
     },
   ],
   original: "powerpoint",

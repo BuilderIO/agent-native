@@ -51,9 +51,6 @@ export const reviewCardCredits: Partial<
       },
     ],
   },
-  "/store-preview/guides/figma-alternatives/mountain-weather-openpencil.webp": {
-    note: "Our own build, shown with a mod.",
-  },
   "/store-preview/guides/finder/rustyfiles-dual.webp": {
     credits: [{ text: "Photos by NASA" }],
   },
@@ -91,9 +88,6 @@ export const reviewCardCredits: Partial<
         href: "https://www.metmuseum.org/art/collection/search/45434",
       },
     ],
-  },
-  "/store-preview/guides/openslide-review/agent-openslide.webp": {
-    note: "Earlier terminal version.",
   },
   "/store-preview/guides/posthog/dashboard-posthog.webp": {
     note: "Self-hosted version, demo data.",

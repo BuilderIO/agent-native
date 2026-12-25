@@ -5,6 +5,7 @@ export const memos: AppGuide = {
   id: "memos",
   name: "Memos",
   path: "/apps/reviews/memos/",
+  opensWithClip: true,
   title: "Memos review: can a private feed replace Apple Notes in 2027?",
   description:
     "Memos suits people who write many short notes and want them on their own machine. Keep Apple Notes if you scan paper, write by hand or share lists.",
@@ -133,7 +134,7 @@ export const memos: AppGuide = {
   ],
   credits: [
     {
-      text: "The pictures show our own made-up notes in Memos 26.11.3, the Agent-Native version of Memos, and Apple Notes 4.13.",
+      text: "The screenshots show our own made-up notes in Memos 26.11.3, the Agent-Native version of Memos, and Apple Notes 4.13.",
     },
   ],
 };

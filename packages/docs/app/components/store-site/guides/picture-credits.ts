@@ -1185,6 +1185,99 @@ for (const file of [
   });
 }
 
+for (const file of [
+  "/store-preview/apps/openslide-clip.mp4",
+  "/store-preview/apps/openslide-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Open Slide",
+    href: "https://github.com/open-slide/open-slide",
+    suffix:
+      " (MIT), Agent-Native version. We made the sample deck, and its claims and numbers are made up. We added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/memos-clip.mp4",
+  "/store-preview/apps/memos-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded signed out on the public ",
+    maker: "Memos demo",
+    href: "https://github.com/usememos/memos",
+    suffix: " (MIT, demo.usememos.com) with its built-in sample notes.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/openpencil-clip.mp4",
+  "/store-preview/apps/openpencil-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in our own build of ",
+    maker: "OpenPencil",
+    href: "https://openpencil.dev/",
+    suffix:
+      " (MIT) with our mods in it, on a sample card we made. One mod shows: the “PNG 1x · 2x · 3x + SVG” export button. We cut the pauses between edits.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/markmap-clip.mp4",
+  "/store-preview/apps/markmap-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Markmap",
+    href: "https://github.com/markmap/markmap",
+    suffix:
+      " (MIT, markmap.js.org/editor) on a sample outline we made. We cut the pauses between edits.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/excalidraw/excalidraw-stroke-clip.mp4",
+  "/store-preview/guides/excalidraw/excalidraw-stroke-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Excalidraw",
+    href: "https://github.com/excalidraw/excalidraw",
+    suffix: " (MIT). We added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/pdfcraft/pdfcraft-rotate-clip.mp4",
+  "/store-preview/guides/pdfcraft/pdfcraft-rotate-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "PdfCraft 0.23.2",
+    href: "https://github.com/storytold/pdfcraft",
+    suffix:
+      " (MIT or Apache-2.0) with a made-up three-page sample PDF. We added the pointer and trimmed pauses between clicks.",
+  });
+}
+for (const [id, desc] of [
+  [
+    "univer-highlight-duplicates",
+    "Highlight duplicates mod on a made-up guest list. We added the pointer and trimmed pauses between clicks.",
+  ],
+  [
+    "univer-keep-latest",
+    "Keep latest mod on a made-up inventory sheet. We added the pointer and trimmed pauses between clicks.",
+  ],
+]) {
+  for (const file of [
+    `/store-preview/mods/${id}.mp4`,
+    `/store-preview/mods/${id}-result.webp`,
+  ]) {
+    credits.set(file, {
+      prefix: "Recorded in ",
+      maker: "Univer Sheets",
+      href: "https://github.com/dream-num/univer",
+      suffix: ` (Apache-2.0) with our ${desc}`,
+    });
+  }
+}
+
 /** A credit filed for one `?v=` version wins over the one for the file. */
 export const pictureCredit = (src: string) =>
   credits.get(src) ?? credits.get(src.replace(/\?.*$/, ""));
