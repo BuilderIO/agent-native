@@ -142,6 +142,39 @@ it.each([
   expect(dialog.queryAllByText("Linux only")).toHaveLength(count);
   expect(dialog.queryAllByText("macOS")).toHaveLength(1 - count);
 });
+it("says when Get offers a saved installer and replaces it on retry", async () => {
+  const saved = {
+    ...release,
+    tag: "v1.0.0",
+    version: "1.0.0",
+    assets: release.assets.map((asset) => ({
+      ...asset,
+      url: asset.url.replace("v1.2.3", "v1.0.0"),
+    })),
+  };
+  localStorage.setItem(
+    "agent-native-desktop-download-manifest-v2-production",
+    JSON.stringify(saved),
+  );
+  vi.stubGlobal("fetch", async (url: string, options?: RequestInit) =>
+    !url.includes("desktop-latest")
+      ? Response.json({})
+      : options?.cache === "reload"
+        ? Response.json(release)
+        : new Response(null, { status: 503 }),
+  );
+  show("Linux x86_64", "photocraft");
+  fireEvent.click(screen.getByRole("link", { name: "Get PhotoCraft" }));
+  const href = () =>
+    screen
+      .getByRole("link", { name: "Get via Agent-Native" })
+      .getAttribute("href");
+  expect((await screen.findByRole("alert")).textContent).toContain("1.0.0");
+  expect(href()).toBe(saved.assets[2]?.url);
+  fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+  await waitFor(() => expect(href()).toBe(release.assets[2]?.url));
+  expect(screen.queryByRole("alert")).toBeNull();
+});
 it("does not offer Mac binaries to Windows visitors", async () => {
   vi.stubGlobal(
     "fetch",

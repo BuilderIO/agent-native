@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 
 import {
+  act,
   cleanup,
   fireEvent,
   render,
@@ -8,7 +9,15 @@ import {
   screen,
   waitFor,
 } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  onTestFinished,
+  vi,
+} from "vitest";
 
 const { appBasePathMock, WorkspaceAppMountResolutionError } = vi.hoisted(() => {
   class WorkspaceAppMountResolutionError extends Error {}
@@ -892,6 +901,58 @@ describe("DownloadPage", () => {
     );
     expect(screen.queryByText("Saved version 1.2.3")).toBeNull();
     expect(screen.getByRole("link", { name: "Open Ghostty" })).toBeTruthy();
+  });
+
+  it("waits for the live release before linking an installer", async () => {
+    window.localStorage.setItem(
+      "agent-native-desktop-download-manifest-v2-production",
+      JSON.stringify(bothMacManifest),
+    );
+    let respond!: (value: Response) => void;
+    fetchMock.mockReturnValueOnce(
+      new Promise<Response>((resolve) => {
+        respond = resolve;
+      }),
+    );
+    const { result } = renderHook(() => useDesktopRelease(true));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalled());
+    expect(result.current.downloadOptions).toEqual([]);
+    respond(Response.json(productionManifest));
+    await waitFor(() => expect(result.current.downloadOptions).toHaveLength(1));
+    expect(result.current.manifestError).toBe(false);
+  });
+
+  it("offers the saved release when the live one is slow, then replaces it", async () => {
+    vi.useFakeTimers();
+    onTestFinished(() => {
+      vi.useRealTimers();
+    });
+    window.localStorage.setItem(
+      "agent-native-desktop-download-manifest-v2-production",
+      JSON.stringify(bothMacManifest),
+    );
+    let respond!: (value: Response) => void;
+    fetchMock.mockReturnValueOnce(
+      new Promise<Response>((resolve) => {
+        respond = resolve;
+      }),
+    );
+    const { result } = renderHook(() => useDesktopRelease(true));
+    act(() => {
+      vi.advanceTimersByTime(7999);
+    });
+    expect(result.current.downloadOptions).toEqual([]);
+    act(() => {
+      vi.advanceTimersByTime(1);
+    });
+    expect(result.current.downloadOptions).toHaveLength(2);
+    expect(result.current.manifestError).toBe(true);
+    await act(async () => {
+      respond(Response.json(productionManifest));
+      await vi.advanceTimersByTimeAsync(0);
+    });
+    expect(result.current.downloadOptions).toHaveLength(1);
+    expect(result.current.manifestError).toBe(false);
   });
 
   it("drops the Intel choice when a cached dual manifest refreshes to an ARM-only release", async () => {
