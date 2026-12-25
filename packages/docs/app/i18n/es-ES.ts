@@ -165,7 +165,7 @@ const esES = {
     macApp: "App para Mac.",
     ownBuild: "Nuestra propia compilación con mods.",
     ownBuildPointer:
-      "Nuestra propia compilación con mods. El puntero del clip está dibujado y sigue al ratón real.",
+      "Nuestra propia compilación con mods. El puntero del clip se dibujó después y sigue el movimiento del ratón real.",
     fullComparison: "Leer la comparación completa",
     modsIntro:
       "Los mods te permiten añadir funciones o cambiar el aspecto y el funcionamiento de la app.",

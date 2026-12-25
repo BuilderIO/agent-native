@@ -164,7 +164,7 @@ const ptBR = {
     macApp: "App para Mac.",
     ownBuild: "Nossa própria compilação com mods.",
     ownBuildPointer:
-      "Nossa própria compilação com mods. O ponteiro do clipe foi desenhado e segue o mouse real.",
+      "Nossa própria compilação com mods. O ponteiro do clipe foi desenhado depois e segue o movimento do mouse real.",
     fullComparison: "Ler a comparação completa",
     modsIntro:
       "Com os mods, você pode adicionar recursos ou mudar a aparência e o funcionamento do app.",
