@@ -245,8 +245,7 @@ const siteClips: Record<string, ModClip> = {
     width: 1280,
     height: 800,
     alone: {
-      poster:
-        "/store-preview/mods/univer-split-rows-result.webp?v=0ff2fc2add",
+      poster: "/store-preview/mods/univer-split-rows-result.webp?v=0ff2fc2add",
       alt: "Univer Sheets with comma-separated guest lists in one column. Six of the seven lists are selected, and Split rows puts each of those guests on their own row in a new sheet. Then Sheet1 comes back.",
     },
   },
