@@ -2327,6 +2327,10 @@ Pictures of Ghostty in the Ghostty review, taken by us on Dec 25, 2026
   /store-preview/guides/warp/ghostty-config-lookup.webp, ghostty-quick-terminal.webp
   Ghostty 1.4.0 (MIT, https://github.com/ghostty-org/ghostty). Made-up config and project files.
 
+Pictures of Audacity in the Audacity review, taken by us on Dec 25, 2026
+  /store-preview/guides/audacity/audacity-noise-reduction.webp, audacity-spectrogram.webp
+  Audacity 4.0.2 (GPL-3.0-or-later, https://github.com/audacity/audacity). Synthetic test audio.
+
 Picture of link routing in the Zen review, taken by us on Dec 25, 2026
   /store-preview/guides/arc/zen-space-route.webp
   Zen 1.28b (MPL-2.0, https://github.com/zen-browser/desktop). Made-up local route and space.

@@ -324,6 +324,17 @@ for (const file of [
     suffix: " (MIT). Made-up config and project files.",
   });
 }
+for (const file of [
+  "/store-preview/guides/audacity/audacity-noise-reduction.webp",
+  "/store-preview/guides/audacity/audacity-spectrogram.webp",
+]) {
+  credits.set(file, {
+    prefix: picturePrefix,
+    maker: "Audacity 4.0.2",
+    href: "https://github.com/audacity/audacity",
+    suffix: " (GPL-3.0-or-later). Synthetic test audio.",
+  });
+}
 credits.set("/store-preview/guides/arc/zen-space-route.webp", {
   prefix: picturePrefix,
   maker: "Zen 1.28b",
