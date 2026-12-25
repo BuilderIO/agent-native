@@ -1,4 +1,3 @@
-import { clipSlide, musescorePlay } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -21,7 +20,6 @@ export const musescore: AppGuide = {
     alt: "The first page of Beethoven’s Grosse Fuge for string quartet open in MuseScore Studio, with note values above the page and palettes on the left",
   },
   slides: [
-    clipSlide(musescorePlay),
     {
       src: "/store-preview/guides/musescore/score-musescore.webp",
       alt: "The first page of Beethoven’s Grosse Fuge for string quartet open in MuseScore Studio",

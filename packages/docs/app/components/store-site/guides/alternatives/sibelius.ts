@@ -93,6 +93,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
   },
   apps: {
     musescore: {
+      keepsWindow: true,
       intro:
         "MuseScore Studio is a free, open-source notation app for Mac, Windows and Linux. **The same free edition handles more than eight staves**, so a school band and a symphony get the same tools.",
       slides: [
