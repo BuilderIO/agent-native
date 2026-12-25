@@ -1865,16 +1865,17 @@ describe("content collection", () => {
       );
       feed(article("a1"));
       const web = [
-        { keys: ["2026-10-10", POST], clicks: 5, impressions: 40 },
-        { keys: ["2026-10-12", POST], clicks: 4, impressions: 30 },
+        { date: "2026-10-10", clicks: 5, impressions: 40 },
+        { date: "2026-10-12", clicks: 4, impressions: 30 },
       ];
-      const ai = [{ keys: ["2026-10-10", POST], clicks: 1, impressions: 9 }];
+      const ai = [{ date: "2026-10-10", clicks: 1, impressions: 9 }];
       mocks.querySearchAnalytics.mockImplementation(
         async (args: { scope?: string; startDate: string; endDate: string }) =>
-          (args.scope === "generativeAi" ? ai : web).filter(
-            ({ keys: [date] }) =>
-              date! >= args.startDate && date! <= args.endDate,
-          ),
+          (args.scope === "generativeAi" ? ai : web)
+            .filter(
+              ({ date }) => date >= args.startDate && date <= args.endDate,
+            )
+            .map(({ date, ...values }) => ({ keys: [date, POST], ...values })),
       );
       const aiCalls = () =>
         mocks.querySearchAnalytics.mock.calls
