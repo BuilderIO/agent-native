@@ -1508,6 +1508,7 @@ const jaJP = {
     label: "テーマ: {{theme}}",
   },
   docs: {
+    app: "アプリ",
     navigateAria: "ドキュメントを移動",
     pages: "ページ",
     onThisPage: "このページ",

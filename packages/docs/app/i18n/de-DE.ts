@@ -1543,6 +1543,7 @@ const deDE = {
     label: "Design: {{theme}}",
   },
   docs: {
+    app: "App",
     navigateAria: "Docs navigieren",
     pages: "Seiten",
     onThisPage: "Auf dieser Seite",

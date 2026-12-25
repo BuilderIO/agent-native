@@ -1542,6 +1542,7 @@ const esES = {
     label: "Tema: {{theme}}",
   },
   docs: {
+    app: "App",
     navigateAria: "Navegar por docs",
     pages: "Páginas",
     onThisPage: "En esta página",

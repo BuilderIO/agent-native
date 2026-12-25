@@ -1556,6 +1556,7 @@ const frFR = {
     label: "Thème : {{theme}}",
   },
   docs: {
+    app: "Application",
     navigateAria: "Parcourir les docs",
     pages: "Sommaire",
     onThisPage: "Sur cette page",

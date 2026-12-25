@@ -1465,6 +1465,7 @@ const hiIN = {
     label: "थीम: {{theme}}",
   },
   docs: {
+    app: "ऐप",
     navigateAria: "दस्तावेज़ नेविगेट करें",
     pages: "पेज",
     onThisPage: "इस पेज पर",

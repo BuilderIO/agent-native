@@ -1492,6 +1492,7 @@ const koKR = {
     label: "테마: {{theme}}",
   },
   docs: {
+    app: "앱",
     navigateAria: "문서 탐색",
     pages: "페이지",
     onThisPage: "이 페이지",

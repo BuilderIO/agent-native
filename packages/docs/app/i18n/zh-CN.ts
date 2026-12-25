@@ -1375,6 +1375,7 @@ const zhCN = {
     label: "主题：{{theme}}",
   },
   docs: {
+    app: "应用",
     navigateAria: "浏览文档",
     pages: "页面",
     onThisPage: "本页内容",
