@@ -90,6 +90,8 @@ For a Store mod ID, `npx an-mod@latest vscode <mod>` follows the listing. A desk
 
 The CLI builds in a detached worktree and uses a private home for the build. My Code inherits your home, Git configuration and normal macOS keychain behavior. Each install has separate settings, extensions and shared data. For isolated testing only, set `AN_MOD_TEST_PROFILE=1` to use a private home, no global Git configuration and a mock keychain. The launcher checks the built app’s name and bundle ID on every open. The launcher gives an unmodified Code - OSS identity the My Code name, bundle ID and data folders in the build copy. It leaves the original repository and mod branch untouched. It refuses mixed identities, product.overrides.json and any cached build that reverts to stock.
 
+On macOS, My Code keeps user data in `.git/agent-native/vscode/data`. If the editor’s socket path would exceed 103 bytes, a new profile uses `.git/an-vscode` instead. For a linked worktree, look in the shared Git directory. My Code remembers that choice across updates. If an existing profile is too deep or neither path fits, keep the original install and use `--dir <shorter-parent>` for a separate copy. Your settings and backups stay with the original.
+
 ## Apply a mod step by step
 
 ```sh
