@@ -3575,7 +3575,7 @@ const koKR = {
     backHere: "그런 다음 여기로 돌아오세요.",
     chooseInstaller: "설치 프로그램 선택",
     openInstaller: "Agent-Native 설치",
-    continueApp: "{{app}} 앱으로 계속하기",
+    continueApp: "{{app}} 계속하기",
     returnHere: "{{app}} 페이지에서 받기를 선택해 설치하세요.",
     openApp: "Agent-Native에서 {{app}} 열기",
     otherDownloads: "기타 다운로드",

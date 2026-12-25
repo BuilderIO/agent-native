@@ -341,6 +341,9 @@ it.each([
       name: "Get via Agent-Native",
     });
     expect(install.getAttribute("href")).toBe(release.assets[2]?.url);
+    expect(
+      install.closest<HTMLElement>("[data-store-mod]")?.dataset.storeMod,
+    ).toBe(id);
     fireEvent.click(install);
     expect(open()).toBe(desktop);
     expect(modal.queryByText(/^Choose Get on the/)).toBeNull();

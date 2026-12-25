@@ -488,6 +488,7 @@ export function StoreSetup(props: SetupProps) {
       </a>
       <DialogContent
         data-store-app={props.app?.id}
+        data-store-mod={props.mod?.id}
         onCloseAutoFocus={(event) => {
           event.preventDefault();
           trigger.current?.focus();
