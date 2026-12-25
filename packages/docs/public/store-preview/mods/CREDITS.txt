@@ -526,4 +526,4 @@ openslide-loop-slides-result-800.webp
 squoosh-choose-background.mp4
 squoosh-choose-background-result.webp
 squoosh-choose-background-result-800.webp
-  Recorded in Squoosh (Apache-2.0) with our Choose background mod on a sample logo we made. We added the pointer and trimmed pauses between clicks.
+  Recorded in Squoosh (Apache-2.0) with our Choose background mod and a sample logo we made. We added the pointer and trimmed pauses between clicks.

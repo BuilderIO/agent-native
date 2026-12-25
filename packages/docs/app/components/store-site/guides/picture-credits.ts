@@ -1129,7 +1129,7 @@ for (const file of [
   "/store-preview/guides/drawdb/drawdb-schema-clip.webp",
 ]) {
   credits.set(file, {
-    prefix: "Schema-overview clip recorded in ",
+    prefix: "Table-moving clip recorded in ",
     maker: "drawDB",
     href: "https://github.com/drawdb-io/drawdb",
     suffix: " (AGPL-3.0) using its built-in Airbnb database schema example.",
@@ -1243,7 +1243,7 @@ for (const file of [
     maker: "Open Slide",
     href: "https://github.com/open-slide/open-slide",
     suffix:
-      " (MIT), Agent-Native version. We made the sample deck, and its claims and numbers are made up. We added the pointer.",
+      " (MIT), Agent-Native version. We made the sample deck, and its claims and numbers are made up. We added the pointer and smoothed the playback.",
   });
 }
 for (const file of [
@@ -1255,7 +1255,7 @@ for (const file of [
     maker: "Syncthing 2.2.0",
     href: "https://github.com/syncthing/syncthing",
     suffix:
-      " (MPL-2.0) with a made-up Harbor notes folder. We added the pointer.",
+      " (MPL-2.0) with a made-up Harbor notes folder, in a separate setup from our two-copy test. We added the pointer.",
   });
 }
 for (const file of [

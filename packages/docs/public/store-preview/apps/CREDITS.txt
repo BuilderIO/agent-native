@@ -2586,7 +2586,7 @@ Clip of Readest Web, recorded by us on Dec 25, 2026. The poster is the clip's fi
 
 Second clip of drawDB, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
   /store-preview/guides/drawdb/drawdb-schema-clip.mp4, drawdb-schema-clip.webp
-  Recorded in drawDB (AGPL-3.0, https://github.com/drawdb-io/drawdb) using its built-in Airbnb database schema example.
+  Table-moving clip recorded in drawDB (AGPL-3.0, https://github.com/drawdb-io/drawdb) using its built-in Airbnb database schema example.
 
 Clip of Super Productivity, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
   /store-preview/apps/super-productivity-clip.mp4, super-productivity-clip.webp, super-productivity-clip-640.webp, super-productivity-clip-960.webp
@@ -2604,7 +2604,7 @@ openslide-clip.mp4
 openslide-clip.webp
 openslide-clip-640.webp
 openslide-clip-960.webp
-  Recorded in Open Slide (MIT), Agent-Native version. We made the sample deck, and its claims and numbers are made up. We added the pointer.
+  Slide-switching clip recorded in Open Slide (MIT), Agent-Native version. We made the sample deck, and its claims and numbers are made up. We added the pointer.
 
 memos-clip.mp4
 memos-clip.webp
@@ -2638,11 +2638,11 @@ code-server-fold-clip-960.webp
 
 syncthing-clip.mp4
 syncthing-clip.webp
-  Recorded in Syncthing 2.2.0 (MPL-2.0) with a made-up Harbor notes folder. We added the pointer.
+  Recorded in Syncthing 2.2.0 (MPL-2.0) with a made-up Harbor notes folder, in a separate setup from our two-copy test. We added the pointer.
 
 openslide-notes-clip.mp4
 openslide-notes-clip.webp
-  Speaker-notes clip recorded in Open Slide (MIT), Agent-Native version. We made the sample deck, and its claims and numbers are made up. We added the pointer.
+  Speaker-notes clip recorded in Open Slide (MIT), Agent-Native version. We made the sample deck, and its claims and numbers are made up. We added the pointer and smoothed the playback.
 
 Clip of adding a column in drawDB. The poster is the clip's first frame.
   /store-preview/guides/drawdb/drawdb-edit-clip.mp4, drawdb-edit-clip.webp
