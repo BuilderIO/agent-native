@@ -45,8 +45,8 @@ function expectFourLarge(page: ParentNode, list: readonly Mod[]) {
   const large = shown("large");
   const icons = shown("icons");
   expect(large.length).toBeLessThanOrEqual(4);
+  expect(large.length).toBeGreaterThanOrEqual(list.length > 4 ? 4 : 0);
   expect(icons).toHaveLength(Math.max(0, list.length - 4));
-  if (list.length > 4) expect(large).toHaveLength(4);
   for (const icon of icons) {
     expect(icon.querySelectorAll("img")).toHaveLength(1);
     expect(icon.querySelector("a[href]")?.textContent).not.toBe("");
