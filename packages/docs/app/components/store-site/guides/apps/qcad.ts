@@ -55,7 +55,7 @@ export const qcad: AppGuide = {
   ],
   originalLead: "/store-preview/guides/autocad/office-plan-autocad.webp",
   headline: "How much of my AutoCAD routine carries over?",
-  body: "Hide layers to clear the view or lock them to protect finished parts of the drawing. The Property Editor lets you check a selected line’s dimensions before you make the next cut.",
+  body: "**Hide layers to clear the view or lock them to protect finished parts of the drawing.** The Property Editor lets you check a selected line’s dimensions before you make the next cut.",
   result:
     "**AutoCAD shortcuts don’t always carry over.** TR starts a rectangular selection instead of trimming a line. Use the Trim tool for the cut, C2 for a circle and LP for a parallel line.",
   snag: "If Undo leaves the drawing untouched, check where you’re typing. With the cursor in the command box, Ctrl+Z left our lines alone. Clicking back on the drawing let us undo them.",
