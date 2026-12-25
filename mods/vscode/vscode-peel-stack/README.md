@@ -20,7 +20,7 @@ Choose the default location for a separate checkout. The app opens as **My Code*
 Press **⇧⌘P**, run **Git: Peel the Stack** and enter one of these.
 
 - The address of a public GitHub pull request, such as [this PyTorch stack](https://github.com/pytorch/pytorch/pull/210511). For a stack made with ghstack, any member works. For pull requests that build on each other's branches, use the top one.
-- `main..HEAD` for one layer per commit. Merged branches count as one.
+- `main..HEAD` for one layer per commit along the first-parent history. A merge counts as one layer.
 - Branches or commits in order, starting with the base, such as `main, parser, formatter, ui`. Each one must build on the one before it.
 
 ## Read it
@@ -34,7 +34,9 @@ Press **⇧⌘P**, run **Git: Peel the Stack** and enter one of these.
 
 Click into the code to select, edit, undo or use Find. **⌥F5** and **⇧⌥F5** go between changes. Click beside a line and choose **Save Local Note** to keep a note.
 
-**⌘S saves your edits to a review copy inside the editor. It never changes your checkout or posts to GitHub.** Open the same stack again to see the saved edits, and use the same folder to see your notes. If the stack gets new commits, it opens fresh. Your older edits stay with the older commits.
+**⌘S saves your edits to a review copy inside the editor. It never changes your checkout or posts to GitHub.** Open the same stack again to see the saved edits, and use the same folder to see your notes. If the stack gets new commits, it opens fresh. Your older edits stay with the older commits. Reopen the same commits in the same order to see them.
+
+If another window saves the same review copy first, your changes stay in the editor. Use **Save As** to keep them in a separate file before reopening the stack.
 
 ## GitHub and privacy
 
@@ -46,7 +48,7 @@ Local stacks don't use the network. They need a trusted folder and the built-in 
 
 ## Limits
 
-Binary files, submodules and changes that only affect file permissions are skipped, and the editor tells you how many. A renamed file shows as one deleted and one added file. If the base branch has moved on since a pull request was opened, the diff can differ from the one on GitHub. Your own edits don't change which layer a line belongs to. Large stacks need more memory.
+The editor counts skipped binary files, non-UTF-8 files and submodules. It also skips changes to file permissions alone without adding them to that count. A renamed file shows as one deleted and one added file. If the base branch has moved on since a pull request was opened, the diff can differ from the one on GitHub. Your own edits don't change which layer a line belongs to. Large stacks need more memory.
 
 ## Remove
 
@@ -62,5 +64,7 @@ My Code uses your normal home directory, shell setup, Git configuration and macO
 - VS Code's built-in agent features can create or update `~/.codex/`, `~/.claude/`, `~/.claude.json` and `~/.copilot/` when the editor starts. Other tools use these too, so leave them in place when you remove My Code.
 
 Downloaded commits are in `.git/agent-native/vscode/data/User/globalStorage/vscode.git/peel/` and your review copies are in `peel-edits/` beside it. You can delete the first folder at any time.
+
+Each review copy has a filename based on the repository, ordered commits, file and side of the diff. Copies made before the editor tracked the full stack stay in this folder. They are plain text and won’t be loaded into a different review automatically. If a save is interrupted and the editor keeps reporting a busy copy, keep your unsaved work with **Save As** and quit all My Code windows. Move the matching `.lock` file out of `peel-edits/` and keep it until you have checked its contents.
 
 To remove the entire install, save any work you want to keep, sign out of extensions, and quit My Code. Delete the managed `vscode` folder above and only the registration file with that matching `root`. If you chose another install directory, use its actual path. Keep separately managed source repositories. Delete `~/.my-code-dev/` only after removing your last My Code build. Leave shared caches in place if other apps use them. Removing the files does not erase saved keychain entries.

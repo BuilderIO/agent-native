@@ -48,6 +48,95 @@ index a5c2ceb4cc6c3f62ec1a20a81bebde7ca5d2a9b8..a51d071a604f86fab7c55ea2fbb2a027
  	const cloneManager = new CloneManager(model, telemetryReporter, model.repositoryCache);
  
  	const onRepository = () => commands.executeCommand('setContext', 'gitOpenRepositoryCount', `${model.repositories.length}`);
+diff --git a/extensions/git/src/peelEdits.ts b/extensions/git/src/peelEdits.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..feff9064471cba21553fdf7fb9f82fe164ecc238
+--- /dev/null
++++ b/extensions/git/src/peelEdits.ts
+@@ -0,0 +1,83 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++
++import { createHash } from 'crypto';
++import { promises as fs } from 'fs';
++import { dirname } from 'path';
++import type { StackLayer } from './peelHistory';
++
++// A layer can have the same commits in several stacks. Only share its model
++// and notes with the identical combined file in this exact ordered stack.
++export function revisionIds(repository: string, layers: readonly StackLayer[]) {
++	const stack = createHash('sha256').update(JSON.stringify(layers.map(layer => [layer.base, layer.head]))).digest('hex');
++	return (path: string, key: string, writable: boolean) =>
++		createHash('sha256').update(JSON.stringify([repository, stack, path, key, writable])).digest('hex');
++}
++
++export function version(data: Uint8Array): string {
++	return createHash('sha256').update(data).digest('hex');
++}
++
++function missing(error: NodeJS.ErrnoException): undefined {
++	if (error.code !== 'ENOENT') {
++		throw error;
++	}
++	return undefined;
++}
++
++export function diskEdit(path: string) {
++	return fs.readFile(path).catch(missing);
++}
++
++export function diskStat(path: string) {
++	return fs.stat(path).catch(missing);
++}
++
++export interface EditBase {
++	version: string;
++	missing: boolean;
++}
++
++/** One exclusive staging file serializes the compare and rename across extension hosts.
++ * Readers see either complete version. A failed writer never removes another writer's lock. */
++export async function storeEdit(path: string, data: Uint8Array, base: EditBase, keep = false): Promise<'saved' | 'conflict' | 'busy'> {
++	await fs.mkdir(dirname(path), { recursive: true });
++	const lock = path + '.lock';
++	const handle = await fs.open(lock, 'wx', 0o600).catch(error => {
++		if (error.code !== 'EEXIST') {
++			throw error;
++		}
++		return undefined;
++	});
++	if (!handle) {
++		return 'busy';
++	}
++	let committed = false;
++	try {
++		try {
++			const current = await diskEdit(path);
++			if (current ? version(current) !== base.version : !base.missing) {
++				return 'conflict';
++			}
++			if (keep && current) {
++				return 'saved';
++			}
++			await handle.writeFile(data);
++			const previous = current && await fs.stat(path);
++			const mtime = Math.max(Date.now(), Math.floor(previous?.mtimeMs ?? 0) + 1);
++			await handle.utimes(mtime / 1000, mtime / 1000);
++		} finally {
++			await handle.close();
++		}
++		await fs.rename(lock, path);
++		committed = true;
++		return 'saved';
++	} finally {
++		if (!committed) {
++			await fs.unlink(lock);
++		}
++	}
++}
 diff --git a/extensions/git/src/peelGitHub.ts b/extensions/git/src/peelGitHub.ts
 new file mode 100644
 index 0000000000000000000000000000000000000000..37a972ac49dbeefc11ae6b788fe5e47ed8c750e4
@@ -691,22 +780,21 @@ index 0000000000000000000000000000000000000000..47036f7ff93987d76daf0e44750572e2
 +}
 diff --git a/extensions/git/src/peelStack.ts b/extensions/git/src/peelStack.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..9d24e5dc3aa1c49a3ddc73c1b0839590f82a5ecb
+index 0000000000000000000000000000000000000000..9721e99ae25206ba296f2f3e59c5c988055f1f0a
 --- /dev/null
 +++ b/extensions/git/src/peelStack.ts
-@@ -0,0 +1,221 @@
+@@ -0,0 +1,258 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
 + *--------------------------------------------------------------------------------------------*/
 +
 +
-+import { createHash } from 'crypto';
-+import { promises as fs } from 'fs';
 +import { join } from 'path';
-+import { Comment, CommentMode, CommentReply, CommentThread, commands, comments, Disposable, EventEmitter, ExtensionContext, FileChangeEvent, FileChangeType, FilePermission, FileSystemError, FileType, l10n, ProgressLocation, Range, Uri, window, workspace } from 'vscode';
++import { Comment, CommentMode, CommentReply, CommentThread, commands, comments, Disposable, EventEmitter, ExtensionContext, FileChangeEvent, FileChangeType, FileSystemError, FileType, l10n, ProgressLocation, Range, Uri, window, workspace } from 'vscode';
 +import type { Git } from './git';
 +import type { Model } from './model';
++import { diskEdit, diskStat, EditBase, revisionIds, storeEdit, version } from './peelEdits';
 +import type { OwnedRange, Revision } from './peelHistory';
 +import { githubStack, readStack } from './peelSource';
 +
@@ -723,39 +811,61 @@ index 0000000000000000000000000000000000000000..9d24e5dc3aa1c49a3ddc73c1b0839590
 +	const baseScheme = 'peel-original';
 +	const storage = context.globalStorageUri.fsPath;
 +	const edits = join(storage, 'peel-edits');
-+	const files = new Map<string, { data: Uint8Array; writable: boolean; mtime: number }>();
++	const files = new Map<string, { data: Uint8Array; mtime: number }>();
 +	const changes = new EventEmitter<FileChangeEvent[]>();
-+	const readEdit = async (id: string) => {
-+		const path = join(edits, id);
-+		return { data: await fs.readFile(path), writable: true, mtime: Math.floor((await fs.stat(path)).mtimeMs) };
++	const bases = new Map<string, EditBase>();
++	const editPath = (uri: Uri) => {
++		if (uri.scheme !== scheme || !/^[\da-f]{64}$/.test(uri.query)) {
++			throw FileSystemError.FileNotFound(uri);
++		}
++		return join(edits, uri.query);
 +	};
-+	const writeEdit = async (id: string, data: Uint8Array, mtime: number, flag = 'w') => {
-+		const path = join(edits, id);
-+		await fs.mkdir(edits, { recursive: true });
-+		await fs.writeFile(path, data, { flag });
-+		await fs.utimes(path, mtime / 1000, mtime / 1000);
-+	};
-+	const lookup = async (uri: Uri) => {
-+		// After a restart, a tab with unsaved edits comes back before its stack is open.
-+		const file = files.get(uri.toString()) ??
-+			(uri.scheme === scheme && /^[\da-f]{64}$/.test(uri.query) ? await readEdit(uri.query).catch(() => undefined) : undefined);
++	const backupKey = (uri: Uri) => 'peel.base.' + uri.query;
++	const initial = (uri: Uri) => {
++		const file = files.get(uri.toString());
 +		if (!file) {
 +			throw FileSystemError.FileNotFound(uri);
 +		}
 +		return file;
 +	};
-+	// Keep the text below an unsaved edit, so that its tab can open again after a restart.
++
++	// A hot-exit backup can be restored without a provider read. Remember the
++	// digest of its base in this workspace, never the unsaved text.
 +	const kept = new Map<string, Promise<void>>();
 +	const keep = workspace.onDidChangeTextDocument(({ document: { uri, isDirty } }) => {
-+		const file = uri.scheme === scheme && isDirty ? files.get(uri.toString()) : undefined;
-+		if (file && !kept.has(uri.query)) {
-+			kept.set(uri.query, writeEdit(uri.query, file.data, file.mtime, 'wx').catch(() => { /* a saved edit is already there */ }));
++		if (uri.scheme !== scheme) {
++			return;
 +		}
++		if (!isDirty) {
++			kept.delete(uri.query);
++			return;
++		}
++		const base = bases.get(uri.query);
++		if (!base || kept.has(uri.query)) {
++			return;
++		}
++		const pending = (async () => {
++			await context.workspaceState.update(backupKey(uri), base.version);
++			const file = files.get(uri.toString());
++			if (base.missing && file) {
++				const result = await storeEdit(editPath(uri), file.data, base, true);
++				if (result === 'saved') {
++					base.missing = false;
++				} else if (result === 'busy') {
++					throw FileSystemError.Unavailable(l10n.t('Another window is saving this review copy. Try saving again.'));
++				}
++			}
++		})();
++		kept.set(uri.query, pending);
++		void pending.catch(error => {
++			kept.delete(uri.query);
++			void window.showErrorMessage(error.message);
++		});
 +	});
 +
 +	// Immutable sides need no file watchers, dirty tracking or backup working copies.
 +	const originals = workspace.registerTextDocumentContentProvider(baseScheme, {
-+		provideTextDocumentContent: async uri => Buffer.from((await lookup(uri)).data).toString('utf8')
++		provideTextDocumentContent: uri => Buffer.from(initial(uri).data).toString('utf8')
 +	});
 +	const provider = workspace.registerFileSystemProvider(scheme, {
 +		onDidChangeFile: changes.event,
@@ -764,20 +874,36 @@ index 0000000000000000000000000000000000000000..9d24e5dc3aa1c49a3ddc73c1b0839590
 +			if (!uri.query) {
 +				return { type: FileType.Directory, ctime: 0, mtime: 0, size: 0 };
 +			}
-+			const file = await lookup(uri);
-+			return { type: FileType.File, ctime: 0, mtime: file.mtime, size: file.data.length, permissions: file.writable ? undefined : FilePermission.Readonly };
-+		},
-+		readFile: async uri => (await lookup(uri)).data,
-+		writeFile: async (uri, data) => {
-+			await kept.get(uri.query);
-+			const file = await lookup(uri);
-+			if (!file.writable) {
-+				throw FileSystemError.NoPermissions(uri);
++			// Report current metadata to VS Code without advancing the read baseline.
++			const stat = await diskStat(editPath(uri));
++			if (stat) {
++				return { type: FileType.File, ctime: 0, mtime: Math.floor(stat.mtimeMs), size: stat.size };
 +			}
-+			const mtime = Date.now();
-+			await writeEdit(uri.query, data, mtime);
-+			file.data = data;
-+			file.mtime = mtime;
++			const file = initial(uri);
++			return { type: FileType.File, ctime: 0, mtime: file.mtime, size: file.data.length };
++		},
++		readFile: async uri => {
++			const disk = await diskEdit(editPath(uri));
++			const data = disk ?? initial(uri).data;
++			// A compare against disk must not rebase an unsaved buffer.
++			if (!workspace.textDocuments.some(doc => doc.isDirty && doc.uri.toString() === uri.toString())) {
++				bases.set(uri.query, { version: version(data), missing: !disk });
++			}
++			return data;
++		},
++		writeFile: async (uri, data) => {
++			const path = editPath(uri);
++			await kept.get(uri.query);
++			const restored = context.workspaceState.get<string>(backupKey(uri));
++			const base = bases.get(uri.query) ?? (restored ? { version: restored, missing: false } : undefined);
++			const result = base && await storeEdit(path, data, base);
++			if (result === 'busy') {
++				throw FileSystemError.Unavailable(l10n.t('Another window is saving this review copy. Try saving again.'));
++			}
++			if (result !== 'saved') {
++				throw FileSystemError.Unavailable(l10n.t('The saved review copy changed or its previous contents could not be verified. Use Save As to keep your changes, then reopen the stack.'));
++			}
++			bases.set(uri.query, { version: version(data), missing: false });
 +			changes.fire([{ type: FileChangeType.Changed, uri }]);
 +		},
 +		readDirectory: () => [],
@@ -851,16 +977,16 @@ index 0000000000000000000000000000000000000000..9d24e5dc3aa1c49a3ddc73c1b0839590
 +				return;
 +			}
 +			const { repo, layers, history } = stack;
-+			const saved = new Set(await fs.readdir(edits).catch(() => []));
++			const revisionId = revisionIds(root || repo, layers);
 +			const fileUri = async (path: string, text: string | undefined, key: string, writable: boolean) => {
 +				if (text === undefined) {
 +					return undefined;
 +				}
-+				const query = createHash('sha256').update(JSON.stringify([root || repo, path, key, writable])).digest('hex');
++				const query = revisionId(path, key, writable);
 +				const uri = Uri.from({ scheme: writable ? scheme : baseScheme, path: '/' + path, query });
 +				const name = uri.toString();
 +				if (!files.has(name)) {
-+					files.set(name, writable && saved.has(query) ? await readEdit(query) : { data: Buffer.from(text), writable, mtime: Date.now() });
++					files.set(name, { data: Buffer.from(text), mtime: Date.now() });
 +					for (const note of notes.filter(n => n.uri === name)) {
 +						threads.set(controller.createCommentThread(uri, new Range(note.start, 0, note.end, 0), note.messages.map(makeComment)), note);
 +					}
@@ -916,6 +1042,52 @@ index 0000000000000000000000000000000000000000..9d24e5dc3aa1c49a3ddc73c1b0839590
 +	});
 +	return Disposable.from(open, originals, provider, keep, changes, controller, reply, remove);
 +}
+diff --git a/extensions/git/src/test/peelEdits.test.ts b/extensions/git/src/test/peelEdits.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..1fae7540006e8ccd09836ffea0dc04e651fe85a3
+--- /dev/null
++++ b/extensions/git/src/test/peelEdits.test.ts
+@@ -0,0 +1,40 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++
++import * as assert from 'assert';
++import { promises as fs } from 'fs';
++import { tmpdir } from 'os';
++import { join } from 'path';
++import { revisionIds, storeEdit, version } from '../peelEdits';
++
++suite('Stack review copies', () => {
++	test('a stale save or late backup cannot replace a same-size edit', async () => {
++		const dir = await fs.mkdtemp(join(tmpdir(), 'peel-'));
++		try {
++			const path = join(dir, 'copy');
++			const original = Buffer.from('base');
++			const first = { version: version(original), missing: true };
++			assert.strictEqual(await storeEdit(path, original, first, true), 'saved');
++			const read = { ...first, missing: false };
++			const results = await Promise.all(['left', 'also'].map(value => storeEdit(path, Buffer.from(value), read)));
++			assert.strictEqual(results.filter(r => r === 'saved').length, 1);
++			assert.strictEqual(await storeEdit(path, original, first, true), 'conflict');
++			assert.strictEqual(await storeEdit(path, Buffer.from('late'), read), 'conflict');
++			assert.strictEqual(await fs.readFile(path, 'utf8'), results[0] === 'saved' ? 'left' : 'also');
++		} finally {
++			await fs.rm(dir, { recursive: true, force: true });
++		}
++	});
++
++	test('a file touched in just one layer still belongs to the entire ordered stack', () => {
++		const a = { id: '1', title: 'First', base: 'a', head: 'b' };
++		const b = { id: '2', title: 'Other file', base: 'b', head: 'c' };
++		const key = (layers: typeof a[]) => revisionIds('repo', layers)('a.ts', a.base + a.head, true);
++		assert.notStrictEqual(key([a]), key([a, b]));
++		assert.notStrictEqual(key([a, b]), key([b, a]));
++		assert.strictEqual(key([a]), key([{ ...a, title: 'Retitled' }]));
++	});
++});
 diff --git a/extensions/git/src/test/peelGitHub.test.ts b/extensions/git/src/test/peelGitHub.test.ts
 new file mode 100644
 index 0000000000000000000000000000000000000000..cecf29044da137b5b5c11daaac803e72e4a1c555
