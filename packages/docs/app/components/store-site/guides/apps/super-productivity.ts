@@ -79,6 +79,54 @@ export const superProductivity: AppGuide = {
   takeaway:
     "**Switch to Super Productivity if you bill by the hour, overfill your days or work mostly at one computer.** Stay with Todoist if you add tasks from your phone all day, or share projects with other people.",
   original: "todoist",
+  stories: [
+    {
+      kind: "story",
+      id: "plan-a-day",
+      heading: "Will it stop you planning too much?",
+      blocks: [
+        {
+          text: [
+            "**It can, if you’re honest with your estimates.** The planner adds up the time you’ve given each task, so nine hours of work in an eight-hour day is plain to see before you start. A task without an estimate isn’t counted, and that’s the easiest way to fool yourself.",
+          ],
+        },
+        {
+          text: [
+            "Todoist asks for less. You can list what’s due without guessing how long it takes, but giving tasks a length there needs Pro.",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
+      id: "track-time",
+      heading: "Is it useful if you bill by the hour?",
+      blocks: [
+        {
+          text: [
+            "**Yes, that’s where it has the edge over Todoist.** The timer is built in, according to Super Productivity’s guide, so the task and the hours stay in one place. In Todoist, you’d add the Toggl Track browser extension and an account for it, and it works only in Todoist’s web app.",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
+      id: "use-on-a-phone",
+      heading: "Can you use it from your phone?",
+      blocks: [
+        {
+          text: [
+            "**Choose Todoist if your phone is where you add most tasks.** Super Productivity has phone apps, but you set up syncing on each device yourself. Its guide says an iPhone picks up a reminder set on another device only after you open the app, so it can arrive too late.",
+          ],
+        },
+        {
+          text: [
+            "The Agent-Native version keeps your tasks on one computer and can’t connect to a sync service. Get the full version from its maker if you want your phone to match.",
+          ],
+        },
+      ],
+    },
+  ],
   studies: {},
   questions: [
     [

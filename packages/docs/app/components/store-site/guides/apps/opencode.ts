@@ -63,7 +63,7 @@ export const opencode: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, and it’s the best reason to switch. One developer changes models to fit the task or when a plan runs low. **Check which model is selected before you send any code.**",
+            "**Yes, and it’s the best reason to switch.** One developer changes models to fit the task or when a plan runs low, so a limit on one plan doesn’t stop their day. Check which model is selected before you send any code.",
           ],
         },
         {
@@ -129,7 +129,7 @@ export const opencode: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. OpenCode’s desktop app lists jobs down the side or gives each one a tab. Claude Code’s terminal view groups them by which ones need an answer. **Give each job its own copy of the project** so two jobs don’t change the same file.",
+            "**Yes, but Claude Code can do it too, so it isn’t a reason to switch.** OpenCode’s desktop app lists jobs down the side or gives each one a tab. Claude Code’s terminal view groups them by which ones need an answer, which helps when several finish at once.",
           ],
         },
         {
@@ -157,7 +157,7 @@ export const opencode: AppGuide = {
         },
         {
           text: [
-            "**Check where each job will edit files.** Both desktop apps support isolated project copies, and Claude Code’s terminal view typically creates a separate copy for new background jobs in a Git repository.",
+            "**Give each job its own copy of the project** so two of them don’t change the same file. Both desktop apps support that, and Claude Code’s terminal view typically makes the copy for you when a new background job starts in a Git repository.",
           ],
         },
       ],

@@ -94,7 +94,7 @@ export const vikunja: AppGuide = {
       kind: "images",
       id: "sharing-in-vikunja",
       heading: "Can I share a project in Vikunja?",
-      body: "Yes. **You can share with a person, with a team, or by a link that works without an account.** You decide whether each one can only look or can add tasks too. This comes from Vikunja’s guide, because we haven’t shared a project ourselves. You can put a password on a link, and deleting the link ends access for everyone who has it. You can also give a task to someone by name. Todoist shares for free too, with up to five people in each of five personal projects, and five team projects on top. Vikunja makes sense when you outgrow that, or want the tasks on your own server, where sharing is free for any number of people. On its paid hosting, the €4 plan shares only by link. Sharing between accounts starts at €10 a month for up to five people.",
+      body: "**Yes, but Todoist’s free sharing may already be enough.** Todoist lets up to five people into each of five personal projects, with five team projects on top. Vikunja makes sense when you outgrow that, or want the tasks on your own server, where sharing is free for any number of people.\n\nVikunja’s guide says you can share with a person, with a team, or by a link that works without an account. You decide whether each one can only look or can add tasks too, and you can put a password on a link or delete it to end access. We haven’t shared a project ourselves.\n\n**Check the plan if you’d use its paid hosting.** The €4 plan shares only by link. Sharing between accounts starts at €10 a month for up to five people.",
       images: [],
       credit: [
         {
@@ -115,7 +115,7 @@ export const vikunja: AppGuide = {
       kind: "images",
       id: "timeline-in-vikunja",
       heading: "Can Vikunja show my tasks on a timeline?",
-      body: "Yes. **Every project can be a list, a board, a table or a timeline, and you switch with one click.** On the timeline, called Gantt in Vikunja, each task is a bar from its start to its end. Vikunja’s guide says you can drag a bar to change its dates. There’s no calendar inside Vikunja, though people have asked for one. Todoist has a calendar, but only on its paid plans.",
+      body: "**Yes, and you don’t have to pay for it.** Every project can be a list, a board, a table or a timeline, and you switch with one click. On the timeline, called Gantt in Vikunja, each task is a bar from its start to its end. Vikunja’s guide says you can drag a bar to change its dates. If you think in weeks and months, note that there’s no calendar inside Vikunja. Todoist has one, but only on its paid plans.",
       images: [
         {
           label: "Vikunja, an exhibition on a timeline",
@@ -142,7 +142,7 @@ export const vikunja: AppGuide = {
       kind: "images",
       id: "repeating-in-vikunja",
       heading: "Can Vikunja repeat tasks and remind me?",
-      body: "Yes, with simpler rules than Todoist’s. **Type “every 2 weeks” or “next monday at 10:00” into a new task, and Vikunja sets the repeat or the date.** You can type its label and priority there too. Check the due date on a repeating task, because “every 2 weeks” also sets it to today. Vikunja’s guide says a task can repeat on the same day each month, but rules like the third Friday of each month aren’t supported yet.\n\nYou can add several reminders to a task for free, according to the guide. They appear in the app. For email reminders, you turn them on in your settings, and the server has to be set up to send email. Vikunja says its Android test version reminds you on your phone too. In Todoist, a separate reminder for one task needs a paid plan.",
+      body: "**Fine for “every 2 weeks”, but not for “every third Friday”.** Type a repeat or a date into a new task, along with its label and priority, and Vikunja sets them. Check the due date afterwards, because “every 2 weeks” also sets it to today. Vikunja’s guide says a task can repeat on the same day each month, but more complicated rules aren’t supported yet. Stay with Todoist if you rely on those.\n\n**Reminders are free, but email takes setup.** You can add several to a task, according to the guide, and they appear in the app. For email, the server has to be set up to send it. Vikunja says its Android test version reminds you on your phone too. In Todoist, a separate reminder for one task needs a paid plan.",
       images: [
         {
           label: "Vikunja, a repeating task",

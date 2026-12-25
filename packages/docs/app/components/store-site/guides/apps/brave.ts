@@ -10,7 +10,7 @@ export const brave: AppGuide = {
   description:
     "Brave suits Chrome users who want built-in ad blocking and access to the Chrome Web Store. Keep Chrome if you rely on Google to sync your devices.",
   intro:
-    "Brave promises to block third-party ads while letting you keep your Chrome extensions. What happens to the passwords and open tabs you’ve been sharing through your Google Account?",
+    "Brave offers Chrome users built-in ad blocking, but to share tabs and passwords with your phone through Brave Sync you’ll need Brave on both devices.",
   performance: browserPerformance.summary,
   edition:
     "December 2026 · Brave 1.101.67 for Mac · Based on documentation, plus our speed test of 1.101.68",
@@ -27,9 +27,9 @@ export const brave: AppGuide = {
     },
   ],
   headline: "What can I keep from Chrome?",
-  body: "**You can keep your Chrome extensions.** Brave also offers familiar ways to organize your tabs, from named groups to a sidebar.",
+  body: "**Your tab groups can look much the same in Brave.** As in Chrome, you can name a group, move your tabs to a sidebar or put two pages side by side.",
   result:
-    "Brave says extensions install directly from the Chrome Web Store, so you may not need to look for replacements.",
+    "Brave says you can install extensions from the Chrome Web Store. Try the ones you rely on before you move your whole setup.",
   snag: "Brave won’t sync your passwords or tabs through your Google Account. It uses its own sync service.",
   notes: {
     "chrome-web-store-extensions":
@@ -50,7 +50,7 @@ export const brave: AppGuide = {
   },
   comparison: "Features",
   tradeoff:
-    "Brave offers Chrome Web Store extensions and built-in ad blocking. To share passwords and open tabs with your phone, you’ll need Brave there too.",
+    "**The biggest difference is what happens before you install an ad blocker.** Chrome filters out the most intrusive ads. Brave says Shields blocks third-party ads and trackers by default.",
   compatibility: {
     heading: "Moving over from Chrome",
     table: {
@@ -156,7 +156,7 @@ export const brave: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. **There’s nothing to install.** Brave says Shields blocks third-party ads and trackers from the start. Click the lion in the address bar to see what it’s doing on the page you’re reading.",
+            "**There’s nothing extra to install.** Brave says Shields blocks third-party ads and trackers by default. Click the lion in the address bar to see what it blocked on the page you’re reading. You may still see ads on Brave’s own start page.",
           ],
         },
         {
@@ -186,7 +186,7 @@ export const brave: AppGuide = {
         },
         {
           text: [
-            "You may meet more checks that you’re human. One person writes, ",
+            "One Brave user noticed more interruptions while browsing. They wrote, ",
             {
               text: "“Many websites that didn't show me those captchas and Cloudflare protection layers now have started to pop up on a regular basis.”",
               href: "https://news.ycombinator.com/item?id=44597599",
@@ -229,7 +229,7 @@ export const brave: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. **You can switch between a sidebar and the familiar row at the top.** You can also name groups of tabs and put two pages side by side.",
+            "**You can try a sidebar without giving up the top row for good.** Brave lets you switch back. Chrome offers both layouts too, so vertical tabs alone are a poor reason to move.",
           ],
         },
         {
@@ -266,7 +266,7 @@ export const brave: AppGuide = {
     ],
     [
       "Will my Chrome extensions work?",
-      "They should. Brave says you can install them from the Chrome Web Store, and it supplies its own copy of uBlock Origin. We haven’t tested them, so check the ones you need for work.",
+      "**You can install them from the Chrome Web Store, according to Brave.** We didn’t test individual extensions. Check the ones you use for work, especially your password manager.",
       "Brave’s comparison with Chrome",
       "https://brave.com/compare/chrome-vs-brave/",
     ],
@@ -325,7 +325,7 @@ export const brave: AppGuide = {
   ],
   verdict: {
     intro:
-      "Brave has familiar tab groups and the same extension store as Chrome. **You can block third-party ads without installing a thing.** Before you switch, check how you’ll get to your saved passwords, especially on your phone.",
+      "**Brave is worth trying if you want fewer ads and like the way Chrome works.** Before you make it your default, open a page on your computer and see if you can pick up where you left off on your phone. Signing in to Google alone won’t do it.",
     good: [
       "**Ad blocking is on from the start.** Brave says Shields blocks third-party ads and trackers without any setup.",
       "**You can still use the full uBlock Origin.** Chrome no longer runs it, while Brave keeps its own copy in extension settings for finer control alongside the Chrome Web Store.",

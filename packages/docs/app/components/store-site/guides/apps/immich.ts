@@ -116,7 +116,7 @@ export const immich: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, according to Immich’s guides. Give a face a name to find photos of that person. **For a scene, try a short description** like “sunrise on the beach”. On supported phones, Google’s Ask Photos can also answer questions like “Where did we eat in Lisbon?”",
+            "**Yes for people and scenes, but Google Photos answers harder questions.** Immich’s guides say you can name a face to find photos of that person, or try a short description like “sunrise on the beach”. On supported phones, Google’s Ask Photos can also answer questions like “Where did we eat in Lisbon?”",
           ],
         },
         {
@@ -139,7 +139,7 @@ export const immich: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, on iPhone and Android, according to Immich's backup guide. Pick the albums you want, leave out the ones you don’t and turn on backup. New photos go up when you open the app and now and then in the background, over Wi-Fi unless you change it. **iPhones decide when background apps may run**, and some Android phones stop them to save battery, so open Immich every so often, especially after a trip.",
+            "**Yes, but don’t assume last night’s photos are safe.** Immich’s backup guide says new photos go up when you open the app and now and then in the background, over Wi-Fi unless you change it. iPhones decide when background apps may run, and some Android phones stop them to save battery. Open Immich every so often, especially after a trip and before you clear space on your phone. You choose which albums to back up.",
           ],
         },
         {
@@ -162,7 +162,7 @@ export const immich: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, according to Immich's sharing guide. People with an account on your server can add their own photos to an album. For everyone else, make a link with a password and an end date. You can let guests upload through it, which is off unless you allow it. **The catch is that everyone opening the link needs a way to reach your server**, and setting that up safely takes some know-how. Google Photos lets you send a link without running a server.",
+            "**Easy with people on your server, harder with everyone else.** Immich’s sharing guide says people with an account can add their own photos to an album. For anyone else, you make a link with a password and an end date, and you can let them upload through it. They still need a way to reach your server, and setting that up safely takes some know-how. If you mostly send albums to relatives, Google Photos is simpler, because there’s no server to run.",
           ],
         },
         {

@@ -13,13 +13,13 @@ export const gridcraft: AppGuide = {
   edition:
     "Reviewed December 2026 · GridCraft 0.20.0 · Compared with Microsoft Excel for Mac",
   intro:
-    "If you’re thinking of leaving Excel, the worry is probably one particular workbook. Here’s what GridCraft does with formulas, PivotTables, charts, macros and big files, and where Excel still differs.",
+    "GridCraft gives you a familiar spreadsheet for free. If you send workbooks back to people who use Excel, what will they see when they open your copy?",
   choice: "A free, open-source alternative to Excel",
   reason:
     "GridCraft keeps Excel’s layout and saves Excel files, so there’s little to relearn. It’s a young app that can’t run Excel macros, refresh Power Query or let two people edit at once.",
   verdict: {
     intro:
-      "GridCraft is a free spreadsheet for Mac, Windows, Linux and the browser, with a layout familiar to Excel users. Your files stay on your own computer. Excel still has the edge for shared workbooks and polished reports. Agent-Native installs the web version, which runs in one window and downloads a copy when you save. We timed the separate Mac app.",
+      "**GridCraft suits a budget you keep yourself.** Sharing a finished report is riskier. A PivotTable we saved in the Mac app came back to Excel with the right totals but without its dollar signs. Agent-Native installs the web version, which downloads a copy when you save. We timed the separate Mac app.",
     good: [
       "**You can start working right away.** The tabs, the Name Box and the formula bar are in their Excel places, so most of what you know still applies.",
       "**It aims well past adding up a column.** A PivotTable in GridCraft’s Mac app gave the same totals as Excel’s. The documentation also lists Flash Fill to finish a column for you, and Goal Seek to work backward from an answer.",
@@ -36,7 +36,7 @@ export const gridcraft: AppGuide = {
   headline: "How much of your Excel habit carries over to GridCraft?",
   body: "**Conditional Formatting is right where Excel users expect it.** Files stay on your computer, and there’s no Copilot or OneDrive.",
   result:
-    "A simple sales summary feels familiar too. A PivotTable in GridCraft’s Mac app gave the same totals by region and month as Excel’s.",
+    "The ribbon sits above the formula bar, with the sheet tabs along the bottom. The surprise comes when you open a carefully formatted report.",
   snag: "Fonts are the first thing you may notice. GridCraft often shows a substitute, so text gets wider and a narrow column can fill with # signs. Try widening the column before you change the value. The font list can also miss fonts you’ve installed.",
   comparison: "Features",
   tradeoff:
@@ -73,7 +73,7 @@ export const gridcraft: AppGuide = {
         },
         {
           text: [
-            "Settings outside the US need care. One person reports that GridCraft can ignore regional settings when reading numbers and dates stored as text, **without any warning**. A German 107,689 becomes more than a hundred thousand instead of a hundred and seven, and 1/4 becomes January 4 instead of April 1. Formula names work in English only, so type SUM, not SUMME.",
+            "**Check numbers and dates stored as text.** One person reported that GridCraft could ignore regional settings without warning. With a German decimal comma, 107,689 means 107.689. GridCraft read it as a number a thousand times as large. It also read 1/4 as January 4 instead of April 1. Formula names work only in English, so use SUM even if you normally type SUMME.",
           ],
         },
       ],
@@ -87,26 +87,6 @@ export const gridcraft: AppGuide = {
         {
           text: "the report on European numbers and dates",
           href: "https://github.com/storytold/gridcraft/issues/889",
-        },
-        ".",
-      ],
-    },
-    {
-      kind: "story",
-      id: "filters",
-      heading: "Is it safe to sort and filter in GridCraft?",
-      blocks: [
-        {
-          text: [
-            "Looking is safe. Deleting isn’t. If you filter a list and delete the rows you can see, **GridCraft 0.20.0 also deletes the hidden rows in between**, according to its makers. Excel leaves those alone. Until that’s fixed, clear the filter before you delete anything. Sorting from the filter menu can do nothing at all, so check the order before you rely on it.",
-          ],
-        },
-      ],
-      credit: [
-        "Source: ",
-        {
-          text: "the known problems GridCraft’s makers list for this version",
-          href: "https://github.com/storytold/gridcraft/issues/4903",
         },
         ".",
       ],
@@ -173,11 +153,11 @@ export const gridcraft: AppGuide = {
     {
       kind: "story",
       id: "charts",
-      heading: "Will your Excel charts survive in GridCraft?",
+      heading: "Can you make charts for a client in GridCraft?",
       blocks: [
         {
           text: [
-            "Everyday column, line and pie charts work, and GridCraft’s documentation also lists treemaps, funnels and waterfalls. **You can’t set where an axis starts and ends, or add error bars.** If a chart is going in front of a client, check the labels and finish it in Excel.",
+            "**Fine for your own numbers, but finish client charts in Excel.** Everyday column, line and pie charts work, and GridCraft’s documentation also lists treemaps, funnels and waterfalls. You can’t set where an axis starts and ends, or add error bars, so two charts meant to be compared may not share a scale.",
           ],
         },
         {
@@ -208,7 +188,7 @@ export const gridcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**GridCraft can’t run Excel macros.** Its command-line tool kept the macros in the files we edited. GridCraft’s documentation says it can record simple macros of its own. If you rely on Excel macros, keep the original workbook and run them in Excel.",
+            "**Keep Excel if a macro does part of your work.** GridCraft’s documentation says it can record simple macros of its own, but it can’t run Excel’s. Its command-line tool kept Excel macros in the files we edited. We don’t know whether the web or desktop app would keep them.",
           ],
         },
       ],
@@ -233,7 +213,7 @@ export const gridcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "Sometimes. One person opened a sheet with 8.4 million filled cells. But GridCraft’s makers warn that **large or formula-heavy files can take minutes or fail to open**. The size on disk won’t tell you much. A 74 MB workbook was refused because one sheet unpacks to over 512 MB, while a 100 MB one opened. Try your biggest file before you plan a move around it.",
+            "**Don’t count on it until you’ve tried your own.** GridCraft’s makers warn that large or formula-heavy files can take minutes or fail to open, and the size on disk won’t tell you much. A 74 MB workbook was refused because one sheet unpacks to over 512 MB, while a 100 MB one opened. One person did open a sheet with 8.4 million filled cells. Try your biggest file before you plan a move around it.",
           ],
         },
       ],
@@ -306,7 +286,7 @@ export const gridcraft: AppGuide = {
     },
   },
   takeaway:
-    "**Switch to GridCraft if the spreadsheets are yours.** A household budget, a stock list or a project tracker will feel familiar on day one, and you can stop paying for Excel. Try the workbooks you already have first. Of the 20 we tried, only six kept our edit and looked right in both apps. Keep a backup and check that the copy you saved has your latest changes.\n\n**Stay with Excel if other people depend on the file.** That means macros, Power Query, several editors, very large workbooks, and anything you send back and forth with people on Excel. If you’re in between, try GridCraft on copies of your five most important workbooks and check them in Excel before you cancel.\n\n**Look at LibreOffice Calc too.** It covers more of what Excel does, including some support for Excel macros. GridCraft’s advantage is that it looks and works more like Excel.",
+    "**Choose GridCraft for a new spreadsheet you’ll manage yourself.** A household budget or a project tracker will feel familiar. If you’re bringing an existing workbook, edit a copy and open it in Excel before you switch. Check the figures and the layout.\n\n**Keep Excel for shared reports.** If a colleague refreshes a query, runs a macro or edits the same file while you work, GridCraft leaves a gap in that routine. Try your largest workbook before making a decision, too.\n\n**Consider LibreOffice Calc if you need some support for Excel macros.** GridCraft has the more familiar layout for someone coming from Excel.",
   feedback:
     "GridCraft’s user feedback sources are listed with its reports. Bug reports and its makers’ own Reddit community don’t count, because each leans one way.",
   method: [
@@ -353,6 +333,12 @@ export const gridcraft: AppGuide = {
       "Both apps calculate everyday formulas. XLOOKUP found the same price in GridCraft’s Mac app and Excel.",
   },
   questions: [
+    [
+      "Is it safe to delete rows in a filtered list?",
+      "**Clear the filter first.** GridCraft’s makers say version 0.20.0 also deletes hidden rows between the ones you select. Excel leaves them alone. If you sort from GridCraft’s filter menu, check the order afterward. Sometimes it doesn’t change.",
+      "Known problems in GridCraft 0.20.0",
+      "https://github.com/storytold/gridcraft/issues/4903",
+    ],
     [
       "Does GridCraft turn codes into dates?",
       "**Sometimes.** In our test of the web version, 0.20.0, 1-2 became a date, MAR1 stayed as text and 00123 lost its zeros. Starting with an apostrophe kept 1-2 and 00123 as typed. When we opened a CSV file with the same codes, GridCraft changed 1-2 and 00123 again.",

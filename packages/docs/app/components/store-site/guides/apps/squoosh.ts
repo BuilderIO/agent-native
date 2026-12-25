@@ -97,7 +97,7 @@ export const squoosh: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. **Choose OxiPNG to keep the background transparent.** JPEG can’t store transparency. If you turn on Reduce palette, check the edges and colors before you save.",
+            "**Yes, as long as you save it as a PNG.** Choose OxiPNG, because JPEG can’t store transparency. If you turn on Reduce palette to save more space, check the edges and colors first, especially around a logo or soft shadow.",
           ],
         },
       ],
@@ -109,7 +109,7 @@ export const squoosh: AppGuide = {
       blocks: [
         {
           text: [
-            "Not on its own. Batch shrinking is where TinyPNG pulls ahead: 20 pictures a session for free. **The free Compress multiple images mod works in Agent-Native.** Open several photos, check each one and save them together. It saves JPEGs only, so do everything else one by one.",
+            "**Not on its own, so use TinyPNG for a folder of pictures.** TinyPNG takes 20 a session for free. The free Compress multiple images mod narrows the gap in Agent-Native: open several photos, check each one and save them together. It saves JPEGs only, so do everything else one by one.",
           ],
         },
         {
