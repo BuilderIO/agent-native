@@ -1857,7 +1857,7 @@ for (const file of [
     maker: "SoundCraft 0.21.0",
     href: "https://github.com/storytold/soundcraft",
     suffix:
-      ", Agent-Native web edition, with our Select alternates mod (the Strum chords command also appears in the Event menu), using the built-in Midnight Groove demo project. We trimmed static pauses and added the pointer.",
+      " (MIT or Apache-2.0), Agent-Native web edition, with our Select alternates mod (the Strum chords command also appears in the Event menu), using the built-in Midnight Groove demo project. We trimmed pauses and added the pointer.",
   });
 }
 for (const file of [
@@ -1869,43 +1869,7 @@ for (const file of [
     maker: "SoundCraft 0.21.0",
     href: "https://github.com/storytold/soundcraft",
     suffix:
-      ", Agent-Native web edition, with our Strum chords mod (the Select alternates command also appears in the Event menu), using the built-in Midnight Groove demo project. We trimmed static pauses and added the pointer.",
-  });
-}
-for (const file of [
-  "/store-preview/mods/designcraft-size-cover.mp4",
-  "/store-preview/mods/designcraft-size-cover-result.webp",
-]) {
-  credits.set(file, {
-    prefix: "Recorded in ",
-    maker: "DesignCraft 0.22.0",
-    href: "https://github.com/storytold/designcraft",
-    suffix:
-      ", Agent-Native web edition, with our Size cover mod (the Weigh copies command also appears in the Layout menu), using the built-in Quarterly Spring Issue sample magazine. We trimmed static pauses and added the pointer.",
-  });
-}
-for (const file of [
-  "/store-preview/mods/designcraft-weigh-copies.mp4",
-  "/store-preview/mods/designcraft-weigh-copies-result.webp",
-]) {
-  credits.set(file, {
-    prefix: "Recorded in ",
-    maker: "DesignCraft 0.22.0",
-    href: "https://github.com/storytold/designcraft",
-    suffix:
-      ", Agent-Native web edition, with our Weigh copies mod (the Size cover command also appears in the Layout menu), using the built-in Quarterly Spring Issue sample magazine. We trimmed static pauses and added the pointer.",
-  });
-}
-for (const file of [
-  "/store-preview/mods/syncthing-test-ignores.mp4",
-  "/store-preview/mods/syncthing-test-ignores-result.webp",
-]) {
-  credits.set(file, {
-    prefix: "Recorded in ",
-    maker: "Syncthing 2.2.0",
-    href: "https://github.com/syncthing/syncthing",
-    suffix:
-      " (MPL-2.0) with our Test ignores mod, using a sample folder and ignore patterns we made for this example. We added the pointer.",
+      " (MIT or Apache-2.0), Agent-Native web edition, with our Strum chords mod (the Select alternates command also appears in the Event menu), using the built-in Midnight Groove demo project. We trimmed pauses and added the pointer.",
   });
 }
 
