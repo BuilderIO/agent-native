@@ -164,6 +164,8 @@ const esES = {
     cliSkills: "Habilidades del agente",
     macApp: "App para Mac.",
     ownBuild: "Nuestra propia compilación con mods.",
+    ownBuildPointer:
+      "Nuestra propia compilación con mods. El puntero del clip se dibujó después y sigue el movimiento del ratón real.",
     testServer:
       "El servidor completo de Immich, configurado por nosotros para hacer pruebas. Algunas fechas son inventadas.",
     fullComparison: "Leer la comparación completa",

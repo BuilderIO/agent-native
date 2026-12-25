@@ -11,8 +11,8 @@ import type { App } from "./store-content";
 
 export type AppPicture = Omit<GuideSlide, "caption" | "clip"> & {
   clip?: Omit<StudyClip, "caption">;
-  /** Said with the credits: the picture shows our own build with mods, the Mac app when Get installs the web edition, or a full server. */
-  note?: "ownBuild" | "macApp" | "testServer";
+  /** Said with the credits: our own build with mods (ownBuildPointer also says the clip pointer was drawn in), the Mac app when Get installs the web edition, or a full server. */
+  note?: "ownBuild" | "ownBuildPointer" | "macApp" | "testServer";
   /** Opens the gallery, ahead of the listing pictures. */
   lead?: boolean;
 };
@@ -27,7 +27,7 @@ export type AppPicture = Omit<GuideSlide, "caption" | "clip"> & {
 const pictures: Record<string, AppPicture[]> = {
   figcraft: [
     { ...clipSlide(figcraftCards), note: "ownBuild" },
-    { ...clipSlide(figcraftResize), note: "ownBuild" },
+    { ...clipSlide(figcraftResize), note: "ownBuildPointer" },
   ],
   compositor: [
     {
@@ -301,7 +301,7 @@ const pictures: Record<string, AppPicture[]> = {
   materialcraft: [
     {
       note: "macApp",
-      src: "/store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp",
+      src: "/store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp?v=273cd3dbfc",
       width: 1628,
       height: 1350,
       alt: "A glazed green tile in MaterialCraft, with its connected blocks at the top, the tile on a rounded cube and one of its images below",

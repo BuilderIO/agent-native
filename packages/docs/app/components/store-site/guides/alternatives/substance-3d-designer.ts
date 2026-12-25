@@ -143,7 +143,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
       bad: "**Check fine detail at the size you need.** Dirt 4 gave us an error at 1024 pixels with MaterialCraft’s Mac command-line tool. Try a smaller pattern before committing to a large surface.",
       slides: [
         {
-          src: "/store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp",
+          src: "/store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp?v=273cd3dbfc",
           alt: "A glazed green tile in MaterialCraft, with its connected blocks at the top, the tile on a rounded cube and one of its images below",
           caption: "This is MaterialCraft 0.5.0 on Mac.",
         },

@@ -163,6 +163,8 @@ const ptBR = {
     cliSkills: "Habilidades do agente",
     macApp: "App para Mac.",
     ownBuild: "Nossa própria compilação com mods.",
+    ownBuildPointer:
+      "Nossa própria compilação com mods. O ponteiro do clipe foi desenhado depois e segue o movimento do mouse real.",
     testServer:
       "O servidor completo do Immich, configurado por nós para testes. Algumas datas são inventadas.",
     fullComparison: "Ler a comparação completa",

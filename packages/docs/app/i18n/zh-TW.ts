@@ -123,6 +123,8 @@ const messages = {
     cliSkills: "代理技能",
     macApp: "Mac 版應用。",
     ownBuild: "我們自行建置並加入模組的版本。",
+    ownBuildPointer:
+      "我們自行建置並加入模組的版本。片段中的指標是後製畫上的，會跟著真實滑鼠移動。",
     testServer: "我們為測試架設的完整版 Immich 伺服器。部分日期是虛構的。",
     fullComparison: "查看完整比較",
     modsIntro: "你可以透過模組新增功能，或改變應用程式的外觀和操作方式。",

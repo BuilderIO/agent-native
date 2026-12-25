@@ -163,6 +163,8 @@ const deDE = {
     cliSkills: "Agenten-Skills",
     macApp: "Mac-App.",
     ownBuild: "Unser eigener Build mit Mods.",
+    ownBuildPointer:
+      "Unser eigener Build mit Mods. Der Mauszeiger im Clip wurde nachträglich eingezeichnet und folgt der echten Maus.",
     testServer:
       "Der vollständige Immich-Server, von uns zum Testen eingerichtet. Einige Datumsangaben sind erfunden.",
     fullComparison: "Vollständigen Vergleich lesen",

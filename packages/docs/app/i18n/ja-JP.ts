@@ -155,6 +155,8 @@ const jaJP = {
     cliSkills: "エージェントスキル",
     macApp: "Mac版アプリ。",
     ownBuild: "MODを加えた独自ビルドです。",
+    ownBuildPointer:
+      "MODを加えた独自ビルドです。クリップ内のポインターは後から描き加えたもので、実際のマウスの動きに沿っています。",
     testServer:
       "テスト用に用意した、全機能版のImmichサーバーです。日付の一部は架空のものです。",
     fullComparison: "詳しい比較を見る",

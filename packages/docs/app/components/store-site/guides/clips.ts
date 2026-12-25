@@ -80,11 +80,12 @@ export const figcraftCards: StudyClip = {
 };
 
 export const figcraftResize: StudyClip = {
-  src: "/store-preview/guides/figcraft/figcraft-resize-clip.mp4?v=5ac47b5c8b",
+  src: "/store-preview/guides/figcraft/figcraft-resize-clip.mp4?v=0c1ecb3038",
   poster:
-    "/store-preview/guides/figcraft/figcraft-resize-clip.webp?v=ff5a0aab64",
+    "/store-preview/guides/figcraft/figcraft-resize-clip.webp?v=05491a5af7",
   width: 1280,
   height: 800,
-  alt: "FigCraft with a dark red page called Red hour and a painting of a red evening sky over a river. The pointer pulls a corner of the painting until it sits behind the headline, then pulls it back.",
-  caption: "This is our own build with mods in it, not an untouched download.",
+  alt: "FigCraft with a dark red page called Red hour and a painting of a red evening sky over a river. The pointer drags the corner of the painting until it sits behind the headline, then drags it back.",
+  caption:
+    "Pull one corner and the painting grows behind the headline in FigCraft.",
 };

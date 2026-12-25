@@ -463,6 +463,7 @@ it("opens FigCraft on one picture at a time, with its credits at the bottom", as
   expect(cardsLine).toContain("store.ownBuild");
   const resizeLine = lines.find((line) => line.startsWith("3/5"));
   expect(resizeLine).toContain("Cleveland Museum of Art");
-  expect(resizeLine).toContain("store.ownBuild");
+  expect(resizeLine).toContain("store.ownBuildPointer");
+  expect(cardsLine).not.toContain("store.ownBuildPointer");
   screen.getByRole("link", { name: "Read our FigCraft review" });
 });

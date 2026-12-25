@@ -197,7 +197,7 @@ export const chatgptAlternatives: AlternativesGuide = {
             "Jan’s own model writes a packing list on a Mac mini, with its thinking step turned off.",
         },
         {
-          src: "/store-preview/guides/chatgpt/models-jan.webp",
+          src: "/store-preview/guides/chatgpt/models-jan.webp?v=73ffce97ed",
           width: 1552,
           height: 1012,
           alt: "Jan’s Hub with three of its own models to download, their sizes, and one of them opened out to more versions",

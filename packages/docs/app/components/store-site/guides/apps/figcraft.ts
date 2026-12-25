@@ -103,7 +103,7 @@ export const figcraft: AppGuide = {
       ". We haven’t tried them.",
     ],
     [
-      "FigCraft Red hour picture: This is our own build with mods in it, not an untouched download.",
+      "Red hour clip: This is our own build with mods in it, not an untouched download. The pointer was drawn in and follows the real mouse.",
     ],
   ],
   original: "figma",
