@@ -183,7 +183,7 @@ else
   # Trunk's offline flag also applies to Cargo. Fetch locked dependencies first.
   (
     cd "apps/$app-web"
-    cargo fetch --locked --target wasm32-unknown-unknown
+    cargo fetch --locked
     PATH="$work/bin:$PATH" "$work/bin/trunk" build --release --offline
   )
   dist=dist/web
