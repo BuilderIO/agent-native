@@ -13,6 +13,7 @@ import {
   galleryMarkdown,
   inlineMarkdown,
   pointsMarkdown,
+  priceMarkdown,
   studyMarkdown,
 } from "../components/store-site/guides/markdown";
 import type { AppGuide } from "../components/store-site/guides/types";
@@ -34,6 +35,8 @@ import { developmentMarkdown } from "../components/store-site/store-development"
 import { withoutQuickTasks } from "../components/store-site/store-fieldwork";
 import { psdNote } from "../components/store-site/store-file-fidelity";
 import type { guideScore as scoreGuide } from "../components/store-site/store-file-results";
+import { modIntro } from "../components/store-site/store-mod-ideas";
+import { modsForApp } from "../components/store-site/store-mods-data";
 import {
   labels,
   evidenceUrl,
@@ -300,8 +303,7 @@ export function buildReviewPages(
       ...(trials.length ? [dataDate("performance")] : []),
       "## " + reviewCopy.cost,
       ...grid.apps.map((name) => {
-        const price = editorPrice(name);
-        return `[${name} · ${price.label}](${price.url}) ${price.note}`;
+        return priceMarkdown(name, editorPrice(name), canonical.origin);
       }),
       "## " + reviewCopy.voice,
       feedbackMeaning,
@@ -329,6 +331,9 @@ export function buildReviewPages(
             review.activity,
             developmentMarkdown([review.name, original.name]).join("\n"),
           ]
+        : []),
+      ...(modsForApp(review.id).length
+        ? ["## Mods", modIntro(review.id, review.name)]
         : []),
       "## Would we switch?",
       review.takeaway,

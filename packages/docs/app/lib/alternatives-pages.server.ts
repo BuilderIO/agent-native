@@ -25,6 +25,7 @@ import {
   fileTableMarkdown,
   galleryMarkdown,
   pointsMarkdown,
+  priceMarkdown,
   studyMarkdown,
 } from "../components/store-site/guides/markdown";
 import type { AppReviewText } from "../components/store-site/guides/types";
@@ -909,9 +910,11 @@ export function buildAlternativesPages(
                   return price
                     ? [
                         "- " +
-                          link(name + " · " + price.label, price.url) +
-                          " " +
-                          price.note,
+                          priceMarkdown(
+                            name,
+                            price,
+                            "https://www.agent-native.com",
+                          ),
                       ]
                     : [];
                 }),
