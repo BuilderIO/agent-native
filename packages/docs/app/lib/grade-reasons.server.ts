@@ -275,8 +275,7 @@ export const gradeReasons: Partial<
   "alternatives/audition": {
     "Adobe Audition": {
       Performance: {
-        sentence:
-          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
       Development: {
@@ -287,8 +286,7 @@ export const gradeReasons: Partial<
     },
     SoundCraft: {
       Performance: {
-        sentence:
-          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
       "User feedback": {
@@ -299,8 +297,7 @@ export const gradeReasons: Partial<
     },
     Audacity: {
       Performance: {
-        sentence:
-          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
     },
@@ -2506,8 +2503,7 @@ export const gradeReasons: Partial<
   "reviews/audacity": {
     "Adobe Audition": {
       Performance: {
-        sentence:
-          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
       Development: {
@@ -2518,8 +2514,7 @@ export const gradeReasons: Partial<
     },
     Audacity: {
       Performance: {
-        sentence:
-          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
     },
@@ -3865,8 +3860,7 @@ export const gradeReasons: Partial<
   "reviews/soundcraft": {
     "Adobe Audition": {
       Performance: {
-        sentence:
-          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
       Development: {
@@ -3877,8 +3871,7 @@ export const gradeReasons: Partial<
     },
     SoundCraft: {
       Performance: {
-        sentence:
-          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
       "User feedback": {
