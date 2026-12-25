@@ -27,9 +27,9 @@ retaining upstream `LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE`,
   `browser_saves()` / `Files::save` path instead of calling
   `ask_file(PickRequest::save(...))` (which `BrowserFiles::pick` rejects with
   `Picked::Unavailable` on the web):
-  - **File > Export** (all 13 formats, including PDF and PNG) and \*\*File > Print
-    > Or save a copy in another format\*\*, avoiding name collisions with the open
-    > document when exporting a copy in the same format.
+  - **File > Export** (all 13 formats, including PDF and PNG) and
+    **File > Print > Or save a copy in another format**, avoiding name
+    collisions with the open document when exporting a copy in the same format.
   - **File > Print > Save these pages as PDF…** (`print_pdf_dialog`) and the
     `file.printPdf` command on the web, reading the active Print page settings
     (`self.print.settings`) rather than the stale `self.ui.print` default.
