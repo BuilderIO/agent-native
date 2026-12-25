@@ -415,8 +415,8 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   expect(fig.indexOf('id="interface"')).toBeGreaterThan(0);
   // oracle-change: The picture-only .fig test is gone. The section returns with the guide’s own compatibility text.
   expect(fig).not.toContain("% diff");
-  // oracle-change: Figma’s A for its own format waits with the Compatibility column until an alternative is graded.
-  expect(fig).not.toContain(".fig is Figma’s own format");
+  // oracle-change: The Compatibility column shows even when only Figma has a grade, which says that it sets the standard.
+  expect(fig).toContain(".fig is Figma’s own format");
   expect(fig).not.toMatch(/(FigCraft|OpenPencil) · Compatibility · [A-D]/);
 });
 

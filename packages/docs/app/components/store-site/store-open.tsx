@@ -6,6 +6,7 @@ import { isLinuxOnly, isReleased, pauseReason } from "./store-content";
 import { storeDestination, type StoreTarget } from "./store-destination";
 import { modDetail } from "./store-mod-details";
 import { installCommand } from "./store-mod-hosts";
+import { modTarget } from "./store-mod-ideas";
 import { mods } from "./store-mods-data";
 import { StoreSetup } from "./store-setup";
 import {
@@ -94,52 +95,11 @@ export function StoreActions({
   );
 }
 
-// Desktop's Make a mod accepts source-editable editors and T3 Code.
-// Other catalog entries can install packaged mods but need the app picker.
-const modEditors = new Set([
-  "actual-budget",
-  "opendaw",
-  "figcraft",
-  "photocraft",
-  "pdfcraft",
-  "deckcraft",
-  "wordcraft",
-  "designcraft",
-  "cadcraft",
-  "filmcraft",
-  "soundcraft",
-  "materialcraft",
-  "effectcraft",
-  "gridcraft",
-  "notecraft",
-  "mailcraft",
-  "vectorcraft",
-  "lightcraft",
-  "solidcraft",
-  "texturecraft",
-  "excalidraw",
-  "squoosh",
-  "super-productivity",
-  "hyperframes",
-  "posthog",
-  "opencode",
-  "openpencil",
-  "opendesign",
-  "openslide",
-  "presenton",
-  "pireel",
-  "jspaint",
-  "univer",
-  "t3",
-]);
-
 export function MakeModAction({ appId }: { appId: string }) {
   const t = useT();
   const mobile = useMobileDevice();
   const path = useStorePath();
-  const target = modEditors.has(appId)
-    ? storeDestination({ type: "app", id: appId })
-    : undefined;
+  const target = modTarget(appId);
   const hash = target?.hash ?? "";
   if (!isReleased(appId)) return null;
   return (

@@ -742,34 +742,16 @@ export function gradeNotesMarkdown({
     .join("\n\n");
 }
 
-/**
- * Names the grades only the original has. A hidden compatibility grade still
- * counts toward the original’s Overall, so the note says by how much.
- */
-function leadOnlyNote(
-  { name, overall, pending, cells }: ProductGrades,
-  alone: readonly string[],
-) {
-  const note = `Only ${name} has ${alone.length > 1 ? "" : "a "}${listed(lower(alone))} ${alone.length > 1 ? "grades" : "grade"}.`;
-  const files = cells.at(1);
-  if (!alone.includes("Compatibility") || files?.value == null) return note;
-  const letter = overall !== null && !pending;
-  const points = files.standard ? "100" : display(files.value);
-  if (alone.length > 1)
-    return letter
-      ? `${note} Its compatibility counts as ${points} toward its overall grade.`
-      : note;
-  if (files.standard)
-    return letter
-      ? `${note} It sets the standard, so it counts as ${points} toward its overall grade.`
-      : `Only ${name} has a compatibility grade, because it sets the standard for its own files.`;
-  return letter
-    ? `${note} Its ${points} out of 100 counts toward its overall grade.`
-    : note;
-}
+/** Names the grades only the original has. */
+const leadOnlyNote = ({ name }: ProductGrades, alone: readonly string[]) =>
+  `Only ${name} has ${alone.length > 1 ? "" : "a "}${listed(lower(alone))} ${alone.length > 1 ? "grades" : "grade"}.`;
 
-/** These columns stay while they’re empty. Every app is due both grades. */
-const alwaysShown = ["Features", "Development"];
+/** A file count without a letter, such as “9 of 12”. Its note opens with it. */
+export const fileTally = ({ value, note }: GradeValue) =>
+  value == null ? /^\d+ of \d+(?= )/.exec(note ?? "")?.[0] : undefined;
+
+/** These columns stay while they’re empty, wherever they apply. */
+const alwaysShown = ["Features", "Compatibility", "Development"];
 /** The original’s own grade is enough to show these. */
 const withOriginal = ["Overall", "User feedback"];
 
@@ -855,13 +837,17 @@ export type GradeTextCopy = {
 };
 
 export function gradeText(
-  { reason, value, applies, gone, standard, range }: GradeValue,
+  item: GradeValue,
   copy?: GradeTextCopy,
 ) {
-  if (value == null && reason)
-    return copy
+  const { reason, value, applies, gone, standard, range } = item;
+  if (value == null && reason) {
+    const status = copy
       ? copy.statusLabel(reason.status)
       : gradeStatusLabel(reason.status);
+    const tally = fileTally(item);
+    return tally ? tally + " · " + status : status;
+  }
   return value == null
     ? gone
       ? (copy?.discontinued ?? discontinued)

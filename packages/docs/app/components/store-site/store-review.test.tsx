@@ -161,9 +161,9 @@ it.each(reviews)(
       listed,
     );
     // oracle-change: The review explains mods in its own words.
-    expect(html.includes("Mods change how an app looks or works.")).toBe(
-      listed,
-    );
+    // oracle-change: Steve asked for an introduction about this app instead of mods in general.
+    expect(html.includes("Mods change how an app looks or works.")).toBe(false);
+    if (listed) expect(shown).toContain(review.name);
     const md = buildReviewPages(guideScore, siteUrl).find(
       (r) => r.path === review.path,
     )?.markdown;

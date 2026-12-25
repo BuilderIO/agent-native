@@ -188,11 +188,10 @@ it("keeps app links and visible switching advice in the generated guides", async
       .filter((id) => sections.some((section) => section === id));
     expect(ids).toEqual(sections);
   }
-  // oracle-change: The step-by-step studies follow the feature table, before compatibility.
+  // oracle-change: Compatibility comes right after the feature table, and the step-by-step studies follow it.
   for (const id of ["color-adjustments", "template-test"]) {
     const position = html.indexOf('id="' + id + '"');
-    expect(position).toBeGreaterThan(html.indexOf('id="matrix"'));
-    expect(position).toBeLessThan(html.indexOf('id="file-compatibility"'));
+    expect(position).toBeGreaterThan(html.indexOf('id="file-compatibility"'));
   }
   // oracle-change: Mods link to their own pages.
   expect(html).toContain("/apps/mods/photocraft-history-wipe/");
@@ -759,10 +758,10 @@ it.each(["capcut", "google-photos"])(
     expect(bare || firstAction < hero).toBe(true);
     expect(hero).toBeLessThan(table);
     expect(html.slice(hero, table)).not.toContain("optional Zoom clicks mod");
-    // oracle-change: A single app has Get in its own section too, like every other app.
+    // oracle-change: A single app has Get in its own section and beside its free price. The CapCut guide also links to it from “Make your own mod”.
     expect(
       html.split("/download/#store=app/" + app.toLowerCase()),
-    ).toHaveLength(3);
+    ).toHaveLength(slug === "capcut" ? 5 : 4);
   },
 );
 
@@ -899,13 +898,17 @@ it("gives every English comparison a table and sourced questions that start clos
         ),
       ],
       ["Features", true],
-      ...(["Compatibility", "Performance"] as const).map(
-        (label, i) =>
-          [
-            label,
-            grades.some(({ cells }) => cells[i + 1]?.value != null),
-          ] as const,
-      ),
+      // oracle-change: Compatibility stays without a grade too, wherever the apps open files or projects.
+      [
+        "Compatibility",
+        [originalValues(page.originalScores), ...grades].some(
+          ({ cells }) => cells[1]?.applies !== false,
+        ),
+      ],
+      [
+        "Performance",
+        grades.some(({ cells }) => cells[2]?.value != null),
+      ],
       // oracle-change: User feedback shows only with a grade, the original’s included. The counts are further down.
       [
         "User feedback",
