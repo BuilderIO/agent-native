@@ -580,7 +580,11 @@ function OverallPanel({
                 {value === null ? (
                   gradeText({ value, reason })
                 ) : (
-                  <Grade value={value} standard={Boolean(standard)} />
+                  <Grade
+                    value={value}
+                    field={label}
+                    standard={Boolean(standard)}
+                  />
                 )}
               </td>
             </tr>
@@ -803,6 +807,7 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
                 ) : (
                   <Grade
                     value={value}
+                    field={label}
                     standard={Boolean(standard)}
                     range={range}
                   />

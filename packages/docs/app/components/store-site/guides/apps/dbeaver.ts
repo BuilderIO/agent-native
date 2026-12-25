@@ -48,7 +48,7 @@ export const dbeaver: AppGuide = {
   ],
   originalLead: "/store-preview/guides/dbeaver/query-datagrip.webp",
   headline: "How does DBeaver feel next to DataGrip and TablePlus?",
-  body: "**Your tables are on the left, your SQL is on top and the answer is below.** The difference is most obvious next to TablePlus. DBeaver gives the editor and the results grid separate rows of buttons.",
+  body: "**You can keep your query and its results in view together.** DBeaver gives each its own controls, so the window feels busier than TablePlus.",
   result:
     "The diagram is a good place to start. Follow the line from bookings to tickets and you can see which columns to use in a join.",
   snag: "If you usually turn the result into a chart, TablePlus puts that option beside the grid. DBeaver reserves charts of query results for its paid editions.",

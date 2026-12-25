@@ -38,7 +38,7 @@ export const datagripAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "DataGrip **feels like a code editor that knows your database**. Your tables sit on the left, your query fills the middle, and suggestions drop down as you type. It’s made for people who write a lot of SQL, and it can feel like too much app if you only look things up.",
+        "DataGrip **feels like a code editor that knows your database**, made for people who write a lot of SQL. It can feel like too much app if you only look things up.",
       good: [
         "**It suggests columns as you type.** Start a condition and DataGrip offers matching names from your tables. JetBrains says it can also fill in a join when a foreign key connects the tables.",
         "**You can check a rename before you make it.** JetBrains’ guide shows how to review the places that use a column name and leave individual references alone.",
@@ -152,7 +152,7 @@ export const datagripAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**The daily routine is familiar on a Mac.** Your tables sit on the left, your SQL goes above the results and you can edit a row in place. DBeaver puts more buttons around that work than DataGrip does.",
+          "**The daily routine is familiar on a Mac**, and you can edit a row in place. DBeaver puts more buttons around that work than DataGrip does.",
         good: [
           "**You can work across files with SQL.** One DBeaver user describes connecting to DuckDB to join CSV and Excel files as if they were tables.",
           "**A diagram helps you find the right tables.** Follow the links from bookings to tickets before you write a join. You can see which columns connect them.",
@@ -160,7 +160,7 @@ export const datagripAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**The window gets busy.** Toolbars surround the editor and the results. If you only want a list of tables, try Simple view, covered in the questions below.",
-          "**Free comparisons stop at structure.** DBeaver’s guide says Community can list differences between schemas. Comparing the rows in two whole tables takes Enterprise or Ultimate.",
+          "**Free comparisons stop at structure.** Community can list differences between schemas. Comparing the rows in two whole tables takes Enterprise or Ultimate.",
           "**A rename leaves saved SQL behind.** DataGrip lists the queries that use a column before you rename it. We found no equivalent list in DBeaver, so search your saved SQL for the old name after a rename.",
         ],
         quotes: [
@@ -208,7 +208,7 @@ export const datagripAlternatives: AlternativesGuide = {
           },
           {
             q: "Can free DBeaver compare two databases?",
-            a: "DBeaver’s guide says Community can show how the tables and columns differ. Generating a script to make the structures match or comparing the data in two whole tables requires Enterprise or Ultimate.",
+            a: "Community can show how the tables and columns differ. Generating a script to make the structures match or comparing the data in two whole tables requires Enterprise or Ultimate.",
             sources: [
               [
                 "DBeaver’s free comparison",
@@ -226,7 +226,7 @@ export const datagripAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I make DBeaver less cluttered?",
-            a: "DBeaver’s guide shows how to simplify the list of tables for each connection. Right-click the database and choose Customize view, then Simple, to shorten the list. You can also hide toolbar buttons.",
+            a: "Simple view shortens the table list for each connection. You can also hide toolbar buttons.",
             sources: [
               [
                 "DBeaver’s simple view",
@@ -258,7 +258,7 @@ export const datagripAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**DbGate keeps your tables, your query and the results in one window, in a free edition you can use at paid work.** Table editing with a SQL preview, a diagram of your tables and imports and exports are all in it.",
+          "**DbGate keeps tables, query and results together in a free edition you can use at paid work.** Table editing with a SQL preview, a diagram of your tables and imports and exports are all in it.",
         good: [
           "**MongoDB is free.** DbGate lists MongoDB, DuckDB and Firebird among the databases its free edition supports, where DBeaver keeps MongoDB for paid editions.",
           "**You can check a change before it runs.** Held edits sit in a change list, and DbGate previews the SQL script before you save.",

@@ -22,7 +22,7 @@ export const comfyui: AppGuide = {
     {
       src: "/store-preview/apps/comfyui-butterfly-2.webp",
       alt: "ComfyUI’s resize step beside the smaller butterfly photo",
-      caption: "No AI model is used here.",
+      caption: "Starter resize workflow; no AI model is used here.",
       width: 2880,
       height: 1800,
     },
@@ -54,7 +54,7 @@ export const comfyui: AppGuide = {
           app: "ComfyUI PNG with workflow",
           cells: [
             { status: "unknown", text: "Documented, not tested" },
-            "ComfyUI’s guide says dragging a workflow PNG onto the canvas restores its steps if you still have the source photos, models and add-ons.",
+            "Dragging a workflow PNG onto the canvas restores its steps, as long as you still have the source photos, models and add-ons.",
           ],
         },
         {

@@ -37,7 +37,7 @@ export const googleCalendarAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Google Calendar is a grid of colored blocks, one color for each calendar you keep. Click an empty hour, type a name and it’s booked. You can lay your family’s calendar over your own and see the clash before you agree to anything.",
+        "Google Calendar overlays several calendars — your family’s beside your own, say — so you can see the clash before you agree to anything.",
       good: [
         "**A household can run on it.** Make a calendar, share it, and everyone sees the dentist and the school play. One person says it “works way better” than what they used before.",
         "**It gets your attention.** Reminders pop up on your phone and computer.",

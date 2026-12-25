@@ -10,7 +10,7 @@ export const lightroom: GuideData = {
         id: "open-raw-photos",
         name: "Open RAW photos from your camera",
         values: ["verified", "partial", "verified"],
-        note: "In LightCraft's web edition, version 0.23.0, we tried RAW photos from nine Canon, Nikon, Sony and Fujifilm cameras, one at a time. All five photos up to 42 megapixels exported at full size. Batch exports with a 42-megapixel RAW photo crashed in 6 of 8 tries, and every export of a single RAW photo of 45 megapixels or more crashed. Our edits were still there when we opened it again. LightCraft's Mac app, version 0.23.0, opened our Canon RAW photos. Its makers say LightCraft handles most Canon, Nikon, Sony, Fujifilm and Panasonic files; compressed Olympus and OM System files, Nikon's High Efficiency files and uncompressed files from a few Nikons open only as the JPEG preview saved inside, so you can't edit the full RAW. darktable's makers say it supports most modern cameras, and all 20 RAW photos we tried in it opened, from Canon, Nikon, Sony and Fujifilm cameras. Check yours on the makers' list before you move a shoot.",
+        note: "In LightCraft's web edition, version 0.23.0, all five individual photos up to 42 megapixels exported at full size. Batch exports with a 42-megapixel RAW photo crashed in 6 of 8 tries, and every export of a single RAW photo of 45 megapixels or more crashed. Edits were still there on reopening. LightCraft's Mac app, version 0.23.0, opened our Canon RAW photos. Its makers say LightCraft handles most Canon, Nikon, Sony, Fujifilm and Panasonic files; compressed Olympus and OM System files, Nikon's High Efficiency files and uncompressed files from a few Nikons open only as the JPEG preview saved inside, so you can't edit the full RAW. darktable's makers say it supports most modern cameras, and all 20 RAW photos tried in it opened, from Canon, Nikon, Sony and Fujifilm cameras. Check yours on the makers' list before you move a shoot.",
         sources: [
           "https://helpx.adobe.com/camera-raw/desktop/dng-and-file-formats/camera-raw-plug-supported-cameras.html",
           "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/raw-parity.md",
@@ -89,7 +89,7 @@ export const lightroom: GuideData = {
         id: "ratings-and-flags",
         name: "Star ratings and flags",
         values: ["verified", "verified", "verified"],
-        note: "Rate your favorites and reject the misses in any of the three. We tried this in Lightroom and LightCraft for Mac, where some shortcut keys differ. darktable gives each photo zero to five stars and a reject mark, and you can filter the library by rating.",
+        note: "Rate your favorites and reject the misses in any of the three. Some shortcut keys differ between Lightroom and LightCraft for Mac. darktable gives each photo zero to five stars and a reject mark, and you can filter the library by rating.",
         sources: [
           "https://helpx.adobe.com/lightroom/desktop/organize-photos/organize-photos.html",
           "https://github.com/storytold/lightcraft/tree/v0.23.0#readme",

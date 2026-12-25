@@ -32,7 +32,7 @@ export const memos: AppGuide = {
   originalLead: "/store-preview/guides/apple-notes/notes-checklist-photo.webp",
   verdict: {
     intro:
-      "Memos is a stream of short notes with checklists and tags, free to run on a computer or server you look after. The tradeoff is that upkeep. We also found no way to import Apple Notes, and one user reported that people they shared a checklist with couldn’t tick off items.",
+      "Memos is a stream of short notes with checklists and tags, free to run on a computer or server you look after. We found no way to import Apple Notes, and one user reported that people they shared a checklist with couldn’t tick off items.",
     good: [
       "**Keep a recipe and its shopping list together.** A note can hold a checklist, a table and pictures.",
       "**Narrow a search with tags.** Add #dinner to a recipe, then search within that tag for an ingredient.",

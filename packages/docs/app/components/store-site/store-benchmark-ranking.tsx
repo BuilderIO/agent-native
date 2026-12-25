@@ -461,11 +461,11 @@ function Row({
                       : gradeStatusLabel(reason?.status ?? text.counted)}
                   </span>
                 ) : (
-                  <Grade value={value} />
+                  <Grade value={value} field={field} />
                 )}
               </GradeLink>
             ) : value !== null ? (
-              <Grade value={value} />
+              <Grade value={value} field={field} />
             ) : i === 1 && r.compares ? (
               <span className={fine}>{missingFileLabel}</span>
             ) : field === development ? (

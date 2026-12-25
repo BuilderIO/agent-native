@@ -321,7 +321,7 @@ export const zettlr: AppGuide = {
     "export-pdf":
       "Zettlr’s guide says it makes a simple PDF on its own. A print layout usually requires LaTeX.",
     themes:
-      "On Linux we tried Zettlr’s dark mode, the Bielefeld theme and our own style rules.",
+      "On Linux, dark mode, the Bielefeld theme and custom style rules were tried.",
     phone: "Both are for computers only.",
     "mac-check": "",
     footnotes: "",

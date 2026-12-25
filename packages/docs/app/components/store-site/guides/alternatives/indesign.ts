@@ -14,7 +14,7 @@ export const indesignAlternatives: AlternativesGuide = {
   ],
   lead: "Your menu needs a new price, but your InDesign subscription has expired. **Scribus** and **DesignCraft** are both free. Which one can open your old layout, and can either still send the job to the printer?",
   overview:
-    "Scribus’s makers recommend its stable version for almost all production work. DesignCraft’s makers still call theirs pre-alpha. Scribus can’t open .indd files. In version 1.6.3, 19 of the 20 layouts we tried in InDesign’s exchange format, IDML, arrived with mistakes or empty. DesignCraft can open InDesign files, but a heading can disappear if the original font is missing. Neither app can save an .indd file.",
+    "Scribus’s makers recommend its stable version for almost all production work. DesignCraft’s makers still call theirs pre-alpha. Scribus can’t open .indd files. 19 of 20 layouts in InDesign’s exchange format, IDML, arrived with mistakes or empty. DesignCraft’s command-line tool opened InDesign files, but a missing font could cost you a heading. Neither app can save an .indd file.",
   original: {
     intro:
       "The professional standard for books, magazines, catalogs and anything else with many pages going to print.",
@@ -121,21 +121,21 @@ export const indesignAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Scribus gives you pages, frames and styles in a traditional desktop window. Its makers recommend the stable version for almost all production work. We made the newsletter in the pictures with it and opened 20 InDesign layouts. The rest comes from its makers’ manual and feature list.",
+          "Scribus’s makers recommend the stable version for almost all production work. We used Scribus for the pictured newsletter and opened 20 IDML layouts. Other features come from the makers’ manual and feature list.",
         good: [
           "**It’s free, and so is its code.** Its files are plain text too, so your layouts aren’t locked in.",
           "**It’s built for the printer.** Its makers list the three common PDF types for printers (PDF/X-1a, PDF/X-3 and PDF/X-4) and a check for problems before you export. Collect for Output gathers the layout, linked pictures and fonts in one folder.",
           "**The everyday layout tools are there.** Its feature list has pages you design once and reuse, text styles, tables with merged cells, text that flows from frame to frame and a table of contents.",
         ],
         bad: [
-          "**Expect to repair your InDesign layouts.** Scribus can’t open .indd files, so export IDML from InDesign first. We opened 20 IDML layouts in Scribus 1.6.3 with their fonts installed, and only a one-page book cover came in without mistakes. Fifteen showed text in the wrong font, four had shapes turned red, and one was empty.",
+          "**Expect to repair your InDesign layouts.** Scribus can’t open .indd files, so export IDML from InDesign first. With fonts installed, only 1 of 20 IDML layouts came in without mistakes: a one-page book cover. Fifteen showed text in the wrong font, four had shapes turned red, and one was empty.",
           "**It can’t save a layout for InDesign.** It has its own .sla format and can’t save IDML either. If a client needs an editable InDesign file back, don’t switch for that job.",
           "**Sharing means sending files.** Its feature list has no review links or online teamwork. Send a PDF for comments.",
         ],
         questions: [
           {
             q: "Can Scribus open my InDesign files?",
-            a: "Not .indd files. In InDesign, export the layout as IDML and open that in Scribus. Expect repairs: only one of the 20 layouts we tried in version 1.6.3 came in without mistakes. Compare every page with a PDF from InDesign before you change anything.",
+            a: "Not .indd files. In InDesign, export the layout as IDML and open that in Scribus. Expect repairs: only 1 of 20 layouts came in without mistakes. Compare every page with a PDF from InDesign before you change anything.",
             sources: [
               [
                 "Scribus’s manual on InDesign files",
@@ -205,9 +205,9 @@ export const indesignAlternatives: AlternativesGuide = {
         intro:
           "We tried DesignCraft’s 0.22.0 web edition, which Get installs. We opened .indd files with its 0.23.0 command-line tool.",
         good: [
-          "**You can reopen an old layout without renewing InDesign.** DesignCraft’s command-line tool opened all three layouts we tried without their fonts, though each lost some text.",
+          "**You can reopen an old layout without renewing InDesign.** DesignCraft’s command-line tool opened all three layouts we tried without their fonts. Each lost text.",
           "**Text flows from one frame to the next.** Add a line in the first frame in the web edition and its last line moves into the second frame.",
-          "**You can make an ebook with a linked table of contents.** In the 0.22.0 web edition, both our chapters appeared in the contents after we set the heading style to h1, checked Split Document and split the book by export tags. DesignCraft’s guide also lists editable PowerPoint slides.",
+          "**You can make an ebook with a linked table of contents.** In the web edition, both chapters appeared in the contents with headings set to h1, Split Document checked, and the book split by export tags. DesignCraft’s guide also lists editable PowerPoint slides.",
         ],
         bad: [
           "**A missing font can cost you a heading.** Without its fonts, a leaflet lost three headings in the command-line tool. Compare every page with a PDF from InDesign.",

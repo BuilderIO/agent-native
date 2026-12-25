@@ -41,8 +41,7 @@ export const manusAlternatives: AlternativesGuide = {
       },
     ],
     review: {
-      intro:
-        "Manus’s guide shows how to watch its browser as it gathers material for a report. You can also leave and come back for the result.",
+      intro: "",
       good: [
         "**You can edit the numbers behind a chart.** Manus says the PowerPoint mode it introduced in beta keeps chart data in the slide deck.",
         "**You can step in when it gets stuck.** Manus says you can take over its browser if a site asks for a code or a human check.",
@@ -60,6 +59,12 @@ export const manusAlternatives: AlternativesGuide = {
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=45302092",
         },
+        {
+          kind: "bad",
+          text: "Of course Manus has a wrapper around this w some token system, but it ends up being expensive",
+          source: "Hacker News, 2026",
+          url: "https://news.ycombinator.com/item?id=49260781",
+        },
       ],
       link: ["Visit Manus", "https://manus.im/"],
       questions: [
@@ -72,7 +77,7 @@ export const manusAlternatives: AlternativesGuide = {
         },
         {
           q: "Can you edit slides made by Manus in PowerPoint?",
-          a: "Yes. Pick PowerPoint when you start the slides, and the charts keep their data, so you can change a number and the chart follows. Manus called this mode a beta when it announced it, so check the file before you present.",
+          a: "Manus says decks made in PowerPoint mode keep the data behind charts. You can change a number in PowerPoint and the chart updates. Manus introduced this mode in beta, so check the deck before you present.",
           sources: [
             [
               "Manus on PowerPoint files",
@@ -106,7 +111,7 @@ export const manusAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Hermes Agent’s guide shows how to connect it to chat apps and put work on a schedule. It can also use a managed copy of your real browser profile, logins included, if you opt in. On the computer where it runs, it can run commands and edit files.",
+          "Hermes Agent can run commands and edit files on the computer where it runs. Its guide says it can also use a copy of your browser profile, including logins, if you opt in.",
         good: [
           "**You can run a model on your own computer.** Its makers say Hermes Agent can run open models entirely on your machine, with no account to open and no key to pay for. You can also switch to a hosted provider whenever you want.",
           "**You can ask from chat apps, on a schedule.** Its makers say you can chat with Hermes Agent from Telegram, Discord, Slack, WhatsApp, Signal or email, and schedule tasks to run automatically and deliver results back to those chats.",
@@ -114,7 +119,7 @@ export const manusAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**There is no visual slide editor like Manus’s.** Its makers’ slides skill produces a PowerPoint file on disk for you to deliver, rather than editing slides on screen in the app. You finish the deck in PowerPoint.",
-          "**Paid models charge by use.** Its makers say you need at least one model provider configured. A paid one charges for each job, including scheduled runs and helper agents, so a long job can cost a lot. A model on your own computer costs nothing after the download.",
+          "**Helpers can add to your bill.** On a pay-as-you-go model, scheduled runs and each helper’s work count toward your usage. A model running on your computer has no per-request fee.",
           "**A sleeping laptop stops it, schedules included.** A job set for 8:00 only runs if the computer is awake at 8:00. Put Hermes Agent on a machine that stays on if timed work matters.",
         ],
         questions: [
@@ -184,7 +189,7 @@ export const manusAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "OpenClaw’s guide shows how to connect the full version to WhatsApp or Telegram and set permissions for each conversation. The Agent-Native version of OpenClaw leaves out schedules and chat apps, so the phone and recurring-work points below describe the full version you would run yourself.",
+          "The phone and scheduled tasks below require the full version of OpenClaw. The Agent-Native edition leaves out chat apps and schedules.",
         good: [
           "**You can ask from your phone.** One person used OpenClaw to post a daily itinerary in a WhatsApp group on a trip.",
           "**You can edit its memory.** One user keeps OpenClaw’s notes in files they can read, change and track over time.",

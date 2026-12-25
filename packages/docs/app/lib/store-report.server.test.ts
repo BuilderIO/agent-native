@@ -145,7 +145,7 @@ it("keeps the local OpenClaw edition distinct from upstream automation and names
   ).toEqual(["verified", "partial", "verified"]);
   // oracle-change: The checked guide scores the full app and says what the Store edition leaves out.
   expect(guideData("manus")?.gridIntro).toContain(
-    "with schedules and chat apps turned off",
+    "leaves out schedules and chat apps",
   );
   // oracle-change: The checked guide compares five apps, and its export row covers watermarks and names FilmCraft's exact check.
   const watermark = storeFieldwork("en-US", "capcut")?.grid?.rows.find(

@@ -7,7 +7,7 @@ export const onlyoffice: AppGuide = {
   path: "/apps/reviews/onlyoffice/",
   title: "ONLYOFFICE review: Can it replace Microsoft Word for free?",
   description:
-    "ONLYOFFICE works in Word’s own file format, looks familiar and costs nothing on your computer. Here’s how it handles real Word files, comments and shared editing, and who should stay with Word.",
+    "ONLYOFFICE edits Word (.docx) files locally for free in a familiar tabbed interface, trading desktop mail merge, VBA macros and local version history for a lighter suite.",
   edition:
     "Reviewed December 2026 · ONLYOFFICE Desktop Editors 10.0.0 on a Mac · With reports, contracts and published Word files",
   choice: "A free, tidy word processor for everyday Word files",
@@ -15,15 +15,15 @@ export const onlyoffice: AppGuide = {
     "ONLYOFFICE works in Word’s own format, and 18 of the 22 published Word files we converted with its command-line tool kept their page count. ONLYOFFICE says you can edit together through its cloud, another service or your own server.",
   verdict: {
     intro:
-      "ONLYOFFICE works in Word’s file format, in a tidy window with tabs, and you don’t need an account to use it on your computer. It leaves out a few office jobs that Word does, and its help says live editing needs an online account or a server. Here we review its document editor, not its spreadsheets or slides.",
+      "ONLYOFFICE works in Word’s file format and you don’t need an account to use it on your computer. Its help says live editing needs an online account or a server. Here we review its document editor, not its spreadsheets or slides.",
     good: [
       "**Word files usually keep their length.** When we converted 22 published Word files to PDFs with ONLYOFFICE’s command-line tool, 18 kept the same page count as the publishers’ Word PDFs, though lines can still shift within a page. In a larger outside test, ONLYOFFICE’s server version scored higher than an older version of WordCraft, LibreOffice and GenOffice Docs.",
       "**It’s calm to work in.** Each style shows as a sample of itself, and comments and headings open from a narrow strip on the left.",
-      "**You can write together without Microsoft or Google.** ONLYOFFICE’s help says several people can type in the same document through its cloud, a service such as Nextcloud or your own server.",
+      "**You can write together without Microsoft or Google.** Co-authoring is documented through ONLYOFFICE’s cloud, Nextcloud or your own server.",
     ],
     bad: [
-      "**Working together needs a shared online document.** ONLYOFFICE’s help says you can create its own cloud from the app, and there’s a free plan with 2 GB of storage. You can also connect a service such as Nextcloud, or run a server. We didn’t try any of these. Word asks for OneDrive or SharePoint.",
-      "**Some office jobs are missing on your computer.** ONLYOFFICE’s help offers mail merge only for documents stored online. It also says ONLYOFFICE uses JavaScript for macros rather than Word’s VBA, so existing Word macros need rewriting.",
+      "**Working together needs a shared online document.** Shared editing requires ONLYOFFICE’s cloud (free up to 2 GB), Nextcloud or your own server, which we didn’t test. Word requires OneDrive or SharePoint.",
+      "**Some office jobs are missing on your computer.** Mail merge is documented only for online documents, and macros use JavaScript rather than Word’s VBA, so existing Word macros need rewriting.",
       "**Detailed styling may frustrate you.** One person says styles for single words or phrases don’t work properly. If you’re writing a thesis, test yours first. LibreOffice Writer has a built-in source list, and one person wrote a whole dissertation in it.",
     ],
   },
@@ -50,7 +50,7 @@ export const onlyoffice: AppGuide = {
   snag: "After a year of use, one person preferred ONLYOFFICE to LibreOffice but found few settings to adjust.",
   comparison: "Features",
   tradeoff:
-    "ONLYOFFICE’s help covers the everyday work: styles, contents lists, footnotes, tracked changes and PDFs. **Many of the extras are plugins or need something connected.** Citations come from Zotero or Mendeley plugins, grammar checks are a plugin too, and AI help uses an account or a model you connect yourself. The dictation plugin doesn’t work in the desktop app. Earlier versions of a document are kept only when it’s stored online. That’s fine if you want a light app and add what you need. It’s a nuisance if you expect it all to be there on the first day.",
+    "Everyday tools like styles, contents lists, footnotes, tracked changes and PDFs are built in, **while many extras require plugins or online storage.** Citations (Zotero, Mendeley) and grammar checks are plugins, AI help requires your own account or local model, dictation doesn’t work on desktop, and version history applies only to online files.",
   compatibility: {
     heading: "Can you send ONLYOFFICE files back to someone using Word?",
     table: {
@@ -82,7 +82,7 @@ export const onlyoffice: AppGuide = {
         },
       ],
     },
-    body: "When we looked inside published Word files saved from ONLYOFFICE’s desktop app, the words, tables and footnotes were still there. One person edits a résumé in both apps and sees no difference.",
+    body: "Body text, tables and footnotes stayed intact in published Word files saved from ONLYOFFICE’s desktop app, and one user reports editing a résumé in both apps without formatting changes.",
     evidence: {
       label: "How ONLYOFFICE handles tracked changes",
       href: "https://helpcenter.onlyoffice.com/docs/userguides/document-editor/collaboration/review",
@@ -95,7 +95,7 @@ export const onlyoffice: AppGuide = {
   original: "word",
   method: [
     [
-      "Word sets the standard for its own files, so we didn't measure its A for compatibility.",
+      "We assign Word an A for its own format without a separate compatibility test.",
     ],
     [
       "We took 20 Word documents published on GOV.UK, the UK government’s website. An AI agent picked the web pages for 18 of them itself, and a fixed rule picked the other two. Of the 12 that count, the agent picked 11. Both lists of pages were fixed before any app saved a copy. We later replaced three documents that contained email addresses with others from the same page lists that passed our checks. Some apps had already saved copies of those three by then, but we hadn’t opened those three in Word. A script made one small edit in each document and saved it. We used ONLYOFFICE 10.0.0’s own window. We opened the saved copies in Microsoft Word and compared their pages with the originals. Only 12 of the documents count, because the other eight use fonts that weren’t on both of our test Macs. An app needs 20 different files for a letter, so we show only the count.",
@@ -178,7 +178,7 @@ export const onlyoffice: AppGuide = {
       kind: "images",
       id: "writing-together",
       heading: "Can ONLYOFFICE replace Google Docs for writing together?",
-      body: "ONLYOFFICE says you can work together through its own cloud, a service such as Nextcloud or Dropbox, or your own server. **Its help describes two ways to see changes.** You can follow each other’s typing live or see the changes when someone saves. One person has written with others in it for a year and calls it great. In 2023 another person said an update broke the connection to their file server. We didn’t try editing together ourselves. Check the connection with your team before you switch. If you don’t want to run a server, start with ONLYOFFICE’s free cloud. If everyone already has a Google account, Google Docs is simpler.",
+      body: "ONLYOFFICE documents co-authoring through its own free cloud, Nextcloud, Dropbox or your own server, **supporting either live typing or save-to-sync updates.** One user praised a full year of team editing, while a 2023 update broke another team’s file-server connection. We didn’t test co-authoring ourselves, so verify the connection with your team before moving over.",
       images: [],
       credit: [
         "The happy year is from ",
@@ -198,7 +198,7 @@ export const onlyoffice: AppGuide = {
       kind: "images",
       id: "long-documents",
       heading: "Can ONLYOFFICE handle a thesis or a long report?",
-      body: "A report, yes. A thesis, probably. In a 336-page book we tried, a document-wide find-and-replace and a contents-list refresh **both came out right**. Its help says it numbers footnotes and sets equations, and that you can jump between sections in the Headings panel. ONLYOFFICE’s command-line tool also kept a United Nations budget at 44 pages, though text moved within them. Its help lists plugins for Zotero and Mendeley. Set yours up before you start writing. If your styles need to go down to single words and phrases, test that first, because one person couldn’t get it to work. LibreOffice Writer has a built-in source list, and one person wrote a whole dissertation in it.",
+      body: "A report, yes; a thesis, with checks first. In a 336-page book we tested, a document-wide find-and-replace and a contents-list refresh **both came out right**, and the command-line tool kept a United Nations budget at 44 pages (though text shifted within pages). Footnotes, equations, a Headings panel and Zotero/Mendeley plugins are documented. Test character-level styles first, because one user couldn’t get styles for single words or phrases to work; LibreOffice Writer has a built-in bibliography and handled a full dissertation for another user.",
       images: [
         {
           label: "ONLYOFFICE: a paper",
@@ -235,25 +235,25 @@ export const onlyoffice: AppGuide = {
     ],
     [
       "Do I need the cloud to use ONLYOFFICE?",
-      "**No.** The desktop app opens and saves files on your computer, without an account or a connection. ONLYOFFICE’s help says you need an online document to edit together, see earlier versions or run a mail merge. Its cloud has a free plan.",
+      "**No.** The desktop app opens and saves local files without an account or internet connection. Online storage (including a free cloud tier) is needed only for co-authoring, version history and mail merge.",
       "How to connect ONLYOFFICE’s cloud",
       "https://helpcenter.onlyoffice.com/desktop/connection/desktop-connect-saas.aspx",
     ],
     [
       "Will my Word macros run in ONLYOFFICE?",
-      "**No, they need rewriting.** ONLYOFFICE’s help describes macros in JavaScript, which is a different language from Word’s VBA. LibreOffice Writer can run some VBA macros, though its help says you may still have to edit them.",
+      "**No, they need rewriting.** ONLYOFFICE macros use JavaScript rather than Word’s VBA. LibreOffice Writer runs some VBA macros, though many still need edits.",
       "Macros in ONLYOFFICE",
       "https://helpcenter.onlyoffice.com/docs/userguides/document-editor/tools-and-settings/using-macros",
     ],
     [
       "Is ONLYOFFICE or LibreOffice better for Word files?",
-      "**ONLYOFFICE, if the layout matters.** With each app’s command-line tool, ONLYOFFICE kept the page count in 18 of 22 files and LibreOffice in 15. ONLYOFFICE’s server version also did better in a larger outside test. LibreOffice Writer is the better choice for mail merge on your computer, and for long documents that need a built-in source list.",
+      "**ONLYOFFICE, if layout fidelity matters.** In our command-line check, ONLYOFFICE kept page counts in 18 of 22 files versus 15 for LibreOffice, and its server version also ranked higher in a 1,000-file outside benchmark. LibreOffice Writer is stronger for local mail merge and built-in bibliography management.",
       "The outside test",
       "https://github.com/jandira-tech/neurotic_docx_bench",
     ],
     [
       "Can AI help me write in ONLYOFFICE?",
-      "**Yes, once you connect an AI service or a model on your own computer.** ONLYOFFICE’s help says its AI tools can then summarize, translate and rewrite text. An online service may charge you. We didn’t try this.",
+      "**Yes, with your own AI service or local model.** Summarizing, translating and rewriting are documented once connected, though online providers may bill you. We didn’t test this.",
       "AI in the ONLYOFFICE document editor",
       "https://helpcenter.onlyoffice.com/ai/userguides/ai-in-the-document-editor",
     ],

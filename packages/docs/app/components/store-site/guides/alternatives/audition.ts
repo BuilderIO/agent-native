@@ -48,7 +48,7 @@ export const auditionAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Audition lets you see a recording as well as hear it. Its spectral view shows when a sound occurs and which frequencies it covers. When it’s clean, you move to a second view and mix it with everything else.",
+        "Audition lets you see a recording as well as hear it: its spectral view shows when a sound occurs and which frequencies it covers, then a second view mixes the cleaned recording with everything else.",
       good: [
         "**You can pick out a beep under a voice.** In the spectral view, you can draw a box around one beep without selecting the whole word.",
         "**You can process a folder at once.** Adobe’s batch tools let you apply the same changes to a series of recordings.",
@@ -122,7 +122,7 @@ export const auditionAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Some people reach for Audacity when they just need to record something or tidy it up: you see the sound, select the bad part and fix it. A few old tools have not come back in the redesign.",
+          "Audacity is for recording something or tidying it up: see the sound, fix the bad part. A few old tools have not come back in the redesign.",
         good: [
           "**You can lower music under a voice.** The volume line on the theme can dip while the narrator speaks.",
           "**You can switch computers.** One longtime user works on Mac, Windows and Linux.",
@@ -185,15 +185,14 @@ export const auditionAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        intro:
-          "Agent-Native installs SoundCraft’s web edition. If you know Pro Tools you’ll recognize the layout: a timeline to arrange things and a mixer to balance them. If you’ve only used Audacity, all those buttons may be a shock.",
+        intro: "Agent-Native installs SoundCraft’s web edition.",
         good: [
           "**A whole episode can come together in it.** On a Mac, we used the maximizer to bring the mix of speech and music to −16 LUFS.",
           "**The voice and music can leave separately.** On a Mac, SoundCraft’s command-line tool exported them as separate files, and together they matched the full mix as it was before we made it louder.",
           "**An AI agent can work the controls.** One audio engineer found that this ran smoothly in real work.",
         ],
         bad: [
-          "**It can drop the end of a long recording.** On a Mac with version 0.21.0, our file of almost two hours lost its last 22 minutes with no warning. Compare the length as soon as you import.",
+          "**It can drop the end of a long recording.** On a Mac, version 0.21.0 silently dropped the last 22 minutes of a nearly two-hour file. Check the length after import.",
           "**Look at what’s selected before you export.** On the Mac we left one clip selected and got 20 seconds of a four-minute show.",
           "**You find out the loudness last.** It shows the number only after you export, so expect to go around a few times.",
         ],

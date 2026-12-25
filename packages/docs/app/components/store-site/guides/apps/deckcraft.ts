@@ -30,7 +30,7 @@ export const deckcraft: AppGuide = {
     intro:
       "Writing a talk in DeckCraft for Mac feels familiar from the first slide. Giving it takes more preparation, especially if you’re playing video or sharing your screen.",
     good: [
-      "**Everyday edits take little searching.** In the Mac app, click a heading to retype it or open the slide sorter to rearrange the talk.",
+      "**Everyday edits take little searching.** In the Mac app, you can edit headings in place and rearrange slides in the sorter.",
       "**Your speaking notes are in reach.** They sit just below the slide as you write, so you can move a long explanation off the screen.",
       "**There’s nothing to sign up for.** You don’t need an account or a subscription, there’s no built-in AI assistant, and the desktop app works offline on Mac, Windows and Linux.",
     ],
@@ -41,9 +41,9 @@ export const deckcraft: AppGuide = {
     ],
   },
   headline: "What is DeckCraft like if you know PowerPoint?",
-  body: "DeckCraft’s tabs have the names you know, thumbnails run down the left and notes sit under the slide. **You’ll spend your time on the deck, not on the app.**",
+  body: "**Editing a talk feels familiar if you know PowerPoint.** The bigger differences show up when you present it.",
   result:
-    "Everyday edits in DeckCraft feel like PowerPoint. Click a heading, retype it, drag a slide somewhere else.",
+    "On the Mac, we could edit headings in place and rearrange the talk in the slide sorter.",
   snag: "In DeckCraft for Mac, press Save often. It can recover work after a crash, but it doesn’t save as you go.",
   comparison: "Features",
   tradeoff:
@@ -94,7 +94,7 @@ export const deckcraft: AppGuide = {
     "Most of DeckCraft’s user reports come from its issue tracker, where people go when something breaks.",
   method: [
     [
-      "PowerPoint sets the standard for its own files, so we didn't measure its A for compatibility.",
+      "We assign PowerPoint an A for its own format without a separate compatibility test.",
     ],
     [
       "On December 23, 2026, we tried macros, changing a font and printing handouts in PowerPoint for Mac 16.118. On December 24, we added a picture and a chart there. We couldn’t confirm editing a deck together live. It counts as zero, and either answer leaves its Features letter the same.",

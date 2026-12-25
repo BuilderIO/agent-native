@@ -58,7 +58,7 @@ export const figmaAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Figma is one endless page where a whole team can draw at once. Every screen of your app sits side by side, with colored cursors moving between them. **Sending someone your work means sending a link.**",
+        "Figma puts a whole team’s screens in one shared file. **Sending someone your work means sending a link.**",
       good: [
         "**Everyone looks at the same design.** People comment on the exact button they mean, and nobody asks which version is the latest.",
         "**Change a button once and it changes everywhere.** Every copy in the file follows the original, and paid plans can share them across files. That keeps a big product looking consistent.",
@@ -142,7 +142,7 @@ export const figmaAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "One reviewer found familiar tools where Figma puts them. **You can start drawing without an account** and keep your designs on your computer.",
+          "**You can start drawing in FigCraft without an account** and keep your designs on your computer.",
         good: [
           "**You can go from sketch to handoff in one free app.** FigCraft’s documentation describes linking screens into a prototype and giving developers the sizes, colors and code.",
           "**Try a new layout without losing the old one.** FigCraft’s documentation says you can name and keep earlier versions in the same file.",
@@ -289,7 +289,7 @@ export const figmaAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Agent-Native Design, which we make, is for starting a web page or app from a description. Its documentation says an agent can turn your description into several designs, and you pick one and adjust its layers and settings. In our product pictures, those sit where Figma puts them. **It suits a new web page or app idea better than a drawer full of old Figma files.**",
+          "Agent-Native Design, which we make, is for starting a web page or app from a description. Its documentation says an agent can turn your description into several designs, and you pick one and adjust its layers and settings. **It suits a new web page or app idea better than a drawer full of old Figma files.**",
         good: [
           "**What you design already works.** Each screen is a real web page, so buttons and menus can respond, and the links between screens work when you present.",
           "**You can point at a problem and have it fixed.** Pin a comment to a button and send it to the agent, which changes that part and replies.",

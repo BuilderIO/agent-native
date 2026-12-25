@@ -186,6 +186,19 @@ it("serves every grade panel, highlight and answer in the page", async () => {
   );
 });
 
+it("starts with the good points when a review has no opening", () => {
+  const html = renderToStaticMarkup(
+    <AppReview
+      text={{ ...text([]), intro: "" }}
+      slides={[]}
+      feedbackId="reports-app"
+      actions={null}
+    />,
+  );
+  expect(html).toContain("The good");
+  expect(html).not.toMatch(/<p[^>]*><\/p>/);
+});
+
 it("keeps closed highlights in the page and out of reach", () => {
   const html = renderToStaticMarkup(
     review([quote("bad", "a"), quote("good", "b"), quote("bad", "c")]),

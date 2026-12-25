@@ -82,7 +82,7 @@ export const loomAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Cap records on your computer first. Studio Mode keeps the project local until you export a file or choose a shareable link. Instant Mode uploads as you record, so the link is ready when you stop. Cap’s code is open for anyone to read and change under licenses called AGPLv3 and MIT, and a copy you build yourself needs no paid license.",
+          "Cap records on your computer first. Studio Mode keeps the project local until you export a file or choose a shareable link; Instant Mode uploads as you record, so the link is ready when you stop. Cap’s code is open under AGPLv3 and MIT, and a copy you build yourself needs no paid license.",
         good: [
           "**Trim and tidy for free.** The free Studio editor includes trimming, splitting, blur masks and filler-word cleanup. Cap says local recordings have no time limit.",
           "**A native app for your computer.** Cap runs on Mac, Windows and Linux. A separate Chrome extension records from the browser. Its code includes an iPhone app, but its download page lists no phone download.",
@@ -145,9 +145,9 @@ export const loomAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Loom stores your recordings for you. With Clips, you connect your own storage. We based this review on Clips’ documentation, where we found no 25-video limit for connected storage.",
+          "Loom stores your recordings for you; with Clips you connect your own storage. This review is based on Clips’ documentation, which shows no 25-video limit for connected storage.",
         good: [
-          "**Trim for free.** Drag the ends of a cut on the timeline to adjust it. You can undo it, too.",
+          "**Trim for free.** Adjust the ends of a cut on the timeline, with undo.",
           "**Bring over a public Loom video.** Clips saves a copy when Loom offers a downloadable MP4. Otherwise it uses Loom’s player. We haven’t tried an import.",
         ],
         bad: [

@@ -25,7 +25,7 @@ export const lightcraft: AppGuide = {
   },
   verdict: {
     intro:
-      "LightCraft gives you Lightroom's layout on one computer, with your originals left in place and no $11.99 monthly fee. The tradeoffs are RAW colors that can differ from Lightroom’s and exports that can crash. In the web edition, version 0.23.0, all five RAW photos up to 42 megapixels exported at full size one at a time, and so did batches of 12 and 20 up to 30 megapixels. Batches with a 42-megapixel photo crashed in 6 of 8 tries, and a single photo of 45 megapixels or more crashed every time. Our edits were still there when we opened it again. The Mac app, version 0.23.0, opened our Canon RAW photos. We’ve paused Get for LightCraft until the crash is fixed.",
+      "LightCraft keeps your original photos on your computer and has no subscription fee. RAW colors can differ from Lightroom’s. **We’ve paused Get because the web edition crashed during large RAW exports.** Our edits were still there when we reopened it.",
     good: [
       "**You can check focus on two shots at once.** In LightCraft for Mac, zoom in on one photo and the other follows. You can rate your pick without leaving the comparison.",
       "**The desktop app can read Lightroom presets.** Its makers say it accepts both .xmp and .lrtemplate files. Check the color afterwards, especially if the preset needs a separate profile.",
@@ -70,7 +70,7 @@ export const lightcraft: AppGuide = {
     caption: "This is LightCraft’s web edition.",
   },
   headline: "How does LightCraft feel next to Lightroom?",
-  body: "LightCraft for Mac puts thumbnails along the bottom and the editing panels on the right. **Light, color, effects and detail follow much the same order as in Lightroom.** LightCraft’s makers still call it alpha software.",
+  body: "In LightCraft for Mac, **light, color, effects and detail follow much the same order as in Lightroom.** LightCraft’s makers still call it alpha software.",
   result:
     "In our test, LightCraft for Mac kept a five-star rating and a Pick flag after a restart. The stars also went into the exported JPEG.",
   snag: "The Pick flag stayed in the Mac app’s library. We couldn’t find it in the exported JPEG, so use stars if you want the rating in the file.",
@@ -123,7 +123,7 @@ export const lightcraft: AppGuide = {
   takeaway:
     "**Try LightCraft if you sort and edit on one computer.** Start with a copy of a finished shoot. Keep Lightroom if you edit on your phone, share web albums or need years of finished edits to look the same.",
   feedback:
-    "We compared photos and darkened a sky in Lightroom 10.1 and LightCraft 0.23.0 for Mac. We checked ratings and flags in Lightroom and LightCraft 0.22.0 for Mac. In LightCraft’s web edition, we drew a gradient over the sky on a lake photo and set Exposure to +2.34. On a JPEG of the northern lights, we set Noise Reduction to 58.",
+    "In LightCraft 0.23.0 for Mac, our Canon RAW photos opened. We compared photos and darkened a sky in Lightroom 10.1 and LightCraft 0.23.0 for Mac. We checked ratings and flags in Lightroom and LightCraft 0.22.0 for Mac. In LightCraft’s web edition, we drew a gradient over the sky on a lake photo and set Exposure to +2.34. On a JPEG of the northern lights, we set Noise Reduction to 58.",
   original: "lightroom",
   studies: {},
   credits: [

@@ -389,6 +389,7 @@ function Row({
           const text = gradeText(
             { ...item, range: undefined },
             english ? undefined : textCopy,
+            columnKeys[i],
           );
           const column = columnKeys[i] ?? "";
           const panel =
@@ -407,7 +408,12 @@ function Row({
             value == null ? (
               <span className={plain}>{text}</span>
             ) : (
-              <Grade value={value} standard={Boolean(item.standard)} bare />
+              <Grade
+                value={value}
+                field={column}
+                standard={Boolean(item.standard)}
+                bare
+              />
             );
           return (
             <td

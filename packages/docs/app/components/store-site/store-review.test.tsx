@@ -75,7 +75,7 @@ it.each(reviews)(
     expect(html.includes('href="/download/#store=app/' + review.id + '"')).toBe(
       listed && isReleased(review.id),
     );
-    expect(/Get is paused while|paused Get for/.test(shown)).toBe(
+    expect(/Get is paused while|paused Get (for|because)/.test(shown)).toBe(
       isPaused(review.id),
     );
     // oracle-change: A review can bring its own matched pair of windows.

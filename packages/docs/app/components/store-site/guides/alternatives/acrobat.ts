@@ -94,7 +94,7 @@ export const acrobatAlternatives: AlternativesGuide = {
         },
         {
           q: "Does blacking out a name in Acrobat Pro remove it everywhere?",
-          a: "**Check the hidden information too.** In our test, turning off Acrobat Pro’s cleanup left the name in hidden picture descriptions. With cleanup on, the name disappeared everywhere we checked, but 155 of 200 pages lost selectable text.",
+          a: "**Check the hidden information too.** With Acrobat Pro’s cleanup off, the name can stay in hidden picture descriptions. With cleanup on, the name disappeared everywhere we checked, but 155 of 200 pages lost selectable text.",
           sources: [
             [
               "Adobe on redaction and cleanup",
@@ -141,7 +141,7 @@ export const acrobatAlternatives: AlternativesGuide = {
           "**Long documents are easy to navigate.** Combining two PDFs with PdfCraft’s command-line tool gives each its own bookmark.",
           "**You can work offline.** PdfCraft’s desktop app doesn’t require an upload or an account.",
           "**Save made a copy in our Mac test.** PdfCraft’s web edition (0.23.2) in Agent-Native saved new copies to Downloads and left the originals unchanged. Both copies kept our page deletion, including a PDF that PdfCraft had repaired.",
-          "**You can fill in ordinary forms.** Answers we saved with PdfCraft’s command-line tool were still there when we opened the forms in another reader.",
+          "**You can fill in ordinary forms.** Answers saved with PdfCraft’s command-line tool are still there when the forms open in another reader.",
         ],
         bad: [
           "**Don’t rely on it to redact private details.** Removing a label in PdfCraft for Mac took out the entire photo. In a copy made with its command-line tool, the word survived in hidden picture descriptions even after cleanup.",
@@ -240,7 +240,7 @@ export const acrobatAlternatives: AlternativesGuide = {
         bad: [
           "**Reading a scan takes an extra plugin, and it does not run in the PDF Editor.** The scan reader its makers document belongs to Document Editor only and pulls text from a picture into a document. It does not add a searchable layer inside the PDF, so scanned PDFs stay made of pictures.",
           "**Signing is a picture, as far as its help shows.** You draw, type or upload a signature. We found no maker page about signing a PDF with a certificate or a trusted timestamp.",
-          "**A deleted page can be brought back.** In our test on 23 PDFs, every saved copy still held the complete original inside. Don’t delete a page in ONLYOFFICE to keep it secret.",
+          "**A deleted page can be brought back.** In checks on 23 PDFs, every saved copy still held the complete original inside. Don’t delete a page in ONLYOFFICE to keep it secret.",
           "**Working on a PDF together takes more setup.** Files on your computer open without an account, but shared editing needs a cloud account or your own server.",
         ],
         questions: [

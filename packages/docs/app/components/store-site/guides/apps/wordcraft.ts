@@ -48,7 +48,7 @@ export const wordcraft: AppGuide = {
     bad: [
       "**Keep your own copies.** WordCraft’s makers call it an alpha. People have reported crashes, and there’s no version history to fall back on. Save a dated copy before a big edit.",
       "**It’s for one writer at a time.** You can’t join someone in the same document, so you’d swap copies and combine the changes. Macros made in Word won’t run either. If you rely on live editing or Word macros, stay with what you have.",
-      "**Long tables can add pages.** WordCraft’s command-line tool turned a 44-page United Nations budget into a 53-page PDF. Check the page numbers in your contents list before you print.",
+      "**Long tables can add pages.** A 44-page United Nations budget became a 53-page PDF. Check the page numbers in your contents list before you print.",
     ],
   },
   headline: "Does WordCraft feel like Microsoft Word?",
@@ -71,7 +71,7 @@ export const wordcraft: AppGuide = {
           app: "Word file saved by WordCraft, reopened in Word",
           cells: [
             { status: "partial", text: "9 of 12 came back right" },
-            "We made one small edit in each of 12 GOV.UK documents with the web edition. Nine came back right in Word. In one that didn’t, a table lost its black shading, so white headings came back to Word black on white.",
+            "One small edit was made in each of 12 GOV.UK documents with the web edition. Nine came back right in Word. In one that didn’t, a table lost its black shading, so white headings came back to Word black on white.",
           ],
         },
         {
@@ -85,12 +85,12 @@ export const wordcraft: AppGuide = {
           app: "Long, table-heavy document (our PDF test)",
           cells: [
             { status: "partial", text: "44 pages became 53" },
-            "WordCraft’s command-line tool turned a 44-page United Nations budget into a 53-page PDF. Check the page numbers in your contents list.",
+            "A 44-page United Nations budget became a 53-page PDF. Check the page numbers in your contents list.",
           ],
         },
       ],
     },
-    body: "**We found the text, comments, footnotes, tables and tracked changes inside the files saved by WordCraft’s command-line tool.** The layout can still change. WordCraft replaced theme fonts with fixed ones, so changing the theme later may leave the old font in place.",
+    body: "**The text, comments, footnotes, tables and tracked changes were all found inside files saved by WordCraft’s command-line tool.** The layout can still change. WordCraft replaced theme fonts with fixed ones, so changing the theme later may leave the old font in place.",
     evidence: {
       label: "WordCraft’s own list of what it can’t do yet",
       href: "https://github.com/storytold/wordcraft/blob/main/docs/gaps.md",
@@ -106,7 +106,7 @@ export const wordcraft: AppGuide = {
       "WordCraft’s Features grade went from a B to a C because PDF export and comparing two drafts now count as partly there. PDF export worked on a short document in the Mac app, but the web edition gave us no file. Comparing two drafts needs WordCraft’s desktop app.",
     ],
     [
-      "Word sets the standard for its own files, so we didn't measure its A for compatibility.",
+      "We assign Word an A for its own format without a separate compatibility test.",
     ],
     [
       "We couldn’t verify a full year of dated releases for Word, so we removed its Development grade.",
@@ -144,7 +144,7 @@ export const wordcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Check the page breaks before you print.** For a University of Alberta library guide, the PDF from WordCraft’s command-line tool matched the original line for line. When we made PDFs with each app’s command-line tool, a budget gained nine pages in WordCraft and kept its original length in ONLYOFFICE.",
+            "**Check the page breaks before you print.** For a University of Alberta library guide, the PDF matched the original line for line. When PDFs were made with each app’s command-line tool, a budget gained nine pages in WordCraft and kept its original length in ONLYOFFICE.",
           ],
         },
       ],
@@ -240,7 +240,7 @@ export const wordcraft: AppGuide = {
     ],
     [
       "Is WordCraft safe for important documents?",
-      "**Keep a separate copy of important work.** WordCraft’s documentation says its desktop app saves recovery copies except for password-protected files. We haven’t checked recovery in the web edition that Get installs.",
+      "**Keep a separate copy of important work.** Its desktop app saves recovery copies except for password-protected files, by WordCraft’s documentation. Recovery in the web edition that Get installs is unchecked.",
       "How WordCraft recovers your work",
       "https://github.com/storytold/wordcraft/blob/main/docs/recovery.md",
     ],
@@ -279,7 +279,7 @@ export const wordcraft: AppGuide = {
     "live-coauthoring":
       "In Word, several people can type in one shared document. In WordCraft, you take turns editing copies.",
     "existing-word-macros":
-      "Desktop Word runs VBA macros. WordCraft’s documentation says it keeps them in the file but can only run its own macros.",
+      "Desktop Word runs VBA macros. They are kept in the file, by WordCraft’s documentation, but only its own macros can run.",
     "mail-merge":
       "WordCraft can make personalized letters. You’ll need Word to send the merged letters by email.",
     "ai-writing-help":
@@ -309,7 +309,7 @@ export const wordcraft: AppGuide = {
     "offline-writing":
       "The desktop editions of Word and WordCraft let you write offline.",
     "pdf-export":
-      "In our test, WordCraft’s Mac app exported a short document to PDF. In the web edition, exporting to PDF did nothing, though saving as .docx worked.",
+      "WordCraft’s Mac app exported a short document to PDF in our test. In the web edition, exporting to PDF did nothing, though saving as .docx worked.",
   },
   reports: [
     {

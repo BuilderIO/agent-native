@@ -26,7 +26,7 @@ export const notionAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Notion is a set of blocks you stack into whatever you need. A paragraph, a photo, a checklist or a whole table are all pieces you can drag around. One page might be meeting notes, and the next a calendar your team plans from. Expect to spend some time arranging before it feels like yours.",
+        "Notion is a set of blocks you stack into whatever you need. Expect to spend some time arranging before it feels like yours.",
       good: [
         "**One table can suit everybody.** Notion’s guide shows how you can work from a board while a colleague uses a calendar. You’re both editing the same entries.",
         "**You choose who can edit a page.** Notion’s sharing settings let you invite a guest to comment on a draft or give a teammate permission to edit it.",
@@ -114,7 +114,7 @@ export const notionAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "AppFlowy will look familiar if you’ve used Notion: pages down the side, a clean sheet to write on, and tables that can turn into boards. The difference is where the work lives. It stays on your computer, with no sign-in needed to start.",
+          "AppFlowy differs from Notion in where the work lives. It stays on your computer, with no sign-in needed to start.",
         good: [
           "**One list can do several jobs.** In AppFlowy we turned a table of prints into a board grouped by status. Dated tasks can go on a calendar, too.",
           "**You can take your work out one page at a time.** AppFlowy offers PDF, web page and Markdown exports. AppFlowy saved the pictures alongside the Markdown file and exported tables as CSV.",

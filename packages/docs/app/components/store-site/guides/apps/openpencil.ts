@@ -11,20 +11,20 @@ export const openpencil: AppGuide = {
   opensWithClip: true,
   title: "OpenPencil review 2027: Can it replace Figma?",
   description:
-    "OpenPencil suits people who need to check, tweak or export a Figma design. Stay with Figma if you present clickable prototypes or share a team library.",
+    "OpenPencil opens and saves local Figma (.fig) files for free across Mac, Windows, Linux and the browser, without clickable multi-screen prototypes, Figma plugins or shared team libraries.",
   intro:
-    "Someone sends you a Figma file, and all you need to do is fix the headline. OpenPencil opens it for free and saves it as a Figma file again. Can you send it back without disturbing the rest of the design?",
+    "OpenPencil edits local Figma (.fig) files without an account or conversion step, with tradeoffs in prototypes, design systems and complex layout fidelity.",
   verdict: {
     intro:
       "OpenPencil is a free design app for Mac, Windows, Linux and the browser. **It’s handy when people send you designs to check, tweak or export.** You’ll feel its limits when you present a flow or build a design system.",
     good: [
       "**There’s no conversion step.** OpenPencil works directly in Figma’s format. Use Save As to keep your changes separate from the original.",
-      "**You can work offline.** OpenPencil’s makers say you can edit a local design without signing in.",
-      "**The AI is there if you want it.** OpenPencil’s guide explains how to choose which model answers your questions. You can connect a paid AI account of your own or, in the desktop app, your ChatGPT plan. You can also leave the chat alone.",
+      "**You can work offline.** Local designs can be edited without signing in.",
+      "**Optional bring-your-own AI.** Supports your own paid AI key or, in the desktop app, an existing ChatGPT plan (untested), or you can leave AI chat off.",
     ],
     bad: [
-      "**Clients can’t click through your design.** There’s no way to link one screen to the next yet. Its makers say menus and switches can work in a preview, and that you can present slides, but neither walks someone through an app. FigCraft and Figma can both play a prototype.",
-      "**Check complex designs before handing them back.** OpenPencil’s guide warns that text, colors and parts of components can change even if you didn’t edit them.",
+      "**Clients can’t click through multi-screen flows.** Screen-to-screen prototype links aren’t supported yet. Single components like menus or switches can respond in preview and slides can present, but neither replaces a clickable prototype like Figma or FigCraft.",
+      "**Complex designs can shift on save.** OpenPencil’s guide warns that text, colors and parts of components can change even when untouched.",
       "**Building a design system takes extra work.** You can’t search and replace text across a design or create new text and color styles. Shared Figma libraries don’t connect either.",
     ],
   },
@@ -32,7 +32,7 @@ export const openpencil: AppGuide = {
   choice:
     "A free, open-source design app for Mac, Windows, Linux and the browser",
   reason:
-    "OpenPencil edits Figma files directly, so there’s nothing to convert. Use Save As to protect the original. Its guide also explains how to choose a model for the AI chat.",
+    "OpenPencil edits local Figma files directly with no conversion step (use Save As to protect originals) and supports optional bring-your-own AI models.",
   slides: [
     clipSlide(openpencilBadge),
     {
@@ -49,13 +49,12 @@ export const openpencil: AppGuide = {
     },
   ],
   headline: "What changes when you switch from Figma?",
-  body: "**Editing an existing design is easier than building a design system from scratch.** OpenPencil’s guide says you can use styles already in a file, but you can’t create new text or color styles. You can use variables for colors and sizes.",
-  result:
-    "OpenPencil’s documentation lists HTML, React and Vue as code options.",
+  body: "**Editing an existing design is easier than building a design system from scratch.** Existing styles in a file keep working and variables cover colors and sizes, but you can’t create new text or color styles yet.",
+  result: "Documented code export covers HTML, React and Vue.",
   snag: "There’s no full inspect view like Figma’s Dev Mode.",
   comparison: "Features",
   tradeoff:
-    "OpenPencil’s documentation covers auto layout, components and variables, **but you can’t link one screen to another for clickable flows yet.** The Agent-Native version also leaves out live rooms and hosted libraries.",
+    "Auto layout, components and variables are documented, **but screen-to-screen prototype links aren’t supported yet.** The Agent-Native version also leaves out live rooms and hosted libraries.",
   notes: {
     prototypes:
       "OpenPencil can’t link one screen to another yet, though a single component, such as a switch, can respond.",
@@ -124,10 +123,10 @@ export const openpencil: AppGuide = {
   takeaway:
     "**Switch to OpenPencil if you mostly review designs, make small edits or export pictures.** You can work on a local Figma file without an account. **Stay with Figma if you present prototypes, rely on plugins or share a team library.**",
   feedback:
-    "One designer uses OpenPencil in place of Figma. Another found it slow for sketching.",
+    "One person uses OpenPencil in place of Figma. Another found it slow for sketching.",
   method: [
     [
-      "Figma sets the standard for its own files, so we didn't measure its A for compatibility.",
+      "We assign Figma an A for its own format without a separate compatibility test.",
     ],
     [
       "We checked files with OpenPencil’s command-line tool. We tried 21 Figma designs in OpenPencil. One attempt timed out, and we left the repeat out of the count. Figma opened all 20 returned copies without repair. The edited heading was exact, in place and still editable in each one. Apart from that edit, 19 of 20 matched the original in the views we checked in Figma. We could judge the first view in OpenPencil for only 11 of 20, and all eleven showed differences. We can’t say how often a design looked right both ways.",

@@ -15,7 +15,7 @@ export const typora: GuideData = {
           "https://github.com/marktext/marktext",
           "https://docs.zettlr.com/en/editor/appearance.html",
         ],
-        note: "All three format your writing as you type. MarkText and Zettlr left some symbols visible in our test files.",
+        note: "All three format your writing as you type. MarkText and Zettlr left some symbols visible in our files.",
         tested: [1, 2],
       },
       {
