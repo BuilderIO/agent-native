@@ -191,7 +191,6 @@ function outerLines(path: string, text: string) {
 /** Where the block that starts at this line ends, if it is a clear one. */
 function blockEnd(lines: Lines, start: number) {
   const first = lines[start] ?? "";
-  if (isStatement(first)) return start + 1;
   if (!isOuter(first) || closes(first) || !opens(first) || !/\w/.test(first))
     return;
   for (let at = start + 1; at < lines.length; at++) {
@@ -236,7 +235,13 @@ function partsOf(lines: Lines) {
 }
 
 /** The whole blocks one change of a file touches. Undefined when some of it isn't in one. */
-function blocksOf(path: string, before: string, after: string, edits: string) {
+function blocksOf(
+  path: string,
+  before: string,
+  after: string,
+  edits: string,
+  draft: boolean,
+) {
   if (!hasBlocks.test(path)) return;
   const from = before.split("\n");
   const to = after.split("\n");
@@ -254,10 +259,19 @@ function blocksOf(path: string, before: string, after: string, edits: string) {
       start--;
       at--;
     }
+    // A draft is checked against a known saved version. A single statement
+    // can be matched directly there without inferring ownership from receipts.
+    const statement =
+      draft &&
+      stop === start + 1 &&
+      end === at + 1 &&
+      isStatement(from[start] ?? "") &&
+      isStatement(to[at] ?? "");
     const alone =
       outside[start] &&
-      partsOf(from.slice(start, stop)) &&
-      (at === end || partsOf(to.slice(at, end)));
+      (statement ||
+        (partsOf(from.slice(start, stop)) &&
+          (at === end || partsOf(to.slice(at, end)))));
     if (!alone) {
       const block = blockAround(from, start, stop);
       if (!block || !outside[block.start]) return;
@@ -279,7 +293,12 @@ function blocksOf(path: string, before: string, after: string, edits: string) {
 }
 
 /** What a change from one tree to another does, in a form that can be checked later. */
-export async function changesBetween(repo: Repo, from: string, to: string) {
+export async function changesBetween(
+  repo: Repo,
+  from: string,
+  to: string,
+  context?: "draft",
+) {
   const changes: FileChange[] = [];
   for (const path of await changedPaths(repo, from, to)) {
     const before = await fileId(repo, from, path);
@@ -291,6 +310,7 @@ export async function changesBetween(repo: Repo, from: string, to: string) {
             await textOf(repo, before),
             await textOf(repo, after),
             await diff(repo, from, to, "-U0", path),
+            context === "draft",
           )
         : undefined;
     changes.push({
