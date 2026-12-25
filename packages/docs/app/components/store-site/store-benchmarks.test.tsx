@@ -503,109 +503,6 @@ it("filters the ranking and the chart, and links to the methodology", () => {
   expect(seen.sort()).toEqual(all.sort());
 });
 
-/** The apps on the open page of the table, with their places. */
-const page = (view: ReturnType<typeof show>) =>
-  view.getAllByRole("rowheader").map((header) => ({
-    rank: header.closest("tr")?.cells.item(0)?.textContent,
-    app: header.querySelector("a img + span > span")?.textContent,
-  }));
-const press = (view: ReturnType<typeof show>, name: string) =>
-  fireEvent.click(view.getByRole("button", { name }));
-const blocked = (view: ReturnType<typeof show>, name: string) =>
-  view.getByRole("button", { name }).getAttribute("aria-disabled") === "true";
-
-it("turns the pages of the table and keeps each app’s place in the whole ranking", () => {
-  const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
-  const all = ranking(view).map(({ rank, app }) => ({ rank, app }));
-  const last = Math.ceil(all.length / 12);
-  const next = view.getByRole("button", { name: "Next page of the table" });
-  expect(blocked(view, "Previous page of the table")).toBe(true);
-  expect(page(view)).toEqual(all.slice(0, 12));
-  const open = view.container.querySelector("details");
-  if (!open) throw new Error("No row opens");
-  open.open = true;
-  next.focus();
-  press(view, "Next page of the table");
-  expect(open.open).toBe(false);
-  expect(page(view)).toEqual(all.slice(12, 24));
-  expect(page(view)[0]?.rank).toBe("13");
-  expect(view.getByText(`Page 2 of ${last}`)).toBeTruthy();
-  expect(
-    view.getAllByRole("status").map((status) => status.textContent),
-  ).toContain(`Showing 13 to 24 of ${all.length} apps`);
-  for (let i = 2; i < last; i++) press(view, "Next page of the table");
-  expect(page(view)).toEqual(all.slice((last - 1) * 12));
-  expect(blocked(view, "Next page of the table")).toBe(true);
-  expect(document.activeElement).toBe(next);
-  // Another press at the end changes nothing.
-  press(view, "Next page of the table");
-  expect(page(view)).toEqual(all.slice((last - 1) * 12));
-});
-
-it("turns the chart through every app with a score, apart from the table", () => {
-  const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
-  const all = ranking(view).map(({ app }) => app);
-  expect(blocked(view, "Previous apps in the chart")).toBe(true);
-  const seen = chart(view);
-  while (!blocked(view, "Next apps in the chart")) {
-    press(view, "Next apps in the chart");
-    seen.push(...chart(view));
-  }
-  expect(seen).toEqual(all);
-  expect(page(view).map(({ app }) => app)).toEqual(all.slice(0, 12));
-  press(view, "Previous apps in the chart");
-  expect(blocked(view, "Next apps in the chart")).toBe(false);
-});
-
-it("starts both lists over after another filter or weight", () => {
-  const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
-  const starts = () => {
-    const all = ranking(view).map(({ rank, app }) => ({ rank, app }));
-    expect(page(view)).toEqual(all.slice(0, 12));
-    expect(chart(view)).toEqual(
-      all
-        .filter(({ rank }) => rank !== "—")
-        .slice(0, 15)
-        .map(({ app }) => app),
-    );
-    return all.map(({ app }) => app);
-  };
-  const turnBoth = () => {
-    press(view, "Next page of the table");
-    press(view, "Next apps in the chart");
-  };
-  const before = starts();
-  turnBoth();
-  fireEvent.click(view.getByRole("button", { name: "Creative" }));
-  // The filter looks through every app, not only the open page.
-  expect(starts().length).toBeLessThan(before.length);
-  fireEvent.click(view.getByRole("button", { name: "All" }));
-  turnBoth();
-  fireEvent.change(view.getByRole("slider", { name: "Development" }), {
-    target: { value: "100" },
-  });
-  expect(starts()).not.toEqual(before);
-  press(view, "Next page of the table");
-  fireEvent.click(view.getByRole("button", { name: "Reset" }));
-  expect(starts()).toEqual(before);
-});
-
-it("has no page buttons when everything fits or nothing is left", () => {
-  const rows = benchmarkRows().map(guideScore);
-  for (const count of [12, 0]) {
-    const few = rankApps(rows).ranked.slice(0, count);
-    const view = show(
-      <Ranking rows={few} notes={[]}>
-        {null}
-      </Ranking>,
-    );
-    expect(view.queryAllByRole("rowheader")).toHaveLength(count);
-    expect(view.queryByRole("button", { name: /table|chart/ })).toBeNull();
-    expect(view.container.textContent).not.toContain("Page 1");
-    view.unmount();
-  }
-});
-
 it("ranks every open source app once, with unfinished scores marked", () => {
   const rows = benchmarkRows();
   const view = show(<StoreBenchmarks rows={rows} />);
@@ -881,4 +778,107 @@ it("switches AppFlowy screenshots and full-size links together, with no words th
   expect(gallery.querySelector("figcaption")?.textContent ?? "").not.toContain(
     next.alt,
   );
+});
+
+/** The apps on the open page of the table, with their places. */
+const page = (view: ReturnType<typeof show>) =>
+  view.getAllByRole("rowheader").map((header) => ({
+    rank: header.closest("tr")?.cells.item(0)?.textContent,
+    app: header.querySelector("a img + span > span")?.textContent,
+  }));
+const press = (view: ReturnType<typeof show>, name: string) =>
+  fireEvent.click(view.getByRole("button", { name }));
+const blocked = (view: ReturnType<typeof show>, name: string) =>
+  view.getByRole("button", { name }).getAttribute("aria-disabled") === "true";
+
+it("turns the pages of the table and keeps each app’s place in the whole ranking", () => {
+  const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
+  const all = ranking(view).map(({ rank, app }) => ({ rank, app }));
+  const last = Math.ceil(all.length / 12);
+  const next = view.getByRole("button", { name: "Next page of the table" });
+  expect(blocked(view, "Previous page of the table")).toBe(true);
+  expect(page(view)).toEqual(all.slice(0, 12));
+  const open = view.container.querySelector("details");
+  if (!open) throw new Error("No row opens");
+  open.open = true;
+  next.focus();
+  press(view, "Next page of the table");
+  expect(open.open).toBe(false);
+  expect(page(view)).toEqual(all.slice(12, 24));
+  expect(page(view)[0]?.rank).toBe("13");
+  expect(view.getByText(`Page 2 of ${last}`)).toBeTruthy();
+  expect(
+    view.getAllByRole("status").map((status) => status.textContent),
+  ).toContain(`Showing 13 to 24 of ${all.length} apps`);
+  for (let i = 2; i < last; i++) press(view, "Next page of the table");
+  expect(page(view)).toEqual(all.slice((last - 1) * 12));
+  expect(blocked(view, "Next page of the table")).toBe(true);
+  expect(document.activeElement).toBe(next);
+  // Another press at the end changes nothing.
+  press(view, "Next page of the table");
+  expect(page(view)).toEqual(all.slice((last - 1) * 12));
+});
+
+it("turns the chart through every app with a score, apart from the table", () => {
+  const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
+  const all = ranking(view).map(({ app }) => app);
+  expect(blocked(view, "Previous apps in the chart")).toBe(true);
+  const seen = chart(view);
+  while (!blocked(view, "Next apps in the chart")) {
+    press(view, "Next apps in the chart");
+    seen.push(...chart(view));
+  }
+  expect(seen).toEqual(all);
+  expect(page(view).map(({ app }) => app)).toEqual(all.slice(0, 12));
+  press(view, "Previous apps in the chart");
+  expect(blocked(view, "Next apps in the chart")).toBe(false);
+});
+
+it("starts both lists over after another filter or weight", () => {
+  const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
+  const starts = () => {
+    const all = ranking(view).map(({ rank, app }) => ({ rank, app }));
+    expect(page(view)).toEqual(all.slice(0, 12));
+    expect(chart(view)).toEqual(
+      all
+        .filter(({ rank }) => rank !== "—")
+        .slice(0, 15)
+        .map(({ app }) => app),
+    );
+    return all.map(({ app }) => app);
+  };
+  const turnBoth = () => {
+    press(view, "Next page of the table");
+    press(view, "Next apps in the chart");
+  };
+  const before = starts();
+  turnBoth();
+  fireEvent.click(view.getByRole("button", { name: "Creative" }));
+  // The filter looks through every app, not only the open page.
+  expect(starts().length).toBeLessThan(before.length);
+  fireEvent.click(view.getByRole("button", { name: "All" }));
+  turnBoth();
+  fireEvent.change(view.getByRole("slider", { name: "Development" }), {
+    target: { value: "100" },
+  });
+  expect(starts()).not.toEqual(before);
+  press(view, "Next page of the table");
+  fireEvent.click(view.getByRole("button", { name: "Reset" }));
+  expect(starts()).toEqual(before);
+});
+
+it("has no page buttons when everything fits or nothing is left", () => {
+  const rows = benchmarkRows().map(guideScore);
+  for (const count of [12, 0]) {
+    const few = rankApps(rows).ranked.slice(0, count);
+    const view = show(
+      <Ranking rows={few} notes={[]}>
+        {null}
+      </Ranking>,
+    );
+    expect(view.queryAllByRole("rowheader")).toHaveLength(count);
+    expect(view.queryByRole("button", { name: /table|chart/ })).toBeNull();
+    expect(view.container.textContent).not.toContain("Page 1");
+    view.unmount();
+  }
 });

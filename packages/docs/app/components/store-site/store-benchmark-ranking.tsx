@@ -71,6 +71,15 @@ const text = {
 const development = "Development";
 /** How many apps the chart has room for. */
 const charted = 15;
+/** The grades that count come first, then the ones beside them. */
+const everyColumn = benchmarkFields
+  .map((field, i) => ({ field, i, apart: notCounted.includes(field) }))
+  .sort((a, b) => Number(a.apart) - Number(b.apart));
+const colors = ["#168477", "#75bfa4", "#daaa49", "#7197c6", "#aa8acc"];
+const muted = "text-[var(--b-text-secondary)]";
+const fine = "text-xs " + muted;
+const rule = "border-t border-[var(--b-border-subtle)]";
+
 /** How many apps one page of the table shows. */
 const tabled = 12;
 const range = (page: number, size: number, total: number) =>
@@ -90,14 +99,6 @@ const turnButton = buttonClassName({
   compact: true,
   className: turnStyle + " max-md:min-h-11",
 });
-/** The grades that count come first, then the ones beside them. */
-const everyColumn = benchmarkFields
-  .map((field, i) => ({ field, i, apart: notCounted.includes(field) }))
-  .sort((a, b) => Number(a.apart) - Number(b.apart));
-const colors = ["#168477", "#75bfa4", "#daaa49", "#7197c6", "#aa8acc"];
-const muted = "text-[var(--b-text-secondary)]";
-const fine = "text-xs " + muted;
-const rule = "border-t border-[var(--b-border-subtle)]";
 
 // Browsers pick a dark or light track for each accent color. These draw their own, so they all match.
 const slider =
@@ -148,6 +149,16 @@ export function Ranking({
   children: React.ReactNode;
 }) {
   const [weights, setWeights] = useState(defaults);
+  // Another filter or weight starts the chart and the table over.
+  const list = [...rows.map(({ id }) => id), ...weights].join();
+  const start = { list, chart: 0, table: 0 };
+  const [at, setAt] = useState(start);
+  if (at.list !== list) setAt(start);
+  const table = useRef<HTMLTableElement>(null);
+  useEffect(() => {
+    for (const row of table.current?.querySelectorAll("details") ?? [])
+      row.open = false;
+  }, [at.table]);
   const path = useStorePath();
   const result = rankApps(rows, weights);
   const listed = <T extends RankedApp>(row: T) => {
@@ -178,16 +189,6 @@ export function Ranking({
   const note = missing
     ? `${subject} ${missing === 1 ? "doesn't" : "don't"} have a grade for it yet. ${missing === 1 ? "Its score" : "Their scores"} could still change.`
     : rankingNote(result);
-  // Another filter or weight starts the chart and the table over.
-  const list = [...rows.map(({ id }) => id), ...weights].join();
-  const start = { list, chart: 0, table: 0 };
-  const [at, setAt] = useState(start);
-  if (at.list !== list) setAt(start);
-  const table = useRef<HTMLTableElement>(null);
-  useEffect(() => {
-    for (const row of table.current?.querySelectorAll("details") ?? [])
-      row.open = false;
-  }, [at.table]);
   const chartPages = Math.ceil(scored.length / charted);
   const tablePages = Math.ceil(ranked.length / tabled);
   const bars = scored.slice(at.chart * charted, (at.chart + 1) * charted);
