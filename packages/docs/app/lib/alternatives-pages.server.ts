@@ -480,6 +480,9 @@ export function buildAlternativesPages(
                     "",
                   ];
                 }),
+                ...(fieldwork?.trial?.pairedGradeNotice
+                  ? [fieldwork.trial.pairedGradeNotice, ""]
+                  : []),
                 gradeNotesMarkdown(coverage),
                 ...(() => {
                   const found = fieldwork?.trial
