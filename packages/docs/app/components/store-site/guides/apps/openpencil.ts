@@ -98,7 +98,10 @@ export const openpencil: AppGuide = {
       "Figma sets the standard for its own files, so we didn't measure its A for compatibility.",
     ],
     [
-      "We checked files with OpenPencil’s command-line tool. We couldn’t sign in to Figma with our test account, so we haven’t graded compatibility.",
+      "We checked files with OpenPencil’s command-line tool. We tried 21 Figma designs in OpenPencil. One attempt timed out, and we left the repeat out of the count. Figma opened all 20 returned copies without repair. The edited heading was exact, in place and still editable in each one. Apart from that edit, 19 of 20 matched the original in the views we checked in Figma. We could judge the first view in OpenPencil for only 11 of 20, and all eleven showed differences. We can’t say how often a design looked right both ways.",
+    ],
+    [
+      "We checked the originals and returned copies in Figma in Safari with Figma’s font helper running. We used Safari because we couldn’t complete desktop sign-in in our setup. For two designs, the Mac we used to edit them and the Mac we used to check them had different versions of Avenir and Avenir Next.",
     ],
     [
       "We based the feature ratings on ",
@@ -111,6 +114,11 @@ export const openpencil: AppGuide = {
     [
       "Development is the share of full calendar months with a public release since the first one, counting at most the last 12. OpenPencil first came out on March 1, 2026, and had no release in June or July.",
     ],
+  ],
+  credits: [
+    {
+      text: "OpenPencil Mountain Weather picture: This is our own build with our mods in it, not an untouched download. One mod shows: the “PNG 1x · 2x · 3x + SVG” export button.",
+    },
   ],
   original: "figma",
   studies: {},

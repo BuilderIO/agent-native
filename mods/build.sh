@@ -41,6 +41,21 @@ case "$1" in
     rev=3d66f4ef4448acd3ff969884df052d4b8cacf2f7
     fonts=cc9269cd8d8258785dac603fba3122e5d2556795
     ;;
+  mailcraft)
+    trunk_version=0.22.2
+    trunk_sha=26fca8a9952e46cd7d8b8b9a2e2c1786c090fc14b8e10b6678ab4d0f9f1a385f
+    repo=UCSLabs/mailcraft
+    rev=6fb3439400eccf50ff2627dd4f4383fc1e433c46
+    fonts=b076417b5880bd4154bd22f00695b1d28c6bea83
+    ;;
+  notecraft)
+    trunk_version=0.22.2
+    trunk_sha=26fca8a9952e46cd7d8b8b9a2e2c1786c090fc14b8e10b6678ab4d0f9f1a385f
+    repo=AlienTechSoftware/notecraft
+    rev=54e9c1ff76c9c4844569d90e18003cf6104edfe5
+    export CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUSTFLAGS="-Ctarget-feature=+simd128"
+    export TRUNK_TOOLS_WASM_BINDGEN=0.2.129
+    ;;
   *) exit 2 ;;
 esac
 app=$1
@@ -61,14 +76,18 @@ else
 fi
 checkout() {
   git init -q "$work/$1"
-  git -C "$work/$1" fetch -q --depth=1 "https://github.com/storytold/$1.git" "$2"
-  git -C "$work/$1" checkout -q --detach "$2"
+  git -C "$work/$1" fetch -q --depth=1 "https://github.com/$2.git" "$3"
+  git -C "$work/$1" \
+    -c filter.lfs.process= -c filter.lfs.smudge=cat -c filter.lfs.clean=cat -c filter.lfs.required=false \
+    checkout -q --detach "$3"
 }
-checkout "$app" "$rev"
-checkout craft-fonts "$fonts"
-export CRAFT_FONTS_DIR="$work/craft-fonts" CRAFT_FONTS_REQUIRED=1
+checkout "$app" "${repo:-storytold/$app}" "$rev"
+if [[ -n "${fonts:-}" ]]; then
+  checkout craft-fonts "storytold/craft-fonts" "$fonts"
+  export CRAFT_FONTS_DIR="$work/craft-fonts" CRAFT_FONTS_REQUIRED=1
+fi
 if [[ -n "${i18n:-}" ]]; then
-  checkout craft-i18n "$i18n"
+  checkout craft-i18n "storytold/craft-i18n" "$i18n"
   export CRAFT_I18N_DIR="$work/craft-i18n" CRAFT_I18N_REQUIRED=1
 fi
 cd "$work/$app"
@@ -83,10 +102,20 @@ elif [[ "$app" == wordcraft ]]; then
   [[ "$(tr -d '[:space:]' < craft-i18n.rev)" == "$i18n" ]]
   cargo metadata --locked --no-deps --format-version 1 |
     jq -e '.packages[] | select(.name == "wordcraft-web") | .version == "0.21.0" and .license == "MIT OR Apache-2.0"'
+elif [[ "$app" == mailcraft ]]; then
+  # Verify the pinned v0.17.1 license before applying local patches under MIT.
+  echo '9c7e8b3316a8abbe63353308206dfb3b4c354ec191c1f3068a0549fc61fc3a5e  LICENSE-MIT' | sha256sum -c -
+  cargo metadata --locked --no-deps --format-version 1 |
+    jq -e '.packages[] | select(.name == "mailcraft-web") | .version == "0.17.1" and .license == "MIT OR Apache-2.0"'
+elif [[ "$app" == notecraft ]]; then
+  # Verify the pinned v0.0.42 license before applying local patches under MIT.
+  echo '4071a61b6906ad3ad81a48b048c51dd5f6f482dec8f5ba0cbacc13b4586d9e9e  LICENSE-MIT' | sha256sum -c -
+  cargo metadata --locked --no-deps --format-version 1 |
+    jq -e '.packages[] | select(.name == "notecraft-ui-egui") | .version == "0.0.42" and .license == "MIT OR Apache-2.0"'
 fi
 for patch in "$mods/$app/"*.patch; do
-  IFS= read -r first < "$patch"
-  [[ "$first" == "diff --git "* ]]
+  IFS= read -r first < "$patch" || exit 1
+  [[ "$first" == "diff --git "* ]] || exit 1
 done
 git apply "$mods/$app/"*.patch
 if [[ -n "${bindgen_version:-}" ]]; then
@@ -103,6 +132,7 @@ if [[ -n "${bindgen_version:-}" ]]; then
 else
   (cd "apps/$app-web" && "$work/trunk" build --release)
   dist=dist/web
+  if [[ "$app" == notecraft ]]; then dist=apps/notecraft-web/dist; fi
   if [[ "$app" == gridcraft ]]; then
     grep -Fq 'id="gridcraft_canvas"' "$dist/index.html"
     for asset in "$dist"/*.js "$dist"/*.wasm; do
@@ -119,6 +149,20 @@ else
     done
     cp docs/brand/LICENSE-brand.txt "$dist/"
     printf '%s\n' 0.21.0 > "$dist/VERSION"
+  elif [[ "$app" == mailcraft ]]; then
+    grep -Fq 'id="mailcraft_canvas"' "$dist/index.html"
+    for asset in "$dist"/*.js "$dist"/*.wasm; do
+      test -s "$asset"
+      grep -Fq "${asset##*/}" "$dist/index.html"
+    done
+    printf '%s\n' 0.17.1 > "$dist/VERSION"
+  elif [[ "$app" == notecraft ]]; then
+    grep -Fq 'id="notecraft_canvas"' "$dist/index.html"
+    for asset in "$dist"/*.js "$dist"/*.wasm; do
+      test -s "$asset"
+      grep -Fq "${asset##*/}" "$dist/index.html"
+    done
+    printf '%s\n' 0.0.42 > "$dist/VERSION"
   else
     test -s "$dist/agent-native.js"
   fi
@@ -140,8 +184,13 @@ if [[ "$app" == photocraft ]]; then
 fi
 cp NOTICE LICENSE-* ATTRIBUTION.md "$out/"
 if test -d licenses; then cp -R licenses "$out/"; fi
-cp "$CRAFT_FONTS_DIR"/{ATTRIBUTION.md,LICENSE-*} "$out/font-notices/"
-(cd "$CRAFT_FONTS_DIR" && find fonts -name '*.txt' -exec cp --parents '{}' "$out/font-notices/" \;)
+if [[ -n "${CRAFT_FONTS_DIR:-}" ]]; then
+  cp "$CRAFT_FONTS_DIR"/{ATTRIBUTION.md,LICENSE-*} "$out/font-notices/"
+  (cd "$CRAFT_FONTS_DIR" && find fonts -name '*.txt' -exec cp --parents '{}' "$out/font-notices/" \;)
+elif [[ "$app" == notecraft ]]; then
+  cp assets/fonts/OFL-NotoSansCJKsc.txt "$out/"
+  cp assets/fonts/OFL-*.txt assets/fonts/LICENSE-* "$out/font-notices/"
+fi
 if [[ -n "${CRAFT_I18N_DIR:-}" ]]; then
   mkdir -p "$out/i18n-notices"
   cp "$CRAFT_I18N_DIR"/{ATTRIBUTION.md,LICENSE-*} "$out/i18n-notices/"
@@ -155,4 +204,12 @@ if [[ "$app" == gridcraft || "$app" == wordcraft ]]; then
       test -s "$out/$notice"
     done
   fi
+elif [[ "$app" == mailcraft ]]; then
+  for notice in NOTICE LICENSE-MIT LICENSE-APACHE ATTRIBUTION.md font-notices/ATTRIBUTION.md; do
+    test -s "$out/$notice"
+  done
+elif [[ "$app" == notecraft ]]; then
+  for notice in NOTICE LICENSE-MIT LICENSE-APACHE ATTRIBUTION.md OFL-NotoSansCJKsc.txt licenses/PDF-RENDERING-NOTICES.txt; do
+    test -s "$out/$notice"
+  done
 fi

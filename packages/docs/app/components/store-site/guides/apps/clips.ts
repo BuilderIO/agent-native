@@ -28,6 +28,7 @@ export const clips: AppGuide = {
     width: 1184,
     height: 740,
     alt: "The Copy chapters mod in Agent-Native Clips showing a list of chapter times and names",
+    caption: "Shown with the Copy chapters mod.",
   },
   slides: [
     {
@@ -61,6 +62,11 @@ export const clips: AppGuide = {
     [
       "We gave Loom a D for Development. Its release list, which we read on December 22, 2026, showed web or Mac updates in only three of the 12 months from December 2025 to November 2026. Loom has no grade for Customization, because we have no record of reading its developer pages.",
     ],
+  ],
+  credits: [
+    {
+      text: "Pictures: The Loop selection mod for Agent-Native Clips repeats the part of the transcript you pick. One picture is shown with the Copy chapters mod.",
+    },
   ],
   original: "loom",
   notes: {

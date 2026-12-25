@@ -50,7 +50,9 @@ export const texturecraft: AppGuide = {
       width: 1600,
       height: 1000,
       alt: "A portable TV in TextureCraft, with its flat texture beside it and crayon layers on the right",
-      caption: "This early version is shown under the MIT license.",
+      credit: {
+        text: "This early version is shown under the MIT license.",
+      },
       source:
         "https://github.com/storytold/texturecraft/tree/v0.7.4/docs/images",
     },
@@ -215,6 +217,11 @@ export const texturecraft: AppGuide = {
         href: "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/manage-parameters/parameter-presets",
       },
     ],
+  ],
+  credits: [
+    {
+      text: "Pictures: This is TextureCraft 0.7.4 on Mac; the other Mac pictures are rendered and baked with its command-line tool.",
+    },
   ],
   original: "substance-3d-painter",
   studies: {},

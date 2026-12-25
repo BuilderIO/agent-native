@@ -9,7 +9,7 @@ export const capcut: GuideData = {
         id: "captions",
         name: "Automatic captions",
         values: ["verified", "verified", "partial", "verified", "missing"],
-        note: "CapCut documents automatic captions, but some options need Pro. We haven’t verified a free captioned export in CapCut. In Concat on Linux, we corrected two words after transcribing a synthetic voice. Shotcut offers a speech model to download. Kdenlive also requires Python. FilmCraft 0.21.1 has speech recognition disabled.",
+        note: "CapCut documents automatic captions, but some options need Pro. We haven’t verified CapCut’s automatic captions on a free plan. In Concat on Linux, we corrected two words after transcribing a synthetic voice. Shotcut offers a speech model to download. Kdenlive also requires Python. FilmCraft 0.21.1 has speech recognition disabled.",
         sources: [
           "https://www.capcut.com/help/how-to-recognise-subtitles",
           "#scoring",

@@ -1149,7 +1149,7 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
       {
         feature: "Note tags",
         status: "verified",
-        note: "You can tag a paragraph or mark it as a to-do during the session.",
+        note: "You can tag a paragraph or mark it as a to-do.",
         url: "https://github.com/AlienTechSoftware/notecraft/blob/f3b267d4c2e13ea82058001ad140839b9d851b0e/crates/ui-egui/src/app.rs#L9279-L9298",
         originalUrl:
           "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/apply-a-tag-to-a-note-in-onenote",

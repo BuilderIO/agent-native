@@ -301,5 +301,11 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
       href: "https://polyhaven.com/a/Camera_01",
       license: "https://creativecommons.org/publicdomain/zero/1.0/",
     },
+    {
+      text: "TextureCraft pictures: This is TextureCraft 0.7.4 on Mac, and Mac pictures rendered and baked with its command-line tool.",
+    },
+    {
+      text: "Material Maker picture: This is one of the sample materials that come with Material Maker 1.8.",
+    },
   ],
 };

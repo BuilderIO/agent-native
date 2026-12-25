@@ -13,6 +13,7 @@ import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { GuideLinks } from "./store-alternatives";
 import { alternativeNames } from "./store-alternatives-data";
 import { appClip } from "./store-app-clips";
+import { AppCredits } from "./store-app-credits";
 import { appDescriptions, appHighlights } from "./store-app-descriptions";
 import { type AppPicture, appPictures } from "./store-app-pictures";
 import {
@@ -49,7 +50,6 @@ import { mods, modsForApp } from "./store-mods-data";
 import { StoreActions } from "./store-open";
 import { listingGuides } from "./store-pages";
 import { StoreDisclaimer } from "./store-parts";
-import { ClipCredit } from "./store-picture-credit";
 import { Rail } from "./store-rail";
 import { reviewLinkLabel } from "./store-review-data";
 import { matchesSearch, useModSearch } from "./store-search";
@@ -388,8 +388,11 @@ export function AppDetail({ app }: { app: App }) {
   const slides: (Omit<AppPicture, "alt"> & { alt?: string })[] = [
     ...(clip ? [{ src: clip.poster, alt: clip.alt, clip }] : []),
     ...more.filter((picture) => picture.clip),
-    ...shots.slice(clip ? 1 : 0),
-    ...more.filter((picture) => !picture.clip),
+    ...more.filter((picture) => picture.lead),
+    ...shots
+      .slice(clip ? 1 : 0)
+      .filter(({ src }) => !more.some((picture) => picture.src === src)),
+    ...more.filter((picture) => !picture.clip && !picture.lead),
   ];
   // The thin line lies over the picture's edge, so a white picture still ends
   // somewhere on a light page and a clip and its still have the same size.
@@ -530,27 +533,29 @@ export function AppDetail({ app }: { app: App }) {
               ]}
             />
           )}
-          {slides.length > 3 ? (
-            <div className="max-w-[960px]">
-              <InterfaceGallery
-                key={app.id}
-                hero
-                slides={slides.map(({ note, ...slide }, index) => ({
-                  ...slide,
+          {more.length > 0 ? (
+            <InterfaceGallery
+              key={app.id}
+              hero
+              side
+              slides={slides.map(
+                ({ src, alt, clip, width, height }, index) => ({
+                  src,
+                  clip,
+                  width,
+                  height,
                   alt:
-                    (english && slide.alt) ||
-                    (screenshotAlt(slide.src, t) ??
+                    (english && alt) ||
+                    (screenshotAlt(src, t) ??
                       `${app.name} ${index + 1}/${slides.length}`),
-                  caption: note && t(`store.${note}`, { app: app.name }),
-                }))}
-              />
-            </div>
+                }),
+              )}
+            />
           ) : shots.length === 1 ? (
             <div className="max-w-[960px]">{screenshots}</div>
           ) : shots.length > 1 ? (
             <Rail key={app.id}>{screenshots}</Rail>
           ) : null}
-          {clip && slides.length <= 3 && <ClipCredit src={clip.src} />}
           {readingPath && (
             <Link
               to={storePath(readingPath)}
@@ -612,6 +617,9 @@ export function AppDetail({ app }: { app: App }) {
               <AppRows list={relatedApps(app)} />
             </Shelf>
           ) : null}
+          <AppCredits
+            pictures={more.length > 0 ? slides : slides.slice(0, clip ? 1 : 0)}
+          />
           {app.source && (
             <a
               className="inline-flex items-center gap-1 text-sm font-normal text-[var(--b-text-secondary)] hover:text-[var(--b-text-primary)] hover:underline"

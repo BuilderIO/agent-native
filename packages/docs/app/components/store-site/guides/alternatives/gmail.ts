@@ -3,6 +3,17 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const gmailAlternatives: AlternativesGuide = {
   slug: "gmail",
+  credits: [
+    {
+      text: "Thunderbird picture: The studio and its mail are made up.",
+    },
+    {
+      text: "Agent-Native Mail pictures: The Priority Inbox mod is added in one picture. In this published example, the Unanswered questions mod points out a question the reply missed in another.",
+    },
+    {
+      text: "Unanswered questions picture: A crop of our own mod picture, showing invented mail.",
+    },
+  ],
   lead: "Gmail sorts promotions and social updates into tabs. **Would a free app on your computer suit you better, or a quieter inbox in the browser?**",
   overview:
     "**Try Thunderbird first if you want a desktop app for your Gmail account.** It is free, works offline and brings several accounts together. Agent-Native Mail is the lighter web option, and it is still in alpha. Keep Gmail if you rely on its phone apps.",
@@ -128,12 +139,12 @@ export const gmailAlternatives: AlternativesGuide = {
         "We make Agent-Native Mail, a free inbox for your Gmail account. It’s still in alpha.",
       slides: [
         {
-          src: "/store-preview/guides/gmail-alternatives/mail-priority-inbox.webp",
-          alt: "Agent-Native Mail showing an inbox split into tabs for All, Important, Other and Project Updates",
+          src: "/store-preview/mods/mail-priority-inbox.webp?v=68e33e8f51",
+          alt: "Agent-Native Mail’s inbox, with messages sorted into High, Medium and Low, below tabs for All, Important, Other and Studio",
           caption: "The Priority Inbox mod is added here.",
         },
         {
-          src: "/store-preview/guides/gmail-alternatives/mail-unanswered-questions.webp",
+          src: "/store-preview/mods/mail-unanswered-questions-2.webp",
           alt: "A reply in Agent-Native Mail with the Unanswered questions mod listing what the reply hasn’t covered",
           caption:
             "In this published example, Agent-Native Mail’s Unanswered questions mod points out a question the reply missed.",

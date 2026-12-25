@@ -1406,6 +1406,10 @@ const messages = {
     restartShortcut: "重新開始 (⌥⇧R)",
     restartQuestion: "刪除這段錄影並重新開始？",
     restartConfirm: "重新開始",
+    microphoneOff: "麥克風已關閉",
+    microphoneOffShort: "麥克風關閉",
+    microphoneSilent: "未偵測到麥克風音訊",
+    microphoneSilentShort: "麥克風沒有聲音",
   },
   countdownOverlay: {
     startsIn: "錄製將在 {{count}} 後開始",

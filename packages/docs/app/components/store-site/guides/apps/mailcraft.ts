@@ -125,6 +125,11 @@ export const mailcraft: AppGuide = {
     },
   ],
   studies: {},
+  credits: [
+    {
+      text: "Pictures: This is the sample calendar, a picture from MailCraft’s makers.",
+    },
+  ],
   stories: [
     {
       kind: "images",

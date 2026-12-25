@@ -33,3 +33,11 @@
     padding: clamp(16px, 3cqw, 40px);
   }
 }
+/* On the large tile at mid widths the icon sits above the title, so long
+   app names keep the full text width instead of breaking mid-word. */
+@container (480px <= width < 720px) {
+  .store-hero-heading {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

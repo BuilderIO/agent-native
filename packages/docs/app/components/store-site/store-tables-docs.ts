@@ -121,12 +121,12 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Share a decision",
-        "Keep a PDF or screenshot of the sketch before closing the tab.",
+        "Send a screenshot of the sketch.",
         "Send a page link to notebook members or a PDF to someone who only needs that page.",
       ],
       [
         "Revise the drawing tomorrow",
-        "Refreshing the 0.0.39 demo cleared our page. A screenshot keeps only the picture.",
+        "Reopen the page on the same Mac and keep drawing.",
         "Reopen the page and edit the ink.",
       ],
     ],

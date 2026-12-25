@@ -3,6 +3,17 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const midjourneyAlternatives: AlternativesGuide = {
   slug: "midjourney",
+  credits: [
+    {
+      text: "Midjourney pictures: Chikorita made the panorama and the cub with an older version, Midjourney 4. Dennis Sylvester Hurd shared the finished town image.",
+    },
+    {
+      text: "InvokeAI picture: We asked InvokeAI for a blue enamel kettle in soft window light. It made this picture on a Mac with the Juggernaut XL v9 model.",
+    },
+    {
+      text: "ComfyUI picture: No AI model is used here.",
+    },
+  ],
   lead: "Midjourney can turn a sentence into a picture you’d happily frame. **InvokeAI** and **ComfyUI** make pictures for free on your own computer. InvokeAI gives you a form to fill in. ComfyUI shows you every step and lets you change it. **How much do you want to set up yourself?**",
   original: {
     intro:

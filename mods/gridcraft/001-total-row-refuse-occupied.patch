@@ -1,8 +1,92 @@
+diff --git a/crates/engine/src/cmd/extra/data.rs b/crates/engine/src/cmd/extra/data.rs
+index cc4490e..a0c05fb 100644
+--- a/crates/engine/src/cmd/extra/data.rs
++++ b/crates/engine/src/cmd/extra/data.rs
+@@ -34,6 +34,9 @@ pub(super) fn table_resize(s: &mut Session, p: &Json) -> Result<Json> {
+         if sheet.cells.iter().any(|(_, x)| x.formula.as_ref().and_then(|f| f.array).is_some_and(|a| !a.is_single() && a.intersects(&r))) {
+             return Err(EngineError::Other("Multi-cell array formulas aren't allowed in tables.".into()));
+         }
++        if t.totals_row && r.end.row != t.range.end.row {
++            return Err(EngineError::Other("Turn off the total row first, then resize the table.".into()));
++        }
+         // Header text per new column (`None`: empty). Without a header row, a column that stays
+         // keeps its name.
+         let texts: Vec<Option<String>> = (r.start.col..=r.end.col)
+@@ -54,42 +57,47 @@ pub(super) fn table_resize(s: &mut Session, p: &Json) -> Result<Json> {
+         let old = t.range;
+         let old_cols = t.columns.clone();
+         let header_row = t.header_row;
++        let table_name = t.name.clone();
+         let mut cols = Vec::with_capacity(names.len());
++        let mut renames = Vec::new();
+         for (c, name) in (r.start.col..=r.end.col).zip(&names) {
+-            // A column that stays keeps its settings (totals, calculated formula): with a header
+-            // row it's found by name, without one by position.
+-            let existing = if header_row {
+-                // A header that was normalized into a generated name keeps the settings of the
+-                // column at its address, not of whichever column already has that name.
+-                let raw = texts.get((c - r.start.col) as usize).and_then(|x| x.as_deref());
+-                if c >= old.start.col && c <= old.end.col && raw != Some(name.as_str()) {
+-                    old_cols.get((c - old.start.col) as usize)
+-                } else {
+-                    old_cols.iter().find(|x| x.name.eq_ignore_ascii_case(name))
+-                }
+-            } else if c >= old.start.col && c <= old.end.col {
++            // A column that stays keeps the settings (totals, calculated formula) of the column
++            // at its address; a newly added column starts fresh so a duplicate header name never
++            // steals a kept column's total or formula.
++            let existing = if c >= old.start.col && c <= old.end.col {
+                 old_cols.get((c - old.start.col) as usize)
+             } else {
+                 None
+             };
++            if let Some(x) = existing
++                && !x.name.eq_ignore_ascii_case(name)
++            {
++                renames.push((si, table_name.clone(), old, x.name.clone(), name.clone()));
++            }
+             cols.push(match existing {
+                 Some(x) => TableColumn { name: name.clone(), ..x.clone() },
+                 None => TableColumn { name: name.clone(), totals: TotalsFn::None, totals_label: None, formula: None, unique_name: None, xml: None },
+             });
+         }
+-        let sheet = cx.sheet_mut(si)?;
+-        if header_row {
+-            // Headers hold constant text: a generated or de-duplicated name is written into its
+-            // cell, so the header row and the column names never disagree.
+-            for (c, col) in (r.start.col..=r.end.col).zip(&cols) {
+-                let at = CellRef::new(r.start.row, c);
+-                let constant_text = sheet.value(at).as_text() == Some(col.name.as_str()) && sheet.cell(at).is_some_and(|x| x.formula.is_none());
+-                if !constant_text {
+-                    let style = sheet.style_id(at);
+-                    sheet.set_cell(at, Cell { value: Value::text(col.name.as_str()), style, ..Default::default() });
++        {
++            let sheet = cx.sheet_mut(si)?;
++            if header_row {
++                // Headers hold constant text: a generated or de-duplicated name is written into its
++                // cell, so the header row and the column names never disagree.
++                for (c, col) in (r.start.col..=r.end.col).zip(&cols) {
++                    let at = CellRef::new(r.start.row, c);
++                    let constant_text = sheet.value(at).as_text() == Some(col.name.as_str()) && sheet.cell(at).is_some_and(|x| x.formula.is_none());
++                    if !constant_text {
++                        let style = sheet.style_id(at);
++                        sheet.set_cell(at, Cell { value: Value::text(col.name.as_str()), style, ..Default::default() });
++                    }
+                 }
+             }
+         }
++        if !renames.is_empty() {
++            crate::tables::rewrite_column_renames(cx, &renames);
++        }
++        let sheet = cx.sheet_mut(si)?;
+         let t = sheet.tables.get_mut(ti).ok_or_else(|| bad("table", "gone"))?;
+         t.columns = cols;
+         t.range = r;
 diff --git a/crates/engine/src/cmd/insert.rs b/crates/engine/src/cmd/insert.rs
-index cb39a20..07532bb 100644
+index cb39a20..0d60494 100644
 --- a/crates/engine/src/cmd/insert.rs
 +++ b/crates/engine/src/cmd/insert.rs
-@@ -794,4 +794,160 @@ mod tests {
+@@ -794,4 +794,440 @@ mod tests {
          };
          assert_eq!(stops, vec![(CfValueKind::Formula("$B$1".into()), Color::Rgb(0xABCABC)), (CfValueKind::Max, Color::Rgb(0xDEFDEF))]);
      }
@@ -162,6 +246,286 @@ index cb39a20..07532bb 100644
 +        assert_eq!(sh.value(CellRef::new(3, 1)).display(), "custom");
 +        assert_eq!(sh.value(CellRef::new(3, 2)).display(), "9");
 +    }
++
++    #[test]
++    fn table_resize_refuses_moving_total_row_and_keeps_cells_on_same_row_resize() {
++        let mut s = Session::new();
++        s.new_workbook();
++        s.execute("range.setValues", json!({"range": "A1", "values": [["H1", "H2", "Cost"], ["1", "2", "3"], ["Total", "5", "6"]]})).unwrap();
++        s.execute("insert.table", json!({"range": "A1:C3", "header": true, "name": "T"})).unwrap();
++        s.execute("selection.set", json!({"range": "A2"})).unwrap();
++        s.execute("table.totalRow", json!({"on": true})).unwrap();
++        s.execute("cell.set", json!({"cell": "F8", "input": "=C4+1"})).unwrap();
++        assert_eq!(s.doc().unwrap().wb.active().unwrap().value(CellRef::new(7, 5)).display(), "10");
++
++        // Any resize that would move the total row (larger OR smaller) is refused with the exact
++        // guidance, pushes no undo entry, and leaves F8 at 10 and A3 at "Total".
++        for to in ["A1:C5", "A1:C3", "A1:C2"] {
++            let err = s.execute("table.resize", json!({"table": "T", "range": to})).unwrap_err().to_string();
++            assert_eq!(err, "Turn off the total row first, then resize the table.");
++            let sh = s.doc().unwrap().wb.active().unwrap();
++            assert_eq!(sh.tables[0].range, RangeRef::parse("A1:C4").unwrap());
++            assert!(sh.tables[0].totals_row);
++            assert_eq!(sh.value(CellRef::new(2, 0)).display(), "Total");
++            assert_eq!(sh.value(CellRef::new(3, 0)).display(), "Total");
++            assert_eq!(sh.value(CellRef::new(3, 2)).display(), "9");
++            assert_eq!(sh.value(CellRef::new(7, 5)).display(), "10");
++        }
++        // Refused resizes add no undo step: one undo reverts the Enter Cell on F8, then redo brings it back.
++        let undone = s.execute("edit.undo", json!({})).unwrap();
++        assert_eq!(undone["undone"], "Enter Cell");
++        s.execute("edit.redo", json!({})).unwrap();
++        assert_eq!(s.doc().unwrap().wb.active().unwrap().value(CellRef::new(7, 5)).display(), "10");
++
++        // Typing directly under the table does not move or expand the table either.
++        s.execute("cell.set", json!({"cell": "A5", "input": "below"})).unwrap();
++        assert_eq!(s.doc().unwrap().wb.active().unwrap().tables[0].range, RangeRef::parse("A1:C4").unwrap());
++        assert_eq!(s.doc().unwrap().wb.active().unwrap().value(CellRef::new(4, 0)).display(), "below");
++
++        // Same-row resize never deletes or changes cells that already have content, inside or
++        // outside the new range (including a re-typed "Total" in A4 and an existing cell in D4).
++        s.execute("cell.set", json!({"cell": "A4", "input": "Sum"})).unwrap();
++        s.execute("cell.set", json!({"cell": "A4", "input": "Total"})).unwrap();
++        s.execute("cell.set", json!({"cell": "D4", "input": "keep"})).unwrap();
++        s.execute("table.resize", json!({"table": "T", "range": "B1:D4"})).unwrap();
++        let check_shifted = |sh: &Sheet| {
++            assert_eq!(sh.tables[0].range, RangeRef::parse("B1:D4").unwrap());
++            assert_eq!(sh.value(CellRef::new(3, 0)).display(), "Total");
++            assert_eq!(sh.value(CellRef::new(3, 2)).display(), "9");
++            assert_eq!(sh.value(CellRef::new(3, 3)).display(), "keep");
++            assert_eq!(sh.value(CellRef::new(7, 5)).display(), "10");
++        };
++        check_shifted(s.doc().unwrap().wb.active().unwrap());
++        let bytes = crate::io::save_bytes(&s.doc().unwrap().wb, "t.xlsx").unwrap();
++        let (reopened, _) = crate::io::open_bytes("t.xlsx", &bytes).unwrap();
++        check_shifted(reopened.active().unwrap());
++        let undone = s.execute("edit.undo", json!({})).unwrap();
++        assert_eq!(undone["undone"], "Resize Table");
++        assert_eq!(s.doc().unwrap().wb.active().unwrap().tables[0].range, RangeRef::parse("A1:C4").unwrap());
++        assert_eq!(s.doc().unwrap().wb.active().unwrap().value(CellRef::new(3, 0)).display(), "Total");
++        s.execute("edit.redo", json!({})).unwrap();
++        check_shifted(s.doc().unwrap().wb.active().unwrap());
++
++        // A cleared total stays empty on a same-row resize and never comes back.
++        s.execute("cell.set", json!({"cell": "C4", "input": ""})).unwrap();
++        s.execute("table.resize", json!({"table": "T", "range": "B1:E4"})).unwrap();
++        assert_eq!(s.doc().unwrap().wb.active().unwrap().value(CellRef::new(3, 2)).display(), "");
++        let bytes = crate::io::save_bytes(&s.doc().unwrap().wb, "t2.xlsx").unwrap();
++        let (reopened, _) = crate::io::open_bytes("t2.xlsx", &bytes).unwrap();
++        assert_eq!(reopened.active().unwrap().value(CellRef::new(3, 2)).display(), "");
++
++        // Turning the total row off first allows resizing vertically; Undo/Redo/XLSX all agree.
++        s.execute("table.totalRow", json!({"table": "T", "on": false})).unwrap();
++        s.execute("table.resize", json!({"table": "T", "range": "B1:D5"})).unwrap();
++        assert_eq!(s.doc().unwrap().wb.active().unwrap().tables[0].range, RangeRef::parse("B1:D5").unwrap());
++        s.execute("edit.undo", json!({})).unwrap();
++        assert_eq!(s.doc().unwrap().wb.active().unwrap().tables[0].range, RangeRef::parse("B1:E3").unwrap());
++        s.execute("edit.redo", json!({})).unwrap();
++        assert_eq!(s.doc().unwrap().wb.active().unwrap().tables[0].range, RangeRef::parse("B1:D5").unwrap());
++    }
++
++    #[test]
++    fn table_resize_renamed_column_updates_totals_and_outside_formulas() {
++        let mut s = Session::new();
++        s.new_workbook();
++        s.execute("range.setValues", json!({"range": "B1", "values": [["H1", "H2", "Cost"], ["1", "2", "3"], ["4", "5", "6"]]})).unwrap();
++        s.execute("insert.table", json!({"range": "B1:D3", "header": true, "name": "T"})).unwrap();
++        s.execute("selection.set", json!({"range": "B2"})).unwrap();
++        s.execute("table.totalRow", json!({"on": true})).unwrap();
++        s.execute("cell.set", json!({"cell": "F1", "input": "=SUM(T[Cost])"})).unwrap();
++        assert_eq!(s.doc().unwrap().wb.active().unwrap().value(CellRef::new(0, 5)).display(), "9");
++
++        s.execute("cell.set", json!({"cell": "A1", "input": "Cost"})).unwrap();
++        s.execute("table.resize", json!({"table": "T", "range": "A1:D4"})).unwrap();
++        let check_resized = |sh: &Sheet| {
++            assert_eq!(sh.tables[0].range, RangeRef::parse("A1:D4").unwrap());
++            assert_eq!(sh.value(CellRef::new(0, 0)).display(), "Cost");
++            assert_eq!(sh.value(CellRef::new(0, 3)).display(), "Cost2");
++            assert_eq!(sh.value(CellRef::new(3, 0)).display(), "");
++            assert_eq!(sh.value(CellRef::new(3, 1)).display(), "Total");
++            assert_eq!(sh.value(CellRef::new(3, 3)).display(), "9");
++            assert_eq!(sh.value(CellRef::new(0, 5)).display(), "9");
++            assert_eq!(
++                sh.cell(CellRef::new(3, 3)).and_then(|c| c.formula.as_ref()).map(|f| f.text.as_str()),
++                Some("SUBTOTAL(109,T[Cost2])")
++            );
++            assert_eq!(sh.cell(CellRef::new(0, 5)).and_then(|c| c.formula.as_ref()).map(|f| f.text.as_str()), Some("SUM(T[Cost2])"));
++        };
++        check_resized(s.doc().unwrap().wb.active().unwrap());
++
++        let bytes = crate::io::save_bytes(&s.doc().unwrap().wb, "t.xlsx").unwrap();
++        let (reopened, _) = crate::io::open_bytes("t.xlsx", &bytes).unwrap();
++        check_resized(reopened.active().unwrap());
++
++        s.execute("table.totalRow", json!({"table": "T", "on": false})).unwrap();
++        assert_eq!(s.doc().unwrap().wb.active().unwrap().value(CellRef::new(3, 3)).display(), "");
++        s.execute("edit.undo", json!({})).unwrap();
++        let undone = s.execute("edit.undo", json!({})).unwrap();
++        assert_eq!(undone["undone"], "Resize Table");
++        {
++            let sh = s.doc().unwrap().wb.active().unwrap();
++            assert_eq!(sh.tables[0].range, RangeRef::parse("B1:D4").unwrap());
++            assert_eq!(sh.value(CellRef::new(0, 3)).display(), "Cost");
++            assert_eq!(sh.value(CellRef::new(3, 3)).display(), "9");
++            assert_eq!(sh.value(CellRef::new(0, 5)).display(), "9");
++            assert_eq!(sh.cell(CellRef::new(0, 5)).and_then(|c| c.formula.as_ref()).map(|f| f.text.as_str()), Some("SUM(T[Cost])"));
++        }
++        s.execute("edit.redo", json!({})).unwrap();
++        check_resized(s.doc().unwrap().wb.active().unwrap());
++
++        // Chained dedupe (Cost -> Cost2, Cost2 -> Cost22) must not double-rename Cost into Cost22.
++        let mut s2 = Session::new();
++        s2.new_workbook();
++        s2.execute("range.setValues", json!({"range": "B1", "values": [["Cost", "Cost2"], ["1", "10"], ["2", "20"]]})).unwrap();
++        s2.execute("insert.table", json!({"range": "B1:C3", "header": true, "name": "T"})).unwrap();
++        s2.execute("cell.set", json!({"cell": "E1", "input": "=SUM(T[Cost])"})).unwrap();
++        s2.execute("cell.set", json!({"cell": "F1", "input": "=SUM(T[Cost2])"})).unwrap();
++        s2.execute("cell.set", json!({"cell": "A1", "input": "Cost"})).unwrap();
++        s2.execute("table.resize", json!({"table": "T", "range": "A1:C3"})).unwrap();
++        let sh = s2.doc().unwrap().wb.active().unwrap();
++        assert_eq!(sh.value(CellRef::new(0, 4)).display(), "3");
++        assert_eq!(sh.value(CellRef::new(0, 5)).display(), "30");
++    }
++
++    #[test]
++    fn table_resize_keeps_hidden_rows_and_neighbouring_tables_intact() {
++        let mut s = Session::new();
++        s.new_workbook();
++        s.execute("range.setValues", json!({"range": "B1", "values": [["Item", "Note", "Cost"], ["a", "x", "3"], ["b", "y", "6"]]})).unwrap();
++        s.execute("insert.table", json!({"range": "B1:D3", "header": true, "name": "T"})).unwrap();
++        s.execute("selection.set", json!({"range": "B2"})).unwrap();
++        s.execute("table.totalRow", json!({"on": true})).unwrap();
++        s.execute("selection.set", json!({"range": "B1"})).unwrap();
++        s.execute("data.filterBy", json!({"column": 0, "values": ["a"], "blanks": false})).unwrap();
++        s.execute("home.hideRows", json!({"rows": "2:2"})).unwrap();
++        assert_eq!(s.doc().unwrap().wb.active().unwrap().value(CellRef::new(3, 3)).display(), "0");
++
++        s.execute("table.resize", json!({"table": "T", "range": "B1:E4"})).unwrap();
++        let check_widened = |sh: &Sheet| {
++            assert_eq!(sh.tables[0].range, RangeRef::parse("B1:E4").unwrap());
++            assert!(sh.is_row_hidden(1) && sh.is_row_hidden(2));
++            assert!(!sh.is_row_hidden(3));
++            assert_eq!(sh.value(CellRef::new(3, 3)).display(), "0");
++        };
++        check_widened(s.doc().unwrap().wb.active().unwrap());
++        let bytes = crate::io::save_bytes(&s.doc().unwrap().wb, "t.xlsx").unwrap();
++        let (reopened, _) = crate::io::open_bytes("t.xlsx", &bytes).unwrap();
++        check_widened(reopened.active().unwrap());
++        s.execute("edit.undo", json!({})).unwrap();
++        assert_eq!(s.doc().unwrap().wb.active().unwrap().tables[0].range, RangeRef::parse("B1:D4").unwrap());
++        assert!(s.doc().unwrap().wb.active().unwrap().is_row_hidden(1));
++        s.execute("edit.redo", json!({})).unwrap();
++        check_widened(s.doc().unwrap().wb.active().unwrap());
++
++        let mut s2 = Session::new();
++        s2.new_workbook();
++        s2.execute("range.setValues", json!({"range": "B1", "values": [["Item", "Note", "Cost"], ["a", "x", "3"], ["b", "y", "6"]]})).unwrap();
++        s2.execute(
++            "range.setValues",
++            json!({"range": "G1", "values": [["K", "V"], ["keep", "2"], ["keep", "3"], ["keep", "5"], ["drop", "100"], ["keep", "0"]]}),
++        )
++        .unwrap();
++        s2.execute("insert.table", json!({"range": "B1:D3", "header": true, "name": "T"})).unwrap();
++        s2.execute("insert.table", json!({"range": "G1:H6", "header": true, "name": "U"})).unwrap();
++        s2.execute("selection.set", json!({"range": "B2"})).unwrap();
++        s2.execute("table.totalRow", json!({"on": true})).unwrap();
++        s2.execute("selection.set", json!({"range": "G2"})).unwrap();
++        s2.execute("table.totalRow", json!({"on": true})).unwrap();
++        s2.execute("selection.set", json!({"range": "G1"})).unwrap();
++        s2.execute("data.filterBy", json!({"column": 0, "values": ["keep"], "blanks": false})).unwrap();
++        assert!(s2.doc().unwrap().wb.active().unwrap().is_row_hidden(4));
++        assert_eq!(s2.doc().unwrap().wb.active().unwrap().value(CellRef::new(6, 7)).display(), "10");
++
++        let err = s2.execute("table.resize", json!({"table": "T", "range": "B1:D5"})).unwrap_err().to_string();
++        assert_eq!(err, "Turn off the total row first, then resize the table.");
++        assert_eq!(s2.doc().unwrap().wb.active().unwrap().tables[0].range, RangeRef::parse("B1:D4").unwrap());
++        assert!(s2.doc().unwrap().wb.active().unwrap().is_row_hidden(4));
++        assert_eq!(s2.doc().unwrap().wb.active().unwrap().value(CellRef::new(6, 7)).display(), "10");
++
++        s2.execute("table.resize", json!({"table": "T", "range": "B1:E4"})).unwrap();
++        let check_n = |sh: &Sheet| {
++            assert_eq!(sh.tables[0].range, RangeRef::parse("B1:E4").unwrap());
++            assert!(sh.is_row_hidden(4));
++            assert_eq!(sh.value(CellRef::new(6, 7)).display(), "10");
++        };
++        check_n(s2.doc().unwrap().wb.active().unwrap());
++        let bytes = crate::io::save_bytes(&s2.doc().unwrap().wb, "t3.xlsx").unwrap();
++        let (reopened, _) = crate::io::open_bytes("t3.xlsx", &bytes).unwrap();
++        check_n(reopened.active().unwrap());
++        s2.execute("edit.undo", json!({})).unwrap();
++        assert_eq!(s2.doc().unwrap().wb.active().unwrap().tables[0].range, RangeRef::parse("B1:D4").unwrap());
++        assert!(s2.doc().unwrap().wb.active().unwrap().is_row_hidden(4));
++        s2.execute("edit.redo", json!({})).unwrap();
++        check_n(s2.doc().unwrap().wb.active().unwrap());
++    }
++
++    #[test]
++    fn total_row_off_clears_escaped_column_names_and_narrow_widen_totals() {
++        // Case 1: column names containing brackets or apostrophes ("Cost [USD]", "Cost's").
++        for header in ["Cost [USD]", "Cost's"] {
++            let mut s = Session::new();
++            s.new_workbook();
++            s.execute("range.setValues", json!({"range": "A1", "values": [["Item", "Old"], ["a", "2"], ["b", "5"]]})).unwrap();
++            s.execute("insert.table", json!({"range": "A1:B3", "header": true, "name": "T"})).unwrap();
++            s.execute("cell.set", json!({"cell": "F1", "input": "=SUM(T[Old])"})).unwrap();
++            s.execute("selection.set", json!({"range": "A2"})).unwrap();
++            s.execute("table.totalRow", json!({"on": true})).unwrap();
++            s.execute("cell.set", json!({"cell": "B1", "input": header})).unwrap();
++            // Setting total function to "none" clears B4 cleanly, and Undo brings it back.
++            s.execute("table.totalFunction", json!({"table": "T", "column": header, "function": "none"})).unwrap();
++            assert_eq!(s.doc().unwrap().wb.active().unwrap().value(CellRef::new(3, 1)).display(), "");
++            s.execute("edit.undo", json!({})).unwrap();
++            assert_eq!(s.doc().unwrap().wb.active().unwrap().value(CellRef::new(3, 1)).display(), "7");
++
++            // Turning Total Row off removes B4, so growing to A1:B6 does not double-count it.
++            s.execute("table.totalRow", json!({"table": "T", "on": false})).unwrap();
++            s.execute("table.resize", json!({"table": "T", "range": "A1:B6"})).unwrap();
++            let check7 = |sh: &Sheet| {
++                assert_eq!(sh.tables[0].range, RangeRef::parse("A1:B6").unwrap());
++                assert_eq!(sh.value(CellRef::new(3, 1)).display(), "");
++                assert_eq!(sh.value(CellRef::new(0, 5)).display(), "7");
++            };
++            check7(s.doc().unwrap().wb.active().unwrap());
++            s.execute("edit.undo", json!({})).unwrap();
++            assert_eq!(s.doc().unwrap().wb.active().unwrap().tables[0].range, RangeRef::parse("A1:B3").unwrap());
++            s.execute("edit.redo", json!({})).unwrap();
++            check7(s.doc().unwrap().wb.active().unwrap());
++
++            // Typing 10 into B5 gives 17 (not 34) and survives XLSX save and reopen.
++            s.execute("cell.set", json!({"cell": "B5", "input": "10"})).unwrap();
++            assert_eq!(s.doc().unwrap().wb.active().unwrap().value(CellRef::new(0, 5)).display(), "17");
++            let bytes = crate::io::save_bytes(&s.doc().unwrap().wb, "escaped.xlsx").unwrap();
++            let (reopened, _) = crate::io::open_bytes("escaped.xlsx", &bytes).unwrap();
++            assert_eq!(reopened.active().unwrap().value(CellRef::new(3, 1)).display(), "");
++            assert_eq!(reopened.active().unwrap().value(CellRef::new(0, 5)).display(), "17");
++        }
++
++        // Case 2: narrow A1:C4 -> A1:B4, re-widen to A1:C4, turn totals off, grow to A1:C6.
++        let mut s = Session::new();
++        s.new_workbook();
++        s.execute("range.setValues", json!({"range": "A1", "values": [["H1", "H2", "Cost"], ["1", "2", "3"], ["4", "5", "6"]]})).unwrap();
++        s.execute("insert.table", json!({"range": "A1:C3", "header": true, "name": "T"})).unwrap();
++        s.execute("cell.set", json!({"cell": "F1", "input": "=SUM(T[Cost])"})).unwrap();
++        s.execute("selection.set", json!({"range": "A2"})).unwrap();
++        s.execute("table.totalRow", json!({"on": true})).unwrap();
++        s.execute("table.resize", json!({"table": "T", "range": "A1:B4"})).unwrap();
++        s.execute("table.resize", json!({"table": "T", "range": "A1:C4"})).unwrap();
++        s.execute("table.totalRow", json!({"table": "T", "on": false})).unwrap();
++        s.execute("table.resize", json!({"table": "T", "range": "A1:C6"})).unwrap();
++        let check9 = |sh: &Sheet| {
++            assert_eq!(sh.tables[0].range, RangeRef::parse("A1:C6").unwrap());
++            assert_eq!(sh.value(CellRef::new(3, 2)).display(), "");
++            assert_eq!(sh.value(CellRef::new(0, 5)).display(), "9");
++        };
++        check9(s.doc().unwrap().wb.active().unwrap());
++        let bytes = crate::io::save_bytes(&s.doc().unwrap().wb, "narrow_widen.xlsx").unwrap();
++        let (reopened, _) = crate::io::open_bytes("narrow_widen.xlsx", &bytes).unwrap();
++        check9(reopened.active().unwrap());
++        s.execute("edit.undo", json!({})).unwrap();
++        assert_eq!(s.doc().unwrap().wb.active().unwrap().tables[0].range, RangeRef::parse("A1:C3").unwrap());
++        s.execute("edit.redo", json!({})).unwrap();
++        check9(s.doc().unwrap().wb.active().unwrap());
++    }
  }
 diff --git a/crates/engine/src/cmd/insert/table.rs b/crates/engine/src/cmd/insert/table.rs
 index 9cb6b72..839bd82 100644
@@ -206,6 +570,55 @@ index 9cb6b72..839bd82 100644
          }
      }
  }
+diff --git a/crates/engine/src/tables.rs b/crates/engine/src/tables.rs
+index fd34fe2..d2bd8e3 100644
+--- a/crates/engine/src/tables.rs
++++ b/crates/engine/src/tables.rs
+@@ -385,7 +385,12 @@ pub(crate) fn sync_headers(cx: &mut crate::cmd::Ctx) {
+     if renames.is_empty() {
+         return;
+     }
+-    // Structured references follow the new names.
++    rewrite_column_renames(cx, &renames);
++    cx.structural = true;
++}
++
++/// Rewrites structured references across the workbook after table columns are renamed.
++pub(crate) fn rewrite_column_renames(cx: &mut crate::cmd::Ctx<'_>, renames: &[(usize, String, RangeRef, String, String)]) {
+     for i in 0..cx.wb.sheets.len() {
+         let formulas: Vec<(CellRef, std::sync::Arc<Formula>)> =
+             cx.wb.sheets.get(i).map(|s| s.cells.iter().filter_map(|(c, x)| x.formula.clone().map(|f| (c, f))).collect()).unwrap_or_default();
+@@ -394,15 +399,13 @@ pub(crate) fn sync_headers(cx: &mut crate::cmd::Ctx) {
+             let mut hit = false;
+             let ne = e.map(&mut |x| match x {
+                 gridcraft_formula::Expr::Struct(mut st) => {
+-                    for (si, table, range, old, name) in &renames {
+-                        let this = if st.table.is_empty() { i == *si && range.contains(c) } else { st.table.eq_ignore_ascii_case(table) };
+-                        if this {
+-                            for end in [&mut st.col_start, &mut st.col_end].into_iter().flatten() {
+-                                if end.eq_ignore_ascii_case(old) {
+-                                    *end = name.clone();
+-                                    hit = true;
+-                                }
+-                            }
++                    for end in [&mut st.col_start, &mut st.col_end].into_iter().flatten() {
++                        if let Some((_, _, _, _, name)) = renames.iter().find(|(si, table, range, old, _)| {
++                            let this = if st.table.is_empty() { i == *si && range.contains(c) } else { st.table.eq_ignore_ascii_case(table) };
++                            this && end.eq_ignore_ascii_case(old)
++                        }) {
++                            *end = name.clone();
++                            hit = true;
+                         }
+                     }
+                     gridcraft_formula::Expr::Struct(st)
+@@ -414,7 +417,6 @@ pub(crate) fn sync_headers(cx: &mut crate::cmd::Ctx) {
+             }
+         }
+     }
+-    cx.structural = true;
+ }
+ 
+ #[cfg(test)]
 diff --git a/crates/ui-egui/src/dialogs/about.rs b/crates/ui-egui/src/dialogs/about.rs
 index c48c624..589e5e8 100644
 --- a/crates/ui-egui/src/dialogs/about.rs

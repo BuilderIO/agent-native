@@ -1,4 +1,9 @@
-import { clipSlide, figcraftResize, lightcraftNightfall } from "./guides/clips";
+import {
+  clipSlide,
+  figcraftCards,
+  figcraftResize,
+  lightcraftNightfall,
+} from "./guides/clips";
 import type { GuideSlide, StudyClip } from "./guides/types";
 import type { App } from "./store-content";
 
@@ -6,18 +11,24 @@ import type { App } from "./store-content";
 
 export type AppPicture = Omit<GuideSlide, "caption" | "clip"> & {
   clip?: Omit<StudyClip, "caption">;
-  /** What the page has to say so the picture doesn’t mislead: it shows our own build with mods, or the Mac app when Get installs the web edition. */
-  note?: "ownBuild" | "macApp";
+  /** Said with the credits: our own build with mods (ownBuildPointer also says the clip pointer was drawn in), the Mac app when Get installs the web edition, or a full server. */
+  note?: "ownBuild" | "ownBuildPointer" | "macApp" | "testServer";
+  /** Opens the gallery, ahead of the listing pictures. */
+  lead?: boolean;
 };
 
 /**
  * Pictures from our reviews and guides that an app’s own page adds to its
  * listing ones. Leave out failures, older versions, single mods and anything
- * that repeats a listing picture. A credit written into a guide’s caption goes
- * in `credit` here, because the app page shows no captions.
+ * that repeats a listing picture. An entry with a listing picture’s own address
+ * gives that picture its description and credit. A credit written into a guide’s caption goes
+ * in `credit` here. The page lists it at the bottom.
  */
 const pictures: Record<string, AppPicture[]> = {
-  figcraft: [{ ...clipSlide(figcraftResize), note: "ownBuild" }],
+  figcraft: [
+    { ...clipSlide(figcraftCards), note: "ownBuild" },
+    { ...clipSlide(figcraftResize), note: "ownBuildPointer" },
+  ],
   compositor: [
     {
       src: "/store-preview/samples/riviera-compositor.webp",
@@ -67,7 +78,8 @@ const pictures: Record<string, AppPicture[]> = {
       },
     },
     {
-      src: "/store-preview/guides/datagrip/query-dbeaver.webp",
+      lead: true,
+      src: "/store-preview/apps/dbeaver.webp?v=0d06dbc19cd9",
       width: 2880,
       height: 1800,
       alt: "An airline revenue query and its results in DBeaver",
@@ -91,6 +103,7 @@ const pictures: Record<string, AppPicture[]> = {
   ],
   appflowy: [
     {
+      lead: true,
       src: "/store-preview/guides/notion/plan-appflowy.webp",
       width: 1920,
       height: 1200,
@@ -116,6 +129,29 @@ const pictures: Record<string, AppPicture[]> = {
       credit: {
         text: "A sample exhibition plan with made-up rooms, dates and amounts",
       },
+    },
+  ],
+  immich: [
+    {
+      note: "testServer",
+      src: "/store-preview/apps/immich.webp?v=fa76fa589052",
+      width: 2880,
+      height: 1800,
+      alt: "Immich with landscape photos grouped by day, and albums, favorites and the archive in the sidebar",
+    },
+    {
+      note: "testServer",
+      src: "/store-preview/apps/immich-2.webp?v=4cdb1fadf4fc",
+      width: 2880,
+      height: 1800,
+      alt: "A Travel highlights album in Immich with lighthouse and desert photos grouped by day",
+    },
+    {
+      note: "testServer",
+      src: "/store-preview/apps/immich-3.webp?v=ceb7399d2be9",
+      width: 2880,
+      height: 1800,
+      alt: "A lighthouse on a wooded headland open in Immich’s photo viewer",
     },
   ],
   filmcraft: [
@@ -265,14 +301,15 @@ const pictures: Record<string, AppPicture[]> = {
   materialcraft: [
     {
       note: "macApp",
-      src: "/store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp",
-      width: 2400,
-      height: 1500,
+      src: "/store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp?v=273cd3dbfc",
+      width: 1628,
+      height: 1350,
       alt: "A glazed green tile in MaterialCraft, with its connected blocks at the top, the tile on a rounded cube and one of its images below",
     },
   ],
   mermaid: [
     {
+      lead: true,
       src: "/store-preview/guides/lucidchart-alternatives/database-mermaid.webp",
       width: 2880,
       height: 1800,
@@ -292,6 +329,7 @@ const pictures: Record<string, AppPicture[]> = {
   ],
   graphviz: [
     {
+      lead: true,
       src: "/store-preview/guides/omnigraffle-alternatives/network-graphviz.webp",
       width: 2880,
       height: 1800,
@@ -316,6 +354,7 @@ const pictures: Record<string, AppPicture[]> = {
   ],
   openslide: [
     {
+      lead: true,
       src: "/store-preview/guides/openslide-review/coast-walk-comment.png",
       width: 1440,
       height: 900,
@@ -328,6 +367,7 @@ const pictures: Record<string, AppPicture[]> = {
   ],
   zed: [
     {
+      lead: true,
       src: "/store-preview/guides/cursor/d-zed-main.webp",
       width: 1600,
       height: 1000,
@@ -354,6 +394,7 @@ const pictures: Record<string, AppPicture[]> = {
       alt: "Ghostty with a search box for reftable, one of four matches picked out in orange and the rest in yellow",
     },
     {
+      lead: true,
       src: "/store-preview/guides/warp/ghostty-splits.webp",
       width: 2600,
       height: 1600,
@@ -381,6 +422,7 @@ const pictures: Record<string, AppPicture[]> = {
       alt: "T3 Code with a list of threads on the left and a request being worked on by four agents",
     },
     {
+      lead: true,
       src: "/store-preview/guides/conductor/t3-phone.webp",
       width: 2000,
       height: 1367,

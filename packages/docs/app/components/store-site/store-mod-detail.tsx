@@ -12,6 +12,7 @@ import {
   type ModExample,
 } from "./store-mod-examples";
 import { type HostApp, hostApp } from "./store-mod-hosts";
+import { ModOutline } from "./store-mod-outline";
 import { useModCopy } from "./store-mods-copy";
 import {
   modIcon,
@@ -213,7 +214,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
                   <>
                     <a
                       href={frame.screenshot}
-                      className="block min-w-0 cursor-zoom-in rounded-xl"
+                      className="relative block min-w-0 cursor-zoom-in rounded-xl"
                     >
                       <StoreScreenshot
                         hero
@@ -229,6 +230,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
                         }
                         className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)]"
                       />
+                      <ModOutline src={frame.screenshot} />
                     </a>
                     <ClipCredit src={frame.screenshot} className="mt-2" />
                   </>
@@ -314,7 +316,10 @@ function ModOverview({ mod, name }: { mod: Mod; name: string }) {
           {video ? (
             <StoreVideo hero clip={video} poster={image} alt={name} />
           ) : (
-            <a href={image} className="block cursor-zoom-in rounded-xl">
+            <a
+              href={image}
+              className="relative block cursor-zoom-in rounded-xl"
+            >
               <StoreScreenshot
                 hero
                 src={image}
@@ -323,6 +328,7 @@ function ModOverview({ mod, name }: { mod: Mod; name: string }) {
                 alt={name}
                 className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)]"
               />
+              <ModOutline src={image} />
             </a>
           )}
           {credit && <ClipCredit src={credit} className="mt-2" />}

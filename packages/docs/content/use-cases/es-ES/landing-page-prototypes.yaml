@@ -21,7 +21,7 @@ how_to:
   heading: Cómo crear un prototipo de landing page con IA
   steps:
     - title: Describe tu lanzamiento
-      body: "En la pantalla de inicio de Design, pega tu briefing de lanzamiento en el cuadro **Nuevo diseño**: [la oferta, para quién es y la llamada a la acción](https://www.agent-native.com/articles/how-do-you-build-a-landing-page-with-ai/). O adjunta el briefing como archivo y elige el sistema de diseño de tu marca debajo del cuadro."
+      body: "En la pantalla de inicio de Design, pega tu briefing de lanzamiento en el cuadro **Nuevo diseño**: la oferta, para quién es y la llamada a la acción. O adjunta el briefing como archivo y elige el sistema de diseño de tu marca debajo del cuadro."
       image:
         dark: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2Fe8d189f62f944b3d935b058b826150b3
         light: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2F8db8cda1abfe476f954bfa5bc50a7b6d
@@ -98,4 +98,4 @@ faqs:
     - q: ¿Qué obtengo al exportar la landing page?
       a: "**Descargar HTML** te da un solo archivo que se abre en cualquier navegador y carga sus estilos por internet. **Descargar ZIP** contiene todos los archivos de la página, y **Descargar para Figma (SVG)** te da capas que puedes editar en Figma. La documentación recoge [todas las opciones de exportación](https://www.agent-native.com/docs/template-design-features/#export)."
     - q: ¿En qué se diferencia Design de pedirle una landing page a un chatbot?
-      a: "Un chatbot te da código que tienes que pegar en algún sitio antes de poder ver la página. En Design, el agente crea la página en un editor que puedes ver y en el que puedes hacer clic, en varias versiones. La cambias a mano o pidiéndoselo, en la misma página. Eso es una [aplicación agéntica](https://www.agent-native.com/articles/what-is-an-agent-native-app/): la inteligencia de un agente, la intuición de una aplicación."
+      a: "Un chatbot te da código que tienes que pegar en algún sitio antes de poder ver la página. En Design, el agente crea la página en un editor que puedes ver y en el que puedes hacer clic, en varias versiones. La cambias a mano o pidiéndoselo, en la misma página. Eso es una [aplicación agéntica](https://www.agent-native.com/docs/what-is-agent-native/): la inteligencia de un agente, la intuición de una aplicación."

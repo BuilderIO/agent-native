@@ -89,8 +89,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because we don’t have one project that the apps all open.",
-        status: "Not tested",
+          "After Effects and EffectCraft rendered the same 209-layer project differently in all eight frames we checked, so comparing their speed wouldn’t be fair.",
+        status: "Not compared",
       },
     },
     EffectCraft: {
@@ -101,8 +101,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because we don’t have one project that the apps all open.",
-        status: "Not tested",
+          "After Effects and EffectCraft rendered the same 209-layer project differently in all eight frames we checked, so comparing their speed wouldn’t be fair.",
+        status: "Not compared",
       },
       "User feedback": {
         sentence:
@@ -366,8 +366,8 @@ export const gradeReasons: Partial<
     Concat: {
       Compatibility: {
         sentence:
-          "We haven’t checked how videos and captions exported from Concat look in CapCut.",
-        status: "Not tested",
+          "We tried one MP4 from Concat in CapCut with captions we supplied separately, too little to give a grade.",
+        status: "Not graded",
       },
       Performance: {
         sentence:
@@ -595,11 +595,6 @@ export const gradeReasons: Partial<
           "All three apps connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
       },
-      Performance: {
-        sentence:
-          "We added DbGate on December 24, 2026, and haven’t timed it yet.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for DbGate.",
@@ -754,8 +749,8 @@ export const gradeReasons: Partial<
     FigCraft: {
       Compatibility: {
         sentence:
-          "We couldn’t sign in to Figma with our test account, so we couldn’t test how Figma designs hold up in FigCraft.",
-        status: "Can't test yet",
+          "Our screenshots let us judge how 6 of the 19 returned designs looked when first opened in FigCraft. That’s too few to grade compatibility.",
+        status: "Not graded",
       },
       Performance: {
         sentence:
@@ -778,8 +773,8 @@ export const gradeReasons: Partial<
     OpenPencil: {
       Compatibility: {
         sentence:
-          "We couldn’t sign in to Figma with our test account, so we couldn’t test how Figma designs hold up in OpenPencil.",
-        status: "Can't test yet",
+          "Our screenshots let us judge how 11 of the 20 returned designs looked when first opened in OpenPencil. That’s too few to grade compatibility.",
+        status: "Not graded",
       },
       Performance: {
         sentence:
@@ -845,11 +840,6 @@ export const gradeReasons: Partial<
           "Apple’s security updates give dates for macOS, but they don’t tell us when Finder changed.",
         status: "No public record",
       },
-      Performance: {
-        sentence:
-          "We haven’t graded Finder and RustyFiles for speed. We set up a test on a rented Mac, but our clicks reached it too unevenly for a fair comparison, so we stopped before timing either app.",
-        status: "Not graded",
-      },
     },
     RustyFiles: {
       Compatibility: {
@@ -861,11 +851,6 @@ export const gradeReasons: Partial<
         sentence:
           "RustyFiles first came out in November 2026, so it has no full month of releases to check yet.",
         status: "New",
-      },
-      Performance: {
-        sentence:
-          "We haven’t graded Finder and RustyFiles for speed. We set up a test on a rented Mac, but our clicks reached it too unevenly for a fair comparison, so we stopped before timing either app.",
-        status: "Not graded",
       },
       "User feedback": {
         sentence:
@@ -1839,9 +1824,8 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence:
-          "We added DeckCraft to this page on December 24, 2026, and haven’t timed it against Pitch yet.",
-        status: "Not tested",
+        sentence: "We couldn’t finish a fair speed test of these apps.",
+        status: "Not compared",
       },
       "User feedback": {
         sentence:
@@ -1851,9 +1835,8 @@ export const gradeReasons: Partial<
     },
     "Open Slide": {
       Performance: {
-        sentence:
-          "We can’t finish timing these apps without a Pitch test account.",
-        status: "Not tested",
+        sentence: "We couldn’t finish a fair speed test of these apps.",
+        status: "Not compared",
       },
       "User feedback": {
         sentence:
@@ -1868,9 +1851,8 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       Performance: {
-        sentence:
-          "We can’t finish timing these apps without a Pitch test account.",
-        status: "Not tested",
+        sentence: "We couldn’t finish a fair speed test of these apps.",
+        status: "Not compared",
       },
       "User feedback": {
         sentence:
@@ -2257,11 +2239,6 @@ export const gradeReasons: Partial<
         sentence:
           "All three apps connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
-      },
-      Performance: {
-        sentence:
-          "We added DbGate on December 24, 2026, and haven’t timed it yet.",
-        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -2795,8 +2772,8 @@ export const gradeReasons: Partial<
     Concat: {
       Compatibility: {
         sentence:
-          "We haven’t checked how videos and captions exported from Concat look in CapCut.",
-        status: "Not tested",
+          "We tried one MP4 from Concat in CapCut with captions we supplied separately, too little to give a grade.",
+        status: "Not graded",
       },
       Performance: {
         sentence:
@@ -2916,8 +2893,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We don't have a common way to time when the same layers are ready to edit or when a preview frame finishes drawing.",
-        status: "Can't test yet",
+          "After Effects and EffectCraft rendered the same 209-layer project differently in all eight frames we checked, so comparing their speed wouldn’t be fair.",
+        status: "Not compared",
       },
     },
     EffectCraft: {
@@ -2928,8 +2905,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We don't have a common way to time when the same layers are ready to edit or when a preview frame finishes drawing.",
-        status: "Can't test yet",
+          "After Effects and EffectCraft rendered the same 209-layer project differently in all eight frames we checked, so comparing their speed wouldn’t be fair.",
+        status: "Not compared",
       },
       "User feedback": {
         sentence:
@@ -2988,8 +2965,8 @@ export const gradeReasons: Partial<
     FigCraft: {
       Compatibility: {
         sentence:
-          "We couldn’t sign in to Figma with our test account, so we couldn’t test how Figma designs hold up in FigCraft.",
-        status: "Can't test yet",
+          "Our screenshots let us judge how 6 of the 19 returned designs looked when first opened in FigCraft. That’s too few to grade compatibility.",
+        status: "Not graded",
       },
       Performance: {
         sentence:
@@ -3708,8 +3685,8 @@ export const gradeReasons: Partial<
     OpenPencil: {
       Compatibility: {
         sentence:
-          "We couldn’t sign in to Figma with our test account, so we couldn’t test how Figma designs hold up in OpenPencil.",
-        status: "Can't test yet",
+          "Our screenshots let us judge how 11 of the 20 returned designs looked when first opened in OpenPencil. That’s too few to grade compatibility.",
+        status: "Not graded",
       },
       Performance: {
         sentence:
@@ -3843,11 +3820,6 @@ export const gradeReasons: Partial<
           "Apple’s security updates give dates for macOS, but they don’t tell us when Finder changed.",
         status: "No public record",
       },
-      Performance: {
-        sentence:
-          "We haven’t graded Finder and RustyFiles for speed. We set up a test on a rented Mac, but our clicks reached it too unevenly for a fair comparison, so we stopped before timing either app.",
-        status: "Not graded",
-      },
     },
     RustyFiles: {
       Compatibility: {
@@ -3859,11 +3831,6 @@ export const gradeReasons: Partial<
         sentence:
           "RustyFiles first came out in November 2026, so it has no full month of releases to check yet.",
         status: "New",
-      },
-      Performance: {
-        sentence:
-          "We haven’t graded Finder and RustyFiles for speed. We set up a test on a rented Mac, but our clicks reached it too unevenly for a fair comparison, so we stopped before timing either app.",
-        status: "Not graded",
       },
       "User feedback": {
         sentence:

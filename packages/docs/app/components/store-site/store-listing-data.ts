@@ -311,7 +311,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   notecraft: {
     alternative: "Microsoft OneNote",
     overview:
-      "NoteCraft is a free, open-source alternative to Microsoft OneNote for sketching beside your notes. Use it as a scratchpad. Save your work elsewhere before refreshing or closing the tab.",
+      "NoteCraft is a free, open-source alternative to Microsoft OneNote for sketching beside your notes. It keeps your notes inside the app on your computer. Keep a second copy of anything important.",
     features: [
       "Keep notes, sketches and references on one page",
       "Place a diagram beside meeting notes",

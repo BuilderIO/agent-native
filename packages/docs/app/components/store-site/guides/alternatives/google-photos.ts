@@ -128,6 +128,16 @@ export const googlePhotosAlternatives: AlternativesGuide = {
             href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
           },
         },
+        {
+          src: "/store-preview/guides/google-photos/album-ente.webp",
+          width: 1920,
+          height: 1200,
+          alt: "An open album in Ente Photos in a web browser, with five photos of a fox, an owl, an old bus and two nebulas",
+          credit: {
+            text: "Eagle owl: indygnome, CC BY 2.0. Bug Nebula: ESA/NASA and Albert Zijlstra, CC BY 4.0. Omega Nebula: ESA, NASA and J. Hester (Arizona State University), CC BY 4.0. Other photos: CC0",
+            href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
+          },
+        },
       ],
       review: {
         intro:
@@ -197,6 +207,26 @@ export const googlePhotosAlternatives: AlternativesGuide = {
     immich: {
       intro:
         "A free photo library you run on your own server, with phone apps, face search and shared albums.",
+      slides: [
+        {
+          src: "/store-preview/apps/immich.webp?v=fa76fa589052",
+          width: 2880,
+          height: 1800,
+          alt: "Immich with landscape photos grouped by day, and albums, favorites and the archive in the sidebar",
+        },
+        {
+          src: "/store-preview/apps/immich-2.webp?v=4cdb1fadf4fc",
+          width: 2880,
+          height: 1800,
+          alt: "A Travel highlights album in Immich with lighthouse and desert photos grouped by day",
+        },
+        {
+          src: "/store-preview/apps/immich-3.webp?v=ceb7399d2be9",
+          width: 2880,
+          height: 1800,
+          alt: "A lighthouse on a wooded headland open in Immich’s photo viewer",
+        },
+      ],
       review: {
         intro:
           "The full version of Immich keeps your originals on a drive you control. **You also look after the server.** That matters when you want your phone to back up on holiday or a friend to open an album from home.",
@@ -293,4 +323,13 @@ export const googlePhotosAlternatives: AlternativesGuide = {
       href: "https://docs.immich.app/features/command-line-interface",
     },
   },
+  credits: [
+    {
+      text: "Immich pictures: These show the full Immich 4.0.1 server, which we set up for testing with a sample library. The dates beside the photos (“Sun, Sep 20”, “Sun, Sep 6”) and the end of the album’s date range (“Sep 20, 2026”) are made up. “Not backed up” and the storage numbers are what Immich shows for this test server.",
+    },
+    {
+      text: "Immich pictures: Full photo list",
+      href: "/store-preview/apps/immich-photo-credits.txt",
+    },
+  ],
 };

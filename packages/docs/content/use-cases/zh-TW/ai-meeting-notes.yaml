@@ -31,7 +31,7 @@ how_to:
         light: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2Fe58e7dd45fa3459fb1cdb3840fed0126
         alt: 每週產品同步會議的 Clips Desktop 提醒特寫。Join Meet & open Clips 按鈕的選單已展開：Join only、Start notes only 和 Snooze 5 min。
     - title: 閱讀你的筆記與行動項目
-      body: 通話結束後，會議頁面會在逐字稿旁顯示你的筆記和 AI 筆記：摘要、要點，以及依與會者整理的行動項目。分享之前，請先對照逐字稿[檢查 AI 會議筆記](https://www.agent-native.com/articles/how-to-use-ai-to-take-meeting-notes/)。
+      body: 通話結束後，會議頁面會在逐字稿旁顯示你的筆記和 AI 筆記：摘要、要點，以及依與會者整理的行動項目。分享之前，請先對照逐字稿檢查 AI 會議筆記。
       image:
         dark: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2F0ba0a151caef41e8904d6535671c47bc
         light: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2Fbdf5e7b84ab64a288c0837959eedb85b
@@ -96,4 +96,4 @@ faqs:
     - q: Clips 可以在 Windows 上做會議筆記嗎？
       a: Clips Desktop 可在 Mac、Windows 和 Linux 上執行，但擷取其他與會者聲音的功能只支援 Mac。在 Windows 和 Linux 上，Clips 只會錄下你的麥克風，因此遠端與會者不會出現在逐字稿和行動項目中。
     - q: Clips 和 Zoom 或 Google Meet 內建的 AI 記錄功能有什麼不同？
-      a: 通話應用程式的 AI 記錄功能只限於該應用程式的通話。Clips 則把所有會議，不論來自哪個通話應用程式，都放在同一個資料庫。問 [Clips agent](https://www.agent-native.com/docs/template-clips-agent/)「Daniel 上週二承諾了什麼？」，它就會依你說過的話搜尋你的會議。這就是 [agentic 應用程式](https://www.agent-native.com/articles/what-is-an-agent-native-app/)：擁有 agent 的智慧，也有應用程式的直覺易用。
+      a: 通話應用程式的 AI 記錄功能只限於該應用程式的通話。Clips 則把所有會議，不論來自哪個通話應用程式，都放在同一個資料庫。問 [Clips agent](https://www.agent-native.com/docs/template-clips-agent/)「Daniel 上週二承諾了什麼？」，它就會依你說過的話搜尋你的會議。這就是 [agentic 應用程式](https://www.agent-native.com/docs/what-is-agent-native/)：擁有 agent 的智慧，也有應用程式的直覺易用。

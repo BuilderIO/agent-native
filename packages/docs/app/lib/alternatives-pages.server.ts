@@ -63,6 +63,7 @@ import {
   hasGuideTimings,
   trialNames,
   matchedTasks,
+  separateTests,
   type Feedback,
   type Trial,
 } from "../components/store-site/store-fieldwork";
@@ -78,6 +79,7 @@ import {
 } from "../components/store-site/store-interface-sources";
 import { isModIndexable } from "../components/store-site/store-mod-details";
 import { modName } from "../components/store-site/store-mods-copy";
+import { offersMods } from "../components/store-site/store-mods-data";
 import { storeModPath } from "../components/store-site/store-pages";
 import {
   medianMs,
@@ -182,7 +184,16 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
         "",
       );
     lines.push(...separate);
-    const missing = missingTimings(names, trial);
+    const timedInGradedExtras = new Set(
+      alternatives.flatMap((guide) =>
+        (guideData(guide.slug)?.additionalTrials ?? [])
+          .filter((t) => t.graded)
+          .flatMap((t) => t.runs.map((r) => r.app)),
+      ),
+    );
+    const missing = missingTimings(names, trial).filter(
+      (name) => !timedInGradedExtras.has(name),
+    );
     if (missing.length)
       lines.push("", "No timing available for " + missing.join(", ") + ".");
     methods.push(
@@ -470,6 +481,15 @@ export function buildAlternativesPages(
                   ];
                 }),
                 gradeNotesMarkdown(coverage),
+                ...(() => {
+                  const found = fieldwork?.trial
+                    ? separateTests(
+                        fieldwork.trial,
+                        fieldwork.additionalTrials ?? [],
+                      )
+                    : null;
+                  return found ? [found.sentence, ""] : [];
+                })(),
                 "",
                 link(
                   benchmarkMethodology.title,
@@ -934,7 +954,7 @@ export function buildAlternativesPages(
                   ) +
                     modGuide.lead +
                     (tasks.some(
-                      (t) => t.host === host && !isReleased(t.mod.app),
+                      (t) => t.host === host && !offersMods(t.mod.app),
                     )
                       ? ""
                       : modGuide.intro +
@@ -1007,6 +1027,11 @@ export function buildAlternativesPages(
             : []),
           ...(slug && results.length && method
             ? ["## " + reviewCopy.methodology, "", method, ""]
+            : []),
+          ...(slug
+            ? (guideData(slug)?.links ?? []).map(
+                ({ label, href }) => "- " + link(label, href),
+              )
             : []),
           ...(words?.credits
             ? [

@@ -118,6 +118,8 @@ export type GuideWindow = {
   width: number;
   height: number;
   alt: string;
+  /** Only what the picture can’t show, such as a mod. */
+  caption?: string;
 };
 
 /** A close-up. `source` links to the publisher’s own image. Use `credit` for anyone else’s. */
@@ -209,6 +211,7 @@ export type AppGuide = {
   feedback?: string;
   /** More paragraphs for How we grade. */
   method?: Inline[][];
+  credits?: Credit[];
   /** What the monthly changes mean. Shows them as bars. */
   activity?: string;
   /** The original this review leads with. */

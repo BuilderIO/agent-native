@@ -448,6 +448,65 @@ index 0000000000000000000000000000000000000000..2205ee473d8f6d55795a8315cbdbdcb8
 +		{ "scope": ["markup.bold.markdown", "punctuation.definition.bold.markdown"], "settings": { "foreground": "#f0c972", "fontStyle": "" } }
 +	]
 +}
+diff --git a/src/vs/base/browser/ui/dialog/dialog.css b/src/vs/base/browser/ui/dialog/dialog.css
+index 6730e35d924dfa0b401349f847af833bbe78c413..5c344e238423851839291e2e0d2feda39c007fd5 100644
+--- a/src/vs/base/browser/ui/dialog/dialog.css
++++ b/src/vs/base/browser/ui/dialog/dialog.css
+@@ -25,7 +25,7 @@
+ 	display: flex;
+ 	flex-direction: column-reverse;
+ 	width: min-content;
+-	min-width: 480px;
++	min-width: min(480px, 90vw);
+ 	max-width: 90vw;
+ 	max-height: 90vh;
+ 	min-height: 75px;
+@@ -36,7 +36,7 @@
+ }
+ 
+ .monaco-dialog-box.align-vertical {
+-	min-width: 350px; /* more narrow when aligned vertically */
++	min-width: min(350px, 90vw); /* more narrow when aligned vertically */
+ }
+ 
+ /** Dialog: Title Actions Row */
+diff --git a/src/vs/base/browser/ui/dialog/dialog.ts b/src/vs/base/browser/ui/dialog/dialog.ts
+index adc7651a0b30f496c1a12326ef4cb0135cc91c25..2ae33f892b6cdc40111ffde7cd64ca5860f7d62d 100644
+--- a/src/vs/base/browser/ui/dialog/dialog.ts
++++ b/src/vs/base/browser/ui/dialog/dialog.ts
+@@ -70,6 +70,8 @@ export interface IDialogOptions {
+ 	readonly primaryButtonDropdown?: IButtonWithDropdownOptions;
+ 	readonly disableCloseAction?: boolean;
+ 	readonly disableCloseButton?: boolean;
++	/** Focuses the button with the {@link cancelId} first instead of the primary button. */
++	readonly focusCancelButton?: boolean;
+ 	readonly disableDefaultAction?: boolean;
+ 	/** Closes the dialog, like Escape, when the user presses the mouse outside of it. */
+ 	readonly closeOnClickOutside?: boolean;
+@@ -710,8 +712,9 @@ export class Dialog extends Disposable {
+ 				this.inputs[0].select();
+ 			} else {
+ 				let focusedButton = false;
++				const focusId = this.options.focusCancelButton ? this.options.cancelId ?? 0 : 0;
+ 				buttonMap.forEach((value, index) => {
+-					if (value.index === 0) {
++					if (value.index === focusId) {
+ 						buttonBar.buttons[index].focus();
+ 						focusedButton = true;
+ 					}
+diff --git a/src/vs/platform/dialogs/common/dialogs.ts b/src/vs/platform/dialogs/common/dialogs.ts
+index 49350bb4cf5f2385bcdd2964dab09f6b8ee6718e..f2e1d21f0939932ebc6c8a50e3899f0026a52412 100644
+--- a/src/vs/platform/dialogs/common/dialogs.ts
++++ b/src/vs/platform/dialogs/common/dialogs.ts
+@@ -295,6 +295,8 @@ export interface ICustomDialogOptions {
+ 	readonly classes?: string[];
+ 	readonly icon?: ThemeIcon;
+ 	readonly disableCloseAction?: boolean;
++	/** Focuses the cancel button first, for questions where a quick Enter would do harm. */
++	readonly focusCancelButton?: boolean;
+ 
+ 	/**
+ 	 * Aligns the dialog's icon, message, and buttons vertically (full-width
 diff --git a/src/vs/sessions/browser/layoutActions.ts b/src/vs/sessions/browser/layoutActions.ts
 index d54bb1b365d46aaa5191f985bc493c72e9527ed3..f723570d7b6583fb15206279402cd751280d4383 100644
 --- a/src/vs/sessions/browser/layoutActions.ts
@@ -4056,6 +4115,18 @@ index 47fc748b50fb6dfa7ea02090525ea203605a9d57..7978a2b56c545ecae90e9e3d1970abb4
  			}
  		});
  	}
+diff --git a/src/vs/workbench/browser/parts/dialogs/dialogHandler.ts b/src/vs/workbench/browser/parts/dialogs/dialogHandler.ts
+index ae595e8ab3e95c1486bfe4e4853514c5f1e705b1..d39f4d8431fde669bafd29af4048c8033dade097 100644
+--- a/src/vs/workbench/browser/parts/dialogs/dialogHandler.ts
++++ b/src/vs/workbench/browser/parts/dialogs/dialogHandler.ts
+@@ -132,6 +132,7 @@ export class BrowserDialogHandler extends AbstractDialogHandler {
+ 				icon: customOptions?.icon,
+ 				alignment: customOptions?.alignment === 'vertical' ? DialogContentsAlignment.Vertical : DialogContentsAlignment.Horizontal,
+ 				disableCloseAction: customOptions?.disableCloseAction,
++				focusCancelButton: customOptions?.focusCancelButton,
+ 				buttonOptions: customOptions?.buttonDetails?.map(detail => ({ sublabel: detail })),
+ 				checkboxLabel: checkbox?.label,
+ 				checkboxChecked: checkbox?.checked,
 diff --git a/src/vs/workbench/browser/parts/editor/breadcrumbsControl.ts b/src/vs/workbench/browser/parts/editor/breadcrumbsControl.ts
 index 2b57a988e3dd4bfa810c3f116398faf42748bd29..5fec450978d4257dba6230a7bbac4bb47261e107 100644
 --- a/src/vs/workbench/browser/parts/editor/breadcrumbsControl.ts
@@ -4384,7 +4455,7 @@ index b80a1d8e144278860d7af7a5daa0824ed43572dc..6b0abee22565de667cb35a284ae3fe2d
  					ChatContextKeys.location.isEqualTo(ChatAgentLocation.Chat),
  					ContextKeyExpr.or(
 diff --git a/src/vs/workbench/contrib/chat/browser/actions/chatExecuteActions.ts b/src/vs/workbench/contrib/chat/browser/actions/chatExecuteActions.ts
-index ce5919cb05c4f93e7cb110264e23193d29c4469a..8059ba8fec2e4e2cecd7ef43ef8f87bfaf841dd4 100644
+index ce5919cb05c4f93e7cb110264e23193d29c4469a..28f368fd97984e22bee65e489008c55bc048f00f 100644
 --- a/src/vs/workbench/contrib/chat/browser/actions/chatExecuteActions.ts
 +++ b/src/vs/workbench/contrib/chat/browser/actions/chatExecuteActions.ts
 @@ -5,7 +5,7 @@
@@ -4396,7 +4467,15 @@ index ce5919cb05c4f93e7cb110264e23193d29c4469a..8059ba8fec2e4e2cecd7ef43ef8f87bf
  import { MarshalledId } from '../../../../../base/common/marshallingIds.js';
  import { basename } from '../../../../../base/common/resources.js';
  import { ThemeIcon } from '../../../../../base/common/themables.js';
-@@ -73,6 +73,15 @@ export function createChatInputToolbarContext(widget: IChatWidget): IChatExecute
+@@ -42,6 +42,7 @@ import { type IChatAcceptInputOptions, IChatWidget, IChatWidgetService } from '.
+ import { getAgentSessionProvider, AgentSessionProviders, AgentSessionTarget } from '../agentSessions/agentSessions.js';
+ import { getEditingSessionContext } from '../chatEditing/chatEditingActions.js';
+ import { ctxHasEditorModification, ctxHasRequestInProgress, ctxIsGlobalEditingSession } from '../chatEditing/chatEditingEditorContextKeys.js';
++import { restoreFilesWithConfirmation } from '../chatEditing/chatRestoreConfirmation.js';
+ import { ACTION_ID_NEW_CHAT, CHAT_CATEGORY, clearChatSessionPreservingType, handleCurrentEditingSession, handleModeSwitch } from './chatActions.js';
+ import { CreateRemoteAgentJobAction } from './chatContinueInAction.js';
+ 
+@@ -73,6 +74,15 @@ export function createChatInputToolbarContext(widget: IChatWidget): IChatExecute
  
  abstract class SubmitAction extends Action2 {
  	async run(accessor: ServicesAccessor, ...args: unknown[]) {
@@ -4412,7 +4491,7 @@ index ce5919cb05c4f93e7cb110264e23193d29c4469a..8059ba8fec2e4e2cecd7ef43ef8f87bf
  		const context = args[0] as IChatExecuteActionContext | undefined;
  		const telemetryService = accessor.get(ITelemetryService);
  		const widgetService = accessor.get(IChatWidgetService);
-@@ -89,6 +98,8 @@ abstract class SubmitAction extends Action2 {
+@@ -89,6 +99,8 @@ abstract class SubmitAction extends Action2 {
  		}
  
  		if (widget?.viewModel?.editing) {
@@ -4421,11 +4500,40 @@ index ce5919cb05c4f93e7cb110264e23193d29c4469a..8059ba8fec2e4e2cecd7ef43ef8f87bf
  			const configurationService = accessor.get(IConfigurationService);
  			const dialogService = accessor.get(IDialogService);
  			const chatService = accessor.get(IChatService);
+@@ -129,7 +141,8 @@ abstract class SubmitAction extends Action2 {
+ 					}
+ 				}
+ 
+-				const confirmation = shouldPrompt
++				const restored = session.planRestore && await restoreFilesWithConfirmation(accessor, chatModel, { before: requestId }, 'resend');
++				const confirmation = restored !== undefined ? { confirmed: restored } : shouldPrompt
+ 					? await dialogService.confirm({
+ 						title: editsToUndo === 1
+ 							? localize('chat.removeLast.confirmation.title', "Do you want to undo your last edit?")
+@@ -176,7 +189,9 @@ abstract class SubmitAction extends Action2 {
+ 
+ 				// Restore the snapshot to what it was before the request(s) that we deleted
+ 				const snapshotRequestId = chatRequests[itemIndex].id;
+-				await session.restoreSnapshot(snapshotRequestId, undefined);
++				if (!restored) {
++					await session.restoreSnapshot(snapshotRequestId, undefined);
++				}
+ 			}
+ 		} else if (widget?.viewModel?.model.checkpoint) {
+ 			widget.viewModel.model.setCheckpoint(undefined);
 diff --git a/src/vs/workbench/contrib/chat/browser/actions/chatNewActions.ts b/src/vs/workbench/contrib/chat/browser/actions/chatNewActions.ts
-index f762bad60719bd53c033dfb14d26232dc3d4786f..1de5df3339816706ddd648373d84d051a00785d0 100644
+index f762bad60719bd53c033dfb14d26232dc3d4786f..31896c20a2aba8243078c3cfab19b8b95a4c4cd9 100644
 --- a/src/vs/workbench/contrib/chat/browser/actions/chatNewActions.ts
 +++ b/src/vs/workbench/contrib/chat/browser/actions/chatNewActions.ts
-@@ -180,7 +180,7 @@ export function registerNewChatActions() {
+@@ -25,6 +25,7 @@ import { ChatViewId, IChatWidgetService, unwrapChatContextMenuActionContext } fr
+ import { IVoiceSessionController } from '../voiceClient/voiceSessionController.js';
+ import { ChatViewPane } from '../widgetHosts/viewPane/chatViewPane.js';
+ import { EditingSessionAction, EditingSessionActionContext, getEditingSessionContext } from '../chatEditing/chatEditingActions.js';
++import { restoreFilesWithConfirmation } from '../chatEditing/chatRestoreConfirmation.js';
+ import { ACTION_ID_NEW_CHAT, ACTION_ID_NEW_EDIT_SESSION, ACTION_ID_OPEN_CHAT, CHAT_CATEGORY, clearChatSessionPreservingType, handleCurrentEditingSession } from './chatActions.js';
+ import { isChatViewTitleActionContext } from '../../common/actions/chatActions.js';
+ import { IChatViewHostService } from '../chatViewHost.js';
+@@ -180,7 +181,7 @@ export function registerNewChatActions() {
  		submenu: MenuId.ChatNewMenu,
  		title: localize2('chat.newEdits.label', "New Chat"),
  		icon: Codicon.plus,
@@ -4434,7 +4542,199 @@ index f762bad60719bd53c033dfb14d26232dc3d4786f..1de5df3339816706ddd648373d84d051
  		group: 'navigation',
  		order: -1,
  		isSplitButton: true
-@@ -375,6 +375,9 @@ async function runNewChatAction(
+@@ -265,95 +266,118 @@ export function registerNewChatActions() {
+ 		order: -1,
+ 	});
+ 
+-	registerAction2(class UndoChatEditInteractionAction extends EditingSessionAction {
+-		constructor() {
+-			super({
+-				id: 'workbench.action.chat.undoEdit',
+-				title: localize2('chat.undoEdit.label', "Undo Last Edit"),
+-				category: CHAT_CATEGORY,
+-				icon: Codicon.discard,
+-				precondition: ContextKeyExpr.and(ChatContextKeys.chatEditingCanUndo, ChatContextKeys.enabled),
+-				f1: true,
+-				menu: [{
+-					id: MenuId.ViewTitle,
+-					when: ContextKeyExpr.equals('view', ChatViewId),
+-					group: 'navigation',
+-					order: -3,
+-					isHiddenByDefault: true
+-				}]
+-			});
+-		}
++	registerAction2(UndoChatEditInteractionAction);
++	registerAction2(RedoChatEditInteractionAction);
++	registerAction2(RedoChatCheckpoints);
++}
++
++export class UndoChatEditInteractionAction extends EditingSessionAction {
++	constructor() {
++		super({
++			id: 'workbench.action.chat.undoEdit',
++			title: localize2('chat.undoEdit.label', "Undo Last Edit"),
++			category: CHAT_CATEGORY,
++			icon: Codicon.discard,
++			precondition: ContextKeyExpr.and(ChatContextKeys.chatEditingCanUndo, ChatContextKeys.enabled),
++			f1: true,
++			menu: [{
++				id: MenuId.ViewTitle,
++				when: ContextKeyExpr.equals('view', ChatViewId),
++				group: 'navigation',
++				order: -3,
++				isHiddenByDefault: true
++			}]
++		});
++	}
+ 
+-		async runEditingSessionAction(accessor: ServicesAccessor, editingSession: IChatEditingSession) {
++	async runEditingSessionAction(accessor: ServicesAccessor, editingSession: IChatEditingSession) {
++		const chatModel = accessor.get(IChatService).getSession(editingSession.chatSessionResource);
++		if (chatModel && editingSession.planRestore) {
++			await restoreFilesWithConfirmation(accessor, chatModel, 'undoLast', 'undo');
++		} else {
+ 			await editingSession.undoInteraction();
+ 		}
+-	});
++	}
++}
+ 
+-	registerAction2(class RedoChatEditInteractionAction extends EditingSessionAction {
+-		constructor() {
+-			super({
+-				id: 'workbench.action.chat.redoEdit',
+-				title: localize2('chat.redoEdit.label', "Redo Last Edit"),
+-				category: CHAT_CATEGORY,
+-				icon: Codicon.redo,
+-				precondition: ContextKeyExpr.and(ChatContextKeys.chatEditingCanRedo, ChatContextKeys.enabled),
+-				f1: true,
+-				menu: [
+-					{
+-						id: MenuId.ViewTitle,
+-						when: ContextKeyExpr.equals('view', ChatViewId),
+-						group: 'navigation',
+-						order: -2,
+-						isHiddenByDefault: true
+-					}
+-				]
+-			});
+-		}
++export class RedoChatEditInteractionAction extends EditingSessionAction {
++	constructor() {
++		super({
++			id: 'workbench.action.chat.redoEdit',
++			title: localize2('chat.redoEdit.label', "Redo Last Edit"),
++			category: CHAT_CATEGORY,
++			icon: Codicon.redo,
++			precondition: ContextKeyExpr.and(ChatContextKeys.chatEditingCanRedo, ChatContextKeys.enabled),
++			f1: true,
++			menu: [
++				{
++					id: MenuId.ViewTitle,
++					when: ContextKeyExpr.equals('view', ChatViewId),
++					group: 'navigation',
++					order: -2,
++					isHiddenByDefault: true
++				}
++			]
++		});
++	}
+ 
+-		async runEditingSessionAction(accessor: ServicesAccessor, editingSession: IChatEditingSession) {
+-			const chatService = accessor.get(IChatService);
++	async runEditingSessionAction(accessor: ServicesAccessor, editingSession: IChatEditingSession) {
++		const chatModel = accessor.get(IChatService).getSession(editingSession.chatSessionResource);
++		if (chatModel && editingSession.planRestore) {
++			if (!await restoreFilesWithConfirmation(accessor, chatModel, 'redoNext', 'redo')) {
++				return;
++			}
++		} else {
+ 			await editingSession.redoInteraction();
+-			chatService.getSession(editingSession.chatSessionResource)?.setCheckpoint(undefined);
+ 		}
+-	});
++		chatModel?.setCheckpoint(undefined);
++	}
++}
+ 
+-	registerAction2(class RedoChatCheckpoints extends EditingSessionAction {
+-		constructor() {
+-			super({
+-				id: 'workbench.action.chat.redoEdit2',
+-				title: localize2('chat.redoEdit.label2', "Redo"),
+-				tooltip: localize2('chat.redoEdit.tooltip', "Reapply discarded workspace changes and chat"),
+-				category: CHAT_CATEGORY,
+-				precondition: ContextKeyExpr.and(ChatContextKeys.chatEditingCanRedo, ChatContextKeys.enabled),
+-				f1: true,
+-				menu: [{
+-					id: MenuId.ChatMessageRestoreCheckpoint,
+-					when: ContextKeyExpr.or(ChatContextKeys.lockedToCodingAgent.negate(), ChatContextKeyExprs.isAgentHostSession),
+-					group: 'navigation',
+-					order: -1
+-				}]
+-			});
+-		}
++export class RedoChatCheckpoints extends EditingSessionAction {
++	constructor() {
++		super({
++			id: 'workbench.action.chat.redoEdit2',
++			title: localize2('chat.redoEdit.label2', "Redo"),
++			tooltip: localize2('chat.redoEdit.tooltip', "Reapply discarded workspace changes and chat"),
++			category: CHAT_CATEGORY,
++			precondition: ContextKeyExpr.and(ChatContextKeys.chatEditingCanRedo, ChatContextKeys.enabled),
++			f1: true,
++			menu: [{
++				id: MenuId.ChatMessageRestoreCheckpoint,
++				when: ContextKeyExpr.or(ChatContextKeys.lockedToCodingAgent.negate(), ChatContextKeyExprs.isAgentHostSession),
++				group: 'navigation',
++				order: -1
++			}]
++		});
++	}
+ 
+-		async runEditingSessionAction(accessor: ServicesAccessor, editingSession: IChatEditingSession) {
+-			const widget = accessor.get(IChatWidgetService);
++	async runEditingSessionAction(accessor: ServicesAccessor, editingSession: IChatEditingSession) {
++		const widget = accessor.get(IChatWidgetService);
+ 
++		const chatModel = accessor.get(IChatService).getSession(editingSession.chatSessionResource);
++		if (chatModel && editingSession.planRestore) {
++			// One question for everything that comes back.
++			if (!await restoreFilesWithConfirmation(accessor, chatModel, 'redoAll', 'redo')) {
++				return;
++			}
++		} else {
+ 			while (editingSession.canRedo.get()) {
+ 				await editingSession.redoInteraction();
+ 			}
++		}
+ 
+-			const currentWidget = widget.getWidgetBySessionResource(editingSession.chatSessionResource);
+-			const requestText = currentWidget?.viewModel?.model.checkpoint?.message.text;
+-
+-			// if the input has the same text that we just restored, clear it.
+-			if (currentWidget?.getInput() === requestText) {
+-				currentWidget?.input.setValue('', false);
+-			}
++		const currentWidget = widget.getWidgetBySessionResource(editingSession.chatSessionResource);
++		const requestText = currentWidget?.viewModel?.model.checkpoint?.message.text;
+ 
+-			currentWidget?.viewModel?.model.setCheckpoint(undefined);
+-			currentWidget?.focusInput();
++		// if the input has the same text that we just restored, clear it.
++		if (currentWidget?.getInput() === requestText) {
++			currentWidget?.input.setValue('', false);
+ 		}
+-	});
++
++		currentWidget?.viewModel?.model.setCheckpoint(undefined);
++		currentWidget?.focusInput();
++	}
+ }
+ 
+ async function runNewChatAction(
+@@ -375,6 +399,9 @@ async function runNewChatAction(
  	const currentSession = widget.viewModel?.sessionResource;
  	const dialogService = accessor.get(IDialogService);
  
@@ -4444,7 +4744,7 @@ index f762bad60719bd53c033dfb14d26232dc3d4786f..1de5df3339816706ddd648373d84d051
  	const model = widget.viewModel?.model;
  	if (model && !(await handleCurrentEditingSession(model, undefined, dialogService))) {
  		return;
-@@ -392,6 +395,10 @@ async function runNewChatAction(
+@@ -392,6 +419,10 @@ async function runNewChatAction(
  		voiceSessionController.setTargetSession(newSession);
  	}
  
@@ -4455,6 +4755,37 @@ index f762bad60719bd53c033dfb14d26232dc3d4786f..1de5df3339816706ddd648373d84d051
  	widget.attachmentModel.clear(true);
  	widget.focusInput();
  
+diff --git a/src/vs/workbench/contrib/chat/browser/actions/chatTitleActions.ts b/src/vs/workbench/contrib/chat/browser/actions/chatTitleActions.ts
+index 47b1a8435e98d9255baee54ffeaba94f6f2c3745..126cc399f682a745f74360aac25b8a9852f0d0fc 100644
+--- a/src/vs/workbench/contrib/chat/browser/actions/chatTitleActions.ts
++++ b/src/vs/workbench/contrib/chat/browser/actions/chatTitleActions.ts
+@@ -26,6 +26,7 @@ import { ChatAgentVoteDirection, IChatService } from '../../common/chatService/c
+ import { isResponseVM } from '../../common/model/chatViewModel.js';
+ import { ChatModeKind } from '../../common/constants.js';
+ import { IChatAccessibilityService, IChatWidgetService } from '../chat.js';
++import { restoreFilesWithConfirmation } from '../chatEditing/chatRestoreConfirmation.js';
+ import { CHAT_CATEGORY } from './chatActions.js';
+ 
+ export const MarkHelpfulActionId = 'workbench.action.chat.markHelpful';
+@@ -227,7 +228,8 @@ export function registerChatTitleActions(): DisposableStore {
+ 				// Prompt if the last request modified the working set and the user hasn't already disabled the dialog
+ 				const entriesModifiedInLastRequest = currentEditingSession.entries.get().filter((entry) => entry.lastModifyingRequestId === item.requestId);
+ 				const shouldPrompt = entriesModifiedInLastRequest.length > 0 && configurationService.getValue('chat.editing.confirmEditRequestRetry') === true;
+-				const confirmation = shouldPrompt
++				const restored = currentEditingSession.planRestore && await restoreFilesWithConfirmation(accessor, chatModel, { before: item.requestId }, 'retry');
++				const confirmation = restored !== undefined ? { confirmed: restored } : shouldPrompt
+ 					? await dialogService.confirm({
+ 						title: localize('chat.retryLast.confirmation.title2', "Do you want to retry your last request?"),
+ 						message: entriesModifiedInLastRequest.length === 1
+@@ -249,7 +251,7 @@ export function registerChatTitleActions(): DisposableStore {
+ 
+ 				// Reset the snapshot to the first stop (undefined undo index)
+ 				const snapshotRequest = chatRequests[itemIndex];
+-				if (snapshotRequest) {
++				if (snapshotRequest && !restored) {
+ 					await currentEditingSession.restoreSnapshot(snapshotRequest.id, undefined);
+ 				}
+ 			}
 diff --git a/src/vs/workbench/contrib/chat/browser/actions/chatToolActions.ts b/src/vs/workbench/contrib/chat/browser/actions/chatToolActions.ts
 index 909836e164f97935e3a9bef6af3331668a065ebd..e0558a0c3b86b60b13d9b170977d3b409101f5fa 100644
 --- a/src/vs/workbench/contrib/chat/browser/actions/chatToolActions.ts
@@ -4572,6 +4903,1010 @@ index ef0ca6ed1011a43b9fd2226b7f4763ca8917703d..4af424a908fb2f279c34df607765b0cc
  		const trigger = this._trigger;
  		const ctx = this._readContext();
  		if (!trigger || !ctx) {
+diff --git a/src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostRestorePlan.ts b/src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostRestorePlan.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..4b006b1f20215c5abc3f20aa415e2d8af150b6d4
+--- /dev/null
++++ b/src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostRestorePlan.ts
+@@ -0,0 +1,424 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import { Limiter } from '../../../../../../base/common/async.js';
++import { VSBuffer } from '../../../../../../base/common/buffer.js';
++import { CancellationToken } from '../../../../../../base/common/cancellation.js';
++import { CancellationError, isCancellationError } from '../../../../../../base/common/errors.js';
++import { hashAsync } from '../../../../../../base/common/hash.js';
++import { ResourceMap, ResourceSet } from '../../../../../../base/common/map.js';
++import { basename, extUriIgnorePathCase, isEqual } from '../../../../../../base/common/resources.js';
++import { URI } from '../../../../../../base/common/uri.js';
++import { localize } from '../../../../../../nls.js';
++import { FileEditKind } from '../../../../../../platform/agentHost/common/state/sessionState.js';
++import { FileOperationError, FileOperationResult, IFileService, IFileStatWithMetadata } from '../../../../../../platform/files/common/files.js';
++import { ChatOtherChanges, IChatRestoredFile } from '../../../common/editing/chatEditingService.js';
++import type { IToolCallFileEdit } from './stateToProgressAdapter.js';
++
++/** Files can be large, so only a few are in memory at a time. */
++const MAX_PARALLEL_FILES = 4;
++
++/** Where the contents of a file can be read, that there is no file, or that nobody recorded the contents. */
++type FileState = URI | 'absent' | 'unknown';
++
++/** What a request did to one file. */
++interface IFileChange {
++	readonly before: FileState;
++	readonly after: FileState;
++	/** The other name of a renamed file. */
++	readonly otherName?: URI;
++	/** Two states each that are the same unless something else changed the file. `undefined` when only the net change is known. */
++	readonly seams: readonly (readonly [FileState, FileState])[] | undefined;
++}
++
++export interface IRequestEdits {
++	/** The edits of each tool call, in order. */
++	readonly steps: readonly IToolCallFileEdit[];
++	/** The net edits of the whole request, for providers that report them. These win over the tool calls. */
++	readonly net: readonly IToolCallFileEdit[] | undefined;
++}
++
++/** What is on disk. */
++interface IFileVersion {
++	/** Of the contents, or `undefined` when there is no file. */
++	readonly digest: string | undefined;
++	readonly mtime?: number;
++	readonly etag?: string;
++}
++
++interface IPlannedFile {
++	readonly resource: URI;
++	readonly current: IFileVersion;
++	/** Where to read the contents the file gets, or `undefined` when it has to go. */
++	readonly target: URI | undefined;
++	readonly targetDigest: string | undefined;
++	/** The file that has the contents of this one now, or had them before they were edited. */
++	readonly source: URI | undefined;
++	/** The name differs from {@link source} only in case, so on many disks both are one file. It is checked under the other name. */
++	readonly isCaseTwin: boolean;
++	/** The agent's edits left no file here, so what it had can be the contents of another file now. */
++	readonly wasGone: boolean;
++	readonly changes: boolean;
++	readonly otherChanges: ChatOtherChanges;
++}
++
++export interface IFileRestorePlan {
++	/** Files that stay as they are because contents were not recorded are not among these. */
++	readonly files: readonly IPlannedFile[];
++	/** Some contents were not recorded, so some files stay as they are. */
++	readonly incomplete: boolean;
++}
++
++function changesOf(edits: readonly IToolCallFileEdit[]): { resource: URI; before: FileState; after: FileState; otherName?: URI }[] {
++	return edits.flatMap(({ kind, resource, originalResource, beforeContentUri, afterContentUri }) => {
++		const before = kind === FileEditKind.Create ? 'absent' : beforeContentUri ?? 'unknown';
++		const after = kind === FileEditKind.Delete ? 'absent' : afterContentUri ?? 'unknown';
++		return kind === FileEditKind.Rename && originalResource
++			? [{ resource: originalResource, before, after: 'absent' as const, otherName: resource }, { resource, before: 'absent' as const, after, otherName: originalResource }]
++			: [{ resource, before, after }];
++	});
++}
++
++function changesByFile({ steps, net }: IRequestEdits): ResourceMap<IFileChange> {
++	const result = new ResourceMap<IFileChange>();
++	for (const { resource, before, after, otherName } of changesOf(steps)) {
++		const previous = result.get(resource);
++		result.set(resource, {
++			before: previous ? previous.before : before,
++			after,
++			otherName: otherName ?? previous?.otherName,
++			seams: previous ? [...previous.seams!, [previous.after, before]] : [],
++		});
++	}
++	const netChanges = new ResourceMap<Omit<IFileChange, 'seams'>>();
++	for (const { resource, before, after, otherName } of changesOf(net ?? [])) {
++		// Net edits have no order. A name that one of them frees and another one takes was there before and after.
++		const other = netChanges.get(resource);
++		netChanges.set(resource, {
++			before: other && other.before !== 'absent' ? other.before : before,
++			after: other && other.after !== 'absent' ? other.after : after,
++			otherName: otherName ?? other?.otherName,
++		});
++	}
++	for (const [resource, change] of netChanges) {
++		const known = result.get(resource);
++		result.set(resource, { ...change, seams: known && [[change.before, known.before], ...known.seams!, [known.after, change.after]] });
++	}
++	return result;
++}
++
++/**
++ * Works out what moving across `requests` (oldest first) means for the files on disk, without writing anything.
++ * {@link describeRestoredFiles} and {@link writeRestorePlan} both use the result, so that what is shown is what is written.
++ *
++ * @throws when a file or contents that the restore needs cannot be read. Nobody could tell then what would get lost.
++ */
++export async function createRestorePlan(fileService: IFileService, requests: readonly IRequestEdits[], undo: boolean, token: CancellationToken): Promise<IFileRestorePlan> {
++	const files = new ResourceMap<IFileChange>();
++	for (const request of requests) {
++		for (const [resource, change] of changesByFile(request)) {
++			const previous = files.get(resource);
++			files.set(resource, previous ? {
++				before: previous.before,
++				after: change.after,
++				otherName: change.otherName ?? previous.otherName,
++				seams: previous.seams && change.seams && [...previous.seams, [previous.after, change.before], ...change.seams],
++			} : change);
++		}
++	}
++
++	const limiter = new Limiter<IFileVersion | undefined>(MAX_PARALLEL_FILES);
++	const read = (resource: URI) => limiter.queue(async () => {
++		if (token.isCancellationRequested) {
++			throw new CancellationError();
++		}
++		try {
++			return await readVersion(fileService, resource, token);
++		} catch (error) {
++			if (isCancellationError(error) || token.isCancellationRequested) {
++				throw new CancellationError();
++			}
++			return undefined;
++		}
++	});
++	const snapshots = new Map<string, Promise<IFileVersion | undefined>>();
++	const contentsOf = (state: FileState): Promise<IFileVersion | undefined> => {
++		if (state === 'absent') {
++			return Promise.resolve({ digest: undefined });
++		}
++		if (state === 'unknown') {
++			return Promise.resolve(undefined);
++		}
++		const key = state.toString();
++		let snapshot = snapshots.get(key);
++		if (!snapshot) {
++			// A snapshot that is gone is not a file that was absent.
++			snapshot = read(state).then(version => version?.digest === undefined ? undefined : version);
++			snapshots.set(key, snapshot);
++		}
++		return snapshot;
++	};
++	const isSame = async (a: FileState, b: FileState) => {
++		if (a !== 'unknown' && (a === b || URI.isUri(a) && URI.isUri(b) && isEqual(a, b))) {
++			return true;
++		}
++		const [first, second] = await Promise.all([contentsOf(a), contentsOf(b)]);
++		return first && second && first.digest === second.digest;
++	};
++
++	try {
++		const states = [...files].map(([resource, change]) => ({ resource, change, expected: undo ? change.after : change.before, target: undo ? change.before : change.after }));
++		const removedNames = new Map(states.filter(({ expected, target }) => expected !== 'absent' && target === 'absent').map(({ resource }) => [extUriIgnorePathCase.getComparisonKey(resource), resource]));
++		// Contents that were not recorded can be left in any other file, also when nobody reported a rename. Then nothing is
++		// overwritten or deleted. Files that are missing still come back, except the names of a rename.
++		const incomplete = states.some(({ target }) => target === 'unknown');
++
++		const planned = await Promise.all(states.map(async ({ resource, change, expected, target }): Promise<IPlannedFile | undefined> => {
++			const twin = expected === 'absent' && target !== 'absent' ? removedNames.get(extUriIgnorePathCase.getComparisonKey(resource)) : undefined;
++			if (target === 'unknown' || incomplete && (target === 'absent' || change.otherName || twin)) {
++				return undefined;
++			}
++			const [current, expectedVersion, targetVersion] = await Promise.all([twin ? { digest: undefined } : read(resource), contentsOf(expected), contentsOf(target)]);
++			if (!current || !targetVersion) {
++				throw new Error(localize('agentHostRestore.unreadable', "Could not read '{0}' or its recorded contents. No files were changed.", basename(resource)));
++			}
++			const changes = targetVersion.digest !== current.digest;
++			if (incomplete && changes && current.digest !== undefined) {
++				return undefined;
++			}
++
++			let otherChanges = ChatOtherChanges.None;
++			if (changes) {
++				const comparisons = [expectedVersion && current.digest === expectedVersion.digest];
++				if (undo) {
++					// Going forward only writes what the agent left. Going back also drops what was changed along the way.
++					comparisons.push(...change.seams ? await Promise.all(change.seams.map(([a, b]) => isSame(a, b))) : [undefined]);
++				}
++				otherChanges = comparisons.includes(false) ? ChatOtherChanges.Found : comparisons.includes(undefined) ? ChatOtherChanges.Possible : ChatOtherChanges.None;
++			}
++			return { resource, current, target: URI.isUri(target) ? target : undefined, targetDigest: targetVersion.digest, source: twin ?? change.otherName, isCaseTwin: !!twin, wasGone: expected === 'absent', changes, otherChanges };
++		}));
++		return { files: planned.filter(file => !!file), incomplete };
++	} finally {
++		limiter.dispose();
++	}
++}
++
++export function describeRestoredFiles(plan: IFileRestorePlan): IChatRestoredFile[] {
++	return plan.files.filter(file => file.changes).map(file => ({ uri: file.resource, deleted: !file.target, otherChanges: file.otherChanges }));
++}
++
++/** Whether every file is still as it was when the plan was made. */
++export async function isRestorePlanCurrent(fileService: IFileService, plan: IFileRestorePlan): Promise<boolean> {
++	const limiter = new Limiter<boolean>(MAX_PARALLEL_FILES);
++	try {
++		const checks = await Promise.all(plan.files.map(file => limiter.queue(() => isUnchanged(fileService, file))));
++		return checks.every(unchanged => unchanged);
++	} finally {
++		limiter.dispose();
++	}
++}
++
++export interface IRestoreFailure {
++	readonly errors: readonly Error[];
++	/** Whether some files were changed all the same. */
++	readonly isPartial: boolean;
++}
++
++/**
++ * Writes the plan. A file that is no longer as planned is left alone.
++ *
++ * What a file has now can be the only copy of what another one had. So the files that were gone come back first, then the
++ * others are written, and names go last. Each part starts only once everything before it is proven to be on disk. When a
++ * part before the last one fails, every write that succeeded is taken back, unless the file was changed since.
++ */
++export async function writeRestorePlan(fileService: IFileService, plan: IFileRestorePlan): Promise<IRestoreFailure | undefined> {
++	const errors: Error[] = [];
++	const rollbacks: (() => Promise<void>)[] = [];
++	let isPartial = false;
++	const limiter = new Limiter<void>(MAX_PARALLEL_FILES);
++	/** Returns whether nothing has failed so far. */
++	const forEach = async (files: readonly IPlannedFile[], run: (file: IPlannedFile) => Promise<unknown>): Promise<boolean> => {
++		await Promise.all(files.map(file => limiter.queue(async () => {
++			try {
++				await run(file);
++			} catch (error) {
++				errors.push(isConflict(error) ? changedError(file.resource) : error instanceof Error ? error : new Error(String(error)));
++			}
++		})));
++		return !errors.length;
++	};
++	/**
++	 * Runs a write. After a failed one, contents that are not the old ones can be half of ours or somebody else's save. Nothing
++	 * tells them apart, so they stay and are reported.
++	 */
++	const write = async (resource: URI, before: string | undefined, run: () => Promise<IFileStatWithMetadata>): Promise<IFileStatWithMetadata> => {
++		try {
++			return await run();
++		} catch (error) {
++			if (!isConflict(error) && !await readVersion(fileService, resource).then(({ digest }) => digest === before, () => false)) {
++				isPartial = true;
++				errors.push(new Error(localize('agentHostRestore.unclear', "'{0}' may be incomplete or was changed by another program. It was left as it is.", basename(resource))));
++			}
++			throw error;
++		}
++	};
++	/** Before taking back a write that succeeded: both the version it returned and the contents it wrote must still be there. */
++	const checkOurs = async (resource: URI, stat: IFileStatWithMetadata, written: string | undefined) => {
++		const { etag, digest } = await readVersion(fileService, resource);
++		if (etag !== stat.etag || digest !== written) {
++			throw changedError(resource);
++		}
++	};
++
++	const files = new ResourceMap<IPlannedFile>(plan.files.map(file => [file.resource, file] as const));
++	const changed = plan.files.filter(file => file.changes);
++	const twins = changed.filter(file => file.isCaseTwin);
++	const written = changed.filter(file => file.target && !file.isCaseTwin);
++	const isFirst = (file: IPlannedFile) => file.wasGone || file.current.digest === undefined;
++	const movedNames = new ResourceSet(twins.map(file => file.source!));
++	const removed = changed.filter(file => !file.target && !movedNames.has(file.resource));
++	// Also the files that already were as they should be: something may have changed them since.
++	const targets = plan.files.filter(file => file.target);
++
++	const verify = (files: readonly IPlannedFile[]) => forEach(files, async file => {
++		if ((await readVersion(fileService, file.resource)).digest !== file.targetDigest) {
++			throw changedError(file.resource);
++		}
++	});
++	const put = async (file: IPlannedFile) => {
++		const { mtime, etag, digest, contents } = await readUnchanged(fileService, file);
++		const { value } = await fileService.readFile(file.target!);
++		if (contents) {
++			const stat = await write(file.resource, digest, () => fileService.writeFile(file.resource, value, { mtime, etag }));
++			rollbacks.push(async () => {
++				await checkOurs(file.resource, stat, file.targetDigest);
++				await fileService.writeFile(file.resource, contents, { mtime: stat.mtime, etag: stat.etag });
++			});
++			return;
++		}
++		const source = file.source && files.get(file.source);
++		// A copy keeps the permissions of the file.
++		const isCopy = source?.current.digest !== undefined && !source.target;
++		let written = isCopy ? source.current.digest : file.targetDigest;
++		let stat = await write(file.resource, undefined, () => isCopy ? fileService.copy(source.resource, file.resource, false) : fileService.createFile(file.resource, value, { overwrite: false }));
++		rollbacks.push(async () => {
++			await checkOurs(file.resource, stat, written);
++			await deleteFile(fileService, file.resource);
++		});
++		if (isCopy) {
++			await checkOurs(file.resource, stat, written);
++			stat = await write(file.resource, written, () => fileService.writeFile(file.resource, value, { mtime: stat.mtime, etag: stat.etag }));
++			written = file.targetDigest;
++		}
++	};
++	const moveTwin = async (file: IPlannedFile) => {
++		const { value } = await fileService.readFile(file.target!);
++		const source = files.get(file.source!)!;
++		const { contents } = await readUnchanged(fileService, source);
++		if (!contents) {
++			const stat = await write(file.resource, undefined, () => fileService.createFile(file.resource, value, { overwrite: false }));
++			rollbacks.push(async () => {
++				await checkOurs(file.resource, stat, file.targetDigest);
++				await deleteFile(fileService, file.resource);
++			});
++			return;
++		}
++		let written = source.current.digest;
++		let stat = await fileService.move(source.resource, file.resource, false);
++		rollbacks.push(async () => {
++			await checkOurs(file.resource, stat, written);
++			const moved = await fileService.move(file.resource, source.resource, false);
++			await checkOurs(source.resource, moved, written);
++			await fileService.writeFile(source.resource, contents, { mtime: moved.mtime, etag: moved.etag });
++		});
++		await checkOurs(file.resource, stat, written);
++		stat = await write(file.resource, written, () => fileService.writeFile(file.resource, value, { mtime: stat.mtime, etag: stat.etag }));
++		written = file.targetDigest;
++	};
++	let hasRemoved = false;
++	const remove = async (file: IPlannedFile) => {
++		await readUnchanged(fileService, file);
++		await deleteFile(fileService, file.resource);
++		hasRemoved = true;
++	};
++
++	try {
++		const parts = [
++			() => forEach(written.filter(isFirst), put),
++			() => verify(written.filter(isFirst)),
++			() => forEach(written.filter(file => !isFirst(file)), put),
++			() => forEach(twins, moveTwin),
++			() => verify(targets),
++		];
++		for (const part of parts) {
++			if (!await part()) {
++				for (const rollback of rollbacks.reverse()) {
++					try {
++						await rollback();
++					} catch (error) {
++						isPartial = true;
++						errors.push(error instanceof Error && !isConflict(error) ? error : new Error(localize('agentHostRestore.rollback', "A file could not get its contents back.")));
++					}
++				}
++				return { errors, isPartial };
++			}
++		}
++		// Everything is back, so what is left of a failure here is only that a file is still there.
++		return await forEach(removed, remove) ? undefined : { errors, isPartial: rollbacks.length > 0 || hasRemoved };
++	} finally {
++		limiter.dispose();
++	}
++}
++
++/** Another program was faster, and nothing was written. */
++function isConflict(error: unknown): boolean {
++	return error instanceof FileOperationError && (error.fileOperationResult === FileOperationResult.FILE_MODIFIED_SINCE || error.fileOperationResult === FileOperationResult.FILE_MOVE_CONFLICT);
++}
++
++function changedError(resource: URI): Error {
++	return new Error(localize('agentHostRestore.changed', "'{0}' was changed in the meantime and was left alone.", basename(resource)));
++}
++
++async function isUnchanged(fileService: IFileService, file: IPlannedFile): Promise<boolean> {
++	return file.isCaseTwin || (await readVersion(fileService, file.resource)).digest === file.current.digest;
++}
++
++async function readUnchanged(fileService: IFileService, file: IPlannedFile): Promise<IFileVersion & { readonly contents: VSBuffer | undefined }> {
++	const version = await readContents(fileService, file.resource);
++	if (version.digest !== file.current.digest) {
++		throw changedError(file.resource);
++	}
++	return version;
++}
++
++async function readContents(fileService: IFileService, resource: URI, token?: CancellationToken): Promise<IFileVersion & { readonly contents: VSBuffer | undefined }> {
++	try {
++		const { value, mtime, etag } = await fileService.readFile(resource, undefined, token);
++		return { digest: await hashAsync(value), mtime, etag, contents: value };
++	} catch (error) {
++		if (error instanceof FileOperationError && error.fileOperationResult === FileOperationResult.FILE_NOT_FOUND) {
++			return { digest: undefined, contents: undefined };
++		}
++		throw error;
++	}
++}
++
++/** Without the contents, so that they don't stay in memory. */
++async function readVersion(fileService: IFileService, resource: URI, token?: CancellationToken): Promise<IFileVersion> {
++	const { digest, mtime, etag } = await readContents(fileService, resource, token);
++	return { digest, mtime, etag };
++}
++
++async function deleteFile(fileService: IFileService, resource: URI): Promise<void> {
++	try {
++		await fileService.del(resource);
++	} catch (error) {
++		// The file service also reports a file as missing when it could not look.
++		if (!(error instanceof FileOperationError) || error.fileOperationResult !== FileOperationResult.FILE_NOT_FOUND || (await readVersion(fileService, resource)).digest !== undefined) {
++			throw error;
++		}
++	}
++}
+diff --git a/src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSnapshotController.ts b/src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSnapshotController.ts
+index 29d15f312f0c05b4ac93a1ce16713984e1ed1b7d..d87ae9f54d65e439ca90394ba0ab764756453b17 100644
+--- a/src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSnapshotController.ts
++++ b/src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSnapshotController.ts
+@@ -3,8 +3,11 @@
+  *  Licensed under the MIT License. See License.txt in the project root for license information.
+  *--------------------------------------------------------------------------------------------*/
+ 
+-import { Promises, Sequencer } from '../../../../../../base/common/async.js';
++import { Limiter, raceCancellationError, Sequencer } from '../../../../../../base/common/async.js';
+ import { VSBuffer } from '../../../../../../base/common/buffer.js';
++import { CancellationToken } from '../../../../../../base/common/cancellation.js';
++import { distinct } from '../../../../../../base/common/arrays.js';
++import { CancellationError } from '../../../../../../base/common/errors.js';
+ import { Emitter, Event } from '../../../../../../base/common/event.js';
+ import { Disposable, MutableDisposable } from '../../../../../../base/common/lifecycle.js';
+ import { Schemas } from '../../../../../../base/common/network.js';
+@@ -17,14 +20,15 @@ import { toAgentHostContentUri } from '../../../../../../platform/agentHost/comm
+ import { IAgentConnection } from '../../../../../../platform/agentHost/common/agentService.js';
+ import { normalizeFileEdit } from '../../../../../../platform/agentHost/common/fileEditDiff.js';
+ import { FileEditKind, ToolCallStatus, type ISessionFileDiff, type ToolCallState } from '../../../../../../platform/agentHost/common/state/sessionState.js';
+-import { FileOperationError, FileOperationResult, IFileService } from '../../../../../../platform/files/common/files.js';
++import { IFileService } from '../../../../../../platform/files/common/files.js';
+ import { ILogService } from '../../../../../../platform/log/common/log.js';
+ import { IWorkingCopyService } from '../../../../../services/workingCopy/common/workingCopyService.js';
+ import { IChatProgress, IChatWorkspaceEdit } from '../../../common/chatService/chatService.js';
+-import { ChatEditingSessionState, IChatEditingSession, IEditSessionDiffStats, IEditSessionEntryDiff, IModifiedFileEntry, IStreamingEdits } from '../../../common/editing/chatEditingService.js';
++import { ChatEditingSessionState, ChatRestoreOutdatedError, ChatRestoreTarget, IChatEditingSession, IChatRestorePlan, IEditSessionDiffStats, IEditSessionEntryDiff, IModifiedFileEntry, IStreamingEdits } from '../../../common/editing/chatEditingService.js';
+ import { IChatRequestDisablement, IChatResponseModel } from '../../../common/model/chatModel.js';
+ import { AgentHostEditReview } from './agentHostEditReview.js';
+ import { AgentHostCheckpointReview } from './agentHostCheckpointReview.js';
++import { createRestorePlan, describeRestoredFiles, IFileRestorePlan, IRequestEdits, isRestorePlanCurrent, writeRestorePlan } from './agentHostRestorePlan.js';
+ import { fileEditsToExternalEdits, type IToolCallFileEdit } from './stateToProgressAdapter.js';
+ 
+ const NO_ENTRIES: readonly IModifiedFileEntry[] = [];
+@@ -37,11 +41,25 @@ const NO_ENTRIES: readonly IModifiedFileEntry[] = [];
+ interface IAgentHostCheckpoint {
+ 	readonly requestId: string;
+ 	readonly edits: IToolCallFileEdit[];
+-	turnEditsResolved: boolean;
++	/** The edits of each tool call, in order and not merged. */
++	readonly steps: IToolCallFileEdit[];
++	/** The net edits of the turn, once a provider that reports them has been asked. */
++	net: readonly IToolCallFileEdit[] | undefined;
+ 	/** Tool-call IDs whose edits have already been folded into `edits`. */
+ 	readonly seenToolCallIds: Set<string>;
+ }
+ 
++/** The files a restore writes, and the place in the chat it was made for. */
++interface IRestore {
++	readonly requests: readonly (IRequestEdits & { readonly checkpoint: IAgentHostCheckpoint })[];
++	/** The checkpoint restored to, or the first one when going back to before it. */
++	readonly boundary: IAgentHostCheckpoint;
++	readonly beforeBoundary: boolean;
++	/** How many checkpoints the cursor moves. Negative when going forward. */
++	readonly distance: number;
++	readonly plan: IFileRestorePlan;
++}
++
+ /**
+  * A thin {@link IChatEditingSession} for agent host sessions. The agent host
+  * has its own diff / changeset machinery and renders file edits via the
+@@ -174,7 +192,7 @@ export class AgentHostSnapshotController extends Disposable implements IChatEdit
+ 			this._checkpoints.splice(currentIdx + 1);
+ 		}
+ 
+-		this._checkpoints.push({ requestId, edits: [], turnEditsResolved: false, seenToolCallIds: new Set() });
++		this._checkpoints.push({ requestId, edits: [], steps: [], net: undefined, seenToolCallIds: new Set() });
+ 
+ 		// Advance the cursor to the new checkpoint. Otherwise the just-added
+ 		// request would appear in requestDisablement (it would sit forward of
+@@ -210,7 +228,7 @@ export class AgentHostSnapshotController extends Disposable implements IChatEdit
+ 				toHydrate.add(requestId);
+ 			}
+ 			ordered.push(...(localsBefore.get(requestId) ?? []));
+-			ordered.push(cp ?? { requestId, edits: [], turnEditsResolved: false, seenToolCallIds: new Set<string>() });
++			ordered.push(cp ?? { requestId, edits: [], steps: [], net: undefined, seenToolCallIds: new Set<string>() });
+ 		}
+ 		ordered.push(...localTail);
+ 		this._historyIds = history;
+@@ -247,35 +265,34 @@ export class AgentHostSnapshotController extends Disposable implements IChatEdit
+ 		}
+ 		cp.seenToolCallIds.add(tc.toolCallId);
+ 
+-		const fileEdits = fileEditsToExternalEdits(tc);
+-		if (fileEdits.length === 0) {
+-			return;
+-		}
+-		this._addCheckpointEdits(cp, fileEdits);
++		const fileEdits = fileEditsToExternalEdits(tc).map(edit => this._toWindowEdit(edit));
++		cp.steps.push(...fileEdits);
++		this._mergeCheckpointEdits(cp, fileEdits);
+ 	}
+ 
+-	private _addCheckpointEdits(cp: IAgentHostCheckpoint, fileEdits: readonly IToolCallFileEdit[], replace = false): void {
++	/** Maps an edit into this window's URI space. */
++	private _toWindowEdit(edit: IToolCallFileEdit): IToolCallFileEdit {
+ 		const authority = this._connectionAuthority;
+ 		const resourceUris = this._connection.resourceUris;
+-		for (const edit of fileEdits) {
+-			const resource = resourceUris.fromAgentHost(edit.resource);
+-			const entry: IToolCallFileEdit = {
+-				kind: edit.kind,
+-				resource,
+-				originalResource: edit.originalResource ? resourceUris.fromAgentHost(edit.originalResource) : undefined,
+-				beforeContentUri: edit.beforeContentUri ? toAgentHostContentUri(edit.beforeContentUri, authority, edit.originalResource ?? edit.resource) : undefined,
+-				afterContentUri: edit.afterContentUri ? toAgentHostContentUri(edit.afterContentUri, authority, edit.resource) : undefined,
+-				undoStopId: edit.undoStopId,
+-				diff: edit.diff,
+-			};
++		return {
++			kind: edit.kind,
++			resource: resourceUris.fromAgentHost(edit.resource),
++			originalResource: edit.originalResource ? resourceUris.fromAgentHost(edit.originalResource) : undefined,
++			beforeContentUri: edit.beforeContentUri ? toAgentHostContentUri(edit.beforeContentUri, authority, edit.originalResource ?? edit.resource) : undefined,
++			afterContentUri: edit.afterContentUri ? toAgentHostContentUri(edit.afterContentUri, authority, edit.resource) : undefined,
++			undoStopId: edit.undoStopId,
++			diff: edit.diff,
++		};
++	}
+ 
++	private _mergeCheckpointEdits(cp: IAgentHostCheckpoint, fileEdits: readonly IToolCallFileEdit[], replace = false): void {
++		for (const entry of fileEdits) {
+ 			// Multiple tool calls in one request may touch the same file
+ 			// (e.g. create→edit, edit→delete). Fold each new edit into the
+ 			// prior one for the same resource so the checkpoint stores a
+-			// single net before/after pair per file. Otherwise
+-			// _writeCheckpointContent would apply duplicate writes in
+-			// parallel and race to leave the file in an undefined state.
+-			const existingIdx = cp.edits.findIndex(e => e.resource.toString() === resource.toString());
++			// single net before/after pair per file. A restore uses the
++			// unmerged steps instead, see `createRestorePlan`.
++			const existingIdx = cp.edits.findIndex(e => e.resource.toString() === entry.resource.toString());
+ 			if (existingIdx < 0) {
+ 				cp.edits.push(entry);
+ 			} else {
+@@ -291,116 +308,158 @@ export class AgentHostSnapshotController extends Disposable implements IChatEdit
+ 	}
+ 
+ 	async restoreSnapshot(requestId: string, _stopId: string | undefined): Promise<void> {
+-		return this._undoRedoSequencer.queue(async () => {
+-			const cpIdx = this._findCheckpointIndex(requestId);
+-			if (cpIdx < 0) {
+-				this._logService.warn(`[AgentHostSnapshotController] No checkpoint found for requestId=${requestId}`);
+-				return;
+-			}
+-
+-			// Restore to before this request: target one slot before it.
+-			await this._navigateToCheckpointIndex(cpIdx - 1);
+-		});
++		return this._restoreNow({ before: requestId });
+ 	}
+ 
+-	/**
+-	 * Steps a single checkpoint backwards, undoing the edits of the current
+-	 * checkpoint. The "Undo" UI invokes this once per click.
+-	 */
++	/** Steps a single checkpoint backwards, undoing the edits of the current checkpoint. */
+ 	async undoInteraction(): Promise<void> {
+-		return this._undoRedoSequencer.queue(async () => {
+-			const currentIdx = this._currentCheckpointIndex.get();
+-			if (currentIdx < 0) {
+-				return;
+-			}
+-			await this._navigateToCheckpointIndex(currentIdx - 1);
+-		});
++		return this._restoreNow('undoLast');
+ 	}
+ 
+-	/**
+-	 * Steps a single checkpoint forwards, redoing the edits of the next
+-	 * checkpoint.
+-	 *
+-	 * Implementing this is essential: the "Redo" action repeatedly calls this
+-	 * while {@link canRedo} is `true`, so a no-op implementation would spin
+-	 * forever and hang the window.
+-	 */
++	/** Steps a single checkpoint forwards, redoing the edits of the next checkpoint. */
+ 	async redoInteraction(): Promise<void> {
++		return this._restoreNow('redoNext');
++	}
++
++	private _restoreNow(target: ChatRestoreTarget): Promise<void> {
+ 		return this._undoRedoSequencer.queue(async () => {
+-			const currentIdx = this._currentCheckpointIndex.get();
+-			if (currentIdx >= this._checkpoints.length - 1) {
+-				return;
++			const restore = await this._prepareRestore(target, CancellationToken.None);
++			if (restore) {
++				await this._applyRestore(restore);
+ 			}
+-			await this._navigateToCheckpointIndex(currentIdx + 1);
+ 		});
+ 	}
+ 
+-	/**
+-	 * Moves the on-disk file state and the checkpoint cursor to `targetIdx`,
+-	 * writing each crossed checkpoint's before/after content. Must run inside
+-	 * the {@link _undoRedoSequencer} to avoid racing writes.
+-	 */
+-	private async _navigateToCheckpointIndex(targetIdx: number): Promise<void> {
++	async planRestore(target: ChatRestoreTarget, token: CancellationToken): Promise<IChatRestorePlan | undefined> {
++		const restore = await this._prepareRestore(target, token);
++		return restore && {
++			files: describeRestoredFiles(restore.plan),
++			incomplete: restore.plan.incomplete || restore.requests.some(({ checkpoint, net }) => !net && !!this._turnEdits?.getChanges(checkpoint.requestId)?.get().length),
++			apply: () => this._undoRedoSequencer.queue(() => this._applyRestore(restore)),
++		};
++	}
++
++	private _getTargetIndex(target: ChatRestoreTarget): number | undefined {
++		const currentIdx = this._currentCheckpointIndex.get();
++		const lastIdx = this._checkpoints.length - 1;
++		switch (target) {
++			case 'undoLast': return currentIdx >= 0 ? currentIdx - 1 : undefined;
++			case 'redoNext': return currentIdx < lastIdx ? currentIdx + 1 : undefined;
++			case 'redoAll': return currentIdx < lastIdx ? lastIdx : undefined;
++		}
++		const cpIdx = this._findCheckpointIndex(target.before);
++		if (cpIdx < 0) {
++			this._logService.warn(`[AgentHostSnapshotController] No checkpoint found for requestId=${target.before}`);
++			return undefined;
++		}
++		return cpIdx - 1;
++	}
++
++	/** Reads everything a restore needs. Changes nothing, so a failure leaves every file and the cursor where they are. */
++	private async _prepareRestore(target: ChatRestoreTarget, token: CancellationToken): Promise<IRestore | undefined> {
++		const targetIdx = this._getTargetIndex(target);
++		if (targetIdx === undefined) {
++			return undefined;
++		}
+ 		const currentIdx = this._currentCheckpointIndex.get();
+-		// Older pages can arrive while the file operations are pending.
+ 		const boundary = this._checkpoints[Math.max(0, targetIdx)];
+ 		const crossed = this._checkpoints.slice(Math.min(currentIdx, targetIdx) + 1, Math.max(currentIdx, targetIdx) + 1);
+-		const undo = targetIdx < currentIdx;
+-		const reviewCheckpoints = undo ? this._checkpoints.slice(targetIdx + 1) : crossed;
+-		let order = this._checkpoints;
+-		const verifyRestoreRange = () => {
+-			if (order === this._checkpoints) {
+-				return;
++		const limiter = new Limiter<IRestore['requests'][number]>(4);
++		try {
++			const requests = await Promise.all(crossed.map(checkpoint => limiter.queue(async () => {
++				const net = await raceCancellationError(this._loadTurnEdits(checkpoint), token);
++				return { checkpoint, steps: [...checkpoint.steps], net };
++			})));
++			const plan = await createRestorePlan(this._fileService, requests, targetIdx < currentIdx, token);
++			const dirtyError = this._getDirtyError(plan);
++			if (dirtyError) {
++				throw dirtyError;
+ 			}
+-			const boundaryIndex = this._checkpoints.indexOf(boundary);
+-			const target = targetIdx < 0 ? boundaryIndex - 1 : boundaryIndex;
+-			const current = this._currentCheckpointIndex.get();
+-			const start = Math.min(current, target) + 1;
+-			if (boundaryIndex < 0 || current - target !== currentIdx - targetIdx || !crossed.every((cp, i) => this._checkpoints[start + i] === cp)) {
+-				throw new Error(localize('agentHostSnapshot.historyChanged', "The chat history changed while restoring the checkpoint."));
++			return { requests, boundary, beforeBoundary: targetIdx < 0, distance: currentIdx - targetIdx, plan };
++		} finally {
++			limiter.dispose();
++		}
++	}
++
++	/** Where the restore starts and ends now, or `undefined` when the chat is no longer as it was. Older pages may have arrived. */
++	private _locateRestore({ requests, boundary, beforeBoundary, distance }: IRestore): { targetIdx: number } | undefined {
++		const boundaryIdx = this._checkpoints.indexOf(boundary);
++		const targetIdx = beforeBoundary ? boundaryIdx - 1 : boundaryIdx;
++		const currentIdx = this._currentCheckpointIndex.get();
++		const start = Math.min(currentIdx, targetIdx) + 1;
++		return boundaryIdx >= 0 && currentIdx - targetIdx === distance && requests.every(({ checkpoint, steps, net }, i) =>
++			this._checkpoints[start + i] === checkpoint && checkpoint.steps.length === steps.length && (!checkpoint.net || checkpoint.net === net)) ? { targetIdx } : undefined;
++	}
++
++	private _getDirtyError(plan: IFileRestorePlan): Error | undefined {
++		const file = plan.files.find(file => this._workingCopyService.isDirty(file.resource));
++		return file && new Error(localize('agentHostSnapshot.dirtyFile', "Save or revert unsaved changes to '{0}' before restoring a checkpoint.", basename(file.resource)));
++	}
++
++	/**
++	 * Writes the files and moves the checkpoint cursor. Must run inside the {@link _undoRedoSequencer} to avoid racing writes.
++	 */
++	private async _applyRestore(restore: IRestore): Promise<void> {
++		const { requests, distance, plan } = restore;
++		const undo = distance > 0;
++		const historyChanged = localize('agentHostSnapshot.historyChanged', "The chat history changed while restoring the checkpoint.");
++		const locate = () => {
++			if (this._store.isDisposed) {
++				throw new CancellationError();
++			}
++			const location = this._locateRestore(restore);
++			if (!location) {
++				throw new ChatRestoreOutdatedError(historyChanged);
+ 			}
+-			order = this._checkpoints;
++			return location.targetIdx;
+ 		};
+-		// A failed fetch must leave every file and the checkpoint cursor at the original boundary.
+-		await Promise.all(crossed.map(checkpoint => this._resolveCheckpointEdits(checkpoint)));
+-		const affectedResources = crossed.flatMap(checkpoint => checkpoint.edits.flatMap(edit => edit.originalResource ? [edit.resource, edit.originalResource] : [edit.resource]));
++		const targetIdx = locate();
++		for (const { checkpoint, net } of requests) {
++			if (net) {
++				this._setTurnEdits(checkpoint, net);
++			}
++		}
+ 		const updateReview = await this.checkpointReview.prepareRestore(
+-			reviewCheckpoints,
++			undo ? this._checkpoints.slice(targetIdx + 1) : requests.map(({ checkpoint }) => checkpoint),
+ 			undo,
+-			affectedResources,
++			plan.files.map(file => file.resource),
+ 		);
+-		const getDirtyError = () => {
+-			const resource = affectedResources.find(resource => this._workingCopyService.isDirty(resource));
+-			return resource ? new Error(localize('agentHostSnapshot.dirtyFile', "Save or revert unsaved changes to '{0}' before restoring a checkpoint.", basename(resource))) : undefined;
+-		};
+-		const beforeRestoreError = getDirtyError();
++		const beforeRestoreError = this._getDirtyError(plan);
+ 		if (beforeRestoreError) {
+ 			throw beforeRestoreError;
+ 		}
+-		const failures: Error[] = [];
+-		for (const checkpoint of undo ? [...crossed].reverse() : crossed) {
+-			verifyRestoreRange();
+-			try {
+-				await this._writeCheckpointContent(checkpoint, undo ? 'before' : 'after');
+-			} catch (error) {
+-				failures.push(error instanceof Error ? error : new Error(String(error)));
+-			}
++		if (!await isRestorePlanCurrent(this._fileService, plan)) {
++			throw new ChatRestoreOutdatedError(localize('agentHostSnapshot.filesChanged', "Files changed before the checkpoint could be restored."));
++		}
++		locate();
++
++		const failure = await writeRestorePlan(this._fileService, plan);
++		const failures = [...failure?.errors ?? []];
++		for (const error of failures) {
++			this._logService.warn('[AgentHostSnapshotController] Failed to restore a file', error);
+ 		}
+-		const afterRestoreError = getDirtyError();
++		if (failure && !failure.isPartial) {
++			// Every file is as it was, so the cursor stays and the same restore can be tried again.
++			throw new Error(localize('agentHostSnapshot.nothingRestored', "Could not restore every file, so no files were changed.\n{0}", describeErrors(failures)));
++		}
++		const afterRestoreError = this._getDirtyError(plan);
+ 		if (afterRestoreError) {
+ 			failures.push(afterRestoreError);
+ 		}
+ 
+-		verifyRestoreRange();
++		const location = this._locateRestore(restore);
++		if (!location) {
++			// Files were written, so this is not the same as a plan that was never used.
++			throw new Error(historyChanged);
++		}
+ 		transaction(tx => {
+-			const boundaryIndex = this._checkpoints.indexOf(boundary);
+-			this._currentCheckpointIndex.set(targetIdx < 0 ? Math.max(-1, boundaryIndex - 1) : boundaryIndex, tx);
++			this._currentCheckpointIndex.set(location.targetIdx, tx);
+ 			if (!undo || failures.length === 0) {
+ 				updateReview(tx);
+ 			}
+ 		});
+ 		if (failures.length > 0) {
+-			throw new Error(localize('agentHostSnapshot.restoreFailed', "Could not restore every file. Use Undo or Redo to recover the checkpoint. {0}", failures.map(error => error.message).join(' ')));
++			throw new Error(localize('agentHostSnapshot.restoreFailed', "Could not restore every file. Use Undo or Redo to recover the checkpoint.\n{0}", describeErrors(failures)));
+ 		}
+ 	}
+ 
+@@ -423,7 +482,10 @@ export class AgentHostSnapshotController extends Disposable implements IChatEdit
+ 		if (!cp) {
+ 			return undefined;
+ 		}
+-		await this._resolveCheckpointEdits(cp);
++		const net = await this._loadTurnEdits(cp);
++		if (net) {
++			this._setTurnEdits(cp, net);
++		}
+ 		const uriStr = uri.toString();
+ 		// Use the last edit for this file in the request — that's the
+ 		// "after-content" the diff viewer wants to display.
+@@ -518,145 +580,36 @@ export class AgentHostSnapshotController extends Disposable implements IChatEdit
+ 
+ 	// ---- Private helpers ----------------------------------------------------
+ 
+-	/** Loads authoritative turn snapshots for providers that do not report edits on tool calls. */
+-	private async _resolveCheckpointEdits(checkpoint: IAgentHostCheckpoint): Promise<void> {
+-		if (checkpoint.turnEditsResolved) {
+-			return;
++	/** Loads authoritative turn snapshots for providers that report the net edits of a turn. */
++	private async _loadTurnEdits(checkpoint: IAgentHostCheckpoint): Promise<readonly IToolCallFileEdit[] | undefined> {
++		if (checkpoint.net) {
++			return checkpoint.net;
+ 		}
+ 		const edits = await this._turnEdits?.resolve(checkpoint.requestId);
+ 		if (!edits) {
+-			return;
++			return undefined;
+ 		}
+ 		const fileEdits: IToolCallFileEdit[] = [];
+ 		for (const edit of edits) {
+ 			const normalized = normalizeFileEdit(edit);
+ 			if (normalized) {
+-				fileEdits.push({
++				fileEdits.push(this._toWindowEdit({
+ 					...normalized,
+ 					originalResource: normalized.kind === FileEditKind.Rename ? normalized.beforeUri : undefined,
+ 					undoStopId: checkpoint.requestId,
+ 					diff: edit.diff,
+-				});
++				}));
+ 			}
+ 		}
+-		this._addCheckpointEdits(checkpoint, fileEdits, true);
+-		checkpoint.turnEditsResolved = true;
+-	}
+-
+-	private async _writeCheckpointContent(checkpoint: IAgentHostCheckpoint, direction: 'before' | 'after'): Promise<void> {
+-		const ops = checkpoint.edits.map(async edit => {
+-			try {
+-				if (direction === 'before') {
+-					// Undoing this edit
+-					switch (edit.kind) {
+-						case FileEditKind.Create:
+-							await this._deleteCheckpointFile(edit.resource);
+-							break;
+-						case FileEditKind.Delete:
+-							if (edit.beforeContentUri) {
+-								await this._writeCheckpointFile(edit.resource, edit.beforeContentUri);
+-							}
+-							break;
+-						case FileEditKind.Rename:
+-							if (edit.originalResource) {
+-								await this._moveCheckpointFile(edit.resource, edit.originalResource, edit.beforeContentUri);
+-							}
+-							if (edit.beforeContentUri && edit.originalResource) {
+-								await this._writeCheckpointFile(edit.originalResource, edit.beforeContentUri);
+-							}
+-							break;
+-						case FileEditKind.Edit:
+-							if (edit.beforeContentUri) {
+-								await this._writeCheckpointFile(edit.resource, edit.beforeContentUri);
+-							}
+-							break;
+-					}
+-				} else {
+-					// Redoing this edit
+-					switch (edit.kind) {
+-						case FileEditKind.Create:
+-							if (edit.afterContentUri) {
+-								await this._writeCheckpointFile(edit.resource, edit.afterContentUri);
+-							}
+-							break;
+-						case FileEditKind.Delete:
+-							await this._deleteCheckpointFile(edit.resource);
+-							break;
+-						case FileEditKind.Rename:
+-							if (edit.originalResource) {
+-								await this._moveCheckpointFile(edit.originalResource, edit.resource, edit.afterContentUri);
+-							}
+-							if (edit.afterContentUri) {
+-								await this._writeCheckpointFile(edit.resource, edit.afterContentUri);
+-							}
+-							break;
+-						case FileEditKind.Edit:
+-							if (edit.afterContentUri) {
+-								await this._writeCheckpointFile(edit.resource, edit.afterContentUri);
+-							}
+-							break;
+-					}
+-				}
+-			} catch (err) {
+-				this._logService.warn(`[AgentHostSnapshotController] Failed to ${direction === 'before' ? 'undo' : 'redo'} ${edit.kind} for ${edit.resource.toString()}`, err);
+-				throw err;
+-			}
+-		});
+-		await Promises.settled(ops);
++		return fileEdits;
+ 	}
+ 
+-	private async _readCheckpointFile(resource: URI): Promise<VSBuffer | undefined> {
+-		try {
+-			return (await this._fileService.readFile(resource)).value;
+-		} catch (error) {
+-			if (error instanceof FileOperationError && error.fileOperationResult === FileOperationResult.FILE_NOT_FOUND) {
+-				return undefined;
+-			}
+-			throw error;
++	private _setTurnEdits(checkpoint: IAgentHostCheckpoint, edits: readonly IToolCallFileEdit[]): void {
++		if (!checkpoint.net) {
++			checkpoint.net = edits;
++			this._mergeCheckpointEdits(checkpoint, edits, true);
+ 		}
+ 	}
+-
+-	private async _writeCheckpointFile(resource: URI, snapshot: URI): Promise<void> {
+-		const content = (await this._fileService.readFile(snapshot)).value;
+-		if (!(await this._readCheckpointFile(resource))?.equals(content)) {
+-			await this._fileService.writeFile(resource, content);
+-		}
+-	}
+-
+-	private async _deleteCheckpointFile(resource: URI): Promise<void> {
+-		try {
+-			await this._fileService.del(resource);
+-		} catch (error) {
+-			if (!(error instanceof FileOperationError) || error.fileOperationResult !== FileOperationResult.FILE_NOT_FOUND) {
+-				throw error;
+-			}
+-			if (await this._checkpointFileExists(resource)) {
+-				throw new Error(localize('agentHostSnapshot.deleteFailed', "Could not delete '{0}'.", basename(resource)), { cause: error });
+-			}
+-		}
+-	}
+-
+-	private async _checkpointFileExists(resource: URI): Promise<boolean> {
+-		try {
+-			await this._fileService.resolve(resource);
+-			return true;
+-		} catch (error) {
+-			if (error instanceof FileOperationError && error.fileOperationResult === FileOperationResult.FILE_NOT_FOUND) {
+-				return false;
+-			}
+-			throw error;
+-		}
+-	}
+-
+-	private async _moveCheckpointFile(source: URI, target: URI, snapshot: URI | undefined): Promise<void> {
+-		if (snapshot && !await this._checkpointFileExists(source)) {
+-			const expected = (await this._fileService.readFile(snapshot)).value;
+-			if ((await this._readCheckpointFile(target))?.equals(expected)) {
+-				return;
+-			}
+-		}
+-		await this._fileService.move(source, target, true);
+-	}
+ }
+ 
+ /**
+@@ -666,8 +619,7 @@ export class AgentHostSnapshotController extends Disposable implements IChatEdit
+  * exists at the start and end of the combined operation.
+  *
+  * A create-then-delete collapses to a no-op edit (no before, no after) — we
+- * still keep the entry so the file is restored to "absent" on undo, but
+- * `_writeCheckpointContent` will skip the write since both URIs are absent.
++ * still keep the entry, without contents on either side.
+  */
+ function mergeFileEdit(prev: IToolCallFileEdit, next: IToolCallFileEdit): IToolCallFileEdit {
+ 	const startsAbsent = prev.kind === FileEditKind.Create;
+@@ -680,6 +632,8 @@ function mergeFileEdit(prev: IToolCallFileEdit, next: IToolCallFileEdit): IToolC
+ 		kind = FileEditKind.Create;
+ 	} else if (endsAbsent) {
+ 		kind = FileEditKind.Delete;
++	} else if (prev.kind === FileEditKind.Rename) {
++		kind = FileEditKind.Rename; // the old name is still gone
+ 	} else {
+ 		kind = FileEditKind.Edit;
+ 	}
+@@ -697,3 +651,13 @@ function mergeFileEdit(prev: IToolCallFileEdit, next: IToolCallFileEdit): IToolC
+ 		diff: next.diff ?? prev.diff,
+ 	};
+ }
++
++/** One line for each of the first few: a folder that can't be written fails once for every file in it. */
++function describeErrors(errors: readonly Error[]): string {
++	const messages = distinct(errors.map(error => error.message.replace(/^Error: /, '')));
++	const lines = messages.slice(0, 5);
++	if (messages.length > lines.length) {
++		lines.push(localize('agentHostSnapshot.moreErrors', "and {0} more", messages.length - lines.length));
++	}
++	return lines.join('\n');
++}
 diff --git a/src/vs/workbench/contrib/chat/browser/agentSessions/experiments/agentSessionsExperiments.contribution.ts b/src/vs/workbench/contrib/chat/browser/agentSessions/experiments/agentSessionsExperiments.contribution.ts
 index 7b38af228c8ce3b3475a6458387581486c90983d..90b48e5106126a9ca8a3f54aee8c0cfc9c17af0e 100644
 --- a/src/vs/workbench/contrib/chat/browser/agentSessions/experiments/agentSessionsExperiments.contribution.ts
@@ -4684,6 +6019,129 @@ index 0000000000000000000000000000000000000000..01c0e9a0cc8178e27a71de28e1285dd0
 +		}
 +	}
 +}
+diff --git a/src/vs/workbench/contrib/chat/browser/chatEditing/chatEditingActions.ts b/src/vs/workbench/contrib/chat/browser/chatEditing/chatEditingActions.ts
+index 01bcd9d3348d06819033424db44b487f3e24ece4..47d9d61a92b26af3debb0f0c889c7fb5ee2afa33 100644
+--- a/src/vs/workbench/contrib/chat/browser/chatEditing/chatEditingActions.ts
++++ b/src/vs/workbench/contrib/chat/browser/chatEditing/chatEditingActions.ts
+@@ -36,13 +36,14 @@ import { ChatContextKeyExprs, ChatContextKeys } from '../../common/actions/chatC
+ import { applyingChatEditsFailedContextKey, CHAT_EDITING_MULTI_DIFF_SOURCE_RESOLVER_SCHEME, chatEditingResourceContextKey, chatEditingWidgetFileStateContextKey, decidedChatEditingResourceContextKey, hasAppliedChatEditsContextKey, hasUndecidedChatEditingResourceContextKey, IChatEditingService, IChatEditingSession, ModifiedFileEntryState } from '../../common/editing/chatEditingService.js';
+ import { IChatService } from '../../common/chatService/chatService.js';
+ import { isAgentHostSessionResource } from '../../common/chatSessionsService.js';
+-import { IChatRequestModel } from '../../common/model/chatModel.js';
++import { IChatModel, IChatRequestModel } from '../../common/model/chatModel.js';
+ import { isChatTreeItem, isRequestVM, isResponseVM } from '../../common/model/chatViewModel.js';
+ import { ChatAgentLocation, ChatConfiguration, ChatModeKind } from '../../common/constants.js';
+ import { CHAT_CATEGORY } from '../actions/chatActions.js';
+ import { ChatTreeItem, IChatWidget, IChatWidgetService } from '../chat.js';
+ import { ChatSessionWorkingSet } from '../widget/input/chatSessionWorkingSet.js';
+ import { confirmUndoAllEdits } from './chatEditing.js';
++import { restoreFilesWithConfirmation } from './chatRestoreConfirmation.js';
+ 
+ export abstract class EditingSessionAction extends Action2 {
+ 
+@@ -428,11 +429,9 @@ async function restoreMessageToMainInput(widget: IChatWidget | undefined, messag
+ 	}
+ }
+ 
+-async function restoreSnapshotWithConfirmationByRequestId(accessor: ServicesAccessor, sessionResource: URI, requestId: string, options?: { readonly keepCheckpointOnCancel?: boolean }): Promise<boolean> {
++async function restoreSnapshotWithConfirmationByRequestId(accessor: ServicesAccessor, sessionResource: URI, requestId: string): Promise<boolean> {
+ 	const configurationService = accessor.get(IConfigurationService);
+ 	const dialogService = accessor.get(IDialogService);
+-	const chatWidgetService = accessor.get(IChatWidgetService);
+-	const widget = chatWidgetService.getWidgetBySessionResource(sessionResource);
+ 	const chatService = accessor.get(IChatService);
+ 	const chatModel = chatService.getSession(sessionResource);
+ 	if (!chatModel) {
+@@ -450,6 +449,10 @@ async function restoreSnapshotWithConfirmationByRequestId(accessor: ServicesAcce
+ 		return false;
+ 	}
+ 
++	if (session.planRestore) {
++		return restoreFilesWithConfirmation(accessor, chatModel, { before: requestId }, 'checkpoint');
++	}
++
+ 	const editsToUndo = chatRequests.length - itemIndex;
+ 
+ 	const requestsToRemove = chatRequests.slice(itemIndex);
+@@ -485,9 +488,6 @@ async function restoreSnapshotWithConfirmationByRequestId(accessor: ServicesAcce
+ 		: { confirmed: true };
+ 
+ 	if (!confirmation.confirmed) {
+-		if (!options?.keepCheckpointOnCancel) {
+-			widget?.viewModel?.model.setCheckpoint(undefined);
+-		}
+ 		return false;
+ 	}
+ 
+@@ -514,6 +514,23 @@ async function restoreSnapshotWithConfirmation(accessor: ServicesAccessor, item:
+ 	return restoreSnapshotWithConfirmationByRequestId(accessor, item.sessionResource, requestId);
+ }
+ 
++/** Selects the checkpoint for a restore and selects the previous one again when the restore did not happen. */
++async function selectCheckpointWhile(chatModel: IChatModel | undefined, requestId: string, restore: () => Promise<boolean>): Promise<boolean> {
++	const previousCheckpoint = chatModel?.checkpoint;
++	chatModel?.setCheckpoint(requestId);
++	let restored = false;
++	try {
++		restored = await restore();
++		return restored;
++	} finally {
++		// Keep the new checkpoint if the files moved (e.g. a partially failed restore) or if another
++		// action has changed the checkpoint since.
++		if (!restored && chatModel?.checkpoint?.id === requestId && !isRequestRolledBack(chatModel.checkpoint)) {
++			chatModel.setCheckpoint(previousCheckpoint?.id);
++		}
++	}
++}
++
+ registerAction2(class RemoveAction extends Action2 {
+ 	constructor() {
+ 		super({
+@@ -608,8 +625,7 @@ registerAction2(class RestoreCheckpointAction extends Action2 {
+ 			return;
+ 		}
+ 
+-		widget?.viewModel?.model.setCheckpoint(item.id);
+-		const confirmed = await restoreSnapshotWithConfirmation(accessor, item);
++		const confirmed = await selectCheckpointWhile(widget?.viewModel?.model, item.id, () => restoreSnapshotWithConfirmation(accessor, item));
+ 		if (!confirmed) {
+ 			return;
+ 		}
+@@ -651,8 +667,7 @@ registerAction2(class StartOverAction extends Action2 {
+ 			return;
+ 		}
+ 
+-		widget?.viewModel?.model.setCheckpoint(item.id);
+-		const confirmed = await restoreSnapshotWithConfirmation(accessor, item);
++		const confirmed = await selectCheckpointWhile(widget?.viewModel?.model, item.id, () => restoreSnapshotWithConfirmation(accessor, item));
+ 		if (!confirmed) {
+ 			return;
+ 		}
+@@ -731,23 +746,8 @@ registerAction2(class RestoreLastCheckpoint extends Action2 {
+ 		// The request at the boundary is the one a previous restore put into the input, if any.
+ 		const previouslyRestoredRequest = boundaryIndex < requests.length ? requests[boundaryIndex] : undefined;
+ 
+-		chatModel.setCheckpoint(checkpointRequest.id);
+-		const rollBackCheckpoint = () => {
+-			// Keep the new checkpoint if the files moved (e.g. a partially failed restore) or if another
+-			// action has changed the checkpoint since.
+-			if (chatModel.checkpoint === checkpointRequest && !isRequestRolledBack(checkpointRequest)) {
+-				chatModel.setCheckpoint(previousCheckpoint?.id);
+-			}
+-		};
+-		let confirmed: boolean;
+-		try {
+-			confirmed = await instantiationService.invokeFunction(accessor => restoreSnapshotWithConfirmationByRequestId(accessor, sessionResource, checkpointRequest.id, { keepCheckpointOnCancel: true }));
+-		} catch (error) {
+-			rollBackCheckpoint();
+-			throw error;
+-		}
++		const confirmed = await selectCheckpointWhile(chatModel, checkpointRequest.id, () => instantiationService.invokeFunction(accessor => restoreSnapshotWithConfirmationByRequestId(accessor, sessionResource, checkpointRequest.id)));
+ 		if (!confirmed) {
+-			rollBackCheckpoint();
+ 			return;
+ 		}
+ 
 diff --git a/src/vs/workbench/contrib/chat/browser/chatEditing/chatEditingEditorActions.ts b/src/vs/workbench/contrib/chat/browser/chatEditing/chatEditingEditorActions.ts
 index e864157b1497957311394b6a19fb486b1b3c9457..7fbaccef489a46e8e5b653cabc3bcd79294080cc 100644
 --- a/src/vs/workbench/contrib/chat/browser/chatEditing/chatEditingEditorActions.ts
@@ -4855,6 +6313,252 @@ index 1dcc97ea8290acecc1490aa2100f2ccd988ffb11..9a68270d3f897c1698f68b3876352a06
  				return undefined;
  			}
  		}));
+diff --git a/src/vs/workbench/contrib/chat/browser/chatEditing/chatRestoreConfirmation.ts b/src/vs/workbench/contrib/chat/browser/chatEditing/chatRestoreConfirmation.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..c66e2cc84d0847ea082390a7c73d54cd20383207
+--- /dev/null
++++ b/src/vs/workbench/contrib/chat/browser/chatEditing/chatRestoreConfirmation.ts
+@@ -0,0 +1,240 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import { raceCancellationError, raceTimeout } from '../../../../../base/common/async.js';
++import { CancellationTokenSource } from '../../../../../base/common/cancellation.js';
++import { getErrorMessage, isCancellationError } from '../../../../../base/common/errors.js';
++import { DisposableStore, toDisposable } from '../../../../../base/common/lifecycle.js';
++import { waitForState } from '../../../../../base/common/observable.js';
++import { isEqual } from '../../../../../base/common/resources.js';
++import { localize } from '../../../../../nls.js';
++import { IConfigurationService } from '../../../../../platform/configuration/common/configuration.js';
++import { IDialogService } from '../../../../../platform/dialogs/common/dialogs.js';
++import { ServicesAccessor } from '../../../../../platform/instantiation/common/instantiation.js';
++import { ILabelService } from '../../../../../platform/label/common/label.js';
++import { IProgressService, ProgressLocation } from '../../../../../platform/progress/common/progress.js';
++import { IChatService } from '../../common/chatService/chatService.js';
++import { ChatOtherChanges, ChatRestoreOutdatedError, ChatRestoreTarget, IChatRestoredFile, IChatRestorePlan } from '../../common/editing/chatEditingService.js';
++import { IChatModel } from '../../common/model/chatModel.js';
++import { IChatWidgetService } from '../chat.js';
++
++const MAX_LISTED_FILES = 20;
++const STOP_TIMEOUT = 10_000;
++
++/** What the person is doing. Files go back or forward as part of it. */
++export type ChatRestoreReason = 'resend' | 'checkpoint' | 'retry' | 'undo' | 'redo';
++
++/**
++ * Restores files for a session that has {@link IChatModel.editingSession}'s `planRestore`, after asking. The question names
++ * the files. It cannot be turned off for files that have changes other than the agent's.
++ *
++ * An answer counts only for the plan it was given for: when the chat or a file changes meanwhile, nothing is written and
++ * the question comes again.
++ *
++ * @returns `false` when the person did not agree, and then nothing changed, or when it failed, which the person was told.
++ */
++export async function restoreFilesWithConfirmation(accessor: ServicesAccessor, chatModel: IChatModel, target: ChatRestoreTarget, reason: ChatRestoreReason): Promise<boolean> {
++	const configurationService = accessor.get(IConfigurationService);
++	const dialogService = accessor.get(IDialogService);
++	const labelService = accessor.get(ILabelService);
++	const progressService = accessor.get(IProgressService);
++	const chatService = accessor.get(IChatService);
++	const chatWidgetService = accessor.get(IChatWidgetService);
++	const session = chatModel.editingSession;
++	const { sessionResource } = chatModel;
++
++	const store = new DisposableStore();
++	const cts = new CancellationTokenSource();
++	store.add(toDisposable(() => cts.dispose(true)));
++	const token = cts.token;
++	// The question belongs to this chat and goes away with it.
++	const widget = chatWidgetService.getWidgetBySessionResource(sessionResource);
++	if (widget) {
++		store.add(widget.onDidChangeViewModel(e => {
++			if (!isEqual(e.currentSessionResource, sessionResource)) {
++				cts.cancel();
++			}
++		}));
++		store.add(chatWidgetService.onDidRemoveWidget(removed => {
++			if (removed === widget) {
++				cts.cancel();
++			}
++		}));
++	}
++	if (session) {
++		store.add(session.onDidDispose(() => cts.cancel()));
++	}
++
++	/** Files are still changing while the agent works, so it has to stop before they can be compared. */
++	const stopAgent = async () => {
++		if (!chatModel.requestInProgress.get()) {
++			return true;
++		}
++		const { confirmed } = await dialogService.confirm({
++			type: 'warning',
++			message: localize('chat.restoreFiles.stop', "The agent is still working. Stop it first?"),
++			detail: localize('chat.restoreFiles.stopDetail', "Files can only go back once it has stopped. Nothing else happens before you've seen which files would change."),
++			primaryButton: localize('chat.restoreFiles.stopButton', "Stop Agent"),
++			custom: { focusCancelButton: true },
++			token,
++		});
++		if (!confirmed || token.isCancellationRequested) {
++			return false;
++		}
++		await chatService.cancelCurrentRequestForSession(sessionResource, 'restoreCheckpoint');
++		const stopped = await raceTimeout(waitForState(chatModel.requestInProgress, inProgress => !inProgress, undefined, token).then(() => true), STOP_TIMEOUT);
++		if (!stopped) {
++			throw new Error(localize('chat.restoreFiles.notStopped', "The agent hasn't stopped yet. No files were changed. Try again in a moment."));
++		}
++		return true;
++	};
++
++	const ask = async (plan: IChatRestorePlan, isRepeated: boolean): Promise<boolean> => {
++		const setting = getSetting(reason);
++		const mayLoseChanges = plan.files.some(file => file.otherChanges !== ChatOtherChanges.None);
++		const hasEffect = plan.files.length > 0;
++		// What stays although it should go back is not what "Don't ask again" was about.
++		const mustAsk = mayLoseChanges || plan.incomplete || isRepeated;
++		if (!mustAsk && !(hasEffect && setting && configurationService.getValue(setting) === true)) {
++			return true;
++		}
++		const canStopAsking = !mustAsk && !!setting;
++		const { confirmed, checkboxChecked } = await dialogService.confirm({
++			type: mayLoseChanges ? 'warning' : 'info',
++			...getQuestion(reason),
++			detail: describePlan(plan, reason, isRepeated, labelService),
++			checkbox: canStopAsking ? { label: localize('chat.remove.confirmation.checkbox', "Don't ask again"), checked: false } : undefined,
++			custom: { focusCancelButton: true },
++			token,
++		});
++		if (!confirmed || token.isCancellationRequested) {
++			return false;
++		}
++		if (canStopAsking && checkboxChecked) {
++			await configurationService.updateValue(setting, false);
++		}
++		return true;
++	};
++
++	try {
++		for (let isRepeated = false; ; isRepeated = true) {
++			if (!await stopAgent()) {
++				return false;
++			}
++			const plan = await progressService.withProgress({
++				location: ProgressLocation.Notification,
++				title: localize('chat.restoreFiles.checking', "Checking which files would change"),
++				cancellable: true,
++				delay: 500,
++			}, () => raceCancellationError(Promise.resolve(session?.planRestore?.(target, token)), token), () => cts.cancel());
++			if (!plan) {
++				return true;
++			}
++			if (!await ask(plan, isRepeated)) {
++				return false;
++			}
++			try {
++				await plan.apply();
++				return true;
++			} catch (error) {
++				if (!(error instanceof ChatRestoreOutdatedError)) {
++					throw error;
++				}
++			}
++		}
++	} catch (error) {
++		if (!isCancellationError(error)) {
++			// Not every way to get here shows what a command throws.
++			const [message, ...details] = getErrorMessage(error).split('\n');
++			await dialogService.prompt({ type: 'error', message, detail: details.join('\n') || undefined, custom: true });
++		}
++		return false;
++	} finally {
++		store.dispose();
++	}
++}
++
++/** The setting that turns off the question. Undo and Redo ask only when changes may get lost, so they have none. */
++function getSetting(reason: ChatRestoreReason): string | undefined {
++	switch (reason) {
++		case 'resend':
++		case 'checkpoint': return 'chat.editing.confirmEditRequestRemoval';
++		case 'retry': return 'chat.editing.confirmEditRequestRetry';
++		default: return undefined;
++	}
++}
++
++function getQuestion(reason: ChatRestoreReason): { message: string; primaryButton: string } {
++	switch (reason) {
++		case 'resend': return {
++			message: localize('chat.restoreFiles.resend', "Restore files and send the edited message?"),
++			primaryButton: localize('chat.restoreFiles.resendButton', "Restore Files and Send"),
++		};
++		case 'checkpoint': return {
++			message: localize('chat.restoreFiles.checkpoint', "Restore files to how they were before this request?"),
++			primaryButton: localize('chat.restoreFiles.checkpointButton', "Restore Files"),
++		};
++		case 'retry': return {
++			message: localize('chat.restoreFiles.retry', "Restore files and try this request again?"),
++			primaryButton: localize('chat.restoreFiles.retryButton', "Restore Files and Retry"),
++		};
++		case 'undo': return {
++			message: localize('chat.restoreFiles.undo', "Undo the agent's last edits?"),
++			primaryButton: localize('chat.restoreFiles.undoButton', "Undo Edits"),
++		};
++		case 'redo': return {
++			message: localize('chat.restoreFiles.redo', "Redo the agent's edits?"),
++			primaryButton: localize('chat.restoreFiles.redoButton', "Redo Edits"),
++		};
++	}
++}
++
++function describePlan(plan: IChatRestorePlan, reason: ChatRestoreReason, isRepeated: boolean, labelService: ILabelService): string {
++	const paragraphs: string[] = [];
++	if (isRepeated) {
++		paragraphs.push(localize('chat.restoreFiles.repeated', "Something changed since the last question, so nothing was restored yet. Please check again."));
++	}
++	if (plan.files.length) {
++		paragraphs.push([localize('chat.restoreFiles.list', "These files will change:"), ...describeFiles(plan.files, labelService)].join('\n'));
++	} else {
++		paragraphs.push(localize('chat.restoreFiles.none', "No files will change."));
++	}
++	const hasFound = plan.files.some(file => file.otherChanges === ChatOtherChanges.Found);
++	if (plan.files.some(file => file.otherChanges === ChatOtherChanges.Possible)) {
++		paragraphs.push(localize('chat.restoreFiles.possible', "Changes you made to these files while the agent was working can't be told apart from its own. They will be lost."));
++	} else if (hasFound) {
++		paragraphs.push(localize('chat.restoreFiles.found', "Changes that aren't the agent's will be lost."));
++	}
++	if (plan.incomplete) {
++		paragraphs.push(localize('chat.restoreFiles.incomplete', "Some earlier contents weren't recorded, so some of the agent's changes stay as they are."));
++	}
++	if (reason === 'checkpoint') {
++		paragraphs.push(localize('chat.restoreFiles.redoLater', "Redo can bring back the agent's changes until you send a new message, but not your own."));
++	}
++	return paragraphs.join('\n\n');
++}
++
++function describeFiles(files: readonly IChatRestoredFile[], labelService: ILabelService): string[] {
++	const isFound = (file: IChatRestoredFile) => file.otherChanges === ChatOtherChanges.Found;
++	const byName = [...files].sort((a, b) => a.uri.path.localeCompare(b.uri.path, undefined, { numeric: true }));
++	const sorted = [...byName.filter(isFound), ...byName.filter(file => !isFound(file))];
++	const lines = sorted.slice(0, MAX_LISTED_FILES).map(file => {
++		const name = labelService.getUriLabel(file.uri, { relative: true });
++		if (file.deleted) {
++			return isFound(file)
++				? localize('chat.restoreFiles.deletedChanged', "{0} (will be deleted, also changed outside the agent's edits)", name)
++				: localize('chat.restoreFiles.deleted', "{0} (will be deleted)", name);
++		}
++		return isFound(file) ? localize('chat.restoreFiles.changed', "{0} (also changed outside the agent's edits)", name) : name;
++	});
++	const others = sorted.slice(MAX_LISTED_FILES);
++	if (others.length) {
++		const found = others.filter(isFound).length;
++		lines.push(found
++			? localize('chat.restoreFiles.moreChanged', "and {0} more, {1} of them also changed outside the agent's edits", others.length, found)
++			: localize('chat.restoreFiles.more', "and {0} more", others.length));
++	}
++	return lines;
++}
 diff --git a/src/vs/workbench/contrib/chat/browser/widget/chatContentParts/chatTurnPillsPart.ts b/src/vs/workbench/contrib/chat/browser/widget/chatContentParts/chatTurnPillsPart.ts
 index 47f02a8cefd016b3cf5f1c9b7d1aae224dd2bd48..647eb877265ca607f00edcf92ab3cc9f97e247bb 100644
 --- a/src/vs/workbench/contrib/chat/browser/widget/chatContentParts/chatTurnPillsPart.ts
@@ -4924,7 +6628,7 @@ index 47f02a8cefd016b3cf5f1c9b7d1aae224dd2bd48..647eb877265ca607f00edcf92ab3cc9f
  		const hoverDisposable = this._hoverService.setupDelayedHover(counts, () => ({
  			content: localize2('chat.viewTurnFileChangesSummary', 'View Turn Changes'),
 diff --git a/src/vs/workbench/contrib/chat/browser/widget/chatListRenderer.ts b/src/vs/workbench/contrib/chat/browser/widget/chatListRenderer.ts
-index 821aa29c5ca92ee4e8a88a40cc7997ee57af6baf..249b8e58c422751afb76a3da882d28875fcff104 100644
+index 821aa29c5ca92ee4e8a88a40cc7997ee57af6baf..59503994a4933be869385f313588d051ea83a871 100644
 --- a/src/vs/workbench/contrib/chat/browser/widget/chatListRenderer.ts
 +++ b/src/vs/workbench/contrib/chat/browser/widget/chatListRenderer.ts
 @@ -41,6 +41,8 @@ import { MenuWorkbenchToolBar, WorkbenchToolBar } from '../../../../../platform/
@@ -4936,7 +6640,56 @@ index 821aa29c5ca92ee4e8a88a40cc7997ee57af6baf..249b8e58c422751afb76a3da882d2887
  import { IContextKeyService } from '../../../../../platform/contextkey/common/contextkey.js';
  import { IHoverService } from '../../../../../platform/hover/browser/hover.js';
  import { IInstantiationService } from '../../../../../platform/instantiation/common/instantiation.js';
-@@ -2235,13 +2237,15 @@ export class ChatListItemRenderer extends Disposable implements ITreeRenderer<Ch
+@@ -84,7 +86,6 @@ import { ChatSuggestedRequestMenu, ChatTreeItem, IChatCodeBlockInfo, IChatFileTr
+ import { getCompactCodicon } from '../chatIcons.js';
+ import { stripSystemNotificationWrapper } from '../chatRequestText.js';
+ import { ChatModelFeedbackSurveyWidget } from '../feedbackSurvey/chatModelFeedbackSurveyWidget.js';
+-import { AgentHostSnapshotController } from '../agentSessions/agentHost/agentHostSnapshotController.js';
+ import { RestoreCheckpointActionId, StartOverActionId } from '../chatEditing/chatEditingActions.js';
+ import { ChatForkActionViewItem } from './chatForkActionViewItem.js';
+ import { ChatRestoreCheckpointActionViewItem } from './chatRestoreCheckpointActionViewItem.js';
+@@ -1838,7 +1839,7 @@ export class ChatListItemRenderer extends Disposable implements ITreeRenderer<Ch
+ 						const confirmTooltip = isStartOver
+ 							? localize('chat.startOver.confirmTooltip', "Confirm starting over and discarding all edits")
+ 							: localize('chat.restoreCheckpoint.confirmTooltip', "Confirm restoring this checkpoint and discarding later edits");
+-						return this.instantiationService.createInstance(ChatRestoreCheckpointActionViewItem, action, { hoverDelegate: options.hoverDelegate }, (context: unknown) => this.discardEditsActionNeedsConfirmation(context), cancelLabel, confirmTooltip);
++						return this.instantiationService.createInstance(ChatRestoreCheckpointActionViewItem, action, { hoverDelegate: options.hoverDelegate }, () => false /* the question that names the files replaces the second click */, cancelLabel, confirmTooltip);
+ 					}
+ 					if (action.item.id === ForkConversationActionId) {
+ 						return this.instantiationService.createInstance(ChatForkActionViewItem, action, { hoverDelegate: options.hoverDelegate });
+@@ -2009,31 +2010,6 @@ export class ChatListItemRenderer extends Disposable implements ITreeRenderer<Ch
+ 		return template;
+ 	}
+ 
+-	/**
+-	 * Determines whether an action at the given chat item would discard file
+-	 * edits that the user should confirm in-place.
+-	 */
+-	private discardEditsActionNeedsConfirmation(context: unknown): boolean {
+-		if (!isRequestVM(context) && !isResponseVM(context)) {
+-			return false;
+-		}
+-
+-		const requestId = isRequestVM(context) ? context.id : context.requestId;
+-		const model = this.chatService.getSession(context.sessionResource);
+-		const session = model?.editingSession;
+-		if (!model || !(session instanceof AgentHostSnapshotController)) {
+-			return false;
+-		}
+-
+-		const requests = model.getRequests();
+-		const index = requests.findIndex(request => request.id === requestId);
+-		if (index === -1) {
+-			return false;
+-		}
+-
+-		return requests.slice(index).some(request => session.hasEditsInRequest(request.id));
+-	}
+-
+ 	renderElement(node: ITreeNode<ChatTreeItem, FuzzyScore>, index: number, templateData: IChatListItemTemplate, details?: IListElementRenderDetails): void {
+ 		templateData.allocatedHeight = details?.height;
+ 		this._elementBeingRendered = node.element;
+@@ -2235,13 +2211,15 @@ export class ChatListItemRenderer extends Disposable implements ITreeRenderer<Ch
  				&& responseStats !== ChatResponseStats.Off && Object.values(ChatResponseStats).includes(responseStats)
  				? formatChatResponseElapsedTime(element.model.elapsedMs)
  				: undefined;
@@ -4953,7 +6706,7 @@ index 821aa29c5ca92ee4e8a88a40cc7997ee57af6baf..249b8e58c422751afb76a3da882d2887
  				tokenStats?.footerAriaLabel,
  				workingTime,
  			);
-@@ -2266,6 +2270,20 @@ export class ChatListItemRenderer extends Disposable implements ITreeRenderer<Ch
+@@ -2266,6 +2244,20 @@ export class ChatListItemRenderer extends Disposable implements ITreeRenderer<Ch
  
  			const listeners = new DisposableStore();
  			responseTimingListeners.value = listeners;
@@ -4974,7 +6727,7 @@ index 821aa29c5ca92ee4e8a88a40cc7997ee57af6baf..249b8e58c422751afb76a3da882d2887
  			let responseTimingBounds: DOMRect | undefined;
  			listeners.add(dom.addDisposableListener(completedAtElement, dom.EventType.MOUSE_ENTER, e => {
  				const bounds = completedAtElement.getBoundingClientRect();
-@@ -2343,7 +2361,7 @@ export class ChatListItemRenderer extends Disposable implements ITreeRenderer<Ch
+@@ -2343,7 +2335,7 @@ export class ChatListItemRenderer extends Disposable implements ITreeRenderer<Ch
  		templateData.username.textContent = responseIdentity?.label ?? element.username;
  		const hideChatUserIdentity = responseIdentity
  			? this.isSessionsChat
@@ -4983,7 +6736,7 @@ index 821aa29c5ca92ee4e8a88a40cc7997ee57af6baf..249b8e58c422751afb76a3da882d2887
  		templateData.username.classList.toggle('hidden', hideChatUserIdentity);
  		templateData.avatarContainer.classList.toggle('hidden', hideChatUserIdentity);
  
-@@ -4667,7 +4685,17 @@ export class ChatListItemRenderer extends Disposable implements ITreeRenderer<Ch
+@@ -4667,7 +4659,17 @@ export class ChatListItemRenderer extends Disposable implements ITreeRenderer<Ch
  		chevron.classList.add(...ThemeIcon.asClassNameArray(Codicon.chevronRightCompact));
  		button.append(...(leadingChevron ? [chevron, label] : [label, chevron]));
  		const disclosureLabel = formatCompletedResponseDisclosureLabel(stepCount, element.model.elapsedMs);
@@ -5002,7 +6755,7 @@ index 821aa29c5ca92ee4e8a88a40cc7997ee57af6baf..249b8e58c422751afb76a3da882d2887
  		templateData.completedResponseDisclosureDisposables.add(this.hoverService.setupDelayedHover(label, { content: disclosureLabel }));
  
  		if (templateData.renderedPersistentProgress) {
-@@ -6605,12 +6633,16 @@ export class ChatListItemRenderer extends Disposable implements ITreeRenderer<Ch
+@@ -6605,12 +6607,16 @@ export class ChatListItemRenderer extends Disposable implements ITreeRenderer<Ch
  	}
  
  	private readonly turnPillsDisclosureState = new WeakMap<IChatRequestViewModel | IChatResponseViewModel, IChatTurnPillsDisclosureState>();
@@ -5022,7 +6775,7 @@ index 821aa29c5ca92ee4e8a88a40cc7997ee57af6baf..249b8e58c422751afb76a3da882d2887
  		}
  		return this.instantiationService.createInstance(ChatTurnPillsContentPart, content, context, this._changesSummaryFileListPool, disclosureState);
  	}
-@@ -6709,6 +6741,13 @@ export class ChatListItemRenderer extends Disposable implements ITreeRenderer<Ch
+@@ -6709,6 +6715,13 @@ export class ChatListItemRenderer extends Disposable implements ITreeRenderer<Ch
  			workPresentations: templateData.renderedWorkPresentations,
  			renderInlineAttachment: isRequestVM(element) ? this.createInlineRequestAttachmentRenderer(element) : undefined,
  		});
@@ -6202,6 +7955,68 @@ index 41f33cafc327fd356dcb3b607b01d7ae71ab031f..5ca107429ec0ae14883220e72a44c6a6
  	if (isEditorLocalAgentEnabled(configurationService, workspace, agentHostEnabled && managedSandboxEnforced, localChatHidden)) {
  		return localChatSessionType;
  	}
+diff --git a/src/vs/workbench/contrib/chat/common/editing/chatEditingService.ts b/src/vs/workbench/contrib/chat/common/editing/chatEditingService.ts
+index 69dde55284fea6dbde278998181e64ee59468451..d7d7a3e32482a47f07af40dd53223897d6710306 100644
+--- a/src/vs/workbench/contrib/chat/common/editing/chatEditingService.ts
++++ b/src/vs/workbench/contrib/chat/common/editing/chatEditingService.ts
+@@ -4,6 +4,7 @@
+  *--------------------------------------------------------------------------------------------*/
+ 
+ import { decodeHex, encodeHex, VSBuffer } from '../../../../../base/common/buffer.js';
++import { CancellationToken } from '../../../../../base/common/cancellation.js';
+ import { Event } from '../../../../../base/common/event.js';
+ import { IDisposable } from '../../../../../base/common/lifecycle.js';
+ import { autorunSelfDisposable, IObservable, IReader } from '../../../../../base/common/observable.js';
+@@ -139,6 +140,37 @@ export function findChatEditingSessionEntry(sessions: readonly IChatEditReviewSe
+ 	return undefined;
+ }
+ 
++/** Where the files go: to before a request, or one or all rolled back requests forward again. */
++export type ChatRestoreTarget = { readonly before: string } | 'undoLast' | 'redoNext' | 'redoAll';
++
++export const enum ChatOtherChanges {
++	None,
++	/** Not every state in between is known, so there may be changes that are not the agent's. */
++	Possible,
++	/** Something else than the agent changed the file. */
++	Found,
++}
++
++/** A file on disk that a restore changes. */
++export interface IChatRestoredFile {
++	readonly uri: URI;
++	/** The file goes away. */
++	readonly deleted: boolean;
++	/** Changes that are not the agent's and would be lost. */
++	readonly otherChanges: ChatOtherChanges;
++}
++
++/** One restore, prepared so that a person can agree to exactly this one. */
++export interface IChatRestorePlan {
++	readonly files: readonly IChatRestoredFile[];
++	/** Some of the agent's changes were not recorded, so these files stay as they are. */
++	readonly incomplete: boolean;
++	/** Rejects with {@link ChatRestoreOutdatedError} and writes nothing when the chat or a file changed since the plan was made. */
++	apply(): Promise<void>;
++}
++
++export class ChatRestoreOutdatedError extends Error { }
++
+ export interface IChatEditingSession extends IChatEditReviewSession {
+ 	readonly supportsKeepUndo: IObservable<boolean>;
+ 	/** Provider-owned review files without editor entries, such as deleted or binary files. */
+@@ -151,6 +183,11 @@ export interface IChatEditingSession extends IChatEditReviewSession {
+ 
+ 	show(previousChanges?: boolean): Promise<void>;
+ 	restoreSnapshot(requestId: string, stopId: string | undefined): Promise<void>;
++	/**
++	 * For sessions that write files themselves: works out what a restore would do, without changing anything.
++	 * Every restore that a person starts goes through this. Resolves to `undefined` when there is nowhere to go.
++	 */
++	planRestore?(target: ChatRestoreTarget, token: CancellationToken): Promise<IChatRestorePlan | undefined>;
+ 
+ 	/**
+ 	 * Marks all edits to the given resources as agent edits until
 diff --git a/src/vs/workbench/contrib/chat/electron-browser/agentSessions/agentSessionsActions.ts b/src/vs/workbench/contrib/chat/electron-browser/agentSessions/agentSessionsActions.ts
 index 2856e1d9c25650fc60c5de80150f82af6306605e..40bd51a1e75c4efaeb27cd70bb14a5af83f4737b 100644
 --- a/src/vs/workbench/contrib/chat/electron-browser/agentSessions/agentSessionsActions.ts
@@ -6225,6 +8040,1023 @@ index 2856e1d9c25650fc60c5de80150f82af6306605e..40bd51a1e75c4efaeb27cd70bb14a5af
  		const hoverText = this.keybindingService.appendKeybinding(treatmentLabel ?? localize('openInAgentsHover', "Open in Agents Window"), OPEN_AGENTS_WINDOW_COMMAND_ID);
  		this.element.setAttribute('aria-label', hoverText);
  		this.hover?.update(hoverText);
+diff --git a/src/vs/workbench/contrib/chat/test/browser/agentHost/agentHostRestorePlan.test.ts b/src/vs/workbench/contrib/chat/test/browser/agentHost/agentHostRestorePlan.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..f1e16e8c0990c00cb75ac0ea6f42046d24b42b69
+--- /dev/null
++++ b/src/vs/workbench/contrib/chat/test/browser/agentHost/agentHostRestorePlan.test.ts
+@@ -0,0 +1,447 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import assert from 'assert';
++import { VSBuffer } from '../../../../../../base/common/buffer.js';
++import { CancellationToken } from '../../../../../../base/common/cancellation.js';
++import { URI } from '../../../../../../base/common/uri.js';
++import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../../../base/test/common/utils.js';
++import { identityAgentHostResourceUriMapper } from '../../../../../../platform/agentHost/common/agentHostUri.js';
++import { ToolCallConfirmationReason, ToolCallStatus, ToolResultContentType } from '../../../../../../platform/agentHost/common/state/protocol/state.js';
++import type { ISessionFileDiff } from '../../../../../../platform/agentHost/common/state/sessionState.js';
++import { createFileSystemProviderError, FileSystemProviderCapabilities, FileSystemProviderErrorCode, IFileDeleteOptions, IFileOverwriteOptions, IFileWriteOptions } from '../../../../../../platform/files/common/files.js';
++import { FileService } from '../../../../../../platform/files/common/fileService.js';
++import { InMemoryFileSystemProvider } from '../../../../../../platform/files/common/inMemoryFilesystemProvider.js';
++import { NullLogService } from '../../../../../../platform/log/common/log.js';
++import { WorkingCopyService } from '../../../../../services/workingCopy/common/workingCopyService.js';
++import { ChatOtherChanges } from '../../../common/editing/chatEditingService.js';
++import { AgentHostSnapshotController } from '../../../browser/agentSessions/agentHost/agentHostSnapshotController.js';
++
++type Disk = Record<string, string>;
++/** A name and what it has, or `undefined` contents when nobody recorded them. */
++type Side = readonly [name: string, contents: string | undefined] | undefined;
++type Edit = readonly [before: Side, after: Side];
++
++class TestDisk extends InMemoryFileSystemProvider {
++	readonly deniedReads = new Set<string>();
++	readonly deniedWrites = new Set<string>();
++	readonly deniedDeletes = new Set<string>();
++	/** Writes to these seem to work, but something else ends up on disk. */
++	readonly garbledWrites = new Set<string>();
++	/** The next write to these fails halfway. */
++	readonly brokenWrites = new Set<string>();
++	/** The next write to these fails, and meanwhile another program saves this there. */
++	readonly savedInstead = new Map<string, { readonly contents: string; readonly code: FileSystemProviderErrorCode }>();
++	/** The next write to these works, and right after it another program saves this there. */
++	readonly savedAfter = new Map<string, string>();
++	/** These can be written once and then no more. */
++	readonly singleWrites = new Set<string>();
++
++	/** Whole files only, so that every access passes here. */
++	override get capabilities() { return super.capabilities & ~FileSystemProviderCapabilities.FileOpenReadWriteClose; }
++
++	override async readFile(resource: URI): Promise<Uint8Array> {
++		if (this.deniedReads.has(resource.path)) {
++			throw createFileSystemProviderError('read denied', FileSystemProviderErrorCode.NoPermissions);
++		}
++		return super.readFile(resource);
++	}
++
++	override async writeFile(resource: URI, content: Uint8Array, opts: IFileWriteOptions): Promise<void> {
++		if (this.deniedWrites.has(resource.path)) {
++			throw createFileSystemProviderError('write denied', FileSystemProviderErrorCode.NoPermissions);
++		}
++		if (this.singleWrites.delete(resource.path)) {
++			this.deniedWrites.add(resource.path);
++		}
++		if (this.brokenWrites.delete(resource.path)) {
++			await super.writeFile(resource, VSBuffer.fromString('ha').buffer, opts);
++			throw createFileSystemProviderError('disk full', FileSystemProviderErrorCode.Unknown);
++		}
++		const savedInstead = this.savedInstead.get(resource.path);
++		if (savedInstead) {
++			this.savedInstead.delete(resource.path);
++			await super.writeFile(resource, VSBuffer.fromString(savedInstead.contents).buffer, opts);
++			throw createFileSystemProviderError('write failed', savedInstead.code);
++		}
++		await super.writeFile(resource, this.garbledWrites.has(resource.path) ? VSBuffer.fromString('garbled').buffer : content, opts);
++		const savedAfter = this.savedAfter.get(resource.path);
++		if (savedAfter !== undefined) {
++			this.savedAfter.delete(resource.path);
++			await super.writeFile(resource, VSBuffer.fromString(savedAfter).buffer, { ...opts, overwrite: true });
++		}
++	}
++
++	override async delete(resource: URI, opts: IFileDeleteOptions): Promise<void> {
++		if (this.deniedDeletes.has(resource.path)) {
++			throw createFileSystemProviderError(`delete denied: ${resource.path}`, FileSystemProviderErrorCode.NoPermissions);
++		}
++		return super.delete(resource, opts);
++	}
++}
++
++/** Like most Macs: one file, whichever case its name is asked for in. */
++class IgnoreCaseDisk extends TestDisk {
++	private readonly _names = new Map<string, string>();
++	private _known(resource: URI): URI {
++		return resource.with({ path: this._names.get(resource.path.toLowerCase()) ?? resource.path });
++	}
++	override get capabilities() { return super.capabilities & ~FileSystemProviderCapabilities.PathCaseSensitive; }
++	override stat(resource: URI) { return super.stat(this._known(resource)); }
++	override readFile(resource: URI) { return super.readFile(this._known(resource)); }
++	override async writeFile(resource: URI, content: Uint8Array, opts: IFileWriteOptions) {
++		const known = this._known(resource);
++		await super.writeFile(known, content, opts);
++		this._names.set(known.path.toLowerCase(), known.path);
++	}
++	override async delete(resource: URI, opts: IFileDeleteOptions) {
++		const known = this._known(resource);
++		await super.delete(known, opts);
++		this._names.delete(known.path.toLowerCase());
++	}
++	override async rename(from: URI, to: URI, opts: IFileOverwriteOptions) {
++		const known = this._known(from);
++		await super.rename(known, to, opts);
++		this._names.delete(known.path.toLowerCase());
++		this._names.set(to.path.toLowerCase(), to.path);
++	}
++}
++
++suite('Agent host restore plan', () => {
++
++	const store = ensureNoDisposablesAreLeakedInTestSuite();
++
++	/** The agent makes `requests`; `steps` as one tool call each, or as the net change of the request. */
++	async function setup(requests: readonly (readonly Edit[])[], disk: Disk, options: { net?: boolean; provider?: TestDisk } = {}) {
++		const provider = store.add(options.provider ?? new TestDisk());
++		const files = store.add(new FileService(new NullLogService()));
++		store.add(files.registerProvider('file', provider));
++		for (const [name, contents] of Object.entries(disk)) {
++			await files.writeFile(URI.file(name), VSBuffer.fromString(contents));
++		}
++		const side = (value: Side) => value && { uri: URI.file(value[0]).toString(), content: { uri: value[1] === undefined ? '' : URI.file(`/recorded/${value[1]}`).toString() } };
++		for (const contents of new Set(requests.flat(2).map(value => value?.[1]))) {
++			if (contents !== undefined) {
++				await files.writeFile(URI.file(`/recorded/${contents}`), VSBuffer.fromString(contents));
++			}
++		}
++		const diffs = (edits: readonly Edit[]): ISessionFileDiff[] => edits.map(([before, after]) => ({ before: side(before), after: side(after) }));
++		const controller = store.add(new AgentHostSnapshotController(
++			URI.parse('agent-host-copilot:/restore-plan'), { resourceUris: identityAgentHostResourceUriMapper }, 'local',
++			options.net ? { getChanges: () => undefined, resolve: async id => diffs(requests[Number(id)]) } : undefined,
++			new NullLogService(), files, store.add(new WorkingCopyService()),
++		));
++		requests.forEach((edits, request) => {
++			controller.ensureRequestCheckpoint(String(request));
++			for (const [i, diff] of (options.net ? [] : diffs(edits)).entries()) {
++				controller.addToolCallEdits(String(request), {
++					status: ToolCallStatus.Completed, toolCallId: `${request}-${i}`, toolName: 'edit', displayName: 'Edit', invocationMessage: 'Editing', toolInput: '{}',
++					success: true, pastTenseMessage: 'Edited', confirmed: ToolCallConfirmationReason.NotNeeded,
++					content: [{ type: ToolResultContentType.FileEdit, ...diff }],
++				});
++			}
++		});
++		const read = async (): Promise<Disk> => {
++			const result: Disk = {};
++			for (const child of (await files.resolve(URI.file('/'))).children ?? []) {
++				if (!child.isDirectory) {
++					const denied = provider.deniedReads.delete(child.resource.path);
++					result[child.resource.path] = (await files.readFile(child.resource)).value.toString();
++					if (denied) {
++						provider.deniedReads.add(child.resource.path);
++					}
++				}
++			}
++			return result;
++		};
++		const undoAll = async () => (await controller.planRestore({ before: '0' }, CancellationToken.None))!;
++		const redoAll = async () => (await controller.planRestore('redoAll', CancellationToken.None))!;
++		return { controller, provider, files, read, undoAll, redoAll, cursor: () => ({ canUndo: controller.canUndo.get(), canRedo: controller.canRedo.get() }) };
++	}
++
++	const atEnd = { canUndo: true, canRedo: false };
++	const atStart = { canUndo: false, canRedo: true };
++	const renamed: Edit = [['/a', 'original'], ['/b', 'original']];
++	const chain: readonly Edit[] = [renamed, [['/b', 'original'], ['/c', 'original']]];
++	const editedChain: readonly Edit[] = [[['/a', 'one'], ['/b', 'two']], [['/b', 'two'], ['/c', 'three']]];
++
++	for (const net of [false, true]) {
++		// Codex reports the net change without saying that it was a rename.
++		const edits: readonly Edit[] = net ? [[['/a', 'original'], undefined], [undefined, ['/b', 'original']]] : [renamed];
++
++		test(`undo changes nothing when the old name cannot be read (net: ${net})`, async () => {
++			const t = await setup([edits], { '/a': 'original', '/b': 'original' }, { net });
++			t.provider.deniedReads.add('/a');
++			await assert.rejects(t.undoAll(), /Could not read 'a'.*No files were changed/);
++			await assert.rejects(t.controller.undoInteraction(), /No files were changed/);
++			assert.deepStrictEqual({ disk: await t.read(), cursor: t.cursor() }, { disk: { '/a': 'original', '/b': 'original' }, cursor: atEnd });
++		});
++
++		test(`redo changes nothing when the new name cannot be read (net: ${net})`, async () => {
++			const t = await setup([edits], { '/b': 'original' }, { net });
++			await (await t.undoAll()).apply();
++			await t.files.writeFile(URI.file('/b'), VSBuffer.fromString('original'));
++			t.provider.deniedReads.add('/b');
++			await assert.rejects(t.redoAll(), /Could not read 'b'.*No files were changed/);
++			assert.deepStrictEqual({ disk: await t.read(), cursor: t.cursor() }, { disk: { '/a': 'original', '/b': 'original' }, cursor: atStart });
++		});
++
++		test(`the new name stays when the old one cannot be written (net: ${net})`, async () => {
++			const t = await setup([edits], { '/b': 'original' }, { net });
++			t.provider.deniedWrites.add('/a');
++			await assert.rejects((await t.undoAll()).apply(), /Could not restore every file/);
++			assert.deepStrictEqual((await t.read())['/b'], 'original');
++		});
++
++		test(`the new name stays when the old one did not arrive as written (net: ${net})`, async () => {
++			const t = await setup([edits], { '/b': 'original' }, { net });
++			t.provider.garbledWrites.add('/a');
++			await assert.rejects((await t.undoAll()).apply(), /Could not restore every file/);
++			assert.deepStrictEqual((await t.read())['/b'], 'original');
++		});
++
++		test(`a name that differs only in case is still one file (net: ${net})`, async () => {
++			const caseEdits: readonly Edit[] = net ? [[['/name', 'one'], undefined], [undefined, ['/Name', 'two']]] : [[['/name', 'one'], ['/Name', 'two']]];
++			const t = await setup([caseEdits], { '/Name': 'two' }, { net, provider: new IgnoreCaseDisk() });
++			await (await t.undoAll()).apply();
++			const undone = await t.read();
++			await (await t.redoAll()).apply();
++			assert.deepStrictEqual({ undone, redone: await t.read() }, { undone: { '/name': 'one' }, redone: { '/Name': 'two' } });
++		});
++	}
++
++	for (const gone of [false, true]) {
++		test(`undo changes nothing when recorded contents cannot be read (gone: ${gone})`, async () => {
++			const t = await setup([[renamed, [undefined, ['/new', 'new']]]], { '/b': 'original', '/new': 'new' });
++			if (gone) {
++				await t.files.del(URI.file('/recorded/original'));
++			} else {
++				t.provider.deniedReads.add('/recorded/original');
++			}
++			await assert.rejects(t.undoAll(), /No files were changed/);
++			assert.deepStrictEqual({ disk: await t.read(), cursor: t.cursor() }, { disk: { '/b': 'original', '/new': 'new' }, cursor: atEnd });
++		});
++	}
++
++	for (const requests of [[chain], chain.map(edit => [edit])]) {
++		const where = requests.length === 1 ? 'in one request' : 'across requests';
++
++		test(`a file renamed twice ${where} goes back and forth`, async () => {
++			const t = await setup(requests, { '/c': 'original' });
++			const undo = await t.undoAll();
++			await undo.apply();
++			const undone = await t.read();
++			const redo = await t.redoAll();
++			await redo.apply();
++			const describe = (files: typeof undo.files) => files.map(({ uri, deleted, otherChanges }) => [uri.path, deleted, otherChanges]);
++			assert.deepStrictEqual({ undo: describe(undo.files), undone, redo: describe(redo.files), redone: await t.read(), incomplete: undo.incomplete || redo.incomplete }, {
++				undo: [['/a', false, ChatOtherChanges.None], ['/c', true, ChatOtherChanges.None]], undone: { '/a': 'original' },
++				redo: [['/a', true, ChatOtherChanges.None], ['/c', false, ChatOtherChanges.None]], redone: { '/c': 'original' }, incomplete: false,
++			});
++		});
++
++		test(`a file renamed twice ${where} stays when its first name cannot be written`, async () => {
++			const t = await setup(requests, { '/c': 'original' });
++			t.provider.deniedWrites.add('/a');
++			await assert.rejects((await t.undoAll()).apply(), /Could not restore every file/);
++			assert.strictEqual((await t.read())['/c'], 'original');
++		});
++
++		test(`a file renamed twice ${where} stays when its last name cannot be written again`, async () => {
++			const t = await setup(requests, { '/c': 'original' });
++			await (await t.undoAll()).apply();
++			t.provider.deniedWrites.add('/c');
++			await assert.rejects((await t.redoAll()).apply(), /Could not restore every file/);
++			assert.strictEqual((await t.read())['/a'], 'original');
++		});
++	}
++
++	test('a file edited with each rename gets the right contents back', async () => {
++		const t = await setup([editedChain], { '/c': 'three' });
++		await (await t.undoAll()).apply();
++		const undone = await t.read();
++		await (await t.redoAll()).apply();
++		assert.deepStrictEqual({ undone, redone: await t.read() }, { undone: { '/a': 'one' }, redone: { '/c': 'three' } });
++	});
++
++	for (const recreated of [false, true]) {
++		for (const [name, edits, last] of [
++			['a rename', [[['/a', undefined], ['/b', 'original']]], '/b'],
++			['two renames', [[['/a', undefined], ['/b', 'original']], [['/b', 'original'], ['/c', 'original']]], '/c'],
++			['a deletion and a new file', [[['/a', undefined], undefined], [undefined, ['/b', 'original']]], '/b'],
++		] as const satisfies readonly (readonly [string, readonly Edit[], string])[]) {
++			test(`${name} without the original contents stays as it is (old name in use again: ${recreated})`, async () => {
++				const disk: Disk = { [last]: 'original', '/other': 'after', ...(recreated ? { '/a': 'mine' } : {}) };
++				const t = await setup([[...edits, [['/other', 'before'], ['/other', 'after']]]], disk);
++				const undo = await t.undoAll();
++				await undo.apply();
++				assert.deepStrictEqual({ files: undo.files.map(({ uri }) => uri.path), incomplete: undo.incomplete, disk: await t.read() }, {
++					files: [], incomplete: true, disk,
++				});
++			});
++		}
++	}
++
++	test('redo keeps the old name when the new contents were not recorded', async () => {
++		const t = await setup([[[['/a', 'original'], ['/b', undefined]]]], { '/b': 'original' });
++		await (await t.undoAll()).apply();
++		const undone = await t.read();
++		const redo = await t.redoAll();
++		await redo.apply();
++		assert.deepStrictEqual({ undone, files: redo.files.length, incomplete: redo.incomplete, redone: await t.read() }, { undone: { '/a': 'original' }, files: 0, incomplete: true, redone: { '/a': 'original' } });
++	});
++
++	for (const [name, edits] of [
++		['deleted, and the other file changed', [[['/a', undefined], undefined], [['/b', 'other'], ['/b', 'original']]]],
++		['deleted, and the other file made anew', [[['/b', 'other'], undefined], [['/a', undefined], undefined], [undefined, ['/b', 'original']]]],
++		['changed, and the other file changed', [[['/a', undefined], ['/a', 'new']], [['/b', 'other'], ['/b', 'original']]]],
++	] as const satisfies readonly (readonly [string, readonly Edit[]])[]) {
++		for (const net of [false, true]) {
++			test(`contents nobody recorded are not overwritten under another name: ${name} (net: ${net})`, async () => {
++				const t = await setup([edits], { '/b': 'original', ...(name.startsWith('changed') ? { '/a': 'new' } : {}) }, { net });
++				const before = await t.read();
++				const undo = await t.undoAll();
++				await undo.apply();
++				assert.deepStrictEqual({ files: undo.files.length, incomplete: undo.incomplete, disk: await t.read() }, { files: 0, incomplete: true, disk: before });
++			});
++		}
++	}
++
++	test('redo does not overwrite contents that it cannot write elsewhere', async () => {
++		const t = await setup([[[undefined, ['/a', undefined]], [['/b', 'original'], ['/b', 'other']]]], { '/a': 'original', '/b': 'other' });
++		await (await t.undoAll()).apply();
++		const undone = await t.read();
++		const redo = await t.redoAll();
++		await redo.apply();
++		assert.deepStrictEqual({ undone, files: redo.files.length, incomplete: redo.incomplete, redone: await t.read() }, { undone: { '/b': 'original' }, files: 0, incomplete: true, redone: { '/b': 'original' } });
++	});
++
++	test('missing files still come back when other contents were not recorded', async () => {
++		const t = await setup([[[['/gone', 'gone'], undefined], [['/a', undefined], undefined], [undefined, ['/b', 'original']]]], { '/b': 'original' });
++		const undo = await t.undoAll();
++		await undo.apply();
++		assert.deepStrictEqual({ files: undo.files.map(({ uri }) => uri.path), incomplete: undo.incomplete, disk: await t.read() }, { files: ['/gone'], incomplete: true, disk: { '/b': 'original', '/gone': 'gone' } });
++	});
++
++	const taken: readonly Edit[] = [[['/b', 'other'], undefined], renamed];
++	for (const [name, edits, net] of [
++		['renamed', taken, false],
++		['deleted and made anew', [[['/b', 'other'], undefined], [['/a', 'original'], undefined], [undefined, ['/b', 'original']]], false],
++		['net change', [[['/a', 'original'], undefined], [['/b', 'other'], ['/b', 'original']]], true],
++	] as const satisfies readonly (readonly [string, readonly Edit[], boolean])[]) {
++		test(`the file that took a name stays when the old name is in use and cannot be written: ${name}`, async () => {
++			const disk = { '/a': 'mine', '/b': 'original' };
++			const t = await setup([edits], disk, { net });
++			t.provider.deniedWrites.add('/a');
++			await assert.rejects((await t.undoAll()).apply(), /no files were changed/);
++			const failed = { disk: await t.read(), cursor: t.cursor() };
++			t.provider.deniedWrites.clear();
++			await (await t.undoAll()).apply();
++			assert.deepStrictEqual({ failed, retried: { disk: await t.read(), cursor: t.cursor() } }, {
++				failed: { disk, cursor: atEnd }, retried: { disk: { '/a': 'original', '/b': 'other' }, cursor: atStart },
++			});
++		});
++	}
++
++	for (const denied of ['/a', '/b']) {
++		for (const how of ['deniedWrites', 'garbledWrites', 'brokenWrites'] as const) {
++			test(`two files that swapped contents when one cannot be written (${denied}, ${how})`, async () => {
++				const disk = { '/a': 'two and more', '/b': 'one and more' };
++				const t = await setup([[[['/a', 'one'], ['/a', 'two and more']], [['/b', 'two'], ['/b', 'one and more']]]], disk);
++				t.provider[how].add(denied);
++				if (how === 'deniedWrites') {
++					await assert.rejects((await t.undoAll()).apply(), /no files were changed/);
++					assert.deepStrictEqual({ disk: await t.read(), cursor: t.cursor() }, { disk, cursor: atEnd });
++					return;
++				}
++				// What is there now is not known to be ours, so it stays. The other file still gets its contents back.
++				await assert.rejects((await t.undoAll()).apply(), /Use Undo or Redo to recover/);
++				const failed = { disk: await t.read(), cursor: t.cursor() };
++				t.provider[how].clear();
++				await (await t.redoAll()).apply();
++				assert.deepStrictEqual({ failed, recovered: { disk: await t.read(), cursor: t.cursor() } }, {
++					failed: { disk: { ...disk, [denied]: how === 'brokenWrites' ? 'ha' : 'garbled' }, cursor: atStart },
++					recovered: { disk, cursor: atEnd },
++				});
++			});
++		}
++	}
++
++	for (const code of [FileSystemProviderErrorCode.NoPermissions, FileSystemProviderErrorCode.Unknown]) {
++		for (const contents of ['new external save', 'new save']) { // the second is as long as what the agent left
++			test(`what another program saved while a write failed stays (${code}, ${contents})`, async () => {
++				const t = await setup([[[['/a', 'one'], ['/a', 'two']], [['/b', 'other'], ['/b', 'original']]]], { '/a': 'two', '/b': 'original' });
++				t.provider.savedInstead.set('/b', { contents, code });
++				await assert.rejects((await t.undoAll()).apply(), /'b' may be incomplete or was changed by another program\. It was left as it is\./);
++				const failed = { disk: await t.read(), cursor: t.cursor() };
++				const redo = await t.redoAll();
++				assert.deepStrictEqual({ failed, asks: redo.files.map(({ uri, otherChanges }) => [uri.path, otherChanges]) }, {
++					failed: { disk: { '/a': 'two', '/b': contents }, cursor: atStart },
++					asks: [['/b', ChatOtherChanges.Found]],
++				});
++			});
++		}
++	}
++
++	for (const [name, edits, disk, saved, left] of [
++		['overwritten', [[['/a', 'one'], ['/a', 'two']], [['/b', 'b1'], ['/b', 'b2']]], { '/a': 'two', '/b': 'b2' }, '/a', { '/a': 'new', '/b': 'b2' }],
++		['made anew', [[['/a', 'one'], undefined], [['/b', 'b1'], ['/b', 'b2']]], { '/b': 'b2' }, '/a', { '/a': 'new', '/b': 'b2' }],
++		['copied', [[['/a', 'one'], ['/c', 'two']], [['/b', 'b1'], ['/b', 'b2']]], { '/b': 'b2', '/c': 'two' }, '/a', { '/a': 'new', '/b': 'b2', '/c': 'two' }],
++	] as const satisfies readonly (readonly [string, readonly Edit[], Disk, string, Disk])[]) {
++		test(`a rollback leaves what another program saved right after our write, also when it is as long: ${name}`, async () => {
++			const t = await setup([edits], disk);
++			t.provider.savedAfter.set(saved, 'new');
++			t.provider.deniedWrites.add('/b');
++			await assert.rejects((await t.undoAll()).apply(), /Use Undo or Redo to recover[^]*\n'a' was changed in the meantime and was left alone/);
++			assert.deepStrictEqual({ disk: await t.read(), cursor: t.cursor() }, { disk: left, cursor: atStart });
++		});
++	}
++
++	test('Redo recovers when a file could not get its contents back', async () => {
++		const t = await setup([[[['/a', 'a1'], ['/a', 'a2']], [['/b', 'b1'], ['/b', 'b2']]]], { '/a': 'a2', '/b': 'b2' });
++		t.provider.deniedWrites.add('/a');
++		t.provider.singleWrites.add('/b');
++		await assert.rejects((await t.undoAll()).apply(), /Use Undo or Redo to recover/);
++		const partial = { disk: await t.read(), cursor: t.cursor() };
++		t.provider.deniedWrites.clear();
++		await (await t.redoAll()).apply();
++		assert.deepStrictEqual({ partial, recovered: await t.read() }, { partial: { disk: { '/a': 'a2', '/b': 'b1' }, cursor: atStart }, recovered: { '/a': 'a2', '/b': 'b2' } });
++	});
++
++	test('names only the first few of many files that fail', async () => {
++		const names = Array.from({ length: 8 }, (_, i) => `/new${i}`);
++		const t = await setup([names.map((name): Edit => [undefined, [name, 'new']])], Object.fromEntries(names.map(name => [name, 'new'])));
++		names.forEach(name => t.provider.deniedDeletes.add(name));
++		const message = await (await t.undoAll()).apply().then(() => '', error => String(error.message));
++		assert.deepStrictEqual({ lines: message.split('\n').length, last: message.split('\n').at(-1) }, { lines: 7, last: 'and 3 more' });
++	});
++
++	test('a failed deletion moves the checkpoint only when something else changed', async () => {
++		const t = await setup([[[undefined, ['/new1', 'new']], [undefined, ['/new2', 'new']]]], { '/new1': 'new', '/new2': 'new' });
++		t.provider.deniedDeletes.add('/new1').add('/new2');
++		await assert.rejects((await t.undoAll()).apply(), /no files were changed/);
++		const nothing = { disk: await t.read(), cursor: t.cursor() };
++		t.provider.deniedDeletes.delete('/new2');
++		await assert.rejects((await t.undoAll()).apply(), /Use Undo or Redo to recover/);
++		const partial = { disk: await t.read(), cursor: t.cursor() };
++		await (await t.redoAll()).apply();
++		assert.deepStrictEqual({ nothing, partial, recovered: { disk: await t.read(), cursor: t.cursor() } }, {
++			nothing: { disk: { '/new1': 'new', '/new2': 'new' }, cursor: atEnd },
++			partial: { disk: { '/new1': 'new' }, cursor: atStart },
++			recovered: { disk: { '/new1': 'new', '/new2': 'new' }, cursor: atEnd },
++		});
++	});
++
++	test('nothing is overwritten until missing files are back', async () => {
++		// The rename took the name of another file, so /b has the only copy of what /a had.
++		const t = await setup([[[['/b', 'other'], undefined], renamed]], { '/b': 'original' });
++		t.provider.deniedWrites.add('/a');
++		await assert.rejects((await t.undoAll()).apply(), /Could not restore every file/);
++		const failed = await t.read();
++		t.provider.deniedWrites.clear();
++		await (await t.undoAll()).apply();
++		assert.deepStrictEqual({ failed: failed['/b'], undone: await t.read() }, { failed: 'original', undone: { '/a': 'original', '/b': 'other' } });
++	});
++});
+diff --git a/src/vs/workbench/contrib/chat/test/browser/agentHost/agentHostRestoreRoutes.test.ts b/src/vs/workbench/contrib/chat/test/browser/agentHost/agentHostRestoreRoutes.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..b532dd846814c7581a2aa15e56e263157cb61c2a
+--- /dev/null
++++ b/src/vs/workbench/contrib/chat/test/browser/agentHost/agentHostRestoreRoutes.test.ts
+@@ -0,0 +1,260 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import assert from 'assert';
++import { VSBuffer } from '../../../../../../base/common/buffer.js';
++import { Emitter } from '../../../../../../base/common/event.js';
++import { IDisposable } from '../../../../../../base/common/lifecycle.js';
++import { Schemas } from '../../../../../../base/common/network.js';
++import { observableValue } from '../../../../../../base/common/observable.js';
++import { basename } from '../../../../../../base/common/resources.js';
++import { URI } from '../../../../../../base/common/uri.js';
++import { mock, upcastPartial } from '../../../../../../base/test/common/mock.js';
++import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../../../base/test/common/utils.js';
++import { identityAgentHostResourceUriMapper } from '../../../../../../platform/agentHost/common/agentHostUri.js';
++import { ToolCallConfirmationReason, ToolCallStatus, ToolResultContentType } from '../../../../../../platform/agentHost/common/state/protocol/state.js';
++import type { ToolCallCompletedState } from '../../../../../../platform/agentHost/common/state/sessionState.js';
++import { registerAction2 } from '../../../../../../platform/actions/common/actions.js';
++import { CommandsRegistry } from '../../../../../../platform/commands/common/commands.js';
++import { IConfigurationService } from '../../../../../../platform/configuration/common/configuration.js';
++import { TestConfigurationService } from '../../../../../../platform/configuration/test/common/testConfigurationService.js';
++import { IConfirmation, IDialogService } from '../../../../../../platform/dialogs/common/dialogs.js';
++import { FileService } from '../../../../../../platform/files/common/fileService.js';
++import { InMemoryFileSystemProvider } from '../../../../../../platform/files/common/inMemoryFilesystemProvider.js';
++import { TestInstantiationService } from '../../../../../../platform/instantiation/test/common/instantiationServiceMock.js';
++import { ILabelService } from '../../../../../../platform/label/common/label.js';
++import { NullLogService } from '../../../../../../platform/log/common/log.js';
++import { IProgress, IProgressService, IProgressStep } from '../../../../../../platform/progress/common/progress.js';
++import { ITelemetryService } from '../../../../../../platform/telemetry/common/telemetry.js';
++import { NullTelemetryService } from '../../../../../../platform/telemetry/common/telemetryUtils.js';
++import { WorkingCopyService } from '../../../../../services/workingCopy/common/workingCopyService.js';
++import { ChatSubmitAction, registerChatExecuteActions } from '../../../browser/actions/chatExecuteActions.js';
++import { RedoChatCheckpoints, RedoChatEditInteractionAction, UndoChatEditInteractionAction } from '../../../browser/actions/chatNewActions.js';
++import { registerChatTitleActions } from '../../../browser/actions/chatTitleActions.js';
++import { AgentHostSnapshotController } from '../../../browser/agentSessions/agentHost/agentHostSnapshotController.js';
++import { IChatAccessibilityService, IChatWidget, IChatWidgetService, IChatWidgetViewModelChangeEvent } from '../../../browser/chat.js';
++import { RestoreCheckpointActionId, StartOverActionId } from '../../../browser/chatEditing/chatEditingActions.js';
++import { IChatService } from '../../../common/chatService/chatService.js';
++import { ChatModeKind } from '../../../common/constants.js';
++import { IChatEditingService } from '../../../common/editing/chatEditingService.js';
++import { IChatModel, IChatRequestModel } from '../../../common/model/chatModel.js';
++import { IChatRequestViewModel, IChatResponseViewModel } from '../../../common/model/chatViewModel.js';
++import { MockChatService } from '../../common/chatService/mockChatService.js';
++import { MockChatWidgetService } from '../widget/mockChatWidget.js';
++
++const FILE = URI.file('/work/a.ts');
++
++function editFile(toolCallId: string, before: URI, after: URI): ToolCallCompletedState {
++	return {
++		status: ToolCallStatus.Completed,
++		toolCallId,
++		toolName: 'codeEdit',
++		displayName: 'Edit File',
++		invocationMessage: 'Editing file',
++		toolInput: '',
++		success: true,
++		pastTenseMessage: 'Edited file',
++		confirmed: ToolCallConfirmationReason.NotNeeded,
++		content: [{
++			type: ToolResultContentType.FileEdit,
++			before: { uri: FILE.toString(), content: { uri: before.toString() } },
++			after: { uri: FILE.toString(), content: { uri: after.toString() } },
++		}],
++	};
++}
++
++type Answer = (question: IConfirmation, count: number) => boolean | Promise<boolean>;
++
++/** One chat with one request in which the agent changed one file, and the real commands. The person turned off every question. */
++suite('Agent host restore routes', () => {
++	const store = ensureNoDisposablesAreLeakedInTestSuite();
++	const registrations: IDisposable[] = [];
++	suiteSetup(() => {
++		registrations.push(registerChatExecuteActions(), registerChatTitleActions(), ...[UndoChatEditInteractionAction, RedoChatEditInteractionAction, RedoChatCheckpoints].map(action => registerAction2(action)));
++	});
++	suiteTeardown(() => registrations.forEach(registration => registration.dispose()));
++
++	async function createChat(answer: Answer, options: { steps?: readonly [string, string][]; working?: boolean } = {}) {
++		const files = store.add(new FileService(new NullLogService()));
++		store.add(files.registerProvider(Schemas.file, store.add(new InMemoryFileSystemProvider())));
++		const write = (uri: URI, text: string) => files.writeFile(uri, VSBuffer.fromString(text));
++		const read = async () => (await files.readFile(FILE)).value.toString();
++
++		const sessionResource = URI.parse('agent-host-codex:/chat');
++		const controller = store.add(new AgentHostSnapshotController(sessionResource, { resourceUris: identityAgentHostResourceUriMapper }, 'local', undefined, new NullLogService(), files, store.add(new WorkingCopyService())));
++		const steps = options.steps ?? [['before', 'agent']];
++		for (const [i, [before, after]] of steps.entries()) {
++			const [beforeUri, afterUri] = [URI.file(`/snapshots/${i}-before`), URI.file(`/snapshots/${i}-after`)];
++			await write(beforeUri, before);
++			await write(afterUri, after);
++			controller.addToolCallEdits('request', editFile(`tool-${i}`, beforeUri, afterUri));
++		}
++		await write(FILE, steps[steps.length - 1][1]);
++
++		const log: string[] = [];
++		const questions: IConfirmation[] = [];
++		const working = observableValue('working', !!options.working);
++		const earlier = upcastPartial<IChatRequestModel>({ id: 'earlier', message: { text: 'earlier', parts: [] } });
++		const request = upcastPartial<IChatRequestModel>({ id: 'request', message: { text: 'do it', parts: [] }, attempt: 0 });
++		let checkpoint: IChatRequestModel | undefined = earlier;
++		const model = new class extends mock<IChatModel>() {
++			override readonly sessionResource = sessionResource;
++			override readonly editingSession = controller;
++			override readonly requestInProgress = working;
++			override get checkpoint() { return checkpoint; }
++			override setCheckpoint(id: string | undefined) { checkpoint = [earlier, request].find(request => request.id === id); }
++			override getRequests() { return [request]; }
++		}();
++		const onDidChangeViewModel = store.add(new Emitter<IChatWidgetViewModelChangeEvent>());
++		const requestItem = upcastPartial<IChatRequestViewModel>({ id: 'request', sessionResource, message: { text: 'do it', parts: [] }, messageText: 'do it', attachedContext: [] });
++		const responseItem = { sessionResource, requestId: 'request', setVote: () => { } } as unknown as IChatResponseViewModel;
++		const widget = {
++			viewModel: { model, sessionResource, editing: undefined as IChatRequestViewModel | undefined, getItems: () => [responseItem] },
++			onDidChangeViewModel: onDidChangeViewModel.event,
++			input: { currentModeKind: ChatModeKind.Agent, setValue: () => { } },
++			inputPart: { inputEditor: { getValue: () => 'a draft' }, attachmentModel: { attachments: [] } },
++			getInput: () => 'a draft',
++			focusInput: () => { },
++			getSelectedModelRequestOptions: () => ({}),
++			getModeRequestOptions: () => ({}),
++			acceptInput: async () => { log.push('sent'); },
++		};
++
++		const services = store.add(new TestInstantiationService());
++		services.set(IChatWidgetService, new class extends MockChatWidgetService {
++			override readonly lastFocusedWidget = widget as unknown as IChatWidget;
++			override getWidgetBySessionResource() { return widget as unknown as IChatWidget; }
++		});
++		services.set(IChatService, new class extends MockChatService {
++			override getSession() { return model; }
++			override async resendRequest() { log.push('resent'); }
++			override async cancelCurrentRequestForSession() { log.push('stopped'); working.set(false, undefined); }
++		});
++		services.set(IChatEditingService, new class extends mock<IChatEditingService>() { override getEditingSession() { return controller; } });
++		services.set(IChatAccessibilityService, new class extends mock<IChatAccessibilityService>() { override acceptRequest() { } });
++		services.set(ITelemetryService, NullTelemetryService);
++		services.set(IConfigurationService, new TestConfigurationService({ 'chat.editing.confirmEditRequestRemoval': false, 'chat.editing.confirmEditRequestRetry': false }));
++		services.set(ILabelService, new class extends mock<ILabelService>() { override getUriLabel(uri: URI) { return basename(uri); } });
++		services.set(IProgressService, new class extends mock<IProgressService>() {
++			override withProgress<R>(_options: unknown, task: (progress: IProgress<IProgressStep>) => Promise<R>) { return task({ report: () => { } }); }
++		});
++		services.set(IDialogService, new class extends mock<IDialogService>() {
++			override async confirm(question: IConfirmation) {
++				questions.push(question);
++				return { confirmed: await answer(question, questions.length), checkboxChecked: false };
++			}
++		});
++
++		const run = async (id: string) => {
++			const handler = CommandsRegistry.getCommand(id)?.handler;
++			assert.ok(handler);
++			if (id === ChatSubmitAction.ID) {
++				widget.viewModel.editing = requestItem;
++			}
++			const args = id === ChatSubmitAction.ID ? [{ widget }] : id === 'workbench.action.chat.retry' ? [responseItem] : id.startsWith('workbench.action.chat.redo') || id === 'workbench.action.chat.undoEdit' ? [] : [requestItem];
++			await handler(services, ...args);
++		};
++		return { controller, run, read, write, log, questions, working, onDidChangeViewModel, checkpoint: () => checkpoint?.id };
++	}
++
++	const routes: { id: string; forward?: boolean; then?: string }[] = [
++		{ id: ChatSubmitAction.ID, then: 'sent' },
++		{ id: StartOverActionId },
++		{ id: RestoreCheckpointActionId },
++		{ id: 'workbench.action.chat.undoEdits' },
++		{ id: 'workbench.action.chat.undoEdit' },
++		{ id: 'workbench.action.chat.retry', then: 'resent' },
++		{ id: 'workbench.action.chat.redoEdit', forward: true },
++		{ id: 'workbench.action.chat.redoEdit2', forward: true },
++	];
++
++	for (const { id, forward, then } of routes) {
++		test(`${id} asks before it drops later work, also when questions are off`, async () => {
++			const results = [];
++			for (const agree of [false, true]) {
++				const chat = await createChat(() => agree);
++				if (forward) {
++					await chat.controller.undoInteraction();
++				}
++				await chat.write(FILE, 'my later work');
++				await chat.run(id);
++				results.push({
++					file: await chat.read(),
++					log: chat.log,
++					questions: chat.questions.map(({ detail, checkbox, custom }) => ({ names: String(detail).includes('a.ts (also changed outside the agent\'s edits)'), checkbox, custom })),
++					checkpointKept: agree || chat.checkpoint() === 'earlier',
++				});
++			}
++			const questions = [{ names: true, checkbox: undefined, custom: { focusCancelButton: true } }];
++			assert.deepStrictEqual(results, [
++				{ file: 'my later work', log: [], questions, checkpointKept: true },
++				{ file: forward ? 'agent' : 'before', log: then ? [then] : [], questions, checkpointKept: true },
++			]);
++		});
++
++		test(`${id} does not ask when only the agent's work changes and questions are off`, async () => {
++			const chat = await createChat(() => false);
++			if (forward) {
++				await chat.controller.undoInteraction();
++			}
++			await chat.run(id);
++			assert.deepStrictEqual({ file: await chat.read(), questions: chat.questions.length }, { file: forward ? 'agent' : 'before', questions: 0 });
++		});
++	}
++
++	test('asks about work saved between two edits of the same request, although the agent\'s last edit kept it', async () => {
++		const chat = await createChat(() => false, { steps: [['before', 'agent'], ['agent + mine', 'agent + mine + agent']] });
++		await chat.run(StartOverActionId);
++		assert.deepStrictEqual({ file: await chat.read(), questions: chat.questions.map(question => String(question.detail).includes('a.ts (also changed')) }, {
++			file: 'agent + mine + agent', questions: [true],
++		});
++	});
++
++	test('a save from another window while the question is open is not overwritten, and the question comes again', async () => {
++		const chat = await createChat(async (_question, count) => {
++			if (count === 1) {
++				await chat.write(FILE, 'saved in another window');
++				return true;
++			}
++			return false;
++		});
++		await chat.write(FILE, 'my later work');
++		await chat.run(StartOverActionId);
++		assert.deepStrictEqual({
++			file: await chat.read(),
++			repeated: chat.questions.map(question => String(question.detail).includes('Something changed since the last question')),
++			disabled: chat.controller.requestDisablement.get(),
++			checkpoint: chat.checkpoint(),
++		}, { file: 'saved in another window', repeated: [false, true], disabled: [], checkpoint: 'earlier' });
++	});
++
++	test('a working agent is stopped only after consent, and the files are compared after that', async () => {
++		const results = [];
++		for (const agree of [false, true]) {
++			const chat = await createChat(async (_question, count) => {
++				if (count === 1 && agree) {
++					await chat.write(FILE, 'last words of the agent');
++				}
++				return agree && count === 1;
++			}, { working: true });
++			await chat.run(ChatSubmitAction.ID);
++			results.push({ log: chat.log, file: await chat.read(), questions: chat.questions.map(({ primaryButton }) => primaryButton) });
++		}
++		assert.deepStrictEqual(results, [
++			{ log: [], file: 'agent', questions: ['Stop Agent'] },
++			{ log: ['stopped'], file: 'last words of the agent', questions: ['Stop Agent', 'Restore Files and Send'] },
++		]);
++	});
++
++	test('an answer does not count once the chat it was asked in is gone', async () => {
++		const chat = await createChat(() => {
++			chat.onDidChangeViewModel.fire({ previousSessionResource: undefined, currentSessionResource: URI.parse('agent-host-codex:/other') });
++			return true;
++		});
++		await chat.write(FILE, 'my later work');
++		await chat.run(StartOverActionId);
++		assert.deepStrictEqual([await chat.read(), chat.questions[0].token?.isCancellationRequested], ['my later work', true]);
++	});
++});
+diff --git a/src/vs/workbench/contrib/chat/test/browser/agentHost/agentHostSnapshotController.test.ts b/src/vs/workbench/contrib/chat/test/browser/agentHost/agentHostSnapshotController.test.ts
+index 656166241813eb920ea47fb5f9bc13f5179b99e3..b0460d8cf8a7f83ac9fb09ed30ba6f42908741eb 100644
+--- a/src/vs/workbench/contrib/chat/test/browser/agentHost/agentHostSnapshotController.test.ts
++++ b/src/vs/workbench/contrib/chat/test/browser/agentHost/agentHostSnapshotController.test.ts
+@@ -6,6 +6,8 @@
+ import assert from 'assert';
+ import { DeferredPromise, timeout } from '../../../../../../base/common/async.js';
+ import { VSBuffer } from '../../../../../../base/common/buffer.js';
++import { CancellationToken, CancellationTokenSource } from '../../../../../../base/common/cancellation.js';
++import { isCancellationError } from '../../../../../../base/common/errors.js';
+ import { DisposableStore } from '../../../../../../base/common/lifecycle.js';
+ import { Schemas } from '../../../../../../base/common/network.js';
+ import { autorun, constObservable, observableValue } from '../../../../../../base/common/observable.js';
+@@ -22,7 +24,7 @@ import { FileService } from '../../../../../../platform/files/common/fileService
+ import { InMemoryFileSystemProvider } from '../../../../../../platform/files/common/inMemoryFilesystemProvider.js';
+ import { NullLogService } from '../../../../../../platform/log/common/log.js';
+ import { WorkingCopyService } from '../../../../../services/workingCopy/common/workingCopyService.js';
+-import { emptySessionEntryDiff, IModifiedFileEntry } from '../../../common/editing/chatEditingService.js';
++import { ChatOtherChanges, ChatRestoreOutdatedError, ChatRestoreTarget, emptySessionEntryDiff, IModifiedFileEntry } from '../../../common/editing/chatEditingService.js';
+ import { IChatResponseModel } from '../../../common/model/chatModel.js';
+ import { AgentHostEditReview } from '../../../browser/agentSessions/agentHost/agentHostEditReview.js';
+ import { AgentHostSnapshotController } from '../../../browser/agentSessions/agentHost/agentHostSnapshotController.js';
+@@ -77,6 +79,9 @@ function makeMockFileService(contentMap: Map<string, string>): IFileService {
+ 			contentMap.set(uri.toString(), content.toString());
+ 			return {};
+ 		}
++		override async createFile(uri: URI, content: VSBuffer): Promise<any> {
++			return this.writeFile(uri, content);
++		}
+ 		override async del(uri: URI) {
+ 			if (!contentMap.delete(uri.toString())) {
+ 				throw new FileOperationError(`Content not found: ${uri.toString()}`, FileOperationResult.FILE_NOT_FOUND);
+@@ -87,6 +92,9 @@ function makeMockFileService(contentMap: Map<string, string>): IFileService {
+ 			await this.readFile(uri);
+ 			return upcastPartial<IFileStatWithMetadata>({ resource: uri });
+ 		}
++		override async copy(source: URI, target: URI): Promise<any> {
++			return this.writeFile(target, (await this.readFile(source)).value);
++		}
+ 		override async move(source: URI, target: URI): Promise<any> {
+ 			const data = contentMap.get(source.toString());
+ 			if (data !== undefined) {
+@@ -289,6 +297,162 @@ suite('AgentHostSnapshotController', () => {
+ 		assert.strictEqual(contentMap.get(file), 'original');
+ 	});
+ 
++	const describe = (files: readonly { uri: URI; deleted: boolean; otherChanges: ChatOtherChanges }[]) => files
++		.map(({ uri, deleted, otherChanges }) => `${uri.path}${deleted ? ' deleted' : ''}${['', ' possible', ' found'][otherChanges]}`).sort();
++	const plan = async (controller: AgentHostSnapshotController, target: ChatRestoreTarget) => {
++		const result = await controller.planRestore(target, CancellationToken.None);
++		assert.ok(result);
++		return result;
++	};
++	const snapshotOf = (path: string) => URI.file(path).toString();
++	const step = (toolCallId: string, before: [string, string] | undefined, after: [string, string] | undefined): ToolCallCompletedState => ({
++		...makeToolCall({ toolCallId, filePath: '/', beforeURI: '', afterURI: '' }),
++		content: [{
++			type: ToolResultContentType.FileEdit,
++			...(before ? { before: { uri: snapshotOf(before[0]), content: { uri: snapshotOf(before[1]) } } } : {}),
++			...(after ? { after: { uri: snapshotOf(after[0]), content: { uri: snapshotOf(after[1]) } } } : {}),
++		}],
++	});
++
++	test('planRestore names what the restore then writes and leaves everything as it is', async () => {
++		const contents = new Map([
++			[snapshotOf('/snap/v1'), 'v1'], [snapshotOf('/snap/v2'), 'v2'], [snapshotOf('/snap/v3'), 'v3'],
++			[snapshotOf('/untouched.ts'), 'v2'], [snapshotOf('/later.ts'), 'v2 and mine'], [snapshotOf('/between.ts'), 'v3'], [snapshotOf('/back.ts'), 'v1'], [snapshotOf('/new.ts'), 'v1'],
++		]);
++		const controller = createController(store, contents);
++		for (const [i, name] of ['/untouched.ts', '/later.ts', '/back.ts'].entries()) {
++			controller.addToolCallEdits('first', step(`a${i}`, [name, '/snap/v1'], [name, '/snap/v2']));
++		}
++		controller.addToolCallEdits('first', step('b', undefined, ['/between.ts', '/snap/v1']));
++		controller.addToolCallEdits('second', step('c', ['/between.ts', '/snap/v2'], ['/between.ts', '/snap/v3']));
++		controller.addToolCallEdits('second', step('d', undefined, ['/new.ts', '/snap/v1']));
++		const before = new Map(contents);
++		const first = await plan(controller, { before: 'first' });
++		const second = await plan(controller, { before: 'second' });
++		const unchanged = [...contents].every(([uri, text]) => before.get(uri) === text) && !controller.canRedo.get();
++		await first.apply();
++		const written = [...new Set([...before.keys(), ...contents.keys()])].filter(uri => before.get(uri) !== contents.get(uri)).map(uri => URI.parse(uri).path).sort();
++		assert.deepStrictEqual({ first: describe(first.files), second: describe(second.files), unchanged, written }, {
++			first: ['/between.ts deleted found', '/later.ts found', '/new.ts deleted', '/untouched.ts'],
++			second: ['/between.ts', '/new.ts deleted'],
++			unchanged: true,
++			written: ['/between.ts', '/later.ts', '/new.ts', '/untouched.ts'],
++		});
++	});
++
++	test('planRestore trusts the net change of a turn only as far as its tool calls explain it', async () => {
++		const contents = new Map([
++			[snapshotOf('/snap/v1'), 'v1'], [snapshotOf('/snap/v2'), 'v2'], [snapshotOf('/snap/v3'), 'v3'],
++			[snapshotOf('/net-only.ts'), 'v3'], [snapshotOf('/explained.ts'), 'v3'], [snapshotOf('/gap.ts'), 'v3'],
++		]);
++		const net = (path: string): ISessionFileDiff => ({ before: { uri: snapshotOf(path), content: { uri: snapshotOf('/snap/v1') } }, after: { uri: snapshotOf(path), content: { uri: snapshotOf('/snap/v3') } } });
++		const controller = createController(store, contents, { getChanges: () => undefined, resolve: async () => [net('/net-only.ts'), net('/explained.ts'), net('/gap.ts')] });
++		controller.addToolCallEdits('request', step('a', ['/explained.ts', '/snap/v1'], ['/explained.ts', '/snap/v2']));
++		controller.addToolCallEdits('request', step('b', ['/explained.ts', '/snap/v2'], ['/explained.ts', '/snap/v3']));
++		controller.addToolCallEdits('request', step('c', ['/gap.ts', '/snap/v2'], ['/gap.ts', '/snap/v3']));
++		const undo = await plan(controller, 'undoLast');
++		await undo.apply();
++		const redo = await plan(controller, 'redoNext');
++		assert.deepStrictEqual({ undo: describe(undo.files), redo: describe(redo.files) }, {
++			undo: ['/explained.ts', '/gap.ts found', '/net-only.ts possible'],
++			redo: ['/explained.ts', '/gap.ts', '/net-only.ts'],
++		});
++	});
++
++	for (const recreated of [false, true]) {
++		test(`a file that was renamed and then edited gets its old name back (old name in use again: ${recreated})`, async () => {
++			const contents = new Map([
++				[snapshotOf('/snap/v1'), 'v1'], [snapshotOf('/snap/v2'), 'v2'], [snapshotOf('/new-name.ts'), 'v2'],
++				...(recreated ? [[snapshotOf('/old-name.ts'), 'mine'] as const] : []),
++			]);
++			const controller = createController(store, contents);
++			controller.addToolCallEdits('request', step('rename', ['/old-name.ts', '/snap/v1'], ['/new-name.ts', '/snap/v1']));
++			controller.addToolCallEdits('request', step('edit', ['/new-name.ts', '/snap/v1'], ['/new-name.ts', '/snap/v2']));
++			const names = () => [contents.get(snapshotOf('/old-name.ts')), contents.get(snapshotOf('/new-name.ts'))];
++			const undo = await plan(controller, { before: 'request' });
++			const beforeConsent = names();
++			await undo.apply();
++			const undone = names();
++			await controller.redoInteraction();
++			assert.deepStrictEqual({ files: describe(undo.files), beforeConsent, undone, redone: names() }, {
++				files: ['/new-name.ts deleted', recreated ? '/old-name.ts found' : '/old-name.ts'],
++				beforeConsent: [recreated ? 'mine' : undefined, 'v2'],
++				undone: ['v1', undefined],
++				redone: [undefined, 'v2'],
++			});
++		});
++	}
++
++	test('a plan is worth nothing once a file or the chat changed', async () => {
++		const contents = new Map([[snapshotOf('/snap/v1'), 'v1'], [snapshotOf('/snap/v2'), 'v2'], [snapshotOf('/a.ts'), 'v2'], [snapshotOf('/b.ts'), 'v2']]);
++		const controller = createController(store, contents);
++		controller.addToolCallEdits('request', step('a', ['/a.ts', '/snap/v1'], ['/a.ts', '/snap/v2']));
++		controller.addToolCallEdits('request', step('b', ['/b.ts', '/snap/v1'], ['/b.ts', '/snap/v2']));
++		const state = () => [contents.get(snapshotOf('/a.ts')), contents.get(snapshotOf('/b.ts')), controller.canRedo.get()];
++		const beforeSave = await plan(controller, 'undoLast');
++		contents.set(snapshotOf('/b.ts'), 'mine');
++		await assert.rejects(beforeSave.apply(), ChatRestoreOutdatedError);
++		const afterSave = state();
++		const beforeRequest = await plan(controller, { before: 'request' });
++		controller.ensureRequestCheckpoint('newer');
++		await assert.rejects(beforeRequest.apply(), ChatRestoreOutdatedError);
++		const afterRequest = state();
++		const [one, two] = [await plan(controller, { before: 'request' }), await plan(controller, { before: 'request' })];
++		await one.apply();
++		await assert.rejects(two.apply(), ChatRestoreOutdatedError);
++		assert.deepStrictEqual({ afterSave, afterRequest, restored: state() }, { afterSave: ['v2', 'mine', false], afterRequest: ['v2', 'mine', false], restored: ['v1', 'v1', true] });
++	});
++
++	test('one plan covers everything that Redo brings back', async () => {
++		const contents = new Map([[snapshotOf('/snap/v1'), 'v1'], [snapshotOf('/snap/v2'), 'v2'], [snapshotOf('/snap/v3'), 'v3'], [snapshotOf('/a.ts'), 'v3']]);
++		const controller = createController(store, contents);
++		controller.addToolCallEdits('first', step('a', ['/a.ts', '/snap/v1'], ['/a.ts', '/snap/v2']));
++		controller.addToolCallEdits('second', step('b', ['/a.ts', '/snap/v2'], ['/a.ts', '/snap/v3']));
++		await controller.restoreSnapshot('first', undefined);
++		contents.set(snapshotOf('/a.ts'), 'mine');
++		const redo = await plan(controller, 'redoAll');
++		await redo.apply();
++		assert.deepStrictEqual([describe(redo.files), contents.get(snapshotOf('/a.ts')), controller.canRedo.get()], [['/a.ts found'], 'v3', false]);
++	});
++
++	test('planRestore reads a few files at a time and stops when it is cancelled', async () => {
++		const contents = new Map([[snapshotOf('/snap/v1'), 'v1'], [snapshotOf('/snap/v2'), 'v2']]);
++		const files = makeMockFileService(contents);
++		const cts = store.add(new CancellationTokenSource());
++		const read = files.readFile;
++		let running = 0, most = 0, total = 0, cancelAt = Number.POSITIVE_INFINITY;
++		files.readFile = async uri => {
++			most = Math.max(most, ++running);
++			if (++total === cancelAt) {
++				cts.cancel();
++			}
++			await timeout(0);
++			running--;
++			return read(uri);
++		};
++		const controller = store.add(new AgentHostSnapshotController(URI.parse('agent-host-copilot:/many'), localConnection, 'local', undefined, new NullLogService(), files, store.add(new WorkingCopyService())));
++		for (let i = 0; i < 60; i++) {
++			contents.set(snapshotOf(`/f${i}.ts`), 'v2');
++			controller.addToolCallEdits('request', step(`t${i}`, [`/f${i}.ts`, '/snap/v1'], [`/f${i}.ts`, '/snap/v2']));
++		}
++		const count = (await plan(controller, 'undoLast')).files.length;
++		const reads = total;
++		total = 0;
++		cancelAt = 10;
++		await assert.rejects(controller.planRestore('undoLast', cts.token), isCancellationError);
++		await timeout(5);
++		assert.deepStrictEqual({ count, most, reads, stoppedEarly: total < 20 }, { count: 60, most: 4, reads: 62, stoppedEarly: true });
++	});
++
++	test('planRestore rejects when the changes of a request cannot be read', async () => {
++		const controller = createController(store, new Map(), {
++			getChanges: () => undefined,
++			resolve: async () => { throw new Error('checkpoint unavailable'); },
++		});
++		controller.ensureRequestCheckpoint('request');
++		await assert.rejects(controller.planRestore({ before: 'request' }, CancellationToken.None), /checkpoint unavailable/);
++	});
++
+ 	test('reads and restores distinct opaque snapshots sharing the same display path', async () => {
+ 		const file = URI.file('/repo/index.html');
+ 		const before = URI.parse('opaque-content:/a1');
+@@ -663,7 +827,7 @@ suite('AgentHostSnapshotController', () => {
+ 			});
+ 		});
+ 
+-		test('a failed checkpoint write retains a recoverable cursor without suppressing review', async () => {
++		test('a failed checkpoint write that changed nothing keeps the cursor and the review', async () => {
+ 			const file = URI.file('/file.ts');
+ 			const before = URI.file('/snapshots/before.ts');
+ 			const after = URI.file('/snapshots/after.ts');
+@@ -675,7 +839,7 @@ suite('AgentHostSnapshotController', () => {
+ 			const source = constObservable({ channel: URI.parse('changeset:/working-set'), ready: true, files: [{ diff: { ...emptySessionEntryDiff(before, file), modifiedSnapshotURI: after }, nonce: 'first' }] });
+ 			store.add(controller.checkpointReview.registerSource(source));
+ 			await assert.rejects(controller.restoreSnapshot('request', undefined), /write failed/);
+-			assert.deepStrictEqual({ disabled: controller.requestDisablement.get(), redo: controller.canRedo.get(), visible: controller.checkpointReview.project(source.get().channel, source.get().files).length }, { disabled: [{ requestId: 'request' }], redo: true, visible: 1 });
++			assert.deepStrictEqual({ disabled: controller.requestDisablement.get(), redo: controller.canRedo.get(), visible: controller.checkpointReview.project(source.get().channel, source.get().files).length }, { disabled: [], redo: false, visible: 1 });
+ 		});
+ 
+ 		for (const failed of [false, true]) {
+@@ -704,11 +868,13 @@ suite('AgentHostSnapshotController', () => {
+ 				});
+ 				store.add(controller.checkpointReview.registerSource(source));
+ 				if (failed) {
++					// Nothing changed, so the second Undo tries the same checkpoint again.
++					await assert.rejects(controller.undoInteraction(), /read only/);
+ 					await assert.rejects(controller.undoInteraction(), /read only/);
+ 				} else {
+ 					await controller.undoInteraction();
++					await controller.undoInteraction();
+ 				}
+-				await controller.undoInteraction();
+ 				const undone = {
+ 					content: [content.get(first.toString()), content.get(second.toString())],
+ 					visible: controller.checkpointReview.project(source.get().channel, source.get().files).map(file => file.diff.modifiedURI.path),
+@@ -720,14 +886,14 @@ suite('AgentHostSnapshotController', () => {
+ 					redone: [content.get(first.toString()), content.get(second.toString())],
+ 					visible: controller.checkpointReview.project(source.get().channel, source.get().files).map(file => file.diff.modifiedURI.path),
+ 				}, {
+-					undone: { content: ['before', failed ? 'after' : 'before'], visible: failed ? ['/second.ts'] : [] },
++					undone: { content: failed ? ['after', 'after'] : ['before', 'before'], visible: failed ? ['/first.ts', '/second.ts'] : [] },
+ 					redone: ['after', 'after'],
+ 					visible: ['/first.ts', '/second.ts'],
+ 				});
+ 			});
+ 		}
+ 
+-		test('Redo recovers successful partial restoration without rewriting a file that could not be undone', async () => {
++		test('a file that cannot be undone keeps the others as they are, and Redo is not needed', async () => {
+ 			const created = URI.file('/created.ts');
+ 			const existing = URI.file('/existing.ts');
+ 			const before = URI.file('/snapshots/before.ts');
+@@ -751,7 +917,7 @@ suite('AgentHostSnapshotController', () => {
+ 			const partial = { created: content.has(created.toString()), existing: content.get(existing.toString()), redo: controller.canRedo.get() };
+ 			await controller.redoInteraction();
+ 			assert.deepStrictEqual({ partial, recovered: [content.get(created.toString()), content.get(existing.toString())], redo: controller.canRedo.get() }, {
+-				partial: { created: false, existing: 'after', redo: true },
++				partial: { created: true, existing: 'after', redo: false },
+ 				recovered: ['after', 'after'],
+ 				redo: false,
+ 			});
+@@ -801,13 +967,13 @@ suite('AgentHostSnapshotController', () => {
+ 				});
+ 				store.add(controller.checkpointReview.registerSource(source));
+ 				statFailures = retryFails ? Number.POSITIVE_INFINITY : 1;
+-				await assert.rejects(controller.undoInteraction(), /Could not restore every file/);
++				await assert.rejects(controller.undoInteraction(), /No files were changed/);
+ 				statFailures = 0;
+ 				assert.deepStrictEqual({
+ 					disk: (await files.readFile(file)).value.toString(),
+ 					visible: controller.checkpointReview.project(source.get().channel, source.get().files).length,
+ 					redo: controller.canRedo.get(),
+-				}, { disk: 'created', visible: 1, redo: true });
++				}, { disk: 'created', visible: 1, redo: false });
+ 			});
+ 		}
+ 
+@@ -869,7 +1035,7 @@ suite('AgentHostSnapshotController', () => {
+ 			assert.deepStrictEqual({ restored: content.get(file.toString()), redo: controller.canRedo.get() }, { restored: 'before', redo: true });
+ 		});
+ 
+-		test('failed Redo does not leave successfully reapplied edits suppressed', async () => {
++		test('failed Redo keeps files and review as they were', async () => {
+ 			const first = URI.file('/first.ts');
+ 			const second = URI.file('/second.ts');
+ 			const before = URI.file('/snapshots/before.ts');
+@@ -895,7 +1061,7 @@ suite('AgentHostSnapshotController', () => {
+ 				return write(resource, value);
+ 			};
+ 			await assert.rejects(controller.redoInteraction(), /read only/);
+-			assert.deepStrictEqual({ reapplied: content.get(first.toString()), visible: controller.checkpointReview.project(source.get().channel, source.get().files).length }, { reapplied: 'after', visible: 2 });
++			assert.deepStrictEqual({ reapplied: content.get(first.toString()), visible: controller.checkpointReview.project(source.get().channel, source.get().files).length }, { reapplied: 'before', visible: 0 });
+ 		});
+ 
+ 		test('Start Over clears a cumulative deletion after an earlier edit and Redo restores it', async () => {
 diff --git a/src/vs/workbench/contrib/chat/test/browser/agentSessions/agentHostChatContribution.test.ts b/src/vs/workbench/contrib/chat/test/browser/agentSessions/agentHostChatContribution.test.ts
 index 38bebcdb15563b0830f9913bd2a6665fded9a08a..5532cc9b7d05b98546af922c73da8e9e56968911 100644
 --- a/src/vs/workbench/contrib/chat/test/browser/agentSessions/agentHostChatContribution.test.ts
@@ -6456,6 +9288,47 @@ index de4f33bcdf0046ebed15eda4580692318887e5f7..a657a0580f8989beb26f96379f5892e9
 +		});
 +	}
  });
+diff --git a/src/vs/workbench/contrib/chat/test/browser/chatEditing/chatEditingActions.test.ts b/src/vs/workbench/contrib/chat/test/browser/chatEditing/chatEditingActions.test.ts
+index e616339992c41dac83c520f5351b25498797a982..2d4302e84d7b8e6b21de867f7fadfbb8b8442f20 100644
+--- a/src/vs/workbench/contrib/chat/test/browser/chatEditing/chatEditingActions.test.ts
++++ b/src/vs/workbench/contrib/chat/test/browser/chatEditing/chatEditingActions.test.ts
+@@ -9,7 +9,7 @@ import { decodeKeybinding } from '../../../../../../base/common/keybindings.js';
+ import { observableValue } from '../../../../../../base/common/observable.js';
+ import { OperatingSystem } from '../../../../../../base/common/platform.js';
+ import { URI } from '../../../../../../base/common/uri.js';
+-import { mock } from '../../../../../../base/test/common/mock.js';
++import { mock, upcastPartial } from '../../../../../../base/test/common/mock.js';
+ import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../../../base/test/common/utils.js';
+ import { CodeEditorWidget } from '../../../../../../editor/browser/widget/codeEditor/codeEditorWidget.js';
+ import { EditorContextKeys } from '../../../../../../editor/common/editorContextKeys.js';
+@@ -110,7 +110,7 @@ suite('Chat editing actions', () => {
+ 			override readonly id = requestId;
+ 		};
+ 
+-		let checkpoint: string | undefined;
++		let checkpoint: string | undefined = 'earlier-request';
+ 		let restoredSnapshot: string | undefined;
+ 		let inputValue = initialInput;
+ 		let mainInputFocusCount = 0;
+@@ -132,6 +132,9 @@ suite('Chat editing actions', () => {
+ 			override getRequests() {
+ 				return [requestModel];
+ 			}
++			override get checkpoint() {
++				return checkpoint === undefined ? undefined : upcastPartial<IChatRequestModel>({ id: checkpoint });
++			}
+ 			override setCheckpoint(value: string | undefined): void {
+ 				checkpoint = value;
+ 			}
+@@ -239,7 +242,7 @@ suite('Chat editing actions', () => {
+ 			inputValue: '',
+ 			mainInputFocusCount: 0,
+ 			activeInputSetCount: 0,
+-			checkpoint: undefined,
++			checkpoint: 'earlier-request',
+ 			restoredSnapshot: undefined,
+ 			restoredAttachmentIds: [],
+ 		};
 diff --git a/src/vs/workbench/contrib/chat/test/browser/chatEditing/chatEditingService.test.ts b/src/vs/workbench/contrib/chat/test/browser/chatEditing/chatEditingService.test.ts
 index 36dc2a39107ca3701d9ee2526b3be40926194dea..9246c96dde2142dddd48ca83c4c10e30653da69f 100644
 --- a/src/vs/workbench/contrib/chat/test/browser/chatEditing/chatEditingService.test.ts
@@ -6537,6 +9410,134 @@ index 36dc2a39107ca3701d9ee2526b3be40926194dea..9246c96dde2142dddd48ca83c4c10e30
  	test('queued edits retain their originating request and tier snapshots', async () => {
  		await runWithFakedTimers({}, async () => {
  			const uri = URI.from({ scheme: 'test', path: 'auto-tier' });
+diff --git a/src/vs/workbench/contrib/chat/test/browser/chatEditing/chatRestoreConfirmation.test.ts b/src/vs/workbench/contrib/chat/test/browser/chatEditing/chatRestoreConfirmation.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..57d5bbd1ccdba37d4cfea4da6a8bb2c974128a62
+--- /dev/null
++++ b/src/vs/workbench/contrib/chat/test/browser/chatEditing/chatRestoreConfirmation.test.ts
+@@ -0,0 +1,122 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import assert from 'assert';
++import { CancellationError } from '../../../../../../base/common/errors.js';
++import { Event } from '../../../../../../base/common/event.js';
++import { constObservable } from '../../../../../../base/common/observable.js';
++import { basename } from '../../../../../../base/common/resources.js';
++import { URI } from '../../../../../../base/common/uri.js';
++import { mock, upcastPartial } from '../../../../../../base/test/common/mock.js';
++import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../../../base/test/common/utils.js';
++import { IConfigurationService } from '../../../../../../platform/configuration/common/configuration.js';
++import { TestConfigurationService } from '../../../../../../platform/configuration/test/common/testConfigurationService.js';
++import { IConfirmation, IDialogService, IPrompt } from '../../../../../../platform/dialogs/common/dialogs.js';
++import { TestInstantiationService } from '../../../../../../platform/instantiation/test/common/instantiationServiceMock.js';
++import { ILabelService } from '../../../../../../platform/label/common/label.js';
++import { IProgress, IProgressService, IProgressStep } from '../../../../../../platform/progress/common/progress.js';
++import { IChatWidgetService } from '../../../browser/chat.js';
++import { ChatRestoreReason, restoreFilesWithConfirmation } from '../../../browser/chatEditing/chatRestoreConfirmation.js';
++import { IChatService } from '../../../common/chatService/chatService.js';
++import { ChatOtherChanges, IChatEditingSession, IChatRestoredFile } from '../../../common/editing/chatEditingService.js';
++import { IChatModel } from '../../../common/model/chatModel.js';
++import { MockChatService } from '../../common/chatService/mockChatService.js';
++import { MockChatWidgetService } from '../widget/mockChatWidget.js';
++
++suite('chatRestoreConfirmation', () => {
++	const store = ensureNoDisposablesAreLeakedInTestSuite();
++	const file = (name: string, otherChanges = ChatOtherChanges.None): IChatRestoredFile => ({ uri: URI.file(`/${name}`), deleted: false, otherChanges });
++
++	async function restore(files: readonly IChatRestoredFile[], options: { reason?: ChatRestoreReason; neverAsk?: boolean; incomplete?: boolean; answer?: { confirmed: boolean; checkboxChecked?: boolean }; failure?: Error } = {}) {
++		let question: IConfirmation | undefined;
++		let applied = false;
++		const errors: unknown[][] = [];
++		const settings: string[] = [];
++		const services = store.add(new TestInstantiationService());
++		services.set(IConfigurationService, new class extends TestConfigurationService {
++			override updateValue(key: string, value: unknown) { settings.push(`${key}=${value}`); return Promise.resolve(); }
++		}({ 'chat.editing.confirmEditRequestRemoval': !options.neverAsk, 'chat.editing.confirmEditRequestRetry': !options.neverAsk }));
++		services.set(ILabelService, new class extends mock<ILabelService>() { override getUriLabel(uri: URI) { return basename(uri); } });
++		services.set(IChatService, new MockChatService());
++		services.set(IChatWidgetService, new MockChatWidgetService());
++		services.set(IProgressService, new class extends mock<IProgressService>() {
++			override withProgress<R>(_options: unknown, task: (progress: IProgress<IProgressStep>) => Promise<R>) { return task({ report: () => { } }); }
++		});
++		services.set(IDialogService, new class extends mock<IDialogService>() {
++			override async confirm(confirmation: IConfirmation) { question = confirmation; return options.answer ?? { confirmed: false }; }
++			override async prompt<T>(prompt: IPrompt<T>): Promise<never> { errors.push([prompt.message, prompt.detail]); return {} as never; }
++		});
++		const model = upcastPartial<IChatModel>({
++			sessionResource: URI.parse('test:/chat'),
++			requestInProgress: constObservable(false),
++			editingSession: upcastPartial<IChatEditingSession>({
++				onDidDispose: Event.None,
++				planRestore: async () => ({ files, incomplete: !!options.incomplete, apply: async () => { if (options.failure) { throw options.failure; } applied = true; } }),
++			}),
++		});
++		const restored = await services.invokeFunction(restoreFilesWithConfirmation, model, { before: 'request' }, options.reason ?? 'resend');
++		assert.strictEqual(restored, applied);
++		return { question: question && { detail: question.detail, canStopAsking: !!question.checkbox }, applied, settings, errors };
++	}
++
++	test('lists the files with other changes first and does not offer to stop asking', async () => {
++		const { question } = await restore([file('agent.ts'), file('mine.ts', ChatOtherChanges.Found)]);
++		assert.deepStrictEqual(question, {
++			detail: 'These files will change:\nmine.ts (also changed outside the agent\'s edits)\nagent.ts\n\nChanges that aren\'t the agent\'s will be lost.',
++			canStopAsking: false,
++		});
++	});
++
++	test('counts the files that do not fit, also those with other changes', async () => {
++		const { question } = await restore(Array.from({ length: 23 }, (_, i) => file(`f${i}.ts`, i < 21 ? ChatOtherChanges.Found : ChatOtherChanges.None)));
++		assert.ok(String(question?.detail).includes('f19.ts (also changed outside the agent\'s edits)\nand 3 more, 1 of them also changed outside the agent\'s edits\n'));
++	});
++
++	test('asks even when told not to when changes may get lost', async () => {
++		const asked = async (change: ChatOtherChanges, reason: ChatRestoreReason) => !!(await restore([file('a.ts', change)], { neverAsk: true, reason })).question;
++		const reasons: ChatRestoreReason[] = ['resend', 'checkpoint', 'retry', 'undo', 'redo'];
++		assert.deepStrictEqual({
++			none: await Promise.all(reasons.map(reason => asked(ChatOtherChanges.None, reason))),
++			possible: await Promise.all(reasons.map(reason => asked(ChatOtherChanges.Possible, reason))),
++			found: await Promise.all(reasons.map(reason => asked(ChatOtherChanges.Found, reason))),
++		}, { none: [false, false, false, false, false], possible: [true, true, true, true, true], found: [true, true, true, true, true] });
++	});
++
++	test('stops asking only in the setting of what the person did', async () => {
++		const answer = { confirmed: true, checkboxChecked: true };
++		assert.deepStrictEqual([
++			(await restore([file('a.ts')], { answer })).settings,
++			(await restore([file('a.ts')], { answer, reason: 'retry' })).settings,
++			(await restore([file('a.ts', ChatOtherChanges.Found)], { answer })).settings,
++			(await restore([file('a.ts')], { answer: { confirmed: false, checkboxChecked: true } })).settings,
++		], [['chat.editing.confirmEditRequestRemoval=false'], ['chat.editing.confirmEditRequestRetry=false'], [], []]);
++	});
++
++	test('goes ahead without a question when nothing changes, and says when not everything was recorded', async () => {
++		const nothing = await restore([]);
++		const incomplete = await restore([], { incomplete: true });
++		assert.deepStrictEqual({ nothing: [nothing.question, nothing.applied], incomplete: incomplete.question?.detail }, {
++			nothing: [undefined, true],
++			incomplete: 'No files will change.\n\nSome earlier contents weren\'t recorded, so some of the agent\'s changes stay as they are.',
++		});
++	});
++
++	test('tells the person when it fails, and does not go on', async () => {
++		const failed = (failure: Error) => restore([], { failure }).then(({ applied, errors }) => ({ applied, errors }));
++		assert.deepStrictEqual([await failed(new Error('Could not restore.\none\ntwo')), await failed(new Error('No files were changed.')), await failed(new CancellationError())], [
++			{ applied: false, errors: [['Could not restore.', 'one\ntwo']] },
++			{ applied: false, errors: [['No files were changed.', undefined]] },
++			{ applied: false, errors: [] },
++		]);
++	});
++
++	test('asks even when told not to when not everything was recorded', async () => {
++		const { question } = await restore([file('a.ts')], { incomplete: true, neverAsk: true });
++		assert.deepStrictEqual(question, {
++			detail: 'These files will change:\na.ts\n\nSome earlier contents weren\'t recorded, so some of the agent\'s changes stay as they are.',
++			canStopAsking: false,
++		});
++	});
++});
 diff --git a/src/vs/workbench/contrib/chat/test/browser/widget/chatListTurnDisclosure.test.ts b/src/vs/workbench/contrib/chat/test/browser/widget/chatListTurnDisclosure.test.ts
 new file mode 100644
 index 0000000000000000000000000000000000000000..a29eff5421d6e69f27e6def926a8bb1545ff75ab
@@ -7484,6 +10485,19 @@ index 81ae2d1bdd87a078ef32464c460b74bea4ca5ed9..1593f4358717ef80e2b48dec2207e720
  			} catch (error) {
  				if (isCancellationError(error) || token.isCancellationRequested) {
  					throw error;
+diff --git a/src/vs/workbench/contrib/modernUI/browser/media/notificationsDialogs.css b/src/vs/workbench/contrib/modernUI/browser/media/notificationsDialogs.css
+index 9df888867f56c3daf4f9f7c3098cc47e8647a6a7..f263bf67daec8f84820595f120e3cd4c003e3401 100644
+--- a/src/vs/workbench/contrib/modernUI/browser/media/notificationsDialogs.css
++++ b/src/vs/workbench/contrib/modernUI/browser/media/notificationsDialogs.css
+@@ -113,7 +113,7 @@
+ 
+ .modern-ui-notifications-dialogs .monaco-dialog-box {
+ 	padding: var(--vscode-spacing-size40);
+-	min-width: 440px;
++	min-width: min(440px, 90vw);
+ }
+ 
+ .modern-ui-notifications-dialogs .monaco-dialog-box:not(.align-vertical) .dialog-message-row .dialog-message-container {
 diff --git a/src/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorInput.ts b/src/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorInput.ts
 index 7edc0f40116e22e8a1541695ba01bdcf90f0ded7..3a3ab226f647068aa07358da4f120e2bc706713d 100644
 --- a/src/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorInput.ts
@@ -12562,10 +15576,10 @@ index 0000000000000000000000000000000000000000..2a239ff2736bc513cd24c045e03e1ec8
 +}
 diff --git a/src/vs/workbench/contrib/skin/browser/media/tokens.css b/src/vs/workbench/contrib/skin/browser/media/tokens.css
 new file mode 100644
-index 0000000000000000000000000000000000000000..2b15d9b55ad970f62159c661d4af76b2192c5220
+index 0000000000000000000000000000000000000000..724067d4682dd15b8e247eb24300ab762ecc6668
 --- /dev/null
 +++ b/src/vs/workbench/contrib/skin/browser/media/tokens.css
-@@ -0,0 +1,52 @@
+@@ -0,0 +1,57 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -12617,6 +15631,11 @@ index 0000000000000000000000000000000000000000..2b15d9b55ad970f62159c661d4af76b2
 +	--skin-navigation: #88a0be;
 +	--skin-file: #b7b7b7;
 +	--skin-label: #e0e0e0;
++}
++
++/* A question can start on the safe button, so the one that Enter presses has to stand out. */
++.monaco-workbench.skin:is(.vs, .vs-dark) .monaco-dialog-box .monaco-button:focus {
++	outline-color: color-mix(in srgb, var(--vscode-foreground) 70%, transparent) !important;
 +}
 diff --git a/src/vs/workbench/contrib/skin/browser/skin.contribution.ts b/src/vs/workbench/contrib/skin/browser/skin.contribution.ts
 new file mode 100644

@@ -1,3 +1,4 @@
+import { finderNotes, finderPerformance } from "../finder-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -49,6 +50,7 @@ export const rustyfiles: AppGuide = {
   comparison: "Features",
   tradeoff:
     "RustyFiles lets you check a whole batch of new names before applying them. RustyFiles’ source code shows it can open existing Smart Folders.",
+  performance: finderPerformance.summary,
   compatibility: {
     heading: "Using it beside Finder",
     body: "Both apps show the same folders and the same color tags, so there’s nothing to import, and you can go back to Finder at any time.",
@@ -62,6 +64,7 @@ export const rustyfiles: AppGuide = {
   original: "finder",
   studies: {},
   method: [
+    ...finderNotes.map((note) => [note]),
     [
       "We removed Finder’s Development grade because Apple’s security updates date macOS releases without saying when Finder changed.",
     ],
@@ -81,8 +84,13 @@ export const rustyfiles: AppGuide = {
         text: "issue 4021",
         href: "https://github.com/gelenmedya/rustyfiles/issues/4021",
       },
-      ". Reports include older versions. The photographs in RustyFiles’ pictures are NASA’s.",
+      ". Reports include older versions.",
     ],
+  ],
+  credits: [
+    {
+      text: "The photographs in RustyFiles’ pictures are NASA’s.",
+    },
   ],
   stories: [
     {

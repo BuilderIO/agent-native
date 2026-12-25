@@ -4,7 +4,7 @@ import {
   IconArrowRight,
   IconArrowUpRight,
 } from "@tabler/icons-react";
-import { useState, type ComponentProps } from "react";
+import { useState, type ComponentProps, type ReactNode } from "react";
 import { Link } from "react-router";
 
 import { GridInner, PageSection } from "../website-redesign/page-grid";
@@ -38,12 +38,13 @@ import { ComparisonQuestions } from "./store-comparison-questions";
 import { desktopSuites, prices } from "./store-comparison-sources";
 import {
   appScreenshots,
+  listingCopies,
   appGroups,
   canPromote,
+  englishTextExplainsPause,
   groupForApp,
   isListed,
   isPaused,
-  isReleased,
 } from "./store-content";
 import { Customization } from "./store-customization";
 import { compositorSlides } from "./store-design-comparisons";
@@ -92,6 +93,7 @@ import { Highlights, Recommendation } from "./store-highlights";
 import {
   InterfaceGallery,
   publisherScreenshot,
+  useMeasuredFit,
 } from "./store-interface-gallery";
 import {
   publisherScreens,
@@ -100,7 +102,7 @@ import {
 import { screenshotAlt } from "./store-listing-copy";
 import { modDetail } from "./store-mod-details";
 import { ModPreview, ModPreviewLink, ModRows } from "./store-mods";
-import { modImage } from "./store-mods-data";
+import { modImage, offersMods } from "./store-mods-data";
 import { modName } from "./store-mods-text";
 import { MakeModAction, StoreActions } from "./store-open";
 import { modHref, modsHub } from "./store-pages";
@@ -131,6 +133,10 @@ type Page = ReturnType<typeof comparisonPage> & {
   originalScores?: OriginalScores | undefined;
   featureNames?: string[] | undefined;
   appendixNames?: string[] | undefined;
+  separateTests?:
+    | { shared: string; other: string; extra: string; sentence: string }
+    | null
+    | undefined;
 };
 const panel =
   "flex flex-col gap-10 md:gap-14 px-[var(--b-hero-px)] py-[var(--spacing-12)]";
@@ -596,7 +602,7 @@ const heroMods: Partial<Record<string, { mod: string; alt: string }>> = {
   },
   gmail: {
     mod: "mail-split-pane",
-    alt: "Agent-Native Mail showing a planning conversation alongside the inbox and contact details",
+    alt: "Agent-Native Mail with the inbox on the left and a conversation about a gallery opening on the right",
   },
 };
 
@@ -632,11 +638,6 @@ function heroImage(
     return {
       shot: shots[2],
       alt: "Open Slide presenter view with a timer, next slide and speaker notes",
-    };
-  if (app.id === "musescore" && shots[1])
-    return {
-      shot: shots[1],
-      alt: "MuseScore Studio displaying a short score in standard notation",
     };
   const modExample =
     slug === "capcut"
@@ -744,6 +745,7 @@ function heroWindows({
           icon: appIcon(app),
           clip: loop(app) ?? slide?.clip,
           slide: opening ?? slide,
+          caption: opening?.caption,
         };
       }),
       {
@@ -751,15 +753,19 @@ function heroWindows({
         icon: brandIcon(slug),
         clip: undefined,
         slide: originalGuide(slug)?.window ?? words.original.slides?.[0],
+        caption: undefined,
       },
     ];
     return {
       note: words.heroNote,
-      windows: tour.flatMap(({ slide, ...item }) =>
+      windows: tour.flatMap(({ slide, caption, ...item }) =>
         slide
           ? [
               {
                 ...item,
+                // A caption describes the still, so a clip leaves it out.
+                caption: item.clip ? undefined : caption,
+                creditsClip: item.clip && needsCredit(item.clip.src),
                 shot: { width: 1600, height: 1000, ...slide },
                 alt: item.clip?.alt ?? slide.alt,
               },
@@ -907,7 +913,13 @@ export function guideScreens(
       continue;
     }
     const shot = appScreenshots(app).at(0);
-    if (shot && !slides.some((item) => item.src === shot.src)) {
+    const copy = listingCopies[app.id];
+    if (
+      shot &&
+      !slides.some(
+        ({ src }) => src === shot.src || (copy && src.endsWith("/" + copy)),
+      )
+    ) {
       const description =
         heroDescriptions[app.id] ??
         page.reading?.options[app.id]?.fit ??
@@ -998,6 +1010,21 @@ function originalSection(
 
 const outlined =
   "inline-flex items-center gap-2 rounded-lg border border-[var(--b-border-default)] px-4 py-2 text-sm font-medium hover:border-[var(--b-text-secondary)]";
+
+/** Fallback picture column: sticks only while its measured height fits. */
+function StickyMedia({ children }: { children: ReactNode }) {
+  const { ref, fits } = useMeasuredFit<HTMLDivElement>();
+  return (
+    <div
+      ref={ref}
+      className={
+        "min-w-0 lg:self-start" + (fits ? " lg:sticky lg:top-[130px]" : "")
+      }
+    >
+      {children}
+    </div>
+  );
+}
 
 /** One section per product, the original last: people come for the alternatives. */
 function AppSections({
@@ -1127,8 +1154,7 @@ function AppSections({
             : undefined;
         const actions = (
           <>
-            {/* The English text already says why Get is paused. */}
-            {app && (!english || isReleased(app.id)) && (
+            {app && !(english && englishTextExplainsPause(app.id)) && (
               <StoreActions type="app" id={app.id} />
             )}
             {found && (
@@ -1251,12 +1277,12 @@ function AppSections({
                 }
               >
                 {gallery.length > 0 ? (
-                  <div className="min-w-0">
-                    <InterfaceGallery slides={gallery} />
-                  </div>
+                  <StickyMedia>
+                    <InterfaceGallery slides={gallery} largeThumbs />
+                  </StickyMedia>
                 ) : (
                   illustration && (
-                    <div className="min-w-0">
+                    <StickyMedia>
                       <StoreScreenshot
                         {...illustration}
                         hero={false}
@@ -1267,7 +1293,7 @@ function AppSections({
                           <PictureCredit src={illustration.src} />
                         </p>
                       )}
-                    </div>
+                    </StickyMedia>
                   )
                 )}
                 <div className="flex min-w-0 max-w-prose flex-col items-start gap-5">
@@ -1463,6 +1489,15 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           products={products}
           {...(page.featureNames ? { matrixLive: true } : {})}
         />
+      )}
+      {page.separateTests && (
+        <p className="mt-4 max-w-[74ch] text-sm font-medium">
+          {t("speed.separateTests", {
+            shared: page.separateTests.shared,
+            other: page.separateTests.other,
+            extra: page.separateTests.extra,
+          })}
+        </p>
       )}
       {(english || scores.length > 0) && (
         <SectionNav
@@ -1767,7 +1802,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                   {modGuide.name}
                 </Link>
                 {modGuide.lead}
-                {isReleased(app.id) && (
+                {offersMods(app.id) && (
                   <>
                     {modGuide.intro}
                     <Link
@@ -1924,6 +1959,17 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                 {t("downloadPage.findApp", { app: app.name })}
               </Link>
             ))}
+            {english &&
+              (guideData(guide.slug)?.links ?? []).map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {item.label}
+                </a>
+              ))}
           </nav>
           {english &&
             (guideData(guide.slug)?.method ?? page.originalScores?.standard)

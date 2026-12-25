@@ -206,8 +206,9 @@ it("shares the right large card without duplicating the root canonical or Open G
       /free .+ alternative/i,
     );
   }
+  // oracle-change: Finder’s title has its year again.
   expect(titles.get("/apps/alternatives/finder/")).toBe(
-    "Free Finder alternatives for Mac",
+    "Free Finder alternatives for Mac in 2027",
   );
   expect(titles.get("/apps/alternatives/tableplus/")).toBe(
     "Best free TablePlus alternatives in 2027 | Agent-Native",

@@ -1759,8 +1759,10 @@ export async function assertDashboardNameIsAvailable(
   const preferred = name
     .trim()
     .slice(0, 200 - (1 + String(summaries.length + 2).length));
-  const suggestion = nextFreeName(preferred, (candidate) =>
-    taken.has(normalizeDashboardName(candidate)),
+  const suggestion = nextFreeName(
+    preferred,
+    (candidate) => taken.has(normalizeDashboardName(candidate)),
+    { kind: "title" },
   );
   throw nameTaken("dashboard", name.trim(), suggestion, {
     hint: "A dashboard owner can rename or hide the conflicting dashboard if needed. The suggestion is not a reservation.",

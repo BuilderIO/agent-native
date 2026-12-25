@@ -1,3 +1,5 @@
+import { changesBetween, doesOnly, unclearPlace } from "./place.ts";
+
 // A failed git process alone is not evidence of a source conflict. In particular
 // an index lock, permission error or full disk must never start an automatic edit.
 export function patchMismatch(cause: unknown) {
@@ -24,6 +26,10 @@ export interface ReviewedChange {
     replacement?: { id: string; patch: string };
   }[];
   signal: AbortSignal;
+  /** The patches were made from the saved source itself, so their places are certain. */
+  exact?: boolean;
+  /** The other installed mods' patches. Their edits are then not taken for a person's. */
+  installed?: readonly string[];
   beforePublish?: () => void;
   combinedIds?: readonly string[];
 }
@@ -47,7 +53,13 @@ export function createTransaction(errors: {
       | "no-change",
     options?: ErrorOptions,
   ): Error;
-  conflict(fields: { modId: string; message: string; cause: unknown }): Error;
+  conflict(fields: {
+    modId: string;
+    message: string;
+    cause: unknown;
+    /** The place isn't certain. An agent must not retry this on its own. */
+    unclearPlace?: boolean;
+  }): Error;
   changed(fields: { message: string; cause: unknown }): Error;
   failure(
     kind: "irreversible" | "draft-changed",
@@ -149,9 +161,13 @@ export function createTransaction(errors: {
       } else {
         await repo.indexed(["read-tree", before]);
       }
+      const steps: { id: string; name: string; from: string; to: string }[] =
+        [];
       for (const { id, name, patch, replacement } of changes) {
         try {
           await apply(patch, removing);
+          const to = await repo.tree();
+          steps.push({ id, name, from: steps.at(-1)?.to ?? before, to });
           if (operation === "update" && replacement)
             await repo.indexed(
               ["apply", "--cached", "--reverse", "--check", "-"],
@@ -179,6 +195,42 @@ export function createTransaction(errors: {
           "irreversible",
           "These mods cannot be safely reversed.",
         );
+      if ((removing || operation === "update") && !change.exact) {
+        // The original with the mods that are still in.
+        const on = async (tree: string, patch = "") => {
+          await repo.indexed(["read-tree", tree]);
+          return apply(patch, false).then(() => repo.tree(), patchMismatch);
+        };
+        for (const [i, { id, name, from, to }] of steps.entries()) {
+          let others = base;
+          for (const patch of [
+            ...(change.installed ?? []),
+            ...patches.slice(i + 1).map((item) => item.patch),
+          ])
+            others = (await on(others, patch)) ?? others;
+          const present = await on(others, patches[i]?.patch);
+          const target = removing
+            ? others
+            : await on(others, patches[i]?.replacement?.patch);
+          const certain =
+            present &&
+            target &&
+            (await doesOnly(
+              repo,
+              from,
+              to,
+              await changesBetween(repo, present, target),
+              present,
+            ));
+          if (!certain)
+            throw errors.conflict({
+              modId: id,
+              message: unclearPlace(name, removing ? "remove" : "update"),
+              cause: undefined,
+              unclearPlace: true,
+            });
+        }
+      }
     }
     if (before === after) throw errors.blocked("no-change");
     const delta = await repo.patch(before, after);
