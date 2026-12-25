@@ -95,6 +95,7 @@ export const pdfcraft: AppGuide = {
       "For the scan check, PdfCraft’s command-line tool on a Mac read ten English pages converted to pictures. We counted matching words regardless of order. We didn’t test handwriting or a scanner.",
     ],
     ["Pictures: PdfCraft for Mac."],
+    ["Acrobat picture: The page comes from NASA’s Earth at Night."],
   ],
   activity:
     "PdfCraft first came out in October 2026. Its makers still describe the desktop editor as an alpha version.",

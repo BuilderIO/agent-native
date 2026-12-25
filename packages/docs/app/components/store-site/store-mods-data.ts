@@ -284,7 +284,7 @@ export const mods = [
   },
   { id: "calendar-focus-blocks", app: "calendar", width: 1860, height: 1215 },
   { id: "mail-compose-dock", app: "mail", width: 1440, height: 900 },
-  { id: "mail-unanswered-questions", app: "mail", width: 1440, height: 900 },
+  { id: "mail-unanswered-questions", app: "mail", width: 912, height: 570 },
   { id: "calendar-meeting-briefs", app: "calendar" },
   { id: "pdfcraft-compare-ocr", app: "pdfcraft", width: 1280, height: 800 },
   {
@@ -500,12 +500,7 @@ export const mods = [
     openApp: true,
   },
   { id: "opencode-diff-bookmarks", app: "opencode", width: 1920, height: 1200 },
-  {
-    id: "opendaw-select-alternates",
-    app: "opendaw",
-    width: 2560,
-    height: 1600,
-  },
+  { id: "opendaw-select-alternates", app: "opendaw", width: 1248, height: 780 },
   { id: "opendaw-strip-silence", app: "opendaw", width: 2880, height: 1800 },
   {
     id: "openpencil-agent-mentions",
@@ -873,23 +868,23 @@ export const mods = [
   {
     id: "pdfcraft-interleave-scans",
     app: "pdfcraft",
-    width: 2560,
-    height: 1600,
+    width: 1472,
+    height: 920,
   },
-  { id: "pdfcraft-split-spreads", app: "pdfcraft", width: 2560, height: 1600 },
+  { id: "pdfcraft-split-spreads", app: "pdfcraft", width: 1696, height: 1060 },
   { id: "jspaint-mirror-brush", app: "jspaint", width: 2880, height: 1800 },
   { id: "jspaint-tile-preview", app: "jspaint", width: 1920, height: 1200 },
   {
     id: "deckcraft-estimate-pacing",
     app: "deckcraft",
-    width: 2208,
-    height: 1380,
+    width: 2376,
+    height: 1462,
   },
   {
     id: "deckcraft-flag-overflow",
     app: "deckcraft",
-    width: 2208,
-    height: 1380,
+    width: 2272,
+    height: 1420,
   },
   { id: "wordcraft-find-repeats", app: "wordcraft", width: 2720, height: 1700 },
   {
@@ -913,12 +908,12 @@ export const mods = [
   { id: "cadcraft-total-paths", app: "cadcraft", width: 2144, height: 1340 },
   { id: "cadcraft-group-circles", app: "cadcraft", width: 2144, height: 1340 },
   { id: "filmcraft-copy-chapters", app: "filmcraft", width: 992, height: 620 },
-  { id: "filmcraft-zoom-clicks", app: "filmcraft", width: 2560, height: 1600 },
+  { id: "filmcraft-zoom-clicks", app: "filmcraft", width: 2080, height: 1300 },
   {
     id: "soundcraft-select-alternates",
     app: "soundcraft",
-    width: 2560,
-    height: 1600,
+    width: 1280,
+    height: 800,
   },
   {
     id: "soundcraft-strum-chords",
@@ -1087,6 +1082,8 @@ export type ModAppId = Mod["app"];
 export const pictureRevisions: Record<string, string> = {
   "audacity-detect-plosives": "9ee3e362ff",
   "audacity-tame-sibilance": "73ad9d3980",
+  "deckcraft-estimate-pacing": "45db7bc406",
+  "deckcraft-flag-overflow": "3f81a5e2ab",
   "excalidraw-code-window": "2b126e2582",
   "excalidraw-dark": "54384f867c",
   "excalidraw-export-grid": "10dedf9868",
@@ -1103,6 +1100,7 @@ export const pictureRevisions: Record<string, string> = {
   "figcraft-simulate-colorblindness": "9c503d217a",
   "figcraft-simulate-colorblindness-before": "bda6d28962",
   "figcraft-stress-test-text": "d4b046e2ca",
+  "filmcraft-zoom-clicks": "1900173228",
   "graphviz-shortest-route": "3edcc9c64f",
   "graphviz-trace-branch": "7d65edc257",
   "hyperframes-copy-chapters": "b03e8883d9",
@@ -1119,14 +1117,17 @@ export const pictureRevisions: Record<string, string> = {
   "mermaid-number-edges": "20d32fe235",
   "mermaid-rename-node": "e0632d44ee",
   "musescore-check-page-turns": "3eb62763dd",
+  "opendaw-select-alternates": "ae9572e193",
   "opendaw-strip-silence": "409be65642",
   "openslide-loop-slides": "cec0c91b7b",
   "openslide-print-handouts": "b93e83da6b",
   "openslide-print-handouts-detail": "931acd1141",
   "openslide-speaker-teleprompter": "6ce9462039",
   "pdfcraft-find-blanks": "9b53f249a6",
+  "pdfcraft-interleave-scans": "9c5edbf8a7",
+  "pdfcraft-split-spreads": "ed4ba29f65",
   "pireel-import-captions": "d456ab5dc8",
-  "soundcraft-select-alternates": "b63d1911f2",
+  "soundcraft-select-alternates": "82c5a4f90a",
   "squoosh-choose-background": "acb10bcec8",
   "stackedit-check-anchors": "f7a121b7fb",
   "stackedit-paste-table": "8cb6250f3c",
@@ -1161,7 +1162,11 @@ export function modImage(mod: Mod) {
     mod.id === "storybook-viewport-bar"
   )
     return "/store-preview/mods/" + mod.id + ".webp?v=7e0c4a20a2";
-  if (mod.id === "mail-compose-dock" || mod.id === "calendar-conflict-preview")
+  if (
+    mod.id === "mail-compose-dock" ||
+    mod.id === "mail-unanswered-questions" ||
+    mod.id === "calendar-conflict-preview"
+  )
     return "/store-preview/mods/" + mod.id + "-2.webp";
   return "width" in mod ? modPicture(mod.id) : undefined;
 }

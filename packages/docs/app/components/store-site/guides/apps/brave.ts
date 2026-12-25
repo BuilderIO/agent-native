@@ -18,7 +18,26 @@ export const brave: AppGuide = {
     "A free, open-source browser that works like Chrome, with ad blocking",
   reason:
     "Brave blocks third-party ads from the start and takes Chrome extensions.",
-  slides: [],
+  slides: [
+    {
+      src: "/store-preview/guides/google-chrome/brave-tabs.webp",
+      alt: "Brave with five tabs down the left sidebar, showing an invented magazine called Larkhollow Journal with photos of a lake, a mountain peak and a coastal lighthouse",
+      width: 1440,
+      height: 900,
+    },
+    {
+      src: "/store-preview/guides/google-chrome/brave-shields.webp",
+      alt: "Brave with the Shields panel open over the local Larkhollow Journal page, showing Shields up and 0 trackers, ads, and more blocked",
+      width: 1440,
+      height: 900,
+    },
+    {
+      src: "/store-preview/guides/google-chrome/brave-shields-options.webp",
+      alt: "Brave with Shields advanced options open over the local Larkhollow Journal page, showing controls for trackers and ads, HTTPS upgrades, scripts, fingerprinting and third-party cookies",
+      width: 1440,
+      height: 900,
+    },
+  ],
   headline: "What can I keep from Chrome?",
   body: "**You can keep your Chrome extensions.** Brave also offers familiar ways to organize your tabs, from named groups to a sidebar.",
   result:
@@ -67,6 +86,24 @@ export const brave: AppGuide = {
     ],
     [
       "Google Chrome is a trademark of Google LLC. This review isn’t endorsed by or affiliated with Google in any way.",
+    ],
+    [
+      "Pictures of Brave 1.101.68 and Google Chrome 159.0.8154.113 show an invented local magazine called Larkhollow Journal (larkhollow.localhost). Brave’s Shields panel shows 0 blocked because it is our own local test page, not a measure of how much Brave blocks. Photos in the magazine: ",
+      {
+        text: "Sunrise Over Moraine Lake by Andrew Svk, Unsplash License",
+        href: "https://unsplash.com/photos/00VPCxkLBbo",
+      },
+      "; ",
+      {
+        text: "Matterhorn by Tingwei Zhang, Unsplash License, cropped",
+        href: "https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw",
+      },
+      "; and ",
+      {
+        text: "Heceta Head Lighthouse, Carol M. Highsmith Archive, Library of Congress, cropped",
+        href: "https://www.loc.gov/item/2011630340/",
+      },
+      ".",
     ],
   ],
   stories: [

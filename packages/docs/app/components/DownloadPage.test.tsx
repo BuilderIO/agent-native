@@ -57,6 +57,7 @@ vi.mock("@agent-native/core/client/i18n", async (original) => ({
         "downloadPage.mountError":
           "The desktop download page could not find its workspace path. Ask your workspace admin to check the app mount configuration.",
         "downloadPage.retry": "Retry",
+        "downloadPage.otherDownloads": "Other downloads",
         "downloadPage.unavailable": "Installer unavailable for this platform",
         "downloadPage.allPlatforms": "All platforms",
         "downloadPage.stable": "Stable",
@@ -692,6 +693,22 @@ describe("DownloadPage", () => {
 
   const releases =
     "https://github.com/BuilderIO/agent-native-desktop-releases/releases";
+
+  it("links the releases page while the release list can't load", async () => {
+    fetchMock
+      .mockRejectedValueOnce(new Error("offline"))
+      .mockRejectedValueOnce(new Error("offline"));
+    render(<DownloadPage />);
+    const link = () => screen.findByRole("link", { name: "Other downloads" });
+    expect((await link()).getAttribute("href")).toBe(releases + "/latest");
+    fireEvent.click(screen.getByRole("radio", { name: "Nightly" }));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+    expect((await link()).getAttribute("href")).toBe(releases);
+    fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+    await screen.findByRole("link", { name: "Download for Apple Silicon" });
+    expect(screen.queryByRole("link", { name: "Other downloads" })).toBeNull();
+  });
+
   const bothMacManifest = {
     version: "1.2.3",
     tag: "v1.2.3",

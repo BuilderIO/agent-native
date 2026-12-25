@@ -59,12 +59,15 @@ function manifestStorageKey(channel: DesktopReleaseChannel): string {
   return `${MANIFEST_STORAGE_KEY}-${channel}`;
 }
 
+const RELEASES_URL =
+  "https://github.com/BuilderIO/agent-native-desktop-releases/releases";
+
+export function releasesPage(channel: DesktopReleaseChannel) {
+  return channel === "nightly" ? RELEASES_URL : RELEASES_URL + "/latest";
+}
+
 function releaseBase(tag: string) {
-  return (
-    "https://github.com/BuilderIO/agent-native-desktop-releases/releases/download/" +
-    tag +
-    "/"
-  );
+  return RELEASES_URL + "/download/" + tag + "/";
 }
 
 function matchesChannel(manifest: Manifest, channel: DesktopReleaseChannel) {

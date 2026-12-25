@@ -9,6 +9,9 @@ export const superhumanAlternatives: AlternativesGuide = {
     {
       text: "Agent-Native Mail pictures: The Priority Inbox mod is added in one picture. In this published example, the Unanswered questions mod points out a question the reply missed in another.",
     },
+    {
+      text: "Unanswered questions picture: A crop of our own mod picture, showing invented mail.",
+    },
   ],
   lead: "Superhuman lets you split your inbox and work through it from the keyboard. **How much of that routine can you keep for free, on your computer or in the browser?**",
   overview:
@@ -124,7 +127,7 @@ export const superhumanAlternatives: AlternativesGuide = {
           caption: "The Priority Inbox mod is added here.",
         },
         {
-          src: "/store-preview/guides/superhuman-alternatives/mail-unanswered-questions.webp",
+          src: "/store-preview/mods/mail-unanswered-questions-2.webp",
           alt: "A reply in Agent-Native Mail with the Unanswered questions mod listing what the reply hasn’t covered",
           caption:
             "In this published example, Agent-Native Mail’s Unanswered questions mod points out a question the reply missed.",

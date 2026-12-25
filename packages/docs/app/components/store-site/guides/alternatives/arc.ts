@@ -7,6 +7,21 @@ export const arcAlternatives: AlternativesGuide = {
     {
       text: "Zen picture: Both pages in this picture of Zen 1.27b are made up.",
     },
+    {
+      text: "Brave pictures: Taken in Brave 1.101.68 on an invented local magazine called Larkhollow Journal (larkhollow.localhost). The Shields panel shows 0 blocked because it is our own local test page, not a measure of how much Brave blocks.",
+    },
+    {
+      text: "Photo: Sunrise Over Moraine Lake by Andrew Svk, Unsplash License",
+      href: "https://unsplash.com/photos/00VPCxkLBbo",
+    },
+    {
+      text: "Photo: Matterhorn by Tingwei Zhang, Unsplash License, cropped",
+      href: "https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw",
+    },
+    {
+      text: "Photo: Heceta Head Lighthouse, Carol M. Highsmith Archive, Library of Congress, cropped",
+      href: "https://www.loc.gov/item/2011630340/",
+    },
   ],
   lead: "Arc no longer opens websites on a Mac or Windows PC, but you may still have years of tabs on your computer. Can **Zen** or **Brave** bring back the way you worked?",
   overview:
@@ -193,7 +208,26 @@ export const arcAlternatives: AlternativesGuide = {
         "An open source browser on the same engine as Arc and Chrome, with ad blocking built in.",
       good: "**You can install Chrome extensions again.** Brave also lets you put tabs down the side and open two pages side by side.",
       bad: "**You’ll need to rebuild your spaces on Mac.** Brave’s code lists what its Mac importer brings over, and Arc spaces aren’t on it. You can group your tabs by project instead.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/guides/google-chrome/brave-tabs.webp",
+          alt: "Brave with five tabs down the left sidebar, showing an invented magazine called Larkhollow Journal with photos of a lake, a mountain peak and a coastal lighthouse",
+          width: 1440,
+          height: 900,
+        },
+        {
+          src: "/store-preview/guides/google-chrome/brave-shields.webp",
+          alt: "Brave with the Shields panel open over the local Larkhollow Journal page, showing Shields up and 0 trackers, ads, and more blocked",
+          width: 1440,
+          height: 900,
+        },
+        {
+          src: "/store-preview/guides/google-chrome/brave-shields-options.webp",
+          alt: "Brave with Shields advanced options open over the local Larkhollow Journal page, showing controls for trackers and ads, HTTPS upgrades, scripts, fingerprinting and third-party cookies",
+          width: 1440,
+          height: 900,
+        },
+      ],
       review: {
         intro:
           "If a Chrome extension is the one thing you can’t give up, Brave lets you install it from the same store Arc used. You can put your tabs down the side and group them by project.",

@@ -4,6 +4,10 @@ const outlines: Record<
   { size: [number, number]; box: [number, number, number, number] } | undefined
 > = {
   "mail-split-pane": { size: [1248, 780], box: [349, 6, 890, 768] },
+  "mail-unanswered-questions-2": {
+    size: [912, 570],
+    box: [163, 100, 692, 212],
+  },
   "mailcraft-split-inbox": { size: [2240, 1400], box: [178, 235, 322, 71] },
   "mailcraft-split-inbox-detail": {
     size: [2240, 1400],
