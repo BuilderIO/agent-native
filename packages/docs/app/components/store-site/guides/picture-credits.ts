@@ -716,10 +716,10 @@ credits.set("/store-preview/apps/vectorcraft-clip.mp4", {
   href: "https://github.com/storytold/vectorcraft",
   suffix: ", MIT OR Apache-2.0.",
 });
+// The two Sheet pictures appear together. Credit both once under the result.
 for (const file of [
   "photocraft-keep-the-warp.mp4",
   "photocraft-keep-the-warp.webp",
-  "photocraft-keep-the-warp-before.webp",
 ]) {
   credits.set("/store-preview/mods/" + file, {
     prefix: "Sheet layer. Bug Nebula (NGC 6302), edited, by ",
