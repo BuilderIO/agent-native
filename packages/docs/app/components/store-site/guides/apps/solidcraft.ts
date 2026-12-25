@@ -39,9 +39,9 @@ export const solidcraft: AppGuide = {
     "**What happens after you model the part?** SolidCraft’s documentation lists a built-in workspace for rendering. SOLIDWORKS lists photorealistic rendering on Professional and Premium. For machining, SOLIDWORKS includes basic milling with a subscription, while SolidCraft lists it on its roadmap.",
   compatibility: {
     heading: "Can I bring my SOLIDWORKS parts with me?",
-    body: "**Save a STEP copy while you still have SOLIDWORKS.** SolidCraft’s documentation says you can add features to the imported shape. You won’t have the sketches that set the original dimensions or the mates that let parts move together.\n\nSolidCraft’s import guide says the parts of an imported assembly start out locked together. Unlock the parts and add joints where you need movement. Check for open surfaces, too. SolidCraft says its interference checks skip them.\n\nIn the Mac app, ⌘S keeps the design inside SolidCraft. To save a .sc file on your Mac, choose File > Download design. We reopened a downloaded design after restarting the app, with a change saved over the file still there.",
+    body: "**Save a STEP copy while you still have SOLIDWORKS.** SolidCraft’s documentation says you can add features to the imported shape. You won’t have the sketches that set the original dimensions or the mates that let parts move together.\n\nSolidCraft’s import guide says the parts of an imported assembly start out locked together. Unlock the parts and add joints where you need movement. Check for open surfaces, too. SolidCraft says its interference checks skip them.\n\nIn the Mac app, ⌘S keeps the design inside SolidCraft. To save a .sc file on your Mac, choose File > Download design. We reopened the .sc file and saw the solid body we’d made.",
     evidence: {
-      label: "See which files SolidCraft opens and downloads",
+      label: "See which files SolidCraft can import and export",
       href: "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",
     },
   },

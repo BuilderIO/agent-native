@@ -106,6 +106,7 @@ export const solidworksAlternatives: AlternativesGuide = {
         good: [
           "**Revise a part you designed in SolidCraft.** Its modeling guide describes how changing a sketch dimension updates features that depend on it.",
           "**Prepare a part for printing.** SolidCraft’s file guide lists STL and 3MF export. Open the file in your slicer to check the size and orientation.",
+          "**Your design stays reachable on your Mac.** In the Mac app, ⌘S keeps the design inside SolidCraft. To save a .sc file on your Mac, choose File > Download design. We reopened the .sc file and saw the solid body we’d made.",
           "**You can connect your own AI assistant.** SolidCraft’s guide says its chat panel needs the desktop app. One user modeled a part with Codex and SolidCraft through MCP.",
         ],
         bad: [
