@@ -3191,7 +3191,7 @@ export const gradeReasons: Partial<
     AutoCAD: {
       Performance: {
         sentence:
-          "We haven't timed the same drawing edits across these apps yet.",
+          "We didn’t time AutoCAD against LibreCAD because LibreCAD’s Mac app isn’t signed by its maker.",
         status: "Not tested",
       },
     },
@@ -3205,7 +3205,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven't timed importing, adjusting and exporting the same set of raw photos in Lightroom and LightCraft yet.",
+          "We didn’t time Lightroom against LightCraft because LightCraft’s web edition (0.23.0) stopped while exporting raw photos before the timed test.",
         status: "Not tested",
       },
     },
@@ -3780,7 +3780,7 @@ export const gradeReasons: Partial<
     AutoCAD: {
       Performance: {
         sentence:
-          "We haven't timed the same drawing edits across these apps yet.",
+          "We didn’t time AutoCAD against QCAD because QCAD’s download opens with a trial of the paid Professional version.",
         status: "Not tested",
       },
     },
