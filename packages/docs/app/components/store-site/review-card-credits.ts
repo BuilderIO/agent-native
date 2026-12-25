@@ -102,9 +102,6 @@ export const reviewCardCredits: Partial<
   "/store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp": {
     note: "Mac app.",
   },
-  "/store-preview/mods/code-server-vertical-tabs-detail.webp": {
-    note: "Shown with our vertical tabs mod.",
-  },
   "/store-preview/mods/mail-priority-inbox.webp": {
     note: "Shown with our priority inbox mod.",
   },
