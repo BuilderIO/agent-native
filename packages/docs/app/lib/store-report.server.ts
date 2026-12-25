@@ -280,9 +280,11 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
   const trial = fieldwork?.trial;
   // Use the complete timed group even on a page comparing only some of it.
   const participants = trial?.fullGroup ? trialNames(fieldwork) : grid.apps;
-  const speeds = speedGraded.has(guide.slug)
-    ? speedScores(participants, trial, fieldwork?.additionalTrials)
-    : [];
+  // The CapCut trial compares Shotcut only. The Concat review has neither a timed pair nor a timing section.
+  const speeds =
+    speedGraded.has(guide.slug) && !(review && trial?.pairedGradeNotice)
+      ? speedScores(participants, trial, fieldwork?.additionalTrials)
+      : [];
   const speed = (index: number) => {
     const name = grid.apps[index] ?? "";
     const shared = sharedSpeed(guide.slug, name);

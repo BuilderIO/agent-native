@@ -13,6 +13,7 @@ import {
   recordedFieldwork,
   storeFieldwork,
 } from "../../lib/store-fieldwork.server";
+import { guideScores } from "../../lib/store-report.server";
 import { guideData } from "./guides/comparisons";
 import { alternatives } from "./store-alternatives-data";
 import { UserFeedback } from "./store-community";
@@ -420,13 +421,39 @@ it.each([
   );
 });
 
+// oracle-change: CapCut and Shotcut completed three rounds of four jobs on December 24.
+it("grades only the timed pair on CapCut and explains the Opening message", () => {
+  const guide = alternatives.find((page) => page.slug === "capcut");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  const trial = fieldwork?.trial;
+  assert(trial);
+  expect(originalScores.performance).toBe(100);
+  const timed = rows.filter((row) => row.performance !== null);
+  expect(timed.map((row) => row.app)).toEqual(["Shotcut"]);
+  expect(timed.at(0)?.performance).toBeCloseTo(43.23, 2);
+  expect(trial.pairedGradeNotice).toContain("B for CapCut and C for Shotcut");
+  const view = render(
+    <WorkflowTrial trial={trial} names={trialNames(fieldwork)} />,
+  );
+  expect(
+    view
+      .getByText(/We timed opening until/, { selector: "section > p" })
+      .closest("details"),
+  ).toBeNull();
+  expect(
+    view.getByText(/Shotcut includes the “Opening” message/, {
+      selector: "span",
+    }),
+  ).toBeTruthy();
+});
+
 // oracle-change: These guides now bring their own checked page file, which has no timings.
 it.each([
   "acrobat",
   "amplitude",
   "apple-notes",
   "autocad",
-  "capcut",
   "notion",
   "onenote",
   "pitch",
