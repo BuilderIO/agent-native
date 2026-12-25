@@ -201,6 +201,101 @@ describe("Page browser journal recovery", () => {
     container.remove();
   });
 
+  it.each(["displaced-preserved", "preservation-required"])(
+    "checks the %s receipt before trusting an old tab's mis-stamped draft",
+    async (result) => {
+      const local = entry("old", "Local", "v1");
+      state.entries = [
+        {
+          ...local,
+          snapshot: {
+            ...local.snapshot,
+            baseContent: "Old body",
+            saveAttemptId: "attempt",
+          },
+        },
+      ];
+      state.draft = {
+        editorSessionId: "old",
+        editGeneration: 1,
+        version: 2,
+        title: "Saved",
+        content: "Local",
+        baseDocumentUpdatedAt: page.updatedAt,
+        baseContentHash: page.contentHash,
+        deferredReason: null,
+      };
+      state.receipt.mockResolvedValue({
+        found: true,
+        ...(result === "displaced-preserved"
+          ? { displacedPreserved: { checkpointId: "cp" } }
+          : { preservationRequired: { checkpointId: "cp" } }),
+      });
+      await act(async () => render());
+      expect(state.receipt).toHaveBeenCalledTimes(1);
+      expect(state.receipt.mock.invocationCallOrder[0]).toBeLessThan(
+        state.cleared.mock.invocationCallOrder[0] ?? 0,
+      );
+      expect(state.update).not.toHaveBeenCalled();
+      expect(state.resolve).not.toHaveBeenCalled();
+      expect(state.rebase).not.toHaveBeenCalled();
+      expect(
+        container.querySelector("[data-document-reconcile-conflict]"),
+      ).not.toBeNull();
+    },
+  );
+
+  it.each([null, "conflict"])(
+    "offers a draft with reason %s on another device for review on every open",
+    async (deferredReason) => {
+      state.draft = {
+        editorSessionId: "old",
+        editGeneration: 1,
+        version: 2,
+        title: "Saved",
+        content: "Local",
+        baseDocumentUpdatedAt: page.updatedAt,
+        baseContentHash: page.contentHash,
+        deferredReason,
+      };
+      for (let open = 0; open < 3; open++) {
+        await act(async () => render());
+        expect(
+          container.querySelector("[data-document-reconcile-conflict]"),
+        ).not.toBeNull();
+        expect(container.querySelector("textarea")).not.toBeNull();
+        expect(state.update).not.toHaveBeenCalled();
+        expect(state.resolve).not.toHaveBeenCalled();
+        expect(state.upsert).not.toHaveBeenCalled();
+        act(() => root.render(null));
+      }
+    },
+  );
+
+  it("does not file the same checkpoint again after a lost reply with no SQL draft", async () => {
+    const local = entry("old", "Local", "v1");
+    state.entries = [
+      { ...local, snapshot: { ...local.snapshot, saveAttemptId: "lost" } },
+    ];
+    state.receipt.mockResolvedValue({
+      found: true,
+      displacedPreserved: { checkpointId: "cp" },
+    });
+    await act(async () => render());
+    expect(state.resolve).not.toHaveBeenCalled();
+    expect(state.rebase).not.toHaveBeenCalled();
+    expect(state.upsert).toHaveBeenCalledWith(
+      expect.objectContaining({
+        draft: expect.objectContaining({
+          content: "Local",
+          deferredReason: "conflict",
+          editorSessionId: "old",
+          editGeneration: 1,
+        }),
+      }),
+    );
+  });
+
   it("drains every writer before mounting the editor", async () => {
     state.entries = [entry("first", "Saved body"), entry("second", "Local")];
     state.rebase.mockResolvedValue({
@@ -256,7 +351,7 @@ describe("Page browser journal recovery", () => {
       false,
     ],
     [
-      "settles a SQL draft with no journal entry once its editor has closed",
+      "offers a SQL draft without a journal for review once its editor has closed",
       new Set<string>(),
       true,
     ],
@@ -274,15 +369,12 @@ describe("Page browser journal recovery", () => {
     await act(async () => render());
 
     expect(state.live).toHaveBeenCalled();
-    if (settled)
-      expect(state.resolve).toHaveBeenCalledWith(
-        expect.objectContaining({ choice: "automatic" }),
-      );
-    else {
-      expect(state.resolve).not.toHaveBeenCalled();
-      expect(state.update).not.toHaveBeenCalled();
-      expect(container.querySelector("textarea")).not.toBeNull();
-    }
+    expect(state.resolve).not.toHaveBeenCalled();
+    expect(state.update).not.toHaveBeenCalled();
+    expect(container.querySelector("textarea")).not.toBeNull();
+    expect(
+      Boolean(container.querySelector("[data-document-reconcile-conflict]")),
+    ).toBe(settled);
   });
 
   it("holds a closed tab's entry behind a SQL draft whose editor is open in another tab", async () => {
@@ -401,7 +493,7 @@ describe("Page browser journal recovery", () => {
       baseDocumentUpdatedAt: "v2",
       baseContentHash: "sha256:saved-body",
       loadedContentWasEmpty: 0,
-      deferredReason: "conflict",
+      deferredReason: null,
       editorSessionId: "first",
       editGeneration: 1,
       version: 2,
@@ -463,17 +555,13 @@ describe("Page browser journal recovery", () => {
 
     await act(async () => render());
 
-    expect(state.resolve).toHaveBeenCalledWith(
-      expect.objectContaining({
-        expectedDraftTitle: "Newer SQL title",
-        expectedDraftContent: "Local",
-      }),
-    );
+    expect(state.resolve).not.toHaveBeenCalled();
+    expect(state.update).not.toHaveBeenCalled();
     expect(state.cleared).toHaveBeenCalledWith("first");
     expect(state.entries).toEqual([]);
-    expect(toast.success).toHaveBeenCalledWith(
-      "editor.previewDraftSavedToHistory",
-    );
+    expect(
+      container.querySelector("[data-document-reconcile-conflict]"),
+    ).not.toBeNull();
   });
 
   it("preserves a local journal title when a matching SQL draft has a peer title", async () => {
@@ -564,13 +652,10 @@ describe("Page browser journal recovery", () => {
       expect(state.update).not.toHaveBeenCalled();
       expect(state.rebase).not.toHaveBeenCalled();
       expect(state.upsert).not.toHaveBeenCalled();
-      expect(state.resolve).toHaveBeenCalledWith(
-        expect.objectContaining({
-          choice: "automatic",
-          expectedDraftTitle: "Newer SQL title",
-          expectedDraftContent: state.draft.content,
-        }),
-      );
+      expect(state.resolve).not.toHaveBeenCalled();
+      expect(
+        container.querySelector("[data-document-reconcile-conflict]"),
+      ).not.toBeNull();
       expect(state.draft).toMatchObject({ title: "Newer SQL title" });
     },
   );
@@ -673,12 +758,9 @@ describe("Page browser journal recovery", () => {
         }),
       }),
     );
-    expect(state.resolve).toHaveBeenCalledWith(
-      expect.objectContaining({
-        choice: "automatic",
-        documentId: page.id,
-        expectedDraftContent: "Local displaced text",
-      }),
+    expect(state.resolve).not.toHaveBeenCalled();
+    expect(toast.success).toHaveBeenCalledWith(
+      "editor.previewDraftSavedToHistory",
     );
     expect(state.entries).toEqual([]);
   });
@@ -701,6 +783,10 @@ describe("Page browser journal recovery", () => {
       document: page,
       reason: "provenance",
       checkpointId: "observed-checkpoint",
+    });
+    state.upsert.mockResolvedValue({
+      status: "saved",
+      draft: { title: "Saved", content: "Local Peer", version: 1 },
     });
     state.rebase.mockImplementation(
       async (args: {
@@ -1111,9 +1197,10 @@ describe("Page browser journal recovery", () => {
     };
     await act(async () => renderLive());
 
-    expect(state.resolve).toHaveBeenCalledWith(
-      expect.objectContaining({ choice: "automatic" }),
-    );
+    expect(state.resolve).not.toHaveBeenCalled();
+    expect(
+      container.querySelector("[data-document-reconcile-conflict]"),
+    ).not.toBeNull();
   });
 
   it("files a switched page's unsent journal to History instead of replaying it", async () => {
@@ -1179,6 +1266,265 @@ describe("Page browser journal recovery", () => {
     );
     expect(state.entries).toEqual([]);
     expect(container.querySelector("textarea")).not.toBeNull();
+  });
+
+  it.each([
+    ["preserved", "no replacement draft", null],
+    [
+      "preserved",
+      "another draft present",
+      {
+        documentId: "page",
+        title: "Other title",
+        content: "Other writer draft",
+        baseDocumentUpdatedAt: "v2",
+        baseContentHash: "sha256:other",
+        loadedContentWasEmpty: 0,
+        deferredReason: "conflict" as const,
+        editorSessionId: "second-browser",
+        editGeneration: 2,
+        version: 3,
+        updatedAt: "2026-10-08T00:00:00.000Z",
+      },
+    ],
+    ["review", "no replacement draft", null],
+    [
+      "review",
+      "another draft present",
+      {
+        documentId: "page",
+        title: "Other title",
+        content: "Other writer draft",
+        baseDocumentUpdatedAt: "v2",
+        baseContentHash: "sha256:other",
+        loadedContentWasEmpty: 0,
+        deferredReason: "conflict" as const,
+        editorSessionId: "second-browser",
+        editGeneration: 2,
+        version: 3,
+        updatedAt: "2026-10-08T00:00:00.000Z",
+      },
+    ],
+  ])(
+    "clears a settled journal entry without error when promote(%s) is superseded with %s",
+    async (disposition, _label, replacement) => {
+      const baseEntry = entry("browser-a", "Stale local typing", "v1");
+      state.entries = [
+        {
+          ...baseEntry,
+          snapshot: {
+            ...baseEntry.snapshot,
+            baseContent: "Older canonical body",
+            baseRevision: "body:0:sha256:older",
+            saveAttemptId: "attempt-settled",
+          },
+        },
+      ];
+      state.receipt.mockResolvedValue(
+        disposition === "preserved"
+          ? {
+              found: true,
+              displacedPreserved: {
+                checkpointId: "cp-1",
+                revision: page.revision,
+                updatedAt: page.updatedAt,
+              },
+            }
+          : { found: false },
+      );
+      state.upsert.mockImplementation(async () => {
+        state.draft = replacement;
+        return {
+          status: "superseded",
+          draft: replacement,
+        };
+      });
+
+      await act(async () => render());
+
+      expect(state.upsert).toHaveBeenCalledWith(
+        expect.objectContaining({
+          operation: "upsert",
+          draft: expect.objectContaining({
+            editorSessionId: "browser-a",
+            editGeneration: 1,
+          }),
+        }),
+      );
+      expect(state.cleared).toHaveBeenCalledWith("browser-a");
+      expect(state.entries).toEqual([]);
+      expect(state.resolve).not.toHaveBeenCalled();
+      expect(toast.success).not.toHaveBeenCalled();
+      expect(toast.error).not.toHaveBeenCalled();
+      expect(container.textContent).not.toContain("empty.genericError");
+      expect(container.querySelector("textarea")).not.toBeNull();
+      expect(
+        Boolean(container.querySelector("[data-document-reconcile-conflict]")),
+      ).toBe(replacement !== null);
+    },
+  );
+
+  it("restores a verified draft without review when only the page title changed", async () => {
+    const renamed = {
+      ...page,
+      title: "Peer title",
+      updatedAt: "v3",
+      revision: "body:0:hash-saved",
+      contentHash: "hash-saved",
+    };
+    state.draft = {
+      title: "Peer title",
+      content: "Edited body",
+      version: 2,
+      baseDocumentUpdatedAt: "v2",
+      baseContentHash: "hash-saved",
+      loadedContentWasEmpty: 0,
+      editorSessionId: "closed-editor",
+      editGeneration: 4,
+    };
+    state.entries = [
+      {
+        scope: {
+          accountId: "writer@example.test",
+          orgId: "org",
+          documentId: "page",
+          writerId: "closed-editor",
+        },
+        snapshot: {
+          title: "Saved",
+          baseTitle: "Saved",
+          content: "Edited body",
+          baseContent: "Saved body",
+          baseUpdatedAt: "v2",
+          baseRevision: "body:0:hash-saved",
+          authoredBaseContent: "Saved body",
+          authoredBaseRevision: "body:0:hash-saved",
+          editGeneration: 4,
+        },
+        writtenAt: 1,
+      },
+    ];
+    state.update.mockImplementation(async () => {
+      state.draft = null;
+      return {
+        ...renamed,
+        content: "Edited body",
+        revision: "body:1:hash-edited",
+        updatedAt: "v4",
+      };
+    });
+
+    await act(async () => render(renamed));
+
+    expect(state.update).toHaveBeenCalledWith(
+      expect.objectContaining({
+        title: "Peer title",
+        content: "Edited body",
+        baseRevision: "body:0:hash-saved",
+      }),
+    );
+    expect(
+      container.querySelector("[data-document-reconcile-conflict]"),
+    ).toBeNull();
+    expect(state.resolve).not.toHaveBeenCalled();
+  });
+
+  it("still requires review when the body changed and reverted back to the same hash", async () => {
+    const reverted = {
+      ...page,
+      title: "Peer title",
+      updatedAt: "v4",
+      revision: "body:2:hash-saved",
+      contentHash: "hash-saved",
+    };
+    state.draft = {
+      title: "Peer title",
+      content: "Edited body",
+      version: 2,
+      baseDocumentUpdatedAt: "v2",
+      baseContentHash: "hash-saved",
+      loadedContentWasEmpty: 0,
+      editorSessionId: "closed-editor",
+      editGeneration: 4,
+    };
+    state.entries = [
+      {
+        scope: {
+          accountId: "writer@example.test",
+          orgId: "org",
+          documentId: "page",
+          writerId: "closed-editor",
+        },
+        snapshot: {
+          title: "Saved",
+          baseTitle: "Saved",
+          content: "Edited body",
+          baseContent: "Saved body",
+          baseUpdatedAt: "v2",
+          baseRevision: "body:0:hash-saved",
+          authoredBaseContent: "Saved body",
+          authoredBaseRevision: "body:0:hash-saved",
+          editGeneration: 4,
+        },
+        writtenAt: 1,
+      },
+    ];
+
+    await act(async () => render(reverted));
+
+    expect(state.update).not.toHaveBeenCalled();
+    expect(
+      container.querySelector("[data-document-reconcile-conflict]"),
+    ).not.toBeNull();
+  });
+
+  it("still requires review when a peer renamed the page and the draft keeps an older title", async () => {
+    const renamed = {
+      ...page,
+      title: "Peer title",
+      updatedAt: "v3",
+      revision: "body:0:hash-saved",
+      contentHash: "hash-saved",
+    };
+    state.draft = {
+      title: "Local title",
+      content: "Edited body",
+      version: 2,
+      baseDocumentUpdatedAt: "v2",
+      baseContentHash: "hash-saved",
+      loadedContentWasEmpty: 0,
+      editorSessionId: "closed-editor",
+      editGeneration: 4,
+    };
+    state.entries = [
+      {
+        scope: {
+          accountId: "writer@example.test",
+          orgId: "org",
+          documentId: "page",
+          writerId: "closed-editor",
+        },
+        snapshot: {
+          title: "Local title",
+          baseTitle: "Saved",
+          content: "Edited body",
+          baseContent: "Saved body",
+          baseUpdatedAt: "v2",
+          baseRevision: "body:0:hash-saved",
+          authoredBaseContent: "Saved body",
+          authoredBaseRevision: "body:0:hash-saved",
+          editGeneration: 4,
+        },
+        writtenAt: 1,
+      },
+    ];
+
+    await act(async () => render(renamed));
+
+    expect(state.update).not.toHaveBeenCalled();
+    expect(
+      container.querySelector("[data-document-reconcile-conflict]"),
+    ).not.toBeNull();
   });
 
   it("files a collaborator's displaced typing as a private page of their own", async () => {
